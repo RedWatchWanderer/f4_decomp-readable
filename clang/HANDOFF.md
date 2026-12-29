@@ -36,6 +36,8 @@ The output does **not** have to match the original bytes here. Behaviour has to 
   of it. `build.py` makes these functions return all of it. `clang/wide.py <Fallout4.exe>` writes the list; it needs Capstone.
 - `clang/tables.json` holds what the original has in the argument registers at calls through a table. `calls.py` passes on what such a call lacks. `clang/tables.py <Fallout4.exe>`
   writes it; it needs iced-x86.
+- `clang/through.json` lists calls that Clang makes directly and Visual C++ through the object's table; `build.py` sends them through the table. `clang/through.py REPORT ...` adds what
+  the reports of `build.py --report` name.
 - For the Windows target every file goes through the intermediate code. There `build.py` puts arrays and classes on the stack at 16 and leaves room behind every variable, for stand-ins
   that are smaller or less aligned than the class they stand for (`locals_()`).
 - `clang/link_check.py FOLDER` reads the objects written with `--out FOLDER` and says what each name they need leads to.
@@ -112,6 +114,10 @@ file's `symbols` into a declaration (5,378 in 2,091 files), and the linker takes
 
 **Returned objects as a base class.** Visual C++ lets a function build the object it returns right inside a base class; Clang makes a temporary, copies it bit by bit and
 destroys it. Where the source declares a destructor but no copy constructor, that releases what the copy holds. The two constructors of `BSGFxObject` were the only case that mattered.
+
+**Bytes the source calls `bool`.** Visual C++ takes any byte but 0 for true, Clang looks at the lowest bit. Some of these bytes are not a `bool` in the game: the one that
+`0x140040b60` reads is the first letter of a mod's name, and with Clang's test Codsworth had no parts and could not be seen. `build.py` turns every such read into a
+comparison with 0 before Clang optimizes.
 
 **Linking.** `tools/clang_exe.py` of f4_decomp_exe (branch `clang`) links the Windows objects by address and puts them into a copy of the game's executable:
 with `--pdb` 265,588 of 269,826 functions are used, about 440 fewer without. A function that is not used keeps the game's code. Most of those need a name with no known address (1,637),

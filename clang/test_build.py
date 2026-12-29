@@ -42,6 +42,12 @@ class ArrayCounts(unittest.TestCase):
             f = Path(d) / 'u.ll'; f.write_bytes(code.encode()); build.mend_code(f, dict(functions=[], symbols={}), None); new = f.read_text()
         self.assertIn('load i32, ptr %1, align 4', new); self.assertIn('%2 = sext i32 %f4n.2 to i64', new)
 
+    def test_any_byte_but_0_is_true(self):
+        code = '  %1 = load i8, ptr %b, align 1, !range !10, !noundef !11\n  %loadedv = trunc i8 %1 to i1\n  %bf.cast = trunc i8 %bf.clear to i1\n'
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'u.ll'; f.write_bytes(code.encode()); build.mend_code(f, dict(functions=[], symbols={}), None); new = f.read_text()
+        self.assertIn('  %1 = load i8, ptr %b, align 1\n  %loadedv = icmp ne i8 %1, 0\n  %bf.cast = trunc i8 %bf.clear to i1\n', new)
+
 
 class Layouts(unittest.TestCase):
     def test_table_pointer_goes_to_a_base(self):
@@ -57,6 +63,17 @@ class Layouts(unittest.TestCase):
         self.assertEqual(fix('  %"b c" = alloca i8, align 1'), '  %"b c" = alloca { i8, [8 x i8] }, align 8')
         self.assertEqual(fix('  %c = alloca <4 x float>, align 16'), '  %c = alloca { <4 x float>, [8 x i8] }, align 16')
         self.assertEqual(fix('  %d = alloca i8, i64 %n, align 16'), '  %d = alloca i8, i64 %n, align 16')
+
+    def test_call_on_a_member_goes_through_the_table(self):
+        text = """// @f4 0x1
+namespace ns_one { float one(A* a) { return (float)((B*)a->p)->owner.Get(1) + a->list[2].Get(3) + make(a).Get(4); } }
+// @f4 0x2
+namespace ns_two { float two(A* a) { return a->owner.Get(1) + static_cast<C&>(x).Get(2); } }
+"""
+        new = build.through(text, {"ns_one": ["Get"]})
+        self.assertIn("(float)(&(((B*)a->p)->owner))->Get(1) + (&(a->list[2]))->Get(3) + make(a).Get(4)", new)
+        self.assertIn("return a->owner.Get(1)", new)
+        self.assertIn("(&(a->owner))->Get(1) + (&(static_cast<C&>(x)))->Get(2)", build.through(text, {"0x2": ["Get"]}))
 
 
 if __name__ == '__main__':

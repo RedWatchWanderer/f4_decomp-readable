@@ -7,7 +7,7 @@ import collections, re
 
 NAME = r'(?:"(?:[^"\\]|\\.)*"|[-\w$.]+)'; CALL = re.compile(r'^(\s*(?:%s = )?)((?:tail |notail |musttail )?)(call|invoke) (.*?)@(%s)\(' % ('%' + NAME, NAME)); THROUGH = re.compile(r'^(\s*(?:%s = )?)((?:tail |notail |musttail )?)(call|invoke) ([^@]*?)(%s)\(' % ('%' + NAME, '%' + NAME))
 ENTRY = re.compile(r'^\s*(%s) = (?:load ptr, ptr (%s)|getelementptr (?:inbounds )?(?:nuw )?(ptr|i8), ptr (%s), i64 (\d+))(?=,|$)' % (('%' + NAME,) * 3)); DEFINE = re.compile(r'^define (.*?)@(%s)\(' % NAME)
-RENAMED = re.compile(r'(?:__\d+)+(?=@|$)'); ATTRIBUTE = re.compile(r'"[^"]*"(?:="[^"]*")?|\w+\([^()]*(?:\([^()]*\)[^()]*)*\)|align \d+')
+VIRTUAL = re.compile(r'\?\w+@.*?@@[EFMNUV]E[A-D]'); RENAMED = re.compile(r'(?:__\d+)+(?=@|$)'); ATTRIBUTE = re.compile(r'"[^"]*"(?:="[^"]*")?|\w+\([^()]*(?:\([^()]*\)[^()]*)*\)|align \d+')
 
 
 def bare(n):
@@ -227,6 +227,21 @@ def function(lines, at, facts, names, told):
     return [head] + text[:label] + top + text[label:], declare
 
 
+def through(lines, unit, own, defined):
+    """[place, method] of the virtual functions that Clang calls directly in a function and Visual C++ through the object's table: its object file never names them. Clang takes a member
+    that is an object to be of exactly its declared class; the source often declares a base there. The place is the namespace around the function called, the caller's address, or *."""
+    text = {}; out = []
+    for x in lines[1:]:
+        m = re.match(r'\s*(%%%s) = (\w+)' % NAME, x)
+        if m: text[m.group(1)] = m.group(2)
+        c = CALL.match(x) if '@"?' in x else None; n = bare(c.group(5)) if c else ''
+        if not c or not VIRTUAL.match(n) or n in unit['symbols'] or n in own: continue
+        args = pieces(x[c.end():close(x, c.end())])
+        if n in defined and not any(text.get(a.split()[-1]) == 'getelementptr' for a in args[:2]): continue   # what a class calls of its own bases
+        ns = re.search(r'@(ns_\w+)@', n); out.append((ns.group(1) if ns else own.get(bare(DEFINE.match(lines[0]).group(2)), '*'), re.match(r'\?(\w+)@', n).group(1)))
+    return out
+
+
 def outside(head):
     """The declaration for a function's definition, from the definition's first line."""
     m = DEFINE.match(head); end = close(head, m.end()) + 1; before = re.sub(r'\b(?:linkonce_odr|weak_odr|linkonce|weak|internal|private|available_externally) ', '', head[:end])
@@ -236,7 +251,7 @@ def outside(head):
 def fix(ir, unit, facts, told=lambda *x: None):
     """The code of one file with its calls mended. facts: this file's part of registers.json, and of tables.json as 'tables'. told(what, function, called) hears about every place that needed it."""
     names = {k: ([v] if isinstance(v, str) else v) for k, v in unit['symbols'].items()}; names.update({f['symbol']: [f['address']] for f in unit['functions']}); own = {f['symbol']: f['address'] for f in unit['functions']}
-    lines = ir.split('\n'); out = []; declare = {}; i = 0; moved = set()
+    lines = ir.split('\n'); out = []; declare = {}; i = 0; moved = set(); defined = {bare(m.group(2)) for m in map(DEFINE.match, lines) if m}
     while i < len(lines):
         m = DEFINE.match(lines[i])
         if not m: out.append(lines[i]); i += 1; continue
@@ -245,6 +260,7 @@ def fix(ir, unit, facts, told=lambda *x: None):
         n = bare(m.group(2))
         if n not in own and isinstance(unit['symbols'].get(n), str) and n[:4] not in ('??_7', '??_R'):   # Visual C++ calls this one where the game has it, so nobody ever compared the body the source gives it
             out.append(outside(lines[i])); told('outside', n, None); i = j + 1; continue
+        for x in through(lines[i:j], unit, own, defined): told('through', *x)
         new, more = function(lines[i:j], own.get(bare(m.group(2))), facts, names, told); declare.update(more)
         if new is not lines and new[0] != lines[i]: moved.add(m.group(2))
         out += new; i = j

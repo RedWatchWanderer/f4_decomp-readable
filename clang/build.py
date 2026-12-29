@@ -30,6 +30,7 @@ CLANG = shutil.which('clang-cl') or shutil.which('clang') or 'C:/Program Files/L
 SAFE = ['-fwrapv', '-fno-delete-null-pointer-checks', '-fno-strict-return', '-fno-strict-aliasing', '-fno-finite-loops', '-fcheck-new']
 LOCAL = re.compile(r'(?m)^(  %.* = alloca )(.*), align (\d+)$')
 COUNT = re.compile(r'(?m)^(  (%[\w.]+) = getelementptr inbounds i8, ptr %[\w.]+, i64 -\d+\n)  %([\w.]+) = load i64, ptr \2, align \d+$(?=\n  %delete\.end)')
+BOOL = re.compile(r'(?m)^(  %[\w.$-]+ = load (?:atomic )?(?:volatile )?i8, .*?)(?:, !range !\d+)?(?:, !noundef !\d+)?\n  (%loadedv\d*) = trunc (?:nuw )?i8 (%[\w.$-]+) to i1$')
 ARRAY = re.compile(r'\b(?:extern|static)\b[^;(){}=]*\[[^;(){}=]*\]\s*(?=;)')
 LINE = re.compile(r'(?m)^[ \t]*#[ \t]*line\b')
 CLASH = re.compile(r"(?:conflicting types for|(?:re)?declaration of|redefinition of|functions that differ only in their return type cannot be overloaded) ?'(\w+)'")   # part() did not see it: the other one is in a header, or data
@@ -109,6 +110,7 @@ def mend_code(path, u, facts):
     import calls; code = path.read_bytes().decode('latin-1'); said = set()
     code = calls.fix(code, u, facts or dict(needs={}, calls={}, results={}), lambda *x: said.add(x))
     code = COUNT.sub(r'\1  %f4n.\3 = load i32, ptr \2, align 4\n  %\3 = sext i32 %f4n.\3 to i64', code)   # Visual C++ writes and reads the number of elements in front of an array as an int; the rest of its place is not set
+    code = BOOL.sub(r'\1\n  \2 = icmp ne i8 \3, 0', code)   # Visual C++ takes any byte but 0 for true; Clang looks at the lowest bit, and some bytes the source calls bool hold more, such as the first letter of a name
     path.write_bytes(LOCAL.sub(locals_, code).encode('latin-1')); return said
 
 
@@ -145,6 +147,43 @@ def based(text, names):
             edits.append((m.start(3) + 1, m.start(3) + 1, ' public %s%s,' % (base, args)) if m.group(3) else (m.end() - 1, m.end() - 1, ': public %s%s ' % (base, args)))
         for a, b, x in sorted(edits, reverse=True): text = text[:a] + x + text[b:]
     return text
+
+
+def before(t, i):
+    """Where the expression that ends before i starts: names joined by . -> and ::, with their brackets; None when it does not end in a name, an index or a cast to a reference."""
+    if not re.search(r'[\w\]]\s*$|\b\w+_cast\s*<[^<>()]*&\s*>\s*\([^()]*\)\s*$', t[max(0, i - 200):i]): return None
+    while True:
+        while t[i - 1].isspace(): i -= 1
+        while t[i - 1] in ')]':   # the brackets, and after them the name in front
+            depth = 0
+            while True:
+                i -= 1; depth += (t[i] in ')]') - (t[i] in '([')
+                if not depth: break
+            if t[i] == '(': break   # in front of these there can be a cast: (float)(a)->b
+        if t[i - 1] == '>' and t[i - 2] != '-':   # static_cast<A*>(b)
+            depth = 0
+            while True:
+                i -= 1; depth += (t[i] == '>') - (t[i] == '<')
+                if not depth: break
+        n = re.search(r'\w*$', t[max(0, i - 200):i]).group(); i -= len(n)
+        if n in ('return', 'if', 'while', 'case', 'else', 'throw'): return i + len(n) + (t[i + len(n)] == ' ')
+        m = re.search(r'(?:\.|->|::)\s*$', t[max(0, i - 40):i])
+        if not m: return i
+        i -= len(m.group())
+
+
+def through(text, facts):
+    """Calls through the object's own table that Clang would settle by itself (calls.py's through() says why): (&(a.b))->f() leaves a.b's class open. facts: {place: [method]}"""
+    parts = re.split(r'(?m)^(?=// @f4 0x)', text)
+    for k, p in enumerate(parts):
+        names = {n for place, own in facts.items() if place == '*' or re.search(r'\b%s\b' % place, p) or len(parts) == 1 for n in own}
+        if not names: continue
+        flat = HIDE.sub(lambda m: re.sub(r'[^\n]', ' ', m.group()), p)
+        for m in sorted(re.finditer(r'\.\s*(?:%s)\s*\(' % '|'.join(sorted(names)), flat), key=lambda m: -m.start()):
+            i = before(flat, m.start())
+            if i is not None and i < m.start(): p = p[:i] + '(&(' + p[i:m.start()] + '))->' + p[m.start() + 1:]
+        parts[k] = p
+    return ''.join(parts)
 
 
 def headers(root, inc, system, facts):
@@ -406,6 +445,7 @@ def main():
     if a.target == 'windows' and Path(a.tables).exists():   # tables.py: arguments of calls through tables
         for source, own in json.loads(Path(a.tables).read_text()).items(): facts.setdefault(source, dict(needs={}, calls={}, results={}))['tables'] = own
     shapes = json.loads((ROOT / 'clang/layouts.json').read_text()) if (ROOT / 'clang/layouts.json').exists() else {}
+    tables = json.loads((ROOT / 'clang/through.json').read_text()) if (ROOT / 'clang/through.json').exists() else {}
     import msvc; root = Path(a.source).resolve(); var, folder, _, sdk = msvc.COMPILERS['vs2012']; native = a.target == 'linux'; system = []
     ahead = {n for p in (root / 'include').rglob('*') if p.is_file() for n in FORWARD.findall(p.read_bytes().decode('latin-1'))} if native else set()
     def tails(t):
@@ -440,7 +480,7 @@ def main():
             """(functions compiled, {address: first error}) of one file"""
             src = root / u['source']
             source = src.read_bytes().decode('latin-1')
-            if not native: source = based(source, shapes.get(u['source'], []))
+            if not native: source = based(through(source, tables.get(u['source'], {})), shapes.get(u['source'], []))
             if not native and 'nianimation' in src.parts:
                 source = animation_keys(src, source)
             if not native and 'interface' in src.parts and 'DisplayObject' in source:
