@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include <new>
 #include <string.h>
@@ -1078,7 +1079,6 @@ public:
     NonActorMagicCaster() throw();
     unsigned char unknown060[0x10];
 };
-class MagicTarget { public: virtual ~MagicTarget(); unsigned char unknown008[0x10]; };
 class ActiveEffectList { public: void Load(BGSLoadFormBuffer* apLoadGameBuffer); unsigned char unknown000[0x20]; };
 class NonActorMagicTarget : public BSExtraData, public MagicTarget
 {

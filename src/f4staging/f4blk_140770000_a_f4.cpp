@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140770000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -24,16 +25,6 @@ class BSPointerHandle
 {
 public:
     Handle m_handle;
-};
-
-// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
 };
 
 // src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)

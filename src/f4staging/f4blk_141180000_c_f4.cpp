@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141180000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -121,16 +122,6 @@ public:
 
     ActorStance() {}
     ActorStance(unsigned char aucStance, const ActorStance& arStance) : ucStance(aucStance), ucStanceModifier(arStance.ucStanceModifier), bMirrored(arStance.bMirrored) {}
-};
-
-// src: PC_PDB_2019 MagicTarget (its members are not used here)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostCheckDispelList;
-    bool bUnk10;
 };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -766,15 +757,6 @@ public:
     uint64_t unk0f8;
     uint64_t unk100;
     uint64_t unk108;
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
 };
 
 class IMovementState

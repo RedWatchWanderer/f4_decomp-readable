@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f70000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -266,15 +267,6 @@ public:
     unsigned short usRefScale;                                                     // +108
     unsigned char eModelState;                                                     // +10A
     bool bPredestroyed;                                                            // +10B
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pUnknown08;          // +08 meaning unknown
-    unsigned char ucUnknown10;  // +10 meaning unknown
 };
 
 class ActorState
@@ -884,16 +876,6 @@ public:
     // src: PC_PDB_2019 (spExtraList, the reference's extra data)
     ExtraDataList* spExtraList;             // 100
     uint64_t unk108;                        // 108
-};
-
-// src: RTTI (MagicTarget: Actor base sub-object at 110, 0x18 bytes)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;                         // 08
-    uint64_t unk10;                         // 10
 };
 
 // src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)

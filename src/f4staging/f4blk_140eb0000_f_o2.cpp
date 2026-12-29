@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140eb0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <float.h>
 #include <intrin.h>
 #include "NiRefObject.h"
@@ -224,13 +225,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventS
                       public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
                       public IAnimationGraphManagerHolder {
     unsigned char referenceData[0x110 - 0x50];
-};
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-private:
-    unsigned char targetState[0x10];
 };
 struct IMovementInterface { virtual ~IMovementInterface(); };
 struct IMovementState : IMovementInterface {};

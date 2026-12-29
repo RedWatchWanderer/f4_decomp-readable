@@ -4,6 +4,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "ActorState.h"
@@ -749,13 +750,6 @@ class QuestTarget
 {
 public:
     uint8_t unknown000[0x8];
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint8_t unknown008[0x10];
 };
 
 // IMovementInterface::~IMovementInterface (0x1424ef0d0, COMDAT-folded base destructor).

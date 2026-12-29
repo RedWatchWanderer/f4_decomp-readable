@@ -1,5 +1,6 @@
 // src: PC_PDB_2019 0x140dfde80
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -347,14 +348,6 @@ public:
     uint16_t usRefScale;
     uint8_t eModelState;
     bool bPredestroyed;
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;
-    uint8_t ucFlags;
 };
 
 class IMovementState {

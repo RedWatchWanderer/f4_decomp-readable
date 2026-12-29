@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e70000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSFaceGenAnimationData.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -306,13 +307,6 @@ public:
     uint8_t pad0f8[0x100 - 0xf8];
     ExtraDataList* pExtraList;           // 100
     uint8_t pad108[0x110 - 0x108];
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    uint8_t pad08[0x18 - 0x8];
 };
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -815,14 +809,6 @@ enum SIT_SLEEP_STATE {
     kWaitingForSleepAnimation,
     kSleeping,
     kWantToWake
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-private:
-    char targetData[0x10];
 };
 
 class ActorState {

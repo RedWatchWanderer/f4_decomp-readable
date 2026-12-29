@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140710000_b_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <math.h>
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -348,16 +349,6 @@ public:
     uint16_t usRefScale;                    // 108
     uint8_t eModelState;                    // 10a
     bool bPredestroyed;                     // 10b
-};
-
-// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk08;             // 08
-    uint64_t unk10;             // 10
 };
 
 // src: PC_PDB_2019 (SIT_SLEEP_STATE, the type Actor::DoGetSitSleepState answers with)

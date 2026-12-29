@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1411e0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <float.h>
@@ -48,14 +49,6 @@ private:
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
     uint8_t referenceData[0xe0];
-};
-
-class MagicTarget {
-protected:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t magicTargetData[0x10];
 };
 
 template <class T>

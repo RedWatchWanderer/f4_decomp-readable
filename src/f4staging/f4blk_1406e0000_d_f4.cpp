@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1406e0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -930,13 +931,6 @@ public:
     char pad30[0xE0 - 0x30];
     TESBoundObject* pObjectReference;
     char pade8[0x110 - 0xE8];
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    char pad08[0x10];
 };
 
 class ActorState

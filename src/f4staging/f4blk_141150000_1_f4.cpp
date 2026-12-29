@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141150000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -81,17 +82,6 @@ public:
     uint64_t unkf8;                     // f8
     uint64_t unk100;                    // 100
     uint64_t unk108;                    // 108
-};
-
-// src: RTTI (MagicTarget)
-// src: modding-community layout (the members)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;        // 08
-    uint8_t ucFlags;                    // 10
 };
 
 // src: RTTI (ActorState)

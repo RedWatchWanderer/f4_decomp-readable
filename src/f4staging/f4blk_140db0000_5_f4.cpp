@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140db0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -160,15 +161,6 @@ public:
     bool bPredestroyed;                          // +10B
 };
 
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;  // +08 guess
-    unsigned char ucFlags;        // +10 guess
-};
 
 class ActorState
 {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405a0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include <new>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -672,14 +673,6 @@ public:
     uint16_t usRefScale;
     uint8_t eModelState;
     bool bPredestroyed;
-};
-
-class MagicTarget {
-public:
-    virtual ~MagicTarget();
-
-    void* pPostUpdateDispelList;
-    uint8_t ucFlags;
 };
 
 class IMovementState {

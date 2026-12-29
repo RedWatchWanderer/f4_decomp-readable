@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140db0000_1_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -432,16 +433,6 @@ public:
     uint8_t unknown030[0x90];
     OBJ_REFR data;  // C0
     uint8_t unknown0F0[0x20];
-};
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x18)
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-private:
-    uint8_t unknown008[0x10];
 };
 
 // src: PDB 1.10.155 (the destructor in slot 0, DoGetMovementSpeed in slot 5, DoGetSprinting in slot 31,

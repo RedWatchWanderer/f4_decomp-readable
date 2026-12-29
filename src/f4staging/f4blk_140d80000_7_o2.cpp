@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d80000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "MagicTarget.h"
 
 
 // @f4 0x140d87060
@@ -346,13 +347,6 @@ class TESObjectREFR : public TESForm, public IAnimationGraphManagerHolder
 {
 public:
     char cPad50[0x110 - 0x50];
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    char cPad08[0x18 - 0x08];
 };
 
 class IMovementState

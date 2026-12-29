@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIREFOBJECTCTOR_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "MagicTarget.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -189,15 +190,6 @@ public:
     std::aligned_storage<0x90, 8>::type ReferenceData;   // +0x030
     OBJ_REFR data;                                       // +0x0c0
     std::aligned_storage<0x28, 8>::type MoveData;        // +0x0e8
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    uint64_t unk008;
-    uint64_t unk010;
 };
 
 class IMovementState
