@@ -14,6 +14,7 @@ class bhkCharacterController;
 class AIProcess;
 
 // Slot 0 is the virtual destructor; AsReference is slot 0x33, GetFormEditorID slot 0x3A.
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -76,7 +77,7 @@ public:
     virtual void GetFormEditorIDLength();
     virtual const char* GetFormEditorID() const;
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -93,13 +94,14 @@ public:
     AIProcess* GetCurrentProcess() const { return *reinterpret_cast<AIProcess* const*>(reinterpret_cast<const uint8_t*>(this) + 0x300); }
 };
 
+class ScrapHeap;
 class BGSLoadGameBuffer {
 public:
     BGSLoadGameBuffer();
     virtual ~BGSLoadGameBuffer();
 
     void* Buffer_pBuffer;
-    void* Buffer_pScrapHeap;
+    ScrapHeap* Buffer_pScrapHeap;
     void* unk18;
     void* unk20;
 };
@@ -110,7 +112,7 @@ public:
 
     void* unk00;
     void* unk08;
-    void* pForm;
+    TESForm* pForm;
     void* unk18;
     void* unk20;
 };

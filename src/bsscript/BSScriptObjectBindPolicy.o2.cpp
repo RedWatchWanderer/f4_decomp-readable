@@ -10336,10 +10336,11 @@ namespace BSScript
     }
 }
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* pScrapHeap;       // 0x00
+    ScrapHeap* pScrapHeap;       // 0x00
     void* pBuffer;          // 0x08
     uint32_t uiCapacity;    // 0x10
 };
@@ -11784,9 +11785,10 @@ void PointerKeyMap::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_B
 
 // @f4 0x1426e84a0
 namespace ns_BSScrapArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSScriptObjectBindPolicy {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    const void* vtable;
+    const ScrapHeap* vtable;
     void* owner;
     uint32_t scratch;
 };

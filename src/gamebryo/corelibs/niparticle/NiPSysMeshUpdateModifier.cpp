@@ -152,6 +152,7 @@ public:
 };
 
 // src: RTTI (.?AVNiPSysMeshUpdateModifier@@); fields from this function
+class NiParticleSystem;
 class NiPSysMeshUpdateModifier {
 public:
     virtual ~NiPSysMeshUpdateModifier();
@@ -159,7 +160,7 @@ public:
     void* unk08;
     void* m_kName_pData;
     void* unk18;
-    void* m_pkTarget;
+    NiParticleSystem* m_pkTarget;
     void* unk28;
     void* unk30;
     NiAVObjectMesh** meshes;  // 38 (array storage)
@@ -417,6 +418,7 @@ public:
 };
 
 // src: RTTI (.?AVNiPSysMeshUpdateModifier@@); fields from this function
+class NiParticleSystem;
 class NiPSysMeshUpdateModifier {
 public:
     virtual ~NiPSysMeshUpdateModifier();
@@ -424,7 +426,7 @@ public:
     void* unk08;
     void* m_kName_pData;
     void* unk18;
-    void* m_pkTarget;
+    NiParticleSystem* m_pkTarget;
     void* unk28;
     void* unk30;
     NiAVObjectMesh** meshes;  // 38 (array storage)

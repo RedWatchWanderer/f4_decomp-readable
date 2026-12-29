@@ -38,9 +38,10 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
     }
     unsigned __int64 Key() const { return static_cast<unsigned __int64>(mesh->GetID() << 16) | triangle; }
 };
+class ScrapHeap;
 class BSScrapArrayAllocator {
   public:
-    void *heap;
+    ScrapHeap* heap;
     void *data;
     unsigned capacity;
     void *GetData() const { return data; }

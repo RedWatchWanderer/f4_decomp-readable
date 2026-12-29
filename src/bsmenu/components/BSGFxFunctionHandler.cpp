@@ -336,9 +336,10 @@ extern "C" void BSGFxFunctionHandler_ClearFunctionHandler(void* self);
 extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
 
+class BSGFxFunctionHandler;
 struct BSGFxFunctionBase {
     void* vtable;
-    void* pHandler_pObject;
+    BSGFxFunctionHandler* pHandler_pObject;
     uint64_t FuncName_pData;
 };
 

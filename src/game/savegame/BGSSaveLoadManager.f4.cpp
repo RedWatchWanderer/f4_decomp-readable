@@ -1610,11 +1610,12 @@ void lambda_5e6a89b4fd22cafb97abff21b4cdf78a::operator()(
 
 // @f4 0x140cf5880
 namespace ns_TESObjectCELL_ForEachReference_lambda_50a8b7ee {
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
-    void* pSourceFiles;               // +08
+    TESFileArray* pSourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short usInGameFormFlags; // +18
@@ -1854,6 +1855,9 @@ struct lambda_50a8b7ee28d5089266454c6919cbed2f
 {
 };
 
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -1867,11 +1871,11 @@ public:
     unsigned char cCellState;                   // +44
     bool bAutoWaterLoaded;                      // +45
     bool bCellDetached;                         // +46
-    void* spExtraList;                          // +48
-    void* pCellData;                            // +50
-    void* pCellLand;                            // +58
+    ExtraDataList* spExtraList;                          // +48
+    INTERIOR_DATA* pCellData;                            // +50
+    TESObjectLAND* pCellLand;                            // +58
     float fWaterHeight;                         // +60
-    void* pNavMeshes;                           // +68
+    NavMeshArray* pNavMeshes;                           // +68
     BSTArray<TESObjectREFR*> ReferencesA;       // +70
     void* spAutoWater;                          // +88
     uint64_t uiUnknown90;                         // +90, WaterSet (meaning unknown)

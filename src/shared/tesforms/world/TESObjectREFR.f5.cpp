@@ -82,6 +82,7 @@ public:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 
+class TESFileArray;
 class TESForm {
 public:
     V10(0) V10(1)
@@ -115,7 +116,7 @@ public:
     bool IsFlag23() const { return (iFormFlags >> 23) & 1; }
     bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
 
-    void *pad08;
+    TESFileArray* pad08;
     unsigned iFormFlags;
     unsigned iFormID;
     char pad18[2];
@@ -782,6 +783,7 @@ public:
 
 class lambda_d0eca7524bd4f51b826874015cd14ae7;
 
+class LOADED_REF_DATA;
 class TESObjectREFR : public TESForm
 {
 public:
@@ -822,7 +824,7 @@ public:
     uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0;
     class TESObjectCELL* pParentCell;    // b8
     OBJ_REFR data;                       // c0
-    void* pLoadedData;                   // f0
+    LOADED_REF_DATA* pLoadedData;                   // f0
     BGSInventoryList* pInventoryList;    // f8
     ExtraDataList* spExtraList;          // 100
 };
@@ -1196,6 +1198,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -1341,7 +1344,7 @@ public:
     virtual void Unk458();
     virtual NiAVObject* Get3D() const;
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -1374,6 +1377,8 @@ struct OBJ_REFR
 };
 
 // src: PC_PDB_2019 (TESObjectREFR)
+class TESObjectCELL;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public TESObjectREFRBases, public IKeywordFormBase
 {
 public:
@@ -1386,11 +1391,11 @@ protected:
 
 public:
     char pad058[0x60];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     OBJ_REFR data;
     char pad0e8[0x8];
     LOADED_REF_DATA* pLoadedData;
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
     BSTSmartPointer<ExtraDataList> spExtraList;
 };
 
@@ -1630,10 +1635,11 @@ struct NiAVObject : NiObjectNET
     char transform[0x6c];
     float scale;
 };
+class NiCamera;
 struct NiUpdateData
 {
     float time;
-    void* camera;
+    NiCamera* camera;
     unsigned flags, renderObjects, fadeNodeDepth;
     NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };

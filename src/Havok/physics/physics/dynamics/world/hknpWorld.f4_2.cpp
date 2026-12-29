@@ -1217,6 +1217,7 @@ public:
     void activateMarkedIslands(bool force);
 };
 
+class hknpBodyManager;
 class hknpMotionManager
 {
 public:
@@ -1224,7 +1225,7 @@ public:
     void initializeMotion(hknpMotion* __restrict motion, const hknpMotionCinfo& motionCinfo, const hknpSpaceSplitter& spaceSplitter) const;
     void addActiveMotion(hknpMotion& motion, hknpMotionId motionId);
 
-    void* m_pad0;
+    hknpBodyManager* m_pad0;
     hkArray<hknpMotion> m_motions;
     char m_pad18[0x30];
 };

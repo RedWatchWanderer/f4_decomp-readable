@@ -236,12 +236,13 @@ class BGSProcedureCleanUpContext {
 public:
   Actor &rActor;
 };
+class BGSProcedureTravelExecState;
 class BGSProcedureUseWeaponExecState {
 public:
   virtual void CleanUp(BGSProcedureCleanUpContext &);
   void *eventSink;
   const void *pLocation, *pTargetLocation;
-  void *pTravelExecState;
+  BGSProcedureTravelExecState* pTravelExecState;
   TESBoundObject *pWeaponObject;
   unsigned uiWeaponType;
   ObjectHandle hAttacker, hAttackTarget;

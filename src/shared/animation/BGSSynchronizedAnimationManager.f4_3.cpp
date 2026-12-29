@@ -243,9 +243,10 @@ struct GraphInfo {
   SubgraphIdentifier id;
   unsigned __int64 flags;
 };
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *heap;
+  ScrapHeap* heap;
   GraphInfo *data;
   unsigned capacity;
 };
@@ -346,6 +347,7 @@ struct BGSBehaviorRootData {
 };
 
 // The scrap-heap block of a BSScrapArray.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
@@ -353,7 +355,7 @@ public:
     // src: PC_PDB_2019 0x141b114b0
     void Deallocate();
 
-    void* heap;
+    ScrapHeap* heap;
     void* data;
     uint32_t capacity;
 };

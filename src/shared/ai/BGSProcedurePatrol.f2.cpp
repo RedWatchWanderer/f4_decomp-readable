@@ -1159,12 +1159,13 @@ public:
   unsigned char flags;
   bool Repeatable() const { return (flags >> 1) & 1; }
 };
+class TESQuest;
 struct BGSProcessParams {
   struct Actor {
     char actorData[0x300];
     void *process;
   } *actor;
-  void *procedure;
+  TESQuest* procedure;
   BGSPackageDataList *packageData;
 };
 struct PatrolExecState {

@@ -632,6 +632,7 @@ public:
     bool bFinished;
 };
 
+class WorkshopMenuGeometry;
 class WorkshopMenu
     : public GameMenuBase
     , public BSTEventSink<UserEventEnabledEvent>
@@ -661,7 +662,7 @@ public:
     unsigned char pad_0100[0x208];
     BSTInterpolator<float, EaseOutInterpolator, GetCurrentPositionFunctor> UpDownGlassAnimationInterpolator;
     BSTInterpolator<float, EaseOutInterpolator, GetCurrentPositionFunctor> LeftRightGlassAnimationInterpolator[4];
-    void* spDisplayGeometry;
+    WorkshopMenuGeometry* spDisplayGeometry;
     BSFixedString DPadInput;
     BGSListForm IncludeList;
     BGSListForm ExcludeList;

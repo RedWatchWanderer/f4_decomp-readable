@@ -91,6 +91,7 @@ struct hknpCollisionQueryContext
 };
 
 // src: PDB 1.10.155
+class hkRefCountedProperties;
 struct __declspec(align(16)) hknpShape : hkReferencedObject
 {
     unsigned short m_flags;
@@ -98,7 +99,7 @@ struct __declspec(align(16)) hknpShape : hkReferencedObject
     unsigned char m_dispatchType;
     float m_convexRadius;
     unsigned __int64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 
     virtual int getType() const;
 };

@@ -75,13 +75,14 @@ public:
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
     void* storage[7];
 };
+class TESConditionItem;
 class TESCondition
 {
 public:
     TESCondition() throw();
     void Load(TESFile* file);
     bool IsEmpty() const { return pHead == nullptr; }
-    void* pHead;
+    TESConditionItem* pHead;
 };
 class ContainerItemExtra
 {
@@ -338,13 +339,14 @@ public:
     unsigned GetEventMemberIndex(unsigned event, unsigned member) const;
 };
 
+class TESQuest;
 class BGSBaseAlias
 {
 public:
     virtual ~BGSBaseAlias();
     virtual bool Load(TESFile* apFile);
     BSFixedString cAliasName;             // 0x08
-    void* pOwnerQuest;                    // 0x10
+    TESQuest* pOwnerQuest;                    // 0x10
     unsigned uiAliasID;                   // 0x18
     unsigned uiFlags;                     // 0x1c
     unsigned short sFillType;             // 0x20

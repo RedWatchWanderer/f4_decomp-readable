@@ -515,10 +515,11 @@ void CombatBehaviorController::Abort()
 
 // @f4 0x1410bfbb0
 namespace ns_CombatBehaviorController_AbortThreads {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate() throw();
-    void* heap;
+    ScrapHeap* heap;
     void** data;
     uint32_t capacity;
 };
@@ -779,13 +780,14 @@ public:
     T& operator[](unsigned int index) const { return begin()[index]; }
 };
 
+class CombatController;
 class CombatBehaviorController {
 public:
     unsigned __int64 unk00, unk08, unk10, unk18, unk20, unk28;
     BSTArray<CombatBehaviorThread*> ThreadArray;
     BSTArray<CombatBehaviorThread*> CurrentThreadStack;
     CombatBehaviorThread* pDefaultThread;
-    void* pCombatController;
+    CombatController* pCombatController;
     unsigned int uiNextThreadID;
     CombatBehaviorThread* GetThread(unsigned int auiThreadID) const;
 };
@@ -1142,11 +1144,12 @@ struct BGSSaveLoadFormHeader
 #pragma pack(pop)
 
 // src: PC_PDB_2019 0x1410c03c0
+class TESForm;
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 public:
     BGSSaveLoadFormHeader Header; // 18
-    void* pForm;                  // 28
+    TESForm* pForm;                  // 28
 };
 
 // src: PDB 1.10.155
@@ -1235,6 +1238,7 @@ static ScatterCursor tableEnd(const ResourceScatterMap* table)
 }
 
 // src: PC_PDB_2019 0x1410c03c0
+class CombatController;
 class CombatBehaviorController
 {
 public:
@@ -1244,7 +1248,7 @@ public:
     BSTArray<CombatBehaviorThread*, BSTArrayHeapAllocator> ThreadArray;         // 30
     BSTArray<CombatBehaviorThread*, BSTArrayHeapAllocator> CurrentThreadStack;// 48
     CombatBehaviorThread* pDefaultThread;                             // 60
-    void* pCombatController;                                          // 68
+    CombatController* pCombatController;                                          // 68
     uint32_t uiNextThreadID;                                          // 70
 };
 
@@ -1343,6 +1347,7 @@ class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * 
 };
 
 // The allocator of a scratch array: the block comes from the thread's scratch heap.
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -1350,7 +1355,7 @@ public:
     void* GetData() const { return m_data; }
 
 private:
-    void*    m_heap;                        // 0x00
+    ScrapHeap*    m_heap;                        // 0x00
     void*    m_data;                        // 0x08
     uint32_t m_capacity;                    // 0x10
     uint32_t pad;                           // 0x14
@@ -3168,10 +3173,11 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorResource(void* apA
 // @f4 0x1410c2310
 namespace ns_BSTArray_CombatBehaviorThread_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

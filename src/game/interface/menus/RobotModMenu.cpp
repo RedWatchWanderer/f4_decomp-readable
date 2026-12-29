@@ -1591,9 +1591,10 @@ struct ConditionCheckParams {
     ConditionCheckParams(TESObjectREFR*, TESObjectREFR*, const TESForm*);
     char data[0x70];
 };
+class TESConditionItem;
 class TESCondition {
 public:
-    void* head;
+    TESConditionItem* head;
     bool IsTrueForAllButFunction(ConditionCheckParams&, unsigned) const;
 };
 class BGSConstructibleObject : public TESForm {
@@ -2696,10 +2697,11 @@ public:
     static bool HandleEntryPoint(ENTRY_POINT, Actor*, ...);
 };
 
+class ActorValueInfo;
 class ActorValue {
 public:
     char pad0[0xa8];
-    void* damageType;
+    ActorValueInfo* damageType;
 };
 
 

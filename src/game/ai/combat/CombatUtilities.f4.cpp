@@ -213,6 +213,7 @@ class hknpBSWorld : public hknpWorld
 
 
 
+class hknpCollisionFilter;
 struct hknpRayCastQuery
 {
     hknpRayCastQuery()
@@ -225,7 +226,7 @@ struct hknpRayCastQuery
         uiUnknown50 = 0;
     }
 
-    void* pUnknown00;            // meaning unknown
+    hknpCollisionFilter* pUnknown00;            // meaning unknown
     hknpMaterialId materialId;       // name is a guess from the invalid value
     hkUint32 uiFilterInfo;       // set from the CFilter argument
     hkUint64 uiUnknown10;        // meaning unknown
@@ -523,9 +524,10 @@ public:
     char data[48];
 };
 
+class BSNavmesh;
 struct BSFastNavmeshEdgeLocation
 {
-    void* pNavmesh;             // 0x00
+    BSNavmesh* pNavmesh;             // 0x00
     unsigned short usTriangle;  // 0x08
     char pad0a[0x0e];
     NiPoint3 Location;          // 0x18
@@ -1514,11 +1516,12 @@ public:
     int8_t cData2CF;  // +0x2CF
 };
 
+class EquippedItemData;
 class EquippedItem {
 public:
     TESForm* pObject;
     uint8_t auiData08[0x18];
-    void* pData;  // +0x20
+    EquippedItemData* pData;  // +0x20
 };
 
 struct Unknown_Lambda {
@@ -1673,11 +1676,12 @@ public:
     int8_t cData2CF;  // +0x2CF
 };
 
+class EquippedItemData;
 class EquippedItem {
 public:
     TESForm* pObject;
     uint8_t auiData08[0x18];
-    void* pData;  // +0x20
+    EquippedItemData* pData;  // +0x20
 };
 
 struct Unknown_Lambda {

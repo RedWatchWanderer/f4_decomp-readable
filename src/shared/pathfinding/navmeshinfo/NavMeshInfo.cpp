@@ -358,9 +358,10 @@ void* BSCompressedNavmeshBounds_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_BSTArray_Add_NavMeshInfo {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 
@@ -425,10 +426,11 @@ uint32_t BSTSmartPointerBSPathingDoorBSTSmartPointerIntrusiveRefCountArrayScrap:
 // @f4 0x14074d860
 namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_Insert_NavMeshInfo {
 // src: RTTI (class name)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     uint32_t* data;             // 0x08
     uint32_t capacity;          // 0x10
 };

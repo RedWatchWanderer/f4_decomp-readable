@@ -477,6 +477,7 @@ public:
     }
 };
 
+class PathManagerImpl;
 class BSPathManager
 {
 public:
@@ -489,7 +490,7 @@ public:
     }
     bool BuildPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& spRequest, const BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount>& spQueue, bool bUnknown);
 
-    void* pImpl;
+    PathManagerImpl* pImpl;
     uint64_t UpdateTimer_iStartTime;
     uint64_t UpdateTimer_iTargetTime;
     uint8_t PerformanceTimer;

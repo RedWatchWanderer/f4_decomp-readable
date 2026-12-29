@@ -334,11 +334,12 @@ class ActiveEffect {
     char effectState[0x98];
     EffectSetting *QEffectSetting() const throw();
 };
+class ActorCause;
 struct SpawnData {
     BGSHazard *pHazard;
     TESObjectCELL *pCell;
     NiPoint3 Location, ImpactNormal, ForwardVector;
-    void *pActorCause;
+    ActorCause* pActorCause;
     float fDuration, fRadius, fMagnitude;
     bool bMustSpawn, bPersistent, bIgnoreRadiusCheck;
     SpawnData()

@@ -7060,13 +7060,14 @@ int Visitor::Workshop_RecalculateResourcesLinkedRefChildVisitor_operator_call(vo
 // @f4 0x14023d050
 namespace ns_Workshop_RequestStoreCallback_operator_call {
 // src: RTTI and modding community
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     bool IsCreated() const;
 
 private:
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -9394,10 +9395,11 @@ uint32_t PowerUtils_PowerGridPtrArray::BSTArray_PowerUtils_PowerGrid_BSTArrayHea
 // @f4 0x14023ec30
 namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };
@@ -11891,12 +11893,13 @@ void SlotPool::BSTObjectArena_ClearFront_bhkNPCollisionObject(bool releaseBlock)
 // @f4 0x140241470
 namespace ns_BSTObjectArena_ClearFront_PowerUtils {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc {
 public:
     // BSTObjectArenaScrapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)
     void BSTObjectArenaScrapAlloc_Deallocate(void* block);
 
-    void* heap;  // src: reasoned (8 bytes before the arena's fields)
+    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
 };
 
 // A stand-in for PowerUtils::GridSaveLoadData (12 bytes, read from the page size).  src: reasoned

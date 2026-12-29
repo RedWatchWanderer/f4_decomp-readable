@@ -1658,7 +1658,7 @@ public:
   char ProjectToLoadA[560];
   BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
   NiPointer<NiAVObject> spCloned3D;
-  void *spAttachDistant3DTask;
+  AttachDistant3DTask* spAttachDistant3DTask;
   unsigned int WaitCount;
   bool bQueuedAnimations;
   bool bQueuedSwapTextures;
@@ -1718,9 +1718,10 @@ template <unsigned N>
 class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void *heap;
+    ScrapHeap* heap;
     void *data;
     unsigned capacity;
     BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
@@ -2057,10 +2058,11 @@ public:
     T* pPtr;
 };
 
+class TESFileArray;
 class TESFileContainer
 {
 public:
-    void* pFiles;   // meaning unknown
+    TESFileArray* pFiles;   // meaning unknown
 };
 
 class TESForm

@@ -1350,6 +1350,7 @@ public:
     virtual uint32_t GetState();       // 0x348
 };
 
+class NiNode;
 class ActiveEffect
 {
 public:
@@ -1362,7 +1363,7 @@ public:
     bool ActiveEffect_IsCaster(TESForm* form);
 
     char pad08[0x40 - 0x8];
-    void* data;                 // 0x40
+    NiNode* data;                 // 0x40
     Actor* target;    // 0x48
 };
 
@@ -1640,12 +1641,13 @@ struct ActiveEffectReferenceEffectController;
 struct Entry;
 struct Node;
 
+class ActiveEffect;
 struct ActiveEffectReferenceEffectController
 {
     bool EffectShouldFaceTarget();
 
     uint8_t unknown000[0x8];
-    void* pEffect;
+    ActiveEffect* pEffect;
 };
 
 struct Entry

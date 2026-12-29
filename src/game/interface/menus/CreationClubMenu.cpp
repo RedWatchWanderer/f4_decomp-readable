@@ -4747,8 +4747,9 @@ struct GFxValue {
     bool IsManagedValue() const { return ((type >> 6) & 1) != 0; }
 };
 
+class ScrapHeap;
 struct BSScrapArrayAllocator {
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 

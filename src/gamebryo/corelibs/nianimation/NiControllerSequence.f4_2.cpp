@@ -690,7 +690,7 @@ public:
     float m_fWeightedLastTime;
     float m_fScaledTime;
     NiObjectNET* m_pkTarget;
-    void* m_spNext;
+    NiTimeController* m_spNext;
 };
 
 class NiTransformController : public NiTimeController {
@@ -727,6 +727,7 @@ public:
 
 class NiControllerManager;
 
+class NiStringPalette;
 class NiControllerSequence : public NiObject {
 public:
     NiControllerSequence(const BSFixedString& kName, unsigned int uiArraySize, unsigned int uiArrayGrowBy);
@@ -766,7 +767,7 @@ public:
     NiControllerSequence* m_pkPartnerSequence;
     BSFixedString m_kAccumRootName;
     NiAVObject* m_pkAccumRoot;
-    void* m_spDeprecatedStringPalette;
+    NiStringPalette* m_spDeprecatedStringPalette;
     short ssCurAnimNIdx;
     void* spAnimNotesA;
     unsigned short usNumNotes;

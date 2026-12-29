@@ -92,7 +92,7 @@ struct hkbNodeChildInfo
 {
     hkbNodeChildInfo() throw() : m_node(0), m_nodeInfo(0), m_word(0), m_flag(0), m_pad(0) {}
     hkbNode* m_node;
-    void* m_nodeInfo;
+    hkbNode* m_nodeInfo;
     uint16_t m_word;
     uint8_t m_flag;
     uint8_t m_pad;

@@ -14,8 +14,9 @@
 
 typedef __declspec(align(16)) NiPoint3A AlignedPoint;
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-  void *arena;
+  ScrapHeap* arena;
 };
 // The base constructor receives the arena at the start of the tree.
 extern void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAlloc *self);

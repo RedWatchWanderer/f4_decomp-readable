@@ -1263,6 +1263,8 @@ namespace ns_BSLightingShaderMaterialEnvmap_GetTextures {
 class NiSourceTexture;
 
 // src: RTTI (.?AVBSLightingShaderMaterialBase@@); texture fields from GetTextures, names from the modding community
+class NiTexture;
+class BSTextureSet;
 class BSLightingShaderMaterialBase {
 public:
     virtual ~BSLightingShaderMaterialBase();
@@ -1297,9 +1299,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* spLookupTexture_m_pObject;
+    NiTexture* spLookupTexture_m_pObject;
     void* unk70;
-    void* spTextureSet_m_pObject;
+    BSTextureSet* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -2237,6 +2239,8 @@ namespace ns_BSLightingShaderMaterialEye_GetTextures {
 class NiSourceTexture;
 
 // src: RTTI (.?AVBSLightingShaderMaterialBase@@); texture fields from GetTextures, names from the modding community
+class NiTexture;
+class BSTextureSet;
 class BSLightingShaderMaterialBase {
 public:
     virtual ~BSLightingShaderMaterialBase();
@@ -2271,9 +2275,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* spLookupTexture_m_pObject;
+    NiTexture* spLookupTexture_m_pObject;
     void* unk70;
-    void* spTextureSet_m_pObject;
+    BSTextureSet* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -3362,6 +3366,8 @@ namespace ns_BSLightingShaderMaterialGlowmap_GetTextures {
 class NiSourceTexture;
 
 // src: RTTI (.?AVBSLightingShaderMaterialBase@@); texture fields from GetTextures, names from the modding community
+class NiTexture;
+class BSTextureSet;
 class BSLightingShaderMaterialBase {
 public:
     virtual ~BSLightingShaderMaterialBase();
@@ -3396,9 +3402,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* spLookupTexture_m_pObject;
+    NiTexture* spLookupTexture_m_pObject;
     void* unk70;
-    void* spTextureSet_m_pObject;
+    BSTextureSet* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -4209,6 +4215,8 @@ namespace ns_BSLightingShaderMaterialParallax_GetTextures {
 class NiSourceTexture;
 
 // src: RTTI (.?AVBSLightingShaderMaterialBase@@); texture fields from GetTextures, names from the modding community
+class NiTexture;
+class BSTextureSet;
 class BSLightingShaderMaterialBase {
 public:
     virtual ~BSLightingShaderMaterialBase();
@@ -4243,9 +4251,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* spLookupTexture_m_pObject;
+    NiTexture* spLookupTexture_m_pObject;
     void* unk70;
-    void* spTextureSet_m_pObject;
+    BSTextureSet* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -5151,6 +5159,8 @@ namespace ns_BSLightingShaderMaterialParallaxOcc_GetTextures {
 class NiSourceTexture;
 
 // src: RTTI (.?AVBSLightingShaderMaterialBase@@); texture fields from GetTextures, names from the modding community
+class NiTexture;
+class BSTextureSet;
 class BSLightingShaderMaterialBase {
 public:
     virtual ~BSLightingShaderMaterialBase();
@@ -5185,9 +5195,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* spLookupTexture_m_pObject;
+    NiTexture* spLookupTexture_m_pObject;
     void* unk70;
-    void* spTextureSet_m_pObject;
+    BSTextureSet* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -6163,6 +6173,8 @@ namespace ns_BSLightingShaderMaterialDismemberment_GetTextures {
 class NiSourceTexture;
 
 // src: RTTI (.?AVBSLightingShaderMaterialBase@@); texture fields from GetTextures, names from the modding community
+class NiTexture;
+class BSTextureSet;
 class BSLightingShaderMaterialBase {
 public:
     virtual ~BSLightingShaderMaterialBase();
@@ -6197,9 +6209,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* spLookupTexture_m_pObject;
+    NiTexture* spLookupTexture_m_pObject;
     void* unk70;
-    void* spTextureSet_m_pObject;
+    BSTextureSet* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -7178,6 +7190,8 @@ namespace ns_BSLightingShaderMaterialFace_GetTextures {
 class NiSourceTexture;
 
 // src: RTTI (.?AVBSLightingShaderMaterialBase@@); texture fields from GetTextures, names from the modding community
+class NiTexture;
+class BSTextureSet;
 class BSLightingShaderMaterialBase {
 public:
     virtual ~BSLightingShaderMaterialBase();
@@ -7212,9 +7226,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* spLookupTexture_m_pObject;
+    NiTexture* spLookupTexture_m_pObject;
     void* unk70;
-    void* spTextureSet_m_pObject;
+    BSTextureSet* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -7881,12 +7895,13 @@ struct __declspec(novtable) BSShaderMaterial {
     float uvTransforms[8];
     unsigned hash, id;
 };
+class BSTextureSet;
 struct __declspec(novtable) BSLightingShaderMaterialBase : BSShaderMaterial {
     BSLightingShaderMaterialBase();
     float specularColor[3];
     NiTexture* baseTextures[5];
     unsigned clampMode;
-    void* textureSet;
+    BSTextureSet* textureSet;
     float alpha, refraction, smoothness, specularScale, fresnel;
     float wetness[6];
     float lighting[4];
@@ -8773,6 +8788,8 @@ namespace ns_BSLightingShaderMaterialLODLandscape_GetTextures {
 class NiSourceTexture;
 
 // src: RTTI (.?AVBSLightingShaderMaterialBase@@); texture fields from GetTextures, names from the modding community
+class NiTexture;
+class BSTextureSet;
 class BSLightingShaderMaterialBase {
 public:
     virtual ~BSLightingShaderMaterialBase();
@@ -8807,9 +8824,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* spLookupTexture_m_pObject;
+    NiTexture* spLookupTexture_m_pObject;
     void* unk70;
-    void* spTextureSet_m_pObject;
+    BSTextureSet* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -9593,6 +9610,8 @@ namespace ns_BSLightingShaderMaterialMultiLayerParallax_GetTextures {
 class NiSourceTexture;
 
 // src: RTTI (.?AVBSLightingShaderMaterialBase@@); texture fields from GetTextures, names from the modding community
+class NiTexture;
+class BSTextureSet;
 class BSLightingShaderMaterialBase {
 public:
     virtual ~BSLightingShaderMaterialBase();
@@ -9627,9 +9646,9 @@ public:
     NiSourceTexture* normalTexture;              // 50
     NiSourceTexture* rimSoftLightingTexture;     // 58
     NiSourceTexture* smoothnessSpecMaskTexture;  // 60
-    void* spLookupTexture_m_pObject;
+    NiTexture* spLookupTexture_m_pObject;
     void* unk70;
-    void* spTextureSet_m_pObject;
+    BSTextureSet* spTextureSet_m_pObject;
     void* unk80;
     void* unk88;
     void* unk90;

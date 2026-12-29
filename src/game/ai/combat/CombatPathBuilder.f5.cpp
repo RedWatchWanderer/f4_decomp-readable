@@ -215,7 +215,7 @@ public:
 
 struct CombatPathingSearchPolicyStandard {
   CombatPathingRequest *pRequest;
-  void *pState;
+  CombatPathingRequest* pState;
   bool bReverse;
   bool bAllowExtraRaycasts;
   bool bUseCustomCost;

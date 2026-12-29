@@ -917,9 +917,10 @@ extern "C" void* MemoryManager_Allocate(char* pool, size_t size, unsigned int al
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* arena);
 extern "C" void std_unique_ptr_reset_BSTObjectArena_32(void* owner, void* ptr);
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* heap;
+    ScrapHeap* heap;
 };
 
 

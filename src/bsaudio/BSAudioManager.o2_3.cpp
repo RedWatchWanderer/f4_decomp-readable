@@ -112,6 +112,7 @@ template <class K, class V> struct AudioMap {
   struct Table : BSTScatterTableBase<Traits> {
   } table;
 };
+class BSAudioManagerThread;
 class BSAudioManager {
 protected:
   ~BSAudioManager() throw();
@@ -128,7 +129,7 @@ protected:
   SyncedPlaybackManager SyncManager;
   CachedSoundListType CachedSoundList;
   unsigned uiCurrentCacheSize, uiAudioThreadID;
-  void *pUpdateThread;
+  BSAudioManagerThread* pUpdateThread;
   unsigned uiAudioThreadSleepTime, uiAudioHWThread;
   struct {
     char settings[24];

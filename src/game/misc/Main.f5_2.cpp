@@ -628,14 +628,15 @@ public:
     NiNode* pSunBaseNode;   // 0x28
 };
 
+class BSGeometry;
 class Precipitation
 {
 public:
     static void RenderOcclusionMap();
 
     unsigned char pad_000[0x80];
-    void* pCurrentPrecip;   // 0x80
-    void* pLastPrecip;      // 0x88
+    BSGeometry* pCurrentPrecip;   // 0x80
+    BSGeometry* pLastPrecip;      // 0x88
 };
 
 // src: PC_PDB_2019 (Sky)
@@ -685,6 +686,7 @@ public:
 };
 
 // src: PC_PDB_2019 (SceneGraph)
+class BSCullingProcess;
 class SceneGraph
 {
 public:
@@ -759,9 +761,9 @@ public:
     virtual float GetNearDistance() const;   // slot 68 (+0x220)
 
     unsigned char pad_008[0x138];
-    void* pCamera;           // 0x140
+    NiCamera* pCamera;           // 0x140
     unsigned char pad_148[0x8];
-    void* pCullingProcess;   // 0x150
+    BSCullingProcess* pCullingProcess;   // 0x150
     unsigned char pad_158[0x4];
     float fCameraFOV;        // 0x15c
 };
@@ -1042,12 +1044,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();         // 00
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18

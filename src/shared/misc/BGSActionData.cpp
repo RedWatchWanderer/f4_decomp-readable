@@ -29,13 +29,14 @@ struct HandleRef {
 };
 
 // src: RTTI
+class BGSAction;
 class ActionInput {
 public:
     virtual ~ActionInput() throw();
     virtual void Execute() throw();
     HandleRef actor;      // 0x08
     HandleRef target;     // 0x10
-    void* action;
+    BGSAction* action;
     int priority;
     int value;
 };
@@ -177,12 +178,13 @@ struct NiPointerRef // src: PDB 1.10.155
     TESObjectREFR* object; // +0
 };
 
+class BGSAction;
 struct ActionInput // src: PDB 1.10.155
 {
     void* vftable;            // +0x00
     NiPointerRef spRef;       // +0x08
     NiPointerRef spTargetRef; // +0x10
-    void* pAction;            // +0x18
+    BGSAction* pAction;            // +0x18
     int ePriority;            // +0x20
 
     // Copy one action input into another, sharing the referenced objects. // src: PDB 1.10.155

@@ -137,6 +137,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -188,7 +189,7 @@ public:
     virtual void LoadPreviewTransform();
     virtual bool IsBoundObject() const;
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -367,6 +368,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -418,7 +420,7 @@ public:
     virtual void LoadPreviewTransform();
     virtual bool IsBoundObject() const;
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;

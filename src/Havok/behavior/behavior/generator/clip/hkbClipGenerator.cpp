@@ -1820,6 +1820,7 @@ private:
     hkArray<hkbEventInfo> m_eventInfos;
 };
 
+class hkPseudoRandomGenerator;
 class hkbBehaviorGraph : public hkbGenerator
 {
 public:
@@ -1832,7 +1833,7 @@ private:
     hkArray<hkUint16> m_uniqueIdPool;
     void* m_idToStateMachineTemplateMap;
     hkArray<int> m_mirroredExternalIdMap;
-    void* m_pseudoRandomGenerator;
+    hkPseudoRandomGenerator* m_pseudoRandomGenerator;
     hkRefPtr<hkbGenerator> m_rootGenerator;
     hkRefPtr<hkbBehaviorGraphData> m_data;
     const hkbBehaviorGraph* m_template;
@@ -1860,7 +1861,7 @@ private:
     void* m_footIkDriver;
     void* m_handIkDriver;
     void* m_dockingDriver;
-    void* m_aiControlDriver;
+    hkReferencedObject* m_aiControlDriver;
     hkRefPtr<hkbCharacterSetup> m_setup;
     hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;
 };

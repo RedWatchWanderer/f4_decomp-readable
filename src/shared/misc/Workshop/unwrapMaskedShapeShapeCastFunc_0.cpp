@@ -206,12 +206,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 

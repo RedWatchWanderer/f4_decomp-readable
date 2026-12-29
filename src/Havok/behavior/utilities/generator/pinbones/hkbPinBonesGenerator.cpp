@@ -52,12 +52,13 @@ private:
 };
 
 // src: RTTI.
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode_ctor_hkbNodeType_ {
 protected:
     explicit hkbGenerator(int nodeType) throw() : hkbNode_ctor_hkbNodeType_(nodeType), output(0) {}
 private:
     GeneratorState_hkbGeneratorPartitionInfo_ctor generatorState;
-    void* output;
+    hkbGeneratorSyncInfo* output;
     unsigned char generatorPadding[8];
 };
 
@@ -270,13 +271,14 @@ struct Object2
     void* m80; // +0x80
 };
 
+class hkbGenerator;
 struct hkbPinBonesGenerator
 {
     void updateSync(Object* context);
     uint8_t pad0[0x78];
     Object7* m_syncInfo; // +0x78
     uint8_t pad80[0x10];
-    void* m_pinnedGenerator_m_pntr; // +0x90
+    hkbGenerator* m_pinnedGenerator_m_pntr; // +0x90
 };
 
 struct Object4
@@ -385,14 +387,15 @@ protected:
 };
 
 // src: RTTI.
+class hkbBoneIndexArray;
 class hkbPinBonesGenerator : public hkbGenerator
 {
 public:
     hkbPinBonesGenerator(hkFinishLoadedObjectFlag flag) throw();
     virtual void Update();
-    void* m_referenceFrameGenerator;    // 0x88
-    void* m_pinnedGenerator;            // 0x90
-    void* m_boneIndices;                // 0x98
+    hkbGenerator* m_referenceFrameGenerator;    // 0x88
+    hkbGenerator* m_pinnedGenerator;            // 0x90
+    hkbBoneIndexArray* m_boneIndices;                // 0x98
     float m_fraction;                   // 0xa0
 };
 

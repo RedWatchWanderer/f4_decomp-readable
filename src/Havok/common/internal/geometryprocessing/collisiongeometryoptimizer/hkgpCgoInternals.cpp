@@ -201,6 +201,7 @@ template <typename K, typename V, typename I, int N> struct hkSortedTree {
     void clear(I mode);
 };
 
+class hkGeometry;
 struct hkgpCgoInternal {
     struct ICustomMetric {
         virtual void slot0();
@@ -238,7 +239,7 @@ struct hkgpCgoInternal {
 
     char m_config[0x50];
     ICustomMetric* m_cstMetric;
-    void* m_geometry;
+    hkGeometry* m_geometry;
     Topology m_topology;
     Array<VertexInfo> m_vertices;
     Array<TriangleInfo> m_triangles;
@@ -943,6 +944,7 @@ inline void copyElements(T* dst, const T* src, int count)
 }
 
 
+class hkGeometry;
 struct hkgpCgoInternal
 {
     struct EdgeInfo
@@ -957,7 +959,7 @@ struct hkgpCgoInternal
 
     uint8_t m_config[80];
     void* m_cstMetric;
-    void* m_geometry;
+    hkGeometry* m_geometry;
     uint8_t m_topology[144];
     hkArrayBase<void*> m_vertices;
     hkArrayBase<void*> m_triangles;

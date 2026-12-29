@@ -62,12 +62,13 @@ public:
     uint8_t pad08[0x38];
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
+class DestructibleObjectData;
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
     // src: PC_PDB_2019 (bound name)
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
-    void* data;
+    DestructibleObjectData* data;
 };
 // A form with keywords.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -85,20 +86,22 @@ public:
     void* properties;   // +08
 };
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
+class BGSLocationRefType;
 class BGSForcedLocRefType : public BaseFormComponent {
 public:
     // src: PC_PDB_2019 (bound name)
     BGSForcedLocRefType();
     virtual ~BGSForcedLocRefType();
-    void* forcedType;
+    BGSLocationRefType* forcedType;
 };
 // A form's terminal.  src: PC_PDB_2019 (class name)
+class BGSTerminal;
 class BGSNativeTerminalForm : public BaseFormComponent {
 public:
     // src: PC_PDB_2019 (bound name)
     BGSNativeTerminalForm();
     virtual ~BGSNativeTerminalForm();
-    void* terminal;
+    BGSTerminal* terminal;
 };
 
 // A form's texture.  src: PC_PDB_2019 (class name); virtual order src: modding community (CommonLibF4)
@@ -822,11 +825,12 @@ extern const char *BSFixedString_QString(const BSFixedString *);
 extern BSTSmartPointer<BSTextureDB::QueuedHandles> const &BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(void *);
 extern void BSTextureDB_QueuedHandles_AddRequest_BSResource(void *, const BSResource::ID &, bool, bool, unsigned, bool, bool, bool);
 extern void BSTextureDB_QueuedHandles_AddRequest_char(void *, const char *, bool, bool, unsigned, bool, bool, bool);
+class DecalData;
 class BGSTextureSet {
     char formAndTextureSet[0x78];
     BSFixedString cMaterialName;
     TESTexture TexturesA[8];
-    void *pDecalData;
+    DecalData* pDecalData;
     unsigned short iFlags;
     BSResource::ID TextureFileIDA[8];
 public:

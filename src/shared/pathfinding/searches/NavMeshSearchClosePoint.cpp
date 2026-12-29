@@ -62,9 +62,10 @@ uint64_t NavMeshSearchClosePoint_dtor(uint64_t self)
 // @f4 0x140781a10
 namespace ns_BSTObjectArena_Allocate_NavMeshSearchClosePoint {
 // BSFastNavmeshTriHandle  // src: PDB 1.10.155
+class BSNavmesh;
 struct BSFastNavmeshTriHandle
 {
-    const void* pNavMesh;
+    const BSNavmesh* pNavMesh;
     unsigned __int16 usTriangle;
     unsigned __int16 pad0A;
     unsigned int pad0C;
@@ -79,7 +80,7 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
 // BSFastNavmeshEdgeHandle  // src: PDB 1.10.155
 struct BSFastNavmeshEdgeHandle
 {
-    const void* pHandle;
+    const BSNavmesh* pHandle;
     unsigned __int64 uiData1;
     unsigned __int64 uiData2;
 };
@@ -2176,10 +2177,11 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class PathingRequestClosePoint;
 struct NavMeshSearchClosePoint {
     void* vtable;
     uint8_t unk08[0x160];
-    void* spCurrentRequest_pPtr;
+    PathingRequestClosePoint* spCurrentRequest_pPtr;
 };
 
 extern "C" NavMeshSearchClosePoint* NavMeshSearchClosePoint_scalar_deleting_dtor(NavMeshSearchClosePoint* self, uint32_t flags)
@@ -2962,9 +2964,10 @@ TriEdgeNode* TriEdgeNodeHeap::BSTObjectArena_Allocate_NavMeshSearchClosePoint_2(
 // @f4 0x140784280
 namespace ns_AStarNodeHeap_AllocateNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_NavMeshSearchClosePoint {
 // BSFastNavmeshTriHandle  // src: PDB 1.10.155
+class BSNavmesh;
 struct BSFastNavmeshTriHandle
 {
-    const void* pNavMesh;
+    const BSNavmesh* pNavMesh;
     unsigned __int16 usTriangle;
     unsigned __int16 pad0A;
     unsigned int pad0C;
@@ -2979,7 +2982,7 @@ struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle
 // BSFastNavmeshEdgeHandle  // src: PDB 1.10.155
 struct BSFastNavmeshEdgeHandle
 {
-    const void* pHandle;
+    const BSNavmesh* pHandle;
     unsigned __int64 uiData1;
     unsigned __int64 uiData2;
 };

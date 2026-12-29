@@ -135,13 +135,14 @@ public:
 };
 
 // Field names besides casterHandle and target follow the Skyrim ActiveEffect layout: guesses.
+class NiNode;
 class ActiveEffect {
 public:
     virtual ~ActiveEffect();
     uint32_t refCount;
     ActiveEffectReferenceEffectController controller;
     BSPointerHandle<Actor> casterHandle;
-    void* uiUnknown40; // meaning unknown
+    NiNode* uiUnknown40; // meaning unknown
     MagicItem* spell;
     EffectItem* effect;
     MagicTarget* target;

@@ -205,9 +205,10 @@ void hkDebugDisplay::addDebugDisplayHandler(hkDebugDisplayHandler* debugDisplay)
 // @f4 0x1418e7530
 namespace ns_hkDebugDisplay_removeDebugDisplayHandler {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;

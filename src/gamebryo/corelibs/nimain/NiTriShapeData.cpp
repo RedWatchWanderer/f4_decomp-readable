@@ -602,7 +602,9 @@ NiTriShapeData::NiTriShapeData(unsigned short usVertices, TPtrAllocation<NiPoint
 // @f4 0x141bd61f0
 namespace ns_NiTriShapeData_ctor_ushort_NiColorA {
 // src: PC_PDB_2019 0x141bd61f0
-class NiPoint2; class NiPoint3; class NiColorA;
+class NiPoint2;
+class NiPoint3;
+class NiColorA;
 class NiGeometryData {
 public:
     enum DataFlags { NONE = 0 };
@@ -638,7 +640,9 @@ NiTriShapeData::NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAl
 // @f4 0x141bd6260
 namespace ns_NiTriShapeData_ctor_ushort_DataFlags {
 // src: PC_PDB_2019 0x141bd6260
-class NiPoint2; class NiPoint3; class NiColorA;
+class NiPoint2;
+class NiPoint3;
+class NiColorA;
 class NiGeometryData {
 public:
     enum DataFlags { NONE = 0 };
@@ -674,7 +678,9 @@ NiTriShapeData::NiTriShapeData(unsigned short usVertices, NiGeometryData::TPtrAl
 // @f4 0x141bd62e0
 namespace ns_NiTriShapeData_ctor_ushort_NiGeometryData {
 // src: PC_PDB_2019 0x141bd62e0
-class NiPoint2; class NiPoint3; class NiColorA;
+class NiPoint2;
+class NiPoint3;
+class NiColorA;
 class NiGeometryData {
 public:
     enum DataFlags { NONE = 0 };
@@ -794,6 +800,10 @@ void NiTriShapeData_Replace(Object* object, uint32_t value, void* pointer)
 // @f4 0x141bd64a0
 namespace ns_NiTriShapeData_GetStripData {
 // src: RTTI NiTriShapeData, virtual function slot 48
+class NiPoint3;
+class NiColorA;
+class NiPoint2;
+class NiAdditionalGeometryData;
 class NiTriShapeData
 {
 public:
@@ -805,13 +815,13 @@ public:
 	void* unk18;
 	void* unk20;
 	void* unk28;
-	void* VertexA_Ptr;
-	void* NormalA_Ptr;
-	void* ColorA_Ptr;
-	void* TextureA_Ptr;
+	NiPoint3* VertexA_Ptr;
+	NiPoint3* NormalA_Ptr;
+	NiColorA* ColorA_Ptr;
+	NiPoint2* TextureA_Ptr;
 	void* unk50;
 	void* unk58;
-	void* m_spAdditionalGeomData_m_pObject;
+	NiAdditionalGeometryData* m_spAdditionalGeomData_m_pObject;
 	void* unk68;
 	unsigned short triangleCount;   // 70
 	unsigned short unk72;

@@ -489,9 +489,10 @@ struct BSTObjectArena {
     ~BSTObjectArena();
 };
 
+class ScrapHeap;
 struct BSScrapArrayAllocator {
     void Deallocate();
-    void* heap;
+    ScrapHeap* heap;
 };
 
 struct CullingArray : BSScrapArrayAllocator {
@@ -601,14 +602,16 @@ struct CullingBatch {
     void* current;
 };
 
+class BSCompoundFrustum;
+class NiCamera;
 class BSCullingGroup {
     unsigned char cullingData[0x60];
     SmallRecordQueue smallRecords;
     CullingBatch firstPrimary;
     CullingBatch secondPrimary;
     CullingBatch secondary;
-    void* firstPending;
-    void* lastPending;
+    BSCompoundFrustum* firstPending;
+    NiCamera* lastPending;
     unsigned short state;
     bool active;
     void Cleanup(bool clearPrimary, bool clearSecondary) throw();

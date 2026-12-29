@@ -57,13 +57,14 @@ public:
     float fTime;
 };
 
+class BSPathingRequest;
 class BGSDeferredPathHelper
 {
 public:
     BGSDeferredPathHelper() : pOwner(0), bPending(false) {}
 
     BSTSmartPointer<BSPathingSolution> spSolution;
-    void* pOwner;
+    BSPathingRequest* pOwner;
     bool bPending;
 };
 
@@ -199,11 +200,12 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(
   return spSmartPointerOut.m_pObject != 0;
 }
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
   bool IsDisabled() const { return ((formFlags >> 11) & 1) != 0; }
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   uint32_t formFlags;
   uint32_t formID;
   char pad18[8];

@@ -6,9 +6,10 @@ namespace ns_Scaleform_MemoryHeapMH_SetLimitHandler {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(struct _RTL_CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(struct _RTL_CRITICAL_SECTION* lpCriticalSection);
 
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;

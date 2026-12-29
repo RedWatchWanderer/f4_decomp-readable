@@ -392,13 +392,14 @@ public:
 	bool LoadFormID(uint32_t& formID);
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
 	virtual ~TESForm();
 	static TESForm* GetFormByNumericID(uint32_t formID);
 
-	void* sourceFiles;
+	TESFileArray* sourceFiles;
 	uint32_t formFlags;
 	uint32_t formID;
 	uint16_t inGameFormFlags;

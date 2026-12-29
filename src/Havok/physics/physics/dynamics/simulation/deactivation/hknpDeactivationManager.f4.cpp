@@ -202,10 +202,11 @@ struct __declspec(align(16)) hkAabb16 {
 };
 struct hknpMotionId
     : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
+class hknpShape;
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
-  void *m_shape;
+  hknpShape* m_shape;
   hkAabb16 m_aabb;
   hknpBodyId m_id, m_nextAttachedBodyId;
   hknpMotionId m_motionId;
@@ -243,7 +244,7 @@ class hknpWorld {
 public:
   char referenceState[16];
   hknpBodyManager m_bodyManager;
-  void *motionManagerBodyManager;
+  hknpBodyManager* motionManagerBodyManager;
   hkArray<hknpMotion> m_motions;
   char simulationState[376 - 240];
   hknpBroadPhase *m_broadPhase;
@@ -1089,9 +1090,10 @@ public:
     void deactivateIsland(const hknpSimulationThreadContext& tl, hknpDeactivatedIsland* island);
 };
 
+class hknpBodyManager;
 class hknpMotionManager {
 public:
-    void* m_bodyManager;                                  // +0x00
+    hknpBodyManager* m_bodyManager;                                  // +0x00
     const hknpMotion* m_motions;                          // +0x08
     char pad10[0x30 - 0x10];
     hkArray< hkArray<hknpMotionId> > m_activeMotionGrid;  // +0x30

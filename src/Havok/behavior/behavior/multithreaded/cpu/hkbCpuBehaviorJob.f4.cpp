@@ -67,7 +67,7 @@ public:
 
 struct hkbNodeChildInfo
 {
-    void* m_unknown;
+    hkbNode* m_unknown;
     hkbNode* m_node;
     void* m_unknownTail;
 };
@@ -80,7 +80,7 @@ public:
         return (static_cast<unsigned int>(m_flags) >> 1) & 1;
     }
 
-    void* m_unknown;
+    hkbNode* m_unknown;
     hkbNodeTemplate* m_nodeTemplate;
     char m_unknownBeforeChildren[0x18];
     hkbNodeChildInfo* m_childInfos;

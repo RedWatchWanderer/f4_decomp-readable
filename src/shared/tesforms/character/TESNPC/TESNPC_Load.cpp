@@ -290,6 +290,7 @@ public:
 };
 
 // ---- the form
+class BGSVoiceType;
 struct TESActorBaseData
 {
     void* vftable;
@@ -310,6 +311,14 @@ struct HeadPartPointer
     static void operator delete[](void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 };
 
+class TESRace;
+class BGSLocationRefType;
+class BGSTerminal;
+class TESClass;
+class BGSListForm;
+class TESCombatStyle;
+class TESFurniture;
+class BGSOutfit;
 class TESNPC : public TESForm
 {
 public:
@@ -376,9 +385,9 @@ public:
     void* pCl;                            // 0x240
     HeadRelatedData* pHeadRelatedData;    // 0x248
     void* pGiftFilter;                    // 0x250
-    void* pCombatStyle;                   // 0x258
+    TESCombatStyle* pCombatStyle;                   // 0x258
     unsigned iFileOffset;                 // 0x260
-    void* pOriginalRace;                  // 0x268
+    TESRace* pOriginalRace;                  // 0x268
     TESNPC* pFaceNPC;                     // 0x270
     float fMorphWeightX;                  // 0x278
     float fMorphWeightY;                  // 0x27c

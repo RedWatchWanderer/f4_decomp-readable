@@ -485,9 +485,10 @@ public:
     char behaviorData[0x68];
     CombatController* pCombatController;
 };
+class CombatTrackTargetAimController;
 class CombatBehaviorContextCloseMovement {
 public:
-    void* spAimController;
+    CombatTrackTargetAimController* spAimController;
     NiPointer<CombatTargetLocation> spTargetLocation;
     bool CheckShouldStop(float);
 };
@@ -580,7 +581,7 @@ protected:
 class CombatBehaviorAdvance : public CombatBehavior {
 public:
     NiPointer<CombatPath> spPath;
-    void* spAimController;
+    CombatTrackTargetAimController* spAimController;
     CombatTargetLocationSearch* spTargetLocationSearch;
     CombatTargetLocationSearchResult* spTargetLocationSearchResult;
     void Update() throw();
@@ -4348,11 +4349,12 @@ struct CombatPathingSearchPolicyTunnel
     bool bTunneled;             // +0x1c
 };
 
+class CombatPathBuilder;
 struct CombatNavmeshSearch
 {
     const void* vftable;              // +0x000
     char pad0[0x168 - 0x08];
-    void* pBuilder;                   // +0x168
+    CombatPathBuilder* pBuilder;                   // +0x168
     CombatPathingRequest* spRequest;  // +0x170
     char pad1[0x1c8 - 0x178];
     int eState;                       // +0x1c8
@@ -5217,9 +5219,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -7674,6 +7677,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -7684,7 +7688,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };
@@ -11263,8 +11267,9 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -11516,8 +11521,9 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;

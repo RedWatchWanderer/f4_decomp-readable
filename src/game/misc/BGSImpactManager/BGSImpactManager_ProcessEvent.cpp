@@ -96,10 +96,11 @@ public:
   BGSFootstepSet *footstepSet;
 };
 class BGSImpactDataSet;
+class BGSSoundDescriptorForm;
 class BGSImpactData : public TESForm {
 public:
   char impactState[0x60];
-  void *pSound2;
+  BGSSoundDescriptorForm* pSound2;
 };
 class BGSFootstep : public TESForm {
 public:

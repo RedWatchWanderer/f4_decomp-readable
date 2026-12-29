@@ -549,11 +549,12 @@ public:
   char m_enable; // 0x50
   hkbModifier(hkFinishLoadedObjectFlag f) : hkbNode(f) { }
 };
+class hkBool;
 class hkbEventsFromRangeModifier : public hkbModifier {
 public:
   virtual ~hkbEventsFromRangeModifier();
   char pad3[0x10];      // 0x58 inputValue, lowerBound, eventRanges
-  void* m_wasActiveData; // 0x68
+  hkBool* m_wasActiveData; // 0x68
   int m_wasActiveSize;   // 0x70
   uint32_t m_wasActiveCap; // 0x74
   hkbEventsFromRangeModifier(hkFinishLoadedObjectFlag f);

@@ -1387,6 +1387,7 @@ public:
 	NiPoint2 mPosition;
 };
 
+class NiNode;
 class TESCamera
 {
 public:
@@ -1395,7 +1396,7 @@ public:
 	void* kCameraStates;
 	void* kCameraStateList;
 	void* kCameraShots;
-	void* kCurrentCameraShot;
+	NiNode* kCurrentCameraShot;
 	TESCameraState* pCameraState;
 	void* unk30;
 };
@@ -1784,13 +1785,14 @@ struct BSTSmartPointer
 };
 
 // src: PDB 1.10.155
+class NiNode;
 struct TESCamera
 {
     void* vftable;                                        // 0x00 TESCamera_vtbl
     float RotationInput[2];                               // 0x08 BSTPoint2<float>
     float TranslationInput[3];                            // 0x10 BSTPoint3<float>
     float fZoomInput;                                     // 0x1C
-    void* spCameraRoot;                                   // 0x20 NiPointer<NiNode>
+    NiNode* spCameraRoot;                                   // 0x20 NiPointer<NiNode>
     BSTSmartPointer<TESCameraState> spCurrentState;       // 0x28
     bool bEnabled;                                        // 0x30
     char pad31[7];                                        // 0x31
@@ -1805,14 +1807,15 @@ struct ActorHandle
 };
 
 // src: PDB 1.10.155
+class NiAVObject;
 struct FirstPersonState : TESCameraState
 {
     NiPoint3 LastPosition;               // 0x28
     NiPoint3 LastFrameSpringVelocity;    // 0x34
     NiPoint3 DampeningOffset;            // 0x40
     char pad4C[4];                       // 0x4C
-    void* p1stPersonCameraObj;           // 0x50
-    void* p1stPersonFOVControl;          // 0x58
+    NiAVObject* p1stPersonCameraObj;           // 0x50
+    NiNode* p1stPersonFOVControl;          // 0x58
     float fSittingRotation;              // 0x60
     float fSittingPitch;                 // 0x64
 };
@@ -2362,6 +2365,7 @@ public:
 
 extern SettingT<INISettingCollection> bDisableAutoVanityMode_G;
 
+class NiNode;
 class TESCamera {
 public:
     void* pVtable;
@@ -2371,7 +2375,7 @@ public:
     float fTranslationInputY;
     float fTranslationInputZ;
     float fZoomInput;
-    void* pCameraRoot;
+    NiNode* pCameraRoot;
     TESCameraState* pCurrentState;
     bool bEnabled;
     uint8_t bPad31[7];
@@ -3665,10 +3669,11 @@ inline Handle GetActorHandle(Actor *a) {
     return Handle();
   return BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(a);
 }
+class TESCameraState;
 class PlayerCamera {
 public:
   char cameraFields[0x28];
-  void *currentState;
+  TESCameraState* currentState;
   char cameraBody[0x64 - 0x30];
   Handle hCameraTarget;
   char TempReturnStatesA[0xe0 - 0x68];

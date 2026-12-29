@@ -85,6 +85,7 @@ struct GameState
 extern GameState* pSaveLoadGame;
 
 // src: reasoned partial scene graph layouts
+class NiCollisionObject;
 class NiAVObject : public NiRefObject
 {
 public:
@@ -92,7 +93,7 @@ public:
     NiTransform local;
     NiTransform world;
     NiTransform previousWorld;
-    void* pCollisionObject;
+    NiCollisionObject* pCollisionObject;
     uint64_t flags;
 };
 

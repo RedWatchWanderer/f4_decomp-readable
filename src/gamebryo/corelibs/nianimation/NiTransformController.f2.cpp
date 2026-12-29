@@ -54,10 +54,11 @@ public:
 };
 
 // src: PC_PDB_2019 (class and member names)
+class NiCamera;
 class NiUpdateData {
 public:
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     unsigned int Flags;
     unsigned int RenderObjects;
     unsigned int FadeNodeDepth;

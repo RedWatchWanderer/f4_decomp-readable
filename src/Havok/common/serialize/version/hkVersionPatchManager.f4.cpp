@@ -141,9 +141,10 @@ hkVersionPatchManager::hkVersionPatchManager() : m_section(0)
 // @f4 0x1417f5030
 namespace ns_hkVersionPatchManager_applyPatches {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-	void* DebugInfo;
+	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
 	long LockCount;
 	long RecursionCount;
 	void* OwningThread;

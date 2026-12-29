@@ -21,7 +21,8 @@ public:
  unsigned int m_uiRefCount;
  NiRefObject():m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
 };
-class CombatObjectSaveLoadManager; class BGSLoadGameBuffer;
+class CombatObjectSaveLoadManager;
+class BGSLoadGameBuffer;
 template<class T,class Manager,class Save,class Load> class CombatObjectT : public NiRefObject {};
 class CombatObject : public CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer> {};
 template<class T> class CombatFlagsT { public: T bits; CombatFlagsT():bits(0) {} };
@@ -159,6 +160,7 @@ public:
 };
 
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -287,7 +289,7 @@ public:
     virtual void Unk3d0();
     virtual NiPoint3 GetLookingAtLocation() const;
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

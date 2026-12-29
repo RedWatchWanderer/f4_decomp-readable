@@ -403,6 +403,7 @@ public:
 };
 
 // src: PC_PDB_2019 TESForm  (shared/tesforms/tesform.h)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -548,7 +549,7 @@ public:
     virtual void Unk139();
     virtual NiAVObject* Get3D() const;
 
-    void* pSourceFiles;                     // +0x08
+    TESFileArray* pSourceFiles;                     // +0x08
     unsigned int uiFormFlags;               // +0x10
     unsigned int uiFormID;                  // +0x14
     unsigned short usInGameFormFlags;       // +0x18

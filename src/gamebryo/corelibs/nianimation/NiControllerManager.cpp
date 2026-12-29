@@ -837,6 +837,7 @@ typedef BSTScatterTableTraits<BSFixedString, NiControllerSequence*, BSTScatterTa
                               8>
     SequenceMapTraits;
 
+class NiTextKeyExtraData;
 class NiControllerSequence : public NiObject {
 public:
     void ClearTargets();
@@ -847,7 +848,7 @@ public:
     void* pUnknown20;
     void* pUnknown28;
     void* pUnknown30;
-    void* pUnknown38;
+    NiTextKeyExtraData* pUnknown38;
     void* pUnknown40;
     void* pUnknown48;
     void* pUnknown50;
@@ -855,6 +856,7 @@ public:
     NiControllerManager* m_pkOwner;    // +0x60
 };
 
+class NiObjectNET;
 class NiTimeController : public NiObject {
 public:
     void* pUnknown10;
@@ -862,8 +864,8 @@ public:
     void* pUnknown20;
     void* pUnknown28;
     void* pUnknown30;
-    void* pUnknown38;
-    void* pUnknown40;
+    NiObjectNET* pUnknown38;
+    NiTimeController* pUnknown40;
 };
 
 class NiControllerManager : public NiTimeController {
@@ -1015,7 +1017,7 @@ public:
     float m_fWeightedLastTime;
     float m_fScaledTime;
     NiObjectNET* m_pkTarget;
-    void* m_spNext;
+    NiTimeController* m_spNext;
 };
 
 // Q14: layout stand-in for NiTObjectArray<NiPointer<NiControllerSequence> > (not used by this function)
@@ -2107,13 +2109,14 @@ inline bool NiIsKindOf(const NiRTTI* pkRTTI, const NiObject* pkObject)
 class NiTimeController;
 class NiQuatTransform;
 
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     NiTimeController* GetController(const NiRTTI* pkRTTI) const;
 
     void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
+    NiTimeController* pUnknown18;
+    NiExtraDataContainer* pUnknown20;
 };
 
 class NiAVObject : public NiObjectNET {
@@ -2182,8 +2185,8 @@ public:
     void* pUnknown20;
     void* pUnknown28;
     void* pUnknown30;
-    void* pUnknown38;
-    void* pUnknown40;
+    NiObjectNET* pUnknown38;
+    NiTimeController* pUnknown40;
 };
 
 class NiInterpController : public NiTimeController {
@@ -2200,6 +2203,7 @@ extern NiRTTI NiTransformController_ms_RTTI;
 class NiTransformController : public NiSingleInterpController {
 };
 
+class NiTextKeyExtraData;
 class NiControllerSequence : public NiObject {
 public:
     NiAVObject* GetAccumRoot() const { return m_pkAccumRoot; }
@@ -2209,16 +2213,16 @@ public:
     void* pUnknown20;
     void* pUnknown28;
     void* pUnknown30;
-    void* pUnknown38;
+    NiTextKeyExtraData* pUnknown38;
     void* pUnknown40;
     void* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
-    void* pUnknown60;
+    NiControllerManager* pUnknown60;
     void* pUnknown68;
     void* pUnknown70;
     void* pUnknown78;
-    void* pUnknown80;
+    NiControllerSequence* pUnknown80;
     void* pUnknown88;
     NiAVObject* m_pkAccumRoot;    // +0x90
 };
@@ -3646,6 +3650,7 @@ struct NiSequenceNameMap
 };
 
 // The animation controller manager. // src: PDB 1.10.155 NiControllerManager : NiTimeController
+class NiAVObjectPalette;
 struct NiControllerManager
 {
     const unsigned char* vftable;      // 0x00
@@ -3657,7 +3662,7 @@ struct NiControllerManager
     bool m_bCumulative;                // 0xa8
     unsigned char gapCumulative[7];    // 0xa9
     NiSequenceSet m_kTempBlendSeqs;    // 0xb0
-    void* m_spObjectPalette;           // 0xc0
+    NiAVObjectPalette* m_spObjectPalette;           // 0xc0
 };
 
 // NiControllerManager::NiControllerManager // src: PDB 1.10.155

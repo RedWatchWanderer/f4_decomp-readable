@@ -1144,15 +1144,17 @@ public:
     BSFixedString m_kName;   // 0x10
 };
 
+class BSShaderTextureSet;
+class ActorValueInfo;
 struct DISMEMBERMENT_CREATION_DATA {
     NiTransform ReferencePose;                                           // 0x0
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;       // 0x40
     NiPointer<NiNode> spModelRoot;                                       // 0x48
     NiPointer<NiAVObjectNamed> spDismemberBone;                          // 0x50
-    void* spDismemberTexSet;                                             // 0x58
-    void* spMeatCollarTexSet;                                            // 0x60
+    BSShaderTextureSet* spDismemberTexSet;                                             // 0x58
+    BSShaderTextureSet* spMeatCollarTexSet;                                            // 0x60
     BGSObjectInstance DismemberObject;                                   // 0x68
-    const void* pDismemberLocation;                                      // 0x78
+    const ActorValueInfo* pDismemberLocation;                                      // 0x78
     float fCutOffset;                                                    // 0x80
     float fCutRadius;                                                    // 0x84
     float fTessellationFactor;                                           // 0x88
@@ -2609,11 +2611,12 @@ public:
 };
 
 // The scrap arena allocator the policy is built on.
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
     void* Allocate(unsigned int auiSize) const;
 
-    void* m_pArena;
+    ScrapHeap* m_pArena;
 };
 
 // src: RTTI (class key); the set the collision objects are kept in.
@@ -2729,11 +2732,12 @@ public:
     const char* data;
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
     void* Allocate(unsigned int size) const;
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 namespace BSDismember
@@ -2884,9 +2888,10 @@ struct BSTScrapSet
 };
 
 // Arena allocator state shared by the B-tree policies.
+class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase
 {
-    void* pArena; // 00
+    ScrapHeap* pArena; // 00
     ~BSTObjectArenaScrapAllocBase();
 };
 

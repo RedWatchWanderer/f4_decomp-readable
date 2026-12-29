@@ -442,14 +442,15 @@ extern DeferredNodeSet ForcedDeferredCellNodes;   // ForcedDeferredCellNodes
 extern BSSpinLock DeferredCellNodeLock;   // DeferredCellNodeLock
 
 // src: PDB 1.10.155 (class TaskQueueInterface: the queues and the size)
+class BSPackedTaskQueue;
 class TaskQueueInterface
 {
 public:
     void QueueCellTransformChildTask(NiNode* apNode);
 
-    void* pQueue;            // 0x0
-    void* pSecondaryQueue;   // 0x8
-    void* pActiveQueue;      // 0x10
+    BSPackedTaskQueue* pQueue;            // 0x0
+    BSPackedTaskQueue* pSecondaryQueue;   // 0x8
+    BSPackedTaskQueue* pActiveQueue;      // 0x10
 };
 
 // The function-local static name checked below and its init guard (DynamicNodeName).
@@ -3611,12 +3612,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;          // 08
+    TESFileArray* sourceFiles;          // 08
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -3748,13 +3750,14 @@ inline MemoryManager& GetHeapManager()
 
 // src: PC_PDB_2019 (DamageImpactData; 0x40 bytes at the start of HitData)
 // src: modding-community layout (location, normal and velocity as 16-byte vectors, then the collision object)
+class bhkNPCollisionObject;
 class __declspec(align(16)) DamageImpactData
 {
 public:
     float fLocationX, fLocationY, fLocationZ, fLocationW;   // 00
     float fNormalX, fNormalY, fNormalZ, fNormalW;           // 10
     float fVelocityX, fVelocityY, fVelocityZ, fVelocityW;   // 20
-    void* spCollisionObject;                                // 30  NiPointer<bhkNPCollisionObject>
+    bhkNPCollisionObject* spCollisionObject;                                // 30  NiPointer<bhkNPCollisionObject>
 };
 
 

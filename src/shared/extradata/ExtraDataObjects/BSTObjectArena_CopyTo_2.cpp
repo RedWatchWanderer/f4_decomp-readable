@@ -8,9 +8,10 @@ public:
     const char* pData;
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

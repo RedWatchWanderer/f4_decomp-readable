@@ -147,11 +147,12 @@ public:
 };
 
 // The base of every form.  src: PC_PDB_2019 (TESForm layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -172,6 +173,9 @@ public:
 class Actor;
 
 // A placed object.  src: PC_PDB_2019 TESObjectREFR (BSHandleRefObject at 0x20, spExtraList at 0x100)
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm {
 public:
     virtual void GetFormComponentType();
@@ -285,10 +289,10 @@ public:
     void* unkc8;
     void* unkd0;
     void* unkd8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* unke8;
-    void* pLoadedData;
-    void* pInventoryList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
     Unknown_ExtraListPtr spExtraList;
 };
 
@@ -374,6 +378,9 @@ public:
 void UpdateUnlockedReferenceOwner(void* apOwner, void* apRef);
 
 // A cell.  src: PC_PDB_2019 TESObjectCELL (ReferencesA at 0x70, kSpinLock at 0xc0, pWorldSpace at 0xc8)
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL : public TESForm {
 public:
     void CellRefLockExit() { kSpinLock.Unlock(); }
@@ -389,11 +396,11 @@ public:
     uint8_t cCellState;
     bool bAutoWaterLoaded;
     bool bCellDetached;
-    void* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     BSTArrayHeapAllocator ReferencesAllocator;
     BSTArrayBase ReferencesA;
     void* spAutoWater;

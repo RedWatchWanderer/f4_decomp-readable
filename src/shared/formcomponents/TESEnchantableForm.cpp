@@ -13,12 +13,13 @@
 namespace ns_TESEnchantableForm_ctor {
 extern void* TESEnchantableForm_vftable[]; // ??_7TESEnchantableForm@@6B@
 
+class EnchantmentItem;
 class TESEnchantableForm {
 public:
     TESEnchantableForm* TESEnchantableForm_ctor();
 
     void**   vtable;      // 0x00
-    void*    enchantment; // 0x08
+    EnchantmentItem*    enchantment; // 0x08
     uint32_t castingType; // 0x10
 };
 

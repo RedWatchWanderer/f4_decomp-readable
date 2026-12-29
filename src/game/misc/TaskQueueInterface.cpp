@@ -529,8 +529,8 @@ void TaskQueueInterface_TaskUnpackFunc(PackedTask* task);
 
 class TaskQueueInterface {
 public:
-    void* pQueue;
-    void* pSecondaryQueue;
+    BSPackedTaskQueue* pQueue;
+    BSPackedTaskQueue* pSecondaryQueue;
     BSPackedTaskQueue* pActiveQueue;
 
     void QueueWeaponFire(void* apWeapon, RefStub* apRefObject, BGSEquipIndex aEquipIndex, void* apAmmo);
@@ -662,11 +662,12 @@ extern __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
 
 // TaskQueueInterface  // src: PDB 1.10.155
+class BSPackedTaskQueue;
 struct TaskQueueInterface
 {
-    void* pQueue;
-    void* pSecondaryQueue;
-    void* pActiveQueue;
+    BSPackedTaskQueue* pQueue;
+    BSPackedTaskQueue* pSecondaryQueue;
+    BSPackedTaskQueue* pActiveQueue;
 };
 
 // BSPackedTask: 0x80 bytes; first TaskData holds an int type code, second holds a pointer.  // src: PDB 1.10.155
@@ -2625,8 +2626,8 @@ void TaskQueueInterface_TaskUnpackFunc(PackedTask* task);
 
 class TaskQueueInterface {
 public:
-    void* pQueue;
-    void* pSecondaryQueue;
+    BSPackedTaskQueue* pQueue;
+    BSPackedTaskQueue* pSecondaryQueue;
     BSPackedTaskQueue* pActiveQueue;
 
     void QueueRemoveWeapon(ActorStub* apActor, void* apWeapon, BGSEquipIndex aEquipIndex);
@@ -2699,8 +2700,8 @@ void TaskQueueInterface_TaskUnpackFunc(PackedTask* task);
 
 class TaskQueueInterface {
 public:
-    void* pQueue;
-    void* pSecondaryQueue;
+    BSPackedTaskQueue* pQueue;
+    BSPackedTaskQueue* pSecondaryQueue;
     BSPackedTaskQueue* pActiveQueue;
 
     void QueueReparentWeapon(ActorStub* apActor, const void* apWeapon, BGSEquipIndex aEquipIndex, bool abDrawn);
@@ -4919,9 +4920,10 @@ struct TaskQueue {
     virtual void v0();
     virtual bool Push(const BSPackedTask& t);
 };
+class BSPackedTaskQueue;
 struct TaskQueueInterface {
-    void* pad0;
-    void* pad8;
+    BSPackedTaskQueue* pad0;
+    BSPackedTaskQueue* pad8;
     TaskQueue* queue;
     void QueueRebuildBendableSpline(TESObjectREFR* ref, bool createPhysics, NiRefObject* child);
 };
@@ -5137,9 +5139,10 @@ struct TaskQueue {
     virtual void v0();
     virtual bool Push(const BSPackedTask& t);
 };
+class BSPackedTaskQueue;
 struct TaskQueueInterface {
-    void* pad0;
-    void* pad8;
+    BSPackedTaskQueue* pad0;
+    BSPackedTaskQueue* pad8;
     TaskQueue* queue;
     void QueueProcessWorkshopDestructionEvent(TESObjectREFR* a, TESObjectREFR* b, bool flagA, bool flagB);
 };
@@ -5437,8 +5440,8 @@ void TaskQueueInterface_TaskUnpackFunc(PackedTask* task);
 
 class TaskQueueInterface {
 public:
-    void* pQueue;
-    void* pSecondaryQueue;
+    BSPackedTaskQueue* pQueue;
+    BSPackedTaskQueue* pSecondaryQueue;
     BSPackedTaskQueue* pActiveQueue;
 
     void QueueStartAnimatedCamera(const void* arPayload, bool abApplyOffsets);
@@ -7566,14 +7569,17 @@ struct NiChildArray {
 };
 
 // The child array of a scene node.
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 class NiNode {
 public:
     void* unk000;
     void* unk008;
     void* m_kName_pData;
-    void* m_spControllers_m_pObject;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -7600,7 +7606,7 @@ public:
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* m_spCollisionObject_m_pObject;
+    NiCollisionObject* m_spCollisionObject_m_pObject;
     void* m_uFlags_Flags;
     void* uiUserData;
     void* unk118;

@@ -19,9 +19,10 @@ public:
     return x == p.x && y == p.y && z == p.z;
   }
 };
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *pScrapHeap;
+  ScrapHeap* pScrapHeap;
   void *pBuffer;
   unsigned uiAllocSize;
   BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
@@ -69,12 +70,13 @@ public:
       new (&(*this)[index]) T(point);
   }
 };
+class MovementMessage;
 struct BSPathingNode {
   struct {
     NiPoint3 Point;
     char locationData[36];
   } Location;
-  void *spActionAtNode;
+  MovementMessage* spActionAtNode;
   NiPoint3 Tangent;
 };
 template <class T> struct PathArray : BSTArrayHeapAllocator, BSTArrayBase {

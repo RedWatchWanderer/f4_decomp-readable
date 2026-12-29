@@ -262,13 +262,14 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 
 class NiAVObject;
 class TESObjectREFR;
+class TESFileArray;
 struct TESForm {
     struct Methods {
         void *formMethods[140];
         NiAVObject *(*Get3D)(TESObjectREFR *);
     };
     virtual ~TESForm();
-    void *pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned uiFormFlags;
     bool IsDisabled() const { return (static_cast<unsigned char>(uiFormFlags >> 14) & 1) != 0; }
     char remainingFormData[12];
@@ -397,6 +398,8 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class TESEffectShader;
+class BSEffectShaderData;
 struct ShaderReferenceEffect
 {
     virtual void vf0();
@@ -472,8 +475,8 @@ struct ShaderReferenceEffect
     uint8_t pad49[0xf];
     unsigned char Particles_bHasData; // +0x58
     uint8_t pad59[0x97];
-    void* pEffectData; // +0xf0
-    void* pEffectShaderData; // +0xf8
+    TESEffectShader* pEffectData; // +0xf0
+    BSEffectShaderData* pEffectShaderData; // +0xf8
     uint8_t pad100[0x18];
     unsigned int uiFlags; // +0x118
 };
@@ -938,6 +941,8 @@ public:
 };
 
 // src: PC_PDB_2019 (ShaderReferenceEffect)
+class BSEffectShaderData;
+class NiAVObject;
 class ShaderReferenceEffect : public ReferenceEffect
 {
 public:
@@ -946,8 +951,8 @@ public:
     uint8_t pad48[0xe8 - 0x48];
     TESBoundObject* pWornObject;        // e8
     TESEffectShader* pEffectData;       // f0
-    void* pEffectShaderData;            // f8
-    void* spLastRootNode;               // 100
+    BSEffectShaderData* pEffectShaderData;            // f8
+    NiAVObject* spLastRootNode;               // 100
     float fAlphaTimer;                  // 108
     float fAddonAlpha;                  // 10c
     float fAddonScale;                  // 110
@@ -1017,13 +1022,14 @@ namespace ns_ShaderReferenceEffect_Push {
 // Private stand-ins until include/ has the types.
 // src: RTTI (NiObject)
 // src: RTTI (ShaderReferenceEffect; bases ReferenceEffect, BSTempEffect)
+class BSEffectShaderData;
 class ShaderReferenceEffect : public NiObject
 {
 public:
     void Push();
 
     unsigned char unknown010[0xE8];
-    void* pEffectShaderData;   // 0F8
+    BSEffectShaderData* pEffectShaderData;   // 0F8
     unsigned char unknown100[0x1C];
     uint32_t uiPushCount;   // 11C
 };
@@ -1310,6 +1316,7 @@ class BSMagicShaderParticles {
     unsigned char particleState[0x20];
 };
 
+class TESBoundObject;
 class ShaderReferenceEffect : public ReferenceEffect {
 public:
     virtual bool GetStackableMatch(BSTempEffect* effect) const;
@@ -1332,7 +1339,7 @@ private:
     NiPointer<NiTexture> fillTexture;
     NiPointer<NiTexture> particleTexture;
     NiPointer<NiTexture> holesTexture;
-    void* textureState;
+    TESBoundObject* textureState;
     TESEffectShader* effectShader;
     BSEffectShaderData* effectShaderData;
     NiPointer<NiAVObject> attachRoot;

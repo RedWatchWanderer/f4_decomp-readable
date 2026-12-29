@@ -19,12 +19,13 @@ public:
 };
 
 // src: RTTI (NiPosData): animation keys of one key type
+class NiPosKey;
 class NiPosData : public NiRefObject {
 public:
     virtual ~NiPosData();
 
     uint32_t m_uiNumKeys;
-    void* m_pKeys;
+    NiPosKey* m_pKeys;
     int32_t m_eType;
 };
 

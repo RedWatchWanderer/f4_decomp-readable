@@ -164,6 +164,8 @@ extern Calendar *BSTSingletonSDMBase_pinstanceS_Calendar;
 
 inline bool operator!=(const NiPoint3 &a, const NiPoint3 &b) { return a.x != b.x || a.y != b.y || a.z != b.z; }
 
+class MiddleLowProcessData;
+class HighProcessData;
 class AIProcess {
 public:
   bool SetTargetForPackage(Actor *apActor);
@@ -177,9 +179,9 @@ public:
   void SetTargetActivated(bool abFlag);
   void AlignToFurnitureAndAddPostAnimSitSleep(Actor &arActor);
 
-  void *pMiddleLow;
+  MiddleLowProcessData* pMiddleLow;
   MiddleHighProcessData *pMiddleHigh;
-  void *pHigh;
+  HighProcessData* pHigh;
   ActorPackage CurrentPackage;
   char processState[0x40];
   ObjectstoAcquire *pAcquireObject;

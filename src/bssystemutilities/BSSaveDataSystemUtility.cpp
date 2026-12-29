@@ -291,6 +291,7 @@ struct SaveDataHandle {
 };
 
 // src: RTTI (.?AVBSSaveDataSystemUtility@@); fields from this function
+class BSSaveDataSystemUtilityFile;
 class BSSaveDataSystemUtility {
 public:
     virtual ~BSSaveDataSystemUtility() {}
@@ -298,7 +299,7 @@ public:
     void* pSaveDataEventCallback;
     void* unk010;
     void* FilterID;
-    void* pSaveDataFile;
+    BSSaveDataSystemUtilityFile* pSaveDataFile;
     void* unk028;
     void* unk030;
     void* unk038;

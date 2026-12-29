@@ -705,10 +705,11 @@ public:
     bool GetNavMesh(BSTSmartPointer<BSNavmesh>& arNavMesh) const;
 };
 
+class MovementMessage;
 class BSPathingNode {
 public:
     BSPathingLocation Location; // 0x00
-    void* spActionAtNode;       // 0x30
+    MovementMessage* spActionAtNode;       // 0x30
     NiPoint3 Tangent;           // 0x38
 
     bool IsTeleportDoorNode() const;

@@ -1297,7 +1297,7 @@ public:
     NiNode* Get3D() const;   // a virtual in the game (slot 140)
 
     unsigned char unk000[0xe0];
-    void* pLoadedData;                  // 0xe0
+    TESBoundObject* pLoadedData;                  // 0xe0
     unsigned char unk0e8[0x10];
     BGSInventoryList* pInventoryList;   // 0xf8
     ExtraDataList* pExtraList;          // 0x100
@@ -1374,6 +1374,7 @@ public:
 };
 
 // A recipe: the items it needs and the form it makes.
+class TESConditionItem;
 class BGSConstructibleObject : public TESForm
 {
 public:
@@ -1385,7 +1386,7 @@ public:
 
     unsigned char unk020[0x30];
     BSTArray<Component>* pRequiredItems;   // 0x50
-    void* Conditions_pHead;
+    TESConditionItem* Conditions_pHead;
     TESForm* pCreatedItem;                 // 0x60
 };
 
@@ -1661,13 +1662,14 @@ public:
 };
 
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
     ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
 
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     uint32_t iFormFlags;                  // +0x10
     uint32_t iFormID;                     // +0x14
     uint16_t sInGameFormFlags;            // +0x18
@@ -1691,11 +1693,12 @@ public:
 const unsigned char EXTRA_DATA_CD = 0xCD;
 const unsigned char EXTRA_DATA_CE = 0xCE;
 
+class BSExtraData;
 class BaseExtraList {
 public:
     bool RemoveExtra(unsigned char aeType);
 
-    void* pUnknown00;
+    BSExtraData* pUnknown00;
     void* pUnknown08;
     void* pUnknown10;
 };
@@ -1717,6 +1720,10 @@ public:
 
 class TESRace;
 
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     virtual void VirtualSlot001();
@@ -1913,15 +1920,15 @@ public:
     void* pUnknown0A0;
     void* pUnknown0A8;
     void* pUnknown0B0;
-    void* pUnknown0B8;
+    TESObjectCELL* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
     void* pUnknown0D0;
     void* pUnknown0D8;
-    void* pUnknown0E0;
+    TESBoundObject* pUnknown0E0;
     void* pUnknown0E8;
-    void* pUnknown0F0;
-    void* pUnknown0F8;
+    LOADED_REF_DATA* pUnknown0F0;
+    BGSInventoryList* pUnknown0F8;
     ExtraDataList* pExtraList;        // +0x100
 };
 
@@ -4096,6 +4103,7 @@ public:
     unsigned char ucProcessLevel;                           // +DF
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -4175,7 +4183,7 @@ public:
     virtual void UnknownVirtual240();
     virtual void UnknownVirtual248();
 
-    void* SourceFiles;                // +08 (a TESFileContainer)
+    TESFileArray* SourceFiles;                // +08 (a TESFileContainer)
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags;  // +18
@@ -5271,6 +5279,7 @@ class TESObjectWEAP : public TESForm
 };
 
 // src: PC_PDB_2019 (HitData)
+class BGSAttackData;
 class HitData
 {
 public:
@@ -5279,7 +5288,7 @@ public:
     unsigned int uiPad44;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hSourceRef;  // 0x48
     unsigned int uiPad4C;
-    void* pUnk50;
+    BGSAttackData* pUnk50;
     BGSObjectInstanceT<TESObjectWEAP> Weapon;                                     // 0x58
     char pad_0068[0x28];
     float fHealthDamage;                                                          // 0x90
@@ -5926,11 +5935,12 @@ public:
     BSReadWriteLock* pLock;
 };
 
+class BSExtraData;
 class BaseExtraList
 {
 public:
     BSExtraData* GetExtraData(uint8_t aeType) const;
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pFlags;
 };

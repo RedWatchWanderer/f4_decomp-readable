@@ -490,10 +490,11 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 
 // The world manager: the console command asks it to show or hide the land borders.
+class TESObjectCELL;
 class TES {
 public:
     uint8_t unk00[0x58];
-    void* pUnk58;   // 0x58
+    TESObjectCELL* pUnk58;   // 0x58
 
     void ShowLandBorders(bool abShow);
 };
@@ -3292,6 +3293,9 @@ class TESFullName : public BaseFormComponent {
 public:
     BSFixedString strFullName;
 };
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     BSSpinLock GrassCreateLock, GrassTaskLock;
@@ -3299,10 +3303,10 @@ public:
     unsigned char cCellState;
     bool bAutoWaterLoaded, bCellDetached;
     ExtraDataList* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     BSTArray<TESObjectREFR*> ReferencesA;
     void* spAutoWater;
     ScatterTableLayout WaterSet;
@@ -3871,6 +3875,7 @@ bool Script::PickClosestActorFunction(
 // @f4 0x14051d020
 namespace ns_Script_GetSelectedRefFunction {
 // src: PC_PDB_2019 TESForm (the members this function uses)
+class TESFileArray;
 class TESForm {
 public:
     virtual void Unk000();
@@ -3935,7 +3940,7 @@ public:
 
     uint32_t GetFormID() const { return iFormID; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -4378,15 +4383,18 @@ struct KnowledgeEntry
 };
 
 // src: PC_PDB_2019 (AIProcess, 232 bytes)
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess
 {
 public:
     BSReadWriteLock* QKnowledgeLock() const throw();                       // AIProcess::QKnowledgeArray (its lock)
     const BSTArray<KnowledgeEntry>* QKnowledgeArray() const throw();        // AIProcess::QKnowledgeArray
 
-    void* pMiddleLow;
-    void* pMiddleHigh;
-    void* pHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
+    HighProcessData* pHigh;
 };
 
 // src: PC_PDB_2019 (Actor: the current process at 0x300)
@@ -6868,6 +6876,7 @@ namespace ns_Script_GetActorValueInfoFunction {
 // GetValueInfo console command: prints how an actor value of the selected reference is made up (current and base
 // value, base value components, modifiers and, for the player, the level-up value).
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -6931,7 +6940,7 @@ public:
     virtual void GetFormEditorIDLength();
     virtual const char* GetFullName(); // 1D0
 
-    void* sourceFiles;        // 08
+    TESFileArray* sourceFiles;        // 08
     uint32_t flags;           // 10
     uint32_t formID;          // 14
     uint16_t inGameFormFlags; // 18
@@ -8878,14 +8887,16 @@ struct NiTransform {
 class NiNode;
 
 // src: PC_PDB_2019 NiAVObject (the members this function reads)
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject {
 public:
     virtual ~NiAVObject();
 
     uint32_t m_uiRefCount;
     const char* m_kName;
-    void* m_spControllers;
-    void* pExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
     NiNode* m_pkParent;
     NiTransform m_kLocal;
     NiTransform m_kWorld;
@@ -14396,6 +14407,7 @@ bool Cmd_SetAngryWithPlayer_Execute(const SCRIPT_PARAMETER* parameters, const ch
 // @f4 0x140529f30
 namespace ns_Script_ForceRepathFunction {
 // src: PC_PDB_2019 TESForm (the members this function reads)
+class TESFileArray;
 class TESForm {
 public:
     virtual void Unk000();
@@ -14460,7 +14472,7 @@ public:
 
     uint32_t GetFormID() const { return iFormID; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -14756,6 +14768,7 @@ bool Script_DumpFormListFunction(void* apParameters, void* apCompiledParams, voi
 // @f4 0x14052a210
 namespace ns_Script_TraceAnimationEventsFunction {
 // src: PC_PDB_2019 TESForm (the members this function reads)
+class TESFileArray;
 class TESForm {
 public:
     virtual void Unk000();
@@ -14820,7 +14833,7 @@ public:
 
     uint32_t GetFormID() const { return iFormID; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -15878,10 +15891,11 @@ enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 2 };
 
 class TESObjectCELL;
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags;
   unsigned formID;
   unsigned short inGameFormFlags;
@@ -16033,13 +16047,14 @@ public:
     TESWorldSpace* GetTeleportWorldSpace();
 };
 
+class TESBoundObject;
 struct OBJ_REFR
 {
     NiPoint3 angle;
     float fAnglePad;
     NiPoint3 location;
     float fLocationPad;
-    void* pObjectReference;
+    TESBoundObject* pObjectReference;
 };
 
 class TESObjectREFR
@@ -16795,6 +16810,7 @@ extern "C" bool Script_PrintAudioDeviceInfo()
 // @f4 0x14052c0b0
 namespace ns_Script_SetHarvestedFunction {
 // src: PC_PDB_2019 TESForm (the members this function uses)
+class TESFileArray;
 class TESForm {
 public:
     virtual void Unk000();
@@ -16859,7 +16875,7 @@ public:
 
     uint32_t GetFormID() const { return iFormID; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -17879,6 +17895,7 @@ namespace ns_Script_SetVoiceTypeFunction {
 class Script;
 class ExtraDataList;
 
+class TESFileArray;
 class TESObjectREFR
 {
 public:
@@ -17897,7 +17914,7 @@ public:
     virtual void CreateDuplicateForm();
     virtual void AddChange(uint32_t changeFlags);
 
-    void* sourceFiles;          // 08
+    TESFileArray* sourceFiles;          // 08
     uint32_t flags;             // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18

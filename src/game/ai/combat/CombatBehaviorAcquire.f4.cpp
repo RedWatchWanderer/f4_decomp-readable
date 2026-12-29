@@ -65,6 +65,7 @@ struct BSHandleRefObject
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR
 {
     uint64_t unk00;
@@ -74,7 +75,7 @@ struct TESObjectREFR
     uint64_t unk18;
     BSHandleRefObject refObject;
     uint64_t unk30[22];
-    void* pObjectReference;
+    TESBoundObject* pObjectReference;
 
     bool IsDisabled() const { return (uiFormFlags >> 11) & 1; }
     bool IsDeleted() const { return (uiFormFlags >> 5) & 1; }
@@ -2750,10 +2751,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -2876,7 +2878,7 @@ struct NiPoint3 {
 class BGSWorldLocation {
 public:
   NiPoint3 position;
-  void *world;
+  TESForm* world;
   BGSWorldLocation() : world(0) {}
 };
 class CombatRange {

@@ -526,6 +526,7 @@ namespace ns_VatsEffectControl_RenderMask {
 class NiCamera;
 class NiVisibleArray;
 class NiAccumulator;
+class ShadowSceneNode;
 class BSShaderAccumulator {
 public:
     char pad000[0x558];

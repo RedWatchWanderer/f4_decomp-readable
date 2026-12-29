@@ -283,18 +283,21 @@ class BGSProcedureTreeExecStateFactory {
 public:
   static void DestroySafe(IProcedureTreeExecState *apExecState);
 };
+class BGSProcedureUseIdleMarkerExecState;
+class BSPathingSolution;
+class BSActorPathingMessageQueue;
 class BGSProcedurePatrolExecState {
 public:
   char treeState[0x10];
   PatrolActorPackageData *pPatrolData;
-  void *pIdleMarkerState;
+  BGSProcedureUseIdleMarkerExecState* pIdleMarkerState;
   BGSProcedureSitSleepExecState *pSitSleepState;
   char travelState[0x20];
   BSTSmartPointer<PathingRequest> spCurrentRequest;
-  void *pRequestState;
-  void *pBuiltRequests;
+  PathingRequest* pRequestState;
+  BSPathingSolution* pBuiltRequests;
   char queueState[0x10];
-  void *pBuildQueue;
+  BSActorPathingMessageQueue* pBuildQueue;
   bool bComplete;
   bool bAtRef;
   bool bStartFlight;
@@ -493,6 +496,7 @@ void BGSProcedurePatrol::ProcessHigh(BGSProcessContext &arContext) const {
 // @f4 0x1406ed110
 namespace ns_BGSProcedurePatrol_StartAtRefBehavior {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -500,7 +504,7 @@ public:
     // Form flag 0x20 marks a deleted form.
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -1439,11 +1443,12 @@ public:
     BSPathingLocation MakePathingLocation(const TESObjectREFR* apRef);
 };
 
+class TESQuest;
 class BGSProcessParams
 {
 public:
     Actor* pActor;
-    void* pad08;
+    TESQuest* pad08;
     BGSPackageDataList* pDataList;
     void* pCleanUp;
     void* pad20;
@@ -1481,6 +1486,8 @@ public:
     void Process(BGSProcessContext& arContext);
 };
 
+class BSPathingSolution;
+class BSActorPathingMessageQueue;
 class BGSProcedurePatrolExecState : public IProcedureTreeExecState
 {
     friend class BGSProcedurePatrol;
@@ -1493,9 +1500,9 @@ public:
     char pad20[0x48 - 0x20];
     BSTSmartPointer<PathingRequest> spPathRequest;    // +48
     char pad50[0x8];
-    void* pQueuedPath;                                // +58
+    BSPathingSolution* pQueuedPath;                                // +58
     char pad60[0x70 - 0x60];
-    void* pPendingRequest;                            // +70
+    BSActorPathingMessageQueue* pPendingRequest;                            // +70
     char pad78;
     bool bAtPatrolPoint;                              // +79
 };
@@ -2096,21 +2103,26 @@ extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" __declspec(thread) unsigned int etMemContextS;
 
+class BGSProcedureUseIdleMarkerExecState;
+class BGSProcedureSitSleepExecState;
+class PathingRequest;
+class BSPathingSolution;
+class BSActorPathingMessageQueue;
 class BGSProcedurePatrolExecState : public BGSTypedItem<BGSProcedurePatrolExecState, IProcedureTreeExecState> {
 public:
     BGSProcedurePatrolExecState();  // src: PC_PDB_2019 0x1406f0150
 
     float fStandardPatrolPointRadius;
-    void* pPatrolData;
-    void* pUseIdleMarkerExecState;
-    void* pSitSleepExecState;
+    PatrolActorPackageData* pPatrolData;
+    BGSProcedureUseIdleMarkerExecState* pUseIdleMarkerExecState;
+    BGSProcedureSitSleepExecState* pSitSleepExecState;
     BGSPackageDataRef FurnTarget;
-    void* spPathRequest;
-    void* spNextPathRequest;
-    void* spNextPath;
-    void* spToOneAheadMarkerPathRequest;
-    void* spOneToTwoAheadMarkerPathRequest;
-    void* spBuildingNextPathQueue;
+    PathingRequest* spPathRequest;
+    PathingRequest* spNextPathRequest;
+    BSPathingSolution* spNextPath;
+    PathingRequest* spToOneAheadMarkerPathRequest;
+    PathingRequest* spOneToTwoAheadMarkerPathRequest;
+    BSActorPathingMessageQueue* spBuildingNextPathQueue;
     bool bPathThroughMarker;
     bool bCompleted;
     bool bInitInFlight;
@@ -2226,12 +2238,13 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer {
 };
 
 // The load buffer an actor package's data reads from.  src: PC_PDB_2019 (constructor), 0x10 bytes
+class TESPackage;
 class ActorPackageLoadFormBuffer {
 public:
     ActorPackageLoadFormBuffer(BGSLoadFormBuffer* apBuffer);
 
-    void* unresolved_00;
-    void* unresolved_08;
+    BGSLoadFormBuffer* unresolved_00;
+    TESPackage* unresolved_08;
 };
 
 // A path request, reference counted, deleted through its virtual destructor.  src: PC_PDB_2019 (class key)
@@ -2394,7 +2407,7 @@ public:
     PathingStreamLoadGame(BGSLoadGameBuffer* apBuffer);
     virtual ~PathingStreamLoadGame();
 
-    void* unresolved_08;
+    BGSLoadGameBuffer* unresolved_08;
 };
 
 // The data a package keeps per actor.  src: PC_PDB_2019 (class key); the load slot's name is reasoned
@@ -2545,12 +2558,13 @@ class BGSProcedureSitSleepExecState : public IProcedureTreeExecState {
 };
 
 // A package data reference (32 bytes; members not modelled).  src: PC_PDB_2019 (field type)
+class PackageTarget;
 class BGSPackageDataRef {
 public:
     void* unresolved_00;
     void* unresolved_08;
     void* unresolved_10;
-    void* unresolved_18;
+    PackageTarget* unresolved_18;
 };
 
 // The patrol procedure's execution state.  src: PC_PDB_2019 (class layout), 0x80 bytes

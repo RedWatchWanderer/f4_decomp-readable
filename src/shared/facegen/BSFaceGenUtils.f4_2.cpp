@@ -40,12 +40,13 @@ public:
     float scale;
 };
 
+class NiCamera;
 class NiUpdateData {
 public:
     NiUpdateData() : time(0.0f), updateTask(nullptr), traversalFlags(0), updatePass(0) {}
 
     float time;
-    void* updateTask;
+    NiCamera* updateTask;
     uint64_t traversalFlags;
     uint32_t updatePass;
 };

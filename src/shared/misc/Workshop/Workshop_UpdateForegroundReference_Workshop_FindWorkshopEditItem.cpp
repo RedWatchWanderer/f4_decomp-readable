@@ -350,6 +350,7 @@ struct hknpCollisionDispatchType
 };
 
 // src: PDB 1.10.155 (hknpShape: the base, the nested enumeration, members m_flags to m_properties, the constructor; the reserved range is a gap named by its offset); a private stand-in until include/ has the class
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -380,7 +381,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     unsigned char unknown028[8];
 };
 

@@ -619,7 +619,7 @@ public:
   enum AdditionFlagsEnum { DEFAULT_FLAGS = 0 };
   char m_managersAndSimulation[0x5a0];
   hkVector4f m_gravity;
-  void *m_defaultModifierSet;
+  hkReferencedObject* m_defaultModifierSet;
   hkRefPtr<hknpMaterialLibrary> m_materialLibrary;
   hkRefPtr<hknpMotionPropertiesLibrary> m_motionPropertiesLibrary;
   char m_qualityAndDispatchState[0xb8];

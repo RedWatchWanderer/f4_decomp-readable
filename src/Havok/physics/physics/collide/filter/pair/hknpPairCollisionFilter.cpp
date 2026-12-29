@@ -639,10 +639,11 @@ struct hknpCollisionQueryType
 
 
 
+class hknpCollisionFilter;
 struct hknpPairCollisionFilter
 {
     uint8_t unknown000[0x28];
-    void* m_childFilter_m_pntr;
+    hknpCollisionFilter* m_childFilter_m_pntr;
 };
 
 struct PairFilterCallback

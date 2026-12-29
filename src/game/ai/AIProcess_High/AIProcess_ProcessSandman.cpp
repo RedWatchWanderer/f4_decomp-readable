@@ -453,6 +453,7 @@ struct HighProcessData
     bool bSkipVoiceEndIdleStop;
 };
 
+class MiddleLowProcessData;
 class AIProcess
 {
   public:
@@ -481,7 +482,7 @@ class AIProcess
     void SetTargetActivated(bool abFlag);
     void SetRunOncePackage(TESPackage* apPack, Actor* apActor);
 
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;
     char pad18[0x90];

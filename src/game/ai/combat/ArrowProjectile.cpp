@@ -109,12 +109,14 @@ Object* ArrowProjectile_ctor(Object* apThis)
 
 // @f4 0x140fa20c0
 namespace ns_ArrowProjectile_ctor_ProjectileLaunchData {
+class TESObjectREFR;
+class TESAmmo;
 class ProjectileLaunchData {
 public:
     char pad0[0x20];        // 0x00
-    void* pShooter;         // 0x20
+    TESObjectREFR* pShooter;         // 0x20
     char pad1[0x18];        // 0x28
-    void* pFromAmmo;        // 0x40
+    TESAmmo* pFromAmmo;        // 0x40
     char pad2[0x30];        // 0x48
     void* pPoison;          // 0x78
 };

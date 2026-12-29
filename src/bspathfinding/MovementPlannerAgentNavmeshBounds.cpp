@@ -109,6 +109,7 @@ struct MovementPlannerAgentNavmeshBounds;
 struct Object2;
 struct Object3;
 
+class IMovementControllerRegisterInterface;
 struct MovementPlannerAgentNavmeshBounds
 {
     ~MovementPlannerAgentNavmeshBounds();
@@ -117,7 +118,7 @@ struct MovementPlannerAgentNavmeshBounds
     void* m18; // +0x18
     void* m20; // +0x20
     uint8_t pad28[0x8];
-    void* pRegisterInterface; // +0x30
+    IMovementControllerRegisterInterface* pRegisterInterface; // +0x30
     uint8_t pad38[0x18];
     Object3* spPendingObstacles_pPtr; // +0x50
     unsigned char m58; // +0x58

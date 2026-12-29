@@ -41,9 +41,10 @@ struct hkbGeneratorPartitionInfo {
     }
 };
 
+class hkbGeneratorSyncInfo;
 struct hkbGenerator : hkbNode {
     hkbGeneratorPartitionInfo m_partitionInfo;
-    void* m_syncInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
     uint8_t pad80[0x8];
 
     hkbGenerator(int type)
@@ -289,25 +290,28 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 class hkbBlenderGeneratorChild;
 
+class hkbVariableBindingSet;
+class hkbNodeInfo;
+class hkbGeneratorSyncInfo;
 class hkbGenerator {
 public:
     virtual ~hkbGenerator();
 
     void* pUnknown08;
-    void* pUnknown10;
+    hkbVariableBindingSet* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
     void* pUnknown28;
     void* pUnknown30;
     void* pUnknown38;
     void* pUnknown40;
-    void* pUnknown48;
+    hkbNodeInfo* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
     void* pUnknown60;
     void* pUnknown68;
     void* pUnknown70;
-    void* pUnknown78;
+    hkbGeneratorSyncInfo* pUnknown78;
     void* pUnknown80;
 };
 
@@ -801,6 +805,8 @@ namespace ns_hkAlgorithm_bubbleSort_short_LessThan {
 // src: PC_PDB_2019 0x1418cd620
 // hkAlgorithm::bubbleSort<short, LessThan>  (Havok/Behavior/Behavior/Generator/Blender/hkbBlenderGenerator.cpp)
 
+class hkbGenerator;
+class hkbBoneWeightArray;
 struct hkbBlenderGeneratorChild {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
@@ -808,8 +814,8 @@ struct hkbBlenderGeneratorChild {
     unsigned __int64 m_cachedBindables_m_data;
     unsigned __int64 unk20;
     unsigned __int64 unk28;
-    void* m_generator;
-    void* m_boneWeights;
+    hkbGenerator* m_generator;
+    hkbBoneWeightArray* m_boneWeights;
     float m_weight;
     float m_worldFromModelWeight;
 };

@@ -18,9 +18,10 @@ namespace ns_ImageSpaceEffectWaterDisplacement_Render {
 
 class BSTriShape : public NiObjectNET {};
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {};
+class NiTexture;
 class ImageSpaceTexture {
     bool bForceAniso;
-    void* pTexture;
+    NiTexture* pTexture;
     int iRenderTarget, iDepthBuffer, iStencilBuffer, iFilterMode, iClampMode;
     bool bAcquiredTarget;
 

@@ -102,10 +102,11 @@ bool BGSSynchronizedAnimationManager_lambda_4b841932_operator_call(void* context
 namespace ns_BGSSynchronizedAnimationInstance_Revert {
 class Actor;
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned int formFlags;
   unsigned int formID;
   unsigned short inGameFormFlags;
@@ -6467,9 +6468,10 @@ uint32_t BSTArray_Add_BSPointerHandle_8(SmallArray* array, const uint32_t* value
 namespace ns_BSTArray_Add_BSTSmartPointer_BGSSynchronizedAnimationInstance_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 

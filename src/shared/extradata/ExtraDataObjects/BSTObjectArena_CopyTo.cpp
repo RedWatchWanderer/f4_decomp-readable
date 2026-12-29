@@ -9,9 +9,10 @@ struct SubGraphData
     uint64_t uiData[14];
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 
 // A heap allocator with a local buffer of N bytes, used until the array outgrows it (top bit of the size).

@@ -43949,6 +43949,7 @@
 "??DNiTransform@@QEBA?AV0@AEBV0@@Z":"0x1401a0d00",
 "?BSstristr@ns_ConnectPointNamesMatch@@YAPEBDPEBD0@Z":"0x140053f30",
 "?ComputeBodyTransf_NiAVObject@ns_ComputeBodyTransf_Workshop@@YAXPEAUNiAVObject@1@PEBUNiTransform@1@PEBUbhkNPCollisionObject@1@PEAUhkTransformf@1@@Z":"0x1401fe920",
+"?ComputeBodyTransf_NiAVObject@ns_ComputeBodyTransf_Workshop@@YAXPEAVNiAVObject@1@PEBVNiTransform@@PEBUbhkNPCollisionObject@1@PEAVhkTransformf@@@Z":"0x1401fe920",
 "?ComputeBodyTransf_NiAVObject@ns_ComputeBodyTransf_Workshop@@YAXPEAVNiAVObject@@PEBVNiTransform@@PEBUbhkNPCollisionObject@1@PEAVhkTransformf@@@Z":"0x1401fe920",
 "?DirectX_g_XMIdentityR3@ns_ComputeBodyTransf_NiAVObject@@3QBMB":"0x142c48f50",
 "?DirectX_g_XMMask3@ns_ComputeBodyTransf_NiAVObject@@3T__m128@@B":"0x142c49380",

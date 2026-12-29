@@ -359,12 +359,13 @@ public:
     hkUint8 pad0f8[0x270 - 0xf8];
 };
 
+class BGSDecalGroup;
 class GrenadeProjectile : public Projectile
 {
 public:
     virtual void InitHavok();
 
-    void* pDecalGroup;              // 270
+    BGSDecalGroup* pDecalGroup;              // 270
     bool bCollisionGroupReset;      // 278
 
 protected:
@@ -1246,6 +1247,8 @@ public:
     unsigned char pad_00f0[0x20];
 };
 
+class TESForm;
+class TBO_InstanceData;
 class GrenadeProjectile : public Projectile
 {
 public:
@@ -1256,8 +1259,8 @@ public:
     unsigned int hShooter;
     unsigned int hDesiredTarget;
     unsigned char pad_01b0[0x88];
-    void* WeaponSource;       // BGSObjectInstanceT<TESObjectWEAP>::pObject
-    void* WeaponSourceData;   // BGSObjectInstanceT<TESObjectWEAP>::pInstanceData
+    TESForm* WeaponSource;       // BGSObjectInstanceT<TESObjectWEAP>::pObject
+    TBO_InstanceData* WeaponSourceData;   // BGSObjectInstanceT<TESObjectWEAP>::pInstanceData
     unsigned char pad_0248[0x18];
     unsigned __int64 uiFlags;
 };

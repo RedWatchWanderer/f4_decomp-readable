@@ -62,12 +62,13 @@ protected:
 };
 
 // src: RTTI
+class BSMasterParticleSystem;
 class BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr {
 public:
     BSPSysMultiTargetEmitterCtlr() : pMasterParticleSystem(0), usMaxFullEmitters(0) {}
     static NiObject* CreateObject();
 
-    void* pMasterParticleSystem;  // src: reasoned (+0x80)
+    BSMasterParticleSystem* pMasterParticleSystem;  // src: reasoned (+0x80)
     uint16_t usMaxFullEmitters;  // src: reasoned (+0x88)
     uint8_t unk08a;  // src: reasoned (not set by the constructor)
     uint8_t unk08b;  // src: reasoned (not set by the constructor)

@@ -1038,6 +1038,7 @@ public:
     uint32_t uiSize;
 };
 
+class NiAVObject;
 class SpectatorPackage : public TESPackage {
 public:
     virtual void Copy(TESForm* apCopy);
@@ -1050,7 +1051,7 @@ public:
     NiPoint3 EventCenter; // +0xE0
     uint32_t padEC;
     BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator> ThreatInfoList; // +0xF0
-    void* spDebugGeometry; // +0x108
+    NiAVObject* spDebugGeometry; // +0x108
 };
 
 // src: PC_PDB_2019 0x140f59360
@@ -1621,6 +1622,7 @@ public:
 };
 
 // src: PC_PDB_2019 (SpectatorPackage)
+class NiAVObject;
 class SpectatorPackage : public TESPackage
 {
 public:
@@ -1633,7 +1635,7 @@ public:
     bool bFlagCompleted;                            // dc
     NiPoint3 EventCenter;                           // e0
     BSTArray<SpectatorThreatInfo> ThreatInfoList;   // f0
-    void* spDebugGeometry;                          // 108
+    NiAVObject* spDebugGeometry;                          // 108
 };
 
 // the game clock that iLastPathRequestTime is taken from (real name unknown)

@@ -172,6 +172,7 @@ private:
 
 
 // src: reasoned layout (Havok hknpBody: transform, then the body flags; 0x90 bytes per body)
+class hknpShape;
 class hknpBody
 {
 public:
@@ -184,7 +185,7 @@ public:
     float m_position[4];                        // 30
     uint32_t m_flags;                           // 40
     uint32_t m_collisionFilterInfo;             // 44
-    const void* m_shape;                        // 48
+    const hknpShape* m_shape;                        // 48
     uint64_t unk50;                             // 50
     uint64_t unk58;                             // 58
     hknpBodyId m_id;                            // 60
@@ -287,12 +288,14 @@ class hknpBSWorld : public hknpWorld
 };
 
 // src: PC_PDB_2019 0x140640ae0 (pdb layout)
+class hknpSolverData;
+class hknpSimulationThreadContext;
 struct hknpEventHandlerInput
 {
     hknpWorld* m_world;                         // 00
-    void* m_solverData;                         // 08
+    hknpSolverData* m_solverData;                         // 08
     void* m_commandWriter;                      // 10
-    void* m_simulationThreadContext;            // 18
+    hknpSimulationThreadContext* m_simulationThreadContext;            // 18
     unsigned int m_bodiesAreReversed;           // 20
 };
 
@@ -1047,12 +1050,13 @@ public:
 
 
 // src: RTTI (TESForm) and modding-community layout
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;          // 08
+    TESFileArray* sourceFiles;          // 08
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -1171,7 +1175,7 @@ public:
     // src: PC_PDB_2019 0x14062ffa0
     ZoneEntry* RemoveTargetFromZone(hknpBodyId aZoneBodyId, BSPointerHandle<TESObjectREFR> ahTarget);
 
-    void* m_pZones;                             // 08
+    ZoneEntry* m_pZones;                             // 08
 };
 
 // src: PC_PDB_2019 0x140641380 (pdb layout: BGSZoneTargetListener at 00, bhkTrapListener at 10)
@@ -1308,6 +1312,7 @@ public:
     bool ShouldBeRagdolled() const;
 };
 
+class hknpShape;
 class hknpBody
 {
 public:
@@ -1316,7 +1321,7 @@ public:
     float m_transform[16];
     uint32_t m_flags;
     uint32_t m_collisionFilterInfo;
-    const void* m_shape;
+    const hknpShape* m_shape;
     uint64_t m_aabbMin;
     uint64_t m_aabbMax;
     hknpBodyId m_id;

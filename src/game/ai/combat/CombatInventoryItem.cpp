@@ -620,6 +620,7 @@ namespace BGSMod
 
 
 // src: RTTI (TESForm); slots and members after CommonLibF4 TESForms.h.
+class TESFileArray;
 class TESForm : public BaseFormComponent
 {
 public:
@@ -692,7 +693,7 @@ public:
     virtual uint32_t GetFilledSlotsImpl() const;                                           // 48
     virtual float GetDesirability(TBO_InstanceData* instanceData, const TESForm* user) const;   // 49
 
-    void* sourceFiles;          // 08 (TESFileContainer)
+    TESFileArray* sourceFiles;          // 08 (TESFileContainer)
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -751,10 +752,11 @@ namespace ns_CombatInventoryItemComposite_IsValid {
 // Private stand-ins until include/ has the types.
 
 // src: RTTI (CombatInventoryItem; bases CombatFormObject, CombatObjectBase)
+class TESForm;
 class CombatInventoryItem : public NiRefObject
 {
 public:
-    void* unknown010;   // 010
+    TESForm* unknown010;   // 010
 };
 
 // src: RTTI (CombatInventoryItemComposite)
@@ -764,7 +766,7 @@ public:
     bool IsValid() const;
 
     unsigned char unknown018[0x20];
-    void* unknown038;   // 038
+    TESForm* unknown038;   // 038
 };
 
 bool CombatInventoryItemComposite::IsValid() const
@@ -776,6 +778,7 @@ bool CombatInventoryItemComposite::IsValid() const
 // @f4 0x14104de00
 namespace ns_CombatInventoryItemComposite_SaveGame {
 // src: RTTI
+class TESForm;
 class CombatInventoryItemComposite
 {
 public:
@@ -783,7 +786,7 @@ public:
     void CombatInventoryItem_SaveGame(void* target);
 
     uint8_t unk00[0x38];
-    void*   item; // 0x38
+    TESForm*   item; // 0x38
 };
 
 void BGSSaveGameBuffer_SaveFormID_TESForm(void* target, void* item, int flags);
@@ -952,10 +955,11 @@ namespace ns_CombatInventoryItemMelee_GetOptimalRange {
 extern float fCombatInventoryOptimalRangePercent_uValue_str;   // a scale factor
 
 // src: RTTI (CombatInventoryItem; bases CombatFormObject, CombatObjectBase)
+class TESForm;
 class CombatInventoryItem : public NiRefObject
 {
 public:
-    void* unknown010;   // 010
+    TESForm* unknown010;   // 010
 };
 
 // src: RTTI (CombatInventoryItemMelee)
@@ -1165,10 +1169,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -1674,11 +1679,12 @@ BGSObjectInstance* BGSObjectInstance_ctor(BGSObjectInstance* instance, const BGS
 bool CombatUtilities_IsSecondaryItem(const BGSObjectInstance& instance) throw();
 
 // src: RTTI/modding community (BGSObjectInstance: object + instance data)
+class TESForm;
 struct BGSObjectInstance
 {
     BGSObjectInstance(const BGSObjectInstance& rhs) { BGSObjectInstance_ctor(this, rhs); }
 
-    void* object;                                  // 00
+    TESForm* object;                                  // 00
     BSTSmartPointer<TBO_InstanceData> instanceData; // 08
 };
 
@@ -3975,6 +3981,8 @@ public:
 };
 
 // src: RTTI (CombatMagicItemData)
+class EffectItem;
+class CombatMagicEffectData;
 class CombatMagicItemData
 {
 public:
@@ -3987,9 +3995,9 @@ public:
     CombatController* pCombatController;   // 18
     NiPointer<TESObjectREFR> spCaster;     // 20
     NiPointer<TESObjectREFR> spTarget;     // 28
-    void* pData30;                         // 30
+    EffectItem* pData30;                         // 30
     float fRange;                          // 38
-    void* pData40;                         // 40
+    CombatMagicEffectData* pData40;                         // 40
     float fScore;                          // 48
 };
 
@@ -4099,6 +4107,7 @@ struct ActorHandle { unsigned iBits; };
 struct CombatHandlePtr { struct Actor* spObject; struct Actor* pObject; };
 struct ActorLookup { struct Actor* pCached; ActorHandle h; };
 
+class MagicItem;
 struct MagicCaster
 {
     virtual void m0() {}
@@ -4125,7 +4134,7 @@ struct MagicCaster
     virtual void m21() {}
     virtual int GetState() { return 0; }
     char pad8[0x28 - 8];
-    void* pCurrentSpell;
+    MagicItem* pCurrentSpell;
 };
 
 struct RefCountedObject
@@ -6335,6 +6344,7 @@ public:
 };
 
 // src: RTTI
+class BGSEquipSlot;
 class CombatInventoryItem : public CombatFormObject
 {
 public:
@@ -6347,7 +6357,7 @@ public:
     ObjectInstance instance;    // 10
     uint32_t unk20;             // 20
     uint32_t unk24;             // 24
-    void* unk28;                // 28
+    BGSEquipSlot* unk28;                // 28
     uint32_t unk30;             // 30
     uint32_t unk34;             // 34
     uint64_t unk38;             // 38

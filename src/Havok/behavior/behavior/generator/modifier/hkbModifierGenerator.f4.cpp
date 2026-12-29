@@ -19,12 +19,13 @@ public:
     uint64_t unk40;
     uint64_t m_nodeInfo;
 };
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 public:
     hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
     virtual ~hkbGenerator();
     hkbGeneratorPartitionInfo m_partitionInfo;   // 50
-    void* m_syncInfo;                            // 78
+    hkbGeneratorSyncInfo* m_syncInfo;                            // 78
     uint64_t m_pad80;
 };
 class hkbModifier;

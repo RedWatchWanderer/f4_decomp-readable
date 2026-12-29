@@ -6,12 +6,14 @@
 #include "BSTArray_inst.h"
 
 class NiNode;
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiRefObject {
 public:
     NiExtraData* GetExtraData(const BSFixedString& kKey) const;
     BSFixedString m_kName;
-    void* m_spControllers;
-    void* m_ppkExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_ppkExtra;
 };
 
 class NiAVObject : public NiObjectNET {

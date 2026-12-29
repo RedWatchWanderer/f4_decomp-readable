@@ -13,9 +13,10 @@ extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern struct TESObjectREFR* pPlayer_2;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
+class TESFileArray;
 struct TESForm {
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formId;
     uint16_t inGameFlags;

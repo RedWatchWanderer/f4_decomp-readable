@@ -450,6 +450,7 @@ struct hkRelArrayVertices {
     }
 };
 
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -457,7 +458,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 
     __forceinline const class hknpConvexShape* asConvexShape() const
     {
@@ -1216,13 +1217,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery {
     hkFloat32 m_accuracy;                     // 0x68
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;                   // 0x00
     const class hknpShape* m_rootShape;       // 0x08
     const class hknpShape* m_parentShape;     // 0x10
     hknpShapeKeyPath m_shapeKeyPath;          // 0x18
     const hkTransformf* m_shapeToWorld;       // 0x20
-    const void* m_scalingInternals;           // 0x28
+    const hknpShapeKeyMask* m_scalingInternals;           // 0x28
     hkFloat32 m_scaledRadius;                 // 0x30
     hkBool32 m_isScaled;                      // 0x34
     hkUint64 m_pad38;                         // 0x38
@@ -1741,8 +1743,9 @@ struct hknpQueryFilterData {
     uint64_t m_userData;
 };
 
+class hknpCollisionFilter;
 struct hknpCollisionQuery {
-    void* m_filter;
+    hknpCollisionFilter* m_filter;
     hknpQueryFilterData m_filterData;
     uint8_t m_levelOfDetail;
     uint8_t unk19[7];
@@ -1907,14 +1910,17 @@ struct hknpShapeKeyPath
 };
 
 // src: PDB 1.10.155
+class hknpBody;
+class hkTransformf;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
-    const void* m_body;
+    const hknpBody* m_body;
     const void* m_rootShape;
     const void* m_parentShape;
     hknpShapeKeyPath m_shapeKeyPath;
-    const void* m_shapeToWorld;
-    const void* m_shapeKeyMask;
+    const hkTransformf* m_shapeToWorld;
+    const hknpShapeKeyMask* m_shapeKeyMask;
     float m_shapeConvexRadius;
     unsigned int m_shapeIsScaled;
     unsigned int m_shapeScaleMode;

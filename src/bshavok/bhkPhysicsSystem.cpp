@@ -40,7 +40,7 @@ struct bhkPhysicsSystem : NiObject
     uint64_t basePadding0;
     uint64_t basePadding8;
     void* spSystemData;
-    void* spSystemInstance;
+    hknpPhysicsSystem* spSystemInstance;
     bool ActivateOnAdd;
 };
 
@@ -2153,9 +2153,10 @@ void* bhkRagdollSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141d883f0
 namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_Add {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* reserved;
+    ScrapHeap* reserved;
     uint16_t* data;
     uint32_t capacity;
     uint32_t pad;

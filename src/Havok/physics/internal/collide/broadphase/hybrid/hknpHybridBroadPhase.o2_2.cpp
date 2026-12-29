@@ -54,8 +54,9 @@ public:
 };
 
 
+class hknpCollisionFilter;
 struct hknpCollisionQuery {
-    void* m_filter;
+    hknpCollisionFilter* m_filter;
     hknpQueryFilterData m_filterData;
     uint8_t m_levelOfDetail;
     uint8_t unk19[7];

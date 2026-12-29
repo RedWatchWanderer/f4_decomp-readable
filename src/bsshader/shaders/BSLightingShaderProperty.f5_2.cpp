@@ -113,10 +113,11 @@ public:
     float fMaterialAlpha;
 };
 
+class NiTexture;
 class BSEffectShaderData {
 public:
     unsigned char effectData[0x20];
-    void* spEnvironmentTexture;
+    NiTexture* spEnvironmentTexture;
     unsigned char colorData[0x74 - 0x28];
     unsigned int uiBlendMode;
     unsigned char clampData[0x7d - 0x78];
@@ -394,6 +395,7 @@ extern unsigned int S19_BSLightingShaderProperty;
 extern BSFixedString strBoneTintingED_BSLightingShaderProperty;
 extern void atexit_BSLightingShaderProperty_GetRenderPasses_strBoneTintingED();
 
+class NiColor;
 class BSLightingShaderProperty : public BSShaderProperty {
 public:
     virtual RenderPassArray* GetRenderPasses(BSGeometry* apGeom, unsigned int auiRenderMode, BSShaderAccumulator* apAccumulator);
@@ -404,7 +406,7 @@ public:
     RenderPassArray kDepthMapRenderPassListA[3];
     BSRenderPass* pDepthRenderPass;
     RenderPassArray kForwardPassList;
-    void* pEmitColor;
+    NiColor* pEmitColor;
     void* rootName;
     float fEmitColorScale;
     float fForcedDarkness;
@@ -789,10 +791,11 @@ public:
     float fMaterialAlpha;
 };
 
+class NiTexture;
 class BSEffectShaderData {
 public:
     unsigned char effectData[0x20];
-    void* spEnvironmentTexture;
+    NiTexture* spEnvironmentTexture;
     unsigned char colorData[0x74 - 0x28];
     unsigned int uiBlendMode;
     unsigned char clampData[0x7d - 0x78];
@@ -999,6 +1002,7 @@ extern float BSLightingShaderProperty_fSpecularLODFadeEnd;
 extern float BSLightingShaderProperty_fDecalLODFadeStart;
 extern float BSLightingShaderProperty_fDecalLODFadeEnd;
 
+class NiColor;
 class BSLightingShaderProperty : public BSShaderProperty {
 public:
     void GetRenderPasses_Forward(BSGeometry* apGeom, unsigned int auiRenderMode, BSShaderAccumulator* apAccumulator);
@@ -1008,7 +1012,7 @@ public:
     RenderPassArray kDepthMapRenderPassListA[3];
     BSRenderPass* pDepthRenderPass;
     RenderPassArray kForwardPassList;
-    void* pEmitColor;
+    NiColor* pEmitColor;
     void* rootName;
     float fEmitColorScale;
     float fForcedDarkness;

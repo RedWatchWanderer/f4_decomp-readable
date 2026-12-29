@@ -38,7 +38,7 @@ class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() throw() : allocator(0), data(0), capacity(0) {}
 
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 };

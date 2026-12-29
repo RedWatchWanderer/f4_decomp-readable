@@ -34,6 +34,7 @@ const BSFixedString& QRotateRight();
 }
 
 
+class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     virtual void vfunc74();
@@ -63,7 +64,7 @@ public:
     void* unkA0;
     void* unkA8;
     void* unkB0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     float fAngleX;
     float fAngleY;
     float fAngleZ;
@@ -126,8 +127,8 @@ protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTarget, Data aData);
 
 public:
-    void* spRef;
-    void* spTarget;
+    TESObjectREFR* spRef;
+    TESObjectREFR* spTarget;
     BGSAction* pAction;
     uint32_t ePriority;
     Data ActionData;

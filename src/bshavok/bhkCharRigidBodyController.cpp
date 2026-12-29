@@ -140,12 +140,13 @@ extern const void* bhkCharacterRigidBody_vftable[];
 extern uint32_t bhkCharacterRigidBody_uiCountS;
 
 // Rigid-body wrapper embedded in the controller; its base part is built out of line.
+class hkReferencedObject;
 struct bhkCharacterRigidBody
 {
     const void* const* vtable;
     uint32_t refCount;
     uint32_t unk0C;
-    void* spCharRigidObject_m_pntr;
+    hkReferencedObject* spCharRigidObject_m_pntr;
 };
 
 // Collector of query hits, built out of line with its capacity.
@@ -236,11 +237,13 @@ struct hkcdManifold4 {
 };
 
 // src: PC_PDB_2019 hknpEventHandlerInput
+class hknpSolverData;
+class hknpSimulationThreadContext;
 struct hknpEventHandlerInput {
     hknpWorld* m_world;
-    void* m_solverData;
+    hknpSolverData* m_solverData;
     void* m_commandWriter;
-    void* m_simulationThreadContext;
+    hknpSimulationThreadContext* m_simulationThreadContext;
     unsigned int m_bodiesAreReversed;
 };
 
@@ -1178,13 +1181,14 @@ namespace ns_bhkCharRigidBodyController_Init {
 class hknpBSWorld {};
 struct hknpBodyId { unsigned int m_id; };
 
+class bhkWorld;
 class bhkCharacterControllerCinfo
 {
 public:
     unsigned char pad0[0x10];
     unsigned int m_ui10;
     unsigned char pad1[4];
-    void* m_p18;
+    bhkWorld* m_p18;
     unsigned char pad2[0xa0 - 0x20];
 };
 
@@ -1847,10 +1851,11 @@ namespace ns_bhkCharRigidBodyController_SetPositionImpl {
 class bhkNPCollisionObject;
 
 class bhkWorld;
+class hknpShape;
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
-  const void *m_shape;
+  const hknpShape* m_shape;
   hkUint16 m_aabb[8];
   hknpBodyId m_id, m_nextAttachedBodyId;
   hknpMotionId m_motionId;
@@ -1882,7 +1887,7 @@ template <int Mode> struct hknpThreadSafetyCheck::Accessor {
   ~Accessor() { m_owner.releaseReadAccess(); }
 };
 struct hknpBodyManager {
-  void *m_world;
+  hknpWorld* m_world;
   void *m_motionManager;
   hkArray<hknpBody> m_bodies;
   char m_state[168];
@@ -3556,9 +3561,10 @@ void* hkSignal2_unsubscribe_bhkCharRigidBodyController(void* a, void* b, void* c
 
 // @f4 0x141dccf40
 namespace ns_BSScrapArray_NiPointer_bhkCharProxyController_ctor_uint {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    const void* vtable;
+    const ScrapHeap* vtable;
     void* owner;
     uint32_t scratch;
 };
@@ -3722,13 +3728,14 @@ public:
 extern uint32_t bhkCharacterRigidBody_uiCountS;
 
 // The rigid body of a character controller.  src: RTTI
+class hkReferencedObject;
 class bhkCharacterRigidBody : public NiObject {
 public:
     bhkCharacterRigidBody();
 
     virtual void Unknown0();
 
-    void* spCharRigidObject_m_pntr;
+    hkReferencedObject* spCharRigidObject_m_pntr;
 };
 
 // src: RTTI (the vtable this constructor installs)
@@ -4246,6 +4253,7 @@ class hknpWorld
 		mutable hknpThreadSafetyCheck m_threadSafetyCheck; // 690
 };
 
+class hknpShape;
 class hknpCharacterRigidBody
 {
 	public:
@@ -4253,7 +4261,7 @@ class hknpCharacterRigidBody
 		uint8_t unk08[0x8];         // 08
 		hknpBodyId m_bodyId;        // 10
 		uint8_t unk14[0x4];         // 14
-		const void* m_shape;        // 18
+		const hknpShape* m_shape;        // 18
 		hknpWorld* m_world;         // 20
 };
 

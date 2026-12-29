@@ -95,6 +95,7 @@ hkndPlanarSimplificationImpl::Simplifier::Simplifier(hkcdPlanarGeometry* planarG
 namespace ns_hkndPlanarSimplificationImpl_Simplifier_collectBoundaryEdges {
 class hkcdPlanarGeometry;
 
+class hkcdPlanarGeometryPlanesCollection;
 class hkcdVertexGeometry
 {
 public:
@@ -154,7 +155,7 @@ public:
 	__forceinline const Edge& getEdge(EdgeId edgeId) const { return m_edges[edgeId.value() & (~0x10000000)]; }
 
 	char m_gap0x00[0x18];
-	void* m_planes;
+	hkcdPlanarGeometryPlanesCollection* m_planes;
 	hkArray<Vertex, hkContainerHeapAllocator> m_vertices;
 	hkArray<Line, hkContainerHeapAllocator> m_lines;
 	hkArray<Edge, hkContainerHeapAllocator> m_edges;

@@ -378,6 +378,7 @@ namespace BGSBodyPartDefs {
 namespace MagicSystem { enum CastingSource { LeftHand }; }
 enum STAGGER_MAGNITUDE { NoStagger, SmallStagger, MediumStagger, LargeStagger, MaximumStagger };
 
+class VATSCommand;
 class HitData {
 public:
     HitData();
@@ -395,7 +396,7 @@ public:
     BGSObjectInstanceT<TESObjectWEAP> Weapon;
     SpellItem* pCriticalEffect;
     SpellItem* pHitEffect;
-    void* spVATSCommand;
+    VATSCommand* spVATSCommand;
     const TESAmmo* pAmmo;
     void* pDamageTypesA;
     float fHealthDamage;
@@ -692,14 +693,15 @@ protected:
     uint64_t unk20;   // 0x20
 };
 // The action's results: the animation events it sent and their outcome.
+class TESIdleForm;
 class ActionOutput {
 public:
     ActionOutput() : uiResult(0), pSequence(0), pAnimObjIdle(0), uiSequenceIndex(0) {}
     BSFixedString sAnimEvent;    // 0x28 in the action data
     BSFixedString sTargetEvent;  // 0x30
     unsigned int uiResult;       // 0x38
-    void* pSequence;                 // 0x40
-    void* pAnimObjIdle;                 // 0x48
+    TESIdleForm* pSequence;                 // 0x40
+    TESIdleForm* pAnimObjIdle;                 // 0x48
     unsigned int uiSequenceIndex;          // 0x50
 };
 class BGSActionData : public ActionInput, public ActionOutput {

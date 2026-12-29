@@ -409,7 +409,7 @@ class CombatPathingGoalPolicyWithdraw
 public:
     float GetHeuristic(const CombatNavmeshSearchNode& arNode) const { return 0.0f; }
 
-    void* pSearch;                // +0x00
+    CombatNavmeshSearch* pSearch;                // +0x00
     NiPoint3 kValidLocation;      // +0x08
     float fValidDistance;         // +0x14
 };
@@ -419,7 +419,7 @@ class CombatPathingSearchPolicyWithdraw
 public:
     unsigned int GetNodeKey(const CombatNavmeshSearchNode& arNode) const { return arNode.QKey(); }
 
-    void* pSearch;  // +0x00
+    CombatNavmeshSearch* pSearch;  // +0x00
     float fCostMult;  // +0x08
 };
 

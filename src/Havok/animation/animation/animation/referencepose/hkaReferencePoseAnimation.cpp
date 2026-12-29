@@ -147,13 +147,14 @@ public:
 };
 
 // src: Havok (class name)
+class hkaAnimatedReferenceFrame;
 class hkaAnimation : public hkReferencedObject {
 public:
     int m_type;                     // src: Havok
     float m_duration;               // src: Havok
     int m_numberOfTransformTracks;  // src: Havok
     int m_numberOfFloatTracks;      // src: Havok
-    void* m_extractedMotion;        // src: Havok
+    hkaAnimatedReferenceFrame* m_extractedMotion;        // src: Havok
     hkArray<hkaAnnotationTrack> m_annotationTracks;  // src: Havok
 };
 

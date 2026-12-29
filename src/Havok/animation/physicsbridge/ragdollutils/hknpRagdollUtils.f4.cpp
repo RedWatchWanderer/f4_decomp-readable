@@ -23,8 +23,9 @@ struct hknpBodyCinfo {
     hkLocalFrame* m_localFrame;
 };
 
+class hkpConstraintData;
 struct hknpConstraintCinfo {
-    const void* m_constraintData;
+    const hkpConstraintData* m_constraintData;
     unsigned m_bodyA, m_bodyB;
     unsigned char m_flags;
 };
@@ -100,9 +101,10 @@ hkaSkeleton* createSkeletonFromPhysicsSystem(const hknpPhysicsSystemData* system
 
 // @f4 0x1419c3930
 namespace ns_hknpRagdollUtils_ConstraintTree_createConstraintTree {
+class hkpConstraintData;
 struct hknpConstraintCinfo
 {
-    void* m_constraintData;
+    hkpConstraintData* m_constraintData;
     unsigned int m_bodyA;
     unsigned int m_bodyB;
     unsigned char m_pad10[8];

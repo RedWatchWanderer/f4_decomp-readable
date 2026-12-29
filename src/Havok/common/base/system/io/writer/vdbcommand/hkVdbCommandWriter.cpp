@@ -110,7 +110,7 @@ public:
     char* m_buffer;        // +0x10
     int m_bufferSize;      // +0x18
     int m_bufferCapacity;  // +0x1c
-    void* m_owner;         // +0x20
+    hkStreamWriter* m_owner;         // +0x20
     int m_writePos;        // +0x28
 protected:
     void writeCommand(hkBool endOfCommand);

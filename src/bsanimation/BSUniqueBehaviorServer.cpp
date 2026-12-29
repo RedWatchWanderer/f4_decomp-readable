@@ -220,9 +220,10 @@ struct SmallLoadedBehaviorArray
 };
 
 // LoadedBehavior  // src: PDB 1.10.155
+class hkbBehaviorGraph;
 struct LoadedBehavior
 {
-    void* spLoadedBehavior; // BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>
+    hkbBehaviorGraph* spLoadedBehavior; // BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount>
 };
 
 // BSScrapArrayAllocator  // src: PDB 1.10.155

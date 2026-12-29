@@ -1435,10 +1435,11 @@ struct TESForm
     unsigned char cFormType; // +0x1a  // src: PDB 1.10.155
 };
 
+class ExtraDataList;
 struct TESObjectREFR : TESForm
 {
     char pad1[0xe5];
-    void* spExtraList; // +0x100  // src: PDB 1.10.155
+    ExtraDataList* spExtraList; // +0x100  // src: PDB 1.10.155
 };
 
 typedef TESObjectREFR* (__fastcall *IsReferenceFn)(TESForm* self);

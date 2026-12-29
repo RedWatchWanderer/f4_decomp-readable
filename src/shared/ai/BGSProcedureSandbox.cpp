@@ -3434,12 +3434,13 @@ struct FurnitureHandle {
     unsigned value;
 };
 
+class BSPathingRequest;
 class SandboxFurnitureInfo {
 public:
     SandboxFurnitureInfo() : furniture(nullptr), markerIndex(-1), inUse(false) {}
 private:
     FurnitureHandle handle;
-    void* furniture;
+    BSPathingRequest* furniture;
     unsigned char locationData[24];
     FurnitureMarkerState markerState;
     int markerIndex;

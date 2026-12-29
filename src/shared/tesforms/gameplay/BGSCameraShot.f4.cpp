@@ -115,6 +115,7 @@ struct CameraNodePtr {
     }
   }
 };
+class NiAVObject;
 struct BGSCameraShotContext {
   char locationState[0x60];
   struct SpringState {
@@ -123,7 +124,7 @@ struct BGSCameraShotContext {
   char otherSprings[0x74];
   RefHandle hAttackerRef, hTargetRef;
   CameraNodePtr spCameraNode;
-  void *spImagespaceTarget;
+  NiAVObject* spImagespaceTarget;
   LoadedModel *hCameraHandle;
   FixedString PrevCameraModel;
   unsigned eCamUser;
@@ -132,9 +133,10 @@ struct BGSCameraShotContext {
   bool bResetSprings, bReferenceRelative, bSynchronizedAnimActive;
 };
 extern BGSCameraShotContext *BGSCameraShot_rContext;
+class NiCamera;
 struct NiUpdateData {
   float time;
-  void *camera;
+  NiCamera* camera;
   unsigned flags, renderObjects, fadeNodeDepth;
   explicit NiUpdateData(float t)
       : time(t), camera(0), flags(1), renderObjects(0), fadeNodeDepth(0) {}

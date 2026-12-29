@@ -30,6 +30,7 @@ class MagicItem : public TESBoundObject, public TESFullName {
 public:
   EffectItem *GetUsageMonitorEffect();
 };
+class BGSSoundDescriptorForm;
 class AlchemyItem : public MagicItem {
 public:
   char itemComponents[0x138];
@@ -39,7 +40,7 @@ public:
     chance = fAddictionChance;
     return pAddictionItem;
   }
-  void *pConsumptionSound;
+  BGSSoundDescriptorForm* pConsumptionSound;
   BGSLocalizedString strAddictionName;
 };
 class MagicTarget {

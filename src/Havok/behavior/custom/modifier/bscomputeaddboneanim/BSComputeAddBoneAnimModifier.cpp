@@ -156,12 +156,13 @@ struct __declspec(align(16)) hkVector4f
     }
 };
 
+class hkbVariableBindingSet;
 struct __declspec(align(8)) hkbBindable
 {
     void *__vftable;
     unsigned int m_memSizeAndRefCount;
     int m_pad0c;
-    void *m_variableBindingSet;
+    hkbVariableBindingSet* m_variableBindingSet;
     void *m_cachedBindablesData;
     int m_cachedBindablesSize;
     int m_cachedBindablesCapacityAndFlags;
@@ -170,6 +171,7 @@ struct __declspec(align(8)) hkbBindable
     char m_pad2a[6];
 };
 
+class hkbNodeInfo;
 struct __declspec(align(8)) hkbNode : hkbBindable
 {
     unsigned __int64 m_userData;
@@ -178,7 +180,7 @@ struct __declspec(align(8)) hkbNode : hkbBindable
     char m_cloneState;
     unsigned char m_type;
     char m_pad44[4];
-    void *m_nodeInfo;
+    hkbNodeInfo* m_nodeInfo;
 };
 
 struct __declspec(align(8)) hkbModifier : hkbNode

@@ -796,13 +796,14 @@ __forceinline T* hkArray<T, Allocator>::expandBy(int n)
     return this->m_data + oldSize;
 }
 
+class hkxAttribute;
 struct hkxAttributeGroup
 {
 public:
     ~hkxAttributeGroup();
 
     void* m_name_m_stringAndFlag;
-    void* m_attributes_m_data;
+    hkxAttribute* m_attributes_m_data;
     void* unk10;
 };
 

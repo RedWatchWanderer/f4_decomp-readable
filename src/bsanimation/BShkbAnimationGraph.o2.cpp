@@ -4363,6 +4363,7 @@ public:
 
 
 
+class NiRefObject;
 class BShkNonTransformController
 {
 public:
@@ -4389,7 +4390,7 @@ public:
     virtual void Init(char* apParams, NiAVObject* apRoot);
 
     unsigned int uiSource;              // 0x08
-    void* spTarget;                     // 0x10
+    NiRefObject* spTarget;                     // 0x10
 };
 
 class NonTransControllerTargetFinder
@@ -8364,9 +8365,10 @@ namespace ns_BSTObjectArena_Clear_SavedLookAtModifierData {
 // BSTObjectArena<BSTTuple<BSFixedString, BShkbUtils::SavedLookAtModifierData>,
 //                BSTObjectArenaScrapAlloc, 32>  // src: PDB 1.10.155
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void BSTObjectArenaScrapAlloc_Deallocate(void* pPage);
 };
 

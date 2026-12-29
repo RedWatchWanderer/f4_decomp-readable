@@ -19,6 +19,8 @@ enum hkbNodeType
 };
 
 // src: Havok (hkReferencedObject / hkbBindable / hkbNode layout)
+class hkbVariableBindingSet;
+class hkbNodeInfo;
 class hkbNode
 {
 public:
@@ -26,7 +28,7 @@ public:
     virtual ~hkbNode();
 
     uint32_t m_memSizeAndRefCount;        // 08
-    void* m_variableBindingSet;           // 10
+    hkbVariableBindingSet* m_variableBindingSet;           // 10
     void* m_cachedBindablesData;          // 18
     int32_t m_cachedBindablesSize;        // 20
     int32_t m_cachedBindablesCapacity;    // 24
@@ -37,11 +39,12 @@ public:
     int16_t m_id;                         // 40
     int8_t m_cloneState;                  // 42
     uint8_t m_type;                       // 43
-    void* m_nodeInfo;                     // 48
+    hkbNodeInfo* m_nodeInfo;                     // 48
 };
 
 
 // src: Havok (hkbGenerator)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode
 {
 public:
@@ -49,7 +52,7 @@ public:
     virtual ~hkbGenerator();
 
     hkbGeneratorPartitionInfo m_partitionInfo;   // 50
-    void* m_syncInfo;                            // 78
+    hkbGeneratorSyncInfo* m_syncInfo;                            // 78
     int8_t m_pad[4];                             // 80
 };
 

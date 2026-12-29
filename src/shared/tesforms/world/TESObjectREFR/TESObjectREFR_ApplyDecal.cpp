@@ -79,6 +79,8 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm
 {
 public:
@@ -122,8 +124,8 @@ public:
     uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88; uint64_t unk90; uint64_t unk98; uint64_t unka0; uint64_t unka8; uint64_t unkb0;
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
-    void* pLoadedData;
-    void* pInventoryList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
 };
 
@@ -161,6 +163,7 @@ private:
     uint64_t unk0; uint64_t unk8; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30;
 };
 
+class NiNode;
 class DECAL_CREATION_DATA
 {
 public:
@@ -172,7 +175,7 @@ public:
     NiPoint3A kSurfaceNormal;
     TESObjectREFR* pObjRef;
     NiPointer<NiRefObject> target;
-    void* pClone;
+    NiNode* pClone;
     BGSTextureSet* textureSet;
     BGSTextureSet* pTexSet2;
     int iIndex;
@@ -182,7 +185,7 @@ public:
     TESObjectCELL* cell;
     float parallaxScale;
     uint32_t unka4;
-    void* pSkinnedDecalNode;
+    NiNode* pSkinnedDecalNode;
     float shininess;
     float projectionScale;
     float fPlacementRadius;

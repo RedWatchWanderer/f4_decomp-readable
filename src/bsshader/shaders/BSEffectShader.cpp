@@ -450,6 +450,7 @@ struct BSFadeNode
     float value0BC;
 };
 
+class BSShaderMaterial;
 class BSShaderProperty
 {
 public:
@@ -461,7 +462,7 @@ public:
     uint64_t kDebugRenderPassList;
     BSFadeNode* pFadeNode;
     BSEffectShaderData* pEffectData;
-    void* pMaterial;
+    BSShaderMaterial* pMaterial;
     unsigned int uiLastAccumTime;
     float fLODFade;
     uint64_t ClearRenderPassesLock;

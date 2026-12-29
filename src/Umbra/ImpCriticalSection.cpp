@@ -5,9 +5,10 @@
 
 // @f4 0x14291bf20
 namespace ns_Umbra_ImpCriticalSection_ctor {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void* DebugInfo;  // 00
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;  // 00
     long LockCount;  // 08
     long RecursionCount;  // 0C
     void* OwningThread;  // 10

@@ -194,6 +194,7 @@ public:
     void ForEach(SortOwnRefs& arFunctor) { BSTArray_ForEach_lambda_1a7bc838(arFunctor); }
 };
 
+class QueuedPromoteQuestTask;
 class TESQuest {
 public:
     friend class BGSRefCollectionAlias;
@@ -225,7 +226,7 @@ public:
     char padC0[0xf4 - 0xc0];
     uint8_t cFlags;
     char padF5[0x2d0 - 0xf5];
-    void* pRunningInstance;
+    QueuedPromoteQuestTask* pRunningInstance;
 };
 
 class BGSRefAlias : public BGSBaseAlias {};

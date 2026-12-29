@@ -59,6 +59,7 @@ public:
     hkVector4f m_modelUpMS;
 };
 
+class hkbAnimationBindingSet;
 class hkbCharacterSetup : public hkReferencedObject
 {
 public:
@@ -66,7 +67,7 @@ public:
     hkRefPtr<const hkaSkeleton> m_animationSkeleton;
     hkRefPtr<const hkaSkeletonMapper> m_ragdollToAnimationSkeletonMapper;
     hkRefPtr<const hkaSkeletonMapper> m_animationToRagdollSkeletonMapper;
-    void* m_animationBindingSet;
+    hkbAnimationBindingSet* m_animationBindingSet;
     hkRefPtr<hkbCharacterData> m_data;
 };
 

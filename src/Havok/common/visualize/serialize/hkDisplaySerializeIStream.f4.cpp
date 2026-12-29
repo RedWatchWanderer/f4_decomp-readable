@@ -166,6 +166,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1419413e0
+class hkStreamReader;
 class hkIArchive : public hkReferencedObject {
 public:
     void readArrayGeneric(void* buffer, int elementSize, int numElements);  // src: PC_PDB_2019 0x1419413e0
@@ -186,7 +187,7 @@ public:
         return value;
     }
 
-    void* m_streamReader;
+    hkStreamReader* m_streamReader;
     char pad18[8];
 };
 

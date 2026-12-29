@@ -494,10 +494,11 @@ BGSIdleCollection_scalar_deleting_dtor::BGSIdleCollection_scalar_deleting_dtor(i
 // @f4 0x140140e40
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSIdleCollection {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

@@ -169,7 +169,7 @@ public:
   char textureAndModelState[0x88];
   TESEffectShader *pEffectData;
   BSEffectShaderData *pEffectShaderData;
-  void *spLastRootNode;
+  NiAVObject* spLastRootNode;
   float fAlphaTimer, fAddonAlpha, fAddonScale, fEffectShaderAge;
   unsigned uiFlags, uiPushCount;
   bool Update(float) throw();

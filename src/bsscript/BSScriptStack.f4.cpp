@@ -193,8 +193,9 @@ void StackFrame::PreSave(IVMSaveLoadInterface &akSaveLoadInterface,
 
 // @f4 0x142704120
 namespace ns_BSScript_Stack_ConvertToStackTrace {
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-  void *heap;
+  ScrapHeap* heap;
   void *Allocate(unsigned) const;
 };
 

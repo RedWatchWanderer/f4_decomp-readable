@@ -2,6 +2,7 @@
 
 class hknpCsUint8Reader;
 struct hknpSolverVelocity;
+class hknpManifoldCollisionCache;
 struct hknpStreamContactJacobian {
   hkUint8 m_type, m_flags, m_numPoints, m_frictionType, m_modTypes,
       m_manifoldType, m_clipImpulseFraction, m_padding0;
@@ -10,7 +11,7 @@ struct hknpStreamContactJacobian {
   hkUint32 m_padding1;
   hkVector4f m_normal;
   hkUint16 m_contactPlaneNormal[3], m_padding2;
-  void *m_manifoldCache;
+  hknpManifoldCollisionCache* m_manifoldCache;
 };
 namespace StreamContactSolver {
 struct PairVelocities {

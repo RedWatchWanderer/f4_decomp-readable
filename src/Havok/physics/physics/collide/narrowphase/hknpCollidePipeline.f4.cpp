@@ -107,6 +107,7 @@ public:
   char m_modifiers[0x568];
   hknpContactConstraintSolver *m_constraintSolvers[8];
 };
+class hknpShapeTagCodec;
 class hknpSimulationThreadContext {
 public:
   hkPadSpu<void *> m_world;
@@ -116,7 +117,7 @@ public:
   hkPadSpu<unsigned> m_numMaterials;
   hkPadSpu<const hknpMotionProperties *> m_motionProperties;
   hkPadSpu<hknpModifierManager *> m_modifierManager;
-  const void *m_shapeTagCodec;
+  const hknpShapeTagCodec* m_shapeTagCodec;
   int m_contactSolverType;
 };
 class hknpModifierSharedData {

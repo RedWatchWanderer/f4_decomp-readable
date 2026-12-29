@@ -488,11 +488,12 @@ struct AnimationGraphManagerHolder {
     void* vtable;  // +0
 };
 
+class ExtraDataList;
 struct Actor {
     unsigned char pad0[0x48];
     AnimationGraphManagerHolder IAnimationGraphManagerHolder;  // +0x48
     unsigned char pad1[0xb0];  // +0x50..0xff
-    void* spExtraList_pPtr;  // +0x100
+    ExtraDataList* spExtraList_pPtr;  // +0x100
 };
 
 struct BSTSmallArrayHeapAllocatorCore {
@@ -2714,9 +2715,10 @@ public:
     void* pData;   // 00
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pScrapHeap;   // 00
+    ScrapHeap* pScrapHeap;   // 00
 };
 
 // src: PC_PDB_2019 (BSTObjectArena<T,Allocator,PAGE_SIZE>): a list of pages of PAGE_SIZE objects; emptied pages go
@@ -4228,10 +4230,11 @@ struct SubGraphData {
 };
 typedef BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32>
     SubGraphArena;
+class BShkbAnimationGraphSwapData;
 class BShkbAnimationGraph {
 public:
   char graphState[0x3a0];
-  void *pSwapData;
+  BShkbAnimationGraphSwapData* pSwapData;
 };
 class AIProcess {
 public:
@@ -5681,6 +5684,7 @@ public:
 
 class hkbRagdollInterface;
 
+class hknpRagdoll;
 class hkbnpRagdollInterface {
 public:
     hknpRagdollData* getRagdollData() const;
@@ -5688,7 +5692,7 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    void* unk18;
+    hknpRagdoll* unk18;
 };
 
 namespace BSRagdollUtils {

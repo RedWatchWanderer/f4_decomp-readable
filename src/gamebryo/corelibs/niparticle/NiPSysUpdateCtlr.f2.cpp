@@ -84,12 +84,13 @@ class NiCloningProcess;
 class NiParticleSystem;
 
 // src: PC_PDB_2019 NiObjectNET
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
     BSFixedString m_kName;
     NiTimeController* m_spControllers;
-    void* pExtra;
+    NiExtraDataContainer* pExtra;
 
     NiTimeController* GetControllers() const { return m_spControllers; }
 };
@@ -220,10 +221,11 @@ public:
 };
 
 // src: PC_PDB_2019 NiPSysEmitterCtlr
+class NiInterpolator;
 class NiPSysEmitterCtlr : public NiTimeController
 {
 public:
-    void* m_spInterpolator;
+    NiInterpolator* m_spInterpolator;
     BSFixedString m_kModifierName;
     NiPSysModifier* m_pkModifier;
 

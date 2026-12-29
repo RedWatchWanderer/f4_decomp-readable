@@ -234,6 +234,7 @@ public:
 };
 
 // src: RTTI (vtable ??_7BSLimbIKModifierUtilityCastInfo@@6B@)
+class bhkWorld;
 class BSLimbIKModifierUtilityCastInfo : public CastInfoBase_BSLimbIKModifierCastInfo_ctor
 {
 public:
@@ -241,7 +242,7 @@ public:
     virtual ~BSLimbIKModifierUtilityCastInfo();
 
     uint32_t count;             // 0x08
-    void* data;                 // 0x10
+    bhkWorld* data;                 // 0x10
 };
 
 struct Status

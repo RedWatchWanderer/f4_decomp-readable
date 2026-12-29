@@ -504,6 +504,7 @@ public:
     Data data;                              // +24 name is a guess
 };
 
+class TESIdleForm;
 class ActionOutput
 {
 public:
@@ -512,8 +513,8 @@ public:
     BSFixedString strEvent;         // +00 name is a guess
     BSFixedString strSecondEvent;   // +08 name is a guess
     uint32_t uiUnknown10;           // meaning unknown
-    void* pUnknown18;               // meaning unknown (zeroed as a pointer)
-    void* pUnknown20;               // meaning unknown (zeroed as a pointer)
+    TESIdleForm* pUnknown18;               // meaning unknown (zeroed as a pointer)
+    TESIdleForm* pUnknown20;               // meaning unknown (zeroed as a pointer)
     uint32_t uiUnknown28;           // meaning unknown
 };
 
@@ -689,6 +690,7 @@ void ReanimateEffect::Start()
 // @f4 0x140c7b840
 namespace ns_ReanimateEffect_Update {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -696,7 +698,7 @@ public:
     // Form flag 0x20 marks a deleted form.
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

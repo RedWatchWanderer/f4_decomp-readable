@@ -232,7 +232,7 @@ public:
     SPEED eSpeed;
     AITimer RetryTimer;
     AITimer WaitTimer;
-    void* spPathController;
+    CombatPathController* spPathController;
     int Flags;
 };
 

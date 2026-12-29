@@ -63,6 +63,7 @@ public:
 };
 class MovementHandlerAgent : public MovementAgent,
                              public IMovementHandlerAgent {};
+class IMovementControllerRegisterInterface;
 class MovementHandlerAgentDirectControl : public MovementHandlerAgent {
 public:
   struct StateData {
@@ -71,7 +72,7 @@ public:
     NiPoint3 rotation;
     float directionTimer, speedTimer, rotationTimer;
   } State;
-  void *pRegisterInterface;
+  IMovementControllerRegisterInterface* pRegisterInterface;
   BSReadWriteLock Lock;
   NiPoint3 TargetMovementDirectionEuler;
   float fTargetMovementSpeedMult;

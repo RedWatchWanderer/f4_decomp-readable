@@ -414,6 +414,7 @@ Node* hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHullInternals(Holder
 
 // @f4 0x1419817b0
 namespace ns_hkgpConvexHullImpl_clearHorizon {
+class hkgpConvexHull;
 class hkgpConvexHullImpl {
 public:
   struct Vertex;
@@ -457,7 +458,7 @@ public:
   };
   struct Edge;
   char m_config[16];
-  void *m_hull;
+  hkgpConvexHull* m_hull;
   struct Mesh {
     void *vtable;
     hkUint32 referenceInfo[2];

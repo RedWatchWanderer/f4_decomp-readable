@@ -48,10 +48,12 @@ public:
   unsigned __int64 m_uFlags;
   bool TestFlag(unsigned bit) const { return ((m_uFlags >> bit) & 1) != 0; }
 };
+class NiPoint3;
+class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData {
   float fDeltaTime;
-  const void *pOptionalEyePosition;
-  void *pUpdateFunctor;
+  const NiPoint3* pOptionalEyePosition;
+  IPostAnimationChannelUpdateFunctor* pUpdateFunctor;
   unsigned short usMinUpdateBones;
   bool bForceUpdate, bCanInterpolate, bVisible, bEnableFootIK;
 };
@@ -235,6 +237,7 @@ extern bool BSSoundHandle_Stop(BSSoundHandle *) throw();
 namespace CELLJobs {
 struct AnimatedRefJobData;
 }
+class ActorCause;
 class Projectile : public TESObjectREFR {
 public:
   virtual void ProjectileSlot141();
@@ -312,7 +315,7 @@ public:
   virtual bool GetStopMainSoundAfterImpact() const throw();
   char impactAndMovement[0x198 - 0x110];
   NiLight *spLight;
-  void *spActorCause;
+  ActorCause* spActorCause;
   ObjectRefHandle hShooter, hDesiredTarget;
   BSSoundHandle hSndHandle;
   char projectileData[0x224 - 0x1b8];
@@ -1413,6 +1416,8 @@ extern float fHitEffectThresholdMod_uValue_str;
 extern int Main_iSceneIsComplex;
 extern const char str_empty[];
 
+class NiLight;
+class BGSExplosion;
 class Projectile : public TESObjectREFR {
 public:
   class ImpactData {
@@ -1426,12 +1431,12 @@ public:
   char projectileFields[0x70];
   NiPoint3 MovementDirection;
   NiPoint3 Velocity;
-  void *spLight;
-  void *spActorCause;
+  NiLight* spLight;
+  ActorCause* spActorCause;
   BSPointerHandle<TESObjectREFR> hShooter;
   BSPointerHandle<TESObjectREFR> hDesiredTarget;
   char sounds[16];
-  void *pExplosion;
+  BGSExplosion* pExplosion;
   MagicItem *pSpell;
   int eCastingSource;
   EffectSetting *pAVEffect;

@@ -29,6 +29,7 @@ public:
 };
 
 // An event that carries the id of a device control and the name of the user event it was bound to.
+class InputEvent;
 class IDEvent
 {
 public:
@@ -38,7 +39,7 @@ public:
 
     void* unk008;   // 0x008
     void* unk010;   // 0x010
-    void* pNext;   // 0x018
+    InputEvent* pNext;   // 0x018
     unsigned int uiTimeCode;            // 0x20
     unsigned int eHandled;            // 0x24
     BSFixedString userEvent;       // 0x28
@@ -313,7 +314,9 @@ public:
     virtual NiControllerManager * IsNiControllerManager();
     virtual void unresolved_vfunc_39();
 };
-class NiUpdateData; class PerformOpFunc; class NiAlphaProperty;
+class NiUpdateData;
+class PerformOpFunc;
+class NiAlphaProperty;
 class NiAVObject : public NiObject {
 public:
     virtual void UpdateControllers(NiUpdateData&);

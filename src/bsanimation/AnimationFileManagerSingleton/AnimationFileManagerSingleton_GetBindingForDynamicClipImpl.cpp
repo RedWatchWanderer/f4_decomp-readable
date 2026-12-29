@@ -21,6 +21,7 @@ class hkbAnimationBindingWithTriggers : public hkReferencedObject
     hkDebugOnlyMember<hkStringPtr> m_name;
 };
 
+class hkbNodeInfo;
 class hkbNode : public hkReferencedObject
 {
   public:
@@ -29,7 +30,7 @@ class hkbNode : public hkReferencedObject
     hkStringPtr m_name;
     unsigned short m_id;
     unsigned char m_cloneState, m_type;
-    void* m_nodeInfo;
+    hkbNodeInfo* m_nodeInfo;
 };
 
 class hkbBehaviorGraph : public hkbNode
@@ -38,11 +39,12 @@ class hkbBehaviorGraph : public hkbNode
     hkbNode* getNodeTemplate(const hkbNode* nodeClone) const;
 };
 
+class hkbGeneratorSyncInfo;
 class hkbClipGenerator : public hkbNode
 {
   public:
     char m_partitionInfo[0x28];
-    void* m_syncInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
     char m_pad[4];
     hkStringPtr m_animationBundleName;
     hkStringPtr m_animationName;

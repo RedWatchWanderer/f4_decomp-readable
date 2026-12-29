@@ -1005,6 +1005,8 @@ struct CALCED_OBJECT {
     INSTANCE_FILTER filter;
 };
 
+class BGSPrimitive;
+class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
     virtual void HandlePre3D(TESObjectREFR *) {}
     NiPoint3 location, direction;
@@ -1012,7 +1014,7 @@ struct NEW_REFR_DATA {
     TESObjectCELL *interior;
     TESWorldSpace *world;
     TESObjectREFR *reference;
-    void *addPrimitive;
+    BGSPrimitive* addPrimitive;
     void *additionalData;
     struct ExtraOwner {
         ExtraDataList *ptr;
@@ -1022,7 +1024,7 @@ struct NEW_REFR_DATA {
         }
     } extra;
     INSTANCE_FILTER *instanceFilter;
-    void *modExtra;
+    BGSObjectInstanceExtra* modExtra;
     unsigned short maxLevel;
     bool forcePersist, clearStillLoadingFlag, initializeScripts, initiallyDisabled;
 };
@@ -1741,6 +1743,7 @@ struct SoundHandleArrayData {
     uint64_t entries[6];
 };
 
+class NiLight;
 class Explosion : public TESObjectREFR {
 public:
     virtual void SetActorCause(ActorCause* apActorCause);
@@ -1758,7 +1761,7 @@ public:
     void* targetListItem;
     void* targetListNext;
     SoundHandleArrayData SoundHandleA;
-    void* spLight;
+    NiLight* spLight;
     uint32_t hOwner;
     uint32_t hExplodedRef;
     uint32_t hCreatedRef;
@@ -3147,6 +3150,7 @@ struct hknpQueryFilterData
     unsigned m_collisionFilterInfo;
     void *m_userData;
 };
+class hknpCollisionFilter;
 struct hknpCollisionQuery
 {
     hknpCollisionQuery()
@@ -3154,7 +3158,7 @@ struct hknpCollisionQuery
         m_filter = 0;
         m_levelOfDetail = 0;
     }
-    const void *m_filter;
+    const hknpCollisionFilter* m_filter;
     hknpQueryFilterData m_filterData;
     unsigned char m_levelOfDetail;
 };
@@ -3166,7 +3170,7 @@ struct hknpClosestPointsQuery : hknpCollisionQuery
     }
     const hknpShape *m_shape;
     float m_maxDistance;
-    const void *m_body;
+    const hknpBody* m_body;
 };
 struct hknpShapeKeyPath
 {
@@ -3254,6 +3258,7 @@ class hknpClosestHitCollector : public hknpCollisionQueryCollector
     hknpCollisionResult m_hit;
     bool m_hasHit;
 };
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext
 {
     hknpCollisionQueryContext();
@@ -3266,7 +3271,7 @@ struct hknpCollisionQueryContext
         }
     }
     const hknpCollisionQueryDispatcherBase *m_dispatcher;
-    void *m_pad8;
+    hknpShapeTagCodec* m_pad8;
     hkReferencedObject *m_queryTriangle;
     hkReferencedObject *m_targetTriangle;
     int m_flag;
@@ -3304,10 +3309,11 @@ struct ExplodedLimb
     float m_dist;
 };
 struct ExplosionTarget;
+class ActorValueInfo;
 struct BGSBodyPart
 {
     char pad[0x100];
-    void *m_data;
+    ActorValueInfo* m_data;
 };
 
 extern const hknpBody *bhkNPCollisionObject_GetBody(const bhkNPCollisionObject *self);

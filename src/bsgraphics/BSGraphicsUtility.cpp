@@ -2735,6 +2735,8 @@ protected:
   NiObject();
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject {
 public:
   struct Dispatch {
@@ -2747,8 +2749,8 @@ public:
   } *vtable;
   unsigned refCount;
   BSFixedString name;
-  void *controllers;
-  void *extraData;
+  NiTimeController* controllers;
+  NiExtraDataContainer* extraData;
   NiAVObject *parent;
 };
 extern void BSTAlignedHeapArrayAllocatorBase_ctor(BSTAlignedHeapArrayAllocatorBase *);

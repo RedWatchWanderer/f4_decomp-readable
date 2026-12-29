@@ -66,6 +66,7 @@ public:
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned layout: only the members this function reads.
+class QueuedPromoteQuestTask;
 class TESQuest : public TESForm {
 public:
     enum { QUEST_RUNNING = 0x01, QUEST_STOPPING = 0x80 };
@@ -76,7 +77,7 @@ public:
     char pad08[0xf4 - 0x08];
     unsigned short usFlags;     // F4
     char padf6[0x2d0 - 0xf6];
-    void* pStartingEvent;       // 2D0
+    QueuedPromoteQuestTask* pStartingEvent;       // 2D0
 };
 
 // src: PC_PDB_2019 (class and member names, layout)

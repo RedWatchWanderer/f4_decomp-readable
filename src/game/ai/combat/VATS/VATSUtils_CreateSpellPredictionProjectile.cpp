@@ -58,11 +58,13 @@ namespace MagicSystem {
 
 
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject : public NiRefObject {
 public:
     void* m_kName;              // 0x10
-    void* m_spControllers;      // 0x18
-    void* m_spExtraData;        // 0x20
+    NiTimeController* m_spControllers;      // 0x18
+    NiExtraDataContainer* m_spExtraData;        // 0x20
     NiAVObject* m_pParent;      // 0x28
     NiTransform m_kLocal;       // 0x30
     NiTransform m_kWorld;       // 0x70
@@ -295,6 +297,9 @@ public:
     T* pPtr;
 };
 
+class CombatController;
+class TESForm;
+class TESAmmo;
 class ProjectileLaunchData {
 public:
     ProjectileLaunchData();
@@ -303,15 +308,15 @@ public:
     NiPoint3 kContactNormal;                                // 0x0c
     BGSProjectile* pProjectileBase;                         // 0x18
     TESObjectREFR* pShooter;                                // 0x20
-    void* pShooterCombatController;                         // 0x28
-    void* pFromWeapon;                                      // 0x30
+    CombatController* pShooterCombatController;                         // 0x28
+    TESForm* pFromWeapon;                                      // 0x30
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spFromWeaponInstance;   // 0x38
-    void* pFromAmmo;                                        // 0x40
+    TESAmmo* pFromAmmo;                                        // 0x40
     unsigned int uiEquipIndex;                              // 0x48
     float fZAngle;                                          // 0x4c
     float fXAngle;                                          // 0x50
     float fYAngle;                                          // 0x54
-    void* pHomingTarget;                                    // 0x58
+    TESObjectREFR* pHomingTarget;                                    // 0x58
     TESObjectCELL* pParentCell;                             // 0x60
     MagicItem* pSpell;                                      // 0x68
     MagicSystem::CastingSource eCastingSource;              // 0x70

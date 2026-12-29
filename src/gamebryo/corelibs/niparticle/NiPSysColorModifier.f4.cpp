@@ -49,12 +49,13 @@ protected:
 };
 
 // src: RTTI
+class NiColorData;
 class NiPSysColorModifier : public NiPSysModifier {
 public:
     NiPSysColorModifier() : m_spColorData_m_pObject(0), m_fLoKeyTime(0), m_fHiKeyTime(0.0f) {}
     static NiObject* CreateObject();
 
-    void* m_spColorData_m_pObject;  // src: reasoned (+0x30)
+    NiColorData* m_spColorData_m_pObject;  // src: reasoned (+0x30)
     uint32_t m_fLoKeyTime;  // src: reasoned (+0x38)
     float m_fHiKeyTime;  // src: reasoned (+0x3c)
 };

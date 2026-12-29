@@ -156,11 +156,12 @@ public:
     static int unloadScript(const LuaOptions *);
 };
 int callLua(const char *, const hkStringPtr &, int, const hkbContext &, hkbGeneratorOutput *, const hkbEvent *, float);
+class hkbGenerator;
 class hkbScriptGenerator {
     char m_nodeState[0x30];
     hkStringPtr m_name;
     char m_generatorState[0x48];
-    void *m_child;
+    hkbGenerator* m_child;
     hkStringPtr m_onActivateScript;
     hkStringPtr m_onPreUpdateScript;
     hkStringPtr m_onGenerateScript;
@@ -259,11 +260,12 @@ public:
     static int unloadScript(const LuaOptions *);
 };
 int callLua(const char *, const hkStringPtr &, int, const hkbContext &, hkbGeneratorOutput *, const hkbEvent *, float);
+class hkbGenerator;
 class hkbScriptGenerator {
     char m_nodeState[0x30];
     hkStringPtr m_name;
     char m_generatorState[0x48];
-    void *m_child;
+    hkbGenerator* m_child;
     hkStringPtr m_onActivateScript;
     hkStringPtr m_onPreUpdateScript;
     hkStringPtr m_onGenerateScript;
@@ -359,10 +361,11 @@ public:
 };
 
 // src: Havok (hkbBindable)
+class hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject
 {
 public:
-    void* m_variableBindingSet;         // 10
+    hkbVariableBindingSet* m_variableBindingSet;         // 10
     void* m_cachedBindables;            // 18
     int m_cachedBindablesSize;          // 20
     int m_cachedBindablesCapacity;      // 24
@@ -398,7 +401,7 @@ public:
     virtual void generate(const hkbContext& context, const hkbGeneratorOutput** activeChildrenOutput, hkbGeneratorOutput& output,
                           float timeOffset) const;
 
-    void* m_child;                          // 88
+    hkbGenerator* m_child;                          // 88
     hkUlong m_onActivateScript;               // 90
     hkUlong m_onPreUpdateScript;              // 98
     hkUlong m_onGenerateScript;               // a0
@@ -484,11 +487,12 @@ public:
     static int unloadScript(const LuaOptions *);
 };
 int callLua(const char *, const hkStringPtr &, int, const hkbContext &, hkbGeneratorOutput *, const hkbEvent *, float);
+class hkbGenerator;
 class hkbScriptGenerator {
     char m_nodeState[0x30];
     hkStringPtr m_name;
     char m_generatorState[0x48];
-    void *m_child;
+    hkbGenerator* m_child;
     hkStringPtr m_onActivateScript;
     hkStringPtr m_onPreUpdateScript;
     hkStringPtr m_onGenerateScript;

@@ -153,6 +153,7 @@ struct NavWaypoint;
 struct NavPOV;
 struct NavGrid { char data[48]; };
 
+class BSNavmeshInfo;
 class BSNavmesh {
 public:
     virtual ~BSNavmesh();
@@ -173,7 +174,7 @@ public:
     ScatterTable<IntEntry> PortalSwapsA;
     NavArray<NavLink> DisabledLinksA;
     CellPtr spParentCell;
-    void *pNavmeshInfo;
+    BSNavmeshInfo* pNavmeshInfo;
     NavArray<NavWaypoint> WaypointsA;
 };
 

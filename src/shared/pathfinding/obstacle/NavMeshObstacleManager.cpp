@@ -1722,9 +1722,10 @@ class bhkNPCollisionObject;
 extern void BSTArrayBase_ctor(BSTArrayBase*) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase*) throw();
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void* data;
     unsigned capacity;
     BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
@@ -1863,12 +1864,13 @@ class BSNavmeshReferenceObstacleArray;
 class BSNavmeshObstacleData;
 class bhkNPCollisionObject;
 
+class TESFileArray;
 class NavMesh
 {
 public:
     virtual ~NavMesh();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint64_t formState;
@@ -1890,12 +1892,13 @@ public:
     NavMesh* mesh;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void Deallocate();
 
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     void* buffer;
     uint32_t capacity;
 };
@@ -2676,10 +2679,11 @@ extern "C" unsigned int BSCRC32_GenerateCRC_uint64(unsigned int* auiHash, const 
 extern "C" __declspec(dllimport) int memcpy_s(void* apDestination, size_t auiDestinationSize,
                                               const void* apSource, size_t auiCount);
 
+class bhkPhysicsSystem;
 struct bhkNPCollisionObject  // src: PDB 1.10.155
 {
     unsigned char pad00[0x20];
-    void* spSystem;                                            // +0x20, physics system
+    bhkPhysicsSystem* spSystem;                                            // +0x20, physics system
 };
 
 struct hknpBSWorld
@@ -3634,12 +3638,13 @@ public:
 class TESWorldSpace;
 
 // A cell; only the fields used here.  src: PC_PDB_2019 (TESObjectCELL layout: cCellState at 0x44)
+class TESFileArray;
 class TESObjectCELL {
 public:
     TESWorldSpace* GetWorldSpace() const;
 
     void* vtable;
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint64_t unk18;
@@ -9500,11 +9505,12 @@ public:
     RefObject* ptr;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void Deallocate();
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     Elem* data;       // 0x08
     uint32_t capacity;          // 0x10
 };

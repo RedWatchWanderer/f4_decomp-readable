@@ -45,11 +45,12 @@ void hkGeometryUtility_createConvexGeometry(void* first, void* second)
 namespace ns_hkGeometryUtility_createConvexGeometry_hkArray {
 // Havok geometry-processing convex hull (src: RTTI ??_7hkgpConvexHull@@6B@ in its constructor and
 // destructor callees). Fields below the workspace pointer are opaque to this unit.
+class hkgpConvexHullImpl;
 struct hkgpConvexHull {
     void* vftable;
     unsigned int m_memSizeAndRefCount;
     unsigned int pad0c;
-    void* m_data;
+    hkgpConvexHullImpl* m_data;
     void* m_userData;
     void* m_userObject;
     void* unk28;
@@ -742,9 +743,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryRouter_alignedFree(void* heap, void* p);
 
+class hkMemoryAllocator;
 struct hkMemoryRouter {
     uint64_t unk00[11];
-    void* m_heap;
+    hkMemoryAllocator* m_heap;
 };
 
 void hkAlignedDeallocate_hkVector4f(void* p) {

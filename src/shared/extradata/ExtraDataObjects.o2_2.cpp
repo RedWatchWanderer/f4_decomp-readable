@@ -306,10 +306,12 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class BSExtraData;
+class TESRace;
 struct ExtraAnimGraphPreload
 {
     void* m0;
-    void* pNext;
+    BSExtraData* pNext;
     unsigned short usFlags;
     unsigned char cEtype;
     uint8_t pad13[0x5];
@@ -514,11 +516,13 @@ struct IAnimationGraphManagerHolderVtbl;
 
 
 // Holds the animation graph manager of an object.  src: PDB 1.10.155
+class BSAnimationGraphManager;
+class SimpleAnimationGraphManagerLoadingTask;
 struct SimpleAnimationGraphManagerHolder
 {
     IAnimationGraphManagerHolderVtbl* __vftable;  // 00
-    void* spAnimationGraphManager;                // 08
-    void* spLoadingTask;                          // 10
+    BSAnimationGraphManager* spAnimationGraphManager;                // 08
+    SimpleAnimationGraphManagerLoadingTask* spLoadingTask;                          // 10
 };
 
 // BSTSmallArray<SubgraphIdentifier, 2>: two subgraph ids stored inline before the array spills to the heap.
@@ -678,6 +682,7 @@ public:
     T* m_ptr;
 };
 
+class SimpleAnimationGraphManagerLoadingTask;
 class SimpleAnimationGraphManagerHolder
 {
 public:
@@ -692,8 +697,8 @@ public:
         return GetAnimationGraphManagerImpl(aOut);
     }
 
-    void* m_pad08;
-    void* m_pad10;
+    BSAnimationGraphManager* m_pad08;
+    SimpleAnimationGraphManagerLoadingTask* m_pad10;
 };
 
 
@@ -735,6 +740,7 @@ namespace AnimationSystemUtils
 
 extern "C" const BSPointerHandle<struct TESObjectREFR, BSUntypedPointerHandle<21, 5> > BSUntypedPointerHandle_21_5_hNull;
 
+class TESRace;
 class ExtraAnimGraphPreload : public BSExtraData, public SimpleAnimationGraphManagerHolder
 {
 public:
@@ -746,7 +752,7 @@ public:
     bool bInitialGraphsSet;
     bool bFurnitureGraphSet;
     bool bUse;
-    void* pRace;
+    TESRace* pRace;
     BSPointerHandle<struct Actor, BSUntypedPointerHandle<21, 5> > hActor;
     bool bTaskCompleted;
 };
@@ -984,9 +990,10 @@ struct IAnimationGraphManagerHolder {
 };
 
 // src: PDB 1.10.155
+class SimpleAnimationGraphManagerLoadingTask;
 struct SimpleAnimationGraphManagerHolder : IAnimationGraphManagerHolder {
     AnimGraphManagerPtr spAnimationGraphManager; // +0x08
-    void* spLoadingTask;                          // +0x10
+    SimpleAnimationGraphManagerLoadingTask* spLoadingTask;                          // +0x10
 };
 
 // AnimationSystemUtils::ReleaseSubGraph  src: PDB 1.10.155
@@ -3885,9 +3892,10 @@ struct SubgraphHandle
     uint64_t uiHandle;
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 
 // A heap allocator with a local buffer of N bytes, used until the array outgrows it (top bit of the size).
@@ -7436,10 +7444,11 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_SubgraphIdentifier_ctor(ArrayS
 // @f4 0x1400d1050
 namespace ns_BSScrapArray_BSStaticStringT_260_ctor_uint {
 // Scrap-heap allocator of the array: heap pointer, entry pointer, capacity.
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     void* entries;
     uint32_t capacity;
 

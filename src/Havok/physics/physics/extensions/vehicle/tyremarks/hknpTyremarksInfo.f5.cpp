@@ -19,7 +19,7 @@ template <int Mode> struct hknpThreadSafetyCheck::Accessor {
   ~Accessor() { m_owner.releaseReadAccess(); }
 };
 struct hknpBodyManager {
-  void *m_world;
+  hknpWorld* m_world;
   void *m_motionManager;
   hkArray<hknpBody> m_bodies;
   char m_state[168];

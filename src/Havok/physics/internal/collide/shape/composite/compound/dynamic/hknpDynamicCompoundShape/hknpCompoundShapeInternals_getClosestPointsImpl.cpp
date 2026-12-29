@@ -94,6 +94,7 @@ class hknpCollisionQueryDispatcherBase;
 class hknpTriangleShape;
 struct hknpQueryFilterData;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual void vfn1();
@@ -108,7 +109,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     uint64_t m_shapeTail;
 };
 

@@ -377,6 +377,9 @@ extern void (*NiAnimationKey_ms_deletes[])(void*);  // per-key-type dispatch tab
 void NiEulerRotKey_CleanUp(void* keys);
 }
 
+class NiRotKey;
+class NiPosKey;
+class NiFloatKey;
 struct NiTransformData {
     void* vtable;                // 0x00
     uint8_t unk08[0x10];         // 0x08
@@ -384,9 +387,9 @@ struct NiTransformData {
     int translationType;         // 0x1c
     int scaleType;               // 0x20
     uint8_t unk24[0x04];         // 0x24
-    void* rotationKeys;          // 0x28
-    void* translationKeys;       // 0x30
-    void* scaleKeys;             // 0x38
+    NiRotKey* rotationKeys;          // 0x28
+    NiPosKey* translationKeys;       // 0x30
+    NiFloatKey* scaleKeys;             // 0x38
 };
 
 extern "C" void NiTransformData_dtor(NiTransformData* self)
@@ -628,6 +631,9 @@ namespace ns_NiTransformData_GuaranteeKeysAtStartAndEnd {
 
 struct NiTransformData;
 
+class NiRotKey;
+class NiPosKey;
+class NiFloatKey;
 struct NiTransformData
 {
     void GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime);

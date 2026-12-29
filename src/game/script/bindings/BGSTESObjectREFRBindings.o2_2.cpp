@@ -6107,6 +6107,7 @@ uint32_t GetFunctorTypeID(const WaitForResourceRecalcFunctor*)
 
 // @f4 0x14143c040
 namespace ns_BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_HasStub();
@@ -6114,7 +6115,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_HasStub()
@@ -6125,6 +6126,7 @@ bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_Actor_HasSt
 
 // @f4 0x14143c050
 namespace ns_BSScript_NativeFunction0_HasStub_TESFaction {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_HasStub_TESFaction();
@@ -6132,7 +6134,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_HasStub_TESFaction()
@@ -6143,6 +6145,7 @@ bool TESFile::BSScript_NativeFunction0_HasStub_TESFaction()
 
 // @f4 0x14143c060
 namespace ns_BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_HasStub();
@@ -6150,7 +6153,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_HasStub()
@@ -6161,6 +6164,7 @@ bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESForm_Has
 
 // @f4 0x14143c070
 namespace ns_BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESNPC_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESNPC_HasStub();
@@ -6168,7 +6172,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_TESNPC_HasStub()
@@ -6194,6 +6198,7 @@ bool BSScript_NativeFunction0_HasStub_GameScript_RefrOrInventoryObj(Attached12ed
 
 // @f4 0x14143c090
 namespace ns_BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_void_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_void_HasStub();
@@ -6201,7 +6206,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_void_HasStub()
@@ -6227,6 +6232,7 @@ bool BSScript_NativeFunction0_GameScript_RefrOrInventoryObj_bool_HasStub(Attache
 
 // @f4 0x14143c0b0
 namespace ns_BSScript_NativeFunction0_TESObjectREFR_int_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_TESObjectREFR_int_HasStub();
@@ -6234,7 +6240,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_TESObjectREFR_int_HasStub()
@@ -6245,6 +6251,7 @@ bool TESFile::BSScript_NativeFunction0_TESObjectREFR_int_HasStub()
 
 // @f4 0x14143c0c0
 namespace ns_BSScript_NativeFunction0_TESObjectREFR_unsigned_int_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_TESObjectREFR_unsigned_int_HasStub();
@@ -6252,7 +6259,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_TESObjectREFR_unsigned_int_HasStub()
@@ -6263,6 +6270,7 @@ bool TESFile::BSScript_NativeFunction0_TESObjectREFR_unsigned_int_HasStub()
 
 // @f4 0x14143c0d0
 namespace ns_BSScript_NativeFunction0_TESObjectREFR_float_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_TESObjectREFR_float_HasStub();
@@ -6270,7 +6278,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_TESObjectREFR_float_HasStub()
@@ -6994,6 +7002,7 @@ bool BSScript_NativeFunction2_HasStub_TESNPC(Attached12ed* self)
 
 // @f4 0x14143c3e0
 namespace ns_BSScript_NativeFunction2_HasStub_GameScript_BGSMod_Attachment_Mod {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction2_HasStub_GameScript_BGSMod_Attachment_Mod();
@@ -7001,7 +7010,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction2_HasStub_GameScript_BGSMod_Attachment_Mod()
@@ -7087,6 +7096,7 @@ bool BSScript_NativeFunction2_HasStub_Actor_BGSKeyword(Attached12ed* self)
 
 // @f4 0x14143c440
 namespace ns_BSScript_NativeFunction2_HasStub_ArrayWrapper_BGSKeyword_uint {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction2_HasStub_ArrayWrapper_BGSKeyword_uint();
@@ -7094,7 +7104,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction2_HasStub_ArrayWrapper_BGSKeyword_uint()
@@ -7330,6 +7340,7 @@ bool BSScript_NativeFunction2_TESObjectREFR_void_ActorValueInfo_float_HasStub(At
 
 // @f4 0x14143c540
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_void_TESForm_unsigned_int_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction2_TESObjectREFR_void_TESForm_unsigned_int_HasStub();
@@ -7337,7 +7348,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction2_TESObjectREFR_void_TESForm_unsigned_int_HasStub()
@@ -7393,6 +7404,7 @@ bool BSScript_NativeFunction2_TESObjectREFR_bool_unsigned_int_bool_HasStub(Attac
 
 // @f4 0x14143c580
 namespace ns_BSScript_NativeFunction2_TESObjectREFR_bool_TESObjectREFR_bool_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction2_TESObjectREFR_bool_TESObjectREFR_bool_HasStub();
@@ -7400,7 +7412,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction2_TESObjectREFR_bool_TESObjectREFR_bool_HasStub()
@@ -7426,6 +7438,7 @@ bool BSScript_NativeFunction2_TESObjectREFR_bool_TESForm_unsigned_int_HasStub(At
 
 // @f4 0x14143c5a0
 namespace ns_BSScript_NativeFunction2_HasStub_TESObjectREFR_bool {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction2_HasStub_TESObjectREFR_bool();
@@ -7433,7 +7446,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction2_HasStub_TESObjectREFR_bool()
@@ -7474,6 +7487,7 @@ bool BSScript_NativeFunction3_HasStub_GameScript_RefrOrInventoryObj_float(Attach
 
 // @f4 0x14143c5d0
 namespace ns_BSScript_NativeFunction3_HasStub_GameScript_RefrOrInventoryObj_BSFixedString {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction3_HasStub_GameScript_RefrOrInventoryObj_BSFixedString();
@@ -7481,7 +7495,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction3_HasStub_GameScript_RefrOrInventoryObj_BSFixedString()
@@ -7537,6 +7551,7 @@ bool BSScript_NativeFunction3_HasStub_BSFixedString_float(Attached12ed* self)
 
 // @f4 0x14143c610
 namespace ns_BSScript_NativeFunction3_HasStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2 {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction3_HasStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2();
@@ -7544,7 +7559,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction3_HasStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2()
@@ -7615,6 +7630,7 @@ bool BSScript_NativeFunction4_HasStub_TESObjectREFR_float_bool(Attached12ed* sel
 
 // @f4 0x14143c660
 namespace ns_BSScript_NativeFunction4_HasStub_BGSKeyword {
+class BSFile;
 class TESFile {
 public:
     bool IsValid();
@@ -7622,7 +7638,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::IsValid()
@@ -7633,6 +7649,7 @@ bool TESFile::IsValid()
 
 // @f4 0x14143c670
 namespace ns_BSScript_NativeFunction4_HasStub_TESTopic {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction4_HasStub_TESTopic();
@@ -7640,7 +7657,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction4_HasStub_TESTopic()

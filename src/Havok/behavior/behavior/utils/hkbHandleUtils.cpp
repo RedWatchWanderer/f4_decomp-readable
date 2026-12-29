@@ -186,11 +186,13 @@ struct RefPtr {
     }
 };
 
+class hkLocalFrame;
+class hkbCharacter;
 class hkbHandle : public hkReferencedObject {
 public:
-    void* pFrame;
+    hkLocalFrame* pFrame;
     RefPtr spRigidBody;
-    void* pCharacter;
+    hkbCharacter* pCharacter;
     uint8_t ucPad28[0x10];
 
     void DestroyHandle() {

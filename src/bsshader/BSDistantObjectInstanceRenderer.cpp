@@ -39,13 +39,15 @@ struct ScopedMemoryContext {
     uint32_t saved;
 };
 
+class BSRenderPass;
+class BSLightingShaderMaterial;
 class BSDistantObjectInstanceRenderer {
 public:
     BSDistantObjectInstanceRenderer();
 
     unsigned char ObjectTypes[0x18];
     uint32_t uiNextHandle;
-    void* pPass;
+    BSRenderPass* pPass;
     void* pMaterial;
     uint32_t uiGeomCount;
     float WorldOffset[3];

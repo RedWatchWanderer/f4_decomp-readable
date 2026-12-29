@@ -38,6 +38,7 @@ public:
 };
 
 // src: PC_PDB_2019 (ActionInput)
+class TESObjectREFR;
 class ActionInput {
 public:
     enum ACTIONPRIORITY {
@@ -58,8 +59,8 @@ protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data akData);
 
 public:
-    void* pSource;
-    void* pTarget;
+    TESObjectREFR* pSource;
+    TESObjectREFR* pTarget;
     BGSAction* pAction;
     unsigned int uiPriority;
     float fValue;

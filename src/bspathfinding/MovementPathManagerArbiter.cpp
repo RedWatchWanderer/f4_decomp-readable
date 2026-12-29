@@ -876,19 +876,21 @@ struct BSAutoReadLock {
 };
 
 // src: RTTI (.?AVMovementPathManagerArbiter@@); fields from these functions
+class IMovementState;
+class IMovementControllerRegisterInterface;
 class MovementPathManagerArbiter {
 public:
     virtual ~MovementPathManagerArbiter();
 
     void* unk08;
-    void* pMovementState;
+    IMovementState* pMovementState;
     void* unk18;
     void* unk20;
     uint32_t pathState;      // 28 (0 done, 1-3 in progress)
     uint32_t unk2C;
     void* currentRequest;    // 30
     void* unk38;
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
     BSReadWriteLock lock;    // 48
 };
 
@@ -1025,19 +1027,21 @@ struct PathRequestHandle {
 };
 
 // src: RTTI (.?AVMovementPathManagerArbiter@@); fields from these functions
+class IMovementState;
+class IMovementControllerRegisterInterface;
 class MovementPathManagerArbiter {
 public:
     virtual ~MovementPathManagerArbiter();
 
     void* unk08;
-    void* pMovementState;
+    IMovementState* pMovementState;
     void* unk18;
     void* unk20;
     uint32_t pathState;      // 28 (0 done, 1-3 in progress)
     uint32_t unk2C;
     void* currentRequest;    // 30
     void* unk38;
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
     BSReadWriteLock lock;    // 48
 };
 
@@ -1607,12 +1611,13 @@ struct BSActorPathingMessage
 };
 
 // MovementPathManagerArbiter  // src: PDB 1.10.155
+class BSActorPathingMessageQueue;
 struct MovementPathManagerArbiter
 {
     char pad0[0x50];
     BSPathingRequest* spRequest;       // +0x50
-    void* spPath;                      // +0x58
-    void* spMessageQueue;              // +0x60
+    BSPathingSolution* spPath;                      // +0x58
+    BSActorPathingMessageQueue* spMessageQueue;              // +0x60
 };
 
 // MovementPathManagerArbiter::UpdateBuildingPath  // src: PDB 1.10.155

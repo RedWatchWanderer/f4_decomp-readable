@@ -98,7 +98,7 @@ class BGSMenuDisplayObject : public BaseFormComponent
 public:
     BGSMenuDisplayObject();
 
-    void* pMenuDisplayObject;
+    TESBoundObject* pMenuDisplayObject;
 };
 
 class TESDescription : public BaseFormComponent

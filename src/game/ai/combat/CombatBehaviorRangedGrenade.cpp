@@ -783,6 +783,7 @@ struct CombatBehaviorObjectPtr
 };
 
 // src: PDB 1.10.155
+class CombatBehaviorTreeNode;
 struct CombatBehaviorThread
 {
     CombatBehaviorStack Stack;                       // 0x000
@@ -790,8 +791,8 @@ struct CombatBehaviorThread
     unsigned int uiStackPosition;                    // 0x120
     unsigned int uiReserved;                         // 0x124
     CombatBehaviorObjectPtr ContextPtr;              // 0x128
-    const void* pCurrentNode;                        // 0x138
-    const void* pPreviousNode;                       // 0x140
+    const CombatBehaviorTreeNode* pCurrentNode;                        // 0x138
+    const CombatBehaviorTreeNode* pPreviousNode;                       // 0x140
     unsigned int eStatus;                            // 0x148
     unsigned int eState;                             // 0x14c
     unsigned int uiFlags;                            // 0x150
@@ -2022,10 +2023,11 @@ uint32_t BSCRC32_CRC_CombatBlackboardMemberBase_BSIntToType(uint64_t* source, ui
 
 // @f4 0x140889a90
 namespace ns_BSTArray_ConstructItems_NiPointer_Actor {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned formFlags, formID;
     unsigned short inGameFormFlags;
     unsigned char formType;
@@ -2456,9 +2458,10 @@ struct Functor
     BSContainer::ForEachResult CombatBehaviorRangedGrenade_lambda_08b76d7e_operator_call(SimpleValue& value) const;
 };
 
+class ScrapHeap;
 struct BSScrapArrayAllocator
 {
-    void* allocator;                 // 0x00
+    ScrapHeap* allocator;                 // 0x00
     SimpleValue* data;     // 0x08
     uint32_t capacity;               // 0x10
 };
@@ -5743,6 +5746,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -5753,7 +5757,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };

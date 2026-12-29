@@ -578,6 +578,7 @@ class NiObject : public NiRefObject {
 };
 
 // src: PDB 1.10.155
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     virtual const void* GetRTTI() const;                 // 0x10
@@ -589,7 +590,7 @@ public:
 
     BSFixedString m_kName;                               // 0x10
     NiPointer<NiObject> m_spControllers;                 // 0x18
-    void* pExtra;                                        // 0x20
+    NiExtraDataContainer* pExtra;                                        // 0x20
 };
 
 // src: PDB 1.10.155

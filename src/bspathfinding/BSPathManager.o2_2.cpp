@@ -930,11 +930,12 @@ extern "C" void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Clear(Array* s
 // @f4 0x1424aadb0
 namespace ns_BSTObjectArena_Clear_PathingTaskData {
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
     // BSTObjectArenaScrapAlloc::Deallocate  // src: PC_PDB_2019 0x141b138c0
     void Deallocate(void* block) const;
 
-    void* heap;  // src: reasoned (8 bytes before the arena's fields)
+    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
 };
 
 // The game's heap.  src: PC_PDB_2019 (class name)

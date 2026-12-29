@@ -230,10 +230,12 @@ struct TopicResponses {
   void *head;
   void ResponseListWrapper_ClearResponseList();
 };
+class TESTopic;
+class TESGlobal;
 struct TESTopicInfo : TopicForm {
-  void *topic;
-  void *sharedInfo;
-  void *responses;
+  TESTopic* topic;
+  TESGlobal* sharedInfo;
+  TESTopicInfo* responses;
   TopicConditions conditions;
   void *data;
   TopicResponses responseData;
@@ -700,10 +702,11 @@ public:
 };
 
 
+class TESConditionItem;
 class TESCondition {
 public:
     void InitItem(TESForm* owner);
-    void* firstCondition;
+    TESConditionItem* firstCondition;
 };
 
 class TESResponse {
@@ -998,8 +1001,9 @@ namespace ns_TESTopicInfo_ClearData {
 class TESTopicInfo;
 class TESTopic;
 class TESGlobal;
+class TESResponse;
 struct ResponseListWrapper {
-  void *responses;
+  TESResponse* responses;
 };
 extern void TESTopic_RemoveTopicInfo(TESTopic *, TESTopicInfo *);
 extern void TESCondition_ClearAllConditionItems(TESCondition *);
@@ -1043,10 +1047,11 @@ extern TopicTable<BSFixedString> AllOverrideFilenameMap_at_8;
 extern bool BSTScatterTableKernel_ConditionalRemoveAt_TESTopicInfo_BSFixedString(TopicTable<BSFixedString> *,
                           TopicTable<BSFixedString>::Entry *, unsigned,
                           const TESTopicInfo *const &, AlwaysMatchFunctor &);
+class TESFileArray;
 class TESTopicInfo {
 public:
   virtual void ClearData();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags, formID;
   unsigned __int64 formTypeData;
   TESTopic *pParentTopic;
@@ -4848,10 +4853,11 @@ public:
     bool GetPlayerActivated();
 };
 
+class TESConditionItem;
 class TESCondition
 {
 public:
-    void* pHead;
+    TESConditionItem* pHead;
     bool IsTrue(struct ConditionCheckParams& arParams) const;
 };
 
@@ -4891,11 +4897,12 @@ struct TOPIC_INFO_DATA
     bool PlayerActivated() const { return ((sFlags >> 3) & 1) != 0; }
 };
 
+class TESGlobal;
 class TESTopicInfo : public TESForm
 {
 public:
     TESTopic* pParentTopic;
-    void* pResetGlobal;
+    TESGlobal* pResetGlobal;
     TESTopicInfo* pDataInfo;
     TESCondition objConditions;
     unsigned short iInfoIndex;
@@ -5382,18 +5389,22 @@ struct SaveReader
     uint32_t changeFlags;
 };
 
+class TESFileArray;
+class TESTopic;
+class TESGlobal;
+class TESConditionItem;
 struct TESTopicInfo
 {
     typedef void (*VirtualFunction)();
     const VirtualFunction* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formId;
     uint64_t formRuntimeData;
-    void* parentTopic;
-    void* responses;
-    void* conditions;
-    void* responseData;
+    TESTopic* parentTopic;
+    TESGlobal* responses;
+    TESTopicInfo* conditions;
+    TESConditionItem* responseData;
     uint16_t responseCount;
     uint8_t responseState;
     bool hasBeenSaid;
@@ -9675,11 +9686,12 @@ public:
     const char* pData;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void Deallocate();
-    void* pAllocator;
+    ScrapHeap* pAllocator;
     BSFixedString* pData;
     uint32_t uiCapacity;
 };

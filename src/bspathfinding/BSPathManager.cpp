@@ -662,19 +662,23 @@ struct BSReadWriteLock {
 extern uint32_t ActivePathingTaskDatas;
 
 // One path request and the state of its search.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class BSPathingRequest;
+class BSPathingSolution;
+class IPathBuilder;
+class BSActorPathingMessageQueue;
 class PathingTaskData {
 public:
     PathingTaskData();
 
     uint32_t state;
-    void* request;
-    void* messageQueue;
-    void* path;
-    void* searcher;
+    BSPathingRequest* request;
+    BSPathingSolution* messageQueue;
+    IPathBuilder* path;
+    PathingTaskData* searcher;
     BSReadWriteLock lock;
     BSTArray startNodes;
     BSTArray goalNodes;
-    void* result;
+    BSActorPathingMessageQueue* result;
     uint32_t flags;
     bool done;
     bool cancelled;
@@ -720,6 +724,10 @@ struct BSTSmartPointer {
 };
 
 // One path request and the state of its search.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class BSPathingRequest;
+class BSPathingSolution;
+class IPathBuilder;
+class BSActorPathingMessageQueue;
 class PathingTaskData {
 public:
     PathingTaskData();
@@ -729,14 +737,14 @@ public:
     void PathingTaskData_Setup(BSTSmartPointer& request, BSTSmartPointer& messageQueue);
 
     uint32_t state;
-    void* request;
-    void* messageQueue;
-    void* path;
-    void* searcher;
+    BSPathingRequest* request;
+    BSPathingSolution* messageQueue;
+    IPathBuilder* path;
+    PathingTaskData* searcher;
     BSReadWriteLock lock;
     BSTArray startNodes;
     BSTArray goalNodes;
-    void* result;
+    BSActorPathingMessageQueue* result;
     uint32_t flags;
     bool done;
     bool cancelled;

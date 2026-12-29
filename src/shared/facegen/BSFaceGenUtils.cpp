@@ -6407,7 +6407,8 @@ void BGSHeadPart_ForEachExtraHeadPart_lambda_a18f3f1b(const EntryGroup& group, c
 // @f4 0x140691c20
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_aa13ca36 {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
- class TESRace; class BGSTextureSet;
+ class TESRace;
+ class BGSTextureSet;
 class TESNPC {public:SEX GetSex();TESRace* Race()const{return *reinterpret_cast<TESRace*const*>(reinterpret_cast<const char*>(this)+440);}};
 class BGSHeadPart:public TESForm {
 public:enum HeadPartType {};
@@ -8060,11 +8061,15 @@ struct Instance {
 };
 }
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 class BSGeometry : public NiAVObject {
 public:
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
+    NiTimeController* pUnknown18;
+    NiExtraDataContainer* pUnknown20;
+    NiNode* pUnknown28;
     void* pUnknown30;
     void* pUnknown38;
     void* pUnknown40;
@@ -8091,7 +8096,7 @@ public:
     void* pUnknownE8;
     void* pUnknownF0;
     void* pUnknownF8;
-    void* pUnknown100;
+    NiCollisionObject* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
     void* pUnknown118;

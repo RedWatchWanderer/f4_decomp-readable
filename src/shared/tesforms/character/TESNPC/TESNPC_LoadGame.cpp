@@ -17,6 +17,7 @@ class BGSColorForm;
 class BGSTextureSet;
 class BGSAttackDataMap;
 class BGSLoadFormBuffer;
+class TESFileArray;
 class TESForm : public BaseFormComponent
 {
 public:
@@ -24,7 +25,7 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
-    void* pSourceFiles;                 // 0x08
+    TESFileArray* pSourceFiles;                 // 0x08
     uint32_t iFormFlags;                // 0x10
     uint32_t iFormID;                   // 0x14
     uint16_t sInGameFormFlags;          // 0x18
@@ -349,6 +350,12 @@ public:
     SEX GetSex() const;
     void Reset3DForLoadedActors(unsigned char aucFlags);
 };
+class BGSListForm;
+class TESCombatStyle;
+class CreatureSounds;
+class TESObjectARMO;
+class TESFurniture;
+class TESFaction;
 class TESNPC : public TESActorBase, public TESRaceForm
 {
 public:
@@ -381,21 +388,21 @@ public:
     uint64_t data;                      // 0x238
     TESClass* pCl;                      // 0x240
     HeadRelatedData* pHeadRelatedData;  // 0x248
-    void* pGiftFilter;
-    void* pCombatStyle;
+    BGSListForm* pGiftFilter;
+    TESCombatStyle* pCombatStyle;
     uint32_t iFileOffset;
     TESRace* pOriginalRace;             // 0x268
     TESNPC* pFaceNPC;
     NiPoint3 MorphWeight;               // 0x278
     float fHeight, fHeightMax;          // 0x284
-    void* pSoundCreature;               // 0x290
+    CreatureSounds* pSoundCreature;               // 0x290
     void* pShortName;
-    void* pFarSkin;
-    void* pPowerArmorFurn;
+    TESObjectARMO* pFarSkin;
+    TESFurniture* pPowerArmorFurn;
     BGSOutfit* pDefOutfit;              // 0x2B0
     BGSOutfit* pSleepOutfit;
-    void* pDefaultPackList;
-    void* pCrimeFaction;
+    BGSListForm* pDefaultPackList;
+    TESFaction* pCrimeFaction;
     BGSHeadPart** pHeadPartsA;          // 0x2D0
     BSTArray<float, BSTArrayHeapAllocator>* pMorphRegionSliderValuesA;
     BSTHashMap<uint32_t, BGSCharacterMorph::Transform, BSTDefaultScatterTable>* pFacialBoneRegionSliderValues;

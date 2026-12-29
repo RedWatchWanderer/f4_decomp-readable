@@ -1232,7 +1232,7 @@ public:
 };
 class BSFlattenedBoneRef {
 public:
-    void* object;
+    NiAVObject* object;
     const NiTransform& GetWorldTransform() const;
 };
 struct BSBoneLODSetting {
@@ -1496,7 +1496,7 @@ public:
     uint8_t pad00[0x30];
     hkbGeneratorOutput* m_generatorOutput;   // 0x30
     uint8_t pad38[0x78 - 0x38];
-    void* m_setup;                            // 0x78  (hkRefPtr<hkbCharacterSetup>::m_pntr)
+    hkbCharacterSetup* m_setup;                            // 0x78  (hkRefPtr<hkbCharacterSetup>::m_pntr)
     uint8_t pad80[0xD8 - 0x80];
 };
 
@@ -1505,7 +1505,7 @@ class hkbCharacterSetup
 {
 public:
     uint8_t pad00[0x20];
-    void* m_animationSkeleton;                // 0x20  (hkRefPtr<hkaSkeleton const>::m_pntr)
+    hkaSkeleton* m_animationSkeleton;                // 0x20  (hkRefPtr<hkaSkeleton const>::m_pntr)
 };
 
 // hkbBehaviorGraph: m_isActive at 0x1AA.  src: PDB 1.10.155
@@ -2310,8 +2310,9 @@ namespace ns_BShkbAnimationGraph_PublishChannelsImpl {
 extern "C" void BSFixedString_dtor(void* pItem);
 extern "C" void BSTScatterTableBase_ForEachImpl_BShkbAnimationGraphInternal(void* pTable, void* pFunctor);
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* allocatorData;
+    ScrapHeap* allocatorData;
 };
 
 template <class T, class Alloc, int N>
@@ -4500,9 +4501,10 @@ struct SavedLookAtModifierBoneData {
 } // namespace BShkbUtils
 
 // An array buffer taken from the thread's scrap heap.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     unsigned int uiBufferSize;
 };
@@ -4715,9 +4717,10 @@ struct LoadedBehavior
     BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> spBehaviorGraph;
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 
 // A heap allocator with a local buffer of N bytes, used until the array outgrows it (top bit of the size).
@@ -10493,9 +10496,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryRouter_easyFree(void* heap, void* p);
 
+class hkMemoryAllocator;
 struct hkMemoryRouter {
     uint64_t unk00[11];
-    void* m_heap;
+    hkMemoryAllocator* m_heap;
 };
 
 void hkDeallocate_hkVector4f(void* p) {

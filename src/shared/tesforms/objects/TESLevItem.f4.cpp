@@ -95,10 +95,11 @@ extern void TESBoundObject_ctor(TESBoundObject*);
 extern void TESLeveledList_ctor(TESLeveledList*);
 extern void TESForm_InitializeData(TESForm*);
 
+class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned formFlags, formID;
     unsigned short inGameFormFlags;
     unsigned char formType;
@@ -112,13 +113,15 @@ public:
     unsigned char soundTagComponent[8];
 };
 
+class TESGlobal;
+class LEVELED_OBJECT;
 class __declspec(novtable) TESLeveledList {
 public:
     TESLeveledList() { TESLeveledList_ctor(this); }
     virtual bool GetMultCalc();
-    void* chanceGlobal;
+    TESGlobal* chanceGlobal;
     void* keywordChances;
-    void* leveledLists;
+    LEVELED_OBJECT* leveledLists;
     void* scriptAddedLists;
     signed char scriptListCount, baseListCount, chanceNone, llFlags, maxUseAllCount;
 };

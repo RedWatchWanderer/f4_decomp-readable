@@ -154,12 +154,13 @@ class NiNode : public NiAVObject
 };
 
 // src: modding community (NiUpdateData)
+class NiCamera;
 struct NiUpdateData
 {
     NiUpdateData() : time(0.0f), camera(NULL), unk10(NULL), flags(0) {}
 
     float    time;
-    void*    camera;
+    NiCamera*    camera;
     void*    unk10;
     uint32_t flags;
 };

@@ -2456,6 +2456,7 @@ struct ArchiveVtbl {
 };
 
 // Archive minimal struct (src: PDB 1.10.155)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct Archive {
     ArchiveVtbl* vtable;
     char pad8[0x58];
@@ -2463,7 +2464,7 @@ struct Archive {
     char pad64[0x180 - 0x64];
     uint64_t uiTrueFilePos; // offset 0x180
     char pad188[0x210 - 0x188];
-    void* pCriticalSection; // offset 0x210 (RTL_CRITICAL_SECTION*, embedded address)
+    _RTL_CRITICAL_SECTION_DEBUG* pCriticalSection; // offset 0x210 (RTL_CRITICAL_SECTION*, embedded address)
 };
 
 // ArchiveFile::ReadString  // src: PDB 1.10.155

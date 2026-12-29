@@ -446,6 +446,7 @@ struct AllocationTagScope
 };
 
 // BGSHazard vtable order  // src: PDB 1.10.155
+class TESImageSpaceModifier;
 struct BGSHazard
 {
     virtual void v00() = 0; // +0x000

@@ -54,14 +54,15 @@ public:
 
 // The projectile form's data block, at 0xc0 in BGSProjectile.
 // src: PDB 1.10.155 (struct, the layout up to the explosion proximity)
+class TESObjectLIGH;
 struct BGSProjectileData
 {
     uint32_t flags;                // 0x00
     float gravity;                 // 0x04
     float speed;                   // 0x08
     float range;                   // 0x0c
-    void* light;                   // 0x10
-    void* muzzleFlashLight;        // 0x18
+    TESObjectLIGH* light;                   // 0x10
+    TESObjectLIGH* muzzleFlashLight;        // 0x18
     float explosionProximity;      // 0x20
 };
 

@@ -297,10 +297,11 @@ struct FormDispatch {
     void *idSlots[5];
     void (*setFormID)(TESForm *, uint32_t, bool);
 };
+class TESFileArray;
 class TESForm {
   public:
     virtual ~TESForm();
-    void *sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags, id;
     uint16_t revision;
     uint8_t formType;

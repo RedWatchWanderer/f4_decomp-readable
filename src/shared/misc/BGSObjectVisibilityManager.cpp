@@ -43,10 +43,11 @@ struct VisibilityTable
     }
 };
 
+class TESFileArray;
 struct BGSObjectVisibilityManager
 {
     const void* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formId;
     uint16_t version;
@@ -288,6 +289,7 @@ struct ObjectVisibilityTable
     VisibilityWalkResult BSTScatterTableBase_ForEachImpl_BGSObjectVisibilityManager();
 };
 
+class TESFileArray;
 class BGSObjectVisibilityManager
 {
 public:
@@ -295,7 +297,7 @@ public:
 
     bool IsInitialized() const { return ((uiFormFlags >> 3) & 1) != 0; }
 
-    void* pTESFormPadding08;
+    TESFileArray* pTESFormPadding08;
     uint32_t uiFormFlags;                         // 0x10
     uint32_t uiFormID;                            // 0x14
     uint64_t uiFormData18;                        // 0x18

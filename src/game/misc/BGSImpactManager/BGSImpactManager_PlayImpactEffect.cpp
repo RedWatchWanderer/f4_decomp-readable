@@ -449,6 +449,9 @@ class DecalData {
 public:
     DECAL_DATA_DATA Data;
 };
+class BGSSoundDescriptorForm;
+class BGSExplosion;
+class BGSHazard;
 class BGSImpactData : public TESForm, public TESModel {
 public:
     enum ORIENTATION {};
@@ -466,10 +469,10 @@ public:
     IMPACT_DATA_DATA Data;                // 0x50
     BGSTextureSet* pDecalTextureSet;      // 0x68
     BGSTextureSet* pDecalTextureSet2;     // 0x70
-    void* pSound1;
-    void* pSound2;
-    void* pExplosion;
-    void* pHazard;
+    BGSSoundDescriptorForm* pSound1;
+    BGSSoundDescriptorForm* pSound2;
+    BGSExplosion* pExplosion;
+    BGSHazard* pHazard;
     DecalData DData;                      // 0x98
     float MaxFootstepParticleDist;
 };

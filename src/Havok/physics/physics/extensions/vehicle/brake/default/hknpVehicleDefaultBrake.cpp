@@ -48,6 +48,15 @@ class hknpUnaryAction : public hknpAction {
 public:
   hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> m_bodyId;
 };
+class hknpWorld;
+class hknpVehicleSteering;
+class hknpVehicleEngine;
+class hknpVehicleTransmission;
+class hknpVehicleSuspension;
+class hknpVehicleAerodynamics;
+class hknpVehicleWheelCollide;
+class hknpTyremarksInfo;
+class hknpVehicleVelocityDamper;
 class hknpVehicleInstance : public hknpUnaryAction {
 public:
   struct WheelInfo {
@@ -61,18 +70,18 @@ public:
     float m_spinVelocity, m_noSlipIdealSpinVelocity, m_spinAngle, m_skidEnergyDensity;
     float m_sideForce, m_forwardSlipVelocity, m_sideSlipVelocity;
   };
-  void *m_world;
+  hknpWorld* m_world;
   hknpVehicleData *m_data;
-  void *m_driverInput;
-  void *m_steering;
-  void *m_engine;
-  void *m_transmission;
+  hknpVehicleDriverInput* m_driverInput;
+  hknpVehicleSteering* m_steering;
+  hknpVehicleEngine* m_engine;
+  hknpVehicleTransmission* m_transmission;
   hknpVehicleBrake *m_brake;
-  void *m_suspension;
-  void *m_aerodynamics;
-  void *m_wheelCollide;
-  void *m_tyreMarks;
-  void *m_velocityDamper;
+  hknpVehicleSuspension* m_suspension;
+  hknpVehicleAerodynamics* m_aerodynamics;
+  hknpVehicleWheelCollide* m_wheelCollide;
+  hknpTyremarksInfo* m_tyreMarks;
+  hknpVehicleVelocityDamper* m_velocityDamper;
   hkArray<WheelInfo> m_wheelsInfo;
 };
 class hknpVehicleDefaultBrake : public hknpVehicleBrake {

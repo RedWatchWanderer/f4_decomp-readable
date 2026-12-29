@@ -138,6 +138,7 @@ struct hkbVariableValueSet : public hkReferencedObject {
   void setObject(int variableIndex, hkReferencedObject *obj) throw();
 };
 
+class hkbVariableBounds;
 struct hkbSyncVariableSetup {
   hkbVariableValueSet *m_variableValues;
   hkbVariableValueSet *m_characterPropertyValues;
@@ -145,7 +146,7 @@ struct hkbSyncVariableSetup {
   const hkInt32 *m_characterPropertyIdMap;
   hkbVariableInfo *m_variableInfos;
   hkbVariableInfo *m_characterPropertyInfos;
-  void *m_variableBounds;
+  hkbVariableBounds* m_variableBounds;
   int m_numVariableInfos;
   int m_numCharacterPropertyInfos;
   int m_numMinMaxVariableValues;
@@ -1268,14 +1269,16 @@ struct hkbVariableBounds
     hkbVariableValue m_max;
 };
 
+class hkbVariableValueSet;
+class hkbVariableInfo;
 struct hkbSyncVariableSetup
 {
-    void* m_variableValues;
-    void* m_characterPropertyValues;
+    hkbVariableValueSet* m_variableValues;
+    hkbVariableValueSet* m_characterPropertyValues;
     const int* m_variableIdMap;
     const int* m_characterPropertyIdMap;
-    void* m_variableInfos;
-    void* m_characterPropertyInfos;
+    hkbVariableInfo* m_variableInfos;
+    hkbVariableInfo* m_characterPropertyInfos;
     hkbVariableBounds* m_variableBounds;
     int m_numVariableInfos;
     int m_numCharacterPropertyInfos;
@@ -1329,14 +1332,16 @@ struct hkbVariableBounds
     hkbVariableValue m_max;
 };
 
+class hkbVariableValueSet;
+class hkbVariableInfo;
 struct hkbSyncVariableSetup
 {
-    void* m_variableValues;                 // +0x00
-    void* m_characterPropertyValues;        // +0x08
+    hkbVariableValueSet* m_variableValues;                 // +0x00
+    hkbVariableValueSet* m_characterPropertyValues;        // +0x08
     const int* m_variableIdMap;             // +0x10
     const int* m_characterPropertyIdMap;    // +0x18
-    void* m_variableInfos;                  // +0x20
-    void* m_characterPropertyInfos;         // +0x28
+    hkbVariableInfo* m_variableInfos;                  // +0x20
+    hkbVariableInfo* m_characterPropertyInfos;         // +0x28
     hkbVariableBounds* m_variableBounds;    // +0x30
     void* m_variableBoundsArray;            // +0x38
     int m_numVariableBounds;                // +0x40
@@ -1477,14 +1482,16 @@ struct hkbVariableBounds
     hkbVariableValue m_max;
 };
 
+class hkbVariableValueSet;
+class hkbVariableInfo;
 struct hkbSyncVariableSetup
 {
-    void* m_variableValues;
-    void* m_characterPropertyValues;
+    hkbVariableValueSet* m_variableValues;
+    hkbVariableValueSet* m_characterPropertyValues;
     const int* m_variableIdMap;
     const int* m_characterPropertyIdMap;
-    void* m_variableInfos;
-    void* m_characterPropertyInfos;
+    hkbVariableInfo* m_variableInfos;
+    hkbVariableInfo* m_characterPropertyInfos;
     hkbVariableBounds* m_variableBounds;
     int m_numVariableInfos;
     int m_numCharacterPropertyInfos;
@@ -1847,14 +1854,16 @@ struct hkbVariableBounds
     hkbVariableValue m_max;
 };
 
+class hkbVariableValueSet;
+class hkbVariableInfo;
 struct hkbSyncVariableSetup
 {
-    void* m_variableValues;
-    void* m_characterPropertyValues;
+    hkbVariableValueSet* m_variableValues;
+    hkbVariableValueSet* m_characterPropertyValues;
     const int* m_variableIdMap;
     const int* m_characterPropertyIdMap;
-    void* m_variableInfos;
-    void* m_characterPropertyInfos;
+    hkbVariableInfo* m_variableInfos;
+    hkbVariableInfo* m_characterPropertyInfos;
     hkbVariableBounds* m_variableBounds;
     int m_numVariableInfos;
     int m_numCharacterPropertyInfos;

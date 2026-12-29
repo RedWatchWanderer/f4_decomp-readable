@@ -98,6 +98,7 @@ public:
 };
 
 // src: PC_PDB_2019
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -110,7 +111,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 };
 
 // src: PC_PDB_2019

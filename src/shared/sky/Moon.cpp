@@ -73,13 +73,14 @@ struct PhasePath {
 extern const char Moon_vftable;
 struct SkyObject;
 extern void SkyObject_ctor(SkyObject*) throw();
+class NiNode;
 struct SkyObject {
     const void* dispatch;
     SkyObject(const void* derivedDispatch) {
         SkyObject_ctor(this);
         dispatch = derivedDispatch;
     }
-    void* skyNode;
+    NiNode* skyNode;
 };
 // src: RTTI Moon
 struct Moon : SkyObject {

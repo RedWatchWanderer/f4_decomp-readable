@@ -90,12 +90,13 @@ public:
     void* data;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() throw() : allocator(0), data(0), capacity(0) {}
     void Deallocate() throw();
 
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 };

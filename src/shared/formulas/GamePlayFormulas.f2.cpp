@@ -10,11 +10,12 @@ class ActorValueOwner
     virtual float GetActorValue(void* value) const;
 };
 
+class ActorValueInfo;
 class ActorValue
 {
  public:
     unsigned char pad00[0x238];
-    void* value;
+    ActorValueInfo* value;
 };
 
 ActorValue& BSTSingletonImplicit_ActorValue_QInstance(void);

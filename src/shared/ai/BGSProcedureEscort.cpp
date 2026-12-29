@@ -1694,9 +1694,10 @@ public:
     }
 };
 
+class IAIWorldLocation;
 class BGSProcedureEscortExecState {
 public:
-    void* parentExecState;
+    IAIWorldLocation* parentExecState;
     EscortArray<BSPointerHandle> EscortedActorsA;
 
     // src: PC_PDB_2019 0x1406d08c0

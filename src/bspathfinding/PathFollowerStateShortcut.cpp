@@ -222,12 +222,13 @@ struct bhkCollisionQueryResultHandle {
 };
 
 // The results of a collision query.
+class hknpCollisionResult;
 struct bhkCollisionQueryResult {
     bhkCollisionQueryResult() : m_pHits(0), m_uiHitCount(0), m_uiFilter(7) {}
 
     bool HasHit() const;
 
-    void* m_pHits;
+    hknpCollisionResult* m_pHits;
     uint32_t m_uiHitCount;
     uint32_t m_uiFilter;
 };

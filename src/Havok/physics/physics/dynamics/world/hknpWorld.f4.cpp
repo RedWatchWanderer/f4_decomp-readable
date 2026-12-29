@@ -648,12 +648,13 @@ class hknpApiCommandProcessor : public hkSecondaryCommandDispatcher
     {
     }
 };
+class hknpSimulationThreadContext;
 class hknpInternalCommandProcessor : public hkSecondaryCommandDispatcher
 {
   public:
     hknpWorld *m_world;
-    void *m_commandData;
-    void *m_commandContext;
+    hknpSolverData* m_commandData;
+    hknpSimulationThreadContext* m_commandContext;
     hknpInternalCommandProcessor(hknpWorld *world) : m_world(world)
     {
         m_commandContext = 0;
@@ -3019,6 +3020,7 @@ struct hknpSolverInfo {
     unsigned int m_solverIterations;
 };
 
+class hkBlockStreamAllocator;
 struct __declspec(align(16)) hknpWorldCinfo {
     int m_bodyBufferCapacity;
     unsigned int m_r0[3];
@@ -3026,7 +3028,7 @@ struct __declspec(align(16)) hknpWorldCinfo {
     unsigned int m_r1[3];
     int m_constraintBufferCapacity;
     unsigned int m_r2[3];
-    void* m_persistentStreamAllocator;
+    hkBlockStreamAllocator* m_persistentStreamAllocator;
     hkRefPtr<hknpMaterialLibrary> m_materialLibrary;
     hkRefPtr<hknpMotionPropertiesLibrary> m_motionPropertiesLibrary;
     hkRefPtr<hknpBodyQualityLibrary> m_bodyQualityLibrary;
@@ -3065,7 +3067,7 @@ public:
     int m_constraintCapacity;
     unsigned char m_f3[0x1c];
     hknpSimulationContext* m_simContext;
-    void* m_persistentStreamAllocator;
+    hkBlockStreamAllocator* m_persistentStreamAllocator;
     unsigned char m_f4[0x60];
     hkVector4f m_broadPhaseAabbMin;
     hkVector4f m_broadPhaseAabbMax;
@@ -4133,6 +4135,7 @@ public:
 };
 
 // src: PDB 1.10.155 (members at their offsets; the size, 0x60)
+class hkLocalFrame;
 struct hknpBodyCinfo
 {
     const hknpShape* m_shape;
@@ -4149,7 +4152,7 @@ struct hknpBodyCinfo
     hkQuaternionf m_orientation;
     hkFlags<hknpBody::SpuFlagsEnum, unsigned char> m_spuFlags;
     unsigned char unk_0051_0058[7];
-    void* m_localFrame;
+    hkLocalFrame* m_localFrame;
 };
 
 // src: PDB 1.10.155 (acquire and release of the read and write access; the size, 0x38)
@@ -4412,6 +4415,10 @@ public:
 	void releaseReadAccess();
 };
 
+class hknpMotionManager;
+class hknpBody;
+class hkAabb16;
+class hkStringPtr;
 class hknpBodyManager
 {
 	friend class hknpWorld;
@@ -4419,20 +4426,20 @@ protected:
 	void clearPendingAddLists();
 public:
 
-	void* m_world;
-	void* m_motionManager;
-	void* m_bodies_m_data;
+	hknpWorld* m_world;
+	hknpMotionManager* m_motionManager;
+	hknpBody* m_bodies_m_data;
 	void* unk18;
 	void* unk20;
-	void* m_previousAabbs_m_data;
+	hkAabb16* m_previousAabbs_m_data;
 	void* unk30;
-	void* m_bodyNames_m_data;
+	hkStringPtr* m_bodyNames_m_data;
 	void* unk40;
 	void* m_propertyMap_m_elem;
 	void* unk50;
 	void* unk58;
 	void* unk60;
-	void* m_activeBodyIds_m_data;
+	hknpBodyId* m_activeBodyIds_m_data;
 	void* unk70;
 	void* m_bodyIdToCellIndexMap_m_data;
 	void* unk80;
@@ -4455,7 +4462,7 @@ public:
 	void commitAddBodies();
 
 	hknpBodyManager m_bodyManager;
-	void* m_motionManager_m_bodyManager;
+	hknpBodyManager* m_motionManager_m_bodyManager;
 	char unkD0;
 	hknpThreadSafetyCheck& GetCheck() { return *(hknpThreadSafetyCheck*)((char*)this + 0x690); }
 };
@@ -4506,6 +4513,7 @@ namespace hknpActivationMode
     };
 }
 
+class hknpShape;
 class hknpBody
 {
 public:
@@ -4518,7 +4526,7 @@ public:
 
     hkFlags<FlagsEnum, hkUint32> m_flags;
     hkUint32 m_collisionFilterInfo;
-    const void* m_shape;
+    const hknpShape* m_shape;
     hkAabb16 m_aabb;
     hknpBodyId m_id;
     hknpBodyId m_nextAttachedBodyId;
@@ -7297,11 +7305,12 @@ public:
     virtual void update(void* bodies, int flag);
 };
 
+class hknpBody;
 class hknpBodyManager
 {
 public:
     unsigned char m_padding00_10[0x10];
-    void* m_bodies;
+    hknpBody* m_bodies;
 };
 
 class hknpWorld
@@ -8614,9 +8623,10 @@ class hknpSimulationThreadContext {
   public:
     hknpSimulationThreadContext();
 };
+class hkTaskGraph;
 class hknpSimulationContext {
   public:
-    void *m_taskGraph;
+    hkTaskGraph* m_taskGraph;
     int m_numCpuThreads, m_numSpuThreads;
     hknpSimulationThreadContext m_threadContexts[12];
     hkArray<void *> m_commandGrid;

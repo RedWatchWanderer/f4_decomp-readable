@@ -163,14 +163,17 @@ struct AnimationSourcePointer
     }
 };
 
+class BSAnimationGraphManager;
+class SimpleAnimationGraphManagerLoadingTask;
+class TESObjectANIO;
 struct AnimationObject
 {
     const void* const* vtable;  // 00
-    void* spAnimationGraphManager_pPtr;                // 08
-    void* spLoadingTask_m_pObject;                // 10
+    BSAnimationGraphManager* spAnimationGraphManager_pPtr;                // 08
+    SimpleAnimationGraphManagerLoadingTask* spLoadingTask_m_pObject;                // 10
     uint32_t refCount;          // 18
     uint32_t hRef_iBits;             // 1C
-    void* pTESAnimObject;                // 20
+    TESObjectANIO* pTESAnimObject;                // 20
     AnimationGraphPointer graph;    // 28
     AnimationSourcePointer source;  // 30
     void* BackupCheckOnRelease;                // 38
@@ -344,13 +347,14 @@ class AnimationObjects;
 extern AnimationObjects* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 
 // The objects actors hold in their animations.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class BSInputEnableLayer;
 class AnimationObjects : public BSTSingletonSDM<AnimationObjects, &BSTSingletonSDMBase_pinstanceS_AnimationObjects> {
 public:
     AnimationObjects();
 
     uint64_t unknown00;
     BSTArray objects;
-    void* current;
+    BSInputEnableLayer* current;
     uint32_t lowestIndex;
     uint32_t ObjectALock_uiLock;
 };
@@ -489,13 +493,14 @@ struct AnimObjectArray {
     uint32_t uiSize;
 };
 
+class BSInputEnableLayer;
 class AnimationObjects {
 public:
     bool GetUsingAnimationObject(BSPointerHandle<TESObjectREFR> ahRef);
 
     uint8_t unk00[0x08];
     AnimObjectArray AnimObject;
-    void* pInputEnableLayer;
+    BSInputEnableLayer* pInputEnableLayer;
     unsigned int iInputLayerID;
     BSNonReentrantSpinLock ObjectALock;
 };
@@ -1502,11 +1507,12 @@ public:
     bool IAnimationGraphManagerHolder_LoadAnimationGraphManager(const BSFixedString& projectName);
 };
 
+class TESObjectANIO;
 class AnimationObject : public IAnimationGraphManagerHolder {
 public:
     uint8_t pad00[0x1c];
     uint32_t objectID;
-    void* graphSource;
+    TESObjectANIO* graphSource;
 };
 
 template <class T>

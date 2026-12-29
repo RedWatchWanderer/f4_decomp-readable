@@ -65,10 +65,12 @@ public:
 	static void forceDensePose(hkbGeneratorOutput& output, const hkQsTransformf* referencePose);
 };
 
+class hkbVariableBindingSet;
+class hkbNodeInfo;
 class hkbModifier : public hkReferencedObject
 {
 public:
-	void* m_variableBindingSet;
+	hkbVariableBindingSet* m_variableBindingSet;
 	hkArray<void*> m_cachedBindables;
 	hkBool m_areBindablesCached;
 	hkBool m_hasEnableChanged;
@@ -77,7 +79,7 @@ public:
 	hkUint16 m_id;
 	hkInt8 m_cloneState;
 	hkInt8 m_type;
-	void* m_nodeInfo;
+	hkbNodeInfo* m_nodeInfo;
 	hkBool m_enable;
 };
 

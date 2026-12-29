@@ -96,6 +96,7 @@ static inline const WorkshopReferenceQueries* ReferenceQueries(const TESObjectRE
     return *reinterpret_cast<const WorkshopReferenceQueries* const*>(ref);
 }
 
+class hknpCollisionFilter;
 struct hknpAabbQuery {
     explicit hknpAabbQuery(const hkAabb& queryBounds)
     {

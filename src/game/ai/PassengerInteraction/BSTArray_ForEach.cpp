@@ -21,10 +21,11 @@ namespace BSContainer
 
 class RefrInteraction;
 
+class BSExtraData;
 class BaseExtraList
 {
 public:
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pFlags;
 };

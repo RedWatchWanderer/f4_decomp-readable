@@ -536,7 +536,7 @@ protected:
     NiCollisionObject* collisionObject;
     uint64_t flags;
     void* userData;
-    void* renderData;
+    NiCollisionObject* renderData;
     void* visibilityData;
     void* worldBoundData;
 };

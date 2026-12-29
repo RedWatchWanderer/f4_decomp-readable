@@ -67,11 +67,12 @@ public:
     float GetDataClipDist();
 };
 
+class BGSTerrainNode;
 class BGSTerrainManager
 {
 public:
     char cPad[0x10];
-    void* pLoaded;
+    BGSTerrainNode* pLoaded;
 };
 
 class TESWorldSpace

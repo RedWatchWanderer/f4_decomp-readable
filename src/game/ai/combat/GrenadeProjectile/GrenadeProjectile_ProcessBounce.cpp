@@ -50,10 +50,11 @@ class BGSProjectile {
     } Data;
 };
 class TESObjectCELL;
+class NiCamera;
 class NiUpdateData {
   public:
     float fTime;
-    void *pCamera;
+    NiCamera* pCamera;
     unsigned Flags, RenderObjects, FadeNodeDepth;
     NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };

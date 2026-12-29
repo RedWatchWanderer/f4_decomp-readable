@@ -1020,15 +1020,17 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation
 {
 public:
 	~BSPathingLocation();
 	bool ResolveNavMeshInfo();
 	NiPoint3 Location;                // 00
-	const void* pNavMesh;             // 10 BSNavmeshInfo
+	const BSNavmeshInfo* pNavMesh;             // 10 BSNavmeshInfo
 	const void* pNavMeshes;           // 18
-	void* pCell;                      // 20 BSTSmartPointer<BSPathingCell>
+	BSPathingCell* pCell;                      // 20 BSTSmartPointer<BSPathingCell>
 	uint16_t usTriangle;              // 28
 	uint8_t uiFlags;                  // 2a
 	uint8_t uiClientData;             // 2b
@@ -1447,11 +1449,12 @@ public:
   }
   T *ptr;
 };
+class CombatNavmeshSearch;
 class CombatPathingGoalPolicyFindValidLocation {
 public:
   CombatPathingGoalPolicyFindValidLocation(unsigned char aucTraversalFlags)
       : pSearch(0), Location(NiPoint3_ZERO), ucTraversalFlags(aucTraversalFlags) {}
-  void *pSearch;
+  CombatNavmeshSearch* pSearch;
   NiPoint3 Location;
   unsigned char ucTraversalFlags;
 };
@@ -1460,8 +1463,8 @@ public:
   CombatPathingSearchPolicyStandard()
       : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false), bCanWalk(true),
         bCanSwim(false), bCanFloat(false) {}
-  void *pState;
-  void *pRequest;
+  CombatNavmeshSearch* pState;
+  CombatPathingRequest* pRequest;
   bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
 template <class Goal, class Search> class CombatPathRequestGeneric {
@@ -1720,8 +1723,17 @@ class bhkCharacterStateChangeEvent;
 struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
-class BGSLocation; class ActorMover; class BGSKeyword; class TESPackage; class CombatController;
-class TESFaction; class BGSDialogueBranch; class ActorMagicCaster; class MagicItem; class CastPowerItem; class TESRace;
+class BGSLocation;
+class ActorMover;
+class BGSKeyword;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class ActorMagicCaster;
+class MagicItem;
+class CastPowerItem;
+class TESRace;
 class Perks;
 template <class T, class Owner> struct NiTFlags
 {
@@ -2007,10 +2019,11 @@ public:
     unsigned int uiUnknown40, uiUnknown44, uiUnknown48;  // meaning unknown
 };
 
+class BSPathingAvoidNodeArray;
 class BSPathingRestrictions
 {
 public:
-    void* pUnknown00;  // meaning unknown
+    BSPathingAvoidNodeArray* pUnknown00;  // meaning unknown
     unsigned int uiUnknown08, uiUnknown0C, uiUnknown10, uiUnknown14;  // meaning unknown
 };
 
@@ -2021,12 +2034,13 @@ public:
     unsigned short uiUnknown08, uiUnknown0A;  // meaning unknown
 };
 
+class BSPathingLockData;
 class BSPathingActorAttributes
 {
 public:
     float fUnknown00;                       // meaning unknown
     unsigned int uiUnknown04, uiUnknown08;  // meaning unknown
-    void* pUnknown10;                       // meaning unknown
+    BSPathingLockData* pUnknown10;                       // meaning unknown
     unsigned int uiUnknown18;               // meaning unknown
     unsigned char uiUnknown1C;              // flag bits, meaning unknown
 };
@@ -3796,8 +3810,8 @@ class CombatPathingSearchPolicyStandard
 public:
     CombatPathingSearchPolicyStandard() : pField00(0), pField08(0), usField10(0), bField12(true), bField13(false), bField14(false) {}
     void Setup(CombatNavmeshSearch* apSearch) throw();
-    void* pField00;
-    void* pField08;
+    CombatNavmeshSearch* pField00;
+    CombatPathingRequest* pField08;
     unsigned short usField10;
     bool bField12;
     bool bField13;
@@ -4308,7 +4322,7 @@ protected:
     void CreateTree(CombatBehaviorTreeNode* apRoot);
 
     void* pUnk08;
-    void* pUnk10;
+    CombatBehaviorTreeNode* pUnk10;
 };
 
 template <class E>

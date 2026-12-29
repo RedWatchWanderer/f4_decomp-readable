@@ -41,6 +41,7 @@ public:
 
 
 // src: PC_PDB_2019
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     void GetWorldXandY(float& x, float& y) const;
@@ -55,7 +56,7 @@ public:
     bool bAutoWaterLoaded;
     bool bCellDetached;
     ExtraDataList* spExtraList;
-    void* pCellData;
+    INTERIOR_DATA* pCellData;
     TESObjectLAND* pCellLand;
     float fWaterHeight;
     NavMeshArray* pNavMeshes;

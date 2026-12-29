@@ -457,14 +457,16 @@ struct CombatMagicEffectData
     float (*GetEffectScore)(CombatMagicItemData*, EffectItem*, CombatMagicEffectData*, float);
 };
 
+class CombatController;
+class Actor;
 class CombatMagicItemData
 {
  public:
     unsigned char pad00[0x10];
     const MagicItem* pMagic;
-    void* pCombatController;
-    void* spAttacker;
-    void* spTarget;
+    CombatController* pCombatController;
+    Actor* spAttacker;
+    Actor* spTarget;
     EffectItem* pBestEffect;
     float fBestEffectScore;
     CombatMagicEffectData* pBestEffectData;
@@ -896,9 +898,10 @@ struct BSContainer {
     enum ForEachResult { kContinue = 0, kStop = 1 };
 };
 
+class ActorValueInfo;
 struct EffectSetting {
     char pad0[0x80];
-    void* pField80;
+    ActorValueInfo* pField80;
     char pad1[0xb8 - 0x88];
     int skillLevel;  // 0xb8
 };
@@ -923,9 +926,10 @@ struct MagicItemTraversalFunctor {
     char pad0[8];
 };
 
+class MagicItem;
 struct CombatMagicItemSkillChecker : MagicItemTraversalFunctor {
     Actor* pCaster;       // 0x10
-    const void* pMagic;   // 0x18
+    const MagicItem* pMagic;   // 0x18
     bool bValid;          // 0x20
 
     virtual BSContainer::ForEachResult operator()(EffectItem* apEffect);
@@ -1661,6 +1665,7 @@ struct ResolvedTarget
     }
 };
 
+class CombatInventoryItemMagic;
 class CombatMagicCaster
 {
 public:
@@ -1677,7 +1682,7 @@ public:
     virtual CombatTargetRef GetTarget(void* context);
 
     uint32_t refCount;
-    void* spMagicItem_m_pObject;
+    CombatInventoryItemMagic* spMagicItem_m_pObject;
     Actor* actor;
 
     bool CheckAlreadyCast(void* context);
@@ -2600,6 +2605,9 @@ AITimer CombatBlackboard::GetValue<AITimer>(const CombatBlackboardKey<AITimer>& 
 extern CombatBlackboardKey<AITimer> MagicRestoreRestrictionTimerKey;
 
 // src: PC_PDB_2019 (CombatController; its blackboard at 58)
+class CombatGroup;
+class CombatState;
+class CombatInventory;
 class CombatController
 {
 public:
@@ -2611,9 +2619,9 @@ public:
     uint64_t Map_pTable;                         // 28
     uint64_t unk30;                         // 30
     uint64_t unk38;                         // 38
-    void* pCombatGroup;                     // 40
-    void* pCombatState;                     // 48
-    void* pCombatInventory;                 // 50
+    CombatGroup* pCombatGroup;                     // 40
+    CombatState* pCombatState;                     // 48
+    CombatInventory* pCombatInventory;                 // 50
     CombatBlackboard* pCombatBlackboard;    // 58
 };
 
@@ -2646,6 +2654,7 @@ public:
 
 // src: PC_PDB_2019 (CombatMagicCaster: its CombatFormObject base, a counted object, is at 0)
 // src: RTTI (the virtual functions: CheckStartCast in slot 6)
+class MagicItem;
 class CombatMagicCaster
 {
 public:
@@ -2669,7 +2678,7 @@ protected:
 
     long m_uiRefCount;                          // 08
     CombatInventoryItemMagic* pMagicItem;       // 10
-    void* pMagic;                               // 18
+    MagicItem* pMagic;                               // 18
 };
 
 
@@ -3225,11 +3234,14 @@ public:
     uint64_t unk38;
 };
 
+class CombatGroup;
+class CombatState;
+class CombatInventory;
 class CombatController : public CombatEventSource {
 public:
-    void* pCombatGroup;
-    void* pCombatState;
-    void* pCombatInventory;
+    CombatGroup* pCombatGroup;
+    CombatState* pCombatState;
+    CombatInventory* pCombatInventory;
     CombatBlackboard* pCombatBlackboard;
 };
 
@@ -4214,6 +4226,7 @@ class TESAmmo;
 
 
 // src: modding community for the form type and weapon ammunition
+class TESFileArray;
 class TESForm {
 public:
     enum FormType : uint8_t {
@@ -4222,7 +4235,7 @@ public:
 
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

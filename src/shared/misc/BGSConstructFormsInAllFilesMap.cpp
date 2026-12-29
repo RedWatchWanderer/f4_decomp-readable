@@ -1214,8 +1214,9 @@ void BGSConstructFormsInAllFilesMap::AddReference(const UnloadedRefData* apUnloa
 
 // @f4 0x140179470
 namespace ns_BGSConstructFormsInAllFilesMap_ConstructForms {
+class TESForm;
 struct ConstructFormData {
-    void* pForm;
+    TESForm* pForm;
     unsigned int iFlags;
 };
 

@@ -7424,6 +7424,7 @@ class ScriptLocals;
 class TESObjectREFR;
 
 // stand-in: TESQuest
+class QueuedPromoteQuestTask;
 class TESQuest {
 public:
     bool IsRunning() const { return (m_flags & 1) != 0; }
@@ -7432,7 +7433,7 @@ public:
     uint8_t pad000[0xf4];
     uint16_t m_flags;                   // 0f4
     uint8_t pad0f6[0x2d0 - 0xf6];
-    void* m_pendingStart;               // 2d0
+    QueuedPromoteQuestTask* m_pendingStart;               // 2d0
 };
 
 // stand-in: BGSScene
@@ -8116,6 +8117,7 @@ struct BGSBaseAlias {
 };
 
 // stand-in: TESQuest
+class QueuedPromoteQuestTask;
 class TESQuest {
 public:
     bool IsRunning() const { return (m_flags & 1) != 0; }
@@ -8127,7 +8129,7 @@ public:
     uint8_t pad00[0xf4];
     uint16_t m_flags;                   // f4
     uint8_t pad0f6[0x2d0 - 0xf6];
-    void* m_startupEvent;               // 2d0 (set while the quest is still starting up)
+    QueuedPromoteQuestTask* m_startupEvent;               // 2d0 (set while the quest is still starting up)
 };
 
 extern __declspec(thread) TESQuest* Script_pScopeQuest;  // the quest whose script runs on this thread
@@ -9922,12 +9924,13 @@ namespace ns_Script_CameraShakeFunction {
 class TESObjectREFR;
 
 // stand-in: OBJ_REFR (angle, then location, 16-byte slots)
+class TESBoundObject;
 struct OBJ_REFR {
     NiPoint3 angle;      // +0x0
     float unk0c;         // +0xc
     NiPoint3 location;   // +0x10
     float unk1c;         // +0x1c
-    void* pObjectReference;  // +0x20
+    TESBoundObject* pObjectReference;  // +0x20
 };
 
 // stand-in: TESObjectREFR (only data is used here)
@@ -10999,14 +11002,18 @@ bool Cmd_IsLastHostileActor_Execute(const SCRIPT_PARAMETER* parameters, const ch
 namespace ns_Script_ShouldAttackKillFunction {
 
 // src: PDB 1.10.155
+class TESQuest;
+class BGSStoryEvent;
+class Actor;
+class BGSPackageDataList;
 struct ConditionCheckParams
 {
     TESObjectREFR* pActionRef;
     TESObjectREFR* pTargetRef;
-    const void* pScopeQuest;
-    const void* pScopeEvent;
-    void* pScopeActor;
-    const void* pRunningPackageData;
+    const TESQuest* pScopeQuest;
+    const BGSStoryEvent* pScopeEvent;
+    Actor* pScopeActor;
+    const BGSPackageDataList* pRunningPackageData;
     void* pObjectTemplateItem;
     const void* pExtraForms[5];
     uint32_t uiExtraFormCount;

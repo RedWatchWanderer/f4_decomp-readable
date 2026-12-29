@@ -760,6 +760,7 @@ class hknpWorld
 		mutable hknpThreadSafetyCheck m_threadSafetyCheck; // 690
 };
 
+class hknpShape;
 class hknpCharacterRigidBody
 {
 	public:
@@ -769,7 +770,7 @@ class hknpCharacterRigidBody
 		uint8_t unk08[0x8];         // 08
 		hknpBodyId m_bodyId;        // 10
 		uint8_t unk14[0x4];         // 14
-		const void* m_shape;        // 18
+		const hknpShape* m_shape;        // 18
 		hknpWorld* m_world;         // 20
 };
 

@@ -50,11 +50,12 @@ public:
     virtual ~BSCullingProcess();
 };
 
+class BSPortalGraphEntry;
 class BSGeometryListCullingProcess : public BSCullingProcess
 {
 public:
     char unk08[0x150 - 0x08];
-    void* pGeometryList;   // 150
+    BSPortalGraphEntry* pGeometryList;   // 150
 };
 
 // src: PC_PDB_2019 (BSShadowLight shadow map entry, reduced)

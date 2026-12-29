@@ -12,10 +12,11 @@
 namespace ns_hknpWorld_computeHardKeyFrame {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
+class hknpShape;
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
-  const void *m_shape;
+  const hknpShape* m_shape;
   hkUint16 m_aabb[8];
   hknpBodyId m_id, m_nextAttachedBodyId;
   hknpMotionId m_motionId;
@@ -39,7 +40,7 @@ struct ReadAccess {
     ~ReadAccess() { m_owner.releaseReadAccess(); }
 };
 struct hknpBodyManager {
-    void* m_world;
+    hknpWorld* m_world;
     void* m_motionManager;
     hkArray<hknpBody> m_bodies;
     char m_state[168];
@@ -48,12 +49,13 @@ struct hknpMotionManager {
     hknpBodyManager* m_bodyManager;
     hkArray<hknpMotion> m_motions;
 };
+class hknpMotionPropertiesLibrary;
 struct hknpWorld {
     char m_referenceObject[16];
     hknpBodyManager m_bodyManager;
     hknpMotionManager m_motionManager;
     char m_simulationState[1248];
-    void* m_motionPropertiesLibrary;
+    hknpMotionPropertiesLibrary* m_motionPropertiesLibrary;
     char m_worldSettings[184];
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 

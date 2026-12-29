@@ -227,15 +227,17 @@ struct ActorRef
 // Both material lookups pass the limb enum as a 32-bit integer after the receiver.
 extern BGSMaterialType* TESRace_GetBloodImpactMaterial(const TESRace*, int);
 extern BGSMaterialType* Actor_GetBloodImpactMaterial(Actor*, int);
+class BGSSoundDescriptorForm;
 class BGSImpactData
 {
   public:
     char impactProperties[0x80];
-    void* sound2;
+    BGSSoundDescriptorForm* sound2;
 };
 extern BGSImpactData* BGSImpactDataSet_GetImpactData_BGSMaterialType(BGSImpactDataSet*, const BGSMaterialType*);
 extern Actor* TESObjectREFR_pPlayerRefr;
 
+class TESAmmo;
 struct HitData
 {
     NiPoint3 hitLocation;
@@ -244,7 +246,7 @@ struct HitData
     char attack[0x10];
     Weapon weapon;
     char hitInfo[0x18];
-    void* ammo;
+    TESAmmo* ammo;
     char damage[0xc4 - 0x88];
     unsigned flags;
     char damageInfo[8];

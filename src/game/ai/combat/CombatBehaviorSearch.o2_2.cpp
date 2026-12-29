@@ -1132,8 +1132,9 @@ public:
     void FinishedSearch();
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -1396,8 +1397,9 @@ public:
     void FinishedSearch();
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -1649,8 +1651,9 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -1895,8 +1898,9 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -2125,8 +2129,9 @@ namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicySearchWander_Com
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -2354,8 +2359,9 @@ namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicySearchWander_Com
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -3648,7 +3654,7 @@ public:
     BehaviorFrames StackFrameArray;
     unsigned int uiStackPosition;
     ObjectPtr ContextPtr;
-    const void* pActiveNode;
+    const CombatBehaviorTreeNode* pActiveNode;
     char pad140[8];
     int eStatus;
     void Ascend();

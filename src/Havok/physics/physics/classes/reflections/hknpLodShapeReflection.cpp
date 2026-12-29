@@ -74,6 +74,8 @@ namespace ns_getVtablehknpLodShape {
 // src: PC_PDB_2019 0x141e06480
 
 
+class hkRefCountedProperties;
+class hknpShape;
 class hknpLodShape
 {
 public:
@@ -83,7 +85,7 @@ public:
     void* m_unknown08;
     void* m_unknown10;
     void* m_unknown18;
-    void* m_unknown20;
+    hkRefCountedProperties* m_unknown20;
     void* m_unknown28;
     void* m_unknown30;
     void* m_unknown38;
@@ -113,7 +115,7 @@ public:
     void* m_unknownf8;
     void* m_unknown100;
     void* m_unknown108;
-    void* m_unknown110;
+    hknpShape* m_unknown110;
     void* m_unknown118;
     void* m_unknown120;
     void* m_unknown128;

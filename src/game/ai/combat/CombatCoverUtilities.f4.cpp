@@ -201,6 +201,7 @@ struct Unknown_Lock : BSSpinLock {
 };
 
 // What a cover search is looking for.  src: PC_PDB_2019 (CombatCoverSearchData layout)
+class CombatAimController;
 class CombatCoverSearchData {
 public:
     CombatCoverSearchData(const CombatCoverSearchData& other);
@@ -227,10 +228,13 @@ public:
     Unknown_Point ThreatLocation;
     Unknown_Point ThreatAimLocation;
     Unknown_Array<Unknown_Point> SecondaryThreatArray;
-    void* spAimController;
+    CombatAimController* spAimController;
 };
 
 // One cover search of a combat actor.  src: PC_PDB_2019 (CombatCoverSearch layout)
+class CombatCoverSearchResult;
+class CombatPathingRequest;
+class CombatPathingSearchArea;
 class CombatCoverSearch : public CombatObject {
 public:
     explicit CombatCoverSearch(const CombatCoverSearchData& arSearchData);
@@ -242,9 +246,9 @@ public:
     Unknown_Array<CombatCoverEdgeLocation> CoverEdgeLocationArray;
     Unknown_Set CoverKeySet;
     Unknown_Set CoverLocationKeySet;
-    void* pCoverSearchResult;
-    const void* pRequest;
-    void* spSearchArea;
+    CombatCoverSearchResult* pCoverSearchResult;
+    const CombatPathingRequest* pRequest;
+    CombatPathingSearchArea* spSearchArea;
     int32_t eResult;
     Unknown_Point CoverLocation;
     Unknown_Point CurrentLocation;
@@ -1596,7 +1600,7 @@ public:
 class CombatPathingSearchPolicyStandard {
 public:
     CombatNavmeshSearch* pSearch;
-    void* pRequest;
+    CombatPathingRequest* pRequest;
     uint16_t unk10;
     bool bCanWalk;
     bool bCanSwim;
@@ -1694,8 +1698,8 @@ class CombatPathingSearchPolicyStandard
 public:
     CombatPathingSearchPolicyStandard() : pField00(0), pField08(0), usField10(0), usField12(1), bField14(false) {}
     void Setup(CombatNavmeshSearch* apSearch);
-    void* pField00;
-    void* pField08;
+    CombatNavmeshSearch* pField00;
+    CombatPathingRequest* pField08;
     unsigned short usField10;
     unsigned short usField12;
     bool bField14;
@@ -2010,19 +2014,24 @@ public:
     virtual ~CombatObjectBase();
     unsigned refCount;
 };
+class CombatPathController;
 class __declspec(novtable) CombatPath : public CombatObjectBase {
     unsigned hActor, eState, eLastState, eSpeed;
     AITimer RetryTimer, WaitTimer;
-    void* spPathController;
+    CombatPathController* spPathController;
     int Flags;
 };
+class CombatCoverLocation;
+class CombatCoverSearchResult;
+class CombatAimController;
+class CombatSuppressiveFireBehavior;
 class __declspec(novtable) CombatCoveredPath : public CombatPath {
     int eInternalState;
     CombatPath* spCoveredPath;
-    void* spCoverLocation;
-    void* spCoverSearchResult;
-    void* spAimController;
-    void* spSuppressiveFireBehavior;
+    CombatCoverLocation* spCoverLocation;
+    CombatCoverSearchResult* spCoverSearchResult;
+    CombatAimController* spAimController;
+    CombatSuppressiveFireBehavior* spSuppressiveFireBehavior;
     AITimer CoverTimer;
 };
 extern void CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(void*);
@@ -2047,12 +2056,13 @@ class CombatPathingGoalPolicyFindCover {
 public:
     CombatPathingGoalPolicyFindCover() : pRequest(nullptr), spCoverSearch(nullptr) {}
 };
+class CombatNavmeshSearch;
 class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard()
         : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
           bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
-    void* pState;
+    CombatNavmeshSearch* pState;
     CombatPathingRequest* pRequest;
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
@@ -3689,14 +3699,16 @@ public:
     FindTriangleForLocationTraversableFilter(unsigned char aucTraversalFlags, float afMinHeight, float afMaxHeight);
 };
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation
 {
 public:
     NiPoint3 Location;
     uint32_t pad0c;
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     unsigned short usTriangle;
     unsigned char uiFlags;
     unsigned char uiClientData;

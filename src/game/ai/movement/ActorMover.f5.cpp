@@ -92,6 +92,8 @@ public:
 };
 
 // bspathfinding/bspathinglocation.h (0x30)
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -106,9 +108,9 @@ public:
 	}
 
 	NiPoint3 Location;              // 0x0
-	const void* pNavMesh;           // 0x10
+	const BSNavmeshInfo* pNavMesh;           // 0x10
 	const void* pNavMeshes;         // 0x18
-	void* spCell;                   // 0x20
+	BSPathingCell* spCell;                   // 0x20
 	unsigned short usTriangle;      // 0x28
 	unsigned char uiFlags;          // 0x2a
 	unsigned char uiClientData;     // 0x2b
@@ -159,6 +161,7 @@ public:
 };
 
 // bspathfinding/bspathingrequest.h (0x140)
+class BSPathingLockData;
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
@@ -171,7 +174,7 @@ public:
 	float fRadius;                           // 0xc0 ActorAttributes
 	float fHeight;                           // 0xc4
 	float fFloatHeight;                      // 0xc8
-	void* spLockData;                        // 0xd0
+	BSPathingLockData* spLockData;                        // 0xd0
 	unsigned int uiData;                     // 0xd8
 	unsigned char ucTraversalFlags;          // 0xdc
 	unsigned char pad_0dd[0x140 - 0xdd];

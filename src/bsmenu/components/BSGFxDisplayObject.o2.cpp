@@ -113,7 +113,7 @@ public:
     GFxValue value;                 // 0x08
     char pad20[8];
     Member member;        // 0x28
-    void* owner;
+    BSGFxDisplayObject* owner;
 };
 
 BSGFxDisplayObject::~BSGFxDisplayObject()

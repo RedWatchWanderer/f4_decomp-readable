@@ -575,6 +575,7 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer
 
 // src: RTTI (ActiveEffect; the count of its BSIntrusiveRefCounted base sits behind the virtual table pointer)
 // src: modding-community layout (the members)
+class NiNode;
 class ActiveEffect
 {
 public:
@@ -590,7 +591,7 @@ public:
     uint64_t unk28;                     // 28
     uint64_t persistentSound;           // 30  sound handle
     BSPointerHandle<Actor> caster;      // 38
-    void* sourceNode;                   // 40
+    NiNode* sourceNode;                   // 40
     MagicItem* spell;                   // 48
     EffectItem* effect;                 // 50
     MagicTarget* target;                // 58
@@ -608,11 +609,13 @@ public:
 
 // src: PC_PDB_2019 (ClosestQuestTarget; 0x18 bytes, as GuideEffect's next member starts 0x18 after it)
 // src: reasoned layout (the target and where it was found; not used here)
+class TESQuest;
+class TESQuestTarget;
 class ClosestQuestTarget
 {
 public:
-    void* pTarget;              // 00
-    void* pLocation;            // 08
+    TESQuest* pTarget;              // 00
+    TESQuestTarget* pLocation;            // 08
     float fDistance;            // 10
 };
 
@@ -719,9 +722,10 @@ public:
 class TESQuestTarget;
 
 // src: reasoned from the code (the quest target nearest the player, and its reference)
+class TESQuest;
 struct ClosestQuestTarget
 {
-    void* pQuest;                          // 0x00
+    TESQuest* pQuest;                          // 0x00
     TESQuestTarget* pTarget;               // 0x08
     BSPointerHandle<TESObjectREFR> hRef;   // 0x10
 };

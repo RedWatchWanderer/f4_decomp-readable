@@ -337,9 +337,10 @@ public:
   hknpWorld *m_world;
   char m_threadState[0x3e0 - 8];
 };
+class hkTaskGraph;
 class hknpSimulationContext {
 public:
-  void *m_taskGraph;
+  hkTaskGraph* m_taskGraph;
   int m_numCpuThreads, m_numSpuThreads;
   hknpSimulationThreadContext m_threadContexts[12];
 };

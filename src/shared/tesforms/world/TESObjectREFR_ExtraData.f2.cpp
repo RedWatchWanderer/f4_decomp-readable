@@ -186,6 +186,8 @@ extern TESBoundObject* pMapMarker;
 extern int iMapMarkerRevealDistance_uValue_str;
 
 // src: PC_PDB_2019 (layout)
+class TESObjectCELL;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm {
 public:
     bool HasRadiusOverride() const { return (formFlags >> 13) & 1; }
@@ -194,10 +196,10 @@ public:
     bool IsMarker() const;
 
     uint8_t unk20[0xb8 - 0x20];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     OBJ_REFR data;
     LOADED_REF_DATA* pLoadedData;
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
     ExtraDataList* spExtraList;
     uint16_t usRefScale;
     uint8_t eModelState;
@@ -295,10 +297,11 @@ struct ExtraDataList
 };
 
 // src: PDB 1.10.155
+class TESObjectCELL;
 struct TESObjectREFR
 {
     uint8_t pad00[0xb8];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     OBJ_REFR data;
     uint8_t padF0[0x10];        // pLoadedData, pInventoryList
     ExtraDataList* spExtraList;

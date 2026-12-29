@@ -278,6 +278,7 @@ struct Vec3 {
     float z;
 };
 
+class NiAVObject;
 struct NiPSysDragModifier {
     void* vtbl;
     uint8_t pad8[0x28];

@@ -316,6 +316,7 @@ extern PoolState MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
 void* MemoryManager_Allocate(InstancePool* a_pool, unsigned long long a_size, unsigned int a_alignment, bool a_aligned);
 
+class BSMultiBound;
 class BSMultiBoundNode
 {
 public:
@@ -324,7 +325,7 @@ public:
     void BSNiNode_ctor();
 
     unsigned char pad008[0x138];
-    void* multiBound;
+    BSMultiBound* multiBound;
     unsigned int cullingMode;
     unsigned char pad14c[0x4];
 };
@@ -719,9 +720,10 @@ BSMultiBoundNode* BSMultiBoundNode::FindMultiboundNode(NiAVObject* apObject)
 namespace ns_BSMultiBoundNode_QPointWithin {
 // A multi-bound scene node.  Only the member forwarded by this virtual is
 // modelled.  src: RTTI (BSMultiBoundNode)
+class BSMultiBound;
 struct BSMultiBoundNode {
     uint8_t pad000[0x140];  // 0x000
-    void* multiBound;       // 0x140
+    BSMultiBound* multiBound;       // 0x140
 };
 
 extern "C" bool BSMultiBound_GetPointWithin(void* multiBound);

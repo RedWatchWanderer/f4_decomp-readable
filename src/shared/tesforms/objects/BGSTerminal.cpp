@@ -525,12 +525,13 @@ public:
 };
 
 // src: PC_PDB_2019 (TESCondition: the head of the condition item list)
+class TESConditionItem;
 class TESCondition
 {
 public:
     ~TESCondition() throw();
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 // src: modding community (BSTArray over the shared allocator and base)
@@ -1398,12 +1399,13 @@ public:
     virtual ~BGSNote();
 };
 
+class TESConditionItem;
 class TESCondition
 {
 public:
     void InitItem(TESForm* apForm);
 
-    void* head;
+    TESConditionItem* head;
 };
 
 class BGSTerminal : public TESForm

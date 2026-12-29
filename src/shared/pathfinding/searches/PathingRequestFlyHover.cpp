@@ -248,14 +248,16 @@ namespace ns_BSTArray_ConstructItems_BSPathingGoal {
 class BSPathingLocation;
 extern void BSPathingLocation_ctor_2(BSPathingLocation* destination, const BSPathingLocation& source) throw();
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
     BSPathingLocation(const BSPathingLocation& other) { BSPathingLocation_ctor_2(this, other); }
 private:
     float position[3];
-    void* world;
+    BSNavmeshInfo* world;
     void* cell;
-    void* navmesh;
+    BSPathingCell* navmesh;
     unsigned short triangle;
     unsigned char locationType, flags;
 };

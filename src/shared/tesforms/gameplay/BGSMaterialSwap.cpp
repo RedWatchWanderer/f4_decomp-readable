@@ -1836,10 +1836,11 @@ struct MaterialSwapTable
     void* entries;
 };
 
+class TESFileArray;
 struct BGSMaterialSwap
 {
     const void* const* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formId;
     uint16_t runtimeFlags;
@@ -1899,10 +1900,11 @@ uint32_t BGSMaterialSwapPtrArray::BSTArray_BGSMaterialSwap_BSTArrayHeapAllocator
 // @f4 0x1402d82b0
 namespace ns_BSTArray_char_BSScrapArrayAllocator_Add_BGSMaterialSwap {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };
@@ -2069,11 +2071,12 @@ extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 class TESForm;
 extern void TESForm_ctor(TESForm*) throw();
 
+class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
     TESForm() { TESForm_ctor(this); }
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned formFlags;
     unsigned formID;
     unsigned short inGameFormFlags;

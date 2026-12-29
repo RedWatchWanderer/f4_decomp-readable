@@ -189,9 +189,10 @@ extern hkFileSystem *hkSingleton_hkFileSystem_s_instance;
 extern char str_empty_41[];
 class hkSocket;
 class hkStreamReader;
+class hkServerProcessHandler;
 struct hkVisualDebuggerClient {
   hkSocket *m_socket;
-  void *m_processHandler;
+  hkServerProcessHandler* m_processHandler;
 };
 class hkVisualDebugger : public hkReferencedObject {
   char contextState[16];

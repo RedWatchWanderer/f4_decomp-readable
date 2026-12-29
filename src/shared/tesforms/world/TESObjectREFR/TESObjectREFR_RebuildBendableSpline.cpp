@@ -37,6 +37,8 @@ struct BSXFlags
 class NiAVObject;
 extern "C" BSXFlags* NiObjectNET_GetOrCreateExtraData_lambda_be24b7a4(NiAVObject* object, void* key, uint8_t* created);
 class NiUpdateData;
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject : public NiRefObject
 {
 public:
@@ -45,9 +47,9 @@ public:
     virtual NiNode* IsNode();
     void Update(NiUpdateData& arData);
     NiNode* m_parent;
-    void* m_name;
-    void* m_controllers;
-    void* m_extra;
+    NiTimeController* m_name;
+    NiExtraDataContainer* m_controllers;
+    NiNode* m_extra;
     NiTransform m_local;
 };
 class NiNode : public NiAVObject
@@ -59,13 +61,14 @@ public:
         (*reinterpret_cast<Detach**>(this))[62](this,index,outChild);
     }
 };
+class NiCamera;
 class NiUpdateData
 {
 public:
     // Q14: SSE zero value used so the constructor emits unhoisted xorps; movss instead of an integer zero store, matching the game
     NiUpdateData() : fTime(_mm_cvtss_f32(_mm_xor_ps(_mm_setzero_ps(), _mm_setzero_ps()))), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     unsigned int uiFlags;
     unsigned int uiRenderObjects;
     unsigned int uiFadeNodeDepth;

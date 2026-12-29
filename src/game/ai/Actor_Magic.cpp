@@ -329,7 +329,7 @@ public:
 class CastPermanentMagicFunctor {
 public:
     void* pCaster;                  // 0x00
-    void* pActor;                   // 0x08
+    TESObjectREFR* pActor;                   // 0x08
     void* pfnNewVoicePower;         // 0x10
     unsigned char eSourceFormType;  // 0x18
     unsigned char eTargetFormType;  // 0x19
@@ -2677,6 +2677,7 @@ struct BGSDefaultObjectManager {
     TESForm* objectArray;
 };
 
+class TESObjectREFR;
 struct CastPermanentMagicFunctor {
     MagicCaster* rCaster;
     void* pDesiredTarget;
@@ -2732,10 +2733,11 @@ struct SmallSpellArray {
     }
 };
 
+class ExtraDataList;
 struct Actor {
     ActorVTable* vftable;
     char pad0[0xf8];
-    void* extraList;
+    ExtraDataList* extraList;
     char pad1[8];
     char magicTargetBase[8];
     char pad2[0x160];
@@ -4098,6 +4100,7 @@ namespace ns_Actor_HasSpell {
 extern "C" void Actor_ForEachSpell(void* self, void* visitor);
 
 // src: RTTI (class key)
+class SpellItem;
 struct HasSpellVisitor
 {
     void* m_pArg;     // 0x08
@@ -4974,11 +4977,12 @@ class Actor;
 class TESPackage;
 
 
+class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
     enum { kSpell = 0x19 };
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -5877,7 +5881,7 @@ public:
         void** m_vtbl;
         volatile long m_refCount;
     };
-    void* m_p00;
+    TESForm* m_p00;
     RefCounted* m_pObject;
     ~BGSObjectInstance() throw() {
         RefCounted* obj = m_pObject;
@@ -10200,10 +10204,11 @@ public:
     TBO_InstanceData* GetInstanceData() const;
 };
 
+class ContainerItemExtra;
 struct ContainerObject {
     int32_t iCount;
     TESBoundObject* pObj;
-    void* pItemExtra;
+    ContainerItemExtra* pItemExtra;
 };
 
 struct InventoryStack {

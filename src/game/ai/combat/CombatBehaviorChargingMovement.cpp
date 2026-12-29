@@ -3559,13 +3559,15 @@ namespace ns_CombatBehaviorChargePast_SaveGame {
 struct CombatBehaviorChargePast;
 struct BGSSaveFormBuffer;
 
+class CombatPath;
+class CombatAimController;
 struct CombatBehaviorChargePast
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
-    void* spPath_m_pObject; // +0x20
-    void* spAimController_m_pObject; // +0x28
+    CombatPath* spPath_m_pObject; // +0x20
+    CombatAimController* spAimController_m_pObject; // +0x28
     unsigned char bSide; // +0x30
     unsigned char bFront; // +0x31
     unsigned char Sprint; // +0x32
@@ -4587,6 +4589,8 @@ public:
     bool bFlag;
 };
 
+class CombatPath;
+class CombatAimController;
 class CombatBehaviorFlipDynamicObject
 {
 public:
@@ -4597,8 +4601,8 @@ public:
     }
 
     void* pVtbl;
-    void* spPath;
-    void* spAimController;
+    CombatPath* spPath;
+    CombatAimController* spAimController;
     float fFlipTimer[2];
     float AllowRecheckPath;
     uint32_t hRefToFlip;
@@ -5029,10 +5033,11 @@ namespace BSCRC32
 }
 
 // src: PC_PDB_2019 (BSFastNavmeshTriLocation)
+class BSNavmesh;
 class BSFastNavmeshTriLocation
 {
 public:
-    void* pNavmesh;             // 00 (BSFastNavmeshTriHandle)
+    BSNavmesh* pNavmesh;             // 00 (BSFastNavmeshTriHandle)
     unsigned int uiTriangle;    // 08
     unsigned int uiEdgeFlags;   // 0c (reasoned)
     NiPoint3 Location;          // 10
@@ -5119,6 +5124,7 @@ public:
 };
 
 // src: PC_PDB_2019 (CombatPathingSearchPolicyStandard)
+class CombatPathingRequest;
 class CombatPathingSearchPolicyStandard
 {
 public:
@@ -5132,7 +5138,7 @@ public:
     }
 
     const char* pOwner;   // 00
-    void* pGoal;          // 08
+    CombatPathingRequest* pGoal;          // 08
     void* pPath;          // 10
 };
 
@@ -7908,6 +7914,8 @@ struct CombatBehaviorEventSink_ctor_CombatBehaviorWithdraw_
 };
 
 struct Speeds { Speeds(CombatPath::SPEED a, CombatPath::SPEED b) throw() : speed1(a), speed2(b) {} CombatPath::SPEED speed1; CombatPath::SPEED speed2; };
+class CombatAimController;
+class CombatDisableActionController;
 class CombatBehaviorWithdraw
 {
 public:
@@ -7923,9 +7931,9 @@ public:
     char pad00;                                         // 0x00
     CombatBehaviorEventSink_ctor_CombatBehaviorWithdraw_ sink;         // 0x01
     Speeds speeds;                            // 0x04
-    void* p10;
-    void* p18;
-    void* p20;
+    CombatPath* p10;
+    CombatAimController* p18;
+    CombatDisableActionController* p20;
     bool flag28;
     char pad29[7];
 };
@@ -8023,10 +8031,11 @@ struct BSFastNavmeshEdgeHandle
     uint64_t c;
 };
 
+class BSNavmeshInfo;
 struct BSNavmeshTriHandle
 {
     BSNavmeshTriHandle(const BSNavmeshTriHandle& o) throw() : pNavmesh(o.pNavmesh), usTriangle(o.usTriangle) {}
-    void* pNavmesh;
+    BSNavmeshInfo* pNavmesh;
     uint16_t usTriangle;
 };
 
@@ -12329,8 +12338,9 @@ extern bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocat
                           uint32_t uiAllocSize, uint32_t aiAllocSize, uint32_t itemSize);
 
 // CombatNavmeshSearchNode  // src: PDB 1.10.155
+class BSNavmesh;
 struct CombatNavmeshSearchNode {
-    void* pNavMesh;        // 0x00
+    BSNavmesh* pNavMesh;        // 0x00
     uint16_t usTriangle;   // 0x08
     uint8_t reserved0[6];  // 0x0a
     float x;               // 0x10
@@ -12345,7 +12355,7 @@ struct CombatNavmeshSearchNode {
 
 // BSFastNavmeshEdgeHandle  // src: PDB 1.10.155
 struct BSFastNavmeshEdgeHandle {
-    void* pNavMesh;        // 0x00
+    BSNavmesh* pNavMesh;        // 0x00
     uint16_t usTriangle;   // 0x08
     uint8_t reserved0[6];  // 0x0a
     uint32_t iEdgeIndex;   // 0x10
@@ -17855,6 +17865,8 @@ public:
     void Setup(CombatNavmeshSearch* apSearch);
 };
 
+class CombatTargetLocationSearch;
+class CombatChargingSearchData;
 class CombatPathingGoalPolicyCharge : public CombatPathingGoalPolicyFindTargetLocation {
 public:
     CombatPathingGoalPolicyCharge() : search(0), unk28(0), unk30(0) {}
@@ -17871,8 +17883,8 @@ public:
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    void* unk28;
-    void* unk30;
+    CombatTargetLocationSearch* unk28;
+    CombatChargingSearchData* unk30;
 };
 
 class CombatPathingSearchPolicyCharge {
@@ -17882,11 +17894,11 @@ public:
     void Setup(CombatNavmeshSearch* apSearch);
 
     CombatNavmeshSearch* search;
-    void* unk08;
+    CombatPathingRequest* unk08;
     int32_t flags;
     uint8_t flagByte;
-    void* unk18;
-    void* unk20;
+    CombatTargetLocationSearch* unk18;
+    CombatChargingSearchData* unk20;
 };
 
 struct TunnelScatterTable {
@@ -18513,9 +18525,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -18567,10 +18580,11 @@ class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 
 // src: RTTI (CombatPathingSearchPolicyWithdraw)
+class CombatNavmeshSearch;
 class CombatPathingSearchPolicyWithdraw {
 public:
-    void* a;
-    void* b;
+    CombatNavmeshSearch* a;
+    CombatPathingRequest* b;
     void* c;
     void* d;
 };
@@ -18833,18 +18847,21 @@ public:
     char padShared[0x58];
 };
 
+class CombatPathingRequest;
 class CombatPathRequestStandard {
 public:
     CombatPathRequestStandard() : spRequest_pPtr(0) {}
-    void* spRequest_pPtr;
+    CombatPathingRequest* spRequest_pPtr;
 };
 
 extern "C" char BSTScatterTableKernel_deadbeef_BSTTuple_uchar[];
+class CombatNavmeshSearch;
+class BSNavmesh;
 class CombatPathingGoalPolicyCharge {
 public:
     CombatPathingGoalPolicyCharge() : pSearch(0), Goal_pNavMesh(0), Goal_Location_y(0), Goal_Location_z(0), m24(0), spTargetLocationSearch_m_pObject(BSTScatterTableKernel_deadbeef_BSTTuple_uchar), m38(0) {}
-    void* pSearch;
-    void* Goal_pNavMesh;
+    CombatNavmeshSearch* pSearch;
+    BSNavmesh* Goal_pNavMesh;
     char pad10[0xc];
     uint32_t Goal_Location_y;
     uint32_t Goal_Location_z;
@@ -18992,10 +19009,12 @@ class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 
 // src: RTTI (CombatPathingSearchPolicyWithdraw)
+class CombatNavmeshSearch;
+class CombatPathingRequest;
 class CombatPathingSearchPolicyWithdraw {
 public:
-    void* a;
-    void* b;
+    CombatNavmeshSearch* a;
+    CombatPathingRequest* b;
     void* c;
     void* d;
 };
@@ -19138,10 +19157,11 @@ public:
     char padShared[0x58];
 };
 
+class CombatPathingRequest;
 class CombatPathRequestStandard {
 public:
     CombatPathRequestStandard() : spRequest_pPtr(0) {}
-    void* spRequest_pPtr;
+    CombatPathingRequest* spRequest_pPtr;
 };
 
 class CombatPathingGoalPolicyWithdraw {
@@ -19240,9 +19260,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -20005,9 +20026,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -20059,10 +20081,11 @@ class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 
 // src: RTTI (CombatPathingSearchPolicyWithdraw)
+class CombatNavmeshSearch;
 class CombatPathingSearchPolicyWithdraw {
 public:
-    void* a;
-    void* b;
+    CombatNavmeshSearch* a;
+    CombatPathingRequest* b;
     void* c;
     void* d;
 };
@@ -20230,6 +20253,7 @@ struct PathState
     PathState() : value(0) {}
 };
 
+class CombatPathController;
 class CombatPath : public CombatObject
 {
 public:
@@ -20247,7 +20271,7 @@ public:
     uint32_t eState;
     uint64_t unk18;
     float bounds[4];
-    void* spPathController_m_pObject;
+    CombatPathController* spPathController_m_pObject;
     uint32_t Flags_Flags;
 };
 
@@ -20285,13 +20309,14 @@ class CombatPathDestination
 {
 };
 
+class TESForm;
 class CombatPathDestinationLocation : public CombatPathDestination
 {
 public:
     CombatPathDestinationLocation() { location.x = NiPoint3_ZERO.x; location.y = NiPoint3_ZERO.y; location.z = NiPoint3_ZERO.z; Destination_pSpace = 0; fRadius = CombatPath_DEFAULT_RADIUS; }
 
     NiPoint3 location;
-    void* Destination_pSpace;
+    TESForm* Destination_pSpace;
     float fRadius;
 };
 
@@ -20348,11 +20373,13 @@ public:
 };
 
 // src: RTTI (class name)
+class CombatNavmeshSearch;
+class BSNavmesh;
 class CombatPathingGoalPolicyCharge
 {
 public:
-    void* target;                                       // 0x00
-    void* location;                                     // 0x08
+    CombatNavmeshSearch* target;                                       // 0x00
+    BSNavmesh* location;                                     // 0x08
     uint16_t flags;                                     // 0x10
     __declspec(align(8)) uint32_t value18;              // 0x18
     uint32_t value1C;                                   // 0x1C
@@ -20409,18 +20436,22 @@ public:
 
 extern char BSTScatterTableKernel_deadbeef_BSTTuple_uchar[];
 
+class CombatNavmeshSearch;
+class CombatTargetLocationSearch;
+class CombatChargingSearchData;
 class CombatPathingGoalPolicyCharge
 {
 public:
     CombatPathingGoalPolicyCharge() : target(0), first(0), second(0) {}
 
-    void* target;               // 0x00
+    CombatNavmeshSearch* target;               // 0x00
     char pad08[0x28 - 0x08];
-    void* first;                // 0x28
-    void* second;               // 0x30
+    CombatTargetLocationSearch* first;                // 0x28
+    CombatChargingSearchData* second;               // 0x30
 };
 
 #pragma pack(push, 4)
+class CombatPathingRequest;
 class CombatPathingSearchPolicyCharge
 {
 public:
@@ -20429,12 +20460,12 @@ public:
     {
     }
 
-    void* a;                    // 0x00
-    void* b;                    // 0x08
+    CombatNavmeshSearch* a;                    // 0x00
+    CombatPathingRequest* b;                    // 0x08
     uint32_t flags;             // 0x10
     uint8_t flag;               // 0x14
-    void* c;                    // 0x18
-    void* d;                    // 0x20
+    CombatTargetLocationSearch* c;                    // 0x18
+    CombatChargingSearchData* d;                    // 0x20
     char pad28[0x34 - 0x28];
     struct Tail
     {
@@ -21210,6 +21241,7 @@ extern "C" uint8_t CombatBehaviorTreeWrapperNode_vftable[];
 extern "C" void CombatBehaviorTreeNode_ctor(void* self) throw();
 
 // src: RTTI (CombatBehaviorTreeWrapperNode)
+class CombatBehaviorTreeNode;
 struct CombatBehaviorTreeWrapperNode
 {
     void* m_vtable;                      // 0x00

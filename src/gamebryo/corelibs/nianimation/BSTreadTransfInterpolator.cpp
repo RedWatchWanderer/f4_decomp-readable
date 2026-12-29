@@ -190,6 +190,7 @@ void NiStream_SaveFixedString(Stream* stream, uint64_t* value);
 void NiQuatTransform_SaveBinary(Part* part, Stream* stream);
 
 // src: RTTI
+class NiFloatData;
 class BSTreadTransfInterpolator {
 public:
     uint64_t unk00, unk08, unk10;
@@ -197,7 +198,7 @@ public:
     uint32_t itemCount;
     uint32_t fCurrLerp;
     uint64_t unk28;
-    void* target;
+    NiFloatData* target;
 
     void SaveBinary(Stream* stream);
 };

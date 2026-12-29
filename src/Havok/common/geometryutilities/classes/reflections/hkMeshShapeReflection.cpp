@@ -78,9 +78,11 @@ struct hkMeshBoneIndexMapping {
     int m_capacityAndFlags;
 };
 
+class hkMeshVertexBuffer;
+class hkMeshMaterial;
 struct hkMeshSectionCinfo {
-    void* m_vertexBuffer;
-    void* m_material;
+    hkMeshVertexBuffer* m_vertexBuffer;
+    hkMeshMaterial* m_material;
     hkMeshBoneIndexMapping m_boneMatrixMap;
     ~hkMeshSectionCinfo();
 };

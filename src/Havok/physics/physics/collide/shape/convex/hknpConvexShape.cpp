@@ -582,6 +582,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x14164eb40
+class hkRefCountedProperties;
 class hknpConvexShape
 {
 public:
@@ -590,7 +591,7 @@ public:
     void* m_field0;
     void* m_field1;
     void* m_field2;
-    void* m_field3;
+    hkRefCountedProperties* m_field3;
     void* m_field4;
     hkRelArray m_vertices;
 };

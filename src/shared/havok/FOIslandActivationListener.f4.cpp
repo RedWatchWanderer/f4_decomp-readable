@@ -316,6 +316,7 @@ private:
 
 class ExtraDataList;
 class Actor;
+class TESFileArray;
 class TESForm
 {
 public:
@@ -324,7 +325,7 @@ public:
     unsigned char GetFormType() const { return formType; }
 
 private:
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

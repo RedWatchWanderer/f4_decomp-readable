@@ -120,6 +120,8 @@ struct hknpShapeQueryInfo
 class hknpTriangleShape;
 
 // src: PC_PDB_2019 (hknpCollisionQueryContext, 0x28 bytes)
+class hknpCollisionQueryDispatcherBase;
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext
 {
     hknpCollisionQueryContext(hknpTriangleShape *queryTriangle, hknpTriangleShape *targetTriangle)
@@ -128,8 +130,8 @@ struct hknpCollisionQueryContext
     {
     }
 
-    const void *m_dispatcher;                // 0x00
-    const void *m_shapeTagCodec;             // 0x08
+    const hknpCollisionQueryDispatcherBase* m_dispatcher;                // 0x00
+    const hknpShapeTagCodec* m_shapeTagCodec;             // 0x08
     hknpTriangleShape *m_queryTriangle;      // 0x10
     hknpTriangleShape *m_targetTriangle;     // 0x18
     hkBool32 m_externallyAllocatedTriangles; // 0x20
@@ -282,6 +284,7 @@ class hknpAnyHitCollector : public hknpClosestHitCollector
 };
 
 // src: PC_PDB_2019 (hknpShape, 0x30 bytes)
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
   public:
@@ -322,7 +325,7 @@ class hknpShape : public hkReferencedObject
     hkUint8 m_dispatchType;    // 0x13
     float m_convexRadius;      // 0x14
     hkUint64 m_userData;       // 0x18
-    void *m_properties;        // 0x20
+    hkRefCountedProperties* m_properties;        // 0x20
     hkUint64 unk28;            // 0x28
 };
 
@@ -660,6 +663,7 @@ bool GetMaterialIsStairs(unsigned int auiMaterial);
 }
 
 // src: PC_PDB_2019 (bhkCharacterController, 0x450 bytes; virtual slots by their offsets)
+class bhkNPCollisionObject;
 class bhkCharacterController
 {
   public:
@@ -832,10 +836,10 @@ class bhkCharacterController
     hkUint32 eSize;
     hkUint32 iPriority;
     hkInt32 iSupportCount;
-    void *spSupportBody; // 390
+    bhkNPCollisionObject* spSupportBody; // 390
     float fBumpedForce;
-    void *spBumpedBody; // 3a0
-    void *spBumpedCharCollisionObject;
+    bhkNPCollisionObject* spBumpedBody; // 3a0
+    bhkNPCollisionObject* spBumpedCharCollisionObject;
     hkUint64 unk3b0;
     hkUint64 unk3b8;
     hkUint64 unk3c0;

@@ -84,11 +84,12 @@ struct MemoryContextScope {
 };
 
 // A list of conditions.  src: PC_PDB_2019 0x14059ed30
+class TESConditionItem;
 class TESCondition {
 public:
     TESCondition();
 
-    void* head;
+    TESConditionItem* head;
 };
 
 // A scene phase.  src: PC_PDB_2019 0x14059ed30
@@ -157,12 +158,13 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
+class TESConditionItem;
 class TESCondition {
 public:
     // src: PC_PDB_2019 0x14072aa30
     void Load(TESFile* apFile);
 
-    void* head;  // 00  src: reasoned name
+    TESConditionItem* head;  // 00  src: reasoned name
 };
 
 // src: PC_PDB_2019 (struct name)
@@ -318,12 +320,13 @@ struct SCENE_QUESTSTAGEDATA
     uint16_t idx;       // 0x02
 };
 
+class TESConditionItem;
 class TESCondition
 {
 public:
     void Copy(const TESCondition* src, TESForm* form);
 
-    void* head;
+    TESConditionItem* head;
 };
 
 namespace BSCRC32
@@ -653,10 +656,11 @@ struct BGSScenePhase
 };
 
 // BGSScene — pParentQuest at offset 0xa8
+class TESQuest;
 struct BGSScene
 {
     char pad[0xa8];
-    void* pParentQuest;
+    TESQuest* pParentQuest;
 };
 
 // Callee declarations

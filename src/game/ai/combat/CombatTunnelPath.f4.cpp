@@ -1052,12 +1052,13 @@ class CombatPathController : public NiRefObject {
 public:
   CombatPath *spPath;
 };
+class CombatTargetSelector;
 class CombatTunnelPathController : public CombatPathController {
 public:
   virtual void Update(CombatPath *apPath);
   ActorHandle hActor;
-  void *spPath;
-  void *spTargetSelector;
+  CombatPathController* spPath;
+  CombatTargetSelector* spTargetSelector;
   AITimer TunnelTimer, UpdateTimer;
   int Flags;
 
@@ -1408,11 +1409,12 @@ public:
     T* pUnknown08;  // meaning unknown
 };
 
+class MovementMessage;
 class BSPathingNode
 {
 public:
     BSPathingLocation Unknown00;  // meaning unknown
-    void* pUnknown30;  // meaning unknown
+    MovementMessage* pUnknown30;  // meaning unknown
     NiPoint3 Unknown38;  // meaning unknown
 };
 
@@ -1452,9 +1454,10 @@ struct BSPathingGoal
     float fUnknown48;  // meaning unknown
 };
 
+class BSPathingAvoidNodeArray;
 struct BSPathingRestrictions
 {
-    void* pUnknown00;  // meaning unknown
+    BSPathingAvoidNodeArray* pUnknown00;  // meaning unknown
     NiPoint3 Unknown08;  // meaning unknown
     float fUnknown14;  // meaning unknown
 };

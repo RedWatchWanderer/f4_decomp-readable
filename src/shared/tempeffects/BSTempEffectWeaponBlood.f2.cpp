@@ -98,10 +98,11 @@ struct NiObjectBase {
     unsigned int nReserved;
 };
 
+class TESObjectCELL;
 struct BSTempEffect {
     NiObjectBase base;
     float fLifetime;          // 0x10
-    void* pCell;              // 0x18
+    TESObjectCELL* pCell;              // 0x18
     float fAge;               // 0x20
     bool bInitialized;        // 0x24
     unsigned char pad1[3];
@@ -109,8 +110,9 @@ struct BSTempEffect {
     unsigned int pad2;        // 0x2c
 };
 
+class NiAVObject;
 struct BSTempEffectWeaponBlood : BSTempEffect {
-    void* spWeapon;        // 0x30
+    NiAVObject* spWeapon;        // 0x30
     float fBloodAmount;    // 0x38
 };
 

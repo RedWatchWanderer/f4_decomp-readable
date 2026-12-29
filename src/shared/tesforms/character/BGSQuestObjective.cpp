@@ -1296,14 +1296,16 @@ public:
 };
 
 // A target of a quest objective.  src: PC_PDB_2019 (layout)
+class TESConditionItem;
+class BGSKeyword;
 class TESQuestTarget {
 public:
     void UpdateTargetArray(const TESQuest& arQuest, ConditionCheckParams* apParams, bool abForce);
 
     uint8_t cFlags;
-    void* objConditions;
+    TESConditionItem* objConditions;
     uint32_t uiTargetAlias;
-    void* pKeyword;
+    BGSKeyword* pKeyword;
     BSTArrayHeapAllocator TargetAllocator;
     BSTArrayBase TargetA;
 };
@@ -1410,14 +1412,16 @@ public:
 };
 
 // A target of a quest objective.  src: PC_PDB_2019 (layout)
+class TESConditionItem;
+class BGSKeyword;
 class TESQuestTarget {
 public:
     void UpdateTargetArray(const TESQuest& arQuest, ConditionCheckParams* apParams, bool abForce);
 
     uint8_t cFlags;
-    void* objConditions;
+    TESConditionItem* objConditions;
     uint32_t uiTargetAlias;
-    void* pKeyword;
+    BGSKeyword* pKeyword;
     BSTArrayHeapAllocator TargetAllocator;
     BSTArrayBase TargetA;
 };
@@ -1893,10 +1897,11 @@ uint32_t BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_Add(Po
 // @f4 0x140578e40
 namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

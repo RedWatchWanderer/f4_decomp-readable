@@ -1331,9 +1331,10 @@ struct TESModel : BaseFormComponent
     virtual void* GetAsModelMaterialSwap();      // 09
 };
 
+class BGSMaterialSwap;
 struct BGSModelMaterialSwap : TESModel
 {
-    void* swapForm;             // 30
+    BGSMaterialSwap* swapForm;             // 30
     float colorRemappingIndex;  // 38
 };
 
@@ -1442,9 +1443,10 @@ struct TESModel : BaseFormComponent
     virtual void* GetAsModelMaterialSwap();      // 09
 };
 
+class BGSMaterialSwap;
 struct BGSModelMaterialSwap : TESModel
 {
-    void* swapForm;             // 30
+    BGSMaterialSwap* swapForm;             // 30
     float colorRemappingIndex;  // 38
 };
 
@@ -2133,10 +2135,11 @@ namespace BGSMod {
     }
 }
 
+class BGSTransform;
 class BGSPreviewTransform {
 public:
     void* pTransform;
-    void* pPad;
+    BGSTransform* pPad;
 };
 
 class BGSSoundTagComponent : public BaseFormComponent {
@@ -2553,9 +2556,10 @@ struct TESModel : BaseFormComponent
 };
 
 // BGSModelMaterialSwap  // src: PDB 1.10.155
+class BGSMaterialSwap;
 struct BGSModelMaterialSwap : TESModel
 {
-    void* pSwapForm;
+    BGSMaterialSwap* pSwapForm;
     float fColorRemappingIndex;
 };
 
@@ -2730,10 +2734,11 @@ public:
     unsigned int uiDescriptionFlags;
 };
 
+class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel
 {
 public:
-    void* pMaterialSwap;
+    BGSMaterialSwap* pMaterialSwap;
     void* pMaterialSwapExtra;
     void* pMaterialSwapFlags;
     void* pMaterialSwapRoot;
@@ -4360,8 +4365,9 @@ struct BSTTuple {
 };
 
 // BSScrapArray<T> stand-in: scrap allocator {heap, data, capacity} + BSTArrayBase size.
+class ScrapHeap;
 struct BSScrapArrayAllocator {
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pData;
     uint32_t uiCapacity;
 };
@@ -5004,6 +5010,9 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_436208c6(TraversalNode* node, Tra
 // @f4 0x1402f54d0
 namespace ns_BSVisit_TraverseScenegraphNodes_lambda_81b9bb63 {
 struct NiNode;
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 struct NiAVObject {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -5012,11 +5021,11 @@ struct NiAVObject {
     virtual NiNode* IsNode();
     unsigned int m_uiRefCount;
     const char* m_kName;
-    void* m_spControllers;
-    void* m_pkExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_pkExtra;
     NiNode* m_pkParent;
     float m_kLocal[16], m_kWorld[16], m_kWorldBound[4], m_kPreviousWorld[16];
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     uint64_t m_uFlags, uiUserData;
     float fFadeAmount;
     unsigned char lodState[4];

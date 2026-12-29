@@ -456,11 +456,12 @@ namespace ns_ValueModifierEffect_IsCausingRadDamage {
 // ValueModifierEffect::IsCausingRadDamage (0x140c8ab10)  // src: PDB 1.10.155
 
 
+class ActorValueInfo;
 class ActorValue
 {
 public:
     uint8_t unk_000[0x1D0];   // +0x000
-    void* activeValue;        // +0x1D0
+    ActorValueInfo* activeValue;        // +0x1D0
 };
 
 class ActiveEffect

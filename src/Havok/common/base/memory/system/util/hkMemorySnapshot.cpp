@@ -521,6 +521,7 @@ void hkMemorySnapshot_sort(Container* container)
 
 // @f4 0x141a7cc20
 namespace ns_hkMemorySnapshot_allocationDiff {
+class hkMemoryAllocator;
 class hkMemorySnapshot {
 public:
     struct Allocation {
@@ -531,7 +532,7 @@ public:
             return m_start == rhs.m_start && m_size == rhs.m_size && m_sourceId == rhs.m_sourceId && m_status == rhs.m_status;
         }
     };
-    void* m_allocator;
+    hkMemoryAllocator* m_allocator;
     hkArray<Allocation> m_allocations;
     static void allocationDiff(const hkMemorySnapshot&, const hkMemorySnapshot&, hkArray<Allocation>&, hkArray<Allocation>&);
 };

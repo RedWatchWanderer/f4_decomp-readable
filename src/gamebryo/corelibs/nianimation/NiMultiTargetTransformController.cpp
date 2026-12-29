@@ -391,6 +391,9 @@ namespace ns_NiMultiTargetTransformController_GetInterpolatorCount {
 // NiMultiTargetTransformController is named by the game's RTTI. The shared
 // headers do not define it yet, so only the layout this function reads is
 // declared here, with the fields named by their offsets.
+class NiObjectNET;
+class NiTimeController;
+class NiBlendTransformInterpolator;
 class NiMultiTargetTransformController {
 public:
     void* vtable;          // 0x00
@@ -401,9 +404,9 @@ public:
     void* unk20;           // 0x20
     void* unk28;           // 0x28
     void* unk30;           // 0x30
-    void* m_pkTarget;           // 0x38
-    void* m_spNext_m_pObject;           // 0x40
-    void* m_pkBlendInterps;           // 0x48
+    NiObjectNET* m_pkTarget;           // 0x38
+    NiTimeController* m_spNext_m_pObject;           // 0x40
+    NiBlendTransformInterpolator* m_pkBlendInterps;           // 0x48
     void* m_ppkTargets;           // 0x50
     unsigned short m_usNumInterps;  // 0x58
 
@@ -754,6 +757,8 @@ public:
 };
 
 // src: RTTI (.?AVNiMultiTargetTransformController@@); fields from this function
+class NiObjectNET;
+class NiTimeController;
 class NiMultiTargetTransformController {
 public:
     virtual ~NiMultiTargetTransformController();
@@ -764,8 +769,8 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_pkTarget;
-    void* m_spNext_m_pObject;
+    NiObjectNET* m_pkTarget;
+    NiTimeController* m_spNext_m_pObject;
     MultiTargetInterpolator* interpolators;  // 48
     void* m_ppkTargets;
     uint16_t interpolatorCount;  // 58

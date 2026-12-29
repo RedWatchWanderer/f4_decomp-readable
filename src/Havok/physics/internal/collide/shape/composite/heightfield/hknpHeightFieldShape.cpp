@@ -926,16 +926,20 @@ struct Array {
     int m_capacityAndFlags;
 };
 
+class hknpCollisionQueryDispatcherBase;
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext {
-    const void* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpCollisionQueryDispatcherBase* m_dispatcher;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     unsigned int m_externallyAllocatedTriangles;
 };
 
+class hknpCollisionFilter;
 struct hknpCollisionQuery {
-    const void* m_filter;
+    const hknpCollisionFilter* m_filter;
     unsigned char m_filterData[16];
     unsigned char m_levelOfDetail;
 };
@@ -944,13 +948,16 @@ struct hknpAabbQuery : hknpCollisionQuery {
     Aabb m_aabb;
 };
 
+class hknpBody;
+class hknpShape;
+class hkTransformf;
 struct hknpShapeQueryInfo {
-    const void* m_body;
-    const void* m_rootShape;
-    const void* m_parentShape;
+    const hknpBody* m_body;
+    const hknpShape* m_rootShape;
+    const hknpShape* m_parentShape;
     unsigned int m_shapeKeyPathKey;
     int m_shapeKeyPathSize;
-    const void* m_shapeToWorld;
+    const hkTransformf* m_shapeToWorld;
 };
 
 struct hknpQueryFilterData {
@@ -1110,16 +1117,20 @@ struct Array {
     int m_capacityAndFlags;
 };
 
+class hknpCollisionQueryDispatcherBase;
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext {
-    const void* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpCollisionQueryDispatcherBase* m_dispatcher;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     unsigned int m_externallyAllocatedTriangles;
 };
 
+class hknpCollisionFilter;
 struct hknpCollisionQuery {
-    const void* m_filter;
+    const hknpCollisionFilter* m_filter;
     unsigned char m_filterData[16];
     unsigned char m_levelOfDetail;
 };
@@ -1128,13 +1139,16 @@ struct hknpAabbQuery : hknpCollisionQuery {
     Aabb m_aabb;
 };
 
+class hknpBody;
+class hknpShape;
+class hkTransformf;
 struct hknpShapeQueryInfo {
-    const void* m_body;
-    const void* m_rootShape;
-    const void* m_parentShape;
+    const hknpBody* m_body;
+    const hknpShape* m_rootShape;
+    const hknpShape* m_parentShape;
     unsigned int m_shapeKeyPathKey;
     int m_shapeKeyPathSize;
-    const void* m_shapeToWorld;
+    const hkTransformf* m_shapeToWorld;
 };
 
 struct hknpQueryFilterData {
@@ -1221,6 +1235,7 @@ namespace hknpShapeType {
 enum Enum : int;
 }
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
   public:
     virtual hknpShapeType::Enum getType() const;
@@ -1230,7 +1245,7 @@ class hknpShape : public hkReferencedObject {
     hkUint8 m_numShapeKeyBits, m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void *m_properties;
+    hkRefCountedProperties* m_properties;
 };
 
 struct hknpShapeCastQuery {
@@ -1240,13 +1255,15 @@ struct hknpShapeCastQuery {
     hkPadSpu<float> m_accuracy, m_startTolerance, m_hitTolerance;
 };
 
+class hknpBody;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
-    const void *m_body;
+    const hknpBody* m_body;
     const hknpShape *m_rootShape;
     const hknpShape *m_parentShape;
     hkUint32 m_shapeKey, m_numShapeKeyBits;
     const hkTransformf *m_shapeToWorld;
-    const void *m_shapeKeyMask;
+    const hknpShapeKeyMask* m_shapeKeyMask;
     float m_shapeConvexRadius;
     unsigned m_shapeIsScaled, m_shapeScaleMode;
     hkVector4f m_shapeScale, m_shapeScaleOffset;
@@ -1842,26 +1859,28 @@ struct hknpQueryFilterData {
     unsigned __int64 m_userData;
 };
 
+class hknpShape;
 struct hknpBody {
     hkTransformf m_transform;
     unsigned int m_flags;
     unsigned int m_collisionFilterInfo;
-    const void* m_shape;
+    const hknpShape* m_shape;
     unsigned __int64 m_aabb[2];
     hknpBodyId m_id;
 };
 
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;
-    const void* m_rootShape;
-    const void* m_parentShape;
+    const hknpShape* m_rootShape;
+    const hknpShape* m_parentShape;
     unsigned int m_shapeKeyPathKey;
     int m_shapeKeyPathSize;
     const hkTransformf* m_shapeToWorld;
 };
 
+class hknpCollisionFilter;
 struct hknpCollisionQuery {
-    const void* m_filter;
+    const hknpCollisionFilter* m_filter;
     hknpQueryFilterData m_filterData;
     unsigned __int8 m_levelOfDetail;
 };
@@ -2156,6 +2175,7 @@ struct hkRelArrayVertices {
     }
 };
 
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -2163,7 +2183,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 
     __forceinline const class hknpConvexShape* asConvexShape() const
     {
@@ -2893,8 +2913,9 @@ struct hknpQueryFilterData {
     uint64_t m_userData;
 };
 
+class hknpCollisionFilter;
 struct hknpCollisionQuery {
-    void* m_filter;
+    hknpCollisionFilter* m_filter;
     hknpQueryFilterData m_filterData;
     uint8_t m_levelOfDetail;
     uint8_t unk19[7];
@@ -3723,6 +3744,7 @@ struct hknpAabbQueryUtil
 		hknpCollisionQueryCollector* collector);
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -3732,7 +3754,7 @@ class hknpShape : public hkReferencedObject
 		hkUint8 m_dispatchType;
 		float m_convexRadius;
 		hkUint64 m_userData;
-		const void* m_properties;
+		const hkRefCountedProperties* m_properties;
 };
 
 // A bit per element: words, then the number of bits.
@@ -4836,7 +4858,7 @@ public:
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
-  const void *m_shape;
+  const hknpShape* m_shape;
   hkUint16 m_aabb[8];
   hknpBodyId m_id;
 };

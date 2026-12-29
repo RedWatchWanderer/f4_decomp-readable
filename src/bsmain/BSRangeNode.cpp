@@ -336,6 +336,9 @@ public:
     unsigned int FadeNodeDepth;
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 class NiAVObject {
 public:
     enum { APP_CULLED_MASK = 1 };
@@ -392,14 +395,14 @@ public:
 
     void* pUnknown08;
     void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
+    NiTimeController* pUnknown18;
+    NiExtraDataContainer* pUnknown20;
     void* m_pkParent;
     float m_kLocal[16];
     float m_kWorld[16];
     float m_kWorldBound[4];
     float m_kPreviousWorld[16];
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     NiTFlags<unsigned __int64, NiAVObject> m_uFlags;
     unsigned __int64 uiUserData;
     float fFadeAmount;

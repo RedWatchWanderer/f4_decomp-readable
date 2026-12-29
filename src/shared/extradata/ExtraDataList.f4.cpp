@@ -419,11 +419,12 @@ public:
     void SetLeveledItem(uint32_t id);
 };
 
+class TESQuest;
 class ExtraFromAlias : public BSExtraData
 {
 public:
     ExtraFromAlias() : BSExtraData(0x95), quest(0), alias(0xffffffff) {}
-    void* quest;    // 18
+    TESQuest* quest;    // 18
     uint32_t alias; // 20
 };
 
@@ -4732,11 +4733,12 @@ public:
     }
 };
 
+class TESFileArray;
 class TESObjectREFR
 {
 public:
     void* pVTable;
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t uiFormFlags;
     uint32_t uiFormID;
 };
@@ -5704,7 +5706,7 @@ struct BSExtraData
     BSExtraData(unsigned char aType) : pNext(0), usFlags(0), type(aType) {}
     virtual ~BSExtraData();
 
-    void* pNext;
+    BSExtraData* pNext;
     uint16_t usFlags;
     unsigned char type;
     uint8_t unk13;
@@ -6363,12 +6365,13 @@ struct bhkWorld
     volatile long refCount;
 };
 
+class CellHfCollision;
 struct ExtraHavok
 {
     uint8_t type;
     uint8_t pad1[0x17];
     bhkWorld* world;
-    void* pad20;
+    CellHfCollision* pad20;
 };
 
 struct AutoMemContext
@@ -6808,12 +6811,13 @@ public:
     uint8_t type;
 };
 
+class TESObjectREFR;
 class ExtraAction : public BSExtraData {
 public:
     ExtraAction(uint8_t flags);
 
     uint8_t cFlags;
-    void* pActionRef;
+    TESObjectREFR* pActionRef;
 };
 
 class MemoryManager {
@@ -7882,6 +7886,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return arspPointer.get() != 0;
 }
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -7889,7 +7894,7 @@ public:
 
     bool QFlag5() const { return ((iFormFlags >> 5) & 1) != 0; }
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -7967,11 +7972,12 @@ namespace ns_ExtraDataList_HasQuestObjectAlias {
 
 class ExtraDataList;
 
+class TESFileArray;
 class TESForm
 {
 public:
 	virtual ~TESForm();
-	void* pSourceFiles;
+	TESFileArray* pSourceFiles;
 	unsigned int iFormFlags;
 	unsigned int iFormID;
 	uint16_t sInGameFormFlags;
@@ -8170,6 +8176,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return arspPointer.get() != 0;
 }
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -8177,7 +8184,7 @@ public:
 
     bool QFlag5() const { return ((iFormFlags >> 5) & 1) != 0; }
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -9016,9 +9023,10 @@ private:
     }
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pAllocator;   // name is a guess
+    ScrapHeap* pAllocator;   // name is a guess
 };
 
 template <class T, class Allocator, unsigned int N>
@@ -9393,14 +9401,16 @@ struct RoomRefList {
     RoomRefList() : item(0), next(nullptr) {}
 };
 
+class BGSLightingTemplate;
+class TESImageSpace;
 class RoomRefData {
 public:
     RoomRefList portalList;
     RoomRefList roomList;
     uint8_t cMaster;
     uint8_t pad21[7];
-    void* pLightingTemplate;
-    void* pImageSpace;
+    BGSLightingTemplate* pLightingTemplate;
+    TESImageSpace* pImageSpace;
 
     RoomRefData()
         : cMaster(0)
@@ -9536,10 +9546,11 @@ struct SubGraphData {
     uint64_t unk68;
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
     void* Allocate(unsigned int auiSize) const;
 
-    void* pHeap;
+    ScrapHeap* pHeap;
 };
 
 template <class T, class Alloc, int N>
@@ -10659,11 +10670,12 @@ protected:
   uint16_t flags;
   uint8_t type;
 };
+class AlchemyItem;
 class ExtraPoison : public BSExtraData {
 public:
   ExtraPoison(void *poison, uint32_t count);
   uint32_t count;
-  void *poison;
+  AlchemyItem* poison;
 };
 extern void ExtraPoison_SetPoison(ExtraPoison *extra, void *poison);
 
@@ -10722,11 +10734,12 @@ extern void BSTArrayBase_dtor(void *p);
 extern void BSTArrayHeapAllocator_dtor(void *p);
 extern void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void *p);
 
+class BSExtraData;
 class BSExtraData final {
 public:
   virtual ~BSExtraData() {}
 protected:
-  void *next;
+  BSExtraData* next;
   uint16_t flags;
   uint8_t type;
 };

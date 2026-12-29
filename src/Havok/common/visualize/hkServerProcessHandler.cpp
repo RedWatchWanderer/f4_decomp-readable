@@ -40,7 +40,7 @@ public:
     hkStreamReader* m_inStream;       // 28
     hkStreamWriter* m_outStream;      // 30
     hkDisplayHandler* m_displayHandler;   // 38
-    void* m_processHandler;           // 40
+    hkProcessHandler* m_processHandler;           // 40
 };
 
 void hkMultiMap_dtor_hkMultiMapOperations(hkMultiMap<hkUlong, hkUlong>* map);
@@ -384,14 +384,17 @@ namespace hkMemUtil {
 
 class hkProcessContext;
 
+class hkDisplaySerializeIStream;
+class hkDisplaySerializeOStream;
+class hkDebugDisplayHandler;
 class hkProcess {
 public:
     virtual ~hkProcess();
 
     void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
+    hkDisplaySerializeIStream* pUnknown10;
+    hkDisplaySerializeOStream* pUnknown18;
+    hkDebugDisplayHandler* pUnknown20;
     void* pUnknown28;
 };
 

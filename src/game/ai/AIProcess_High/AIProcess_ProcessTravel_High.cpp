@@ -1178,6 +1178,7 @@ struct PackageSchedule
     int iDuration;                      // 0x8
 };
 
+class PackageTarget;
 class TESPackage : public TESForm
 {
 public:
@@ -1206,7 +1207,7 @@ public:
     uint64_t unk28;
     uint64_t pPackData;
     PackageLocation* pPackLoc;          // 0x38
-    void* pPackTarget;                  // 0x40
+    PackageTarget* pPackTarget;                  // 0x40
     uint64_t pIdleCollection;
     PackageSchedule Schedule;           // 0x50
     uint64_t unk60[12];
@@ -1257,13 +1258,14 @@ public:
 };
 static_assert(offsetof(MovementParameters, fNormalizedAngleAcceleration) == 0x28, "movement parameters");
 
+class BSPathingCell;
 class BSPathingLocation
 {
 public:
     NiPoint3 Location;
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     unsigned short usTriangle;
     unsigned char uiFlags;
     unsigned char uiClientData;

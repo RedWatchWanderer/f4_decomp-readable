@@ -41,9 +41,10 @@ public:
   const char *data;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *heap;
+  ScrapHeap* heap;
   void *data;
   unsigned capacity;
   BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}

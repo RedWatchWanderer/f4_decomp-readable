@@ -497,6 +497,9 @@ public:
 };
 
 // The engine's culling process.  src: PC_PDB_2019 BSCullingProcess
+class BSPortalGraphEntry;
+class BSCompoundFrustum;
+class NiAccumulator;
 class BSCullingProcess : public NiCullingProcess {
 public:
     explicit BSCullingProcess(NiVisibleArray* apVisibleSet);
@@ -508,7 +511,7 @@ public:
     uint64_t kRoomSharedMap_pTerminator;
     uint64_t unk140;
     uint64_t kRoomSharedMap_pTable;
-    void* pPortalGraphEntry;
+    BSPortalGraphEntry* pPortalGraphEntry;
     uint32_t kCullMode;
     uint32_t unk15c;
     uint64_t unk160;
@@ -516,8 +519,8 @@ public:
     uint64_t unk170;
     uint64_t unk178;
     uint64_t unk180;
-    void* pCompoundFrustum;
-    void* spAccumulator;
+    BSCompoundFrustum* pCompoundFrustum;
+    NiAccumulator* spAccumulator;
     bool bRecurseToGeometry;
 };
 

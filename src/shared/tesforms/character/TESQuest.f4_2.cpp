@@ -27,10 +27,11 @@ class BaseFormComponent {
 public:
   virtual ~BaseFormComponent() {}
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags;
   char formData[12];
   bool HasFlag(unsigned bit) const { return (formFlags >> bit) & 1; }
@@ -95,9 +96,10 @@ public:
     }
   }
 };
+class TESConditionItem;
 class TESCondition {
 public:
-  void *head;
+  TESConditionItem* head;
   ~TESCondition();
 };
 extern void BSTSmallIndexScatterTableUtil_DeleteTable(unsigned int *apTable);
@@ -143,6 +145,7 @@ extern EventEntry *PartialQuestDataFileMap_pTable, *PartialQuestDataFileMap_pTer
 extern unsigned PartialQuestDataFileMap_uiSize, PartialQuestDataFileMap_uiFree;
 extern void TESQuest_ClearData(TESQuest *self);
 extern void TESQuest_FreeAllChildData(TESQuest *self, bool abForce);
+class BGSStoryEvent;
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
 public:
   QuestArray<class BGSQuestInstanceText *> InstanceDataA;
@@ -168,7 +171,7 @@ public:
   unsigned short usCurrentStage;
   bool bAlreadyRun;
   EditorID cFormEditorID;
-  void *pStartEventData;
+  BGSStoryEvent* pStartEventData;
   PromoteTaskPointer spPromoteTask;
   QuestArray<unsigned> PromotedRefsArray;
   virtual ~TESQuest();
@@ -217,12 +220,13 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void Deallocate();
 
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };

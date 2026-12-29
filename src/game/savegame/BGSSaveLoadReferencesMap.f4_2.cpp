@@ -172,10 +172,11 @@ class BSTHashMap : public BSTHashMapHeader, public BSTScatterTable<Key, Value> {
 class BGSCellNumericIDArrayMap : public BSTHashMap<uint32_t, BSTArray<uint32_t>*> {
 };
 
+class TESFileArray;
 class TESForm {
 public:
     void* vtable;          // 00
-    void* pSourceFiles;    // 08
+    TESFileArray* pSourceFiles;    // 08
     uint32_t iFormFlags;   // 10
     uint32_t iFormID;      // 14
     char pad18[0x18];      // 18

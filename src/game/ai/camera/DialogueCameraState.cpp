@@ -1928,14 +1928,16 @@ struct NiPoint3 {
   }
 };
 extern const NiPoint3 NiPoint3_ZERO;
+class ImageSpaceModifierInstanceForm;
+class TESObjectREFR;
 struct DialogueCameraState {
   void DialogueCameraState_ClearData();
   char cameraState[0x138];
   void *previousTarget, *currentTarget, *activeShot;
   char shotState[0x20];
-  void *animation;
+  ImageSpaceModifierInstanceForm* animation;
   CameraPointer<CameraTarget> actors[6];
-  void *scene;
+  TESObjectREFR* scene;
   CameraPointer<CameraRef> nodes[2];
   void *focus, *target, *subject, *transition, *speaker;
   unsigned shotIndex;

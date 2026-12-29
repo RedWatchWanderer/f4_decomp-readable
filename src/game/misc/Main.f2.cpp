@@ -149,9 +149,10 @@ struct Sky {
   void GetGodraysSettings(NVGodrays::MediumSettings *,
                      NVGodrays::PostprocessSettings *);
 };
+class TESObjectCELL;
 struct TES {
   char grid[0x58];
-  void *pInteriorCell;
+  TESObjectCELL* pInteriorCell;
   char cellData[0x38];
   Sky *pSky;
 };

@@ -24,6 +24,7 @@ struct hkRelArrayVertices {
     }
 };
 
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -31,7 +32,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 
     __forceinline const class hknpConvexShape* asConvexShape() const
     {

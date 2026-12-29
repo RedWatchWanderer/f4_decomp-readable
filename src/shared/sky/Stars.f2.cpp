@@ -172,6 +172,7 @@ public:
     float r, g, b, a;
 };
 
+class TESWeather;
 class Sky {
 public:
     float GetSunsetBegin();
@@ -179,7 +180,7 @@ public:
     float GetSunriseEnd();
     float GetBeginSunriseColors();
     uint8_t pad[0x48];
-    void *pCurrentWeather;
+    TESWeather* pCurrentWeather;
     uint8_t pad2[0xf0 - 0x50];
     StarColor kColor;
     uint8_t pad3[0x358 - 0xfc];

@@ -410,11 +410,12 @@ public:
 };
 
 
+class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     std::aligned_storage<0x88, 8>::type RefData;             // +0x030
-    void* pParentCell;                                       // +0x0b8
+    TESObjectCELL* pParentCell;                                       // +0x0b8
 };
 
 class Actor : public TESObjectREFR

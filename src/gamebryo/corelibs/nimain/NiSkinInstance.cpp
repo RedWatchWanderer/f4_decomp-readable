@@ -600,15 +600,18 @@ extern const void* const NiSkinInstance_vftable[];
 void NiObject_ctor(void* object);
 void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString& other);
 
+class NiSkinData;
+class NiSkinPartition;
+class NiAVObject;
 class NiSkinInstance
 {
 public:
     const void* const* vtable;
     uint32_t refCount;
     uint32_t unk0C;
-    void* m_spSkinData_m_pObject;
-    void* m_spSkinPartition_m_pObject;
-    void* m_pkRootParent;
+    NiSkinData* m_spSkinData_m_pObject;
+    NiSkinPartition* m_spSkinPartition_m_pObject;
+    NiAVObject* m_pkRootParent;
     void* m_ppkBones;
     void* m_ppkBoneWorldTransforms;
     uint32_t m_uiFrameID;

@@ -107,9 +107,10 @@ bool GetTimesForClipDataFromEvent(const BSScrapArray<UtilsClipData> &arClipData,
 // @f4 0x140800140
 namespace ns_AnimationSystemUtils_GetAnimationEndTime {
 // Scrap-heap allocator block of a BSScrapArray.  src: PC_PDB_2019 (BSScrapArrayAllocator)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pData;
     uint32_t uiCapacity;
 };

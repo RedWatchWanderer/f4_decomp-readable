@@ -193,9 +193,10 @@ class CombatTargetArc : public CombatTargetLocationAngle {
 public:
   CombatArcReservation *reservation;
 };
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *pScrapHeap;
+  ScrapHeap* pScrapHeap;
   CombatTargetArc *pBuffer;
   unsigned uiAllocSize;
   BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
@@ -373,9 +374,10 @@ class CombatTargetArc : public CombatTargetLocationAngle {
 public:
   CombatArcReservation *reservation;
 };
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *pScrapHeap;
+  ScrapHeap* pScrapHeap;
   CombatTargetArc *pBuffer;
   unsigned uiAllocSize;
   BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
@@ -510,9 +512,10 @@ public:
   CombatTargetArc(float angle, float width)
       : CombatTargetLocationAngle(angle, width), pTargetLocation(0) {}
 };
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *pScrapHeap;
+  ScrapHeap* pScrapHeap;
   CombatTargetArc *pBuffer;
   unsigned uiAllocSize;
   BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
@@ -755,9 +758,10 @@ class CombatTargetArc : public CombatTargetLocationAngle {
 public:
   CombatArcReservation *reservation;
 };
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *pScrapHeap;
+  ScrapHeap* pScrapHeap;
   CombatTargetArc *pBuffer;
   unsigned uiAllocSize;
   BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
@@ -1074,12 +1078,14 @@ public:
   float fRadius, fCost;
   AVOID_NODE_TYPE eType;
 };
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Location;
-  void *pNavMesh;
+  BSNavmeshInfo* pNavMesh;
   void *pNavMeshes;
-  void *spCell;
+  BSPathingCell* spCell;
   unsigned short usTriangle;
   unsigned char uiFlags, uiClientData;
 };
@@ -1137,6 +1143,7 @@ struct GoalArray : BSTArrayHeapAllocator, BSTArrayBase {
       size = 0;
   }
 };
+class CombatTargetLocationSearchResult;
 class CombatTargetLocationSearch {
 public:
   bool CalculateGoalLocations(const CombatNavmeshSearch *);
@@ -1148,7 +1155,7 @@ public:
     if (!newCount)
       DeleteThis();
   }
-  void *pTargetLocationSearchResult;
+  CombatTargetLocationSearchResult* pTargetLocationSearchResult;
   GoalArray GoalTriangleKeyArray, GoalLocationArray;
   unsigned hActor, hTarget, uiTargetID;
   NiPoint3 TargetLocation;

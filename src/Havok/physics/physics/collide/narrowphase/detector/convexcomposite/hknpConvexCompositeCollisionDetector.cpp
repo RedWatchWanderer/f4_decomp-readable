@@ -191,10 +191,11 @@ public:
     return reinterpret_cast<const hknpManifoldCollisionCache *>(next);
   }
 };
+class hkThreadLocalBlockStreamAllocator;
 struct hknpJacobianConsumer {
   void *m_blockStream;
   int m_debugOffset;
-  void *m_allocator;
+  hkThreadLocalBlockStreamAllocator* m_allocator;
   const char *m_currentBlock;
   int m_numElementsToFreeInCurrentBlock;
   void consume(const char *block, int offset) {
@@ -455,6 +456,7 @@ struct hknpModifierManager {
   void *m_collisionDetectors[8], *m_collisionFilter;
   hknpCollisionFlags m_globalBodyFlags;
 };
+class hknpShapeTagCodec;
 class hknpSimulationThreadContext {
 public:
   hkPadSpu<void *> m_world;
@@ -464,7 +466,7 @@ public:
   hkPadSpu<unsigned> m_numMaterials;
   hkPadSpu<const hknpMotionProperties *> m_motionProperties;
   hkPadSpu<hknpModifierManager *> m_modifierManager;
-  const void *m_shapeTagCodec;
+  const hknpShapeTagCodec* m_shapeTagCodec;
   int m_contactSolverType;
 };
 class hknpModifierSharedData {
@@ -781,6 +783,7 @@ public:
     hkPadSpu<const hknpShapeTagCodec*> m_shapeTagCodec;
 };
 
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject
 {
 public:
@@ -789,7 +792,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 };
 
 template <typename StoreT>
@@ -1277,13 +1280,14 @@ namespace hknpShapeType { enum Enum : int; }
 class hknpShapeSignals;
 struct hkcdGsk { struct Cache; };
 template<class T> class hkBlockStream { public: class Writer; };
+class hkRefCountedProperties;
 struct __declspec(align(16)) hknpShape : hkReferencedObject {
     enum Flag { QUAD = 0x1000 };
     hkFlags<Flag, hkUint16> m_flags;
     unsigned char m_numShapeKeyBits, m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     struct SdfQuery; struct SdfContactPoint; struct GetShapeKeysConfig;
     virtual hknpShapeType::Enum getType(void) const;
     virtual int calcSize(void) const;

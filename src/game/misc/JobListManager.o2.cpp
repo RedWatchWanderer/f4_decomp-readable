@@ -97,7 +97,7 @@ public:
 	TESObjectCELL* GetCurrentCell();
 
 	char pad_0000[0x58];
-	void* m_pField58;   // 0x58
+	TESObjectCELL* m_pField58;   // 0x58
 };
 
 class PlayerCamera

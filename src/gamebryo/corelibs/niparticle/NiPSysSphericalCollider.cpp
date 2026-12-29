@@ -210,13 +210,14 @@ struct ColliderRefObject {
   const void *methods;
   unsigned refCount;
 };
+class NiPSysColliderManager;
 struct NiPSysCollider : ColliderRefObject {
   float restitution;
   bool spawnOnCollide, dieOnCollide;
   NiPSysSpawnModifier *spawnModifier;
   ColliderPoint previousPosition;
   float collisionTime;
-  void *manager;
+  NiPSysColliderManager* manager;
   NiPSysCollider *next;
 };
 struct NiPSysSphericalCollider : NiPSysCollider {
@@ -713,15 +714,17 @@ extern const void* NiRefObject_vftable[];
 extern long NiRefObject_ms_uiObjects;
 
 // NiPSysSphericalCollider  // src: RTTI
+class NiPSysSpawnModifier;
+class NiPSysColliderManager;
 struct NiPSysSphericalCollider
 {
     const void* const* vtable;
     long refCount;
     void* unk10;
-    void* m_pkSpawnModifier;
+    NiPSysSpawnModifier* m_pkSpawnModifier;
     void* unk20;
     void* unk28;
-    void* m_pkManager;
+    NiPSysColliderManager* m_pkManager;
     NiRefCountedTarget* m_spNext_m_pObject;
 
     NiPSysSphericalCollider* NiPSysSphericalCollider_scalar_deleting_dtor(uint32_t flags);

@@ -1616,7 +1616,7 @@ public:
     // layout from the constructor 0x142555620; names are guesses
     BSPathingLocation CurrentLocation;      // 0x08
     BSPathingLocation NextLocation;         // 0x38
-    void* pUnknown68;                       // 0x68  meaning unknown
+    BSPathingRequest* pUnknown68;                       // 0x68  meaning unknown
     unsigned __int64 uiUnknown70, uiUnknown78, uiUnknown80, uiUnknown88;   // meaning unknown
     unsigned int uiUnknown90;               // 0x90  meaning unknown
     unsigned __int64 uiUnknown98;           // 0x98  meaning unknown
@@ -1727,10 +1727,11 @@ public:
   BSPathingLocation &operator=(const BSPathingLocation &);
   ~BSPathingLocation();
 };
+class MovementMessage;
 class BSPathingNode {
 public:
   BSPathingLocation Location;
-  void *spActionAtNode;
+  MovementMessage* spActionAtNode;
   NiPoint3 Tangent;
   ~BSPathingNode();
 };
@@ -1867,22 +1868,24 @@ public:
 };
 extern const NiPoint3 NiPoint3_ZERO, NiPoint3_INFINITY_POINT3;
 class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Location;
   const BSNavmeshInfo *pNavMesh;
   const void *pNavMeshes;
-  void *spCell;
+  BSPathingCell* spCell;
   unsigned short usTriangle;
   unsigned char uiFlags, uiClientData;
   BSPathingLocation(const NiPoint3 &, const BSNavmeshInfo *, unsigned short);
   BSPathingLocation(const BSPathingLocation &);
   ~BSPathingLocation();
 };
+class MovementMessage;
 class BSPathingNode {
 public:
   BSPathingLocation Location;
-  void *spActionAtNode;
+  MovementMessage* spActionAtNode;
   NiPoint3 Tangent;
   ~BSPathingNode();
 };
@@ -1919,7 +1922,7 @@ public:
 class BSVirtualPathingNode {
 public:
   BSPathingLocation Location;
-  void *spActionAtNode;
+  MovementMessage* spActionAtNode;
 };
 struct BSPathingSolution {
   size_t referenceCount;

@@ -95,6 +95,7 @@ public:
     bool bPausable;                    // 0x38
 };
 
+class QueuedChildren;
 class QueuedFile : public IOTask
 {
 public:
@@ -102,7 +103,7 @@ public:
 
     MEM_CONTEXT eContext;              // 0x40
     QueuedFile* spParent;              // 0x48
-    void* pChildren;                   // 0x50
+    QueuedChildren* pChildren;                   // 0x50
     volatile unsigned int uiState;     // 0x58
 };
 
@@ -146,10 +147,11 @@ public:
     volatile long iRefCount;           // 0x08
 };
 
+class BSExtraData;
 class BaseExtraList
 {
 public:
-    void* pHead;
+    BSExtraData* pHead;
     void* ppTail;
     void* pFlags;
 };
@@ -207,10 +209,11 @@ public:
     BSFixedString cFullName;
 };
 
+class DestructibleObjectData;
 class BGSDestructibleObjectForm : public BaseFormComponent
 {
 public:
-    void* pData;
+    DestructibleObjectData* pData;
 };
 
 

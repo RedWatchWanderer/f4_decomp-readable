@@ -405,10 +405,11 @@ bool TESObjectARMA::UseModel(TESRace* apRace)
 // @f4 0x14032eb60
 namespace ns_TESObjectARMA_InitItemImpl {
 class TESFile;
+class TESFileArray;
 class TESForm {
 public:
   virtual void InitItemImpl();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags, formID;
   unsigned short changeFlags;
   unsigned char formType;
@@ -520,10 +521,11 @@ public:
     const char *pString;
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm() throw();
-    void *sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -928,9 +930,10 @@ public:
     uint8_t ucPad2D[3];
 };
 
+class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel {
 public:
-    void* pSwapForm;
+    BGSMaterialSwap* pSwapForm;
     float fColorRemappingIndex;
     uint32_t uiPad3C;
 };

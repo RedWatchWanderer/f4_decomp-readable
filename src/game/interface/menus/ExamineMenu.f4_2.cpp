@@ -730,6 +730,7 @@ public:
   char workbenchState[0x340 - 0x121];
   virtual ~WorkbenchMenuBase();
 };
+class BGSKeyword;
 class ExamineMenu : public WorkbenchMenuBase {
 public:
   MenuArray<void *> componentItems;
@@ -751,7 +752,7 @@ public:
   ModelHandle hattachPointSource3D;
   void *pNullMod;
   Scaleform::GFx::Value RequirementsList, ItemSelectList;
-  void *pKeyword;
+  BGSKeyword* pKeyword;
   bool bQueueChangeCameraPosition, bReturnToInspect, bHighlightStoredItem,
       bTextEntry, bVirtualKeyboardPendingEvt, InspectMode, InspectingSingleItem,
       InspectingFeaturedItem, ShowFeaturedItemMessage;
@@ -1338,6 +1339,7 @@ void PopulateItemCardInfo_Helper(Scaleform::GFx::Value& arInfoObj, const BGSInve
 
 void BGSObjectInstanceExtra_CreateBaseInstanceData(const void* apObject, TESBoundObject* apBase, void* apOut);
 
+class TESObjectREFR;
 class ExamineMenu {
 public:
     virtual void Unk00();
@@ -1402,7 +1404,7 @@ public:
     char pad08[0x18];
     Scaleform::GFx::Value MenuObj;
     char pad40[0x2f8 - 0x40];
-    void* pCompareItem;
+    TESObjectREFR* pCompareItem;
     char pad300[0x3d0 - 0x300];
     InventoryUserUIInterfaceEntry* pEntries;
     uint32_t uiCapacity;

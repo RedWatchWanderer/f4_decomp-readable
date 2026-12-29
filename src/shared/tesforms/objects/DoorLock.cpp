@@ -1184,10 +1184,11 @@ uint32_t GatherKeysFunctor_operator_call(Obj* self, Form** pp)
 // @f4 0x14030b9c0
 namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

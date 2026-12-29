@@ -110,6 +110,7 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(
   return spSmartPointerOut.m_pObject != 0;
 }
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
@@ -305,7 +306,7 @@ public:
   virtual void Unk190();
   virtual void Unk191();
   bool IsDisabled() const { return ((formFlags >> 11) & 1) != 0; }
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   uint32_t formFlags;
   uint32_t formID;
   char pad18[8];
@@ -549,9 +550,10 @@ struct AvoidRefs : BSTArrayHeapAllocator, BSTArrayBase {
     }
   }
 };
+class BSPathingRequest;
 class BGSProcedureStayAwayExecState {
   void *vtable;
-  void *spRequest;
+  BSPathingRequest* spRequest;
   float fStayAwayDist, fDestinationRadius, fAvoidNodeRadius;
   AvoidRefs AvoidRefsA;
 

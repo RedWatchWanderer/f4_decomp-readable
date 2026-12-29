@@ -143,6 +143,9 @@ public:
     char pad00[0x30];
 };
 
+class TESFaction;
+class BGSMusicType;
+class BGSEncounterZone;
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm
 {
 public:
@@ -165,9 +168,9 @@ public:
     };
 
     BGSLocation* pParentLoc;                        // 50
-    void* pUnreportedCrimeFaction;                  // 58
-    void* pMusicType;                               // 60
-    void* pZone;                                    // 68
+    TESFaction* pUnreportedCrimeFaction;                  // 58
+    BGSMusicType* pMusicType;                               // 60
+    BGSEncounterZone* pZone;                                    // 68
     unsigned int hWorldLocMarker;                   // 70
     float fWorldLocRadius;                          // 74
     float fActorFadeMult;                           // 78
@@ -238,6 +241,7 @@ public:
 
 class BGSLocation;
 
+class TESForm;
 class QueuedPromoteReferencesTask : public IOTask
 {
 public:

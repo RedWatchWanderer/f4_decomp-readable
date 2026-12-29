@@ -126,10 +126,11 @@ namespace ns_GameScript_ScrollCastFunctor_LoadImpl {
 struct SaveReader;
 struct LoadContext;
 
+class TESFileArray;
 struct TESForm
 {
     void* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formId;
     uint16_t changeFlags;
@@ -1025,6 +1026,7 @@ uint32_t GetFunctorTypeID(const ScrollCastFunctor*)
 
 // @f4 0x1413e6a40
 namespace ns_BSScript_NativeFunction2_HasStub_ScrollItem {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction2_HasStub_ScrollItem();
@@ -1032,7 +1034,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction2_HasStub_ScrollItem()

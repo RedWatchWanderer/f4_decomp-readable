@@ -485,10 +485,11 @@ namespace ns_CombatViewControllerGlance_Update {
 // src: PC_PDB_2019 0x1409bc560  CombatViewControllerGlance::Update
 extern "C" float AITimer_fTimer;
 
+class CombatController;
 struct CombatViewControllerGlance
 {
     char pad00[0x20];           // 0x00
-    void* owner;                // 0x20  pCombatController
+    CombatController* owner;                // 0x20  pCombatController
     char pad28[4];              // 0x28
     uint32_t flags;             // 0x2c  Flags.Flags
     char pad30[4];              // 0x30
@@ -581,6 +582,7 @@ uint32_t CombatViewControllerGlance_GetObjectType()
 namespace ns_CombatViewControllerPath_ctor {
 struct CombatViewControllerPath;
 
+class CombatController;
 struct CombatViewControllerPath
 {
     void* m0; // +0x0
@@ -656,6 +658,7 @@ public:
     long refCount;
 };
 
+class CombatController;
 class CombatViewController : public NiRefObject_CombatObjectBase_dtor
 {
 public:
@@ -666,7 +669,7 @@ public:
     }
 
     char pad10[0x10];
-    void* owner;              // 0x20
+    CombatController* owner;              // 0x20
     uint32_t type;
     uint32_t state;
 };
@@ -758,12 +761,13 @@ struct SavedPath
 };
 
 // Combat view controller that follows a path.  src: RTTI (CombatViewControllerPath)
+class CombatController;
 struct CombatViewControllerPath
 {
     uint8_t unk00[0x10];
     Point3 position;     // 0x10
     uint8_t unk1c[0x4];
-    void* cachedPath;    // 0x20
+    CombatController* cachedPath;    // 0x20
     float progress;      // 0x28
     SavedHandle target;  // 0x2c
     SavedPath path;      // 0x30
@@ -1507,11 +1511,12 @@ void CombatController_RemoveViewController(void* controller, void* viewControlle
 void CombatObjectBase_dtor(void* object);
 
 // src: PDB 1.10.155
+class CombatController;
 struct CombatViewControllerGlance
 {
     const void* vftable;      // 0x00
     char pad[0x18];           // 0x08
-    void* pCombatController;  // 0x20
+    CombatController* pCombatController;  // 0x20
 };
 
 // CombatViewControllerGlance::~CombatViewControllerGlance  // src: PDB 1.10.155
@@ -1979,10 +1984,11 @@ CombatViewController* CombatViewController_scalar_deleting_dtor(CombatViewContro
 // @f4 0x1409bda80
 namespace ns_CombatViewControllerGlance_scalar_deleting_dtor {
 // A combat view controller: a vtabled object holding a child at 0x20.
+class CombatController;
 struct CombatViewController {
     void** vfptr;      // 0x00
     char pad0[0x18];
-    void* child;       // 0x20
+    CombatController* child;       // 0x20
 };
 
 extern void* CombatViewController_vftable;
@@ -2039,6 +2045,7 @@ public:
     long refCount;
 };
 
+class CombatController;
 class CombatViewController : public NiRefObject_CombatObjectBase_dtor
 {
 public:
@@ -2049,7 +2056,7 @@ public:
     }
 
     char pad10[0x10];
-    void* owner;              // 0x20
+    CombatController* owner;              // 0x20
     uint32_t type;
     uint32_t state;
 };

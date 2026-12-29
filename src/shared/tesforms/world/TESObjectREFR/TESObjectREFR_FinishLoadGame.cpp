@@ -35,13 +35,14 @@ class TESFurniture : public TESBoundObject
 class DoorTeleportData
 {
   public:
-    void* pTeleportData;
+    TESObjectCELL* pTeleportData;
 };
+class NiCamera;
 class NiUpdateData
 {
   public:
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
     NiUpdateData(unsigned flags = 0)
         : fTime(0), pCamera(0), uiFlags(flags), uiRenderObjects(0), uiFadeNodeDepth(0)

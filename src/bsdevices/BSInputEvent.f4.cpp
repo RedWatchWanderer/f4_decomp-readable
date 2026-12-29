@@ -27,6 +27,7 @@ struct BSInputEventReceiver {
     int32_t iLastEventTime;
 };
 
+class InputEvent;
 struct BSInputEventQueue {
     uint64_t singletonBase;
     uint8_t ButtonEventsA[1920];
@@ -37,8 +38,8 @@ struct BSInputEventQueue {
     uint8_t ConnectEventsA[144];
     uint8_t KinectEventsA[192];
     BSReadWriteLock InputLock;
-    void* pQueueHead;
-    void* pQueueTail;
+    InputEvent* pQueueHead;
+    InputEvent* pQueueTail;
     uint32_t uiEventTimeCounter;
 };
 

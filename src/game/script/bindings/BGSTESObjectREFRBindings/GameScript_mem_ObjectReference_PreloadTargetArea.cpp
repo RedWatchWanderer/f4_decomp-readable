@@ -143,7 +143,7 @@ public:
     void PreloadWorld(TESWorldSpace* worldSpace, int x, int y, bool flag);
 
     uint8_t unk_0000[0x58];
-    void* gridCells;
+    TESObjectCELL* gridCells;
 };
 
 namespace GameScript {

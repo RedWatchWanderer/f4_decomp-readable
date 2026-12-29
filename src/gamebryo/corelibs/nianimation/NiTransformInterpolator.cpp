@@ -650,6 +650,9 @@ namespace ns_NiTransformInterpolator_GetKeyCount {
 // Private stand-ins until include/ has the types; the key groups as the NIF format describes them (NifTools
 // nif.xml: number of keys, key type, keys), with the size in bytes of one key.
 // src: RTTI (NiTransformData)
+class NiRotKey;
+class NiPosKey;
+class NiFloatKey;
 class NiTransformData : public NiObject
 {
 public:
@@ -664,9 +667,9 @@ public:
     uint8_t translationKeySize;
     uint8_t scaleKeySize;
     unsigned char unknown027[0x1];
-    void* rotationKeys;
-    void* translationKeys;
-    void* scaleKeys;
+    NiRotKey* rotationKeys;
+    NiPosKey* translationKeys;
+    NiFloatKey* scaleKeys;
 };
 
 // src: RTTI (NiTransformInterpolator); the data field as the NIF format names it (NifTools nif.xml).
@@ -709,6 +712,9 @@ namespace ns_NiTransformInterpolator_GetKeyType {
 // Private stand-ins until include/ has the types; the key groups as the NIF format describes them (NifTools
 // nif.xml: number of keys, key type, keys), with the size in bytes of one key.
 // src: RTTI (NiTransformData)
+class NiRotKey;
+class NiPosKey;
+class NiFloatKey;
 class NiTransformData : public NiObject
 {
 public:
@@ -723,9 +729,9 @@ public:
     uint8_t translationKeySize;
     uint8_t scaleKeySize;
     unsigned char unknown027[0x1];
-    void* rotationKeys;
-    void* translationKeys;
-    void* scaleKeys;
+    NiRotKey* rotationKeys;
+    NiPosKey* translationKeys;
+    NiFloatKey* scaleKeys;
 };
 
 // src: RTTI (NiTransformInterpolator); the data field as the NIF format names it (NifTools nif.xml).
@@ -792,6 +798,9 @@ namespace ns_NiTransformInterpolator_GetKeyArray {
 // Private stand-ins until include/ has the types; the key groups as the NIF format describes them (NifTools
 // nif.xml: number of keys, key type, keys), with the size in bytes of one key.
 // src: RTTI (NiTransformData)
+class NiRotKey;
+class NiPosKey;
+class NiFloatKey;
 class NiTransformData : public NiObject
 {
 public:
@@ -806,9 +815,9 @@ public:
     uint8_t translationKeySize;
     uint8_t scaleKeySize;
     unsigned char unknown027[0x1];
-    void* rotationKeys;
-    void* translationKeys;
-    void* scaleKeys;
+    NiRotKey* rotationKeys;
+    NiPosKey* translationKeys;
+    NiFloatKey* scaleKeys;
 };
 
 // src: RTTI (NiTransformInterpolator); the data field as the NIF format names it (NifTools nif.xml).
@@ -851,6 +860,9 @@ namespace ns_NiTransformInterpolator_GetKeyStride {
 // Private stand-ins until include/ has the types; the key groups as the NIF format describes them (NifTools
 // nif.xml: number of keys, key type, keys), with the size in bytes of one key.
 // src: RTTI (NiTransformData)
+class NiRotKey;
+class NiPosKey;
+class NiFloatKey;
 class NiTransformData : public NiObject
 {
 public:
@@ -865,9 +877,9 @@ public:
     uint8_t translationKeySize;
     uint8_t scaleKeySize;
     unsigned char unknown027[0x1];
-    void* rotationKeys;
-    void* translationKeys;
-    void* scaleKeys;
+    NiRotKey* rotationKeys;
+    NiPosKey* translationKeys;
+    NiFloatKey* scaleKeys;
 };
 
 // src: RTTI (NiTransformInterpolator); the data field as the NIF format names it (NifTools nif.xml).

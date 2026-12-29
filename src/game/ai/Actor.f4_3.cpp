@@ -1326,6 +1326,7 @@ struct ActorBase {
   char form[0x68];
   char actorData;
 };
+class CombatController;
 class Actor : public TESObjectREFR {
   char referenceData[0xe0 - sizeof(TESObjectREFR)];
   ActorBase *actorBase;
@@ -1343,7 +1344,7 @@ class Actor : public TESObjectREFR {
   char position[0x300 - 0x2d4];
   AIProcess *pCurrentProcess;
   char processState[0x328 - 0x308];
-  void *pCombatController;
+  CombatController* pCombatController;
   char combatState[0x384 - 0x330];
   unsigned hMyKiller;
   char killerState[0x43c - 0x388];

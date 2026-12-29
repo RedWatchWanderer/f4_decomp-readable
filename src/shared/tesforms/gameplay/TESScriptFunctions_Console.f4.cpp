@@ -4877,14 +4877,16 @@ struct KnowledgeEntry
 struct HighProcessData;
 
 // src: PC_PDB_2019 (AIProcess: the high process data at 0x10)
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess
 {
 public:
     BSReadWriteLock* QKnowledgeLock();                  // the high process knowledge lock (the map has no name for it)
     const BSTArray<KnowledgeEntry>& QKnowledgeArray();   // the high process knowledge entries (the map has no name for it)
 
-    void* pMiddleLow;          // 0x00
-    void* pMiddleHigh;         // 0x08
+    MiddleLowProcessData* pMiddleLow;          // 0x00
+    MiddleHighProcessData* pMiddleHigh;         // 0x08
     HighProcessData* pHigh;    // 0x10
 };
 
@@ -5357,11 +5359,14 @@ struct KnowledgeArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess {
 public:
-    void* middleLowProcessData;
-    void* middleHighProcessData;
-    void* highProcessData;        // 0x10
+    MiddleLowProcessData* middleLowProcessData;
+    MiddleHighProcessData* middleHighProcessData;
+    HighProcessData* highProcessData;        // 0x10
     BSReadWriteLock* QKnowledgeLock();   // src: PC_PDB_2019 0x140e4ba40
     KnowledgeArray* QKnowledgeArray();   // src: PC_PDB_2019 0x140e4ba60
 };
@@ -5388,6 +5393,7 @@ public:
     }
 };
 
+class BGSLocation;
 class Actor : public TESForm, public BSHandleRefObject
 {
 public:
@@ -5397,7 +5403,7 @@ public:
     float editorLocation[3];
     float editorRotation[3];
     TESForm* editorLocationForm;
-    void* editorLocationRecord;
+    BGSLocation* editorLocationRecord;
     AIProcess* process;
 };
 

@@ -45,6 +45,7 @@ public:
 	uint8_t unk18[0x48];
 };
 
+class hknpCompressedMeshShapeData;
 class hknpCompressedMeshShape : public hknpCompositeShape
 {
 public:
@@ -59,7 +60,7 @@ protected:
 	void computeRuntimeInfo();
 
 public:
-	void* m_data;                          // 60
+	hknpCompressedMeshShapeData* m_data;                          // 60
 	hkArrayStorage<uint32_t> m_array68;    // 68
 	int m_int78;                           // 78
 	hkArrayStorage<uint32_t> m_array80;    // 80

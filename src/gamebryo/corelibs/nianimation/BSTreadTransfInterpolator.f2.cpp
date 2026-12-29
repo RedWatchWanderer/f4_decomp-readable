@@ -5,11 +5,12 @@
 
 // @f4 0x141c4a3b0
 namespace ns_BSTreadTransfInterpolator_Update_NiQuatTransform {
+class NiFloatKey;
 struct NiFloatData // src: PDB 1.10.155
 {
     char pad0[0x10];
     unsigned int m_uiNumKeys;  // 0x10
-    void* m_pkKeys;            // 0x18
+    NiFloatKey* m_pkKeys;            // 0x18
     int m_eType;               // 0x20
     unsigned char m_ucKeySize; // 0x24
 };

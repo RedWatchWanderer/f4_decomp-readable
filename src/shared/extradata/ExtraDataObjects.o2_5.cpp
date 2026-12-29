@@ -104,6 +104,7 @@ public:
   }
 };
 
+class SimpleAnimationGraphManagerLoadingTask;
 class SimpleAnimationGraphManagerHolder {
 public:
   virtual ~SimpleAnimationGraphManagerHolder();
@@ -117,7 +118,7 @@ public:
   }
   virtual void BackgroundTaskFinishedLoading() throw();
   BSAnimationGraphManager *spAnimationGraphManager;
-  void *spLoadingTask;
+  SimpleAnimationGraphManagerLoadingTask* spLoadingTask;
 };
 struct SubgraphIdentifier;
 template <class T, unsigned N> struct BSTSmallArray {

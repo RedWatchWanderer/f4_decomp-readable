@@ -653,6 +653,7 @@ struct hknpCollisionFlags : public hkFlags<void, int>
     __forceinline explicit hknpCollisionFlags(const int& flags) : hkFlags<void, int>(flags) {}
 };
 
+class hknpSurfaceVelocity;
 class hknpMaterial
 {
 public:
@@ -674,13 +675,14 @@ public:
     hkHalf m_softContactForceFactor;            // 28
     hkHalf m_softContactDampFactor;             // 2a
     hkUint8 m_softContactSeperationVelocity;    // 2c
-    void* m_surfaceVelocity;                    // 30
+    hknpSurfaceVelocity* m_surfaceVelocity;                    // 30
     hkHalf m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance;   // 38
     hkUint64 m_userData;                        // 40
     hkBool m_isShared;                          // 48
 };
 
 // hknpShape.h
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -713,7 +715,7 @@ public:
     hkUint8 m_dispatchType;        // 13
     float m_convexRadius;          // 14
     hkUint64 m_userData;           // 18
-    void* m_properties;            // 20
+    hkRefCountedProperties* m_properties;            // 20
 };
 
 class hknpTriangleShape : public hknpShape
@@ -1065,6 +1067,7 @@ struct hknpManifoldBase : public hkcdManifold4
 {
 };
 
+class hknpManifoldCollisionCache;
 struct hknpManifold : public hknpManifoldBase
 {
     hkVector4 m_gskPosition;                    // 80
@@ -1076,8 +1079,8 @@ struct hknpManifold : public hknpManifoldBase
     const hknpMaterial* m_materialB;            // 98
     hknpShapeKey m_shapeKeyA;                   // a0
     hknpShapeKey m_shapeKeyB;                   // a4
-    void* m_collisionCache;                     // a8
-    void* m_collisionCacheInMainMemory;         // b0
+    hknpManifoldCollisionCache* m_collisionCache;                     // a8
+    hknpManifoldCollisionCache* m_collisionCacheInMainMemory;         // b0
     hkVector4 m_comAOffset;                     // c0
     hkVector4 m_comBOffset;                     // d0
     hkVector4 m_invInertiaAndMassFactorA;       // e0

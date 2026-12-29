@@ -50,6 +50,7 @@ public:
 	void Deallocate(void* pMemory);
 };
 
+class BSFile;
 class BGSSaveLoadFile {
 public:
 	unsigned __int64 Read(void* apBuffer, unsigned __int64 auiSize);
@@ -57,7 +58,7 @@ public:
 	const char* GetSaveFileName() { return pSaveFileName; }
 
 	char pSaveFileName[260];
-	void* pFile;
+	BSFile* pFile;
 	unsigned int iSimulatedFileSize;
 	unsigned int iSimulatedFilePosition;
 };

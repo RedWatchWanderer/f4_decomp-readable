@@ -683,11 +683,12 @@ public:
     virtual void ProcessEvent();
 };
 
+class ButtonHintDataVector;
 class ButtonBarMenu : public GameMenuBase, public BSInputEventUser, public BSTEventSink<ButtonBarMenuUpdateEvent> {
 public:
     ButtonBarMenu();
 
-    void* codeObject;
+    ButtonHintDataVector* codeObject;
     BSGFxShaderFXTarget* messageHolder;
     BSGFxDisplayObject* messageTextField;
     SaveLoadMessageSink saveLoadMessageSink;

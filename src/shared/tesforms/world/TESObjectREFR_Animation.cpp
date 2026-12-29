@@ -1513,6 +1513,7 @@ private:
     uint8_t formType;
 };
 
+class BGSInventoryList;
 class TESObjectREFR : public TESForm {
 public:
     virtual void UpdateAnimation(float deltaTime);
@@ -1535,7 +1536,7 @@ private:
 
     uint8_t precedingLoadedData[0xd0];
     LoadedRefData* loadedData;
-    void* inventoryList;
+    BGSInventoryList* inventoryList;
     ExtraDataList* extraList;
 };
 

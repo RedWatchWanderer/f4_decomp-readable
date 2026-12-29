@@ -1605,8 +1605,9 @@ class hkbNode {
     NodeMethods *methods;
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void *allocator;
+    ScrapHeap* allocator;
 };
 template <class T, class Alloc, unsigned N> struct BSTObjectArena : private Alloc {
     struct Page {
@@ -1683,6 +1684,7 @@ namespace BSCRC32
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
+class hkbNodeInfo;
 class hkbNode
 {
 public:
@@ -1690,7 +1692,7 @@ public:
 	unsigned short m_id;
 	signed char m_cloneState;
 	unsigned char m_type;
-	void* m_nodeInfo;
+	hkbNodeInfo* m_nodeInfo;
 };
 
 class hkbStateMachine : public hkbNode
@@ -2599,6 +2601,7 @@ public:
     hkRefPtr<const hkaSkeletonMapper> m_animationToRagdollSkeletonMapper;
 };
 
+class hkbGeneratorOutput;
 class hkbCharacter : public hkReferencedObject
 {
 public:
@@ -2606,7 +2609,7 @@ public:
     hkUint64 m_userData;
     hkInt16 m_currentLod;
     hkInt16 m_numTracksInLod;
-    void* m_generatorOutput;
+    hkbGeneratorOutput* m_generatorOutput;
     hkStringPtr m_name;
     hkRefPtr<hkbRagdollDriver> m_ragdollDriver;
     hkRefPtr<hkbRagdollInterface> m_ragdollInterface;

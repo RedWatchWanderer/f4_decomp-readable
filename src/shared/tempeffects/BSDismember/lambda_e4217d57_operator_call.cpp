@@ -280,11 +280,12 @@ struct BoneMapEntry {
     BSFixedString kName;   // 0x00
     uint64_t unk08[5];
 };
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc {
 public:
     void *Allocate(unsigned size) const;
 private:
-    void *scrapHeap;   // 0x00
+    ScrapHeap* scrapHeap;   // 0x00
 };
 template <class Key, class Value, class MemoryPolicy> struct BSTHashMapTraits {
     typedef Key KeyType;

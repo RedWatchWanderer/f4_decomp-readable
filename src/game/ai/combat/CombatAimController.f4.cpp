@@ -121,6 +121,7 @@ public:
 void CombatController_AddAimController(void* owner, void* self);
 
 // src: RTTI (vtable ??_7CombatAimController@@6B@)
+class CombatController;
 class CombatAimController : public NiRefObject
 {
 public:
@@ -862,12 +863,13 @@ public:
 };
 
 // Only the members this function needs. No virtual function of TESForm is called here.
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* SourceFiles;               // +08
+    TESFileArray* SourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags; // +18
@@ -1263,6 +1265,15 @@ public:
 };
 
 // src: PC_PDB_2019 (CombatController: the attacker's handle at 0x68 and its cached pointer at 0x178)
+class CombatGroup;
+class CombatState;
+class CombatInventory;
+class CombatBlackboard;
+class CombatBehaviorController;
+class TESCombatStyle;
+class CombatViewController;
+class CombatArea;
+class CombatTargetSelector;
 class CombatController
 {
 public:
@@ -1276,16 +1287,16 @@ public:
     void* pUnk28;   // 0x28
     void* pUnk30;   // 0x30
     void* pUnk38;   // 0x38
-    void* pUnk40;   // 0x40
-    void* pUnk48;   // 0x48
-    void* pUnk50;   // 0x50
-    void* pUnk58;   // 0x58
-    void* pUnk60;   // 0x60
+    CombatGroup* pUnk40;   // 0x40
+    CombatState* pUnk48;   // 0x48
+    CombatInventory* pUnk50;   // 0x50
+    CombatBlackboard* pUnk58;   // 0x58
+    CombatBehaviorController* pUnk60;   // 0x60
     ActorHandle hAttacker;   // 0x68
     ActorHandle hTarget;     // 0x6c
     void* pUnk70;   // 0x70
     void* pUnk78;   // 0x78
-    void* pUnk80;   // 0x80
+    TESCombatStyle* pUnk80;   // 0x80
     void* pUnk88;   // 0x88
     void* pUnk90;   // 0x90
     void* pUnk98;   // 0x98
@@ -1296,16 +1307,16 @@ public:
     void* pUnkc0;   // 0xc0
     void* pUnkc8;   // 0xc8
     void* pUnkd0;   // 0xd0
-    void* pUnkd8;   // 0xd8
+    CombatViewController* pUnkd8;   // 0xd8
     void* pUnke0;   // 0xe0
     void* pUnke8;   // 0xe8
     void* pUnkf0;   // 0xf0
-    void* pUnkf8;   // 0xf8
+    CombatArea* pUnkf8;   // 0xf8
     void* pUnk100;   // 0x100
     void* pUnk108;   // 0x108
     void* pUnk110;   // 0x110
-    void* pUnk118;   // 0x118
-    void* pUnk120;   // 0x120
+    CombatTargetSelector* pUnk118;   // 0x118
+    CombatTargetSelector* pUnk120;   // 0x120
     void* pUnk128;   // 0x128
     void* pUnk130;   // 0x130
     void* pUnk138;   // 0x138
@@ -1361,11 +1372,19 @@ public:
 };
 
 // The explosion a projectile makes: its radius at 0x128
+class TESFileArray;
+class BGSTransform;
+class EnchantmentItem;
+class TESImageSpaceModifier;
+class TESObjectLIGH;
+class BGSSoundDescriptorForm;
+class BGSImpactDataSet;
+class TESBoundObject;
 class BGSExplosion
 {
 public:
     void* pUnk00;   // 0x00
-    void* pUnk08;   // 0x08
+    TESFileArray* pUnk08;   // 0x08
     void* pUnk10;   // 0x10
     void* pUnk18;   // 0x18
     void* pUnk20;   // 0x20
@@ -1375,7 +1394,7 @@ public:
     void* pUnk40;   // 0x40
     void* pUnk48;   // 0x48
     void* pUnk50;   // 0x50
-    void* pUnk58;   // 0x58
+    BGSTransform* pUnk58;   // 0x58
     void* pUnk60;   // 0x60
     void* pUnk68;   // 0x68
     void* pUnk70;   // 0x70
@@ -1390,12 +1409,12 @@ public:
     void* pUnkb8;   // 0xb8
     void* pUnkc0;   // 0xc0
     void* pUnkc8;   // 0xc8
-    void* pUnkd0;   // 0xd0
-    void* pUnkd8;   // 0xd8
-    void* pUnke0;   // 0xe0
-    void* pUnke8;   // 0xe8
-    void* pUnkf0;   // 0xf0
-    void* pUnkf8;   // 0xf8
+    TESImageSpaceModifier* pUnkd0;   // 0xd0
+    TESObjectLIGH* pUnkd8;   // 0xd8
+    BGSSoundDescriptorForm* pUnke0;   // 0xe0
+    BGSSoundDescriptorForm* pUnke8;   // 0xe8
+    BGSImpactDataSet* pUnkf0;   // 0xf0
+    TESBoundObject* pUnkf8;   // 0xf8
     void* pUnk100;   // 0x100
     void* pUnk108;   // 0x108
     void* pUnk110;   // 0x110
@@ -1405,11 +1424,12 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSProjectile: its data at 0xc0, the explosion at 0xe8)
+class DestructibleObjectData;
 class BGSProjectile
 {
 public:
     void* pUnk00;   // 0x00
-    void* pUnk08;   // 0x08
+    TESFileArray* pUnk08;   // 0x08
     void* pUnk10;   // 0x10
     void* pUnk18;   // 0x18
     void* pUnk20;   // 0x20
@@ -1419,7 +1439,7 @@ public:
     void* pUnk40;   // 0x40
     void* pUnk48;   // 0x48
     void* pUnk50;   // 0x50
-    void* pUnk58;   // 0x58
+    BGSTransform* pUnk58;   // 0x58
     void* pUnk60;   // 0x60
     void* pUnk68;   // 0x68
     void* pUnk70;   // 0x70
@@ -1434,13 +1454,14 @@ public:
     void* pUnkb8;   // 0xb8
     void* pUnkc0;   // 0xc0
     void* pUnkc8;   // 0xc8
-    void* pUnkd0;   // 0xd0
-    void* pUnkd8;   // 0xd8
+    TESObjectLIGH* pUnkd0;   // 0xd0
+    TESObjectLIGH* pUnkd8;   // 0xd8
     void* pUnke0;   // 0xe0
     BGSExplosion* pExplosionType;   // 0xe8
 };
 
 // The weapon form: its enchantment at 0xd0
+class BGSMaterialSwap;
 class TESObjectWEAP : public TESForm
 {
 public:
@@ -1451,7 +1472,7 @@ public:
     void* pUnk40;   // 0x40
     void* pUnk48;   // 0x48
     void* pUnk50;   // 0x50
-    void* pUnk58;   // 0x58
+    BGSTransform* pUnk58;   // 0x58
     void* pUnk60;   // 0x60
     void* pUnk68;   // 0x68
     void* pUnk70;   // 0x70
@@ -1461,7 +1482,7 @@ public:
     void* pUnk90;   // 0x90
     void* pUnk98;   // 0x98
     void* pUnka0;   // 0xa0
-    void* pUnka8;   // 0xa8
+    BGSMaterialSwap* pUnka8;   // 0xa8
     void* pUnkb0;   // 0xb0
     void* pUnkb8;   // 0xb8
     void* pUnkc0;   // 0xc0
@@ -1470,11 +1491,12 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSObjectInstance: a form and its instance data)
+class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
     TESForm* pObject;       // 0x00
-    void* spInstanceData;   // 0x08
+    TBO_InstanceData* spInstanceData;   // 0x08
 };
 
 class CombatUtilities
@@ -1615,6 +1637,7 @@ extern float AITimer_fTimer;
 struct AITimeStamp {
   float fTime;
 };
+class CombatController;
 class CombatAimController {
 public:
   virtual void v0();
@@ -1629,7 +1652,7 @@ public:
   virtual void v9();
   virtual bool CheckAim(float);
   unsigned references, controllerID;
-  void *pCombatController;
+  CombatController* pCombatController;
   NiPoint3 AimLocation;
   unsigned hTarget, ePriority, eCurrentPriority, uiOwnerID;
   CombatFlags Flags;
@@ -1862,12 +1885,13 @@ public:
 };
 
 // Only the members this function needs. No virtual function of TESForm is called here.
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* SourceFiles;               // +08
+    TESFileArray* SourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags; // +18
@@ -2757,12 +2781,13 @@ public:
 };
 
 // Only the members this function needs. No virtual function of TESForm is called here.
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* SourceFiles;               // +08
+    TESFileArray* SourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags; // +18

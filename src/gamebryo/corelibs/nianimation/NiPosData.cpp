@@ -333,6 +333,7 @@ namespace ns_NiPosData_SetAnim {
 // Key size in bytes for each NiAnimationKey::KeyType.
 extern const unsigned char NiAnimationKey_ms_keysizes_6[];
 
+class NiPosKey;
 class NiPosData : public NiRefObject
 {
 public:

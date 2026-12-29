@@ -6,9 +6,10 @@
 // @f4 0x14175b1d0
 namespace ns_hkMultiThreadCheck_markForWriteImpl {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;
@@ -118,9 +119,10 @@ void hkMultiThreadCheck::markForWriteImpl()
 namespace ns_hkMultiThreadCheck_isMarkedForWriteImpl {
 
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;

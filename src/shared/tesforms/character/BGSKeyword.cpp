@@ -234,6 +234,7 @@ namespace BSCRC32
 }
 
 // src: PC_PDB_2019 (layout); virtual functions: modding community
+class TESFileArray;
 class TESForm
 {
 public:
@@ -246,7 +247,7 @@ public:
 
     bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
 
-    void* pSourceFiles;         // 08
+    TESFileArray* pSourceFiles;         // 08
     uint32_t iFormFlags;        // 10
     uint32_t iFormID;           // 14
     uint16_t sInGameFormFlags;  // 18
@@ -1320,11 +1321,12 @@ void TESForm_InitializeData(BGSKeyword* form);
 void TESForm_SetInitialized(BGSKeyword* form, bool set);
 void BSFixedString_ctor(void* string);
 
+class TESFileArray;
 class BGSKeyword
 {
 public:
     const void* const* vtable;  // 00
-    void* sourceFiles;          // 08
+    TESFileArray* sourceFiles;          // 08
     uint32_t flags;             // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18

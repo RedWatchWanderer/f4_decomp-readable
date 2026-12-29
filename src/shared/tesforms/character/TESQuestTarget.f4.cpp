@@ -226,9 +226,10 @@ extern BSPathManager *BSPathManager_ctor(BSPathManager *);
 // The path manager registers a cleanup callback after initialization.
 extern void atexit_BSPathManager_QInstance_instance();
 
+class PathManagerImpl;
 class BSPathManager {
 public:
-  void *pImpl;
+  PathManagerImpl* pImpl;
   unsigned char timers[17];
   bool bForceImmediate;
   static BSPathManager &Instance() {

@@ -177,9 +177,10 @@ class TaskQueueInterface;
 extern TaskQueueInterface *TaskQueueInterface_pInstance;
 extern void TaskQueueInterface_QueueNodeAttach(TaskQueueInterface *, NiAVObject *, NiNode *, bool,
                           bool);
+class NiCamera;
 struct NiUpdateData {
   float time;
-  void *camera;
+  NiCamera* camera;
   unsigned flags, renderObjects, fadeNodeDepth;
   NiUpdateData(float t)
       : time(t), camera(0), flags(1), renderObjects(0), fadeNodeDepth(0) {}
@@ -380,11 +381,12 @@ struct BSTempEffectDebris
 };
 
 // NiUpdateData // src: PDB 1.10.155
+class NiCamera;
 struct NiUpdateData
 {
     float fTime;                    // 0x00
     char _pad0[4];
-    void* pCamera;                  // 0x08
+    NiCamera* pCamera;                  // 0x08
     unsigned int Flags;             // 0x10
     unsigned int RenderObjects;     // 0x14
     unsigned int FadeNodeDepth;     // 0x18

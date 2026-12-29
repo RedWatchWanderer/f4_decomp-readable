@@ -587,8 +587,9 @@ public:
     BSFixedString(const BSFixedString& other);
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* pHeap;
+    ScrapHeap* pHeap;
 };
 
 namespace AnimationSpeedInformationTypes {

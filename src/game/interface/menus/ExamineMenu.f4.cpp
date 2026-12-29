@@ -5331,13 +5331,15 @@ public:
 };
 
 // A named scene graph object.  src: PC_PDB_2019 NiObjectNET
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     NiExtraData* GetExtraData(const BSFixedString& arKey) const;
 
     BSFixedString m_kName;
-    void* m_spControllers;
-    void* pExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
 };
 
 // A scene graph object with a transform.  src: PC_PDB_2019 NiAVObject

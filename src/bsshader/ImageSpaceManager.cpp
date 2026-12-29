@@ -114,6 +114,7 @@ struct ImageSpaceLUTData {
     }
 };
 
+class ImageSpaceBaseData;
 class ImageSpaceManager {
 public:
     NiRect<int32_t> ScissorRect;
@@ -125,10 +126,10 @@ public:
     bool bEnablePartialRender;
     int32_t iMainTarget;
     NiColorA kRefractionTint;
-    const void* pBaseData;
-    const void* pOverRideBaseData;
-    const void* pUnderwaterBaseData;
-    void* pConsoleBaseData;
+    const ImageSpaceBaseData* pBaseData;
+    const ImageSpaceBaseData* pOverRideBaseData;
+    const ImageSpaceBaseData* pUnderwaterBaseData;
+    ImageSpaceBaseData* pConsoleBaseData;
     ImageSpaceData kCurrentEOFData;
     ImageSpaceLUTData LUTData;
     ImageSpaceLUTData* pOverrideLUTData;
@@ -472,12 +473,13 @@ struct BSTriShape { void* vtable; };
 
 namespace BSGraphics { enum TextureFilterMode : int { FILTER_POINT = 0 }; }
 
+class NiTexture;
 class ImageSpaceTexture {
 public:
     ~ImageSpaceTexture();
 
     bool bFlag0;        // +0x00
-    void* pPtr8;        // +0x08
+    NiTexture* pPtr8;        // +0x08
     int64_t iHandle10;  // +0x10
     int iField18;       // +0x18
     int iField1c;       // +0x1c
@@ -12877,6 +12879,7 @@ extern const void* BSImagespaceShaderVLSSliceCoord_vftable_NiRefObject[];
 extern const void* BSImagespaceShaderVLSSliceCoord_vftable_BSReloadShaderI[];
 extern const void* BSImagespaceShaderVLSSliceCoord_vftable[];
 
+class BSShadowFrustumLight;
 class BSImagespaceShaderVLSSliceCoord {
 public:
     const void* const* vtable;
@@ -12946,7 +12949,7 @@ public:
     uint64_t VSTextureNamesA_pBuffer;
     uint64_t unk230;
     uint64_t unk238;
-    void* pLight;
+    BSShadowFrustumLight* pLight;
 
     void BSImagespaceShader_Initialize();
     BSImagespaceShaderVLSSliceCoord* BSImagespaceShaderVLSSliceCoord_ctor();

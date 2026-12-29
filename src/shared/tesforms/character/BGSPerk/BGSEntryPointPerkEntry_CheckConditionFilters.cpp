@@ -204,6 +204,9 @@ class TESBoundObject : public TESForm
 };
 
 // src: PC_PDB_2019 (TESObjectREFR size 0x110; vtable slots 74-170, SetObjectReference at slot 170 (0x14040bd40))
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -308,10 +311,10 @@ public:
     virtual void SetObjectReference(TESBoundObject* apObject); // slot 170
 
     unsigned char pad_0030[0x88];
-    void* pParentCell; // 0xb8 (TESObjectCELL*)
+    TESObjectCELL* pParentCell; // 0xb8 (TESObjectCELL*)
     OBJ_REFR data;     // 0xc0
-    void* pLoadedData; // 0xf0
-    void* pInventoryList; // 0xf8
+    LOADED_REF_DATA* pLoadedData; // 0xf0
+    BGSInventoryList* pInventoryList; // 0xf8
     BSTSmartPointer<ExtraDataList> spExtraList; // 0x100
     unsigned short usRefScale;   // 0x108
     unsigned char eModelState;   // 0x10a

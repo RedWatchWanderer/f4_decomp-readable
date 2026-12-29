@@ -12,13 +12,15 @@ class TESObjectCELL;
 class TESNPC;
 class TES;
 class Actor;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm {
 public:
     char referenceBases[152];
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
-    void* pLoadedData;
-    void* pInventoryList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
     ExtraDataList* spExtraList;
 };
 class TESBoundObject : public TESForm {};

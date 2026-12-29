@@ -19,6 +19,7 @@ struct Item
 };
 
 // src: PC_PDB_2019 0x1417c5260 (Havok/Base/Reflection/hkClassEnum.cpp)
+class hkCustomAttributes;
 class hkClassEnum
 {
 public:
@@ -27,7 +28,7 @@ public:
     const char* m_name;              // 0x00
     const Item* m_items;             // 0x08
     int m_numItems;                  // 0x10
-    void* m_pAttributes;             // 0x18
+    hkCustomAttributes* m_pAttributes;             // 0x18
     uint32_t m_uiFlags;              // 0x20
 };
 

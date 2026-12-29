@@ -4682,6 +4682,7 @@ struct ScriptList
     void* value;
     ScriptList* next;
 };
+class TESQuest;
 struct Script : Form
 {
     ScriptHeader header;
@@ -4690,7 +4691,7 @@ struct Script : Form
     float profilerTimer;
     float questDelay;
     float elapsedSeconds;
-    void* quest;
+    TESQuest* quest;
     ScriptList references;
     ScriptList variables;
 };

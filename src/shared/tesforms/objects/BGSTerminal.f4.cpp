@@ -55,13 +55,14 @@ public:
 class TESTexture;
 class BGSTerminal;
 
+class TESConditionItem;
 class TESCondition
 {
 public:
     TESCondition();
     void Copy(const TESCondition* apSource, TESForm* apOwner);
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 class BGSTerminal
@@ -468,11 +469,12 @@ public:
     unsigned int modelFlags;
 };
 
+class DestructibleObjectData;
 class BGSDestructibleObjectForm {
 public:
     static void LoadChunk(BGSDestructibleObjectForm*, TESFile*);
     void* componentVtable;
-    void* destructibleData;
+    DestructibleObjectData* destructibleData;
 };
 
 class TESFurniture : public TESBoundAnimObject, public TESFullName,
@@ -488,10 +490,11 @@ public:
     void* text;
 };
 
+class TESConditionItem;
 class TESCondition {
 public:
     void Load(TESFile*);
-    void* head;
+    TESConditionItem* head;
 };
 
 class TESTexture {

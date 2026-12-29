@@ -90,6 +90,7 @@ public:
   hkbPhysicsInterface *getPhysicsInterface() const;
 };
 
+class hkLocalFrame;
 class hkbHandle : public hkReferencedObject {
 public:
   void getExtrapolatedWorldFromHandle(hkbPhysicsInterface *physicsInterface, hkTransformf &worldFromHandle,
@@ -103,7 +104,7 @@ public:
     m_character = handle.m_character;
     m_animationBoneIndex = handle.m_animationBoneIndex;
   }
-  const void *m_frame;
+  const hkLocalFrame* m_frame;
   hkRefPtr<hkReferencedObject> m_rigidBody;
   hkbCharacter *m_character;
   hkInt16 m_animationBoneIndex;

@@ -2861,8 +2861,9 @@ public:
     bool Pop(T& arOut);
 };
 
+class BINKTEXTURESET;
 struct MovieResource {
-    void* p0;
+    BINKTEXTURESET* p0;
     uint32_t i1;
     uint32_t unk0c;
     __forceinline MovieResource() : p0(0), i1(0) {}
@@ -4231,9 +4232,10 @@ extern __declspec(thread) int etMemContextS;
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t);
 
+class BINKTEXTURESET;
 struct MovieResource
 {
-    void* pTextureSet;
+    BINKTEXTURESET* pTextureSet;
     uint32_t uiQueueFrame;
 };
 

@@ -249,10 +249,11 @@ public:
     void Clear();
 };
 
+class BSPathingLockData;
 class QuestPathingRequest {
 public:
     char pad000[0xd0];
-    void* pLockData;
+    BSPathingLockData* pLockData;
     unsigned int flags;
     bool IsLocked() const { return (flags & 0xc) == 4; }
     char pad0dc[0x64];
@@ -333,14 +334,16 @@ class BSPathingLocation;
 
 extern void BSPathingLocation_dtor(BSPathingLocation*) throw();
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
     ~BSPathingLocation() { BSPathingLocation_dtor(this); }
 
     float position[3];
-    void* world;
+    BSNavmeshInfo* world;
     void* cell;
-    void* navmesh;
+    BSPathingCell* navmesh;
     unsigned short triangle;
     unsigned char locationType;
     unsigned char flags;

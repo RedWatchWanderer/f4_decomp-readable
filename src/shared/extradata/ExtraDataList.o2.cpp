@@ -389,7 +389,7 @@ struct BSExtraData {
 
 struct ExtraDataList {
     char          pad0[8];
-    void*         BaseExtraList;
+    BSExtraData*         BaseExtraList;
     char          pad1[0x18];
     BSExtraData*  GetByType(unsigned char type);
 
@@ -810,8 +810,9 @@ namespace ns_ExtraDataList_SetSavedUnrecoverableSubgraphs {
 // ExtraDataList::SetSavedUnrecoverableSubgraphs
 
 struct SubGraphData;
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* pScrap;                                   // 0x00
+    ScrapHeap* pScrap;                                   // 0x00
 };
 
 template <class T, class Alloc, unsigned int N>
@@ -833,7 +834,7 @@ class ExtraDataList;
 struct BSExtraData {
     virtual ~BSExtraData();
 
-    void* pNext;                                    // 0x08
+    BSExtraData* pNext;                                    // 0x08
     uint16_t usUnk10;                               // 0x10
     unsigned char type;                             // 0x12
     unsigned char ucUnk13;                          // 0x13
@@ -2660,6 +2661,7 @@ struct ExtraRefDataBase {
 };
 
 // The portal-ref entry itself: its target-slot pointer and its own dispatch table.
+class PortalLinkedRefData;
 struct ExtraPortalRefData : ExtraRefDataBase {
     virtual void V1();
     void* pData;          // +0x18
@@ -4417,9 +4419,10 @@ public:
 };
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pScrapHeap;   // 00
+    ScrapHeap* pScrapHeap;   // 00
 };
 
 // src: PC_PDB_2019 (BSTObjectArena<T, Allocator, N>: a queue of T kept in pages of N items)
@@ -6178,8 +6181,9 @@ private:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* arena;
+    ScrapHeap* arena;
 };
 template <class Key> class BSTScrapSet {
 public:
@@ -8430,18 +8434,21 @@ Object* ExtraTextDisplayData_ctor_BGSMessage(Object* apThis, unsigned __int64 au
 namespace ns_ExtraTextDisplayData_ctor_ExtraDataList {
 // ExtraTextDisplayData (src: RTTI — ??_7ExtraTextDisplayData@@6B@ and
 // ??_R0?AVExtraTextDisplayData@@@8 in the executable's symbol map).
+class BSExtraData;
+class BGSMessage;
+class TESQuest;
 struct ExtraTextDisplayData {
     ExtraTextDisplayData();
 
     virtual void vfunc0() = 0;      // 0x00 — vtable pointer via virtual slot
 
-    void*  pNext;                // 0x08
+    BSExtraData*  pNext;                // 0x08
     uint16_t usFlags;              // 0x10
     uint8_t  cEtype;              // 0x12
     void*  ref_18;                  // 0x18 — initialised through the helper below
 
-    void*  pDisplayNameText;                // 0x20
-    void*  pOwnerQuest;                // 0x28
+    BGSMessage*  pDisplayNameText;                // 0x20
+    TESQuest*  pOwnerQuest;                // 0x28
     int32_t uiOwnerInstance;               // 0x30
     void*  pTextPairA;                // 0x38
     uint16_t usCustomNameLength;              // 0x40
@@ -10031,11 +10038,12 @@ extern "C" void* ExtraActorCause_vftable;
 extern "C" void* BSExtraData_vftable;
 extern "C" void ActorCause_DecRefCount(void* ptr);
 
+class ActorCause;
 struct ExtraActorCause {
     void* vtable;
     uint64_t pNext;
     uint64_t unk10;
-    void* spActorCause_m_pObject;
+    ActorCause* spActorCause_m_pObject;
 };
 
 extern "C" void ExtraActorCause_dtor(ExtraActorCause* self)
@@ -10106,10 +10114,11 @@ struct BoneScaleMap
     void* skeleton;
     BoneScaleEntries scales;
 };
+class BSExtraData;
 struct ExtraBoneScaleMap
 {
     const void* dispatch;
-    void* next;
+    BSExtraData* next;
     uint32_t type;
     BoneScaleMap* map;
 };
@@ -10153,11 +10162,12 @@ extern "C" void* BSExtraData_vftable;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
+class CollisionData;
 struct ExtraCollisionData {
     void* vtable;
     uint64_t pNext;
     uint64_t unk10;
-    void* ptr18;
+    CollisionData* ptr18;
 };
 
 extern "C" void ExtraCollisionData_dtor(ExtraCollisionData* self)

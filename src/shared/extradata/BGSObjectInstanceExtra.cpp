@@ -89,13 +89,14 @@ void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, uint
 void* BSTDataBuffer_1_BSDataBufferHeapAllocator_ctor_BGSObjectInstanceExtra(void* storage, const void* source);
 }
 
+class BSExtraData;
 class BGSObjectInstanceExtra {
 public:
     BGSObjectInstanceExtra(const BGSObjectInstanceExtra& source);
     virtual ~BGSObjectInstanceExtra();
 
 private:
-    void* next;
+    BSExtraData* next;
     uint16_t flags;
     uint8_t type;
     void* instanceData;
@@ -389,9 +390,10 @@ struct BSReadLocker {
     BSReadWriteLock* lock;
 };
 
+class BSExtraData;
 struct ExtraDataList {
     void* unk00;
-    void* data;           // 08
+    BSExtraData* data;           // 08
     void* unk10;
     void* unk18;
     BSReadWriteLock lock; // 20
@@ -1976,13 +1978,14 @@ struct ModEntry
 };
 
 // The form as the mod list sees it: the lookup by numeric id and the flags and type every entry is checked against.
+class TESFileArray;
 class TESForm
 {
 public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
     void* vftable;
-    void* unk08;
+    TESFileArray* unk08;
     unsigned int iFormFlags;   // 0x10
     unsigned int iFormID;      // 0x14
     unsigned short sInGameFormFlags;   // 0x18
@@ -3176,6 +3179,7 @@ uint32_t FUN_Unknown(void** context, uint32_t* id)
 
 // @f4 0x14003f770
 namespace ns_BGSObjectInstanceExtra_lambda_5b40e9bd_operator_call {
+class TESFileArray;
 class TESForm
 {
 public:
@@ -3183,7 +3187,7 @@ public:
     static TESForm* GetFormByNumericID(unsigned int aiFormID);
     unsigned int GetFormID() const { return iFormID; }
 
-    void* pSourceFiles;         // 0x08
+    TESFileArray* pSourceFiles;         // 0x08
     unsigned int iFormFlags;    // 0x10
     unsigned int iFormID;       // 0x14
     unsigned short sInGameFormFlags;   // 0x18
@@ -3539,10 +3543,11 @@ struct Element
 };
 
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     Element* data;    // 0x08
     uint32_t capacity;          // 0x10
 };
@@ -3625,9 +3630,10 @@ uint32_t ScrapArray::BSTArray_BGSMod_Container_BSScrapArrayAllocator_Add_BGSMod_
 // @f4 0x14003fbf0
 namespace ns_AddUnique_BGSMod_Attachment_Mod_BSScrapArrayAllocator_BGSObjectInstanceExtra {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };
@@ -6016,10 +6022,11 @@ processEntries:
 
 // @f4 0x1400413d0
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_32b5a689 {
+class TESFileArray;
 struct TESForm
 {
 	void* unk00;        // 00
-	void* unk08;        // 08
+	TESFileArray* unk08;        // 08
 	uint32_t m_flags;   // 10
 	uint32_t m_formID;  // 14
 	uint16_t unk18;     // 18
@@ -6591,10 +6598,11 @@ ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_BGSMod_Container_ctor(ArraySto
 
 // @f4 0x140041e10
 namespace ns_BSScrapArray_BGSMod_Attachment_Mod_ctor_uint {
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void* storage;
     uint32_t capacity;
 

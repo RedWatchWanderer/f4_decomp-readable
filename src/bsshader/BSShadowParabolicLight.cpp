@@ -142,6 +142,12 @@ struct ParabolicShadowParams {
 };
 
 // src: RTTI (.?AVBSShadowParabolicLight@@); fields from this function
+class BSPortalGraph;
+class BSCullingProcess;
+class BSGeometry;
+class NiCamera;
+class NiTexture;
+class BSLensFlareRenderData;
 class BSShadowParabolicLight {
 public:
     virtual ~BSShadowParabolicLight();
@@ -184,17 +190,17 @@ public:
     void* kProcessedNodes_pBuffer;
     void* unk128;
     void* unk130;
-    void* pPortalGraph;
-    void* pCullingProcess;
-    void* spGeometry_m_pObject;
-    void* spCamera_m_pObject;
-    void* spGoboTexture_m_pObject;
+    BSPortalGraph* pPortalGraph;
+    BSCullingProcess* pCullingProcess;
+    BSGeometry* spGeometry_m_pObject;
+    NiCamera* spCamera_m_pObject;
+    NiTexture* spGoboTexture_m_pObject;
     void* unk160;
     void* unk168;
     void* unk170;
     void* unk178;
     void* unk180;
-    void* pLensFlare;
+    BSLensFlareRenderData* pLensFlare;
     uint32_t mapCount;               // 190
     uint32_t unk194;
     ParabolicShadowMap* maps;        // 198

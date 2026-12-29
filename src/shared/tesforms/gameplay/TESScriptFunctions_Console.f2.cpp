@@ -302,10 +302,11 @@ public:
   char formData[0x12];
   unsigned char formType;
 };
+class TESBoundObject;
 class Actor : public TESObjectREFR {
 public:
   char referenceData[0xe0 - 0x20];
-  void *baseObject;
+  TESBoundObject* baseObject;
   char actorData[0x300 - 0xe8];
   AIProcess *currentProcess;
   char processState[0x440 - 0x308];

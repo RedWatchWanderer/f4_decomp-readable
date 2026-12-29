@@ -197,11 +197,12 @@ struct NiRTTI
 };
 extern const NiRTTI NiPSysUpdateCtlr_ms_RTTI;
 
+class NiCamera;
 class NiUpdateData
 {
 public:
     float m_time;
-    void* m_updateContext;
+    NiCamera* m_updateContext;
     union {
         unsigned int m_flags;
         struct {

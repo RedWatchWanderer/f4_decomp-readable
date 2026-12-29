@@ -955,6 +955,10 @@ struct DamageImpactData
 };
 
 // src: PC_PDB_2019 (HitData: members at their offsets; the out-of-line constructor, destructor and set-up)
+class BGSAttackData;
+class SpellItem;
+class VATSCommand;
+class TESAmmo;
 class HitData
 {
 public:
@@ -968,12 +972,12 @@ public:
     unsigned int hTarget;         // 0x44
     unsigned int hSourceRef;      // 0x48
     uint32_t unk04c;
-    void* spAttackData;           // 0x50
+    BGSAttackData* spAttackData;           // 0x50
     BGSObjectInstanceT<TESObjectWEAP> Weapon;   // 0x58
-    void* pCriticalEffect;        // 0x68
-    void* pHitEffect;             // 0x70
-    void* spVATSCommand;          // 0x78
-    const void* pAmmo;            // 0x80
+    SpellItem* pCriticalEffect;        // 0x68
+    SpellItem* pHitEffect;             // 0x70
+    VATSCommand* spVATSCommand;          // 0x78
+    const TESAmmo* pAmmo;            // 0x80
     void* pDamageTypesA;          // 0x88
     float fHealthDamage;          // 0x90
     float fTotalDamage;           // 0x94

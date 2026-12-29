@@ -666,10 +666,11 @@ public:
     uint32_t refCount;              // 0x08
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* allocator;                // 0x00
+    ScrapHeap* allocator;                // 0x00
     RefCounted** data;    // 0x08
     uint32_t capacity;              // 0x10
 };
@@ -3769,10 +3770,11 @@ void* IAnimationGraphManagerLoadingTask_scalar_deleting_dtor(Object* apArg1, int
 // @f4 0x140820b40
 namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_Add_IAnimationGraphManagerHolder {
 // The allocator state of a scrap-heap array: the heap, the block and how many elements fit.
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* scratchHeap;       // 0x00
+    ScrapHeap* scratchHeap;       // 0x00
     PointerEntry* entries;   // 0x08
     uint32_t capacity;       // 0x10
 };

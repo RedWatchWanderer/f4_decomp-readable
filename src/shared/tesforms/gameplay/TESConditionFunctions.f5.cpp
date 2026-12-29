@@ -12,6 +12,7 @@
 namespace ns_Script_IsPlayerInConversationConditionFunction {
 class BGSScene;
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
@@ -110,7 +111,7 @@ public:
   BGSScene *QCurrentScene() const throw() { return GetCurrentScene(); }
   const char *QDisplayFullName() throw() { return GetDisplayFullName(); }
 
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned int formFlags;
   unsigned int formID;
   unsigned short inGameFormFlags;

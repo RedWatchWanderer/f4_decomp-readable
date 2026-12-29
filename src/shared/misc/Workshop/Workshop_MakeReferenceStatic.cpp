@@ -76,6 +76,8 @@ public:
   virtual ~IKeywordFormBase();
   virtual bool HasKeyword(const BGSKeyword *, const void *) const;
 };
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char eventInterfaces[0x20];
@@ -88,8 +90,8 @@ public:
     TESBoundObject *pObjectReference;
     char alignment[8];
   } data;
-  void *pLoadedData;
-  void *pInventoryList;
+  LOADED_REF_DATA* pLoadedData;
+  BGSInventoryList* pInventoryList;
   TESWorldSpace *GetWorldspace();
   static void MoveRefToNewSpace(TESObjectREFR *, TESObjectCELL *,
                                 TESWorldSpace *);
@@ -201,6 +203,7 @@ public:
 static inline Actor *AsActor(TESObjectREFR &ref) {
   return ref.cFormType == 0x41 ? static_cast<Actor *>(&ref) : 0;
 }
+class NiCollisionObject;
 class NiAVObject {
 public:
   char nameAndExtraData[0x28];
@@ -208,7 +211,7 @@ public:
   NiTransform m_kLocal, m_kWorld;
   char m_kWorldBound[0x10];
   NiTransform m_kPreviousWorld;
-  void *m_spCollisionObject;
+  NiCollisionObject* m_spCollisionObject;
   unsigned __int64 m_uFlags;
 };
 class NiNode : public NiAVObject {

@@ -973,10 +973,11 @@ template AutoRegisterPathBuilderFactory<PathingRequestFlyTakeOff, PathBuilderFli
 // @f4 0x1407a2cb0
 namespace ns_BSScrapArray_PathBuilderFlight_ActionInfo_ctor {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void* storage;
     uint32_t capacity;
 };

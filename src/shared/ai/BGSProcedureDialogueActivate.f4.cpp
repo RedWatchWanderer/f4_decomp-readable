@@ -559,6 +559,7 @@ static inline void RecycleExecState(const IProcedureTreeExecState* state)
     }
 }
 
+class BSPathingRequest;
 class BGSProcedureDialogueActivateExecState
 {
 public:
@@ -568,7 +569,7 @@ public:
 
     const IAIWorldLocation* pWaitLocation;
     const IAIWorldLocation* pTargetTriggerLocation;
-    void* spPathRequest;
+    BSPathingRequest* spPathRequest;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActorToSpeakTo;
     float fEventWaitTimer;
     uint64_t TopicSelection;

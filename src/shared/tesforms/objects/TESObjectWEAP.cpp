@@ -381,6 +381,7 @@ static inline void HeapFree(void* memory)
     MemoryManager_Instance_cbuffer.Deallocate(memory, false);
 }
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -443,7 +444,7 @@ public:
     void SetTemporary();
     bool IsTemporary() const { return (bool)((flags >> 14) & 1); }
 
-    void*    sourceFiles;        // +0x08
+    TESFileArray*    sourceFiles;        // +0x08
     uint32_t flags;              // +0x10
 };
 
@@ -4382,6 +4383,7 @@ WeaponInstance BGSObjectInstance_ctor_TESForm(TESObjectWEAP* a_weapon, void* a_e
 
 float CombatFormulas_CalcCombatWeaponDPS(Actor* a_actor, int a_unk1, WeaponInstance* a_instance, void* a_data, void* a_unk2) throw();
 
+class TESAmmo;
 class TESObjectWEAP
 {
 public:
@@ -4390,7 +4392,7 @@ public:
     float GetDesirability(void* a_extra, Actor* a_actor);
 
     unsigned char pad008[0x1f8];
-    void* weaponData;
+    TESAmmo* weaponData;
 };
 
 float TESObjectWEAP::GetDesirability(void* a_extra, Actor* a_actor)
@@ -5139,10 +5141,11 @@ public:
 extern BGSAnimationSubGraphDataSingleton *BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   void Deallocate() throw();
-  void *heap;
+  ScrapHeap* heap;
   void *data;
   unsigned int capacity;
 };
@@ -13651,10 +13654,11 @@ VisitResult TESObjectWEAP_lambda_ebd8bfbe_operator_call(Visitor* visit,const BGS
 
 // @f4 0x140353060
 namespace ns_TESObjectWEAP_lambda_be64ae6f_operator_call {
+class TESFileArray;
 class TESForm {
 public:
     void* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -16864,8 +16868,9 @@ struct SubgraphIdentifier {
   unsigned __int64 identifier;
   SubgraphIdentifier() { SubgraphIdentifier_ctor_BSSubGraphDataTypes(this); }
 };
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* arena;
+    ScrapHeap* arena;
 };
 template <class Key> class BSTScrapSet {
 public:

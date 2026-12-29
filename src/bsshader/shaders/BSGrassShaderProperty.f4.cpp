@@ -58,6 +58,7 @@ protected:
     unsigned char m_padding[232 - 16];
 };
 
+class BSRenderPass;
 class BSGrassShaderProperty : public BSLightingShaderProperty
 {
 public:
@@ -70,7 +71,7 @@ private:
     float fWavePeriod;
     float fPreviousTimer;
     unsigned char m_pad0[4];
-    void* pDepthRenderPass;
+    BSRenderPass* pDepthRenderPass;
     unsigned char m_pad1[48];
 };
 

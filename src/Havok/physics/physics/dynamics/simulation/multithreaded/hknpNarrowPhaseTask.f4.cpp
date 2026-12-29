@@ -226,17 +226,20 @@ public:
 
 struct hknpBodyManager
 {
-    void* m_world;
+    hknpWorld* m_world;
     void* m_bodyIdToCellIndexMap;
     hkArray<hknpBody> m_bodies;
 };
 
 struct hknpMotionManager
 {
-    void* m_world;
+    hknpBodyManager* m_world;
     hkArray<hknpMotion> m_motions;
 };
 
+class hknpBroadPhase;
+class hknpCollisionDispatcher;
+class hknpCollisionQueryDispatcherBase;
 class hknpWorld
 {
 public:
@@ -282,12 +285,12 @@ public:
     hkUint64 unk160;
     hkUint64 unk168;
     hknpSpaceSplitter* m_spaceSplitter;
-    void* m_broadPhase;
+    hknpBroadPhase* m_broadPhase;
     hkIntSpaceUtil m_intSpaceUtil;
     hkSimdFloat32 m_collisionTolerance;
-    void* m_collisionCacheManager;
-    void* m_collisionDispatcher;
-    void* m_collisionQueryDispatcher;
+    hknpCollisionCacheManager* m_collisionCacheManager;
+    hknpCollisionDispatcher* m_collisionDispatcher;
+    hknpCollisionQueryDispatcherBase* m_collisionQueryDispatcher;
     hkBool m_contactCachingEnabled;
     hknpLastFrameContactData m_lastFrameContactData;
     hkUint64 unk310;
@@ -382,16 +385,18 @@ public:
     hkThreadLocalBlockStreamAllocator* m_heapAllocator;
 };
 
+class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
     hknpSimulationThreadContext* getThreadContext();
 
-    void* m_taskGraph;
+    hkTaskGraph* m_taskGraph;
     int m_numCpuThreads;
     int m_numSpuThreads;
 };
 
+class hknpSolverInfo;
 struct hknpNarrowPhaseData
 {
     const void* m_lastFrameContactData;
@@ -401,11 +406,11 @@ struct hknpNarrowPhaseData
     hkSimdFloat32 m_collisionTolerance;
     hknpBody* m_bodies;
     hknpMotion* m_motions;
-    const void* m_intSpaceUtil;
-    void* m_modifierManager;
-    void* m_eventDispatcher;
-    void* m_shapeTagCodec;
-    void* m_collisionFilter;
+    const hkIntSpaceUtil* m_intSpaceUtil;
+    hknpCollisionCacheStream* m_modifierManager;
+    hknpCollisionCacheStream* m_eventDispatcher;
+    hknpCollisionCacheStream* m_shapeTagCodec;
+    hknpCollisionCacheStream* m_collisionFilter;
     int m_cellIndexForNewCaches;
     int m_cellIndexForMergedCaches;
     const hknpBodyQuality* m_qualities;
@@ -1278,9 +1283,10 @@ public:
     uint8_t pad4[0x3e0 - 0x3d0];
 };
 
+class hkTaskGraph;
 class hknpSimulationContext {
 public:
-    void* m_taskGraph;
+    hkTaskGraph* m_taskGraph;
     int m_numCpuThreads;
     int m_numSpuThreads;
     hknpSimulationThreadContext m_threadContexts[12];

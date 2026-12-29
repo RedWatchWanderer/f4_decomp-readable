@@ -568,12 +568,13 @@ public:
     hkUint8 pad128[0x270 - 0x128];
 };
 
+class BGSDecalGroup;
 class GrenadeProjectile : public Projectile
 {
 public:
     void ReportCollision(const hknpContactImpulseEvent& arEvent, const NiPoint3A& arContactPoint, const NiPoint3A& arContactNormal);
 
-    void* pDecalGroup;              // 270
+    BGSDecalGroup* pDecalGroup;              // 270
     bool bCollisionGroupReset;      // 278
 };
 
@@ -686,6 +687,12 @@ public:
     CFilter GetCollisionFilter() const;
 };
 
+class TESFileArray;
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class Projectile {
 public:
     // What a projectile hit and where.
@@ -936,7 +943,7 @@ protected:
     virtual unsigned int AddImpact(const ImpactCreation& impact);   // 0x720
 
 public:
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk010;
     void* unk018;
     void* unk020;
@@ -958,16 +965,16 @@ public:
     void* unk0A0;
     void* unk0A8;
     void* unk0B0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unk0C0;
     void* unk0C8;
     void* unk0D0;
     void* unk0D8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* unk0E8;
-    void* pLoadedData;
-    void* pInventoryList;
-    void* spExtraList_pPtr;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList_pPtr;
     void* unk108;
     void* ImpactsA_pBuffer;
     void* unk118;

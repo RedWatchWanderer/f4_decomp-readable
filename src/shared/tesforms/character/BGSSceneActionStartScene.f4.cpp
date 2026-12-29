@@ -40,12 +40,13 @@ struct BGSSceneAction {
     }
 };
 
+class BGSScene;
 struct BGSSceneActionStartScene : public BGSSceneAction {
     class ScenesAType : public BSTArrayHeapAllocator, public BSTArrayBase {
     public:
         ScenesAType() : BSTArrayHeapAllocator(), BSTArrayBase() {}
     } ScenesA;
-    void* pScene;
+    BGSScene* pScene;
     uint16_t usSceneStartPhase;
     bool bEndSceneSayGreeting;
 
@@ -97,14 +98,16 @@ public:
   static void *Allocate(unsigned __int64 aSize) { return GetSingleton()->Allocate(aSize, 0, false); }
 };
 
+class TESConditionItem;
 class TESCondition {
 public:
   TESCondition();
   void LoadCompact(TESFile *apFile);
-  void *pHead;
+  TESConditionItem* pHead;
 };
 
 class BGSScene;
+class TESQuest;
 struct STARTSCENEACTIONDATA {
   STARTSCENEACTIONDATA() {
     pScene = 0;
@@ -114,7 +117,7 @@ struct STARTSCENEACTIONDATA {
   static void *operator new(size_t aSize) { return MemoryManager::Allocate(aSize); }
   BGSScene *pScene;
   unsigned short usStartPhase;
-  void *pUnk10;
+  TESQuest* pUnk10;
   TESCondition StartSceneConditions;
 };
 
@@ -224,12 +227,13 @@ class BGSScene;
 class TESQuest;
 
 // A list of conditions.  src: f4decomp_symbols.json (TESCondition constructor, TESCondition::Copy)
+class TESConditionItem;
 class TESCondition {
 public:
     TESCondition();
     void Copy(const TESCondition* apOther, TESForm* apNewOwner);
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 // One scene a start-scene action starts.  src: PC_PDB_2019 (STARTSCENEACTIONDATA)
@@ -429,12 +433,13 @@ struct ConditionCheckParams
 };
 
 // src: PC_PDB_2019 (TESCondition)
+class TESConditionItem;
 class TESCondition
 {
 public:
     bool IsTrue(ConditionCheckParams& arParams) const;   // src: PC_PDB_2019 0x14072afe0
 
-    void* pHead;                // 00  first condition of the list
+    TESConditionItem* pHead;                // 00  first condition of the list
 };
 
 // src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>: the heap block at 00, then the count at 10)

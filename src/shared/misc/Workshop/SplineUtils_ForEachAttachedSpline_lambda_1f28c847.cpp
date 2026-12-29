@@ -51,6 +51,8 @@ public:
 };
 
 // A loaded reference.  src: PC_PDB_2019 (shared/tesforms/world/tesobjectrefr.h)
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -80,8 +82,8 @@ public:
     uint64_t unk0D8;
     uint64_t data_pObjectReference;
     uint64_t unk0E8;
-    void* pLoadedData;   // 0xf0
-    void* pInventoryList;   // 0xf8
+    LOADED_REF_DATA* pLoadedData;   // 0xf0
+    BGSInventoryList* pInventoryList;   // 0xf8
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;   // 0x100
 
     // The shared header stops before the reference-specific slots.

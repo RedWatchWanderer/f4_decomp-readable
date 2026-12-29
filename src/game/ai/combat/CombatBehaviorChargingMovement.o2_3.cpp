@@ -385,6 +385,7 @@ public:
     char data[0x18];
 };
 
+class CombatChargingSearchData;
 class CombatPathingGoalPolicyCharge : public CombatPathingGoalPolicy
 {
 public:
@@ -393,9 +394,10 @@ public:
         CombatPathingGoalPolicyFindTargetLocation_SaveGame(stream);
         CombatObjectT_Save_CombatObject(stream, target);
     }
-    void* target;               // +0x30
+    CombatChargingSearchData* target;               // +0x30
 };
 
+class CombatTargetLocationSearch;
 class CombatPathingSearchPolicyCharge : public CombatPathingSearchPolicy
 {
 public:
@@ -405,8 +407,8 @@ public:
         CombatObjectT_Save_CombatObject(stream, a);
         CombatObjectT_Save_CombatObject(stream, b);
     }
-    void* a;                    // +0x18
-    void* b;                    // +0x20
+    CombatTargetLocationSearch* a;                    // +0x18
+    CombatChargingSearchData* b;                    // +0x20
 };
 
 class CombatPathingRequest
@@ -1073,8 +1075,9 @@ namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyWithdraw_CombatP
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -1302,8 +1305,9 @@ namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyWithdraw_CombatP
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -2995,7 +2999,7 @@ public:
     BehaviorFrames StackFrameArray;
     unsigned int uiStackPosition;
     ObjectPtr ContextPtr;
-    const void* pActiveNode;
+    const CombatBehaviorTreeNode* pActiveNode;
     char pad140[8];
     int eStatus;
     void Ascend();
@@ -3052,7 +3056,7 @@ public:
     BehaviorFrames StackFrameArray;
     unsigned int uiStackPosition;
     ObjectPtr ContextPtr;
-    const void* pActiveNode;
+    const CombatBehaviorTreeNode* pActiveNode;
     char pad140[8];
     int eStatus;
     void Ascend();

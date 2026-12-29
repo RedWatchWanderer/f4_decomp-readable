@@ -1940,8 +1940,9 @@ struct SmartPtr {
     }
 };
 
+class ScrapHeap;
 struct BSScrapArrayAllocator {
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     SmartPtr* data;
     uint32_t capacity;
     uint32_t pad;

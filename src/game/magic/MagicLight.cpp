@@ -133,10 +133,11 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class TESObjectLIGH;
 struct MagicLight
 {
     Object2* pParent;
-    void* pLightObject;
+    TESObjectLIGH* pLightObject;
     Object3* LightData;
     Object4* LightData_spBSLight_m_pObject;
 };

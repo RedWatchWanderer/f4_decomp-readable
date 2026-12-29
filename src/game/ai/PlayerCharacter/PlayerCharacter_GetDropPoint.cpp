@@ -245,6 +245,7 @@ public:
     bool pickFailed;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -263,7 +264,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     uint32_t unknown028;
 };
 
@@ -388,11 +389,12 @@ struct hknpCollisionQuery
     uint8_t m_levelOfDetail;
 };
 
+class hknpBody;
 struct hknpClosestPointsQuery : hknpCollisionQuery
 {
     const hknpShape* m_shape;
     float m_maxDistance;
-    const void* m_body;
+    const hknpBody* m_body;
 
     hknpClosestPointsQuery()
     {

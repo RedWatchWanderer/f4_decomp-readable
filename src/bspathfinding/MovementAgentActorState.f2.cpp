@@ -180,6 +180,7 @@ struct BSPathingFaceTarget
 
 // src: PC_PDB_2019 MovementAgentActorState (bases MovementPlannerAgent +0x0, IMovementSetState +0x20,
 // IMovementQueryState +0x28; MovementAgent::pMovementState at +0x10)
+class IMovementControllerRegisterInterface;
 class MovementAgentActorState
 {
 public:
@@ -197,7 +198,7 @@ public:
     void* pad18[3];                     // IMovementPlannerAgent, IMovementSetState, IMovementQueryState vftables
     BSPathingFaceTarget CurrentFaceTarget;   // 0x30
     unsigned int MyID;                  // 0x4c
-    void* pRegisterInterface;           // 0x50
+    IMovementControllerRegisterInterface* pRegisterInterface;           // 0x50
     STATE eState;                       // 0x58
 };
 

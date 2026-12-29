@@ -180,11 +180,12 @@ namespace BSStreamer
 }
 
 // src: PC_PDB_2019
+class BGSPerk;
 struct PerkRankData
 {
     void LoadFrom(const BSStreamer::ScrapStreamer& arStreamer);
 
-    void* pPerk;            // 00
+    BGSPerk* pPerk;            // 00
     uint8_t cRank;          // 08
 };
 

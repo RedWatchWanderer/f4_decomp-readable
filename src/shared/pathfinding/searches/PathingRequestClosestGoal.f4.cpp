@@ -398,13 +398,14 @@ class PathingRequest : public BSPathingRequest
 {
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     BSScrapArrayAllocator() : pAllocator(0), pBuffer(0), uiCapacity(0) {}
     void Deallocate();
 
-    void* pAllocator;
+    ScrapHeap* pAllocator;
     void* pBuffer;
     uint32_t uiCapacity;
 };

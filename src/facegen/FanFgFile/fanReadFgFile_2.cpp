@@ -25,11 +25,12 @@ public:
     virtual bool valid() const;
 };
 
+class _iobuf;
 class FutBinaryFileC : public BinaryFile {
 public:
     std::string m_fname;
     std::string fileId;
-    void* fptr;
+    _iobuf* fptr;
 };
 
 template <class T> class FR2MatrixVTC {

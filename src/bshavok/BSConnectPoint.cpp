@@ -5684,10 +5684,11 @@ void* BSConnectPoint_Parents_scalar_deleting_dtor(Object* apArg1, int apArg2)
 namespace ns_BSTArray_BSGeometry_BSScrapArrayAllocator_AddUninitialized {
 // The allocator a scratch array takes its blocks from: block, count and capacity, then two more words.
 // src: RTTI (the symbol map names the vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* data;         // 0x00
+    ScrapHeap* data;         // 0x00
     uint32_t count;     // 0x08
     uint32_t unk0C;     // 0x0C
     uint32_t capacity;  // 0x10

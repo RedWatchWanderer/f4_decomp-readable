@@ -36,9 +36,10 @@ struct hknpAabbQuery {
   char m_filter[32];
   hkAabb m_aabb;
 };
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
   char m_shapeInfo[40];
-  void *m_shapeKeyMask;
+  hknpShapeKeyMask* m_shapeKeyMask;
 };
 class hknpCompressedMeshShape {
   char m_shape[0x58];

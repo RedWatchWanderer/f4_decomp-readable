@@ -543,9 +543,10 @@ bool WaitEventArgsFunctor::BGSGameScriptWaitEventHandler_lambda_4d6e63e2_operato
 
 // @f4 0x14147fea0
 namespace ns_BGSGameScriptWaitEventHandler_lambda_4c3a9600_operator_call {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };

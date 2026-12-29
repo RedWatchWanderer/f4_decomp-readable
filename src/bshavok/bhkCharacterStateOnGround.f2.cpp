@@ -313,6 +313,7 @@ public:
     CFilter GetCollisionFilterInfo() const;
 };
 
+class bhkICharOrientationController;
 class bhkCharacterController : public bhkNPCollisionObject
 {
 public:
@@ -354,7 +355,7 @@ public:
     hkVector4f unk220; hkVector4f unk230; hkVector4f unk240;   // BumperCollisionBound
     float CachedLinearVelocity[3];  // 250
     float RemainderDeltaWS[3];      // 25c
-    void* pOrientationCtrl;         // 268
+    bhkICharOrientationController* pOrientationCtrl;         // 268
     hknpCharacterSurfaceInfo SurfaceInfo;   // 270
     hknpCharacterContext Context;           // 2a0
     hkUint32 iFlags;                        // 300
@@ -388,10 +389,10 @@ public:
     hkUint32 eSize;
     hkUint32 iPriority;
     hkInt32 iSupportCount;
-    void* spSupportBody;            // 390
+    bhkNPCollisionObject* spSupportBody;            // 390
     float fBumpedForce;
-    void* spBumpedBody;             // 3a0
-    void* spBumpedCharCollisionObject;
+    bhkNPCollisionObject* spBumpedBody;             // 3a0
+    bhkNPCollisionObject* spBumpedCharCollisionObject;
     hkUint64 unk3b0; hkUint64 unk3b8; hkUint64 unk3c0; hkUint64 unk3c8; hkUint64 unk3d0; hkUint64 unk3d8;
     void* pUserData;                // 3e0
     hkUint64 unk3e8; hkUint64 unk3f0; hkUint64 unk3f8; hkUint64 unk400; hkUint64 unk408; hkUint64 unk410;

@@ -143,6 +143,7 @@ struct BSPathingLOSGridArray {
     BSTArrayBase base;
 };
 
+class BSNavmeshInfo;
 class BSPathingLOSGrid {
 public:
     BSPathingLOSGrid()
@@ -162,7 +163,7 @@ public:
     virtual void Initialize(void* owner);
 
     BSPathingLOSGridArray array;
-    void* pNavMeshInfo;
+    BSNavmeshInfo* pNavMeshInfo;
 };
 
 // Creates a line-of-sight grid from the pool, stores it in the output slot and initialises it with the owner.
@@ -203,6 +204,7 @@ struct Count : BSTArrayBase {
 };
 struct GridArray : Allocation, Count {};
 
+class BSNavmeshInfo;
 class BSPathingLOSGrid {
 public:
   BSPathingLOSGrid() : pData(0) {}
@@ -214,7 +216,7 @@ public:
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
   }
   GridArray Cells;
-  void *pData;
+  BSNavmeshInfo* pData;
 };
 
 struct GridTable {

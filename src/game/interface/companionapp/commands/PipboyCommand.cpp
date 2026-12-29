@@ -80,11 +80,12 @@ Object* PipboyCommand_ctor(Object* apThis, unsigned int auiArg1)
 namespace ns_PipboyCommand_dtor {
 extern "C" void* PipboyCommand_vftable;
 
+class PipboyCommandResult;
 struct PipboyCommand {
     void* vtable;
     uint64_t unk08;
-    void* pValidationResult;
-    void* pExecutionResult;
+    PipboyCommandResult* pValidationResult;
+    PipboyCommandResult* pExecutionResult;
 };
 
 extern "C" void PipboyCommand_dtor(PipboyCommand* self)

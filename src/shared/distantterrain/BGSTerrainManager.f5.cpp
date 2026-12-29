@@ -25,9 +25,10 @@ struct NiPoint4 {
     }
 };
 struct NiMatrix3 { NiPoint4 m_pEntry[3]; };
+class ExtraDataList;
 class TESObjectCELL { public:
     uint8_t pad_00[0x48];
-    void* extra;
+    ExtraDataList* extra;
     bool GetMaxHeightAtPoint(const NiPoint3& pt, float& outHeight) const;
 };
 class TESWorldSpace { public:

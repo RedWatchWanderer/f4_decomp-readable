@@ -31,10 +31,11 @@ public:
     Handle handle;
 };
 
+class BSExtraData;
 class BaseExtraList {
 public:
     bool HasExtra(unsigned char type) const;
-    void* pHead;
+    BSExtraData* pHead;
     void* ppTail;
 };
 

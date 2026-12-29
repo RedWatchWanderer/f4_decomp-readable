@@ -6606,9 +6606,10 @@ void BSTObjectArena_hknpBodyId_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(Object
 namespace ns_BSTBTreePolicy_RemoveImpl_TESObjectREFR {
 class TESObjectREFR;
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* heap;  // 00
+    ScrapHeap* heap;  // 00
 };
 
 template <class T>
@@ -10366,7 +10367,7 @@ struct hknpShapeQueryInfo
     const hknpShape* m_parentShape;
     hknpShapeKeyPath m_shapeKeyPath;
     const hkTransformf* m_shapeToWorld;
-    const void* m_shapeKeyMask;
+    const hknpShapeKeyMask* m_shapeKeyMask;
     float m_shapeConvexRadius;
     hkUint32 m_shapeIsScaled;
     hkUint32 m_shapeScaleMode;
@@ -10418,12 +10419,14 @@ public:
     int m_baseTypeMap[1];
 };
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -13156,6 +13159,7 @@ public:
     float m_convexRadius;           // 0x14
 };
 
+class hkRefCountedProperties;
 class hknpCapsuleShape : public hknpShape
 {
 public:
@@ -13182,7 +13186,7 @@ protected:
 public:
 
     void* m_userData;           // 0x18
-    void* m_properties;         // 0x20
+    hkRefCountedProperties* m_properties;         // 0x20
     char pad28[8];
     uint32_t m_planesInfo;      // 0x30
     char pad34[12];
@@ -14400,9 +14404,10 @@ struct hknpShapeKeyPath
     }
 };
 
+class hknpBody;
 struct hknpShapeQueryInfo
 {
-    const void* m_body;
+    const hknpBody* m_body;
     const hknpShape* m_rootShape;
     const hknpShape* m_parentShape;
     hknpShapeKeyPath m_shapeKeyPath;

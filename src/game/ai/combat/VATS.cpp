@@ -186,6 +186,8 @@ struct __declspec(align(16)) DamageImpactData
 
 // src: PC_PDB_2019 class layouts with the 1.10.155 names (the special members; the members at their offsets,
 // pointer-size members of a class type held as plain pointers; the size, 0xe0)
+class BGSAttackData;
+class TBO_InstanceData;
 class __declspec(align(16)) HitData
 {
 public:
@@ -201,9 +203,9 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;   // 0x44
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hSourceRef;   // 0x48
     unsigned int unk4c;   // 0x4c
-    void* spAttackData;   // 0x50
+    BGSAttackData* spAttackData;   // 0x50
     TESForm* pObject;   // 0x58
-    void* spInstanceData;   // 0x60
+    TBO_InstanceData* spInstanceData;   // 0x60
     SpellItem* pCriticalEffect;   // 0x68
     SpellItem* pHitEffect;   // 0x70
     void* spVATSCommand;   // 0x78
@@ -1962,12 +1964,14 @@ public:
 };
 
 
+class TESFileArray;
+class TESImageSpaceModifier;
 class BGSCameraShot {
 public:
     void Update(float afTime, NiPoint3 aTargetLocation);
 
     void* pUnknown00;
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     void* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
@@ -1977,7 +1981,7 @@ public:
     void* pUnknown40;
     void* pUnknown48;
     void* pUnknown50;
-    void* pUnknown58;
+    TESImageSpaceModifier* pUnknown58;
     int iUnknown60;
     int iUnknown64;
     int iUnknown68;
@@ -1989,10 +1993,11 @@ public:
     void UpdateCamera();
 };
 
+class BGSCameraPath;
 class VATSCameraContext {
 public:
-    void* pUnknown00;
-    void* pUnknown08;
+    BGSCameraPath* pUnknown00;
+    BGSCameraPath* pUnknown08;
     void* pUnknown10;
     BGSCameraShot* pShotUnknown18;
 };
@@ -2004,6 +2009,11 @@ extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 // NiPoint3 global, initialized data: { FLT_MAX, FLT_MAX, FLT_MAX }.
 extern NiPoint3 NiPoint3_INFINITY_POINT3;
 
+class TESIdleForm;
+class BSLight;
+class TESObjectREFR;
+class Actor;
+class VATSCommand;
 class VATS {
 public:
     virtual void VirtualSlot00();
@@ -2023,17 +2033,17 @@ public:
     NiPointer<Projectile> spFirstProjectile;
     NiPointer<Projectile> spLastProjectile;
     float fFakeShotCounter;
-    void* pMeleeAttack;
-    void* spVATSLight;
+    TESIdleForm* pMeleeAttack;
+    BSLight* spVATSLight;
     int iKillCount;
     float fMagicTimeSlowdown;
     float fPlayerMagicTimeSlowdown;
-    void* spVATSTarget;
-    void* spVATSAttacker;
-    void* spStranger;
-    void* spPredictionProjectile;
-    void* spReloadCommand;
-    void* spSightedCommand;
+    TESObjectREFR* spVATSTarget;
+    Actor* spVATSAttacker;
+    Actor* spStranger;
+    Projectile* spPredictionProjectile;
+    VATSCommand* spReloadCommand;
+    VATSCommand* spSightedCommand;
     float fVATSPlaybackTimer;
     float fVATSCommandTimer;
 };
@@ -2908,6 +2918,9 @@ namespace ActionPoints
 }
 
 // src: PC_PDB_2019 HitData methods and VATS command link
+class bhkNPCollisionObject;
+class BGSAttackData;
+class TESAmmo;
 class HitData
 {
 public:
@@ -2924,11 +2937,11 @@ public:
     uint32_t target;
     uint32_t source;
     const void* weapon;
-    const void* weaponInstance;
+    const bhkNPCollisionObject* weaponInstance;
     const void* criticalEffect;
     const void* damageTypes;
     const void* attackData;
-    const void* hitMaterial;
+    const BGSAttackData* hitMaterial;
     float healthDamage;
     float totalDamage;
     float physicalDamage;
@@ -2938,7 +2951,7 @@ public:
     uint32_t flags;
     float reflectedDamage;
     VATSCommandPtr vatsCommand;
-    const void* pAmmo;
+    const TESAmmo* pAmmo;
     const void* pDamageTypesA;
     const void* unk90;
     const void* unk98;
@@ -2956,6 +2969,7 @@ static_assert(offsetof(HitData, vatsCommand) == 0x78, "HitData::vatsCommand offs
 static_assert(sizeof(HitData) == 0xE0, "HitData size");
 
 // src: PC_PDB_2019 VATSCommand; fields verified from VATSCommand::VATSCommand and SetupReloadCommand
+class SpellItem;
 class VATSCommand
 {
 public:
@@ -2977,7 +2991,7 @@ public:
     NiPointer<NiRefObject> targetNode;
     const void* unk18;
     HitData hitData;
-    const void* pMeleeImpactEffect;
+    const SpellItem* pMeleeImpactEffect;
     float actionPointsCost;
     float fMinActionTime;
     const void* unk110;
@@ -3477,6 +3491,11 @@ public:
     void ClearContext();
 };
 
+class TESIdleForm;
+class BSLight;
+class TESObjectREFR;
+class Actor;
+class VATSCommand;
 class VATS
 {
 public:
@@ -3491,17 +3510,17 @@ public:
     NiPointer<Projectile> spFirstProjectile;
     NiPointer<Projectile> spLastProjectile;
     float fFakeShotCounter;
-    void* pMeleeAttack;
-    void* spVATSLight;
+    TESIdleForm* pMeleeAttack;
+    BSLight* spVATSLight;
     int iKillCount;
     float fMagicTimeSlowdown;
     float fPlayerMagicTimeSlowdown;
-    void* spVATSTarget;
-    void* spVATSAttacker;
-    void* spStranger;
-    void* spPredictionProjectile;
-    void* spReloadCommand;
-    void* spSightedCommand;
+    TESObjectREFR* spVATSTarget;
+    Actor* spVATSAttacker;
+    Actor* spStranger;
+    Projectile* spPredictionProjectile;
+    VATSCommand* spReloadCommand;
+    VATSCommand* spSightedCommand;
     float fVATSPlaybackTimer;
     float fVATSCommandTimer;
 };
@@ -8343,12 +8362,13 @@ public:
     unsigned int flags;
 };
 
+class TESFileArray;
 class BGSCameraShot {
 public:
     NiAVObject* GetImagespaceTarget() const;
 
     void* unk00;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -8361,12 +8381,13 @@ public:
     TESImageSpaceModifier* pImageSpaceMod;
 };
 
+class BGSCameraPath;
 class VATSCameraContext {
 public:
     void StartCameraImagespaceMod();
 
-    void* pForceCameraPath;
-    void* pCameraPath;
+    BGSCameraPath* pForceCameraPath;
+    BGSCameraPath* pCameraPath;
     void* pCameraList;
     BGSCameraShot* pCameraShot;
     ImageSpaceModifierInstanceForm* pImageSpaceInstance;
@@ -8640,6 +8661,9 @@ public:
 class BGSCameraPath;
 
 // src: PC_PDB_2019 (VATSCameraContext, fields this function uses)
+class ImageSpaceModifierInstanceForm;
+class ImageSpaceModifierInstanceRB;
+class VATSCommand;
 class VATSCameraContext
 {
 public:
@@ -8649,11 +8673,11 @@ public:
     BGSCameraPath* pCameraPath;                       // 08
     BSSimpleList<BGSCameraShot*>* pCameraList;        // 10
     BGSCameraShot* pCamera;                           // 18
-    void* pImagespaceMod;                             // 20
-    void* pTransitionImagespaceMod;                   // 28
+    ImageSpaceModifierInstanceForm* pImagespaceMod;                             // 20
+    ImageSpaceModifierInstanceRB* pTransitionImagespaceMod;                   // 28
     int eCameraAction;                                // 30
-    void* spCameraCommand;                            // 38
-    void* spPreviousCommand;                          // 40
+    VATSCommand* spCameraCommand;                            // 38
+    VATSCommand* spPreviousCommand;                          // 40
     float fCameraTimer;                               // 48
     float fCameraMinTimer;                            // 4c
     float fDynamicCamCutTime;                         // 50

@@ -117,11 +117,12 @@ public:
     uint64_t unk38;
 };
 
+class TESCondition;
 class BGSRefAlias : public BGSBaseAlias {
 public:
     ~BGSRefAlias();
 
-    void* fillData;
+    TESCondition* fillData;
 };
 
 BGSRefAlias::~BGSRefAlias()

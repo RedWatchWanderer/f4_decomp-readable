@@ -71,18 +71,20 @@ namespace ns_ImageSpaceModifierInstanceForm_ctor {
 extern "C" void NiObject_ctor(void* self);
 extern "C" void* ImageSpaceModifierInstanceForm_vftable;
 
+class NiAVObject;
+class TESImageSpaceModifier;
 struct ImageSpaceModifierInstanceForm {
     void* vtable;
     uint64_t unk08;
     uint32_t fStrength;
     uint32_t unk14;
-    void* spTarget_m_pObject;
+    NiAVObject* spTarget_m_pObject;
     void* unk20;
-    void* pImageSpaceMod;
-    void* pLastImageSpaceMod;
+    TESImageSpaceModifier* pImageSpaceMod;
+    TESImageSpaceModifier* pLastImageSpaceMod;
     uint32_t fLastStrength;
     uint32_t unk3c;
-    void* spLastTarget_m_pObject;
+    NiAVObject* spLastTarget_m_pObject;
     uint32_t fTransitionTime;
     uint32_t unk4c;
 };

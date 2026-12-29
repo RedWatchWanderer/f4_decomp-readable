@@ -198,12 +198,13 @@ public:
     unsigned char pad08[0x78];
 };
 
+class BSMasterParticleSystem;
 class BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr
 {
 public:
     bool BSPSysMultiTargetEmitterCtlr_IsEqual(BSPSysMultiTargetEmitterCtlr* a_other);
 
-    void* targets;
+    BSMasterParticleSystem* targets;
     unsigned short targetCount;
 };
 

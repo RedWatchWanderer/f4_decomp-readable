@@ -354,6 +354,8 @@ struct SoundHandleArray {
 class HolotapeMenu;
 void GameMenuBase_dtor(HolotapeMenu* menu);
 
+class BSGFxShaderFXTarget;
+class ButtonHintBar;
 class HolotapeMenu {
 public:
     const void* const* vtable;            // 0x00
@@ -373,8 +375,8 @@ public:
     void* ShaderFXObjectsA_pBuffer;
     void* unk78;
     void* unk80;
-    void* pFilterHolder__Myptr;
-    void* pButtonHintBar_mc__Myptr;
+    BSGFxShaderFXTarget* pFilterHolder__Myptr;
+    ButtonHintBar* pButtonHintBar_mc__Myptr;
     void* CachedColorFXInfosA_pBuffer;
     void* unkA0;
     void* unkA8;

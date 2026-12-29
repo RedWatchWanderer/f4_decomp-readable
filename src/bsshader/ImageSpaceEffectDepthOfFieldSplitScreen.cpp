@@ -595,9 +595,10 @@ bool ImageSpaceEffectDepthOfFieldSplitScreen::RestoreRenderStates(ImageSpaceEffe
 // @f4 0x1428d2bd0
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_BorrowTextures {
 struct ImageSpaceEffectParam;
+class NiTexture;
 struct ImageSpaceTexture {
     bool forceAniso;
-    void* texture;
+    NiTexture* texture;
     int renderTarget, depthBuffer, stencilBuffer;
     int filterMode, clampMode;
     bool acquiredTarget;
@@ -658,12 +659,13 @@ void ImageSpaceEffectDepthOfFieldSplitScreen::BorrowTextures(ImageSpaceEffectPar
 // @f4 0x1428d2e00
 namespace ns_ImageSpaceEffectDepthOfFieldSplitScreen_ReturnTextures {
 // src: PC_PDB_2019 (class name)
+class NiTexture;
 class ImageSpaceTexture {
 public:
     void ClearTexture();
 
     bool bIsRenderTarget;
-    void* pTexture;
+    NiTexture* pTexture;
     int iRenderTarget;
     int iDepthTarget;
     int iStencilTarget;

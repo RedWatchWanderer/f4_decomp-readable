@@ -211,6 +211,7 @@ inline uint32_t GetStatCategoryIndex(MiscStatManager::MISC_STAT_TYPE aeType)
 	return static_cast<uint32_t>(-1);
 }
 
+class _RTL_CRITICAL_SECTION_DEBUG;
 class PipboyLogData
 {
 public:
@@ -234,7 +235,7 @@ public:
 	void* unk48;
 	void* unk50;
 	void* unk58;
-	void* PipboyDataMutex_CriticalSection_DebugInfo;
+	_RTL_CRITICAL_SECTION_DEBUG* PipboyDataMutex_CriticalSection_DebugInfo;
 	void* unk68;
 	void* PipboyDataMutex_CriticalSection_OwningThread;
 	void* PipboyDataMutex_CriticalSection_LockSemaphore;

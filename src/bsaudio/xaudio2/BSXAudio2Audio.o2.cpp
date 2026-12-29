@@ -23,10 +23,11 @@ struct XAUDIO2_SEND_DESCRIPTOR
 };
 #pragma pack(pop)
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     XAUDIO2_SEND_DESCRIPTOR* data;
     uint32_t capacity;
 };

@@ -138,6 +138,7 @@ struct ObjectiveArray : BSTArray<BGSQuestObjective*, BSTArrayHeapAllocator> {
     ObjectiveConstIterator end() const { return ObjectiveConstIterator(size == 0 ? 0 : static_cast<BGSQuestObjective* const*>(data) + size); }
 };
 
+class QueuedPromoteQuestTask;
 class TESQuest : public TESForm {
 public:
     struct SaveAliasFunctor {
@@ -164,7 +165,7 @@ public:
     uint8_t cAlreadyRun;
     uint8_t cPad2B7[0x2c8 - 0x2b7];
     BGSStoryEvent* pStoryEvent;
-    void* pField2D0;
+    QueuedPromoteQuestTask* pField2D0;
 
     void ForEachAliasedRef(const SaveAliasFunctor& arFunc) const;
     void SaveLocations(BGSSaveFormBuffer* apBuffer, uint32_t& ruiCount) const {

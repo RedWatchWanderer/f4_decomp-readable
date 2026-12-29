@@ -528,6 +528,7 @@ struct hknpQueryFilterData
     hkUint32 m_collisionFilterInfo;  // 04
     hkUint64 m_userData;  // 08
 };
+class hknpCollisionFilter;
 struct hknpCollisionQuery
 {
     hknpCollisionQuery()

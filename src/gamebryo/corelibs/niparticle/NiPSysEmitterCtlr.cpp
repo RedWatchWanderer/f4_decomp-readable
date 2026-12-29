@@ -276,7 +276,7 @@ public:
     static NiPSysEmitterCtlr* CreateObject();
 
     NiPointer<NiInterpolator> activeInterpolator;
-    void* lastBirthInterpolator;
+    NiInterpolator* lastBirthInterpolator;
     float lastScaledTime;
     uint32_t fFracParticle;
     bool lastActive;

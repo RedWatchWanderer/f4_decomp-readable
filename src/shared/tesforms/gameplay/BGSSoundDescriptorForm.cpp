@@ -17,6 +17,7 @@
 namespace ns_BGSSoundDescriptorForm_ctor {
 // A form that describes a sound; only the fields this constructor writes.
 // src: RTTI (??_7BGSSoundDescriptorForm@@6B@)
+class BGSSoundDescriptor;
 struct BGSSoundDescriptorForm
 {
     void* vtable;                 // 0x00
@@ -24,7 +25,7 @@ struct BGSSoundDescriptorForm
     unsigned char cFormType;        // 0x1a
     unsigned char unknown1b[5];   // 0x1b
     void* field20;                // 0x20
-    void* pImpl;                // 0x28
+    BGSSoundDescriptor* pImpl;                // 0x28
 
     BGSSoundDescriptorForm();
 };
@@ -1139,10 +1140,12 @@ extern const void* BGSSoundDescriptorForm_vftable_TESForm[];
 extern const void* BGSSoundDescriptorForm_vftable_BSISoundDescriptor[];
 
 // A TESForm (0x20 bytes) followed by its BSISoundDescriptor interface.  src: RTTI
+class TESFileArray;
+class BGSSoundDescriptor;
 class BGSSoundDescriptorForm {
 public:
     const void* const* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     uint32_t iFormFlags;
     uint32_t formID;
     uint16_t sInGameFormFlags;
@@ -1150,7 +1153,7 @@ public:
     uint8_t unk1B;
     uint32_t unk1C;
     const void* const* soundDescriptorVtable;
-    void* impl;
+    BGSSoundDescriptor* impl;
 };
 
 void TESForm_ctor(BGSSoundDescriptorForm* form);

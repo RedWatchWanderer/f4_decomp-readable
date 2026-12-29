@@ -750,13 +750,14 @@ void* hkcdPlanarSolid_clear(Object* apArg1)
 namespace ns_hkcdPlanarSolid_computeNumNodesWithLabel {
 struct hkcdPlanarSolidNode { char unk00[0x18]; unsigned int m_label; };
 struct NodeStorage { char unk00[0x10]; hkcdPlanarSolidNode* m_data; int m_size; };
+class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarSolid
 {
 public:
     virtual void v0();
     char unk08[0x10];
     NodeStorage* m_nodes;
-    void* m_planes;
+    hkcdPlanarGeometryPlanesCollection* m_planes;
     unsigned int m_rootNodeId;
     int computeNumNodesWithLabel(unsigned int label) const;
 };

@@ -153,7 +153,7 @@ public:
   NiTransform m_kLocal, m_kWorld;
   char m_kWorldBound[16];
   NiTransform m_kPreviousWorld;
-  void *m_spCollisionObject;
+  NiCollisionObject* m_spCollisionObject;
   unsigned long long m_uFlags, uiUserData;
   void Update(NiUpdateData &);
 };

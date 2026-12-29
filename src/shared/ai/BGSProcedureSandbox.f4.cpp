@@ -1954,12 +1954,13 @@ public:
 };
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* pSourceFiles;         // 08
+    TESFileArray* pSourceFiles;         // 08
     uint32_t uiFormFlags;       // 10
     uint32_t uiFormID;          // 14
     uint16_t usInGameFormFlags; // 18
@@ -2562,7 +2563,7 @@ public:
 
     void* form;
     void* reserved08;
-    void* reserved10;
+    TESForm* reserved10;
     void* reserved18;
     uint16_t flags;
 
@@ -2754,6 +2755,7 @@ struct AITimeStamp
 
 extern float real_ff7fffff;
 
+class BSPathingRequest;
 class BGSProcedureSandboxExecState : public IProcedureTreeExecState
 {
 public:
@@ -2765,7 +2767,7 @@ public:
     uint8_t PotentialFurnitures[0x18];
     IAIWorldLocation* pLocation;
     const PackageTarget* pAllowedTargets;
-    void* spPathRequest;
+    BSPathingRequest* spPathRequest;
     QueuePointer spPathToFurnitureQueue;
     int32_t iNumPendingPathRequests;
     uint32_t uiBitFlag;
@@ -3351,6 +3353,9 @@ extern void BGSLoadedReferenceCollection_EnumIdleMarkersCloseToPoint(BGSLoadedRe
 extern void BGSLoadedReferenceCollection_EnumFurnitureCloseToPoint(BGSLoadedReferenceCollection *, const NiPoint3 &,
                           float, EnumRef, __int64) throw();
 extern void TESObjectREFR_SetTargeted(TESObjectREFR *, bool) throw();
+class PackageTarget;
+class BSPathingRequest;
+class IProcedureTreeExecState;
 class BGSProcedureSandboxExecState {
 public:
   void *vftable;
@@ -3358,14 +3363,14 @@ public:
   SandboxArray<SandBoxTarget> PotentialTargets;
   SandboxArray<SandboxFurnitureInfo> PotentialFurnitures;
   const IAIWorldLocation *pLocation;
-  void *pAllowedTargets;
-  void *spPathRequest;
+  PackageTarget* pAllowedTargets;
+  BSPathingRequest* spPathRequest;
   QueuePtr spPathToFurnitureQueue;
   int iNumPendingPathRequests;
   unsigned uiBitFlag;
   bool TestFlag(unsigned bit) const { return ((uiBitFlag >> bit) & 1) != 0; }
   int eProcedure;
-  void *pProcedureExecState;
+  IProcedureTreeExecState* pProcedureExecState;
   char TargetWrapper[32];
   float fProcedureDuration, fLastTimeChanged;
   struct AITimeStamp {

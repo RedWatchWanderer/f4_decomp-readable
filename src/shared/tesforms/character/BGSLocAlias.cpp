@@ -252,15 +252,17 @@ struct AliasConditions;
 AliasConditions* TESCondition_ctor(AliasConditions* memory);
 
 // A quest alias that stands for a location.  src: RTTI
+class BGSLocation;
+class BGSKeyword;
 class BGSLocAlias : public BGSBaseAlias {
 public:
     BGSLocAlias(TESQuest* quest, uint32_t id, const BSFixedString& name);
 
     virtual void Unknown0();
 
-    void* pForcedLoc;
-    void* pForcedFromAliasFilter;
-    void* pExternalQuest;
+    BGSLocation* pForcedLoc;
+    BGSKeyword* pForcedFromAliasFilter;
+    TESQuest* pExternalQuest;
     AliasConditions* conditions;
     int64_t unk48;
     int64_t unk50;
@@ -466,6 +468,7 @@ namespace ns_BGSLocAlias_InitItem {
 
 struct BGSLocAlias;
 
+class TESCondition;
 struct BGSLocAlias
 {
     void InitItem(void* apOwner);
@@ -476,7 +479,7 @@ struct BGSLocAlias
     uint8_t pad34[0x4];
     int m38; // +0x38
     uint8_t pad3c[0x4];
-    void* pConditions; // +0x40
+    TESCondition* pConditions; // +0x40
 };
 
 extern unsigned char TESForm_RTTI_Type_Descriptor[];

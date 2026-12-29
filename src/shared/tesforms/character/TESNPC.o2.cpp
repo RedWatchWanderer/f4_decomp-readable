@@ -168,10 +168,11 @@ uint32_t BGSHeadPartPtrArrayScrap::Add(BGSHeadPart*&& item)
 // @f4 0x1405ce1e0
 namespace ns_BSTArray_BGSHeadPart_BSScrapArrayAllocator_Add_TESNPC_2 {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

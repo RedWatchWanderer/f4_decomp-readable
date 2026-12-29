@@ -4287,7 +4287,7 @@ class PathingStreamSaveGame
 public:
     PathingStreamSaveGame(BGSSaveGameBuffer* apBuffer);
     virtual ~PathingStreamSaveGame();
-    void* pBuffer;
+    BGSSaveGameBuffer* pBuffer;
 };
 
 struct PathingStreamVT
@@ -5813,6 +5813,8 @@ public:
 };
 
 // src: PC_PDB_2019 (BSPathingLocation, 0x30 bytes)
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -5826,9 +5828,9 @@ public:
     BSPathingLocation& operator=(const BSPathingLocation& akOther);
 
     NiPoint3 Location;              // 00
-    const void* pNavMesh;           // 10
+    const BSNavmeshInfo* pNavMesh;           // 10
     const void* pNavMeshes;         // 18
-    void* spCell;                   // 20
+    BSPathingCell* spCell;                   // 20
     unsigned short usTriangle;      // 28
     unsigned char uiFlags;          // 2a
     unsigned char uiClientData;     // 2b

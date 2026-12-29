@@ -601,34 +601,36 @@ struct NiRTTI
     }
 };
 
+class NiExtraDataContainer;
 struct NiObjectNET : NiObject
 {
     BSFixedString m_kName;          // 0x10
     void* m_spControllers;          // 0x18
-    void* pExtra;                   // 0x20
+    NiExtraDataContainer* pExtra;                   // 0x20
 };
 
 struct NiTimeController : NiObject
 {
     char m_kFlagsAndTimes[0x38 - sizeof(NiObject)];
     NiObjectNET* m_pkTarget;        // 0x38
-    void* m_spNext;                 // 0x40
+    NiTimeController* m_spNext;                 // 0x40
 };
 
 struct NiInterpController : NiTimeController
 {
 };
 
+class NiInterpolator;
 struct NiSingleInterpController : NiInterpController
 {
-    void* m_spInterpolator;         // 0x48
+    NiInterpolator* m_spInterpolator;         // 0x48
 };
 
 struct NiPSysModifier : NiObject
 {
     BSFixedString m_kName;          // 0x10
     unsigned int m_uiOrder;         // 0x18
-    void* m_pkTarget;               // 0x20
+    NiParticleSystem* m_pkTarget;               // 0x20
     bool m_bActive;                 // 0x28
 };
 

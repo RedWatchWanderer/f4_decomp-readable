@@ -46,13 +46,14 @@ struct NiStream
     NiBinaryStream* m_pkIstr; // 0x398
 };
 
+class NiTextKeyExtraData;
 struct NiSequence
 {
     char _padNiObject[0x10];                // NiObject base
     char* m_pcName;                         // 0x10
     NiTPrimitiveArrayCharPtr m_kObjectName; // 0x18
     char _padCtrl[0x18];                    // m_kCtrl
-    void* m_spTextKeys;                     // 0x48
+    NiTextKeyExtraData* m_spTextKeys;                     // 0x48
     unsigned int m_uiTextKeyReference;      // 0x50
 
     void LoadBinary(NiStream* kStream);

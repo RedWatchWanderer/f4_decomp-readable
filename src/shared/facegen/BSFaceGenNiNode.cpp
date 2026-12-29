@@ -2145,10 +2145,11 @@ void atexit_BSFixedString_QEmptyString_empty();                  // the empty st
 
 
 // Bone-name lookup data attached to face-gen models. // src: PDB 1.10.155
+class BSFaceGenModel;
 class BSFaceGenModelExtraData : public NiExtraData
 {
 public:
-	void* spModel;                  // NiPointer<BSFaceGenModel>
+	BSFaceGenModel* spModel;                  // NiPointer<BSFaceGenModel>
 	BSFixedString sBoneNames[128];  // one name slot per face bone
 	const BSFixedString* GetBoneName(unsigned int auiBone);
 };

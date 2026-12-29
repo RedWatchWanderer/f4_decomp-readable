@@ -371,10 +371,11 @@ extern "C" char NiPSysBombModifier_vftable[];
 extern "C" const float NiPoint3_UNIT_X[];
 
 // A particle-system bomb modifier.  src: reasoned name
+class NiAVObject;
 struct NiPSysBombModifier {
     void* vtable;       // +0x00
     char pad08[0x28];   // +0x08
-    void* target;       // +0x30
+    NiAVObject* target;       // +0x30
     float positionX;    // +0x38
     float positionY;    // +0x3c
     float positionZ;    // +0x40

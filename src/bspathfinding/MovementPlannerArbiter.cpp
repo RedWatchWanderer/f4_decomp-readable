@@ -59,12 +59,14 @@ struct PlannerArray
 };
 
 // MovementArbiter base at +0x00, IMovementPlannerSetArbitration interface at +0x18.
+class IMovementState;
+class IMovementControllerRegisterInterface;
 class MovementPlannerArbiter
 {
 public:
     const void* const* vtable;
     uint32_t uiRefCount;
-    void* pMovementState;
+    IMovementState* pMovementState;
     const void* const* arbitrationVtable;
     ArbitrationState state;
     uint32_t MyID;
@@ -72,7 +74,7 @@ public:
     void* spTranslationArbitrationScheme_pPtr;
     void* spAngleArbitrationScheme_pPtr;
     void* spParametersArbitrationScheme_pPtr;
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
     MovementPlannerManager* manager;
 
     MovementPlannerArbiter* MovementPlannerArbiter_ctor();
@@ -127,10 +129,11 @@ struct AgentsArray {
     BSTArrayBase base;
 };
 
+class IMovementState;
 struct MovementPlannerArbiter {
     const void* vftableArbiter;
     unsigned int refCount;
-    const void* pMovementState;
+    const IMovementState* pMovementState;
     const void* vftableSetArbitration;
     float timeSinceLastUnblockedTranslation;
     bool arbitrateResults;

@@ -278,6 +278,7 @@ template <class T> class hkRelArray {
     hkUint16 m_offset;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
   public:
     virtual int getType() const;
@@ -304,7 +305,7 @@ class hknpShape : public hkReferencedObject {
     hkUint16 m_flags;
     hkReal m_convexRadius;
     hkUlong m_userData;
-    void *m_properties;
+    hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape {

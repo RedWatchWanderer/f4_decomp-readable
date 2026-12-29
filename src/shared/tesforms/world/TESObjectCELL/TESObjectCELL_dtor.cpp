@@ -119,6 +119,9 @@ struct MemoryContext {
   }
   ~MemoryContext() { etMemContextS = saved; }
 };
+class INTERIOR_DATA;
+class LOADED_CELL_DATA;
+class BGSLightingTemplate;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
   ~TESObjectCELL();
@@ -136,7 +139,7 @@ public:
   unsigned char cCellState;
   bool bAutoWaterLoaded, bCellDetached;
   CellExtraListPtr spExtraList;
-  void *pCellData;
+  INTERIOR_DATA* pCellData;
   TESObjectLAND *pCellLand;
   float fWaterHeight;
   NavMeshArray *pNavMeshes;
@@ -145,8 +148,8 @@ public:
   WaterUpdateSet WaterSet;
   BSSpinLock kSpinLock;
   TESWorldSpace *pWorldSpace;
-  void *pLoadedData;
-  void *pLightingTemplate;
+  LOADED_CELL_DATA* pLoadedData;
+  BGSLightingTemplate* pLightingTemplate;
   void *hVisibilityData;
 };
 

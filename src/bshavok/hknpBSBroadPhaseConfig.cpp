@@ -130,12 +130,13 @@ struct hknpBodyId {
     uint32_t m_serialAndIndex;
 };
 
+class hknpShape;
 class hknpBody {
 public:
     float m_transform[16];
     uint32_t m_flags;
     uint32_t m_collisionFilterInfo;
-    const void* m_shape;
+    const hknpShape* m_shape;
     uint16_t m_aabb[8];
     hknpBodyId m_id;
     hknpBodyId m_nextAttachedBodyId;

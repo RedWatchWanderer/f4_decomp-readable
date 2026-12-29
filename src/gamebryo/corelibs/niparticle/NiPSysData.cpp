@@ -20,11 +20,12 @@ extern __declspec(thread) uint32_t etMemContextS;
 struct NiObject;
 struct NiCloningProcess;
 
+class NiParticleInfo;
 struct NiPSysData
 {
 	void* vtbl;
 	char pad08[0x88];
-	void* particleInfo;     // +0x90
+	NiParticleInfo* particleInfo;     // +0x90
 	void* rotationSpeeds;   // +0x98
 	uint32_t addedCount;    // +0xA0
 	char padA4[0xC];
@@ -281,6 +282,9 @@ struct NiParticleInfo {
 };
 
 // src: RTTI (.?AVNiPSysData@@); fields from this function, names from the modding community (Gamebryo)
+class NiQuaternion;
+class NiPoint3;
+class NiColorA;
 class NiPSysData {
 public:
     virtual ~NiPSysData();
@@ -292,14 +296,14 @@ public:
     void* unk18;
     void* unk20;
     void* unk28;
-    void* m_pkRotations;
-    void* pPositions;
-    void* pColors;
+    NiQuaternion* m_pkRotations;
+    NiPoint3* pPositions;
+    NiColorA* pColors;
     void* m_pfRadii;
     void* m_pfSizes;
     void* m_pfRotationAngles;
-    void* m_pkRotationAxes;
-    void* m_pkSubTextureOffsets;
+    NiPoint3* m_pkRotationAxes;
+    NiColorA* m_pkSubTextureOffsets;
     void* m_pucTextureIndices;
     void* unk78;
     void* unk80;
@@ -403,12 +407,13 @@ private:
     char m_vertexAndParticleArrays[0x50];
 };
 
+class NiParticleInfo;
 class NiPSysData : public NiParticlesData {
 public:
     virtual void ResolveAddedParticles();
 
 private:
-    void* m_pkParticleInfo;
+    NiParticleInfo* m_pkParticleInfo;
     float* m_pfRotationSpeeds;
     unsigned short m_usNumAddedParticles;
     unsigned short m_usAddedParticlesBase;
@@ -508,11 +513,12 @@ public:
     uint8_t pad16[0x7A];
 };
 
+class NiParticleInfo;
 class NiPSysData : public NiParticlesData {
 public:
     virtual unsigned short AddParticle();
 
-    void* m_pkParticleInfo;
+    NiParticleInfo* m_pkParticleInfo;
     float* m_pfRotationSpeeds;
     unsigned short m_usNumAddedParticles;
     unsigned short m_usAddedParticlesBase;

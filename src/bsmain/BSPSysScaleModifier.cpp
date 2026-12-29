@@ -136,9 +136,10 @@ void BSPSysScaleModifier_RegisterStreamables(void)
 namespace ns_BSPSysScaleModifier_SaveBinary {
 // The effect modifier that owns the emitter this virtual slot forwards to.
 // src: RTTI (BSPSysScaleModifier, virtual function slot 30)
+class BSTableCurve;
 struct BSPSysScaleModifier {
     char pad00[0x30];  // +0x00
-    void* emitter;     // +0x30
+    BSTableCurve* emitter;     // +0x30
 };
 
 // Sets up the modifier from its creation data.  src: reasoned name
@@ -337,6 +338,7 @@ class BSScaleCurve;
 float BSTableCurve_GetSample(BSScaleCurve* curve, float time);  // samples the scale curve
 
 // src: RTTI (.?AVBSPSysScaleModifier@@); fields from this function
+class NiParticleSystem;
 class BSPSysScaleModifier {
 public:
     virtual ~BSPSysScaleModifier();
@@ -344,7 +346,7 @@ public:
     void* unk08;
     void* m_kName_pData;
     void* unk18;
-    void* m_pkTarget;
+    NiParticleSystem* m_pkTarget;
     void* unk28;
     BSScaleCurve* scales;  // 30
 };

@@ -311,10 +311,11 @@ public:
 };
 
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned int formFlags;
   unsigned int formID;
   unsigned short inGameFormFlags;
@@ -337,12 +338,14 @@ extern TESWorldSpace *TESObjectREFR_GetWorldSpace(const TESObjectREFR *self) thr
 extern const NiPoint3 &TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR *self) throw();
 
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
   float Location[3];
-  const void *pNavMesh;
+  const BSNavmeshInfo* pNavMesh;
   const void *pNavMeshes;
-  void *spCell;
+  BSPathingCell* spCell;
   unsigned short usTriangle;
   unsigned char uiFlags, uiClientData;
   ~BSPathingLocation() throw();

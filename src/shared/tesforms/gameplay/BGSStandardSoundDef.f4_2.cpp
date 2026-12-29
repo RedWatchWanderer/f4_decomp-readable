@@ -18,6 +18,7 @@ public:
     bool GetChunkData(void* apBuffer, uint32_t auiSize);
 };
 
+class TESConditionItem;
 class TESCondition
 {
 public:
@@ -29,7 +30,7 @@ public:
     TESCondition();
     void Load(TESFile* apFile);
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 namespace BSResource

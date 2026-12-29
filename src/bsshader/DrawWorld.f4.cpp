@@ -628,8 +628,8 @@ public:
     CullingBatch firstPrimary;
     CullingBatch secondPrimary;
     CullingBatch secondary;
-    void *firstPending;
-    void *lastPending;
+    BSCompoundFrustum* firstPending;
+    NiCamera* lastPending;
     bool bState;
     bool bActive;
     bool bSkipShadow;

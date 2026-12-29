@@ -157,6 +157,8 @@ public:
 class PackageLocation;
 class PackageTarget;
 enum PTYPE { kFlee = 22 };
+class TESPackageData;
+class BGSIdleCollection;
 class TESPackage : public TESForm {
 public:
 protected:
@@ -174,10 +176,10 @@ public:
     unsigned flags;
     char data[12];
   } PackData;
-  void *pPackData;
+  TESPackageData* pPackData;
   PackageLocation *pPackLoc;
   PackageTarget *pPackTarg;
-  void *pIdleCollection;
+  BGSIdleCollection* pIdleCollection;
   char packSched[16];
   void *packConditions, *pCombatStyle, *pOwnerQuest;
   char OnBegin[24], OnEnd[24], OnChange[24];

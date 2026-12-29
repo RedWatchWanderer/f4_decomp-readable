@@ -1280,12 +1280,13 @@ public:
 };
 
 // src: PC_PDB_2019 (OBJ_REFR)
+class TESBoundObject;
 class OBJ_REFR
 {
 public:
     NiPoint3A angle;        // 00
     NiPoint3A location;     // 10
-    void* objectReference;  // 20
+    TESBoundObject* objectReference;  // 20
 };
 
 // src: PC_PDB_2019 (TESObjectREFR)

@@ -79,13 +79,16 @@ public:
 
 class BSGeometry;
 
+class BSShader;
+class BSShaderProperty;
+class BSInstanceGroupPass;
 class BSRenderPass {
 public:
     char* pCommandBuffer;
-    void* pShader;
-    void* pShaderProperty;
+    BSShader* pShader;
+    BSShaderProperty* pShaderProperty;
     BSGeometry* pGeometry;
-    void* pInstanceGroupPass;
+    BSInstanceGroupPass* pInstanceGroupPass;
     void* pDebrisInstanceGroupPass;
     BSLight** ppSceneLights;
 };

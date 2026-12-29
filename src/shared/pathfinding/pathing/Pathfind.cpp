@@ -3950,12 +3950,13 @@ namespace BSContainer
 }
 
 // src: modding community form layout
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -6641,10 +6642,11 @@ uint32_t FetchConnectedNavmeshinfoFunctor::FetchConnectedNavmeshinfoFunctor_BSTA
 
 // @f4 0x1407737d0
 namespace ns_FetchNavmeshInfo_BSScrapArrayAllocator_operator_call {
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     void** data;                // 0x08
     uint32_t capacity;          // 0x10
 };
@@ -7422,9 +7424,10 @@ uint32_t BSTArray_TeleportLink_BSTArrayHeapAllocator_Add(TeleportLinkArray* arr,
 namespace ns_BSTArray_Add_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 
@@ -8225,9 +8228,10 @@ bool FloatScrapArray::BSTArray_float_BSScrapArrayAllocator_Insert(uint32_t aiInd
 // @f4 0x140775220
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };

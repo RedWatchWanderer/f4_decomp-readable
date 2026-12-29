@@ -754,6 +754,15 @@ public:
     T* pPtr;
 };
 
+class CombatGroup;
+class CombatState;
+class CombatInventory;
+class CombatBlackboard;
+class TESCombatStyle;
+class CombatAimController;
+class CombatViewController;
+class CombatArea;
+class CombatTargetSelector;
 class CombatController {
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
@@ -766,36 +775,36 @@ public:
     void* pUnknown028;
     void* pUnknown030;
     void* pUnknown038;
-    void* pUnknown040;
-    void* pUnknown048;
-    void* pUnknown050;
-    void* pUnknown058;
+    CombatGroup* pUnknown040;
+    CombatState* pUnknown048;
+    CombatInventory* pUnknown050;
+    CombatBlackboard* pUnknown058;
     void* pUnknown060;
     BSPointerHandle<Actor> hAttacker;         // +0x068
     BSPointerHandle<Actor> hTarget;           // +0x06c
     void* pUnknown070;
     void* pUnknown078;
-    void* pUnknown080;
+    TESCombatStyle* pUnknown080;
     void* pUnknown088;
     void* pUnknown090;
     void* pUnknown098;
     void* pUnknown0A0;
     void* pUnknown0A8;
-    void* pUnknown0B0;
-    void* pUnknown0B8;
+    CombatAimController* pUnknown0B0;
+    CombatAimController* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
     void* pUnknown0D0;
-    void* pUnknown0D8;
+    CombatViewController* pUnknown0D8;
     void* pUnknown0E0;
     void* pUnknown0E8;
     void* pUnknown0F0;
-    void* pUnknown0F8;
+    CombatArea* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
-    void* pUnknown118;
-    void* pUnknown120;
+    CombatTargetSelector* pUnknown118;
+    CombatTargetSelector* pUnknown120;
     void* pUnknown128;
     void* pUnknown130;
     void* pUnknown138;
@@ -826,12 +835,13 @@ public:
     void* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
-    void* pUnknown60;
+    CombatBehaviorThread* pUnknown60;
     CombatController* pCombatController;    // +0x68
 
     static CombatController* GetCurrentCombatController();
 };
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void* pUnknown000;
@@ -871,10 +881,10 @@ public:
     void* pUnknown110;
     void* pUnknown118;
     void* pUnknown120;
-    void* pUnknown128;
+    CombatBehaviorThread* pUnknown128;
     void* pUnknown130;
-    void* pUnknown138;
-    void* pUnknown140;
+    CombatBehaviorTreeNode* pUnknown138;
+    CombatBehaviorTreeNode* pUnknown140;
     void* pUnknown148;
     void* pUnknown150;
     CombatBehaviorController* pController;    // +0x158
@@ -907,9 +917,10 @@ float CombatAIFormulas_CalcSprintChargeProbability(Actor* apActor);
 // CombatAIFormulas::CalcDisengageProbability (pack callee name); returns the attacker's combat style float at +0x98.
 float CombatAIFormulas_CalcSideswipeProbability(Actor* apActor);
 
+class CombatTrackTargetAimController;
 class CombatBehaviorContextCloseMovement {
 public:
-    void* pUnknown00;
+    CombatTrackTargetAimController* pUnknown00;
     void* pUnknown08;
 };
 
@@ -3412,7 +3423,7 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* pParent;                  // 10
+	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };
@@ -3536,7 +3547,7 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* pParent;                  // 10
+	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };
@@ -3660,7 +3671,7 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* pParent;                  // 10
+	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };
@@ -3784,7 +3795,7 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* pParent;                  // 10
+	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };
@@ -3908,7 +3919,7 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* pParent;                  // 10
+	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };
@@ -4005,7 +4016,7 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* pParent;                  // 10
+	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };
@@ -4111,7 +4122,7 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* pParent;                  // 10
+	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };
@@ -4372,6 +4383,7 @@ public:
 class BGSLoadFormBuffer;
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -4382,7 +4394,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };
@@ -5113,7 +5125,9 @@ bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, const ScatterKey&
 
 // @f4 0x14085eb20
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCharge_CombatPathingSearchPolicyCharge {
-class CombatNavmeshSearch; class CombatNavmeshSearchNode; class BSFastNavmeshEdgeHandle;
+class CombatNavmeshSearch;
+class CombatNavmeshSearchNode;
+class BSFastNavmeshEdgeHandle;
 template<class T> struct RequestPointer { T* pObject; };
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
@@ -5619,7 +5633,7 @@ public:
     void Setup(CombatNavmeshSearch* apSearch);
 
     CombatNavmeshSearch* pSearch;
-    void* pPath;
+    CombatPathingRequest* pPath;
     bool bUnk10;
     bool bUnk11;
     bool bAllowPartial;
@@ -6941,6 +6955,11 @@ public:
 };
 
 // A behavior that sideswipes a target.  src: RTTI (name); layout src: reasoned
+class CombatPath;
+class CombatDisableAimController;
+class CombatTargetLocationSearch;
+class CombatTargetLocationSearchResult;
+class CombatChargingSearchData;
 class CombatBehaviorSideswipe : public CombatBehaviorBase, public CombatBehaviorEventSink<CombatBehaviorSideswipe, CombatNonSupportContactEvent> {
 public:
     CombatBehaviorSideswipe() : first(0), second(0), third(0), fourth(0), fifth(0), count(0) {}
@@ -6949,11 +6968,11 @@ public:
     void CombatBehaviorSideswipe_Enter();
     void Enter() { CombatBehaviorSideswipe_Enter(); }
 
-    void* first;
-    void* second;
-    void* third;
-    void* fourth;
-    void* fifth;
+    CombatPath* first;
+    CombatDisableAimController* second;
+    CombatTargetLocationSearch* third;
+    CombatTargetLocationSearchResult* fourth;
+    CombatChargingSearchData* fifth;
     uint32_t count;
     uint8_t pad34[4];  // src: reasoned (not set by the constructor)
 };
@@ -7038,6 +7057,8 @@ public:
 };
 
 // A behavior that sprints away.  src: RTTI (name); layout src: reasoned
+class CombatPath;
+class CombatAimController;
 class CombatBehaviorSprintAway : public CombatBehaviorBase, public CombatBehaviorEventSink<CombatBehaviorSprintAway, CombatNonSupportContactEvent> {
 public:
     CombatBehaviorSprintAway() : first(0), second(0) {}
@@ -7046,8 +7067,8 @@ public:
     void CombatBehaviorSprintAway_Enter();
     void Enter() { CombatBehaviorSprintAway_Enter(); }
 
-    void* first;
-    void* second;
+    CombatPath* first;
+    CombatAimController* second;
 };
 
 // A tree node that keeps a behavior object on the thread's stack.  src: RTTI
@@ -7929,6 +7950,11 @@ public:
 };
 
 // A behavior that sideswipes a target.  src: RTTI (name); layout src: reasoned
+class CombatPath;
+class CombatDisableAimController;
+class CombatTargetLocationSearch;
+class CombatTargetLocationSearchResult;
+class CombatChargingSearchData;
 class CombatBehaviorSideswipe : public CombatBehaviorBase, public CombatBehaviorEventSink<CombatBehaviorSideswipe, CombatNonSupportContactEvent> {
 public:
     CombatBehaviorSideswipe() : first(0), second(0), third(0), fourth(0), fifth(0), count(0) {}
@@ -7940,11 +7966,11 @@ public:
     void CombatBehaviorSideswipe_LoadGame(BGSLoadFormBuffer* buffer);
     void LoadGame(BGSLoadFormBuffer* buffer) { CombatBehaviorSideswipe_LoadGame(buffer); }
 
-    void* first;
-    void* second;
-    void* third;
-    void* fourth;
-    void* fifth;
+    CombatPath* first;
+    CombatDisableAimController* second;
+    CombatTargetLocationSearch* third;
+    CombatTargetLocationSearchResult* fourth;
+    CombatChargingSearchData* fifth;
     uint32_t count;
     uint8_t pad34[4];  // src: reasoned (not set by the constructor)
 };
@@ -8503,21 +8529,23 @@ struct SaveWrapper {
     __forceinline ~SaveWrapper() { PathingStreamSaveGame_dtor(this); }
 };
 
+class CombatChargingSearchData;
 class CombatPathingGoalPolicyCharge {
 public:
     uint8_t base[0x30];
-    void* obj;
+    CombatChargingSearchData* obj;
     __forceinline void SaveGame(BGSSaveGameBuffer* buf) const {
         CombatPathingGoalPolicyFindTargetLocation_SaveGame(base, buf);
         CombatObjectT_Save_CombatObject(buf, obj);
     }
 };
 
+class CombatTargetLocationSearch;
 class CombatPathingSearchPolicyCharge {
 public:
     uint8_t base[0x18];
-    void* obj1;
-    void* obj2;
+    CombatTargetLocationSearch* obj1;
+    CombatChargingSearchData* obj2;
     __forceinline void SaveGame(BGSSaveGameBuffer* buf) const {
         CombatPathingSearchPolicyStandard_SaveGame(base, buf);
         CombatObjectT_Save_CombatObject(buf, obj1);

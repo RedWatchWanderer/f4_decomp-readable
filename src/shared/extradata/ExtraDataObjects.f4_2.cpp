@@ -54,6 +54,7 @@ struct BSTArray {
 };
 
 // The limbs cut off an actor.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class TESForm;
 class ExtraDismemberedLimbs : public BSExtraData {
 public:
     ExtraDismemberedLimbs();
@@ -62,7 +63,7 @@ public:
     uint32_t limbs;
     bool processed;
     BSTArray data;
-    void* weapon;
+    TESForm* weapon;
     int64_t formID;
 };
 
@@ -126,12 +127,13 @@ struct DismemberedLimb {
         MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), memory, false);
     }
 };
+class TESForm;
 class ExtraDismemberedLimbs : public BSExtraData {
 public:
     unsigned short sLimbs, AppliedTo3D;
     bool bEaten;
     LimbArray<DismemberedLimb*> DismemberedLimbs;
-    void* pDeathObject;
+    TESForm* pDeathObject;
     int eCauseofDeath, eLastHitLimb;
     virtual ~ExtraDismemberedLimbs();
 };
@@ -266,13 +268,14 @@ namespace BGSBodyPartDefs {
 enum LIMB_ENUM {};
 }
 
+class TESForm;
 class ExtraDismemberedLimbs : public BSExtraData {
 public:
   unsigned short sLimbs;
   unsigned short AppliedTo3D;
   bool bEaten;
   BSTArray<DismemberedLimb *> DismemberedLimbs;
-  void *pDeathObject;
+  TESForm* pDeathObject;
   int eCauseofDeath;
   int eLastHitLimb;
 
@@ -1097,12 +1100,13 @@ public:
 };
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pAllocator(nullptr), data(nullptr), capacity(0) {}
     void Deallocate();
 
-    void* pAllocator;
+    ScrapHeap* pAllocator;
     void* data;
     uint32_t capacity;
 };
@@ -1385,13 +1389,15 @@ extern const char str_empty[];
 
 
 // src: PC_PDB_2019 SimpleAnimationGraphManagerHolder
+class BSAnimationGraphManager;
+class SimpleAnimationGraphManagerLoadingTask;
 class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
 protected:
     bool CreateBackgroundSimpleManager(const BSScrapArray<BSStaticStringT<260> >& arFiles, IO_TASK_PRIORITY aePriority);
 
 public:
-    void* spAnimationGraphManager;
-    void* spLoadingTask;
+    BSAnimationGraphManager* spAnimationGraphManager;
+    SimpleAnimationGraphManagerLoadingTask* spLoadingTask;
 };
 
 // src: PC_PDB_2019 ExtraAnimGraphPreload
@@ -1483,6 +1489,7 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
 
 // src: PC_PDB_2019 (class name)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : allocator(0), data(0), capacity(0) {}
@@ -1490,7 +1497,7 @@ public:
     // src: PC_PDB_2019 0x141b114b0
     void Deallocate();
 
-    void* allocator;  // src: reasoned name
+    ScrapHeap* allocator;  // src: reasoned name
     void* data;
     uint32_t capacity;
 };

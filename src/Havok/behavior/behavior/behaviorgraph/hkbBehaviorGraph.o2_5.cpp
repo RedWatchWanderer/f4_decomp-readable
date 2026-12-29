@@ -52,9 +52,10 @@ public:
     virtual void copyVariableToEnable(hkbSyncVariableSetup& setup, hkbBehaviorGraph& rootBehavior);
 };
 
+class hkbNode;
 struct hkbNodeInfo
 {
-    void* m_nodeTemplate;
+    hkbNode* m_nodeTemplate;
     hkbBindable* m_node;
     hkbBehaviorGraph* m_behavior;
 };

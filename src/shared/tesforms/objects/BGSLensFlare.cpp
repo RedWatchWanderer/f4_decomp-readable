@@ -565,11 +565,12 @@ struct LensFlareSpriteArray {
 };
 
 // src: PDB 1.10.155 - TESForm, the fields a lens flare form touches
+class TESFileArray;
 struct TESForm {
     __forceinline TESForm() { TESForm_ctor(this); }
 
     const void* __vftable;                 // 0x00
-    void* SourceFiles;                     // 0x08  TESFileContainer
+    TESFileArray* SourceFiles;                     // 0x08  TESFileContainer
     unsigned int iFormFlags;               // 0x10
     unsigned int iFormID;                  // 0x14
     unsigned short sInGameFormFlags;       // 0x18

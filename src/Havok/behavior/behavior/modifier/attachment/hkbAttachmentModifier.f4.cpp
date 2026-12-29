@@ -282,7 +282,7 @@ public:
 class hkbContext {
 public:
   hkbCharacter *m_character;
-  void *m_nodeToIndexMap;
+  hkbBehaviorGraph* m_nodeToIndexMap;
   hkbBehaviorGraph *m_behavior;
   hkbBehaviorGraph *getBehavior() const { return m_behavior; }
   void sendEventToCharacter(hkbEvent, hkbCharacter *, hkbSymbolIdMap *) const

@@ -132,6 +132,7 @@ struct hknpAabbQuery : public hknpCollisionQuery
     hkAabb m_aabb;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -170,7 +171,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpShapeInstance

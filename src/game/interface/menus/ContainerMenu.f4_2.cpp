@@ -348,12 +348,13 @@ struct InventoryUserUIInterfaceEntry {
     BSTSmallArray<uint32_t, 2> stackIndex;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}
     void Deallocate();
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* data;
     uint32_t capacity;
 };
@@ -660,13 +661,14 @@ namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Clear_
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void* GetBuffer() const { return pData; }
     void Deallocate();
 
-    void* pScrapHeap;       // 00
+    ScrapHeap* pScrapHeap;       // 00
     void* pData;            // 08
     unsigned int uiCapacity;// 10
 };

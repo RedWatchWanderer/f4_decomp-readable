@@ -1267,6 +1267,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes; AsReference in virtual slots 0x32 and 0x33)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -1289,7 +1290,7 @@ public:
 
     static TESForm* GetFormByNumericID(uint32_t auiFormID);  // src: PC_PDB_2019 0x140152c90
 
-    void* pSourceFiles;         // 08
+    TESFileArray* pSourceFiles;         // 08
     uint32_t uiFormFlags;       // 10
     uint32_t uiFormID;          // 14
     uint16_t usInGameFormFlags; // 18

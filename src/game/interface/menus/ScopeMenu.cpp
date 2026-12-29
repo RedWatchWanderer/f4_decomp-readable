@@ -363,11 +363,12 @@ public:
   Value menuObj;
   char gameMenuData[0xa0];
 };
+class BSInputEnableLayer;
 class ScopeMenu : public IMenu {
 public:
   virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &) throw();
   FadeCallback *spFadeCallback;
-  void *spInputLayer;
+  BSInputEnableLayer* spInputLayer;
   ImageSpaceModifierInstance *spImageSpaceMod;
   bool bWasIn3rdPerson;
 };

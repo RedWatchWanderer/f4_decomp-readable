@@ -778,6 +778,7 @@ float CombatInventoryItemRanged::CalculateScore(CombatController* apCombatContro
 // @f4 0x14104ef00
 namespace ns_CombatInventoryItemThrown_CheckBusy {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -785,7 +786,7 @@ public:
     // Form flag 0x20 marks a deleted form.
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -1067,6 +1068,7 @@ bool CombatInventoryItemThrown::CheckBusy(CombatController* apCombatController) 
 // @f4 0x14104f360
 namespace ns_CombatInventoryItemShield_CalculateScore_BGSObjectInstanceT {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -1074,7 +1076,7 @@ public:
     // Form flag 0x20 marks a deleted form.
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2753,12 +2755,13 @@ public:
     const BGSEquipSlot* pEquipSlot;
     char itemState[0x38 - 0x30];
 };
+class EffectItem;
 class CombatInventoryItemMagic : public CombatInventoryItem {
 public:
     // vtable slot 22 (call [rax + 0xb0]); the other slots are placeholders
     virtual const MagicItem* GetMagicItem() const;
     virtual bool GetResource(CombatController* apCombatController, CombatInventoryItemResource& arResource) const;
-    void* pEffect;
+    EffectItem* pEffect;
     float fDuration, fMagnitude, fCost;
 };
 

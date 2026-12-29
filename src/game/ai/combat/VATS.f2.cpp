@@ -1648,16 +1648,18 @@ public:
     CAM_ACTION eAction;
 };
 
+class NiAVObject;
+class SpellItem;
 class VATSCommand {
 public:
     uint32_t uiRefCount;
     ActionPoints::Action eAction;
     unsigned int hTarget;
     int32_t eLimb;
-    void* spAimAtObj;
+    NiAVObject* spAimAtObj;
     uint64_t unk18;
     uint64_t hitData[28];
-    void* pMeleeImpactEffect;
+    SpellItem* pMeleeImpactEffect;
     float fActionPointCost;
     float fMinActionTime;
     float fActionExecuteDelay;

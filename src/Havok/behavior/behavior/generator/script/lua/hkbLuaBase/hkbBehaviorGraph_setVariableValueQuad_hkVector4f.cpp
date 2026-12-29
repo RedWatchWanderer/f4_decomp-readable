@@ -51,6 +51,7 @@ public:
 };
 
 // Member names and extents follow the executable's class reflection.
+class hkPseudoRandomGenerator;
 class hkbBehaviorGraph : public hkbGenerator
 {
 public:
@@ -61,7 +62,7 @@ public:
     hkArray<hkUint16> m_uniqueIdPool;
     void* m_idToStateMachineTemplateMap;
     hkArray<int> m_mirroredExternalIdMap;
-    void* m_pseudoRandomGenerator;
+    hkPseudoRandomGenerator* m_pseudoRandomGenerator;
     hkRefPtr<hkbGenerator> m_rootGenerator;
     hkRefPtr<hkbBehaviorGraphData> m_data;
     const hkbBehaviorGraph* m_template;

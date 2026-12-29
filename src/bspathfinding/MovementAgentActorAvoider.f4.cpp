@@ -462,8 +462,9 @@ public:
     uint32_t GetSize() const { return this->size; }
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 template <class T, class Allocator, unsigned int N>

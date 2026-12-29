@@ -100,9 +100,10 @@ public:
   hkArray<short> m_parentIndices;
   hkArray<hkaBone> m_bones;
 };
+class hknpPhysicsSystemData;
 class hknpRagdoll : public hkReferencedObject {
 public:
-  void *m_data;
+  hknpPhysicsSystemData* m_data;
   hknpWorld *m_world;
   hkArray<unsigned> m_bodyIds;
   hkArray<ConstraintId> m_constraintIds;

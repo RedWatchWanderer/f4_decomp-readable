@@ -12,9 +12,10 @@ public:
     volatile long m_uiRefCount;   // 08
 };
 class NiObject : public NiRefObject {};
+class NiCamera;
 class NiAccumulator : public NiObject {
 public:
-    void* m_pkCamera;   // 10
+    NiCamera* m_pkCamera;   // 10
 };
 class BSPointerAllocator {
 public:

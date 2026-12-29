@@ -333,18 +333,20 @@ public:
     char padding_3a8[0x3e0 - 0x3a8];
 };
 
+class hkTaskGraph;
+class hkThreadLocalBlockStreamAllocator;
 class hknpSimulationContext
 {
 public:
     void dispatchCommands(hkPrimaryCommandDispatcher* dispatcher);
 
-    void* m_taskGraph;
+    hkTaskGraph* m_taskGraph;
     int m_numCpuThreads;
     int m_numSpuThreads;
     hknpSimulationThreadContext m_threadContexts[12];
     hknpCommandGrid m_commandGrid;
     char m_deferredCommandStream[0x100];
-    void* m_deferredCommandStreamAllocator;
+    hkThreadLocalBlockStreamAllocator* m_deferredCommandStreamAllocator;
 };
 
 // src: PC_PDB_2019 0x141775220

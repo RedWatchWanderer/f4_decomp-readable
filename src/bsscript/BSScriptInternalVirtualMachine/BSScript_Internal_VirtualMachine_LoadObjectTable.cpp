@@ -128,10 +128,11 @@ inline uint32_t CRC(const T& aData, uint32_t aSeed = 0) {
 }
 }
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
     BSTObjectArenaScrapAllocBase();
     ~BSTObjectArenaScrapAllocBase();
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {

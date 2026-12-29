@@ -78,11 +78,12 @@ private:
 
 struct hknpMotionPropertiesId { enum Preset { DYNAMIC = 1 }; };
 
+class hknpShape;
 class hknpBody {
 public:
     hkTransformf m_transform;
     unsigned m_flags, m_collisionFilterInfo;
-    void* m_shape;
+    hknpShape* m_shape;
     hkAabb16 m_aabb;
     hknpBodyId m_id, m_nextAttachedBodyId;
     hknpMotionId m_motionId;

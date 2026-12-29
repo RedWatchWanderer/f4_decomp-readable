@@ -2136,12 +2136,13 @@ public:
 };
 
 // src: modding community form layout
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int uiFormFlags;
     unsigned int uiFormID;
     unsigned short usInGameFormFlags;
@@ -2768,9 +2769,10 @@ extern void BSPathingSolution_dtor(BSPathingSolution *);
 // The location copy and both destructor calls are out of line.
 extern void BSPathingLocation_ctor_2(BSPathingLocation *self, const BSPathingLocation &other);
 extern void BSPathingLocation_dtor(BSPathingLocation *self);
+class MovementMessage;
 struct BSPathingNode {
   BSPathingLocation Location;
-  void *spActionAtNode;
+  MovementMessage* spActionAtNode;
   NiPoint3 Tangent;
 };
 class BSPathingSolution {
@@ -3051,9 +3053,10 @@ struct ScopedLocation {
   }
   ~ScopedLocation() { BSPathingLocation_dtor(&location); }
 };
+class MovementMessage;
 struct BSPathingNode {
   BSPathingLocation Location;
-  void *spActionAtNode;
+  MovementMessage* spActionAtNode;
   NiPoint3 Tangent;
 };
 class BSPathingSolution {

@@ -290,6 +290,7 @@ struct EmitterArray
     BSTArrayBase base;
 };
 
+class NiParticleSystem;
 class NiPSysEmitter
 {
 protected:
@@ -303,7 +304,7 @@ public:
     long refCount;
     const char* name;
     uint32_t order;
-    void* target;
+    NiParticleSystem* target;
     bool active;
     float speed;
     float speedVariation;

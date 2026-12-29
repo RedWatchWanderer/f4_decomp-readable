@@ -455,13 +455,15 @@ public:
   static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 protected:
   NiObjectNET();   // 0x141b97f10
 public:
   void *m_kName;
-  void *m_spControllers;
-  void *m_pExtra;
+  NiTimeController* m_spControllers;
+  NiExtraDataContainer* m_pExtra;
 };
 
 class NiProperty : public NiObjectNET {
@@ -488,10 +490,11 @@ public:
   unsigned char m_ucAlphaTestRef;  // 0x2a
 };
 
+class NiCamera;
 class NiUpdateData {
 public:
   float fTime;
-  void *pCamera;
+  NiCamera* pCamera;
   unsigned int uiFlags, uiRenderObjects, uiFadeNodeDepth;
   NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 };
@@ -572,6 +575,7 @@ struct COORD_DATA {
   char cData[0x48];
 };
 
+class QueuedFile;
 class TESObjectLAND {
 public:
   struct LoadedLandData {
@@ -586,7 +590,7 @@ public:
 
   char pad00[0x30];
   TESObjectCELL *pParentCell;      // 0x30
-  void *spQueuedTextures;          // 0x38
+  QueuedFile* spQueuedTextures;          // 0x38
   LoadedLandData *pLoadedData;     // 0x40
 };
 

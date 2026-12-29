@@ -489,13 +489,14 @@ public:
     virtual hkResult updateCamera(const hkVector4f& from, const hkVector4f& to, const hkVector4f& up, float nearPlane, float farPlane, float fov, const char* name);
 };
 
+class hkProcessHandler;
 class hkProcess
 {
 public:
     virtual void p0();
     char pad08[0x20 - 8];
     hkDebugDisplayHandler* m_displayHandler;    // 0x30 in the object
-    void* m_pad28;
+    hkProcessHandler* m_pad28;
 };
 
 class hkDebugDisplayProcess : public hkReferencedObject, public hkProcess, public hkDebugDisplayHandler
@@ -555,15 +556,18 @@ public:
 };
 
 
+class hkDisplaySerializeIStream;
+class hkDisplaySerializeOStream;
+class hkProcessHandler;
 class hkProcess
 {
 public:
     virtual ~hkProcess();
     bool m_selectable;
-    void* m_inStream;
-    void* m_outStream;
+    hkDisplaySerializeIStream* m_inStream;
+    hkDisplaySerializeOStream* m_outStream;
     hkDebugDisplayHandler* m_displayHandler;
-    void* m_processHandler;
+    hkProcessHandler* m_processHandler;
 };
 
 class hkDebugDisplayProcess : public hkReferencedObject, public hkProcess, public hkDebugDisplayHandler
@@ -712,13 +716,14 @@ public:
     virtual hkResult displayTriangle2d(const hkVector4f& a, const hkVector4f& b, const hkVector4f& c, unsigned int color, int id, int tag);
 };
 
+class hkProcessHandler;
 class hkProcess
 {
 public:
     virtual void p0();
     char pad08[0x20 - 8];
     hkDebugDisplayHandler* m_displayHandler;    // 0x30 in the object
-    void* m_pad28;
+    hkProcessHandler* m_pad28;
 };
 
 class hkDebugDisplayProcess : public hkReferencedObject, public hkProcess, public hkDebugDisplayHandler
@@ -768,14 +773,17 @@ public:
     virtual hkResult displayText2d(const char* text, const hkVector4f& pos, float sizeScale, unsigned int color, int id, int tag);
 };
 
+class hkDisplaySerializeIStream;
+class hkDisplaySerializeOStream;
+class hkProcessHandler;
 class hkProcess {
 public:
     virtual ~hkProcess();
     void* m_inStream;
-    void* m_outStream;
-    void* m_processContext;
+    hkDisplaySerializeIStream* m_outStream;
+    hkDisplaySerializeOStream* m_processContext;
     hkDebugDisplayHandler* m_displayHandler;
-    void* m_objectSerializer;
+    hkProcessHandler* m_objectSerializer;
 };
 
 class hkDebugDisplayProcess : public hkReferencedObject, public hkProcess, public hkDebugDisplayHandler {
@@ -823,16 +831,19 @@ public:
     virtual hkResult displayText(const char* text, unsigned int color, int id, int tag);
 };
 
+class hkDisplaySerializeIStream;
+class hkDisplaySerializeOStream;
+class hkProcessHandler;
 class hkProcess
 {
 public:
     virtual ~hkProcess();
 
     void* m_inStream;
-    void* m_outStream;
-    void* m_processHandler;
+    hkDisplaySerializeIStream* m_outStream;
+    hkDisplaySerializeOStream* m_processHandler;
     hkDebugDisplayHandler* m_displayHandler;
-    void* m_unk28;
+    hkProcessHandler* m_unk28;
 };
 
 class hkDebugDisplayProcess : public hkReferencedObject, public hkProcess, public hkDebugDisplayHandler
@@ -1048,16 +1059,19 @@ public:
 };
 
 
+class hkDisplaySerializeIStream;
+class hkDisplaySerializeOStream;
+class hkProcessHandler;
 class hkProcess
 {
 public:
     virtual ~hkProcess();
 
     void* unk08;
-    void* m_inStream;
-    void* m_outStream;
+    hkDisplaySerializeIStream* m_inStream;
+    hkDisplaySerializeOStream* m_outStream;
     hkDebugDisplayHandler* m_displayHandler;
-    void* m_processHandler;
+    hkProcessHandler* m_processHandler;
 };
 
 class hkDebugDisplayProcess : public hkReferencedObject, public hkProcess, public hkDebugDisplayHandler

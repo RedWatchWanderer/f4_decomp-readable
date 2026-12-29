@@ -54,6 +54,7 @@ enum CONDITION_PARAM_TYPE {
 class TESFile;
 
 
+class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
     virtual void InitializeData();
@@ -81,7 +82,7 @@ public:
     static void AddCompileIndex(uint32_t& arFormID, TESFile* apFile);
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

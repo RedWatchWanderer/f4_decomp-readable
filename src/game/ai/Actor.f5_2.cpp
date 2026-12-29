@@ -46,10 +46,11 @@
 namespace ns_Actor_CanRun {
 class ActorValueInfo;
 class ActorValue { public: ActorValueInfo* unk00; ActorValueInfo* unk08; };
+class BSExtraData;
 class BaseExtraList {
 public:
     bool HasExtra(uint8_t type) const;
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pPresenceBitfield;
 };
@@ -1636,10 +1637,11 @@ public:
     char pad_0020[0x12];
     unsigned short usSubtype; // 0x32: DIALOGUE_DATA subtype
 };
+class TESGlobal;
 class TESTopicInfo : public TESForm {
 public:
     TESTopic* pParentTopic;
-    void* pResetGlobal;
+    TESGlobal* pResetGlobal;
     char objConditions[0x10];
     unsigned short iInfoIndex;
     unsigned char ucSubtitlePriority; // 0x42
@@ -1661,16 +1663,18 @@ public:
     float fValue;
 };
 
+class BGSKeyword;
 class DialogueResponse {
 public:
     BSFixedStringCS cText;
-    void* pAnimFaceArchType;
+    BGSKeyword* pAnimFaceArchType;
     unsigned short uiPercent;
     BSFixedString strVoice;    // 0x18
     TESIdleForm* pSpeakerIdle; // 0x20
 };
 class DialogueItem;
 extern void DialogueItem_dtor(DialogueItem* self); // ~DialogueItem
+class TESQuest;
 class DialogueItem {
 public:
     ~DialogueItem() { DialogueItem_dtor(this); }
@@ -1678,7 +1682,7 @@ public:
     char lResponses[0x18];
     TESTopicInfo* pInfo; // 0x18
     TESTopic* pTopic;    // 0x20
-    void* pQuest;
+    TESQuest* pQuest;
     char pad_0030[8];
     unsigned int CurrentResponse;
     bool bEndResponse; // 0x3c
@@ -2418,7 +2422,7 @@ extern float fElevatorFadeStartTime_uValue_str;
 
 class ActorValue {
 public:
-  void *pad0;
+  ActorValueInfo* pad0;
   ActorValueInfo *actionPoints;
   char pad1[0xd8 - 0x10];
   ActorValueInfo *health;
@@ -2560,6 +2564,7 @@ public:
   TESActorBaseData ActorData;
 };
 
+class TESFileArray;
 class TESForm {
 public:
   virtual void FormMethod0();
@@ -2636,7 +2641,7 @@ public:
   virtual void FormMethod71();
   virtual void FormMethod72();
   virtual void FormMethod73();
-  void *pSourceFiles;
+  TESFileArray* pSourceFiles;
   unsigned uiFormFlags;
   unsigned uiFormID;
   unsigned short usInGameFormFlags;
@@ -4805,12 +4810,13 @@ struct DamageImpactData {
     NiPoint3A kLocation, kNormal, kVelocity;
     NiPointer<bhkNPCollisionObject> spColObj;
 };
+class BGSArtObject;
 struct PART_DATA {
     char debris[0x4c];
     NiPoint3 kGoreTranslate, kGoreRotate;
     void *impactDataSets[3];
     ActorValueInfo *pActorValue;
-    void *pArtObject;
+    BGSArtObject* pArtObject;
     float fExplosionSpecialDebrisScale;
     unsigned char cFlags, cType;
     unsigned char chancesAndCounts[10];

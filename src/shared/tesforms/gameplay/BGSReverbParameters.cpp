@@ -1016,10 +1016,11 @@ extern void* MemoryManager_Allocate(void* apBuffer, unsigned int auiSize, unsign
 extern void TESForm_ctor(void* apForm);
 
 // src: PDB 1.10.155 - BGSReverbParameters layout (0x40 bytes total)
+class TESFileArray;
 struct BGSReverbParameters
 {
     void* __vftable;              // 0x00
-    void* pad_08;                 // 0x08
+    TESFileArray* pad_08;                 // 0x08
     unsigned int pad_10;          // 0x10
     unsigned int pad_14;          // 0x14
     unsigned short pad_18;        // 0x18

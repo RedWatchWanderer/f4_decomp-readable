@@ -27,12 +27,13 @@ public:
 };
 
 // src: RTTI (class name)
+class ScrapHeap;
 class NavMeshSearchMultipleGoals : public NavMeshSearchBase_BSNavmeshSearch_ctor
 {
 public:
     NavMeshSearchMultipleGoals() throw();
 
-    void* GoalNodeKeys_pScrapHeap;                 // 0x1b8
+    ScrapHeap* GoalNodeKeys_pScrapHeap;                 // 0x1b8
     void* GoalNodeKeys_pBuffer;                 // 0x1c0
     uint32_t GoalNodeKeys_uiAllocSize;              // 0x1c8
     GoalSet_BSTArrayBase_ctor goals;    // 0x1d0

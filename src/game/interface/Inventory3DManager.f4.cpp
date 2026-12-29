@@ -829,12 +829,13 @@ struct LocationRotationInterpStandIn
     uint64_t unk40;
 };
 
+class NiCamera;
 struct LoadedInventoryModel : public BaseLoadedInventoryModel
 {
     LocationRotationInterpStandIn LocationRotationInterp;
     NiNode* pLightOffsetNode;
     uint64_t ItemHash;
-    void* pRenderCamera;
+    NiCamera* pRenderCamera;
 };
 
 
@@ -980,9 +981,10 @@ struct Closure {
   ScatterTable &objsToIgnore;
 };
 
+class TESBoundObject;
 struct LoadedInventoryModel {
   TESForm *spItemBase;
-  void *pModelObj;
+  TESBoundObject* pModelObj;
   NiAVObject *spModel;
   char renderState[136];
 };
@@ -1076,11 +1078,12 @@ class BGSMaterialSwap;
 class TESObjectREFR;
 class QueuedFile;
 
+class BGSTransform;
 class BGSPreviewTransform
 {
 public:
     void* pTransform;
-    void* pTransformData;
+    BGSTransform* pTransformData;
 };
 
 class BGSModelMaterialSwap;
@@ -1132,6 +1135,7 @@ public:
     BSTScatterTableBase_MaterialSwap materialSwapTable;
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -1159,7 +1163,7 @@ public:
     void SetTemporary();
     unsigned int GetFormID() const { return iFormID; }
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -1176,7 +1180,7 @@ public:
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    void* pPreviewTransformData;
+    BGSTransform* pPreviewTransformData;
     uint64_t SoundTagComponent;
 };
 
@@ -3113,9 +3117,10 @@ public:
   virtual void DetachChild(NiAVObject *child);
 };
 
+class NiCamera;
 struct NiUpdateData {
   float time;
-  void *a;
+  NiCamera* a;
   void *b;
   unsigned flags;
   NiUpdateData() : time(0), a(0), b(0), flags(0) {}
@@ -4502,10 +4507,11 @@ void BSTArray<TextureHandleEntry, BSTSmallArrayHeapAllocator<24> >::DestructItem
 
 // @f4 0x141294ee0
 namespace ns_BSTArray_LoadedInventoryModel_BSTArrayHeapAllocator_DestructItems {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned iFormFlags, iFormID;
     unsigned short sInGameFormFlags;
     unsigned char cFormType;

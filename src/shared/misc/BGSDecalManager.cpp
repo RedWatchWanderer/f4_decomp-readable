@@ -1665,13 +1665,14 @@ void BGSDecalManager_QueueSkinnedDecal(__int64 obj, __int64 obj2, __int64 obj3)
 
 // @f4 0x140182880
 namespace ns_BGSDecalManager_UpdateDecalNodeA {
+class NiNode;
 class BGSDecalNode : public NiRefObject
 {
 public:
     uint64_t m_kName_pData;
     uint64_t m_spControllers_m_pObject;
     uint64_t pExtra;
-    void* pParent;
+    NiNode* pParent;
 };
 
 
@@ -5025,12 +5026,13 @@ public:
     BSTempEffectParticle* ptr;
 };
 
+class BGSImpactData;
 class BGSDecalEmitter
 {
 public:
     int iDecalsToEmit;
     bool bFinished;
-    void* pDecalImpactData;
+    BGSImpactData* pDecalImpactData;
     NiPointer spParticleData;
 };
 

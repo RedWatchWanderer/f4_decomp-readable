@@ -128,14 +128,15 @@ public:
     hkcdPlanarEntityDebugger* m_debugger;
 };
 
+class hkcdPlanarGeometryPolygonCollection;
 class hkcdPlanarGeometry : public hkcdPlanarEntity
 {
 public:
     hkcdPlanarGeometry(hkcdPlanarGeometryPlanesCollection* planesCollection, int initialPolyCapacity,
                        hkcdPlanarEntityDebugger* debugger);
 
-    void* m_unk18;
-    void* m_unk20;
+    hkcdPlanarGeometryPlanesCollection* m_unk18;
+    hkcdPlanarGeometryPolygonCollection* m_unk20;
     void* m_unk28;
 };
 
@@ -320,8 +321,8 @@ class hkcdConvexCellsTree3D;
 class hkcdPlanarCsgOperand {
 public:
     hkReferencedObject base;
-    void* m_geometry;
-    void* m_danglingGeometry;
+    hkcdPlanarGeometry* m_geometry;
+    hkcdPlanarGeometry* m_danglingGeometry;
     hkcdPlanarSolid* m_solid;
     char m_geomSources[16];
     hkcdConvexCellsTree3D* m_regions;
@@ -1770,6 +1771,8 @@ struct hkcdPlanarGeometryPolygonCollection
 
 
 
+class hkcdPlanarEntityDebugger;
+class hkcdPlanarGeometryPlanesCollection;
 struct hkcdPlanarSolid
 {
     struct NodeIdDiscriminant
@@ -1828,9 +1831,9 @@ protected:
 private:
     void* m_field00;
     void* m_field08;
-    void* m_field10;
+    hkcdPlanarEntityDebugger* m_field10;
     void* m_field18;
-    void* m_field20;
+    hkcdPlanarGeometryPlanesCollection* m_field20;
     NodeHandle m_nodeId;
 };
 

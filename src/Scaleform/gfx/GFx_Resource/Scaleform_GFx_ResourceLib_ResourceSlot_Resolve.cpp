@@ -2,9 +2,10 @@
 #include <intrin.h>
 
 // Win32 (declared by hand: the build has no Windows SDK headers)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;

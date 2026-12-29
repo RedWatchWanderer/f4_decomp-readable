@@ -16,6 +16,7 @@ public:
     void QueueChildData(QueuedFile* apFile, unsigned int aPriority) const;
 };
 // Slots without a known name are placeholders.
+class TESFileArray;
 class TESForm
 {
 public:
@@ -94,7 +95,7 @@ public:
     virtual void UnknownVirtual238();
     virtual void UnknownVirtual240();
     virtual void UnknownVirtual248();
-    void* pUnknown08;   // meaning unknown
+    TESFileArray* pUnknown08;   // meaning unknown
     unsigned int uiUnknown10;   // meaning unknown
     unsigned int uiUnknown14;   // meaning unknown
     unsigned long long uiUnknown18;   // meaning unknown

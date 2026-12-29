@@ -1874,9 +1874,10 @@ struct ObjectInstance {
     RefCounted* refCounted;
 };
 
+class ActorValueInfo;
 struct ActorValue {
     uint8_t unk00[0x190];
-    void* pPOWER_ARMOR_BATTERY;
+    ActorValueInfo* pPOWER_ARMOR_BATTERY;
 };
 
 struct PowerArmorComponent {
@@ -1884,6 +1885,7 @@ struct PowerArmorComponent {
     virtual float SetValue(void* value);
 };
 
+class AIProcess;
 struct Actor {
     virtual void Unk000() = 0; virtual void GetFormComponentType() = 0; virtual void InitializeDataComponent() = 0; virtual void ClearDataComponent() = 0;
     virtual void InitComponent() = 0; virtual void Unk028() = 0; virtual void Unk030() = 0; virtual void InitializeData() = 0;
@@ -1942,7 +1944,7 @@ struct Actor {
     uint8_t unk60[0xd4];
     uint32_t flags134;
     uint8_t pad138[0x1c8];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern Actor* pPlayer_2;

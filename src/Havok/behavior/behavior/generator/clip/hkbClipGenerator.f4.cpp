@@ -126,13 +126,14 @@ public:
     int m_capacityAndFlags;
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
     HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 // A translation, rotation and scale.  src: modding community (Buffout 4 PDB)
@@ -349,13 +350,14 @@ public:
     int m_capacityAndFlags;
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
     HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 // A translation, rotation and scale.  src: modding community (Buffout 4 PDB)
@@ -472,9 +474,10 @@ class hkbGeneratorPartitionInfo {
 public:
     hkbGeneratorPartitionInfo();
 };
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
     hkbGeneratorPartitionInfo m_partitionInfo;
-    void* m_syncInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
     void* m_runtimeState;
 protected:
     hkbGenerator(const hkbGenerator& src) : hkbNode(src), m_syncInfo(0) {}
@@ -652,6 +655,7 @@ struct hkbClipGeneratorUtils {
         hkbGeneratorOutput& output);
 };
 
+class hkaDefaultAnimationControlMapperData;
 class hkbClipGenerator {
 public:
     virtual ~hkbClipGenerator();
@@ -662,7 +666,7 @@ public:
     unsigned char padc0[0x10];
     hkaAnimationControl* m_animationControl; // +0xd0
     unsigned char padd8[0x08];
-    void* m_mapperData;               // +0xe0
+    hkaDefaultAnimationControlMapperData* m_mapperData;               // +0xe0
     unsigned char pade8[0x58];
     float m_localTime;                // +0x140
 };
@@ -953,6 +957,7 @@ class hkaDefaultAnimationControlMapperData : public hkReferencedObject {
 public:
     const hkaSkeletonMapper *m_mapper;
 };
+class hkbClipTriggerArray;
 class hkbClipGenerator {
     char m_generatorData[0xa4];
     float m_cropStartAmountLocalTime, m_cropEndAmountLocalTime;
@@ -961,7 +966,7 @@ class hkbClipGenerator {
     signed char m_mode, m_flags;
     char m_animDatas[16];
     hkaDefaultAnimationControl *m_animationControl;
-    void *m_originalTriggers;
+    hkbClipTriggerArray* m_originalTriggers;
     hkaDefaultAnimationControlMapperData *m_mapperData;
     char m_playbackState[0x150-0xe8];
     hkBool m_atEnd;
@@ -1003,6 +1008,7 @@ class hkbBindable : public hkReferencedObject
     char m_bindingData[0x20];
 };
 
+class hkbNodeInfo;
 class hkbNode : public hkbBindable
 {
 public:
@@ -1013,7 +1019,7 @@ public:
     hkUint16 m_id;
     hkEnum<CloneState, hkInt8> m_cloneState;
     hkUint8 m_nodeType;
-    void* m_cloneInfo;
+    hkbNodeInfo* m_cloneInfo;
 };
 
 class hkbGenerator : public hkbNode

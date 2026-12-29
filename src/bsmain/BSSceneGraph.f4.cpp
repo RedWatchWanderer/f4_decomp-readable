@@ -112,6 +112,7 @@ public:
 };
 
 
+class NiCollisionObject;
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -120,7 +121,7 @@ public:
     NiTransform m_kWorld;            // 0x70
     NiBound m_kWorldBound;           // 0xB0
     NiTransform m_kPreviousWorld;    // 0xC0
-    void* m_spCollisionObject;       // 0x100
+    NiCollisionObject* m_spCollisionObject;       // 0x100
     NiTFlags<uint64_t, NiAVObject> m_uFlags;   // 0x108
     uint64_t m_uiUserData;           // 0x110
     float m_fFadeAmount;             // 0x118

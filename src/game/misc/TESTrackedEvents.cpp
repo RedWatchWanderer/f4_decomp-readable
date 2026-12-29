@@ -4230,10 +4230,11 @@ struct TESFurniture
 
 // BGSConstructibleObject recipe with created item at offset 0x60.
 // src: PDB 1.10.155
+class TESForm;
 struct BGSConstructibleObject
 {
     char reserved[0x60];
-    void* pCreatedItem;
+    TESForm* pCreatedItem;
 };
 
 // BGSKeywordForm has its keyword form base at offset 0x08.

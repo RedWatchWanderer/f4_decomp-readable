@@ -2645,11 +2645,12 @@ class Base
 {
 };
 
+class ActorValueInfo;
 class ActorValue : public Base
 {
 public:
     char pad[0x400];
-    void* pWORKSHOP_POWER_CONNECTION;
+    ActorValueInfo* pWORKSHOP_POWER_CONNECTION;
 };
 
 

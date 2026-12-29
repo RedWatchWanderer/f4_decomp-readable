@@ -364,6 +364,7 @@ public:
 };
 
 // src: RTTI (class name)
+class BGSMusicType;
 class TESRegionDataSound : public TESRegionData_ctor_2_
 {
 public:

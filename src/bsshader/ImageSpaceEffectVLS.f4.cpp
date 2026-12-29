@@ -13,10 +13,11 @@ class ImageSpaceManager;
 struct EffectDesc;
 class ImageSpaceTexture;
 void ImageSpaceTexture_dtor(ImageSpaceTexture*);
+class NiTexture;
 class ImageSpaceTexture {
 public:
     bool forceAniso;
-    void* texture;
+    NiTexture* texture;
     int32_t renderTarget, depthBuffer, stencilBuffer;
     uint32_t filterMode, clampMode;
     bool acquiredTarget;
@@ -180,6 +181,7 @@ protected:
 };
 
 // src: PC_PDB_2019 (class name)
+class NiTexture;
 class ImageSpaceTexture {
 public:
     ImageSpaceTexture()
@@ -190,7 +192,7 @@ public:
     static void* operator new(size_t size);
 
     bool bIsRenderTarget;
-    void* pTexture;
+    NiTexture* pTexture;
     int iRenderTarget;
     int iDepthTarget;
     int iStencilTarget;
@@ -331,6 +333,7 @@ namespace BSGraphics {
 }
 
 // src: PC_PDB_2019 (class name)
+class NiTexture;
 class ImageSpaceTexture {
 public:
     ImageSpaceTexture()
@@ -343,7 +346,7 @@ public:
     void SetTextureDepthBuffer(int aiTarget);
 
     bool bIsRenderTarget;
-    void* pTexture;
+    NiTexture* pTexture;
     int iRenderTarget;
     int iDepthTarget;
     int iStencilTarget;

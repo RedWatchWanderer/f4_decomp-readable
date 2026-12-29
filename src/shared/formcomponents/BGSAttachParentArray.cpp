@@ -374,11 +374,12 @@ public:
 };
 } // namespace BSStreamer
 
+class TESFileArray;
 class TESForm
 {
 public:
     void* pVftable;                  // 0x00
-    void* SourceFiles;               // 0x08
+    TESFileArray* SourceFiles;               // 0x08
     unsigned int iFormFlags;         // 0x10
     unsigned int iFormID;            // 0x14
     unsigned short sInGameFormFlags; // 0x18

@@ -86,6 +86,7 @@ struct hkArrayChar {
     hkArrayChar() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000u) {}
 };
 
+class hkGeometry;
 class hkDisplayGeometry {
 public:
     hkDisplayGeometry() {
@@ -101,7 +102,7 @@ public:
 
     unsigned int m_field8;
     char m_pad0c[4];
-    void* m_field10;
+    hkGeometry* m_field10;
     char m_pad18[8];
     hkTransformf m_transform;
     unsigned int m_field60;

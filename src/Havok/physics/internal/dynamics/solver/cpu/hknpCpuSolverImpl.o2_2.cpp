@@ -113,10 +113,11 @@ class hknpDeactivationManager;
 
 // The world object the thread context points at; only the two members this
 // path reads are named.
+class hknpCollisionCacheManager;
 struct hknpWorld
 {
     unsigned char m_unknown0000[0x1f0];
-    void* m_collisionCacheManager;                       // 0x1f0
+    hknpCollisionCacheManager* m_collisionCacheManager;                       // 0x1f0
     unsigned char m_unknown1f8[0x2a8];
     hknpDeactivationManager* m_deactivationManager;      // 0x4a0
 };

@@ -254,6 +254,7 @@ struct ActionEventNames {
     BSFixedString targetEventName;
 };
 
+class TESIdleForm;
 class BGSActionData : public ActionInput, private ActionEventNames {
 protected:
     BGSActionData(ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action,
@@ -269,7 +270,7 @@ public:
 private:
     uint32_t flags;
     __declspec(align(16)) void* sequence;
-    void* idle;
+    TESIdleForm* idle;
     uint32_t result;
     unsigned char actionState[4];
     uint32_t state;
@@ -502,6 +503,7 @@ enum ENUM_FORM_ID
     IDLM = 0x31 // idle marker
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -523,7 +525,7 @@ public:
     virtual TESObjectREFR* IsReference();             // slot 51: a reference returns itself, other forms none
     virtual const TESObjectREFR* IsReference() const; // slot 50
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -665,6 +667,7 @@ public:
 
 // What an action produced: the animation events to send and the idle sequence chosen (member names as in the modding
 // community's Skyrim layout, which this one extends).
+class TESIdleForm;
 class ActionOutput
 {
 public:
@@ -673,8 +676,8 @@ public:
     BSFixedString kAnimEvent;
     BSFixedString kTargetAnimEvent;
     unsigned int eResult;
-    void* pSequence;
-    void* pAnimObjIdle;
+    TESIdleForm* pSequence;
+    TESIdleForm* pAnimObjIdle;
     unsigned int uiSequenceIndex;
     unsigned int uiValue2C;
     unsigned int uiValue30;
@@ -1286,7 +1289,7 @@ public:
   char idleTimers[0x3e4 - 0x348];
   float idleTimer;
   char idleSettings[0x410 - 0x3e8];
-  void *currentIdle;
+  TESIdleForm* currentIdle;
   char fileData[8];
   BSFixedString dynamicIdleFilename;
   unsigned idleTarget;
@@ -1305,12 +1308,13 @@ public:
   char targetState[0xbc - 0xb0];
   Handle hTarget;
 };
+class BGSIdleCollection;
 class TESPackage {
 public:
   char formState[0x24];
   unsigned char type;
   char packageData[0x48 - 0x25];
-  void* pIdleCollection;
+  BGSIdleCollection* pIdleCollection;
 };
 struct DialogueState {
   char state[0x40];
@@ -1672,10 +1676,11 @@ public:
     SubgraphHandleArray* pSubGraphHandles;
 };
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
 
     void SetPreloadedFurnitureSubgraph(const Actor& arActorC, ExtraAnimGraphPreload& arPreloadExtra);
@@ -2014,6 +2019,7 @@ unsigned int* AIProcess_GetCurrentFurnitureHandle(void* apProcess, unsigned int*
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
 
 // src: PC_PDB_2019 (AIProcess; only the members used here)
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
@@ -2024,7 +2030,7 @@ public:
 
     bool LoadSubGraphsForLoadGame(Actor& arActor, const BSAnimationGraphManager& arAnimationGraphManagerC);
 
-    void* pMiddleLow;                      // 00  MiddleLowProcessData*
+    MiddleLowProcessData* pMiddleLow;                      // 00  MiddleLowProcessData*
     MiddleHighProcessData* pMiddleHigh;    // 08
 };
 
@@ -2115,6 +2121,7 @@ public:
     char pad00[0x18];
 };
 
+class TESCombatStyle;
 class TESPackage
 {
 public:
@@ -2136,7 +2143,7 @@ public:
     char pad25[0x40 - 0x25];
     PackageTarget* pPackTarget;
     char pad48[0x68 - 0x48];
-    void* pData68;
+    TESCombatStyle* pData68;
     char pad70[0xc0 - 0x70];
     int iProcedureType;
 };
@@ -2437,6 +2444,7 @@ public:
     bool GetCommandWorkshopState() { return Actor_GetCommandState(); }
 };
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
@@ -2453,7 +2461,7 @@ public:
     bool Get574() const { return pHigh && pHigh->b574; }
     bool Get575() const { return pHigh && pHigh->b575; }
 
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;
 };
@@ -2723,10 +2731,12 @@ struct HighProcessData {
     BSTArray<QueuedDialogue *> dialogueQueue;
 };
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess {
 public:
-    void *pMiddleLow;
-    void *pMiddleHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
     HighProcessData *pHigh;
 
     bool ProcessGreet(Actor *apActor, TESTopic *apGreetTopic, TESTopicInfo *apGreetTopicInfo, bool abForceSub, bool abStop, bool abQue, bool abSayCallBack) throw();
@@ -2842,6 +2852,10 @@ struct UnknownBlock100 {
     void* pUnknownF8;
 };
 
+class DetectionEvent;
+class PathingRequest;
+class Crime;
+class TESForm;
 class HighProcessData {
 public:
     UnknownBlock100 Unknown000;
@@ -2871,10 +2885,10 @@ public:
     uint32_t uiUnknown4A8;
     uint32_t uiUnknown4AC;              // +0x4ac
     void* pUnknown4B0;
-    void* pUnknown4B8;
+    DetectionEvent* pUnknown4B8;
     void* pUnknown4C0;
     void* pUnknown4C8;
-    void* pUnknown4D0;
+    PathingRequest* pUnknown4D0;
     void* pUnknown4D8;
     void* pUnknown4E0;
     void* pUnknown4E8;
@@ -2890,9 +2904,9 @@ public:
     void* pUnknown538;
     void* pUnknown540;
     void* pUnknown548;
-    void* pUnknown550;
+    Crime* pUnknown550;
     void* pUnknown558;
-    void* pUnknown560;
+    TESForm* pUnknown560;
     void* pUnknown568;
     void* pUnknown570;
     void* pUnknown578;
@@ -2901,12 +2915,14 @@ public:
     bool bUnknown590;                   // +0x590
 };
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess {
 public:
     bool ActivateLastDoor(Actor* apActor);
 
-    void* pMiddleLow;                   // +0x00
-    void* pMiddleHigh;                  // +0x08
+    MiddleLowProcessData* pMiddleLow;                   // +0x00
+    MiddleHighProcessData* pMiddleHigh;                  // +0x08
     HighProcessData* pHigh;             // +0x10
 };
 
@@ -2978,11 +2994,13 @@ struct HighProcessData
 
 bool BSSoundHandle_IsValid(void* soundHandle);
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess
 {
 public:
-    void* pMiddleLow;
-    void* pMiddleHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;
 
     ActorPackage* GetPackageThatIsRunning();
@@ -3696,6 +3714,7 @@ struct WeaponDrawnFunctor
     bool& rbDrawn;
 };
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
@@ -3714,7 +3733,7 @@ private:
     void StartDeferredKillTimer();
 public:
 
-    void* pMiddleLow;                       // 00
+    MiddleLowProcessData* pMiddleLow;                       // 00
     MiddleHighProcessData* pMiddleHigh;     // 08
     HighProcessData* pHigh;                 // 10
     ActorPackage CurrentPackage;            // 18
@@ -4901,9 +4920,10 @@ struct HighProcessData {
   char movementData[0x589 - 0x274];
   bool bForceRotate;
 };
+class MiddleLowProcessData;
 class AIProcess {
 public:
-  void *pMiddleLow;
+  MiddleLowProcessData* pMiddleLow;
   MiddleHighProcessData *pMiddleHigh;
   HighProcessData *pHigh;
   void ClearAllHeadTrackTargets(Actor *apForActor);
@@ -6229,12 +6249,14 @@ public:
 extern BGSDefaultObjectManager& BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
 
 class HighProcessData;
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess {
 public:
     void PlayTorchUnequip(Actor& arActor, TESBoundObject* apObject);
 
-    void* pMiddleLow;
-    void* pMiddleHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;
 };
 
@@ -6824,6 +6846,8 @@ public:
   Crime *pCrimeToReactTo;
 };
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess {
 public:
   bool EnterCombat(Actor *apActor, Actor *apTarget, Actor *apAlly);
@@ -6832,8 +6856,8 @@ public:
                     bool abForceSub, bool abStop, bool abQue,
                     bool abSayCallBack);
 
-  void *pMiddleLow;
-  void *pMiddleHigh;
+  MiddleLowProcessData* pMiddleLow;
+  MiddleHighProcessData* pMiddleHigh;
   HighProcessData *pHigh;
 
 private:
@@ -7030,6 +7054,7 @@ public:
 
 
 // src: PC_PDB_2019 (TESObjectREFR)
+class TESBoundObject;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle();
@@ -7041,7 +7066,7 @@ public:
     char dataC0[0xc8 - 0xc0];
     float fMarkerRadius;
     NiPoint3A Location;
-    void* pBaseObject;
+    TESBoundObject* pBaseObject;
 };
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -7299,11 +7324,12 @@ public:
 };
 
 // src: PC_PDB_2019 (PackageLocation)
+class TESQuest;
 struct AIWorldLocationContext {
     AIWorldLocationContext(Actor* apActor, ActorPackageData* apData, TESPackage* apPackage);
     Actor* pActor;
     void* pData;
-    void* pTarget;
+    TESQuest* pTarget;
 };
 
 class PackageLocation {
@@ -7325,7 +7351,7 @@ public:
     char data2C[0x38 - 0x2c];
     PackageLocation* pLocation;
     char data40[0x70 - 0x40];
-    void* pTarget;
+    TESQuest* pTarget;
 };
 
 // src: PC_PDB_2019 (MovementControllerNPC interfaces)
@@ -8256,6 +8282,7 @@ struct BSPathingGoal {
     float fGoalRadius;
     float fNormalizedSpeedAtGoal;
 };
+class IMovementParameters;
 class __declspec(novtable) BSPathingRequest {
 public:
     virtual ~BSPathingRequest();
@@ -8266,7 +8293,7 @@ public:
     unsigned __int64 SearchParameters[2];
     BSPathingActorAttributes ActorAttributes;
     unsigned __int64 ActorAvoidanceParameters[4];
-    void* spDefaultParameters;
+    IMovementParameters* spDefaultParameters;
     unsigned __int64 MeanderSettings[3];
     BSTArray<BSPathingStart, BSTArrayHeapAllocator> OptionalStartArray;
     bool bShouldMotionCorrectStartIdle;
@@ -8714,6 +8741,7 @@ struct HighProcessData
 };
 
 // src: PC_PDB_2019 (AIProcess)
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
@@ -8728,7 +8756,7 @@ private:
     void ProcessSleep_High(Actor* apActor);
 
 public:
-    void* pMiddleLow;                    // 0x0
+    MiddleLowProcessData* pMiddleLow;                    // 0x0
     MiddleHighProcessData* pMiddleHigh;  // 0x8
     HighProcessData* pHigh;              // 0x10
     unsigned char pad_018[0xa4];
@@ -9612,10 +9640,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   unsigned short formInfo;
@@ -9756,9 +9785,10 @@ struct HighProcessData {
   char movementData[0x589 - 0x274];
   bool bForceRotate;
 };
+class MiddleLowProcessData;
 class AIProcess {
 public:
-  void *pMiddleLow;
+  MiddleLowProcessData* pMiddleLow;
   MiddleHighProcessData *pMiddleHigh;
   HighProcessData *pHigh;
   void ClearAllHeadTrackTargets(Actor *apForActor);

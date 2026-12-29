@@ -279,8 +279,8 @@ public:
 
     unsigned int iResult;
     unsigned int unknown03c;
-    void* pSequence;
-    void* pAnimObjIdle;
+    TESIdleForm* pSequence;
+    TESIdleForm* pAnimObjIdle;
     unsigned int uiSequenceIndex;
     unsigned int unknown054;
     unsigned int uiFlags;

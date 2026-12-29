@@ -276,12 +276,14 @@ public:
     }
 };
 
+class TESPackage;
+class TESEscortPackageData;
 class EscortActorPackageData : public ActorPackageData
 {
 public:
     ActorHandle hActor;
-    void* pPackage;
-    const void* pPackageData;
+    TESPackage* pPackage;
+    const TESEscortPackageData* pPackageData;
     ActorHandleList EscortedActors;
 
     void AddEscortedActor(ActorHandle ahActor);

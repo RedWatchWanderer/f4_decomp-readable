@@ -116,6 +116,7 @@ class CombatPathingRequest : public BSPathingRequest {
     bool SkipSmoothing() const { return (Flags >> 18) & 1; }
 };
 
+class CombatNavmeshSearch;
 class CombatPathBuilder {
   public:
     unsigned long long builderState;
@@ -123,7 +124,7 @@ class CombatPathBuilder {
     BSPathingSolution *spSolution;
     BSPathingLocation StartLocation;
     unsigned eState, uiStage;
-    void *spSearch;
+    CombatNavmeshSearch* spSearch;
     unsigned long long NavmeshLock;
     BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> BadLinkArray;
 };

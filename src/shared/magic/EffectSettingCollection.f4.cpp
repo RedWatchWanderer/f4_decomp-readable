@@ -27,7 +27,7 @@ public:
     char baseData[0x68];
     unsigned flags;
     float baseCost;
-    void *associatedItem;
+    TESForm* associatedItem;
     ActorValueInfo *associatedSkill, *resistVariable;
     char effectData[0x3c];
     float secondaryAVWeight;

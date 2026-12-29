@@ -676,6 +676,8 @@ struct TESFileMap
     unsigned int unk2c;
 };
 
+class BSFile;
+class TESObjectCELL;
 class TESFile
 {
 public:
@@ -683,8 +685,8 @@ public:
     TESFile* pThreadSafeParent;         // 0x008
     TESFileMap ThreadSafeFileMap;       // 0x010
     void* spPageCache;                  // 0x040
-    void* m_pLockedFile;                // 0x048
-    void* m_pFile;                      // 0x050
+    BSFile* m_pLockedFile;                // 0x048
+    BSFile* m_pFile;                      // 0x050
     void* pFormUserDataBitArray;        // 0x058
     void* pFormVersionBitArray;         // 0x060
     void* pFormIDBitArray;              // 0x068
@@ -695,7 +697,7 @@ public:
     unsigned int m_firstCellOffset;     // 0x284
     unsigned int m_currCellOffset;      // 0x288
     unsigned int unk28c;                // 0x28c
-    void* m_pCurrCell;                  // 0x290
+    TESObjectCELL* m_pCurrCell;                  // 0x290
     unsigned int m_currRefOffset;       // 0x298
     FORM m_currentform;                 // 0x29c
     unsigned int m_currentchunkID;      // 0x2b4
@@ -1230,10 +1232,11 @@ int DeleteOwnedObjectAndContinue(VisitedOwnedObject* object)
 // @f4 0x140051d40
 namespace ns_BGSMod_Template_lambda_00bed3d4_operator_call {
 struct StatusQueryContext { uint8_t* result; void* subject; };
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

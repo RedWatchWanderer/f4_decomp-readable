@@ -82,6 +82,8 @@ struct BSNonReentrantSpinLock {
 struct TextureUpdateLock : BSSpinLock {
     TextureUpdateLock() { owningThread = 0; lockCount = 0; }
 };
+class TESNPC;
+class NiCamera;
 class BSFaceGenManager : FaceGenSingleton {
 public:
     struct PendingCustomizationData {
@@ -102,12 +104,12 @@ private:
     TextureUpdateLock PendingCustomizationTextureUpdateLock;
     void *pCustomizationBuffer;
     BSFaceGenUtils::FaceGenData OwnCustomizationData;
-    void *pCachedNPC;
+    TESNPC* pCachedNPC;
     BSFaceGenUtils::FaceGenData *spCachedFaceGenData;
     NPCArray CachedNPCsA;
     unsigned uiCurrentPresetPreloading, uiPresetPreloadingPivot, ePendingState;
     bool bEmotions;
-    void *pWorldCamera;
+    NiCamera* pWorldCamera;
     BSFaceGenModelMap ModelMap;
     bool bUseProceduralEyeBlinking;
     unsigned iCycleCtrlID;

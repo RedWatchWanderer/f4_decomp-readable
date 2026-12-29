@@ -72,9 +72,10 @@ struct ObjectstoAcquire {
 
 typedef BSTArray<ObjectstoAcquire, BSScrapArrayAllocator> AcquireArray;
 extern void BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Clear(AcquireArray *self, bool abFreeMemory);
+class AIProcess;
 struct EvaluateForAcquire_Results {
   Actor *pActor;
-  void *pReserved;
+  AIProcess* pReserved;
   int eObjectType;
   TESForm *pObject;
   TESForm *pKeyword;

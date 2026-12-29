@@ -254,6 +254,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
   }
   return spSmartPointerOut.ptr != 0;
 }
+class INSTANCE_FILTER;
+class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
   NEW_REFR_DATA(const NiPoint3 &arLocation, const NiPoint3 &arDirection,
                 TESBoundObject *apObject, TESObjectCELL *apInterior,
@@ -281,8 +283,8 @@ struct NEW_REFR_DATA {
         ptr->release();
     }
   } extra;
-  void *instanceFilter;
-  void *modExtra;
+  INSTANCE_FILTER* instanceFilter;
+  BGSObjectInstanceExtra* modExtra;
   unsigned short maxLevel;
   bool forcePersist, clearStillLoadingFlag, initializeScripts,
       initiallyDisabled;

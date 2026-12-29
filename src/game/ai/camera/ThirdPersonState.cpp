@@ -182,6 +182,8 @@ public:
 };
 
 // ThirdPersonState::ThirdPersonState  // src: RTTI
+class NiAVObject;
+class NiNode;
 class ThirdPersonState : public TESCameraState {
 public:
     ThirdPersonState(TESCamera* cameraPtr, uint32_t stateId);
@@ -200,9 +202,9 @@ public:
     NiPoint3 lookOffset;
     NiPoint2 freeRotation;
     BSFixedString animatedBoneName;
-    void* thirdPersonNode;
-    void* cameraNode;
-    void* collisionNode;
+    NiAVObject* thirdPersonNode;
+    NiNode* cameraNode;
+    NiAVObject* collisionNode;
     void* controllerPtr;
     void* boneNode;
     void* targetNode;

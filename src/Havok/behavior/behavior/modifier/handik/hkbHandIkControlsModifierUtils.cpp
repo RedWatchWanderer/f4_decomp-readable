@@ -28,11 +28,12 @@ public:
   }
 };
 
+class hkbHandle;
 struct hkbHandIkControlData {
   hkVector4f m_targetPosition;
   hkVector4f m_targetRotation;
   hkVector4f m_targetNormal;
-  void *m_targetHandle;
+  hkbHandle* m_targetHandle;
   float m_transformOnFraction;
   float m_normalOnFraction;
   float m_fadeInDuration;

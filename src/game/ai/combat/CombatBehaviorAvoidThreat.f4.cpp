@@ -760,12 +760,14 @@ struct ActorRef {
 
 extern void BSPathingLocation_ctor(void *);
 extern void BSPathingLocation_dtor(void *);
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Location;
-  const void *pNavMesh;
+  const BSNavmeshInfo* pNavMesh;
   const void *pNavMeshes;
-  void *spCell;
+  BSPathingCell* spCell;
   unsigned short usTriangle;
   unsigned char uiFlags, uiClientData;
   BSPathingLocation() { BSPathingLocation_ctor(this); }
@@ -1074,12 +1076,13 @@ public:
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
 // src: modding community form layout
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int uiFormFlags;
     unsigned int uiFormID;
     unsigned short usInGameFormFlags;
@@ -1924,8 +1927,8 @@ public:
 
     void Setup(CombatNavmeshSearch* apSearch);
 
-    void* pTarget;
-    void* pRequestOwner;
+    CombatNavmeshSearch* pTarget;
+    CombatPathingRequest* pRequestOwner;
     unsigned short usRequestFlags;
     bool bAllowPartial;
     bool bIgnoreTarget;
@@ -2150,19 +2153,24 @@ public:
     virtual ~CombatObjectBase();
     unsigned refCount;
 };
+class CombatPathController;
 class __declspec(novtable) CombatPath : public CombatObjectBase {
     unsigned hActor, eState, eLastState, eSpeed;
     AITimer RetryTimer, WaitTimer;
-    void* spPathController;
+    CombatPathController* spPathController;
     int Flags;
 };
+class CombatCoverLocation;
+class CombatCoverSearchResult;
+class CombatAimController;
+class CombatSuppressiveFireBehavior;
 class __declspec(novtable) CombatCoveredPath : public CombatPath {
     int eInternalState;
     CombatPath* spCoveredPath;
-    void* spCoverLocation;
-    void* spCoverSearchResult;
-    void* spAimController;
-    void* spSuppressiveFireBehavior;
+    CombatCoverLocation* spCoverLocation;
+    CombatCoverSearchResult* spCoverSearchResult;
+    CombatAimController* spAimController;
+    CombatSuppressiveFireBehavior* spSuppressiveFireBehavior;
     AITimer CoverTimer;
 };
 extern void CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(void*);
@@ -2186,12 +2194,13 @@ class CombatPathingGoalPolicyAvoidThreat {
 public:
     CombatPathingGoalPolicyAvoidThreat() : pRequest(nullptr) {}
 };
+class CombatNavmeshSearch;
 class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard()
         : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
           bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
-    void* pState;
+    CombatNavmeshSearch* pState;
     CombatPathingRequest* pRequest;
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
@@ -2235,10 +2244,11 @@ public:
     virtual ~CombatObjectBase();
     unsigned refCount;
 };
+class CombatPathController;
 class __declspec(novtable) CombatPath : public CombatObjectBase {
     unsigned hActor, eState, eLastState, eSpeed;
     AITimer RetryTimer, WaitTimer;
-    void* spPathController;
+    CombatPathController* spPathController;
     int Flags;
 };
 extern void CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement(void*);
@@ -2262,12 +2272,13 @@ class CombatPathingGoalPolicyAvoidThreat {
 public:
     CombatPathingGoalPolicyAvoidThreat() : pRequest(nullptr) {}
 };
+class CombatNavmeshSearch;
 class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard()
         : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
           bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
-    void* pState;
+    CombatNavmeshSearch* pState;
     CombatPathingRequest* pRequest;
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
@@ -2330,6 +2341,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -2340,7 +2352,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };
@@ -2375,6 +2387,7 @@ public:
 
 
 // The context CombatBehaviorContextAvoidThreat behaviors run in.  src: RTTI (name); layout src: reasoned (8 bytes)
+class CombatThreat;
 class CombatBehaviorContextAvoidThreat : public CombatStaticBlackboard<ContextBlackboard> {
 public:
     CombatBehaviorContextAvoidThreat() : object(0) {}
@@ -2384,7 +2397,7 @@ public:
     // Nothing to do here for this context.  src: reasoned
     void Update() {}
 
-    void* object;  // src: reasoned (cleared by the constructor)
+    CombatThreat* object;  // src: reasoned (cleared by the constructor)
 };
 
 // A tree node that makes a new context for its children.  src: RTTI

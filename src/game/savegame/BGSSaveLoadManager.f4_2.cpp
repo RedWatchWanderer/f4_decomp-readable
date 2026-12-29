@@ -156,9 +156,10 @@ struct SavefileMetadata {
   }
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *allocator;
+  ScrapHeap* allocator;
   BSFixedString *data;
   unsigned capacity;
 };

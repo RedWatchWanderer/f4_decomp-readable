@@ -639,12 +639,13 @@ bool bnet_impl_FixedVector_IsOverflowEnabled_UniquePtr()
 
 // @f4 0x1425ecd20
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_UniquePtr {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_UniquePtr();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_UniquePtr()
@@ -1931,12 +1932,13 @@ bool bnet_impl_FixedVector_IsOverflowEnabled_NetString()
 
 // @f4 0x14260eb50
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_wchar_t {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_wchar_t();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_wchar_t()
@@ -1947,12 +1949,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_wchar_t()
 
 // @f4 0x14260eb60
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_NetString {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_NetString();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_NetString()
@@ -2363,12 +2366,13 @@ bool bnet_impl_FixedVector_IsOverflowEnabled_uchar_1049600()
 
 // @f4 0x14261d680
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_uchar_1049600 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_uchar_1049600();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_uchar_1049600()
@@ -2379,12 +2383,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_uchar_1049600()
 
 // @f4 0x14261d690
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_uchar_32 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_uchar_32();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_uchar_32()
@@ -2395,12 +2400,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_uchar_32()
 
 // @f4 0x14261d6a0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_CdpChunk {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_CdpChunk();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_CdpChunk()
@@ -3350,12 +3356,13 @@ void* bnet_impl_FixedVector_GetRefDynamicBuffer_UgcReleaseNote(void* value)
 
 // @f4 0x142623ad0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_AssociatedMedia {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_AssociatedMedia();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_AssociatedMedia()
@@ -3366,12 +3373,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_AssociatedMedia()
 
 // @f4 0x142623ae0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_MediaLink {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_MediaLink();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_MediaLink()
@@ -3895,12 +3903,13 @@ bool bnet_impl_FixedVector_IsOverflowEnabled_Count()
 
 // @f4 0x142626770
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_64 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_64();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_64()
@@ -3911,12 +3920,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_64()
 
 // @f4 0x142626780
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_Count {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_Count();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_Count()
@@ -4287,12 +4297,13 @@ bool bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_40()
 
 // @f4 0x142630390
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_40 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_40();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_40()
@@ -4699,12 +4710,13 @@ bool bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_16()
 
 // @f4 0x1426326e0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_16 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_16();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_16()
@@ -5022,12 +5034,13 @@ bool bnet_impl_FixedVector_IsOverflowEnabled_JsonSubString_8()
 
 // @f4 0x142634430
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_8 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_8();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_8()
@@ -5421,12 +5434,13 @@ bool bnet_impl_FixedVector_IsOverflowEnabled_128_8()
 
 // @f4 0x142636380
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_FixedString_128_8 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_FixedString_128_8();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_FixedString_128_8()
@@ -5648,12 +5662,13 @@ void* bnet_impl_FixedVector_GetRefDynamicBuffer_UgcAuthor_20_2(void* value)
 
 // @f4 0x142637d20
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcAuthor {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcAuthor();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcAuthor()
@@ -5837,12 +5852,13 @@ extern "C" void bnet_impl_FixedVector_ClearStaticBuffer_UgcNotification(Containe
 
 // @f4 0x142639260
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcNotification {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcNotification();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcNotification()
@@ -6817,12 +6833,13 @@ bool bnet_impl_FixedVector_IsOverflowEnabled_ExternalIdAccountInfo()
 
 // @f4 0x142666540
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_32 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_32();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_32()
@@ -6833,12 +6850,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_32()
 
 // @f4 0x142666550
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ExternalIdAccountInfo {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_ExternalIdAccountInfo();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ExternalIdAccountInfo()
@@ -7367,12 +7385,13 @@ void* bnet_impl_FixedVector_GetRefDynamicBuffer_Platform_8_2(void* object)
 
 // @f4 0x142671c40
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_int_8 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_int_8();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_int_8()
@@ -7383,12 +7402,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_int_8()
 
 // @f4 0x142671c50
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_Platform_8 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_Platform_8();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_Platform_8()
@@ -7749,12 +7769,13 @@ bool bnet_impl_FixedVector_IsOverflowEnabled_BasicSubString()
 
 // @f4 0x142682e80
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_BasicSubString {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_BasicSubString();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_BasicSubString()
@@ -8469,12 +8490,13 @@ void* bnet_impl_FixedVector_GetRefDynamicBuffer_VCCS_Fulfillment(void* object)
 
 // @f4 0x14268cb30
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_Catalog {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_Catalog();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_Catalog()
@@ -9194,12 +9216,13 @@ bool bnet_impl_FixedVector_IsOverflowEnabled_CMS()
 
 // @f4 0x142694270
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_5 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_5();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_5()
@@ -10054,12 +10077,13 @@ bool bnet_impl_FixedVector_IsOverflowEnabled_CdpChunk()
 
 // @f4 0x14269bc00
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode()
@@ -10478,12 +10502,13 @@ bool bnet_impl_FixedVector_IsOverflowEnabled_int()
 
 // @f4 0x14269de80
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_int_32 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_int_32();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_int_32()

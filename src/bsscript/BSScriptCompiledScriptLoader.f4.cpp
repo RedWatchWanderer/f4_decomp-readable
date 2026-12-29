@@ -1667,12 +1667,13 @@ public:
 };
 
 // The scrap-heap block of a BSScrapArray.
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void Deallocate();
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };

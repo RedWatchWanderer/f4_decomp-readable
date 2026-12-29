@@ -217,6 +217,7 @@ namespace ns_BGSOverridePackCollection_ValidPackListForQuestFilter {
 class TESFile;
 
 // src: PC_PDB_2019 (TESForm, reduced)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -227,7 +228,7 @@ public:
     static void AddCompileIndex(unsigned int& aiFormID, TESFile* apFile);
 
     void* vtable;                     // 00
-    void* SourceFiles;                // 08
+    TESFileArray* SourceFiles;                // 08
     unsigned int iFormFlags;          // 10
     unsigned int iFormID;             // 14
     unsigned short sInGameFormFlags;  // 18

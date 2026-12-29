@@ -245,6 +245,9 @@ static inline ObjectRefHandle RemoveItemVirtual(Actor* apActor, const RemoveItem
     return hOut;
 }
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess
 {
 public:
@@ -259,9 +262,9 @@ private:
     void ProcessBuyObject_High(Actor* apActor);
 
 public:
-    void* pMiddleLow;                  // 0x0
-    void* pMiddleHigh;                 // 0x8
-    void* pHigh;                       // 0x10
+    MiddleLowProcessData* pMiddleLow;                  // 0x0
+    MiddleHighProcessData* pMiddleHigh;                 // 0x8
+    HighProcessData* pHigh;                       // 0x10
     ActorPackage CurrentPackage;       // 0x18
     unsigned char pad_048[0x40];
     ObjectstoAcquire* pAcquireObject;  // 0x88

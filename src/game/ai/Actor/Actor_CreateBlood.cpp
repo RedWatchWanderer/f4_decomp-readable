@@ -578,6 +578,10 @@ static inline NiPointer<T> GetHandleSmartPtr(BSPointerHandle<T, BSUntypedPointer
     return spOut;
 }
 
+class BGSAttackData;
+class SpellItem;
+class VATSCommand;
+class TESAmmo;
 class HitData
 {
 public:
@@ -586,12 +590,12 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;     // 0x44
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hSourceRef;  // 0x48
     uint32_t unk04c;
-    void* spAttackData;           // 0x50
+    BGSAttackData* spAttackData;           // 0x50
     BGSObjectInstanceT<TESObjectWEAP> Weapon;   // 0x58
-    void* pCriticalEffect;        // 0x68
-    void* pHitEffect;             // 0x70
-    void* spVATSCommand;          // 0x78
-    const void* pAmmo;            // 0x80
+    SpellItem* pCriticalEffect;        // 0x68
+    SpellItem* pHitEffect;             // 0x70
+    VATSCommand* spVATSCommand;          // 0x78
+    const TESAmmo* pAmmo;            // 0x80
     void* pDamageTypesA;          // 0x88
     float fHealthDamage;          // 0x90
     float fTotalDamage;           // 0x94
@@ -947,10 +951,11 @@ struct hknpQueryFilterData
     hkUint64 m_userData;                 // 08
 };
 
+class hknpCollisionFilter;
 struct hknpCollisionQuery
 {
     hknpCollisionQuery() { m_filter = 0; m_levelOfDetail = 0; }
-    void* m_filter;                      // 00
+    hknpCollisionFilter* m_filter;                      // 00
     hknpQueryFilterData m_filterData;    // 08
     hkUint8 m_levelOfDetail;             // 18
 };

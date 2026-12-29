@@ -2733,11 +2733,12 @@ struct TlsState {
 };
 
 // The queued character.  src: RTTI (QueuedCharacter)
+class NiAVObject;
 struct QueuedCharacter {
     uint8_t m_pad000[0x40];
     uint32_t m_uField40;    // +0x40
     uint8_t m_pad044[0x2cc];
-    void* m_pField310;      // +0x310
+    NiAVObject* m_pField310;      // +0x310
 };
 
 // Runs the update under the character's thread-local state.  src: reasoned name

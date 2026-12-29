@@ -27,10 +27,11 @@ public:
     unsigned short capacity, freeIndex;
     NiAVObject* GetChild(unsigned i) const { if (freeIndex <= i) return 0; return children[i].pObject; }
 };
+class TBO_InstanceData;
 class BGSObjectInstance {
 public:
     TESBoundObject* object;
-    void* instanceData;
+    TBO_InstanceData* instanceData;
 };
 class BGSEquipSlot;
 struct EquippedItem {

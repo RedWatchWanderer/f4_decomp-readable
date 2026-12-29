@@ -22,11 +22,12 @@
 // @f4 0x14254d690
 namespace ns_MovementStateTweener_ctor {
 // MovementStateTweener: primary vtable at +0, MovementStateTransformOverride interface vtable at +0x18.  src: RTTI
+class IMovementControllerRegisterInterface;
 struct MovementStateTweener {
     const void* const* vtable;
     uint8_t unk08[0x10];
     const void* const* interfaceVtable;
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
 // vtables of MovementStateTweener and of its MovementStateTransformOverride subobject (src: RTTI)

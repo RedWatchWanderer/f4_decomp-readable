@@ -22,13 +22,14 @@ namespace hknpShapeType { enum Enum : int; }
 class hknpShapeSignals;
 struct hkcdGsk { struct Cache; };
 template<class T> class hkBlockStream { public: class Writer; };
+class hkRefCountedProperties;
 struct __declspec(align(16)) hknpShape : hkReferencedObject {
     enum ScaleMode { Surface, Vertices };
     unsigned short m_flags;
     unsigned char m_numShapeKeyBits, m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     struct SdfQuery; struct SdfContactPoint; struct GetShapeKeysConfig;
     virtual hknpShapeType::Enum getType(void) const;
     virtual int calcSize(void) const;

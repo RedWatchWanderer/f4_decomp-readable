@@ -9,11 +9,12 @@ namespace ns_SpawnHazardEffect_Finish {
 // Handle, smart-pointer and GetSmartPointer classes follow library claim L0582's probe source.
 
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -178,11 +179,12 @@ public:
 };
 
 // src: PC_PDB_2019 SpawnHazardEffect
+class ActorCause;
 class SpawnHazardEffect : public ActiveEffect {
 public:
     virtual void Finish();
 
-    void* spActorCause;
+    ActorCause* spActorCause;
     BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5> > hHazard;
 };
 

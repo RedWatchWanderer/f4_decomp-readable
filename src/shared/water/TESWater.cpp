@@ -1211,11 +1211,13 @@ struct Unknown_Singleton {
 };
 
 // The water system.  src: PC_PDB_2019 TESWaterSystem
+class BSFixedString;
+class NiNode;
 class TESWaterSystem : public Unknown_Singleton {
 public:
     void UpdateWaterDisplacementSimulation();
 
-    void* pTag;
+    BSFixedString* pTag;
     int iAccumulationCount;
     int iGlobalGetWaterGeometryCount;
     Unknown_RefArray WaterObjects;
@@ -1224,7 +1226,7 @@ public:
     Unknown_RefArray WaterDisplacements;
     float fBlendTimer;
     NiPoint2 fLastDisplaceOffset;
-    void* spWaterRoot;
+    NiNode* spWaterRoot;
     TESWaterForm* pCurrentWaterType;
     uint32_t uiNumExteriorReflectionsAllowed;
     uint32_t uiNumInteriorReflectionsAllowed;
@@ -1441,12 +1443,13 @@ struct WaterObjectArray { // src: reasoned
     uint32_t pad2C;                  // +0x2c
 };
 
+class BSFixedString;
 class TESWaterSystem { // src: PDB 1.10.155
 public:
     void DisplayWater(bool abVisible, bool abLOD, bool abInverseCull); // src: PC_PDB_2019 0x1407df680
 
     uint8_t unk00[8];               // singleton base
-    void* pTag;                     // 0x08
+    BSFixedString* pTag;                     // 0x08
     int iAccumulationCount;         // 0x10
     int iGlobalGetWaterGeometryCount; // 0x14
     WaterObjectArray WaterObjects; // 0x18
@@ -2544,10 +2547,11 @@ class TESWaterDisplacement : public NiRefObject {};
 
 extern bool BSWaterShaderProperty_bEnabled;
 
+class BSFixedString;
 class TESWaterSystem {
 public:
   void *vtbl;
-  void *pTag;
+  BSFixedString* pTag;
   int iAccumulationCount;
   int iGlobalGetWaterGeometryCount;
   BSTArray<NiPointer<TESWaterObject> > WaterObjects;
@@ -2766,11 +2770,12 @@ class NiCloningProcess;
 class NiObject : public NiRefObject {};
 extern NiObject *NiObject_Clone_NiCloningProcess(NiObject *self, NiCloningProcess &kCloning) throw();
 
+class NiCamera;
 class NiUpdateData {
 public:
   NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
   float time;
-  void *camera;
+  NiCamera* camera;
   unsigned flags, renderObjects, fadeNodeDepth;
 };
 
@@ -2924,6 +2929,7 @@ struct hkRelArrayVertices {
     }
 };
 
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -2931,7 +2937,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 
     __forceinline const class hknpConvexShape* asConvexShape() const
     {
@@ -3708,13 +3714,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery {
     hkFloat32 m_accuracy;                     // 0x68
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;                   // 0x00
     const class hknpShape* m_rootShape;       // 0x08
     const class hknpShape* m_parentShape;     // 0x10
     hknpShapeKeyPath m_shapeKeyPath;          // 0x18
     const hkTransformf* m_shapeToWorld;       // 0x20
-    const void* m_scalingInternals;           // 0x28
+    const hknpShapeKeyMask* m_scalingInternals;           // 0x28
     hkFloat32 m_scaledRadius;                 // 0x30
     hkBool32 m_isScaled;                      // 0x34
     hkUint64 m_pad38;                         // 0x38

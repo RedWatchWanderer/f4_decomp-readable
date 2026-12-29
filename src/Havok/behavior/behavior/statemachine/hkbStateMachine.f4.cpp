@@ -143,13 +143,14 @@ public:
     int m_capacityAndFlags;
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
     HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 class hkbEventPayload : public hkReferencedObject {
@@ -2875,6 +2876,7 @@ class hkbGeneratorOutputListener;
 class hkbSyncVariableSetup;
 
 // The objects a behavior update works on.
+class hkbPhysicsInterface;
 class hkbContext {
 public:
     // The root behavior of the update, or the character's behavior graph when none is set.
@@ -2893,11 +2895,12 @@ public:
     hkbSyncVariableSetup* m_syncVariableSetup;
     hkBool m_eventTriggeredTransition;
     void* m_nodeIdToInternalState;
-    void* m_physicsInterface;
+    hkbPhysicsInterface* m_physicsInterface;
     char unk058[0x8];
 };
 
 // A generator that switches between child states on events and conditions.
+class hkbCustomIdSelector;
 class hkbStateMachine : public hkbGenerator {
 public:
     // A time span in which a transition may be triggered or initiated.
@@ -2958,7 +2961,7 @@ private:
                           const hkbContext& context);
 
     char m_eventToSendWhenStateOrTransitionChanges[0x18];
-    void* m_startStateIdSelector;
+    hkbCustomIdSelector* m_startStateIdSelector;
     int m_startStateId;
     int m_returnToPreviousStateEventId;
     int m_randomTransitionEventId;

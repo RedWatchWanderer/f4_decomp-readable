@@ -216,10 +216,11 @@ extern const char str_Et[];
 extern void* imp_TlsGetValue;
 
 
+class hkAabb16;
 struct hknpWorld
 {
     uint8_t pad0[0x38];
-    void* m_solver;
+    hkAabb16* m_solver;
 };
 
 struct hknpCharacterProxyInternals

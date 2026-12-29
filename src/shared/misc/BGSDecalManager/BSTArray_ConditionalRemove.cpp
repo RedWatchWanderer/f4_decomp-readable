@@ -62,11 +62,12 @@ public:
     unsigned int uiEffectID;
 };
 
+class BGSParticleObjectCloneTask;
 class BSTempEffectParticle : public BSTempEffect
 {
 public:
     NiPointer<NiAVObject> spObject;
-    void* uiUnknown38; // meaning unknown
+    BGSParticleObjectCloneTask* uiUnknown38; // meaning unknown
     void* pModelEntry;
     NiPointer<NiNode> spParent;
     NiMatrix3 rotation;

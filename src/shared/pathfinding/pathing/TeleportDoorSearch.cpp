@@ -210,10 +210,12 @@ struct WORLD_MAP_DATA {
 // TESWorldSpace::GetWorldMapData
 extern "C" WORLD_MAP_DATA* TESWorldSpace_GetWorldMapData(void* apWorldSpace);
 
+class TESWorldSpace;
+class TESObjectCELL;
 struct ParentSpaceNode {
     bool bInterior;
-    void* pSpace;
-    void* pCell;
+    TESWorldSpace* pSpace;
+    TESObjectCELL* pCell;
 };
 
 struct SearchNode {

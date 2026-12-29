@@ -144,6 +144,7 @@ struct ReadLockScope {
     BSReadWriteLock* lock;
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -151,7 +152,7 @@ public:
     TESFile* GetFile(int index);
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk10;
     void* unk18;
 };
@@ -1751,11 +1752,12 @@ void* BSScrapArray_unsigned_int64_ctor(void* apThis)
 // @f4 0x140752210
 namespace ns_BSTArray_ctor_BSNavmeshInfo_BSScrapArrayAllocator {
 // The scrap-heap block of a BSScrapArray.  src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : heap(NULL), data(NULL), capacity(0) {}
 
-    void* heap;
+    ScrapHeap* heap;
     void* data;
     uint32_t capacity;
 };
@@ -1789,9 +1791,10 @@ ScrapPointerArray::ScrapPointerArray(uint32_t capacity, uint32_t count)
 
 // @f4 0x1407522a0
 namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_NavMeshInfoMap {
+class ScrapHeap;
 struct BSScrapArrayAllocator
 {
-    void* heap;
+    ScrapHeap* heap;
     void* entries;
     uint32_t capacity;
 
@@ -2445,10 +2448,11 @@ void* NavMeshInfoMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1407530d0
 namespace ns_BSTArray_Add_BSNavmeshInfo_BSScrapArrayAllocator {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

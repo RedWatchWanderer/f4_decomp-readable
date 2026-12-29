@@ -146,13 +146,14 @@ public:
 typedef BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> SolutionPtr;
 class CombatCoveredPath;
 class CombatPath;
+class CombatPathController;
 class CombatPath : public NiRefObject {
 public:
     ActorHandle hActor;
     unsigned eState, eLastState;
     int eSpeed;
     AITimer RetryTimer, WaitTimer;
-    void *spPathController;
+    CombatPathController* spPathController;
     unsigned Flags;
     virtual void PathMethod2();
     virtual void PathMethod3();

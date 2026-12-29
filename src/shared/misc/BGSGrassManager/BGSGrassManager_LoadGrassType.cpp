@@ -191,12 +191,13 @@ public:
     virtual void unknown200();
 };
 
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
     BSFixedString m_kName;     // 0x10
     NiObject* m_spControllers;   // 0x18
-    void* pExtra;              // 0x20
+    NiExtraDataContainer* pExtra;              // 0x20
 };
 
 void NiObjectNET_SetName(NiObjectNET* apObject, const BSFixedString& arName);

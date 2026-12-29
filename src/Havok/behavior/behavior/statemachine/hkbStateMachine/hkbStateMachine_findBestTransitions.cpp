@@ -39,6 +39,8 @@ public:
 };
 
 // Stand-in: only the virtual function used here is named; the node members are kept by offset.
+class hkbNodeInfo;
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbBindable
 {
 public:
@@ -56,13 +58,13 @@ public:
     void* m_userData;
     void* m_name_m_stringAndFlag;
     void* unk40;
-    void* m_nodeInfo;
+    hkbNodeInfo* m_nodeInfo;
     void* unk50;
     void* unk58;
     void* unk60;
     void* unk68;
     void* unk70;
-    void* m_syncInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
     void* unk80;
 };
 
@@ -77,6 +79,11 @@ public:
 };
 
 // Stand-in: the two members used here are named, the rest are kept by offset.
+class hkPseudoRandomGenerator;
+class hkbBehaviorGraphData;
+class hkbSymbolIdMap;
+class hkbVariableValueSet;
+class hkbNodePartitionInfo;
 class hkbBehaviorGraph : public hkbGenerator
 {
 public:
@@ -86,23 +93,23 @@ public:
     void* m_idToStateMachineTemplateMap;
     void* m_mirroredExternalIdMap_m_data;
     void* unkb0;
-    void* m_pseudoRandomGenerator;
-    void* m_rootGenerator_m_pntr;
-    void* m_data_m_pntr;
-    void* m_template_m_pntr;
-    void* m_rootGeneratorClone;
+    hkPseudoRandomGenerator* m_pseudoRandomGenerator;
+    hkbGenerator* m_rootGenerator_m_pntr;
+    hkbBehaviorGraphData* m_data_m_pntr;
+    hkbBehaviorGraph* m_template_m_pntr;
+    hkbGenerator* m_rootGeneratorClone;
     void* m_activeNodes;
     hkRefPtr<hkbBehaviorGraphGlobalTransitionData> m_globalTransitionData;
-    void* m_eventIdMap_m_pntr;
-    void* m_attributeIdMap_m_pntr;
-    void* m_variableIdMap_m_pntr;
-    void* m_characterPropertyIdMap_m_pntr;
-    void* m_variableValueSet;
+    hkbSymbolIdMap* m_eventIdMap_m_pntr;
+    hkbSymbolIdMap* m_attributeIdMap_m_pntr;
+    hkbSymbolIdMap* m_variableIdMap_m_pntr;
+    hkbSymbolIdMap* m_characterPropertyIdMap_m_pntr;
+    hkbVariableValueSet* m_variableValueSet;
     void* m_nodeTemplateToCloneMap;
     void* m_stateListenerTemplateToCloneMap;
     void* m_recentlyCreatedClones_m_data;
     void* unk130;
-    void* m_nodePartitionInfo;
+    hkbNodePartitionInfo* m_nodePartitionInfo;
     void* unk140;
     void* m_intermediateOutputSizes_m_data;
     void* unk150;
@@ -122,6 +129,15 @@ public:
 };
 
 // Stand-in: the behavior graph member is named, the rest are kept by offset.
+class hkbGeneratorOutput;
+class hkbRagdollDriver;
+class hkbRagdollInterface;
+class hkbCharacterControllerDriver;
+class hkbFootIkDriver;
+class hkbHandIkDriver;
+class hkbDockingDriver;
+class hkReferencedObject;
+class hkbCharacterSetup;
 class hkbCharacter : public hkReferencedObject
 {
 public:
@@ -129,16 +145,16 @@ public:
     void* unk18;
     void* m_userData;
     void* unk28;
-    void* m_generatorOutput;
+    hkbGeneratorOutput* m_generatorOutput;
     void* m_name_m_stringAndFlag;
-    void* m_ragdollDriver_m_pntr;
-    void* m_ragdollInterface_m_pntr;
-    void* m_characterControllerDriver_m_pntr;
-    void* m_footIkDriver_m_pntr;
-    void* m_handIkDriver_m_pntr;
-    void* m_dockingDriver_m_pntr;
-    void* m_aiControlDriver_m_pntr;
-    void* m_setup_m_pntr;
+    hkbRagdollDriver* m_ragdollDriver_m_pntr;
+    hkbRagdollInterface* m_ragdollInterface_m_pntr;
+    hkbCharacterControllerDriver* m_characterControllerDriver_m_pntr;
+    hkbFootIkDriver* m_footIkDriver_m_pntr;
+    hkbHandIkDriver* m_handIkDriver_m_pntr;
+    hkbDockingDriver* m_dockingDriver_m_pntr;
+    hkReferencedObject* m_aiControlDriver_m_pntr;
+    hkbCharacterSetup* m_setup_m_pntr;
     hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;
 
     hkbBehaviorGraph* getBehavior() const { return m_behaviorGraph.val(); }

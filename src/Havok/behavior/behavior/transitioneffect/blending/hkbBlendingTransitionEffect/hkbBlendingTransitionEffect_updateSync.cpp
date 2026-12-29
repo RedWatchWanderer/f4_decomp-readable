@@ -148,6 +148,7 @@ public:
 };
 
 // src: PDB 1.10.155 (the node base and its members up to the used ones)
+class hkbNodeInfo;
 class hkbNode : public hkbBindable
 {
 public:
@@ -167,7 +168,7 @@ public:
     hkEnum<CloneState, signed char> m_cloneState;
     hkEnum<hkbNodeType, unsigned char> m_type;
     uint8_t unknown044[0x4];
-    void* m_nodeInfo;
+    hkbNodeInfo* m_nodeInfo;
 };
 
 // src: PDB 1.10.155 (the generator: its virtual slots, the sync info access and the node type test)

@@ -181,10 +181,11 @@ public:
   EnchantmentItem *pFormEnchanting;
   unsigned short castingType, usEnchantmentAmount;
 };
+class DestructibleObjectData;
 class BGSDestructibleObjectForm {
 public:
   void *methods;
-  void *pData;
+  DestructibleObjectData* pData;
 };
 class BGSPickupPutdownSounds {
 public:
@@ -201,9 +202,10 @@ public:
     static_cast<Fn *>(methods)[8](this, path);
   }
 };
+class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel {
 public:
-  void *pSwapForm;
+  BGSMaterialSwap* pSwapForm;
   float fColorRemappingIndex;
 };
 class TESTexture {

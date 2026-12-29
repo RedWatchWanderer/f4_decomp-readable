@@ -83,6 +83,7 @@ struct hknpQueryFilterData
     hkUint64 m_userData;
 };
 
+class hknpCollisionFilter;
 struct hknpCollisionQuery
 {
     hknpCollisionQuery() { m_filter = 0; m_levelOfDetail = 0; }
@@ -1021,7 +1022,7 @@ struct hknpShapeCastQuery : hknpCollisionQuery
     float accuracy;
     float m_startTolerance_m_storage;
     float m_hitTolerance_m_storage;
-    void* m_body_m_storage;
+    hknpBody* m_body_m_storage;
 };
 
 
@@ -1074,7 +1075,7 @@ public:
     }
 
 private:
-    void* lock;
+    hknpBSWorld* lock;
     unsigned int mode;
 };
 

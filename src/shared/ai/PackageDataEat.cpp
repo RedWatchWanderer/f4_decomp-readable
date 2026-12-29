@@ -254,9 +254,10 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
+class PackageLocation;
 struct TESEatPackageData {
     void* vtable;
-    void* pSearchLocation;
+    PackageLocation* pSearchLocation;
 };
 
 extern "C" TESEatPackageData* TESEatPackageData_scalar_deleting_dtor(TESEatPackageData* self, uint32_t flags)

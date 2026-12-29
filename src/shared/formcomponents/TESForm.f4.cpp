@@ -138,6 +138,7 @@ extern int TESForm_iTotalFormCount;
 
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4); field names src: PC_PDB_2019
+class TESFileArray;
 class TESForm {
 public:
     // src: PC_PDB_2019 (bound name)
@@ -151,7 +152,7 @@ private:
     // src: PC_PDB_2019 (bound name)
     static void InitializeFormDataStructures();
 public:
-    void* SourceFiles;             // +08  TESFileContainer: the files that define the form
+    TESFileArray* SourceFiles;             // +08  TESFileContainer: the files that define the form
     unsigned int iFormFlags;      // +10
     unsigned int iFormID;         // +14
     uint16_t sInGameFormFlags;    // +18
@@ -611,10 +612,11 @@ extern FormMap *TESForm_pAllForms;
 extern BSReadWriteLock TESForm_AllFormsMapLock;
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *SourceFiles;
+  TESFileArray* SourceFiles;
   unsigned iFormFlags;
   unsigned iFormID;
   unsigned short sInGameFormFlags;

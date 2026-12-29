@@ -139,7 +139,9 @@ namespace ns_hknpBodyManager_allocateBody_hknpBodyId {
 #ifndef HK_DISABLE_MATH_CONSTRUCTORS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #endif
-class hknpWorld; class hknpMotionManager; struct hknpBodyIdBaseDiscriminant; struct hknpMotionIdBaseDiscriminant; struct hknpMaterialIdBaseDiscriminant; struct hknpBodyQualityIdBaseDiscriminant;
+class hknpWorld;
+class hknpMotionManager;
+struct hknpBodyIdBaseDiscriminant; struct hknpMotionIdBaseDiscriminant; struct hknpMaterialIdBaseDiscriminant; struct hknpBodyQualityIdBaseDiscriminant;
 struct hknpBodyIdBaseDiscriminant {}; struct hknpMotionIdBaseDiscriminant {}; struct hknpMaterialIdBaseDiscriminant {}; struct hknpBodyQualityIdBaseDiscriminant {};
 class hknpBodyManager
 {
@@ -1381,6 +1383,7 @@ public:
     hkArray<hknpMotion> m_motions;
 };
 
+class hknpWorld;
 class hknpBodyManager
 {
 protected:
@@ -1609,11 +1612,12 @@ public:
     hkArray<hknpMotion> m_motions; // +0x08
 };
 
+class hknpWorld;
 class hknpBodyManager
 {
 public:
     void addSingleBodyToActiveGroup(hknpBodyId bodyId);
-    void* m_world;                                   // +0x00
+    hknpWorld* m_world;                                   // +0x00
     hknpMotionManager* m_motionManager;              // +0x08
     hkArray<hknpBody> m_bodies;                      // +0x10
     char pad20[0x48];
@@ -1728,13 +1732,15 @@ struct hknpBody
 };
 
 // src: PC_PDB_2019 0x1416e5010
+class hknpWorld;
+class hknpMotionManager;
 class hknpBodyManager
 {
 protected:
     void removeSingleBodyFromActiveList(hknpBodyId bodyId);
 
-    void* m_world;
-    void* m_motionManager;
+    hknpWorld* m_world;
+    hknpMotionManager* m_motionManager;
     hkArray<hknpBody, hkContainerHeapAllocator> m_bodies;
     hkBool m_bodyBufferIsUserOwned;
     hknpBodyId m_firstFreeBodyId;
@@ -2096,9 +2102,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryRouter_alignedFree(void* heap, void* p);
 
+class hkMemoryAllocator;
 struct hkMemoryRouter {
     uint64_t unk00[11];
-    void* m_heap;
+    hkMemoryAllocator* m_heap;
 };
 
 void hkAlignedDeallocate_hknpBody(void* p) {

@@ -227,6 +227,8 @@ public:
 
 class NiControllerSequence;
 
+class NiObjectNET;
+class NiTimeController;
 class NiControllerManager {
 public:
     void* unk00;
@@ -236,8 +238,8 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_pkTarget;
-    void* m_spNext_m_pObject;
+    NiObjectNET* m_pkTarget;
+    NiTimeController* m_spNext_m_pObject;
     void* unk48;
     void* m_kSequenceArray_m_pBase;
     void* unk58;
@@ -256,6 +258,9 @@ protected:
     void NotifySequenceActivate(NiControllerSequence* pkSequence);
 };
 
+class NiTextKeyExtraData;
+class NiAVObject;
+class NiStringPalette;
 class NiControllerSequence : public NiObject {
 public:
     enum AnimState { INACTIVE, ANIMATING, EASEIN, EASEOUT, TRANSSOURCE, TRANSDEST, MORPHSOURCE };
@@ -284,7 +289,7 @@ public:
     void* m_pkInterpArray;
     void* m_pkIDTagArray;
     float m_fSeqWeight;
-    void* m_spTextKeys;
+    NiTextKeyExtraData* m_spTextKeys;
     int m_eCycleType;
     float m_fFrequency;
     float m_fBeginKeyTime;
@@ -300,8 +305,8 @@ public:
     float m_fDestFrame;
     NiControllerSequence* m_pkPartnerSequence;
     BSFixedString m_kAccumRootName;
-    void* m_pkAccumRoot;
-    void* m_spDeprecatedStringPalette;
+    NiAVObject* m_pkAccumRoot;
+    NiStringPalette* m_spDeprecatedStringPalette;
     short ssCurAnimNIdx;
     NiPointer<BSAnimNote>* spAnimNotesA;
     unsigned short usNumNotes;
@@ -478,6 +483,7 @@ extern void NiControllerSequence_AttachInterpolators(NiControllerSequence *self,
 extern void NiControllerManager_NotifySequenceActivate(NiControllerManager *self, NiControllerSequence *pkSequence);
 extern bool NiControllerSequence_Activate(NiControllerSequence *self, char cPriority, bool bStartOver, float fWeight, float fEaseInTime, NiControllerSequence *pkTimeSyncSeq, bool bTransition);
 
+class NiTextKeyExtraData;
 class NiControllerSequence {
 public:
   struct Operations {
@@ -489,7 +495,7 @@ public:
   unsigned m_uiArraySize, m_uiArrayGrowBy;
   void *m_pkInterpArray, *m_pkIDTagArray;
   float m_fSeqWeight;
-  void *m_spTextKeys;
+  NiTextKeyExtraData* m_spTextKeys;
   int m_eCycleType;
   float m_fFrequency, m_fBeginKeyTime, m_fEndKeyTime, m_fLastTime,
       m_fWeightedLastTime, m_fLastScaledTime;

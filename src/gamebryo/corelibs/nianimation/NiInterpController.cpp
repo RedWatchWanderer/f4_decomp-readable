@@ -207,13 +207,14 @@ inline bool NiIsKindOf(const NiRTTI* pkRTTI, const NiObject* pkObject)
 
 
 // src: PC_PDB_2019 (class and member names)
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     NiTimeController* GetControllers() const { return m_spControllers; }
 
     void* m_kName;
     NiPointer<NiTimeController> m_spControllers;
-    void* pExtra;
+    NiExtraDataContainer* pExtra;
 };
 
 // src: PC_PDB_2019 (class name)

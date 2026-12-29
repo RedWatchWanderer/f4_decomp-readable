@@ -37,11 +37,12 @@ struct NiRectF  // src: PDB 1.10.155
 };
 
 
+class NiNode;
 struct NiCamera  // src: PDB 1.10.155
 {
     void* vftable;
     char m_basePad0[0x20];
-    void* m_pkParent;
+    NiNode* m_pkParent;
     NiTransform m_kLocal;
     NiTransform m_kWorld;
     char m_basePad1[0x70];
@@ -559,6 +560,9 @@ public:
     unsigned int FadeNodeDepth;
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 class NiAVObject {
 public:
     virtual ~NiAVObject();
@@ -617,14 +621,14 @@ public:
 
     void* pUnknown08;
     void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
+    NiTimeController* pUnknown18;
+    NiExtraDataContainer* pUnknown20;
     NiAVObject* m_pkParent;              // +0x28
     NiTransform m_kLocal;                // +0x30
     NiTransform m_kWorld;                // +0x70
     NiBound m_kWorldBound;               // +0xb0
     NiTransform m_kPreviousWorld;        // +0xc0
-    void* m_spCollisionObject;           // +0x100
+    NiCollisionObject* m_spCollisionObject;           // +0x100
     unsigned __int64 m_uFlags;           // +0x108
     unsigned __int64 uiUserData;         // +0x110
     float fFadeAmount;                   // +0x118
@@ -764,19 +768,23 @@ public:
 
 
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 class NiAVObject {
 public:
 	void* vtable;
 	void* unk08;
 	void* m_kName_pData;
-	void* m_spControllers_m_pObject;
-	void* pExtra;
-	void* m_pkParent;
+	NiTimeController* m_spControllers_m_pObject;
+	NiExtraDataContainer* pExtra;
+	NiNode* m_pkParent;
 	NiTransform m_kLocal;
 	NiTransform m_kWorld;
 	NiBound m_kWorldBound;
 	NiTransform m_kPreviousWorld;
-	void* m_spCollisionObject;
+	NiCollisionObject* m_spCollisionObject;
 	unsigned __int64 m_uFlags;
 	unsigned __int64 uiUserData;
 	float fFadeAmount;

@@ -611,12 +611,13 @@ public:
 };
 
 
+class NiNode;
 class NiAVObject : public NiObjectNET
 {
 public:
     void Update(NiUpdateData& arData);
 
-    void* m_pkParent;
+    NiNode* m_pkParent;
     NiTransform m_kLocal;
 };
 
@@ -625,14 +626,16 @@ class NiCamera : public NiAVObject
 };
 
 
+class BSCullingProcess;
+class BSShaderAccumulator;
 class UI3DSceneManager
 {
 public:
     void SetCameraRotate(const NiMatrix3& akRot);
 
     void* unk00;
-    void* p3dInterfaceCullingProcess;
-    void* sp3dInterfaceAccum;
+    BSCullingProcess* p3dInterfaceCullingProcess;
+    BSShaderAccumulator* sp3dInterfaceAccum;
     NiPointer<NiCamera> spUICamera;
 };
 
@@ -683,14 +686,16 @@ public:
 // The 3D scene the interface renders into (288 bytes). Layout from the PDB up to the camera; the base
 // (BSTSingletonSDM<UI3DSceneManager, BSTSingletonSDMOpStaticBuffer>) keeps its size as an unnamed field until its
 // type is in include/.
+class BSCullingProcess;
+class BSShaderAccumulator;
 class UI3DSceneManager
 {
 public:
     void SetCameraFOV(float afFOV);
 
     void* unk00;                                 // 0x00  BSTSingletonSDM<UI3DSceneManager, BSTSingletonSDMOpStaticBuffer>
-    void* p3dInterfaceCullingProcess;                                 // 0x08  BSCullingProcess* p3dInterfaceCullingProcess
-    void* sp3dInterfaceAccum_m_pObject;                                 // 0x10  NiPointer<BSShaderAccumulator> sp3dInterfaceAccum
+    BSCullingProcess* p3dInterfaceCullingProcess;                                 // 0x08  BSCullingProcess* p3dInterfaceCullingProcess
+    BSShaderAccumulator* sp3dInterfaceAccum_m_pObject;                                 // 0x10  NiPointer<BSShaderAccumulator> sp3dInterfaceAccum
     NiPointer<NiCamera> spUICamera;              // 0x18
 };
 
@@ -1224,10 +1229,11 @@ class ShadowSceneNode : public NiNode
 class NiCamera;
 class BSShaderAccumulator;
 
+class BSCullingProcess;
 struct UI3DSceneManager
 {
     void* pUnused0;                                   // 0x00
-    void* p3dInterfaceCullingProcess;                 // 0x08
+    BSCullingProcess* p3dInterfaceCullingProcess;                 // 0x08
     NiPointer<BSShaderAccumulator> sp3dInterfaceAccum;  // 0x10
     NiPointer<NiCamera> spUICamera;                   // 0x18
     BSSpinLock ScenegraphLock;                        // 0x20

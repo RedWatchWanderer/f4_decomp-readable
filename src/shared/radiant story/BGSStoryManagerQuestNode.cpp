@@ -608,6 +608,7 @@ void GenerateCRC(unsigned int& aruiCRC, unsigned __int64 aData, unsigned int aui
 }
 
 // A form.  src: PC_PDB_2019 TESForm (layout), f4decomp_symbols.json (members)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -615,7 +616,7 @@ public:
     TESFile* GetFile(int aiIndex);
     static void AddCompileIndex(unsigned int& aruiFormID, TESFile* apFile);
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

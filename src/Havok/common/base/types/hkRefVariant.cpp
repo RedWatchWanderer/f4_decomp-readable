@@ -108,12 +108,13 @@ public:
 
 extern hkClassTypeRegistry* hkSingleton_hkVtableClassRegistry_s_instance;
 
+class hkReferencedObject;
 class hkRefVariant
 {
 public:
     const void* getClass() const;
 
-    const void* m_pType;   // +0x00
+    const hkReferencedObject* m_pType;   // +0x00
 };
 
 const void* hkRefVariant::getClass() const

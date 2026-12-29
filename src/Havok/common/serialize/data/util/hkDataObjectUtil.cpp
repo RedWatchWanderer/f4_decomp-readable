@@ -4381,6 +4381,8 @@ class Dummy;
 extern Dummy* hkMapBase_findKey_Copier(void*, hkDataObject_Handle);
 extern int hkSerializeMultiMap_getFirstIndex_hkDataObject_Handle(void*, hkDataObject_Handle);
 extern unsigned hkSerializeMultiMap_insert_hkDataObject_Handle(void*, hkDataObject_Handle, const void*);
+class hkClassNameRegistry;
+class hkPackfileData;
 struct Copier {
     struct PointerPatch { void* m_addr; hkBool m_isVariant, m_isOwning; };
     struct LiveObjectInfo { hkVariant m_variant; int m_refCount, m_size; };
@@ -4391,8 +4393,8 @@ struct Copier {
     struct { LivePair* entries; int size, mask; } m_liveInfoFromHandle;
     hkArray<hkDataObject_Handle> m_copyStack;
     hkArray<hkVariant> m_postFinishObjects;
-    void* m_classReg;
-    void* m_trackedData;
+    hkClassNameRegistry* m_classReg;
+    hkPackfileData* m_trackedData;
     unsigned m_allocatedOnHeap, m_destroyOnCopy;
     hkResult resolvePointer(const PointerPatch& patch, const hkDataObject_Handle& handle);
 };
@@ -4486,9 +4488,10 @@ struct Variant {
     void* klass;
 };
 
+class hkClassNameRegistry;
 struct Copier {
     uint8_t unk00[0x68];
-    const void* classReg;
+    const hkClassNameRegistry* classReg;
     CountedObject* trackedData;
     uint32_t allocatedOnHeap;
     uint32_t destroyOnCopy;

@@ -1260,6 +1260,7 @@ public:
 class NiExtraData;
 
 // src: PDB 1.10.155 (class, members m_kName, m_spControllers and pExtra, GetExtraData with its parameter; the size, 0x28)
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
@@ -1267,7 +1268,7 @@ public:
 
     BSFixedString m_kName;   // 10
     NiPointer<NiTimeController> m_spControllers;   // 18
-    void* pExtra;   // 20
+    NiExtraDataContainer* pExtra;   // 20
 };
 
 // src: PDB 1.10.155 (class, base NiObject, member m_kName; the size, 0x18)

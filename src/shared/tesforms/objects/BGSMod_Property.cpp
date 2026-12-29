@@ -181,10 +181,11 @@ unsigned int BGSMod_Property_Mod_GetPairForm(const unsigned int* value)
 // @f4 0x1402fbf80
 namespace ns_BGSMod_Property_Mod_Save {
 
+class TESFileArray;
 class TESForm : public BaseFormComponent
 {
 public:
-    const void* sourceFiles;
+    const TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
 };

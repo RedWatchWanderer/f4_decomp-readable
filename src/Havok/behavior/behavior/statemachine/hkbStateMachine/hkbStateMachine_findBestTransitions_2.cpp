@@ -36,6 +36,7 @@ public:
     hkUint64 unk80;
 };
 
+class hkPseudoRandomGenerator;
 class hkbBehaviorGraph : public hkbGenerator
 {
 public:
@@ -58,7 +59,7 @@ public:
     hkArray<hkUint16> m_uniqueIdPool;
     hkPointerMap<hkUint16, hkbStateMachine*>* m_idToStateMachineTemplateMap;
     hkArray<int> m_mirroredExternalIdMap;
-    void* m_pseudoRandomGenerator;
+    hkPseudoRandomGenerator* m_pseudoRandomGenerator;
     hkRefPtr<hkbGenerator> m_rootGenerator;
     hkRefPtr<hkbBehaviorGraphData> m_data;
     hkRefPtr<hkbBehaviorGraph> m_template;

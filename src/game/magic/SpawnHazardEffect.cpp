@@ -506,11 +506,12 @@ public:
     T* m_pObject;
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

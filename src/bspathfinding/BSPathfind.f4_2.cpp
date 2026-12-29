@@ -210,9 +210,10 @@ struct NavmeshTriangleLocation {
     uint32_t padding24;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;       // 00
+    ScrapHeap* scrapHeap;       // 00
     void* data;            // 08
     uint32_t capacity;     // 10
 };

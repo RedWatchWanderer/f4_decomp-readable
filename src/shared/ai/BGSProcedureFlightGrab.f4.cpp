@@ -22,6 +22,7 @@ namespace ns_BGSProcedureFlightGrab_UpdateExecState {
 class Actor;
 class TESPackage;
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
@@ -50,7 +51,7 @@ public:
   virtual void v176(); virtual void v177(); virtual void v178(); virtual void v179(); virtual void v180(); virtual void v181(); virtual void v182(); virtual void v183();
   virtual void v184(); virtual void v185(); virtual void v186(); virtual void v187(); virtual void v188(); virtual void v189(); virtual void v190();
   virtual bool IsDead(bool abNotEssential) const;
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned int formFlags;
   unsigned int formID;
   unsigned short inGameFormFlags;
@@ -702,11 +703,12 @@ public:
     AIProcess* currentProcess;              // +0x300
 };
 
+class TESQuest;
 class BGSProcessParams
 {
 public:
     Actor* pActor;
-    void* pQuest;
+    TESQuest* pQuest;
     void* pPackageData;                     // +0x10
 };
 
@@ -1163,9 +1165,10 @@ struct BSAutoMemoryContext {
 // Q14: the default flight pathing radius
 extern const float real_7f7fffff;
 
+class TESQuest;
 struct BGSProcessParams {
     Actor* pActor;       // 00
-    void* pPackage;      // 08
+    TESQuest* pPackage;      // 08
 };
 
 class BGSProcedureFlightGrabExecState : public IProcedureTreeExecState {

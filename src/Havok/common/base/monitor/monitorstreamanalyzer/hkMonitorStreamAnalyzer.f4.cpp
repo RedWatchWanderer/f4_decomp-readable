@@ -713,6 +713,7 @@ public:
     }
 };
 
+class hkStreamWriter;
 class hkOstream
 {
 public:
@@ -723,7 +724,7 @@ public:
     void printf(const char* fmt, ...);
 
     unsigned __int64 m_refCount;
-    void* m_writer;
+    hkStreamWriter* m_writer;
 };
 
 class hkMonitorStreamAnalyzer

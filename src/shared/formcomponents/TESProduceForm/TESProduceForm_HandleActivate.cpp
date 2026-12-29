@@ -131,6 +131,7 @@ public:
 };
 
 // The extra data of a reference or an inventory entry.  src: PC_PDB_2019 (members), size 0x28
+class BSExtraData;
 class ExtraDataList : public BSIntrusiveRefCounted {
 public:
     ExtraDataList();
@@ -142,7 +143,7 @@ public:
     TBO_InstanceData* GetInstanceData() const;
     bool GetOwnedNoCrime() const;
 
-    void* pBaseExtraList;
+    BSExtraData* pBaseExtraList;
     void* pPresenceBitfield;
     uint64_t uiLock;
     uint64_t uiFlags;

@@ -27,16 +27,18 @@ struct hknpCsAbstractJacGrid
     void* m28;
 };
 
+class hknpCsContactJacRange;
+class hknpCsAtomJacRange;
 struct hknpSolverData
 {
     uint8_t pad0[0x10];
-    void* m_jacMovingGrid_m_entries_m_data;
+    hknpCsContactJacRange* m_jacMovingGrid_m_entries_m_data;
     int m_jacMovingGrid_m_entries_m_size;
     uint8_t pad1c[0x4];
-    void* m_jacFixedGrid_m_entries_m_data;
+    hknpCsContactJacRange* m_jacFixedGrid_m_entries_m_data;
     int m_jacFixedGrid_m_entries_m_size;
     uint8_t pad2c[0x4];
-    void* m_jacConstraintsGrid_m_entries_m_data;
+    hknpCsAtomJacRange* m_jacConstraintsGrid_m_entries_m_data;
     int m_jacConstraintsGrid_m_entries_m_size;
 };
 

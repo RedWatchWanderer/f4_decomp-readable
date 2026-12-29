@@ -2707,6 +2707,7 @@ void hkgpAbstractMesh<EdgeType, VertexType, TriangleType, Allocator>::EdgeIterat
     }
 }
 
+class hkgpConvexHull;
 class hkgpMesh : public hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangle, hkContainerHeapAllocator>
 {
 public:
@@ -2721,7 +2722,7 @@ public:
     hkArray<hkVector4f> m_randSamples;
     hkArray<hkVector4f> m_planes;
     hkArray<hkgpMeshBase::Triangle*> m_planeRoots;
-    void* m_convexHull;
+    hkgpConvexHull* m_convexHull;
     bool m_hasErrors;
     bool m_hasPerVertexNormals;
     hkReal m_epsMinEdgeSqLength;

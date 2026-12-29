@@ -275,10 +275,11 @@ struct BGSReferenceEffectData  // src: PDB 1.10.155
     unsigned int uiFlags;  // 0x10
 };
 
+class TESFileArray;
 struct BGSReferenceEffect  // src: PDB 1.10.155
 {
     void* pVtbl;                     // 0x00
-    void* pSourceFiles;              // 0x08
+    TESFileArray* pSourceFiles;              // 0x08
     unsigned int iFormFlags;         // 0x10
     unsigned int iFormID;            // 0x14
     unsigned short sInGameFormFlags; // 0x18
@@ -676,11 +677,12 @@ extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 class TESForm;
 extern void TESForm_ctor(TESForm*) throw();
 
+class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
     explicit TESForm(unsigned char type) { TESForm_ctor(this); formType = type; }
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned formFlags;
     unsigned formID;
     unsigned short inGameFormFlags;

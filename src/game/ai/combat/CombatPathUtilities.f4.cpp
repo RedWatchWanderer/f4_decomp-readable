@@ -4467,11 +4467,12 @@ public:
 };
 
 // The goals of a path request with several goals.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class CombatPathingRequest;
 class CombatPathRequestMultiGoal {
 public:
     CombatPathRequestMultiGoal() : actor(0) {}
 
-    void* actor;
+    CombatPathingRequest* actor;
     BSTArray goals;
 };
 
@@ -10265,6 +10266,7 @@ public:
 
 
 // src: PC_PDB_2019 0x140dae310 (Actor; handle reference object at 0x20)
+class TESFileArray;
 class Actor
 {
 public:
@@ -10272,7 +10274,7 @@ public:
     bool SetPathfindingGoal(const BSTSmartPointer<BSPathingRequest>& aspRequest);
 
     void* pVtable00;
-    void* pVtable08;
+    TESFileArray* pVtable08;
     void* pVtable10;
     void* pVtable18;
     BSHandleRefObject kHandleRef;

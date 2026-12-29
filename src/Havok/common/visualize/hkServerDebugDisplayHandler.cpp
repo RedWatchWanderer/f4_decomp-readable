@@ -14,9 +14,10 @@
 // @f4 0x141a92410
 namespace ns_hkServerDebugDisplayHandler_addGeometry {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-	void* DebugInfo;
+	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
 	long LockCount;
 	long RecursionCount;
 	void* OwningThread;
@@ -196,9 +197,10 @@ finish:
 // @f4 0x141a925c0
 namespace ns_hkServerDebugDisplayHandler_setGeometryPickable {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-	void* DebugInfo;
+	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
 	long LockCount;
 	long RecursionCount;
 	void* OwningThread;
@@ -592,9 +594,10 @@ uint32_t * hkServerDebugDisplayHandler_updateGeometryVerts(int64_t argument1,uin
 #pragma push_macro("HK_TIMER_INTERN")
 namespace ns_hkServerDebugDisplayHandler_skinGeometry {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-	void* DebugInfo;
+	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
 	long LockCount;
 	long RecursionCount;
 	void* OwningThread;
@@ -992,11 +995,12 @@ struct Object4;
 struct Object5;
 struct Object6;
 
+class hkDisplaySerializeIStream;
 struct hkServerDebugDisplayHandler
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m_inStream; // +0x20
+    hkDisplaySerializeIStream* m_inStream; // +0x20
     void* displayTriangle(Object6* a, Object2* b, Object3* c, Object4* color, int id, int tag, int apArg8);
 };
 
@@ -1707,9 +1711,10 @@ Object2* hkServerDebugDisplayHandler_doesSupportHashes(Object* apArg1, Object2* 
 // @f4 0x141a93ba0
 namespace ns_hkServerDebugDisplayHandler_addGeometryHash {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-	void* DebugInfo;
+	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
 	long LockCount;
 	long RecursionCount;
 	void* OwningThread;

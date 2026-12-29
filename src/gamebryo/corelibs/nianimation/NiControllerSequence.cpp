@@ -1380,6 +1380,9 @@ public:
 class NiProperty : public NiObjectNET {
 };
 
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 class NiAVObject : public NiObjectNET {
 public:
     virtual void UpdateControllers();
@@ -1391,8 +1394,8 @@ public:
     virtual void GetObjectByName();
     virtual void SetSelectiveUpdateFlags(bool& bSelectiveUpdate, bool bSelectiveUpdateTransforms, bool& bRigid);
 
-    void* m_spExtra;
-    void* m_pkParent;
+    NiExtraDataContainer* m_spExtra;
+    NiNode* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -1419,7 +1422,7 @@ public:
     void* unkE8;
     void* unkF0;
     void* unkF8;
-    void* m_spCollisionObject_m_pObject;
+    NiCollisionObject* m_spCollisionObject_m_pObject;
     void* m_uFlags_Flags;
     void* uiUserData;
     void* unk118;
@@ -1522,6 +1525,7 @@ public:
     }
 };
 
+class BSAnimNoteListener;
 class NiControllerManager : public NiTimeController {
 public:
     void* unk48;
@@ -1535,13 +1539,15 @@ public:
     void* m_kStringMap_pTerminator;
     void* unk90;
     void* m_kStringMap_pTable;
-    void* pListener;
+    BSAnimNoteListener* pListener;
     bool m_bCumulative;
     void* m_kTempBlendSeqs_m_pBase;
     void* unkB8;
     NiPointer<NiAVObjectPalette> m_spObjectPalette;
 };
 
+class NiTextKeyExtraData;
+class NiStringPalette;
 class NiControllerSequence : public NiObject {
 public:
     class InterpArrayItem {
@@ -1574,7 +1580,7 @@ public:
     InterpArrayItem* m_pkInterpArray;
     IDTag* m_pkIDTagArray;
     float m_fSeqWeight;
-    void* m_spTextKeys;
+    NiTextKeyExtraData* m_spTextKeys;
     int m_eCycleType;
     float m_fFrequency;
     float m_fBeginKeyTime;
@@ -1591,7 +1597,7 @@ public:
     NiControllerSequence* m_pkPartnerSequence;
     BSFixedString m_kAccumRootName;
     NiAVObject* m_pkAccumRoot;
-    void* m_spDeprecatedStringPalette;
+    NiStringPalette* m_spDeprecatedStringPalette;
     short ssCurAnimNIdx;
     void* spAnimNotesA;
     unsigned short usNumNotes;
@@ -2379,6 +2385,7 @@ public:
     TargetObject* target;
 };
 
+class NiTextKeyExtraData;
 class NiControllerSequence
 {
 public:
@@ -2390,7 +2397,7 @@ public:
     InterpArrayItem* m_pkInterpArray;
     IDTag* m_pkIDTagArray;
     float m_fSeqWeight;
-    void* m_spTextKeys;
+    NiTextKeyExtraData* m_spTextKeys;
     int m_eCycleType;
     float m_fFrequency;
     float m_fBeginKeyTime;

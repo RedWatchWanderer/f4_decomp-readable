@@ -82,9 +82,10 @@ public:
     unsigned int uiUnknown40, uiUnknown44, uiUnknown48; // meaning unknown
 };
 
+class BSPathingAvoidNodeArray;
 class BSPathingRestrictions {
 public:
-    void* pUnknown00; // meaning unknown
+    BSPathingAvoidNodeArray* pUnknown00; // meaning unknown
     unsigned int uiUnknown08, uiUnknown0C, uiUnknown10, uiUnknown14; // meaning unknown
 };
 
@@ -94,11 +95,12 @@ public:
     unsigned short uiUnknown08, uiUnknown0A;   // meaning unknown
 };
 
+class BSPathingLockData;
 class BSPathingActorAttributes {
 public:
     float fUnknown00; // meaning unknown
     unsigned int uiUnknown04, uiUnknown08; // meaning unknown
-    void* pUnknown10;          // meaning unknown
+    BSPathingLockData* pUnknown10;          // meaning unknown
     unsigned int uiUnknown18;  // meaning unknown; bit 10 allows warping (guess)
     unsigned char uiUnknown1C; // meaning unknown
 };

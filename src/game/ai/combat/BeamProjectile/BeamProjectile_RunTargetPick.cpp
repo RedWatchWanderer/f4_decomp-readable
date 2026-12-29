@@ -56,10 +56,11 @@ struct hknpQueryFilterData
     unsigned __int64 m_userData;
 };
 
+class hknpCollisionFilter;
 struct hknpCollisionQuery
 {
     hknpCollisionQuery() { m_filter = 0; m_levelOfDetail = 0; }
-    void* m_filter;
+    hknpCollisionFilter* m_filter;
     hknpQueryFilterData m_filterData;
     unsigned char m_levelOfDetail;
 };

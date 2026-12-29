@@ -629,6 +629,7 @@ void TESSound_InitItemImpl(uint64_t self, uint64_t arg2)
 // @f4 0x140559de0
 namespace ns_TESSound_InitializeData {
 // src: RTTI .?AVTESSound@@; slot 7 of its vtable resets the sound's runtime state. Its real name is not known yet.
+class BGSSoundDescriptorForm;
 class TESSound {
 public:
     virtual void InitializeData();  // vtable slot 7
@@ -645,7 +646,7 @@ public:
     uint64_t unk50;
     uint64_t PreviewTransform_pTransform;
     uint64_t SoundTagComponent;
-    void* pDescriptor;  // 68
+    BGSSoundDescriptorForm* pDescriptor;  // 68
     void* unk70;  // 70
     bool RepeatData_Stackable;   // 78
 };
@@ -928,6 +929,8 @@ struct StructStreamBuffer : BSStreamer::ScrapAllocator {
     }
 };
 
+class BSFile;
+class TESObjectCELL;
 class TESFile {
 public:
     template <typename T> bool GetChunkDataStructStream(T& aStruct);
@@ -937,8 +940,8 @@ public:
     TESFile* pThreadSafeParent;
     ThreadSafeFileMapStandIn ThreadSafeFileMap;
     void* spPageCache;
-    void* m_pLockedFile;
-    void* m_pFile;
+    BSFile* m_pLockedFile;
+    BSFile* m_pFile;
     void* pFormUserDataBitArray;
     void* pFormVersionBitArray;
     void* pFormIDBitArray;
@@ -948,7 +951,7 @@ public:
     uint32_t m_uiBufferAllocSize;
     uint32_t m_firstCellOffset;
     uint32_t m_currCellOffset;
-    void* m_pCurrCell;
+    TESObjectCELL* m_pCurrCell;
     uint32_t m_currRefOffset;
     FORM m_currentform;
     uint32_t m_currentchunkID;

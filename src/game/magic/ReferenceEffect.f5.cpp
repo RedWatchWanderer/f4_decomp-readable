@@ -17,6 +17,7 @@ public:
     virtual ~BaseFormComponent();
 };
 
+class TESFileArray;
 class TESForm : public BaseFormComponent
 {
 public:
@@ -164,7 +165,7 @@ public:
     virtual void Unused458();
     virtual NiAVObject* Get3D() const;
 
-    void* SourceFiles;                // +08 TESFileContainer in the pdb
+    TESFileArray* SourceFiles;                // +08 TESFileContainer in the pdb
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags;  // +18

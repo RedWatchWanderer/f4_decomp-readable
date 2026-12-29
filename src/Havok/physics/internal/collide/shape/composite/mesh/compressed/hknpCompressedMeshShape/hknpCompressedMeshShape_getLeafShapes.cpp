@@ -101,7 +101,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     hkUint64 unk28;
 };
 

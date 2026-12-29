@@ -206,6 +206,7 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes, the members of TESPackage start at 20)
 // src: modding-community layout (the members; IsHeadingMarker in virtual slot 1E of 4A)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -230,7 +231,7 @@ public:
     // src: reasoned name (form type 41 is a placed actor)
     bool IsActor() const { return formType == 0x41; }
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -254,6 +255,9 @@ public:
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: modding-community layout (virtual slots 4A to C5 are its own)
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -326,9 +330,9 @@ public:
     uint64_t unke8;                         // e8  the block's last 8 bytes
     // src: PC_PDB_2019 (TESObjectREFR: the members from f0 on; the three pointers stand for LOADED_REF_DATA*,
     // BGSInventoryList* and BSTSmartPointer<ExtraDataList>)
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
-    void* spExtraList;                      // 100
+    LOADED_REF_DATA* pLoadedData;                      // f0
+    BGSInventoryList* pInventoryList;                   // f8
+    ExtraDataList* spExtraList;                      // 100
     uint16_t usRefScale;                    // 108
     uint8_t eModelState;                    // 10a
     bool bPredestroyed;                     // 10b

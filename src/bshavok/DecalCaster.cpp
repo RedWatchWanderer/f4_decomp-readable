@@ -80,6 +80,7 @@ extern const XMVECTORI32 g_XMMask3;
 }   // namespace DirectX
 
 // src: PC_PDB_2019 (hknpShape and its bases)
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -99,7 +100,7 @@ public:
     hkUint8 m_dispatchType;     // 0x13
     hkReal m_convexRadius;      // 0x14
     hkUint64 m_userData;        // 0x18
-    void* m_properties;         // 0x20
+    hkRefCountedProperties* m_properties;         // 0x20
     void* m_mutationSignals;    // 0x28
 };
 
@@ -232,6 +233,7 @@ struct hkcdRay
 };
 
 // src: reasoned (hknpShapeCastQuery)
+class hknpBody;
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
     hknpShapeCastQuery(const hknpShape& arShape, hkVector4fParameter arStart, hkVector4fParameter arEnd)
@@ -247,7 +249,7 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
     float m_accuracy;           // 0x60
     hkUint32 m_extra0;          // 0x64
     hkUint32 m_extra1;          // 0x68
-    const void* m_body;         // 0x70
+    const hknpBody* m_body;         // 0x70
 };
 
 // src: PC_PDB_2019 (hknpCollisionQueryCollector)
@@ -388,6 +390,7 @@ struct hkRelArray
 };
 
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -407,7 +410,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 

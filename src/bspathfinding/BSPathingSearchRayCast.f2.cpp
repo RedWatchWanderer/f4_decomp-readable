@@ -15,11 +15,12 @@ struct BSNavmeshEdgeLocation { void* mesh; unsigned triangle, edge; void* contex
 template<class T,class Alloc> class BSTArray : public Alloc,public BSTArrayBase {
 public: const T& operator[](unsigned i) const { return static_cast<const T*>(data)[i]; }
 };
+class BSPathingRequest;
 class BSPathingSearchRayCast {
 public:
     void* vtable;
     BSPathingLocation startLocation,goalLocation;
-    void* request;
+    BSPathingRequest* request;
     int type;
     NiPoint3 boundsMin,boundsMax;
     void ComputeBounds(const BSTArray<BSNavmeshEdgeLocation,BSTArrayHeapAllocator>&);

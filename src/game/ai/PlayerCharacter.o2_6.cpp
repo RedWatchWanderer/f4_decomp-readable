@@ -807,13 +807,14 @@ public:
     GridCell* Get(unsigned int aiX, unsigned int aiY) const;
 };
 
+class TESObjectCELL;
 class TES
 {
 public:
     uint8_t pad0[0x18];
     GridCellArray* pGridCellA;
     uint8_t pad20[0x38];
-    void* pInteriorCell;
+    TESObjectCELL* pInteriorCell;
 public:
     BSContainer::ForEachResult ForEachLoadedCell(const void* arFunctor, const NiPoint3& arLocation, float afDistance) const;
 };

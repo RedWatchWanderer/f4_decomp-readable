@@ -236,11 +236,12 @@ public:
 };
 
 // src: PDB 1.10.155
+class NiTimeController;
 class NiAlphaProperty
 {
 public:
     unsigned char pad00[0x18];
-    void* m_spControllers;
+    NiTimeController* m_spControllers;
     unsigned char pad20[0x08];
     unsigned short m_uFlags;
     unsigned char m_ucAlphaTestRef;
@@ -275,6 +276,7 @@ public:
 };
 
 // src: PDB 1.10.155
+class BSTextureSet;
 class BSLightingShaderMaterialBase : public BSShaderMaterial
 {
 public:
@@ -285,7 +287,7 @@ public:
     NiPointer<NiTexture> spSmoothnessSpecMaskTexture;
     NiPointer<NiTexture> spLookupTexture;
     BSGraphics::TextureAddressMode eTextureClampMode;
-    void* spTextureSet;
+    BSTextureSet* spTextureSet;
     float fMaterialAlpha;
     float fRefractionPower;
     float fSmoothness;
@@ -346,7 +348,7 @@ public:
     bool IsFlagSet(unsigned __int64 aulFlag) const { return (ulFlags & aulFlag) > 0; }
 
     unsigned char pad00[0x18];
-    void* m_spControllers;
+    NiTimeController* m_spControllers;
     unsigned char pad20[0x08];
     float fAlpha;
     int iLastRenderPassState;

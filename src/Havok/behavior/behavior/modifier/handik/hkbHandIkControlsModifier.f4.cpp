@@ -16,6 +16,7 @@ protected:
     hkBool m_areBindablesCached;
     hkBool m_hasEnableChanged;
 };
+class hkbNodeInfo;
 class hkbNode : public hkbBindable {
 protected:
     hkbNode(const hkbNode&);
@@ -24,7 +25,7 @@ protected:
     hkUint16 m_id;
     hkInt8 m_cloneState;
     hkUint8 m_type;
-    void* m_nodeInfo;
+    hkbNodeInfo* m_nodeInfo;
 };
 class hkbModifier : public hkbNode {
 protected:

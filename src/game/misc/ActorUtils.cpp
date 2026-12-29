@@ -4608,12 +4608,13 @@ void BSTObjectArena_Clear_ActorValueInfo(ObjectArena* arena, bool release)
 // @f4 0x140ca9f00
 namespace ns_BSTObjectArena_ClearFront_ActorValueInfo {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc {
 public:
     // BSTObjectArenaScrapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)
     void BSTObjectArenaScrapAlloc_Deallocate(void* block);
 
-    void* heap;  // src: reasoned (8 bytes before the arena's fields)
+    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
 };
 
 // A stand-in for BSTTuple<ActorValueInfo&,float> (16 bytes, read from the page size).  src: reasoned

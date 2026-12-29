@@ -471,10 +471,11 @@ void BSPSysHavokUpdateModifier_SetCollisionObjectHandler(uint64_t self, uint64_t
 // @f4 0x141c60a00
 namespace ns_BSPSysHavokUpdateModifier_Update {
 // src: modding community (Gamebryo NiUpdateData: time, culler, flags)
+class NiCamera;
 struct NiUpdateData {
     float time;        // 00
     uint32_t unk04;
-    void* culler;      // 08
+    NiCamera* culler;      // 08
     uint64_t flags;    // 10
     uint32_t FadeNodeDepth;    // 18
 };

@@ -25,6 +25,11 @@ BSAudioManager* BSAudioManager_QInstance();                          // BSAudioM
 const NiPoint3* BSAudioManager_GetListenerPosition(BSAudioManager* apManager);   // BSAudioManager::GetListenerFront (listener position)
 const NiPoint3* BSAudioManager_GetListenerFront(BSAudioManager* apManager);   // BSAudioManager::GetListenerFront (second listener vector)
 
+class BSSoundMessage;
+class BSAudioDataSrcBase;
+class BSISoundCategory;
+class BSISoundOutputModel;
+class BSIAudioEffectChain;
 class BSGameSound
 {
 public:
@@ -44,12 +49,12 @@ protected:
     uint32_t uiFileName;
     uint32_t uiFileExt;
     uint32_t uiFilePad;
-    void* pQueuedMessagesHead;   // +0x58 QueuedMessages
-    void* pQueuedMessagesTail;
-    void* spSource;              // +0x68
-    const void* pCategory;       // +0x70
-    const void* pOutputModel;    // +0x78
-    const void* pEffectChain;    // +0x80
+    BSSoundMessage* pQueuedMessagesHead;   // +0x58 QueuedMessages
+    BSSoundMessage* pQueuedMessagesTail;
+    BSAudioDataSrcBase* spSource;              // +0x68
+    const BSISoundCategory* pCategory;       // +0x70
+    const BSISoundOutputModel* pOutputModel;    // +0x78
+    const BSIAudioEffectChain* pEffectChain;    // +0x80
     uint64_t uiLastPositionSetTime;  // +0x88
     unsigned int uiSoundID;          // +0x90
     unsigned int uiSoundTypeFlags;   // +0x94

@@ -195,11 +195,12 @@ public:
 };
 
 // src: RTTI (NiSingleInterpController, virtual slot 30)
+class NiInterpolator;
 class NiSingleInterpController
 {
 public:
     char pad00[0x48];
-    void* interpolator;   // 0x48
+    NiInterpolator* interpolator;   // 0x48
 
     bool NiSingleInterpController_SaveBinary(NiStream_141c1f910* stream);
 };
@@ -254,6 +255,8 @@ public:
 };
 
 // src: RTTI (.?AVNiSingleInterpController@@); fields from this function, names from the modding community (Gamebryo)
+class NiObjectNET;
+class NiTimeController;
 class NiSingleInterpController {
 public:
     virtual ~NiSingleInterpController();
@@ -264,8 +267,8 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_pkTarget;
-    void* m_spNext_m_pObject;
+    NiObjectNET* m_pkTarget;
+    NiTimeController* m_spNext_m_pObject;
     NiInterpolator* interpolator;  // 48
 };
 
@@ -357,6 +360,9 @@ uint16_t NiSingleInterpController::NiSingleInterpController_GetInterpolatorIndex
 // @f4 0x141c1fa10
 namespace ns_NiSingleInterpController_GetInterpolator {
 // NiSingleInterpController virtual function slot 54; only the field read below is known.
+class NiObjectNET;
+class NiTimeController;
+class NiInterpolator;
 class NiSingleInterpController {
 public:
     void* unk00;
@@ -366,9 +372,9 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_pkTarget;
-    void* m_spNext_m_pObject;
-    void* m_spInterpolator_m_pObject;
+    NiObjectNET* m_pkTarget;
+    NiTimeController* m_spNext_m_pObject;
+    NiInterpolator* m_spInterpolator_m_pObject;
 
     void* NiSingleInterpController_GetInterpolator();
 };
@@ -894,6 +900,8 @@ public:
 };
 
 // src: RTTI (.?AVNiSingleInterpController@@); fields from this function, names from the modding community (Gamebryo)
+class NiObjectNET;
+class NiTimeController;
 class NiSingleInterpController {
 public:
     virtual ~NiSingleInterpController();
@@ -904,8 +912,8 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_pkTarget;
-    void* m_spNext_m_pObject;
+    NiObjectNET* m_pkTarget;
+    NiTimeController* m_spNext_m_pObject;
     NiInterpolator* interpolator;  // 48
 };
 

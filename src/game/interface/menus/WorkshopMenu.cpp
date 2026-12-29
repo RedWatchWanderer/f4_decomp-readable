@@ -435,10 +435,11 @@ int WorkshopMenu_ProcessEvent_BuildableAreaEvent(const WorkshopMenu*)
 // @f4 0x140bf2f60
 namespace ns_WorkshopMenu_ProcessEvent_PickRefUpdateEvent {
 class Actor;
+class TESFileArray;
 class TESForm {
 protected:
     const void* vtable;
-    const void* sourceFiles;
+    const TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -4324,13 +4325,16 @@ void BSTArray<LoadEntry, BSTArrayHeapAllocator>::ConstructItems<WorkshopTask*, N
 // @f4 0x140bfc030
 namespace ns_Find_lambda_09f6a210 {
 
+class TESForm;
+class TESBoundObject;
+class NiAVObject;
 struct BaseLoadedInventoryModel {
     BaseLoadedInventoryModel(const BaseLoadedInventoryModel&);
     ~BaseLoadedInventoryModel();
 
-    void* m_p0;
-    void* m_p8;
-    void* m_p10;
+    TESForm* m_p0;
+    TESBoundObject* m_p8;
+    NiAVObject* m_p10;
     void* m_p18;
     void* m_p20;
     unsigned int m_u28;
@@ -4389,13 +4393,16 @@ unsigned int Find_lambda_09f6a210(
 // @f4 0x140bfc110
 namespace ns_Find_lambda_75145c06 {
 
+class TESForm;
+class TESBoundObject;
+class NiAVObject;
 struct BaseLoadedInventoryModel {
     BaseLoadedInventoryModel(const BaseLoadedInventoryModel&);
     ~BaseLoadedInventoryModel();
 
-    void* m_p0;
-    void* m_p8;
-    void* m_p10;
+    TESForm* m_p0;
+    TESBoundObject* m_p8;
+    NiAVObject* m_p10;
     void* m_p18;
     void* m_p20;
     unsigned int m_u28;
@@ -7622,10 +7629,11 @@ extern "C" void* BGSCreatedObjectManager_BSTCreatedObjectSmartPointerPolicy_Acqu
 // @f4 0x140bff8c0
 namespace ns_BSTArray_BGSPerk_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };
@@ -8460,6 +8468,7 @@ struct UpdateData
     uint32_t m18; // +0x18
 };
 
+class NiNode;
 class WorkshopMenuGeometry
 {
 public:
@@ -8467,8 +8476,8 @@ public:
     void Update(float afDeltaTime);
 
     bool pad0[0x20];
-    void* spdbGlass;
-    void* spDisplay3DRoot;
+    NiNode* spdbGlass;
+    NiNode* spDisplay3DRoot;
 };
 
 void WorkshopMenuGeometry::Update(float afDeltaTime)

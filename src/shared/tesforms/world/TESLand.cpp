@@ -318,13 +318,14 @@ public:
     uint8_t unk00[0x30];
 };
 
+class QueuedFile;
 class TESObjectLAND : public TESForm, public TESChildCell {
 public:
     virtual void SetFormID(uint32_t aiID, bool abUpdateFile);
 
     OBJ_LAND Data;               // 0x28
     TESObjectCELL* pParentCell;  // 0x30
-    void* spQueuedTextures;      // 0x38
+    QueuedFile* spQueuedTextures;      // 0x38
     void* pLoadedData;           // 0x40
 };
 
@@ -392,6 +393,7 @@ namespace BGSMod
 
 
 // src: RTTI (TESForm); slots and members after CommonLibF4 TESForms.h.
+class TESFileArray;
 class TESForm : public BaseFormComponent
 {
 public:
@@ -466,7 +468,7 @@ public:
     virtual uint32_t GetFilledSlotsImpl() const;                                           // 48
     virtual float GetDesirability(TBO_InstanceData* instanceData, const TESForm* user) const;   // 49
 
-    void* sourceFiles;          // 08 (TESFileContainer)
+    TESFileArray* sourceFiles;          // 08 (TESFileContainer)
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -1983,10 +1985,11 @@ struct LAND_LOADED_DATA {
     int cellX, cellY;
 };
 
+class QueuedFile;
 class TESObjectLAND {
     char formData[0x30];
     TESObjectCELL* parentCell;
-    void* landData;
+    QueuedFile* landData;
     LAND_LOADED_DATA* loadedData;
 
     void GetCellCoordinates(int& x, int& y) const {
@@ -3305,6 +3308,7 @@ extern float fLandFriction_uValue_str;
 extern const float real_45000000, real_3f800000;
 extern NiPoint2 width_TESLand;
 extern unsigned S19_TESLand;
+class QueuedFile;
 class TESObjectLAND : public TESForm, public TESChildCell {
 public:
     struct LoadedLandData {
@@ -3319,7 +3323,7 @@ public:
     };
     struct { unsigned iFlags; } Data;
     TESObjectCELL* pParentCell;
-    void* spQueuedTextures;
+    QueuedFile* spQueuedTextures;
     LoadedLandData* pLoadedData;
     void CreateCellHfCollision(float*, unsigned short*, hknpBSMaterialProperties*, unsigned, bool);
 };
@@ -4162,9 +4166,10 @@ bool TESLand_lambda_9c53c1ee_helper_func_cdecl(void* const& item)
 // @f4 0x1403a9740
 namespace ns_AddUnique_BGSTextureSet_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };
@@ -4947,9 +4952,10 @@ void* hknpBSMaterialProperties_scalar_deleting_dtor(hkReferencedObject* self, un
 
 // @f4 0x1403aa340
 namespace ns_BSTArray_BGSTextureSet_BSScrapArrayAllocator_Add_TESLand {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     uint64_t* data;
     uint32_t capacity;
 };

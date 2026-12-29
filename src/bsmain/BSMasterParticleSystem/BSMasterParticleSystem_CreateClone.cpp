@@ -7,11 +7,15 @@ extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_Upd
 inline void*operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,16,true);}
 class NiCloningProcess;
 class NiObject{public:virtual void slot0();unsigned references;unsigned unk0c;void NiNode_CopyMembers(NiObject*,NiCloningProcess&);};
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 class BSMasterParticleSystem:public NiObject{public:
     void* m_kName_pData;
-    void* m_spControllers_m_pObject;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -38,7 +42,7 @@ class BSMasterParticleSystem:public NiObject{public:
     void* unke8;
     void* unkf0;
     void* unkf8;
-    void* m_spCollisionObject_m_pObject;
+    NiCollisionObject* m_spCollisionObject_m_pObject;
     void* m_uFlags_Flags;
     void* uiUserData;
     void* unk118;

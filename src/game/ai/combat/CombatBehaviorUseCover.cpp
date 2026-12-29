@@ -735,12 +735,13 @@ public:
     static float CalcCoverChangeCoverChance();
 };
 
+class CombatCoverLocation;
 class CombatBehaviorContextCover
 {
 public:
     float CalcChangeCoverChance() const;
 
-    void* pCoverLocation;
+    CombatCoverLocation* pCoverLocation;
     char pad8[0x20 - 8];
     uint8_t uiCoverAttempts;
     uint8_t pad21;
@@ -894,10 +895,11 @@ class CombatCoverUtilities {
 public:
   static bool CheckCoverAngle(const CombatCoverEdge &, const NiPoint3 &, const NiPoint3 &, bool, unsigned, float);
 };
+class CombatSuppressiveFireBehavior;
 class CombatBehaviorContextCover {
 public:
   CombatCoverLocation *spCoverLocation;
-  void *spSuppressiveFireBehavior;
+  CombatSuppressiveFireBehavior* spSuppressiveFireBehavior;
   float UpdateTimer[2], fEnteredCoverTimeStamp, fAttackedFromCoverTimeStamp;
   unsigned char ucAttackFromCoverFailedCount;
   bool bAttackLocationThreatened, bAttackLocationInvalid;
@@ -2804,8 +2806,8 @@ class CombatBehaviorThread : public CombatBehaviorStack {
 public:
     void* pUnknown120;
     CombatBehaviorStackEntryPtr<CombatBehaviorContextBase> CurrentContext;    // +0x128
-    void* pUnknown138;
-    void* pUnknown140;
+    CombatBehaviorTreeNode* pUnknown138;
+    CombatBehaviorTreeNode* pUnknown140;
     uint32_t uiResult;          // +0x148, 0 = not failed, 1 = failed (SetFailed)
     uint32_t uiUnknown14C;
     void* pUnknown150;
@@ -4166,11 +4168,12 @@ struct EquippedWeaponData
     uint32_t ammoCount;  // +0x18
 };
 
+class BGSEquipSlot;
 struct EquippedItem
 {
     TESObjectWEAP* pObject;                      // +0x00
     TESObjectWEAP::InstanceData* pInstanceData;  // +0x08
-    void* pEquipSlot;                            // +0x10
+    BGSEquipSlot* pEquipSlot;                            // +0x10
     uint32_t equipIndex;                         // +0x18
     EquippedWeaponData* pData;                   // +0x20
 };
@@ -4846,10 +4849,11 @@ class CombatBehaviorThread;
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
+class CombatCoverLocation;
 class CombatBehaviorContextCover
 {
 public:
-    void* pVtable;   // 0x00
+    CombatCoverLocation* pVtable;   // 0x00
 };
 
 template <unsigned int N>
@@ -4969,10 +4973,11 @@ class CombatBehaviorThread;
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
+class CombatCoverLocation;
 class CombatBehaviorContextCover
 {
 public:
-    void* pVtable;   // 0x00
+    CombatCoverLocation* pVtable;   // 0x00
 };
 
 template <unsigned int N>
@@ -11856,10 +11861,11 @@ struct CombatPathingRequest
 };
 
 // CombatPathingSearchPolicyStandard  // src: PDB 1.10.155
+class CombatNavmeshSearch;
 struct CombatPathingSearchPolicyStandard
 {
-    void* pSearch;              // +0x00
-    void* pRequest;             // +0x08
+    CombatNavmeshSearch* pSearch;              // +0x00
+    CombatPathingRequest* pRequest;             // +0x08
     bool bBackwardSearch;       // +0x10
     bool bLargeActor;           // +0x11
     bool bCanWalk;              // +0x12
@@ -12090,9 +12096,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -12201,9 +12208,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -12312,9 +12320,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -17893,13 +17902,15 @@ public:
 };
 
 // src: RTTI (class names)
+class CombatNavmeshSearch;
+class CombatCoverSearch;
 class CombatPathingGoalPolicyFindFlankCover
 {
 public:
     CombatPathingGoalPolicyFindFlankCover() : a(0), b(0), c(0), d(0) {}
 
-    void* a;                        // 0x168
-    void* b;                        // 0x170
+    CombatNavmeshSearch* a;                        // 0x168
+    CombatCoverSearch* b;                        // 0x170
     char pad178[8];
     void* c;                        // 0x180
     void* d;                        // 0x188
@@ -18287,19 +18298,21 @@ public:
     CombatPath() : hActor(0), Flags(0) {}
 };
 
+class CombatCoverSearch;
 class CombatPathingGoalPolicyFindFlankCover {
 public:
     CombatPathingGoalPolicyFindFlankCover() : pRequest(0), pCover(0) {}
     CombatPathingRequest* pRequest;
-    void* pCover;
+    CombatCoverSearch* pCover;
     unsigned char flankState[8];
 };
+class CombatNavmeshSearch;
 class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard()
         : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
           bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
-    void* pState;
+    CombatNavmeshSearch* pState;
     CombatPathingRequest* pRequest;
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };

@@ -303,16 +303,19 @@ public:
     virtual BSGeometry* IsGeometry();
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     const BSFixedString& GetName() const { return m_kName; }
 
     BSFixedString m_kName;
-    void* m_spControllers;
-    void* m_pkExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_pkExtra;
 };
 
 
+class NiCollisionObject;
 class NiAVObject : public NiObjectNET {
 public:
     void SetLocalTranslate(const NiPoint3& arTranslate) { m_kLocal.m_Translate.x = arTranslate.x; m_kLocal.m_Translate.y = arTranslate.y; m_kLocal.m_Translate.z = arTranslate.z; }
@@ -322,7 +325,7 @@ public:
     NiTransform m_kWorld;
     NiTransform m_kPreviousWorld;
     float m_kWorldBound[4];
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     uint64_t m_uFlags;
     void* uiUserData;
     void* unk118;
@@ -345,11 +348,12 @@ public:
     void* unk138;
 };
 
+class BSMultiBound;
 class BSMultiBoundNode : public NiNode {
 public:
     void SetCullingMode(uint32_t auiMode) { uiCullingMode = auiMode; }
 
-    void* spMultiBound;
+    BSMultiBound* spMultiBound;
     uint32_t uiCullingMode;
 };
 

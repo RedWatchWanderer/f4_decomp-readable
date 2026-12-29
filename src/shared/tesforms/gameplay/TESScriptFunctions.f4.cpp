@@ -52,9 +52,10 @@ public:
   BSFixedString StringData;
   const char *QString() const;
 };
+class TESConditionItem;
 class TESCondition {
 public:
-  void *head;
+  TESConditionItem* head;
   bool IsTrue(TESObjectREFR *, TESObjectREFR *) const;
 };
 struct MESSAGEBOX_BUTTON {
@@ -86,10 +87,12 @@ public:
   unsigned uiFileOffset, uiChunkOffset, descriptionID;
   void Get(BSString *, TESForm *);
 };
+class BGSMenuIcon;
+class TESQuest;
 class BGSMessage : public TESForm, public TESFullName, public TESDescription {
 public:
-  void *pIcon;
-  void *pOwnerQuest;
+  BGSMenuIcon* pIcon;
+  TESQuest* pOwnerQuest;
   BSSimpleList<MESSAGEBOX_BUTTON *> ButtonList;
   const char *SWFFile;
   const char *ShortName;
@@ -204,12 +207,13 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(nullptr), pBuffer(nullptr), uiAllocSize(0) {}
     void Deallocate();
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
 };
@@ -365,6 +369,7 @@ enum ENUM_FORM_ID {
 };
 
 // src: PC_PDB_2019 TESForm (the members this function reads)
+class TESFileArray;
 class TESForm {
 public:
     virtual void Unk000();
@@ -417,7 +422,7 @@ public:
 
     ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -626,6 +631,7 @@ struct OBJ_REFR
     TESBoundObject* pObjectReference;
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -705,7 +711,7 @@ public:
     virtual void UnknownVirtual240();
     virtual void UnknownVirtual248();
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t usInGameFormFlags;
@@ -1411,13 +1417,14 @@ struct SCRIPT_PARAMETER {
     bool bOptional;                 // 0x0C
 };
 
+class SCRIPT_EFFECT_DATA;
 class ScriptLocals {
 public:
     Script* m_pMasterScript;        // 0x00
     char m_cFlags;                  // 0x08
     void* m_pActionList;            // 0x10
     void* m_pLocalList;             // 0x18
-    void* m_pScriptEffectData;      // 0x20
+    SCRIPT_EFFECT_DATA* m_pScriptEffectData;      // 0x20
 };
 
 
@@ -1448,6 +1455,9 @@ public:
 
 // A scene graph object (NiObject, NiObjectNET and NiAVObject folded into one; layout after the reference count is
 // reasoned, the names from 0x110 on are guesses).
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 class NiAVObject : public NiRefObject {
 public:
     // Unused placeholder slots: they only place the node cast at its real vtable offset.
@@ -1458,14 +1468,14 @@ public:
     virtual NiAVObject* AsFadeNode();   // slot 6 (0x30); name and return type are guesses
 
     const char* pName;              // 0x10
-    void* pControllers;             // 0x18
-    void* ppExtra;                  // 0x20
+    NiTimeController* pControllers;             // 0x18
+    NiExtraDataContainer* ppExtra;                  // 0x20
     NiAVObject* pParent;            // 0x28
     NiTransform local;              // 0x30
     NiTransform world;              // 0x70
     NiTransform previousWorld;      // 0xB0
     NiBound worldBound;             // 0xF0
-    void* pCollisionObject;         // 0x100
+    NiCollisionObject* pCollisionObject;         // 0x100
     bool GetFlag14() const { return (uiFlags >> 14) & 1; }
 
     unsigned long long uiFlags;     // 0x108
@@ -1475,6 +1485,7 @@ public:
     unsigned char cLODMult;         // 0x11C (ENUM_LOD_MULT; 9 = not set yet)
 };
 
+class TESFileArray;
 class TESForm {
 public:
     // Unused placeholder slots: they only place the called virtuals at their real vtable offsets.
@@ -1498,7 +1509,7 @@ public:
     unsigned int GetFormID() const { return iFormID; }
     bool GetFormFlag11() const { return (iFormFlags >> 11) & 1; }
 
-    void* pSourceFiles;             // 0x08
+    TESFileArray* pSourceFiles;             // 0x08
     unsigned int iFormFlags;        // 0x10
     unsigned int iFormID;           // 0x14
     unsigned short usInGameFormFlags;   // 0x18
@@ -1721,13 +1732,14 @@ public:
     bool GetAppCulled() const { return (flags >> 14) & 1; }
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     VF10(0) VF10(1) VF10(2) VF10(3) VF10(4)
     VF1(50) VF1(51) VF1(52) VF1(53) VF1(54) VF1(55) VF1(56)
     virtual const char *GetFormEditorID() const;
-    void *sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -2644,10 +2656,11 @@ public:
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags;
   unsigned formID;
   unsigned short inGameFormFlags;
@@ -3369,6 +3382,8 @@ public:
     TESActorBaseData actorData;
 };
 
+class BGSPrimitive;
+class INSTANCE_FILTER;
 struct NEW_REFR_DATA
 {
     NEW_REFR_DATA(const NiPoint3& arLocation, const NiPoint3& arDirection, TESBoundObject* apObject, TESObjectCELL* apInterior,
@@ -3401,10 +3416,10 @@ struct NEW_REFR_DATA
     TESObjectCELL* pInterior;
     TESWorldSpace* pWorld;
     TESObjectREFR* pReference;
-    void* pPrimitive;
+    BGSPrimitive* pPrimitive;
     void* pPersistentList;
     BSTSmartPointer<ExtraDataList> spExtra;
-    void* pLinkedRef;
+    INSTANCE_FILTER* pLinkedRef;
     uint64_t uiFormID;
     uint32_t uiExtraFlags;
     bool bInitScript;
@@ -4057,6 +4072,7 @@ bool Script::GetGraphVariableIntFunction(const SCRIPT_PARAMETER* apParameters, c
 // @f4 0x14050dfb0
 namespace ns_Script_GetGraphVariableFloatFunction {
 
+class TESFileArray;
 class TESObjectREFR
 {
 public:
@@ -4120,7 +4136,7 @@ public:
     virtual void GetFormEditorIDLength();
     virtual const char* GetFormEditorID() const;
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
 };
@@ -4525,12 +4541,13 @@ public:
 };
 
 // The outfit an item belongs to, as extra data: its form ID.
+class BSExtraData;
 class ExtraOutfitItem
 {
 public:
     virtual void Slot000();
 
-    void* pNext;                    // 0x08
+    BSExtraData* pNext;                    // 0x08
     void* unk10;                    // 0x10
     unsigned int formID;            // 0x18
 };
@@ -4762,9 +4779,10 @@ struct FormMethods {
   const char *(*editorID)(const TESForm *);
 };
 enum FormType { ArmorForm = 0x1d, WeaponForm = 0x2b };
+class TESFileArray;
 struct TESForm {
   FormMethods *methods;
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags;
   unsigned id;
   unsigned short inGameFormFlags;

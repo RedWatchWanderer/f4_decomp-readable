@@ -582,6 +582,8 @@ struct OBJ_REFR {
     TESBoundObject* objectReference;
 };
 
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm {
     unsigned char referenceState[0xc0 - sizeof(TESForm)];
 
@@ -590,8 +592,8 @@ public:
     bool IsAnOwner(const Actor*, bool, bool) const;
 
     OBJ_REFR data;
-    void* loadedData;
-    void* inventoryList;
+    LOADED_REF_DATA* loadedData;
+    BGSInventoryList* inventoryList;
     ExtraDataList* extraList;
     unsigned short refScale;
     unsigned char modelState;

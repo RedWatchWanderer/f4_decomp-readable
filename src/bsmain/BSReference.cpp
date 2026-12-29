@@ -396,14 +396,16 @@ public:
     }
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     const BSFixedString& GetName() const { return m_kName; }
 
 private:
     BSFixedString m_kName;
-    void* m_spControllers;
-    void* m_extraData;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_extraData;
 };
 
 class NiNode;

@@ -69,7 +69,7 @@ public:
     virtual void E023();
     virtual void SetDrawn(bool drawn);
     uint8_t unk08[0x20];
-    void* pending;
+    MagicItem* pending;
     int32_t kind;
 };
 
@@ -253,10 +253,11 @@ public:
     virtual void Advance();
 };
 
+class TESQuest;
 struct BGSProcessParams
 {
     Actor* pActor;
-    void* source;
+    TESQuest* source;
     void* key;
     uint8_t pAction[0x10];
     float delta;

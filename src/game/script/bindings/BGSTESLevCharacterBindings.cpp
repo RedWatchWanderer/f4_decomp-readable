@@ -495,6 +495,7 @@ void* UnpackScriptForm(const void* var) {
 
 // @f4 0x1413f29f0
 namespace ns_BSScript_NativeFunction0_TESLevCharacter_void_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_TESLevCharacter_void_HasStub();
@@ -502,7 +503,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_TESLevCharacter_void_HasStub()
@@ -513,6 +514,7 @@ bool TESFile::BSScript_NativeFunction0_TESLevCharacter_void_HasStub()
 
 // @f4 0x1413f2a00
 namespace ns_BSScript_NativeFunction2_HasStub_TESLevCharacter {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction2_HasStub_TESLevCharacter();
@@ -520,7 +522,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction2_HasStub_TESLevCharacter()

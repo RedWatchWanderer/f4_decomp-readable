@@ -4987,6 +4987,8 @@ public:
 };
 
 // Member names and extents follow the executable's class reflection.
+class hkPseudoRandomGenerator;
+class hkbNodePartitionInfo;
 class hkbBehaviorGraph : public hkbGenerator
 {
 public:
@@ -4994,7 +4996,7 @@ public:
     hkArray<hkUint16> m_uniqueIdPool;
     void* m_idToStateMachineTemplateMap;
     hkArray<int> m_mirroredExternalIdMap;
-    void* m_pseudoRandomGenerator;
+    hkPseudoRandomGenerator* m_pseudoRandomGenerator;
     hkRefPtr<hkbGenerator> m_rootGenerator;
     hkRefPtr<hkbBehaviorGraphData> m_data;
     const hkbBehaviorGraph* m_template;
@@ -5009,7 +5011,7 @@ public:
     void* m_nodeTemplateToCloneMap;
     void* m_stateListenerTemplateToCloneMap;
     hkArray<hkbNode*> m_recentlyCreatedClones;
-    void* m_nodePartitionInfo;
+    hkbNodePartitionInfo* m_nodePartitionInfo;
     int m_numIntermediateOutputs;
     hkArray<int> m_intermediateOutputSizes;
     hkArray<void*> m_jobs;
@@ -5032,7 +5034,7 @@ public:
     void* m_footIkDriver;
     void* m_handIkDriver;
     void* m_dockingDriver;
-    void* m_aiControlDriver;
+    hkReferencedObject* m_aiControlDriver;
     hkRefPtr<hkbCharacterSetup> m_setup;
     hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;
 };
@@ -5314,6 +5316,12 @@ struct hkArray {
 };
 
 
+class hkbNodeInfo;
+class hkbVariableBindingSet;
+class hkbGeneratorSyncInfo;
+class hkbEventPayload;
+class hkbNode;
+class hkbCustomIdSelector;
 class hkbStateMachine {
 public:
     struct StateInfo : public hkReferencedObject {
@@ -5324,7 +5332,7 @@ public:
         void* m_unk30;
         void* m_unk38;
         void* m_unk40;
-        void* m_unk48;
+        hkbNodeInfo* m_unk48;
         void* m_unk50;
         void* m_unk58;
         void* m_unk60;
@@ -5335,7 +5343,7 @@ public:
     uint16_t m_memSizeAndFlags;
     int16_t m_referenceCount;
     int32_t m_pad0C;
-    void* m_userData;
+    hkbVariableBindingSet* m_userData;
     const char* m_name;
     int32_t m_id;
     int8_t m_cloneState;
@@ -5344,18 +5352,18 @@ public:
     void* m_unk30;
     void* m_unk38;
     void* m_unk40;
-    void* m_unk48;
+    hkbNodeInfo* m_unk48;
     void* m_unk50;
     void* m_unk58;
     void* m_unk60;
     void* m_unk68;
     void* m_unk70;
-    void* m_unk78;
+    hkbGeneratorSyncInfo* m_unk78;
     void* m_unk80;
     void* m_unk88;
-    void* m_unk90;
-    void* m_unk98;
-    void* m_unkA0;
+    hkbEventPayload* m_unk90;
+    hkbNode* m_unk98;
+    hkbCustomIdSelector* m_unkA0;
     int m_startStateId;
     int m_startStateMode;
     void* m_unkB0;

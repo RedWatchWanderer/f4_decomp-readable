@@ -688,6 +688,10 @@ struct ParticleMeshNode {
 };
 
 // src: RTTI (.?AVNiMeshPSysData@@); fields from this function
+class NiQuaternion;
+class NiPoint3;
+class NiColorA;
+class NiParticleInfo;
 class NiMeshPSysData {
 public:
     virtual ~NiMeshPSysData();
@@ -697,19 +701,19 @@ public:
     void* unk018;
     void* unk020;
     void* unk028;
-    void* m_pkRotations;
-    void* pPositions;
-    void* pColors;
+    NiQuaternion* m_pkRotations;
+    NiPoint3* pPositions;
+    NiColorA* pColors;
     void* m_pfRadii;
     void* m_pfSizes;
     void* m_pfRotationAngles;
-    void* m_pkRotationAxes;
-    void* m_pkSubTextureOffsets;
+    NiPoint3* m_pkRotationAxes;
+    NiColorA* m_pkSubTextureOffsets;
     void* m_pucTextureIndices;
     void* unk078;
     void* unk080;
     void* unk088;
-    void* m_pkParticleInfo;
+    NiParticleInfo* m_pkParticleInfo;
     void* m_pfRotationSpeeds;
     uint16_t addedCount;        // A0
     uint16_t activeCount;       // A2

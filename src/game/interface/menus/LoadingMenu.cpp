@@ -330,6 +330,7 @@ public:
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 
 class TESBoundObject;
+class TESConditionItem;
 class TESLoadScreen : public TESForm {
 public:
     struct LoadNIFData {
@@ -352,7 +353,7 @@ public:
     float GetMaxRotation() const { return pLoadNIFData ? (float)pLoadNIFData->sRotationMax : 180.0f; }
     bool GetAllowRotation() const { return !((iFormFlags >> 15) & 1); }
 
-    void *Conditions;
+    TESConditionItem* Conditions;
     LoadNIFData *pLoadNIFData;
 };
 
@@ -1095,10 +1096,12 @@ public:
 extern "C" __declspec(thread) unsigned int ModelLoader_uiTextureLoadLevel;
 extern "C" uint8_t LoadingMenu_bInitForegroundModel;
 
+class BGSLocation;
+class TESLoadScreen;
 class LoadingMenu : public GameMenuBase {
 public:
-    void* pLoadLocation;
-    void* pArtScreen;
+    BGSLocation* pLoadLocation;
+    TESLoadScreen* pArtScreen;
     NodeWrapper* Upgrader[2];
     char pad100[0x18];
     BSModelDB::ModelHandle hForegroundModel;
@@ -2134,10 +2137,11 @@ void *ObjectStub::LoadingMenu_scalar_deleting_dtor(unsigned int flag)
 // @f4 0x14129b9f0
 namespace ns_BSTArray_TESLoadScreen_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

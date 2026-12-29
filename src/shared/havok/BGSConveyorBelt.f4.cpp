@@ -454,7 +454,7 @@ public:
     InitActionI() : owner(0) {}
     virtual ~InitActionI();
 
-    void* owner;
+    InitActionI* owner;
 };
 
 // The default belt direction and speed.  src: reasoned (.rdata)

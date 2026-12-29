@@ -55,10 +55,11 @@ protected:
     void InitAnimation(); // src: PC_PDB_2019 0x140430ae0
 };
 
+class NiCamera;
 struct NiUpdateData {
     float fTime;
     uint32_t gap04;
-    void* pCamera;
+    NiCamera* pCamera;
     uint32_t flags;
     uint32_t renderObjects;
     BSTArrayBase fadeNodeDepth;

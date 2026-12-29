@@ -6336,12 +6336,13 @@ bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* pAllocator, unsigne
 
 
 // src: PC_PDB_2019 (BGSInstancedQuestObjective, 16 bytes)
+class BGSQuestObjective;
 class BGSInstancedQuestObjective
 {
 public:
     BGSInstancedQuestObjective() : pObjective(0), uiInstanceID(0) {}
 
-    void* pObjective;            // +0x00
+    BGSQuestObjective* pObjective;            // +0x00
     unsigned __int64 uiInstanceID; // +0x08
 };
 

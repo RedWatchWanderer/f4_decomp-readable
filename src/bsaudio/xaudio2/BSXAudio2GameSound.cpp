@@ -202,6 +202,7 @@ bool BSXAudio2GameSound_TestAsyncOpenReady(const Voice* voice)
 // @f4 0x141afb160
 namespace ns_BSXAudio2GameSound_FinishAsyncOpen {
 // BSXAudio2GameSound, virtual function slot 8.  src: RTTI
+class BSAudioDataSrcBase;
 struct BSXAudio2GameSound {
     void* vftable;                  // +0x00
     uint64_t unk08;
@@ -216,7 +217,7 @@ struct BSXAudio2GameSound {
     uint64_t unk50;
     uint64_t QueuedMessages_pHead;
     uint64_t QueuedMessages_pTail;
-    void* soundSource;              // +0x68
+    BSAudioDataSrcBase* soundSource;              // +0x68
     uint64_t pCategory;
     uint64_t pOutputModel;
     uint64_t pEffectChain;
@@ -951,6 +952,10 @@ public:
 };
 
 // A playing sound.  src: PC_PDB_2019 (BSGameSound, 200 bytes)
+class BSAudioDataSrcBase;
+class BSISoundCategory;
+class BSISoundOutputModel;
+class BSIAudioEffectChain;
 class BSGameSound {
 public:
     virtual ~BSGameSound();
@@ -968,10 +973,10 @@ public:
     uint64_t unk50;
     uint64_t QueuedMessages_pHead;
     uint64_t QueuedMessages_pTail;
-    void* spSource;
-    const void* pCategory;
-    const void* pOutputModel;
-    const void* pEffectChain;
+    BSAudioDataSrcBase* spSource;
+    const BSISoundCategory* pCategory;
+    const BSISoundOutputModel* pOutputModel;
+    const BSIAudioEffectChain* pEffectChain;
     uint64_t uiLastPositionSetTime;
     uint32_t uiSoundID;
     uint32_t uiSoundTypeFlags;
@@ -1000,6 +1005,7 @@ public:
 };
 
 // A sound played through XAudio2.  src: PC_PDB_2019 (BSXAudio2GameSound, 584 bytes)
+class IXAudio2SourceVoice;
 class BSXAudio2GameSound : public BSGameSound, public IXAudio2VoiceCallback, public BSTEventSink<BSXAudio2StreamEvent> {
 public:
     virtual BSEventNotifyControl ProcessEvent(const BSXAudio2StreamEvent& arEvent, BSTEventSource<BSXAudio2StreamEvent>*);
@@ -1050,7 +1056,7 @@ public:
     uint64_t unk208;
     uint64_t unk210;
     uint64_t unk218;
-    void* pSourceVoice;
+    IXAudio2SourceVoice* pSourceVoice;
     BSTSmartPointer<BSXAudio2StreamState> spStreamState;
     uint64_t uiLastPositionUpdate;
     int iNetSamplesAtStart;
@@ -1652,6 +1658,7 @@ public:
 
 void BSXAudio2StreamState_UnregisterForStreamEvents(void* target, void* argument);
 
+class BSXAudio2StreamState;
 class BSXAudio2GameSound
 {
 public:
@@ -1685,7 +1692,7 @@ public:
     char argument[0x50];                // 0xd0
     char pad120[0x100];
     IXAudio2SourceVoice* voice;   // 0x220
-    void* target;                       // 0x228
+    BSXAudio2StreamState* target;                       // 0x228
 };
 
 void BSXAudio2GameSound::StopSyncedPlaybackImpl()

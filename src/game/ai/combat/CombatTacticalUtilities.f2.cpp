@@ -102,15 +102,18 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 typedef BSPointerHandleManagerInterface<Actor, HandleManager>
     ActorHandleManager;
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
+class CombatGroup;
+class CombatInventory;
+class CombatArea;
 struct CombatController {
   char controllerData[0x40];
-  void *pCombatGroup;
+  CombatGroup* pCombatGroup;
   CombatState *pCombatState;
-  void *pInventory;
+  CombatInventory* pInventory;
   char movementData[0x10];
   ActorHandle hAttacker, hTarget;
   char areaData[0x88];
-  void *spCombatArea;
+  CombatArea* spCombatArea;
   char actorData[0x78];
   Actor *spCachedAttacker, *spCachedTarget;
 };

@@ -473,10 +473,11 @@ public:
     const char* data;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate() throw();
-    void* pAllocator;
+    ScrapHeap* pAllocator;
     void* data;
     uint32_t capacity;
 };
@@ -2344,9 +2345,10 @@ struct Functor
     BSContainer::ForEachResult BGSGameScriptObjectBindPolicy_lambda_db77b269_operator_call(SimpleValue& value) const;
 };
 
+class ScrapHeap;
 struct BSScrapArrayAllocator
 {
-    void* allocator;                 // 0x00
+    ScrapHeap* allocator;                 // 0x00
     SimpleValue* data;     // 0x08
     uint32_t capacity;               // 0x10
 };

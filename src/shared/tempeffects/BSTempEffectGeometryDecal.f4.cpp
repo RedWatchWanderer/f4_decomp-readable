@@ -246,13 +246,14 @@ namespace ns_BSTempEffectGeometryDecal_Attach {
 extern __declspec(thread) int32_t etMemContextS;
 extern uint64_t appTimer_uiLastTime;
 
+class NiCamera;
 class NiUpdateData
 {
 public:
     NiUpdateData(float afTime = 0.0f) : fTime(afTime), pCamera(0), uiFlags(0), uiUpdateMode(0) {}
 
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     uint64_t uiFlags;
     uint32_t uiUpdateMode;
 };

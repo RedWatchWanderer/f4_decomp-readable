@@ -895,8 +895,9 @@ struct TaskPtr {
 };
 struct HeapTasks : BSTArrayHeapAllocator, BSTArrayBase {};
 extern unsigned BSTArray_NiPointer_QueuedPromoteReferencesTask_BSTArrayHeapAllocator_Add(HeapTasks *, const TaskPtr &);
+class ScrapHeap;
 struct BSScrapArrayAllocator {
-  void *heap;
+  ScrapHeap* heap;
   TaskPtr *data;
   unsigned capacity;
   void Deallocate();

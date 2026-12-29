@@ -276,8 +276,9 @@ struct ConditionCheckParams {
   void *conditions[0x68 / 8];
   ConditionCheckParams(TESObjectREFR *, TESObjectREFR *, const TESForm *);
 };
+class TESConditionItem;
 struct TESCondition {
-  void *pHead;
+  TESConditionItem* pHead;
   bool IsTrue(ConditionCheckParams &) const;
 };
 class BGSScenePhase {
@@ -503,6 +504,7 @@ template <class T> struct SceneArray : BSTArrayHeapAllocator, BSTArrayBase {
   T *begin() const { return empty() ? 0 : static_cast<T *>(data); }
   T *end() const { return empty() ? 0 : static_cast<T *>(data) + size; }
 };
+class TESConditionItem;
 class BGSScene {
 public:
   char formAndKeywords[0x28];
@@ -513,7 +515,7 @@ public:
   TESQuest *pParentQuest;
   BGSScene *pTemplateScene;
   unsigned uiFlags;
-  void *RepeatConditions;
+  TESConditionItem* RepeatConditions;
   unsigned iSpeakerID, iCurrentActivePhase, iStartPhase;
   float fRandomSceneTimer;
   void SetSceneRandomDialoguePack();

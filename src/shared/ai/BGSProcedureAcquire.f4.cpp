@@ -45,6 +45,7 @@ public:
 };
 
 
+class TESQuest;
 class BGSProcessParams
 {
 public:
@@ -499,6 +500,7 @@ public:
     T* m_pObject;
 };
 
+class TESQuest;
 class BGSProcessParams
 {
 public:

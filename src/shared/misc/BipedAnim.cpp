@@ -399,17 +399,23 @@ public:
   TBO_InstanceData *instanceData;
   BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData) throw();
 };
+class BGSObjectInstanceExtra;
+class TESObjectARMA;
+class TESModel;
+class BGSTextureSet;
+class WeaponAnimationGraphManagerHolder;
+class ModelReferenceEffect;
 class BIPOBJECT {
 public:
   BGSObjectInstance parent;
-  void *modExtra;
-  void *armorAddon;
-  void *part;
-  void *skinTexture;
-  void *partClone;
+  BGSObjectInstanceExtra* modExtra;
+  TESObjectARMA* armorAddon;
+  TESModel* part;
+  BGSTextureSet* skinTexture;
+  NiAVObject* partClone;
   void *handleList;
-  void *spare40;
-  void *spare48;
+  WeaponAnimationGraphManagerHolder* spare40;
+  ModelReferenceEffect* spare48;
   bool skinned;
   BIPOBJECT()
       : parent(0, 0), modExtra(0), armorAddon(0), part(0), skinTexture(0),
@@ -616,11 +622,12 @@ struct BIPOBJECT  // src: PDB 1.10.155
     unsigned char data[0x58];
 };
 
+class NiNode;
 struct BipedAnim  // src: PDB 1.10.155
 {
     unsigned int refCount;
     unsigned int pad;
-    void* pRoot;
+    NiNode* pRoot;
     BIPOBJECT object[44];
 };
 
@@ -795,10 +802,11 @@ struct BIPOBJECT {
     uint64_t m_unk50;
 };
 
+class NiNode;
 class BipedAnim {
 public:
     uint64_t m_refCount;
-    void* pRoot;
+    NiNode* pRoot;
     BIPOBJECT object[44];
 
     void Revert();
@@ -832,6 +840,7 @@ class NiNode;
 
 
 
+class NiCollisionObject;
 class NiAVObject
 {
 public:
@@ -852,7 +861,7 @@ public:
     NiTransform m_kWorld;
     NiBound m_kWorldBound;
     NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     uint64_t m_uFlags;
 };
 
@@ -1175,11 +1184,12 @@ extern BSSpinLock sPartsCriticalSection;
 extern const char str_empty[];
 class TESObjectARMA;
 struct ModelHandleList { ModelHandle* head; };
+class BGSTextureSet;
 struct BIPOBJECT {
     char parentAndInstanceData[0x18];
     TESObjectARMA* armorAddon;
     TESModel* part;
-    void* skinTexture;
+    BGSTextureSet* skinTexture;
     NiNode* partClone;
     ModelHandleList modelHandles;
     char bufferedState[0x18];
@@ -3485,9 +3495,10 @@ struct ObjectPointer {
 };
 
 // Allocator that keeps its items in the scrap heap's block.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* heap;
+    ScrapHeap* heap;
     ObjectPointer* entries;
     uint32_t capacity;
 };
@@ -6532,12 +6543,13 @@ public:
 };
 
 
+class NiNode;
 class NiAVObject : public NiObjectNET
 {
 public:
     void SetLocalTransform(const NiTransform& arTrans);
 
-    void* m_pkParent;
+    NiNode* m_pkParent;
     NiTransform m_kLocal;
 };
 

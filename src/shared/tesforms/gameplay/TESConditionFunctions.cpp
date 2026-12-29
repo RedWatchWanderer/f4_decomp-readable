@@ -3187,11 +3187,12 @@ enum FormType : uint8_t {
 };
 
 // src: RTTI and modding community.
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -3362,10 +3363,11 @@ GameVM* BSFixedString_QEmptyString();                // the game's script virtua
 bool FindPapyrusObjectOnRef(TESObjectREFR* ref, void* quest, void* scriptName, GameVM* vm, void** found);   // whether a reference has a script attached
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
+class TESQuest;
 struct ConditionCheckParams {
     TESObjectREFR* m_actionRef;         // 00
     uint8_t pad08[0x10 - 0x08];
-    void* m_quest;                      // 10
+    TESQuest* m_quest;                      // 10
 };
 
 
@@ -3408,6 +3410,7 @@ uint8_t Script_GetVMScriptVariableConditionFunction(uint64_t arData, uint64_t ap
 namespace ns_Script_GetQuestRunningConditionFunction {
 
 // stand-in: TESQuest (only the fields used here)
+class QueuedPromoteQuestTask;
 class TESQuest {
 public:
     bool IsRunning() const { return (m_questFlags & 1) != 0; }
@@ -3416,7 +3419,7 @@ public:
     uint8_t pad00[0xf4];
     uint16_t m_questFlags;              // f4 (bit 0: running, bit 7: stopping)
     uint8_t padF6[0x2d0 - 0xf6];
-    void* m_startingTask;               // 2d0 (set while the quest is still starting)
+    QueuedPromoteQuestTask* m_startingTask;               // 2d0 (set while the quest is still starting)
 };
 
 
@@ -6364,15 +6367,22 @@ bool Script_IsWeaponInListConditionFunction(WeaponForm** self, void* pArg, void*
 namespace ns_Script_IsShieldOutConditionFunction {
 // src: PC_PDB_2019 0x1404cbd20
 
+class TESForm;
+class TBO_InstanceData;
+class BGSObjectInstanceExtra;
+class TESObjectARMA;
+class TESModel;
+class BGSTextureSet;
+class NiAVObject;
 struct BIPOBJECT {
 public:
-    void* Parent_pObject;
-    void* Parent_spInstanceData_pPtr;
-    void* pModExtra;
-    void* pArmorAddon;
-    void* pPart;
-    void* pSkinTexture;
-    void* pObject;   // 0x30
+    TESForm* Parent_pObject;
+    TBO_InstanceData* Parent_spInstanceData_pPtr;
+    BGSObjectInstanceExtra* pModExtra;
+    TESObjectARMA* pArmorAddon;
+    TESModel* pPart;
+    BGSTextureSet* pSkinTexture;
+    NiAVObject* pObject;   // 0x30
 };
 
 class BipedAnim {
@@ -6763,6 +6773,7 @@ class BGSStoryEvent;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
 // The part of a form every form type starts with.
+class TESFileArray;
 class TESForm
 {
 public:
@@ -6774,7 +6785,7 @@ public:
     uint8_t GetFormType() const { return cFormType; }
 
     void* pVtable;
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t uiFormFlags;
     uint32_t uiFormID;
     uint16_t usInGameFormFlags;
@@ -10649,10 +10660,11 @@ bool Cmd_GetIdleDoneOnce_Eval(ConditionCheckParams& params, void* param1, void* 
 namespace ns_Script_GetNoRumorsConditionFunction {
 // Condition function: sets the result to 1.0 when the subject is an actor that passes a test.
 
+class TESFileArray;
 struct TESForm
 {
     void* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -10684,10 +10696,11 @@ bool Script_GetNoRumorsConditionFunction(ConditionCheckParams* params, void* apP
 namespace ns_Script_IsActorRidingMountConditionFunction {
 // Condition function: sets the result to 1.0 when the subject is an actor that passes a test.
 
+class TESFileArray;
 struct TESForm
 {
     void* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -10719,10 +10732,11 @@ bool Script_IsActorRidingMountConditionFunction(ConditionCheckParams* params, vo
 namespace ns_Script_IsActorBeingRiddenConditionFunction {
 // Condition function: sets the result to 1.0 when the subject is an actor that passes a test.
 
+class TESFileArray;
 struct TESForm
 {
     void* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -11938,10 +11952,11 @@ struct ActorVtable
     bool (*isCombatReady)(Actor* actor, bool allowPending);
 };
 
+class TESFileArray;
 struct Actor
 {
     const ActorVtable* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formId;
     uint16_t runtimeFlags;
@@ -18428,9 +18443,10 @@ bool Cmd_GetInfamy_Eval(ConditionCheckParams& params, void* param1, void* param2
 // @f4 0x1404d5f40
 namespace ns_Script_GetViolentInfamyConditionFunction {
 // The common head of every form.  src: modding community
+class TESFileArray;
 struct TESForm {
     void* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -18621,10 +18637,11 @@ bool Cmd_IsSmallBump_Eval(ConditionCheckParams& params, void* param1, void* para
 namespace ns_Script_IsRotatingConditionFunction {
 // Condition function: sets the result to 1.0 when the subject is an actor that passes a test.
 
+class TESFileArray;
 struct TESForm
 {
     void* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -19130,11 +19147,12 @@ public:
 };
 
 // stand-in: SpellItem (only the casting perk is used here)
+class BGSPerk;
 struct SpellItem {
     uint8_t pad00[0x1a];
     uint8_t m_formType;                 // 1a
     uint8_t pad1b[0x128 - 0x1b];
-    const void* m_castingPerk;          // 128
+    const BGSPerk* m_castingPerk;          // 128
 };
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
@@ -19255,9 +19273,10 @@ bool Cmd_EPMagic_SpellHasKeyword_Eval(ConditionCheckParams& params, void* param1
 // @f4 0x1404d6a40
 namespace ns_Script_EPMagic_SpellHasSkillConditionFunction {
 // stand-in: EffectSetting (a magic effect)
+class ActorValueInfo;
 struct EffectSetting {
     uint8_t pad00[0x80];
-    void* m_skill;                      // 80: the actor value of the effect's skill
+    ActorValueInfo* m_skill;                      // 80: the actor value of the effect's skill
 };
 
 // stand-in: EffectItem (an effect of a magic item)
@@ -19520,9 +19539,10 @@ public:
 };
 
 // stand-in: BGSAttackData
+class BGSKeyword;
 struct BGSAttackData {
     uint8_t pad00[0x38];
-    void* m_attackType;                 // 38: the attack type keyword
+    BGSKeyword* m_attackType;                 // 38: the attack type keyword
 };
 
 // stand-in: a smart pointer to attack data
@@ -19829,10 +19849,11 @@ bool Cmd_IsRecoiling_Eval(ConditionCheckParams& params, void* param1, void* para
 
 // @f4 0x1404d74f0
 namespace ns_Script_IsPathingConditionFunction {
+class TESFileArray;
 struct TESForm
 {
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     uint32_t iFormFlags;
     uint32_t formID;
     uint16_t sInGameFormFlags;
@@ -20619,6 +20640,7 @@ bool IsUnlockedDoor(void* handle, void* unused1, void* unused2, float* result)
 // @f4 0x1404d7fc0
 namespace ns_Script_IsPoisonConditionFunction {
 // src: PC_PDB_2019 TESForm (the virtual functions this function calls)
+class TESFileArray;
 class TESForm {
 public:
     virtual void Unk000();
@@ -20740,7 +20762,7 @@ public:
     virtual void Unk3a0();
     virtual bool Unk3a8() const;
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -21056,10 +21078,11 @@ bool Cmd_GetVoiceLineLength_Eval(ConditionCheckParams& params, void* param1, voi
 
 // @f4 0x1404d82c0
 namespace ns_Script_GetActorActivatedConditionFunction {
+class TESFileArray;
 class TESForm {
 public:
     const void* const* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     uint32_t flags;
     uint32_t formID;
     uint16_t sInGameFormFlags;

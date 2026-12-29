@@ -1639,9 +1639,10 @@ extern "C" bool ReceiverData_ActivelyReceives(void* object, void* parameter);
 
 // A scrap-array allocator together with the block it lends to a BSTArray: the scrap heap, the block, its
 // capacity and the element count held in the trailing BSTArrayBase.  src: reasoned name
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* heap;            // 0x00
+    ScrapHeap* heap;            // 0x00
     void* data;            // 0x08
     uint32_t capacity;     // 0x10
     uint32_t pad14;        // 0x14
@@ -2682,11 +2683,12 @@ namespace ns_RadioManager_lambda_5e42481a_operator_call {
 // src: public symbols
 
 
+class TESFileArray;
 class BGSSoundOutput
 {
 public:
     void* vtbl;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* field10;
     void* field18;
     char  outputModel[8];                 // +0x20
@@ -2696,7 +2698,7 @@ class BGSSoundCategory
 {
 public:
     void* vtbl;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* field10;
     void* field18;
     void* field20;
@@ -12771,10 +12773,11 @@ TransmitterData* StaticObjectCache<TransmitterData, 64>::Acquire()
 // @f4 0x140cd0790
 namespace ns_BSTArray_RangeInfo_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

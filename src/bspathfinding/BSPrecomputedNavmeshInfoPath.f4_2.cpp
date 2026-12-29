@@ -61,9 +61,10 @@ public:
       new (static_cast<T *>(data) + index) T(value);
   }
 };
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *heap;
+  ScrapHeap* heap;
   void *storage;
   unsigned capacity;
 };

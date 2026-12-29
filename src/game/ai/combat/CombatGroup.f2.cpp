@@ -1713,9 +1713,10 @@ public:
 };
 
 // src: PC_PDB_2019 (CombatMember)
+class CombatCluster;
 struct CombatMember : public CombatActor
 {
-    void* spCluster;
+    CombatCluster* spCluster;
 };
 
 template <class T, class Allocator>
@@ -1814,9 +1815,10 @@ void CombatGroup::CalculateDetectionLevel(CombatTarget* apCombatTarget) const
 // @f4 0x141030c90
 namespace ns_CombatGroup_UpdateTargets {
 // src: PDB 1.10.155
+class TESForm;
 struct BGSWorldLocation {
     NiPoint3 Point;     // 0x00
-    void* pSpace;       // 0x10
+    TESForm* pSpace;       // 0x10
 };
 
 
@@ -1946,10 +1948,11 @@ void CombatGroup::UpdateTargets()
 
 // @f4 0x141031060
 namespace ns_CombatGroup_UpdateStealthPoints {
+class TESForm;
 class BGSWorldLocation {
 public:
   float pos[3];
-  void *world;
+  TESForm* world;
 };
 
 class BSHandleRefObject {

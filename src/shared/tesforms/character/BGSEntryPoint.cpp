@@ -120,10 +120,11 @@ class ExtraDataList {
 public:
   TBO_InstanceData *GetInstanceData() const throw();
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned int formFlags;
   unsigned int formID;
 };

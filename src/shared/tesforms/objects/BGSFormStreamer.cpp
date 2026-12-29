@@ -118,6 +118,7 @@ struct TESFileCollection
 };
 
 // src: modding community (layout of the game's form data handler)
+class TESRegionList;
 struct TESDataHandler
 {
     uint64_t unk000;
@@ -134,7 +135,7 @@ struct TESDataHandler
     uint64_t unk058;
     uint64_t pObjectList;
     PointerArray formArrays[0x9F];
-    void* regionList;
+    TESRegionList* regionList;
     uint64_t unkF58;
     uint64_t arrayInteriorCells_m_pBase;
     uint64_t unkF68;

@@ -7,6 +7,7 @@
 namespace ns_nsStatsMenuUtils_GetEffectDisplayInfo {
 class TESForm {};
 class MagicItem : public TESForm {};
+class ActorValueInfo;
 class EffectSetting {
 public:
   char formData[112];
@@ -14,7 +15,7 @@ public:
   char effectData[84];
   float fTaperDuration;
   unsigned deliveryData, eArchetype;
-  void *pPrimaryAV;
+  ActorValueInfo* pPrimaryAV;
   bool Flag(unsigned n) const { return ((iFlags >> n) & 1) != 0; }
 };
 class EffectItem {

@@ -381,12 +381,13 @@ public:
   unsigned timer;
 };
 
+class NiAVObject;
 class IronSightsState : public TESCameraState {
 public:
   virtual ~IronSightsState();
   IronSightsState(TESCamera *owner, unsigned state)
       : TESCameraState(owner, state), weapon(0) {}
-  void *weapon;
+  NiAVObject* weapon;
 };
 
 struct StatePtr {
@@ -1803,6 +1804,7 @@ public:
 
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -1947,7 +1949,7 @@ public:
     virtual void Unk450();
     virtual NiAVObject* Get3D(bool abFirstPerson) const;
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -2133,7 +2135,7 @@ public:
     virtual ~TESCamera();
 
     char pad008[0x18];
-    void* spCameraRoot;
+    NiNode* spCameraRoot;
     BSTSmartPointer<TESCameraState> spCurrentState;
     char pad030[0x8];
 };
@@ -2300,7 +2302,7 @@ public:
     float TranslationInput_y;                // 0x14
     float TranslationInput_z;                // 0x18
     unsigned int fZoomInput;         // 0x1C
-    void* spCameraRoot_m_pObject;                // 0x20
+    NiNode* spCameraRoot_m_pObject;                // 0x20
     TESCameraState* currentState;   // 0x28
     bool bEnabled;              // 0x30
 };
@@ -2712,10 +2714,11 @@ void PlayerCamera::MovePhysicsBodyToWorld(TESObjectCELL *,
 
 // @f4 0x14124d6f0
 namespace ns_PlayerCamera_SaveGame {
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *pSourceFiles;
+  TESFileArray* pSourceFiles;
   unsigned iFormFlags;
   unsigned iFormID;
   unsigned short sInGameFormFlags;

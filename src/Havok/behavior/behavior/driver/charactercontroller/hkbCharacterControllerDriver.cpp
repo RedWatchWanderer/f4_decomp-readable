@@ -231,10 +231,11 @@ namespace ns_hkbCharacterControllerDriver_getLinearVelocity {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
 
+class hkbCharacterController;
 struct hkbCharacterControllerDriver
 {
     uint8_t unknown000[0x10];
-    void* m_controller_m_pntr;
+    hkbCharacterController* m_controller_m_pntr;
     uint8_t unknown018[0x58];
     hkVector4f unknown070;
 };

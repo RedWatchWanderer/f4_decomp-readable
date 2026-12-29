@@ -54,23 +54,25 @@ public:
 // Actor::GetCurrentPathingSolution; not bound in the symbol map.
 void Actor_GetCurrentPathingRequest(Actor* apActor, BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount>& arRequest);
 
+class ScrapHeap;
 class BGSLoadGameBuffer
 {
 public:
     void* pUnknown00;
     void* pUnknown08;
-    void* pUnknown10;
+    ScrapHeap* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
 };
 
+class TESForm;
 class BGSLoadFormData
 {
 public:
     Actor* GetActor();
     void* pUnknown00;
     void* pUnknown08;
-    void* pUnknown10;
+    TESForm* pUnknown10;
     void* pUnknown18;
     bool GetSkipPathRestore() const { return ((usFlags >> 5) & 1) != 0; }
     unsigned short usFlags;  // +20, bit 5 skips the path restore

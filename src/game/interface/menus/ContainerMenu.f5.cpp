@@ -180,9 +180,10 @@ public:
   BSPointerHandle<TESObjectREFR> hContainerRef;
   unsigned pad42c;
 };
+class BSGFxShaderFXTarget;
 class ContainerMenu : public ContainerMenuBase {
 public:
-  void *pPickpocketInfo_mc;
+  BSGFxShaderFXTarget* pPickpocketInfo_mc;
   unsigned int uiValueStolenFromContainer;
   bool bContainerAccessed;
   bool bAddedTempItems;

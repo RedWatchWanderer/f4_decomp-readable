@@ -58,20 +58,23 @@ public:
 };
 BSAudioManager* BSAudioManager_QInstance();
 const NiPoint3& BSAudioManager_GetListenerPosition(const BSAudioManager* apManager);
+class BGSSoundDescriptor;
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
 {
 public:
-    void* pImpl;
+    BGSSoundDescriptor* pImpl;
 };
 class NiAVObject;
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject
 {
 public:
     void* m_vftable;
     void* unk08;
     void* m_kName_pData;
-    void* m_spControllers_m_pObject;
-    void* pExtra;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
     void* m_pkParent;
     void* unk30;
     void* unk38;
@@ -83,6 +86,7 @@ public:
     void* unk68;
     NiTransform m_kWorld;
 };
+class NiCollisionObject;
 class NiNode : public NiAVObject
 {
 public:
@@ -96,7 +100,7 @@ public:
     void* unkE8;
     void* unkF0;
     void* unkF8;
-    void* m_spCollisionObject_m_pObject;
+    NiCollisionObject* m_spCollisionObject_m_pObject;
     void* m_uFlags_Flags;
     void* uiUserData;
     void* unk118;

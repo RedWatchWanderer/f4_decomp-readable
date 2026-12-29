@@ -45,10 +45,11 @@ public:
   }
   ~ScopedPathingLocation() { BSPathingLocation_dtor(this); }
 };
+class MovementMessage;
 class BSVirtualPathingNode {
 public:
   BSPathingLocation Location;
-  void *spActionAtNode;
+  MovementMessage* spActionAtNode;
   bool IsVirtualTeleportDoorNode() const;
 };
 class BSPathingNode;

@@ -84,13 +84,14 @@ struct GeometryFlags
     uint8_t flagData[3];
 };
 
+class BSCompoundFrustum;
 class BSCuller
 {
 public:
     uint8_t planeData[0x2060];
     NiAVObject* pObject[512];
     GeometryFlags pFlags[512];
-    void* pCompoundFrustum;
+    BSCompoundFrustum* pCompoundFrustum;
     uint32_t uiSize;
 };
 

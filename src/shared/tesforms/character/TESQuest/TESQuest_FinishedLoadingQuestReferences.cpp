@@ -113,9 +113,10 @@ static inline bool IsTemporary(const TESForm* apForm) { return (apForm->iFormFla
 class ExtraTextDisplayData : public BSExtraData {};
 extern void ExtraTextDisplayData_SetCustomName_ExtraDataObjects(ExtraTextDisplayData* self, ExtraTextDisplayData& arDisplayData); // SetCustomName
 
+class BSExtraData;
 class BaseExtraList {
 public:
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pFlags;
 };
@@ -436,6 +437,7 @@ public:
 };
 extern BGSQuestInstanceText* BGSQuestInstanceText_CreateInstanceData(const TESQuest* apQuest, unsigned int auiInstanceID); // CreateInstanceData
 
+class BGSStoryEvent;
 class TESQuest : public TESForm {
 public:
     void FinishedLoadingQuestReferences();
@@ -452,7 +454,7 @@ public:
     char pad_00d8[0x1d8];
     unsigned int uiTotalRefsAliased;                                     // 0x2b0
     char pad_02b4[0x14];
-    const void* pStartEventData;                                         // 0x2c8
+    const BGSStoryEvent* pStartEventData;                                         // 0x2c8
     NiPointer<QueuedPromoteQuestTask> spPromoteTask;                     // 0x2d0
     BSTArray<RefHandle, BSTArrayHeapAllocator> PromotedRefsArray;        // 0x2d8
 };

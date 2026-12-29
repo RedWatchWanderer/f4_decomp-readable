@@ -133,6 +133,7 @@ class NiCullingProcess;
 class NiRTTI;
 class BSGeometrySegmentData;
 namespace BSSkin { class Instance; class BoneData; }
+class NiCollisionObject;
 class NiAVObject : public NiRefObject
 {
 public:
@@ -201,7 +202,7 @@ public:
     NiTransform m_kWorld;
     uint64_t unk0b0;     uint64_t unk0b8;
     NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     uint64_t m_uFlags;
     uint64_t uiUserData;
     float fFadeAmount;
@@ -218,12 +219,13 @@ public:
     const char* GetModel() const;
 };
 class Actor : public TESObjectREFR {};
+class NiCamera;
 class NiUpdateData
 {
 public:
     NiUpdateData() : m_fTime(0.0f), m_pCamera(0), m_pParent(0), m_uiFlags(0) {}
     float m_fTime;
-    void* m_pCamera;
+    NiCamera* m_pCamera;
     void* m_pParent;
     unsigned int m_uiFlags;
 };

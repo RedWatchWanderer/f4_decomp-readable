@@ -6730,6 +6730,7 @@ extern "C" void GameScript_WriteStackWrapper_dtor(Cls* self)
 namespace ns_GameScript_LinkParentFunctor_lambda_10580ac7_operator_call {
 class BGSKeyword;
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -6738,7 +6739,7 @@ public:
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
     bool IsDisabled() const { return (formFlags >> 11) & 1; }
 
-    void* sourceFiles;   // 08
+    TESFileArray* sourceFiles;   // 08
     uint32_t formFlags;  // 10
 };
 
@@ -6774,12 +6775,13 @@ uint32_t GameScript_LinkParentFunctor_lambda_10580ac7_operator_call(RefFilterFun
 namespace ns_GameScript_LinkParentFunctor_lambda_3bab0297_operator_call {
 class BGSKeyword;
 
+class TESFileArray;
 class TESObjectREFR {
 public:
     TESObjectREFR* GetLinkedRef(BGSKeyword* keyword);
 
     void** vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFlags;
@@ -12270,10 +12272,11 @@ void* GameScript_WaitForResourceRecalcFunctor_scalar_deleting_dtor(WaitForResour
 // @f4 0x1414325b0
 namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

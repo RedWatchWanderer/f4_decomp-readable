@@ -6,9 +6,10 @@
 
 // @f4 0x142512240
 namespace ns_EditorNavMeshBounds_ComputeVertCollapseBoundsAreaDelta {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 };

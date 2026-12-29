@@ -528,9 +528,10 @@ namespace ns_HUDAmmoCountModel_lambda_2c0bdafe_operator_call {
 extern "C" unsigned __int64 pPlayer_2;
 extern "C" void TESObjectREFR_ForEachEquippedItem_lambda_a4cafb46(void* player, void* functor);
 
+class TESFileArray;
 struct TESForm {
     void* vftable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;

@@ -3373,9 +3373,10 @@ uint64_t Scaleform_GFx_ResourceFileInfo_GetHashCode(int64_t self)
 
 // @f4 0x142128bd0
 namespace ns_Scaleform_GFx_ResourceWeakLib_IsPinned {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;

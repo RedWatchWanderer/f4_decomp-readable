@@ -41,13 +41,14 @@ public:
   void ToRotation(NiMatrix3 &rot) const;
 };
 
+class NiCamera;
 class NiUpdateData {
 public:
   NiUpdateData()
       : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0),
         uiFadeNodeDepth(0) {}
   float fTime;
-  void *pCamera;
+  NiCamera* pCamera;
   unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
 };
 struct NiTransform {

@@ -2146,9 +2146,10 @@ public:
 
 class BSFogProperty;
 class ShadowSceneNode;
+class NiCamera;
 struct NiUpdateData {
   float fTime;
-  void *pCamera;
+  NiCamera* pCamera;
   unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
   NiUpdateData()
       : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0),
@@ -3159,6 +3160,7 @@ public:
 	};
 };
 
+class _RTL_CRITICAL_SECTION_DEBUG;
 class BSThread
 {
 public:
@@ -3172,7 +3174,7 @@ public:
 
 	bool Initialize(StackSize aeStackSize, const char* apName);
 
-	void* CriticalSection_CriticalSection_DebugInfo;   // 08
+	_RTL_CRITICAL_SECTION_DEBUG* CriticalSection_CriticalSection_DebugInfo;   // 08
 	void* unk10;   // 10
 	void* CriticalSection_CriticalSection_OwningThread;   // 18
 	void* CriticalSection_CriticalSection_LockSemaphore;   // 20

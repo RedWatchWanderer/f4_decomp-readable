@@ -1058,9 +1058,10 @@ struct ScatterEntry
 };
 
 // BSScrapArrayAllocator  // src: PDB 1.10.155
+class ScrapHeap;
 struct __declspec(align(8)) BSScrapArrayAllocator
 {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     unsigned int uiAllocSize;
 };
@@ -1080,7 +1081,7 @@ struct AllocatorFunctorStorage
 // BSTObjectArenaScrapAllocBase  // src: PDB 1.10.155
 struct BSTObjectArenaScrapAllocBase
 {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 // BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node  // src: PDB 1.10.155
@@ -1649,9 +1650,10 @@ enum BSVisitControl
 
 class BuildABotExtraDataCollector;
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 
 template <class T, class Allocator, unsigned int N>
@@ -2224,13 +2226,14 @@ namespace BSCRC32
 }
 
 // src: PC_PDB_2019 (TESForm, reduced)
+class TESFileArray;
 class TESForm
 {
 public:
     static TESForm* GetFormByNumericID(unsigned int formID);
 
     void* vtable;                // 00
-    void* sourceFiles;           // 08
+    TESFileArray* sourceFiles;           // 08
     unsigned int formFlags;      // 10
     unsigned int formID;         // 14
     unsigned short inGameFormFlags;  // 18
@@ -2402,6 +2405,7 @@ namespace ns_BuildABot_UpdateRobot3D {
 
 struct Actor;
 
+class AIProcess;
 struct Actor
 {
     virtual void vf0();
@@ -2531,7 +2535,7 @@ struct Actor
     uint8_t pad1b[0x2d];
     unsigned char m48; // +0x48
     uint8_t pad49[0x2b7];
-    void* pCurrentProcess; // +0x300
+    AIProcess* pCurrentProcess; // +0x300
 };
 
 struct StackObj30
@@ -2968,10 +2972,11 @@ typedef BSTScatterTableBase<BSTScatterTableTraits<uint32_t, uint32_t, BSTScatter
 
 extern FormIDMap BuildABot_ModFormToRaceFormMap_at_8;
 
+class TESFileArray;
 class TESForm {
 public:
     const void* const* vtable; // +0x00
-    void* sourceFiles;         // +0x08
+    TESFileArray* sourceFiles;         // +0x08
     uint32_t formFlags;        // +0x10
     uint32_t formID;           // +0x14
     uint16_t inGameFormFlags;  // +0x18
@@ -4761,9 +4766,10 @@ public:
     static bool ContainerCanHoldForm(const TESForm* apForm);
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pAllocator;
+    ScrapHeap* pAllocator;
     void* pData;
     uint32_t uiCapacity;
 };
@@ -12412,12 +12418,13 @@ void SlotPool::BSTObjectArena_ClearFront_BSConnectPoint(bool releaseBlock)
 // @f4 0x1409f4920
 namespace ns_BSTObjectArena_ClearFront_Mod {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc {
 public:
     // BSTObjectArenaScrapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)
     void BSTObjectArenaScrapAlloc_Deallocate(void* block);
 
-    void* heap;  // src: reasoned (8 bytes before the arena's fields)
+    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
 };
 
 // A stand-in for BSTTuple<BGSMod::Attachment::Mod*,uchar> (16 bytes, read from the page size).  src: reasoned
@@ -13434,9 +13441,10 @@ void BSTArray_InitialReserve_BuildABot(HeapArrayParts* array, uint32_t count)
 // @f4 0x1409f55c0
 namespace ns_BSTArray_TESBoundObject_BSScrapArrayAllocator_Insert {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };

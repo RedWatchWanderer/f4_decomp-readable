@@ -149,6 +149,7 @@ namespace BSContainer {
     enum ForEachResult { kStop, kContinue };
 }
 
+class TESBoundObject;
 class BGSInventoryItem {
 public:
     struct Stack {
@@ -161,7 +162,7 @@ public:
         enum Flag { kPowerArmorEquipped = 5 };
         bool IsFlagSet(Flag flag) const { return (flags >> flag) & 1; }
     };
-    void* object;
+    TESBoundObject* object;
     Stack* stackData;
 
     template<class Visitor>
@@ -2945,9 +2946,10 @@ extern "C" uint32_t PowerArmorModMenu_lambda_8a9ad0e5_operator_call(Cls* self, v
 // @f4 0x140ba5ea0
 namespace ns_AddUnique_BGSMod_Attachment_Mod_BSScrapArrayAllocator_PowerArmorModMenu {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };
@@ -4195,6 +4197,7 @@ struct IndexArray
     unsigned int uiSize;              // +0x18
 };
 
+class TESBoundObject;
 class BGSInventoryItem
 {
 public:
@@ -4206,7 +4209,7 @@ public:
         ExtraDataList* pExtra;        // +0x18
     };
     template <class F> BSContainer::ForEachResult ForEachStack(const F& arFunc) const;
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* pStackData;                // +0x08
 };
 

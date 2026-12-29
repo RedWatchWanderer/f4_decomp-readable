@@ -89,13 +89,14 @@ struct GrenadeVTable {
     bool (*IsPersistent)(GrenadeProjectile*);
 };
 
+class TESFileArray;
 class GrenadeProjectile {
 public:
     void UpdateImpl(float delta);
 
 private:
     const GrenadeVTable* dispatch;
-    void* formMetadata;
+    TESFileArray* formMetadata;
     unsigned formFlags;
     unsigned formId;
     unsigned char referenceData[0xa0];
@@ -426,14 +427,15 @@ namespace ns_GrenadeProjectile_IsMine {
 // Private stand-ins until include/ has the types.
 
 // src: CommonLibF4 TESBoundObjects.h (BGSProjectileData)
+class TESObjectLIGH;
 struct BGSProjectileData
 {
     uint32_t flags;               // 00
     float gravity;                // 04
     float speed;                  // 08
     float range;                  // 0C
-    void* light;                  // 10 (TESObjectLIGH)
-    void* muzzleFlashLight;       // 18 (TESObjectLIGH)
+    TESObjectLIGH* light;                  // 10 (TESObjectLIGH)
+    TESObjectLIGH* muzzleFlashLight;       // 18 (TESObjectLIGH)
     float explosionProximity;     // 20
 };
 

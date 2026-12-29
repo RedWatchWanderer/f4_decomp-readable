@@ -18,11 +18,12 @@ extern void TESForm_ctor(TESForm*);
 extern void BSIMusicType_ctor(BSIMusicType*);
 extern void BSFixedString_ctor(BSFixedString*);
 
+class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
     TESForm() { TESForm_ctor(this); }
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned formFlags;
     unsigned formID;
     unsigned short inGameFormFlags;

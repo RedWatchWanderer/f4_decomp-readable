@@ -21,10 +21,11 @@ extern FormVTable BGSMaterialObject_vftable_TESForm;
 extern ModelVTable BGSMaterialObject_vftable_TESModel;
 extern MaterialVTable BGSMaterialObject_vftable_BSMaterialObject;
 
+class TESFileArray;
 struct TESForm
 {
     FormVTable* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formId;
     uint16_t loadState;

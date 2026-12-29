@@ -32,11 +32,12 @@ struct BSTTuple {
 };
 
 // src: PC_PDB_2019 (class and member names).  Reasoned layout.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
 
-    void* pAllocator;     // 00
+    ScrapHeap* pAllocator;     // 00
     void* pBuffer;        // 08
     unsigned int uiCapacity;  // 10
 };

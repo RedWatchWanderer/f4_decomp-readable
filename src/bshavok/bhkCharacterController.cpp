@@ -2610,6 +2610,7 @@ struct CharacterSurfaceStorage { unsigned char storage[48]; };
 struct hkStepInfo { float m_startTime, m_endTime, m_deltaTime, m_invDeltaTime; };
 struct ControllerPoint3 { float x, y, z; };
 
+class bhkICharOrientationController;
 class bhkCharacterController {
 public:
     virtual void Unk000();
@@ -2683,7 +2684,7 @@ public:
     hkVector4f PushDelta, FakeSupportStart, hkUp, hkSupportNorm;
     ControllerBoundStorage CollisionBound, BumperCollisionBound;
     ControllerPoint3 CachedLinearVelocity, RemainderDeltaWS;
-    void* pOrientationCtrl;
+    bhkICharOrientationController* pOrientationCtrl;
     CharacterSurfaceStorage SurfaceInfo;
     hknpCharacterContext Context;
 };
@@ -3370,18 +3371,20 @@ class NiAVObject;
 class bhkICharOrientationController;
 
 // Character setup description filled in by the caller.  // src: PDB 1.10.155
+class bhkWorld;
+class hknpCharacterStateManager;
 struct bhkCharacterControllerCinfo
 {
     void** vftable;                 // 0x000
     NiAVObject* pObject;            // 0x008
     void* iColFilter;               // 0x010
-    void* pWorld;                   // 0x018
+    bhkWorld* pWorld;                   // 0x018
     float fAcrobatics;              // 0x020
     float fGravity;                 // 0x024
     int eStartState;                // 0x028
     char unk02c[0x04];
-    void* spNiShape;                // 0x030
-    void* spManager;                // 0x038
+    NiAVObject* spNiShape;                // 0x030
+    hknpCharacterStateManager* spManager;                // 0x038
     float fStepHeight;              // 0x040
     float fScale;                   // 0x044
     int eShapeType;                 // 0x048
@@ -3765,6 +3768,7 @@ struct hkRelArrayVertices {
     }
 };
 
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -3772,7 +3776,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 
     __forceinline const class hknpConvexShape* asConvexShape() const
     {
@@ -4547,13 +4551,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery {
     hkFloat32 m_accuracy;                     // 0x68
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;                   // 0x00
     const class hknpShape* m_rootShape;       // 0x08
     const class hknpShape* m_parentShape;     // 0x10
     hknpShapeKeyPath m_shapeKeyPath;          // 0x18
     const hkTransformf* m_shapeToWorld;       // 0x20
-    const void* m_scalingInternals;           // 0x28
+    const hknpShapeKeyMask* m_scalingInternals;           // 0x28
     hkFloat32 m_scaledRadius;                 // 0x30
     hkBool32 m_isScaled;                      // 0x34
     hkUint64 m_pad38;                         // 0x38
@@ -5135,9 +5140,10 @@ struct ObjectPointer {
 
 // Allocator that keeps its items in the scrap heap's block.
 // src: RTTI (the symbol map names the vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* heap;
+    ScrapHeap* heap;
     ObjectPointer* entries;
     uint32_t capacity;
 };
@@ -5607,12 +5613,13 @@ struct hknpBodyId
     uint32_t value;
 };
 
+class hknpWorld;
 class hknpBodyManager
 {
 public:
     struct PropertyBuffer
     {
-        void* pad00;                // 0x00
+        hknpWorld* pad00;                // 0x00
         uint32_t* bitWords;         // 0x08
         char pad10[8];
         uint32_t numBits;           // 0x18
@@ -5772,6 +5779,8 @@ struct hknpBody
     uint8_t data[0x90];
 };
 
+class hknpWorld;
+class hknpMotionManager;
 class hknpBodyManager
 {
 public:
@@ -5791,8 +5800,8 @@ public:
     template <typename T>
     void setProperty(hknpBodyId bodyId, unsigned short key, const T& value);
 
-    void* m_world;
-    void* m_motionManager;
+    hknpWorld* m_world;
+    hknpMotionManager* m_motionManager;
     hkArray<hknpBody> m_bodies;
     uint8_t unk20[0x48 - 0x20];
     hkMapBase<unsigned short, PropertyBuffer*> m_propertyMap;
@@ -5821,9 +5830,10 @@ void hknpBodyManager::setProperty<void*>(hknpBodyId bodyId, unsigned short key, 
 
 // @f4 0x141da1140
 namespace ns_BSScrapArray_hknpBody_ctor {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    const void* vtable;
+    const ScrapHeap* vtable;
     void* owner;
     uint32_t scratch;
 };
@@ -5917,9 +5927,10 @@ void* BSTArray_ctor_bhkNonSupportContactEvent(void* array)
 
 // @f4 0x141da1240
 namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_ctor {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    const void* vtable;
+    const ScrapHeap* vtable;
     void* owner;
     uint32_t scratch;
 };
@@ -6136,9 +6147,10 @@ extern "C" bool BSTArrayBase_SetAllocSize(void* base, const BSTArrayBase::IAlloc
 
 // A scrap-array allocator whose block bookkeeping is shared with other threads: the scrap heap, the block,
 // the capacity, the array base and two trailing link fields.  src: reasoned name
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* heap;                  // 0x00
+    ScrapHeap* heap;                  // 0x00
     void* data;                  // 0x08
     volatile uint32_t capacity;  // 0x10
     uint32_t pad14;              // 0x14
@@ -8005,9 +8017,10 @@ template uint32_t BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocato
 
 // @f4 0x141da2e80
 namespace ns_BSTArray_AddUninitialized_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pAllocator;     // 00
+    ScrapHeap* pAllocator;     // 00
     void* data;           // 08
     uint32_t capacity;    // 10
 };
@@ -8229,6 +8242,7 @@ public:
 typedef hkVector4f hkcdVertex;
 
 // src: PC_PDB_2019 (hknpShape, 0x30 bytes)
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -8246,7 +8260,7 @@ public:
     hkUint8 m_dispatchType;      // 0x13
     float m_convexRadius;        // 0x14
     hkUint64 m_userData;         // 0x18
-    void* m_properties;          // 0x20
+    hkRefCountedProperties* m_properties;          // 0x20
     hkUint64 unk28;              // 0x28
 };
 
@@ -8563,10 +8577,11 @@ public:
 
 class bhkNPCollisionObject : public NiRefObject {};
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-	void* pScrapHeap;  // 00
+	ScrapHeap* pScrapHeap;  // 00
 	void* pData;       // 08
 	uint32_t uiCapacity;
 };

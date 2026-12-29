@@ -273,11 +273,12 @@ class PlayerCharacter {
     unsigned char cFlags; // 0xe02
 };
 
+class HWND__;
 class Main {
   public:
     void *QWindow() const { return hWnd; }
     char pad_0000[0x30];
-    void *hWnd;
+    HWND__* hWnd;
 };
 class MenuControls {
   public:

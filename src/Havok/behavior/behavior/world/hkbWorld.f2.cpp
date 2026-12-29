@@ -74,8 +74,9 @@ public:
   }
 };
 
+class hkbEvent;
 struct hkbEventQueue {
-  void *m_data;
+  hkbEvent* m_data;
   int m_capacity;
   int m_head;
   int m_tail;
@@ -87,9 +88,10 @@ struct hkbEventQueue {
   }
 };
 
+class hkaSkeleton;
 struct hkbCharacterSetup {
   char m_pad[0x20];
-  void *m_skeleton;
+  hkaSkeleton* m_skeleton;
 };
 
 class hkbCharacter {

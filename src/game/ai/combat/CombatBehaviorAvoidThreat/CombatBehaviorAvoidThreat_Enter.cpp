@@ -249,8 +249,9 @@ public:
   virtual void *Destroy(int flags);
   long references;
 };
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyAvoidThreat {
-  void *pSearch;
+  CombatNavmeshSearch* pSearch;
   float fCurrentThreatScore, fActorHealth;
   CombatPathingGoalPolicyAvoidThreat() : pSearch(0) {}
 };

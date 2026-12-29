@@ -192,11 +192,12 @@ public:
     virtual void WriteInterpolatorData(const void* data);
 };
 
+class NiPosData;
 struct NiPoint3Interpolator {
     char unknown0[0x18];
     float value[3];
     char unknown1[4];
-    const void* keyframeData;
+    const NiPosData* keyframeData;
 
     void SaveBinary(BinaryStream* stream);
 };

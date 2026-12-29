@@ -5772,8 +5772,9 @@ public:
 	};
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-	void* pArena;
+	ScrapHeap* pArena;
 };
 
 template <class Key, class Value, class EntryT, class Alloc, int Size, int Unk>
@@ -14111,8 +14112,9 @@ namespace BSStringPool { struct Entry; }
 
 template <class T> class BSTScrapSet { public: struct Entry; };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 
 struct BSTBTreePolicyScrapNode {
@@ -14475,9 +14477,10 @@ void ReserveArrayStorage(ManagedArray* self, uint32_t count)
 // @f4 0x1427ab2b0
 namespace ns_BSTArray_SetAllocSize_BSTSmartPointer_BSScript_PropertyGroupInfo_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
     uint32_t unknown014;

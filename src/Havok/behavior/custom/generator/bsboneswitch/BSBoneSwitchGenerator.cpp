@@ -29,12 +29,13 @@ private:
 };
 
 // src: RTTI.
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode_ctor_hkbNodeType_ {
 protected:
     explicit hkbGenerator(int nodeType) throw() : hkbNode_ctor_hkbNodeType_(nodeType), output(0) {}
 private:
     GeneratorState_hkbGeneratorPartitionInfo_ctor generatorState;
-    void* output;
+    hkbGeneratorSyncInfo* output;
     unsigned char generatorPadding[0x10];
 };
 
@@ -50,7 +51,7 @@ class BSBoneSwitchGenerator : public hkbGenerator {
 public:
     BSBoneSwitchGenerator();
 private:
-    void* defaultGenerator;
+    hkbGenerator* defaultGenerator;
     BoneArray children;
 };
 
@@ -127,28 +128,32 @@ public:
 };
 
 // src: RTTI (.?AVBSBoneSwitchGenerator@@); fields from this function
+class hkbVariableBindingSet;
+class hkbNodeInfo;
+class hkbGeneratorSyncInfo;
+class hkbGenerator;
 class BSBoneSwitchGenerator {
 public:
     virtual ~BSBoneSwitchGenerator();
 
     void* unk08;
-    void* m_variableBindingSet_m_pntr;
+    hkbVariableBindingSet* m_variableBindingSet_m_pntr;
     void* m_cachedBindables_m_data;
     void* unk20;
     void* unk28;
     void* m_userData;
     void* m_name_m_stringAndFlag;
     void* unk40;
-    void* m_nodeInfo;
+    hkbNodeInfo* m_nodeInfo;
     void* unk50;
     void* unk58;
     void* unk60;
     void* unk68;
     void* unk70;
-    void* m_syncInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
     void* unk80;
     void* unk88;
-    void* m_pDefaultGenerator;
+    hkbGenerator* m_pDefaultGenerator;
     ChildGenerator** children;  // 98 (array storage)
     int32_t childCount;         // A0
 };

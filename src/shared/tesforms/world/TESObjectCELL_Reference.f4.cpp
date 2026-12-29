@@ -1345,6 +1345,7 @@ struct Unknown_Array {
 };
 
 // The data a loaded cell keeps.  src: PC_PDB_2019 LOADED_CELL_DATA
+class QueuedFile;
 struct LOADED_CELL_DATA {
     Unknown_HashMap EmittanceSourceRefMap;
     Unknown_HashMap EmittanceLightRefMap;
@@ -1360,11 +1361,15 @@ struct LOADED_CELL_DATA {
     Unknown_Array FlightAvoidAreasA;
     void* kWaterLock;
     void* hCombinedGeometry;
-    void* spCombinedGeometryTask;
+    QueuedFile* spCombinedGeometryTask;
     BSSimpleList<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > ActivatingRefs;
 };
 
 // A cell of the world.  src: PC_PDB_2019 TESObjectCELL
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL : public TESForm {
 public:
     void RemoveActivatingRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
@@ -1378,11 +1383,11 @@ public:
     uint8_t cCellState;
     bool bAutoWaterLoaded;
     bool bCellDetached;
-    void* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     Unknown_Array ReferencesA;
     void* spAutoWater;
     Unknown_HashMap WaterSet;
@@ -1974,6 +1979,7 @@ private:
 };
 
 // src: PC_PDB_2019 cell bases, fields and lock methods
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     TESObjectREFR* GetFirstRefr(TESObject* apObject, bool abSkipDeleted);
@@ -1990,7 +1996,7 @@ private:
     bool bAutoWaterLoaded;
     bool bCellDetached;
     ExtraDataList* spExtraList;
-    void* pCellData;
+    INTERIOR_DATA* pCellData;
     TESObjectLAND* pCellLand;
     float fWaterHeight;
     NavMeshArray* pNavMeshes;
@@ -2291,6 +2297,7 @@ struct WaterUpdateSet : WaterUpdateSetTraits, WaterUpdateScatterTable {};
 
 }  // namespace
 
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     BSPortalGraph* GetPortalGraph() const;
@@ -2307,7 +2314,7 @@ private:
     bool bAutoWaterLoaded;
     bool bCellDetached;
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
-    void* pCellData;
+    INTERIOR_DATA* pCellData;
     TESObjectLAND* pCellLand;
     float fWaterHeight;
     NavMeshArray* pNavMeshes;

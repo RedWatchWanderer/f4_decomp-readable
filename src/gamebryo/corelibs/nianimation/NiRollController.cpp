@@ -162,12 +162,13 @@ void NiRollController_IsEqual(void)
 
 // @f4 0x141c441a0
 namespace ns_NiRollController_CreateObject {
+class NiFloatData;
 struct NiRollController {
     void* vtable;
     uint8_t pad8[0x40];
     int m_uiLastIdx;
     uint8_t pad4c[0x4];
-    void* m_spFloatData_m_pObject;
+    NiFloatData* m_spFloatData_m_pObject;
 };
 
 extern int MemoryManager_Instance_uiinitFence;

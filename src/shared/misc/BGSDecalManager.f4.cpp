@@ -976,9 +976,10 @@ public:
 };
 
 
+class hknpCollisionFilter;
 struct hknpCollisionQuery
 {
-	void* m_filter;                      // 00
+	hknpCollisionFilter* m_filter;                      // 00
 	hknpQueryFilterData m_filterData;    // 08
 	hkUint8 m_levelOfDetail;             // 18
 };

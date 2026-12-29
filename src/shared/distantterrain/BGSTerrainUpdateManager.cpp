@@ -544,6 +544,7 @@ namespace BGSBtoDB {
     BSResource::ErrorCode Request(ObjectBlockHandle& aResult, BGSTerrainNode* apNode, int aCell, short aX, short aY);
 }
 
+class BGSTerrainManager;
 class BGSTerrainNode {
 public:
     union NodeState {
@@ -556,7 +557,7 @@ public:
         };
     };
 
-    void* pManager;
+    BGSTerrainManager* pManager;
     void* ChunkHandle;
     void* BlockHandle;
     void* TreeHandle;

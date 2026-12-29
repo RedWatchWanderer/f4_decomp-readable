@@ -289,10 +289,11 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class Actor;
 struct ActorMover
 {
     uint8_t pad0[0x8];
-    void* pActor;
+    Actor* pActor;
 };
 
 struct Object2
@@ -1739,10 +1740,11 @@ public:
     }
 };
 
+class TESFileArray;
 class Actor {
 public:
     char pad[8];
-    void* pActorData; // +8
+    TESFileArray* pActorData; // +8
     const BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>& QMovementControllerNPC() const;
 };
 

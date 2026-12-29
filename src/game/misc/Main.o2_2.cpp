@@ -1004,6 +1004,7 @@ void Main_OnIdle_UpdateAnimationsAndEffects(void)
 namespace ns_Main_OnIdle_UpdateImageSpace {
 
 // An image space modifier instance that is alive in the modifier list.
+class NiAVObject;
 class ImageSpaceModifierInstance : public NiRefObject {
 public:
     virtual void GetRTTI();
@@ -1052,7 +1053,7 @@ public:
 
     unsigned int m_unk0c;
     float m_fStrength;
-    void* m_pTarget;
+    NiAVObject* m_pTarget;
     float m_fAge;
     unsigned int m_uiFlags;
 };
@@ -2080,6 +2081,7 @@ extern StaticAvoidNodeManager* BSTSingletonSDMBase_pinstanceS_StaticAvoidNodeMan
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // ProcessLists singleton
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler singleton
 
+class NiCamera;
 struct BSFaceGenManager
 {
     char pad_0000[0x34a8];

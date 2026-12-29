@@ -120,6 +120,7 @@ public:
     ActiveEffect* FindEffect(MagicItem* apSpell, EffectItem* apEffectItem);
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -247,7 +248,7 @@ public:
     virtual void unresolved_vfunc_122();
     virtual void unresolved_vfunc_123();
     virtual void unresolved_vfunc_124();
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;

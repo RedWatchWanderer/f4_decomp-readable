@@ -71,9 +71,10 @@ extern "C" void* BSXAudio2Audio_vftable;
 extern "C" void BSXAudio2GameSound_ClearDefaultOutputMatrices();
 extern "C" void BSAudio_dtor(void* self);
 
+class BSAudioListener;
 struct BSXAudio2Audio {
     void* vtable;
-    void* pListener;
+    BSAudioListener* pListener;
 };
 
 extern "C" void BSXAudio2Audio_dtor(BSXAudio2Audio* self)

@@ -97,9 +97,10 @@ struct LOADED_REF_DATA {
   void *waterType;
   NiAVObject *pData3D;
 };
+class TESObjectCELL;
 class TESObjectREFR : public TESForm {
   char referenceBases[0x98];
-  void *pParentCell;
+  TESObjectCELL* pParentCell;
   OBJ_REFR data;
   LOADED_REF_DATA *pLoadedData;
   BGSInventoryList *pInventoryList;

@@ -81,6 +81,7 @@ public:
 };
 
 // A form.  src: PC_PDB_2019 TESForm
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -91,7 +92,7 @@ public:
 
     bool IsInitialized() const { return ((iFormFlags >> 3) & 1) != 0; }
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sFormEditorIDFlags;

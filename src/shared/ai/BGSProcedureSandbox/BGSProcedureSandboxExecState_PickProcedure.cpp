@@ -229,6 +229,7 @@ class SandboxArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
   T &operator[](unsigned idx) { return static_cast<T *>(data)[idx]; }
 };
+class IProcedureTreeExecState;
 class BGSProcedureSandboxExecState {
 public:
   void *vftable;
@@ -241,7 +242,7 @@ public:
   int iNumPendingPathRequests;
   unsigned uiBitFlag;
   int eProcedure;
-  void *pProcedureExecState;
+  IProcedureTreeExecState* pProcedureExecState;
   char TargetWrapper[32];
   float fProcedureDuration, fLastTimeChanged;
   float NextTimeToChangeLocations, NextTimeToScanWorld, AtLocationLongEnough;

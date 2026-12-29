@@ -2277,11 +2277,12 @@ namespace ns_BSTObjectArena_Clear_bhkRagdollPenetrationUtil {
 // also frees the free list.
 
 // src: PC_PDB_2019 (class name)
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
     void Deallocate(void* memory) const;
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 namespace bhkRagdollPenetrationUtil
@@ -2374,11 +2375,12 @@ namespace ns_BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Clear {
 // also frees the free list.
 
 // src: PC_PDB_2019 (class name)
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
     void Deallocate(void* memory) const;
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 class bhkRagdollSystem;

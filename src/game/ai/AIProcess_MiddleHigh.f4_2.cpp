@@ -485,6 +485,9 @@ static __forceinline void AddTail(BSSimpleList<ObjectstoAcquire*>& arList, Objec
     }
 }
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess
 {
 public:
@@ -496,9 +499,9 @@ private:
     void SortObjectListByDistance();
 
 public:
-    void* pMiddleLow;                           // 0x00
-    void* pMiddleHigh;                          // 0x08
-    void* pHigh;                                // 0x10
+    MiddleLowProcessData* pMiddleLow;                           // 0x00
+    MiddleHighProcessData* pMiddleHigh;                          // 0x08
+    HighProcessData* pHigh;                                // 0x10
     ActorPackage CurrentPackage;                // 0x18
     unsigned char pad_048[0x20];
     BSSimpleList<ObjectstoAcquire*> ObjectList; // 0x68

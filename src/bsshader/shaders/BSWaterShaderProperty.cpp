@@ -26,14 +26,19 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 
 // src: RTTI for the class; reasoned names for shader state and clone fields.
+class NiTimeController;
+class NiExtraDataContainer;
+class BSFadeNode;
+class BSEffectShaderData;
+class BSShaderMaterial;
 class BSWaterShaderProperty {
 public:
     void* virtualTable;
     uint32_t referenceCount;
     uint32_t objectFlags;
     const char* name;
-    void* controller;
-    void* extraData;
+    NiTimeController* controller;
+    NiExtraDataContainer* extraData;
     uint16_t extraDataCount;
     uint16_t extraDataCapacity;
     uint32_t shadeFlags;
@@ -41,9 +46,9 @@ public:
     uint64_t shaderFeatures;
     float alpha;
     uint32_t renderFlags;
-    void* effectData;
-    void* material;
-    void* renderPasses;
+    BSFadeNode* effectData;
+    BSEffectShaderData* material;
+    BSShaderMaterial* renderPasses;
     void* debugRenderPasses;
     uint32_t renderPassState;
     uint32_t shaderType;
@@ -741,13 +746,14 @@ public:
     unsigned __int64 uiVertexDesc;
 };
 
+class BSInstanceGroupPass;
 class BSRenderPass {
 public:
     char* pCommandBuffer;
     BSShader* pShader;
     BSShaderProperty* pShaderProperty;
     BSGeometry* pGeometry;
-    void* pInstanceGroupPass;
+    BSInstanceGroupPass* pInstanceGroupPass;
     void* pDebrisInstanceGroupPass;
     BSLight** ppSceneLights;
     BSRenderPass* pNext;
@@ -773,6 +779,8 @@ public:
     NiTexture* spNormalMap01;
 };
 
+class BSFadeNode;
+class BSEffectShaderData;
 class BSShaderProperty : public NiObjectNET {
 public:
     float fAlpha;
@@ -785,8 +793,8 @@ public:
     };
     RenderPassArray kRenderPassList;
     RenderPassArray kDebugRenderPassList;
-    void* pFadeNode;
-    void* pEffectData;
+    BSFadeNode* pFadeNode;
+    BSEffectShaderData* pEffectData;
     BSShaderMaterial* pMaterial;
     unsigned int uiLastAccumTime;
     float fLODFade;

@@ -525,12 +525,13 @@ namespace ns_EffectSetting_InitItemImpl {
 struct PluginFile;
 struct SoundDescriptor;
 
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     bool IsDeleted() const { return ((flags >> 3) & 1) != 0; }
     uint32_t formId;
@@ -853,8 +854,9 @@ struct BGSLocalizedString {
     const char* text;
     void BSFixedStringCS_operator_assign(const BGSLocalizedString&) throw();
 };
+class TESConditionItem;
 struct TESCondition {
-    void* head;
+    TESConditionItem* head;
     void Copy(const TESCondition&, void*) throw();
 };
 class EffectSetting : public TESForm {
@@ -980,12 +982,13 @@ struct SoundPairArray
     BSTArrayBase base;
 };
 
+class TESConditionItem;
 class TESCondition
 {
 public:
     void ClearAllConditionItems();
 
-    void* head;                          // src: CommonLibF4 TESCondition.h
+    TESConditionItem* head;                          // src: CommonLibF4 TESCondition.h
 };
 
 // src: RTTI (EffectSetting)

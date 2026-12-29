@@ -122,13 +122,15 @@ inline unsigned int Add(BSTArray<T, BSTArrayHeapAllocator>& arArray, const T& ar
 }
 
 
+class bhkNPCollisionObject;
+class BSNavmeshObstacleCoverData;
 class BSNavmeshObstacleData : public NiRefObject {
 public:
     BSNavmeshObstacleData();
     static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 16, true); }
 
-    void* pColObj;
-    void* spCoverData;
+    bhkNPCollisionObject* pColObj;
+    BSNavmeshObstacleCoverData* spCoverData;
     NiPoint3A Center;
     NiPoint4 hkRot;
     NiMatrix3 OriginalOrientation;
@@ -1106,6 +1108,7 @@ struct hknpCollisionQuery {
   }
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
   hkUint16 m_flags;
@@ -1113,7 +1116,7 @@ public:
   hkUint8 m_dispatchType;
   hkReal m_convexRadius;
   hkUlong m_userData;
-  void *m_properties;
+  hkRefCountedProperties* m_properties;
   hknpShape(hkUint8 dispatchType, float radius) : m_properties(0) {
     m_numShapeKeyBits = 0;
     m_dispatchType = dispatchType;

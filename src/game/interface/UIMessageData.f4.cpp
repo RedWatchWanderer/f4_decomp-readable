@@ -1072,11 +1072,12 @@ public:
 };
 
 // The Vault-Boy animation the HUD plays.  src: PC_PDB_2019
+class BGSSoundDescriptorForm;
 struct HUDPerkVaultBoyData {
     HUDPerkVaultBoyData() : pSoundForm(0), VATSCritAppliedAnim(false), VATSCritFilledAnim(false), DialogueSpeechChallengeAnim(false) {}
 
     BSFixedString SwfName;              // 00
-    const void* pSoundForm;             // 08
+    const BGSSoundDescriptorForm* pSoundForm;             // 08
     bool VATSCritAppliedAnim;           // 10
     bool VATSCritFilledAnim;            // 11
     bool DialogueSpeechChallengeAnim;   // 12

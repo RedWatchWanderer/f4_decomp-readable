@@ -149,9 +149,10 @@ unsigned __int64 hkFixedBlockStreamAllocator::getCapacity() const  // src: PC_PD
 // @f4 0x1419bf270
 namespace ns_hkFixedBlockStreamAllocator_init {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-	void* DebugInfo;
+	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
 	long LockCount;
 	long RecursionCount;
 	void* OwningThread;
@@ -417,9 +418,10 @@ void hkFixedBlockStreamAllocator::getMemoryStatistics(hkMemoryAllocator::MemoryS
 // @f4 0x1419bf4f0
 namespace ns_hkFixedBlockStreamAllocator_rebuildFreelist {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-	void* DebugInfo;
+	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
 	long LockCount;
 	long RecursionCount;
 	void* OwningThread;

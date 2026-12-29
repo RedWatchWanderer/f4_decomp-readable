@@ -535,7 +535,7 @@ struct ObjectListArray {
 };
 class BGSPackageDataObjectList : public BGSNamedPackageData<IAITarget> {
 public:
-    void* IterInterface;
+    BGSPackageDataObjectList* IterInterface;
     ObjectListArray Array;
     float fRadius;
     BGSPackageDataObjectList();

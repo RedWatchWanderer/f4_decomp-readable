@@ -100,11 +100,12 @@ static __forceinline void timer_begin(TimerBuf* tls, const char* name)
     }
 }
 
+class hkaAnimatedSkeleton;
 struct hkbAnimatedSkeletonGenerator
 {
     virtual void update(hkbContext const& context, float timestep);
     char pad[0x80];
-    void* m_animatedSkeleton;
+    hkaAnimatedSkeleton* m_animatedSkeleton;
 };
 void hkbAnimatedSkeletonGenerator::update(hkbContext const& context, float timestep)
 {
@@ -203,12 +204,13 @@ protected:
 };
 
 // src: RTTI.
+class hkaAnimatedSkeleton;
 class hkbAnimatedSkeletonGenerator : public hkbGenerator
 {
 public:
     hkbAnimatedSkeletonGenerator(hkFinishLoadedObjectFlag flag) throw();
     virtual void Update();
-    void* m_animatedSkeleton;   // 0x88
+    hkaAnimatedSkeleton* m_animatedSkeleton;   // 0x88
 };
 
 // src: PC_PDB_2019 0x141f43460

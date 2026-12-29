@@ -843,10 +843,11 @@ public:
     char header[0x70];
     NiTransform m_kLocal;
 };
+class NiCamera;
 class NiUpdateData {
 public:
     float time;
-    void* camera;
+    NiCamera* camera;
     unsigned flags, renderObjects, fadeNodeDepth;
     NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };
@@ -1160,6 +1161,7 @@ class NiAVObject : public NiObjectNET {};
 
 class NiControllerManager;
 
+class NiTextKeyExtraData;
 class NiControllerSequence : public NiRefObject {
 public:
     BSFixedString m_kName;
@@ -1168,7 +1170,7 @@ public:
     void* m_pkInterpArray;
     void* m_pkIDTagArray;
     float m_fSeqWeight;
-    void* m_spTextKeys;
+    NiTextKeyExtraData* m_spTextKeys;
     uint32_t m_eCycleType;
     float m_fFrequency;
     float m_fBeginKeyTime;

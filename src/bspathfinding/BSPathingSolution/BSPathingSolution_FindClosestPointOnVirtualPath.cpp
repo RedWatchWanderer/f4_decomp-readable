@@ -53,10 +53,11 @@ public:
                                       NiPoint3 &);
 };
 
+class MovementMessage;
 class BSVirtualPathingNode {
 public:
   BSPathingLocation Location;
-  void *spActionAtNode;
+  MovementMessage* spActionAtNode;
   const BSPathingLocation& GetLocation() const { return Location; }
 };
 

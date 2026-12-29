@@ -252,6 +252,8 @@ public:
     char animationState[0x59b - 0x270];
     bool bFaceGenLoadPending;
 };
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess {
 public:
     class PendingActorHeadData : public BSFaceGenPendingHeadData {
@@ -259,8 +261,8 @@ public:
         unsigned short usUpdateFlags;
         virtual void PostProcess() throw();
     };
-    void* pMiddleLow;
-    void* pMiddleHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;
     BSFaceGenAnimationData* GetFaceAnimationData(Actor&);
     unsigned short GetAll3DUpdateFlags() const;

@@ -171,9 +171,10 @@ struct BoundObjectMethods {
     const char *(*GetName)(TESBoundObject *);
 };
 
+class BSExtraData;
 class BaseExtraList {
   public:
-    void *pHead;
+    BSExtraData* pHead;
     void *pTail;
     void *pFlags;
 };

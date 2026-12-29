@@ -138,6 +138,8 @@ struct NavLink;
 struct NavWaypoint;
 struct NavGrid { char data[48]; };
 
+class BSPathingCell;
+class BSNavmeshInfo;
 class BSNavmesh {
 public:
     void DoClearNavMesh();
@@ -158,8 +160,8 @@ public:
     IntSet ActivePrecutsA;
     IntMap PortalSwapsA;
     NavArray<NavLink> DisabledLinksA;
-    void *spParentCell;
-    void *pNavmeshInfo;
+    BSPathingCell* spParentCell;
+    BSNavmeshInfo* pNavmeshInfo;
     NavArray<NavWaypoint> WaypointsA;
 };
 

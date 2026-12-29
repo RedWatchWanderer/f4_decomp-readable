@@ -64,9 +64,10 @@ template <> struct hknpThreadSafetyCheck::Accessor<1> {
   Accessor(hknpThreadSafetyCheck &check) : owner(check) { owner.acquireWriteAccess(); }
   ~Accessor() { owner.releaseWriteAccess(); }
 };
+class hknpMotionManager;
 struct hknpBodyManager {
-  void *m_world;
-  void *m_motionManager;
+  hknpWorld* m_world;
+  hknpMotionManager* m_motionManager;
   hkArray<hknpBody> m_bodies;
   char managerState[0x48];
   const hknpBody &getBody(hknpBodyId id) const { return m_bodies[int(id.m_value)]; }

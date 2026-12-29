@@ -327,6 +327,7 @@ enum DETECTION_PRIORITY
     DETECTION_PRIORITY_NORMAL = 3
 };
 
+class ExtraDataList;
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -468,7 +469,7 @@ public:
     uint64_t data5;
     LOADED_REF_DATA* pLoadedData;
     BGSInventoryList* pInventoryList;
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     unsigned short usRefScale;
     unsigned char eModelState;
     bool bPredestroyed;

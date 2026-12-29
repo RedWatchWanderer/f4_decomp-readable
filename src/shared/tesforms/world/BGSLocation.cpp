@@ -1261,13 +1261,14 @@ struct VTable13
     void* vf13;
 };
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     VTable13* vtable;
     uint8_t pad8[0xc];
     int iFormID;
     uint8_t pad18[0xe8];
-    void* spExtraList_pPtr;
+    ExtraDataList* spExtraList_pPtr;
 };
 
 struct BGSLocation
@@ -4351,8 +4352,9 @@ extern "C" void AllocateSufficient_UnloadedRefData_BSTArrayHeapAllocator(TwelveB
 namespace ns_BSTArray_ConditionalRemove_SpecialRefData {
 // One special reference of a location: the reference type, the reference and its position.
 // src: PC_PDB_2019 0x140383e10
+class BGSLocationRefType;
 struct SpecialRefData {
-    void* pType;
+    BGSLocationRefType* pType;
     uint32_t iRefID;
     uint32_t iCellID;
     int16_t sX;
@@ -5818,10 +5820,11 @@ void TESDataHandler::TESDataHandler_ForEachFormOfType_lambda_870b8723<ResetZones
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_9923557d {
 enum ENUM_FORM_ID : int32_t {};
 
+class BGSLocation;
 struct TESQuest
 {
     uint8_t unk00[0xd8];
-    void* pNonDormantLocation;
+    BGSLocation* pNonDormantLocation;
 };
 
 struct Lambda
@@ -6082,13 +6085,14 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 class ScrapHeap;
 
 // The base of every form.  src: PC_PDB_2019 (BaseFormComponent, TESForm layouts), f4decomp_symbols.json
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -6442,10 +6446,11 @@ struct ReadScope
     }
 };
 
+class BSExtraData;
 struct ExtraDataList
 {
     void* first;
-    void* last;
+    BSExtraData* last;
     const uint8_t* presence;
 };
 
@@ -9283,9 +9288,10 @@ namespace ns_BSTArray_BGSLocation_BSScrapArrayAllocator_Add {
 struct ArrayItem;
 
 // Allocator that keeps its items in the scrap heap's block.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     ArrayItem** buffer;
     uint32_t capacity;
 };

@@ -5,11 +5,12 @@
 // @f4 0x141eea3d0
 namespace ns_hkbLayerGenerator_activate {
 class hkbContext;
+class hkbBoneWeightArray;
 class hkbLayer {
 public:
     char generatorState[0x38];
     float m_weight;
-    void* m_boneWeights;
+    hkbBoneWeightArray* m_boneWeights;
     float m_fadeInDuration, m_fadeOutDuration;
     int m_onEventId, m_offEventId;
     hkBool m_onByDefault,m_useMotion;
@@ -94,11 +95,12 @@ public:
         return m_rootBehavior ? m_rootBehavior : m_character->m_behaviorGraph;
     }
 };
+class hkbBoneWeightArray;
 class hkbLayer {
 public:
     char generatorState[0x38];
     float m_weight;
-    void* m_boneWeights;
+    hkbBoneWeightArray* m_boneWeights;
     float m_fadeInDuration, m_fadeOutDuration;
     int m_onEventId, m_offEventId;
     hkBool m_onByDefault,m_useMotion;

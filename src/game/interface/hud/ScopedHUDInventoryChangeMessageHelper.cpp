@@ -462,8 +462,9 @@ struct BSFixedStringCS {
 void BSFixedStringCS_ctor_2(BSFixedStringCS* dest, const BSFixedStringCS* src);
 
 // src: PDB 1.10.155 - HUDInventoryChangeMessageEvent
+class TESBoundObject;
 struct HUDInventoryChangeMessageEvent {
-    void* pBoundObject;               // 0x00
+    TESBoundObject* pBoundObject;               // 0x00
     BSFixedStringCS FullDisplayName;  // 0x08
     int Count;                        // 0x10
     int eChangeType;                  // 0x14

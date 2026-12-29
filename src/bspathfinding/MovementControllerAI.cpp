@@ -905,9 +905,10 @@ uint32_t BSTArray_Add_MovementArbiter(ArbiterArray* self, MovementArbiter* aP0)
 namespace ns_BSTArray_Add_char_uint {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 
@@ -2918,12 +2919,13 @@ struct BSScrapArray
     char pad1c[4];
 };
 
+class IMovementState;
 struct MovementAgent
 {
     void* m_vtable;
     volatile long m_refCount;
     char pad[4];
-    void* pMovementState;
+    IMovementState* pMovementState;
 };
 
 struct ActiveAgentSmartPtr

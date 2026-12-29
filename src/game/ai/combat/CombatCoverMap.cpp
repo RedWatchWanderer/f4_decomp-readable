@@ -613,6 +613,7 @@ void LocalCombatCoverReservation::CombatCoverReservation_FindUnreservedSegment(f
 // @f4 0x141004900
 namespace ns_CombatCoverReservation_ValidateCoverEdge {
 
+class BSNavmeshInfo;
 class CombatCoverEdge {
 public:
     CombatCoverEdge& operator=(const CombatCoverEdge& rhs)
@@ -631,7 +632,7 @@ public:
         return *this;
     }
 
-    void* pLocation;
+    BSNavmeshInfo* pLocation;
     uint16_t usFlags;
     __declspec(align(8)) uint32_t uiNavmeshIndex;
     __declspec(align(8)) NiPoint3 kLeftPoint;
@@ -1281,9 +1282,10 @@ uint32_t ItemArray::BSTArray_ForEach_CombatCoverReservation(ItemVisitor* visitor
 
 // @f4 0x141006120
 namespace ns_BSTArray_ForEach_CombatCoverSegment {
+class CombatCoverLocation;
 struct CombatCoverSegment
 {
-    void* pInner;
+    CombatCoverLocation* pInner;
     uint64_t unknown08;
 };
 
@@ -1952,10 +1954,11 @@ uint32_t SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_128_Add(const uin
 // @f4 0x141006f00
 namespace ns_BSTArray_CombatCoverReservation_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

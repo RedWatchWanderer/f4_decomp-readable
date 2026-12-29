@@ -422,10 +422,11 @@ extern "C" void CombatEventSource_Unregister(void* self, int a, void* b);
 extern "C" void CombatController_RemoveTargetSelector(void* self, void* obj);
 extern "C" void CombatObjectBase_dtor(void* self);
 
+class CombatController;
 struct CombatTargetSelectorStandard {
     void* vtable;
     uint64_t unk08;
-    void* pCombatController;
+    CombatController* pCombatController;
 };
 
 extern "C" void CombatTargetSelectorStandard_dtor(CombatTargetSelectorStandard* self)
@@ -1961,10 +1962,11 @@ extern "C" void CombatEventSource_Unregister(void* self, int a, void* b);
 extern "C" void CombatController_RemoveTargetSelector(void* self, void* obj);
 extern "C" void CombatObjectBase_dtor(void* self);
 
+class CombatController;
 struct CombatTargetSelectorStandard {
     void* vtable;
     uint64_t unk08;
-    void* pCombatController;
+    CombatController* pCombatController;
 };
 
 extern "C" void CombatTargetSelectorPreferred_dtor(CombatTargetSelectorStandard* self)
@@ -3128,6 +3130,7 @@ public:
     virtual ~CombatTargetSelectorBase_CombatObjectBase_dtor() throw();
 };
 
+class CombatController;
 class CombatTargetSelector : public CombatTargetSelectorBase_CombatObjectBase_dtor
 {
 public:
@@ -3138,7 +3141,7 @@ public:
     }
 
     char pad08[8];
-    void* target;       // 0x10
+    CombatController* target;       // 0x10
 };
 
 class CombatTargetSelectorStandard : public CombatTargetSelector

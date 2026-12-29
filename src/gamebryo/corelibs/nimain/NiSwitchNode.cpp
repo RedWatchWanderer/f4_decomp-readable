@@ -366,15 +366,19 @@ struct NiUIntArray {
 void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(NiUIntArray* array, uint32_t maxSize);  // NiTPrimitiveArray::SetSize
 
 // src: RTTI (.?AVNiSwitchNode@@); fields from this function, names from the modding community (Gamebryo)
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 class NiSwitchNode {
 public:
     virtual ~NiSwitchNode();
 
     void* unk008;
     void* m_kName_pData;
-    void* m_spControllers_m_pObject;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -401,7 +405,7 @@ public:
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* m_spCollisionObject_m_pObject;
+    NiCollisionObject* m_spCollisionObject_m_pObject;
     void* m_uFlags_Flags;
     void* uiUserData;
     void* unk118;

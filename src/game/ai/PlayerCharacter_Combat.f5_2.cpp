@@ -735,11 +735,12 @@ struct bhkCollisionQueryResultHandle
     bhkCollisionQueryResultHandle() : value(-1) {}
     __int64 value;
 };
+class hknpCollisionResult;
 struct bhkCollisionQueryResult
 {
     bhkCollisionQueryResult() : data(0), size(0), flags(7) {}
     bool HasHit() const;
-    void* data;
+    hknpCollisionResult* data;
     int size, flags;
 };
 

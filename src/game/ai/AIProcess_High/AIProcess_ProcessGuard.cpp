@@ -165,6 +165,7 @@ struct PACKAGE_DATA
 };
 
 // src: PDB 1.10.155 (class, members, the virtual slot this function calls)
+class TESPackageData;
 class TESPackage : public TESForm
 {
 public:
@@ -174,7 +175,7 @@ public:
     unsigned int GetLocationRadius(Actor* apActor);
 
     PACKAGE_DATA PackData;
-    void* pPackData;
+    TESPackageData* pPackData;
     PackageLocation* pPackLoc;
     PackageTarget* pPackTarg;
     uint8_t GetWorldSpace[0x28];

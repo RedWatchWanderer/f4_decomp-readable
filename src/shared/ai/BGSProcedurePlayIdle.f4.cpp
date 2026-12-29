@@ -230,6 +230,7 @@ private:
     unsigned char inputState[32];
 };
 
+class TESIdleForm;
 class ActionOutput
 {
 protected:
@@ -237,8 +238,8 @@ protected:
     BSFixedString name;
     BSFixedString event;
     unsigned int result;
-    void* first;
-    void* second;
+    TESIdleForm* first;
+    TESIdleForm* second;
     unsigned int state;
 };
 
@@ -626,6 +627,7 @@ struct ActionInput
 	void* pad08[4];
 };
 
+class TESIdleForm;
 struct ActionOutput
 {
 	BSFixedString strAnimEvent;
@@ -633,7 +635,7 @@ struct ActionOutput
 	unsigned int uiResult;
 	unsigned int pad14;
 	void* pSequence;
-	void* pAnimGraph;
+	TESIdleForm* pAnimGraph;
 	unsigned int uiSequenceIndex;
 	unsigned int pad2c;
 

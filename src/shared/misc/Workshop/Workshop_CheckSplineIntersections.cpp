@@ -164,6 +164,7 @@ public:
 };
 
 struct hknpCollisionFilter;
+class hknpBody;
 struct hknpClosestPointsQuery {
     hknpCollisionFilter* filter;
     uint16_t materialId;
@@ -172,7 +173,7 @@ struct hknpClosestPointsQuery {
     uint8_t levelOfDetail;
     const hknpShape* shape;
     float maxDistance;
-    const void* body;
+    const hknpBody* body;
 
     explicit hknpClosestPointsQuery(const hknpShape* value)
     {

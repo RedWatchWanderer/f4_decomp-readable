@@ -193,6 +193,7 @@ namespace ns_TESRegionObject_dtor {
 extern "C" void* TESRegionObject_vftable;
 extern "C" void* TESRegionObjectBase_vftable;
 
+class TESRegionObjectList;
 struct TESRegionObject {
     void* vtable;
     uint64_t pForm;
@@ -202,7 +203,7 @@ struct TESRegionObject {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    void* pChildren;
+    TESRegionObjectList* pChildren;
 };
 
 extern "C" void TESRegionObject_dtor(TESRegionObject* self)
@@ -643,6 +644,7 @@ extern "C" void* TESRegionObjectBase_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
+class TESRegionObjectList;
 struct TESRegionObject {
     void* vtable;
     uint64_t pForm;
@@ -652,7 +654,7 @@ struct TESRegionObject {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t unk38;
-    void* pChildren;
+    TESRegionObjectList* pChildren;
 };
 
 extern "C" TESRegionObject* TESRegionObject_scalar_deleting_dtor(TESRegionObject* self, int flags)

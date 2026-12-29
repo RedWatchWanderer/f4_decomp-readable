@@ -426,10 +426,11 @@ namespace ns_BSPathingSolution_ComputeApproxLocationForDistance {
 extern const NiPoint3 NiPoint3_ZERO;   // all-zero point
 
 // 0x48 bytes; the location at +0 (base) and the tangent at +0x38.
+class MovementMessage;
 class BSPathingNode : public BSPathingLocation
 {
 public:
-    void* pActionAtNode;   // 0x30  src: reasoned
+    MovementMessage* pActionAtNode;   // 0x30  src: reasoned
     NiPoint3 Tangent;      // 0x38  src: reasoned
     float fUnknown44;      // 0x44  meaning unknown
 };

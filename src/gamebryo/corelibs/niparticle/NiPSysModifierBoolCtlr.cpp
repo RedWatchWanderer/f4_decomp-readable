@@ -76,6 +76,8 @@ namespace ns_NiPSysModifierBoolCtlr_Update {
 // src: RTTI (NiPSysModifierActiveCtlr, virtual function slot 42)
 extern float NiInterpController_INVALID_TIME;
 
+class NiObjectNET;
+class NiInterpolator;
 struct NiPSysModifierActiveCtlr {
     void* vtable;          // 0x00
     uint32_t m_uiRefCount;        // 0x08
@@ -83,9 +85,9 @@ struct NiPSysModifierActiveCtlr {
     uint16_t flags;        // 0x10
     uint8_t pad12[0x1e];   // 0x12..0x2f
     float value30;         // 0x30
-    void* ptr38;           // 0x38
+    NiObjectNET* ptr38;           // 0x38
     uint8_t pad40[0x8];    // 0x40..0x47
-    void* ptr48;           // 0x48
+    NiInterpolator* ptr48;           // 0x48
 };
 
 bool NiTimeController_DontDoUpdate(void* self, float value);

@@ -377,10 +377,11 @@ struct MiddleHighProcessData
     bhkRagdollPenetrationUtil* spPenetrationDetectUtil;
 };
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
 
     template <class TFunctor>

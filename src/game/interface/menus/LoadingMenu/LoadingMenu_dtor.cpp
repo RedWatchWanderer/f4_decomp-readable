@@ -86,9 +86,10 @@ struct ModelHandle {
     }
 };
 class TESLoadScreen;
+class BGSLocation;
 class LoadingMenu : public GameMenuBase {
 public:
-    void* pLoadLocation;
+    BGSLocation* pLoadLocation;
     TESLoadScreen* pArtScreen;
     ProcessObjectsCheck Upgrader;
     BSTArray<TESLoadScreen*> ValidScreensA;

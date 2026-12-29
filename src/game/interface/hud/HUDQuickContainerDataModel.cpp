@@ -6514,6 +6514,8 @@ struct BSHandleRefObject
 };
 
 // Layout of TESObjectREFR for the fields this walk touches. // src: PDB 1.10.155
+class TESBoundObject;
+class ExtraDataList;
 struct TESObjectREFR
 {
     char pad0[0x10];
@@ -6521,9 +6523,9 @@ struct TESObjectREFR
     char pad1[0x0c];
     BSHandleRefObject handleRefObject; // +0x20
     char pad2[0xb0];
-    void* dataObjectReference; // +0xe0
+    TESBoundObject* dataObjectReference; // +0xe0
     char pad3[0x18];
-    void* extraListPtr; // +0x100
+    ExtraDataList* extraListPtr; // +0x100
 };
 
 struct BGSInventoryItem
@@ -10017,13 +10019,14 @@ namespace ns_BSTArray_dtor_ushort {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void* GetBuffer() const { return pData; }
     void Deallocate();
 
-    void* pScrapHeap;       // 00
+    ScrapHeap* pScrapHeap;       // 00
     void* pData;            // 08
     unsigned int uiCapacity;// 10
 };
@@ -15505,10 +15508,11 @@ uint32_t BSTArray_BSTEventSink_RolloverSuppressedEvent_BSTArrayHeapAllocator_Add
 // @f4 0x140aa06c0
 namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSScrapArrayAllocator_Add_HUDQuickContainerDataModel {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };
@@ -15539,9 +15543,10 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };

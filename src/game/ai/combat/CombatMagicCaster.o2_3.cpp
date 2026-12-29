@@ -8760,12 +8760,13 @@ struct CombatMagicPair
 };
 
 // src: RTTI (vtable ??_7CombatInventoryItemMagic@@6B@)
+class EffectItem;
 class CombatInventoryItemMagic : public CombatInventoryItem_ctor_
 {
 public:
     virtual ~CombatInventoryItemMagic();
 
-    void* spell;                    // 0x38
+    EffectItem* spell;                    // 0x38
     uint32_t value40;               // 0x40
     uint32_t value44;               // 0x44
     uint32_t value48;               // 0x48
@@ -8844,6 +8845,9 @@ struct Pair {
 };
 
 // The base item this clone copies into a fresh allocation (Q5 flagged until include/ has it); src: RTTI.
+class TESForm;
+class TBO_InstanceData;
+class BGSEquipSlot;
 class CombatInventoryItemMagic {
 public:
     __forceinline CombatInventoryItemMagic(const CombatInventoryItemMagic* src) throw() {
@@ -8856,10 +8860,10 @@ public:
     virtual void Placeholder();
 
     void* unk08;
-    void* Item_pObject;
-    void* Item_spInstanceData_pPtr;
+    TESForm* Item_pObject;
+    TBO_InstanceData* Item_spInstanceData_pPtr;
     void* unk20;
-    void* Slot_pEquipSlot;
+    BGSEquipSlot* Slot_pEquipSlot;
     void* unk30;
     uint64_t f38;
     uint32_t f40;
@@ -9009,6 +9013,7 @@ public:
     virtual void lightVirtual();
 };
 
+class EffectItem;
 class CombatInventoryItemMagic {
 public:
     virtual void magicVirtual();
@@ -9018,7 +9023,7 @@ public:
     uint64_t unk20;
     uint64_t Slot_pEquipSlot;
     uint64_t unk30;
-    void* pEffect;
+    EffectItem* pEffect;
     uint32_t fDuration;
     uint32_t fMagnitude;
     uint32_t fCost;
@@ -9133,14 +9138,17 @@ extern "C" {
 }
 
 // src: RTTI
+class TESForm;
+class TBO_InstanceData;
+class BGSEquipSlot;
 class CombatInventoryItemMagic {
 public:
     virtual void itemVirtual();
     void* itemField08;
-    void* itemField10;
-    void* itemField18;
+    TESForm* itemField10;
+    TBO_InstanceData* itemField18;
     void* itemField20;
-    void* itemField28;
+    BGSEquipSlot* itemField28;
     void* itemField30;
 };
 
@@ -10515,6 +10523,7 @@ struct InventoryExtraData;
 struct MagicItem;
 struct MemoryManager;
 
+class BGSEquipSlot;
 struct CombatInventoryItem {
     const void* dispatch;
     int32_t references;
@@ -10522,7 +10531,7 @@ struct CombatInventoryItem {
     InventoryExtraData* extraData;
     uint32_t count;
     float score;
-    void* selectedTarget;
+    BGSEquipSlot* selectedTarget;
     uint32_t state;
 };
 
@@ -13879,13 +13888,15 @@ public:
 };
 
 // src: RTTI (CombatMagicCaster)
+class CombatInventoryItemMagic;
+class MagicItem;
 class __declspec(novtable) CombatMagicCaster : public CombatObjectBase
 {
 public:
     CombatMagicCaster() : spMagicItem_m_pObject(0) {}
 
-    void* spMagicItem_m_pObject;    // 10
-    void* pMagic;    // 18
+    CombatInventoryItemMagic* spMagicItem_m_pObject;    // 10
+    MagicItem* pMagic;    // 18
 };
 
 // src: RTTI (CombatMagicCasterReanimate)
@@ -13993,12 +14004,13 @@ struct Timestamp {
 };
 
 // The base of this kind of combat object.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class CombatInventoryItemMagic;
 class CombatMagicCaster : public CombatObjectBase {
 public:
     CombatMagicCaster() : item(0) {}
     virtual ~CombatMagicCaster();
 
-    void* item;
+    CombatInventoryItemMagic* item;
 };
 
 // A combat magic caster that restores health.  src: RTTI (vtable name); layout src: reasoned

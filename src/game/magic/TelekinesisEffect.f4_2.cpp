@@ -807,6 +807,7 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
     hkUint64 m_shapeKeyMask;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -824,7 +825,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape

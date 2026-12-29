@@ -348,6 +348,7 @@ public:
     BSShaderPropertyLightData kLightData;
 };
 
+class BSEffectShaderData;
 class BSShaderProperty : public NiRefObject {
 public:
     class RenderPassArray {
@@ -424,7 +425,7 @@ public:
     RenderPassArray kRenderPassList;
     RenderPassArray kDebugRenderPassList;
     BSFadeNode* pFadeNode;
-    void* pEffectData;
+    BSEffectShaderData* pEffectData;
     BSShaderMaterial* pMaterial;
     unsigned int uiLastAccumTime;
 };
@@ -549,6 +550,7 @@ public:
     unsigned char rendererData[0x478];
 };
 
+class ShadowSceneNode;
 class BSShaderAccumulator {
 public:
     static bool RegisterObject_Standard(BSShaderAccumulator* apAccumulator, BSGeometry* apGeometry, BSShaderProperty* apShaderProp);
@@ -564,7 +566,7 @@ public:
     unsigned int uicurrentPass;
     unsigned int icurrentBucket;
     bool bcurrentActiveA;
-    void* pActiveShadowSceneNode;
+    ShadowSceneNode* pActiveShadowSceneNode;
     unsigned int eRenderMode;
 };
 
@@ -1481,10 +1483,11 @@ struct BSBatchRenderer
 };
 
 // src: PDB 1.10.155
+class NiCamera;
 struct BSShaderAccumulator
 {
     uint8_t          pad000[0x10];
-    void*            m_pkCamera;              // 0x10
+    NiCamera*            m_pkCamera;              // 0x10
     uint8_t          pad018[0x39];
     bool             m_bSortByClosestPoint;   // 0x51
     uint8_t          pad052[0x76];
@@ -1907,11 +1910,12 @@ struct BSShaderAccumulator;
 
 extern void BSShaderManager_SetCurrentAccumulator(BSShaderAccumulator* accumulator);
 
+class NiCamera;
 struct BSShaderAccumulator {
     void RenderGeometryGroup(unsigned int group, bool flag);
 
     unsigned char pad00[0x10];
-    void* m_pkCamera;
+    NiCamera* m_pkCamera;
     unsigned char pad18[0xB0];
     BSBatchRenderer renderer;
 };

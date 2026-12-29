@@ -21,12 +21,14 @@ public:
     virtual const NiNode* IsNode() const;
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
     const char* m_kName;
-    void* m_spControllers;
-    void* pExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
 };
 
 

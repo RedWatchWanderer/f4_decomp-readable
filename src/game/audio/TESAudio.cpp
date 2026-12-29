@@ -95,15 +95,34 @@ bool TESAudio_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 namespace ns_TESAudio_CategorizeVoice {
 // Builds a named entry for a form and adds it to the global entry list.
 
+class TESFileArray;
 struct TESForm {
     void* vtable;      // 00
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     uint32_t iFormFlags;
     uint32_t formID;   // 14
     uint16_t sInGameFormFlags;
     uint8_t formType;  // 1A
 };
 
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+class BGSLocation;
+class AIProcess;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class CastPowerItem;
+class TESRace;
+class Perks;
+class BipedAnim;
 struct Actor : TESForm {
     void* unk020;
     void* unk028;
@@ -124,16 +143,16 @@ struct Actor : TESForm {
     void* unk0A0;
     void* unk0A8;
     void* unk0B0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unk0C0;
     void* unk0C8;
     void* unk0D0;
     void* unk0D8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* unk0E8;
-    void* pLoadedData;
-    void* pInventoryList;
-    void* spExtraList_pPtr;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList_pPtr;
     void* unk108;
     void* unk110;
     void* pPostUpdateDispelList;
@@ -195,15 +214,15 @@ struct Actor : TESForm {
     void* unk2D8;
     void* unk2E0;
     void* unk2E8;
-    void* pEditorLocForm;
-    void* pEditorLocation;
-    void* pCurrentProcess;
-    void* pActorMover;
-    void* pSpeakingAnimArchType;
-    void* spMovementController_pPtr;
-    void* pInitialPackage;
-    void* pCombatController;
-    void* pVendorFaction;
+    TESForm* pEditorLocForm;
+    BGSLocation* pEditorLocation;
+    AIProcess* pCurrentProcess;
+    ActorMover* pActorMover;
+    BGSKeyword* pSpeakingAnimArchType;
+    MovementControllerNPC* spMovementController_pPtr;
+    TESPackage* pInitialPackage;
+    CombatController* pCombatController;
+    TESFaction* pVendorFaction;
     void* AVStorage_BaseValuesA_pBuffer;
     void* unk340;
     void* unk348;
@@ -211,7 +230,7 @@ struct Actor : TESForm {
     void* unk358;
     void* unk360;
     void* unk368;
-    void* pExclusiveBranch;
+    BGSDialogueBranch* pExclusiveBranch;
     void* unk378;
     void* unk380;
     void* unk388;
@@ -230,11 +249,11 @@ struct Actor : TESForm {
     void* unk3F0;
     void* unk3F8;
     void* unk400;
-    void* pCastPowerItems;
-    void* pSelectedPower;
-    void* pRace;
-    void* pPerks;
-    void* spBiped_pPtr;
+    CastPowerItem* pCastPowerItems;
+    TESForm* pSelectedPower;
+    TESRace* pRace;
+    Perks* pPerks;
+    BipedAnim* spBiped_pPtr;
     void* unk430;
     void* unk438;
     uint32_t actorFlags;  // 440
@@ -1975,6 +1994,7 @@ public:
     char musicEvent[1];     // 0x20
 };
 
+class BSIMusicType;
 struct BSMusicEvent
 {
     const void* pMusicType;     // 0x00
@@ -2847,7 +2867,7 @@ struct SoundCategoryConfig {
 };
 
 struct BSSoundCategoryHandle {
-    void* pCategory;
+    BSISoundCategory* pCategory;
 
     BSSoundCategoryHandle(BSISoundCategory* apCategory);
     void Pause(bool abPause, unsigned short ausFadeMS);
@@ -5394,8 +5414,9 @@ void BSSoundCategoryHandle_ctor(void* handle, const void* category);
 void BSSoundCategoryHandle_FadeTo(void* handle, bool immediate, unsigned short fadeMS, unsigned short targetVolume);
 
 // src: PDB 1.10.155
+class BSISoundCategory;
 struct BSSoundCategoryHandle {
-    void* data;
+    BSISoundCategory* data;
 };
 
 void TESAudio_lambda_51baddc5_operator_call(void*, unsigned short aFadeMS, unsigned short a3)
@@ -6591,11 +6612,12 @@ struct Unknown_Functor {
 };
 
 // A form.  src: RTTI (TESForm)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

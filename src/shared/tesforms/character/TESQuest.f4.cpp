@@ -220,7 +220,7 @@ public:
 class TESQuestStageItem {
 public:
   TESCondition objConditions;
-  void *m_pNextQuest;
+  TESQuest* m_pNextQuest;
   unsigned LogEntry;
   unsigned char m_Data, ucIndex;
   bool m_bHasLogEntry;
@@ -1632,6 +1632,8 @@ namespace
 
 extern BSTArray<SharedConditionCache*, BSTArrayHeapAllocator> ConditionCacheA;
 
+class TESGlobal;
+class TESConditionItem;
 class TESQuest : public TESForm
 {
 public:
@@ -1655,7 +1657,7 @@ public:
 	BSTArray<BSTSmallArray<RefHandle, 1>, BSTArrayHeapAllocator> hAliasedHandlesA;
 	BSReadWriteLock AliasAccessLock;
 	BGSLocation* pNonDormantLocation;
-	void* pQuestCompleteXPGlobal;
+	TESGlobal* pQuestCompleteXPGlobal;
 	BSFixedString cSWFFile;
 	uint64_t data;
 	unsigned int uiEventID;
@@ -1673,8 +1675,8 @@ public:
 	uint64_t AliasesTable_pTableA;
 	uint64_t unk180;
 	uint64_t unk188;
-	void* objConditions;
-	void* StoryManagerConditions;
+	TESConditionItem* objConditions;
+	TESConditionItem* StoryManagerConditions;
 	uint64_t unk1a0;
 	uint64_t unk1a8;
 	uint64_t unk1b0;
@@ -6236,6 +6238,9 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -6262,15 +6267,15 @@ public:
     uint64_t unkb0;                         // b0
     // src: PC_PDB_2019 (TESObjectREFR tail: parent cell, rotation, position, base object, loaded data,
     // inventory, extra data; 0x110 bytes)
-    void* parentCell;                       // b8
+    TESObjectCELL* parentCell;                       // b8
     uint64_t unkc0;                         // c0
     uint64_t unkc8;                         // c8
     uint64_t unkd0;                         // d0
     uint64_t unkd8;                         // d8
     TESForm* data_objectReference;          // e0
     uint64_t unke8;                         // e8
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
+    LOADED_REF_DATA* pLoadedData;                      // f0
+    BGSInventoryList* pInventoryList;                   // f8
     ExtraDataList* spExtraList;             // 100
 };
 
@@ -7060,12 +7065,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();         // 00
 
-    void* sourceFiles;          // 08
+    TESFileArray* sourceFiles;          // 08
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18

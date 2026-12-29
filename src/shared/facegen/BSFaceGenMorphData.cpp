@@ -1063,8 +1063,9 @@ struct NiExtraData_dtor_ {
     char unknown[0x10];
 };
 
+class NiPoint3;
 struct BSFaceGenBaseMorphExtraData : NiExtraData_dtor_ {
-    void* morphData;
+    NiPoint3* morphData;
 
     ~BSFaceGenBaseMorphExtraData() throw()
     {

@@ -4,6 +4,7 @@
 
 // @f4 0x141ec2230
 namespace ns_hclSimClothData_addPerInstanceCollidable {
+class hclShape;
 class hclCollidable : public hkReferencedObject
 {
 public:
@@ -14,7 +15,7 @@ public:
     hkBool m_pinchDetectionEnabled;
     char m_pinchDetectionPriority;
     float m_pinchDetectionRadius;
-    const void* m_shape;
+    const hclShape* m_shape;
 };
 
 class hclSimClothData : public hkReferencedObject

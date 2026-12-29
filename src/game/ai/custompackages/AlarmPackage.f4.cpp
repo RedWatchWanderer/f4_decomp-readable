@@ -196,13 +196,14 @@ struct ActorVirtualTable {
     bool (*IsInCombatOrAlarmState)(Actor* actor, bool abCheckProcess);
 };
 
+class TESFileArray;
 class TESObjectREFR {
 public:
     void IncRefCount() { handleRefObject.IncRefCount(); }
     void DecRefCount() { handleRefObject.DecRefCount(); }
 
     ActorVirtualTable* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint32_t formState;
@@ -332,6 +333,7 @@ extern float fKillWitnessesTimerSetting_uValue_str;
 extern uint32_t iAINumberDaysToStayAngryforCrime_uValue_str;
 extern uint32_t BGSCrimeGoldEvent_uiIndex;
 
+class TESBoundObject;
 class Crime {
 public:
     bool ShouldCrimeBeRemoved();
@@ -341,7 +343,7 @@ public:
     BSPointerHandle<TESObjectREFR> hCrimetarget;
     BSPointerHandle<Actor> hCriminal;
     bool breported;
-    void* pObjectStolen;
+    TESBoundObject* pObjectStolen;
     uint32_t iNumberstolen;
     BSPointerHandle<Actor>* pActorsknowofCrimeData;
     uint32_t uiActorsknowofCrimeCapacity;

@@ -500,9 +500,10 @@ struct hknpDeactivatedIsland  // src: PDB 1.10.155
 	hkInt16 m_garbageIndex;
 };
 
+class hknpWorld;
 struct hknpDeactivationManager  // src: PDB 1.10.155
 {
-	void* m_world;
+	hknpWorld* m_world;
 	hkArray<hkUchar, hkContainerHeapAllocator> m_deactivationStates;
 	hkArray<hkUchar, hkContainerHeapAllocator> m_deactivatedIslands;
 	hkArray<hkUchar, hkContainerHeapAllocator> m_freeIslandIds;
@@ -4057,16 +4058,18 @@ struct hknpThreadSafetyCheck
     };
 };
 
+class hkpConstraintData;
+class hkpConstraintAtom;
 struct hknpConstraint
 {
     unsigned int m_bodyIdA;
     unsigned int m_bodyIdB;
-    void* m_data;
+    hkpConstraintData* m_data;
     hknpConstraintId m_id;
     unsigned short m_immediateId;
     unsigned char m_flags;
     unsigned char m_type;
-    const void* m_atoms;
+    const hkpConstraintAtom* m_atoms;
     unsigned short m_sizeOfAtoms;
     unsigned short m_sizeOfSchemas;
     unsigned char m_numSolverResults;
@@ -6358,16 +6361,18 @@ struct hknpThreadSafetyCheck
     };
 };
 
+class hkpConstraintData;
+class hkpConstraintAtom;
 struct hknpConstraint
 {
     unsigned int m_bodyIdA;
     unsigned int m_bodyIdB;
-    void* m_data;
+    hkpConstraintData* m_data;
     hknpConstraintId m_id;
     unsigned short m_immediateId;
     unsigned char m_flags;
     unsigned char m_type;
-    const void* m_atoms;
+    const hkpConstraintAtom* m_atoms;
     unsigned short m_sizeOfAtoms;
     unsigned short m_sizeOfSchemas;
     unsigned char m_numSolverResults;
@@ -9156,33 +9161,36 @@ struct hknpMaterial {
   unsigned m_flags;
   char m_properties[64];
 };
+class hknpShape;
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
-  const void *m_shape;
+  const hknpShape* m_shape;
   char m_boundsAndIds[24];
   unsigned m_motionId, m_broadPhaseId;
   hkBool32 isAddedToWorld() const { return m_broadPhaseId + 1; }
   unsigned short m_materialId;
   char m_qualityAndProperties[30];
 };
+class hknpSpaceSplitter;
 struct hknpWorld {
   char m_bodyManagerState[32];
   hknpBody *m_bodies;
   char m_managerState[0xe0 - 40];
   hknpMotion *m_motions;
   char m_simulationState[0x170 - 0xe8];
-  const void *m_spaceSplitter;
+  const hknpSpaceSplitter* m_spaceSplitter;
   char m_broadPhaseState[0x1e0 - 0x178];
   hkSimdFloat32 m_collisionTolerance;
   char m_solverState[0x330 - 0x1f0];
   hknpSolverInfo m_solverInfo;
 };
+class hknpBodyQuality;
 struct hknpCdBodyBase {
   const hknpBody *m_body;
-  const void *m_quality;
+  const hknpBodyQuality* m_quality;
   const hknpMotion *m_motion;
-  const void *m_rootShape;
+  const hknpShape* m_rootShape;
   const hknpMaterial *m_material;
   unsigned m_shapeKey;
 };
@@ -9202,7 +9210,7 @@ struct hknpManifoldCollisionCache : hknpCollisionCache {
 class hknpSimulationThreadContext;
 struct hknpModifierSharedData {
   const void *m_collisionFilter;
-  const void *m_spaceSplitter;
+  const hknpSpaceSplitter* m_spaceSplitter;
   const void *m_intSpaceUtil;
   const hknpSolverInfo *m_solverInfo;
   hkSimdFloat32 m_collisionTolerance;
@@ -9319,6 +9327,7 @@ public:
                                         const hknpCdBodyBase &,
                                         const hknpCollisionCache *);
 };
+class hknpCollisionFilter;
 struct hknpModifierManager {
   struct ModifierEntry {
     unsigned m_flags;
@@ -9332,7 +9341,7 @@ struct hknpModifierManager {
   ModifierList m_modifiersPerFunction[10];
   char m_solverState[0x5a8 - 0x550];
   hknpCollisionDetector *m_collisionDetectors[8];
-  void *m_collisionFilter;
+  hknpCollisionFilter* m_collisionFilter;
   unsigned m_globalBodyFlags;
   void fireCacheReactivated(const hknpSimulationThreadContext &tl,
                             const hknpModifierSharedData &shared,

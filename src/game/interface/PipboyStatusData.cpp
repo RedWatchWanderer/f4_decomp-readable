@@ -2427,11 +2427,12 @@ public:
     uint64_t unkC0; uint64_t unkC8;
 };
 
+class PipboyArray;
 class PipboyStatusData : public PipboyDataGroup
 {
 public:
     PipboyObject& rStatusObject;
-    void* pPipboyEffectColorArray;
+    PipboyArray* pPipboyEffectColorArray;
 
 private:
     void UpdateInVatsPlayback();

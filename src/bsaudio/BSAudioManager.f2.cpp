@@ -165,8 +165,9 @@ struct BSTScrapSet {
     };
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* heap;
+    ScrapHeap* heap;
 };
 
 template <class K, class V, class E, class Alloc, unsigned int NodeBytes, unsigned int Flags>

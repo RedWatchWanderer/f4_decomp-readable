@@ -536,6 +536,9 @@ extern FlightSettings* pSaveLoadGame;
 extern float appTimer_fDelta;
 
 // src: PC_PDB_2019 (AIProcess)
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess
 {
 public:
@@ -547,9 +550,9 @@ public:
 	bool VisitProcedureTree(Actor& arActor, ActorPackage& arPackage, IVisitProcedures& arVisitor, float afTime, bool abFirst,
 		bool abSecond, bool abThird);
 
-	void* pMiddleLow;             // 00
-	void* pMiddleHigh;            // 08
-	void* pHigh;                  // 10
+	MiddleLowProcessData* pMiddleLow;             // 00
+	MiddleHighProcessData* pMiddleHigh;            // 08
+	HighProcessData* pHigh;                  // 10
 	ActorPackage CurrentPackage;  // 18
 };
 
@@ -699,6 +702,9 @@ public:
 
 class Actor;
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess
 {
 public:
@@ -713,9 +719,9 @@ public:
     }
     void CreateFollowforEscort(Actor* apActor, TESPackage* apEscort);
 
-    void* pMiddleLow;
-    void* pMiddleHigh;
-    void* pHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
+    HighProcessData* pHigh;
     ActorPackage CurrentPackage;
     float fHourLastProcessed;
     float fTimeAdjustmentsMade;
@@ -1214,12 +1220,13 @@ struct MiddleHighProcessData {
     BSTArray<EquippedItem> equippedItems;
 };
 
+class MiddleLowProcessData;
 class AIProcess {
 public:
     BGSObjectInstance GetEquippedItem(const BGSEquipSlot* slot) const;
 private:
     BSSpinLock* AIProcess_GetEquippedItemArrayLock() const;
-    void* lowProcess;
+    MiddleLowProcessData* lowProcess;
     MiddleHighProcessData* middleHigh;
 };
 
@@ -1262,13 +1269,15 @@ class EquippedItemData : public NiRefObject
 {
 };
 
+class TESForm;
+class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
     BGSObjectInstance& operator=(const BGSObjectInstance& arInstance);
 
-    void* pObject;
-    void* spInstanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 struct BGSEquipIndex
@@ -1329,12 +1338,13 @@ public:
     EquippedItemArray EquippedItems;     // +0x288
 };
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
     bool GetEquippedItem(BGSEquipIndex aEquipIndex, EquippedItem& arItem) const;
 
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;  // +0x08
 };
 
@@ -1662,12 +1672,13 @@ struct InventoryEvent
 
 extern "C" void AIProcess_NotifyInventoryEvent(AIProcess* apProcess, const InventoryEvent& arEvent);
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
     void ClearEquippedItem(Actor* apActor, TESForm* apItem, const BGSEquipSlot* apSlot);
 
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
 };
 
@@ -1854,6 +1865,7 @@ struct InventoryEvent
     uint32_t uiStackID; // +0x04
 };
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
@@ -1862,7 +1874,7 @@ public:
     BSSpinLock* AIProcess_GetEquippedItemArrayLock();                            // the equipped item list's lock
     void AIProcess_NotifyInventoryEvent(const InventoryEvent& arEvent);      // NotifyInventoryEvent
 
-    void* pMiddleLow;                       // +0x00
+    MiddleLowProcessData* pMiddleLow;                       // +0x00
     MiddleHighProcessData* pMiddleHigh;     // +0x08
 };
 
@@ -1920,13 +1932,14 @@ public:
   PACKAGE_OBJECT_TYPE GetLocObjectType() const;
 };
 extern TESForm *PackageLocation_GetLocObject(const PackageLocation *);
+class TESPackageData;
 class TESPackage : public TESForm {
 public:
   struct PACKAGE_DATA {
     unsigned iPackFlags;
     char packageOptions[8];
   } PackData;
-  void *pPackData;
+  TESPackageData* pPackData;
   PackageLocation *pPackLoc;
   PackageLocation *GetPackageSecondLocation();
   bool HasPackageFlag(unsigned bit) const { return ((PackData.iPackFlags >> bit) & 1) != 0; }

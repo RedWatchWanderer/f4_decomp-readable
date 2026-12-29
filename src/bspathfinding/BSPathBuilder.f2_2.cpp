@@ -91,9 +91,10 @@ class BSPathingRequest {
     char pathingParameters[192];
     BSPathingActorAttributes ActorAttributes;
 };
+class ScrapHeap;
 class BSScrapArrayAllocator {
   public:
-    void *pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void *pBuffer;
     unsigned uiAllocSize;
 };
@@ -264,7 +265,7 @@ public:
   NiPoint3 Location;
   const BSNavmeshInfo *pNavMesh;
   const void *pNavMeshes;
-  void *spCell;
+  BSPathingCell* spCell;
   unsigned short usTriangle;
   unsigned char uiFlags, uiClientData;
   BSPathingLocation(const NiPoint3 &, const BSNavmeshInfo *,
@@ -293,10 +294,11 @@ public:
   size_t vertexCapacity, vertexCount;
   BSNavmeshTriangle *Triangles;
 };
+class MovementMessage;
 class BSVirtualPathingNode {
 public:
   BSPathingLocation Location;
-  void *spActionAtNode;
+  MovementMessage* spActionAtNode;
 };
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw(),
     BSTArrayBase_dtor(BSTArrayBase *) throw();

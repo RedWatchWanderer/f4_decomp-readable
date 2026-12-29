@@ -33,6 +33,7 @@ public:
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
 // slot number)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -57,7 +58,7 @@ public:
     virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
     virtual void Virtual49();
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -179,12 +180,13 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(BSPointerHandle<TESObjectREFR>
 
 // src: PC_PDB_2019 (ActorPackage; 0x30 bytes)
 // src: reasoned name (the members after the lock and the package; only the package is used here)
+class ActorPackageData;
 class ActorPackage
 {
 public:
     BSSpinLock PackageLock;         // 00
     TESPackage* pPackage;           // 08
-    void* pData;                    // 10  ActorPackageData*
+    ActorPackageData* pData;                    // 10  ActorPackageData*
     TESObjectREFR* pTarget;         // 18
     float fPackageStartTime;        // 20
     float fLastUpdate3DTime;        // 24
@@ -199,20 +201,24 @@ class AIProcess;
 TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess* apProcess, Actor* apActor);
 
 // src: PC_PDB_2019 (AIProcess; 0xe8 bytes, the members up to the target handle)
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
+class CachedValues;
 class AIProcess
 {
 public:
     // src: PC_PDB_2019 0x140e2a800
     void AddToProcedureIndexRunning(Actor* apActor, int aiIndex);
 
-    void* pMiddleLow;                                   // 00  MiddleLowProcessData*
-    void* pMiddleHigh;                                  // 08  MiddleHighProcessData*
-    void* pHigh;                                        // 10  HighProcessData*
+    MiddleLowProcessData* pMiddleLow;                                   // 00  MiddleLowProcessData*
+    MiddleHighProcessData* pMiddleHigh;                                  // 08  MiddleHighProcessData*
+    HighProcessData* pHigh;                                        // 10  HighProcessData*
     ActorPackage CurrentPackage;                        // 18
     float fHourLastProcessed;                           // 48
     float fTimeAdjustmentsMade;                         // 4c
     unsigned int iDateLastProcessed;                    // 50
-    void* pCachedValues;                                // 58  CachedValues*
+    CachedValues* pCachedValues;                                // 58  CachedValues*
     int iNumberItemsActivate;                           // 60
     BSSimpleList<ObjectstoAcquire*> ObjectList;         // 68
     BSSimpleList<TESObjectREFR*> GenericLocationsList;  // 78

@@ -1133,12 +1133,13 @@ void* MemoryManager::Reallocate(void* memory, size_t size, uint32_t alignment, b
 namespace ns_MemoryManager_Deallocate_bool {
 // src: PC_PDB_2019 0x141b0f2e0
 // MemoryManager layout from the PC development-build symbols (fields used here).
+class BSSmallBlockAllocator;
 class MemoryManager {
     bool bInitialized;                    // 0x000
     unsigned char pad01[0x27];            // 0x001
     void* pAllowOtherContextAllocs;       // 0x028
     unsigned char pad30[0x400];           // 0x030
-    void* pSmallBlockAllocator;           // 0x430
+    BSSmallBlockAllocator* pSmallBlockAllocator;           // 0x430
     void* pCompactingStore;               // 0x438
 
 protected:

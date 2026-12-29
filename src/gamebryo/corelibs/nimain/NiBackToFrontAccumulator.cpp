@@ -136,11 +136,12 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
+class NiCamera;
 class NiAccumulator : public NiObject
 {
 public:
     NiAccumulator() throw();
-    void* m_pkCamera;   // 0x10
+    NiCamera* m_pkCamera;   // 0x10
 };
 
 class BSGeometry;
@@ -244,12 +245,13 @@ struct NiVisibleArray {
 };
 
 // src: RTTI (.?AVNiBackToFrontAccumulator@@); fields from this function, names from the modding community (Gamebryo)
+class NiCamera;
 class NiBackToFrontAccumulator {
 public:
     virtual ~NiBackToFrontAccumulator();
 
     void* unk08;
-    void* m_pkCamera;
+    NiCamera* m_pkCamera;
     NiTListItem* head;                // 18
     NiTListItem* tail;                // 20
     NiTPointerAllocator allocator;    // 28

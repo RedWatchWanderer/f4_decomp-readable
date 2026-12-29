@@ -605,11 +605,12 @@ extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 class TESForm;
 extern void TESForm_ctor(TESForm*);
 extern void TESForm_InitializeData(TESForm*);
+class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
     TESForm() { TESForm_ctor(this); }
     virtual ~TESForm();
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned iFormFlags, iFormID;
     unsigned short sInGameFormFlags;
     unsigned char cFormType;

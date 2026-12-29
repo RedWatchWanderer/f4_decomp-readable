@@ -290,6 +290,7 @@ class TESObjectCELL;
 class TESBitArrayFile;
 struct FORM_GROUP;
 
+class BSFile;
 class TESFile {
 public:
     bool NextChunk();
@@ -301,8 +302,8 @@ public:
     TESFile* pThreadSafeParent;
     uint64_t ThreadSafeFileMap[6];
     void* spPageCache;
-    void* m_pLockedFile;
-    void* m_pFile;
+    BSFile* m_pLockedFile;
+    BSFile* m_pFile;
     TESBitArrayFile* pFormUserDataBitArray;
     TESBitArrayFile* pFormVersionBitArray;
     TESBitArrayFile* pFormIDBitArray;

@@ -278,11 +278,12 @@ void RegisterProcedurePlayIdleFactory() // src: RTTI
 namespace ns_BGSProcedurePlayIdleExecState_ctor {
 // BGSProcedurePlayIdleExecState constructor  // src: PDB 1.10.155
 
+class TESIdleForm;
 struct BGSProcedurePlayIdleExecState {
     void* _vftable;
     void* _vftable_eventSink;
     int hActorRef_iBits;
-    const void* pCurrentIdle;
+    const TESIdleForm* pCurrentIdle;
     unsigned int uiIdlesPlayed;
 };
 

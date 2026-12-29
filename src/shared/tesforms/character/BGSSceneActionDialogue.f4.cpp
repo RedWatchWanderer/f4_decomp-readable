@@ -859,13 +859,15 @@ public:
     ExtraSayToTopicInfo* GetSayToExtra() const;
 };
 
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public TESObjectRefMiddleGap
 {
 public:
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
-    void* pLoadedData;
-    void* pInventoryList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
     ExtraDataList* spExtraList;
     uint8_t SetWeaponMagicDrawn[8];
     virtual void unknown250();

@@ -5,12 +5,13 @@
 // @f4 0x1404d66a0
 namespace ns_Script_IsLastHostileActorConditionFunction {
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pAllocator(nullptr), data(nullptr), capacity(0) {}
     void Deallocate();
 
-    void* pAllocator;
+    ScrapHeap* pAllocator;
     void* data;
     uint32_t capacity;
 };
@@ -63,13 +64,14 @@ public:
 class Actor;
 
 // src: PC_PDB_2019 TESForm, TESObjectREFR (the members this function reads)
+class TESFileArray;
 class TESObjectREFR {
 public:
     virtual ~TESObjectREFR();
 
     Actor* AsActor();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

@@ -59,7 +59,7 @@ typedef hkPointerMap<hkbCharacter*,hkbGeneratorOutput*,hkContainerHeapAllocator>
 class hkbHandle : public hkReferencedObject {
 public:
     const hkLocalFrame* m_frame;
-    void* m_rigidBody;
+    hkReferencedObject* m_rigidBody;
     hkbCharacter* m_character;
     short m_animationBoneIndex;
     void getWorldFromHandleTransform(hkbPhysicsInterface*, hkTransformf&, const CharacterOutputs*) const;
@@ -136,7 +136,7 @@ class hkbCharacter;
 class hkbHandle : public hkReferencedObject {
 public:
     const hkLocalFrame *m_frame;
-    void *m_rigidBody;
+    hkReferencedObject* m_rigidBody;
     hkbCharacter *m_character;
     void getExtrapolatedWorldFromHandle(hkbPhysicsInterface *physicsInterface, hkTransformf &worldFromHandle,
                                         hkReal timeStep) const;

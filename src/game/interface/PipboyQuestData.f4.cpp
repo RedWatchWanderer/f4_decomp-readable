@@ -2374,10 +2374,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -2549,10 +2550,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];

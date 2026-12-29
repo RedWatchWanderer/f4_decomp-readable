@@ -40,12 +40,13 @@ extern void BSTArrayBase_ctor(void* arrayBase);
 extern IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>* BSTSingletonImplicit_QInstance_MovementHandlerUpdateDataSmallDelta();
 extern IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>* BSTSingletonImplicit_QInstance_MovementHandlerOutputDataSmallDelta();
 
+class IMovementControllerRegisterInterface;
 class MovementHandlerArbiter : public MovementArbiter {
 public:
     uint8_t State[0x2c];
     uint32_t MyID;
     uint8_t pAgentsA[0x18];
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
     uint8_t spDebugGeometry[8];
     IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>* pInDataTracker;
     IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>* pOutDataTracker;
@@ -262,9 +263,10 @@ public:
     const char* text;
 };
 
+class ScrapHeap;
 struct BSScrapArrayAllocator {
     void Deallocate() throw();
-    void* heap;
+    ScrapHeap* heap;
     BSFixedString* data;
     uint32_t capacity;
 };
@@ -654,6 +656,8 @@ public:
 	char pad08[0x10];
 };
 
+class IMovementControllerRegisterInterface;
+class NiNode;
 class MovementHandlerArbiter : public MovementArbiter
 {
 public:
@@ -679,8 +683,8 @@ public:
 		uint32_t pad;
 		uint32_t size;
 	} pAgentsA;
-	void* pRegisterInterface;
-	void* spDebugGeometry;
+	IMovementControllerRegisterInterface* pRegisterInterface;
+	NiNode* spDebugGeometry;
 	IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerUpdateDataSmallDelta>* pInDataTracker;
 	IMovementAgentDataTracker<IMovementHandlerAgent, MovementHandlerOutputDataSmallDelta>* pOutDataTracker;
 };

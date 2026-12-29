@@ -27,10 +27,11 @@ public:
     BSReadWriteLock lock;
 };
 
+class hknpBSWorld;
 class bhkWorld {
 public:
     uint8_t pad00[0x60];
-    void* spWorldNP;
+    hknpBSWorld* spWorldNP;
 };
 
 class TESObjectCELL { public: bhkWorld* GetHavokWorld(); };
@@ -54,6 +55,8 @@ public:
     uint16_t usPackFlags;
 };
 
+class TESFurniture;
+class TESFaction;
 struct TESNPC {
     uint8_t pad00[0x68];
     uint8_t actorBaseData[0x08];
@@ -61,9 +64,9 @@ struct TESNPC {
     uint8_t pad74[0x144];
     TESRace* pRace;
     uint8_t pad1c0[0xe8];
-    void* pPowerArmorRef;
+    TESFurniture* pPowerArmorRef;
     uint8_t pad2b0[0x18];
-    void* pCrimeFaction;
+    TESFaction* pCrimeFaction;
 };
 
 struct bhkCharacterController {
@@ -116,6 +119,9 @@ struct ActorValueOwnerSub {
     virtual void ModValue(int mod, void* av, float val);
 };
 
+class MovementControllerNPC;
+class CombatController;
+class CastPowerItem;
 class Actor {
 public:
     virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
@@ -146,9 +152,9 @@ public:
     uint8_t pad2d4[0x2c];
     AIProcess* pCurrentProcess;     // +0x300
     uint8_t pad308[0x10];
-    void* spMovementController;     // +0x318
+    MovementControllerNPC* spMovementController;     // +0x318
     uint8_t pad320[0x08];
-    void* pCombatController;        // +0x328
+    CombatController* pCombatController;        // +0x328
     uint8_t pad330[0x48];
     uint32_t eCriticalStage;        // +0x378
     uint8_t pad37c[0x10];
@@ -156,7 +162,7 @@ public:
     uint8_t pad390[0x38];
     void* pMagicCastersA[4];        // +0x3c8
     void* pSelectedSpell[4];        // +0x3e8
-    void* pCastPowerItems;          // +0x408
+    CastPowerItem* pCastPowerItems;          // +0x408
     FormBase* pSelectedPower;       // +0x410
     TESRace* pRace;                 // +0x418
     uint8_t pad420[0x1c];

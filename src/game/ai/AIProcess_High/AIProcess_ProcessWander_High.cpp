@@ -114,6 +114,7 @@ struct BSPathingGoal {
 };
 
 
+class IMovementParameters;
 class __declspec(novtable) BSPathingRequest {
   public:
     virtual ~BSPathingRequest();
@@ -124,7 +125,7 @@ class __declspec(novtable) BSPathingRequest {
     unsigned __int64 SearchParameters[2];
     BSPathingActorAttributes ActorAttributes;
     unsigned __int64 ActorAvoidanceParameters[4];
-    void *spDefaultParameters;
+    IMovementParameters* spDefaultParameters;
     unsigned __int64 MeanderSettings[3];
     unsigned __int64 OptionalStartArray[3];
     bool bShouldMotionCorrectStartIdle;

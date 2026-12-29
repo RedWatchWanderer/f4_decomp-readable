@@ -802,9 +802,10 @@ uint32_t BasicEventHandler::ProcessEvent(const Event& ev, void* source) {
 
 // @f4 0x14145a140
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESBookReadEvent {
+class TESFileArray;
 struct TESForm {
   void *methods;
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags;
   unsigned formID;
   unsigned short inGameFormFlags;
@@ -1750,9 +1751,10 @@ public:
   char formData[0x1a];
   unsigned char formType;
 };
+class ActorValueInfo;
 struct TESLimbCrippleEvent {
   TESForm *pActor;
-  void *pLimbValue;
+  ActorValueInfo* pLimbValue;
   unsigned char eLimb;
   bool bCrippled;
 };
@@ -4769,13 +4771,14 @@ enum FormType : uint8_t
 };
 
 // src: modding community (form layout), PC_PDB_2019 (lookup)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
     static TESForm* GetFormByNumericID(uint32_t formID);
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFlags;

@@ -585,13 +585,14 @@ namespace ns_BSScript_Internal_ReadableTypeTable_SaveTypeInfo_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void* GetBuffer() const { return pData; }
     void Deallocate();
 
-    void* pScrapHeap;       // 00
+    ScrapHeap* pScrapHeap;       // 00
     void* pData;            // 08
     unsigned int uiCapacity;// 10
 };
@@ -752,9 +753,10 @@ struct BSFixedString
     ~BSFixedString();
 };
 
+class ScrapHeap;
 struct BSScrapArrayAllocator
 {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* data;
 };
 
@@ -827,7 +829,7 @@ public:
     void* GetBuffer() const { return pData; }
     void Deallocate();
 
-    void* pScrapHeap;       // 00
+    ScrapHeap* pScrapHeap;       // 00
     void* pData;            // 08
     unsigned int uiCapacity;// 10
 };

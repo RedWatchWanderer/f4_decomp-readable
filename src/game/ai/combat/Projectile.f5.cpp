@@ -180,6 +180,8 @@ public:
   unsigned flags;
   float gravity, speed;
 };
+class TBO_InstanceData;
+class TESAmmo;
 class ProjectileLaunchData {
 public:
   NiPoint3 origin, contactNormal;
@@ -187,8 +189,8 @@ public:
   TESObjectREFR *shooter;
   CombatController *shooterCombatController;
   TESObjectWEAP *fromWeapon;
-  void *instanceData;
-  void *fromAmmo;
+  TBO_InstanceData* instanceData;
+  TESAmmo* fromAmmo;
   BGSEquipIndex equipIndex;
   float zAngle, xAngle;
 };
@@ -1379,6 +1381,7 @@ public:
   static float CalcWeaponRangeDamageMult(Actor *apShooter, const BGSObjectInstanceT<TESObjectWEAP> &arWeapon, float afDistance);
 };
 
+class TESAmmo;
 class Projectile : public TESObjectREFR {
 public:
   class ImpactData {
@@ -1399,7 +1402,7 @@ public:
   ObjectRefHandle hShooter;
   char effectState[0x8c];
   BGSObjectInstanceT<TESObjectWEAP> WeaponSource;
-  void *pAmmoSource;
+  TESAmmo* pAmmoSource;
   unsigned int EquipIndex;
   float fDistanceMoved;
   float fMovementDelta;
@@ -1759,7 +1762,7 @@ extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_
 class BGSExplosion {
 public:
     char pad00[0x100];
-    void *unk100;
+    BGSProjectile* unk100;
     char pad108[0x120 - 0x108];
     float unk120;
 };
@@ -1770,6 +1773,7 @@ public:
     float explosionScale;
 };
 
+class MagicCaster;
 struct SpawnExplosionData {
     BGSExplosion *pExplosion;
     TESObjectCELL *pCell;
@@ -1778,7 +1782,7 @@ struct SpawnExplosionData {
     TESObjectREFR *pSource;
     MagicItem *pSpell;
     EffectItem *pEffect;
-    void *pUnk;
+    MagicCaster* pUnk;
     NiPoint3 location;
     float padLoc;
     NiMatrix3 rotation;

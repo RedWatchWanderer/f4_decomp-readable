@@ -2626,11 +2626,12 @@ public:
     const char* nameData;
 };
 
+class BGSSoundDescriptorForm;
 class BGSConstructibleObject : public TESForm {
 public:
     void* pickupSound;
-    void* putdownSound;
-    void* descriptionVtbl;
+    BGSSoundDescriptorForm* putdownSound;
+    BGSSoundDescriptorForm* descriptionVtbl;
     void* descriptionData;
     void* conditions;
     void* unusedField;
@@ -2831,10 +2832,11 @@ class TESBoundObject;
 class ExtraDataList;
 class TBO_InstanceData;
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *pSourceFiles;
+  TESFileArray* pSourceFiles;
   unsigned int iFormFlags;
   unsigned int iFormID;
   unsigned short sInGameFormFlags;
@@ -6695,9 +6697,10 @@ uint32_t BSTArray_Add_ExamineMenu(Obj* self, void* aP0, void* aP1, uint8_t aP2) 
 namespace ns_BSTArray_Add_BGSInventoryItem_int {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 
@@ -9335,6 +9338,7 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_2b82c6cd(const Sourc
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_cac36033 {
 // src: PC_PDB_2019 0x140b2ba40
 
+class TESBoundObject;
 class BGSInventoryItem {
 public:
 	struct Stack {
@@ -9346,7 +9350,7 @@ public:
 		uint8_t uiFlags;
 	};
 
-	void* pObject;
+	TESBoundObject* pObject;
 	Stack* spStackData;
 };
 
@@ -11221,11 +11225,12 @@ class TESBoundObject;
 struct ExaminePropertyVisitor;
 
 // src: PC_PDB_2019 0x141b114b0
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
 
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     uint8_t* data;
     uint32_t capacity;
 };

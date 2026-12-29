@@ -883,16 +883,19 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void TESObjectWEAP_RegisterWeaponFiredEvent(void* sink) throw();
 
+class IAIWorldLocation;
+class BGSProcedureTravelExecState;
+class TESBoundObject;
 class BGSProcedureUseWeaponExecState : public BGSTypedItem<BGSProcedureUseWeaponExecState, IProcedureTreeExecState>, public BSTEventSink<WeaponFiredEvent>
 {
 public:
     BGSProcedureUseWeaponExecState() throw();
     virtual ~BGSProcedureUseWeaponExecState() throw();
     virtual int ProcessEvent(const WeaponFiredEvent* event, void* source);
-    void* ptr10;
-    void* ptr18;
-    void* ptr20;
-    void* ptr28;
+    IAIWorldLocation* ptr10;
+    IAIWorldLocation* ptr18;
+    BGSProcedureTravelExecState* ptr20;
+    TESBoundObject* ptr28;
     uint32_t value30;
     uint32_t value34;
     uint32_t value38;
@@ -1303,7 +1306,7 @@ class CustomActorPackageData
 public:
     void* m_vtable;                     // 00 (ActorPackageData)
     BGSPackageDataList PackageData;     // 08
-    void* pProcedureExecState;          // 20
+    IProcedureTreeExecState* pProcedureExecState;          // 20
 };
 
 // src: RTTI (IAIWorldLocation)
@@ -2686,12 +2689,13 @@ BSScrapArray16* BSScrapArray_BSTTuple_NiPointer_BGSAttackData_float_ctor(BSScrap
 // @f4 0x1407132b0
 namespace ns_BSTArray_ctor_BGSAttackData {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
 
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     void* data;                 // 0x08
     uint32_t capacity;          // 0x10
 };
@@ -2786,9 +2790,11 @@ BGSProcedureUseWeapon::BGSProcedureUseWeapon()
 namespace ns_EquippedItem_ctor_BGSProcedureUseWeapon {
 // EquippedWeapon layout: two counted-pointer words at +0/+8, a qword at +0x10,
 // an int at +0x18 and a qword at +0x20.
+class TESForm;
+class TBO_InstanceData;
 struct EquippedWeapon {
-    void* ptr00;
-    void* ptr08;
+    TESForm* ptr00;
+    TBO_InstanceData* ptr08;
     unsigned long long field10;
     volatile int field18;
     volatile unsigned long long field20;

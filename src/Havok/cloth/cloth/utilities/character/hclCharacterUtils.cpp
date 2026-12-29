@@ -94,16 +94,18 @@ struct hkArray {
     int m_capacity;
 };
 
+class hclSimClothData;
 struct hclSimClothInstance {
     uint8_t pad00[0x10];
-    const void* m_field10;
+    const hclSimClothData* m_field10;
     uint8_t pad18[0x68];
     int32_t m_field80;
 };
 
+class hclClothData;
 struct hclClothInstance {
     uint8_t pad00[0x10];
-    const void* m_clothData;
+    const hclClothData* m_clothData;
     uint32_t m_currentState;
     float m_stateTiming;
     hkArray<hclSimClothInstance*, hkContainerHeapAllocator> m_simClothInstances;
@@ -436,10 +438,11 @@ struct hkArrayT {
     int m_capacity; // +12
 };
 
+class hclClothData;
 class hclClothInstance {
 public:
     char m_base[16];                                        // +0  hkReferencedObject
-    const void* m_clothData;                                // +16
+    const hclClothData* m_clothData;                                // +16
     unsigned int m_currentState;                            // +24
     float m_stateTiming;                                    // +28
     hkArrayT<hclSimClothInstance*> m_simClothInstances;     // +32

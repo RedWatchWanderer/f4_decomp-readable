@@ -113,12 +113,13 @@ namespace BSRandom {
 unsigned int UnsignedInt(unsigned int aMax);
 }
 
+class ExtraDataList;
 struct ObjectstoAcquire {
   ObjectRefHandle hRef;
   TESBoundObject *pObject;
   int iamount;
   int iWantValue;
-  void *spExtra;
+  ExtraDataList* spExtra;
   ACQUIRE_TYPE eType;
   bool bSteal;
   bool bKill;
@@ -126,11 +127,12 @@ struct ObjectstoAcquire {
 
 extern void BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Clear(BSTArray<ObjectstoAcquire, BSScrapArrayAllocator> *self, bool abFreeMemory);
 
+class AIProcess;
 struct EvaluateForAcquire_Results {
   EvaluateForAcquire_Results() : pActor(0), pReserved(0), eObjectType(0), pObject(0), pKeyword(0) {}
   ~EvaluateForAcquire_Results() { BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_Clear(&objects, true); }
   Actor *pActor;
-  void *pReserved;
+  AIProcess* pReserved;
   int eObjectType;
   TESForm *pObject;
   TESForm *pKeyword;

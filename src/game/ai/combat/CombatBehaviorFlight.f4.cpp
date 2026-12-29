@@ -882,6 +882,15 @@ public:
     T* pPtr;
 };
 
+class CombatGroup;
+class CombatState;
+class CombatInventory;
+class CombatBlackboard;
+class TESCombatStyle;
+class CombatAimController;
+class CombatViewController;
+class CombatArea;
+class CombatTargetSelector;
 class CombatController {
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
@@ -894,36 +903,36 @@ public:
     void* pUnknown028;
     void* pUnknown030;
     void* pUnknown038;
-    void* pUnknown040;
-    void* pUnknown048;
-    void* pUnknown050;
-    void* pUnknown058;
+    CombatGroup* pUnknown040;
+    CombatState* pUnknown048;
+    CombatInventory* pUnknown050;
+    CombatBlackboard* pUnknown058;
     void* pUnknown060;
     BSPointerHandle<Actor> hAttacker;         // +0x068
     BSPointerHandle<Actor> hTarget;           // +0x06c
     void* pUnknown070;
     void* pUnknown078;
-    void* pUnknown080;
+    TESCombatStyle* pUnknown080;
     void* pUnknown088;
     void* pUnknown090;
     void* pUnknown098;
     void* pUnknown0A0;
     void* pUnknown0A8;
-    void* pUnknown0B0;
-    void* pUnknown0B8;
+    CombatAimController* pUnknown0B0;
+    CombatAimController* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
     void* pUnknown0D0;
-    void* pUnknown0D8;
+    CombatViewController* pUnknown0D8;
     void* pUnknown0E0;
     void* pUnknown0E8;
     void* pUnknown0F0;
-    void* pUnknown0F8;
+    CombatArea* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
-    void* pUnknown118;
-    void* pUnknown120;
+    CombatTargetSelector* pUnknown118;
+    CombatTargetSelector* pUnknown120;
     void* pUnknown128;
     void* pUnknown130;
     void* pUnknown138;
@@ -954,12 +963,13 @@ public:
     void* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
-    void* pUnknown60;
+    CombatBehaviorThread* pUnknown60;
     CombatController* pCombatController;    // +0x68
 
     static CombatController* GetCurrentCombatController();
 };
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void* pUnknown000;
@@ -999,10 +1009,10 @@ public:
     void* pUnknown110;
     void* pUnknown118;
     void* pUnknown120;
-    void* pUnknown128;
+    CombatBehaviorThread* pUnknown128;
     void* pUnknown130;
-    void* pUnknown138;
-    void* pUnknown140;
+    CombatBehaviorTreeNode* pUnknown138;
+    CombatBehaviorTreeNode* pUnknown140;
     void* pUnknown148;
     void* pUnknown150;
     CombatBehaviorController* pController;    // +0x158
@@ -3930,14 +3940,16 @@ public:
 };
 
 // A position on the navmesh.  src: PC_PDB_2019 BSPathingLocation
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
     BSPathingLocation(const BSPathingLocation& other);
 
     NiPoint3 Location;
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     uint16_t usTriangle;
     uint8_t uiFlags;
     uint8_t uiClientData;

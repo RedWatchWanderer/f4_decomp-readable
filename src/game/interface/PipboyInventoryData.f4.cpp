@@ -1119,7 +1119,7 @@ public:
     PipboyValue* GetAt(unsigned int auiIndex) const { return Elements_pBuffer[auiIndex]; }
 
     void* unk008;   // 0x008
-    void* pParentValue;   // 0x010
+    PipboyValue* pParentValue;   // 0x010
     PipboyValue** Elements_pBuffer;   // 0x018
     void* unk020;   // 0x020
     void* unk028;   // 0x028
@@ -1240,7 +1240,7 @@ public:
     }
 
     void* unk008;   // 0x008
-    void* pParentValue;   // 0x010
+    PipboyValue* pParentValue;   // 0x010
     BSTHashMap<BSFixedString, PipboyValue*> unk018;   // 0x018
     void* unk048;   // 0x048
     void* unk050;   // 0x050
@@ -1734,13 +1734,14 @@ PipboyObject& PipboyInventoryData::BaseAddItemCardInfoEntry(const BSFixedStringC
 // @f4 0x140c0fcb0
 namespace ns_PipboyInventoryData_PopulateComparisonInfoForItem {
 // The block of a BSScrapArray (scrap-heap backed).  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     BSScrapArrayAllocator() throw() : heap(0), data(0), capacity(0) {}
     void Deallocate();
 
-    void* heap;             // 0x00
+    ScrapHeap* heap;             // 0x00
     void* data;             // 0x08
     uint32_t capacity;      // 0x10
 };
@@ -1839,11 +1840,12 @@ public:
 
 
 // A form that has bounds; the TESForm header is all this function reads.  src: RTTI
+class TESFileArray;
 class TESBoundObject {
 public:
     virtual ~TESBoundObject();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -1924,11 +1926,13 @@ public:
 class TESContainer;
 
 // A reference in the world.  src: RTTI
+class TESObjectCELL;
+class LOADED_REF_DATA;
 class TESObjectREFR {
 public:
     // TESForm
     const void* const* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -1950,7 +1954,7 @@ public:
     Unknown_ItemArray actorValuePendingRegisters;
     Unknown_ItemArray actorValuePendingUnregisters;
     int8_t actorValueNotifying;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     // OBJ_REFR
     float angleX;
     float angleY;
@@ -1959,9 +1963,9 @@ public:
     float locationY;
     float locationZ;
     void* objectReference;
-    void* dataUnk20;
+    TESBoundObject* dataUnk20;
     void* dataUnk28;
-    void* pLoadedData;
+    LOADED_REF_DATA* pLoadedData;
     BGSInventoryList* pInventoryList;
 };
 
@@ -2343,10 +2347,11 @@ public:
     return slot != 0;
   }
 };
+class TESBoundObject;
 class BGSInventoryItem {
 public:
   class Stack;
-  void *object;
+  TESBoundObject* object;
   Stack *stackData;
 };
 typedef const BGSInventoryItem::Stack *StackPtr;

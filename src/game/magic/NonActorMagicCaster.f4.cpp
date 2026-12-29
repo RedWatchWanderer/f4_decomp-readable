@@ -156,10 +156,11 @@ public:
   }
 };
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned int formFlags;
   unsigned int formID;
   char formState[8];
@@ -643,11 +644,12 @@ public:
     operator T*() const { return m_pObject; }
 };
 
+class TESFileArray;
 class TESForm : public BaseFormComponent
 {
 public:
     bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
-    void* SourceFiles;                // +08 TESFileContainer in the pdb
+    TESFileArray* SourceFiles;                // +08 TESFileContainer in the pdb
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags;  // +18

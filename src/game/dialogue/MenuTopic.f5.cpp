@@ -120,7 +120,7 @@ extern bool AIProcess_SetupSpecialIdle(AIProcess *self, Actor &arActor, int aeDe
 class DialogueResponse {
 public:
   char pad[0x20];
-  void *pSound;
+  TESIdleForm* pSound;
 };
 
 class PlayerCharacter : public DialogueMethods<Actor> {

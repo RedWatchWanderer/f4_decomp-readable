@@ -543,8 +543,17 @@ class bhkCharacterStateChangeEvent;
 struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
-class BGSLocation; class ActorMover; class BGSKeyword; class TESPackage; class CombatController;
-class TESFaction; class BGSDialogueBranch; class ActorMagicCaster; class MagicItem; class CastPowerItem; class TESRace;
+class BGSLocation;
+class ActorMover;
+class BGSKeyword;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class ActorMagicCaster;
+class MagicItem;
+class CastPowerItem;
+class TESRace;
 template <class T, class Owner> struct NiTFlags
 {
     T flags;   // name is a guess
@@ -1624,11 +1633,12 @@ extern float real_7f7fffff;     // FLT_MAX
 
 void AIProcess_ForEachEquippedItem_lambda_4a42bf54(void* manager, char type, MinimumVisitor* visitor);
 
+class AIProcess;
 class Actor
 {
 public:
     char pad000[0x300];
-    void* manager;              // 0x300
+    AIProcess* manager;              // 0x300
 };
 
 // The smallest value the visitor finds among the manager's type-0x2B entries (FLT_MAX when none).

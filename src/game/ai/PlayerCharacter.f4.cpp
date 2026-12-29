@@ -270,6 +270,7 @@ inline MemoryManager& MemoryManager::GetSingleton()
 }
 
 
+class TESFileArray;
 class TESForm {
 public:
     enum FormType { kArmor = 0x1d, kLight = 0x22 };
@@ -277,7 +278,7 @@ public:
 
 private:
     const void* vtable;
-    const void* sourceFiles;
+    const TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -1147,6 +1148,7 @@ class TBO_InstanceData;
 
 enum AQUIRE_TYPE : int;
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -1154,7 +1156,7 @@ public:
     unsigned char GetFormType() const { return formType; }
 
 private:
-    const void* sourceFiles;
+    const TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -2777,10 +2779,11 @@ public:
   char pad[0x28];
   CameraState *currentState;
 };
+class TESPackage;
 class AIProcess {
 public:
   char pad[0x20];
-  void *high;
+  TESPackage* high;
 };
 extern PlayerCharacter *pPlayer_2;
 extern void AIProcess_RandomlyPlaySpecialIdles(AIProcess *, Actor *);
@@ -3353,12 +3356,13 @@ void PlayerCharacter::DoLoopingActivate()
 namespace ns_PlayerCharacter_ActivateReference {
 // src: PC_PDB_2019 0x140ead140
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void Deallocate();
 
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };
@@ -3520,10 +3524,11 @@ public:
     bool QAllowDialogueCamera() const;
 };
 
+class TESObjectCELL;
 class DoorTeleportData
 {
 public:
-    void* pLinkedDoor;
+    TESObjectCELL* pLinkedDoor;
     uint32_t hDoor;
 };
 
@@ -4442,9 +4447,10 @@ namespace ns_PlayerCharacter_HaveFollowersRecheckPackages {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 };
@@ -4598,10 +4604,11 @@ public:
 };
 BSExtraData* GetFollowerExtraData(const ExtraDataList* apList) throw();
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned flags;
     unsigned formID;
     char formState[8];
@@ -7532,11 +7539,12 @@ public:
 class TESFaction;
 
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -8962,12 +8970,32 @@ public:
 };
 
 // The player.  src: PC_PDB_2019 PlayerCharacter (PlayerLights at 0x7b0)
+class TESFileArray;
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+class TESForm;
+class BGSLocation;
+class AIProcess;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class CastPowerItem;
+class TESRace;
+class Perks;
+class BipedAnim;
 class PlayerCharacter {
 public:
     void AddPlayerLight(const NiPointer<NiLight>& aspLight, bool abFirstPerson);
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -8989,16 +9017,16 @@ public:
     void* unka0;
     void* unka8;
     void* unkb0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unkc0;
     void* unkc8;
     void* unkd0;
     void* unkd8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* unke8;
-    void* pLoadedData;
-    void* pInventoryList;
-    void* spExtraList_pPtr;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList_pPtr;
     void* unk108;
     void* unk110;
     void* pPostUpdateDispelList;
@@ -9060,15 +9088,15 @@ public:
     void* unk2d8;
     void* unk2e0;
     void* unk2e8;
-    void* pEditorLocForm;
-    void* pEditorLocation;
-    void* pCurrentProcess;
-    void* pActorMover;
-    void* pSpeakingAnimArchType;
-    void* spMovementController_pPtr;
-    void* pInitialPackage;
-    void* pCombatController;
-    void* pVendorFaction;
+    TESForm* pEditorLocForm;
+    BGSLocation* pEditorLocation;
+    AIProcess* pCurrentProcess;
+    ActorMover* pActorMover;
+    BGSKeyword* pSpeakingAnimArchType;
+    MovementControllerNPC* spMovementController_pPtr;
+    TESPackage* pInitialPackage;
+    CombatController* pCombatController;
+    TESFaction* pVendorFaction;
     void* AVStorage_BaseValuesA_pBuffer;
     void* unk340;
     void* unk348;
@@ -9076,7 +9104,7 @@ public:
     void* unk358;
     void* unk360;
     void* unk368;
-    void* pExclusiveBranch;
+    BGSDialogueBranch* pExclusiveBranch;
     void* unk378;
     void* unk380;
     void* unk388;
@@ -9095,11 +9123,11 @@ public:
     void* unk3f0;
     void* unk3f8;
     void* unk400;
-    void* pCastPowerItems;
-    void* pSelectedPower;
-    void* pRace;
-    void* pPerks;
-    void* spBiped_pPtr;
+    CastPowerItem* pCastPowerItems;
+    TESForm* pSelectedPower;
+    TESRace* pRace;
+    Perks* pPerks;
+    BipedAnim* spBiped_pPtr;
     void* unk430;
     void* unk438;
     void* unk440;
@@ -10261,11 +10289,12 @@ extern "C" void BSTArrayBase_ctor(BSTArrayBase*);
 extern "C" void BSTArrayBase_dtor(BSTArrayBase*);
 extern "C" bool BSTArrayBase_InitialReserve(BSTArrayBase*, const BSTArrayBase::IAllocatorFunctor&, unsigned int, unsigned int);
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 protected:
     BSScrapArrayAllocator() : scrapHeap(nullptr), data(nullptr), capacity(0) {}
 
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     void* data;
     unsigned int capacity;
 
@@ -10400,9 +10429,16 @@ bool PlayerCharacter::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnima
 
 // @f4 0x140ec0c60
 namespace ns_PlayerCharacter_UpdatePlayerActions {
-class TESObjectREFR; class Actor; class PlayerCharacter; class BGSScene;
-class TESTopic; class TESTopicInfo; class DialogueItem; class DialogueResponse;
-class TESQuest; class AIProcess; enum PLAYER_ACTION : int;
+class TESObjectREFR;
+class Actor;
+class PlayerCharacter;
+class BGSScene;
+class TESTopic;
+class TESTopicInfo;
+class DialogueItem;
+class DialogueResponse;
+class TESQuest;
+class AIProcess; enum PLAYER_ACTION : int;
 template<class T> class NiPointer;
 
 template<class T,class Allocator=BSTArrayHeapAllocator> class BSTArray : public Allocator,public BSTArrayBase {};
@@ -13239,6 +13275,7 @@ public:
 
 // src: RTTI (TESBoundObject: TESForm at 0; 0x68 bytes)
 // src: modding-community layout (the members)
+class BGSTransform;
 class TESBoundObject : public TESForm
 {
 public:
@@ -13251,7 +13288,7 @@ public:
     void* unk40;                // 40
     void* unk48;                // 48
     void* unk50;                // 50
-    void* PreviewTransform_pTransform;                // 58
+    BGSTransform* PreviewTransform_pTransform;                // 58
     void* SoundTagComponent;                // 60
 };
 
@@ -14471,12 +14508,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();         // 00
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -14486,6 +14524,9 @@ public:
 // src: PC_PDB_2019 (NiPoint3)
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -14519,9 +14560,9 @@ public:
     uint64_t unke8;                         // e8  the last 8 bytes of the block
     // src: PC_PDB_2019 (TESObjectREFR: the members from f0 on; the three pointers stand for LOADED_REF_DATA*,
     // BGSInventoryList* and BSTSmartPointer<ExtraDataList>)
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
-    void* spExtraList;                      // 100
+    LOADED_REF_DATA* pLoadedData;                      // f0
+    BGSInventoryList* pInventoryList;                   // f8
+    ExtraDataList* spExtraList;                      // 100
     uint16_t usRefScale;                    // 108
     uint8_t eModelState;                    // 10a
     bool bPredestroyed;                     // 10b

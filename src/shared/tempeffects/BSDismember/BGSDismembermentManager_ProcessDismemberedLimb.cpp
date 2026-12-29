@@ -156,9 +156,10 @@ public:
     void Update(class NiUpdateData&);
 };
 
+class NiCollisionObject;
 class NiNode : public NiAVObject {
 public:
-    void* childrenData;
+    NiCollisionObject* childrenData;
     uint8_t pad_108[0x2c];
     uint16_t childrenSize;
     uint8_t pad_136[0xa];
@@ -544,10 +545,11 @@ namespace bhkUtilFunctions {
     void SyncInstanceTo3d(NiAVObject&, bhkWorld*);
 }
 
+class hknpBSWorld;
 class bhkWorld {
 public:
     uint8_t pad_00[0x60];
-    void* hknpWorld;
+    hknpBSWorld* hknpWorld;
 
     static bool SetDismemberedLimb(NiAVObject*, bool, bool);
     bool AddObjects(NiAVObject*, bool, bool, unsigned int, bool, const bhkIAddToWorld*);
@@ -615,12 +617,13 @@ public:
 
 extern VATS* BSTSingletonSDMBase_pinstanceS_VATS;
 
+class NiCamera;
 class NiUpdateData {
 public:
     float time;
     uint16_t pad_04;
     int16_t pad_04_hi;
-    void* ptr1;
+    NiCamera* ptr1;
     void* ptr2;
     uint32_t flags;
 

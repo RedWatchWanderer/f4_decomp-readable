@@ -47,6 +47,8 @@ public:
     void operator delete(void* mem) { MemoryManager::Instance().Deallocate(mem, false); }
 };
 enum PTYPE { kFlee = 22 };
+class TESPackageData;
+class BGSIdleCollection;
 class TESPackage : public TESForm {
 public:
 protected:
@@ -57,10 +59,10 @@ public:
     void SetPackType(PTYPE);
     void SetIsCreated(bool);
     struct { unsigned flags; char data[12]; } PackData;
-    void* pPackData;
+    TESPackageData* pPackData;
     PackageLocation* pPackLoc;
     PackageTarget* pPackTarg;
-    void* pIdleCollection;
+    BGSIdleCollection* pIdleCollection;
     char packSched[16];
     void *packConditions, *pCombatStyle, *pOwnerQuest;
     char OnBegin[24], OnEnd[24], OnChange[24];

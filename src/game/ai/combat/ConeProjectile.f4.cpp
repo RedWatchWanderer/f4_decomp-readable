@@ -23,11 +23,12 @@ enum class FormType : uint8_t {
     Actor = 0x41
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    const void* sourceFiles;
+    const TESFileArray* sourceFiles;
     uint32_t formFlags;
     enum {
         DeletedShift = 5,

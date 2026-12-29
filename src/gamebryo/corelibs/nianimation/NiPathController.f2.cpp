@@ -122,10 +122,11 @@ struct NiPosData {
 };
 typedef void (*Derivative)(float, const void *, const void *, NiPoint3 &);
 extern Derivative NiAnimationKey_ms_interpd1s_6[];
+class NiFloatData;
 struct NiPathController {
   char controller[0x58];
   NiPosData *path;
-  void *percentageData;
+  NiFloatData* percentageData;
   float *lengths;
   float totalLength;
   unsigned count() const { return path ? path->count : 0; }

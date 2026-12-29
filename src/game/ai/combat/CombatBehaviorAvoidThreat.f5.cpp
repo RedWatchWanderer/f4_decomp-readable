@@ -662,10 +662,11 @@ struct CombatThreat {
 struct CombatBehaviorContextAvoidThreat {
     CombatThreat *spThreat;
 };
+class CombatState;
 class CombatController {
   public:
     char behaviorState[0x48];
-    void *pCombatState;
+    CombatState* pCombatState;
     char steering[0x18];
     ActorHandle hAttacker, hTarget;
     char actorState[0x108];

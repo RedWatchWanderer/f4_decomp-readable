@@ -1287,7 +1287,7 @@ class CustomActorPackageData
 public:
     void* m_vtable;                     // 00 (ActorPackageData)
     BGSPackageDataList PackageData;     // 08
-    void* pProcedureExecState;          // 20
+    IProcedureTreeExecState* pProcedureExecState;          // 20
 };
 
 // src: RTTI (IAIWorldLocation)

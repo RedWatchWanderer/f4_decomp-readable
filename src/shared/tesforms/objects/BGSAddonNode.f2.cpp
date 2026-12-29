@@ -75,9 +75,10 @@ struct SoundMap {
 };
 extern SoundMap AddonLoopingSoundMap_at_8;
 extern BSSpinLock AddonLoopLock;
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *heap;
+  ScrapHeap* heap;
   void *data;
   unsigned capacity;
   BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}

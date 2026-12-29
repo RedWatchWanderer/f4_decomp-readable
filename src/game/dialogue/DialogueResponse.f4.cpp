@@ -25,9 +25,10 @@ class BGSVoiceType;
 class TESIdleForm;
 class BGSSoundDescriptorForm;
 class BGSCameraShot;
+class TESConditionItem;
 class BGSCameraPath : public TESForm {
 public:
-  void *Conditions;
+  TESConditionItem* Conditions;
   BSSimpleList<BGSCameraShot *> ShotList;
 };
 class TESResponse {

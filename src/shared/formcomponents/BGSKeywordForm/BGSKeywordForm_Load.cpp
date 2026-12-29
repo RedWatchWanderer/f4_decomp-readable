@@ -24,10 +24,11 @@ extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
 extern bool TESFile_NextChunk(TESFile *self) throw();
 extern void ScrapHeap_Deallocate(ScrapHeap *self, void *apMem) throw();
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned int formFlags;
   unsigned int formID;
   unsigned short inGameFormFlags;

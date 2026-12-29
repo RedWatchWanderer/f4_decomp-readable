@@ -84,6 +84,7 @@ namespace ns_TESObjectANIO_InitItemImpl {
 // Private stand-ins until include/ has the types.
 
 // src: RTTI (TESForm), members after CommonLibF4 TESForms.h
+class TESFileArray;
 class TESForm
 {
 public:
@@ -92,7 +93,7 @@ public:
     bool IsInitialized() const { return (formFlags & (1u << 3)) != 0; }   // src: CommonLibF4 TESForms.h
     void SetInitialized(bool value);
 
-    void* sourceFiles;      // 08 (TESFileContainer)
+    TESFileArray* sourceFiles;      // 08 (TESFileContainer)
     uint32_t formFlags;     // 10
     uint32_t formID;        // 14
 };
@@ -268,6 +269,7 @@ void TESForm_dtor(TESObjectANIO* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
+class TESFileArray;
 class TESObjectANIO
 {
 public:
@@ -281,7 +283,7 @@ public:
         TESForm_dtor(this);
     }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formId;
     uint64_t formState;

@@ -1638,6 +1638,7 @@ public:
 };
 
 // src: Havok (hkbContext)
+class hkbBehaviorGraph;
 class hkbContext
 {
 public:
@@ -1647,8 +1648,8 @@ public:
     }
 
     hkbCharacter* m_character;     // 00
-    void* m_rootBehavior;          // 08
-    void* m_behavior;              // 10
+    hkbBehaviorGraph* m_rootBehavior;          // 08
+    hkbBehaviorGraph* m_behavior;              // 10
     void* m_projectData;           // 18
     hkbEventQueue* m_eventQueue;   // 20
 };
@@ -2445,9 +2446,10 @@ namespace hkbInternal {
 
 class hkbBehaviorGraph;
 
+class hkbCharacter;
 class hkbContext {
 public:
-    void* m_character;                  // +0x00
+    hkbCharacter* m_character;                  // +0x00
     hkbBehaviorGraph* m_rootBehavior;   // +0x08
     hkbBehaviorGraph* m_behavior;       // +0x10
 };
@@ -2780,7 +2782,7 @@ public:
   hkbBehaviorGraphData *m_data;
   char m_instanceState[48];
   hkbSymbolIdMap *m_variableIdMap;
-  void *m_characterPropertyIdMap;
+  hkbSymbolIdMap* m_characterPropertyIdMap;
   hkbVariableValueSet *m_variableValueSet;
 };
 class hkbCharacter {
@@ -2933,7 +2935,7 @@ public:
   hkbBehaviorGraphData *m_data;
   char m_instanceState[48];
   hkbSymbolIdMap *m_variableIdMap;
-  void *m_characterPropertyIdMap;
+  hkbSymbolIdMap* m_characterPropertyIdMap;
   hkbVariableValueSet *m_variableValueSet;
   template <class T>
   __forceinline void setVariableValueWord(int id, T value, bool clamp) {

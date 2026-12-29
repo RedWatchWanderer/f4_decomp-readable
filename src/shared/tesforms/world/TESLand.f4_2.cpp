@@ -242,13 +242,14 @@ public:
 };
 
 // A file queued for loading.  src: PC_PDB_2019 QueuedFile (layout)
+class QueuedChildren;
 class QueuedFile : public IOTask {
 public:
     void QueueMe();
 
     uint32_t eContext;
     QueuedFile* spParent;
-    void* pChildren;
+    QueuedChildren* pChildren;
     uint32_t uiState;
 };
 

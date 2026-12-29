@@ -17,12 +17,13 @@ public:
 };
 
 
+class TESObjectCELL;
 class TESObjectREFR : public TESForm {
 public:
     bool QIsUpright() const;
 
     uint64_t refrBaseFields[19];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     OBJ_REFR data;
 };
 

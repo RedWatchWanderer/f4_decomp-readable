@@ -73,14 +73,16 @@ class BSNiNode : public NiNode
 {
 };
 
+class NiVisibleArray;
+class NiCamera;
 class NiCullingProcess
 {
 public:
     virtual ~NiCullingProcess();
 
     bool m_bUseVirtualAppend;      // +0x8
-    void* m_pkVisibleSet;          // +0x10
-    const void* m_pkCamera;        // +0x18
+    NiVisibleArray* m_pkVisibleSet;          // +0x10
+    const NiCamera* m_pkCamera;        // +0x18
     float m_kFrustum[7];           // +0x20
     NiFrustumPlanes m_kPlanes;     // +0x3c
     uint8_t unk3d;

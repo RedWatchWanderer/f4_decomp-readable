@@ -31,10 +31,11 @@ struct MixParameters
     int isScalarMatrix;
 };
 
+class XAPO_REGISTRATION_PROPERTIES;
 struct CXAPOBase
 {
     void* vftable;
-    void* m_pRegistrationProperties;
+    XAPO_REGISTRATION_PROPERTIES* m_pRegistrationProperties;
     void (*m_pfnMatrixMixFunction)(MixParameters*);
     float* m_pfl32MatrixCoefficients;
     uint32_t m_nSrcFormatType;
@@ -80,11 +81,12 @@ namespace ns_CXAPOBase_UnlockForProcess {
 
 extern "C" __declspec(dllimport) void __stdcall CoTaskMemFree(void*);
 
+class XAPO_REGISTRATION_PROPERTIES;
 class CXAPOBase
 {
 public:
     virtual void UnlockForProcess();
-    const void* m_pRegistrationProperties;
+    const XAPO_REGISTRATION_PROPERTIES* m_pRegistrationProperties;
     void* m_pfnMatrixMixFunction;
     void* m_pfl8ChannelMatrix;
     uint32_t m_SrcFormatType;

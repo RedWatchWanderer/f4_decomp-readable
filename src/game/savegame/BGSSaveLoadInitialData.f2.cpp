@@ -61,6 +61,7 @@ struct REFR_INITIAL_DATA {
   unsigned char cFlags;
 };
 
+class TESFileArray;
 class TESForm {
 public:
   virtual void FormMethod0();
@@ -137,7 +138,7 @@ public:
   virtual void FormMethod71();
   virtual void FormMethod72();
   virtual void FormMethod73();
-  void *pSourceFiles;
+  TESFileArray* pSourceFiles;
   unsigned uiFormFlags;
   unsigned uiFormID;
   unsigned short usInGameFormFlags;
@@ -347,6 +348,9 @@ inline Actor *AsActor(TESForm *apForm) {
   return apForm->cFormType == 0x41 ? static_cast<Actor *>(apForm) : 0;
 }
 
+class BGSPrimitive;
+class INSTANCE_FILTER;
+class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
   virtual void HandlePre3D(TESObjectREFR *) {}
   NiPoint3 Location;
@@ -355,11 +359,11 @@ struct NEW_REFR_DATA {
   TESObjectCELL *pInterior;
   TESWorldSpace *pWorld;
   TESObjectREFR *pReference;
-  void *pAddPrimitive;
+  BGSPrimitive* pAddPrimitive;
   void *pAdditionalData;
   BSTSmartPointer<ExtraDataList> spExtra;
-  void *pInstanceFilter;
-  void *pModExtra;
+  INSTANCE_FILTER* pInstanceFilter;
+  BGSObjectInstanceExtra* pModExtra;
   unsigned short usMaxLevel;
   bool bForcePersist;
   bool bClearStillLoadingFlag;

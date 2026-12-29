@@ -162,14 +162,16 @@ __m128 hkMath_cos_hknpCharacterRigidBody(float angle)
 namespace ns_hknpCharacterRigidBodyCinfo_ctor {
 // src: PC_PDB_2019 0x141a712f0
 
+class hknpShape;
+class hknpWorld;
 class hknpCharacterRigidBodyCinfo : public hkReferencedObject {
 public:
 	virtual ~hknpCharacterRigidBodyCinfo();
 	hknpCharacterRigidBodyCinfo();
 
 	hkUint32 m_collisionFilterInfo;
-	const void *m_shape;
-	void *m_world;
+	const hknpShape* m_shape;
+	hknpWorld* m_world;
 	void *m_pad40;
 	hkVector4f m_position;
 	hkQuaternionf m_orientation;

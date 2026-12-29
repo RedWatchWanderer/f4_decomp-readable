@@ -2161,6 +2161,7 @@ struct Object3;
 struct Object4;
 struct Object5;
 
+class Actor;
 struct CombatController
 {
     uint8_t pad0[0x68];
@@ -2168,7 +2169,7 @@ struct CombatController
     uint8_t pad6c[0x44];
     Object3* pActiveAimController; // +0xb0
     uint8_t padb8[0xc0];
-    void* m178; // +0x178
+    Actor* m178; // +0x178
 };
 
 struct Object2
@@ -2563,10 +2564,11 @@ namespace ns_CombatController_AddDebugCombatArea {
 struct Position {
     float x, y, z;
 };
+class TESForm;
 class BGSWorldLocation {
   public:
     Position position;
-    void *world;
+    TESForm* world;
 };
 struct DebugSphere {
     unsigned short flags;
@@ -2588,7 +2590,7 @@ struct CombatArea {
     void *vtable;
     long referenceCount;
     char state[12];
-    void *owner;
+    TESForm* owner;
     char typeData[8];
     unsigned type;
 };
@@ -2838,10 +2840,11 @@ public:
 };
 
 // src: PC_PDB_2019 (BSPathingNode : BSPathingLocation, 0x48; only the location is read here)
+class MovementMessage;
 class BSPathingNode : public BSPathingLocation
 {
 public:
-    void* unk30;   // 0x30
+    MovementMessage* unk30;   // 0x30
     void* unk38;   // 0x38
     void* unk40;   // 0x40
 };
@@ -3264,13 +3267,15 @@ class CombatPath {
 public:
     void AddPathController(CombatPathController*);
 };
+class CombatInventory;
+class CombatBehaviorController;
 class CombatController {
 public:
     char controllerState[0x48];
     CombatState *pCombatState;
-    void *pCombatInventory;
+    CombatInventory* pCombatInventory;
     CombatBlackboard *pCombatBlackboard;
-    void *pBehaviorController;
+    CombatBehaviorController* pBehaviorController;
     ActorHandle hAttacker;
     char cacheState[0x178-0x6c];
     Actor *spCachedAttacker;

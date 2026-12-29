@@ -16,10 +16,11 @@ public:
         return dx*dx + dy*dy + dz*dz;
     }
 };
+class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData {
     float fDeltaTime;
     const NiPoint3 *pOptionalEyePosition;
-    void *pUpdateFunctor;
+    IPostAnimationChannelUpdateFunctor* pUpdateFunctor;
     unsigned short usMinUpdateBones;
     bool bForceUpdate, bCanInterpolate, bVisible, bEnableFootIK;
 };
@@ -55,10 +56,11 @@ public:
     char beforeBoneCount[0x30];
     int numBones;
 };
+class hkbFootIkDriverInfo;
 class hkbCharacterData {
 public:
     char configuration[0x98];
-    void *m_footIkDriverInfo;
+    hkbFootIkDriverInfo* m_footIkDriverInfo;
 };
 class hkbCharacterSetup {
 public:
@@ -103,6 +105,7 @@ extern void hkbRagdollDriver_preGenerate(hkbRagdollDriver *, const hkbContext &,
 extern void GraphPhysicsStepListener_AddGraphToUpdate(bhkIWorldStepListener *, BShkbAnimationGraph *) throw();
 extern void bhkWorld_AddPhysicsStepListener(bhkWorld *, bhkIWorldStepListener &) throw();
 extern void hkbFootIkDriver_setTimestep(hkbFootIkDriver *, float) throw();
+class BShkbAnimationGraphSwapData;
 class BShkbAnimationGraph {
     struct RagdollDispatch {
         void *driverMethods[19];
@@ -119,7 +122,7 @@ class BShkbAnimationGraph {
     unsigned __int64 uiHolderID;
     NiAVObject *spSkeletonRoot;
     hkbGeneratorOutput *pOutput, *pLastOutput;
-    void *pSwapData;
+    BShkbAnimationGraphSwapData* pSwapData;
     float fTimestep, fCurrentOutputWeight, fPreviousOutputWeight;
     bhkWorld *pPhysicsWorld;
     unsigned short usNumBones;

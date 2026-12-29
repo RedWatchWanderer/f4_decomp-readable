@@ -398,6 +398,8 @@ public:
     T* pPtr;
 };
 
+class BSNavmesh;
+class BSCompressedNavmeshBounds;
 class BSNavmeshInfo {
 public:
     uint32_t NavMeshID;                                 // 0x00
@@ -408,8 +410,8 @@ public:
     uint16_t usConnectedDoorCount;                      // 0x38
     uint16_t usAdjacentMeshCount;                       // 0x3a
     float fPreferredPercent;                            // 0x3c
-    void* pNavMesh;                                     // 0x40
-    void* pBounds;                                      // 0x48
+    BSNavmesh* pNavMesh;                                     // 0x40
+    BSCompressedNavmeshBounds* pBounds;                                      // 0x48
     BSTSmartPointer<BSPathingCell> spCell;              // 0x50
     uint16_t usPreferredStartIndex;                     // 0x58
     uint8_t uiFlags;                                    // 0x5a
@@ -1254,9 +1256,10 @@ public:
 };
 
 // src: PDB 1.10.155 BSPathingLocation
+class BSNavmeshInfo;
 struct BSPathingLocation {
     float Location[3];
-    void* pNavMesh;
+    BSNavmeshInfo* pNavMesh;
     void* pNavMeshes;
     BSPathingCell* pCell;
     uint16_t usTriangle;
@@ -1357,9 +1360,10 @@ namespace ns_BSPathingLocation_IsValidLocation {
 // src: PC_PDB_2019 0x14248acf0
 
 
+class BSNavmesh;
 struct BSNavmeshInfo {
     uint8_t pad00[0x40];
-    void* pNavMesh;
+    BSNavmesh* pNavMesh;
 };
 
 
@@ -1382,13 +1386,14 @@ extern const __m128 xmm_3f3504f3bf3504f33f80000000000000;
 extern const __m128 xmm_bf3504f33f3504f3bf80000000000000;
 extern const __m128 xmm_bf3504f3bf3504f300000000bf800000;
 
+class BSPathingCell;
 class BSPathingLocation {
 public:
     NiPoint3 Location;
     uint32_t pad0C;
     const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     uint16_t usTriangle;
     uint8_t uiFlags;
     uint8_t uiClientData;

@@ -1362,7 +1362,7 @@ public:
     OBJ_REFR data;
     LOADED_REF_DATA* pLoadedData;
     BGSInventoryList* pInventoryList;
-    void* spExtraList;
+    BGSInventoryList* spExtraList;
     uint16_t usRefScale;
     uint8_t eModelState;
     bool bPredestroyed;

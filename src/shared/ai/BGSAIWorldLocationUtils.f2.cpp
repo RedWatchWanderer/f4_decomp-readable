@@ -186,7 +186,7 @@ public:
     bool bCellDetached;
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
     union {
-        void* pCellData;
+        INTERIOR_DATA* pCellData;
         EXTERIOR_DATA* pCellDataExterior;
         INTERIOR_DATA* pCellDataInterior;
     };

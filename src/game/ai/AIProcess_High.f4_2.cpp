@@ -209,6 +209,7 @@ class Pathing;
 class ObjectstoAcquire;
 struct KeySource;
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -226,7 +227,7 @@ protected:
     }
 
 private:
-    const void* sourceFiles;
+    const TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -433,13 +434,14 @@ public:
     char coverData[0x68 - 8 - sizeof(BSPathingLocation)];
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : heap(nullptr), data(nullptr), capacity(0) {}
     void Deallocate();
 
 protected:
-    void* heap;
+    ScrapHeap* heap;
     void* data;
     unsigned int capacity;
 };
@@ -808,7 +810,7 @@ struct GunStateData {
     }
 };
 struct IDLE_REPLAY_DELAY {
-    void *pIdle;
+    TESIdleForm* pIdle;
     float fTime;
 };
 struct BGSAnimationSequencer {

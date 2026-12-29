@@ -108,6 +108,7 @@ struct CALCED_OBJECT {
     INSTANCE_FILTER InstanceFilter;
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual void vf00();
@@ -158,7 +159,7 @@ public:
     virtual void LoadPreviewTransform();
     virtual bool GetPlayable() const;
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t uiFormFlags;
     uint32_t uiFormID;
     uint16_t usInGameFormFlags;
@@ -181,9 +182,10 @@ namespace BGSMod {
 }
 
 // src: PDB layout (size 0x10)
+class BGSTransform;
 class BGSPreviewTransform : public BaseFormComponent {
 public:
-    void* pTransform;
+    BGSTransform* pTransform;
 };
 
 // src: PDB layout (size 0x8)
@@ -205,6 +207,7 @@ public:
 };
 
 // src: PDB layout (size 0x30)
+class LEVELED_OBJECT;
 class TESLeveledList {
 public:
     virtual ~TESLeveledList();
@@ -213,7 +216,7 @@ public:
 
     TESGlobal* pChanceGlobal;
     void* pKeywordChanceA;
-    void* pLeveledListA;
+    LEVELED_OBJECT* pLeveledListA;
     void* pScriptAddedListA;
     uint8_t ucScriptListCount;
     uint8_t ucBaseListCount;
@@ -372,9 +375,10 @@ public:
     virtual int GetType() const;
 };
 
+class BGSPerk;
 class BGSEntryPointFunctionDataLeveledList : public BGSEntryPointFunctionData {
 public:
-    void* pUnk08;
+    BGSPerk* pUnk08;
     void* pUnk10;
     TESLevItem* pLeveledList;
 };

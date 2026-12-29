@@ -633,13 +633,15 @@ public:
     T* m_pObject;
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiRefObject {
 protected:
     NiObjectNET();
 
     void* m_kName;          // +0x10
-    void* m_spControllers;  // +0x18
-    void* m_ppkExtra;       // +0x20
+    NiTimeController* m_spControllers;  // +0x18
+    NiExtraDataContainer* m_ppkExtra;       // +0x20
 };
 
 class NiAlphaProperty : public NiObjectNET {

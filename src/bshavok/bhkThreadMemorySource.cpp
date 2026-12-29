@@ -488,8 +488,9 @@ extern "C" uint64_t bhkThreadMemorySource_TotalSize(void* unk_rcx, uint64_t* unk
 
 // @f4 0x141e227a0
 namespace ns_bhkThreadMemorySource_GetHeapStats {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION {
-	void* DebugInfo;
+	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
 	long LockCount;
 	long RecursionCount;
 	void* OwningThread;
@@ -554,7 +555,7 @@ public:
 	void* pLargeFreeTreeA;
 	HeapBlock* pFirstBlock;
 	HeapBlock* pLastBlock;
-	void* pMemoryRoot;
+	HeapBlock* pMemoryRoot;
 	char* pAllocBase;
 	char* pBlockStart;
 	char* pAllocEnd;
@@ -1405,8 +1406,9 @@ void* bhkThreadMemorySource_BaseBlockAllocate(Source* source, uint64_t size, int
 
 // @f4 0x141e236b0
 namespace ns_bhkThreadMemorySource_BaseAllocate {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct BSCriticalSection {
-    void* CriticalSection;
+    _RTL_CRITICAL_SECTION_DEBUG* CriticalSection;
 };
 
 struct HeapBlock;

@@ -181,10 +181,11 @@ public:
     TBO_InstanceData* pPtr;
 };
 
+class TESForm;
 class BGSObjectInstance {
 public:
     BGSObjectInstance& operator=(const BGSObjectInstance& rhs);
-    void* pObject;
+    TESForm* pObject;
     BSTSmartPointer<TBO_InstanceData, ::BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 

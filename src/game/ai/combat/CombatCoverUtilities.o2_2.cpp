@@ -31,11 +31,12 @@ struct PathArray : BSTArrayHeapAllocator, BSTArrayBase {};
 
 struct Link { void* target; Link() : target(0) {} };
 
+class CombatCoverLocation;
 class CombatMantlePathController : public CombatObjectBase, public Link {
 public:
     __forceinline CombatMantlePathController() throw() : pathData(0) {}
     PathArray waypoints;
-    void* pathData;
+    CombatCoverLocation* pathData;
     virtual ~CombatMantlePathController();
 };
 

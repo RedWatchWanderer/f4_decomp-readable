@@ -698,10 +698,11 @@ namespace BSContainer
     };
 }
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* pHeap;
+    ScrapHeap* pHeap;
     uint8_t* pBuffer;
     uint32_t uiCapacity;
 };
@@ -806,10 +807,11 @@ namespace BSContainer
     };
 }
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* pHeap;
+    ScrapHeap* pHeap;
     uint8_t* pBuffer;
     uint32_t uiCapacity;
 };

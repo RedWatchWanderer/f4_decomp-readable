@@ -39,9 +39,10 @@ public:
 };
 class BSPathingLOSMap;
 class BSNavmeshInfo;
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc {
 public:
-  void *heap;
+  ScrapHeap* heap;
   void BSTObjectArenaScrapAllocBase_ctor();
   BSTObjectArenaScrapAlloc() { BSTObjectArenaScrapAllocBase_ctor(); }
 };
@@ -455,8 +456,9 @@ public:
   }
 };
 typedef BSTSmartPointer<BSNavmesh> MeshPointer;
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-  void *heap;
+  ScrapHeap* heap;
 };
 template <class T, class A, unsigned N> class BSTObjectArena : private A {
   struct Page {

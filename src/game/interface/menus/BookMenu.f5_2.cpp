@@ -335,12 +335,14 @@ public:
 };
 
 // src: RTTI; only the size (0xe0) is used here
+class BSGFxShaderFXTarget;
+class ButtonHintBar;
 class GameMenuBase : public IMenu {
 public:
     BSTArrayHeapAllocator ShaderFXObjectsAllocator;   // 0x70
     BSTArrayBase ShaderFXObjectsBase;                 // 0x80
-    void* pFilterHolder;                              // 0x88
-    void* pShaderFXObject;                            // 0x90
+    BSGFxShaderFXTarget* pFilterHolder;                              // 0x88
+    ButtonHintBar* pShaderFXObject;                            // 0x90
     void* pMenuSoundHandle;                           // 0x98
     unsigned long long uiUnkA0;                       // 0xa0
     unsigned long long uiUnkA8;                       // 0xa8
@@ -352,14 +354,16 @@ public:
     unsigned long long uiUnkD8;                       // 0xd8
 };
 
+class BSAnimationGraphManager;
+class SimpleAnimationGraphManagerLoadingTask;
 class SimpleAnimationGraphManagerHolder {
 public:
     virtual ~SimpleAnimationGraphManagerHolder();
     // src: PC_PDB_2019 IAnimationGraphManagerHolder::UpdateAnimationGraphManager (inherited)
     bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_float(float afTimeDelta);
 
-    void* spAnimationGraphManager;
-    void* spAnimationLoadingTask;
+    BSAnimationGraphManager* spAnimationGraphManager;
+    SimpleAnimationGraphManagerLoadingTask* spAnimationLoadingTask;
 };
 
 struct BSAnimationGraphEvent;

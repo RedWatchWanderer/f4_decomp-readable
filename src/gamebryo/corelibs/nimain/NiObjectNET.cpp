@@ -521,14 +521,16 @@ public:
 };
 
 // src: PDB 1.10.155
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
     bool AddExtraData(NiExtraData* pkExtra);
 
     BSFixedString m_kName;
-    void* m_spControllers;
-    void* pExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
 };
 
 void BSsprintf_char_uint64(char* pcBuffer, size_t uiSize, const char* pcFormat, ...);  // BSsprintf

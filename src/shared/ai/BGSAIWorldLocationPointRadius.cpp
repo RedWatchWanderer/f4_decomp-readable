@@ -54,13 +54,15 @@ BGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius()
 namespace ns_BGSAIWorldLocationPointRadius_Clone {
 struct BGSAIWorldLocationPointRadius;
 
+class TESObjectCELL;
+class TESWorldSpace;
 struct BGSAIWorldLocationPointRadius
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
     uint8_t pad9[0xf];
-    void* pParentCell; // +0x18
-    void* pWorldSpace; // +0x20
+    TESObjectCELL* pParentCell; // +0x18
+    TESWorldSpace* pWorldSpace; // +0x20
     float fRadius; // +0x28
 };
 
@@ -493,6 +495,8 @@ BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius::Allocate(const NiP
 // @f4 0x140008180
 namespace ns_BGSAIWorldLocationPointRadius_SaveGame {
 // src: RTTI; the class whose virtual slot 24 this is.
+class TESObjectCELL;
+class TESWorldSpace;
 class BGSAIWorldLocationPointRadius
 {
 public:
@@ -502,8 +506,8 @@ public:
     float     Point_y;    // 0c
     float     Point_z;    // 10
     uint32_t  unk14;    // 14
-    void*     pParentCell;    // 18
-    void*     pWorldSpace;    // 20
+    TESObjectCELL*     pParentCell;    // 18
+    TESWorldSpace*     pWorldSpace;    // 20
     float     fRadius;    // 28
     float     fOrientation;    // 2c
     uint8_t   bShouldOrient;    // 30

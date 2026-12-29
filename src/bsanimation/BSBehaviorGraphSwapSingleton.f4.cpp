@@ -499,9 +499,10 @@ uint32_t FindInArray(const BSTArray<T, Alloc>& arArray, const Key& arKey, uint32
     return result;
 }
 
+class hkaAnimationBinding;
 class hkbAnimationBindingWithTriggers : public hkReferencedObject {
 public:
-    void* m_binding;
+    hkaAnimationBinding* m_binding;
     void* m_triggersData;
     int m_triggersSize;
     int m_triggersCapacityAndFlags;
@@ -613,10 +614,12 @@ struct BehaviorGraphSwapData {
 
 bool BehaviorGraphSwapDataRootGraphComparisonFunctor(const BehaviorGraphSwapData& arSwapData, unsigned __int64 auiRootSubGraph);
 
+class hkbStateMachine;
+class hkbBehaviorGraph;
 struct BShkbAnimationGraphSwapData {
     BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator> swapDataA;
-    void* pSwapStateMachine;
-    void* pUnk20;
+    hkbStateMachine* pSwapStateMachine;
+    hkbBehaviorGraph* pUnk20;
     BSSpinLock* pLock;
 };
 
@@ -636,6 +639,8 @@ public:
     uint64_t fields[27];
 };
 
+class NiAVObject;
+class hkbGeneratorOutput;
 class BShkbAnimationGraph :
     public BSIRagdollDriver,
     public BSIntrusiveRefCounted,
@@ -657,11 +662,11 @@ public:
     BSFixedString ProjectName;
     uint64_t ProjectHandle;
     void* pProjectDBData;
-    void* sphkbBehaviorGraph;
+    hkbBehaviorGraph* sphkbBehaviorGraph;
     uint64_t uiHolderID;
-    void* spSkeletonRoot;
-    void* pOutput;
-    void* pLastOutput;
+    NiAVObject* spSkeletonRoot;
+    hkbGeneratorOutput* pOutput;
+    hkbGeneratorOutput* pLastOutput;
     BShkbAnimationGraphSwapData* pSwapData;
 };
 
@@ -719,6 +724,12 @@ class hkbStateMachine;
 class hkbCharacter;
 class BShkbAnimationGraph;
 
+class hkbEventQueue;
+class hkbSharedEventQueue;
+class hkbGeneratorOutputListener;
+class hkbSyncVariableSetup;
+class hkbPhysicsInterface;
+class hkbAttachmentManager;
 class hkbContext
 {
 public:
@@ -726,14 +737,14 @@ public:
     hkbBehaviorGraph* m_rootBehavior;     // 08
     hkbBehaviorGraph* m_behavior;         // 10
     void* m_nodeToIndexMap;               // 18
-    void* m_eventQueue;                   // 20
-    void* m_sharedEventQueue;             // 28
-    void* m_generatorOutputListener;      // 30
-    void* m_syncVariableSetup;            // 38
+    hkbEventQueue* m_eventQueue;                   // 20
+    hkbSharedEventQueue* m_sharedEventQueue;             // 28
+    hkbGeneratorOutputListener* m_generatorOutputListener;      // 30
+    hkbSyncVariableSetup* m_syncVariableSetup;            // 38
     bool m_eventTriggeredTransition;      // 40
     void* m_nodeIdToInternalState;        // 48
-    void* m_physicsInterface;             // 50
-    void* m_attachmentManager;            // 58
+    hkbPhysicsInterface* m_physicsInterface;             // 50
+    hkbAttachmentManager* m_attachmentManager;            // 58
 };
 
 class hkbCharacter
@@ -936,10 +947,11 @@ struct BehaviorGraphSwapData {
     char flags[6];
 };
 
+class hkbStateMachine;
 struct BShkbAnimationGraphSwapData {
     BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator> SubBehaviorA;
-    void* spSwapStateMachineClone;
-    void* spLocalBehavior;
+    hkbStateMachine* spSwapStateMachineClone;
+    hkbBehaviorGraph* spLocalBehavior;
     BSSpinLock* rInstanceDataLock;
 };
 
@@ -1051,10 +1063,11 @@ struct BehaviorGraphSwapData {
 };
 
 
+class hkbStateMachine;
 struct BShkbAnimationGraphSwapData {
   BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator> SubBehaviorA;
-  void *spSwapStateMachineClone;
-  void *spLocalBehavior;
+  hkbStateMachine* spSwapStateMachineClone;
+  hkbBehaviorGraph* spLocalBehavior;
   BSSpinLock *rInstanceDataLock;
 };
 
@@ -1173,10 +1186,11 @@ struct BehaviorGraphSwapData {
     char flags[6];
 };
 
+class hkbStateMachine;
 struct BShkbAnimationGraphSwapData {
     BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator> SubBehaviorA;
-    void* spSwapStateMachineClone;
-    void* spLocalBehavior;
+    hkbStateMachine* spSwapStateMachineClone;
+    hkbBehaviorGraph* spLocalBehavior;
     BSSpinLock* rInstanceDataLock;
 };
 

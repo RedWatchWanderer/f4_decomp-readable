@@ -627,10 +627,11 @@ public:
   BSShaderProperty *pShaderProperty;
   BSGeometry *pGeometry;
 };
+class BSTriShape;
 class BSDFCompositeShader : public BSShader {
 public:
   unsigned uiCurrentTechniqueID, uiCurrentDecl;
-  void *spScreenTriShape;
+  BSTriShape* spScreenTriShape;
   virtual void SetupGeometry(BSRenderPass *);
 };
 struct RendererShadowState {

@@ -697,14 +697,16 @@ struct MenuQueue
 
 extern MenuQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
+class NiControllerManager;
+class NiControllerSequence;
 struct LockpickingMenu
 {
     void LockpickingMenu_PlayPickIntroAnimation();
     void LockpickingMenu_PlayAnimation(void* a_lock, void* a_target);
 
     unsigned char pad000[0x138];
-    void* lock;
-    void* target;
+    NiControllerManager* lock;
+    NiControllerSequence* target;
 };
 
 void LockpickingMenu::LockpickingMenu_PlayPickIntroAnimation()

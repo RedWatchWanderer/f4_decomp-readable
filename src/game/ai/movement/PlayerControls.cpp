@@ -1990,8 +1990,9 @@ struct EquippedWeapon;
 extern "C" void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* aArray, const EquippedWeapon* aItem);
 
 // An equipped item holds its weapon object at offset 0.
+class TESForm;
 struct EquippedItem {
-    void* pObject;
+    TESForm* pObject;
 };
 
 // <lambda_47f804386400cda8f7c0a7d7dcd8ec72>::operator()  // src: PDB 1.10.155
@@ -2015,11 +2016,13 @@ struct TESObjectWEAP {
     char type;
 };
 
+class BGSEquipSlot;
+class EquippedItemData;
 struct EquippedItem {
     BGSObjectInstance Item;
-    const void* pEquipSlot;
+    const BGSEquipSlot* pEquipSlot;
     BGSEquipIndex EquipIndex;
-    void* spData;
+    EquippedItemData* spData;
 };
 
 // <lambda_e75f3b231a2440cb42b1ad1732580a28>::operator()  // src: PDB 1.10.155

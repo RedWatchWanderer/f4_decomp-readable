@@ -88,6 +88,7 @@ struct BSTextureSet;
 struct MaterialColor {
   float red, green, blue;
 };
+class NiTexture;
 struct BSLightingShaderMaterialBase {
   virtual ~BSLightingShaderMaterialBase();
   unsigned int refCount;
@@ -95,11 +96,11 @@ struct BSLightingShaderMaterialBase {
   int materialIndex;
   unsigned int hashKey, uniqueCode;
   MaterialColor specular;
-  void *diffuseTexture;
-  void *normalTexture;
-  void *rimTexture;
-  void *smoothnessTexture;
-  void *lookupTexture;
+  NiTexture* diffuseTexture;
+  NiTexture* normalTexture;
+  NiTexture* rimTexture;
+  NiTexture* smoothnessTexture;
+  NiTexture* lookupTexture;
   unsigned int clampMode;
   BSTextureSet *textureSet;
   float alpha, refraction, smoothness, specularScale, fresnel, wetSpecular,

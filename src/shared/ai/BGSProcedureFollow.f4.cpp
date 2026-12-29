@@ -173,9 +173,10 @@ public:
     bool bFlag69;
 };
 
+class TESQuest;
 struct BGSProcessParams {
     Actor* pActor;
-    void* pContextData;
+    TESQuest* pContextData;
     TESPackage* pPackage;
 };
 

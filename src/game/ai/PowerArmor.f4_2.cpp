@@ -139,9 +139,10 @@ public:
 };
 namespace BGSMod { namespace Attachment { class Mod; } }
 typedef BGSMod::Attachment::Mod Mod;
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     Mod** pBuffer;
     unsigned uiAllocSize;
     BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiAllocSize(0) {}
@@ -280,25 +281,28 @@ void SyncFurnitureVisualsToInventory(TESObjectREFR& arFurniture, bool abForce3dU
 namespace ns_PowerArmor_lambda_14c69e20_operator_call {
 struct NiNode : NiAVObject {};
 
+class NiCamera;
 struct NiUpdateData {
     float time;
-    void* parent;
+    NiCamera* parent;
     void* camera;
     uint32_t flags;
 
     NiUpdateData() : time(0.0f), parent(0), camera(0), flags(0) {}
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 };
 
+class TESFileArray;
 struct TESForm {
     const void* vfptr;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formID;
     uint16_t inGameFormFlags;

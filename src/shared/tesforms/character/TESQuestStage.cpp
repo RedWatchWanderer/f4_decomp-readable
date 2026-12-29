@@ -157,16 +157,18 @@ void* List::TESQuestStage_GetStageItemAt(uint32_t index) const
 
 // @f4 0x1405f8f10
 namespace ns_TESQuestStage_GetStageItem {
+class TESConditionItem;
+class TESQuest;
 class TESQuestStageItem
 {
 public:
-    void* objConditions;
-    void* m_pNextQuest;
+    TESConditionItem* objConditions;
+    TESQuest* m_pNextQuest;
     uint32_t LogEntry;
     unsigned char m_Data;
     unsigned char ucIndex;
     bool m_bHasLogEntry;
-    void* m_pOwner;
+    TESQuest* m_pOwner;
     void* pOwningStage;
 };
 
@@ -346,11 +348,12 @@ public:
 };
 
 // The part of a form every form type starts with.
+class TESFileArray;
 class TESForm
 {
 public:
     void* pVtable;
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t uiFormFlags;
     uint32_t uiFormID;
     uint16_t usInGameFormFlags;
@@ -372,6 +375,8 @@ struct QUEST_DATA
     int8_t cType;
 };
 
+class BGSLocation;
+class TESGlobal;
 class TESQuest : public TESForm
 {
 public:
@@ -389,20 +394,21 @@ public:
     void* pAliasedLocMap[6];
     BSTArray<void*> hAliasedHandlesA;
     uint64_t AliasAccessLock;
-    void* pNonDormantLocation;
-    void* pQuestCompleteXPGlobal;
+    BGSLocation* pNonDormantLocation;
+    TESGlobal* pQuestCompleteXPGlobal;
     void* cSWFFile;
     QUEST_DATA data;
 };
 
 // One log entry of a quest stage.
+class TESConditionItem;
 class TESQuestStageItem
 {
 public:
     void Resolve(bool abAllItems);
 
-    void* pConditions;
-    void* pNextQuest;
+    TESConditionItem* pConditions;
+    TESQuest* pNextQuest;
     uint32_t uiLogEntryOffset;
     uint8_t cFlags;
     uint8_t cItemIndex;
@@ -468,16 +474,18 @@ bool TESQuestStage::SetDone(TESQuest* apQuest, bool abAllItems)
 
 // @f4 0x1405f91b0
 namespace ns_TESQuestStageItem_ctor {
+class TESQuest;
+class TESQuestStage;
 struct TESQuestStageItem
 {
     uint64_t objConditions;
-    void* m_pNextQuest;
+    TESQuest* m_pNextQuest;
     uint32_t LogEntry;
     uint8_t m_Data;
     uint8_t ucIndex;
     bool m_bHasLogEntry;
     void* __restrict m_pOwner;
-    void* pOwningStage;
+    TESQuestStage* pOwningStage;
     void* TESQuestStageItem_ctor() throw();
 };
 

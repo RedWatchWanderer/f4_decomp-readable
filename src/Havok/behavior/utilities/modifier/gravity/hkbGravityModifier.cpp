@@ -140,18 +140,20 @@ public:
 	bool m_deleteTracks;
 };
 
+class hkbVariableBindingSet;
+class hkbNodeInfo;
 class hkbModifier
 {
 public:
 	virtual ~hkbModifier();
 
 	void* m_memSizeAndFlags;
-	void* m_variableBindingSet;
+	hkbVariableBindingSet* m_variableBindingSet;
 	void* m_cachedBindables[3];
 	void* m_name;
 	void* m_userData;
 	void* m_id;
-	void* m_enable;
+	hkbNodeInfo* m_enable;
 	void* m_padModifier;
 	void* m_reserved;
 };

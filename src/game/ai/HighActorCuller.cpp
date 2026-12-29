@@ -56,15 +56,18 @@ extern "C" void* HighActorCuller_vftable;
 extern "C" void* BSFadeNodeCuller_vftable;
 extern "C" void NiCullingProcess_ctor(void* self, uint32_t value);
 
+class BSMultiBoundNode;
+class BSMultiBound;
+class BSMultiBoundSphere;
 struct HighActorCuller {
     void* vtable;
     uint32_t eType;
     uint32_t pad0c;
     void* vtable10;
     uint8_t unk18[0x118];
-    void* spMBNode_m_pObject;
-    void* spMB_m_pObject;
-    void* spMBSphere_m_pObject;
+    BSMultiBoundNode* spMBNode_m_pObject;
+    BSMultiBound* spMB_m_pObject;
+    BSMultiBoundSphere* spMBSphere_m_pObject;
 };
 
 extern "C" HighActorCuller* HighActorCuller_ctor(HighActorCuller* self)

@@ -699,6 +699,7 @@ public:
     virtual void SetPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspPath, const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>& aspRequest) = 0;
 };
 
+class IMovementControllerRegisterInterface;
 class MovementPathManagerArbiter : public MovementArbiter, public IMovementSetGoal, public IMovementQueryPathingState
 {
 public:
@@ -709,7 +710,7 @@ private:
     void SetStaticPathState(bool abStatic);
 public:
     char pAgentsA[0x18];                                                        // 0x28
-    void* pRegisterInterface;                                                   // 0x40
+    IMovementControllerRegisterInterface* pRegisterInterface;                                                   // 0x40
     int eState;                                                                 // 0x48
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;          // 0x50
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;            // 0x58
@@ -823,6 +824,10 @@ struct MovementPathManagerUpdateData {
     UPDATE_TYPE eUpdateType;
 };
 
+class BSPathingRequest;
+class BSPathingSolution;
+class BSActorPathingMessageQueue;
+class IMovementPathManagerDataTracker;
 class MovementPathManagerArbiter {
 public:
     enum PATH_MANAGER_STATE {
@@ -843,12 +848,12 @@ public:
     uint8_t pAgentsA[0x18];                                     // 0x28
     IMovementControllerRegisterInterface* pRegisterInterface;   // 0x40
     PATH_MANAGER_STATE eState;                                  // 0x48
-    void* spRequest;                                            // 0x50
-    void* spPath;                                               // 0x58
-    void* spMessageQueue;                                       // 0x60
+    BSPathingRequest* spRequest;                                            // 0x50
+    BSPathingSolution* spPath;                                               // 0x58
+    BSActorPathingMessageQueue* spMessageQueue;                                       // 0x60
     BSReadWriteLock Lock;                                       // 0x68
     uint32_t MyID;                                              // 0x70
-    void* pDataTracker;                                         // 0x78
+    IMovementPathManagerDataTracker* pDataTracker;                                         // 0x78
 };
 
 // src: PC_PDB_2019 0x142500330
@@ -996,6 +1001,7 @@ struct BSTArray {
     unsigned int uiSize;
 };
 
+class BSActorPathingMessageQueue;
 class MovementPathManagerArbiter {
 public:
     void SetCurrentPath(const BSTSmartPointer<BSPathingSolution>& aspNewPath);
@@ -1006,7 +1012,7 @@ public:
     unsigned int eState;
     BSTSmartPointer<BSPathingRequest> spRequest;
     BSTSmartPointer<BSPathingSolution> spPath;
-    void* spMessageQueue;
+    BSActorPathingMessageQueue* spMessageQueue;
     void* Lock;
     unsigned int MyID;
     IMovementPathManagerDataTracker* pDataTracker;

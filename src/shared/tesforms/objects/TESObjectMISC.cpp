@@ -74,9 +74,15 @@ extern void MemoryManager_Deallocate(BSSpinLock* lock, void* payload, int flags)
 
 // TESKey, virtual function slot 8.  src: RTTI vtable slot (TESKey).
 // Layout: the payload pointer lives at 0x160 and the sub-object at 0x158.
+class TESFileArray;
+class BGSTransform;
+class BGSMaterialSwap;
+class DestructibleObjectData;
+class BGSSoundDescriptorForm;
+class BGSMessage;
 struct TESKey {
     void* unk00;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -86,7 +92,7 @@ struct TESKey {
     void* unk40;
     void* unk48;
     void* unk50;
-    void* PreviewTransform_pTransform;
+    BGSTransform* PreviewTransform_pTransform;
     void* SoundTagComponent;
     void* unk68;
     void* strFullName_StringData_pData;
@@ -96,7 +102,7 @@ struct TESKey {
     void* pMaterialsA;
     void* pAddonsA;
     void* unka0;
-    void* pSwapForm;
+    BGSMaterialSwap* pSwapForm;
     void* unkb0;
     void* unkb8;
     void* TextureName_pData;
@@ -105,19 +111,19 @@ struct TESKey {
     void* unkd8;
     void* unke0;
     void* unke8;
-    void* pData;
+    DestructibleObjectData* pData;
     void* unkf8;
     void* unk100;
     void* Icon_TextureName_pData;
     void* unk110;
-    void* pPickupSound;
-    void* pPutdownSound;
+    BGSSoundDescriptorForm* pPickupSound;
+    BGSSoundDescriptorForm* pPutdownSound;
     void* unk128;
     void* unk130;
     void* pKeywordsA;
     void* unk140;
     void* unk148;
-    void* pFeaturedItemMessage;
+    BGSMessage* pFeaturedItemMessage;
     uint64_t sub158;
     void* payload160;
 };
@@ -479,6 +485,7 @@ bool TESKey::TESObjectMISC_Load(TESFile* file)
 
 // @f4 0x140344c00
 namespace ns_TESObjectMISC_InitItemImpl {
+class TESFileArray;
 class TESKey {
 public:
     virtual ~TESKey();
@@ -488,7 +495,7 @@ public:
     bool UsesComponentValue() const { return (formFlags & (1u << 11)) != 0; }
 
 private:
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
 };
 
@@ -1099,6 +1106,7 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 };
 
 // TESForm, only the members these functions read.  src: modding community (layout)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -1109,7 +1117,7 @@ public:
     unsigned int GetFormID() const { return uiFormID; }
     bool GetFormFlag7() const { return ((uiFormFlags >> 7) & 1) != 0; }  // the flag bit 7 (meaning not known)
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int uiFormFlags;
     unsigned int uiFormID;
     unsigned short usInGameFormFlags;

@@ -1049,11 +1049,12 @@ public:
 };
 
 
+class TESBoundObject;
 struct OBJ_REFR
 {
     NiPoint3A angle;                   // 00
     NiPoint3A location;                // 10
-    void* objectReference;             // 20
+    TESBoundObject* objectReference;             // 20
 };
 
 class TESObjectREFR : public TESForm

@@ -171,6 +171,7 @@ struct BGSObjectInstanceWeap {
     }
 };
 
+class AIProcess;
 struct Actor {
     char formHeader[0x1a];
     unsigned char formType;
@@ -183,7 +184,7 @@ struct Actor {
     unsigned flags1;
     unsigned flags2;
     char processData[0x300 - 0x138];
-    void* process;
+    AIProcess* process;
 
     int WeaponState() const {
         return static_cast<int>((flags2 >> 1) & 7);
@@ -234,12 +235,14 @@ struct ReloadEquipVisitor {
 
 extern void AIProcess_ForEachEquippedItem_lambda_febc7d42(void*, unsigned char, ReloadEquipVisitor**);
 
+class TESObjectREFR;
+class BGSAction;
 class BGSActionData {
 public:
     void* vftable;
     Actor* source;
-    void* target;
-    void* action;
+    TESObjectREFR* target;
+    BGSAction* action;
     unsigned actionFlags;
     BGSEquipIndex equipIndex;
     char outputData[0x38 - 0x28];
@@ -380,6 +383,7 @@ bool ActorStateManager::TestAction(BGSActionData& arData) {
 // @f4 0x140e24460
 namespace ns_ActorStateManager_SetStatesBeforeAction {
 // src: RTTI and form header layout.
+class TESFileArray;
 struct TESForm
 {
     enum FormType
@@ -388,7 +392,7 @@ struct TESForm
     };
 
     const void* vtable;
-    const void* sourceFiles;
+    const TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formID;
     uint16_t runtimeFlags;

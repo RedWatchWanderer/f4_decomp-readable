@@ -158,6 +158,8 @@ struct WeaponInstance {
       delete p;
   }
 };
+class TESAmmo;
+class AlchemyItem;
 class ProjectileLaunchData {
 public:
   NiPoint3 Origin, ContactNormal;
@@ -165,14 +167,14 @@ public:
   TESObjectREFR *pShooter;
   CombatController *pShooterCombatController;
   WeaponInstance FromWeapon;
-  void *pFromAmmo;
+  TESAmmo* pFromAmmo;
   unsigned EquipIndex;
   float fZAngle, fXAngle, fYAngle;
   TESObjectREFR *pHomingTarget;
   TESObjectCELL *pParentCell;
   MagicItem *pSpell;
   int eCastingSource;
-  void *pPoison;
+  AlchemyItem* pPoison;
   int iArea;
   float fPower, fScale;
   char otherSettings[20];

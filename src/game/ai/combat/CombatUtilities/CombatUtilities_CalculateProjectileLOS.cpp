@@ -43,13 +43,14 @@ struct hknpCollisionQuery {
         m_levelOfDetail = 0;
     }
 };
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
   public:
     hkUint16 m_flags;
     hkUint8 m_numShapeKeyBits, m_dispatchType;
     hkReal m_convexRadius;
     hkUlong m_userData;
-    void *m_properties;
+    hkRefCountedProperties* m_properties;
     hknpShape(float radius) {
         m_properties = 0;
         m_numShapeKeyBits = 0;
@@ -110,11 +111,12 @@ class hknpBSCustomCollisionFilter : public hknpCollisionFilter {
     }
 };
 extern const float real_3a83126f;
+class hknpBody;
 struct hknpShapeCastQuery : hknpCollisionQuery {
     const hknpShape *m_shape;
     hkcdRay m_ray;
     float m_accuracy, m_startTolerance, m_hitTolerance;
-    const void *m_body;
+    const hknpBody* m_body;
     hknpShapeCastQuery(const hknpShape *shape, const hkVector4f &start, const hkVector4f &end)
         : m_shape(shape), m_accuracy(real_3a83126f), m_body(0) {
         m_startTolerance = m_hitTolerance = 0;

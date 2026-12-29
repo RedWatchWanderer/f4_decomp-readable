@@ -1879,6 +1879,7 @@ bool BSScript_NativeFunction0_TESForm_int_HasStub(Attached12ed* self)
 
 // @f4 0x1413efcf0
 namespace ns_BSScript_NativeFunction0_TESForm_unsigned_int_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_TESForm_unsigned_int_HasStub();
@@ -1886,7 +1887,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_TESForm_unsigned_int_HasStub()
@@ -1912,6 +1913,7 @@ bool BSScript_NativeFunction0_TESForm_void_HasStub(Attached12ed* self)
 
 // @f4 0x1413efd10
 namespace ns_BSScript_NativeFunction0_TESForm_bool_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_TESForm_bool_HasStub();
@@ -1919,7 +1921,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_TESForm_bool_HasStub()
@@ -1930,6 +1932,7 @@ bool TESFile::BSScript_NativeFunction0_TESForm_bool_HasStub()
 
 // @f4 0x1413efd20
 namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSKeyword_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction1_TESForm_bool_BGSKeyword_HasStub();
@@ -1937,7 +1940,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction1_TESForm_bool_BGSKeyword_HasStub()
@@ -1948,6 +1951,7 @@ bool TESFile::BSScript_NativeFunction1_TESForm_bool_BGSKeyword_HasStub()
 
 // @f4 0x1413efd30
 namespace ns_BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub();
@@ -1955,7 +1959,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction1_TESForm_bool_BGSListForm_HasStub()

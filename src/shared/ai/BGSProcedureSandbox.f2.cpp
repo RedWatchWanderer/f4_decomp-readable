@@ -34,9 +34,10 @@ struct PackageFlagsHolder {
 	uint16_t usFlags;
 };
 
+class TESQuest;
 struct BGSProcessParams {
 	Actor* pActor;
-	void* p08;
+	TESQuest* p08;
 	void* pData;
 	PackageFlagsHolder* pPackage;
 	void* GetData() const { return pData; }
@@ -55,6 +56,7 @@ public:
 
 class BGSProcessContext;
 
+class PackageTarget;
 class BGSProcedureSandboxExecState {
 public:
 	uint8_t pad00[0x40];
@@ -355,6 +357,7 @@ struct AITimeStamp {
   AITimeStamp() : fTimeStamp(-FLT_MAX) {}
 };
 template <class T> struct SandboxArray : BSTArrayHeapAllocator, BSTArrayBase {};
+class IProcedureTreeExecState;
 class BGSProcedureSandboxExecState {
 public:
   void *vftable;
@@ -368,7 +371,7 @@ public:
   int iNumPendingPathRequests;
   unsigned uiBitFlag;
   int eProcedure;
-  void *pProcedureExecState;
+  IProcedureTreeExecState* pProcedureExecState;
   char TargetWrapper[32];
   float fProcedureDuration, fLastTimeChanged;
   AITimeStamp NextTimeToChangeLocations, NextTimeToScanWorld,
@@ -502,10 +505,11 @@ struct PackageDataValue
     };
 };
 
+class TESQuest;
 struct BGSProcessParams
 {
     Actor* actor;
-    void* target;
+    TESQuest* target;
     BGSPackage* package;
 };
 

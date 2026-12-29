@@ -885,6 +885,7 @@ public:
     uint32_t uiRefCount;
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -917,7 +918,7 @@ public:
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
     bool IsDisabled() const { return (formFlags >> 11) & 1; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

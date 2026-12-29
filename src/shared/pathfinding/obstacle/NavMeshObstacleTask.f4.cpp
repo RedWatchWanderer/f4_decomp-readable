@@ -584,8 +584,9 @@ public:
     unsigned int uiID;
 };
 
+class BSNavmeshObstacleData;
 struct ObstacleTaskNavMeshOperation {
-    void* spObstacle;
+    BSNavmeshObstacleData* spObstacle;
     int eType;
     int eResult;
     uint64_t uiUnknown10;

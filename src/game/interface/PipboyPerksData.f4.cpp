@@ -208,6 +208,8 @@ class TESDescription {
 };
 class PipboyObject;
 class PipboyArray;
+class TESConditionItem;
+class BGSSoundDescriptorForm;
 class BGSPerk : public TESForm {
   public:
     void* fullNameComponent;
@@ -218,10 +220,10 @@ class BGSPerk : public TESForm {
     struct PerkData {
         char trait, level, numRanks, playable, hidden;
     } Data;
-    void* PerkConditions;
+    TESConditionItem* PerkConditions;
     BSTArray<void*, BSTArrayHeapAllocator> PerkEntries;
     BGSPerk* pNextPerk;
-    void* pSound;
+    BGSSoundDescriptorForm* pSound;
     BSFixedStringCS SWFFile;
 };
 class PipboyPerksData {

@@ -192,6 +192,7 @@ struct REFR_LOCK {
     uint8_t cFlags;          // 10
 };
 
+class TESGlobal;
 class DoorLock {
 public:
     bool CanActorUnlockDoorLock(Actor* apActor, TESObjectREFR* apDoorRef, bool& abOutMustPick) const;
@@ -202,7 +203,7 @@ public:
     TESObjectCELL* pTeleportDoorCell; // 20
     TESForm* pOwnershipForm;          // 28
     int iOwnershipRank;               // 30
-    void* pOwnershipGlobal;           // 38
+    TESGlobal* pOwnershipGlobal;           // 38
 };
 
 // src: PC_PDB_2019 0x14030a610

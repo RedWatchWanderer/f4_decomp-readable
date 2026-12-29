@@ -22,12 +22,13 @@ struct NiPlane {
     float Distance(const NiPoint3& point) const { return normal.Dot(point) - constant; }
 };
 
+class NiAccumulator;
 class BSParabolicCullingProcess {
 public:
     bool TestBaseVisibility(const NiBound& bound);
 
     uint8_t unk000[0x1a8];
-    void* spBackAccumulator_m_pObject;
+    NiAccumulator* spBackAccumulator_m_pObject;
     NiPlane plane;
     NiBound sphere;
 };

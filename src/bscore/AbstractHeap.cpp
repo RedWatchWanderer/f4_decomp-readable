@@ -568,7 +568,7 @@ public:
     unsigned __int64 uiHeader;
     HeapBlock* pPrev;
     HeapBlock* pNext;
-    void* pUnk18;
+    HeapBlock* pUnk18;
 };
 
 struct HeapBlockFreeHead;

@@ -217,6 +217,7 @@ struct BSPathingGoal {
   float fGoalRadius;
   float fNormalizedSpeedAtGoal;
 };
+class IMovementParameters;
 class __declspec(novtable) BSPathingRequest : public BSIntrusiveRefCounted {
 public:
   virtual ~BSPathingRequest();
@@ -226,7 +227,7 @@ public:
   unsigned __int64 SearchParameters[2];
   BSPathingActorAttributes ActorAttributes;
   unsigned __int64 ActorAvoidanceParameters[4];
-  void *spDefaultParameters;
+  IMovementParameters* spDefaultParameters;
   unsigned __int64 MeanderSettings[3];
   unsigned __int64 OptionalStartArray[3];
   bool bShouldMotionCorrectStartIdle;
@@ -301,6 +302,9 @@ public:
   }
 };
 
+class BGSPrimitive;
+class INSTANCE_FILTER;
+class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
   virtual void HandlePre3D(TESObjectREFR *) {}
   NiPoint3 location, direction;
@@ -308,7 +312,7 @@ struct NEW_REFR_DATA {
   TESObjectCELL *interior;
   TESWorldSpace *world;
   TESObjectREFR *reference;
-  void *addPrimitive;
+  BGSPrimitive* addPrimitive;
   void *additionalData;
   struct ExtraOwner : BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> {
     ~ExtraOwner() {
@@ -316,8 +320,8 @@ struct NEW_REFR_DATA {
         pPtr->release();
     }
   } extra;
-  void *instanceFilter;
-  void *modExtra;
+  INSTANCE_FILTER* instanceFilter;
+  BGSObjectInstanceExtra* modExtra;
   unsigned short maxLevel;
   bool forcePersist, clearStillLoadingFlag, initializeScripts, initiallyDisabled;
 

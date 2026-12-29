@@ -163,8 +163,9 @@ public:
   ContainerHandle hContainerRef;
   unsigned int handleAlignment;
 };
+class BSGFxShaderFXTarget;
 class ContainerMenu : public ContainerMenuBase {
-  void *pPickpocketInfo_mc;
+  BSGFxShaderFXTarget* pPickpocketInfo_mc;
   unsigned int uiValueStolenFromContainer;
   bool bContainerAccessed, bAddedTempItems, bPlantedExplosiveWeapon,
       ContainerIsAnimatingOpen;

@@ -683,13 +683,14 @@ class TESBoundObject;
 extern float fAIActivateReach_uValue_str;
 extern float fAIActivateHeight_uValue_str;
 
+class BSPathingRequest;
 class BGSProcedureActivateExecState : public IProcedureTreeExecState {
 public:
   char pad8[0x28];
   IAITarget *pActivateItem;
   TESBoundObject *pActivateObject;
   const IAIWorldLocation *pLocation;
-  void *spRequest;
+  BSPathingRequest* spRequest;
   void *pCompletionInfo;
   int iNumToActivate;
   float fActivateAnimTimer;
@@ -1028,6 +1029,9 @@ public:
   virtual ~IProcedureTreeExecState() throw();
 };
 
+class IAITarget;
+class IAIWorldLocation;
+class BSPathingRequest;
 class BGSProcedureActivateExecState
     : public BGSTypedItem<BGSProcedureActivateExecState, IProcedureTreeExecState>,
       public BSTEventSink<AttachReference::Event>,
@@ -1039,10 +1043,10 @@ public:
     static void operator delete(void *p) throw() { operator_delete_BGSAIWorldLocation(p); }
   };
   char DeferredPathHelper[0x18];
-  void *pActivateItem;
+  IAITarget* pActivateItem;
   TESBoundObject *pActivateObject;
-  const void *pLocation;
-  void *spRequest;
+  const IAIWorldLocation* pLocation;
+  BSPathingRequest* spRequest;
   ActivationCompletionInfo *pCompletionInfo;
   int iNumToActivate;
   float fActivateAnimTimer;
@@ -1223,15 +1227,20 @@ namespace AttachReference
 void TESObjectREFR_Events_UnregisterForFurniture(BSTEventSink<TESFurnitureEvent>* apSink);
 
 // src: PC_PDB_2019 (BGSDeferredPathHelper; 0x18 bytes, its members are not used here)
+class BSActorPathingMessageQueue;
+class BSPathingRequest;
 class BGSDeferredPathHelper
 {
 public:
-    void* pData0;   // 00
-    void* pData1;   // 08
+    BSActorPathingMessageQueue* pData0;   // 00
+    BSPathingRequest* pData1;   // 08
     void* pData2;   // 10
 };
 
 // src: PC_PDB_2019 (BGSProcedureActivateExecState; 0x68 bytes, the members up to the activation count)
+class IAITarget;
+class TESBoundObject;
+class IAIWorldLocation;
 class BGSProcedureActivateExecState : public IProcedureTreeExecState,
     public BSTEventSink<AttachReference::Event>,
     public BSTEventSink<TESFurnitureEvent>
@@ -1249,10 +1258,10 @@ protected:
 
 public:
     BGSDeferredPathHelper DeferredPathHelper;       // 18
-    void* pActivateItem;                            // 30  IAITarget*
-    void* pActivateObject;                          // 38  TESBoundObject*
-    const void* pLocation;                          // 40  const IAIWorldLocation*
-    void* spRequest;                                // 48  BSTSmartPointer<BSPathingRequest>
+    IAITarget* pActivateItem;                            // 30  IAITarget*
+    TESBoundObject* pActivateObject;                          // 38  TESBoundObject*
+    const IAIWorldLocation* pLocation;                          // 40  const IAIWorldLocation*
+    BSPathingRequest* spRequest;                                // 48  BSTSmartPointer<BSPathingRequest>
     ActivationCompletionInfo* pCompletionInfo;      // 50
     int32_t iNumToActivate;                         // 58
 };
@@ -1316,6 +1325,7 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; bit 11 of the form flags marks a disabled form)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -1324,7 +1334,7 @@ public:
     // src: reasoned name (bit 11 of the form flags)
     bool IsDisabledForm() const { return ((uint8_t)(formFlags >> 11) & 1) != 0; }
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18

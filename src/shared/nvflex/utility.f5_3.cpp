@@ -65,6 +65,7 @@ public:
     hkUint16 m_offset;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual int getType() const;
@@ -89,7 +90,7 @@ public:
     hkUint16 m_flags;
     hkReal m_convexRadius;
     hkUlong m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 };
 
 struct hknpShapeInstance {
@@ -340,6 +341,7 @@ public:
     NiPoint3A LastKnownGoodPosition;
 };
 
+class bhkPhysicsSystem;
 class bhkNPCollisionObject {
 public:
     static bhkNPCollisionObject* Getbhk(const hknpBody& arBody);
@@ -351,7 +353,7 @@ public:
     bool GetFlagBit(int bit) const { return (m_uFlags >> bit) & 1; }
     char m_base[0x18];
     unsigned short m_uFlags;
-    void* spSystem;
+    bhkPhysicsSystem* spSystem;
     unsigned int uiSystemBodyIdx;
 };
 

@@ -303,12 +303,13 @@ public:
 
 // The manager that draws the interface: the culling process it owns, the
 // accumulator it renders through and the camera that accumulator looks from.
+class BSCullingProcess;
 class UI3DSceneManager : public BSTSingletonSDMBase
 {
 public:
 	void SetVatsEffectCamera(bool abReset);
 
-	void*                             m_p3dInterfaceCullingProcess;   // +0x8
+	BSCullingProcess*                             m_p3dInterfaceCullingProcess;   // +0x8
 	NiPointer<BSShaderAccumulator>    m_sp3dInterfaceAccum;          // +0x10
 	NiPointer<NiCamera>               m_spUICamera;                  // +0x18
 };

@@ -1776,10 +1776,11 @@ namespace ns_hknpVehicleRayCastWheelCollide_getCollisionOutputFromCastResult {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define g_vectorfConstants g_vectorfConstants_2
 
+class hknpShape;
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
-  const void *m_shape;
+  const hknpShape* m_shape;
   hkUint16 m_aabb[8];
   hknpBodyId m_id, m_nextAttachedBodyId;
   hknpMotionId m_motionId;
@@ -1820,7 +1821,7 @@ template <int Mode> struct hknpThreadSafetyCheck::Accessor {
   ~Accessor() { m_owner.releaseReadAccess(); }
 };
 struct hknpBodyManager {
-  void *m_world;
+  hknpWorld* m_world;
   void *m_motionManager;
   hkArray<hknpBody> m_bodies;
   char m_state[168];

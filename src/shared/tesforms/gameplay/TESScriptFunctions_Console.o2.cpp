@@ -3964,6 +3964,7 @@ public:
 	virtual const char* GetFullName() const;  // 1D0
 };
 
+class QueuedPromoteQuestTask;
 class TESQuest : public TESForm
 {
 public:
@@ -3971,7 +3972,7 @@ public:
 	uint8_t unk08[0xf4 - 0x08];
 	uint16_t flags;  // F4
 	uint8_t unkF6[0x2d0 - 0xf6];
-	void* spPromoteTask_m_pObject;
+	QueuedPromoteQuestTask* spPromoteTask_m_pObject;
 	bool IsStarted() const { return (flags & 1) != 0; }
 	bool IsStopping() const { return ((flags >> 7) & 1) != 0; }
 	bool IsRunning() const { return IsStarted() && !IsStopping() && !spPromoteTask_m_pObject; }
@@ -4328,6 +4329,7 @@ struct PointLightData
 };
 
 
+class NiCamera;
 struct NiUpdateData
 {
 	float fTime;
@@ -5214,6 +5216,7 @@ public:
 };
 
 // src: RTTI
+class NiBinaryStream;
 class ConsoleData : public UIMessage
 {
 public:
@@ -5327,11 +5330,12 @@ public:
     const char* pData;
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
     void Deallocate(void* apMem) const;
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 template <class T, class Allocator, uint32_t PAGE_SIZE>
@@ -5478,6 +5482,7 @@ namespace ns_TESScriptFunctions_Console_lambda_f6ff6b13_operator_call {
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
 // src: modding community (TESForm: virtual GetFormEditorID at slot 0x3a, formID at +0x14)
+class TESFileArray;
 class TESForm {
 public:
     virtual void Unk00();
@@ -5540,7 +5545,7 @@ public:
     virtual void GetFormEditorIDLength();
     virtual const char* GetFormEditorID() const;  // slot 0x3a
 
-    void* sourceFiles;   // 08
+    TESFileArray* sourceFiles;   // 08
     uint32_t formFlags;  // 10
     uint32_t formID;     // 14
 };
@@ -5567,6 +5572,7 @@ namespace ns_TESScriptFunctions_Console_lambda_f6ff6b13_helper_func_cdecl {
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;  // the console log singleton
 
 // src: modding community (TESForm: virtual GetFormEditorID at slot 0x3a, formID at +0x14)
+class TESFileArray;
 class TESForm {
 public:
     virtual void Unk00();
@@ -5629,7 +5635,7 @@ public:
     virtual void GetFormEditorIDLength();
     virtual const char* GetFormEditorID() const;  // slot 0x3a
 
-    void* sourceFiles;   // 08
+    TESFileArray* sourceFiles;   // 08
     uint32_t formFlags;  // 10
     uint32_t formID;     // 14
 };
@@ -9281,9 +9287,10 @@ public:
     T2 second;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     BSTTuple<float, BSPointerHandle<TESObjectREFR> >* pBuffer;
     uint32_t uiBufferSize;
 };
@@ -9317,10 +9324,11 @@ template class BSTArray<BSTTuple<float, BSPointerHandle<TESObjectREFR> >, BSScra
 // @f4 0x14053c7b0
 namespace ns_AddUnique_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     uint32_t* data;             // 0x08
     uint32_t capacity;          // 0x10
 };
@@ -10279,11 +10287,12 @@ private:
 };
 
 // src: PC_PDB_2019 callee symbols
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
     void Deallocate(void* memory) const;
 
-    void* scrapHeap;  // src: reasoned name for the allocator's heap pointer
+    ScrapHeap* scrapHeap;  // src: reasoned name for the allocator's heap pointer
 };
 
 // src: PC_PDB_2019 return type
@@ -13528,7 +13537,7 @@ struct lambda_370534308edc92bbeaeaa17d993f7d04 {
 };
 
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 
     // src: PC_PDB_2019 0x1405404a0

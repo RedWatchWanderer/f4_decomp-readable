@@ -760,11 +760,12 @@ public:
     uint32_t handle;
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
     const void* const* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -1236,9 +1237,10 @@ Holder* std_function_ctor_lambda_c29ad068(Holder* self, Lambda* lambda)
 namespace ns_BSTArray_Add_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 
@@ -1275,9 +1277,10 @@ uint32_t ScrapPairArray::BSTArray_Add_BSTTuple_TESBoundObject_uint_BSScrapArrayA
 namespace ns_BSTArray_Add_TESForm_uint {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 
@@ -1512,9 +1515,10 @@ uint32_t AddUnique_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Workshop(PagedEntry
 // @f4 0x14021ee80
 namespace ns_AddUnique_TESObjectREFR_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };
@@ -4879,10 +4883,11 @@ struct BSAutoReadLock {
     ~BSAutoReadLock() { if (pLock) pLock->UnlockRead(); }
 };
 
+class TESFileArray;
 class TESBoundObject {
 public:
     void* vfptr;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -8941,10 +8946,11 @@ struct ExtraFormList
     }
 };
 
+class BSExtraData;
 struct ExtraDataList
 {
     void* first;
-    void* lastLink;
+    BSExtraData* lastLink;
     const uint8_t* presence;
 };
 
@@ -9048,10 +9054,11 @@ struct ExtraFormList
     }
 };
 
+class BSExtraData;
 struct ExtraDataList
 {
     void* first;
-    void* lastLink;
+    BSExtraData* lastLink;
     const uint8_t* presence;
 };
 
@@ -9413,6 +9420,7 @@ class TESObjectLAND;
 class NavMeshArray;
 namespace BGSWaterCollisionManager { class AutoWater; class BGSWaterUpdateI; }
 
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     TESWorldSpace* GetWorldSpace() const
@@ -9428,7 +9436,7 @@ public:
     bool bAutoWaterLoaded;
     bool bCellDetached;
     BSTSmartPointer<ExtraDataList> spExtraList;
-    void* pCellData;
+    INTERIOR_DATA* pCellData;
     TESObjectLAND* pCellLand;
     float fWaterHeight;
     NavMeshArray* pNavMeshes;
@@ -10691,10 +10699,11 @@ struct SpinLock
     uint32_t depth;
 };
 
+class BSExtraData;
 struct ExtraDataList
 {
     void* first;
-    void* presence;
+    BSExtraData* presence;
     void* allocator;
 };
 
@@ -16715,11 +16724,12 @@ extern "C" void hknpCompressedMeshShapeUtil_getClosestPointsToConvex(
     hknpCollisionQueryCollector* collector);
 
 // hknpCollisionQueryContext::getClosestPointsFlipped  // src: reasoned
+class hknpTriangleShape;
 struct hknpCollisionQueryContext {
     uint64_t headerWord00;
     uint64_t headerWord08;
-    void* targetDataA;
-    void* targetDataB;
+    hknpTriangleShape* targetDataA;
+    hknpTriangleShape* targetDataB;
 
     void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_Workshop(
         const hknpQueryTargetInfo* targetInfoA,
@@ -16883,11 +16893,12 @@ extern "C" void hknpDynamicCompoundShape_getClosestPointsImpl(
     hknpCollisionQueryCollector* collector);
 
 // hknpCollisionQueryContext::getClosestPointsFlipped  // src: reasoned
+class hknpTriangleShape;
 struct hknpCollisionQueryContext {
     uint64_t headerWord00;
     uint64_t headerWord08;
-    void* targetDataA;
-    void* targetDataB;
+    hknpTriangleShape* targetDataA;
+    hknpTriangleShape* targetDataB;
 
     void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_Workshop(
         const hknpQueryTargetInfo* targetInfoA,
@@ -17051,11 +17062,12 @@ extern "C" void hknpExternMeshShapeUtil_getClosestPointsToConvex(
     hknpCollisionQueryCollector* collector);
 
 // hknpCollisionQueryContext::getClosestPointsFlipped  // src: reasoned
+class hknpTriangleShape;
 struct hknpCollisionQueryContext {
     uint64_t headerWord00;
     uint64_t headerWord08;
-    void* targetDataA;
-    void* targetDataB;
+    hknpTriangleShape* targetDataA;
+    hknpTriangleShape* targetDataB;
 
     void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_Workshop(
         const hknpQueryTargetInfo* targetInfoA,
@@ -17230,12 +17242,13 @@ extern "C" void hknpHeightFieldShape_getClosestPointsImpl(
     bool flipped,
     hknpCollisionQueryCollector* collector );
 
+class hknpTriangleShape;
 struct hknpCollisionQueryContext // src: reasoned
 {
     uint64_t headerWord00;
     uint64_t headerWord08;
-    void* targetDataA;
-    void* targetDataB;
+    hknpTriangleShape* targetDataA;
+    hknpTriangleShape* targetDataB;
 
     void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_Workshop(
         const hknpQueryTargetInfo* targetInfoA,
@@ -17411,12 +17424,13 @@ extern "C" void hknpStaticCompoundShape_getClosestPointsImpl(
     bool flipped,
     hknpCollisionQueryCollector* collector );
 
+class hknpTriangleShape;
 struct hknpCollisionQueryContext // src: reasoned
 {
     uint64_t headerWord00;
     uint64_t headerWord08;
-    void* targetDataA;
-    void* targetDataB;
+    hknpTriangleShape* targetDataA;
+    hknpTriangleShape* targetDataB;
 
     void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_Workshop(
         const hknpQueryTargetInfo* targetInfoA,
@@ -17581,11 +17595,12 @@ extern "C" void hknpClosestPointFuncs_externMeshVsShape_Workshop(
     hknpCollisionQueryCollector* collector);
 
 // hknpCollisionQueryContext::getClosestPointsFlipped  // src: reasoned
+class hknpTriangleShape;
 struct hknpCollisionQueryContext {
     uint64_t headerWord00;
     uint64_t headerWord08;
-    void* targetDataA;
-    void* targetDataB;
+    hknpTriangleShape* targetDataA;
+    hknpTriangleShape* targetDataB;
 
     void hknpClosestPointFuncs_getClosestPointsFlipped_externMeshVsShape_Workshop(
         const hknpQueryTargetInfo* targetInfoA,
@@ -17760,12 +17775,13 @@ extern "C" void hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(
     bool flipped,
     hknpCollisionQueryCollector* collector );
 
+class hknpTriangleShape;
 struct hknpCollisionQueryContext // src: reasoned
 {
     uint64_t headerWord00;
     uint64_t headerWord08;
-    void* targetDataA;
-    void* targetDataB;
+    hknpTriangleShape* targetDataA;
+    hknpTriangleShape* targetDataB;
 
     void hknpClosestPointFuncs_getClosestPointsFlipped_heightFieldVsCompressedMesh_Workshop(
         const hknpQueryTargetInfo* targetInfoA,
@@ -18004,6 +18020,7 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
+class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -18020,7 +18037,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_pad28;
 };
 
@@ -18204,6 +18221,7 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
+class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -18220,7 +18238,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_pad28;
 };
 
@@ -18411,6 +18429,7 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
+class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -18427,7 +18446,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_pad28;
 };
 
@@ -18615,6 +18634,7 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
+class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -18631,7 +18651,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_pad28;
 };
 
@@ -19242,12 +19262,14 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -19534,12 +19556,14 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -19745,12 +19769,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -19961,12 +19987,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -20179,12 +20207,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -20442,12 +20472,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -20714,12 +20746,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -20943,12 +20977,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 

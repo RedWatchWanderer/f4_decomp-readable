@@ -7,6 +7,7 @@ template<> void hkArrayBase<int>::_append(hkMemoryAllocator&, const int*, int);
 
 class hkFourTransposedPointsf;
 
+class hkgpConvexHull;
 class hkgpConvexHullImpl {
 public:
   struct HullVertex {
@@ -36,7 +37,7 @@ public:
         m_sortInputs, m_internalInputs, m_checkForDegeneratedMassProperties,
         m_ensurePlaneEnclosing;
   } m_config;
-  void *m_hull;
+  hkgpConvexHull* m_hull;
   struct Mesh {
     void *vtable;
     int referenceInfo[2];

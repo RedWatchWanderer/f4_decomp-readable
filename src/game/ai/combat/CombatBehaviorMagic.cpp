@@ -661,10 +661,12 @@ public:
     virtual bool CheckAim(float angle);
 };
 
+class ActorMagicCaster;
+class MagicItem;
 class CombatBehaviorContextMagic {
 public:
-    void* m_p00;
-    void* m_p08;
+    ActorMagicCaster* m_p00;
+    MagicItem* m_p08;
     CombatMagicCaster* m_spCaster;
     CombatProjectileAimController* m_spAimController;
 
@@ -1031,6 +1033,7 @@ struct CombatBehaviorThread   // src: PDB 1.10.155
 };
 
 // src: PDB 1.10.155
+class MagicItem;
 struct MagicCaster
 {
     enum State
@@ -1051,7 +1054,7 @@ struct MagicCaster
     BSTArrayBase hSoundsBase;         // 0x18
     unsigned int hDesiredTarget;      // 0x20
     unsigned int uiReserved;          // 0x24
-    void* pCurrentSpell;              // 0x28  (MagicItem *)
+    MagicItem* pCurrentSpell;              // 0x28  (MagicItem *)
     State eState;                     // 0x30
 };
 
@@ -1087,7 +1090,7 @@ struct NiPointer
 struct CombatBehaviorContextMagic
 {
     MagicCaster* pMagicCaster;                        // 0x00
-    void* pMagic;                                     // 0x08  (MagicItem *)
+    MagicItem* pMagic;                                     // 0x08  (MagicItem *)
     NiPointer<CombatMagicCaster> spCaster;            // 0x10
     NiPointer<void> spAimController;                  // 0x18
 };
@@ -1349,10 +1352,11 @@ struct CombatMagicCaster
 };
 
 // src: PDB 1.10.155
+class MagicItem;
 struct CombatBehaviorContextMagic
 {
     ActorMagicCaster* pMagicCaster;                            // 0x00
-    void* pMagic;                                              // 0x08
+    MagicItem* pMagic;                                              // 0x08
     NiPointer<CombatMagicCaster> spCaster;                     // 0x10
     NiPointer<CombatProjectileAimController> spAimController;  // 0x18
 };
@@ -1403,6 +1407,7 @@ struct CombatBehaviorController
 };
 
 // src: PDB 1.10.155
+class CombatBehaviorTreeNode;
 struct CombatBehaviorThread
 {
     CombatBehaviorStack Stack;                      // 0x000
@@ -1410,8 +1415,8 @@ struct CombatBehaviorThread
     unsigned int uiStackPosition;                   // 0x120
     unsigned int uiReserved;                        // 0x124
     CombatBehaviorObjectPtr ContextPtr;             // 0x128
-    const void* pCurrentNode;                       // 0x138
-    const void* pPreviousNode;                      // 0x140
+    const CombatBehaviorTreeNode* pCurrentNode;                       // 0x138
+    const CombatBehaviorTreeNode* pPreviousNode;                      // 0x140
     int eStatus;                                    // 0x148
     int eState;                                     // 0x14c
     int Flags;                                      // 0x150
@@ -4372,8 +4377,8 @@ public:
     unsigned int unk11c;
     unsigned int uiStackPosition;
     ObjectPtr ContextPtr;
-    const void* pCurrentNode;
-    const void* pPreviousNode;
+    const CombatBehaviorTreeNode* pCurrentNode;
+    const CombatBehaviorTreeNode* pPreviousNode;
     int eStatus;
 };
 
@@ -4690,6 +4695,7 @@ public:
     unsigned int uiSize;    // 0C
 };
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread
 {
 public:
@@ -4714,8 +4720,8 @@ public:
     unsigned int uiStackPosition;               // 120
     unsigned int pad124;
     ObjectPtr ContextPtr;                       // 128
-    const void* pCurrentNode;                   // 138
-    const void* pPreviousNode;                  // 140
+    const CombatBehaviorTreeNode* pCurrentNode;                   // 138
+    const CombatBehaviorTreeNode* pPreviousNode;                  // 140
     STATUS eStatus;                             // 148
 };
 

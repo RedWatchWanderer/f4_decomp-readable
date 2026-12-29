@@ -159,13 +159,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery {
     hkFloat32 m_accuracy;                     // 0x68
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;                   // 0x00
     const class hknpShape* m_rootShape;       // 0x08
     const class hknpShape* m_parentShape;     // 0x10
     hknpShapeKeyPath m_shapeKeyPath;          // 0x18
     const hkTransformf* m_shapeToWorld;       // 0x20
-    const void* m_scalingInternals;           // 0x28
+    const hknpShapeKeyMask* m_scalingInternals;           // 0x28
     hkFloat32 m_scaledRadius;                 // 0x30
     hkBool32 m_isScaled;                      // 0x34
     hkUint64 m_pad38;                         // 0x38
@@ -2500,12 +2501,13 @@ namespace ns_TESObjectREFR_lambda_4bdac7d4_operator_call {
 // src: PC_PDB_2019 0x140416590
 
 class bhkWorld;
+class NiCollisionObject;
 class NiAVObject {
 public:
     char pad00[0x28];
     NiAVObject* m_next;
     char pad30[0xd0];
-    void* m_body;
+    NiCollisionObject* m_body;
 };
 
 struct EntryHolder {
@@ -5227,7 +5229,7 @@ namespace ns_GetActorValueStorage {
 class BSExtraData {
 public:
     void* vtable;
-    void* field08;
+    BSExtraData* field08;
     void* field10;
     ActorValueStorage storage;
 };
@@ -5490,6 +5492,7 @@ public:
     unsigned int m_uiRefCount;
 };
 
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
@@ -5503,7 +5506,7 @@ public:
 
     const char* m_kName;
     NiTimeController* m_spControllers;
-    void* pExtra;
+    NiExtraDataContainer* pExtra;
 };
 
 class NiProperty : public NiObjectNET
@@ -6180,6 +6183,7 @@ struct InventoryStack {
     uint32_t count;
 };
 
+class TESBoundObject;
 class BGSInventoryItem {
 public:
     void* object;
@@ -6551,11 +6555,12 @@ struct FindRefLambda
     FindRefFunctor* arFunctor;
 };
 
+class TESBoundObject;
 struct ContainerObject
 {
     uint32_t i_count;
     uint8_t pad[4];
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 void BGSInventoryItem_ForEachExtraList_TESObjectREFR_FindRefFunctor(InventoryItem* item, FindRefFunctor* functor);
@@ -7327,9 +7332,10 @@ uint32_t KeyArray::AddUnique_TBO_InstanceData_BSTSmallArrayHeapAllocator_512(con
 // @f4 0x14041a1f0
 namespace ns_AddUnique_TESForm_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };
@@ -8872,6 +8878,7 @@ public:
     BSContainer::ForEachResult ForEach(const F& functor) const;
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -8879,7 +8886,7 @@ public:
     // bit 5 of the in-game form flags (name guessed: the keyword is skipped without it)
     bool QInGameFlag5() const { return (usInGameFormFlags >> 5) & 1; }
 
-    void* pSourceFiles;          // 08
+    TESFileArray* pSourceFiles;          // 08
     uint32_t uiFormFlags;        // 10
     uint32_t uiFormID;           // 14
     uint16_t usInGameFormFlags;  // 18
@@ -12693,6 +12700,7 @@ struct StackNode
 
 struct BGSInventoryItem;
 
+class TESBoundObject;
 struct CountInventoryFunctor
 {
 	void* current;
@@ -12958,7 +12966,7 @@ struct ContainerObject
 {
     uint32_t count;
     uint32_t pad04;
-    void* item;
+    TESBoundObject* item;
 };
 
 struct BGSInventoryStack
@@ -12969,7 +12977,7 @@ struct BGSInventoryStack
 
 struct BGSInventoryItem
 {
-    void* object;
+    TESBoundObject* object;
     BGSInventoryStack* stackData;
 };
 
@@ -13628,6 +13636,7 @@ enum ForEachResult
 class TESAmmo;
 
 // src: PC_PDB_2019 (TESForm, reduced)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -13641,7 +13650,7 @@ public:
 
     virtual ~TESForm();
 
-    void* pSourceFiles;               // 08
+    TESFileArray* pSourceFiles;               // 08
     unsigned int iFormFlags;          // 10
     unsigned int iFormID;             // 14
     unsigned short sInGameFormFlags;  // 18
@@ -15366,10 +15375,11 @@ struct BGSOutfit { char unk00[0x14]; unsigned int iFormID; };
 struct FindOutfitFunctor { const BGSOutfit* rOutfit; void* pTargetObj; unsigned char bFound; };
 struct Stack { char unk00[0x10]; Stack* spNext; ExtraDataList* spExtra; };
 BSExtraData* GetOutfitItemExtraData(const ExtraDataList* apList) throw();
+class TESBoundObject;
 class BGSInventoryItem
 {
 public:
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
     template <class F> BSContainer::ForEachResult ForEachExtraList(F& arFunctor) const;
 };
@@ -15489,6 +15499,7 @@ public:
     unsigned int uiStackID;
 };
 
+class TESBoundObject;
 class BGSInventoryItem
 {
 public:
@@ -15503,7 +15514,7 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEachExtraList(F& arFunctor) const;
 
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* pStackData;
 };
 
@@ -15546,9 +15557,10 @@ public:
         return result;
     }
 };
+class TESBoundObject;
 class BGSInventoryItem {
     struct Stack { char state[16]; Stack* next; ExtraDataList* extra; };
-    void* form;
+    TESBoundObject* form;
     Stack* stack;
 public:
     template<class F> BSContainer::ForEachResult ForEachExtraList(F&) const;
@@ -17554,10 +17566,11 @@ public:
 };
 
 // The inventory item.  src: PC_PDB_2019
+class TESBoundObject;
 class BGSInventoryItem
 {
 public:
-    void* pObject;       // 0x00
+    TESBoundObject* pObject;       // 0x00
     Stack* spStackData;  // 0x08
 };
 
@@ -21322,9 +21335,10 @@ Obj* BSTArray_BSTEventSink_Activation_Event_BSTArrayHeapAllocator_ctor(Obj* self
 // @f4 0x140424b00
 namespace ns_BSTArray_BSTEventSource_BSAnimationGraphEvent_BSScrapArrayAllocator_ctor_uint {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* field_00;
+    ScrapHeap* field_00;
     void* field_08;
     uint32_t field_10;
 };
@@ -22156,11 +22170,13 @@ extern char GetBestAmmoFunctor_vftable;
 void BGSObjectInstance_ctor_TESForm(void* object, void* first, void* second);
 
 // src: RTTI (GetBestAmmoFunctor vftable reference in this function).
+class TESForm;
+class TBO_InstanceData;
 struct GetBestAmmoFunctor {
     void* vftable;
     void* source;
-    void* boundObject;
-    void* handle;
+    TESForm* boundObject;
+    TBO_InstanceData* handle;
     int index;
     float bestScore;
 
@@ -22398,7 +22414,7 @@ public:
     BSExtraData() { ExtraMagicCaster_ctor(this); }
     virtual ~BSExtraData();
 
-    void* next;      // +0x08
+    BSExtraData* next;      // +0x08
     uint16_t unk10;
     uint8_t type;
 };

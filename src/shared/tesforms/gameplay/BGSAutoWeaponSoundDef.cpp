@@ -31,10 +31,11 @@ extern "C" void BSTArrayBase_ctor(BSTArrayBase* base);
 
 // A sound descriptor: the base class of every BGSSoundDescriptorForm user.
 // src: PDB 1.10.155
+class BGSSoundCategory;
 struct BGSSoundDescriptor
 {
     void* pVTable;          // 0x00
-    void* pCategory;        // 0x08
+    BGSSoundCategory* pCategory;        // 0x08
     uint32_t uiAlternateID; // 0x10
     uint32_t pad014;        // 0x14
 };
@@ -47,9 +48,10 @@ struct RateOfFireDataArray
 };
 
 // src: PDB 1.10.155
+class BGSSoundDescriptorForm;
 struct BGSAutoWeaponSoundDef : BGSSoundDescriptor
 {
-    void* pBaseDescriptor;        // 0x18
+    BGSSoundDescriptorForm* pBaseDescriptor;        // 0x18
     RateOfFireDataArray rateData; // 0x20
 
     BGSAutoWeaponSoundDef();
@@ -1499,10 +1501,11 @@ void BGSAutoWeaponSoundDef_RateOfFireDataArray::Clear(bool freeMemory)
 
 // @f4 0x1402cc910
 namespace ns_BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_Clear {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate() throw();
-    void* heap;             // 0x00
+    ScrapHeap* heap;             // 0x00
 };
 
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();
@@ -1700,16 +1703,18 @@ public:
     }
 };
 
+class BGSSoundCategory;
 class BGSSoundDescriptor {
-    void* sound;
+    BGSSoundCategory* sound;
     unsigned flags;
 public:
     BGSSoundDescriptor() : sound(0), flags(0) {}
     virtual ~BGSSoundDescriptor();
 };
 
+class BGSSoundDescriptorForm;
 class BGSAutoWeaponSoundDef : public BGSSoundDescriptor {
-    void* descriptor;
+    BGSSoundDescriptorForm* descriptor;
     BSTArray<BGSSoundDescriptor*, BSTArrayHeapAllocator> sounds;
 public:
     BGSAutoWeaponSoundDef() : descriptor(0) {}

@@ -370,6 +370,8 @@ public:
 };
 
 // src: PDB 1.10.155
+class BGSExplosion;
+class BGSDebris;
 class DestructibleObjectStage
 {
 public:
@@ -377,14 +379,15 @@ public:
     unsigned __int8 cHealthPercentage;
     unsigned __int8 cFlags;
     unsigned int iSelfDamagePerSecond;
-    void* pExplosion;
-    void* pDebris;
+    BGSExplosion* pExplosion;
+    BGSDebris* pDebris;
     unsigned int iDebrisCount;
     BGSModelMaterialSwap* pReplacementModel;
     BSFixedString cSequenceName;
 };
 
 // src: PDB 1.10.155
+class QueuedFile;
 struct DestructibleObjectData
 {
     unsigned int iHealth;
@@ -393,7 +396,7 @@ struct DestructibleObjectData
     DestructibleObjectStage** pStagesArray;
     void* pDamageTypesA;
     int iReplacementModelRefCount;
-    void* spPreloadedReplacementModels;
+    QueuedFile* spPreloadedReplacementModels;
 };
 
 
@@ -668,6 +671,8 @@ private:
     void* m_data;
 };
 
+class BGSExplosion;
+class BGSDebris;
 class DestructibleObjectStage
 {
 public:
@@ -675,8 +680,8 @@ public:
     uint8_t cFlags;                         // 0x02
     uint8_t unk03;                         // 0x03
     uint32_t iSelfDamagePerSecond;                        // 0x04
-    void* pExplosion;                           // 0x08
-    void* pDebris;                           // 0x10
+    BGSExplosion* pExplosion;                           // 0x08
+    BGSDebris* pDebris;                           // 0x10
     uint32_t iDebrisCount;                        // 0x18
     uint32_t unk1C;                        // 0x1c
     StageObject* pObject;                  // 0x20
@@ -2027,9 +2032,10 @@ bool BGSDestructibleObjectForm_lambda_671860a5_helper_func_cdecl(ManagedObject* 
 namespace ns_BSTArray_Add_BGSExplosion {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 

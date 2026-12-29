@@ -620,12 +620,13 @@ public:
 };
 
 // A condition on a form.  src: RTTI
+class TESConditionItem;
 class TESCondition {
 public:
     // TESCondition::~TESCondition  // src: modding community (Buffout 4 PDB)
     void TESCondition_dtor();
 
-    void* head;
+    TESConditionItem* head;
 };
 
 // The data of a scene action that starts a scene.  src: modding community (Buffout 4 PDB, name); layout src: reasoned

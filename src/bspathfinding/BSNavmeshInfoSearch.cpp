@@ -416,9 +416,10 @@ public:
       delete object;
   }
 };
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *pScrapHeap;
+  ScrapHeap* pScrapHeap;
   void *pBuffer;
   unsigned uiAllocSize;
 };
@@ -2593,10 +2594,11 @@ struct AgentContext {
 extern "C" int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(void* owner, void* path, float radius, const AgentContext& context, void* request);
 
 // src: reasoned name from the neighbouring MovementPathManagerArbiter::RemoveAgent (modding community)
+class IMovementState;
 struct MovementPathManagerArbiter {
     void* field0;
     void* field8;
-    void* pMovementState;
+    IMovementState* pMovementState;
 
     int TrackAgent(void* path, float radius, void* agent, void* request);
 };

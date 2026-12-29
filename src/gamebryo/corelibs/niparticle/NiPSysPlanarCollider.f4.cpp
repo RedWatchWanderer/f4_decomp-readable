@@ -73,6 +73,7 @@ class NiCloningProcess;
 class NiPSysSpawnModifier;
 
 // Layout from the NiPSysCollider constructor (0x141c812b0) and CopyMembers (0x141c80c40); field names unknown.
+class NiPSysColliderManager;
 class NiPSysCollider : public NiObject
 {
 public:
@@ -87,7 +88,7 @@ protected:
     float fUnknown24;                   // meaning unknown
     float fUnknown28;                   // meaning unknown
     unsigned int uiUnknown2C;           // meaning unknown
-    void* pUnknown30;                   // meaning unknown
+    NiPSysColliderManager* pUnknown30;                   // meaning unknown
     NiPSysCollider* pUnknown38;         // meaning unknown (a reference-counted pointer)
 };
 

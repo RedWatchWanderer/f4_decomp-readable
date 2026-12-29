@@ -197,7 +197,7 @@ public:
 class BGSDistantObjectBlock {
 public:
     void UpdateToggles();
-    void* pUnk00;
+    BGSTerrainNode* pUnk00;
     NiAVObjectVirtuals* pNode;
     uint8_t pad10[0x19];
     bool bHasToggles;
@@ -243,11 +243,12 @@ namespace BSResource {
 }
 
 // src: PC_PDB_2019 (class and member names)
+class TESWorldSpace;
 class BGSTerrainManager {
 public:
     bool bMapMode;
-    void* pWorld;
-    void* pRootNode;
+    TESWorldSpace* pWorld;
+    BGSTerrainNode* pRootNode;
     short sMinCellX;
     short sMinCellY;
     unsigned int iMaxLevel;
@@ -521,11 +522,12 @@ namespace BSResource {
 }
 
 // src: PC_PDB_2019 (class and member names)
+class TESWorldSpace;
 class BGSTerrainManager {
 public:
     bool bMapMode;
-    void* pWorld;
-    void* pRootNode;
+    TESWorldSpace* pWorld;
+    BGSTerrainNode* pRootNode;
     short sMinCellX;
     short sMinCellY;
     unsigned int iMaxLevel;
@@ -697,7 +699,7 @@ public:
 // src: PC_PDB_2019 (class name)
 class BGSDistantObjectBlock {
 public:
-    void* pUnk00;
+    BGSTerrainNode* pUnk00;
     NiAVObjectVirtuals* pNode;
 };
 
@@ -732,11 +734,12 @@ namespace BSResource {
 }
 
 // src: PC_PDB_2019 (class and member names)
+class TESWorldSpace;
 class BGSTerrainManager {
 public:
     bool bMapMode;
-    void* pWorld;
-    void* pRootNode;
+    TESWorldSpace* pWorld;
+    BGSTerrainNode* pRootNode;
     short sMinCellX;
     short sMinCellY;
     unsigned int iMaxLevel;
@@ -1184,9 +1187,10 @@ struct TES {
 };
 extern TES *tes_2;
 extern bool BGSTerrainManager_bLoadScreen;
+class BGSTerrainManager;
 class BGSTerrainNode {
 public:
-  void *pManager;
+  BGSTerrainManager* pManager;
   void *ChunkHandle;
   BlockEntry *BlockHandle;
   void *TreeHandle;

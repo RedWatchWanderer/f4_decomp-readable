@@ -86,12 +86,13 @@ public:
     uint8_t pad08[0x38];
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
+class DestructibleObjectData;
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
     // src: PC_PDB_2019 (bound name)
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
-    void* data;
+    DestructibleObjectData* data;
 };
 // A form with keywords.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -109,20 +110,22 @@ public:
     void* properties;   // +08
 };
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
+class BGSLocationRefType;
 class BGSForcedLocRefType : public BaseFormComponent {
 public:
     // src: PC_PDB_2019 (bound name)
     BGSForcedLocRefType();
     virtual ~BGSForcedLocRefType();
-    void* forcedType;
+    BGSLocationRefType* forcedType;
 };
 // A form's terminal.  src: PC_PDB_2019 (class name)
+class BGSTerminal;
 class BGSNativeTerminalForm : public BaseFormComponent {
 public:
     // src: PC_PDB_2019 (bound name)
     BGSNativeTerminalForm();
     virtual ~BGSNativeTerminalForm();
-    void* terminal;
+    BGSTerminal* terminal;
 };
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
@@ -136,12 +139,13 @@ struct SceneArray {
     BSTArrayBase base;
 };
 // A list of conditions.  src: PC_PDB_2019 (class name)
+class TESConditionItem;
 class TESCondition {
 public:
     // src: PC_PDB_2019 (bound name)
     TESCondition();
     ~TESCondition();
-    void* head;
+    TESConditionItem* head;
 };
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) char tls_start[0x9c0];
@@ -334,6 +338,7 @@ struct TESQuestRuntimeData {
     void* pTopicData[13];
 };
 
+class QueuedPromoteQuestTask;
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
 public:
     bool IsEnabled() const { return (data.usFlags & 1) != 0; }
@@ -343,7 +348,7 @@ public:
     QUEST_DATA data;
     unsigned int uiEventID;
     TESQuestRuntimeData kRuntimeData;
-    void* pStopWait;
+    QueuedPromoteQuestTask* pStopWait;
 };
 
 
@@ -1136,6 +1141,7 @@ public:
   }
 };
 
+class QueuedPromoteQuestTask;
 class TESQuest {
 public:
   char questData[0xf4];
@@ -1147,7 +1153,7 @@ public:
   }
   bool WaitForScene() const { return (usFlags & 0x8000) != 0; }
   char questState[0x2d0 - 0xf6];
-  void *spPromoteTask;
+  QueuedPromoteQuestTask* spPromoteTask;
   void SetEnabled(bool);
 };
 namespace BSCRC32 {
@@ -1803,6 +1809,7 @@ public:
 class BGSScenePhase;
 
 // src: PC_PDB_2019 (BGSScene: its TESForm base is at 0)
+class TESConditionItem;
 class BGSScene : public TESForm
 {
 public:
@@ -1821,7 +1828,7 @@ public:
     TESQuest* pParentQuest;                                                 // a8
     BGSScene* pTemplateScene;                                               // b0
     unsigned int uiFlags;                                                   // b8
-    void* pRepeatConditions;                                                // c0  RepeatConditions (TESCondition)
+    TESConditionItem* pRepeatConditions;                                                // c0  RepeatConditions (TESCondition)
     unsigned int iSpeakerID;                                                // c8
     unsigned int iCurrentActivePhase;                                       // cc
 };
@@ -2174,8 +2181,17 @@ class bhkCharacterStateChangeEvent;
 struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
-class BGSLocation; class ActorMover; class BGSKeyword; class TESPackage; class CombatController;
-class TESFaction; class BGSDialogueBranch; class ActorMagicCaster; class MagicItem; class CastPowerItem; class TESRace;
+class BGSLocation;
+class ActorMover;
+class BGSKeyword;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class ActorMagicCaster;
+class MagicItem;
+class CastPowerItem;
+class TESRace;
 class Perks;
 struct Modifiers { float fModifiers[3]; };
 
@@ -2217,14 +2233,37 @@ struct PLAYER_TARGET_LOC
 };
 enum PLAYER_ACTION {};
 enum DEFAULT_OBJECT {};
-class MenuModeChangeEvent; class UserEventEnabledEvent; class OtherEventEnabledEvent; class TESHitEvent;
-class BGSActorCellEvent; class BGSActorDeathEvent; class PickRefUpdateEvent;
-class TESQuestStageItem; class BGSInstancedQuestObjective; class TESQuest; class QuestTargetArray;
+class MenuModeChangeEvent;
+class UserEventEnabledEvent;
+class OtherEventEnabledEvent;
+class TESHitEvent;
+class BGSActorCellEvent;
+class BGSActorDeathEvent;
+class PickRefUpdateEvent;
+class TESQuestStageItem;
+class BGSInstancedQuestObjective;
+class TESQuest;
+class QuestTargetArray;
 struct CrimeGoldStruct; struct StolenItemValueStruct; struct FriendshipFactionsStruct; struct SayOnceTimeStampStruct;
-class Projectile; class TESImageSpaceModifier; class ImageSpaceModifierInstanceForm; class TESWorldSpace;
-class BSPathingSolution; class DialoguePackage; class ImageSpaceModifierInstanceDOF; class NiAVObject; class BGSNote;
-class NiNode; class TeleportPath; class TESClass; class AlchemyItem; class BSLight; class NiLight; class CombatGroup;
-class EquippedItem; class PlayerCommandTypeEvent; class PlayerAutoAimActorEvent;
+class Projectile;
+class TESImageSpaceModifier;
+class ImageSpaceModifierInstanceForm;
+class TESWorldSpace;
+class BSPathingSolution;
+class DialoguePackage;
+class ImageSpaceModifierInstanceDOF;
+class NiAVObject;
+class BGSNote;
+class NiNode;
+class TeleportPath;
+class TESClass;
+class AlchemyItem;
+class BSLight;
+class NiLight;
+class CombatGroup;
+class EquippedItem;
+class PlayerCommandTypeEvent;
+class PlayerAutoAimActorEvent;
 
 // Bases and members from the 2019 symbols up to +0xCEC; the symbols leave out the members after it.
 class PlayerCharacter : public Actor, public BSTEventSink<MenuOpenCloseEvent>,
@@ -2525,12 +2564,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -3941,6 +3981,7 @@ int BGSScene_CanActorsRunSceneFunctor_operator_call(GroupRequest* request, uint3
 // @f4 0x140590f40
 namespace ns_BGSScene_IsDialogueWaitFunctor_operator_call {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -3948,7 +3989,7 @@ public:
     // Form flag 0x20 marks a deleted form.
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -4471,12 +4512,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18

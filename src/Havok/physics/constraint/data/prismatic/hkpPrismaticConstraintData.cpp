@@ -624,6 +624,7 @@ namespace ns_hkpLinMotorConstraintAtom_ctor_hkFinishLoadedObjectFlag {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 
+class hkpConstraintMotor;
 struct hkpLinMotorConstraintAtom
 {
     uint8_t unknown000[0x2];
@@ -632,7 +633,7 @@ struct hkpLinMotorConstraintAtom
     int16_t m_initializedOffset;
     int16_t m_previousTargetPositionOffset;
     float m_targetPosition;
-    void* m_motor;
+    hkpConstraintMotor* m_motor;
 };
 
 hkpLinMotorConstraintAtom* hkpLinMotorConstraintAtom_ctor(hkpLinMotorConstraintAtom* const object, hkFinishLoadedObjectFlag f)
@@ -654,6 +655,7 @@ public:
     uint16_t m_type;  // 0x00
 };
 
+class hkpConstraintMotor;
 class hkpLinMotorConstraintAtom : public hkpConstraintAtom
 {
 public:
@@ -664,7 +666,7 @@ public:
     short         m_initializedOffset;             // 0x04
     short         m_previousTargetPositionOffset;  // 0x06
     float         m_targetPosition;                // 0x08
-    void*         m_motor;                         // 0x10
+    hkpConstraintMotor*         m_motor;                         // 0x10
 };
 
 hkpLinMotorConstraintAtom::hkpLinMotorConstraintAtom()

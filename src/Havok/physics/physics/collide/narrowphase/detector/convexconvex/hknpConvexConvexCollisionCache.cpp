@@ -76,13 +76,14 @@ struct hknpMaterialLibrary {
   hknpMaterial *m_entries;
 };
 
+class hknpMotionPropertiesLibrary;
 class hknpWorld {
 public:
   char m_simulation[0x330];
   hknpSolverInfo m_solverInfo;
   char m_managers[0x158];
   hkRefPtr<hknpMaterialLibrary> m_materialLibrary;
-  void *m_motionPropertiesLibrary;
+  hknpMotionPropertiesLibrary* m_motionPropertiesLibrary;
   hkRefPtr<hknpBodyQualityLibrary> m_qualityLibrary;
   char m_systems[0xb0];
   mutable hknpThreadSafetyCheck m_threadSafetyCheck;

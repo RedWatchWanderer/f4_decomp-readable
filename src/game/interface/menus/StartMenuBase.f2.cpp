@@ -116,6 +116,7 @@ struct ButtonHintBarHolder {
     uint8_t unk08[0x50];
 };
 
+class BSGFxShaderFXTarget;
 class MainMenu {
 public:
     virtual void Vf00();

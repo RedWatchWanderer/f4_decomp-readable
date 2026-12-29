@@ -7,8 +7,9 @@
 
 struct hknpShapeTagCodec;
 struct hknpShapeKeyMask;
+class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext {
-    void *m_dispatcher;
+    hknpCollisionQueryDispatcherBase* m_dispatcher;
     hknpShapeTagCodec *m_shapeTagCodec;
 };
 struct hknpShapeCastQuery {
@@ -17,8 +18,9 @@ struct hknpShapeCastQuery {
     hkcdRay m_ray;
     hkPadSpu<float> m_accuracy, m_startTolerance, m_hitTolerance;
 };
+class hknpBody;
 struct hknpShapeQueryInfo {
-    const void *m_body;
+    const hknpBody* m_body;
     const hknpShape *m_rootShape, *m_parentShape;
     hkUint64 m_shapeKeyPath;
     hkPadSpu<const hkTransformf *> m_shapeToWorld;

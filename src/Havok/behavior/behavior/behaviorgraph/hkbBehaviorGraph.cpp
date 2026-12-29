@@ -171,10 +171,11 @@ struct Job {
     void* m_f58;
 };
 
+class hkbNodePartitionInfo;
 class hkbBehaviorGraph {
 public:
     unsigned char m_f00[0x138];
-    void* m_nodePartitionInfo;
+    hkbNodePartitionInfo* m_nodePartitionInfo;
     int m_numIntermediateOutputs;
     unsigned char m_f144[0xc];
     int m_intermediateOutputSizes_m_size;
@@ -283,19 +284,21 @@ public:
 class hkbContext;
 
 // src: PC_PDB_2019 (class hkbEventBase / hkbEvent, 24 bytes)
+class hkbEventPayload;
 class hkbEventBase
 {
 public:
     int getId() const { return m_id; }
 
     int m_id;            // 00
-    void* m_payload;     // 08
+    hkbEventPayload* m_payload;     // 08
 };
 
+class hkbNode;
 class hkbEvent : public hkbEventBase
 {
 public:
-    void* m_sender;      // 10
+    hkbNode* m_sender;      // 10
 };
 
 // src: PC_PDB_2019 (class hkbBehaviorGraph)
@@ -3887,6 +3890,7 @@ struct hkBool
     char m_bool;
 };
 
+class hkbBehaviorGraphData;
 class hkbBehaviorGraph : public hkbGenerator_stand_in
 {
 public:
@@ -3901,7 +3905,7 @@ private:
 public:
 
     hkRefPtr<hkbNode> m_rootGenerator;      // 0xc0
-    void* m_data;                           // 0xc8
+    hkbBehaviorGraphData* m_data;                           // 0xc8
     char padd0[0xe0 - 0xd0];
     hkArrayOfPointers<hkbNodeInfo>* m_activeNodes;  // 0xe0
     char pade8[0x1aa - 0xe8];
@@ -4248,13 +4252,14 @@ struct Object2
     void* m80; // +0x80
 };
 
+class hkbGenerator;
 struct hkbBehaviorGraph
 {
     void updateSync(Object* context);
     uint8_t pad0[0x78];
     Object7* m_syncInfo; // +0x78
     uint8_t pad80[0x40];
-    void* m_rootGenerator_m_pntr; // +0xc0
+    hkbGenerator* m_rootGenerator_m_pntr; // +0xc0
 };
 
 struct Object4

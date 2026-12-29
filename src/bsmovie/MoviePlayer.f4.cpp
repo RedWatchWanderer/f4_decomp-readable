@@ -33,6 +33,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x142485000
+class BINKTEXTURESET;
 class Movie {
 public:
     struct PlaybackSettings {
@@ -53,7 +54,7 @@ public:
 
 private:
     // src: reasoned names from the movie constructor's initial values
-    void* pFrameBuffers;
+    BINKTEXTURESET* pFrameBuffers;
     void* pAudioBuffer;
     unsigned int playbackRate;
     float volume;
@@ -104,6 +105,8 @@ bool MoviePlayer::Open(const Movie::PlaybackSettings& arSettings) {
 namespace ns_MoviePlayer_Play {
 extern "C" __declspec(dllimport) int BinkPause(void*, int);
 
+class BINK;
+class BINKTEXTURESET;
 class Movie {
 public:
     struct PlaybackSettings {
@@ -122,8 +125,8 @@ public:
     }
     Movie() : hBink(0), pTextureSet(0), unk18(0), unk20(1), fScale(1.0f),
               unk28(0), unk2c(0), unk30(0), unk34(0) {}
-    void* hBink;
-    void* pTextureSet;
+    BINK* hBink;
+    BINKTEXTURESET* pTextureSet;
     void* unk18;
     unsigned int unk20;
     float fScale;

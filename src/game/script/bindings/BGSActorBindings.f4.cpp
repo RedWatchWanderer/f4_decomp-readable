@@ -53,6 +53,7 @@ public:
 class BGSAction;
 
 // src: PC_PDB_2019 (ActionInput)
+class TESObjectREFR;
 class ActionInput
 {
 public:
@@ -75,8 +76,8 @@ protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget, Data akData);
 
 public:
-    void* pSource;
-    void* pTarget;
+    TESObjectREFR* pSource;
+    TESObjectREFR* pTarget;
     BGSAction* pAction;
     unsigned int uiPriority;
     float fValue;
@@ -296,6 +297,7 @@ public:
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; the virtual function of the reference that is used here sits in
 // slot 8C of the shared table)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -344,7 +346,7 @@ public:
     virtual void UnkC4(); virtual void UnkC5(); virtual void UnkC6(); virtual void UnkC7(); virtual void UnkC8();
     virtual void UnkC9(); virtual void UnkCA(); virtual void UnkCB();
 
-    void* sourceFiles;          // 08
+    TESFileArray* sourceFiles;          // 08
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -2321,11 +2323,12 @@ public:
 class SpellItem;
 
 // src: PC_PDB_2019 (MagicItem)
+class TESFileArray;
 class MagicItem
 {
 public:
     void* pVTable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -5696,6 +5699,7 @@ class Actor;
 class TESObjectREFR;
 
 // src: PC_PDB_2019 (TESForm, Actor vtable slots)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -5928,7 +5932,7 @@ public:
     virtual void Unk710();  // 0x710
     virtual void InitiateVampireFeedPackage(Actor* apTarget, TESObjectREFR* apFurniture);  // 0x718
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;

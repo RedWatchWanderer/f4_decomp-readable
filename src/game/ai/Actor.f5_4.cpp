@@ -890,6 +890,8 @@ struct FindTriangleForLocationTraversableFilter : public FindTriangleForLocation
     float fMaxZ;
 };
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -900,9 +902,9 @@ public:
 
     NiPoint3 Location;   // 0x0
     uint32_t unk00c;
-    const void* pNavMesh;   // 0x10
+    const BSNavmeshInfo* pNavMesh;   // 0x10
     const void* pNavMeshes;   // 0x18
-    void* spCell;   // 0x20
+    BSPathingCell* spCell;   // 0x20
     unsigned short usTriangle;   // 0x28
     unsigned char uiFlags;   // 0x2a
     unsigned char uiClientData;   // 0x2b

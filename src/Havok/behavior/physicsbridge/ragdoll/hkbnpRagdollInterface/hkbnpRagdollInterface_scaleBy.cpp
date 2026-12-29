@@ -23,12 +23,13 @@ struct hknpBodyId
     bool isValid() const { return m_serialAndIndex != 0x7fffffff; }
 };
 
+class hknpShape;
 struct hknpBody
 {
     hkTransformf m_transform;          // 00
     hkUint32 m_flags;                  // 40
     hkUint32 m_collisionFilterInfo;    // 44
-    const void* m_shape;               // 48
+    const hknpShape* m_shape;               // 48
     hkUint32 m_aabb[4];                // 50
     hknpBodyId m_id;                   // 60
     hknpBodyId m_nextAttachedBodyId;   // 64
@@ -46,11 +47,12 @@ struct hknpBody
 
 class hknpWorld;
 
+class hknpMotionManager;
 class hknpBodyManager
 {
 public:
     hknpWorld* m_world;                                     // 00
-    void* m_motionManager;                                  // 08
+    hknpMotionManager* m_motionManager;                                  // 08
     hkArray<hknpBody, hkContainerHeapAllocator> m_bodies;   // 10
 
     hkBool32 isBodyValid(hknpBodyId bodyId) const
@@ -103,6 +105,7 @@ public:
 
 class hknpRagdollData;
 
+class hkaSkeleton;
 class hknpRagdoll : public hknpPhysicsSystem
 {
 public:
@@ -110,7 +113,7 @@ public:
                 hknpWorld::AdditionMode additionMode, hknpWorld::AdditionFlags additionFlags,
                 hknpPhysicsSystem::Flags flags);
 
-    const void* m_skeleton;                                        // 40
+    const hkaSkeleton* m_skeleton;                                        // 40
     hkArray<int, hkContainerHeapAllocator> m_boneToBodyMap;        // 48
 };
 

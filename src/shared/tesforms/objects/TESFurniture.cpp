@@ -4872,9 +4872,10 @@ void ResetAndReserveScrapArrayFor14ByteEntries(uint8_t* fields, uint32_t minimum
 
 // @f4 0x14031a000
 namespace ns_BSTArray_char_BSScrapArrayAllocator_Insert {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     void* items;
     uint32_t capacity;
 };

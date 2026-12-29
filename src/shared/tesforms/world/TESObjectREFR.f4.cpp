@@ -986,18 +986,20 @@ public:
     virtual const NiNode* IsNode() const;    // 0x18
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
     BSFixedString m_kName;
-    void* m_spControllers;
-    void* pExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
 };
 
 class NiAVObject : public NiObjectNET
 {
 public:
-    void* m_pkParent;                 // 0x28
+    NiNode* m_pkParent;                 // 0x28
     unsigned char pad_0030[0xd8];
     unsigned __int64 m_uFlags;        // 0x108
     unsigned __int64 uiUserData;
@@ -1967,11 +1969,12 @@ namespace ns_TESObjectREFR_GetWorldLocationMarkerRef {
 // Handle, smart-pointer and GetSmartPointer classes follow library claim L0582's probe source.
 
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2347,6 +2350,9 @@ public:
     }
     ObjectRefHandle DropItemIntoWorld(TESBoundObject*, int, TESObjectREFR*, const NiPoint3*, const NiPoint3*, ExtraDataList*);
 };
+class BGSPrimitive;
+class INSTANCE_FILTER;
+class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
     virtual void HandlePre3D(TESObjectREFR*) {}
     NiPoint3 location, direction;
@@ -2354,11 +2360,11 @@ struct NEW_REFR_DATA {
     TESObjectCELL* interior;
     TESWorldSpace* world;
     TESObjectREFR* reference;
-    void* addPrimitive;
+    BGSPrimitive* addPrimitive;
     void* additionalData;
     struct ExtraOwner { ExtraDataList* ptr; ~ExtraOwner() { if (ptr) ptr->release(); } } extra;
-    void* instanceFilter;
-    void* modExtra;
+    INSTANCE_FILTER* instanceFilter;
+    BGSObjectInstanceExtra* modExtra;
     unsigned short maxLevel;
     bool forcePersist, clearStillLoadingFlag, initializeScripts, initiallyDisabled;
 
@@ -3263,10 +3269,11 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull; // the null handle
 extern ObjectRefHandle hPlayer_2; // the player's handle
 
+class BSExtraData;
 class BaseExtraList {
 public:
     bool RemoveExtra(unsigned char acType);
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pFlags;
 };
@@ -3912,6 +3919,7 @@ void TESObjectREFR::AddInventoryItem(TESBoundObject* apObj, BSTSmartPointer<Extr
 // @f4 0x1403fda00
 namespace ns_TESObjectREFR_InitScripts {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -3919,7 +3927,7 @@ public:
     // Form flag 0x20 marks a deleted form.
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -5155,6 +5163,7 @@ struct lambda_9301049b60fa8d0bb68536eea856e04e
 // TESContainer::ForEachContainerObject<lambda_9301049b60fa8d0bb68536eea856e04e> (named in the map; called by its address name)
 void TESContainer_ForEachContainerObject_lambda_7c1f6f0a(TESContainer* apContainer, const lambda_9301049b60fa8d0bb68536eea856e04e& arClosure);
 
+class LOADED_REF_DATA;
 class TESObjectREFR
 {
 public:
@@ -5163,7 +5172,7 @@ public:
     char cData000[0xe0];   // 0x0 .. 0xe0: not used here
     TESBoundObject* pObjectReference;   // 0xe0 (data.objectReference)
     void* unk0E8;                       // 0xe8
-    void* pLoadedData;                  // 0xf0
+    LOADED_REF_DATA* pLoadedData;                  // 0xf0
     BGSInventoryList* pInventoryList;   // 0xf8
 };
 
@@ -5436,11 +5445,12 @@ struct __declspec(align(16)) OBJ_REFR {
   NiPoint3A Angle, Location;
   TESForm *pObjectReference;
 };
+class LOADED_REF_DATA;
 class TESObjectREFR : public TESForm {
 public:
   char refData[0xc0 - sizeof(TESForm)];
   OBJ_REFR data;
-  void *pLoadedData;
+  LOADED_REF_DATA* pLoadedData;
   BGSInventoryList *pInventoryList;
   BGSObjectInstanceT<TESObjectWEAP> GetBestWeapon(COMBAT_WEAPON_TYPE aeType, WEAPON_TYPE aeWeaponType,
                             bool abUseCanNotWear, float *apfScore) const;
@@ -5743,6 +5753,7 @@ struct lambda_fe945bdb76f616b9bd259706bc389797
 // TESContainer::ForEachContainerObject<lambda_fe945bdb76f616b9bd259706bc389797> (named in the map; called by its address name)
 void TESContainer_ForEachContainerObject_lambda_fe945bdb(TESContainer* apContainer, const lambda_fe945bdb76f616b9bd259706bc389797& arClosure);
 
+class LOADED_REF_DATA;
 class TESObjectREFR
 {
 public:
@@ -5751,7 +5762,7 @@ public:
     char cData000[0xe0];   // 0x0 .. 0xe0: not used here
     TESBoundObject* pObjectReference;   // 0xe0 (data.objectReference)
     void* unk0E8;                       // 0xe8
-    void* pLoadedData;                  // 0xf0
+    LOADED_REF_DATA* pLoadedData;                  // 0xf0
     BGSInventoryList* pInventoryList;   // 0xf8
 };
 
@@ -6969,6 +6980,7 @@ namespace BSPrecomputedVisibility
 extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;   // MultiCellVisibilityData::pinstance
 
 // src: PC_PDB_2019 (TESForm, reduced: virtual slots listed up to TESObject::IsMarker)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -7058,7 +7070,7 @@ public:
     virtual void VirtualSlot78();
     virtual void VirtualSlot79();
 
-    void* pSourceFiles;               // 08
+    TESFileArray* pSourceFiles;               // 08
     unsigned int uiFormFlags;         // 10
     unsigned int uiFormID;            // 14
     unsigned short usInGameFormFlags; // 18
@@ -8591,10 +8603,11 @@ public:
     bhkWorld* GetHavokWorld();
 };
 
+class NiCamera;
 struct NiUpdateData
 {
     float time;
-    void* controllerContext;
+    NiCamera* controllerContext;
     void* updateContext;
     unsigned int traversalState;
 };
@@ -10679,6 +10692,7 @@ class BGSOutfit;
 class NiAVObject;
 enum ENUM_FORM_ID { kFormCONT = 0x1f, kFormNPC = 0x2d, kFormACHR = 0x41 };
 inline bool TestFlagBit(unsigned int auiFlags, unsigned int auiBit) { return ((auiFlags >> auiBit) & 1) != 0; }
+class TESFileArray;
 class TESForm {
   public:
     virtual ~TESForm();
@@ -10737,7 +10751,7 @@ class TESForm {
     bool GetFormFlag(unsigned bit) const { return TestFlagBit(iFormFlags, bit); }
     ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
 
-    void *pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -10825,6 +10839,9 @@ struct ActorPackage {
     BSSpinLock PackageLock;
     TESPackage *pPackage;
 };
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess {
   public:
     AIProcess();
@@ -10833,9 +10850,9 @@ class AIProcess {
     static void *operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     static void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
-    void *pMiddleLow;
-    void *pMiddleHigh;
-    void *pHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
+    HighProcessData* pHigh;
     ActorPackage CurrentPackage;
     char pad28[0xe8 - 0x28];
 };
@@ -11072,11 +11089,12 @@ private:
     BSReadWriteLock* pLock;
 };
 
+class BSExtraData;
 class BaseExtraList {
 public:
     bool RemoveExtra(unsigned char aeType);
 
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pFlags;
 };
@@ -11117,6 +11135,7 @@ inline NiPointer<TESObjectREFR> GetRefByHandle(const BSPointerHandle<TESObjectRE
     return spRef;
 }
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -11257,11 +11276,15 @@ public:
     virtual void VirtualSlot135();
     virtual void Set3D(NiAVObject* apObject, bool abQueueAttach);  // 136
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     void* pUnknown10;
     void* pUnknown18;
 };
 
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     void MarkAsPickedUp();
@@ -11290,15 +11313,15 @@ public:
     void* pUnknownA0;
     void* pUnknownA8;
     void* pUnknownB0;
-    void* pUnknownB8;
+    TESObjectCELL* pUnknownB8;
     void* pUnknownC0;
     void* pUnknownC8;
     void* pUnknownD0;
     void* pUnknownD8;
-    void* pUnknownE0;
+    TESBoundObject* pUnknownE0;
     void* pUnknownE8;
-    void* pUnknownF0;
-    void* pUnknownF8;
+    LOADED_REF_DATA* pUnknownF0;
+    BGSInventoryList* pUnknownF8;
     ExtraDataList* spExtraList;  // 0x100
 };
 
@@ -11593,6 +11616,8 @@ public:
     volatile long m_uiRefCount;
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
@@ -11601,8 +11626,8 @@ public:
     bool AddExtraData(NiExtraData* apExtra);
 
     BSFixedString m_kName;
-    void* m_spControllers;
-    void* m_ppkExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_ppkExtra;
 };
 
 class NiAVObject : public NiObjectNET
@@ -12758,13 +12783,14 @@ struct UnequipEachFunctor
     CompletelyRemoveWornFunctor& unequipFunctor;
 };
 
+class TESBoundObject;
 class BGSInventoryItem
 {
 public:
     template <class T>
     void Unequip(T& arFunctor);
 
-    void* pObject;
+    TESBoundObject* pObject;
     void* pStackData;
 };
 
@@ -13386,13 +13412,14 @@ private:
 
 class CollectUsedUniqueIDsVisitor;
 
+class TESBoundObject;
 class BGSInventoryItem
 {
 public:
     template <class T>
     BSContainer::ForEachResult ForEachExtraList(T& arFunctor) const;
 
-    void* pObject;
+    TESBoundObject* pObject;
     void* pStackData;
 };
 
@@ -13820,11 +13847,12 @@ public:
 };
 
 // One entry of a container.  src: PC_PDB_2019 (ContainerObject layout)
+class ContainerItemExtra;
 class ContainerObject {
 public:
     int i_count;
     TESBoundObject* pObj;
-    void* pItemExtra;
+    ContainerItemExtra* pItemExtra;
 };
 
 namespace BSContainer {
@@ -14709,13 +14737,14 @@ private:
 
 class CompletelyRemoveWornFunctor;
 
+class TESBoundObject;
 class BGSInventoryItem
 {
 public:
     template <class T>
     void Unequip(T& arFunctor);
 
-    void* pObject;
+    TESBoundObject* pObject;
     void* pStackData;
 };
 
@@ -14817,12 +14846,13 @@ public:
 };
 
 // src: PC_PDB_2019 (BaseExtraList, 24 bytes)
+class BSExtraData;
 class BaseExtraList
 {
 public:
     bool HasExtra(unsigned char aucType) const;
 
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     unsigned char* pFlags;
 };

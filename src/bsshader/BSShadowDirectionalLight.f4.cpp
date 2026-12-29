@@ -86,6 +86,7 @@ class BSMultiBoundRoom;
 class BSPortal;
 class BSPortalGraph;
 // src: CommonLibF4 (Fallout 4 Community Shaders), BSLight and shadow map layouts
+class NiTexture;
 class BSLight : public NiRefObject {
 public:
     virtual ~BSLight();
@@ -117,7 +118,7 @@ public:
     BSCullingProcess* cullingProcess;
     NiPointer<NiAVObject> spotConeGeometry;
     unsigned char unk150[8];
-    void* projectedTexture;
+    NiTexture* projectedTexture;
     unsigned char unk160[0x11];
     bool specialList, field172, portalStrict;
     unsigned char bShowDebugTexture;

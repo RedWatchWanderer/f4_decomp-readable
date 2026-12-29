@@ -127,9 +127,10 @@ public:
     uint64_t uiValue;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };
@@ -348,12 +349,13 @@ private:
 BSScript::Variable BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameVM(TESObjectREFR* apValue, BSScript::IVirtualMachine& arVM);
 
 // The scrap-heap block of a BSScrapArray.  src: symbol map (BSScrapArrayAllocator::Deallocate)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}
     void Deallocate();
 
-    void* pScrapHeap;   // guessed name
+    ScrapHeap* pScrapHeap;   // guessed name
     void* data;
     uint32_t capacity;
 };

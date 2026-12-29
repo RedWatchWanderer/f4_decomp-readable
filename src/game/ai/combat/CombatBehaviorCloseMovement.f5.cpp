@@ -127,13 +127,14 @@ public:
   T flags;
   CombatFlagsT(T value) : flags(value) {}
 };
+class CombatBlackboard;
 class CombatController {
 public:
   char controllerState[0x40];
   CombatGroup *pCombatGroup;
   CombatState *pCombatState;
   CombatInventory *pCombatInventory;
-  void *pCombatBlackboard;
+  CombatBlackboard* pCombatBlackboard;
   CombatBehaviorController *pBehaviorController;
   ActorHandle hAttacker, hTarget;
   char updateState[0x20];
@@ -195,9 +196,10 @@ public:
       DeleteThis();
   }
 };
+class CombatTrackTargetAimController;
 class CombatBehaviorContextCloseMovement {
 public:
-  void *state;
+  CombatTrackTargetAimController* state;
   CombatTargetLocation *spTargetLocation;
   void SetLocation(CombatTargetLocation *value) {
     CombatTargetLocation *old = spTargetLocation;

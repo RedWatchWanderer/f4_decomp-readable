@@ -15,11 +15,12 @@ public:
   const char *data;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   BSScrapArrayAllocator() throw() : pScrapHeap(0), data(0), capacity(0) {}
   void Deallocate() throw();
-  void *pScrapHeap;
+  ScrapHeap* pScrapHeap;
   void *data;
   unsigned int capacity;
 };
@@ -66,10 +67,11 @@ namespace InteractionUtils {
 struct InteractionData;
 }
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned int formFlags, formID;
 };
 class TESRace : public TESForm {};
@@ -294,9 +296,10 @@ namespace InteractionUtils {
     };
 }
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     void* data;
     uint32_t capacity;
 
@@ -560,12 +563,13 @@ namespace InteractionUtils {
 
 // @f4 0x140199fd0
 namespace ns_InteractionUtils_CollectCombatData_SubgraphIdentifier {
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void Deallocate();
 
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };

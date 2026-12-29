@@ -238,6 +238,8 @@ public:
     int eInputContext;                                   // 0x68
 };
 
+class BSGFxShaderFXTarget;
+class ButtonHintBar;
 class GameMenuBase : public IMenu
 {
 protected:
@@ -245,8 +247,8 @@ protected:
     void SetUpButtonBar(BSGFxShaderFXTarget& arParent, const char* apName, HUDColorTypes aeColor);
 
     BSTArray<BSGFxShaderFXTarget*, BSTArrayHeapAllocator> ShaderFXObjectsA;    // 0x70
-    void* pFilterHolder;                                                       // 0x88
-    void* pButtonHintBar;                                                      // 0x90
+    BSGFxShaderFXTarget* pFilterHolder;                                                       // 0x88
+    ButtonHintBar* pButtonHintBar;                                                      // 0x90
     uint64_t uiCachedColorFXInfosA[3];                                         // 0x98
     uint64_t uiCachedBackgroundFXInfosA[3];                                    // 0xB0
     uint64_t uiCachedQuadsLock;                                                // 0xC8
@@ -354,6 +356,8 @@ struct GlassInterpolator
     bool bFinished;      // 0x14
 };
 
+class BSAnimationGraphManager;
+class SimpleAnimationGraphManagerLoadingTask;
 class WorkshopMenuGeometry
 {
 public:
@@ -362,8 +366,8 @@ public:
     static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
-    void* pGeometry;             // 0x08
-    void* pOwner;                // 0x10
+    BSAnimationGraphManager* pGeometry;             // 0x08
+    SimpleAnimationGraphManagerLoadingTask* pOwner;                // 0x10
     volatile long iRefCount;     // 0x18
     uint64_t uiData[2];          // 0x20
 };
@@ -1641,12 +1645,13 @@ struct BSTTuple {
 };
 
 // What an update of a scene graph needs.  src: PC_PDB_2019 (class name and layout)
+class NiCamera;
 class NiUpdateData {
 public:
     NiUpdateData(float afTime, unsigned int auiFlags)
         : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
     float fTime;                  // +00
-    void* pCamera;                // +08
+    NiCamera* pCamera;                // +08
     unsigned int uiFlags;         // +10
     unsigned int uiRenderObjects; // +14
     unsigned int uiFadeNodeDepth; // +18
@@ -2895,6 +2900,7 @@ class Inventory;
 class Recipe;
 class TESObjectREFR;
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -2902,7 +2908,7 @@ public:
     void SetTemporary();
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
-    void* pSourceFiles;         // 0x08
+    TESFileArray* pSourceFiles;         // 0x08
     uint32_t uiFormFlags;       // 0x10
     uint32_t uiFormID;          // 0x14
     uint16_t uiInGameFlags;     // 0x18
@@ -3455,6 +3461,7 @@ public:
     void SetToHUDColor(bool abWarning);
 };
 
+class ActorValueInfo;
 class ActorValue
 {
 public:
@@ -3462,7 +3469,7 @@ public:
 
     uint64_t uiState[104];
     const ValueInfo* pPowerGenerated;     // 0x340
-    void* pUnused348;
+    ActorValueInfo* pUnused348;
     const ValueInfo* pPowerRequired;      // 0x350
     const ValueInfo* pFood;               // 0x358
     const ValueInfo* pWater;              // 0x360
@@ -4968,6 +4975,8 @@ public:
 class PlayerCharacter : public Actor {};
 extern PlayerCharacter* pPlayer_2;
 
+class TESConditionItem;
+class BGSSoundDescriptorForm;
 class BGSPerk : public TESForm, public TESFullName, public TESDescription, public TESIcon
 {
 public:
@@ -4980,10 +4989,10 @@ public:
         bool bHidden;
     };
     Data data;
-    void* pConditions;          // TESCondition, layout not needed
+    TESConditionItem* pConditions;          // TESCondition, layout not needed
     Private::BSTArray<void*> perkEntries;  // BGSPerkEntry*
     BGSPerk* pNextPerk;
-    void* pSound;               // BGSSoundDescriptorForm*
+    BGSSoundDescriptorForm* pSound;               // BGSSoundDescriptorForm*
     BSFixedStringCS strSWFFile;
 };
 

@@ -891,6 +891,7 @@ public:
 static_assert(sizeof(TESBoundObject) == 104, "size of TESBoundObject");
 static_assert(offsetof(TESBoundObject, iFormID) == 20, "iFormID offset");
 static_assert(offsetof(TESBoundObject, cFormType) == 26, "cFormType offset");
+class INTERIOR_DATA;
 class TESObjectCELL {
 public:
     uint8_t pad_0[8];
@@ -910,7 +911,7 @@ public:
     bool bCellDetached;
     uint8_t pad_47[1];
     BSTSmartPointer_ExtraDataList_BSTSmartPointerIntrusiveRefCount_ spExtraList;
-    void *pCellData;
+    INTERIOR_DATA* pCellData;
     TESObjectLAND *pCellLand;
     float fWaterHeight;
     uint8_t pad_64[4];

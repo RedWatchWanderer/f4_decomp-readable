@@ -97,6 +97,9 @@ struct AITimeStamp
 };
 class Calendar { public: unsigned int GetDaysPassed() const; };
 extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
+class TESBoundObject;
+class TESForm;
+class TESFaction;
 class Crime
 {
 public:
@@ -104,16 +107,16 @@ public:
     int ecrime;
     ActorHandle hCrimetarget, hCriminal;
     bool breported;
-    void* pObjectStolen;
+    TESBoundObject* pObjectStolen;
     unsigned int iNumberstolen;
     CrimeWitnessArray pActorsknowofCrime;
-    void* pOwnership;
+    TESForm* pOwnership;
     unsigned int iCrimeNumber;
     bool bguardrespond;
     unsigned int iCrimeStamp;
     AITimeStamp fCrimeTimeStamp;
     unsigned int iCrimeGoldAdded;
-    void* pCrimeFaction;
+    TESFaction* pCrimeFaction;
     bool bCanNotRemove;
     unsigned short iNumberComments;
     unsigned int iValue;
@@ -558,10 +561,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -709,6 +713,8 @@ struct ActorHandleArray {
   unsigned size;
 };
 
+class TESBoundObject;
+class TESFaction;
 class Crime {
 public:
   unsigned iRefCount;
@@ -716,16 +722,16 @@ public:
   unsigned hCrimetarget;
   ActorHandle hCriminal;
   bool breported;
-  void *pObjectStolen;
+  TESBoundObject* pObjectStolen;
   unsigned iNumberstolen;
   ActorHandleArray pActorsknowofCrime;
-  void *pOwnership;
+  TESForm* pOwnership;
   unsigned iCrimeNumber;
   bool bguardrespond;
   unsigned iCrimeStamp;
   float fCrimeTimeStamp;
   unsigned iCrimeGoldAdded;
-  void *pCrimeFaction;
+  TESFaction* pCrimeFaction;
   bool bCanNotRemove;
   unsigned short iNumberComments;
   unsigned iValue;

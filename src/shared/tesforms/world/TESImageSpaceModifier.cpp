@@ -488,10 +488,11 @@ struct Base_NiObject_ctor
     long referenceCount;
     Base_NiObject_ctor() throw();
 };
+class NiColorKey;
 struct NiColorData : Base_NiObject_ctor
 {
     unsigned int count;
-    void* keys;
+    NiColorKey* keys;
     int type;
     unsigned char typeByte;
     NiColorData() throw();

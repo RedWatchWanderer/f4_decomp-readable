@@ -365,12 +365,13 @@ private:
     TPtrObject* m_pObject;
 };
 
+class NiCamera;
 class NiUpdateData {
 public:
     NiUpdateData(float aTime, unsigned int aFlags) : fTime(aTime), pCamera(0), uiFlags(aFlags), uiUpdateMask(0), uiRenderObjects(0) {}
 
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     uint32_t uiFlags;
     uint32_t uiUpdateMask;
     uint32_t uiRenderObjects;

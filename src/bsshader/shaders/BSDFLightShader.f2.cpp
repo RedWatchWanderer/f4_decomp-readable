@@ -124,6 +124,7 @@ struct NiPointLight : NiLight {
 };
 
 struct ShadowMapData;
+class BSLensFlareRenderData;
 struct BSLight : NiRefObject {
     virtual void SetLight(NiLight *light);
     virtual bool IsShadowLight() const;
@@ -164,7 +165,7 @@ struct BSLight : NiRefObject {
     bool bSpecular, bAttenuationOnly, bIgnoreRoughness, bIgnoreRim, bOccluded, bStencilVolume, bTemporary;
     enum eShape { Point = 2, Hemisphere = 3, Box = 5, Cone = 6 };
     eShape kShape;
-    void *pLensFlare;
+    BSLensFlareRenderData* pLensFlare;
 };
 namespace BSGraphics {
 class Texture;
@@ -294,15 +295,16 @@ struct TechniqueMap {
     uint64_t allocatorState;
     void *entries;
 };
+class BSGeometry;
 class BSDFLightShader : public BSShader {
   public:
     virtual void SetupGeometry(BSRenderPass *apCurrentPass);
     unsigned uiCurrentTechniqueID;
     unsigned uiCurrentDecl;
-    void* spScreenShape;
-    void* spSphereShape;
-    void* spHemisphereShape;
-    void* spBoxShape;
+    BSGeometry* spScreenShape;
+    BSGeometry* spSphereShape;
+    BSGeometry* spHemisphereShape;
+    BSGeometry* spBoxShape;
 };
 static_assert(sizeof(BSDFLightShader) == 320, "Deferred light shader layout");
 static_assert(offsetof(BSDFLightShader, uiCurrentTechniqueID) == 280, "Deferred light technique");

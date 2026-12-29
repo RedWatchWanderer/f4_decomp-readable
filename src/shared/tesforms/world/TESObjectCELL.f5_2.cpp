@@ -237,6 +237,7 @@ extern Setting uDefaultCombinedObjectLevelsXY;
 extern Setting uDefaultCombinedObjectLevelsZ;
 extern Setting fSmallObjectSize;
 
+class ExtraDataList;
 class TESObjectCELL : public TESForm {
 public:
   char fullNameAndLocks[0x20];
@@ -245,7 +246,7 @@ public:
   unsigned char cCellState;
   bool bAutoWaterLoaded;
   bool bCellDetached;
-  void *spExtraList;
+  ExtraDataList* spExtraList;
   EXTERIOR_DATA *pCellDataExterior;
   char cellData[0x78];
   LOADED_CELL_DATA *pLoadedData;

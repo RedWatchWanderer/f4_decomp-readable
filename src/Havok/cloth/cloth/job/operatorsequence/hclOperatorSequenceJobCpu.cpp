@@ -97,6 +97,8 @@ struct Flags
     int b : 16;
 };
 
+class hclWorld;
+class hclClothInstance;
 struct hclOperatorSequenceJob : Head, StateBase
 {
     char pad3;

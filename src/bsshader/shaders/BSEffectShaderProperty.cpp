@@ -497,11 +497,13 @@ extern "C" void BSShaderProperty_SetFlag(void* self, int index, bool flag);
 extern "C" void* BSEffectShaderProperty_vftable;
 extern "C" void* BSEffectShaderMaterial_pEffectDefault;
 
+class BSParticleShaderCubeEmitter;
+class NiColor;
 struct BSEffectShaderProperty {
     void* vtable;
     uint8_t unk08[0x68];
-    void* pEnvCubeEmitter;
-    void* pExternalEmitColor;
+    BSParticleShaderCubeEmitter* pEnvCubeEmitter;
+    NiColor* pExternalEmitColor;
 };
 
 extern "C" BSEffectShaderProperty* BSEffectShaderProperty_ctor(BSEffectShaderProperty* self)

@@ -3670,11 +3670,12 @@ public:
     static float CalculateDetectionRange(const DetectionFormulaData& arData, float afDetectionLevel);
 };
 
+class AIProcess;
 class Actor
 {
 public:
     char pad[0x300];
-    void* pCurrentProcess; // +0x300
+    AIProcess* pCurrentProcess; // +0x300
     float CalculateDetectionRange(Actor& arTarget, float afDetectionLevel);
 };
 
@@ -4299,6 +4300,7 @@ struct ActorVTable {
 };
 
 // Partial Actor layout.  src: PDB 1.10.155
+class TESRace;
 struct Actor {
     void* vtable;                       // 0x000
     char pad008[0x8];                   // 0x008
@@ -5196,11 +5198,12 @@ public:
     void ClearPath();
 };
 
+class TESObjectCELL;
 class Actor
 {
 public:
     char pad00[0xb8];
-    void* unkB8;
+    TESObjectCELL* unkB8;
     char padC0[0x130 - 0xc0];
     unsigned int uiFlags;
 
@@ -6987,6 +6990,7 @@ namespace BGSInventoryListEvent { struct Event; }
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 class TESObjectCELL;
 class BGSInventoryList;
+class LOADED_REF_DATA;
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>,
     public BSTEventSink<BSAnimationGraphEvent>,
@@ -6997,7 +7001,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject,
 public:
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
-    void* pLoadedData;
+    LOADED_REF_DATA* pLoadedData;
     BGSInventoryList* pInventoryList;
     float GetScale() const;
     ExtraDataList* spExtraList;
@@ -8827,17 +8831,19 @@ struct InteractionArray
 
 void BSTArray_ForEach_lambda_8fcb0e5b(InteractionArray* apArray, IsRiddenByFunctor& aFunctor);
 
+class BSExtraData;
 class ExtraInteraction
 {
 public:
 	const void* const* vtable;
-	void* pNext;
+	BSExtraData* pNext;
 	uint64_t unk10;
 	InteractionArray Interactions;
 };
 
 extern BSSpinLock ExtraInteraction_Lock;
 
+class TESFileArray;
 class TESObjectREFR
 {
 public:
@@ -8856,7 +8862,7 @@ public:
 	}
 
 	const void* const* vtable;
-	void* pSourceFiles;
+	TESFileArray* pSourceFiles;
 	uint32_t iFormFlags;
 	uint32_t iFormID;
 	uint16_t sInGameFormFlags;
@@ -13718,6 +13724,10 @@ public:
   PACK_SCHED_DATA PSData;
   float GetPackageStartTime();
 };
+class TESPackageData;
+class PackageLocation;
+class PackageTarget;
+class BGSIdleCollection;
 class TESPackage {
 public:
   char formData[32];
@@ -13725,10 +13735,10 @@ public:
     unsigned iPackFlags;
     char settings[12];
   } PackData;
-  void *pPackData;
-  void *pPackLoc;
-  void *pPackTarg;
-  void *pIdleCollection;
+  TESPackageData* pPackData;
+  PackageLocation* pPackLoc;
+  PackageTarget* pPackTarg;
+  BGSIdleCollection* pIdleCollection;
   PackageSchedule packSched;
   bool hasFlag(unsigned bit) const {
     return ((PackData.iPackFlags >> bit) & 1) != 0;
@@ -14440,6 +14450,7 @@ namespace ns_Actor_ModifyInitialAnimationStateImpl {
 class TESObjectCELL;
 class Actor;
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -14637,7 +14648,7 @@ public:
     virtual void VirtualBF();
     virtual bool VirtualC0(bool abArg);   // vtable +0x600
 
-    void*    pSourceFiles;      // 08
+    TESFileArray*    pSourceFiles;      // 08
     uint32_t iFormFlags;        // 10
     uint32_t iFormID;           // 14
     uint16_t sInGameFormFlags;  // 18
@@ -20401,9 +20412,10 @@ bool ContainerItemExtra_IsDefault(const ContainerItemExtra* extra);             
 void ContainerItemExtra_AddToExtraDataList(const ContainerItemExtra* extra, ExtraListPointer list, TESBoundObject* object);  // ContainerItemExtra::AddToExtraDataList
 void ContainerItemExtra_dtor(ContainerItemExtra* extra);                                                       // ContainerItemExtra::~ContainerItemExtra
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;    // 00
+    ScrapHeap* scrapHeap;    // 00
     void* data;         // 08
     uint32_t capacity;  // 10
 };

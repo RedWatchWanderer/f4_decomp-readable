@@ -188,6 +188,8 @@ public:
     NiAVObject* m_pkSceneObject;  // +0x10
 };
 
+class NiBoundingVolume;
+class NiOBBRoot;
 class NiCollisionData : public NiCollisionObject
 {
 public:
@@ -195,9 +197,9 @@ public:
     NiPoint3 m_kWorldVelocity;   // +0x24
     uint32_t m_ePropagationMode; // +0x30
     uint32_t m_eCollisionMode;   // +0x34
-    void* m_pkModelABV;          // +0x38
-    void* m_pkWorldABV;          // +0x40
-    void* m_pfnCollideCallback;  // +0x48
+    NiBoundingVolume* m_pkModelABV;          // +0x38
+    NiBoundingVolume* m_pkWorldABV;          // +0x40
+    NiOBBRoot* m_pfnCollideCallback;  // +0x48
     void* m_pvCollideCallbackData; // +0x50
     void* m_pkMesh;              // +0x58
     NiPoint3* m_pkWorldVertex;   // +0x60

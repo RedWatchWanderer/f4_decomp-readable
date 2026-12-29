@@ -125,6 +125,11 @@ struct PACK_SCHED_DATA
 };
 
 // src: PC_PDB_2019 (TESPackage)
+class TESPackageData;
+class BGSIdleCollection;
+class TESConditionItem;
+class TESCombatStyle;
+class TESQuest;
 class TESPackage : public TESForm
 {
 public:
@@ -138,14 +143,14 @@ public:
     static PACKAGE_OBJECT_TYPE GetObjectTypeFromForm(TESForm* apForm);
 
     PACKAGE_DATA PackData;              // 0x20
-    void* pPackData;                    // 0x30
+    TESPackageData* pPackData;                    // 0x30
     PackageLocation* pPackLoc;          // 0x38
     PackageTarget* pPackTarg;           // 0x40
-    void* pIdleCollection;              // 0x48
+    BGSIdleCollection* pIdleCollection;              // 0x48
     PACK_SCHED_DATA packSched;          // 0x50
-    void* packConditions;               // 0x60
-    void* pCombatStyle;                 // 0x68
-    void* pOwnerQuest;                  // 0x70
+    TESConditionItem* packConditions;               // 0x60
+    TESCombatStyle* pCombatStyle;                 // 0x68
+    TESQuest* pOwnerQuest;                  // 0x70
     unsigned char OnBegin[0x18];        // 0x78
     unsigned char OnEnd[0x18];          // 0x90
     unsigned char OnChange[0x18];       // 0xa8
@@ -157,13 +162,14 @@ public:
 class TESBoundObject;
 
 // src: PC_PDB_2019 (ObjectstoAcquire)
+class ExtraDataList;
 struct ObjectstoAcquire
 {
     ObjectRefHandle hRef;        // 0x0
     TESBoundObject* pObject;     // 0x8
     int iamount;                 // 0x10
     int iWantValue;              // 0x14
-    void* spExtra;               // 0x18
+    ExtraDataList* spExtra;               // 0x18
     int eType;                   // 0x20
     bool bSteal;                 // 0x24
     bool bKill;                  // 0x25
@@ -336,6 +342,9 @@ bool Actor_SetPathfindingGoal_TESObjectREFR(Actor* apActor, TESObjectREFR* apGoa
 bool Actor_IsPathing(const Actor* apActor);
 
 // src: PC_PDB_2019 (AIProcess)
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess
 {
 public:
@@ -348,9 +357,9 @@ private:
     bool ProcessActivate_Low(Actor* apActor, bool abInterateindex);
 
 public:
-    void* pMiddleLow;                  // 0x0
-    void* pMiddleHigh;                 // 0x8
-    void* pHigh;                       // 0x10
+    MiddleLowProcessData* pMiddleLow;                  // 0x0
+    MiddleHighProcessData* pMiddleHigh;                 // 0x8
+    HighProcessData* pHigh;                       // 0x10
     ActorPackage CurrentPackage;       // 0x18
     unsigned char pad_048[0x18];
     int iNumberItemsActivate;          // 0x60

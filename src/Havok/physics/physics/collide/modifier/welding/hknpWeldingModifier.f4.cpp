@@ -70,9 +70,10 @@ struct hknpCdBodyBase {
 struct hknpCdBody : hknpCdBodyBase {
     const hknpShape *m_leafShape;
 };
+class hknpWorld;
 class hknpSimulationThreadContext {
   public:
-    const void *m_world;
+    const hknpWorld* m_world;
     const hknpBodyQuality *m_qualities;
     int m_numQualities;
     const hknpMaterial *m_materials;

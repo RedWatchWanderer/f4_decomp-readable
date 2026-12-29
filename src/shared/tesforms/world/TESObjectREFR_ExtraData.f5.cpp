@@ -1270,6 +1270,7 @@ public:
     unsigned char pad08[0x18];
 };
 
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -1285,7 +1286,7 @@ public:
     NiPoint3 kLocation;              // d0
     unsigned char paddc[0x14];
     LOADED_REF_DATA* pLoadedData;    // f0
-    void* pInventoryList;            // f8
+    BGSInventoryList* pInventoryList;            // f8
     ExtraDataList* pExtraList;       // 100
 };
 

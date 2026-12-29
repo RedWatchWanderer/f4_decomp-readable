@@ -165,6 +165,7 @@ struct WeaponStateBits
 };
 
 // Actor  // src: PDB 1.10.155
+class TESObjectCELL;
 struct Actor
 {
     void** __vftable;  // 0x00
@@ -173,16 +174,17 @@ struct Actor
     char pad1[0x50 - 0x1b];
     IKeywordFormBase keywordForm;  // 0x50
     char pad2[0xb8 - 0x58];
-    void* pParentCell;  // 0xb8
+    TESObjectCELL* pParentCell;  // 0xb8
     char pad3[0x134 - 0xc0];
     WeaponStateBits weaponBits;  // 0x134
 };
 
 // AIProcess  // src: PDB 1.10.155
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
-    void* pMiddleLow;                 // 0x00
+    MiddleLowProcessData* pMiddleLow;                 // 0x00
     MiddleHighProcessData* pMiddleHigh;  // 0x08
 
     void ProcessMountHorse_High(Actor* apActor, Actor* apTarget);
@@ -482,7 +484,7 @@ public:
   char state[0x3e4];
   float idleTimer;
   char idleSettings[0x410 - 0x3e8];
-  void *currentIdle;
+  TESIdleForm* currentIdle;
   char fileData[8];
   BSFixedString dynamicIdleFilename;
   unsigned idleTarget;
@@ -1022,6 +1024,7 @@ struct ActorFlags
     unsigned int Flags;
 };
 
+class AIProcess;
 struct Actor
 {
     char pad00[0x10];
@@ -1029,7 +1032,7 @@ struct Actor
     char pad14[0x2bc];
     ActorFlags m_uFlags;
     char pad2d4[0x2c];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 struct PendingTrack
@@ -2073,6 +2076,9 @@ class BSFaceGenAnimationData : public NiRefObject
 {
 };
 
+class TESShout;
+class IAIWorldLocation;
+class TESObjectREFR;
 struct HighProcessData
 {
     uint64_t uiUnknown000;   // not used here
@@ -2084,7 +2090,7 @@ struct HighProcessData
     uint64_t uiUnknown030;   // not used here
     uint64_t uiUnknown038;   // not used here
     uint64_t uiUnknown040;   // not used here
-    void* pCurrentShout;   // +0x48 (TESShout*)
+    TESShout* pCurrentShout;   // +0x48 (TESShout*)
     uint32_t uiUnknown050;   // not used here
     float fVoiceTimeElapsed;   // +0x54
     float fVoiceRecoveryTime;   // +0x58
@@ -2093,7 +2099,7 @@ struct HighProcessData
     float fStaminaRegenDelay;   // +0x64
     float fAPRegenDelay;   // +0x68
     float fRadsRegenDelay;   // +0x6C
-    void* pSandBoxLocation;   // +0x70 (const IAIWorldLocation*)
+    IAIWorldLocation* pSandBoxLocation;   // +0x70 (const IAIWorldLocation*)
     uint64_t uiUnknown078;   // not used here
     uint64_t uiUnknown080;   // not used here
     uint64_t uiUnknown088;   // not used here
@@ -2151,7 +2157,7 @@ struct HighProcessData
     uint64_t uiUnknown218;   // not used here
     uint32_t uiUnknown220;   // not used here
     float fFadeAlpha;   // +0x224
-    void* pTeleportFadeRef;   // +0x228 (TESObjectREFR*)
+    TESObjectREFR* pTeleportFadeRef;   // +0x228 (TESObjectREFR*)
     float fElevatorFadeTimer;   // +0x230
     uint32_t uiUnknown234;   // not used here
     uint64_t uiUnknown238;   // not used here
@@ -5837,9 +5843,10 @@ namespace AnimationSpeedInformationTypes
 }
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pScrapHeap;   // 00
+    ScrapHeap* pScrapHeap;   // 00
 };
 
 // src: PC_PDB_2019 (BSTObjectArena<T, Allocator, N>: a queue of T kept in pages of N items)

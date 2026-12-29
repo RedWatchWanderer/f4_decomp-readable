@@ -703,13 +703,14 @@ public:
 };
 enum FLY_STATE { FLY_STATE_CRUISING = 2 };
 struct ActorMethods;
+class AIProcess;
 class Actor {
 public:
   ActorMethods *methods;
   char referenceData[0x130 - 8];
   unsigned state;
   char actorData[0x300 - 0x134];
-  void *process;
+  AIProcess* process;
   Handle TESObjectREFR_GetHandle() throw();
   bool Actor_DoesFly() const throw();
   bool SetFlyState(FLY_STATE) throw();

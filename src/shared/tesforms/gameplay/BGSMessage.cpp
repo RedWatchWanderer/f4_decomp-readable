@@ -415,12 +415,14 @@ extern unsigned int BSFixedStringCS_QEmptyString_local_static_guard;
 extern const char str_empty[]; // ""
 
 // BGSMessage // src: PDB 1.10.155 (class layout; RTTI: BGSMessage, vtable slot 8)
+class BGSMenuIcon;
+class TESQuest;
 class BGSMessage
 {
 public:
     unsigned char baseComponents[0x48]; // TESForm, TESFullName and TESDescription data
-    void* pIcon;                        // BGSMenuIcon* // src: PDB 1.10.155
-    void* pOwnerQuest;                  // TESQuest* // src: PDB 1.10.155
+    BGSMenuIcon* pIcon;                        // BGSMenuIcon* // src: PDB 1.10.155
+    TESQuest* pOwnerQuest;                  // TESQuest* // src: PDB 1.10.155
     void* buttonList[2];                // BSSimpleList<MESSAGEBOX_BUTTON *> // src: PDB 1.10.155
     unsigned char swfFile[8];           // BSFixedStringCS SWFFile // src: PDB 1.10.155
     unsigned char shortName[8];         // BGSLocalizedString ShortName // src: PDB 1.10.155
@@ -595,6 +597,8 @@ static __forceinline void AddButtonHead(ButtonNode* apList, MESSAGEBOX_BUTTON* a
 }
 
 // src: PC_PDB_2019 (class layout: TESForm 0x20 bytes, TESFullName 0x10, TESDescription 0x18)
+class BGSMenuIcon;
+class TESQuest;
 class BGSMessage
 {
 public:
@@ -603,8 +607,8 @@ public:
     void* TESFormData[4];
     void* TESFullNameData[2];
     void* TESDescriptionData[3];
-    void* pIcon;
-    void* pOwnerQuest;
+    BGSMenuIcon* pIcon;
+    TESQuest* pOwnerQuest;
     ButtonNode ButtonList;
 };
 

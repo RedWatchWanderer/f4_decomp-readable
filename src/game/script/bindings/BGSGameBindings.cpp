@@ -1132,8 +1132,9 @@ namespace ns_GameScript_st_Game_FindRandomActor {
 // GameScript::`anonymous namespace'::st_Game_FindRandomActor
 // Game/Script/Bindings/BGSGameBindings.cpp
 
+class ScrapHeap;
 struct BSScrapArrayAllocator {
-    void* block;
+    ScrapHeap* block;
     void* data;
     uint32_t capacity;
 };
@@ -5228,9 +5229,10 @@ uint32_t BGSGameBindings_lambda_f5036393_operator_call(Functor* self, Form** for
 // @f4 0x1413c6b00
 namespace ns_AddUnique_Actor_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };

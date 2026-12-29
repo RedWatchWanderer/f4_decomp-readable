@@ -118,6 +118,7 @@ public:
 };
 
 // src: RTTI
+class NiColor;
 class BSLightingShaderProperty : public BSShaderProperty_dtor_
 {
 public:
@@ -130,7 +131,7 @@ public:
     RenderPassList_BSShaderProperty_RenderPassArray_Clear passLists[3];
     BSRenderPass* depthPass;
     RenderPassList_BSShaderProperty_RenderPassArray_Clear passList;
-    void* ownedData;
+    NiColor* ownedData;
     BSFixedString rootName;
 };
 
@@ -461,6 +462,7 @@ public:
     uint64_t Flags;  // 30
 };
 
+class BSInstanceGroupPass;
 class BSRenderPass
 {
 public:
@@ -472,7 +474,7 @@ public:
     BSShader* pShader;                     // 08
     BSShaderProperty* pShaderProperty;     // 10
     BSGeometry* pGeometry;                 // 18
-    void* pInstanceGroupPass;              // 20
+    BSInstanceGroupPass* pInstanceGroupPass;              // 20
     void* pDebrisInstanceGroupPass;        // 28
     BSLight** ppSceneLights;               // 30
     BSRenderPass* pNext;                   // 38

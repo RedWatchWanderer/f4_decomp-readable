@@ -69,12 +69,13 @@ void BSTArrayBase_ctor(BSTArrayBase* apArray);
 void BSTArrayBase_dtor(BSTArrayBase* apArray);
 
 // The scrap heap block of a BSScrapArray.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(nullptr), data(nullptr), capacity(0) {}
     void Deallocate();
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* data;
     uint32_t capacity;
 };

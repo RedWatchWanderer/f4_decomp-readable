@@ -131,14 +131,16 @@ public:
     uint32_t uiUnk24;   // 0x24
 };
 
+class CameraCollisionRigImpl;
+class NiAVObject;
 class VATSCameraState : public TESCameraState {
 public:
     virtual void GetRotation(NiQuaternion& arRotation) const;
 
-    void* pCollisionRig;          // 0x28 (CameraCollisionRig)
+    CameraCollisionRigImpl* pCollisionRig;          // 0x28 (CameraCollisionRig)
     BSTPoint3 VATSRotation;       // 0x30
     NiPoint3 VATSTranslation;     // 0x3c
-    void* pPrevCamLocationObj;    // 0x48
+    NiAVObject* pPrevCamLocationObj;    // 0x48
 };
 
 // src: PC_PDB_2019 0x141256e10

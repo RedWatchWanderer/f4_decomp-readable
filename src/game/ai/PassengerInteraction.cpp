@@ -2694,10 +2694,11 @@ struct ExtraEntryArray
     uint32_t count;
 };
 
+class BSExtraData;
 struct ExtraDataList
 {
     void* firstEntry;
-    void* lastEntry;
+    BSExtraData* lastEntry;
     const uint8_t* presenceBits;
 };
 

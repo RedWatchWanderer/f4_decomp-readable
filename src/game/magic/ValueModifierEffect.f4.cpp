@@ -110,6 +110,7 @@ ActiveEffect* ValueModifierEffect::Instantiate(Actor* apCaster, MagicItem* apSpe
 // @f4 0x140c8b0d0
 namespace ns_ValueModifierEffect_Finish {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -117,7 +118,7 @@ public:
     // Form flag 0x20 marks a deleted form.
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

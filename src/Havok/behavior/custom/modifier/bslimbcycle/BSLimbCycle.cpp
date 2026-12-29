@@ -45,13 +45,14 @@ struct LocalHkbEventProperty
 };
 
 // src: RTTI (BSLimbCycleModifier)
+class hkbBoneIndexArray;
 class BSLimbCycleModifier : public hkbModifier
 {
 public:
     BSLimbCycleModifier();
     virtual ~BSLimbCycleModifier();
 
-    void* m_limbBoneIndexA_m_pntr;                             // 58
+    hkbBoneIndexArray* m_limbBoneIndexA_m_pntr;                             // 58
     LocalHkbEventProperty startEvent;    // 60
     LocalHkbEventProperty middleEvent;   // 70
     LocalHkbEventProperty endEvent;      // 80
@@ -116,13 +117,14 @@ struct LocalHkbEventProperty
 };
 
 // src: RTTI (BSLimbCycleModifier)
+class hkbBoneIndexArray;
 class BSLimbCycleModifier : public hkbModifier
 {
 public:
     BSLimbCycleModifier(hkFinishLoadedObjectFlag flag);
     virtual ~BSLimbCycleModifier();
 
-    void* m_limbBoneIndexA_m_pntr;                             // 58
+    hkbBoneIndexArray* m_limbBoneIndexA_m_pntr;                             // 58
     LocalHkbEventProperty startEvent;    // 60
     LocalHkbEventProperty middleEvent;   // 70
     LocalHkbEventProperty endEvent;      // 80
@@ -146,22 +148,29 @@ struct hkbEvent {
 };
 
 // src: modding community (hkbEventProperty: an event id and its payload, 16 bytes)
+class hkbEventPayload;
 struct hkbEventProperty {
     int32_t id;
     int32_t unk04;
-    void* payload;
+    hkbEventPayload* payload;
 };
 
 // src: reasoned layout. The behavior context field the handlers flag.
+class hkbCharacter;
+class hkbBehaviorGraph;
+class hkbEventQueue;
+class hkbSharedEventQueue;
+class hkbGeneratorOutputListener;
+class hkbSyncVariableSetup;
 struct hkbContext {
-    void* m_character;
-    void* m_rootBehavior;
-    void* m_behavior;
+    hkbCharacter* m_character;
+    hkbBehaviorGraph* m_rootBehavior;
+    hkbBehaviorGraph* m_behavior;
     void* m_nodeToIndexMap;
-    void* m_eventQueue;
-    void* m_sharedEventQueue;
-    void* m_generatorOutputListener;
-    void* m_syncVariableSetup;
+    hkbEventQueue* m_eventQueue;
+    hkbSharedEventQueue* m_sharedEventQueue;
+    hkbGeneratorOutputListener* m_generatorOutputListener;
+    hkbSyncVariableSetup* m_syncVariableSetup;
     uint8_t flags;  // 40
 };
 
@@ -180,19 +189,21 @@ struct LimbList {
 extern uint8_t hkbContextConstants_cEventChangedNodeStateFlagC;  // the flag a handled event sets in the context
 
 // src: RTTI (.?AVBSLimbCycleModifier@@); fields from this function
+class hkbVariableBindingSet;
+class hkbNodeInfo;
 class BSLimbCycleModifier {
 public:
     virtual ~BSLimbCycleModifier();
 
     void* unk08;
-    void* m_variableBindingSet_m_pntr;
+    hkbVariableBindingSet* m_variableBindingSet_m_pntr;
     void* m_cachedBindables_m_data;
     void* unk20;
     void* unk28;
     void* m_userData;
     void* m_name_m_stringAndFlag;
     void* unk40;
-    void* m_nodeInfo;
+    hkbNodeInfo* m_nodeInfo;
     void* unk50;
     LimbList* limbs;                    // 58
     hkbEventProperty previousEvent;     // 60

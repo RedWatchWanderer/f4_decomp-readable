@@ -3079,9 +3079,10 @@ public:
     BGSInventoryItemStack* m_next;
     ExtraDataList* m_extra;
 };
+class TESBoundObject;
 class BGSInventoryItem {
 public:
-    void* pObject;
+    TESBoundObject* pObject;
     BGSInventoryItemStack* spStackData;
 };
 

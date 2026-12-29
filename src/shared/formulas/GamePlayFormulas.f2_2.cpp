@@ -99,11 +99,12 @@ namespace ns_GamePlayFormulas_GetAdjustedScrapCount {
 class PlayerCharacter;
 
 
+class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
     enum { kComponent = 8 };
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;

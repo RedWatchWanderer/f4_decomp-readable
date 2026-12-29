@@ -11,13 +11,14 @@ public:
 extern const char *FixedStrings_strLimbNodeName;
 class BSCloningProcess;
 struct NodeMethods;
+class NiCollisionObject;
 class NiNode {
 public:
   NodeMethods *methods;
   long refs;
   BSFixedString name;
   char sceneData[232];
-  void *collision;
+  NiCollisionObject* collision;
   unsigned __int64 flags;
   bool testFlag(unsigned bit) const {
     return static_cast<unsigned char>(flags >> bit) & 1;
@@ -29,9 +30,10 @@ struct NodeMethods {
   void *sceneMethods[51];
   void (*attachChild)(NiNode *, NiNode *, bool);
 };
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *heap;
+  ScrapHeap* heap;
   NiNode **data;
   unsigned capacity;
 };

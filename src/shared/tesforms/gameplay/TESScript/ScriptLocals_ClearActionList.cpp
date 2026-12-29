@@ -39,17 +39,19 @@ public:
     }
 };
 
+class Script;
+class SCRIPT_EFFECT_DATA;
 class ScriptLocals
 {
 public:
     void ClearActionList();
 
 private:
-    void* m_pMasterScript;      // +0x00
+    Script* m_pMasterScript;      // +0x00
     char m_cFlags;              // +0x08
     ActionList* m_pActionList;  // +0x10
     void* m_pLocalList;         // +0x18
-    void* m_pScriptEffectData;  // +0x20
+    SCRIPT_EFFECT_DATA* m_pScriptEffectData;  // +0x20
 };
 
 void ScriptLocals::ClearActionList()

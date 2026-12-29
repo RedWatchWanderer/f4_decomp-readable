@@ -147,9 +147,10 @@ public:
 };
 
 // src: reasoned layout (the singleton's first member is tested before the grass pass)
+class bhkWorldM;
 class ExteriorCellSingleton {
 public:
-    void* pFirst;
+    bhkWorldM* pFirst;
 };
 
 namespace BSTextureDB {
@@ -220,6 +221,9 @@ bool RemoveFirstEqualFast(BSTArray<T, Allocator>& arArray, const Key& arItem)
 }
 
 // src: PC_PDB_2019 (TES, 0x138 bytes)
+class NiNode;
+class NiDirectionalLight;
+class NiFogProperty;
 class TES {
 public:
     void HandleQueuedLoadedAreaShift();
@@ -240,11 +244,11 @@ public:
     void* pEventSinks[2];               // BSTEventSink<StreamOpenedEvent>, BSTEventSink<PositionPlayerEvent>
     void* pGridDistantA;                // 0x10
     GridCellArray* pGridCellA;          // 0x18
-    void* pObjRoot;                     // 0x20
-    void* pLODLandRoot;                 // 0x28
-    void* pObjLODWaterRoot;             // 0x30
-    void* pObjLight;                    // 0x38
-    void* pObjFog;                      // 0x40
+    NiNode* pObjRoot;                     // 0x20
+    NiNode* pLODLandRoot;                 // 0x28
+    NiNode* pObjLODWaterRoot;             // 0x30
+    NiDirectionalLight* pObjLight;                    // 0x38
+    NiFogProperty* pObjFog;                      // 0x40
     int iCurrentGridX;                  // 0x48
     int iCurrentGridY;                  // 0x4c
     int iCurrentQueuedX;                // 0x50

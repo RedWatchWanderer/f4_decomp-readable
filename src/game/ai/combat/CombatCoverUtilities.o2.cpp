@@ -3026,8 +3026,9 @@ public:
     void FinishedSearch();
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -3281,8 +3282,9 @@ public:
     void FinishedSearch();
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;

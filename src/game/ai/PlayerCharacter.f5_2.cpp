@@ -1716,12 +1716,13 @@ class ActionInput {
   protected:
     ActionInput(ACTIONPRIORITY, TESObjectREFR*, BGSAction*, TESObjectREFR*, Data);
 };
+class TESIdleForm;
 class ActionOutput {
   public:
     BSFixedString event, targetEvent;
     unsigned result;
-    void* eventInfo;
-    void* targetInfo;
+    TESIdleForm* eventInfo;
+    TESIdleForm* targetInfo;
     unsigned flags;
     ActionOutput() : result(0), eventInfo(0), targetInfo(0), flags(0) {}
 };

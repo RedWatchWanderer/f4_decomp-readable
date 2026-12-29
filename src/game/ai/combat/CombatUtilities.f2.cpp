@@ -389,10 +389,11 @@ public:
 };
 
 
+class DestructibleObjectData;
 class BGSDestructibleObjectForm : public BaseFormComponent
 {
 public:
-    void* pData;  // 0x08 DestructibleObjectData*
+    DestructibleObjectData* pData;  // 0x08 DestructibleObjectData*
 };
 
 class BGSProjectile : public TESBoundObject, public TESFullName, public TESModel, public BGSPreloadable,
@@ -630,6 +631,7 @@ class Actor;
 
 
 // src: PC_PDB_2019 0x1410b0570
+class TESFileArray;
 class TESForm
 {
     // src: reasoned names for the unneeded virtual slots
@@ -717,7 +719,7 @@ public:
     bool IsActor() const { return formType == kActorReference; }
 
 private:
-    const void* sourceFiles;
+    const TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;

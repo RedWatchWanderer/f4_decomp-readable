@@ -774,11 +774,12 @@ namespace ns_PlayCollisionSound {
 struct Owner;
 void* ScatterTableFindValue(Owner* apOwner, unsigned __int64 auiKey); // BGSImpactDataSet::GetImpactData (bound name)
 
+class BGSSoundDescriptorForm;
 class BGSImpactData
 {
 public:
     char pad[0x80];
-    void* pSound1; // +0x80
+    BGSSoundDescriptorForm* pSound1; // +0x80
 };
 
 class BGSImpactDataSet
@@ -1055,9 +1056,10 @@ bool BGSImpactManager_lambda_cc19bfc3_helper_func_cdecl(void* apArg)
 // @f4 0x140d1c0d0
 namespace ns_AddUnique_BGSFootstepSet_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };
@@ -1274,16 +1276,22 @@ public:
 
 
 // An equipped object of a biped.  src: PC_PDB_2019 (BIPOBJECT)
+class BGSObjectInstanceExtra;
+class TESModel;
+class BGSTextureSet;
+class NiAVObject;
+class WeaponAnimationGraphManagerHolder;
+class ModelReferenceEffect;
 struct BIPOBJECT {
     BGSObjectInstance Parent;
-    void* pModExtra;
+    BGSObjectInstanceExtra* pModExtra;
     Unknown_Addon* pArmorAddon;
-    void* pPart;
-    void* pSkinTexture;
-    void* spPartClone;
+    TESModel* pPart;
+    BGSTextureSet* pSkinTexture;
+    NiAVObject* spPartClone;
     void* HandleList;
-    void* spObjectGraphManager;
-    void* spHitEffect;
+    WeaponAnimationGraphManagerHolder* spObjectGraphManager;
+    ModelReferenceEffect* spHitEffect;
     bool bSkinned;
 };
 
@@ -1310,13 +1318,14 @@ struct Unknown_Lambda {
 };
 
 // The objects a biped wears.  src: PC_PDB_2019 (BipedAnim)
+class NiNode;
 class BipedAnim {
 public:
     // BipedAnim::ForEachBipedObject<lambda>  src: PC_PDB_2019 0x140d1c3d0
     void ForEachBipedObject(const Unknown_Lambda& visitor) const;
 
     uint32_t refCount;
-    void* pRoot;
+    NiNode* pRoot;
     BIPOBJECT object[44];
     BIPOBJECT bufferedObjects[44];
     uint32_t hActorRef;

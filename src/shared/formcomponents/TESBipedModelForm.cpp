@@ -574,9 +574,10 @@ public:
 };
 
 // src: RTTI (class key BGSModelMaterialSwap)
+class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel {
 public:
-    void* materialSwap;       // +0x30
+    BGSMaterialSwap* materialSwap;       // +0x30
     float materialSwapScale;  // +0x38
 };
 

@@ -231,6 +231,7 @@ namespace {
     };
 }
 
+class TESBoundObject;
 class TESObjectREFR {
 public:
     virtual void vfunc_000();
@@ -433,7 +434,7 @@ public:
     unsigned char pad1b[0x9d];
     TESObjectCELL* pParentCell;     // +0xb8
     unsigned char padc0[0x20];
-    void* pObjectReference;         // +0xe0
+    TESBoundObject* pObjectReference;         // +0xe0
     unsigned char pade8[0x18];
     ExtraDataList* pExtraList;      // +0x100
 
@@ -466,6 +467,7 @@ public:
     unsigned int Add(U aVal);
 };
 
+class LOADED_CELL_DATA;
 class TESObjectCELL {
 public:
     virtual ~TESObjectCELL();
@@ -523,7 +525,7 @@ public:
     BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> ReferencesA; // +0x70
     unsigned char pad88[0x40];
     TESWorldSpace* pWorldSpace;     // +0xc8
-    void* pLoadedData;              // +0xd0
+    LOADED_CELL_DATA* pLoadedData;              // +0xd0
 
     bool GetPersistentCell() const;
     NiNode* Get3D() const;

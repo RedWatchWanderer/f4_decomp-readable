@@ -51,12 +51,13 @@ public:
     } DismemberedLimbs;
     bool GetExplodedTorso();
 };
+class BGSArtObject;
 struct PART_DATA {
     char debris[0x4c];
     NiPoint3 kGoreTranslate, kGoreRotate;
     void *impactDataSets[3];
     ActorValueInfo *pActorValue;
-    void *pArtObject;
+    BGSArtObject* pArtObject;
     float fExplosionSpecialDebrisScale;
     unsigned char cFlags, cType;
     unsigned char chancesAndCounts[10];

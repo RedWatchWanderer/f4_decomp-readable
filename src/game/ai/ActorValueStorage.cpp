@@ -528,9 +528,10 @@ private:
 };
 
 // src: modding community (form ID layout)
+class TESFileArray;
 struct TESForm {
     void* unk00;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
 };

@@ -12,12 +12,13 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 extern uint32_t iLootJoyEpicCollectionLevelsAllowedBelow_uValue_str;
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pAllocator(nullptr), data(nullptr), capacity(0) {}
     void Deallocate();
 
-    void* pAllocator;
+    ScrapHeap* pAllocator;
     void* data;
     uint32_t capacity;
 };

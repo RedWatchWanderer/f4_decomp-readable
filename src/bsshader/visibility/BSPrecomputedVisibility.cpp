@@ -1468,9 +1468,10 @@ bool lambda_c57c01cdcf7597103e6d09a2b57f4430::operator()(const VisibilityRenderD
 // @f4 0x1427b1150
 namespace ns_AddUnique_Umbra_Tome_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };

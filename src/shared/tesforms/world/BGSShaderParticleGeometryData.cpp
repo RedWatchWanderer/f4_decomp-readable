@@ -120,10 +120,11 @@ struct ParticlePropertyArray
     }
 };
 
+class TESFileArray;
 struct BGSShaderParticleGeometryData
 {
     void* const* vtable;
-    void* file;
+    TESFileArray* file;
     uint32_t flags;
     uint32_t formId;
     uint16_t loadState;
@@ -697,6 +698,7 @@ struct BSParticleShaderEmitterSlot {
     float f2c;
 };
 
+class BSParticleShaderProperty;
 class BSParticleShaderEmitter : public NiRefObject {
 public:
     enum EMITTER_TYPE {
@@ -709,7 +711,7 @@ protected:
     BSParticleShaderEmitter(EMITTER_TYPE eType);
 
 public:
-    void* pProperty;
+    BSParticleShaderProperty* pProperty;
     uint16_t usType;
     uint16_t uiParticleCount;
     float fAlpha;

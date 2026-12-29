@@ -179,10 +179,11 @@ class IAnimationGraphManagerHolder {
 public:
     bool SetGraphVariable(const BSFixedString&, float);
 };
+class TESFileArray;
 class BGSDefaultObjectManager {
 public:
     void* unk00;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     BGSAction* pObjectArray[394];
@@ -788,12 +789,14 @@ public:
   bool SetSize(unsigned count);
   T &operator[](unsigned i) { return static_cast<T *>(this->data)[i]; }
 };
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Location;
-  void *pNavMesh;
+  BSNavmeshInfo* pNavMesh;
   void *pNavMeshes;
-  void *spCell;
+  BSPathingCell* spCell;
   unsigned short usTriangle;
   unsigned char uiFlags, uiClientData;
   void Read(BSPathingStreamRead &);
@@ -960,6 +963,7 @@ public:
     const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 };
 
+class IMovementControllerDataTracker;
 class MovementControllerNPC {
 public:
     bool HasNewPathMessage() const;
@@ -1000,7 +1004,7 @@ public:
     void* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
-    void* pUnknown118;
+    IMovementControllerDataTracker* pUnknown118;
     void* pUnknown120;
     void* pUnknown128;
     void* pUnknown130;
@@ -1040,6 +1044,7 @@ class BSNavmeshInfo;
 
 
 // A point on a navmesh.  src: PC_PDB_2019 BSPathingLocation
+class BSPathingCell;
 class BSPathingLocation {
 public:
     BSPathingLocation(const BSPathingLocation& arLocation);
@@ -1048,7 +1053,7 @@ public:
     uint32_t unk0c;
     const BSNavmeshInfo* pNavMesh;
     void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     uint16_t usTriangle;
     uint8_t uiFlags;
     uint8_t uiClientData;
@@ -1092,11 +1097,13 @@ uint32_t Unknown::BSTArray_Add_OptWarpToMessage(const BSPathingLocation& aP0, co
 namespace ns_BSTArray_ConstructItems_OptWarpToMessage_BSPathingLocation {
 class BSPathingLocation;
 extern void BSPathingLocation_ctor_2(BSPathingLocation*, const BSPathingLocation*);
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
     NiPoint3 Location;
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     unsigned short usTriangle;
     unsigned char uiFlags, uiClientData;
 public:

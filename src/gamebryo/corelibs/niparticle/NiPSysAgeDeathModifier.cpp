@@ -16,13 +16,14 @@ extern __declspec(thread) uint32_t etMemContextS;
 
 struct NiCloningProcess;
 
+class NiPSysSpawnModifier;
 struct NiPSysAgeDeathModifier
 {
 	void* vtbl;
 	char pad08[0x28];
 	bool spawnOnDeath;      // +0x30
 	char pad31[7];
-	void* spawnModifier;    // +0x38
+	NiPSysSpawnModifier* spawnModifier;    // +0x38
 };
 
 extern void* NiPSysAgeDeathModifier_vftable;  // NiPSysAgeDeathModifier vtable
@@ -307,6 +308,7 @@ public:
 struct Ptr { Ptr() throw() : p(0) {} void* p; };
 
 // src: RTTI (class name)
+class NiPSysSpawnModifier;
 class NiPSysAgeDeathModifier : public NiPSysModifier_ctor_
 {
 public:
@@ -314,7 +316,7 @@ public:
     virtual ~NiPSysAgeDeathModifier();
 
     bool spawnOnDeath;      // 0x30
-    void* spawnModifier; // 0x38
+    NiPSysSpawnModifier* spawnModifier; // 0x38
 };
 
 NiPSysAgeDeathModifier* NiPSysAgeDeathModifier_CreateObject()

@@ -522,6 +522,7 @@ public:
     char pad08[0xc8 - 0x08];
 };
 
+class NiAVObject;
 class SpectatorPackage : public TESPackage {
 public:
     void MakeCombatComment(Actor* apActor, bool bflag);
@@ -533,7 +534,7 @@ public:
     bool bFlagCompleted;
     float EventCenter[3];
     BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator> ThreatInfoList;
-    void* spDebugGeometry;
+    NiAVObject* spDebugGeometry;
 };
 
 // src: PC_PDB_2019 0x140f59a90

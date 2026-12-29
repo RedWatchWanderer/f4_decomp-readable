@@ -152,7 +152,7 @@ class CombatPathingGoalPolicyRetreat
 public:
     float GetHeuristic(const CombatNavmeshSearchNode& arNode);
 
-    void* pSearch;  // +0x00
+    CombatNavmeshSearch* pSearch;  // +0x00
 };
 
 class CombatPathingSearchPolicyStandard
@@ -160,7 +160,7 @@ class CombatPathingSearchPolicyStandard
 public:
     unsigned int GetNodeKey(const CombatNavmeshSearchNode& arNode) const { return arNode.QKey(); }
 
-    void* pSearch;    // +0x00
+    CombatNavmeshSearch* pSearch;    // +0x00
     float fCostMult;  // +0x08
 };
 
@@ -330,7 +330,7 @@ class CombatPathingGoalPolicyRetreat
 public:
     float GetHeuristic(const CombatNavmeshSearchNode& arNode);
 
-    void* pSearch;  // +0x00
+    CombatNavmeshSearch* pSearch;  // +0x00
 };
 
 class CombatPathingSearchPolicyStandard
@@ -338,7 +338,7 @@ class CombatPathingSearchPolicyStandard
 public:
     unsigned int GetNodeKey(const CombatNavmeshSearchNode& arNode) const { return arNode.QKey(); }
 
-    void* pSearch;    // +0x00
+    CombatNavmeshSearch* pSearch;    // +0x00
     float fCostMult;  // +0x08
 };
 

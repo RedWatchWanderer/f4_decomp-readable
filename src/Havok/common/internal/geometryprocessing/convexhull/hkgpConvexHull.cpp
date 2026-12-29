@@ -295,11 +295,12 @@ struct Object3
     void* m20; // +0x20
 };
 
+class hkgpConvexHullImpl;
 struct hkgpConvexHull
 {
     Object3* clone() const;
     uint8_t pad0[0x10];
-    void* m_data; // +0x10
+    hkgpConvexHullImpl* m_data; // +0x10
     void* m_userData; // +0x18
     Object6* m_userObject; // +0x20
 };
@@ -1465,6 +1466,7 @@ struct hkSimdFloat32
     __m128 v;
 };
 
+class hkgpConvexHullImpl;
 class hkgpConvexHull
 {
 public:
@@ -1473,7 +1475,7 @@ public:
 private:
     void* f00;
     void* f08;
-    void* m_data;
+    hkgpConvexHullImpl* m_data;
     void* m_userData;
     void* m_userObject;
 };
@@ -3532,6 +3534,7 @@ template <class Derived, class Vertex, class Triangle, class VertexRef> struct E
 };
 } // namespace hkgpTopology
 
+class hkgpConvexHull;
 class hkgpConvexHullImpl {
 public:
   struct Vertex {
@@ -3570,7 +3573,7 @@ public:
     hkBool m_setSourceIndices, m_buildIndices, m_buildMassProperties, m_sortInputs,
         m_internalInputs, m_checkForDegeneratedMassProperties, m_ensurePlaneEnclosing;
   } m_config;
-  void *m_hull;
+  hkgpConvexHull* m_hull;
   struct Mesh {
     void *vtable;
     int referenceInfo[2];
@@ -3847,7 +3850,7 @@ public:
 
     void*   pConfig00;      // 0x00
     void*   pConfig08;      // 0x08
-    void*   m_hull;         // 0x10
+    hkgpConvexHull*   m_hull;         // 0x10
     void*   pMesh18;        // 0x18
     void*   pMesh20;        // 0x20
     void*   pMesh28;        // 0x28
@@ -5339,6 +5342,7 @@ void hkDeallocateStack_hkMxVector_4(Element* ptr, int n)
 namespace ns_hkgpConvexHullImpl_planeFromTriangle_PositionAsTransform {
 class hkFourTransposedPointsf;
 
+class hkgpConvexHull;
 class hkgpConvexHullImpl {
 public:
   struct Vertex {
@@ -5368,7 +5372,7 @@ public:
         m_sortInputs, m_internalInputs, m_checkForDegeneratedMassProperties,
         m_ensurePlaneEnclosing;
   } m_config;
-  void *m_hull;
+  hkgpConvexHull* m_hull;
   struct Mesh {
     void *vtable;
     int referenceInfo[2];
@@ -7307,13 +7311,14 @@ struct hkgpConvexHullBuildConfig
     unsigned char m_bytes[16];
 };
 
+class hkgpConvexHull;
 class hkgpConvexHullImpl
 {
 public:
     ~hkgpConvexHullImpl();
 
     hkgpConvexHullBuildConfig m_config;             // 0x00
-    void* m_hull;                                   // 0x10
+    hkgpConvexHull* m_hull;                                   // 0x10
     hkgpConvexHullMesh m_mesh;                      // 0x18
     hkArray<hkgpMeshVertex> m_pendings;             // 0x58
     hkArray<hkVector4f> m_planes;                   // 0x68
@@ -7517,6 +7522,7 @@ template<class Derived, class Vertex, class Triangle, class VertexRef> struct Ed
 };
 }
 
+class hkgpConvexHull;
 class hkgpConvexHullImpl {
 public:
   struct Vertex {
@@ -7546,7 +7552,7 @@ public:
         m_sortInputs, m_internalInputs, m_checkForDegeneratedMassProperties,
         m_ensurePlaneEnclosing;
   } m_config;
-  void *m_hull;
+  hkgpConvexHull* m_hull;
   struct Mesh {
     void *vtable;
     int referenceInfo[2];
@@ -10677,6 +10683,7 @@ namespace ns_hkgpConvexHullImpl_maxDistance {
 
 class hkFourTransposedPointsf;
 
+class hkgpConvexHull;
 class hkgpConvexHullImpl {
 public:
   struct HullVertex {
@@ -10699,7 +10706,7 @@ public:
   hkSimdFloat32 maxDistance(const hkArray<hkVector4f> &points,
                             hkVector4f &planeOut) const;
   char m_config[16];
-  void *m_hull;
+  hkgpConvexHull* m_hull;
   struct Mesh {
     void *vtable;
     int referenceInfo[2];

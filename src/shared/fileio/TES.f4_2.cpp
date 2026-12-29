@@ -143,6 +143,14 @@ struct Main_BSTSingletonSDMBase_pinstanceS_TESDataHandler {
     bool resetPending;
 };
 
+class NiNode;
+class NiDirectionalLight;
+class NiFogProperty;
+class TESObjectCELL;
+class TESRegion;
+class Sky;
+class TESWorldSpace;
+class NavMeshInfoMap;
 class TES : public BSTEventSink<BSResource::Archive2::StreamOpenedEvent>, public BSTEventSink<PositionPlayerEvent> {
 public:
     virtual ~TES();
@@ -151,16 +159,16 @@ public:
 
     void* pGridDistantA;                    // 010
     Owned_TES_dtor* pGridCellA;        // 018
-    void* pObjRoot;                         // 020
-    void* pLODLandRoot;                     // 028
-    void* pObjLODWaterRoot;                 // 030
-    void* pObjLight;                        // 038
-    void* pObjFog;                          // 040
+    NiNode* pObjRoot;                         // 020
+    NiNode* pLODLandRoot;                     // 028
+    NiNode* pObjLODWaterRoot;                 // 030
+    NiDirectionalLight* pObjLight;                        // 038
+    NiFogProperty* pObjFog;                          // 040
     int32_t iCurrentGridX;                  // 048
     int32_t iCurrentGridY;                  // 04C
     int32_t iCurrentQueuedX;                // 050
     int32_t iCurrentQueuedY;                // 054
-    void* pInteriorCell;                    // 058
+    TESObjectCELL* pInteriorCell;                    // 058
     void** pInteriorBuffer;                 // 060
     void** pExteriorBuffer;                 // 068
     uint32_t iTempInteriorBufferSize;       // 070
@@ -169,8 +177,8 @@ public:
     int32_t iSaveGridY;                     // 07C
     void* pfnTACCallbackFunc;               // 080
     void* pTACCallbackData;                 // 088
-    void* pTACRegionFilter;                 // 090
-    void* pSky;                             // 098
+    TESRegion* pTACRegionFilter;                 // 090
+    Sky* pSky;                             // 098
     List_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor listActiveImageSpaceModifiers;   // 0A0
     uint32_t iTotalToLoad;                  // 0B0
     uint32_t iLoaded;                       // 0B4
@@ -188,7 +196,7 @@ public:
     bool bAllowUnusedPurge;                 // 0CA
     float fCell_delta_x;                    // 0CC
     float fCell_delta_y;                    // 0D0
-    void* pWorldSpace;                      // 0D8
+    TESWorldSpace* pWorldSpace;                      // 0D8
     Array_TES_dtor DeadCount;          // 0E0
     SharedPtr_TES_dtor spPreloadedAddonNodes;      // 0F8
     NiPtr_TES_dtor BloodDecalPreload1;             // 100
@@ -196,7 +204,7 @@ public:
     SharedPtr_TES_dtor spPreloadedDefaultModels;   // 110
     void* pParticleCacheHead;               // 118
     uint32_t iPlaceableWaterCount;          // 120
-    void* pNavMeshInfoMap;                  // 128
+    NavMeshInfoMap* pNavMeshInfoMap;                  // 128
     NiPtr_TES_dtor spLoadedAreaBound;  // 130
 };
 

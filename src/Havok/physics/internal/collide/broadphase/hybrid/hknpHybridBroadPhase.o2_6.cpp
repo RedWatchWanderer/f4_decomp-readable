@@ -48,6 +48,8 @@ public:
     virtual void update(hknpBody* bodies, UpdateMode mode) = 0;
 };
 
+class hknpBroadPhaseConfig;
+class hknpHybridBroadPhaseTaskContext;
 class hknpHybridBroadPhase : public hknpBroadPhase {
 public:
     virtual void update(hknpBody* bodies, UpdateMode mode);
@@ -55,7 +57,7 @@ public:
     void updateVolatileTree(hknpBody* bodies, int treeIndex);
     void updateNonVolatileTree(hknpBody* bodies, int treeIndex, bool updateAll);
 
-    void* m_broadPhaseConfig;
+    hknpBroadPhaseConfig* m_broadPhaseConfig;
     hknpHybridTree* m_trees[8];
     char m_isTreeVolatile[8];
     char m_isTreeDirty[8];
@@ -65,7 +67,7 @@ public:
     unsigned char m_dirtyBodies[24];
     unsigned int m_minDirtyBodiesBit;
     unsigned int m_maxDirtyBodiesBit;
-    void* m_taskContext;
+    hknpHybridBroadPhaseTaskContext* m_taskContext;
 };
 
 // src: PC_PDB_2019 0x14178b0a0
@@ -294,13 +296,14 @@ public:
 
 typedef hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16> HybridAabbTree;
 
+class hknpBroadPhaseConfig;
 class hknpHybridBroadPhase
 {
 public:
     virtual void findAllPairs(hknpSimulationThreadContext const& context,
                               hkBlockStream<hknpBodyIdPair>::Writer* newPairsWriter);
 
-    void* m_broadPhaseConfig;               // +0x08
+    hknpBroadPhaseConfig* m_broadPhaseConfig;               // +0x08
     HybridAabbTree* m_trees[8];             // +0x10
     bool m_isTreeVolatile[8];               // +0x50
     bool m_isTreeDirty[8];                  // +0x58

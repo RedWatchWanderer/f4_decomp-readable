@@ -24,6 +24,7 @@ void HandleManager_KillSDM(void)
 namespace ns_HandleManager_WarnForUndestroyedHandles {
 
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -86,7 +87,7 @@ public:
     virtual void GetFormEditorIDLength();
     virtual void GetFormEditorID();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

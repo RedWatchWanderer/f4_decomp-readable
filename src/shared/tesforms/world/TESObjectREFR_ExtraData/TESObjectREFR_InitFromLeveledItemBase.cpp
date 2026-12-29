@@ -236,7 +236,7 @@ public:
     bool IsDefault() const;
     void AddToExtraDataList(BSTSmartPointer<ExtraDataList> extraList, TESBoundObject* object) const;
 
-    void* owner;
+    TESForm* owner;
     void* extraFields[2];
 };
 

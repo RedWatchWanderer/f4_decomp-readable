@@ -304,7 +304,7 @@ struct RoomRefData {
     uint32_t uiUnk10;
     void* pUnk18;
     bool bUnk20;
-    void* pUnk28;
+    BGSLightingTemplate* pUnk28;
     TESImageSpace* pImageSpace;
 };
 

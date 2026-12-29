@@ -37,10 +37,11 @@ public:
     float m_fScale;
 };
 
+class NiCamera;
 struct NiUpdateData
 {
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     void* pFlags;
     unsigned int uiFlags;
 };

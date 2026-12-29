@@ -38,6 +38,7 @@ struct PathingReference
     PathingReference() : referenceCount(0) {}
 };
 
+class TESObjectCELL;
 struct PathingSpace : PathingReference
 {
     enum Kind

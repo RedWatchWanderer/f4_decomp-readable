@@ -118,13 +118,14 @@ class CombatGroup;
 class CombatBehaviorController;
 class TaskQueueInterface;
 enum PROCESS_TYPE { PROCESS_HIGH };
+class CombatBlackboard;
 class CombatController {
 public:
   char controllerState[0x40];
   CombatGroup *pCombatGroup;
   CombatState *pCombatState;
   CombatInventory *pCombatInventory;
-  void *pCombatBlackboard;
+  CombatBlackboard* pCombatBlackboard;
   CombatBehaviorController *pBehaviorController;
   ActorHandle hAttacker, hTarget;
   char updateState[0x20];
@@ -153,9 +154,10 @@ inline CombatController *CurrentController() {
   return CombatBehaviorController_pCurrentThread->pController->pCombatController;
 }
 extern float fCombatAcquireTargetRange_uValue_str, fCombatAnticipateTime_uValue_str;
+class CombatTrackTargetAimController;
 class CombatBehaviorContextCloseMovement {
 public:
-  void *spAimController;
+  CombatTrackTargetAimController* spAimController;
   CombatTargetLocation *spTargetLocation;
   bool CheckOutOfRange() const;
 };

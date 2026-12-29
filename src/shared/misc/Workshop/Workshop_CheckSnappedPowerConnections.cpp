@@ -90,9 +90,10 @@ struct BSAutoReadLock {
     }
 };
 
+class BSExtraData;
 class BaseExtraList {
 public:
-    void* head;
+    BSExtraData* head;
     void* tail;
     void* flags;
 };

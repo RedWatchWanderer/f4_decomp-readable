@@ -178,22 +178,25 @@ struct Character
     hkbEventQueue* eventQueue;      // 0xb8
 };
 
+class hkbBehaviorGraph;
 class hkbContext
 {
 public:
     Character* m_character;     // 0x00
-    void* m_rootBehavior;                 // 0x08
+    hkbBehaviorGraph* m_rootBehavior;                 // 0x08
     Behavior* m_behavior;       // 0x10
     void* m_nodeToIndexMap;               // 0x18
     hkbEventQueue* m_eventQueue;        // 0x20
 };
 
+class hkbEventPayload;
+class hkbNode;
 class hkbEvent
 {
 public:
     uint32_t id;                      // 0x00
     char pad04[4];
-    void* payload;                    // 0x08
+    hkbEventPayload* payload;                    // 0x08
     void* sender;                     // 0x10
 };
 
@@ -222,7 +225,7 @@ public:
     char pad5c[4];
     uint32_t m_alarmEventId;              // 0x60
     char pad64[4];
-    void* m_alarmEventPayload;            // 0x68
+    hkbEventPayload* m_alarmEventPayload;            // 0x68
     uint8_t m_resetAlarm;                 // 0x70
     char pad71[3];
     float m_secondsElapsed;               // 0x74
@@ -261,6 +264,7 @@ namespace ns_BSTimerModifier_ctor_2 {
 struct BSTimerModifier;
 struct Object2;
 
+class hkbEventPayload;
 struct BSTimerModifier
 {
     BSTimerModifier(Object2* mod);

@@ -25,6 +25,7 @@ public:
             DeleteThis();
     }
 };
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -68,7 +69,7 @@ public:
     virtual void SetOnLocalMap();
     virtual void GetIgnoredBySandbox();
     virtual void SetDelete(bool abDeleted);
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned formFlags, formID;
     unsigned short inGameFormFlags;
     unsigned char formType;
@@ -454,12 +455,13 @@ struct FormValuePair : public BSTArrayIteratorBase
     unsigned int uiValue;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void Deallocate();
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* data;
     unsigned int capacity;
 };

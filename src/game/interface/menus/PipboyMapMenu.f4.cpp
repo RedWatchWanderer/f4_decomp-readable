@@ -539,6 +539,8 @@ inline bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPr
 
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -547,9 +549,9 @@ public:
     float y;
     float z;
     unsigned int unk0c;
-    const void* pNavMesh;   // 0x10
+    const BSNavmeshInfo* pNavMesh;   // 0x10
     const void* pNavMeshes;   // 0x18
-    void* spCell;   // 0x20
+    BSPathingCell* spCell;   // 0x20
     unsigned short usTriangle;   // 0x28
     unsigned char uiFlags;   // 0x2a
     unsigned char uiClientData;   // 0x2b

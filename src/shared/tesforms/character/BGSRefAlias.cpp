@@ -520,6 +520,7 @@ public:
     uint32_t uiFlags;
 };
 
+class TESCondition;
 class BGSRefAlias : public BGSBaseAlias
 {
 public:
@@ -527,7 +528,7 @@ public:
     uint64_t uiFillData0;
     uint64_t uiFillData1;
     uint64_t uiFillData2;
-    void* pConditions;
+    TESCondition* pConditions;
 
     ObjectRefHandle GetLinkedRef(BGSKeyword* apKeyword) const;
 };
@@ -563,11 +564,12 @@ struct BoundFormMethods {
     void *baseOperations[0x2e];
     bool (*IsBoundObject)(const TESForm *);
 };
+class TESFileArray;
 class TESForm {
   public:
     enum Type { Enchantment = 0x18, Package = 0x52 };
     virtual ~TESForm();
-    const void *sourceFiles;
+    const TESFileArray* sourceFiles;
     unsigned flags, formID;
     bool isInitialized() const { return ((flags >> 3) & 1) != 0; }
     unsigned short changeFlags;
@@ -1118,12 +1120,13 @@ public:
     static bool GetSmartPointer(RefHandle& h, NiPointer<T>& out) throw();
 };
 
+class QueuedPromoteQuestTask;
 class TESQuest {
 public:
     char pad00[0xf4];
     unsigned char flags;
     char padf5[0x1db];
-    void* refState;
+    QueuedPromoteQuestTask* refState;
     RefHandle GetAliasedRef(unsigned int id) const throw();
     void ClearRefAlias(BGSRefAlias const* a) throw();
     void ForceRefIntoAlias(unsigned int id, TESObjectREFR* r) throw();

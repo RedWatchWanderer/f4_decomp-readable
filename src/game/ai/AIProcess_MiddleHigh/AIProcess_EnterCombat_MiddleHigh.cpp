@@ -100,6 +100,10 @@ struct CollectRidersFunctor
     unsigned int operator()(BSTSmartPointer<RefrInteraction> aspInteraction) const;
 };
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
+class ObjectstoAcquire;
 class AIProcess
 {
 public:
@@ -112,13 +116,13 @@ private:
     bool EnterCombat_Low(Actor* apActor, Actor* apTarget, Actor* apAlly);
     void ProcessCustom(Actor* apActor, bool abA, bool abB, float afValue);
 public:
-    void* pMiddleLow;                   // 0x0
-    void* pMiddleHigh;                  // 0x8
-    void* pHigh;                        // 0x10
+    MiddleLowProcessData* pMiddleLow;                   // 0x0
+    MiddleHighProcessData* pMiddleHigh;                  // 0x8
+    HighProcessData* pHigh;                        // 0x10
     ActorPackage CurrentPackage;        // 0x18
     unsigned char pad_048[0x40];
-    void* pAcquireObject;               // 0x88
-    void* pSavedAcquireObject;          // 0x90
+    ObjectstoAcquire* pAcquireObject;               // 0x88
+    ObjectstoAcquire* pSavedAcquireObject;          // 0x90
 };
 
 struct PackageTypeView

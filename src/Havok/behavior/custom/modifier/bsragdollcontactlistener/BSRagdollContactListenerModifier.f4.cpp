@@ -7,9 +7,10 @@
 // @f4 0x141f71f80
 namespace ns_BSRagdollContactListenerModifier_isValid {
 class hkbCharacter;
+class hkbVariableBindingSet;
 struct hkbBoneIndexArray {
   char referencedObject[16];
-  void *m_variableBindingSet;
+  hkbVariableBindingSet* m_variableBindingSet;
   char bindingState[24];
   hkArray<short> m_boneIndices;
 };

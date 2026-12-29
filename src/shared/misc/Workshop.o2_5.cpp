@@ -891,6 +891,7 @@ struct TESBoundObject  // src: PDB 1.10.155
     unsigned __int64 unk158;  // src: PDB 1.10.155
 };
 
+class ExtraDataList;
 struct TESObjectREFR  // src: PDB 1.10.155
 {
     REFRVtbl* vtbl;                    // 0x00
@@ -899,7 +900,7 @@ struct TESObjectREFR  // src: PDB 1.10.155
     char pad58[0xe0 - 0x58];
     TESBoundObject* pObjectReference;  // 0xe0
     char padE8[0x100 - 0xe8];
-    void* pExtraList;                  // 0x100
+    ExtraDataList* pExtraList;                  // 0x100
 };
 
 // Workshop::WorkshopCanScrapRef  // src: PDB 1.10.155
@@ -1007,12 +1008,13 @@ class TBO_InstanceData;
 
 enum FormType : uint8_t { kActorReference = 0x41, kFormList = 0x5e };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
 
-    void* formData;
+    TESFileArray* formData;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -1078,12 +1080,13 @@ class BGSListForm : public TESForm {
 public:
     int GetItemIndex(const TESForm*) const;
 };
+class TESConditionItem;
 class TESCondition {
 public:
     bool IsTrue(TESObjectREFR* actionRef, TESObjectREFR* targetRef) const;
 
 private:
-    void* head;
+    TESConditionItem* head;
 };
 class BGSSoundDescriptorForm;
 class BGSPickupPutdownSounds {
@@ -1593,6 +1596,7 @@ struct RefCountBase {
     long Decrement() { return _InterlockedDecrement(&refCount); }
 };
 
+class ExtraDataList;
 class TESObjectREFR {
 public:
     virtual void Slot000(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void Slot005(); virtual void Slot006(); virtual void InitializeData(); virtual void ClearData(); virtual void Load();
@@ -1614,7 +1618,7 @@ public:
     unsigned char pad[0x18];
     RefCountBase handleRef;
     unsigned char pad2[0xd0];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 struct RefHandle { void* value; };
@@ -2407,12 +2411,14 @@ public:
     uint32_t refCount;
 };
 
+class TESFileArray;
+class TESObjectCELL;
 class TESObjectREFR {
 public:
     TESObjectREFR* GetLinkedRef(BGSKeyword* keyword);
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* field10;
     void* field18;
     RefCountedPart refPart;
@@ -2433,7 +2439,7 @@ public:
     void* fielda0;
     void* fielda8;
     void* fieldb0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* fieldc0;
     void* fieldc8;
     void* fieldd0;
@@ -2529,11 +2535,12 @@ public:
 };
 
 // src: PC_PDB_2019 (class layouts)
+class BGSSoundDescriptorForm;
 class BGSPickupPutdownSounds : public BaseFormComponent
 {
 public:
-    void* pPickupSound;
-    void* pPutdownSound;
+    BGSSoundDescriptorForm* pPickupSound;
+    BGSSoundDescriptorForm* pPutdownSound;
 };
 
 class TESDescription : public BaseFormComponent
@@ -2550,11 +2557,12 @@ struct BGSConstructibleObjectData
     unsigned short usWorkshopPriority;
 };
 
+class TESConditionItem;
 class BGSConstructibleObject : public TESForm, public BGSPickupPutdownSounds, public TESDescription
 {
 public:
     void* pRequiredItemA;                                  // +0x50
-    void* Conditions;                                      // +0x58
+    TESConditionItem* Conditions;                                      // +0x58
     TESForm* pCreatedItem;                                 // +0x60
     BGSKeyword* pBenchKeyword;                             // +0x68
     BGSConstructibleObjectData Data;                       // +0x70

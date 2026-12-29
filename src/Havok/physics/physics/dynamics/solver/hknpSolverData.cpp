@@ -448,13 +448,14 @@ public:
     hkUint8 m_threadData3[0x3e0 - 0x3a8];
 };
 
+class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
     static int getCurrentThreadNumber();
     __forceinline hknpSimulationThreadContext* getThreadContext(int index) { return &m_threadContexts[index]; }
 
-    void* m_taskGraph;
+    hkTaskGraph* m_taskGraph;
     int m_numCpuThreads;
     int m_numSpuThreads;
     hknpSimulationThreadContext m_threadContexts[1];
@@ -997,13 +998,14 @@ public:
     hkUint8 m_threadData3[0x3e0 - 0x3a8];
 };
 
+class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
     static int getCurrentThreadNumber();
     __forceinline hknpSimulationThreadContext* getThreadContext(int index) { return &m_threadContexts[index]; }
 
-    void* m_taskGraph;
+    hkTaskGraph* m_taskGraph;
     int m_numCpuThreads;
     int m_numSpuThreads;
     hknpSimulationThreadContext m_threadContexts[1];

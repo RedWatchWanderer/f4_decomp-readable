@@ -134,10 +134,11 @@ class BGSEquipIndex {
 struct BGSEquipIndexDefault : BGSEquipIndex {
     BGSEquipIndexDefault() { index = ~0u; }
 };
+class BGSEquipSlot;
 class EquippedWeapon {
   public:
     WeaponInstance item;
-    void *equipSlot;
+    BGSEquipSlot* equipSlot;
     BGSEquipIndexDefault equipIndex;
     EquipData *spData;
     EquippedWeapon() : item(0, 0), equipSlot(0), spData(0) {}
@@ -149,6 +150,7 @@ class EquippedWeapon {
 class CombatController;
 class TESObjectCELL;
 class MagicItem;
+class TESAmmo;
 class ProjectileLaunchData {
   public:
     char origin[0x18];
@@ -156,7 +158,7 @@ class ProjectileLaunchData {
     TESObjectREFR *pShooter;
     CombatController *pShooterCombatController;
     WeaponInstance FromWeapon;
-    void *pFromAmmo;
+    TESAmmo* pFromAmmo;
     BGSEquipIndex EquipIndex;
     char angles[0xc];
     TESObjectREFR *pDesiredTarget;

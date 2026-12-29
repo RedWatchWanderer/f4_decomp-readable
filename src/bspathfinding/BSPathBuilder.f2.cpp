@@ -152,12 +152,13 @@ public:
   NiPoint3 ApproxLocation;
   bool GetNavMesh(BSNavmesh *&) const;
 };
+class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Location;
   const BSNavmeshInfo *pNavMesh;
   void *pNavMeshes;
-  void *spCell;
+  BSPathingCell* spCell;
   unsigned short usTriangle;
   unsigned char uiFlags, uiClientData;
   BSPathingLocation(const NiPoint3 &, const BSNavmeshInfo *, unsigned short);

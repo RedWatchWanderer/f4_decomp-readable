@@ -22,6 +22,7 @@ extern const void* BSWindModifier_vftable[];
 
 class NiCloningProcess;
 
+class NiParticleSystem;
 class BSWindModifier
 {
 public:
@@ -30,7 +31,7 @@ public:
     void* name;
     uint32_t order;
     uint32_t unk1c;
-    void* target;
+    NiParticleSystem* target;
     bool active;
     uint32_t unk2c;
     float strength;
@@ -329,6 +330,7 @@ extern float BSWindModifier_WindDir_y;  // y
 extern float BSWindModifier_WindDir_z;  // z
 
 // src: RTTI (.?AVBSWindModifier@@); fields from this function
+class NiParticleSystem;
 class BSWindModifier {
 public:
     virtual ~BSWindModifier();
@@ -336,7 +338,7 @@ public:
     void* unk08;
     void* m_kName_pData;
     void* unk18;
-    void* m_pkTarget;
+    NiParticleSystem* m_pkTarget;
     void* unk28;
     float strength;  // 30
 };

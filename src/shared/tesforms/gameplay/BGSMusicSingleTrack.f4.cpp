@@ -26,12 +26,13 @@ struct Pair {
     Pair() : a(0), b(0) {}
 };
 
+class TESCondition;
 class BGSMusicTrack {
 public:
     BGSMusicTrack();
     virtual ~BGSMusicTrack();
     void* unk08;
-    void* pConditions;
+    TESCondition* pConditions;
 };
 
 class BGSMusicSingleTrack : public BGSMusicTrack {

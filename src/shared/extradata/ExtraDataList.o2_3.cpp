@@ -691,11 +691,12 @@ bool PointerSizedArray::BSTArray_TESForm_BSTArrayHeapAllocator_SetSize(uint32_t 
 
 // @f4 0x1400b61d0
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_SetSize {
+class TESFaction;
 struct FACTION_RANK
 {
     FACTION_RANK() throw() : pFaction(0), cRank(0) {}
 
-    void* pFaction;
+    TESFaction* pFaction;
     int8_t cRank;
 };
 
@@ -1019,9 +1020,10 @@ struct RefCountedObject
     long refCount;
 };
 
+class TESForm;
 struct BGSObjectInstance
 {
-    void* pObject;
+    TESForm* pObject;
     RefCountedObject* spInstanceData_pPtr;
 };
 
@@ -1337,9 +1339,10 @@ struct PresenceBitfield  // src: reasoned
 	}
 };
 
+class BSExtraData;
 struct BaseExtraList  // src: reasoned
 {
-	void* head;
+	BSExtraData* head;
 	void* tail;
 	PresenceBitfield* presence;
 

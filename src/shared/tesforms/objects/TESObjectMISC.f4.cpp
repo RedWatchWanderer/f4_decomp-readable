@@ -51,23 +51,26 @@ class TESValueForm {
 public:
   virtual ~TESValueForm();
 };
+class DestructibleObjectData;
 class BGSDestructibleObjectForm {
-  void *destructible;
+  DestructibleObjectData* destructible;
 
 public:
   virtual ~BGSDestructibleObjectForm();
 };
 class BGSPickupPutdownSounds;
 extern void BGSPickupPutdownSounds_dtor(BGSPickupPutdownSounds *self);
+class BGSSoundDescriptorForm;
 class __declspec(novtable) BGSPickupPutdownSounds {
-  void *pickupSound;
-  void *putdownSound;
+  BGSSoundDescriptorForm* pickupSound;
+  BGSSoundDescriptorForm* putdownSound;
 
 public:
   virtual ~BGSPickupPutdownSounds() { BGSPickupPutdownSounds_dtor(this); }
 };
+class BGSMessage;
 class BGSFeaturedItemMessage : public BaseFormComponent {
-  void *message;
+  BGSMessage* message;
 
 public:
   virtual ~BGSFeaturedItemMessage();

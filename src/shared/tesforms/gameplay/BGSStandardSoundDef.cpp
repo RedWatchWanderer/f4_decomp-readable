@@ -318,6 +318,7 @@ struct SoundRef {
 extern void* pPlayer_2;
 bool TESCondition_IsTrue_TESObjectREFR(void* self, void* a, void* b);
 
+class TESCondition;
 class BGSStandardSoundDef {
 public:
     virtual void v0();
@@ -325,7 +326,7 @@ public:
     virtual void DoMultiResolve();
     virtual bool DoAudibilityTest();
     char pad[0x40 - 8];
-    void* ref40;
+    TESCondition* ref40;
     SoundRef* ref48;
 };
 

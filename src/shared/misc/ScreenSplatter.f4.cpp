@@ -82,10 +82,11 @@ class NiAVObject : public NiObjectNET {
 public:
   void Update(NiUpdateData &);
 };
+class NiCamera;
 class NiUpdateData {
 public:
   float time;
-  void *camera;
+  NiCamera* camera;
   unsigned flags, renderObjects, fadeNodeDepth;
   NiUpdateData(float t, unsigned f)
       : time(t), camera(0), flags(f), renderObjects(0), fadeNodeDepth(0) {}
@@ -210,10 +211,11 @@ public:
     };
     Dispatch* methods;
 };
+class NiCamera;
 class NiUpdateData {
 public:
     float time;
-    void* camera;
+    NiCamera* camera;
     unsigned flags, renderObjects, fadeNodeDepth;
     NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };
@@ -308,7 +310,7 @@ template<class T> struct NiPointer {
 };
 struct NiUpdateData {
     float time;
-    void* camera;
+    NiCamera* camera;
     unsigned flags, renderObjects, fadeNodeDepth;
     NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };

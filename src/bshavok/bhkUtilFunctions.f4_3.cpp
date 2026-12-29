@@ -243,13 +243,14 @@ public:
     int m_numConvexShapes;
 };
 
+class hknpCompressedMeshShapeData;
 class hknpCompressedMeshShape : public hknpCompositeShape
 {
 public:
     hknpCompressedMeshShape(const hknpCompressedMeshShapeCinfo& cinfo);
     virtual ~hknpCompressedMeshShape();
 
-    void* m_data;
+    hknpCompressedMeshShapeData* m_data;
     unsigned char m_quadIsFlat[0x18];
     unsigned char m_triangleIsInterior[0x18];
     int m_numTriangles;
@@ -278,6 +279,7 @@ struct hknpBSMaterialProperties : public hkReferencedObject
     hkArray<hknpBSMaterial, hkContainerHeapAllocator> m_MaterialA;
 };
 
+class hkLocalFrame;
 struct hknpBodyCinfo
 {
     const hknpShape* m_shape;
@@ -293,7 +295,7 @@ struct hknpBodyCinfo
     hkVector4f m_position;
     hkQuaternionf m_orientation;
     unsigned char m_spuFlags;
-    void* m_localFrame;
+    hkLocalFrame* m_localFrame;
 };
 
 struct hknpShapeInstance
@@ -713,13 +715,14 @@ public:
     int m_numConvexShapes;
 };
 
+class hknpCompressedMeshShapeData;
 class hknpCompressedMeshShape : public hknpCompositeShape
 {
 public:
     hknpCompressedMeshShape(const hknpCompressedMeshShapeCinfo& cinfo);
     virtual ~hknpCompressedMeshShape();
 
-    void* m_data;
+    hknpCompressedMeshShapeData* m_data;
     unsigned char m_quadIsFlat[0x18];
     unsigned char m_triangleIsInterior[0x18];
     int m_numTriangles;
@@ -748,6 +751,7 @@ struct hknpBSMaterialProperties : public hkReferencedObject
     hkArray<hknpBSMaterial, hkContainerHeapAllocator> m_MaterialA;
 };
 
+class hkLocalFrame;
 struct hknpBodyCinfo
 {
     const hknpShape* m_shape;
@@ -763,7 +767,7 @@ struct hknpBodyCinfo
     hkVector4f m_position;
     hkQuaternionf m_orientation;
     unsigned char m_spuFlags;
-    void* m_localFrame;
+    hkLocalFrame* m_localFrame;
 };
 
 struct hknpShapeInstance

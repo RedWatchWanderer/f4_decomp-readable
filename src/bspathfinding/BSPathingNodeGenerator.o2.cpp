@@ -101,10 +101,11 @@ struct Element
 typedef Element Request;
 
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     Element* data;    // 0x08
     uint32_t capacity;          // 0x10
 };
@@ -136,12 +137,13 @@ bool ScrapArray::PathSmootherAddNodeForLargeZDeltaFunctor_operator_call(const Re
 // @f4 0x142557e70
 namespace ns_PathSmootherAddNodeForWaterPath_ctor {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
 
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     void* data;                 // 0x08
     uint32_t capacity;          // 0x10
 };
@@ -338,9 +340,10 @@ bool WaterPathPathingNodeGenerator::AddPathingNode(const BSFastNavmeshEdgeLocati
 namespace ns_NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_operator_call {
 extern "C" const float NiPoint3_ZERO_z;
 
+class BSNavmesh;
 struct BSFastNavmeshEdgeHandle
 {
-    const void* pNavmesh;
+    const BSNavmesh* pNavmesh;
     uint16_t usTriangleIndex;
     __declspec(align(8)) uint32_t uiEdgeIndex;
 

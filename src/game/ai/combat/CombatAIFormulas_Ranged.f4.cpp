@@ -24,12 +24,14 @@ public:
     void* instanceData; // +0x08 BSTSmartPointer<TBO_InstanceData>, not used here
 };
 
+class BGSEquipSlot;
+class EquippedItemData;
 class EquippedItem { // src: PDB 1.10.155
 public:
     BGSObjectInstanceT<TESObjectWEAP> item; // +0x00
-    void* pEquipSlot;                       // +0x10
+    BGSEquipSlot* pEquipSlot;                       // +0x10
     BGSEquipIndex equipIndex;               // +0x18
-    void* spData;                           // +0x20
+    EquippedItemData* spData;                           // +0x20
 };
 
 namespace BSContainer { // src: PDB 1.10.155
@@ -139,10 +141,11 @@ public:
 
 
 
+class TBO_InstanceData;
 class BGSObjectInstance {
 public:
     TESForm* pObject;
-    void* pInstanceData;
+    TBO_InstanceData* pInstanceData;
 };
 
 template <class T>
@@ -154,12 +157,13 @@ public:
     static float CalcTimeUntilReload(Actor* apActor, const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSEquipIndex aEquipIndex);
 };
 
+class EquippedItemData;
 class EquippedItem {
 public:
     BGSObjectInstance kItem;
     uint8_t auiData10[0x8];
     BGSEquipIndex kEquipIndex;  // +0x18
-    void* pData;  // +0x20
+    EquippedItemData* pData;  // +0x20
 };
 
 struct Unknown_Outer {

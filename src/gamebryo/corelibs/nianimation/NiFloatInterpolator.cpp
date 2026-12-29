@@ -252,11 +252,12 @@ struct InterpolatorStream_141c1dd30 {
     BinaryStream_141c1dd30* binary;
 };
 
+class NiFloatData;
 struct NiFloatInterpolator {
     char unknown0[0x18];
     float value;
     char unknown1[4];
-    const void* keyframeData;
+    const NiFloatData* keyframeData;
 
     void NiFloatInterpolator_SaveBinary(InterpolatorStream_141c1dd30* stream);
 };
@@ -467,12 +468,13 @@ namespace ns_NiFloatInterpolator_GetKeyCount {
 
 // src: RTTI (NiFloatData); its key group as the NIF format describes it (NifTools nif.xml: Num Keys, Interpolation,
 // Keys), with the size in bytes of one key after them.
+class NiFloatKey;
 class NiFloatData : public NiObject
 {
 public:
     uint32_t numKeys;
     unsigned char unknown014[0x4];
-    void* keys;
+    NiFloatKey* keys;
     uint32_t interpolation;
     uint8_t keySize;
 };
@@ -504,12 +506,13 @@ namespace ns_NiFloatInterpolator_GetKeyType {
 
 // src: RTTI (NiFloatData); its key group as the NIF format describes it (NifTools nif.xml: Num Keys, Interpolation,
 // Keys), with the size in bytes of one key after them.
+class NiFloatKey;
 class NiFloatData : public NiObject
 {
 public:
     uint32_t numKeys;
     unsigned char unknown014[0x4];
-    void* keys;
+    NiFloatKey* keys;
     uint32_t interpolation;
     uint8_t keySize;
 };
@@ -548,12 +551,13 @@ namespace ns_NiFloatInterpolator_GetKeyArray {
 
 // src: RTTI (NiFloatData); its key group as the NIF format describes it (NifTools nif.xml: Num Keys, Interpolation,
 // Keys), with the size in bytes of one key after them.
+class NiFloatKey;
 class NiFloatData : public NiObject
 {
 public:
     uint32_t numKeys;
     unsigned char unknown014[0x4];
-    void* keys;
+    NiFloatKey* keys;
     uint32_t interpolation;
     uint8_t keySize;
 };
@@ -585,12 +589,13 @@ namespace ns_NiFloatInterpolator_GetKeyStride {
 
 // src: RTTI (NiFloatData); its key group as the NIF format describes it (NifTools nif.xml: Num Keys, Interpolation,
 // Keys), with the size in bytes of one key after them.
+class NiFloatKey;
 class NiFloatData : public NiObject
 {
 public:
     uint32_t numKeys;
     unsigned char unknown014[0x4];
-    void* keys;
+    NiFloatKey* keys;
     uint32_t interpolation;
     uint8_t keySize;
 };
@@ -622,12 +627,13 @@ namespace ns_NiFloatInterpolator_GuaranteeTimeRange {
 
 // src: RTTI (NiFloatData); its key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys,
 // Interpolation, Keys).
+class NiFloatKey;
 class NiFloatData : public NiObject
 {
 public:
     uint32_t numKeys;
     unsigned char unknown014[0x4];
-    void* keys;
+    NiFloatKey* keys;
     uint32_t interpolation;
 };
 

@@ -213,6 +213,8 @@ struct ShadowLightMap {
     BSShaderAccumulator* GetAccumulator() const { return accumulator; }
 };
 
+class NiTexture;
+class BSLensFlareRenderData;
 class BSLight : public NiRefObject {
 public:
     unsigned char sceneData[8];
@@ -222,7 +224,7 @@ public:
     unsigned char boundsData[0x88];
     BSGeometry* volume;
     unsigned char volumeData[8];
-    void* projectedTexture;
+    NiTexture* projectedTexture;
     unsigned char localLightData[0x18];
     bool feature9;
     bool feature11;
@@ -232,7 +234,7 @@ public:
     bool drawStencil;
     unsigned char featurePadding[2];
     unsigned int lightKind;
-    void* lensFlare;
+    BSLensFlareRenderData* lensFlare;
 };
 
 struct BSShadowLightVTable : NiRefObjectVTable {
@@ -404,7 +406,7 @@ public:
 
     bool owned;
     unsigned char ownershipData[7];
-    void* texture;
+    NiTexture* texture;
     int renderTarget;
     int depthTarget;
     int cubeTarget;

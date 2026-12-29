@@ -55,8 +55,8 @@ protected:
     NiBSplineInterpolator(NiBSplineData* apData, NiBSplineBasisData* apBasisData);
     void* pUnknown10;
     void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
+    NiBSplineData* pUnknown20;
+    NiBSplineBasisData* pUnknown28;
 };
 
 class NiColorA {

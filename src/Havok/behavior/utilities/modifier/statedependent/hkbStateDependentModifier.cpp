@@ -141,6 +141,7 @@ enum GetChildrenFlagBits
 };
 
 // src: PC_PDB_2019 (hkbStateDependentModifier)
+class hkbModifier;
 class hkbStateDependentModifier
 {
 public:
@@ -151,7 +152,7 @@ public:
     char m_pad51[0x58 - 0x51];
     hkBool m_applyModifierDuringTransition;     // 58
     hkArray<int> m_stateIds;                    // 60
-    void* m_modifier;                           // 70 hkRefPtr<hkbModifier>
+    hkbModifier* m_modifier;                           // 70 hkRefPtr<hkbModifier>
     hkBool m_isActive;                          // 78
     hkbStateMachine* m_stateMachine;            // 80
 };

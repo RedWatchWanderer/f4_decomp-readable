@@ -2573,13 +2573,14 @@ class BGSKeyword;
 class TBO_InstanceData;
 
 // A form: the form ID lies at 0x14.  src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t iInGameFormFlags;
@@ -7631,9 +7632,10 @@ struct Actor {
 };
 
 // src: PDB 1.10.155 - BGSDefaultObject::pForm
+class TESForm;
 struct BGSDefaultObject {
     uint64_t pad[4];
-    void* pForm;                 // +0x20
+    TESForm* pForm;                 // +0x20
 };
 
 // src: PDB 1.10.155 - resistance accumulator slot
@@ -12655,9 +12657,10 @@ struct bhkCollisionQueryResultHandle
     uint64_t ullData;
 };
 
+class hknpCollisionResult;
 struct bhkCollisionQueryResult
 {
-    const void* pCollisionResultA;
+    const hknpCollisionResult* pCollisionResultA;
     uint32_t uiResultSize;
     int32_t eQueryType;
 };

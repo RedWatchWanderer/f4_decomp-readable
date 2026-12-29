@@ -282,17 +282,20 @@ struct NiPoint3 {
         return dx * dx + dy * dy + dz * dz;
     }
 };
+class BSNavmeshInfo;
+class BSPathingCell;
 struct BSPathingLocation {
     NiPoint3 Location;
-    void *pNavMesh;
+    BSNavmeshInfo* pNavMesh;
     void *pNavMeshes;
-    void *spCell;
+    BSPathingCell* spCell;
     unsigned short usTriangle;
     unsigned char uiFlags, uiClientData;
 };
+class MovementMessage;
 struct BSPathingNode {
     BSPathingLocation Location;
-    void *spActionAtNode;
+    MovementMessage* spActionAtNode;
     NiPoint3 Tangent;
 };
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -308,7 +311,7 @@ template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArra
 };
 struct BSVirtualPathingNode {
     BSPathingLocation Location;
-    void *spActionAtNode;
+    MovementMessage* spActionAtNode;
 };
 struct BSPathingSolution {
     unsigned refCount;

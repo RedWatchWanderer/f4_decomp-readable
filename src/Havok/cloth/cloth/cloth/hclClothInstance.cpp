@@ -75,10 +75,11 @@ public:
     unsigned int m_currentShadowIndex;
 };
 
+class hclClothData;
 class hclClothInstance : public hkReferencedObject
 {
 public:
-    const void* m_clothData;
+    const hclClothData* m_clothData;
     unsigned int m_currentState;
     float m_stateTiming;
     void* m_simClothInstances;
@@ -163,11 +164,12 @@ struct hkArray
     int m_capacityAndFlags;
 };
 
+class hclClothData;
 struct hclClothInstance
 {
     void* vtable;                              // 0x00
     hkRefCount m_count;                        // 0x08
-    const void* m_clothData;                   // 0x10
+    const hclClothData* m_clothData;                   // 0x10
     unsigned int m_currentState;               // 0x18
     float m_stateTiming;                       // 0x1c
     void* m_simClothInstances[2];              // 0x20

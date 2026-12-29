@@ -123,13 +123,14 @@ public:
     unsigned int uiRefCount;
 };
 
+class BSNavmeshInfo;
 class BSPathingLocation
 {
 public:
     const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& GetCell() const;
 
     NiPoint3 Location;
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
     BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;
     unsigned short usTriangle;

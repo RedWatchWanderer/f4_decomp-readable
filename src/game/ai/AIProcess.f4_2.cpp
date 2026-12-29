@@ -41,12 +41,13 @@ public:
 };
 
 
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;

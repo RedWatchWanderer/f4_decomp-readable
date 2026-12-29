@@ -2210,10 +2210,11 @@ struct Entry
     void* first;                // 0x00
     uint32_t second;            // 0x08
 };
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     Entry* data;      // 0x08
     uint32_t capacity;          // 0x10
 };

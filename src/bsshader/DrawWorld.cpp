@@ -1762,6 +1762,7 @@ struct GFSDK_SSAO_InputViewport {
     float MaxDepth;
 };
 
+class ID3D11ShaderResourceView;
 struct GFSDK_SSAO_InputDepthData_D3D11 {
     GFSDK_SSAO_InputDepthData_D3D11()
         : DepthTextureType(0)
@@ -5437,14 +5438,16 @@ struct CullingBatch {
     void* current;
 };
 
+class BSCompoundFrustum;
+class NiCamera;
 class BSCullingGroup {
     unsigned char cullingData[0x60];
     SmallRecordQueue smallRecords;
     CullingBatch firstPrimary;
     CullingBatch secondPrimary;
     CullingBatch secondary;
-    void* firstPending;
-    void* lastPending;
+    BSCompoundFrustum* firstPending;
+    NiCamera* lastPending;
     unsigned short state;
     bool active;
     void BSCullingGroup_Cleanup(bool clearPrimary, bool clearSecondary) throw();
@@ -5507,9 +5510,10 @@ void PointerScrapArray::BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator
 // @f4 0x142859560
 namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_Insert {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };
@@ -5640,8 +5644,9 @@ struct NiTransform {
 
 
 
+class NiNode;
 struct NiAVObject : NiObjectNET {
-	void* m_pkParent;
+	NiNode* m_pkParent;
 	NiTransform m_kLocal;
 	NiTransform m_kWorld;
 };

@@ -20,6 +20,7 @@ public:
 	__forceinline const T& operator[](int i) const { return begin()[i]; }
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -28,7 +29,7 @@ public:
 	hkUint8 m_numShapeKeyBits;
 	hkReal m_convexRadius;
 	hkUlong m_userData;
-	void* m_propertiesData;
+	hkRefCountedProperties* m_propertiesData;
 	hkInt32 m_propertiesSize;
 	hkInt32 m_propertiesCapacityAndFlags;
 };

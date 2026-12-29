@@ -720,17 +720,19 @@ public:
 
 class NiNode;
 
+class SkinnedDecalCSData;
+class BSTriShape;
 class BSTempEffectGeometryDecal : public BSTempEffect
 {
 public:
     void DetachFromWorld();
 
-    void* pCSData;                // +0x30 unused placeholder
+    SkinnedDecalCSData* pCSData;                // +0x30 unused placeholder
     void* hBaseTexture_pEntry;                // +0x38 unused placeholder
     NiAVObject* pGeometry;      // +0x40 (guess: detached from pNode by DetachFromWorld)
-    void* pTarget;              // +0x48 (guess: the object the decal was made for)
+    BSTriShape* pTarget;              // +0x48 (guess: the object the decal was made for)
     void* pOldIndex;                // +0x50 unused placeholder
-    void* spParent_m_pObject;                // +0x58 unused placeholder
+    NiNode* spParent_m_pObject;                // +0x58 unused placeholder
     NiNode* pNode;              // +0x60 (guess)
 };
 

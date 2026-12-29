@@ -98,9 +98,10 @@ struct ModChoiceData {
   unsigned requiredPerksPadding;
   unsigned char rank, index;
 };
+class TESBoundObject;
 class BGSInventoryItem {
 public:
-  void *object;
+  TESBoundObject* object;
   void *stack;
 };
 template <class T> struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase {

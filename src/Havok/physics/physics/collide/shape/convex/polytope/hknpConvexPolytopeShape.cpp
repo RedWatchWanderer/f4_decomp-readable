@@ -304,13 +304,14 @@ struct Cache {
     hkUint8 m_vertexIds[4], m_dimAb;
 };
 }
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
   public:
     hkUint16 m_flags;
     hkUint8 m_numShapeKeyBits, m_dispatchType;
     hkReal m_convexRadius;
     hkUlong m_userData;
-    void *m_properties;
+    hkRefCountedProperties* m_properties;
     hkUint8 m_padding[8];
 };
 class hknpConvexShape : public hknpShape {

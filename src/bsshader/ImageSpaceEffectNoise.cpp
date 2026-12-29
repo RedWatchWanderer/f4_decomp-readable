@@ -15,6 +15,7 @@ namespace ns_ImageSpaceEffectNoise_ctor {
 
 
 
+class NiTexture;
 class ImageSpaceTexture
 {
 public:
@@ -25,7 +26,7 @@ public:
     }
 
     bool bAcquiredTarget;
-    void* pTexture;
+    NiTexture* pTexture;
     int iRenderTarget;
     int iDepthTarget;
     int iStencilTarget;
@@ -219,10 +220,11 @@ namespace ns_ImageSpaceEffectNoise_Render {
 class BSTriShape;
 class ImageSpaceManager;
 struct EffectDesc;
+class NiTexture;
 class ImageSpaceTexture {
 public:
     bool forceAniso;
-    void* texture;
+    NiTexture* texture;
     int32_t renderTarget, depthBuffer, stencilBuffer;
     uint32_t filterMode, clampMode;
     bool acquiredTarget;

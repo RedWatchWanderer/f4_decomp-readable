@@ -444,6 +444,7 @@ public:
 // src: PC_PDB_2019 (NiAVObject)
 // src: modding-community layout (the parent at 28; 3c virtual functions before the node's DetachChild, none of them
 // used here)
+class NiTimeController;
 class NiAVObject
 {
 public:
@@ -466,7 +467,7 @@ public:
 
     void* pName;                // 08
     void* spControllers;        // 10
-    void* ppExtra;              // 18
+    NiTimeController* ppExtra;              // 18
     uint64_t extraCounts;       // 20
     NiNode* m_pkParent;         // 28
 };
@@ -1083,13 +1084,14 @@ public:
     NiObject* Clone(NiCloningProcess& arCloning);
 };
 
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
 
     BSFixedString m_kName;   // 0x10
     NiObject* m_spControllers;   // 0x18
-    void* pExtra;   // 0x20
+    NiExtraDataContainer* pExtra;   // 0x20
 };
 
 class NiAVObject : public NiObjectNET
@@ -1399,13 +1401,14 @@ struct PartClonePointer
 };
 void NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra(PartClonePointer* apDst, NiAVObject* apObject);
 
+class BGSTextureSet;
 struct BIPOBJECT
 {
     BGSObjectInstance parent;   // 0x0
     TESForm* pPart;   // 0x10
     TESObjectARMA* pAddon;   // 0x18
     TESModel* pPartModel;   // 0x20
-    void* pSkinTexture;   // 0x28
+    BGSTextureSet* pSkinTexture;   // 0x28
     PartClonePointer spPartClone;   // 0x30
     HandleListHead kHandleList;   // 0x38
     WeaponGraphPointer spGraphManager;   // 0x40
@@ -3111,15 +3114,16 @@ extern __declspec(thread) unsigned ModelLoader_uiTextureLoadLevel;
 class QueuedReference : public QueuedFile {};
 struct BIPOBJECT {
   BGSObjectInstance parent;
-  void *modExtra;
+  BGSObjectInstanceExtra* modExtra;
   TESObjectARMA *armorAddon;
   TESModel *part;
   char objectState[0x30];
 };
+class NiNode;
 class BipedAnim {
 public:
   long refCount;
-  void *pRoot;
+  NiNode* pRoot;
   BIPOBJECT object[44], bufferedObjects[44];
   unsigned hActorRef;
   void QueueBipedParts(IO_TASK_PRIORITY aePriority, QueuedReference *apParent);
@@ -3308,6 +3312,7 @@ enum BIPED_OBJECT
     kBipedObjectCount = 44
 };
 
+class WeaponAnimationGraphManagerHolder;
 struct BIPOBJECT
 {
     uint64_t Parent_pObject;
@@ -3318,7 +3323,7 @@ struct BIPOBJECT
     uint64_t pSkinTexture;
     uint64_t spPartClone_m_pObject;
     uint64_t HandleList_pHead;
-    void* pAnimGraphHolder;
+    WeaponAnimationGraphManagerHolder* pAnimGraphHolder;
     uint64_t spHitEffect_m_pObject;
     uint64_t unk50;
 };
@@ -3393,6 +3398,7 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; 4a virtual functions, none of them used here)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -3417,7 +3423,7 @@ public:
     virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
     virtual void Virtual49();
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -3634,13 +3640,16 @@ class BGSObjectInstanceT : public BGSObjectInstance
 
 // src: PC_PDB_2019 (BIPOBJECT; 0x58 bytes)
 // src: modding-community layout (the part's model at 20, the attached 3D at 30)
+class BGSObjectInstanceExtra;
+class TESObjectARMA;
+class BGSTextureSet;
 struct BIPOBJECT
 {
     BGSObjectInstance parent;               // 00
-    void* modExtra;                         // 10
-    void* armorAddon;                       // 18
+    BGSObjectInstanceExtra* modExtra;                         // 10
+    TESObjectARMA* armorAddon;                       // 18
     TESModel* part;                         // 20
-    void* skinTexture;                      // 28
+    BGSTextureSet* skinTexture;                      // 28
     NiAVObject* partClone;                  // 30
     uint64_t HandleList_pHead;                         // 38
     uint64_t spObjectGraphManager_pPtr;                         // 40
@@ -3657,6 +3666,7 @@ enum BIPED_OBJECT
 };
 
 // src: PC_PDB_2019 (BipedAnim)
+class NiNode;
 class BipedAnim
 {
 public:
@@ -3667,7 +3677,7 @@ public:
     void SetBipedWeapon(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon, BGSEquipIndex aEquipIndex);
 
     long refCount;                                  // 00  BSIntrusiveRefCounted
-    void* pRoot;                                    // 08
+    NiNode* pRoot;                                    // 08
     BIPOBJECT object[44];                           // 10
     BIPOBJECT bufferedObjects[44];                  // f30
     BSPointerHandle<TESObjectREFR> hActorRef;       // 1e50
@@ -4247,10 +4257,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[2];
@@ -4347,18 +4358,22 @@ class BGSEquipIndex {
 public:
   unsigned index;
 };
+class BGSObjectInstanceExtra;
+class TESObjectARMA;
+class BGSTextureSet;
 struct BIPOBJECT {
   BGSObjectInstance parent;
-  void *modExtra;
-  void *armorAddon;
+  BGSObjectInstanceExtra* modExtra;
+  TESObjectARMA* armorAddon;
   TESModel *part;
-  void *skinTexture;
+  BGSTextureSet* skinTexture;
   char partData[0x28];
 };
+class NiNode;
 class BipedAnim {
 public:
   long refCount;
-  void *pRoot;
+  NiNode* pRoot;
   BIPOBJECT object[44], bufferedObjects[44];
   BSPointerHandle<TESObjectREFR> hActorRef;
   void RemovePart(BIPOBJECT *apObj, bool abQueue3DTasks);
@@ -6131,12 +6146,13 @@ public:
     virtual void unknown1c8();
 };
 
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
     BSFixedString m_kName;   // 0x10
     NiObject* m_spControllers;   // 0x18
-    void* pExtra;   // 0x20
+    NiExtraDataContainer* pExtra;   // 0x20
 };
 
 
@@ -6255,15 +6271,16 @@ public:
     unsigned char ucFlags;   // 0x2c
 };
 
+class TBO_InstanceData;
 struct BIPOBJECT
 {
     TESForm* pParent;   // 0x0
-    void* pInstanceData;   // 0x8
+    TBO_InstanceData* pInstanceData;   // 0x8
     TESForm* pPart;   // 0x10
     TESObjectARMA* pAddon;   // 0x18
     TESModel* pPartModel;   // 0x20
     NiAVObject* pPartClone;   // 0x28
-    void* pModExtra;   // 0x30
+    NiAVObject* pModExtra;   // 0x30
     void* pHitEffect;   // 0x38
     uint64_t spObjectGraphManager_pPtr;   // 0x40
     uint64_t spHitEffect_m_pObject;   // 0x48
@@ -7154,14 +7171,17 @@ extern const NiTransform NiTransform_IDENTITY;
 class NiObject : public NiRefObject {
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     BSFixedString m_name;
-    void* m_spControllers;
-    void* m_spExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_spExtra;
 };
 
 
+class NiCollisionObject;
 class NiAVObject : public NiObjectNET {
 public:
     virtual void GetRTTI();
@@ -7222,12 +7242,12 @@ public:
     virtual void OnVisible();
     virtual void HandleMissingAttachBone(NiAVObject* apBone, bool abWarn);
 
-    void* m_pkParent;
+    NiNode* m_pkParent;
     NiTransform m_local;
     NiTransform m_world;
     NiBound m_kWorldBound;
     NiTransform m_previousWorld;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     unsigned long long m_flags;
 };
 

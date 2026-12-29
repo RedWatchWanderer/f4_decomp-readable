@@ -230,9 +230,10 @@ inline unsigned short QWeaponAmmoCapacity(const BGSObjectInstanceT<TESObjectWEAP
 }
 
 // src: PDB 1.10.155 (struct AMMO_DATA in class TESAmmo: the members at their offsets)
+class BGSProjectile;
 struct AMMO_DATA
 {
-	void* pProjectile;
+	BGSProjectile* pProjectile;
 	unsigned int uiHealth;
 	union {
 		unsigned char cFlags;

@@ -58,11 +58,12 @@ public:
 
 extern "C" void fr2Assert(char const* file, int line);
 
+class _iobuf;
 class FutBinaryFileC
 {
     std::basic_string<char, std::char_traits<char>, std::allocator<char> > m_fname;
     std::basic_string<char, std::char_traits<char>, std::allocator<char> > fileId;
-    void* fptr;
+    _iobuf* fptr;
 public:
     FutBinaryFileC(std::basic_string<char, std::char_traits<char>, std::allocator<char> > const& a_fileId);
     virtual void vf();

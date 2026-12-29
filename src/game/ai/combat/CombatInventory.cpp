@@ -2336,6 +2336,8 @@ __forceinline void ArrayQuickSort(BSTArray<T, Allocator>& arArray, const F& arCo
 class CombatController;
 
 // src: PC_PDB_2019 CombatInventoryItem (the scoring slot is pure in the base; its name is reasoned)
+class TESForm;
+class TBO_InstanceData;
 class CombatInventoryItem : public NiRefObject
 {
 public:
@@ -2348,8 +2350,8 @@ public:
     virtual void GetEquipRange();
     virtual float CalculateScore(CombatController* apController) = 0;  // +0x48
 
-    void* pUnk10;
-    void* pUnk18;
+    TESForm* pUnk10;
+    TBO_InstanceData* pUnk18;
     float fScore;  // +0x20
 };
 
@@ -2516,10 +2518,11 @@ bool CombatInventory::AddItem(const BGSObjectInstance &arItem) {
 
 // @f4 0x141041930
 namespace ns_CombatInventory_AddInventoryItem {
+class TESFileArray;
 struct TESForm
 {
     const void* const* vtable;  // 00
-    void* sourceFiles;  // 08
+    TESFileArray* sourceFiles;  // 08
     uint32_t formFlags;  // 10
     uint32_t formID;  // 14
     uint16_t inGameFormFlags;  // 18
@@ -2609,11 +2612,12 @@ public:
     unsigned char ucType;     // +0x2cf
 };
 
+class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
     TESForm* pObject;
-    void* pInstanceData;
+    TBO_InstanceData* pInstanceData;
 };
 
 class BGSInventoryItem;
@@ -4550,10 +4554,11 @@ struct Element
 };
 
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     Element* data;    // 0x08
     uint32_t capacity;          // 0x10
 };
@@ -4673,10 +4678,11 @@ struct Element
 };
 
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     Element* data;    // 0x08
     uint32_t capacity;          // 0x10
 };
@@ -5614,9 +5620,10 @@ public:
     }
 };
 
+class TESForm;
 class BGSObjectInstance {
 public:
-    void* pObject;                                        // 0x00
+    TESForm* pObject;                                        // 0x00
     BSTSmartPointer<TBO_InstanceData> spInstanceData;     // 0x08
     BGSObjectInstance(BGSObjectInstance const&);
 };
@@ -6097,13 +6104,15 @@ class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 };
 
 // An object with its instance data.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (16 bytes)
+class TESForm;
+class TBO_InstanceData;
 class BGSObjectInstance {
 public:
     // BGSObjectInstance::SaveGame  // src: modding community (Buffout 4 PDB)
     void SaveGame(BGSSaveFormBuffer* buffer);
 
-    void* object;
-    void* instanceData;
+    TESForm* object;
+    TBO_InstanceData* instanceData;
 };
 
 // A hash table: object instances to counts.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,
@@ -6263,10 +6272,11 @@ struct InstanceData {
 };
 
 // src: modding community (BGSObjectInstance)
+class TESForm;
 class BGSObjectInstance {
 public:
     BGSObjectInstance(const BGSObjectInstance& other) throw();
-    void* object;
+    TESForm* object;
     InstanceData* instanceData;
 };
 
@@ -6292,9 +6302,10 @@ struct lambda_559f23a03c6176983d45b17483ca12e3 {
 };
 
 // src: PC_PDB_2019 (CombatInventory)
+class CombatController;
 class CombatInventory {
 public:
-    void* controller;
+    CombatController* controller;
     ItemArray arrays[7];
 
     int ForEachItem(const lambda_559f23a03c6176983d45b17483ca12e3& arFunctor) const;
@@ -6437,11 +6448,12 @@ struct SlotFunctor {
 struct ParentFunctor {
 };
 
+class ActorValueInfo;
 class BGSEquipSlot : public TESForm {
 public:
 	BSTArray<BGSEquipSlot*> ParentSlotA;
 	unsigned int uiFlags;
-	void* pConditionActorValue;
+	ActorValueInfo* pConditionActorValue;
 
 	BSContainer::ForEachResult BGSEquipSlot_ForEachSlot_lambda_b98759fa_lambda_ea74cc97(const ParentFunctor& arParent, const SlotFunctor& arFunctor) const;
 	BSContainer::ForEachResult ForEachSlot(const SlotFunctor& arFunctor) const;
@@ -7293,9 +7305,10 @@ int32_t SortedInsert_NiPointer_CombatInventoryItem(SortedArray* entries, const A
 // @f4 0x141049690
 namespace ns_BSScrapArray_CombatInventoryItem_ctor {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
 };
@@ -8168,10 +8181,11 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSObjectInstance, reduced)
+class TESForm;
 class BGSObjectInstance
 {
 public:
-    void* pObject;                      // 00
+    TESForm* pObject;                      // 00
     TBO_InstanceData* pInstanceData;    // 08
 };
 
@@ -8271,10 +8285,11 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSObjectInstance, reduced)
+class TESForm;
 class BGSObjectInstance
 {
 public:
-    void* pObject;                      // 00
+    TESForm* pObject;                      // 00
     TBO_InstanceData* pInstanceData;    // 08
 };
 
@@ -8865,10 +8880,11 @@ void* CombatEquippedItem_scalar_deleting_dtor(void** self, uint32_t flags) {
 // @f4 0x14104adb0
 namespace ns_BSTArray_CombatInventoryItem_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

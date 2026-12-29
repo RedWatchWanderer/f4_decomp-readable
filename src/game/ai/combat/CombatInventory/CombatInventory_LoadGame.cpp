@@ -125,12 +125,13 @@ public:
     static T* Load(LoadBuffer* apBuffer);
 };
 
+class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
     void LoadGame(BGSLoadFormBuffer* apBuffer);
     TESForm* pObject;
-    void* pInstanceData;
+    TBO_InstanceData* pInstanceData;
 };
 
 class CombatEquippedItem

@@ -511,6 +511,10 @@ public:
     bool CheckRange();
 };
 
+class CombatGroup;
+class CombatInventory;
+class CombatBlackboard;
+class TESCombatStyle;
 class CombatController
 {
 public:
@@ -526,10 +530,10 @@ public:
     uint64_t Map_pTable;
     uint64_t unk030;
     uint64_t unk038;
-    void* pCombatGroup;
+    CombatGroup* pCombatGroup;
     CombatState* pCombatState;
-    void* pCombatInventory;
-    void* pCombatBlackboard;
+    CombatInventory* pCombatInventory;
+    CombatBlackboard* pCombatBlackboard;
     CombatBehaviorController* pBehaviorController;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAttacker;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;
@@ -537,7 +541,7 @@ public:
     unsigned int eCurrentStance;
     unsigned int eDesiredStance;
     unsigned int unk07c;
-    void* pCurrentCombatStyle;
+    TESCombatStyle* pCurrentCombatStyle;
     AITimer UpdateTimer;
     float fLowMovementDelta;
     unsigned int unk094;
@@ -595,6 +599,7 @@ public:
     CombatController* pCombatController;
 };
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread
 {
 public:
@@ -630,8 +635,8 @@ public:
     CombatBehaviorThread* pContextThread;
     uint32_t uiContextIndex;
     uint32_t unk134;
-    void* pCurrentNode;
-    void* pPreviousNode;
+    CombatBehaviorTreeNode* pCurrentNode;
+    CombatBehaviorTreeNode* pPreviousNode;
     uint32_t eStatus;
     uint32_t eState;
     uint32_t uiFlags;
@@ -811,6 +816,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -821,7 +827,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };
@@ -856,6 +862,7 @@ public:
 
 
 // The context CombatBehaviorContextBow behaviors run in.  src: RTTI (name); layout src: reasoned (16 bytes)
+class CombatProjectileAimController;
 class CombatBehaviorContextBow : public CombatStaticBlackboard<ContextBlackboard> {
 public:
     CombatBehaviorContextBow() : object(0), index(-1) {}
@@ -865,7 +872,7 @@ public:
     // Nothing to do here for this context.  src: reasoned
     void Update() {}
 
-    void* object;  // src: reasoned (cleared by the constructor)
+    CombatProjectileAimController* object;  // src: reasoned (cleared by the constructor)
     int32_t index;  // src: reasoned (-1: none)
 };
 

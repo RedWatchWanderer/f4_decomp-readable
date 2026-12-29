@@ -193,10 +193,11 @@ struct SolutionPtr {
 class BSActorPathingMessage;
 extern void BSActorPathingMessage_ctor_BSPathManager(BSActorPathingMessage* self);
 extern void BSActorPathingMessage_dtor(BSActorPathingMessage* self);
+class BSPathingRequest;
 class BSActorPathingMessage {
 public:
     int eType;
-    void* requestData;
+    BSPathingRequest* requestData;
     BSPathingSolution* pSolution;
     BSActorPathingMessage() { BSActorPathingMessage_ctor_BSPathManager(this); }
     ~BSActorPathingMessage() { BSActorPathingMessage_dtor(this); }

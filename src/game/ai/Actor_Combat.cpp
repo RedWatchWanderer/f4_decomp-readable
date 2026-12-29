@@ -1518,13 +1518,15 @@ public:
 };
 
 // src: PC_PDB_2019 (class EquippedItem, 40 bytes, game/ai/aiprocess.h)
+class BGSEquipSlot;
+class EquippedItemData;
 class EquippedItem {
 public:
     BGSObjectInstance Item;
-    const void* pEquipSlot;
+    const BGSEquipSlot* pEquipSlot;
     uint32_t EquipIndex;
     uint32_t uiPad1c;
-    void* spData;
+    EquippedItemData* spData;
 };
 
 // src: PC_PDB_2019 (class BSTArray<EquippedItem,BSTArrayHeapAllocator>, 24 bytes)
@@ -1783,10 +1785,11 @@ struct CombatTarget {
     uint32_t flags;
 };
 
+class HighProcessData;
 class AIProcess {
 public:
     uint8_t pad00[0x10];
-    void* middleHigh;
+    HighProcessData* middleHigh;
     uint8_t pad18[0x40];
     CombatTarget* unk58;
 };
@@ -2901,9 +2904,10 @@ struct WeaponData
     int attackState;
 };
 
+class TESForm;
 struct EquippedWeapon
 {
-    void* form;
+    TESForm* form;
     InstanceData* instanceData;
     unsigned __int64 unk10;
     unsigned int unk18;
@@ -5485,6 +5489,7 @@ struct LocalEquippedWeaponData {
     volatile long refCount;
 };
 
+class BGSEquipSlot;
 struct EquippedWeapon {
     ~EquippedWeapon() throw() {
         LocalEquippedWeaponData* p = data;
@@ -5496,7 +5501,7 @@ struct EquippedWeapon {
         }
     }
     LocalBGSObjectInstance instance;
-    void* equipData;
+    BGSEquipSlot* equipData;
     unsigned int index;
     LocalEquippedWeaponData* data;
 };
@@ -7655,10 +7660,13 @@ struct WeaponTypeData {
     int iType;   // 0x38
 };
 
+class TESForm;
+class TBO_InstanceData;
+class BGSEquipSlot;
 struct EquippedWeapon {
-    void* pObject;          // 0x00
-    void* spInstanceData;   // 0x08
-    const void* pEquipSlot; // 0x10
+    TESForm* pObject;          // 0x00
+    TBO_InstanceData* spInstanceData;   // 0x08
+    const BGSEquipSlot* pEquipSlot; // 0x10
     unsigned int uiEquipIndex; // 0x18
     WeaponTypeData* pData;  // 0x20
 };
@@ -8249,14 +8257,17 @@ public:
     uint8_t GetEquipKind() const { return *(reinterpret_cast<const uint8_t*>(this) + 0x2cf); }
 };
 
+class TBO_InstanceData;
+class BGSEquipSlot;
+class EquippedItemData;
 struct EquippedItem
 {
     TESForm* object;
-    void* unk08;
-    void* unk10;
+    TBO_InstanceData* unk08;
+    BGSEquipSlot* unk10;
     BGSEquipIndex equipIndex;
     uint32_t unk1c;
-    void* unk20;
+    EquippedItemData* unk20;
 };
 
 struct EquippedItemArray : BSTArrayHeapAllocator, BSTArrayBase
@@ -8346,20 +8357,23 @@ struct BGSEquipIndex {
 
 extern uint32_t BGSEquipIndex_INVALID;
 
+class TBO_InstanceData;
 struct BGSObjectInstance {
     bool operator==(const BGSObjectInstance& arInstance) const {
         return pObject == arInstance.pObject && pInstanceData == arInstance.pInstanceData;
     }
 
     TESForm* pObject;
-    void* pInstanceData;
+    TBO_InstanceData* pInstanceData;
 };
 
+class BGSEquipSlot;
+class EquippedItemData;
 struct EquippedItem {
     BGSObjectInstance kItem;
-    const void* pEquipSlot;
+    const BGSEquipSlot* pEquipSlot;
     BGSEquipIndex kEquipIndex;
-    void* pData;
+    EquippedItemData* pData;
 };
 
 // The search of Actor::GetWeaponEquipIndex: stores the equip index of the item that holds the instance.
@@ -8778,11 +8792,13 @@ struct EquippedItemData
     uint32_t uiCategory;
 };
 
+class TBO_InstanceData;
+class BGSEquipSlot;
 struct EquippedItem
 {
     TESForm* pObject;
-    void* pInstanceData;
-    void* pEquipSlot;
+    TBO_InstanceData* pInstanceData;
+    BGSEquipSlot* pEquipSlot;
     uint32_t uiEquipIndex;
     uint32_t uiPad1C;
     EquippedItemData* pData;
@@ -9374,11 +9390,12 @@ struct KnowledgeArray
     uint32_t count;
 };
 
+class HighProcessData;
 class AIProcess
 {
 public:
     uint8_t pad00[0x10];
-    void* highProcess;
+    HighProcessData* highProcess;
 
     void ForEachActorKnowledge_lambda_affc49e4fbab7821860d2e1a9c33f52e();
 };
@@ -9475,13 +9492,14 @@ void __fastcall BGSObjectInstance_ctor_TESForm(Obj* obj, uint32_t a, uint32_t b)
 void __fastcall StopActorAttack_Actor_Combat(void* arg, uint32_t g, uint32_t bits);
 }
 
+class AIProcess;
 class Actor {
 public:
     uint64_t f000[0x130 / 8];
     uint32_t f130;
     uint32_t f134;
     uint64_t f138[(0x300 - 0x138) / 8];
-    void* proc;
+    AIProcess* proc;
 
     int __fastcall ForEachAttackState(void** arArg);
 };
@@ -9555,13 +9573,14 @@ void __fastcall BGSObjectInstance_ctor_TESForm(Obj* obj, uint32_t a, uint32_t b)
 int __fastcall Actor_Combat_lambda_7ef71a16_operator_call(void* arg, uint32_t bits, Obj* obj, uint32_t g);
 }
 
+class AIProcess;
 class Actor {
 public:
     uint64_t f000[0x130 / 8];
     uint32_t f130;
     uint32_t f134;
     uint64_t f138[(0x300 - 0x138) / 8];
-    void* proc;
+    AIProcess* proc;
 
     int __fastcall ForEachAttackState(void* arArg);
 };
@@ -12974,6 +12993,7 @@ public:
     bhkNPCollisionObject* GetPoseBound() const;
 };
 
+class BGSLocation;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
 public:
@@ -12991,7 +13011,7 @@ public:
     NiPoint3 EditorLocCoord;
     NiPoint3 EditorLocRot;
     TESForm* pEditorLocForm;
-    void* pEditorLocation;
+    BGSLocation* pEditorLocation;
     AIProcess* pCurrentProcess;
 };
 

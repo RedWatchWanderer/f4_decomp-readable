@@ -142,6 +142,7 @@ class BSMultiBoundRoom;
 class BSPortal;
 class BSPortalGraph;
 // src: CommonLibF4, RE/B/BSLight.h, BSShadowLight.h and BSShadowFrustumLight.h
+class NiTexture;
 class BSLight : public NiRefObject {
   public:
     virtual ~BSLight();
@@ -172,7 +173,7 @@ class BSLight : public NiRefObject {
     BSCullingProcess* cullingProcess;
     NiPointer<NiAVObject> spotConeGeometry;
     unsigned char unk150[8];
-    void* projectedTexture;
+    NiTexture* projectedTexture;
     unsigned char unk160[0x11];
     bool specialList, field172, portalStrict;
     unsigned char bShowDebugTexture;

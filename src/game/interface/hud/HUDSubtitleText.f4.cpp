@@ -263,7 +263,7 @@ public:
     BSGFxObject object;
 
 private:
-    void* displayState;
+    BSGFxDisplayObject* displayState;
     float width;
     float height;
 };

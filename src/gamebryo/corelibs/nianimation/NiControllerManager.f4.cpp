@@ -281,7 +281,7 @@ public:
     float m_fWeightedLastTime;
     float m_fScaledTime;
     NiObjectNET* m_pkTarget;
-    void* m_spNext;
+    NiTimeController* m_spNext;
 };
 
 template <class T>
@@ -650,6 +650,7 @@ public:
 
 class NiControllerManager;
 
+class NiTextKeyExtraData;
 class NiControllerSequence : public NiObject {
 public:
     static void CreateSequenceFromFile(const char* pcFilename, unsigned int uiIndex, NiPointer<NiControllerSequence>& spSequence);
@@ -671,7 +672,7 @@ public:
     void* m_pkInterpArray;
     void* m_pkIDTagArray;
     float m_fSeqWeight;
-    void* m_spTextKeys;
+    NiTextKeyExtraData* m_spTextKeys;
     int m_eCycleType;
     float m_fFrequency;
     float m_fBeginKeyTime;
@@ -701,7 +702,7 @@ public:
     float m_fWeightedLastTime;
     float m_fScaledTime;
     NiObjectNET* m_pkTarget;
-    void* m_spNext;
+    NiTimeController* m_spNext;
 };
 
 template <class T, class TAlloc>
@@ -1000,6 +1001,7 @@ public:
 class NiControllerManager;
 class NiStream;
 
+class NiTextKeyExtraData;
 class NiControllerSequence : public NiObject {
 public:
     static void CreateSequenceFromFile(const NiStream& kStream, unsigned int uiIndex, NiPointer<NiControllerSequence>& spSequence);
@@ -1021,7 +1023,7 @@ public:
     void* m_pkInterpArray;
     void* m_pkIDTagArray;
     float m_fSeqWeight;
-    void* m_spTextKeys;
+    NiTextKeyExtraData* m_spTextKeys;
     int m_eCycleType;
     float m_fFrequency;
     float m_fBeginKeyTime;
@@ -1051,7 +1053,7 @@ public:
     float m_fWeightedLastTime;
     float m_fScaledTime;
     NiObjectNET* m_pkTarget;
-    void* m_spNext;
+    NiTimeController* m_spNext;
 };
 
 template <class T, class TAlloc>
@@ -1350,6 +1352,7 @@ class NiControllerManager;
 template <class T>
 class NiTObjectArray;
 
+class NiTextKeyExtraData;
 class NiControllerSequence : public NiObject {
 public:
     static bool CreateAllSequencesFromFile(const char* pcFilename, NiTObjectArray<NiPointer<NiControllerSequence> >& kSequences);
@@ -1371,7 +1374,7 @@ public:
     void* m_pkInterpArray;
     void* m_pkIDTagArray;
     float m_fSeqWeight;
-    void* m_spTextKeys;
+    NiTextKeyExtraData* m_spTextKeys;
     int m_eCycleType;
     float m_fFrequency;
     float m_fBeginKeyTime;
@@ -1401,7 +1404,7 @@ public:
     float m_fWeightedLastTime;
     float m_fScaledTime;
     NiObjectNET* m_pkTarget;
-    void* m_spNext;
+    NiTimeController* m_spNext;
 };
 
 template <class T>
@@ -1740,6 +1743,7 @@ public:
 
 class NiControllerManager;
 
+class NiTextKeyExtraData;
 class NiControllerSequence : public NiObject {
 public:
     bool StoreTargets(NiAVObject* pkRoot);
@@ -1760,7 +1764,7 @@ public:
     void* m_pkInterpArray;
     void* m_pkIDTagArray;
     float m_fSeqWeight;
-    void* m_spTextKeys;
+    NiTextKeyExtraData* m_spTextKeys;
     int m_eCycleType;
     float m_fFrequency;
     float m_fBeginKeyTime;
@@ -1790,7 +1794,7 @@ public:
     float m_fWeightedLastTime;
     float m_fScaledTime;
     NiObjectNET* m_pkTarget;
-    void* m_spNext;
+    NiTimeController* m_spNext;
 };
 
 template <class T, class TAlloc>
@@ -2109,6 +2113,7 @@ public:
 
 class NiControllerManager;
 
+class NiTextKeyExtraData;
 class NiControllerSequence : public NiObject {
 public:
     void ClearTargets();
@@ -2120,7 +2125,7 @@ public:
     void* m_pkInterpArray;
     void* m_pkIDTagArray;
     float m_fSeqWeight;
-    void* m_spTextKeys;
+    NiTextKeyExtraData* m_spTextKeys;
     int m_eCycleType;
     float m_fFrequency;
     float m_fBeginKeyTime;
@@ -2198,7 +2203,7 @@ public:
     float m_fWeightedLastTime;
     float m_fScaledTime;
     NiObjectNET* m_pkTarget;
-    void* m_spNext;
+    NiTimeController* m_spNext;
 };
 
 template <class K>
@@ -2557,12 +2562,13 @@ public:
   NiTimeController *next;
   void NiTimeController_ProcessClone(NiCloningProcess &);
 };
+class BSAnimNoteListener;
 class NiControllerManager : public NiTimeController {
 public:
   NiTObjectArray<NiPointer<NiControllerSequence>> m_kSequenceArray;
   NiTObjectSet<NiControllerSequence *> m_kActiveSequences;
   char m_kStringMap[48];
-  void *pListener;
+  BSAnimNoteListener* pListener;
   bool m_bCumulative;
   NiTObjectSet<NiPointer<NiControllerSequence>> m_kTempBlendSeqs;
   NiPointer<NiAVObjectPalette> m_spObjectPalette;

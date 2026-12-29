@@ -97,11 +97,12 @@ bool MovementHandlerAgentStairsHelper_lambda_4b841932_operator_call(void* contex
 // @f4 0x140f3a890
 namespace ns_MovementHandlerAgentStairsHelper_ctor {
 // MovementHandlerAgentStairsHelper: primary vtable at +0, IMovementHandlerAgent interface vtable at +0x18.  src: RTTI
+class Actor;
 struct MovementHandlerAgentStairsHelper {
     const void* const* vtable;
     uint8_t unk08[0x10];
     const void* const* interfaceVtable;
-    void* pActor;
+    Actor* pActor;
 };
 
 // vtables of MovementHandlerAgentStairsHelper and of its IMovementHandlerAgent subobject (src: RTTI)
@@ -898,6 +899,7 @@ class MovementHandlerAgentStairsHelper;
 void MovementHandlerAgent_ctor(MovementHandlerAgentStairsHelper* helper) throw(); // base class constructor
 
 // src: RTTI
+class Actor;
 class MovementHandlerAgentStairsHelper
 {
 public:
@@ -911,7 +913,7 @@ public:
 
     uint8_t unk08[0x10];
     void*   settings; // 0x18
-    void*   stairs;   // 0x20
+    Actor*   stairs;   // 0x20
     uint64_t pRegisterInterface;
 };
 

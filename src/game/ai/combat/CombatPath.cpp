@@ -188,6 +188,7 @@ struct FloatPair
     }
 };
 
+class CombatPathController;
 class CombatPath
 {
 public:
@@ -197,7 +198,7 @@ public:
     PathTarget target;
     FloatPair unk20;
     FloatPair unk28;
-    void* spPathController_m_pObject;
+    CombatPathController* spPathController_m_pObject;
     uint32_t flags;
 
     CombatPath* CombatPath_ctor(TESObjectREFR* ref, CombatPathParams params);
@@ -949,6 +950,7 @@ protected:
     template <class E> bool NotifyInternal(const E& e);
 };
 
+class CombatPathController;
 class CombatPath {
 public:
     uint8_t base[0x10];
@@ -958,7 +960,7 @@ public:
     int eSpeed;
     uint32_t RetryTimer[2];
     uint32_t WaitTimer[2];
-    void* spPathController;
+    CombatPathController* spPathController;
     uint32_t Flags;
     void Pause();
 };
@@ -1112,6 +1114,7 @@ inline void ReleaseActor(Actor* p)
     }
 }
 
+class CombatPathController;
 class CombatPath
 {
 public:
@@ -1123,7 +1126,7 @@ public:
     int eLastState;
     int eSpeed;
     char pad20[0x10];
-    void* spPathController;
+    CombatPathController* spPathController;
     unsigned int Flags;
     char pad3c[4];
 };
@@ -1182,11 +1185,12 @@ struct HandleObject {
   virtual void Destroy();
   volatile long count;
 };
+class CombatController;
 struct Actor {
   char object[0x20];
   HandleObject reference;
   char pad30[0x328 - 0x30];
-  void *listener;             // 0x328
+  CombatController* listener;             // 0x328
 };
 struct OwnerRef {
   Actor *ptr;
@@ -2529,12 +2533,14 @@ bool CombatPath::StartRetryWaitTimer() {
 // @f4 0x1411dc0d0
 namespace ns_CombatPath_RestartInterruptedPath {
 
+class BSNavmeshInfo;
+class BSPathingCell;
 struct BSPathingLocation
 {
 	NiPoint3 location;
-	const void* navMesh;
+	const BSNavmeshInfo* navMesh;
 	const void* navMeshes;
-	void* cell;
+	BSPathingCell* cell;
 	unsigned short triangle;
 	unsigned char flags;
 	unsigned char clientData;
@@ -2950,9 +2956,10 @@ struct RefObj {
 // Receives combat events for an actor.
 struct CombatEventSource;
 
+class TESFileArray;
 struct Actor {
     void* m_pUnk00;               // +0x00
-    void* m_pUnk08;               // +0x08
+    TESFileArray* m_pUnk08;               // +0x08
     void* m_pUnk10;               // +0x10
     void* m_pUnk18;               // +0x18
     RefObj m_refObject;           // +0x20
@@ -3133,11 +3140,12 @@ struct BSTArray {
 };
 
 // A combat path request with several weighted goals.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class CombatPathingRequest;
 class CombatPathRequestWeightedMultiGoal {
 public:
     CombatPathRequestWeightedMultiGoal();
 
-    void* actor;
+    CombatPathingRequest* actor;
     BSTArray goals;
 };
 
@@ -3624,11 +3632,12 @@ struct BSTArray {
 };
 
 // A combat path request for an actor that hovers.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class CombatPathingRequest;
 class CombatPathRequestHover {
 public:
     CombatPathRequestHover();
 
-    void* actor;
+    CombatPathingRequest* actor;
     BSTArray goals;
 };
 
@@ -3829,8 +3838,9 @@ struct BSPathingGoal {
 struct DestinationArray_t : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
+class CombatPathingRequest;
 struct CombatPathRequestHover {
-    void* spRequest;
+    CombatPathingRequest* spRequest;
     DestinationArray_t DestinationArray;
 };
 
@@ -6572,6 +6582,7 @@ inline void PathSaveBuffer::WritePosition(float x, float y, float z)
     length = end;
 }
 
+class CombatPathController;
 struct CombatAnimatedPath
 {
     void* vtable;
@@ -6581,7 +6592,7 @@ struct CombatAnimatedPath
     void* pathingRequest;
     void* movementController;
     void* animation;
-    void* animationState;
+    CombatPathController* animationState;
     void* target;
     float positionX;
     float positionY;

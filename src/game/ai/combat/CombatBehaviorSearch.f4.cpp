@@ -542,11 +542,12 @@ public:
   unsigned Flags;
   CombatSearchLocation() : fTimeStamp(-FLT_MAX), Flags(0) {}
 };
+class CombatCluster;
 struct CombatMember {
   ActorHandle hActor;
   float fWeightedDPS, fCombatStrength;
   unsigned Flags;
-  void *spCluster;
+  CombatCluster* spCluster;
 };
 class BSPathingLOSGridMap {
 public:
@@ -632,9 +633,10 @@ public:
     }
   }
 };
+class CombatNavmeshSearch;
 class CombatPathingGoalPolicySearch {
 public:
-  void *pSearch;
+  CombatNavmeshSearch* pSearch;
   ActorHandle hActor;
   BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount>
       spLOSGridMap;
@@ -712,9 +714,10 @@ public:
   virtual void GetPathRequest();
   virtual BSPathingRequest *GetRequest();
 };
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyStandard {
-  void *search;
-  void *request;
+  CombatNavmeshSearch* search;
+  CombatPathingRequest* request;
   bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
   CombatPathingSearchPolicyStandard() : search(0), request(0) {
     bBackwardSearch = false;
@@ -2192,16 +2195,18 @@ public:
 };
 
 
+class BSPathingLOSGridMap;
+class BSPathingLOSMap;
 class CombatPathingGoalPolicySearch : public CombatPathingGoalPolicy {
 public:
   void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
 
   BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
-  void *spLOSGridMap;
+  BSPathingLOSGridMap* spLOSGridMap;
   BSTArray<NiPoint3, BSTArrayHeapAllocator> IgnoreLocationArray;
   NiPoint3 SearchLocation;
   NiPoint3 GoalLocation;
-  void *spLOSMap;
+  BSPathingLOSMap* spLOSMap;
 };
 
 // src: PC_PDB_2019 0x14119b7a0
@@ -3059,12 +3064,13 @@ struct CombatPathingSearchParams
     bool bFlag;
 };
 
+class CombatNavmeshSearch;
 class CombatPathingSearchPolicy
 {
 public:
     CombatPathingSearchPolicy() {}
     CombatPathingSearchPolicy(const CombatPathingSearchPolicy&) : pBase00(0) {}
-    void* pBase00;
+    CombatNavmeshSearch* pBase00;
 };
 
 class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy
@@ -3079,7 +3085,7 @@ public:
     {
     }
 
-    void* pUnk08;
+    CombatPathingRequest* pUnk08;
     CombatPathingSearchParams Params;
 };
 
@@ -3198,8 +3204,8 @@ public:
 
     void Setup(CombatNavmeshSearch* apSearch);
 
-    void* pTarget;
-    void* pRequestOwner;
+    CombatNavmeshSearch* pTarget;
+    CombatPathingRequest* pRequestOwner;
     unsigned short usRequestFlags;
     bool bAllowPartial;
     bool bIgnoreTarget;
@@ -3257,7 +3263,9 @@ template CombatNavmeshSearchInvestigate::CombatNavmeshSearchT(CombatPathBuilder*
 
 // @f4 0x1411a1eb0
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel {
-class CombatNavmeshSearch; class CombatNavmeshSearchNode; class BSFastNavmeshEdgeHandle;
+class CombatNavmeshSearch;
+class CombatNavmeshSearchNode;
+class BSFastNavmeshEdgeHandle;
 class CombatPathingRequest {
 public:
  bool QuerySearchFlag(CombatNavmeshSearch* search) const {
@@ -3378,7 +3386,9 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearch,CombatPathingSearchPolicyTunn
 
 // @f4 0x1411a2050
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel {
-class CombatNavmeshSearch; class CombatNavmeshSearchNode; class BSFastNavmeshEdgeHandle;
+class CombatNavmeshSearch;
+class CombatNavmeshSearchNode;
+class BSFastNavmeshEdgeHandle;
 class CombatPathingRequest {
 public:
  bool QuerySearchFlag(CombatNavmeshSearch* search) const {

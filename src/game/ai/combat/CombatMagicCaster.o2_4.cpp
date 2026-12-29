@@ -1161,6 +1161,7 @@ struct NiRefObject {
 
 struct VptrOverlay { void* vptr; };
 
+class MagicItem;
 struct CombatMagicCasterInvisibility : NiRefObject {
     CombatInventoryItemStaff* owner;
     void* data;

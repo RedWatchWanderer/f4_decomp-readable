@@ -317,6 +317,10 @@ namespace BSResource
 }
 
 
+class BSSoundMessage;
+class BSISoundCategory;
+class BSISoundOutputModel;
+class BSIAudioEffectChain;
 class BSGameSound
 {
 public:
@@ -347,12 +351,12 @@ public:
     NiPoint3 vBeamEnd;
     NiPoint3 BackupPosition;
     BSResource::ID File;
-    void* pQueuedMessagesHead;
-    void* pQueuedMessagesTail;
+    BSSoundMessage* pQueuedMessagesHead;
+    BSSoundMessage* pQueuedMessagesTail;
     BSTSmartPointer<BSAudioDataSrcBase> spSource;
-    const void* pCategory;
-    const void* pOutputModel;
-    const void* pEffectChain;
+    const BSISoundCategory* pCategory;
+    const BSISoundOutputModel* pOutputModel;
+    const BSIAudioEffectChain* pEffectChain;
     unsigned __int64 uiLastPositionSetTime;
     unsigned int uiSoundID;
     unsigned int uiSoundTypeFlags;
@@ -406,6 +410,8 @@ struct BSAudioInitStorage
     void* pReserved[10];
 };
 
+class SoundMessageStack;
+class BSAudioManagerThread;
 class BSAudioManager
 {
 public:
@@ -419,8 +425,8 @@ public:
     int iMessageListIndex;
     int iMessageProcessingListIndex;
     void* pMessages[2];
-    void* pFreeMessages;
-    void* pGarbageMessages;
+    SoundMessageStack* pFreeMessages;
+    SoundMessageStack* pGarbageMessages;
     ScatterTableStorage SoundMap;
     ScatterTableStorage SoundStateMap;
     ScatterTableStorage MovingRefrMap;
@@ -432,7 +438,7 @@ public:
     BSTList<BSGameSound*, BSTListHeapAllocator> CachedSoundList;
     unsigned int uiCurrentCacheSize;
     unsigned int uiAudioThreadID;
-    void* pUpdateThread;
+    BSAudioManagerThread* pUpdateThread;
     unsigned int uiAudioThreadSleepTime;
     unsigned int uiAudioHWThread;
     BSAudioInitStorage InitSettings;

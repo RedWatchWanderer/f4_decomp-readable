@@ -93,6 +93,10 @@ inline float FloorFloat(float afValue)
 }
 
 // src: PC_PDB_2019 (TES, reduced)
+class GridCellArray;
+class NiNode;
+class NiDirectionalLight;
+class NiFogProperty;
 class TES
 {
 public:
@@ -100,12 +104,12 @@ public:
 
     void* pSinks[2];                // 00 BSTEventSink<StreamOpenedEvent>, BSTEventSink<PositionPlayerEvent>
     void* pGridDistantA;            // 10
-    void* pGridCellA;               // 18
-    void* pObjRoot;                 // 20
-    void* pLODLandRoot;             // 28
-    void* pObjLODWaterRoot;         // 30
-    void* pObjLight;                // 38
-    void* pObjFog;                  // 40
+    GridCellArray* pGridCellA;               // 18
+    NiNode* pObjRoot;                 // 20
+    NiNode* pLODLandRoot;             // 28
+    NiNode* pObjLODWaterRoot;         // 30
+    NiDirectionalLight* pObjLight;                // 38
+    NiFogProperty* pObjFog;                  // 40
     int iCurrentGridX;              // 48
     int iCurrentGridY;              // 4c
     int iCurrentQueuedX;            // 50
@@ -401,6 +405,10 @@ void GridCellArray_EnableQueuedCellAttachDetach(void*, bool);
 void TESObjectLAND_ClearLandShaderBuffers();
 void Sky_SetWetnessEnvMap(void*, const BSFixedString&);
 
+class NiDirectionalLight;
+class NiFogProperty;
+class TESRegion;
+class ImageSpaceModifierInstance;
 struct TES
 {
     void* __restrict base0;
@@ -408,10 +416,10 @@ struct TES
     void* pGridDistantA;
     GridCellArray* __restrict pGridCellA;
     NiNode* pObjRoot;
-    void* pLODLandRoot;
-    void* pObjLODWaterRoot;
-    void* pObjLight;
-    void* pObjFog;
+    NiNode* pLODLandRoot;
+    NiNode* pObjLODWaterRoot;
+    NiDirectionalLight* pObjLight;
+    NiFogProperty* pObjFog;
     int iCurrentGridX;
     int iCurrentGridY;
     int iCurrentQueuedX;
@@ -425,9 +433,9 @@ struct TES
     int iSaveGridY;
     void* __restrict pfnTACCallbackFunc;
     void* __restrict pTACCallbackData;
-    void* pTACRegionFilter;
+    TESRegion* pTACRegionFilter;
     Sky* pSky;
-    void* listActiveImageSpaceModifiers0;
+    ImageSpaceModifierInstance* listActiveImageSpaceModifiers0;
     void* listActiveImageSpaceModifiers1;
     unsigned int iTotalToLoad;
     unsigned int iLoaded;

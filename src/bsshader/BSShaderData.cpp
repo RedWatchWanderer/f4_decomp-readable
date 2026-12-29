@@ -388,14 +388,16 @@ struct SceneShape {
   unsigned char sceneObject[0x100];
   unsigned __int64 flags;
 };
+class NiColorA;
 struct NiTriShapeData {
   unsigned char geometry[0x40];
-  void *colors;
+  NiColorA* colors;
 };
+class NiSkinInstance;
 struct NiTriShape : SceneShape {
   unsigned char geometryState[0x20];
   NiTriShapeData *data;
-  void *skin;
+  NiSkinInstance* skin;
 };
 struct BSTriShape : SceneShape {
   unsigned char geometryState[0x30];

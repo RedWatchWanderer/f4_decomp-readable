@@ -183,7 +183,7 @@ struct hknpBody
 {
     hkTransformf m_transform;
     unsigned m_flags, m_collisionFilterInfo;
-    const void *m_shape;
+    const hknpShape* m_shape;
     hkAabb16 m_aabb;
     hknpBodyId m_id;
 };
@@ -234,9 +234,10 @@ struct hknpShapeTagCodec : hkReferencedObject
                         const hknpShape *root, const hknpShape *parent, unsigned key, const hknpShape *child,
                         hknpQueryFilterData *data) const;
 };
+class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext
 {
-    const void *m_dispatcher;
+    const hknpCollisionQueryDispatcherBase* m_dispatcher;
     const hknpShapeTagCodec *m_shapeTagCodec;
 };
 struct hknpAabbQuery
@@ -259,13 +260,14 @@ template <class T> class hkBlockStream
   public:
     class Writer;
 };
+class hkRefCountedProperties;
 struct hknpShape : hkReferencedObject
 {
     unsigned short m_flags;
     unsigned char m_numShapeKeyBits, m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void *m_properties;
+    hkRefCountedProperties* m_properties;
     struct SdfQuery;
     struct SdfContactPoint;
     struct GetShapeKeysConfig;

@@ -1531,6 +1531,7 @@ private:
 };
 
 // The pathing location the center resolves to (the PDB's layout; the kit header declares no methods)
+class BSNavmeshInfo;
 class BSPathingLocation
 {
 public:
@@ -1538,9 +1539,9 @@ public:
     ~BSPathingLocation();
 
     NiPoint3 Location;
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     unsigned short usTriangle;
     unsigned char uiFlags;
     unsigned char uiClientData;
@@ -1872,6 +1873,8 @@ inline BSContainer::ForEachResult BSTArray_ForEach(BSTArray<T, Alloc>& arArray, 
     return BSContainer::kContinue;
 }
 
+class CombatBlackboard;
+class BSPathingLOSGridMap;
 class CombatGroup
 {
 public:
@@ -1887,7 +1890,7 @@ public:
     AITimer UpdateTimer;
     AITimer CombatMusicUpdateTimer;
     AITimer StealthPointUpdateTimer;
-    void* pCombatBlackboard;
+    CombatBlackboard* pCombatBlackboard;
     float fMemberTotalHealth;
     float fMemberWeightedDPS;
     float fMemberCombatStrength;
@@ -1895,7 +1898,7 @@ public:
     float fTargetWeightedDPS;
     float fTargetCombatStrength;
     uint32_t uiSearchCount;
-    void* spPathingLOSGridMap;
+    BSPathingLOSGridMap* spPathingLOSGridMap;
     AITimer SearchUpdateTimer;
     AITimer SearchAreaUpdateTimer;
     AITimeStamp fSearchStartedTimeStamp;

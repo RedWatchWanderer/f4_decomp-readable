@@ -2051,11 +2051,12 @@ struct MiddleHighProcessData {
     BSTSmallArray<SubgraphHandle, 2> pendingSubgraphs;
 };
 
+class MiddleLowProcessData;
 class AIProcess {
 public:
     void ClearSubGraphs(const Actor& actor, bool releaseAssets);
 
-    void* high;
+    MiddleLowProcessData* high;
     MiddleHighProcessData* middleHigh;
 };
 
@@ -2789,12 +2790,13 @@ class PlayerCharacter;
 extern Actor* TESObjectREFR_pPlayerRefr;   // PlayerCharacter::Singleton
 extern TES* tes_2;     // TES singleton
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
     bool RequestLoadAnimationsForWeaponChange(Actor& arActor);
 
-    void* pMiddleLow;                      // 00
+    MiddleLowProcessData* pMiddleLow;                      // 00
     MiddleHighProcessData* pMiddleHigh;    // 08
 };
 
@@ -4241,13 +4243,15 @@ public:
     ActorHandleArray SpokenToActors;    // 0x78
 };
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess
 {
 public:
     void AddSpokenToActor(ActorHandle ahActor);
 
-    void* pMiddleLow;               // 0x00
-    void* pMiddleHigh;              // 0x08
+    MiddleLowProcessData* pMiddleLow;               // 0x00
+    MiddleHighProcessData* pMiddleHigh;              // 0x08
     HighProcessData* pHigh;         // 0x10
 };
 
@@ -8560,9 +8564,10 @@ struct __declspec(align(8)) MiddleHighProcessData
     bool bUsingPathingFaceTargetWhileTrackingOutOfRange;
 };
 
+class MiddleLowProcessData;
 struct AIProcess
 {
-    void *pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData *pMiddleHigh;
 
     void DisableLookAt(Actor *arActor);  // src: PDB 1.10.155
@@ -10238,9 +10243,28 @@ struct MiddleLowProcessData {
     int32_t hourPackageEvaluated;
 };
 
+class bhkNPCollisionObject;
+class NiNode;
+class NiAVObject;
+class BSFaceGenNiNode;
+class BSLightingShaderProperty;
+class QueuedItem;
+class HitData;
+class DeferredHideLimb;
+class BSAnimationGraphManager;
+class BSAnimationGraphVariableCache;
+class IAnimationStanceData;
+class TESIdleForm;
+class BSFaceGenAnimationData;
+class MagicItem;
+class TESObjectWEAP;
+class bhkCharacterController;
+class bhkRagdollPenetrationUtil;
+class QueuedFile;
+class AIPerkData;
 struct MiddleHighProcessData {
     ProcessComponent<0x58> inventoryEventSource;
-    void* poseBound;
+    bhkNPCollisionObject* poseBound;
     ProcessComponent<0x30> runOncePackage;
     ProcessArray<uint32_t> deadDetectList;
     ReferenceList refListChairBed;
@@ -10254,18 +10278,18 @@ struct MiddleHighProcessData {
     void* animResponse;
     ProcessComponent<0x18> commandedActors;
     void* damageRootNode[26];
-    void* weaponBone;
-    void* headNode;
-    void* torsoNode;
-    void* faceTargetSourceNode;
-    void* faceNodeSkinned;
-    void* lightingProperty;
-    void* listItemstoEquipUnequip;
-    void* lastHitData;
-    void* headDeferredHideLimb;
+    NiNode* weaponBone;
+    NiAVObject* headNode;
+    NiAVObject* torsoNode;
+    NiAVObject* faceTargetSourceNode;
+    BSFaceGenNiNode* faceNodeSkinned;
+    BSLightingShaderProperty* lightingProperty;
+    QueuedItem* listItemstoEquipUnequip;
+    HitData* lastHitData;
+    DeferredHideLimb* headDeferredHideLimb;
     ProcessComponent<0x20> activeEffects;
-    void* animationGraphManager;
-    void* animationVariableCache;
+    BSAnimationGraphManager* animationGraphManager;
+    BSAnimationGraphVariableCache* animationVariableCache;
     ProcessComponent<0x18> subGraphIdleManagerRoots;
     ProcessComponent<0x8> equippedItemsLock;
     ProcessArray<EquippedItem> equippedItems;
@@ -10275,23 +10299,23 @@ struct MiddleHighProcessData {
     ProcessComponent<0x20> requestedDefaultSubGraphID;
     ProcessComponent<0x20> currentWeaponSubGraphID;
     ProcessComponent<0x20> requestedWeaponSubGraphID;
-    void* stanceData;
+    IAnimationStanceData* stanceData;
     ProcessComponent<0x18> nodeLocationArray;
     float stanceHeightArray[6][2];
     float headHeightOffset;
     uint32_t currentFurniture;
     uint32_t occupiedFurniture;
-    void* currentIdle;
+    TESIdleForm* currentIdle;
     uint32_t commandingActor;
-    void* furnitureIdle;
-    void* faceAnimationData;
-    void* currentPackageSpell;
-    void* lastBoundWeapon;
-    void* charController;
-    void* penetrationDetectUtil;
-    void* bodyPartPreload;
-    void* lastIdlePlayed;
-    void* perkData;
+    TESIdleForm* furnitureIdle;
+    BSFaceGenAnimationData* faceAnimationData;
+    MagicItem* currentPackageSpell;
+    TESObjectWEAP* lastBoundWeapon;
+    bhkCharacterController* charController;
+    bhkRagdollPenetrationUtil* penetrationDetectUtil;
+    QueuedFile* bodyPartPreload;
+    TESIdleForm* lastIdlePlayed;
+    AIPerkData* perkData;
     Point3 lookAtLocation;
     float pursueTimer;
     float furnitureAngle;
@@ -10363,12 +10387,26 @@ struct MiddleHighProcessData {
     bool usingPathingFaceTargetWhileTrackingOutOfRange;
 };
 
+class TESShout;
+class IAIWorldLocation;
+class TESObjectREFR;
+class BSNavmesh;
+class BGSSoundOutput;
+class TESTopicInfo;
+class TESPackage;
+class DialogueItem;
+class ActorValueInfo;
+class NiBillboardNode;
+class DetectionEvent;
+class PathingRequest;
+class Crime;
+class TESForm;
 struct HighProcessData {
     ProcessComponent<0x8> nonMorphChannelsInstance;
     GunState gunState;
     ProcessComponent<0x20> replayDelay;
     uint32_t voiceState;
-    void* currentShout;
+    TESShout* currentShout;
     uint32_t currentShoutVariation;
     float voiceTimeElapsed;
     float voiceRecoveryTime;
@@ -10377,7 +10415,7 @@ struct HighProcessData {
     float staminaRegenDelay;
     float apRegenDelay;
     float radsRegenDelay;
-    void* sandBoxLocation;
+    IAIWorldLocation* sandBoxLocation;
     ProcessComponent<0x18> lastSpokenToArray;
     ProcessComponent<0x38> animSequencer;
     Point3 pathingCurrentMovementSpeed;
@@ -10398,7 +10436,7 @@ struct HighProcessData {
     ProcessComponent<0x80> currentMovementType;
     uint32_t fadeState;
     float fadeAlpha;
-    void* teleportFadeRef;
+    TESObjectREFR* teleportFadeRef;
     float elevatorFadeTimer;
     uint32_t headTrackingTargets[6];
     bool headTrackingTargetFlags[6];
@@ -10410,7 +10448,7 @@ struct HighProcessData {
     uint32_t lastTarget;
     uint32_t pathLookAtTarget;
     ProcessComponent<0x30> cachedPathingLocation;
-    void* cachedPathingLocationNavmesh;
+    BSNavmesh* cachedPathingLocationNavmesh;
     ProcessComponent<0x8> cachedPathingLocationLock;
     float prevTailPitchChange;
     float cachedActorHeight;
@@ -10427,7 +10465,7 @@ struct HighProcessData {
     ProcessArray<void*> queueofGreetingsArray;
     AttackData* attackData;
     Point3 locationOffsetByWaterPoint;
-    void* outputModel;
+    BGSSoundOutput* outputModel;
     uint32_t activateTopicID;
     float distanceSqFromPlayer;
     Point3 deathForceDirection;
@@ -10445,7 +10483,7 @@ struct HighProcessData {
     float procedureEvalTimer;
     float checkToTalkTimer;
     uint32_t randomEventID;
-    void* node;
+    NiNode* node;
     float delayTimer;
     float distanceMoved;
     float turnTime;
@@ -10465,20 +10503,20 @@ struct HighProcessData {
     float dyingTimer;
     float awarePlayerTimer;
     float helloTimer;
-    void* lastGreeting;
-    void* nextGreeting;
-    void* idleToPlay;
-    void* talkIdle;
+    TESTopicInfo* lastGreeting;
+    TESTopicInfo* nextGreeting;
+    TESIdleForm* idleToPlay;
+    TESIdleForm* talkIdle;
     FixedString loadingDynamicIdleFilename;
     uint32_t idleTarget;
-    void* commandPackage;
-    void* greetTopic;
+    TESPackage* commandPackage;
+    DialogueItem* greetTopic;
     uint32_t dialogTarget;
     void* faceGenGeomHandle;
     float scriptPackageEndTime;
-    void* lastCrippleValue;
+    ActorValueInfo* lastCrippleValue;
     float healthBarAlphaValue;
-    void* healthBarNode;
+    NiBillboardNode* healthBarNode;
     float actorHealthPercentage;
     float healthBarEmittanceValue;
     int32_t numberGuardsPursuing;
@@ -10494,10 +10532,10 @@ struct HighProcessData {
     float lipTime;
     float activateDoorFailedTimer;
     uint32_t detectionCounter;
-    void* actorsGeneratedDetectionEvent;
+    DetectionEvent* actorsGeneratedDetectionEvent;
     void* detectionListener;
     Timer updateDetectionTimer;
-    void* pathingRequest;
+    PathingRequest* pathingRequest;
     ProcessComponent<0x18> queuedActions;
     ProcessComponent<0x18> queuedAdjustments;
     ProcessComponent<0x18> lastQueuedAdjustments;
@@ -10509,12 +10547,12 @@ struct HighProcessData {
     float holdFaceTimer;
     float tryTalkIdleTimer;
     uint16_t tryTalk;
-    void* crimeToReactTo;
+    Crime* crimeToReactTo;
     uint8_t lastTurnDir;
     uint8_t lastTurn;
     uint8_t tracerCounter;
     uint32_t commandType;
-    void* retrieveTarget;
+    TESForm* retrieveTarget;
     uint32_t queuedDialogueTarget;
     bool processGreetSayTo;
     bool checkDeadTalk;
@@ -10570,6 +10608,10 @@ struct HighProcessData {
     bool pathingRequestQuickTurn;
 };
 
+class CachedValues;
+class ObjectstoAcquire;
+class TESBoundObject;
+class BGSListForm;
 struct AIProcess {
     MiddleLowProcessData* middleLow;
     MiddleHighProcessData* middleHigh;
@@ -10578,22 +10620,22 @@ struct AIProcess {
     float hourLastProcessed;
     float timeAdjustmentsMade;
     uint32_t dateLastProcessed;
-    void* cachedValues;
+    CachedValues* cachedValues;
     int32_t numberItemsActivate;
     ReferenceList objectList;
     ReferenceList genericLocationsList;
-    void* acquireObject;
-    void* savedAcquireObject;
+    ObjectstoAcquire* acquireObject;
+    ObjectstoAcquire* savedAcquireObject;
     float essentialDownTimer;
     float deathTime;
     float trackedDamage;
-    void* itemBeingUsed;
+    TESBoundObject* itemBeingUsed;
     Timer combatDelayTimer;
     uint32_t followTarget;
     uint32_t target;
     uint32_t genericLocation;
     uint32_t genericSecondLocation;
-    void* targetFormList;
+    BGSListForm* targetFormList;
     uint32_t currentSpeakingTopicID;
     uint32_t patrolLocation;
     uint32_t idleTarget;
@@ -12133,14 +12175,16 @@ struct RefCountBlock {
     virtual void release();
 };
 
+class MiddleLowProcessData;
+class HighProcessData;
 class AIProcess {
 public:
     void StartNewPackage(Actor* apActor, TESPackage* apPack);
 
 private:
-    void* pMiddleLow;              // +0x00
+    MiddleLowProcessData* pMiddleLow;              // +0x00
     MiddleHighProcessData* pMiddleHigh; // +0x08
-    void* pHigh;                   // +0x10
+    HighProcessData* pHigh;                   // +0x10
 };
 
 extern "C" {
@@ -13272,13 +13316,14 @@ class MiddleHighProcessData;
 
 void SetHeadTrackTargetActorsOnly(HighProcessData* apHigh, MiddleHighProcessData* apMiddleHigh, Actor* apActor, uint32_t auiFlag, TESObjectREFR* apRef, BSFaceGenAnimationData* apFaceData);
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
     BSFaceGenAnimationData* GetFaceAnimationData(Actor& akActor);
     void SetActionHeadTrackTarget(Actor* apForActor, TESObjectREFR* apRef);
 
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;
 };
@@ -13741,10 +13786,12 @@ struct HighProcessData
     float fDetectionModifierTimer; // 0x48c  // src: PDB 1.10.155
 };
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 struct AIProcess
 {
-    void* pMiddleLow;       // 0x0   // src: PDB 1.10.155
-    void* pMiddleHigh;      // 0x8   // src: PDB 1.10.155
+    MiddleLowProcessData* pMiddleLow;       // 0x0   // src: PDB 1.10.155
+    MiddleHighProcessData* pMiddleHigh;      // 0x8   // src: PDB 1.10.155
     HighProcessData* pHigh; // 0x10  // src: PDB 1.10.155
 
     float GetDetectionModifierTimer(); // src: PDB 1.10.155
@@ -13821,7 +13868,7 @@ public:
     BSFaceGenAnimationData* GetFaceAnimationData(Actor& actor);
 
 private:
-    void* processData;
+    MiddleLowProcessData* processData;
     MiddleLowProcessData* middleLow;
     MiddleHighProcessData* middleHigh;
 };
@@ -15809,6 +15856,9 @@ struct MaxSpeeds {
 }  // namespace Movement
 
 // The high-detail process data; only the cached movement type name (+0x1A0) and speeds (+0x1A8) are read here.
+class TESShout;
+class IAIWorldLocation;
+class MagicItem;
 class HighProcessData {
 public:
     void* pUnknown000;
@@ -15820,12 +15870,12 @@ public:
     void* pUnknown030;
     void* pUnknown038;
     void* pUnknown040;
-    void* pUnknown048;
+    TESShout* pUnknown048;
     void* pUnknown050;
     void* pUnknown058;
     void* pUnknown060;
     void* pUnknown068;
-    void* pUnknown070;
+    IAIWorldLocation* pUnknown070;
     void* pUnknown078;
     void* pUnknown080;
     void* pUnknown088;
@@ -15860,7 +15910,7 @@ public:
     void* pUnknown170;
     void* pUnknown178;
     void* pUnknown180;
-    void* pUnknown188;
+    MagicItem* pUnknown188;
     void* pUnknown190;
     void* pUnknown198;
     BSFixedString CachedMovementTypeName;
@@ -16252,10 +16302,12 @@ struct HighProcessData
     unsigned int uiRandomEventID; // src: PDB 1.10.155
 };
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 struct AIProcess
 {
-    void* pMiddleLow;        // src: PDB 1.10.155
-    void* pMiddleHigh;       // src: PDB 1.10.155
+    MiddleLowProcessData* pMiddleLow;        // src: PDB 1.10.155
+    MiddleHighProcessData* pMiddleHigh;       // src: PDB 1.10.155
     HighProcessData* pHigh;  // src: PDB 1.10.155
 };
 
@@ -18663,10 +18715,12 @@ struct HighProcessData {
     bool bPathingDataDirty;
 };
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess {
 public:
-    void* pMiddleLow;
-    void* pMiddleHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;
     void SetDesiredPathingDataFromMovementController(const Actor& arActor);
 };
@@ -18756,10 +18810,12 @@ struct HighProcessData
     NiPoint3 PathingCurrentMovementSpeed;
 };
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 struct AIProcess
 {
-    void* pMiddleLow;
-    void* pMiddleHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;
 };
 
@@ -19245,10 +19301,11 @@ public:
     bool bEndonSceneEnd;                    // 3a
 };
 
+class TESTopic;
 struct DialogueItem
 {
     char pad00[0x20];
-    void* pTopic;   // 20
+    TESTopic* pTopic;   // 20
 };
 
 // The high-process data the voice code touches.
@@ -19268,13 +19325,15 @@ struct HighProcessData
 };
 
 // The process data the voice code reads (layout as in AIProcess.h; declared here for the member function).
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess
 {
 public:
     void PlayVoiceFile(DialogueResponse* apResponse, Actor* apActor, BGSSoundOutput* apOutputModel, bool abPCapcall);
 
-    void* pMiddleLow;          // 00
-    void* pMiddleHigh;         // 08
+    MiddleLowProcessData* pMiddleLow;          // 00
+    MiddleHighProcessData* pMiddleHigh;         // 08
     HighProcessData* pHigh;    // 10
     char pad18[0xd0];
 };
@@ -20311,7 +20370,7 @@ public:
   char state[0x3e4];
   float fIdleTimer;
   char idleSettings[0x410 - 0x3e8];
-  void *pIdleToPlay;
+  TESIdleForm* pIdleToPlay;
   char fileData[8];
   BSFixedString LoadingDynamicIdleFilename;
   unsigned hIdleTarget;
@@ -20981,11 +21040,13 @@ struct HighProcessData  // src: PDB 1.10.155
     unsigned char bIgnoreGreetDead;
 };
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess  // src: PC_PDB_2019 0x140e5c830
 {
 public:
-    void* pMiddleLow;  // src: PDB 1.10.155
-    void* pMiddleHigh;  // src: PDB 1.10.155
+    MiddleLowProcessData* pMiddleLow;  // src: PDB 1.10.155
+    MiddleHighProcessData* pMiddleHigh;  // src: PDB 1.10.155
     HighProcessData* pHigh;  // src: PDB 1.10.155
     unsigned char pad18[0xbc - 0x18];
     unsigned int hTarget;  // src: PDB 1.10.155

@@ -885,6 +885,7 @@ public:
 
 // src: PC_PDB_2019 layout of CombatGroup (296 bytes, no vtable) as far as this function reads it.  The three element
 // arrays and the smart pointer before the blackboard are declared by offset.
+class CombatGroupDetectionListener;
 class CombatGroup
 {
 public:
@@ -896,7 +897,7 @@ public:
     void* MemberArray_pBuffer;                        // +0x20: MemberArray, a BSTArray<CombatMember, BSTArrayHeapAllocator>
     void* m28;                        // +0x28
     void* m30;                        // +0x30
-    void* spDetectionListener_m_pObject;                        // +0x38: spDetectionListener, a NiPointer<CombatGroupDetectionListener>
+    CombatGroupDetectionListener* spDetectionListener_m_pObject;                        // +0x38: spDetectionListener, a NiPointer<CombatGroupDetectionListener>
     void* ClusterArray_pBuffer;                        // +0x40: ClusterArray, a BSTArray<NiPointer<CombatCluster>, BSTArrayHeapAllocator>
     void* m48;                        // +0x48
     void* m50;                        // +0x50
@@ -909,6 +910,8 @@ public:
 
 // src: PC_PDB_2019 layout of CombatController (400 bytes, no vtable) as far as this function reads it.  Its first 64
 // bytes are the base CombatEventSource, declared by offset: none of its members is read here.
+class CombatState;
+class CombatInventory;
 class CombatController
 {
 public:
@@ -921,8 +924,8 @@ public:
     void* m30;                        // +0x30
     void* m38;                        // +0x38
     CombatGroup* pCombatGroup;        // +0x40
-    void* pCombatState;               // +0x48: CombatState*, not read here
-    void* pCombatInventory;           // +0x50: CombatInventory*, not read here
+    CombatState* pCombatState;               // +0x48: CombatState*, not read here
+    CombatInventory* pCombatInventory;           // +0x50: CombatInventory*, not read here
     CombatBlackboard* pCombatBlackboard;   // +0x58
 };
 

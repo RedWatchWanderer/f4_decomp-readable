@@ -7079,8 +7079,9 @@ extern "C" long _InterlockedIncrement(volatile long* addend);
 
 
 // src: PDB 1.10.155
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyFindCover {
-    void* pSearch;
+    CombatNavmeshSearch* pSearch;
     RefCounted* spCoverSearch;
 };
 
@@ -11905,7 +11906,7 @@ class CombatPathingGoalPolicyRetreat
 public:
     float GetHeuristic(const CombatNavmeshSearchNode& arNode);
 
-    void* pSearch;  // +0x00
+    CombatNavmeshSearch* pSearch;  // +0x00
 };
 
 class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicyRetreat
@@ -11917,7 +11918,7 @@ class CombatPathingSearchPolicyStandard
 public:
     unsigned int GetNodeKey(const CombatNavmeshSearchNode& arNode) const { return arNode.QKey(); }
 
-    void* pSearch;    // +0x00
+    CombatNavmeshSearch* pSearch;    // +0x00
     float fCostMult;  // +0x08
 };
 
@@ -12097,7 +12098,7 @@ class CombatPathingGoalPolicyRetreat
 public:
     float GetHeuristic(const CombatNavmeshSearchNode& arNode);
 
-    void* pSearch;  // +0x00
+    CombatNavmeshSearch* pSearch;  // +0x00
 };
 
 class CombatPathingGoalPolicyFlee : public CombatPathingGoalPolicyRetreat
@@ -12109,7 +12110,7 @@ class CombatPathingSearchPolicyStandard
 public:
     unsigned int GetNodeKey(const CombatNavmeshSearchNode& arNode) const { return arNode.QKey(); }
 
-    void* pSearch;    // +0x00
+    CombatNavmeshSearch* pSearch;    // +0x00
     float fCostMult;  // +0x08
 };
 
@@ -12563,6 +12564,7 @@ class CombatPathingGoalPolicyFlee
 
 
 
+class CombatPathController;
 class CombatPath : public NiRefObject
 {
 public:
@@ -12587,7 +12589,7 @@ public:
     struct Field10 { uint32_t value; Field10() : value(0) {} } field10;
     uint32_t pad14[3];
     float bounds[4];
-    void* spPathController_m_pObject;
+    CombatPathController* spPathController_m_pObject;
     uint32_t Flags_Flags;
     uint32_t pad3c;
     void* field40;
@@ -13860,6 +13862,7 @@ struct CombatBehaviorOwner {
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -13870,7 +13873,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
     uint8_t pad14c[0xC];
@@ -13992,6 +13995,7 @@ struct CombatBehaviorOwner {
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -14002,7 +14006,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
     uint8_t pad14c[0xC];

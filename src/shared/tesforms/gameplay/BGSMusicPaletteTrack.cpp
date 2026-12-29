@@ -1521,12 +1521,13 @@ void BSIMusicTrack_Finish(__int64 self)
 // @f4 0x1404b8040
 namespace ns_BGSMusicPaletteTrack_GetDurationImpl {
 // Base music track.  src: RTTI
+class TESCondition;
 class BGSMusicTrack {
 public:
     virtual ~BGSMusicTrack();
 
     uint32_t state; // 0x08
-    void* owner; // 0x10
+    TESCondition* owner; // 0x10
 };
 
 // An array of music track pointers.  src: RTTI

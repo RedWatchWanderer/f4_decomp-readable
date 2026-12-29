@@ -133,10 +133,11 @@ public:
   unsigned eTextureClampMode;
   float *pfFadeAlpha;
 };
+class BSShader;
 class BSRenderPass {
 public:
   void *pCommandBuffer;
-  void *pShader;
+  BSShader* pShader;
   BSBloodSplatterShaderProperty *pShaderProperty;
   BSGeometry *pGeometry;
 };

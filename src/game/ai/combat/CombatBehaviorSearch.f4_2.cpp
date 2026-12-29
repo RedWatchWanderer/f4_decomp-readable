@@ -336,11 +336,12 @@ public:
 	T Flags;
 };
 
+class CombatNavmeshSearch;
 class CombatPathingGoalPolicy
 {
 public:
 	CombatPathingGoalPolicy() : pRequest(0) {}
-	void* pRequest;
+	CombatNavmeshSearch* pRequest;
 };
 
 class CombatPathingGoalPolicySearchWander : public CombatPathingGoalPolicy
@@ -447,12 +448,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();                 // 00
 
-    void* sourceFiles;                  // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;                  // 08  container of the files that define or change the form
     uint32_t formFlags;                 // 10
     uint32_t formID;                    // 14
     uint16_t inGameFormFlags;           // 18

@@ -43,6 +43,7 @@ struct hkbNodeVtbl
     void* vtable;                    // 00
 };
 
+class hkbNodeInfo;
 struct hkbNode
 {
     hkbNode(int nodeType);
@@ -53,7 +54,7 @@ struct hkbNode
     uint16_t m_id;                   // 40
     uint8_t m_cloneState;            // 42
     uint8_t m_type;                  // 43
-    void* m_nodeInfo;                // 48
+    hkbNodeInfo* m_nodeInfo;                // 48
 };
 
 hkbNode::hkbNode(int nodeType)

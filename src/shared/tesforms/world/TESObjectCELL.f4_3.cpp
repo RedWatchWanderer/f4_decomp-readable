@@ -94,7 +94,7 @@ public:
 
 class BaseExtraList {
 public:
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pFlags;
 };
@@ -120,11 +120,12 @@ public:
 
 extern void BGSLocalizedString_SetString(BGSLocalizedString* self, const char* apData);
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -306,9 +307,10 @@ static inline bool SetThreadAllowChanges(bool abValue)
     return bOld;
 }
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pData;
     uint32_t uiCapacity;
 };
@@ -389,6 +391,9 @@ public:
     RefSet kRefs;                                              // 68
 };
 
+class INTERIOR_DATA;
+class TESObjectLAND;
+class LOADED_CELL_DATA;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     BSSpinLock GrassCreateLock;                                // 30
@@ -399,8 +404,8 @@ public:
     bool bAutoWaterLoaded;
     bool bCellDetached;
     ExtraDataList* spExtraList;                                // 48
-    void* pCellData;                                           // 50
-    void* pCellLand;                                           // 58
+    INTERIOR_DATA* pCellData;                                           // 50
+    TESObjectLAND* pCellLand;                                           // 58
     float fWaterHeight;                                        // 60
     NavMeshArray* pNavMeshes;                                  // 68
     NiPointer<TESObjectREFR>* pReferences;                               // 70
@@ -412,7 +417,7 @@ public:
     char WaterSet[0x30];                                       // 90
     BSSpinLock kSpinLock;                                      // c0
     TESWorldSpace* pWorldSpace;                                // c8
-    void* pLoadedData;                                         // d0
+    LOADED_CELL_DATA* pLoadedData;                                         // d0
     BGSLightingTemplate* pLightingTemplate;                    // d8
 
     bool IsInterior() const { return (sCellFlags & 1) != 0; }

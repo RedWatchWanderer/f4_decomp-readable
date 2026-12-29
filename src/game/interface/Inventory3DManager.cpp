@@ -377,16 +377,18 @@ struct BSTInterpolator
     void GetCurrent(T& out);
 };
 
+class TESForm;
 struct BaseLoadedInventoryModel
 {
-    void* vtbl;
+    TESForm* vtbl;
     NiNode* pModelNode;     // 0x08?
 };
 
+class TESBoundObject;
 struct LoadedInventoryModel
 {
-    void* pad00;
-    void* pad08;
+    TESForm* pad00;
+    TESBoundObject* pad08;
     NiNode* pModel;                 // 0x10 (via base)
     char pad18[0x40 - 0x18];
     BSTInterpolator<RotationPositionInfo, EaseInEaseOutInterpolator, GetCurrentRotationPositionFunctor> LocationRotationInterp; // 0x40
@@ -1100,6 +1102,8 @@ public:
 };
 
 // A node of the scene graph that has a transform of its own.
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject
 {
 public:
@@ -1108,8 +1112,8 @@ public:
     void* unk00;                   // 0x000
     void* unk08;                   // 0x008
     void* m_kName_pData;                   // 0x010
-    void* m_spControllers_m_pObject;                   // 0x018
-    void* pExtra;                   // 0x020
+    NiTimeController* m_spControllers_m_pObject;                   // 0x018
+    NiExtraDataContainer* pExtra;                   // 0x020
     NiAVObject* pParent;           // 0x028
     void* unk30;                   // 0x030
     void* unk38;                   // 0x038
@@ -1126,11 +1130,15 @@ public:
 };
 
 // One item the inventory's 3D view has loaded.
+class TESForm;
+class TESBoundObject;
+class NiNode;
+class NiCamera;
 class LoadedInventoryModel
 {
 public:
-    void* spItemBase_pPtr;                   // 0x000
-    void* pModelObj;                   // 0x008
+    TESForm* spItemBase_pPtr;                   // 0x000
+    TESBoundObject* pModelObj;                   // 0x008
     NiAVObject* pObject;           // 0x010
     float PanMinima_x;                   // 0x018
     float PanMinima_y;                   // 0x01C
@@ -1151,9 +1159,9 @@ public:
     void* unk70;                   // 0x070
     void* unk78;                   // 0x078
     void* unk80;                   // 0x080
-    void* pLightOffsetNode;                   // 0x088
+    NiNode* pLightOffsetNode;                   // 0x088
     void* ItemHash;                   // 0x090
-    void* pRenderCamera;                   // 0x098
+    NiCamera* pRenderCamera;                   // 0x098
 };
 
 // The engine's dynamic array over the heap allocator.
@@ -1255,6 +1263,8 @@ public:
 };
 
 // A node of the scene graph that has a transform of its own.
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject
 {
 public:
@@ -1263,8 +1273,8 @@ public:
     void* unk00;                   // 0x000
     void* unk08;                   // 0x008
     void* m_kName_pData;                   // 0x010
-    void* m_spControllers_m_pObject;                   // 0x018
-    void* pExtra;                   // 0x020
+    NiTimeController* m_spControllers_m_pObject;                   // 0x018
+    NiExtraDataContainer* pExtra;                   // 0x020
     NiAVObject* pParent;           // 0x028
     void* unk30;                   // 0x030
     void* unk38;                   // 0x038
@@ -1281,11 +1291,15 @@ public:
 };
 
 // One item the inventory's 3D view has loaded.
+class TESForm;
+class TESBoundObject;
+class NiNode;
+class NiCamera;
 class LoadedInventoryModel
 {
 public:
-    void* spItemBase_pPtr;                   // 0x000
-    void* pModelObj;                   // 0x008
+    TESForm* spItemBase_pPtr;                   // 0x000
+    TESBoundObject* pModelObj;                   // 0x008
     NiAVObject* pObject;           // 0x010
     float PanMinima_x;                   // 0x018
     float PanMinima_y;                   // 0x01C
@@ -1306,9 +1320,9 @@ public:
     void* unk70;                   // 0x070
     void* unk78;                   // 0x078
     void* unk80;                   // 0x080
-    void* pLightOffsetNode;                   // 0x088
+    NiNode* pLightOffsetNode;                   // 0x088
     void* ItemHash;                   // 0x090
-    void* pRenderCamera;                   // 0x098
+    NiCamera* pRenderCamera;                   // 0x098
 };
 
 // The engine's dynamic array over the heap allocator.
@@ -2170,6 +2184,8 @@ public:
 
 class NiNode;
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject
 {
 public:
@@ -2177,16 +2193,18 @@ public:
 
     uint32_t refCount;
     void* name;
-    void* controllers;
-    void* extraData;
+    NiTimeController* controllers;
+    NiExtraDataContainer* extraData;
     NiNode* parent;
     NiTransform local;
 };
 
+class TESForm;
+class TESBoundObject;
 struct LoadedInventoryModel
 {
-    void* item;
-    void* extra;
+    TESForm* item;
+    TESBoundObject* extra;
     NiAVObject* spModel;
     uint8_t unk18[0x88];
 };
@@ -3012,13 +3030,14 @@ struct NiNode;
 struct NiAVObject;
 
 // A scene-graph object: reference count at 0x08, name at 0x10, parent node at 0x28.  // src: PDB 1.10.155
+class NiExtraDataContainer;
 struct NiAVObject {
     void** m_pVtbl;                    // 0x00  ReleaseRef, DeleteThis, ...
     volatile long m_uiRefCount;        // 0x08
     int m_iPad0C;                      // 0x0C
     BSFixedString m_kName;             // 0x10
     NiTimeController* m_pkControllers; // 0x18
-    void* pExtra;                      // 0x20
+    NiExtraDataContainer* pExtra;                      // 0x20
     NiNode* m_pkParent;                // 0x28
 };
 
@@ -4137,10 +4156,11 @@ void BSTArray_ConstructItems_LoadedInventoryModel(Holder* self, uint32_t index, 
 // @f4 0x141290ff0
 namespace ns_Find_LoadedInventoryModel {
 
+class TESFileArray;
 class TESBoundObject {
 public:
     void* formComponent;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned iFormFlags, iFormID;
     unsigned short sInGameFormFlags;
     unsigned char cFormType;
@@ -4148,13 +4168,16 @@ public:
     bool TestFlag(unsigned bit) const { return ((iFormFlags >> bit) & 1) != 0; }
 };
 
+class TESForm;
+class NiNode;
+class NiCamera;
 struct LoadedInventoryModel {
-    void* spItemBase;
+    TESForm* spItemBase;
     TESBoundObject* pModelObj;
     unsigned char modelAndInterpolation[120];
-    void* pLightOffsetNode;
+    NiNode* pLightOffsetNode;
     unsigned __int64 ItemHash;
-    void* pRenderCamera;
+    NiCamera* pRenderCamera;
 };
 
 namespace {
@@ -4246,6 +4269,7 @@ namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_f1effe48 {
 class ExtraDataList;
 
 // One inventory item: the object and its list of stacks.
+class TESBoundObject;
 class BGSInventoryItem {
 public:
     // One stack of the item: a count and the stack's extra data.
@@ -4260,7 +4284,7 @@ public:
         uint16_t usFlags;        // 24
     };
 
-    void* pObject;       // 00
+    TESBoundObject* pObject;       // 00
     Stack* pStackData;   // 08
 };
 

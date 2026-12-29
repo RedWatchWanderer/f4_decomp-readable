@@ -95,11 +95,12 @@ class hkbGenerator : public hkbNode {
   char m_generatorState[120];
 };
 class hkbTransitionEffect : public hkbGenerator {};
+class hkbCustomIdSelector;
 class hkbManualSelectorGenerator : public hkbGenerator {
 public:
   hkArray<hkbGenerator *> m_generators;
   short m_selectedGeneratorIndex;
-  void *m_indexSelector;
+  hkbCustomIdSelector* m_indexSelector;
   hkBool m_selectedIndexCanChangeAfterActivate;
   hkbTransitionEffect *m_generatorChangedTransitionEffect;
   short m_currentGeneratorIndex, m_generatorIndexAtActivate;
@@ -390,11 +391,12 @@ public:
   hkbGenerator *m_fromGenerator;
   hkbGenerator *m_toGenerator;
 };
+class hkbCustomIdSelector;
 class hkbManualSelectorGenerator : public hkbGenerator {
 public:
   hkArray<hkbGenerator *> m_generators;
   short m_selectedGeneratorIndex;
-  void *m_indexSelector;
+  hkbCustomIdSelector* m_indexSelector;
   hkBool m_selectedIndexCanChangeAfterActivate;
   hkbTransitionEffect *m_generatorChangedTransitionEffect;
   short m_currentGeneratorIndex, m_generatorIndexAtActivate;

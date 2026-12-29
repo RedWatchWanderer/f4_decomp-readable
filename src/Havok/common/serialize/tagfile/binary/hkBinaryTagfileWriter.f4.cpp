@@ -612,6 +612,7 @@ inline hkDataClass hkDataArray::getClass() const
 }
 
 // src: Havok 2014.1.0 SDK, Common/Base/System/Io/OArchive/hkOArchive.h (the members used)
+class hkStreamWriter;
 class hkOArchive : public hkReferencedObject
 {
 	public:
@@ -620,7 +621,7 @@ class hkOArchive : public hkReferencedObject
 
 	protected:
 
-		void* m_writer;
+		hkStreamWriter* m_writer;
 		hkBool m_byteSwap;
 };
 
@@ -1510,6 +1511,7 @@ inline hkDataClass hkDataArray::getClass() const
 }
 
 // src: Havok 2014.1.0 SDK, Common/Base/System/Io/OArchive/hkOArchive.h (the members used)
+class hkStreamWriter;
 class hkOArchive : public hkReferencedObject
 {
 	public:
@@ -1518,7 +1520,7 @@ class hkOArchive : public hkReferencedObject
 
 	protected:
 
-		void* m_writer;
+		hkStreamWriter* m_writer;
 		hkBool m_byteSwap;
 };
 
@@ -2165,6 +2167,7 @@ inline hkDataClass hkDataArray::getClass() const
 }
 
 // src: Havok 2014.1.0 SDK, Common/Base/System/Io/OArchive/hkOArchive.h (the members used)
+class hkStreamWriter;
 class hkOArchive : public hkReferencedObject
 {
 	public:
@@ -2173,7 +2176,7 @@ class hkOArchive : public hkReferencedObject
 
 	protected:
 
-		void* m_writer;
+		hkStreamWriter* m_writer;
 		hkBool m_byteSwap;
 };
 
@@ -2894,6 +2897,7 @@ inline hkDataClass hkDataArray::getClass() const
 }
 
 // src: Havok 2014.1.0 SDK, Common/Base/System/Io/OArchive/hkOArchive.h (the members used)
+class hkStreamWriter;
 class hkOArchive : public hkReferencedObject
 {
 	public:
@@ -2902,7 +2906,7 @@ class hkOArchive : public hkReferencedObject
 
 	protected:
 
-		void* m_writer;
+		hkStreamWriter* m_writer;
 		hkBool m_byteSwap;
 };
 
@@ -3433,13 +3437,14 @@ class hkOArchive;
 void hkOArchive_write8u(hkOArchive* archive, hkUchar u);
 
 // src: Havok 2014.1.0 SDK, Common/Base/System/Io/OArchive/hkOArchive.h (the members used)
+class hkStreamWriter;
 class hkOArchive : public hkReferencedObject
 {
 	public:
 
 	protected:
 
-		void* m_writer;
+		hkStreamWriter* m_writer;
 		hkBool m_byteSwap;
 };
 

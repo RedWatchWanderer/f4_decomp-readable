@@ -2053,10 +2053,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -2171,6 +2172,7 @@ public:
   bool GetTargetHostile(Actor *) const;
   float GetTargetLastSuspectedTime(Actor *) const;
 };
+class CombatBehaviorController;
 class CombatController {
 public:
   bool IsSearching() const;
@@ -2179,7 +2181,7 @@ public:
   CombatState *pCombatState;
   CombatInventory *pCombatInventory;
   class CombatBlackboard *pCombatBlackboard;
-  void *behavior;
+  CombatBehaviorController* behavior;
   unsigned hAttacker, hTarget;
   char actorState[0x108];
   Actor *spCachedAttacker, *spCachedTarget;

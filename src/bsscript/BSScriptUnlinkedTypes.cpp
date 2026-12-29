@@ -1333,8 +1333,9 @@ struct BSFixedString {  // src: PC_PDB_2019 0x14278cab0
     }
 };
 
+class ScrapHeap;
 struct BSScrapArrayAllocator {  // src: PDB 1.10.155
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t iCapacity;
 

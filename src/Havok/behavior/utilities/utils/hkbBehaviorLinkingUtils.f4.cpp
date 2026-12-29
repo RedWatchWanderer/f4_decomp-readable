@@ -670,13 +670,14 @@ public:
   hkArray<Annotation> m_annotations;
 };
 
+class hkaAnimatedReferenceFrame;
 class hkaAnimation : public hkReferencedObject {
 public:
   int m_type;
   hkReal m_duration;
   int m_numberOfTransformTracks;
   int m_numberOfFloatTracks;
-  void *m_extractedMotion;
+  hkaAnimatedReferenceFrame* m_extractedMotion;
   hkArray<hkaAnnotationTrack> m_annotationTracks;
 };
 
@@ -1086,12 +1087,13 @@ public:
     hkbWorld *m_world;
 };
 
+class hkaAnimationBinding;
 class hkbClipGenerator : public hkbNode {
 public:
     char m_pad3[0xbc - 0x50];
     hkInt16 m_animationBindingIndex;
     char m_pad4[0xe8 - 0xbe];
-    void *m_animationControl;
+    hkaAnimationBinding* m_animationControl;
 };
 
 extern void hkbUtils_collectActiveNodes(const hkbContext &context, hkArray<hkbNodeInfo *> &nodeClonesOut) throw();

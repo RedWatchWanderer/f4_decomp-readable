@@ -709,7 +709,7 @@ class BGSWorldLocation
 {
 public:
 	NiPoint3 kLocation;
-	void* pWorldSpace;
+	TESForm* pWorldSpace;
 };
 
 class TESObjectREFR : public TESForm
@@ -1589,11 +1589,12 @@ public:
     void SetSearchDistance(float afDistance);
 };
 
+class CombatNavmeshSearch;
 class CombatPathingGoalPolicyFindCover {
 public:
     CombatPathingGoalPolicyFindCover(CombatCoverSearch* apSearch) : pUnk00(0), spCoverSearch(apSearch) {}
 
-    void* pUnk00;
+    CombatNavmeshSearch* pUnk00;
     NiPointer<CombatCoverSearch> spCoverSearch;
 };
 
@@ -2592,6 +2593,7 @@ public:
 };
 
 // Only the members this function needs.
+class TESFileArray;
 class TESForm
 {
 public:
@@ -2671,7 +2673,7 @@ public:
     virtual void UnknownVirtual240();
     virtual void UnknownVirtual248();
 
-    void* SourceFiles;                // +08 (a TESFileContainer)
+    TESFileArray* SourceFiles;                // +08 (a TESFileContainer)
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags;  // +18
@@ -3684,7 +3686,7 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* pParent;                  // 10
+	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };

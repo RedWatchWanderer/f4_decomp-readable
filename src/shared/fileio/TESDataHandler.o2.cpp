@@ -2933,6 +2933,7 @@ extern "C" NavMeshObstacleCoverManager* BSTSingletonImplicit_NavMeshObstacleCove
 namespace ns_TESQuest_QRunning {
 // src: PC_PDB_2019 0x14012b0f0
 
+class QueuedPromoteQuestTask;
 class TESQuest
 {
 public:
@@ -2948,7 +2949,7 @@ private:
     };
 
     char m_kUnusedF5[0x2d0 - 0xf5];  // +0xf5
-    void* spPromoteTask;             // +0x2d0
+    QueuedPromoteQuestTask* spPromoteTask;             // +0x2d0
 };
 
 bool TESQuest::QRunning() const

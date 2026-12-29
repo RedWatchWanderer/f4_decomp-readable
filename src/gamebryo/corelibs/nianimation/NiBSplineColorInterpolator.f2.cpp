@@ -8,6 +8,8 @@
 namespace ns_NiBSplineColorInterpolator_IsEqual {
 
 // src: RTTI (.?AVNiBSplineColorInterpolator@@); fields from this function, names from the modding community (Gamebryo)
+class NiBSplineData;
+class NiBSplineBasisData;
 class NiBSplineColorInterpolator {
 public:
     virtual ~NiBSplineColorInterpolator();
@@ -15,8 +17,8 @@ public:
     void* unk08;
     void* unk10;
     void* unk18;
-    void* m_spData_m_pObject;
-    void* m_spBasisData_m_pObject;
+    NiBSplineData* m_spData_m_pObject;
+    NiBSplineBasisData* m_spBasisData_m_pObject;
     NiColorA color;          // 30
     uint32_t colorHandle;    // 40
 };

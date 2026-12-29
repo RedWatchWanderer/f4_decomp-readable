@@ -202,12 +202,13 @@ public:
     unsigned char pad1FC[0x04];
 };
 
+class BSFadeNode;
 class BSShadowFrustumLight : public BSShadowLight
 {
 public:
     float fNearClip;
     float fFarClip;
-    void* pFocusObject;
+    BSFadeNode* pFocusObject;
 };
 
 struct gfsdk_float3

@@ -59,19 +59,22 @@ struct ChildArray {
   NiNode **data;
   unsigned short capacity, freeIndex, size, growBy;
 };
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 class NiNode : public NiRefObject {
 public:
   void AttachChild(NiNode *child, bool firstAvailable) {
     methods->attachChild(this, child, firstAvailable);
   }
   const char *name;
-  void *controller;
-  void *extraData;
+  NiTimeController* controller;
+  NiExtraDataContainer* extraData;
   NiNode *parent;
   NiTransform local, world;
   NiBound worldBound;
   NiTransform previousWorld;
-  void *collisionObject;
+  NiCollisionObject* collisionObject;
   unsigned __int64 flags;
   void *userData;
   float fadeAmount;

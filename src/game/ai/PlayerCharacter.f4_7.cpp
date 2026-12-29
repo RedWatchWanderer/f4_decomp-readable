@@ -146,6 +146,7 @@ inline void hkcdRay_setDirection(const hkVector4f& direction, const hkSimdFloat3
 
 
 
+class hknpCollisionFilter;
 struct hknpRayCastQuery
 {
     hknpRayCastQuery()
@@ -158,7 +159,7 @@ struct hknpRayCastQuery
         uiUnknown50 = 0;
     }
 
-    void* pUnknown00;
+    hknpCollisionFilter* pUnknown00;
     hknpMaterialId materialId;
     hkUint32 uiFilterInfo;
     hkUint64 uiUnknown10;

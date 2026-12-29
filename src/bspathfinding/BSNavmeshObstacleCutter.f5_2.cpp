@@ -139,10 +139,11 @@ public:
     unsigned int uiEdgeFlags;                                          // 0x28
 };
 
+class bhkNPCollisionObject;
 class BSNavmeshObstacleData : public NiRefObject
 {
 public:
-    void* pColObj;                                        // 0x10
+    bhkNPCollisionObject* pColObj;                                        // 0x10
     NiPointer<BSNavmeshObstacleCoverData> spCoverData;    // 0x18
     NiPoint3A Center;                                     // 0x20
     NiPoint3A hkRot;                                      // 0x30

@@ -614,9 +614,10 @@ void TESObjectCONT_InitItemImpl(TESObjectCONT* self)
 
 // @f4 0x140339720
 namespace ns_TESObjectCONT_CanActivate {
+class TESFileArray;
 struct TESForm {
     void* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formID;
     uint16_t inGameFormFlags;

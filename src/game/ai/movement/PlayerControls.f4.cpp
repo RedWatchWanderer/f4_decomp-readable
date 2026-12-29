@@ -849,6 +849,20 @@ uint32_t Find(const BSTArray<T, Allocator>& arArray, const U& arItem)
     return uiIndex;
 }
 
+class MovementHandler;
+class LookHandler;
+class SprintHandler;
+class ReadyWeaponHandler;
+class AutoMoveHandler;
+class ToggleRunHandler;
+class ActivateHandler;
+class JumpHandler;
+class AttackBlockHandler;
+class RunHandler;
+class SneakHandler;
+class TogglePOVHandler;
+class MeleeThrowHandler;
+class GrabRotationHandler;
 class PlayerControls
 {
 public:
@@ -883,20 +897,20 @@ public:
     uint64_t uiUnknown1C8;
     uint64_t uiUnknown1D0;
     BSSpinLock ActorArraySpinLock;
-    void* pMovementHandler;
-    void* pLookHandler;
-    void* pSprintHandler;
-    void* pReadyWeaponHandler;
-    void* pAutoMoveHandler;
-    void* pToggleRunHandler;
-    void* pActivateHandler;
-    void* pJumpHandler;
-    void* pAttackHandler;
-    void* pRunHandler;
-    void* pSneakHandler;
-    void* pTogglePOVHandler;
-    void* pMeleeThrowHandler;
-    void* pGrabRotationHandler;
+    MovementHandler* pMovementHandler;
+    LookHandler* pLookHandler;
+    SprintHandler* pSprintHandler;
+    ReadyWeaponHandler* pReadyWeaponHandler;
+    AutoMoveHandler* pAutoMoveHandler;
+    ToggleRunHandler* pToggleRunHandler;
+    ActivateHandler* pActivateHandler;
+    JumpHandler* pJumpHandler;
+    AttackBlockHandler* pAttackHandler;
+    RunHandler* pRunHandler;
+    SneakHandler* pSneakHandler;
+    TogglePOVHandler* pTogglePOVHandler;
+    MeleeThrowHandler* pMeleeThrowHandler;
+    GrabRotationHandler* pGrabRotationHandler;
     bool bNotifyingHandlers;
     bool bBlockPlayerInput;
     float CameraAutoRotationX;
@@ -990,6 +1004,7 @@ public:
     T* pPtr;   // 0x00
 };
 
+class NiNode;
 class TESCamera
 {
 public:
@@ -997,7 +1012,7 @@ public:
     float RotationInput[2];     // 0x08
     float TranslationInput[3];  // 0x10
     float fZoomInput;           // 0x1c
-    void* spCameraRoot;         // 0x20
+    NiNode* spCameraRoot;         // 0x20
     BSTSmartPointer<TESCameraState> spCurrentState;   // 0x28
     bool bEnabled;              // 0x30
     BSTSmartPointer<TESCameraState> QCameraState() const { return spCurrentState; }
@@ -1875,10 +1890,11 @@ inline BGSObjectInstance& BGSObjectInstance::operator=(const BGSObjectInstance& 
 }
 
 // src: PDB 1.10.155
+class BGSEquipSlot;
 struct EquippedWeapon
 {
 	BGSObjectInstance item;  // 00
-	void* equipSlot;         // 10
+	BGSEquipSlot* equipSlot;         // 10
 	void* data;              // 20
 };
 

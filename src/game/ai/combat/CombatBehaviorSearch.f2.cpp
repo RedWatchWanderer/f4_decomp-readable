@@ -6508,11 +6508,13 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
+class BSPathingLOSGridMap;
+class BSPathingLOSMap;
 class CombatPathingGoalPolicySearchWander : public CombatPathingGoalPolicy {
   unsigned hActor;
-  void *spLOSGridMap;
+  BSPathingLOSGridMap* spLOSGridMap;
   NiPoint3 WanderLocation;
-  void *spLOSMap;
+  BSPathingLOSMap* spLOSMap;
 };
 class CombatPathingSearchPolicyStandard {
 public:
@@ -7285,6 +7287,7 @@ public:
     uint64_t aReqSuffix[12];
 };
 
+class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest {
 public:
     uint32_t hActor;
@@ -7293,7 +7296,7 @@ public:
     float fSearchRadius;
     float fSearchDistance;
     NiPointer<CombatPathingSearchArea> spSearchArea;
-    void* pUpdatingPath;
+    BSPathingSolution* pUpdatingPath;
 };
 
 class CombatPathBuilder;

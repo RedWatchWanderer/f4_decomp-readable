@@ -96,11 +96,12 @@ public:
     NiPointer<NiTimeController> m_spNext;   // 0x40
 };
 
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     BSFixedString m_kName;                         // 0x10
     NiPointer<NiTimeController> m_spControllers;   // 0x18
-    void* pExtra;                                  // 0x20
+    NiExtraDataContainer* pExtra;                                  // 0x20
 };
 
 class NiAVObject : public NiObjectNET {
@@ -166,6 +167,7 @@ public:
     NiPoint3 Radii;       // 0x0c
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -186,7 +188,7 @@ public:
     void SetFireOff(bool abOff);
     bool GetFormFlag(unsigned int auiBit) const { return (iFormFlags >> auiBit) & 1; }
 
-    void* pSourceFiles;               // 0x08
+    TESFileArray* pSourceFiles;               // 0x08
     unsigned int iFormFlags;          // 0x10
     unsigned int iFormID;             // 0x14
     unsigned short sInGameFormFlags;  // 0x18
@@ -366,6 +368,7 @@ struct OBJ_LIGH {
     float GodrayNearClipDistance;
 };
 
+class BGSSoundDescriptorForm;
 class TESObjectLIGH : public TESForm {
 public:
     NiLight* GenDynamic(TESObjectREFR* apRequester, NiAVObject* apModel, bool abForceDynamic, bool abUseLightRadius,
@@ -382,7 +385,7 @@ public:
     unsigned char pad20[0x148 - 0x20];
     OBJ_LIGH data;                    // 0x148
     float fFade;                      // 0x180
-    void* pSound;                     // 0x188
+    BGSSoundDescriptorForm* pSound;                     // 0x188
     TESTexture kGoboTexture;          // 0x190
     NiColor EmittanceColor;           // 0x1a0
     BGSLensFlare* pLensFlare;         // 0x1b0

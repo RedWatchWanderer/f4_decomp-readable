@@ -110,6 +110,7 @@ struct hknpCollisionFlags : public hkFlags<void, int>
     __forceinline explicit hknpCollisionFlags(const int& flags) : hkFlags<void, int>(flags) {}
 };
 
+class hknpSurfaceVelocity;
 class hknpMaterial
 {
   public:
@@ -131,7 +132,7 @@ class hknpMaterial
     hkHalf m_softContactForceFactor;                                 // 28
     hkHalf m_softContactDampFactor;                                  // 2a
     hkUint8 m_softContactSeperationVelocity;                         // 2c
-    void* m_surfaceVelocity;                                         // 30
+    hknpSurfaceVelocity* m_surfaceVelocity;                                         // 30
     hkHalf m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance; // 38
     hkUint64 m_userData;                                             // 40
     hkBool m_isShared;                                               // 48
@@ -243,6 +244,7 @@ struct hknpShapeKeyPath
 };
 
 class hknpShapeKeyMask;
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject
 {
   public:
@@ -303,7 +305,7 @@ class __declspec(align(16)) hknpShape : public hkReferencedObject
     unsigned char m_dispatchType;
     float m_convexRadius;
     unsigned __int64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape
@@ -997,6 +999,7 @@ struct hknpShapeQueryInfo
     hkVector4f m_shapeScaleOffset;
 };
 
+class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext
 {
     hknpCollisionQueryContext()
@@ -1013,7 +1016,7 @@ struct hknpCollisionQueryContext
         }
     }
 
-    const void* m_dispatcher;
+    const hknpCollisionQueryDispatcherBase* m_dispatcher;
     const hknpShapeTagCodec* m_shapeTagCodec;
     hknpTriangleShape* m_queryTriangle;
     hknpTriangleShape* m_targetTriangle;

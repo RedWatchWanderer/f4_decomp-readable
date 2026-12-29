@@ -322,6 +322,8 @@ void TESForm_AddCompileIndex(unsigned int& aruiFormID, TESFile* apFile);   // TE
 TESForm* TESForm_GetFormByNumericID(unsigned int auiFormID);   // TESForm::GetFormByNumericID
 
 
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm
 {
 public:
@@ -399,8 +401,8 @@ public:
     uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0;
     class TESObjectCELL* pParentCell;   // b8
     OBJ_REFR data;                      // c0
-    void* pLoadedData;                  // f0
-    void* pInventoryList;               // f8
+    LOADED_REF_DATA* pLoadedData;                  // f0
+    BGSInventoryList* pInventoryList;               // f8
     ExtraDataList* spExtraList;         // 100
 };
 
@@ -450,11 +452,12 @@ public:
 
 void bhkNPCollisionObject_ResetSim(NiAVObject* apObject, bool abReset);   // bhkNPCollisionObject::ResetSim
 
+class NiCamera;
 struct NiUpdateData
 {
     NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     unsigned int uiFlags;
     unsigned int uiRenderObjects;
     unsigned int uiFadeNodeDepth;
@@ -483,6 +486,10 @@ struct CombinedRefFunctor
 {
 };
 
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
+class BGSLightingTemplate;
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -502,17 +509,17 @@ public:
     bool bAutoWaterLoaded;               // 45
     bool bCellDetached;                  // 46
     ExtraDataList* spExtraList;          // 48
-    void* pCellData;                     // 50
-    void* pCellLand;                     // 58
+    INTERIOR_DATA* pCellData;                     // 50
+    TESObjectLAND* pCellLand;                     // 58
     float fWaterHeight;                  // 60
-    void* pNavMeshes;                    // 68
+    NavMeshArray* pNavMeshes;                    // 68
     uint64_t unk70, unk78, unk80;        // 70
     void* spAutoWater;                   // 88
     uint64_t unk90, unk98, unka0, unka8, unkb0, unkb8;   // 90
     BSSpinLock kSpinLock;                // c0
     void* pWorldSpace;                   // c8
     LOADED_CELL_DATA* pLoadedData;       // d0
-    void* pLightingTemplate;             // d8
+    BGSLightingTemplate* pLightingTemplate;             // d8
     void* hVisibilityData;               // e0
     unsigned int RootVisibilityCellID;   // e8
     unsigned short usVisCalcDate;        // ec

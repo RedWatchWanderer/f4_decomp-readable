@@ -1103,6 +1103,7 @@ struct FrustumOpArray {
 
 struct BSOcclusionBox;
 
+class NiCamera;
 struct BSCompoundFrustum {
     FrustumPlane* planes;   // +0x00
     uint64_t unk08;         // +0x08
@@ -1110,7 +1111,7 @@ struct BSCompoundFrustum {
     uint32_t unk14;         // +0x14
     FrustumOpArray ops;     // +0x18
     uint8_t unk30[0x80];    // +0x30..+0xaf
-    void* pCamera;            // +0xb0
+    NiCamera* pCamera;            // +0xb0
     uint64_t pCPUFeatures;         // +0xb8
     uint32_t numPlanes;     // +0xc0
     uint32_t numOps;        // +0xc4
@@ -1275,12 +1276,13 @@ struct NiFrustumPlanes {
 struct NiFrustumPlanesArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
+class NiCamera;
 struct BSCompoundFrustum {
     NiFrustumPlanesArray kPlanes;
     BSCompoundFrustum_FunctionOpArray kFunctionOperators;
     NiFrustumPlanes kViewFrustum;
     NiPoint3 kViewPosition;
-    void* pCamera;
+    NiCamera* pCamera;
     void* pCPUFeatures;
     int iFreePlane;
     int iFreeOp;

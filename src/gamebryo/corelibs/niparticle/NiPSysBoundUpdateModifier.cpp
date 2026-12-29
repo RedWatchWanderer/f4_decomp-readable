@@ -18,6 +18,7 @@ extern __declspec(thread) uint32_t etMemContextS;
 
 struct NiCloningProcess;
 
+class NiBound;
 struct NiPSysBoundUpdateModifier
 {
 	void* vtbl;
@@ -25,7 +26,7 @@ struct NiPSysBoundUpdateModifier
 	uint16_t updateSkip;    // +0x30
 	uint16_t updateCount;   // +0x32
 	char pad34[4];
-	void* system;           // +0x38
+	NiBound* system;           // +0x38
 };
 
 extern void* NiPSysBoundUpdateModifier_vftable;  // NiPSysBoundUpdateModifier vtable
@@ -302,6 +303,7 @@ public:
 };
 
 // src: RTTI (class name)
+class NiBound;
 class NiPSysBoundUpdateModifier : public NiPSysModifier_ctor_BSFixedString_
 {
 public:
@@ -311,7 +313,7 @@ public:
 	uint16_t updateSkip;	// 0x30
 	uint16_t counter;		// 0x32
 	char pad34[4];
-	void* bound;			// 0x38
+	NiBound* bound;			// 0x38
 };
 
 void NiPSysBoundUpdateModifier_SetUpdateSkip(NiPSysBoundUpdateModifier* self, uint16_t order) throw();
@@ -339,10 +341,11 @@ extern "C" void MemoryManager_Deallocate(void* heap, void* member, uint32_t zero
 extern "C" void NiPSysModifier_dtor(void* self);
 
 // NiPSysBoundUpdateModifier.  src: RTTI
+class NiBound;
 struct NiPSysBoundUpdateModifier {
     void* vtable;                 // 0x00
     uint8_t pad08[0x30];          // 0x08 .. 0x37
-    void* member38;               // 0x38
+    NiBound* member38;               // 0x38
 };
 
 // Destroy: restore the vftable, ensure the scrap heap is up, deregister the
@@ -456,6 +459,7 @@ inline void FreeBlock(void* block)
 
 
 // The bound-update modifier of a particle system.  src: RTTI (??_7NiPSysBoundUpdateModifier@@6B@)
+class NiParticleSystem;
 class NiPSysBoundUpdateModifier {
 public:
     virtual void Update(float deltaTime);
@@ -465,7 +469,7 @@ public:
     uint32_t unk0C;         // 0x0c
     void* name;             // 0x10
     void* unk18;            // 0x18
-    void* target;           // 0x20
+    NiParticleSystem* target;           // 0x20
     uint32_t unk28;         // 0x28
     uint32_t unk2C;         // 0x2c
     uint16_t boundCount;    // 0x30

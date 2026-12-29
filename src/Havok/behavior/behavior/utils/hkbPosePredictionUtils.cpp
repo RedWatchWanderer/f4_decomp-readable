@@ -36,6 +36,7 @@ extern "C" unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 // Per-thread entry of the Havok memory system.
+class hkMemoryAllocator;
 class hkMemoryRouter
 {
 public:
@@ -45,8 +46,8 @@ public:
     }
 
     void* m_stack[10];          // 0x00, 0x50 bytes
-    void* m_temp;               // 0x50
-    void* m_heap;               // 0x58
+    hkMemoryAllocator* m_temp;               // 0x50
+    hkMemoryAllocator* m_heap;               // 0x58
 };
 
 

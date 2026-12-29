@@ -8,11 +8,12 @@
 namespace ns_SubtitleManager_operator_call {
 extern "C" const float real_38d1b717;
 
+class TESTopicInfo;
 struct SubtitleInfo {
     uint32_t hSpeaker;
     uint8_t pad04[4];
     uint8_t strSubtitleText[8];
-    void* pTopicInfo;
+    TESTopicInfo* pTopicInfo;
     int32_t ePriority;
     float fDistFromPlayer;
 };

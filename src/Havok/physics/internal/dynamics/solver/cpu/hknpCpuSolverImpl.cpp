@@ -111,6 +111,8 @@ struct hknpIdxRange
 {
     int start, count;
 };
+class hknpBody;
+class hknpBodyQuality;
 class hknpSolverStepInfo
 {
   public:
@@ -118,9 +120,9 @@ class hknpSolverStepInfo
     hknpSolverInfo *info;
     char solverState[0x10];
     hknpIdxRange *cells;
-    void *cellState;
+    hknpBody* cellState;
     hknpMotion *motions;
-    void *motionState;
+    hknpBodyQuality* motionState;
     hknpSolverVelocity *velocities;
     char otherVelocities[0x20];
     hknpSolverSumVelocity *sums;

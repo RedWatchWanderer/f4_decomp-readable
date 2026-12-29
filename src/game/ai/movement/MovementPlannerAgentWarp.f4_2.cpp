@@ -85,12 +85,14 @@ struct FindTriangleForLocationTraversableFilter : FindTriangleForLocationFilterC
     FindTriangleForLocationTraversableFilter(unsigned char, float, float) throw();
     bool Check();
 };
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
     NiPoint3 Location;
-    void* pNavMesh;
+    BSNavmeshInfo* pNavMesh;
     void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     unsigned short usTriangle;
     unsigned char uiFlags, uiClientData;
     BSPathingLocation() throw();
@@ -191,9 +193,10 @@ struct BSPathingRestrictions {
     BSTSmartPointer<AvoidArray> spAvoidNodeArray;
     char AreaRestrictions[16];
 };
+class BSPathingLockData;
 struct BSPathingActorAttributes {
     float fRadius, fHeight, fFloatHeight;
-    void* spLockData;
+    BSPathingLockData* spLockData;
     unsigned uiData;
     unsigned char ucTraversalFlags;
 };

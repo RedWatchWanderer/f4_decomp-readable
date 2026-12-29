@@ -249,10 +249,11 @@ public:
 };
 
 
+class hkbNode;
 class hkbEvent : public hkbEventBase
 {
 public:
-    void* m_sender;
+    hkbNode* m_sender;
 };
 
 class hkbSequence

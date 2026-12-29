@@ -79,6 +79,7 @@ struct __declspec(novtable) BSShaderProperty
 };
 
 // src: RTTI (??_7BSDistantTreeShaderProperty@@6B@, the vtable this constructor installs)
+class BSRenderPass;
 struct BSDistantTreeShaderProperty : BSShaderProperty
 {
 	BSDistantTreeShaderProperty();
@@ -86,7 +87,7 @@ struct BSDistantTreeShaderProperty : BSShaderProperty
 
 	unsigned int m_unk70;  // 70
 	NiPointerCounted<NiRefObject> m_object78;  // 78
-	void* m_unk80;  // 80
+	BSRenderPass* m_unk80;  // 80
 };
 
 // Sets the value at +0x70 to 0x4b, assigns null to the pointer at +0x78 (it starts null), clears the field at +0x80.

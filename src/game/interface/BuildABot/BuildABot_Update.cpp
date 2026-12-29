@@ -77,10 +77,12 @@ public:
 };
 typedef BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> AnimGraphManagerPtr;
 
+class NiPoint3;
+class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData {
   float fTimeStep;
-  void *pPad08;
-  void *pPad10;
+  NiPoint3* pPad08;
+  IPostAnimationChannelUpdateFunctor* pPad10;
   unsigned char ucFlags[6];
   BSAnimationUpdateData(float afTimeStep) : fTimeStep(afTimeStep), pPad08(0), pPad10(0) {
     ucFlags[0] = 0;

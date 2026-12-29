@@ -95,11 +95,12 @@ class hknpBSWorld : public hknpWorld
 };
 
 // src: PC_PDB_2019 0x1400f9fe0
+class TESObjectCELL;
 class TES
 {
 public:
     uint8_t m_pad00[0x58];
-    void* pInteriorCell;
+    TESObjectCELL* pInteriorCell;
 
     bool GetLandHeight(const NiPoint3& arPoint, float& afHeight);
 };

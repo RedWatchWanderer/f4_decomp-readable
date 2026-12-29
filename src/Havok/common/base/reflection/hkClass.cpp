@@ -201,7 +201,7 @@ public:
     const char* m_name;
     const void* m_items;
     int m_numItems;
-    void* m_attributes;
+    hkCustomAttributes* m_attributes;
     unsigned int m_flags;
 };
 

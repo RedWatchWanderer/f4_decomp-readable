@@ -89,12 +89,14 @@ public:
 	int unknown02c;
 };
 
+class hkbVariableBindingSet;
+class hkbNodeInfo;
 class hkbNode
 {
 public:
 	void* unknown000;
 	unsigned __int64 unknown008;
-	void* m_variableBindingSet_m_pntr;
+	hkbVariableBindingSet* m_variableBindingSet_m_pntr;
 	void* m_cachedBindables_m_data;
 	void* unknown020;
 	void* unknown028;
@@ -103,9 +105,12 @@ public:
 	unsigned short m_id;
 	signed char m_cloneState;
 	unsigned char m_type;
-	void* m_nodeInfo;
+	hkbNodeInfo* m_nodeInfo;
 };
 
+class hkbGeneratorSyncInfo;
+class hkbClipTriggerArray;
+class hkaDefaultAnimationControl;
 class hkbClipGenerator : public hkbNode
 {
 public:
@@ -123,11 +128,11 @@ public:
 	void* unknown060;
 	void* unknown068;
 	void* unknown070;
-	void* m_syncInfo;
+	hkbGeneratorSyncInfo* m_syncInfo;
 	void* unknown080;
 	hkStringPtr animationBundleName;
 	hkStringPtr animationName;
-	void* m_triggers_m_pntr;
+	hkbClipTriggerArray* m_triggers_m_pntr;
 	void* unknown0a0;
 	void* unknown0a8;
 	void* unknown0b0;
@@ -137,7 +142,7 @@ public:
 	signed char m_flags;
 	void* m_animDatas_m_data;
 	void* unknown0c8;
-	void* animationControl;
+	hkaDefaultAnimationControl* animationControl;
 };
 
 class hkbAssetBundleStringData

@@ -61,10 +61,11 @@ struct NiPoint3
 extern const NiPoint3 NiPoint3_ZERO;
 extern float fSmallAngleSpeedS_MovementTweenerAgentFixedDelta;
 
+class IMovementState;
 struct MovementAgent {
     virtual ~MovementAgent();
     unsigned refCount;
-    void* movementController;
+    IMovementState* movementController;
 };
 struct MovementTweenerAgent : MovementAgent, IMovementTweenerAgent, IMovementSetCorrectionData, IMovementQueryTweenerState {
     float elapsed;

@@ -644,24 +644,59 @@ struct hknpReadScope {
     hknpThreadSafetyCheck* pCheck;
 };
 
+class hknpMotionManager;
+class hknpBody;
+class hkAabb16;
+class hkStringPtr;
+class hknpBodyId;
+class hknpBodyManager;
+class hknpMotion;
+class hknpConstraint;
+class hknpModifierManager;
+class hkBlockStreamAllocator;
+class hknpSimulation;
+class hknpSpaceSplitter;
+class hknpBroadPhase;
+class hknpCollisionCacheManager;
+class hknpCollisionDispatcher;
+class hknpCollisionQueryDispatcherBase;
+class hknpContactConstraintSolver;
+class hknpConstraintAtomSolver;
+class hknpSolverVelocity;
+class hknpSolverSumVelocity;
+class hknpDeactivationManager;
+class hkPrimaryCommandDispatcher;
+class hkSecondaryCommandDispatcher;
+class hkReferencedObject;
+class hknpMaterialLibrary;
+class hknpMotionPropertiesLibrary;
+class hknpBodyQualityLibrary;
+class hknpShapeTagCodec;
+class hknpNullShapeTagCodec;
+class hknpEventDispatcher;
+class hknpInternalCommandProcessor;
+class hknpPostCollideTask;
+class hknpPostSolveTask;
+class hknpSimulationContext;
+class hknpActionManager;
 class hknpWorld {
 public:
     void* unk000;
     void* unk008;
-    void* m_bodyManager_m_world;
-    void* m_bodyManager_m_motionManager;
-    void* m_bodyManager_m_bodies_m_data;
+    hknpWorld* m_bodyManager_m_world;
+    hknpMotionManager* m_bodyManager_m_motionManager;
+    hknpBody* m_bodyManager_m_bodies_m_data;
     void* unk028;
     void* unk030;
-    void* m_bodyManager_m_previousAabbs_m_data;
+    hkAabb16* m_bodyManager_m_previousAabbs_m_data;
     void* unk040;
-    void* m_bodyManager_m_bodyNames_m_data;
+    hkStringPtr* m_bodyManager_m_bodyNames_m_data;
     void* unk050;
     void* m_bodyManager_m_propertyMap_m_elem;
     void* unk060;
     void* unk068;
     void* unk070;
-    void* m_bodyManager_m_activeBodyIds_m_data;
+    hknpBodyId* m_bodyManager_m_activeBodyIds_m_data;
     void* unk080;
     void* m_bodyManager_m_bodyIdToCellIndexMap_m_data;
     void* unk090;
@@ -669,12 +704,12 @@ public:
     void* unk0A0;
     void* m_bodyManager_m_scheduledBodyChangeIndices_m_data;
     void* unk0B0;
-    void* m_bodyManager_m_bodiesToAddAsActive_m_data;
+    hknpBodyId* m_bodyManager_m_bodiesToAddAsActive_m_data;
     void* unk0C0;
-    void* m_bodyManager_m_bodiesToAddAsInactive_m_data;
+    hknpBodyId* m_bodyManager_m_bodiesToAddAsInactive_m_data;
     void* unk0D0;
-    void* m_motionManager_m_bodyManager;
-    void* m_motionManager_m_motions_m_data;
+    hknpBodyManager* m_motionManager_m_bodyManager;
+    hknpMotion* m_motionManager_m_motions_m_data;
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
@@ -682,18 +717,18 @@ public:
     void* m_motionManager_m_activeMotionGrid_m_data;
     void* unk110;
     void* unk118;
-    void* m_constraintManager_m_world;
-    void* m_constraintManager_m_constraintBuffer;
+    hknpWorld* m_constraintManager_m_world;
+    hknpConstraint* m_constraintManager_m_constraintBuffer;
     void* unk130;
     void* unk138;
     void* unk140;
     void* unk148;
-    void* m_modifierManager;
-    void* m_persistentStreamAllocator_m_pntr;
-    void* m_stepLocalStreamAllocator;
-    void* m_simulation;
-    void* m_spaceSplitter;
-    void* m_broadPhase;
+    hknpModifierManager* m_modifierManager;
+    hkBlockStreamAllocator* m_persistentStreamAllocator_m_pntr;
+    hkBlockStreamAllocator* m_stepLocalStreamAllocator;
+    hknpSimulation* m_simulation;
+    hknpSpaceSplitter* m_spaceSplitter;
+    hknpBroadPhase* m_broadPhase;
     void* unk180;
     void* unk188;
     void* unk190;
@@ -708,11 +743,11 @@ public:
     void* unk1D8;
     void* unk1E0;
     void* unk1E8;
-    void* m_collisionCacheManager;
-    void* m_collisionDispatcher;
-    void* m_collisionQueryDispatcher;
+    hknpCollisionCacheManager* m_collisionCacheManager;
+    hknpCollisionDispatcher* m_collisionDispatcher;
+    hknpCollisionQueryDispatcherBase* m_collisionQueryDispatcher;
     void* unk208;
-    void* m_lastFrameContactData_m_allocator;
+    hkBlockStreamAllocator* m_lastFrameContactData_m_allocator;
     void* unk218;
     void* m_lastFrameContactData_m_blockStreamPpu;
     void* unk228;
@@ -745,8 +780,8 @@ public:
     void* unk300;
     void* unk308;
     void* unk310;
-    void* m_contactSolver;
-    void* m_constraintAtomSolver;
+    hknpContactConstraintSolver* m_contactSolver;
+    hknpConstraintAtomSolver* m_constraintAtomSolver;
     void* unk328;
     void* unk330;
     void* unk338;
@@ -790,12 +825,12 @@ public:
     void* unk460;
     void* unk468;
     void* unk470;
-    void* m_solverVelocities_m_data;
+    hknpSolverVelocity* m_solverVelocities_m_data;
     void* unk480;
-    void* m_solverSumVelocities_m_data;
+    hknpSolverSumVelocity* m_solverSumVelocities_m_data;
     void* unk490;
     void* unk498;
-    void* m_deactivationManager;
+    hknpDeactivationManager* m_deactivationManager;
     void* unk4A8;
     void* m_signals_m_worldDestroyed_m_slots_m_ptrAndInt;
     void* m_signals_m_worldShifted_m_slots_m_ptrAndInt;
@@ -826,15 +861,15 @@ public:
     void* m_signals_m_postCollide_m_slots_m_ptrAndInt;
     void* m_signals_m_preSolve_m_slots_m_ptrAndInt;
     void* m_signals_m_postSolve_m_slots_m_ptrAndInt;
-    void* m_commandDispatcher;
-    void* m_traceDispatcher_m_pntr;
+    hkPrimaryCommandDispatcher* m_commandDispatcher;
+    hkSecondaryCommandDispatcher* m_traceDispatcher_m_pntr;
     void* m_userData;
     void* unk5B0;
     void* unk5B8;
-    void* m_defaultModifierSet_m_pntr;
-    void* m_materialLibrary_m_pntr;
-    void* m_motionPropertiesLibrary_m_pntr;
-    void* m_qualityLibrary_m_pntr;
+    hkReferencedObject* m_defaultModifierSet_m_pntr;
+    hknpMaterialLibrary* m_materialLibrary_m_pntr;
+    hknpMotionPropertiesLibrary* m_motionPropertiesLibrary_m_pntr;
+    hknpBodyQualityLibrary* m_qualityLibrary_m_pntr;
     void* m_dirtyMaterials_m_storage_m_words_m_data;
     void* unk5E8;
     void* unk5F0;
@@ -846,29 +881,31 @@ public:
     void* m_shapeManager_m_freeMutableShapeInfos_m_data;
     void* unk628;
     void* unk630;
-    void* m_shapeTagCodec_m_pntr;
-    void* m_nullShapeTagCodec;
-    void* m_eventDispatcher_m_pntr;
-    void* m_internalPhysicsCommandDispatcher_m_pntr;
+    hknpShapeTagCodec* m_shapeTagCodec_m_pntr;
+    hknpNullShapeTagCodec* m_nullShapeTagCodec;
+    hknpEventDispatcher* m_eventDispatcher_m_pntr;
+    hknpInternalCommandProcessor* m_internalPhysicsCommandDispatcher_m_pntr;
     void* unk658;
-    void* m_postCollideTask;
-    void* m_postSolveTask;
+    hknpPostCollideTask* m_postCollideTask;
+    hknpPostSolveTask* m_postSolveTask;
     void* unk670;
-    void* m_simulationContext;
-    void* m_actionManager;
+    hknpSimulationContext* m_simulationContext;
+    hknpActionManager* m_actionManager;
     void* unk688;
     hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
+class hkTaskQueue;
+class hkbnpPhysicsInterface;
 class bhkWorld {
 public:
     void* unk000;
     void* unk008;
-    void* spTaskQueue_m_pntr;
+    hkTaskQueue* spTaskQueue_m_pntr;
     void* StepListenerA_pBuffer;
     void* unk020;
     void* unk028;
-    void* spBehaviorInterface_m_pntr;
+    hkbnpPhysicsInterface* spBehaviorInterface_m_pntr;
     void* unk038;
     void* unk040;
     void* unk048;
@@ -1883,10 +1920,12 @@ public:
     T* m_pObject;
 };
 
+class bhkNPCollisionObject;
+class BSNavmeshObstacleCoverData;
 class BSNavmeshObstacleData : public NiRefObject {
 public:
-    void* pColObj;
-    void* spCoverData;
+    bhkNPCollisionObject* pColObj;
+    BSNavmeshObstacleCoverData* spCoverData;
     NiPoint3A Center;
     float hkRot[4];
     NiMatrix3 OriginalOrientation;
@@ -3244,11 +3283,12 @@ int DynamicNavmesh_BuildThread_ConnectExternalPortals_ValidPortalLink_CompareSco
 void ArrayBuildHeap_ConnectExternalPortals(BSTArray<ValidPortalLink, BSScrapArrayAllocator>& array, unsigned start, unsigned count,
                    int (&compare)(const ValidPortalLink&, const ValidPortalLink&));   // ArrayBuildHeap
 
+class _RTL_CRITICAL_SECTION_DEBUG;
 class BSThread {
 public:
     virtual ~BSThread();
 
-    void* CriticalSection_CriticalSection_DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_CriticalSection_DebugInfo;
     void* unk10;
     void* CriticalSection_CriticalSection_OwningThread;
     void* CriticalSection_CriticalSection_LockSemaphore;
@@ -3719,10 +3759,11 @@ template void BSTArray<DynamicNavmesh::OperationRecord, BSTArrayHeapAllocator>::
 namespace ns_BSTArray_ConstructItems_OperationRecord {
 class BSNavmeshObstacleData;
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned iFormFlags, iFormID;
     unsigned short sInGameFormFlags;
     unsigned char cFormType;

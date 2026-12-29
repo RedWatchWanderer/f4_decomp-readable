@@ -48,9 +48,11 @@ public:
         float m_fScale;
     } m_kLocal;
 };
+class TESForm;
+class TESBoundObject;
 struct LoadedInventoryModel {
-    void* pItemBase;
-    void* pModelObj;
+    TESForm* pItemBase;
+    TESBoundObject* pModelObj;
     NiAVObject* spModel;
     char modelAndInterpolation[136];
 };

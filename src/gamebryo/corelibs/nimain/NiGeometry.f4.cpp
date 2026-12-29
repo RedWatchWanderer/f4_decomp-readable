@@ -44,12 +44,13 @@ struct NiAVObject_ctor_
     NiAVObject_ctor_();
 };
 
+class NiSkinInstance;
 struct NiGeometry : NiAVObject_ctor_
 {
     Ptr<RefObject> spA;   // 0x120
     Ptr<RefObject> spB;   // 0x128
     Ptr<RefObject> spData; // 0x130
-    void* m_spSkinInstance_m_pObject;
+    NiSkinInstance* m_spSkinInstance_m_pObject;
     void* pRendererData;
     NiGeometry(RefObject* data);
 };

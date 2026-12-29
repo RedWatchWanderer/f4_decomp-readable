@@ -232,6 +232,7 @@ public:
     uint8_t unknown050[0x90 - 0x50];
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -251,7 +252,7 @@ public:
     unsigned char m_dispatchType;      // 0x13
     float m_convexRadius;          // 0x14
     unsigned __int64 m_userData;   // 0x18
-    void* m_properties;            // 0x20
+    hkRefCountedProperties* m_properties;            // 0x20
     uint8_t unknown028[8];
 };
 
@@ -485,13 +486,14 @@ namespace bhkUtilFunctions
     bool GetMaterialIsStairs(unsigned int uiMaterial);
 }
 
+class NiAVObject;
 class bhkNPCollisionObject
 {
 public:
     static bhkNPCollisionObject* Getbhk(const hknpBody& arBody);
 
     uint8_t unknown000[0x10];
-    void* m_pkSceneObject;   // 0x10
+    NiAVObject* m_pkSceneObject;   // 0x10
     uint8_t unknown018[0x30 - 0x18];
 };
 

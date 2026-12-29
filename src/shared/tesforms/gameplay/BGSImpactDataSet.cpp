@@ -239,6 +239,8 @@ struct FileMap
     void* m_entries;        // 28
 };
 
+class BSFile;
+class TESObjectCELL;
 class TESFile
 {
 public:
@@ -251,8 +253,8 @@ public:
     TESFile* pThreadSafeParent;         // 008
     FileMap ThreadSafeFileMap;          // 010
     void* spPageCache;                  // 040
-    void* m_pLockedFile;                // 048
-    void* m_pFile;                      // 050
+    BSFile* m_pLockedFile;                // 048
+    BSFile* m_pFile;                      // 050
     void* pFormUserDataBitArray;        // 058
     void* pFormVersionBitArray;         // 060
     void* pFormIDBitArray;              // 068
@@ -262,7 +264,7 @@ public:
     uint32_t m_uiBufferAllocSize;       // 280
     uint32_t m_firstCellOffset;         // 284
     uint32_t m_currCellOffset;          // 288
-    void* m_pCurrCell;                  // 290
+    TESObjectCELL* m_pCurrCell;                  // 290
     uint32_t m_currRefOffset;           // 298
     FORM m_currentform;                 // 29c
     uint32_t m_currentchunkID;          // 2b4
@@ -285,6 +287,7 @@ struct FormTypeScope
     uint32_t m_saved;
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -363,7 +366,7 @@ public:
     void LoadSoundTagComponent(TESFile* file);                            // loads STCP
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 
-    void* SourceFiles;          // 08
+    TESFileArray* SourceFiles;          // 08
     uint32_t iFormFlags;        // 10
     uint32_t m_formID;          // 14
     uint16_t sInGameFormFlags;  // 18

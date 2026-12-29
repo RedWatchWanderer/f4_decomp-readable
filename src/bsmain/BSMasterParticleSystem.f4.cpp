@@ -147,6 +147,9 @@ public:
     unsigned int FadeNodeDepth;
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 class NiNode {
 public:
     virtual ~NiNode();
@@ -154,9 +157,9 @@ public:
 
     void* pUnknown008;
     void* pUnknown010;
-    void* pUnknown018;
-    void* pUnknown020;
-    void* pUnknown028;
+    NiTimeController* pUnknown018;
+    NiExtraDataContainer* pUnknown020;
+    NiNode* pUnknown028;
     void* pUnknown030;
     void* pUnknown038;
     void* pUnknown040;
@@ -183,7 +186,7 @@ public:
     void* pUnknown0E8;
     void* pUnknown0F0;
     void* pUnknown0F8;
-    void* pUnknown100;
+    NiCollisionObject* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
     void* pUnknown118;

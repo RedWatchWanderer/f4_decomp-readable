@@ -290,13 +290,14 @@ public:
 };
 
 // The character setup: the generator output/behavior graph pointers and the database holder.
+class hkaSkeleton;
 class hkbCharacterSetup
 {
 public:
     char          m_pad00[0x20];
-    void*         m_field20;   // 0x20
+    hkaSkeleton*         m_field20;   // 0x20
     char          m_pad28[0x38 - 0x28];
-    void*         m_field38;   // 0x38
+    hkbAnimationBindingSet*         m_field38;   // 0x38
     hkbSetupDB*   m_pDB;       // 0x40
 };
 
@@ -918,6 +919,8 @@ class hkbGenerator : public hkbNode
 };
 
 // Member names and extents follow the executable's class reflection.
+class hkPseudoRandomGenerator;
+class hkbNodePartitionInfo;
 class hkbBehaviorGraph : public hkbGenerator
 {
 public:
@@ -927,7 +930,7 @@ public:
     hkArray<hkUint16> m_uniqueIdPool;
     void* m_idToStateMachineTemplateMap;
     hkArray<int> m_mirroredExternalIdMap;
-    void* m_pseudoRandomGenerator;
+    hkPseudoRandomGenerator* m_pseudoRandomGenerator;
     hkRefPtr<hkbGenerator> m_rootGenerator;
     hkRefPtr<hkbBehaviorGraphData> m_data;
     const hkbBehaviorGraph* m_template;
@@ -942,7 +945,7 @@ public:
     void* m_nodeTemplateToCloneMap;
     void* m_stateListenerTemplateToCloneMap;
     hkArray<hkbNode*> m_recentlyCreatedClones;
-    void* m_nodePartitionInfo;
+    hkbNodePartitionInfo* m_nodePartitionInfo;
     int m_numIntermediateOutputs;
     hkArray<int> m_intermediateOutputSizes;
     hkArray<void*> m_jobs;
@@ -2581,10 +2584,11 @@ struct BSTTuple
 };
 
 
+class hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject
 {
 public:
-    void* m_variableBindingSet;         // 0x10
+    hkbVariableBindingSet* m_variableBindingSet;         // 0x10
     void* m_bindingData;                // 0x18
     int m_numBindings;                  // 0x20
     int m_bindingCapacityAndFlags;      // 0x24
@@ -2600,6 +2604,7 @@ enum hkbCloneState
     CLONE_STATE_CLONE = 2
 };
 
+class hkbNodeInfo;
 class hkbNode : public hkbBindable
 {
 public:
@@ -2608,7 +2613,7 @@ public:
     unsigned short m_id;                // 0x40
     signed char m_cloneState;           // 0x42
     unsigned char m_type;               // 0x43
-    void* m_nodeInfo;                   // 0x48
+    hkbNodeInfo* m_nodeInfo;                   // 0x48
 };
 
 class hkbGenerator : public hkbNode
@@ -2847,8 +2852,9 @@ extern "C" uint32_t BSTObjectArena_Add_BSFixedString_float(Cls* self, void* src,
 namespace ns_AddUnique_LoadedBehavior_BSTObjectArenaScrapAlloc_32 {
 // One arena element: an intrusive smart pointer to a behaviour graph.
 // src: PC_PDB_2019 type (LoadedBehavior)
+class hkbBehaviorGraph;
 struct LoadedBehavior {
-    void* m_pObject;   // +0x00 (BSTSmartPointer)
+    hkbBehaviorGraph* m_pObject;   // +0x00 (BSTSmartPointer)
 };
 
 // The scrap-allocator base.  src: PC_PDB_2019 type
@@ -6833,10 +6839,11 @@ struct EntryQueueSet {
     }
 };
 
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc {
 public:
     void Deallocate(void* p) const;
-    void* pAllocatorState;
+    ScrapHeap* pAllocatorState;
 };
 
 struct AssetLoaderEntry {

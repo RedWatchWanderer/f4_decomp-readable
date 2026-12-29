@@ -3715,12 +3715,13 @@ void BSTObjectArena_Clear_Instance(ObjectArena* arena, bool release)
 // @f4 0x14004e540
 namespace ns_BSTObjectArena_ClearFront_Instance {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc {
 public:
     // BSTObjectArenaScrapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)
     void BSTObjectArenaScrapAlloc_Deallocate(void* block);
 
-    void* heap;  // src: reasoned (8 bytes before the arena's fields)
+    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
 };
 
 // A stand-in for BGSMod::Attachment::Instance (16 bytes, read from the page size).  src: reasoned

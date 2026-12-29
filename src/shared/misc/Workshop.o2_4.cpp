@@ -787,10 +787,11 @@ public:
   float GetValue(const ActorValueInfo &arInfo) const throw() { return GetActorValue(arInfo); }
 };
 
+class TESFileArray;
 class TESForm {
 public:
   void **methods;
-  void *pSourceFiles;
+  TESFileArray* pSourceFiles;
   unsigned int formFlags;
   unsigned int formID;
   unsigned short inGameFormFlags;
@@ -2143,6 +2144,7 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 };
 
 // TESForm, only the members these functions read.  src: modding community (layout)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -2152,7 +2154,7 @@ public:
 
     unsigned int GetFormID() const { return uiFormID; }
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int uiFormFlags;
     unsigned int uiFormID;
     unsigned short usInGameFormFlags;
@@ -2549,12 +2551,13 @@ public:
 
 
 // src: PC_PDB_2019 (BaseExtraList)
+class BSExtraData;
 class BaseExtraList
 {
 public:
     BSExtraData* GetExtraData(unsigned char aucType) const throw();
 
-    void* pHead;
+    BSExtraData* pHead;
     void* ppTail;
     void* pPresence;
 };
@@ -2753,7 +2756,7 @@ class BSExtraData : public ExtraDataRoot {
 public:
   virtual ~BSExtraData() {}
 protected:
-  void *next;
+  BSExtraData* next;
   uint16_t flags;
   uint8_t type;
 };
@@ -5645,10 +5648,11 @@ void BaseExtraList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
 Reference* ExtraDataList_GetLinkedRef(InventoryOwner* owner, InventoryEntry* entry, bool create);
 extern InventoryEntry* Workshop_WorkshopItemKeyword_pForm;
 
+class BSExtraData;
 struct ExtraDataList
 {
     void* head;
-    void* presence;
+    BSExtraData* presence;
     void* allocator;
 };
 
@@ -6056,6 +6060,9 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 struct TESObjectCELL;
 struct TESWorldSpace;
 class TESBoundObject;
+class BGSPrimitive;
+class INSTANCE_FILTER;
+class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
     NEW_REFR_DATA(const NiPoint3& arLocation, const NiPoint3& arDirection, TESBoundObject* apObject, TESObjectCELL* apInterior, TESWorldSpace* apWorld)
         : location(arLocation), direction(arDirection), object(apObject), interior(apInterior), world(apWorld), reference(0), addPrimitive(0), additionalData(0), instanceFilter(0),
@@ -6067,11 +6074,11 @@ struct NEW_REFR_DATA {
     TESObjectCELL* interior;
     TESWorldSpace* world;
     TESObjectREFR* reference;
-    void* addPrimitive;
+    BGSPrimitive* addPrimitive;
     void* additionalData;
     struct ExtraOwner { ExtraDataList* ptr; ExtraOwner() : ptr(0) {} ~ExtraOwner() { if (ptr) ptr->release(); } } extra;
-    void* instanceFilter;
-    void* modExtra;
+    INSTANCE_FILTER* instanceFilter;
+    BGSObjectInstanceExtra* modExtra;
     unsigned short maxLevel;
     bool forcePersist, clearStillLoadingFlag, initializeScripts, initiallyDisabled;
 };
@@ -6468,10 +6475,11 @@ int32_t Visitor::Workshop_lambda_e509066e_operator_call(Item* item)
 
 // @f4 0x1402022e0
 namespace ns_Workshop_lambda_b5d9fab4_operator_call {
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     void** data;                // 0x08
     uint32_t capacity;          // 0x10
 };
@@ -6652,13 +6660,14 @@ namespace ns_Workshop_lambda_1e2e2f32_operator_call {
 // result is found.
 
 // src: PC_PDB_2019 (TESForm, the fields used here)
+class TESFileArray;
 class TESForm
 {
 public:
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
     void* pVtable;          // 00
-    void* pSourceFiles;     // 08
+    TESFileArray* pSourceFiles;     // 08
     uint32_t iFormFlags;    // 10
     uint32_t iFormID;       // 14
 };
@@ -7908,10 +7917,11 @@ unsigned int Workshop_lambda_9c9d2e4e_operator_call(Object* apThis, unsigned __i
 
 // @f4 0x140203df0
 namespace ns_Workshop_lambda_9fa51917_operator_call {
+class TESFileArray;
 struct TESForm
 {
     const void* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formId;
 };
@@ -8336,6 +8346,9 @@ public:
     TESObjectREFR* GetLinkedRefChild(BGSKeyword* apKeyword, TESObjectREFR* apParent);
 };
 
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm {
 public:
     void SetLinkedRef(TESObjectREFR* apTarget, BGSKeyword* apKeyword);
@@ -8360,15 +8373,15 @@ public:
     uint64_t uiUnknownA0;          // meaning unknown
     uint64_t uiUnknownA8;          // meaning unknown
     uint64_t uiUnknownB0;          // meaning unknown
-    void* pParentCell;              // +B8
+    TESObjectCELL* pParentCell;              // +B8
     uint64_t uiDataC0;             // OBJ_REFR data, meaning unknown
     uint64_t uiDataC8;             // OBJ_REFR data, meaning unknown
     uint64_t uiDataD0;             // OBJ_REFR data, meaning unknown
     uint64_t uiDataD8;             // OBJ_REFR data, meaning unknown
     uint64_t uiDataE0;             // OBJ_REFR data, meaning unknown
     uint64_t uiDataE8;             // OBJ_REFR data, meaning unknown
-    void* pLoadedData;              // +F0
-    void* pInventoryList;           // +F8
+    LOADED_REF_DATA* pLoadedData;              // +F0
+    BGSInventoryList* pInventoryList;           // +F8
     ExtraDataList* spExtraList;     // +100
 };
 
@@ -9017,6 +9030,7 @@ namespace ns_Workshop_Budget_RemoveObject {
 class TESObjectREFR;
 
 // src: PC_PDB_2019 (TESForm, reduced: the form type and the virtual slots up to TESObjectREFR::Get3D)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -9162,7 +9176,7 @@ public:
     virtual void VirtualSlot139();
     virtual NiAVObject* Get3D() const;            // slot 140
 
-    void* pSourceFiles;                           // 08
+    TESFileArray* pSourceFiles;                           // 08
     unsigned int iFormFlags;                      // 10
     unsigned int iFormID;                         // 14
     unsigned short sInGameFormFlags;              // 18
@@ -10405,9 +10419,10 @@ private:
 };
 
 
+class BSExtraData;
 struct BaseExtraList
 {
-    void* head;    // 00
+    BSExtraData* head;    // 00
     void* tail;    // 08
     void* presence; // 10
 };
@@ -10427,6 +10442,7 @@ enum
     kExtraType_Workshop = 0xBF,
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -10445,7 +10461,7 @@ public:
     virtual void CreateDuplicateForm();
     virtual void AddChange(uint32_t flag); // 68
 
-    void* sourceFiles;        // 08
+    TESFileArray* sourceFiles;        // 08
     uint32_t flags;           // 10
     uint32_t formID;          // 14
     uint16_t inGameFormFlags; // 18
@@ -10460,6 +10476,10 @@ public:
     uint32_t handle;
 };
 
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -10482,15 +10502,15 @@ public:
     void* unkA0;                // A0
     void* unkA8;                // A8
     void* unkB0;                // B0
-    void* pParentCell;                // B8
+    TESObjectCELL* pParentCell;                // B8
     void* unkC0;                // C0
     void* unkC8;                // C8
     void* unkD0;                // D0
     void* unkD8;                // D8
-    void* data_pObjectReference;                // E0
+    TESBoundObject* data_pObjectReference;                // E0
     void* unkE8;                // E8
-    void* pLoadedData;                // F0
-    void* pInventoryList;                // F8
+    LOADED_REF_DATA* pLoadedData;                // F0
+    BGSInventoryList* pInventoryList;                // F8
     ExtraDataList* extraList;   // 100
 };
 
@@ -12333,10 +12353,11 @@ public:
   float GetValue(const ActorValueInfo &arInfo) const throw() { return GetActorValue(arInfo); }
 };
 
+class TESFileArray;
 class TESForm {
 public:
   void **methods;
-  void *pSourceFiles;
+  TESFileArray* pSourceFiles;
   unsigned int formFlags;
   unsigned int formID;
   unsigned short inGameFormFlags;
@@ -12969,9 +12990,10 @@ struct ConditionCheckParams {
   ConditionCheckParams(TESObjectREFR *apActionRef, TESObjectREFR *apTargetRef, const TESForm *apForm);
 };
 
+class TESConditionItem;
 class TESCondition {
 public:
-  void *head;
+  TESConditionItem* head;
   bool IsTrueForAllButFunction(ConditionCheckParams &aParamData, unsigned aiFunction) const;
 };
 
@@ -14024,6 +14046,7 @@ struct Params_Workshop_Update
     ~Params_Workshop_Update() throw();
 };
 
+class TESObjectCELL;
 class Actor
 {
 public:
@@ -14260,7 +14283,7 @@ public:
     virtual void GetEyeAngles();
     virtual void Apply(Params_Workshop_Update* params, float* b, void* unused) throw();
     char pad[0xb8 - 8];
-    void* ref;              // 0xb8
+    TESObjectCELL* ref;              // 0xb8
     char padc0[8];
     float scale;            // 0xc8
 };
@@ -14736,9 +14759,10 @@ struct NiAVObject {
 };
 
 // src: modding community (form layout and actor reference type)
+class TESFileArray;
 struct TESForm {
     const void* vtable;
-    const void* sourceFiles;
+    const TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -16548,13 +16572,14 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 };
 
 // src: PC_PDB_2019 (BGSConstructibleObject; only the component list is read here)
+class BGSSoundDescriptorForm;
 class BGSConstructibleObject : public TESForm
 {
 public:
     // 0x20-0x4f: the BGSPickupPutdownSounds and TESDescription bases, not read here
     void* unk20;
-    void* pPickupSound;
-    void* pPutdownSound;
+    BGSSoundDescriptorForm* pPickupSound;
+    BGSSoundDescriptorForm* pPutdownSound;
     void* unk38;
     void* unk40;
     void* unk48;

@@ -247,11 +247,17 @@ void RegisterProcedureAcquireFactory() {
 
 // @f4 0x1406c2340
 namespace ns_BGSProcedureAcquire_SubProcessSneakAndActivate {
+class TESFileArray;
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR {
 public:
     virtual ~TESObjectREFR();
 
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     void* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
@@ -273,16 +279,16 @@ public:
     void* pUnknownA0;
     void* pUnknownA8;
     void* pUnknownB0;
-    void* pUnknownB8;
+    TESObjectCELL* pUnknownB8;
     void* pUnknownC0;
     void* pUnknownC8;
     void* pUnknownD0;
     void* pUnknownD8;
-    void* pUnknownE0;
+    TESBoundObject* pUnknownE0;
     void* pUnknownE8;
-    void* pUnknownF0;
-    void* pUnknownF8;
-    void* pUnknown100;
+    LOADED_REF_DATA* pUnknownF0;
+    BGSInventoryList* pUnknownF8;
+    ExtraDataList* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
     void* pUnknown118;

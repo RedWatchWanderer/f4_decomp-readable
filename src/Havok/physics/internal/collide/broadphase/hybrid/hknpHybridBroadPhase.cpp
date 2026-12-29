@@ -72,13 +72,14 @@ namespace hkAlgorithm
 struct hknpBodyIdBaseDiscriminant;
 
 
+class hknpShape;
 class __declspec(align(16)) hknpBody
 {
 public:
     hkTransformf m_transform;
     unsigned int m_flags;
     unsigned int m_collisionFilterInfo;
-    const void* m_shape;
+    const hknpShape* m_shape;
     hkAabb16 m_aabb;
     hknpBodyId m_id;
     hknpBodyId m_nextAttachedBodyId;

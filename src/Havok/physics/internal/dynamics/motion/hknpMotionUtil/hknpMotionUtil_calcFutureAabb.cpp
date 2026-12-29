@@ -7,6 +7,7 @@
 #include "hkPlanarPrelude.h"
 #include "hkAabb16.h"
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -19,7 +20,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     unsigned __int64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 };
 
 class hknpBody

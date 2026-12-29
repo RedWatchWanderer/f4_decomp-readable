@@ -426,7 +426,7 @@ public:
         AVTYPE_CONDITION = 5
     };
 
-    void* vtbl;                        // +0x00
+    ActorValueInfo* vtbl;                        // +0x00
     ActorValueInfo* ActionPoints;      // +0x08
     uint64_t pAGGRESSION;
     uint64_t pAGILITY;
@@ -573,10 +573,12 @@ public:
     float fRadsRegenDelay;             // +0x6c
 };
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess {
 public:
-    void* pMiddleLow;                  // +0x00
-    void* pMiddleHigh;                 // +0x08
+    MiddleLowProcessData* pMiddleLow;                  // +0x00
+    MiddleHighProcessData* pMiddleHigh;                 // +0x08
     HighProcessData* pHigh;            // +0x10
 
     void SetRegenDelay(const ActorValueInfo& arInfo, float afValue);
@@ -855,11 +857,13 @@ public:
     char eventSourceAndPose[0x60];
     ActorPackage RunOncePackage;
 };
+class MiddleLowProcessData;
+class HighProcessData;
 class AIProcess {
 public:
-    void *pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData *pMiddleHigh;
-    void *pHigh;
+    HighProcessData* pHigh;
     ActorPackage CurrentPackage;
     char processState[0xbc-0x48];
     RefHandle hTarget;
@@ -1022,13 +1026,14 @@ namespace ns_CheckShouldHelp {
 
 class Actor;
 
+class TESForm;
 class BGSWorldLocation
 {
 public:
     float fX;
     float fY;
     float fZ;
-    void* pWorldSpace;
+    TESForm* pWorldSpace;
 };
 
 class AITimeStamp
@@ -1399,12 +1404,13 @@ public:
     ActorValueInfo* pConfidence;  // +98 registered as "Confidence" (RegisterActorValues)
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* pSourceFiles;               // +08
+    TESFileArray* pSourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short usInGameFormFlags; // +18
@@ -1814,12 +1820,12 @@ public:
     void* unk158;   // 0x158
     void* unk160;   // 0x160
     void* unk168;   // 0x168
-    void* spCollisionObject_m_pObject;   // 0x170
-    void* spDroppedRefr_m_pObject;   // 0x178
+    bhkNPCollisionObject* spCollisionObject_m_pObject;   // 0x170
+    TESObjectREFR* spDroppedRefr_m_pObject;   // 0x178
     void* unk180;   // 0x180
     void* unk188;   // 0x188
     void* unk190;   // 0x190
-    void* spLight_m_pObject;   // 0x198
+    NiLight* spLight_m_pObject;   // 0x198
     void* spActorCause_m_pObject;   // 0x1a0
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hShooter;   // 0x1a8
 };

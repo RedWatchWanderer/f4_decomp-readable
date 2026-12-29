@@ -765,8 +765,9 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, __int64 arEvent
 
 // @f4 0x140c410b0
 namespace ns_PipboyStatsData_ProcessEvent_BGSInventoryItemEvent {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;
@@ -1077,9 +1078,10 @@ struct PipboyArray {
   unsigned GetSize() const;
   void RemoveElement(unsigned index);
 };
+class MagicItem;
 struct ActiveEffect {
   char form[0x48];
-  void *source;
+  MagicItem* source;
 };
 struct KeyName {
   const char *text;

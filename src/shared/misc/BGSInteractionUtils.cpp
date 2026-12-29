@@ -189,9 +189,10 @@ public:
     const char* data;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 };
@@ -2740,10 +2741,11 @@ public:
     unsigned int size;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     unsigned int capacity;
 };
@@ -3154,9 +3156,10 @@ namespace ns_BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_cto
 void BSTArrayBase_ctor(void* base);
 bool BSTArrayBase_InitialReserve(void* base, void* functor, uint32_t count, uint32_t elemSize);
 
+class ScrapHeap;
 class BSScrapArrayAllocator {  // src: RTTI
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 
@@ -4313,12 +4316,13 @@ inline MemoryManager& MemoryManager::GetSingleton()
 // BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
 void BSTArrayBase_dtor(BSTArrayBase* pBase);
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void Deallocate();
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     unsigned int uiCapacity;
 };
@@ -4487,10 +4491,11 @@ void* hknpSphereShape_scalar_deleting_dtor(ShapeObject* self, unsigned int flags
 // @f4 0x1401a1310
 namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_BGSInteractionUtils {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };
@@ -5986,6 +5991,7 @@ struct hkRelArray
 };
 
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -6010,7 +6016,7 @@ public:
     };
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 

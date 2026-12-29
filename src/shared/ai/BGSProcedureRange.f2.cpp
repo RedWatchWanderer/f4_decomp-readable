@@ -264,6 +264,8 @@ public:
 };
 
 // A navmesh; only its waypoints are used here.  src: PC_PDB_2019 BSNavmesh (WaypointsA at 0x1f0)
+class BSPathingCell;
+class BSNavmeshInfo;
 class BSNavmesh {
 public:
     const void* const* vtable;
@@ -272,8 +274,8 @@ public:
         unk0d8, unk0e0, unk0e8, unk0f0, unk0f8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138,
         unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0,
         unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8;
-    void* spParentCell;
-    void* pNavmeshInfo;
+    BSPathingCell* spParentCell;
+    BSNavmeshInfo* pNavmeshInfo;
     Unknown_WaypointArray WaypointsA;
 };
 
@@ -386,6 +388,7 @@ struct Unknown_Functor {
 
 
 // The running state of a range procedure.  src: PC_PDB_2019 BGSProcedureRangeExecState
+class NiNode;
 class BGSProcedureRangeExecState {
 public:
     // A waypoint with its score.  src: PC_PDB_2019 BGSProcedureRangeExecState::WaypointRecord
@@ -429,7 +432,7 @@ protected:
 public:
     const void* const* vtable;
     const void* const* sinkVtable;
-    void* spWaypointGeometry;
+    NiNode* spWaypointGeometry;
     uint64_t CurrentTargetLocation00;
     uint64_t CurrentTargetLocation08;
     uint64_t CurrentTargetLocation10;

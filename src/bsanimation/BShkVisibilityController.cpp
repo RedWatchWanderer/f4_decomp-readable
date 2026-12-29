@@ -355,6 +355,7 @@ extern MemoryManager MemoryManager_Instance_cbuffer;     // MemoryManager single
 void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
 
 // src: RTTI (BShkNonTransformController)
+class NiRefObject;
 class __declspec(novtable) BShkNonTransformController
 {
 public:
@@ -370,7 +371,7 @@ public:
     static void operator delete(void* block);
 
     uint32_t uiSource;   // 08
-    void* spTarget_m_pObject;      // 10
+    NiRefObject* spTarget_m_pObject;      // 10
 };
 
 // src: RTTI (BShkVisibilityController)

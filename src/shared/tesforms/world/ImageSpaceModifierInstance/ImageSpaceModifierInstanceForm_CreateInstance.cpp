@@ -78,7 +78,7 @@ public:
     static ImageSpaceModifierInstanceForm* CreateInstance(const BSFixedString& arName);
 
     TESImageSpaceModifier* pImageSpaceMod;       // 0x28
-    void*                  pLastImageSpaceMod;   // 0x30
+    TESImageSpaceModifier*                  pLastImageSpaceMod;   // 0x30
     uint32_t               fLastStrength;        // 0x38
     NiPointer<NiAVObject>  spField40;            // 0x40
     uint32_t               uiField48;            // 0x48

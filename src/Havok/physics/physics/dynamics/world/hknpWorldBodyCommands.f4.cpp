@@ -1376,16 +1376,18 @@ struct hknpThreadSafetyCheck
     };
 };
 
+class hkpConstraintData;
+class hkpConstraintAtom;
 struct hknpConstraint
 {
     unsigned int m_bodyIdA;
     unsigned int m_bodyIdB;
-    void* m_data;
+    hkpConstraintData* m_data;
     hknpConstraintId m_id;
     unsigned short m_immediateId;
     unsigned char m_flags;
     unsigned char m_type;
-    const void* m_atoms;
+    const hkpConstraintAtom* m_atoms;
     unsigned short m_sizeOfAtoms;
     unsigned short m_sizeOfSchemas;
     unsigned char m_numSolverResults;
@@ -4768,16 +4770,18 @@ struct hknpThreadSafetyCheck
     };
 };
 
+class hkpConstraintData;
+class hkpConstraintAtom;
 struct hknpConstraint
 {
     unsigned int m_bodyIdA;
     unsigned int m_bodyIdB;
-    void* m_data;
+    hkpConstraintData* m_data;
     hknpConstraintId m_id;
     unsigned short m_immediateId;
     unsigned char m_flags;
     unsigned char m_type;
-    const void* m_atoms;
+    const hkpConstraintAtom* m_atoms;
     unsigned short m_sizeOfAtoms;
     unsigned short m_sizeOfSchemas;
     unsigned char m_numSolverResults;
@@ -5250,6 +5254,7 @@ private:
     hknpThreadSafetyCheck& rCheck;
 };
 
+class hknpShape;
 class hknpBody
 {
 public:
@@ -5280,7 +5285,7 @@ public:
     hkTransformf m_transform;                              // 0x00
     hkFlags<FlagsEnum, hkUint32> m_flags;                  // 0x40
     hkUint32 m_collisionFilterInfo;                        // 0x44
-    const void* m_shape;                                   // 0x48
+    const hknpShape* m_shape;                                   // 0x48
     hkAabb16 m_aabb;                                       // 0x50
     hknpBodyId m_id;                                       // 0x60
     hknpBodyId m_nextAttachedBodyId;                       // 0x64
@@ -5293,6 +5298,7 @@ public:
     hkUint8 m_pad76[0x90 - 0x76];
 };
 
+class hknpMotionManager;
 class hknpBodyManager
 {
 public:
@@ -5334,8 +5340,8 @@ protected:
     }
 
 public:
-    void* m_world;                                        // 0x00
-    void* m_unk08;                                        // 0x08
+    hknpWorld* m_world;                                        // 0x00
+    hknpMotionManager* m_unk08;                                        // 0x08
     hkArray<hknpBody> m_bodies;                           // 0x10
     hkUint8 m_pad20[0x28 - 0x20];
     hkArray<hkAabb16> m_aabbs;                            // 0x28
@@ -5354,7 +5360,7 @@ struct hknpDeactivationState
 class hknpDeactivationManager
 {
 public:
-    void* m_world;                                       // 0x00
+    hknpWorld* m_world;                                       // 0x00
     hkArray<hknpDeactivationState> m_deactivationStates; // 0x08
 };
 
@@ -5473,6 +5479,7 @@ private:
 };
 
 // One physics body (0x90 bytes).
+class hknpShape;
 class hknpBody
 {
 public:
@@ -5491,7 +5498,7 @@ public:
     hkTransformf m_transform;                              // 0x00
     hkFlags<FlagsEnum, hkUint32> m_flags;                  // 0x40
     hkUint32 m_collisionFilterInfo;                        // 0x44
-    const void* m_shape;                                   // 0x48
+    const hknpShape* m_shape;                                   // 0x48
     hkAabb16 m_aabb;                                       // 0x50
     hknpBodyId m_id;                                       // 0x60
     hknpBodyId m_nextAttachedBodyId;                       // 0x64
@@ -5505,6 +5512,7 @@ public:
 };
 
 // src: PC_PDB_2019 (hknpBodyManager, at hknpWorld+0x10); layout from setScheduledBodyFlags (kept copy 0x1414b98c0)
+class hknpMotionManager;
 class hknpBodyManager
 {
 public:
@@ -5546,8 +5554,8 @@ protected:
     }
 
 public:
-    void* m_world;                                        // 0x00
-    void* m_unk08;                                        // 0x08
+    hknpWorld* m_world;                                        // 0x00
+    hknpMotionManager* m_unk08;                                        // 0x08
     hkArray<hknpBody> m_bodies;                           // 0x10
     hkUint8 m_pad20[0x88 - 0x20];
     hkArray<ScheduledBodyChange> m_scheduledBodyChanges;  // 0x88
@@ -5565,7 +5573,7 @@ struct hknpDeactivationState
 class hknpDeactivationManager
 {
 public:
-    void* m_world;                                       // 0x00
+    hknpWorld* m_world;                                       // 0x00
     hkArray<hknpDeactivationState> m_deactivationStates; // 0x08
 };
 

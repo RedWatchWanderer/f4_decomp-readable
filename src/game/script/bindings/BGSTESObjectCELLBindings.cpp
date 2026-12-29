@@ -2000,6 +2000,7 @@ void* Owner::BSScript_TypeTraits_TESNPC_GetFromStackFrame(uint32_t index, uint32
 
 // @f4 0x1413fa300
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESFaction_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_TESObjectCELL_TESFaction_HasStub();
@@ -2007,7 +2008,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_TESObjectCELL_TESFaction_HasStub()
@@ -2018,6 +2019,7 @@ bool TESFile::BSScript_NativeFunction0_TESObjectCELL_TESFaction_HasStub()
 
 // @f4 0x1413fa310
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_TESNPC_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_TESObjectCELL_TESNPC_HasStub();
@@ -2025,7 +2027,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_TESObjectCELL_TESNPC_HasStub()
@@ -2036,6 +2038,7 @@ bool TESFile::BSScript_NativeFunction0_TESObjectCELL_TESNPC_HasStub()
 
 // @f4 0x1413fa320
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_void_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_TESObjectCELL_void_HasStub();
@@ -2043,7 +2046,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_TESObjectCELL_void_HasStub()
@@ -2054,6 +2057,7 @@ bool TESFile::BSScript_NativeFunction0_TESObjectCELL_void_HasStub()
 
 // @f4 0x1413fa330
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_bool_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_TESObjectCELL_bool_HasStub();
@@ -2061,7 +2065,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_TESObjectCELL_bool_HasStub()
@@ -2087,6 +2091,7 @@ bool BSScript_NativeFunction1_TESObjectCELL_void_float_HasStub(Attached12ed* sel
 
 // @f4 0x1413fa350
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_HasStub();
@@ -2094,7 +2099,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_HasStub()
@@ -2120,6 +2125,7 @@ bool BSScript_NativeFunction1_TESObjectCELL_void_TESNPC_HasStub(Attached12ed* se
 
 // @f4 0x1413fa370
 namespace ns_BSScript_NativeFunction1_TESObjectCELL_void_bool_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction1_TESObjectCELL_void_bool_HasStub();
@@ -2127,7 +2133,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction1_TESObjectCELL_void_bool_HasStub()
@@ -2138,6 +2144,7 @@ bool TESFile::BSScript_NativeFunction1_TESObjectCELL_void_bool_HasStub()
 
 // @f4 0x1413fa380
 namespace ns_BSScript_NativeFunction2_TESObjectCELL_void_float_float_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction2_TESObjectCELL_void_float_float_HasStub();
@@ -2145,7 +2152,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction2_TESObjectCELL_void_float_float_HasStub()
@@ -2156,6 +2163,7 @@ bool TESFile::BSScript_NativeFunction2_TESObjectCELL_void_float_float_HasStub()
 
 // @f4 0x1413fa390
 namespace ns_BSScript_NativeFunction6_HasStub_TESObjectCELL {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction6_HasStub_TESObjectCELL();
@@ -2163,7 +2171,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction6_HasStub_TESObjectCELL()

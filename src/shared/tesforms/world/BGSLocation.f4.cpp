@@ -37,10 +37,11 @@ public:
   bool HasLocationRefType(const BGSLocationRefType *) const;
 };
 class BGSLocation;
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags, formID;
   unsigned short changeFlags;
   unsigned char formType;
@@ -946,6 +947,7 @@ class TESFile;
 class BGSLocationRefType;
 
 // The base of every form.  src: PC_PDB_2019 TESForm, f4decomp_symbols.json (GetFile)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -953,7 +955,7 @@ public:
     TESFile* GetFile(int aiIndex);
     bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -1061,13 +1063,16 @@ public:
 void BSTArray_ConditionalRemove_SpecialRefData(SpecialRefDataArray* apArray, const Unknown_IsRef& arPredicate, bool abAll);
 
 // A location.  src: PC_PDB_2019 BGSLocation
+class TESFaction;
+class BGSMusicType;
+class BGSEncounterZone;
 class BGSLocation {
 public:
     static void FillUnloadedRefDataForRef(TESObjectREFR* apRef, UnloadedRefData& arData);
     void AddSpecialRef(TESObjectREFR* apRef);
 
     void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -1079,9 +1084,9 @@ public:
     void* pKeywords;
     uint32_t uiNumKeywords;
     BGSLocation* pParentLoc;
-    void* pUnreportedCrimeFaction;
-    void* pMusicType;
-    void* pZone;
+    TESFaction* pUnreportedCrimeFaction;
+    BGSMusicType* pMusicType;
+    BGSEncounterZone* pZone;
     uint32_t hWorldLocMarker;
     float fWorldLocRadius;
     float fActorFadeMult;
@@ -1267,12 +1272,13 @@ public:
   BGSLocation *GetLocation() const throw();
 };
 
+class TESFileArray;
 class TESForm {
 public:
   bool IsCreated() const throw();
 
   void *vtable;
-  void *pSourceFiles;
+  TESFileArray* pSourceFiles;
   unsigned int iFormFlags;
   unsigned int iFormID;
 };
@@ -2672,7 +2678,7 @@ public:
 class BaseExtraList {
 public:
     BSExtraData* GetExtraData(unsigned char type) const;
-    void* pHead;
+    BSExtraData* pHead;
     void* ppTail;
 };
 

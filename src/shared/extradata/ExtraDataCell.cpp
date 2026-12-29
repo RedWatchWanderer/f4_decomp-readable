@@ -76,6 +76,7 @@ class bhkWorld : public NiRefObject
 
 
 // src: RTTI
+class CellHfCollision;
 class ExtraHavok : public BSExtraData
 {
 public:
@@ -83,7 +84,7 @@ public:
     virtual ~ExtraHavok();
 
     NiPointer<bhkWorld> world;   // 18
-    void* spCellHfCollision_m_pObject;                    // 20
+    CellHfCollision* spCellHfCollision_m_pObject;                    // 20
 };
 
 ExtraHavok::ExtraHavok(bhkWorld* world) : BSExtraData(0x1), world(world), spCellHfCollision_m_pObject(0)
@@ -102,10 +103,11 @@ public:
     uint8_t type;
 };
 
+class bhkWorld;
 class ExtraHavok : public BSExtraData {
 public:
     ExtraHavok(NiRefObject* world);
-    void* simulation;
+    bhkWorld* simulation;
     NiPointer<NiRefObject> world;
 };
 
@@ -117,9 +119,11 @@ ExtraHavok::ExtraHavok(NiRefObject* world) : BSExtraData(1), simulation(0), worl
 // @f4 0x14007f200
 namespace ns_ExtraRegionList_ctor {
 // src: RTTI vtable ??_7ExtraRegionList@@6B@
+class BSExtraData;
+class TESRegionList;
 struct ExtraRegionList {
     virtual ~ExtraRegionList();
-    void* pNext;
+    BSExtraData* pNext;
     unsigned short usFlags;
     unsigned char type;
     void* pList;
@@ -149,9 +153,11 @@ ExtraProcessMiddleLow::ExtraProcessMiddleLow() : BSExtraData(9), m18(0) {}
 // @f4 0x14007f260
 namespace ns_ExtraCellMusicType_ctor {
 // src: RTTI vtable ??_7ExtraCellMusicType@@6B@
+class BSExtraData;
+class BGSMusicType;
 struct ExtraCellMusicType {
     virtual ~ExtraCellMusicType();
-    void* pNext;
+    BSExtraData* pNext;
     unsigned short usFlags;
     unsigned char type;
     void* pType;
@@ -191,9 +197,11 @@ bool ExtraCellGodRays::ExtraCellMusicType_CompareImpl(const BSExtraData& other) 
 // @f4 0x14007f2b0
 namespace ns_ExtraCellAcousticSpace_ctor {
 // src: RTTI vtable ??_7ExtraCellAcousticSpace@@6B@
+class BSExtraData;
+class BGSAcousticSpace;
 struct ExtraCellAcousticSpace {
     virtual ~ExtraCellAcousticSpace();
-    void* pNext;
+    BSExtraData* pNext;
     unsigned short usFlags;
     unsigned char type;
     void* pSpace;
@@ -233,9 +241,11 @@ bool ExtraCellGodRays::ExtraCellAcousticSpace_CompareImpl(const BSExtraData& oth
 // @f4 0x14007f300
 namespace ns_ExtraCellSkyRegion_ctor {
 // src: RTTI vtable ??_7ExtraCellSkyRegion@@6B@
+class BSExtraData;
+class TESRegion;
 struct ExtraCellSkyRegion {
     virtual ~ExtraCellSkyRegion();
-    void* pNext;
+    BSExtraData* pNext;
     unsigned short usFlags;
     unsigned char type;
     void* pSkyRegion;
@@ -275,9 +285,11 @@ bool ExtraCellGodRays::ExtraCellSkyRegion_CompareImpl(const BSExtraData& other) 
 // @f4 0x14007f350
 namespace ns_ExtraCellImageSpace_ctor {
 // src: RTTI vtable ??_7ExtraCellImageSpace@@6B@
+class BSExtraData;
+class TESImageSpace;
 struct ExtraCellImageSpace {
     virtual ~ExtraCellImageSpace();
-    void* pNext;
+    BSExtraData* pNext;
     unsigned short usFlags;
     unsigned char type;
     void* pImageSpace;
@@ -361,7 +373,7 @@ namespace ns_ExtraSeenData_ctor {
 // src: RTTI ??_7ExtraSeenData@@6B@
 struct BSExtraData {
     virtual ~BSExtraData() {}
-    void* pNext;
+    BSExtraData* pNext;
     uint16_t usFlags;
     uint8_t cEtype;
     BSExtraData() : pNext(nullptr), usFlags(0), cEtype(5) {}
@@ -404,7 +416,7 @@ namespace ns_ExtraNorthRotation_ctor {
 // src: RTTI ??_7ExtraNorthRotation@@6B@
 struct BSExtraData {
     virtual ~BSExtraData() {}
-    void* pNext;
+    BSExtraData* pNext;
     uint16_t usFlags;
     uint8_t cEtype;
     BSExtraData() : pNext(nullptr), usFlags(0), cEtype(0x42) {}
@@ -430,7 +442,7 @@ namespace ns_ExtraDetachTime_ctor {
 // src: RTTI ??_7ExtraDetachTime@@6B@
 struct BSExtraData {
     virtual ~BSExtraData() {}
-    void* pNext;
+    BSExtraData* pNext;
     uint16_t usFlags;
     uint8_t cEtype;
     BSExtraData() : pNext(nullptr), usFlags(0), cEtype(0xa) {}
@@ -456,7 +468,7 @@ namespace ns_ExtraCellGodRays_ctor {
 // src: RTTI ??_7ExtraCellGodRays@@6B@
 struct BSExtraData {
     virtual ~BSExtraData() {}
-    void* pNext;
+    BSExtraData* pNext;
     uint16_t usFlags;
     uint8_t cEtype;
 };

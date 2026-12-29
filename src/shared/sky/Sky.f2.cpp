@@ -726,6 +726,8 @@ extern float Sky_GetCurrentWeatherDuration(Sky* sky);
 extern float Sky_GetCurrentWeatherTimeElapsed(Sky* sky);
 extern float BSRandom_Float0To1();
 
+class Clouds;
+class Precipitation;
 struct Sky {
     Block64 unk000;
     TESClimate* currentClimate;
@@ -737,10 +739,10 @@ struct Sky {
     uint64_t pAtmosphere;
     uint64_t pStars;
     uint64_t pSun;
-    void* clouds;
+    Clouds* clouds;
     uint64_t pMasser;
     uint64_t pSecunda;
-    void* precipitation;
+    Precipitation* precipitation;
     Block512 unk0A8;
     Block64 unk2A8;
     Block64 unk2E8;

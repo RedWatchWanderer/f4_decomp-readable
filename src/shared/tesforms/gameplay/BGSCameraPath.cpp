@@ -125,11 +125,12 @@ public:
     int GetIndexForForm(TESForm* form);
 };
 
+class TESConditionItem;
 class TESCondition
 {
 public:
     void ClearAllConditionItems();
-    void* head;
+    TESConditionItem* head;
 };
 
 class BGSCameraPath : public TESForm
@@ -256,9 +257,10 @@ public:
     }
 };
 
+class TESConditionItem;
 class BGSCameraPath : public TESForm {
 public:
-    void* Conditions;
+    TESConditionItem* Conditions;
     BSSimpleList<BGSCameraShot*> ShotList;
     unsigned char data;
     NiFormArray* pChildPaths;
@@ -501,12 +503,13 @@ public:
 };
 
 // src: symbol map (TESCondition::Load)
+class TESConditionItem;
 class TESCondition
 {
 public:
     void Load(TESFile* file);
 
-    void* m_head;       // 00
+    TESConditionItem* m_head;       // 00
 };
 
 
@@ -662,6 +665,7 @@ bool BGSCameraPath::Load(TESFile* file)
 namespace ns_BGSCameraPath_InitItemImpl {
 class TESFile;
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -728,7 +732,7 @@ public:
     static TESForm *GetFormByNumericID(unsigned int aiSearchID);
     bool GetInitialized() const { return ((uiFormFlags >> 3) & 1) != 0; }
 
-    void *pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int uiFormFlags;
     unsigned int uiFormID;
     unsigned short usChangeFlags;
@@ -736,10 +740,11 @@ public:
     unsigned char cSubTypeID;
 };
 
+class TESConditionItem;
 class TESCondition {
 public:
     void InitItem(TESForm *apOwner);
-    void *pHead;
+    TESConditionItem* pHead;
 };
 
 class BGSCameraShot : public TESForm {};
@@ -2164,20 +2169,23 @@ extern "C" void TESCondition_ctor(void* subobject);
 
 // A camera path form: the form header, a subobject at +0x20 and the path data.
 // src: RTTI (??_7BGSCameraPath@@6B@)
+class TESConditionItem;
+class BGSCameraShot;
+class NiFormArray;
 struct BGSCameraPath
 {
     void* m_pVtable;           // 0x00
     uint8_t m_auGap08[0x12];   // 0x08
     uint8_t m_uFormType;       // 0x1a
     uint8_t m_auGap1b[0x05];   // 0x1b
-    void* m_pSubobject20;      // 0x20
-    void* m_pField28;          // 0x28
+    TESConditionItem* m_pSubobject20;      // 0x20
+    BGSCameraShot* m_pField28;          // 0x28
     void* m_pField30;          // 0x30
     uint8_t m_uField38;        // 0x38
     uint8_t m_auGap39[0x07];   // 0x39
-    void* m_pField40;          // 0x40
-    void* m_pField48;          // 0x48
-    void* m_pField50;          // 0x50
+    NiFormArray* m_pField40;          // 0x40
+    BGSCameraPath* m_pField48;          // 0x48
+    BGSCameraPath* m_pField50;          // 0x50
 };
 
 // Allocates and constructs a camera path form, or returns NULL.

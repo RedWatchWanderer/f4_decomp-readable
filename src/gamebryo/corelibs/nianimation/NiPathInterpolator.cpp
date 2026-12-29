@@ -1049,11 +1049,12 @@ struct NiPosData {
     uint32_t numKeys;
 };
 
+class NiFloatData;
 class NiPathInterpolator {
 public:
     uint8_t baseData[0x28];
     NiPosData* m_spPathData;
-    void* m_spPctData;
+    NiFloatData* m_spPctData;
     mutable float* m_pfPartialLength;
     mutable float m_fTotalLength;
 
@@ -1523,10 +1524,11 @@ void NiPathInterpolator::NiPathInterpolator_ProcessClone(NiCloningProcess& cloni
 
 // @f4 0x141c22390
 namespace ns_NiPathInterpolator_GenPathInterp {
+class NiPosKey;
 class NiPosData {
 public:
     char pad[0x18];
-    void* m_pkKeys;
+    NiPosKey* m_pkKeys;
     int m_eType;
     unsigned char m_ucKeySize;
 };

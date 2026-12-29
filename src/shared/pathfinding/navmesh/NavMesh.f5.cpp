@@ -235,6 +235,12 @@ public:
 };
 
 class TESWorldSpace;
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
+class LOADED_CELL_DATA;
+class BGSLightingTemplate;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     TESWorldSpace* GetWorldSpace() const { return (sCellFlags & 1) ? nullptr : pWorldSpace; }
@@ -246,18 +252,18 @@ public:
     unsigned char cCellState;
     bool bAutoWaterLoaded;
     bool bCellDetached;
-    void* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     BSTArray<NiPointer<TESObjectREFR> > ReferencesA;
     void* spAutoWater;
     NavTable WaterSet;
     BSSpinLock kSpinLock;
     TESWorldSpace* pWorldSpace;
-    void* pLoadedData;
-    void* pLightingTemplate;
+    LOADED_CELL_DATA* pLoadedData;
+    BGSLightingTemplate* pLightingTemplate;
     void* hVisibilityData;
     unsigned RootVisibilityCellID;
     unsigned short usVisCalcDate;

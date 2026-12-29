@@ -193,11 +193,12 @@ public:
     hkUint8 m_data[0x1a0];
 };
 
+class hknpDeactivationState;
 class hknpDeactivationManager
 {
 public:
-    void* m_data0;
-    void* m_solverVelOkToDeactivate;
+    hknpWorld* m_data0;
+    hknpDeactivationState* m_solverVelOkToDeactivate;
     hkUint8 m_data1[0x38 - 0x10];
     hkUint8 m_bodyLinks[0x10];
 };
@@ -250,6 +251,9 @@ struct hknpShapeManagerInfo
     int m_capacityAndFlags;
 };
 
+class hknpBody;
+class hknpMotion;
+class hknpConstraint;
 class hknpWorld
 {
 public:
@@ -263,13 +267,13 @@ public:
     hkUint8 m_data0[0x10];
     hknpBodyManager m_bodyManager;
     hkUint8 m_data1[0x20 - 0x11];
-    void* m_bodies;
+    hknpBody* m_bodies;
     hkUint8 m_data2[0xd8 - 0x28];
     hknpMotionManager m_motionManager;
     hkUint8 m_data3[0xe0 - 0xd9];
-    void* m_motions;
+    hknpMotion* m_motions;
     hkUint8 m_data4[0x128 - 0xe8];
-    void* m_constraints;
+    hknpConstraint* m_constraints;
     hkUint8 m_data5[0x170 - 0x130];
     hknpSpaceSplitter* m_spaceSplitter;
     hkUint8 m_data6[0x180 - 0x178];
@@ -326,6 +330,10 @@ struct hknpSolverSchedulerTask
     hkUint8 m_data[0x30];
 };
 
+class hkBlockStreamAllocator;
+class hkIntSpaceUtil;
+class hknpBodyQuality;
+class hknpMotionProperties;
 class hknpSolverStepInfo
 {
 public:
@@ -340,16 +348,16 @@ public:
     hknpSpaceSplitter* m_spaceSplitter;
     void* m_intSpaceUtil;
     hknpIdxRange* m_cellIdxToGlobalSolverId;
-    void* m_bodies;
-    void* m_motions;
+    hknpBody* m_bodies;
+    hknpMotion* m_motions;
     void* m_eventDispatcher;
     hknpSolverVelocity* m_solverVelocities;
-    void* m_constraints;
+    hknpConstraint* m_constraints;
     hknpCsAbstractJacGrid* m_movingJacGrid;
     hknpCsAbstractJacGrid* m_fixedJacGrid;
     hknpCsAbstractJacGrid* m_constraintJacGrid;
     hknpSolverSumVelocity* m_solverSumVelocities;
-    void* m_solverVelOkToDeactivate;
+    hknpDeactivationState* m_solverVelOkToDeactivate;
     void* m_shapeData;
     int m_shapeCapacity;
     const hknpBodyId* m_activeBodyIds;
@@ -453,6 +461,7 @@ struct hknpSpaceSplitterData
     Cell m_cells[16];
 };
 
+class hkSimpleSchedulerTaskBuilder;
 class hknpSolverTask : public hkTask
 {
 public:
@@ -469,7 +478,7 @@ public:
     hknpSpaceSplitterData* m_spaceSplitterData;
     hknpCsAbstractJacGrid m_jacobianGrids[3];
     hknpCsJacGridSchedulerInfo m_jacobianGridInfos[3];
-    void* m_taskBuilder;
+    hkSimpleSchedulerTaskBuilder* m_taskBuilder;
     hkUint8 m_graphId;
     hkArray<hknpSolverSchedulerTask> m_subTasks;
     hknpSolverStepInfo* m_solverStepInfo;

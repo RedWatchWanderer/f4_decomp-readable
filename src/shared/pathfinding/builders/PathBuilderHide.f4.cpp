@@ -73,9 +73,10 @@ template <class T> struct SmartPtr {
   }
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *allocator;
+  ScrapHeap* allocator;
   void *data;
   uint32_t capacity;
 };

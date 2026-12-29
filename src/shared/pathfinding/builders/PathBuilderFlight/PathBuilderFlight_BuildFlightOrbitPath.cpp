@@ -108,6 +108,10 @@ struct IMovementState
 
 
 // src: PC_PDB_2019 TESObjectREFR (size 0x110; the shared header's other bases are left out)
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -128,11 +132,11 @@ public:
     uint64_t unka0;
     uint64_t unka8;
     uint64_t unkb0;
-    void* pParentCell;   // 0xb8
+    TESObjectCELL* pParentCell;   // 0xb8
     OBJ_REFR data;   // 0xc0
-    void* pLoadedData;   // 0xf0
-    void* pInventoryList;   // 0xf8
-    void* spExtraList;   // 0x100
+    LOADED_REF_DATA* pLoadedData;   // 0xf0
+    BGSInventoryList* pInventoryList;   // 0xf8
+    ExtraDataList* spExtraList;   // 0x100
     uint64_t unk108;
 };
 

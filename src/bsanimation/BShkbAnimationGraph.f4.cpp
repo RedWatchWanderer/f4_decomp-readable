@@ -548,16 +548,18 @@ bool BSTArrayBase_SetAllocSize(BSTArrayBase* base, Unknown_Functor& functor, uin
 
 
 // src: PC_PDB_2019 hkaSkeleton (m_floatSlots at 0x58)
+class hkaBone;
+class hkQsTransformf;
 class hkaSkeleton : public hkReferencedObject {
 public:
     const char* m_name;
     void* m_parentIndicesData;
     int m_parentIndicesSize;
     int m_parentIndicesCapacity;
-    void* m_bonesData;
+    hkaBone* m_bonesData;
     int m_bonesSize;
     int m_bonesCapacity;
-    void* m_referencePoseData;
+    hkQsTransformf* m_referencePoseData;
     int m_referencePoseSize;
     int m_referencePoseCapacity;
     void* m_referenceFloatsData;
@@ -636,6 +638,8 @@ struct Unknown_ControllerArray {
 };
 
 // src: PC_PDB_2019 hkbCharacter
+class hkbGeneratorOutput;
+class hkbSpatialQueryInterface;
 class hkbCharacter : public hkReferencedObject {
 public:
     void* m_nearbyCharactersData;
@@ -644,7 +648,7 @@ public:
     uint64_t m_userData;
     int16_t m_currentLod;
     int16_t m_numTracksInLod;
-    void* m_generatorOutput;
+    hkbGeneratorOutput* m_generatorOutput;
     hkStringPtr m_name;
     hkReferencedObject* m_ragdollDriver;
     hkReferencedObject* m_ragdollInterface;
@@ -657,7 +661,7 @@ public:
     hkReferencedObject* m_behaviorGraph;
     hkReferencedObject* m_projectData;
     hkReferencedObject* m_animationBindingSet;
-    void* m_spatialQueryInterface;
+    hkbSpatialQueryInterface* m_spatialQueryInterface;
     void* m_world;
     void* m_boneAttachmentsData;
     int m_boneAttachmentsSize;
@@ -1205,23 +1209,27 @@ private:
 };
 
 // The per-update context a behavior graph runs in.
+class hkbEventQueue;
+class hkbSharedEventQueue;
+class hkbGeneratorOutputListener;
+class hkbSyncVariableSetup;
 class hkbContext
 {
 public:
     hkbContext(hkbCharacter* character, hkbPhysicsInterface* physicsInterface, hkbAttachmentManager* attachmentManager);
     ~hkbContext();
 
-    void* m_character;
+    hkbCharacter* m_character;
     void* m_rootBehavior;
     void* m_behavior;
     void* m_nodeToIndexMap;
-    void* m_eventQueue;
-    void* m_sharedEventQueue;
-    void* m_generatorOutputListener;
-    void* m_syncVariableSetup;
+    hkbEventQueue* m_eventQueue;
+    hkbSharedEventQueue* m_sharedEventQueue;
+    hkbGeneratorOutputListener* m_generatorOutputListener;
+    hkbSyncVariableSetup* m_syncVariableSetup;
     void* unk40;
     void* m_nodeIdToInternalState;
-    void* m_physicsInterface_m_pntr;
+    hkbPhysicsInterface* m_physicsInterface_m_pntr;
     // The constructor at 0x141720530 stores its third argument here.
     hkbAttachmentManager* m_attachmentManager;
 };
@@ -1407,8 +1415,8 @@ public:
     void *contextState[8];
     hkBool m_eventTriggeredTransition;
     void *nodeIdToInternalState;
-    void *physics;
-    void *attachments;
+    hkbPhysicsInterface* physics;
+    hkbAttachmentManager* attachments;
     hkbContext(hkbCharacter *, hkbPhysicsInterface *, hkbAttachmentManager *) throw();
     ~hkbContext() throw();
 };
@@ -2616,12 +2624,14 @@ struct BSTDefaultScatterTable { void* d; };
 template <class A, class B> struct BSTTuple { A a; B b; };
 template <class T> class BSScrapArray { public: void* d[4]; };
 
+class NiPoint3;
+class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData
 {
     BSAnimationUpdateData() : fDeltaTime(0.0f), p8(0), p10(0), s18(0), b1a(0), b1b(1), b1c(1), b1d(1) {}
     float fDeltaTime;
-    void* p8;
-    void* p10;
+    NiPoint3* p8;
+    IPostAnimationChannelUpdateFunctor* p10;
     unsigned short s18;
     unsigned char b1a;
     unsigned char b1b;
@@ -4523,9 +4533,9 @@ public:
     void* pUnknown58;                            // 58
     void* pUnknown60;                            // 60
     void* pUnknown68;                            // 68
-    void* pUnknown70;                            // 70
+    hkReferencedObject* pUnknown70;                            // 70
     hkbCharacterSetup* m_setup;                  // 78
-    void* pUnknown80;                            // 80
+    hkbBehaviorGraph* pUnknown80;                            // 80
     void* pUnknown88;                            // 88
     void* pUnknown90;                            // 90
     void* pUnknown98;                            // 98
@@ -4538,30 +4548,34 @@ public:
     void* pUnknownD0;                            // D0
 };
 
+class hkbSharedEventQueue;
+class hkbGeneratorOutputListener;
+class hkbSyncVariableSetup;
 class hkbContext {
 public:
     hkbContext(hkbCharacter* character, hkbPhysicsInterface* physicsInterface, hkbAttachmentManager* attachmentManager);
     ~hkbContext();
 
-    void* pUnknown00;   // 00
-    void* pUnknown08;   // 08
-    void* pUnknown10;   // 10
+    hkbCharacter* pUnknown00;   // 00
+    hkbBehaviorGraph* pUnknown08;   // 08
+    hkbBehaviorGraph* pUnknown10;   // 10
     void* pUnknown18;   // 18
     void* pUnknown20;   // 20
-    void* pUnknown28;   // 28
-    void* pUnknown30;   // 30
-    void* pUnknown38;   // 38
+    hkbSharedEventQueue* pUnknown28;   // 28
+    hkbGeneratorOutputListener* pUnknown30;   // 30
+    hkbSyncVariableSetup* pUnknown38;   // 38
     void* pUnknown40;   // 40
     void* pUnknown48;   // 48
     void* pUnknown50;   // 50
     void* pUnknown58;   // 58
 };
 
+class hkTaskQueue;
 class bhkWorld {
 public:
     void* pUnknown00;                         // 00
     void* pUnknown08;                         // 08
-    void* pUnknown10;                         // 10
+    hkTaskQueue* pUnknown10;                         // 10
     void* pUnknown18;                         // 18
     void* pUnknown20;                         // 20
     void* pUnknown28;                         // 28
@@ -4849,14 +4863,16 @@ class hkbCharacterSetup : public hkReferencedObject {
     hkRefPtr<const hkaSkeletonMapper> m_ragdollToAnimationSkeletonMapper, m_animationToRagdollSkeletonMapper;
 };
 class hkbRagdollInterface : public hkReferencedObject {};
+class hkbGeneratorOutput;
+class hkbRagdollDriver;
 class hkbCharacter : public hkReferencedObject {
   public:
     hkArray<hkbCharacter *> m_nearbyCharacters;
     hkUint64 m_userData;
     short m_currentLod, m_numTracksInLod;
-    void *m_generatorOutput;
+    hkbGeneratorOutput* m_generatorOutput;
     const char *m_name;
-    void *m_ragdollDriver;
+    hkbRagdollDriver* m_ragdollDriver;
     hkRefPtr<hkbRagdollInterface> m_ragdollInterface;
     void *m_characterControllerDriver, *m_footIkDriver, *m_handIkDriver, *m_dockingDriver, *m_aiControlDriver;
     hkRefPtr<hkbCharacterSetup> m_setup;
@@ -4895,9 +4911,10 @@ class hknpPhysicsSystem : public hkReferencedObject {
     hkArray<hknpBodyId> m_bodyIds;
 };
 class hknpRagdoll : public hknpPhysicsSystem {};
+class hkbnpPhysicsInterface;
 class hkbnpRagdollInterface : public hkbRagdollInterface {
   public:
-    void *m_physicsInterface;
+    hkbnpPhysicsInterface* m_physicsInterface;
     hkRefPtr<hknpRagdoll> m_ragdoll;
     void setRigidBodyDisabled(hknpBodyId bodyId, bool abDisabled);
 };
@@ -5236,10 +5253,11 @@ void PushedSpeedContourArray::BSTArray_ConditionalRemove_BShkbAnimationGraph(con
 // @f4 0x14162aa60
 namespace ns_BSTScatterTableBase_ForEachImpl_BShkbAnimationGraphInternal {
 
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc {
 public:
     void* Allocate(unsigned int auiSize) const;
-    void* reserved;
+    ScrapHeap* reserved;
 };
 
 struct StringBlock {
@@ -6096,11 +6114,12 @@ void NamePairArray::BSTArray_dtor_SavedIntervalTransitionInfo() {
 namespace ns_BSTObjectArena_dtor_SavedActiveTransitionInfo {
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
 // Its base: holds the scrap heap.  src: PC_PDB_2019 (class name)
+class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
     // BSTObjectArenaScrapAllocBase::~BSTObjectArenaScrapAllocBase  // src: PC_PDB_2019 0x141b13890
     ~BSTObjectArenaScrapAllocBase();
 
-    void* heap;  // src: reasoned (8 bytes before the arena's fields)
+    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
 };
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
@@ -6517,11 +6536,12 @@ void GraphPhysicsStepListener::AddGraphToUpdate(BShkbAnimationGraph* apGraph)
 // @f4 0x14163f080
 namespace ns_BSTObjectArena_Clear_SavedActiveTransitionInfo {
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
     // BSTObjectArenaScrapAlloc::Deallocate  // src: PC_PDB_2019 0x141b138c0
     void Deallocate(void* block) const;
 
-    void* heap;  // src: reasoned (8 bytes before the arena's fields)
+    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
 };
 
 

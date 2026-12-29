@@ -747,6 +747,7 @@ enum WeatherProperty {
     beginThunder, endThunder, thunderFrequency, weatherFlags, lightningR, lightningG, lightningB,
     beginEffect, endEffect, windDirection, windRange, windTurbulence
 };
+class BGSLensFlare;
 struct TESWeather {
     FormHeader form;
     unsigned spellContext;
@@ -768,7 +769,7 @@ struct TESWeather {
     void* godRays[8];
     AmbientLighting ambient[8];
     WeatherModel aurora;
-    void* lensFlare;
+    BGSLensFlare* lensFlare;
     float volatility;
     float visibility;
 };

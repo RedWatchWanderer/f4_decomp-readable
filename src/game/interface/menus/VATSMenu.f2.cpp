@@ -128,7 +128,7 @@ struct InputEvent {
 
     void* unk08;
     void* unk10;
-    void* pNext;
+    InputEvent* pNext;
     int uiTimeCode;
     int deviceType;
     void* unk28;

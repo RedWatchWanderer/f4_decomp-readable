@@ -386,13 +386,15 @@ struct SCRIPT_LOCAL;
 
 
 // Per-instance script variable and action storage.  // src: PDB 1.10.155
+class Script;
+class SCRIPT_EFFECT_DATA;
 struct ScriptLocals
 {
-    void* m_pMasterScript;
+    Script* m_pMasterScript;
     char m_cFlags;
     BSSimpleList<void*>* m_pActionList;
     BSSimpleList<SCRIPT_LOCAL*>* m_pLocalList;
-    void* m_pScriptEffectData;
+    SCRIPT_EFFECT_DATA* m_pScriptEffectData;
 
     void ClearVariableList();  // src: PDB 1.10.155
 };
@@ -1011,11 +1013,12 @@ void ScriptLocals_ClearOptimizations()
 // @f4 0x1404e1670
 namespace ns_Script_ctor {
 extern __declspec(thread) bool Script_m_bSystemOutput;
+class TESFileArray;
 class TESForm {
 public:
     TESForm();
     virtual ~TESForm();
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -1034,6 +1037,7 @@ class ScriptVariable;
 template<class T> struct ScriptList : BSSimpleList<T> {
     ScriptList() { m_item = 0; m_pkNext = 0; }
 };
+class TESQuest;
 class Script : public TESForm {
 public:
     Script();
@@ -1044,7 +1048,7 @@ public:
     float fProfilerTimer;
     float fQuestScriptDelay;
     float fQuestScriptGetSecondsBuffer;
-    void* pParentQuest;
+    TESQuest* pParentQuest;
     ScriptList<SCRIPT_REFERENCED_OBJECT*> listRefObjects;
     ScriptList<ScriptVariable*> listVariables;
 };
@@ -2015,11 +2019,12 @@ struct VariableNode {
   ScriptReferencedObject *value;
   VariableNode *next;
 };
+class BGSStoryEvent;
 struct TESQuest {
   char formState[0xf0];
   float updateInterval;
   char questState[0x1d4];
-  void *context;
+  BGSStoryEvent* context;
 };
 struct Script {
   char formState[0x28];

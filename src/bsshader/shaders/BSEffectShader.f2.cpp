@@ -1047,6 +1047,7 @@ public:
 static_assert(offsetof(BSShaderProperty, pFadeNode) == 0x48, "Fade node");
 static_assert(offsetof(BSShaderProperty, pUVData) == 0x70, "UV data");
 
+class BSInstanceGroupPass;
 class BSRenderPass
 {
 public:
@@ -1056,7 +1057,7 @@ public:
     class BSShader* pShader;
     BSShaderProperty* pShaderProperty;
     BSGeometry* pGeometry;
-    void* pInstanceGroupPass;
+    BSInstanceGroupPass* pInstanceGroupPass;
     void* pDebrisInstanceGroupPass;
     BSLight** ppSceneLights;
     BSRenderPass* pNext;

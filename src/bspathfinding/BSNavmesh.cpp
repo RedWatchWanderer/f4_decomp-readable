@@ -147,6 +147,7 @@ struct CellPointer {
   void *ptr;
   CellPointer() : ptr(0) {}
 };
+class BSNavmeshInfo;
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
   virtual ~BSNavmesh();
@@ -161,7 +162,7 @@ public:
   NavTable precuts, activePrecuts, portalSwaps;
   NavArray disabledLinks;
   CellPointer parentCell;
-  void *navmeshInfo;
+  BSNavmeshInfo* navmeshInfo;
   NavArray waypoints;
   BSNavmesh();
 };
@@ -4627,11 +4628,12 @@ void BSNavmesh::RemovePrecutsForID(unsigned int id)
 
 // @f4 0x1424b7d70
 namespace ns_BSNavmesh_RemovePrecutsForTriangleRange {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
 
-    void* pOwner;
+    ScrapHeap* pOwner;
     void* data;
     uint32_t capacity;
 };
@@ -5905,9 +5907,10 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };
@@ -7758,8 +7761,9 @@ bool ScrapTree::BSTBTreePolicy_InsertEntry_ushort_PreviousValueInvokedDetect(Tre
 
 // @f4 0x1424bc540
 namespace ns_BSTBTreePolicy_InsertEntry_ushort_BSTScrapSet {
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* arena;
+    ScrapHeap* arena;
 };
 template <class Key> class BSTScrapSet {
 public:
@@ -10195,9 +10199,10 @@ int32_t BSTSetBase_SetForEachConstShimFunctor_lambda_91034c73_operator_call(Forw
 // @f4 0x1424bec50
 namespace ns_OrphanVertexArray_operator_call {
 namespace BSContainer { enum ForEachResult : uint32_t { kContinue = 1, kStop = 0, kOther = 1 }; }
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     uint16_t* data;
     uint32_t capacity;
     uint32_t unk14;

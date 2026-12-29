@@ -749,6 +749,9 @@ struct BSNonReentrantSpinLock {
     }
 };
 
+class BSFadeNode;
+class BSEffectShaderData;
+class BSShaderMaterial;
 class BSShaderProperty {
 public:
     struct RenderPassArray {
@@ -832,9 +835,9 @@ public:
     uint64_t ulFlags;
     RenderPassArray kRenderPassList;
     RenderPassArray kDebugRenderPassList;
-    void* pFadeNode;
-    void* pEffectData;
-    void* pMaterial;
+    BSFadeNode* pFadeNode;
+    BSEffectShaderData* pEffectData;
+    BSShaderMaterial* pMaterial;
     uint32_t uiLastAccumTime;
     float fLODFade;
     BSNonReentrantSpinLock ClearRenderPassesLock;
@@ -867,12 +870,13 @@ struct BSShaderPropertyVtbl
 };
 
 // src: PDB 1.10.155 (BSShaderProperty : NiShadeProperty); only the members this function touches.
+class NiTimeController;
 class BSShaderProperty
 {
 public:
 	BSShaderPropertyVtbl* vtable;   // 0x0
 	char pad_0008[0x10];            // 0x8: NiObjectNET reference count and name
-	void* m_spControllers;          // 0x18: m_spControllers.m_pObject
+	NiTimeController* m_spControllers;          // 0x18: m_spControllers.m_pObject
 	char pad_0020[0x10];            // 0x20
 	unsigned __int64 ulFlags;       // 0x30
 	char pad_0038[0x20];            // 0x38: render pass arrays, fade node, effect data

@@ -331,10 +331,11 @@ class IAnimationGraphManagerHolder {
 public:
     void* vtable;
 };
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned formFlags;
     unsigned formID;
     unsigned short inGameFormFlags;

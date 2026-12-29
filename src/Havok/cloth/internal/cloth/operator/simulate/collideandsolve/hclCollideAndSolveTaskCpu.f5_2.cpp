@@ -163,6 +163,8 @@ struct hclContactPointSet
 	uint64_t unk28;
 };
 
+class hclCollisionTriangles;
+class hclCollisionConvexes;
 class hclSimClothInstance : public hkReferencedObject
 {
 public:
@@ -178,8 +180,8 @@ public:
 	hkArray<hclCollidable*> m_instanceCollidables;
 	hkArray<const hclCollidable*> m_worldCollidables;
 	hclCollidable* m_landscapePlanes;
-	void* m_landscapeTriangles;
-	void* m_landscapeConvexes;
+	hclCollisionTriangles* m_landscapeTriangles;
+	hclCollisionConvexes* m_landscapeConvexes;
 	float m_lastTimeStepUsed;
 	float m_effectiveGlobalDampingInv;
 	hkArray<const void*> m_actions;
@@ -1357,6 +1359,8 @@ struct hclContactPointSet
 	uint64_t unk28;
 };
 
+class hclCollisionTriangles;
+class hclCollisionConvexes;
 class hclSimClothInstance
 {
 public:
@@ -1374,8 +1378,8 @@ public:
 	hkArray<hclCollidable*> m_instanceCollidables;
 	hkArray<const hclCollidable*> m_worldCollidables;
 	hclCollidable* m_landscapePlanes;
-	void* m_landscapeTriangles;
-	void* m_landscapeConvexes;
+	hclCollisionTriangles* m_landscapeTriangles;
+	hclCollisionConvexes* m_landscapeConvexes;
 	float m_lastTimeStepUsed;
 	float m_effectiveGlobalDampingInv;
 	hkArray<const void*> m_actions;

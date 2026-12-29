@@ -71,12 +71,13 @@ public:
   float fGoalRadius;
   float fNormalizedSpeedAtGoal;
 };
+class BSPathingLockData;
 class BSPathingActorAttributes {
 public:
   float fRadius;
   float fHeight;
   float fFloatHeight;
-  void *spLockData;
+  BSPathingLockData* spLockData;
   bool IsVirtualPathPaused() const { return (uiData >> 7) & 1; }
   unsigned int uiData;
   unsigned char ucTraversalFlags;

@@ -186,12 +186,13 @@ struct INSTANCE_FILTER
     BSScrapArray<BGSKeyword*> keywordsA;
 };
 
+class TESForm;
 class ContainerItemExtra
 {
 public:
     ~ContainerItemExtra();
 
-    void* pOwner;
+    TESForm* pOwner;
     void* pHealth;
     void* pInstanceData;
 };
@@ -232,12 +233,13 @@ public:
     TESLeveledList leveledList;   // 068
 };
 
+class BSExtraData;
 class BaseExtraList
 {
 public:
     bool RemoveExtra(unsigned char aeType);
 
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pFlags;
 };

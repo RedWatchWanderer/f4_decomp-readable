@@ -99,13 +99,14 @@ public:
     T iFlags;
 };
 
+class CombatController;
 class CombatBehaviorController {
 public:
     uint8_t ResourceMap[0x30];
     uint8_t ThreadArray[0x18];
     uint8_t CurrentThreadStack[0x18];
     class CombatBehaviorThread* pDefaultThread;     // 0x60
-    void* pCombatController;                        // 0x68
+    CombatController* pCombatController;                        // 0x68
     uint32_t uiNextThreadID;                        // 0x70
 
     uint32_t GetNextThreadID() { return uiNextThreadID++; }

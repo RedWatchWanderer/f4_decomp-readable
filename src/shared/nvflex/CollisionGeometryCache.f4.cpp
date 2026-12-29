@@ -487,13 +487,14 @@ enum Enum {
   SCALED_CONVEX
 };
 }
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
   unsigned short m_flags;
   unsigned char m_numShapeKeyBits, m_dispatchType;
   float m_convexRadius;
   hkUint64 m_userData;
-  void *m_properties;
+  hkRefCountedProperties* m_properties;
   virtual hknpShapeType::Enum getType() const;
 };
 class hknpConvexShape : public hknpShape {};

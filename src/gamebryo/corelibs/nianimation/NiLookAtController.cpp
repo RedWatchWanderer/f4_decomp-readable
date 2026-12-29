@@ -395,6 +395,8 @@ public:
 };
 
 // src: RTTI (.?AVNiLookAtController@@); fields from this function, names from the modding community (Gamebryo)
+class NiObjectNET;
+class NiTimeController;
 class NiLookAtController {
 public:
     virtual ~NiLookAtController();
@@ -405,8 +407,8 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_pkTarget;
-    void* m_spNext_m_pObject;
+    NiObjectNET* m_pkTarget;
+    NiTimeController* m_spNext_m_pObject;
     void* unk48;
     NiLookAtTarget* lookAtTarget;  // 50
 };

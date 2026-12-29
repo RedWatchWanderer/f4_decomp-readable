@@ -56,6 +56,7 @@ bool BGSStoryManagerQuestFinder_lambda_4b841932_operator_call(void* context, Man
 
 // @f4 0x1407f2440
 namespace ns_BGSStoryManagerQuestFinder_VisitBranchNode {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -132,7 +133,7 @@ public:
     virtual void GetFilledSlots();
     virtual void GetFilledSlotsImpl();
     virtual void GetDesirability();
-    void *SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned iFormFlags, iFormID;
     unsigned short sInGameFormFlags;
     unsigned char cFormType;
@@ -150,16 +151,17 @@ class BGSStoryManagerTreeForm;
 struct ConditionCheckParams {
     TESObjectREFR *actionRef;
     TESObjectREFR *targetRef;
-    const void *scopeQuest;
+    const TESQuest* scopeQuest;
     const BGSStoryEvent *scopeEvent;
     void *rest[10];
     ConditionCheckParams(TESObjectREFR *a, TESObjectREFR *b, const TESForm *c);
 };
 
+class TESConditionItem;
 class TESCondition {
 public:
     bool IsTrue(ConditionCheckParams &aParamData) const;
-    void *pHead;
+    TESConditionItem* pHead;
 };
 
 template <class T> class BSTArray {
@@ -383,11 +385,12 @@ struct ConditionCheckParams {
 };
 
 // A list of conditions.  src: PC_PDB_2019 TESCondition
+class TESConditionItem;
 class TESCondition {
 public:
     bool IsTrue(ConditionCheckParams& arParams) const;
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 
@@ -1248,10 +1251,11 @@ void BSTScatterTableBase_SetAtImpl_TESQuest_BSTSetKeyValuePolicy_BSTScatterTable
 // @f4 0x1407f4000
 namespace ns_BSTArray_TESQuest_BSScrapArrayAllocator_Add_BGSStoryManagerQuestFinder {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

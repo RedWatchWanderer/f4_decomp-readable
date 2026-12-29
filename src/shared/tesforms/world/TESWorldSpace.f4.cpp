@@ -153,6 +153,7 @@ public:
 
 class TESWorldSpace;
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -199,7 +200,7 @@ public:
     virtual void SetDelete();
     virtual void SetAltered(bool abAltered);
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -748,6 +749,7 @@ struct WORLD_MAP_DATA
 class TESClimate;
 class TESWaterForm;
 
+class BGSMusicType;
 class TESWorldSpace : public TESForm, public TESFullName, public TESTexture
 {
 public:
@@ -805,7 +807,7 @@ public:
     uint32_t WorldMapOffsetData_fMapOffsetY;  // 0x1C4
     uint32_t WorldMapOffsetData_fMapOffsetZ;  // 0x1C8
     uint32_t unk1CC;  // 0x1CC
-    void* pMusicType;  // 0x1D0
+    BGSMusicType* pMusicType;  // 0x1D0
     uint64_t MinimumCoords;  // 0x1D8
     uint64_t MaximumCoords;  // 0x1E0
     uint64_t unk1E8;  // 0x1E8
@@ -2860,9 +2862,10 @@ struct NiPoint2 {
     NiPoint2(float x, float y) : x(x), y(y) {}
 };
 
+class BGSConstructFormsMap;
 struct OffsetData {
     void* unk00;
-    void* pFormsMap;
+    BGSConstructFormsMap* pFormsMap;
     NiPoint2 minCoords;
     NiPoint2 maxCoords;
     uint32_t unk20;
@@ -3022,6 +3025,7 @@ public:
 
 
 // Base of every game object.  src: PC_PDB_2019 (class name)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -3032,7 +3036,7 @@ public:
     // src: reasoned name
     bool IsDisabled() const { return (formFlags >> 11) & 1; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint64_t unk18;

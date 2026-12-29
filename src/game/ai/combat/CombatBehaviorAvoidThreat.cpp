@@ -1928,10 +1928,11 @@ class CombatBehaviorThread;
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
+class CombatThreat;
 class CombatBehaviorContextAvoidThreat
 {
 public:
-    void* pVtable;   // 0x00
+    CombatThreat* pVtable;   // 0x00
 };
 
 template <unsigned int N>
@@ -2044,10 +2045,11 @@ class CombatBehaviorThread;
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
+class CombatThreat;
 class CombatBehaviorContextAvoidThreat
 {
 public:
-    void* pVtable;   // 0x00
+    CombatThreat* pVtable;   // 0x00
 };
 
 template <unsigned int N>
@@ -2553,6 +2555,9 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 // A behavior that evades a threat.  src: RTTI (name); layout src: reasoned (0x18 bytes, cleared)
+class CombatPath;
+class BSPathingRequest;
+class CombatAimController;
 class CombatBehaviorEvadeThreat {
 public:
     CombatBehaviorEvadeThreat() : first(0), second(0), third(0) {}
@@ -2561,9 +2566,9 @@ public:
     void CombatBehaviorEvadeThreat_Enter();
     void Enter() { CombatBehaviorEvadeThreat_Enter(); }
 
-    void* first;  // src: reasoned (three values, cleared)
-    void* second;
-    void* third;
+    CombatPath* first;  // src: reasoned (three values, cleared)
+    BSPathingRequest* second;
+    CombatAimController* third;
 };
 
 // Makes room for a CombatBehaviorEvadeThreat on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
@@ -10513,7 +10518,7 @@ class CombatPathingGoalPolicyAvoidThreat
 public:
     float GetHeuristic(const CombatNavmeshSearchNode& arNode) const { return 0.0f; }
 
-    void* pSearch;                // +0x00
+    CombatNavmeshSearch* pSearch;                // +0x00
     NiPoint3 kValidLocation;      // +0x08
     float fValidDistance;         // +0x14
 };
@@ -10523,7 +10528,7 @@ class CombatPathingSearchPolicyStandard
 public:
     unsigned int GetNodeKey(const CombatNavmeshSearchNode& arNode) const { return arNode.QKey(); }
 
-    void* pSearch;    // +0x00
+    CombatNavmeshSearch* pSearch;    // +0x00
     float fCostMult;  // +0x08
 };
 
@@ -10686,7 +10691,7 @@ class CombatPathingGoalPolicyAvoidThreat
 public:
     float GetHeuristic(const CombatNavmeshSearchNode& arNode) const { return 0.0f; }
 
-    void* pSearch;                // +0x00
+    CombatNavmeshSearch* pSearch;                // +0x00
     NiPoint3 kValidLocation;      // +0x08
     float fValidDistance;         // +0x14
 };
@@ -10696,7 +10701,7 @@ class CombatPathingSearchPolicyStandard
 public:
     unsigned int GetNodeKey(const CombatNavmeshSearchNode& arNode) const { return arNode.QKey(); }
 
-    void* pSearch;    // +0x00
+    CombatNavmeshSearch* pSearch;    // +0x00
     float fCostMult;  // +0x08
 };
 
@@ -10889,7 +10894,7 @@ public:
         : pSearch(nullptr), pRequest(nullptr), uiSearchFlags(0x10000), bCanFloat(false) {}
 
     CombatNavmeshSearch* pSearch;  // 0x00
-    void* pRequest;                // 0x08
+    CombatPathingRequest* pRequest;                // 0x08
     unsigned int uiSearchFlags;    // 0x10
     bool bCanFloat;                // 0x14
 };
@@ -11238,12 +11243,13 @@ class CombatPathingGoalPolicyAvoidThreat {
 public:
     CombatPathingGoalPolicyAvoidThreat() : pRequest(nullptr) {}
 };
+class CombatNavmeshSearch;
 class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard()
         : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
           bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
-    void* pState;
+    CombatNavmeshSearch* pState;
     CombatPathingRequest* pRequest;
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
@@ -12106,6 +12112,9 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 // A behavior that evades a threat.  src: RTTI (name); layout src: reasoned (0x18 bytes, cleared)
+class CombatPath;
+class BSPathingRequest;
+class CombatAimController;
 class CombatBehaviorEvadeThreat {
 public:
     CombatBehaviorEvadeThreat() : first(0), second(0), third(0) {}
@@ -12114,9 +12123,9 @@ public:
     void CombatBehaviorEvadeThreat_Enter();
     void Enter() { CombatBehaviorEvadeThreat_Enter(); }
 
-    void* first;  // src: reasoned (three values, cleared)
-    void* second;
-    void* third;
+    CombatPath* first;  // src: reasoned (three values, cleared)
+    BSPathingRequest* second;
+    CombatAimController* third;
 };
 
 // A tree node that keeps a behavior object on the thread's stack.  src: RTTI
@@ -12173,6 +12182,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -12183,7 +12193,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };
@@ -14501,6 +14511,8 @@ struct ZeroCount {
     ZeroCount() : value(0) {}
 };
 
+class BSPathingRequest;
+class CombatAimController;
 class CombatBehaviorAvoidThreat {  // src: RTTI
 public:
     CombatBehaviorAvoidThreat() : spInterruptedPath_pPtr(0) {
@@ -14508,8 +14520,8 @@ public:
     }
 
     EmptyPointer unk00;
-    void* spInterruptedPath_pPtr;
-    void* spAimController_m_pObject;
+    BSPathingRequest* spInterruptedPath_pPtr;
+    CombatAimController* spAimController_m_pObject;
     UnsetTimer unk18;
     UnsetTimer unk20;
     ZeroCount unk28;
@@ -14651,6 +14663,9 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 // A behavior that evades a threat.  src: RTTI (name); layout src: reasoned (0x18 bytes, cleared)
+class CombatPath;
+class BSPathingRequest;
+class CombatAimController;
 class CombatBehaviorEvadeThreat {
 public:
     CombatBehaviorEvadeThreat() : first(0), second(0), third(0) {}
@@ -14662,9 +14677,9 @@ public:
     void CombatBehaviorAvoidThreatBase_LoadGame(BGSLoadFormBuffer* buffer);
     void LoadGame(BGSLoadFormBuffer* buffer) { CombatBehaviorAvoidThreatBase_LoadGame(buffer); }
 
-    void* first;  // src: reasoned (three values, cleared)
-    void* second;
-    void* third;
+    CombatPath* first;  // src: reasoned (three values, cleared)
+    BSPathingRequest* second;
+    CombatAimController* third;
 };
 
 // The part of a behavior tree node that keeps its behavior object on the thread's stack.  src: RTTI
@@ -16900,8 +16915,9 @@ namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyAvoidThreat_Comb
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -17144,8 +17160,9 @@ namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyAvoidThreat_Comb
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;

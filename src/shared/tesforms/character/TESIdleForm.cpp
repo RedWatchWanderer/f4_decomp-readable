@@ -616,12 +616,13 @@ public:
 };
 
 // src: symbol map (TESCondition::Load)
+class TESConditionItem;
 class TESCondition
 {
 public:
     void Load(TESFile* file);
 
-    void* m_head;       // 00
+    TESConditionItem* m_head;       // 00
 };
 
 class TESIdleForm;
@@ -1425,6 +1426,7 @@ public:
     unsigned int m_uiGrowBy;
 };
 
+class TESConditionItem;
 class TESIdleForm : public TESForm {
 public:
     void InsertChildAtIndex(unsigned int aiIndex, TESIdleForm* apNewChild);
@@ -1433,7 +1435,7 @@ public:
         return pChildIdles ? static_cast<TESIdleForm*>(pChildIdles->GetFormAt(auiIndex)) : nullptr;
     }
 
-    void* Conditions;              // +0x20, TESCondition
+    TESConditionItem* Conditions;              // +0x20, TESCondition
     void* data;                    // +0x28, IDLE_DATA
     NiFormArray* pChildIdles;      // +0x30
     TESIdleForm* pParentIdle;      // +0x38

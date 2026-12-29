@@ -58,14 +58,15 @@ public:
 };
 
 // src: reasoned (BGSProjectile DATA, laid out as in the Fallout 3 / New Vegas projectile data)
+class TESObjectLIGH;
 struct BGSProjectileData
 {
     unsigned int iFlags;   // 0x0
     float fGravity;   // 0x4
     float fSpeed;   // 0x8
     float fRange;   // 0xc
-    void* pLight;   // 0x10
-    void* pMuzzleFlashLight;   // 0x18
+    TESObjectLIGH* pLight;   // 0x10
+    TESObjectLIGH* pMuzzleFlashLight;   // 0x18
     float fExplosionProximity;   // 0x20
     float fExplosionTimer;   // 0x24
     BGSExplosion* pExplosionType;   // 0x28
@@ -140,6 +141,14 @@ public:
     void Traverse(MagicItemTraversalFunctor& arFunctor) const;
 };
 
+class EffectSetting;
+class QueuedFile;
+class NiNode;
+class BSMagicShaderParticles;
+class NiAVObject;
+class TESForm;
+class TBO_InstanceData;
+class TESAmmo;
 class Projectile : public TESObjectREFR
 {
 public:
@@ -306,14 +315,14 @@ public:
     BGSExplosion* pExplosion;   // 0x1c0
     MagicItem* pSpell;   // 0x1c8
     int eCastingSource;   // 0x1d0
-    void* pAVEffect;   // 0x1d8
-    void* spProjectileDBFiles;   // 0x1e0
+    EffectSetting* pAVEffect;   // 0x1d8
+    QueuedFile* spProjectileDBFiles;   // 0x1e0
     void* hMuzzleFlashDBHandle;   // 0x1e8
-    void* spMuzzleFlashArt;   // 0x1f0
-    void* pParticles;   // 0x1f8
+    NiNode* spMuzzleFlashArt;   // 0x1f0
+    BSMagicShaderParticles* pParticles;   // 0x1f8
     int eTargetLimb;   // 0x200
-    void* spTargetLimbObj;   // 0x208
-    void* pClonePoolKey;   // 0x210
+    NiAVObject* spTargetLimbObj;   // 0x208
+    NiAVObject* pClonePoolKey;   // 0x210
     float fPower;   // 0x218
     float fSpeedMult;   // 0x21c
     float fRange;   // 0x220
@@ -322,9 +331,9 @@ public:
     float fAlpha;   // 0x22c
     float fExplosionTimer;   // 0x230
     float fBlinkTimer;   // 0x234
-    void* WeaponSourceObject;   // 0x238
-    void* WeaponSourceData;   // 0x240
-    void* pAmmoSource;   // 0x248
+    TESForm* WeaponSourceObject;   // 0x238
+    TBO_InstanceData* WeaponSourceData;   // 0x240
+    TESAmmo* pAmmoSource;   // 0x248
     unsigned int EquipIndex;   // 0x250
     float fDistanceMoved;   // 0x254
     float fMovementDelta;   // 0x258

@@ -1433,12 +1433,13 @@ template <class A> struct FunctorScope
 
 // BSScrapArrayAllocator is not in the shared header. The BSTArrayBase subobject of an array built
 // on it is reached with lea rdi, [rcx + 0x18], so the allocator occupies 24 bytes.
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
 	void Deallocate();
 
-	void* data;
+	ScrapHeap* data;
 	unsigned int capacity;
 	unsigned char m_padding[8];
 };
@@ -1500,12 +1501,13 @@ class ShortVert
 	unsigned char m_storage[6];
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
 	void Deallocate();
 
-	void* data;
+	ScrapHeap* data;
 	unsigned int capacity;
 	unsigned char m_padding[8];
 };

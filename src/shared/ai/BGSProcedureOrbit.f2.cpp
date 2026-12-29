@@ -95,13 +95,14 @@ public:
   virtual TESWorldSpace *GetWorldSpace() const;
 };
 struct ActorMethods;
+class AIProcess;
 class Actor {
 public:
   ActorMethods *methods;
   char referenceData[0x130 - 8];
   unsigned state;
   char actorData[0x300 - 0x134];
-  void *process;
+  AIProcess* process;
   Handle TESObjectREFR_GetHandle() throw();
   bool DoesFly() const throw();
   void StartFlight(int) throw();

@@ -260,6 +260,7 @@ struct NiPoint3
     }
 };
 
+class MovementMessage;
 struct BSPathingNode
 {
     char pad0[0x30];

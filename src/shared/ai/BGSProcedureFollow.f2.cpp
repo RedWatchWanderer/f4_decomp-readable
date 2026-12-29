@@ -405,14 +405,15 @@ extern float real_bf800000;
 extern NiPoint3 NiPoint3_ZERO;
 extern float fMaxAngleToConsiderForwardC_BGSProcedureFollow;
 
+class IAIWorldLocation;
 class BGSProcedureFollowExecState : public IProcedureTreeExecState {
 protected:
     bool ValidateTargetNotFollowingPathRequest(BGSProcessContext& arContext, bool aRideHorseC, const Actor* apTarget, float aMinRadiusSqr) const;
 
     uint32_t hTarget;
-    const void* pEndWhenFollowerAtLocation;
-    const void* pEndWhenLeaderAtLocation;
-    const void* pEndWhenLeaderLeavesLocation;
+    const IAIWorldLocation* pEndWhenFollowerAtLocation;
+    const IAIWorldLocation* pEndWhenLeaderAtLocation;
+    const IAIWorldLocation* pEndWhenLeaderLeavesLocation;
     BSTSmartPointer<PathingRequest> spRequest;
     BSTSmartPointer<void> spTargetNotFollowingPathBuildingQueue;
     BSTSmartPointer<PathingRequest> spTargetNotFollowingPathRequest;

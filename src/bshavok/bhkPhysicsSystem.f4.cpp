@@ -869,10 +869,11 @@ class hkbnpPhysicsInterface;
 
 // Private views of the classes involved (layouts per the development-build symbols).
 class hknpWorld;
+class hknpPhysicsSystemData;
 class hknpRagdoll : public hkReferencedObject
 {
 public:
-    void* pUnknown10;
+    hknpPhysicsSystemData* pUnknown10;
     hknpWorld* m_world;  // 18 (private view)
 };
 
@@ -880,8 +881,8 @@ class hkbnpRagdollInterface : public hkReferencedObject
 {
 public:
     hkbnpRagdollInterface(hkbnpPhysicsInterface* physicsInterface, hknpRagdoll* ragdoll);
-    void* pUnknown10;
-    void* pUnknown18;
+    hkbnpPhysicsInterface* pUnknown10;
+    hknpRagdoll* pUnknown18;
     void* pUnknown20;
     void* pUnknown28;
     void* pUnknown30;
@@ -893,25 +894,61 @@ public:
 };
 
 class bhkWorld;
+class hknpMotionManager;
+class hknpBody;
+class hkAabb16;
+class hkStringPtr;
+class hknpBodyId;
+class hknpBodyManager;
+class hknpMotion;
+class hknpConstraint;
+class hknpModifierManager;
+class hkBlockStreamAllocator;
+class hknpSimulation;
+class hknpSpaceSplitter;
+class hknpBroadPhase;
+class hknpCollisionCacheManager;
+class hknpCollisionDispatcher;
+class hknpCollisionQueryDispatcherBase;
+class hknpContactConstraintSolver;
+class hknpConstraintAtomSolver;
+class hknpSolverVelocity;
+class hknpSolverSumVelocity;
+class hknpDeactivationManager;
+class hkPrimaryCommandDispatcher;
+class hkSecondaryCommandDispatcher;
+class hkReferencedObject;
+class hknpMaterialLibrary;
+class hknpMotionPropertiesLibrary;
+class hknpBodyQualityLibrary;
+class hknpShapeTagCodec;
+class hknpNullShapeTagCodec;
+class hknpEventDispatcher;
+class hknpInternalCommandProcessor;
+class hknpPostCollideTask;
+class hknpPostSolveTask;
+class hknpSimulationContext;
+class hknpActionManager;
+class _RTL_CRITICAL_SECTION_DEBUG;
 class hknpWorld
 {
 public:
     void* pUnknown00;
     void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
+    hknpWorld* pUnknown10;
+    hknpMotionManager* pUnknown18;
+    hknpBody* pUnknown20;
     void* pUnknown28;
     void* pUnknown30;
-    void* pUnknown38;
+    hkAabb16* pUnknown38;
     void* pUnknown40;
-    void* pUnknown48;
+    hkStringPtr* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
     void* pUnknown60;
     void* pUnknown68;
     void* pUnknown70;
-    void* pUnknown78;
+    hknpBodyId* pUnknown78;
     void* pUnknown80;
     void* pUnknown88;
     void* pUnknown90;
@@ -919,12 +956,12 @@ public:
     void* pUnknownA0;
     void* pUnknownA8;
     void* pUnknownB0;
-    void* pUnknownB8;
+    hknpBodyId* pUnknownB8;
     void* pUnknownC0;
-    void* pUnknownC8;
+    hknpBodyId* pUnknownC8;
     void* pUnknownD0;
-    void* pUnknownD8;
-    void* pUnknownE0;
+    hknpBodyManager* pUnknownD8;
+    hknpMotion* pUnknownE0;
     void* pUnknownE8;
     void* pUnknownF0;
     void* pUnknownF8;
@@ -932,18 +969,18 @@ public:
     void* pUnknown108;
     void* pUnknown110;
     void* pUnknown118;
-    void* pUnknown120;
-    void* pUnknown128;
+    hknpWorld* pUnknown120;
+    hknpConstraint* pUnknown128;
     void* pUnknown130;
     void* pUnknown138;
     void* pUnknown140;
     void* pUnknown148;
-    void* pUnknown150;
-    void* pUnknown158;
-    void* pUnknown160;
-    void* pUnknown168;
-    void* pUnknown170;
-    void* pUnknown178;
+    hknpModifierManager* pUnknown150;
+    hkBlockStreamAllocator* pUnknown158;
+    hkBlockStreamAllocator* pUnknown160;
+    hknpSimulation* pUnknown168;
+    hknpSpaceSplitter* pUnknown170;
+    hknpBroadPhase* pUnknown178;
     void* pUnknown180;
     void* pUnknown188;
     void* pUnknown190;
@@ -958,11 +995,11 @@ public:
     void* pUnknown1D8;
     void* pUnknown1E0;
     void* pUnknown1E8;
-    void* pUnknown1F0;
-    void* pUnknown1F8;
-    void* pUnknown200;
+    hknpCollisionCacheManager* pUnknown1F0;
+    hknpCollisionDispatcher* pUnknown1F8;
+    hknpCollisionQueryDispatcherBase* pUnknown200;
     void* pUnknown208;
-    void* pUnknown210;
+    hkBlockStreamAllocator* pUnknown210;
     void* pUnknown218;
     void* pUnknown220;
     void* pUnknown228;
@@ -995,8 +1032,8 @@ public:
     void* pUnknown300;
     void* pUnknown308;
     void* pUnknown310;
-    void* pUnknown318;
-    void* pUnknown320;
+    hknpContactConstraintSolver* pUnknown318;
+    hknpConstraintAtomSolver* pUnknown320;
     void* pUnknown328;
     void* pUnknown330;
     void* pUnknown338;
@@ -1039,12 +1076,12 @@ public:
     void* pUnknown460;
     void* pUnknown468;
     void* pUnknown470;
-    void* pUnknown478;
+    hknpSolverVelocity* pUnknown478;
     void* pUnknown480;
-    void* pUnknown488;
+    hknpSolverSumVelocity* pUnknown488;
     void* pUnknown490;
     void* pUnknown498;
-    void* pUnknown4A0;
+    hknpDeactivationManager* pUnknown4A0;
     void* pUnknown4A8;
     void* pUnknown4B0;
     void* pUnknown4B8;
@@ -1075,15 +1112,15 @@ public:
     void* pUnknown580;
     void* pUnknown588;
     void* pUnknown590;
-    void* pUnknown598;
-    void* pUnknown5A0;
+    hkPrimaryCommandDispatcher* pUnknown598;
+    hkSecondaryCommandDispatcher* pUnknown5A0;
     void* pUnknown5A8;
     void* pUnknown5B0;
     void* pUnknown5B8;
-    void* pUnknown5C0;
-    void* pUnknown5C8;
-    void* pUnknown5D0;
-    void* pUnknown5D8;
+    hkReferencedObject* pUnknown5C0;
+    hknpMaterialLibrary* pUnknown5C8;
+    hknpMotionPropertiesLibrary* pUnknown5D0;
+    hknpBodyQualityLibrary* pUnknown5D8;
     void* pUnknown5E0;
     void* pUnknown5E8;
     void* pUnknown5F0;
@@ -1095,19 +1132,19 @@ public:
     void* pUnknown620;
     void* pUnknown628;
     void* pUnknown630;
-    void* pUnknown638;
-    void* pUnknown640;
-    void* pUnknown648;
-    void* pUnknown650;
+    hknpShapeTagCodec* pUnknown638;
+    hknpNullShapeTagCodec* pUnknown640;
+    hknpEventDispatcher* pUnknown648;
+    hknpInternalCommandProcessor* pUnknown650;
     void* pUnknown658;
-    void* pUnknown660;
-    void* pUnknown668;
+    hknpPostCollideTask* pUnknown660;
+    hknpPostSolveTask* pUnknown668;
     void* pUnknown670;
-    void* pUnknown678;
-    void* pUnknown680;
+    hknpSimulationContext* pUnknown678;
+    hknpActionManager* pUnknown680;
     void* pUnknown688;
     void* pUnknown690;
-    void* pUnknown698;
+    _RTL_CRITICAL_SECTION_DEBUG* pUnknown698;
     void* pUnknown6A0;
     void* pUnknown6A8;
     void* pUnknown6B0;
@@ -1117,12 +1154,13 @@ public:
     bhkWorld* pOwner;  // 6D0 (owning bhkWorld)
 };
 
+class hkTaskQueue;
 class bhkWorld
 {
 public:
     void* pUnknown00;
     void* pUnknown08;
-    void* pUnknown10;
+    hkTaskQueue* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
     void* pUnknown28;
@@ -1135,7 +1173,7 @@ class bhkRagdollSystem
 public:
     void* pUnknown00;
     void* pUnknown08;
-    void* pUnknown10;
+    hknpPhysicsSystemData* pUnknown10;
     hknpRagdoll* pRagdoll;  // 18
     bhkWorld* GetWorld() const
     {

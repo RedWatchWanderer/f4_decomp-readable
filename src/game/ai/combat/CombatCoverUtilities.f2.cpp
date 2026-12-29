@@ -887,6 +887,9 @@ public:
     void* pEntries;           // 0x28
 };
 
+class CombatCoverSearchResult;
+class CombatPathingRequest;
+class CombatPathingSearchArea;
 class CombatCoverSearch : public CombatObject {
 public:
     CombatCoverSearchData SearchData;                   // 0x010
@@ -895,9 +898,9 @@ public:
     CombatCoverSearchArray CoverEdgeLocationArray;      // 0x0B8
     CombatCoverSearchKeySet CoverKeySet;                // 0x0D0
     CombatCoverSearchKeySet CoverLocationKeySet;        // 0x100
-    void* pCoverSearchResult;                           // 0x130
-    const void* pRequest;                               // 0x138
-    void* spSearchArea;                                 // 0x140
+    CombatCoverSearchResult* pCoverSearchResult;                           // 0x130
+    const CombatPathingRequest* pRequest;                               // 0x138
+    CombatPathingSearchArea* spSearchArea;                                 // 0x140
     int eResult;                                        // 0x148
     NiPoint3 CoverLocation;                             // 0x14C
     NiPoint3 CurrentLocation;                           // 0x158
@@ -1470,9 +1473,10 @@ public:
 extern float Actor_GetForwardLength(const Actor *self);
 extern float Actor_GetWidth(const Actor *self);
 
+class BSNavmeshInfo;
 class CombatCoverEdge {
 public:
-  void *pNavmeshInfo;
+  BSNavmeshInfo* pNavmeshInfo;
   char Data[0x10];
   NiPoint3 VertexArray[2];
   NiPoint3 Normal;

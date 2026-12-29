@@ -213,15 +213,18 @@ public:
 };
 
 // src: PC_PDB_2019 hkbSyncVariableSetup (size 0x50; m_hasEnableChanged at 0x44).
+class hkbVariableValueSet;
+class hkbVariableInfo;
+class hkbVariableBounds;
 struct hkbSyncVariableSetup
 {
-    void* m_variableValues;            // 0x0
-    void* m_characterPropertyValues;   // 0x8
+    hkbVariableValueSet* m_variableValues;            // 0x0
+    hkbVariableValueSet* m_characterPropertyValues;   // 0x8
     const int* m_variableIdMap;        // 0x10
     const int* m_characterPropertyIdMap;   // 0x18
-    void* m_variableInfos;             // 0x20
-    void* m_characterPropertyInfos;    // 0x28
-    void* m_variableBounds;            // 0x30
+    hkbVariableInfo* m_variableInfos;             // 0x20
+    hkbVariableInfo* m_characterPropertyInfos;    // 0x28
+    hkbVariableBounds* m_variableBounds;            // 0x30
     int m_numVariableInfos;            // 0x38
     int m_numCharacterPropertyInfos;   // 0x3c
     int m_numMinMaxVariableValues;     // 0x40

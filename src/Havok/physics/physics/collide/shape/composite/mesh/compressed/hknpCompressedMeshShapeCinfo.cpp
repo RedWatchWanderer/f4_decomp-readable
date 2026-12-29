@@ -267,13 +267,14 @@ private:
     unsigned long long m_reserved[6]; // 0x08
 };
 
+class hkGeometry;
 class hknpDefaultCompressedMeshShapeCinfo : public hknpCompressedMeshShapeCinfo
 {
 public:
     virtual unsigned short getConvexShapeTag(int convexIndex) const;
 
 private:
-    const void* m_geometry;                  // 0x38
+    const hkGeometry* m_geometry;                  // 0x38
     const hknpShapeInstance* m_convexShapes; // 0x40
     int m_numConvexShapes;                   // 0x48
 };

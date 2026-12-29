@@ -668,11 +668,12 @@ struct ConstructibleComponents
 };
 
 // stand-in: TESCondition
+class TESConditionItem;
 struct TESCondition
 {
     void Load(TESFile* file);                           // loads CTDA
 
-    void* m_head;
+    TESConditionItem* m_head;
 };
 
 // The category keywords (FNAM).  src: reasoned name
@@ -802,10 +803,11 @@ bool BGSConstructibleObject::Load(TESFile* file)
 // @f4 0x1402e7c80
 namespace ns_BGSConstructibleObject_InitItemImpl {
 class TESFile;
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags, formID;
   unsigned short changeFlags;
   unsigned char formType;

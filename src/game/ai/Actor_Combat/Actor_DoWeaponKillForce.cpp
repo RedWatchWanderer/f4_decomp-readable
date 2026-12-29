@@ -128,10 +128,11 @@ protected:
 };
 
 // src: reasoned (field names; the layout is what this function writes: 0, null, 2, 0, 0)
+class NiCamera;
 class NiUpdateData {
 public:
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     unsigned int uiFlags;
     unsigned int uiRenderObjects;
     unsigned int uiUpdateCount;

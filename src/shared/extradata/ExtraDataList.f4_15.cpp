@@ -71,6 +71,7 @@ public:
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned fields.
+class TESQuest;
 class ExtraTextDisplayData : public BSExtraData {
 public:
     ExtraTextDisplayData();
@@ -81,7 +82,7 @@ public:
 
     char pad18[0x20 - 0x18];
     const char* pDisplayName;  // 20
-    void* pOwnerQuest;         // 28
+    TESQuest* pOwnerQuest;         // 28
     char pad30[0x48 - 0x30];
 };
 

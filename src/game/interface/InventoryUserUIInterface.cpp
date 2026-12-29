@@ -87,6 +87,7 @@ enum ForEachResult {
 };
 }
 
+class TESBoundObject;
 class BGSInventoryItem {
 public:
     class Stack {
@@ -113,7 +114,7 @@ public:
         return eResult;
     }
 
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* pStackData;
 };
 
@@ -1484,12 +1485,13 @@ struct HandleRefObject
     volatile long count;              // 0x08
 };
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     char pad00[0x20];
     HandleRefObject handleRefObject;   // 0x20
     char pad30[0x100 - 0x30];
-    void* parent;                     // 0x100
+    ExtraDataList* parent;                     // 0x100
 };
 
 struct SmartPtr
@@ -3404,6 +3406,7 @@ struct Context
 };
 
 
+class ActorValueInfo;
 struct EffectSetting
 {
     uint64_t unk00;
@@ -3434,7 +3437,7 @@ struct EffectSetting
     uint64_t unkc4;
     uint32_t data_eArchetype;
     uint32_t unkD4;
-    void* actorValue;
+    ActorValueInfo* actorValue;
 };
 
 struct EffectItem
@@ -3474,7 +3477,7 @@ struct ActorValue
     uint64_t pENCHANTING;
     uint64_t pENDURANCE;
     uint64_t pENDURANCE_CONDITION;
-    void* pEXPERIENCE;
+    ActorValueInfo* pEXPERIENCE;
 };
 
 extern void* pPlayer_2;
@@ -4914,9 +4917,10 @@ unsigned int InventoryUserUIInterface_lambda_af13aa08_operator_call(const Invent
 namespace ns_BSTArray_Add_BGSInventoryItem_uint {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 

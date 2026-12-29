@@ -103,6 +103,7 @@ class TESRegionDataList {
     TESRegionData *Find(REGION_DATA_ID);
 };
 typedef BSSimpleList<TESRegionPointList *> BoundList;
+class TESWeather;
 class TESRegion {
   public:
     char formHeader[16];
@@ -111,7 +112,7 @@ class TESRegion {
     TESRegionDataList *pDataList;
     BoundList *pPointLists;
     TESWorldSpace *pWorldSpace;
-    void *pCurrentWeather;
+    TESWeather* pCurrentWeather;
     float EmittanceColor[3], LODDistanceModifier, OcclusionAccuracy;
     bool IsDeleted() const { return ((flags >> 5) & 1) != 0; }
     bool IsBorder() const { return ((flags >> 6) & 1) != 0; }

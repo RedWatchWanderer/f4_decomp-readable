@@ -298,13 +298,14 @@ public:
     int m_capacityAndFlags;  // 0x0c
 };
 
+class hkStreamReader;
 class hkLoadUtil
 {
 public:
     int toString(char* buf, int bufSize);
 
     const char* m_fileName;  // 0x00
-    void* m_reader;          // 0x08
+    hkStreamReader* m_reader;          // 0x08
 };
 
 namespace hkMemUtil

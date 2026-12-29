@@ -47,8 +47,9 @@ class Items : public BaseFormComponent {
 }
 }
 
+class BGSTransform;
 class BGSPreviewTransform : public BaseFormComponent {
-    void* uiUnknown08; // meaning unknown
+    BGSTransform* uiUnknown08; // meaning unknown
 };
 
 class BGSSoundTagComponent : public BaseFormComponent {};
@@ -121,9 +122,10 @@ class BGSPickupPutdownSounds : public BaseFormComponent {
     BGSSoundDescriptorForm* uiUnknown10; // meaning unknown
 };
 
+class BGSMaterialType;
 class BGSBlockBashData : public BaseFormComponent {
     BGSImpactDataSet* uiUnknown08; // meaning unknown
-    void* uiUnknown10; // meaning unknown
+    BGSMaterialType* uiUnknown10; // meaning unknown
 };
 
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -138,8 +140,9 @@ class TESDescription : public BaseFormComponent {
     BGSLocalizedStringDL DescriptionText;
 };
 
+class BGSInstanceNamingRules;
 class BGSInstanceNamingRulesForm : public BaseFormComponent {
-    void* uiUnknown08; // meaning unknown
+    BGSInstanceNamingRules* uiUnknown08; // meaning unknown
 };
 
 extern const float TESObjectWEAP_fDefaultFireSeconds;

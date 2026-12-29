@@ -2926,8 +2926,9 @@ namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* pHeap;
+    ScrapHeap* pHeap;
 };
 
 template <class T, class Alloc, int N>
@@ -3514,12 +3515,13 @@ struct BSPathingGoal
 };
 
 // src: PDB 1.10.155
+class BSPathingLockData;
 struct BSPathingActorAttributes
 {
     float fRadius;
     float fHeight;
     float fFloatHeight;
-    void* spLockData;
+    BSPathingLockData* spLockData;
     __forceinline void ClearFlags(unsigned int mask) { uiData &= ~mask; }
     __forceinline void SetFlags(unsigned int mask) { uiData |= mask; }
     unsigned int uiData;

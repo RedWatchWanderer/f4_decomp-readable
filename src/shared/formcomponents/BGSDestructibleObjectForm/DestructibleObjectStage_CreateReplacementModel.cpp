@@ -25,6 +25,8 @@ private:
 };
 
 // src: PC_PDB_2019 (DestructibleObjectStage), 48 bytes
+class BGSExplosion;
+class BGSDebris;
 class DestructibleObjectStage {
 public:
     void CreateReplacementModel();
@@ -35,8 +37,8 @@ private:
     uint8_t cFlags;                     // +0x02
     uint8_t m_pad003;                   // +0x03
     uint32_t iSelfDamagePerSecond;      // +0x04
-    void* pExplosion;                   // +0x08
-    void* pDebris;                      // +0x10
+    BGSExplosion* pExplosion;                   // +0x08
+    BGSDebris* pDebris;                      // +0x10
     uint32_t iDebrisCount;              // +0x18
     uint8_t m_pad01c[4];                // +0x1c
     BGSModelMaterialSwap* pReplacementModel;    // +0x20

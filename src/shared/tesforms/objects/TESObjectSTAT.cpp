@@ -106,10 +106,11 @@ public:
 };
 
 
+class BGSMaterialObject;
 struct TESObjectSTATData
 {
     TESObjectSTATData() throw() : pMaterialObj(0), fMaterialThresholdAngle(90.0f), fLeafAmplitude(1.0f), fLeafFrequency(1.0f) {}
-    void* pMaterialObj;
+    BGSMaterialObject* pMaterialObj;
     float fMaterialThresholdAngle;
     float fLeafAmplitude;
     float fLeafFrequency;
@@ -407,12 +408,13 @@ public:
 };
 
 // src: symbol map (BGSNavmeshableObject::LoadEmbeddedNavmesh)
+class NavMesh;
 class BGSNavmeshableObject
 {
 public:
     void LoadEmbeddedNavmesh(TESFile* file);
 
-    void* m_navmesh;        // 00
+    NavMesh* m_navmesh;        // 00
 };
 
 class BGSMaterialObject;

@@ -585,10 +585,11 @@ struct Object5;
 struct Object6;
 struct Object7;
 
+class MagicTarget;
 struct SummonCreatureEffect
 {
     uint8_t pad0[0x58];
-    void* pTarget; // +0x58
+    MagicTarget* pTarget; // +0x58
     uint8_t pad60[0x50];
     int hSummonedCreature_iBits; // +0xb0
     uint8_t padb4[0x4];
@@ -895,6 +896,8 @@ struct PlacementPoint
     float z;
 };
 
+class NiAVObject;
+class BGSArtObjectCloneTask;
 struct SummonPlacementEffect
 {
     ReferenceEffect effect;
@@ -902,9 +905,9 @@ struct SummonPlacementEffect
     const void* listenerDispatch;
     WorldReference* reference;
     PlacementPoint position;
-    void* preview;
+    NiAVObject* preview;
     void* placementNode;
-    void* pendingRequest;
+    BGSArtObjectCloneTask* pendingRequest;
     bool isPlaced;
 
     __forceinline SummonPlacementEffect(const PlacementPoint& point, PlacementController* controller)
@@ -1436,6 +1439,7 @@ public:
 };
 
 // src: PC_PDB_2019
+class BGSArtObjectCloneTask;
 class SummonPlacementEffect : public ReferenceEffect, public SimpleAnimationGraphManagerHolder, public AnimationGraphEventSink
 {
 public:
@@ -1445,7 +1449,7 @@ public:
     NiPoint3 FixedLocation;                     // 70
     NiAVObjectPointer spArtObject3D;            // 80
     void* LoadedDataSubBuffer;                  // 88 BGSLoadGameSubBuffer
-    void* spCloneTask;                          // 90 NiPointer<BGSArtObjectCloneTask>
+    BGSArtObjectCloneTask* spCloneTask;                          // 90 NiPointer<BGSArtObjectCloneTask>
     bool bAnimationComplete;                    // 98
 };
 
@@ -1685,6 +1689,7 @@ struct SummonPlacementEffect;
 struct Object2;
 struct Object3;
 
+class BGSArtObjectCloneTask;
 struct SummonPlacementEffect
 {
     uint8_t pad0[0x48];
@@ -1697,7 +1702,7 @@ struct SummonPlacementEffect
     Object3* spArtObject3D_m_pObject;
     unsigned char m88;
     uint8_t pad89[0x7];
-    void* spCloneTask_m_pObject;
+    BGSArtObjectCloneTask* spCloneTask_m_pObject;
 };
 
 struct Object2
@@ -1929,11 +1934,12 @@ public:
   char pad_0008[0x40];
 };
 
+class BGSArtObject;
 class SummonPlacementEffect : public ReferenceEffect, public SimpleAnimationGraphManagerHolder, public BSAnimationGraphEventSink {
 protected:
   bool CheckArtReady();
 public:
-  void *pArtObject;
+  BGSArtObject* pArtObject;
   NiPoint3 FixedLocation;
   NiPointer<NiAVObject> spArtObject3D;
   void *LoadedDataSubBuffer;
@@ -2012,10 +2018,11 @@ bool SummonPlacementEffect::SetupAnimEventSinks(const BSTSmartPointer<BShkbAnima
 // @f4 0x140c87320
 namespace ns_AttachPlacementVisual {
 // What an update pass hands to the scene graph.  src: modding community (NiUpdateData)
+class NiCamera;
 struct NiUpdateData {
     NiUpdateData() : time(0.0f), camera(0), unk10(0), flags(0) {}
     float time;
-    void* camera;
+    NiCamera* camera;
     uint64_t unk10;
     uint32_t flags;
 };

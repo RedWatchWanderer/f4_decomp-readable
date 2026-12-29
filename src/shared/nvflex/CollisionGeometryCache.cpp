@@ -3129,7 +3129,7 @@ void hkLifoAllocator_slowBlockFree(hkThreadMemory* memory, void* p, int numBytes
 struct hkThreadMemory
 {
     void* m_allocator;    // 0x00
-    void* m_allocator2;   // 0x08
+    hkMemoryAllocator* m_allocator2;   // 0x08
     int m_stackSize;      // 0x10
     char* m_stack;        // 0x18
     void* m_unknown;      // 0x20

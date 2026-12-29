@@ -11,6 +11,7 @@ public:
 };
 
 
+class TESFile;
 class PathingStreamMasterFileRead
 {
 public:
@@ -20,7 +21,7 @@ public:
     virtual void unk18();
     virtual void readCount(uint32_t* count);
     char* current;
-    void* pFile;
+    TESFile* pFile;
 
 private:
     virtual bool DoRead(BSFixedString& arRetText);

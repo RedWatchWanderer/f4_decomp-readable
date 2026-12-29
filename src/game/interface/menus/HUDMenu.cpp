@@ -2299,13 +2299,14 @@ void IAnimationGraphManagerHolder_SetAnimationGraphTargets_NiAVObject(void* obje
 // PowerArmorGeometry, virtual function slot 26.  src: RTTI
 // Only the fields this function reads are modelled; the pointer at +0xe8 is
 // the geometry's child object that gets propagated to the helper.
+class NiNode;
 class PowerArmorGeometry {
 public:
     void BackgroundTaskFinishedLoading();
 
 private:
     char reserved[0xe8];
-    void* child;
+    NiNode* child;
 };
 
 void PowerArmorGeometry::BackgroundTaskFinishedLoading() {
@@ -2429,9 +2430,10 @@ class TESImageSpaceModifier;
 class ImageSpaceModifierInstanceForm;
 class Sky;
 
+class NiCamera;
 struct NiUpdateData {
   float fTime;
-  void *pCamera;
+  NiCamera* pCamera;
   unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
   NiUpdateData(float t, unsigned f)
       : fTime(t), pCamera(0), uiFlags(f), uiRenderObjects(0), uiFadeNodeDepth(0) {}

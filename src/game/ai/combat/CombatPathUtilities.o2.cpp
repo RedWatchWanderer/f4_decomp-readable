@@ -63,10 +63,11 @@ namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 // src: PDB 1.10.155
 
 // src: PDB 1.10.155 - destination location for combat path
+class TESForm;
 struct CombatPathDestinationLocation
 {
     Vector3 Point;
-    void* pSpace;
+    TESForm* pSpace;
     float fRadius;
 };
 
@@ -255,10 +256,11 @@ struct NiPoint3
 };
 
 // src: PDB 1.10.155 - destination location for a combat path
+class TESForm;
 struct CombatPathDestinationLocation
 {
     NiPoint3 Point;
-    void* pSpace;
+    TESForm* pSpace;
     float fRadius;
 };
 
@@ -1208,9 +1210,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -1255,9 +1258,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -1354,9 +1358,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -1872,9 +1877,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -2181,10 +2187,11 @@ struct NiPoint3 {
     float z;
 };
 
+class TESForm;
 struct BGSWorldLocation {
     BGSWorldLocation() : point(), space(nullptr) {}
     NiPoint3 point;
-    void* space;
+    TESForm* space;
 };
 
 class CombatPath {};
@@ -3228,9 +3235,10 @@ public:
 
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -3272,9 +3280,10 @@ public:
 
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -3322,12 +3331,13 @@ class CombatPathRequestFlight;
 void CombatPathRequestFlight_ctor(CombatPathRequestFlight* request) throw();   // CombatPathRequestFlight()
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight
 {
 public:
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 
-    void* spRequest_pPtr;   // +00
+    CombatPathingRequest* spRequest_pPtr;   // +00
 };
 
 // src: RTTI (CombatPathDestinationLocation)
@@ -3379,9 +3389,10 @@ public:
 
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -3936,9 +3947,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -4459,10 +4471,11 @@ CombatPathT<CombatCoveredPath, CombatPathRequestStandard, CombatPathDestinationR
 // @f4 0x14120c5d0
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStraightPath_CombatPathDestinationLocation_Actor {
 // A point plus the cell it is expressed in.  // src: PDB 1.10.155
+class TESForm;
 struct BGSWorldLocation
 {
     NiPoint3 Point;  // 0x00
-    void* pSpace;    // 0x10
+    TESForm* pSpace;    // 0x10
 };
 
 // Where a path should end and how close is close enough.  // src: PDB 1.10.155
@@ -5250,9 +5263,10 @@ public:
 
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -5282,6 +5296,7 @@ struct FlightDestination
     uint32_t flags;
 };
 
+class CombatPathController;
 struct CombatPath
 {
     const void* dispatch;
@@ -5293,7 +5308,7 @@ struct CombatPath
     float endCost;
     float traversalCost;
     float remainingCost;
-    void* currentSegment;
+    CombatPathController* currentSegment;
     uint32_t flags;
 };
 
@@ -5341,10 +5356,11 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
-    void* request;
+    CombatPathingRequest* request;
 };
 
 // src: RTTI (CombatPathT<Path, Request, Destination>)
@@ -5608,9 +5624,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -6200,6 +6217,7 @@ public:
     virtual void SaveGame();
 };
 
+class CombatPathController;
 class CombatPath : public CombatObject
 {
 public:
@@ -6220,16 +6238,17 @@ public:
     uint32_t eState;
     uint64_t unk18;
     float bounds[4];
-    void* spPathController_m_pObject;
+    CombatPathController* spPathController_m_pObject;
     uint32_t Flags_Flags;
 };
 
+class CombatPathingRequest;
 class CombatPathRequestStandard
 {
 public:
     CombatPathRequestStandard() : request(0) {}
 
-    void* request;
+    CombatPathingRequest* request;
 };
 
 class CombatPathDestination
@@ -6956,11 +6975,12 @@ public:
     char pad008[0x168 - 0x8];
 };
 
+class CombatNavmeshSearch;
 class CombatPathingGoalPolicyFollow
 {
 public:
     CombatPathingGoalPolicyFollow() : target(0) {}
-    void* target;           // 0x168
+    CombatNavmeshSearch* target;           // 0x168
     char pad[0x190 - 0x170];
 };
 
@@ -6985,6 +7005,7 @@ public:
     int64_t cursor;
 };
 
+class CombatPathingRequest;
 class CombatPathingSearchPolicyStandard
 {
 public:
@@ -6992,8 +7013,8 @@ public:
         : a(0), b(0), d(0), e(0), f(0), g(0), flags(0x10000), flag(0)
     {
     }
-    void* a;                // 0x190
-    void* b;                // 0x198
+    CombatNavmeshSearch* a;                // 0x190
+    CombatPathingRequest* b;                // 0x198
     PolicyArray array;     // 0x1a0
     void* d;                // 0x1c0
     uint32_t e;             // 0x1c8

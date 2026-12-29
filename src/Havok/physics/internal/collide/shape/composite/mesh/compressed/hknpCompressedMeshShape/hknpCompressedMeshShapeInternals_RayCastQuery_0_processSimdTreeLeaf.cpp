@@ -854,6 +854,7 @@ namespace hkcdGsk
 	bool rayCast(const hkcdVertex* vertices, int numVertices, const RayCastInput& input, RayCastOutput& output);
 }
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -889,7 +890,7 @@ public:
 	hkUint8 m_dispatchType;
 	hkReal m_convexRadius;
 	hkUint64 m_userData;
-	const void* m_properties;
+	const hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape
@@ -1001,10 +1002,11 @@ public:
 	hkUint8 m_compositeData[0x38];
 };
 
+class hknpCompressedMeshShapeData;
 class hknpCompressedMeshShape : public hknpCompositeShape
 {
 public:
-	const void* m_data;
+	const hknpCompressedMeshShapeData* m_data;
 	hkBitField m_quadIsFlat;
 
 	__forceinline hkBool32 isTrianglePartOfQuad(hknpShapeKey key) const

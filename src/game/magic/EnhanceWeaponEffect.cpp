@@ -212,6 +212,7 @@ struct CheckTargetArgs {
 };
 }
 
+class AIProcess;
 class Actor {
 public:
     virtual void vf_000(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
@@ -267,7 +268,7 @@ public:
     uint8_t pad_008[0x134 - 0x8];
     uint32_t weaponInstance;
     uint8_t pad_138[0x300 - 0x138];
-    void* process;
+    AIProcess* process;
 };
 
 struct lambda_76cad91b02cd94bdcb604ac7f6bb98ce {
@@ -1730,12 +1731,13 @@ static inline void ForEachEquippedWeapon(MagicTarget* apTarget, TESForm* apForm)
     }
 }
 
+class ActorValueInfo;
 class EnhanceWeaponEffect : public DualValueModifierEffect, public BSTEventSink<ActorInventoryEvent>
 {
 public:
     virtual void Finish();
 
-    const void* pSecondaryActorValue;   // 0xc0
+    const ActorValueInfo* pSecondaryActorValue;   // 0xc0
 };
 
 // src: PC_PDB_2019 0x140d23b10

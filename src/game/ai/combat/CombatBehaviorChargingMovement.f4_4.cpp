@@ -69,6 +69,7 @@ class CombatPathingRequest : public BSPathingRequest
 };
 
 // src: modding community form layout
+class TESFileArray;
 class TESForm
 {
 public:
@@ -273,7 +274,7 @@ public:
     virtual void v630();
 
 private:
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;

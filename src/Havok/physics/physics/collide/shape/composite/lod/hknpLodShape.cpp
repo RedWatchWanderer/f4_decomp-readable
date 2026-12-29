@@ -595,13 +595,16 @@ struct hknpShapeKeyPath {
     }
 };
 
+class hknpBody;
+class hkTransformf;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
-    const void* m_body;
-    const void* m_rootShape;
-    const void* m_parentShape;
+    const hknpBody* m_body;
+    const hknpShape* m_rootShape;
+    const hknpShape* m_parentShape;
     hknpShapeKeyPath m_shapeKeyPath;
-    const void* m_shapeToWorld;
-    const void* m_shapeKeyMask;
+    const hkTransformf* m_shapeToWorld;
+    const hknpShapeKeyMask* m_shapeKeyMask;
     hkUint32 m_shapeConvexRadius;
     hkUint32 m_shapeIsScaled;
     hkUint32 m_shapeScaleMode;
@@ -699,13 +702,16 @@ struct hknpShapeKeyPath {
     }
 };
 
+class hknpBody;
+class hkTransformf;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
-    const void* m_body;
-    const void* m_rootShape;
-    const void* m_parentShape;
+    const hknpBody* m_body;
+    const hknpShape* m_rootShape;
+    const hknpShape* m_parentShape;
     hknpShapeKeyPath m_shapeKeyPath;
-    const void* m_shapeToWorld;
-    const void* m_shapeKeyMask;
+    const hkTransformf* m_shapeToWorld;
+    const hknpShapeKeyMask* m_shapeKeyMask;
     hkUint32 m_shapeConvexRadius;
     hkUint32 m_shapeIsScaled;
     hkUint32 m_shapeScaleMode;

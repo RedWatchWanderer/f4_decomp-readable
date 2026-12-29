@@ -74,6 +74,7 @@ public:
   unsigned flags;
   bool Recovers() const { return ((flags >> 1) & 1) != 0; }
 };
+class MagicTarget;
 class ActiveEffect {
 public:
   virtual ~ActiveEffect();
@@ -82,7 +83,7 @@ public:
   char targetState[0x0c];
   MagicItem *pSpell;
   EffectItem *pEffect;
-  void *target;
+  MagicTarget* target;
   TESBoundObject *pSource;
   char castingData[0x28];
   int eCastingSource;

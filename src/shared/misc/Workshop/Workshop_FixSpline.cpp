@@ -163,12 +163,13 @@ namespace TESHavokUtilities
 {
     TESObjectREFR* FindBodyIdRef(const hknpBSWorld& arWorld, hknpBodyId aId);
 }
+class ActorValueInfo;
 class ActorValue
 {
 public:
     static ActorValue& QInstance();
     void* pPad[0x80];
-    void* pValue;
+    ActorValueInfo* pValue;
 };
 
 extern const BGSKeyword* PowerUtils_PowerConnectionKeyword_pForm;

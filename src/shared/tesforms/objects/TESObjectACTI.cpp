@@ -621,6 +621,7 @@ namespace ns_TESObjectACTI_InitActivatorData {
 class TESFile;
 class TESCondition;
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -629,7 +630,7 @@ public:
     static void AddCompileIndex(unsigned int& auiFormID, TESFile* apFile);
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int uiFormFlags;
     unsigned int uiFormID;
 };
@@ -982,6 +983,7 @@ enum DIALOGUE_SUBTYPE
 
 // Only the members this function needs. The virtual functions before Activate (slot 64)
 // are not called here and were not identified: their names are slot numbers only.
+class TESFileArray;
 class TESForm
 {
 public:
@@ -1051,7 +1053,7 @@ public:
     virtual void LoopingActivate();
     virtual bool Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef, TESBoundObject* apObjecttoGet, int aicount);
 
-    void* pSourceFiles;               // +08
+    TESFileArray* pSourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short usInGameFormFlags; // +18

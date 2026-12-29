@@ -279,11 +279,13 @@ struct hkcdPlanarGeometryPolygonCollection : PrimitiveCollection {
 };
 typedef hkcdPlanarGeometryPolygonCollection::PolygonId PolygonId;
 typedef hkcdConvexCellsCollection::CellId CellId;
+class hkcdPlanarEntityDebugger;
 class hkcdPlanarEntity : public hkReferencedObject {
-    void *m_debugger;
+    hkcdPlanarEntityDebugger* m_debugger;
 };
+class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarGeometry : public hkcdPlanarEntity {
-    void *m_planes;
+    hkcdPlanarGeometryPlanesCollection* m_planes;
 
   public:
     hkcdPlanarGeometryPolygonCollection *m_polys;

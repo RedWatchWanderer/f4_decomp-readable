@@ -802,9 +802,10 @@ struct FormMethods {
     void *itemOperations[5];
     bool (*IsFood)(const TESForm *);
 };
+class TESFileArray;
 struct TESForm {
     FormMethods *methods;
-    void *sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned flags;
     unsigned formID;
     unsigned short gameFlags;

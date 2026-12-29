@@ -48,7 +48,7 @@ public:
     virtual void Serialize(Json::Value& arJson) const;
 
     void* pUnk08;
-    void* pUnk10;
+    PipboyValue* pUnk10;
 };
 
 // src: PC_PDB_2019 (BSTScatterTable entries: key, value, then the chain pointer)

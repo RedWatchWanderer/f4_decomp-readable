@@ -212,12 +212,13 @@ public:
     HK_FORCE_INLINE hkbEventProperty(const hkbEventProperty& other) : hkbEventBase(other.m_id) { m_payload = other.m_payload.val(); }
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80[2];
 };
 // The allocator Havok containers use.  src: modding community (Buffout 4 PDB)

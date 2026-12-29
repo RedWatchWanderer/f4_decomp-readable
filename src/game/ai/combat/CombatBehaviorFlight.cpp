@@ -336,13 +336,15 @@ struct AITimer
     float fEndTime;
 };
 
+class CombatPath;
+class CombatTrackTargetAimController;
 class CombatBehaviorHover
 {
 public:
     void Exit();
 
-    void* m_pPath;
-    void* m_pAimController;
+    CombatPath* m_pPath;
+    CombatTrackTargetAimController* m_pAimController;
     AITimer m_kHoverTimer;
     AITimer m_kStrafeTimer;
 };
@@ -3554,14 +3556,16 @@ class ScrapHeap;
 class BSPathingLocation;
 extern void BSPathingLocation_ctor_2(BSPathingLocation* destination, const BSPathingLocation& source) throw();
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
     BSPathingLocation(const BSPathingLocation& other) { BSPathingLocation_ctor_2(this, other); }
 private:
     float position[3];
-    void* world;
+    BSNavmeshInfo* world;
     void* cell;
-    void* navmesh;
+    BSPathingCell* navmesh;
     unsigned short triangle;
     unsigned char locationType, flags;
 };
@@ -8671,13 +8675,14 @@ void BSTArray<BSPathingGoal, BSScrapArrayAllocator>::DestructItems(
 namespace ns_CombatBehaviorFallbackSelector_WeightedRandomChildSelector_Enter {
 
 // src: PDB 1.10.155
+class CombatBehaviorTreeNode;
 struct CombatBehaviorThread
 {
     CombatBehaviorStack Stack;          // 0x000
     char pad010[0x110];                 // 0x010 - stack frame array
     unsigned int uiStackPosition;       // 0x120
     char pad124[0x14];                  // 0x124
-    void* pCurrentNode;                 // 0x138
+    CombatBehaviorTreeNode* pCurrentNode;                 // 0x138
 };
 
 // src: PDB 1.10.155
@@ -9111,6 +9116,9 @@ struct NiPoint3 {
 extern NiPoint3 NiPoint3_ZERO;
 
 // A behavior that attacks while flying.  src: RTTI (name); layout src: reasoned (0x30 bytes)
+class CombatPath;
+class CombatTargetSelectorFixed;
+class CombatDisableActionController;
 class CombatBehaviorFlyingAttack {
 public:
     CombatBehaviorFlyingAttack() : first(0), second(0), third(0), targetPoint(NiPoint3_ZERO), startTime(-FLT_MAX), endTime(-FLT_MAX) {}
@@ -9119,9 +9127,9 @@ public:
     void CombatBehaviorFlyingAttack_Enter();
     void Enter() { CombatBehaviorFlyingAttack_Enter(); }
 
-    void* first;  // src: reasoned (three pointers, cleared)
-    void* second;
-    void* third;
+    CombatPath* first;  // src: reasoned (three pointers, cleared)
+    CombatTargetSelectorFixed* second;
+    CombatDisableActionController* third;
     NiPoint3 targetPoint;  // src: reasoned (starts at the zero point)
     float startTime;  // src: reasoned (-FLT_MAX: never)
     float endTime;
@@ -10917,13 +10925,15 @@ struct CombatBehaviorCounted
 };
 
 // src: RTTI (CombatBehaviorTreeNodeObjectBase<CombatBehaviorLand>, virtual slot 7)
+class CombatPath;
+class CombatDisableActionController;
 class CombatBehaviorLand : public CombatBehaviorCounted
 {
 public:
     CombatBehaviorLand() throw() : target(0), path(0), distance(3.402823466e+38F) {}
 
-    void* target;          // 0x00
-    void* path;            // 0x08
+    CombatPath* target;          // 0x00
+    CombatDisableActionController* path;            // 0x08
     float distance;        // 0x10
 };
 

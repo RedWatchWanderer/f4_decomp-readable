@@ -366,9 +366,10 @@ struct BGSBtrDB
 };
 
 // BGSTerrainNode  // src: PDB 1.10.155
+class BGSTerrainManager;
 struct BGSTerrainNode
 {
-    void* pManager;          // 0x00
+    BGSTerrainManager* pManager;          // 0x00
     char pad[0x40];
     short sBaseCellX;        // 0x48
     short sBaseCellY;        // 0x4A
@@ -1548,12 +1549,13 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
+class BGSTerrainManager;
 class BGSTerrainNode {
 public:
     // LOD level (bits 23-30) times 4: the cell size of this node's level (4, 8, 16 or 32).
     uint32_t GetLODCellSize() const { return (flags >> 21) & 0x3fc; }
 
-    void* pManager;
+    BGSTerrainManager* pManager;
     uint8_t unk08[0x40 - 0x08];
     uint32_t flags;
 };

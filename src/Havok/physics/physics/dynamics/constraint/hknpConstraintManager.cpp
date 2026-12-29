@@ -18,12 +18,13 @@ typedef hkHandle<hkUint32, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstra
 
 class hknpWorld;
 
+class hkpConstraintData;
 class hknpConstraint
 {
 public:
     hknpBodyId m_bodyIdA;
     hknpBodyId m_bodyIdB;
-    void* m_data;
+    hkpConstraintData* m_data;
     hknpConstraintId m_id;
     hkUint32 m_flags;
     hkUint32 m_type;
@@ -461,8 +462,9 @@ namespace ns_hknpConstraintManager_rebuildFreeList {
 // src: PC_PDB_2019 0x141761c80
 static const unsigned int INVALID_ID = 0x7fffffff;
 struct hknpConstraint { unsigned int m_id; unsigned int m_nextFreeId; char m_pad[0x30]; };
+class hknpWorld;
 struct hknpConstraintManager {
-    void* m_world; hknpConstraint* m_constraintBuffer; unsigned int m_capacity;
+    hknpWorld* m_world; hknpConstraint* m_constraintBuffer; unsigned int m_capacity;
     unsigned int m_constraintBufferIsUserOwned; unsigned int m_firstDestroyedConstraintId;
     unsigned int m_firstFreeConstraintId; unsigned int m_numAllocatedConstraints;
     unsigned int m_numDestroyedConstraints; unsigned int m_peakConstraintId; char m_pad[4];

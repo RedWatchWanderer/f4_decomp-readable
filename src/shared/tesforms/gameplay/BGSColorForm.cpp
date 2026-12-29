@@ -275,12 +275,13 @@ public:
 };
 
 // src: symbol map (TESCondition::Load)
+class TESConditionItem;
 class TESCondition
 {
 public:
     void Load(TESFile* file);
 
-    void* m_head;       // 00
+    TESConditionItem* m_head;       // 00
 };
 
 // src: RTTI (BGSColorForm)
@@ -568,11 +569,12 @@ extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
 class TESForm;
 extern void TESForm_ctor(TESForm*) throw();
+class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
     TESForm() { TESForm_ctor(this); }
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned formFlags, formID;
     unsigned short inGameFormFlags;
     unsigned char formType;

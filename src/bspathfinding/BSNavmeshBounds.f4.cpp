@@ -63,6 +63,7 @@ EditorNavMeshBounds::~EditorNavMeshBounds()
 // @f4 0x142511700
 namespace ns_EditorNavMeshBounds_MakeConvex {
 // The scrap-heap block of a BSTArray.  src: PC_PDB_2019 (class name)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : scrapHeap(0), data(0), capacity(0) {}
@@ -70,7 +71,7 @@ public:
     // src: PC_PDB_2019 0x141b114b0
     void Deallocate();
 
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     void* data;
     uint32_t capacity;
 };

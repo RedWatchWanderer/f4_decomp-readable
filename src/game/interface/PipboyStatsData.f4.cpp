@@ -58,12 +58,13 @@ void BGSInventoryItemEvent_RegisterSink(BSTEventSink<BGSInventoryItemEvent::Even
 class TESBoundObject;
 
 // The player reference, as far as this needs it.
+class TESFileArray;
 class PlayerCharacter
 {
 public:
     virtual ~PlayerCharacter();
 
-    void* pSourceFiles;                    // 08
+    TESFileArray* pSourceFiles;                    // 08
     uint32_t uiFormFlags;                  // 10
     uint32_t uiFormID;                     // 14
     uint16_t sInGameFormFlags;             // 18
@@ -185,6 +186,7 @@ namespace nsStatsMenuUtils
 }
 
 
+class PipboyArray;
 class PipboyStatsData : public PipboyDataGroup,
                         public BSTEventSink<ActorValueEvents::ActorValueChangedEvent>,
                         public BSTEventSink<BGSInventoryListEvent::Event>,
@@ -202,7 +204,7 @@ private:
 
 public:
     PipboyObject& rPlayerStatsObject;   // c8
-    void* pActiveEffectsArray;          // d0
+    PipboyArray* pActiveEffectsArray;          // d0
 };
 
 // src: PC_PDB_2019 0x140c40690

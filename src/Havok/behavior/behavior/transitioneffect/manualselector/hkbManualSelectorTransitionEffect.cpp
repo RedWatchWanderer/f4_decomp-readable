@@ -47,6 +47,7 @@ public:
     uint64_t m_toGenerator;
 };
 class hkbCustomIdSelector;
+class hkbGenerator;
 class hkbManualSelectorTransitionEffect : public hkbTransitionEffect {
 public:
     hkbManualSelectorTransitionEffect();
@@ -55,9 +56,9 @@ public:
     uint8_t m_selectedIndex;                             // b8
     hkbCustomIdSelector* m_indexSelector;                // c0
     uint64_t m_unkC8;                                    // c8
-    void* m_currentTransitionEffect;                     // d0
-    void* m_fromGenerator;                               // d8
-    void* m_toGenerator;                                 // e0
+    hkbTransitionEffect* m_currentTransitionEffect;                     // d0
+    hkbGenerator* m_fromGenerator;                               // d8
+    hkbGenerator* m_toGenerator;                                 // e0
 };
 
 // src: PC_PDB_2019 0x141eee420
@@ -119,6 +120,7 @@ public:
 };
 
 // src: Havok (class name)
+class hkbVariableBindingSet;
 class hkbNode {
 public:
     virtual ~hkbNode();
@@ -159,7 +161,7 @@ public:
     virtual void computePatchedBindings(const hkbContext& context, const hkbBehaviorGraph& behaviorGraph);
 
     uint64_t unk08;
-    void* m_variableBindingSet;  // src: Havok
+    hkbVariableBindingSet* m_variableBindingSet;  // src: Havok
     uint64_t m_cachedBindables_m_data;
     uint64_t unk20;
     uint64_t unk28;
@@ -188,6 +190,7 @@ public:
 };
 
 // src: Havok (class name)
+class hkbStateMachine;
 class hkbManualSelectorTransitionEffect : public hkbTransitionEffect {
 public:
     virtual void activate(const hkbContext& context);
@@ -202,7 +205,7 @@ public:
     uint64_t m_indexSelector_m_pntr;
     uint64_t unkC8;
     hkbTransitionEffect* m_currentTransitionEffect;  // src: reasoned name
-    const void* m_parentStateMachine;                // src: reasoned name
+    const hkbStateMachine* m_parentStateMachine;                // src: reasoned name
     const hkbBehaviorGraph* m_patchedBindingsGraph;  // src: reasoned name
 };
 
@@ -555,6 +558,9 @@ public:
 };
 
 // A transition effect that plays one of a set of effects, chosen by an index selector.
+class hkbCustomIdSelector;
+class hkbStateMachine;
+class hkbBehaviorGraph;
 class hkbManualSelectorTransitionEffect : public hkbTransitionEffect
 {
 public:
@@ -564,11 +570,11 @@ public:
     int m_numTransitionEffects;                   // 0xb0
     int m_transitionEffectsCapacity;              // 0xb4
     unsigned char m_selectedIndex;                // 0xb8
-    void* m_pIndexSelector;                       // 0xc0, hkRefPtr to the selector
+    hkbCustomIdSelector* m_pIndexSelector;                       // 0xc0, hkRefPtr to the selector
     unsigned char m_currentTransitionEffectIndex; // 0xc8
     hkbTransitionEffect* m_currentTransitionEffect;  // 0xd0
-    const void* m_pParentStateMachine;            // 0xd8
-    const void* m_pReferenceBehavior;             // 0xe0
+    const hkbStateMachine* m_pParentStateMachine;            // 0xd8
+    const hkbBehaviorGraph* m_pReferenceBehavior;             // 0xe0
 };
 
 // The effect is done once the effect it handed the work to is done; while no effect has been

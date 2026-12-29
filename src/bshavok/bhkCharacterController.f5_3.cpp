@@ -187,16 +187,18 @@ public:
     virtual float GetHeightImpl();         // 0x30
 };
 
+class bhkWorld;
+class hknpCharacterStateManager;
 class bhkCharacterControllerCinfo : public ControllerInfoBase {
 public:
     NiAVObject* pObject;              // 0x08
     unsigned int iColFilter;          // 0x10
-    void* pWorld;                     // 0x18
+    bhkWorld* pWorld;                     // 0x18
     float fAcrobatics;                // 0x20
     float fGravity;                   // 0x24
     int eStartState;                  // 0x28
     NiPointer<NiAVObject> spNiShape;  // 0x30
-    void* spManager;                  // 0x38
+    hknpCharacterStateManager* spManager;                  // 0x38
     float fStepHeight;                // 0x40
     float fScale;                     // 0x44
     int eShapeType;                   // 0x48

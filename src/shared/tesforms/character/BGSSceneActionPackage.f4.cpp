@@ -347,6 +347,7 @@ public:
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
 // slot number)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -371,7 +372,7 @@ public:
     virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
     virtual void Virtual49();
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -628,6 +629,9 @@ public:
 };
 
 // src: PC_PDB_2019 (AIProcess)
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess
 {
 public:
@@ -635,9 +639,9 @@ public:
     TESPackage* GetPackageThatIsRunning();
     int GetProcedureIndexRunning() const;   // src: PC_PDB_2019 0x140e2a740
 
-    void* pMiddleLow;                       // 00
-    void* pMiddleHigh;                      // 08
-    void* pHigh;                            // 10
+    MiddleLowProcessData* pMiddleLow;                       // 00
+    MiddleHighProcessData* pMiddleHigh;                      // 08
+    HighProcessData* pHigh;                            // 10
     ActorPackage CurrentPackage;            // 18
 };
 

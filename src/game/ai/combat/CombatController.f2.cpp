@@ -29,10 +29,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -122,13 +123,14 @@ class CombatGroup;
 class CombatBehaviorController;
 class TaskQueueInterface;
 enum PROCESS_TYPE { PROCESS_HIGH };
+class CombatBlackboard;
 class CombatController {
 public:
   char controllerState[0x40];
   CombatGroup *pCombatGroup;
   CombatState *pCombatState;
   CombatInventory *pCombatInventory;
-  void *pCombatBlackboard;
+  CombatBlackboard* pCombatBlackboard;
   CombatBehaviorController *pBehaviorController;
   ActorHandle hAttacker, hTarget;
   char updateState[0x20];
@@ -389,14 +391,18 @@ template<class T> class CombatFlagsT {
 public:
     T flags[1];
 };
+class CombatState;
+class CombatInventory;
+class CombatBlackboard;
+class CombatBehaviorController;
 class CombatController {
 public:
     uint64_t eventSource[8];
     CombatGroup* group;
-    void* state;
-    void* inventory;
-    void* blackboard;
-    void* behavior;
+    CombatState* state;
+    CombatInventory* inventory;
+    CombatBlackboard* blackboard;
+    CombatBehaviorController* behavior;
     ActorHandle attacker;
     ActorHandle target;
     uint64_t combatStateAndControllers[17];
@@ -575,13 +581,15 @@ struct ActorRef {
   }
 };
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 point;
   char alignment[4];
-  void *pNavMesh;
+  BSNavmeshInfo* pNavMesh;
   void *pNavMeshes;
-  void *spCell;
+  BSPathingCell* spCell;
   unsigned short usTriangle;
   unsigned char uiFlags, uiClientData;
   ~BSPathingLocation() throw();
@@ -827,10 +835,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm() throw();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];

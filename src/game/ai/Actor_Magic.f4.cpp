@@ -89,11 +89,12 @@ inline void UnlockWord(uint32_t& word) {
 
 #endif
 
+class BSExtraData;
 class BaseExtraList {
 public:
     bool HasExtra(uint8_t type) const;      // 0x140080710
 
-    void* head;
+    BSExtraData* head;
     void* tail;
     uint8_t* presence;
 };
@@ -1229,6 +1230,7 @@ void Actor::PreloadPermanentMagic() {
 
 // @f4 0x140e13e10
 namespace ns_Actor_SetSelectedPower {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -1238,7 +1240,7 @@ public:
     unsigned char GetFormType() const { return formType; }
 
 private:
-    const void* sourceFiles;
+    const TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -1486,6 +1488,9 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetCommandingActor() const;
 };
 
+class NiNode;
+class MagicTarget;
+class TESBoundObject;
 class ActiveEffect
 {
 public:
@@ -1507,11 +1512,11 @@ public:
     uint64_t PersistentSound;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCaster;
     uint32_t pad_003C;
-    void* spSourceNode;
+    NiNode* spSourceNode;
     MagicItem* pSpell;
     EffectItem* pEffect;
-    void* pTarget;
-    void* pSource;
+    MagicTarget* pTarget;
+    TESBoundObject* pSource;
     void* pHitEffects;
     MagicItem* pDisplacementSpell;
     float fElapsedSeconds;
@@ -2383,12 +2388,15 @@ public:
 
 // An equipped item: the object, its instance data, the slot and the equip index.  src: PC_PDB_2019 (struct name).
 // Reasoned layout.
+class TBO_InstanceData;
+class BGSEquipSlot;
+class EquippedItemData;
 struct EquippedItem {
     TESForm* pObject;
-    void* pInstanceData;
-    const void* pEquipSlot;
+    TBO_InstanceData* pInstanceData;
+    const BGSEquipSlot* pEquipSlot;
     unsigned int uiEquipIndex;   // +0x18
-    void* pData;
+    EquippedItemData* pData;
 };
 
 // src: PC_PDB_2019 (class name)

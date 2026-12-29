@@ -338,6 +338,7 @@ public:
     T* pPtr;
 };
 
+class BSNavmeshInfo;
 struct BSNavmeshEdgeHandle
 {
     BSNavmeshEdgeHandle& operator=(BSNavmeshEdgeHandle const& arOther)
@@ -348,7 +349,7 @@ struct BSNavmeshEdgeHandle
         return *this;
     }
 
-    void*          pMesh;       // 0x00
+    BSNavmeshInfo*          pMesh;       // 0x00
     unsigned short usTriangle;  // 0x08
     __declspec(align(8)) unsigned int uiEdge;  // 0x10
 };
@@ -661,13 +662,15 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
   BSPathingLocation(const BSPathingLocation &other);
   NiPoint3 Location;
-  const void *pNavMesh;
+  const BSNavmeshInfo* pNavMesh;
   const void *pNavMeshes;
-  void *spCell;
+  BSPathingCell* spCell;
   unsigned short usTriangle;
   unsigned char uiFlags;
   unsigned char uiClientData;

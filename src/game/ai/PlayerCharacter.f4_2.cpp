@@ -838,8 +838,17 @@ class bhkCharacterStateChangeEvent;
 struct MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { struct PerkValueChangedEvent; struct PerkEntryUpdatedEvent; }
 struct ActorCPMEvent;
-class BGSLocation; class ActorMover; class BGSKeyword; class TESPackage; class CombatController;
-class TESFaction; class BGSDialogueBranch; class ActorMagicCaster; class MagicItem; class CastPowerItem; class TESRace;
+class BGSLocation;
+class ActorMover;
+class BGSKeyword;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class ActorMagicCaster;
+class MagicItem;
+class CastPowerItem;
+class TESRace;
 class Perks;
 struct Modifiers { float fModifiers[3]; };
 
@@ -938,6 +947,7 @@ public:
 };
 
 // Bases from the game's RTTI; member types from the constructor's stores (names unknown).
+class bhkICharOrientationController;
 class bhkCharacterController : public bhkNPCollisionObjectUnlinked,
     public BSTEventSource<bhkCharacterMoveFinishEvent>, public BSTEventSource<bhkNonSupportContactEvent>,
     public BSTEventSource<bhkCharacterStateChangeEvent>
@@ -955,7 +965,7 @@ public:
     BSBound kUnknown220;
     NiPoint3 kUnknown250;   // stored as three floats together by SetWorld and Move
     NiPoint3 kUnknown25C;   // type is a guess
-    void* pUnknown268;
+    bhkICharOrientationController* pUnknown268;
     uint16_t usUnknown270;
     uint32_t uiUnknown274;
     uint64_t uiUnknown278;
@@ -1104,15 +1114,37 @@ struct PLAYER_TARGET_LOC
 };
 enum PLAYER_ACTION {};
 enum DEFAULT_OBJECT {};
-class MenuOpenCloseEvent; struct PositionPlayerEvent;
-class MenuModeChangeEvent; class UserEventEnabledEvent; class OtherEventEnabledEvent; class TESHitEvent;
-class BGSActorCellEvent; class BGSActorDeathEvent; class PickRefUpdateEvent;
-class TESQuestStageItem; class BGSInstancedQuestObjective; class TESQuest; class QuestTargetArray;
+class MenuOpenCloseEvent;
+struct PositionPlayerEvent;
+class MenuModeChangeEvent;
+class UserEventEnabledEvent;
+class OtherEventEnabledEvent;
+class TESHitEvent;
+class BGSActorCellEvent;
+class BGSActorDeathEvent;
+class PickRefUpdateEvent;
+class TESQuestStageItem;
+class BGSInstancedQuestObjective;
+class TESQuest;
+class QuestTargetArray;
 struct CrimeGoldStruct; struct StolenItemValueStruct; struct FriendshipFactionsStruct; struct SayOnceTimeStampStruct;
-class Projectile; class TESImageSpaceModifier; class ImageSpaceModifierInstanceForm;
-class DialoguePackage; class ImageSpaceModifierInstanceDOF; class NiAVObject; class BGSNote;
-class NiNode; class TeleportPath; class TESClass; class AlchemyItem; class BSLight; class NiLight; class CombatGroup;
-class EquippedItem; class PlayerCommandTypeEvent; class PlayerAutoAimActorEvent;
+class Projectile;
+class TESImageSpaceModifier;
+class ImageSpaceModifierInstanceForm;
+class DialoguePackage;
+class ImageSpaceModifierInstanceDOF;
+class NiAVObject;
+class BGSNote;
+class NiNode;
+class TeleportPath;
+class TESClass;
+class AlchemyItem;
+class BSLight;
+class NiLight;
+class CombatGroup;
+class EquippedItem;
+class PlayerCommandTypeEvent;
+class PlayerAutoAimActorEvent;
 
 // Bases and members from the 2019 symbols up to +0xCEC; the symbols leave out the members after it.
 class PlayerCharacter : public Actor, public BSTEventSink<MenuOpenCloseEvent>,

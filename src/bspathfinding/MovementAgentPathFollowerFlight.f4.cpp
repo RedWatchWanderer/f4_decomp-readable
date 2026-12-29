@@ -23,6 +23,7 @@
 
 // @f4 0x14253fb90
 namespace ns_MovementAgentPathFollowerFlight_ctor {
+class IMovementState;
 class MovementAgent {
 public:
     MovementAgent();
@@ -30,7 +31,7 @@ public:
 
 private:
     unsigned int agentFlags;
-    const void* movementState;
+    const IMovementState* movementState;
 };
 
 
@@ -460,6 +461,7 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
 
 // The scrap-heap block of a BSTArray.  src: PC_PDB_2019 (class name)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : scrapHeap(0), data(0), capacity(0) {}
@@ -467,7 +469,7 @@ public:
     // src: PC_PDB_2019 0x141b114b0
     void Deallocate();
 
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     void* data;
     uint32_t capacity;
 };

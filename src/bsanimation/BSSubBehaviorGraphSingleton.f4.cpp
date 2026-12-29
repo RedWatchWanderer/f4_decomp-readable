@@ -1521,6 +1521,7 @@ public:
     hkStringPtr m_name;
     hkbAnimationBindingWithTriggers();
 };
+class hkbNodeInfo;
 class hkbNode : public hkReferencedObject {
 public:
     char bindableState[0x20];
@@ -1529,12 +1530,13 @@ public:
     unsigned short m_id;
     signed char m_cloneState;
     unsigned char m_type;
-    void *m_nodeInfo;
+    hkbNodeInfo* m_nodeInfo;
 };
 class hkbBehaviorGraph : public hkbNode {};
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
     char m_partitionInfo[40];
-    void *m_syncInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
     int m_pad;
 };
 class hkbClipGenerator : public hkbGenerator {
@@ -2687,8 +2689,9 @@ inline const BSTSmartPointer<T>& BSAutoQueuedResourceCollection<T>::operator->()
     return spQueue;
 }
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 
 template <class T, class Allocator, uint32_t N>

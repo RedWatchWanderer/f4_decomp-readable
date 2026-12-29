@@ -719,10 +719,11 @@ struct BarterMap {
     }
   }
 };
+class BSGFxShaderFXTarget;
 class BarterMenu : public ContainerMenuBase {
   BarterMap BarteredItems;
-  void *pCapsTransferInfo_mc;
-  void *pCapsTransferBackground_mc;
+  BSGFxShaderFXTarget* pCapsTransferInfo_mc;
+  BSGFxShaderFXTarget* pCapsTransferBackground_mc;
   ObjectHandle hVendorChestRef;
   BSPointerHandle<Actor> hVendorActor;
   __forceinline ObjectHandle GetVendorContainer() const throw() {
@@ -981,10 +982,11 @@ protected:
   ObjectHandle hContainerRef;
   void SetContainerRef(ObjectHandle) throw();
 };
+class BSGFxShaderFXTarget;
 class BarterMenu : public ContainerMenuBase {
   char BarteredItems[0x30];
-  void *pCapsTransferInfo_mc;
-  void *pCapsTransferBackground_mc;
+  BSGFxShaderFXTarget* pCapsTransferInfo_mc;
+  BSGFxShaderFXTarget* pCapsTransferBackground_mc;
   ObjectHandle hVendorChestRef;
   BSPointerHandle<Actor> hVendorActor;
   __forceinline ObjectHandle GetVendorContainer() const throw() {
@@ -1562,6 +1564,7 @@ public:
     Entry* pEntries;
 };
 
+class BSGFxShaderFXTarget;
 class BarterMenu : public ContainerMenuBase {
 public:
     struct ItemBarterData;
@@ -1571,8 +1574,8 @@ private:
     virtual void UpdateList(bool abInContainer) throw();
 
     BarterItemMap<const InventoryInterface::Handle, ItemBarterData*> BarteredItems;
-    void* pCapsTransferInfo_mc;
-    void* pCapsTransferBackground_mc;
+    BSGFxShaderFXTarget* pCapsTransferInfo_mc;
+    BSGFxShaderFXTarget* pCapsTransferBackground_mc;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hVendorChestRef;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hVendorActor;
     BarterMenuTentativeInventoryUIInterface PlayerTentativeInv;
@@ -2132,6 +2135,7 @@ struct EntryHandle
     unsigned int uiSize;              // +0x18
 };
 
+class TESBoundObject;
 class BGSInventoryItem
 {
 public:
@@ -2148,7 +2152,7 @@ public:
             eResult = arFunc(*pStack);
         return eResult;
     }
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* pStackData;                // +0x08
 };
 
@@ -4228,13 +4232,14 @@ void InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_14de808a(Form* form_
 
 // @f4 0x140b00860
 namespace ns_InventoryUserUIInterfaceEntry_ForEachEntryStack_lambda_45145524 {
+class TESBoundObject;
 class BGSInventoryItem {
 public:
     struct Stack {
         uint8_t pad00[0x10];
         Stack* next;
     };
-    void* object;
+    TESBoundObject* object;
     Stack* stack;
 };
 
@@ -6550,6 +6555,7 @@ struct __declspec(novtable) UIMessage
     __forceinline UIMessage() { UIMessage_ctor(this); }
 };
 
+class TESBoundObject;
 struct InventoryUpdateData : UIMessage
 {
     uint32_t m_uField18;    // 0x18

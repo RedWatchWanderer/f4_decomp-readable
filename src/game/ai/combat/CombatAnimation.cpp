@@ -997,6 +997,7 @@ public:
 };
 
 // Reasoned: the animation events and sequence an action resolved to, as a second base without a vtable.
+class TESIdleForm;
 class ActionOutput
 {
 public:
@@ -1005,8 +1006,8 @@ public:
     BSFixedString strAnimEvent;         // 00
     BSFixedString strTargetAnimEvent;   // 08
     unsigned int uiResult;              // 10
-    void* pSequence;                    // 18
-    void* pAnimData;                    // 20
+    TESIdleForm* pSequence;                    // 18
+    TESIdleForm* pAnimData;                    // 20
     unsigned int uiSequenceIndex;       // 28
 };
 
@@ -1060,13 +1061,14 @@ namespace AnimationSystemUtils
 }
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiBufferSize(0) {}
     void Deallocate();
 
-    void* pScrapHeap;           // 00
+    ScrapHeap* pScrapHeap;           // 00
     void* pBuffer;              // 08
     unsigned int uiBufferSize;  // 10
 };

@@ -526,7 +526,7 @@ struct hknpBSWorld;
 struct InitActionI
 {
     virtual ~InitActionI();
-    void* upNext;
+    InitActionI* upNext;
 };
 
 namespace BGSMotorAction

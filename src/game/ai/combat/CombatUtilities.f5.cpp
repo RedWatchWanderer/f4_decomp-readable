@@ -1127,10 +1127,12 @@ struct BSFastNavmeshEdgeLocation : BSFastNavmeshEdgeHandle {
 };
 
 
+class CombatNavmeshSearch;
+class CombatPathingRequest;
 class CombatPathingSearchPolicyStandard {
 public:
-    void* a;
-    void* b;
+    CombatNavmeshSearch* a;
+    CombatPathingRequest* b;
     bool c0;
     bool c1;
     bool d;

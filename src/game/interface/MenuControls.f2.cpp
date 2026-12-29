@@ -647,11 +647,12 @@ void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 uint32_t BSInputEnableLayer_DecRef(void*);
 
+class BSInputEnableLayer;
 struct CameraZoomHandler {
     uint8_t pad0[0x10];
     float fDisablePipboyOnZoomTimer;
     uint8_t pad14[0x4];
-    void* spInputLayer;
+    BSInputEnableLayer* spInputLayer;
 };
 
 void CameraZoomHandler_UpdateTimer(CameraZoomHandler* thisPtr)

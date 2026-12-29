@@ -1306,6 +1306,7 @@ public:
     unsigned __int64 uiUnknown150, uiUnknown158, uiUnknown160;  // +120..+167 meaning unknown
 };
 
+class CombatPathingRequest;
 class CombatNavmeshSearch : public AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> {
 public:
     virtual SearchNode* AddStartNode(const BSFastNavmeshTriLocation& arStartNode, float afCost);
@@ -1315,7 +1316,7 @@ public:
 private:
     // Fields from the PDB (CombatNavmeshSearch, size 0x1D0); this function uses none of them.
     CombatPathBuilder* pBuilder;                       // +168
-    void* spRequest;                                   // +170 BSTSmartPointer<CombatPathingRequest> (not declared)
+    CombatPathingRequest* spRequest;                                   // +170 BSTSmartPointer<CombatPathingRequest> (not declared)
     // +178 NodeArray, +190 LinkArray, +1A8 WaypointArray: BSTArrays of 0x18 bytes, not declared here.
     unsigned __int64 uiUnknown178, uiUnknown180, uiUnknown188, uiUnknown190, uiUnknown198, uiUnknown1A0;
     unsigned __int64 uiUnknown1A8, uiUnknown1B0, uiUnknown1B8;
@@ -6879,9 +6880,10 @@ enum SearchResult
 
 
 // src: RTTI, with the mesh and triangle fields inferred from the endpoint comparison.
+class BSNavmesh;
 struct BSFastNavmeshEdgeHandle
 {
-    void* mesh;
+    BSNavmesh* mesh;
     uint16_t triangle;
 
     bool Matches(void* otherMesh, uint16_t otherTriangle) const
@@ -7182,16 +7184,18 @@ struct TargetLocData {
     uint8_t unk00[0x34];
     NiPoint3 Location; // +0x34
 };
+class CombatTargetLocationSearch;
 class CombatPathingGoalPolicyFindTargetLocation {
 public:
     uint8_t unk00[0x28];
-    void* pTargetCheck;       // +0x28 (+0x1f8)
+    CombatTargetLocationSearch* pTargetCheck;       // +0x28 (+0x1f8)
     TargetLocData* pTarget;   // +0x30 (+0x200)
     bool GetGoalLocation(NiPoint3& loc);
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;

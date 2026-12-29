@@ -1810,10 +1810,11 @@ unsigned ArrayPartitionRecursive_lambda_1285365f(Entries &array, const ItemOrder
 namespace ns_ArrayPartitionRecursive_lambda_566394d5 {
 // src: PC_PDB_2019 0x140bed200
 
+class TESFileArray;
 class TESForm {
 public:
 	void* vfptr;
-	void* SourceFiles;
+	TESFileArray* SourceFiles;
 	unsigned int iFormFlags;
 	unsigned int iFormID;
 	unsigned short sInGameFormFlags;

@@ -13,10 +13,11 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char*, unsigned*);
 extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
+class NiTexture;
 class ImageSpaceTexture {
 public:
     bool bForceAniso;
-    void* pTexture;
+    NiTexture* pTexture;
     int iRenderTarget, iDepthBuffer, iStencilBuffer;
     unsigned iFilterMode, iClampMode;
     bool AcquiredTarget;

@@ -19,6 +19,7 @@ struct EffectSetting
 
 int32_t EffectItem_GetDuration(void* target);
 
+class EffectItem;
 class AbsorbEffect
 {
 public:
@@ -27,7 +28,7 @@ public:
     bool ValueModifierEffect_ShouldModifyOnStart();
 
     char unk00[0x50];
-    void* target;   // 50
+    EffectItem* target;   // 50
 };
 
 bool AbsorbEffect::ValueModifierEffect_ShouldModifyOnStart()

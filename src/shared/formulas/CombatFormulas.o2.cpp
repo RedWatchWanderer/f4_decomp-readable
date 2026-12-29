@@ -1479,11 +1479,12 @@ public:
     ActorValueInfo* pUnknown020;
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     void* pUnknown10;
     void* pUnknown18;
 };
@@ -1504,6 +1505,11 @@ public:
     virtual float GetActorValue(const ActorValueInfo& arInfo);
 };
 
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -1524,16 +1530,16 @@ public:
     void* pUnknown0A0;
     void* pUnknown0A8;
     void* pUnknown0B0;
-    void* pUnknown0B8;
+    TESObjectCELL* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
     void* pUnknown0D0;
     void* pUnknown0D8;
-    void* pUnknown0E0;
+    TESBoundObject* pUnknown0E0;
     void* pUnknown0E8;
-    void* pUnknown0F0;
-    void* pUnknown0F8;
-    void* pUnknown100;
+    LOADED_REF_DATA* pUnknown0F0;
+    BGSInventoryList* pUnknown0F8;
+    ExtraDataList* pUnknown100;
     void* pUnknown108;
 };
 
@@ -1551,6 +1557,18 @@ public:
     unsigned int uiFlags2;
 };
 
+class BGSLocation;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class CastPowerItem;
+class TESRace;
+class Perks;
+class BipedAnim;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
 public:
     void* pUnknown138;
@@ -1608,15 +1626,15 @@ public:
     void* pUnknown2D8;
     void* pUnknown2E0;
     void* pUnknown2E8;
-    void* pUnknown2F0;
-    void* pUnknown2F8;
+    TESForm* pUnknown2F0;
+    BGSLocation* pUnknown2F8;
     AIProcess* pCurrentProcess;    // +0x300
-    void* pUnknown308;
-    void* pUnknown310;
-    void* pUnknown318;
-    void* pUnknown320;
-    void* pUnknown328;
-    void* pUnknown330;
+    ActorMover* pUnknown308;
+    BGSKeyword* pUnknown310;
+    MovementControllerNPC* pUnknown318;
+    TESPackage* pUnknown320;
+    CombatController* pUnknown328;
+    TESFaction* pUnknown330;
     void* pUnknown338;
     void* pUnknown340;
     void* pUnknown348;
@@ -1624,7 +1642,7 @@ public:
     void* pUnknown358;
     void* pUnknown360;
     void* pUnknown368;
-    void* pUnknown370;
+    BGSDialogueBranch* pUnknown370;
     void* pUnknown378;
     void* pUnknown380;
     void* pUnknown388;
@@ -1643,11 +1661,11 @@ public:
     void* pUnknown3F0;
     void* pUnknown3F8;
     void* pUnknown400;
-    void* pUnknown408;
-    void* pUnknown410;
-    void* pUnknown418;
-    void* pUnknown420;
-    void* pUnknown428;
+    CastPowerItem* pUnknown408;
+    TESForm* pUnknown410;
+    TESRace* pUnknown418;
+    Perks* pUnknown420;
+    BipedAnim* pUnknown428;
     void* pUnknown430;
     void* pUnknown438;
     void* pUnknown440;
@@ -1697,12 +1715,14 @@ struct UnknownBlock100 {
     void* pUnknownF8;
 };
 
+class TeleportPath;
+class TESObjectWEAP;
 class PlayerCharacter : public Actor {
 public:
     UnknownBlock100 Unknown490[9];
     void* pUnknownD90;
-    void* pUnknownD98;
-    void* pUnknownDA0;
+    TeleportPath* pUnknownD98;
+    TESObjectWEAP* pUnknownDA0;
     void* pUnknownDA8;
     void* pUnknownDB0;
     void* pUnknownDB8;
@@ -2234,6 +2254,16 @@ public:
     T* GetObject() const { return reinterpret_cast<T*>(pObject); }
 };
 
+class TESFileArray;
+class BGSTransform;
+class BGSMaterialSwap;
+class EnchantmentItem;
+class DestructibleObjectData;
+class BGSEquipSlot;
+class BGSSoundDescriptorForm;
+class BGSImpactDataSet;
+class BGSMaterialType;
+class BGSInstanceNamingRules;
 class TESObjectWEAP {
 public:
     class InstanceData {
@@ -2278,7 +2308,7 @@ public:
     }
 
     void* pUnknown000;
-    void* pUnknown008;
+    TESFileArray* pUnknown008;
     void* pUnknown010;
     void* pUnknown018;
     void* pUnknown020;
@@ -2288,7 +2318,7 @@ public:
     void* pUnknown040;
     void* pUnknown048;
     void* pUnknown050;
-    void* pUnknown058;
+    BGSTransform* pUnknown058;
     void* pUnknown060;
     void* pUnknown068;
     void* pUnknown070;
@@ -2298,27 +2328,27 @@ public:
     void* pUnknown090;
     void* pUnknown098;
     void* pUnknown0A0;
-    void* pUnknown0A8;
+    BGSMaterialSwap* pUnknown0A8;
     void* pUnknown0B0;
     void* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
-    void* pUnknown0D0;
+    EnchantmentItem* pUnknown0D0;
     void* pUnknown0D8;
     void* pUnknown0E0;
-    void* pUnknown0E8;
+    DestructibleObjectData* pUnknown0E8;
     void* pUnknown0F0;
-    void* pUnknown0F8;
+    BGSEquipSlot* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
     void* pUnknown118;
     void* pUnknown120;
-    void* pUnknown128;
-    void* pUnknown130;
+    BGSSoundDescriptorForm* pUnknown128;
+    BGSSoundDescriptorForm* pUnknown130;
     void* pUnknown138;
-    void* pUnknown140;
-    void* pUnknown148;
+    BGSImpactDataSet* pUnknown140;
+    BGSMaterialType* pUnknown148;
     void* pUnknown150;
     void* pUnknown158;
     void* pUnknown160;
@@ -2327,7 +2357,7 @@ public:
     void* pUnknown178;
     void* pUnknown180;
     void* pUnknown188;
-    void* pUnknown190;
+    BGSInstanceNamingRules* pUnknown190;
     InstanceData weaponData;
 };
 

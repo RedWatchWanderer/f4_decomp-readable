@@ -265,6 +265,7 @@ public:
     virtual ~BaseFormComponent();
 };
 
+class TESFileArray;
 class TESForm : public BaseFormComponent
 {
 public:
@@ -321,7 +322,7 @@ public:
 
     void LoadVMData(TESFile* apFile) const;
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

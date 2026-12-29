@@ -36,13 +36,14 @@ static inline void *MemAlloc(unsigned __int64 aSize) throw() {
 #define V4(n) virtual void v##n##0(); virtual void v##n##1(); virtual void v##n##2(); virtual void v##n##3();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 
+class TESFileArray;
 class TESObjectREFR {
 public:
   V16(0) V16(1) V16(2) V16(3) V16(4) V16(5) V16(6) V16(7)
   V4(80) V4(81) V4(82)
   virtual NiAVObject *Get3D() const;   // 0x8c
 
-  void *pSourceFiles;
+  TESFileArray* pSourceFiles;
   uint32_t iFormFlags;
   uint32_t iFormID;
   char pad18[8];

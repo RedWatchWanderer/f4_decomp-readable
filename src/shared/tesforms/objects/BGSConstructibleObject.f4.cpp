@@ -18,7 +18,7 @@ extern unsigned int BGSInventoryList_GetQuestItemCount(BGSInventoryList const *s
 extern unsigned int BSTArray_Add_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator(void *self, TESBoundObject *aP0, unsigned int aP1);
 
 struct BGSInventoryItem {
-  void *object;
+  TESBoundObject* object;
   void *stack;
 };
 

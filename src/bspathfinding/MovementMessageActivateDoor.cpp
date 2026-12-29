@@ -164,6 +164,7 @@ namespace ns_MovementMessageApproachingDoor_ctor_MovementMessageActivateDoor {
 // MovementMessageApproachingDoor_ctor_MovementMessageActivateDoor: MovementMessageApproachingDoor constructor: clears the message fields and
 // installs the vtable.
 
+class BSPathingDoor;
 class MovementMessageApproachingDoor
 {
 public:
@@ -172,7 +173,7 @@ public:
     MovementMessageApproachingDoor* MovementMessageApproachingDoor_ctor_MovementMessageActivateDoor();
 
     unsigned int type;
-    void* door;
+    BSPathingDoor* door;
 };
 
 MovementMessageApproachingDoor* MovementMessageApproachingDoor::MovementMessageApproachingDoor_ctor_MovementMessageActivateDoor()
@@ -396,6 +397,7 @@ public:
 	T* m_pObject;   // +0x0
 };
 
+class IMovementControllerRegisterInterface;
 struct PathFollowerStateUpdateData
 {
 	NiPoint3A CurrentLocation;                              // +0x00
@@ -403,7 +405,7 @@ struct PathFollowerStateUpdateData
 	BSTSmartPointer<BSPathingRequest> spRequest;            // +0x20
 	BSTSmartPointer<BSPathingSolution> spPath;              // +0x28
 	const void* rMovementState;                             // +0x30
-	void* pRegisterInterface;                               // +0x38
+	IMovementControllerRegisterInterface* pRegisterInterface;                               // +0x38
 	const NiPoint3A* rCurrentPointOnPath;                   // +0x40
 	const float fCurrentParameter;                          // +0x48
 	const float fDistanceToGoal;                            // +0x4c

@@ -22,8 +22,9 @@ namespace ns_hknpCompressedMeshShapeUtil_getClosestPointsToConvex {
 
 struct hknpShapeTagCodec;
 struct hknpShapeKeyMask;
+class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext {
-  void *m_dispatcher;
+  hknpCollisionQueryDispatcherBase* m_dispatcher;
   hknpShapeTagCodec *m_shapeTagCodec;
 };
 class hknpShape : public hkReferencedObject {
@@ -40,8 +41,9 @@ struct hknpClosestPointsQuery {
   char m_collisionQuery[32];
   const hknpShape *m_shape;
 };
+class hknpBody;
 struct hknpShapeQueryInfo {
-  const void *m_body;
+  const hknpBody* m_body;
   const hknpShape *m_rootShape, *m_parentShape;
   hkUint64 m_shapeKeyPath;
   const hkTransformf *m_shapeToWorld;
@@ -2232,6 +2234,7 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -2267,7 +2270,7 @@ class hknpShape : public hkReferencedObject
 		hkUint8 m_dispatchType;
 		hkReal m_convexRadius;
 		hkUint64 m_userData;
-		const void* m_properties;
+		const hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape
@@ -3322,6 +3325,7 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -3357,7 +3361,7 @@ class hknpShape : public hkReferencedObject
 		hkUint8 m_dispatchType;
 		hkReal m_convexRadius;
 		hkUint64 m_userData;
-		const void* m_properties;
+		const hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape
@@ -4458,6 +4462,7 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
 	const hknpBody* m_body;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -4493,7 +4498,7 @@ class hknpShape : public hkReferencedObject
 		hkUint8 m_dispatchType;
 		hkReal m_convexRadius;
 		hkUint64 m_userData;
-		const void* m_properties;
+		const hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape
@@ -5480,6 +5485,7 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -5515,7 +5521,7 @@ class hknpShape : public hkReferencedObject
 		hkUint8 m_dispatchType;
 		hkReal m_convexRadius;
 		hkUint64 m_userData;
-		const void* m_properties;
+		const hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape
@@ -6575,6 +6581,7 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -6610,7 +6617,7 @@ class hknpShape : public hkReferencedObject
 		hkUint8 m_dispatchType;
 		hkReal m_convexRadius;
 		hkUint64 m_userData;
-		const void* m_properties;
+		const hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape
@@ -7677,6 +7684,7 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -7712,7 +7720,7 @@ class hknpShape : public hkReferencedObject
 		hkUint8 m_dispatchType;
 		hkReal m_convexRadius;
 		hkUint64 m_userData;
-		const void* m_properties;
+		const hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape
@@ -8864,6 +8872,7 @@ public:
 	hknpBodyId m_id;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -8878,7 +8887,7 @@ public:
 	hkUint8 m_dispatchType;
 	hkReal m_convexRadius;
 	hkUint64 m_userData;
-	const void* m_properties;
+	const hkRefCountedProperties* m_properties;
 };
 
 class hknpCompressedMeshShape : public hknpShape
@@ -9928,6 +9937,7 @@ class hkcdVertex : public hkVector4f
 class hknpConvexShape;
 
 // src: PC_PDB_2019 hknpShape (size 0x30)
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -9945,7 +9955,7 @@ class hknpShape : public hkReferencedObject
 		hkUint8 m_dispatchType;					// 0x13
 		hkReal m_convexRadius;					// 0x14
 		hkUint64 m_userData;					// 0x18
-		void* m_properties;						// 0x20
+		hkRefCountedProperties* m_properties;						// 0x20
 		hkUint8 m_pad28[8];
 };
 
@@ -10630,6 +10640,7 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -10665,7 +10676,7 @@ class hknpShape : public hkReferencedObject
 		hkUint8 m_dispatchType;
 		hkReal m_convexRadius;
 		hkUint64 m_userData;
-		const void* m_properties;
+		const hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape
@@ -11668,6 +11679,7 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -11703,7 +11715,7 @@ class hknpShape : public hkReferencedObject
 		hkUint8 m_dispatchType;
 		hkReal m_convexRadius;
 		hkUint64 m_userData;
-		const void* m_properties;
+		const hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape
@@ -12733,6 +12745,7 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -12768,7 +12781,7 @@ class hknpShape : public hkReferencedObject
 		hkUint8 m_dispatchType;
 		hkReal m_convexRadius;
 		hkUint64 m_userData;
-		const void* m_properties;
+		const hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape

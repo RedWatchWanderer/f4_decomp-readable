@@ -211,12 +211,13 @@ struct ConditionCheckParams
     TESObjectREFR* pActionRef;   // 0x00
 };
 
+class TESConditionItem;
 class TESCondition
 {
 public:
     bool IsTrue(ConditionCheckParams& arParams) const;
 
-    void* pHead;   // 0x00
+    TESConditionItem* pHead;   // 0x00
 };
 
 class TeleportPath

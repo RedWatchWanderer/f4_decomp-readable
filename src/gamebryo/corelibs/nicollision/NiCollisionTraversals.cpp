@@ -2115,6 +2115,7 @@ namespace ns_NiCollisionTraversals_Find_OBBvsOBB {
 class NiNode;
 class NiAVObject;
 
+class NiPoint3;
 class NiCollisionData
 {
 public:
@@ -2137,7 +2138,7 @@ public:
     uint64_t m_pkOBBRoot;
     uint64_t m_pfnCollideCallback;
     uint64_t m_pvCollideCallbackData;
-    void* m_pkWorldVertex;
+    NiPoint3* m_pkWorldVertex;
 };
 
 class NiAVObject
@@ -2202,6 +2203,7 @@ namespace ns_NiCollisionTraversals_Find_OBBvsTRI {
 class NiNode;
 class NiAVObject;
 
+class NiPoint3;
 class NiCollisionData
 {
 public:
@@ -2224,7 +2226,7 @@ public:
     uint64_t m_pkOBBRoot;
     uint64_t m_pfnCollideCallback;
     uint64_t m_pvCollideCallbackData;
-    void* m_pkWorldVertex;
+    NiPoint3* m_pkWorldVertex;
 };
 
 class NiAVObject
@@ -2571,6 +2573,7 @@ int NiCollisionTraversals_Test_NIBOUNDvsNIBOUND(float time, CollisionBody* bodyA
 namespace ns_NiCollisionTraversals_Test_OBBvsOBB {
 class NiAVObject;
 
+class NiPoint3;
 class NiCollisionData
 {
 public:
@@ -2580,7 +2583,7 @@ public:
 	bool TestOBBCollisions(float fDeltaTime, NiCollisionData* pkTestData, NiAVObject* pkRoot0, NiAVObject* pkRoot1, int iMaxDepth0, int iMaxDepth1);
 
 	uint8_t unk00[0x60];
-	void* m_pkModelData;  // 60
+	NiPoint3* m_pkModelData;  // 60
 };
 
 class NiAVObject
@@ -2981,7 +2984,7 @@ struct NiPick  // src: PC_PDB_2019 0x141bde960
     bool m_bFrontOnly;             // 0x10
     bool m_bObserveAppCullFlag;    // 0x11
     char pad0[6];                  // 0x12
-    void* m_spRoot;                // 0x18
+    NiAVObject* m_spRoot;                // 0x18
 
     struct Results                 // 0x20
     {

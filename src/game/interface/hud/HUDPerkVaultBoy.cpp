@@ -137,6 +137,7 @@ struct HUDComponentState
     bool hidden;
 };
 
+class BSGFxDisplayObject;
 struct HUDPerkVaultBoy
 {
     const void* const* dispatch;
@@ -145,7 +146,7 @@ struct HUDPerkVaultBoy
     void* menuParent;
     void* menuRoot;
     MovieCallbackList callbacks;
-    void* callbackOwner;
+    BSGFxDisplayObject* callbackOwner;
     void* callbackContext;
     const void* const* eventSinkDispatch;
     ShaderEffectState shaderEffect;

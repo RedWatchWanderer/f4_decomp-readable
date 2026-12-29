@@ -9,11 +9,12 @@ namespace ns_PowerArmorModMenu_HighlightWeaponPart {
 void BSTArrayBase_ctor(BSTArrayBase* apArray);     // BSTArrayBase::BSTArrayBase
 void BSTArrayBase_dtor(BSTArrayBase* apArray);     // BSTArrayBase::~BSTArrayBase
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
 
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pData;
     uint32_t uiCapacity;
 };
@@ -630,6 +631,13 @@ private:
 }} // namespace Scaleform::GFx
 
 // Base menus: only the members this function touches are named.
+class BSGFxShaderFXTarget;
+class ButtonHintBar;
+class TESObjectREFR;
+class ExtraDataList;
+class TESBoundObject;
+class TESForm;
+class NiNode;
 class WorkbenchMenuBase
 {
 public:
@@ -656,8 +664,8 @@ public:
     void* pUnknown070;  // 0x070
     void* pUnknown078;  // 0x078
     void* pUnknown080;  // 0x080
-    void* pUnknown088;  // 0x088
-    void* pUnknown090;  // 0x090
+    BSGFxShaderFXTarget* pUnknown088;  // 0x088
+    ButtonHintBar* pUnknown090;  // 0x090
     void* pUnknown098;  // 0x098
     void* pUnknown0A0;  // 0x0A0
     void* pUnknown0A8;  // 0x0A8
@@ -667,8 +675,8 @@ public:
     void* pUnknown0C8;  // 0x0C8
     void* pUnknown0D0;  // 0x0D0
     void* pUnknown0D8;  // 0x0D8
-    void* pUnknown0E0;  // 0x0E0
-    void* pUnknown0E8;  // 0x0E8
+    TESObjectREFR* pUnknown0E0;  // 0x0E0
+    TESObjectREFR* pUnknown0E8;  // 0x0E8
     void* pUnknown0F0;  // 0x0F0
     void* pUnknown0F8;  // 0x0F8
     void* pUnknown100;  // 0x100
@@ -695,13 +703,13 @@ public:
     void* pUnknown1A8;  // 0x1A8
     void* pUnknown1B0;  // 0x1B0
     void* pUnknown1B8;  // 0x1B8
-    void* pUnknown1C0;  // 0x1C0
-    void* pUnknown1C8;  // 0x1C8
+    TESObjectREFR* pUnknown1C0;  // 0x1C0
+    ExtraDataList* pUnknown1C8;  // 0x1C8
     void* pUnknown1D0;  // 0x1D0
-    void* pUnknown1D8;  // 0x1D8
+    TESBoundObject* pUnknown1D8;  // 0x1D8
     void* pUnknown1E0;  // 0x1E0
     void* pUnknown1E8;  // 0x1E8
-    void* pUnknown1F0;  // 0x1F0
+    TESForm* pUnknown1F0;  // 0x1F0
     void* pUnknown1F8;  // 0x1F8
     void* pUnknown200;  // 0x200
     void* pUnknown208;  // 0x208
@@ -734,9 +742,9 @@ public:
     void* pUnknown2E0;  // 0x2E0
     void* pUnknown2E8;  // 0x2E8
     void* pUnknown2F0;  // 0x2F0
-    void* pUnknown2F8;  // 0x2F8
-    void* pUnknown300;  // 0x300
-    void* pUnknown308;  // 0x308
+    TESObjectREFR* pUnknown2F8;  // 0x2F8
+    ExtraDataList* pUnknown300;  // 0x300
+    NiNode* pUnknown308;  // 0x308
     void* pUnknown310;  // 0x310
     void* pUnknown318;  // 0x318
     void* pUnknown320;  // 0x320

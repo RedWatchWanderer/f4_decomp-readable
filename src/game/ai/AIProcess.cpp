@@ -841,6 +841,8 @@ class PackageTarget {
     ObjectRefHandle GetTargReference() const throw();
 };
 
+class TESPackageData;
+class PackageLocation;
 class TESPackage {
 public:
     void* unk00[4];
@@ -848,8 +850,8 @@ public:
     uint8_t cPackType;
     uint8_t unk25[5];
     uint8_t cFlags2A;
-    void* pPackData;
-    void* pLocation;
+    TESPackageData* pPackData;
+    PackageLocation* pLocation;
     PackageTarget* pTarget;
     void* unk48[15];
     int eProcedureType;
@@ -861,11 +863,14 @@ public:
 extern const NiPoint3 NiPoint3_ZERO;
 extern int* Procedure_Action[];
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess {
 public:
-    void* pMiddleLow;
-    void* pMiddleHigh;
-    void* pHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
+    HighProcessData* pHigh;
     void* unk18;
     TESPackage* pPackage;
     uint32_t unk28[3];
@@ -1001,6 +1006,8 @@ namespace ns_AIProcess_GetCurrentDestinationRadius {
 
 class Actor;
 
+class PackageLocation;
+class PackageTarget;
 class TESPackage
 {
 public:
@@ -1008,8 +1015,8 @@ public:
     float TESPackage_GetPackageRadiusActorToRefTarget(Actor* apActor, bool abFlag);
 
     char pad00[0x38];
-    void* pLocation;
-    void* pTarget;
+    PackageLocation* pLocation;
+    PackageTarget* pTarget;
     char pad48[0x78];
     int iType;
 };
@@ -1299,11 +1306,14 @@ struct TargetHandle
 };
 
 // AIProcess layout, only the fields this unit touches.  // src: PDB 1.10.155
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 struct AIProcess
 {
-    void* pMiddleLow;      // 0x00  // src: PDB 1.10.155
-    void* pMiddleHigh;     // 0x08  // src: PDB 1.10.155
-    void* pHigh;           // 0x10  // src: PDB 1.10.155
+    MiddleLowProcessData* pMiddleLow;      // 0x00  // src: PDB 1.10.155
+    MiddleHighProcessData* pMiddleHigh;     // 0x08  // src: PDB 1.10.155
+    HighProcessData* pHigh;           // 0x10  // src: PDB 1.10.155
     char padding[0xA4];    // 0x18
     TargetHandle hTarget;  // 0xbc  // src: PDB 1.10.155
 };
@@ -3450,9 +3460,10 @@ public:
 };
 class AIProcess;
 extern BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess*);
+class MiddleLowProcessData;
 class AIProcess {
 public:
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
     void NotifyItemEquipped(Actor*, const EquippedItem&);
     void SetEquippedItem(Actor*, const BGSObjectInstance&, const BGSEquipSlot*) throw();
@@ -3512,12 +3523,14 @@ struct BGSObjectInstance {
     TBO_InstanceData* pInstanceData;
 };
 
+class BGSEquipSlot;
+class EquippedItemData;
 class EquippedItem {
 public:
     BGSObjectInstance Item;
-    const void* pEquipSlot;
+    const BGSEquipSlot* pEquipSlot;
     BGSEquipIndex EquipIndex;
-    void* spData;
+    EquippedItemData* spData;
 };
 
 class Actor {
@@ -4910,6 +4923,7 @@ class PackageTarget {
     friend class AIProcess;
     ObjectHandle GetTargReference() const;
 };
+class BGSIdleCollection;
 class TESPackage : public TESForm {
 public:
     bool TestFlag(unsigned bit) const { return ((PackData.iPackFlags >> bit) & 1) != 0; }
@@ -4918,7 +4932,7 @@ public:
     int GetInitialTargetCount();
     char packageData[24];
     PackageTarget* pPackTarg;
-    void* pIdleCollection;
+    BGSIdleCollection* pIdleCollection;
     struct { struct { char dateAndTime[8]; int iDuration; } PSData; } packSched;
     char packageActions[100];
     int ePROCEDURE_TYPE;
@@ -7178,9 +7192,10 @@ void EvaluateForAcquire_Results_dtor(void* self) {
 // @f4 0x140e33830
 namespace ns_EvaluateGenericLocation_Results_dtor {
 // src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>): the allocator of scrap-heap arrays.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* heap;         // 00
+    ScrapHeap* heap;         // 00
     void* data;         // 08
     uint32_t capacity;  // 10
 };

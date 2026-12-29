@@ -380,10 +380,11 @@ void hknpBSWorld_unmarkForWrite(void* target) throw();   // unlock read
 void hknpBSWorld_unmarkForRead(void* target) throw();   // unlock write
 void bhkCharProxyController_SyncProxy(void* controller) throw();   // bhkCharProxyController::SyncProxy
 
+class hknpBSWorld;
 struct bhkWorld
 {
     char pad00[0x60];
-    void* lockTarget;   // 0x60
+    hknpBSWorld* lockTarget;   // 0x60
 };
 
 struct WorldLock
@@ -984,13 +985,15 @@ public:
     }               // 0x14
 };
 
+class hknpSolverData;
+class hknpSimulationThreadContext;
 class hknpEventHandlerInput
 {
 public:
     hknpWorld* m_world;                                  // 0x00
-    void* m_solverData;                                  // 0x08
+    hknpSolverData* m_solverData;                                  // 0x08
     void* m_commandWriter;                               // 0x10
-    void* m_simulationThreadContext;                     // 0x18
+    hknpSimulationThreadContext* m_simulationThreadContext;                     // 0x18
     unsigned int m_bodiesAreReversed;
     hknpEventHandlerInput(hknpWorld* w) : m_world(w), m_bodiesAreReversed(0) {}                    // 0x20
 };
@@ -1179,12 +1182,14 @@ struct hknpTriggerEvent : hknpBinaryBodyEvent
     unsigned int m_shapeKeys[2];
 };
 
+class hknpSolverData;
+class hknpSimulationThreadContext;
 struct hknpEventHandlerInput
 {
     hknpWorld* m_world;
-    void* m_solverData;
+    hknpSolverData* m_solverData;
     void* m_commandWriter;
-    void* m_simulationThreadContext;
+    hknpSimulationThreadContext* m_simulationThreadContext;
     unsigned int m_bodiesAreReversed;
 };
 
@@ -1475,10 +1480,11 @@ struct hknpCharacterProxyCinfo {
     char motionAndFriction[0x60];
     const hknpShape* m_shape;
 };
+class NiAVObject;
 class bhkCharacterControllerCinfo {
 public:
     virtual ~bhkCharacterControllerCinfo();
-    void* pObject;
+    NiAVObject* pObject;
     unsigned iColFilter;
     bhkWorld* pWorld;
     char characterProperties[0xa0 - 0x20];
@@ -3385,10 +3391,11 @@ uint32_t BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Add(Smal
 // @f4 0x141dc74c0
 namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };
@@ -5139,11 +5146,12 @@ public:
     void updatePhantom();
 };
 
+class hknpWorld;
 class hknpCharacterProxy
 {
 public:
     char pad00[0x38];
-    void* m_world;
+    hknpWorld* m_world;
     hkTransformf m_transform;
 protected:
     static hknpCharacterProxyInternals* getInternals(hknpCharacterProxy* proxy);
@@ -5269,25 +5277,58 @@ public:
 };
 
 // The physics world.
+class hknpMotionManager;
+class hkAabb16;
+class hkStringPtr;
+class hknpBodyManager;
+class hknpMotion;
+class hknpConstraint;
+class hknpModifierManager;
+class hkBlockStreamAllocator;
+class hknpSimulation;
+class hknpSpaceSplitter;
+class hknpBroadPhase;
+class hknpCollisionCacheManager;
+class hknpCollisionDispatcher;
+class hknpCollisionQueryDispatcherBase;
+class hknpContactConstraintSolver;
+class hknpConstraintAtomSolver;
+class hknpSolverVelocity;
+class hknpSolverSumVelocity;
+class hknpDeactivationManager;
+class hkPrimaryCommandDispatcher;
+class hkSecondaryCommandDispatcher;
+class hkReferencedObject;
+class hknpMaterialLibrary;
+class hknpMotionPropertiesLibrary;
+class hknpBodyQualityLibrary;
+class hknpShapeTagCodec;
+class hknpNullShapeTagCodec;
+class hknpEventDispatcher;
+class hknpInternalCommandProcessor;
+class hknpPostCollideTask;
+class hknpPostSolveTask;
+class hknpSimulationContext;
+class hknpActionManager;
 class hknpWorld
 {
 public:
     void* unk000;                       // 0x000
     void* unk008;                       // 0x008
-    void* m_bodyManager_m_world;                       // 0x010
-    void* m_bodyManager_m_motionManager;                       // 0x018
+    hknpWorld* m_bodyManager_m_world;                       // 0x010
+    hknpMotionManager* m_bodyManager_m_motionManager;                       // 0x018
     hknpBody* m_bodies;                 // 0x020
     void* unk028;                       // 0x028
     void* unk030;                       // 0x030
-    void* m_bodyManager_m_previousAabbs_m_data;                       // 0x038
+    hkAabb16* m_bodyManager_m_previousAabbs_m_data;                       // 0x038
     void* unk040;                       // 0x040
-    void* m_bodyManager_m_bodyNames_m_data;                       // 0x048
+    hkStringPtr* m_bodyManager_m_bodyNames_m_data;                       // 0x048
     void* unk050;                       // 0x050
     void* m_bodyManager_m_propertyMap_m_elem;                       // 0x058
     void* unk060;                       // 0x060
     void* unk068;                       // 0x068
     void* unk070;                       // 0x070
-    void* m_bodyManager_m_activeBodyIds_m_data;                       // 0x078
+    hknpBodyId* m_bodyManager_m_activeBodyIds_m_data;                       // 0x078
     void* unk080;                       // 0x080
     void* m_bodyManager_m_bodyIdToCellIndexMap_m_data;                       // 0x088
     void* unk090;                       // 0x090
@@ -5295,12 +5336,12 @@ public:
     void* unk0A0;                       // 0x0A0
     void* m_bodyManager_m_scheduledBodyChangeIndices_m_data;                       // 0x0A8
     void* unk0B0;                       // 0x0B0
-    void* m_bodyManager_m_bodiesToAddAsActive_m_data;                       // 0x0B8
+    hknpBodyId* m_bodyManager_m_bodiesToAddAsActive_m_data;                       // 0x0B8
     void* unk0C0;                       // 0x0C0
-    void* m_bodyManager_m_bodiesToAddAsInactive_m_data;                       // 0x0C8
+    hknpBodyId* m_bodyManager_m_bodiesToAddAsInactive_m_data;                       // 0x0C8
     void* unk0D0;                       // 0x0D0
-    void* m_motionManager_m_bodyManager;                       // 0x0D8
-    void* m_motionManager_m_motions_m_data;                       // 0x0E0
+    hknpBodyManager* m_motionManager_m_bodyManager;                       // 0x0D8
+    hknpMotion* m_motionManager_m_motions_m_data;                       // 0x0E0
     void* unk0E8;                       // 0x0E8
     void* unk0F0;                       // 0x0F0
     void* unk0F8;                       // 0x0F8
@@ -5308,18 +5349,18 @@ public:
     void* m_motionManager_m_activeMotionGrid_m_data;                       // 0x108
     void* unk110;                       // 0x110
     void* unk118;                       // 0x118
-    void* m_constraintManager_m_world;                       // 0x120
-    void* m_constraintManager_m_constraintBuffer;                       // 0x128
+    hknpWorld* m_constraintManager_m_world;                       // 0x120
+    hknpConstraint* m_constraintManager_m_constraintBuffer;                       // 0x128
     void* unk130;                       // 0x130
     void* unk138;                       // 0x138
     void* unk140;                       // 0x140
     void* unk148;                       // 0x148
-    void* m_modifierManager;                       // 0x150
-    void* m_persistentStreamAllocator_m_pntr;                       // 0x158
-    void* m_stepLocalStreamAllocator;                       // 0x160
-    void* m_simulation;                       // 0x168
-    void* m_spaceSplitter;                       // 0x170
-    void* m_broadPhase;                       // 0x178
+    hknpModifierManager* m_modifierManager;                       // 0x150
+    hkBlockStreamAllocator* m_persistentStreamAllocator_m_pntr;                       // 0x158
+    hkBlockStreamAllocator* m_stepLocalStreamAllocator;                       // 0x160
+    hknpSimulation* m_simulation;                       // 0x168
+    hknpSpaceSplitter* m_spaceSplitter;                       // 0x170
+    hknpBroadPhase* m_broadPhase;                       // 0x178
     void* unk180;                       // 0x180
     void* unk188;                       // 0x188
     void* unk190;                       // 0x190
@@ -5334,11 +5375,11 @@ public:
     void* unk1D8;                       // 0x1D8
     void* unk1E0;                       // 0x1E0
     void* unk1E8;                       // 0x1E8
-    void* m_collisionCacheManager;                       // 0x1F0
-    void* m_collisionDispatcher;                       // 0x1F8
-    void* m_collisionQueryDispatcher;                       // 0x200
+    hknpCollisionCacheManager* m_collisionCacheManager;                       // 0x1F0
+    hknpCollisionDispatcher* m_collisionDispatcher;                       // 0x1F8
+    hknpCollisionQueryDispatcherBase* m_collisionQueryDispatcher;                       // 0x200
     void* unk208;                       // 0x208
-    void* m_lastFrameContactData_m_allocator;                       // 0x210
+    hkBlockStreamAllocator* m_lastFrameContactData_m_allocator;                       // 0x210
     void* unk218;                       // 0x218
     void* m_lastFrameContactData_m_blockStreamPpu;                       // 0x220
     void* unk228;                       // 0x228
@@ -5371,8 +5412,8 @@ public:
     void* unk300;                       // 0x300
     void* unk308;                       // 0x308
     void* unk310;                       // 0x310
-    void* m_contactSolver;                       // 0x318
-    void* m_constraintAtomSolver;                       // 0x320
+    hknpContactConstraintSolver* m_contactSolver;                       // 0x318
+    hknpConstraintAtomSolver* m_constraintAtomSolver;                       // 0x320
     void* unk328;                       // 0x328
     void* unk330;                       // 0x330
     void* unk338;                       // 0x338
@@ -5415,12 +5456,12 @@ public:
     void* unk460;                       // 0x460
     void* unk468;                       // 0x468
     void* unk470;                       // 0x470
-    void* m_solverVelocities_m_data;                       // 0x478
+    hknpSolverVelocity* m_solverVelocities_m_data;                       // 0x478
     void* unk480;                       // 0x480
-    void* m_solverSumVelocities_m_data;                       // 0x488
+    hknpSolverSumVelocity* m_solverSumVelocities_m_data;                       // 0x488
     void* unk490;                       // 0x490
     void* unk498;                       // 0x498
-    void* m_deactivationManager;                       // 0x4A0
+    hknpDeactivationManager* m_deactivationManager;                       // 0x4A0
     void* unk4A8;                       // 0x4A8
     void* m_signals_m_worldDestroyed_m_slots_m_ptrAndInt;                       // 0x4B0
     void* m_signals_m_worldShifted_m_slots_m_ptrAndInt;                       // 0x4B8
@@ -5451,15 +5492,15 @@ public:
     void* m_signals_m_postCollide_m_slots_m_ptrAndInt;                       // 0x580
     void* m_signals_m_preSolve_m_slots_m_ptrAndInt;                       // 0x588
     void* m_signals_m_postSolve_m_slots_m_ptrAndInt;                       // 0x590
-    void* m_commandDispatcher;                       // 0x598
-    void* m_traceDispatcher_m_pntr;                       // 0x5A0
+    hkPrimaryCommandDispatcher* m_commandDispatcher;                       // 0x598
+    hkSecondaryCommandDispatcher* m_traceDispatcher_m_pntr;                       // 0x5A0
     void* m_userData;                       // 0x5A8
     void* unk5B0;                       // 0x5B0
     void* unk5B8;                       // 0x5B8
-    void* m_defaultModifierSet_m_pntr;                       // 0x5C0
-    void* m_materialLibrary_m_pntr;                       // 0x5C8
-    void* m_motionPropertiesLibrary_m_pntr;                       // 0x5D0
-    void* m_qualityLibrary_m_pntr;                       // 0x5D8
+    hkReferencedObject* m_defaultModifierSet_m_pntr;                       // 0x5C0
+    hknpMaterialLibrary* m_materialLibrary_m_pntr;                       // 0x5C8
+    hknpMotionPropertiesLibrary* m_motionPropertiesLibrary_m_pntr;                       // 0x5D0
+    hknpBodyQualityLibrary* m_qualityLibrary_m_pntr;                       // 0x5D8
     void* m_dirtyMaterials_m_storage_m_words_m_data;                       // 0x5E0
     void* unk5E8;                       // 0x5E8
     void* unk5F0;                       // 0x5F0
@@ -5471,16 +5512,16 @@ public:
     void* m_shapeManager_m_freeMutableShapeInfos_m_data;                       // 0x620
     void* unk628;                       // 0x628
     void* unk630;                       // 0x630
-    void* m_shapeTagCodec_m_pntr;                       // 0x638
-    void* m_nullShapeTagCodec;                       // 0x640
-    void* m_eventDispatcher_m_pntr;                       // 0x648
-    void* m_internalPhysicsCommandDispatcher_m_pntr;                       // 0x650
+    hknpShapeTagCodec* m_shapeTagCodec_m_pntr;                       // 0x638
+    hknpNullShapeTagCodec* m_nullShapeTagCodec;                       // 0x640
+    hknpEventDispatcher* m_eventDispatcher_m_pntr;                       // 0x648
+    hknpInternalCommandProcessor* m_internalPhysicsCommandDispatcher_m_pntr;                       // 0x650
     void* unk658;                       // 0x658
-    void* m_postCollideTask;                       // 0x660
-    void* m_postSolveTask;                       // 0x668
+    hknpPostCollideTask* m_postCollideTask;                       // 0x660
+    hknpPostSolveTask* m_postSolveTask;                       // 0x668
     void* unk670;                       // 0x670
-    void* m_simulationContext;                       // 0x678
-    void* m_actionManager;                       // 0x680
+    hknpSimulationContext* m_simulationContext;                       // 0x678
+    hknpActionManager* m_actionManager;                       // 0x680
     void* unk688;                       // 0x688
     mutable hknpThreadSafetyCheck m_threadSafety;   // 0x690
 
@@ -5494,6 +5535,7 @@ const hknpBody& hknpWorld::getBody(hknpBodyId a_bodyId) const
 }
 
 // The character of the physics world that a rigid body simulates.
+class hknpShape;
 class hknpCharacterProxy
 {
 public:
@@ -5501,7 +5543,7 @@ public:
     void* unk008;                      // 0x008
     void* m_manifold_m_data;                      // 0x010
     void* unk018;                      // 0x018
-    void* m_shape;                      // 0x020
+    hknpShape* m_shape;                      // 0x020
     void* m_userData;                      // 0x028
     hknpBodyId m_bodyId;                // 0x30
     unsigned int m_collisionFilterInfo; // 0x34

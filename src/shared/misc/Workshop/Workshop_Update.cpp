@@ -103,7 +103,12 @@ public:
 #include "BSTSmartPointer_MovementControllerNPC_BSTSmartPointerIntrusiv_ceab66.h"
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "BSTSmartPointer_ActiveEffect_BSTSmartPointerIntrusiveRefCount.h"
-class ActiveEffect; class Actor; class EffectItem; class MagicItem; class TESBoundObject; class TESObjectREFR;
+class ActiveEffect;
+class Actor;
+class EffectItem;
+class MagicItem;
+class TESBoundObject;
+class TESObjectREFR;
 class MagicTarget
 {
 public:
@@ -1102,10 +1107,11 @@ inline bhkAutoWorldMark::~bhkAutoWorldMark()
   ChangeMark(Empty);
 }
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase
 {
   BSTObjectArenaScrapAllocBase();
-  void* pHeap;
+  ScrapHeap* pHeap;
 };
 
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase

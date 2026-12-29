@@ -638,11 +638,13 @@ public:
     virtual BSGeometry* IsGeometry();
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     BSFixedString m_kName;  // +0x10
-    void* m_spControllers;  // +0x18
-    void* m_pkExtra;        // +0x20
+    NiTimeController* m_spControllers;  // +0x18
+    NiExtraDataContainer* m_pkExtra;        // +0x20
     const char* GetName() const { return m_kName.QString(); }
 };
 
@@ -1670,6 +1672,9 @@ class NiNode;
 
 
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 class NiAVObject {
 public:
     virtual ~NiAVObject();
@@ -1680,14 +1685,14 @@ public:
 
     uint32_t m_uiRefCount;          // +0x08
     BSFixedString m_kName;          // +0x10
-    void* m_spControllers;          // +0x18
-    void* m_pExtraDataList;         // +0x20
+    NiTimeController* m_spControllers;          // +0x18
+    NiExtraDataContainer* m_pExtraDataList;         // +0x20
     NiNode* m_pkParent;             // +0x28
     NiTransform m_kLocal;           // +0x30
     NiTransform m_kWorld;           // +0x70
     NiBound m_kWorldBound;          // +0xb0
     NiTransform m_kPreviousWorld;   // +0xc0
-    void* m_spCollisionObject;      // +0x100
+    NiCollisionObject* m_spCollisionObject;      // +0x100
     uint64_t m_uFlags;              // +0x108
     uint64_t uiUserData;            // +0x110
     float fFadeAmount;              // +0x118

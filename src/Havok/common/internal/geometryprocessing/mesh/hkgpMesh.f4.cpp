@@ -1125,6 +1125,7 @@ struct hkGeometryProcessing
 // hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::closest<hkcdDynamicTree::Tree<DynamicStoragePtr>,NearestFeaturePolicy>
 hkSimdFloat32 hkcdTreeQueries_closest_hkcdDynamicTree(const void* tree, const hkVector4f& x, NearestFeaturePolicy& policy, const hkSimdFloat32& maxDistance);
 
+class hkgpConvexHull;
 class hkgpMesh
 {
 public:
@@ -1158,7 +1159,7 @@ public:
 	hkArray<hkVector4f>			m_randSamples;
 	hkArray<hkVector4f>			m_planes;
 	hkArray<hkgpMeshBase::Triangle*>	m_planeRoots;
-	void*						m_convexHull;
+	hkgpConvexHull*						m_convexHull;
 	bool						m_hasErrors;
 	bool						m_hasPerVertexNormals;
 	hkReal						m_epsMinEdgeSqLength;

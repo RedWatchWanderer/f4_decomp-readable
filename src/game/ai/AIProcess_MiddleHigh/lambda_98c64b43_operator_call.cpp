@@ -95,13 +95,15 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 
 
 
+class BGSEquipSlot;
+class EquippedItemData;
 class EquippedItem   // src: PDB 1.10.155
 {
 public:
     BGSObjectInstanceT<TESObjectWEAP> item;   // 0x00
-    void* pEquipSlot;                         // 0x10
+    BGSEquipSlot* pEquipSlot;                         // 0x10
     BGSEquipIndex equipIndex;                 // 0x18
-    void* spData;                             // 0x20
+    EquippedItemData* spData;                             // 0x20
 };
 
 namespace ActorUtils

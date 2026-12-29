@@ -628,6 +628,8 @@ public:
 namespace hkAlgorithm {
 template <class T> class less {};
 }
+class hknpSolverData;
+class hknpCollisionCacheStream;
 class hknpNarrowPhaseTask {
 public:
   typedef hkHandle<unsigned char, 255, struct hknpLinkUniqueId> LinkId;
@@ -647,14 +649,14 @@ protected:
   hkPadSpu<unsigned> m_currentSubTaskIndex;
   hkPadSpu<unsigned *> m_currentSubTaskIndexPpu;
   hkArray<ThreadOutput> m_threadOutputs;
-  void *m_solverData;
-  void *m_cacheStreamIn;
-  void *m_childCacheStreamIn;
+  hknpSolverData* m_solverData;
+  hknpCollisionCacheStream* m_cacheStreamIn;
+  hknpCollisionCacheStream* m_childCacheStreamIn;
   unsigned char m_firstThread;
   hkBool m_runOnPpu, m_waitForCacheDeactivation;
   hknpGridEntries<hkBlockStreamBase::Range> m_cacheGridIn, m_cacheGridIn2;
-  void *m_cacheStreamIn2;
-  void *m_childCacheStreamIn2;
+  hknpCollisionCacheStream* m_cacheStreamIn2;
+  hknpCollisionCacheStream* m_childCacheStreamIn2;
   hknpGridEntries<hkBlockStreamBase::Range> m_cacheGridOut, m_inactiveCacheGridOut;
   void createSubTasksForExistingPairs(hknpSimulationContext &, hknpCollisionCacheManager &);
 };

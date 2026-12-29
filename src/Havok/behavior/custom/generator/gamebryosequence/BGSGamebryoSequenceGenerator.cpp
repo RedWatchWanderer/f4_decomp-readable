@@ -100,6 +100,7 @@ struct Member
 };
 
 // src: Havok (hkbGenerator)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode
 {
 public:
@@ -107,7 +108,7 @@ public:
     virtual ~hkbGenerator();
 
     Member unk50;          // 50
-    void* m_syncInfo;                    // 78
+    hkbGeneratorSyncInfo* m_syncInfo;                    // 78
 };
 
 struct SequenceData
@@ -451,9 +452,10 @@ struct hkbGeneratorPartitionInfo {
     }
 };
 
+class hkbGeneratorSyncInfo;
 struct hkbGenerator : hkbNode {
     hkbGeneratorPartitionInfo m_partitionInfo;
-    void* m_syncInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
     uint8_t pad80[0x8];
 
     hkbGenerator(const hkbGenerator& other)

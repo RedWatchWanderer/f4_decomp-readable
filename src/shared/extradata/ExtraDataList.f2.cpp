@@ -440,7 +440,7 @@ class BaseExtraList
 public:
     BSExtraData* UnlinkExtra(uint8_t acType);
 
-    void* pHead;
+    BSExtraData* pHead;
     void* pPresenceBitfield;
     uint64_t pFlags;
 };
@@ -1274,10 +1274,11 @@ struct ExtraLightDataStruct // src: PDB 1.10.155
 	float fVolumetricLightIntensity;
 };
 
+class BSExtraData;
 struct ExtraLightData // src: PDB 1.10.155
 {
 	void* vtable;
-	void* pNext;
+	BSExtraData* pNext;
 	unsigned short usFlags;
 	unsigned char cEtype;
 	unsigned char pad[5];

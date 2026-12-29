@@ -266,6 +266,7 @@ public:
     unsigned char uiClientData;
 };
 
+class MovementMessage;
 class BSPathingNode
 {
 public:
@@ -274,7 +275,7 @@ public:
     bool HasTangent() const { const NiPoint3& rTangent = GetTangent(); return rTangent.x != 0.0f || rTangent.y != 0.0f; }
 
     BSPathingLocation kLocation;
-    void* pAction;
+    MovementMessage* pAction;
     NiPoint3 kTangent;
 };
 
@@ -624,6 +625,7 @@ protected:
     bool DoGetMoveModeBits(unsigned short ausBits) const;
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -667,7 +669,7 @@ public:
     bool IsDeleted() const { return ((uiFormFlags >> 5) & 1) != 0; }
     bool IsInitiallyDisabled() const { return ((uiFormFlags >> 11) & 1) != 0; }
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int uiFormFlags;
     unsigned int uiFormID;                           // 0x14
     unsigned short usInGameFormFlags;
@@ -909,6 +911,7 @@ public:
     virtual ~IProcedureTreeExecState();
 };
 
+class TESQuest;
 class BGSProcessParams
 {
 public:
@@ -916,7 +919,7 @@ public:
     Actor& QActor() const { return rActor; }
 
     Actor& rActor;
-    void* pQuest;
+    TESQuest* pQuest;
     void* pPackageData;
     void* pPackage;
     void* pVisitor;

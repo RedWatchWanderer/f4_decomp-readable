@@ -1691,10 +1691,11 @@ enum FormType : uint8_t {
     kActorReference = 0x41,  // src: modding community
 };
 
+class TESFileArray;
 class TESObjectREFR {
 public:
     virtual ~TESObjectREFR();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

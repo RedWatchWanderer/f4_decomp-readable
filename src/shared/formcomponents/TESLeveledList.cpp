@@ -256,10 +256,11 @@ struct BSTTuple
     T2 second;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     unsigned int uiCapacity;
 };
@@ -1540,9 +1541,10 @@ bool TESLeveledList_lambda_eeb6b8a8_helper_func_cdecl(void* const& item)
 namespace ns_BSTArray_Add_BSTTuple_BGSKeyword_uint_BSScrapArrayAllocator {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 

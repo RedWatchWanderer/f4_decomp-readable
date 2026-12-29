@@ -32,9 +32,10 @@ struct TimerBuffer {
     TimerEntry* end;
 };
 
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext {
     uint8_t pad_00[8];
-    void* m_shapeTagCodec;
+    hknpShapeTagCodec* m_shapeTagCodec;
 };
 
 struct hknpRayCastQuery {
@@ -46,9 +47,10 @@ struct hknpQueryFilterData {
     uint8_t pad_00[8];
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     uint8_t pad_00[0x28];
-    void* m_shapeKeyMask;
+    hknpShapeKeyMask* m_shapeKeyMask;
 };
 
 extern char str_Et;
@@ -373,6 +375,7 @@ struct hknpQueryFilterData;
 class hkTransformf;
 class hknpCollisionQueryCollector;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual void queryAabbImpl(
@@ -397,7 +400,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     uint64_t m_shapeTail;
 };
 
@@ -843,6 +846,7 @@ struct hknpQueryFilterData;
 class hkTransformf;
 class hknpCollisionQueryCollector;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual void queryAabbImpl(
@@ -867,7 +871,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     uint64_t m_shapeTail;
 };
 
@@ -1965,11 +1969,12 @@ struct hknpDynamicCompoundShapeData : public hkReferencedObject
     hknpDynamicCompoundShapeTree m_aabbTree;
 };
 
+class hknpShape;
 struct hknpShapeInstance
 {
     hkTransformf m_transform;
     hkVector4f m_scale;
-    const void* m_shape;
+    const hknpShape* m_shape;
     hkUint16 m_shapeTag;
     hkUint8 m_destructionTag;
     hkUint8 m_padding[37];
@@ -2970,6 +2975,7 @@ struct hknpQueryFilterData;
 class hkTransformf;
 class hknpCollisionQueryCollector;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual void queryAabbImpl(
@@ -2994,7 +3000,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     uint64_t m_shapeTail;
 };
 
@@ -3442,6 +3448,7 @@ struct hknpQueryFilterData;
 class hkTransformf;
 class hknpCollisionQueryCollector;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual void queryAabbImpl(
@@ -3466,7 +3473,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     uint64_t m_shapeTail;
 };
 

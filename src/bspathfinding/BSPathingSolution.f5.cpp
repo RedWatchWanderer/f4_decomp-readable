@@ -76,12 +76,13 @@ class ScopedLocation : public BSPathingLocation
     ~ScopedLocation() { BSPathingLocation_dtor(this); }
 };
 
+class MovementMessage;
 class BSPathingNode
 {
   public:
     BSPathingLocation &GetLocation() { return Location; }
     BSPathingLocation Location; // 0x0
-    void *spActionAtNode;       // 0x30
+    MovementMessage* spActionAtNode;       // 0x30
     NiPoint3 Tangent;           // 0x38
 };
 
@@ -105,6 +106,7 @@ class BSPathingGoal
     float fNormalizedSpeedAtGoal; // 0x48
 };
 
+class BSPathingLockData;
 class BSPathingActorAttributes
 {
   public:
@@ -114,7 +116,7 @@ class BSPathingActorAttributes
     float fRadius;                  // 0x0
     float fHeight;                  // 0x4
     float fFloatHeight;             // 0x8
-    void *spLockData;               // 0x10
+    BSPathingLockData* spLockData;               // 0x10
     unsigned int uiData;            // 0x18
     unsigned char ucTraversalFlags; // 0x1c
 };
@@ -680,12 +682,14 @@ void BSPathingSolution::SpliceStart(const float afSplicePoint, const BSTSmartPoi
 namespace ns_BSPathingSolution_TrimPath_float {
 extern const NiPoint3 NiPoint3_ZERO;
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Location;
-  void *pNavMesh;
+  BSNavmeshInfo* pNavMesh;
   void *pNavMeshes;
-  void *spCell;
+  BSPathingCell* spCell;
   unsigned short usTriangle;
   unsigned char uiFlags, uiClientData;
 
@@ -697,10 +701,11 @@ public:
 extern BSPathingLocation *BSPathingLocation_ctor_NiPoint3(BSPathingLocation *, const NiPoint3 &,
                                         const BSPathingLocation &);
 
+class MovementMessage;
 class BSPathingNode {
 public:
   BSPathingLocation Location;
-  void *spActionAtNode;
+  MovementMessage* spActionAtNode;
   NiPoint3 Tangent;
   float pad;
 };

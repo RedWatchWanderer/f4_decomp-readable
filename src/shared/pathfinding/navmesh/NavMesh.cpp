@@ -6156,9 +6156,10 @@ void BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_ConstructDefaultItems()
 // @f4 0x140746f10
 namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshTriangleDoorPortal {
 // BSNavmeshTriangleDoorPortal  // src: PDB 1.10.155
+class BSPathingDoor;
 struct BSNavmeshTriangleDoorPortal
 {
-    void* spDoor;                   // src: PDB 1.10.155
+    BSPathingDoor* spDoor;                   // src: PDB 1.10.155
     uint16_t iOwningTriangleIndex;  // src: PDB 1.10.155
 };
 

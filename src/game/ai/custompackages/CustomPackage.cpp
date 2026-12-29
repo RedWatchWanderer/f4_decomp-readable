@@ -69,6 +69,7 @@ struct CustomActorPackageData_Package;
 CustomActorPackageData_Source* TESPackage_GetCustomPackageData(CustomActorPackageData_Package* package); // the package's data
 
 // src: RTTI
+class IProcedureTreeExecState;
 class CustomActorPackageData
 {
 public:
@@ -76,7 +77,7 @@ public:
 
     void**                      vtable; // 0x00
     CustomActorPackageData_Data data;   // 0x08
-    void*                       pProcedureExecState;  // 0x20
+    IProcedureTreeExecState*                       pProcedureExecState;  // 0x20
 };
 
 // Constructor: copies the package's data when there is some.

@@ -95,13 +95,14 @@ struct hknpCollisionFlags
 
 // A rigid body of the world.
 // src: PDB 1.10.155
+class hknpShape;
 class hknpBody
 {
 public:
 	hkTransformf m_transform;              // 0x00
 	hknpCollisionFlags m_flags;            // 0x40
 	unsigned int m_collisionFilterInfo;    // 0x44
-	const void* m_shape;                   // 0x48
+	const hknpShape* m_shape;                   // 0x48
 	hkAabb16 m_aabb;                       // 0x50
 	unsigned int m_id;                     // 0x60
 	unsigned int m_nextAttachedBodyId;     // 0x64
@@ -113,11 +114,12 @@ public:
 
 // The bodies of a world, in simulation order.
 // src: PDB 1.10.155
+class hknpMotionManager;
 class hknpBodyManager
 {
 public:
 	void* m_world;                                        // 0x00
-	void* m_motionManager;                                // 0x08
+	hknpMotionManager* m_motionManager;                                // 0x08
 	hkArray<hknpBody, hkContainerHeapAllocator> m_bodies; // 0x10
 };
 

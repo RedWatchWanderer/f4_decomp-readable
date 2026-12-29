@@ -150,11 +150,13 @@ struct hknpMaterial {
     uint8_t m_triggerType;
 };
 
+class hknpBodyQuality;
+class hknpMotion;
 struct hknpCdBodyBase {
     const hknpBody* m_body;
-    const void* m_quality;
-    const void* m_motion;
-    const void* m_rootShape;
+    const hknpBodyQuality* m_quality;
+    const hknpMotion* m_motion;
+    const hknpShape* m_rootShape;
     const hknpMaterial* m_material;
     uint32_t m_shapeKey;
     uint32_t unk2C;
@@ -821,17 +823,28 @@ struct hkBlockStreamCommandPlaceholder
     __m128 m_blk12; __m128 m_blk13; __m128 m_blk14; __m128 m_blk15;
 };
 
+class hknpWorld;
+class hknpBodyQuality;
+class hknpMaterial;
+class hknpMotionProperties;
+class hknpModifierManager;
+class hknpShapeTagCodec;
+class hknpDeactivationThreadData;
+class hknpSolverStepInfo;
+class hknpDeactivationStepInfo;
+class hknpSpaceSplitterData;
+class hkThreadLocalBlockStreamAllocator;
 class hknpSimulationThreadContext
 {
 public:
-    void* m_world;
-    const void* m_qualities;
+    hknpWorld* m_world;
+    const hknpBodyQuality* m_qualities;
     unsigned int m_numQualities;
-    const void* m_materials;
+    const hknpMaterial* m_materials;
     unsigned int m_numMaterials;
-    const void* m_motionProperties;
-    void* m_modifierManager;
-    const void* m_shapeTagCodec;
+    const hknpMotionProperties* m_motionProperties;
+    hknpModifierManager* m_modifierManager;
+    const hknpShapeTagCodec* m_shapeTagCodec;
     hknpContactSolverType::Enum m_contactSolverType;
     unsigned int unk044;
     unsigned __int64 unk048;
@@ -839,15 +852,15 @@ public:
     hknpInplaceTriangleShapePlaceholder m_triangleShapePrototype1;
     void* m_triangleShapePrototypePtr0;
     void* m_triangleShapePrototypePtr1;
-    void* m_deactivationData;
-    void* m_solverStepInfo;
-    void* m_deactivationStepInfo;
+    hknpDeactivationThreadData* m_deactivationData;
+    hknpSolverStepInfo* m_solverStepInfo;
+    hknpDeactivationStepInfo* m_deactivationStepInfo;
     void* m_cellIdxToGlobalSolverId;
-    void* m_spaceSplitterData;
+    hknpSpaceSplitterData* m_spaceSplitterData;
     bool m_useHeapMemoryForJacobians;
-    void* m_tempAllocator;
-    void* m_heapAllocator;
-    void* m_jacobianAllocator;
+    hkThreadLocalBlockStreamAllocator* m_tempAllocator;
+    hkThreadLocalBlockStreamAllocator* m_heapAllocator;
+    hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
     void* m_jacInjector0;
     void* m_jacInjector1;
     void* m_jacInjector2;

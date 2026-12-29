@@ -79,6 +79,7 @@ public:
 };
 
 // src: RTTI (vtable ??_7PathingRequestFlyAction@@6B@)
+class TESIdleForm;
 class PathingRequestFlyAction : public PathingRequestBase_PathingRequestFly_ctor
 {
 public:
@@ -88,9 +89,9 @@ public:
     uint64_t actionType;            // 0x160
     Vec3 direction;       // 0x168
     uint32_t pad174;
-    void* pFormEntry;
-    void* pFormAction;
-    void* pFormActionFailed;
+    TESIdleForm* pFormEntry;
+    TESIdleForm* pFormAction;
+    TESIdleForm* pFormActionFailed;
     uint8_t flag190;
     uint32_t uiTargetCollisionGroup;
 };
@@ -263,6 +264,7 @@ public:
   static BSPointerHandle<T> CreateHandle(T *apObject);
 };
 
+class TESFileArray;
 class TESForm {
 public:
   virtual void FormMethod0();
@@ -317,7 +319,7 @@ public:
   virtual void FormMethod49();
   virtual void FormMethod50();
   virtual TESObjectREFR *AsReference();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned int formFlags;
   unsigned int formID;
   unsigned short inGameFormFlags;

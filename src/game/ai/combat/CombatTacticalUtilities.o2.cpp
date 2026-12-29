@@ -1145,10 +1145,11 @@ struct BSTTuple
     T2 Second;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pData;
     uint32_t uiCapacity;
     uint32_t uiPad14;
@@ -1495,6 +1496,7 @@ namespace ns_CombatGroup_ForEachActiveMemberT_lambda_be87cff8 {
 // addr: 0x1409b75d0
 // src: RTTI, PC_PDB_2019 0x1409b75d0
 
+class TESFileArray;
 class TESForm {
 public:
     virtual void Slot0();
@@ -1690,7 +1692,7 @@ public:
     virtual void Slot190();
     virtual void Slot191();
     virtual bool IsDead(bool checkEssential) const throw();
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -1720,12 +1722,13 @@ struct ActorHandle {
         return lookup.member;
     }
 };
+class CombatCluster;
 struct CombatMember {
     ActorHandle hActor;
     float fWeightedDPS;
     float fCombatStrength;
     int Flags;
-    void* spCluster;
+    CombatCluster* spCluster;
 };
 struct MemberArray {
     BSTArrayHeapAllocator allocator;
@@ -2215,11 +2218,12 @@ struct HandleRefObject {        // src: PDB 1.10.155
     volatile long m_uiRefCount;
 };
 
+class CombatController;
 struct Actor {                  // src: PDB 1.10.155
     char pad0[0x20];
     HandleRefObject refObject;
     char pad1[0x2F8];
-    void* pCombatController;
+    CombatController* pCombatController;
 };
 
 struct NiPointerActor {         // src: PDB 1.10.155

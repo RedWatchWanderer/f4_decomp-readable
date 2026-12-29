@@ -460,9 +460,10 @@ class NiColor {
     NiColor(const NiColor &c) : r(c.r), g(c.g), b(c.b) {}
 };
 
+class NiCamera;
 struct NiUpdateData {
     float fTime;
-    void *pCamera;
+    NiCamera* pCamera;
     unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
     NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 };

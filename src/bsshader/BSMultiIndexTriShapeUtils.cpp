@@ -286,6 +286,7 @@ bool BSMultiIndexTriShapeUtils_lambda_5b987494_helper_func_cdecl(void* apArg)
 
 // @f4 0x142841c40
 namespace ns_BSTArray_ForEach_NiProperty {
+class BSFadeNode;
 class BSShaderProperty
 {
 public:
@@ -858,14 +859,18 @@ public:
     virtual BSGeometry* IsGeometry();
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 class NiAVObject : public NiObject
 {
 public:
     void* unk08;
     void* m_kName_pData;
-    void* m_spControllers_m_pObject;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -892,7 +897,7 @@ public:
     void* unke8;
     void* unkf0;
     void* unkf8;
-    void* m_spCollisionObject_m_pObject;
+    NiCollisionObject* m_spCollisionObject_m_pObject;
     void* m_uFlags_Flags;
     void* uiUserData;
     void* unk118;
@@ -903,8 +908,8 @@ class BSShaderProperty : public NiObject
 public:
     void* unk08;
     void* m_kName_pData;
-    void* m_spControllers_m_pObject;
-    void* pExtra;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
     void* unk28;
     uint64_t m_uiFlags;
 };
@@ -914,8 +919,8 @@ class NiAlphaProperty : public NiObject
 public:
     void* unk08;
     void* m_kName_pData;
-    void* m_spControllers_m_pObject;
-    void* pExtra;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
     uint16_t m_uFlags;
 };
 
@@ -1104,6 +1109,7 @@ public:
 };
 
 // src: RTTI and the shader flag setter.
+class BSFadeNode;
 struct BSShaderProperty
 {
     void SetFlag(unsigned int flag, bool enabled);

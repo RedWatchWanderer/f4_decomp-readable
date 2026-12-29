@@ -726,6 +726,7 @@ public:
 
 class BGSLoadGameBuffer;
 
+class CombatBlackboard;
 class CombatManager {
 public:
     void Revert(BGSLoadGameBuffer*);
@@ -735,7 +736,7 @@ public:
     uint64_t unk00;
     NiTPrimitiveArray<CombatGroup*> CombatGroups;   // 08
     void* pLocalActorTargetingMap;                  // 20
-    void* pCombatBlackboard;                        // 28
+    CombatBlackboard* pCombatBlackboard;                        // 28
     uint64_t CombatGroupLock;                       // 30
     uint64_t LocalActorLock;                        // 38
     float fCombatMusicStartedTimeStamp;             // 40

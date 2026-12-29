@@ -965,6 +965,7 @@ namespace Interface3D
 // touched here).
 // ---------------------------------------------------------------------------
 
+class TESImageSpaceModifier;
 class PowerArmorGeometry
 {
     void InitializePAHUDGeom();
@@ -977,15 +978,15 @@ class PowerArmorGeometry
     void* unkA0; void* unkA8; void* unkB0; void* unkB8; void* unkC0;
     void* unkC8; void* unkD0; void* unkD8;
 
-    void* pPAPipboyEffect;             // 0xE0
+    TESImageSpaceModifier* pPAPipboyEffect;             // 0xE0
     NiPointer<NiNode> spPADashDials;   // 0xE8
-    void* spPipboyPAGlass_m_pObject;                       // 0xF0 (spPipboyPAGlass)
+    NiNode* spPipboyPAGlass_m_pObject;                       // 0xF0 (spPipboyPAGlass)
     NiAVObject* pPADashLightSpot;      // 0xF8
     NiAVObject* pPADashLightScope;     // 0x100
     NiAVObject* pPADashLightAux;       // 0x108
 
     // Queued 3D queue, HUD mode set, radiation smoother, rain pointers, flags.
-    void* pPADash; void* unk118; void* unk120; void* unk128; void* unk130;
+    NiAVObject* pPADash; void* unk118; void* unk120; void* unk128; void* unk130;
     void* unk138; void* unk140; void* unk148; void* unk150; void* unk158;
     void* unk160; void* unk168; void* unk170;
 };

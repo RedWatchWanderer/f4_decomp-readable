@@ -86,10 +86,11 @@ public:
 typedef hkcdPlanarGeometryPolygonCollection Polygons;
 typedef Polygons::PolygonId PolygonId;
 typedef hkcdConvexCellsCollection::CellId CellId;
+class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarGeometry {
 public:
   char planarEntity[24];
-  void *m_planes;
+  hkcdPlanarGeometryPlanesCollection* m_planes;
   Polygons *m_polys;
   __forceinline PolygonId addPolygon(PlaneId supportPlane, hkUint32 material, int numBounds) {
     const PolygonId newPolyId = m_polys->alloc(supportPlane, material, numBounds);

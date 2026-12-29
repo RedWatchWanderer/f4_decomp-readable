@@ -788,10 +788,11 @@ struct Pair
     float x, y;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     Pair* data;       // 0x08
     uint32_t capacity;          // 0x10
 };

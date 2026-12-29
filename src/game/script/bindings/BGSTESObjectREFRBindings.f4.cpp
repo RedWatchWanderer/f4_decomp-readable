@@ -242,6 +242,7 @@ class TESBoundObject;
 class TESContainer;
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -308,7 +309,7 @@ public:
     bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
     unsigned int GetFormID() const { return iFormID; }
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -1308,11 +1309,12 @@ public:
 class TESWorldSpace;
 
 // src: PC_PDB_2019 (OBJ_REFR)
+class TESBoundObject;
 struct OBJ_REFR
 {
     NiPoint3A Angle;
     NiPoint3A Location;
-    void* pObjectReference;
+    TESBoundObject* pObjectReference;
 };
 
 // src: PC_PDB_2019 (TESObjectREFR)
@@ -4334,13 +4336,14 @@ public:
 class TESObjectCELL;
 class TESWorldSpace;
 
+class TESBoundObject;
 struct OBJ_REFR
 {
     NiPoint3 angle;      // 00
     float pad0c;
     NiPoint3 location;   // 10
     float pad1c;
-    void* pObjectReference;   // 20
+    TESBoundObject* pObjectReference;   // 20
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -4669,6 +4672,7 @@ private:
 } // namespace BSScript
 
 // src: PC_PDB_2019 (TESForm, TESObjectREFR vtable slots)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -4816,7 +4820,7 @@ public:
 
     bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -6066,6 +6070,9 @@ public:
     uint64_t unk18;
 };
 
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm
 {
 public:
@@ -6088,15 +6095,15 @@ public:
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     uint64_t data0;
     uint64_t data1;
     uint64_t data2;
     uint64_t data3;
     uint64_t data4;
     uint64_t data5;
-    void* pLoadedData;
-    void* pInventoryList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
     BSTSmartPointer<ExtraDataList> spExtraList;
 };
 
@@ -6323,6 +6330,7 @@ public:
 };
 
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -6372,7 +6380,7 @@ public:
     bool IsCreated() const;
     void SetInGameFormFlags(unsigned short ausFlags, bool abClear);
 
-    void* pSourceFiles;        // 0x08
+    TESFileArray* pSourceFiles;        // 0x08
     unsigned int iFormFlags;   // 0x10
     unsigned int iFormID;      // 0x14
 };
@@ -7425,6 +7433,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -7476,7 +7485,7 @@ public:
     virtual void LoadPreviewTransform();
     virtual bool IsBoundObject() const;
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -7489,7 +7498,7 @@ struct OBJ_REFR
 {
     NiPoint3A Angle;
     NiPoint3A Location;
-    void* pObjectReference;
+    TESBoundObject* pObjectReference;
 };
 
 class TESObjectCELL;
@@ -7839,6 +7848,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -7890,7 +7900,7 @@ public:
     virtual void LoadPreviewTransform();
     virtual bool IsBoundObject() const;
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -7899,11 +7909,12 @@ public:
 
 
 // src: PC_PDB_2019 (OBJ_REFR)
+class TESBoundObject;
 struct OBJ_REFR
 {
     NiPoint3A Angle;
     NiPoint3A Location;
-    void* pObjectReference;
+    TESBoundObject* pObjectReference;
 };
 
 class TESObjectCELL;
@@ -8569,6 +8580,8 @@ public:
 class BSPathingAvoidNodeArray;
 
 // src: PC_PDB_2019 (BSPathingLocation)
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -8576,9 +8589,9 @@ public:
     ~BSPathingLocation();
 
     NiPoint3 Location;
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     unsigned short usTriangle;
     unsigned char uiFlags;
     unsigned char uiClientData;
@@ -8727,10 +8740,11 @@ struct BSAutoReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
+class BSExtraData;
 class BaseExtraList {
 public:
     bool HasExtra(unsigned char type) const;
-    void* pHead;
+    BSExtraData* pHead;
     void* ppTail;
 };
 
@@ -10036,10 +10050,11 @@ struct BSAutoReadLockPolicy {
     static void Unlock(T& lock) { lock.UnlockRead(); }
 };
 
+class BSExtraData;
 class BaseExtraList {
 public:
     bool HasExtra(unsigned char type) const;
-    void* pHead;
+    BSExtraData* pHead;
     void* ppTail;
 };
 
@@ -11392,6 +11407,7 @@ public:
 
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -11588,7 +11604,7 @@ public:
     virtual void Unk5F0();
     virtual void SetParentCell(TESObjectCELL* apCell);
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -12142,6 +12158,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -12149,7 +12166,7 @@ public:
 
     bool IsDeleted() const { return (iFormFlags >> 11) & 1; }
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -14289,6 +14306,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -14486,7 +14504,7 @@ public:
     virtual void Unk5F8();
     virtual bool IsDead(bool abNotEssential) const;
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -14602,6 +14620,7 @@ enum TOPIC_INFO_RESULT_SCRIPT
 };
 
 // src: PC_PDB_2019 (DialogueItem)
+class TESQuest;
 class DialogueItem
 {
 public:
@@ -14613,7 +14632,7 @@ public:
     char lResponses[0x18];
     TESTopicInfo* pInfo;
     TESTopic* pTopic;
-    void* pQuest;
+    TESQuest* pQuest;
     TESObjectREFR* pSpeaker;
     unsigned int CurrentResponse;
     bool bEndResponse;
@@ -15596,11 +15615,12 @@ __declspec(align(16)) class NiPoint3A : public NiPoint3
 };
 
 // src: PC_PDB_2019 (OBJ_REFR)
+class TESBoundObject;
 struct OBJ_REFR
 {
     NiPoint3A Angle;
     NiPoint3A Location;
-    void* pObjectReference;
+    TESBoundObject* pObjectReference;
 };
 
 
@@ -15700,6 +15720,7 @@ template <class T, class Handle> class BSPointerHandle : public Handle
 class TESObjectCELL;
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -15718,7 +15739,7 @@ public:
     virtual void CreateDuplicateForm();
     virtual void AddChange(unsigned int auiChangeFlags);
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -15726,6 +15747,8 @@ public:
 };
 
 // src: PC_PDB_2019 (TESObjectREFR)
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -15863,8 +15886,8 @@ public:
     char pad30[0x88];
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
-    void* pLoadedData;
-    void* pInventoryList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
     BSTSmartPointer<ExtraDataList> spExtraList;
 };
 

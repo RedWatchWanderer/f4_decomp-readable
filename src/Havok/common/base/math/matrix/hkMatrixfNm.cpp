@@ -222,9 +222,10 @@ namespace ns_hkMatrixfNm_set {
 extern "C" void hkArrayUtil_reserve(void* result, void* alloc, void* array, int want, int itemSize);
 extern "C" void hkMatrixfNm_setValues(int rows, int cols, const float* v, void* vectors);
 extern "C" unsigned char hkContainerHeapAllocator_s_alloc[];
+class hkVector4f;
 class hkMatrixfNm {
 public:
-    void* vectors;
+    hkVector4f* vectors;
     int vecCount;
     int capFlags;
     int numRows;

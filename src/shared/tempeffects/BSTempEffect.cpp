@@ -918,13 +918,14 @@ extern const void* const BSTempEffect_vftable[];
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
+class TESObjectCELL;
 struct BSTempEffect
 {
     const void* const* vtable; // 0x00
     uint64_t unk08;
     int fLifetime;                 // 0x10
     uint32_t unk14;
-    void* pCell;               // 0x18
+    TESObjectCELL* pCell;               // 0x18
     int fAge;                 // 0x20
     bool bInitialized;                // 0x24
     uint8_t unk25;             // 0x25
@@ -1062,13 +1063,14 @@ void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment,
 void NiObject_ctor(void* object);
 
 // A temporary effect: an NiObject followed by its own state.
+class TESObjectCELL;
 struct BSTempEffect
 {
     const void* const* vtable;
     uint32_t refCount;
     uint32_t unk0C;
     uint32_t fLifetime;
-    void* pCell;
+    TESObjectCELL* pCell;
     uint32_t fAge;
     bool bInitialized;
     uint32_t uiEffectID;

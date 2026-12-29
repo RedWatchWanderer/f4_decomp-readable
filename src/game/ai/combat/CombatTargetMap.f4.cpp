@@ -680,7 +680,9 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyFindTargetL
 
 // @f4 0x141099a60
 namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
-class CombatNavmeshSearch; class CombatNavmeshSearchNode; class BSFastNavmeshEdgeHandle;
+class CombatNavmeshSearch;
+class CombatNavmeshSearchNode;
+class BSFastNavmeshEdgeHandle;
 class CombatPathingRequest {
 public:
  bool QuerySearchFlag(CombatNavmeshSearch* search) const {
@@ -1148,12 +1150,13 @@ class CombatPathingGoalPolicyFindTargetLocation : public CombatPathingGoalPolicy
 public:
     CombatPathingGoalPolicyFindTargetLocation() : spTargetLocationSearch(nullptr) {}
 };
+class CombatNavmeshSearch;
 class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard()
         : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
           bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
-    void* pState;
+    CombatNavmeshSearch* pState;
     CombatPathingRequest* pRequest;
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };

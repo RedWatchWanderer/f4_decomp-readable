@@ -188,18 +188,21 @@ public:
     unsigned m_uiSize;
     char **m_ppcValue;
 };
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     NiExtraData *GetExtraData(const BSFixedString &kKey) const;
     BSFixedString m_kName;
-    void *m_spControllers;
-    void *pExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
 };
+class NiCollisionObject;
 class NiAVObject : public NiObjectNET {
 public:
     NiNode *m_pkParent;
     char transformsAndBound[0xd0];
-    void *m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     unsigned long long m_uFlags;
 
     bool TestFlag(unsigned bit) const { return ((m_uFlags >> bit) & 1) != 0; }
@@ -560,14 +563,17 @@ extern const NiTransform NiTransform_IDENTITY;
 class NiObject : public NiRefObject {
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     BSFixedString m_name;
-    void* m_spControllers;
-    void* m_spExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_spExtra;
 };
 
 
+class NiCollisionObject;
 class NiAVObject : public NiObjectNET {
 public:
     virtual void GetRTTI();
@@ -628,12 +634,12 @@ public:
     virtual void OnVisible();
     virtual void HandleMissingAttachBone(NiAVObject* apBone, bool abWarn);
 
-    void* m_pkParent;
+    NiNode* m_pkParent;
     NiTransform m_local;
     NiTransform m_world;
     NiBound m_kWorldBound;
     NiTransform m_previousWorld;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     unsigned long long m_flags;
 };
 

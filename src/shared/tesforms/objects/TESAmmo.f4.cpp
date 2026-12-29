@@ -64,8 +64,9 @@ public:
   TESValueForm();
   virtual ~TESValueForm();
 };
+class DestructibleObjectData;
 class BGSDestructibleObjectForm {
-  void *destructible;
+  DestructibleObjectData* destructible;
 
 public:
   BGSDestructibleObjectForm();

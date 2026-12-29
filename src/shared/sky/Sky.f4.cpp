@@ -362,9 +362,10 @@ public:
     NiNode(unsigned capacity);
     static void *operator new(size_t bytes) throw() { return MemoryManager::Instance().Allocate(bytes, 16, true); }
 };
+class BSMultiBound;
 class BSMultiBoundNode : public NiNode {
 public:
-    void *multiBound;
+    BSMultiBound* multiBound;
     unsigned cullingMode;
     BSMultiBoundNode();
 };
@@ -1054,6 +1055,8 @@ class BSMultiBoundNode : public NiAVObject
 };
 
 // src: PC_PDB_2019 Sky (fields at their PDB offsets)
+class NiNode;
+class BGSLightingTemplate;
 class Sky
 {
 public:
@@ -1072,10 +1075,10 @@ public:
     void HandleClimateChange();
 
     NiPointer<BSMultiBoundNode> spRoot;   // 0x08
-    void* spMoonsRoot;                 // 0x10 NiPointer<NiNode>
-    void* spAuroraRoot;                // 0x18 NiPointer<NiNode>
+    NiNode* spMoonsRoot;                 // 0x10 NiPointer<NiNode>
+    NiNode* spAuroraRoot;                // 0x18 NiPointer<NiNode>
     void* hAurora3d;                   // 0x20 BSResource handle
-    void* pExtLightingOverride;        // 0x28 BGSLightingTemplate*
+    BGSLightingTemplate* pExtLightingOverride;        // 0x28 BGSLightingTemplate*
     unsigned int hCurrentRoom;         // 0x30 BSPointerHandle<TESObjectREFR>
     unsigned int hPreviousRoom;        // 0x34
     float fLightingTransition;         // 0x38
@@ -1441,6 +1444,9 @@ public:
 };
 
 // src: PC_PDB_2019 Sky (fields at their PDB offsets)
+class BSMultiBoundNode;
+class NiNode;
+class BGSLightingTemplate;
 class Sky
 {
 public:
@@ -1448,11 +1454,11 @@ public:
 
     void ReloadAllTextures();
 
-    void* spRoot;                      // 0x08 NiPointer<BSMultiBoundNode>
-    void* spMoonsRoot;                 // 0x10 NiPointer<NiNode>
-    void* spAuroraRoot;                // 0x18 NiPointer<NiNode>
+    BSMultiBoundNode* spRoot;                      // 0x08 NiPointer<BSMultiBoundNode>
+    NiNode* spMoonsRoot;                 // 0x10 NiPointer<NiNode>
+    NiNode* spAuroraRoot;                // 0x18 NiPointer<NiNode>
     void* hAurora3d;                   // 0x20 BSResource handle
-    void* pExtLightingOverride;        // 0x28 BGSLightingTemplate*
+    BGSLightingTemplate* pExtLightingOverride;        // 0x28 BGSLightingTemplate*
     unsigned int hCurrentRoom;         // 0x30 BSPointerHandle<TESObjectREFR>
     unsigned int hPreviousRoom;        // 0x34
     float fLightingTransition;         // 0x38
@@ -1634,6 +1640,12 @@ public:
     static void DetermineRegionStateFromLocation(TESObjectCELL& cell, const NiPoint3& location, Data& result);
 };
 
+class BSMultiBoundNode;
+class NiNode;
+class BGSLightingTemplate;
+class Atmosphere;
+class Stars;
+class Sun;
 class Sky {
 public:
     void Preload(TESObjectCELL* apCell, const NiPoint3& arLoc);
@@ -1642,11 +1654,11 @@ public:
 
 private:
     void* vtable;
-    void* spRoot;
-    void* spMoonsRoot;
-    void* spAuroraRoot;
+    BSMultiBoundNode* spRoot;
+    NiNode* spMoonsRoot;
+    NiNode* spAuroraRoot;
     void* hAurora3d;
-    void* pExtLightingOverride;
+    BGSLightingTemplate* pExtLightingOverride;
     unsigned hCurrentRoom;
     unsigned hPreviousRoom;
     float fLightingTransition;
@@ -1657,9 +1669,9 @@ private:
     TESWeather* pDefaultWeather;
     TESWeather* pOverrideWeather;
     TESRegion* pCurrentRegion;
-    void* pAtmosphere;
-    void* pStars;
-    void* pSun;
+    Atmosphere* pAtmosphere;
+    Stars* pStars;
+    Sun* pSun;
     Clouds* pClouds;
 };
 

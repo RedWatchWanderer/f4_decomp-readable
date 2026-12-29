@@ -1108,6 +1108,8 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjec
 }
 
 // src: PC_PDB_2019 (BSPathingLocation, 0x30 bytes)
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -1117,9 +1119,9 @@ public:
     BSPathingLocation& operator=(const BSPathingLocation& akOther);
 
     NiPoint3 Location;              // 00
-    const void* pNavMesh;           // 10
+    const BSNavmeshInfo* pNavMesh;           // 10
     const void* pNavMeshes;         // 18
-    void* spCell;                   // 20
+    BSPathingCell* spCell;                   // 20
     unsigned short usTriangle;      // 28
     unsigned char uiFlags;          // 2a
     unsigned char uiClientData;     // 2b
@@ -1435,6 +1437,7 @@ public:
     __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arsmartPointerOut);
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -1497,7 +1500,7 @@ public:
     virtual void GetFormEditorIDLength();
     virtual const char* GetDisplayFullName() const; // slot 0x3a
 
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     uint32_t iFormFlags;                  // +0x10
     uint32_t iFormID;                     // +0x14
     uint16_t sInGameFormFlags;            // +0x18
@@ -1580,11 +1583,13 @@ extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigne
 class BSPathingLocation;
 extern void BSPathingLocation_ctor(BSPathingLocation*);
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
     float Location[3];
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     unsigned short usTriangle;
     unsigned char uiFlags, uiClientData;
 public:

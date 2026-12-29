@@ -61,12 +61,13 @@ public:
 };
 
 // src: PDB 1.10.155 (the running package, size 0x30)
+class ActorPackageData;
 class ActorPackage
 {
 public:
     BSSpinLock PackageLock;   // 0x0
     TESPackage* pPackage;   // 0x8
-    void* pData;   // 0x10
+    ActorPackageData* pData;   // 0x10
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > hTarget;   // 0x18
     int iCurrentProcedureIndex;   // 0x1c
     float fPackageStartTime;   // 0x20
@@ -504,6 +505,8 @@ public:
     unsigned int uiRefCount;   // 0x8
 };
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -511,9 +514,9 @@ public:
     BSPathingLocation& operator=(const BSPathingLocation& arRhs);
 
     NiPoint3 Location;   // 0x0
-    const void* pNavMesh;   // 0x10
+    const BSNavmeshInfo* pNavMesh;   // 0x10
     const void* pNavMeshes;   // 0x18
-    void* spCell;   // 0x20
+    BSPathingCell* spCell;   // 0x20
     unsigned short usTriangle;   // 0x28
     unsigned char uiFlags;   // 0x2a
     void SetFlag(unsigned char aucBit) { uiFlags |= aucBit; }
@@ -1208,6 +1211,7 @@ public:
     uint64_t unk020;
 };
 
+class TESIdleForm;
 class ActionOutput
 {
 public:
@@ -1217,8 +1221,8 @@ public:
     BSFixedString strAnimEvent;
     BSFixedString strTargetAnimEvent;
     uint32_t unk038;
-    void* unk040;
-    void* unk048;
+    TESIdleForm* unk040;
+    TESIdleForm* unk048;
     uint32_t unk050;
     uint32_t unk054;
 };
@@ -1471,7 +1475,7 @@ struct HighProcessData
     uint64_t unk3f8;
     uint64_t unk400;
     uint64_t unk408;
-    void* pIdle;   // 0x410
+    TESIdleForm* pIdle;   // 0x410
     uint64_t pTalkIdle;
     BSFixedString strIdleFile;   // 0x420
     RefrHandle hIdleTarget;   // 0x428

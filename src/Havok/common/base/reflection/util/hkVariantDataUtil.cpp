@@ -247,6 +247,7 @@ public:
     const char* getName() const;
 };
 
+class hkClassEnum;
 class hkClassMember
 {
 public:
@@ -264,7 +265,7 @@ public:
 
     const char* m_name;
     const hkClass* m_class;
-    const void* m_enum;
+    const hkClassEnum* m_enum;
     hkEnum<Type, hkUint8> m_type;
     hkEnum<Type, hkUint8> m_subtype;
 };
@@ -329,18 +330,21 @@ namespace ns_hkVariantDataUtil_newInstance {
 
 class hkBool { public: bool m_value; };
 
+class hkClassEnum;
+class hkClassMember;
+class hkCustomAttributes;
 struct hkClass
 {
     const char*      m_name;                     // +0x00
     const hkClass*   m_parent;                   // +0x08
     int              m_objectSize;               // +0x10
     int              m_numImplementedInterfaces; // +0x14
-    const void*      m_declaredEnums;            // +0x18
+    const hkClassEnum*      m_declaredEnums;            // +0x18
     int              m_numDeclaredEnums;         // +0x20
-    const void*      m_declaredMembers;          // +0x28
+    const hkClassMember*      m_declaredMembers;          // +0x28
     int              m_numDeclaredMembers;       // +0x30
     const void*      m_defaults;                 // +0x38
-    const void*      m_attributes;               // +0x40
+    const hkCustomAttributes*      m_attributes;               // +0x40
     unsigned int     m_flags;                    // +0x48
     int              m_describedVersion;         // +0x4c
 
@@ -407,6 +411,9 @@ void hkVariantDataUtil_deleteInstance(int64_t *infoReg,uint64_t cls,uint64_t dat
 namespace ns_hkVariantDataUtil_finishObject {
 class hkTypeInfo;
 
+class hkClassEnum;
+class hkClassMember;
+class hkCustomAttributes;
 class hkClass {
 public:
     const char* getName() const;
@@ -415,12 +422,12 @@ public:
     const hkClass* m_parent;
     int m_objectSize;
     int m_numImplementedInterfaces;
-    const void* m_declaredEnums;
+    const hkClassEnum* m_declaredEnums;
     int m_numDeclaredEnums;
-    const void* m_declaredMembers;
+    const hkClassMember* m_declaredMembers;
     int m_numDeclaredMembers;
     const void* m_defaults;
-    const void* m_attributes;
+    const hkCustomAttributes* m_attributes;
     unsigned int m_flags;
     int m_describedVersion;
 };

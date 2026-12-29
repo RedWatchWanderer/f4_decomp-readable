@@ -10,6 +10,7 @@
 class hkaSkeleton;
 class hkaAnimation;
 
+class hkaAnimatedReferenceFrame;
 class hkaAnimation : public hkReferencedObject
 {
 public:
@@ -35,7 +36,7 @@ public:
 	hkReal m_duration;
 	int m_numberOfTransformTracks;
 	int m_numberOfFloatTracks;
-	void* m_extractedMotion;
+	hkaAnimatedReferenceFrame* m_extractedMotion;
 	hkArray<void*> m_annotationTracks;
 };
 

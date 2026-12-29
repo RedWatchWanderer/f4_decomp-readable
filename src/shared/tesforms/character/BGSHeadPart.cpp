@@ -81,6 +81,7 @@ struct TESModel
 };
 
 // A BGSHeadPart object.  src: RTTI (??_7BGSHeadPart@@6B@)
+class TESConditionItem;
 struct BGSHeadPart
 {
     void* m_pVtable;                       // 0x000
@@ -96,7 +97,7 @@ struct BGSHeadPart
     TESModel m_kModel;                     // 0x098
     TESModel m_akModels[3];                // 0x0c8
     uint8_t m_auGap158[0x10];              // 0x158
-    void* m_pField168;                     // 0x168
+    TESConditionItem* m_pField168;                     // 0x168
     uint8_t m_kName[8];                    // 0x170
 };
 
@@ -218,6 +219,7 @@ namespace ns_BGSHeadPart_InitItemImpl {
 class TESFile;
 
 // TESForm (flag-only header): the members used here, names from the shared map and the PDB layout
+class TESFileArray;
 class TESForm : public BaseFormComponent
 {
 public:
@@ -231,7 +233,7 @@ public:
     // src: reasoned name (form flag 0x8)
     bool IsInitialized() const { return (iFormFlags >> 3) & 1; }
 
-    void* pSourceFiles;         // 0x08 (TESFileContainer)
+    TESFileArray* pSourceFiles;         // 0x08 (TESFileContainer)
     uint32_t iFormFlags;        // 0x10
     uint32_t iFormID;           // 0x14
     uint8_t pad18[0x20 - 0x18];
@@ -275,12 +277,13 @@ class BGSListForm : public TESForm
 {
 };
 
+class TESConditionItem;
 class TESCondition
 {
 public:
     void InitItem(TESForm* apForm);   // 0x14072aae0
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 class TESNPC

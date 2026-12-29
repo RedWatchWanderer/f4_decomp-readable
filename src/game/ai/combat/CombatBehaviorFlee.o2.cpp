@@ -987,10 +987,11 @@ struct CombatBehaviorThread {
 };
 struct BGSLoadGameBuffer { void** vtable; unsigned char pad08[0x28]; };
 struct BGSLoadFormBuffer { BGSLoadGameBuffer base; unsigned char pad28[0x20]; };
+class TESForm;
 struct BGSWorldLocation {
     float x, y, z;
     unsigned char pad0c[4];
-    void* pCell;
+    TESForm* pCell;
     unsigned int uiVersion;
     unsigned char pad1c[0xc];
 };
@@ -1133,10 +1134,12 @@ struct CombatBehaviorThread
 };
 
 // src: PDB 1.10.155
+class CombatPath;
+class CombatAimController;
 struct CombatBehaviorFleeBase
 {
-    void* spPath;
-    void* spAimController;
+    CombatPath* spPath;
+    CombatAimController* spAimController;
 };
 
 // Stack slot used while the flee node is loaded.
@@ -3749,8 +3752,9 @@ namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFlee_CombatPathi
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -3978,8 +3982,9 @@ namespace ns_CombatNavmeshSearchT_Search_CombatPathingGoalPolicyFlee_CombatPathi
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
 
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;

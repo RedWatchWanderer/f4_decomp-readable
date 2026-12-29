@@ -76,6 +76,8 @@ struct RemoveItemStacks : BSTSmallArrayHeapAllocatorCore, BSTArrayBase {
     }
 };
 
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     struct __declspec(align(16)) RemoveItemData {
@@ -116,8 +118,8 @@ public:
         TESBoundObject* pObjectReference;
         void* padding;
     } data;
-    void* pLoadedData;
-    void* pInventoryList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
     ExtraDataList* spExtraList;
 };
 

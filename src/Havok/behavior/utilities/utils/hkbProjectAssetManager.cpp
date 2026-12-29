@@ -377,13 +377,14 @@ struct hkStorageStringMap : hkCachedHashMap<hkStringMapOperations, hkContainerHe
 
 struct hkbCharacterData {};
 
+class hkbProjectStringData;
 struct hkbProjectData
 {
     void* m_stringData;
     void* m_worldData;
     void* m_unk10;
     void* m_unk18;
-    void* m_unk20;
+    hkbProjectStringData* m_unk20;
     void* m_unk28;
     void* m_unk30;
     void* m_unk38;
@@ -986,6 +987,8 @@ struct hkbProjectAssetManager;
 struct Object2;
 struct Object3;
 
+class hkbAssetLoader;
+class hkbScriptAssetLoader;
 struct hkbProjectAssetManager
 {
     void init(void* assetLoader, void* physicsInterface, unsigned char assetManagementMode);
@@ -1156,6 +1159,7 @@ public:
                                  hkArray<hkBool, hkContainerHeapAllocator> *bindingIndicesUpdated) throw();
 };
 
+class hkbPhysicsInterface;
 class hkbProjectAssetManager {
 public:
   struct CharacterInfo {
@@ -1183,7 +1187,7 @@ private:
   char m_characterInfos[0x18];
   hkPointerMap<const hkbAnimationBindingSet *, AnimationBindingSetInfo *> m_animationBindingSetInfos;
   hkbAssetLoader *m_behaviorAssetLoader;
-  void *m_physicsInterface;
+  hkbPhysicsInterface* m_physicsInterface;
   hkPointerMap<void *, int, hkContainerHeapAllocator> m_animationAssetsToLoadCountMap;
   hkInt8 m_managementMode;
 };

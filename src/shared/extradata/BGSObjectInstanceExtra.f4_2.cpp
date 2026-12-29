@@ -435,13 +435,14 @@ public:
     AIProcess* currentProcess;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     BSScrapArrayAllocator() : scrapHeap(0), data(0), capacity(0) {}
     void Deallocate();
 
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     void* data;
     uint32_t capacity;
 };
@@ -731,6 +732,7 @@ public:
     void FinishModelEffect(TESObjectREFR*, BGSArtObject*);
 };
 
+class MagicItem;
 struct __declspec(align(16)) SpawnExplosionData {
     SpawnExplosionData(BGSExplosion* explosion,
         __m128 translation, __m128 rowX, __m128 rowY, __m128 rowZ)
@@ -742,7 +744,7 @@ struct __declspec(align(16)) SpawnExplosionData {
     TESObjectREFR* source;
     TESObjectREFR* target;
     TESObjectREFR* owner;
-    void* weapon;
+    MagicItem* weapon;
     __m128i handles;
     NiPoint3 position;
     __declspec(align(16)) NiMatrix3 rotation;

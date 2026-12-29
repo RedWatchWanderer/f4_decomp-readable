@@ -71,9 +71,10 @@ public:
   char conditions[16];
   bool hasFlag(unsigned bit) const { return (uiFlags >> bit) & 1; }
 };
+class ActorValueInfo;
 class ValueModifierEffect : public ActiveEffect {
 public:
-  void *pWhichActorValue;
+  ActorValueInfo* pWhichActorValue;
   float fLastAVDelta;
 };
 template <class T> struct EffectPointer {

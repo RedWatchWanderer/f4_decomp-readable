@@ -168,6 +168,10 @@ public:
     uint64_t uiUnknown08;    // meaning unknown
 };
 
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -185,11 +189,11 @@ public:
     unsigned char cCellState;
     bool bAutoWaterLoaded;
     bool bCellDetached;
-    void* spExtraList;          // BSTSmartPointer<ExtraDataList>, not used here
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;          // BSTSmartPointer<ExtraDataList>, not used here
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     BSTArray<NiPointer<TESObjectREFR> > ReferencesA;
     void* spAutoWater;          // BSTSmartPointer<BGSWaterCollisionManager::AutoWater>, not used here
     uint64_t uiUnknown90;       // WaterSet (BSTSet), not used here

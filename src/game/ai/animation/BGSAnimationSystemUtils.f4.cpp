@@ -243,9 +243,10 @@ public:
   ~BSFixedString();
   const char *QString() const;
 };
+class ScrapHeap;
 class BSTObjectArenaScrapAllocBase {
 public:
-  void *pScrapHeap;
+  ScrapHeap* pScrapHeap;
   BSTObjectArenaScrapAllocBase();
 };
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
@@ -493,6 +494,7 @@ protected:
 // The layouts of TESForm, TESObjectREFR and Actor (up to +300) are as in the
 // other functions of this project; members not marked are reasoned names.
 class TESBoundObject;
+class TESFileArray;
 class TESForm
 {
 public:
@@ -524,7 +526,7 @@ public:
     virtual void UnknownVirtual230(); virtual void UnknownVirtual238(); virtual void UnknownVirtual240();
     virtual void UnknownVirtual248();
 
-    void* pSourceFiles;               // +08
+    TESFileArray* pSourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short usInGameFormFlags; // +18
@@ -1931,7 +1933,7 @@ public:
     BSFixedString sEvent;
     BSFixedString sEvent2;
     uint32_t uiUnk38;
-    void* pUnk40;
+    TESIdleForm* pUnk40;
     TESIdleForm* pTargetIdle;
     uint32_t uiUnk50;
     uint32_t uiUnk54;
@@ -2064,6 +2066,8 @@ public:
     volatile long uiRefCount;
 };
 
+class NiPoint3;
+class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData {
     BSAnimationUpdateData(float afDeltaTime)
         : pUnk08(0),
@@ -2076,8 +2080,8 @@ struct BSAnimationUpdateData {
           bUnk1D(false) {}
 
     float fDeltaTime;
-    void* pUnk08;
-    void* pUnk10;
+    NiPoint3* pUnk08;
+    IPostAnimationChannelUpdateFunctor* pUnk10;
     uint16_t usUnk18;
     bool bUnk1A;
     bool bUnk1B;
@@ -2105,6 +2109,7 @@ public:
     bool SetGraphVariable(const BSFixedString& arVariable, float afValue);
 };
 
+class NiCamera;
 class NiUpdateData {
 public:
     NiUpdateData(uint32_t auiFlags)
@@ -2114,7 +2119,7 @@ public:
         float fTime;
         uint32_t uiTime;
     };
-    void* pUnk08;
+    NiCamera* pUnk08;
     uint32_t uiFlags;
     uint32_t uiUnk14;
     uint32_t uiUnk18;
@@ -2355,7 +2360,7 @@ public:
     BSFixedString sEvent;
     BSFixedString sEvent2;
     uint32_t uiUnk38;
-    void* pUnk40;
+    TESIdleForm* pUnk40;
     TESIdleForm* pTargetIdle;
     uint32_t uiUnk50;
     uint32_t uiUnk54;

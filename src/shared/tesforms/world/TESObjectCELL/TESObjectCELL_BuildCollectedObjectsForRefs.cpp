@@ -379,16 +379,18 @@ public:
     unsigned char npData[0x8];
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiRefObject {
 public:
     BSFixedString name;
-    void* pExtra;
-    void* pControllers;
+    NiTimeController* pExtra;
+    NiExtraDataContainer* pControllers;
 };
 
 class NiAVObject : public NiObjectNET {
 public:
-    void* pParent;
+    NiNode* pParent;
     unsigned char rotMat[0x30];
     NiPoint3 m_translate;
     float m_scale;
@@ -400,9 +402,10 @@ public:
     unsigned char nodeData[0x20];
 };
 
+class NiCamera;
 struct NiUpdateData {
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     unsigned int uiFlags;
     unsigned int uiRenderObjects;
     unsigned int uiFadeNodeDepth;

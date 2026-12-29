@@ -2553,13 +2553,14 @@ void* CombatPathT_BuildPath_CombatPath_CombatPathRequestGeneric_CombatPathingGoa
 namespace ns_CombatBehaviorContextSearch_CheckForNewSearchLocation {
 extern NiPoint3 NiPoint3_ZERO;
 
+class TESForm;
 class CombatSearchLocation
 {
 public:
     CombatSearchLocation() : kLocation(NiPoint3_ZERO), pData(0), iIndex(0), fScore(-3.402823466e+38F), iFlags(0) {}
     NiPoint3 kLocation;
     uint32_t pad0c;
-    void* pData;
+    TESForm* pData;
     uint32_t iIndex;
     uint32_t pad1c;
     float fScore;
@@ -3610,12 +3611,13 @@ public:
     CombatPathingGoalPolicySearchWander()
         : pRequest(0) {}
 };
+class CombatNavmeshSearch;
 class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard()
         : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
           bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
-    void* pState;
+    CombatNavmeshSearch* pState;
     CombatPathingRequest* pRequest;
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
@@ -4781,7 +4783,7 @@ public:
     BehaviorFrames StackFrameArray;
     unsigned int uiStackPosition;
     ObjectPtr ContextPtr;
-    const void* pActiveNode;
+    const CombatBehaviorTreeNode* pActiveNode;
     char pad140[8];
     int eStatus;
     void Ascend();
@@ -5214,6 +5216,7 @@ struct CombatPointer {
 };
 
 // A behavior that searches by a door.  src: RTTI (name); layout src: reasoned
+class CombatPath;
 class CombatBehaviorSearchInvestigateDoor {
 public:
     CombatBehaviorSearchInvestigateDoor() : door(0), state(0) {}
@@ -5222,7 +5225,7 @@ public:
     void CombatBehaviorSearchInvestigateDoor_Enter();
     void Enter() { CombatBehaviorSearchInvestigateDoor_Enter(); }
 
-    void* door;
+    CombatPath* door;
     uint32_t state;
     CombatTime startTime;
     CombatTime doneTime;
@@ -5389,6 +5392,7 @@ struct CombatBehaviorOwner {
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -5399,7 +5403,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
     uint8_t pad14c[0xC];

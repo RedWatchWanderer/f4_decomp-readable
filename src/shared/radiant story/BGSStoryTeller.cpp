@@ -1164,6 +1164,7 @@ uint32_t ActorReleaseVisitor::BGSStoryTeller_lambda_b6de64c6_operator_call(Actor
 
 // @f4 0x1407fb460
 namespace ns_BGSStoryTeller_lambda_a8a72435_operator_call {
+class QueuedPromoteQuestTask;
 struct TESQuest
 {
     uint8_t pad00[0x14];
@@ -1171,7 +1172,7 @@ struct TESQuest
     uint8_t pad18[0xDC];
     uint16_t flags;
     uint8_t padF6[0x1DA];
-    void* ptr2d0;
+    QueuedPromoteQuestTask* ptr2d0;
 };
 
 struct BGSStoryTeller

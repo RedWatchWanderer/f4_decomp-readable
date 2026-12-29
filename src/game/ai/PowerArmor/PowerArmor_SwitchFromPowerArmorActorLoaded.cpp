@@ -110,12 +110,13 @@ enum PROCESS_TYPE
 };
 
 // src: PC_PDB_2019 (BaseExtraList)
+class BSExtraData;
 class BaseExtraList
 {
 public:
     bool RemoveExtra(unsigned char aeType);
 
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pPresence;
 };

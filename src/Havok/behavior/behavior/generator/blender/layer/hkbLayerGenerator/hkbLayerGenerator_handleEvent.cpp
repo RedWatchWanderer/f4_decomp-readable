@@ -9,6 +9,15 @@ class hkbEventPayload;
 class hkbGenerator;
 class hkbNode;
 
+class hkbGeneratorOutput;
+class hkbRagdollDriver;
+class hkbRagdollInterface;
+class hkbCharacterControllerDriver;
+class hkbFootIkDriver;
+class hkbHandIkDriver;
+class hkbDockingDriver;
+class hkReferencedObject;
+class hkbCharacterSetup;
 class hkbCharacter : public hkReferencedObject
 {
 public:
@@ -16,16 +25,16 @@ public:
     void* unk18;
     void* m_userData;
     void* unk28;
-    void* m_generatorOutput;
+    hkbGeneratorOutput* m_generatorOutput;
     void* m_name_m_stringAndFlag;
-    void* m_ragdollDriver_m_pntr;
-    void* m_ragdollInterface_m_pntr;
-    void* m_characterControllerDriver_m_pntr;
-    void* m_footIkDriver_m_pntr;
-    void* m_handIkDriver_m_pntr;
-    void* m_dockingDriver_m_pntr;
-    void* m_aiControlDriver_m_pntr;
-    void* m_setup_m_pntr;
+    hkbRagdollDriver* m_ragdollDriver_m_pntr;
+    hkbRagdollInterface* m_ragdollInterface_m_pntr;
+    hkbCharacterControllerDriver* m_characterControllerDriver_m_pntr;
+    hkbFootIkDriver* m_footIkDriver_m_pntr;
+    hkbHandIkDriver* m_handIkDriver_m_pntr;
+    hkbDockingDriver* m_dockingDriver_m_pntr;
+    hkReferencedObject* m_aiControlDriver_m_pntr;
+    hkbCharacterSetup* m_setup_m_pntr;
     hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;   // 0x80
 };
 
@@ -42,10 +51,11 @@ public:
     hkbNode* m_sender;   // 0x10
 };
 
+class hkbVariableBindingSet;
 class hkbLayer : public hkReferencedObject
 {
 public:
-    void* m_variableBindingSet_m_pntr;
+    hkbVariableBindingSet* m_variableBindingSet_m_pntr;
     void* m_cachedBindables_m_data;
     void* unk20;
     void* unk28;
@@ -61,17 +71,18 @@ public:
     hkBool m_forceFullFadeDurations;   // 0x5a
 };
 
+class hkbNodeInfo;
 class hkbNode : public hkReferencedObject
 {
 public:
-    void* m_variableBindingSet_m_pntr;
+    hkbVariableBindingSet* m_variableBindingSet_m_pntr;
     void* m_cachedBindables_m_data;
     void* unk20;
     void* unk28;
     void* m_userData;
     void* m_name_m_stringAndFlag;
     void* unk40;
-    void* m_nodeInfo;
+    hkbNodeInfo* m_nodeInfo;
     void* unk50;
     void* unk58;
     void* unk60;

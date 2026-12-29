@@ -2540,6 +2540,7 @@ public:
     uint64_t aReqSuffix[12];
 };
 
+class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest {
 public:
     uint32_t hActor;
@@ -2548,7 +2549,7 @@ public:
     float fSearchRadius;
     float fSearchDistance;
     NiPointer<CombatPathingSearchArea> spSearchArea;
-    void* pUpdatingPath;
+    BSPathingSolution* pUpdatingPath;
 };
 
 class CombatPathBuilder;
@@ -2880,6 +2881,7 @@ public:
     uint64_t aReqSuffix[12];
 };
 
+class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest {
 public:
     uint32_t hActor;
@@ -2888,7 +2890,7 @@ public:
     float fSearchRadius;
     float fSearchDistance;
     NiPointer<CombatPathingSearchArea> spSearchArea;
-    void* pUpdatingPath;
+    BSPathingSolution* pUpdatingPath;
 };
 
 class CombatPathBuilder;

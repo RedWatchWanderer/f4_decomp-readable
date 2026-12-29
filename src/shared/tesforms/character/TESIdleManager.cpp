@@ -191,6 +191,7 @@ public:
 
 class TESFile;
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -201,7 +202,7 @@ public:
 
     uint8_t GetFormType() const { return cFormType; }
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -210,11 +211,13 @@ public:
 
 class BGSAction : public TESForm {};
 
+class TESConditionItem;
+class NiFormArray;
 class TESIdleForm : public TESForm {
 public:
-    void* pConditions;
+    TESConditionItem* pConditions;
     uint64_t uiData;
-    void* pChildIdles;
+    NiFormArray* pChildIdles;
     TESIdleForm* pParentIdle;
     TESIdleForm* pPrevIdle;
     BSFixedString BehaviorGraphName;
@@ -1065,10 +1068,11 @@ void FormListMap::TESIdleManager_RemoveAsActionRoot(TESForm* form)
 // @f4 0x1405ab170
 namespace ns_TESIdleManager_GetIdleToPlay_TESObjectREFR {
 // Scrap-heap allocator of a local array: heap pointer, entry pointer, capacity.
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     void** entries;
     uint32_t capacity;
 };
@@ -1201,11 +1205,13 @@ Match* TESIdleManager_GetIdleToPlay_TESObjectREFR(void* source, Form* form, void
 
 // @f4 0x1405ab4d0
 namespace ns_TESIdleManager_CollectIdles_BGSActionData {
+class TESObjectREFR;
+class BGSAction;
 struct BGSActionData {
     void* vtable;
-    void* spRef;
-    void* spTargetRef;
-    void* pAction;
+    TESObjectREFR* spRef;
+    TESObjectREFR* spTargetRef;
+    BGSAction* pAction;
 };
 struct IdleArray;
 class TESIdleManager {
@@ -1751,9 +1757,10 @@ extern "C" int TESIdleManager_lambda_eb0f7f22_helper_func_cdecl(void** self, uin
 
 // @f4 0x1405abd10
 namespace ns_TESIdleManager_lambda_75c70356_operator_call {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     void** data;
     uint32_t capacity;
 };
@@ -2279,9 +2286,10 @@ bool ConditionItemIsTrueForActivateObjectCheck_operator_call(const void* apSelf,
 void TESCondition_ScriptScopeData_ctor(void* apSelf, ConditionCheckParams& arParams) throw();
 void TESCondition_ScriptScopeData_dtor(void* apSelf) throw();
 
+class EVENT_COLLECT_FILTER;
 struct ConditionItemIsTrueForActivateObjectCheck
 {
-    const void* pFilter;
+    const EVENT_COLLECT_FILTER* pFilter;
 
     bool operator()(const TESConditionItem& arItem, ConditionCheckParams& arParams) const throw()
     {

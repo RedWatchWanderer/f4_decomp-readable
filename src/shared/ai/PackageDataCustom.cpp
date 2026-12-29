@@ -353,6 +353,7 @@ class IProcedureTreeVisitor;
 
 
 // src: PC_PDB_2019
+class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
     // src: modding community (form flag 3 = initialized)
@@ -363,7 +364,7 @@ public:
     static void AddCompileIndex(uint32_t& arFormID, TESFile* apFile);
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -823,6 +824,7 @@ extern const BSFixedString BGSTypedItem_TypeName_BGSProcedureTreeProcedure;     
 class TESPackage;
 
 // src: PC_PDB_2019 (TESCustomPackageData)
+class BGSPackageDataNameMap;
 class TESCustomPackageData : public TESPackageData
 {
 public:
@@ -830,7 +832,7 @@ public:
 
     BGSPackageDataList Data;                // 08
     IProcedureTreeItem* pProcedureTree;     // 20
-    void* spNameMap;                        // 28
+    BGSPackageDataNameMap* spNameMap;                        // 28
     TESPackage* pTemplateParent;            // 30
     uint16_t iVersion;                      // 38
     bool bAlwaysRecheckConditions;          // 3a
@@ -1052,6 +1054,7 @@ extern const BSFixedString BGSTypedItem_TypeName_BGSProcedureTreeProcedure;     
 class TESPackage;
 
 // src: PC_PDB_2019 (TESCustomPackageData)
+class BGSPackageDataNameMap;
 class TESCustomPackageData : public TESPackageData
 {
 public:
@@ -1059,7 +1062,7 @@ public:
 
     BGSPackageDataList Data;                // 08
     IProcedureTreeItem* pProcedureTree;     // 20
-    void* spNameMap;                        // 28
+    BGSPackageDataNameMap* spNameMap;                        // 28
     TESPackage* pTemplateParent;            // 30
     uint16_t iVersion;                      // 38
     bool bAlwaysRecheckConditions;          // 3a
@@ -1503,6 +1506,7 @@ extern const BSFixedString BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTre
 class TESPackage;
 
 // src: PC_PDB_2019 (TESCustomPackageData)
+class BGSPackageDataNameMap;
 class TESCustomPackageData : public TESPackageData
 {
 public:
@@ -1510,7 +1514,7 @@ public:
 
     BGSPackageDataList Data;                // 08
     IProcedureTreeItem* pProcedureTree;     // 20
-    void* spNameMap;                        // 28
+    BGSPackageDataNameMap* spNameMap;                        // 28
     TESPackage* pTemplateParent;            // 30
     uint16_t iVersion;                      // 38
     bool bAlwaysRecheckConditions;          // 3a
@@ -1694,15 +1698,18 @@ public:
 };
 
 // src: PC_PDB_2019 (TESCustomPackageData)
+class IProcedureTreeItem;
+class BGSPackageDataNameMap;
+class TESPackage;
 class TESCustomPackageData : public TESPackageData
 {
 public:
     void InitWaitForDialoguePackageData();
 
     BGSPackageDataList Data;            // 08
-    void* pProcedureTree;               // 20
-    void* spNameMap;                    // 28
-    void* pTemplateParent;              // 30
+    IProcedureTreeItem* pProcedureTree;               // 20
+    BGSPackageDataNameMap* spNameMap;                    // 28
+    TESPackage* pTemplateParent;              // 30
     uint16_t iVersion;                  // 38
     bool bAlwaysRecheckConditions;      // 3a
 };
@@ -2085,6 +2092,7 @@ extern const BSFixedString kPackageDataFloatTypeName;     // float data
 extern const BSFixedString kPackageDataBoolTypeName;     // flag data
 
 // src: PC_PDB_2019 (TESCustomPackageData)
+class BGSPackageDataNameMap;
 class TESCustomPackageData : public TESPackageData
 {
 public:
@@ -2092,7 +2100,7 @@ public:
 
     BGSPackageDataList Data;                // 08
     IProcedureTreeItem* pProcedureTree;     // 20
-    void* spNameMap;                        // 28
+    BGSPackageDataNameMap* spNameMap;                        // 28
     TESPackage* pTemplateParent;            // 30
     uint16_t iVersion;                      // 38
     bool bAlwaysRecheckConditions;          // 3a

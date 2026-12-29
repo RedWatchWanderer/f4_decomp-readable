@@ -259,6 +259,7 @@ class IAnimationGraphManagerHolder {
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager> &aspOut) const;
 };
 
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
   public:
     unsigned char padRef1[0x18];
@@ -269,7 +270,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
     TESForm *pObjectReference;              // 0xe0
     unsigned char padRef4[0x8];
     LOADED_REF_DATA *pLoadedData;           // 0xf0
-    void *pInventoryList;                   // 0xf8
+    BGSInventoryList* pInventoryList;                   // 0xf8
     ExtraDataList *spExtraList;             // 0x100
     unsigned char padRef5[0x8];             // 0x108..0x110
 
@@ -299,7 +300,7 @@ class BipedAnim : public BSIntrusiveRefCounted {
   public:
     ~BipedAnim();
     static void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
-    void *pRoot;                       // 0x08
+    NiNode* pRoot;                       // 0x08
     BIPOBJECT object[44];              // 0x10
     unsigned char pad1[0xf28];
 };
@@ -561,6 +562,7 @@ extern void BSAnimationGraphManager_ForEachAnimationGraph_HasRagdollFunctor(BSAn
 extern void BSAnimationGraphManager_ForEachAnimationGraph_SetRagdollGraphSyncFunctor(BSAnimationGraphManager *self, RagdollSystemUtils::SetRagdollGraphSyncFunctor &arFunctor);
 extern void BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor(BSAnimationGraphManager *self, RagdollSystemUtils::AddRagdollToWorldFunctor &arFunctor);
 
+class Perks;
 class Actor : public TESObjectREFR {
   public:
     struct RagdollInstantData {
@@ -587,7 +589,7 @@ class Actor : public TESObjectREFR {
     unsigned int eCriticalStage;       // 0x378
     unsigned char padAct5[0x9c];       // 0x37c..0x418
     TESRace *pRace;                    // 0x418
-    void *pPerks;                      // 0x420
+    Perks* pPerks;                      // 0x420
     BipedAnim *spBiped;                // 0x428
     unsigned char padAct6[0xc];        // 0x430..0x43c
     unsigned int uiFlags;              // 0x43c
@@ -1328,6 +1330,8 @@ public:
     char pad50[0x300 - 0x50];
 };
 
+class ActorMover;
+class BGSKeyword;
 class Actor : public TESObjectREFR {
 public:
     virtual void UpdateMotionDrivenState();
@@ -1339,8 +1343,8 @@ protected:
 
 public:
     AIProcess* pCurrentProcess;                                     // 300
-    void* pActorMover;                                              // 308
-    void* pSpeakingAnimArchType;                                    // 310
+    ActorMover* pActorMover;                                              // 308
+    BGSKeyword* pSpeakingAnimArchType;                                    // 310
     BSTSmartPointer<MovementControllerNPC> spMovementController;    // 318
 };
 
@@ -2937,10 +2941,11 @@ public:
     virtual bool IsBoundObject();  // 0x170
 };
 
+class TBO_InstanceData;
 class BGSObjectInstance {
 public:
     TESBoundObject* pObject;  // 00
-    void* pInstanceData;      // 08
+    TBO_InstanceData* pInstanceData;      // 08
 };
 
 struct BIPOBJECT {
@@ -3584,13 +3589,14 @@ public:
     NiAVObject* pSceneObject; // 10
 };
 
+class bhkPhysicsSystem;
 class bhkNPCollisionObject : public NiCollisionObject
 {
 public:
     float GetMass() const;
 
     uint64_t unk18;               // 18 not identified yet
-    void* spSystem;               // 20
+    bhkPhysicsSystem* spSystem;               // 20
     unsigned int uiSystemBodyIdx; // 28
 };
 

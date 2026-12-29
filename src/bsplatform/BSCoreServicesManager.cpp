@@ -1600,12 +1600,13 @@ bool Cursor::bnet_impl_detail_FixedString_IsUsingDynamicBuffer_char_500() const
 
 // @f4 0x1425dd580
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_CMS {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_CMS();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_CMS()
@@ -1616,12 +1617,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_CMS()
 
 // @f4 0x1425dd590
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_Status {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_Status();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_Status()

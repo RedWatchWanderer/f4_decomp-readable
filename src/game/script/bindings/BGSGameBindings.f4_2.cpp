@@ -13,13 +13,14 @@ void BSTArrayBase_dtor(BSTArrayBase* apArray);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCapacity, uint32_t auiItemSize);
 
 // The thread scrap-heap block of a BSTArray.  src: PC_PDB_2019 (BSScrapArrayAllocator)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiBufferSize(0) {}
     void Deallocate();
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };
@@ -100,6 +101,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -151,7 +153,7 @@ public:
     virtual void LoadPreviewTransform();
     virtual bool IsBoundObject() const;
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -353,13 +355,14 @@ void BSTArrayBase_dtor(BSTArrayBase* apArray);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCapacity, uint32_t auiItemSize);
 
 // The thread scrap-heap block of a BSTArray.  src: PC_PDB_2019 (BSScrapArrayAllocator)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiBufferSize(0) {}
     void Deallocate();
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };
@@ -440,6 +443,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -491,7 +495,7 @@ public:
     virtual void LoadPreviewTransform();
     virtual bool IsBoundObject() const;
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;

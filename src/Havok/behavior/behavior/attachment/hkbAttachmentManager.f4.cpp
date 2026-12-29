@@ -205,12 +205,13 @@ public:
 
 struct hkbAttachmentSetup;
 
+class hkbCharacter;
 struct hkbAttachmentInstance
 {
     char pad00[0x28];
-    void* m_key28;                      // 0x28
+    hkbCharacter* m_key28;                      // 0x28
     char pad30[0x28];
-    void* m_key58;                      // 0x58
+    hkbCharacter* m_key58;                      // 0x58
     char pad60[0x18];
 };
 
@@ -221,6 +222,8 @@ struct hkCriticalSectionLock
     void*& m_section;
 };
 
+class hkbPhysicsInterface;
+class hkCriticalSection;
 class hkbAttachmentManager
 {
 public:
@@ -229,7 +232,7 @@ public:
     hkbAttachmentInstance** m_data;     // 0x00
     int m_size;                         // 0x08
     int m_capacityAndFlags;             // 0x0c
-    void* m_physicsInterface;           // 0x10
+    hkbPhysicsInterface* m_physicsInterface;           // 0x10
     void* m_criticalSection;            // 0x18
 };
 
@@ -391,13 +394,14 @@ public:
     uint8_t m_boneIndices[0x10];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
     HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 class hkLocalFrame;

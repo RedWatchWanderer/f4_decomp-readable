@@ -12,10 +12,11 @@ public:
   unsigned iPackFlags;
   signed char cPackType;
 };
+class ActorPackageData;
 struct ActorPackage {
   BSSpinLock PackageLock;
   TESPackage *pPackage;
-  void *pData;
+  ActorPackageData* pData;
   unsigned hTarget;
   int iCurrentProcedureIndex;
   float fPackageStartTime;
@@ -30,9 +31,10 @@ struct MiddleLowProcessData {
   int iHourPackageEvaluated;
 };
 struct MiddleHighProcessData;
+class IAIWorldLocation;
 struct HighProcessData {
   char movementData[0x70];
-  const void *pSandBoxLocation;
+  const IAIWorldLocation* pSandBoxLocation;
   char animationData[0x378 - 0x78];
   float fPackageEvalTimer, fActionTimer, fProcedureEvalTimer;
   char commandState[0x55c - 0x384];

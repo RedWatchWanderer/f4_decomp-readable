@@ -8,6 +8,7 @@
 // @f4 0x141cfddb0
 namespace ns_BSPSysSubTexModifier_IsEqual {
 // src: RTTI (.?AVBSPSysSubTexModifier@@); fields from this function, names from the modding community (nif format)
+class NiParticleSystem;
 class BSPSysSubTexModifier {
 public:
     virtual ~BSPSysSubTexModifier();
@@ -15,7 +16,7 @@ public:
     void* unk08;
     void* m_kName_pData;
     void* unk18;
-    void* m_pkTarget;
+    NiParticleSystem* m_pkTarget;
     void* unk28;
     float startFrame;  // 30
     float startFrameFudge;  // 34

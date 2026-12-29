@@ -175,6 +175,7 @@ namespace ns_hkbTransformVectorModifier_ctor_hkFinishLoadedObjectFlag {
 
 
 
+class hkbVariableBindingSet;
 class hkbNode
 {
 public:
@@ -182,7 +183,7 @@ public:
     virtual ~hkbNode();
 
     void* m_unk08;
-    void* m_unk10;
+    hkbVariableBindingSet* m_unk10;
     void* m_unk18[4];
     void* m_name;
     unsigned char m_unk40[3];

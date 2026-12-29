@@ -108,13 +108,14 @@ void BGSLoadGameBuffer_SetBuffer(char* self, char* arBuffer, uint32_t aiSize, ui
 
 // @f4 0x140d06b20
 namespace ns_BGSLoadGameBuffer_SetBufferSize {
+class ScrapHeap;
 class BGSSaveLoadScrapBuffer
 {
 public:
     void AllocateBuffer(unsigned int auiSize);
 
     void* data;
-    void* heap;
+    ScrapHeap* heap;
     unsigned int capacity;
 };
 

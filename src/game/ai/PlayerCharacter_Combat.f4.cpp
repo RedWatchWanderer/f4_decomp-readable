@@ -46,6 +46,7 @@ public:
     char pad08[0x20];
 };
 
+class TESIdleForm;
 class ActionOutput
 {
 public:
@@ -54,8 +55,8 @@ public:
     BSFixedString_ctor_ strAnimEvent;   // 0x00
     BSFixedString_ctor_ strTargetEvent; // 0x08
     unsigned int uiResult;                      // 0x10
-    void* pSequence;                            // 0x18
-    void* pAnimSequence;                        // 0x20
+    TESIdleForm* pSequence;                            // 0x18
+    TESIdleForm* pAnimSequence;                        // 0x20
     int iSequenceIndex;                         // 0x28
     int iPad2C;
     unsigned int uiUnk30;                       // 0x30

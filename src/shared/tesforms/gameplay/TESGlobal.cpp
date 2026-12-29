@@ -515,11 +515,12 @@ extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 class TESForm;
 extern void TESForm_ctor(TESForm*) throw();
 
+class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
     TESForm() { TESForm_ctor(this); }
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned formFlags;
     unsigned formID;
     unsigned short inGameFormFlags;

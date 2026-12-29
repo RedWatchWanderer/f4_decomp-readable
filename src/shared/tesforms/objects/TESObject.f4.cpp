@@ -15,9 +15,10 @@
 
 // @f4 0x140324310
 namespace ns_TESBoundObject_ctor {
+class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags,iFormID;
     unsigned short sInGameFormFlags;
     unsigned char cFormType;

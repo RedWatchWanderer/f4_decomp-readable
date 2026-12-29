@@ -373,6 +373,9 @@ class BGSPackageDataRef : public BGSPackageDataPointerTemplate<IAITarget, Packag
 };
 
 // What the patrol procedure keeps while it runs.  src: PC_PDB_2019 BGSProcedurePatrolExecState
+class PathingRequest;
+class BSPathingSolution;
+class BSActorPathingMessageQueue;
 class BGSProcedurePatrolExecState : public BGSTypedItem<BGSProcedurePatrolExecState, IProcedureTreeExecState> {
 public:
     float fStandardPatrolPointRadius;
@@ -380,12 +383,12 @@ public:
     BGSProcedureUseIdleMarkerExecState* pUseIdleMarkerExecState;
     BGSProcedureSitSleepExecState* pSitSleepExecState;
     BGSPackageDataRef FurnTarget;
-    void* spPathRequest;                  // BSTSmartPointer<PathingRequest,BSTSmartPointerIntrusiveRefCount>
-    void* spNextPathRequest;              // BSTSmartPointer<PathingRequest,BSTSmartPointerIntrusiveRefCount>
-    void* spNextPath;                     // BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>
-    void* spToOneAheadMarkerPathRequest;  // BSTSmartPointer<PathingRequest,BSTSmartPointerIntrusiveRefCount>
-    void* spOneToTwoAheadMarkerPathRequest; // BSTSmartPointer<PathingRequest,BSTSmartPointerIntrusiveRefCount>
-    void* spBuildingNextPathQueue;        // BSTSmartPointer<BSActorPathingMessageQueue,BSTSmartPointerIntrusiveRefCount>
+    PathingRequest* spPathRequest;                  // BSTSmartPointer<PathingRequest,BSTSmartPointerIntrusiveRefCount>
+    PathingRequest* spNextPathRequest;              // BSTSmartPointer<PathingRequest,BSTSmartPointerIntrusiveRefCount>
+    BSPathingSolution* spNextPath;                     // BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>
+    PathingRequest* spToOneAheadMarkerPathRequest;  // BSTSmartPointer<PathingRequest,BSTSmartPointerIntrusiveRefCount>
+    PathingRequest* spOneToTwoAheadMarkerPathRequest; // BSTSmartPointer<PathingRequest,BSTSmartPointerIntrusiveRefCount>
+    BSActorPathingMessageQueue* spBuildingNextPathQueue;        // BSTSmartPointer<BSActorPathingMessageQueue,BSTSmartPointerIntrusiveRefCount>
     bool bPathThroughMarker;
     bool bCompleted;
     bool bInitInFlight;

@@ -1527,13 +1527,15 @@ CombatPositionTracker::~CombatPositionTracker()
 // @f4 0x1408c1f10
 namespace ns_CombatPositionTracker_ProcessEvent {
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation // src: PDB 1.10.155
 {
 public:
     NiPoint3 Location;
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     unsigned short usTriangle;
     unsigned char uiFlags;
     unsigned char uiClientData;
@@ -1563,6 +1565,7 @@ public:
     CombatRequestFlags Flags;
 };
 
+class CombatPathController;
 class CombatPath // src: PDB 1.10.155
 {
 public:
@@ -1594,7 +1597,7 @@ public:
     unsigned int RetryTimer;
     unsigned int WaitTimer;
     unsigned int uiUnused1;
-    void* spPathController;
+    CombatPathController* spPathController;
     CombatFlagsT Flags;
 };
 

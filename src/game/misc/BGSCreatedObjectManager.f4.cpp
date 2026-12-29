@@ -327,9 +327,10 @@ extern bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer*, unsigned&);
 extern void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned, unsigned);
 extern unsigned BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadGameBuffer*);
 
+class EffectSetting;
 struct EffectItem {
     char effectData[16];
-    void* baseEffect;
+    EffectSetting* baseEffect;
     char conditions[16];
 };
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);

@@ -312,10 +312,11 @@ struct hknpMotionPropertiesLibrary
     hknpMotionProperties* m_buffer;
 };
 
+class hknpBodyManager;
 class hknpMotionManager
 {
   public:
-    void* m_bodyManager;
+    hknpBodyManager* m_bodyManager;
     hkArray<hknpMotion> m_motions;
     char m_motionAllocationState[48];
 };

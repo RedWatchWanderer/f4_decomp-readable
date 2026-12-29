@@ -625,10 +625,11 @@ struct BGSObjectInstance
     InstanceDataPointer instanceData;  // 08
 };
 
+class BGSEquipSlot;
 struct ObjectEquipParams
 {
     void* unk00;          // 00
-    void* ammo;           // 08
+    BGSEquipSlot* ammo;           // 08
     void* source;         // 10
     bool queueEquip;      // 18
 };

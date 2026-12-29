@@ -40,6 +40,7 @@ public:
     bool getTriangleIndices(unsigned int triIndex, unsigned int& indexAOut, unsigned int& indexBOut, unsigned int& indexCOut);
 };
 
+class hkxVertexBuffer;
 class hkxMeshSection
 {
 public:
@@ -48,7 +49,7 @@ public:
     void* vtable;                    // 00 hkReferencedObject
     uint32_t memSizeAndFlags;        // 08 // src: modding community
     uint32_t referenceCount;         // 0C // src: modding community
-    void* vertexBuffer;              // 10 // src: modding community
+    hkxVertexBuffer* vertexBuffer;              // 10 // src: modding community
     hkxIndexBuffer** indexBuffers;   // 18 // src: modding community
     int numIndexBuffers;             // 20 // src: modding community
     int indexBuffersCapacityAndFlags; // 24 // src: modding community

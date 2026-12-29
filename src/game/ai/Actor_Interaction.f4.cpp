@@ -1618,12 +1618,13 @@ public:
     BSReadWriteLock* pLock;
 };
 
+class BSExtraData;
 class BaseExtraList
 {
 public:
     bool HasExtra(unsigned char aucType) const;
 
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pPresence;
 };
@@ -1850,6 +1851,10 @@ public:
 
 class RefrInteraction;
 
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     bool GetInteraction(BSTSmartPointer<RefrInteraction>& arspInteraction) const;
@@ -1871,15 +1876,15 @@ public:
     void* pUnknown0A0;
     void* pUnknown0A8;
     void* pUnknown0B0;
-    void* pUnknown0B8;
+    TESObjectCELL* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
     void* pUnknown0D0;
     void* pUnknown0D8;
-    void* pUnknown0E0;
+    TESBoundObject* pUnknown0E0;
     void* pUnknown0E8;
-    void* pUnknown0F0;
-    void* pUnknown0F8;
+    LOADED_REF_DATA* pUnknown0F0;
+    BGSInventoryList* pUnknown0F8;
     BSTSmartPointer<ExtraDataList> extraList;    // +0x100
     void* pUnknown108;
 };
@@ -1935,6 +1940,10 @@ enum EXTRA_DATA_TYPE {
     EXTRA_INTERACTION = 0xA9
 };
 
+class TESForm;
+class TESRace;
+class Perks;
+class BipedAnim;
 class Actor : public TESObjectREFR {
 public:
     bool GetMount(NiPointer<Actor>& arspMount) const;
@@ -1942,10 +1951,10 @@ public:
     bool IsAMount() const { return (uiFlags & 2) != 0; }
 
     UnknownBlock100 Unknown110[3];
-    void* pUnknown410;
-    void* pUnknown418;
-    void* pUnknown420;
-    void* pUnknown428;
+    TESForm* pUnknown410;
+    TESRace* pUnknown418;
+    Perks* pUnknown420;
+    BipedAnim* pUnknown428;
     uint32_t AddingToOrRemovingFromScene;    // +0x430
     BSReadWriteLock PerkArrayLock;           // +0x434
     uint32_t uiFlags;                        // +0x43c
@@ -2507,13 +2516,14 @@ extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull; // the 
 
 class Actor;
 
+class TESQuest;
 class AITargetContext
 {
 public:
     AITargetContext(Actor* apActor) : pActor(apActor), pData(0) {}
 
     Actor* pActor;
-    void* pData;
+    TESQuest* pData;
 };
 
 class PackageTarget

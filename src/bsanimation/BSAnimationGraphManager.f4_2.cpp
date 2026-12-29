@@ -376,6 +376,7 @@ public:
 };
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator::Deallocate)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -383,7 +384,7 @@ public:
 
     void Deallocate();
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pData;
     uint32_t uiCapacity;
 };

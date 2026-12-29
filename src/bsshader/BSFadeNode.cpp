@@ -154,20 +154,23 @@ struct BSFadeNode_FlattenedGeometryDataArray {
 
 
 // NiNode as its subclasses' destructors see it; the destructor itself is out of line.  src: modding community (layout)
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 class __declspec(novtable) NiNode {
 public:
     virtual ~NiNode() throw() { NiNode_dtor(this); }
 
     uint32_t refCount;          // 08
     const char* name;           // 10
-    void* controllers;          // 18
-    void* extraData;            // 20
+    NiTimeController* controllers;          // 18
+    NiExtraDataContainer* extraData;            // 20
     NiNode* parent;             // 28
     NiTransform local;          // 30
     NiTransform world;          // 70
     NiTransform previousWorld;  // B0
     NiBound worldBound;         // F0
-    void* collisionObject;      // 100
+    NiCollisionObject* collisionObject;      // 100
     uint64_t flags;             // 108
     void* userData;             // 110
     float fadeAmount;           // 118
@@ -404,9 +407,10 @@ void RootFacade::BSFadeNode_UpdateDownwardPass(VisitState* state)
 
 // @f4 0x1427d1b60
 namespace ns_BSFadeNode_UpdateTransformAndBounds {
+class NiCamera;
 struct NiUpdateData {
     float fTime;              // 0x00
-    void* pCamera;            // 0x08
+    NiCamera* pCamera;            // 0x08
     unsigned int Flags;       // 0x10
     unsigned int RenderObjects; // 0x14
     unsigned int FadeNodeDepth; // 0x18

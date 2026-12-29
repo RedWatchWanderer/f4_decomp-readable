@@ -1516,6 +1516,7 @@ public:
 };
 
 
+class BGSEquipSlot;
 class BGSEquipType
 {
 public:
@@ -1529,7 +1530,7 @@ public:
     virtual void* GetEquipType();
     virtual void SetEquipTypeID(unsigned int auiEquipType);
 
-    void* equipType; // 0x08
+    BGSEquipSlot* equipType; // 0x08
 };
 
 class BGSMenuDisplayObject

@@ -864,9 +864,10 @@ uint32_t NiStream_GetNumberOfLinkIDs(void *object) {
 namespace ns_NiStream_SetNumberOfLinkIDs {
 // The allocator behind BSScrapArray: the per-thread scratch array. The block
 // lives at +0x08, the count in the shared BSTArrayBase tail.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;        // +0x00
+    ScrapHeap* pScrapHeap;        // +0x00
     void* data;         // +0x08
     uint32_t capacity;  // +0x10
     uint32_t unk14;     // +0x14

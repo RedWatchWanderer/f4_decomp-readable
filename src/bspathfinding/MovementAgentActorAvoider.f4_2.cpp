@@ -77,13 +77,14 @@ public:
 };
 
 // src: PC_PDB_2019 (MovementAgent)
+class IMovementState;
 class MovementAgent
 {
 public:
     virtual ~MovementAgent();
 
     void* pUnk08;
-    void* pUnk10;
+    IMovementState* pUnk10;
 };
 
 

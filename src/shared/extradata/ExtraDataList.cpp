@@ -2267,6 +2267,7 @@ extern void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign
 // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 extern void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
 
+class RagDollData;
 struct ExtraRagDollData
 {
     char pad[0x18];
@@ -3407,10 +3408,11 @@ public:
 
 class TBO_InstanceData;
 
+class TESBoundObject;
 class ExtraInstanceData : public BSExtraData
 {
 public:
-    void* pad18;
+    TESBoundObject* pad18;
     TBO_InstanceData* pData;
 };
 
@@ -3656,6 +3658,7 @@ public:
 	uint8_t      type;   // 12
 };
 
+class TESQuest;
 class ExtraFromAlias : public BSExtraData  // src: RTTI
 {
 public:
@@ -6623,10 +6626,11 @@ public:
     unsigned int ref;
 };
 
+class BSExtraData;
 class ExtraDataList {
 public:
     char pad0[8];
-    void* ExtraData;
+    BSExtraData* ExtraData;
     char pad10[0x18];
     void SetAshPileRef(BSPointerHandle<TESObjectREFR> ahRef) throw();
 };
@@ -7822,10 +7826,11 @@ struct MemoryManager;
 class ExtraDataList;
 
 // The level-modifier extra (type 0x1e) of a levelled creature.
+class BSExtraData;
 struct ExtraLevCreaModifier
 {
     void* vtable;
-    void* next;
+    BSExtraData* next;
     uint8_t type;
     uint32_t flags;
     int32_t iModifier;
@@ -8258,12 +8263,14 @@ public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
 
+class NiLight;
+class BSLight;
 struct REFR_LIGHT
 {
     REFR_LIGHT& operator=(const REFR_LIGHT& other) throw();
 
-    void* spLight;      // 0x00
-    void* spBSLight;    // 0x08
+    NiLight* spLight;      // 0x00
+    BSLight* spBSLight;    // 0x08
     float fWantDimmer;  // 0x10
 };
 
@@ -9634,6 +9641,8 @@ struct DialogueTopic;
 struct DialogueTopicInfo;
 struct Actor;
 
+class BGSDialogueBranch;
+class NiControllerSequence;
 struct ExtraSayToTopicInfo {
     const void* dispatch;
     ExtraSayToTopicInfo* next;
@@ -9641,7 +9650,7 @@ struct ExtraSayToTopicInfo {
     uint8_t type;
     uint64_t dialogueState;
     DialogueTopic* topic;
-    void* response;
+    BGSDialogueBranch* response;
     int32_t responseIndex;
     uint16_t responseFlags;
     DialogueTopicInfo* topicInfo;
@@ -9650,7 +9659,7 @@ struct ExtraSayToTopicInfo {
     bool started;
     bool enabled;
     uint32_t playbackState;
-    void* voice;
+    NiControllerSequence* voice;
     void* subtitle;
 };
 
@@ -11760,10 +11769,11 @@ float ExtraDataList_GetObjectHealth(void* unused)
 namespace ns_ExtraDataList_SetObjectHealth {
 struct BSExtraDataVtbl;
 
+class BSExtraData;
 struct ExtraObjectHealth
 {
     BSExtraDataVtbl* __vftable; // 0x00
-    void* pNext;               // 0x08
+    BSExtraData* pNext;               // 0x08
     unsigned __int16 usFlags;  // 0x10
     unsigned __int8 cEtype;    // 0x12
     char pad[5];               // 0x13
@@ -12047,7 +12057,7 @@ class BSExtraData {
 public:
     BSExtraData() : next(0), usFlags(0), type(0x9e) {}
     virtual ~BSExtraData() {}
-    void* next;
+    BSExtraData* next;
     unsigned short usFlags;
     unsigned char type;
     char pad14[5];
@@ -12055,7 +12065,7 @@ public:
 class ExtraSoundOutputOverride : public BSExtraData {
 public:
     ExtraSoundOutputOverride() : sound(0) {}
-    void* sound;
+    BGSSoundOutput* sound;
     void* operator new(unsigned __int64 size) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -12065,7 +12075,7 @@ public:
 
 class ExtraDataList {
     char pad0[8];
-    void* BaseExtraList;
+    BSExtraData* BaseExtraList;
     char pad1[0x18];
 public:
     void AddSoundOutputOverrideExtra(BGSSoundOutput* apSound);
@@ -12147,10 +12157,12 @@ void* ExtraDataList_GetCombatStyle(void* a) { void* r = ExtraDataList_GetExtraDa
 namespace ns_ExtraDataList_SetCombatStyle {
 struct BSExtraDataVtbl;
 
+class BSExtraData;
+class TESCombatStyle;
 struct ExtraCombatStyle
 {
     BSExtraDataVtbl* __vftable; // 0x00
-    void* pNext;               // 0x08
+    BSExtraData* pNext;               // 0x08
     unsigned __int16 usFlags;  // 0x10
     unsigned __int8 cEtype;    // 0x12
     char pad[5];               // 0x13

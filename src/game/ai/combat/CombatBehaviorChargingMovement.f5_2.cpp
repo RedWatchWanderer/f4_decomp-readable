@@ -329,6 +329,7 @@ private:
     BGSObjectInstanceT(const BGSObjectInstanceT&);
 };
 // src: PC_PDB_2019 TESForm  (shared/tesforms/tesform.h)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -580,7 +581,7 @@ public:
     bool QInitiallyDisabled() const { return (uiFormFlags >> 0xb & 1) != 0; }
     unsigned int GetFormID() const { return iFormID; }
 
-    void* pSourceFiles;                     // +0x08
+    TESFileArray* pSourceFiles;                     // +0x08
     unsigned int uiFormFlags;               // +0x10
     unsigned int iFormID;                  // +0x14
     unsigned short usInGameFormFlags;       // +0x18

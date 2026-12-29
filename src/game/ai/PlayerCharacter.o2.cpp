@@ -3273,9 +3273,10 @@ Obj* BSTArray_BSTEventSink_PositionPlayerEvent_BSTArrayHeapAllocator_ctor(Obj* s
 // @f4 0x140ed5e60
 namespace ns_BSTArray_ctor_BSTEventSource {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
 };
@@ -3374,9 +3375,10 @@ Obj* BSTArray_TESImageSpaceModifier_BSTArrayHeapAllocator_ctor(Obj* self)
 // @f4 0x140ed5fb0
 namespace ns_BSTArray_TESQuestTarget_BSScrapArrayAllocator_ctor {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
 };

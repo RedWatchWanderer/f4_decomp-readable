@@ -23,12 +23,14 @@ namespace hkAlgorithm
     }
 }
 
+class hkcdPlanarEntityDebugger;
 class hkcdPlanarEntity : public hkReferencedObject
 {
 public:
-    void* m_debugger;   // 10
+    hkcdPlanarEntityDebugger* m_debugger;   // 10
 };
 
+class hkcdPlanarGeometryPlanesCollection;
 class hkcdVertexGeometry : public hkcdPlanarEntity
 {
 public:
@@ -54,7 +56,7 @@ public:
     void weldIdenticalLines();
     void remapLines(const hkArray<int, hkContainerHeapAllocator>& remapTable);
 
-    void* m_planes;                                          // 18
+    hkcdPlanarGeometryPlanesCollection* m_planes;                                          // 18
     hkArray<Vertex, hkContainerHeapAllocator> m_vertices;    // 20
     hkArray<Line, hkContainerHeapAllocator> m_lines;         // 30
     hkArray<Edge, hkContainerHeapAllocator> m_edges;         // 40

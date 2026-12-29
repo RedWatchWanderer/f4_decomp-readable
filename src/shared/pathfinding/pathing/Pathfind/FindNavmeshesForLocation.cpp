@@ -169,6 +169,9 @@ public:
 };
 
 // src: PC_PDB_2019 (layout)
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     TESWorldSpace* GetWorldSpace() const;
@@ -183,9 +186,9 @@ public:
     unsigned char cCellState;   // 0x44
     bool bAutoWaterLoaded;   // 0x45
     bool bCellDetached;   // 0x46
-    void* spExtraList;   // 0x48
-    void* pCellData;   // 0x50
-    void* pCellLand;   // 0x58
+    ExtraDataList* spExtraList;   // 0x48
+    INTERIOR_DATA* pCellData;   // 0x50
+    TESObjectLAND* pCellLand;   // 0x58
     float fWaterHeight;   // 0x60
     NavMeshArray* pNavMeshes;   // 0x68
     BSTArray<void*> ReferencesA;   // 0x70

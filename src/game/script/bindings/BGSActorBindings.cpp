@@ -278,10 +278,11 @@ public:
 
 }
 
+class AIProcess;
 struct Actor
 {
     uint8_t pad00[0x300];
-    void* process;              // 0x300
+    AIProcess* process;              // 0x300
 };
 
 bool AIProcess_SetupSpecialIdle(void* process, Actor* actor, int type, void* idle, bool flag, void* arg) throw();

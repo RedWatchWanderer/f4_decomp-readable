@@ -490,16 +490,18 @@ enum hkbNodeType : unsigned char
 
 
 
+class hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject
 {
 public:
-    void* m_variableBindingSet;        // 0x10
+    hkbVariableBindingSet* m_variableBindingSet;        // 0x10
     void* m_bindingData;               // 0x18
     int m_numBindings;                 // 0x20
     int m_bindingCapacityAndFlags;     // 0x24
     bool m_areBindingsFinalized;       // 0x28
 };
 
+class hkbNodeInfo;
 class hkbNode : public hkbBindable
 {
 public:
@@ -510,7 +512,7 @@ public:
     unsigned short m_id;               // 0x40
     signed char m_cloneState;          // 0x42
     hkbNodeType m_type;                // 0x43
-    void* m_nodeInfo;                  // 0x48
+    hkbNodeInfo* m_nodeInfo;                  // 0x48
 };
 
 class hkbModifier : public hkbNode

@@ -76,9 +76,10 @@ static inline void CopyTransform(NiTransform &dest, const NiTransform &src) {
     dest.m_fScale = src.m_fScale;
 }
 
+class NiCamera;
 struct NiUpdateData {
     float time;
-    void *camera;
+    NiCamera* camera;
     unsigned flags, renderObjects, fadeNodeDepth;
     NiUpdateData() : time(0.0f), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };

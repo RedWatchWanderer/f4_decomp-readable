@@ -662,6 +662,7 @@ namespace ns_EnchantmentItem_ModEnchantments {
 class TESBoundObject;
 
 // src: modding community (form header layout and form type)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -670,7 +671,7 @@ public:
         kEnchantment = 0x18
     };
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

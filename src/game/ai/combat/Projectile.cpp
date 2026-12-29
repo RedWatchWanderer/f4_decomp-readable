@@ -3935,10 +3935,11 @@ void Projectile_RemoveImpacts(void* self);  // Projectile::RemoveImpacts  // src
 void ActorCause_DecRefCount(void* cause);  // ActorCause::DecRefCount  // src: PDB 1.10.155
 
 // src: PDB 1.10.155
+class ActorCause;
 struct Projectile
 {
     char pad0[0x1a0];
-    void* actorCause;       // 0x1a0
+    ActorCause* actorCause;       // 0x1a0
     unsigned shooter;       // 0x1a8
     unsigned desiredTarget; // 0x1ac
 };
@@ -4960,7 +4961,7 @@ struct RefCounted
 
 struct BGSObjectInstance
 {
-    void* pObject;
+    TESForm* pObject;
     RefCounted* reference;
 };
 
@@ -5012,6 +5013,7 @@ struct ProjectileFlags
     uint64_t high : 21;
 };
 
+class TESObjectCELL;
 struct Projectile
 {
     void Do3DLoaded();
@@ -5019,7 +5021,7 @@ struct Projectile
     uint8_t unk08[8];
     uint32_t flags10;
     uint8_t unk14[0xa4];
-    void* queuedReference;
+    TESObjectCELL* queuedReference;
     uint8_t unkc0[0x10];
     float positionX;
     float positionY;
@@ -5275,12 +5277,13 @@ struct RangedWeaponData {
 };
 
 // src: RTTI
+class TESFileArray;
 class TESForm {
 public:
     virtual void UnmappedVirtual000();
 
     enum { kActorReference = 0x41 }; // src: modding community
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFlags;
@@ -6277,15 +6280,16 @@ struct ActorValueSingleton {
     void* healthAV;
 };
 
+class ActorValueInfo;
 struct EffectSetting {
     uint8_t pad0[0x70];
     uint32_t flags70;
     uint8_t pad74[0x58];
     float weightCC;
     uint8_t padD0[8];
-    void* primaryAV;
+    ActorValueInfo* primaryAV;
     uint8_t padE0[0x18];
-    void* secondaryAV;
+    ActorValueInfo* secondaryAV;
     bool IsDetrimental() const { return (flags70 >> 2) & 1; }
 };
 
@@ -6368,6 +6372,7 @@ struct hkRelArrayVertices {
     }
 };
 
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -6375,7 +6380,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 
     __forceinline const class hknpConvexShape* asConvexShape() const
     {
@@ -7152,13 +7157,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery {
     hkFloat32 m_accuracy;                     // 0x68
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;                   // 0x00
     const class hknpShape* m_rootShape;       // 0x08
     const class hknpShape* m_parentShape;     // 0x10
     hknpShapeKeyPath m_shapeKeyPath;          // 0x18
     const hkTransformf* m_shapeToWorld;       // 0x20
-    const void* m_scalingInternals;           // 0x28
+    const hknpShapeKeyMask* m_scalingInternals;           // 0x28
     hkFloat32 m_scaledRadius;                 // 0x30
     hkBool32 m_isScaled;                      // 0x34
     hkUint64 m_pad38;                         // 0x38
@@ -7934,6 +7940,7 @@ class HandleManager;
 
 struct ProjectileCheckLoadedLambda;
 
+class TESObjectCELL;
 class Projectile {
 public:
     uint64_t vtablePtr;
@@ -7941,7 +7948,7 @@ public:
     uint32_t formFlags;
     uint32_t pad14;
     uint64_t fields18[20];
-    void* parentCell;
+    TESObjectCELL* parentCell;
     uint64_t fieldsC0[12];
     uint32_t someState;
     uint32_t pad124;
@@ -8116,12 +8123,13 @@ union ProjectileFlags {
     } bits;
 };
 
+class TESObjectCELL;
 struct Projectile {
     ProjectileVTable* vtable;       // 0x000
     char pad0[0x18];                // 0x008
     RefObj ref;                     // 0x020
     char pad1[0x88];                // 0x028
-    void* pParentCell;                 // 0x0b8
+    TESObjectCELL* pParentCell;                 // 0x0b8
     char pad2[0x60];                // 0x0c0
     unsigned int ImpactsA_iSize;         // 0x120
     char pad3[0x13c];               // 0x124
@@ -8225,6 +8233,7 @@ struct Block64 {
 
 struct ProjectileRemoveLambda;
 
+class TESObjectCELL;
 class Projectile {
 public:
     class Manager {
@@ -8242,7 +8251,7 @@ public:
     uint64_t m_fieldA0;
     uint64_t m_fieldA8;
     uint64_t m_fieldB0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     Block64 m_blk2;
     uint64_t m_field100;
     uint64_t m_field108;
@@ -9594,11 +9603,12 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 class TESBoundObject;
 
 // The base of every form.  src: RTTI (TESForm), modding community (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -9783,10 +9793,11 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // A form; its type sits at 0x1a.  src: PC_PDB_2019 (TESForm layout)
+class TESFileArray;
 class TESForm {
 public:
     void* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -9844,11 +9855,12 @@ public:
 };
 
 // One entry of a container.  src: PC_PDB_2019 (ContainerObject layout)
+class ContainerItemExtra;
 class ContainerObject {
 public:
     int i_count;
     TESBoundObject* pObj;
-    void* pItemExtra;
+    ContainerItemExtra* pItemExtra;
 };
 
 namespace BSContainer {

@@ -441,10 +441,11 @@ struct hknpMotion
     unsigned char m_motionState[124];
 };
 
+class hknpBodyManager;
 class hknpMotionManager
 {
 public:
-    void* m_bodyManager;
+    hknpBodyManager* m_bodyManager;
     hkArray<hknpMotion, hkContainerHeapAllocator> m_motions;
     hkBool m_motionBufferIsUserOwned;
 

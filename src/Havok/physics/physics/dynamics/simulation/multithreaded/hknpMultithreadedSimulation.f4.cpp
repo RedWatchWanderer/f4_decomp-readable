@@ -638,12 +638,13 @@ public:
     hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
 };
 
+class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
     hknpSimulationThreadContext* getThreadContext();
 
-    void* m_taskGraph;
+    hkTaskGraph* m_taskGraph;
     int m_numCpuThreads;
     int m_numSpuThreads;
 };
@@ -1187,12 +1188,13 @@ public:
     hknpGrid<hkBlockStreamBase::LinkedRange>* m_cacheRangeGrid;
 };
 
+class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
     hknpSimulationThreadContext* getThreadContext();
 
-    void* m_taskGraph;
+    hkTaskGraph* m_taskGraph;
     int m_numCpuThreads;
     int m_numSpuThreads;
 };
@@ -1935,13 +1937,14 @@ public:
     hkBlockStreamBase::LinkedRange m_cacheRange;
 };
 
+class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
     hknpSimulationThreadContext* getThreadContext();
     __forceinline int getNumThreads() const { return m_numCpuThreads + m_numSpuThreads; }
 
-    void* m_taskGraph;
+    hkTaskGraph* m_taskGraph;
     int m_numCpuThreads;
     int m_numSpuThreads;
 };

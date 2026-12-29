@@ -116,6 +116,8 @@ public:
 };
 
 // src: PDB 1.10.155 (the reference: bases, members at their offsets, the methods with their parameters; size 0x110)
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -297,8 +299,8 @@ public:
         unk098, unk0a0, unk0a8, unk0b0;
     TESObjectCELL* pParentCell;   // 0xb8
     OBJ_REFR data;                // 0xc0
-    void* pLoadedData;            // 0xf0
-    void* pInventoryList;         // 0xf8
+    LOADED_REF_DATA* pLoadedData;            // 0xf0
+    BGSInventoryList* pInventoryList;         // 0xf8
     void* spExtraList;            // 0x100
     unsigned short usRefScale;    // 0x108
     unsigned char eModelState;    // 0x10a

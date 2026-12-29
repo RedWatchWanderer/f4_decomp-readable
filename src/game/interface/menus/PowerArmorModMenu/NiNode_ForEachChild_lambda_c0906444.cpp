@@ -107,6 +107,8 @@ public:
     static BGSMod::Attachment::Mod* GetModFromID(uint32_t auiID);
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET
 {
 public:
@@ -125,8 +127,8 @@ public:
     uint32_t uiRefCount;
     uint32_t unk0C;
     BSFixedString kName;
-    void* pControllers;
-    void* pExtraData;
+    NiTimeController* pControllers;
+    NiExtraDataContainer* pExtraData;
 };
 
 class NiAVObject : public NiObjectNET

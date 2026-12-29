@@ -2099,12 +2099,14 @@ struct XPChangeOptional {
 };
 
 // A HUD notification as it is queued.  src: PDB 1.10.155
+class BGSQuestObjective;
+class MapMarkerData;
 struct HUDNotificationEvent {
     void* MessageType;               // +0x00  BSFixedString
     void* MessageTitle;              // +0x08  BSFixedStringCS
     TESQuest* pQuest;                // +0x10
-    void* pObjective;                // +0x18  BGSQuestObjective
-    const void* pMarkerData;         // +0x20  MapMarkerData
+    BGSQuestObjective* pObjective;                // +0x18  BGSQuestObjective
+    const MapMarkerData* pMarkerData;         // +0x20  MapMarkerData
     XPChangeOptional XPChange;       // +0x28
     bool SuppressNotification;       // +0x38
 };

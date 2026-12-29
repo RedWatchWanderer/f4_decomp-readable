@@ -1066,6 +1066,7 @@ public:
 };
 
 // src: PC_PDB_2019
+class hkpConstraintData;
 class hknpConstraint
 {
 public:
@@ -1078,7 +1079,7 @@ public:
 
     hknpBodyId m_bodyIdA;
     hknpBodyId m_bodyIdB;
-    void* m_data;
+    hkpConstraintData* m_data;
     hknpConstraintId m_id;
     hknpImmediateConstraintId m_immediateId;
     hkFlags<FlagsEnum, unsigned char> m_flags;

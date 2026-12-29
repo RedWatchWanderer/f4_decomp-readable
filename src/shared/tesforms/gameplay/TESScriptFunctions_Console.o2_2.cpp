@@ -2132,6 +2132,7 @@ struct FORM_ENUM_STRING
 
 extern FORM_ENUM_STRING formEnumString[];
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -2200,7 +2201,7 @@ public:
     virtual void GetFormEditorIDLength() = 0;
     virtual const char* GetFormEditorID() const = 0;
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -4256,10 +4257,11 @@ unsigned int BSTArray_BSTriShape_BSScrapArrayAllocator_Add(Object* apThis, Arg1*
 // @f4 0x14054d8f0
 namespace ns_BSTArray_ForceReloadLoadingTask_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };
@@ -4370,10 +4372,11 @@ struct ObjectPointer
     }
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     ObjectPointer* entries;
     uint32_t capacity;
 };

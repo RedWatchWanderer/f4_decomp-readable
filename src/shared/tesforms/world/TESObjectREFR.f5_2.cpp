@@ -150,10 +150,11 @@ struct NiAVObject : NiObjectNET
     char transform[0x6c];
     float scale;
 };
+class NiCamera;
 struct NiUpdateData
 {
     float time;
-    void* camera;
+    NiCamera* camera;
     unsigned flags, renderObjects, fadeNodeDepth;
     NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };

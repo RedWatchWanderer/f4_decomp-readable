@@ -769,8 +769,8 @@ public:
 };
 class SoundMessageList {
 public:
-  void *head;
-  void *tail;
+  BSSoundMessage* head;
+  BSSoundMessage* tail;
   void AddTail(BSSoundMessage *apMsg);
   bool IsEmpty() const { return !head && !tail; }
 };
@@ -947,8 +947,8 @@ public:
 };
 class SoundMessageList {
 public:
-  void *head;
-  void *tail;
+  BSSoundMessage* head;
+  BSSoundMessage* tail;
   void AddTail(BSSoundMessage *apMsg);
 };
 extern BSSpinLock MessageSpinLock;
@@ -1110,8 +1110,8 @@ private:
     float position[3];
     CategoryPayload payload;
     NiAVObject* target;
-    void* callback;
-    void* callbackData;
+    BSSoundMessage* callback;
+    BSSoundMessage* callbackData;
     unsigned int delay;
     unsigned int type;
 };
@@ -3466,11 +3466,12 @@ namespace BSCRC32 {
 }
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
 
-    void* pScrapHeap;       // 00
+    ScrapHeap* pScrapHeap;       // 00
     void* pBuffer;          // 08
     unsigned int uiCapacity;// 10
 };
@@ -3929,6 +3930,8 @@ public:
 };
 
 
+class BSSoundMessage;
+class BSAudioDataSrcBase;
 class BSGameSound {
 public:
     virtual ~BSGameSound();
@@ -3944,9 +3947,9 @@ public:
     uint32_t fileId1;
     uint32_t fileId2;
     uint32_t fileId3;
-    void* pQueuedMessagesHead;
-    void* pQueuedMessagesTail;
-    void* spSource;
+    BSSoundMessage* pQueuedMessagesHead;
+    BSSoundMessage* pQueuedMessagesTail;
+    BSAudioDataSrcBase* spSource;
     const BSISoundCategory* pCategory;
     const BSISoundOutputModel* pOutputModel;
     const BSIAudioEffectChain* pEffectChain;

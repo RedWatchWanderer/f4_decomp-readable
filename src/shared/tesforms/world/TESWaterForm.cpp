@@ -638,6 +638,8 @@ void TESWaterForm_InitializeData(Object* object)
 
 // @f4 0x140489ef0
 namespace ns_TESWaterForm_Load {
+class BSFile;
+class TESObjectCELL;
 class TESFile
 {
 public:
@@ -645,8 +647,8 @@ public:
     TESFile* parent;
     unsigned char threadFileMap[0x30];
     void* pageCache;
-    void* lockedFile;
-    void* file;
+    BSFile* lockedFile;
+    BSFile* file;
     void* formUserDataBits;
     void* formVersionBits;
     void* formIDBits;
@@ -656,7 +658,7 @@ public:
     uint32_t bufferCapacity;
     uint32_t firstCellOffset;
     uint32_t currentCellOffset;
-    void* currentCell;
+    TESObjectCELL* currentCell;
     uint32_t currentReferenceOffset;
     uint32_t formType;
     uint32_t formSize;
@@ -993,12 +995,13 @@ namespace ns_TESWaterForm_InitItemImpl {
 struct PluginFile;
 struct SoundDescriptor;
 
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formId;
     uint16_t loadOrder;

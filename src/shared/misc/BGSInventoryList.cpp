@@ -3224,8 +3224,9 @@ enum ForEachResult {
 
 // One entry of an inventory list: the stored object and the data that follows it.
 // src: PDB 1.10.155
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;    // +0x00
+    TESBoundObject* pObject;    // +0x00
     char pad08[8];    // +0x08
 };
 
@@ -4861,10 +4862,11 @@ uint32_t BSTEventSinkBGSInventoryListEvent_EventPtrArray::BSTArray_Add_BGSInvent
 // @f4 0x1401b0680
 namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

@@ -154,10 +154,11 @@ class TESObjectWEAP;
 template <class T> struct BGSObjectInstanceT : BGSObjectInstance {
     BGSObjectInstanceT() : BGSObjectInstance(0,0) {}
 };
+class AIProcess;
 class Actor : public TESObjectREFR {
 public:
     char actorState[0x300 - 0xe8];
-    void *pCurrentProcess;
+    AIProcess* pCurrentProcess;
     BGSEquipIndex GetWeaponEquipIndex(const BGSObjectInstanceT<TESObjectWEAP> &) const;
     BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex) const;
 };
@@ -183,10 +184,11 @@ public:
 };
 struct IPackageData { virtual ~IPackageData(); unsigned flags; PackageTarget *target; };
 struct BGSPackageDataTarget : IAITarget, IPackageData {};
+class BGSProcedureTravelExecState;
 struct BGSProcedureUseWeaponExecState {
     void *vtable, *sink;
     const IAIWorldLocation *pLocation, *pTargetLocation;
-    void *pTravelExecState;
+    BGSProcedureTravelExecState* pTravelExecState;
     TESForm *pWeaponObject;
     int uiWeaponType;
     ObjectHandle actorHandle, attackTarget;

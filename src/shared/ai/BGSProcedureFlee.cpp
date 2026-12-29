@@ -1230,12 +1230,15 @@ struct FleeStatus {
 };
 
 // The execution state of the flee procedure.  src: RTTI (vtable)
+class IAIWorldLocation;
+class BGSProcedureTravelExecState;
+class BSPathingRequest;
 class BGSProcedureFleeExecState {
 public:
     const void* dispatch;                 // 0x00
-    void* path;                           // 0x08
-    void* target;                         // 0x10
-    void* controller;                     // 0x18
+    IAIWorldLocation* path;                           // 0x08
+    BGSProcedureTravelExecState* target;                         // 0x10
+    BSPathingRequest* controller;                     // 0x18
     InitialPosition initialPosition;      // 0x20
     float maximumDistance;                // 0x2C
     float minimumDistance;                // 0x30
@@ -1848,7 +1851,7 @@ class CustomActorPackageData
 public:
     void* m_vtable;                     // 00 (ActorPackageData)
     BGSPackageDataList PackageData;     // 08
-    void* pProcedureExecState;          // 20
+    IProcedureTreeExecState* pProcedureExecState;          // 20
 };
 
 // src: RTTI (IAIWorldLocation)
@@ -2403,12 +2406,15 @@ public:
 
 };
 
+class IAIWorldLocation;
+class BGSProcedureTravelExecState;
+class BSPathingRequest;
 class BGSProcedureFleeExecState {
 public:
     uint64_t vtable;
-    const void* pLocation;
-    void* pTravelExecState;
-    void* spRequest;
+    const IAIWorldLocation* pLocation;
+    BGSProcedureTravelExecState* pTravelExecState;
+    BSPathingRequest* spRequest;
     float pFleePoint[3];
     float fFleeDist;
     float fFleeDestinationRadius;
@@ -2507,13 +2513,14 @@ struct BSHandleRefObject {
 };
 
 // src: RTTI for the class name. The intervening reference fields are provisional.
+class TESFileArray;
 struct TESObjectREFR {
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
     bool IsExcluded() const { return (formFlags >> 14) & 1; }
     bool IsInitiallyDisabled() const { return (formFlags >> 11) & 1; }
 
     void* formVtable;
-    void* formSource;
+    TESFileArray* formSource;
     uint32_t formFlags;
     uint32_t formID;
     uint64_t formMetadata;

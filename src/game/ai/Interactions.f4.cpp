@@ -493,10 +493,11 @@ public:
     }
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formID;
     char formState[8];
@@ -1615,6 +1616,9 @@ struct OBJ_REFR
     TESBoundObject* pObjectReference;   // +20 guess
 };
 
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -1630,9 +1634,9 @@ public:
 
     TESObjectCELL* pParentCell;   // +B8
     OBJ_REFR data;                // +C0
-    void* pLoadedData;            // +F0 (LOADED_REF_DATA*)
-    void* pInventoryList;         // +F8 (BGSInventoryList*)
-    void* spExtraList;            // +100 (BSTSmartPointer<ExtraDataList>)
+    LOADED_REF_DATA* pLoadedData;            // +F0 (LOADED_REF_DATA*)
+    BGSInventoryList* pInventoryList;         // +F8 (BGSInventoryList*)
+    ExtraDataList* spExtraList;            // +100 (BSTSmartPointer<ExtraDataList>)
     unsigned short usRefScale;    // +108
     unsigned char eModelState;    // +10A
     bool bPredestroyed;           // +10B
@@ -1662,6 +1666,7 @@ public:
 
 class NiNode;
 
+class NiTimeController;
 class NiAVObject
 {
 public:
@@ -1669,7 +1674,7 @@ public:
 
     void* pName;                // +08 guess (NiObjectNET)
     void* pControllers;         // +10 guess (NiObjectNET)
-    void* pExtra;               // +18 guess (NiObjectNET)
+    NiTimeController* pExtra;               // +18 guess (NiObjectNET)
     uint64_t uiUnknown20;       // meaning unknown (NiObjectNET)
     NiNode* m_pkParent;         // +28
     NiTransform m_kLocal;       // +30

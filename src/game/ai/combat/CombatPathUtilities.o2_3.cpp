@@ -384,13 +384,14 @@ private:
     uint8_t coveredPathState[0x6c];
 };
 
+class CombatPathingRequest;
 class CombatPathRequestWeightedMultiGoal
 {
 public:
     CombatPathRequestWeightedMultiGoal() throw() { CombatPathRequestWeightedMultiGoal_ctor(this); }
 
 private:
-    void* goalSource;
+    CombatPathingRequest* goalSource;
     void* filter;
     void* searchContext;
     void* result;
@@ -592,12 +593,13 @@ class CombatPathingGoalPolicyRetreat : public CombatPathingGoalPolicy {
 public:
     CombatPathingGoalPolicyRetreat() : Location(NiPoint3_ZERO), fMinDistance(0) {}
 };
+class CombatNavmeshSearch;
 class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard()
         : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
           bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
-    void* pState;
+    CombatNavmeshSearch* pState;
     CombatPathingRequest* pRequest;
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
@@ -1711,7 +1713,7 @@ public:
     CombatPathController() : path(0) {}
     virtual ~CombatPathController();
 
-    void* path;
+    CombatPathController* path;
 };
 
 // Moves a combat actor toward its target.  src: RTTI (vtable name); layout src: reasoned

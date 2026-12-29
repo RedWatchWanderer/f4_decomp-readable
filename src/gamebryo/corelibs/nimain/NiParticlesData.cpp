@@ -230,20 +230,22 @@ struct NiBound {
     }
 };
 
+class NiQuaternion;
+class NiColorA;
 struct NiParticlesData : NiObject {
     bool m_bIsOldRotatingParticlesObject;
     uint16_t m_usVertices;
     uint16_t m_usActive;
     uint8_t pad16[10];
     NiBound m_kBound;
-    void* m_pkRotations;
-    void* pPositions;
-    void* pColors;
+    NiQuaternion* m_pkRotations;
+    NiPoint3* pPositions;
+    NiColorA* pColors;
     float* m_pfRadii;
     float* m_pfSizes;
     float* m_pfRotationAngles;
-    void* m_pkRotationAxes;
-    void* m_pkSubTextureOffsets;
+    NiPoint3* m_pkRotationAxes;
+    NiColorA* m_pkSubTextureOffsets;
     uint8_t* m_pucTextureIndices;
     uint32_t m_uiSubTextureOffsetCount;
     float fAspectRatio;
@@ -284,6 +286,9 @@ NiParticlesData::NiParticlesData(uint16_t usVertices)
 namespace ns_NiParticlesData_ctor {
 struct Object2;
 
+class NiQuaternion;
+class NiPoint3;
+class NiColorA;
 struct NiParticlesData {
     void* vtable;
     uint64_t refCount;
@@ -296,14 +301,14 @@ struct NiParticlesData {
     float boundY;
     float boundZ;
     float boundRadius;
-    void* m_pkRotations;
-    void* pPositions;
-    void* pColors;
+    NiQuaternion* m_pkRotations;
+    NiPoint3* pPositions;
+    NiColorA* pColors;
     float* m_pfRadii;
     float* m_pfSizes;
     float* m_pfRotationAngles;
-    void* m_pkRotationAxes;
-    void* m_pkSubTextureOffsets;
+    NiPoint3* m_pkRotationAxes;
+    NiColorA* m_pkSubTextureOffsets;
     uint8_t* m_pucTextureIndices;
     uint32_t m_uiSubTextureOffsetCount;
     float fAspectRatio;

@@ -23,28 +23,31 @@ public:
     long uiRefCount;
 };
 
+class TESFileArray;
+class TESObjectCELL;
 class TESObjectREFR {
 public:
     void IncRefCount() { handleRefObject.IncRefCount(); }
     void DecRefCount() { handleRefObject.DecRefCount(); }
 
     void* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint32_t formState;
     BSHandleRefObject handleRefObject;
     char referenceData[0x88];
-    void* cell;
+    TESObjectCELL* cell;
     Point rotation;
     float rotationPadding;
     Point position;
 };
 
+class AIProcess;
 class Actor : public TESObjectREFR {
 public:
     uint8_t actorData[0x300 - sizeof(TESObjectREFR)];
-    void* process;
+    AIProcess* process;
 };
 
 template <class T>
@@ -132,12 +135,13 @@ struct PathRequest {
     }
 };
 // src: PC_PDB_2019
+class TESIdleForm;
 class BGSProcedureUseIdleMarkerExecState {
     void* procedureTable;
     void* eventTable;
     bool newPackage;
     BSPointerHandle<TESObjectREFR> actorHandle, targetHandle;
-    void* currentIdle;
+    TESIdleForm* currentIdle;
     int idleNumber;
     PathRequest* request;
 protected:

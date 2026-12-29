@@ -421,12 +421,13 @@ struct BGSProcessContext
 };
 
 // src: PDB 1.10.155
+class BSPathingRequest;
 struct BGSProcedureSitSleepExecState
 {
     void* __vftable;
     IAITarget* pFurniture;
     BGSProcedureActivateExecState* pActivateExecState;
-    void* spPathRequest;
+    BSPathingRequest* spPathRequest;
     bool bSleep;
     bool bIgnoreReservations;
 };
@@ -1490,7 +1491,7 @@ class CustomActorPackageData
 public:
     void* m_vtable;                     // 00 (ActorPackageData)
     BGSPackageDataList PackageData;     // 08
-    void* pProcedureExecState;          // 20
+    IProcedureTreeExecState* pProcedureExecState;          // 20
 };
 
 class TESBoundObject : public TESForm
@@ -1662,7 +1663,7 @@ class CustomActorPackageData
 public:
     void* m_vtable;                     // 00 (ActorPackageData)
     BGSPackageDataList PackageData;     // 08
-    void* pProcedureExecState;          // 20
+    IProcedureTreeExecState* pProcedureExecState;          // 20
 };
 
 
@@ -1831,10 +1832,11 @@ namespace ns_BGSProcedureSitSleepExecState_InitLoadGame {
 __int64 BGSProcedureSitSleepExecState_SetExternalTarget(void*, void*);
 
 // src: RTTI
+class IAITarget;
 class BGSProcedureSitSleepExecState
 {
 public:
-    void* pFurniture;
+    IAITarget* pFurniture;
 
     virtual __int64 InitLoadGame();
 };

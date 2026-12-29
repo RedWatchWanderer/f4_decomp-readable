@@ -1185,6 +1185,7 @@ public:
     void SetAllowDeathForce(bool abAllow);
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -1329,7 +1330,7 @@ public:
     virtual void Unk_8A();
     virtual void Unk_8B();
     virtual NiAVObject* Get3D() const;
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -2009,6 +2010,7 @@ public:
     void SetAllowDeathForce(bool abAllow);
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -2153,7 +2155,7 @@ public:
     virtual void Unk_8A();
     virtual void Unk_8B();
     virtual NiAVObject* Get3D() const;
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -2436,6 +2438,7 @@ struct BGSActionDataStrings
     BSFixedString strTargetAnimEvent;  // 30
 };
 
+class TESIdleForm;
 class BGSActionData : public ActionInput, public BGSActionDataStrings
 {
 public:
@@ -2447,8 +2450,8 @@ public:
     virtual ~BGSActionData() {}
 
     uint32_t uiFlags;        // 38
-    void* pSequence;         // 40
-    void* pSequenceData;     // 48
+    TESIdleForm* pSequence;         // 40
+    TESIdleForm* pSequenceData;     // 48
 };
 
 class TESActionData : public BGSActionData
@@ -2903,12 +2906,13 @@ public:
     BSPointerHandle<TESObjectREFR> hTargetRef;  // +14 guess: the reference being interacted with
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* SourceFiles;  // +08 a TESFileContainer, not used here
+    TESFileArray* SourceFiles;  // +08 a TESFileContainer, not used here
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -3485,6 +3489,7 @@ extern BSPointerHandleManagerEntry BSPointerHandleManager_BSUntypedPointerHandle
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
 // slot number)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -3509,7 +3514,7 @@ public:
     virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
     virtual void Virtual49();
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18

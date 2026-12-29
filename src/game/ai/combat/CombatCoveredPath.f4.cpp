@@ -465,16 +465,16 @@ public:
     virtual ~CombatPathBuilderCovered();
 
     // stand-ins for the builder state (0x80 in all)
-    void* pRequest;             // 08
-    void* pSolution;            // 10
+    CombatPathingRequest* pRequest;             // 08
+    BSPathingSolution* pSolution;            // 10
     void* pGoalPolicy;          // 18
     void* pSearchPolicy;        // 20
-    void* pPathingContext;      // 28
+    BSNavmeshInfo* pPathingContext;      // 28
     void* pNodeArray;           // 30
-    void* pAvoidNodes;          // 38
+    BSPathingCell* pAvoidNodes;          // 38
     void* pCoverData;           // 40
     void* pCoverEdges;          // 48
-    void* pCoverTarget;         // 50
+    CombatNavmeshSearch* pCoverTarget;         // 50
     void* pCoverLocation;       // 58
     void* pDebugInfo;           // 60
     uint64_t uiState;           // 68
@@ -1065,12 +1065,13 @@ struct __declspec(align(8)) NodeInfo {
     uint8_t ucFlags;
 };
 
+class BSNavmesh;
 class CombatNavmeshSearchNode {
 public:
     CombatNavmeshSearchNode(const CombatNavmeshSearchNode& arSource)
         : pNavmesh(arSource.pNavmesh), usTriangle(arSource.usTriangle), Position(arSource.Position), Info(arSource.Info) {}
 
-    void* pNavmesh;
+    BSNavmesh* pNavmesh;
     uint16_t usTriangle;
     NodePosition Position;
     NodeInfo Info;
@@ -1397,8 +1398,8 @@ public:
 
     void Setup(CombatNavmeshSearch* apSearch);
 
-    void* pTarget;
-    void* pRequestOwner;
+    CombatNavmeshSearch* pTarget;
+    CombatPathingRequest* pRequestOwner;
     unsigned short usRequestFlags;
     bool bAllowPartial;
     bool bIgnoreTarget;
@@ -1480,7 +1481,7 @@ public:
 
     void Setup(CombatNavmeshSearch* apSearch);
 
-    void* pGoal;
+    CombatNavmeshSearch* pGoal;
     float kGoalData[8];
 };
 
@@ -1491,8 +1492,8 @@ public:
 
     void Setup(CombatNavmeshSearch* apSearch);
 
-    void* pTarget;
-    void* pRequestOwner;
+    CombatNavmeshSearch* pTarget;
+    CombatPathingRequest* pRequestOwner;
     unsigned short usRequestFlags;
     bool bAllowPartial;
     bool bIgnoreTarget;

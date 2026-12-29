@@ -183,12 +183,13 @@ struct Stream
     LinkWriter* writer;
 };
 
+class NiBoolData;
 struct NiBoolInterpolator
 {
     void* vtable;
     uint64_t interpolatorState[2];
     bool value;
-    const void* data;
+    const NiBoolData* data;
 
     void SaveBinary(Stream* stream);
 };
@@ -402,12 +403,13 @@ uint64_t * NiBoolInterpolator_ctor_NiBoolData(uint64_t *self,int64_t pkBoolData)
 // @f4 0x141c341c0
 namespace ns_NiBoolInterpolator_ctor_bool {
 // The derived interpolator built here.  src: RTTI
+class NiBoolData;
 struct NiBoolInterpolator {
     void* vtable;        // +0x00
     char pad08[0x10];
     uint8_t value;       // +0x18
     char pad19[7];
-    void* m_spBoolData_m_pObject;       // +0x20
+    NiBoolData* m_spBoolData_m_pObject;       // +0x20
     uint32_t m_uiLastIdx;    // +0x28
     char pad2c[4];
 };

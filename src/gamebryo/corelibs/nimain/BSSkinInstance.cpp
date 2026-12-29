@@ -30,6 +30,8 @@
 // @f4 0x141bb25f0
 namespace ns_BSSkin_BoneData_LoadBinary {
 
+class NiSearchPath;
+class BSFixedString;
 class NiStream {
 public:
     virtual ~NiStream();
@@ -131,7 +133,7 @@ public:
     void* pUnknown2F8;
     void* pUnknown300;
     void* pUnknown308;
-    void* pUnknown310;
+    NiSearchPath* pUnknown310;
     void* pUnknown318;
     void* pUnknown320;
     void* pUnknown328;
@@ -145,7 +147,7 @@ public:
     void* pUnknown368;
     void* pUnknown370;
     void* pUnknown378;
-    void* pUnknown380;
+    BSFixedString* pUnknown380;
     void* pUnknown388;
     void* pUnknown390;
     NiBinaryStream* m_pkIstr;
@@ -1592,6 +1594,7 @@ namespace ns_BSSkin_Instance_MakeBonesReal {
 class NiNode;
 
 
+class NiCollisionObject;
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -1600,7 +1603,7 @@ public:
     NiTransform world;
     NiTransform previousWorld;
     float worldBound[4];
-    void* collisionObject;
+    NiCollisionObject* collisionObject;
     uint64_t flags;
     uint64_t uiUserData;
     uint64_t unk118;
@@ -1820,16 +1823,19 @@ void BSSkin_Instance_SetNumBones(Object* apThis, unsigned int auiArg1)
 
 // @f4 0x141bb38b0
 namespace ns_BSSkin_Instance_PostCopy {
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 struct NiAVObject : NiObject {
   const char *name;
-  void *controllers;
-  void *extraData;
+  NiTimeController* controllers;
+  NiExtraDataContainer* extraData;
   NiAVObject *parent;
   NiTransform local;
   NiTransform world;
   float worldBound[4];
   NiTransform previousWorld;
-  void *collisionObject;
+  NiCollisionObject* collisionObject;
   unsigned __int64 flags;
   size_t userData;
   float fadeAmount;

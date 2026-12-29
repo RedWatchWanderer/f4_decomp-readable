@@ -232,6 +232,8 @@ struct Object4;
 struct Object5;
 struct Object6;
 
+class BSPathingSolution;
+class ScrapHeap;
 struct BSPathBuilder
 {
     BSPathBuilder(Object2* aspRequest, Object4* aspSolution);
@@ -985,10 +987,11 @@ tryCurrent:
 
 // @f4 0x1425253f0
 namespace ns_BSPathBuilder_GetEndLocation {
+class MovementMessage;
 class BSVirtualPathingNode {
 public:
   BSPathingLocation Location;
-  void *spActionAtNode;
+  MovementMessage* spActionAtNode;
 };
 template <class T, unsigned N> struct NodeArrayStorage {
   unsigned capacity;
@@ -1016,12 +1019,13 @@ extern PathLog *BSPathingRequest_GetPathBuilderTracker(BSPathingRequest *);
 extern PathLog *BSTSingletonImplicit_NullPathBuilderTracker_QInstance();
 extern void IPathBuilderTracker_Message(PathLog *, const char *, ...);
 extern unsigned BSPathingSolution_GetVirtualPathingNodeIndex(BSPathingSolution *, BSVirtualPathingNode *);
+class ScrapHeap;
 class BSPathBuilder {
   void *interfaceTable;
   BSPathingLocation StartLocation;
   BSPathingRequest *spRequest;
   BSPathingSolution *spSolution;
-  void *pScrapHeap;
+  ScrapHeap* pScrapHeap;
   bool bPathUpdate;
 
   PathLog *log() const {
@@ -1444,9 +1448,10 @@ struct Unknown_Location {
 };
 
 // src: PC_PDB_2019 BSVirtualPathingNode
+class MovementMessage;
 struct BSVirtualPathingNode {
     Unknown_Location Location;
-    void* spActionAtNode;
+    MovementMessage* spActionAtNode;
 };
 
 // A BSTSmallArray<BSVirtualPathingNode, 2>.
@@ -3740,10 +3745,11 @@ struct Elem
     uint32_t a, b, c, d;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     Elem* data;       // 0x08
     uint32_t capacity;          // 0x10
 };

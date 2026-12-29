@@ -377,6 +377,8 @@ struct WaveData
     tWAVEFORMATEX Format;
 };
 
+class BSISoundCategory;
+class BSIAudioEffectChain;
 class BSGameSound
 {
 public:
@@ -391,9 +393,9 @@ public:
     uint32_t File[4];
     void* QueuedMessages[2];
     WaveData* pSource;
-    const void* pCategory;
+    const BSISoundCategory* pCategory;
     BSISoundOutputModel* pOutputModel;
-    const void* pEffectChain;
+    const BSIAudioEffectChain* pEffectChain;
     uint64_t uiLastPositionSetTime;
     uint32_t uiSoundID;
     uint32_t uiSoundTypeFlags;
@@ -447,6 +449,7 @@ struct X3DAUDIO_DSP_SETTINGS
 };
 #pragma pack(pop)
 
+class BSXAudio2StreamState;
 class BSXAudio2GameSound : public BSGameSound, public IXAudio2VoiceCallback, public BSTEventSink<BSXAudio2StreamEvent>
 {
 private:
@@ -459,7 +462,7 @@ public:
     uint8_t Emitter[0x80];
     uint8_t Cone[0x24];
     IXAudio2SourceVoice* pSourceVoice;
-    void* spStreamState;
+    BSXAudio2StreamState* spStreamState;
 };
 
 // src: PC_PDB_2019 0x141afd0b0

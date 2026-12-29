@@ -49,6 +49,7 @@ public:
 };
 
 // src: PC_PDB_2019 NiControllerSequence (fields at their PDB offsets)
+class NiControllerManager;
 class NiControllerSequence
 {
 public:
@@ -68,7 +69,7 @@ public:
     float m_fWeightedLastTime;
     float m_fLastScaledTime;
     unsigned char pad_005c[4];
-    void* m_pkOwner;
+    NiControllerManager* m_pkOwner;
     AnimState m_eState;
     float m_fOffset;
     float m_fStartTime;

@@ -122,6 +122,7 @@ void hknpBSWorld_markForRead(hknpBSWorld* apWorld);
 void hknpBSWorld_unmarkForRead(hknpBSWorld* apWorld);
 void hknpBSWorld_unmarkForWrite(hknpBSWorld* apWorld);
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -140,7 +141,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_unk28;
 };
 

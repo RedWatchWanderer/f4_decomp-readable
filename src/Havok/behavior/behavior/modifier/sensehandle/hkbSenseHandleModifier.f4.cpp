@@ -126,13 +126,14 @@ public:
     int m_capacityAndFlags;
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
     HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 class hkLocalFrame;
@@ -217,11 +218,13 @@ public:
   virtual ~hkbModifier();
   hkbModifier(const hkbModifier &mod) : hkbNode(mod), m_enable(mod.m_enable) {}
 };
+class hkLocalFrame;
+class hkbCharacter;
 class hkbHandle : public hkReferencedObject {
 public:
-  void *m_frame;
+  hkLocalFrame* m_frame;
   hkRefPtr<hkReferencedObject> m_rigidBody;
-  void *m_character;
+  hkbCharacter* m_character;
   short m_animationBoneIndex;
   virtual ~hkbHandle();
 };
@@ -690,9 +693,10 @@ public:
 struct hkbContext {
   hkbCharacter *m_character;
 };
+class hkLocalFrame;
 class hkbHandle : public hkReferencedObject {
 public:
-  void *m_frame;
+  hkLocalFrame* m_frame;
   hkRefPtr<hkReferencedObject> m_rigidBody;
   hkbCharacter *m_character;
   short m_animationBoneIndex;
@@ -703,6 +707,7 @@ public:
     m_animationBoneIndex = other.m_animationBoneIndex;
   }
 };
+class hkLocalFrameGroup;
 class hkbClosestLocalFrameCollector {
 public:
   hkbClosestLocalFrameCollector(const char *);
@@ -713,7 +718,7 @@ public:
   hkbHandle m_defaultHandle;
   float m_minDistance;
   const char *m_localFrameName;
-  void *m_group;
+  hkLocalFrameGroup* m_group;
   void setMinimumDistance(float);
 };
 class hkbSenseHandleModifier {

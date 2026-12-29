@@ -732,13 +732,14 @@ public:
 extern "C" void hkVariantDataUtil_setPointer(void* a, void* b, void* address, bool flag);
 
 // src: PC_PDB_2019 0x1417d9390
+class hkDataWorldNative;
 class hkDataArrayNative {
 public:
     virtual void setObject(int index, hkDataObjectImpl* val);
 
 private:
     void* unk08;
-    void* m_world;
+    hkDataWorldNative* m_world;
     void* m_address;
     int m_arraySize;
     int m_elementStride;
@@ -1551,11 +1552,12 @@ public:
     char m_bool;
 };
 
+class hkClass;
 class hkClassAccessor
 {
 public:
     void* m_object;
-    const void* m_class;
+    const hkClass* m_class;
 };
 
 class hkDataObject_Value
@@ -1824,6 +1826,7 @@ class hkClassNameRegistry;
 struct _hkDataObject_MemberHandle;
 
 // src: Havok (hkClassMember)
+class hkClassEnum;
 class hkClassMember
 {
 public:
@@ -1837,7 +1840,7 @@ public:
 
     const char* m_name;             // 00
     const hkClass* m_class;         // 08
-    const void* m_enum;             // 10
+    const hkClassEnum* m_enum;             // 10
     unsigned char m_type;           // 18
 };
 
@@ -1981,17 +1984,19 @@ public:
     int m_count;
 };
 
+class hkDataWorldNative;
+class hkClass;
 class hkDataArrayNative : public hkDataArrayImpl
 {
 public:
     virtual hkResult asStridedBasicArray(hkStridedBasicArray& arrOut);
-    void* m_world;
+    hkDataWorldNative* m_world;
     void* m_address;
     int m_arraySize;
     int m_elementStride;
     hkClassMember::Type m_nativeType;
     hkClassMember::Type m_nativeSubType;
-    const void* m_class;
+    const hkClass* m_class;
     void* m_dataType;
     int m_tupleCount;
     void* m_arrayObject;
@@ -3399,16 +3404,18 @@ public:
     void* m_owner;
 };
 
+class hkDataWorldNative;
+class hkClass;
 class hkDataArrayNative : public hkDataArrayImpl
 {
 public:
-    void* m_world;
+    hkDataWorldNative* m_world;
     void* m_address;
     int m_arraySize;
     int m_elementStride;
     hkClassMember::Type m_nativeType;
     hkClassMember::Type m_nativeSubType;
-    const void* m_class;
+    const hkClass* m_class;
     void* m_dataType;
     int m_tupleCount;
     void* m_arrayObject;

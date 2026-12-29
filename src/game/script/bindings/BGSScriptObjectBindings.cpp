@@ -6850,6 +6850,7 @@ bool BSScript_NativeFunction2_HasStub_Object_bool(const void *object) {
 
 // @f4 0x1413e36e0
 namespace ns_BSScript_NativeFunction2_HasStub_Object_bool_TESObjectREFR_BSFixedString {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction2_HasStub_Object_bool_TESObjectREFR_BSFixedString();
@@ -6857,7 +6858,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction2_HasStub_Object_bool_TESObjectREFR_BSFixedString()
@@ -6868,6 +6869,7 @@ bool TESFile::BSScript_NativeFunction2_HasStub_Object_bool_TESObjectREFR_BSFixed
 
 // @f4 0x1413e36f0
 namespace ns_BSScript_NativeFunction3_HasStub_Object {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction3_HasStub_Object();
@@ -6875,7 +6877,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction3_HasStub_Object()
@@ -6901,6 +6903,7 @@ bool BSScript_NativeFunction4_HasStub_Object_TESForm(Attached12ed* self)
 
 // @f4 0x1413e3710
 namespace ns_BSScript_NativeFunction4_HasStub_BSFixedString {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction4_HasStub_BSFixedString();
@@ -6908,7 +6911,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction4_HasStub_BSFixedString()

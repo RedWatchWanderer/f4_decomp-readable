@@ -2,10 +2,11 @@
 
 struct hknpBodyId
     : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
+class hknpShape;
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
-  void *m_shape;
+  hknpShape* m_shape;
   unsigned short m_aabb[8];
   hknpBodyId m_id, m_nextAttachedBodyId;
   int m_motionId, m_broadPhaseId;
@@ -18,9 +19,10 @@ struct hknpBody {
   hkHalf m_motionToBodyRotation[4];
   hkUlong m_userData;
 };
+class hknpWorld;
 class hknpBodyManager {
 public:
-  void *m_world;
+  hknpWorld* m_world;
   class hknpMotionManager *m_motionManager;
   hkArray<hknpBody> m_bodies;
   hkBool m_bodyBufferIsUserOwned;

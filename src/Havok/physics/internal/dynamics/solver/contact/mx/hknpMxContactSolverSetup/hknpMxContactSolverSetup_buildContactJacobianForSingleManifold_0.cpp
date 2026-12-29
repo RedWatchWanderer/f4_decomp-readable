@@ -376,6 +376,7 @@ public:
         int manifoldIndex);
 };
 
+class hknpCollisionFilter;
 class hknpModifierManager
 {
 public:
@@ -395,7 +396,7 @@ public:
     void* m_weldingModifiers[3];  // 0x550
     void* m_constraintSolvers[8];  // 0x568
     void* m_collisionDetectors[8];  // 0x5a8
-    void* m_collisionFilter;  // 0x5e8
+    hknpCollisionFilter* m_collisionFilter;  // 0x5e8
     hknpCollisionFlags m_globalBodyFlags;  // 0x5f0
 
     inline unsigned int isFunctionRegistered(hknpModifier::FunctionType fn, hknpCollisionFlags bodyFlags) const

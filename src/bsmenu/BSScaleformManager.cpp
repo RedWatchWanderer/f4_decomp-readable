@@ -35,11 +35,13 @@ extern "C" void Scaleform_RefCountNTSImpl_Release(void* pObject);
 extern "C" void BSTEventSource_SFRendererInitializedEvent_UnregisterSink(void* pRenderer, void* pThis);
 
 // BSScaleformManager layout from the PDB, offsets taken from the disassembly.
+class BSScaleformRenderer;
+class BSScaleformImageLoader;
 struct BSScaleformManager {
     void* vftable;             // 0x00
     char pad08[0x8];           // 0x08
     void* pLoader;             // 0x10
-    void* pRenderer;           // 0x18
+    BSScaleformRenderer* pRenderer;           // 0x18
     void* spTextManager;       // 0x20
     void* spImageLoader;       // 0x28
     char* pValidNameChars;     // 0x30

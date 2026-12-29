@@ -716,10 +716,11 @@ public:
 
 
 // src: reasoned names for the update time and optional update context.
+class NiCamera;
 struct NiUpdateData
 {
     float fTime;
-    void* controllerContext;
+    NiCamera* controllerContext;
     void* sceneContext;
     uint32_t updateFlags;
 

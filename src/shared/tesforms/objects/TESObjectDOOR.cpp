@@ -1843,9 +1843,10 @@ public:
 };
 class TESObjectREFR;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
+class TESObjectCELL;
 class DoorTeleportData {
 public:
-  void *state;
+  TESObjectCELL* state;
   RefHandle linkedDoor;
   void SetTeleportPosition(const NiPoint3 &);
   void SetTeleportRotation(const NiPoint3 &);
@@ -2513,11 +2514,12 @@ struct PackedRow
     template <int N> PackedRow splat() const { return _mm_shuffle_ps(lanes, lanes, _MM_SHUFFLE(N, N, N, N)); }
 };
 
+class NiCamera;
 class NiUpdateData
 {
   public:
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     unsigned int uiFlags, uiRenderObjects, uiFadeNodeDepth;
     NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 };

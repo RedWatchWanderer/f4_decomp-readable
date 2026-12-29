@@ -481,9 +481,10 @@ public:
     };
 };
 // An object and its class.  src: modding community (Buffout 4 PDB)
+class hkClass;
 struct hkVariant {
     void* m_object;
-    const void* m_class;
+    const hkClass* m_class;
 };
 // The objects loaded from a packfile.  src: PC_PDB_2019 0x14193f120 (class, fields)
 class hkPackfileData : public hkResource {

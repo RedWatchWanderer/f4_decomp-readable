@@ -151,10 +151,11 @@ struct ConditionCheckParams {
   ConditionCheckParams(TESObjectREFR *a, TESObjectREFR *b, const TESForm *c);
 };
 
+class TESConditionItem;
 class TESCondition {
 public:
   bool IsTrue(ConditionCheckParams &aParamData) const;
-  void *pHead;
+  TESConditionItem* pHead;
 };
 
 template <class T> class BSTArray {
@@ -1519,16 +1520,18 @@ struct BSTArrayLike {
 };
 
 // src: RTTI
+class PeriodicUpdateTimer;
+class BGSStoryManagerQuestNode;
 class BGSStoryManagerTreeVisitor {
 public:
     BGSStoryManagerTreeVisitor()
         : unk08(0), unk10(0xffffffff), unk18(0), unk38(0), unk40(0), unk48(0), unk50(0), unk58(0) {}
     virtual void Unk_00() {}
 
-    void* unk08;
+    PeriodicUpdateTimer* unk08;
     uint32_t unk10;
     uint32_t unk14;
-    void* unk18;
+    BGSStoryManagerQuestNode* unk18;
     BSTArrayLike unk20;
     uint32_t unk38;
     uint32_t unk3c;
@@ -1584,12 +1587,14 @@ void BSTArrayBase_ctor(BSTArrayBase* base);                // src: PDB 1.10.155
 extern const unsigned char BGSStoryManagerTreeVisitor_vftable[];
 
 // BGSStoryManagerTreeVisitor  // src: PDB 1.10.155
+class PeriodicUpdateTimer;
+class BGSStoryManagerQuestNode;
 struct BGSStoryManagerTreeVisitor
 {
     const void* __vftable;                // 0x00
-    void* pTimer;                         // 0x08
+    PeriodicUpdateTimer* pTimer;                         // 0x08
     int iCurrentCursorDepth;              // 0x10
-    void* pLastQuestParent;               // 0x18
+    BGSStoryManagerQuestNode* pLastQuestParent;               // 0x18
     StoryManagerFormArray CursorAncestry; // 0x20
     unsigned int iQueryID;                // 0x38
 };

@@ -385,9 +385,10 @@ struct SweepAttackFunctor {
     float reach;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     void* data;
     unsigned int capacity;
 };

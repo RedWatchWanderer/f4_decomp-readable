@@ -78,6 +78,25 @@ public:
     ActorValueOwner* GetActorValueOwner() { return this; }
 };
 
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+class TESForm;
+class BGSLocation;
+class AIProcess;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class CastPowerItem;
+class TESRace;
+class Perks;
+class BipedAnim;
 class Actor : public TESObjectREFR
 {
 public:
@@ -95,16 +114,16 @@ public:
     void* unk0a0;                       // 0x0A0
     void* unk0a8;                       // 0x0A8
     void* unk0b0;                       // 0x0B0
-    void* pParentCell;                       // 0x0B8
+    TESObjectCELL* pParentCell;                       // 0x0B8
     void* unk0c0;                       // 0x0C0
     void* unk0c8;                       // 0x0C8
     void* unk0d0;                       // 0x0D0
     void* unk0d8;                       // 0x0D8
-    void* data_pObjectReference;                       // 0x0E0
+    TESBoundObject* data_pObjectReference;                       // 0x0E0
     void* unk0e8;                       // 0x0E8
-    void* pLoadedData;                       // 0x0F0
-    void* pInventoryList;                       // 0x0F8
-    void* spExtraList_pPtr;                       // 0x100
+    LOADED_REF_DATA* pLoadedData;                       // 0x0F0
+    BGSInventoryList* pInventoryList;                       // 0x0F8
+    ExtraDataList* spExtraList_pPtr;                       // 0x100
     void* unk108;                       // 0x108
     void* unk110;                       // 0x110
     void* pPostUpdateDispelList;                       // 0x118
@@ -166,15 +185,15 @@ public:
     void* unk2d8;                       // 0x2D8
     void* unk2e0;                       // 0x2E0
     void* unk2e8;                       // 0x2E8
-    void* pEditorLocForm;                       // 0x2F0
-    void* pEditorLocation;                       // 0x2F8
-    void* pCurrentProcess;                       // 0x300
-    void* pActorMover;                       // 0x308
-    void* pSpeakingAnimArchType;                       // 0x310
-    void* spMovementController_pPtr;                       // 0x318
-    void* pInitialPackage;                       // 0x320
-    void* pCombatController;                       // 0x328
-    void* pVendorFaction;                       // 0x330
+    TESForm* pEditorLocForm;                       // 0x2F0
+    BGSLocation* pEditorLocation;                       // 0x2F8
+    AIProcess* pCurrentProcess;                       // 0x300
+    ActorMover* pActorMover;                       // 0x308
+    BGSKeyword* pSpeakingAnimArchType;                       // 0x310
+    MovementControllerNPC* spMovementController_pPtr;                       // 0x318
+    TESPackage* pInitialPackage;                       // 0x320
+    CombatController* pCombatController;                       // 0x328
+    TESFaction* pVendorFaction;                       // 0x330
     void* AVStorage_BaseValuesA_pBuffer;                       // 0x338
     void* unk340;                       // 0x340
     void* unk348;                       // 0x348
@@ -182,7 +201,7 @@ public:
     void* unk358;                       // 0x358
     void* unk360;                       // 0x360
     void* unk368;                       // 0x368
-    void* pExclusiveBranch;                       // 0x370
+    BGSDialogueBranch* pExclusiveBranch;                       // 0x370
     void* unk378;                       // 0x378
     void* unk380;                       // 0x380
     void* unk388;                       // 0x388
@@ -201,11 +220,11 @@ public:
     void* unk3f0;                       // 0x3F0
     void* unk3f8;                       // 0x3F8
     void* unk400;                       // 0x400
-    void* pCastPowerItems;                       // 0x408
-    void* pSelectedPower;                       // 0x410
-    void* pRace;                       // 0x418
-    void* pPerks;                       // 0x420
-    void* spBiped_pPtr;                       // 0x428
+    CastPowerItem* pCastPowerItems;                       // 0x408
+    TESForm* pSelectedPower;                       // 0x410
+    TESRace* pRace;                       // 0x418
+    Perks* pPerks;                       // 0x420
+    BipedAnim* spBiped_pPtr;                       // 0x428
     void* unk430;                       // 0x430
     unsigned int PerkArrayLock_uiLock;                   // 0x438
     unsigned int uiFlags;                   // 0x43C
@@ -260,24 +279,29 @@ class BSInputEventSingleUser : public BSInputEventReceiver, public BSInputEventU
 };
 
 // An effect that modifies an actor value.
+class ActiveEffect;
+class NiNode;
+class MagicItem;
+class EffectItem;
+class MagicTarget;
 class ValueModifierEffect
 {
 public:
     virtual ~ValueModifierEffect();
     void* unk008;                       // 0x008
     void* unk010;                       // 0x010
-    void* HitEffectController_pEffect;                       // 0x018
+    ActiveEffect* HitEffectController_pEffect;                       // 0x018
     void* unk020;                       // 0x020
     void* unk028;                       // 0x028
     void* unk030;                       // 0x030
     void* unk038;                       // 0x038
-    void* spSourceNode_m_pObject;                       // 0x040
-    void* pSpell;                       // 0x048
-    void* pEffect;                       // 0x050
-    void* pTarget;                       // 0x058
-    void* pSource;                       // 0x060
+    NiNode* spSourceNode_m_pObject;                       // 0x040
+    MagicItem* pSpell;                       // 0x048
+    EffectItem* pEffect;                       // 0x050
+    MagicTarget* pTarget;                       // 0x058
+    TESBoundObject* pSource;                       // 0x060
     void* pHitEffects;                       // 0x068
-    void* pDisplacementSpell;                       // 0x070
+    MagicItem* pDisplacementSpell;                       // 0x070
     void* unk078;                       // 0x078
     void* unk080;                       // 0x080
     void* unk088;                       // 0x088

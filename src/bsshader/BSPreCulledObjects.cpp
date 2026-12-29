@@ -3162,12 +3162,13 @@ void BSTObjectArena::Clear(bool freePages) {
 // @f4 0x14280cb00
 namespace ns_BSTObjectArena_ClearFront_BSPreCulledObjects {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc {
 public:
     // BSTObjectArenaScrapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)
     void BSTObjectArenaScrapAlloc_Deallocate(void* block);
 
-    void* heap;  // src: reasoned (8 bytes before the arena's fields)
+    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
 };
 
 // A stand-in for BSPreCulledObjects::ObjectRecord (16 bytes, read from the page size).  src: reasoned

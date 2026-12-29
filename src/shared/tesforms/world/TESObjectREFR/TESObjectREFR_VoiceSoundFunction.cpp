@@ -133,20 +133,22 @@ public:
   TESTopicInfo *pInfo;
   TESTopic *pTopic;
 };
+class BGSKeyword;
 class DialogueResponse {
 public:
   BSFixedStringCS cText;
-  void *pAnimFaceArchType;
+  BGSKeyword* pAnimFaceArchType;
   unsigned uiPercent;
   BSFixedString strVoice;
   void *pSpeakerIdle, *pListenIdle;
   BGSSoundDescriptorForm *pVoiceSound;
 };
+class TESConditionItem;
 class TESTopicInfo : public TESForm {
 public:
   void *pParentTopic, *pResetGlobal;
   TESTopicInfo *pDataInfo;
-  void *objConditions;
+  TESConditionItem* objConditions;
   int infoIndexAndPriority;
   unsigned short m_Data;
   bool UsesOutput() const { return ((m_Data >> 13) & 1) != 0; }

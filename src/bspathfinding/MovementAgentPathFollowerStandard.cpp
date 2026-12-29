@@ -327,13 +327,15 @@ public:
     bool ComputeLocationFromParameter(float afParameter, NiPoint3A& arLocation) const;
 };
 
+class BSPathingRequest;
+class IMovementControllerRegisterInterface;
 struct PathFollowerStateUpdateData {
     NiPoint3A CurrentLocation;
     NiPoint3A CurrentEuler;
-    void* spRequest;
+    BSPathingRequest* spRequest;
     BSPathingSolution* spPath;
     IMovementState* rMovementState;
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
     NiPoint3A const* rCurrentPointOnPath;
     float fCurrentParameter;
     float fDistanceToGoal;
@@ -642,6 +644,11 @@ struct MotionState {
     MotionState() : distance(FLT_MAX), elapsed(0.0f) {}
 };
 
+class BSPathingRequest;
+class BSPathingSolution;
+class PathIdleData;
+class NiNode;
+class IPathFollowerState;
 class MovementAgentPathFollowerStandard : public PathFollowerBase_MovementAgent_ctor { // src: named vtables
 public:
     MovementAgentPathFollowerStandard();
@@ -673,12 +680,12 @@ private:
     uint64_t pathFlags;
     BSSpinLock_BSReadWriteLock_ctor lock;
     uint32_t requests;
-    void* activePath;
-    void* plannedPath;
-    void* transition;
-    void* notification;
-    void* source;
-    void* destination;
+    BSPathingRequest* activePath;
+    BSPathingSolution* plannedPath;
+    PathIdleData* transition;
+    NiNode* notification;
+    NiNode* source;
+    IPathFollowerState* destination;
     uint32_t statePadding;
     MotionMeasurement previousMotion;
     int32_t pathIndex;
@@ -1573,12 +1580,16 @@ struct FollowedPath {
 };
 
 // src: RTTI (.?AVMovementAgentPathFollowerStandard@@); fields from this function
+class IMovementState;
+class PathIdleData;
+class ICheckEndReachedFunctor;
+class hknpSphereShape;
 class MovementAgentPathFollowerStandard {
 public:
     virtual ~MovementAgentPathFollowerStandard();
 
     void* unk008;
-    void* pMovementState;
+    IMovementState* pMovementState;
     void* unk018;
     void* unk020;
     void* unk028;
@@ -1587,7 +1598,7 @@ public:
     void* unk040;
     void* unk048;
     void* unk050;
-    void* PlayIdleState_spIdleData_pPtr;
+    PathIdleData* PlayIdleState_spIdleData_pPtr;
     void* unk060;
     void* unk068;
     void* unk070;
@@ -1598,8 +1609,8 @@ public:
     void* unk098;
     void* unk0A0;
     void* unk0A8;
-    void* FollowPathToParameterState_pEndReachedFunctor;
-    void* FollowPathToParameterState_spAnimationAtEndParameter_pPtr;
+    ICheckEndReachedFunctor* FollowPathToParameterState_pEndReachedFunctor;
+    PathIdleData* FollowPathToParameterState_spAnimationAtEndParameter_pPtr;
     void* unk0C0;
     void* unk0C8;
     void* unk0D0;
@@ -1607,10 +1618,10 @@ public:
     void* unk0E0;
     void* unk0E8;
     void* unk0F0;
-    void* KeepLastDirectionState_pCheckEndReachedFunctor;
+    ICheckEndReachedFunctor* KeepLastDirectionState_pCheckEndReachedFunctor;
     void* unk100;
     void* ShortcutState_hCastResult_ullData;
-    void* ShortcutState_spCastShape_m_pntr;
+    hknpSphereShape* ShortcutState_spCastShape_m_pntr;
     void* unk118;
     void* unk120;
     void* unk128;
@@ -3417,17 +3428,20 @@ public:
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
+class BSNavmeshInfo;
+class BSPathingCell;
+class MovementMessage;
 class BSPathingNode {
 public:
     bool IsTeleportDoorNode() const;
 
     void* pUnknown00;
     void* pUnknown08;
-    void* pUnknown10;
+    BSNavmeshInfo* pUnknown10;
     void* pUnknown18;
-    void* pUnknown20;
+    BSPathingCell* pUnknown20;
     void* pUnknown28;
-    void* pUnknown30;
+    MovementMessage* pUnknown30;
     void* pUnknown38;
     void* pUnknown40;
 };
@@ -3470,23 +3484,28 @@ public:
     void* pUnknown08;
     void* pUnknown10;
     void* pUnknown18;
-    void* pUnknown20;
+    BSNavmeshInfo* pUnknown20;
     void* pUnknown28;
-    void* pUnknown30;
+    BSPathingCell* pUnknown30;
     void* pUnknown38;
     void* pUnknown40;
     void* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
     void* pUnknown60;
-    void* pUnknown68;
+    BSNavmeshInfo* pUnknown68;
     void* pUnknown70;
-    void* pUnknown78;
+    BSPathingCell* pUnknown78;
     void* pUnknown80;
     void* pUnknown88;
     float fUnknown90;
 };
 
+class IMovementState;
+class PathIdleData;
+class ICheckEndReachedFunctor;
+class hknpSphereShape;
+class IMovementControllerRegisterInterface;
 class MovementAgentPathFollowerStandard {
 public:
     enum PATH_FOLLOWER_STATE {
@@ -3503,7 +3522,7 @@ private:
     float GetCurrentNormalizedSpeedAtGoal() const;
 
     void* pUnknown08;
-    void* pUnknown10;
+    IMovementState* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
     void* pUnknown28;
@@ -3512,7 +3531,7 @@ private:
     void* pUnknown40;
     void* pUnknown48;
     void* pUnknown50;
-    void* pUnknown58;
+    PathIdleData* pUnknown58;
     void* pUnknown60;
     void* pUnknown68;
     void* pUnknown70;
@@ -3523,8 +3542,8 @@ private:
     void* pUnknown98;
     void* pUnknownA0;
     void* pUnknownA8;
-    void* pUnknownB0;
-    void* pUnknownB8;
+    ICheckEndReachedFunctor* pUnknownB0;
+    PathIdleData* pUnknownB8;
     void* pUnknownC0;
     void* pUnknownC8;
     void* pUnknownD0;
@@ -3532,10 +3551,10 @@ private:
     void* pUnknownE0;
     void* pUnknownE8;
     void* pUnknownF0;
-    void* pUnknownF8;
+    ICheckEndReachedFunctor* pUnknownF8;
     void* pUnknown100;
     void* pUnknown108;
-    void* pUnknown110;
+    hknpSphereShape* pUnknown110;
     void* pUnknown118;
     void* pUnknown120;
     void* pUnknown128;
@@ -3553,7 +3572,7 @@ private:
     void* pUnknown188;
     float fLastParameter;
     unsigned int MyID;
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
     void* Lock;
     PATH_FOLLOWER_STATE eState;
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
@@ -3604,6 +3623,7 @@ class MovementMessage;
 struct PathFollowerStateUpdateData;
 
 // src: PDB 1.10.155
+class BSNavmeshInfo;
 class BSPathingNode
 {
 public:
@@ -4178,13 +4198,14 @@ public:
     float ComputeDistanceBetweenParameters(float afFrom, float afTo) const;
 };
 
+class BSPathingRequest;
 class MovementAgentPathFollowerStandard {
 private:
     char pad00[0x190];
     float fLastParameter;
     char pad194[0x14];
     uint32_t eState;
-    void* pad1b0;
+    BSPathingRequest* pad1b0;
     BSPathingSolution* spPath;
 
     bool IsUsingDetailedPath() const {
@@ -5368,10 +5389,11 @@ void* ReleaseSubobjectsAndFree(void* object, uint32_t flags)
 // @f4 0x14250bf40
 namespace ns_BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

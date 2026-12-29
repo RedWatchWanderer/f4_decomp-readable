@@ -154,11 +154,12 @@ public:
 };
 
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles; // +0x08
+    TESFileArray* sourceFiles; // +0x08
     uint32_t formFlags; // +0x10
     uint32_t formID;    // +0x14
     uint16_t inGameFormFlags; // +0x18
@@ -336,6 +337,7 @@ public:
 
 extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 
+class TESObjectCELL;
 class ReferenceEffect {
 public:
     virtual ~ReferenceEffect();
@@ -354,7 +356,7 @@ public:
 
     uint32_t m_uiRefCount;                  // +0x08
     void* unk10;                            // +0x10
-    void* pCell;                            // +0x18
+    TESObjectCELL* pCell;                            // +0x18
     float fAge;                             // +0x20
     float fLifetime;                        // +0x24
     void* unk28;                            // +0x28
@@ -364,20 +366,26 @@ public:
     bool bFinished;                         // +0x40
 };
 
+class BSAnimationGraphManager;
+class SimpleAnimationGraphManagerLoadingTask;
 struct SimpleAnimationGraphManagerHolder {
     const void* const* vtable; // +0x00
-    void* animationGraphManager; // +0x08
-    void* spLoadingTask_m_pObject;               // +0x10
+    BSAnimationGraphManager* animationGraphManager; // +0x08
+    SimpleAnimationGraphManagerLoadingTask* spLoadingTask_m_pObject;               // +0x10
 };
 
+class NiNode;
+class NiAVObject;
+class TESRace;
+class bhkWorld;
 struct RefAttachTechniqueInput {
     const void* const* vtable; // +0x00
-    void* spRoot_m_pObject;
-    void* spAttaching_m_pObject;
+    NiNode* spRoot_m_pObject;
+    NiAVObject* spAttaching_m_pObject;
     void* unk18;
-    void* pObject;
-    void* pRace;
-    void* pHavokWorld;
+    TESObjectREFR* pObject;
+    TESRace* pRace;
+    bhkWorld* pHavokWorld;
     void* unk38;
     void* TechniqueSuffix_pData;
 };

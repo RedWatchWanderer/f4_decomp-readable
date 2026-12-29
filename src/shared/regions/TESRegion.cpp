@@ -124,10 +124,11 @@ struct BSSimpleList_Node {
 };
 
 // TESRegion layout (from PDB 1.10.155)
+class TESRegionDataList;
 struct TESRegion {
     void* vtable;
     char pad8[0x18];
-    void* pDataList;
+    TESRegionDataList* pDataList;
     BSSimpleList_Node* pPointLists;
 };
 

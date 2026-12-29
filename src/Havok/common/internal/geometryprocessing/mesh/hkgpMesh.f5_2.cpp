@@ -435,6 +435,7 @@ namespace ns_hkgpMesh_generateEmptySpaceSamples {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkgpMesh
 #define HKMASKALIGN_SPECIAL_MEMBERS
 
+class hkgpConvexHullImpl;
 class hkgpConvexHull : public hkReferencedObject
 {
 public:
@@ -459,7 +460,7 @@ public:
     int build(const hkStridedVertices& vertices, const BuildConfig& config);
     hkBool isPointInside(const hkVector4f& point, hkBool test, float tolerance) const;
 
-    void* m_data;
+    hkgpConvexHullImpl* m_data;
     void* m_userData;
     void* m_userObject;
 };

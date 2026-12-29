@@ -99,6 +99,7 @@ public:
     }
 };
 
+class NiSearchPath;
 class NiStream {
 public:
     virtual ~NiStream();
@@ -109,7 +110,7 @@ public:
     char m_acFileName[260];
     bool m_bSaveLittleEndian;
     bool m_bSourceIsLittleEndian;
-    void* m_pkSearchPath;
+    NiSearchPath* m_pkSearchPath;
     char m_kObjects[32];
     char m_kObjectSizes[32];
     char m_kTopObjects[32];
@@ -247,6 +248,7 @@ public:
     void Save(const void* buf, unsigned int n) { m_uiStreamPos += Write(buf, n); }
 };
 
+class NiSearchPath;
 class NiStream
 {
 public:
@@ -319,7 +321,7 @@ public:
     char m_acFileName[260];
     bool m_bSaveLittleEndian;
     bool m_bSourceIsLittleEndian;
-    void* m_pkSearchPath;
+    NiSearchPath* m_pkSearchPath;
     unsigned __int64 unk318;
     unsigned __int64 m_kObjects_m_pBase;
     unsigned __int64 unk328;

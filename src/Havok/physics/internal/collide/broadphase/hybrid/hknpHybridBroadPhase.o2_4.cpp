@@ -333,13 +333,14 @@ struct hknpShapeKeyPath {
     hknpShapeKeyPath() : m_key(~0u), m_size(0) {}
 };
 extern const hkVector4f xmm_3f8000003f8000003f8000003f800000;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     // The query copies each pointer at native width and loads the radius separately.
     const hknpBody *m_body;
     const hknpShape *m_rootShape, *m_parentShape;
     hknpShapeKeyPath m_shapeKeyPath;
     const hkTransformf *m_shapeToWorld;
-    const void *m_shapeKeyMask;
+    const hknpShapeKeyMask* m_shapeKeyMask;
     hkPadSpu<float> m_shapeConvexRadius;
     unsigned m_shapeIsScaled, m_shapeScaleMode;
     hkVector4f m_shapeScale, m_shapeScaleOffset;
@@ -557,8 +558,9 @@ struct hknpShapeTagCodec {
                                                 const hknpShape &, hknpQueryFilterData &);
     } *vtable;
 };
+class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext {
-    void *m_dispatcher;
+    hknpCollisionQueryDispatcherBase* m_dispatcher;
     const hknpShapeTagCodec *m_shapeTagCodec;
     void *m_queryTriangle, *m_targetTriangle;
     unsigned m_externallyAllocatedTriangles;

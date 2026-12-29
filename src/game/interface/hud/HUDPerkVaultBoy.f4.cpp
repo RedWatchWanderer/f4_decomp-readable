@@ -1337,10 +1337,11 @@ public:
 };
 
 // The perk Vault-Boy data.  src: PC_PDB_2019
+class BGSSoundDescriptorForm;
 struct HUDPerkVaultBoyData
 {
     BSFixedString SwfName;             // 0x00
-    const void* pSoundForm;            // 0x08
+    const BGSSoundDescriptorForm* pSoundForm;            // 0x08
     bool VATSCritAppliedAnim;          // 0x10
     bool VATSCritFilledAnim;           // 0x11
     bool DialogueSpeechChallengeAnim;  // 0x12

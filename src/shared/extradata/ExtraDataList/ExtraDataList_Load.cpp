@@ -28,10 +28,25 @@ public:
     BSPointerHandle(const BSPointerHandle& other) throw() { handle.i = other.handle.i; }
 };
 enum OBJECT_ACTION : int;
-class TESGlobal; class TESObjectREFR; class TESLevItem; class TESWorldSpace; class TESObjectCELL;
-class BGSEncounterZone; class BGSLocation; class TESImageSpace; class AlchemyItem; class BGSMessage;
-class BGSMaterialSwap; class BGSGodRays; class TESWaterForm; class TESRegion; class BGSKeyword;
-class BGSLocationRefType; class BGSAcousticSpace; class BGSMusicType; class ExtraNavMeshPortal;
+class TESGlobal;
+class TESObjectREFR;
+class TESLevItem;
+class TESWorldSpace;
+class TESObjectCELL;
+class BGSEncounterZone;
+class BGSLocation;
+class TESImageSpace;
+class AlchemyItem;
+class BGSMessage;
+class BGSMaterialSwap;
+class BGSGodRays;
+class TESWaterForm;
+class TESRegion;
+class BGSKeyword;
+class BGSLocationRefType;
+class BGSAcousticSpace;
+class BGSMusicType;
+class ExtraNavMeshPortal;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 struct RADIO_DATA
 {
@@ -42,7 +57,9 @@ struct RADIO_DATA
     RADIO_DATA() : frequency(0.0f), range(0.0f), other(0.0f), flag(false) {}
 };
 struct ExtraLightDataStruct; class ExtraMapMarker; class ExtraTeleport;
-class CollisionData; class RefTarget; class NiColorA { float r, g, b, a; };
+class CollisionData;
+class RefTarget;
+class NiColorA { float r, g, b, a; };
 class TESFile
 {
     unsigned m_lastError;
@@ -786,7 +803,7 @@ struct WaterReferenceExtraList
 class ExtraInteriorLODWorldspace : public BSExtraData
 {
 public:
-    void* pInterior;
+    TESWorldSpace* pInterior;
     float kOffset_x;
     float kOffset_y;
     float kOffset_z;

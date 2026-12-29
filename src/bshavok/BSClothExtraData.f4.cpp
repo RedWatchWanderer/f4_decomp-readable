@@ -442,9 +442,10 @@ public:
     void* pEntries;       // 0x28
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pScrapHeap; // name is a guess
+    ScrapHeap* pScrapHeap; // name is a guess
 };
 
 template <class T, class Allocator, unsigned int N>
@@ -759,13 +760,14 @@ template <class T> struct ClothArray {
     }
   }
 };
+class hclBSWorld;
 class BSClothExtraData {
 public:
   char extraData[24];
   ClothArray<hclClothData *> ClothDataA;
   char SkeletonSet[48];
   ClothArray<hclClothInstance *> ClothInstanceA;
-  void *spClothWorld;
+  hclBSWorld* spClothWorld;
   bool CreateInstance(NiAVObject &, const NiTransform &, NiAVObject *);
 };
 // src: PC_PDB_2019 0x141da6890

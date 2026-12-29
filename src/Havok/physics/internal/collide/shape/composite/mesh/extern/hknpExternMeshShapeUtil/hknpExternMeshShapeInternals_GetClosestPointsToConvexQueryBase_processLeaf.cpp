@@ -35,12 +35,13 @@ namespace hkcdGsk {
         const GetClosestPointInput&, Cache* __restrict, GetClosestPointOutput&);
 }
 
+class hkRefCountedProperties;
 struct hknpShape : hkReferencedObject {
     hkUint16 m_flags;
     hkUint8 m_numShapeKeyBits, m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     hkUint64 pad28;
 };
 
@@ -91,10 +92,11 @@ struct hknpExternMeshShapeGeometry {
     hkUint64 pad08;
 };
 
+class hknpExternMeshShapeData;
 struct hknpExternMeshShape : hknpShape {
     hkUint8 pad30[48];
     const hknpExternMeshShapeGeometry* m_geometry;
-    void* m_boundingVolumeData;
+    hknpExternMeshShapeData* m_boundingVolumeData;
 };
 
 struct hknpBodyIdBaseDiscriminant;
@@ -181,8 +183,9 @@ struct hknpShapeTagCodec {
     hkUint8 pad08[16];
 };
 
+class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext {
-    void* m_dispatcher;
+    hknpCollisionQueryDispatcherBase* m_dispatcher;
     const hknpShapeTagCodec* m_shapeTagCodec;
     hknpTriangleShape *m_queryTriangle, *m_targetTriangle;
     unsigned m_externallyAllocatedTriangles;

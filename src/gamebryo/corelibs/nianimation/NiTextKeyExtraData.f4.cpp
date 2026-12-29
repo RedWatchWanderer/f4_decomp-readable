@@ -349,6 +349,7 @@ public:
 };
 
 // src: RTTI
+class NiTextKey;
 class NiTextKeyExtraData : public NiExtraData {
 public:
     NiTextKeyExtraData() : m_uiNumKeys(0), m_pKeys(0) {}
@@ -356,7 +357,7 @@ public:
 
     uint32_t m_uiNumKeys;  // src: reasoned (+0x18)
     uint32_t unk01c;  // src: reasoned (not set by the constructor)
-    void* m_pKeys;  // src: reasoned (+0x20)
+    NiTextKey* m_pKeys;  // src: reasoned (+0x20)
 };
 
 // Makes an empty object for the stream loader.  src: PC_PDB_2019 0x141c46c90

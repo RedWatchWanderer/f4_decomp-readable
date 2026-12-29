@@ -292,6 +292,7 @@ void FlagWordHolder::CombatAimController_ClearAim()
 // @f4 0x140fef520
 namespace ns_CombatAimController_CalculatePriority {
 
+class CombatController;
 class CombatAimController : public CombatAimControllerBase
 {
 public:
@@ -300,7 +301,7 @@ public:
         VERY_LOW = 1
     };
 
-    void* pCombatController;
+    CombatController* pCombatController;
     float AimLocation[3];
     uint32_t hTarget;
     PRIORITY ePriority;
@@ -2091,12 +2092,13 @@ public:
 
 extern const float AITimer_fTimer;
 
+class BGSProjectile;
 class CombatProjectileAimController : public CombatAimController
 {
 public:
     bool CheckRange();
 
-    void* pProjectile;                      // 0x40
+    BGSProjectile* pProjectile;                      // 0x40
     float fProjectileSpeed;                 // 0x48
     float fProjectileRadius;                // 0x4c
     float fProjectileDelay;                 // 0x50
@@ -2231,6 +2233,8 @@ void Object::CombatProjectileAimController_CheckAim(void* a, void* b)
 namespace ns_CombatProjectileAimController_CheckAim_ActorStance_NiPoint3_CombatAimController_2 {
 
 // src: RTTI (.?AVCombatProjectileAimController@@); fields from this function
+class CombatController;
+class BGSProjectile;
 class CombatProjectileAimController {
 public:
     virtual ~CombatProjectileAimController();
@@ -2247,13 +2251,13 @@ public:
     virtual void AimAt(void* a, void* b, const NiPoint3& limits, const NiPoint3& target);
 
     void* unk08;
-    void* pCombatController;
+    CombatController* pCombatController;
     void* unk18;
     void* unk20;
     void* unk28;
     void* unk30;
     void* unk38;
-    void* pProjectile;
+    BGSProjectile* pProjectile;
     void* unk48;
     void* unk50;
     void* unk58;
@@ -7191,11 +7195,12 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class CombatController;
 struct CombatAimController {
     void* vtable;
     uint32_t m_uiRefCount;
     uint32_t unk0c;
-    void* pCombatController;
+    CombatController* pCombatController;
 };
 
 extern "C" CombatAimController* CombatAimController_scalar_deleting_dtor(CombatAimController* self, uint32_t flags)
@@ -7373,11 +7378,12 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class CombatController;
 struct CombatAimController {
     void* vtable;
     uint32_t m_uiRefCount;
     uint32_t unk0c;
-    void* pCombatController;
+    CombatController* pCombatController;
 };
 
 extern "C" CombatAimController* CombatMeleeAimController_scalar_deleting_dtor(CombatAimController* self, uint32_t flags)
@@ -7414,10 +7420,11 @@ struct CombatProjectileAimTarget {
     volatile long refCount;
 };
 
+class CombatController;
 struct CombatProjectileAimController {
     const void* vtable;
     void* unk08;
-    void* registration;
+    CombatController* registration;
     uint8_t unk18[0xb8 - 0x18];
     CombatProjectileAimTarget* target;
     uint8_t unkc0[8];
@@ -7503,6 +7510,7 @@ struct CombatAimControllerBase
 };
 
 // Shared part of every aim controller: the block at 0x10 is detached from its owner.
+class CombatController;
 struct CombatAimController : CombatAimControllerBase
 {
     virtual ~CombatAimController() throw()
@@ -7511,7 +7519,7 @@ struct CombatAimController : CombatAimControllerBase
             CombatController_RemoveAimController(m_p10, this);
     }
 
-    void* m_p10;
+    CombatController* m_p10;
 };
 
 struct CombatTrackTargetAimController : CombatAimController

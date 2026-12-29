@@ -261,6 +261,8 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -296,8 +298,8 @@ public:
     uint64_t unke8;                         // e8
     // src: PC_PDB_2019 (TESObjectREFR: the members from f0 on; the three pointers stand for LOADED_REF_DATA*,
     // BGSInventoryList* and BSTSmartPointer<ExtraDataList>, the last one written as the pointer it holds)
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
+    LOADED_REF_DATA* pLoadedData;                      // f0
+    BGSInventoryList* pInventoryList;                   // f8
     ExtraDataList* spExtraList;             // 100
     uint16_t usRefScale;                    // 108
     uint8_t eModelState;                    // 10a
@@ -440,12 +442,13 @@ struct ConditionCheckParams
 };
 
 // src: PC_PDB_2019 (TESCondition)
+class TESConditionItem;
 class TESCondition
 {
 public:
     bool IsTrue(ConditionCheckParams& arParams) const;   // src: PC_PDB_2019 0x14072afe0
 
-    void* pHead;                // 00  first condition of the list
+    TESConditionItem* pHead;                // 00  first condition of the list
 };
 
 // src: PC_PDB_2019 (PackageSchedule)
@@ -518,6 +521,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESPackage: its TESForm base is at 0)
+class BGSIdleCollection;
 class TESPackage : public TESForm
 {
 public:
@@ -533,7 +537,7 @@ public:
     TESPackageData* pPackData;          // 30
     PackageLocation* pPackLoc;          // 38
     PackageTarget* pPackTarg;           // 40
-    void* pIdleCollection;              // 48  BGSIdleCollection
+    BGSIdleCollection* pIdleCollection;              // 48  BGSIdleCollection
     PackageSchedule packSched;          // 50
     TESCondition packConditions;        // 60
 };

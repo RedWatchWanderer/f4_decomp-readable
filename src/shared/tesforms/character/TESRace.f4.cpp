@@ -58,6 +58,17 @@ uint32_t AddToArray(BSTArray<T, BSTArrayHeapAllocator>& arArray, const T& aValue
 }
 
 // src: PC_PDB_2019 TESRace (1752 bytes); only pFaceRelatedData (+0x698) is accessed here
+class TESObjectARMO;
+class BGSAttackDataMap;
+class BGSExplosion;
+class BGSDebris;
+class BGSImpactDataSet;
+class BGSBodyPartData;
+class BGSMaterialType;
+class BGSArtObject;
+class BGSSoundDescriptorForm;
+class TESObjectWEAP;
+class TESQuest;
 class TESRace : public TESForm
 {
 public:
@@ -91,7 +102,7 @@ public:
     void* unk048;
     void* pSpellData;
     void* unk058;
-    void* pFormSkin;
+    TESObjectARMO* pFormSkin;
     void* unk068;
     void* unk070;
     void* unk078;
@@ -99,7 +110,7 @@ public:
     void* pKeywordsA;
     void* unk090;
     void* unk098;
-    void* spAttackDataMap_m_pObject;
+    BGSAttackDataMap* spAttackDataMap_m_pObject;
     void* unk0A8;
     void* pProperties;
     void* unk0B8;
@@ -144,19 +155,19 @@ public:
     void* unk1F0;
     void* unk1F8;
     void* unk200;
-    void* Data_pOnCrippleExplosion;
-    void* Data_pOnCrippleGenericDebris;
-    void* Data_pOnCrippleImpactDataSet;
+    BGSExplosion* Data_pOnCrippleExplosion;
+    BGSDebris* Data_pOnCrippleGenericDebris;
+    BGSImpactDataSet* Data_pOnCrippleImpactDataSet;
     void* unk220;
-    void* Data_pDismemberExplosion;
-    void* Data_pDismemberGenericDebris;
-    void* Data_pDismemberImpactDataSet;
+    BGSExplosion* Data_pDismemberExplosion;
+    BGSDebris* Data_pDismemberGenericDebris;
+    BGSImpactDataSet* Data_pDismemberImpactDataSet;
     void* unk240;
-    void* Data_pExplosion;
-    void* Data_pExplosionGenericDebris;
-    void* Data_pExplosionImpactDataSet;
+    BGSExplosion* Data_pExplosion;
+    BGSDebris* Data_pExplosionGenericDebris;
+    BGSImpactDataSet* Data_pExplosionImpactDataSet;
     void* unk260;
-    void* Data_pSubsegmentExplosion;
+    BGSExplosion* Data_pSubsegmentExplosion;
     void* unk270;
     void* unk278;
     void* unk280;
@@ -190,18 +201,18 @@ public:
     void* unk360;
     void* unk368;
     void* unk370;
-    void* pBodyPartData;
+    BGSBodyPartData* pBodyPartData;
     void* SoundTagComponent;
     void* unk388;
     void* AttachParents_pArray;
     void* unk398;
     void* cFormEditorID_pData;
-    void* pBloodImpactMaterial;
-    void* pDismemberBlood;
-    void* pMeatCapTextureSet;
-    void* pMeatCollarTextureSet;
-    void* pCorpseOpenSound;
-    void* pCorpseCloseSound;
+    BGSMaterialType* pBloodImpactMaterial;
+    BGSArtObject* pDismemberBlood;
+    BGSTextureSet* pMeatCapTextureSet;
+    BGSTextureSet* pMeatCollarTextureSet;
+    BGSSoundDescriptorForm* pCorpseOpenSound;
+    BGSSoundDescriptorForm* pCorpseCloseSound;
     void* unk3D8;
     void* unk3E0;
     void* unk3E8;
@@ -270,10 +281,10 @@ public:
     void* unk5E0;
     void* unk5E8;
     void* unk5F0;
-    void* pUnarmedWeapon;
-    void* pMorphRace;
-    void* pArmorParentRace;
-    void* pDialogueQuest;
+    TESObjectWEAP* pUnarmedWeapon;
+    TESRace* pMorphRace;
+    TESRace* pArmorParentRace;
+    TESQuest* pDialogueQuest;
     void* SpeedOverrideA_pBuffer;
     void* unk620;
     void* unk628;
@@ -570,6 +581,13 @@ public:
 };
 
 // src: PC_PDB_2019 (TESRace, 1752 bytes; MorphSliders at +0x648)
+class BGSBodyPartData;
+class BGSMaterialType;
+class BGSArtObject;
+class BGSTextureSet;
+class BGSSoundDescriptorForm;
+class TESObjectWEAP;
+class TESQuest;
 class TESRace : public TESForm
 {
 public:
@@ -594,25 +612,25 @@ public:
     BSFixedString pRootBehaviorGraphName[2];                                     // +0x348 (16 B)
     BSFixedString pBehaviorGraphProjectName[2];                                  // +0x358 (16 B)
     void* pDefaultVoiceType[2];                                                  // +0x368 (16 B)
-    void* pBodyPartData;                                                         // +0x378
+    BGSBodyPartData* pBodyPartData;                                                         // +0x378
     uint64_t SoundTagComponent;                                                  // +0x380
     uint64_t AttachParents[3];                                                   // +0x388 (24 B)
     BSFixedString cFormEditorID;                                                 // +0x3a0
-    void* pBloodImpactMaterial;                                                  // +0x3a8
-    void* pDismemberBlood;                                                       // +0x3b0
-    void* pMeatCapTextureSet;                                                    // +0x3b8
-    void* pMeatCollarTextureSet;                                                 // +0x3c0
-    void* pCorpseOpenSound;                                                      // +0x3c8
-    void* pCorpseCloseSound;                                                     // +0x3d0
+    BGSMaterialType* pBloodImpactMaterial;                                                  // +0x3a8
+    BGSArtObject* pDismemberBlood;                                                       // +0x3b0
+    BGSTextureSet* pMeatCapTextureSet;                                                    // +0x3b8
+    BGSTextureSet* pMeatCollarTextureSet;                                                 // +0x3c0
+    BGSSoundDescriptorForm* pCorpseOpenSound;                                                      // +0x3c8
+    BGSSoundDescriptorForm* pCorpseCloseSound;                                                     // +0x3d0
     BSFixedString cBipedObjectNameA[32];                                         // +0x3d8 (256 B)
     void* pBipedObjectConditionA[32];                                            // +0x4d8 (256 B)
     uint64_t EquipSlotArray[3];                                                  // +0x5d8 (24 B)
     unsigned int uiValidEquipTypes;                                              // +0x5f0
     unsigned int unk5f4;                                                         // +0x5f4
-    void* pUnarmedWeapon;                                                        // +0x5f8
+    TESObjectWEAP* pUnarmedWeapon;                                                        // +0x5f8
     TESRace* pMorphRace;                                                         // +0x600
     TESRace* pArmorParentRace;                                                   // +0x608
-    void* pDialogueQuest;                                                        // +0x610
+    TESQuest* pDialogueQuest;                                                        // +0x610
     uint64_t SpeedOverrideA[3];                                                  // +0x618 (24 B)
     uint64_t pPhonemeTargetsA[3];                                                // +0x630 (24 B)
     BSTHashMap<unsigned int, BGSCharacterMorph::Slider*, BSTDefaultScatterTable> MorphSliders; // +0x648 (48 B)

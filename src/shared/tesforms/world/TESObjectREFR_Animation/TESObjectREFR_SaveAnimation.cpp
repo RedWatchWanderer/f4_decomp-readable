@@ -57,10 +57,11 @@ class NiControllerManager;
 class NiNode;
 class ExtraDataList;
 enum BIPED_OBJECT { kFirst, kLast = 43 };
+class ModelReferenceEffect;
 struct BIPOBJECT {
   char equipment[0x40];
   IAnimationGraphManagerHolder *spObjectGraphManager;
-  void *spHitEffect;
+  ModelReferenceEffect* spHitEffect;
   bool bSkinned;
 };
 // The second argument is the address of the single owning graph pointer.

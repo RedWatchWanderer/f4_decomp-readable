@@ -53,6 +53,9 @@ namespace ns_TESDataHandler_ctor {
 struct TESDataHandler;
 struct Object2;
 
+class TESRegionList;
+class TESFile;
+class TESRegionDataManager;
 struct TESDataHandler
 {
     BSSpinLock mLock0; // +0x0
@@ -89,8 +92,8 @@ struct TESDataHandler
     uint8_t padf9c[0x4];
     unsigned int iNextID; // +0xfa0
     uint8_t padfa4[0x4];
-    void* pActiveFile; // +0xfa8
-    void* listFiles_m_item; // +0xfb0
+    TESFile* pActiveFile; // +0xfa8
+    TESFile* listFiles_m_item; // +0xfb0
     void* listFiles_m_pkNext; // +0xfb8
     unsigned char mfc0; // +0xfc0
     uint8_t padfc1[0xf];
@@ -1654,13 +1657,14 @@ private:
     Row rows[3];
 };
 
+class NiCamera;
 class NiUpdateData {
 public:
     NiUpdateData() : deltaTime(0.0f), updateContext(nullptr), controllerContext(nullptr), flags(0) {}
 
 private:
     float deltaTime;
-    void* updateContext;
+    NiCamera* updateContext;
     void* controllerContext;
     uint32_t flags;
 };
@@ -1807,6 +1811,7 @@ enum ENUM_FORM_ID : uint8_t {
 #define SLOTS32(p) SLOTS16(p##a) SLOTS16(p##b)
 #define SLOTS64(p) SLOTS32(p##a) SLOTS32(p##b)
 
+class TESFileArray;
 class TESForm {
 public:
     SLOTS8(A) SLOTS4(B) SLOT(C)
@@ -1825,7 +1830,7 @@ public:
     void ClearFormFlags(uint32_t flags) { formFlags &= ~flags; }
 
 private:
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -3209,12 +3214,13 @@ public:
   void RemovePlayerMapMarker();
 };
 
+class TESWorldSpace;
 class TES {
 public:
   char pad0[0xa0];
   BSSimpleList<NiPointer<ImageSpaceModifierInstance> > listModifiers;
   char pad1[0x28];
-  void *pPendingCell;
+  TESWorldSpace* pPendingCell;
   void ClearAllCells(bool abBufferedonly, bool abDoNotSetInterior);
   void ClearTransitionCells();
   NavMeshInfoMap *GetNavMeshInfoMap();
@@ -5498,11 +5504,12 @@ public:
 };
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
 
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };
@@ -5581,14 +5588,16 @@ struct Unknown_FileHeader {
 };
 
 // A plugin file.  src: PC_PDB_2019 (TESFile)
+class BSFile;
+class TESObjectCELL;
 class TESFile {
 public:
     int32_t m_lastError;
     TESFile* pThreadSafeParent;
     Unknown_FileMap ThreadSafeFileMap;
     void* spPageCache;
-    void* m_pLockedFile;
-    void* m_pFile;
+    BSFile* m_pLockedFile;
+    BSFile* m_pFile;
     void* pFormUserDataBitArray;
     void* pFormVersionBitArray;
     void* pFormIDBitArray;
@@ -5598,7 +5607,7 @@ public:
     uint32_t m_uiBufferAllocSize;
     uint32_t m_firstCellOffset;
     uint32_t m_currCellOffset;
-    void* m_pCurrCell;
+    TESObjectCELL* m_pCurrCell;
     uint32_t m_currRefOffset;
     Unknown_Form m_currentform;
     uint32_t m_currentchunkID;
@@ -5658,6 +5667,7 @@ struct Unknown_List {
 };
 
 // The game's data: forms and plugin files.  src: PC_PDB_2019 (TESDataHandler)
+class TESRegionList;
 class TESDataHandler {
 public:
     void CollectFiles(Unknown_Names& arFileA, bool abMasterOnly, bool abDependentOnly);
@@ -5666,7 +5676,7 @@ public:
     Unknown_Singleton singleton;
     void* pObjectList;
     Unknown_PointerArray pFormArrayA[159];
-    void* pRegionList;
+    TESRegionList* pRegionList;
     Unknown_PrimitiveArray arrayInteriorCells;
     Unknown_PrimitiveArray arrayAddonNodes;
     Unknown_List listBadForms;
@@ -6161,6 +6171,7 @@ public:
 };
 
 // src: PC_PDB_2019 (class TESFile; only the fields this function uses, at their real offsets)
+class BSFile;
 class TESFile
 {
 public:
@@ -6180,8 +6191,8 @@ public:
     unsigned long long uiUnknown30;   // ThreadSafeFileMap, meaning unknown
     unsigned long long uiUnknown38;   // ThreadSafeFileMap, meaning unknown
     unsigned long long uiUnknown40;   // spPageCache, meaning unknown
-    void* m_pLockedFile;
-    void* m_pFile;
+    BSFile* m_pLockedFile;
+    BSFile* m_pFile;
     void* pFormUserDataBitArray;
     void* pFormVersionBitArray;
     void* pFormIDBitArray;
@@ -6191,7 +6202,7 @@ public:
     unsigned int m_uiBufferAllocSize;
     unsigned int m_firstCellOffset;
     unsigned int m_currCellOffset;
-    void* m_pCurrCell;
+    TESObjectCELL* m_pCurrCell;
     unsigned int m_currRefOffset;
     unsigned int uiUnknown29C;   // m_currentform, meaning unknown
     unsigned long long uiUnknown2A0;   // m_currentform, meaning unknown

@@ -260,6 +260,7 @@ extern "C" char BSPSysRecycleBoundModifier_ModifierTagS[];
 
 // A recycle-bound modifier: two radius triples and a trailing pointer.
 // src: RTTI (BSPSysRecycleBoundModifier)
+class NiAVObject;
 struct BSPSysRecycleBoundModifier
 {
     void*  m_pVtable;      // +0x00
@@ -270,7 +271,7 @@ struct BSPSysRecycleBoundModifier
     float  m_fBound3;      // +0x3c
     float  m_fBound4;      // +0x40
     float  m_fBound5;      // +0x44
-    void*  m_pOwner;       // +0x48
+    NiAVObject*  m_pOwner;       // +0x48
 };
 
 // Builds a recycle-bound modifier with both radius triples at their defaults.

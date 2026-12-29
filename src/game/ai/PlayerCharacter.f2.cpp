@@ -640,10 +640,11 @@ public:
 extern BSFixedString* BSFixedString_ctor_char(BSFixedString*, const char*);
 extern BSFixedString* BSFixedString_ctor_2(BSFixedString*, const BSFixedString&);
 extern void BSFixedString_dtor(BSFixedString*);
+class BGSMessage;
 class TutorialEvent {
 public:
     BSFixedString name;
-    void* data;
+    BGSMessage* data;
     explicit TutorialEvent(const BSFixedString& key) { BSFixedString_ctor_2(&name, key); data = 0; }
     ~TutorialEvent() { BSFixedString_dtor(&name); }
 };

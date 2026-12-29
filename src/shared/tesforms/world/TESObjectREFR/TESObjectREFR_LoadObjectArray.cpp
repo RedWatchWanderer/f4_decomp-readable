@@ -108,10 +108,11 @@ public:
 };
 
 // src: PC_PDB_2019 (NiUpdateData)
+class NiCamera;
 struct NiUpdateData
 {
     float fTime;            // 0x00
-    void* pCamera;          // 0x08
+    NiCamera* pCamera;          // 0x08
     void* pUpdateParent;    // 0x10
     unsigned int uiFlags;   // 0x18
 };

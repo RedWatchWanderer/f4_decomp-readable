@@ -187,6 +187,9 @@ public:
 };
 
 // src: PDB 1.10.155 (struct, members, the constructor, the size, 0x90)
+class MagicItem;
+class EffectItem;
+class MagicCaster;
 struct SpawnExplosionData
 {
     // Q14: the constructor clears the six optional pointers and sets the scale; the caller fills the rest
@@ -197,9 +200,9 @@ struct SpawnExplosionData
     TESObjectREFR* pOwnerRef;      // 10
     TESObjectREFR* pExplodedRef;   // 18
     TESObjectREFR* pSpawnRef;      // 20
-    void* pSpell;                  // 28
-    void* pEffect;                 // 30
-    void* pCaster;                 // 38
+    MagicItem* pSpell;                  // 28
+    EffectItem* pEffect;                 // 30
+    MagicCaster* pCaster;                 // 38
     NiPoint3 Origin;               // 40
     unsigned char unknown04c[0x4];
     NiMatrix3 Rotation;            // 50

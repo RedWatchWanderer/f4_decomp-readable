@@ -2389,11 +2389,12 @@ class MagicItem;
 
 void* MagicItem_GetUsageMonitorEffect(void* apSpell);
 
+class EffectItem;
 class ActiveEffect {
 public:
     float ActiveEffect_GetMagnitude() const;
     uint8_t pad00[0x50];
-    void* pSource;
+    EffectItem* pSource;
 };
 
 template <class T>
@@ -2842,6 +2843,7 @@ class TESObjectREFR;
 class EffectItem;
 class EffectSetting;
 
+class TESConditionItem;
 class EffectSetting
 {
 public:
@@ -2849,7 +2851,7 @@ public:
     const ActorValueInfo* GetResistanceVariable() const;
 
     unsigned char unk_000[0x1A8];
-    void* Conditions_pHead;
+    TESConditionItem* Conditions_pHead;
 };
 
 class TESObjectREFR
@@ -3065,10 +3067,11 @@ public:
   }
 };
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags;
   unsigned formID;
   char formState[8];
@@ -4792,13 +4795,14 @@ namespace ns_MagicTarget_lambda_8cf0d581_operator_call {
 class MagicItem;
 class TESBoundObject;
 
+class EffectItem;
 struct ActiveEffect
 {
     uint64_t unknown00, unknown08, unknown10, unknown18, unknown20, unknown28;
     uint64_t unknown30, unknown38, unknown40;
     MagicItem* pSpell;
-    void* pEffect;
-    void* pTarget;
+    EffectItem* pEffect;
+    MagicTarget* pTarget;
     TESBoundObject* pSource;
 };
 
@@ -5055,11 +5059,12 @@ public:
 
 
 // Manager of the default objects
+class TESFileArray;
 class BGSDefaultObjectManager : public BSTSingletonImplicit<BGSDefaultObjectManager>
 {
 public:
     void* unk00;   // 0x00
-    void* SourceFiles_pArray;   // 0x08
+    TESFileArray* SourceFiles_pArray;   // 0x08
     void* unk10;   // 0x10
     void* unk18;   // 0x18
     void* unk20;   // 0x20
@@ -5209,10 +5214,18 @@ public:
     virtual void unresolved_vfunc_117();
 };
 
+class BGSTransform;
+class EffectSetting;
+class QueuedFile;
+class BGSMaterialSwap;
+class BGSEquipSlot;
+class DestructibleObjectData;
+class BGSSoundDescriptorForm;
+class SpellItem;
 class AlchemyItem : public MagicItem
 {
 public:
-    void* SourceFiles_pArray;   // 0x08
+    TESFileArray* SourceFiles_pArray;   // 0x08
     void* unk10;   // 0x10
     void* unk18;   // 0x18
     void* unk20;   // 0x20
@@ -5222,7 +5235,7 @@ public:
     void* unk40;   // 0x40
     void* unk48;   // 0x48
     void* unk50;   // 0x50
-    void* PreviewTransform_pTransform;   // 0x58
+    BGSTransform* PreviewTransform_pTransform;   // 0x58
     void* SoundTagComponent;   // 0x60
     void* unk68;   // 0x68
     void* strFullName_StringData_pData;   // 0x70
@@ -5234,16 +5247,16 @@ public:
     void* unkA0;   // 0xa0
     void* unkA8;   // 0xa8
     void* unkB0;   // 0xb0
-    void* pAVEffectSetting;   // 0xb8
+    EffectSetting* pAVEffectSetting;   // 0xb8
     void* unkC0;   // 0xc0
-    void* spPreloadedItem_pPtr;   // 0xc8
+    QueuedFile* spPreloadedItem_pPtr;   // 0xc8
     void* unkD0;   // 0xd0
     void* cModel_pData;   // 0xd8
     void* pTexturesA;   // 0xe0
     void* pMaterialsA;   // 0xe8
     void* pAddonsA;   // 0xf0
     void* unkF8;   // 0xf8
-    void* pSwapForm;   // 0x100
+    BGSMaterialSwap* pSwapForm;   // 0x100
     void* unk108;   // 0x108
     void* unk110;   // 0x110
     void* TextureName_pData;   // 0x118
@@ -5253,19 +5266,19 @@ public:
     void* unk138;   // 0x138
     void* unk140;   // 0x140
     void* unk148;   // 0x148
-    void* pEquipSlot;   // 0x150
+    BGSEquipSlot* pEquipSlot;   // 0x150
     void* unk158;   // 0x158
-    void* pData;   // 0x160
+    DestructibleObjectData* pData;   // 0x160
     void* unk168;   // 0x168
-    void* pPickupSound;   // 0x170
-    void* pPutdownSound;   // 0x178
+    BGSSoundDescriptorForm* pPickupSound;   // 0x170
+    BGSSoundDescriptorForm* pPutdownSound;   // 0x178
     void* unk180;   // 0x180
-    void* pCraftingUseSound;   // 0x188
+    BGSSoundDescriptorForm* pCraftingUseSound;   // 0x188
     void* unk190;   // 0x190
     void* unk198;   // 0x198
     void* unk1A0;   // 0x1a0
     void* unk1A8;   // 0x1a8
-    void* data_pAddictionItem;   // 0x1b0
+    SpellItem* data_pAddictionItem;   // 0x1b0
 };
 
 class ActiveEffect;
@@ -5320,6 +5333,9 @@ enum ForEachResult
 };
 
 // An active effect on a target
+class NiNode;
+class EffectItem;
+class TESBoundObject;
 class ActiveEffect
 {
 public:
@@ -5328,18 +5344,18 @@ public:
     void* unk00;   // 0x00
     void* unk08;   // 0x08
     void* unk10;   // 0x10
-    void* HitEffectController_pEffect;   // 0x18
+    ActiveEffect* HitEffectController_pEffect;   // 0x18
     void* unk20;   // 0x20
     void* unk28;   // 0x28
     void* unk30;   // 0x30
     void* unk38;   // 0x38
-    void* spSourceNode_m_pObject;   // 0x40
+    NiNode* spSourceNode_m_pObject;   // 0x40
     MagicItem* pSpell;   // 0x48: the item the effect comes from
-    void* pEffect;   // 0x50
+    EffectItem* pEffect;   // 0x50
     MagicTarget* pTarget;   // 0x58: the target of the effect
-    void* pSource;   // 0x60
+    TESBoundObject* pSource;   // 0x60
     void* pHitEffects;   // 0x68
-    void* pDisplacementSpell;   // 0x70
+    MagicItem* pDisplacementSpell;   // 0x70
     void* unk78;   // 0x78
     unsigned int fMagnitude;   // 0x80
     unsigned int uiFlags;   // 0x84: flags
@@ -5430,6 +5446,7 @@ public:
 };
 
 
+class TESBoundObject;
 class ActiveEffect {
 public:
     void Dispel(bool abForce);
@@ -5445,7 +5462,7 @@ public:
     MagicItem* pSpell;
     EffectItem* pEffect;
     uint64_t pTarget;
-    void* pSource;
+    TESBoundObject* pSource;
     uint64_t unk68, unk70, unk78;
     uint32_t fMagnitude;
     uint32_t uiFlags;
@@ -5686,6 +5703,11 @@ public:
     virtual bool unresolved_vfunc_117();   // +0x3a8
 };
 
+class NiNode;
+class EffectItem;
+class MagicTarget;
+class TESBoundObject;
+class MagicItem;
 class ActiveEffect
 {
 public:
@@ -5696,18 +5718,18 @@ public:
     void* unk00;   // 0x00
     void* unk08;   // 0x08
     void* unk10;   // 0x10
-    void* HitEffectController_pEffect;   // 0x18
+    ActiveEffect* HitEffectController_pEffect;   // 0x18
     void* unk20;   // 0x20
     void* unk28;   // 0x28
     void* unk30;   // 0x30
     void* unk38;   // 0x38
-    void* spSourceNode_m_pObject;   // 0x40
+    NiNode* spSourceNode_m_pObject;   // 0x40
     MagicEffect* pSpell;   // 0x48: the magic effect this active effect was made from
-    void* pEffect;   // 0x50
-    void* pTarget;   // 0x58
-    void* pSource;   // 0x60
+    EffectItem* pEffect;   // 0x50
+    MagicTarget* pTarget;   // 0x58
+    TESBoundObject* pSource;   // 0x60
     void* pHitEffects;   // 0x68
-    void* pDisplacementSpell;   // 0x70
+    MagicItem* pDisplacementSpell;   // 0x70
     void* unk78;   // 0x78
     unsigned int fMagnitude;   // 0x80
     unsigned int uiFlags;   // 0x84: flags, bit 0x12 keeps an effect from being dispelled
@@ -6368,12 +6390,15 @@ public:
     virtual float Evaluate(void* a, void* b, void* c);
 };
 
+class MagicItem;
+class EffectItem;
+class TESBoundObject;
 struct ActiveEffect {
     uint8_t unk00[0x48];
-    void* a;
-    void* b;
+    MagicItem* a;
+    EffectItem* b;
     EffectSource* source;
-    void* c;
+    TESBoundObject* c;
 };
 
 struct EffectOwner;
@@ -7659,7 +7684,11 @@ namespace BSContainer {enum ForEachResult {Stop,Continue};}
 // Traversal/API precedent: submitted sub_6bafddc8f1d44a628ccb,
 // sol-3/clm_cc464684ba994ff0ab28/candidate.cpp. Own target semantics below.
 // Layouts: PC_PDB_2019 Mathisto edec9b8; lane2 600-active174 Library evidence.
-class MagicItem; class EffectItem; class TESBoundObject; class ActorValueInfo; class ActiveEffect;
+class MagicItem;
+class EffectItem;
+class TESBoundObject;
+class ActorValueInfo;
+class ActiveEffect;
 class EffectSetting { public: const ActorValueInfo* GetResistanceVariable() const; };
 class MagicTarget {
 public:
@@ -8320,6 +8349,8 @@ namespace ns_BSTArray_ForEach_lambda_b6c43b3c {
 class MagicItem;
 class TESBoundObject;
 
+class EffectItem;
+class MagicTarget;
 class ActiveEffect
 {
 public:
@@ -8328,8 +8359,8 @@ public:
     uint64_t unknown08, unknown10, unknown18, unknown20, unknown28;
     uint64_t unknown30, unknown38, unknown40;
     MagicItem* pSpell;
-    void* pEffect;
-    void* pTarget;
+    EffectItem* pEffect;
+    MagicTarget* pTarget;
     TESBoundObject* pSource;
 };
 
@@ -8560,12 +8591,13 @@ namespace BSContainer
     };
 }
 
+class MagicItem;
 class ActiveEffect
 {
 public:
     void** vtable;
     char pad0[0x40];
-    void* pSpell;
+    MagicItem* pSpell;
     char pad1[0x20];
     void* pDisplacementSpell;
 };
@@ -9098,6 +9130,11 @@ struct Unknown_Controller {
 };
 
 // A magic effect active on a target.  src: PC_PDB_2019 (class ActiveEffect: BSIntrusiveRefCounted at 0x08, uiFlags at 0x84)
+class NiNode;
+class MagicItem;
+class EffectItem;
+class MagicTarget;
+class TESBoundObject;
 class ActiveEffect {
 public:
     virtual ~ActiveEffect();
@@ -9109,13 +9146,13 @@ public:
     Unknown_Controller HitEffectController;
     void* PersistentSound;
     uint32_t hCaster;
-    void* spSourceNode;
-    void* pSpell;
-    void* pEffect;
-    void* pTarget;
-    void* pSource;
+    NiNode* spSourceNode;
+    MagicItem* pSpell;
+    EffectItem* pEffect;
+    MagicTarget* pTarget;
+    TESBoundObject* pSource;
     void* pHitEffects;
-    void* pDisplacementSpell;
+    MagicItem* pDisplacementSpell;
     float fElapsedSeconds;
     float fDuration;
     float fMagnitude;
@@ -9885,13 +9922,14 @@ public:
 class EffectSetting : public EffectSettingBase, public BGSKeywordForm {};
 
 // src: PC_PDB_2019 (class and member names).  Reasoned field: the item that cast the effect.
+class MagicItem;
 class ActiveEffect {
 public:
     EffectSetting* QEffectSetting() const;
     void Dispel(bool abForce);
 
     uint8_t unk00[0x48];
-    void* pSource;
+    MagicItem* pSource;
 };
 
 // Dispels every other effect whose base effect has the current keyword.  src: PC_PDB_2019 (class and field names)
@@ -11430,9 +11468,10 @@ int32_t SortedInsert_BSTSmartPointer(SortedArray* entries, SortedObject* const& 
 // @f4 0x140c72000
 namespace ns_BSScrapArray_ActiveEffect_ctor {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
 };
@@ -12406,10 +12445,11 @@ extern "C" Cls* MagicTarget_SpellDispelData_scalar_deleting_dtor(Cls* self, uint
 // @f4 0x140c72b00
 namespace ns_BSTArray_ActiveEffect_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

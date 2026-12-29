@@ -96,11 +96,12 @@ public:
 }  // namespace Json
 
 // Places a custom map marker: two coordinates and an optional flag.  src: RTTI (class name)
+class PipboyCommandResult;
 struct SetCustomMapMarkerCommand {
     const void* const* vtable;
     void* unk08;
-    void* pValidationResult;
-    void* pExecutionResult;
+    PipboyCommandResult* pValidationResult;
+    PipboyCommandResult* pExecutionResult;
     void* unk20;
     float x;
     float y;

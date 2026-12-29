@@ -1436,12 +1436,13 @@ struct PathingStreamSaveGame {
 extern void PathingStreamSaveGame_ctor(PathingStreamSaveGame *, BGSSaveFormBuffer *);
 extern void PathingStreamSaveGame_dtor(PathingStreamSaveGame *);
 
+class BSActorPathingMessageQueue;
 struct BGSProcedureFollowExecState {
   void *methods;
   ReferenceHandle followHandle;
   ProcedureItem *target, *location, *destination;
   SavedPath *path;
-  void *followData;
+  BSActorPathingMessageQueue* followData;
   SavedPath *previousPath;
   char savedLocation[0x14];
   float delay, distance, speed, timer;
@@ -2017,6 +2018,9 @@ extern unsigned int uFollowingCompanionFailsBeforeWarpAttempt_uValue_str;
 extern float fFollowingCompanionFailsAtDistanceRatio_uValue_str;
 
 
+class PathingRequest;
+class BSActorPathingMessageQueue;
+class BSPathingSolution;
 class BGSProcedureFollowExecState : public BGSTypedItem<BGSProcedureFollowExecState, IProcedureTreeExecState>
 {
 public:
@@ -2025,10 +2029,10 @@ public:
     const IAIWorldLocation* pEndWhenFollowerAtLocation;
     const IAIWorldLocation* pEndWhenLeaderAtLocation;
     const IAIWorldLocation* pEndWhenLeaderLeavesLocation;
-    void* spRequest;
-    void* spTargetNotFollowingPathBuildingQueue;
-    void* spTargetNotFollowingPathRequest;
-    void* spTargetNotFollowingPathNextPath;
+    PathingRequest* spRequest;
+    BSActorPathingMessageQueue* spTargetNotFollowingPathBuildingQueue;
+    PathingRequest* spTargetNotFollowingPathRequest;
+    BSPathingSolution* spTargetNotFollowingPathNextPath;
     CompanionWarpUtil WarpUtil;
 };
 

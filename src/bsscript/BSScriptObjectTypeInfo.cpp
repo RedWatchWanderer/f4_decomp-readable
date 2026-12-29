@@ -1645,6 +1645,7 @@ namespace ns_BSScript_ObjectTypeInfo_GetVariableNameArray {
 // src: PC_PDB_2019 0x1426f43a0
 
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void* pScrapHeap;
@@ -3725,9 +3726,10 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_uint_BSTScatterTableScrapAlloca
 
 // @f4 0x1426f9e20
 namespace ns_BSScript_MemberArrayBuilderFunctor_ctor {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    const void* vtable;
+    const ScrapHeap* vtable;
     void* owner;
     uint32_t scratch;
 };

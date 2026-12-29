@@ -297,6 +297,12 @@ template<class T> struct ScatterTable {
 struct PlayerAction { float time; BSPointerHandle<TESObjectREFR> target; int32_t previous; };
 struct MapHeader { void* allocator; };
 template<class T> struct PlayerMap : public MapHeader, public ScatterTable<T> {};
+class DialoguePackage;
+class TESClass;
+class BSLight;
+class BGSTextureSet;
+class BGSScene;
+class TESObjectWEAP;
 class PlayerCharacter : public Actor {
 public:
     virtual void SaveGame(BGSSaveFormBuffer *);
@@ -322,7 +328,7 @@ public:
     PlayerMap<SpeechEntry> currentSayOnceInfosMap;
     PlayerMap<SpeechEntry> currentSpeechRepeatMap;
     uint8_t droppedRefListData[0x30];
-    void* cachedWorldspace;
+    TESWorldSpace* cachedWorldspace;
     NiPoint3 exteriorPosition;
     uint8_t pipboyAnimSubGraphData[0x84];
     PLAYER_TARGET_LOC queuedFlightLoc;
@@ -331,15 +337,15 @@ public:
     PlayerArray<uint32_t> rumorTopicInfoList;
     uint32_t testChallangeInfoID;
     uint8_t closestConversationAlignmentData[0x4];
-    void* closestConversation;
-    void* aiConversationRunning;
+    DialoguePackage* closestConversation;
+    DialoguePackage* aiConversationRunning;
     int32_t numberofStealWarnings;
     float stealWarningTimer;
     int32_t numberofPickpocketWarnings;
     float pickPocketWarningTimer;
     AITimeStamp warnToLeaveTimeStamp;
     uint8_t usingTeleportDoorTimeStampData[0xc];
-    void* currentPrisonFaction;
+    TESFaction* currentPrisonFaction;
     uint32_t jailSentence;
     uint8_t autoAimDebugSphereData[0x1c];
     int32_t vampireFeedDetection;
@@ -372,13 +378,13 @@ public:
     uint8_t playerMarkerPathData[0x8];
     uint32_t skillTrainingsThisLevel;
     uint8_t defaultClassAlignmentData[0x4];
-    void* defaultClass;
+    TESClass* defaultClass;
     uint32_t crimeCounts[7];
     uint8_t pendingPoisonData[0x14];
     int64_t totalPlayingTime;
     uint32_t characterSeed;
     uint8_t lastKnownGoodLocationData[0x1c];
-    void* pipboyLight;
+    BSLight* pipboyLight;
     uint8_t niPipboyLightData[0x10];
     PlayerAutoAimEventSource autoAimActor;
     uint8_t homingTargetData[0x10];
@@ -403,10 +409,10 @@ public:
     uint8_t resistArrestCrimeAlignmentData[0x5];
     Crime* resistArrestCrime;
     BGSCharacterTint::Entries* tintingData;
-    void* complexion;
+    BGSTextureSet* complexion;
     TESRace* charGenRace;
     uint8_t currentAlchemyEffectData[0x10];
-    void* commandTarget;
+    TESObjectREFR* commandTarget;
     uint8_t walkThroughDoorData[0x18];
     float vatsCriticalCharge;
     uint32_t vatsCriticalCount;
@@ -415,14 +421,14 @@ public:
     uint8_t lastMagnetismActorData[0x10];
     BSPointerHandle<TESObjectREFR> workstationBeingLeft;
     BSPointerHandle<Actor> actorLeavingWorkstation;
-    void* allowDialogueCameraScene;
+    BGSScene* allowDialogueCameraScene;
     BSPointerHandle<Actor> helloActor;
     uint8_t weaponAmmoRefAlignmentData[0x4];
-    void* weaponAmmoRef;
+    TESObjectREFR* weaponAmmoRef;
     uint8_t equippingAmmoCountData[0x8];
     BSPointerHandle<TESObjectREFR> lastUsedPowerArmor;
     uint8_t lastUsedPowerArmorMarkerPathData[0xc];
-    void* lastUsedThrownWeapon;
+    TESObjectWEAP* lastUsedThrownWeapon;
     uint8_t powerArmorInteriorSoundHandleData[0x8];
     PlayerArray<Terminal> lockedTerminals;
     uint8_t boneMapping1stTo3rdData[0x2c];

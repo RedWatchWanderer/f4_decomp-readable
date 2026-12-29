@@ -21,6 +21,7 @@ class TESPackage : public TESForm {
     unsigned char packageData[0xA8];
 };
 
+class NiAVObject;
 class SpectatorThreatInfo {
 public:
     int source;
@@ -32,7 +33,7 @@ public:
     NiPoint3 lastKnownPosTarget;
     bool hasSource;
     bool hasTarget;
-    void* debugGeometry;
+    NiAVObject* debugGeometry;
 };
 
 class SpectatorPackage : public TESPackage {

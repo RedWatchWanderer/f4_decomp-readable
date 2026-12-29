@@ -2557,10 +2557,11 @@ public:
   const char *entry;
 };
 class TerminalMenu;
+class BGSMessage;
 class TutorialEvent {
 public:
   BSFixedString name;
-  void *data;
+  BGSMessage* data;
   TutorialEvent(const BSFixedString &n) : name(n), data(0) {}
 };
 enum UI_MESSAGE_TYPE { HideMenu = 3 };
@@ -2827,10 +2828,11 @@ public:
   const char *pData;
   const char *QString() const;
 };
+class BGSMessage;
 class TutorialEvent {
 public:
   BSFixedString name;
-  void *data;
+  BGSMessage* data;
   TutorialEvent(const BSFixedString &n) : name(n), data(0) {}
 };
 template <class T> class BSTEventSource {
@@ -3114,11 +3116,12 @@ const char* GetTextAfterLocalizationId(const detail::BSFixedString<char, true>& 
 class TESObjectREFR;
 class ExtraDataList;
 
+class TESConditionItem;
 class TESCondition {
 public:
     bool IsTrue(TESObjectREFR* actionRef, TESObjectREFR* targetRef) const;
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 

@@ -1540,10 +1540,11 @@ void* VelocityObstacle_Utilities_BuildOpenEdgeListsVisitor_scalar_deleting_dtor(
 // @f4 0x142566c10
 namespace ns_BSTArray_BSScrapArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };
@@ -2052,9 +2053,10 @@ bool ScrapPointerArray1425672c0::BSTArray_InitialReserve_BSScrapArray(uint32_t c
 // @f4 0x142567300
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_InitialReserve {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
     uint32_t unknown014;
@@ -2199,9 +2201,10 @@ void Owner_1425674e0::BSTArray_RemoveFast_BSScrapArray(uint32_t index, uint32_t 
 // @f4 0x142567540
 namespace ns_BSTArray_BSFastNavmeshVertHandle_BSScrapArrayAllocator_SetAllocSize {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
     uint32_t unknown014;
@@ -2307,9 +2310,10 @@ void BSTArray_SetAllocSize_BSTSmallArrayHeapAllocator_672(Array_1425675c0* array
 // @f4 0x142567600
 namespace ns_BSTArray_SetAllocSize_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
     uint32_t unknown014;

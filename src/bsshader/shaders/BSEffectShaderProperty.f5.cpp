@@ -189,6 +189,7 @@ public:
     ShadowSceneNode* pActiveShadowSceneNode;
 };
 
+class BSEffectShaderData;
 class BSShaderProperty : public NiRefObject {
 public:
     class RenderPassArray {
@@ -281,7 +282,7 @@ public:
     RenderPassArray kRenderPassList;
     RenderPassArray kDebugRenderPassList;
     BSFadeNode* pFadeNode;
-    void* pEffectData;
+    BSEffectShaderData* pEffectData;
     BSShaderMaterial* pMaterial;
     unsigned int uiLastAccumTime;
     float fLODFade;
@@ -297,13 +298,14 @@ extern bool BSEffectShaderProperty_bLightingEnabled;
 extern unsigned char BSShaderManager_ucCurrentMeshLODLevel;
 extern bool BSShaderManager_St_ForceEffectShaderPremultAlpha;
 
+class NiColor;
 class BSEffectShaderProperty : public BSShaderProperty {
 public:
     virtual RenderPassArray* GetRenderPasses(BSGeometry* apGeom, unsigned int auiRenderMode, BSShaderAccumulator* apAccumulator);
     unsigned int DetermineTechniqueID(BSGeometry* apGeom, NiAlphaProperty* apAlpha) const;
 
     BSParticleShaderCubeEmitter* pEnvCubeEmitter;
-    const void* pExternalEmitColor;
+    const NiColor* pExternalEmitColor;
     unsigned int uiBaseTextureIndex;
 };
 

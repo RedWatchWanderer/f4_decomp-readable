@@ -736,11 +736,12 @@ public:
 extern BGSAIOperationsMeter* BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter;
 extern float fAIDistanceRadiusMinLocation_uValue_str, fFleeDoneDistanceInterior_uValue_str, fFleeDoneDistanceExterior_uValue_str;
 
+class BGSProcedureTravelExecState;
 class BGSProcedureFleeExecState {
 public:
     virtual ~BGSProcedureFleeExecState() throw();
     const IAIWorldLocation* pLocation;                    // 0x08
-    void* pTravelExecState;                               // 0x10
+    BGSProcedureTravelExecState* pTravelExecState;                               // 0x10
     BSTSmartPointer<BSPathingRequest> spRequest;          // 0x18
     NiPoint3 pFleePoint;                                  // 0x20
     float fFleeDist;                                      // 0x2c

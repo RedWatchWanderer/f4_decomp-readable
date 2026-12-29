@@ -2563,11 +2563,12 @@ public:
 
 extern BSResource::EntryDB<BSModelDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_BSModelDB;
 
+class BSInstanceTriShape;
 class GrassType {
 public:
     ~GrassType();
 
-    void* pTriShape;
+    BSInstanceTriShape* pTriShape;
     ModelEntry* model;
 };
 

@@ -615,13 +615,14 @@ private:
 };
 
 // src: PC_PDB_2019 0x1402ce5c0
+class BGSSoundCategory;
 class BGSSoundDescriptor {
 protected:
     virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution>& arResolutionA,
                                 BSISoundDescriptor::ExtraResolutionData* apData) const;
 
 private:
-    void* descriptorInterface;
+    BGSSoundCategory* descriptorInterface;
     void* descriptorOwner;
 };
 

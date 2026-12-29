@@ -97,13 +97,14 @@ public:
     unsigned short m_usGrowBy;
 };
 
+class NiParticleSystem;
 class NiPSysModifier : public NiObject {
 public:
     void CopyMembers(NiPSysModifier* pkDest, NiCloningProcess& kCloning);
 
     void* pUnknown10;
     void* pUnknown18;
-    void* pUnknown20;
+    NiParticleSystem* pUnknown20;
     void* pUnknown28;
 };
 

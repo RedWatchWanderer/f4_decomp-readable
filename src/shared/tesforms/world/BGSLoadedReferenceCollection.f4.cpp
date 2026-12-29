@@ -407,13 +407,14 @@ public:
 
 enum ENUM_FORM_ID {};
 
+class TESBoundObject;
 class FindObjectIterator {
 public:
     struct ObjectData {
         char pad[0x18];
     };
     ENUM_FORM_ID eFormType;
-    void* pObject;
+    TESBoundObject* pObject;
     BSPointerHandle<TESObjectREFR> hActivatingRef;
     BSPointerHandle<TESObjectREFR> hCurrentRef;
     float fCurrentDistanceSquared;

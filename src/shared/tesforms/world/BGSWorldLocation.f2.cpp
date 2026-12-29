@@ -32,10 +32,11 @@ float BGSWorldLocation_GetDistance(PositionedPoint* a, PositionedPoint* b)
 
 // @f4 0x140390ea0
 namespace ns_BGSWorldLocation_GetModifiedDistance {
+class TESForm;
 struct BGSWorldLocation // src: PDB 1.10.155
 {
     NiPoint3 Point;
-    void* pSpace;
+    TESForm* pSpace;
 };
 
 extern const float real_7f7fffff;

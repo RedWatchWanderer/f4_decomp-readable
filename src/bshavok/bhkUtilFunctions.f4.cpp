@@ -100,27 +100,32 @@ public:
     virtual void RemoveBodiesFromWorld(const hkArrayBase<hknpBodyId>& arBodyIds);
 };
 
+class NiAVObject;
 class bhkNPCollisionObject {
 public:
     void* pVftable;
     void* pPad08;
-    void* pPad10;
+    NiAVObject* pPad10;
     void* pPad18;
     bhkPhysicsSystem* pSystem;
 };
 
+class hknpMotionManager;
+class hknpBody;
+class hkAabb16;
+class hkStringPtr;
 class hknpWorld {
 public:
     void* pPad00;
     void* pPad08;
-    void* pPad10;
-    void* pPad18;
-    void* pPad20;
+    hknpWorld* pPad10;
+    hknpMotionManager* pPad18;
+    hknpBody* pPad20;
     void* pPad28;
     void* pPad30;
-    void* pPad38;
+    hkAabb16* pPad38;
     void* pPad40;
-    void* pPad48;
+    hkStringPtr* pPad48;
     void* pPad50;
     void* pPad58;
     hknpBSWorld* pBSWorld;
@@ -529,6 +534,7 @@ public:
     hkUint16 m_offset;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual int getType() const;
@@ -553,7 +559,7 @@ public:
     hkUint16 m_flags;
     hkReal m_convexRadius;
     hkUlong m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape {
@@ -873,6 +879,7 @@ class hkpConstraintData : public hkReferencedObject {
 public:
   virtual int getType() const;
 };
+class hkpConstraintAtom;
 class hknpConstraint {
 public:
   hknpBodyId m_bodyIdA, m_bodyIdB;
@@ -880,7 +887,7 @@ public:
   hknpConstraintId m_id;
   unsigned short m_immediateId;
   unsigned char m_flags, m_type;
-  void *m_atoms;
+  hkpConstraintAtom* m_atoms;
   unsigned short m_sizeOfAtoms, m_sizeOfSchemas;
   unsigned char m_numSolverResults, m_numSolverElemTemps;
   unsigned short m_runtimeSize;
@@ -1076,6 +1083,7 @@ class hkpConstraintData : public hkReferencedObject {
 public:
   virtual int getType() const;
 };
+class hkpConstraintAtom;
 class hknpConstraint {
 public:
   hknpBodyId m_bodyIdA, m_bodyIdB;
@@ -1083,7 +1091,7 @@ public:
   hknpConstraintId m_id;
   unsigned short m_immediateId;
   unsigned char m_flags, m_type;
-  void *m_atoms;
+  hkpConstraintAtom* m_atoms;
   unsigned short m_sizeOfAtoms, m_sizeOfSchemas;
   unsigned char m_numSolverResults, m_numSolverElemTemps;
   unsigned short m_runtimeSize;

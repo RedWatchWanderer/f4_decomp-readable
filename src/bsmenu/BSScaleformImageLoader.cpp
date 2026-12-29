@@ -116,12 +116,14 @@ uint32_t BSScaleformImageLoader_CreateImage()
 
 // @f4 0x1422e5ad0
 namespace ns_BSScaleformImageLoader_AddTexture {
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
     BSFixedString name; // src: modding community
-    void* controllers; // src: modding community
-    void* extraData; // src: modding community
+    NiTimeController* controllers; // src: modding community
+    NiExtraDataContainer* extraData; // src: modding community
     unsigned short extraDataCount; // src: modding community
     unsigned short extraDataCapacity; // src: modding community
 };

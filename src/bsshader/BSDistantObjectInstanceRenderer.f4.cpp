@@ -95,6 +95,8 @@ public:
 };
 extern Renderer BSGraphics_gRenderer;
 } // namespace BSGraphics
+class BSRenderPass;
+class BSLightingShaderMaterial;
 class BSDistantObjectInstanceRenderer {
 public:
   struct ID {
@@ -119,8 +121,8 @@ public:
   };
   BSTArray<InstancedGeom, BSTArrayHeapAllocator> ObjectTypes;
   unsigned uiNextHandle;
-  void *pPass;
-  void *pMaterial;
+  BSRenderPass* pPass;
+  BSLightingShaderMaterial* pMaterial;
   unsigned uiGeomCount;
   unsigned AddBlock(BSTriShape *, BSDistantObjectInstanceDataBlock *);
 

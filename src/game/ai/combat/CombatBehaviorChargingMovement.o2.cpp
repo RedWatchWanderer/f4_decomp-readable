@@ -9477,12 +9477,13 @@ struct CombatNavmeshSearchNode : BSFastNavmeshTriLocation
     CombatFlagsT<char> Flags;
 };
 
+class CombatPathingSearchArea;
 struct CombatPathingRequest
 {
     uint8_t pad00[0xC0];
     float fRadius;
     uint8_t padC4[0x94];
-    void* pSearchArea;
+    CombatPathingSearchArea* pSearchArea;
 };
 
 struct CombatNavmeshSearch
@@ -10458,6 +10459,7 @@ public:
     char pad2[0x7c];
 };
 
+class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest
 {
 public:
@@ -10471,7 +10473,7 @@ public:
     float fSearchDistance;
     char pad3[4];
     CombatPathingSearchArea* spSearchArea;
-    void* spUpdatingPath;
+    BSPathingSolution* spUpdatingPath;
 };
 
 // src: PC_PDB_2019 0x14086c110
@@ -11579,22 +11581,24 @@ public:
 };
 
 // src: RTTI (class names)
+class CombatNavmeshSearch;
 class CombatPathingGoalPolicyWithdraw
 {
 public:
     CombatPathingGoalPolicyWithdraw() : a(0) {}
 
-    void* a;                        // 0x168
+    CombatNavmeshSearch* a;                        // 0x168
     char pad170[0x190 - 0x170];
 };
 
+class CombatPathingRequest;
 class CombatPathingSearchPolicyWithdraw
 {
 public:
     CombatPathingSearchPolicyWithdraw() : a(0), b(0), flags(0x10000), flag(0), c(0) {}
 
-    void* a;                        // 0x190
-    void* b;                        // 0x198
+    CombatNavmeshSearch* a;                        // 0x190
+    CombatPathingRequest* b;                        // 0x198
     uint32_t flags;                 // 0x1a0
     uint8_t flag;                   // 0x1a4
     uint32_t c;                     // 0x1a8

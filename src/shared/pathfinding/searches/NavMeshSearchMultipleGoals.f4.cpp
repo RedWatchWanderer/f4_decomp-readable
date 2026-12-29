@@ -13,13 +13,14 @@ namespace ns_NavMeshSearchMultipleGoals_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void* GetBuffer() const { return pData; }
     void Deallocate();
 
-    void* pScrapHeap;       // 00
+    ScrapHeap* pScrapHeap;       // 00
     void* pData;            // 08
     unsigned int uiCapacity;// 10
 };

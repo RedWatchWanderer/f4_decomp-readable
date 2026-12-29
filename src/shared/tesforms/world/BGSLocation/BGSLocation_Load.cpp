@@ -230,6 +230,7 @@ struct OverrideData {
 // OverrideData::OverrideData (declared from the call site, returns this)
 extern OverrideData* OverrideData_ctor(void* self);
 
+class QueuedPromoteLocationReferencesTask;
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
 public:
     virtual bool Load(TESFile* apFile);
@@ -249,7 +250,7 @@ public:
     OverrideData* pOverrideData;
     BSTArray<unsigned, BSTArrayHeapAllocator> NewUnloadedRefsA;
     char NewSpecialRefsA[0x18];
-    void* spPromoteRefsTask;
+    QueuedPromoteLocationReferencesTask* spPromoteRefsTask;
     char PromotedRefsArray[0x18];
     volatile int iLoadedCount;
     unsigned uiFileOffset;

@@ -204,6 +204,7 @@ struct BSTArrayOfBodyId
     char                  m_pad0[4];
 };
 
+class hknpSphereShape;
 class ConeProjectile : public Projectile
 {
 public:
@@ -215,7 +216,7 @@ private:
     float     fConeAngleTangent;              // +632
     float     fInitialCollisionSphereRadius;  // +636
     NiPoint3  Origin;                         // +640
-    void*     spCollisionShape;               // +656
+    hknpSphereShape*     spCollisionShape;               // +656
     BSTArrayOfBodyId Collisions;              // +664
 };
 
@@ -427,11 +428,12 @@ public:
 
 
 // src: PC_PDB_2019 (BGSSaveFormBuffer)
+class TESForm;
 class BGSSaveFormBuffer : public BGSSaveGameBuffer
 {
 public:
     uint8_t Header[0x10];   // 18
-    void* pForm;            // 28
+    TESForm* pForm;            // 28
 };
 
 // src: RTTI (Projectile)
@@ -553,23 +555,27 @@ struct Projectile {
 };
 
 // The projectile-form data a cone projectile re-reads on revert.  src: PDB 1.10.155
+class TESObjectLIGH;
+class BGSExplosion;
+class BGSSoundDescriptorForm;
+class TESObjectWEAP;
 struct BGSProjectileData {
     uint32_t iFlags;                // 0x00
     float fGravity;                 // 0x04
     float fSpeed;                   // 0x08
     float fRange;                   // 0x0C
-    void* pLight;                   // 0x10
-    void* pMuzzleFlashLight;        // 0x18
+    TESObjectLIGH* pLight;                   // 0x10
+    TESObjectLIGH* pMuzzleFlashLight;        // 0x18
     float fExplosionProximity;      // 0x20
     float fExplosionTimer;          // 0x24
-    void* pExplosionType;           // 0x28
-    void* pActiveSoundLoop;         // 0x30
+    BGSExplosion* pExplosionType;           // 0x28
+    BGSSoundDescriptorForm* pActiveSoundLoop;         // 0x30
     float fMuzzleFlashDuration;     // 0x38
     float fFadeOutTime;             // 0x3C
     float fForce;                   // 0x40
-    void* pCountdownSound;          // 0x48
-    void* pDeactivateSound;         // 0x50
-    void* pDefaultWeaponSource;     // 0x58
+    BGSSoundDescriptorForm* pCountdownSound;          // 0x48
+    BGSSoundDescriptorForm* pDeactivateSound;         // 0x50
+    TESObjectWEAP* pDefaultWeaponSource;     // 0x58
     float fConeSpread;              // 0x60
     float fCollisionRadius;         // 0x64
 };
@@ -592,13 +598,14 @@ struct CollisionArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // A live cone projectile.  src: PDB 1.10.155
+class hknpSphereShape;
 struct ConeProjectile : Projectile {
     int32_t eImpactResult;                  // 0x270
     float fEnvironmentTimer;                // 0x274
     float fConeAngleTangent;                // 0x278
     float fInitialCollisionSphereRadius;    // 0x27C
     NiPoint3 Origin;                        // 0x280
-    void* spCollisionShape;                 // 0x290
+    hknpSphereShape* spCollisionShape;                 // 0x290
     CollisionArray Collisions;              // 0x298
 };
 
@@ -793,6 +800,7 @@ public:
 };
 
 
+class hknpSphereShape;
 class ConeProjectile : public Projectile
 {
 protected:
@@ -803,7 +811,7 @@ public:
     float fConeAngleTangent;                // 0x278
     float fInitialCollisionSphereRadius;    // 0x27c
     float Origin[4];                        // 0x280
-    void* spCollisionShape;                 // 0x290
+    hknpSphereShape* spCollisionShape;                 // 0x290
     struct Arr : BSTArrayHeapAllocator, BSTArrayBase {
         void Clear() { if (data) { Deallocate(); size = 0; } }
     } Collisions;                           // 0x298

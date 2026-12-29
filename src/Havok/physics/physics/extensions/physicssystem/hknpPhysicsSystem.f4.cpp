@@ -185,6 +185,7 @@ namespace ns_hknpPhysicsSystemData_addWorld {
 struct hknpBodyIdBaseDiscriminant;
 
 
+class hknpShape;
 class hknpBody
 {
 public:
@@ -194,7 +195,7 @@ public:
     char m_transform[64];                   // 0x00 hkTransformf
     hknpCollisionFlags m_flags;             // 0x40
     unsigned int m_collisionFilterInfo;     // 0x44
-    const void* m_shape;                    // 0x48
+    const hknpShape* m_shape;                    // 0x48
     char m_aabb[16];                        // 0x50 hkAabb16
     hknpBodyId m_id;                        // 0x60
     hknpBodyId m_nextAttachedBodyId;        // 0x64
@@ -219,6 +220,7 @@ public:
     int m_bodyIndex;
 };
 
+class hknpMotionManager;
 class hknpBodyManager
 {
 public:
@@ -231,8 +233,8 @@ public:
         return it;
     }
 
-    void* m_world;                                      // 0x00
-    void* m_motionManager;                              // 0x08
+    hknpWorld* m_world;                                      // 0x00
+    hknpMotionManager* m_motionManager;                              // 0x08
     hkArray<hknpBody> m_bodies;                         // 0x10
     char pad20[0x60 - 0x20];
     unsigned int m_peakBodyIndex;                       // 0x60
@@ -856,7 +858,7 @@ public:
   enum AdditionFlagsEnum { DEFAULT_FLAGS = 0 };
   char m_managersAndSimulation[0x5a0];
   hkVector4f m_gravity;
-  void *m_defaultModifierSet;
+  hkReferencedObject* m_defaultModifierSet;
   hkRefPtr<hknpMaterialLibrary> m_materialLibrary;
   hkRefPtr<hknpMotionPropertiesLibrary> m_motionPropertiesLibrary;
   char m_qualityAndDispatchState[0xb8];
@@ -1365,8 +1367,9 @@ public:
 struct hknpActivationMode {
   enum Enum { Activate };
 };
+class hknpPhysicsSystemData;
 class hknpPhysicsSystem : public hkReferencedObject {
-  void *m_data;
+  hknpPhysicsSystemData* m_data;
   hknpWorld *m_world;
   hkArray<hknpBodyId> m_bodyIds;
 

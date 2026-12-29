@@ -24,11 +24,12 @@
 // @f4 0x14254e6c0
 namespace ns_MovementStateFollowPath_ctor {
 // MovementStateFollowPath: primary vtable at +0, MovementStateTransformOverride interface vtable at +0x18.  src: RTTI
+class IMovementControllerRegisterInterface;
 struct MovementStateFollowPath {
     const void* const* vtable;
     uint8_t unk08[0x10];
     const void* const* interfaceVtable;
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
 // vtables of MovementStateFollowPath and of its MovementStateTransformOverride subobject (src: RTTI)

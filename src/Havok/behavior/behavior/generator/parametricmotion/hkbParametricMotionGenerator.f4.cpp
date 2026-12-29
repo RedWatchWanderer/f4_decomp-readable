@@ -160,7 +160,7 @@ public:
   char m_pad1[0x8c];
   hkaDefaultAnimationControl *m_animationControl;
   char m_pad2[0x10];
-  void *m_binding;
+  hkaAnimationBinding* m_binding;
 };
 
 struct hkGeometry : public hkReferencedObject {

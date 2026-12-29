@@ -17,6 +17,7 @@ class hkClassNameRegistry : public hkReferencedObject
 };
 
 // Copier (hkDataObjectUtil.cpp): turns an hkDataObject tree into native objects.
+class hkPackfileData;
 struct Copier
 {
 	__forceinline Copier(const hkClassNameRegistry* classReg, hkBool32 destroyOnCopy)
@@ -35,7 +36,7 @@ struct Copier
 	hkArray<void*> m_exports;
 	hkArray<void*> m_imports;
 	hkRefPtr<const hkClassNameRegistry> m_classReg;
-	void* m_vtableReg;
+	hkPackfileData* m_vtableReg;
 	int m_pass;
 	hkBool32 m_destroyOnCopy;
 };
@@ -323,6 +324,7 @@ public:
     virtual hkDataObject findObject(const hkDataObject_Handle &) const = 0;
 };
 
+class hkClassNameRegistry;
 class hkDataObjectToNative {
 public:
     struct CopyInfoOut {
@@ -342,6 +344,7 @@ private:
 extern void hkSerializeMultiMap_clear_hkDataObject_Handle(void *self);
 extern void hkMapBase_clear_Copier(void *self);
 
+class hkPackfileData;
 struct Copier {
     struct PointerPatch { void* m_addr; hkBool m_isVariant, m_isOwning; };
     struct LiveObjectInfo { hkVariant m_variant; int m_refCount, m_size; };
@@ -353,7 +356,7 @@ struct Copier {
     hkArray<hkDataObject_Handle> m_copyStack;
     hkArray<hkVariant> m_postFinishObjects;
     void* m_classReg;
-    void* m_trackedData;
+    hkPackfileData* m_trackedData;
     unsigned m_allocatedOnHeap, m_destroyOnCopy;
     hkResult resolvePointer(const PointerPatch& patch, const hkDataObject_Handle& handle);
     void markAsDone(const hkDataObject_Handle& handle, hkVariant& v, int objectSize);

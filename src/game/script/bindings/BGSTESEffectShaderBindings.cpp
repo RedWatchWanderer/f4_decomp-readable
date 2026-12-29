@@ -555,6 +555,7 @@ TESEffectShader* BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(BSScrip
 
 // @f4 0x1413e9b50
 namespace ns_BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStub();
@@ -562,7 +563,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStub()
@@ -573,6 +574,7 @@ bool TESFile::BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStu
 
 // @f4 0x1413e9b60
 namespace ns_BSScript_NativeFunction2_HasStub_TESEffectShader {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction2_HasStub_TESEffectShader();
@@ -580,7 +582,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction2_HasStub_TESEffectShader()

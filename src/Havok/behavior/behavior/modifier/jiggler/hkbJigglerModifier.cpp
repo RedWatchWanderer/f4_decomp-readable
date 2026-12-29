@@ -742,16 +742,18 @@ enum hkbNodeType : unsigned char
 
 
 
+class hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject
 {
 public:
-    void* m_variableBindingSet;        // 0x10
+    hkbVariableBindingSet* m_variableBindingSet;        // 0x10
     void* m_bindingData;               // 0x18
     int m_numBindings;                 // 0x20
     int m_bindingCapacityAndFlags;     // 0x24
     bool m_areBindingsFinalized;       // 0x28
 };
 
+class hkbNodeInfo;
 class hkbNode : public hkbBindable
 {
 public:
@@ -762,7 +764,7 @@ public:
     unsigned short m_id;               // 0x40
     signed char m_cloneState;          // 0x42
     hkbNodeType m_type;                // 0x43
-    void* m_nodeInfo;                  // 0x48
+    hkbNodeInfo* m_nodeInfo;                  // 0x48
 };
 
 class hkbModifier : public hkbNode
@@ -773,6 +775,7 @@ public:
     bool m_enable;                     // 0x50
 };
 
+class hkVector4f;
 class hkbJigglerModifier : public hkbModifier
 {
 public:
@@ -782,10 +785,10 @@ public:
     int m_jigglerGroupsSize;           // 0x60
     int m_jigglerGroupsCapacity;       // 0x64
     signed char m_jiggleCoordinates;   // 0x68
-    void* m_currentVelocitiesData;     // 0x70
+    hkVector4f* m_currentVelocitiesData;     // 0x70
     int m_currentVelocitiesSize;       // 0x78
     int m_currentVelocitiesCapacity;   // 0x7c
-    void* m_currentPositionsData;      // 0x80
+    hkVector4f* m_currentPositionsData;      // 0x80
     int m_currentPositionsSize;        // 0x88
     int m_currentPositionsCapacity;    // 0x8c
     float m_timeStep;                  // 0x90

@@ -2863,9 +2863,10 @@ struct TESAmmo : TESBoundObject {
   char formData[0x178 - sizeof(TESBoundObject)];
   BGSLocalizedString shortDesc;
 };
+class TESObjectREFR;
 struct PlayerCharacter {
   char playerData[0xd80];
-  void* weaponAmmoRef;
+  TESObjectREFR* weaponAmmoRef;
 };
 extern PlayerCharacter* pPlayer_2;
 class BGSInventoryItem {
@@ -4130,6 +4131,7 @@ namespace BSContainer
     enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
+class TESBoundObject;
 class BGSInventoryItem
 {
 public:
@@ -4144,7 +4146,7 @@ public:
         unsigned short ucFlags;     // +0x24
     };
 
-    void* pObject;          // +0x00
+    TESBoundObject* pObject;          // +0x00
     Stack* pStackData;      // +0x08 (smart pointer)
 };
 
@@ -6433,6 +6435,7 @@ namespace BSContainer
     enum ForEachResult { kStop = 0, kContinue = 1 };
 }
 
+class TESBoundObject;
 class BGSInventoryItem
 {
 public:
@@ -6447,7 +6450,7 @@ public:
         unsigned short ucFlags;     // +0x24
     };
 
-    void* pObject;          // +0x00
+    TESBoundObject* pObject;          // +0x00
     Stack* pStackData;      // +0x08 (smart pointer)
 };
 
@@ -9628,10 +9631,11 @@ void* PipboyInventoryData_StackEntry_scalar_deleting_dtor(void* apArg1, int apAr
 // @f4 0x140c195b0
 namespace ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };
@@ -12151,7 +12155,7 @@ public:
     uint64_t payload;
     uint32_t flags;
     uint32_t flagsHigh;
-    void* operand10;
+    PipboyValue* operand10;
     void* operand18;
     void* operand20;
 };

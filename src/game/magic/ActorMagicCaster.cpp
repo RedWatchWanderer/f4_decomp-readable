@@ -1651,13 +1651,14 @@ struct ActorBase
     unsigned char reserved[0x58 - 0x08];
 };
 
+class AIProcess;
 struct Actor : ActorBase, ActorValueOwner
 {
     unsigned char reserved60[0x300 - 0x60];
     union
     {
-        void* process;
-        void* pCurrentProcess;
+        AIProcess* process;
+        AIProcess* pCurrentProcess;
     };
     unsigned char reserved308[0x3E8 - 0x308];
     MagicItem* equippedItems[4];
@@ -1684,6 +1685,7 @@ struct EffectSetting
 };
 
 // src: PC_PDB_2019 0x140c53a50
+class WeaponEnchantmentController;
 struct ActorMagicCaster
 {
     unsigned char reserved00[0xB8];
@@ -1788,13 +1790,14 @@ struct ArtObjectCloneTask
 };
 
 // ActorMagicCaster  // src: PDB 1.10.155
+class Actor;
 struct ActorMagicCaster
 {
     void** vftable;
     char basePad[0x60];
     AttachTechniqueInput castingArtData; // +0x68
     ArtObjectCloneTask* cloneTask;       // +0xb0
-    void* casterActor;                   // +0xb8
+    Actor* casterActor;                   // +0xb8
     char pad3[0x34];
     unsigned int castingSource; // +0xf4
     unsigned int flags;         // +0xf8
@@ -2453,20 +2456,25 @@ public:
 };
 
 // src: PC_PDB_2019
+class BGSArtObjectCloneTask;
+class Actor;
+class NiNode;
+class BSLight;
+class WeaponEnchantmentController;
 class ActorMagicCaster : public MagicCaster, public SimpleAnimationGraphManagerHolder, public AnimationGraphEventSink
 {
 public:
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 
     uint8_t CastingArtData[0xb0 - 0x68];        // 68 RefAttachTechniqueInput
-    void* spCloneTask;                          // b0 NiPointer<BGSArtObjectCloneTask>
-    void* pCasterActor;                         // b8 Actor*
-    void* pMagicNode;                           // c0 NiNode*
-    void* spLight;                              // c8 NiPointer<BSLight>
+    BGSArtObjectCloneTask* spCloneTask;                          // b0 NiPointer<BGSArtObjectCloneTask>
+    Actor* pCasterActor;                         // b8 Actor*
+    NiNode* pMagicNode;                           // c0 NiNode*
+    BSLight* spLight;                              // c8 NiPointer<BSLight>
     void* pfInterruptHandler;                   // d0
     void* LoadGameSubBuffer;                    // d8 BGSLoadGameSubBuffer
     BGSArtObject* pWaitingForCastingArt;        // e0
-    void* pWeaponEnchantmentController;         // e8
+    WeaponEnchantmentController* pWeaponEnchantmentController;         // e8
     float fCostCharged;                         // f0
     uint32_t eCastingSource;                    // f4 MagicSystem::CastingSource
     uint32_t uiFlags;                           // f8
@@ -2581,6 +2589,7 @@ public:
 };
 
 // src: PC_PDB_2019 (vtable slots from the code)
+class MagicItem;
 class MagicCaster
 {
 public:
@@ -2613,25 +2622,30 @@ public:
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);    // slot 26
 
     uint8_t pad08[0x28 - 0x08];
-    void* pCurrentSpell;            // 28 (the spell being cast; tested for null in LoadGame)
+    MagicItem* pCurrentSpell;            // 28 (the spell being cast; tested for null in LoadGame)
     uint8_t pad30[0x48 - 0x30];
 };
 
 // src: PC_PDB_2019
+class BGSArtObjectCloneTask;
+class Actor;
+class NiNode;
+class BSLight;
+class WeaponEnchantmentController;
 class ActorMagicCaster : public MagicCaster, public SimpleAnimationGraphManagerHolder, public AnimationGraphEventSink
 {
 public:
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
     uint8_t CastingArtData[0xb0 - 0x68];        // 68 RefAttachTechniqueInput
-    void* spCloneTask;                          // b0 NiPointer<BGSArtObjectCloneTask>
-    void* pCasterActor;                         // b8 Actor*
-    void* pMagicNode;                           // c0 NiNode*
-    void* spLight;                              // c8 NiPointer<BSLight>
+    BGSArtObjectCloneTask* spCloneTask;                          // b0 NiPointer<BGSArtObjectCloneTask>
+    Actor* pCasterActor;                         // b8 Actor*
+    NiNode* pMagicNode;                           // c0 NiNode*
+    BSLight* spLight;                              // c8 NiPointer<BSLight>
     void* pfInterruptHandler;                   // d0
     BGSLoadGameSubBuffer LoadGameSubBuffer;     // d8
     BGSArtObject* pWaitingForCastingArt;        // e0
-    void* pWeaponEnchantmentController;         // e8
+    WeaponEnchantmentController* pWeaponEnchantmentController;         // e8
     float fCostCharged;                         // f0
     uint32_t eCastingSource;                    // f4 MagicSystem::CastingSource
     uint32_t uiFlags;                           // f8
@@ -2663,10 +2677,11 @@ namespace ns_ActorMagicCaster_FinishLoadGame {
 struct ActorMagicCaster;
 struct Object2;
 
+class MagicItem;
 struct ActorMagicCaster
 {
     uint8_t pad0[0x28];
-    void* pCurrentSpell;
+    MagicItem* pCurrentSpell;
     uint8_t pad30[0x88];
     Object2* pCasterActor;
     uint8_t padc0[0x34];
@@ -2838,6 +2853,7 @@ extern CastingSourceEntry gSourceActionMap[];
 
 bool SourceActionMap_DoAction(LocalActor* pActor, int iEvent);
 
+class MagicItem;
 struct MagicCaster
 {
     virtual void v0();
@@ -2857,7 +2873,7 @@ struct MagicCaster
 
 
     char pad08[0x20];
-    void* pCurrentSpell;
+    MagicItem* pCurrentSpell;
 };
 
 void MagicCaster_FinishCast(MagicCaster* pCaster);
@@ -3766,7 +3782,7 @@ class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
 struct RefAttachTechniqueInput {
   char attachData[0x18];
   int castingSource;
-  void *pObject;
+  TESObjectREFR* pObject;
   TESRace *pRace;
   bhkWorld *pHavokWorld;
   unsigned uiCollisionGroup;
@@ -4315,9 +4331,10 @@ struct ObjectPointer {
 
 // Allocator that keeps its items in the scrap heap's block.
 // src: RTTI (the symbol map names the vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* heap;
+    ScrapHeap* heap;
     ObjectPointer* entries;
     uint32_t capacity;
 };
@@ -4608,15 +4625,20 @@ extern "C" char RefAttachTechniqueInput_vftable[];
 extern "C" void BSFixedString_ctor(void* string);
 
 // A technique input object built around a fixed string.  src: reasoned name
+class NiNode;
+class NiAVObject;
+class TESObjectREFR;
+class TESRace;
+class bhkWorld;
 struct RefAttachTechniqueInput {
     void* vtable;       // +0x00
-    void* link08;       // +0x08
-    void* link10;       // +0x10
+    NiNode* link08;       // +0x08
+    NiAVObject* link10;       // +0x10
     uint32_t value18;   // +0x18
     uint32_t pad1c;     // +0x1c
-    void* link20;       // +0x20
-    void* link28;       // +0x28
-    void* link30;       // +0x30
+    TESObjectREFR* link20;       // +0x20
+    TESRace* link28;       // +0x28
+    bhkWorld* link30;       // +0x30
     uint32_t value38;   // +0x38
     uint32_t pad3c;     // +0x3c
     void* name;         // +0x40

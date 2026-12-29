@@ -34,6 +34,7 @@ class BGSDebris;
 class BGSModelMaterialSwap;
 
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -100,7 +101,7 @@ public:
     static void AddCompileIndex(unsigned int& auiFormID, TESFile* apFile);
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
-    void* pSourceFiles;          // 0x08
+    TESFileArray* pSourceFiles;          // 0x08
     unsigned int iFormFlags;     // 0x10
     unsigned int iFormID;        // 0x14
     unsigned short sInGameFormFlags; // 0x18

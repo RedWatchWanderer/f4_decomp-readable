@@ -51,6 +51,7 @@ struct hkGeometryProcessing
 };
 
 // Partial mesh layout from the controller and its mesh calls.
+class hkgpConvexHull;
 class hkgpMesh : public hkReferencedObject
 {
 public:
@@ -65,7 +66,7 @@ public:
     hkArray<hkVector4f, hkContainerHeapAllocator> m_randSamples;
     hkArray<hkVector4f, hkContainerHeapAllocator> m_planes;
     hkArray<void*, hkContainerHeapAllocator> m_planeRoots;
-    void* m_convexHull;
+    hkgpConvexHull* m_convexHull;
     char m_hasErrors;
     bool m_hasPerVertexNormals;
     hkUint8 unknown08A[2];

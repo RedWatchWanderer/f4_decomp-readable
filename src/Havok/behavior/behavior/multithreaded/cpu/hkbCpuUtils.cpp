@@ -602,6 +602,7 @@ public:
     hkbNodeInfo* m_nodeInfo;
 };
 
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode
 {
 public:
@@ -615,7 +616,7 @@ public:
     }
 
     hkbGeneratorPartitionInfo m_partitionInfo;
-    void* m_syncInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
     char m_pad[4];
 };
 

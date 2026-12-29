@@ -112,13 +112,14 @@ public:
     bool IsSpecial();
 };
 
+class TESBoundObject;
 class TESObjectREFR
 {
 public:
     char pad0[0x20];
     BSHandleRefObject handleRefObject;  // 20
     char pad30[0xE0 - 0x30];
-    void* pObjectReference;  // E0
+    TESBoundObject* pObjectReference;  // E0
 
     void IncRef() { handleRefObject.IncRefCount(); }
     void DecRef() { handleRefObject.DecRefCount(); }
@@ -279,7 +280,7 @@ public:
     BSFixedString strAnimEvent;        // 28
     BSFixedString strTargetAnimEvent;  // 30
     unsigned int uiFlags;              // 38
-    void* pAnimEventParams;            // 40
+    TESIdleForm* pAnimEventParams;            // 40
     const TESIdleForm* pIdle;          // 48
     unsigned int uiResult;             // 50
 };
@@ -328,10 +329,11 @@ extern AITimeStamp BSUntypedPointerHandle_21_5_hNull;
 TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess*);
 void Actor_RequestStopHover(Actor*);
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
-    void* pMiddleLow;                    // 00
+    MiddleLowProcessData* pMiddleLow;                    // 00
     MiddleHighProcessData* pMiddleHigh;  // 08
 
 

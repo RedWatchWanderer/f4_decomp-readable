@@ -146,6 +146,7 @@ struct BSTEventSource {
 };
 
 // src: symbol map (the vtable names of PlayerCharacter)
+class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
     virtual void Unk000(); virtual void Unk001(); virtual void Unk002(); virtual void Unk003(); virtual void Unk004(); virtual void Unk005(); virtual void Unk006(); virtual void Unk007();
@@ -175,7 +176,7 @@ public:
     virtual void Unk192(); virtual void Unk193(); virtual void Unk194(); virtual void Unk195(); virtual void Unk196(); virtual void Unk197(); virtual void Unk198(); virtual void Unk199();
     virtual void SetAIControlled(bool controlled);
 
-    void* unk08;
+    TESFileArray* unk08;
     uint32_t formFlags;
     uint32_t formID;
     uint64_t unk18;
@@ -255,6 +256,7 @@ struct ProcessLists {
 };
 
 // src: PC_PDB_2019 PlayerCharacter
+class AIProcess;
 class __declspec(novtable) Actor : public TESObjectREFR,
                                    public MagicTarget,
                                    public ActorState,
@@ -275,7 +277,7 @@ public:
     PerkEventSource* unk220Storage[22];
     uint32_t unk2d0;
     std::aligned_storage<0x28, 8>::type unk2d8;
-    void* unk300;
+    AIProcess* unk300;
     std::aligned_storage<0x130, 8>::type unk308;
     uint32_t unk438;
     uint32_t unk43c;
@@ -420,13 +422,17 @@ struct BSTSmallArray {
 };
 
 // src: PC_PDB_2019 PlayerCharacter
+class TESWorldSpace;
+class TESObjectCELL;
+class DoorTeleportData;
+class TESObjectREFR;
 struct PLAYER_TARGET_LOC {
-    void* unk00;
-    void* unk08;
-    void* unk10;
+    TESWorldSpace* unk00;
+    TESObjectCELL* unk08;
+    DoorTeleportData* unk10;
     NiPoint3 location;
     NiPoint3 angle;
-    void* unk30;
+    TESObjectREFR* unk30;
     void* unk38;
     void* unk40;
     BSPointerHandle unk48;
@@ -625,6 +631,22 @@ extern SettingT<GameSettingCollection> fDialogueChangeRateFOV;   // src: symbol 
 extern SettingT<INISettingCollection> iPlayerCharacterImagespaceModifierAnimCount;    // src: symbol map (iPlayerCharacterImagespaceModifierAnimCount)
 
 // src: PC_PDB_2019 PlayerCharacter
+class BSPathingSolution;
+class DialoguePackage;
+class TESFaction;
+class BGSNote;
+class TESClass;
+class AlchemyItem;
+class TESForm;
+class CombatGroup;
+class BGSLocation;
+class Crime;
+class BGSTextureSet;
+class TESRace;
+class EffectSetting;
+class ActorValueInfo;
+class BGSScene;
+class TESObjectWEAP;
 class PlayerCharacter : public Actor,
                         public BSTEventSource<BGSActorCellEvent>,
                         public BSTEventSource<BGSActorDeathEvent>,
@@ -697,20 +719,20 @@ public:
     BSTHashMap CurrentSpeechRepeatMap;
     InitializedList<BSPointerHandle> DroppedRefList;
     NiTMap<uint32_t, uint8_t> RandomDoorSpaceMap;
-    void* pCachedWorldspace;
+    TESWorldSpace* pCachedWorldspace;
     NiPoint3 ExteriorPosition;
     BSTSmallArray PipboyAnimSubGraph;
     PLAYER_TARGET_LOC kQueuedTargetLoc;
     PLAYER_TARGET_LOC QueuedFlightLoc;
     uint64_t pad9a8;
     NiPoint3A FlightGridCenter;
-    void* pFlightMountPathingSolution;
-    const void* pFlightMountPreloadCell;
+    BSPathingSolution* pFlightMountPathingSolution;
+    const TESObjectCELL* pFlightMountPreloadCell;
     BSSoundHandle MagicFailureSound;
     BSTArray<uint32_t> RumorTopicInfoList;
     uint32_t TestChallangeInfoID;
-    void* pClosestConversation;
-    void* pAIConversationRunning;
+    DialoguePackage* pClosestConversation;
+    DialoguePackage* pAIConversationRunning;
     int32_t iNumberofStealWarnings;
     float fStealWarningTimer;
     int32_t iNumberofPickpocketWarnings;
@@ -718,10 +740,10 @@ public:
     AITimeStamp WarnToLeaveTimeStamp;
     AITimeStamp UsingTeleportDoorTimeStamp;
     NiPointer<NiAVObject> spIronsightsDOFInstance;
-    void* pCurrentPrisonFaction;
+    TESFaction* pCurrentPrisonFaction;
     uint32_t iJailSentence;
     NiPointer<NiAVObject> spAutoAimDebugSphere;
-    void* pCurrHolotape;
+    BGSNote* pCurrHolotape;
     BSSoundHandle soundHand;
     int32_t iVampireFeedDetection;
     uint32_t uiMapMarkerIterator;
@@ -741,8 +763,8 @@ public:
     uint32_t uiSleepSeconds;
     NiPointer<NiAVObject> sp1stPersonBipedAnim;
     NiPointer<NiAVObject> sp1stPerson3D;
-    void* p1stPersonTorso;
-    void* p1stPersonEye;
+    NiAVObject* p1stPersonTorso;
+    NiAVObject* p1stPersonEye;
     float fEyeHeight;
     float fGreetTimer;
     float fEncumberedTimer;
@@ -759,13 +781,13 @@ public:
     BSPointerHandle hPlayerMapMarker;
     TeleportPath* pPlayerMarkerPath;
     uint32_t uiSkillTrainingsThisLevel;
-    void* pDefaultClass;
+    TESClass* pDefaultClass;
     uint32_t pCrimeCounts[7];
-    void* pPendingPoison;
+    AlchemyItem* pPendingPoison;
     uint64_t iLastPlayingTimeUpdate;
     uint64_t iTotalPlayingTime;
     uint32_t iCharacterSeed;
-    void* pLastKnownGoodLocation;
+    TESForm* pLastKnownGoodLocation;
     NiPointer<NiAVObject> sp1stPersonLight;
     NiPointer<NiAVObject> sp3rdPersonLight;
     NiPointer<NiAVObject> spPipboyLight;
@@ -776,7 +798,7 @@ public:
     BSPointerHandle hHomingTarget;
     float fHomingTargetTimer;
     NiPointer<NiAVObject> spTargeted3D;
-    void* pCombatGroup;
+    CombatGroup* pCombatGroup;
     BSTArray<BSPointerHandle> ActorsToDisplayOnTheHUDArray;
     BSTArray<void*> LastOneHandItemArray;
     uint32_t iTeammateCount;
@@ -785,7 +807,7 @@ public:
     float fChaseTimer;
     float fDrawSheatheSafetyTimer;
     uint32_t uiActiveCombatantCount;
-    void* pCurrentLocation;
+    BGSLocation* pCurrentLocation;
     AITimeStamp fCachedVelocityTimeStamp;
     float fTelekinesisDistance;
     float fCommandTimer;
@@ -797,17 +819,17 @@ public:
     char cMurder;
     uint8_t _PerkCount;
     uint8_t byCharGenFlag;
-    void* pResistArrestCrime;
+    Crime* pResistArrestCrime;
     TintEntries* pTintingData;
-    void* pComplexion;
-    void* pCharGenRace;
-    void* pCurrentAlchemyEffect;
+    BGSTextureSet* pComplexion;
+    TESRace* pCharGenRace;
+    EffectSetting* pCurrentAlchemyEffect;
     void* pCurrentTemperingInventoryItem;
-    void* pCommandTarget;
-    void* pWalkThroughDoor;
+    TESObjectREFR* pCommandTarget;
+    TESObjectREFR* pWalkThroughDoor;
     uint32_t eCurrentCommand;
     uint32_t ePlayerDialogueInput;
-    const void* pStimpakTarget;
+    const ActorValueInfo* pStimpakTarget;
     float fVATSCriticalCharge;
     uint32_t uiVATSCriticalCount;
     uint32_t uiMaxVATSCriticalCount;
@@ -816,14 +838,14 @@ public:
     NiPoint3 MagnetismActorPos;
     BSPointerHandle hWorkstationBeingLeft;
     BSPointerHandle hActorLeavingWorkstation;
-    void* pAllowDialogueCameraScene;
+    BGSScene* pAllowDialogueCameraScene;
     BSPointerHandle hHelloActor;
-    void* pWeaponAmmoRef;
+    TESObjectREFR* pWeaponAmmoRef;
     int32_t EquippingAmmoCount;
     float fDialogueCameraResumeTimer;
     BSPointerHandle hLastUsedPowerArmor;
     TeleportPath* pLastUsedPowerArmorMarkerPath;
-    void* pLastUsedThrownWeapon;
+    TESObjectWEAP* pLastUsedThrownWeapon;
     BSSoundHandle hPowerArmorInteriorSoundHandle;
     BSTArray<void*> LockedTerminalsA;
     BSTArray<void*> BoneMapping1stTo3rdA;

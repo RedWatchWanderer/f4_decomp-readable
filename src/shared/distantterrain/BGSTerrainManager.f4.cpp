@@ -771,10 +771,11 @@ static inline void CopyRow(NiPoint4& dst, const NiPoint4& src)
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 extern const __m128 DirectX_g_XMNegateX, DirectX_g_XMIdentityR2, DirectX_g_XMNegateZ, DirectX_g_XMIdentityR1;
 extern float DEG_TO_RAD_BGSTerrainManager;
+class NiCamera;
 struct NiUpdateData
 {
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
     NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 };
@@ -1035,19 +1036,20 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSTerrainNode); only the fade update and the flags it reads are used here
+class BGSTerrainManager;
 class BGSTerrainNode
 {
 public:
     void UpdateFade();                  // 0x1407c5c20
 
-    void* pUnk00;                      // 0x00
+    BGSTerrainManager* pUnk00;                      // 0x00
     void* pUnk08;                      // 0x08
     void* pUnk10;                      // 0x10
     void* pUnk18;                      // 0x18
     void* pUnk20;                      // 0x20
     void* pUnk28;                      // 0x28
-    void* pUnk30;                      // 0x30
-    void* pUnk38;                      // 0x38
+    BGSTerrainNode* pUnk30;                      // 0x30
+    BGSTerrainNode* pUnk38;                      // 0x38
     unsigned int uiFlags;               // 0x40 src: reasoned name (state bits; 0x38000 keep the node in the fade list)
 };
 

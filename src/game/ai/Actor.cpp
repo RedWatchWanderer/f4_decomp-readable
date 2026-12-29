@@ -524,10 +524,11 @@ public:
     virtual ~BSISoundDescriptor();
 };
 
+class BGSSoundDescriptor;
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
 {
 public:
-    void* pImpl;
+    BGSSoundDescriptor* pImpl;
 };
 
 class BSAudioManager
@@ -2202,6 +2203,7 @@ public:
     uint64_t unknown018;
 };
 
+class LOADED_REF_DATA;
 class TESObjectREFR : public TESForm {
 public:
     virtual void UnknownVirtual064();
@@ -2403,7 +2405,7 @@ public:
     uint64_t unknown0D8;
     uint64_t unknown0E0;
     uint64_t unknown0E8;
-    void* referenceData; // src: reasoned name based on the reference data guard.
+    LOADED_REF_DATA* referenceData; // src: reasoned name based on the reference data guard.
     uint64_t unknown0F8;
     ExtraDataList* extraList; // src: reasoned name based on the sound lookup.
     uint16_t unknown108;
@@ -6837,6 +6839,7 @@ public:
     }
 };
 
+class BipedAnim;
 class Actor : public TESObjectREFR,
               public MagicTarget,
               public ActorState,
@@ -6907,7 +6910,7 @@ public:
     TESForm* pSelectedPower;  // +410
     TESRace* pRace;  // +418
     Perks* pPerks;  // +420
-    void* spBiped;  // +428 BSTSmartPointer<BipedAnim> simplified
+    BipedAnim* spBiped;  // +428 BSTSmartPointer<BipedAnim> simplified
     uint32_t AddingToOrRemovingFromScene;  // +430 BSNonReentrantSpinLock, simplified to its 4 bytes
     // +434 PerkArrayLock (8 bytes, BSReadWriteLock)
     uint32_t uiUnknown434;  // meaning unknown
@@ -7165,13 +7168,14 @@ struct ControllerContext
     uint8_t stateContext;
 };
 
+class AIProcess;
 struct Actor
 {
     uint8_t pad0[0x20];
     void** refVtable;
     long refCount;
     uint8_t pad2c[0x2d4];
-    void* aiProcess;
+    AIProcess* aiProcess;
 
     bool IsJumping();
 };
@@ -9241,11 +9245,12 @@ class TESObjectCELL;
 
 enum IO_TASK_PRIORITY : int;
 
+class TESFileArray;
 class TESForm {
 protected:
     virtual ~TESForm();
 
-    const void* sourceFiles;
+    const TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -13884,6 +13889,7 @@ public:
 	bool IsInterior() const { return (cellFlags >> 4) & 1; }
 };
 
+class TESBoundObject;
 class Actor
 {
 public:
@@ -13895,7 +13901,7 @@ public:
 	uint8_t unk14[0xA4];
 	TESObjectCELL* parentCell;
 	uint8_t unkC0[0x20];
-	void* pObjectReference;
+	TESBoundObject* pObjectReference;
 	uint8_t unkE8[0x218];
 	AIProcess* currentProcess;
 };
@@ -14112,6 +14118,7 @@ enum CRIME_TYPE { CRIME_NONE = -1 };
 enum DIALOGUE_TYPE { DIALOGUE_TYPE_NONE = -1 };
 enum DIALOGUE_SUBTYPE { DIALOGUE_SUBTYPE_NONE = -1 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual void FormMethod0();
@@ -14188,7 +14195,7 @@ public:
     virtual void FormMethod71();
     virtual void FormMethod72();
     virtual void FormMethod73();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -16368,6 +16375,7 @@ struct Actor;
 struct Entry;
 struct Node;
 
+class AIProcess;
 struct Actor
 {
     void InitiateSummonCreatureDefendPackage(void*);
@@ -16467,7 +16475,7 @@ struct Actor
     virtual int64_t unknown2e0();
 
     uint8_t unknown008[0x2f8];
-    void* unknown300;
+    AIProcess* unknown300;
 };
 
 struct Entry
@@ -17260,13 +17268,14 @@ struct ActorVTable
 	bool (*DoesFloat)(const Actor* pActor);
 };
 
+class TESRace;
 struct Actor
 {
 	ActorVTable* vtbl;
 	char pad1[0x300 - sizeof(void*)];
 	AIProcess* pCurrentProcess;
 	char pad2[0x418 - 0x308];
-	void* pRace;
+	TESRace* pRace;
 
 	float GetFloatHeight() const;
 };
@@ -18599,11 +18608,13 @@ void* Object::Actor_GetClass()
 namespace ns_Actor_CanTalk {
 extern "C" void* ExtraDataList_GetTalkToPlayer(const void* extraDataList);
 
+class ExtraDataList;
+class TESRace;
 struct Actor {
     uint8_t unk000[0x100];
-    void* extraDataList;
+    ExtraDataList* extraDataList;
     uint8_t unk108[0x418 - 0x108];
-    void* unk418;
+    TESRace* unk418;
 };
 
 extern "C" uint8_t Actor_CanTalk(Actor* self)
@@ -18762,11 +18773,14 @@ namespace ns_Actor_GetEyeAngles {
 
 
 // src: PC_PDB_2019 (TESRace: only the head-forward axis word this function reads is known)
+class TESFileArray;
+class TESObjectARMO;
+class BGSAttackDataMap;
 class TESRace
 {
 public:
     void* unk000;   // 0x0
-    void* unk008;   // 0x8
+    TESFileArray* unk008;   // 0x8
     void* unk010;   // 0x10
     void* unk018;   // 0x18
     void* unk020;   // 0x20
@@ -18777,7 +18791,7 @@ public:
     void* unk048;   // 0x48
     void* unk050;   // 0x50
     void* unk058;   // 0x58
-    void* unk060;   // 0x60
+    TESObjectARMO* unk060;   // 0x60
     void* unk068;   // 0x68
     void* unk070;   // 0x70
     void* unk078;   // 0x78
@@ -18785,7 +18799,7 @@ public:
     void* unk088;   // 0x88
     void* unk090;   // 0x90
     void* unk098;   // 0x98
-    void* unk0A0;   // 0xa0
+    BGSAttackDataMap* unk0A0;   // 0xa0
     void* unk0A8;   // 0xa8
     void* unk0B0;   // 0xb0
     void* unk0B8;   // 0xb8
@@ -18837,6 +18851,21 @@ public:
 NiAVObject* AIProcess_GetHeadNode(AIProcess* apProcess);   // src: PC_PDB_2019 (AIProcess::GetTorsoNode)
 
 // src: PC_PDB_2019 (Actor: the members this function uses at their offsets; the virtual is the target)
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+class TESForm;
+class BGSLocation;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class CastPowerItem;
 class Actor
 {
 public:
@@ -18847,7 +18876,7 @@ public:
     float GetAimHeading() const;   // 0x140db6ec0
     float GetAimLooking() const;   // 0x140db7010
 
-    void* unk08;   // 0x8
+    TESFileArray* unk08;   // 0x8
     void* unk010;   // 0x10
     void* unk018;   // 0x18
     void* unk020;   // 0x20
@@ -18869,16 +18898,16 @@ public:
     void* unk0A0;   // 0xa0
     void* unk0A8;   // 0xa8
     void* unk0B0;   // 0xb0
-    void* unk0B8;   // 0xb8
+    TESObjectCELL* unk0B8;   // 0xb8
     void* unk0C0;   // 0xc0
     void* unk0C8;   // 0xc8
     void* unk0D0;   // 0xd0
     void* unk0D8;   // 0xd8
-    void* unk0E0;   // 0xe0
+    TESBoundObject* unk0E0;   // 0xe0
     void* unk0E8;   // 0xe8
-    void* unk0F0;   // 0xf0
-    void* unk0F8;   // 0xf8
-    void* unk100;   // 0x100
+    LOADED_REF_DATA* unk0F0;   // 0xf0
+    BGSInventoryList* unk0F8;   // 0xf8
+    ExtraDataList* unk100;   // 0x100
     void* unk108;   // 0x108
     void* unk110;   // 0x110
     void* unk118;   // 0x118
@@ -18940,15 +18969,15 @@ public:
     void* unk2D8;   // 0x2d8
     void* unk2E0;   // 0x2e0
     void* unk2E8;   // 0x2e8
-    void* unk2F0;   // 0x2f0
-    void* unk2F8;   // 0x2f8
+    TESForm* unk2F0;   // 0x2f0
+    BGSLocation* unk2F8;   // 0x2f8
     AIProcess* pCurrentProcess;   // 0x300
-    void* unk308;   // 0x308
-    void* unk310;   // 0x310
-    void* unk318;   // 0x318
-    void* unk320;   // 0x320
-    void* unk328;   // 0x328
-    void* unk330;   // 0x330
+    ActorMover* unk308;   // 0x308
+    BGSKeyword* unk310;   // 0x310
+    MovementControllerNPC* unk318;   // 0x318
+    TESPackage* unk320;   // 0x320
+    CombatController* unk328;   // 0x328
+    TESFaction* unk330;   // 0x330
     void* unk338;   // 0x338
     void* unk340;   // 0x340
     void* unk348;   // 0x348
@@ -18956,7 +18985,7 @@ public:
     void* unk358;   // 0x358
     void* unk360;   // 0x360
     void* unk368;   // 0x368
-    void* unk370;   // 0x370
+    BGSDialogueBranch* unk370;   // 0x370
     void* unk378;   // 0x378
     void* unk380;   // 0x380
     void* unk388;   // 0x388
@@ -18975,8 +19004,8 @@ public:
     void* unk3F0;   // 0x3f0
     void* unk3F8;   // 0x3f8
     void* unk400;   // 0x400
-    void* unk408;   // 0x408
-    void* unk410;   // 0x410
+    CastPowerItem* unk408;   // 0x408
+    TESForm* unk410;   // 0x410
     TESRace* pRace;   // 0x418
 };
 
@@ -19954,13 +19983,16 @@ bool Form::Actor_IsKnockedDown()
 // @f4 0x140d89dd0
 namespace ns_Actor_CanKnockDown {
 // The race form; only its flag word at +0x1A0 is read here.
+class TESFileArray;
+class TESObjectARMO;
+class BGSAttackDataMap;
 class TESRace {
 public:
     bool GetFlag9() const { return ((uiRaceFlags >> 9) & 1) != 0; }
     bool GetFlag22() const { return ((uiRaceFlags >> 22) & 1) != 0; }
 
     void* pUnknown000;
-    void* pUnknown008;
+    TESFileArray* pUnknown008;
     void* pUnknown010;
     void* pUnknown018;
     void* pUnknown020;
@@ -19971,7 +20003,7 @@ public:
     void* pUnknown048;
     void* pUnknown050;
     void* pUnknown058;
-    void* pUnknown060;
+    TESObjectARMO* pUnknown060;
     void* pUnknown068;
     void* pUnknown070;
     void* pUnknown078;
@@ -19979,7 +20011,7 @@ public:
     void* pUnknown088;
     void* pUnknown090;
     void* pUnknown098;
-    void* pUnknown0A0;
+    BGSAttackDataMap* pUnknown0A0;
     void* pUnknown0A8;
     void* pUnknown0B0;
     void* pUnknown0B8;
@@ -20017,6 +20049,22 @@ public:
 // uiNumLegsToConsiderFullyCrippledSC (2 in the executable).
 extern unsigned int uiNumLegsToConsiderFullyCrippledSC;
 
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+class TESForm;
+class BGSLocation;
+class AIProcess;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class CastPowerItem;
 class Actor {
 public:
     virtual void VirtualSlot000();
@@ -20216,7 +20264,7 @@ public:
     bool CanKnockDown(bool abAllowDeadActors);
     unsigned char GetMobilityCrippled() const;
 
-    void* pUnknown008;
+    TESFileArray* pUnknown008;
     void* pUnknown010;
     void* pUnknown018;
     void* pUnknown020;
@@ -20238,16 +20286,16 @@ public:
     void* pUnknown0A0;
     void* pUnknown0A8;
     void* pUnknown0B0;
-    void* pUnknown0B8;
+    TESObjectCELL* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
     void* pUnknown0D0;
     void* pUnknown0D8;
-    void* pUnknown0E0;
+    TESBoundObject* pUnknown0E0;
     void* pUnknown0E8;
-    void* pUnknown0F0;
-    void* pUnknown0F8;
-    void* pUnknown100;
+    LOADED_REF_DATA* pUnknown0F0;
+    BGSInventoryList* pUnknown0F8;
+    ExtraDataList* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
     void* pUnknown118;
@@ -20310,15 +20358,15 @@ public:
     void* pUnknown2D8;
     void* pUnknown2E0;
     void* pUnknown2E8;
-    void* pUnknown2F0;
-    void* pUnknown2F8;
-    void* pUnknown300;
-    void* pUnknown308;
-    void* pUnknown310;
-    void* pUnknown318;
-    void* pUnknown320;
-    void* pUnknown328;
-    void* pUnknown330;
+    TESForm* pUnknown2F0;
+    BGSLocation* pUnknown2F8;
+    AIProcess* pUnknown300;
+    ActorMover* pUnknown308;
+    BGSKeyword* pUnknown310;
+    MovementControllerNPC* pUnknown318;
+    TESPackage* pUnknown320;
+    CombatController* pUnknown328;
+    TESFaction* pUnknown330;
     void* pUnknown338;
     void* pUnknown340;
     void* pUnknown348;
@@ -20326,7 +20374,7 @@ public:
     void* pUnknown358;
     void* pUnknown360;
     void* pUnknown368;
-    void* pUnknown370;
+    BGSDialogueBranch* pUnknown370;
     void* pUnknown378;
     void* pUnknown380;
     void* pUnknown388;
@@ -20345,8 +20393,8 @@ public:
     void* pUnknown3F0;
     void* pUnknown3F8;
     void* pUnknown400;
-    void* pUnknown408;
-    void* pUnknown410;
+    CastPowerItem* pUnknown408;
+    TESForm* pUnknown410;
     TESRace* pRace;
 };
 
@@ -23493,13 +23541,15 @@ struct BGSScene
 	unsigned int uiFlags; // 0xb8
 };
 
+class TESObjectCELL;
+class TESBoundObject;
 struct Actor
 {
 	bool InitiateTresPassPackage(TrespassPackage* apPack); // src: PC_PDB_2019 0x140d91210
 
 	void* vtable; // 0x000
 	char pad0[0xb8 - 8];
-	void* pParentCell; // 0x0b8
+	TESObjectCELL* pParentCell; // 0x0b8
 	char pad1[0xe0 - 0xb8 - 8];
 	void* pObjectReference; // 0x0e0
 	char pad2[0x128 - 0xe0 - 8];
@@ -23644,12 +23694,13 @@ public:
     BSSoundHandle PlayASound(const BGSSoundDescriptorForm&, bool);
     static void SayToCallBack(void*, bool);
 };
+class TESConditionItem;
 class TESTopicInfo : public TESForm {
 public:
     TESTopic* pParentTopic;
     class TESGlobal* pResetGlobal;
     TESTopicInfo* pDataInfo;
-    void* objConditions;
+    TESConditionItem* objConditions;
     unsigned short iInfoIndex;
     unsigned char ucSubtitlePriority;
     bool bSaidOnce;
@@ -25810,9 +25861,10 @@ public:
 
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> BipedRef;
 
+class TESForm;
 class BGSObjectInstance {
 public:
-    void* pObject;                                             // +0x00
+    TESForm* pObject;                                             // +0x00
     BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData; // +0x08
     BGSObjectInstance(TESForm*, TBO_InstanceData*) throw();
 };
@@ -25839,10 +25891,11 @@ public:
     }
 };
 
+class BGSEquipSlot;
 class EquippedWeapon {
 public:
     BGSObjectInstance instance;        // +0x00
-    void* field10;                     // +0x10
+    BGSEquipSlot* field10;                     // +0x10
     BGSEquipIndex equipIndex;          // +0x18
     char pad1c[4];                     // +0x1c
     NiPointer<TESObjectWEAP> weapon;   // +0x20
@@ -26744,13 +26797,14 @@ struct ActorDispatch
     void (*endInteraction)(Actor*);
 };
 
+class CombatController;
 struct Actor
 {
     ActorDispatch* methods;
     uint8_t actorState[0x2f8];
     ActorProcess* process;
     uint8_t processState[0x20];
-    void* interactionController;
+    CombatController* interactionController;
 
     ActiveInteraction* GetInteraction()
     {
@@ -30178,20 +30232,22 @@ namespace ns_Actor_AddBackCrime {
 struct Crime;
 struct Actor;
 
+class TESFaction;
 struct Crime
 {
     uint8_t unknown000[0xc];
     int unknown00c;
     uint8_t unknown010[0x50];
-    void* unknown060;
+    TESFaction* unknown060;
 };
 
+class ExtraDataList;
 struct Actor
 {
     void AddBackCrime(Crime*);
 
     uint8_t unknown000[0x100];
-    void* unknown100;
+    ExtraDataList* unknown100;
 };
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -30374,12 +30430,13 @@ struct AnimInfo;
 struct RefObj;
 struct BGSObjectInstance;
 
+class AIProcess;
 struct Actor
 {
     uint8_t pad0[0x134];
     uint32_t flags;
     uint8_t pad138[0x1c8];
-    void* aiProcess;
+    AIProcess* aiProcess;
 
     void Actor_QueueEquipObject(TESBoundObject* object, ObjectEquipParams& params) throw();
 };
@@ -30414,9 +30471,10 @@ struct RefObj
     volatile long refCount;
 };
 
+class TESForm;
 struct BGSObjectInstance
 {
-    void* pad0;
+    TESForm* pad0;
     RefObj* ref;
 };
 
@@ -30471,12 +30529,13 @@ namespace ns_Actor_QueueUnequipObject {
 class Actor;
 class TESBoundObject;
 
+class BGSEquipSlot;
 struct ObjectEquipParams
 {
     uint32_t uiStackID;
     uint32_t uiNumber;
-    void* pEquipSlot;
-    void* pSlotBeingReplaced;
+    BGSEquipSlot* pEquipSlot;
+    BGSEquipSlot* pSlotBeingReplaced;
     bool bQueueEquip;
     uint8_t pad19[7];
     uint64_t field20;
@@ -30643,6 +30702,7 @@ namespace ns_Actor_IsInFaction {
 struct Actor;
 struct Entry;
 
+class ExtraDataList;
 struct Actor
 {
     bool IsInFaction(void*);
@@ -30650,7 +30710,7 @@ struct Actor
     uint8_t unknown000[0xe0];
     Entry* unknown0e0;
     uint8_t unknown0e8[0x18];
-    void* unknown100;
+    ExtraDataList* unknown100;
 };
 
 struct Entry
@@ -31073,10 +31133,11 @@ struct TESRace {
     unsigned int iFlags;       // src: PDB 1.10.155
 };
 
+class AIProcess;
 struct Actor {
     void* vtable;
     char pad0[0x2f8];
-    void* pCurrentProcess;     // src: PDB 1.10.155
+    AIProcess* pCurrentProcess;     // src: PDB 1.10.155
     char pad308[0x110];
     TESRace* pRace;            // src: PDB 1.10.155
 

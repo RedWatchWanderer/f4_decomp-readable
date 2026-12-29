@@ -161,10 +161,11 @@ extern void BGSKeyword_ctor(BGSKeyword*) throw();
 extern void TESForm_SetInitialized(TESForm*, bool) throw();
 extern unsigned BGSAction_uiActionCount;
 
+class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned formFlags;
     unsigned formID;
     unsigned short inGameFormFlags;

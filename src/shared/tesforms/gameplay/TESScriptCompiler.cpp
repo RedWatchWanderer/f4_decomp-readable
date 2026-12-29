@@ -378,6 +378,7 @@ typedef BSSimpleList<SCRIPT_REFERENCED_OBJECT*> RefObjectList;
 bool BSSimpleList_SCRIPT_REFERENCED_OBJECT_IsEmpty(RefObjectList* list);
 void BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(RefObjectList* list, void (*destroy)(RefObjectList*, void*), void* arg);
 
+class Script;
 struct ScriptCompileData {
     const char* input;
     uint32_t uiInputOffset;
@@ -391,7 +392,7 @@ struct ScriptCompileData {
     char header[20];
     char listVariables[16];
     RefObjectList listRefObjects;
-    void* pCurrentScript;
+    Script* pCurrentScript;
     char listLines[16];
 
     void ClearAllReferenceObjects();
@@ -520,6 +521,7 @@ void ScriptCompiler_dtor()
 
 // @f4 0x1404e7cb0
 namespace ns_ScriptCompiler_CompilePartialScript {
+class Script;
 struct ScriptCompileData
 {
     void* input;
@@ -2196,6 +2198,7 @@ public:
     unsigned int length;
 };
 
+class Script;
 class ScriptCompileData
 {
 public:
@@ -2211,7 +2214,7 @@ public:
     uint8_t header[20];
     uint8_t listVariables[16];
     uint8_t listRefObjects[16];
-    void* pCurrentScript;
+    Script* pCurrentScript;
     uint8_t listLines[16];
 };
 
@@ -3205,6 +3208,7 @@ namespace ns_ScriptCompiler_GetFunction {
 extern "C" __declspec(dllimport) int _stricmp(const char *string1, const char *string2);
 
 // A word of the script being compiled.
+class TESForm;
 struct SCRIPT_WORD
 {
     char pText[0x200];              // 0x000, NUL-terminated word text
@@ -3212,11 +3216,12 @@ struct SCRIPT_WORD
     char cVariableType;             // 0x204
     int eFunctionCode;              // 0x208, the SCRIPT_OUTPUT of the function
     unsigned int uiVariableID;      // 0x20C
-    void *pForm;                    // 0x210
+    TESForm* pForm;                    // 0x210
 };
 
 // One entry of a script-function table: the long and the short name of the function,
 // its output code and the callbacks that run it.
+class SCRIPT_PARAMETER;
 struct SCRIPT_FUNCTION
 {
     const char *pFunctionName;      // 0x00, long name
@@ -3225,7 +3230,7 @@ struct SCRIPT_FUNCTION
     const char *pHelpString;        // 0x18
     bool bReferenceFunction;        // 0x20
     unsigned __int16 sParamCount;   // 0x22
-    void *pParameters;              // 0x28
+    SCRIPT_PARAMETER* pParameters;              // 0x28
     void *pExecuteFunction;         // 0x30
     void *pCompileFunction;         // 0x38
     void *pConditionFunction;       // 0x40

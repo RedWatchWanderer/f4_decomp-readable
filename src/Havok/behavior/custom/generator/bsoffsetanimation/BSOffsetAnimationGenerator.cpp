@@ -37,6 +37,7 @@ struct Member
 };
 
 // src: Havok (hkbGenerator)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode
 {
 public:
@@ -44,7 +45,7 @@ public:
     virtual ~hkbGenerator();
 
     Member unk50;          // 50
-    void* m_syncInfo;                    // 78
+    hkbGeneratorSyncInfo* m_syncInfo;                    // 78
 };
 
 // The offset data part of the generator: the animation generator, the offset clip and the playback rate.
@@ -570,6 +571,7 @@ public:
     uint64_t m_nodeInfo;
 };
 
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 public:
     virtual void v0();
@@ -579,7 +581,7 @@ protected:
 
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;
-    void* m_syncInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
     uint64_t unk80;
     uint64_t unk88;
 };

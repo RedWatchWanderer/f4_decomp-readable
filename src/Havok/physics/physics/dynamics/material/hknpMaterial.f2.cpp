@@ -7,6 +7,7 @@
 namespace ns_hknpMaterial_synchronizeFlags {
 extern float real_7f7fffee;
 
+class hknpSurfaceVelocity;
 class hknpMaterial {
 public:
     void synchronizeFlags();
@@ -31,7 +32,7 @@ private:
     uint16_t m_softContactDampFactor;
     uint8_t m_softContactSeperationVelocity;
     uint8_t pad2d[3];
-    void* m_surfaceVelocity;
+    hknpSurfaceVelocity* m_surfaceVelocity;
     uint16_t m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance;
     uint8_t pad3a[6];
     uint64_t m_userData;

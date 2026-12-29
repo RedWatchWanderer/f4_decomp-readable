@@ -211,9 +211,10 @@ namespace ns_MagicTarget_UpdateTarget {
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable.
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 };
@@ -395,6 +396,8 @@ struct Unknown_Controller {
 };
 
 // A magic effect active on a target.  src: PC_PDB_2019 (class ActiveEffect: BSIntrusiveRefCounted at 0x08, uiFlags at 0x84)
+class EffectItem;
+class TESBoundObject;
 class ActiveEffect {
     friend class MagicTarget;
 
@@ -411,13 +414,13 @@ public:
     Unknown_Controller HitEffectController;
     void* PersistentSound;
     uint32_t hCaster;
-    void* spSourceNode;
+    NiNode* spSourceNode;
     MagicItem* pSpell;
-    void* pEffect;
-    void* pTarget;
-    void* pSource;
+    EffectItem* pEffect;
+    MagicTarget* pTarget;
+    TESBoundObject* pSource;
     void* pHitEffects;
-    void* pDisplacementSpell;
+    MagicItem* pDisplacementSpell;
     float fElapsedSeconds;
     float fDuration;
     float fMagnitude;

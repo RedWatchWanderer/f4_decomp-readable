@@ -420,13 +420,14 @@ public:
     char pad14[0xc];
 };
 
+class IMovementControllerRegisterInterface;
 class MovementPlannerAgentDirectControl
 {
 public:
     void ClearTargetMovement();
 
     char MovementPlannerAgent_and_IMovementQueryState[0x28];
-    void* pRegisterInterface;           // 0x28
+    IMovementControllerRegisterInterface* pRegisterInterface;           // 0x28
     BSReadWriteLock Lock;               // 0x30
     char pad38[8];
     MovementVector TargetVector;        // 0x40

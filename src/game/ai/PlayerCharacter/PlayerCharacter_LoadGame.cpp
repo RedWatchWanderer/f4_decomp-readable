@@ -821,6 +821,13 @@ inline ActorHandle GetActorHandle(Actor* apActor)
     return hResult;
 }
 
+class BSPathingSolution;
+class ImageSpaceModifierInstanceDOF;
+class BGSNote;
+class NiNode;
+class AlchemyItem;
+class BSLight;
+class NiLight;
 class PlayerCharacter : public Actor,
                         public BSTEventSink<MenuOpenCloseEvent>,
                         public BSTEventSink<MenuModeChangeEvent>,
@@ -946,8 +953,8 @@ public:
     PLAYER_TARGET_LOC QueuedFlightLoc;   // 0x948
     unsigned char pad_09a8[0x8];
     NiPoint3A FlightGridCenter;   // 0x9b0
-    void* pFlightMountPathingSolution;   // 0x9c0
-    const void* pFlightMountPreloadCell;   // 0x9c8
+    BSPathingSolution* pFlightMountPathingSolution;   // 0x9c0
+    const TESObjectCELL* pFlightMountPreloadCell;   // 0x9c8
     unsigned __int64 MagicFailureSound;   // 0x9d0
     BSTArray<unsigned int, BSTArrayHeapAllocator> RumorTopicInfoList;   // 0x9d8
     unsigned int TestChallangeInfoID;   // 0x9f0
@@ -959,11 +966,11 @@ public:
     float fPickPocketWarningTimer;   // 0xa14
     AITimeStamp WarnToLeaveTimeStamp;   // 0xa18
     AITimeStamp UsingTeleportDoorTimeStamp;   // 0xa1c
-    void* spIronsightsDOFInstance;   // 0xa20
+    ImageSpaceModifierInstanceDOF* spIronsightsDOFInstance;   // 0xa20
     TESFaction* pCurrentPrisonFaction;   // 0xa28
     unsigned int iJailSentence;   // 0xa30
-    void* spAutoAimDebugSphere;   // 0xa38
-    void* pCurrHolotape;   // 0xa40
+    NiAVObject* spAutoAimDebugSphere;   // 0xa38
+    BGSNote* pCurrHolotape;   // 0xa40
     unsigned __int64 soundHand;   // 0xa48
     int iVampireFeedDetection;   // 0xa50
     unsigned int uiMapMarkerIterator;   // 0xa54
@@ -981,8 +988,8 @@ public:
     float fGrabDistance;   // 0xb64
     unsigned int uiSecondsToSleepPerUpdate;   // 0xb68
     unsigned int uiSleepSeconds;   // 0xb6c
-    void* sp1stPersonBipedAnim;   // 0xb70
-    void* sp1stPerson3D;   // 0xb78
+    BipedAnim* sp1stPersonBipedAnim;   // 0xb70
+    NiNode* sp1stPerson3D;   // 0xb78
     NiAVObject* p1stPersonTorso;   // 0xb80
     NiAVObject* p1stPersonEye;   // 0xb88
     float fEyeHeight;   // 0xb90
@@ -1003,21 +1010,21 @@ public:
     unsigned int uiSkillTrainingsThisLevel;   // 0xbd0
     TESClass* pDefaultClass;   // 0xbd8
     unsigned int pCrimeCounts[7];   // 0xbe0
-    void* pPendingPoison;   // 0xc00
+    AlchemyItem* pPendingPoison;   // 0xc00
     unsigned __int64 iLastPlayingTimeUpdate;   // 0xc08
     unsigned __int64 iTotalPlayingTime;   // 0xc10
     unsigned int iCharacterSeed;   // 0xc18
     TESForm* pLastKnownGoodLocation;   // 0xc20
-    void* sp1stPersonLight;   // 0xc28
-    void* sp3rdPersonLight;   // 0xc30
-    void* spPipboyLight;   // 0xc38
-    void* spNiPipboyLight;   // 0xc40
+    BSLight* sp1stPersonLight;   // 0xc28
+    BSLight* sp3rdPersonLight;   // 0xc30
+    BSLight* spPipboyLight;   // 0xc38
+    NiLight* spNiPipboyLight;   // 0xc40
     float fDropAngleMod;   // 0xc48
     float fLastDropAngleMod;   // 0xc4c
     BSTValueEventSource<PlayerAutoAimActorEvent> hAutoAimActor;   // 0xc50
     ObjectRefHandle hHomingTarget;   // 0xc68
     float fHomingTargetTimer;   // 0xc6c
-    void* spTargeted3D;   // 0xc70
+    NiAVObject* spTargeted3D;   // 0xc70
     CombatGroup* pCombatGroup;   // 0xc78
     unsigned char ActorsToDisplayOnTheHUDArray[0x18];   // 0xc80
     BSTArray<EquippedItem, BSTArrayHeapAllocator> LastOneHandItemArray;   // 0xc98
@@ -1027,7 +1034,7 @@ public:
     float fChaseTimer;   // 0xcbc
     float fDrawSheatheSafetyTimer;   // 0xcc0
     unsigned int uiActiveCombatantCount;   // 0xcc4
-    void* pCurrentLocation;   // 0xcc8
+    BGSLocation* pCurrentLocation;   // 0xcc8
     AITimeStamp fCachedVelocityTimeStamp;   // 0xcd0
     float fTelekinesisDistance;   // 0xcd4
     float fCommandTimer;   // 0xcd8

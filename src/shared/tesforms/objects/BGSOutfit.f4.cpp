@@ -486,6 +486,7 @@ enum FormType {
     kFormTypeLeveledItem = 0x38,
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual void InitItemImpl();
@@ -495,7 +496,7 @@ public:
 
 protected:
     bool IsInitialized() const { return (formFlags >> 3) & 1; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

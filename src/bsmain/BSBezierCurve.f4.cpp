@@ -30,12 +30,13 @@ public:
 };
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 extern const NiPoint3 NiPoint3_ZERO;
+class NiCamera;
 class NiUpdateData {
 public:
   NiUpdateData()
       : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
   float time;
-  void *camera;
+  NiCamera* camera;
   unsigned flags, renderObjects, fadeNodeDepth;
 };
 class NiAVObject {

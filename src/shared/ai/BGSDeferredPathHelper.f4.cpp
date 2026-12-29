@@ -34,6 +34,7 @@ public:
 
 class BSPathingCell;
 
+class BSNavmeshInfo;
 class BSPathingLocation {
 public:
     BSPathingLocation(const BSPathingLocation& arLoc);
@@ -41,7 +42,7 @@ public:
     ~BSPathingLocation();
 
     NiPoint3 Location;
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
     BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;
     unsigned short usTriangle;

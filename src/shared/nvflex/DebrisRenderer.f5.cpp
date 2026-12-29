@@ -36,12 +36,13 @@ public:
     NiObject* Clone(NiCloningProcess& arCloning);
 };
 
+class NiCamera;
 class NiUpdateData
 {
 public:
     NiUpdateData() : fTime(0.0f), pCamera(0), pCuller(0), uiFlags(0) {}
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     void* pCuller;
     unsigned int uiFlags;
 };

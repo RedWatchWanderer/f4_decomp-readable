@@ -275,11 +275,12 @@ public:
 
 
 // ---- tints
+class TESConditionItem;
 class TESCondition
 {
 public:
     bool IsTrue(TESObjectREFR* apSubject, TESObjectREFR* apTarget) const;
-    void* pHead;
+    TESConditionItem* pHead;
 };
 namespace BGSCharacterTint
 {

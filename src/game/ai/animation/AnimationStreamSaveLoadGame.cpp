@@ -265,6 +265,7 @@ namespace ns_AnimationStreamLoadGame_ReadImpl_hkQsTransformf {
 // at offset 0x10 to the next virtual method.
 void BGSLoadGameBuffer_LoadDataEndian(void* dest, void* src, uint32_t size, uint32_t count);
 
+class BGSLoadGameBuffer;
 class AnimationStreamLoadGame {
 public:
     virtual void vfn0() = 0;
@@ -273,7 +274,7 @@ public:
     virtual void vfn3() = 0;
     virtual void vfn4(void* p) = 0;
 
-    void* mBuffer;
+    BGSLoadGameBuffer* mBuffer;
 
     bool LoadGame(void* data);
 };
@@ -693,9 +694,10 @@ namespace ns_AnimationStreamSaveGame_WriteImpl_hkVector4f {
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* buffer, const void* data, unsigned int size,
                               unsigned int count, int endianFlag);
 
+class BGSSaveGameBuffer;
 struct AnimationStreamSaveGame {
     void* vtable;
-    void* apSaveGameBuffer;
+    BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
 char AnimationStreamSaveGame_WriteImpl_hkVector4f(AnimationStreamSaveGame* self, const void* arVector)  // AnimationStreamSaveGame::WriteImpl  // src: PDB 1.10.155
@@ -709,10 +711,11 @@ char AnimationStreamSaveGame_WriteImpl_hkVector4f(AnimationStreamSaveGame* self,
 namespace ns_AnimationStreamSaveGame_WriteImpl_hkQuaternionf {
 // AnimationStreamSaveGame, virtual function slot 3 (src: RTTI). The real name of
 // this slot is not published, so the address placeholder is kept.
+class BGSSaveGameBuffer;
 class AnimationStreamSaveGame {
 public:
     void* unk00;
-    void* apSaveGameBuffer;
+    BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* a1, void* a2, unsigned int a3, unsigned int a4, unsigned int a5);

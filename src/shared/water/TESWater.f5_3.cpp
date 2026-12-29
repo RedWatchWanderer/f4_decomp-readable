@@ -64,6 +64,9 @@ public:
 };
 
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 class NiAVObject : public NiRefObject
 {
 public:
@@ -116,14 +119,14 @@ public:
     bool GetFlag(uint64_t auiMask) const { return (m_uFlags & auiMask) != 0; }
 
     void* m_kName;
-    void* m_spControllers;
-    void* m_spExtraData;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_spExtraData;
     NiNode* m_pkParent;
     NiTransform m_kLocal;
     NiTransform m_kWorld;
     NiBound m_kWorldBound;
     NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     uint64_t m_uFlags;
     uint64_t uiUserData;
     float fFadeAmount;
@@ -172,6 +175,8 @@ public:
 
 class BSWaterShaderMaterial;
 
+class BSRenderPass;
+class BSEffectShaderData;
 class BSShaderProperty
 {
 public:
@@ -180,15 +185,15 @@ public:
     void* vtable;
     unsigned int m_uiRefCount;
     void* m_kName;
-    void* m_spControllers;
-    void* m_spExtraData;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_spExtraData;
     float fAlpha;
     int iLastRenderPassState;
     uint64_t ulFlags;
-    void* pRenderPassList;
-    void* pDebugRenderPassList;
+    BSRenderPass* pRenderPassList;
+    BSRenderPass* pDebugRenderPassList;
     BSFadeNode* pFadeNode;
-    void* pEffectData;
+    BSEffectShaderData* pEffectData;
     BSShaderMaterial* pMaterial;
     unsigned int uiLastAccumTime;
     float fLODFade;
@@ -291,6 +296,8 @@ public:
     uint64_t unk168;
 };
 
+class SpellItem;
+class TESObjectACTI;
 class TESWaterForm
 {
 public:
@@ -353,13 +360,13 @@ public:
     uint64_t unk1a8;
     uint64_t unk1b0;
     uint64_t unk1b8;
-    void* pConsumeSpell;
-    void* pContactSpell;
+    SpellItem* pConsumeSpell;
+    SpellItem* pContactSpell;
     NiPointer<NiTexture> spNoiseTexture0;
     NiPointer<NiTexture> spNoiseTexture1;
     NiPointer<NiTexture> spNoiseTexture2;
-    void* pPlaceableAutoWater;
-    void* pPlaceableLODWater;
+    TESObjectACTI* pPlaceableAutoWater;
+    TESObjectACTI* pPlaceableLODWater;
     BSWaterShaderMaterial* pWaterShaderMaterial;
 };
 
@@ -630,7 +637,7 @@ public:
     void SetFrustum(const NiFrustum& arFrustum);
 
     void* pVisibleArray;
-    void* pCullingStack;
+    NiVisibleArray* pCullingStack;
     NiCamera* m_pkCamera;
     uint64_t unk020;
     uint64_t unk028;
@@ -769,7 +776,7 @@ public:
     uint64_t WadingWaterMap[4];
     uint64_t ActorsInWaterList[3];
     bool bSkipNextUpdate;
-    void* pLastWaterCell;
+    TESObjectCELL* pLastWaterCell;
     BSSpinLock WaterLock;
     NiPointer<NiAVObject> spDefaultDisplacementWaterObject;
 };

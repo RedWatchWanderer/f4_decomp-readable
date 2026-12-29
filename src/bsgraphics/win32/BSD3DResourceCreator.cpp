@@ -110,6 +110,7 @@ namespace BSSmallBlockAllocatorUtil
     };
 }
 
+class ID3D11Buffer;
 class BSD3DResourceCreator : public BSThread
 {
 public:
@@ -148,7 +149,7 @@ public:
     BSEventFlag* pEventFlagsA;                  // 99128
     BSGraphics::Buffer* pIssueCopyHead;         // 99130
     BSGraphics::Buffer** ppIssueCopyTail;       // 99138
-    void* pCopyBuffer;                          // 99140
+    ID3D11Buffer* pCopyBuffer;                          // 99140
     BSSemaphore RequestAvailable;               // 99148
     BSEventFlag RequestAdded;                   // 99150
     unsigned __int64 CurrentEventFlagIndex;     // 99158

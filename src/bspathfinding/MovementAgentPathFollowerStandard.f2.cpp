@@ -486,10 +486,11 @@ bool MovementAgentPathFollowerStandard_CalculateMaximumSpeedToFollowPath(FollowQ
 // @f4 0x142506b10
 namespace ns_MovementAgentPathFollowerStandard_IterateOverNextNodes {
 // One node of a pathing solution (size 0x48).  // src: PDB 1.10.155
+class MovementMessage;
 struct BSPathingNode
 {
     BSPathingLocation Location;     // +0x00
-    void* spActionAtNode;           // +0x30
+    MovementMessage* spActionAtNode;           // +0x30
     NiPoint3 Tangent;               // +0x38
 };
 
@@ -798,6 +799,7 @@ public:
 };
 class PathIdleData;
 extern void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData *) throw();
+class IMovementControllerRegisterInterface;
 class MovementAgentPathFollowerStandard : public MovementAgent,
                                           public IMovementPlannerAgent,
                                           public IMovementPathManagerAgent,
@@ -807,7 +809,7 @@ public:
   char pathFollowerStates[0x158];
   float fLastParameter;
   unsigned MyID;
-  void *pRegisterInterface;
+  IMovementControllerRegisterInterface* pRegisterInterface;
   BSReadWriteLock Lock;
   unsigned eState;
   BSPathingRequest *spRequest;

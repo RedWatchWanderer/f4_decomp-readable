@@ -55,12 +55,13 @@ struct hkBinaryTagfile
     };
 };
 
+class hkStreamReader;
 struct hkIArchive
 {
     void* m_vtable;
     unsigned short m_memSizeAndFlags;
     short m_referenceCount;
-    void* m_streamReader;
+    hkStreamReader* m_streamReader;
     bool m_byteSwap;
 
     void readArrayGeneric(void* buf, int elemSize, int numElems);

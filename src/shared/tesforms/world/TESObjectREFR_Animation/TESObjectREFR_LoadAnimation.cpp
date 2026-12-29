@@ -126,11 +126,12 @@ public:
 };
 
 
+class NiCamera;
 struct NiUpdateData {
     NiUpdateData(float afTime, uint32_t auiFlags) : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiUpdateMask(0), uiRenderObjects(0) {}
 
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     uint32_t uiFlags;
     uint32_t uiUpdateMask;
     uint32_t uiRenderObjects;
@@ -185,6 +186,7 @@ public:
     BSReadWriteLock kLock;
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual void Unk000();
@@ -329,7 +331,7 @@ public:
     virtual void Unk139();
     virtual NiAVObject* GetCurrent3D() const;
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t uiFormFlags;
     uint32_t uiFormID;
     uint16_t sInGameFormFlags;
@@ -439,6 +441,7 @@ struct LOADED_REF_DATA {
     bool GetAdded() const { return (usFlags >> 9) & 1; }
 };
 
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink_FUN_A, public BSTEventSink_FUN_B, public BSTEventSink_FUN_C, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner, public ActorValueEventSource {
 public:
     virtual void Unk141();
@@ -480,7 +483,7 @@ public:
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
     LOADED_REF_DATA* pLoadedData;
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
     ExtraDataList* spExtraList;
     uint16_t usRefScale;
     uint8_t eModelState;

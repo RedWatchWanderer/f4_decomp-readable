@@ -344,6 +344,8 @@ public:
 extern "C" float fMagicChainExplosionEffectivenessDelta_uValue_str;
 extern "C" BSUntypedPointerHandle<21, 5> BSUntypedPointerHandle_21_5_hNull;
 
+class BGSProjectile;
+class MagicItem;
 class ChainExplosion : public Explosion,
                        public BSTEventSink<BeamProjectileImpactEvent> {
 public:
@@ -365,8 +367,8 @@ public:
   BSTArray<BSPointerHandle<Actor> > hPastTargetsA;
   BSPointerHandle<Actor> hCurrentTarget;
   BSPointerHandle<class Projectile> hProjectile;
-  void *pOriginalProjectileBase;
-  void *pSpell;
+  BGSProjectile* pOriginalProjectileBase;
+  MagicItem* pSpell;
   char SourceWeapon[0x10];
   int eCastingSource;
   float fTimer;
@@ -885,16 +887,18 @@ public:
       DeleteThis();
   }
 };
+class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   unsigned char referenceData[136];
-  void *parentCell;
+  TESObjectCELL* parentCell;
 };
 class Actor : public TESObjectREFR {};
+class BGSExplosion;
 class Projectile : public TESObjectREFR {
 public:
   char state[0x100];
-  void *pExplosionType;
+  BGSExplosion* pExplosionType;
   char flight[0x98];
   unsigned __int64 uiFlags;
   char impactState[16];
@@ -932,11 +936,14 @@ public:
   }
   BGSObjectInstance &operator=(const BGSObjectInstance &);
 };
+class CombatController;
+class TESAmmo;
+class AlchemyItem;
 struct ProjectileLaunchData {
   NiPoint3 Origin, ContactNormal;
   BGSProjectile *pProjectileBase;
   TESObjectREFR *pShooter;
-  void *pShooterCombatController;
+  CombatController* pShooterCombatController;
   BGSObjectInstance FromWeapon;
   void *pFromAmmo;
   unsigned EquipIndex;
@@ -944,7 +951,7 @@ struct ProjectileLaunchData {
   TESObjectREFR *pHomingTarget;
   void *pParentCell, *pSpell;
   unsigned eCastingSource;
-  void *pPoison;
+  AlchemyItem* pPoison;
   int iArea;
   float fPower, fScale, fConeOfFireRadiusMult;
   int eTargetLimb;
@@ -1042,6 +1049,7 @@ public:
 extern BSPointerHandle<Projectile> Projectile_Launch(const ProjectileLaunchData &);
 extern void BSTEventSource_BeamProjectileImpactEvent_RegisterSink(void *, void *), Projectile_Initialize(Projectile *);
 
+class MagicItem;
 class ChainExplosion {
   char explosion[0x590];
   BSPointerHandle<TESObjectREFR> hOwner;
@@ -1052,7 +1060,7 @@ class ChainExplosion {
   BSPointerHandle<Actor> hCurrentTarget;
   BSPointerHandle<Projectile> hProjectile;
   BGSProjectile *pOriginalProjectileBase;
-  void *pSpell;
+  MagicItem* pSpell;
   BGSObjectInstance SourceWeapon;
   unsigned eCastingSource;
   float fTimer, fEffectiveness, fProjectilePower;

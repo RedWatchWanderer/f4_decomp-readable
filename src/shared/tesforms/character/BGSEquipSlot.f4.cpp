@@ -474,6 +474,7 @@ public:
   }
 };
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
@@ -482,7 +483,7 @@ public:
   static TESForm *GetFormByNumericID(unsigned int aiSearchID);
   bool GetInitialized() const { return ((formFlags >> 3) & 1) != 0; }
 
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned int formFlags;
   unsigned int formID;
   unsigned short changeFlags;
@@ -658,11 +659,12 @@ extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
 class TESForm;
 extern void TESForm_ctor(TESForm*);
+class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
     TESForm() { TESForm_ctor(this); }
     virtual ~TESForm();
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned iFormFlags, iFormID;
     unsigned short sInGameFormFlags;
     unsigned char cFormType;

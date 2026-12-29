@@ -96,14 +96,16 @@ inline NiBound::NiBound() : m_kCenter(NiAVObject_NullBoundS.m_kCenter), m_fRadiu
 }
 
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 protected:
     NiObjectNET();
 
     void* m_kName;
-    void* m_spControllers;
-    void* m_pExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_pExtra;
 };
 
 class NiNode;

@@ -25,6 +25,7 @@ public:
     char pad58[0xb0 - 0x58];
 };
 
+class NiTexture;
 class ImageSpaceTexture
 {
 public:
@@ -35,7 +36,7 @@ public:
     }
 
     bool bIsRenderTarget;
-    void* pTexture;
+    NiTexture* pTexture;
     int iRenderTarget;
     int iDepthTarget;
     int iStencilTarget;

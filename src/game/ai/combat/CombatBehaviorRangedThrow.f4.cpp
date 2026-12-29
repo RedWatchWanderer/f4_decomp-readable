@@ -946,7 +946,7 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* pParent;                  // 10
+	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };
@@ -1206,6 +1206,7 @@ public:
     static uint32_t GetBlackboardSize() { return BSTSingletonImplicit<CombatStaticBlackboardMemberArray<B> >::QInstance().uiSize; }
 };
 
+class CombatProjectileAimController;
 class CombatBehaviorContextThrow : public CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextThrow, CombatBehaviorContextBase> >
 {
 public:
@@ -1215,7 +1216,7 @@ public:
 
     void LoadGame(BGSLoadFormBuffer* apBuffer);
 
-    void* pUnk00;
+    CombatProjectileAimController* pUnk00;
     BGSObjectInstance kObject;
     uint32_t uiUnk18;
     float fUnk1c;

@@ -431,6 +431,7 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -454,7 +455,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    void* parentCell;                       // b8
+    TESObjectCELL* parentCell;                       // b8
     NiPoint3 angle;                         // c0
     float unkcc;                            // cc
     NiPoint3 location;                      // d0

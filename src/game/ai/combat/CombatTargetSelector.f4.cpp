@@ -404,12 +404,13 @@ public:
 };
 
 // Only the members this function needs. No virtual function of TESForm is called here.
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* SourceFiles;               // +08
+    TESFileArray* SourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags; // +18
@@ -924,10 +925,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];

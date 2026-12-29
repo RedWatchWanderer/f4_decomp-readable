@@ -544,12 +544,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();                 // 00
 
-    void* sourceFiles;                  // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;                  // 08  container of the files that define or change the form
     uint32_t formFlags;                 // 10
     uint32_t formID;                    // 14
     uint16_t inGameFormFlags;           // 18
@@ -1450,7 +1451,7 @@ public:
     CombatFindCoverPathSpeedController() : m_unk10(0) {}
     virtual void Update(CombatPath* path);
 
-    void* m_unk10;
+    CombatPathController* m_unk10;
 };
 
 class CombatPath : public CombatObjectBase {
@@ -1495,7 +1496,7 @@ struct AITimeStamp {
 
 struct CombatBehaviorContextCover {
     NiPointer<CombatCoverLocation> spCoverLocation;
-    void* spSuppressiveFireBehavior_m_pObject;
+    CombatSuppressiveFireBehavior* spSuppressiveFireBehavior_m_pObject;
     void* unk10;
     AITimeStamp invalidTimeStamp;
 };
@@ -1619,10 +1620,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -3358,10 +3360,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -3693,15 +3696,21 @@ public:
     T* m_pObject;
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     void* pUnknown10;
     void* pUnknown18;
 };
 
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     void* pUnknown030;
@@ -3721,16 +3730,16 @@ public:
     void* pUnknown0A0;
     void* pUnknown0A8;
     void* pUnknown0B0;
-    void* pUnknown0B8;
+    TESObjectCELL* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
     void* pUnknown0D0;
     void* pUnknown0D8;
-    void* pUnknown0E0;
+    TESBoundObject* pUnknown0E0;
     void* pUnknown0E8;
-    void* pUnknown0F0;
-    void* pUnknown0F8;
-    void* pUnknown100;
+    LOADED_REF_DATA* pUnknown0F0;
+    BGSInventoryList* pUnknown0F8;
+    ExtraDataList* pUnknown100;
     void* pUnknown108;
 };
 
@@ -3800,6 +3809,14 @@ public:
 
 class CombatState;
 
+class CombatGroup;
+class CombatInventory;
+class CombatBlackboard;
+class TESCombatStyle;
+class CombatAimController;
+class CombatViewController;
+class CombatArea;
+class CombatTargetSelector;
 class CombatController {
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
@@ -3813,36 +3830,36 @@ public:
     void* pUnknown028;
     void* pUnknown030;
     void* pUnknown038;
-    void* pUnknown040;
+    CombatGroup* pUnknown040;
     CombatState* pCombatState;                // +0x048
-    void* pUnknown050;
-    void* pUnknown058;
+    CombatInventory* pUnknown050;
+    CombatBlackboard* pUnknown058;
     void* pUnknown060;
     BSPointerHandle<Actor> hAttacker;         // +0x068
     BSPointerHandle<Actor> hTarget;           // +0x06c
     void* pUnknown070;
     void* pUnknown078;
-    void* pUnknown080;
+    TESCombatStyle* pUnknown080;
     void* pUnknown088;
     void* pUnknown090;
     void* pUnknown098;
     void* pUnknown0A0;
     void* pUnknown0A8;
-    void* pUnknown0B0;
-    void* pUnknown0B8;
+    CombatAimController* pUnknown0B0;
+    CombatAimController* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
     void* pUnknown0D0;
-    void* pUnknown0D8;
+    CombatViewController* pUnknown0D8;
     void* pUnknown0E0;
     void* pUnknown0E8;
     void* pUnknown0F0;
-    void* pUnknown0F8;
+    CombatArea* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
-    void* pUnknown118;
-    void* pUnknown120;
+    CombatTargetSelector* pUnknown118;
+    CombatTargetSelector* pUnknown120;
     void* pUnknown128;
     void* pUnknown130;
     void* pUnknown138;
@@ -3878,10 +3895,11 @@ public:
     void* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
-    void* pUnknown60;
+    CombatBehaviorThread* pUnknown60;
     CombatController* pCombatController;      // +0x68
 };
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void Ascend();
@@ -3923,10 +3941,10 @@ public:
     void* pUnknown110;
     void* pUnknown118;
     void* pUnknown120;
-    void* pUnknown128;
+    CombatBehaviorThread* pUnknown128;
     void* pUnknown130;
-    void* pUnknown138;
-    void* pUnknown140;
+    CombatBehaviorTreeNode* pUnknown138;
+    CombatBehaviorTreeNode* pUnknown140;
     void* pUnknown148;
     void* pUnknown150;
     CombatBehaviorController* pController;    // +0x158
@@ -5159,19 +5177,24 @@ public:
     virtual ~CombatObjectBase();
     unsigned refCount;
 };
+class CombatPathController;
 class __declspec(novtable) CombatPath : public CombatObjectBase {
     unsigned hActor, eState, eLastState, eSpeed;
     AITimer RetryTimer, WaitTimer;
-    void* spPathController;
+    CombatPathController* spPathController;
     int Flags;
 };
+class CombatCoverLocation;
+class CombatCoverSearchResult;
+class CombatAimController;
+class CombatSuppressiveFireBehavior;
 class __declspec(novtable) CombatCoveredPath : public CombatPath {
     int eInternalState;
     CombatPath* spCoveredPath;
-    void* spCoverLocation;
-    void* spCoverSearchResult;
-    void* spAimController;
-    void* spSuppressiveFireBehavior;
+    CombatCoverLocation* spCoverLocation;
+    CombatCoverSearchResult* spCoverSearchResult;
+    CombatAimController* spAimController;
+    CombatSuppressiveFireBehavior* spSuppressiveFireBehavior;
     AITimer CoverTimer;
 };
 extern void CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(void*);
@@ -5190,19 +5213,21 @@ public:
     virtual ~CombatSharedPathT();
 };
 class CombatPathingRequest;
+class CombatCoverSearch;
 class CombatPathingGoalPolicyFindFlankCover {
 public:
     CombatPathingGoalPolicyFindFlankCover() : pRequest(0), pCover(0) {}
     CombatPathingRequest* pRequest;
-    void* pCover;
+    CombatCoverSearch* pCover;
     unsigned char flankState[8];
 };
+class CombatNavmeshSearch;
 class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard()
         : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
           bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
-    void* pState;
+    CombatNavmeshSearch* pState;
     CombatPathingRequest* pRequest;
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
@@ -5270,19 +5295,21 @@ public:
     char combatState[0x28];
 };
 
+class CombatCoverSearch;
 class CombatPathingGoalPolicyFindFlankCover {
 public:
     CombatPathingGoalPolicyFindFlankCover() : pRequest(0), pCover(0) {}
     CombatPathingRequest* pRequest;
-    void* pCover;
+    CombatCoverSearch* pCover;
     unsigned char flankState[8];
 };
+class CombatNavmeshSearch;
 class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard()
         : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
           bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
-    void* pState;
+    CombatNavmeshSearch* pState;
     CombatPathingRequest* pRequest;
     bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
 };
@@ -5449,6 +5476,8 @@ public:
 };
 
 // A behavior that waits behind cover.  src: RTTI (name); layout src: reasoned
+class CombatAimController;
+class CombatPath;
 class CombatBehaviorWaitBehindCover : public CombatBehaviorBase, public CombatBehaviorEventSink<CombatBehaviorWaitBehindCover, CombatSuppressiveFireRequest> {
 public:
     CombatBehaviorWaitBehindCover() : first(0), second(0), startTime(AITimer_fTimer), doneTime(-FLT_MAX) {}
@@ -5457,8 +5486,8 @@ public:
     void CombatBehaviorWaitBehindCover_Enter();
     void Enter() { CombatBehaviorWaitBehindCover_Enter(); }
 
-    void* first;
-    void* second;
+    CombatAimController* first;
+    CombatPath* second;
     float startTime;  // src: reasoned (now)
     float doneTime;  // src: reasoned (-FLT_MAX: never)
 };
@@ -5955,6 +5984,8 @@ public:
 };
 
 // A behavior that waits behind cover.  src: RTTI (name); layout src: reasoned
+class CombatAimController;
+class CombatPath;
 class CombatBehaviorWaitBehindCover : public CombatBehaviorBase, public CombatBehaviorEventSink<CombatBehaviorWaitBehindCover, CombatSuppressiveFireRequest> {
 public:
     CombatBehaviorWaitBehindCover() : first(0), second(0), startTime(AITimer_fTimer), doneTime(-FLT_MAX) {}
@@ -5966,8 +5997,8 @@ public:
     void CombatBehaviorWaitBehindCover_LoadGame(BGSLoadFormBuffer* buffer);
     void LoadGame(BGSLoadFormBuffer* buffer) { CombatBehaviorWaitBehindCover_LoadGame(buffer); }
 
-    void* first;
-    void* second;
+    CombatAimController* first;
+    CombatPath* second;
     float startTime;  // src: reasoned (now)
     float doneTime;  // src: reasoned (-FLT_MAX: never)
 };

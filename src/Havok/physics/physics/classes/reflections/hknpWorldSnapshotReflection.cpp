@@ -36,6 +36,18 @@ namespace ns_getVtablehknpWorldSnapshot {
 // src: PC_PDB_2019 0x141e0a110
 
 
+class hknpBody;
+class hknpMotion;
+class hknpConstraint;
+class hkBlockStreamAllocator;
+class hknpMaterialLibrary;
+class hknpMotionPropertiesLibrary;
+class hknpBodyQualityLibrary;
+class hknpBroadPhaseConfig;
+class hknpCollisionFilter;
+class hknpShapeTagCodec;
+class hkStringPtr;
+class hknpConstraintCinfo;
 class hknpWorldSnapshot
 {
 public:
@@ -44,15 +56,15 @@ public:
     void* m_unknown00;
     void* m_unknown08;
     void* m_unknown10;
-    void* m_unknown18;
+    hknpBody* m_unknown18;
     void* m_unknown20;
-    void* m_unknown28;
+    hknpMotion* m_unknown28;
     void* m_unknown30;
-    void* m_unknown38;
-    void* m_unknown40;
-    void* m_unknown48;
-    void* m_unknown50;
-    void* m_unknown58;
+    hknpConstraint* m_unknown38;
+    hkBlockStreamAllocator* m_unknown40;
+    hknpMaterialLibrary* m_unknown48;
+    hknpMotionPropertiesLibrary* m_unknown50;
+    hknpBodyQualityLibrary* m_unknown58;
     void* m_unknown60;
     void* m_unknown68;
     void* m_unknown70;
@@ -63,9 +75,9 @@ public:
     void* m_unknown98;
     void* m_unknowna0;
     void* m_unknowna8;
-    void* m_unknownb0;
-    void* m_unknownb8;
-    void* m_unknownc0;
+    hknpBroadPhaseConfig* m_unknownb0;
+    hknpCollisionFilter* m_unknownb8;
+    hknpShapeTagCodec* m_unknownc0;
     void* m_unknownc8;
     void* m_unknownd0;
     void* m_unknownd8;
@@ -75,13 +87,13 @@ public:
     void* m_unknownf8;
     void* m_unknown100;
     void* m_unknown108;
-    void* m_unknown110;
+    hknpBody* m_unknown110;
     void* m_unknown118;
-    void* m_unknown120;
+    hkStringPtr* m_unknown120;
     void* m_unknown128;
-    void* m_unknown130;
+    hknpMotion* m_unknown130;
     void* m_unknown138;
-    void* m_unknown140;
+    hknpConstraintCinfo* m_unknown140;
     void* m_unknown148;
 };
 

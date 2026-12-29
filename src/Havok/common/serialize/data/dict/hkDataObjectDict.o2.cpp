@@ -1818,10 +1818,11 @@ struct hkLifoAllocator {
     char* firstNonLifoEnd;
 };
 
+class hkStreamWriter;
 struct hkOstream {
     void* vtable;
     int referenceState;
-    void* writer;
+    hkStreamWriter* writer;
     void* writerStorage;
 };
 
@@ -2273,6 +2274,7 @@ public:
     mutable int m_count;   // 0xc
 };
 
+class hkDataWorldDict;
 class hkDataClassDict : public hkDataRefCounted
 {
 public:
@@ -2299,7 +2301,7 @@ public:
         return 0;
     }
 
-    void* m_world;   // 0x10
+    hkDataWorldDict* m_world;   // 0x10
     InternedString m_name;   // 0x18
     int m_version;   // 0x20
     const hkDataClassDict* m_parent;   // 0x28
@@ -3596,6 +3598,7 @@ struct hkByteArray
 
 void hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator* allocator, void* array, int32_t capacity, int32_t itemSize);
 
+class hkDataWorldDict;
 class ByteArrayImplementation
 {
 public:
@@ -3604,7 +3607,7 @@ public:
 
     uint8_t pad00[0x8];
     hkByteArray bytes;
-    void* owner;
+    hkDataWorldDict* owner;
 };
 
 void hkString_memCpy(void* destination, const void* source, int count);
@@ -5990,11 +5993,12 @@ struct IntArray
 };
 
 // The variant array: a kind tag and one array per element width.
+class hkDataWorldDict;
 struct VariableIntArrayImplementation
 {
     void* vtable;            // 0x00
     unsigned char pad08[8];
-    void* allocatorOwner;    // 0x10
+    hkDataWorldDict* allocatorOwner;    // 0x10
     int32_t kind;            // 0x18
     unsigned char pad1c[4];
     IntArray values32;       // 0x20

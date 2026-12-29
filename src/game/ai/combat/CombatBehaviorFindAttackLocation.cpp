@@ -10887,6 +10887,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -10897,7 +10898,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };
@@ -14295,6 +14296,7 @@ struct PathObject {
 
 // A stream that serializes a path. The vtable is installed by PathingStreamSaveGame_ctor;
 // slot 13 (offset 0x68) writes a path handle into the stream.
+class BGSSaveGameBuffer;
 struct PathingStreamSaveGame {
     virtual void slot00() = 0;
     virtual void slot01() = 0;
@@ -14311,7 +14313,7 @@ struct PathingStreamSaveGame {
     virtual void DoWritePathingRequest() = 0;
     virtual void Write(void* out) = 0;
 
-    void* request;
+    BGSSaveGameBuffer* request;
 };
 
 struct StreamStorage {
@@ -14693,8 +14695,9 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -14944,8 +14947,9 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;

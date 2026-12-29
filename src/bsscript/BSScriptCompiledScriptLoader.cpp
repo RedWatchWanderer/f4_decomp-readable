@@ -10719,9 +10719,10 @@ void HashTable::BSTScatterTableBase_Rehash_ByteCode()
 // @f4 0x14272eaa0
 namespace ns_BSTArray_SetAllocSize_FunctionDebugInfo {
 // Allocator that keeps its items in the scrap heap's block.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** entries;
     uint32_t capacity;
 };
@@ -10748,9 +10749,10 @@ bool BSTArray_SetAllocSize_FunctionDebugInfo(ScrapPointerArray* array, uint32_t 
 // @f4 0x14272eae0
 namespace ns_BSTArray_SetAllocSize_UnlinkedTypes_PropertyGroupInfo {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
     uint32_t unknown014;
@@ -10776,9 +10778,10 @@ void Array::BSTArray_SetAllocSize_UnlinkedTypes_PropertyGroupInfo(uint32_t count
 // @f4 0x14272eb20
 namespace ns_BSTArray_SetAllocSize_StructOrderInfo {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
     uint32_t unknown014;

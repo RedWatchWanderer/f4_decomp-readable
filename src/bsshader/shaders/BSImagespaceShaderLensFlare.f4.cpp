@@ -64,10 +64,11 @@ public:
   ShaderNameArray VertexConstantNamesA, PixelConstantNamesA, TextureNamesA,
       VSTextureNamesA;
 };
+class NiTexture;
 class ImageSpaceTexture {
 public:
   bool bForceAniso;
-  void *pTexture;
+  NiTexture* pTexture;
   int iRenderTarget, iDepthBuffer, iStencilBuffer;
   int iFilterMode, iClampMode;
   bool AcquiredTarget;

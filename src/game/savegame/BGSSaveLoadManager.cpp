@@ -6175,12 +6175,13 @@ Obj* BSTArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator_ctor(Obj* self)
 // @f4 0x140cf6d70
 namespace ns_BSTArray_ctor_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator_uint {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
 
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     void* data;                 // 0x08
     uint32_t capacity;          // 0x10
 };

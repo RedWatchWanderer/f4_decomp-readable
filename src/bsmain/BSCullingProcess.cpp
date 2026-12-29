@@ -868,6 +868,7 @@ extern void BSCuller_ProcessVectorFrustum(BSCuller *self, bool abUsePreviousResu
 extern void BSCullingGroup_ProcessNodeCuller(BSCullingGroup *self, BSCuller &arNodeCuller,
                           void *apSubGroup);
 
+class NiCamera;
 class BSCullingGroup {
 public:
   CullingPlanes pCullingPlanes;
@@ -879,7 +880,7 @@ public:
   BSTObjectArena<BSCuller, CullerArenaAlloc, 1> kP2GeomCuller;
   BSCuller *pCurP2;
   BSCompoundFrustum *pCompoundFrustum;
-  const void *pCamera;
+  const NiCamera* pCamera;
   bool bUseExistingVis;
   bool bCallFadeNodeOnVisible;
   bool bIgnorePrecull;
@@ -1381,6 +1382,7 @@ public:
   };
 };
 
+class NiCamera;
 class BSCullingGroup {
 public:
   CullingPlanes pCullingPlanes;
@@ -1392,7 +1394,7 @@ public:
   BSTObjectArena<BSCuller, CullerArenaAlloc, 1> kP2GeomCuller;
   BSCuller *pCurP2;
   BSCompoundFrustum *pCompoundFrustum;
-  const void *pCamera;
+  const NiCamera* pCamera;
   bool bUseExistingVis;
   bool bCallFadeNodeOnVisible;
   bool bIgnorePrecull;
@@ -1598,6 +1600,7 @@ struct NiBound {
   };
 };
 class BSCullingProcess;
+class NiCollisionObject;
 class NiAVObject {
 public:
   struct Methods {
@@ -1607,7 +1610,7 @@ public:
   char objectAndTransforms[168];
   NiBound m_kWorldBound;
   char m_kPreviousWorld[64];
-  void *m_spCollisionObject;
+  NiCollisionObject* m_spCollisionObject;
   uint64_t m_uFlags;
 
   bool flag(unsigned bit) const { return ((m_uFlags >> bit) & 1) != 0; }
@@ -1622,6 +1625,8 @@ struct NiFrustumPlanes {
   float m_akCullingPlanes[6][4];
   unsigned m_uiActivePlanes, m_uiBasePlaneStates, m_Pad[2];
 };
+class NiVisibleArray;
+class NiCamera;
 class NiCullingProcess {
 public:
   struct Methods {
@@ -1633,8 +1638,8 @@ public:
     return *reinterpret_cast<const Methods *const *>(this);
   }
   bool m_bUseVirtualAppend;
-  void *m_pkVisibleSet;
-  const void *m_pkCamera;
+  NiVisibleArray* m_pkVisibleSet;
+  const NiCamera* m_pkCamera;
   float m_kFrustum[7];
   NiFrustumPlanes m_kPlanes, kCustomCullPlanes;
   bool m_bCameraRelatedUpdates, bUpdateAccumulateFlag, bIgnorePreprocess,
@@ -1647,7 +1652,7 @@ struct BSCompoundFrustum {
   char kPlanes[24], kFunctionOperators[24];
   NiFrustumPlanes kViewFrustum;
   float kViewPosition[3];
-  void *pCamera;
+  NiCamera* pCamera;
   void *pCPUFeatures;
   int iFreePlane, iFreeOp, iFirstOp;
   bool bSkipViewFrustum;
@@ -1655,9 +1660,10 @@ struct BSCompoundFrustum {
 extern void BSCompoundFrustum_GetActivePlaneState(BSCompoundFrustum *, int *__restrict, unsigned);
 extern bool BSCompoundFrustum_Process_NiAVObject(BSCompoundFrustum *, NiAVObject *);
 extern void BSCompoundFrustum_SetActivePlaneState(BSCompoundFrustum *, int *, unsigned);
+class BSPortalGraphEntry;
 class BSCullingProcess : public NiCullingProcess {
   char kRoomSharedMap[48];
-  void *pPortalGraphEntry;
+  BSPortalGraphEntry* pPortalGraphEntry;
   unsigned kCullMode, eTypeStackA[10], iCTStackIndex;
   BSCompoundFrustum *pCompoundFrustum;
 
@@ -1888,6 +1894,7 @@ void NiCullingProcess_SetFrustum(void* self, void* bounds);
 void NiFrustumPlanes_operator_assign(void* dest, void* src);
 class NiAVObject;
 
+class NiVisibleArray;
 class BSCullingProcess {
 public:
     virtual void c0();
@@ -1920,7 +1927,7 @@ public:
     void ProcessNonRecurse(NiAVObject* apScene);
 
     unsigned char pad08[8];
-    void* current;                  // 0x10
+    NiVisibleArray* current;                  // 0x10
     NiCamera* node;       // 0x18
     unsigned char pad20[0x3c - 0x20];
     unsigned char block3c[0x70];    // 0x3c
@@ -3970,10 +3977,11 @@ public:
     struct SubGroupAlloc;
 };
 
+class BSCompoundFrustum;
 class BSCuller {
     unsigned char frustumState[0x3060];
     CullState states[512];
-    void* visibleSet;
+    BSCompoundFrustum* visibleSet;
     void* cullingGroup;
 
 public:

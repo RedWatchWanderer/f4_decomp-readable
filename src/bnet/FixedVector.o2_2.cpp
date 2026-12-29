@@ -192,12 +192,13 @@ void* bnet_impl_FixedVector_GetRefDynamicBuffer_uint64_4_2(void* value)
 
 // @f4 0x1425f4ab0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_int_4 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_int_4();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_int_4()
@@ -208,12 +209,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_int_4()
 
 // @f4 0x1425f4ac0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_BNetErrorResult {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_BNetErrorResult();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_BNetErrorResult()
@@ -224,12 +226,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_BNetErrorResult()
 
 // @f4 0x1425f4ad0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_uint64 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_uint64();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_uint64()

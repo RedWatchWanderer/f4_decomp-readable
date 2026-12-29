@@ -90,9 +90,10 @@ struct BGSEquipSlot;
 void TESForm_dtor(BGSEquipSlot* form);
 
 // src: RTTI
+class TESFileArray;
 struct BGSEquipSlot {
     const void* const* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     uint32_t iFormFlags;
     uint32_t iFormID;
     void* unk18;
@@ -157,13 +158,14 @@ struct EquipSlotArray
     }
 };
 
+class ActorValueInfo;
 class BGSEquipSlot
 {
 public:
     uint8_t pad00[0x20];
     EquipSlotArray ParentSlotA;
     unsigned int uiFlags;
-    void* pConditionActorValue;
+    ActorValueInfo* pConditionActorValue;
 
     int ForEachBaseSlot(const EquipSlotFunctorB& arFunctorB, const EquipSlotFunctorA& arFunctorA)
     {

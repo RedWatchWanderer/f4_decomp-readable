@@ -47,12 +47,13 @@ protected:
 };
 
 // src: RTTI
+class BSBlendTreadTransfInterpolator;
 class BSMultiTargetTreadTransfController : public NiInterpController {
 public:
     BSMultiTargetTreadTransfController() : BlendInterpsA(0), usNumInterps(0), pLinksA(0), usNumLinks(0) {}
     static NiObject* CreateObject();
 
-    void* BlendInterpsA;  // src: reasoned (+0x48)
+    BSBlendTreadTransfInterpolator* BlendInterpsA;  // src: reasoned (+0x48)
     uint16_t usNumInterps;  // src: reasoned (+0x50)
     uint8_t unk052;  // src: reasoned (not set by the constructor)
     uint8_t unk053;  // src: reasoned (not set by the constructor)

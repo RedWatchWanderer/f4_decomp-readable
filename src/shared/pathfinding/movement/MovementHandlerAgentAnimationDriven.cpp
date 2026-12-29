@@ -1389,6 +1389,7 @@ extern "C" char MovementHandlerAgentAnimationDriven_vftable_IMovementHandlerAgen
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
 
+class IMovementControllerRegisterInterface;
 struct MovementHandlerAgentAnimationDriven {
     void* vtable0;
     uint64_t unk08;
@@ -1401,7 +1402,7 @@ struct MovementHandlerAgentAnimationDriven {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
 extern "C" MovementHandlerAgentAnimationDriven* MovementHandlerAgentAnimationDriven_scalar_deleting_dtor(MovementHandlerAgentAnimationDriven* self, uint32_t flags)

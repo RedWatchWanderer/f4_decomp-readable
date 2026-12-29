@@ -1128,10 +1128,11 @@ struct IOManager
 };
 extern IOManager* pIOManager_2;
 
+class TESObjectCELL;
 struct TES
 {
     uint8_t unk00[0x58];
-    void*   pInteriorCell;               // +0x58
+    TESObjectCELL*   pInteriorCell;               // +0x58
 };
 extern TES* tes_2;
 
@@ -3006,11 +3007,13 @@ struct BGSDefaultObjectManager
     TESObjectCELL* defaultCell;
 };
 
+class TESWorldSpace;
+class DoorTeleportData;
 struct PLAYER_TARGET_LOC
 {
     void* pWorld;
-    void* pInterior;
-    void* pTransitionTel;
+    TESObjectCELL* pInterior;
+    DoorTeleportData* pTransitionTel;
     NiPoint3 pos18;
     NiPoint3 pos24;
     uint64_t pWalkThroughDoor;

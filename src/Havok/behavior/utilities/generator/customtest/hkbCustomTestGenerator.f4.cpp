@@ -236,9 +236,10 @@ struct hkbCustomTestGeneratorNestedTypes {
     hkbCustomTestGeneratorNestedTypes(const hkbCustomTestGeneratorNestedTypes&);
     char nestedFields[1416];
 };
+class hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject {
 public:
-    void* m_variableBindingSet;
+    hkbVariableBindingSet* m_variableBindingSet;
     char bindingState[24];
 };
 class hkbBoneWeightArray : public hkbBindable {

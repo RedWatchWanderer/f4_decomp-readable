@@ -680,6 +680,7 @@ struct hknpClosestPointsQuery;
 struct hknpShapeQueryInfo;
 class hknpCollisionQueryCollector;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual void vfn1();
@@ -691,7 +692,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     uint64_t m_shapeTail;
 };
 
@@ -1502,6 +1503,7 @@ struct hkRelArrayVertices {
     }
 };
 
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -1509,7 +1511,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 
     __forceinline const class hknpConvexShape* asConvexShape() const
     {
@@ -3940,6 +3942,7 @@ struct hknpAabbQueryUtil
 };
 
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -3978,7 +3981,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 struct hknpShapeInstance
@@ -4962,6 +4965,7 @@ public:
     virtual void addHit(const hknpCollisionResult& hit) = 0;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -5000,7 +5004,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpShapeInstance
@@ -5529,6 +5533,7 @@ public:
     virtual void addHit(const hknpCollisionResult& hit) = 0;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -5567,7 +5572,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpShapeInstance
@@ -6670,6 +6675,7 @@ struct hknpAabbQuery : public hknpCollisionQuery
     hkAabb m_aabb;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -6708,7 +6714,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpShapeInstance
@@ -7144,6 +7150,7 @@ public:
     virtual void addHit(const hknpCollisionResult& hit) = 0;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -7182,7 +7189,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpShapeInstance
@@ -7668,6 +7675,7 @@ struct hknpAabbQuery : public hknpCollisionQuery
     hkAabb m_aabb;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -7706,7 +7714,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpShapeInstance
@@ -8233,6 +8241,7 @@ public:
     virtual void addHit(const hknpCollisionResult& hit) = 0;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -8271,7 +8280,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpShapeInstance
@@ -12320,6 +12329,7 @@ struct hknpAabbQuery : public hknpCollisionQuery
     hkAabb m_aabb;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -12358,7 +12368,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpShapeInstance
@@ -12906,6 +12916,7 @@ public:
     virtual void addHit(const hknpCollisionResult& hit) = 0;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -12944,7 +12955,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpShapeInstance
@@ -13470,6 +13481,7 @@ struct hknpAabbQuery : public hknpCollisionQuery
     hkAabb m_aabb;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -13508,7 +13520,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpShapeInstance
@@ -14043,6 +14055,7 @@ public:
     virtual void addHit(const hknpCollisionResult& hit) = 0;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -14081,7 +14094,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpShapeInstance
@@ -16323,6 +16336,7 @@ struct hknpAabbQuery : public hknpCollisionQuery
     hkAabb m_aabb;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -16361,7 +16375,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpShapeInstance
@@ -16866,6 +16880,7 @@ public:
     virtual void addHit(const hknpCollisionResult& hit) = 0;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -16904,7 +16919,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 struct hknpShapeInstance
@@ -18405,8 +18420,9 @@ struct hknpShapeTagCodec : hkReferencedObject {
                       const hknpShape *parent, unsigned key,
                       const hknpShape *child, hknpQueryFilterData *data) const;
 };
+class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext {
-  const void *m_dispatcher;
+  const hknpCollisionQueryDispatcherBase* m_dispatcher;
   const hknpShapeTagCodec *m_shapeTagCodec;
 };
 struct __declspec(align(16)) hknpCollisionQuery {
@@ -18857,7 +18873,7 @@ public:
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
-  const void *m_shape;
+  const hknpShape* m_shape;
   hkAabb16 m_aabb;
   hknpBodyId m_id;
 };
@@ -18937,8 +18953,9 @@ struct hknpShapeTagCodec : hkReferencedObject {
                       const hknpShape *parent, unsigned key,
                       const hknpShape *child, hknpQueryFilterData *data) const;
 };
+class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext {
-  const void *m_dispatcher;
+  const hknpCollisionQueryDispatcherBase* m_dispatcher;
   const hknpShapeTagCodec *m_shapeTagCodec;
 };
 struct __declspec(align(16)) hknpCollisionQuery {
@@ -19584,6 +19601,7 @@ public:
     virtual void addHit(const hknpCollisionResult& hit) = 0;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -19622,7 +19640,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpShapeInstance
@@ -20425,6 +20443,7 @@ struct hknpAabbQueryUtil
 };
 
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -20463,7 +20482,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpShapeInstance
@@ -21108,6 +21127,7 @@ struct hknpQueryFilterData
     hkUint64 m_userData;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -21129,7 +21149,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
     const void* m_massConfig;
 };
 
@@ -23104,7 +23124,7 @@ void hkLifoAllocator_slowBlockFree(hkThreadMemory* memory, void* p, int numBytes
 struct hkThreadMemory
 {
     void* m_allocator;    // 0x00
-    void* m_allocator2;   // 0x08
+    hkMemoryAllocator* m_allocator2;   // 0x08
     int m_stackSize;      // 0x10
     char* m_stack;        // 0x18
     void* m_unknown;      // 0x20
@@ -27004,6 +27024,7 @@ public:
     virtual void addHit(const hknpCollisionResult& hit) = 0;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -27042,7 +27063,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 struct hknpShapeInstance

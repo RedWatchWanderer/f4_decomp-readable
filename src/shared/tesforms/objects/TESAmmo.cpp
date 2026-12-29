@@ -2442,11 +2442,12 @@ protected:
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
 
-    void* pScrapHeap;         // 00
+    ScrapHeap* pScrapHeap;         // 00
     void* pBuffer;            // 08
     unsigned int uiCapacity;  // 10
 };

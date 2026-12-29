@@ -132,9 +132,10 @@ extern void TESObjectREFR_SetRefPersists(TESObjectREFR *, bool);
 extern void TESForm_SetInGameFormFlags(TESObjectREFR *, unsigned short, bool);
 extern TESWorldSpace *TESObjectREFR_GetWorldSpace(TESObjectREFR *);
 extern bool bhkPickData_HasHit(const bhkPickData *);
+class hknpShape;
 struct hknpBody {
   char pad[0x48];
-  void *shape;
+  hknpShape* shape;
 };
 extern const hknpBody *bhkPickData_GetBody(const bhkPickData *);
 extern unsigned bhkUtilFunctions_GetMaterialForShape(const void *, unsigned);
@@ -154,6 +155,9 @@ public:
 };
 class TES;
 extern void *TES_Pick(TES *, bhkPickData &);
+class BGSPrimitive;
+class INSTANCE_FILTER;
+class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
   virtual void HandlePre3D(TESObjectREFR *) {}
   NiPoint3 location, direction;
@@ -161,7 +165,7 @@ struct NEW_REFR_DATA {
   TESObjectCELL *interior;
   TESWorldSpace *world;
   TESObjectREFR *reference;
-  void *addPrimitive;
+  BGSPrimitive* addPrimitive;
   void *additionalData;
   struct ExtraOwner {
     ExtraDataList *ptr;
@@ -170,8 +174,8 @@ struct NEW_REFR_DATA {
         ptr->release();
     }
   } extra;
-  void *instanceFilter;
-  void *modExtra;
+  INSTANCE_FILTER* instanceFilter;
+  BGSObjectInstanceExtra* modExtra;
   unsigned short maxLevel;
   bool forcePersist, clearStillLoadingFlag, initializeScripts,
       initiallyDisabled;

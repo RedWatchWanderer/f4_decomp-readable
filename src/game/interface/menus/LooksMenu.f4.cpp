@@ -1547,6 +1547,8 @@ extern unsigned LooksMenu_uiPickedRegionMask;
 extern unsigned uMaxLooksMenuFaceUpdateRate_uValue_str;
 extern float BSShaderManager_St_fBoneTintingTiming;
 
+class BSInputEnableLayer;
+class BSGFxShaderFXTarget;
 class LooksMenu : public GameMenuBase, public BSTEventSink<ChargenCharacterUpdateEvent> {
 public:
     struct QueuedPresetIntensityChangeData {
@@ -1557,9 +1559,9 @@ public:
         BGSChargenUtils::UndoType eType;
         unsigned uiTargetRegion;
     };
-    void *spInputLayer;
+    BSInputEnableLayer* spInputLayer;
     LooksInputRepeatHandler InputRepeatHandler;
-    void *pBracketExtents;
+    BSGFxShaderFXTarget* pBracketExtents;
     TextureHandle hFacePickMask[2];
     unsigned uiCurrentRegionID;
     unsigned uiLastRegionID;
@@ -2322,13 +2324,14 @@ public:
     void* strFullName;
 };
 
+class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
     Actor* AsActor() {
         return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : nullptr;
     }
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -2568,6 +2571,7 @@ public:
     T* m_pObject;
 };
 
+class BSGFxShaderFXTarget;
 class LooksMenu : public GameMenuBase, public BSTEventSink<ChargenCharacterUpdateEvent> {
 public:
     struct QueuedPresetIntensityChangeData {
@@ -2591,9 +2595,9 @@ protected:
     void ComputeWeightPoint(const NiPoint2& arCurrLoc);
 
 public:
-    void* spInputLayer;
+    BSInputEnableLayer* spInputLayer;
     LooksInputRepeatHandler InputRepeatHandler;
-    void* pBracketExtents;
+    BSGFxShaderFXTarget* pBracketExtents;
     uint8_t hFacePickMask[0x10];
     uint32_t uiCurrentRegionID;
     uint32_t uiLastRegionID;

@@ -258,6 +258,8 @@ struct ActiveEffect_vtbl
     bool (*CheckCanFinish)(ActiveEffect* self);  // src: reasoned
 };
 
+class NiNode;
+class TESBoundObject;
 struct ActiveEffect
 {
     ActiveEffect_vtbl* vtbl;
@@ -265,11 +267,11 @@ struct ActiveEffect
     char unk0C[0x24];
     BSSoundHandle PersistentSound;  // src: PDB 1.10.155
     BSPointerHandle hCaster;
-    void* spSourceNode;
+    NiNode* spSourceNode;
     MagicItem* pSpell;
     EffectItem* pEffect;
     MagicTarget* pTarget;
-    void* pSource;
+    TESBoundObject* pSource;
     void* pHitEffects;
     MagicItem* pDisplacementSpell;
     float fElapsedSeconds;

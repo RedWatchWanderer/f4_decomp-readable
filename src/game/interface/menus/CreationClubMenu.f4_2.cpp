@@ -618,6 +618,7 @@ public:
 
 // A plugin file.  src: PC_PDB_2019 (class name); layout src: reasoned (the allocation size and the test before
 // AddToDataHandler)
+class BSFile;
 class TESFile {
 public:
     static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
@@ -628,7 +629,7 @@ public:
     void AddToDataHandler();
 
     uint8_t pad000[0x50];
-    void* file;   // +50
+    BSFile* file;   // +50
     uint8_t pad058[0x368];
 };
 // The game's loaded data.  src: PC_PDB_2019 (class name)

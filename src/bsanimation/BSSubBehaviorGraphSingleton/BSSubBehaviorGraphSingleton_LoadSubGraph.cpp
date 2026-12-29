@@ -32,9 +32,10 @@ enum IO_TASK_PRIORITY
 
 
 // src: PC_PDB_2019 BSTObjectArenaScrapAlloc
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 // src: PC_PDB_2019 BSTObjectArena<BSFixedString,BSTObjectArenaScrapAlloc,32>

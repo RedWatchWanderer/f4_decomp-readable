@@ -397,6 +397,7 @@ struct BSFixedString
 };
 
 // src: RTTI
+class BGSImpactDataSet;
 class BGSFootstep
 {
 public:
@@ -414,7 +415,7 @@ public:
     uint8_t       formType;    // 0x1A
     uint8_t       unk1B[5];
     BSFixedString tag;         // 0x20
-    void*         impactSet;   // 0x28
+    BGSImpactDataSet*         impactSet;   // 0x28
 };
 
 // The form factory's create function: allocates and constructs a BGSFootstep.

@@ -173,16 +173,20 @@ struct PhysicsRefPtr {
 };
 
 // src: PC_PDB_2019 0x141720530
+class hkbEventQueue;
+class hkbSharedEventQueue;
+class hkbGeneratorOutputListener;
+class hkbSyncVariableSetup;
 class hkbContext {
 public:
     hkbCharacter* m_character;
     hkbBehaviorGraph* pRootBehavior;
     hkbBehaviorGraph* pBehavior;
     const void* pNodeToIndexMap;
-    void* pEventQueue;
-    void* pSharedEventQueue;
-    void* pGeneratorOutputListener;
-    void* pSyncVariableSetup;
+    hkbEventQueue* pEventQueue;
+    hkbSharedEventQueue* pSharedEventQueue;
+    hkbGeneratorOutputListener* pGeneratorOutputListener;
+    hkbSyncVariableSetup* pSyncVariableSetup;
     hkBool m_eventTriggeredTransition;
     void* pNodeIdToInternalState;
     PhysicsRefPtr spPhysicsInterface;

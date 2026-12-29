@@ -69,6 +69,7 @@ public:
     }
 };
 
+class CombatPathController;
 class CombatPath : public NiRefObject {
 public:
     virtual unsigned GetObjectType() const;
@@ -97,7 +98,7 @@ public:
     STATE eState, eLastState;
     int eSpeed;
     AITimer RetryTimer, WaitTimer;
-    void* spPathController;
+    CombatPathController* spPathController;
     unsigned Flags;
     STATE GetState() const { return eState; }
     bool IsActive() const { return eState >= ActiveFirst && eState <= ActiveLast; }

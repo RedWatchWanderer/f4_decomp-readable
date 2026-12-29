@@ -151,6 +151,7 @@ public:
 class BGSPerk;
 
 // A list of conditions.  src: PC_PDB_2019 TESCondition, f4decomp_symbols.json (members)
+class TESConditionItem;
 class TESCondition {
 public:
     TESCondition();
@@ -158,7 +159,7 @@ public:
 
     void Load(TESFile* apFile);
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 // The kind of data an entry point function takes.  src: PC_PDB_2019 (BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA)

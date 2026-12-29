@@ -241,18 +241,20 @@ public:
     unsigned short m_usGrowBy;
 };
 
+class NiTimeController;
+class NiCollisionObject;
 class NiNode : public NiAVObject {
 public:
     virtual void AttachChild(NiAVObject* pkChild, bool bFirstAvail);
     unsigned __int64 objectName;
-    void* extraData;
+    NiTimeController* extraData;
     unsigned __int64 controllers;
     NiNode* parent;
     float localTransform[16];
     float worldTransform[16];
     float worldBound[4];
     float previousTransform[16];
-    void* collisionObject;
+    NiCollisionObject* collisionObject;
     unsigned __int64 flags;
     unsigned __int64 userData;
     float fadeAmount;

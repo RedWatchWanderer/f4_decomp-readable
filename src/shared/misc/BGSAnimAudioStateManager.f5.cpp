@@ -51,6 +51,7 @@ public:
     unsigned char unknown006[2];
 };
 
+class BGSSoundDescriptor;
 class BGSSoundDescriptorForm
 {
 public:
@@ -58,7 +59,7 @@ public:
 
     unsigned char unknown000[0x20];
     BSISoundDescriptor soundDescriptor;
-    void* pImpl;
+    BGSSoundDescriptor* pImpl;
 };
 
 class BSAudioManager

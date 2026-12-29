@@ -3805,13 +3805,14 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSpawnParallel(uint8_t *se
 namespace ns_CombatBehaviorTreeNodeObject_Enter_ValueChildSelector {
 
 // src: PDB 1.10.155
+class CombatBehaviorTreeNode;
 struct CombatBehaviorThread
 {
     CombatBehaviorStack Stack;          // 0x000
     char pad010[0x110];                 // 0x010 - stack frame array
     unsigned int uiStackPosition;       // 0x120
     char pad124[0x14];                  // 0x124
-    void* pCurrentNode;                 // 0x138
+    CombatBehaviorTreeNode* pCurrentNode;                 // 0x138
 };
 
 // The current combat behavior thread.  // src: PDB 1.10.155
@@ -4006,6 +4007,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -4016,7 +4018,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };

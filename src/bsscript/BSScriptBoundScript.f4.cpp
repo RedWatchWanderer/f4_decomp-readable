@@ -552,9 +552,10 @@ void BoundScript::SimpleValue::FromStruct(const BSTScrapHashMap<BSFixedString, S
 
 // @f4 0x1426fdd20
 namespace ns_BSScript_BoundScript_SimpleValue_AsArray {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *pScrapHeap;
+  ScrapHeap* pScrapHeap;
   void *pBuffer;
   unsigned uiAllocSize;
   void Deallocate();
@@ -1193,11 +1194,12 @@ public:
     const char* data;
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
     void* Allocate(unsigned int size) const;
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 template <class Key>

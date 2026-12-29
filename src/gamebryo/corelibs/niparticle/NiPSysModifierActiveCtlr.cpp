@@ -190,13 +190,18 @@ inline NiPSysModifier* const& GetNext(ModifierListNode*& position)
 }
 
 // src: modding community (NiParticleSystem: its modifier list at +0x170)
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
+class NiParticlesData;
 struct NiParticleSystem {
     void* unk000;
     void* unk008;
     void* m_kName_pData;
-    void* m_spControllers_m_pObject;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -223,7 +228,7 @@ struct NiParticleSystem {
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* m_spCollisionObject_m_pObject;
+    NiCollisionObject* m_spCollisionObject_m_pObject;
     void* m_uFlags_Flags;
     void* uiUserData;
     void* unk118;
@@ -235,12 +240,14 @@ struct NiParticleSystem {
     void* pRendererData;
     void* uiVertexDesc;
     void* unk158;
-    void* m_spModelData_m_pObject;
+    NiParticlesData* m_spModelData_m_pObject;
     void* unk168;
     ModifierListNode* modifiers;  // 170
 };
 
 // src: RTTI (.?AVNiPSysModifierActiveCtlr@@); fields from this function
+class NiObjectNET;
+class NiInterpolator;
 class NiPSysModifierActiveCtlr {
 public:
     virtual ~NiPSysModifierActiveCtlr();
@@ -251,9 +258,9 @@ public:
     void* unk020;
     void* unk028;
     void* unk030;
-    void* m_pkTarget;
-    void* m_spNext_m_pObject;
-    void* m_spInterpolator_m_pObject;
+    NiObjectNET* m_pkTarget;
+    NiTimeController* m_spNext_m_pObject;
+    NiInterpolator* m_spInterpolator_m_pObject;
     const char* modifierName;  // 50
 };
 

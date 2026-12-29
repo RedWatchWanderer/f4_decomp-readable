@@ -3529,13 +3529,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery {
     hkFloat32 m_accuracy;                     // 0x68
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;                   // 0x00
     const class hknpShape* m_rootShape;       // 0x08
     const class hknpShape* m_parentShape;     // 0x10
     hknpShapeKeyPath m_shapeKeyPath;          // 0x18
     const hkTransformf* m_shapeToWorld;       // 0x20
-    const void* m_scalingInternals;           // 0x28
+    const hknpShapeKeyMask* m_scalingInternals;           // 0x28
     hkFloat32 m_scaledRadius;                 // 0x30
     hkBool32 m_isScaled;                      // 0x34
     hkUint64 m_pad38;                         // 0x38
@@ -4390,13 +4391,14 @@ public:
     int m_currentGridEntryDebug;
 };
 
+class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
     hknpSimulationThreadContext* getThreadContext();
     void dispatchPostCollideCommands(hkPrimaryCommandDispatcher* primaryDispatcher, hknpEventDispatcher* eventDispatcher);
 
-    void* m_taskGraph;
+    hkTaskGraph* m_taskGraph;
     int m_numCpuThreads;
     int m_numSpuThreads;
     hknpSimulationThreadContext m_threadContexts[12];
@@ -5604,9 +5606,9 @@ class hknpSimulationThreadContext
 {
 public:
     char m_pad[0x270];
-    void* m_tempAllocator_m_storage;
+    hkThreadLocalBlockStreamAllocator* m_tempAllocator_m_storage;
     hkThreadLocalBlockStreamAllocator* m_tempAllocator;
-    void* m_jacobianAllocator_m_storage;
+    hkThreadLocalBlockStreamAllocator* m_jacobianAllocator_m_storage;
 };
 
 class hknpSimulationContext
@@ -8651,6 +8653,7 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
+class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -8667,7 +8670,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_pad28;
 };
 
@@ -8851,6 +8854,7 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
+class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -8867,7 +8871,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_pad28;
 };
 
@@ -9058,6 +9062,7 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
+class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -9074,7 +9079,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_pad28;
 };
 
@@ -9267,6 +9272,7 @@ struct hknpShapeKeyPath
 };
 
 // src: PDB 1.10.155 (class hknpShape: m_flags 0x10, m_numShapeKeyBits 0x12, m_dispatchType 0x13, m_convexRadius 0x14, m_userData 0x18 and m_properties 0x20, the size 0x30; the base object's words and virtual slots 0 to 3 are gaps and getType is at slot 4)
+class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -9283,7 +9289,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_pad28;
 };
 
@@ -9504,6 +9510,7 @@ struct hknpShapeKeyPath
 };
 
 // src: PDB 1.10.155 (class hknpShape: m_flags 0x10, m_numShapeKeyBits 0x12, m_dispatchType 0x13, m_convexRadius 0x14, m_userData 0x18 and m_properties 0x20, the size 0x30; the base object's words and virtual slots 0 to 3 are gaps and getType is at slot 4)
+class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -9520,7 +9527,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_pad28;
 };
 
@@ -9747,6 +9754,7 @@ struct hknpShapeKeyPath
 };
 
 // src: PDB 1.10.155 (class hknpShape: m_flags 0x10, m_numShapeKeyBits 0x12, m_dispatchType 0x13, m_convexRadius 0x14, m_userData 0x18 and m_properties 0x20, the size 0x30; the base object's words and virtual slots 0 to 3 are gaps and getType is at slot 4)
+class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -9763,7 +9771,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_pad28;
 };
 
@@ -10123,12 +10131,14 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -10415,12 +10425,14 @@ struct hknpClosestPointsQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -10802,6 +10814,7 @@ struct hknpShapeKeyPath
 };
 
 // src: PDB 1.10.155 (class hknpShape: m_flags 0x10, m_numShapeKeyBits 0x12, m_dispatchType 0x13, m_convexRadius 0x14, m_userData 0x18 and m_properties 0x20, the size 0x30; the base object's words and virtual slots 0 to 3 are gaps and getType is at slot 4)
+class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -10818,7 +10831,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_pad28;
 };
 
@@ -11081,12 +11094,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -11344,12 +11359,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -11761,9 +11778,10 @@ struct hknpTaskSlot
 };
 
 // src: PC_PDB_2019 0x1414cbbe0
+class hkTaskGraph;
 struct hknpSimulationContext
 {
-    void* m_vtableOrHeader;                                  // +0x00
+    hkTaskGraph* m_vtableOrHeader;                                  // +0x00
     void* m_header08;                                        // +0x08
     hknpSimulationThreadContext m_threadContexts[12];        // +0x10
     hkArray<void*> m_pendingCommands;                        // +0x2e90
@@ -16306,10 +16324,11 @@ namespace ns_hknpConstraint_scalar_deleting_dtor {
 struct hknpConstraint;
 struct hkMemoryRouter;
 
+class hkpConstraintData;
 struct hknpConstraint
 {
     uint8_t pad0[0x8];
-    void* m_data_m_pntr; // +0x8
+    hkpConstraintData* m_data_m_pntr; // +0x8
     uint8_t pad10[0x16];
     unsigned short m_runtimeSize; // +0x26
     void* m_runtime; // +0x28
@@ -17974,6 +17993,7 @@ struct hknpBodyId
     unsigned int m_serialAndIndex;
 };
 
+class hknpShape;
 class hknpBody
 {
 public:
@@ -17987,7 +18007,7 @@ public:
     uint64_t m_transform38;
     unsigned int m_flags;                  // 40
     unsigned int m_collisionFilterInfo;    // 44
-    const void* m_shape;                   // 48
+    const hknpShape* m_shape;                   // 48
     uint64_t m_aabb0;                      // 50
     uint64_t m_aabb8;                      // 58
     hknpBodyId m_id;                       // 60
@@ -18176,7 +18196,7 @@ struct hknpShapeQueryInfo
     const hknpShape* m_parentShape;
     hknpShapeKeyPath m_shapeKeyPath;
     const hkTransformf* m_shapeToWorld;
-    const void* m_shapeKeyMask;
+    const hknpShapeKeyMask* m_shapeKeyMask;
     float m_shapeConvexRadius;
     hkUint32 m_shapeIsScaled;
     hkUint32 m_shapeScaleMode;
@@ -18228,12 +18248,14 @@ public:
     int m_baseTypeMap[1];
 };
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 

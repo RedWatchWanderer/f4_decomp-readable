@@ -174,10 +174,11 @@ public:
 class hkcdPlanarGeometryPlanesCollection;
 
 // src: RTTI (class name)
+class hkcdPlanarEntityDebugger;
 class hkcdPlanarEntity : public hkReferencedObject
 {
 public:
-    void* m_debugger;   // src: reasoned name
+    hkcdPlanarEntityDebugger* m_debugger;   // src: reasoned name
 };
 
 // src: RTTI (class name)
@@ -254,10 +255,11 @@ public:
 
 struct hkcdPlanarGeometryPlanesCollection;
 
+class hkcdPlanarEntityDebugger;
 class hkcdPlanarEntity : public hkReferencedObject
 {
 public:
-    void* m_debugger;
+    hkcdPlanarEntityDebugger* m_debugger;
 };
 
 class hkcdPlanarGeometry : public hkcdPlanarEntity
@@ -550,10 +552,11 @@ public:
 class hkcdPlanarGeometryPlanesCollection;
 
 // src: RTTI (class name)
+class hkcdPlanarEntityDebugger;
 class hkcdPlanarEntity : public hkReferencedObject
 {
 public:
-    void* m_debugger;   // src: reasoned name
+    hkcdPlanarEntityDebugger* m_debugger;   // src: reasoned name
 };
 
 // src: RTTI (class name)
@@ -649,6 +652,7 @@ struct hkcdPlanarGeometryPolygonCollection : public hkReferencedObject
 };
 
 // src: PDB 1.10.155
+class hkCriticalSection;
 struct hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 {
 	// Returns the plane of the given id, negated when the id has the flipped bit set.
@@ -668,7 +672,7 @@ struct hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
 	hkVector4f m_offsetAndScale;
 	hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator> m_planes;
 	hkcdPlanarGeometryPredicates::OrientationCacheBase<12>* m_cache;
-	void* m_criticalAccess;
+	hkCriticalSection* m_criticalAccess;
 };
 
 // src: PDB 1.10.155

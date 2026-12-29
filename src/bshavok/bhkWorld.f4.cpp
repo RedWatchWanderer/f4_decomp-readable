@@ -2254,6 +2254,7 @@ public:
 
 class bhkIWorldStepListener;
 
+class hkbnpPhysicsInterface;
 class bhkWorld {
 public:
     bool RemovePhysicsStepListener(bhkIWorldStepListener& listener);
@@ -2261,7 +2262,7 @@ public:
 private:
     unsigned char m_baseAndTaskQueue[0x18];
     BSTArray<bhkIWorldStepListener*> StepListenerA;
-    void* spBehaviorInterface;
+    hkbnpPhysicsInterface* spBehaviorInterface;
     BSReadWriteLock CharProxyManagerLock;
     BSReadWriteLock CharRigidBodyManagerLock;
     BSReadWriteLock StepListenerALock;

@@ -883,6 +883,7 @@ struct MemoryContextScope {
     uint32_t uiPrevious;
 };
 
+class BGSTerrainVisibilityData;
 class EXTERIOR_DATA {
 public:
     EXTERIOR_DATA() : iCellX(0), iCellY(0), pUnknown08(0), pUnknown10(0), pUnknown18(0), fUnknown20(0.0f), bUnknown24(false) {}
@@ -893,7 +894,7 @@ public:
     int32_t iCellX;        // 0x00
     int32_t iCellY;        // 0x04
     void* pUnknown08;      // 0x08
-    void* pUnknown10;      // 0x10
+    BGSTerrainVisibilityData* pUnknown10;      // 0x10
     void* pUnknown18;      // 0x18
     float fUnknown20;      // 0x20
     bool bUnknown24;       // 0x24
@@ -917,7 +918,7 @@ public:
     unsigned short sCellFlags;   // 0x40
     unsigned char pad042[0xe];
     union {
-        void* pCellData;
+        INTERIOR_DATA* pCellData;
         EXTERIOR_DATA* pCellDataExterior;
         INTERIOR_DATA* pCellDataInterior;
     };                           // 0x50
@@ -1297,6 +1298,8 @@ extern GameSettingsFlags* pPlayer_2;
 extern BGSGrassManager* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 
 // src: PC_PDB_2019 (class name)
+class INTERIOR_DATA;
+class NavMeshArray;
 class TESObjectCELL : public TESForm {
 public:
     void AttachToWorld(NiNode* apRoot);
@@ -1332,10 +1335,10 @@ public:
     bool bAutoWaterLoaded;
     bool bCellDetached;
     ExtraDataList* spExtraList;
-    void* pCellData;
+    INTERIOR_DATA* pCellData;
     TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     NiPointer<TESObjectREFR>* pReferences;   // ReferencesA (BSTArray data)
     uint32_t uiReferenceCapacity;
     uint32_t pad7C;
@@ -1519,7 +1522,7 @@ public:
     bool bAutoWaterLoaded;
     bool bCellDetached;
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
-    void* pCellData;
+    INTERIOR_DATA* pCellData;
     TESObjectLAND* pCellLand;
     float fWaterHeight;
     NavMeshArray* pNavMeshes;
@@ -2337,6 +2340,7 @@ namespace
     void QueueCellReference(TESObjectCELL* apCell, NiPointer<TESObjectREFR>& arspRef, IO_TASK_PRIORITY aPriority, bool aHighPriorityOnly);
 }
 
+class LOADED_CELL_DATA;
 class TESObjectCELL : public TESForm
 {
 public:
@@ -2359,7 +2363,7 @@ public:
     unsigned char pad88[0x38];
     BSSpinLock kSpinLock;
     TESWorldSpace* pWorldSpace;
-    void* pLoadedData;
+    LOADED_CELL_DATA* pLoadedData;
 
 private:
     void CellRefLockEnter();
@@ -2638,6 +2642,10 @@ struct Unknown_Array {
 struct LOADED_CELL_DATA;
 
 // A cell of the world.  src: PC_PDB_2019 TESObjectCELL
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL : public TESForm {
 public:
     void RemoveReference(TESObjectREFR* apRef);
@@ -2652,11 +2660,11 @@ public:
     uint8_t cCellState;
     bool bAutoWaterLoaded;
     bool bCellDetached;
-    void* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     Unknown_Array ReferencesA;
     void* spAutoWater;
     Unknown_HashMap WaterSet;
@@ -3060,6 +3068,10 @@ struct LOADED_CELL_DATA {
 };
 
 // A cell of the world.  src: PC_PDB_2019 TESObjectCELL
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL : public TESForm {
 public:
     // src: f4decomp_symbols.json (TESObjectCELL::GetWaterRefList)
@@ -3075,11 +3087,11 @@ public:
     uint8_t cCellState;
     bool bAutoWaterLoaded;
     bool bCellDetached;
-    void* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     Unknown1403b8510Array ReferencesA;
     void* spAutoWater;
     Unknown1403b8510HashMap WaterSet;
@@ -3126,6 +3138,11 @@ public:
     T& operator[](uint32_t uiIndex) { return static_cast<T*>(this->data)[uiIndex]; }
 };
 
+class TESFileArray;
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL {
 public:
     virtual ~TESObjectCELL();
@@ -3138,7 +3155,7 @@ private:
 
 public:
 
-    void* pUnknown008;      // 0x008 (TESForm)
+    TESFileArray* pUnknown008;      // 0x008 (TESForm)
     void* pUnknown010;      // 0x010
     void* pUnknown018;      // 0x018
     void* pUnknown020;      // 0x020 (TESFullName)
@@ -3146,11 +3163,11 @@ public:
     BSSpinLock GrassCreateLock;  // 0x030
     BSSpinLock GrassTaskLock;    // 0x038
     void* pUnknown040;      // 0x040 (flags, state)
-    void* spExtraList;      // 0x048
-    void* pCellData;        // 0x050
-    void* pCellLand;        // 0x058
+    ExtraDataList* spExtraList;      // 0x048
+    INTERIOR_DATA* pCellData;        // 0x050
+    TESObjectLAND* pCellLand;        // 0x058
     float fWaterHeight;     // 0x060
-    void* pNavMeshes;       // 0x068
+    NavMeshArray* pNavMeshes;       // 0x068
     BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> ReferencesA;  // 0x070
     void* spAutoWater;      // 0x088
     void* pUnknown090[6];   // 0x090 (WaterSet)
@@ -3219,6 +3236,7 @@ class MapMarkerData;
 
 
 // A placed object.  src: PC_PDB_2019 TESObjectREFR (BSHandleRefObject at 0x20, data.pObjectReference at 0xe0)
+class TESFileArray;
 class TESObjectREFR {
 public:
     MapMarkerData* GetMapMarkerData();
@@ -3226,7 +3244,7 @@ public:
     Unknown_Handle GetHandle();
 
     void* vtable;
-    void* unk08;
+    TESFileArray* unk08;
     void* unk10;
     void* unk18;
     BSHandleRefObject kRefObject;
@@ -3247,7 +3265,7 @@ public:
     void* unka0;
     void* unka8;
     void* unkb0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unkc0;
     void* unkc8;
     void* unkd0;
@@ -3280,6 +3298,10 @@ public:
 extern TESForm* pMapMarker;
 
 // A cell.  src: PC_PDB_2019 TESObjectCELL (ReferencesA at 0x70, kSpinLock at 0xc0)
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL {
 public:
     // src: PC_PDB_2019 0x1403c4720 (TESObjectCELL::CellRefLockEnter)
@@ -3289,7 +3311,7 @@ public:
     void AddMapMarkersToList(Unknown_Array& arOutArray);
 
     void* vtable;
-    void* unk08;
+    TESFileArray* unk08;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -3301,11 +3323,11 @@ public:
     uint8_t cCellState;
     bool bAutoWaterLoaded;
     bool bCellDetached;
-    void* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     BSTArrayHeapAllocator ReferencesAllocator;
     BSTArrayBase ReferencesA;
     void* spAutoWater;
@@ -3394,6 +3416,7 @@ class MapMarkerData;
 
 
 // A placed object.  src: PC_PDB_2019 TESObjectREFR (BSHandleRefObject at 0x20, data.pObjectReference at 0xe0)
+class TESFileArray;
 class TESObjectREFR {
 public:
     MapMarkerData* GetMapMarkerData();
@@ -3401,7 +3424,7 @@ public:
     Unknown_Handle GetHandle();
 
     void* vtable;
-    void* unk08;
+    TESFileArray* unk08;
     void* unk10;
     void* unk18;
     BSHandleRefObject kRefObject;
@@ -3422,7 +3445,7 @@ public:
     void* unka0;
     void* unka8;
     void* unkb0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unkc0;
     void* unkc8;
     void* unkd0;
@@ -3455,6 +3478,10 @@ public:
 extern TESForm* pMapMarker;
 
 // A cell.  src: PC_PDB_2019 TESObjectCELL (ReferencesA at 0x70, kSpinLock at 0xc0)
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL {
 public:
     // src: PC_PDB_2019 0x1403c4720 (TESObjectCELL::CellRefLockEnter)
@@ -3464,7 +3491,7 @@ public:
     void AddMapMarkersToList(Unknown_ScrapArray& arOutArray);
 
     void* vtable;
-    void* unk08;
+    TESFileArray* unk08;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -3476,11 +3503,11 @@ public:
     uint8_t cCellState;
     bool bAutoWaterLoaded;
     bool bCellDetached;
-    void* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     BSTArrayHeapAllocator ReferencesAllocator;
     BSTArrayBase ReferencesA;
     void* spAutoWater;
@@ -3828,6 +3855,12 @@ public:
     TESForm* pObjectReference;
 };
 
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
+class LOADED_CELL_DATA;
+class BGSLightingTemplate;
 class TESObjectCELL : public TESForm, public TESFullName {
 private:
     void CellRefLockEnter();
@@ -3842,18 +3875,18 @@ public:
     uint8_t cCellState;
     bool bAutoWaterLoaded;
     bool bCellDetached;
-    void* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> ReferencesA;
     void* spAutoWater;
     uint64_t WaterSet[6];
     BSSpinLock kSpinLock;
     void* pWorldSpace;
-    void* pLoadedData;
-    void* pLightingTemplate;
+    LOADED_CELL_DATA* pLoadedData;
+    BGSLightingTemplate* pLightingTemplate;
     uint64_t hVisibilityData;
     uint32_t RootVisibilityCellID;
     uint16_t usVisCalcDate;
@@ -4313,6 +4346,7 @@ struct BSTSet : BSTHashMapTraits<T>, BSTScatterTableBase<T> {};
 
 class ExtraDataList;
 
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -4340,7 +4374,7 @@ public:
     bool bAutoWaterLoaded;
     bool bCellDetached;
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
-    void* pCellData;
+    INTERIOR_DATA* pCellData;
     TESObjectLAND* pCellLand;
     float fWaterHeight;
     NavMeshArray* pNavMeshes;
@@ -4530,6 +4564,10 @@ public:
 };
 
 // src: PC_PDB_2019 (TESObjectCELL; 0xf0 bytes, the members up to the loaded data)
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL : public TESForm
 {
 public:
@@ -4544,11 +4582,11 @@ public:
     uint8_t cCellState;                     // 44
     bool bAutoWaterLoaded;                  // 45
     bool bCellDetached;                     // 46
-    void* spExtraList;                      // 48  BSTSmartPointer<ExtraDataList>
-    void* pCellData;                        // 50
-    void* pCellLand;                        // 58  TESObjectLAND*
+    ExtraDataList* spExtraList;                      // 48  BSTSmartPointer<ExtraDataList>
+    INTERIOR_DATA* pCellData;                        // 50
+    TESObjectLAND* pCellLand;                        // 58  TESObjectLAND*
     float fWaterHeight;                     // 60
-    void* pNavMeshes;                       // 68  NavMeshArray*
+    NavMeshArray* pNavMeshes;                       // 68  NavMeshArray*
     // src: PC_PDB_2019 (ReferencesA: BSTArray<NiPointer<TESObjectREFR> >, 70 to 88)
     void* ReferencesData;                   // 70
     uint64_t ReferencesCapacity;            // 78
@@ -4655,6 +4693,12 @@ public:
 
 class TESWorldSpace;
 
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
+class LOADED_CELL_DATA;
+class BGSLightingTemplate;
 class TESObjectCELL : public TESForm, public TESFullName {
 private:
     void CellRefLockEnter();
@@ -4670,18 +4714,18 @@ public:
     uint8_t cCellState;
     bool bAutoWaterLoaded;
     bool bCellDetached;
-    void* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> ReferencesA;
     void* spAutoWater;
     uint64_t WaterSet[6];
     BSSpinLock kSpinLock;
     TESWorldSpace* pWorldSpace;
-    void* pLoadedData;
-    void* pLightingTemplate;
+    LOADED_CELL_DATA* pLoadedData;
+    BGSLightingTemplate* pLightingTemplate;
     uint64_t hVisibilityData;
     uint32_t RootVisibilityCellID;
     uint16_t usVisCalcDate;
@@ -5056,6 +5100,8 @@ struct OBJ_REFR {
     TESBoundObject* objectReference;
 };
 
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     TESBoundObject* GetObjectReference() const { return data.objectReference; }
@@ -5065,8 +5111,8 @@ private:
     uint8_t referenceComponents[0x90];
     OBJ_REFR data;
     void* inventoryList;
-    void* loadedData;
-    void* referenceRuntime;
+    LOADED_REF_DATA* loadedData;
+    BGSInventoryList* referenceRuntime;
     ExtraDataList* extraList;
 };
 
@@ -5198,10 +5244,11 @@ extern void ExtraDataList_RemoveSavedAnimation(ExtraDataList *self);
 extern void ExtraDataList_RemoveSavedHavokData(ExtraDataList *self);
 extern void ExtraDataList_RemoveReferenceHandle(ExtraDataList *self);
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *pSourceFiles;
+  TESFileArray* pSourceFiles;
   unsigned iFormFlags;
   unsigned iFormID;
   unsigned short sInGameFormFlags;
@@ -5223,12 +5270,13 @@ struct ReferenceMethods {
   bool (*IsDead)(const Actor *, bool);
 };
 
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char pad30[0xe0 - 0x30];
   TESForm *pBaseObject;
   char pade8[0xf8 - 0xe8];
-  void *pLoadedData;
+  BGSInventoryList* pLoadedData;
   ExtraDataList *spExtraList;
   ObjectRefHandle GetHandle();
   const ReferenceMethods *Methods() const {
@@ -5692,6 +5740,7 @@ public:
     uint64_t unk00;  // +0x00
 };
 
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -5707,7 +5756,7 @@ public:
     bool bAutoWaterLoaded;                  // +0x45
     bool bCellDetached;                     // +0x46
     ExtraDataList* spExtraList;             // +0x48
-    void* pCellData;                        // +0x50
+    INTERIOR_DATA* pCellData;                        // +0x50
     TESObjectLAND* pCellLand;               // +0x58
     float fWaterHeight;                     // +0x60
     NavMeshArray* pNavMeshes;               // +0x68
@@ -6119,6 +6168,7 @@ public:
 };
 extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm {
 public:
   char fullName[0x10];
@@ -6127,7 +6177,7 @@ public:
   unsigned char cCellState;
   bool bAutoWaterLoaded, bCellDetached;
   BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
-  void *pCellData;
+  INTERIOR_DATA* pCellData;
   class TESObjectLAND *pCellLand;
   float fWaterHeight;
   NavMeshArray *pNavMeshes;
@@ -6855,6 +6905,8 @@ namespace ns_TESObjectCELL_CombinedObjectNode {
 
 class NiNode : public NiRefObject {};
 
+class QueuedFile;
+class BSPortalGraph;
 struct LOADED_CELL_DATA {
     void* pUnknown00;
     void* pUnknown08;
@@ -6906,16 +6958,16 @@ struct LOADED_CELL_DATA {
     void* pUnknown178;
     void* pUnknown180;
     void* pUnknown188;
-    void* pUnknown190;
+    QueuedFile* pUnknown190;
     void* pUnknown198;
     void* pUnknown1A0;
     void* pUnknown1A8;
     void* pUnknown1B0;
-    void* pUnknown1B8;
-    void* pUnknown1C0;
-    void* pUnknown1C8;
-    void* pUnknown1D0;
-    void* pUnknown1D8;
+    BSPortalGraph* pUnknown1B8;
+    NiNode* pUnknown1C0;
+    NiNode* pUnknown1C8;
+    NiNode* pUnknown1D0;
+    NiNode* pUnknown1D8;
     NiPointer<NiNode> spTESObjectCELL_CombinedObjectNode;
 };
 
@@ -12680,12 +12732,13 @@ struct ForEachCombinedRefFunctor {
     }
 };
 
+class TESFileArray;
 class TESObjectCELL {
 public:
     void ForEachCombinedRef(const ForEachCombinedRefFunctor& arFunctor) const;
 
     void* pUnknown00;
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     void* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
@@ -12863,6 +12916,12 @@ public:
     void* pFullName;
 };
 
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
+class LOADED_CELL_DATA;
+class BGSLightingTemplate;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     BSSpinLock GrassCreateLock;
@@ -12873,19 +12932,19 @@ public:
     bool bAutoWaterLoaded;
     bool bCellDetached;
     uint8_t unk47;
-    void* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
     uint32_t unk64;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     BSTArray<NiPointer<TESObjectREFR> > ReferencesA;
     void* spAutoWater;
     uint8_t WaterSet[0x30];
     BSSpinLock kSpinLock;
     void* pWorldSpace;
-    void* pLoadedData;
-    void* pLightingTemplate;
+    LOADED_CELL_DATA* pLoadedData;
+    BGSLightingTemplate* pLightingTemplate;
     void* hVisibilityData;
     uint32_t RootVisibilityCellID;
     uint16_t usVisCalcDate;

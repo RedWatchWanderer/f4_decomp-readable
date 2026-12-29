@@ -8,6 +8,7 @@
 
 // @f4 0x1414e2da0
 namespace ns_hknpCompositeShape_buildEdgeWeldingMap {
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 protected:
@@ -16,7 +17,7 @@ protected:
     hkUint8 ucUnknown13;
     hkReal fUnknown14;
     hkUint64 uiUnknown18;
-    void* pUnknown20;
+    hkRefCountedProperties* pUnknown20;
 };
 
 namespace hknpSparseCompactMapUtil

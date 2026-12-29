@@ -61,6 +61,9 @@ struct ExtraDataListSmartPtr {
 };
 
 // src: PC_PDB_2019 (struct name). Reasoned layout of fields initialized before CreateReferenceAtLocation.
+class BGSPrimitive;
+class INSTANCE_FILTER;
+class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
     NEW_REFR_DATA(const NiPoint3& arLocation, const NiPoint3& arAngle, TESBoundObject* apObject, TESObjectCELL* apInterior, TESWorldSpace* apWorld)
         : kLocation(arLocation)
@@ -90,11 +93,11 @@ struct NEW_REFR_DATA {
     TESObjectCELL* pInterior;       // 0x28
     TESWorldSpace* pWorld;          // 0x30
     TESObjectREFR* pReference;      // 0x38
-    void* pAddMarker;               // 0x40
+    BGSPrimitive* pAddMarker;               // 0x40
     void* pUnk48;                   // 0x48
     ExtraDataListSmartPtr spExtra;  // 0x50
-    void* pUnk58;                   // 0x58
-    void* pUnk60;                   // 0x60
+    INSTANCE_FILTER* pUnk58;                   // 0x58
+    BGSObjectInstanceExtra* pUnk60;                   // 0x60
     bool bForcePersist;             // 0x68
     bool bClearStillLoading;        // 0x69
     bool bInitiallyDisabled;        // 0x6a

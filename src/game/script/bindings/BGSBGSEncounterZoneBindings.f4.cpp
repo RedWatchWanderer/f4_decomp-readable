@@ -380,6 +380,7 @@ public:
 
 
 // src: PC_PDB_2019 (TESForm, Actor vtable slots)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -580,7 +581,7 @@ public:
     bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
     bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -790,6 +791,7 @@ public:
 
 
 // src: PC_PDB_2019 (TESForm, Actor vtable slots)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -990,7 +992,7 @@ public:
     bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
     bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;

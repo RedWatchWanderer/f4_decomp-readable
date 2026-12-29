@@ -1267,10 +1267,11 @@ uint32_t Array::BSTArray_SpellItem_BSScrapArrayAllocator_Add(void* const& item)
 // @f4 0x140168d20
 namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

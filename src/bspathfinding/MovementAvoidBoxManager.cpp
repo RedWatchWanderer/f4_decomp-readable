@@ -370,6 +370,7 @@ public:
     char pad[0x30];
 };
 
+class MovementAvoidBoxResultSignal;
 class MovementAvoidBoxOperation {
 public:
     uint32_t pad00;
@@ -379,7 +380,7 @@ public:
     uint32_t pad3c;
     uint32_t pad40;
     uint32_t pad44;
-    void* pad48;
+    MovementAvoidBoxResultSignal* pad48;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

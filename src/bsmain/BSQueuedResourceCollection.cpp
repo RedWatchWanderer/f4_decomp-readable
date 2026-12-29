@@ -259,8 +259,8 @@ public:
     virtual bool TryCompleteTask();
 
     uint64_t uiKey;
-    void* pLeft;
-    void* pRight;
+    IOTask* pLeft;
+    IOTask* pRight;
     void* ppRoot;
     void* uiParentAndBlack;
     unsigned int uiRefCount;
@@ -268,6 +268,7 @@ public:
     bool bRequiresMainThread;
 };
 
+class QueuedChildren;
 class QueuedFile : public IOTask
 {
 public:
@@ -286,7 +287,7 @@ public:
 
     uint8_t unk40[0x48 - 0x40];
     QueuedFile* pParent;
-    void* pChildren;
+    QueuedChildren* pChildren;
     long eQueueState;
     uint8_t unk5C[0x60 - 0x5C];
 };

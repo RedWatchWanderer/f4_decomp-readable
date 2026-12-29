@@ -266,9 +266,10 @@ public:
 extern const BSFixedString FixedStrings_strIdleStopEvent;
 extern const float DEG_1_CombatBehaviorChargingMovement, fCombatChargingMaxTurnAngle_uValue_str;
 extern float CombatUtilities_GetAngleToTarget(Actor *, Actor *, float &) throw();
+class CombatDisableActionController;
 class CombatBehaviorAnimate {
   CombatPath *spPath;
-  void *spDisableActionController;
+  CombatDisableActionController* spDisableActionController;
   AITimer fAnimTimer;
   CombatAnimation::ANIM eAnimation;
   ActionInput::Data ActionData;
@@ -435,12 +436,13 @@ public:
 };
 
 // src: modding community form layout
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int uiFormFlags;
     unsigned int uiFormID;
     unsigned short usInGameFormFlags;
@@ -5291,16 +5293,18 @@ struct TargetLocData {
     uint8_t unk00[0x34];
     NiPoint3 Location; // +0x34
 };
+class CombatTargetLocationSearch;
 class CombatPathingGoalPolicyFindTargetLocation {
 public:
     uint8_t unk00[0x28];
-    void* pTargetCheck;       // +0x28 (+0x1f8)
+    CombatTargetLocationSearch* pTargetCheck;       // +0x28 (+0x1f8)
     TargetLocData* pTarget;   // +0x30 (+0x200)
     bool GetGoalLocation(NiPoint3& loc);
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -5556,16 +5560,18 @@ struct TargetLocData {
     uint8_t unk00[0x34];
     NiPoint3 Location; // +0x34
 };
+class CombatTargetLocationSearch;
 class CombatPathingGoalPolicyFindTargetLocation {
 public:
     uint8_t unk00[0x28];
-    void* pTargetCheck;       // +0x28 (+0x1f8)
+    CombatTargetLocationSearch* pTargetCheck;       // +0x28 (+0x1f8)
     TargetLocData* pTarget;   // +0x30 (+0x200)
     bool GetGoalLocation(NiPoint3& loc);
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;

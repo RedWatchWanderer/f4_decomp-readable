@@ -24,6 +24,7 @@ struct hkMultipleVertexBuffer;
 struct Object2;
 struct Object3;
 
+class hkMemoryMeshVertexBuffer;
 struct hkMultipleVertexBuffer
 {
     hkMultipleVertexBuffer(Object3* format, int numVertices);
@@ -34,7 +35,7 @@ struct hkMultipleVertexBuffer
     uint8_t pad11[0x107];
     unsigned char m118; // +0x118
     uint8_t pad119[0xf];
-    void* m_lockedBuffer_m_pntr; // +0x128
+    hkMemoryMeshVertexBuffer* m_lockedBuffer_m_pntr; // +0x128
     void* m_elementInfos_m_data; // +0x130
     int m_elementInfos_m_size; // +0x138
     unsigned int m_elementInfos_m_capacityAndFlags; // +0x13c

@@ -72,13 +72,16 @@ inline bool operator!=(const NiPoint2& arPt1, const NiPoint2& arPt2)
 }
 extern "C" const __m128 DirectX_g_XMInfinity;   // g_XMInfinity
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
 class NiAVObject : public NiRefObject
 {
 public:
     void* m_kName_pData;
-    void* m_spControllers_m_pObject;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     NiTransform local;   // 0x30
     NiTransform world;   // 0x70
     const NiTransform& GetWorldTransform() const { return world; }
@@ -99,6 +102,10 @@ class EventSinkStandIn40 { public: virtual ~EventSinkStandIn40(); };
 class AnimGraphHolderStandIn48 { public: virtual ~AnimGraphHolderStandIn48(); };
 
 // src: PDB 1.10.155 (TESObjectREFR's bases and data; its further virtual slots named by offset)
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public EventSinkStandIn30, public EventSinkStandIn38,
     public EventSinkStandIn40, public AnimGraphHolderStandIn48, public IKeywordFormBaseStandIn, public ActorValueOwner
 {
@@ -235,11 +242,11 @@ public:
     void* unka0;
     void* unka8;
     void* unkb0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     OBJ_REFR data;   // 0xc0
-    void* pLoadedData;
-    void* pInventoryList;
-    void* spExtraList_pPtr;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList_pPtr;
     void* unk108;
 };
 
@@ -610,13 +617,14 @@ public:
     void QueueSetTimeSlowdown(float afSlowdown, float afPlayerSlowdown);
 };
 
+class BGSSoundDescriptorForm;
 class HUDPerkVaultBoyData
 {
 public:
     bool QApplyCritical() const { return bApplyCritical; }
     bool QShowFourLeafClip() const { return bShowFourLeafClip; }
     BSFixedString strName;   // 0x0
-    void* pSoundForm;
+    BGSSoundDescriptorForm* pSoundForm;
     bool bApplyCritical;   // 0x10
     bool bShowFourLeafClip;   // 0x11
     bool DialogueSpeechChallengeAnim;

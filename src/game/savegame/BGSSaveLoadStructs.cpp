@@ -813,6 +813,7 @@ namespace ns_BGSSaveLoadStatsMap_SaveForm {
 class LocalBGSSaveFormBuffer;
 
 
+class TESFileArray;
 class TESForm {
 public:
     virtual void V00();
@@ -833,7 +834,7 @@ public:
     virtual void FindInFileFast();
     virtual void CheckSaveGame();
     virtual void SaveGame(LocalBGSSaveFormBuffer* apSaveFormBuffer);
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

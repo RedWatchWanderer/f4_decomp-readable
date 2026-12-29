@@ -114,6 +114,7 @@ struct FileString
 
 inline void ZeroStruct(void* memory, size_t size) { memset(memory, 0, size); }
 
+class TESObjectCELL;
 class TESFile
 {
 public:
@@ -207,7 +208,7 @@ public:
     uint32_t      m_uiBufferAllocSize;         // +0x280
     uint32_t      m_firstCellOffset;           // +0x284
     uint32_t      m_currCellOffset;            // +0x288
-    void*         m_pCurrCell;                 // +0x290
+    TESObjectCELL*         m_pCurrCell;                 // +0x290
     uint32_t      m_currRefOffset;             // +0x298
     FORM          m_currentform;               // +0x29c
     uint32_t      m_currentchunkID;            // +0x2b4

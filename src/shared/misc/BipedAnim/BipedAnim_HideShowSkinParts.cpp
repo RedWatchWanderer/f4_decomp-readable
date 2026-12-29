@@ -109,10 +109,12 @@ public:
 
 class TESObjectARMA : public TESForm {};
 
+class TBO_InstanceData;
+class BGSObjectInstanceExtra;
 struct BIPOBJECT {
   TESForm *parentObject;
-  void *instanceData;
-  void *pModExtra;
+  TBO_InstanceData* instanceData;
+  BGSObjectInstanceExtra* pModExtra;
   TESObjectARMA *pArmorAddon;
   TESModel *pPart;
   char remaining[0x30];

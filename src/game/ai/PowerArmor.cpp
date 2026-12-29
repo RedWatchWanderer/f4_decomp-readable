@@ -1431,10 +1431,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -2229,12 +2230,13 @@ namespace ns_PowerArmor_GetFirstRequiredItem {
 // src: PC_PDB_2019 0x1409d1400
 
 
+class BGSSoundDescriptorForm;
 class BGSPickupPutdownSounds
 {
 public:
     void* vtable;
-    void* pickupSound;
-    void* putdownSound;
+    BGSSoundDescriptorForm* pickupSound;
+    BGSSoundDescriptorForm* putdownSound;
 };
 
 class TESDescription
@@ -2614,10 +2616,11 @@ uint32_t PowerArmor_lambda_0eff4c80_operator_call(Lambda* self, void* apKeyword)
 
 // @f4 0x1409d18c0
 namespace ns_PowerArmor_GetBatteryObject {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate() throw();
-    void* heap;
+    ScrapHeap* heap;
     void** data;
     uint32_t capacity;
 };
@@ -4878,9 +4881,10 @@ struct InstanceDataPointer
     TBO_InstanceData* pPtr; // +0
 };
 
+class TESForm;
 struct BGSObjectInstance
 {
-    void* pObject;                  // +0
+    TESForm* pObject;                  // +0
     InstanceDataPointer spInstanceData; // +8
 };
 
@@ -5705,10 +5709,11 @@ struct Form
     uint8_t type;
 };
 
+class BSExtraData;
 struct ExtraDataList
 {
     void* records;
-    void* types;
+    BSExtraData* types;
     void* metadata;
 };
 
@@ -5833,10 +5838,11 @@ struct RefCounted;
 struct ObjB;
 struct VTableBig;
 
+class TESFileArray;
 struct Actor
 {
     ActorData* m0;
-    void* m8;
+    TESFileArray* m8;
 };
 
 struct ActorData
@@ -7240,9 +7246,10 @@ uint32_t __fastcall BSTArray_Add_PowerArmor(void* pThis, void* aP0, void* aP1) {
 namespace ns_BSTArray_Add_TESObjectARMO {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 
@@ -7278,9 +7285,10 @@ uint32_t ScrapPairArray::BSTArray_Add_TESObjectARMO(void* a_first, uint32_t a_se
 // @f4 0x1409d7410
 namespace ns_AddUnique_NiAVObject_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };
@@ -8733,8 +8741,9 @@ void BGSInventoryList_ForEach_lambda_41933b2e(LockedContainerOwner* owner, Locke
 // @f4 0x1409d82c0
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_9b45627d {
 // One inventory entry: the object and its stack of extra data.  src: PDB 1.10.155
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     void* spStackData;
 };
 
@@ -12431,12 +12440,13 @@ struct RequiredItem
 };
 
 // src: PC_PDB_2019 (BGSConstructibleObject: its required items at 0x50, its created item at 0x60)
+class TESConditionItem;
 class BGSConstructibleObject : public TESForm
 {
 public:
     char cCOBJ[0x50 - sizeof(TESForm)];
     BSTArray<RequiredItem>* pRequiredItems;
-    void* pConditions;
+    TESConditionItem* pConditions;
     TESForm* pCreatedItem;
 };
 
@@ -13843,8 +13853,9 @@ struct BGSInventoryItem_Stack {
 	BGSInventoryItem_Stack* spNextStack; // +0x10
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-	void* pObject;                       // +0x00
+	TESBoundObject* pObject;                       // +0x00
 	BGSInventoryItem_Stack* spStackData; // +0x08 (BSTSmartPointer pPtr)
 };
 
@@ -14147,11 +14158,12 @@ public:
     BSReadWriteLock* pLock;
 };
 
+class BSExtraData;
 class BaseExtraList
 {
 public:
     BSExtraData* GetExtraData(uint8_t aeType) const throw();
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pFlags;
 };

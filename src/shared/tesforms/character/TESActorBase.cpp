@@ -745,6 +745,7 @@ void AIProcess_Set3DUpdateFlag(void* target, bool reset);
 
 // Stack iterator whose vtable is the Reset3DMobIterator RTTI class.
 // src: RTTI (Reset3DMobIterator vtable at 0x142cb82d8)
+class TESActorBase;
 struct Reset3DMobIterator {
     void* vtable;
     int32_t phase;

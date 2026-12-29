@@ -128,10 +128,11 @@ public:
     void AddMessage(const BSFixedString& arMenu, UI_MESSAGE_TYPE aeType);
 };
 
+class BGSMessage;
 class TutorialEvent {
 public:
     BSFixedString name;
-    void* data;
+    BGSMessage* data;
     TutorialEvent(const BSFixedString& arName) : name(arName), data(0) {}
 };
 

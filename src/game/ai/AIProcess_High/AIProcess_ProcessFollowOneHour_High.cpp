@@ -27,12 +27,13 @@ public:
 };
 class Actor : public TESObjectREFR {};
 class PlayerCharacter : public Actor {};
+class TESPackageData;
 class TESPackage : public TESForm {
 public:
     virtual bool IsActorAtLocation(Actor*,bool,float,bool);
     bool IsWaiting() const { return (PackData.iPackFlags >> 16) & 1; }
     struct { unsigned iPackFlags; char parameters[12]; } PackData;
-    void* pPackData;
+    TESPackageData* pPackData;
     PackageLocation* pPackLoc;
     const NiPoint3 GetLocationCoord(Actor*);
 };
@@ -106,10 +107,11 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 typedef BSPointerHandleManagerInterface<TESObjectREFR,HandleManager> ReferenceHandles;
 
 
+class ActorPackageData;
 struct ActorPackage {
     BSSpinLock PackageLock;
     TESPackage* pPackage;
-    void* pData;
+    ActorPackageData* pData;
     ObjectHandle hTarget;
     int iCurrentProcedureIndex;
     float fPackageStartTime;
@@ -118,12 +120,15 @@ struct ActorPackage {
     unsigned char ucActorPackageFlags, ucPreferredSpeed;
     bool TestFlag(unsigned bit) const { return (iModifiedPackageFlag >> bit) & 1; }
 };
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess {
 public:
     bool ProcessFollowOneHour_High(Actor* apActor, bool abInterateIndex) throw();
-    void* pMiddleLow;
-    void* pMiddleHigh;
-    void* pHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
+    HighProcessData* pHigh;
     ActorPackage CurrentPackage;
     char processingState[0x70];
     ObjectHandle hFollowTarget, hTarget;

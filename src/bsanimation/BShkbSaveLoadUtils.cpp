@@ -68,6 +68,15 @@ struct hkRefPtrBehaviorGraph
 };
 
 // src: PDB 1.10.155
+class hkbGeneratorOutput;
+class hkbRagdollDriver;
+class hkbRagdollInterface;
+class hkbCharacterControllerDriver;
+class hkbFootIkDriver;
+class hkbHandIkDriver;
+class hkbDockingDriver;
+class hkReferencedObject;
+class hkbCharacterSetup;
 struct hkbCharacter
 {
     char m_base[0x10];
@@ -76,16 +85,16 @@ struct hkbCharacter
     short m_currentLod;
     short m_numTracksInLod;
     char m_pad2c[4];
-    void* m_generatorOutput;
+    hkbGeneratorOutput* m_generatorOutput;
     void* m_name;
-    void* m_ragdollDriver;
-    void* m_ragdollInterface;
-    void* m_characterControllerDriver;
-    void* m_footIkDriver;
-    void* m_handIkDriver;
-    void* m_dockingDriver;
-    void* m_aiControlDriver;
-    void* m_setup;
+    hkbRagdollDriver* m_ragdollDriver;
+    hkbRagdollInterface* m_ragdollInterface;
+    hkbCharacterControllerDriver* m_characterControllerDriver;
+    hkbFootIkDriver* m_footIkDriver;
+    hkbHandIkDriver* m_handIkDriver;
+    hkbDockingDriver* m_dockingDriver;
+    hkReferencedObject* m_aiControlDriver;
+    hkbCharacterSetup* m_setup;
     hkRefPtrBehaviorGraph m_behaviorGraph;
 };
 
@@ -3325,10 +3334,11 @@ struct BSTTuple
     V second;
 };
 
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc
 {
 public:
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* Allocate(unsigned int aSize) const;
 };
 
@@ -3585,11 +3595,12 @@ struct BSTTuple
     T2 second;
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
     void* Allocate(unsigned int aSize) const throw();
 
-    void* pHeap;
+    ScrapHeap* pHeap;
 };
 
 template <class T, class Allocator, int N>
@@ -3896,12 +3907,13 @@ namespace BShkbUtils
     };
 }
 
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc
 {
 public:
     void* Allocate(unsigned int aSize) const;
 
-    void* pHeap;
+    ScrapHeap* pHeap;
 };
 
 template <class T, class Allocator, unsigned int N>
@@ -3966,11 +3978,12 @@ namespace BShkbUtils
     };
 }
 
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc
 {
 public:
     void* Allocate(unsigned int auiSize) const;
-    void* pHeap;
+    ScrapHeap* pHeap;
 };
 
 template <class T, class Allocator, unsigned int N>
@@ -4027,12 +4040,13 @@ template class BSTObjectArena<BShkbUtils::SavedIntervalTransitionInfo, BSTObject
 
 // @f4 0x1417345c0
 namespace ns_BSTObjectArena_Reserve_SavedLayerData {
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc
 {
 public:
     void* Allocate(unsigned int aSize) const;
 
-    void* pHeap;
+    ScrapHeap* pHeap;
 };
 
 namespace BShkbUtils

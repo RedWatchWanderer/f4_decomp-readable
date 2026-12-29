@@ -321,6 +321,7 @@ void KeywordActor::RefrInteraction_EndInteractionFinalize() {
 // @f4 0x140f1d730
 namespace ns_RefrInteraction_GetTargetHas3D {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -467,7 +468,7 @@ public:
     // src: PC_PDB_2019 (TESObjectREFR::Get3D, vtable slot 0x460)
     virtual class NiAVObject* Get3D() const;
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -727,12 +728,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; none of its virtual functions is used here)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -741,6 +743,7 @@ public:
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes)
+class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -764,7 +767,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    void* parentCell;                       // b8
+    TESObjectCELL* parentCell;                       // b8
     uint64_t unkc0;                         // c0
     uint64_t unkc8;                         // c8
     uint64_t unkd0;                         // d0
@@ -969,12 +972,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; none of its virtual functions is used here)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -992,6 +996,9 @@ public:
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes)
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -1025,9 +1032,9 @@ public:
     uint64_t unkd8;                         // d8
     uint64_t data_pObjectReference;                         // e0
     uint64_t unke8;                         // e8
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
-    void* spExtraList;                      // 100
+    LOADED_REF_DATA* pLoadedData;                      // f0
+    BGSInventoryList* pInventoryList;                   // f8
+    ExtraDataList* spExtraList;                      // 100
     uint64_t unk108;                        // 108
 };
 

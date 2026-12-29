@@ -461,6 +461,7 @@ class hknpWeldingModifier;
 class hknpConstraintSolver;
 class hknpCollisionDetector;
 
+class hknpCollisionFilter;
 class hknpModifierManager
 {
 public:
@@ -482,7 +483,7 @@ public:
     hknpWeldingModifier* m_triangleWeldingModifier;                 // 0x560
     hknpConstraintSolver* m_constraintSolvers[8];                  // 0x568
     hknpCollisionDetector* m_collisionDetectors[8];                // 0x5a8
-    void* m_collisionFilter;                                       // 0x5e8
+    hknpCollisionFilter* m_collisionFilter;                                       // 0x5e8
     hknpCollisionFlags m_globalBodyFlags;                          // 0x5f0
 
     inline unsigned int isFunctionRegistered(hknpModifier::FunctionType fn, hknpCollisionFlags bodyFlags) const

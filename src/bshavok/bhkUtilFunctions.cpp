@@ -82,6 +82,7 @@ namespace ns_bhkUtilFunctions_GetMaterialForShape {
 class hknpShape;
 class hknpShapeCollector;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual hkUint32 getType() const;
@@ -108,7 +109,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     hkUint64 m_pad28;
 };
 
@@ -1255,6 +1256,7 @@ public:
     hkUint16 m_offset;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual int getType() const;
@@ -1282,7 +1284,7 @@ public:
     hkFlags<Flags, hkUint16> m_flags;
     hkReal m_convexRadius;
     hkUlong m_userData;
-    void *m_properties;
+    hkRefCountedProperties* m_properties;
 
     hkUlong getUserData() const { return m_userData; }
 };
@@ -1935,6 +1937,7 @@ void bhkUtilFunctions_GetFaceUp(void* first, void* second)
 
 // @f4 0x141d8f4c0
 namespace ns_bhkUtilFunctions_GetTriangleCountOfShape {
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
   unsigned short m_flags;
@@ -1942,7 +1945,7 @@ public:
   unsigned char m_dispatchType;
   float m_convexRadius;
   hkUint64 m_userData;
-  void *m_properties;
+  hkRefCountedProperties* m_properties;
   virtual int getType() const;
   virtual void calcSize();
   virtual void calcAabb();
@@ -2418,9 +2421,10 @@ namespace ns_bhkUtilFunctions_lambda_55b07c92_operator_call {
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // src: PDB 1.10.155
+class ScrapHeap;
 struct BSScrapArrayAllocator
 {
-    void*    pScrapHeap;
+    ScrapHeap*    pScrapHeap;
     void*    pBuffer;
     uint32_t uiAllocSize;
 };
@@ -2642,9 +2646,10 @@ int bhkUtilFunctions_lambda_f19d660e_operator_call(Outer* outer, Source* source)
 
 // @f4 0x141d8fd10
 namespace ns_bhkUtilFunctions_lambda_4187f77e_operator_call {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     void** data;
     uint32_t capacity;
 };
@@ -2689,13 +2694,14 @@ namespace ns_bhkUtilFunctions_lambda_e0a6c0a9_operator_call {
 // src: PC_PDB_2019 0x141d8fde0
 
 
+class bhkPhysicsSystem;
 class bhkNPCollisionObject
 {
 public:
     hknpBodyId GetBodyId() const;
 
     char pad_00[0x20];
-    void* m_collidable;     // 0x20
+    bhkPhysicsSystem* m_collidable;     // 0x20
 };
 
 extern void hkArrayUtil_reserveMore(void* allocator, void* array, int elementSize);
@@ -3219,9 +3225,10 @@ void GetMaterial(const Shape* apParentShape, const Shape* apChildShape, unsigned
 // @f4 0x141d90bf0
 namespace ns_AddUnique_bhkPhysicsSystem_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };
@@ -6670,10 +6677,11 @@ struct Element
     void* second;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     Element* data;
     uint32_t capacity;
 };
@@ -6973,11 +6981,12 @@ void Cls::BSTScatterTableBase_Rehash_MaterialData()
 namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Reserve {
 class hknpBody;
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
     void* Allocate(unsigned int aSize) const;
 
-    void* pHeap;
+    ScrapHeap* pHeap;
 };
 
 template <class T, class Allocator, unsigned int N>

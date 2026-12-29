@@ -772,11 +772,12 @@ public:
     BSFixedString fullName;
 };
 
+class BGSTerrainVisibilityData;
 struct EXTERIOR_DATA {
     int32_t iCellX;
     int32_t iCellY;
     uint32_t uiLandHideFlags;
-    void* pAttachPoints;
+    BGSTerrainVisibilityData* pAttachPoints;
     uint32_t uiExteriorFlags;
     float fWorldX;
     float fWorldY;
@@ -836,7 +837,7 @@ public:
     bool bCellDetached;
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
     union {
-        void* pCellData;
+        INTERIOR_DATA* pCellData;
         EXTERIOR_DATA* pCellDataExterior;
         INTERIOR_DATA* pCellDataInterior;
     };
@@ -947,6 +948,7 @@ union CellFlags {
     } bits;
 };
 
+class ExtraDataList;
 class TESObjectCELL {
 public:
     bool TESObjectCELL_IsDefault();
@@ -957,7 +959,7 @@ public:
     char pad2[0x40 - 0x28];
     CellFlags cellFlags;
     char pad3[0x48 - 0x41];
-    void* extraList;
+    ExtraDataList* extraList;
     char pad4[0x58 - 0x50];
     const unsigned char* pLoaded;
     float fWait;
@@ -1526,6 +1528,7 @@ struct NiTFlags
 };
 
 // src: PDB 1.10.155 - NiAVObject vtable slots used by the update pass.
+class NiCollisionObject;
 struct NiAVObject
 {
     virtual void V00() {}
@@ -1589,7 +1592,7 @@ struct NiAVObject
     NiTransform m_kWorld;
     NiBound m_kWorldBound;
     NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     NiTFlags m_uFlags;
     unsigned __int64 uiUserData;
     float fFadeAmount;

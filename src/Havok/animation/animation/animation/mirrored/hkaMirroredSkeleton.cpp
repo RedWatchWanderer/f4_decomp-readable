@@ -519,6 +519,7 @@ public:
 };
 
 
+class hkaSkeleton;
 class hkaMirroredSkeleton {
 public:
     void getDataChunks(hkaAnimation::DataChunk* dataOut) const;
@@ -526,7 +527,7 @@ public:
     uint8_t base_pad[16];
     short* m_bonePairMap;
     short* m_partitionPairMap;
-    const void* m_skeleton;
+    const hkaSkeleton* m_skeleton;
     const short* m_parentIndices;
     int m_numBones;
     hkQuaternionf* m_boneInvariants;

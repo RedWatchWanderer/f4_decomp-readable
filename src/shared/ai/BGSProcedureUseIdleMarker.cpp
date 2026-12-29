@@ -149,6 +149,7 @@ struct ObjectRefHandle
 class TESPackage;
 
 // src: PC_PDB_2019 (BGSProcessParams, reduced)
+class TESQuest;
 struct BGSProcessParams
 {
     Actor* pActor;          // 00
@@ -572,11 +573,12 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle() throw();
 };
 
+class AIProcess;
 class Actor : public TESObjectREFR
 {
 public:
     char pad00[0x300];
-    void* process;                      // 0x300
+    AIProcess* process;                      // 0x300
 };
 
 class BGSProcessParams
@@ -1843,12 +1845,13 @@ void* BSScrapArray_TESIdleForm_ctor_BGSProcedureUseIdleMarker(void* apThis)
 // @f4 0x14070b050
 namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_BGSProcedureUseIdleMarker {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
 
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     void* data;                 // 0x08
     uint32_t capacity;          // 0x10
 };

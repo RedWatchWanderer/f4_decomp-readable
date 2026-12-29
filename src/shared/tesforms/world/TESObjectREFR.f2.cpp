@@ -299,6 +299,7 @@ public:
 };
 
 // src: PC_PDB_2019 (NiControllerSequence)
+class NiTextKeyExtraData;
 class NiControllerSequence : public NiObject {
 public:
     enum AnimState {
@@ -321,7 +322,7 @@ public:
     void* m_pkInterpArray;              // 0x20
     void* m_pkIDTagArray;               // 0x28
     float m_fSeqWeight;                 // 0x30
-    void* m_spTextKeys;                 // 0x38
+    NiTextKeyExtraData* m_spTextKeys;                 // 0x38
     uint32_t m_eCycleType;              // 0x40
     float m_fFrequency;                 // 0x44
     float m_fBeginKeyTime;              // 0x48
@@ -419,6 +420,7 @@ extern __declspec(thread) TESObjectREFR* TESObjectREFR_pBackgroundLoadingRef;
 extern __declspec(thread) NiAVObject* TESObjectREFR_pBackgroundLoading3D;
 
 // src: RTTI (TESObjectREFR: TESForm, BSHandleRefObject, ...); only the first two bases are modelled
+class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     // src: PC_PDB_2019 0x140405e50
@@ -452,7 +454,7 @@ public:
     uint64_t unk0A0;
     uint64_t unk0A8;
     uint64_t unk0B0;
-    void* pParentCell;              // 0xb8
+    TESObjectCELL* pParentCell;              // 0xb8
     uint64_t unk0C0;
     uint64_t unk0C8;
     uint64_t unk0D0;
@@ -681,12 +683,13 @@ public:
   unsigned CurrentResponse;
   bool bEndResponse, bCanSkip;
 };
+class BGSDialogueBranch;
 class ExtraSayToTopicInfo {
 public:
   char header[24];
   TESTopic *pTopic;
   DialogueItem *pItem;
-  void *pExclusiveBranch;
+  BGSDialogueBranch* pExclusiveBranch;
   BSSoundHandle SoundHandle;
   void *pSoundOutput, *pCategory;
   float fVoiceTimer, fVoiceLengthTotal;
@@ -722,6 +725,7 @@ struct LoadedData {
 };
 // An 8-byte primary base keeps the aligned transform at its original offset.
 struct ReferenceBase { virtual void ReservedSlot00(); };
+class BGSInventoryList;
 class TESObjectREFR : public ReferenceBase {
 public:
   virtual void ReservedSlot00();
@@ -829,7 +833,7 @@ public:
   AlignedPoint location;
   char transform[16];
   LoadedData *pLoadedData;
-  void *pInventoryList;
+  BGSInventoryList* pInventoryList;
   ExtraDataList *spExtraList;
 };
 class PlayerCharacter : public TESObjectREFR {};
@@ -1090,6 +1094,7 @@ class NiAVObject;
 class TESObjectREFR;
 class TESForm;
 
+class NiCamera;
 class NiUpdateData
 {
 public:
@@ -1097,7 +1102,7 @@ public:
         : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     uint32_t uiFlags;
     uint32_t uiRenderObjects;
     uint32_t uiFadeNodeDepth;
@@ -1524,12 +1529,13 @@ public:
     float cachedWeight;
 };
 
+class TESBoundObject;
 class TESObjectREFR {
 public:
     char pad0[0x1a];
     unsigned char formType;
     char pad1[0xc4];
-    void* baseForm;
+    TESBoundObject* baseForm;
     char pad2[0x10];
     BGSInventoryList* pInventoryList;
     char pad3[0x10];
@@ -1554,7 +1560,7 @@ struct CalcContainerWeight {
     void* vptr;
     char w0, w1, w2, w3;
     TESObjectREFR* pRef;
-    void* pExtra;
+    TESBoundObject* pExtra;
     char tail[0x10];
 };
 
@@ -2418,9 +2424,10 @@ struct ReferenceMethods {
     void* referenceMethods[176];
     TESObjectCELL* (*GetSaveParentCell)(TESObjectREFR*);
 };
+class TESFileArray;
 class TESObjectREFR {
     ReferenceMethods* methods;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned formFlags;
     unsigned char formAndEventData[164];
     TESObjectCELL* pParentCell;
@@ -2847,11 +2854,13 @@ public:
     }
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject : public NiRefObject {
 public:
     const char* name;
-    void* controller;
-    void* extraData;
+    NiTimeController* controller;
+    NiExtraDataContainer* extraData;
     NiAVObject* parent;
     NiTransform local;
     NiTransform world;
@@ -2995,9 +3004,10 @@ extern uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, BSTArrayBase::
                               uint32_t auiElemSize) throw();
 
 // The scrap-heap array allocator: heap, block and capacity.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pData;
     uint32_t uiCapacity;
 };

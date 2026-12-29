@@ -2356,9 +2356,10 @@ uint32_t Unknown_Array::Push(const Unknown_Item& item)
 namespace ns_BSTArray_Add_BSTSmartPointer_BSAnimationGraphChannel_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 
@@ -3187,9 +3188,10 @@ void Array::BSTArray_InitialReserve_BSTObjectArena(uint32_t count)
 namespace ns_BSTArray_InitialSetup_BSTObjectArena {
 // The scrap allocator at the head of the owning container.  src: RTTI (vtable of
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>).
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* data;
+    ScrapHeap* data;
     uint32_t capacity;
 };
 

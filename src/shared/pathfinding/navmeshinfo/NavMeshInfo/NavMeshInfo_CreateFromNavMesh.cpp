@@ -122,10 +122,11 @@ struct ScrapFunctor {
   const void *const *vtable;
   void *allocator;
 };
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
   void Deallocate();
-  void *allocator;
+  ScrapHeap* allocator;
   void *data;
   uint32_t capacity;
 };
@@ -188,9 +189,10 @@ struct BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
 };
 
 class TESObjectCELL;
+class TESFileArray;
 struct TESForm {
   virtual ~TESForm();
-  void *pad08;
+  TESFileArray* pad08;
   unsigned formFlags;
   unsigned formID;
   char pad18[8];

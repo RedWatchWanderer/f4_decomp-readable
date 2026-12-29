@@ -97,9 +97,10 @@ struct PathingRequest {
 };
 
 // Fly request fields appended by the derived class.
+class TESIdleForm;
 struct PathingRequestFly : PathingRequest {
     unsigned int hRef;              // 0x140
-    const void* pIdle;              // 0x148
+    const TESIdleForm* pIdle;              // 0x148
     float fIdleTargetSpeed;         // 0x150
     float fHeightOffsetMin;         // 0x154
     float fHeightOffsetMax;         // 0x158

@@ -109,6 +109,7 @@ extern AimOffset NiPoint2_ZERO;
 void AimModelPlayerComponent_ActorTargetCollector_ctor(AimModelData* aimModel);
 
 // src: RTTI (class key AimModelPlayerComponent; its vtable holds the destroy, update and offset-add entries)
+class Actor;
 class AimModelPlayerComponent {
 public:
     virtual void Destroy(bool freeMemory);
@@ -129,7 +130,7 @@ public:
     uint64_t unkC8;           // 0x0c8
     uint64_t unkD0;           // 0x0d0
     uint64_t unkD8;           // 0x0d8
-    void* target;             // 0x0e0, the actor aimed at, released when tracking ends
+    Actor* target;             // 0x0e0, the actor aimed at, released when tracking ends
     AimOffset aimOffset;      // 0x0e8, accumulated aim drift
     float aimTime;            // 0x0f0, how long the current target has been tracked
     bool tracking;            // 0x0f4

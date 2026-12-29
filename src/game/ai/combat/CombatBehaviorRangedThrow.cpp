@@ -304,13 +304,15 @@ class CombatProjectileAimController : public CombatObject
 {
 };
 
+class TESForm;
+class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
     void LoadGame(BGSLoadFormBuffer* buffer);
 
-    void* pObject;          // 00
-    void* spInstanceData;   // 08
+    TESForm* pObject;          // 00
+    TBO_InstanceData* spInstanceData;   // 08
 };
 
 template <class T>
@@ -1917,6 +1919,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -1927,7 +1930,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };

@@ -1269,6 +1269,7 @@ public:
     BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator> kRooms; // +0x40
 };
 
+class NiTexture;
 class BSLight : public NiRefObject {
 public:
     virtual void SetLight(NiLight*);
@@ -1286,7 +1287,7 @@ public:
     unsigned char padC0[0x78];
     BSPortalGraph* pPortalGraph;      // +0x138
     unsigned char pad140[0x18];
-    void* pGoboData;                  // +0x158
+    NiTexture* pGoboData;                  // +0x158
     unsigned char pad160[0x12];
     bool bFlag172;                    // +0x172
     unsigned char pad173[0x45];
@@ -2037,11 +2038,12 @@ public:
 
 
 // src: PC_PDB_2019 (BSLight; only the field compared here)
+class NiLight;
 class BSLight : public NiRefObject
 {
 public:
     char cPad10[0xb8 - 0x10];
-    void* pLight;   // +0xb8 src: reasoned name (the light object the entry wraps)
+    NiLight* pLight;   // +0xb8 src: reasoned name (the light object the entry wraps)
 };
 
 // The functor that drops the entries for a given light (<lambda_21473b4cc14076b4d48a864bb88c417f>): captures the light

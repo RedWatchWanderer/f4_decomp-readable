@@ -22,6 +22,7 @@ public:
 
 
 // src: RTTI
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 public:
     hkbGenerator(hkbNodeType type) : hkbNode(type) {
@@ -30,7 +31,7 @@ public:
     }
 
     hkbGeneratorPartitionInfo partitionInfo;  // 0x50
-    void* taggedSlot;                          // 0x78
+    hkbGeneratorSyncInfo* taggedSlot;                          // 0x78
 };
 
 // src: PDB 1.10.155
@@ -39,7 +40,7 @@ public:
     BSiStateTaggingGenerator();
 
     unsigned char reserved[0x10];  // 0x80
-    void* stateA;                  // 0x90
+    hkbGenerator* stateA;                  // 0x90
     void* stateB;                  // 0x98
 };
 

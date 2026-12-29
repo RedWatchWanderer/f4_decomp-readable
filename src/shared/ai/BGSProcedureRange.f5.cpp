@@ -137,6 +137,7 @@ inline void *PathingRequest::operator new(size_t size) {
 }
 
 class IProcedureTreeExecState {};
+class BSActorPathingMessageQueue;
 class BGSProcedureRangeExecState : public IProcedureTreeExecState {
 public:
   char execState[0x18];
@@ -149,7 +150,7 @@ public:
   unsigned hActor;
   BSTSmartPointer<BSPathingRequest> spRequest;
   BSTSmartPointer<MovementParameters> spParameters;
-  void *spMessageQueue;
+  BSActorPathingMessageQueue* spMessageQueue;
   BSPathingRequest *spRequestFromLeaderToLocation;
   enum RANGE_STATE { Unset, Guided = 4 } eState;
   unsigned eDestination;
@@ -721,6 +722,7 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -732,7 +734,7 @@ public:
     // src: modding-community name (bit 5 of the form flags marks a deleted form)
     bool IsDeleted() const { return (uint8_t)(formFlags >> 5) & 1; }
 
-    void* sourceFiles;          // 08
+    TESFileArray* sourceFiles;          // 08
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18

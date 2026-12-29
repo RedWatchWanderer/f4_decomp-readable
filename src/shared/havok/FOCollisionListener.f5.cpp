@@ -355,6 +355,7 @@ private:
     volatile long refCount;
 };
 
+class TESFileArray;
 class TESObjectREFR
 {
 public:
@@ -375,7 +376,7 @@ public:
 
 private:
     void** dispatch;
-    void* formData;
+    TESFileArray* formData;
     unsigned formFlags;
 };
 

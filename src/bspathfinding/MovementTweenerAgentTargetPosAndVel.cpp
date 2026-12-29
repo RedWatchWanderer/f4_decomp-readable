@@ -451,6 +451,7 @@ inline void LoadPoint(BSPathingStreamRead& arStream, NiPoint3& arPoint)
 }
 
 
+class IMovementState;
 class MovementTweenerAgent
 {
 public:
@@ -458,7 +459,7 @@ public:
 
 protected:
     unsigned int uiRefCount;
-    void* pMovementController;
+    IMovementState* pMovementController;
     void* pMovementAgentData;
 };
 

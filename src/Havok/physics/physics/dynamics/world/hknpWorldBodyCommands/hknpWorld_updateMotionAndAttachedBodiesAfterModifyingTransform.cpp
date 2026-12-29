@@ -250,6 +250,7 @@ void hknpMotionUtil::calcStaticBodyAabb(const hknpBody& body, const hkSimdFloat3
     aabbOut->expandBy(halfTolerance);
 }
 
+class hknpMotionManager;
 class hknpBodyManager
 {
 public:
@@ -293,8 +294,8 @@ protected:
     }
 
 public:
-    void* m_world;
-    void* m_unk08;
+    hknpWorld* m_world;
+    hknpMotionManager* m_unk08;
     hkArray<hknpBody> m_bodies;                           // 0x10
     char m_pad20[0x8];
     hkArray<hkAabb16> m_previousAabbs;                    // 0x28

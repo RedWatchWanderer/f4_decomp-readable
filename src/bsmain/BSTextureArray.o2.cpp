@@ -262,10 +262,11 @@ MasterTextureDB::~MasterTextureDB()
 // @f4 0x141ce8e20
 namespace ns_BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

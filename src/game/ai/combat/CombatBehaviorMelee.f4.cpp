@@ -576,14 +576,15 @@ struct BGSActionDataNames
 	BSFixedString strAnimEvent;
 };
 
+class TESIdleForm;
 class BGSActionData : public ActionInput, public BGSActionDataNames
 {
 public:
 	virtual ~BGSActionData();
 
 	uint32_t uiUnk38;
-	void* pUnk40;
-	void* pUnk48;
+	TESIdleForm* pUnk40;
+	TESIdleForm* pUnk48;
 	uint32_t uiUnk50;
 	uint32_t uiUnk54;
 	uint32_t uiUnk58;
@@ -1295,6 +1296,14 @@ void CombatBlackboard::Set<AITimeStamp>(const CombatBlackboardKey<AITimeStamp>& 
 // "LastAnimationDrivenAttackTimeStamp" (registered by its static initializer at 0x142abe4c0).
 extern CombatBlackboardKey<AITimeStamp> CombatLastAnimationDrivenAttackTimeStampKey;
 
+class CombatGroup;
+class CombatState;
+class CombatInventory;
+class TESCombatStyle;
+class CombatAimController;
+class CombatViewController;
+class CombatArea;
+class CombatTargetSelector;
 class CombatController {
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
@@ -1307,36 +1316,36 @@ public:
     void* pUnknown028;
     void* pUnknown030;
     void* pUnknown038;
-    void* pUnknown040;
-    void* pUnknown048;
-    void* pUnknown050;
+    CombatGroup* pUnknown040;
+    CombatState* pUnknown048;
+    CombatInventory* pUnknown050;
     CombatBlackboard* pBlackboard;            // +0x058
     void* pUnknown060;
     BSPointerHandle<Actor> hAttacker;         // +0x068
     BSPointerHandle<Actor> hTarget;           // +0x06c
     void* pUnknown070;
     void* pUnknown078;
-    void* pUnknown080;
+    TESCombatStyle* pUnknown080;
     void* pUnknown088;
     void* pUnknown090;
     void* pUnknown098;
     void* pUnknown0A0;
     void* pUnknown0A8;
-    void* pUnknown0B0;
-    void* pUnknown0B8;
+    CombatAimController* pUnknown0B0;
+    CombatAimController* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
     void* pUnknown0D0;
-    void* pUnknown0D8;
+    CombatViewController* pUnknown0D8;
     void* pUnknown0E0;
     void* pUnknown0E8;
     void* pUnknown0F0;
-    void* pUnknown0F8;
+    CombatArea* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
-    void* pUnknown118;
-    void* pUnknown120;
+    CombatTargetSelector* pUnknown118;
+    CombatTargetSelector* pUnknown120;
     void* pUnknown128;
     void* pUnknown130;
     void* pUnknown138;
@@ -1367,12 +1376,13 @@ public:
     void* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
-    void* pUnknown60;
+    CombatBehaviorThread* pUnknown60;
     CombatController* pCombatController;    // +0x68
 
     static CombatController* GetCurrentCombatController();
 };
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void* pUnknown000;
@@ -1412,10 +1422,10 @@ public:
     void* pUnknown110;
     void* pUnknown118;
     void* pUnknown120;
-    void* pUnknown128;
+    CombatBehaviorThread* pUnknown128;
     void* pUnknown130;
-    void* pUnknown138;
-    void* pUnknown140;
+    CombatBehaviorTreeNode* pUnknown138;
+    CombatBehaviorTreeNode* pUnknown140;
     void* pUnknown148;
     void* pUnknown150;
     CombatBehaviorController* pController;    // +0x158
@@ -1484,10 +1494,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -1669,6 +1680,7 @@ public:
   template <class U> unsigned int Add(U aValue);
 };
 class CombatMeleeAimController;
+class TBO_InstanceData;
 class CombatBehaviorContextMelee {
 public:
   enum ATTACK_TYPE { ATTACK_TYPE_NORMAL = 0, ATTACK_TYPE_BASH = 1 };
@@ -1678,7 +1690,7 @@ public:
   float fReach, fMinAttackDistance, fMaxAttackDistance, fSpeedMult;
   void *CurrentEquipmentSet;
   TESForm *pItem;
-  void *pInstanceData;
+  TBO_InstanceData* pInstanceData;
   BGSEquipIndex EquipIndex;
   NiPointer<CombatMeleeAimController> *spAimController;
 
@@ -2397,6 +2409,14 @@ public:
 };
 
 
+class CombatGroup;
+class CombatInventory;
+class CombatBlackboard;
+class TESCombatStyle;
+class CombatAimController;
+class CombatViewController;
+class CombatArea;
+class CombatTargetSelector;
 class CombatController {
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
@@ -2410,36 +2430,36 @@ public:
     void* pUnknown028;
     void* pUnknown030;
     void* pUnknown038;
-    void* pUnknown040;
+    CombatGroup* pUnknown040;
     CombatState* pCombatState;                // +0x048
-    void* pUnknown050;
-    void* pUnknown058;
+    CombatInventory* pUnknown050;
+    CombatBlackboard* pUnknown058;
     void* pUnknown060;
     BSPointerHandle<Actor> hAttacker;         // +0x068
     BSPointerHandle<Actor> hTarget;           // +0x06c
     void* pUnknown070;
     void* pUnknown078;
-    void* pUnknown080;
+    TESCombatStyle* pUnknown080;
     void* pUnknown088;
     void* pUnknown090;
     void* pUnknown098;
     void* pUnknown0A0;
     void* pUnknown0A8;
-    void* pUnknown0B0;
-    void* pUnknown0B8;
+    CombatAimController* pUnknown0B0;
+    CombatAimController* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
     void* pUnknown0D0;
-    void* pUnknown0D8;
+    CombatViewController* pUnknown0D8;
     void* pUnknown0E0;
     void* pUnknown0E8;
     void* pUnknown0F0;
-    void* pUnknown0F8;
+    CombatArea* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
-    void* pUnknown118;
-    void* pUnknown120;
+    CombatTargetSelector* pUnknown118;
+    CombatTargetSelector* pUnknown120;
     void* pUnknown128;
     void* pUnknown130;
     void* pUnknown138;
@@ -2475,10 +2495,11 @@ public:
     void* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
-    void* pUnknown60;
+    CombatBehaviorThread* pUnknown60;
     CombatController* pCombatController;      // +0x68
 };
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void* pUnknown000;
@@ -2518,10 +2539,10 @@ public:
     void* pUnknown110;
     void* pUnknown118;
     void* pUnknown120;
-    void* pUnknown128;
+    CombatBehaviorThread* pUnknown128;
     void* pUnknown130;
-    void* pUnknown138;
-    void* pUnknown140;
+    CombatBehaviorTreeNode* pUnknown138;
+    CombatBehaviorTreeNode* pUnknown140;
     void* pUnknown148;
     void* pUnknown150;
     CombatBehaviorController* pController;    // +0x158
@@ -2533,13 +2554,14 @@ inline CombatController* CombatBehaviorController::GetCurrentCombatController()
     return CombatBehaviorController_pCurrentThread->pController->pCombatController;
 }
 
+class SpellItem;
 class BGSAttackData : public NiRefObject {
 public:
     bool QFlag20() const { return ((uiFlags >> 5) & 1) != 0; }
 
     void* pUnknown10;
     void* pUnknown18;
-    void* pUnknown20;
+    SpellItem* pUnknown20;
     unsigned int uiFlags;    // +0x28
 };
 
@@ -3891,10 +3913,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -4030,10 +4053,11 @@ struct RetargetAttackFunctor {
 extern void CombatGroup_ForEachTargetT_lambda_6c9e92a3(CombatGroup *self,
                           const RetargetAttackFunctor &f,
                           Actor *apIgnoreMember) throw();
+class CombatAttackData;
 class CombatBehaviorAttack {
 public:
   void *attackState;
-  void *pTarget;
+  CombatAttackData* pTarget;
   unsigned attackFlags;
 };
 class CombatBehaviorRetargetAttack : public CombatBehaviorAttack {
@@ -4099,6 +4123,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -4109,7 +4134,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };
@@ -4337,6 +4362,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -4347,7 +4373,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };

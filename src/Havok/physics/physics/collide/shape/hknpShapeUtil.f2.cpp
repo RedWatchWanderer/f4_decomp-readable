@@ -219,6 +219,7 @@ struct hknpCollisionQuery {
     m_levelOfDetail = 0;
   }
 };
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
   virtual int getType() const;
@@ -228,7 +229,7 @@ public:
   hkUint8 m_numShapeKeyBits, m_dispatchType;
   hkReal m_convexRadius;
   hkUlong m_userData;
-  void *m_properties;
+  hkRefCountedProperties* m_properties;
   hknpShape(hkUint8 dispatchType, float radius) {
     m_properties = 0;
     m_flags = 1;
@@ -275,6 +276,7 @@ public:
     return sphere;
   }
 };
+class hknpBody;
 struct hknpClosestPointsQuery : hknpCollisionQuery
 {
     hknpClosestPointsQuery(const hknpShape *shape, const hkPadSpu<float> &maxDistance)
@@ -283,7 +285,7 @@ struct hknpClosestPointsQuery : hknpCollisionQuery
     }
     hkPadSpu<const hknpShape *> m_shape;
     hkPadSpu<float> m_maxDistance;
-    const void *m_body;
+    const hknpBody* m_body;
 };
 extern const hkVector4f xmm_3f8000003f8000003f8000003f800000;
 struct hknpShapeQueryInfo

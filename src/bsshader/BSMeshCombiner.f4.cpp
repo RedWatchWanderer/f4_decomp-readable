@@ -41,10 +41,11 @@ public:
     unsigned __int64 flags;
     NiNode(unsigned);
 };
+class NiCamera;
 class NiUpdateData {
 public:
     float fTime;
-    void *pCamera;
+    NiCamera* pCamera;
     unsigned Flags, RenderObjects, FadeNodeDepth;
     NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };
@@ -474,10 +475,11 @@ public:
     static void ProcessBuffers(VertexBufferCSData& data);
 };
 
+class NiCamera;
 struct NiUpdateData
 {
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     unsigned int Flags;
     unsigned int RenderObjects;
     unsigned int FadeNodeDepth;

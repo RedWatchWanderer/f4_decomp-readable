@@ -398,7 +398,7 @@ struct NiFloatData {
     uint8_t pad0c[0x4];
     uint32_t m_numKeys;
     uint8_t pad14[0x4];
-    void* m_keys;
+    NiFloatKey* m_keys;
     uint32_t m_eType;
     uint8_t m_ucKeySize;
 };

@@ -42,13 +42,15 @@ public:
 extern const NiPoint3 NiPoint3_ZERO;
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
   BSPathingLocation() throw();
   NiPoint3 Location;
-  const void *pNavMesh;
+  const BSNavmeshInfo* pNavMesh;
   const void *pNavMeshes;
-  void *spCell;
+  BSPathingCell* spCell;
   unsigned short usTriangle;
   unsigned char uiFlags;
   unsigned char uiClientData;
@@ -199,6 +201,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class BSPathingAvoidNodeArray;
 struct BSPathingRequest
 {
     ~BSPathingRequest();
@@ -208,7 +211,7 @@ struct BSPathingRequest
     uint8_t pad11[0x47];
     unsigned char m58; // +0x58
     uint8_t pad59[0x3f];
-    void* Restrictions_spAvoidNodeArray_m_pObject; // +0x98
+    BSPathingAvoidNodeArray* Restrictions_spAvoidNodeArray_m_pObject; // +0x98
     uint8_t pada0[0x30];
     Object4* ActorAttributes_spLockData_pPtr; // +0xd0
     uint8_t padd8[0x8];
@@ -346,12 +349,14 @@ int BSPathingRequest_GetClassType()
 
 // @f4 0x1424c22b0
 namespace ns_BSPathingRequest_CopyTo {
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Location;
-  const void *pNavMesh;
+  const BSNavmeshInfo* pNavMesh;
   const void *pNavMeshes;
-  void *spCell;
+  BSPathingCell* spCell;
   unsigned short usTriangle;
   unsigned char uiFlags;
   unsigned char uiClientData;

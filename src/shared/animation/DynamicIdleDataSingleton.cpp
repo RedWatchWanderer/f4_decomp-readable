@@ -2206,11 +2206,12 @@ void ClearPointerArray(PointerArrayOwner* self, bool releaseStorage)
 // @f4 0x140039fa0
 namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Clear {
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
     // BSTObjectArenaScrapAlloc::Deallocate  // src: PC_PDB_2019 0x141b138c0
     void Deallocate(void* block) const;
 
-    void* heap;  // src: reasoned (8 bytes before the arena's fields)
+    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
 };
 
 // The engine's ref-counted string handle.  src: PC_PDB_2019 (class name)

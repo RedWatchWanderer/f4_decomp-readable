@@ -38,11 +38,12 @@ namespace ns_BGSProcedureRange_UpdateLeader {
 class TESPackage;
 
 
+class TESFileArray;
 class TESObjectREFR
 {
 public:
     void* formVtable;
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t uiFormFlags;
     uint32_t uiFormID;
     uint32_t uiInGameFormFlags;
@@ -2285,12 +2286,13 @@ inline void UnlockWord(uint32_t& word) {
 #endif
 
 // ExtraDataList (2019 PC symbols): BSIntrusiveRefCounted at +0, BaseExtraList at +8, BSReadWriteLock at +0x20.
+class BSExtraData;
 class BaseExtraList {
 public:
     bool HasExtra(uint8_t type) const;      // 0x140080710
     bool RemoveExtra(uint8_t type);         // 0x1400804c0
 
-    void* head;
+    BSExtraData* head;
     void* tail;
     uint8_t* presence;
 };
@@ -2317,8 +2319,9 @@ bool ExtraDataList::HasExtra(uint8_t acType) const
 // @f4 0x140023f90
 namespace ns_TESObjectREFR_HasInteraction {
 
+class BSExtraData;
 struct BaseExtraList {
-    void* head;
+    BSExtraData* head;
     void* tail;
     uint8_t* presenceBitfield;
 };

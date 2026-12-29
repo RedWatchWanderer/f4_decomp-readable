@@ -1076,9 +1076,10 @@ struct hknpSolverStep
 	hkUint32 unk2C;
 };
 
+class hknpJacobianHeaderSchema;
 struct hknpAtomSolverStep : public hknpSolverStep
 {
-	const void* m_headerSchema;
+	const hknpJacobianHeaderSchema* m_headerSchema;
 };
 
 struct hkpSolverElemTemp
@@ -1940,9 +1941,10 @@ struct hknpSolverStep
 	hkUint32 unk2C;
 };
 
+class hknpJacobianHeaderSchema;
 struct hknpAtomSolverStep : public hknpSolverStep
 {
-	const void* m_headerSchema;
+	const hknpJacobianHeaderSchema* m_headerSchema;
 };
 
 struct hkpSolverElemTemp

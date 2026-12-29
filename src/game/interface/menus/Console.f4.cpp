@@ -464,6 +464,8 @@ namespace UserEvents
 }
 
 // The developer console.
+class BSGFxShaderFXTarget;
+class ButtonHintBar;
 class Console
 {
 public:
@@ -487,8 +489,8 @@ public:
     void* ShaderFXObjectsA_pBuffer;                   // 0x070
     void* unk078;                   // 0x078
     void* unk080;                   // 0x080
-    void* pFilterHolder__Myptr;                   // 0x088
-    void* pButtonHintBar_mc__Myptr;                   // 0x090
+    BSGFxShaderFXTarget* pFilterHolder__Myptr;                   // 0x088
+    ButtonHintBar* pButtonHintBar_mc__Myptr;                   // 0x090
     void* CachedColorFXInfosA_pBuffer;                   // 0x098
     void* unk0A0;                   // 0x0A0
     void* unk0A8;                   // 0x0A8
@@ -1031,6 +1033,8 @@ struct ExtraPromotedRef : BSExtraData {
     PromotedRefOwners owners;
 };
 
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     const BSTSmartPointer<ExtraDataList>& GetExtraList() const { return spExtraList; }
@@ -1043,8 +1047,8 @@ public:
     float locationPadding;
     TESForm* baseObject;
     unsigned char referenceDataPadding[8];
-    void* loadedData;
-    void* inventoryList;
+    LOADED_REF_DATA* loadedData;
+    BGSInventoryList* inventoryList;
     BSTSmartPointer<ExtraDataList> spExtraList;
     unsigned short refScale;
     unsigned char modelState;
@@ -2720,18 +2724,21 @@ class Unknown_Value;
 extern Unknown_Value* Console_pScopeQuest;
 
 // The base of every form.  src: PC_PDB_2019 TESForm
+class TESFileArray;
 class TESForm {
 public:
     void SetTemporary();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     uint32_t iFormFlags;
     uint32_t iFormID;
     void* unk18;
 };
 
 // A compiled script.  src: PC_PDB_2019 Script
+class SCRIPT_REFERENCED_OBJECT;
+class ScriptVariable;
 class Script : public TESForm {
 public:
     Script();
@@ -2744,9 +2751,9 @@ public:
     void* unk48;
     void* unk50;
     Unknown_Value* pParentQuest;
-    void* listRefObjects_m_item;
+    SCRIPT_REFERENCED_OBJECT* listRefObjects_m_item;
     void* listRefObjects_m_pkNext;
-    void* listVariables_m_item;
+    ScriptVariable* listVariables_m_item;
     void* listVariables_m_pkNext;
 };
 

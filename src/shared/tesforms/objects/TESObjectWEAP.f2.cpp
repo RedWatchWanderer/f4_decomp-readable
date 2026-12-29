@@ -302,6 +302,7 @@ public:
 };
 
 // src: PC_PDB_2019
+class TESImageSpaceModifier;
 class BGSZoomData : public TESForm
 {
 public:
@@ -320,7 +321,7 @@ public:
     int iOverlay;                           // +0x24
     uint32_t uiImageSpaceModFormID;         // +0x28
     float fCameraOffset[3];                 // +0x2c
-    void* pImageSpaceModifier;              // +0x38
+    TESImageSpaceModifier* pImageSpaceModifier;              // +0x38
 };
 
 // src: PC_PDB_2019

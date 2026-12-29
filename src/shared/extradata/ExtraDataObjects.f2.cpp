@@ -259,14 +259,17 @@ public:
     virtual BSFadeNode* GetAsBSFadeNode();
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
     const char* m_kName;
-    void* m_spControllers;
-    void* m_spExtraData;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_spExtraData;
 };
 
+class NiCollisionObject;
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -275,7 +278,7 @@ public:
     NiTransform m_kWorld;
     NiTransform m_kPreviousWorld;
     NiBound m_kWorldBound;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     unsigned long long m_uFlags;
     void* m_pUserData;
     float m_fFadeAmount;

@@ -45,10 +45,11 @@ public:
     ActorValueInfo* pTarget;   // 0x98
 };
 
+class TESForm;
 class BGSWorldLocation {
 public:
     NiPoint3 Point;   // 0x0
-    void* pSpace;     // 0x10
+    TESForm* pSpace;     // 0x10
     BGSWorldLocation() {}
     BGSWorldLocation(const BGSWorldLocation& o) { Point.x = o.Point.x; Point.y = o.Point.y; Point.z = o.Point.z; pSpace = o.pSpace; }
     float GetDistanceSquared(const BGSWorldLocation& o) const;

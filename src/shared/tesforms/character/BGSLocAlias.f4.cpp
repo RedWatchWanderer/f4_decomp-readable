@@ -41,6 +41,7 @@ public:
     const char* pString;
 };
 
+class TESConditionItem;
 class TESCondition
 {
 public:
@@ -48,7 +49,7 @@ public:
 
     static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 
@@ -127,7 +128,7 @@ public:
     void RemoveFromLinkedExternalMap();
 
     BSFixedString AliasName;  // +0x08
-    void* pOwningQuest;              // +0x10
+    TESQuest* pOwningQuest;              // +0x10
     uint32_t uiAliasID;           // +0x18
     uint32_t uiFlags;           // +0x1C
     uint32_t unk20;           // +0x20

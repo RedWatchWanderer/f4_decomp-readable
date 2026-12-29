@@ -84,6 +84,8 @@ namespace BSConnectPoint {
     };
 }
 class NiNode;
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET
 {
 public:
@@ -95,8 +97,8 @@ public:
     NiExtraData* GetExtraData(const BSFixedString& kKey) const;
     uint64_t unk08;   // 0x8
     BSFixedString m_kName;   // 0x10
-    void* m_spControllers;   // 0x18
-    void* m_ppkExtra;   // 0x20
+    NiTimeController* m_spControllers;   // 0x18
+    NiExtraDataContainer* m_ppkExtra;   // 0x20
 };
 class NiAVObject : public NiObjectNET
 {

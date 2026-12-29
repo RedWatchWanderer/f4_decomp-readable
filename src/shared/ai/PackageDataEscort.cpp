@@ -275,6 +275,7 @@ extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* flag
 extern void* PackageLocation_ctor(void* object);
 extern void PackageLocation_LoadGame(void* object, BGSLoadGameBuffer* buffer);
 
+class PackageLocation;
 struct TESEscortPackageData
 {
     void* unk00;

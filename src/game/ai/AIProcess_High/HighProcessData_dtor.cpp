@@ -312,7 +312,7 @@ struct BSTTuple {
     V second;
 };
 struct IDLE_REPLAY_DELAY {
-    void* pIdle;
+    TESIdleForm* pIdle;
     unsigned int uiTime;
 };
 struct QueuedDialogueType;

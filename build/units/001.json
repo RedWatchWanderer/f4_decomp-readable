@@ -58965,7 +58965,7 @@
 "functions":[
 {
 "address":"0x141d8bcd0",
-"symbol":"?RemovePhysicsSubSystemFromWorld@bhkUtilFunctions@ns_bhkUtilFunctions_RemovePhysicsSubSystemFromWorld@@YA_NAEAVNiAVObject@@@Z",
+"symbol":"?RemovePhysicsSubSystemFromWorld@bhkUtilFunctions@ns_bhkUtilFunctions_RemovePhysicsSubSystemFromWorld@@YA_NAEAVNiAVObject@2@@Z",
 "size":557
 },
 {

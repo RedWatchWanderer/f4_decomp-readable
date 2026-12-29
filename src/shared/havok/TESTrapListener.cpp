@@ -461,7 +461,7 @@ public:
     virtual ~BGSZoneTargetListener();
     ZoneEntry* AddZoneTargetPair(const hknpBSWorld& arWorld, const hknpCollisionResult& arCollision, ObjectRefHandle aZone, ObjectRefHandle aTarget, unsigned int auiFlags, bool abAdded);
 
-    void* pad08;
+    ZoneEntry* pad08;
 };
 
 class bhkTrapListener
@@ -1730,11 +1730,12 @@ public:
     long refCount;
 };
 
+class TESFileArray;
 class TESObjectREFR
 {
 public:
     void* unk00;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     RefCounted refCounted;

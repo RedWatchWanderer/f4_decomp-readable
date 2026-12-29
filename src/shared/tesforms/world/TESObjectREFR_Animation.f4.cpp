@@ -394,6 +394,8 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
+class NiPoint3;
+class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData
 {
     BSAnimationUpdateData(float afTimeDelta)
@@ -403,8 +405,8 @@ struct BSAnimationUpdateData
     }
 
     float fTime;        // 0x00
-    void* pad08;        // 0x08
-    void* pad10;        // 0x10
+    NiPoint3* pad08;        // 0x08
+    IPostAnimationChannelUpdateFunctor* pad10;        // 0x10
     bool bFlag0;        // 0x18
     bool bFlag1;        // 0x19
     bool bFlag2;        // 0x1a (mandatory update)
@@ -841,11 +843,12 @@ struct LoadBipedObjectsFunctor {
 };
 }
 
+class NiNode;
 class BipedAnim {
 public:
     enum { BIP_COUNT = 44 };
     volatile long uiRefCount;
-    void* pRoot;
+    NiNode* pRoot;
     BIPOBJECT object[BIP_COUNT];
     template <class T> void ForEachBipedObject(const T& visitor) const;
 };
@@ -917,11 +920,12 @@ struct SaveBipedObjectsFunctor {
     }
 };
 
+class NiNode;
 class BipedAnim {
 public:
     enum { BIP_COUNT = 44 };
     volatile long uiRefCount;
-    void* pRoot;
+    NiNode* pRoot;
     BIPOBJECT object[BIP_COUNT];
     template <class T> void ForEachBipedObject(const T& visitor) const;
 };

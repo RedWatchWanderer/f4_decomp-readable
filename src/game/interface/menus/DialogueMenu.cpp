@@ -842,7 +842,7 @@ public:
     std::unique_ptr<BSGFxShaderFXTarget> SpeechChallengeAnimObj;                    // +100
     BSTValueEventSink<HUDPerkVaultBoySwfDisplayEvent> CurrentPerkVB;                // +108
     BSTValueEventSource<ShowingDialogueSpeechChallengeAnim> ShowingSpeechChallenge;  // +140
-    void* spInputLayer;                                                             // +158
+    BSInputEnableLayer* spInputLayer;                                                             // +158
     unsigned int CurrentContext;                                                    // +160
     bool IsLookingAtPlayer;                                                         // +164
     bool AreButtonsShown;                                                           // +165

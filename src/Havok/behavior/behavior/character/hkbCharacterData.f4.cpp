@@ -319,11 +319,12 @@ struct hkbCharacterStringData {
   char pad[0x20];
   hkArray<FileNameMeshNamePair> m_boneAttachmentNames;
 };
+class hkReferencedObject;
 class hkaBoneAttachment {
 public:
   char pad0[0x20];
   hkMatrix4f m_boneFromAttachment;
-  void *m_attachment;
+  hkReferencedObject* m_attachment;
   hkStringPtr m_name;
   short m_boneIndex;
 };

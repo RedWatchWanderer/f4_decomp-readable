@@ -145,12 +145,13 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
 
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 
+class BSExtraData;
 class BaseExtraList
 {
 public:
     bool HasExtra(unsigned char aeType) const;
 
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pPresenceBits;
 };
@@ -173,12 +174,13 @@ public:
 
 bool ContainsFromAliasExtraData(const ExtraDataList* apList);
 
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;

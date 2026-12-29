@@ -346,11 +346,12 @@ inline MemoryManager& GetMemoryManager() {
 }
 
 // src: reasoned (stand-in layouts)
+class NiRefObject;
 class BShkNonTransformController {
 public:
     virtual ~BShkNonTransformController();
     uint32_t uiSource;
-    void* spTarget;
+    NiRefObject* spTarget;
     BShkNonTransformController() : uiSource(0), spTarget(0) {}
 };
 

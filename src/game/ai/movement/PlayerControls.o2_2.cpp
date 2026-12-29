@@ -199,6 +199,8 @@ namespace PlayerControlsUtils
 }
 
 // src: PDB 1.10.155 (class TESCamera, size 0x38; fields from ctor 0x14082e640)
+class NiNode;
+class TESCameraState;
 class TESCamera
 {
 public:
@@ -207,8 +209,8 @@ public:
     NiPoint2 unk08;
     NiPoint3 unk10;
     uint32_t fZoomInput;
-    void* pCameraRoot;
-    void* pCurrentState;
+    NiNode* pCameraRoot;
+    TESCameraState* pCurrentState;
     bool bEnabled;
 };
 

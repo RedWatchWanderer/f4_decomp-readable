@@ -13,8 +13,9 @@ public:
     hkArray<hkProcess*> m_processList;   // 70
 };
 
+class hkSocket;
 struct hkVisualDebuggerClient {
-    void* m_socket;                            // 00
+    hkSocket* m_socket;                            // 00
     hkServerProcessHandler* m_processHandler;  // 08
 };
 

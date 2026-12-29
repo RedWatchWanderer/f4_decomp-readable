@@ -290,6 +290,7 @@ struct NiBound {
 };
 struct BSMergeInstancedTriShape;
 struct BSLeafAnimNode;
+class NiCollisionObject;
 struct NiAVObject {
     virtual ~NiAVObject();
     virtual void Vfn01(); virtual void Vfn02(); virtual void Vfn03(); virtual void Vfn04(); virtual void Vfn05(); virtual void Vfn06();
@@ -311,7 +312,7 @@ struct NiAVObject {
     NiTransform local, world;
     NiBound worldBound;
     NiTransform previousWorld;
-    void *collision;
+    NiCollisionObject* collision;
     uint64_t flags;
     void *userData;
     float fFadeAmount;
@@ -445,11 +446,12 @@ struct BSShaderMaterial {
     Point2 texCoordOffset[2], texCoordScale[2];
     unsigned hashKey, uniqueCode;
 };
+class BSTextureSet;
 struct BSLightingShaderMaterialBase : BSShaderMaterial {
     NiColor specularColor;
     NiTexture *diffuse, *normal, *rim, *smoothnessSpecMask, *lookup;
     unsigned clampMode;
-    void *textureSet;
+    BSTextureSet* textureSet;
     float materialAlpha, refractionPower, smoothness, specularColorScale, fresnelPower;
     float wetSpecScale, wetPowerScale, wetSpecMin, wetEnvMapScale, wetFresnelPower, wetMetalness;
     float subsurfaceRolloff, rimLightPower, backLightPower, lookupScale;
@@ -604,6 +606,7 @@ struct BSCombinedTriShape : BSTriShape {
 };
 class BSShader;
 
+class BSInstanceGroupPass;
 class BSRenderPass {
   public:
     NiAlphaProperty* GetAlphaProperty() const;
@@ -612,7 +615,7 @@ class BSRenderPass {
     BSShader* pShader;
     BSShaderProperty* pShaderProperty;
     BSGeometry* pGeometry;
-    void* pInstanceGroupPass;
+    BSInstanceGroupPass* pInstanceGroupPass;
     void* pDebrisInstanceGroupPass;
     void** ppSceneLights;
     BSRenderPass* pNext;

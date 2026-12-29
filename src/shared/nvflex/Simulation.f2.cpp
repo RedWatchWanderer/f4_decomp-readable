@@ -364,12 +364,13 @@ bool WithinTolerance(const float* pfA, const float* pfB, float fEps)
 }
 
 // The update data this function passes zeroed; the field names are ours.
+class NiCamera;
 struct NiUpdateData
 {
     NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     uint32_t uiFlags;
     uint32_t uiRenderObjects;
     uint32_t uiFadeNodeDepth;

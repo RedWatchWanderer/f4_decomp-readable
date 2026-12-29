@@ -246,13 +246,14 @@ public:
 };
 
 // src: RTTI (vtable ??_7NiRotData@@6B@)
+class NiRotKey;
 class NiRotData : public NiRefObject
 {
 public:
     virtual ~NiRotData() throw();
 
     uint64_t pad10;
-    void* data;         // 0x18
+    NiRotKey* data;         // 0x18
     int type;           // 0x20
 };
 

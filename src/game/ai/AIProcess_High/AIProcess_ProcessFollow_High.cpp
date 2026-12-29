@@ -292,12 +292,13 @@ struct PACKAGE_DATA {
     unsigned short iPackageSpecificFlags;
 };
 
+class TESPackageData;
 class TESPackage : public TESForm {
 public:
     virtual bool IsActorAtLocation(Actor* apActor, bool bignoredistance, float afExtraRadius, bool bInfurniture);
 
     PACKAGE_DATA PackData;
-    void* pPackData;
+    TESPackageData* pPackData;
     PackageLocation* pPackLoc;
     PackageTarget* pPackTarg;
 };

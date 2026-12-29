@@ -563,6 +563,8 @@ public:
   }
 };
 
+class NiAVObject;
+class CombatGroup;
 class PlayerCharacter : public Actor {
 public:
   template <class F> __forceinline void ForEachActorToDisplayOnTheHUD(F aFunctor) {
@@ -575,8 +577,8 @@ public:
   char playerData2[0xc68 - 0x630];
   ObjectRefHandle homingTarget;
   float homingTargetTimer;
-  void *targeted3D;
-  void *combatGroup;
+  NiAVObject* targeted3D;
+  CombatGroup* combatGroup;
   BSTArray<ActorHandle> actorsToDisplayOnTheHUD;
 };
 
@@ -660,6 +662,7 @@ public:
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
 // slot number)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -684,7 +687,7 @@ public:
     virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
     virtual void Virtual49();
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -703,6 +706,7 @@ namespace BGSInventoryListEvent
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: modding-community layout (its own virtual functions fill slots 4a to c5 of the primary virtual table;
 // none of them is used here, each carries its slot number)
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
     public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>,
     public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase
@@ -769,7 +773,7 @@ public:
     uint64_t pLoadedData;                         // f0
     uint64_t pInventoryList;                         // f8
     // src: PC_PDB_2019 (spExtraList, the reference's extra data)
-    void* spExtraList;                      // 100
+    ExtraDataList* spExtraList;                      // 100
     uint64_t unk108;                        // 108
 };
 

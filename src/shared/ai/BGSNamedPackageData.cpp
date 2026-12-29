@@ -503,10 +503,11 @@ public:
 };
 
 // src: PC_PDB_2019
+class TESForm;
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
     uint8_t Header[0x10];
-    void* pForm;
+    TESForm* pForm;
 };
 
 // src: PC_PDB_2019
@@ -1688,10 +1689,11 @@ FixedString* FixedString::BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor
 // @f4 0x1406a8a90
 namespace ns_BSTArray_IPackageData_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

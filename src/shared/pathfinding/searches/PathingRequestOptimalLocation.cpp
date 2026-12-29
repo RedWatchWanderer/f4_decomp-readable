@@ -91,41 +91,46 @@ void* PathingRequestOptimalLocation_operator_assign(void* apOut, Virtual3* apObj
 // @f4 0x140797a60
 namespace ns_PathingRequestOptimalLocation_CopyTo {
 // The base of every pathing request (0x140 bytes; its fields are not known here).
+class BSNavmeshInfo;
+class BSPathingCell;
+class BSPathingAvoidNodeArray;
+class BSPathingLockData;
+class IMovementParameters;
 struct PathingRequest
 {
 	void* unk00;
 	void* unk08;
 	void* unk10;
 	void* unk18;
-	void* Start_Location_pNavMesh;
+	BSNavmeshInfo* Start_Location_pNavMesh;
 	void* Start_Location_pNavMeshes;
-	void* Start_Location_spCell_pPtr;
+	BSPathingCell* Start_Location_spCell_pPtr;
 	void* unk38;
 	void* unk40;
 	void* unk48;
 	void* unk50;
 	void* unk58;
 	void* unk60;
-	void* Goal_Location_pNavMesh;
+	BSNavmeshInfo* Goal_Location_pNavMesh;
 	void* Goal_Location_pNavMeshes;
-	void* Goal_Location_spCell_pPtr;
+	BSPathingCell* Goal_Location_spCell_pPtr;
 	void* unk80;
 	void* unk88;
 	void* unk90;
-	void* Restrictions_spAvoidNodeArray_m_pObject;
+	BSPathingAvoidNodeArray* Restrictions_spAvoidNodeArray_m_pObject;
 	void* unkA0;
 	void* unkA8;
 	void* unkB0;
 	void* unkB8;
 	void* unkC0;
 	void* unkC8;
-	void* ActorAttributes_spLockData_pPtr;
+	BSPathingLockData* ActorAttributes_spLockData_pPtr;
 	void* unkD8;
 	void* unkE0;
 	void* unkE8;
 	void* unkF0;
 	void* unkF8;
-	void* spDefaultParameters_pPtr;
+	IMovementParameters* spDefaultParameters_pPtr;
 	void* unk108;
 	void* unk110;
 	void* unk118;

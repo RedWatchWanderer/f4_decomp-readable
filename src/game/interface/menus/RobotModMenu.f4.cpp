@@ -1859,6 +1859,7 @@ public:
 };
 
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -2004,7 +2005,7 @@ public:
     virtual void Unk458();
     virtual NiAVObject* Get3D() const;
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2324,11 +2325,12 @@ void RobotModMenu::UpdateItemList(int aiIndex)
 // @f4 0x140bac980
 namespace ns_RobotModMenu_GetCurrentName {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2567,6 +2569,9 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -2591,15 +2596,15 @@ public:
     uint64_t unkb0;                         // b0
     // src: PC_PDB_2019 (TESObjectREFR tail: parent cell, rotation, position, base object, loaded data,
     // inventory, extra data; 0x110 bytes)
-    void* parentCell;                       // b8
+    TESObjectCELL* parentCell;                       // b8
     uint64_t unkc0;                         // c0
     uint64_t unkc8;                         // c8
     uint64_t unkd0;                         // d0
     uint64_t unkd8;                         // d8
     TESForm* data_objectReference;          // e0
     uint64_t unke8;                         // e8
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
+    LOADED_REF_DATA* pLoadedData;                      // f0
+    BGSInventoryList* pInventoryList;                   // f8
     ExtraDataList* spExtraList;             // 100
     uint16_t usRefScale;                    // 108
     uint8_t eModelState;                    // 10a

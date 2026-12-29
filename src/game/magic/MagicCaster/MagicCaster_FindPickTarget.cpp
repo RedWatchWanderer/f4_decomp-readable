@@ -533,9 +533,10 @@ struct hknpRayCastQueryResult : public hknpCollisionResult
 {
 };
 
+class hknpCollisionFilter;
 struct hknpCollisionQuery
 {
-    void* m_filter;  // 00
+    hknpCollisionFilter* m_filter;  // 00
     hknpQueryFilterData m_filterData;  // 08
     uint64_t unk18;  // 18
 };
@@ -548,6 +549,8 @@ struct hknpRayCastQuery : public hknpCollisionQuery
 };
 
 // src: PDB 1.10.155 (class bhkPickData: the query, the result and the filter members at their offsets, the size, 0xe0)
+class hknpBSWorld;
+class hknpCollisionQueryCollector;
 class bhkPickData
 {
 public:
@@ -559,9 +562,9 @@ public:
     void SetFilter(CFilter aFilter) { npCastQuery.m_filterData.m_collisionFilterInfo = aFilter.uiFilter; }
     hknpRayCastQuery npCastQuery;  // 00
     hknpRayCastQueryResult npResult;  // 60
-    void* spCastWorld;  // c0: hkRefPtr<const hknpBSWorld>
+    hknpBSWorld* spCastWorld;  // c0: hkRefPtr<const hknpBSWorld>
     uint64_t CustomCollideLayers;  // c8
-    void* pnpCollector;  // d0
+    hknpCollisionQueryCollector* pnpCollector;  // d0
     COLLECTOR_TYPE eCollectorType;  // d8
     bool IncrementPickTime;  // dc
     bool AllowFailedPicks;  // dd

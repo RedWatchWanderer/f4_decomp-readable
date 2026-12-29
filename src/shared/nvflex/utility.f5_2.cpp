@@ -49,13 +49,14 @@ struct hknpRayCastQueryResult {
     char hitData[0x40];
 };
 
+class hknpCollisionQueryCollector;
 class bhkPickData {
 public:
     char npCastQuery[0x60];
     hknpRayCastQueryResult npResult;
     hkRefPtr<const hknpBSWorld> spCastWorld;
     unsigned __int64 CustomCollideLayers;
-    void* pnpCollector;
+    hknpCollisionQueryCollector* pnpCollector;
     unsigned int eCollectorType;
     bool IncrementPickTime, AllowFailedPicks, bPickFailed;
 

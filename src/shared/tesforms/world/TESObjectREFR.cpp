@@ -327,6 +327,7 @@ namespace ns_TESObjectREFR_dtor {
 struct TESObjectREFR;
 struct Object2;
 
+class TESBoundObject;
 struct TESObjectREFR
 {
     void* m0;
@@ -346,7 +347,7 @@ struct TESObjectREFR
     void* m58;
     unsigned char m60;
     uint8_t pad61[0x7f];
-    void* me0;
+    TESBoundObject* me0;
     uint8_t pade8[0x18];
     Object2* m100;
     uint8_t pad108[0x3];
@@ -446,10 +447,11 @@ namespace ns_TESObjectREFR_InitializeData {
 extern void* pSaveLoadGame;
 extern __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 
+class TESWaterForm;
 struct LOADED_REF_DATA {
     uint64_t unk00;
     uint64_t unk08;
-    void* unk10;
+    TESWaterForm* unk10;
     float unk18;
 };
 
@@ -1531,7 +1533,8 @@ bool TESObjectREFR_GetNoCollision_Owner::TESObjectREFR_GetNoCollision() const
 
 // @f4 0x1403ee040
 namespace ns_TESObjectREFR_IsTalking {
-class ExtraDataList; class BSExtraData;
+class ExtraDataList;
+class BSExtraData;
 BSExtraData* GetSayToTopicInfoExtraData(const ExtraDataList* list);
 struct Info { uint8_t unk00[0x51]; bool flag; };
 struct Ref { uint8_t unk00[0x100]; ExtraDataList* extraList; };
@@ -1765,9 +1768,10 @@ public:
   char objectData[0x30];
   NiTransform m_kLocal;
 };
+class NiCamera;
 struct NiUpdateData {
   float fTime;
-  void *pCamera;
+  NiCamera* pCamera;
   unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
   NiUpdateData(float t, unsigned f)
       : fTime(t), pCamera(0), uiFlags(f), uiRenderObjects(0),
@@ -1808,6 +1812,7 @@ struct OBJ_REFR {
 };
 extern __declspec(thread) TESObjectREFR *TESObjectREFR_pBackgroundLoadingRef;
 extern __declspec(thread) NiAVObject *TESObjectREFR_pBackgroundLoading3D;
+class BGSInventoryList;
 class TESObjectREFR {
 public:
   virtual void v0();
@@ -1864,7 +1869,7 @@ public:
   OBJ_REFR data;
   char pad2[0x14];
   LOADED_REF_DATA *pLoadedData;
-  void *pInventoryList;
+  BGSInventoryList* pInventoryList;
   ExtraDataList *spExtraList;
   NiAVObject *Get3D() const {
     if (this == TESObjectREFR_pBackgroundLoadingRef)
@@ -2854,10 +2859,11 @@ extern void NiAVObject_Update(NiAVObject *self, class NiUpdateData &arData) thro
 extern class NiControllerSequence *
 NiControllerManager_GetSequenceByName(NiControllerManager *self,
               class BSFixedString const &kName) throw();
+class NiCamera;
 class NiUpdateData {
 public:
   float time;
-  void *camera;
+  NiCamera* camera;
   unsigned flags, renderObjects, fadeNodeDepth;
   explicit NiUpdateData(float t)
       : time(t), camera(0), flags(1), renderObjects(0), fadeNodeDepth(0) {}
@@ -3339,11 +3345,12 @@ enum
 };
 
 // Only the fields this function reads.
+class TESFileArray;
 class TESForm
 {
 public:
     void* vtable;          // 00
-    void* sourceFiles;     // 08
+    TESFileArray* sourceFiles;     // 08
     uint32_t formFlags;    // 10
     uint32_t formID;       // 14
     uint16_t inGameFormFlags; // 18
@@ -4759,7 +4766,7 @@ class BGSProjectile : public TESForm
 {
 public:
 	uint8_t unk1B[0x130 - 0x1B];
-	void* decalData;  // 130
+	BGSTextureSet* decalData;  // 130
 };
 
 template <class T, uint8_t TYPE>
@@ -4948,6 +4955,7 @@ enum ENUM_FORM_ID
 };
 
 // src: RTTI (TESForm), members after CommonLibF4 TESForms.h
+class TESFileArray;
 class TESForm
 {
 public:
@@ -4956,7 +4964,7 @@ public:
     ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(formType); }   // src: CommonLibF4 TESForms.h
     void TESForm_SetOnLocalMap(bool value);   // TESForm::SetOnLocalMap (src: CommonLibF4 TESForms.h, TESForm slot 26)
 
-    void* sourceFiles;          // 08 (TESFileContainer)
+    TESFileArray* sourceFiles;          // 08 (TESFileContainer)
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -5575,10 +5583,14 @@ struct CellWaterSet
     uint64_t allocatorState;
 };
 
+class TESFileArray;
+class ExtraDataList;
+class INTERIOR_DATA;
+class NavMeshArray;
 struct TESObjectCELL
 {
     const VirtualFunction* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -5592,11 +5604,11 @@ struct TESObjectCELL
     uint8_t cellState;
     bool autoWaterLoaded;
     bool cellDetached;
-    void* extraData;
-    void* cellData;
+    ExtraDataList* extraData;
+    INTERIOR_DATA* cellData;
     TESObjectLAND* land;
     float waterHeight;
-    void* navMeshes;
+    NavMeshArray* navMeshes;
     CellReferenceArray references;
     void* autoWater;
     CellWaterSet waterUpdates;
@@ -5636,6 +5648,7 @@ namespace ns_TESObjectREFR_MustRefPersist {
 class BGSLocation;
 class DoorTeleportData;
 struct TESObjectCELL;
+class TESFileArray;
 struct TESForm {
   virtual ~TESForm();
   virtual void VFunc1();
@@ -5723,7 +5736,7 @@ struct TESForm {
   virtual void VFunc83();
   virtual void VFunc84();
   virtual bool VFunc85();
-  void* sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned int formFlags;
   unsigned int formID;
   unsigned short inGameFormFlags;
@@ -5739,6 +5752,8 @@ struct BGSDefaultObjectManager {
 struct ExtraDataList {
   BGSLocation* GetLocation() const;
 };
+class LOADED_REF_DATA;
+class BGSInventoryList;
 struct TESObjectREFR : TESForm {
   bool MustRefPersist(bool abCheckUserList);
   bool IsPersistent() const { return (formFlags >> 8) & 1; }
@@ -5748,8 +5763,8 @@ struct TESObjectREFR : TESForm {
   void* dataHeader[4];
   TESForm* baseForm;
   void* dataTail[1];
-  void* pLoadedData;
-  void* pInventoryList;
+  LOADED_REF_DATA* pLoadedData;
+  BGSInventoryList* pInventoryList;
   ExtraDataList* spExtraList;
 };
 
@@ -5820,12 +5835,13 @@ struct Object11;
 struct Object12;
 struct Object13;
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     uint8_t pad0[0x14];
     unsigned int m14; // +0x14
     uint8_t pad18[0xe8];
-    void* m100; // +0x100
+    ExtraDataList* m100; // +0x100
 };
 
 struct Object2
@@ -6654,10 +6670,11 @@ bool TESObjectREFR::IsInventoriedRef(TESObjectREFR* ref, int64_t context)
 
 // @f4 0x1403f5810
 namespace ns_TESObjectREFR_IsWaterRef {
+class TESFileArray;
 struct TESBoundObject
 {
     void** vtable;
-    void* unk08;
+    TESFileArray* unk08;
     unsigned int formFlags, formID;
     unsigned short unk18;
     unsigned char cFormType;
@@ -6671,17 +6688,18 @@ struct OBJ_REFR
     TESBoundObject* pObjectReference;
 };
 
+class TESObjectCELL;
 class TESObjectREFR
 {
 public:
     void** vtable;
-    void* unk08;
+    TESFileArray* unk08;
     unsigned int iFormFlags;
     unsigned int formID;
     uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
     uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98;
     uint64_t unkA0, unkA8, unkB0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     OBJ_REFR data;
 
     static bool IsWaterRef(TESObjectREFR* apRef, __int64);
@@ -8013,13 +8031,14 @@ public:
     uint32_t uiValue;          // +0x144
 };
 
+class TESObjectLIGH;
 class BGSAddonNode
 {
 public:
     uint8_t pad00[0x70];
     BSFixedString strModel;    // +0x70
     uint8_t pad78[0x40];
-    void* pSound;              // +0xb8
+    TESObjectLIGH* pSound;              // +0xb8
 };
 
 class TESDataHandler
@@ -8972,11 +8991,12 @@ public:
 };
 
 
+class BSExtraData;
 class BaseExtraList
 {
 public:
     bool RemoveExtra(unsigned char aucType) throw();
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pFlags;
 };
@@ -9515,6 +9535,7 @@ bool BGSScene_QPlayerDialogueScene(RefData* data);
 void TESObjectREFR_Events_SendActorForOnPCDialogueTarget(TESObjectREFR** ref);
 void ExtraDataList_SetSceneExtra(void* a, TESObjectREFR* b);
 
+class ExtraDataList;
 class TESObjectREFR
 {
 public:
@@ -9619,7 +9640,7 @@ public:
     RefData* data;               // 0xb0
     uint32_t flags;                        // 0xb8
     char padbc[0x100 - 0xbc];
-    void* owner;                           // 0x100
+    ExtraDataList* owner;                           // 0x100
 };
 
 struct RefPtr { TESObjectREFR* ptr; };
@@ -9877,12 +9898,14 @@ struct TopicInfo
     uint8_t padF5[0x1db];
     void* field2D0;
 };
+class TESTopicInfo;
+class TESTopic;
 class DialogueItem
 {
     uint8_t pad0[0x18];
 public:
-    void* field18;
-    void* field20;
+    TESTopicInfo* field18;
+    TESTopic* field20;
     TopicInfo* pTopicInfo;
     void RunStartSceneOnEndResult();
     void RunResult(TOPIC_INFO_RESULT_SCRIPT result, bool force);
@@ -11810,12 +11833,13 @@ inline void FreeMemory(void* memory)
 }
 
 // Reference-counted extra data attached to a reference or an inventory stack.
+class BSExtraData;
 class ExtraDataList
 {
 public:
     volatile long refCount;
     uint32_t unk04;
-    void* head;  // 08: first extra data record
+    BSExtraData* head;  // 08: first extra data record
 };
 
 void ExtraDataList_dtor(ExtraDataList* extra);
@@ -12954,10 +12978,11 @@ namespace ns_TESObjectREFR_GetInventoryCount {
 struct TESObjectREFR;
 struct Object2;
 
+class TESBoundObject;
 struct TESObjectREFR
 {
     uint8_t pad0[0xe0];
-    void* me0;
+    TESBoundObject* me0;
     uint8_t pade8[0x10];
     Object2* pInventoryList;
 };
@@ -13978,6 +14003,7 @@ namespace BSContainer
     };
 }
 
+class TESForm;
 struct AddCalcedObjectToInventoryFunctor
 {
     BSContainer::ForEachResult operator()(const CALCED_OBJECT& object);
@@ -14143,12 +14169,13 @@ namespace ns_TESObjectREFR_GetCalcLevel {
 struct TESObjectREFR;
 struct Object2;
 
+class TESBoundObject;
 struct TESObjectREFR
 {
     bool pad0[0x1a];
     int8_t m1a; // +0x1a
     uint8_t pad1b[0xc5];
-    void* me0; // +0xe0
+    TESBoundObject* me0; // +0xe0
     TESObjectREFR(const TESObjectREFR& rhs_) : m1a((&rhs_.m1a)[0]) { memcpy(pad0, rhs_.pad0, sizeof(pad0)); memcpy(pad1b, (&rhs_.pad1b)[0], sizeof(pad1b)); }
     TESObjectREFR() {}
 };
@@ -14503,6 +14530,7 @@ struct OBJ_REFR
 };
 
 // src: PC_PDB_2019 0x1403fdfc0
+class BGSInventoryList;
 class TESObjectREFR
 {
 public:
@@ -14512,7 +14540,7 @@ public:
     char pad_0[0xc0];
     OBJ_REFR data;
     char pad_f0[8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
 };
 
 inline TESContainer* GetContainer(TESForm* form)
@@ -16441,10 +16469,11 @@ extern "C" void TESObjectREFR_QuickRelease_MagicItem(void* a, void* b, void* c, 
 
 // @f4 0x1404022e0
 namespace ns_TESObjectREFR_GetVATStarget {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     struct {
         uint32_t : 24;
         uint32_t destructible : 1;
@@ -16581,12 +16610,13 @@ public:
 class TESObjectCELL;
 
 // src: PC_PDB_2019 (BaseExtraList)
+class BSExtraData;
 class BaseExtraList
 {
 public:
     BSExtraData* GetExtraData(unsigned char aucType) const throw();
 
-    void* pHead;
+    BSExtraData* pHead;
     void* ppTail;
     void* pPresence;
 };
@@ -20612,6 +20642,7 @@ void TESObjectREFR_AttachEmbeddedWeapon(TESObjectREFR* reference, BoundObject* o
 void TESObjectREFR_DetachEmbeddedWeapon(TESObjectREFR* reference, BoundObject* object, Biped* biped);
 
 // A placed object in the world.  src: RTTI (the class owning this virtual function)
+class LOADED_REF_DATA;
 class TESObjectREFR : public ReferenceBase, public InventoryEventSink {
 public:
     virtual uint32_t ProcessEvent(const InventoryEvent& event, void* source);
@@ -20657,7 +20688,7 @@ public:
     uint64_t unkD8;
     uint64_t unkE0;
     uint64_t unkE8;
-    void* unkF0;
+    LOADED_REF_DATA* unkF0;
 };
 
 // Handles an inventory event: changes of kind 2 and 3 to a shown weapon update the reference through the two
@@ -21055,12 +21086,13 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     uint8_t pad0[0xf0];
     Object3* pLoadedData; // +0xf0
     uint8_t padf8[0x8];
-    void* m100; // +0x100
+    ExtraDataList* m100; // +0x100
 };
 
 struct Object2
@@ -21388,11 +21420,12 @@ public:
 
 class TESObjectREFR;
 
+class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
     TESForm* pObject;           // 0x00
-    void* spInstanceData;       // 0x08
+    TBO_InstanceData* spInstanceData;       // 0x08
 };
 
 class ExtraDismemberedLimbs
@@ -21814,10 +21847,11 @@ struct ReferencePosition
     float z;
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     const void* formVtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formId;
     uint64_t formRuntimeData;
@@ -21894,6 +21928,7 @@ struct Object7;
 struct Object8;
 struct NiMatrix3;
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     uint8_t pad0[0xc0];
@@ -21903,7 +21938,7 @@ struct TESObjectREFR
     int md4;
     int md8;
     uint8_t paddc[0x24];
-    void* m100;
+    ExtraDataList* m100;
 };
 
 struct Object2
@@ -22617,6 +22652,7 @@ extern FORM_ENUM_STRING formEnumString[];
 extern const char str_empty[];   // ""
 
 // src: PC_PDB_2019 (TESForm vtable slot 26 is GetFormDetailedString, slot 58 GetFormEditorID)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -22680,7 +22716,7 @@ public:
     virtual void VirtualSlot57();
     virtual const char* GetFormEditorID() const;
 
-    void* pSourceFiles;             // 08
+    TESFileArray* pSourceFiles;             // 08
     unsigned int iFormFlags;        // 10
     unsigned int iFormID;           // 14
     unsigned short sInGameFormFlags; // 18
@@ -24485,10 +24521,11 @@ extern "C" void TESObjectREFR_UpdateParentCell(Cls* self)
 
 // @f4 0x14040f520
 namespace ns_TESObjectREFR_IsDead {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     struct {
         uint32_t : 9;
         uint32_t editorDead : 1;
@@ -24688,12 +24725,14 @@ namespace DirectX {
 // DEG_360: 360 degrees (bss, runtime-initialized).
 extern const float DEG_360_TESObjectREFR;
 
+class TESFileArray;
+class TESObjectCELL;
 class TESObjectREFR {
 public:
     NiPoint3 GetDeltaForAngle(float afAngle);
 
     void* pUnknown00;
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     void* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
@@ -24715,7 +24754,7 @@ public:
     void* pUnknownA0;
     void* pUnknownA8;
     void* pUnknownB0;
-    void* pUnknownB8;
+    TESObjectCELL* pUnknownB8;
     OBJ_REFR data;    // +0xc0
 };
 
@@ -26870,10 +26909,11 @@ class NiNode;
 class NiTimeController;
 
 // src: reasoned from the initialized update data
+class NiCamera;
 struct NiUpdateData
 {
     float time;
-    void* updateContext;
+    NiCamera* updateContext;
     void* controllerContext;
     unsigned int flags;
 
@@ -27430,6 +27470,7 @@ struct hkRelArrayVertices {
     }
 };
 
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -27437,7 +27478,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 
     __forceinline const class hknpConvexShape* asConvexShape() const
     {

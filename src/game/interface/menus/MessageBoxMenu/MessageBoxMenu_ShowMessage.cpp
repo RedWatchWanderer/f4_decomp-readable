@@ -291,6 +291,7 @@ enum UI_MESSAGE_TYPE
 };
 
 // src: PC_PDB_2019 class MessageBoxData (size 0x68)
+class IMessageBoxCallback;
 class MessageBoxData
 {
 public:
@@ -302,7 +303,7 @@ public:
     BSTArray<BSString> kButtonText;        // 0x38
     uint32_t _WarningContext;              // 0x50
     uint32_t pad_54;                       // 0x54
-    void* pCallback;                       // 0x58
+    IMessageBoxCallback* pCallback;                       // 0x58
     UI_DEPTH_PRIORITY eMenuDepth;          // 0x60
     bool bModal;                           // 0x64
     bool bEnsureUnique;                    // 0x65

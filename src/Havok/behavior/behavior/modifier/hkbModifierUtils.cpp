@@ -31,13 +31,14 @@ public:
     hkbBehaviorGraph* m_behavior;
 };
 
+class hkbEventPayload;
 class hkbEventBase
 {
 public:
     hkbEventBase() {}
     hkbEventBase(const hkbEventBase& o) : m_id(o.m_id), m_payload(o.m_payload) {}
     int m_id;
-    void* m_payload;
+    hkbEventPayload* m_payload;
 };
 
 class hkbEvent : public hkbEventBase

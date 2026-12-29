@@ -1934,13 +1934,14 @@ class Form : public BSReferredObject
 };
 
 // What the player has equipped in one slot: the equipped form and the game setting that owns the slot.
+class EquippedItemData;
 class EquippedItem
 {
 public:
 	Form* pForm;
 	void* pPad0[2];
 	SettingStub* pGameSetting;
-	void* pPad1;
+	EquippedItemData* pPad1;
 };
 
 // The scrap allocator keeps an eight-byte block header in front of the entries.
@@ -1951,10 +1952,11 @@ public:
 	EquippedItem items[1];
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-	void* pAllocated;
+	ScrapHeap* pAllocated;
 	BSScrapBlock* pBlock;
 	void* pPad;
 };

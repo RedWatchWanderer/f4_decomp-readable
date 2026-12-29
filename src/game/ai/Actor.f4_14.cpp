@@ -188,6 +188,7 @@ protected:
     FIGHT_REACTION CalculateFightReaction();
 };
 
+class HighProcessData;
 class AIProcess
 {
 public:
@@ -200,7 +201,7 @@ public:
     int QProcessLevel() const { return cProcessLevel; }
 
     char cPad00[0x10];
-    void* pHigh;                // 10
+    HighProcessData* pHigh;                // 10
     char cPad18[0xdf - 0x18];
     unsigned char cProcessLevel;    // df
 };

@@ -72,12 +72,13 @@ public:
     unsigned char unknown014[0xC];
 };
 
+class TESConditionItem;
 class TESCondition
 {
 public:
     void ClearAllConditionItems();
 
-    void* head;                          // src: CommonLibF4 TESCondition.h
+    TESConditionItem* head;                          // src: CommonLibF4 TESCondition.h
 };
 
 class BGSStoryManagerNodeBase;

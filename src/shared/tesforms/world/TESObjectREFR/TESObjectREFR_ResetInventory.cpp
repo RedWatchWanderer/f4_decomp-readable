@@ -154,12 +154,14 @@ template <class T> struct BSTSmartPointer {
   T *ptr;
   T *operator->() const { return ptr; }
 };
+class TESObjectCELL;
+class LOADED_REF_DATA;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceBases[0x88];
-  void *pParentCell;
+  TESObjectCELL* pParentCell;
   OBJ_REFR data;
-  void *pLoadedData;
+  LOADED_REF_DATA* pLoadedData;
   BGSInventoryList *pInventoryList;
   BSTSmartPointer<ExtraDataList> spExtraList;
   struct Methods {

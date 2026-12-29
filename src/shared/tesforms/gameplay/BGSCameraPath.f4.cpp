@@ -30,9 +30,10 @@ public:
     char storage[12];
     unsigned size;
 };
+class TESConditionItem;
 class TESCondition {
 public:
-    void* head;
+    TESConditionItem* head;
     ~TESCondition();
 };
 class BGSCameraShot;
@@ -354,9 +355,10 @@ void BGSCameraPath::FixNextPaths(NiFormArray *apArray) {
 
 // @f4 0x1404a0420
 namespace ns_BGSCameraPath_GetCameraPathToPlay {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *scrapHeap;
+  ScrapHeap* scrapHeap;
   void *data;
   unsigned capacity;
 };

@@ -37,6 +37,9 @@ struct BSSpinLock_BSReadWriteLock_ctor : BSSpinLock
     BSSpinLock_BSReadWriteLock_ctor() throw();
 };
 
+class BSPathingRequest;
+class BSPathingSolution;
+class IMovementControllerRegisterInterface;
 class MovementAgentPathFollowerVirtual : public MovementAgent, public IMovementPlannerAgent,
     public IMovementPathManagerAgent, public IMovementQueryPathFollowing, public IMovementSetPathFollowing { // src: named vtables
 public:
@@ -50,9 +53,9 @@ public:
 private:
     BSSpinLock_BSReadWriteLock_ctor lock;
     uint32_t eState;
-    void* spRequest_pPtr;
-    void* spPath_pPtr;
-    void* pRegisterInterface;
+    BSPathingRequest* spRequest_pPtr;
+    BSPathingSolution* spPath_pPtr;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
 MovementAgentPathFollowerVirtual::MovementAgentPathFollowerVirtual() throw()
@@ -367,6 +370,9 @@ public:
 
 
 
+class BSPathingRequest;
+class BSPathingSolution;
+class IMovementControllerRegisterInterface;
 class MovementAgentPathFollowerVirtual : public MovementAgent, public IMovementPlannerAgent,
     public IMovementPathManagerAgent, public IMovementQueryPathFollowing, public IMovementSetPathFollowing {
 public:
@@ -384,9 +390,9 @@ private:
 
     BSSpinLock lock;
     uint32_t eState;
-    void* spRequest;
-    void* spPath;
-    void* pRegisterInterface;
+    BSPathingRequest* spRequest;
+    BSPathingSolution* spPath;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
 // src: PC_PDB_2019 0x142542a90
@@ -472,13 +478,14 @@ struct IMovementPathManagerAgent : IPipelineStageInterface
 
 
 
+class IMovementControllerRegisterInterface;
 struct MovementAgentPathFollowerVirtual : MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing
 {
     BSReadWriteLock Lock;
     uint32_t eState;
     BSTSmartPointer<BSPathingRequest> spRequest;
     BSTSmartPointer<BSPathingSolution> spPath;
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 
     virtual void SetNewPath(const BSTSmartPointer<BSPathingRequest>* aspRequest, const BSTSmartPointer<BSPathingSolution>* aspSolution) override;
 };

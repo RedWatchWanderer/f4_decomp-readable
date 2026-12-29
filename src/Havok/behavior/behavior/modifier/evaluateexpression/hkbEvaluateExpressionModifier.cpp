@@ -618,6 +618,7 @@ class hkbContext;
 struct hkbNodeInternalStateInfo;
 
 // src: PC_PDB_2019 (class name)
+class hkbCompiledExpressionSet;
 class hkbEvaluateExpressionModifier {
 public:
     struct InternalExpressionData {
@@ -630,7 +631,7 @@ public:
 
     uint8_t unk08[0x58 - 0x08];
     hkRefPtr<hkbExpressionDataArray> m_expressions;
-    void* m_compiledExpressionSet;
+    hkbCompiledExpressionSet* m_compiledExpressionSet;
     hkArray<InternalExpressionData> m_internalExpressionsData;
 };
 

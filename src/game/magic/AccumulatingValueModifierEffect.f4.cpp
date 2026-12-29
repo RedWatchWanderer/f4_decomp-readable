@@ -212,13 +212,16 @@ public:
     T* pObject;
 };
 
+class TESFileArray;
+class TESBoundObject;
+class TESEffectShader;
 class EffectSetting
 {
 public:
     int GetArchetype() const { return iArchetype; }
 
     void* pVtable;                        // 000
-    void* pSourceFiles;                   // 008
+    TESFileArray* pSourceFiles;                   // 008
     unsigned int uiFormFlags;             // 010
     unsigned int uiFormID;                // 014
     unsigned short sInGameFormFlags;      // 018
@@ -226,7 +229,7 @@ public:
     void* pFullNameVtable;                // 020
     const char* pFullName;                // 028
     void* pMenuDisplayVtable;             // 030
-    void* pMenuDisplayObject;             // 038
+    TESBoundObject* pMenuDisplayObject;             // 038
     void* pKeywordFormVtable;             // 040
     void* pKeywords;                      // 048
     unsigned int uiNumKeywords;           // 050
@@ -241,7 +244,7 @@ public:
     void* pLight;                         // 090
     float fTaperWeight;                   // 098
     void* pHitShader;                     // 0a0
-    void* pEnchantShader;                 // 0a8
+    TESEffectShader* pEnchantShader;                 // 0a8
     unsigned int uiMinimumSkill;          // 0b0
     unsigned int uiSpellmakingArea;       // 0b4
     float fSpellmakingChargeTime;         // 0b8
@@ -279,6 +282,8 @@ public:
     Actor* GetTargetAsActor();
 };
 
+class NiNode;
+class MagicItem;
 class ActiveEffect
 {
 public:
@@ -292,20 +297,20 @@ public:
 
     volatile long uiRefCount;           // 08
     void* pCasterHandle;                // 10
-    void* pSourceNode;                  // 18
+    ActiveEffect* pSourceNode;                  // 18
     void* pSpell;                       // 20
     void* pEffect;                      // 28
     void* pSourceItem;                  // 30
     void* pHitEffects;                  // 38
-    void* pDisplacementSpell;           // 40
+    NiNode* pDisplacementSpell;           // 40
     float fElapsedSeconds;              // 48
     float fDuration;                    // 4c
     float fMagnitude;                   // 50
     unsigned int uiFlags;               // 54
     MagicTarget* pTarget;               // 58
-    void* pSourceEffect;                // 60
+    TESBoundObject* pSourceEffect;                // 60
     void* pCastingSource;               // 68
-    void* pUsageHistory;                // 70
+    MagicItem* pUsageHistory;                // 70
     void* pDisplacementEffect;          // 78
     float fTaperDuration;               // 80
     float fTaperWeight;                 // 84

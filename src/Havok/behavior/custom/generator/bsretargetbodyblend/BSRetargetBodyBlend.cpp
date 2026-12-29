@@ -40,6 +40,7 @@ public:
 };
 
 // A generator node.  src: PC_PDB_2019 (hkbGenerator)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode
 {
 public:
@@ -52,7 +53,7 @@ public:
     virtual ~hkbGenerator() {}
 
     hkbGeneratorPartitionInfo m_PartitionInfo;   // 0x50
-    void* m_pSomething78;                        // 0x78
+    hkbGeneratorSyncInfo* m_pSomething78;                        // 0x78
     char m_pad080[0x10];                         // 0x80
 };
 

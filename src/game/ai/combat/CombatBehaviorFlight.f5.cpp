@@ -1015,9 +1015,10 @@ class PathingRequest {
         start.uiClientData = saved;
     }
 };
+class TESIdleForm;
 class PathingRequestFly : public PathingRequest {
     unsigned hRef;
-    const void *pIdle;
+    const TESIdleForm* pIdle;
     float fIdleTargetSpeed, fHeightOffsetMin, fHeightOffsetMax;
     bool bUseHeightOffset;
 

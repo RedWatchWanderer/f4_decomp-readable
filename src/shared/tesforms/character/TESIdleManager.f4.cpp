@@ -98,10 +98,11 @@ IDLE_ANIM_ROOT::IDLE_ANIM_ROOT(const char* apBehaviorGraphName)
 
 // @f4 0x1405aa3b0
 namespace ns_TESIdleManager_InitLoadedIdles {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void *sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     bool GetInitialized() const { return (formFlags >> 3) & 1; }
@@ -201,15 +202,19 @@ struct ConditionCheckParams;
 struct TESConditionItem;
 
 
+class TESQuest;
+class BGSStoryEvent;
+class Actor;
+class BGSPackageDataList;
 struct ConditionCheckParams
 {
     ConditionCheckParams(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef, const TESForm* apForm);
     TESObjectREFR* pActionRef;					// 0x0
     TESObjectREFR* pTargetRef;					// 0x8
-    const void* pScopeQuest;					// 0x10
-    const void* pScopeEvent;					// 0x18
-    void* pScopeActor;							// 0x20
-    const void* pRunningPackageData;			// 0x28
+    const TESQuest* pScopeQuest;					// 0x10
+    const BGSStoryEvent* pScopeEvent;					// 0x18
+    Actor* pScopeActor;							// 0x20
+    const BGSPackageDataList* pRunningPackageData;			// 0x28
     void* pObjectTemplateItem;					// 0x30
     const TESForm* pExtraForms[5];				// 0x38
     uint32_t uiExtraFormCount;					// 0x60

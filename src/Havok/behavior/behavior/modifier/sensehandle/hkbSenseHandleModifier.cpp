@@ -176,11 +176,13 @@ struct hkRefPtr {
     }
 };
 
+class hkLocalFrame;
+class hkbCharacter;
 struct hkbSenseHandleModifier {
     uint8_t unk00[0x68];
-    void* u68;
+    hkLocalFrame* u68;
     hkRefPtr p70;
-    void* u78;
+    hkbCharacter* u78;
     int16_t u80;
     uint8_t unk82[0x2E];
     hkRefPtr pB0;

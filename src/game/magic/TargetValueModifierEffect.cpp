@@ -147,10 +147,11 @@ extern const DispatchTable RallyEffect_vftable;
 extern const DispatchTable CalmEffect_vftable;
 extern const DispatchTable FrenzyEffect_vftable;
 extern const DispatchTable BanishEffect_vftable;
+class ActorValueInfo;
 struct ValueModifierEffect {
   const DispatchTable *dispatch;
   unsigned char activeEffectState[0x90];
-  void *actorValue;
+  ActorValueInfo* actorValue;
   float value;
   static void *operator new(size_t size) {
     return AllocateDefaultAlignedBytes(size);
@@ -1118,12 +1119,13 @@ public:
     uint8_t pad30[0xE0];
 };
 
+class CombatController;
 class Actor : public TESObjectREFR {
 public:
     void RemoveFleeTarget(TESObjectREFR* apTarget);
 
     uint8_t pad110[0x218];
-    void* currentProcess;
+    CombatController* currentProcess;
 };
 
 class CombatManager {

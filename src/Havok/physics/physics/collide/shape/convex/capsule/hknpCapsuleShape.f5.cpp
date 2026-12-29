@@ -39,13 +39,14 @@ public:
     static void octahedronToNormal(const hkVector4f &, hkVector4f &);
 };
 
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     hkUint16 m_flags;
     hkUint8 m_numShapeKeyBits, m_dispatchType;
     hkReal m_convexRadius;
     hkUlong m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     struct BuildSurfaceGeometryConfig;
 };
 struct ShapeRelativeArray { hkUint16 m_size, m_offset; };

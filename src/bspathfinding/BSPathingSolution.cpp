@@ -247,10 +247,11 @@ void BSPathingStream_Trait_Write_BSVirtualPathingNode(SaveWriter* writer, void* 
 void BSTArrayBase_ctor(BSTArrayBase*) throw();
 void BSTArrayBase_dtor(BSTArrayBase*) throw();
 
+class ScrapHeap;
 struct BSScrapArrayAllocator
 {
     void Deallocate() throw();
-    void* heap;
+    ScrapHeap* heap;
     Entry* data;
     uint32_t capacity;
 };
@@ -1215,10 +1216,11 @@ template bool BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112> >::
 // @f4 0x1424a1270
 namespace ns_BSPathingSolution_FindPointOnPathImpl_BSPathingSpline {
 
+class MovementMessage;
 class BSPathingNode {
 public:
     BSPathingLocation Location;
-    void* spActionAtNode;
+    MovementMessage* spActionAtNode;
     NiPoint3 Tangent;
 };
 static_assert(sizeof(BSPathingNode) == 0x48, "BSPathingNode must be 0x48");
@@ -1424,10 +1426,11 @@ bool BSPathingSolution::FindPointOnPathImpl<BSPathingSpline::SqrLengthFromPointF
 // @f4 0x1424a16b0
 namespace ns_BSPathingSolution_FindPointOnPathImpl_SqrLengthFromVerticalSegmentFunctor {
 
+class MovementMessage;
 class BSPathingNode {
 public:
     BSPathingLocation Location;
-    void* spActionAtNode;
+    MovementMessage* spActionAtNode;
     NiPoint3 Tangent;
 };
 static_assert(sizeof(BSPathingNode) == 0x48, "BSPathingNode must be 0x48");

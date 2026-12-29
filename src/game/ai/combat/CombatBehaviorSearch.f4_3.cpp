@@ -231,9 +231,10 @@ public:
     virtual void Update();
     virtual void Queue();
 };
+class CombatNavmeshSearch;
 class CombatPathingGoalPolicyFindCover {
 public:
-    void *pReserved;
+    CombatNavmeshSearch* pReserved;
     NiPointer<CombatCoverSearch> spCoverSearch;
     CombatPathingGoalPolicyFindCover(CombatCoverSearch *s) : pReserved(0), spCoverSearch(s) {}
 };

@@ -78,6 +78,7 @@ extern "C" void TESRegionData_ctor_2(void* self);
 extern "C" void* TESRegionObjectList_Copy(void* self, uint32_t flags);
 extern "C" void* TESRegionDataObjects_vftable;
 
+class TESRegionObjectList;
 struct TESRegionDataObjects {
     void* vtable;
     uint64_t unk08;
@@ -107,6 +108,7 @@ struct Source {
     uint8_t flag18;
 };
 
+class TESRegionObjectList;
 class TESRegionDataObjects {
 public:
     virtual ~TESRegionDataObjects() {}

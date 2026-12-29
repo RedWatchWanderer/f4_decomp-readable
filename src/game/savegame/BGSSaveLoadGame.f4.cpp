@@ -49,10 +49,11 @@ struct FormMethods {
   void *referenceMethods[30];
   TESObjectREFR *(*AsReference)(TESForm *);
 };
+class TESFileArray;
 class TESForm {
 public:
   FormMethods *methods;
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags, formID;
   bool HasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
 };
@@ -1192,12 +1193,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();         // 00
 
-    void* sourceFiles;          // 08
+    TESFileArray* sourceFiles;          // 08
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -1377,10 +1379,11 @@ struct TESFormVTable {
     void (*formMethods[0x33])();
     TESObjectREFR* (*IsReference)(TESForm*);
 };
+class TESFileArray;
 class TESForm {
 public:
     const TESFormVTable* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned iFormFlags, iFormID;
     unsigned short sInGameFormFlags;
     unsigned char cFormType;

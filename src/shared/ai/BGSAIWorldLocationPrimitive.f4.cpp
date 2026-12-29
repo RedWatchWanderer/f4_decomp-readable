@@ -229,13 +229,14 @@ public:
 };
 
 // A shape used for AI locations.  src: PC_PDB_2019 BGSPrimitive
+class BSFadeNode;
 class BGSPrimitive {
 public:
     virtual ~BGSPrimitive();
 
     int eType;
     NiPoint3 Radii;
-    void* spNode;
+    BSFadeNode* spNode;
 };
 
 // A location the AI can be sent to.  src: PC_PDB_2019 IAIWorldLocation (vtable slots from BGSAIWorldLocationPrimitive's vtable)
@@ -376,6 +377,7 @@ private:
 // src: PC_PDB_2019 (BGSAIWorldLocationPrimitive: the members hRef, pPrim and Point. Its base class
 // BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>, which owns the virtual table pointer, is folded in)
 // src: RTTI (Clone in virtual slot 1, RecycleChildren in slot 2, GetRefDistanceSqFrom in slot 4)
+class BGSPrimitive;
 class BGSAIWorldLocationPrimitive
 {
 public:
@@ -388,7 +390,7 @@ public:
     virtual float GetRefDistanceSqFrom(TESObjectREFR* apThatRef) const; // 04
 
     BSPointerHandle<TESObjectREFR> hRef;    // 08  the reference that carries the primitive
-    void* pPrim;                            // 10  BGSPrimitive*
+    BGSPrimitive* pPrim;                            // 10  BGSPrimitive*
     NiPoint3 Point;                         // 18  the primitive's position
 };
 
@@ -753,13 +755,14 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 
 // A shape used for AI locations.  src: PC_PDB_2019 BGSPrimitive
+class BSFadeNode;
 class BGSPrimitive {
 public:
     virtual ~BGSPrimitive();
 
     int eType;
     NiPoint3 Radii;
-    void* spNode;
+    BSFadeNode* spNode;
 };
 
 class TESWorldSpace;
@@ -985,13 +988,14 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 
 // A shape used for AI locations.  src: PC_PDB_2019 BGSPrimitive
+class BSFadeNode;
 class BGSPrimitive {
 public:
     virtual ~BGSPrimitive();
 
     int eType;
     NiPoint3 Radii;
-    void* spNode;
+    BSFadeNode* spNode;
 };
 
 class TESWorldSpace;
@@ -1042,6 +1046,7 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; IsHeadingMarker in virtual slot 1E)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -1058,7 +1063,7 @@ public:
     // turns to face its direction)
     bool IsOrientMarker() const { return IsHeadingMarker() || formType == 0x31; }
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -1314,13 +1319,14 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
 
 // A shape used for AI locations.  src: PC_PDB_2019 BGSPrimitive
+class BSFadeNode;
 class BGSPrimitive {
 public:
     virtual ~BGSPrimitive();
 
     int eType;
     NiPoint3 Radii;
-    void* spNode;
+    BSFadeNode* spNode;
 };
 
 class TESWorldSpace;

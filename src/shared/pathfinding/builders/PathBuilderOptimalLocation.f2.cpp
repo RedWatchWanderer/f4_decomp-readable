@@ -96,9 +96,10 @@ struct BSFastNavmeshEdgeHandle {
     char data[0x18];
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 };

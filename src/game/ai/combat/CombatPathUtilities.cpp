@@ -775,9 +775,10 @@ inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     RefManager;
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *pAllocator;
+  ScrapHeap* pAllocator;
   void *data;
   unsigned int capacity;
 };
@@ -2352,7 +2353,7 @@ public:
     CombatPathController() : pad10(0) {}
     virtual ~CombatPathController() throw();
 
-    void* pad10;            // 0x10
+    CombatPathController* pad10;            // 0x10
 };
 
 class CombatAimController;
@@ -4224,10 +4225,11 @@ public:
     Cost kCost;                        // 0x30
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* pAllocator;                  // 0x00
+    ScrapHeap* pAllocator;                  // 0x00
     void* pBuffer;                     // 0x08
     uint32_t uiBufferSize;             // 0x10
 };
@@ -21482,18 +21484,19 @@ inline GoalArray::GoalArray() {
     BSTArrayBase_ctor(&base);
 }
 
+class BSPathingSolution;
 class CombatPathingGoalPolicyFollow {
 public:
     CombatPathingGoalPolicyFollow() : pSearch(0), f28(0), f30(0), f50(-1), TargetPath_spPath_pPtr(0), TargetPath_fPosition(0) {}
     void Setup(CombatNavmeshSearch* search);
 
-    void* pSearch;
+    CombatNavmeshSearch* pSearch;
     uint8_t pad08[0x20];
     void* f28;
     void* f30;
     GoalArray arr;
     int64_t f50;
-    void* TargetPath_spPath_pPtr;
+    BSPathingSolution* TargetPath_spPath_pPtr;
     uint32_t TargetPath_fPosition;
     uint32_t pad64;
 };
@@ -21503,8 +21506,8 @@ public:
     CombatPathingSearchPolicyStandard() : pSearch(0), pRequest(0), f10(0), f12(1), bCanFloat(0) {}
     void Setup(CombatNavmeshSearch* search);
 
-    void* pSearch;
-    void* pRequest;
+    CombatNavmeshSearch* pSearch;
+    CombatPathingRequest* pRequest;
     uint16_t f10;
     uint16_t f12;
     uint8_t bCanFloat;
@@ -21869,9 +21872,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -21923,9 +21927,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -22029,9 +22034,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 

@@ -450,9 +450,10 @@ namespace ns_hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive {
 
 struct hknpMotionIdDiscriminant;
 // layout read off the listing (stride 0x60): the motion id at +0x0c, the body flags at +0x18
+class hknpShape;
 class hknpBodyCinfo {
 public:
-  const void *m_shape;            // 0x00
+  const hknpShape* m_shape;            // 0x00
   hkUint32 m_reservedBodyId;      // 0x08
   hknpMotionId m_motionId;        // 0x0c
   hkUint8 m_qualityId;            // 0x10

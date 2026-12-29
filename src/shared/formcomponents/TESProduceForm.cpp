@@ -296,10 +296,11 @@ public:
     virtual NiNode *IsNode();
 };
 
+class NiCamera;
 class NiUpdateData {
 public:
     float fTime;
-    void *pCamera;
+    NiCamera* pCamera;
     void *pCallback;
     unsigned int uiFlags;
     NiUpdateData() : fTime(0.0f), pCamera(0), pCallback(0), uiFlags(0) {}

@@ -92,6 +92,8 @@ namespace ns_hknpExternMeshShape_dtor {
 struct hknpExternMeshShape;
 struct Object2;
 
+class hknpExternMeshShapeGeometry;
+class hknpExternMeshShapeData;
 struct hknpExternMeshShape
 {
     ~hknpExternMeshShape();
@@ -99,8 +101,8 @@ struct hknpExternMeshShape
     uint8_t pad8[0x28];
     unsigned char m30; // +0x30
     uint8_t pad31[0x2f];
-    void* m_geometry; // +0x60
-    void* m_boundingVolumeData; // +0x68
+    hknpExternMeshShapeGeometry* m_geometry; // +0x60
+    hknpExternMeshShapeData* m_boundingVolumeData; // +0x68
 };
 
 struct Object2

@@ -169,10 +169,11 @@ struct DrawText {
   virtual void Release();
   virtual void SetText(const char *, size_t);
 };
+class NiNode;
 struct DebugTextData {
   float fX, fY;
   int iJustify;
-  void *spNode;
+  NiNode* spNode;
   char pText[16];
   float fDie;
   NiColorA Color;

@@ -461,10 +461,11 @@ public:
 	hkArray<Plane, hkContainerHeapAllocator> m_planes;
 };
 
+class hkcdPlanarEntityDebugger;
 class hkcdPlanarEntity : public hkReferencedObject
 {
 public:
-	void* m_debugger;
+	hkcdPlanarEntityDebugger* m_debugger;
 };
 
 class hkcdVertexGeometry : public hkcdPlanarEntity

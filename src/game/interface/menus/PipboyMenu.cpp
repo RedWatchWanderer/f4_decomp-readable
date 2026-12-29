@@ -108,6 +108,7 @@ struct Object2
     unsigned int m8;
 };
 
+class BSGFxShaderFXTarget;
 struct PipboyMenu
 {
     void* __restrict m0;
@@ -126,7 +127,7 @@ struct PipboyMenu
     char pad71[0x7];
     unsigned int ShaderFXObjectsA_iAllocSize;
     uint8_t pad7c[0xc];
-    void* pFilterHolder__Myptr;
+    BSGFxShaderFXTarget* pFilterHolder__Myptr;
     uint8_t pad90[0x50];
     void* me0;
     void* me8;

@@ -72,11 +72,12 @@ void hkxAttributeGroup_dtor(void* apGroup);
 void hkxAttributeGroup_operator_assign(void* apDest, const void* apSource);
 }
 
+class hkxAttribute;
 class hkxAttributeGroup
 {
 public:
     void* mName;                        // 0x00 (a string pointer)
-    void* mAttributes;                  // 0x08
+    hkxAttribute* mAttributes;                  // 0x08
     int mCount;                         // 0x10
     int mFlags;                         // 0x14
 

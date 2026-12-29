@@ -2040,6 +2040,7 @@ extern "C" float fCombatDetectionSuspectedDistanceLimit_uValue_str;
 
 
 
+class TESForm;
 class BGSWorldLocation
 {
 public:
@@ -2053,7 +2054,7 @@ public:
 
     NiPoint3 kPos;
     uint32_t uiPad0C;
-    void* pCell;
+    TESForm* pCell;
 };
 
 template <uint32_t T_BITS, uint32_t T_AGE_BITS>
@@ -3170,12 +3171,13 @@ public:
 };
 
 // Only the members this function needs. No virtual function of TESForm is called here.
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* pSourceFiles;               // +08 name guessed
+    TESFileArray* pSourceFiles;               // +08 name guessed
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags;  // +18

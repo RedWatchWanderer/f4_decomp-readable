@@ -138,11 +138,12 @@ static inline float Value(Actor &actor, ActorValueInfo *info) { return actor.Get
 
 static inline bool TestFlag(unsigned flags, unsigned bit) { return ((flags >> bit) & 1) != 0; }
 
+class DialogueItem;
 struct HighProcessData {
   char state[0x3e4];
   float alertTime;
   char dialogue[0x50];
-  void *greeting;
+  DialogueItem* greeting;
   char headTracking[0x133];
   bool alerted;
 };

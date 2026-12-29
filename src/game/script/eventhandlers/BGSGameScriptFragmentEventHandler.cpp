@@ -628,10 +628,11 @@ private:
 }   // namespace BSScript
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* pScrapHeap;          // 00
+    ScrapHeap* pScrapHeap;          // 00
     void* pData;               // 08
     unsigned int uiCapacity;   // 10
 };

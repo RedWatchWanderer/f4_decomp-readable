@@ -32,12 +32,13 @@ public:
     char m_pad[0x50];
 };
 
+class hkbHandle;
 class hkbGetHandleOnBoneModifier : public hkbNode {
 public:
     hkbGetHandleOnBoneModifier();
 
     Flag m_flag;                    // +0x50
-    void* m_handleOut;              // +0x58
+    hkbHandle* m_handleOut;              // +0x58
     void* m_localFrameName;         // +0x60
     short m_ragdollBoneIndex;       // +0x68
     short m_animationBoneIndex;     // +0x6a

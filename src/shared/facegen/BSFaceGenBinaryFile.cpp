@@ -163,13 +163,14 @@ public:
     }
 };
 
+class _iobuf;
 class FutBinaryFileC
 {
 public:
     virtual ~FutBinaryFileC();
     std::string fileName;
     std::string fileId;
-    void* pFile;
+    _iobuf* pFile;
 };
 
 class BSResourceFaceGenBinaryFile : public FutBinaryFileC
@@ -204,6 +205,7 @@ struct Str
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(Str* dst, const void* src, uint64_t off, uint64_t count);
 void futSetLastError(int code, Str* s);
 
+class BSResourceNiBinaryStream;
 class BSResourceFaceGenBinaryFile
 {
 public:
@@ -220,7 +222,7 @@ public:
     virtual void Fail();
 
     char fileName[0x50 - 0x8];   // 0x08
-    void* handle;       // 0x50
+    BSResourceNiBinaryStream* handle;       // 0x50
 };
 
 bool BSResourceFaceGenBinaryFile::readHeader(void* buffer, uint32_t a, uint32_t b)
@@ -619,10 +621,11 @@ namespace ns_BSResourceFaceGenBinaryFile_dtor {
 extern "C" void* BSResourceFaceGenBinaryFile_vftable;
 extern "C" void FutBinaryFileC_dtor(void* self);
 
+class BSResourceNiBinaryStream;
 struct BSResourceFaceGenBinaryFile {
     void* vtable;
     uint8_t unk08[0x48];
-    void* ptr50;
+    BSResourceNiBinaryStream* ptr50;
 };
 
 extern "C" void BSResourceFaceGenBinaryFile_dtor(BSResourceFaceGenBinaryFile* self)
@@ -720,6 +723,7 @@ struct ReleasedResource {
     virtual void Release(int) = 0;
 };
 
+class _iobuf;
 struct BSResourceFaceGenBinaryFile {
     virtual void vfn0();
     void* unk08;
@@ -730,7 +734,7 @@ struct BSResourceFaceGenBinaryFile {
     void* unk30;
     void* fileId__Mysize;
     void* fileId__Myres;
-    void* fptr;
+    _iobuf* fptr;
     ReleasedResource* resource;
 
     BSResourceFaceGenBinaryFile(int flags);

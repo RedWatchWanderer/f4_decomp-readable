@@ -58,13 +58,14 @@ struct BSReadWriteLock {
 class TESPackage;
 
 // The package an actor runs, and its state.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class ActorPackageData;
 class ActorPackage {
 public:
     ActorPackage();
 
     BSReadWriteLock lock;
     TESPackage* package;
-    void* target;
+    ActorPackageData* target;
     uint32_t state;
     int32_t index;
     float startTime;

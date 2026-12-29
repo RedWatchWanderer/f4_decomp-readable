@@ -256,7 +256,7 @@ public:
 class hknpConstraintManager
 {
 public:
-    void* m_world;
+    hknpWorld* m_world;
     hknpConstraint* m_constraints;
     hkUint8 m_data0[0x20 - 0x10];
     int m_numConstraints;
@@ -290,6 +290,7 @@ public:
     hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
+class hknpCommandGrid;
 class __declspec(align(16)) hknpSimulationThreadContext
 {
 public:
@@ -300,15 +301,16 @@ public:
     hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
     hkUint8 m_data1[0x3a0 - 0x288];
     hkBlockStreamCommandWriter* m_commandWriter;
-    void* m_commandGrid;
+    hknpCommandGrid* m_commandGrid;
     hkBlockStreamBase::LinkedRange m_currentGridEntryRange;
     int m_currentGridEntryDebug;
 };
 
+class hkTaskGraph;
 class hknpSimulationContext
 {
 public:
-    void* m_taskGraph;
+    hkTaskGraph* m_taskGraph;
     int m_numCpuThreads;
     int m_numSpuThreads;
     hknpSimulationThreadContext m_threadContexts[12];

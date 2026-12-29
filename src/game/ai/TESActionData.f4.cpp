@@ -15,15 +15,17 @@ public:
     BSFixedString& operator=(const BSFixedString&);
     const char* text;
 };
+class TESObjectREFR;
+class BGSAction;
 class ActionInput {
 public:
     virtual ~ActionInput();
 protected:
     void CopyTo(ActionInput&) const;
 public:
-    void* source;
-    void* target;
-    void* action;
+    TESObjectREFR* source;
+    TESObjectREFR* target;
+    BGSAction* action;
     uint64_t priority;
 };
 class TESIdleForm;

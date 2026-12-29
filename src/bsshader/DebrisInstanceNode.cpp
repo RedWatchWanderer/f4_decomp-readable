@@ -192,11 +192,12 @@ void RenderObject::NVFlex_DebrisInstanceNode_UpdateDownwardPass(RenderUpdate* up
 
 // @f4 0x1428348d0
 namespace ns_NVFlex_DebrisInstanceNode_UpdateSelectedDownwardPass {
+class NiCamera;
 class NiUpdateData {
 public:
     float fTime;
     uint32_t pad04;
-    void* pCamera;
+    NiCamera* pCamera;
     uint32_t Flags;
     uint32_t RenderObjects;
     uint32_t FadeNodeDepth;
@@ -246,11 +247,12 @@ void DebrisInstanceNode::UpdateSelectedDownwardPass(NiUpdateData& data, uint32_t
 
 // @f4 0x142834920
 namespace ns_NVFlex_DebrisInstanceNode_UpdateRigidDownwardPass {
+class NiCamera;
 class NiUpdateData
 {
 public:
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     unsigned int Flags;
     unsigned int RenderObjects;
     unsigned int FadeNodeDepth;

@@ -467,10 +467,11 @@ struct BoneArrayCount
     uint32_t count;
 };
 
+class BSExtraData;
 struct ExtraCulledBone
 {
     const void* vtable;
-    void* next;
+    BSExtraData* next;
     uint16_t flags;
     uint8_t type;
     BoneArrayStorage storage;
@@ -1232,12 +1233,13 @@ public:
 };
 
 // The base and template a leveled actor was built from.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class TESActorBase;
 class ExtraLeveledCreature : public BSExtraData {
 public:
     ExtraLeveledCreature();
     ~ExtraLeveledCreature();
 
-    void* originalBase;
+    TESActorBase* originalBase;
     uint8_t templates[0x68];
 };
 
@@ -1388,6 +1390,7 @@ public:
 };
 
 // src: RTTI
+class TESObjectREFR;
 class ExtraAction : public BSExtraData
 {
 public:
@@ -1395,7 +1398,7 @@ public:
     virtual ~ExtraAction();
 
     uint8_t action;   // 18
-    void* actionRef;   // 20
+    TESObjectREFR* actionRef;   // 20
 };
 
 ExtraAction::ExtraAction(uint8_t action) : BSExtraData(0xd), action(action), actionRef(0)
@@ -1525,7 +1528,7 @@ public:
     uint32_t field24;
     uint32_t field28;
     uint32_t field2c;
-    void* location;
+    BGSLocation* location;
     ExtraStartingPosition(TESObjectREFR* refr);
     virtual ~ExtraStartingPosition() {}
 };
@@ -2170,6 +2173,7 @@ ExtraPackageStartLocation* ExtraPackageStartLocation_ctor_ExtraDataObjects(Extra
 
 // @f4 0x1400b89e0
 namespace ns_ExtraPackageStartLocation_ctor_TESWorldSpace {
+class TESForm;
 struct ExtraPackageStartLocation {
     virtual void vf();
     uint64_t unk08;
@@ -2211,12 +2215,13 @@ struct PackageStartLocation {
 };
 
 // Extra data holding where a package starts.  src: RTTI
+class BSExtraData;
 class ExtraPackageStartLocation {
 public:
     bool CompareImpl(const ExtraPackageStartLocation& other) const;
 
     void* vtable;
-    void* next;
+    BSExtraData* next;
     uint64_t unk10;
     PackageStartLocation start;
 };
@@ -2528,10 +2533,11 @@ namespace ns_ExtraPlayerCrimeList_dtor {
 struct MemoryManager;
 struct CrimeList;
 
+class BSExtraData;
 struct ExtraPlayerCrimeList
 {
     const void* vtable;
-    void* nextExtra;
+    BSExtraData* nextExtra;
     uint8_t extraType;
     uint32_t flags;
     CrimeList* crimes;
@@ -3626,9 +3632,10 @@ extern "C" char ExtraLinkedRef_vftable[];
 extern "C" void BSTArrayBase_ctor(void* pBase);
 
 // The extra linked-reference object.  src: RTTI (ExtraLinkedRef)
+class BSExtraData;
 struct ExtraLinkedRef {
     void* m_pVTable;          // +0x00
-    void* m_pField08;         // +0x08
+    BSExtraData* m_pField08;         // +0x08
     uint16_t m_uField10;      // +0x10
     uint8_t m_ucField12;      // +0x12
     uint8_t m_pad013[5];
@@ -5521,13 +5528,14 @@ public:
     BSExtraData* next;        // 0x08
 };
 
+class AlchemyItem;
 class ExtraPoison : public BSExtraData
 {
 public:
     virtual ~ExtraPoison() throw();
 
     char pad10[0x10];
-    void* poison;           // 0x20
+    AlchemyItem* poison;           // 0x20
 };
 
 ExtraPoison::~ExtraPoison() throw()
@@ -5846,6 +5854,7 @@ namespace ns_ExtraEmittanceSource_ctor {
 // src: RTTI vtable ??_7ExtraEmittanceSource@@6B@ = 0x142c535f0 in f4decomp_symbols.json
 extern "C" char ExtraEmittanceSource_vftable[];
 
+class TESForm;
 struct ExtraEmittanceSource {
     void*            vtbl;  // 0x00
     unsigned __int64 f08;   // 0x08
@@ -5856,7 +5865,7 @@ struct ExtraEmittanceSource {
     unsigned char    unk15; // 0x15
     unsigned char    unk16; // 0x16
     unsigned char    unk17; // 0x17
-    void*            f18;   // 0x18
+    TESForm*            f18;   // 0x18
 
 };
 
@@ -5911,6 +5920,7 @@ namespace ns_ExtraMultiBoundData_ctor {
 // src: RTTI vtable ??_7ExtraMultiBoundData@@6B@ = 0x142c53610 in f4decomp_symbols.json
 extern "C" char ExtraMultiBoundData_vftable[];
 
+class MultiBoundMarkerData;
 struct ExtraMultiBoundData {
     void*            vtbl;  // 0x00
     unsigned __int64 f08;   // 0x08
@@ -5921,7 +5931,7 @@ struct ExtraMultiBoundData {
     unsigned char    unk15; // 0x15
     unsigned char    unk16; // 0x16
     unsigned char    unk17; // 0x17
-    void*            f18;   // 0x18
+    MultiBoundMarkerData*            f18;   // 0x18
 
 };
 
@@ -5990,6 +6000,7 @@ namespace ns_ExtraMultiBoundRef_ctor {
 // src: RTTI vtable ??_7ExtraMultiBoundRef@@6B@ = 0x142c53630 in f4decomp_symbols.json
 extern "C" char ExtraMultiBoundRef_vftable[];
 
+class TESObjectREFR;
 struct ExtraMultiBoundRef {
     void*            vtbl;  // 0x00
     unsigned __int64 f08;   // 0x08
@@ -6000,7 +6011,7 @@ struct ExtraMultiBoundRef {
     unsigned char    unk15; // 0x15
     unsigned char    unk16; // 0x16
     unsigned char    unk17; // 0x17
-    void*            f18;   // 0x18
+    TESObjectREFR*            f18;   // 0x18
 
 };
 
@@ -6418,12 +6429,13 @@ public:
 };
 
 // The world space or cell an actor starts in.  src: RTTI
+class TESForm;
 class ExtraStartingWorldOrCell : public BSExtraData {
 public:
     ExtraStartingWorldOrCell();
     virtual ~ExtraStartingWorldOrCell();
 
-    void* startingWorldOrCell;
+    TESForm* startingWorldOrCell;
 };
 
 ExtraStartingWorldOrCell::ExtraStartingWorldOrCell() : BSExtraData(0x48), startingWorldOrCell(nullptr)
@@ -7538,12 +7550,13 @@ bool PatrolRefData_Compare(const void* data, const void* otherData);
 
 
 // src: RTTI (ExtraPatrolRefData); its field is named by its offset
+class PatrolRefData;
 class ExtraPatrolRefData : public BSExtraData
 {
 public:
     bool CompareImpl(const BSExtraData& compare) const;   // src: CommonLibF4 BSExtraData.h (BSExtraData slot 01; vtable from the f4decomp symbol map)
 
-    void* unknown018;   // 18
+    PatrolRefData* unknown018;   // 18
 };
 
 bool ExtraPatrolRefData::CompareImpl(const BSExtraData& compare) const
@@ -7566,10 +7579,11 @@ struct PatrolSrc_dd60 {
     uint32_t field14;
 };
 
+class BSExtraData;
 class ExtraPatrolRefInUseData {
 public:
     virtual ~ExtraPatrolRefInUseData();
-    void* unk08;
+    BSExtraData* unk08;
     uint16_t unk10;
     uint8_t type12;
     uint32_t unk14;
@@ -7886,10 +7900,11 @@ bool ExtraPortalRefData::CompareImpl(const BSExtraData& arCompare) const
 
 // @f4 0x1400bdf50
 namespace ns_ExtraRoomRefData_ctor_ExtraDataObjects {
+class BSExtraData;
 class ExtraRoomRefData {
 public:
     virtual ~ExtraRoomRefData();
-    void* unk08;
+    BSExtraData* unk08;
     uint16_t unk10;
     uint8_t type12;
     uint64_t field18;
@@ -7908,10 +7923,11 @@ ExtraRoomRefData* ExtraRoomRefData_ctor_ExtraDataObjects(ExtraRoomRefData* self)
 
 // @f4 0x1400bdf80
 namespace ns_ExtraRoomRefData_ctor_RoomRefData {
+class BSExtraData;
 class ExtraRoomRefData {
 public:
     virtual ~ExtraRoomRefData();
-    void* unk08;
+    BSExtraData* unk08;
     uint16_t unk10;
     uint8_t type12;
     uint64_t field18;
@@ -8550,10 +8566,11 @@ void ExtraSayToTopicInfo_SetVoiceDone(unsigned char* owner, unsigned char value)
 
 // @f4 0x1400bea90
 namespace ns_ExtraIgnoredBySandbox_ctor {
+class BSExtraData;
 class ExtraIgnoredBySandbox {
 public:
     virtual ~ExtraIgnoredBySandbox();
-    void* unk08;
+    BSExtraData* unk08;
     uint16_t unk10;
     uint8_t type12;
 };
@@ -9042,8 +9059,9 @@ struct AutoReadLock {
     }
 };
 
+class TESQuest;
 struct BGSRefAliasInstanceData {
-    void* pQuest;
+    TESQuest* pQuest;
     BGSBaseAlias* pAlias;
     void* pExtra;
 };
@@ -9673,8 +9691,9 @@ public:
     bool IsEssential() const { return (uiFlags & 0x40) != 0; }
 };
 
+class TESQuest;
 struct BGSRefAliasInstanceData {
-    void* pQuest;
+    TESQuest* pQuest;
     const BGSBaseAlias* pAlias;
     void* pInstancedPackages;
 };
@@ -11924,10 +11943,11 @@ void ExtraFlagsRecord::ExtraFlags_SaveGame(SaveBuffer& buffer)
 
 // @f4 0x1400c26e0
 namespace ns_ExtraRefrPath_ctor {
+class BSExtraData;
 class ExtraRefrPath {
 public:
     virtual ~ExtraRefrPath();
-    void* unk08;
+    BSExtraData* unk08;
     uint16_t unk10;
     uint8_t type12;
     uint32_t unk14;
@@ -12217,9 +12237,10 @@ struct Functor {
     void* allocator;
 };
 
+class BSExtraData;
 struct ExtraInteraction {
     void* vtable;
-    void* field8;
+    BSExtraData* field8;
     uint16_t field10;
     uint8_t field12;
     uint8_t pad13[5];
@@ -12549,10 +12570,11 @@ bool ExtraWaterData::CompareImpl(const BSExtraData& arCompare) const
 namespace ns_ExtraGroupConstraint_ctor_ExtraDataObjects {
 struct ExtraGroupConstraint;
 
+class BSExtraData;
 struct ExtraGroupConstraint
 {
     void* m0; // +0x0
-    void* m8; // +0x8
+    BSExtraData* m8; // +0x8
     unsigned short m10; // +0x10
     unsigned char m12; // +0x12
     uint8_t pad13[0x5];
@@ -12951,6 +12973,7 @@ public:
 };
 
 // The base of every form.  src: RTTI (TESForm), modding community (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -12958,7 +12981,7 @@ public:
     // src: f4decomp_symbols.json (TESForm::GetFormByNumericID)
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -14296,6 +14319,7 @@ struct ObjectRefHandle {
 };
 
 // The power armor frame a reference belongs to.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class TESRace;
 class ExtraPowerArmor : public BSExtraData {
 public:
     ExtraPowerArmor();
@@ -14303,7 +14327,7 @@ public:
 
     ObjectRefHandle frame;
     int32_t index;
-    void* data;
+    TESRace* data;
     bool loaded;
     bool enabled;
 };

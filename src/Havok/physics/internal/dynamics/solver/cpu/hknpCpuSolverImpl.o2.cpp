@@ -151,6 +151,7 @@ class hknpCsAbstractJacGrid {
         return reinterpret_cast<const hknpCsJacRange *>(m_ranges + index * m_stride);
     }
 };
+class hknpConstraint;
 class hknpSolverStepInfo {
   public:
     char m_simulationState[0x28];
@@ -159,7 +160,7 @@ class hknpSolverStepInfo {
     hkPadSpu<hknpIdxRange *> m_motionGridEntriesStart;
     char m_motionData[24];
     hkPadSpu<hknpSolverVelocity *> m_solverVelocities;
-    const void *m_constraints;
+    const hknpConstraint* m_constraints;
     hkPadSpu<hknpCsAbstractJacGrid *> m_jacGrids[3];
 };
 class hkBlockStreamCommandWriter {

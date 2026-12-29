@@ -533,10 +533,11 @@ uint32_t Find(const BSTArray<T, Allocator>& arArray, const Value& arValue, uint3
 }
 
 // src: PC_PDB_2019 (struct name)
+class ActiveEffect;
 struct PlayerActiveEffectData {
     bool operator==(const PlayerActiveEffectData& other) const { return effect == other.effect; }
 
-    void* effect;
+    ActiveEffect* effect;
     uint64_t unk08;
 };
 

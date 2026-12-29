@@ -121,13 +121,14 @@ struct ScopedMemoryContext
     uint32_t uiOld;
 };
 
+class BSExtraData;
 class ExtraLitWaterRefs
 {
 public:
     virtual ~ExtraLitWaterRefs();
     void InitItem(TESForm* apOwner);
 
-    void* pNext;                                 // 08
+    BSExtraData* pNext;                                 // 08
     uint8_t ucType;                              // 10
     BSSimpleList<TESObjectREFR*> RefList;        // 18
 };

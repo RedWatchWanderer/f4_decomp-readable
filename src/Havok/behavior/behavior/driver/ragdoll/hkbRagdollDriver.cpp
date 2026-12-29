@@ -318,6 +318,7 @@ public:
     virtual void setNumBones(int numBones);
 };
 
+class hkbCharacter;
 class hkbRagdollDriver : public hkReferencedObject
 {
 public:
@@ -334,7 +335,7 @@ protected:
     hkQsTransformf m_lastWorldFromModel;
     char m_worldFromModelModeDataInternal[8];
     char m_attachedRigidBodyToIndexMap[16];
-    void* m_character;
+    hkbCharacter* m_character;
     hkbRagdollInterface* m_ragdollInterface;
     hkQsTransformf* m_ragdollPoseWS;
     hkbRagdollController* m_ragdollPoweredController;
@@ -1368,9 +1369,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryRouter_easyFree(void* heap, void* p);
 
+class hkMemoryAllocator;
 struct hkMemoryRouter {
     uint64_t unk00[11];
-    void* m_heap;
+    hkMemoryAllocator* m_heap;
 };
 
 void hkDeallocate_hkQsTransformf(void* p) {

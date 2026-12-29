@@ -16,9 +16,10 @@ namespace ns_NavMeshSearchClosePoint_SetNodeData {
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 
 // src: PC_PDB_2019 (BSFastNavmeshTriLocation: the navmesh, the triangle and the point on it)
+class BSNavmesh;
 struct BSFastNavmeshTriLocation
 {
-    void* pNavmesh;            // 0x00
+    BSNavmesh* pNavmesh;            // 0x00
     unsigned short usTriangle; // 0x08
     char cData0A[6];
     NiPoint3 kLocation;        // 0x10

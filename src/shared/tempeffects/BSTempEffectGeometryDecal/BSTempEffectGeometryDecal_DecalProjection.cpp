@@ -163,11 +163,12 @@ public:
     BSEffectShaderProperty();
 };
 
+class NiCamera;
 class NiUpdateData {
 public:
     NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
     float fTime;                  // 0x00
-    void *pCamera;                // 0x08
+    NiCamera* pCamera;                // 0x08
     unsigned int uiFlags;         // 0x10
     unsigned int uiRenderObjects; // 0x14
     unsigned int uiFadeNodeDepth; // 0x18

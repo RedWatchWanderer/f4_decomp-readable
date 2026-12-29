@@ -295,13 +295,14 @@ class TESFile;
 
 
 // src: PC_PDB_2019
+class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
     TESFile* GetFile(int aiIndex);
     static void AddCompileIndex(uint32_t& arFormID, TESFile* apFile);
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

@@ -143,10 +143,11 @@ public:
 };
 class BSFadeNode : public NiNode {};
 
+class TESWaterForm;
 struct LOADED_REF_DATA {
     void* HandleList;
     NiPointer<NiAVObject> m_spData3D;  // 0x8
-    void* pCurrentWaterType;
+    TESWaterForm* pCurrentWaterType;
     float fRelevantWaterHeight;
     float fCachedRadius;
     // iFlags (0x20) in the PDB; the listing reads and writes single bits (bit 1: addon nodes, bit 2: keep the clone)
@@ -372,6 +373,7 @@ extern BGSSaveLoadGame* pSaveLoadGame;
 extern Actor* pPlayer_2;   // the player
 extern BSFixedString FixedStrings_strGraphDeleting;
 
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     VPAD(74) VPAD(75) VPAD(76) VPAD(77) VPAD(78) VPAD(79)
@@ -423,7 +425,7 @@ public:
     TESObjectCELL* pParentCell;                               // 0xb8
     OBJ_REFR data;                                            // 0xc0
     LOADED_REF_DATA* pLoadedData;                             // 0xf0
-    void* pInventoryList;                                     // 0xf8
+    BGSInventoryList* pInventoryList;                                     // 0xf8
     BSTSmartPointer<ExtraDataList> spExtraList;               // 0x100
     unsigned short usRefScale;                                // 0x108
     unsigned char eModelState;                                // 0x10a

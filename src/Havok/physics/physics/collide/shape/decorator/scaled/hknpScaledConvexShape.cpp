@@ -580,6 +580,7 @@ namespace ns_hknpScaledConvexShapeBase_getLeafShapes {
 
 // Collects the leaf shapes a shape hands out. Only the flag word and the
 // object the collector was started on are written here.
+class hknpShape;
 struct hknpShapeCollector
 {
     unsigned char m_reserved00[0x50];

@@ -48,12 +48,13 @@ class hkbWorldListener;
 
 
 // Symbol names and their ids, as the behaviour linker keeps them.
+class hkStringPtr;
 class hkbSymbolLinker
 {
 public:
     ~hkbSymbolLinker();
 
-    void* m_symbols;         // 0x00
+    hkStringPtr* m_symbols;         // 0x00
     int m_symbolCount;       // 0x08
     int m_symbolCapacity;    // 0x0c
     void* m_mapData;         // 0x10

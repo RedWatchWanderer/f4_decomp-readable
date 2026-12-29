@@ -58,6 +58,7 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
+class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -74,7 +75,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_pad28;
 };
 
@@ -600,12 +601,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -816,12 +819,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -1034,12 +1039,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 
@@ -1263,12 +1270,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 
 class hknpCollisionQueryDispatcherBase;
 
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    const hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
     hkUint32 m_externallyAllocatedTriangles;
 };
 

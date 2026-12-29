@@ -152,6 +152,7 @@ public:
     virtual void getTriangleVertices(int index, hkVector4* verticesOut) const = 0;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -160,7 +161,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 class hknpCompositeShape : public hknpShape

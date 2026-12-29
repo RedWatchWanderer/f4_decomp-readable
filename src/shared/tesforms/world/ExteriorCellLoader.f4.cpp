@@ -198,10 +198,11 @@ public:
     QueuedCellEntry* pTable;
 };
 
+class TESFileArray;
 class TESObjectCELL {
 public:
     void* pUnknown00;
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     unsigned int uiUnknown10;
     unsigned int uiFormID;
 };
@@ -1292,9 +1293,10 @@ public:
       delete this;
   }
 };
+class TESWorldSpace;
 class CellLoaderTask : public IOTask {
 public:
-  void *world;
+  TESWorldSpace* world;
   TESForm *cell;
   int cellX, cellY;
   long state;

@@ -637,8 +637,9 @@ struct BSTArray_uint {
     BSTArrayBase base;
 };
 
+class BGSTerrainNode;
 struct __declspec(align(8)) BGSDistantObjectBlock {
-    void* pNode;                        // offset 0
+    BGSTerrainNode* pNode;                        // offset 0
     NiPointer_NiNode spNode;           // offset 8
     BSTArray_uint pInstanceGroups;     // offset 0x10 (24 bytes, aligned to 8)
     bool bDoneLoading;                 // offset 0x28
@@ -957,12 +958,14 @@ public:
     T* QBuffer() { return (T*)data; }
 };
 
+class BGSTerrainNode;
+class NiNode;
 class BGSDistantObjectBlock {
 public:
     void UpdateInstanceVisibility(bool abShowAll);
 
-    void* pNode;                                        // 0x00
-    void* spNode;                                       // 0x08
+    BGSTerrainNode* pNode;                                        // 0x00
+    NiNode* spNode;                                       // 0x08
     BSTArray<unsigned int, BSTArrayHeapAllocator> pInstanceGroups;  // 0x10
     bool bDoneLoading;                                  // 0x28
     bool bAttached;                                     // 0x29

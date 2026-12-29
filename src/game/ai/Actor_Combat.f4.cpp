@@ -455,12 +455,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();         // 00
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -468,6 +469,9 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -501,9 +505,9 @@ public:
     uint64_t unke8;                         // e8  the last 8 bytes of the block
     // src: PC_PDB_2019 (TESObjectREFR: the members from f0 on; the three pointers stand for LOADED_REF_DATA*,
     // BGSInventoryList* and BSTSmartPointer<ExtraDataList>)
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
-    void* spExtraList;                      // 100
+    LOADED_REF_DATA* pLoadedData;                      // f0
+    BGSInventoryList* pInventoryList;                   // f8
+    ExtraDataList* spExtraList;                      // 100
     uint16_t usRefScale;                    // 108
     uint8_t eModelState;                    // 10a
     bool bPredestroyed;                     // 10b
@@ -547,6 +551,7 @@ public:
 };
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
+class BGSLocation;
 class Actor : public TESObjectREFR
 {
 public:
@@ -619,7 +624,7 @@ public:
     NiPoint3 EditorLocCoord;                // 2d8
     NiPoint3 EditorLocRot;                  // 2e4
     TESForm* pEditorLocForm;                // 2f0
-    void* pEditorLocation;                  // 2f8  BGSLocation*
+    BGSLocation* pEditorLocation;                  // 2f8  BGSLocation*
     AIProcess* pCurrentProcess;             // 300
 
     // src: modding-community layout (virtual slots 01 to f0 of TESObjectREFR and Actor, none of them used here)
@@ -2694,6 +2699,19 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arsmartPointerOut);
 };
 
+class TESForm;
+class BGSLocation;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class CastPowerItem;
+class TESRace;
+class Perks;
+class BipedAnim;
 class Actor : public TESObjectREFR {
 public:
     void EndKillMove();
@@ -2761,15 +2779,15 @@ public:
     void* pUnknown2D8;
     void* pUnknown2E0;
     void* pUnknown2E8;
-    void* pUnknown2F0;
-    void* pUnknown2F8;
+    TESForm* pUnknown2F0;
+    BGSLocation* pUnknown2F8;
     AIProcess* pCurrentProcess;
-    void* pUnknown308;
-    void* pUnknown310;
-    void* pUnknown318;
-    void* pUnknown320;
-    void* pUnknown328;
-    void* pUnknown330;
+    ActorMover* pUnknown308;
+    BGSKeyword* pUnknown310;
+    MovementControllerNPC* pUnknown318;
+    TESPackage* pUnknown320;
+    CombatController* pUnknown328;
+    TESFaction* pUnknown330;
     void* pUnknown338;
     void* pUnknown340;
     void* pUnknown348;
@@ -2777,7 +2795,7 @@ public:
     void* pUnknown358;
     void* pUnknown360;
     void* pUnknown368;
-    void* pUnknown370;
+    BGSDialogueBranch* pUnknown370;
     uint32_t eCriticalStage;
     BSPointerHandle<TESObjectREFR> hDialogueItemTarget;
     BSPointerHandle<Actor> hCurrentCombatTarget;
@@ -2799,11 +2817,11 @@ public:
     void* pUnknown3F0;
     void* pUnknown3F8;
     void* pUnknown400;
-    void* pUnknown408;
-    void* pUnknown410;
-    void* pUnknown418;
-    void* pUnknown420;
-    void* pUnknown428;
+    CastPowerItem* pUnknown408;
+    TESForm* pUnknown410;
+    TESRace* pUnknown418;
+    Perks* pUnknown420;
+    BipedAnim* pUnknown428;
     void* pUnknown430;
     uint32_t uiUnknown438;
     uint32_t uiFlags;
@@ -3900,18 +3918,22 @@ public:
     uint8_t ImpactInfo[0x20];
 };
 
+class BGSAttackData;
+class SpellItem;
+class VATSCommand;
+class TESAmmo;
 class HitData {
 public:
     DamageImpactData ImpactData;
     BSPointerHandle<Actor> hAggressor;
     BSPointerHandle<Actor> hTarget;
     BSPointerHandle<TESObjectREFR> hSourceRef;
-    void* spAttackData;
+    BGSAttackData* spAttackData;
     uint8_t Weapon[0x10];
-    void* pCriticalEffect;
-    void* pHitEffect;
-    void* spVATSCommand;
-    const void* pAmmo;
+    SpellItem* pCriticalEffect;
+    SpellItem* pHitEffect;
+    VATSCommand* spVATSCommand;
+    const TESAmmo* pAmmo;
     void* pDamageTypesA;
     float fHealthDamage;
 };

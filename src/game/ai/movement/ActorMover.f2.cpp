@@ -9,10 +9,11 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class Actor;
 struct ActorMover
 {
     void* pad0[1];
-    void* pActor;
+    Actor* pActor;
 };
 
 struct Object2

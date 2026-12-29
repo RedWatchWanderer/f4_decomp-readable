@@ -51,6 +51,7 @@ struct hknpCollisionQuery {
         m_levelOfDetail = 0;
     }
 };
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
   public:
     enum Flags { CONVEX = 1, VERTICES = 0x10, SPHERE = 0x100 };
@@ -60,7 +61,7 @@ class hknpShape : public hkReferencedObject {
     hkEnum<Dispatch, hkUint8> m_dispatchType;
     hkReal m_convexRadius;
     hkUlong m_userData;
-    void *m_properties;
+    hkRefCountedProperties* m_properties;
     hknpShape(float radius) {
         m_flags.setAll(CONVEX);
         m_properties = 0;

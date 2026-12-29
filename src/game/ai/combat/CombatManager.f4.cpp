@@ -1542,6 +1542,7 @@ public:
     static void CalculateAnticipatedLocation(TESObjectREFR* apRef, float afTime, NiPoint3& arLocation);
 };
 
+class CombatBlackboard;
 class CombatManager
 {
 public:
@@ -1554,7 +1555,7 @@ public:
     void* pUnknown10;
     void* pUnknown18;
     BSTHashMap<BSPointerHandle<Actor>, __int64, BSTDefaultScatterTable>* pLocalActorTargetingMap;
-    void* pCombatBlackboard;
+    CombatBlackboard* pCombatBlackboard;
     BSReadWriteLock CombatGroupLock;
     BSReadWriteLock LocalActorLock;
 };

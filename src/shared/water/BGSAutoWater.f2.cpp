@@ -19,12 +19,13 @@ namespace ns_BGSAutoWater_GenerateMultibounds {
 extern const float real_ff7fffff;
 
 class TESObjectCELL;
+class QueuedFile;
 class TESObjectLAND : public TESForm {
 public:
     char childCellData[8];
     unsigned long long Data;
     TESObjectCELL* pParentCell;
-    void* spQueuedTextures;
+    QueuedFile* spQueuedTextures;
     struct LoadedLandData* pLoadedData;
     bool LoadVertices(bool abLoad3D, bool abCreateHavokData);
     bool UnLoadVertices();

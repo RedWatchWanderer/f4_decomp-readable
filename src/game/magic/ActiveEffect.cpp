@@ -239,6 +239,7 @@ struct SourceTracker {
 extern SourceTracker* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
 // A magic effect that is active on a target.  src: RTTI
+class MagicTarget;
 class ActiveEffect {
 public:
     virtual ~ActiveEffect() throw();
@@ -251,7 +252,7 @@ public:
     NiPointer<NiRefObject> unk40;
     EffectSource* source;
     uint64_t pEffect;
-    void* pTarget;
+    MagicTarget* pTarget;
 };
 
 // src: RTTI (the vtable this destructor installs)
@@ -887,6 +888,9 @@ public:
     EffectSetting* pEffectSetting;  // 0x10
 };
 
+class NiNode;
+class MagicTarget;
+class TESBoundObject;
 class ActiveEffect {
 public:
     virtual ~ActiveEffect();
@@ -902,11 +906,11 @@ public:
     void* HitEffectController[4];     // 0x10 (ActiveEffectReferenceEffectController)
     unsigned int PersistentSound[2];  // 0x30 (BSSoundHandle)
     unsigned int hCaster;             // 0x38
-    void* spSourceNode;               // 0x40
+    NiNode* spSourceNode;               // 0x40
     MagicItem* pSpell;                // 0x48
     EffectItem* pEffect;              // 0x50
-    void* pTarget;                    // 0x58
-    void* pSource;                    // 0x60
+    MagicTarget* pTarget;                    // 0x58
+    TESBoundObject* pSource;                    // 0x60
     void* pHitEffects;                // 0x68
     MagicItem* pDisplacementSpell;    // 0x70
     float fElapsedSeconds;            // 0x78
@@ -1487,6 +1491,8 @@ private:
 
 // Effect setting flags used for sorting: bit 9 flags an effect without a duration,
 // bit 10 one without a magnitude. Both sort as if they held the largest value.
+class TESFileArray;
+class TESBoundObject;
 class EffectSetting
 {
 public:
@@ -1494,13 +1500,13 @@ public:
 	bool	IsNoMagnitude() const { return (uiFlags & 0x400) != 0; }
 
 	void*		pUnk00;			// 00
-	void*		pUnk08;			// 08
+	TESFileArray*		pUnk08;			// 08
 	void*		pUnk10;			// 10
 	void*		pUnk18;			// 18
 	void*		pUnk20;			// 20
 	void*		pUnk28;			// 28
 	void*		pUnk30;			// 30
-	void*		pUnk38;			// 38
+	TESBoundObject*		pUnk38;			// 38
 	void*		pUnk40;			// 40
 	void*		pUnk48;			// 48
 	void*		pUnk50;			// 50
@@ -1520,24 +1526,27 @@ public:
 	const BGSLocalizedString&	GetEffectName() const;
 };
 
+class NiNode;
+class MagicItem;
+class MagicTarget;
 class ActiveEffect
 {
 public:
 	virtual int	Compare(ActiveEffect* apCompare);	// 00
 	void*		pUnk08;			// 08
 	void*		pUnk10;			// 10
-	void*		pUnk18;			// 18
+	ActiveEffect*		pUnk18;			// 18
 	void*		pUnk20;			// 20
 	void*		pUnk28;			// 28
 	void*		unkPersistentSound;	// 30
 	void*		hCaster;		// 38
-	void*		spSourceNode;		// 40
-	void*		pSpell;			// 48
+	NiNode*		spSourceNode;		// 40
+	MagicItem*		pSpell;			// 48
 	EffectItem*	pEffect;		// 50
-	void*		pTarget;		// 58
-	void*		pSource;		// 60
+	MagicTarget*		pTarget;		// 58
+	TESBoundObject*		pSource;		// 60
 	void*		pHitEffects;		// 68
-	void*		pDisplacementSpell;	// 70
+	MagicItem*		pDisplacementSpell;	// 70
 	float		fElapsedSeconds;	// 78
 	float		fDuration;		// 7c
 	float		fMagnitude;		// 80
@@ -1906,11 +1915,12 @@ extern bool BSSoundHandle_Play(BSSoundHandle *);
 extern unsigned BSSoundHandle_IsValid(const BSSoundHandle *);
 extern bool BSSoundHandle_Stop(BSSoundHandle *);
 extern bool BSSoundHandle_Release(BSSoundHandle *, bool);
+class NiNode;
 class ActiveEffect {
     char base[0x30];
     BSSoundHandle PersistentSound;
     unsigned hCaster;
-    void *spSourceNode;
+    NiNode* spSourceNode;
     MagicItem *pSpell;
     EffectItem *pEffect;
     MagicTarget *pTarget;
@@ -2399,24 +2409,29 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // An effect running on a magic target.  src: PC_PDB_2019 ActiveEffect (usUniqueID at 0x8c)
+class NiNode;
+class MagicItem;
+class EffectItem;
+class MagicTarget;
+class TESBoundObject;
 class ActiveEffect {
 public:
     virtual ~ActiveEffect();
 
     uint32_t refCount;
     void* hitEffectControllerVtable;
-    void* hitEffectControllerEffect;
+    ActiveEffect* hitEffectControllerEffect;
     void* hitEffectControllerTarget;
     void* hitEffectControllerAttach;
     void* PersistentSound;
     uint32_t hCaster;
-    void* spSourceNode;
-    void* pSpell;
-    void* pEffect;
-    void* pTarget;
-    void* pSource;
+    NiNode* spSourceNode;
+    MagicItem* pSpell;
+    EffectItem* pEffect;
+    MagicTarget* pTarget;
+    TESBoundObject* pSource;
     void* pHitEffects;
-    void* pDisplacementSpell;
+    MagicItem* pDisplacementSpell;
     float fElapsedSeconds;
     float fDuration;
     float fMagnitude;

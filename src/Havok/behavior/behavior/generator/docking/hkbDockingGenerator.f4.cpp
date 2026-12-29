@@ -74,13 +74,14 @@ public:
     uint8_t m_boneIndices[0x10];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
     HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 // A rotation.  src: modding community (Buffout 4 PDB)
@@ -185,12 +186,13 @@ public:
     uint8_t m_boneIndices[0x10];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 // HK_INTERVAL_UNINITALIZED: the value of an interval time that has not been set.  src: PC_PDB_2019 (data name; the
@@ -293,6 +295,7 @@ struct hkbNodeChildInfo
 };
 
 // src: Havok 2013 (Project Anarchy, Behavior/Behavior/Node/hkbBindable.h, hkbBindable)
+class hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject
 {
 public:
@@ -300,7 +303,7 @@ public:
     virtual hkBool32 copyVariablesToMembers(hkbSyncVariableSetup& syncVariableSetup, hkbBehaviorGraph& rootBehavior, bool reverse);
     virtual void copyVariableToEnable(hkbSyncVariableSetup& syncVariableSetup, hkbBehaviorGraph& rootBehavior);
 
-    void* m_variableBindingSet;   // 0x10
+    hkbVariableBindingSet* m_variableBindingSet;   // 0x10
     hkArray<hkbBindable*> m_cachedBindables;   // 0x18
     hkBool m_areBindablesCached;   // 0x28
     hkBool m_hasEnableChanged;   // 0x29
@@ -379,7 +382,7 @@ public:
     void* m_footIkDriver;   // 0x58
     void* m_handIkDriver;   // 0x60
     void* m_dockingDriver;   // 0x68
-    void* m_aiControlDriver;   // 0x70
+    hkReferencedObject* m_aiControlDriver;   // 0x70
     void* m_setup;   // 0x78
     hkbBehaviorGraph* m_behaviorGraph;   // 0x80
 };

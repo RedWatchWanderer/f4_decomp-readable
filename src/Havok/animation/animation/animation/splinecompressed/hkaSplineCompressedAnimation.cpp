@@ -352,6 +352,7 @@ struct hkaCompression {
 };
 
 // The base of animations: sampled at a time to local-space track values.
+class hkaAnimatedReferenceFrame;
 class hkaAnimation {
 public:
     virtual ~hkaAnimation();
@@ -398,7 +399,7 @@ public:
     hkReal m_duration;
     int m_numberOfTransformTracks;
     int m_numberOfFloatTracks;
-    void* m_extractedMotion;
+    hkaAnimatedReferenceFrame* m_extractedMotion;
     hkArray<void*> m_annotationTracks;
 };
 

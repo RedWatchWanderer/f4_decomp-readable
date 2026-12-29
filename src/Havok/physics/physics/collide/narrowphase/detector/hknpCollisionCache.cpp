@@ -34,19 +34,21 @@ public:
   hknpBodyQuality m_qualities[32];
 };
 class hknpWorld;
+class hknpMotionManager;
 class hknpBodyManager {
 public:
   hknpWorld *m_world;
-  void *m_motionManager;
+  hknpMotionManager* m_motionManager;
   hkArray<hknpBody> m_bodies;
 };
+class hknpMotionPropertiesLibrary;
 class hknpWorld {
 public:
   char referencedObject[16];
   hknpBodyManager m_bodyManager;
   char motionAndSimulation[0x5c8 - 0x30];
   hknpMaterialLibrary *m_materialLibrary;
-  void *m_motionPropertiesLibrary;
+  hknpMotionPropertiesLibrary* m_motionPropertiesLibrary;
   hknpBodyQualityLibrary *m_qualityLibrary;
   char worldSystems[0x690 - 0x5e0];
   mutable hknpThreadSafetyCheck m_threadSafetyCheck;

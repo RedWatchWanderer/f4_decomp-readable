@@ -46,11 +46,12 @@ struct LocalBSFixedString {
     bool operator==(const LocalBSFixedString& rhs) const { return pData == rhs.pData; }
 };
 
+class BGSImpactDataSet;
 class BGSFootstep {
 public:
     uint8_t base[0x20];
     LocalBSFixedString TagString;
-    void* pImpactSet;
+    BGSImpactDataSet* pImpactSet;
 };
 
 template <class T>

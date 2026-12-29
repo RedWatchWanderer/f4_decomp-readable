@@ -1028,6 +1028,8 @@ public:
     uint64_t unk00[28];
 };
 
+class BSInputEnableLayer;
+class BSGFxShaderFXTarget;
 class LooksMenu : public GameMenuBase
 {
 public:
@@ -1044,9 +1046,9 @@ public:
     };
 
     uint64_t unkE0;
-    void* spInputLayer;
+    BSInputEnableLayer* spInputLayer;
     uint64_t InputRepeatHandler[9];
-    void* pBracketExtents;
+    BSGFxShaderFXTarget* pBracketExtents;
     uint64_t hFacePickMask[2];
     unsigned int uiCurrentRegionID;
     unsigned int uiLastRegionID;

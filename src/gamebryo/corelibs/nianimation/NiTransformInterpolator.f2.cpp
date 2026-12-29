@@ -261,6 +261,7 @@ struct InterpBase {
     virtual void w4() = 0;
 };
 
+class NiTransformData;
 class NiTransformInterpolator : public InterpBase {
 public:
     virtual bool GetChannelPosed(unsigned short usChannel) const;
@@ -271,7 +272,7 @@ private:
         float rx, ry, rz;
         float scale;
     } m_kTransformValue;
-    void* m_spData;
+    NiTransformData* m_spData;
     char pad1[0x48 - 0x40];
 };
 

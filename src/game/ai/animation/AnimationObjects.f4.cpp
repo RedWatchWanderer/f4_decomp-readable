@@ -510,6 +510,7 @@ public:
     long uiRefCount;
 };
 
+class NiAVObject;
 class AnimationObject : public SimpleAnimationGraphManagerHolder, public BSIntrusiveRefCounted
 {
 public:
@@ -524,7 +525,7 @@ public:
 
     BSPointerHandle<TESObjectREFR> hRef;
     TESObjectANIO* pANIO;
-    void* p3D;
+    NiAVObject* p3D;
     BSTSmartPointer<QueuedAnimationObject> spQueued;
     void* pUnknown38;
     uint16_t usFlags;
@@ -1033,6 +1034,8 @@ public:
     T* pObject;
 };
 
+class BSAnimationGraphManager;
+class SimpleAnimationGraphManagerLoadingTask;
 class AnimationObject {
 public:
     virtual ~AnimationObject();
@@ -1043,8 +1046,8 @@ public:
         }
     }
 
-    void* pLoadCallback;
-    void* pDrawCallback;
+    BSAnimationGraphManager* pLoadCallback;
+    SimpleAnimationGraphManagerLoadingTask* pDrawCallback;
     uint32_t uiRefCount;
     BSPointerHandle<TESObjectREFR> hRef;
     TESObjectANIO* pAnio;
@@ -1241,34 +1244,40 @@ public:
     void SaveDataEndian(const void*, unsigned int, unsigned int, unsigned int);
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 class NiAVObject : public NiRefObject
 {
 public:
     BSFixedString m_kName;         // 0x10
-    void* m_spControllers;         // 0x18
-    void* m_ppkExtra;              // 0x20
+    NiTimeController* m_spControllers;         // 0x18
+    NiExtraDataContainer* m_ppkExtra;              // 0x20
     NiNode* m_pkParent;            // 0x28
     NiTransform m_kLocal;          // 0x30
     NiTransform m_kWorld;          // 0x70
     NiPoint3 m_kWorldBoundCenter;  // 0xb0
     float m_fWorldBoundRadius;     // 0xbc
     NiTransform m_kPreviousWorld;  // 0xc0
-    void* m_spCollisionObject;     // 0x100
+    NiCollisionObject* m_spCollisionObject;     // 0x100
     unsigned __int64 m_uFlags;     // 0x108
 
     bool GetAppCulled() const { return (m_uFlags & 1) != 0; }
 };
 
+class BSAnimationGraphManager;
+class SimpleAnimationGraphManagerLoadingTask;
+class QueuedAnimationObject;
 class AnimationObject : public IAnimationGraphManagerHolder
 {
 public:
-    void* spAnimationGraphManager;                                         // 0x08
-    void* spLoadingTask;                                                   // 0x10
+    BSAnimationGraphManager* spAnimationGraphManager;                                         // 0x08
+    SimpleAnimationGraphManagerLoadingTask* spLoadingTask;                                                   // 0x10
     unsigned int uiRefCount;                                               // 0x18
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;   // 0x1c
     TESForm* pTESAnimObject;                                               // 0x20
     NiPointer<NiAVObject> spLoaded3D;                                      // 0x28
-    void* spQueuedAnimObj;                                                 // 0x30
+    QueuedAnimationObject* spQueuedAnimObj;                                                 // 0x30
     unsigned __int64 BackupCheckOnRelease;                                 // 0x38
     bool bAttachVisible;                                                   // 0x40
     bool bLoadOnFinishLoadSave;                                            // 0x41
@@ -1423,6 +1432,7 @@ struct SaveGameVersion
 extern SaveGameVersion* BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 
 // src: PC_PDB_2019 (AnimationObjects, 0x30 bytes)
+class BSInputEnableLayer;
 class AnimationObjects
 {
 public:
@@ -1455,7 +1465,7 @@ public:
     unsigned int uiPad14;
     unsigned int uiSize;                 // 0x18
     unsigned int uiPad1c;
-    void* pInputEnableLayer;             // 0x20
+    BSInputEnableLayer* pInputEnableLayer;             // 0x20
     unsigned int iInputLayerID;          // 0x28
     unsigned int ObjectALock;            // 0x2c
 };
@@ -1625,12 +1635,13 @@ public:
 
 class QueuedAnimationObject;
 
+class NiAVObject;
 class AnimationObject : public IAnimationGraphManagerHolder {
 public:
     char pad08[0x1c - 8];
     BSPointerHandle<TESObjectREFR> hRef;     // 1c
     TESObjectANIO* pANIO;                    // 20
-    void* pLoaded;                           // 28
+    NiAVObject* pLoaded;                           // 28
     QueuedAnimationObject* pQueued;          // 30
 };
 

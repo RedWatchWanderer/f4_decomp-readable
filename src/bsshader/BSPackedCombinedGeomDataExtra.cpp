@@ -1129,8 +1129,9 @@ struct MeshInsertCount {
   unsigned count;
 };
 struct MeshIndex;
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-  void *arena;
+  ScrapHeap* arena;
   void *Allocate(unsigned size) const;
 };
 // Insertion receives the mesh tree node, split accumulator and previous offset

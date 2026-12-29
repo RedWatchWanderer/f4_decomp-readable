@@ -53,14 +53,16 @@ struct hkArrayHeader {
     int32_t m_capacityAndFlags;
 };
 
+class hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject {
 public:
-    void* m_variableBindingSet;   // +0x10
+    hkbVariableBindingSet* m_variableBindingSet;   // +0x10
     hkArrayHeader m_cachedBindables; // +0x18
     bool m_areBindablesCached;    // +0x28
     bool m_hasEnableChanged;      // +0x29
 };
 
+class hkbNodeInfo;
 class hkbNode : public hkbBindable {
 public:
     uint64_t m_userData; // +0x30
@@ -68,7 +70,7 @@ public:
     int16_t m_id;        // +0x40
     int8_t m_cloneState; // +0x42
     int8_t m_type;       // +0x43
-    void* m_nodeInfo;    // +0x48
+    hkbNodeInfo* m_nodeInfo;    // +0x48
 
 protected:
     hkbNode(const hkbNode& node);

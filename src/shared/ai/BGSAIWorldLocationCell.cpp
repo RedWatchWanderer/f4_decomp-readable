@@ -58,10 +58,11 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
+class TESObjectCELL;
 class BGSAIWorldLocationInteriorCell {
 public:
     virtual ~BGSAIWorldLocationInteriorCell() {}
-    void* pCell;
+    TESObjectCELL* pCell;
     float Point_x;
     float Point_y;
     float Point_z;

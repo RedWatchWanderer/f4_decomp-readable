@@ -249,12 +249,13 @@ void TES::InitializeWater()
 namespace ns_TES_ClearTransitionCells {
 
 
+class BSExtraData;
 class BaseExtraList
 {
 public:
     bool RemoveExtra(unsigned char aucType);
 
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     uint8_t* pPresenceBitfield;
 };
@@ -344,12 +345,13 @@ void TES::ClearTransitionCells()
 namespace ns_TES_LoadInterior {
 // src: PC_PDB_2019 0x1400f7d50
 
+class NiCamera;
 class NiUpdateData
 {
 public:
     NiUpdateData() : fTime(0.0f), pCamera(0), pVisibleSet(0), uiFlags(0) {}
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     void* pVisibleSet;
     uint32_t uiFlags;
 };
@@ -529,6 +531,13 @@ public:
     virtual void Slot00();
 };
 
+class NiDirectionalLight;
+class NiFogProperty;
+class TESRegion;
+class Sky;
+class QueuedFile;
+class NiTexture;
+class NavMeshInfoMap;
 class TES : public BSTEventSinkStub
 {
 public:
@@ -565,9 +574,9 @@ public:
     GridCellArray* pGridCellA;
     NiNode* pObjRoot;
     NiNode* pLODLandRoot;
-    void* pObjLODWaterRoot;
-    void* pObjLight;
-    void* pObjFog;
+    NiNode* pObjLODWaterRoot;
+    NiDirectionalLight* pObjLight;
+    NiFogProperty* pObjFog;
     int iCurrentGridX;
     int iCurrentGridY;
     int iCurrentQueuedX;
@@ -581,8 +590,8 @@ public:
     int iSaveGridY;
     void* pfnTACCallbackFunc;
     void* pTACCallbackData;
-    void* pTACRegionFilter;
-    void* pSky;
+    TESRegion* pTACRegionFilter;
+    Sky* pSky;
     char listActiveImageSpaceModifiers[0x10];
     uint32_t iTotalToLoad;
     uint32_t iLoaded;
@@ -602,13 +611,13 @@ public:
     float fCell_delta_y;
     TESWorldSpace* pWorldSpace;
     char DeadCount[0x18];
-    void* spPreloadedAddonNodes;
-    void* BloodDecalPreload1;
-    void* spPreloadedForms;
-    void* spPreloadedDefaultModels;
+    QueuedFile* spPreloadedAddonNodes;
+    NiTexture* BloodDecalPreload1;
+    QueuedFile* spPreloadedForms;
+    QueuedFile* spPreloadedDefaultModels;
     void* pParticleCacheHead;
     uint32_t iPlaceableWaterCount;
-    void* pNavMeshInfoMap;
+    NavMeshInfoMap* pNavMeshInfoMap;
     LoadedAreaBound* spLoadedAreaBound;
 };
 
@@ -766,12 +775,13 @@ public:
     float x, y;
 };
 
+class NiCamera;
 class NiUpdateData
 {
 public:
     NiUpdateData() : fTime(0.0f), pCamera(0), pVisibleSet(0), uiFlags(0) {}
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     void* pVisibleSet;
     uint32_t uiFlags;
 };
@@ -827,6 +837,7 @@ public:
     void AttachAllLand3D();
 };
 
+class BGSTerrainNode;
 class BGSTerrainManager
 {
 public:
@@ -835,7 +846,7 @@ public:
     void Update(const NiPoint3& arPos, const UPDATE_TYPE& areType, bool abFlag);
 
     char pad00[0x10];
-    void* pLODData;
+    BGSTerrainNode* pLODData;
 };
 
 class TESWorldSpace
@@ -968,6 +979,9 @@ public:
     virtual void Slot00();
 };
 
+class NiDirectionalLight;
+class NiFogProperty;
+class TESRegion;
 class TES : public BSTEventSinkStub
 {
 public:
@@ -994,9 +1008,9 @@ public:
     GridCellArray* pGridCellA;
     NiNode* pObjRoot;
     NiNode* pLODLandRoot;
-    void* pObjLODWaterRoot;
-    void* pObjLight;
-    void* pObjFog;
+    NiNode* pObjLODWaterRoot;
+    NiDirectionalLight* pObjLight;
+    NiFogProperty* pObjFog;
     int iCurrentGridX;
     int iCurrentGridY;
     int iCurrentQueuedX;
@@ -1010,7 +1024,7 @@ public:
     int iSaveGridY;
     void* pfnTACCallbackFunc;
     void* pTACCallbackData;
-    void* pTACRegionFilter;
+    TESRegion* pTACRegionFilter;
     Sky* pSky;
     char listActiveImageSpaceModifiers[0x10];
     uint32_t iTotalToLoad;
@@ -2682,12 +2696,13 @@ class TESObjectCELL;
 template <class T, class Allocator, class U> bool RemoveFirstEqualFast(BSTArray<T, Allocator>& arArray, const U& arValue);
 
 // src: PC_PDB_2019 (NiUpdateData)
+class NiCamera;
 struct NiUpdateData
 {
     NiUpdateData() : fTime(0.0f), pCamera(0), pVisibleSet(0), uiFlags(0) {}
 
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     void* pVisibleSet;
     unsigned int uiFlags;
 };
@@ -2935,11 +2950,12 @@ public:
     unsigned flags;
     bool HasFlag(unsigned bit) const { return ((flags >> bit) & 1) != 0; }
 };
+class NiCamera;
 class NiUpdateData {
 public:
     NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
     float time;
-    void* camera;
+    NiCamera* camera;
     unsigned flags, renderObjects, fadeNodeDepth;
 };
 class NiAVObject {};
@@ -3557,13 +3573,18 @@ struct Unknown_Gather {
 };
 
 // A cell.  src: PC_PDB_2019 TESObjectCELL (ReferencesA at 0x70, kSpinLock at 0xc0)
+class TESFileArray;
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL {
 public:
     // Visits every reference of the cell, last first.  src: PC_PDB_2019 0x140104160 (TESObjectCELL::ForEachReference)
     Unknown_Result ForEachReference(Unknown_Gather& aFunc);
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -3575,11 +3596,11 @@ public:
     uint8_t cCellState;
     bool bAutoWaterLoaded;
     bool bCellDetached;
-    void* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     BSTArrayHeapAllocator ReferencesAllocator;
     BSTArrayBase ReferencesA;
     void* spAutoWater;
@@ -3655,6 +3676,7 @@ public:
     virtual void SetFlag(bool a_flag);   // +0x168
 };
 
+class TESBoundObject;
 class TESObjectREFR {
 public:
     virtual void Unk_00();
@@ -3800,7 +3822,7 @@ public:
     virtual Actor* AsActor();   // +0x460
 
     uint8_t unk08[0xe0 - 8];
-    void* baseObject;                       // +0xe0
+    TESBoundObject* baseObject;                       // +0xe0
 };
 
 template <class T>
@@ -3910,10 +3932,12 @@ enum ForEachResult {
 
 
 // A placed object.  src: PC_PDB_2019 TESObjectREFR (BSHandleRefObject at 0x20, data.pObjectReference at 0xe0)
+class TESFileArray;
+class TESObjectCELL;
 class TESObjectREFR {
 public:
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     BSHandleRefObject kRefObject;
@@ -3934,7 +3958,7 @@ public:
     void* unka0;
     void* unka8;
     void* unkb0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unkc0;
     void* unkc8;
     void* unkd0;

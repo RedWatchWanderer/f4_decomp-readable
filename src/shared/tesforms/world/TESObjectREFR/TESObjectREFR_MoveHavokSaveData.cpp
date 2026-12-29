@@ -91,10 +91,11 @@ public:
   BGSLoadGameSubBuffer Buffer;
 };
 
+class BSExtraData;
 class BaseExtraList {
 public:
   BSExtraData *GetExtraData(unsigned char acType) const;
-  void *pHead;
+  BSExtraData* pHead;
   void *pTail;
   void *pFlags;
 };

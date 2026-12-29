@@ -80,6 +80,7 @@ struct SubC0
 };
 
 // src: RTTI (??_7NavMeshSearchLOS@@6B@)
+class BSNavmesh;
 class NavMeshSearchLOS : public NavmeshSearchBase_AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor
 {
 public:
@@ -87,13 +88,13 @@ public:
     virtual ~NavMeshSearchLOS();
 
     NullPtr unk168;
-    void* StartNode_pNavMesh;
+    BSNavmesh* StartNode_pNavMesh;
     void* unk178;
     void* unk180;
     void* unk188;
     NullPtr unk190;
     bool bHasGoalNode;
-    void* GoalNode_pNavMesh;
+    BSNavmesh* GoalNode_pNavMesh;
     void* unk1A8;
     void* unk1B0;
     void* unk1B8;

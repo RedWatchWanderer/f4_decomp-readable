@@ -16,6 +16,7 @@ enum DispatchTypeEnum
     kDispatchConvex = 1
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -24,7 +25,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     hkUint64 m_pad28;
 
 protected:
@@ -222,6 +223,7 @@ float hknpCapsuleShape_calcMinAngleBetweenFaces()
 
 // @f4 0x1416586b0
 namespace ns_hknpCapsuleShape_getSignedDistances {
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -252,7 +254,7 @@ public:
     hkUint8 m_numShapeKeyBits;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     hkUint32 unk28;
     hkUint32 unk2C;
 };

@@ -99,6 +99,7 @@ public:
     uint8_t pad_10[0x60];
 };
 
+class BSRenderPass;
 class BSDistantTreeShaderProperty : public BSShaderProperty {
 public:
     BSDistantTreeShaderProperty() throw() { // Q14:
@@ -120,7 +121,7 @@ public:
 
     uint32_t m_uiType;
     NiPointer<NiSourceTexture> m_spTextures[1];
-    void* m_pRenderPass;
+    BSRenderPass* m_pRenderPass;
 };
 
 NiObject* BSDistantTreeShaderProperty::CreateClone(NiCloningProcess& kCloning) {
@@ -306,13 +307,15 @@ extern void* BSDistantTreeShader_pInstance;
 extern void* BSRenderPass_operator_new(int size);
 extern void* BSRenderPass_ctor_BSShader(void* object, void* data, void* owner, void* param, int a5, bool a6, void* a7);
 
+class NiExtraDataContainer;
+class BSRenderPass;
 class BSDistantTreeShaderProperty {
 public:
     void* GetRenderDepthPass(void* param);
 
     void* unk00; void* unk08; void* unk10; void* unk18;
-    void* pExtra; void* unk28; void* unk30; void* unk38;
-    void* kDebugRenderPassList_pPassList; void* unk48; void* unk50; void* unk58;
+    NiExtraDataContainer* pExtra; void* unk28; void* unk30; void* unk38;
+    BSRenderPass* kDebugRenderPassList_pPassList; void* unk48; void* unk50; void* unk58;
     void* unk60; void* unk68; void* unk70; void* unk78;
     void* property;
 };

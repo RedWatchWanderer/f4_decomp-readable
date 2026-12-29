@@ -582,12 +582,13 @@ struct BSTTuple
     T2 second;
 };
 
+class NiCamera;
 class NiUpdateData
 {
 public:
     NiUpdateData() throw() : fTime(0.0f), pCamera(0), pVisibility(0), uiFlags(0) {}
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     void* pVisibility;
     uint32_t uiFlags;
 };
@@ -935,12 +936,13 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 
+class NiCamera;
 class NiUpdateData {
 public:
   NiUpdateData()
       : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
   float time;
-  void *camera;
+  NiCamera* camera;
   unsigned flags, renderObjects, fadeNodeDepth;
 };
 

@@ -15,13 +15,14 @@ struct hkEmptyArray
     int m_size;                 // 0x08
     int m_capacityAndFlags;     // 0x0c
 };
+class hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject
 {
 public:
     explicit hkbBindable(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     virtual ~hkbBindable();
 
-    void* m_variableBindingSet;         // 0x10
+    hkbVariableBindingSet* m_variableBindingSet;         // 0x10
     hkEmptyArray m_cachedBindables;     // 0x18
 };
 

@@ -174,10 +174,11 @@ struct BarterMap {
     unsigned size() const { return capacity - freeCount; }
     bool empty() const { return size() == 0; }
 };
+class BSGFxShaderFXTarget;
 class BarterMenu : public ContainerMenuBase {
     BarterMap BarteredItems;
-    void* pCapsTransferInfo_mc;
-    void* pCapsTransferBackground_mc;
+    BSGFxShaderFXTarget* pCapsTransferInfo_mc;
+    BSGFxShaderFXTarget* pCapsTransferBackground_mc;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hVendorChestRef;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hVendorActor;
     unsigned char PlayerTentativeInv[128], ContainerTentativeInv[128];

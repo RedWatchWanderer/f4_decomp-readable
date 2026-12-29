@@ -952,14 +952,15 @@ void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 
 // A queued task that promotes references; reference-counted, its count at 0x30.  src: PC_PDB_2019 (class name)
+class IOTask;
 class QueuedPromoteReferencesTask {
 public:
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
 
     void* unk00;
     void* iKey;
-    void* pLeft;
-    void* pRight;
+    IOTask* pLeft;
+    IOTask* pRight;
     void* ppRoot;
     void* uiParentAndBlack;
     uint32_t refCount;
@@ -1362,8 +1363,9 @@ bool UInt32ScrapTree::InsertEntry(
 
 // @f4 0x14018d9e0
 namespace ns_BSTBTreePolicy_InsertEntry_uint_BSTScrapSet {
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* arena;
+    ScrapHeap* arena;
 };
 template <class Key> class BSTScrapSet {
 public:
@@ -2227,10 +2229,11 @@ struct ObjectPointer
 };
 
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     ObjectPointer* entries;
     uint32_t capacity;
 };

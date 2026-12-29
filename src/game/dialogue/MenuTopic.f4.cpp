@@ -278,11 +278,12 @@ extern void AIProcess_QueueDialogueInterrupt(AIProcess*, bool);
 namespace BSRandom { float Float(float, float); }
 extern Actor* pPlayer_2;
 extern float fAICanInterruptGreetingTimer_uValue_str, fAIRandomChancePlayerInterrupt_uValue_str;
+class BSInputEnableLayer;
 class MenuTopicManager {
 public:
     char eventInterfaces[0x14];
     RefHandle hSpeaker, hLastSpeaker;
-    void* pInputLayer;
+    BSInputEnableLayer* pInputLayer;
     float fReLookTimer, fNotInMenuTimer, fRestartMenuOnFocus, fMenuStart, fButtonShowTimer;
     NiPoint3 CenterPoint;
     unsigned uiNumRefsInScene;
@@ -634,6 +635,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
 // src: PC_PDB_2019 MenuTopicManager (the base sub-objects are stood in by the leading members)
+class BSInputEnableLayer;
 class MenuTopicManager {
 public:
     void* pMenuOpenCloseSinkVtbl;  // +0x00
@@ -641,7 +643,7 @@ public:
     uint32_t unk10;
     RefHandle hSpeaker;  // +0x14
     RefHandle hLastSpeaker;  // +0x18
-    void* pInputLayer;  // +0x20
+    BSInputEnableLayer* pInputLayer;  // +0x20
     float fReLookTimer;  // +0x28
     float fNotInMenuTimer;  // +0x2c
     float fRestartMenuOnFocus;  // +0x30
@@ -784,6 +786,7 @@ class BGSScene;
 class TESTopicInfo;
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -1043,7 +1046,7 @@ public:
     virtual void Unk7E8();
     virtual bool IsInCombat() const;
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;

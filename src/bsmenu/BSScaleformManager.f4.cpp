@@ -430,14 +430,16 @@ bool BSStreamParser<T>::GetToken(BSStringT<T, -1, DynamicMemoryManagementPol>& a
 
 extern const char* sFontConfigFile_uValue_str;
 
+class BSScaleformRenderer;
+class BSScaleformImageLoader;
 class BSScaleformManager
 {
 public:
     uint64_t unk00[2];
     Scaleform::GFx::Loader* pLoader;
-    void* pRenderer;
+    BSScaleformRenderer* pRenderer;
     void* spTextManager;
-    void* spImageLoader;
+    BSScaleformImageLoader* spImageLoader;
     BSString ValidNameChars;
 
 protected:

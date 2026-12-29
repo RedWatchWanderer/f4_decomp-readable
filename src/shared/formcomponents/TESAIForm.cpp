@@ -1021,9 +1021,10 @@ struct AIDATA_SAVE
     bool noSlowApproach;
 };
 
+class TESPackage;
 struct PackageList
 {
-    void* head;
+    TESPackage* head;
     void* next;
 };
 
@@ -1187,9 +1188,10 @@ void PackageList_dtor(PackageList* packages);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
+class TESPackage;
 struct PackageList
 {
-    void* tail;
+    TESPackage* tail;
     void* head;
 };
 

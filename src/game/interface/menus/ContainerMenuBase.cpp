@@ -2289,9 +2289,10 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_b3c08ac7 {
 
 enum ForEachResult { kStop = 0, kContinue = 1 };
 
+class TESBoundObject;
 struct ContainerObject {
     uint32_t iCount;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct StackData {

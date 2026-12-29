@@ -24,11 +24,33 @@ namespace ns_ExtraDataList_LoadGame {
 // src: PDB 1.10.155 (class, struct, member and method names, layouts, virtual slots); the types are the ones of the
 //      matched ExtraDataList::SaveGame (0x14009bfa0).
 
-class Actor; class ActorCause; class AlchemyItem; class BGSDialogueBranch; class BGSEncounterZone; class BGSLocation;
-class BGSLocationRefType; class BGSMessage; class BGSScene; class BGSSoundCategory; class BGSSoundOutput; class Crime;
-class EnchantmentItem; class TESActorBase; class TESCombatStyle; class TESFaction; class TESForm; class TESGlobal;
-class TESKey; class TESModel; class TESObjectREFR; class TESPackage; class TESQuest; class TESTopic; class TESTopicInfo;
-class TBO_InstanceData; class TESBoundObject;
+class Actor;
+class ActorCause;
+class AlchemyItem;
+class BGSDialogueBranch;
+class BGSEncounterZone;
+class BGSLocation;
+class BGSLocationRefType;
+class BGSMessage;
+class BGSScene;
+class BGSSoundCategory;
+class BGSSoundOutput;
+class Crime;
+class EnchantmentItem;
+class TESActorBase;
+class TESCombatStyle;
+class TESFaction;
+class TESForm;
+class TESGlobal;
+class TESKey;
+class TESModel;
+class TESObjectREFR;
+class TESPackage;
+class TESQuest;
+class TESTopic;
+class TESTopicInfo;
+class TBO_InstanceData;
+class TESBoundObject;
 
 enum EXTRA_DATA_TYPE
 {
@@ -869,12 +891,13 @@ public:
     TESModel* pModelSwap;
     TESForm* pModelSwapForm;
 };
+class InitActionI;
 class ExtraInitActions : public BSExtraData
 {
 public:
     ExtraInitActions() : BSExtraData(EXTRA_INITACTIONS), pActions(nullptr) {}
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-    void* pActions;
+    InitActionI* pActions;
 };
 class ExtraPackageStartLocation : public BSExtraData
 {
@@ -1113,7 +1136,7 @@ class BGSObjectInstance
 public:
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     TESForm* pObject;
-    void* spInstanceData;
+    TBO_InstanceData* spInstanceData;
 };
 class DismemberedLimb : public HeapObject
 {
@@ -1440,19 +1463,21 @@ public:
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     unsigned uiGold;
 };
+class BGSVoiceType;
 class ExtraVoiceType : public BSExtraData
 {
 public:
     ExtraVoiceType() : BSExtraData(EXTRA_VOICE_TYPE), pVoiceType(nullptr) {}
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-    void* pVoiceType;
+    BGSVoiceType* pVoiceType;
 };
+class BGSPrimitive;
 class ExtraPrimitive : public BSExtraData
 {
 public:
     ExtraPrimitive() : BSExtraData(EXTRA_PRIMITIVE), pPrimitive(nullptr) {}
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
-    void* pPrimitive;
+    BGSPrimitive* pPrimitive;
 };
 
 // ---- the list

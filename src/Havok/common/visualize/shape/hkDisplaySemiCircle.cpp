@@ -20,6 +20,7 @@ extern const hkVector4f g_vectorfConstants_29_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_30_m128_f32_0;
 extern const hkVector4f g_vectorfConstants_31_m128_f32_0;
 
+class hkGeometry;
 class hkDisplayGeometry : public hkReferencedObject
 {
 public:
@@ -32,7 +33,7 @@ public:
     }
     virtual ~hkDisplayGeometry();
 
-    void* m_geometry;
+    hkGeometry* m_geometry;
     hkTransformf m_transform;
     int m_type;
 };

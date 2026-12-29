@@ -435,9 +435,10 @@ bool BSFadeNode::UpdateFadeAmount(float maxAlpha, const FadeView &view) {
 // @f4 0x1427d1660
 namespace ns_BSFadeNode_DetermineMeshLODLevel {
 struct ObjectFlags { unsigned __int64 value; void clear(unsigned __int64 bit) { value &= ~bit; } void set(unsigned __int64 bit) { value |= bit; } };
+class NiCollisionObject;
 struct NiAVObject {
     unsigned char transformsAndBound[0x100];
-    void* collisionObject;
+    NiCollisionObject* collisionObject;
     ObjectFlags flags;
     void* userData;
     float fadeAmount;
@@ -528,10 +529,11 @@ void BSFadeNode_DetermineMeshLODLevel(BSFadeNode* object, float distance)
 
 // @f4 0x1427d1970
 namespace ns_BSFadeNode_UpdateSelectedDownwardPass {
+class NiCamera;
 struct NiUpdateData
 {
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     unsigned int Flags;
     unsigned int RenderObjects;
     unsigned int FadeNodeDepth;

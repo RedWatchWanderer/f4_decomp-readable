@@ -106,6 +106,14 @@ public:
     uint64_t singletonStorage;
 };
 
+class GFxConvertHandler;
+class DisconnectHandler;
+class ClickHandler;
+class QuickSaveLoadHandler;
+class MenuOpenHandler;
+class ScreenshotHandler;
+class CameraZoomHandler;
+class PipboyHandler;
 class MenuControls : public BSInputEventReceiver, public BSTSingletonMenuControls
 {
 public:
@@ -114,14 +122,14 @@ public:
     void RegisterHandlers();
 
     HandlerArray HandlersA;
-    void* pConvertHandler;
-    void* pDisconnectHandler;
-    void* pClickHandler;
-    void* pQuickSaveLoadHandler;
-    void* pMenuOpenHandler;
-    void* pScreenshotHandler;
-    void* pCameraZoomHandler;
-    void* pPipboyHandler;
+    GFxConvertHandler* pConvertHandler;
+    DisconnectHandler* pDisconnectHandler;
+    ClickHandler* pClickHandler;
+    QuickSaveLoadHandler* pQuickSaveLoadHandler;
+    MenuOpenHandler* pMenuOpenHandler;
+    ScreenshotHandler* pScreenshotHandler;
+    CameraZoomHandler* pCameraZoomHandler;
+    PipboyHandler* pPipboyHandler;
 };
 
 inline BSTSingletonMenuControls::BSTSingletonMenuControls()

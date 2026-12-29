@@ -124,10 +124,11 @@ namespace ns_TESRegionDataGrass_dtor {
 extern "C" void* TESRegionDataGrass_vftable;
 extern "C" void TESRegionData_dtor(void* self);
 
+class TESRegionGrassObjectList;
 struct TESRegionDataGrass {
     void* vtable;
     uint64_t unk08;
-    void* pObjects;
+    TESRegionGrassObjectList* pObjects;
 };
 
 extern "C" void TESRegionDataGrass_dtor(TESRegionDataGrass* self)
@@ -222,11 +223,12 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class TESRegionGrassObjectList;
 struct TESRegionDataGrass {
     void* vtable;
     uint32_t unk08;
     uint32_t unk0c;
-    void* pObjects;
+    TESRegionGrassObjectList* pObjects;
 };
 
 extern "C" void* TESRegionDataGrass_scalar_deleting_dtor(TESRegionDataGrass* self, uint32_t flags)

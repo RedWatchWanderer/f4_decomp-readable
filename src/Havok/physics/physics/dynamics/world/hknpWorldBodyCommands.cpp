@@ -3392,6 +3392,7 @@ struct hknpBody {
     uint8_t pad73[0x1d];
 };
 
+class hknpBodyQualityLibrary;
 struct hknpWorld {
     uint8_t pad00[0x20];
     hknpBody* bodies;
@@ -3402,7 +3403,7 @@ struct hknpWorld {
     uint8_t pad1e1[0x14f];
     uint8_t field330;
     uint8_t pad331[0x2a7];
-    void* qualityTable;
+    hknpBodyQualityLibrary* qualityTable;
     uint8_t pad5e0[0xb0];
     uint8_t field690;
     uint8_t pad691[0x14f];
@@ -4965,16 +4966,18 @@ struct hknpThreadSafetyCheck
     };
 };
 
+class hkpConstraintData;
+class hkpConstraintAtom;
 struct hknpConstraint
 {
     unsigned int m_bodyIdA;
     unsigned int m_bodyIdB;
-    void* m_data;
+    hkpConstraintData* m_data;
     hknpConstraintId m_id;
     unsigned short m_immediateId;
     unsigned char m_flags;
     unsigned char m_type;
-    const void* m_atoms;
+    const hkpConstraintAtom* m_atoms;
     unsigned short m_sizeOfAtoms;
     unsigned short m_sizeOfSchemas;
     unsigned char m_numSolverResults;
@@ -5485,16 +5488,18 @@ struct hknpThreadSafetyCheck
     };
 };
 
+class hkpConstraintData;
+class hkpConstraintAtom;
 struct hknpConstraint
 {
     unsigned int m_bodyIdA;
     unsigned int m_bodyIdB;
-    void* m_data;
+    hkpConstraintData* m_data;
     hknpConstraintId m_id;
     unsigned short m_immediateId;
     unsigned char m_flags;
     unsigned char m_type;
-    const void* m_atoms;
+    const hkpConstraintAtom* m_atoms;
     unsigned short m_sizeOfAtoms;
     unsigned short m_sizeOfSchemas;
     unsigned char m_numSolverResults;

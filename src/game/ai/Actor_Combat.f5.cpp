@@ -907,6 +907,7 @@ public:
     const AnimationStanceFireLocationData<NiPoint3>* GetFireLocationData(unsigned int auiStanceKey) const;
 };
 
+class BGSEquipSlot;
 class EquippedWeapon {
 public:
     EquippedWeapon() : kInstance(0, 0), pEquipSlot(0), spData(0) { kEquipIndex.uiIndex = 0xffffffff; }
@@ -920,7 +921,7 @@ public:
         if (pInstance && _InterlockedDecrement(&pInstance->uiRefCount) == 0) pInstance->DeleteThis(1);
     }
     BGSObjectInstance kInstance;
-    void* pEquipSlot;
+    BGSEquipSlot* pEquipSlot;
     BGSEquipIndex kEquipIndex;
     EquippedWeaponData* spData;
 };

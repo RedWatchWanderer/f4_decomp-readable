@@ -99,6 +99,8 @@ extern float fSecondsBetweenWindowUpdate_uValue_str, fAuroraFadeInStart_uValue_s
 extern void MemoryManager_UpdateInitState(SkyMemoryManager *, unsigned *) throw();
 extern void *MemoryManager_Allocate(SkyMemoryManager *, size_t, unsigned, bool) throw();
 
+class BGSLightingTemplate;
+class TESImageSpace;
 class Sky {
 public:
   virtual ~Sky();
@@ -107,7 +109,7 @@ public:
     void *entry;
     ModelHandle() : entry(0) {}
   } aurora3d;
-  void *exteriorLighting;
+  BGSLightingTemplate* exteriorLighting;
   RoomHandle currentRoom, previousRoom;
   float lightingTransition, lightingTimer;
   void *climate, *weather, *lastWeather, *defaultWeather, *overrideWeather,
@@ -115,7 +117,7 @@ public:
   void *atmosphere, *stars, *sun, *clouds, *masser, *secunda, *precipitation;
   SkyColor colors[19], previousColors[19], previousAmbient[3][2];
   SkyColorA previousSpecular;
-  void *previousImageSpace;
+  TESImageSpace* previousImageSpace;
   float previousFogDistances[8], previousFogHeight, previousFogPower,
       previousFogClamp;
   float previousFogDensity, lastWetness;
@@ -279,15 +281,17 @@ public:
     float fWindFrequency;   // +0x10
 };
 
+class BSMultiBoundNode;
+class NiNode;
 class Sky {
 public:
     virtual ~Sky();
 
     void GetWindUpdateData(WindUpdateData& arUpdateData) const;
 
-    void* spRoot;          // +0x8
-    void* spMoonsRoot;                     // +0x10
-    void* spAuroraRoot;                    // +0x18
+    BSMultiBoundNode* spRoot;          // +0x8
+    NiNode* spMoonsRoot;                     // +0x10
+    NiNode* spAuroraRoot;                    // +0x18
     void* hAurora3d;                       // +0x20
     BGSLightingTemplate* pExtLightingOverride;  // +0x28
     uint32_t hCurrentRoom;                 // +0x30
@@ -416,6 +420,7 @@ class Atmosphere : public SkyObject {};
 class Sun : public SkyObject {};
 
 // src: PC_PDB_2019 (class Sky, 1152 bytes; only the members used here are named)
+class Stars;
 class Sky
 {
 public:
@@ -426,7 +431,7 @@ public:
 
     uint8_t pad08[0x68];
     Atmosphere* pAtmosphere;     // +0x70
-    void* pStars;                // +0x78
+    Stars* pStars;                // +0x78
     Sun* pSun;                   // +0x80
     uint8_t pad88[0x20];
     NiColor SkyColor[19];        // +0xa8
@@ -486,10 +491,11 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class NiNode;
 struct Sky
 {
     uint8_t pad0[0x10];
-    void* spMoonsRoot_m_pObject; // +0x10
+    NiNode* spMoonsRoot_m_pObject; // +0x10
     uint8_t pad18[0x28];
     Object2* pCurrentClimate; // +0x40
     uint8_t pad48[0x48];
@@ -1536,6 +1542,8 @@ extern "C" float BGSLightingTemplate_GetDataFogPower(BGSLightingTemplate*);
 extern "C" float BGSLightingTemplate_GetDataFogClamp(BGSLightingTemplate*);
 extern "C" float BGSLightingTemplate_GetDataFogHighDensityScale(BGSLightingTemplate*);
 
+class BSMultiBoundNode;
+class NiNode;
 class Sky
 {
 public:
@@ -1548,9 +1556,9 @@ public:
                                   float& afFogFarHeightRange, float& afFogPower, float& afFogClamp,
                                   float& afFogHighDensityScale);
 
-    void* spRoot;                               // +0x08 NiPointer<BSMultiBoundNode>
-    void* spMoonsRoot;                          // +0x10 NiPointer<NiNode>
-    void* spAuroraRoot;                         // +0x18 NiPointer<NiNode>
+    BSMultiBoundNode* spRoot;                               // +0x08 NiPointer<BSMultiBoundNode>
+    NiNode* spMoonsRoot;                          // +0x10 NiPointer<NiNode>
+    NiNode* spAuroraRoot;                         // +0x18 NiPointer<NiNode>
     void* hAurora3d;                            // +0x20 model resource handle
     BGSLightingTemplate* pExtLightingOverride;  // +0x28
     uint32_t hCurrentRoom;                      // +0x30
@@ -2831,11 +2839,12 @@ namespace ns_Sky_ClearReferenceEffects {
 
 
 // src: PC_PDB_2019 (ReferenceEffect, reduced)
+class ReferenceEffectController;
 class ReferenceEffect : public NiRefObject
 {
 public:
     char unk10[0x30 - 0x10];
-    void* pController;   // 30
+    ReferenceEffectController* pController;   // 30
 };
 
 // src: PC_PDB_2019 (Sky, reduced)
@@ -2943,10 +2952,11 @@ public:
 };
 
 // The cloud layers of the sky.  src: PC_PDB_2019 Clouds
+class NiNode;
 class Clouds {
 public:
     const void* const* vtable;
-    void* pRoot;
+    NiNode* pRoot;
     BSGeometry* spClouds[32];
     void* hTransTexture[32];
     NiTexture* spTransTexture[32];
@@ -2991,30 +3001,38 @@ struct Unknown_TextureArray {
 };
 
 // The sky.  src: PC_PDB_2019 Sky
+class BSMultiBoundNode;
+class BGSLightingTemplate;
+class TESClimate;
+class TESWeather;
+class TESRegion;
+class Atmosphere;
+class Stars;
+class Sun;
 class Sky {
 public:
     virtual ~Sky();
 
     void StoreCloudTextures();
 
-    void* spRoot;
-    void* spMoonsRoot;
-    void* spAuroraRoot;
+    BSMultiBoundNode* spRoot;
+    NiNode* spMoonsRoot;
+    NiNode* spAuroraRoot;
     void* hAurora3d;
-    void* pExtLightingOverride;
+    BGSLightingTemplate* pExtLightingOverride;
     uint32_t hCurrentRoom;
     uint32_t hPreviousRoom;
     float fLightingTransition;
     float fLightingTransitionTimer;
-    void* pCurrentClimate;
-    void* pCurrentWeather;
-    void* pLastWeather;
-    void* pDefaultWeather;
-    void* pOverrideWeather;
-    void* pCurrentRegion;
-    void* pAtmosphere;
-    void* pStars;
-    void* pSun;
+    TESClimate* pCurrentClimate;
+    TESWeather* pCurrentWeather;
+    TESWeather* pLastWeather;
+    TESWeather* pDefaultWeather;
+    TESWeather* pOverrideWeather;
+    TESRegion* pCurrentRegion;
+    Atmosphere* pAtmosphere;
+    Stars* pStars;
+    Sun* pSun;
     Clouds* pClouds;
     uint64_t pMasser;
     uint64_t pSecunda;

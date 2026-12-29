@@ -103,11 +103,13 @@ struct hknpBody
     hkUint16 m_maxTimDistance;                // 76
 };
 
+class hknpBodyQuality;
+class hknpMotion;
 struct hknpCdBody
 {
     const hknpBody* m_body;                   // 00
-    const void* m_rootShape;                  // 08
-    const void* m_material;                   // 10
+    const hknpBodyQuality* m_rootShape;                  // 08
+    const hknpMotion* m_material;                   // 10
     const void* m_motion;                     // 18
     hkUint32 m_shapeKey;                      // 20
     hkUint32 m_shapeKeyPadding;               // 24

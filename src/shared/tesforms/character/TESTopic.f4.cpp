@@ -63,12 +63,13 @@ public:
     uint8_t pad08[0x38];
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
+class DestructibleObjectData;
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
     // src: PC_PDB_2019 (bound name)
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
-    void* data;
+    DestructibleObjectData* data;
 };
 // A form with keywords.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -86,20 +87,22 @@ public:
     void* properties;   // +08
 };
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
+class BGSLocationRefType;
 class BGSForcedLocRefType : public BaseFormComponent {
 public:
     // src: PC_PDB_2019 (bound name)
     BGSForcedLocRefType();
     virtual ~BGSForcedLocRefType();
-    void* forcedType;
+    BGSLocationRefType* forcedType;
 };
 // A form's terminal.  src: PC_PDB_2019 (class name)
+class BGSTerminal;
 class BGSNativeTerminalForm : public BaseFormComponent {
 public:
     // src: PC_PDB_2019 (bound name)
     BGSNativeTerminalForm();
     virtual ~BGSNativeTerminalForm();
-    void* terminal;
+    BGSTerminal* terminal;
 };
 
 // The kinds of dialogue topic.  src: PC_PDB_2019 (enum name); values src: reasoned
@@ -296,6 +299,8 @@ extern BSTHashMap<TESTopic*, void*> OldFileFormIDMap;
 extern BSTHashMap<TESTopic*, void*> TESTopic_AllTopicInSceneMap;
 extern TESTopic* TESTopic_pLastTopic;
 
+class BGSDialogueBranch;
+class BGSKeyword;
 class TESTopic : public TESForm, public TESFullName
 {
 public:
@@ -311,9 +316,9 @@ public:
 
     unsigned int m_Data;                     // 30
     unsigned int m_uiPriorityAndJournalIndex;  // 34
-    void* pOwnerBranch;                      // 38
+    BGSDialogueBranch* pOwnerBranch;                      // 38
     TESQuest* pOwnerQuest;                   // 40
-    void* pSubtypeKeyword;                   // 48
+    BGSKeyword* pSubtypeKeyword;                   // 48
     TESTopicInfo** pTopicInfosA;             // 50
     InfoTree* pInfoTree;                     // 58
     unsigned int uiNumTopicInfos;            // 60
@@ -1048,12 +1053,13 @@ struct TOPIC_INFO_DATA {
     unsigned short usTimeUntilReset;
 };
 
+class TESConditionItem;
 class TESTopicInfo : public TESForm {
   public:
     TESTopic *pParentTopic;
     TESGlobal *pResetGlobal;
     TESTopicInfo *pDataInfo;
-    void *objConditions;
+    TESConditionItem* objConditions;
     unsigned short iInfoIndex;
     unsigned char ucSubtitlePriority;
     bool bSaidOnce;

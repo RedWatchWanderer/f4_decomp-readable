@@ -3272,6 +3272,7 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class QueuedFile;
 struct CellLoaderTask {
     void* vtable;
     uint64_t unk08[12];

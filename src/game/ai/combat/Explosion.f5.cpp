@@ -346,6 +346,8 @@ class __declspec(novtable) TESForm
         return formType == T::FORM_TYPE ? static_cast<T *>(this) : 0;
     }
 };
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class __declspec(novtable) TESObjectREFR : public TESForm,
                                            public BSHandleRefObject,
                                            public BSTEventSink<BSActiveGraphIfInactiveEvent>,
@@ -485,8 +487,8 @@ class __declspec(novtable) TESObjectREFR : public TESForm,
     virtual void reservedVirtual197();
     TESObjectCELL *parentCell;
     OBJ_REFR data;
-    void *loadedData;
-    void *inventoryList;
+    LOADED_REF_DATA* loadedData;
+    BGSInventoryList* inventoryList;
     BSTSmartPointer<ExtraDataList> extraList;
     unsigned short refScale;
     signed char modelState;
@@ -525,10 +527,11 @@ class Items : public BaseFormComponent
 };
 } // namespace Template
 } // namespace BGSMod
+class BGSTransform;
 class BGSPreviewTransform : public BaseFormComponent
 {
   public:
-    void *transform;
+    BGSTransform* transform;
 };
 class BGSSoundTagComponent : public BaseFormComponent
 {
@@ -671,6 +674,7 @@ template <class T, class Handle> BSPointerHandle<T, Handle> &BSPointerHandle<T, 
     m_handle.handle = BSPointerHandleManagerInterface<T, HandleManager>::GetHandle(ref).get_handle();
     return *this;
 }
+class AlchemyItem;
 class ProjectileLaunchData
 {
   public:
@@ -686,7 +690,7 @@ class ProjectileLaunchData
     TESObjectCELL *parentCell;
     MagicItem *spell;
     int castingSource;
-    void *poison;
+    AlchemyItem* poison;
     int area;
     float power, scale, coneOfFireRadiusMult;
     int targetLimb;
@@ -694,6 +698,9 @@ class ProjectileLaunchData
         intentionalMiss, allow3D, penetrates, ignoreNearCollisions;
     ProjectileLaunchData();
 };
+class EffectSetting;
+class BSMagicShaderParticles;
+class NiAVObject;
 class Projectile : public TESObjectREFR
 {
   public:
@@ -710,14 +717,14 @@ class Projectile : public TESObjectREFR
     BGSExplosion *explosion;
     MagicItem *spell;
     int castingSource;
-    void *avEffect;
+    EffectSetting* avEffect;
     NiPointer<NiRefObject> projectileDBFiles;
     void *muzzleFlashDBHandle;
     NiPointer<NiRefObject> muzzleFlashArt;
-    void *particles;
+    BSMagicShaderParticles* particles;
     int targetLimb;
     NiPointer<NiRefObject> targetLimbObj;
-    void *clonePoolKey;
+    NiAVObject* clonePoolKey;
     float power, speedMult, range, age, damage, alpha, explosionTimer, blinkTimer;
     BGSObjectInstanceT<TESObjectWEAP> weaponSource;
     TESAmmo *ammoSource;

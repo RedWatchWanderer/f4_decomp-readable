@@ -303,6 +303,7 @@ protected:
 
 // Reasoned: the animation events and sequence an action resolved to, as a second base without a vtable (the
 // constructor builds these before TESActionData's vtable store); field names describe their roles.
+class TESIdleForm;
 class ActionOutput
 {
 public:
@@ -311,8 +312,8 @@ public:
     BSFixedString strAnimEvent;         // 00
     BSFixedString strTargetAnimEvent;   // 08
     unsigned int uiResult;              // 10
-    void* pSequence;                    // 18
-    void* pAnimData;                    // 20
+    TESIdleForm* pSequence;                    // 18
+    TESIdleForm* pAnimData;                    // 20
     unsigned int uiSequenceIndex;       // 28
 };
 

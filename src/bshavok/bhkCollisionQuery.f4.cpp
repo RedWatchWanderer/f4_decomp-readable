@@ -27,6 +27,7 @@ struct hkRelArray
 };
 
 // src: reasoned (hknp shape base layout from the stores below)
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -44,7 +45,7 @@ public:
     hkUint8 m_dispatchType;        // 0x13
     float m_convexRadius;          // 0x14
     hkUint64 m_userData;           // 0x18
-    void* m_properties;            // 0x20
+    hkRefCountedProperties* m_properties;            // 0x20
     hkUint64 m_reserved;           // 0x28
 };
 

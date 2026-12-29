@@ -102,6 +102,8 @@ public:
     uint32_t refCount;
 };
 
+class TESObjectCELL;
+class hknpBSWorld;
 class LoadedAreaBound : public NiRefObject
 {
 public:
@@ -111,8 +113,8 @@ public:
 private:
     __m128 m_bound;
     __m128 m_negatedBound;
-    void* m_unk30;
-    void* m_unk38;
+    TESObjectCELL* m_unk30;
+    hknpBSWorld* m_unk38;
     uint8_t m_unk40;
 };
 
@@ -655,11 +657,12 @@ public:
     hkBool32 isAddedToWorld() const { return m_broadPhaseId != 0xffffffff; }
 };
 
+class hknpMotionManager;
 class hknpBodyManager
 {
 public:
     class hknpWorld* m_world;
-    void* m_motionManager;
+    hknpMotionManager* m_motionManager;
     hkArray<hknpBody, hkContainerHeapAllocator> m_bodies;
     // other body manager members, not used here
     uint64_t uiUnknown20, uiUnknown28, uiUnknown30, uiUnknown38, uiUnknown40, uiUnknown48;

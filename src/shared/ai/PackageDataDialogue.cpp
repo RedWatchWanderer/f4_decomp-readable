@@ -100,11 +100,12 @@ namespace ns_TESDialoguePackageData_dtor {
 extern "C" void* TESDialoguePackageData_vftable;
 extern "C" void* TESPackageData_vftable;
 
+class PackageLocation;
 struct TESDialoguePackageData {
     void* vtable;
     uint64_t unk08;
     uint64_t ptopic;
-    void* pTargetLocation;
+    PackageLocation* pTargetLocation;
 };
 
 extern "C" void TESDialoguePackageData_dtor(TESDialoguePackageData* self)

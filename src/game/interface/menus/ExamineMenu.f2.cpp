@@ -71,6 +71,7 @@ inline bool operator==(const BSFixedString& a_lhs, const BSFixedString& a_rhs)
 }
 
 // An event that carries the id of a device control and the name of the user event it was bound to.
+class InputEvent;
 class IDEvent
 {
 public:
@@ -80,7 +81,7 @@ public:
 
     void* unk008;   // 0x008
     void* unk010;   // 0x010
-    void* pNext;   // 0x018
+    InputEvent* pNext;   // 0x018
     unsigned int uiTimeCode;            // 0x20
     unsigned int eHandled;            // 0x24
     BSFixedString userEvent;       // 0x28
@@ -113,6 +114,10 @@ public:
 };
 
 // The 3D view of the item shown by the inventory; it takes the input events itself and can be zoomed.
+class TESObjectREFR;
+class ExtraDataList;
+class TESBoundObject;
+class TESForm;
 class Inventory3DManager : public BSInputEventUser
 {
 public:
@@ -142,13 +147,13 @@ public:
     void* unk098;   // 0x098
     void* unk0A0;   // 0x0A0
     void* spLoadTask_m_pObject;   // 0x0A8
-    void* pTempRef;   // 0x0B0
-    void* spOriginalExtra_pPtr;   // 0x0B8
+    TESObjectREFR* pTempRef;   // 0x0B0
+    ExtraDataList* spOriginalExtra_pPtr;   // 0x0B8
     void* str3DRendererName_pData;   // 0x0C0
-    void* QueuedDisplayItem_pObject;   // 0x0C8
+    TESBoundObject* QueuedDisplayItem_pObject;   // 0x0C8
     void* QueuedDisplayItem_spStackData_pPtr;   // 0x0D0
     void* unk0D8;   // 0x0D8
-    void* pItemBase;   // 0x0E0
+    TESForm* pItemBase;   // 0x0E0
     void* unk0E8;   // 0x0E8
     void* unk0F0;   // 0x0F0
     void* unk0F8;   // 0x0F8
@@ -175,6 +180,9 @@ public:
 };
 
 // A menu of a workbench; it shows the selected item in a 3D view of its own.
+class BSGFxShaderFXTarget;
+class ButtonHintBar;
+class NiNode;
 class WorkbenchMenuBase : public IMenu
 {
 public:
@@ -195,8 +203,8 @@ public:
     void* ShaderFXObjectsA_pBuffer;   // 0x070
     void* unk078;   // 0x078
     void* unk080;   // 0x080
-    void* pFilterHolder__Myptr;   // 0x088
-    void* pButtonHintBar_mc__Myptr;   // 0x090
+    BSGFxShaderFXTarget* pFilterHolder__Myptr;   // 0x088
+    ButtonHintBar* pButtonHintBar_mc__Myptr;   // 0x090
     void* CachedColorFXInfosA_pBuffer;   // 0x098
     void* unk0A0;   // 0x0A0
     void* unk0A8;   // 0x0A8
@@ -206,8 +214,8 @@ public:
     void* unk0C8;   // 0x0C8
     void* MenuHUDMode_AlignedBuffer;   // 0x0D0
     void* unk0D8;   // 0x0D8
-    void* spSharedContainerRef_m_pObject;   // 0x0E0
-    void* spWorkbenchContainerRef_m_pObject;   // 0x0E8
+    TESObjectREFR* spSharedContainerRef_m_pObject;   // 0x0E0
+    TESObjectREFR* spWorkbenchContainerRef_m_pObject;   // 0x0E8
     void* SharedContainersA_pBuffer;   // 0x0F0
     void* unk0F8;   // 0x0F8
     void* unk100;   // 0x100
@@ -239,9 +247,9 @@ public:
     void* unk2E0;   // 0x2E0
     void* unk2E8;   // 0x2E8
     void* unk2F0;   // 0x2F0
-    void* spWorkbenchRef_m_pObject;   // 0x2F8
-    void* spRecipeExtraDataList_pPtr;   // 0x300
-    void* spdbItem3DGeometry_m_pObject;   // 0x308
+    TESObjectREFR* spWorkbenchRef_m_pObject;   // 0x2F8
+    ExtraDataList* spRecipeExtraDataList_pPtr;   // 0x300
+    NiNode* spdbItem3DGeometry_m_pObject;   // 0x308
     void* QueuedCraftingComponentsA_pBuffer;   // 0x310
     void* unk318;   // 0x318
     void* unk320;   // 0x320
@@ -252,6 +260,8 @@ public:
 
 // The menu of a workbench that shows one item up close; the triggers move the 3D view closer or farther.
 // Member names and offsets: src: PC_PDB_2019 0x140b1ac00
+class TESObjectMISC;
+class BGSKeyword;
 class ExamineMenu : public WorkbenchMenuBase
 {
 public:
@@ -260,7 +270,7 @@ public:
     void* ComponentFunctor_Components_pBuffer;   // 0x340
     void* unk348;   // 0x348
     void* unk350;   // 0x350
-    void* ComponentFunctor_pObject;   // 0x358
+    TESObjectMISC* ComponentFunctor_pObject;   // 0x358
     void* unk360;   // 0x360
     int eInspectModeState;         // 0x368 (ExamineMenu::INSPECT_MODE_STATE)
     unsigned int InventorySource_iBits;           // 0x36C
@@ -294,7 +304,7 @@ public:
     void* SlotObjects_pBuffer;   // 0x440
     void* unk448;   // 0x448
     void* unk450;   // 0x450
-    void* spExtraDataList_pPtr;   // 0x458
+    ExtraDataList* spExtraDataList_pPtr;   // 0x458
     unsigned int uiSlotObjectIndex;   // 0x460
     unsigned int unk464;           // 0x464
     void* ButtonAnimBase_pObjectInterface;   // 0x468
@@ -325,7 +335,7 @@ public:
     void* unk530;   // 0x530
     void* CurrentModsList_mValue;   // 0x538
     void* CurrentModsList_DataAux;   // 0x540
-    void* ModdedInventoryItem_pObject;   // 0x548
+    TESBoundObject* ModdedInventoryItem_pObject;   // 0x548
     void* ModdedInventoryItem_spStackData_pPtr;   // 0x550
     bool bQueueItemHighlight;      // 0x558
     float ZoomDistance;            // 0x55C
@@ -347,7 +357,7 @@ public:
     void* unk5C8;   // 0x5C8
     void* ItemSelectList_mValue;   // 0x5D0
     void* ItemSelectList_DataAux;   // 0x5D8
-    void* pKeyword;                 // 0x5E0
+    BGSKeyword* pKeyword;                 // 0x5E0
     bool bQueueChangeCameraPosition;   // 0x5E8
     bool bReturnToInspect;             // 0x5E9
     bool bHighlightStoredItem;         // 0x5EA

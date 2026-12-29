@@ -44,6 +44,7 @@ struct hknpVehicleTransmission
 	char m_reservedBase[8];
 };
 
+class hknpWorld;
 class hknpVehicleInstance
 {
 public:
@@ -55,7 +56,7 @@ public:
 	};
 
 	char m_reserved0[32];
-	void* m_world;
+	hknpWorld* m_world;
 	hknpVehicleData* m_data;
 	char m_reserved1[128 - 48];
 	WheelInfo* m_wheelsInfoData;

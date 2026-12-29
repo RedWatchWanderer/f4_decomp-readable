@@ -42,11 +42,12 @@ public:
 };
 
 // src: PC_PDB_2019 struct OBJ_REFR (0x30)
+class TESBoundObject;
 struct __declspec(align(16)) OBJ_REFR
 {
     NiPoint3A Angle;      // 0x0
     NiPoint3A Location;   // 0x10
-    void* pObjectReference;   // 0x20
+    TESBoundObject* pObjectReference;   // 0x20
 };
 
 extern const __m128 DirectX_g_XMInfinity;   // four +infinity floats (no map name)

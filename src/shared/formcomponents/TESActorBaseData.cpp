@@ -452,10 +452,11 @@ void ActorBaseData::TESActorBaseData_ClearDataComponent()
 
 // @f4 0x140148490
 namespace ns_TESActorBaseData_InitComponent {
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  const void *sourceFiles;
+  const TESFileArray* sourceFiles;
   unsigned flags, formID;
   unsigned short changeFlags;
   unsigned char formType;
@@ -768,6 +769,8 @@ enum TEMPLATE_USE_FLAG {
     TEMPLATE_USE_FLAG_COUNT = 13
 };
 
+class TESLevItem;
+class BGSVoiceType;
 class TESActorBaseData {
 public:
     // SetTemplateForm
@@ -777,8 +780,8 @@ private:
     void* pVtbl;                            // +0x00
     uint8_t actorData[20];                  // +0x08
     int32_t iChangeFlags;                   // +0x1c
-    void* pDeathItem;                       // +0x20
-    void* pVoiceType;                       // +0x28
+    TESLevItem* pDeathItem;                       // +0x20
+    BGSVoiceType* pVoiceType;                       // +0x28
     TESForm* pBaseTemplateForm;   // +0x30
     TESForm** ppTemplateFormA;    // +0x38
 };

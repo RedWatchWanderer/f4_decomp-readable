@@ -234,7 +234,7 @@ template <> struct hknpThreadSafetyCheck::Accessor<1> {
   ~Accessor() { m_owner.releaseWriteAccess(); }
 };
 struct hknpBodyManager {
-  void *m_world;
+  hknpWorld* m_world;
   void *m_motionManager;
   hkArray<hknpBody> m_bodies;
   char m_state[168];
@@ -317,6 +317,8 @@ public:
   bool m_alreadyUsed;
   virtual void init(const hknpVehicleInstance *);
 };
+class hknpVehicleAerodynamics;
+class hknpVehicleDriverInputStatus;
 class hknpVehicleInstance : public hknpUnaryAction {
 public:
   struct WheelInfo {
@@ -337,12 +339,12 @@ public:
   hknpVehicleData *m_data;
   void *m_driverInput, *m_steering, *m_engine, *m_transmission, *m_brake;
   hknpVehicleSuspension *m_suspension;
-  void *m_aerodynamics;
+  hknpVehicleAerodynamics* m_aerodynamics;
   hknpVehicleWheelCollide *m_wheelCollide;
   void *m_tyreMarks, *m_velocityDamper;
   hkArray<WheelInfo> m_wheelsInfo;
   float m_frictionStatus[18];
-  void *m_deviceStatus;
+  hknpVehicleDriverInputStatus* m_deviceStatus;
   hkArray<hkBool> m_isFixed;
   float m_wheelsTimeSinceMaxPedalInput;
   hkBool m_tryingToReverse;

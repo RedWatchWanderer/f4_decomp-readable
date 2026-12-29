@@ -403,6 +403,7 @@ struct hknpShapeCastQuery : public hknpCollisionQuery
 	hkVector4f m_direction;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -438,7 +439,7 @@ class hknpShape : public hkReferencedObject
 		hkUint8 m_dispatchType;
 		hkReal m_convexRadius;
 		hkUint64 m_userData;
-		const void* m_properties;
+		const hkRefCountedProperties* m_properties;
 };
 
 class hknpConvexShape : public hknpShape

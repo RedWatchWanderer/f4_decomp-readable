@@ -198,6 +198,7 @@ float BSStripPSysData_GetPointLastUpdateTime(StripParticleData* data, uint16_t i
 void BSStripPSysData_UpdatePoints(StripParticleData* data, uint16_t index, float time, void* system, void* transform);  // adds a strip point
 
 // src: RTTI (.?AVBSPSysStripUpdateModifier@@); fields from this function
+class NiParticleSystem;
 class BSPSysStripUpdateModifier {
 public:
     virtual ~BSPSysStripUpdateModifier();
@@ -205,7 +206,7 @@ public:
     void* unk08;
     void* m_kName_pData;
     void* unk18;
-    void* m_pkTarget;
+    NiParticleSystem* m_pkTarget;
     void* unk28;
     float updateDelta;  // 30
 };

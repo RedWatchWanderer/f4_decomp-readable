@@ -108,6 +108,7 @@ hkaQuantizedAnimation::hkaQuantizedAnimation(
 
 // @f4 0x141fa8270
 namespace ns_hkaQuantizedAnimation_ctor_PerTrackCompressionParams {
+class hkaAnimatedReferenceFrame;
 class hkaAnimation : public hkReferencedObject {
   protected:
     hkaAnimation(const hkaAnimation &);
@@ -116,7 +117,7 @@ class hkaAnimation : public hkReferencedObject {
     int m_type;
     float m_duration;
     int m_numberOfTransformTracks, m_numberOfFloatTracks;
-    void *m_extractedMotion;
+    hkaAnimatedReferenceFrame* m_extractedMotion;
     hkArray<void *> m_annotationTracks;
 };
 

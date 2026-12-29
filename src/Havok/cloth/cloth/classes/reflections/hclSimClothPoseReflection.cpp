@@ -89,12 +89,13 @@ struct hkMemoryAllocator
 };
 
 // hclSimClothPose  // src: PDB 1.10.155
+class hkVector4f;
 struct hclSimClothPose
 {
     const unsigned char* __vftable;   // 0x00
     unsigned __int64 reserved;        // 0x08
     char* m_name;                     // 0x10
-    void* m_positionsData;            // 0x18
+    hkVector4f* m_positionsData;            // 0x18
     int m_positionsSize;              // 0x20
     int m_capacityAndFlags;           // 0x24
 };

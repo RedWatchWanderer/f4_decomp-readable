@@ -1015,6 +1015,9 @@ public:
 };
 
 // src: PC_PDB_2019 (class layout); the base class data between 0x20 and 0x100 is not used here.
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm
 {
 public:
@@ -1039,15 +1042,15 @@ public:
     uint64_t uiUnknownA0;   // meaning unknown (base class data)
     uint64_t uiUnknownA8;   // meaning unknown (base class data)
     uint64_t uiUnknownB0;   // meaning unknown (base class data)
-    void* pParentCell;      // 0xB8
+    TESObjectCELL* pParentCell;      // 0xB8
     uint64_t uiDataC0;      // OBJ_REFR data, meaning unknown
     uint64_t uiDataC8;      // OBJ_REFR data, meaning unknown
     uint64_t uiDataD0;      // OBJ_REFR data, meaning unknown
     uint64_t uiDataD8;      // OBJ_REFR data, meaning unknown
     uint64_t uiDataE0;      // OBJ_REFR data, meaning unknown
     uint64_t uiDataE8;      // OBJ_REFR data, meaning unknown
-    void* pLoadedData;      // 0xF0 LOADED_REF_DATA*
-    void* pInventoryList;   // 0xF8 BGSInventoryList*
+    LOADED_REF_DATA* pLoadedData;      // 0xF0 LOADED_REF_DATA*
+    BGSInventoryList* pInventoryList;   // 0xF8 BGSInventoryList*
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
 };
 
@@ -2203,8 +2206,9 @@ public:
 };
 }
 
+class TESQuest;
 struct BGSRefAliasInstanceData {
-    void* pQuest;
+    TESQuest* pQuest;
     BGSRefAlias* pAlias;
     void* pInstancedPackages;
 };
@@ -2660,6 +2664,8 @@ public:
 };
 
 
+class BGSLocation;
+class TESGlobal;
 class TESQuest : public TESForm {
 public:
     enum { QUEST_FLAG_ENABLED = 1 }; // name reasoned
@@ -2681,8 +2687,8 @@ public:
     uint64_t uiAliasedLocMapB0; // pAliasedLocMap (hash map), meaning unknown
     BSTArray<void*, BSTArrayHeapAllocator> hAliasedHandlesA;
     BSReadWriteLock AliasAccessLock;
-    void* pNonDormantLocation;    // BGSLocation*
-    void* pQuestCompleteXPGlobal; // TESGlobal*
+    BGSLocation* pNonDormantLocation;    // BGSLocation*
+    TESGlobal* pQuestCompleteXPGlobal; // TESGlobal*
     void* cSWFFile;               // BSFixedString
     QUEST_DATA data;
 };
@@ -2875,8 +2881,9 @@ public:
     bool HasKeyword(const BGSKeyword* apKeyword) const;
 };
 
+class TESQuest;
 struct BGSRefAliasInstanceData {
-    void* pQuest;
+    TESQuest* pQuest;
     const BGSRefAlias* pAlias;
     void* pInstancedPackages;
 };
@@ -3521,10 +3528,11 @@ void ExtraScriptedAnimDependence::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) 
 
 // @f4 0x1400c4f20
 namespace ns_ExtraKeywords_AddOverride {
+class TESFileArray;
 class BGSKeyword {
 public:
     virtual ~BGSKeyword();
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t uiFormFlags;
     uint32_t uiFormID;
 };
@@ -5612,9 +5620,10 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };
@@ -5790,10 +5799,12 @@ void LinkedReferenceArray::ConditionalRemove(const RemoveLinkedReference& predic
 
 // @f4 0x1400cc400
 namespace ns_BSTArray_ConditionalRemove_lambda_bbfc9f75 {
+class TESQuest;
+class BGSRefAlias;
 struct BGSRefAliasInstanceData
 {
-    void* pQuest;
-    void* pAlias;
+    TESQuest* pQuest;
+    BGSRefAlias* pAlias;
     uint64_t pInstancedPackagesA;
 };
 
@@ -6893,6 +6904,7 @@ struct ScopedMemoryContext
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
+class NiNode;
 class NiAVObject
 {
 public:
@@ -6900,7 +6912,7 @@ public:
     virtual void DeleteThis();
     volatile long m_uiRefCount;     // 0x08
     char pad0c[0x28 - 0x0c];
-    void* m_pkParent;               // 0x28
+    NiNode* m_pkParent;               // 0x28
 };
 
 // TaskQueueInterface::QueueNodeDetach

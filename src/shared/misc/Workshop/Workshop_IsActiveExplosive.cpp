@@ -26,6 +26,7 @@ public:
     float GetObjectHealth();
 };
 
+class DestructibleObjectData;
 class BGSDestructibleObjectForm
 {
 public:
@@ -34,7 +35,7 @@ public:
     float CalculateDangerousExplosionTerminalTime(unsigned char aucDamageStage, float afMinTime, float afMaxTime, BGSExplosion** appExplosion, bool* apbFound);
 
     virtual ~BGSDestructibleObjectForm();
-    void* pData;    // 08
+    DestructibleObjectData* pData;    // 08
 };
 
 class TESObjectREFR : public TESForm

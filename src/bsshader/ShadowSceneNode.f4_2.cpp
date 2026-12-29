@@ -237,10 +237,11 @@ struct ScrapFunctor {
     void* allocator;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 };
@@ -383,13 +384,14 @@ public:
     NiTPointerList<BSPortal*> QPortalList;
 };
 
+class BSPortalSharedNode;
 class BSPortal {
 public:
     char pad00[0x108];
     bool bVertexInside[4];
     char pad10c[0x130 - 0x10c];
     BSMultiBoundRoom* pRooms[2];
-    void* pKey;
+    BSPortalSharedNode* pKey;
     __forceinline bool AllOutside() const {
         return ((((((bVertexInside[3] == 0) << 1) | (bVertexInside[2] == 0)) << 1 | (bVertexInside[1] == 0)) << 1) |
                 (bVertexInside[0] == 0)) == 0xf;
@@ -403,6 +405,7 @@ public:
     NiTPointerList<BSOcclusionShape*> OccluderList;
 };
 
+class NiVisibleArray;
 class BSCullingProcess {
 public:
     virtual void GetRTTI();
@@ -437,7 +440,7 @@ public:
     virtual void v1d();
     virtual bool TestBaseVisibility(BSPortal* apPortal);
     void* pad08;
-    void* pad10;
+    NiVisibleArray* pad10;
     NiCamera* m_pkCamera;
     char pad20[0x150 - 0x20];
     BSPortalGraphEntry* pPortalGraphEntry;

@@ -56,9 +56,10 @@ static inline void *allocate(size_t size) {
   return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
+class TESFileArray;
 struct TESForm {
   void **methods;
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   unsigned short gameFlags;

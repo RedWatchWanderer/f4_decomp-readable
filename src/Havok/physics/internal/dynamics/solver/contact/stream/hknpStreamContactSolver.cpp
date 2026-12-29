@@ -843,13 +843,15 @@ struct hknpCollisionFlags
 
 
 // src: PDB 1.10.155
+class hknpBodyQuality;
+class hknpShape;
 struct hknpCdBodyBase
 {
 	public:
 		const hknpBody* m_body;          // 0x00
-		const void* m_quality;           // 0x08
+		const hknpBodyQuality* m_quality;           // 0x08
 		const hknpMotion* m_motion;      // 0x10
-		const void* m_rootShape;         // 0x18
+		const hknpShape* m_rootShape;         // 0x18
 		const hknpMaterial* m_material;  // 0x20
 		unsigned int m_shapeKey;         // 0x28
 };
@@ -1580,20 +1582,23 @@ public:
     return friction;
   }
 };
+class hknpBodyQuality;
+class hknpShape;
 struct hknpCdBodyBase {
   const hknpBody *m_body;
-  const void *m_quality;
+  const hknpBodyQuality* m_quality;
   const hknpMotion *m_motion;
-  const void *m_rootShape;
+  const hknpShape* m_rootShape;
   const hknpMaterial *m_material;
 };
+class hknpMotionProperties;
 class hknpSimulationThreadContext {
 public:
   void *m_world, *m_qualities;
   unsigned m_numQualities;
-  void *m_materials;
+  hknpMaterial* m_materials;
   unsigned m_numMaterials;
-  void *m_motionProperties;
+  hknpMotionProperties* m_motionProperties;
   hknpModifierManager *m_modifierManager;
 };
 struct hknpManifoldCollisionCache {
@@ -2663,24 +2668,32 @@ public:
 } // namespace hkBlockStreamBase
 template <> class hkBlockStream<hkCommand> : public hkBlockStreamBase::Stream {};
 // src: PC_PDB_2019 hknpSimulationThreadContext
+class hknpWorld;
+class hknpBodyQuality;
+class hknpMaterial;
+class hknpMotionProperties;
+class hknpShapeTagCodec;
+class hknpDeactivationThreadData;
+class hknpDeactivationStepInfo;
+class hknpSpaceSplitterData;
 class hknpSimulationThreadContext {
 public:
-  void *m_world;
-  const void *m_qualities;
+  hknpWorld* m_world;
+  const hknpBodyQuality* m_qualities;
   hkPadSpu<unsigned int> m_numQualities;
-  const void *m_materials;
+  const hknpMaterial* m_materials;
   hkPadSpu<unsigned int> m_numMaterials;
-  const void *m_motionProperties;
+  const hknpMotionProperties* m_motionProperties;
   hkPadSpu<hknpModifierManager *> m_modifierManager;
-  const void *m_shapeTagCodec;
+  const hknpShapeTagCodec* m_shapeTagCodec;
   int m_contactSolverType;
   hknpInplaceTriangleShape m_triangleShapePrototype0, m_triangleShapePrototype1;
   void *m_triangleShapePrototypes[2];
-  void *m_deactivationData;
+  hknpDeactivationThreadData* m_deactivationData;
   hknpSolverStepInfo *m_solverStepInfo;
-  void *m_deactivationStepInfo;
+  hknpDeactivationStepInfo* m_deactivationStepInfo;
   void *m_cellIdxToGlobalSolverId;
-  void *m_spaceSplitterData;
+  hknpSpaceSplitterData* m_spaceSplitterData;
   bool m_useHeapMemoryForJacobians;
   void *m_tempAllocator, *m_heapAllocator, *m_jacobianAllocator;
   void *m_jacInjectors[3];
@@ -10585,6 +10598,7 @@ namespace ns_StreamContactSolver_solveNormals_1_1_1_1_1 {
 
 class hknpCsUint8Reader;
 struct hknpSolverVelocity;
+class hknpManifoldCollisionCache;
 struct hknpStreamContactJacobian {
   hkUint8 m_type, m_flags, m_numPoints, m_frictionType, m_modTypes,
       m_manifoldType, m_clipImpulseFraction, m_padding0;
@@ -10593,7 +10607,7 @@ struct hknpStreamContactJacobian {
   hkUint32 m_padding1;
   hkVector4f m_normal;
   hkUint16 m_contactPlaneNormal[3], m_padding2;
-  void *m_manifoldCache;
+  hknpManifoldCollisionCache* m_manifoldCache;
 };
 namespace StreamContactSolver {
 struct PairVelocities {
@@ -14426,6 +14440,7 @@ public:
       hkBlockStreamBase_Reader_advanceToNewBlock(this);
   }
 };
+class hknpManifoldCollisionCache;
 struct hknpStreamContactJacobian {
   unsigned char flags, solverFlags, numContactPoints, frictionType,
       modifierFlags;
@@ -14436,7 +14451,7 @@ struct hknpStreamContactJacobian {
   __m128 normal;
   unsigned manifoldId;
   unsigned short indexA, indexB;
-  const void *cache;
+  const hknpManifoldCollisionCache* cache;
   void copyFrom(const hknpStreamContactJacobian &s) {
     flags = s.flags;
     solverFlags = s.solverFlags;

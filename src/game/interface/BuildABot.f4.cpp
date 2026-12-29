@@ -718,12 +718,13 @@ public:
     BSReadWriteLock* pLock;
 };
 
+class BSExtraData;
 class BaseExtraList
 {
 public:
     BSExtraData* GetExtraData(unsigned char aeType) const;
 
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pPresence;
 };
@@ -1380,11 +1381,12 @@ public:
     BSReadWriteLock* pLock;
 };
 
+class BSExtraData;
 class BaseExtraList {
 public:
     BSExtraData* GetExtraData(unsigned char aeType) const;
 
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pPresence;
 };
@@ -1409,12 +1411,13 @@ public:
 };
 
 
+class TESBoundObject;
 struct OBJ_REFR {
     NiPoint3 Angle;
     float fAnglePad;
     NiPoint3 Location;
     float fLocationPad;
-    void* pObjectReference;
+    TESBoundObject* pObjectReference;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

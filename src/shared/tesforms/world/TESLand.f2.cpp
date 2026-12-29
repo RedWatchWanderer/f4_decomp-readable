@@ -162,6 +162,7 @@ class TESLandTexture;
 class TESObjectCELL;
 
 // src: PC_PDB_2019 (TESObjectLAND : TESForm, TESChildCell; 0x48 bytes)
+class QueuedFile;
 class TESObjectLAND : public TESForm, public TESChildCell
 {
 public:
@@ -188,7 +189,7 @@ public:
 
     unsigned char Data[8];          // 0x28 OBJ_LAND (not used here)
     TESObjectCELL* pParentCell;     // 0x30
-    void* spQueuedTextures;         // 0x38 NiPointer<QueuedFile> (not used here)
+    QueuedFile* spQueuedTextures;         // 0x38 NiPointer<QueuedFile> (not used here)
     LoadedLandData* pLoadedData;    // 0x40
 };
 
@@ -237,10 +238,11 @@ struct HeightBounds {
     float maxZ;
 };
 
+class NiCamera;
 struct NiUpdateData {
     float time;
     uint32_t pad04;
-    void* camera;
+    NiCamera* camera;
     uint32_t flags10;
     uint32_t flags14;
     uint32_t flags18;

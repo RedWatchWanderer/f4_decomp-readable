@@ -11,11 +11,12 @@ bool operator==(const BSFixedString& arString, const char* apString);
 
 
 // src: PC_PDB_2019 (LoadedIdleAnimData, reduced to what this search reads)
+class hkbAnimationBindingWithTriggers;
 struct LoadedIdleAnimData
 {
     BSFixedString strFilename;       // 00
     void* pAnimationData;            // 08
-    void* pBindingData;              // 10
+    hkbAnimationBindingWithTriggers* pBindingData;              // 10
     uint64_t uiLoadedHandle;         // 18
     uint64_t uiAnimationGraph;       // 20
 };

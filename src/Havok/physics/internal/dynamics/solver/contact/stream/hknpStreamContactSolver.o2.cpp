@@ -185,6 +185,7 @@ namespace ns_StreamContactSolver_solveContactNormals_1_0_0_1_1_1 {
 
 class hknpCsUint8Reader;
 struct hknpSolverVelocity;
+class hknpManifoldCollisionCache;
 struct hknpStreamContactJacobian {
     hkUint8 m_type, m_flags, m_numPoints, m_frictionType, m_modTypes, m_manifoldType, m_clipImpulseFraction,
         m_padding0;
@@ -193,7 +194,7 @@ struct hknpStreamContactJacobian {
     hkUint32 m_padding1;
     hkVector4f m_normal;
     hkUint16 m_contactPlaneNormal[3], m_padding2;
-    void *m_manifoldCache;
+    hknpManifoldCollisionCache* m_manifoldCache;
 };
 namespace StreamContactSolver {
 struct PairVelocities {
@@ -320,6 +321,7 @@ namespace ns_StreamContactSolver_solvePairNormal_1_1_0_1 {
 #define g_vectorfConstants g_vectorfConstants_2
 
 struct hknpSolverVelocity;
+class hknpManifoldCollisionCache;
 struct hknpStreamContactJacobian {
   hkUint8 m_type, m_flags, m_numPoints, m_frictionType, m_modTypes, m_manifoldType,
       m_clipImpulseFraction, m_padding0;
@@ -328,7 +330,7 @@ struct hknpStreamContactJacobian {
   hkUint32 m_padding1;
   hkVector4f m_normal;
   hkUint16 m_contactPlaneNormal[3], m_padding2;
-  void *m_manifoldCache;
+  hknpManifoldCollisionCache* m_manifoldCache;
 };
 namespace StreamContactSolver {
 struct PairVelocities {
@@ -433,6 +435,7 @@ void solvePairNormal<1, 1, 0, 1>(const hknpStreamContactJacobian *header, const 
 // @f4 0x1416cf310
 namespace ns_StreamContactSolver_solvePairNormal_0_1_1_1 {
 struct hknpSolverVelocity;
+class hknpManifoldCollisionCache;
 struct hknpStreamContactJacobian {
   hkUint8 m_type, m_flags, m_numPoints, m_frictionType, m_modTypes, m_manifoldType,
       m_clipImpulseFraction, m_padding0;
@@ -441,7 +444,7 @@ struct hknpStreamContactJacobian {
   hkUint32 m_padding1;
   hkVector4f m_normal;
   hkUint16 m_contactPlaneNormal[3], m_padding2;
-  void *m_manifoldCache;
+  hknpManifoldCollisionCache* m_manifoldCache;
 };
 namespace StreamContactSolver {
 struct PairVelocities {

@@ -206,6 +206,8 @@ public:
     void* unk068;                   // 0x068
 };
 
+class BSGFxShaderFXTarget;
+class ButtonHintBar;
 class GameMenuBase : public IMenu
 {
 public:
@@ -213,8 +215,8 @@ public:
     void* ShaderFXObjectsA_pBuffer;                   // 0x070
     void* unk078;                   // 0x078
     void* unk080;                   // 0x080
-    void* pFilterHolder__Myptr;                   // 0x088
-    void* pButtonHintBar_mc__Myptr;                   // 0x090
+    BSGFxShaderFXTarget* pFilterHolder__Myptr;                   // 0x088
+    ButtonHintBar* pButtonHintBar_mc__Myptr;                   // 0x090
     void* CachedColorFXInfosA_pBuffer;                   // 0x098
     void* unk0A0;                   // 0x0A0
     void* unk0A8;                   // 0x0A8
@@ -231,6 +233,10 @@ enum ContainerMenuMode
     WORKBENCH = 6
 };
 
+class TESObjectREFR;
+class ExtraDataList;
+class TESBoundObject;
+class TESForm;
 class ContainerMenuBase : public GameMenuBase
 {
 public:
@@ -258,12 +264,12 @@ public:
     void* unk150;                   // 0x150
     void* unk158;                   // 0x158
     void* unk160;                   // 0x160
-    void* pPlayerBracketBackground_mc__Myptr;                   // 0x168
-    void* pContainerBracketBackground_mc__Myptr;                   // 0x170
-    void* pContainerList_mc__Myptr;                   // 0x178
-    void* pPlayerInventory_mc__Myptr;                   // 0x180
-    void* pContainerInventory_mc__Myptr;                   // 0x188
-    void* pItemCard_mc__Myptr;                   // 0x190
+    BSGFxShaderFXTarget* pPlayerBracketBackground_mc__Myptr;                   // 0x168
+    BSGFxShaderFXTarget* pContainerBracketBackground_mc__Myptr;                   // 0x170
+    BSGFxShaderFXTarget* pContainerList_mc__Myptr;                   // 0x178
+    BSGFxShaderFXTarget* pPlayerInventory_mc__Myptr;                   // 0x180
+    BSGFxShaderFXTarget* pContainerInventory_mc__Myptr;                   // 0x188
+    BSGFxShaderFXTarget* pItemCard_mc__Myptr;                   // 0x190
     void* pQuantityMenu_mc__Myptr;                   // 0x198
     void* unk1A0;                   // 0x1A0
     void* PlayerInv_pSinksA_pBuffer;                   // 0x1A8
@@ -305,13 +311,13 @@ public:
     void* unk338;                   // 0x338
     void* unk340;                   // 0x340
     void* _3DModelManager_spLoadTask_m_pObject;                   // 0x348
-    void* _3DModelManager_pTempRef;                   // 0x350
-    void* _3DModelManager_spOriginalExtra_pPtr;                   // 0x358
+    TESObjectREFR* _3DModelManager_pTempRef;                   // 0x350
+    ExtraDataList* _3DModelManager_spOriginalExtra_pPtr;                   // 0x358
     void* _3DModelManager_str3DRendererName_pData;                   // 0x360
-    void* _3DModelManager_QueuedDisplayItem_pObject;                   // 0x368
+    TESBoundObject* _3DModelManager_QueuedDisplayItem_pObject;                   // 0x368
     void* _3DModelManager_QueuedDisplayItem_spStackData_pPtr;                   // 0x370
     void* unk378;                   // 0x378
-    void* _3DModelManager_pItemBase;                   // 0x380
+    TESForm* _3DModelManager_pItemBase;                   // 0x380
     void* unk388;                   // 0x388
     void* unk390;                   // 0x390
     void* unk398;                   // 0x398

@@ -1160,12 +1160,13 @@ namespace {
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a29f16(void* apItems, const CollectResistances& arVisitor);
 
 // src: PC_PDB_2019 (class name).  Reasoned layout of the members read here.
+class AIProcess;
 class Actor {
 public:
     char Unknown000[0xf8];
     BGSInventoryList* pInventoryList;   // +0xf8
     char Unknown100[0x200];
-    void* pCurrentProcess;              // +0x300
+    AIProcess* pCurrentProcess;              // +0x300
 };
 
 namespace {

@@ -91,13 +91,14 @@ extern const char str_NA[];
 class BGSAnimationSequencer;
 class BGSActionData;
 
+class TESIdleForm;
 struct ActionOutput
 {
     BSFixedString AnimEvent;
     BSFixedString TargetAnimEvent;
     int iResult;
-    void* pSequence;
-    const void* pAnimObjIdle;
+    TESIdleForm* pSequence;
+    const TESIdleForm* pAnimObjIdle;
     unsigned int uiSequenceIndex;
 };
 

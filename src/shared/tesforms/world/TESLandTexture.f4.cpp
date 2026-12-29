@@ -7,10 +7,11 @@
 
 // @f4 0x1403ab150
 namespace ns_TESLandTexture_InitItemImpl {
+class TESFileArray;
 class TESForm {
 public:
   virtual void InitItemImpl();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags, formID;
   unsigned short changeFlags;
   unsigned char formType;

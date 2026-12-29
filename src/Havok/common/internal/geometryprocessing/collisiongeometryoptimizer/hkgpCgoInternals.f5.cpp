@@ -97,6 +97,7 @@ struct IEdgeCollapse : public ITriangleRemoval
 };
 }
 
+class hkGeometry;
 class hkgpCgoInternal
 {
 public:
@@ -172,7 +173,7 @@ public:
     hkUint8 m_configUseAccumulatedError;
     hkUint8 m_configUseLegacySolver;
     void* m_cstMetric;
-    void* m_geometry;
+    hkGeometry* m_geometry;
     void* m_meshVtable;
     hkUint32 m_meshMemSizeAndRefCount;
     void* m_meshVertexPools;
@@ -319,6 +320,7 @@ struct IEdgeCollapse : public ITriangleRemoval
 };
 }
 
+class hkGeometry;
 class hkgpCgoInternal
 {
 public:
@@ -370,7 +372,7 @@ public:
     hkUint8 m_recordHistory;
     hkUint16 m_unk4E;
     void* m_unk50;
-    void* m_geometry;
+    hkGeometry* m_geometry;
     void* m_meshVtable;
     hkUint32 m_meshMemSizeAndRefCount;
     void* m_meshVertexPools;

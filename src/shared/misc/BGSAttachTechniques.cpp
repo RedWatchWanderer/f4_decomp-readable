@@ -127,15 +127,18 @@ namespace ns_RefAttachTechniqueInput_Clear {
 struct SceneObject;
 
 
+class TESObjectREFR;
+class TESRace;
+class bhkWorld;
 struct RefAttachTechniqueInput
 {
     const void* methods;
     SceneObject* source;
     SceneObject* target;
     uint32_t state;
-    void* attachment;
-    void* attachmentNode;
-    void* attachmentState;
+    TESObjectREFR* attachment;
+    TESRace* attachmentNode;
+    bhkWorld* attachmentState;
     uint32_t attachmentFlags;
     FixedString attachPoint;
 };
@@ -713,10 +716,11 @@ public:
 };
 } // namespace BSAttachTechniques
 
+class TESObjectREFR;
 struct RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput {
   virtual ~RefAttachTechniqueInput();
   virtual void Clear();
-  void *pObject;
+  TESObjectREFR* pObject;
 };
 
 typedef BSTArray<NiPointer<NiAVObject> > AttachObjArray;
@@ -3465,12 +3469,15 @@ public:
     int value;   // +0x18
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 class NiNode : public NiAVObject {
 public:
     void* unk008;
     void* m_kName_pData;
-    void* m_spControllers_m_pObject;
-    void* pExtra;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
     NiNode* parent;      // +0x28
     void* unk030;
     void* unk038;
@@ -3498,7 +3505,7 @@ public:
     void* unk0e8;
     void* unk0f0;
     void* unk0f8;
-    void* m_spCollisionObject_m_pObject;
+    NiCollisionObject* m_spCollisionObject_m_pObject;
     void* m_uFlags_Flags;
     void* uiUserData;
     void* unk118;
@@ -3510,7 +3517,7 @@ public:
 
 struct RefAttachTechniqueInput {
     void* unk00;             // +0x00
-    void* spRoot_m_pObject;             // +0x08
+    NiNode* spRoot_m_pObject;             // +0x08
     NiAVObject* object;      // +0x10
     uint32_t attach;         // +0x18
     uint32_t unk1c;          // +0x1c

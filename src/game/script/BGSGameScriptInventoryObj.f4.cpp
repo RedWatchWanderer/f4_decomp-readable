@@ -286,6 +286,7 @@ public:
 };
 
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -344,7 +345,7 @@ public:
     virtual TESObjectREFR* UnknownVirtual32();
     virtual const TESObjectREFR* UnknownVirtual32() const;
 
-    void* pSourceFiles;          // meaning unknown here
+    TESFileArray* pSourceFiles;          // meaning unknown here
     unsigned int iFormFlags;
     unsigned int iFormID;
 };

@@ -201,9 +201,10 @@ public:
     int m_bufferIdx;
 };
 
+class hclClothData;
 class hclClothInstance : public hkReferencedObject {
 public:
-    const void* m_clothData;
+    const hclClothData* m_clothData;
     unsigned int m_currentState;
     float m_stateTiming;
     hkArray<void*, hkContainerHeapAllocator> m_simClothInstances;
@@ -482,6 +483,9 @@ public:
     int32_t m_numContactPoints;
 };
 
+class hclCollidable;
+class hclCollisionTriangles;
+class hclCollisionConvexes;
 class hclSimClothInstance : public hkReferencedObject {
 public:
     const hclSimClothData* m_simClothData;
@@ -495,9 +499,9 @@ public:
     hkArray<void*, hkContainerHeapAllocator> m_antiPinchConstraintInstanceDatas;
     hkArray<void*, hkContainerHeapAllocator> m_instanceCollidables;
     hkArray<const void*, hkContainerHeapAllocator> m_worldCollidables;
-    void* m_landscapePlanes;
-    void* m_landscapeTriangles;
-    void* m_landscapeConvexes;
+    hclCollidable* m_landscapePlanes;
+    hclCollisionTriangles* m_landscapeTriangles;
+    hclCollisionConvexes* m_landscapeConvexes;
     float m_lastTimeStepUsed;
     float m_effectiveGlobalDampingInv;
     hkArray<const void*, hkContainerHeapAllocator> m_actions;
@@ -883,6 +887,9 @@ public:
     int32_t m_numContactPoints;
 };
 
+class hclCollidable;
+class hclCollisionTriangles;
+class hclCollisionConvexes;
 class hclSimClothInstance : public hkReferencedObject {
 public:
     const hclSimClothData* m_simClothData;
@@ -896,9 +903,9 @@ public:
     hkArray<void*, hkContainerHeapAllocator> m_antiPinchConstraintInstanceDatas;
     hkArray<void*, hkContainerHeapAllocator> m_instanceCollidables;
     hkArray<const void*, hkContainerHeapAllocator> m_worldCollidables;
-    void* m_landscapePlanes;
-    void* m_landscapeTriangles;
-    void* m_landscapeConvexes;
+    hclCollidable* m_landscapePlanes;
+    hclCollisionTriangles* m_landscapeTriangles;
+    hclCollisionConvexes* m_landscapeConvexes;
     float m_lastTimeStepUsed;
     float m_effectiveGlobalDampingInv;
     hkArray<const void*, hkContainerHeapAllocator> m_actions;

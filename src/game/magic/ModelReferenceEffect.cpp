@@ -927,6 +927,7 @@ public:
 };
 
 // src: PC_PDB_2019
+class BGSArtObjectCloneTask;
 class ModelReferenceEffect : public ReferenceEffect, public SimpleAnimationGraphManagerHolder, public AnimationGraphEventSink
 {
 public:
@@ -935,7 +936,7 @@ public:
     uint8_t HitEffectArtData[0xb0 - 0x68];      // 68 RefAttachTechniqueInput
     void* LoadedDataSubBuffer;                  // b0 BGSLoadGameSubBuffer
     BGSArtObject* pArtObject;                   // b8
-    void* spCloneTask;                          // c0 NiPointer<BGSArtObjectCloneTask>
+    BGSArtObjectCloneTask* spCloneTask;                          // c0 NiPointer<BGSArtObjectCloneTask>
     NiAVObjectPointer spArtObject3D;            // c8
     uint32_t uiFlags;                           // d0
 };

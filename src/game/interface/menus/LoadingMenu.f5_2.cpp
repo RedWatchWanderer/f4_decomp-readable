@@ -27,6 +27,7 @@ public:
 };
 
 // One button of a device: the device, the id, its value and how long it has been held.
+class InputEvent;
 class ButtonEvent
 {
 public:
@@ -37,7 +38,7 @@ public:
     unsigned int device;            // 0x08
     unsigned int _DeviceID;             // 0x0C
     void* unk10;                    // 0x10
-    void* pNext;                    // 0x18
+    InputEvent* pNext;                    // 0x18
     unsigned int uiTimeCode;             // 0x20
     unsigned int eHandled;             // 0x24
     void* strUserEvent_pData;                    // 0x28
@@ -83,6 +84,8 @@ public:
 class LoadingMenu;
 
 // The part of the menu that receives the input events.
+class BSGFxShaderFXTarget;
+class ButtonHintBar;
 class GameMenuBase
 {
 public:
@@ -104,8 +107,8 @@ public:
     void* ShaderFXObjectsA_pBuffer;                    // 0x70
     void* unk78;                    // 0x78
     void* unk80;                    // 0x80
-    void* pFilterHolder__Myptr;                    // 0x88
-    void* pButtonHintBar_mc__Myptr;                    // 0x90
+    BSGFxShaderFXTarget* pFilterHolder__Myptr;                    // 0x88
+    ButtonHintBar* pButtonHintBar_mc__Myptr;                    // 0x90
     void* CachedColorFXInfosA_pBuffer;                    // 0x98
     void* unkA0;                    // 0xA0
     void* unkA8;                    // 0xA8
@@ -328,6 +331,8 @@ public:
 };
 
 // The base of every menu: the movie it is drawn in and its input receiver.
+class BSGFxShaderFXTarget;
+class ButtonHintBar;
 class GameMenuBase
 {
 public:
@@ -346,8 +351,8 @@ public:
     void* ShaderFXObjectsA_pBuffer;                          // 0x70
     void* unk78;                          // 0x78
     void* unk80;                          // 0x80
-    void* pFilterHolder__Myptr;                          // 0x88
-    void* pButtonHintBar_mc__Myptr;                          // 0x90
+    BSGFxShaderFXTarget* pFilterHolder__Myptr;                          // 0x88
+    ButtonHintBar* pButtonHintBar_mc__Myptr;                          // 0x90
     void* CachedColorFXInfosA_pBuffer;                          // 0x98
     void* unkA0;                          // 0xA0
     void* unkA8;                          // 0xA8
@@ -361,6 +366,9 @@ public:
 
 class BGSLocation;
 
+class ProcessObjectsLocal;
+class NiAVObject;
+class BGSModelMaterialSwap;
 class LoadingMenu : public GameMenuBase
 {
 public:
@@ -369,11 +377,11 @@ protected:
 
     BGSLocation* pLoadLocation;           // 0xE0
     TESLoadScreen* pArtScreen;            // 0xE8
-    void* Upgrader;                       // 0xF0
+    ProcessObjectsLocal* Upgrader;                       // 0xF0
     void* unkF8;                          // 0xF8
     BSTArray<TESLoadScreen*, BSTArrayHeapAllocator> ValidScreensA;   // 0x100
     void* hForegroundModel;               // 0x118
-    void* pZoomTarget;                    // 0x120
+    NiAVObject* pZoomTarget;                    // 0x120
     void* unk128;                         // 0x128
     void* unk130;                         // 0x130
     void* unk138;                         // 0x138
@@ -425,7 +433,7 @@ protected:
     unsigned __int64 LastZoomTime;           // 0x230
     void* hRotationSoundLoop;             // 0x238
     void* hZoomSoundLoop;                 // 0x240
-    void* pModelMaterialSwap;             // 0x248
+    BGSModelMaterialSwap* pModelMaterialSwap;             // 0x248
     float ModelInitialRotationX;          // 0x250
     float ModelInitialRotationY;          // 0x254
     float ModelInitialRotationZ;          // 0x258

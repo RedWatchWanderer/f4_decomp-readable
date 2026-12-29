@@ -196,10 +196,11 @@ public:
 
 };
 typedef BSTHashMap<ObjectRefHandle, NiPointer<BSMultiBoundNode>, BSTDefaultScatterTable> MultiBoundMap;
+class LOADED_CELL_DATA;
 class TESObjectCELL : public TESForm {
 public:
     char beforeLoadedData[0xb0];
-    void* pLoadedData;
+    LOADED_CELL_DATA* pLoadedData;
     MultiBoundMap* GetMultiboundRefMap();
     BSMultiBoundNode* GetMultiBoundNode(ObjectRefHandle);
     BSMultiBoundNode* FindParentMultiBoundNode(TESObjectREFR* apRef);

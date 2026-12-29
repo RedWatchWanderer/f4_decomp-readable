@@ -470,6 +470,8 @@ public:
 };
 
 // Base of the game's own menus.  src: modding community
+class BSGFxShaderFXTarget;
+class ButtonHintBar;
 class GameMenuBase : public IMenu {
 protected:
     virtual ~GameMenuBase();
@@ -477,8 +479,8 @@ protected:
 public:
     BSTArrayHeapAllocator shaderFXObjectsAllocator;
     BSTArrayBase shaderFXObjectsBase;
-    void* filterHolder;
-    void* pButtonHintBar_mc__Myptr;
+    BSGFxShaderFXTarget* filterHolder;
+    ButtonHintBar* pButtonHintBar_mc__Myptr;
     void* CachedColorFXInfosA_pBuffer;
     void* unkA0;
     void* unkA8;

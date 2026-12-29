@@ -49,6 +49,7 @@ class BSShaderProperty;
 class BSGeometry;
 class BSLight;
 
+class BSInstanceGroupPass;
 class BSRenderPass
 {
 public:
@@ -60,7 +61,7 @@ public:
     BSShader* shader;
     BSShaderProperty* shaderProperty;
     BSGeometry* geometry;
-    void* pInstanceGroupPass;
+    BSInstanceGroupPass* pInstanceGroupPass;
     struct PassLinks
     {
         void* pCommandBuffer;

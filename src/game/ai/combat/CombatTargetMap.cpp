@@ -5200,6 +5200,7 @@ public:
 };
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyFindTargetLocation, reduced)
+class CombatTargetLocationSearch;
 class CombatPathingGoalPolicyFindTargetLocation
 {
 public:
@@ -5209,7 +5210,7 @@ public:
 
     CombatNavmeshSearch* pSearch;   // 00 (reasoned names)
     char m_unk08[0x28 - 0x08];
-    void* pTargetMap;               // 28
+    CombatTargetLocationSearch* pTargetMap;               // 28
 };
 
 // src: PC_PDB_2019 (CombatPathingSearchPolicyStandard, reduced)
@@ -5220,8 +5221,8 @@ public:
 
     void Setup(CombatNavmeshSearch* apSearch);
 
-    void* pFirst;            // 00 (reasoned names)
-    void* pSecond;           // 08
+    CombatNavmeshSearch* pFirst;            // 00 (reasoned names)
+    CombatPathingRequest* pSecond;           // 08
     unsigned short usCount;  // 10
     unsigned short usStep;   // 12
     bool bDone;              // 14
@@ -5848,13 +5849,14 @@ public:
 };
 
 // src: RTTI (vtable ??_7CombatTargetLocationSearch@@6B@)
+class CombatTargetLocationSearchResult;
 class CombatTargetLocationSearch : public NiRefObject
 {
 public:
     CombatTargetLocationSearch();
     virtual ~CombatTargetLocationSearch();
 
-    void* pad10;                            // 0x10
+    CombatTargetLocationSearchResult* pad10;                            // 0x10
     LocalBSTArray<void*> arrayA;       // 0x18
     LocalBSTArray<void*> arrayB;       // 0x30
     void* v48;                              // 0x48
@@ -7288,6 +7290,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetLocationSear
 namespace ns_AutoRegisterCombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicyFindTargetLocation {
 // Stand-in for the request object this constructor initializes.  It carries a
 // run of virtual-table pointers, one per base interface.  src: RTTI/args.
+class BSNavmeshInfo;
 struct CombatPathingRequest {
     void* bspCreator;      // +0x00  creator for BSPathingRequest
     void* pathBuilder;     // +0x08  path builder factory
@@ -12143,10 +12146,11 @@ struct Element
     uint32_t b;     // 0x04
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     Element* data;    // 0x08
     uint32_t capacity;          // 0x10
 };

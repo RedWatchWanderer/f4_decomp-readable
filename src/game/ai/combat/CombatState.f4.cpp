@@ -991,10 +991,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -1362,6 +1363,7 @@ public:
 
 extern const NiPoint3 NiPoint3_ZERO;
 
+class TESForm;
 class BGSWorldLocation
 {
 public:
@@ -1374,7 +1376,7 @@ public:
     }
 
     NiPoint3 Location;
-    void* pSpace;
+    TESForm* pSpace;
 };
 
 class CombatGroup
@@ -1543,6 +1545,7 @@ public:
 
 extern const NiPoint3 NiPoint3_ZERO;
 
+class TESForm;
 class BGSWorldLocation
 {
 public:
@@ -1555,7 +1558,7 @@ public:
     }
 
     NiPoint3 Location;
-    void* pSpace;
+    TESForm* pSpace;
 };
 
 class CombatGroup
@@ -1666,9 +1669,10 @@ public:
 
 
 // src: RTTI (TESForm)
+class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t iInGameFormFlags;

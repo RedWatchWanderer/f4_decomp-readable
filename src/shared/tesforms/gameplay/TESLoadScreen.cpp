@@ -67,12 +67,13 @@ extern "C" void BGSLocalizedString_ctor(void* self);
 extern "C" void TESForm_SetInitialized(void* self, bool flag);
 extern "C" void* TESLoadScreen_vftable;
 
+class TESConditionItem;
 struct TESLoadScreen {
     void* vtable;
     uint8_t unk08[0x12];
     uint8_t cFormType;
     uint8_t unk1b[0x5];
-    void* Conditions_pHead;
+    TESConditionItem* Conditions_pHead;
     uint64_t pLoadNIFData;
     uint64_t LoadingText_StringData_pData;
 };
@@ -435,6 +436,7 @@ protected:
 class TESFile;
 
 // src: PC_PDB_2019 (TESForm, reduced)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -446,7 +448,7 @@ public:
     static void AddCompileIndex(unsigned int& aiFormID, TESFile* apFile);
     static TESForm* GetFormByNumericID(unsigned int aiFormID);
 
-    void* SourceFiles;                // 08
+    TESFileArray* SourceFiles;                // 08
     unsigned int iFormFlags;          // 10
     unsigned int iFormID;             // 14
     unsigned short sInGameFormFlags;  // 18
@@ -462,12 +464,13 @@ class BGSTransform : public TESForm
 };
 
 // src: PC_PDB_2019 (TESCondition, reduced)
+class TESConditionItem;
 class TESCondition
 {
 public:
     void InitItem(TESForm* apOwner);
 
-    void* pHead;   // 00
+    TESConditionItem* pHead;   // 00
 };
 
 // src: PC_PDB_2019 (TESModel, reduced)

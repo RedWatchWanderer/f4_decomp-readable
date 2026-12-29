@@ -421,6 +421,8 @@ public:
     unsigned char boundData[0x48];
 };
 
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -457,8 +459,8 @@ public:
     unsigned char eventData[0x88];      // 0x30
     TESObjectCELL* pParentCell;         // 0xB8
     OBJ_REFR data;                      // 0xC0
-    void* pLoadedData;                  // 0xF0
-    void* pInventoryList;               // 0xF8
+    LOADED_REF_DATA* pLoadedData;                  // 0xF0
+    BGSInventoryList* pInventoryList;               // 0xF8
     ExtraDataList* pExtraList;          // 0x100
     uint64_t uiModelState;              // 0x108
 };
@@ -1036,10 +1038,11 @@ public:
 
 class NiAVObject;
 
+class TESObjectCELL;
 class DoorTeleportData
 {
 public:
-    void* pLinkedDoor;
+    TESObjectCELL* pLinkedDoor;
     char pad08[0x24 - 0x08];
     uint8_t cFlags;
 };
@@ -1326,6 +1329,7 @@ class AIProcess {
 public:
   void SetLastTimeProcessed(float afTime, bool aAffectMovement) throw();
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
@@ -1585,7 +1589,7 @@ public:
   virtual bool IsInCombat() const;
   virtual void UpdateCombat();
   virtual void StopCombat();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -2139,6 +2143,7 @@ class BGSWaterUpdateI;
 }
 
 // src: PC_PDB_2019 (layout)
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     template <class F>
@@ -2157,7 +2162,7 @@ public:
     bool bAutoWaterLoaded;   // 0x45
     bool bCellDetached;   // 0x46
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;   // 0x48
-    void* pCellData;   // 0x50
+    INTERIOR_DATA* pCellData;   // 0x50
     TESObjectLAND* pCellLand;   // 0x58
     float fWaterHeight;   // 0x60
     NavMeshArray* pNavMeshes;   // 0x68
@@ -2251,6 +2256,9 @@ public:
     static void AttachTransitionCell(TESObjectREFR& arDoorRef);
 };
 
+class GridCellArray;
+class NiDirectionalLight;
+class NiFogProperty;
 class TES {
 public:
     bool IsCellLoaded(TESObjectCELL* apCell, bool abCheckAttached);
@@ -2261,12 +2269,12 @@ public:
     void* unresolved_00;
     void* unresolved_08;
     void* unresolved_10;
-    void* unresolved_18;
-    void* unresolved_20;
-    void* unresolved_28;
-    void* unresolved_30;
-    void* unresolved_38;
-    void* unresolved_40;
+    GridCellArray* unresolved_18;
+    NiNode* unresolved_20;
+    NiNode* unresolved_28;
+    NiNode* unresolved_30;
+    NiDirectionalLight* unresolved_38;
+    NiFogProperty* unresolved_40;
     void* unresolved_48;
     void* unresolved_50;
     TESObjectCELL* pInteriorCell;   // 0x58: the loaded interior cell (reasoned name)
@@ -2716,6 +2724,7 @@ public:
 };
 
 // src: PC_PDB_2019 (layout)
+class BGSSoundDescriptorForm;
 class TESObjectDOOR
 {
 public:
@@ -2756,9 +2765,9 @@ public:
     uint64_t unk100;
     uint64_t AltOpenText;
     uint64_t AltCloseText;
-    void* pOpenSound;
-    void* pCloseSound;
-    void* pLoopSound;
+    BGSSoundDescriptorForm* pOpenSound;
+    BGSSoundDescriptorForm* pCloseSound;
+    BGSSoundDescriptorForm* pLoopSound;
     uint8_t cFlags;
     BSTArray<TESForm*, BSTArrayHeapAllocator> RandomTeleports;
 };
@@ -2790,12 +2799,13 @@ void TESObjectDOOR::RemoveRandomTeleport(TESForm* apSpace)
 
 // @f4 0x14033f1b0
 namespace ns_TESObjectDOOR_FindRandomTeleportTarget {
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void Deallocate();
 
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };

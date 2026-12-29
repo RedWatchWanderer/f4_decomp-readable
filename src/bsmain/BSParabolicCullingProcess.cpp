@@ -166,6 +166,7 @@ void BSParabolicCullingProcess::BSParabolicCullingProcess_dtor()
 // @f4 0x1429772b0
 namespace ns_BSParabolicCullingProcess_Process {
 class BSCullingProcess;
+class NiCollisionObject;
 class NiAVObject {
 public:
   struct Methods {
@@ -175,7 +176,7 @@ public:
   char objectAndTransforms[168];
   NiBound m_kWorldBound;
   char m_kPreviousWorld[64];
-  void *m_spCollisionObject;
+  NiCollisionObject* m_spCollisionObject;
   uint64_t m_uFlags;
 
   bool flag(unsigned bit) const { return ((m_uFlags >> bit) & 1) != 0; }
@@ -190,6 +191,8 @@ struct NiFrustumPlanes {
   float m_akCullingPlanes[6][4];
   unsigned m_uiActivePlanes, m_uiBasePlaneStates, m_Pad[2];
 };
+class NiVisibleArray;
+class NiCamera;
 class NiCullingProcess {
 public:
   struct Methods {
@@ -201,8 +204,8 @@ public:
     return *reinterpret_cast<const Methods *const *>(this);
   }
   bool m_bUseVirtualAppend;
-  void *m_pkVisibleSet;
-  const void *m_pkCamera;
+  NiVisibleArray* m_pkVisibleSet;
+  const NiCamera* m_pkCamera;
   float m_kFrustum[7];
   NiFrustumPlanes m_kPlanes, kCustomCullPlanes;
   bool m_bCameraRelatedUpdates, bUpdateAccumulateFlag, bIgnorePreprocess,
@@ -215,7 +218,7 @@ struct BSCompoundFrustum {
   char kPlanes[24], kFunctionOperators[24];
   NiFrustumPlanes kViewFrustum;
   float kViewPosition[3];
-  void *pCamera;
+  NiCamera* pCamera;
   void *pCPUFeatures;
   int iFreePlane, iFreeOp, iFirstOp;
   bool bSkipViewFrustum;
@@ -223,13 +226,15 @@ struct BSCompoundFrustum {
 extern void BSCompoundFrustum_GetActivePlaneState(BSCompoundFrustum *, int *__restrict, unsigned);
 extern bool BSCompoundFrustum_Process_NiAVObject(BSCompoundFrustum *, NiAVObject *);
 extern void BSCompoundFrustum_SetActivePlaneState(BSCompoundFrustum *, int *, unsigned);
+class BSPortalGraphEntry;
+class NiAccumulator;
 class BSCullingProcess : public NiCullingProcess {
 protected:
   char kRoomSharedMap[48];
-  void *pPortalGraphEntry;
+  BSPortalGraphEntry* pPortalGraphEntry;
   unsigned kCullMode, eTypeStackA[10], iCTStackIndex;
   BSCompoundFrustum *pCompoundFrustum;
-  void *spAccumulator;
+  NiAccumulator* spAccumulator;
   bool bRecurseToGeometry;
 
 public:
@@ -239,7 +244,7 @@ public:
 
 class BSParabolicCullingProcess : public BSCullingProcess {
   float fCameraRadius;
-  void *spBackAccumulator;
+  NiAccumulator* spBackAccumulator;
   float kCameraPlane[4];
   NiBound kCameraBound;
   unsigned uiAppendState;
@@ -582,13 +587,17 @@ public:
 };
 
 // src: RTTI (.?AVBSParabolicCullingProcess@@); fields from this function
+class NiVisibleArray;
+class NiCamera;
+class BSPortalGraphEntry;
+class BSCompoundFrustum;
 class BSParabolicCullingProcess {
 public:
     virtual ~BSParabolicCullingProcess();
 
     void* unk008;
-    void* m_pkVisibleSet;
-    void* m_pkCamera;
+    NiVisibleArray* m_pkVisibleSet;
+    NiCamera* m_pkCamera;
     void* unk020;
     void* unk028;
     void* unk030;
@@ -627,14 +636,14 @@ public:
     void* kRoomSharedMap_pTerminator;
     void* unk140;
     void* kRoomSharedMap_pTable;
-    void* pPortalGraphEntry;
+    BSPortalGraphEntry* pPortalGraphEntry;
     void* unk158;
     void* unk160;
     void* unk168;
     void* unk170;
     void* unk178;
     void* unk180;
-    void* pCompoundFrustum;
+    BSCompoundFrustum* pCompoundFrustum;
     ParabolicHemisphereCuller* frontCuller;   // 190
     void* unk198;
     void* unk1A0;

@@ -152,10 +152,11 @@ public:
         }
     }
 };
+class NiNode;
 class SkyObject {
 public:
     virtual ~SkyObject();
-    void* spRoot;
+    NiNode* spRoot;
 };
 class Clouds : public SkyObject {
     NiPointer<BSGeometry> spClouds[32];
@@ -328,13 +329,14 @@ class NiProperty : public NiObjectNET {};
 class NiShadeProperty : public NiProperty {};
 
 
+class BSRenderPass;
 class BSShaderProperty : public NiShadeProperty {
 public:
     float fAlpha;
     int iLastRenderPassState;
     uint64_t ulFlags;
-    void* kRenderPassList;
-    void* kDebugRenderPassList;
+    BSRenderPass* kRenderPassList;
+    BSRenderPass* kDebugRenderPassList;
     BSFadeNode* pFadeNode;
     BSEffectShaderData* pEffectData;
     BSShaderMaterial* pMaterial;

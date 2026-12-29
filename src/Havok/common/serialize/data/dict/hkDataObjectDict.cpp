@@ -424,11 +424,12 @@ struct hkDataClassDict : hkDataClassImpl
     Array m_hiddenMemberInfo;
 };
 
+class hkMemoryAllocator;
 struct hkDataWorldDict : hkDataWorld
 {
     struct ObjectTracker
     {
-        void* m_allocator;
+        hkMemoryAllocator* m_allocator;
         hkStringMap m_classes;
         struct MultiMap
         {
@@ -601,13 +602,14 @@ public:
     void* unk00;
 };
 
+class hkMemoryAllocator;
 class hkDataWorldDict {
 public:
     virtual void renameClass(hkDataClass& klass, char const* newName);
 
     void* m_unk08;
     ObjectTracker* m_tracker;
-    void* m_allocator;
+    hkMemoryAllocator* m_allocator;
     hkTypeManager m_typeManager;
 };
 
@@ -8737,13 +8739,14 @@ namespace ns_VecArrayImplementation_asVec {
 int hkTypeManager_Type_getTupleSize(void* layout);
 
 // Vector array: element data at 0x10, layout description at 0x28.
+class hkDataWorldDict;
 struct VecArrayImplementation
 {
     virtual void Unk00();
     void* unk08;
     float* data;    // 0x10
     void* unk18;
-    void* m_world;
+    hkDataWorldDict* m_world;
     void* layout;   // 0x28
 
     float* asVec(int index);
@@ -9270,6 +9273,7 @@ public:
     const _hkDataObject_MemberHandle* m_handle;    // 0x08
 };
 
+class hkDataClassDict;
 class hkDataObjectDict : public hkDataObjectImpl
 {
 public:
@@ -9301,7 +9305,7 @@ public:
     __declspec(noalias) MemberAccess _writeAccess(const _hkDataObject_MemberHandle* handle, hkTypeManager::SubType subType); // Q14:
     virtual void assign(const _hkDataObject_MemberHandle* handle, const hkDataObject_Value& value);
 
-    void* m_class;                                 // 0x10 hkRefPtr<hkDataClassDict const>
+    hkDataClassDict* m_class;                                 // 0x10 hkRefPtr<hkDataClassDict const>
     hkArrayBase<MemberData> m_memberData;          // 0x18
     unsigned int m_createdDuringPatching;          // 0x28
 };
@@ -9480,10 +9484,11 @@ struct MemberEntry { void* a; void* b; MemberInfo* info; };
 
 struct hkDataObjectImpl { virtual void v0(); char pad[8]; };
 
+class hkDataClassDict;
 struct hkDataObjectDict : hkDataObjectImpl {
     struct MemberAccess { MemberEntry* entry; int index; };
     struct MemberData { void* name; hkDataRefCounted* value; };
-    void* m_class;
+    hkDataClassDict* m_class;
     MemberData* m_memberData;
     MemberAccess _writeAccess(const _hkDataObject_MemberHandle* handle, hkTypeManager::SubType st);
     virtual void assign(const _hkDataObject_MemberHandle* handle, hkDataArrayImpl* value);
@@ -13389,6 +13394,7 @@ void StructArrayObject::copyInto(const StructArrayObject* src, StructArrayObject
 namespace ns_hkDataClassDict_getMemberInfo {
 // src: PC_PDB_2019 0x1417d4460
 
+class hkDataClassImpl;
 struct hkDataClass_MemberInfo
 {
     const char* m_name;

@@ -798,10 +798,11 @@ namespace ns_CombatBehaviorFindObject_SearchData_CheckLocation {
 
 
 
+class TESForm;
 class BGSWorldLocation {
 public:
     NiPoint3 Point;
-    void* pSpace;
+    TESForm* pSpace;
 };
 
 class CombatController;

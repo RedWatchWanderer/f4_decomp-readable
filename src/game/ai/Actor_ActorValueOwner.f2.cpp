@@ -1298,12 +1298,13 @@ class MiddleHighProcessData;
 class HighProcessData;
 class TESObjectCELL;
 
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* pSourceFiles;               // +08
+    TESFileArray* pSourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags;  // +18

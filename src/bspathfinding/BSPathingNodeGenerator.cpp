@@ -167,8 +167,9 @@ struct BSFastNavmeshEdgeLocation;
 struct NiPoint3;
 struct BSPathingNode;
 
+class ScrapHeap;
 struct PathSmootherAddNodeForWaterPath {
-    void* pIntersections;                              // +0x00
+    ScrapHeap* pIntersections;                              // +0x00
     uint32_t nIntersections;                           // +0x08
     uint32_t nIntersectionsCapacity;                   // +0x0c
     void* pAllocator;                                  // +0x10
@@ -1366,9 +1367,10 @@ struct AngleSinCosArc
 };
 
 
+class BSNavmesh;
 struct BSFastNavmeshEdgeHandle
 {
-    const void* navmesh;
+    const BSNavmesh* navmesh;
     unsigned short triangleIndex;
     __declspec(align(8)) unsigned int edgeIndex;
 

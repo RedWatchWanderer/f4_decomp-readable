@@ -200,14 +200,16 @@ public:
     bool bIsBSPackedAGD;
 };
 template<class T> class NiPointer { T* m_pointer; public: NiPointer(T* pointer=0) : m_pointer(pointer) {} operator T*() const {return m_pointer;} T* operator->() const {return m_pointer;} };
+class NiColorA;
+class NiPoint2;
 class NiGeometryData : public NiObject
 {
     unsigned short m_usVertices, m_usID, m_usDirtyFlags, m_usDataFlags;
     __declspec(align(16)) NiBound m_kBound;
     NiPoint3* VertexA;
     NiPoint3* NormalA;
-    void* ColorA;
-    void* TextureA;
+    NiColorA* ColorA;
+    NiPoint2* TextureA;
     BSReadWriteLock VBLock;
     unsigned int m_uiMaterialCRC;
     NiPointer<NiAdditionalGeometryData> m_spAdditionalGeomData;

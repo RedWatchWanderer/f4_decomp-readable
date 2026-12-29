@@ -468,6 +468,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class, base, members, the nested Mode enumeration and the size, 0x130)
+class hkaPoseMatchingUtility;
 class hkbPoseMatchingGenerator : public hkbBlenderGenerator
 {
 public:
@@ -498,7 +499,7 @@ public:
     float m_error;
     hkBool m_resetCurrentMatchLocalTime;
     unsigned char unknown125[3];
-    void* m_poseMatchingUtility;
+    hkaPoseMatchingUtility* m_poseMatchingUtility;
 };
 
 // src: PDB 1.10.155 (class, base and the size, 0xb8; the members past the base are one gap)

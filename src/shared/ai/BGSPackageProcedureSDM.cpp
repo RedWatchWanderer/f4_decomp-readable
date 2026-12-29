@@ -10328,6 +10328,7 @@ struct ChildArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 // src: RTTI (BGSProcedureTreeBranch)
+class TESConditionItem;
 class BGSProcedureTreeBranch
 {
 public:
@@ -10351,7 +10352,7 @@ public:
     virtual void ValidateExecState();
     virtual void AddChild(IProcedureTreeItem* child);
 
-    void* Condition_pHead;                    // 08
+    TESConditionItem* Condition_pHead;                    // 08
     ChildArray children;   // 10
 };
 
@@ -10955,13 +10956,14 @@ inline MemoryManager& MemoryManager::GetSingleton()
 
 
 // src: RTTI
+class IAIWorldLocation;
 class BGSProcedureFindExecState : public IProcedureTreeExecState
 {
 public:
     BGSProcedureFindExecState() throw() : pLocation(NULL), fRepeatSearchDelay(0), bInitializing(true) {}
     virtual ~BGSProcedureFindExecState();
 
-    void*    pLocation; // 0x08
+    IAIWorldLocation*    pLocation; // 0x08
     uint32_t fRepeatSearchDelay; // 0x10
     bool     bInitializing; // 0x14
 };
@@ -11186,12 +11188,13 @@ extern unsigned MemoryManager_Instance_uiinitFence;              // MemoryManage
 void MemoryManager_UpdateInitState(__int64 cbuffer, __int64 fence);
 __int64 MemoryManager_Allocate(__int64 cbuffer, int size, int alignment, int zeroInit);
 
+class IAIWorldLocation;
 struct BGSProcedureHoldPositionExecState // src: PDB 1.10.155
 {
     const void* vftable;
-    void* pHoldLocation;
-    void* pHoldPreferredLocation;
-    void* pHoldUntilEngagedLocation;
+    IAIWorldLocation* pHoldLocation;
+    IAIWorldLocation* pHoldPreferredLocation;
+    IAIWorldLocation* pHoldUntilEngagedLocation;
 
     static void* operator new(size_t size);
     BGSProcedureHoldPositionExecState();
@@ -11290,6 +11293,7 @@ struct BSTDerivedCreator {
 };
 
 // What the keep-an-eye-on procedure keeps while it runs.  src: RTTI (vtable name); layout src: reasoned
+class IAIWorldLocation;
 class BGSProcedureKeepAnEyeOnExecState : public IProcedureTreeExecState {
 public:
     BGSProcedureKeepAnEyeOnExecState() : target(0), location(0)
@@ -11297,8 +11301,8 @@ public:
     }
     ~BGSProcedureKeepAnEyeOnExecState();
 
-    void* target;
-    void* location;
+    IAIWorldLocation* target;
+    IAIWorldLocation* location;
 };
 
 // Allocates and constructs a new BGSProcedureKeepAnEyeOnExecState.  src: modding community (Buffout 4 PDB)
@@ -11847,7 +11851,7 @@ public:
     }
     ~BGSProcedureTreeSequenceExecState();
 
-    void* current;
+    IProcedureTreeExecState* current;
     uint32_t index;
 };
 

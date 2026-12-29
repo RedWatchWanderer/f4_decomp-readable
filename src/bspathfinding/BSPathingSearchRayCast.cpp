@@ -38,6 +38,9 @@ public:
     long long iLimit;
 };
 
+class BSPathingRequest;
+class bhkWorld;
+class bhkPickData;
 class BSPathingSearchRayCast
 {
 public:
@@ -46,12 +49,12 @@ public:
 
     BSPathingLocation StartLocation;
     BSPathingLocation GoalLocation;
-    void* spRequest;
+    BSPathingRequest* spRequest;
     char pad70[0x90 - 0x70];
     int iStackSize;
     int pad94;
-    void* pHavokWorld;
-    void* pPickData;
+    bhkWorld* pHavokWorld;
+    bhkPickData* pPickData;
     BSPrecisionTimer UpdateTimer;
     float fMaxDrop;
     float fMaxStep;

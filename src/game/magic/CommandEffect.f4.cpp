@@ -241,6 +241,7 @@ public:
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
 // slot number)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -265,7 +266,7 @@ public:
     virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
     virtual void Virtual49();
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -455,6 +456,7 @@ class TESBoundObject;
 
 // src: RTTI (ActiveEffect; the count of its BSIntrusiveRefCounted base sits behind the virtual table pointer)
 // src: modding-community layout (the members)
+class NiNode;
 class ActiveEffect
 {
 public:
@@ -469,12 +471,12 @@ public:
     uint32_t uiRefCount;                // 08
     // src: modding-community layout (the hit effect controller sub-object, 10 to 30)
     void* pHitEffectControllerVtable;   // 10
-    void* pHitEffectTarget;             // 18
+    ActiveEffect* pHitEffectTarget;             // 18
     void* pHitEffectNode;               // 20
     uint64_t uiHitEffectFlags;          // 28
     uint64_t persistentSound;           // 30  sound handle
     BSPointerHandle<Actor> caster;      // 38
-    void* sourceNode;                   // 40
+    NiNode* sourceNode;                   // 40
     MagicItem* spell;                   // 48
     EffectItem* effect;                 // 50
     MagicTarget* target;                // 58

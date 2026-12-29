@@ -585,9 +585,10 @@ struct ScrapElement {
 
 // The scrap allocator's block: its owner, the element block it grows, and that block's capacity.
 // include/ does not model BSScrapArrayAllocator yet.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* owner;         // +0x00
+    ScrapHeap* owner;         // +0x00
     ScrapElement* data;  // +0x08
     uint32_t capacity;   // +0x10
 };

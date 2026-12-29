@@ -37,6 +37,7 @@ struct FlexTriangleMesh;
 // src: Havok 2014.1.0 SDK, hknpShape (layout and virtual slots from the PDB
 // record for this row); a private stand-in until include/ has the type.
 // Unnamed slots are named by byte offset.
+class hkRefCountedProperties;
 class hknpShape
 {
   public:
@@ -80,16 +81,17 @@ class hknpShape
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void *m_properties;
+    hkRefCountedProperties* m_properties;
     uint8_t unknown028_[8];
 };
 
+class hknpCompressedMeshShapeData;
 class hknpCompressedMeshShape : public hknpShape
 {
     uint8_t unknown030_[0x30];
 
   public:
-    void *dataAt060;
+    hknpCompressedMeshShapeData* dataAt060;
     uint8_t unknown068_[0x38];
 };
 
@@ -931,6 +933,7 @@ struct RelativeVertices
         return reinterpret_cast<const __m128 *>(reinterpret_cast<const char *>(this) + offset);
     }
 };
+class hkRefCountedProperties;
 class hknpShape
 {
   public:
@@ -939,7 +942,7 @@ class hknpShape
     uint32_t type;
     float radius;
     uintptr_t userData;
-    void *properties;
+    hkRefCountedProperties* properties;
     uintptr_t padding;
 };
 

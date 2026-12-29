@@ -191,11 +191,12 @@ class Base
 {
 };
 
+class ActorValueInfo;
 class ActorValue : public Base
 {
 public:
     char pad[0x38];
-    void* pARMOR_PERKS;
+    ActorValueInfo* pARMOR_PERKS;
 };
 
 

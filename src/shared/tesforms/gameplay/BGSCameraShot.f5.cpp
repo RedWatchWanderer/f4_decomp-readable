@@ -442,6 +442,8 @@ public:
 struct IdleInputEvent;
 struct UserEventEnabledEvent;
 struct OtherEventEnabledEvent;
+class hknpShape;
+class hknpBSWorld;
 class PlayerCamera : public TESCamera, public BSInputEventReceiver, public BSTEventSink<IdleInputEvent>,
     public BSTEventSink<UserEventEnabledEvent>, public BSTEventSink<OtherEventEnabledEvent>
 {
@@ -458,8 +460,8 @@ public:
     unsigned int uiTempReturnStatesSize;    // 0xd8
     TESCameraState* CameraStatesA[13];      // 0xe0
     unsigned int CameraBodyId;              // 0x148
-    void* spCameraShape;                    // 0x150
-    void* spPhysicsWorld;                   // 0x158
+    hknpShape* spCameraShape;                    // 0x150
+    hknpBSWorld* spPhysicsWorld;                   // 0x158
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hSavedCollidedActor;    // 0x160
     ObjectRefHandle hCollisionIgnoredReference;   // 0x164
     float fWorldFOV;                        // 0x168

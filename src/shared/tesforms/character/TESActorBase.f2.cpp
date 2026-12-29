@@ -10,8 +10,8 @@ class ActorValueInfo;
 class ActorValue
 {
 public:
-    void* pVTable;
-    void* pUnused08;
+    ActorValueInfo* pVTable;
+    ActorValueInfo* pUnused08;
     ActorValueInfo* pAggression;            // 0x10
     ActorValueInfo* pPrecedingAssistance[5];
     ActorValueInfo* pAssistance;            // 0x40
@@ -26,6 +26,7 @@ public:
 // BSTSingletonImplicit<ActorValue>::QInstance
 ActorValue& BSTSingletonImplicit_ActorValue_QInstance();
 
+class TESPackage;
 class TESAIForm
 {
 public:
@@ -33,7 +34,7 @@ public:
     uint64_t uiAIData;
     uint32_t uiNoiseInfo;
     uint32_t uiUnused14;
-    void* pAIPackList;
+    TESPackage* pAIPackList;
     void* pAIPackListNext;
 
     void SetAggression(uint8_t aucAggression, bool abSet);   // SetAggression
@@ -60,18 +61,20 @@ public:
     virtual void SetBaseActorValue(const ActorValueInfo& arInfo, float afValue);
 };
 
+class DestructibleObjectData;
 class BGSDestructibleObjectForm
 {
 public:
     virtual ~BGSDestructibleObjectForm();
-    void* pData;
+    DestructibleObjectData* pData;
 };
 
+class TESObjectARMO;
 class BGSSkinForm
 {
 public:
     virtual ~BGSSkinForm();
-    void* pFormSkin;
+    TESObjectARMO* pFormSkin;
 };
 
 class BGSKeywordForm
@@ -84,18 +87,20 @@ public:
     void* pUnused18;
 };
 
+class BGSAttackDataMap;
 class BGSAttackDataForm
 {
 public:
     virtual ~BGSAttackDataForm();
-    void* pAttackDataMap;
+    BGSAttackDataMap* pAttackDataMap;
 };
 
+class PerkRankData;
 class BGSPerkRankArray
 {
 public:
     virtual ~BGSPerkRankArray();
-    void* pPerkRanks;
+    PerkRankData* pPerkRanks;
     uint32_t uiPerkRankCount;
 };
 

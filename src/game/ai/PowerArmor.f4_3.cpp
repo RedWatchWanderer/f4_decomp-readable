@@ -514,7 +514,7 @@ public:
     void* QPartObject() const { return Data_pActorValue; }
 
     uint8_t pad00[0x100];
-    void* Data_pActorValue;
+    ActorValueInfo* Data_pActorValue;
 };
 
 class BGSBodyPartData {
@@ -542,6 +542,7 @@ public:
     uint64_t unk38[3];
 };
 
+class LOADED_REF_DATA;
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public TESObjectREFRPad30, public IKeywordFormBase, public ActorValueOwner {
 public:
     ObjectRefHandle GetHandle();
@@ -569,7 +570,7 @@ public:
     uint64_t unkC0[4];
     TESBoundObject* pObjectReference; // 0xe0
     uint64_t unkE8;
-    void* pLoadedData;            // 0xf0
+    LOADED_REF_DATA* pLoadedData;            // 0xf0
     BGSInventoryList* pInventoryList; // 0xf8
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList; // 0x100
     uint64_t unk108;

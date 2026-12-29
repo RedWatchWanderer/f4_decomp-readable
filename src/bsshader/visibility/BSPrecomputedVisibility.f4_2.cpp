@@ -119,12 +119,13 @@ public:
     uint32_t ePrevious;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(nullptr), data(nullptr), capacity(0) {}
     void Deallocate();
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* data;
     uint32_t capacity;
 };

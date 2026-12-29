@@ -533,10 +533,11 @@ protected:
     bool bCanFloat;
 };
 
+class CombatTargetLocationSearch;
 class CombatPathingSearchPolicyFlank : public CombatPathingSearchPolicyStandard {
 protected:
     CombatFlankingSearchData* spSearchData;
-    void* spTargetLocationSearch;
+    CombatTargetLocationSearch* spTargetLocationSearch;
     struct NodeMapTraits {} nodeMapPolicy;
     FlankingNodeMap NodeMap;
 };

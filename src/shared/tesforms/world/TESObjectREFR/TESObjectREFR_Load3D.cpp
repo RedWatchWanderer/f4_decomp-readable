@@ -103,6 +103,7 @@ struct NiFlags
     unsigned __int64 value;
 };
 
+class NiCollisionObject;
 class NiAVObject : public NiRefObject
 {
   public:
@@ -161,7 +162,7 @@ class NiAVObject : public NiRefObject
     NiTransform m_kWorld;
     NiBound m_kWorldBound;
     NiTransform m_kPreviousWorld;
-    void *m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     NiFlags m_uiFlags;
     unsigned __int64 m_uiUserData;
     float m_fFadeAmount;
@@ -406,6 +407,7 @@ struct FormFlags
     unsigned int value;
 };
 
+class BGSInventoryList;
 class TESObjectREFR
 {
   public:
@@ -577,7 +579,7 @@ class TESObjectREFR
     TESObjectCELL *pParentCell;
     OBJ_REFR data;
     LOADED_REF_DATA *pLoadedData;
-    void *pInventoryList;
+    BGSInventoryList* pInventoryList;
     ExtraDataList *spExtraList;
     unsigned short usRefScale;
     unsigned char eModelState;

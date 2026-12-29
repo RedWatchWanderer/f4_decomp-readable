@@ -478,10 +478,11 @@ enum ENUM_FORM_ID
     kMiscObjectType = 0x23
 };
 
+class TESFileArray;
 class TESForm : public BaseFormComponent
 {
 public:
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -1771,8 +1772,9 @@ public:
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
 
+class TESObjectREFR;
 struct HolotapeChatterEvent {
-    void* source;
+    TESObjectREFR* source;
     BSFixedString chatter;
     float time;
 };

@@ -42,9 +42,11 @@ struct X3DAUDIO_DSP_SETTINGS
     float DopplerFactor;
 };
 
+class X3DAUDIO_CONE;
+class X3DAUDIO_DISTANCE_CURVE;
 struct X3DAUDIO_EMITTER
 {
-    void* pCone;
+    X3DAUDIO_CONE* pCone;
     X3DAUDIO_VECTOR OrientFront;
     X3DAUDIO_VECTOR OrientTop;
     X3DAUDIO_VECTOR Position;
@@ -54,10 +56,10 @@ struct X3DAUDIO_EMITTER
     unsigned int ChannelCount;
     float ChannelRadius;
     float* pChannelAzimuths;
-    void* pVolumeCurve;
-    void* pLfeCurve;
-    void* pLpfCurve;
-    void* pReverbCurve;
+    X3DAUDIO_DISTANCE_CURVE* pVolumeCurve;
+    X3DAUDIO_DISTANCE_CURVE* pLfeCurve;
+    X3DAUDIO_DISTANCE_CURVE* pLpfCurve;
+    X3DAUDIO_DISTANCE_CURVE* pReverbCurve;
     float CurveDistanceScaler;
     float DopplerScaler;
 };
@@ -246,13 +248,14 @@ struct BSXAudio2DataSrc : BSAudioDataSrc
 // The sound objects are 4-byte aligned: their members leave no room for 8-byte padding.
 #pragma pack(push, 4)
 
+class BSISoundCategory;
 class BSGameSound
 {
 public:
     BSAudioMonitorRequestArray MonitorsA;
     unsigned char pad_30[0x38];
     BSXAudio2DataSrc* spSource;
-    void* pCategory;
+    BSISoundCategory* pCategory;
     BSISoundOutputModel* pOutputModel;
     unsigned char pad_80[0x14];
     unsigned int uiSoundTypeLow : 15;
@@ -988,6 +991,8 @@ extern BSXAudio2Audio* BSXAudio2GameSound_pAudioImplementation;
 
 // src: PDB 1.10.155 (class BSGameSound: virtual slots 0 to 28, the flag accessors the code uses, its members at
 // their offsets and the size, 0xc8; untouched ranges are gaps named by their offset)
+class BSISoundCategory;
+class BSIAudioEffectChain;
 class BSGameSound
 {
 public:
@@ -1044,9 +1049,9 @@ public:
     BSTSmallArray<BSAudioMonitor::Request, 3> MonitorsA; // 08
     unsigned char unknown030[0x38];
     BSTSmartPointer<BSAudioDataSrcBase, BSTSmartPointerIntrusiveRefCount> spSource; // 68
-    const void* pCategory;               // 70
+    const BSISoundCategory* pCategory;               // 70
     const BSISoundOutputModel* pOutputModel;   // 78
-    const void* pEffectChain;            // 80
+    const BSIAudioEffectChain* pEffectChain;            // 80
     unsigned __int64 uiLastPositionSetTime;   // 88
     unsigned int uiSoundID;              // 90
     unsigned int uiSoundTypeFlags;       // 94

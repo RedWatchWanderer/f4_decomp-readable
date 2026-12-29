@@ -286,6 +286,7 @@ public:
     CombatObject() {}
 };
 
+class CombatPathController;
 class CombatPath : public CombatObject
 {
 public:
@@ -301,7 +302,7 @@ public:
     uint32_t unk10;
     void* unk18;
     float unk20[4];
-    void* unk30;
+    CombatPathController* unk30;
     uint32_t unk38;
 };
 
@@ -348,15 +349,20 @@ struct AITimer
     uint32_t mLastUpdateTime;
 };
 
+class CombatPath;
+class CombatCoverLocation;
+class CombatCoverSearchResult;
+class CombatAimController;
+class CombatSuppressiveFireBehavior;
 struct CombatCoveredPath
 {
     void* vftable;
     __declspec(align(64)) uint32_t eInternalState;
-    void* spCoveredPath;
-    void* spCoverLocation;
-    void* spCoverSearchResult;
-    void* spAimController;
-    void* spSuppressiveFireBehavior;
+    CombatPath* spCoveredPath;
+    CombatCoverLocation* spCoverLocation;
+    CombatCoverSearchResult* spCoverSearchResult;
+    CombatAimController* spAimController;
+    CombatSuppressiveFireBehavior* spSuppressiveFireBehavior;
     AITimer CoverTimer;
 };
 
@@ -3335,9 +3341,10 @@ struct BSTTuple {
     BSTTuple(T1 aFirst, T2 aSecond) : first(aFirst), second(aSecond) {}
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pData;
     uint32_t uiCapacity;
 };
@@ -4124,9 +4131,10 @@ struct NiPoint3
 };
 
 // BSFastNavmeshTriHandle  // src: PDB 1.10.155
+class BSNavmesh;
 struct BSFastNavmeshTriHandle
 {
-    void* pNavMesh;
+    BSNavmesh* pNavMesh;
     unsigned short usTriangle;
 
     BSFastNavmeshTriHandle() {}
@@ -5927,7 +5935,7 @@ public:
     void Setup(CombatNavmeshSearch* apSearch);
 
     CombatNavmeshSearch* pSearch;
-    void* pUnk08;
+    CombatPathingRequest* pUnk08;
     uint32_t uiFlags;
     bool bUnk14;
 };
@@ -10597,6 +10605,8 @@ struct CombatCoveredPathParameters
     void* b;
 };
 
+class CombatCoverSearch;
+class BSPathingSolution;
 class CombatPathingRequestCovered : public CombatPathingRequest_ctor_
 {
 public:
@@ -10605,8 +10615,8 @@ public:
 
     static void* operator new(size_t size) { return Allocate(size); }
 
-    void* spCoverSearch;            // 0x168
-    void* spPath;                   // 0x170
+    CombatCoverSearch* spCoverSearch;            // 0x168
+    BSPathingSolution* spPath;                   // 0x170
     CombatCoveredPathParameters Parameters; // 0x178
     uint32_t uiPathNode;            // 0x188
     char pad18c[4];
@@ -13868,8 +13878,9 @@ public:
     void FinishedSearch();
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -14134,8 +14145,9 @@ public:
     void FinishedSearch();
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -14390,8 +14402,9 @@ public:
     void FinishedSearch();
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -14640,8 +14653,9 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -14886,8 +14900,9 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;

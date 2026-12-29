@@ -249,11 +249,12 @@ struct ClearEquippedItemHeightFunctor {};
 
 void AIProcess_ForEachEquippedWeapon_lambda_282d8ff6(AIProcess* apThis, const ClearEquippedItemHeightFunctor& arFunctor);
 
+class MiddleLowProcessData;
 class AIProcess {
 public:
     void GenerateStanceData(const Actor& arActor);
 
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;                 // 0x08
 };
 
@@ -423,9 +424,10 @@ struct MiddleHighProcessData
     float knockTimer;
 };
 
+class MiddleLowProcessData;
 struct AIProcess
 {
-    void* operations;
+    MiddleLowProcessData* operations;
     MiddleHighProcessData* pMiddleHigh;
 
     void UpdateKnockState(Actor& arActor);

@@ -275,6 +275,8 @@ class NiObjectNET : public NiObject
 {
 };
 
+class NiExtraDataContainer;
+class NiNode;
 class NiAVObject : public NiObjectNET
 {
 public:
@@ -284,8 +286,8 @@ public:
 
     void* m_pkParent;           // 10
     void* m_spCollisionObject;  // 18
-    void* m_pkWorldBound;       // 20
-    void* m_pkExtraData;        // 28 (game layout, reduced)
+    NiExtraDataContainer* m_pkWorldBound;       // 20
+    NiNode* m_pkExtraData;        // 28 (game layout, reduced)
     NiTransform m_kLocal;       // 30
 };
 

@@ -63,13 +63,14 @@ public:
 };
 
 // src: PC_PDB_2019 (NiObjectNET, size 0x28)
+class NiTimeController;
 class NiObjectNET : public NiObject
 {
 public:
     NiExtraData* GetExtraData(const BSFixedString& arName) const;
 
     BSFixedString m_kName;               // 0x10
-    void* m_spControllers_m_pObject;                    // 0x18
+    NiTimeController* m_spControllers_m_pObject;                    // 0x18
     NiExtraDataContainer* pExtra;        // 0x20
 };
 
@@ -167,6 +168,7 @@ public:
     hkUint16 m_size;    // 0x00
     hkUint16 m_offset;  // 0x02
 };
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -196,7 +198,7 @@ public:
     hkUint8 m_dispatchType;      // 0x13
     hkReal m_convexRadius;       // 0x14
     hkUint64 m_userData;         // 0x18
-    void* m_properties;          // 0x20
+    hkRefCountedProperties* m_properties;          // 0x20
     hkUint64 m_unk28;            // 0x28
 };
 class hknpConvexShape : public hknpShape
@@ -283,7 +285,7 @@ public:
     hknpUniqueBodyIdHitCollector();
     virtual ~hknpUniqueBodyIdHitCollector();
 
-    void* spLatentWorld_m_pntr;                    // 0x3f0
+    hknpBSWorld* spLatentWorld_m_pntr;                    // 0x3f0
     unsigned char unknown3f8[8];         // 0x3f8
 };
 

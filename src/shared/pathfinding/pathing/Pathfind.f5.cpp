@@ -87,6 +87,7 @@ public:
     BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;        // 0x28, src: reasoned
 };
 
+class BSNavmeshInfo;
 class BSPathingLocation
 {
 public:
@@ -97,7 +98,7 @@ public:
 
 private:
     NiPoint3 Location;
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
     BSTSmartPointer<BSPathingCell> spCell;
     unsigned short usTriangle;

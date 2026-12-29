@@ -492,6 +492,8 @@ extern "C" char Hazard_vftable_IAnimationGraphManagerHolder[];  // ??_7Hazard@@6
 extern "C" char Hazard_vftable_IKeywordFormBase[];  // ??_7Hazard@@6BIKeywordFormBase@@@
 extern "C" char Hazard_vftable_ActorValueOwner[];  // ??_7Hazard@@6BActorValueOwner@@@
 
+class BGSHazard;
+class NiLight;
 struct Hazard
 {
     void* m_pVtable;              // 0x00 primary vftable
@@ -511,8 +513,8 @@ struct Hazard
     void* m_p118;                 // 0x118
     void* m_p120;                 // 0x120
     void* m_p128;                 // 0x128
-    void* m_p130;                 // 0x130
-    void* m_p138;                 // 0x138
+    BGSHazard* m_p130;                 // 0x130
+    NiLight* m_p138;                 // 0x138
     int32_t m_i140;               // 0x140
     uint8_t m_u144;               // 0x144
     uint8_t m_u145;               // 0x145
@@ -923,17 +925,19 @@ union HazardFlags {
     } bits;
 };
 
+class TESObjectCELL;
+class BGSHazard;
 struct Hazard {
     char pad0[0x10];
     uint32_t flags10;
     char pad1[0xa4];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     char pad2[0x5c];
     float fAge;
     float fLifetime;
     float fTargetTimer;
     char pad3[8];
-    void* pHazard;
+    BGSHazard* pHazard;
     char pad4[0x10];
     HazardFlags flags;
 
@@ -1554,6 +1558,7 @@ public:
 };
 extern "C" NiAVObject* TESObjectLIGH_GenDynamic(void* self, void* refr, void* parent, bool a, bool b, bool c, void* light, float f, bool d);
 
+class BGSHazard;
 class Hazard {
 public:
     virtual void v0();
@@ -1698,7 +1703,7 @@ public:
     virtual void v139();
     virtual NiAVObject* GetLight();
     uint8_t pad[0x128];
-    void* pHazard;
+    BGSHazard* pHazard;
     NiAVObject* spLight_m_pObject;
     void AttachLight();
 };
@@ -3088,6 +3093,7 @@ struct RefObj {
     volatile long m_refCount;    // +0x08
 };
 
+class BGSHazard;
 class Hazard {
 public:
     uint8_t pad0[0x20];
@@ -3096,7 +3102,7 @@ public:
     int hOwnerActor_iBits;                   // +0x118
     float fAge;                 // +0x11c
     uint8_t pad2[0x130 - 0x120];
-    void* pHazard;                 // +0x130
+    BGSHazard* pHazard;                 // +0x130
     uint8_t pad3[0x148 - 0x138];
     unsigned int uiFlags;          // +0x148
 };
@@ -3201,10 +3207,11 @@ struct ActorCause
     BSPointerHandle_Actor hActor;  // +0x00
 };
 
+class TESObjectCELL;
 struct SpawnData
 {
     BGSHazard* pHazard;      // +0x00
-    void* pCell;             // +0x08
+    TESObjectCELL* pCell;             // +0x08
     NiPoint3 Location;       // +0x10
     NiPoint3 ImpactNormal;   // +0x1c
     NiPoint3 ForwardVector;  // +0x28

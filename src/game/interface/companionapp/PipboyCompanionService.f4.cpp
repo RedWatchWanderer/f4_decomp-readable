@@ -60,6 +60,7 @@ public:
     uint8_t auiData191[7];
 };
 
+class NiTexture;
 class PipboyCompanionService : public BSCompanionService<PipboyCompanionService> {
 public:
     void SendDataUpdate();
@@ -70,7 +71,7 @@ public:
     volatile long UpdateSentThisFrame;  // +0x1AC
     uint8_t* pCachedMapData;  // +0x1B0
     uint32_t pCachedMapMemorySize;  // +0x1B8
-    void* spLocalMapTexture;  // +0x1C0: NiPointer<NiTexture>
+    NiTexture* spLocalMapTexture;  // +0x1C0: NiPointer<NiTexture>
     BSByteBuffer SerializationBuffer;  // +0x1C8
 };
 

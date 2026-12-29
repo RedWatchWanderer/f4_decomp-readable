@@ -140,6 +140,8 @@ struct Member_BSFixedString_ctor
 
 struct Pair2 { Pair2() throw() : a(0), b(0) {} void* a; void* b; };
 
+class SpellItem;
+class BGSKeyword;
 class BGSAttackData : public NiRefObject
 {
 public:
@@ -148,11 +150,11 @@ public:
     Member_BSFixedString_ctor member;
     float Data_fDamageMult;
     float Data_fAttackChance;
-    void* p20;
+    SpellItem* p20;
     void* p28;
     float Data_fStrikeAngle;
     uint32_t i34;
-    void* p38;
+    BGSKeyword* p38;
     void* p40;
     float Data_fActionPointsMult;
     Pair2 tail;

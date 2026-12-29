@@ -2228,6 +2228,9 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 // A behavior that distracts a target.  src: RTTI (name); layout src: reasoned
+class CombatPath;
+class CombatDisableAimController;
+class CombatFlankingSearchData;
 class CombatBehaviorDistract {
 public:
     CombatBehaviorDistract() : first(0), second(0), third(0), startTime(-FLT_MAX), endTime(-FLT_MAX) {}
@@ -2238,9 +2241,9 @@ public:
 
     }
 
-    void* first;
-    void* second;
-    void* third;
+    CombatPath* first;
+    CombatDisableAimController* second;
+    CombatFlankingSearchData* third;
     float startTime;
     float endTime;
 };
@@ -8220,7 +8223,7 @@ class CombatPathingGoalPolicyFindTargetLocation {
 public:
     CombatPathingGoalPolicyFindTargetLocation() : pUnknown00(0), uiUnknown28(0), uiUnknown30(0) {}
     void Setup(CombatNavmeshSearch* apSearch);
-    void* pUnknown00;
+    CombatNavmeshSearch* pUnknown00;
     unsigned __int64 uiUnknown08, uiUnknown10, uiUnknown18, uiUnknown20;
     unsigned __int64 uiUnknown28, uiUnknown30;   // meaning unknown
 };
@@ -8464,7 +8467,7 @@ public:
 class CombatPathingSearchPolicyStandard {
 public:
     CombatNavmeshSearch* pSearch;
-    void* pRequest;
+    CombatPathingRequest* pRequest;
     uint32_t field10;
     bool bCanFloat;
     uint8_t pad15[3];
@@ -9329,10 +9332,12 @@ class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 
 // src: RTTI (CombatPathingSearchPolicyWithdraw)
+class CombatNavmeshSearch;
+class CombatPathingRequest;
 class CombatPathingSearchPolicyWithdraw {
 public:
-    void* a;
-    void* b;
+    CombatNavmeshSearch* a;
+    CombatPathingRequest* b;
     void* c;
     void* d;
 };
@@ -9604,11 +9609,13 @@ public:
 
 
 extern "C" char BSTScatterTableKernel_deadbeef_BSTTuple_uchar[];
+class CombatNavmeshSearch;
+class BSNavmesh;
 class CombatPathingGoalPolicyDistract {
 public:
     CombatPathingGoalPolicyDistract() : pSearch(0), Goal_pNavMesh(0), Goal_Location_y(0), Goal_Location_z(0), m24(0), spSearchData_m_pObject(BSTScatterTableKernel_deadbeef_BSTTuple_uchar), m38(0) {}
-    void* pSearch;
-    void* Goal_pNavMesh;
+    CombatNavmeshSearch* pSearch;
+    BSNavmesh* Goal_pNavMesh;
     char pad10[0xc];
     uint32_t Goal_Location_y;
     uint32_t Goal_Location_z;
@@ -9793,11 +9800,13 @@ public:
 
 
 extern "C" char BSTScatterTableKernel_deadbeef_BSTTuple_uchar[];
+class CombatNavmeshSearch;
+class BSNavmesh;
 class CombatPathingGoalPolicyFlank {
 public:
     CombatPathingGoalPolicyFlank() : pSearch(0), Goal_pNavMesh(0), Goal_Location_y(0), Goal_Location_z(0), m24(0), spTargetLocationSearch_m_pObject(BSTScatterTableKernel_deadbeef_BSTTuple_uchar), m38(0) {}
-    void* pSearch;
-    void* Goal_pNavMesh;
+    CombatNavmeshSearch* pSearch;
+    BSNavmesh* Goal_pNavMesh;
     char pad10[0xc];
     uint32_t Goal_Location_y;
     uint32_t Goal_Location_z;
@@ -9944,10 +9953,12 @@ class CombatPathingGoalPolicyFlank;
 class CombatPathingSearchPolicyFlank;
 
 // src: RTTI (CombatPathingSearchPolicyWithdraw)
+class CombatNavmeshSearch;
+class CombatPathingRequest;
 class CombatPathingSearchPolicyWithdraw {
 public:
-    void* a;
-    void* b;
+    CombatNavmeshSearch* a;
+    CombatPathingRequest* b;
     void* c;
     void* d;
 };
@@ -11033,9 +11044,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -11218,11 +11230,13 @@ public:
 
 
 extern "C" char BSTScatterTableKernel_deadbeef_BSTTuple_uchar[];
+class CombatNavmeshSearch;
+class BSNavmesh;
 class CombatPathingGoalPolicyDistract {
 public:
     CombatPathingGoalPolicyDistract() : pSearch(0), Goal_pNavMesh(0), Goal_Location_y(0), Goal_Location_z(0), m24(0), spSearchData_m_pObject(BSTScatterTableKernel_deadbeef_BSTTuple_uchar), m38(0) {}
-    void* pSearch;
-    void* Goal_pNavMesh;
+    CombatNavmeshSearch* pSearch;
+    BSNavmesh* Goal_pNavMesh;
     char pad10[0xc];
     uint32_t Goal_Location_y;
     uint32_t Goal_Location_z;
@@ -11334,9 +11348,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -11954,11 +11969,12 @@ public:
 
 extern char BSTScatterTableKernel_deadbeef_BSTTuple_uchar;
 
+class CombatNavmeshSearch;
 class CombatPathingGoalPolicyFlank
 {
 public:
     CombatPathingGoalPolicyFlank() : target(0) {}
-    void* target;           // 0x168
+    CombatNavmeshSearch* target;           // 0x168
     char pad[0x190 - 0x170];
 };
 
@@ -11970,6 +11986,8 @@ struct SearchState
     void* ptr;              // 0x1E0
 };
 
+class CombatPathingRequest;
+class CombatFlankingSearchData;
 class CombatPathingSearchPolicyFlank
 {
 public:
@@ -11977,10 +11995,10 @@ public:
         : a(0), b(0), c(0), d(0), flags(0x10000), flag(0), e(0), f(0), i(0)
     {
     }
-    void* a;                // 0x190
-    void* b;                // 0x198
+    CombatNavmeshSearch* a;                // 0x190
+    CombatPathingRequest* b;                // 0x198
     void* c;                // 0x1A0
-    void* d;                // 0x1A8
+    CombatFlankingSearchData* d;                // 0x1A8
     uint32_t flags;         // 0x1B0
     uint8_t flag;           // 0x1B4
     void* e;                // 0x1B8
@@ -13390,6 +13408,7 @@ struct PathDestination
     long references;
 };
 
+class CombatPathController;
 struct CombatPath
 {
     const void* vtable;
@@ -13399,7 +13418,7 @@ struct CombatPath
     uint64_t requestId;
     void* search;
     void* owner;
-    void* nodes;
+    CombatPathController* nodes;
     void* goal;
     PathDestination* destination;
 };
@@ -21048,7 +21067,7 @@ class CombatPathingGoalPolicyFlankDistant
 public:
     float GetHeuristic(const CombatNavmeshSearchNode& arNode) const { return 0.0f; }
 
-    void* pSearch;  // +0x00
+    CombatNavmeshSearch* pSearch;  // +0x00
 };
 
 class CombatPathingSearchPolicyStandard
@@ -21056,7 +21075,7 @@ class CombatPathingSearchPolicyStandard
 public:
     unsigned int GetNodeKey(const CombatNavmeshSearchNode& arNode) const { return arNode.QKey(); }
 
-    void* pSearch;    // +0x00
+    CombatNavmeshSearch* pSearch;    // +0x00
     float fCostMult;  // +0x08
 };
 
@@ -21219,7 +21238,7 @@ class CombatPathingGoalPolicyFlankDistant
 public:
     float GetHeuristic(const CombatNavmeshSearchNode& arNode) const { return 0.0f; }
 
-    void* pSearch;  // +0x00
+    CombatNavmeshSearch* pSearch;  // +0x00
 };
 
 class CombatPathingSearchPolicyStandard
@@ -21227,7 +21246,7 @@ class CombatPathingSearchPolicyStandard
 public:
     unsigned int GetNodeKey(const CombatNavmeshSearchNode& arNode) const { return arNode.QKey(); }
 
-    void* pSearch;    // +0x00
+    CombatNavmeshSearch* pSearch;    // +0x00
     float fCostMult;  // +0x08
 };
 

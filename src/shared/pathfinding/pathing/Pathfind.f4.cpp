@@ -246,6 +246,7 @@ struct BSPathingGoal {
 };
 
 
+class IMovementParameters;
 class __declspec(novtable) BSPathingRequest {
 public:
   virtual ~BSPathingRequest();
@@ -257,7 +258,7 @@ public:
   unsigned __int64 SearchParameters[2];
   BSPathingActorAttributes ActorAttributes;
   unsigned __int64 ActorAvoidanceParameters[4];
-  void *spDefaultParameters;
+  IMovementParameters* spDefaultParameters;
   unsigned __int64 MeanderSettings[3];
   unsigned __int64 OptionalStartArray[3];
   bool bShouldMotionCorrectStartIdle;
@@ -1436,6 +1437,7 @@ class TESObjectLAND;
 class NavMeshArray;
 class BGSWaterAutoWater;
 
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     void GetDataXandY(int& arX, int& arY) const;
@@ -1448,7 +1450,7 @@ public:
     bool bAutoWaterLoaded;
     bool bCellDetached;
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
-    void* pCellData;
+    INTERIOR_DATA* pCellData;
     TESObjectLAND* pCellLand;
     float fWaterHeight;
     NavMeshArray* pNavMeshes;
@@ -1655,8 +1657,9 @@ public:
     T* pPtr;
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 
 template <class T, class Allocator, unsigned int PageSize>
@@ -1761,6 +1764,8 @@ class PathingCell : public BSPathingCell {};
 class BSPathing;
 class TESWorldSpace;
 class NavMeshArray;
+class ExtraDataList;
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm {
 public:
     void *fullNameTable;
@@ -1769,8 +1774,8 @@ public:
     unsigned short sCellFlags, sCellGameFlags;
     unsigned char cCellState;
     bool bAutoWaterLoaded, bCellDetached;
-    void *spExtraList;
-    void *pCellData;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
     class TESObjectLAND *pCellLand;
     float fWaterHeight;
     NavMeshArray *pNavMeshes;
@@ -3283,8 +3288,9 @@ public:
     unsigned char uiFlags;
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* pHeap;
+    ScrapHeap* pHeap;
 };
 
 template <class T, class Alloc, int N>
@@ -3580,6 +3586,7 @@ private:
     void* Reserve();
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -3587,7 +3594,7 @@ public:
 
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;  // 10
     uint32_t formID;     // 14
     char pad18[0x8];

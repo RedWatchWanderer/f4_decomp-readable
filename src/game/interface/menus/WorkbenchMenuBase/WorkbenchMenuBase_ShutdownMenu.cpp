@@ -49,13 +49,14 @@ struct InitHelper {
     }
 };
 
+class TESObjectREFR;
 struct WorkbenchMenuBase {
     char m_pad0[0x110];
     Inventory3DManager m_3DManager;
     char m_pad1[0xbf];
     BSFixedString m_str;
     char m_pad2[0x120];
-    void* m_ref;
+    TESObjectREFR* m_ref;
 public:
     void ShutdownMenu();
 };

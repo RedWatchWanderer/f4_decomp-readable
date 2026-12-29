@@ -12,10 +12,11 @@
 namespace ns_CloakEffect_FindTargets {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags;
   unsigned formID;
   unsigned short inGameFormFlags;
@@ -344,12 +345,13 @@ struct MagicTarget::AddTargetData {
   bool bFlagB;
 };
 
+class TESBoundObject;
 class ActiveEffect {
 public:
   virtual ~ActiveEffect();
   char effectData[0x58 - sizeof(void *)];
   MagicTarget *pTarget;
-  void *pCaster;
+  TESBoundObject* pCaster;
   EffectSetting *QEffectSetting() const;
   float GetMagnitude() const;
 };

@@ -245,8 +245,8 @@ private:
     BSLight** lights;
     BSRenderPass* next;
     BSRenderPass* nextInGroup;
-    void* commandBuffer;
-    void* vertexConstants;
+    BSRenderPass* commandBuffer;
+    BSRenderPass* vertexConstants;
     void* pixelConstants;
     unsigned int flags;
 };

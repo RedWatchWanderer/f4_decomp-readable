@@ -959,6 +959,7 @@ struct hknpQueryFilterData
     hkUint64 m_userData;                 // 08
 };
 
+class hknpCollisionFilter;
 struct hknpCollisionQuery
 {
     hknpCollisionQuery()
@@ -967,7 +968,7 @@ struct hknpCollisionQuery
         m_levelOfDetail = 0;
     }
 
-    void* m_filter;                      // 00
+    hknpCollisionFilter* m_filter;                      // 00
     hknpQueryFilterData m_filterData;    // 08
     hkUint8 m_levelOfDetail;             // 18
 };

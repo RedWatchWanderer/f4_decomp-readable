@@ -657,20 +657,23 @@ public:
 };
 
 // src: RTTI (class name), reasoned names for the observed effect state.
+class NiNode;
+class MagicItem;
+class EffectItem;
 class ActiveEffect {
 public:
     virtual ~ActiveEffect();
 
     uint64_t soundHandle;
     uint64_t soundState;
-    void* hitEffect;
+    ActiveEffect* hitEffect;
     uint64_t casterHandle;
     void* spell;
     void* effect;
     MagicTarget* target;
-    void* source;
-    void* conditionState;
-    void* referenceEffectController;
+    NiNode* source;
+    MagicItem* conditionState;
+    EffectItem* referenceEffectController;
     uint64_t controllerStateA;
     uint64_t controllerStateB;
     uint64_t controllerStateC;
@@ -686,6 +689,11 @@ class LightEffect : public ActiveEffect {
 };
 
 // src: RTTI (class name), reasoned name for the effect archetype.
+class TESFileArray;
+class TESBoundObject;
+class ActorValueInfo;
+class TESObjectLIGH;
+class TESEffectShader;
 class EffectSetting {
 public:
     enum Archetype {
@@ -693,14 +701,14 @@ public:
     };
 
     const void* formVtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint64_t formState;
     const void* nameVtable;
     const char* fullName;
     const void* menuDisplayVtable;
-    void* menuDisplayObject;
+    TESBoundObject* menuDisplayObject;
     const void* keywordVtable;
     const void* keywordInterfaceVtable;
     void* keywords;
@@ -710,14 +718,14 @@ public:
     void* filterValidationItem;
     uint32_t effectFlags;
     float baseCost;
-    void* associatedForm;
+    ActorValueInfo* associatedForm;
     uint32_t associatedSkill;
     uint32_t resistVariable;
     uint32_t numCounterEffects;
-    void* castingLight;
+    TESObjectLIGH* castingLight;
     float taperWeight;
-    void* hitShader;
-    void* enchantShader;
+    TESEffectShader* hitShader;
+    TESEffectShader* enchantShader;
     uint32_t minimumSkill;
     uint32_t spellmakingArea;
     float spellmakingCastingTime;

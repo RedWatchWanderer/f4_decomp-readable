@@ -239,6 +239,8 @@ class IMovementPlayIdleResult { public: virtual void Unk00(); };
 class IMovementHandlerAgent { public: virtual void Unk00(); };
 class IMovementTweenerAgent { public: virtual void Unk00(); };
 
+class PathIdleData;
+class NiNode;
 class MovementAgentPathFollowerStandard : public MovementAgent, public IMovementPlannerAgent,
     public IMovementPathManagerAgent, public IMovementQueryPathFollowing, public IMovementSetPathFollowing,
     public IMovementPlayIdleResult, public IMovementHandlerAgent, public IMovementTweenerAgent {
@@ -267,9 +269,9 @@ public:
     PATH_FOLLOWER_STATE eState;
     BSPathingRequestPtr spRequest;
     BSPathingSolutionPtr spPath;
-    void* spStoredIdle;
-    void* spPathDebugGeometry;
-    void* spCurrentStateDebugGeometry;
+    PathIdleData* spStoredIdle;
+    NiNode* spPathDebugGeometry;
+    NiNode* spCurrentStateDebugGeometry;
     IPathFollowerState* pCurrentState;
     float fPointOnRadiusParameter;
     float fNextActionParameter;
@@ -771,12 +773,13 @@ public:
 class BSTArrayHeapAllocator;
 
 // src: PDB 1.10.155 (the class, its members, the size)
+class BSNavmeshInfo;
 class BSPathingLocation
 {
 public:
     NiPoint3 Location;
     uint8_t unknown00c[4];
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
     BSTSmartPointer<class BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;
     unsigned short usTriangle;
@@ -912,6 +915,7 @@ struct IMovementTweenerAgent
 };
 
 // src: PC_PDB_2019 0x142506540; src: PDB 1.10.155 (the class, the enumeration, its members, the size)
+class IMovementControllerRegisterInterface;
 class MovementAgentPathFollowerStandard : public MovementAgent, public IMovementPlannerAgent,
                                           public IMovementPathManagerAgent, public IMovementQueryPathFollowing,
                                           public IMovementSetPathFollowing, public IMovementPlayIdleResult,
@@ -946,7 +950,7 @@ public:
     uint8_t unknown050[0x140];
     float fLastParameter;
     unsigned int MyID;
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
     mutable BSReadWriteLock Lock;
     PATH_FOLLOWER_STATE eState;
     uint8_t unknown1ac[4];
@@ -1278,6 +1282,7 @@ struct IMovementTweenerAgent : public IMovementInterface
 };
 
 // src: PC_PDB_2019 0x142506540
+class IMovementControllerRegisterInterface;
 class MovementAgentPathFollowerStandard : public MovementAgent,
                                           public IMovementPlannerAgent,
                                           public IMovementPathManagerAgent,
@@ -1362,7 +1367,7 @@ public:
     NiPoint3A LastPointOnPath;
     float fLastParameter;
     unsigned int MyID;
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
     mutable BSReadWriteLock Lock;
     PATH_FOLLOWER_STATE eState;
     BSPathingRequest* spRequest;

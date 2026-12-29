@@ -579,6 +579,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -589,7 +590,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };
@@ -624,6 +625,7 @@ public:
 
 
 // The context CombatBehaviorContextMovementRequest behaviors run in.  src: RTTI (name); layout src: reasoned (8 bytes)
+class CombatMovementRequest;
 class CombatBehaviorContextMovementRequest : public CombatStaticBlackboard<ContextBlackboard> {
 public:
     CombatBehaviorContextMovementRequest() : object(0) {}
@@ -633,7 +635,7 @@ public:
     // Nothing to do here for this context.  src: reasoned
     void Update() {}
 
-    void* object;  // src: reasoned (cleared by the constructor)
+    CombatMovementRequest* object;  // src: reasoned (cleared by the constructor)
 };
 
 // A tree node that makes a new context for its children.  src: RTTI

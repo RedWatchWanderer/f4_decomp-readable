@@ -553,6 +553,12 @@ public:
     unsigned int eMaterial;                // 0x40
 };
 
+class BGSAttackData;
+class TESForm;
+class TBO_InstanceData;
+class SpellItem;
+class VATSCommand;
+class TESAmmo;
 class HitData {
 public:
     void InitializeHitData(TrapData& arTrapData, Actor* apTarget);
@@ -567,13 +573,13 @@ public:
     BSPointerHandle<Actor> hAggressor;         // 0x40
     BSPointerHandle<Actor> hTarget;            // 0x44
     BSPointerHandle<TESObjectREFRBases> hSourceRef;  // 0x48
-    void* spAttackData;       // 0x50
-    void* pWeaponObject;      // 0x58
-    void* pWeaponData;        // 0x60
-    void* pCriticalEffect;    // 0x68
-    void* pHitEffect;         // 0x70
-    void* spVATSCommand;      // 0x78
-    const void* pAmmo;        // 0x80
+    BGSAttackData* spAttackData;       // 0x50
+    TESForm* pWeaponObject;      // 0x58
+    TBO_InstanceData* pWeaponData;        // 0x60
+    SpellItem* pCriticalEffect;    // 0x68
+    SpellItem* pHitEffect;         // 0x70
+    VATSCommand* spVATSCommand;      // 0x78
+    const TESAmmo* pAmmo;        // 0x80
     void* pDamageTypesA;      // 0x88
     float fHealthDamage;      // 0x90
     float fTotalDamage;       // 0x94
@@ -1072,10 +1078,12 @@ public:
 };
 class TESAmmo;
 class BGSExplosion;
+class TESForm;
+class TBO_InstanceData;
 class BGSObjectInstance {
 public:
-  void *object;
-  void *data;
+  TESForm* object;
+  TBO_InstanceData* data;
   BGSObjectInstance &operator=(const BGSObjectInstance &);
 };
 template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
@@ -1093,12 +1101,13 @@ public:
 };
 extern Actor *TESObjectREFR_pPlayerRefr;
 
+class BGSAttackData;
 class HitData {
 public:
   char ImpactData[64];
   BSPointerHandle<Actor> hAggressor, hTarget;
   BSPointerHandle<TESObjectREFR> hSourceRef;
-  void *spAttackData;
+  BGSAttackData* spAttackData;
   BGSObjectInstanceT<TESObjectWEAP> Weapon;
   void *pCriticalEffect, *pHitEffect, *spVATSCommand;
   TESAmmo *pAmmo;
@@ -1465,6 +1474,7 @@ struct RefrRef
     TESObjectREFR* ptr;
 };
 
+class SpellItem;
 struct TESObjectWEAP
 {
     char pad0[0x210];
@@ -1494,9 +1504,10 @@ struct TBO_InstanceData
     unsigned int flags;
 };
 
+class TESForm;
 struct BGSObjectInstance
 {
-    void* pObject;
+    TESForm* pObject;
     TBO_InstanceData* spInstanceData;
 };
 
@@ -2243,6 +2254,10 @@ extern LocalActor* TESObjectREFR_pPlayerRefr;
 extern float real_3f800000;
 extern float fCombatPlayerBodyPartDamageMult_uValue_str;
 
+class BGSAttackData;
+class SpellItem;
+class VATSCommand;
+class TESAmmo;
 class HitData
 {
 public:
@@ -2250,12 +2265,12 @@ public:
     uint32_t hAggressor;
     uint32_t hTarget;
     uint32_t hSourceRef;
-    void* spAttackData;
+    BGSAttackData* spAttackData;
     uint64_t Weapon0, Weapon1;
-    void* pCriticalEffect;
-    void* pHitEffect;
-    void* spVATSCommand;
-    void* pAmmo;
+    SpellItem* pCriticalEffect;
+    SpellItem* pHitEffect;
+    VATSCommand* spVATSCommand;
+    TESAmmo* pAmmo;
     void* pDamageTypesA;
     float fHealthDamage;
     float fTotalDamage;

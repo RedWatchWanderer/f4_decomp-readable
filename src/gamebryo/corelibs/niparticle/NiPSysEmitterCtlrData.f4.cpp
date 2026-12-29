@@ -48,6 +48,8 @@ protected:
 };
 
 // src: RTTI
+class NiFloatKey;
+class NiBoolKey;
 class NiPSysEmitterCtlrData : public NiObject {
 public:
     NiPSysEmitterCtlrData() : m_uiNumBirthRateKeys(0), m_pkBirthRateKeys(0), m_eBirthRateKeyType(0), m_ucBirthRateSize(0), m_uiNumEmitterActiveKeys(0), m_pkEmitterActiveKeys(0), m_eEmitterActiveKeyType(0), m_ucEmitterActiveSize(0) {}
@@ -55,7 +57,7 @@ public:
 
     uint32_t m_uiNumBirthRateKeys;  // src: reasoned (+0x10)
     uint32_t unk014;  // src: reasoned (not set by the constructor)
-    void* m_pkBirthRateKeys;  // src: reasoned (+0x18)
+    NiFloatKey* m_pkBirthRateKeys;  // src: reasoned (+0x18)
     uint32_t m_eBirthRateKeyType;  // src: reasoned (+0x20)
     uint8_t m_ucBirthRateSize;  // src: reasoned (+0x24)
     uint8_t unk025;  // src: reasoned (not set by the constructor)
@@ -63,7 +65,7 @@ public:
     uint8_t unk027;  // src: reasoned (not set by the constructor)
     uint32_t m_uiNumEmitterActiveKeys;  // src: reasoned (+0x28)
     uint32_t unk02c;  // src: reasoned (not set by the constructor)
-    void* m_pkEmitterActiveKeys;  // src: reasoned (+0x30)
+    NiBoolKey* m_pkEmitterActiveKeys;  // src: reasoned (+0x30)
     uint32_t m_eEmitterActiveKeyType;  // src: reasoned (+0x38)
     uint8_t m_ucEmitterActiveSize;  // src: reasoned (+0x3c)
     uint8_t unk03d;  // src: reasoned (not set by the constructor)
@@ -98,15 +100,17 @@ class NiObject : public NiRefObject {
 public:
   virtual ~NiObject() {}
 };
+class NiFloatKey;
+class NiBoolKey;
 class NiPSysEmitterCtlrData : public NiObject {
 public:
   virtual ~NiPSysEmitterCtlrData();
   unsigned int m_uiNumBirthRateKeys;
-  void* m_pkBirthRateKeys;
+  NiFloatKey* m_pkBirthRateKeys;
   int m_eBirthRateKeyType;
   unsigned char m_ucBirthRateSize;
   unsigned int m_uiNumEmitterActiveKeys;
-  void* m_pkEmitterActiveKeys;
+  NiBoolKey* m_pkEmitterActiveKeys;
   int m_eEmitterActiveKeyType;
   unsigned char m_ucEmitterActiveSize;
 };

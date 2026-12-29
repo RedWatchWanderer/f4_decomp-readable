@@ -265,6 +265,10 @@ public:
     BSStreamHeader m_BSStreamHeader;
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 class NiAVObject : public NiObject {
 public:
     virtual void VirtualSlot02(); virtual void VirtualSlot03(); virtual void VirtualSlot04();
@@ -284,9 +288,9 @@ public:
     virtual void VirtualSlot41();
     virtual void VirtualSlot42(NiObject* pObject);
     void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
+    NiTimeController* pUnknown18;
+    NiExtraDataContainer* pUnknown20;
+    NiNode* pUnknown28;
     void* pUnknown30;
     void* pUnknown38;
     void* pUnknown40;
@@ -313,7 +317,7 @@ public:
     void* pUnknownE8;
     void* pUnknownF0;
     void* pUnknownF8;
-    void* pUnknown100;
+    NiCollisionObject* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
     void* pUnknown118;

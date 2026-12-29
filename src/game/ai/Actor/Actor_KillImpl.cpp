@@ -408,18 +408,20 @@ extern void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPr
 struct ActionTarget { Actor* target; bool secondary, queued, force; };
 extern void Actor_RagdollInstant(Actor*, ActionTarget*);
 extern void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+class BGSAction;
+class TESIdleForm;
 class TESActionData {
 public:
     const void* dispatch;
     TESObjectREFR* actorRef;
     TESObjectREFR* targetRef;
-    void* definition;
+    BGSAction* definition;
     unsigned priority;
     unsigned inputFlags;
     BSFixedString start, end;
     unsigned phase;
-    void* pSequence;
-    void* pAnimObjIdle;
+    TESIdleForm* pSequence;
+    TESIdleForm* pAnimObjIdle;
     unsigned result;
     unsigned actionFlags;
     unsigned context;

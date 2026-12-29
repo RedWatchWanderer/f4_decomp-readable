@@ -2310,9 +2310,10 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
+class BSExtraData;
 struct ExtraLargeRefOwnerCells {
     void* vtable;
-    void* pNext;
+    BSExtraData* pNext;
     void* field_10;
     BSTArrayHeapAllocator cells;
     BSTArrayBase cellCount;
@@ -3108,11 +3109,12 @@ extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 void MemoryManager_Deallocate(void*, void*, int);
 
+class BGSPrimitive;
 class ExtraPrimitive {
 public:
     virtual ~ExtraPrimitive() {}
     char pad[0x10];
-    void* p18;
+    BGSPrimitive* p18;
     ExtraPrimitive(uint32_t b) {
         if (p18)
             delete (ExtraPrimitive*)p18;

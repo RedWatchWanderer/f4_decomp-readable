@@ -103,7 +103,7 @@ public:
 class TES {
 public:
     char pad[0x58];
-    void* pUnk58;
+    TESObjectCELL* pUnk58;
 };
 
 class BSAnimationGraphManager {

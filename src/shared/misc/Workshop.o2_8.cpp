@@ -273,10 +273,11 @@ void ComputeBodyTransf(NiAVObject *ap3D, const NiTransform &arCurTransf, const b
 // @f4 0x1401fec30
 namespace ns_ComputeBodyTransf_Workshop {
 
+class NiAVObject;
 struct bhkNPCollisionObject  // src: PDB 1.10.155
 {
     unsigned char pad0[0x10];
-    void* m_pkSceneObject;  // src: PDB 1.10.155
+    NiAVObject* m_pkSceneObject;  // src: PDB 1.10.155
 };
 
 struct TESObjectREFR  // src: PDB 1.10.155

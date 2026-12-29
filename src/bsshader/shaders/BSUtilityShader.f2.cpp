@@ -929,9 +929,10 @@ extern void BSGraphics_Renderer_BuildVSBufferSRCommandBuffer_ByteBuffer(void *, 
 extern void BSGraphics_Renderer_BuildVSStructuredBufferSRCommandBuffer(void *, unsigned, void *, void *);
 extern unsigned BSMergeInstancedTriShape_GetStartIndex(const BSMergeInstancedTriShape *, unsigned);
 extern void *BSShader_BuildCommandBuffer(BSShader *, void *);
+class NiTimeController;
 struct NiAlphaProperty {
   char object[0x18];
-  void *controller;
+  NiTimeController* controller;
   char state[8];
   unsigned short flags;
   unsigned char threshold;
@@ -956,7 +957,7 @@ struct BSEffectData {
 };
 struct BSLightingShaderProperty {
   char object[0x18];
-  void *controller;
+  NiTimeController* controller;
   char property[0x10];
   unsigned __int64 flags;
   char state[0x18];

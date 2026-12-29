@@ -405,8 +405,9 @@ void GridCellArray::ClearItem(uint32_t x, uint32_t y)
 // @f4 0x1401d3100
 namespace ns_GridCellArray_MoveItem {
 // GridCell holds the loaded cell bound to one slot of the world grid.
+class TESObjectCELL;
 struct GridCell {
-    void* pLoadedCell;
+    TESObjectCELL* pLoadedCell;
 };
 
 // GridArray owns the grid dimensions and the virtual interface of the grid.

@@ -32,10 +32,11 @@ public:
     virtual ~BaseFormComponent();
 };
 
+class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
 
-    void* pSourceFiles;   // +0x08
+    TESFileArray* pSourceFiles;   // +0x08
     uint32_t iFormFlags;  // +0x10
     uint32_t iFormID;     // +0x14
     uint16_t sInGameFormFlags; // +0x18
@@ -492,6 +493,7 @@ public:
     uint32_t uiBoolBits;  // +0x440
 };
 
+class TESFurniture;
 class TESNPC {
 public:
     uint64_t unk0;
@@ -579,7 +581,7 @@ public:
     uint64_t pCreatureSounds;
     uint64_t ShortName_StringData_pData;
     uint64_t pFarSkin;
-    void* pPowerArmorFurniture; // +0x2a8
+    TESFurniture* pPowerArmorFurniture; // +0x2a8
 };
 
 // PowerArmor::GetFrameKeyword and PowerArmor::GetBatteryKeyword (not in the shared symbol map yet)

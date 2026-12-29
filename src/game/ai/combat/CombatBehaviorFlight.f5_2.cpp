@@ -154,10 +154,11 @@ struct ActorRef {
     }
   }
 };
+class CombatState;
 class CombatController {
 public:
   char behaviorState[0x48];
-  void *pCombatState;
+  CombatState* pCombatState;
   struct Style {
     char combatParameters[0x1b4];
     float minHoverRange, maxHoverRange;

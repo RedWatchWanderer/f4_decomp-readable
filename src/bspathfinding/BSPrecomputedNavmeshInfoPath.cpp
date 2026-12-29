@@ -1441,10 +1441,11 @@ struct DoorPtr
 };
 
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     DoorPtr* data;    // 0x08
     uint32_t capacity;          // 0x10
 };

@@ -409,8 +409,9 @@ struct BSTArray {
 };
 
 // The Windows critical section, as the Windows SDK defines it.  src: public documentation
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;

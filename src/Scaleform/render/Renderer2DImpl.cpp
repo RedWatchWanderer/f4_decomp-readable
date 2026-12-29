@@ -2231,9 +2231,10 @@ void Scaleform_Render_VertexPath_Transform()
 // @f4 0x142325550
 namespace ns_Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes {
 // Win32 critical section (40 bytes on x64).
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void*    DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG*    DebugInfo;
     int32_t  LockCount;
     int32_t  RecursionCount;
     void*    OwningThread;

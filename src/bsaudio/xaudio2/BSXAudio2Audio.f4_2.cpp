@@ -67,8 +67,9 @@ extern MonitorAPO *MonitorAPO_ctor(void *, float);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 extern void BSTArrayBase_dtor(BSTArrayBase *);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, void *, unsigned, unsigned);
+class ScrapHeap;
 struct BSScrapArrayAllocator {
-  void *pool;
+  ScrapHeap* pool;
   float *data;
   unsigned capacity;
   void Deallocate();

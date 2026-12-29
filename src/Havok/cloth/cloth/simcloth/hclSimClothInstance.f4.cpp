@@ -490,6 +490,7 @@ static inline void ReleaseSlots(HkArray<ObjectSlot>& slots)
         RemoveReference(slots.data[i].object);
 }
 
+class hclCollidable;
 class hclSimClothInstance : public hkReferencedObject {
 public:
     virtual ~hclSimClothInstance();
@@ -511,7 +512,7 @@ public:
     HkArray<uint32_t> array178;                   // +0x178
     uint8_t unk188[0x34];
     int32_t blockCount;                           // +0x1bc
-    void* block;                                  // +0x1c0
+    hclCollidable* block;                                  // +0x1c0
     uint8_t unk1c8[0x10];
     void* smallBlock;                             // +0x1d8
 };

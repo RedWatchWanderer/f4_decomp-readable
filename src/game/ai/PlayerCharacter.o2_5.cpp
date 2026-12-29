@@ -4598,13 +4598,14 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAlloca
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(0), pData(0), uiCapacity(0) {}
     void* GetBuffer() const { return pData; }
     void Deallocate() throw();
 
-    void* pScrapHeap;           // 00
+    ScrapHeap* pScrapHeap;           // 00
     void* pData;                // 08
     unsigned int uiCapacity;    // 10
 };
@@ -7446,9 +7447,10 @@ template unsigned int BSTArray<BSTEventSource<BSMovementDataChangedEvent>*, BSSc
 // @f4 0x140ec9ea0
 namespace ns_BSTArray_Add_BSTransformDeltaEvent {
 // Stand-ins for the game types used by this array's element conversion.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* data;
+    ScrapHeap* data;
 };
 
 class BSTransformDeltaEvent {};
@@ -7604,10 +7606,11 @@ struct Ref
     RefCounted* ptr;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     RefCounted** data;// 0x08
     uint32_t capacity;          // 0x10
 };
@@ -7689,9 +7692,10 @@ uint32_t AddUnique_MagicItem_BSTSmallArrayHeapAllocator_32(LocalBSTArray& arArra
 // @f4 0x140eca1d0
 namespace ns_AddUnique_TESQuest_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };
@@ -10437,10 +10441,11 @@ namespace BSContainer
     };
 }
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* pHeap;
+    ScrapHeap* pHeap;
     uint8_t* pBuffer;
     uint32_t uiCapacity;
 };
@@ -11491,9 +11496,10 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_1a84d0e7 {
 // TESContainer::ForEachContainerObject for a functor that records each object
 // into an inventory entry and sums stack counts of matching form types.
 
+class TESBoundObject;
 struct ContainerObject {
     uint32_t iCount;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct StackData {
@@ -11633,11 +11639,12 @@ public:
     Stack* spStackData;
 };
 
+class ContainerItemExtra;
 struct ContainerObject
 {
     int i_count;
     TESBoundObject* pObj;
-    void* pItemExtra;
+    ContainerItemExtra* pItemExtra;
 };
 
 class BaseFormComponentStandIn

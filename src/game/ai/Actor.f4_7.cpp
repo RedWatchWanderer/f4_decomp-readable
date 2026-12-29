@@ -179,6 +179,17 @@ public:
     virtual void CreateActorMover();
 };
 
+class TESForm;
+class BGSLocation;
+class ActorMover;
+class BGSKeyword;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class CastPowerItem;
+class TESRace;
+class Perks;
 class Actor : public ActorVtable {
 public:
     void SetProcessMe(bool abProcessMe, bool abFlag);
@@ -225,17 +236,17 @@ public:
     float fUpdateTargetTimer;            // 0x2d4
     NiPoint3 EditorLocCoord;             // 0x2d8
     NiPoint3 EditorLocRot;               // 0x2e4
-    void* pEditorLocForm;                // 0x2f0
-    void* pEditorLocation;               // 0x2f8
+    TESForm* pEditorLocForm;                // 0x2f0
+    BGSLocation* pEditorLocation;               // 0x2f8
     AIProcess* pCurrentProcess;          // 0x300
-    void* pActorMover;                   // 0x308
-    void* pSpeakingAnimArchType;         // 0x310
+    ActorMover* pActorMover;                   // 0x308
+    BGSKeyword* pSpeakingAnimArchType;         // 0x310
     uint8_t pad318[0x320 - 0x318];
-    void* pInitialPackage;               // 0x320
-    void* pCombatController;             // 0x328
-    void* pVendorFaction;                // 0x330
+    TESPackage* pInitialPackage;               // 0x320
+    CombatController* pCombatController;             // 0x328
+    TESFaction* pVendorFaction;                // 0x330
     ActorValueStorage AVStorage;         // 0x338
-    void* pExclusiveBranch;              // 0x370
+    BGSDialogueBranch* pExclusiveBranch;              // 0x370
     uint32_t eCriticalStage;             // 0x378
     uint32_t hDialogueItemTarget;        // 0x37c
     uint8_t pad380[0x384 - 0x380];
@@ -253,10 +264,10 @@ public:
     uint8_t pad3B0[0x3c8 - 0x3b0];
     void* pMagicCastersA[4];             // 0x3c8
     void* pSelectedSpell[4];             // 0x3e8
-    void* pCastPowerItems;               // 0x408
-    void* pSelectedPower;                // 0x410
-    void* pRace;                         // 0x418
-    void* pPerks;                        // 0x420
+    CastPowerItem* pCastPowerItems;               // 0x408
+    TESForm* pSelectedPower;                // 0x410
+    TESRace* pRace;                         // 0x418
+    Perks* pPerks;                        // 0x420
     uint8_t pad428[0x43c - 0x428];
     struct ActorFlags {
         uint32_t uiFlags;
@@ -484,12 +495,13 @@ public:
 };
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* pSourceFiles;                 // 08
+    TESFileArray* pSourceFiles;                 // 08
     unsigned int iFormFlags;            // 10
     unsigned int iFormID;               // 14
     unsigned short sInGameFormFlags;    // 18
@@ -506,21 +518,23 @@ public:
 
 
 // src: PC_PDB_2019 (BGSObjectInstance: the object and its instance data)
+class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
     TESForm* pObject;                   // 00
-    void* spInstanceData;               // 08
+    TBO_InstanceData* spInstanceData;               // 08
 };
 
 // src: PC_PDB_2019 (EquippedItem)
+class EquippedItemData;
 class EquippedItem
 {
 public:
     BGSObjectInstance item;             // 00
     const BGSEquipSlot* pEquipSlot;     // 10
     BGSEquipIndex equipIndex;           // 18
-    void* spData;                       // 20
+    EquippedItemData* spData;                       // 20
 };
 
 class NiAVObject : public NiRefObject

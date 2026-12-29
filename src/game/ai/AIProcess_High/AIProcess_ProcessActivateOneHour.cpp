@@ -97,13 +97,14 @@ class TESPackage : public TESForm
     int ePROCEDURE_TYPE;
 };
 
+class ExtraDataList;
 struct ObjectstoAcquire
 {
     ObjectRefHandle hRef;
     TESBoundObject *pObject;
     int iamount;
     int iWantValue;
-    void *spExtra;
+    ExtraDataList* spExtra;
     int eType;
     bool bSteal;
     bool bKill;

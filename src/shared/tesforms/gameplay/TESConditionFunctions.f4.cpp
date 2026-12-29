@@ -60,6 +60,9 @@ public:
 
 class TESBoundObject;
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -94,9 +97,9 @@ public:
     uint64_t unke8;                         // e8  the last 8 bytes of the block
     // src: PC_PDB_2019 (TESObjectREFR: the members from f0 on; the three pointers stand for LOADED_REF_DATA*,
     // BGSInventoryList* and BSTSmartPointer<ExtraDataList>)
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
-    void* spExtraList;                      // 100
+    LOADED_REF_DATA* pLoadedData;                      // f0
+    BGSInventoryList* pInventoryList;                   // f8
+    ExtraDataList* spExtraList;                      // 100
     uint16_t usRefScale;                    // 108
     uint8_t eModelState;                    // 10a
     bool bPredestroyed;                     // 10b
@@ -104,6 +107,7 @@ public:
 
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
+class BGSLocation;
 class Actor : public TESObjectREFR
 {
 public:
@@ -177,7 +181,7 @@ public:
     NiPoint3 EditorLocCoord;                // 2d8
     NiPoint3 EditorLocRot;                  // 2e4
     TESForm* pEditorLocForm;                // 2f0
-    void* pEditorLocation;                  // 2f8  BGSLocation*
+    BGSLocation* pEditorLocation;                  // 2f8  BGSLocation*
     AIProcess* pCurrentProcess;             // 300
 };
 
@@ -461,12 +465,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();         // 00
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -1225,11 +1230,13 @@ class EquippedItemData : public NiRefObject
 
 
 // One entry of an actor's equipped-item array.  src: PC_PDB_2019
+class TESForm;
+class BGSEquipSlot;
 struct EquippedItem
 {
-    void* pObject;                                       // 0x00
+    TESForm* pObject;                                       // 0x00
     BSTSmartPointer<TBO_InstanceData> spInstanceData;    // 0x08
-    void* pEquipSlot;                                    // 0x10
+    BGSEquipSlot* pEquipSlot;                                    // 0x10
     unsigned int uiEquipIndex;                           // 0x18
     NiPointer<EquippedItemData> spData;                   // 0x20
 };
@@ -1265,14 +1272,19 @@ public:
 };
 
 // The condition data the function reads.  src: PC_PDB_2019
+class TESObjectREFR;
+class TESQuest;
+class BGSStoryEvent;
+class Actor;
+class BGSPackageDataList;
 struct ConditionCheckParams
 {
     void* pActionRef;         // 0x00
-    void* pTargetRef;         // 0x08
-    const void* pScopeQuest;  // 0x10
-    const void* pScopeEvent;  // 0x18
-    void* pScopeActor;        // 0x20
-    const void* pRunningPackageData;  // 0x28
+    TESObjectREFR* pTargetRef;         // 0x08
+    const TESQuest* pScopeQuest;  // 0x10
+    const BGSStoryEvent* pScopeEvent;  // 0x18
+    Actor* pScopeActor;        // 0x20
+    const BGSPackageDataList* pRunningPackageData;  // 0x28
     void* pObjectTemplateItem;        // 0x30
     const void* pExtraForms[5];       // 0x38
     unsigned int uiExtraFormCount;    // 0x60
@@ -1439,6 +1451,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const HandleTy
 }
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
@@ -1503,7 +1516,7 @@ public:
   virtual void F142_0();  virtual void F142_1();  virtual void F142_2();  virtual void F142_3();
   virtual void F143_0();  virtual void F143_1();  virtual void F143_2();  virtual void F143_3();
   virtual void F150_0();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags;
   unsigned formID;
   unsigned short inGameFormFlags;

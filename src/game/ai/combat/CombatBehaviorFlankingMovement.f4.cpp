@@ -946,13 +946,14 @@ public:
     bool GetResult(NiPointer<CombatTargetLocation>& aspLocation);
 };
 
+class TESForm;
 class BGSWorldLocation
 {
 public:
     BGSWorldLocation(const BSPathingLocation& arLocation);
 
     NiPoint3 kLocation;
-    void* pWorldSpace;
+    TESForm* pWorldSpace;
 };
 
 class CombatPathDestination
@@ -1131,6 +1132,7 @@ struct CombatBehaviorChaseData
     int iMode;   // 68
 };
 
+class CombatTrackTargetAimController;
 class CombatBehaviorChase : public CombatBehaviorContextAction<CombatBehaviorContextFlankingMovement>
 {
 public:
@@ -1140,7 +1142,7 @@ public:
     CombatPath* pPath;
     CombatBehaviorChaseData* pData;
     CombatTargetLocationSearchResult* pSearchResult;
-    void* pUnk18;
+    CombatTrackTargetAimController* pUnk18;
 };
 
 // src: PC_PDB_2019
@@ -3110,6 +3112,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -3120,7 +3123,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };
@@ -3155,6 +3158,7 @@ public:
 
 
 // The context CombatBehaviorContextFlankingMovement behaviors run in.  src: RTTI (name); layout src: reasoned (8 bytes)
+class CombatTargetLocation;
 class CombatBehaviorContextFlankingMovement : public CombatStaticBlackboard<ContextBlackboard> {
 public:
     CombatBehaviorContextFlankingMovement() : object(0) {}
@@ -3164,7 +3168,7 @@ public:
     // Nothing to do here for this context.  src: reasoned
     void Update() {}
 
-    void* object;  // src: reasoned (cleared by the constructor)
+    CombatTargetLocation* object;  // src: reasoned (cleared by the constructor)
 };
 
 // A tree node that makes a new context for its children.  src: RTTI
@@ -5335,21 +5339,23 @@ struct SaveWrapper {
     __forceinline ~SaveWrapper() { PathingStreamSaveGame_dtor(this); }
 };
 
+class CombatFlankingSearchData;
 class CombatPathingGoalPolicyFlank {
 public:
     uint8_t base[0x30];
-    void* obj;
+    CombatFlankingSearchData* obj;
     __forceinline void SaveGame(BGSSaveGameBuffer* buf) const {
         CombatPathingGoalPolicyFindTargetLocation_SaveGame(base, buf);
         CombatObjectT_Save_CombatObject(buf, obj);
     }
 };
 
+class CombatTargetLocationSearch;
 class CombatPathingSearchPolicyFlank {
 public:
     uint8_t base[0x18];
-    void* obj1;
-    void* obj2;
+    CombatFlankingSearchData* obj1;
+    CombatTargetLocationSearch* obj2;
     __forceinline void SaveGame(BGSSaveGameBuffer* buf) const {
         CombatPathingSearchPolicyStandard_SaveGame(base, buf);
         CombatObjectT_Save_CombatObject(buf, obj2);

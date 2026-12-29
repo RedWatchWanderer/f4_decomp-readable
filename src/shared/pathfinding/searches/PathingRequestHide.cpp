@@ -637,11 +637,13 @@ extern int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 
+class BSNavmeshInfo;
+class BSPathingCell;
 struct BSPathingLocation {
     float location[3];
-    const void* navMesh;
+    const BSNavmeshInfo* navMesh;
     void* cell;
-    void* worldSpace;
+    BSPathingCell* worldSpace;
     unsigned short triangle;
     unsigned char flags, state;
     void SetUnused() { flags |= 2; }

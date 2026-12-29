@@ -2713,6 +2713,7 @@ public:
 };
 
 // stand-in: Actor
+class AIProcess;
 class Actor : public TESObjectREFR {
 public:
     void FadeOut();
@@ -2720,7 +2721,7 @@ public:
     void RecalcLeveledActor(int32_t arg);
 
     uint8_t pade0[0x300 - 0xe0];
-    void* m_currentProcess;             // 300
+    AIProcess* m_currentProcess;             // 300
 };
 
 // stand-in: TES (the loaded world)
@@ -4006,11 +4007,12 @@ namespace ns_Script_SetAngleBase {
 
 
 // Parameters of a scene graph update.
+class NiCamera;
 struct NiUpdateData {
     NiUpdateData() : fTime(0.0f), pCamera(0), pCuller(0), uiFlags(0) {}
 
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     void* pCuller;
     uint32_t uiFlags;
 };
@@ -6831,9 +6833,10 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const char* scrip
 
 
 // stand-in: the scrap heap allocator of a BSScrapArray
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* m_heap;                       // 00
+    ScrapHeap* m_heap;                       // 00
     void* data;                         // 08
     uint32_t capacity;                  // 10
 };
@@ -9860,6 +9863,12 @@ public:
     virtual int GetLifeState();  // 120
 };
 
+class TESFileArray;
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR {
 public:
     virtual void Unk_000();
@@ -10108,7 +10117,7 @@ public:
     virtual void Unk_0F3();
     virtual void Unk_0F4();
     virtual void StartInteraction(TESObjectREFR* other, void* first, void* second);  // 7A8
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     uint32_t formFlags;    // 10
     uint32_t formID;       // 14
     uint16_t sInGameFormFlags;
@@ -10134,16 +10143,16 @@ public:
     void* unk0A0;
     void* unk0A8;
     void* unk0B0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unk0C0;
     void* unk0C8;
     void* unk0D0;
     void* unk0D8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* unk0E8;
-    void* pLoadedData;
-    void* pInventoryList;
-    void* spExtraList_pPtr;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList_pPtr;
     void* unk108;
     void* unk110;
     void* unk118;
@@ -10151,6 +10160,25 @@ public:
     ActorState actorState;  // 128
 };
 
+class TESForm;
+class BGSLocation;
+class AIProcess;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class CastPowerItem;
+class TESRace;
+class Perks;
+class BipedAnim;
+class TESQuestStageItem;
+class TESWorldSpace;
+class DoorTeleportData;
+class BSPathingSolution;
+class DialoguePackage;
 class PlayerCharacter : public TESObjectREFR {
 public:
     void* unk130;
@@ -10209,15 +10237,15 @@ public:
     void* unk2D8;
     void* unk2E0;
     void* unk2E8;
-    void* pEditorLocForm;
-    void* pEditorLocation;
-    void* pCurrentProcess;
-    void* pActorMover;
-    void* pSpeakingAnimArchType;
-    void* spMovementController_pPtr;
-    void* pInitialPackage;
-    void* pCombatController;
-    void* pVendorFaction;
+    TESForm* pEditorLocForm;
+    BGSLocation* pEditorLocation;
+    AIProcess* pCurrentProcess;
+    ActorMover* pActorMover;
+    BGSKeyword* pSpeakingAnimArchType;
+    MovementControllerNPC* spMovementController_pPtr;
+    TESPackage* pInitialPackage;
+    CombatController* pCombatController;
+    TESFaction* pVendorFaction;
     void* AVStorage_BaseValuesA_pBuffer;
     void* unk340;
     void* unk348;
@@ -10225,7 +10253,7 @@ public:
     void* unk358;
     void* unk360;
     void* unk368;
-    void* pExclusiveBranch;
+    BGSDialogueBranch* pExclusiveBranch;
     void* unk378;
     void* unk380;
     void* unk388;
@@ -10244,11 +10272,11 @@ public:
     void* unk3F0;
     void* unk3F8;
     void* unk400;
-    void* pCastPowerItems;
-    void* pSelectedPower;
-    void* pRace;
-    void* pPerks;
-    void* spBiped_pPtr;
+    CastPowerItem* pCastPowerItems;
+    TESForm* pSelectedPower;
+    TESRace* pRace;
+    Perks* pPerks;
+    BipedAnim* spBiped_pPtr;
     void* unk430;
     void* unk438;
     void* unk440;
@@ -10364,7 +10392,7 @@ public:
     void* PlayerLights_pBuffer;
     void* unk7B8;
     void* unk7C0;
-    void* listQuestLog_m_item;
+    TESQuestStageItem* listQuestLog_m_item;
     void* listQuestLog_m_pkNext;
     void* listObjectives_pBuffer;
     void* unk7E0;
@@ -10393,32 +10421,32 @@ public:
     void* unk898;
     void* RandomDoorSpaceMap_m_ppkHashTable;
     void* unk8A8;
-    void* pCachedWorldspace;
+    TESWorldSpace* pCachedWorldspace;
     void* unk8B8;
     void* unk8C0;
     void* unk8C8;
     void* unk8D0;
     void* unk8D8;
     void* unk8E0;
-    void* kQueuedTargetLoc_pWorld;
-    void* kQueuedTargetLoc_pInterior;
-    void* kQueuedTargetLoc_pTransitionTel;
+    TESWorldSpace* kQueuedTargetLoc_pWorld;
+    TESObjectCELL* kQueuedTargetLoc_pInterior;
+    DoorTeleportData* kQueuedTargetLoc_pTransitionTel;
     void* unk900;
     void* unk908;
     void* unk910;
-    void* kQueuedTargetLoc_pWalkThroughDoor;
+    TESObjectREFR* kQueuedTargetLoc_pWalkThroughDoor;
     void* kQueuedTargetLoc_pfnArrivalFunc;
     void* kQueuedTargetLoc_iArrivalFuncData;
     void* unk930;
     void* unk938;
     void* unk940;
-    void* QueuedFlightLoc_pWorld;
-    void* QueuedFlightLoc_pInterior;
-    void* QueuedFlightLoc_pTransitionTel;
+    TESWorldSpace* QueuedFlightLoc_pWorld;
+    TESObjectCELL* QueuedFlightLoc_pInterior;
+    DoorTeleportData* QueuedFlightLoc_pTransitionTel;
     void* unk960;
     void* unk968;
     void* unk970;
-    void* QueuedFlightLoc_pWalkThroughDoor;
+    TESObjectREFR* QueuedFlightLoc_pWalkThroughDoor;
     void* QueuedFlightLoc_pfnArrivalFunc;
     void* QueuedFlightLoc_iArrivalFuncData;
     void* unk990;
@@ -10427,14 +10455,14 @@ public:
     void* unk9A8;
     void* unk9B0;
     void* unk9B8;
-    void* pFlightMountPathingSolution;
-    void* pFlightMountPreloadCell;
+    BSPathingSolution* pFlightMountPathingSolution;
+    TESObjectCELL* pFlightMountPreloadCell;
     void* unk9D0;
     void* RumorTopicInfoList_pBuffer;
     void* unk9E0;
     void* unk9E8;
     void* unk9F0;
-    void* pClosestConversation;
+    DialoguePackage* pClosestConversation;
     void* lastScene;  // A00
 };
 
@@ -10911,6 +10939,7 @@ public:
   char objectData[0x628];
   BGSSoundOutput *playerVoice;
 };
+class TESQuest;
 class DialogueItem {
 public:
   DialogueItem() throw();
@@ -10919,8 +10948,8 @@ public:
   BSTArrayBase responses;
   TESTopicInfo *pInfo;
   TESTopic *topic;
-  void *speakerData;
-  void *response;
+  TESQuest* speakerData;
+  TESObjectREFR* response;
   int responseIndex;
   unsigned short flags;
   bool state;
@@ -13989,21 +14018,23 @@ bool Script_GetEquippedFunction(void* owner, void* key, void* source, void* apCo
 
 // @f4 0x1404fe980
 namespace ns_Script_WaitFunction {
+class ExtraDataList;
 class TESObjectREFR
 {
 public:
     virtual ~TESObjectREFR();
 
     uint8_t unk008[0xF8];
-    void*   extraList; // 0x100
+    ExtraDataList*   extraList; // 0x100
     uint8_t unk108[0x8];
 };
 
+class AIProcess;
 class Actor : public TESObjectREFR
 {
 public:
     uint8_t unk110[0x1F0];
-    void*   currentProcess; // 0x300
+    AIProcess*   currentProcess; // 0x300
 };
 
 struct TESPackage
@@ -16368,6 +16399,12 @@ uintptr_t Script_GetRestrainedFunction(void*, void*, const void* input, void*, v
 // @f4 0x140501290
 namespace ns_Script_ForceFleeFunction {
 // Reference: saved confirmed F03 script command FUN_0052a970; target has pointer arguments and an Actor operation with target-specific defaults.
+class TESFileArray;
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR {public:
 virtual void slot0();
 virtual void GetFormComponentType();
@@ -16624,7 +16661,7 @@ virtual void slot251();
 virtual void slot252();
 virtual void slot253();
 virtual bool Blocked();
-void* SourceFiles_pArray;
+TESFileArray* SourceFiles_pArray;
 void* field10;
 void* field18;
 void* field20;
@@ -16646,16 +16683,16 @@ void* pPendingUnregistersA_pBuffer;
 void* fielda0;
 void* fielda8;
 void* fieldb0;
-void* pParentCell;
+TESObjectCELL* pParentCell;
 void* fieldc0;
 void* fieldc8;
 void* fieldd0;
 void* fieldd8;
-void* data_pObjectReference;
+TESBoundObject* data_pObjectReference;
 void* fielde8;
-void* pLoadedData;
-void* pInventoryList;
-void* spExtraList_pPtr;
+LOADED_REF_DATA* pLoadedData;
+BGSInventoryList* pInventoryList;
+ExtraDataList* spExtraList_pPtr;
 void* field108;
 void* field110;
 void* field118;

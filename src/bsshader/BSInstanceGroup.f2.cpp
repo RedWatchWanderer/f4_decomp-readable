@@ -23,12 +23,13 @@ struct BSFadeNode {
     char sceneData[0x1a0];
     float fCurrentFade, fCurrentDecalFade;
 };
+class BSEffectShaderData;
 struct BSLightingShaderProperty {
     char shadeProperty[0x30];
     unsigned __int64 ulFlags;
     char renderPassLists[16];
     BSFadeNode *pFadeNode;
-    void *pEffectData;
+    BSEffectShaderData* pEffectData;
     unsigned __int64 GetFlag(unsigned n) const { return ulFlags & (1ull << n); }
     BSLightingShaderMaterialBase *pMaterial;
     char lightingData[0xb8 - 0x60];

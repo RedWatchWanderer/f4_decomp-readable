@@ -385,7 +385,7 @@ template <int Mode> struct hknpThreadSafetyCheck::Accessor {
     ~Accessor() { m_owner.releaseReadAccess(); }
 };
 struct hknpBodyManager {
-    void* m_world;
+    hknpWorld* m_world;
     void* m_motionManager;
     hkArray<hknpBody> m_bodies;
     char m_state[168];
@@ -415,6 +415,7 @@ struct hknpWorld {
     }
 };
 
+class hknpShape;
 class hknpCharacterProxy : public hkReferencedObject {
   public:
     struct Contact {
@@ -424,7 +425,7 @@ class hknpCharacterProxy : public hkReferencedObject {
         unsigned m_shapeKeyB, m_shapeKeyA, m_collisionFilterInfoB;
     };
     hkArray<Contact> m_manifold;
-    const void* m_shape;
+    const hknpShape* m_shape;
     hkUlong m_userData;
     hknpBodyId m_bodyId;
     unsigned m_collisionFilterInfo;

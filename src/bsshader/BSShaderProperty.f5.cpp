@@ -87,6 +87,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class BSRenderPass, the members at their offsets)
+class BSInstanceGroupPass;
 class BSRenderPass
 {
 public:
@@ -94,7 +95,7 @@ public:
     BSShader* pShader;                  // 0x8
     BSShaderProperty* pShaderProperty;  // 0x10
     BSGeometry* pGeometry;              // 0x18
-    void* pInstanceGroupPass;           // 0x20
+    BSInstanceGroupPass* pInstanceGroupPass;           // 0x20
     uint8_t IsSwitchNode[0x8];            // 0x28
     BSLight** ppSceneLights;            // 0x30
     BSRenderPass* pNext;                // 0x38

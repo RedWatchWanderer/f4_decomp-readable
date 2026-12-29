@@ -234,6 +234,7 @@ inline BSPointerHandle<Actor> GetActorHandle(Actor* apActor)
 extern SettingT<GameSettingCollection> fCombatStealthPointMax;
 
 // A place in the world: a position and the space it is in.  src: PC_PDB_2019 (class name); layout src: reasoned
+class TESForm;
 class BGSWorldLocation {
 public:
     BGSWorldLocation()
@@ -243,7 +244,7 @@ public:
     }
     NiPoint3 kLocation;
     float fPad0C;
-    void* pSpace;
+    TESForm* pSpace;
 };
 // A time in the AI's clock.  src: PC_PDB_2019 (class name); layout src: reasoned
 class AITimeStamp {
@@ -3072,6 +3073,10 @@ public:
 // Current AI timer value (uninitialized data, set at runtime).
 extern float AITimer_fTimer;
 
+class CombatGroupDetectionListener;
+class CombatBlackboard;
+class BSPathingLOSGridMap;
+class TESForm;
 class CombatGroup {
 public:
     bool GetTargetLastAttackLocation(Actor* apTarget, BGSWorldLocation& arLastAttackLocation, float afMaxTime) const;
@@ -3084,7 +3089,7 @@ public:
     void* pUnknown020;
     void* pUnknown028;
     void* pUnknown030;
-    void* pUnknown038;
+    CombatGroupDetectionListener* pUnknown038;
     void* pUnknown040;
     void* pUnknown048;
     void* pUnknown050;
@@ -3092,18 +3097,18 @@ public:
     void* pUnknown060;
     void* pUnknown068;
     void* pUnknown070;
-    void* pUnknown078;
+    CombatBlackboard* pUnknown078;
     void* pUnknown080;
     void* pUnknown088;
     void* pUnknown090;
     void* pUnknown098;
-    void* pUnknown0A0;
+    BSPathingLOSGridMap* pUnknown0A0;
     void* pUnknown0A8;
     void* pUnknown0B0;
     void* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
-    void* pUnknown0D0;
+    TESForm* pUnknown0D0;
     void* pUnknown0D8;
     void* pUnknown0E0;
     void* pUnknown0E8;
@@ -3207,6 +3212,7 @@ extern float real_ff7fffff;
 extern float fCombatSearchLocationAttackHitRadius_uValue_str;
 
 
+class TESForm;
 struct BGSWorldLocation
 {
     NiPoint3 Loc;
@@ -3564,10 +3570,11 @@ namespace ns_CombatGroup_FindTargetNearLocation {
 
 class Actor;
 
+class TESForm;
 class BGSWorldLocation {
 public:
     float Point[3];
-    void* pSpace;
+    TESForm* pSpace;
     float GetDistanceSquared(BGSWorldLocation const& other) const throw();
 };
 
@@ -6449,7 +6456,7 @@ struct Actor
     uint64_t unk18;
     RefCounted ref;
     uint8_t pad30[0x2f8];
-    void* controller;
+    CombatController* controller;
 };
 
 struct CombatMember
@@ -7535,10 +7542,11 @@ unsigned int CombatGroup_lambda_abdbd35d_operator_call(Object* apThis, Arg1* apA
 
 // @f4 0x141032140
 namespace ns_CombatGroup_lambda_fb071d15_operator_call {
+class TESFileArray;
 struct Actor
 {
     char pad00[8];
-    void* link;         // 0x08
+    TESFileArray* link;         // 0x08
     float x;            // 0x10
     float y;            // 0x14
     float z;            // 0x18
@@ -9082,10 +9090,11 @@ void BSTArray<CombatSearchDoor, BSTArrayHeapAllocator>::ConstructItems<TESObject
 namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ConstructItems_NiPoint3A {
 
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     NiPoint3* data;             // 0x08
     uint32_t capacity;          // 0x10
 };
@@ -10419,6 +10428,7 @@ public:
 };
 
 // A combat group; its clusters at 0x40.  src: PC_PDB_2019 CombatGroup
+class CombatGroupDetectionListener;
 class CombatGroup {
 public:
     uint32_t uiGroupID;
@@ -10427,7 +10437,7 @@ public:
     BSTArrayBase TargetArrayBase;
     BSTArrayHeapAllocator MemberArrayAllocator;
     BSTArrayBase MemberArrayBase;
-    void* spDetectionListener;
+    CombatGroupDetectionListener* spDetectionListener;
     Unknown_Array ClusterArray;
 };
 
@@ -10748,6 +10758,7 @@ namespace ns_CombatGroup_ForEachActiveMemberT_lambda_65dba650 {
 // addr: 0x1409b75d0
 // src: RTTI, PC_PDB_2019 0x1409b75d0
 
+class TESFileArray;
 class TESForm {
 public:
     virtual void Slot0();
@@ -10943,7 +10954,7 @@ public:
     virtual void Slot190();
     virtual void Slot191();
     virtual bool IsDead(bool checkEssential) const throw();
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -10973,12 +10984,13 @@ struct ActorHandle {
         return lookup.member;
     }
 };
+class CombatCluster;
 struct CombatMember {
     ActorHandle hActor;
     float fWeightedDPS;
     float fCombatStrength;
     int Flags;
-    void* spCluster;
+    CombatCluster* spCluster;
 };
 struct MemberArray {
     BSTArrayHeapAllocator allocator;
@@ -11111,6 +11123,7 @@ namespace ns_CombatGroup_ForEachActiveMemberT_lambda_abdbd35d {
 // addr: 0x1409b75d0
 // src: RTTI, PC_PDB_2019 0x1409b75d0
 
+class TESFileArray;
 class TESForm {
 public:
     virtual void Slot0();
@@ -11306,7 +11319,7 @@ public:
     virtual void Slot190();
     virtual void Slot191();
     virtual bool IsDead(bool checkEssential) const throw();
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -11336,12 +11349,13 @@ struct ActorHandle {
         return lookup.member;
     }
 };
+class CombatCluster;
 struct CombatMember {
     ActorHandle hActor;
     float fWeightedDPS;
     float fCombatStrength;
     int Flags;
-    void* spCluster;
+    CombatCluster* spCluster;
 };
 struct MemberArray {
     BSTArrayHeapAllocator allocator;
@@ -13334,11 +13348,12 @@ struct HandleRefObject {        // src: PDB 1.10.155
     volatile long m_uiRefCount;
 };
 
+class CombatController;
 struct Actor {                  // src: PDB 1.10.155
     char pad0[0x20];
     HandleRefObject refObject;
     char pad1[0x2F8];
-    void* pCombatController;
+    CombatController* pCombatController;
 };
 
 struct NiPointerActor {         // src: PDB 1.10.155
@@ -13410,11 +13425,12 @@ struct HandleRefObject {        // src: PDB 1.10.155
     volatile long m_uiRefCount;
 };
 
+class CombatController;
 struct Actor {                  // src: PDB 1.10.155
     char pad0[0x20];
     HandleRefObject refObject;
     char pad1[0x2F8];
-    void* pCombatController;
+    CombatController* pCombatController;
 };
 
 struct NiPointerActor {         // src: PDB 1.10.155
@@ -13910,9 +13926,10 @@ CombatStrengthActorDataScrapArray* CombatStrengthActorDataScrapArray::BSScrapArr
 // @f4 0x141037fa0
 namespace ns_BSTArray_float_BSScrapArrayAllocator_ctor_uint_CombatGroup_2 {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };
@@ -17592,9 +17609,10 @@ void CombatTargetArray::Clear(bool freeMemory)
 namespace ns_BSTObjectArena_Clear_BSTTuple3 {
 // BSTObjectArena<BSTTuple3<unsigned int,unsigned int,float>,BSTObjectArenaScrapAlloc,128>::Clear  // src: PDB 1.10.155
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void BSTObjectArenaScrapAlloc_Deallocate(void* page);
 };
 
@@ -17787,12 +17805,13 @@ struct TupleBlock
     TupleBlock* next;       // 600
 };
 
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc
 {
 public:
     void Deallocate(TupleBlock* block);
 
-    void* heap;  // 00
+    ScrapHeap* heap;  // 00
 };
 
 struct TupleArena
@@ -17841,12 +17860,13 @@ void TupleArena::BSTObjectArena_ClearFront_BSTTuple3(bool freeMemory)
 // @f4 0x14103b0e0
 namespace ns_BSTObjectArena_ClearFront_CombatMember {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc {
 public:
     // BSTObjectArenaScrapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)
     void Deallocate(void* block);
 
-    void* heap;  // src: reasoned (8 bytes before the arena's fields)
+    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
 };
 
 // A stand-in for BSTTuple<Actor*,CombatMember*> (16 bytes, read from the page size).  src: reasoned

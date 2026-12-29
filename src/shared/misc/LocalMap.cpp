@@ -537,10 +537,11 @@ struct BuildOverlayFunctor
     NiPoint3 maxExtent;             // +0x18
 };
 
+class NiCamera;
 struct NiUpdateData
 {
     float fTime;                    // +0x0
-    void* pCamera;                  // +0x8
+    NiCamera* pCamera;                  // +0x8
     uint32_t Flags;                 // +0x10
     uint32_t RenderObjects;         // +0x14
     uint32_t FadeNodeDepth;         // +0x18

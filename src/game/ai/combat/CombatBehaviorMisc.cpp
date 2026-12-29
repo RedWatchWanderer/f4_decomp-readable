@@ -8281,9 +8281,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -8837,9 +8838,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -9117,9 +9119,10 @@ public:
 };
 
 // src: RTTI (CombatPathRequestFlight)
+class CombatPathingRequest;
 class CombatPathRequestFlight {
 public:
-    void* request;
+    CombatPathingRequest* request;
     CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
 };
 
@@ -9355,8 +9358,9 @@ extern "C" char CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindV
 extern "C" void CombatPathingRequest_ctor(void* self, const void* params);
 
 // Goal-policy parameters, copied into the request.  src: RTTI (policy layout)
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyFindValidLocation {
-    void* location;   // +0x00
+    CombatNavmeshSearch* location;   // +0x00
     uint32_t GoalLocation_x;   // +0x08
     uint32_t GoalLocation_y;   // +0x0c
     uint32_t GoalLocation_z;   // +0x10
@@ -15518,7 +15522,7 @@ class CombatPathingGoalPolicyFindValidLocation
 public:
     float GetHeuristic(const CombatNavmeshSearchNode& arNode) const { return 0.0f; }
 
-    void* pSearch;                // +0x00
+    CombatNavmeshSearch* pSearch;                // +0x00
     NiPoint3 kValidLocation;      // +0x08
     float fValidDistance;         // +0x14
 };
@@ -15528,7 +15532,7 @@ class CombatPathingSearchPolicyStandard
 public:
     unsigned int GetNodeKey(const CombatNavmeshSearchNode& arNode) const { return arNode.QKey(); }
 
-    void* pSearch;    // +0x00
+    CombatNavmeshSearch* pSearch;    // +0x00
     float fCostMult;  // +0x08
 };
 
@@ -15688,7 +15692,7 @@ class CombatPathingGoalPolicyFindValidLocation
 public:
     float GetHeuristic(const CombatNavmeshSearchNode& arNode) const { return 0.0f; }
 
-    void* pSearch;                // +0x00
+    CombatNavmeshSearch* pSearch;                // +0x00
     NiPoint3 kValidLocation;      // +0x08
     float fValidDistance;         // +0x14
 };
@@ -15698,7 +15702,7 @@ class CombatPathingSearchPolicyStandard
 public:
     unsigned int GetNodeKey(const CombatNavmeshSearchNode& arNode) const { return arNode.QKey(); }
 
-    void* pSearch;    // +0x00
+    CombatNavmeshSearch* pSearch;    // +0x00
     float fCostMult;  // +0x08
 };
 
@@ -16094,11 +16098,12 @@ public:
     char pad0C[0x168 - 0xC];
 };
 
+class CombatNavmeshSearch;
 class CombatPathingGoalPolicyReturnToCombatArea
 {
 public:
     CombatPathingGoalPolicyReturnToCombatArea() : target(0) {}
-    void* target;           // 0x168
+    CombatNavmeshSearch* target;           // 0x168
     char pad[0x190 - 0x170];
 };
 
@@ -16109,7 +16114,7 @@ public:
         : a(0), b(0), c(0), flags(0x10000), flag(0)
     {
     }
-    void* a;                // 0x190
+    CombatNavmeshSearch* a;                // 0x190
     char pad198[0x10];
     void* b;                // 0x1a8
     void* c;                // 0x1b0
@@ -16713,6 +16718,7 @@ class CombatPathRequestGeneric
 {
 };
 
+class CombatPathController;
 class CombatPath : public NiRefObject
 {
 public:
@@ -16737,7 +16743,7 @@ public:
     struct Field10 { uint32_t value; Field10() : value(0) {} } field10;
     uint32_t pad14[3];
     float bounds[4];
-    void* spPathController_m_pObject;
+    CombatPathController* spPathController_m_pObject;
     uint32_t Flags_Flags;
     uint32_t pad3c;
     void* field40;

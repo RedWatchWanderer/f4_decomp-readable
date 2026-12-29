@@ -6,9 +6,10 @@
 // @f4 0x141d8bbd0
 namespace ns_bhkUtilFunctions_CreateUniquePhysicsSystem {
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pData;
     uint32_t uiCapacity;
 

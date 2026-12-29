@@ -24,11 +24,12 @@ struct REFR_LOCK
 	bool IsLocked() const { return (cFlags & 1) != 0; }
 };
 
+class BSExtraData;
 class ExtraLock
 {
 public:
 	void* pVTable;
-	void* pNext;
+	BSExtraData* pNext;
 	unsigned char ucType;
 	REFR_LOCK* pLock;
 };

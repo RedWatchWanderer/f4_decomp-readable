@@ -1040,6 +1040,7 @@ unsigned GameScript_BindTESQuestToScript_mem_Quest_IsCompleted_Quest_IsCompleted
 // @f4 0x14144aaf0
 namespace ns_GameScript_BindTESQuestToScript_mem_Quest_IsRunning_Quest_IsRunning {
 namespace BSScript { class IVirtualMachine; }
+class QueuedPromoteQuestTask;
 class TESQuest : public TESForm
 {
 public:
@@ -1062,7 +1063,7 @@ public:
     uint64_t unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270;
     uint64_t unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0;
     uint64_t unk2b8, unk2c0, unk2c8;
-    void* pPendingStart;           // 0x2d0: set while the quest waits to start
+    QueuedPromoteQuestTask* pPendingStart;           // 0x2d0: set while the quest waits to start
 };
 
 namespace GameScript {
@@ -1079,6 +1080,7 @@ bool mem_Quest_IsRunning(BSScript::IVirtualMachine*, unsigned int, TESQuest* apQ
 // @f4 0x14144ab20
 namespace ns_GameScript_BindTESQuestToScript_mem_Quest_IsStarting_Quest_IsStarting {
 namespace BSScript { class IVirtualMachine; }
+class QueuedPromoteQuestTask;
 class TESQuest : public TESForm
 {
 public:
@@ -1101,7 +1103,7 @@ public:
     uint64_t unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270;
     uint64_t unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0;
     uint64_t unk2b8, unk2c0, unk2c8;
-    void* pPendingStart;           // 0x2d0: set while the quest waits to start
+    QueuedPromoteQuestTask* pPendingStart;           // 0x2d0: set while the quest waits to start
 };
 
 namespace GameScript {
@@ -1118,6 +1120,7 @@ bool mem_Quest_IsStarting(BSScript::IVirtualMachine*, unsigned int, TESQuest* ap
 // @f4 0x14144ab50
 namespace ns_GameScript_BindTESQuestToScript_mem_Quest_IsStopping_Quest_IsStopping {
 namespace BSScript { class IVirtualMachine; }
+class QueuedPromoteQuestTask;
 class TESQuest : public TESForm
 {
 public:
@@ -1140,7 +1143,7 @@ public:
     uint64_t unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270;
     uint64_t unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0;
     uint64_t unk2b8, unk2c0, unk2c8;
-    void* pPendingStart;           // 0x2d0: set while the quest waits to start
+    QueuedPromoteQuestTask* pPendingStart;           // 0x2d0: set while the quest waits to start
 };
 
 namespace GameScript {
@@ -1157,6 +1160,7 @@ bool mem_Quest_IsStopping(BSScript::IVirtualMachine*, unsigned int, TESQuest* ap
 // @f4 0x14144ab80
 namespace ns_GameScript_BindTESQuestToScript_mem_Quest_IsStopped_Quest_IsStopped {
 namespace BSScript { class IVirtualMachine; }
+class QueuedPromoteQuestTask;
 class TESQuest : public TESForm
 {
 public:
@@ -1179,7 +1183,7 @@ public:
     uint64_t unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270;
     uint64_t unk278, unk280, unk288, unk290, unk298, unk2a0, unk2a8, unk2b0;
     uint64_t unk2b8, unk2c0, unk2c8;
-    void* pPendingStart;           // 0x2d0: set while the quest waits to start
+    QueuedPromoteQuestTask* pPendingStart;           // 0x2d0: set while the quest waits to start
 };
 
 namespace GameScript {

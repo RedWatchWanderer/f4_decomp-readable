@@ -42,6 +42,7 @@ public:
 
 extern void *operator_new(unsigned __int64);
 
+class BGSAssociationType;
 class BGSRelationship : public TESForm {
 public:
   enum RELATIONSHIP_LEVEL { RL_NONE = 0 };
@@ -51,7 +52,7 @@ public:
                                                RELATIONSHIP_LEVEL aeLevel);
   TESNPC *pNPC1;
   TESNPC *pNPC2;
-  void *pAssocType;
+  BGSAssociationType* pAssocType;
   unsigned uiPackedData;
 };
 

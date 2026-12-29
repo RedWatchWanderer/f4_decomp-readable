@@ -2090,10 +2090,11 @@ public:
     };
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
     ~BSTObjectArenaScrapAllocBase() throw();
 
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {

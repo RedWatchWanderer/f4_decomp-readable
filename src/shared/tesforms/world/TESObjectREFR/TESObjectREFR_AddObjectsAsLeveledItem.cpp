@@ -324,6 +324,7 @@ public:
 extern Main* appMain;              // the game's main object
 extern BGSSaveLoadGame* pSaveLoadGame;   // the save/load manager
 
+class LOADED_REF_DATA;
 class TESObjectREFR : public TESForm
 {
 public:
@@ -357,7 +358,7 @@ public:
     uint64_t unk080, unk088, unk090, unk098, unk0a0, unk0a8, unk0b0;
     class TESObjectCELL* pParentCell;   // b8
     OBJ_REFR data;                      // c0
-    void* pLoadedData;                  // f0
+    LOADED_REF_DATA* pLoadedData;                  // f0
     BGSInventoryList* pInventoryList;   // f8
 };
 

@@ -674,9 +674,10 @@ struct hknpWorld {
     hkArray<hknpBody> m_bodies;
   } m_bodyManager;
 };
+class hknpPhysicsSystemData;
 class hknpRagdoll : public hkReferencedObject {
 public:
-  const void *m_data;
+  const hknpPhysicsSystemData* m_data;
   hknpWorld *m_world;
   hkArray<hknpBodyId> m_bodyIds;
   hkArray<unsigned> m_constraintIds;

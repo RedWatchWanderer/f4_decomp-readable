@@ -118,10 +118,11 @@ extern "C" void BSFixedString_ctor_char(void* self);
 extern "C" void* BSTSingletonImplicit_CombatBehaviorTreeManager_QInstance();
 extern "C" void CombatBehaviorTreeManager_RegisterBehaviorTree(void* self, void* obj);
 
+class CombatBehaviorTreeNode;
 struct CombatBehaviorTree {
     void* vtable;
     uint64_t Name_pData;
-    void* pRoot;
+    CombatBehaviorTreeNode* pRoot;
 };
 
 extern "C" CombatBehaviorTree* CombatBehaviorTree_ctor(CombatBehaviorTree* self)
@@ -140,10 +141,11 @@ namespace ns_CombatBehaviorTree_dtor {
 extern "C" void* CombatBehaviorTree_vftable;
 extern "C" void BSFixedString_dtor(void* self);
 
+class CombatBehaviorTreeNode;
 struct CombatBehaviorTree {
     void* vtable;
     uint64_t Name_pData;
-    void* pRoot;
+    CombatBehaviorTreeNode* pRoot;
 };
 
 extern "C" void CombatBehaviorTree_dtor(CombatBehaviorTree* self)

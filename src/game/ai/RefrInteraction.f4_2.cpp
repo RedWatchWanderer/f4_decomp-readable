@@ -24,12 +24,13 @@ public:
     BSReadWriteLock* pLock;
 };
 
+class BSExtraData;
 class BaseExtraList
 {
 public:
     bool HasExtra(unsigned char aucType) const;
 
-    void* pHead;     // 0x00
+    BSExtraData* pHead;     // 0x00
     void* pTail;     // 0x08
     void* pFlags;    // 0x10
 };

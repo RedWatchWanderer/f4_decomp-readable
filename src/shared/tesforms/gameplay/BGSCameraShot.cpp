@@ -428,12 +428,13 @@ public:
 };
 
 // src: symbol map (TESCondition::Load)
+class TESConditionItem;
 class TESCondition
 {
 public:
     void Load(TESFile* file);
 
-    void* m_head;       // 00
+    TESConditionItem* m_head;       // 00
 };
 
 class TESImageSpaceModifier;

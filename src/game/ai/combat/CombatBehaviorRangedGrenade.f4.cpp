@@ -963,7 +963,7 @@ public:
   Actor *pActor;
   NiPoint3 ActorLocation, ThreatLocation;
   float fActorThreatAngle;
-  void *spBehavior;
+  CombatSuppressiveFireBehavior* spBehavior;
   unsigned eType, Flags;
   void AddSuppressor(float afScore,
                      CombatController *apSuppressorCombatController) {
@@ -1743,7 +1743,7 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* pParent;                  // 10
+	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };

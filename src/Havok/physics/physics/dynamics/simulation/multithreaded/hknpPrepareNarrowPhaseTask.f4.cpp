@@ -105,7 +105,7 @@ class hknpSimulationThreadContext
     World *world;
     char data[0x268];
     hkThreadLocalBlockStreamAllocator *temp;
-    void *localHeap;
+    hkThreadLocalBlockStreamAllocator* localHeap;
     hkThreadLocalBlockStreamAllocator *persistent;
     char commandState[0x118];
     hkPadSpu<CommandWriter *> commands;
@@ -113,10 +113,11 @@ class hknpSimulationThreadContext
     Range range;
     int currentGridEntryDebug;
 };
+class hkTaskGraph;
 class hknpSimulationContext
 {
   public:
-    void *taskGraph;
+    hkTaskGraph* taskGraph;
     int cpuThreads, spuThreads;
     hknpSimulationThreadContext threads[12];
     hknpSimulationThreadContext &thread(int index)

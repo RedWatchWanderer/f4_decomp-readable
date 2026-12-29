@@ -90,6 +90,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -98,10 +100,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -178,6 +180,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -186,10 +190,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -266,6 +270,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -274,10 +280,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -354,6 +360,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -362,10 +370,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -442,6 +450,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -450,10 +460,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -530,6 +540,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -538,10 +550,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -618,6 +630,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -626,10 +640,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -706,6 +720,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -714,10 +730,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -856,6 +872,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -864,10 +882,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -944,6 +962,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -952,10 +972,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -1032,6 +1052,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -1040,10 +1062,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -1120,6 +1142,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -1128,10 +1152,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -1208,6 +1232,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -1216,10 +1242,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -1296,6 +1322,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -1304,10 +1332,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -1383,6 +1411,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -1391,10 +1421,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -1471,6 +1501,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -1479,10 +1511,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -1636,6 +1668,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -1644,10 +1678,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -1724,6 +1758,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -1732,10 +1768,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -1873,6 +1909,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -1881,10 +1919,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -2010,6 +2048,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -2018,10 +2058,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -2098,6 +2138,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -2106,10 +2148,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -2186,6 +2228,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -2194,10 +2238,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -2274,6 +2318,8 @@ void CombatInventoryItem_ctor(void* item, const void* other) throw();
 class MagicItem;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -2282,10 +2328,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -2409,6 +2455,8 @@ class MagicItem;
 class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -2417,10 +2465,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -2551,6 +2599,8 @@ class MagicItem;
 class TESForm;
 
 // src: RTTI (vtables of CombatInventoryItem and its subclasses)
+class TBO_InstanceData;
+class BGSEquipSlot;
 class __declspec(novtable) CombatInventoryItem
 {
 public:
@@ -2559,10 +2609,10 @@ public:
 
     unsigned int refCount;  // 08
     TESForm* object;        // 10 (BGSObjectInstance)
-    void* instanceData;     // 18
+    TBO_InstanceData* instanceData;     // 18
     float itemScore;        // 20
     unsigned int slot;      // 24
-    void* owner;            // 28
+    BGSEquipSlot* owner;            // 28
     unsigned int flags;     // 30
     float range;            // 34
 };
@@ -2638,12 +2688,13 @@ struct CombatMagicPair
 };
 
 // src: RTTI (vtable ??_7CombatInventoryItemMagic@@6B@)
+class EffectItem;
 class CombatInventoryItemMagic : public CombatInventoryItem_ctor_
 {
 public:
     virtual ~CombatInventoryItemMagic();
 
-    void* spell;                    // 0x38
+    EffectItem* spell;                    // 0x38
     uint32_t value40;               // 0x40
     uint32_t value44;               // 0x44
     uint32_t value48;               // 0x48
@@ -2711,6 +2762,7 @@ struct InventoryItemReference
     }
 };
 
+class MagicItem;
 struct CombatMagicCasterDisarm
 {
     const void* dispatch;

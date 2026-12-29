@@ -405,12 +405,13 @@ public:
 
 class NiCamera : public NiAVObject {};
 
+class NiVisibleArray;
 class NiCullingProcess {
 public:
     virtual ~NiCullingProcess();
 
     const bool m_bUseVirtualAppend;
-    void* m_pkVisibleSet;
+    NiVisibleArray* m_pkVisibleSet;
     const NiCamera* m_pkCamera;
     char m_kFrustum[28];
     NiFrustumPlanes m_kPlanes;
@@ -3429,10 +3430,11 @@ enum ForEachResult
 }
 
 // Allocator base of the arena (the arena's own fields start at offset 8).
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc
 {
 public:
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 
 struct BSTObjectArenaBucket

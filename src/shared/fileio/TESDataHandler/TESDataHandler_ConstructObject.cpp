@@ -582,6 +582,8 @@ public:
     uint8_t pad_0004[0x24];
 };
 
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -649,8 +651,8 @@ public:
     uint8_t pad_0030[0x88];
     TESObjectCELL* pParentCell;         // +0xb8
     OBJ_REFR data;                      // +0xc0 (Location at +0xd0, pObjectReference at +0xe0)
-    void* pLoadedData;                  // +0xf0
-    void* pInventoryList;               // +0xf8
+    LOADED_REF_DATA* pLoadedData;                  // +0xf0
+    BGSInventoryList* pInventoryList;               // +0xf8
     ExtraDataList* pExtraList;          // +0x100
     unsigned short usRefScale;          // +0x108
     unsigned char eModelState;          // +0x10a

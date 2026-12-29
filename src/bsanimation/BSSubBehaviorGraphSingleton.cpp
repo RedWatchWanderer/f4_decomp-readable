@@ -158,7 +158,7 @@ struct BSTSmallArray : BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {
 
 struct LoadedBehavior
 {
-    void* pUnknown00;   // meaning unknown
+    hkbBehaviorGraph* pUnknown00;   // meaning unknown
 };
 
 class SharedBehaviorGraphData

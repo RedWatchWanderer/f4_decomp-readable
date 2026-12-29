@@ -30,10 +30,12 @@ public:
     float timerTarget;
 };
 
+class BGSProjectile;
+class NiAVObject;
 class CombatProjectileAimController : public CombatAimControllerStub
 {
 public:
-    void* pProjectile;
+    BGSProjectile* pProjectile;
     float fProjectileSpeed;
     float fProjectileRadius;
     float fProjectileDelay;
@@ -49,7 +51,7 @@ public:
     float fMinRange;
     float fMaxRange;
     float fAimVariance;
-    void* spFireNode;
+    NiAVObject* spFireNode;
 
     void CalculateFireLocation(Actor* apActor, const NiPoint3& arActorLocation,
                        const NiPoint3& arActorRotation, const NiPoint2& arAimAngles,

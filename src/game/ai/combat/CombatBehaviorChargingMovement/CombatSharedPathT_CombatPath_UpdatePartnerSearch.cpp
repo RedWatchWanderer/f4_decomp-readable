@@ -226,6 +226,9 @@ public:
     }
 };
 
+class BSPathingAvoidNodeArray;
+class BSPathingLockData;
+class IMovementParameters;
 class CombatPathingRequest {
 public:
     virtual ~CombatPathingRequest();
@@ -238,7 +241,7 @@ public:
     BSPathingLocation goal;
     float angle, goalRadius;
     unsigned goalFlags;
-    void* target;
+    BSPathingAvoidNodeArray* target;
     NiPoint3 direction;
     float distance;
     struct SearchParameters {
@@ -247,7 +250,7 @@ public:
     } search;
     float radius, height;
     unsigned boundsFlags;
-    void* movement;
+    BSPathingLockData* movement;
     unsigned flags;
     unsigned char mode;
     struct AvoidanceParameters {
@@ -256,7 +259,7 @@ public:
         NiPoint3 heading;
         float weight;
     } avoidance;
-    void* avoidanceData;
+    IMovementParameters* avoidanceData;
     unsigned avoidanceCount;
     NiPoint3 offset;
     void* filter;

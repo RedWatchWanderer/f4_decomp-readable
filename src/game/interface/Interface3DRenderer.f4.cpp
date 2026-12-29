@@ -594,10 +594,11 @@ static inline NiMatrix3 ComposePitchAndHeading(const NiMatrix3 &pitch, const NiM
 extern const NiMatrix3 NiMatrix3_IDENTITY;
 
 
+class NiCamera;
 class NiUpdateData {
 public:
   float time;
-  void *camera;
+  NiCamera* camera;
   unsigned flags, renderObjects, fadeNodeDepth;
   NiUpdateData()
       : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
@@ -970,13 +971,15 @@ extern BSFixedString BSFixedString_QEmptyString_empty;
 void atexit_BSFixedString_QEmptyString_empty();
 
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     const BSFixedString& GetName() const { return m_kName; }
 
     BSFixedString m_kName;
-    void* m_spControllers;
-    void* m_pkExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_pkExtra;
 };
 
 class NiProperty : public NiObjectNET {
@@ -991,6 +994,7 @@ class NiNode;
 
 
 
+class NiCollisionObject;
 class NiAVObject : public NiObjectNET {
 public:
     NiNode* m_pkParent;
@@ -998,7 +1002,7 @@ public:
     NiTransform m_kWorld;
     NiTransform m_kPreviousWorld;
     NiBound m_kWorldBound;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     uint64_t m_uFlags;
     void* uiUserData;
     void* unk118;
@@ -1842,7 +1846,7 @@ class NiUpdateData {
 public:
     NiUpdateData() : fTime(0.0f), pCamera(0), pParent(0), uiFlags(0) {}
     float fTime;
-    void *pCamera;
+    NiCamera* pCamera;
     void *pParent;
     unsigned uiFlags;
 };

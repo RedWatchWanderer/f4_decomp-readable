@@ -209,6 +209,7 @@ public:
     unsigned char uiClientData;
 };
 
+class MovementMessage;
 class BSPathingNode
 {
 public:
@@ -216,7 +217,7 @@ public:
     const NiPoint3& QTangent() const { return kTangent; }
 
     BSPathingLocation kLocation;
-    void* pAction;
+    MovementMessage* pAction;
     NiPoint3 kTangent;
 };
 
@@ -739,6 +740,7 @@ public:
     T tValue;                                           // 0x10
 };
 
+class TESQuest;
 class BGSProcessParams
 {
 public:
@@ -747,7 +749,7 @@ public:
     Actor& QActor() const { return rActor; }
 
     Actor& rActor;
-    void* pQuest;
+    TESQuest* pQuest;
     BGSPackageDataList& rPackageData;                   // 0x10
     void* pPackage;
     void* pVisitor;

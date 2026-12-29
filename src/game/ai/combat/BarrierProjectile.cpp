@@ -36,12 +36,13 @@ void BSTArrayBase_ctor(BSTArrayBase* base) throw();                 // BSTArrayB
 
 
 
+class TESFileArray;
 class TESForm : public BaseFormComponent
 {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;              // 08
+    TESFileArray* sourceFiles;              // 08
     uint32_t formFlags;             // 10
     uint32_t formID;                // 14
     uint16_t inGameFormFlags;       // 18
@@ -221,11 +222,12 @@ struct HavokExtraData
     uint32_t flags;
 };
 
+class TESWaterForm;
 struct LOADED_REF_DATA
 {
     void* handleListHead;
-    void* spData3D;
-    void* pCurrentWaterType;
+    NiAVObject* spData3D;
+    TESWaterForm* pCurrentWaterType;
     float fRelevantWaterHeight;
     float fCachedRadius;
     uint16_t iFlags;

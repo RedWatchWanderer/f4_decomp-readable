@@ -187,13 +187,14 @@ public:
 };
 
 // src: RTTI
+class NiAVObject;
 class NiPSysFieldModifier
 {
 public:
     void LocalSaveBinary(NiStream* stream);
 
     uint8_t unk00[0x30];
-    void*   fieldObject;  // 0x30
+    NiAVObject*   fieldObject;  // 0x30
     float   magnitude;    // 0x38
     float   attenuation;  // 0x3C
     bool    useMaxDistance; // 0x40

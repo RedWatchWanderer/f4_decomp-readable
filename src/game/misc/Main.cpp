@@ -2256,12 +2256,13 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void* SettingT_RegSettingCollection_pCollection;
 extern "C" uint8_t RegSettingCollection_vftable[];
 
+class Setting;
 struct RegSettingCollection {
     void* vftable;
     uint8_t unk08;
     uint8_t unk09[0x107];
     void* pHandle;
-    void* SettingsA_m_item;
+    Setting* SettingsA_m_item;
     void* SettingsA_m_pkNext;
 };
 
@@ -9780,8 +9781,9 @@ struct tagPOINT {
     long y;
 };
 
+class HWND__;
 struct tagMSG {
-    void* hwnd;
+    HWND__* hwnd;
     unsigned int message;
     uint64_t wParam;
     int64_t lParam;

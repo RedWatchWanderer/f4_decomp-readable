@@ -236,6 +236,9 @@ public:
 
 
 // A reference.  src: PC_PDB_2019 class layouts (TESForm 0x20, the reference counter at 0x20, data at 0xc0, size 0x110)
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -262,9 +265,9 @@ public:
     void* unk0B0;
     TESObjectCELL* pParentCell;   // 0xB8
     OBJ_REFR data;   // 0xC0
-    void* pLoadedData;   // 0xF0
-    void* pInventoryList;   // 0xF8
-    void* spExtraList;   // 0x100
+    LOADED_REF_DATA* pLoadedData;   // 0xF0
+    BGSInventoryList* pInventoryList;   // 0xF8
+    ExtraDataList* spExtraList;   // 0x100
     unsigned short usRefScale;   // 0x108
     unsigned char eModelState;   // 0x10A
     bool bPredestroyed;   // 0x10B
@@ -634,13 +637,16 @@ private:
 };
 
 // The screens of the pipboy; the map is one of them.  src: PC_PDB_2019 (layout)
+class PipboyValue;
+class _RTL_CRITICAL_SECTION_DEBUG;
+class PipboyArray;
 class PipboyDataManager
 {
 public:
     void* unk000;
     void* unk008;   // 0x008
     void* unk010;   // 0x010
-    void* RootObject_pParentValue;   // 0x018
+    PipboyValue* RootObject_pParentValue;   // 0x018
     void* unk020;   // 0x020
     void* unk028;   // 0x028
     void* unk030;   // 0x030
@@ -669,7 +675,7 @@ public:
     void* unk0E8;   // 0x0E8
     void* unk0F0;   // 0x0F0
     void* unk0F8;   // 0x0F8
-    void* StatsData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x100
+    _RTL_CRITICAL_SECTION_DEBUG* StatsData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x100
     void* unk108;   // 0x108
     void* StatsData_PipboyDataMutex_CriticalSection_OwningThread;   // 0x110
     void* StatsData_PipboyDataMutex_CriticalSection_LockSemaphore;   // 0x118
@@ -683,7 +689,7 @@ public:
     void* unk158;   // 0x158
     void* unk160;   // 0x160
     void* StatsData_rPlayerStatsObject;   // 0x168
-    void* StatsData_pActiveEffectsArray;   // 0x170
+    PipboyArray* StatsData_pActiveEffectsArray;   // 0x170
     void* unk178;   // 0x178
     void* unk180;   // 0x180
     void* unk188;   // 0x188
@@ -708,7 +714,7 @@ public:
     void* unk220;   // 0x220
     void* unk228;   // 0x228
     void* unk230;   // 0x230
-    void* SpecialData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x238
+    _RTL_CRITICAL_SECTION_DEBUG* SpecialData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x238
     void* unk240;   // 0x240
     void* SpecialData_PipboyDataMutex_CriticalSection_OwningThread;   // 0x248
     void* SpecialData_PipboyDataMutex_CriticalSection_LockSemaphore;   // 0x250
@@ -729,7 +735,7 @@ public:
     void* unk2C8;   // 0x2C8
     void* unk2D0;   // 0x2D0
     void* unk2D8;   // 0x2D8
-    void* PerksData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x2E0
+    _RTL_CRITICAL_SECTION_DEBUG* PerksData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x2E0
     void* unk2E8;   // 0x2E8
     void* PerksData_PipboyDataMutex_CriticalSection_OwningThread;   // 0x2F0
     void* PerksData_PipboyDataMutex_CriticalSection_LockSemaphore;   // 0x2F8
@@ -756,7 +762,7 @@ public:
     void* unk3A0;   // 0x3A0
     void* unk3A8;   // 0x3A8
     void* unk3B0;   // 0x3B0
-    void* InventoryData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x3B8
+    _RTL_CRITICAL_SECTION_DEBUG* InventoryData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x3B8
     void* unk3C0;   // 0x3C0
     void* InventoryData_PipboyDataMutex_CriticalSection_OwningThread;   // 0x3C8
     void* InventoryData_PipboyDataMutex_CriticalSection_LockSemaphore;   // 0x3D0
@@ -807,7 +813,7 @@ public:
     void* unk538;   // 0x538
     void* unk540;   // 0x540
     void* unk548;   // 0x548
-    void* QuestData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x550
+    _RTL_CRITICAL_SECTION_DEBUG* QuestData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x550
     void* unk558;   // 0x558
     void* QuestData_PipboyDataMutex_CriticalSection_OwningThread;   // 0x560
     void* QuestData_PipboyDataMutex_CriticalSection_LockSemaphore;   // 0x568
@@ -836,7 +842,7 @@ public:
     void* unk620;   // 0x620
     void* unk628;   // 0x628
     void* unk630;   // 0x630
-    void* WorkshopData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x638
+    _RTL_CRITICAL_SECTION_DEBUG* WorkshopData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x638
     void* unk640;   // 0x640
     void* WorkshopData_PipboyDataMutex_CriticalSection_OwningThread;   // 0x648
     void* WorkshopData_PipboyDataMutex_CriticalSection_LockSemaphore;   // 0x650
@@ -876,7 +882,7 @@ public:
     void* unk760;   // 0x760
     void* unk768;   // 0x768
     void* unk770;   // 0x770
-    void* LogData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x778
+    _RTL_CRITICAL_SECTION_DEBUG* LogData_PipboyDataMutex_CriticalSection_DebugInfo;   // 0x778
     void* unk780;   // 0x780
     void* LogData_PipboyDataMutex_CriticalSection_OwningThread;   // 0x788
     void* LogData_PipboyDataMutex_CriticalSection_LockSemaphore;   // 0x790
@@ -1532,13 +1538,14 @@ inline NiPointer<TESObjectREFR> LookupRefByHandle(BSPointerHandle<TESObjectREFR>
 
 // src: reasoned name (BSCriticalSection, the engine wrapper of a Windows critical section, 0x28 bytes)
 // Lock and Unlock are what the lock guard calls.
+class _RTL_CRITICAL_SECTION_DEBUG;
 class BSCriticalSection
 {
 public:
     void Lock() { EnterCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION*>(this)); }
     void Unlock() { LeaveCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION*>(this)); }
 
-    void* pDebugInfo;           // 00
+    _RTL_CRITICAL_SECTION_DEBUG* pDebugInfo;           // 00
     long lLockCount;            // 08
     long lRecursionCount;       // 0c
     void* hOwningThread;        // 10
@@ -2096,8 +2103,9 @@ class PipboyArray {
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION *);
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION {
-    void *debugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* debugInfo;
     long lockCount, recursionCount;
     void *owningThread;
     void *lockSemaphore;
@@ -2443,7 +2451,7 @@ public:
 
     void* unk00;
     void* unk08;
-    void* pParentValue;
+    PipboyValue* pParentValue;
 };
 
 // An object shown by the Pipboy, with its own value
@@ -2469,13 +2477,14 @@ public:
     unsigned int eInstanceState;              // 0x0C
 };
 
+class TESFileArray;
 class TESQuest
 {
 public:
     bool GetActive() const;
 
     void* unk00;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -2489,13 +2498,33 @@ public:
 
 class QuestTargetArray;
 
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+class TESForm;
+class BGSLocation;
+class AIProcess;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class CastPowerItem;
+class TESRace;
+class Perks;
+class BipedAnim;
+class TESQuestStageItem;
 class PlayerCharacter
 {
 public:
     bool GetQuestTargetArray(TESQuest* const& arOwner, QuestTargetArray*& arTargets);
 
     void* unk000;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk010;
     void* unk018;
     void* unk020;
@@ -2517,16 +2546,16 @@ public:
     void* unk0A0;
     void* unk0A8;
     void* unk0B0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unk0C0;
     void* unk0C8;
     void* unk0D0;
     void* unk0D8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* unk0E8;
-    void* pLoadedData;
-    void* pInventoryList;
-    void* spExtraList_pPtr;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList_pPtr;
     void* unk108;
     void* unk110;
     void* pPostUpdateDispelList;
@@ -2588,15 +2617,15 @@ public:
     void* unk2D8;
     void* unk2E0;
     void* unk2E8;
-    void* pEditorLocForm;
-    void* pEditorLocation;
-    void* pCurrentProcess;
-    void* pActorMover;
-    void* pSpeakingAnimArchType;
-    void* spMovementController_pPtr;
-    void* pInitialPackage;
-    void* pCombatController;
-    void* pVendorFaction;
+    TESForm* pEditorLocForm;
+    BGSLocation* pEditorLocation;
+    AIProcess* pCurrentProcess;
+    ActorMover* pActorMover;
+    BGSKeyword* pSpeakingAnimArchType;
+    MovementControllerNPC* spMovementController_pPtr;
+    TESPackage* pInitialPackage;
+    CombatController* pCombatController;
+    TESFaction* pVendorFaction;
     void* AVStorage_BaseValuesA_pBuffer;
     void* unk340;
     void* unk348;
@@ -2604,7 +2633,7 @@ public:
     void* unk358;
     void* unk360;
     void* unk368;
-    void* pExclusiveBranch;
+    BGSDialogueBranch* pExclusiveBranch;
     void* unk378;
     void* unk380;
     void* unk388;
@@ -2623,11 +2652,11 @@ public:
     void* unk3F0;
     void* unk3F8;
     void* unk400;
-    void* pCastPowerItems;
-    void* pSelectedPower;
-    void* pRace;
-    void* pPerks;
-    void* spBiped_pPtr;
+    CastPowerItem* pCastPowerItems;
+    TESForm* pSelectedPower;
+    TESRace* pRace;
+    Perks* pPerks;
+    BipedAnim* spBiped_pPtr;
     void* unk430;
     void* unk438;
     void* unk440;
@@ -2743,7 +2772,7 @@ public:
     void* PlayerLights_pBuffer;
     void* unk7B8;
     void* unk7C0;
-    void* listQuestLog_m_item;
+    TESQuestStageItem* listQuestLog_m_item;
     void* listQuestLog_m_pkNext;
     BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> runningObjectives;   // 0x7d8
 };
@@ -4253,12 +4282,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();         // 00
 
-    void* sourceFiles;          // 08
+    TESFileArray* sourceFiles;          // 08
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18

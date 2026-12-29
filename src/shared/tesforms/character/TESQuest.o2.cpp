@@ -3429,10 +3429,11 @@ uint32_t BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add(PointerArray* array, vo
 // @f4 0x1405f1590
 namespace ns_BSTArray_BGSLocation_BSScrapArrayAllocator_Add_TESQuest {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

@@ -247,7 +247,7 @@ struct hknpManifold
 	hkUint8 m_isNewSurface;                           // 0x92
 	hkUint8 m_isNewManifold;                          // 0x93
 	int m_numVerticesOfQuad;                          // 0x94
-	const void* m_materialB;                          // 0x98
+	const hknpMaterial* m_materialB;                          // 0x98
 	hkUint32 m_shapeKeyA;                             // 0xa0
 	hkUint32 m_shapeKeyB;                             // 0xa4
 	hknpManifoldCollisionCache* m_collisionCache;     // 0xa8
@@ -533,13 +533,14 @@ namespace hknpShapeType { enum Enum : int; }
 class hknpShapeSignals;
 struct hkcdGsk { struct Cache; };
 template<class T> class hkBlockStream { public: class Writer; };
+class hkRefCountedProperties;
 struct hknpShape : hkReferencedObject {
     enum ScaleMode { Surface, Vertices };
     unsigned short m_flags;
     unsigned char m_numShapeKeyBits, m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     struct SdfQuery; struct SdfContactPoint; struct GetShapeKeysConfig;
     virtual hknpShapeType::Enum getType(void) const;
     virtual int calcSize(void) const;

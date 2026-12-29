@@ -30,12 +30,13 @@ class TESForm;
 
 void TESForm_ctor(TESForm* form);   // TESForm's constructor
 
+class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
     TESForm() { TESForm_ctor(this); }
     virtual ~TESForm();
 
-    void* sourceFiles;    // +0x08
+    TESFileArray* sourceFiles;    // +0x08
     uint32_t formFlags;   // +0x10
     uint32_t formID;      // +0x14
     uint16_t inGameFlags; // +0x18
@@ -45,6 +46,7 @@ public:
 };
 
 
+class BGSAudioEffectChain;
 class BGSSoundOutput : public TESForm, public BSISoundOutputModel {
 public:
     BGSSoundOutput();
@@ -52,7 +54,7 @@ public:
 
     void* attenuation;    // +0x28
     void* outputValues;   // +0x30
-    void* staticAttenuation; // +0x38
+    BGSAudioEffectChain* staticAttenuation; // +0x38
     void* channels;       // +0x40
     uint16_t flags;       // +0x48
 };
@@ -839,6 +841,7 @@ public:
 
 // src: RTTI (BGSSoundOutput; BSISoundOutputModel at +0x20); members after CommonLibF4 TESForms.h, the byte at +0x43
 // (inside what CommonLibF4 calls flags) named after the getter that reads it.
+class BGSAudioEffectChain;
 class BGSSoundOutput : public TESForm, public BSISoundOutputModel
 {
 public:
@@ -846,7 +849,7 @@ public:
 
     void* attenuation;            // 028
     void* speakerOutputArrays;    // 030
-    void* effectChain;            // 038
+    BGSAudioEffectChain* effectChain;            // 038
     unsigned char unknown040[0x3];
     uint8_t reverbSendPercent;    // 043
 };

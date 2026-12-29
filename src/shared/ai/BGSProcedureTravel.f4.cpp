@@ -206,11 +206,12 @@ class BGSProcessContext {
 public:
   BGSProcessData *pData;
 };
+class IPackageDataAIWorldLocationHandle;
 class BGSProcedureTravelExecState {
 protected:
   void *dispatch;
   const IAIWorldLocation *pDestination;
-  const void *pPackLocData;
+  const IPackageDataAIWorldLocationHandle* pPackLocData;
   RequestPtr<PathingRequest> spRequest;
   bool bNewPackage, bDoneClothesChange, bPreferPreferredPath, bAtDestination;
   bool bForceSoftRadius, bForceHardRadius, bIgnoreHeading, bSearchForLandingSite;
@@ -485,6 +486,7 @@ public:
     static bool MountOrDismountHorse(BGSProcessContext &arContext, bool abMount);
 };
 
+class IPackageDataAIWorldLocationHandle;
 class BGSProcedureTravelExecState {
 protected:
     virtual void vf0();
@@ -492,7 +494,7 @@ protected:
     void ProcessMiddleHigh(BGSProcessContext &arContext, bool abRideHorse);
     bool GetUseSoftRadius() const;
     const IAIWorldLocation *pDestination;
-    const void *pPackLocData;
+    const IPackageDataAIWorldLocationHandle* pPackLocData;
     BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
     bool bNewPackage;
     bool bDoneClothesChange;

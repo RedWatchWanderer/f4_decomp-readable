@@ -51,11 +51,12 @@ public:
     long m_uiRefCount;          // 08
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -259,11 +260,12 @@ public:
     long m_uiRefCount;          // 08
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

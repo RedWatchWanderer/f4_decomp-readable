@@ -3973,6 +3973,7 @@ extern const BGSEquipIndex BGSEquipIndex_DEFAULT;
 extern int ActorUtils_GetAttackAction_Actor(const Actor &);
 extern bool ActionPoints_IsAttackAction(int), ActionPoints_IsMeleeAttackAction(int);
 extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+class BGSAction;
 class TESActionData {
 public:
   struct Methods {

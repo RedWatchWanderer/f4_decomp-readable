@@ -23,11 +23,12 @@ extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize,
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase*) throw();
 
+class TESFileArray;
 class TESForm {
 public:
   TESForm() throw();
   virtual ~TESForm();
-  void* pSourceFiles;
+  TESFileArray* pSourceFiles;
   unsigned int flags, formID;
   unsigned short inGameFormFlags;
   unsigned char cFormType;
@@ -176,11 +177,12 @@ extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAl
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase*) throw();
 
+class TESFileArray;
 class TESForm {
 public:
   TESForm() throw();
   virtual ~TESForm();
-  void* pSourceFiles;
+  TESFileArray* pSourceFiles;
   unsigned int flags, formID;
   unsigned short inGameFormFlags;
   unsigned char cFormType;

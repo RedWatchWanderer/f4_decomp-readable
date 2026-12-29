@@ -459,6 +459,7 @@ bool BSScript_NativeFunction0_TESLevSpell_void_HasStub(Attached12ed* self)
 
 // @f4 0x1413f3e30
 namespace ns_BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_HasStub();
@@ -466,7 +467,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_HasStub()

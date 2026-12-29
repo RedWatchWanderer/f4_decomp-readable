@@ -99,12 +99,14 @@ public:
     hkTransformf transform;
 };
 
+class hknpBodyQuality;
+class hknpShape;
 struct hknpCdBodyBase
 {
     const hknpBody* body;
-    const void* uiUnknown08; // meaning unknown
+    const hknpBodyQuality* uiUnknown08; // meaning unknown
     const hknpMotion* motion;
-    const void* uiUnknown18; // meaning unknown
+    const hknpShape* uiUnknown18; // meaning unknown
     const hknpMaterial* material;
 };
 

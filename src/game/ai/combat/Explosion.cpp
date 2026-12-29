@@ -413,6 +413,8 @@ equal:
 
 // @f4 0x140faa830
 namespace ns_Explosion_ctor {
+class NiLight;
+class NonActorMagicCaster;
 struct Explosion
 {
     void* vt0;
@@ -440,13 +442,13 @@ struct Explosion
     void* TargetListTail;
     int8_t pad580[0x8];
     uint8_t SoundHandleA[0x28];
-    void* spLight;
+    NiLight* spLight;
     uint32_t hOwner;
     uint32_t hExplodedRef;
     int32_t hCreatedRef;
     uint8_t pad59c[0x4];
     void* __restrict pCaster;
-    void* spActorCause;
+    NonActorMagicCaster* spActorCause;
     uint8_t WeaponSource[0x10];
     int iFrameCount;
     uint8_t pad5c4[0xc];
@@ -1115,6 +1117,7 @@ struct ExplFlags
     bool bit9() const { return b9 ? true : false; }
 };
 
+class NiLight;
 class Explosion
 {
 public:
@@ -1126,7 +1129,7 @@ public:
     float fAudioLifetime;
     float fBuildTime;
     char unused538[0x588 - 0x538];
-    void* spLight;
+    NiLight* spLight;
     char unused590[0x5c0 - 0x590];
     int iFrameCount;
     char unused5c4[0x5f8 - 0x5c4];
@@ -1475,13 +1478,14 @@ public:
 class TESObjectWEAP;
 
 // src: PC_PDB_2019
+class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
     void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, ObjectRefHandle ahOwner) const;
 
     TESForm* pObject;           // 00
-    void* spInstanceData;       // 08
+    TBO_InstanceData* spInstanceData;       // 08
 };
 
 // src: PC_PDB_2019 (BGSObjectInstanceT<T>)
@@ -1491,6 +1495,7 @@ class BGSObjectInstanceT : public BGSObjectInstance
 };
 
 // src: PC_PDB_2019
+class NiLight;
 class Explosion : public TESObjectREFR
 {
 public:
@@ -1508,7 +1513,7 @@ public:
     float fDamageMult;                                                          // 544
     uint8_t TargetList[0x10];                                                   // 548
     uint8_t SoundHandleA[0x588 - 0x558];                                        // 558
-    void* spLight;                                                              // 588
+    NiLight* spLight;                                                              // 588
     ObjectRefHandle hOwner;                                                     // 590
     ObjectRefHandle hExplodedRef;                                               // 594
     ObjectRefHandle hCreatedRef;                                                // 598
@@ -2626,6 +2631,7 @@ struct hkRelArrayVertices {
     }
 };
 
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -2633,7 +2639,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 
     __forceinline const class hknpConvexShape* asConvexShape() const
     {
@@ -3393,13 +3399,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery {
     hkFloat32 m_accuracy;                     // 0x68
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;                   // 0x00
     const class hknpShape* m_rootShape;       // 0x08
     const class hknpShape* m_parentShape;     // 0x10
     hknpShapeKeyPath m_shapeKeyPath;          // 0x18
     const hkTransformf* m_shapeToWorld;       // 0x20
-    const void* m_scalingInternals;           // 0x28
+    const hknpShapeKeyMask* m_scalingInternals;           // 0x28
     hkFloat32 m_scaledRadius;                 // 0x30
     hkBool32 m_isScaled;                      // 0x34
     hkUint64 m_pad38;                         // 0x38
@@ -4330,10 +4337,11 @@ int Find_Explosion(Arr* arr, Key* key, uint32_t start)
 
 // @f4 0x140fb3ea0
 namespace ns_Find_BSPointerHandle_Explosion_BSUntypedPointerHandle_Explosion {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned formFlags, formID;
     unsigned short inGameFormFlags;
     unsigned char formType;
@@ -4821,11 +4829,12 @@ struct hknpBodyId
     uint32_t serialAndIndex;
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
     void* Allocate(unsigned int size) const;
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 template <class Key>

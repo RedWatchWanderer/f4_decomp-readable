@@ -1473,6 +1473,8 @@ struct DualCastData {
   void *effectShader;
   BGSArtObject *hitArt;
 };
+class ActorValueInfo;
+class BGSImpactDataSet;
 struct EffectSetting {
   char formAndComponents[0x70];
   unsigned flags;
@@ -1480,14 +1482,14 @@ struct EffectSetting {
   AssociatedForm *associatedForm;
   char effectParameters[0x50];
   int archetype;
-  void *primaryAV;
+  ActorValueInfo* primaryAV;
   BoundModel *projectile;
   BoundModel *explosion;
   int casting, delivery;
-  void *secondaryAV;
+  ActorValueInfo* secondaryAV;
   BGSArtObject *castingArt;
   BGSArtObject *hitArt;
-  void *impact;
+  BGSImpactDataSet* impact;
   float skillMultiplier;
   DualCastData *dualCast;
   float dualScale;

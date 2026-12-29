@@ -52,6 +52,7 @@ struct Member
 };
 
 // src: Havok (hkbGenerator)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode
 {
 public:
@@ -59,7 +60,7 @@ public:
     virtual ~hkbGenerator();
 
     Member unk50;          // 50
-    void* m_syncInfo;                    // 78
+    hkbGeneratorSyncInfo* m_syncInfo;                    // 78
 };
 
 // src: RTTI (BSBehaviorGraphSwapGenerator)
@@ -70,7 +71,7 @@ public:
     virtual ~BSBehaviorGraphSwapGenerator();
 
     char unk80[0x90 - 0x80];
-    void* swapGenerator;            // 90
+    hkbGenerator* swapGenerator;            // 90
 };
 
 BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapGenerator() : hkbGenerator(0x16), swapGenerator(0)

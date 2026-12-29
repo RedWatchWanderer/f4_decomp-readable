@@ -17,6 +17,7 @@ public:
 };
 
 // src: PC_PDB_2019 (class name)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : allocator(0), data(0), capacity(0) {}
@@ -24,7 +25,7 @@ public:
     // src: PC_PDB_2019 0x141b114b0
     void Deallocate();
 
-    void* allocator;  // src: reasoned name
+    ScrapHeap* allocator;  // src: reasoned name
     void* data;
     uint32_t capacity;
 };

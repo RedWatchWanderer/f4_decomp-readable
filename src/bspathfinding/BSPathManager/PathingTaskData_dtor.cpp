@@ -140,29 +140,32 @@ public:
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
     ~BSPathingLocation();
 
     void* unk00;
     void* unk08;
-    void* pNavMesh;
+    BSNavmeshInfo* pNavMesh;
     void* pNavMeshes;
-    void* spCell_pPtr;
+    BSPathingCell* spCell_pPtr;
     void* unk28;
 };
 
+class MovementMessage;
 class BSPathingNode {
 public:
     ~BSPathingNode();
 
     void* unk00;
     void* unk08;
-    void* Location_pNavMesh;
+    BSNavmeshInfo* Location_pNavMesh;
     void* Location_pNavMeshes;
-    void* Location_spCell_pPtr;
+    BSPathingCell* Location_spCell_pPtr;
     void* unk28;
-    void* spActionAtNode_pPtr;
+    MovementMessage* spActionAtNode_pPtr;
     void* unk38;
     void* unk40;
 };

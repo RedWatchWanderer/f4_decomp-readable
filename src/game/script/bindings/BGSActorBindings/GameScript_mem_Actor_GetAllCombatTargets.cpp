@@ -6,11 +6,12 @@ void BSTArrayBase_ctor(BSTArrayBase* apThis); // BSTArrayBase::BSTArrayBase
 void BSTArrayBase_dtor(BSTArrayBase* apThis); // BSTArrayBase::~BSTArrayBase
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apThis, const BSTArrayBase::IAllocatorFunctor& arFunctor, uint32_t auiCount, uint32_t auiItemSize); // BSTArrayBase::InitialReserve
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void Deallocate();
-    void* pAllocator;     // +0x00
+    ScrapHeap* pAllocator;     // +0x00
     void* data;           // +0x08
     uint32_t capacity;    // +0x10
 };

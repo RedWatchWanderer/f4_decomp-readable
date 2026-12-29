@@ -25,10 +25,11 @@ public:
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer;
 template<class T> class NiPointer;
+class BSExtraData;
 class BaseExtraList {
 public:
     bool HasExtra(unsigned char) const throw();
-    void* head;
+    BSExtraData* head;
     void** tail;
     unsigned char* flags;
 };

@@ -200,11 +200,12 @@ public:
 };
 
 // src: PC_PDB_2019 GameMenuBase
+class ButtonHintBar;
 class GameMenuBase : public IMenu {
 public:
     Unknown_Array ShaderFXObjectsA;
     std::unique_ptr<BSGFxShaderFXTarget> pFilterHolder;
-    void* pButtonHintBar_mc;
+    ButtonHintBar* pButtonHintBar_mc;
     uint8_t CachedColorFXInfosA[0x18];
     uint8_t CachedBackgroundFXInfosA[0x18];
     void* CachedQuadsLock;

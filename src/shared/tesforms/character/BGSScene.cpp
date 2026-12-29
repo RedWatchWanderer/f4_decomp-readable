@@ -808,6 +808,7 @@ class BGSStoryEventManager;
 class TESFile;
 class TESQuest;
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -821,7 +822,7 @@ public:
     unsigned char GetFormType() const { return cFormType; }
 
 private:
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -845,12 +846,13 @@ public:
     unsigned int GetEventIndex(unsigned int eventCode) const;
 };
 
+class TESConditionItem;
 class TESCondition {
 public:
     void InitItem(TESForm* owner);
 
 private:
-    void* firstCondition;
+    TESConditionItem* firstCondition;
 };
 
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -1704,6 +1706,7 @@ struct SceneValueArray
 
 // A scene. Only the two actor arrays are used by this routine; the rest of the
 // layout follows the original class.
+class TESQuest;
 struct BGSScene
 {
     uint64_t data00;                         // 0x00
@@ -1718,8 +1721,8 @@ struct BGSScene
     SceneValueArray ActorFlagsA;             // 0x60
     SceneValueArray ActorProgressionFlagsA;  // 0x78
     SceneValueArray ActionsA;                // 0x90
-    void* pParentQuest;                      // 0xa8
-    void* pTemplateScene;                    // 0xb0
+    TESQuest* pParentQuest;                      // 0xa8
+    BGSScene* pTemplateScene;                    // 0xb0
     uint32_t uiFlags;                        // 0xb8
     uint32_t dataBc;                         // 0xbc
     uint64_t RepeatConditions;               // 0xc0

@@ -139,6 +139,7 @@ public:
 }
 }
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
@@ -216,7 +217,7 @@ public:
   void LoadVMData(TESFile *apFile) const;
   void LoadSoundTagComponent(TESFile *apFile);
 
-  void *SourceFiles;
+  TESFileArray* SourceFiles;
   unsigned int iFormFlags;
   unsigned int iFormID;
   unsigned short sInGameFormFlags;

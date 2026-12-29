@@ -325,6 +325,7 @@ public:
     void Clear() { if (data) { Deallocate(); size = 0; } }
     void Remove(unsigned int aiIndex, unsigned int aiHowMany);
 };
+class GridCell;
 class GridCellArray {
 public:
     class QueuedAttach {
@@ -338,7 +339,7 @@ public:
         unsigned eState;
     };
     char gridState[0x18];
-    void* pGridCellA;
+    GridCell* pGridCellA;
     unsigned CellAttachDetachQueueDisabled;
     BSTArray<QueuedAttach, BSTArrayHeapAllocator> QueuedAttachA;
     BSTArray<QueuedDetach, BSTArrayHeapAllocator> QueuedDetachA;

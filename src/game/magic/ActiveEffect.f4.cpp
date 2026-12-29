@@ -584,12 +584,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();         // 00
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -597,6 +598,9 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -630,9 +634,9 @@ public:
     uint64_t unke8;                         // e8  the last 8 bytes of the block
     // src: PC_PDB_2019 (TESObjectREFR: the members from f0 on; the three pointers stand for LOADED_REF_DATA*,
     // BGSInventoryList* and BSTSmartPointer<ExtraDataList>)
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
-    void* spExtraList;                      // 100
+    LOADED_REF_DATA* pLoadedData;                      // f0
+    BGSInventoryList* pInventoryList;                   // f8
+    ExtraDataList* spExtraList;                      // 100
     uint16_t usRefScale;                    // 108
     uint8_t eModelState;                    // 10a
     bool bPredestroyed;                     // 10b
@@ -1096,6 +1100,9 @@ public:
 
 // src: PC_PDB_2019 (ActiveEffect: the members; the count of its BSIntrusiveRefCounted base sits at 08)
 // src: RTTI (numbered stand-ins for the virtual functions in front of CheckCustomSkillUseConditions)
+class NiNode;
+class MagicTarget;
+class TESBoundObject;
 class ActiveEffect
 {
 public:
@@ -1147,11 +1154,11 @@ public:
     uint64_t unk28;                     // 28
     uint64_t PersistentSound;           // 30  sound handle
     BSPointerHandle<Actor> hCaster;     // 38
-    void* spSourceNode;                 // 40
+    NiNode* spSourceNode;                 // 40
     MagicItem* pSpell;                  // 48
     EffectItem* pEffect;                // 50
-    void* pTarget;                      // 58
-    void* pSource;                      // 60
+    MagicTarget* pTarget;                      // 58
+    TESBoundObject* pSource;                      // 60
     void* pHitEffects;                  // 68
     MagicItem* pDisplacementSpell;      // 70
     float fElapsedSeconds;              // 78
@@ -1441,6 +1448,9 @@ public:
 
 // src: PC_PDB_2019 (ActiveEffect: the members; the count of its BSIntrusiveRefCounted base sits at 08)
 // src: RTTI (numbered stand-ins for the virtual functions in front of CheckCustomSkillUseConditions)
+class NiNode;
+class MagicTarget;
+class TESBoundObject;
 class ActiveEffect
 {
 public:
@@ -1492,11 +1502,11 @@ public:
     uint64_t unk28;                     // 28
     uint64_t PersistentSound;           // 30  sound handle
     BSPointerHandle<Actor> hCaster;     // 38
-    void* spSourceNode;                 // 40
+    NiNode* spSourceNode;                 // 40
     MagicItem* pSpell;                  // 48
     EffectItem* pEffect;                // 50
-    void* pTarget;                      // 58
-    void* pSource;                      // 60
+    MagicTarget* pTarget;                      // 58
+    TESBoundObject* pSource;                      // 60
     void* pHitEffects;                  // 68
     MagicItem* pDisplacementSpell;      // 70
     float fElapsedSeconds;              // 78

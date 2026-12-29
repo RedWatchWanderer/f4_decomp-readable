@@ -156,13 +156,14 @@ public:
 	bool UseStreamBuffer;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
 	BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}
 	void Deallocate();
 
-	void* pScrapHeap;
+	ScrapHeap* pScrapHeap;
 	void* data;
 	uint32_t capacity;
 };

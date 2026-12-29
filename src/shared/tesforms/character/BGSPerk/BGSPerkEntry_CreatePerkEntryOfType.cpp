@@ -36,23 +36,28 @@ public:
     uint16_t unk08;  // 0x08
 };
 
+class TESQuest;
 class BGSQuestPerkEntry : public BGSPerkEntry
 {
 public:
     BGSQuestPerkEntry() : unk18(0) { unk10 = 0; }
 
-    void* unk10;     // 0x10
+    TESQuest* unk10;     // 0x10
     uint16_t unk18;  // 0x18
 };
 
+class SpellItem;
 class BGSAbilityPerkEntry : public BGSPerkEntry
 {
 public:
     BGSAbilityPerkEntry() { unk10 = 0; }
 
-    void* unk10;  // 0x10
+    SpellItem* unk10;  // 0x10
 };
 
+class BGSEntryPointFunctionData;
+class TESCondition;
+class BGSPerk;
 class BGSEntryPointPerkEntry : public BGSPerkEntry
 {
 public:
@@ -64,9 +69,9 @@ public:
 
     uint16_t unk10;  // 0x10
     uint8_t Data_cNumConditions;   // 0x12
-    void* unk18;     // 0x18
-    void* pConditionsArray;     // 0x20
-    void* pParent;     // 0x28
+    BGSEntryPointFunctionData* unk18;     // 0x18
+    TESCondition* pConditionsArray;     // 0x20
+    BGSPerk* pParent;     // 0x28
 };
 
 BGSPerkEntry* BGSPerkEntry_CreatePerkEntryOfType(uint32_t a_type, void* a_arg)

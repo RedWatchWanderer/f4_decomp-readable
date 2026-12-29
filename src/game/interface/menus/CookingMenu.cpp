@@ -1218,20 +1218,23 @@ public:
 	static const char* GetFullName(const TESForm* apForm);
 };
 
+class TESFileArray;
+class BGSSoundDescriptorForm;
+class TESConditionItem;
 class BGSConstructibleObject {
 public:
 	void* unk00;
-	void* SourceFiles_pArray;
+	TESFileArray* SourceFiles_pArray;
 	void* unk10;
 	void* unk18;
 	void* unk20;
-	void* pPickupSound;
-	void* pPutdownSound;
+	BGSSoundDescriptorForm* pPickupSound;
+	BGSSoundDescriptorForm* pPutdownSound;
 	void* unk38;
 	void* unk40;
 	void* unk48;
 	void* pRequiredItemA;
-	void* Conditions_pHead;
+	TESConditionItem* Conditions_pHead;
 	TESForm* pCreatedItem;
 };
 

@@ -56,6 +56,7 @@ extern uint32_t BSPathManager_QInstance_local_static_guard;
 extern BSPathManager BSPathManager_QInstance_instance;
 void atexit_BSPathManager_QInstance_instance();
 
+class PathManagerImpl;
 class BSPathManager {
 public:
     BSPathManager();
@@ -75,7 +76,7 @@ public:
     void Pause();
     void Resume();
 
-    void* pImpl;
+    PathManagerImpl* pImpl;
     __int64 iStartTime;
     __int64 iTimeLimit;
     bool bUnk18;

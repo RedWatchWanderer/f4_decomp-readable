@@ -57,12 +57,13 @@ struct X3DAUDIO_VECTOR {
     float z;
 };
 
+class X3DAUDIO_CONE;
 struct X3DAUDIO_LISTENER {
     X3DAUDIO_VECTOR OrientFront;
     X3DAUDIO_VECTOR OrientTop;
     X3DAUDIO_VECTOR Position;
     X3DAUDIO_VECTOR Velocity;
-    void* pCone;
+    X3DAUDIO_CONE* pCone;
 };
 
 class BSAudioListener {

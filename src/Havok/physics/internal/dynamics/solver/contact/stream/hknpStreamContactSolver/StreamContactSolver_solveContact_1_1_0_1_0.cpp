@@ -107,6 +107,7 @@ class hknpCsUint8Reader : public hkBlockStream<unsigned char>::Reader
 
 typedef hkUint32 hknpBodyId;
 
+class hknpManifoldCollisionCache;
 struct hknpStreamContactJacobian
 {
     hkUint8 m_type;                               // 0x00
@@ -126,7 +127,7 @@ struct hknpStreamContactJacobian
     hkVector4f m_normal;                          // 0x20
     hkPackedUnitVector<3> m_contactPlaneNormal;   // 0x30
     hkUint16 m_padding2;                          // 0x36
-    void* m_manifoldCache;                        // 0x38
+    hknpManifoldCollisionCache* m_manifoldCache;                        // 0x38
 };
 
 class hkp1Lin2AngJacobian

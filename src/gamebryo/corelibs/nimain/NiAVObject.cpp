@@ -173,15 +173,17 @@ public:
     unsigned char pad_08[0x28 - 0x08];     // +0x08
 };
 
+class NiNode;
+class NiCollisionObject;
 class NiAVObject : public NiObjectNET
 {
 public:
-    void* m_pkParent;                      // +0x28
+    NiNode* m_pkParent;                      // +0x28
     NiTransform m_kLocal;                  // +0x30
     NiTransform m_kWorld;                  // +0x70
     unsigned char m_kWorldBound[0x10];     // +0xB0
     NiTransform m_kPreviousWorld;          // +0xC0
-    void* m_spCollisionObject;             // +0x100
+    NiCollisionObject* m_spCollisionObject;             // +0x100
     NiTFlags64 m_uFlags;                   // +0x108
 
     virtual void LoadBinary(NiStream& kStream);
@@ -483,12 +485,13 @@ class NiCollisionObject : public NiObject
 {
 };
 
+class NiNode;
 class NiAVObject : public NiObjectNET
 {
 public:
     virtual bool IsEqual(NiObject* pkObject);
 
-    void* m_pkParent;                       // 0x28
+    NiNode* m_pkParent;                       // 0x28
     NiTransform m_kLocal;                   // 0x30
     char pad70[0x100 - 0x70];
     NiCollisionObject* m_spCollisionObject; // 0x100
@@ -982,6 +985,7 @@ struct UpdateContext
     }
 };
 
+class NiObjectNET;
 struct NiTimeController
 {
     typedef void (*UpdateMethod)(NiTimeController*, UpdateContext&);
@@ -997,7 +1001,7 @@ struct NiTimeController
     float weightedLastTime;
     float scaledTime;
     float lastWeightedTime;
-    void* target;
+    NiObjectNET* target;
     NiTimeController* next;
 
     void Update(UpdateContext& context)
@@ -1008,6 +1012,9 @@ struct NiTimeController
 
 
 
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 struct NiAVObject
 {
     typedef void (*UpdateTransformMethod)(NiAVObject*, UpdateContext&);
@@ -1016,13 +1023,13 @@ struct NiAVObject
     uint32_t referenceCount;
     const void* name;
     NiTimeController* controllers;
-    void* extraData;
-    void* parent;
+    NiExtraDataContainer* extraData;
+    NiNode* parent;
     NiTransform local;
     NiTransform world;
     NiBound worldBound;
     NiTransform previousWorld;
-    void* collisionObject;
+    NiCollisionObject* collisionObject;
     uint64_t flags;
 
     bool HasSelectiveControllerUpdate() const { return (static_cast<uint8_t>(flags >> 3) & 1) != 0; }
@@ -1195,9 +1202,10 @@ struct NiTransform {
     NiTransform NiTransform_operator_mul_BGSInteractionUtils(const NiTransform& rhs) const;
 };
 
+class NiCamera;
 struct NiUpdateData {
     float time;
-    void* camera;
+    NiCamera* camera;
     unsigned flags;
     bool skipsCollisionUpdate() const { return (flags & (1u << 11)) != 0; }
 };
@@ -1280,12 +1288,13 @@ public:
 };
 
 
+class NiNode;
 class NiAVObject : public NiObjectNET
 {
 public:
     void CopyTransforms(const NiAVObject* pkSrc);
 
-    void* m_pkParent;
+    NiNode* m_pkParent;
     NiTransform m_kLocal;
     NiTransform m_kWorld;
 };
@@ -2003,7 +2012,7 @@ public:
     float weightedLastTime;          // 2C
     float scaledTime;                // 30
     uint32_t pad34;                  // 34
-    void* target;                    // 38
+    NiObjectNET* target;                    // 38
     NiTimeController* next;          // 40
 };
 

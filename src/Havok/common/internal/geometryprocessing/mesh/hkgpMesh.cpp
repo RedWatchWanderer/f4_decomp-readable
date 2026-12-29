@@ -506,13 +506,14 @@ namespace ns_hkgpMesh_setPlane {
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 #define g_vectorfConstants g_vectorfConstants_2
 
+class hkgpConvexHull;
 class hkgpMesh : public hkReferencedObject {
     char m_vertices[24], m_triangles[24];
     void* m_iconvexoverlap;
     void* m_trianglesTree;
     hkArray<hkVector4f> m_randSamples, m_planes;
     hkArray<void*> m_planeRoots;
-    void* m_convexHull;
+    hkgpConvexHull* m_convexHull;
     bool m_hasErrors, m_hasPerVertexNormals;
     float m_epsMinEdgeSqLength, m_epsMinTwiceTriangleArea;
 public:

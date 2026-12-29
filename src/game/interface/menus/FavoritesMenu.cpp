@@ -819,6 +819,7 @@ public:
     char GetQuickkeyIndex() const;
 };
 
+class TESBoundObject;
 class BGSInventoryItem {
 public:
     struct Stack {
@@ -827,7 +828,7 @@ public:
         Stack* next;
         ExtraDataList* extra;
     };
-    void* object;
+    TESBoundObject* object;
     Stack* stacks;
 };
 

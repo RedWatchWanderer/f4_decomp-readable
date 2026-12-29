@@ -94,6 +94,7 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -102,7 +103,7 @@ public:
     void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
     void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;

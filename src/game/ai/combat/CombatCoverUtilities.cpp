@@ -370,8 +370,9 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshEdgeHandle {
-    void* pTri;
+    BSNavmesh* pTri;
     unsigned short usTriIndex;
     int iEdgeIndex;
 };
@@ -427,6 +428,7 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshEdgeHandle {
     void* pTri;
     unsigned short usTriIndex;
@@ -439,8 +441,9 @@ public:
     virtual unsigned int GetNavMeshIndex() const;
 };
 
+class BSNavmeshInfo;
 struct BSNavmeshEdgeHandle {
-    void* pNavmesh;
+    BSNavmeshInfo* pNavmesh;
     unsigned short usTriIndex;
     unsigned char pad0a[6];
     int iEdgeIndex;
@@ -714,9 +717,10 @@ bool CombatCoverEdge::CheckLocationBlocked(const NiPoint3& arLocation) const
 
 // @f4 0x141008c50
 namespace ns_CombatCoverEdge_SaveGame {
+class BSNavmeshInfo;
 struct BSNavmeshEdgeHandle  // src: PDB 1.10.155
 {
-    void* pNavMeshInfo;
+    BSNavmeshInfo* pNavMeshInfo;
     unsigned short usTriangle;
     unsigned short padA;
     int padC;
@@ -1715,6 +1719,9 @@ enum COVER_RESULT
     kCoverResult_None = 0
 };
 
+class CombatCoverSearchResult;
+class CombatPathingRequest;
+class CombatPathingSearchArea;
 class CombatCoverSearch : public CombatObject
 {
 public:
@@ -1726,9 +1733,9 @@ public:
     CoverArray<CombatCoverEdgeLocation> CoverEdgeLocationArray; // 0xb8
     CoverSet CoverKeySet;                              // 0xd0
     CoverSet CoverLocationKeySet;                      // 0x100
-    void* pCoverSearchResult;                          // 0x130
-    const void* pRequest;                              // 0x138
-    void* spSearchArea;                                // 0x140
+    CombatCoverSearchResult* pCoverSearchResult;                          // 0x130
+    const CombatPathingRequest* pRequest;                              // 0x138
+    CombatPathingSearchArea* spSearchArea;                                // 0x140
     COVER_RESULT eResult;                              // 0x148
     float CoverLocation[3];                            // 0x14c
     float CurrentLocation[3];                          // 0x158
@@ -5139,7 +5146,7 @@ public:
     CombatPathController() : pController(0) {}
     virtual ~CombatPathController();
 
-    void* pController;
+    CombatPathController* pController;
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -5781,6 +5788,7 @@ public:
 };
 
 // src: reasoned names for the scrap allocator and array operations
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
@@ -5788,7 +5796,7 @@ public:
     void Deallocate();
 
 protected:
-    void* heap;
+    ScrapHeap* heap;
     void* data;
     uint32_t capacity;
 };
@@ -12166,6 +12174,7 @@ struct Object
     Object3* m70; // +0x70
 };
 
+class CombatAimController;
 struct CombatCoverSearchData
 {
     CombatCoverSearchData(Object* __that);
@@ -18495,6 +18504,8 @@ private:
 };
 
 // src: RTTI (policy and request class names)
+class CombatNavmeshSearch;
+class CombatCoverSearch;
 class CombatPathingGoalPolicyFindCover {
 public:
     CombatPathingGoalPolicyFindCover() throw() :
@@ -18504,8 +18515,8 @@ public:
 
 private:
     // src: reasoned names for the cover goal's initial state
-    void* goalData;
-    void* goalContext;
+    CombatNavmeshSearch* goalData;
+    CombatCoverSearch* goalContext;
     void* coverData;
     void* coverContext;
 };

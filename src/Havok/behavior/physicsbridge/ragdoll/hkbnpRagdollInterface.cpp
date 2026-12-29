@@ -312,13 +312,14 @@ class hkbPhysicsInterface {
 class hkbRagdoll {
 };
 
+class hkbnpPhysicsInterface;
 class hkbnpRagdollInterface {
 public:
     virtual void addToWorld(hkbPhysicsInterface* physicsInterface) const;
 
 private:
     void* unk08;
-    void* m_physicsInterface_m_pntr;
+    hkbnpPhysicsInterface* m_physicsInterface_m_pntr;
     hkbRagdoll* m_ragdoll;
     void* m_scaledObjects_m_data;
     void* unk28;
@@ -593,6 +594,8 @@ public:
     short m_referenceCount;
 };
 
+class hkbnpPhysicsInterface;
+class hknpRagdoll;
 class hkbnpRagdollInterface : public hkbRagdollInterface
 {
 public:
@@ -602,8 +605,8 @@ public:
     virtual void setRigidBodyDisabled(); virtual void isRigidBodyDisabled();
     virtual bool isAnyRigidBodyDisabled() const;
 
-    void* m_physicsInterface;
-    void* m_ragdoll;
+    hkbnpPhysicsInterface* m_physicsInterface;
+    hknpRagdoll* m_ragdoll;
     char m_scaled[16];
     char m_handles[16];
     hkBitField m_disabledRigidBodies;
@@ -631,6 +634,7 @@ namespace ns_hkbnpRagdollInterface_addRagdollToWorld {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
+class hkpConstraintAtom;
 class hknpConstraint
 {
 public:
@@ -641,7 +645,7 @@ public:
     hkUint16 m_immediateId;               // +0x14
     hkUint8 m_flags;                      // +0x16
     hkUint8 m_type;                       // +0x17
-    const void* m_atoms;                  // +0x18
+    const hkpConstraintAtom* m_atoms;                  // +0x18
     hkUint16 m_sizeOfAtoms;               // +0x20
     hkUint16 m_sizeOfSchemas;             // +0x22
     hkUint8 m_numSolverResults;           // +0x24
@@ -736,10 +740,11 @@ class hkbRagdollInterface : public hkReferencedObject
 {
 };
 
+class hkbnpPhysicsInterface;
 class hkbnpRagdollInterface : public hkbRagdollInterface
 {
 public:
-    void* m_physicsInterface;                 // +0x10
+    hkbnpPhysicsInterface* m_physicsInterface;                 // +0x10
     hknpRagdoll* m_ragdoll;                   // +0x18
     hkArray<hkReferencedObject*> m_scaledObjects;                     // +0x20
     hkArray<hkRefPtr<hkReferencedObject> > m_rigidBodyHandles;        // +0x30
@@ -1034,12 +1039,13 @@ public:
 
 class hknpWorld;
 
+class hknpPhysicsSystemData;
 class hknpPhysicsSystem
 {
 public:
     virtual ~hknpPhysicsSystem();
     void* m_data1;
-    void* m_data2;
+    hknpPhysicsSystemData* m_data2;
     const hknpWorld* m_world;
     hkArray<hknpBodyId> m_bodyIds;
     hkArray<int> m_constraintIds;

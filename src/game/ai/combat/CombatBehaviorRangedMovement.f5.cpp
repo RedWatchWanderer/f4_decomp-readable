@@ -703,6 +703,7 @@ public:
     float fDetectionRange;
 };
 
+class CombatGroup;
 class CombatController
 {
 public:
@@ -721,7 +722,7 @@ public:
     uint64_t Map_pTable;
     uint64_t unk030;
     uint64_t unk038;
-    void* pCombatGroup;
+    CombatGroup* pCombatGroup;
     CombatState* pCombatState;
     CombatInventory* pCombatInventory;
     uint64_t pCombatBlackboard;

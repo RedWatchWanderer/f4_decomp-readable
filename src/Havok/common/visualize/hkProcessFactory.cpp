@@ -61,6 +61,7 @@ public:
     uint64_t field08;
 };
 
+class hkCriticalSection;
 class hkProcessFactory
 {
 public:
@@ -72,7 +73,7 @@ public:
     ProcessIdPair* m_name2creationFunctionData;
     int m_name2creationFunctionCount;
     int pad24;
-    void* m_criticalSection;
+    hkCriticalSection* m_criticalSection;
 };
 
 // src: PC_PDB_2019 0x1419d1070

@@ -2177,13 +2177,14 @@ public:
     virtual void Unused2();
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
     void* pUnk00;                  // 0x00
-    void* pUnk08;                  // 0x08
+    TESFileArray* pUnk08;                  // 0x08
     void* pUnk10;                  // 0x10
     unsigned short usUnk18;        // 0x18
     unsigned char cFormType;       // 0x1a
@@ -2304,10 +2305,11 @@ struct FormMatcher
     virtual bool Matches(TESObjectREFR* ref, void* context);
 };
 
+class TESFileArray;
 struct TESForm
 {
     const void* const* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formID;
     uint16_t inGameFormFlags;

@@ -118,19 +118,21 @@ bool AnimationFileManagerSingleton::LoadSavedIdle(const BSFixedString& arAnimati
 
 // @f4 0x1416a6c20
 namespace ns_AnimationFileManagerSingleton_Update {
+class hkbAnimationBindingWithTriggers;
 struct LoadedIdleAnimData {
   BSFixedString AnimationFilename;
   void *IdleHandle;
-  void *spBindingWithTriggers;
+  hkbAnimationBindingWithTriggers* spBindingWithTriggers;
   unsigned __int64 uiTemplate, uiAnimationGraph;
   ~LoadedIdleAnimData();
 };
+class BSAnimationGraphManager;
 struct LoadingIdleAnimData {
   BSFixedString EventName;
   BSFixedString AnimationFilename;
   void *IdleHandle;
   unsigned __int64 spAnimGraph;
-  void *spManager;
+  BSAnimationGraphManager* spManager;
   ~LoadingIdleAnimData();
 };
 
@@ -1757,12 +1759,13 @@ public:
 };
 
 // src: PC_PDB_2019 LoadedIdleAnimData (40 bytes)
+class hkbAnimationBindingWithTriggers;
 struct LoadedIdleAnimData {
     ~LoadedIdleAnimData();
 
     BSFixedString AnimationFilename;       // +0x00
     void* IdleHandle;                      // +0x08 BSResource::RHandleType<...>
-    void* spBindingWithTriggers;           // +0x10 hkRefPtr<hkbAnimationBindingWithTriggers>
+    hkbAnimationBindingWithTriggers* spBindingWithTriggers;           // +0x10 hkRefPtr<hkbAnimationBindingWithTriggers>
     uint64_t uiTemplate;                   // +0x18
     const uint64_t uiAnimationGraph;       // +0x20
 };

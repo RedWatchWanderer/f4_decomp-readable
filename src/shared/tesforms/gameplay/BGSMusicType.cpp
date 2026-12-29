@@ -715,6 +715,7 @@ bool BGSMusicType::Load(TESFile* file)
 namespace ns_BGSMusicType_InitItemImpl {
 class TESFile;
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -729,7 +730,7 @@ protected:
     bool IsInitialized() const { return (formFlags >> 3) & 1; }
 
 private:
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

@@ -4972,6 +4972,7 @@ class Mod;
 } // namespace BGSMod
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -5037,7 +5038,7 @@ public:
 
     unsigned int GetFormID() const { return iFormID; }
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -6326,9 +6327,10 @@ extern char GameScript_LinkParentFunctor_lambda_10580ac7_vftable[];
 
 struct BGSKeyword;
 
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t pad[0x100];
-    void* extraList;
+    ExtraDataList* extraList;
 };
 
 struct ScrapAlloc {
@@ -6502,9 +6504,10 @@ extern char GameScript_LinkParentFunctor_lambda_e776a429_vftable[];
 
 struct BGSKeyword;
 
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t pad[0x100];
-    void* extraList;
+    ExtraDataList* extraList;
 };
 
 struct ScrapAlloc {
@@ -6617,9 +6620,10 @@ ResultScratch* GameScript_mem_ObjectReference_GetRefsLinkedToMe(ResultScratch* o
 namespace ns_BGSTESObjectREFRBindings_lambda_e776a429_operator_call {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 
@@ -10388,10 +10392,11 @@ void BSScript_ICachedErrorMessage_dtor(void* pError);
 }
 
 // src: PDB 1.10.155
+class ExtraDataList;
 struct TESObjectREFR
 {
     unsigned char pad[0x100];
-    void* pExtraDataList;
+    ExtraDataList* pExtraDataList;
 };
 
 // src: PDB 1.10.155
@@ -16425,9 +16430,10 @@ HandlePair::HandlePair(void* source, void* context) {
 
 // @f4 0x14141ba60
 namespace ns_BSTArray_BGSComponent_BSScrapArrayAllocator_Add_BGSComponent {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     void** data;
     uint32_t capacity;
 };
@@ -16509,9 +16515,10 @@ uint32_t BSTArray_Add_BGSTypedFormValuePair(FormValueArray* array, void* form, S
 // @f4 0x14141bb90
 namespace ns_AddUnique_TESBoundObject_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };

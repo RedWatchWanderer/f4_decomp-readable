@@ -273,6 +273,8 @@ void Actor_MakeMovementParametersRun(Actor* apActor, BSTSmartPointer<IMovementPa
 void Actor_SetPathfindingFlee(Actor* apActor, const BSTSmartPointer<PathingRequestFlee, BSTSmartPointerIntrusiveRefCount>& arReq);
 TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* apRef);
 
+class MiddleLowProcessData;
+class HighProcessData;
 class AIProcess
 {
 public:
@@ -287,9 +289,9 @@ private:
     void ProcessFlee_MiddleHigh(Actor* apActor);
 
 public:
-    void* pMiddleLow;                   // 0x0
+    MiddleLowProcessData* pMiddleLow;                   // 0x0
     MiddleHighProcessData* pMiddleHigh; // 0x8
-    void* pHigh;                        // 0x10
+    HighProcessData* pHigh;                        // 0x10
     ActorPackage CurrentPackage;        // 0x18
     unsigned char pad_048[0x50];
     float fEssentialDownTimer;          // 0x98

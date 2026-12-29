@@ -22,23 +22,26 @@ class TESObjectCELL;
 struct LOADED_REF_DATA;
 
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
     // src: PDB 1.10.155 (member layout)
     BSFixedString m_kName;   // 0x10
-    void* m_spControllers;   // 0x18
-    void* pExtra;   // 0x20
+    NiTimeController* m_spControllers;   // 0x18
+    NiExtraDataContainer* pExtra;   // 0x20
     NiExtraData* GetExtraData(const BSFixedString& arName) const;   // src: PDB 1.10.155 0x141b97a10
 };
 
+class NiCollisionObject;
 class NiAVObject : public NiObjectNET
 {
 public:
     // src: PDB 1.10.155 (member layout)
     NiNode* m_pkParent;   // 0x28
     uint8_t unknown030[0xD0];   // 0x30..0x100
-    void* m_spCollisionObject;   // 0x100
+    NiCollisionObject* m_spCollisionObject;   // 0x100
     NiTFlags<unsigned __int64, NiAVObject> m_uFlags;   // 0x108
     uint8_t unknown110[0x10];   // 0x110..0x120
 };

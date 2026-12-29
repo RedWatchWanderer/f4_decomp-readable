@@ -108,13 +108,14 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* pBase, const BSTArrayBase::IAlloc
                    uint32_t uiItemSize);  // InitialReserve
 
 // The scrap-heap block of a BSTArray.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(0), data(0), capacity(0) {}
 
     void Deallocate();
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* data;
     uint32_t capacity;
 };
@@ -223,6 +224,7 @@ public:
     char pad110[0x1a0 - 0x110];
 };
 
+class ShadowSceneNode;
 class BSShaderAccumulator : public NiRefObject {
 public:
     virtual void GetRTTI();

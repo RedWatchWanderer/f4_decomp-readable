@@ -59,6 +59,10 @@ namespace ns_DialogueItem_ctor_TESQuest {
 struct DialogueItem;
 struct Object3;
 
+class TESTopicInfo;
+class TESTopic;
+class TESQuest;
+class TESObjectREFR;
 struct DialogueItem
 {
     void* data;

@@ -79,10 +79,11 @@ public:
     void* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
-    void* pUnknown60;
+    CombatBehaviorThread* pUnknown60;
     CombatController* pCombatController;      // +0x68
 };
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void* pUnknown000;
@@ -122,10 +123,10 @@ public:
     void* pUnknown110;
     void* pUnknown118;
     void* pUnknown120;
-    void* pUnknown128;
+    CombatBehaviorThread* pUnknown128;
     void* pUnknown130;
-    void* pUnknown138;
-    void* pUnknown140;
+    CombatBehaviorTreeNode* pUnknown138;
+    CombatBehaviorTreeNode* pUnknown140;
     void* pUnknown148;
     void* pUnknown150;
     CombatBehaviorController* pController;    // +0x158
@@ -183,7 +184,7 @@ public:
         }
     }
 
-    void* pUnknown10;
+    CombatController* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
     void* pUnknown28;
@@ -1876,6 +1877,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -1886,7 +1888,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };
@@ -1921,6 +1923,7 @@ public:
 
 
 // The context CombatBehaviorContextRangedMovement behaviors run in.  src: RTTI (name); layout src: reasoned (8 bytes)
+class CombatTrackTargetAimController;
 class CombatBehaviorContextRangedMovement : public CombatStaticBlackboard<ContextBlackboard> {
 public:
     CombatBehaviorContextRangedMovement() : object(0) {}
@@ -1931,7 +1934,7 @@ public:
     // Nothing to do here for this context.  src: reasoned
     void Update() {}
 
-    void* object;  // src: reasoned (cleared by the constructor)
+    CombatTrackTargetAimController* object;  // src: reasoned (cleared by the constructor)
 };
 
 // A tree node that makes a new context for its children.  src: RTTI

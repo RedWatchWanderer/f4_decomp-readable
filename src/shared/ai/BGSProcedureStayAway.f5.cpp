@@ -154,6 +154,7 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSProcedureStayAwayExecState; 0x40 bytes, its IProcedureTreeExecState base at 0)
+class BSPathingRequest;
 class BGSProcedureStayAwayExecState : public IProcedureTreeExecState
 {
 public:
@@ -164,7 +165,7 @@ protected:
     BSPointerHandle<TESObjectREFR> GetClosestAvoidedRef(BSPointerHandle<TESObjectREFR> ahActor);
 
 public:
-    void* spRequest;                // 08  BSTSmartPointer<BSPathingRequest>
+    BSPathingRequest* spRequest;                // 08  BSTSmartPointer<BSPathingRequest>
     float fStayAwayDist;            // 10
     float fDestinationRadius;       // 14
     float fAvoidNodeRadius;         // 18

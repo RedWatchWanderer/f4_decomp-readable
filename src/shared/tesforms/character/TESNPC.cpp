@@ -4666,6 +4666,7 @@ struct Other
     signed char flags;      // 0x70
 };
 
+class TESRace;
 class TESNPC
 {
 public:
@@ -4674,7 +4675,7 @@ public:
     bool CanUseHeadPart(Other* other);
 
     char pad00[0x1b8];
-    void* unknown1b8;       // 0x1b8
+    TESRace* unknown1b8;       // 0x1b8
 };
 
 bool BGSHeadPart_GetIsValidForRace(Other* other, void* arg);
@@ -5271,6 +5272,7 @@ struct ProcessCachedValues {
   unsigned int uiFlags;
   bool IsNoWeapon() const { return (uiFlags >> 21) & 1; }
 };
+class TESPackage;
 class AIProcess {
 public:
   char processHeader[0x18];
@@ -5278,7 +5280,7 @@ public:
     return middleHigh ? reinterpret_cast<ProcessCachedValues *>(&cachedBase) : 0;
   }
   char cachedBase[8];
-  void *middleHigh;
+  TESPackage* middleHigh;
   void Set3DUpdateFlag(RESET_3D_FLAGS aeFlag);
   bool Get3DUpdateFlag(RESET_3D_FLAGS aeFlag) const;
 };
@@ -6194,7 +6196,7 @@ class TESClass;
 class ActorValue
 {
 public:
-    void* pad00;
+    ActorValueInfo* pad00;
     ActorValueInfo* pActionPoints;      // +0x08
     char pad10[0xd8 - 0x10];
     ActorValueInfo* pHealth;            // +0xd8
@@ -6258,13 +6260,14 @@ extern void NPCAutoCalc_DistributePoints(void* apNPC, int aiLevel, WeightedAttri
 extern int iAVDAutoCalcSkillMaxCache, iAVDSkillStartCache, iAVDAutoCalcSkillMax_uValue_str, iAVDSkillStart_uValue_str, iAVDhmsLevelUp_uValue_str;
 extern float fPCHealthLevelBonus_uValue_str, fNPCHealthLevelBonus_uValue_str;
 
+class TESFileArray;
 class TESNPC
 {
 public:
     virtual ~TESNPC();
     void AutoCalcSkillsAttributes();
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t uiFormFlags;
     uint32_t uiFormID;
     char pad18[0x68 - 0x18];
@@ -7568,9 +7571,10 @@ void TESNPC_SetTintingData(DD00Reference* reference, uint16_t unk1, float unk2, 
 namespace ns_TESNPC_GetTintingTemplate {
 extern "C" int32_t TESActorBase_GetSex(void* self);
 
+class TESRace;
 struct TESNPC {
     uint8_t unk000[0x1b8];
-    void* unk1b8;
+    TESRace* unk1b8;
 };
 
 extern "C" void* TESNPC_GetTintingTemplate(TESNPC* self)
@@ -9396,6 +9400,7 @@ public:
 template <class T, class Allocator, class Key>
 bool RemoveFirstEqual(BSTArray<T, Allocator>& arArray, const Key& arItem);
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -9446,7 +9451,7 @@ public:
     virtual void VirtualSlot45();
     virtual bool IsBoundObject() const;
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t uiFormFlags;
     uint32_t uiFormID;
     uint16_t usInGameFormFlags;
@@ -10886,9 +10891,10 @@ public:
     BSSkin::Instance* spSkinInstance;   // 0x140
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 template <class T, class A, int N>
@@ -14779,6 +14785,8 @@ public:
     virtual BSGeometry* IsGeometry();
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
@@ -14786,8 +14794,8 @@ public:
     NiExtraData* GetExtraData(const BSFixedString& kKey) const;
 
     BSFixedString m_kName;
-    void* m_spControllers;
-    void* m_pExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_pExtra;
 };
 
 class NiAVObject : public NiObjectNET
@@ -16111,6 +16119,7 @@ struct ScatterTable
 };
 
 // TESNPC::SaveGame lambda functor  // src: PDB 1.10.155
+class BGSSaveFormBuffer;
 struct SaveGameFunctor
 {
     void* apSaveGameBuffer;
@@ -18916,9 +18925,10 @@ unsigned __int64 BGSObjectInstanceT_TESObjectARMO_ctor_BGSObjectInstance(unsigne
 // @f4 0x1405ca990
 namespace ns_BSScrapArray_BGSHeadPart_ctor_uint {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* field_00;
+    ScrapHeap* field_00;
     void* field_08;
     uint32_t field_10;
 };

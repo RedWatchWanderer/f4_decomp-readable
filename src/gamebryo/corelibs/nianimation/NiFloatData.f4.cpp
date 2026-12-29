@@ -48,6 +48,7 @@ protected:
 };
 
 // src: RTTI
+class NiFloatKey;
 class NiFloatData : public NiObject {
 public:
     NiFloatData() : m_uiNumKeys(0), m_pkKeys(0), m_eType(0), m_ucKeySize(0) {}
@@ -55,7 +56,7 @@ public:
 
     uint32_t m_uiNumKeys;  // src: reasoned (+0x10)
     uint32_t unk014;  // src: reasoned (not set by the constructor)
-    void* m_pkKeys;  // src: reasoned (+0x18)
+    NiFloatKey* m_pkKeys;  // src: reasoned (+0x18)
     uint32_t m_eType;  // src: reasoned (+0x20)
     uint8_t m_ucKeySize;  // src: reasoned (+0x24)
     uint8_t unk025;  // src: reasoned (not set by the constructor)
@@ -92,12 +93,13 @@ public:
 };
 
 // src: RTTI (NiFloatData): animation keys of one key type
+class NiFloatKey;
 class NiFloatData : public NiRefObject {
 public:
     virtual ~NiFloatData();
 
     uint32_t m_uiNumKeys;
-    void* m_pKeys;
+    NiFloatKey* m_pKeys;
     int32_t m_eType;
 };
 

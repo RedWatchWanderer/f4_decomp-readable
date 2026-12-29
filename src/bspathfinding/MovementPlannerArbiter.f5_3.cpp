@@ -74,8 +74,9 @@ public:
 };
 }  // namespace VelocityObstacle
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 
 // src: PC_PDB_2019 (BSTObjectArena: pages of N objects each ending with the next page; the members and the const

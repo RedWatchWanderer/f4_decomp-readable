@@ -144,12 +144,13 @@ struct LOADED_REF_DATA {
     bool Attached() const { return bAttached; }
 };
 
+class TESBoundObject;
 struct OBJ_REFR {
     NiPoint3 Angle;
     float fAnglePad;
     NiPoint3 Location;
     float fLocationPad;
-    void* pObjectReference;
+    TESBoundObject* pObjectReference;
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {

@@ -2472,10 +2472,11 @@ namespace ns_BSTArray_AppendTo_BSFixedString_8_32 {
 // src: PC_PDB_2019 0x1400330c0
 
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
     void* Allocate(unsigned int auiSize) const;
 
-    void* pHeap;
+    ScrapHeap* pHeap;
 };
 
 template <class T, class Alloc, int N>

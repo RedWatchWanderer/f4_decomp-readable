@@ -49,12 +49,13 @@ protected:
 };
 
 // src: RTTI
+class NiBlendTransformInterpolator;
 class NiMultiTargetTransformController : public NiInterpController {
 public:
     NiMultiTargetTransformController() : m_pkBlendInterps(0), m_ppkTargets(0), m_usNumInterps(0) {}
     static NiObject* CreateObject();
 
-    void* m_pkBlendInterps;  // src: reasoned (+0x48)
+    NiBlendTransformInterpolator* m_pkBlendInterps;  // src: reasoned (+0x48)
     void* m_ppkTargets;  // src: reasoned (+0x50)
     uint16_t m_usNumInterps;  // src: reasoned (+0x58)
     uint8_t unk05a;  // src: reasoned (not set by the constructor)

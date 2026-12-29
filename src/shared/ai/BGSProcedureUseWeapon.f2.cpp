@@ -32,11 +32,12 @@ struct TESObjectREFRVtable
     GetAngleZFn GetAngleZ;     // 0x0638
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
     TESObjectREFRVtable* vtable;        // 0x000
-    void* pSourceFiles;                 // 0x008
+    TESFileArray* pSourceFiles;                 // 0x008
     unsigned int iFormFlags;            // 0x010
     unsigned int iFormID;               // 0x014
     unsigned short sInGameFormFlags;    // 0x018

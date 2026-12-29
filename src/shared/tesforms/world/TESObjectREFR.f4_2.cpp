@@ -1313,9 +1313,10 @@ public:
 
 
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pData;
     uint32_t uiCapacity;
     uint32_t pad14;

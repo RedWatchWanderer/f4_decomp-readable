@@ -415,12 +415,13 @@ public:
   virtual ~IMovementSetStaticAvoider();
   virtual void UpdateAvoidance();
 };
+class IMovementControllerRegisterInterface;
 class MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent,
                                               public IMovementQueryStaticAvoider,
                                               public IMovementSetStaticAvoider {
 public:
   unsigned MyID;
-  void *pRegisterInterface;
+  IMovementControllerRegisterInterface* pRegisterInterface;
   char ErrorTracker[0x38];
   char AvoidNodes[0x38];
   BSTSmartPointer<BSPathingRequest> spRequest;

@@ -785,10 +785,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -980,9 +981,10 @@ struct NodeMap {
       : capacity(0), freeEntries(0), freeIndex(0), sentinel(BSTScatterTableKernel_deadbeef_CombatNavmeshSearchNode),
         entries(0) {}
 };
+class CombatNavmeshSearch;
 class CombatPathingGoalPolicyFindAttackLocation {
 public:
-  void *pRequest;
+  CombatNavmeshSearch* pRequest;
   char searchState[0x20];
   NiPointer<CombatAimController> spAimController;
   CombatRange OptimalRange, MaximumRange;
@@ -1013,7 +1015,7 @@ struct PathReference {
   }
 };
 struct CombatPathingSearchPolicy {
-  void *pState;
+  CombatNavmeshSearch* pState;
   CombatPathingSearchPolicy() : pState(0) {}
 };
 class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy {
@@ -1055,10 +1057,11 @@ template <class T> struct CombatFlagsT {
 extern CombatPath *CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindAttackLocation(Actor *, const PathRequest &,
                                  const CombatPathDestinationLocation &,
                                  CombatFlagsT<__int64>) throw();
+class CombatSuppressiveFireBehavior;
 class CombatBehaviorCoverRush {
 public:
   NiPointer<CombatPath> spPath;
-  void *spSuppressiveFireBehavior;
+  CombatSuppressiveFireBehavior* spSuppressiveFireBehavior;
   struct {
     float fStartTime, fTargetTime;
   } CheckPathTimer;
@@ -3009,6 +3012,7 @@ public:
 
 
 // src: PC_PDB_2019 BSPathingRequest  (bspathfinding/bspathingrequest.h)
+class IMovementParameters;
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
@@ -3020,7 +3024,7 @@ public:
     std::aligned_storage<0x10, 8>::type SearchParameters;        // +0x0b0
     std::aligned_storage<0x20, 8>::type ActorAttributes;         // +0x0c0
     std::aligned_storage<0x20, 8>::type ActorAvoidanceParameters;// +0x0e0
-    void* spDefaultParameters;                                   // +0x100
+    IMovementParameters* spDefaultParameters;                                   // +0x100
     std::aligned_storage<0x18, 8>::type MeanderSettings;         // +0x108
     std::aligned_storage<0x18, 8>::type OptionalStartArray;      // +0x120
     bool bShouldMotionCorrectStartIdle;                          // +0x138
@@ -3107,6 +3111,7 @@ inline CombatMathUtilities::HalfSpace::HalfSpace(const NiPoint3A& arNormal, cons
 }
 
 // src: PC_PDB_2019 CombatPathingRequest  (game/ai/combat/combatpathingrequest.h)
+class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest
 {
 public:
@@ -3122,7 +3127,7 @@ public:
     float fSearchRadius;                                         // +0x14c
     float fSearchDistance;                                       // +0x150
     NiPointer<CombatPathingSearchArea> spSearchArea;             // +0x158
-    void* spUpdatingPath;                                        // +0x160
+    BSPathingSolution* spUpdatingPath;                                        // +0x160
 };
 
 // src: PC_PDB_2019 CombatPath  (game/ai/combat/combatpath.h)

@@ -1155,6 +1155,7 @@ public:
 };
 
 // src: RTTI (??_7BSPathingLOSGrid@@6B@)
+class BSNavmeshInfo;
 class BSPathingLOSGrid
 {
 public:
@@ -1169,7 +1170,7 @@ public:
     }
 
     LocalBSTArray<uint32_t> cells;     // 0x08
-    void* extra;                            // 0x20
+    BSNavmeshInfo* extra;                            // 0x20
 };
 
 class GridSource;
@@ -1799,13 +1800,14 @@ struct BSTSmartPointer {
 };
 
 // A grid of line-of-sight cells over a navmesh.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class BSNavmeshInfo;
 class BSPathingLOSGrid {
 public:
     BSPathingLOSGrid(BSTSmartPointer& navmesh);
 
     virtual ~BSPathingLOSGrid();
     BSTArray cells;
-    void* navmesh;
+    BSNavmeshInfo* navmesh;
     // BSPathingLOSGrid::Setup  // src: modding community (Buffout 4 PDB)
     void Setup(BSTSmartPointer& navmesh);
 };
@@ -1922,6 +1924,7 @@ struct BSTArray {
 };
 
 // One cell of a pathing line-of-sight grid.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class BSNavmeshInfo;
 class BSPathingLOSGridCell {
 public:
     BSPathingLOSGridCell();
@@ -1929,7 +1932,7 @@ public:
     virtual ~BSPathingLOSGridCell();
     bool loaded;
     BSTArray navmeshes;
-    void* cover;
+    BSNavmeshInfo* cover;
     int32_t index;
 };
 

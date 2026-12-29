@@ -802,6 +802,7 @@ public:
 extern const BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;   // the invalid reference handle
 
 // src: PC_PDB_2019 (CachedRaycastData: the reference at 0x08, its physics world at 0x10, its collision group at 0x18)
+class bhkWorld;
 class CachedRaycastData
 {
 public:

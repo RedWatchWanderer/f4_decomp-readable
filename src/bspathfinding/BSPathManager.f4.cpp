@@ -1184,6 +1184,7 @@ template <class T> inline T *allocatePathObject() {
                           sizeof(T), 0, false);
   return p ? new (p) T : 0;
 }
+class BSActorPathingMessageQueue;
 class PathingTaskData {
 public:
   unsigned refCount;
@@ -1192,7 +1193,7 @@ public:
   BSSpinLock RayCastLock;
   BSTArray<BSRayCastPathRequest *> RayCastRequests;
   BSTArray<BSRayCastPath *> RayCastPaths;
-  void *spMessageQueue;
+  BSActorPathingMessageQueue* spMessageQueue;
   bool bWaitingForRayCasts, bWaitingForHavokPath, bRunning, bYielding;
   RAYCASTPATH_RESULT GetRayCastPath(const BSPathingLocation &,
                                     const BSPathingLocation &,
@@ -1322,6 +1323,7 @@ template <class T> inline T *allocatePathObject() {
                           sizeof(T), 0, false);
   return p ? new (p) T : 0;
 }
+class BSActorPathingMessageQueue;
 class PathingTaskData {
 public:
   unsigned refCount;
@@ -1330,7 +1332,7 @@ public:
   BSSpinLock RayCastLock;
   BSTArray<BSRayCastPathRequest *> RayCastRequests;
   BSTArray<BSRayCastPath *> RayCastPaths;
-  void *spMessageQueue;
+  BSActorPathingMessageQueue* spMessageQueue;
   bool bWaitingForRayCasts, bWaitingForHavokPath, bRunning, bYielding;
   RAYCASTPATH_RESULT
   GetRayCastPathToNavmesh(const BSScrapArray<BSNavmeshEdgeLocation> &,
@@ -1929,6 +1931,7 @@ public:
     RequestScatterTable kTable;
 };
 
+class PathingTaskData;
 class PathManagerImpl {
 public:
     enum PATH_MANAGER_STATE {
@@ -1947,7 +1950,7 @@ public:
     Unk40 Server;
     void* unk40;
     void* unk48;
-    void* Server_pHead;
+    PathingTaskData* Server_pHead;
     void* Server_ppTail;
     void* Server_HaveWork_hEvent;
     void* Server_WorkComplete_hEvent;
@@ -3541,11 +3544,12 @@ void PathManagerImpl::ProcessTaskletMessages()
 namespace ns_BSTObjectArena_dtor_PathingTaskData {
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
 // Its base: holds the scrap heap.  src: PC_PDB_2019 (class name)
+class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
     // BSTObjectArenaScrapAllocBase::~BSTObjectArenaScrapAllocBase  // src: PC_PDB_2019 0x141b13890
     ~BSTObjectArenaScrapAllocBase();
 
-    void* heap;  // src: reasoned (8 bytes before the arena's fields)
+    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
 };
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {

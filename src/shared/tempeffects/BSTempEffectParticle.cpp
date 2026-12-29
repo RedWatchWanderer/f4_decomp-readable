@@ -345,7 +345,7 @@ public:
 
     IOTask* next;
     IOTask* previous;
-    void* owner;
+    IOTask* owner;
     uint64_t key;
     uint64_t queueTime;
     long refCount;
@@ -1186,12 +1186,16 @@ struct Object7
     }
 };
 
+class BGSParticleObjectCloneTask;
+class NiNode;
+class BGSImpactData;
+class BGSDecalEmitter;
 struct BSTempEffectParticle
 {
     void* m0;
     uint8_t pad8[0x28];
-    void* spParticleObject_m_pObject;
-    void* spCloneTask_m_pObject;
+    NiAVObject* spParticleObject_m_pObject;
+    BGSParticleObjectCloneTask* spCloneTask_m_pObject;
     void* ModelHandle_pEntry;
     void* spParentNode_m_pObject;
     float m50[4];
@@ -1201,12 +1205,12 @@ struct BSTempEffectParticle
     float fScale;
     unsigned int uiFlags;
     uint8_t pad94[0x4];
-    void* spFollowObject_m_pObject;
+    NiAVObject* spFollowObject_m_pObject;
     unsigned char ma0;
     uint8_t pada1[0x3b];
     int kFollowOffset_m_fScale;
-    void* pDecalImpactData;
-    void* pDecalEmitter;
+    BGSImpactData* pDecalImpactData;
+    BGSDecalEmitter* pDecalEmitter;
     unsigned int Sound1_iSoundID;
     unsigned short mf4;
     uint8_t padf6[0x2];

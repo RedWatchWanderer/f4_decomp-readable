@@ -276,13 +276,14 @@ bool BGSProcedureForceGreet_ValidateExecState(void* context, Object* object)
 // @f4 0x1406e0e00
 namespace ns_BGSProcedureForceGreet_InitExecState {
 
+class AIProcess;
 class Actor
 {
 public:
     uint8_t unk00[0x20];
     BSHandleRefObject handleRef; // 0x20
     uint8_t pDialogueExecState[0x300 - 0x30];
-    void* currentProcess; // 0x300
+    AIProcess* currentProcess; // 0x300
 };
 
 template <class T>

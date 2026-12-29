@@ -80,6 +80,8 @@ namespace ns_hkbComputeWorldFromModelModifier_ctor_hkFinishLoadedObjectFlag {
 
 
 // A behavior graph node. Only the layout and the constructor are needed here.
+class hkbVariableBindingSet;
+class hkbNodeInfo;
 class hkbNode
 {
 public:
@@ -89,7 +91,7 @@ public:
 
     int    m_unk08;
     int    m_unk0C;
-    void*  m_unk10;
+    hkbVariableBindingSet*  m_unk10;
     void*  m_unk18;
     int    m_unk20;
     int    m_unk24;
@@ -102,7 +104,7 @@ public:
     char   m_unk42;
     char   m_nodeType;   // 0x43
     int    m_unk44;
-    void*  m_unk48;
+    hkbNodeInfo*  m_unk48;
 };
 
 // A behavior modifier (hkbNode plus the enable flag).

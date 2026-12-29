@@ -74,8 +74,9 @@ class QueuedReference : public QueuedFile {
     char referenceData[0x2f0];
 };
 class QueuedTree : public QueuedReference {};
+class QueuedHead;
 class QueuedCharacter : public QueuedReference {
-    void *characterData;
+    QueuedHead* characterData;
 };
 class QueuedPlayer : public QueuedCharacter {
     void *playerData;

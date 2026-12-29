@@ -80,14 +80,16 @@ public:
 };
 
 struct VisibleActorArray : BSTArrayHeapAllocator, BSTArrayBase {};
+class HWND__;
+class HINSTANCE__;
 class Main {
 public:
     virtual ~Main();
     VisibleActorArray sortedVisibleHighActorsA;
     unsigned uiLocalMapRenderDelay;
     bool bQuitGame, bResetGame, bFullReset, bGameActive, bOnIdle, bReloadContent, bFreezeTime, bFreezeNextFrame;
-    void* hWnd;
-    void* hInstance;
+    HWND__* hWnd;
+    HINSTANCE__* hInstance;
     unsigned iThreadID;
 };
 extern Main* appMain;

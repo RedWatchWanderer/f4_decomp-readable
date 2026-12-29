@@ -52,6 +52,7 @@ public:
     }
 };
 
+class NiTexture;
 class ImageSpaceTexture
 {
 public:
@@ -62,7 +63,7 @@ public:
     }
 
     bool bAcquiredTarget;
-    void* pTexture;
+    NiTexture* pTexture;
     int iRenderTarget;
     int iDepthTarget;
     int iStencilTarget;

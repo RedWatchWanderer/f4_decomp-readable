@@ -195,6 +195,7 @@ struct hkArray
 };
 
 // src: PC_PDB_2019 0x142016a60 (Havok/Animation/Animation/Animation/Compressed/hkaPredictiveCompressedAnimation.cpp)
+class hkaSkeleton;
 class hkaPredictiveCompressedAnimation
 {
 public:
@@ -217,7 +218,7 @@ public:
     int m_numFrames;                     // 0xa4
     int m_firstFloatBlockScaleAndOffsetIndex;   // 0xa8
     int unkAC;                           // 0xac
-    const void* m_pSkeleton;             // 0xb0
+    const hkaSkeleton* m_pSkeleton;             // 0xb0
     int m_maxCompressedBytesPerFrame;    // 0xb8
 };
 

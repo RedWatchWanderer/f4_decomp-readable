@@ -526,10 +526,11 @@ struct SCRIPT_FUNCTION {
     const char* pFunctionName;
 };
 
+class ScriptLocals;
 class ScriptRunner {
 public:
     uint8_t unk00[0x10];
-    void* m_currentVars;
+    ScriptLocals* m_currentVars;
 
 protected:
     bool EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, unsigned int& auiDataOffset, int& aiLineSize, TESObjectREFR** appRefObject);
@@ -846,7 +847,7 @@ public:
     uint64_t m_currentObject;
     uint64_t m_currentVars;
     uint64_t m_global;
-    void* active;
+    Script* active;
     uint32_t m_error;
     uint32_t m_expError;
     uint32_t m_ifNested;

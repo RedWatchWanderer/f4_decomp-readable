@@ -115,6 +115,9 @@ void TESObjectREFR_Events_RegisterForLocationCleared(BSTEventSink<TESLocationCle
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefrHandle;
 
 // A reference.  src: PC_PDB_2019 class layouts (TESForm 0x20, the reference counter at 0x20, data at 0xc0, size 0x110)
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -127,9 +130,9 @@ public:
     BSTEventSource<ActorValueEvents::ActorValueChangedEvent> avEventSource;   // 0x60
     TESObjectCELL* pParentCell;   // 0xB8
     OBJ_REFR data;   // 0xC0
-    void* pLoadedData;   // 0xF0
-    void* pInventoryList;   // 0xF8
-    void* spExtraList;   // 0x100
+    LOADED_REF_DATA* pLoadedData;   // 0xF0
+    BGSInventoryList* pInventoryList;   // 0xF8
+    ExtraDataList* spExtraList;   // 0x100
     unsigned short usRefScale;   // 0x108
     unsigned char eModelState;   // 0x10A
     bool bPredestroyed;   // 0x10B
@@ -218,7 +221,7 @@ private:
     friend class PipboyMapData;
 
     void* unk008;   // 0x008
-    void* pParentValue;   // 0x010
+    PipboyValue* pParentValue;   // 0x010
     void* unk018;   // 0x018
     void* unk020;   // 0x020
     void* unk028;   // 0x028
@@ -246,7 +249,7 @@ public:
     PipboyArray(PipboyValue* apParent);
 
     void* unk008;   // 0x008
-    void* pParentValue;   // 0x010
+    PipboyValue* pParentValue;   // 0x010
     void* Elements_pBuffer;   // 0x018
     void* unk020;   // 0x020
     void* unk028;   // 0x028
@@ -492,11 +495,25 @@ private:
 };
 
 // The player
+class TESFileArray;
+class TESBoundObject;
+class TESForm;
+class AIProcess;
+class ActorMover;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class CastPowerItem;
+class TESRace;
+class Perks;
+class BipedAnim;
 class PlayerCharacter
 {
 public:
     void* unk000;   // 0x000
-    void* SourceFiles_pArray;   // 0x008
+    TESFileArray* SourceFiles_pArray;   // 0x008
     void* unk010;   // 0x010
     void* unk018;   // 0x018
     void* unk020;   // 0x020
@@ -518,16 +535,16 @@ public:
     void* unk0A0;   // 0x0A0
     void* unk0A8;   // 0x0A8
     void* unk0B0;   // 0x0B0
-    void* pParentCell;   // 0x0B8
+    TESObjectCELL* pParentCell;   // 0x0B8
     void* unk0C0;   // 0x0C0
     void* unk0C8;   // 0x0C8
     void* unk0D0;   // 0x0D0
     void* unk0D8;   // 0x0D8
-    void* data_pObjectReference;   // 0x0E0
+    TESBoundObject* data_pObjectReference;   // 0x0E0
     void* unk0E8;   // 0x0E8
-    void* pLoadedData;   // 0x0F0
-    void* pInventoryList;   // 0x0F8
-    void* spExtraList_pPtr;   // 0x100
+    LOADED_REF_DATA* pLoadedData;   // 0x0F0
+    BGSInventoryList* pInventoryList;   // 0x0F8
+    ExtraDataList* spExtraList_pPtr;   // 0x100
     void* unk108;   // 0x108
     void* unk110;   // 0x110
     void* pPostUpdateDispelList;   // 0x118
@@ -589,15 +606,15 @@ public:
     void* unk2D8;   // 0x2D8
     void* unk2E0;   // 0x2E0
     void* unk2E8;   // 0x2E8
-    void* pEditorLocForm;   // 0x2F0
-    void* pEditorLocation;   // 0x2F8
-    void* pCurrentProcess;   // 0x300
-    void* pActorMover;   // 0x308
-    void* pSpeakingAnimArchType;   // 0x310
-    void* spMovementController_pPtr;   // 0x318
-    void* pInitialPackage;   // 0x320
-    void* pCombatController;   // 0x328
-    void* pVendorFaction;   // 0x330
+    TESForm* pEditorLocForm;   // 0x2F0
+    BGSLocation* pEditorLocation;   // 0x2F8
+    AIProcess* pCurrentProcess;   // 0x300
+    ActorMover* pActorMover;   // 0x308
+    BGSKeyword* pSpeakingAnimArchType;   // 0x310
+    MovementControllerNPC* spMovementController_pPtr;   // 0x318
+    TESPackage* pInitialPackage;   // 0x320
+    CombatController* pCombatController;   // 0x328
+    TESFaction* pVendorFaction;   // 0x330
     void* AVStorage_BaseValuesA_pBuffer;   // 0x338
     void* unk340;   // 0x340
     void* unk348;   // 0x348
@@ -605,7 +622,7 @@ public:
     void* unk358;   // 0x358
     void* unk360;   // 0x360
     void* unk368;   // 0x368
-    void* pExclusiveBranch;   // 0x370
+    BGSDialogueBranch* pExclusiveBranch;   // 0x370
     void* unk378;   // 0x378
     void* unk380;   // 0x380
     void* unk388;   // 0x388
@@ -624,11 +641,11 @@ public:
     void* unk3F0;   // 0x3F0
     void* unk3F8;   // 0x3F8
     void* unk400;   // 0x400
-    void* pCastPowerItems;   // 0x408
-    void* pSelectedPower;   // 0x410
-    void* pRace;   // 0x418
-    void* pPerks;   // 0x420
-    void* spBiped_pPtr;   // 0x428
+    CastPowerItem* pCastPowerItems;   // 0x408
+    TESForm* pSelectedPower;   // 0x410
+    TESRace* pRace;   // 0x418
+    Perks* pPerks;   // 0x420
+    BipedAnim* spBiped_pPtr;   // 0x428
     void* unk430;   // 0x430
     void* unk438;   // 0x438
     void* unk440;   // 0x440

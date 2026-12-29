@@ -53,13 +53,15 @@ extern "C" void Rumble_ModifyContinuous(unsigned rumbleId, float amount);
 extern "C" void LockpickingMenu_OnLockOpen(void* self);
 
 // src: PDB 1.10.155
+class NiControllerManager;
+class NiControllerSequence;
 struct LockpickingMenu
 {
     char pad0[0x58];
     unsigned int uiMenuFlags;
     char pad1[0xC4];
-    void* pLockAnimManager;
-    void* pLockIntroAnim;
+    NiControllerManager* pLockAnimManager;
+    NiControllerSequence* pLockIntroAnim;
     char pad2[0x58];
     float fPickAngle;
     float fLockAngle;
@@ -155,9 +157,10 @@ public:
 
 class NiControllerManager;
 
+class NiCamera;
 struct NiUpdateData {
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     uint32_t uiFlags;
     uint32_t uiFlags2;
     uint32_t uiCount;
@@ -786,6 +789,7 @@ protected:
 extern float fPickMaxAngle_uValue_str, LockpickingMenu_fPickHealth_S;
 extern float fprevAngleDelta;
 
+class NiNode;
 class LockpickingMenu : public GameMenuBase {
 public:
   NiMatrix3 OrigPickRotate;
@@ -796,7 +800,7 @@ public:
   NiControllerSequence *pPickIntroAnim, *pPickBendAnim, *pPickBreakAnim,
       *pCurrPickAnim, *pCurrLockAnim;
   void *hLockModel, *hPickModel;
-  void *spLockRoot;
+  NiNode* spLockRoot;
   float fCurrPickAnimElapsedSecs, fCurrLockAnimElapsedSecs, fPickAngle,
       fLockAngle, fLockDamagePickAngle, fPickBreakSecs;
   BSSoundHandle hPickTensionSound;
@@ -881,10 +885,11 @@ void XMScalarSinCos(float* pSin, float* pCos, float Value) {
 extern const __m128 DirectX_g_XMNegateZ, DirectX_g_XMIdentityR1;
 extern float DEG_TO_RAD_LockpickingMenu, fLockMaxAngle_uValue_str, fLockCenterOffset_uValue_str, fLockRotCenterOffsetX_uValue_str, fLockRotCenterOffsetZ_uValue_str;
 
+class NiCamera;
 class NiUpdateData {
 public:
   float fTime;
-  void *pCamera;
+  NiCamera* pCamera;
   unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
   NiUpdateData() : fTime(0.f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 };

@@ -77,6 +77,8 @@ public:
 
 
 // Partial declaration: only the fields up to the quest data, at their real offsets.
+class BGSLocation;
+class TESGlobal;
 class TESQuest {
 public:
     uint64_t uiUnknown00;                      // TESForm, meaning unknown
@@ -98,8 +100,8 @@ public:
     uint64_t uiAliasedLocMapB0;                // pAliasedLocMap, meaning unknown
     BSTArray<void*> hAliasedHandlesA;
     uint64_t uiAliasAccessLock;                // BSReadWriteLock, meaning unknown
-    void* pNonDormantLocation;                 // BGSLocation*
-    void* pQuestCompleteXPGlobal;              // TESGlobal*
+    BGSLocation* pNonDormantLocation;                 // BGSLocation*
+    TESGlobal* pQuestCompleteXPGlobal;              // TESGlobal*
     BSFixedString cSWFFile;
     QUEST_DATA data;
 };

@@ -208,11 +208,12 @@ public:
     Scale.x = scaleFactor;
   }
 };
+class NiCamera;
 struct NiUpdateData {
   NiUpdateData()
       : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
   float fTime;
-  void *pCamera;
+  NiCamera* pCamera;
   unsigned Flags, RenderObjects, FadeNodeDepth;
 };
 extern void NiAVObject_Update(NiAVObject *self, NiUpdateData &arData);

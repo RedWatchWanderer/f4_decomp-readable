@@ -153,10 +153,11 @@ public:
      return *this;
  }
 };
+class NiAVObject;
 struct ViewCasterData {
  unsigned int hActivatePickRef,hMagnetismRef,hTelekinesisPickRef,hDialoguePickRef;
- void* pAVObject;
- void* pShapeCastAVObject;
+ NiAVObject* pAVObject;
+ NiAVObject* pShapeCastAVObject;
  unsigned int uiCollisionGroup;
 };
 enum ACTOR_LIFE_STATE { LIFE_STATE_ALIVE = 0 };
@@ -623,6 +624,8 @@ public:
 
 
 // src: Havok (hknpCollisionQueryContext)
+class hknpCollisionQueryDispatcherBase;
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext
 {
     hknpCollisionQueryContext(hknpTriangleShape* queryTriangle, hknpTriangleShape* targetTriangle)
@@ -633,8 +636,8 @@ struct hknpCollisionQueryContext
 
     ~hknpCollisionQueryContext();
 
-    const void* m_dispatcher;                   // 00
-    const void* m_shapeTagCodec;                // 08
+    const hknpCollisionQueryDispatcherBase* m_dispatcher;                   // 00
+    const hknpShapeTagCodec* m_shapeTagCodec;                // 08
     hknpTriangleShape* m_queryTriangle;         // 10
     hknpTriangleShape* m_targetTriangle;        // 18
     hkBool32 m_externallyAllocatedTriangles;    // 20
@@ -662,6 +665,7 @@ struct hknpShapeKeyPath
 };
 
 // src: Havok (hknpShapeQueryInfo)
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo()
@@ -681,7 +685,7 @@ struct hknpShapeQueryInfo
     const hknpShape* m_parentShape;         // 10
     hknpShapeKeyPath m_shapeKeyPath;        // 18
     const hkTransformf* m_shapeToWorld;     // 20
-    const void* m_shapeAabb;                // 28
+    const hknpShapeKeyMask* m_shapeAabb;                // 28
     float m_shapeConvexRadius;              // 30
     hkUint32 m_shapeIsScaled;               // 34
     hkUint32 m_shapeScaleIsNonUniform;      // 38
@@ -690,6 +694,7 @@ struct hknpShapeQueryInfo
 };
 
 // src: PC_PDB_2019 (hknpShape, 0x30 bytes; virtual slots from its vtable)
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -721,7 +726,7 @@ public:
     hkUint8 m_dispatchType;             // 13
     float m_convexRadius;               // 14
     hkUint64 m_userData;                // 18
-    void* m_properties;                 // 20
+    hkRefCountedProperties* m_properties;                 // 20
 };
 
 // src: PC_PDB_2019 (hknpInplaceTriangleShape: a triangle shape built in a local buffer)

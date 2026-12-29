@@ -3182,6 +3182,7 @@ void BSGraphics::Renderer::ClearDepthStencil(ClearDepthStencilTarget aeClearFlag
 // @f4 0x141d0ba30
 namespace ns_BSGraphics_Renderer_CreateTriShape_NiStream {
 
+class NiSearchPath;
 class NiStream
 {
 public:
@@ -3194,7 +3195,7 @@ public:
     unsigned int m_uiNifFileVersion, m_uiNifFileUserDefinedVersion;
     char m_acFileName[260];
     bool m_bSaveLittleEndian, m_bSourceIsLittleEndian;
-    void* m_pkSearchPath;
+    NiSearchPath* m_pkSearchPath;
     unsigned char m_kObjects[32], m_kObjectSizes[32], m_kTopObjects[32], m_kFixedStrings[32];
     NiBinaryStream* m_pkIstr;
 };
@@ -9159,9 +9160,10 @@ bool Renderer::CreateStreamingTextureArraySlice(Texture* apTexture, const BSText
 
 // @f4 0x141d0ffc0
 namespace ns_BSGraphics_Renderer_AddTextureToArray {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;
@@ -15480,9 +15482,10 @@ extern "C" void BSGraphics_Renderer_DestroyCubeMapRenderTarget(Cls* self, uint32
 // @f4 0x141d15980
 namespace ns_BSGraphics_Renderer_SaveRenderTargetToFile {
 // Windows CRITICAL_SECTION (winnt.h layout; the SDK headers are not part of this build).
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;

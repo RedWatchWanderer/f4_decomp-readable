@@ -1885,13 +1885,15 @@ struct EffectCallback
     virtual float notify(void* first, void* second, void* third);
 };
 
+class MagicItem;
+class TESBoundObject;
 struct ActiveEffect
 {
     uint8_t pad00[0x48];
-    void* arg48;
+    MagicItem* arg48;
     EffectController* controller;
     EffectCallback* callback;
-    void* arg60;
+    TESBoundObject* arg60;
     char pad68[0x14];
     float magnitude;
 };
@@ -2284,9 +2286,10 @@ struct TBO_InstanceDataPtr
 };
 
 // src: PDB 1.10.155
+class TESForm;
 struct BGSObjectInstance
 {
-	void *pObject;                   // +0
+	TESForm* pObject;                   // +0
 	TBO_InstanceDataPtr spInstanceData; // +8
 };
 
@@ -2427,6 +2430,8 @@ extern BSFixedString FXPickEndBaseName;  // FXPickEndNode prefix
 
 class NiRTTI;
 class NiNode;
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject : public NiRefObject
 {
 public:
@@ -2435,8 +2440,8 @@ public:
     virtual const NiNode* IsNode() const;
 
     BSFixedString m_kName;
-    void* m_spControllers;
-    void* m_pExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_pExtra;
     NiNode* m_pkParent;
     NiTransform m_kLocal;
     NiTransform m_kWorld;
@@ -3695,9 +3700,10 @@ namespace BSContainer {
 
 class BGSInventoryItem;
 
+class TESBoundObject;
 class FindObjRefIDFunctor {
 public:
-    void* pTargetObject;
+    TESBoundObject* pTargetObject;
     uint32_t uiRefID;
     bool bFound;
 
@@ -3706,7 +3712,7 @@ public:
 
 struct ContainerObject {
     int32_t iCount;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct InventoryStack {
@@ -3805,11 +3811,14 @@ struct WeaponClassification
 };
 
 
+class TESForm;
+class TBO_InstanceData;
+class BGSEquipSlot;
 struct EquippedWeapon
 {
-    const void* object;
-    const void* instanceData;
-    const void* equippedData;
+    const TESForm* object;
+    const TBO_InstanceData* instanceData;
+    const BGSEquipSlot* equippedData;
     BGSEquipIndex equipIndex;
     unsigned stackID;
     const WeaponClassification* classification;
@@ -4530,9 +4539,10 @@ struct BSTArray_Add_ActorWantBlockChannel_Pointer {
     BSTArray_Add_ActorWantBlockChannel_Element* object;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     BSTArray_Add_ActorWantBlockChannel_Pointer* data;
     uint32_t capacity;
 };
@@ -4582,9 +4592,10 @@ struct ObjectPointer {
 };
 
 // Allocator that keeps its items in the scrap heap's block.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* heap;
+    ScrapHeap* heap;
     ObjectPointer* entries;
     uint32_t capacity;
 };
@@ -4833,9 +4844,10 @@ struct AnimationGraphDataChannel
 };
 
 // BSScrapArrayAllocator  // src: PDB 1.10.155
+class ScrapHeap;
 struct BSScrapArrayAllocator
 {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     AnimationGraphDataChannel** pBuffer;
     uint32_t uiAllocSize;
 };
@@ -5014,9 +5026,10 @@ uint32_t BSTArray_Add_ActorTurnDeltaChannel(ScrapArray<RefPointer>* array, RefCo
 // @f4 0x140dd01c0
 namespace ns_BSTArray_Add_ActorTurnDeltaSmoothedChannel {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
 };
 
 // One reference-counted engine object.  src: reasoned name
@@ -5185,10 +5198,11 @@ class Object : public Primary, public Secondary
 };
 
 // src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     Secondary** data; // 0x08
     uint32_t capacity;          // 0x10
 };
@@ -8124,17 +8138,20 @@ struct TESForm {
 
 
 // A form together with its instance data.  src: PDB 1.10.155
+class TBO_InstanceData;
 struct BGSObjectInstance {
     TESForm* pObject;      // +0x00
-    void* spInstanceData;  // +0x08
+    TBO_InstanceData* spInstanceData;  // +0x08
 };
 
 // One entry of an actor's equipped-item array.  src: PDB 1.10.155
+class BGSEquipSlot;
+class EquippedItemData;
 struct EquippedItem {
     BGSObjectInstance Item;     // +0x00
-    const void* pEquipSlot;     // +0x10
+    const BGSEquipSlot* pEquipSlot;     // +0x10
     BGSEquipIndex EquipIndex;   // +0x18
-    void* spData;               // +0x20
+    EquippedItemData* spData;               // +0x20
 };
 
 // Actor::PrecacheData::<lambda_95afeccb95e6927aee22534f2e0c0409>: the actor
@@ -10785,6 +10802,9 @@ class AIProcess;
 BSReadWriteLock* AIProcess_QKnowledgeLock(AIProcess* apProcess) throw();
 KnowledgeArray* AIProcess_QKnowledgeArray(AIProcess* apProcess) throw();
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess
 {
 public:
@@ -10792,9 +10812,9 @@ public:
     KnowledgeArray& QKnowledgeArray() { return *AIProcess_QKnowledgeArray(this); }
     template <class Functor> void ForEachActorKnowledge(Functor& arFunctor);
 
-    void* pMiddleLow;
-    void* pMiddleHigh;
-    void* pHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
+    HighProcessData* pHigh;
 };
 
 // src: PC_PDB_2019 0x140dd47f0
@@ -11906,6 +11926,8 @@ public:
 class NiRTTI;
 class NiNode;
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject
 {
 public:
@@ -11917,8 +11939,8 @@ public:
 
     unsigned int m_uiRefCount;   // 0x08
     BSFixedString m_kName;       // 0x10
-    void* m_spControllers;       // 0x18
-    void* m_pExtra;              // 0x20
+    NiTimeController* m_spControllers;       // 0x18
+    NiExtraDataContainer* m_pExtra;              // 0x20
     NiNode* m_pkParent;          // 0x28
     NiTransform m_kLocal;        // 0x30
     NiTransform m_kWorld;        // 0x70
@@ -12358,10 +12380,11 @@ struct InventoryItem
 extern "C" bool BGSInventoryItem_IsEquipped_uint(const void* apItem, unsigned int auiIndex);
 extern "C" unsigned int BGSInventoryItem_SumStackCounts(const InventoryItem* apItem);
 
+class TESBoundObject;
 struct ContainerObject
 {
     unsigned int uiCount;
-    void* pForm;
+    TESBoundObject* pForm;
 };
 
 enum ForEachResult
@@ -12715,11 +12738,12 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_56ca07aa(TESForm* form, E
 
 // @f4 0x140dd6a30
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_7ec0060f {
+class EnchantmentItem;
 class TESEnchantableForm
 {
 public:
     virtual void v0();
-    void* pFormEnchanting;      // 0x08
+    EnchantmentItem* pFormEnchanting;      // 0x08
 };
 
 struct ItemList
@@ -13417,13 +13441,16 @@ protected:
 };
 
 // src: PC_PDB_2019 (EquippedItem)
+class TBO_InstanceData;
+class BGSEquipSlot;
+class EquippedItemData;
 struct EquippedItem
 {
     TESForm* pObject;                  // 00 BGSObjectInstance::pObject
-    void* spInstanceData;              // 08 BGSObjectInstance::spInstanceData
-    const void* pEquipSlot;            // 10
+    TBO_InstanceData* spInstanceData;              // 08 BGSObjectInstance::spInstanceData
+    const BGSEquipSlot* pEquipSlot;            // 10
     BGSEquipIndex equipIndex;          // 18
-    void* spData;                      // 20
+    EquippedItemData* spData;                      // 20
 };
 
 // The lambda's captures: the actor losing its torches.
@@ -15853,10 +15880,11 @@ void BGSBodyPartData_ForEachPart_lambda_af75cfe1(uint64_t self, uint64_t arFunct
 namespace ns_BGSBodyPartData_ForEachPart_lambda_bc9255b1 {
 class HitData;
 
+class ActorValueInfo;
 class BGSBodyPart {
 public:
     unsigned char pad0[0x100];
-    void* Data_pActorValue;
+    ActorValueInfo* Data_pActorValue;
     unsigned char pad104[0xc];
     unsigned char Data_cFlags;
     unsigned char Data_cType;

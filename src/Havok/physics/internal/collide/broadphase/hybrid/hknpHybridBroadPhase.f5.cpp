@@ -73,13 +73,14 @@ struct __declspec( align( 16 ) ) hkAabb16
 
 
 // src: PDB 1.10.155
+class hknpShape;
 class hknpBody
 {
 public:
 	hkVector4f m_transform[4];                   // 0x00
 	unsigned int m_flags;                        // 0x40
 	unsigned int m_collisionFilterInfo;          // 0x44
-	const void* m_shape;                         // 0x48
+	const hknpShape* m_shape;                         // 0x48
 	hkAabb16 m_aabb;                             // 0x50
 	hknpBodyId m_id;                             // 0x60
 	hknpBodyId m_nextAttachedBodyId;             // 0x64

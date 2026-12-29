@@ -173,7 +173,7 @@ namespace BSRandom { float Float(float afMin, float afMax); }
 class BGSObjectInstance
 {
 public:
-    void* pObject;
+    TESForm* pObject;
     BGSObjectInstance& operator=(const BGSObjectInstance& arOther);
 };
 
@@ -402,6 +402,7 @@ struct DestructibleObjectStage
     BSFixedString kAnimationEvent;
 };
 
+class QueuedFile;
 struct DestructibleObjectData
 {
     unsigned int uiMaxHealth;
@@ -411,7 +412,7 @@ struct DestructibleObjectData
     unsigned char unknown010[8];
     unsigned int iReplacementModelRefCount;
     unsigned int unknown01c;
-    void* spPreloadedReplacementModels_m_pObject;
+    QueuedFile* spPreloadedReplacementModels_m_pObject;
 };
 
 class MagicItem;

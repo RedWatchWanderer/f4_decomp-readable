@@ -268,11 +268,12 @@ protected:
     void ExpandBuffer(uint32_t auiNewSize);
 };
 
+class TESForm;
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {
 public:
     uint64_t Header0;
     uint64_t Header1;
-    void* pForm;
+    TESForm* pForm;
 };
 
 class AITimer {
@@ -304,10 +305,11 @@ public:
     }
 };
 
+class TBO_InstanceData;
 class BGSObjectInstance {
 public:
-    void* pObject;
-    void* pInstanceData;
+    TESForm* pObject;
+    TBO_InstanceData* pInstanceData;
 
     void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 };
@@ -1622,9 +1624,10 @@ uint32_t BSTArray_Add_CombatBehaviorContextMelee(PointerArray* array, void* valu
 namespace ns_BSTArray_Add_BSTTuple_CombatAttackData {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 
@@ -5211,6 +5214,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -5221,7 +5225,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };

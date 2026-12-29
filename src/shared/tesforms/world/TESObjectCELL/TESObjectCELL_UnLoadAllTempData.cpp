@@ -346,6 +346,7 @@ struct DelayUnload {
     return Continue;
   }
 };
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm {
 public:
   char cellHeader[0x40 - sizeof(TESForm)];
@@ -353,7 +354,7 @@ public:
   unsigned short sCellGameFlags;
   unsigned char cCellState;
   BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
-  void *pCellData;
+  INTERIOR_DATA* pCellData;
   TESObjectLAND *pCellLand;
   float fWaterHeight;
   NavMeshArray *pNavMeshes;

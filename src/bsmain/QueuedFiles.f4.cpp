@@ -103,6 +103,7 @@ public:
 };
 
 // src: PDB 1.10.155
+class QueuedChildren;
 class QueuedFile : public IOTask
 {
 public:
@@ -115,7 +116,7 @@ protected:
 public:
     MEM_CONTEXT eContext;
     NiPointer<QueuedFile> spParent;
-    void* pChildren;
+    QueuedChildren* pChildren;
     volatile unsigned int uiState;
 };
 

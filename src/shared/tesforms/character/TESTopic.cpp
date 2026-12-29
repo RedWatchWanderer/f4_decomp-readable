@@ -1230,19 +1230,21 @@ struct TESFormMethods {
     void* precedingMethods[0x4c];
     TESCondition* (*GetConditions)(const TESQuest*);
 };
+class TESFileArray;
 class TESForm {
 public:
     TESFormMethods* methods;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned iFormFlags;
     bool IsDeleted() const { return (iFormFlags & 0x20) != 0; }
 };
+class QueuedPromoteQuestTask;
 class TESQuest : public TESForm {
     char questState[0xdc];
 public:
     unsigned short flags;
     char runningState[0x1da];
-    void* spPromoteTask;
+    QueuedPromoteQuestTask* spPromoteTask;
     bool IsEnabled() const { return (flags & 1) != 0; }
     bool IsStopping() const { return (flags & 0x80) != 0; }
     bool IsRunning() const { return IsEnabled() && !IsStopping() && !spPromoteTask; }
@@ -1255,13 +1257,15 @@ struct ConditionCheckParams {
 };
 class DialogueItem;
 struct DIALOGUE_DATA { unsigned char flags, category; unsigned short subtype; };
+class BGSDialogueBranch;
+class BGSKeyword;
 class TESTopic : public TESForm {
     char topicState[0x18];
     DIALOGUE_DATA m_Data;
     unsigned m_uiPriorityAndJournalIndex;
-    void* pOwnerBranch;
+    BGSDialogueBranch* pOwnerBranch;
     TESQuest* pOwnerQuest;
-    void* pSubtypeKeyword;
+    BGSKeyword* pSubtypeKeyword;
     TESTopicInfo** pTopicInfosA;
     void* pInfoTree;
 public:

@@ -29,12 +29,13 @@ public:
 };
 
 // The sounds of a region.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class BGSMusicType;
 class TESRegionDataSound : public TESRegionData {
 public:
     TESRegionDataSound();
 
     ~TESRegionDataSound();
-    void* music;
+    BGSMusicType* music;
     BSTArray sounds;
 };
 

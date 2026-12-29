@@ -45,8 +45,8 @@ class hkbHandle : public hkReferencedObject
 {
 public:
     void* m_frame;
-    void* m_rigidBody;
-    void* m_character;
+    hkReferencedObject* m_rigidBody;
+    hkbCharacter* m_character;
     hkInt16 m_animationBoneIndex;
 };
 

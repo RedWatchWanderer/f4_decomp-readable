@@ -4707,12 +4707,14 @@ public:
     uint32_t uiHandle;
 };
 
+class TESForm;
+class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
     BGSObjectInstance(const BGSObjectInstance& aRhs);
-    void* pObject;
-    void* spInstanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 
@@ -4824,6 +4826,7 @@ template <class T> class CombatBehaviorContext : public CombatStaticBlackboard<C
 {
 };
 
+class CombatPath;
 class CombatBehaviorContextAcquireObject : public CombatBehaviorContext<CombatBehaviorContextAcquireObject>
 {
 public:
@@ -4840,7 +4843,7 @@ public:
     NiPoint3 kBestLocation;            // +0x4c
     float fBestScore;                  // +0x58
     unsigned int pad5c;
-    void* pTimer;                      // +0x60
+    CombatPath* pTimer;                      // +0x60
 };
 
 CombatBehaviorContextAcquireObject::CombatBehaviorContextAcquireObject()
@@ -7743,6 +7746,7 @@ struct CombatBehaviorOwner {
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -7753,7 +7757,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
     uint8_t pad14c[0xC];

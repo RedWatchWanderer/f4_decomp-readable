@@ -355,11 +355,12 @@ public:
     T* m_pObject;
 };
 
+class NiCamera;
 struct NiUpdateData
 {
     NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiUnk18(0) {}
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     uint64_t uiFlags;
     uint32_t uiUnk18;
 };

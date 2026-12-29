@@ -289,12 +289,13 @@ public:
 };
 
 // src: CommonLibF4 TESCondition.h
+class TESConditionItem;
 class TESCondition
 {
 public:
     void LoadCompact(TESFile* file);   // reads the conditions from the file
 
-    void* head;
+    TESConditionItem* head;
 };
 
 // src: RTTI (BGSProcedureTreeConditionalItem)
@@ -394,10 +395,11 @@ extern "C" void* BGSProcedureTreeConditionalItem_vftable;
 extern "C" void* IProcedureTreeItem_vftable;
 extern "C" void TESCondition_dtor(void* self);
 
+class IProcedure;
 struct BGSProcedureTreeProcedure {
     void* vtable;
     uint64_t Condition_pHead;
-    void* pProcedure;
+    IProcedure* pProcedure;
 };
 
 extern "C" void BGSProcedureTreeProcedure_dtor(BGSProcedureTreeProcedure* self)
@@ -597,12 +599,13 @@ public:
 };
 
 // src: PC_PDB_2019
+class TESConditionItem;
 class TESCondition
 {
 public:
     void LoadCompact(TESFile* apFile);
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 // src: symbol map (IProcedure; vtable slots from the code)
@@ -1668,9 +1671,10 @@ public:
     virtual bool ValidateExecState(const IProcedureTreeExecState& arState) const;
 };
 
+class TESConditionItem;
 class BGSProcedureTreeConditionalItem : public IProcedureTreeItem {
 public:
-    void* pConditionsUnknown08;
+    TESConditionItem* pConditionsUnknown08;
 };
 
 class BGSProcedureTreeBranch : public BGSProcedureTreeConditionalItem {
@@ -1948,6 +1952,7 @@ struct BGSProcessParams
 };
 
 // stand-in: what a condition is evaluated on
+class BGSPackageDataList;
 struct ConditionCheckParams
 {
     // src: symbol map (ConditionCheckParams::ConditionCheckParams); out of line
@@ -1956,18 +1961,19 @@ struct ConditionCheckParams
 
     Actor* pSubject;                    // 00
     uint8_t pad08[0x20 - 0x08];
-    void* pActor;                       // 20
+    Actor* pActor;                       // 20
     void* pTarget;                      // 28
     uint8_t pad30[0x70 - 0x30];
 };
 
 // src: PC_PDB_2019 (TESCondition)
+class TESConditionItem;
 class TESCondition
 {
 public:
     bool IsTrue(ConditionCheckParams& arParams) const;
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 class BGSProcessContext;
@@ -2335,11 +2341,12 @@ public:
     TESForm* form;
 };
 
+class TESQuest;
 class BGSProcessParams
 {
 public:
     Actor* actor;
-    void* package;
+    TESQuest* package;
     void* target;
     BGSProcedure* procedure;
     void* procedureData;
@@ -2348,15 +2355,18 @@ public:
     bool reevaluate;
 };
 
+class TESObjectREFR;
+class BGSStoryEvent;
+class BGSPackageDataList;
 struct ConditionCheckParams
 {
     void InitFromForm(const TESForm* form);
 
     void* actionRef;
-    void* targetRef;
-    void* quest;
-    void* form;
-    void* subject;
+    TESObjectREFR* targetRef;
+    TESQuest* quest;
+    BGSStoryEvent* form;
+    Actor* subject;
     void* target;
     void* extraData[6];
     uint32_t flags;
@@ -2365,12 +2375,13 @@ struct ConditionCheckParams
 
 void ConditionCheckParams_ctor_TESCondition(ConditionCheckParams* params);
 
+class TESConditionItem;
 class TESCondition
 {
 public:
     bool IsTrue(ConditionCheckParams& params) const;
 
-    void* head;
+    TESConditionItem* head;
 };
 
 class IProcedureTreeExecState
@@ -2758,6 +2769,7 @@ public:
 };
 
 // What a procedure tree evaluates its conditions with.
+class BGSPackageDataList;
 struct ConditionCheckParams
 {
     ConditionCheckParams();
@@ -2770,12 +2782,13 @@ struct ConditionCheckParams
     char pad30[0x70 - 0x30];
 };
 
+class TESConditionItem;
 class TESCondition
 {
 public:
     bool IsTrue(ConditionCheckParams& arParams) const;
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 // The data a package run shares with every procedure in its tree.
@@ -3477,6 +3490,7 @@ struct BGSProcessParams
 };
 
 // stand-in: what a condition is evaluated on
+class BGSPackageDataList;
 struct ConditionCheckParams
 {
     // src: symbol map (ConditionCheckParams::ConditionCheckParams); out of line
@@ -3485,18 +3499,19 @@ struct ConditionCheckParams
 
     Actor* pSubject;                    // 00
     uint8_t pad08[0x20 - 0x08];
-    void* pActor;                       // 20
+    Actor* pActor;                       // 20
     void* pTarget;                      // 28
     uint8_t pad30[0x70 - 0x30];
 };
 
 // src: PC_PDB_2019 (TESCondition)
+class TESConditionItem;
 class TESCondition
 {
 public:
     bool IsTrue(ConditionCheckParams& arParams) const;
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 class BGSProcessContext;
@@ -4004,10 +4019,11 @@ struct Package
     virtual bool unk080();
 };
 
+class TESPackage;
 struct ActorPackage
 {
     uint64_t unk00;
-    void* pPackage;
+    TESPackage* pPackage;
     uint64_t pData;
     uint64_t unk18;
     uint32_t fPackageStartTime;

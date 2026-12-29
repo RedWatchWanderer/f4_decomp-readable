@@ -80,13 +80,14 @@ public:
     uint8_t m_boneIndices[0x10];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
     HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 // Havok's ring-buffer queue.  src: modding community (Buffout 4 PDB)
@@ -251,13 +252,14 @@ public:
     uint8_t m_boneIndices[0x10];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
     HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 // Havok's ring-buffer queue.  src: modding community (Buffout 4 PDB)
@@ -747,6 +749,7 @@ public:
     hkBool m_isActive;
 };
 
+class hkbGeneratorOutput;
 class hkbCharacter
 {
 public:
@@ -756,7 +759,7 @@ public:
     __forceinline hkbAttachmentManager* attOrNull() const { if (m_world == 0) return 0; return m_world->getAttachmentManager(); }
 
     char m_pad0[0x30];
-    void* m_generatorOutput;
+    hkbGeneratorOutput* m_generatorOutput;
     char m_pad1[0x80 - 0x38];
     hkbBehaviorGraph* m_behaviorGraph;
     char m_pad2[0xa0 - 0x88];
@@ -888,6 +891,21 @@ public:
     unsigned char m_padding0C_10[0x10 - 0x0c];
 };
 
+class hkbGeneratorOutput;
+class hkbRagdollDriver;
+class hkbRagdollInterface;
+class hkbCharacterControllerDriver;
+class hkbFootIkDriver;
+class hkbHandIkDriver;
+class hkbDockingDriver;
+class hkbCharacterSetup;
+class hkbBehaviorGraph;
+class hkbProjectData;
+class hkbAnimationBindingSet;
+class hkbSpatialQueryInterface;
+class hkbWorld;
+class hkbEventQueue;
+class hkbProjectAssetManager;
 class hkbCharacter : public hkReferencedObject
 {
 public:
@@ -898,25 +916,25 @@ public:
     unsigned long long m_userData;
     short m_currentLod;
     short m_numTracksInLod;
-    void* m_generatorOutput;
+    hkbGeneratorOutput* m_generatorOutput;
     hkStringPtr m_name;
-    void* m_ragdollDriver;
-    void* m_ragdollInterface;
-    void* m_characterControllerDriver;
-    void* m_footIkDriver;
-    void* m_handIkDriver;
-    void* m_dockingDriver;
-    void* m_aiControlDriver;
-    void* m_setup;
-    void* m_behaviorGraph;
-    void* m_projectData;
-    void* m_animationBindingSet;
-    void* m_spatialQueryInterface;
-    void* m_world;
+    hkbRagdollDriver* m_ragdollDriver;
+    hkbRagdollInterface* m_ragdollInterface;
+    hkbCharacterControllerDriver* m_characterControllerDriver;
+    hkbFootIkDriver* m_footIkDriver;
+    hkbHandIkDriver* m_handIkDriver;
+    hkbDockingDriver* m_dockingDriver;
+    hkReferencedObject* m_aiControlDriver;
+    hkbCharacterSetup* m_setup;
+    hkbBehaviorGraph* m_behaviorGraph;
+    hkbProjectData* m_projectData;
+    hkbAnimationBindingSet* m_animationBindingSet;
+    hkbSpatialQueryInterface* m_spatialQueryInterface;
+    hkbWorld* m_world;
     hkArray<void*> m_boneAttachments;
-    void* m_eventQueue;
+    hkbEventQueue* m_eventQueue;
     void* m_characterLuaState;
-    void* m_assetManager;
+    hkbProjectAssetManager* m_assetManager;
     int m_capabilities;
     int m_effectiveCapabilities;
 };

@@ -204,6 +204,13 @@ struct ShadowGeometryList {
 };
 
 // src: RTTI (.?AVBSShadowFrustumLight@@); fields from this function
+class NiLight;
+class BSPortalGraph;
+class BSCullingProcess;
+class BSGeometry;
+class NiCamera;
+class NiTexture;
+class BSLensFlareRenderData;
 class BSShadowFrustumLight {
 public:
     virtual ~BSShadowFrustumLight();
@@ -230,7 +237,7 @@ public:
     void* fSpotParam;
     void* unk0A8;
     void* unk0B0;
-    void* spLight_m_pObject;
+    NiLight* spLight_m_pObject;
     void* lFadeNodeList_m_pkHead;
     void* lFadeNodeList_m_pkTail;
     void* unk0D0;
@@ -246,17 +253,17 @@ public:
     void* kProcessedNodes_pBuffer;
     void* unk128;
     void* unk130;
-    void* pPortalGraph;
-    void* pCullingProcess;
-    void* spGeometry_m_pObject;
-    void* spCamera_m_pObject;
-    void* spGoboTexture_m_pObject;
+    BSPortalGraph* pPortalGraph;
+    BSCullingProcess* pCullingProcess;
+    BSGeometry* spGeometry_m_pObject;
+    NiCamera* spCamera_m_pObject;
+    NiTexture* spGoboTexture_m_pObject;
     void* unk160;
     void* unk168;
     void* unk170;
     void* unk178;
     void* unk180;
-    void* pLensFlare;
+    BSLensFlareRenderData* pLensFlare;
     void* unk190;
     ShadowCullingProcess* culling;  // 198
     void* unk1A0;
@@ -415,13 +422,14 @@ public:
 };
 
 // src: RTTI
+class BSFadeNode;
 class BSShadowFrustumLight : public BSShadowLight
 {
 public:
     virtual void SetLight(NiLight* apLight);
     float fNearClip;
     float fFarClip;
-    void* pFocusObject;
+    BSFadeNode* pFocusObject;
 };
 
 // src: PC_PDB_2019 0x1428d96a0

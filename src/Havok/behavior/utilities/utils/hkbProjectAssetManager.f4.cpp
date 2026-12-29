@@ -213,12 +213,13 @@ struct hkbCharacterData {
   hkbCharacterStringData *m_stringData;
 };
 
+class hkaSkeletonMapper;
 class hkbCharacterSetup : public hkReferencedObject {
 public:
   char m_pad[0x10];
   hkaSkeleton *m_skeleton;
-  void *m_ragdollToAnimationSkeletonMapper;
-  void *m_animationToRagdollSkeletonMapper;
+  hkaSkeletonMapper* m_ragdollToAnimationSkeletonMapper;
+  hkaSkeletonMapper* m_animationToRagdollSkeletonMapper;
   char m_pad2[0x40 - 0x38];
   hkbCharacterData *m_data;
 };
@@ -630,6 +631,7 @@ public:
                                  hkArray<hkBool, hkContainerHeapAllocator> *bindingIndicesUpdated) throw();
 };
 
+class hkbPhysicsInterface;
 class hkbProjectAssetManager {
 public:
   struct CharacterInfo {
@@ -659,7 +661,7 @@ private:
   char m_characterInfos[0x18];
   hkPointerMap<const hkbAnimationBindingSet *, AnimationBindingSetInfo *> m_animationBindingSetInfos;
   hkbAssetLoader *m_behaviorAssetLoader;
-  void *m_physicsInterface;
+  hkbPhysicsInterface* m_physicsInterface;
   hkPointerMap<void *, int, hkContainerHeapAllocator> m_animationAssetsToLoadCountMap;
   hkInt8 m_managementMode;
 };

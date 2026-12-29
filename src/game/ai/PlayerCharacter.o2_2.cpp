@@ -4355,9 +4355,10 @@ void PlayerCharacter_InitiateSpectator()
 // @f4 0x140ee3bf0
 namespace ns_BSTArray_TESObjectREFR_BSScrapArrayAllocator_Insert {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };

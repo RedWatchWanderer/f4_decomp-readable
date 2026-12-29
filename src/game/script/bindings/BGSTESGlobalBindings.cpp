@@ -413,6 +413,7 @@ bool BSScript_NativeFunction0_TESGlobal_float_HasStub(Attached12ed* self)
 
 // @f4 0x1413f1170
 namespace ns_BSScript_NativeFunction1_TESGlobal_void_float_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction1_TESGlobal_void_float_HasStub();
@@ -420,7 +421,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction1_TESGlobal_void_float_HasStub()

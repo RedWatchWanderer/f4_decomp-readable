@@ -175,9 +175,10 @@ void hkMultiThreadCheck_staticQuit()
 // @f4 0x14175b150
 namespace ns_hkMultiThreadCheck_markForReadImpl {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;
@@ -285,9 +286,10 @@ void hkMultiThreadCheck::markForReadImpl(ReadMode mode)
 // @f4 0x14175b2b0
 namespace ns_hkMultiThreadCheck_unmarkForReadImpl {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;
@@ -393,9 +395,10 @@ void hkMultiThreadCheck::unmarkForReadImpl()
 // @f4 0x14175b320
 namespace ns_hkMultiThreadCheck_unmarkForWriteImpl {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;

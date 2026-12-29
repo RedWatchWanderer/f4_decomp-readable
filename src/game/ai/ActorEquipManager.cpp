@@ -396,6 +396,7 @@ class BGSKeyword;
 class ExtraDataList;
 class TBO_InstanceData;
 
+class TESFileArray;
 class TESForm {
 public:
   virtual void Unk00();
@@ -486,7 +487,7 @@ public:
   virtual void Unk55();
   virtual void Unk56();
   virtual const TBO_InstanceData *GetBaseInstanceData() const;
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags;
   unsigned formID;
   unsigned short inGameFormFlags;
@@ -670,6 +671,7 @@ public:
     long refCount;
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual void Unk00() throw();
@@ -777,7 +779,7 @@ public:
     virtual void Unk66() throw();
     ENUM_FORM_ID GetFormType() const throw() { return static_cast<ENUM_FORM_ID>(formType); }
 
-    void *sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -1257,16 +1259,18 @@ struct TESForm
     uint8_t formType;  // 0x1a
 };
 
+class TBO_InstanceData;
 struct BGSObjectInstance
 {
     TESForm* object;  // 0x00
-    void* instanceData;         // 0x08
+    TBO_InstanceData* instanceData;         // 0x08
 };
 
+class BGSEquipSlot;
 struct EquippedItem
 {
     BGSObjectInstance item;  // 0x00
-    const void* equipSlot;             // 0x10
+    const BGSEquipSlot* equipSlot;             // 0x10
 };
 
 struct Closure

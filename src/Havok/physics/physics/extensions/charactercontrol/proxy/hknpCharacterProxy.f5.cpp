@@ -1006,6 +1006,7 @@ struct hknpBodyIdBaseDiscriminant;
 struct hknpMotionIdBaseDiscriminant;
 
 // src: PC_PDB_2019 hknpBody
+class hknpShape;
 class hknpBody
 {
 public:
@@ -1021,7 +1022,7 @@ public:
     hkTransformf m_transform;   // 0x00
     hkUint32 m_flags;   // 0x40
     hkUint32 m_collisionFilterInfo;   // 0x44
-    const void* m_shape;   // 0x48
+    const hknpShape* m_shape;   // 0x48
     hkAabb16 m_aabb;   // 0x50
     hknpBodyId m_id;   // 0x60
     hknpBodyId m_nextAttachedBodyId;   // 0x64

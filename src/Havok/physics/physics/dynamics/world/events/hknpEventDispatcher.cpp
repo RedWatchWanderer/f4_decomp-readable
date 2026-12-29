@@ -2112,6 +2112,9 @@ public:
     uint64_t pad08;
 };
 
+class hknpWorld;
+class hknpSolverData;
+class hknpSimulationThreadContext;
 class hknpEventDispatcher : public hkSecondaryCommandDispatcher
 {
 public:
@@ -2125,10 +2128,10 @@ public:
 
     void freeEntry(hknpBodyId id, Entry& entry);
 
-    void* m_world;                      // 0x10
-    void* m_solverData;                 // 0x18
+    hknpWorld* m_world;                      // 0x10
+    hknpSolverData* m_solverData;                 // 0x18
     void* m_commandWriter;              // 0x20
-    void* m_simulationThreadContext;    // 0x28
+    hknpSimulationThreadContext* m_simulationThreadContext;    // 0x28
     uint16_t m_firstFreeElement;        // 0x30
     hkArray<Entry> m_entryPool;         // 0x38
     hkArray<uint16_t> m_bodyToEntryMap; // 0x48
@@ -2741,11 +2744,14 @@ struct hknpEvent {
 
 struct hkCommand : public hknpEvent {};
 
+class hknpWorld;
+class hknpSolverData;
+class hknpSimulationThreadContext;
 struct hknpEventHandlerInput {
-    void* m_world;
-    void* m_solverData;
+    hknpWorld* m_world;
+    hknpSolverData* m_solverData;
     void* m_commandWriter;
-    void* m_simulationThreadContext;
+    hknpSimulationThreadContext* m_simulationThreadContext;
     int m_bodyIndex;
 };
 
@@ -2770,10 +2776,10 @@ struct hknpEventDispatcher {
     virtual void exec(const hkCommand& command);
 
     void* m_pad8;
-    void* m_world;
-    void* m_solverData;
+    hknpWorld* m_world;
+    hknpSolverData* m_solverData;
     void* m_commandWriter;
-    void* m_simulationThreadContext;
+    hknpSimulationThreadContext* m_simulationThreadContext;
     void* m_pad30;
     Entry* m_entries;
     unsigned int m_entriesSize;

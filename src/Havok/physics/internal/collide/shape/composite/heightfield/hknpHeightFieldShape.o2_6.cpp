@@ -240,9 +240,10 @@ public:
         const hknpShape* parentShape, hknpShapeKey shapeKey, const hknpShape* shape, hknpQueryFilterData* filterDataInOut) const;
 };
 
+class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext
 {
-    void* m_dispatcher;
+    hknpCollisionQueryDispatcherBase* m_dispatcher;
     const hknpShapeTagCodec* m_shapeTagCodec;
     hknpTriangleShape* m_queryTriangle;
 };

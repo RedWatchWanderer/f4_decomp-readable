@@ -713,6 +713,7 @@ namespace ns_hkgpConvexHullImpl_buildBevelPlanes {
 
 class hkFourTransposedPointsf;
 
+class hkgpConvexHull;
 class hkgpConvexHullImpl {
 public:
     struct Vertex {
@@ -745,7 +746,7 @@ public:
         hkBool m_setSourceIndices, m_buildIndices, m_buildMassProperties, m_sortInputs, m_internalInputs,
             m_checkForDegeneratedMassProperties, m_ensurePlaneEnclosing;
     } m_config;
-    void *m_hull;
+    hkgpConvexHull* m_hull;
     struct Mesh {
         void *vtable;
         int referenceInfo[2];
@@ -1153,7 +1154,7 @@ public:
     void reset(bool keepConfig);
 
     hkgpConvexHull::BuildConfig m_config;                                              // 000
-    void* m_hull;                                                                      // 010
+    hkgpConvexHull* m_hull;                                                                      // 010
     hkgpAbstractMesh<Edge, Vertex, Triangle, hkContainerHeapAllocator> m_mesh;         // 018
     char unk88[0x1e8 - 0x88];
     int m_uid;                                                                         // 1e8
@@ -1175,6 +1176,7 @@ namespace ns_hkgpConvexHullImpl_clipLine {
 
 class hkFourTransposedPointsf;
 
+class hkgpConvexHull;
 class hkgpConvexHullImpl {
 public:
   struct HullVertex {
@@ -1201,7 +1203,7 @@ public:
         m_sortInputs, m_internalInputs, m_checkForDegeneratedMassProperties,
         m_ensurePlaneEnclosing;
   } m_config;
-  void *m_hull;
+  hkgpConvexHull* m_hull;
   struct Mesh {
     void *vtable;
     int referenceInfo[2];
@@ -1449,7 +1451,7 @@ public:
     hkgpConvexHullImpl* clone() const;
 
     BuildConfig m_config;
-    void* m_hull;
+    hkgpConvexHull* m_hull;
     char m_meshHeader[0x10];
     VertexList m_vertices;
     TriangleList m_triangles;
@@ -1670,6 +1672,7 @@ void hkgpConvexHullImpl::generateVertexAdjacencyGraph(hkArray<int>& edgesOut, hk
 namespace ns_hkgpConvexHullImpl_getEdgeLengths {
 class hkFourTransposedPointsf;
 
+class hkgpConvexHull;
 class hkgpConvexHullImpl {
 public:
   struct HullVertex {
@@ -1696,7 +1699,7 @@ public:
         m_sortInputs, m_internalInputs, m_checkForDegeneratedMassProperties,
         m_ensurePlaneEnclosing;
   } m_config;
-  void *m_hull;
+  hkgpConvexHull* m_hull;
   struct Mesh {
     void *vtable;
     int referenceInfo[2];
@@ -1798,6 +1801,7 @@ namespace ns_hkgpConvexHullImpl_getOrientedBoundingBox {
 
 
 class hkFourTransposedPointsf;
+class hkgpConvexHull;
 class hkgpConvexHullImpl {
 public:
   struct HullVertex {
@@ -1824,7 +1828,7 @@ public:
         m_sortInputs, m_internalInputs, m_checkForDegeneratedMassProperties,
         m_ensurePlaneEnclosing;
   } m_config;
-  void *m_hull;
+  hkgpConvexHull* m_hull;
   struct Mesh {
     void *vtable;
     int referenceInfo[2];
@@ -1922,6 +1926,7 @@ public:
   static void getSupportingVertex(const hkArrayBase<hkFourTransposedPointsf>&, const hkVector4f&, hkVector4f&);
 };
 
+class hkgpConvexHull;
 class hkgpConvexHullImpl {
 public:
   struct HullVertex {
@@ -1948,7 +1953,7 @@ public:
         m_sortInputs, m_internalInputs, m_checkForDegeneratedMassProperties,
         m_ensurePlaneEnclosing;
   } m_config;
-  void *m_hull;
+  hkgpConvexHull* m_hull;
   struct Mesh {
     void *vtable;
     int referenceInfo[2];
@@ -2054,6 +2059,7 @@ void Obj::hkgpConvexHullImpl_getSupportingVertex(const hkVector4f& dir, hkVector
 namespace ns_hkgpConvexHullImpl_isPointInside {
 class hkFourTransposedPointsf;
 
+class hkgpConvexHull;
 class hkgpConvexHullImpl {
 public:
   struct HullVertex {
@@ -2088,7 +2094,7 @@ public:
         m_sortInputs, m_internalInputs, m_checkForDegeneratedMassProperties,
         m_ensurePlaneEnclosing;
   } m_config;
-  void *m_hull;
+  hkgpConvexHull* m_hull;
   struct Mesh {
     void *vtable;
     int referenceInfo[2];
@@ -2182,6 +2188,7 @@ namespace ns_hkgpConvexHullImpl_rebuildDomainParameters {
 
 
 class hkFourTransposedPointsf;
+class hkgpConvexHull;
 class hkgpConvexHullImpl {
 public:
   struct HullVertex {
@@ -2208,7 +2215,7 @@ public:
         m_sortInputs, m_internalInputs, m_checkForDegeneratedMassProperties,
         m_ensurePlaneEnclosing;
   } m_config;
-  void *m_hull;
+  hkgpConvexHull* m_hull;
   struct Mesh {
     void *vtable;
     int referenceInfo[2];

@@ -274,9 +274,10 @@ struct SmartPointer {
     void* p;
 };
 
+class BSAnimationGraphManager;
 struct LoadingIdleAnimData {
     uint8_t pad0[0x20];
-    void* pManager;
+    BSAnimationGraphManager* pManager;
 };
 
 extern unsigned char LoadedIdleLock[];
@@ -383,13 +384,14 @@ class BSAnimationGraphManager;
 typedef BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> BSAnimationGraphManagerPtr;
 
 // An idle animation that was loaded for one graph.
+class hkbAnimationBindingWithTriggers;
 struct LoadedIdleAnimData
 {
     ~LoadedIdleAnimData();
 
     const char* name;
     void* animationEntry;
-    void* animationBinding;
+    hkbAnimationBindingWithTriggers* animationBinding;
     uint64_t idleId;   // 0xffffffff: none
     const BSAnimationGraphManager* graph;
 };
@@ -422,6 +424,7 @@ struct lambda_577a9ac94a1d5a35b485a81cc94a044f
     }
 };
 
+class BShkbAnimationGraph;
 class BSAnimationGraphManager
 {
 public:
@@ -456,7 +459,7 @@ public:
     void* unkA8;
     void* unkB0;
     void* VariableCache_rLock;
-    void* VariableCache_spGraphToCacheFor_pPtr;
+    BShkbAnimationGraph* VariableCache_spGraphToCacheFor_pPtr;
     BSSpinLock updateLock;
     void* unkD0;
     uint32_t activeGraph;
@@ -1022,12 +1025,13 @@ struct ResourceEntry {
     }
 };
 
+class BSAnimationGraphManager;
 struct LoadingIdleAnimData {
     const char* kIdle;
     const char* kGraphProject;
     ResourceEntry* pHandle;
     uint64_t pGraph;
-    void* pManager;
+    BSAnimationGraphManager* pManager;
 };
 
 uint32_t InsertHeapArrayValueOfSize28(unsigned char* array, const void* value);
@@ -1491,11 +1495,12 @@ int BSTArray_Add_LoadingIdleAnimData(Object* apArg1, void* apArg2, void* apArg3,
 namespace ns_BSTArray_ConditionalRemove_lambda_669773bc {
 // src: PC_PDB_2019 0x1416aa090
 // Field names are inferred from the animation data and the invalid-handle test.
+class hkbAnimationBindingWithTriggers;
 struct LoadedIdleAnimData
 {
     const char* animationFilename;
     void* animationBinding;
-    void* animationGraph;
+    hkbAnimationBindingWithTriggers* animationGraph;
     uint64_t idleHandle;
     void* animationTriggers;
 

@@ -304,6 +304,10 @@ class Projectile;
 extern void Projectile_InitializeFromLaunch(Projectile *, const ProjectileLaunchData &);
 extern void SetDwordBitAt10Mask8(unsigned *, bool);
 
+class BGSExplosion;
+class EffectSetting;
+class BSMagicShaderParticles;
+class TESAmmo;
 class Projectile : public TESObjectREFR {
 public:
   Projectile(const ProjectileLaunchData &arData);
@@ -316,20 +320,20 @@ public:
   NiPointer<void> spLight, spActorCause;
   unsigned hShooter, hDesiredTarget;
   BSSoundHandle hSndHandle, hSndCountdown;
-  void *pExplosion;
+  BGSExplosion* pExplosion;
   MagicItem *pSpell;
   int eCastingSource;
-  void *pAVEffect;
+  EffectSetting* pAVEffect;
   NiPointer<void> spProjectileDBFiles;
   void *hMuzzleFlashDBHandle;
   NiPointer<void> spMuzzleFlashArt;
-  void *pParticles;
+  BSMagicShaderParticles* pParticles;
   int eTargetLimb;
   void *spTargetLimbObj, *pClonePoolKey;
   float fPower, fSpeedMult, fRange, fAge, fDamage, fAlpha, fExplosionTimer,
       fBlinkTimer;
   WeaponInstance WeaponSource;
-  void *pAmmoSource;
+  TESAmmo* pAmmoSource;
   struct BGSEquipIndex {
     unsigned index;
     BGSEquipIndex(unsigned i = ~0u) : index(i) {}

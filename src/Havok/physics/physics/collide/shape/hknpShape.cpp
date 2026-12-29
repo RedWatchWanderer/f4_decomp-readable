@@ -39,9 +39,10 @@ struct hkAllocator {
 };
 
 // src: Havok thread memory - the allocator lives at offset 0x58.
+class hkMemoryAllocator;
 struct hkThreadMemory {
     void* unk00;
-    void* m_memory;
+    hkMemoryAllocator* m_memory;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -64,6 +65,7 @@ public:
     virtual void baseVirtual() = 0;
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkBaseObject {
 public:
     __declspec(nothrow) ~hknpShape();
@@ -74,7 +76,7 @@ public:
     uint32_t unk0c;
     uint64_t unk10;
     uint64_t m_userData;
-    void* ptr;
+    hkRefCountedProperties* ptr;
 };
 
 hknpShape::~hknpShape() {

@@ -337,11 +337,14 @@ public:
   char weaponData[0x2cf - 0x20];
   signed char cAnimationType;
 };
+class TBO_InstanceData;
+class BGSObjectInstanceExtra;
+class TESObjectARMA;
 struct BIPOBJECT {
   TESForm *pParent;
-  void *pInstanceData;
-  void *pModExtra;
-  void *pArmorAddon;
+  TBO_InstanceData* pInstanceData;
+  BGSObjectInstanceExtra* pModExtra;
+  TESObjectARMA* pArmorAddon;
   TESModel *pPart;
   char tail[0x58 - 0x28];
 };
@@ -352,12 +355,13 @@ struct ExtraDataFinder {
 struct Unculler {
   NiAVObject *pRoot;
 };
+class NiCamera;
 class NiUpdateData {
 public:
   NiUpdateData(float afTime, unsigned auiFlags)
       : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiRenderObjects(0), uiFadeNodeDepth(0) {}
   float fTime;
-  void *pCamera;
+  NiCamera* pCamera;
   unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
 };
 

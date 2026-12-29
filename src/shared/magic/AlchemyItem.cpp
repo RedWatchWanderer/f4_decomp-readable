@@ -165,6 +165,7 @@ namespace ns_AlchemyItem_InitItemImpl {
 class TESFile;
 
 // The base of every game form.  src: modding community (layout), shared symbol map (member names)
+class TESFileArray;
 class TESForm {
 public:
     virtual void Unknown0();
@@ -175,7 +176,7 @@ public:
     TESFile* GetFile(int index);
     static void AddCompileIndex(uint32_t& formID, TESFile* file);
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -399,18 +400,20 @@ class TESWeightForm {
   void *methods;
   float weight;
 };
+class BGSEquipSlot;
 class BGSEquipType {
 public:
   struct Methods {
     void *slots[8];
     void (*SetEquipSlot)(BGSEquipType *, size_t);
   } *methods;
-  void *equipSlot;
+  BGSEquipSlot* equipSlot;
   void setEquipSlot(size_t value) { methods->SetEquipSlot(this, value); }
 };
+class DestructibleObjectData;
 class BGSDestructibleObjectForm {
   void *methods;
-  void *destructibleData;
+  DestructibleObjectData* destructibleData;
 
 public:
   static void LoadChunk(BGSDestructibleObjectForm *, TESFile *);
@@ -2450,10 +2453,11 @@ void* GetEffectResourceByIndex(const SharedEffectResources* resources, int32_t i
 
 // @f4 0x14006b1e0
 namespace ns_TESForm_QHasCurrents {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;      // 0x08
+    TESFileArray* sourceFiles;      // 0x08
     unsigned int formFlags; // 0x10
     unsigned int formID;    // 0x14
 };

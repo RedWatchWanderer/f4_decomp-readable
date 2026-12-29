@@ -87,11 +87,12 @@ public:
 
 class BGSKeyword;
 
+class TESConditionItem;
 class TESCondition
 {
 public:
     TESCondition() throw();
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 class TESQuestTarget
@@ -171,11 +172,12 @@ class TESFile;
 class BGSKeyword;
 class TESForm;
 
+class TESConditionItem;
 class TESCondition {
 public:
 	void InitItem(TESForm* apOwner);
 
-	void* pHead;
+	TESConditionItem* pHead;
 };
 
 class TESForm {
@@ -772,9 +774,10 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21,5> > RefHandle;
 typedef NiPointer<TESObjectREFR> RefPointer;
 struct ConditionCheckParams { TESObjectREFR* pActionRef; };
+class TESConditionItem;
 class TESCondition {
 public:
-    void* pHead;
+    TESConditionItem* pHead;
     bool IsTrue(ConditionCheckParams&) const;
 };
 class TESQuestTarget {

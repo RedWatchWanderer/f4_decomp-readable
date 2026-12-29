@@ -6,13 +6,14 @@
 
 class NiAVObject;
 
+class TESWaterForm;
 struct LOADED_REF_DATA
 {
     bool GetFlag(unsigned int aiFlag) { return (iFlags & aiFlag) != 0; }   // src: PC_PDB_2019 0x140058c00
 
     void* HandleList;
     NiAVObject* m_spData3D;
-    void* pCurrentWaterType;
+    TESWaterForm* pCurrentWaterType;
     float fRelevantWaterHeight;
     float fCachedRadius;
     unsigned short iFlags;

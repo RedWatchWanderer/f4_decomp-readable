@@ -69,13 +69,14 @@ struct hkbNodeInfo {
     bool isGenerator() const { return m_flags.anyIsSet(FLAG_IS_GENERATOR); }
 };
 
+class hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject {
   public:
     virtual void collectBindables(void*);
     virtual hkBool32 copyVariablesToMembers(hkbSyncVariableSetup& syncVariableSetup,
                                             hkbBehaviorGraph& rootBehavior, bool reverse);
     virtual void copyVariableToEnable(hkbSyncVariableSetup&, hkbBehaviorGraph&);
-    void* m_variableBindingSet;
+    hkbVariableBindingSet* m_variableBindingSet;
     hkArray<hkbBindable*> m_cachedBindables;
     hkBool m_areBindablesCached, m_hasEnableChanged;
 };

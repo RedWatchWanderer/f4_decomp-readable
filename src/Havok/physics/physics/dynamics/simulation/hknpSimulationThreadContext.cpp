@@ -246,9 +246,10 @@ struct hkAllocator {
 };
 
 // src: Havok hkThreadMemory layout - the allocator lives at offset 0x58.
+class hkMemoryAllocator;
 struct hkThreadMemory {
     void* unk00;
-    void* m_memory;
+    hkMemoryAllocator* m_memory;
     void* unk10;
     void* unk18;
     void* unk20;

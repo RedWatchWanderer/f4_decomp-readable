@@ -48,6 +48,7 @@ private:
 class NiCloningProcess;
 class bhkNPCollisionObject;
 
+class NiObjectNET;
 class NiTimeController : public NiObject {
 public:
     NiTimeController();
@@ -58,8 +59,8 @@ public:
     void* pUnknown20;
     void* pUnknown28;
     void* pUnknown30;
-    void* pUnknown38;
-    void* pUnknown40;
+    NiObjectNET* pUnknown38;
+    NiTimeController* pUnknown40;
 };
 
 template <class T>

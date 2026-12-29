@@ -10,11 +10,12 @@
 namespace ns_BGSPreviewTransform_ctor {
 class BGSPreviewTransform;
 
+class BGSTransform;
 class BGSPreviewTransform {
 public:
     BGSPreviewTransform();
     virtual ~BGSPreviewTransform();
-    void* transformData;
+    BGSTransform* transformData;
 };
 
 // src: RTTI for BGSPreviewTransform; initializes the component state.

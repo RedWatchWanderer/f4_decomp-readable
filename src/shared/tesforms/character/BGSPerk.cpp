@@ -673,6 +673,8 @@ struct Unknown_FileMap {
 };
 
 // The plugin file being read.  src: PC_PDB_2019 TESFile, f4decomp_symbols.json (TESFile methods)
+class BSFile;
+class TESObjectCELL;
 class TESFile {
 public:
     CHUNK_ID GetTESChunk();
@@ -683,8 +685,8 @@ public:
     TESFile* pThreadSafeParent;
     Unknown_FileMap ThreadSafeFileMap;
     void* spPageCache;
-    void* m_pLockedFile;
-    void* m_pFile;
+    BSFile* m_pLockedFile;
+    BSFile* m_pFile;
     void* pFormUserDataBitArray;
     void* pFormVersionBitArray;
     void* pFormIDBitArray;
@@ -694,7 +696,7 @@ public:
     uint32_t m_uiBufferAllocSize;
     uint32_t m_firstCellOffset;
     uint32_t m_currCellOffset;
-    void* m_pCurrCell;
+    TESObjectCELL* m_pCurrCell;
     uint32_t m_currRefOffset;
     Unknown_Form m_currentform;
     uint32_t m_currentchunkID;
@@ -850,8 +852,9 @@ void BGSEntryPointPerkEntry_dtor(void** apThis)
 namespace ns_BGSEntryPointPerkEntry_ClearData {
 // src: PC_PDB_2019 0x14056fe60
 // BGSEntryPointPerkEntry::ClearData  --  virtual function slot 5
+class TESConditionItem;
 struct TESCondition {
-    void* unused;
+    TESConditionItem* unused;
     ~TESCondition();
 };
 
@@ -874,6 +877,7 @@ struct EntryPointPerkEntryData {
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
+class BGSPerk;
 class BGSEntryPointPerkEntry {
 public:
     virtual void ClearData();
@@ -882,7 +886,7 @@ private:
     EntryPointPerkEntryData Data;
     BGSEntryPointFunctionData* pFunctionData;
     TESCondition* pConditionsArray;
-    void* pParent;
+    BGSPerk* pParent;
 };
 
 void BGSEntryPointPerkEntry::ClearData()
@@ -1288,6 +1292,7 @@ struct TESIcon : TESTexture
 
 
 // BGSPerk, laid out as the PDB records it.  src: PDB 1.10.155
+class BGSSoundDescriptorForm;
 class BGSPerk
 {
 public:
@@ -1298,8 +1303,8 @@ public:
     TESCondition perkConditions;
     BSTArrayHeapAllocator perkEntries;
     BSTArrayBase entryCount;
-    void* pNextPerk;
-    void* pSound;
+    BGSPerk* pNextPerk;
+    BGSSoundDescriptorForm* pSound;
     BSFixedString swfFile;
 };
 
@@ -2334,6 +2339,7 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(Allocator::data) + size); }
 };
 
+class TESConditionItem;
 class BGSPerk : public TESForm
 {
 public:
@@ -2347,7 +2353,7 @@ public:
     uint64_t unk48;
     uint64_t TextureName_pData;
     uint64_t kData;
-    void* pPerkConditions;
+    TESConditionItem* pPerkConditions;
     BSTArray<BGSPerkEntry*> PerkEntries;
 };
 
@@ -2480,6 +2486,7 @@ public:
     T* end() { T* p = 0; if (size) p = (T*)data + size; return p; }
 };
 
+class TESConditionItem;
 class BGSPerk {
 public:
     void AddPerkEntryPoints(Actor* apActor, unsigned char acRank);
@@ -2495,7 +2502,7 @@ public:
     uint64_t u48;
     uint64_t u50;
     uint64_t Data;
-    void* PerkConditions;
+    TESConditionItem* PerkConditions;
     BSTArray<BGSPerkEntry*> PerkEntries;
 };
 

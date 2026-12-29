@@ -7,8 +7,9 @@
 #pragma push_macro("HK_MASKTOCMP_F")
 namespace ns_hkcdDynamicSimdTree_removeLeaf {
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTree
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION {
-  void *DebugInfo;
+  _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
   long LockCount, RecursionCount;
   void *OwningThread, *LockSemaphore;
   hkUlong SpinCount;

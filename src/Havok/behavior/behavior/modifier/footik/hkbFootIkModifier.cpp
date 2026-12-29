@@ -396,16 +396,18 @@ void hkbFootIkModifier::activate(const hkbContext &context) {
 // @f4 0x141ed9080
 namespace ns_hkbFootIkModifier_update {
 class hkbNode;
+class hkbSymbolIdMap;
 class hkbBehaviorGraph
 {
 public:
     hkbNode* getNodeTemplate(const hkbNode* node) const;
     char pad00[0xf0];
-    void* pad;
+    hkbSymbolIdMap* pad;
 };
 
 struct hkbEventQueue;
 
+class hkbEventPayload;
 struct hkbEvent
 {
     int m_id;                   // 0x00
@@ -568,6 +570,7 @@ extern const char str_The_footPlantedAnkleHeightMS_cannot_be_g[];
 
 class hkbCharacter;
 
+class hkbNodeInfo;
 class hkbModifier
 {
 public:
@@ -584,7 +587,7 @@ public:
 	hkInt16 m_id;
 	hkInt8 m_cloneState;
 	hkInt8 m_type;
-	void* m_nodeInfo;
+	hkbNodeInfo* m_nodeInfo;
 	hkBool m_enable;
 	hkBool m_padModifier[3];
 };

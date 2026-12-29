@@ -253,13 +253,14 @@ uint32_t hkbBehaviorGraph_getNumVariables(const Holder* object)
 namespace ns_hkbBehaviorGraph_getNumCharacterProperties {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
+class hkbBehaviorGraphData;
 class hkbBehaviorGraph
 {
 public:
     int getNumCharacterProperties() const;
 
     uint8_t unknown000[0xc8];
-    void* characterPropertyData;
+    hkbBehaviorGraphData* characterPropertyData;
 };
 
 class hkbCharacterPropertyData
@@ -604,7 +605,7 @@ class hkbContext
 public:
     hkbCharacter* m_character;
     class hkbBehaviorGraph* m_behavior;
-    void* m_generateWorkingData;
+    hkbBehaviorGraph* m_generateWorkingData;
 };
 
 class hkbGeneratorOutputUtils

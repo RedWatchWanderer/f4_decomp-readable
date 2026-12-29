@@ -21,11 +21,12 @@ public:
 };
 
 // The cached data of a loaded reference.
+class NiAVObject;
 struct LOADED_REF_DATA
 {
     void* pVtbl;                     // 0x0
-    void* pData3D;                   // 0x8
-    void* pCurrentWaterType;         // 0x10
+    NiAVObject* pData3D;                   // 0x8
+    TESWaterForm* pCurrentWaterType;         // 0x10
     float fRelevantWaterHeight;      // 0x18
 };
 

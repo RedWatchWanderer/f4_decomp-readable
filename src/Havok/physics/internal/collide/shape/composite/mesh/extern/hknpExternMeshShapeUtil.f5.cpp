@@ -48,6 +48,7 @@ public:
 };
 
 // src: PDB 1.10.155 (class, members m_flags to m_properties, and the virtual slots to calcAabb)
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -70,7 +71,7 @@ public:
     hkUint8 m_dispatchType;             // 13
     hkReal m_convexRadius;              // 14
     hkUint64 m_userData;                // 18
-    void* m_properties;                 // 20
+    hkRefCountedProperties* m_properties;                 // 20
 };
 
 

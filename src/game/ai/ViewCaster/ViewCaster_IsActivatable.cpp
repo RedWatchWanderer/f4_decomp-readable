@@ -36,6 +36,7 @@ public:
 };
 
 // The bound objects of references (the game's TESBoundObject; the shared headers declare it by name only).
+class BGSTransform;
 class TESBoundObject : public TESForm
 {
 public:
@@ -46,7 +47,7 @@ public:
     void* unk040;                         // 0x040
     void* unk048;                         // 0x048
     void* unk050;                         // 0x050
-    void* PreviewTransform_pTransform;                         // 0x058
+    BGSTransform* PreviewTransform_pTransform;                         // 0x058
     void* SoundTagComponent;                         // 0x060
     void* unk068;                         // 0x068
     void* unk070;                         // 0x070
@@ -91,15 +92,18 @@ public:
 };
 
 // A node of the scene graph, up to its world transform.
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
 class NiAVObject
 {
 public:
     void* unk000;                         // 0x000
     void* unk008;                         // 0x008
     void* m_kName_pData;                         // 0x010
-    void* m_spControllers_m_pObject;                         // 0x018
-    void* pExtra;                         // 0x020
-    void* m_pkParent;                         // 0x028
+    NiTimeController* m_spControllers_m_pObject;                         // 0x018
+    NiExtraDataContainer* pExtra;                         // 0x020
+    NiNode* m_pkParent;                         // 0x028
     void* unk030;                         // 0x030
     void* unk038;                         // 0x038
     void* unk040;                         // 0x040
@@ -244,6 +248,9 @@ public:
 };
 
 // The player's camera, up to the heading this function reads.
+class TESCameraState;
+class hknpShape;
+class hknpBSWorld;
 class PlayerCamera
 {
 public:
@@ -251,8 +258,8 @@ public:
     void* unk008;                         // 0x008
     void* unk010;                         // 0x010
     void* unk018;                         // 0x018
-    void* spCameraRoot_m_pObject;                         // 0x020
-    void* spCurrentState_pPtr;                         // 0x028
+    NiNode* spCameraRoot_m_pObject;                         // 0x020
+    TESCameraState* spCurrentState_pPtr;                         // 0x028
     void* unk030;                         // 0x030
     void* unk038;                         // 0x038
     void* unk040;                         // 0x040
@@ -289,8 +296,8 @@ public:
     void* unk138;                         // 0x138
     void* unk140;                         // 0x140
     void* unk148;                         // 0x148
-    void* spCameraShape_m_pntr;                         // 0x150
-    void* spPhysicsWorld_m_pntr;                         // 0x158
+    hknpShape* spCameraShape_m_pntr;                         // 0x150
+    hknpBSWorld* spPhysicsWorld_m_pntr;                         // 0x158
     void* unk160;                         // 0x160
     void* unk168;                         // 0x168
     void* unk170;                         // 0x170
@@ -307,112 +314,112 @@ class ActorValueInfo;
 class ActorValue
 {
 public:
-    void* pABSORB_CHANCE;                         // 0x000
-    void* pACTION_POINTS;                         // 0x008
-    void* pAGGRESSION;                         // 0x010
-    void* pAGILITY;                         // 0x018
-    void* pAIM_STABILITY;                         // 0x020
-    void* pALCHEMY;                         // 0x028
-    void* pANIMATION_MULT;                         // 0x030
-    void* pARMOR_PERKS;                         // 0x038
-    void* pASSISTANCE;                         // 0x040
-    void* pATTACK_DAMAGE_MULT;                         // 0x048
-    void* pBLINDNESS;                         // 0x050
-    void* pBLOCK;                         // 0x058
-    void* pBLOODY_MESS;                         // 0x060
-    void* pBOW_SPEED_BONUS;                         // 0x068
-    void* pBOW_STAGGER_BONUS;                         // 0x070
-    void* pBRAIN_CONDITION;                         // 0x078
-    void* pCARRY_WEIGHT;                         // 0x080
-    void* pCHARISMA;                         // 0x088
-    void* pCOMBAT_HEALTH_REGEN_MULT;                         // 0x090
-    void* pCONFIDENCE;                         // 0x098
-    void* pCRITICAL_CHANCE;                         // 0x0A0
-    void* pDAMAGE_RESISTANCE;                         // 0x0A8
-    void* pDEAFNESS;                         // 0x0B0
-    void* pENCHANTING;                         // 0x0B8
-    void* pENDURANCE;                         // 0x0C0
-    void* pENDURANCE_CONDITION;                         // 0x0C8
-    void* pEXPERIENCE;                         // 0x0D0
-    void* pHEALTH;                         // 0x0D8
-    void* pHEAL_RATE_MULT;                         // 0x0E0
-    void* pIDLE_CHATTER_TIME_MIN;                         // 0x0E8
-    void* pIDLE_CHATTER_TIME_MAX;                         // 0x0F0
-    void* pIGNORE_CRIPPLED_LIMBS;                         // 0x0F8
-    void* pINTELLIGENCE;                         // 0x100
-    void* pINVISIBILITY;                         // 0x108
-    void* pKARMA;                         // 0x110
-    void* pLEFT_ATTACK_CONDITION;                         // 0x118
-    void* pLEFT_ITEM_CHARGE;                         // 0x120
-    void* pLEFT_MOBILITY_CONDITION;                         // 0x128
-    void* pLEFT_WEAPON_SPEED_MULT;                         // 0x130
-    void* pLOCKPICKING;                         // 0x138
-    void* pLUCK;                         // 0x140
-    void* pMASS;                         // 0x148
-    void* pMELEE_DAMAGE;                         // 0x150
-    void* pMORALITY;                         // 0x158
-    void* pMOVEMENT_NOISE_MULT;                         // 0x160
-    void* pNIGHT_EYE_BONUS;                         // 0x168
-    void* pPERCEPTION;                         // 0x170
-    void* pPERCEPTION_CONDITION;                         // 0x178
-    void* pPICKPOCKET;                         // 0x180
-    void* pPOISON_RESISTANCE;                         // 0x188
-    void* pPOWER_ARMOR_BATTERY;                         // 0x190
-    void* pPOWER_ARMOR_HEAD_CONDITION;                         // 0x198
-    void* pPOWER_ARMOR_TORSO_CONDITION;                         // 0x1A0
-    void* pPOWER_ARMOR_LEFT_ARM_CONDITION;                         // 0x1A8
-    void* pPOWER_ARMOR_RIGHT_ARM_CONDITION;                         // 0x1B0
-    void* pPOWER_ARMOR_LEFT_LEG_CONDITION;                         // 0x1B8
-    void* pPOWER_ARMOR_RIGHT_LEG_CONDITION;                         // 0x1C0
-    void* pRAD_HEALTH_MAX;                         // 0x1C8
-    void* pRADS;                         // 0x1D0
-    void* pFATIGUE_AP_MAX;                         // 0x1D8
-    void* pFATIGUE;                         // 0x1E0
-    void* pREFLECT_DAMAGE;                         // 0x1E8
-    void* pRESTORE_CONDITION_RATE;                         // 0x1F0
-    void* pRIGHT_ATTACK_CONDITION;                         // 0x1F8
-    void* pRIGHT_ITEM_CHARGE;                         // 0x200
-    void* pRIGHT_MOBILITY_CONDITION;                         // 0x208
-    void* pROTATION_SPEED_CONDITION;                         // 0x210
-    void* pSHIELD_PERKS;                         // 0x218
-    void* pSHOUT_RECOVERY_MULT;                         // 0x220
-    void* pSNEAK;                         // 0x228
-    void* pSPEECHCRAFT;                         // 0x230
-    void* pSPEED_MULT;                         // 0x238
-    void* pSTAMINA;                         // 0x240
-    void* pSTRENGTH;                         // 0x248
-    void* pSUSPICIOUS;                         // 0x250
-    void* pTELEKINESIS;                         // 0x258
-    void* pUNARMED_DAMAGE;                         // 0x260
-    void* pVANS_PERK;                         // 0x268
-    void* pWARD_POWER;                         // 0x270
-    void* pWAITING_FOR_PLAYER;                         // 0x278
-    void* pWATER_BREATHING;                         // 0x280
-    void* pWATER_WALKING;                         // 0x288
-    void* pWEAPON_SPEED_MULT;                         // 0x290
-    void* pWEAP_RELOAD_SPEED_MULT;                         // 0x298
-    void* pRESTORE_HEALTH_RATE;                         // 0x2A0
-    void* pRESTORE_AP_RATE;                         // 0x2A8
-    void* pAP_RATE_MULT;                         // 0x2B0
-    void* pRESTORE_RADS_RATE;                         // 0x2B8
-    void* pRADS_RATE_MULT;                         // 0x2C0
-    void* pRESTORE_FATIGUE_RATE;                         // 0x2C8
-    void* pFATIGUE_RATE_MULT;                         // 0x2D0
-    void* pCONDITION_RATE_MULT;                         // 0x2D8
-    void* pFIRE_RESISTANCE;                         // 0x2E0
-    void* pELECTRICAL_RESISTANCE;                         // 0x2E8
-    void* pFROST_RESISTANCE;                         // 0x2F0
-    void* pMAGIC_RESISTANCE;                         // 0x2F8
-    void* pRAD_INGESTION_RESISTANCE;                         // 0x300
-    void* pRAD_EXPOSURE_RESISTANCE;                         // 0x308
-    void* pENERGY;                         // 0x310
-    void* pENERGY_RESISTANCE;                         // 0x318
-    void* pPARALYSIS;                         // 0x320
-    void* pATTACK_CONDITION_ALT1;                         // 0x328
-    void* pATTACK_CONDITION_ALT2;                         // 0x330
-    void* pATTACK_CONDITION_ALT3;                         // 0x338
-    void* pPOWER_GENERATED;                         // 0x340
-    void* pPOWER_RADIATION;                         // 0x348
+    ActorValueInfo* pABSORB_CHANCE;                         // 0x000
+    ActorValueInfo* pACTION_POINTS;                         // 0x008
+    ActorValueInfo* pAGGRESSION;                         // 0x010
+    ActorValueInfo* pAGILITY;                         // 0x018
+    ActorValueInfo* pAIM_STABILITY;                         // 0x020
+    ActorValueInfo* pALCHEMY;                         // 0x028
+    ActorValueInfo* pANIMATION_MULT;                         // 0x030
+    ActorValueInfo* pARMOR_PERKS;                         // 0x038
+    ActorValueInfo* pASSISTANCE;                         // 0x040
+    ActorValueInfo* pATTACK_DAMAGE_MULT;                         // 0x048
+    ActorValueInfo* pBLINDNESS;                         // 0x050
+    ActorValueInfo* pBLOCK;                         // 0x058
+    ActorValueInfo* pBLOODY_MESS;                         // 0x060
+    ActorValueInfo* pBOW_SPEED_BONUS;                         // 0x068
+    ActorValueInfo* pBOW_STAGGER_BONUS;                         // 0x070
+    ActorValueInfo* pBRAIN_CONDITION;                         // 0x078
+    ActorValueInfo* pCARRY_WEIGHT;                         // 0x080
+    ActorValueInfo* pCHARISMA;                         // 0x088
+    ActorValueInfo* pCOMBAT_HEALTH_REGEN_MULT;                         // 0x090
+    ActorValueInfo* pCONFIDENCE;                         // 0x098
+    ActorValueInfo* pCRITICAL_CHANCE;                         // 0x0A0
+    ActorValueInfo* pDAMAGE_RESISTANCE;                         // 0x0A8
+    ActorValueInfo* pDEAFNESS;                         // 0x0B0
+    ActorValueInfo* pENCHANTING;                         // 0x0B8
+    ActorValueInfo* pENDURANCE;                         // 0x0C0
+    ActorValueInfo* pENDURANCE_CONDITION;                         // 0x0C8
+    ActorValueInfo* pEXPERIENCE;                         // 0x0D0
+    ActorValueInfo* pHEALTH;                         // 0x0D8
+    ActorValueInfo* pHEAL_RATE_MULT;                         // 0x0E0
+    ActorValueInfo* pIDLE_CHATTER_TIME_MIN;                         // 0x0E8
+    ActorValueInfo* pIDLE_CHATTER_TIME_MAX;                         // 0x0F0
+    ActorValueInfo* pIGNORE_CRIPPLED_LIMBS;                         // 0x0F8
+    ActorValueInfo* pINTELLIGENCE;                         // 0x100
+    ActorValueInfo* pINVISIBILITY;                         // 0x108
+    ActorValueInfo* pKARMA;                         // 0x110
+    ActorValueInfo* pLEFT_ATTACK_CONDITION;                         // 0x118
+    ActorValueInfo* pLEFT_ITEM_CHARGE;                         // 0x120
+    ActorValueInfo* pLEFT_MOBILITY_CONDITION;                         // 0x128
+    ActorValueInfo* pLEFT_WEAPON_SPEED_MULT;                         // 0x130
+    ActorValueInfo* pLOCKPICKING;                         // 0x138
+    ActorValueInfo* pLUCK;                         // 0x140
+    ActorValueInfo* pMASS;                         // 0x148
+    ActorValueInfo* pMELEE_DAMAGE;                         // 0x150
+    ActorValueInfo* pMORALITY;                         // 0x158
+    ActorValueInfo* pMOVEMENT_NOISE_MULT;                         // 0x160
+    ActorValueInfo* pNIGHT_EYE_BONUS;                         // 0x168
+    ActorValueInfo* pPERCEPTION;                         // 0x170
+    ActorValueInfo* pPERCEPTION_CONDITION;                         // 0x178
+    ActorValueInfo* pPICKPOCKET;                         // 0x180
+    ActorValueInfo* pPOISON_RESISTANCE;                         // 0x188
+    ActorValueInfo* pPOWER_ARMOR_BATTERY;                         // 0x190
+    ActorValueInfo* pPOWER_ARMOR_HEAD_CONDITION;                         // 0x198
+    ActorValueInfo* pPOWER_ARMOR_TORSO_CONDITION;                         // 0x1A0
+    ActorValueInfo* pPOWER_ARMOR_LEFT_ARM_CONDITION;                         // 0x1A8
+    ActorValueInfo* pPOWER_ARMOR_RIGHT_ARM_CONDITION;                         // 0x1B0
+    ActorValueInfo* pPOWER_ARMOR_LEFT_LEG_CONDITION;                         // 0x1B8
+    ActorValueInfo* pPOWER_ARMOR_RIGHT_LEG_CONDITION;                         // 0x1C0
+    ActorValueInfo* pRAD_HEALTH_MAX;                         // 0x1C8
+    ActorValueInfo* pRADS;                         // 0x1D0
+    ActorValueInfo* pFATIGUE_AP_MAX;                         // 0x1D8
+    ActorValueInfo* pFATIGUE;                         // 0x1E0
+    ActorValueInfo* pREFLECT_DAMAGE;                         // 0x1E8
+    ActorValueInfo* pRESTORE_CONDITION_RATE;                         // 0x1F0
+    ActorValueInfo* pRIGHT_ATTACK_CONDITION;                         // 0x1F8
+    ActorValueInfo* pRIGHT_ITEM_CHARGE;                         // 0x200
+    ActorValueInfo* pRIGHT_MOBILITY_CONDITION;                         // 0x208
+    ActorValueInfo* pROTATION_SPEED_CONDITION;                         // 0x210
+    ActorValueInfo* pSHIELD_PERKS;                         // 0x218
+    ActorValueInfo* pSHOUT_RECOVERY_MULT;                         // 0x220
+    ActorValueInfo* pSNEAK;                         // 0x228
+    ActorValueInfo* pSPEECHCRAFT;                         // 0x230
+    ActorValueInfo* pSPEED_MULT;                         // 0x238
+    ActorValueInfo* pSTAMINA;                         // 0x240
+    ActorValueInfo* pSTRENGTH;                         // 0x248
+    ActorValueInfo* pSUSPICIOUS;                         // 0x250
+    ActorValueInfo* pTELEKINESIS;                         // 0x258
+    ActorValueInfo* pUNARMED_DAMAGE;                         // 0x260
+    ActorValueInfo* pVANS_PERK;                         // 0x268
+    ActorValueInfo* pWARD_POWER;                         // 0x270
+    ActorValueInfo* pWAITING_FOR_PLAYER;                         // 0x278
+    ActorValueInfo* pWATER_BREATHING;                         // 0x280
+    ActorValueInfo* pWATER_WALKING;                         // 0x288
+    ActorValueInfo* pWEAPON_SPEED_MULT;                         // 0x290
+    ActorValueInfo* pWEAP_RELOAD_SPEED_MULT;                         // 0x298
+    ActorValueInfo* pRESTORE_HEALTH_RATE;                         // 0x2A0
+    ActorValueInfo* pRESTORE_AP_RATE;                         // 0x2A8
+    ActorValueInfo* pAP_RATE_MULT;                         // 0x2B0
+    ActorValueInfo* pRESTORE_RADS_RATE;                         // 0x2B8
+    ActorValueInfo* pRADS_RATE_MULT;                         // 0x2C0
+    ActorValueInfo* pRESTORE_FATIGUE_RATE;                         // 0x2C8
+    ActorValueInfo* pFATIGUE_RATE_MULT;                         // 0x2D0
+    ActorValueInfo* pCONDITION_RATE_MULT;                         // 0x2D8
+    ActorValueInfo* pFIRE_RESISTANCE;                         // 0x2E0
+    ActorValueInfo* pELECTRICAL_RESISTANCE;                         // 0x2E8
+    ActorValueInfo* pFROST_RESISTANCE;                         // 0x2F0
+    ActorValueInfo* pMAGIC_RESISTANCE;                         // 0x2F8
+    ActorValueInfo* pRAD_INGESTION_RESISTANCE;                         // 0x300
+    ActorValueInfo* pRAD_EXPOSURE_RESISTANCE;                         // 0x308
+    ActorValueInfo* pENERGY;                         // 0x310
+    ActorValueInfo* pENERGY_RESISTANCE;                         // 0x318
+    ActorValueInfo* pPARALYSIS;                         // 0x320
+    ActorValueInfo* pATTACK_CONDITION_ALT1;                         // 0x328
+    ActorValueInfo* pATTACK_CONDITION_ALT2;                         // 0x330
+    ActorValueInfo* pATTACK_CONDITION_ALT3;                         // 0x338
+    ActorValueInfo* pPOWER_GENERATED;                         // 0x340
+    ActorValueInfo* pPOWER_RADIATION;                         // 0x348
     ActorValueInfo* pPOWER_REQUIRED;                // 0x350: the value a workshop object reads before Workshop::IsPowered
 };
 

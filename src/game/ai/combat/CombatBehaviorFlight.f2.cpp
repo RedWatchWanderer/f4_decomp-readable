@@ -141,6 +141,7 @@ public:
   char inventoryState[0x1b0];
   float fMaxRange, fOptimalMinRange;
 };
+class CombatAimController;
 class CombatController {
 public:
   bool ChooseBestMovementDirection(const NiPoint3 &arDirection1,
@@ -152,7 +153,7 @@ public:
   char behavior[0x10];
   ActorHandle hAttacker, hTarget;
   char updateState[0x40];
-  void *pActiveAimController;
+  CombatAimController* pActiveAimController;
   char controllerState[0xc0];
   Actor *spCachedAttacker, *spCachedTarget;
 };

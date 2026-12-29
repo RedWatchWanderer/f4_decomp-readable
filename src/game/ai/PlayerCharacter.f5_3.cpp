@@ -329,6 +329,7 @@ __forceinline void UpdateSceneNode(NiAVObject* apObject, float afTime, NiCamera*
     NiAVObject_Update(apObject, kData);
 }
 
+class NiNode;
 class PlayerCharacter {
 public:
     V16(p0)
@@ -386,7 +387,7 @@ public:
     char pad308[0x5b0];
     NiPoint3 kExteriorPosition;   // 0x8b8
     char pad8C4[0x2b4];
-    void* pBiped;                 // 0xb78
+    NiNode* pBiped;                 // 0xb78
     char padB80[0x10];
     float fEyeHeight;             // 0xb90
 };

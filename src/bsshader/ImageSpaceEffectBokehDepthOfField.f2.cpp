@@ -14,10 +14,11 @@ public:
 };
 
 // A render target, depth buffer or texture bound to an image-space pass.
+class NiTexture;
 class ImageSpaceTexture {
 public:
     bool bForceAniso;
-    void* pTexture;
+    NiTexture* pTexture;
     int iRenderTarget, iDepthBuffer, iStencilBuffer;
     unsigned iFilterMode, iClampMode;
     bool bAcquiredTarget;

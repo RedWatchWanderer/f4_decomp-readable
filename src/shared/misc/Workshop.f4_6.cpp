@@ -87,6 +87,8 @@ public:
 
 
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET
 {
 public:
@@ -96,14 +98,15 @@ public:
     unsigned int m_uiRefCount; // 0x08
     unsigned int uiPad0C;      // 0x0C
     BSFixedString m_kName;     // 0x10
-    void* m_spControllers;     // 0x18
-    void* m_extra;             // 0x20
+    NiTimeController* m_spControllers;     // 0x18
+    NiExtraDataContainer* m_extra;             // 0x20
 };
 
+class NiNode;
 class NiAVObject : public NiObjectNET
 {
 public:
-    void* m_parent;        // 0x28
+    NiNode* m_parent;        // 0x28
     NiTransform m_local;   // 0x30
     NiTransform m_world;   // 0x70
     NiBound m_kWorldBound; // 0xB0
@@ -203,6 +206,7 @@ namespace BSConnectPoint
     };
 }
 
+class TESObjectCELL;
 class TESObjectREFR
 {
 public:
@@ -267,7 +271,7 @@ public:
     unsigned long long unkA0;
     unsigned long long unkA8;
     unsigned long long unkB0;
-    void* pParentCell;  // 0xB8
+    TESObjectCELL* pParentCell;  // 0xB8
     NiPoint3A Angle;    // 0xC0
     NiPoint3A Location; // 0xD0
 };

@@ -12,9 +12,10 @@
 #pragma push_macro("MAX_NUM_THREAD_TYPES")
 namespace ns_hkJobQueue_ctor {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-	void* DebugInfo;
+	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
 	long LockCount;
 	long RecursionCount;
 	void* OwningThread;
@@ -448,9 +449,10 @@ namespace ns_hkJobQueue_updateJobQueryRules {
 // src: PC_PDB_2019 0x1418ef4c0
 
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;
@@ -846,9 +848,10 @@ void hkJobQueue::updateJobQueryRules()
 #pragma push_macro("MAX_NUM_THREAD_TYPES")
 namespace ns_hkJobQueue_finishJob {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-	void* DebugInfo;
+	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
 	long LockCount;
 	long RecursionCount;
 	void* OwningThread;

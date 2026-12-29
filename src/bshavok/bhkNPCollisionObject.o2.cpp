@@ -221,9 +221,10 @@ void bhkNPCollisionObject_ClearVelocities()
 namespace ns_bhkNPCollisionObject_AddToWorld {
 // src: PDB 1.10.155 bhkNPCollisionObject::AddToWorld
 
+class hknpPhysicsSystem;
 struct bhkPhysicsSystem {
     char pad[0x18];
-    void* spSystemInstance;
+    hknpPhysicsSystem* spSystemInstance;
 };
 
 struct hknpBSWorld;
@@ -1126,12 +1127,13 @@ public:
 };
 
 
+class NiAVObject;
 class bhkNPCollisionObjectBase
 {
 public:
     const void* const* vtable;
     uint32_t refCount;
-    void* sceneObject;
+    NiAVObject* sceneObject;
     uint64_t unk18;
 };
 

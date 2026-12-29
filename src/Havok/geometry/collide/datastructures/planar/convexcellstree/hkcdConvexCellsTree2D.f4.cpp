@@ -95,6 +95,7 @@ hkcdConvexCellsTree2D::hkcdConvexCellsTree2D(hkcdPlanarGeometry* geom, PlaneHand
 
 // @f4 0x142037870
 namespace ns_hkcdConvexCellsTree2D_buildFromSolid {
+class hkcdPlanarGeometryPlanesCollection;
 class hkcdPlanarSolid {
 public:
   struct NodeIdDiscriminant;
@@ -109,7 +110,7 @@ public:
   };
   char base[0x18];
   NodeStorage *m_nodes;
-  void *m_planes;
+  hkcdPlanarGeometryPlanesCollection* m_planes;
   NodeId m_rootNodeId;
   Node &node(unsigned id) { return m_nodes->m_storage[id]; }
   Node &node(NodeId id) { return node(id.value()); }

@@ -230,7 +230,7 @@ public:
 
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pData;
     uint32_t uiCap;
     void Deallocate();

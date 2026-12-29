@@ -281,9 +281,10 @@ struct NodeMap {
   void *entries;
   NodeMap() : capacity(0), freeEntries(0), freeIndex(0), sentinel(BSTScatterTableKernel_deadbeef_CombatNavmeshSearchNode), entries(0) {}
 };
+class CombatNavmeshSearch;
 class CombatPathingGoalPolicyFindAttackLocation {
 public:
-  void *pRequest;
+  CombatNavmeshSearch* pRequest;
   char searchState[0x20];
   NiPointer<CombatAimController> spAimController;
   CombatRange OptimalRange, MaximumRange;
@@ -314,7 +315,7 @@ struct PathReference {
   }
 };
 struct CombatPathingSearchPolicy {
-  void *pState;
+  CombatNavmeshSearch* pState;
   CombatPathingSearchPolicy() : pState(0) {}
 };
 class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy {

@@ -123,10 +123,12 @@ extern VisualEffectManager* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ProcessLists_FinishModelEffect(VisualEffectManager* manager, TESObjectREFR* target, void* art);
 void ProcessLists_FinishShaderEffect(VisualEffectManager* manager, TESObjectREFR* target, void* shader);
 
+class BGSArtObject;
+class TESEffectShader;
 struct BGSReferenceEffect {
     uint8_t unk00[0x20];
-    void* artObject;
-    void* effectShader;
+    BGSArtObject* artObject;
+    TESEffectShader* effectShader;
 };
 
 // Papyrus VisualEffect.Stop.

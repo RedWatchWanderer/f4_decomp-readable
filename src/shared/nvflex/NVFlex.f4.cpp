@@ -353,6 +353,9 @@ struct BGSObjectInstance {
     }
 };
 
+class TESObjectREFR;
+class MagicItem;
+class AlchemyItem;
 struct ProjectileLaunchData {
     NiPoint3 origin;
     NiPoint3 contactNormal;
@@ -365,11 +368,11 @@ struct ProjectileLaunchData {
     float fZAngle;
     float fXAngle;
     float fYAngle;
-    void* pWorldSpace;
+    TESObjectREFR* pWorldSpace;
     TESObjectCELL* pParentCell;
-    void* pSpell;
+    MagicItem* pSpell;
     void* pTargetRef;
-    void* pIgnoreRef;
+    AlchemyItem* pIgnoreRef;
     float fPower;
     float fScale;
     uint32_t uiCastingSource;

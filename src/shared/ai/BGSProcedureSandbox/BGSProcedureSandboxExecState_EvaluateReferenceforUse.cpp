@@ -118,9 +118,10 @@ inline TESRace* ActorGetRace(Actor* apActor) {
     return (*reinterpret_cast<Slot**>(apActor))[145](apActor);
 }
 
+class TESKey;
 struct REFR_LOCK {
     unsigned char cBaseLevel;
-    void* pKey;
+    TESKey* pKey;
     char cFlags;
     unsigned int uiNumTries;
 };
@@ -137,13 +138,14 @@ class BGSIdleCollection {
 public:
     bool HasIdleForActor(Actor* apActor, TESObjectREFR* apTargetRef);
 };
+class BGSKeyword;
 class BGSIdleMarker {
 public:
     char markerData[0xb8];
     BGSIdleCollection idleCollection;
     char collectionData[0x1f];
-    void* pAnimArchType;
-    void* pFlavorAnim;
+    BGSKeyword* pAnimArchType;
+    BGSKeyword* pFlavorAnim;
 };
 
 class IAIWorldLocation {
@@ -380,6 +382,8 @@ public:
     }
 };
 
+class BSActorPathingMessageQueue;
+class IProcedureTreeExecState;
 class BGSProcedureSandboxExecState {
 public:
     // Q14: Our bit-flag and member accessors keep the inline symbol-key count aligned for L0475.
@@ -404,12 +408,12 @@ public:
     SandboxArray<SandboxFurnitureInfo> PotentialFurnitures;
     const IAIWorldLocation* pLocation;
     const PackageTarget* pAllowedTargets;
-    void* spPathRequest;
-    void* spPathToFurnitureQueue;
+    BSPathingRequest* spPathRequest;
+    BSActorPathingMessageQueue* spPathToFurnitureQueue;
     int iNumPendingPathRequests;
     unsigned int uiBitFlag;
     int eProcedure;
-    void* pProcedureExecState;
+    IProcedureTreeExecState* pProcedureExecState;
     char TargetWrapper[32];
     float fProcedureDuration;
     float fLastTimeChanged;

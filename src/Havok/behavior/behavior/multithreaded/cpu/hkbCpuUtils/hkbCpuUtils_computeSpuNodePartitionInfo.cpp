@@ -158,11 +158,12 @@ struct hkbGeneratorPartitionInfo
     }
 };
 
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode
 {
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;
-    void* m_syncInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
     char m_pad[4];
 };
 

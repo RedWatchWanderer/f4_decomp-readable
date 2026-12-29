@@ -447,11 +447,12 @@ template<class TInstanceForm> class BGSObjectInstanceT : public BGSObjectInstanc
 {
 };
 
+class ScrapHeap;
 class BSTObjectArenaScrapAllocBase
 {
 public:
     BSTObjectArenaScrapAllocBase();
-    void* pArena;
+    ScrapHeap* pArena;
 };
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase

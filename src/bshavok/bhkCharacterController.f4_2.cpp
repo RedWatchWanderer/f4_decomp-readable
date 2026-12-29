@@ -64,12 +64,13 @@ struct hknpQueryFilterData {
   unsigned m_collisionFilterInfo;
   void *m_userData;
 };
+class hknpCollisionFilter;
 struct hknpCollisionQuery {
   hknpCollisionQuery() {
     m_filter = 0;
     m_levelOfDetail = 0;
   }
-  const void *m_filter;
+  const hknpCollisionFilter* m_filter;
   hknpQueryFilterData m_filterData;
   unsigned char m_levelOfDetail;
 };
@@ -200,9 +201,10 @@ struct hknpBody {
   unsigned m_flags, m_collisionFilterInfo;
   const hknpShape *m_shape;
 };
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *scrapHeap;
+  ScrapHeap* scrapHeap;
   const hknpBody **data;
   unsigned capacity;
 };

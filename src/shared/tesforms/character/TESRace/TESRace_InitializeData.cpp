@@ -126,6 +126,8 @@ class RaceFormComponents : public TESForm {
   char fullName[16], description[24], spellList[16], skinForm[16];
   char bipedObjectForm[16], keywordForm[32], attackDataForm[16];
 };
+class TESObjectWEAP;
+class TESQuest;
 class TESRace : public RaceFormComponents, public BGSPropertySheet {
 public:
   virtual void InitializeData();
@@ -146,9 +148,9 @@ public:
   ActorValueInfo *pBipedObjectConditionA[32];
   BSTArray<void *, BSTArrayHeapAllocator> EquipSlotArray;
   unsigned uiValidEquipTypes;
-  void *pUnarmedWeapon;
+  TESObjectWEAP* pUnarmedWeapon;
   TESRace *pMorphRace, *pArmorParentRace;
-  void *pDialogueQuest;
+  TESQuest* pDialogueQuest;
   BSTArray<void *, BSTArrayHeapAllocator> SpeedOverrideA;
   BSTArray<BSFixedString, BSTArrayHeapAllocator> pPhonemeTargetsA;
   char MorphSliders[48];

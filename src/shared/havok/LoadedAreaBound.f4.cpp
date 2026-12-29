@@ -385,9 +385,10 @@ template <int Mode> struct hknpThreadSafetyCheck::Accessor {
   }
   ~Accessor() { owner.releaseReadAccess(); }
 };
+class hknpMotionManager;
 struct hknpBodyManager {
-  void *m_world;
-  void *m_motionManager;
+  hknpWorld* m_world;
+  hknpMotionManager* m_motionManager;
   hkArray<hknpBody> m_bodies;
   char managerState[0xa8];
   const hknpBody &getBody(hknpBodyId id) const {
@@ -888,9 +889,10 @@ class hknpThreadSafetyCheck {
     void acquireReadAccess();
     void releaseReadAccess();
 };
+class hknpMotionManager;
 struct hknpBodyManager {
-    void *m_world;
-    void *m_motionManager;
+    hknpWorld* m_world;
+    hknpMotionManager* m_motionManager;
     hkArray<hknpBody> m_bodies;
     char bodyState[0x40];
     unsigned m_peakBodyIndex;

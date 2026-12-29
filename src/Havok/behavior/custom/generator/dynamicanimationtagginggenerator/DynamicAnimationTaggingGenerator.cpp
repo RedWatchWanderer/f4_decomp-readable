@@ -73,11 +73,12 @@ public:
     hkbGeneratorPartitionInfo m_partitionInfo;
 };
 
+class hkbGeneratorSyncInfo;
 class DynamicAnimationTaggingGenerator : public hkbGenerator {
 public:
     DynamicAnimationTaggingGenerator(hkFinishLoadedObjectFlag flag);
     virtual void taggingVirtual();
-    void* m_pDefaultGenerator;
+    hkbGeneratorSyncInfo* m_pDefaultGenerator;
 };
 
 DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator(hkFinishLoadedObjectFlag flag)
@@ -146,7 +147,7 @@ struct hkbNodeChildInfo
     hkbNodeChildInfo() : m_node(0), m_nodeInfo(0), m_childIndex(0), m_isGenerator(false), m_isActive(false) {}
 
     hkbNode* m_node;            // 00
-    void* m_nodeInfo;           // 08
+    hkbNode* m_nodeInfo;           // 08
     short m_childIndex;         // 10
     bool m_isGenerator;         // 12
     bool m_isActive;            // 13
@@ -359,6 +360,7 @@ struct hkbGenerator;
 
 
 // src: PDB 1.10.155
+class hkbGeneratorSyncInfo;
 struct DynamicAnimationTaggingGenerator
 {
     const void *__vftable;                        // 0x00
@@ -366,7 +368,7 @@ struct DynamicAnimationTaggingGenerator
     unsigned __int64 m_userData;                  // 0x30
     unsigned char _pad1[0x50 - 0x38];             // 0x38
     hkbGeneratorPartitionInfo m_partitionInfo;    // 0x50
-    void *m_syncInfo;                             // 0x78
+    hkbGeneratorSyncInfo* m_syncInfo;                             // 0x78
     unsigned char _pad2[0x90 - 0x80];             // 0x80
     hkbGenerator *m_pDefaultGenerator;            // 0x90
 };

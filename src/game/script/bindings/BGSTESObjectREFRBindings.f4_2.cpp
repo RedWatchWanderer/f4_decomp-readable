@@ -164,6 +164,7 @@ enum ENUM_FORM_ID {
 };
 
 // The base of every form.  src: PC_PDB_2019 TESForm (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual void Unk000();
@@ -216,7 +217,7 @@ public:
 
     ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -755,6 +756,7 @@ public:
 
 
 // src: PC_PDB_2019 0x140153690
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -806,7 +808,7 @@ public:
     bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
 
 private:
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -1207,6 +1209,7 @@ public:
 
 class BSTSmartPointerIntrusiveRefCount;
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -1320,7 +1323,7 @@ public:
     virtual void Unknown6B();
     virtual void Unknown6C();
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -1421,13 +1424,14 @@ void BSTArrayBase_dtor(BSTArrayBase* apArray);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apArray, const BSTArrayBase::IAllocatorFunctor& arAllocator, uint32_t auiCapacity, uint32_t auiItemSize);
 
 // The thread scrap-heap block of a BSTArray.  src: PC_PDB_2019 (BSScrapArrayAllocator)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     BSScrapArrayAllocator() : pScrapHeap(0), pBuffer(0), uiBufferSize(0) {}
     void Deallocate();
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };

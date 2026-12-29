@@ -248,6 +248,9 @@ struct TerrainArray {
     uint32_t pad14;
 };
 
+class NiNode;
+class bhkWorld;
+class NiAVObject;
 class BSTerrainEffect : public BSTempEffect, public BSTEventSink<PositionPlayerEvent> {
 public:
     BSTerrainEffect();
@@ -256,12 +259,12 @@ public:
     uint32_t pad54;
     TerrainArray kArrayA;     // 58
     TerrainArray kArrayB;     // 70
-    void* p88;
+    NiNode* p88;
     void* p90;
     void* p98;
-    void* pa0;
+    bhkWorld* pa0;
     uint32_t uia8;
-    void* pb0;
+    NiAVObject* pb0;
 };
 
 // src: PC_PDB_2019 0x14073acb0

@@ -256,9 +256,10 @@ namespace Scaleform
 
 // @f4 0x14213e5a0
 namespace ns_Scaleform_Render_ContextImpl_Context_dtor {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-    void* DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
     long LockCount;
     long RecursionCount;
     void* OwningThread;

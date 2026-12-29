@@ -65,10 +65,11 @@ public:
   }
 };
 class BGSSoundDescriptorForm;
+class BGSSoundCategory;
 class BGSSoundDescriptor {
 public:
   virtual void Load(TESFile *);
-  void *pCategory;
+  BGSSoundCategory* pCategory;
   unsigned uiAlternateID;
 };
 class BGSAutoWeaponSoundDef : public BGSSoundDescriptor {

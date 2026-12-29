@@ -1302,9 +1302,10 @@ uint32_t RecordArray::BSTArray_StaticAvoidNode_BSTArrayHeapAllocator_Add(const A
 // @f4 0x140f4f2d0
 namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_AddUninitialized {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
     uint32_t unknown014;
@@ -1814,9 +1815,10 @@ void BSTScatterTableBase_RemoveAtImpl_StaticAvoidNodeArray(LookupOwner* self, co
 // @f4 0x140f4faf0
 namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_SetAllocSize {
 // The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
     uint32_t unknown014;

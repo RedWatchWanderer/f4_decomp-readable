@@ -1165,14 +1165,15 @@ struct ObjectRefHandle
     ObjectRefHandle& operator=(const ObjectRefHandle& arRhs) { uiHandle = arRhs.uiHandle; return *this; }
 };
 
+class NiAVObject;
 struct ViewCasterData
 {
     ObjectRefHandle hCaster;     // 00
     uint32_t        uiUnk04;     // 04
     ObjectRefHandle hTarget;     // 08
     ObjectRefHandle hActivate;   // 0C
-    void*           pUnk10;      // 10
-    void*           pUnk18;      // 18
+    NiAVObject*           pUnk10;      // 10
+    NiAVObject*           pUnk18;      // 18
     uint32_t        uiUnk20;     // 20
 };
 
@@ -1464,14 +1465,15 @@ struct ObjectRefHandle
     bool operator==(const ObjectRefHandle& arRhs) const { return uiHandle == arRhs.uiHandle; }
 };
 
+class NiAVObject;
 struct ViewCasterData
 {
     ObjectRefHandle hCaster;     // 00
     uint32_t        uiUnk04;     // 04
     ObjectRefHandle hTarget;     // 08
     uint32_t        uiUnk0C;     // 0C
-    void*           pUnk10;      // 10
-    void*           pUnk18;      // 18
+    NiAVObject*           pUnk10;      // 10
+    NiAVObject*           pUnk18;      // 18
     uint32_t        uiUnk20;     // 20
 };
 

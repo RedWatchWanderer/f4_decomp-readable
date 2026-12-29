@@ -3972,13 +3972,14 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds);
 
 // The engine's thread base class. Pause only reads the owning thread's id at +0x40.
+class _RTL_CRITICAL_SECTION_DEBUG;
 class BSThread
 {
 public:
     virtual unsigned int ThreadProc();
     virtual ~BSThread();
 
-    void* pThread;                     // 0x08
+    _RTL_CRITICAL_SECTION_DEBUG* pThread;                     // 0x08
     char threadState[0x30];            // 0x10
     unsigned int uiThreadId;           // 0x40
     unsigned int uiThreadState;        // 0x44

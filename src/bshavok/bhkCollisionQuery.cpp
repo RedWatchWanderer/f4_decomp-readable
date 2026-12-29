@@ -373,13 +373,14 @@ bhkCollisionQuery::ResultsState bhkCollisionQuery::GetResults(bhkCollisionQueryR
 namespace ns_bhkCollisionQueryRequest_ctor {
 struct bhkCollisionQueryRequest;
 
+class hknpShape;
 struct bhkCollisionQueryRequest
 {
     __m128 m0; // +0x0
     __m128 m10; // +0x10
     uint8_t pad20[0x10];
     void* CustomCollideLayers; // +0x30
-    void* spShape_m_pntr; // +0x38
+    hknpShape* spShape_m_pntr; // +0x38
     unsigned int uiFilter; // +0x40
     unsigned int uiFlags; // +0x44
     unsigned int uiResultIdx; // +0x48
@@ -607,6 +608,7 @@ bhkCollisionQueryRequest::bhkCollisionQueryRequest(const hknpClosestPointsQuery&
 namespace ns_bhkCollisionQueryRequest_ctor_hkVector4f_float_uint {
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 
+class hknpShape;
 class bhkCollisionQueryRequest
 {
 public:
@@ -614,7 +616,7 @@ public:
     __m128 To;
     __m128 Vec;
     uint64_t CustomCollideLayers;
-    void* spShape;
+    hknpShape* spShape;
     uint32_t uiFilter;
     uint32_t uiFlags;
     uint32_t uiResultIdx;
@@ -642,11 +644,12 @@ bhkCollisionQueryRequest* bhkCollisionQueryRequest_ctor(bhkCollisionQueryRequest
 // @f4 0x141dbf010
 namespace ns_bhkCollisionQueryRequest_ctor_hkVector4f_float_uint_2 {
 class hkVector4f { public: __m128 m_quad; hkVector4f() {} hkVector4f(const hkVector4f& other) : m_quad(other.m_quad) {} };
+class hknpShape;
 class bhkCollisionQueryRequest {
 public:
     hkVector4f From, To, Vec;
     unsigned __int64 CustomCollideLayers;
-    const void* spShape;
+    const hknpShape* spShape;
     unsigned uiFilter, uiFlags, uiResultIdx;
     bhkCollisionQueryRequest(const hkVector4f&, const hkVector4f&, float, unsigned, unsigned char);
 };
@@ -3320,9 +3323,10 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
+class hknpCollisionFilter;
 struct hknpClosestPointsQuery {
     hknpClosestPointsQuery();
-    const void* m_shape;
+    const hknpCollisionFilter* m_shape;
     uint64_t m_filterData;
     const void* m_filter;
     uint64_t m_shapeTagCodec;

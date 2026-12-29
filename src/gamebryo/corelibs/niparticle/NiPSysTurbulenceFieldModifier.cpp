@@ -416,14 +416,16 @@ public:
     unsigned short m_usAddedParticlesBase;
 };
 
+class NiParticleSystem;
+class NiAVObject;
 class NiPSysFieldModifier : public NiRefObject
 {
 public:
     BSFixedString name;
     unsigned int order;
-    void* particleSystem;
+    NiParticleSystem* particleSystem;
     bool active;
-    void* fieldObject;
+    NiAVObject* fieldObject;
     float m_fMagnitude;
     float attenuation;
     bool useMaxDistance;

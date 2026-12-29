@@ -479,11 +479,12 @@ inline uint32_t Find(const BSTArray<T, Allocator>& arArray, const T& arItem, uin
     return uiIndex;
 }
 
+class CombatController;
 class CombatInventory {
 public:
     bool IsItemValid(const CombatInventoryItem* apItem) const;
 
-    void* pCombatController;                                                    // 0x0
+    CombatController* pCombatController;                                                    // 0x0
     BSTArray<void*, BSTArrayHeapAllocator> InventoryArray[7];                   // 0x8
     BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> PrimaryItemArray;        // 0xb0
     BSTArray<TESForm*, BSTArrayHeapAllocator> SecondaryItemArray;               // 0xc8
@@ -2841,10 +2842,11 @@ CombatInventoryItemMagic* CombatInventory::CreateMagicInventoryItem(CombatInvent
 // @f4 0x141044c00
 namespace ns_CombatInventory_CalculateAvailableEquipSlots {
 class ActorValueInfo;
+class TBO_InstanceData;
 class BGSObjectInstance {
 public:
     TESForm* pObject;
-    void* spInstanceData;
+    TBO_InstanceData* spInstanceData;
 };
 struct ArrayIteratorBase { ~ArrayIteratorBase() {} };
 template<class T> struct ArrayIterator : ArrayIteratorBase {
@@ -2860,8 +2862,9 @@ public:
     ArrayIterator<T> begin() const { T* first = 0; if (size) first = entries(); return ArrayIterator<T>(first); }
     ArrayIterator<T> end() const { return ArrayIterator<T>(!size ? 0 : entries() + size); }
 };
+class BSExtraData;
 class BaseExtraList {
-    void* pHead;
+    BSExtraData* pHead;
     void** ppTail;
     unsigned char* pFlags;
 public:

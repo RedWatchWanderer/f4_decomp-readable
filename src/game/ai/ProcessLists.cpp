@@ -3118,6 +3118,8 @@ void Object::ProcessLists_RemoveCrimeGlobalCrimeList(Item* item)
 namespace ns_ProcessLists_IsEnemyFactionofOtherCrime {
 class TESFaction;
 
+class TESBoundObject;
+class TESForm;
 class Crime {
 public:
     unsigned int iRefCount;
@@ -3125,12 +3127,12 @@ public:
     unsigned int hCrimetarget;
     unsigned int hCriminal;
     bool breported;
-    void* pObjectStolen;
+    TESBoundObject* pObjectStolen;
     unsigned int iNumberstolen;
     void* pUnknown28;
     void* pUnknown30;
     void* pUnknown38;
-    void* pOwnership;
+    TESForm* pOwnership;
     unsigned int iCrimeNumber;
     bool bguardrespond;
     unsigned int iCrimeStamp;
@@ -3653,6 +3655,8 @@ public:
     TESForm* pWeaponSource;
 };
 
+class NiAVObject;
+class NiLight;
 class MuzzleFlash {
 public:
     MuzzleFlash(Projectile* apProjectile, TESObjectREFR* apParentRef) throw();
@@ -3661,9 +3665,9 @@ public:
     static void operator delete(void*) throw();
     bool bEnabled, bMPSEnabled, bUpdateLight;
     float fEnableTimer, fDurationTimer;
-    void* spAVObject;
-    void* spFireNode;
-    void* spLight;
+    NiAVObject* spAVObject;
+    NiAVObject* spFireNode;
+    NiLight* spLight;
     BGSProjectile* pProjectile;
     TESForm* pWeaponSource;
     ObjectRefHandle hParentReference;
@@ -6715,6 +6719,7 @@ struct ProcessData {
     void* target;
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual void Unk_00();
@@ -6789,7 +6794,7 @@ public:
     virtual void Unk_45();
     virtual void Unk_46();
     virtual void Unk_47();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -8222,10 +8227,11 @@ uint32_t EntryArray::BSTArray_Add_ProcessListJobs(void* form, float weight, bool
 
 // @f4 0x140f14650
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_Add_NiPointer_Actor {
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void* storage;
     uint32_t capacity;
 };
@@ -11117,8 +11123,9 @@ struct ActorHandles : BSTArrayHeapAllocator, BSTArrayBase {
 
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+class ScrapHeap;
 struct BSScrapArrayAllocator {
-  void* scrapHeap;
+  ScrapHeap* scrapHeap;
   ActorPtr* data;
   unsigned capacity;
 };

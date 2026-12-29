@@ -53,6 +53,8 @@ struct Unknown_FileMap {
 };
 
 // The plugin file being read.  src: PC_PDB_2019 TESFile, f4decomp_symbols.json (TESFile methods)
+class BSFile;
+class TESObjectCELL;
 class TESFile {
 public:
     CHUNK_ID GetTESChunk();
@@ -63,8 +65,8 @@ public:
     TESFile* pThreadSafeParent;
     Unknown_FileMap ThreadSafeFileMap;
     void* spPageCache;
-    void* m_pLockedFile;
-    void* m_pFile;
+    BSFile* m_pLockedFile;
+    BSFile* m_pFile;
     void* pFormUserDataBitArray;
     void* pFormVersionBitArray;
     void* pFormIDBitArray;
@@ -74,7 +76,7 @@ public:
     uint32_t m_uiBufferAllocSize;
     uint32_t m_firstCellOffset;
     uint32_t m_currCellOffset;
-    void* m_pCurrCell;
+    TESObjectCELL* m_pCurrCell;
     uint32_t m_currRefOffset;
     Unknown_Form m_currentform;
     uint32_t m_currentchunkID;

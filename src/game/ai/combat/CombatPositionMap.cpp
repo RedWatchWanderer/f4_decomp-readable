@@ -801,10 +801,11 @@ struct HandleObject
     }
 };
 
+class TESFileArray;
 struct Actor
 {
     void* formDispatch;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formId;
     uint64_t formState;

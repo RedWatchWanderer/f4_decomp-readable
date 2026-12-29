@@ -155,6 +155,10 @@ public:
     virtual ~IKeywordFormBaseBase();
 };
 
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR
     : public TESForm
     , public BSHandleRefObject
@@ -167,11 +171,11 @@ class TESObjectREFR
 {
 public:
     uint64_t ActorValueEventSource[11];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     uint64_t objRefrData[6];
-    void* pLoadedData;
-    void* pInventoryList;
-    void* spExtraList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
     uint16_t usRefScale;
     uint8_t eModelState;
     bool bPredestroyed;
@@ -677,6 +681,7 @@ public:
     uint32_t iResult;
 };
 
+class TESIdleForm;
 class BGSActionData : public ActionInput, public ActionOutput {
 public:
     BGSActionData(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTarget, Data aData, int)
@@ -690,8 +695,8 @@ public:
     virtual ~BGSActionData() {}
     virtual bool DoIt();
 
-    void* pUnk40;
-    void* pUnk48;
+    TESIdleForm* pUnk40;
+    TESIdleForm* pUnk48;
     uint32_t uiUnk50;
     uint32_t uiUnk54;
     uint32_t uiUnk58;
@@ -1109,6 +1114,7 @@ public:
     void PrintLine(const char* pcFormat, ...);
 };
 
+class BSPathingCell;
 class BSPathingLocation
 {
 public:
@@ -1120,7 +1126,7 @@ public:
     NiPoint3 Location;
     const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     unsigned short usTriangle;
     unsigned char uiFlags;
     unsigned char uiClientData;

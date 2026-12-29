@@ -164,6 +164,7 @@ struct hclTransformSetUsage
     hkArray<TransformTracker, hkContainerHeapAllocator> m_perComponentTransformTrackers;  // 0x08
 };
 
+class hclClothData;
 class hclTransformSetUsageTracker
 {
 public:
@@ -173,7 +174,7 @@ public:
     }; // 0x90
 
 protected:
-    const void* m_clothData;                                                                    // 0x00
+    const hclClothData* m_clothData;                                                                    // 0x00
     hkArray<ComponentTransformTrackers, hkContainerHeapAllocator> m_transformSetTransformUsage;  // 0x08
 
     hkBool isRead(unsigned int transformSetIndex, hclTransformSetUsage::Component component) const;

@@ -1299,6 +1299,9 @@ extern float fBS2HkScaleSC_HitData;
 
 typedef BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> DamageTypesArray;
 
+class BGSAttackData;
+class SpellItem;
+class TESAmmo;
 class HitData
 {
 private:
@@ -1317,12 +1320,12 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTarget;   // 0x44
     uint32_t hSourceRef;   // 0x48
     uint32_t unk4c;   // 0x4c
-    void *spAttackData;   // 0x50
+    BGSAttackData* spAttackData;   // 0x50
     BGSObjectInstanceT<TESObjectWEAP> Weapon;   // 0x58
-    void *pCriticalEffect;   // 0x68
-    void *pHitEffect;   // 0x70
+    SpellItem* pCriticalEffect;   // 0x68
+    SpellItem* pHitEffect;   // 0x70
     BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spVATSCommand;   // 0x78
-    const void *pAmmo;   // 0x80
+    const TESAmmo* pAmmo;   // 0x80
     DamageTypesArray *pDamageTypesA;   // 0x88
     float fHealthDamage;   // 0x90
     float fTotalDamage;   // 0x94

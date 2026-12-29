@@ -26,6 +26,7 @@ struct hknpMaterialIdBaseDiscriminant {};
 typedef hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant> hknpMaterialIdBase;
 
 
+class hknpSurfaceVelocity;
 class hknpMaterial
 {
 public:
@@ -51,7 +52,7 @@ public:
     unsigned short m_softContactDampFactor;
     unsigned char m_softContactSeperationVelocity;
     unsigned char m_pad45[3];
-    void* m_surfaceVelocity;
+    hknpSurfaceVelocity* m_surfaceVelocity;
     unsigned short m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance;
     unsigned char m_pad58[6];
     unsigned __int64 m_userData;

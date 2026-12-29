@@ -15,6 +15,7 @@ namespace ns_hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations {
 
 
 // src: Havok (hkgpConvexHull)
+class hkgpConvexHullImpl;
 class hkgpConvexHull
 {
 public:
@@ -39,7 +40,7 @@ public:
 
 	unsigned short m_memSizeAndFlags;   // 08
 	short m_referenceCount;             // 0a
-	void* m_data;                       // 10
+	hkgpConvexHullImpl* m_data;                       // 10
 	void* m_userData;                   // 18
 	int m_dimensions;                   // 20
 	void* m_config;                      // 28

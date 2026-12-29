@@ -206,6 +206,9 @@ public:
     hkbMirroredSkeletonInfo* m_mirroredSkeletonInfo;   // 0xb8
 };
 
+class hkaSkeletonMapper;
+class hkbAnimationBindingSet;
+class hkbSymbolIdMap;
 class hkbCharacterSetup : public hkReferencedObject
 {
 public:
@@ -213,13 +216,13 @@ public:
 
     char m_retargetingSkeletonMappers[16];              // 0x10
     const hkaSkeleton* m_animationSkeleton;             // 0x20
-    const void* m_ragdollToAnimationSkeletonMapper;     // 0x28
-    const void* m_animationToRagdollSkeletonMapper;     // 0x30
-    void* m_animationBindingSet;                        // 0x38
+    const hkaSkeletonMapper* m_ragdollToAnimationSkeletonMapper;     // 0x28
+    const hkaSkeletonMapper* m_animationToRagdollSkeletonMapper;     // 0x30
+    hkbAnimationBindingSet* m_animationBindingSet;                        // 0x38
     hkbCharacterData* m_data;                           // 0x40
     const hkaSkeleton* m_unscaledAnimationSkeleton;     // 0x48
     mutable hkRefPtr<hkaMirroredSkeleton> m_mirroredSkeleton; // 0x50
-    void* m_characterPropertyIdMap;                     // 0x58
+    hkbSymbolIdMap* m_characterPropertyIdMap;                     // 0x58
     hkCriticalSection* m_criticalSection;               // 0x60
 };
 

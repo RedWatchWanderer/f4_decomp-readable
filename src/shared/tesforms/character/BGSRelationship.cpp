@@ -845,6 +845,7 @@ namespace ns_BGSRelationship_GetRelationshipLevel_TESNPC {
 class TESNPC;
 
 // src: RTTI (BGSRelationship), members after CommonLibF4 TESForms.h
+class BGSAssociationType;
 class BGSRelationship
 {
 public:
@@ -853,7 +854,7 @@ public:
     unsigned char unknown008[0x18];
     TESNPC* npc1;               // 20
     TESNPC* npc2;               // 28
-    void* assocType;            // 30 (BGSAssociationType)
+    BGSAssociationType* assocType;            // 30 (BGSAssociationType)
     uint32_t packedData;        // 38
 };
 

@@ -139,11 +139,12 @@ public:
 };
 
 
+class BGSAudioEffectChain;
 struct BGSSoundOutput : TESForm, BSISoundOutputModel
 {
     void* pAttenuation;
     void* pSpeakerOutputArrays;
-    void* pEffectChain;
+    BGSAudioEffectChain* pEffectChain;
     unsigned int uiFlags;
     unsigned int eMode;
 };

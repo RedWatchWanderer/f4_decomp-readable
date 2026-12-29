@@ -1669,6 +1669,9 @@ public:
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -1705,9 +1708,9 @@ public:
     uint64_t unke8;                         // e8  the last 8 bytes of the block
     // src: PC_PDB_2019 (TESObjectREFR: the members from f0 on; the three pointers stand for LOADED_REF_DATA*,
     // BGSInventoryList* and BSTSmartPointer<ExtraDataList>)
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
-    void* spExtraList;                      // 100
+    LOADED_REF_DATA* pLoadedData;                      // f0
+    BGSInventoryList* pInventoryList;                   // f8
+    ExtraDataList* spExtraList;                      // 100
     uint16_t usRefScale;                    // 108
     uint8_t eModelState;                    // 10a
     bool bPredestroyed;                     // 10b
@@ -1715,6 +1718,7 @@ public:
 
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
+class BGSLocation;
 class Actor : public TESObjectREFR
 {
 public:
@@ -1788,7 +1792,7 @@ public:
     NiPoint3 EditorLocCoord;                // 2d8
     NiPoint3 EditorLocRot;                  // 2e4
     TESForm* pEditorLocForm;                // 2f0
-    void* pEditorLocation;                  // 2f8  BGSLocation*
+    BGSLocation* pEditorLocation;                  // 2f8  BGSLocation*
     AIProcess* pCurrentProcess;             // 300
 };
 

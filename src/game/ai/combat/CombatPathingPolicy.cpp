@@ -290,6 +290,9 @@ public:
     BSPathingLockData* pPtr; // 0x0
 };
 
+class BSNavmeshInfo;
+class BSPathingCell;
+class BSPathingAvoidNodeArray;
 class CombatPathingRequest
 {
 public:
@@ -297,22 +300,22 @@ public:
     void* unk08;     // 0x08
     void* unk10;     // 0x10
     void* unk18;     // 0x18
-    void* Start_Location_pNavMesh;     // 0x20
+    BSNavmeshInfo* Start_Location_pNavMesh;     // 0x20
     void* Start_Location_pNavMeshes;     // 0x28
-    void* Start_Location_spCell_pPtr;     // 0x30
+    BSPathingCell* Start_Location_spCell_pPtr;     // 0x30
     void* unk38;     // 0x38
     void* unk40;     // 0x40
     void* unk48;     // 0x48
     void* unk50;     // 0x50
     void* unk58;     // 0x58
     void* unk60;     // 0x60
-    void* Goal_Location_pNavMesh;     // 0x68
+    BSNavmeshInfo* Goal_Location_pNavMesh;     // 0x68
     void* Goal_Location_pNavMeshes;     // 0x70
-    void* Goal_Location_spCell_pPtr;     // 0x78
+    BSPathingCell* Goal_Location_spCell_pPtr;     // 0x78
     void* unk80;     // 0x80
     void* unk88;     // 0x88
     void* unk90;     // 0x90
-    void* Restrictions_spAvoidNodeArray_m_pObject;     // 0x98
+    BSPathingAvoidNodeArray* Restrictions_spAvoidNodeArray_m_pObject;     // 0x98
     void* unkA0;     // 0xa0
     void* unkA8;     // 0xa8
     void* unkB0;     // 0xb0

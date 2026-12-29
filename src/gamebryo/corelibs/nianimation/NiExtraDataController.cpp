@@ -209,6 +209,9 @@ void NiExtraDataController_SaveBinary(Object* apThis, unsigned __int64 auiArg1)
 namespace ns_NiExtraDataController_IsEqual {
 
 // src: RTTI (.?AVNiExtraDataController@@); fields from this function, names from the modding community (Gamebryo)
+class NiObjectNET;
+class NiTimeController;
+class NiInterpolator;
 class NiExtraDataController {
 public:
     virtual ~NiExtraDataController();
@@ -219,9 +222,9 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_pkTarget;
-    void* m_spNext_m_pObject;
-    void* m_spInterpolator_m_pObject;
+    NiObjectNET* m_pkTarget;
+    NiTimeController* m_spNext_m_pObject;
+    NiInterpolator* m_spInterpolator_m_pObject;
     const char* extraDataName;  // 50 (BSFixedString)
     NiExtraData* extraData;     // 58
 };
@@ -531,12 +534,13 @@ void BSFixedString_ctor(BSFixedString* p);
 void BSFixedString_operator_assign(BSFixedString* p, const BSFixedString* src);
 
 // NiExtraDataController  // src: PDB 1.10.155
+class NiExtraData;
 struct NiExtraDataController
 {
     const unsigned char* vftable;    // 0x00
     char pad08[0x48];                // 0x08..0x50
     BSFixedString m_kExtraDataName;  // 0x50
-    void* m_spExtraData;             // 0x58
+    NiExtraData* m_spExtraData;             // 0x58
 };
 
 // NiExtraDataController::NiExtraDataController  // src: PDB 1.10.155
@@ -634,6 +638,7 @@ public:
 };
 
 // src: PC_PDB_2019 (layout, 0x28 bytes)
+class NiTimeController;
 class NiObjectNET {
 public:
     virtual ~NiObjectNET();
@@ -660,7 +665,7 @@ public:
 
     uint8_t unk08[8];
     BSFixedString m_kName;           // 10
-    void* m_spControllers;           // 18
+    NiTimeController* m_spControllers;           // 18
     NiExtraDataContainer* pExtra;    // 20
 };
 
@@ -682,7 +687,7 @@ public:
 
     uint8_t unk00[0x50];
     BSFixedString m_kExtraDataName;   // 50
-    void* m_spExtraData;              // 58
+    NiExtraData* m_spExtraData;              // 58
 };
 
 // The target fits when it is an NiObjectNET that carries extra data with this controller's name.

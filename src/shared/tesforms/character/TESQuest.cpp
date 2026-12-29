@@ -325,11 +325,12 @@ void TESQuestEvent_Notify(uint32_t first, uint64_t second)
 namespace ns_TESQuest_ctor {
 class TESForm;
 void TESForm_ctor(TESForm *) throw();
+class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
   TESForm() { TESForm_ctor(this); }
   virtual ~TESForm();
-  void *SourceFiles;
+  TESFileArray* SourceFiles;
   unsigned iFormFlags, iFormID;
   unsigned short sInGameFormFlags;
   unsigned char cFormType;
@@ -420,8 +421,9 @@ struct BSTSmallIndexScatterTable {
 };
 struct TESCondition;
 void TESCondition_ctor(TESCondition *) throw();
+class TESConditionItem;
 struct TESCondition {
-  void *pHead;
+  TESConditionItem* pHead;
   TESCondition() { TESCondition_ctor(this); }
 };
 template <class C> struct DynamicMemoryManagementPol {};
@@ -958,6 +960,7 @@ struct QuestFileMap
 extern QuestFileMap PartialQuestDataFileMap_at_8;  // the file each partially loaded quest came from
 
 // src: PC_PDB_2019 (layout); virtual functions: modding community
+class TESFileArray;
 class TESForm
 {
 public:
@@ -975,7 +978,7 @@ public:
 
     TESFile* GetFile(int aiIndex);
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -1878,11 +1881,12 @@ public:
 };
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
     void* Allocate(unsigned int auiSize) const;
 
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 
 // Objects stored in pages of PAGE_SIZE, each page ending with the link to the next.
@@ -9469,11 +9473,12 @@ class BGSQuestObjective;
 class TESGlobal;
 
 // src: reasoned name for the quest form's inherited form data
+class TESFileArray;
 class BGSStoryManagerTreeForm {
 protected:
     virtual ~BGSStoryManagerTreeForm();
 
-    const void* sourceFiles;
+    const TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -13318,11 +13323,12 @@ namespace ns_FindFirstGreaterEqualSorted_BGSQuestObjective_lambda_c44eb92c_bool 
 // of an equal item (and sets arbFoundExact) or the index the value would be inserted at.
 
 // src: PC_PDB_2019 (BGSQuestObjective, reduced)
+class TESQuest;
 class BGSQuestObjective
 {
 public:
     const char* strDisplayText;      // 00 (BGSLocalizedString)
-    void* pOwnerQuest;               // 08 (TESQuest*)
+    TESQuest* pOwnerQuest;               // 08 (TESQuest*)
     void* pTargetsA;                 // 10 (TESQuestTarget**)
     unsigned int uiNumTargets;       // 18
     unsigned short usIndex;          // 1C
@@ -13927,10 +13933,11 @@ namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_2c8a76c0 {
 
 struct BGSSaveLoadGame;
 
+class TESFileArray;
 struct TESTopicInfo
 {
     void* vtbl;                 // 0x00
-    void* pSourceFiles;         // 0x08
+    TESFileArray* pSourceFiles;         // 0x08
     uint32_t iFormFlags;        // 0x10
 };
 
@@ -14228,10 +14235,11 @@ namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_72ddcbe0 {
 
 struct BGSSaveLoadGame;
 
+class TESFileArray;
 struct TESTopicInfo
 {
     void* vtbl;                 // 0x00
-    void* pSourceFiles;         // 0x08
+    TESFileArray* pSourceFiles;         // 0x08
     uint32_t iFormFlags;        // 0x10
 };
 
@@ -14968,10 +14976,11 @@ namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_f5e8f026 {
 
 struct BGSSaveLoadGame;
 
+class TESFileArray;
 struct TESTopicInfo
 {
     void* vtbl;                 // 0x00
-    void* pSourceFiles;         // 0x08
+    TESFileArray* pSourceFiles;         // 0x08
     uint32_t iFormFlags;        // 0x10
 };
 
@@ -15082,11 +15091,12 @@ public:
     virtual ~TESForm();
 };
 
+class TESQuest;
 class TESTopic : public TESForm
 {
 public:
     uint8_t unk08[0x38];  // 0x08
-    void* unk40;          // 0x40
+    TESQuest* unk40;          // 0x40
 };
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -15137,10 +15147,11 @@ namespace ns_BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach_lambda_fe8e86d2 {
 
 struct BGSSaveLoadGame;
 
+class TESFileArray;
 struct TESTopicInfo
 {
     void* vtbl;                 // 0x00
-    void* pSourceFiles;         // 0x08
+    TESFileArray* pSourceFiles;         // 0x08
     uint32_t iFormFlags;        // 0x10
 };
 
@@ -15389,6 +15400,8 @@ template BSContainer::ForEachResult BSTArray<TESTopic*, BSTArrayHeapAllocator>::
 
 // @f4 0x1405e8820
 namespace ns_BSTArray_ForEach_ContainsKeywordDialogueFunctor {
+class BGSDialogueBranch;
+class BGSKeyword;
 class TESTopic
 {
 public:
@@ -15396,9 +15409,9 @@ public:
     uint16_t unknown30;
     uint16_t usKeywordMode;
     uint32_t unknown34;
-    void* pOwnerQuest;
+    BGSDialogueBranch* pOwnerQuest;
     uint64_t unknown40;
-    void* pKeyword;
+    BGSKeyword* pKeyword;
 };
 
 enum ForEachResult { kStop, kContinue };
@@ -15960,7 +15973,7 @@ class BGSBaseAlias
 public:
     void* pVTable;            // 00
     void* pAliasNamePad;      // 08
-    void* pOwningQuest;       // 10
+    TESQuest* pOwningQuest;       // 10
     uint32_t uiAliasID;       // 18
 };
 
@@ -19263,13 +19276,15 @@ void TESQuest::ForEachTopicArray<TESQuest::ForEachTopicFunctor<TESQuest::Contain
 
 // @f4 0x1405ead80
 namespace ns_TESQuest_ForEachTopicArray_ContainsKeywordDialogueFunctor {
+class BGSDialogueBranch;
+class BGSKeyword;
 struct TESTopic {
     uint8_t pad00[0x32];
     uint16_t subtype;
     uint8_t pad34[4];
-    void* ownerBranch;
+    BGSDialogueBranch* ownerBranch;
     uint8_t pad40[8];
-    void* subtypeKeyword;
+    BGSKeyword* subtypeKeyword;
 };
 
 namespace {
@@ -21204,6 +21219,9 @@ class TESQuest : public TESForm {
 uint8_t* ConditionCheckParams_ctor_TESCondition(uint8_t* fields) throw();
 
 // What a condition is checked against.  src: PC_PDB_2019 ConditionCheckParams
+class BGSStoryEvent;
+class Actor;
+class BGSPackageDataList;
 struct ConditionCheckParams {
     ConditionCheckParams() { ConditionCheckParams_ctor_TESCondition(reinterpret_cast<uint8_t*>(this)); }
 
@@ -21212,9 +21230,9 @@ struct ConditionCheckParams {
     TESObjectREFR* pActionRef;
     TESObjectREFR* pTargetRef;
     const TESQuest* pScopeQuest;
-    const void* pScopeEvent;
-    void* pScopeActor;
-    const void* pRunningPackageData;
+    const BGSStoryEvent* pScopeEvent;
+    Actor* pScopeActor;
+    const BGSPackageDataList* pRunningPackageData;
     void* pObjectTemplateItem;
     const TESForm* pExtraForms[5];
     uint32_t uiExtraFormCount;
@@ -21226,14 +21244,16 @@ class Unknown_RefArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // A target of a quest objective.  src: PC_PDB_2019 TESQuestTarget
+class TESConditionItem;
+class BGSKeyword;
 class TESQuestTarget {
 public:
     void UpdateTargetArray(const TESQuest& quest, ConditionCheckParams* params, bool force);
 
     uint8_t cFlags;
-    void* objConditions;
+    TESConditionItem* objConditions;
     uint32_t uiTargetAlias;
-    void* pKeyword;
+    BGSKeyword* pKeyword;
     Unknown_RefArray TargetA;
 };
 
@@ -21355,16 +21375,20 @@ class TESQuest : public TESForm {
 };
 
 // The context a condition is evaluated in.  src: PC_PDB_2019 ConditionCheckParams
+class TESObjectREFR;
+class BGSStoryEvent;
+class Actor;
+class BGSPackageDataList;
 struct ConditionCheckParams {
     ConditionCheckParams();
     void InitFromForm(const TESForm* form);
 
-    void* pActionRef;
-    void* pTargetRef;
+    TESObjectREFR* pActionRef;
+    TESObjectREFR* pTargetRef;
     const TESQuest* pScopeQuest;
-    const void* pScopeEvent;
-    void* pScopeActor;
-    const void* pRunningPackageData;
+    const BGSStoryEvent* pScopeEvent;
+    Actor* pScopeActor;
+    const BGSPackageDataList* pRunningPackageData;
     void* pObjectTemplateItem;
     const TESForm* pExtraForms[5];
     uint32_t uiExtraFormCount;
@@ -21416,14 +21440,16 @@ public:
 class TESQuestTarget;
 
 // The quest target's references.  src: PC_PDB_2019 TESQuestTarget
+class TESConditionItem;
+class BGSKeyword;
 class TESQuestTarget {
 public:
     void UpdateTargetArray(const TESQuest& quest, ConditionCheckParams* params, bool forceRepath);
 
     uint8_t cFlags;
-    void* objConditions;
+    TESConditionItem* objConditions;
     uint32_t uiTargetAlias;
-    void* pKeyword;
+    BGSKeyword* pKeyword;
     BSTArray<void*> TargetA;
 };
 
@@ -21525,22 +21551,27 @@ struct DIALOGUE_DATA
     unsigned int uiFlags;
 };
 
+class TESTopic;
+class TESGlobal;
 struct TESTopicInfo : TESForm
 {
-    void* pParentTopic;
-    void* pResetGlobal;
-    void* pDataInfo;
+    TESTopic* pParentTopic;
+    TESGlobal* pResetGlobal;
+    TESTopicInfo* pDataInfo;
 };
 
+class BGSDialogueBranch;
+class TESQuest;
+class BGSKeyword;
 struct __declspec(align(8)) TESTopic
 {
     TESForm form;
     TESFullName fullName;
     DIALOGUE_DATA m_Data;
     unsigned int m_uiPriorityAndJournalIndex;
-    void* pOwnerBranch;
-    void* pOwnerQuest;
-    void* pSubtypeKeyword;
+    BGSDialogueBranch* pOwnerBranch;
+    TESQuest* pOwnerQuest;
+    BGSKeyword* pSubtypeKeyword;
     TESTopicInfo** pTopicInfosA;
     void* pInfoTree;
     unsigned int uiNumTopicInfos;

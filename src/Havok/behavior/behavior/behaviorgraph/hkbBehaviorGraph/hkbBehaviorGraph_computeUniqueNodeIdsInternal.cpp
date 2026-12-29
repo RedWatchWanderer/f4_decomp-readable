@@ -11,6 +11,7 @@ enum hkbNodeType
     HKB_NODE_TYPE_STATE_MACHINE = 8
 };
 
+class hkbNodeInfo;
 class hkbNode : public hkReferencedObject
 {
 public:
@@ -23,7 +24,7 @@ private:
     hkUint16 m_id;
     hkUint8 m_cloneState;
     hkEnum<hkbNodeType, hkUint8> m_type;
-    void* m_nodeInfo;
+    hkbNodeInfo* m_nodeInfo;
 };
 
 class hkbGenerator : public hkbNode

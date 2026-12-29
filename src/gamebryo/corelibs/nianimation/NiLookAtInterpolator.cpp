@@ -60,6 +60,7 @@ struct Transform {
     unsigned field00, field04, field08, field0c, field10, field14, field18, field1c;
 };
 class NiCloningProcess {};
+class NiAVObject;
 class NiLookAtInterpolator {
 public:
     void* field00;
@@ -68,7 +69,7 @@ public:
     Flags flags;
     unsigned short field1a;
     unsigned field1c;
-    void* m_pkLookAt;
+    NiAVObject* m_pkLookAt;
     String name;
     Transform transform;
     Ptr refs[3];

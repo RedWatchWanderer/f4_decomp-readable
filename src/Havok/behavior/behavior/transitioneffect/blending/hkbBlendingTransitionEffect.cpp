@@ -143,12 +143,13 @@ public:
     uint8_t m_boneIndices[0x10];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 // Blend curve shapes.  src: PC_PDB_2019 (class name)
@@ -352,9 +353,10 @@ int hkbBlendingTransitionEffect_deactivate(Object* apArg1)
 
 // @f4 0x141ecc790
 namespace ns_hkbBlendingTransitionEffect_getChildren {
+class hkbNode;
 struct hkbNodeChildInfo {
     void* m_node;
-    void* m_syncInfo;
+    hkbNode* m_syncInfo;
     bool m_ignoreEvents;
     bool m_isSync;
     bool m_isEcho;
@@ -370,6 +372,7 @@ struct hkbNodeChildInfo {
     {}
 };
 
+class hkbGenerator;
 class hkbTransitionEffect {
 protected:
     int getEventMode();

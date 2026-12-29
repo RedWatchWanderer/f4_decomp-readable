@@ -63,6 +63,8 @@ public:
     char pad_024[4];            // 0x24
 };
 
+class NiAVObject;
+class NiNode;
 class ThirdPersonState : public TESCameraState
 {
 public:
@@ -81,9 +83,9 @@ public:
     NiPoint3 NearestHitDir;                // 0xb4
     NiPoint2 FreeRotation;                 // 0xc0
     BSFixedString AnimatedBoneName;        // 0xc8
-    void* p3rdPersonCameraObj;             // 0xd0
-    void* p3rdPersonFOVControl;            // 0xd8
-    void* spAnimatedBone;                  // 0xe0
+    NiAVObject* p3rdPersonCameraObj;             // 0xd0
+    NiNode* p3rdPersonFOVControl;            // 0xd8
+    NiAVObject* spAnimatedBone;                  // 0xe0
     float fTargetZoomOffset;               // 0xe8
     float fCurrentZoomOffset;              // 0xec
     float fTargetYaw;                      // 0xf0

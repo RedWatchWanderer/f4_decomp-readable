@@ -112,20 +112,28 @@ struct MenuControlsSingleton
 };
 
 // src: PC_PDB_2019 (MenuControls)
+class GFxConvertHandler;
+class DisconnectHandler;
+class ClickHandler;
+class QuickSaveLoadHandler;
+class MenuOpenHandler;
+class ScreenshotHandler;
+class CameraZoomHandler;
+class PipboyHandler;
 class MenuControls : public BSInputEventReceiver, public MenuControlsSingleton
 {
 public:
     ~MenuControls();
 
     BSTArray<BSInputEventUser*, BSTArrayHeapAllocator> HandlersA;   // 18
-    void* pConvertHandler;          // 30
-    void* pDisconnectHandler;       // 38
-    void* pClickHandler;            // 40
-    void* pQuickSaveLoadHandler;    // 48
-    void* pMenuOpenHandler;         // 50
-    void* pScreenshotHandler;       // 58
-    void* pCameraZoomHandler;       // 60
-    void* pPipboyHandler;           // 68
+    GFxConvertHandler* pConvertHandler;          // 30
+    DisconnectHandler* pDisconnectHandler;       // 38
+    ClickHandler* pClickHandler;            // 40
+    QuickSaveLoadHandler* pQuickSaveLoadHandler;    // 48
+    MenuOpenHandler* pMenuOpenHandler;         // 50
+    ScreenshotHandler* pScreenshotHandler;       // 58
+    CameraZoomHandler* pCameraZoomHandler;       // 60
+    PipboyHandler* pPipboyHandler;           // 68
 
 private:
     void UnregisterHandlers();
@@ -283,6 +291,13 @@ extern bool MenuOpenHandler_bMenuOpenedThisFrame;
 extern BSInputEventQueue* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
+class GFxConvertHandler;
+class DisconnectHandler;
+class ClickHandler;
+class QuickSaveLoadHandler;
+class MenuOpenHandler;
+class ScreenshotHandler;
+class PipboyHandler;
 class MenuControls : public BSInputEventReceiver {
 public:
     void PerformInputProcessing(const InputEvent* apQueueHead) throw();
@@ -290,14 +305,14 @@ public:
     void* pReceiverPad;
     void* pSingletonPad;
     BSTArray<BSInputEventUser*, BSTArrayHeapAllocator> HandlersA;
-    void* pConvertHandler;
-    void* pDisconnectHandler;
-    void* pClickHandler;
-    void* pQuickSaveLoadHandler;
-    void* pMenuOpenHandler;
-    void* pScreenshotHandler;
+    GFxConvertHandler* pConvertHandler;
+    DisconnectHandler* pDisconnectHandler;
+    ClickHandler* pClickHandler;
+    QuickSaveLoadHandler* pQuickSaveLoadHandler;
+    MenuOpenHandler* pMenuOpenHandler;
+    ScreenshotHandler* pScreenshotHandler;
     CameraZoomHandler* pCameraZoomHandler;
-    void* pPipboyHandler;
+    PipboyHandler* pPipboyHandler;
 };
 
 // src: PC_PDB_2019 0x1412a7e90
@@ -383,12 +398,13 @@ public:
     virtual ~ScreenshotHandler();
     uint16_t screenshotQueued;
 };
+class BSInputEnableLayer;
 class CameraZoomHandler : public BSInputEventUser {
 public:
     CameraZoomHandler() : fZoomDelta(0.0f), pCamera(0) {}
     virtual ~CameraZoomHandler();
     float fZoomDelta;
-    void* pCamera;
+    BSInputEnableLayer* pCamera;
 };
 
 template <class T>

@@ -611,10 +611,11 @@ public:
 extern BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
 
 // A race.  src: PC_PDB_2019 TESForm (iFormID at 0x14)
+class TESFileArray;
 class TESRace {
 public:
     void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
 };

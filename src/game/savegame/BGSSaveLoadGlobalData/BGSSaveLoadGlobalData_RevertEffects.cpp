@@ -104,18 +104,23 @@ class TESObjectCELL;
 class Sky;
 
 // Layout from PC_PDB_2019, declared up to listActiveImageSpaceModifiers.
+class GridCellArray;
+class NiNode;
+class NiDirectionalLight;
+class NiFogProperty;
+class TESRegion;
 class TES
 {
 public:
     void* pEventSinkVtblA;              // 0x00 BSTEventSink<StreamOpenedEvent> base
     void* pEventSinkVtblB;              // 0x08 BSTEventSink<PositionPlayerEvent> base
     void* pGridDistantA;
-    void* pGridCellA;
-    void* pObjRoot;
-    void* pLODLandRoot;
-    void* pObjLODWaterRoot;
-    void* pObjLight;
-    void* pObjFog;
+    GridCellArray* pGridCellA;
+    NiNode* pObjRoot;
+    NiNode* pLODLandRoot;
+    NiNode* pObjLODWaterRoot;
+    NiDirectionalLight* pObjLight;
+    NiFogProperty* pObjFog;
     int iCurrentGridX;
     int iCurrentGridY;
     int iCurrentQueuedX;
@@ -129,7 +134,7 @@ public:
     int iSaveGridY;
     void* pfnTACCallbackFunc;
     void* pTACCallbackData;
-    void* pTACRegionFilter;
+    TESRegion* pTACRegionFilter;
     Sky* pSky;
     BSSimpleList<ImageSpaceModifierInstancePtr> listActiveImageSpaceModifiers;   // 0xA0
 };

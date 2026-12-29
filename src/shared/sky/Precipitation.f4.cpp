@@ -275,6 +275,7 @@ template <class T, class A, unsigned N> class BSTObjectArena
     BSTObjectArena() : head(0), next(&head), tail(0), freePages(0), pEnd(0), pBegin(0), size(0) {}
     ~BSTObjectArena();
 };
+class BSCompoundFrustum;
 class BSCullingGroup
 {
   public:
@@ -289,7 +290,7 @@ class BSCullingGroup
     BSCuller* pCurP1;
     BSTObjectArena<BSCuller, CullerArenaAlloc, 1> kP2GeomCuller;
     BSCuller* pCurP2;
-    void* pCompoundFrustum;
+    BSCompoundFrustum* pCompoundFrustum;
     const NiCamera* pCamera;
     bool bUseExistingVis, bCallFadeNodeOnVisible, bIgnorePrecull;
     BSCullingGroup()

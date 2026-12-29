@@ -554,6 +554,7 @@ public:
     bool HasHeading() const { return (Location.uiClientData & 3) == 1; }
 };
 
+class IMovementParameters;
 class BSPathingRequest {
 public:
     void* requestState[2];
@@ -566,7 +567,7 @@ public:
         unsigned char movement[0x1c];
     } ActorAttributes;
     unsigned char ActorAvoidanceParameters[0x20];
-    void* spDefaultParameters;
+    IMovementParameters* spDefaultParameters;
     unsigned char MeanderSettings[0x18];
     BSTArray<BSPathingStart, BSTArrayHeapAllocator> OptionalStartArray;
 
@@ -575,10 +576,11 @@ public:
     }
 };
 
+class MovementMessage;
 class BSPathingNode {
 public:
     BSPathingLocation Location;
-    void* spActionAtNode;
+    MovementMessage* spActionAtNode;
     NiPoint3 Tangent;
 };
 
@@ -784,10 +786,11 @@ public:
 };
 extern bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(const BSPathingLocation *, MeshPtr *,
                           unsigned short &) throw();
+class MovementMessage;
 class BSPathingNode {
 public:
   BSPathingLocation Location;
-  void *spActionAtNode;
+  MovementMessage* spActionAtNode;
   NiPoint3 Tangent;
   ~BSPathingNode() throw();
 };

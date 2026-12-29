@@ -356,6 +356,7 @@ public:
     Data data;                              // +24 name is a guess
 };
 
+class TESIdleForm;
 class ActionOutput
 {
 public:
@@ -364,8 +365,8 @@ public:
     BSFixedString strEvent;         // +00 name is a guess
     BSFixedString strSecondEvent;   // +08 name is a guess
     uint32_t uiUnknown10;           // meaning unknown
-    void* pUnknown18;               // meaning unknown (zeroed as a pointer)
-    void* pUnknown20;               // meaning unknown (zeroed as a pointer)
+    TESIdleForm* pUnknown18;               // meaning unknown (zeroed as a pointer)
+    TESIdleForm* pUnknown20;               // meaning unknown (zeroed as a pointer)
     uint32_t uiUnknown28;           // meaning unknown
 };
 

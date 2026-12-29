@@ -404,6 +404,7 @@ public:
     }
 };
 
+class BSNavmeshInfo;
 class BSPathingLocation {
 public:
     BSPathingLocation();
@@ -411,7 +412,7 @@ public:
     const BSTSmartPointer<BSPathingCell>& GetCell() const;
     bool GetNavMesh(BSTSmartPointer<BSNavmesh>&) const;
     NiPoint3 Location;
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
     BSPathingCell* spCell;
     unsigned short usTriangle;

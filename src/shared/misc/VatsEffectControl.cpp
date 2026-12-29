@@ -1162,13 +1162,16 @@ public:
     virtual BSGeometry* IsGeometry();
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
     BSFixedString m_name;
-    void* m_spControllers;
-    void* m_spExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_spExtra;
 };
 
+class NiCollisionObject;
 class NiAVObject : public NiObjectNET {
 public:
     NiNode* m_pkParent;
@@ -1176,7 +1179,7 @@ public:
     NiTransform m_kWorld;
     NiBound m_kWorldBound;
     NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     unsigned long long m_uFlags;
     unsigned long long uiUserData;
     float fFadeAmount;
@@ -2422,9 +2425,10 @@ struct ObjectPointer {
 
 // Allocator that keeps its items in the scrap heap's block.
 // src: RTTI (the symbol map names the vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* heap;
+    ScrapHeap* heap;
     ObjectPointer* entries;
     uint32_t capacity;
 };

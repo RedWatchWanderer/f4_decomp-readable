@@ -90,13 +90,14 @@ public:
     hkVector4f m_modelUpMS;   // 40
 };
 
+class hkbAnimationBindingSet;
 class hkbCharacterSetup {
 public:
     char m_pad[0x20];
     const hkaSkeleton* m_animationSkeleton;                          // 20
     const hkaSkeletonMapper* m_ragdollToAnimationSkeletonMapper;     // 28
     const hkaSkeletonMapper* m_animationToRagdollSkeletonMapper;     // 30
-    void* m_animationBindingSet;                                     // 38
+    hkbAnimationBindingSet* m_animationBindingSet;                                     // 38
     hkbCharacterData* m_data;                                        // 40
 };
 

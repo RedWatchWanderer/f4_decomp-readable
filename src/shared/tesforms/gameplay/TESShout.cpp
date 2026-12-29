@@ -426,6 +426,7 @@ class BGSEquipSlot;
 class TESBoundObject;
 
 
+class TESFileArray;
 class TESForm : public BaseFormComponent {
 public:
     enum { kFlagInitialized = 3 };
@@ -438,7 +439,7 @@ public:
     static void AddCompileIndex(uint32_t& arFormID, TESFile* apFile);
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

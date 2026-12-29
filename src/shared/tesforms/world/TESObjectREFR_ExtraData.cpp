@@ -1228,12 +1228,13 @@ class BGSSoundKeywordMapping;
 
 
 // src: PC_PDB_2019 (BaseExtraList)
+class BSExtraData;
 class BaseExtraList
 {
 public:
     BSExtraData* GetExtraData(unsigned char aucType) const throw();
 
-    void* pHead;
+    BSExtraData* pHead;
     void* ppTail;
     void* pPresence;
 };
@@ -2000,6 +2001,7 @@ struct ExtraHandle
     uint32_t handle;                  // 0x08
 };
 
+class TESObjectCELL;
 struct TESObjectREFR
 {
     char pad00[0x1a];
@@ -2007,7 +2009,7 @@ struct TESObjectREFR
     char pad1b[0x20 - 0x1b];
     HandleRefObject handleRefObject;       // 0x20
     char pad30[0xb8 - 0x30];
-    void* parentCell;                                // 0xb8
+    TESObjectCELL* parentCell;                                // 0xb8
     char padc0[0xe0 - 0xc0];
     Form* baseForm;                        // 0xe0
     char pade8[0x100 - 0xe8];
@@ -3288,12 +3290,13 @@ struct LocalBSHandleRefObject
     volatile long m_uiRefCount;       // 0x08
 };
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     char pad00[0x20];
     LocalBSHandleRefObject handleRefObject;   // 0x20
     char pad30[0xd0];
-    void* extraList;                               // 0x100
+    ExtraDataList* extraList;                               // 0x100
 };
 
 template <class T>
@@ -3458,9 +3461,10 @@ bool ContainsLeveledCreatureExtraData(const ExtraDataList* list);
 bool TESActorBaseData_GetUsesLeveledTemplate(const TESLeveledList* list, int32_t level);
 
 // src: RTTI (class name); the common form header.
+class TESFileArray;
 struct TESForm {
     const void* const* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -4304,10 +4308,11 @@ bool TESObjectREFR::HasLocationRefType(BGSLocationRefType* type) const
 // @f4 0x140480d80
 namespace ns_TESObjectREFR_GetLocRefTypeArray {
 
+class BSExtraData;
 struct ExtraDataList
 {
     void* records;
-    void* presenceBits;
+    BSExtraData* presenceBits;
     void* recordPool;
     ReadWriteLock lock;
 };
@@ -4426,12 +4431,14 @@ add:
 // @f4 0x140480e80
 namespace ns_TESObjectREFR_CheckUsesExternalEmittance {
 // Private type for TESObjectREFR (not in shared headers yet, flagged Q5)
+class TESBoundObject;
+class ExtraDataList;
 struct TESObjectREFR { // src: PDB 1.10.155
     void* vtable;              // +0x00
     char pad8[0xD8];           // +0x08 to +0xE0
-    void* pObjectReference;    // +0xE0
+    TESBoundObject* pObjectReference;    // +0xE0
     char padE8[0x18];          // +0xE8 to +0x100
-    void* spExtraList;         // +0x100
+    ExtraDataList* spExtraList;         // +0x100
 };
 
 // ExtraDataList::GetEmittanceSource  // src: PDB 1.10.155
@@ -4816,12 +4823,13 @@ struct Object7
     int m8;
 };
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     uint8_t pad0[0xe0];
     Object2* data_pObjectReference;
     uint8_t pade8[0x18];
-    void* spExtraList_pPtr;
+    ExtraDataList* spExtraList_pPtr;
 
     void SetAcousticParent(Object5 aParentSpace);
 };
@@ -5524,6 +5532,7 @@ void* CreateAttachRefController(void*, void*, void*);
 void* NiAVObject_Update(void*, void*);
 Object3* BSUtilities_GetObjectByName(void*, void*, unsigned char, bool);
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     virtual void vf0();
@@ -5671,7 +5680,7 @@ struct TESObjectREFR
     uint8_t pad8[0xe8];
     Object7* pLoadedData;
     uint8_t padf8[0x8];
-    void* spExtraList_pPtr;
+    ExtraDataList* spExtraList_pPtr;
 };
 
 void TESObjectREFR::AttachAllChildRef3D()
@@ -5756,12 +5765,13 @@ struct LocalBSHandleRefObject
     volatile long m_uiRefCount;
 };
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     char pad00[0x20];
     LocalBSHandleRefObject handleRefObject;
     char pad30[0xd0];
-    void* extraList;
+    ExtraDataList* extraList;
 };
 
 template <class T>
@@ -7289,10 +7299,11 @@ namespace BSContainer {
 int GetProjectileSourceCategory(const TESForm* apForm);
 
 // src: PC_PDB_2019 (LEVELED_OBJECT)
+class ContainerItemExtra;
 struct LEVELED_OBJECT
 {
     TESForm* pForm;             // 00
-    void* pItemExtra;           // 08
+    ContainerItemExtra* pItemExtra;           // 08
     unsigned short usCount;     // 10
     unsigned short usLevel;     // 12
     signed char cChanceNone;    // 14
@@ -7300,6 +7311,7 @@ struct LEVELED_OBJECT
 
 
 // src: PC_PDB_2019 (TESLeveledList)
+class TESGlobal;
 class TESLeveledList : public BaseFormComponent
 {
 public:
@@ -7308,7 +7320,7 @@ public:
     template <class Func>
     BSContainer::ForEachResult ForEachNonListFormRecursive(const Func& arFunc) const;
 
-    void* pChanceGlobal;                // 08
+    TESGlobal* pChanceGlobal;                // 08
     void* pKeywordChanceA;              // 10
     LEVELED_OBJECT* pLeveledListA;      // 18
     LEVELED_OBJECT** pScriptAddedListA; // 20
@@ -7810,6 +7822,8 @@ struct Bound
     float radius;
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject
 {
 public:
@@ -7821,8 +7835,8 @@ public:
 
     uint32_t referenceCount;
     const char* name;
-    void* controller;
-    void* extraData;
+    NiTimeController* controller;
+    NiExtraDataContainer* extraData;
     NiNode* parent;
     Transform local;
     Transform world;
@@ -8751,10 +8765,11 @@ extern "C" void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSm
 
 // @f4 0x140486730
 namespace ns_GetLinkedTeleportData {
+class TESObjectCELL;
 class DoorTeleportData
 {
 public:
-    void* pTransitionCell;
+    TESObjectCELL* pTransitionCell;
     uint32_t hLinkedDoor;
     float position[3];
     float rotation[3];

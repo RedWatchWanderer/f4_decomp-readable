@@ -955,11 +955,12 @@ struct PACKAGE_DATA
 
 
 // src: RTTI (TESDialoguePackageData; TESPackageData first); fields are named by their offset
+class TESTopic;
 class TESDialoguePackageData : public TESPackageData
 {
 public:
     unsigned char unknown008[0x8];
-    void* unknown010;      // 10
+    TESTopic* unknown010;      // 10
     unsigned char unknown018[0x9];
     uint8_t unknown021;    // 21
 };
@@ -1047,11 +1048,12 @@ struct PACKAGE_DATA
 
 
 // src: RTTI (TESDialoguePackageData; TESPackageData first); fields are named by their offset
+class TESTopic;
 class TESDialoguePackageData : public TESPackageData
 {
 public:
     unsigned char unknown008[0x8];
-    void* unknown010;      // 10
+    TESTopic* unknown010;      // 10
     unsigned char unknown018[0x9];
     uint8_t unknown021;    // 21
 };
@@ -2274,6 +2276,7 @@ class BGSIdleCollection;
 class TESCombatStyle;
 class TESQuest;
 
+class TESConditionItem;
 class TESPackage : public TESForm
 {
 public:
@@ -2285,7 +2288,7 @@ public:
     PackageTarget* pPackTarg;           // 40
     BGSIdleCollection* pIdleCollection; // 48
     PackageSchedule packSched;          // 50
-    void* packConditions;               // 60
+    TESConditionItem* packConditions;               // 60
     TESCombatStyle* pCombatStyle;       // 68
     TESQuest* pOwnerQuest;              // 70
     uint8_t pad78[0xc0 - 0x78];
@@ -2502,22 +2505,24 @@ public:
 };
 
 // src: PC_PDB_2019 (TESCondition)
+class TESConditionItem;
 class TESCondition
 {
 public:
     // src: symbol map (TESCondition::InitItem)
     void InitItem(TESForm* owner);
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 // src: PC_PDB_2019 (PackageEventAction)
+class TESIdleForm;
 struct PackageEventAction
 {
     // src: symbol map (PackageEventAction::InitItem)
     void InitItem(TESForm* owner);
 
-    void* pIdle;            // 00
+    TESIdleForm* pIdle;            // 00
     uint32_t eType;         // 08
     uint8_t pad0c[0x18 - 0x0c];
 };
@@ -3224,12 +3229,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes, the members of TESPackage start at 20)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -3527,6 +3533,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESPackage: its TESForm base is at 0)
+class TESPackageData;
 class TESPackage : public TESForm
 {
 public:
@@ -3537,7 +3544,7 @@ public:
     uint64_t unk20;                 // 20
     uint64_t unk28;                 // 28
     // src: PC_PDB_2019 (the members)
-    void* pPackData;                // 30  TESPackageData
+    TESPackageData* pPackData;                // 30  TESPackageData
     PackageLocation* pPackLoc;      // 38
 };
 
@@ -3715,12 +3722,13 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes, the members of TESPackage start at 20)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -4002,6 +4010,12 @@ public:
 };
 
 // src: PC_PDB_2019 (TESPackage: its TESForm base is at 0; 0xc8 bytes)
+class TESPackageData;
+class PackageTarget;
+class BGSIdleCollection;
+class TESConditionItem;
+class TESCombatStyle;
+class TESQuest;
 class TESPackage : public TESForm
 {
 public:
@@ -4016,15 +4030,15 @@ public:
     uint16_t unk26;                 // 26
     uint64_t unk28;                 // 28
     // src: PC_PDB_2019 (the members; the member structures are written as plain words)
-    void* pPackData;                // 30  TESPackageData
+    TESPackageData* pPackData;                // 30  TESPackageData
     PackageLocation* pPackLoc;      // 38
-    void* pPackTarg;                // 40  PackageTarget
-    void* pIdleCollection;          // 48  BGSIdleCollection
+    PackageTarget* pPackTarg;                // 40  PackageTarget
+    BGSIdleCollection* pIdleCollection;          // 48  BGSIdleCollection
     uint64_t packSched;             // 50  PackageSchedule, 50 to 60
     uint64_t unk58;                 // 58
-    void* packConditions;           // 60  TESCondition
-    void* pCombatStyle;             // 68  TESCombatStyle
-    void* pOwnerQuest;              // 70  TESQuest
+    TESConditionItem* packConditions;           // 60  TESCondition
+    TESCombatStyle* pCombatStyle;             // 68  TESCombatStyle
+    TESQuest* pOwnerQuest;              // 70  TESQuest
     uint64_t OnBegin;               // 78  PackageEventAction, 78 to 90
     uint64_t unk80;                 // 80
     uint64_t unk88;                 // 88
@@ -4379,10 +4393,11 @@ extern unsigned int TESPackage_GetLocationRadius(void* aPackage, void* aActor); 
 extern unsigned int PackageLocation_GetRadius(void* aLocation); // PackageLocation::GetRadius  // src: PDB 1.10.155
 
 // Layout of TESPackage up to the active search-location pointer. // src: PDB 1.10.155
+class PackageLocation;
 struct TESPackage
 {
     char Reserved[0x38];
-    void* pPackLoc;
+    PackageLocation* pPackLoc;
 };
 
 unsigned int TESPackage_GetSearchLocationRadius(TESPackage* aPackage, void* aActor)
@@ -4625,6 +4640,9 @@ void* PackageLocation_GetLocReference(PackageProcedure* p);
 void* PackageLocation_GetLocObject(PackageProcedure* p);
 int PackageLocation_GetLocObjectType(PackageProcedure* p);
 
+class TESFileArray;
+class BGSIdleCollection;
+class TESIdleForm;
 class TESPackage
 {
 public:
@@ -4641,7 +4659,7 @@ public:
     virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
     virtual void V55(); virtual void V56(); virtual void V57(); virtual const char* GetFormEditorID();
 
-    void* sourceFiles;        // 08
+    TESFileArray* sourceFiles;        // 08
     uint32_t flags;           // 10
     uint32_t formID;          // 14
     uint16_t inGameFormFlags; // 18
@@ -4657,9 +4675,9 @@ public:
     PackageData* data;        // 30
     PackageTarget* target;    // 38
     PackageLocation* location;// 40
-    void* unk48; void* unk50; void* unk58; void* unk60; void* unk68; void* unk70;
-    void* unk78; void* unk80; void* unk88; void* unk90; void* unk98; void* unkA0;
-    void* unkA8; void* unkB0; void* unkB8;
+    BGSIdleCollection* unk48; void* unk50; void* unk58; void* unk60; void* unk68; void* unk70;
+    TESIdleForm* unk78; void* unk80; void* unk88; void* unk90; void* unk98; void* unkA0;
+    TESIdleForm* unkA8; void* unkB0; void* unkB8;
     int32_t procedureType;    // C0
 
     PackageProcedure* GetPackageSecondLocation();

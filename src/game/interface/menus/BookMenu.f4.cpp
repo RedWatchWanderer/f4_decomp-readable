@@ -1047,9 +1047,10 @@ public:
     virtual bool GetGraphVariableImplBool(const BSFixedString& variable, bool& value) const;
 };
 // An owner of one animation graph.  src: PC_PDB_2019 (class name); layout src: reasoned
+class BSAnimationGraphManager;
 class SimpleAnimationGraphManagerHolder : public IAnimationGraphManagerHolder {
 public:
-    void* spAnimationGraphManager;
+    BSAnimationGraphManager* spAnimationGraphManager;
 };
 
 // The graph variable that is set while the page turns (strPageFlipping), and the events that turn it (strNext,
@@ -1406,10 +1407,11 @@ extern unsigned uiBookOffsetX,uiBookOffsetY;
 extern class UI3DSceneManager *BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
 struct TextureManager { char state[0x1b0]; unsigned loads; };
 extern TextureManager *ImageSpaceManager_pInstance;
+class NiCamera;
 class NiUpdateData {
 public:
     float time;
-    void *camera;
+    NiCamera* camera;
     unsigned flags, renderObjects, fadeNodeDepth;
     NiUpdateData() : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };

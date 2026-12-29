@@ -171,10 +171,11 @@ struct ObjectHandle {
     ObjectHandle &operator=(const ObjectHandle &rhs) { handle = rhs.handle; return *this; }
 };
 extern ObjectHandle BSUntypedPointerHandle_21_5_hNull;
+class TESBoundObject;
 class ObjectListItem : public IAITarget {
 public:
     ObjectHandle hRef;
-    void *pObject;
+    TESBoundObject* pObject;
     int iAmount;
     unsigned int uiAcquireType;
     float fSortDist;
@@ -239,12 +240,13 @@ namespace BGSAIWorldLocationUtils {
     bool IsRefAtLocationRef(TESObjectREFR& arTestRef, TESObjectREFR& arLocRef, float afRadius) throw();
 }
 
+class TESBoundObject;
 class ObjectListItem {
 public:
     char pad0[8];              // implicit vptr occupies 0..8
     unsigned int hRef;         // +0x10
     char pad1[4];
-    void* pObject;             // +0x18
+    TESBoundObject* pObject;             // +0x18
     int iAmount;               // +0x20
     unsigned int uiAcquireType;
     float fSortDist;           // +0x28
@@ -566,13 +568,14 @@ struct ObjectRefHandle {
 extern float fAIDistanceRadiusMinLocation_uValue_str;
 
 // One object an actor package can pick from a list.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class TESBoundObject;
 class ObjectListItem : public IAIWorldLocationHandle, public IPackageData {
 public:
     ObjectListItem();
 
     ~ObjectListItem();
     ObjectRefHandle ref;
-    void* form;
+    TESBoundObject* form;
     uint32_t count;
     int32_t index;
     uint32_t flags;
@@ -897,7 +900,7 @@ struct BGSPackageDataObjectList {
     void* vtblLocation;               // 0x00
     void* vtblPackage;                // 0x08
     uint64_t nameAndFlags;            // 0x10
-    void* iterInterface;              // 0x18
+    BGSPackageDataObjectList* iterInterface;              // 0x18
     BSTArrayHeapAllocator arrayAlloc; // 0x20
     BSTArrayBase arrayBase;           // 0x30
     uint32_t pad34;                   // 0x34
@@ -971,7 +974,7 @@ public:
     void Load(TESFile* file) override;
 
 private:
-    void* typeCheck;
+    BGSPackageDataObjectList* typeCheck;
     BSTArray<ObjectListItem> objects;
     float value;
 };

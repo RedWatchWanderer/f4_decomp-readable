@@ -108,6 +108,7 @@ struct hknpWriteScope {
     hknpThreadSafetyCheck* m_c;
 };
 
+class hknpShapeTagCodec;
 struct hknpWorld {
     hknpModifierManager* accessModifierManager()
     {
@@ -162,6 +163,11 @@ struct hknpWorld {
 
 class hknpCommandGrid;
 
+class hknpBodyQuality;
+class hknpMaterial;
+class hknpMotionProperties;
+class hknpDeactivationThreadData;
+class hknpSpaceSplitterData;
 class hknpSimulationThreadContext {
 public:
     void init(hknpWorld* world, hknpCommandGrid* commandGrid, hkBlockStreamAllocator* tempAllocator, int threadIdx,
@@ -180,9 +186,9 @@ public:
     char m_triangleShapePrototype0[240];
     char m_triangleShapePrototype1[240];
     void* m_triangleShapePrototypes[2];
-    void* m_deactivationData;
+    hknpDeactivationThreadData* m_deactivationData;
     char m_pad1[0x260 - 0x240 - 8];
-    void* m_spaceSplitterData;
+    hknpSpaceSplitterData* m_spaceSplitterData;
     bool m_useHeapMemoryForJacobians;
     hkPadSpu<hkThreadLocalBlockStreamAllocator*> m_tempAllocator;
     hkPadSpu<hkThreadLocalBlockStreamAllocator*> m_heapAllocator;

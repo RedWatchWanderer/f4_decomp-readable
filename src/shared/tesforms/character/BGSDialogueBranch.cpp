@@ -435,9 +435,10 @@ struct Topic {
     const void* const* dispatch;
 };
 
+class TESFileArray;
 struct BGSDialogueBranch {
     const void* dispatch;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formId;
     uint16_t fileIndex;
@@ -937,6 +938,7 @@ public:
 void TESQuest_RemoveBranch(void* child, uint32_t id, void* owner);
 
 // src: RTTI
+class TESQuest;
 class BGSDialogueBranch : public Base_TESForm_dtor
 {
 public:
@@ -957,7 +959,7 @@ public:
 
     void* BGSDialogueBranch_scalar_deleting_dtor(uint32_t flags);
 
-    void* child;        // 0x28
+    TESQuest* child;        // 0x28
     char pad30[0x8];
     uint32_t id;        // 0x38
 };

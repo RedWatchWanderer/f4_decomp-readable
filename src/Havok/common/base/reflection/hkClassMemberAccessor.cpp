@@ -401,6 +401,7 @@ namespace ns_hkClassMemberAccessor_asTransform {
 //
 // Returns the transform stored at the given index in the member's array.
 
+class hkClassMember;
 class hkClassMemberAccessor {
 public:
     struct Vector4 {
@@ -413,7 +414,7 @@ public:
     };
 
     void* m_address;          // +0x00
-    const void* m_member;     // +0x08
+    const hkClassMember* m_member;     // +0x08
 
     Transform& asTransform(int index) const;
 };

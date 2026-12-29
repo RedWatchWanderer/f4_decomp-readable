@@ -68,6 +68,7 @@ struct hknpThreadSafetyCheck {
     };
 };
 
+class hknpCollisionFilter;
 struct hknpClosestPointsQuery {
     void* filter;
     uint16_t u08;
@@ -129,12 +130,13 @@ public:
     void SetCenter(const hkVector4f& center);
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     uint32_t flags;
     float convexRadius;
     uint64_t userData;
-    void* properties;
+    hkRefCountedProperties* properties;
     uint64_t unk28;
     hknpShape(float r)
     {
@@ -479,10 +481,11 @@ public:
     static TESObjectREFR* FindReferenceFor3D(NiAVObject* apObj) throw();
 };
 
+class AIProcess;
 class Actor : public TESObjectREFR {
 public:
     uint8_t pad110[0x300 - 0x110];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     bool GetGhost() const;
 };
 

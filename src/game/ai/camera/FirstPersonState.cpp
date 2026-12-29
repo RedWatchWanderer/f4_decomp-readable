@@ -400,12 +400,14 @@ public:
     }
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject
 {
 public:
     BSFixedString m_kName;   // 0x10
-    void* m_spControllers;   // 0x18
-    void* m_spExtraData;     // 0x20
+    NiTimeController* m_spControllers;   // 0x18
+    NiExtraDataContainer* m_spExtraData;     // 0x20
 };
 
 // src: PC_PDB_2019 (NiMatrix3: three rows of four floats)

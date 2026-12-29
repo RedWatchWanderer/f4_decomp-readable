@@ -205,8 +205,9 @@ public:
     hkRefPtr<hknpWorld> m_world;
     char m_bodyIdsAndConstraints[32];
 };
+class hkaSkeleton;
 class hknpRagdoll : public hknpPhysicsSystem {
-    void* m_skeleton;
+    hkaSkeleton* m_skeleton;
     hkArray<int> m_boneToBodyMap;
 public:
     hknpRagdoll(const hknpRagdollData*, hknpWorld*, const hkTransformf&,

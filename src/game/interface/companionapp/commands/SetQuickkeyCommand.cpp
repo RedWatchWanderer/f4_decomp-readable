@@ -401,13 +401,14 @@ namespace ns_SetQuickkeyCommand_dtor {
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
+class PipboyCommandResult;
 class PipboyCommand
 {
 public:
     const void* const* vtable;
     void* unk08;
-    void* pValidationResult;
-    void* pExecutionResult;
+    PipboyCommandResult* pValidationResult;
+    PipboyCommandResult* pExecutionResult;
     void* unk20;
     void* unk28;
     void* unk30;

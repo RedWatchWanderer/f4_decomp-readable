@@ -849,6 +849,12 @@ inline NiPointer<TESObjectREFR> GetReference(const BSPointerHandle<TESObjectREFR
     return spReference;
 }
 
+class CombatController;
+class TESForm;
+class TBO_InstanceData;
+class TESAmmo;
+class TESObjectCELL;
+class MagicItem;
 class ProjectileLaunchData
 {
 public:
@@ -857,15 +863,15 @@ public:
     void* unk10;
     TESBoundObject* pProjectileBase;
     TESObjectREFR* pShooter;
-    void* pShooterCombatController;
-    void* FromWeapon_pObject;
-    void* FromWeapon_spInstanceData_pPtr;
-    void* pFromAmmo;
+    CombatController* pShooterCombatController;
+    TESForm* FromWeapon_pObject;
+    TBO_InstanceData* FromWeapon_spInstanceData_pPtr;
+    TESAmmo* pFromAmmo;
     void* unk48;
     void* unk50;
-    void* pHomingTarget;
-    void* pParentCell;
-    void* pSpell;
+    TESObjectREFR* pHomingTarget;
+    TESObjectCELL* pParentCell;
+    MagicItem* pSpell;
     int eCastingSource;
 };
 
@@ -2603,12 +2609,13 @@ void Projectile::InitHavok() {
 namespace ns_Projectile_Load3D {
 class NiAVObject;
 
+class NiCamera;
 class NiUpdateData
 {
 public:
     NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
     float fTime;                // 00
-    void* pCamera;              // 08 NiCamera*
+    NiCamera* pCamera;              // 08 NiCamera*
     uint32_t uiFlags;           // 10
     uint32_t uiRenderObjects;   // 14
     uint32_t uiFadeNodeDepth;   // 18
@@ -4224,6 +4231,7 @@ public:
 
 // src: RTTI (Projectile: its TESObjectREFR base is at 0)
 // src: PC_PDB_2019 (Projectile: the handle of the shooter at 1a8, the spell at 1c8, the casting source at 1d0)
+class BGSExplosion;
 class Projectile : public TESObjectREFR
 {
 public:
@@ -4255,7 +4263,7 @@ public:
     BSPointerHandle<TESObjectREFR> hDesiredTarget;  // 1ac
     uint64_t hSndHandle;                    // 1b0
     uint64_t hSndCountdown;                 // 1b8
-    void* pExplosion;                       // 1c0
+    BGSExplosion* pExplosion;                       // 1c0
     MagicItem* pSpell;                      // 1c8
     MagicSystem::CastingSource eCastingSource;      // 1d0
 };
@@ -4797,13 +4805,16 @@ public:
 
 // src: RTTI (NiAVObject)
 // src: modding-community layout (parent at 10, local transform at 30, world transform at 70)
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
 class NiAVObject : public NiRefObject
 {
 public:
     void* m_pParent;            // 10
-    void* m_spCollisionObject;  // 18
-    void* m_pBound;             // 20
-    void* m_pUserData;          // 28
+    NiTimeController* m_spCollisionObject;  // 18
+    NiExtraDataContainer* m_pBound;             // 20
+    NiNode* m_pUserData;          // 28
     NiTransform m_kLocal;       // 30
     NiTransform m_kWorld;       // 70
 };
@@ -4854,6 +4865,7 @@ public:
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
 // slot number)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -4878,7 +4890,7 @@ public:
     virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
     virtual void Virtual49();
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -5725,7 +5737,7 @@ protected:
 
 public:
     NiPointer<bhkNPCollisionObject> spCollisionObject;
-    void* spDroppedRefr;
+    TESObjectREFR* spDroppedRefr;
     NiPoint3 MovementDirection;
     NiPoint3 Velocity;
     hkUint8 kProjectileData[0xbc];
@@ -6321,13 +6333,15 @@ struct VisitContainerObject {
     CollectMiscItems& rCollect;
 };
 
+class BGSProjectile;
+class CombatController;
 class ProjectileLaunchData {
 public:
     NiPoint3 Origin;
     NiPoint3 ContactNormal;
-    void* pProjectileBase;
+    BGSProjectile* pProjectileBase;
     TESObjectREFR* pShooter;
-    void* pShooterCombatController;
+    CombatController* pShooterCombatController;
     void* FromWeapon[2];
     TESAmmo* pFromAmmo;
     uint32_t EquipIndex;
@@ -8707,6 +8721,7 @@ extern uint8_t Projectile_AnimationsLoadedCallback;
 
 inline bool Bit_140fd7850(uint64_t f, int n) { return (f >> n) & 1; }
 
+class TESObjectCELL;
 class Projectile
 {
 private:
@@ -8714,7 +8729,7 @@ private:
 public:
     virtual void Unk000();
     uint8_t unk008[0xb0];
-    void* pLoadedData;
+    TESObjectCELL* pLoadedData;
     uint8_t unkc0[0x20];
     TESBoundObject_140fd7850* pObjectReference;
     uint8_t unke8[0x38];
@@ -9017,6 +9032,7 @@ struct hknpShapeQueryInfo
     }
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -9025,7 +9041,7 @@ public:
     unsigned char m_dispatchType;
     float m_convexRadius;
     unsigned __int64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 
     virtual void getType() const;
     virtual void calcSize() const;
@@ -9309,6 +9325,7 @@ namespace ns_BSTArray_ConditionalRemove_lambda_18394d3d {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 // Private stand-ins (Q5 debt): the kit has no Projectile or handle smart pointer header.
+class TESObjectCELL;
 class Projectile {
 public:
   char form[0x10];
@@ -9316,7 +9333,7 @@ public:
   char pad14[0x20 - 0x14];
   BSHandleRefObject handleRef;
   char pad30[0xb8 - 0x30];
-  void *pParentCell;
+  TESObjectCELL* pParentCell;
   char padC0[0x120 - 0xc0];
   unsigned ImpactsA_iSize;
   char pad128[0x260 - 0x128];
@@ -9500,11 +9517,12 @@ public:
 };
 
 // Projectile: only the fields read here (a cell pointer at 0xb8, a count at 0x120, flags at 0x260; names assumed)
+class TESObjectCELL;
 class Projectile
 {
 public:
     char cData[0xb8];
-    void* pParentCell;          // 0xb8
+    TESObjectCELL* pParentCell;          // 0xb8
     char cData2[0x60];
     unsigned int uiCount120;    // 0x120
     char cData3[0x13c];

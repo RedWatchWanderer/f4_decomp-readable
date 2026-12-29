@@ -145,9 +145,9 @@ struct FindTriangleForLocationTraversableFilter
 class BSPathingLocation {
 public:
   NiPoint3 Location;
-  void *pNavMesh;
+  BSNavmeshInfo* pNavMesh;
   void *pNavMeshes;
-  void *spCell;
+  BSPathingCell* spCell;
   unsigned short usTriangle;
   unsigned char uiFlags, uiClientData;
 
@@ -177,9 +177,10 @@ public:
   char parameters[0x42];
   bool bUseGoal;
 };
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *heap;
+  ScrapHeap* heap;
   void *data;
   unsigned capacity;
   BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}

@@ -1293,6 +1293,7 @@ bool Workshop_IsValidMultiSelectPlacementItem() {
 // @f4 0x1401f3c00
 namespace ns_Workshop_FreeBuild {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -1300,7 +1301,7 @@ public:
     // Form flag 0x20 marks a deleted form.
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2181,6 +2182,7 @@ class TBO_InstanceData;
 
 enum FormType : uint8_t { kFormList = 0x5e };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -2231,7 +2233,7 @@ public:
     virtual void UnmodeledVirtual45();
     virtual bool IsBoundObject() const;
 
-    void* formData;
+    TESFileArray* formData;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2304,12 +2306,13 @@ private:
     bool useAliases;
 };
 
+class TESConditionItem;
 class TESCondition {
 public:
     bool IsTrueForAllButFunction(ConditionCheckParams& params, unsigned int function) const;
 
 private:
-    void* head;
+    TESConditionItem* head;
 };
 
 template <int Type> class BGSTypedKeywordValueArray {
@@ -2691,6 +2694,7 @@ void AddOtherContainers(BSScrapArray<NiPointer<TESObjectREFR> >& arOutContainers
 // @f4 0x1401fb0f0
 namespace ns_Workshop_GetAshpileActor {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -2698,7 +2702,7 @@ public:
     // Form flag 0x20 marks a deleted form.
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -3552,6 +3556,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return arspPointer.get() != 0;
 }
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -3559,7 +3564,7 @@ public:
 
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -3818,6 +3823,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return arspPointer.get() != 0;
 }
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -3825,7 +3831,7 @@ public:
 
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -4962,9 +4968,10 @@ extern void ExtraDataList_SetItemDropper(ExtraDataList *, Handle) throw();
 extern BSSimpleList<Handle> *ExtraDataList_GetDroppedItemList(ExtraDataList *) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *heap;
+  ScrapHeap* heap;
   void *data;
   unsigned capacity;
   BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
@@ -7482,6 +7489,7 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apFence);
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -7489,7 +7497,7 @@ public:
     unsigned int GetFormID() const { return iFormID; }
 
     void* pVTable;
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -7543,12 +7551,13 @@ public:
     }
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void Deallocate();
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* data;
     unsigned int capacity;
 };
@@ -11075,6 +11084,7 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; AddChange in virtual slot 0d)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -11087,7 +11097,7 @@ public:
     // src: PC_PDB_2019 0x140152c90
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
-    void* sourceFiles;          // 08
+    TESFileArray* sourceFiles;          // 08
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -11096,6 +11106,9 @@ public:
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
 // src: PC_PDB_2019 (the extra data list at 100)
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -11123,15 +11136,15 @@ public:
     uint64_t unkb0;                         // b0
     // src: PC_PDB_2019 (TESObjectREFR tail: parent cell, rotation, position, base object, loaded data,
     // inventory, extra data)
-    void* parentCell;                       // b8
+    TESObjectCELL* parentCell;                       // b8
     uint64_t unkc0;                         // c0
     uint64_t unkc8;                         // c8
     uint64_t unkd0;                         // d0
     uint64_t unkd8;                         // d8
     TESForm* data_objectReference;          // e0
     uint64_t unke8;                         // e8
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
+    LOADED_REF_DATA* pLoadedData;                      // f0
+    BGSInventoryList* pInventoryList;                   // f8
     ExtraDataList* spExtraList;             // 100
 };
 
@@ -12082,6 +12095,7 @@ public:
 };
 
 // src: modding community (form layout)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -12090,7 +12104,7 @@ public:
     // src: PC_PDB_2019 0x140152c90
     static TESForm* GetFormByNumericID(uint32_t formID);
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -12984,10 +12998,14 @@ public:
 
 
 // A placed object.  src: PC_PDB_2019 TESObjectREFR (BSHandleRefObject at 0x20, data.pObjectReference at 0xe0, pExtraList at 0x100)
+class TESFileArray;
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR {
 public:
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     BSHandleRefObject kRefObject;
@@ -13008,15 +13026,15 @@ public:
     void* unka0;
     void* unka8;
     void* unkb0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unkc0;
     void* unkc8;
     void* unkd0;
     void* unkd8;
     TESForm* pObjectReference;
     void* unke8;
-    void* pLoadedData;
-    void* pInventoryList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
     ExtraDataList* pExtraList;
 };
 
@@ -13130,10 +13148,14 @@ public:
 
 
 // A placed object.  src: PC_PDB_2019 TESObjectREFR (BSHandleRefObject at 0x20, data.pObjectReference at 0xe0, pExtraList at 0x100)
+class TESFileArray;
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR {
 public:
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     BSHandleRefObject kRefObject;
@@ -13154,15 +13176,15 @@ public:
     void* unka0;
     void* unka8;
     void* unkb0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unkc0;
     void* unkc8;
     void* unkd0;
     void* unkd8;
     TESForm* pObjectReference;
     void* unke8;
-    void* pLoadedData;
-    void* pInventoryList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
     ExtraDataList* pExtraList;
 };
 

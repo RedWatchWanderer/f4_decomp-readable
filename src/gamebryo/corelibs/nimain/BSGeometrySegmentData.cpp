@@ -400,10 +400,11 @@ extern char BSGeometrySegmentData_vftable;
 __declspec(thread) extern int etMemContextS;
 }
 
+class BSGeometrySegmentSharedData;
 struct BSGeometrySegmentData {
     void* vptr;
     char pad08[8];
-    void* spSharedData_pPtr;
+    BSGeometrySegmentSharedData* spSharedData_pPtr;
     void* pSegments;
     void* pSegmentDrawData;
     char pad28[0x10];
@@ -696,10 +697,11 @@ void BSGeometrySegmentData_Init(void* obj, uint32_t a, uint32_t b);
 extern char BSGeometrySegmentData_vftable;
 }
 
+class BSGeometrySegmentSharedData;
 struct BSGeometrySegmentData {
     void* vptr;
     char pad08[8];
-    void* spSharedData_pPtr;
+    BSGeometrySegmentSharedData* spSharedData_pPtr;
     void* pSegments;
     void* pSegmentDrawData;
     char pad28[0x10];
@@ -2861,10 +2863,11 @@ struct BSGeometrySegment
 };
 
 // src: PDB 1.10.155
+class BSGeometrySegmentSharedData;
 struct BSGeometrySegmentData
 {
     char niObjectBase[0x10];
-    void* spSharedData;
+    BSGeometrySegmentSharedData* spSharedData;
     BSGeometrySegment* pSegments;
     void* pSegmentDrawData;
     unsigned int uiNumDraws;

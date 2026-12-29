@@ -54,6 +54,7 @@ public:
 };
 
 // src: RTTI
+class NiColorData;
 class NiPSysColorModifier : public NiPSysModifier_ctor_
 {
 public:
@@ -63,7 +64,7 @@ public:
     void CopyMembers(NiPSysColorModifier* pkDest, NiCloningProcess& kCloning) throw();
     NiPSysColorModifier* NiPSysColorModifier_CreateClone(NiCloningProcess& kCloning);   // CreateClone
 
-    void* m_spColorData;    // 0x30
+    NiColorData* m_spColorData;    // 0x30
     float m_fLoKeyTime;     // 0x38
     float m_fHiKeyTime;     // 0x3c
 };
@@ -561,6 +562,7 @@ public:
 };
 
 
+class NiQuaternion;
 class NiParticlesData : public NiObject
 {
 public:
@@ -569,7 +571,7 @@ public:
 	unsigned short  m_usActive;                       // 14
 	void*           unk18;                            // 18
 	NiBound         m_kBound;                         // 20
-	void*           m_pkRotations;                    // 30
+	NiQuaternion*           m_pkRotations;                    // 30
 	NiPoint3*       pPositions;                       // 38
 	NiColorA*       pColors;                          // 40
 	float*          m_pfRadii;                        // 48

@@ -630,9 +630,10 @@ struct AutoLock {
     }
 };
 
+class BGSMessage;
 struct TutorialEvent {
     uint64_t EventName_pData;
-    void* msg;
+    BGSMessage* msg;
 };
 
 struct DispatchFunctor {
@@ -2158,10 +2159,11 @@ private:
 }   // namespace BSScript
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator: scrap heap, block, capacity)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* pScrapHeap;       // 00
+    ScrapHeap* pScrapHeap;       // 00
     void* pData;            // 08
     uint32_t uiCapacity;    // 10
 };

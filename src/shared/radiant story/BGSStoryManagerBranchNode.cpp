@@ -116,6 +116,7 @@ public:
 class BGSStoryManagerBranchNode;
 
 // src: PC_PDB_2019 (BGSStoryManagerNodeBase, reduced)
+class TESConditionItem;
 class BGSStoryManagerNodeBase
 {
 public:
@@ -124,7 +125,7 @@ public:
     BGSStoryManagerNodeBase* pPrevSibling;       // 30
     uint32_t iMaxQuests;                         // 38
     uint32_t iFlags;                             // 3c
-    void* Conditions;                            // 40 TESCondition
+    TESConditionItem* Conditions;                            // 40 TESCondition
 };
 
 // src: PC_PDB_2019 (BGSStoryManagerBranchNode)

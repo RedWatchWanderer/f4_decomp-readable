@@ -96,6 +96,7 @@ public:
     T* m_pObject;
 };
 
+class CombatController;
 class Actor : public TESObjectREFR {
 public:
     uint64_t data_pObjectReference;
@@ -171,7 +172,7 @@ public:
     uint64_t pSpeakingAnimArchType;
     uint64_t spMovementController_pPtr;
     uint64_t pInitialPackage;
-    void* pCombatController;
+    CombatController* pCombatController;
 
     void CalculateDetectionFormula(Actor& arTarget, DetectionData& arDetectionData);
     FIGHT_REACTION GetFactionFightReaction(Actor* a);

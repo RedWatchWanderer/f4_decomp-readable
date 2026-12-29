@@ -255,13 +255,14 @@ void ScrapHeap_Deallocate(void* holder, void* entries);
 void BGSLoadGameBuffer_dtor(void* obj);
 }
 
+class ScrapHeap;
 class BGSLoadFormBuffer {
 public:
     BGSLoadFormBuffer() {}
     virtual void unusedVirtual();
 
     void* entries;     // +0x08
-    void* holder;      // +0x10
+    ScrapHeap* holder;      // +0x10
     uint32_t Buffer_uiSize;  // +0x18
     void* field20;     // +0x20
 };
@@ -304,10 +305,11 @@ struct FormMethods {
     void* otherMethods[39];
     const char* (*GetEditorID)(TESForm*);
 };
+class TESFileArray;
 class TESForm {
 public:
     FormMethods* methods;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned flags, formID;
     unsigned short changeFlags;
     unsigned char formType;
@@ -437,6 +439,7 @@ class Projectile;
 class Explosion;
 
 // src: PC_PDB_2019 (TESForm, reduced). Slot 51 returns this for references and null for every other form.
+class TESFileArray;
 class TESForm
 {
 public:
@@ -495,7 +498,7 @@ public:
 
     bool IsTemporary() const { return (iFormFlags >> 14) & 1; }
 
-    void* pSourceFiles;               // 08 (BaseFormComponent vtable at 00)
+    TESFileArray* pSourceFiles;               // 08 (BaseFormComponent vtable at 00)
     unsigned int iFormFlags;          // 10
     unsigned int iFormID;             // 14
     unsigned short sInGameFormFlags;  // 18
@@ -2221,13 +2224,14 @@ public:
 };
 
 
+class AIProcess;
 class Actor : public TESForm, public BSHandleRefObject
 {
 public:
     void InitPackageLocations(bool abNow);
 
     uint8_t aucUnk30[0x2d0];    // 0x30
-    void* pUnk300;              // 0x300
+    AIProcess* pUnk300;              // 0x300
 };
 
 // The handle type: a bare index into the handle manager's table.
@@ -3472,8 +3476,9 @@ bool BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_PreviousValueInvok
 
 // @f4 0x140ce15e0
 namespace ns_BSTBTreePolicy_InsertEntry_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapAlloc {
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* arena;
+    ScrapHeap* arena;
 };
 namespace {
 struct ExpiredCellMapEntry {
@@ -3927,9 +3932,10 @@ Obj* BSTArray_BGSLoadFormData_BSTArrayHeapAllocator_ctor(Obj* self)
 // @f4 0x140ce1dd0
 namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSScrapArrayAllocator_ctor_BGSSaveLoadGame {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
 };
@@ -4127,9 +4133,10 @@ ScrapPointerArray* ScrapPointerArray::GatherChangedFormsFunctor_ctor(uint32_t a_
 // @f4 0x140ce2240
 namespace ns_GatherSaveFormsFunctor_ctor {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
 };

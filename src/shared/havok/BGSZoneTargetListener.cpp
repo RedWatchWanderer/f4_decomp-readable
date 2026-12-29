@@ -422,6 +422,7 @@ void** BGSZoneTargetListener_ctor(void** apThis)
 namespace ns_BGSZoneTargetListener_dtor {
 extern "C" void* BGSZoneTargetListener_vftable;
 
+class ZoneEntry;
 struct BGSZoneTargetListener {
     void* vtable;
     void* pZones;
@@ -477,6 +478,7 @@ public:
 };
 
 // src: PC_PDB_2019 (ZoneEntry, reduced)
+class TargetEntry;
 class ZoneEntry
 {
 public:
@@ -487,7 +489,7 @@ public:
     void* pZone;          // 08
     ZoneEntry* pNext;     // 10
     void* pOwner;         // 18
-    void* pTargets;       // 20
+    TargetEntry* pTargets;       // 20
 };
 
 // src: PC_PDB_2019 (BGSZoneTargetListener)
@@ -624,6 +626,7 @@ uint8_t * BGSZoneTargetListener_AddZone(uint8_t *self,uint32_t *ahZone,int aBody
 // @f4 0x140630040
 namespace ns_BGSZoneTargetListener_RemoveZoneEntry {
 // One zone in the listener's list.  src: PC_PDB_2019 0x140630040
+class TargetEntry;
 class ZoneEntry {
 public:
     virtual ~ZoneEntry();
@@ -631,7 +634,7 @@ public:
     uint8_t m_pad008[8];
     ZoneEntry* m_pNext;    // +0x10
     uint8_t m_pad018[8];
-    void* m_pTargets;      // +0x20
+    TargetEntry* m_pTargets;      // +0x20
 };
 
 // Tracks the zones a reference is inside.  src: PC_PDB_2019 0x140630040
@@ -1227,13 +1230,14 @@ public:
 	unsigned int eMaterialAtHit;
 };
 
+class ZoneEntry;
 class BGSZoneTargetListener
 {
 public:
 	virtual void v0();
 	virtual void CreateZoneEntry();
 	virtual TargetEntry* CreateTargetEntry(REFRHandle ahZone, hknpBodyId aBodyId);
-	void* pZones;
+	ZoneEntry* pZones;
 };
 
 // src: PC_PDB_2019 0x140630720

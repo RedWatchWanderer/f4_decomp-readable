@@ -323,6 +323,7 @@ void* UnpackScriptForm(const void* var) {
 
 // @f4 0x1413f33f0
 namespace ns_BSScript_NativeFunction0_TESLevItem_void_HasStub {
+class BSFile;
 class TESFile {
 public:
     bool BSScript_NativeFunction0_TESLevItem_void_HasStub();
@@ -330,7 +331,7 @@ public:
     void* vtable;
 
     uint8_t pad8[0x48];
-    void* handle;
+    BSFile* handle;
 };
 
 bool TESFile::BSScript_NativeFunction0_TESLevItem_void_HasStub()

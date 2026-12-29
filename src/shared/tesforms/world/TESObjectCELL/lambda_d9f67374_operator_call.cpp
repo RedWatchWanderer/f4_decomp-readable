@@ -206,17 +206,19 @@ public:
     static void operator delete(void* memory) throw() { MemoryManager::Instance().Deallocate(memory, false); }
 };
 
+class NiTimeController;
 class NiObjectNET : public NiObject {
 public:
     BSFixedString name;
-    void* extraData;
+    NiTimeController* extraData;
     BSSimpleList<void*> controllers;
     void SetName(BSFixedString&& newName) { NiObjectNET_SetName_2(this, newName); }
     void SetName(const BSFixedString& newName) { NiObjectNET_SetName(this, newName); }
 };
+class NiCamera;
 struct NiUpdateData {
     float time;
-    void* camera;
+    NiCamera* camera;
     unsigned uflags;
     unsigned ufade;
     unsigned flags;
@@ -704,6 +706,7 @@ class TESFullName : public BaseFormComponent {
 public:
     BSFixedString sFullName;
 };
+class NavMeshArray;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     BSSpinLock GrassCreateLock;             // 30
@@ -717,7 +720,7 @@ public:
     EXTERIOR_DATA* pCellDataExterior;       // 50
     TESObjectLAND* pCellLand;               // 58
     float fWaterHeight;                     // 60
-    void* pNavMeshes;                       // 68
+    NavMeshArray* pNavMeshes;                       // 68
     BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> ReferencesA;   // 70
     void* spAutoWater;                      // 88
     uint64_t unk90;

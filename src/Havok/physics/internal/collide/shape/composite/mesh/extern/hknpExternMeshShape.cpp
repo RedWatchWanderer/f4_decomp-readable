@@ -295,10 +295,11 @@ struct hknpExternMeshShape
     Object3* m_boundingVolumeData; // +0x68
 };
 
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext
 {
     uint8_t pad0[0x8];
-    void* m_shapeTagCodec; // +0x8
+    hknpShapeTagCodec* m_shapeTagCodec; // +0x8
 };
 
 struct Object3
@@ -499,6 +500,7 @@ struct hkRelArrayVertices {
     }
 };
 
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -506,7 +508,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 
     __forceinline const class hknpConvexShape* asConvexShape() const
     {
@@ -3732,8 +3734,9 @@ struct hknpQueryFilterData {
     uint64_t m_userData;
 };
 
+class hknpCollisionFilter;
 struct hknpCollisionQuery {
-    void* m_filter;
+    hknpCollisionFilter* m_filter;
     hknpQueryFilterData m_filterData;
     uint8_t m_levelOfDetail;
     uint8_t unk19[7];
@@ -3754,9 +3757,11 @@ struct hknpShapeQueryInfo {
     uint8_t unk00[0x60];
 };
 
+class hknpCollisionQueryDispatcherBase;
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext {
-    const void* m_dispatcher;
-    const void* m_shapeTagCodec;
+    const hknpCollisionQueryDispatcherBase* m_dispatcher;
+    const hknpShapeTagCodec* m_shapeTagCodec;
     hknpTriangleShape* m_queryTriangle;
     hknpTriangleShape* m_targetTriangle;
     uint32_t m_externallyAllocatedTriangles;
@@ -4429,6 +4434,7 @@ struct hkRelArray
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -4437,7 +4443,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -5083,6 +5089,7 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -5091,7 +5098,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -5482,6 +5489,7 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -5490,7 +5498,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -6265,6 +6273,7 @@ struct hkRelArray
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -6273,7 +6282,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -6927,6 +6936,7 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -6935,7 +6945,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -7569,6 +7579,7 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -7577,7 +7588,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -8344,6 +8355,7 @@ struct hkRelArray
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -8352,7 +8364,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -8789,6 +8801,7 @@ struct hkRelArray
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -8797,7 +8810,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -9226,6 +9239,7 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -9234,7 +9248,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -9604,6 +9618,7 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -9612,7 +9627,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -10012,6 +10027,7 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -10020,7 +10036,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -10390,6 +10406,7 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -10398,7 +10415,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -11178,6 +11195,7 @@ struct hkRelArray
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -11186,7 +11204,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -12367,6 +12385,7 @@ struct hkRelArray
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -12375,7 +12394,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -15203,6 +15222,7 @@ struct hkRelArray
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -15211,7 +15231,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -20157,6 +20177,7 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -20165,7 +20186,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -21215,6 +21236,7 @@ struct hkRelArray
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -21223,7 +21245,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -21877,6 +21899,7 @@ struct hkRelArray
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -21885,7 +21908,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -22273,6 +22296,7 @@ extern "C" const hkUint32 hknpShapeKeyPath_usedBitsMaskTable[];
 
 class hknpBody;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -22281,7 +22305,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     void* m_mutationSignals;
 };
 
@@ -22644,6 +22668,7 @@ class hknpBody;
 class hknpShapeKeyMask;
 
 // src: PDB 1.10.155
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject
 {
 public:
@@ -22652,7 +22677,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 };
 
 // src: PDB 1.10.155
@@ -22882,11 +22907,12 @@ public:
 };
 
 // src: PDB 1.10.155
+class hknpExternMeshShapeData;
 class hknpExternMeshShape : public hknpCompositeShape
 {
 public:
     const hknpExternMeshShapeGeometry* m_geometry;
-    const void* m_boundingVolumeData;
+    const hknpExternMeshShapeData* m_boundingVolumeData;
 };
 
 namespace hknpExternMeshShapeInternals

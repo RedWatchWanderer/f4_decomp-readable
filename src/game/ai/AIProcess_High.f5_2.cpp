@@ -36,10 +36,11 @@
 namespace ns_AIProcess_CheckForGreetingIdleChatter {
 // Private stand-ins (Q5). Handle, smart pointer and GetSmartPointer body follow library claim L0582.
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -279,6 +280,8 @@ extern BSSoundHandle BSSoundHandle_NullHandle;
 float CalcRandomIdleChatterTime(Actor* apActor);
 bool BSSoundHandle_IsValid(const BSSoundHandle* apHandle);
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess {
 public:
     void CheckForGreetingIdleChatter(Actor* apActor);
@@ -292,8 +295,8 @@ public:
     bool Get574() const { return pHigh ? pHigh->b574 : false; }
     bool Get575() const { return pHigh ? pHigh->b575 : false; }
 
-    void* pMiddleLow;   // 0x0
-    void* pMiddleHigh;   // 0x8
+    MiddleLowProcessData* pMiddleLow;   // 0x0
+    MiddleHighProcessData* pMiddleHigh;   // 0x8
     HighProcessData* pHigh;   // 0x10
     void* PackageLock;   // 0x18
     TESPackage* pPackage;   // 0x20
@@ -438,10 +441,12 @@ struct HighProcessData {
   char processState[0x4b8];
   DetectionEvent *detectionEvent;
 };
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess {
 public:
-  void *pMiddleLow;
-  void *pMiddleHigh;
+  MiddleLowProcessData* pMiddleLow;
+  MiddleHighProcessData* pMiddleHigh;
   HighProcessData *pHigh;
   void StartCombatFleePackage(Actor *, Actor *);
   bool EnterCombat(Actor *, Actor *, Actor *);
@@ -1804,9 +1809,11 @@ struct HighProcessData {
   char idleData[0x578 - 0x3e0];
   bool dialogueIdle;
 };
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess {
-  void *pMiddleLow;
-  void *pMiddleHigh;
+  MiddleLowProcessData* pMiddleLow;
+  MiddleHighProcessData* pMiddleHigh;
   HighProcessData *pHigh;
   char targetData[0xbc - 0x18];
   ObjectHandle hTarget;

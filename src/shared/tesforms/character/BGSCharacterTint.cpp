@@ -1816,11 +1816,12 @@ struct BGSLocalizedString
     void* data;
 };
 
+class TESConditionItem;
 struct TESCondition
 {
     void Load(TESFile* apFile);
 
-    void* head;
+    TESConditionItem* head;
 };
 
 class TESFile

@@ -54,11 +54,14 @@ struct hknpTriggerEvent : hknpBinaryBodyEvent {
   unsigned char m_source, m_status;
   unsigned m_shapeKeys[2];
 };
+class hknpWorld;
+class hknpSolverData;
+class hknpSimulationThreadContext;
 struct hknpEventHandlerInput {
-  void *m_world;
-  void *m_solverData;
+  hknpWorld* m_world;
+  hknpSolverData* m_solverData;
   void *m_commandWriter;
-  void *m_simulationThreadContext;
+  hknpSimulationThreadContext* m_simulationThreadContext;
   int m_bodiesAreReversed;
 };
 extern void hkSignal2_hknpEventHandlerInput_hknpEvent_fire_hknpEventDispatcher_2(void *, const hknpEventHandlerInput &,
@@ -70,10 +73,10 @@ protected:
     unsigned short m_nextEntry, m_eventType;
     void *m_signal;
   };
-  void *m_world;
-  void *m_solverData;
+  hknpWorld* m_world;
+  hknpSolverData* m_solverData;
   void *m_commandWriter;
-  void *m_simulationThreadContext;
+  hknpSimulationThreadContext* m_simulationThreadContext;
   int m_firstFreeElement;
   hkArray<Entry> m_entryPool;
   hkArray<unsigned short> m_bodyToEntryMap;
@@ -165,11 +168,14 @@ struct hknpPendingEvent : public hkCommand {
     int m_counter;
 };
 
+class hknpWorld;
+class hknpSolverData;
+class hknpSimulationThreadContext;
 struct hknpEventHandlerInput {
-    void* m_world;
-    void* m_solverData;
+    hknpWorld* m_world;
+    hknpSolverData* m_solverData;
     void* m_commandWriter;
-    void* m_simulationThreadContext;
+    hknpSimulationThreadContext* m_simulationThreadContext;
     int m_bodyIndex;
 };
 
@@ -194,10 +200,10 @@ struct hknpEventMergeAndDispatcher {
     virtual void flushRemainingEvents();
 
     void* m_memSizeAndFlags;
-    void* m_world;
-    void* m_solverData;
+    hknpWorld* m_world;
+    hknpSolverData* m_solverData;
     void* m_commandWriter;
-    void* m_simulationThreadContext;
+    hknpSimulationThreadContext* m_simulationThreadContext;
     void* m_reserved30;
     Entry* m_entries;
     unsigned int m_entriesSize;

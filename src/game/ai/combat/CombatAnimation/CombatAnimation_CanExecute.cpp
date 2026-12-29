@@ -58,6 +58,7 @@ struct BGSActionDataNames
     BSFixedString strAnimEvent;
 };
 
+class TESIdleForm;
 class BGSActionData : public ActionInput, public BGSActionDataNames
 {
 public:
@@ -73,8 +74,8 @@ public:
     virtual ~BGSActionData() {}
 
     uint32_t uiUnk38;
-    void* pUnk40;
-    void* pUnk48;
+    TESIdleForm* pUnk40;
+    TESIdleForm* pUnk48;
     uint32_t uiUnk50;
     uint32_t uiUnk54;
     uint32_t uiUnk58;

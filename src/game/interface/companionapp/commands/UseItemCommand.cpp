@@ -154,10 +154,11 @@ struct BSFixedString
     bool operator==(const BSFixedString& other) const { return data == other.data; }
 };
 
+class TESFileArray;
 struct TESForm
 {
     const void* const* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formID;
     uint16_t inGameFormFlags;

@@ -188,6 +188,7 @@ int TESResponse_lambda_a86b6985_helper_func_cdecl(Closable221* self)
 // @f4 0x140611bc0
 namespace ns_RESPONSE_DATA_FILE_LoadFrom {
 // src: RTTI
+class TESFileArray;
 class TESForm
 {
 public:
@@ -195,7 +196,7 @@ public:
     static TESForm* GetFormByNumericID(uint32_t formID);
 
     void* vtable;
-    void* sourceFiles;        // src: modding community
+    TESFileArray* sourceFiles;        // src: modding community
     uint32_t formFlags;       // src: modding community
     uint32_t formID;          // src: modding community
     uint16_t inGameFormFlags; // src: modding community
@@ -649,6 +650,7 @@ class BGSBaseAlias;
 class BGSSoundDescriptorForm;
 class BGSCameraPath;
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -658,7 +660,7 @@ public:
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
     static void AddCompileIndex(unsigned int& auiFormID, TESFile* apFile);
 
-    void* pad08;
+    TESFileArray* pad08;
     unsigned int iFormFlags;      // 0x10
     unsigned int iFormID;         // 0x14
     unsigned short sInGameFormFlags;  // 0x18
@@ -2671,12 +2673,13 @@ struct TESForm {
     unsigned int iFormID;  // 0x14
 };
 
+class TESQuest;
 struct TESTopic {
     void* vtbl;
     unsigned char gap0[0x0c];
     unsigned int iFormID;       // 0x14
     unsigned char gap1[0x28];
-    void* pOwnerQuest;          // 0x40
+    TESQuest* pOwnerQuest;          // 0x40
 };
 
 struct TESTopicInfo {
@@ -2684,7 +2687,7 @@ struct TESTopicInfo {
     unsigned char gap0[0x0c];
     unsigned int iFormID;       // 0x14
     unsigned char gap1[8];
-    void* pParentTopic;         // 0x20
+    TESTopic* pParentTopic;         // 0x20
 };
 
 struct BSString {

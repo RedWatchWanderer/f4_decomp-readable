@@ -152,6 +152,7 @@ namespace hkMemUtil  // src: PDB 1.10.155
     }
 }
 
+class hkReferencedObject;
 struct hkMemoryResourceHandle  // src: PDB 1.10.155
 {
     struct ExternalLink
@@ -178,7 +179,7 @@ struct hkMemoryResourceHandle  // src: PDB 1.10.155
     };
 
     char m_resourceBase[0x08];      // 0x00 rest of hkResourceHandle
-    void* m_variant;                // 0x10 hkRefVariant
+    hkReferencedObject* m_variant;                // 0x10 hkRefVariant
     hkStringPtr m_name;             // 0x18
     LinkArray m_references;         // 0x20
 

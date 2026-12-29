@@ -143,6 +143,7 @@ void BGSListForm::ClearData()
 // @f4 0x1404b0650
 namespace ns_BGSListForm_InitItemImpl {
 // src: modding community (TESForm layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual void InitItemImpl();
@@ -154,7 +155,7 @@ public:
     bool IsInitialized() { return (formFlags >> 3) & 1; }
 
 protected:
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -619,6 +620,7 @@ struct BGSChangeFlags {
 };
 
 // A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer, f4decomp_symbols.json (BGSLoadGameBuffer methods)
+class ScrapHeap;
 class BGSLoadGameBuffer {
 public:
     virtual ~BGSLoadGameBuffer();
@@ -627,7 +629,7 @@ public:
     void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
 
     void* BufferData;
-    void* BufferHeap;
+    ScrapHeap* BufferHeap;
     uint32_t BufferCapacity;
     uint32_t iBufferSize;
     uint32_t iBufferPosition;
@@ -653,6 +655,7 @@ class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {
 };
 
 // The base of every form.  src: PC_PDB_2019 TESForm, f4decomp_symbols.json (TESForm methods)
+class TESFileArray;
 class TESForm {
 public:
     virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
@@ -711,7 +714,7 @@ public:
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
     bool IsCreated() const;
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

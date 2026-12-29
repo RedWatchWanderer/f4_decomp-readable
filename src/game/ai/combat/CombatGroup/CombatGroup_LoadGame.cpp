@@ -88,7 +88,7 @@ class PathingStreamLoadGame {
 public:
   PathingStreamLoadGame(BGSLoadGameBuffer *buf);
   virtual ~PathingStreamLoadGame();
-  void *pad;
+  BGSLoadGameBuffer* pad;
 };
 
 class BSPathingLOSGridMap {
@@ -114,7 +114,7 @@ struct CombatFlags {
 struct BGSWorldLocation {
   float x, y, z;
   unsigned pad;
-  void *pCell;
+  TESForm* pCell;
   BGSWorldLocation() throw() : x(NiPoint3_ZERO), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z), pCell(0) {}
 };
 struct CombatSearchLocation {
@@ -215,6 +215,7 @@ template <class T> struct Arr : public BSTArrayHeapAllocator, public BSTArrayBas
   }
 };
 
+class CombatGroupDetectionListener;
 class CombatGroup {
 public:
   void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
@@ -223,7 +224,7 @@ public:
   unsigned uiGroupNum;
   Arr<CombatTarget> TargetArray;
   Arr<CombatMember> MemberArray;
-  void *spDetectionListener;
+  CombatGroupDetectionListener* spDetectionListener;
   Arr<NiPointer<CombatCluster> > ClusterArray;
   AITimer CombatStrengthTimer;
   AITimer UpdateTimer;

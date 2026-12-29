@@ -109,9 +109,10 @@ struct BSPathingSearchAreaRestrictions
     float fRadius;
 };
 
+class BSPathingAvoidNodeArray;
 struct BSPathingRestrictions
 {
-    void* spAvoidNodeArray;
+    BSPathingAvoidNodeArray* spAvoidNodeArray;
     BSPathingSearchAreaRestrictions AreaRestrictions;
 };
 

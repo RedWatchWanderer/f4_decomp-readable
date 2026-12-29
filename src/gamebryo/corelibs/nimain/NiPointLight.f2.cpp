@@ -6,15 +6,19 @@
 // @f4 0x141ba8680
 namespace ns_NiPointLight_IsEqual {
 // src: RTTI (.?AVNiPointLight@@); fields from this function, names from the modding community (Gamebryo)
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 class NiPointLight {
 public:
     virtual ~NiPointLight();
 
     void* unk008;
     void* m_kName_pData;
-    void* m_spControllers_m_pObject;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -41,7 +45,7 @@ public:
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* m_spCollisionObject_m_pObject;
+    NiCollisionObject* m_spCollisionObject_m_pObject;
     void* m_uFlags_Flags;
     void* uiUserData;
     void* unk118;

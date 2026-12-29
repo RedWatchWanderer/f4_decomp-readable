@@ -99,10 +99,11 @@ struct MovementRequest {
   unsigned char ucFlags;
 };
 
+class BSPathingSolution;
 struct PathFollowerStateUpdateData {
   char pad[0x20];
   MovementRequest *pRequest;
-  void *pPath;
+  BSPathingSolution* pPath;
   IMovementState *pState;
   IMovementInterfaceProvider *pContext;
 };

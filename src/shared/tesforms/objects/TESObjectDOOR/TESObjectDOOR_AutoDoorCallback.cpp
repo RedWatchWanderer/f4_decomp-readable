@@ -55,9 +55,10 @@ public:
   AIProcess *pCurrentProcess;
   void SetBusyActivatingTeleportDoor() throw();
 };
+class TESObjectCELL;
 class DoorTeleportData {
 public:
-  void *pTransitionCell;
+  TESObjectCELL* pTransitionCell;
   ObjectRefHandle hLinkedDoor;
   NiPoint3 position, rotation;
   unsigned char cFlags;

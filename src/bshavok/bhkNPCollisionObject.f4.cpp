@@ -439,14 +439,16 @@ public:
     LockType eType;
 };
 
+class hknpPhysicsSystemData;
+class hknpPhysicsSystem;
 class bhkPhysicsSystem : public NiRefObject
 {
 public:
     hknpBodyId GetBodyId(unsigned int auiIndex) const;
     hknpBSWorld* accessWorld();
 
-    void* pad10;     // 10
-    void* pSystem;   // 18
+    hknpPhysicsSystemData* pad10;     // 10
+    hknpPhysicsSystem* pSystem;   // 18
 };
 
 
@@ -507,7 +509,7 @@ struct ReadAccess {
     ~ReadAccess() { m_owner.releaseReadAccess(); }
 };
 struct hknpBodyManager {
-    void* m_world;
+    hknpWorld* m_world;
     void* m_motionManager;
     hkArray<hknpBody> m_bodies;
     char m_state[168];

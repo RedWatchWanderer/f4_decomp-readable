@@ -172,6 +172,7 @@ struct IntMultiMap
 };
 
 // Fixed-size element pool. alloc() is the inline fast path the ctor uses.
+class hkMemoryAllocator;
 class hkFreeList
 {
 public:
@@ -213,8 +214,8 @@ private:
     unsigned __int64 m_numBlockElements;  // 0x38
     unsigned char* m_top;                 // 0x40
     unsigned char* m_blockEnd;            // 0x48
-    void* m_elementAllocator;             // 0x50
-    void* m_blockAllocator;               // 0x58
+    hkMemoryAllocator* m_elementAllocator;             // 0x50
+    hkMemoryAllocator* m_blockAllocator;               // 0x58
     unsigned __int64 m_totalNumElements;  // 0x60
     unsigned __int64 m_numFreeElements;   // 0x68
 };

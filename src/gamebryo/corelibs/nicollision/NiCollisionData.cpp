@@ -283,6 +283,8 @@ struct NiCollisionData;
 void NiCollisionObject_ctor_NiAVObject(NiCollisionData* self, NiAVObject* sceneObject);
 
 // NiCollisionData: an NiCollisionObject (0x18 bytes) with velocities, modes and bounding data.
+class NiBoundingVolume;
+class NiOBBRoot;
 struct NiCollisionData
 {
     const void* const* vtable;
@@ -293,13 +295,13 @@ struct NiCollisionData
     NiPoint3 worldVelocity;
     uint32_t propagationMode;
     uint32_t collisionMode;
-    void* m_pkModelABV;
-    void* m_pkWorldABV;
-    void* m_pkOBBRoot;
+    NiBoundingVolume* m_pkModelABV;
+    NiBoundingVolume* m_pkWorldABV;
+    NiOBBRoot* m_pkOBBRoot;
     void* m_pfnCollideCallback;
     void* m_pvCollideCallbackData;
-    void* m_pkWorldVertex;
-    void* m_pkWorldNormal;
+    NiPoint3* m_pkWorldVertex;
+    NiPoint3* m_pkWorldNormal;
     uint16_t unk70;
     uint16_t m_usNumVertices;
     uint16_t m_usNumTriangles;
@@ -410,6 +412,9 @@ void MemoryManager_Deallocate(__int64, __int64, int);
 void MemoryManager_UpdateInitState(__int64, __int64);
 
 // NiCollisionData  // src: PDB 1.10.155
+class NiBoundingVolume;
+class NiOBBRoot;
+class NiPoint3;
 struct NiCollisionData
 {
     char base[0x18];
@@ -417,13 +422,13 @@ struct NiCollisionData
     float m_kWorldVelocity[3];
     int m_ePropagationMode;
     int m_eCollisionMode;
-    void* m_pkModelABV;
-    void* m_pkWorldABV;
-    void* m_pkOBBRoot;
+    NiBoundingVolume* m_pkModelABV;
+    NiBoundingVolume* m_pkWorldABV;
+    NiOBBRoot* m_pkOBBRoot;
     void* m_pfnCollideCallback;
     void* m_pvCollideCallbackData;
-    void* m_pkWorldVertex;
-    void* m_pkWorldNormal;
+    NiPoint3* m_pkWorldVertex;
+    NiPoint3* m_pkWorldNormal;
     bool m_bWorldVerticesNeedUpdate;
     bool m_bWorldNormalsNeedUpdate;
     unsigned short m_usNumVertices;
@@ -965,6 +970,8 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
 // NiCollisionData  // src: PDB 1.10.155
+class NiBoundingVolume;
+class NiOBBRoot;
 struct NiCollisionData
 {
     const unsigned char* vftable;            // 0x00
@@ -973,9 +980,9 @@ struct NiCollisionData
     NiPoint3 m_kWorldVelocity;               // 0x24
     int m_ePropagationMode;                  // 0x30
     int m_eCollisionMode;                    // 0x34
-    void* m_pkModelABV;                      // 0x38
-    void* m_pkWorldABV;                      // 0x40
-    void* m_pkOBBRoot;                       // 0x48
+    NiBoundingVolume* m_pkModelABV;                      // 0x38
+    NiBoundingVolume* m_pkWorldABV;                      // 0x40
+    NiOBBRoot* m_pkOBBRoot;                       // 0x48
     void* m_pfnCollideCallback;              // 0x50
     void* m_pvCollideCallbackData;           // 0x58
     NiPoint3* m_pkWorldVertex;               // 0x60

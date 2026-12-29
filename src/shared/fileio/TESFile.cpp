@@ -4277,6 +4277,7 @@ struct CHUNK_HEADER {
     unsigned short usSize;
 };
 
+class TESObjectCELL;
 class TESFile {
 public:
     unsigned long long uiUnknown0;   // m_lastError, meaning unknown
@@ -4299,7 +4300,7 @@ public:
     unsigned int m_uiBufferAllocSize;
     unsigned int m_firstCellOffset;
     unsigned int m_currCellOffset;
-    void* m_pCurrCell;
+    TESObjectCELL* m_pCurrCell;
     unsigned int m_currRefOffset;
     unsigned int uiCurrentFormType;   // m_currentform
     unsigned int uiUnknown2A0;   // m_currentform, meaning unknown

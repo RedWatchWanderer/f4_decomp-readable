@@ -8,12 +8,13 @@
 
 // @f4 0x1407c6370
 namespace ns_BGSTerrainNode_UpdateWaterVisibility {
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     void Deallocate();
 
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };
@@ -259,9 +260,10 @@ extern void BSTArrayBase_ctor(BSTArrayBase* self);
 extern void BSTArrayBase_dtor(BSTArrayBase* self);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase* self, BSTArrayAllocatorFunctor<class BSScrapArrayAllocator>& arFunctor, unsigned int auiReserveSize, unsigned int auiElemSize);
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 };
@@ -320,9 +322,10 @@ struct CellCoord {
     int x;
 };
 
+class BGSTerrainManager;
 class BGSTerrainNode {
 public:
-    void* pManager;
+    BGSTerrainManager* pManager;
     void* handles[5];
     BGSTerrainNode* pChildren;
     BGSTerrainNode* pParent;

@@ -4258,9 +4258,10 @@ void BSTArrayBase_ctor(void* array);
 void BSTArrayBase_InitialReserve(void* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
 
 // Stand-in for the object laid out as: 20 bytes of allocator state, then a BSTArray.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
     uint32_t unk14;

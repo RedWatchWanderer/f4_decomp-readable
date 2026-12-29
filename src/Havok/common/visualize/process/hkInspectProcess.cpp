@@ -425,6 +425,9 @@ public:
 };
 
 // src: PC_PDB_2019 (hkInspectProcess, Havok/Common/Visualize/Process/hkInspectProcess.h)
+class hkDisplaySerializeIStream;
+class hkDebugDisplayHandler;
+class hkProcessHandler;
 class hkInspectProcess
 {
 public:
@@ -440,10 +443,10 @@ public:
     unsigned int m_memSizeAndRefCount;      // 08
     void* m_processVtable;                  // 10 (hkProcess base)
     bool m_selected;                        // 18
-    void* m_inStream;                       // 20
+    hkDisplaySerializeIStream* m_inStream;                       // 20
     hkOArchive* m_outStream;                // 28
-    void* m_displayHandler;                 // 30
-    void* m_processHandler;                 // 38
+    hkDebugDisplayHandler* m_displayHandler;                 // 30
+    hkProcessHandler* m_processHandler;                 // 38
     hkArray<ObjectPair> m_autoUpdateList;   // 40
 };
 

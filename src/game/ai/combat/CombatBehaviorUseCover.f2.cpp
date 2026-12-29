@@ -4597,7 +4597,7 @@ public:
     BehaviorFrames StackFrameArray;
     unsigned int uiStackPosition;
     ObjectPtr ContextPtr;
-    const void* pActiveNode;
+    const CombatBehaviorTreeNode* pActiveNode;
     char pad140[8];
     int eStatus;
     void Ascend();
@@ -4766,12 +4766,13 @@ class CombatBehaviorContextCover;
 class CombatBehaviorAttackFromCover;
 extern void CombatBehaviorContextCover_SetAttackFromCoverResult(CombatBehaviorContextCover*, bool);
 extern void CombatBehaviorAttackFromCover_dtor(CombatBehaviorAttackFromCover*);
+class CombatPath;
 class CombatBehaviorAttackFromCover {
 public:
     unsigned eventSinks;
     AITimer WaitTimer;
     AITimer AttackTimer;
-    void* spPath;
+    CombatPath* spPath;
     ~CombatBehaviorAttackFromCover() { CombatBehaviorAttackFromCover_dtor(this); }
 };
 class CombatBehaviorBlindFireFromCover : public CombatBehaviorAttackFromCover {};
@@ -5572,6 +5573,7 @@ public:
 };
 
 
+class BSPathingCell;
 class CombatPathingRequest : public BSPathingRequest {
 public:
     uint32_t hActor;
@@ -5580,7 +5582,7 @@ public:
     float fSearchRadius;
     float fSearchDistance;
     NiPointer<CombatPathingSearchArea> spSearchArea;
-    void* pUpdatingPath;
+    BSPathingCell* pUpdatingPath;
 };
 
 
@@ -5866,6 +5868,7 @@ public:
 };
 
 
+class BSPathingCell;
 class CombatPathingRequest : public BSPathingRequest {
 public:
     uint32_t hActor;
@@ -5874,7 +5877,7 @@ public:
     float fSearchRadius;
     float fSearchDistance;
     NiPointer<CombatPathingSearchArea> spSearchArea;
-    void* pUpdatingPath;
+    BSPathingCell* pUpdatingPath;
 };
 
 

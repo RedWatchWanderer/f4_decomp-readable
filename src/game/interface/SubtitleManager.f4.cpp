@@ -82,12 +82,13 @@ class TESQuest;
 class TESTopic;
 class TESGlobal;
 // src: PC_PDB_2019 0x1412b2f70. Only the prefix through bSaidOnce is used.
+class TESConditionItem;
 class TESTopicInfo : public TESForm {
 public:
     TESTopic* pParentTopic;       // 0x20
     TESGlobal* pResetGlobal;       // 0x28
     TESTopicInfo* pDataInfo;  // 0x30
-    void* objConditions;      // 0x38
+    TESConditionItem* objConditions;      // 0x38
     unsigned short iInfoIndex;          // 0x40
     unsigned char ucSubtitlePriority;   // 0x42
     bool bSaidOnce;                     // 0x43

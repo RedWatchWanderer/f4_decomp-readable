@@ -379,6 +379,7 @@ public:
     char pad008[0x138];
 };
 
+class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest
 {
 public:
@@ -390,7 +391,7 @@ public:
     float fSearchRadius;
     float fSearchDistance;
     NiPointer<CombatPathingSearchArea> spSearchArea;
-    void* spUpdatingPath;
+    BSPathingSolution* spUpdatingPath;
 };
 
 // src: PC_PDB_2019 0x1411edfd0
@@ -655,13 +656,14 @@ struct DebugArray {
     BSTArrayBase base;
 };
 
+class CombatPathingRequest;
 class CombatPathingDebugData : public NiRefObject {
 public:
     CombatPathingDebugData(const BSFixedString& arName);
     virtual ~CombatPathingDebugData();
 
     DebugArray kArray;
-    void* pUnk28;
+    CombatPathingRequest* pUnk28;
     struct Named {
         Named(const BSFixedString& arName) : uiUnk30(0), kName(arName) {}
         uint32_t uiUnk30;
@@ -873,6 +875,8 @@ struct CombatPathingGoalRange
     float fMaxGoalDistance;
 };
 
+class CombatPathingSearchArea;
+class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest
 {
 public:
@@ -882,8 +886,8 @@ public:
     void* pCombatController;
     unsigned int uiPathFlags;
     CombatPathingGoalRange GoalRange;
-    void* pSearchPolicy;
-    void* pGoalPolicy;
+    CombatPathingSearchArea* pSearchPolicy;
+    BSPathingSolution* pGoalPolicy;
 };
 
 struct CombatPathingLocationWeightedGoal;

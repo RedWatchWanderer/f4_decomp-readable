@@ -2,10 +2,11 @@
 #include "hkPlanarPrelude.h"
 
 // Element of the data class member table; its constructor clears all four pointer-sized slots.
+class hkDataClassImpl;
 struct hkDataClass_MemberInfo
 {
     void* name;
-    void* type;
+    hkDataClassImpl* type;
     void* defaultValue;
     void* extra;
 

@@ -375,10 +375,11 @@ struct ReadLock
 
 struct ExtraDataRecord;
 
+class BSExtraData;
 struct ExtraDataList
 {
     ExtraDataRecord* first;
-    void* lastLink;
+    BSExtraData* lastLink;
     const uint8_t* presence;
 };
 

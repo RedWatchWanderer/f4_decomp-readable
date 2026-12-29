@@ -707,6 +707,8 @@ public:
 };
 
 // src: RTTI (class name)
+class NiPSysSpawnModifier;
+class NiPSysColliderManager;
 class NiPSysCollider : public NiObject_ctor_
 {
 public:
@@ -716,11 +718,11 @@ public:
     float bounce;           // 0x10
     bool spawnOnCollide;    // 0x14
     bool dieOnCollide;      // 0x15
-    void* spawnModifier;    // 0x18
+    NiPSysSpawnModifier* spawnModifier;    // 0x18
     float normal[3];        // 0x20
     uint32_t pad2c;         // 0x2c
-    void* manager;          // 0x30
-    void* next;             // 0x38
+    NiPSysColliderManager* manager;          // 0x30
+    NiPSysCollider* next;             // 0x38
 };
 
 NiPSysCollider::NiPSysCollider() throw()

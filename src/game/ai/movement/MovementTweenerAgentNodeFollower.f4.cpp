@@ -18,13 +18,14 @@
 namespace ns_MovementTweenerAgentNodeFollower_ctor {
 extern const uint32_t BSUntypedPointerHandle_21_5_hNull;
 
+class IMovementState;
 class MovementAgent {
 public:
     virtual ~MovementAgent();
 
 private:
     void* controller;
-    void* agentData;
+    IMovementState* agentData;
 };
 
 struct MovementHandlerOutputDataSmallDelta;

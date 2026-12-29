@@ -80,10 +80,11 @@ public:
   NiPoint3 m_kLocalTranslate;
 };
 static inline NiNode *AsNode(NiAVObject *o) throw();
+class NiCamera;
 class NiUpdateData {
 public:
   float time;
-  void *camera;
+  NiCamera* camera;
   unsigned flags, renderObjects, fadeNodeDepth;
   NiUpdateData() throw()
       : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}

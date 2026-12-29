@@ -307,8 +307,9 @@ struct NiPoint3Value {
     float x, y, z;
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriHandle {
-    const void *mesh;
+    const BSNavmesh* mesh;
     unsigned short triangle;
 };
 

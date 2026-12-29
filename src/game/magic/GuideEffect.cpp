@@ -551,9 +551,11 @@ struct GuideEffectHead : ActiveEffect {
 };
 
 // src: RTTI GuideEffect
+class TESQuest;
+class TESQuestTarget;
 struct GuideEffect : GuideEffectHead {
-    void* target;
-    void* path;
+    TESQuest* target;
+    TESQuestTarget* path;
     uint32_t step;
     Array points;
 

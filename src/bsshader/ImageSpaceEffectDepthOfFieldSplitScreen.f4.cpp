@@ -38,10 +38,11 @@ class BSTriShape;
 class ImageSpaceManager;
 class ImageSpaceEffect;
 
+class NiTexture;
 class ImageSpaceTexture {
 public:
     bool bForceAniso;
-    void* pTexture;
+    NiTexture* pTexture;
     int iRenderTarget, iDepthBuffer, iStencilBuffer;
     unsigned int iFilterMode, iClampMode;
     bool bAcquiredTarget;

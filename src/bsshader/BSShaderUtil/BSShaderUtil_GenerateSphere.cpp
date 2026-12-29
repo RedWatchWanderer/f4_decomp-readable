@@ -73,13 +73,15 @@ public:
   NiObject *Clone(NiCloningProcess &kCloning);
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 protected:
   NiObjectNET();
 public:
   const char *m_kName;
-  void *m_spControllers;
-  void *pExtra;
+  NiTimeController* m_spControllers;
+  NiExtraDataContainer* pExtra;
 };
 
 class NiProperty : public NiObjectNET {

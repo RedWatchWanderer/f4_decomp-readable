@@ -1901,9 +1901,10 @@ class ExtraDataList {
 public:
   Handle GetMasterRoom() throw();
 };
+class LOADED_CELL_DATA;
 class TESObjectCELL {
   char cellState[0xd0];
-  void *pLoadedData;
+  LOADED_CELL_DATA* pLoadedData;
 
 public:
   BSMultiBoundNode *AddMultiBoundRef(Handle ahRef, bool abIsOverlapped) throw();
@@ -2841,9 +2842,10 @@ public:
 
 extern const BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;   // the invalid reference handle
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 
 // Objects stored in pages of PAGE_SIZE, each page ending with the link to the next.

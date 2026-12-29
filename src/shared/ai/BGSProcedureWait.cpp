@@ -856,6 +856,7 @@ struct ProcedureConditions
         active = false;
     }
 };
+class BGSPackageFlagOverrides;
 class BGSProcedureBase
 {
 public:
@@ -865,7 +866,7 @@ public:
 private:
     ProcedureConditions conditions;
     uint32_t elapsed;
-    void* target;
+    BGSPackageFlagOverrides* target;
 };
 
 class BGSProcedureWait : public BGSProcedureBase

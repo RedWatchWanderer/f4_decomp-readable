@@ -50,7 +50,7 @@ class CombatBehaviorTree
 public:
     void* unk00;                    // 0x00
     void* Name_pData;                    // 0x08
-    void* pRoot;                    // 0x10
+    CombatBehaviorTreeNode* pRoot;                    // 0x10
     CombatBehaviorTreeNode** unk18; // 0x18
     unsigned int unk20;             // 0x20
 
@@ -98,7 +98,7 @@ public:
     void* unk110;                 // 0x110
     void* unk118;                 // 0x118
     void* unk120;                 // 0x120
-    void* ContextPtr_pThread;                 // 0x128
+    CombatBehaviorThread* ContextPtr_pThread;                 // 0x128
     void* unk130;                 // 0x130
     CombatBehaviorTree* pCurrentNode;     // 0x138
 };

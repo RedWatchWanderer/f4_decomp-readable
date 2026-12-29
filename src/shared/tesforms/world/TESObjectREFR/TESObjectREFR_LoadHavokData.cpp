@@ -117,11 +117,12 @@ public:
 };
 extern const NiQuaternion NiQuaternion_IDENTITY;
 
+class NiCamera;
 class NiUpdateData
 {
 public:
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     unsigned int Flags;
     unsigned int RenderObjects;
     unsigned int FadeNodeDepth;
@@ -139,11 +140,12 @@ public:
 };
 static_assert(offsetof(NiAVObject, m_kLocal) == 0x30, "NiAVObject::m_kLocal");
 
+class TESWaterForm;
 struct LOADED_REF_DATA
 {
     void* HandleList;
     NiPointer<NiAVObject> m_spData3D;
-    void* pCurrentWaterType;
+    TESWaterForm* pCurrentWaterType;
     float fRelevantWaterHeight;
     float fCachedRadius;
     unsigned char bLoaded : 1;

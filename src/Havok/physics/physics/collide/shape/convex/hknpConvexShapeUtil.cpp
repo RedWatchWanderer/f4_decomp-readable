@@ -214,10 +214,11 @@ struct hknpBodyId
     : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {
   hknpBodyId() : hkHandle(0x7fffffff) {}
 };
+class hknpShape;
 struct hknpBody {
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
-  const void *m_shape;
+  const hknpShape* m_shape;
   hkUint16 m_aabb[8];
   hknpBodyId m_id;
 };

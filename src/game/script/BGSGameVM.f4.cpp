@@ -3068,8 +3068,9 @@ public:
     char pad20[0x38 - 0x18];
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase* apThis);
 

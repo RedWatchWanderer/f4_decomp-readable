@@ -87,15 +87,19 @@ public:
   hkArray<hkAabb16> m_previousAabbs;
   char m_bodyPropertiesAndChanges[0xc8 - 0x38];
 };
+class hknpModifierManager;
+class hkBlockStreamAllocator;
+class hknpSimulation;
+class hknpSpaceSplitter;
 class hknpWorld : public hkReferencedObject {
 public:
   hknpBodyManager m_bodyManager;
   char m_motionAndConstraintManagers[0x150 - 0xd8];
-  void* m_modifierManager;
-  void* m_persistentStreamAllocator;
-  void* m_stepLocalStreamAllocator;
-  void* m_simulation;
-  void* m_spaceSplitter;
+  hknpModifierManager* m_modifierManager;
+  hkBlockStreamAllocator* m_persistentStreamAllocator;
+  hkBlockStreamAllocator* m_stepLocalStreamAllocator;
+  hknpSimulation* m_simulation;
+  hknpSpaceSplitter* m_spaceSplitter;
   hknpBroadPhase* m_broadPhase;
 };
 
@@ -267,12 +271,13 @@ public:
     char pad30[0x100 - 0x30 - 0x0];
 };
 
+class hknpHybridBroadPhaseTaskContext;
 class hknpHBPTreeVsTreeTask : public hkTask
 {
 public:
     void* hknpHBPTreeVsTreeTask_scalar_deleting_dtor(uint32_t flags);
 
-    const void* m_context;              // 0x10
+    const hknpHybridBroadPhaseTaskContext* m_context;              // 0x10
     const int m_treePairIndex;          // 0x18
     int pad1c;
     hkBlockStream<hknpBodyIdPair> m_bodyPairsStream;    // 0x20

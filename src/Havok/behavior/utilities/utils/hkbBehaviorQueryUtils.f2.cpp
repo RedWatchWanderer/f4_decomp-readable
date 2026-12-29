@@ -24,12 +24,13 @@ public:
     hkbNode* getNodeClone(hkbNode* node) const;
 };
 
+class hkbEventPayload;
 struct hkbClipTrigger {
     float m_localTime;            // 0x00
     uint32_t pad_04;              // 0x04
     int m_eventId;                // 0x08
     uint32_t pad_0C;              // 0x0C
-    void* m_payload;              // 0x10
+    hkbEventPayload* m_payload;              // 0x10
     uint8_t m_relativeToEndOfClip;// 0x18
     uint8_t m_acyclic;            // 0x19
     uint8_t m_isAnnotation;       // 0x1A
@@ -47,6 +48,7 @@ struct hkaDefaultAnimationControl {
     float m_playbackSpeed;        // 0x5C
 };
 
+class hkaAnimationBinding;
 class hkbClipGenerator : public hkbGenerator {
 public:
     enum PlaybackMode {
@@ -71,7 +73,7 @@ public:
     uint8_t pad_C0[0xD0 - 0xC0];
     hkaDefaultAnimationControl* m_animationControl; // 0xD0
     uint8_t pad_D8[0xE8 - 0xD8];
-    void* m_binding;                           // 0xE8
+    hkaAnimationBinding* m_binding;                           // 0xE8
 
     float getDurationLocalTime() const;
 };

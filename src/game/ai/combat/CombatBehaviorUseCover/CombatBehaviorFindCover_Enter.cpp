@@ -184,12 +184,13 @@ public:
   CombatFlagsT(T f) : Flags(f) {}
 };
 
+class CombatAimController;
 class CombatCoverSearchData {
 public:
   char searchParameters[0x58];
   class Locations : public BSTArrayHeapAllocator, public BSTArrayBase {
   } SecondaryThreatArray;
-  void *spAimController;
+  CombatAimController* spAimController;
   CombatCoverSearchData(CombatController *, CombatFlagsT<int>,
                         const CombatRange &, const CombatRange &);
   ~CombatCoverSearchData();

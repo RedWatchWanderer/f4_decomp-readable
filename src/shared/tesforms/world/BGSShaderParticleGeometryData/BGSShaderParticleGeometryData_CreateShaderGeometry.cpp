@@ -646,6 +646,7 @@ public:
     BSParticleShaderRainEmitter() : BSParticleShaderCubeEmitter(kRain) {}
 };
 
+class NiColor;
 class BSEffectShaderProperty : public NiRefObject
 {
 public:
@@ -711,7 +712,7 @@ public:
     uint64_t unk060;
     uint64_t unk068;
     BSParticleShaderCubeEmitter* pEnvCubeEmitter;   // +0x70
-    const void* pExternalEmitColor;                 // +0x78
+    const NiColor* pExternalEmitColor;                 // +0x78
     unsigned int uiBaseTextureIndex;                // +0x80
     unsigned int unk84;                             // +0x84
 };

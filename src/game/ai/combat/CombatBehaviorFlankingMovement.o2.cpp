@@ -2844,6 +2844,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -2854,7 +2855,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };
@@ -11138,21 +11139,23 @@ extern "C" void CombatPathingGoalPolicyFindTargetLocation_SaveGame(const void* g
 extern "C" void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer* buf, void* ptr);
 extern "C" void CombatPathingSearchPolicyStandard_SaveGame(const void* search, BGSSaveGameBuffer* buf);
 
+class CombatFlankingSearchData;
 class CombatPathingGoalPolicyFlank {
 public:
     uint8_t base[0x30];
-    void* obj;
+    CombatFlankingSearchData* obj;
     __forceinline void SaveGame(BGSSaveGameBuffer* buf) const {
         CombatPathingGoalPolicyFindTargetLocation_SaveGame(base, buf);
         CombatObjectT_Save_CombatObject(buf, obj);
     }
 };
 
+class CombatTargetLocationSearch;
 class CombatPathingSearchPolicyFlank {
 public:
     uint8_t base[0x18];
-    void* obj1;
-    void* obj2;
+    CombatFlankingSearchData* obj1;
+    CombatTargetLocationSearch* obj2;
     __forceinline void SaveGame(BGSSaveGameBuffer* buf) const {
         CombatPathingSearchPolicyStandard_SaveGame(base, buf);
         CombatObjectT_Save_CombatObject(buf, obj2);
@@ -11298,8 +11301,9 @@ struct DistractHelper {
     DistractStateData* pState; // +0x170
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -11561,8 +11565,9 @@ struct DistractHelper {
     DistractStateData* pState; // +0x170
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -11808,8 +11813,9 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -12061,8 +12067,9 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;

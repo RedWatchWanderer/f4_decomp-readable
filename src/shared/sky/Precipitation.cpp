@@ -1738,10 +1738,11 @@ public:
     struct CullerArenaAlloc;
 };
 
+class BSCompoundFrustum;
 class BSCuller {
     unsigned char frustumState[0x3060];
     CullState states[512];
-    void* visibleSet;
+    BSCompoundFrustum* visibleSet;
     BSCullingGroup* cullingGroup;
 
 public:
@@ -2379,11 +2380,12 @@ struct GeometryFlags  // src: PDB 1.10.155 (BSCuller::GeometryFlags)
 };
 #pragma pack(pop)
 
+class BSCompoundFrustum;
 struct BSCuller  // src: PDB 1.10.155
 {
     char pad00[0x3060];
     GeometryFlags pFlags[512];
-    void* pCompoundFrustum;
+    BSCompoundFrustum* pCompoundFrustum;
     unsigned int uiSize;
     bool bBeginGroupingAlphas;
     bool bEndGroupingAlphas;

@@ -812,6 +812,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
   ~CombatBehaviorThread();
@@ -824,7 +825,7 @@ public:
     MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
   }
   char pad000[0x138];
-  void *pCurrentNode;
+  CombatBehaviorTreeNode* pCurrentNode;
   char pad140[0x8];
   int eStatus;
   char pad14c[0x4];
@@ -903,6 +904,7 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
   ~CombatBehaviorThread();
@@ -914,7 +916,7 @@ public:
     MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
   }
   char pad000[0x138];
-  void *pCurrentNode;
+  CombatBehaviorTreeNode* pCurrentNode;
   char pad140[0x8];
   int eStatus;
   char pad14c[0x4];
@@ -1416,10 +1418,11 @@ void CombatBehaviorDynamicConditionalNode::Update()
 // @f4 0x1410c4c10
 namespace ns_CombatBehaviorDynamicConditionalNode_Abort {
 // src: reasoned (stand-in layouts)
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     char pad[0x138];
-    void* pChild;
+    CombatBehaviorTreeNode* pChild;
     char pad2[0x150 - 0x140];
     uint32_t uiFlags;
     void Ascend();
@@ -1895,9 +1898,10 @@ unsigned int BSTArray_Add_BSTTuple_uint_float(Object* apThis, unsigned int auiAr
 // @f4 0x1410c5400
 namespace ns_BSScrapArray_BSTTuple_unsigned_int_float_ctor_CombatBehaviorFlowControl {
 // A scratch-memory allocator: a block pointer, a second pointer and a capacity.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
 };

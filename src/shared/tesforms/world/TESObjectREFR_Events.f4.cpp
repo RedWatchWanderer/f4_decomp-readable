@@ -340,6 +340,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 }
 
 // src: PC_PDB_2019 (HitData layout, fields used here)
+class BGSAttackData;
 class HitData {
 public:
     uint64_t unk0;
@@ -353,7 +354,7 @@ public:
     BSPointerHandle<TESObjectREFR> hAggressor;  // +0x40
     BSPointerHandle<TESObjectREFR> hTarget;     // +0x44
     BSPointerHandle<TESObjectREFR> hSource;     // +0x48
-    void* pAttackData;                          // +0x50
+    BGSAttackData* pAttackData;                          // +0x50
     BGSObjectInstanceT<TESObjectWEAP> SourceWeapon;  // +0x58
     uint64_t pCriticalEffect;
     uint64_t pHitEffect;

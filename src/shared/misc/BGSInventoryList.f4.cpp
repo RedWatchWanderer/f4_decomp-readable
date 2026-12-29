@@ -1370,11 +1370,12 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {
 };
 
+class TESBoundObject;
 class BGSInventoryItem {
 public:
     void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer); // 0x1401a6990
 
-    void* pObject; // 0x00
+    TESBoundObject* pObject; // 0x00
     void* pStack;  // 0x08
 };
 
@@ -1468,12 +1469,13 @@ private:
 
 class BGSLoadFormBuffer;
 
+class TESBoundObject;
 class BGSInventoryItem
 {
 public:
     void FinishLoadGame(BGSLoadFormBuffer* apBuffer);
 
-    void* pObject;
+    TESBoundObject* pObject;
     void* pStackData;
 };
 
@@ -1549,9 +1551,10 @@ public:
     BSPointerHandle(const BSPointerHandle& o) : Handle(o) {}
 };
 
+class TESBoundObject;
 class BGSInventoryItem {
 public:
-    void* object;
+    TESBoundObject* object;
     void* stack;
 };
 
@@ -1827,12 +1830,13 @@ public:
     BGSSaveFormBuffer* pSaveGameBuffer;
 };
 
+class TESBoundObject;
 class BGSInventoryItem
 {
 public:
     void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
 
-    void* pObject;
+    TESBoundObject* pObject;
     void* pStackData;
 };
 

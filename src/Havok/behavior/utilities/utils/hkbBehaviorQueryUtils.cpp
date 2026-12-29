@@ -359,7 +359,7 @@ public:
 };
 
 struct hkbNodeInfo {
-    void* m_unk00;    // 00
+    hkbNode* m_unk00;    // 00
     hkbNode* m_node;  // 08
 };
 
@@ -406,7 +406,7 @@ public:
 };
 
 struct hkbNodeInfo {
-    void* m_unk00;    // 00
+    hkbNode* m_unk00;    // 00
     hkbNode* m_node;  // 08
 };
 

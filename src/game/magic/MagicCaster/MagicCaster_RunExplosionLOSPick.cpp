@@ -41,6 +41,7 @@ class hknpBSWorld : public hkReferencedObject
 };
 
 // A ray pick against the Havok world: the query, its result, and the world it ran in, which the pick holds a reference on.
+class hknpCollisionQueryCollector;
 class bhkPickData
 {
 public:
@@ -50,7 +51,7 @@ public:
     unsigned char npResult[0x60];           // 60
     hknpBSWorld* spCastWorld;               // c0
     unsigned __int64 CustomCollideLayers;   // c8
-    void* pnpCollector;                     // d0
+    hknpCollisionQueryCollector* pnpCollector;                     // d0
     int eCollectorType;                     // d8
     bool IncrementPickTime;                 // dc
     bool AllowFailedPicks;                  // dd

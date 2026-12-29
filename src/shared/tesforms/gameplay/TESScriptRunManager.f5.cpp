@@ -41,6 +41,7 @@ int FormatBSString(BSString* text, const char* format, ...);
 
 class TESObjectREFR;
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -105,7 +106,7 @@ public:
 
     bool IsTemporary() const { return ((formFlags >> 14) & 1) != 0; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -201,12 +202,13 @@ struct CExpression {
     int m_iOperandTop;
 };
 
+class TESObject;
 struct ScriptRunner {
     TESObjectREFR* m_currentContainer;
-    void* m_currentObject;
+    TESObject* m_currentObject;
     ScriptLocals* m_currentVars;
-    void* m_currentInfo;
-    void* m_scriptRunning;
+    TESGlobal* m_currentInfo;
+    Script* m_scriptRunning;
     int m_error;
     int m_expError;
     int m_ifNested;

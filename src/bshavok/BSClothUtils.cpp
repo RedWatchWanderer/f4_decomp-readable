@@ -1133,10 +1133,11 @@ public:
     hkArray<hkMatrix4f, hkContainerHeapAllocator> m_inverseTransposes;
 };
 
+class hclClothData;
 class hclClothInstance : public hkReferencedObject
 {
 public:
-    const void* m_clothData;
+    const hclClothData* m_clothData;
     unsigned int m_currentState;
     float m_stateTiming;
     hkArray<hclSimClothInstance*, hkContainerHeapAllocator> m_simClothInstances;

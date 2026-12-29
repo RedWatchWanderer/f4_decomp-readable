@@ -36,6 +36,7 @@ struct ActiveSystemsArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
 };
 
+class hknpBSWorld;
 class bhkRagdollPenetrationUtil : public hkaNpRagdollRaycastInterface,
                                  public BSIntrusiveRefCounted {
 public:
@@ -44,7 +45,7 @@ public:
     void Clear();
 
     ActiveSystemsArray ActiveSystems;
-    const void* pWorld;
+    const hknpBSWorld* pWorld;
 };
 
 // src: PC_PDB_2019 0x141db5430

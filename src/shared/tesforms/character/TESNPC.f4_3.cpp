@@ -115,6 +115,9 @@ struct ObjectInstance {
     }
 };
 
+class TESTopicInfo;
+class TESTopic;
+class TESQuest;
 class DialogueItem {
 public:
     DialogueItem();
@@ -124,10 +127,10 @@ public:
     void* lResponses_pBuffer;
     void* unk08;
     void* unk10;
-    void* pCurrentTopicInfo;
-    void* pTopic;
-    void* pQuest;
-    void* pSpeaker;
+    TESTopicInfo* pCurrentTopicInfo;
+    TESTopic* pTopic;
+    TESQuest* pQuest;
+    TESObjectREFR* pSpeaker;
     void* unk38;
 };
 

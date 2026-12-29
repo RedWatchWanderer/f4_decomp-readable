@@ -92,10 +92,11 @@ public:
   }
   BSReadWriteLock *pLock;
 };
+class BSExtraData;
 class BaseExtraList {
 public:
   BSExtraData *GetExtraData(unsigned char acType) const throw();
-  void *pHead;
+  BSExtraData* pHead;
   void *pTail;
   void *pFlags;
 };

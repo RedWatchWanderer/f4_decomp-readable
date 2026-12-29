@@ -502,15 +502,19 @@ public:
     void* pad08;
 };
 
+class TESAmmo;
+class AimModel;
+class MuzzleFlash;
+class NiAVObject;
 class EquippedWeaponData : public EquippedItemData {
 public:
     const AnimationStanceFireLocationData<NiPoint3>* GetFireLocationData(unsigned int auiStanceKey) const;
 
-    void* pAmmo;
+    TESAmmo* pAmmo;
     unsigned int uiAmmoCount;
-    void* pAimModel;
-    void* pMuzzleFlash;
-    void* pFireNode;
+    AimModel* pAimModel;
+    MuzzleFlash* pMuzzleFlash;
+    NiAVObject* pFireNode;
     int eAttackState;
     BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3> > > FireLocationArray;
 };
@@ -614,9 +618,10 @@ struct BSScrapAllocatorFunctor {
 };
 
 // BGSObjectInstanceT<TESObjectWEAP>  // src: PDB 1.10.155
+class TBO_InstanceData;
 struct BGSObjectInstance {
     TESObjectWEAP* pObject;    // +0x00
-    void* pInstanceData;       // +0x08
+    TBO_InstanceData* pInstanceData;       // +0x08
 };
 
 // EquippedWeaponData: the sound data slot used here  // src: PDB 1.10.155
@@ -1372,6 +1377,7 @@ void Owner::AIProcess_SetIdleDoneOnce(bool value)
 
 // @f4 0x140e6fe70
 namespace ns_AIProcess_SetTargetForPackage {
+class TESFileArray;
 class TESForm
 {
 public:
@@ -1380,7 +1386,7 @@ public:
 	bool IsDeleted() const { return (formFlags >> 5) & 1; }
 	bool IsFlag21() const { return (formFlags >> 21) & 1; }
 
-	void* sourceFiles;
+	TESFileArray* sourceFiles;
 	uint32_t formFlags;
 	uint32_t formID;
 	uint16_t inGameFormFlags;
@@ -1476,13 +1482,14 @@ public:
 	BSPointerHandle<TESObjectREFR> GetContainerReferenceHandle() const;
 };
 
+class PackageTarget;
 class TESPackage
 {
 public:
 	uint8_t pad00[0x24];
 	uint8_t packageType;
 	uint8_t pad25[0x40 - 0x25];
-	void* packData;
+	PackageTarget* packData;
 };
 
 class MiddleHighProcessData
@@ -1492,6 +1499,8 @@ public:
 	NiPoint3 targetLocation;
 };
 
+class MiddleLowProcessData;
+class HighProcessData;
 class AIProcess
 {
 public:
@@ -1503,9 +1512,9 @@ private:
 	void GetTargetForPackage(Actor* actor, TESPackage* package, NiPointer<TESObjectREFR>& target);
 
 public:
-	void* middleLow;
+	MiddleLowProcessData* middleLow;
 	MiddleHighProcessData* middleHigh;
-	void* high;
+	HighProcessData* high;
 	void* packageLock;
 	TESPackage* package;
 };
@@ -1803,12 +1812,14 @@ struct ActorPackage
 class Actor;
 
 // src: PC_PDB_2019 (class AIProcess)
+class MiddleLowProcessData;
+class HighProcessData;
 class AIProcess
 {
 public:
-    void* pMiddleLow;                     // 00
+    MiddleLowProcessData* pMiddleLow;                     // 00
     MiddleHighProcessData* pMiddleHigh;   // 08
-    void* pHigh;                          // 10
+    HighProcessData* pHigh;                          // 10
     ActorPackage CurrentPackage;          // 18
 
     void AddToProcedureIndexRunning(Actor* apActor, int aiIndex);
@@ -3177,10 +3188,12 @@ struct SubgraphData {
 extern "C" bool CompareSubGraphIdleRootDataByID(IdleRootData* p, SubgraphIdentifier const& id);
 extern "C" void AIProcess_SetupSubgraphData(void* p, Actor const& a, SubgraphIdentifier const& i);
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 class AIProcess {
 public:
-    void* pMiddleLow;
-    void* pMiddleHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
     bool ActivateSubGraphIdleManagerRoot(Actor const& arActor, SubgraphIdentifier const& arIdentifier);
 };
 
@@ -3287,13 +3300,14 @@ inline T& ItemAt(BSTArray<T, A>& arArray, unsigned int auiIndex)
 
 class Actor;
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
     bool DeactivateSubGraphIdleManagerRoot(const Actor& arActor, const SubgraphIdentifier& arIdentifier);
     void SetupSubgraphData(const Actor& arActor, const SubgraphIdentifier& arIdentifier);
 
-    void*                  pMiddleLow;    // 0x00
+    MiddleLowProcessData*                  pMiddleLow;    // 0x00
     MiddleHighProcessData* pMiddleHigh;   // 0x08
 };
 
@@ -3399,12 +3413,13 @@ inline T& ItemAt(BSTArray<T, A>& arArray, unsigned int auiIndex)
     return static_cast<T*>(arArray.QBuffer())[auiIndex];
 }
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
     bool RemoveSubGraphIdleManagerRoot(const SubgraphIdentifier& arIdentifier);
 
-    void*                  pMiddleLow;    // 0x00
+    MiddleLowProcessData*                  pMiddleLow;    // 0x00
     MiddleHighProcessData* pMiddleHigh;   // 0x08
 };
 
@@ -3590,6 +3605,7 @@ struct MiddleHighProcessData
 };
 
 // src: PC_PDB_2019 (AIProcess, reduced)
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
@@ -3597,7 +3613,7 @@ public:
                                      BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& arBehaviorRootA) const
         throw();
 
-    void* pMiddleLow;                    // +0x00
+    MiddleLowProcessData* pMiddleLow;                    // +0x00
     MiddleHighProcessData* pMiddleHigh;  // +0x08
 };
 
@@ -3625,10 +3641,11 @@ bool AIProcess::GetSubGraphIdleManagerRoots(bool abForFirst,
 
 // @f4 0x140e71fe0
 namespace ns_AIProcess_ApplyLoadedButToBeReplacedRootData {
+class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
     BSTObjectArenaScrapAllocBase() throw();
     ~BSTObjectArenaScrapAllocBase() throw();
-    void *pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
@@ -3741,8 +3758,9 @@ extern void BGSAnimationSystemUtils_SwapSubGraphContainers(void *, void *) throw
 extern bool BGSAnimationSystemUtils_RequestAnimationSubGraph_SubGraphData(const Actor &, const BSAnimationGraphManager &, const SubgraphArena &, const int &, SubgraphArray<SubgraphHandle> &) throw();
 extern bool BSTArray_CopyTo_SubgraphIdentifier(void *, void *) throw();
 extern bool BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_SetSize(void *, unsigned) throw();
+class MiddleLowProcessData;
 class AIProcess {
-    void *pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData *pMiddleHigh;
 public:
     bool ApplyLoadedButToBeReplacedRootData(const Actor &, const BSAnimationGraphManager &, const SubgraphArena &);
@@ -6041,6 +6059,7 @@ struct Event;
 struct BGSActorCellEvent;
 
 // src: RTTI
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -6059,7 +6078,7 @@ public:
     virtual bool AddChange(int changeFlags);
 
 private:
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;
@@ -6069,6 +6088,9 @@ private:
 class BSHandleRefObject : public BSIntrusiveRefCounted {};
 
 // src: modding community
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR :
     public TESForm,
     public BSHandleRefObject,
@@ -6086,11 +6108,11 @@ public:
     TESBoundObject* objectReference;
     NiPoint3 angle;
     NiPoint3 location;
-    void* loadedData;
+    TESBoundObject* loadedData;
     void* extraList;
-    void* inventoryList;
-    void* activationData;
-    void* referenceLighting;
+    LOADED_REF_DATA* inventoryList;
+    BGSInventoryList* activationData;
+    ExtraDataList* referenceLighting;
     void* referenceAnimation;
 };
 
@@ -6209,6 +6231,8 @@ public:
 };
 
 // src: reasoned names for the scene and simulation data owned by the physics world
+class hkTaskQueue;
+class hkbnpPhysicsInterface;
 class bhkWorld {
 public:
     hknpBSWorld* GetWorld() const { return world; }
@@ -6217,11 +6241,11 @@ private:
     virtual ~bhkWorld();
 
     void* scene;
-    void* collisionFilter;
+    hkTaskQueue* collisionFilter;
     void* stepListeners;
     void* contactListeners;
     void* bodyListeners;
-    void* worldOriginData;
+    hkbnpPhysicsInterface* worldOriginData;
     void* worldGravityData;
     void* systems;
     void* constraints;
@@ -8938,9 +8962,10 @@ struct SaveLoadManager {
 };
 extern SaveLoadManager *pSaveLoadGame;
 extern BSSpinLock CommandedActorDataSpinLock;
+class MiddleLowProcessData;
 class AIProcess {
 public:
-  void *pMiddleLow;
+  MiddleLowProcessData* pMiddleLow;
   MiddleHighProcessData *pMiddleHigh;
   void SetCommandingActor(ActorHandle ahCommandingActor, Actor *apProcessOwner, ActiveEffect *apCommandEffect);
 private:
@@ -9660,11 +9685,12 @@ struct MiddleHighProcessData
     bool bFlaresDirty;           // +0x49f
 };
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
     bool ShouldCheckFlare(ActiveEffectList* apList, MagicSystem::FlareType aeFlareType);
-    void* pMiddleLow;                      // +0x00
+    MiddleLowProcessData* pMiddleLow;                      // +0x00
     MiddleHighProcessData* pMiddleHigh;    // +0x08
 };
 
@@ -11025,11 +11051,12 @@ public:
     volatile long refCount;
     void PlayFireSounds(const Actor& arFiringActor, const BGSObjectInstanceT<TESObjectWEAP>& aObject) throw();
 };
+class BGSEquipSlot;
 class EquippedWeapon : public BGSObjectInstanceT<TESObjectWEAP> {
 public:
     EquippedWeapon() throw() : a(0), idx(0xFFFFFFFF), data(0) {}
     ~EquippedWeapon() throw() { EquippedWeaponData* d = data; if (d) { if (_InterlockedDecrement(&d->refCount) == 0) d->DeleteThis(); } }
-    void* a;
+    BGSEquipSlot* a;
     uint32_t idx;
     EquippedWeaponData* data;
 };
@@ -13016,10 +13043,11 @@ public:
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {
 };
 
+class MiddleLowProcessData;
 class AIProcess {
 public:
     void LoadCharController(BGSLoadFormBuffer* apLoadGameBuffer);
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
 };
 
@@ -13496,9 +13524,10 @@ public:
     bhkNPCollisionObject *pCharController;
 };
 
+class MiddleLowProcessData;
 class AIProcess {
 public:
-    void *pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData *pMiddleHigh;
     bool ShouldDisableCharController(const TESObjectREFR *apFurnitureRef, unsigned int aiFurnitureNum) const throw();
     void SetupCharacterControllerForSitSleep(Actor &arActor, TESObjectREFR *apFurniture, unsigned int aiFurnitureID);
@@ -13645,11 +13674,12 @@ public:
 };
 
 // src: PC_PDB_2019 (CommandedActorData, 16 bytes: the commanded actor's handle first)
+class ActiveEffect;
 struct CommandedActorData
 {
     uint32_t uiActorHandle;   // 0x00
     uint32_t uiPad04;
-    void* pCommand;           // 0x08
+    ActiveEffect* pCommand;           // 0x08
 
     bool operator==(const CommandedActorData& arOther) const { return uiActorHandle == arOther.uiActorHandle; }
 };
@@ -13662,12 +13692,13 @@ struct MiddleHighProcessData
 };
 
 // src: PC_PDB_2019 (AIProcess: the middle-high data at 0x08)
+class MiddleLowProcessData;
 class AIProcess
 {
 private:
     void RemoveCommandedActor(CommandedActorData& arCommandedActorData);
 
-    void* pCachedValues;                       // 0x00
+    MiddleLowProcessData* pCachedValues;                       // 0x00
     MiddleHighProcessData* pMiddleHigh;        // 0x08
 };
 
@@ -14077,8 +14108,9 @@ struct MiddleHighProcessData {
     unsigned char ucWeaponCull;
 };
 
+class MiddleLowProcessData;
 class AIProcess {
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
 
     bool AreWeaponsCulled() const {
@@ -14307,11 +14339,12 @@ struct MiddleHighProcessData
 	float fMountDismountTimer;
 };
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
 	void UpdateMountDismountTimer(Actor& arActor, float afDelta);
-	void* pMiddleLow;
+	MiddleLowProcessData* pMiddleLow;
 	MiddleHighProcessData* pMiddleHigh;
 };
 
@@ -15831,13 +15864,15 @@ public:
 };
 
 // src: PC_PDB_2019 (MiddleHighProcessData: the current idle at 0x3b0; name assumed)
+class TESIdleForm;
 struct MiddleHighProcessData
 {
     char cData[0x3b0];
-    void* pCurrentIdle;
+    TESIdleForm* pCurrentIdle;
 };
 
 // src: PC_PDB_2019 (AIProcess, 232 bytes)
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
@@ -15845,7 +15880,7 @@ public:
     bool GetPickNewIdle() const;
     bool GetPackageIdleDone() const;   // AIProcess::GetPackageIdleDone
 
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
 };
 
@@ -16033,10 +16068,11 @@ public:
   EventSinkOwner *owner;
   void ReleaseCachedCollisionObjects() throw();
 };
+class TESPackage;
 class ActorPackage {
 public:
   void *lock;
-  void *package;
+  TESPackage* package;
   char state[0x20];
   void NullOut() throw();
   ~ActorPackage() throw();
@@ -16140,6 +16176,9 @@ struct InventoryEvents {
   char data[0x58];
   ~InventoryEvents() throw() { BSTEventSource_ActorInventoryEvent_dtor(this); }
 };
+class BSFaceGenNiNode;
+class BSAnimationGraphVariableCache;
+class BSFaceGenAnimationData;
 struct MiddleHighProcessData {
   InventoryEvents InventoryEventSource;
   OwnedPtr<NiObject> spPoseBound;
@@ -16150,14 +16189,14 @@ struct MiddleHighProcessData {
   CountedPtr<IntrusiveObject> spAnimResponse;
   HeapArray CommandedActorsA;
   char nodes[0x210 - 0x120];
-  void *pFaceNodeSkinned;
+  BSFaceGenNiNode* pFaceNodeSkinned;
   OwnedPtr<NiObject> pLightingProperty;
   QueuedItem *pListItemstoEquipUnequip;
   HitData *pLastHitData;
   DeferredHideLimb *pHeadDeferredHideLimb;
   ActiveEffectList ActiveEffects;
   CountedPtr<IntrusiveObject> spAnimationGraphManager;
-  void *pAnimationVariableCache;
+  BSAnimationGraphVariableCache* pAnimationVariableCache;
   IdleRootArray SubGraphIdleManagerRootA;
   BSSpinLock EquippedItemsLock;
   EquippedArray EquippedItems;
@@ -16168,7 +16207,7 @@ struct MiddleHighProcessData {
   CountedPtr<IntrusiveObject> spStanceData;
   ItemArray NodeLocationArray;
   char animation[0x3c8 - 0x370];
-  void *pFaceAnimationData;
+  BSFaceGenAnimationData* pFaceAnimationData;
   char equipment[16];
   OwnedPtr<bhkCharacterController> spCharController;
   CountedPtr<IntrusiveObject> spPenetrationDetectUtil;
@@ -16266,9 +16305,10 @@ namespace ns_MiddleHighUtil_AddActorWeaponsToTargetKeywords {
 class IKeywordFormBase;
 class TESObjectWEAP;
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* m_pHeap;
+    ScrapHeap* m_pHeap;
     void* m_pData;
     uint32_t m_uiCapacity;
     uint32_t m_uiPad;
@@ -16296,9 +16336,10 @@ public:
     }
 };
 
+class TESForm;
 class BGSObjectInstance {
 public:
-    void* pObject;
+    TESForm* pObject;
     BSTSmartPointer<void> spInstanceData;
 };
 
@@ -17173,7 +17214,7 @@ class QueuedItem {
 public:
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 
-    void* m_pReference;
+    QueuedItem* m_pReference;
     TESBoundObject* m_pObject;
     ObjectEquipParams m_equipParams;
     uint8_t m_byte38;
@@ -18042,9 +18083,10 @@ enum BSVisitControl
 
 class lambda_6edc271223f5d7331bb7f2dac675c051;
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pAllocator;
+    ScrapHeap* pAllocator;
 };
 
 template <class T, class Allocator, unsigned int N>
@@ -19381,8 +19423,9 @@ int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_75c03154(ElementA
 namespace ns_BSTArray_ForEach_lambda_78bb82ff {
 // src: PC_PDB_2019 0x140e89350
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* heap;
+    ScrapHeap* heap;
     void* Allocate(unsigned int size) const;
 };
 
@@ -19505,9 +19548,10 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 class TESForm;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 BSScrapArrayAllocator
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
 };
@@ -19565,12 +19609,13 @@ class Unknown_SlotArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
 // An equip slot.  src: PC_PDB_2019 BGSEquipSlot (uiFlags at 0x38)
+class TESFileArray;
 class BGSEquipSlot {
 public:
     bool GetFlag(uint32_t auiBit) const { return ((uiFlags >> auiBit) & 1) != 0; }
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk10;
     void* unk18;
     Unknown_SlotArray ParentSlotA;
@@ -19578,17 +19623,19 @@ public:
 };
 
 // An object and its instance data.  src: PC_PDB_2019 BGSObjectInstance
+class TBO_InstanceData;
 struct BGSObjectInstance {
     TESForm* pObject;
-    void* spInstanceData;
+    TBO_InstanceData* spInstanceData;
 };
 
 // One equipped item.  src: PC_PDB_2019 EquippedItem
+class EquippedItemData;
 struct EquippedItem {
     BGSObjectInstance Item;
     const BGSEquipSlot* pEquipSlot;
     uint32_t EquipIndex;
-    void* spData;
+    EquippedItemData* spData;
 };
 
 // The lambda: collects the keyword part of every equipped item whose slot has flag bit 2.

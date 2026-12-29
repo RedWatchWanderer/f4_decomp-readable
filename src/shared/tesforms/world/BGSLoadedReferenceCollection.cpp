@@ -554,6 +554,7 @@ union InGameFormFlags
 };
 
 // src: PDB 1.10.155, slot order src: CommonLibF4
+class TESFileArray;
 class TESForm : public BaseFormComponent
 {
 public:
@@ -584,7 +585,7 @@ public:
     virtual bool IsHeadtrackMarker();
 
     // members
-    void* pSourceFiles;        // 0x08
+    TESFileArray* pSourceFiles;        // 0x08
     uint32_t iFormFlags;       // 0x10
     uint32_t iFormID;          // 0x14
     InGameFormFlags sInGameFormFlags; // 0x18
@@ -1067,13 +1068,14 @@ class Base
 {
 };
 
+class ActorValueInfo;
 class ActorValue : public Base
 {
 public:
     char pad[0x340];
-    void* a340;
-    void* a348;
-    void* a350;
+    ActorValueInfo* a340;
+    ActorValueInfo* a348;
+    ActorValueInfo* a350;
 };
 
 
@@ -2490,10 +2492,11 @@ extern "C" Cls* FindObjectIterator_ObjectData_scalar_deleting_dtor(Cls* self, ui
 // @f4 0x14037c920
 namespace ns_BSTArray_LoadedReferenceMap_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

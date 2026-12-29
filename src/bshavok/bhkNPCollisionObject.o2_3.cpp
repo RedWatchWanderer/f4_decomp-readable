@@ -363,11 +363,13 @@ public:
 };
 
 // src: PC_PDB_2019 (bhkPhysicsSystem layout)
+class hknpPhysicsSystemData;
+class hknpPhysicsSystem;
 class bhkPhysicsSystem : public NiObject
 {
 public:
-    void* spSystemData;      // 10 hkRefPtr<hknpPhysicsSystemData>
-    void* spSystemInstance;  // 18 hkRefPtr<hknpPhysicsSystem>
+    hknpPhysicsSystemData* spSystemData;      // 10 hkRefPtr<hknpPhysicsSystemData>
+    hknpPhysicsSystem* spSystemInstance;  // 18 hkRefPtr<hknpPhysicsSystem>
     bool ActivateOnAdd;      // 20
 };
 

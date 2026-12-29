@@ -124,10 +124,11 @@ struct hknpShapeTagCodec {
 };
 
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0, xmm_3f8000003f8000003f8000003f800000;
+class hknpCollisionQueryDispatcherBase;
 class hknpWorld {
   public:
     char m_worldState[0x200];
-    void *m_collisionQueryDispatcher;
+    hknpCollisionQueryDispatcherBase* m_collisionQueryDispatcher;
     char m_simulationState[0x638 - 0x208];
     const hknpShapeTagCodec *m_shapeTagCodec;
 };
@@ -139,7 +140,7 @@ class hknpInplaceTriangleShape {
     hkReferencedObject *getTriangle() { return reinterpret_cast<hkReferencedObject *>(m_buffer); }
 };
 struct hknpCollisionQueryContext {
-    void *m_dispatcher;
+    hknpCollisionQueryDispatcherBase* m_dispatcher;
     const hknpShapeTagCodec *m_shapeTagCodec;
     hkReferencedObject *m_queryTriangle, *m_targetTriangle;
     unsigned m_externallyAllocatedTriangles;
@@ -157,12 +158,13 @@ struct hknpShapeKeyPath {
     int m_size;
     hknpShapeKeyPath() : m_key(~0u), m_size(0) {}
 };
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody *m_body;
     const hknpShape *m_rootShape, *m_parentShape;
     hknpShapeKeyPath m_shapeKeyPath;
     const hkTransformf *m_shapeToWorld;
-    const void *m_shapeKeyMask;
+    const hknpShapeKeyMask* m_shapeKeyMask;
     float m_shapeConvexRadius;
     unsigned m_shapeIsScaled, m_shapeScaleMode;
     hkVector4f m_shapeScale, m_shapeScaleOffset;
@@ -354,8 +356,9 @@ __forceinline void hknpHybridBroadPhaseUtils::queryPoint(const BroadPhaseTree *t
     visitor.traverse(tree, rootIdx, intSpaceUtil, query.m_point);
 }
 
+class hknpBroadPhaseConfig;
 class hknpHybridBroadPhase {
-    const void *m_broadPhaseConfig;
+    const hknpBroadPhaseConfig* m_broadPhaseConfig;
     BroadPhaseTree *m_trees[8];
     hkBool m_isTreeVolatile[8], m_isTreeDirty[8];
     int m_numLayers;
@@ -496,10 +499,11 @@ struct hknpShapeTagCodec {
 };
 
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0, xmm_3f8000003f8000003f8000003f800000;
+class hknpCollisionQueryDispatcherBase;
 class hknpWorld {
   public:
     char m_worldState[0x200];
-    void *m_collisionQueryDispatcher;
+    hknpCollisionQueryDispatcherBase* m_collisionQueryDispatcher;
     char m_simulationState[0x638 - 0x208];
     const hknpShapeTagCodec *m_shapeTagCodec;
 };
@@ -511,7 +515,7 @@ class hknpInplaceTriangleShape {
     hkReferencedObject *getTriangle() { return reinterpret_cast<hkReferencedObject *>(m_buffer); }
 };
 struct hknpCollisionQueryContext {
-    void *m_dispatcher;
+    hknpCollisionQueryDispatcherBase* m_dispatcher;
     const hknpShapeTagCodec *m_shapeTagCodec;
     hkReferencedObject *m_queryTriangle, *m_targetTriangle;
     unsigned m_externallyAllocatedTriangles;
@@ -528,12 +532,13 @@ struct hknpShapeKeyPath {
     int m_size;
     hknpShapeKeyPath() : m_key(~0u), m_size(0) {}
 };
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody *m_body;
     const hknpShape *m_rootShape, *m_parentShape;
     hknpShapeKeyPath m_shapeKeyPath;
     const hkTransformf *m_shapeToWorld;
-    const void *m_shapeKeyMask;
+    const hknpShapeKeyMask* m_shapeKeyMask;
     float m_shapeConvexRadius;
     unsigned m_shapeIsScaled, m_shapeScaleMode;
     hkVector4f m_shapeScale, m_shapeScaleOffset;

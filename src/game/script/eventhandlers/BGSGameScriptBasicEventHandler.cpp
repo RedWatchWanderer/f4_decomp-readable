@@ -1785,9 +1785,10 @@ int EventHandler::GameScript_BasicEventHandler_ProcessEvent_TESObjectLoadedEvent
 
 // @f4 0x14145c4c0
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESObjectREFRTranslationEvent {
+class TESFileArray;
 struct TESForm {
   void *methods;
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags;
   unsigned formID;
   unsigned short inGameFormFlags;
@@ -1935,9 +1936,10 @@ GameScript_BasicEventHandler_ProcessEvent_TESObjectREFRTranslationEvent(Translat
 
 // @f4 0x14145cb30
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESQuestInitEvent {
+class TESFileArray;
 struct TESForm {
   void *methods;
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags;
   unsigned formID;
   unsigned short inGameFormFlags;
@@ -2065,13 +2067,14 @@ template <class T> struct AliasArray : BSTArrayHeapAllocator, BSTArrayBase {
   iterator end() const { return empty() ? 0 : entries() + size; }
 };
 
+class BGSStoryEvent;
 struct TESQuest : TESForm {
   char questData[0x50];
   AliasArray<QuestAlias *> pAliasesA;
   char journalData[0x6d];
   unsigned char initFlags;
   char storyData[0x1d2];
-  void *pStartEventData;
+  BGSStoryEvent* pStartEventData;
 };
 struct VirtualMachine;
 struct VirtualMethods {

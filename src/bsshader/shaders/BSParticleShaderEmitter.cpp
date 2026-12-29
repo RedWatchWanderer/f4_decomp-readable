@@ -412,6 +412,8 @@ float Float0To1();
 float Float(float min, float max);
 }
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject {
 public:
     bool GetAppCulled() const { return (m_uFlags & 1) != 0; }
@@ -420,8 +422,8 @@ public:
     void* pVtable;
     uint32_t m_uiRefCount;
     const char* m_kName;
-    void* m_spControllers;
-    void* m_pExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* m_pExtra;
     NiAVObject* m_pkParent;
     unsigned char transformData[0xd8];
     uint64_t m_uFlags;
@@ -432,7 +434,7 @@ public:
     const NiPoint3& GetWorldTranslate() const;
     const NiMatrix3& GetWorldRotate() const;
 
-    void* pBoneTree;
+    NiAVObject* pBoneTree;
     uint32_t uiBoneIndex;
 };
 

@@ -360,6 +360,9 @@ public:
 };
 
 
+class TESTopic;
+class BGSKeyword;
+class BGSSoundOutput;
 class BGSSceneActionDialogue : public BGSSceneAction {
 public:
     void BGSSceneActionDialogue_Copy(BGSSceneActionDialogue* source);
@@ -369,15 +372,15 @@ public:
     float GetFOVChangeRate() const;
     void SetFOVChangeRate(float value);
 
-    void* dialogueTarget;                                             // 0x20
+    TESTopic* dialogueTarget;                                             // 0x20
     uint32_t startFrame;                                              // 0x28
     uint32_t endFrame;                                                // 0x2c
     BSTArray<unsigned int, BSTArrayHeapAllocator> headTracks;         // 0x30
     uint32_t dialogueFlags;                                           // 0x48
     uint32_t trackFlags;                                              // 0x4c
-    void* cameraHandle;                                               // 0x50
-    void* cameraRef;                                                  // 0x58
-    void* targetRef;                                                  // 0x60
+    BGSKeyword* cameraHandle;                                               // 0x50
+    BGSKeyword* cameraRef;                                                  // 0x58
+    BGSSoundOutput* targetRef;                                                  // 0x60
 };
 
 void BGSSceneActionDialogue::BGSSceneActionDialogue_Copy(BGSSceneActionDialogue* source)

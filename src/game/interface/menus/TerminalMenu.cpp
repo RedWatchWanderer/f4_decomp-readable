@@ -794,8 +794,9 @@ public:
     ExtraDataList* spExtraList;
     ExtraDataList* GetExtraList() const { return spExtraList; }
 };
+class TESConditionItem;
 class TESCondition {
-    void* pHead;
+    TESConditionItem* pHead;
 public:
     bool IsTrue(TESObjectREFR*, TESObjectREFR*) const;
 };
@@ -1260,10 +1261,11 @@ namespace SendHUDMessage
 void ShowHUDMessage(const char* apcMessageA, const char* apcSoundA, bool abThrottle, bool abWarning) throw();
 }
 
+class ScrapHeap;
 struct BSScrapArrayAllocator
 {
     BSScrapArrayAllocator() throw() : pScrapHeap(0), pData(0), uiCapacity(0) {}
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pData;
     uint32_t uiCapacity;
 };
@@ -2750,12 +2752,13 @@ enum FormType : uint8_t
     kFormTypeHolotape = 0x32
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    const void* sourceFiles;
+    const TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -4056,11 +4059,12 @@ namespace detail {
     };
 }
 
+class TESConditionItem;
 class TESCondition {
 public:
     bool IsTrue(TESObjectREFR* actionRef, TESObjectREFR* targetRef) const;
 
-    void* head;
+    TESConditionItem* head;
 };
 
 // src: PC_PDB_2019 0x1401b2e10

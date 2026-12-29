@@ -740,10 +740,11 @@ public:
 	hkUint8 m_compositeData[0x30];
 };
 
+class hknpCompressedMeshShapeData;
 class hknpCompressedMeshShape : public hknpCompositeShape
 {
 public:
-	const void* m_data;
+	const hknpCompressedMeshShapeData* m_data;
 	hkBitField m_quadIsFlat;
 	hkBitField m_triangleIsInterior;
 	int m_numTriangles;

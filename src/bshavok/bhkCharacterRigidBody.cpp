@@ -178,6 +178,7 @@ public:
 extern bhkCharacterCollisionHandler *BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0, g_vectorfConstants_3_m128_f32_0;
 
+class hknpMaterial;
 struct hknpManifold {
     int m_numPoints;
     float m_minimumDistance;
@@ -187,7 +188,7 @@ struct hknpManifold {
     hkVector4f m_gskPosition;
     unsigned char m_manifoldType, m_useIncreasedIterations, m_isNewSurface, m_isNewManifold;
     int m_numVerticesOfQuad;
-    const void *m_materialB;
+    const hknpMaterial* m_materialB;
     unsigned m_shapeKeyA, m_shapeKeyB;
     void *m_collisionCache, *m_collisionCacheInMainMemory;
     hkVector4f m_comAOffset, m_comBOffset, m_invInertiaAndMassFactorA, m_invInertiaAndMassFactorB;

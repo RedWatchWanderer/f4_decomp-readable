@@ -90,11 +90,12 @@ public:
     return false;
   }
 };
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
   BSFixedString m_kName;
   NiTimeController *m_spControllers;
-  void *pExtra;
+  NiExtraDataContainer* pExtra;
   void MoveExtraDataFrom(NiObjectNET &);
 };
 class NiTimeController : public NiObject {

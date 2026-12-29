@@ -2548,6 +2548,7 @@ public:
 };
 
 
+class BSPathingCell;
 class CombatPathingRequest : public BSPathingRequest {
 public:
     uint32_t hActor;
@@ -2556,7 +2557,7 @@ public:
     float fSearchRadius;
     float fSearchDistance;
     NiPointer<CombatPathingSearchArea> spSearchArea;
-    void* pUpdatingPath;
+    BSPathingCell* pUpdatingPath;
 };
 
 

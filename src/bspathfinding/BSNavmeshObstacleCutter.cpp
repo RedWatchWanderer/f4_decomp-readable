@@ -36,11 +36,12 @@ struct BSTArray {
 };
 
 // Cuts the shapes of obstacles out of a navmesh.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class BSNavmeshObstacleData;
 class BSNavmeshObstacleCutter {
 public:
     BSNavmeshObstacleCutter();
 
-    void* navmesh;
+    BSNavmeshObstacleData* navmesh;
     uint64_t pUndoData;
     BSTArray obstacles;
 };
@@ -171,11 +172,12 @@ public:
 };
 
 // src: PC_PDB_2019 BSNavmeshObstacleCutter
+class BSNavmeshObstacleData;
 class BSNavmeshObstacleCutter {
 public:
     bool ResetNavmesh(BSNavmesh& arNavmesh, BSNavmeshObstacleUndoData& arUndoData, bool abUpdateState);
 
-    void* spObstacle;
+    BSNavmeshObstacleData* spObstacle;
     BSNavmeshObstacleUndoData* pUndoData;
 };
 
@@ -910,6 +912,7 @@ public:
     BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;    // 0x28
 };
 
+class BSNavmeshObstacleData;
 class BSNavmeshObstacleUndoData
 {
 public:
@@ -918,7 +921,7 @@ public:
     int unk0c;              // 0x0c
     int eState;              // 0x10
     int unk14;              // 0x14
-    void* spObstacle;       // 0x18
+    BSNavmeshObstacleData* spObstacle;       // 0x18
     int vertexCount;        // 0x20
     int iAddedVertexCount;              // 0x24
     int triangleCount;      // 0x28
@@ -931,7 +934,7 @@ public:
 class BSNavmeshObstacleCutter
 {
 public:
-    void* spObstacle;                        // 0x00
+    BSNavmeshObstacleData* spObstacle;                        // 0x00
     BSNavmeshObstacleUndoData* pUndoData;    // 0x08
 
 private:
@@ -1021,10 +1024,11 @@ struct BSNavmeshObstacleUndoData {
     BSNavmeshEdgeCoverMap OriginalCoverMap;
 };
 
+class BSNavmeshObstacleData;
 class BSNavmeshObstacleCutter {
     void AddCoverToEdge(BSNavmesh& arNavmesh, unsigned short aTriIndex, int aEdgeIndex, unsigned short aCoverIndex);
 
-    void* spObstacle;
+    BSNavmeshObstacleData* spObstacle;
     BSNavmeshObstacleUndoData* pUndoData;
 };
 
@@ -2079,8 +2083,9 @@ public:
 
 // One edge of a navmesh triangle.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (the triangle
 // at +8, the edge at +0x10)
+class BSNavmeshInfo;
 struct BSNavmeshEdgeHandle {
-    void* navmesh;
+    BSNavmeshInfo* navmesh;
     uint16_t triangle;
     int32_t pad0c;
     uint32_t edge;
@@ -2204,8 +2209,9 @@ public:
 
 // One edge of a navmesh triangle.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (the triangle
 // at +8, the edge at +0x10)
+class BSNavmeshInfo;
 struct BSNavmeshEdgeHandle {
-    void* navmesh;
+    BSNavmeshInfo* navmesh;
     uint16_t triangle;
     int32_t pad0c;
     int32_t edge;

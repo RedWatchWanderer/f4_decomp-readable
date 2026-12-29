@@ -206,6 +206,8 @@ void BGSImpactData::InitializeData()
 
 // @f4 0x1404aba30
 namespace ns_BGSImpactData_Load {
+class BSFile;
+class TESObjectCELL;
 class TESFile
 {
 public:
@@ -213,8 +215,8 @@ public:
     TESFile* parent;
     unsigned char threadFileMap[0x30];
     void* pageCache;
-    void* lockedFile;
-    void* file;
+    BSFile* lockedFile;
+    BSFile* file;
     void* formUserDataBits;
     void* formVersionBits;
     void* formIDBits;
@@ -224,7 +226,7 @@ public:
     uint32_t bufferCapacity;
     uint32_t firstCellOffset;
     uint32_t currentCellOffset;
-    void* currentCell;
+    TESObjectCELL* currentCell;
     uint32_t currentReferenceOffset;
     uint32_t formType;
     uint32_t formSize;
@@ -484,6 +486,7 @@ void TESForm_AddCompileIndex(uint32_t* formID, TESFile* file);
 
 extern const DecalData DecalData_DefaultDecalData;
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -494,7 +497,7 @@ public:
 
     bool IsInitialized() const { return (formFlags >> 3) & 1; }
 
-    void* sourceFiles;      // 0x08
+    TESFileArray* sourceFiles;      // 0x08
     uint32_t formFlags;     // 0x10
     uint32_t formID;        // 0x14
     uint16_t sInGameFormFlags;         // 0x18
@@ -508,6 +511,7 @@ class BGSHazard : public TESForm {};
 
 BGSSoundDescriptorForm* BGSAudio_GetSoundDescriptor_uint(uint32_t formID);
 
+class BGSTransform;
 class BGSTextureSet : public TESForm
 {
 public:
@@ -518,7 +522,7 @@ public:
     void* unk40;            // 0x40
     void* unk48;            // 0x48
     void* unk50;            // 0x50
-    void* PreviewTransform_pTransform;            // 0x58
+    BGSTransform* PreviewTransform_pTransform;            // 0x58
     void* SoundTagComponent;            // 0x60
     void* unk68;            // 0x68
     void* unk70;            // 0x70

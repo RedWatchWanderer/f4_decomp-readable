@@ -9,26 +9,28 @@ namespace ns_hkbDelayedModifier_isChildActive {
 typedef float hkFloat32;
 typedef unsigned char hkBool;
 
+class hkbVariableBindingSet;
+class hkbNodeInfo;
 class hkbModifier
 {
 public:
     void* unk00;
     void* unk08;
-    void* m_variableBindingSet_m_pntr;
+    hkbVariableBindingSet* m_variableBindingSet_m_pntr;
     void* m_cachedBindables_m_data;
     void* unk20;
     void* unk28;
     void* m_userData;
     void* m_name_m_stringAndFlag;
     void* unk40;
-    void* m_nodeInfo;
+    hkbNodeInfo* m_nodeInfo;
     void* unk50;
 };
 
 class hkbModifierWrapper : public hkbModifier
 {
 public:
-    void* m_Child;
+    hkbModifier* m_Child;
 };
 
 class hkbDelayedModifier : public hkbModifierWrapper

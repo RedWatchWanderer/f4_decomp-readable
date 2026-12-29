@@ -108,14 +108,16 @@ struct Object3;
 struct Object4;
 struct Object5;
 
+class BGSQuestObjective;
+class MapMarkerData;
 struct HUDNotificationEvent
 {
     uint8_t pad0[0x8];
     unsigned char m8;
     uint8_t pad9[0x7];
     Object5* pQuest;
-    void* pObjective;
-    void* pMarkerData;
+    BGSQuestObjective* pObjective;
+    MapMarkerData* pMarkerData;
     uint8_t pad28[0x10];
     bool XPChange_hasValue;
     uint8_t pad39[0x3];

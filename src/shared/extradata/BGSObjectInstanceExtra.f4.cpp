@@ -758,6 +758,8 @@ public:
 
 class TESBoundObject : public TESForm {};
 
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR
 {
 public:
@@ -813,8 +815,8 @@ public:
     uint8_t unkc0[0x20];
     TESBoundObject* pObjectReference;
     uint8_t unke8[0x8];
-    void* pLoadedData;
-    void* pInventoryList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
     ExtraDataList* spExtraList;
     uint16_t usRefScale;
     uint8_t eModelState;
@@ -1077,12 +1079,13 @@ inline void UnlockWord(uint32_t& word) {
 #endif
 
 // ExtraDataList (2019 PC symbols): BSIntrusiveRefCounted at +0, BaseExtraList at +8, BSReadWriteLock at +0x20.
+class BSExtraData;
 class BaseExtraList {
 public:
     bool HasExtra(uint8_t type) const;      // 0x140080710
     bool RemoveExtra(uint8_t type);         // 0x1400804c0
 
-    void* head;
+    BSExtraData* head;
     void* tail;
     uint8_t* presence;
 };

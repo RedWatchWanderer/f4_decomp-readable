@@ -207,10 +207,11 @@ namespace ns_AccumulatingValueModifierEffect_Start {
 // src: PC_PDB_2019 0x140c4d390
 
 
+class ActorValueInfo;
 class ActorValue {
 public:
     char pad[0x270];
-    void* pValue;
+    ActorValueInfo* pValue;
 };
 
 
@@ -258,7 +259,7 @@ protected:
     char pad0[0x50];
     MagicTarget* pTarget;
     char pad1[0x38];
-    void* pActorValue;
+    ActorValueInfo* pActorValue;
 };
 
 extern "C" float real_bf800000;

@@ -17,10 +17,12 @@ struct NiMatrix3 {
     float m_pEntry[3][4];
 };
 
+class bhkNPCollisionObject;
+class BSNavmeshObstacleCoverData;
 class BSNavmeshObstacleData : public NiRefObject {
 public:
-    void* pColObj;
-    void* spCoverData;
+    bhkNPCollisionObject* pColObj;
+    BSNavmeshObstacleCoverData* spCoverData;
     NiPoint3A Center;
     float hkRot[4];
     NiMatrix3 OriginalOrientation;

@@ -872,19 +872,23 @@ public:
 };
 
 // Dialogue scene action.  src: RTTI
+class TESTopic;
+class BGSKeyword;
+class BGSSoundOutput;
+class BSInputEnableLayer;
 class BGSSceneActionDialogue : public BGSSceneAction {
 public:
     BGSSceneActionDialogue();
 
-    void* pTopic;               // +0x20
+    TESTopic* pTopic;               // +0x20
     float fMaxLoopTime;          // +0x28
     float fMinLoopTime;          // +0x2C
     PointerArray unk30;   // +0x30
     uint32_t fCurrentLoopTimer;     // +0x48
-    void* pAnimFaceArchType;
-    void* pSubtypeKeyword;
-    void* pOutputModel;
-    void* pInputLayer_pPtr;
+    BGSKeyword* pAnimFaceArchType;
+    BGSKeyword* pSubtypeKeyword;
+    BGSSoundOutput* pOutputModel;
+    BSInputEnableLayer* pInputLayer_pPtr;
     void* unk70;
 };
 

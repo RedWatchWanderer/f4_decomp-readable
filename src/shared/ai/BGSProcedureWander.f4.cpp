@@ -42,6 +42,7 @@ struct AITimeStamp {
     }
 };
 
+class PathingRequest;
 class BGSProcedureWanderExecState {
 public:
     uint64_t unk00;
@@ -50,7 +51,7 @@ public:
     float fMinDist;
     int32_t FramesWaitedForSuccess;
     uint32_t pad1C;
-    void* spPathRequest;
+    PathingRequest* spPathRequest;
     bool bPreferredOnly;
 
     void Init(TESObjectREFR* apRef, bool abPreferredOnly, float afMinDist, float afMaxDist);

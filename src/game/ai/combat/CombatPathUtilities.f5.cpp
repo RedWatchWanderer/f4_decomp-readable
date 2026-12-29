@@ -29,6 +29,7 @@ public:
 };
 
 // Only the members this function needs.
+class TESFileArray;
 class TESForm
 {
 public:
@@ -108,7 +109,7 @@ public:
     virtual void UnknownVirtual240();
     virtual void UnknownVirtual248();
 
-    void* SourceFiles;                // +08 (a TESFileContainer)
+    TESFileArray* SourceFiles;                // +08 (a TESFileContainer)
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags;  // +18

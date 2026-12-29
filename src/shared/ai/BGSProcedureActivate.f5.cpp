@@ -95,6 +95,7 @@ public:
 };
 
 
+class LOADED_REF_DATA;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -126,7 +127,7 @@ public:
     uint32_t unkdc;
     TESBoundObject* pObjectReference;   // 0xe0
     uint64_t unke8;
-    void* pLoadedData;   // 0xf0
+    LOADED_REF_DATA* pLoadedData;   // 0xf0
 
     TESBoundObject* GetObjectReference() const { return pObjectReference; }
     bool IsDeleted() const { return ((iFormFlags >> 5) & 1) != 0; }
@@ -426,11 +427,12 @@ struct BSPathingGoal
     }
 };
 
+class BSNavmeshInfo;
 struct BSPathingLocation
 {
     NiPoint3 Location;
     uint32_t unk0c;
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
     uint64_t spCell;
     unsigned short usTriangle;

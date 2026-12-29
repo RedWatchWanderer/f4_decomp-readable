@@ -512,6 +512,8 @@ public:
     uint64_t unk48[2];
 };
 
+class PackageLocation;
+class TESCondition;
 class TESFaction : public FactionFormPart, public FactionFullName, public FactionReactions
 {
 public:

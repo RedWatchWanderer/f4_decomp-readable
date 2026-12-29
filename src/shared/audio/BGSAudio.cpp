@@ -253,11 +253,12 @@ void BGSAudio_ResolveSoundName(void* apArg1, void* apArg2)
 // @f4 0x14082f330
 namespace ns_BGSAudio_KeywordListToSoundData {
 // The block of a BSTArray on the scrap heap: the heap, then the data.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : scrapHeap(0), data(0), capacity(0) {}
 
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     void* data;
     uint32_t capacity;
 };
@@ -1854,10 +1855,11 @@ int BGSAudio_lambda_58e8db15_helper_func_cdecl(Entry* entry)
 // @f4 0x1408308c0
 namespace ns_UpdateCategoryCompressionLevels {
 // src: RTTI and form record layout
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2604,9 +2606,10 @@ struct DescendKeywordTree
     }
 };
 
+class ScrapHeap;
 struct BSScrapArrayAllocator
 {
-    void* allocator;
+    ScrapHeap* allocator;
     const BGSKeyword** data;
     uint32_t capacity;
 };

@@ -657,10 +657,11 @@ ScrapArray8* BSScrapArray_HUDMarkerData_ctor_HUDFloatingQuestMarkers(ScrapArray8
 // @f4 0x140a37a90
 namespace ns_BSScrapArray_HUDFloatingQuestMarkers_QuestMarker_ctor {
 // Scrap-heap block of a BSScrapArray.
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;         // 0x08
     uint32_t capacity;  // 0x10
 };
@@ -1078,10 +1079,11 @@ void* HUDFloatingQuestMarkers_QuestMarker_scalar_deleting_dtor(HUDFloatingQuestM
 // @f4 0x140a380c0
 namespace ns_BSTArray_HUDMarkerData_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

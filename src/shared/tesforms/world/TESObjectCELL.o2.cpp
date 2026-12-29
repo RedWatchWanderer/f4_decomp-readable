@@ -1938,9 +1938,10 @@ public:
     NiNode* CombinedObjectNode() const;
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     uint32_t uiActiveEntry;
     uint32_t uiAllocatedSize;
 };
@@ -5220,8 +5221,9 @@ void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(ReferenceArray*
 // @f4 0x1403d42f0
 namespace ns_BSTBTreePolicy_dtor_CollectedObjectData {
 // src: PC_PDB_2019 0x1403d42f0
+class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
-    void* m_heap;
+    ScrapHeap* m_heap;
     ~BSTObjectArenaScrapAllocBase() throw();
 };
 struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {
@@ -8477,9 +8479,10 @@ uint32_t TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefDataArraySc
 // @f4 0x1403d7b20
 namespace ns_BSTArray_Add_BSPointerHandle_TESObjectCELL {
 // Scrap heap allocator block.  src: RTTI (vtable name of the scrap allocator functor)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* dataBlock;
     uint32_t blockCapacity;
     uint32_t pad;

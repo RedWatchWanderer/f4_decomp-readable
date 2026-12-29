@@ -112,6 +112,7 @@ public:
 
 class NiNode;
 
+class NiCollisionObject;
 class NiAVObject
 {
 public:
@@ -181,7 +182,7 @@ public:
     NiTransform m_kWorld;
     NiBound m_kWorldBound;
     NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;      // NiPointer<NiCollisionObject>, not used here
+    NiCollisionObject* m_spCollisionObject;      // NiPointer<NiCollisionObject>, not used here
     uint64_t m_uFlags;
     uint64_t uiUserData;
     float fFadeAmount;
@@ -559,9 +560,10 @@ extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase *, void *, unsigned, unsigned) throw();
 extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *heap;
+  ScrapHeap* heap;
   void *data;
   unsigned capacity;
   BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}

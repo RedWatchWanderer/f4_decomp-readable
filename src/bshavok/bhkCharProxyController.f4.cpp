@@ -343,19 +343,21 @@ public:
 };
 
 class bhkWorld;
+class hknpPhysicsSystem;
 class bhkPhysicsSystem : public NiRefObject {
 public:
-  void* spSystemData;
-  void* spSystemInstance;
+  hknpPhysicsSystemData* spSystemData;
+  hknpPhysicsSystem* spSystemInstance;
   bool ActivateOnAdd;
   void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
   bhkPhysicsSystem(hknpPhysicsSystemData&);
   bool CreateInstance(bhkWorld&, const hkTransformf&);
 };
+class NiAVObject;
 class bhkCharacterControllerCinfo {
 public:
   virtual ~bhkCharacterControllerCinfo();
-  void* pObject;
+  NiAVObject* pObject;
   unsigned iColFilter;
   bhkWorld* pWorld;
   char characterProperties[0xa0 - 0x20];
@@ -487,12 +489,13 @@ public:
 
 class bhkCharProxyController;
 
+class hknpWorld;
 class hknpCharacterProxy
 {
     friend class bhkCharProxyController;
 public:
     char pad00[0x38];
-    void* pPhantom;                 // 0x38
+    hknpWorld* pPhantom;                 // 0x38
     hkTransformf transform;         // 0x40
 protected:
     static hknpCharacterProxyInternals* getInternals(hknpCharacterProxy* proxy);

@@ -8,9 +8,10 @@
 namespace ns_CheckVelocityAgainstPolygons {
 // src: PC_PDB_2019 0x14253d020
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-	void* pUnknown00;
+	ScrapHeap* pUnknown00;
 };
 
 namespace VelocityObstacle

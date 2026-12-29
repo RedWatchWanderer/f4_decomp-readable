@@ -390,10 +390,12 @@ struct FaceGenTriEntry {
 };
 
 // src: PC_PDB_2019 0x14067e890, with members named for the mesh and TRI resources.
+class NiNode;
+class BSTriShape;
 class BSFaceGenModelMeshData {
     long refCount;
-    void* mesh;
-    void* meshEntry;
+    NiNode* mesh;
+    BSTriShape* meshEntry;
 
 public:
     FaceGenTriEntry* triEntry;

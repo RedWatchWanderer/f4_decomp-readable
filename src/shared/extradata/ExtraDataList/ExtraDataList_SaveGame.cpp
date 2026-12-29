@@ -1091,13 +1091,14 @@ public:
     BSPointerHandle<TESObjectREFR> hTarget;
 };
 
+class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
     void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, TESObjectREFR* apRef, bool abSaveInstanceData) const;
 
     TESForm* pObject;
-    void* spInstanceData;
+    TBO_InstanceData* spInstanceData;
 };
 
 class DismemberedLimb

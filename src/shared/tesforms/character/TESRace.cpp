@@ -354,12 +354,13 @@ private:
     void* spells;
 };
 
+class TESObjectARMO;
 class __declspec(novtable) BGSSkinForm {
 public:
     BGSSkinForm() throw() { BGSSkinForm_ctor(this); }
     virtual void InitializeSkin() = 0;
 private:
-    void* skin;
+    TESObjectARMO* skin;
 };
 
 class __declspec(novtable) BGSBipedObjectForm {
@@ -383,12 +384,13 @@ public:
     virtual void InitializeKeywords() = 0;
 };
 
+class BGSAttackDataMap;
 class __declspec(novtable) BGSAttackDataForm {
 public:
     BGSAttackDataForm() throw() { BGSAttackDataForm_ctor(this); }
     virtual void InitializeAttacks() = 0;
 private:
-    void* attackData;
+    BGSAttackDataMap* attackData;
 };
 
 class __declspec(novtable) BGSPropertySheet {
@@ -632,8 +634,9 @@ public:
   virtual void ClearData();
   char modelData[40];
 };
+class BGSEquipSlot;
 struct EquipSlotData {
-  void *equipSlot;
+  BGSEquipSlot* equipSlot;
   BSFixedString name;
 };
 template <class T>
@@ -675,6 +678,8 @@ struct RaceEntry {
 extern RaceEntry *TESRace_AllIdleChatterMinMaxMap_pTable;
 extern RaceEntry *TESRace_AllIdleChatterMinMaxMap_pTerminator;
 extern unsigned TESRace_AllIdleChatterMinMaxMap_uiSize, TESRace_AllIdleChatterMinMaxMap_uiFree;
+class TESObjectWEAP;
+class TESQuest;
 class TESRace {
 public:
   struct BodyMorphData : RaceHeapObject {
@@ -708,9 +713,9 @@ public:
   void *pBipedObjectConditionA[32];
   RaceArray<EquipSlotData> EquipSlotArray;
   unsigned uiValidEquipTypes;
-  void *pUnarmedWeapon;
+  TESObjectWEAP* pUnarmedWeapon;
   TESRace *pMorphRace, *pArmorParentRace;
-  void *pDialogueQuest;
+  TESQuest* pDialogueQuest;
   RaceArray<unsigned> SpeedOverrideA;
   RaceArray<BSFixedString> pPhonemeTargetsA;
   char MorphSliders[48];

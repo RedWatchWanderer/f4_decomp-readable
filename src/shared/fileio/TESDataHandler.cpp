@@ -1469,6 +1469,7 @@ struct BSTScatterTableBase : BSTScatterTableKernel<T> {
 template <class T>
 struct BSTSet : BSTHashMapTraits<T>, BSTScatterTableBase<T> {};
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -1516,7 +1517,7 @@ public:
     virtual void UnknownVirtual140();
     virtual void SetAltered(bool abAltered);
 
-    void* pSourceFiles;
+    TESFileArray* pSourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t usInGameFormFlags;
@@ -1533,6 +1534,7 @@ public:
 
 class TESObjectREFR;
 
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -1547,7 +1549,7 @@ public:
     bool bAutoWaterLoaded;
     bool bCellDetached;
     BSTSmartPointer<ExtraDataList> spExtraList;
-    void* pCellData;
+    INTERIOR_DATA* pCellData;
     TESObjectLAND* pCellLand;
     float fWaterHeight;
     NavMeshArray* pNavMeshes;
@@ -4951,10 +4953,11 @@ public:
     void SetChecked(bool checked);
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     TESFile** data;             // 0x08
     uint32_t capacity;          // 0x10
 };
@@ -5515,10 +5518,11 @@ struct HandleRefObject
     }
 };
 
+class TESFileArray;
 struct Actor
 {
     void* formVtable;
-    void* formOwner;
+    TESFileArray* formOwner;
     uint32_t formFlags;
     uint32_t formId;
     uint16_t formType;
@@ -5609,8 +5613,9 @@ struct TESObjectCELL {
     unsigned short usPreCombineDate; // offset 0xee
 };
 
+class TESFileArray;
 struct TESObjectREFR {
-    void* vtable;
+    TESFileArray* vtable;
     virtual void* slot00() {}
     virtual void* GetFormComponentType() {}
     virtual void* InitializeDataComponent() {}
@@ -6145,9 +6150,10 @@ template unsigned int AddUnique<unsigned int, BSScrapArrayAllocator>(
 // @f4 0x14011f7a0
 namespace ns_AddUnique_TESFile_BSScrapArrayAllocator {
 // The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* scrapHeap;      // 0x00
+    ScrapHeap* scrapHeap;      // 0x00
     void* items;          // 0x08
     uint32_t capacity;    // 0x10
 };
@@ -8426,9 +8432,10 @@ namespace ns_BGSBodyPartData_ForEachPart_lambda_79303b83 {
 // BGSBodyPartData::ForEachPart functor walks the 26 body parts and invokes a
 // callback on every form in the matching weapon-form array.  // src: PC_PDB_2019 0x140121620
 
+class ActorValueInfo;
 struct BGSBodyPart {
     char reserved[0x100];
-    void* pData;
+    ActorValueInfo* pData;
 };
 
 struct BGSBodyPartData {
@@ -13619,10 +13626,11 @@ uint32_t BSTEventSinkTESDataHandlerPostBuildFileListEventPtrArray::BSTArray_Add_
 // @f4 0x1401266a0
 namespace ns_BSTArray_NavMesh_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

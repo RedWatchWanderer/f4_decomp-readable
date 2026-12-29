@@ -46,12 +46,13 @@ public:
     BSTSmartPointer<TBO_InstanceData> spInstanceData;
 };
 
+class NiCamera;
 class NiUpdateData
 {
 public:
     NiUpdateData() : fTime(0.0f), pCamera(0), uiFlags(0), uiRenderObjects(0) {}
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     uint64_t uiFlags;
     uint32_t uiRenderObjects;
 };

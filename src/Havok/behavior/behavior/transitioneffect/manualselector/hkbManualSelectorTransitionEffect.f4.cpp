@@ -509,6 +509,7 @@ public:
 class hkbStateMachine;
 class hkbBehaviorGraph;
 
+class hkbCustomIdSelector;
 class hkbManualSelectorTransitionEffect : public hkbTransitionEffect
 {
 public:
@@ -517,7 +518,7 @@ public:
     hkArray<hkbTransitionEffect*> m_transitionEffects;
     unsigned char m_selectedIndex;
     unsigned char m_paddingB9_C0[0xc0 - 0xb9];
-    void* m_indexSelector;
+    hkbCustomIdSelector* m_indexSelector;
     unsigned char m_currentTransitionEffectIndex;
     unsigned char m_paddingC9_D0[0xd0 - 0xc9];
     hkbTransitionEffect* m_currentTransitionEffect;

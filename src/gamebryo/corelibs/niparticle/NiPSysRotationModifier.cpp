@@ -258,6 +258,10 @@ void NiPSysRotationModifier_SaveBinary(Object* self, Stream* stream)
 // @f4 0x141c78b60
 namespace ns_NiPSysRotationModifier_PostLinkObject {
 // src: modding community (Gamebryo NiPSysData: the active particle count and the per-particle rotation speeds)
+class NiQuaternion;
+class NiPoint3;
+class NiColorA;
+class NiParticleInfo;
 struct NiPSysData {
     void* unk00;
     void* unk08;
@@ -267,30 +271,34 @@ struct NiPSysData {
     void* unk18;
     void* unk20;
     void* unk28;
-    void* m_pkRotations;
-    void* pPositions;
-    void* pColors;
+    NiQuaternion* m_pkRotations;
+    NiPoint3* pPositions;
+    NiColorA* pColors;
     void* m_pfRadii;
     void* m_pfSizes;
     void* m_pfRotationAngles;
-    void* m_pkRotationAxes;
-    void* m_pkSubTextureOffsets;
+    NiPoint3* m_pkRotationAxes;
+    NiColorA* m_pkSubTextureOffsets;
     void* m_pucTextureIndices;
     void* unk78;
     void* unk80;
     void* unk88;
-    void* m_pkParticleInfo;
+    NiParticleInfo* m_pkParticleInfo;
     float* rotationSpeeds;    // 98
 };
 
 // src: modding community (NiParticleSystem: its particle data at +0x160)
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 struct NiParticleSystem {
     void* unk00;
     void* unk08;
     void* m_kName_pData;
-    void* m_spControllers_m_pObject;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -317,7 +325,7 @@ struct NiParticleSystem {
     void* unkE8;
     void* unkF0;
     void* unkF8;
-    void* m_spCollisionObject_m_pObject;
+    NiCollisionObject* m_spCollisionObject_m_pObject;
     void* m_uFlags_Flags;
     void* uiUserData;
     void* unk118;

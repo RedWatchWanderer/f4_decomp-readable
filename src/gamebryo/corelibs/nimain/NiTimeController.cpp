@@ -395,6 +395,7 @@ bool NiTimeController::NiTimeController_RegisterStreamables(NiStream& stream)
 // @f4 0x141ba6730
 namespace ns_NiTimeController_SaveBinary {
 // NiTimeController // src: PDB 1.10.155
+class NiObjectNET;
 struct NiTimeController
 {
     void* vtbl;                     // 0x0
@@ -406,7 +407,7 @@ struct NiTimeController
     float m_fLoKeyTime;             // 0x1c
     float m_fHiKeyTime;             // 0x20
     char pad2[0x14];                // 0x24
-    void* m_pkTarget;               // 0x38
+    NiObjectNET* m_pkTarget;               // 0x38
     NiTimeController* m_spNext;     // 0x40
 };
 

@@ -11,10 +11,11 @@
 // @f4 0x140f0f5b0
 namespace ns_ProcessLists_AlertActorsToDoorOpen {
 // The base of every form. src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

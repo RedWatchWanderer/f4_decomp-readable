@@ -3674,6 +3674,7 @@ namespace MagicSystem { enum CastingSource; }
 
 // Virtual slot names come from the symbol map (TESForm and TESObjectREFR vtables);
 // slots it does not name are UnknownVirtual<offset>. Parameter names are guesses.
+class TESFileArray;
 class TESForm
 {
 public:
@@ -3752,7 +3753,7 @@ public:
     virtual void UnknownVirtual240();
     virtual void UnknownVirtual248();
 
-    void* SourceFiles;  // +08 a TESFileContainer, not used here
+    TESFileArray* SourceFiles;  // +08 a TESFileContainer, not used here
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -4252,6 +4253,7 @@ namespace MagicSystem { enum CastingSource; }
 
 // Virtual slot names come from the symbol map (TESForm and TESObjectREFR vtables);
 // slots it does not name are UnknownVirtual<offset>. Parameter names are guesses.
+class TESFileArray;
 class TESForm
 {
 public:
@@ -4330,7 +4332,7 @@ public:
     virtual void UnknownVirtual240();
     virtual void UnknownVirtual248();
 
-    void* SourceFiles;  // +08 a TESFileContainer, not used here
+    TESFileArray* SourceFiles;  // +08 a TESFileContainer, not used here
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -4727,11 +4729,12 @@ enum ENUM_FORM_ID : int {
 };
 
 // src: modding community
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -4801,11 +4804,12 @@ protected:
 };
 
 // src: modding community
+class BGSEquipSlot;
 class BGSEquipType {
 protected:
     virtual ~BGSEquipType();
 
-    const void* equipSlot;
+    const BGSEquipSlot* equipSlot;
 };
 
 // src: modding community
@@ -6783,10 +6787,11 @@ struct BSTTuple
     U second;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* pScrapHeap;        // 0x00
+    ScrapHeap* pScrapHeap;        // 0x00
     void* data;         // 0x08
     uint32_t capacity;  // 0x10
 
@@ -6838,9 +6843,10 @@ struct BSFastNavmeshEdgeHandle
     unsigned short pad[7];
 };
 
+class ScrapHeap;
 struct BSScrapArrayAllocator
 {
-    void* allocator;
+    ScrapHeap* allocator;
     BSFastNavmeshEdgeHandle* data;
     unsigned int cap;
     unsigned int pad;
@@ -6878,9 +6884,10 @@ struct BSFastNavmeshEdgeHandle
     unsigned short pad[7];
 };
 
+class ScrapHeap;
 struct BSScrapArrayAllocator
 {
-    void* allocator;
+    ScrapHeap* allocator;
     BSFastNavmeshEdgeHandle* data;
     unsigned int cap;
     unsigned int pad;
@@ -8155,9 +8162,10 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriHandle
 {
-    void* m_pData;                          // +0x00
+    BSNavmesh* m_pData;                          // +0x00
     unsigned short m_usIndex;               // +0x08
     unsigned char m_pad_000a[6];            // +0x0a
 };
@@ -8212,9 +8220,10 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriHandle
 {
-    void* m_pData;                          // +0x00
+    BSNavmesh* m_pData;                          // +0x00
     unsigned short m_usIndex;               // +0x08
     unsigned char m_pad_000a[6];            // +0x0a
 };
@@ -8318,10 +8327,11 @@ unsigned int Find_lambda_a324ea0d(const BSTArray<BSFastNavmeshEdgeHandle, BSScra
 // @f4 0x1410bcef0
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c {
 
+class TBO_InstanceData;
 class BGSObjectInstance {
 public:
     TESForm* object;           // +0x00
-    void* instanceData;        // +0x08
+    TBO_InstanceData* instanceData;        // +0x08
 };
 
 class CombatRange {
@@ -8759,10 +8769,11 @@ int BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_ForEach_lambda_9985ecde(PointerL
 // @f4 0x1410bd2e0
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5 {
 
+class TBO_InstanceData;
 class BGSObjectInstance {
 public:
     TESForm* object;           // +0x00
-    void* instanceData;        // +0x08
+    TBO_InstanceData* instanceData;        // +0x08
 };
 
 class CombatRange {
@@ -9094,10 +9105,11 @@ public:
 
 extern float real_7f7fffff;
 
+class BGSEquipSlot;
 struct EquippedItem
 {
     BGSObjectInstance kItem;
-    void* pSlot;
+    BGSEquipSlot* pSlot;
     void* pItemData;
     uint32_t uiStackID;
 };
@@ -10019,20 +10031,23 @@ public:
     unsigned char ucWeaponType;   // +0x2cf
 };
 
+class TBO_InstanceData;
 class BGSObjectInstance
 {
 public:
     TESForm* pObject;
-    void* pInstanceData;
+    TBO_InstanceData* pInstanceData;
 };
 
+class BGSEquipSlot;
+class EquippedItemData;
 class EquippedItem
 {
 public:
     BGSObjectInstance Item;        // +0x00
-    const void* pEquipSlot;        // +0x10
+    const BGSEquipSlot* pEquipSlot;        // +0x10
     unsigned int EquipIndex;       // +0x18
-    void* spData;                  // +0x20
+    EquippedItemData* spData;                  // +0x20
 };
 
 class CombatUtilities

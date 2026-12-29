@@ -2897,9 +2897,10 @@ struct BSTArenaPage
 };
 
 // src: PDB 1.10.155
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 // src: PDB 1.10.155

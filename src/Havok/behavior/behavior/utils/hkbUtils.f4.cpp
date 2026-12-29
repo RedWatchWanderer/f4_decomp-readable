@@ -365,7 +365,7 @@ class hkbBehaviorGraph;
 struct hkbNodeChildInfo
 {
 	hkbNode* m_node;
-	void* m_childPtr;
+	hkbNode* m_childPtr;
 	void* m_pad;
 };
 

@@ -572,13 +572,21 @@ public:
     void UpdateRegenDelay(const ActorValueInfo& arInfo, float afDelay);
 };
 
+class TESFileArray;
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+class TESForm;
+class BGSLocation;
 class Actor {
 public:
     virtual ~Actor();
 
     bool UpdateRegenDelay(const ActorValueInfo& arInfo, float afSecondsElapsed);
 
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     void* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
@@ -600,16 +608,16 @@ public:
     void* pUnknownA0;
     void* pUnknownA8;
     void* pUnknownB0;
-    void* pUnknownB8;
+    TESObjectCELL* pUnknownB8;
     void* pUnknownC0;
     void* pUnknownC8;
     void* pUnknownD0;
     void* pUnknownD8;
-    void* pUnknownE0;
+    TESBoundObject* pUnknownE0;
     void* pUnknownE8;
-    void* pUnknownF0;
-    void* pUnknownF8;
-    void* pUnknown100;
+    LOADED_REF_DATA* pUnknownF0;
+    BGSInventoryList* pUnknownF8;
+    ExtraDataList* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
     void* pUnknown118;
@@ -671,8 +679,8 @@ public:
     void* pUnknown2D8;
     void* pUnknown2E0;
     void* pUnknown2E8;
-    void* pUnknown2F0;
-    void* pUnknown2F8;
+    TESForm* pUnknown2F0;
+    BGSLocation* pUnknown2F8;
     AIProcess* pCurrentProcess;
 };
 
@@ -1860,6 +1868,7 @@ public:
     void Notify(const Event& arEvent);
 };
 
+class TESFileArray;
 class ActorValueInfo {
 public:
     const ActorValueInfo* GetDependentActorValue(unsigned int auiIndex) const {
@@ -1867,7 +1876,7 @@ public:
     }
 
     void* pUnknown00;
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     void* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
@@ -1908,7 +1917,7 @@ public:
     void NotifyOfActorValueChanged(const ActorValueInfo& arValueInfo);
 
     void* pUnknown00;
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     void* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
@@ -2292,10 +2301,11 @@ struct TESFormFlagBits {
 };
 
 // TESForm: the base of every plugin form.
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* pStatic;
+    TESFileArray* pStatic;
     union {
         unsigned int flags;
         TESFormFlagBits flagBits;
@@ -2371,6 +2381,11 @@ public:
     void* unk20;
 };
 
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSPointerHandleOwner, public TESReferenceOwner, public ActorValueOwner {
 public:
     void* hReference_a;
@@ -2384,16 +2399,16 @@ public:
     void* angle_b;
     void* angle_c;
     void* matrix_a;
-    void* matrix_b;
+    TESObjectCELL* matrix_b;
     void* matrix_c;
     void* matrix_d;
     void* matrix_e;
     void* matrix_f;
-    void* matrix_g;
+    TESBoundObject* matrix_g;
     void* matrix_h;
-    void* matrix_i;
-    void* pWorldSpace;
-    void* nodeName_a;
+    LOADED_REF_DATA* matrix_i;
+    BGSInventoryList* pWorldSpace;
+    ExtraDataList* nodeName_a;
     void* nodeName_b;
 };
 
@@ -2455,6 +2470,14 @@ public:
 };
 
 // Actor: a living form that fights, talks and casts.  src: PC_PDB_2019 0x140df9070
+class BGSLocation;
+class AIProcess;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
 class Actor : public TESObjectREFR,
               public MagicTarget,
               public ActorState,
@@ -2479,14 +2502,14 @@ public:
     float EditorLocRot_y;
     float EditorLocRot_z;
     TESForm* pEditorLocForm;
-    void* pEditorLocation;
-    void* pCurrentProcess;
-    void* pActorMover;
-    void* pSpeakingAnimArchType;
-    void* spMovementController;
-    void* pInitialPackage;
-    void* pCombatController;
-    void* pVendorFaction;
+    BGSLocation* pEditorLocation;
+    AIProcess* pCurrentProcess;
+    ActorMover* pActorMover;
+    BGSKeyword* pSpeakingAnimArchType;
+    MovementControllerNPC* spMovementController;
+    TESPackage* pInitialPackage;
+    CombatController* pCombatController;
+    TESFaction* pVendorFaction;
     ActorValueStorage AVStorage;
 
 private:
@@ -3156,21 +3179,23 @@ struct ActionInputData { // ActionInput::Data  // src: PDB 1.10.155
     };
 };
 
+class TESObjectREFR;
 struct ActionInput { // src: PDB 1.10.155
     void** vftable;
-    void* spRef;
-    void* spTargetRef;
+    TESObjectREFR* spRef;
+    TESObjectREFR* spTargetRef;
     BGSAction* pAction;
     int ePriority;
     ActionInputData ActionData;
 };
 
+class TESIdleForm;
 struct ActionOutput { // src: PDB 1.10.155
     BSFixedString AnimEvent;
     BSFixedString TargetAnimEvent;
     int iResult;
-    void* pSequence;
-    void* pAnimObjIdle;
+    TESIdleForm* pSequence;
+    TESIdleForm* pAnimObjIdle;
     unsigned int uiSequenceIndex;
 };
 

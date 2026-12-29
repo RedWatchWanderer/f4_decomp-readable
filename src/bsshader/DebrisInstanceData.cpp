@@ -338,16 +338,20 @@ struct Bound {
     float radius;
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 struct BSGeometry : NiRefObject { // src: RTTI
     const char* name;
-    void* controller;
-    void* extraData;
-    void* parent;
+    NiTimeController* controller;
+    NiExtraDataContainer* extraData;
+    NiNode* parent;
     Transform local;
     Transform world;
     Bound worldBound;
     Transform previousWorld;
-    void* collision;
+    NiCollisionObject* collision;
     uint64_t flags;
     uint64_t userData;
     float fFadeAmount;

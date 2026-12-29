@@ -173,11 +173,13 @@ extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 
 class BSPathingLocation;
 extern void BSPathingLocation_dtor(BSPathingLocation*);
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
     float Location[3];
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     unsigned short usTriangle;
     unsigned char uiFlags, uiClientData;
 public:
@@ -242,11 +244,13 @@ extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 
 class BSPathingLocation;
 extern void BSPathingLocation_dtor(BSPathingLocation*);
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
     float Location[3];
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     unsigned short usTriangle;
     unsigned char uiFlags, uiClientData;
 public:

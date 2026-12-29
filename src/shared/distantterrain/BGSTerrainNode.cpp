@@ -321,6 +321,7 @@ namespace BSResource
 }
 
 // src: PC_PDB_2019 (BGSTerrainNode, reduced)
+class BGSTerrainManager;
 class BGSTerrainNode
 {
 public:
@@ -332,7 +333,7 @@ public:
     void UpdateFade();
     void UnloadData(CONTENT_TYPE aeType);
 
-    void* pManager;                                              // 00
+    BGSTerrainManager* pManager;                                              // 00
     void* ChunkHandle;                                           // 08
     BSResource::RHandleType<BGSDistantObjectBlock*> BlockHandle; // 10
     char m_unk18[0x28];
@@ -523,10 +524,11 @@ namespace BSResource {
 }
 
 // src: PC_PDB_2019 (class and member names)
+class TESWorldSpace;
 class BGSTerrainManager {
 public:
     bool bMapMode;
-    void* pWorld;
+    TESWorldSpace* pWorld;
     void* pRootNode;
     short sMinCellX;
     short sMinCellY;
@@ -628,10 +630,11 @@ namespace BSResource {
 }
 
 // src: PC_PDB_2019 (class and member names)
+class TESWorldSpace;
 class BGSTerrainManager {
 public:
     bool bMapMode;
-    void* pWorld;
+    TESWorldSpace* pWorld;
     void* pRootNode;
     short sMinCellX;
     short sMinCellY;
@@ -1285,10 +1288,11 @@ namespace BSResource {
 }
 
 // src: PC_PDB_2019 (class and member names)
+class TESWorldSpace;
 class BGSTerrainManager {
 public:
     bool bMapMode;
-    void* pWorld;
+    TESWorldSpace* pWorld;
     void* pRootNode;
     short sMinCellX;
     short sMinCellY;

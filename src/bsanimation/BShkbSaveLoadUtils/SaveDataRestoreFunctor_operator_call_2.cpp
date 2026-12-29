@@ -9,6 +9,7 @@ public:
     hkbBehaviorGraph* m_behavior;
 };
 
+class hkbNodeInfo;
 class hkbNode {
 public:
     char m_bindable[0x30];
@@ -16,7 +17,7 @@ public:
     hkStringPtr m_name;
     hkUint16 m_id;
     hkUint8 m_cloneState, m_type;
-    void* m_nodeInfo;
+    hkbNodeInfo* m_nodeInfo;
 };
 
 class hkbBlendingTransitionEffect : public hkbNode {

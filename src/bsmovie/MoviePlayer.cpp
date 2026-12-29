@@ -384,12 +384,13 @@ extern const float real_47000000; // volume scale
 float BSAudioUtil_AudioVolumeToSlider(float volume);
 
 // A playing Bink movie.
+class BINK;
 struct Movie
 {
     int Movie_ProcessEvent(const float* volume);
 
     void*    unk00;
-    void*    bink;  // 0x08
+    BINK*    bink;  // 0x08
     uint8_t  unk10[0x10];
     uint32_t track; // 0x20
 };
@@ -482,6 +483,7 @@ struct PlayFlags {
 };
 
 // Plays the full-screen videos.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class Movie;
 class MoviePlayer {
 public:
     MoviePlayer();
@@ -489,9 +491,9 @@ public:
     virtual ~MoviePlayer();
     void* movie;
     void* texture;
-    void* sound;
-    void* file;
-    void* callback;
+    Movie* sound;
+    Movie* file;
+    Movie* callback;
     bool playing;
     void* name;
     void* thread;
@@ -560,8 +562,8 @@ public:
     void* hMovieLoadingThreadHandle;
     void* hSequenceThreadHandle;
     Movie* pCurrentMovie;
-    void* pPausedMovie;
-    void* pThreadLoadedMovie;
+    Movie* pPausedMovie;
+    Movie* pThreadLoadedMovie;
     bool bUseThreadLoadedMovie;
     uint8_t pad31[7];
     void* fpThreadLoadCallback;
@@ -868,11 +870,13 @@ struct PlaybackSettings
     __int64 optionsAndPad;
 };
 
+class BINK;
+class BINKTEXTURESET;
 struct Movie
 {
     virtual void ProcessEvent();
-    void* pBink;
-    void* pTextureSet;
+    BINK* pBink;
+    BINKTEXTURESET* pTextureSet;
     unsigned int uiFrameCount;
     unsigned int uiNumFramesSkipped;
     unsigned int PreferredAudioTrack;
@@ -907,9 +911,9 @@ struct MoviePlayer
     void* vftable;
     void* hMovieLoadingThreadHandle;
     void* hSequenceThreadHandle;
-    void* pCurrentMovie;
-    void* pPausedMovie;
-    void* pThreadLoadedMovie;
+    Movie* pCurrentMovie;
+    Movie* pPausedMovie;
+    Movie* pThreadLoadedMovie;
     bool bUseThreadLoadedMovie;
     void (*fpThreadLoadCallback)();
 
@@ -961,6 +965,8 @@ extern MemoryManager MemoryManager_Instance_cbuffer;     // MemoryManager single
 void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitFence);   // MemoryManager::UpdateInitState
 
 // src: PC_PDB_2019 (Movie, reduced; field names reasoned from the constructor defaults)
+class BINK;
+class BINKTEXTURESET;
 class Movie
 {
 public:
@@ -990,8 +996,8 @@ public:
 
     bool OpenBink(const PlaybackSettings& arSettings);
 
-    void* pBink;            // 08
-    void* pTexture;         // 10
+    BINK* pBink;            // 08
+    BINKTEXTURESET* pTexture;         // 10
     void* pSound;           // 18
     int iPlayCount;         // 20
     float fVolume;          // 24

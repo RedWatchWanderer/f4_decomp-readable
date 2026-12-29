@@ -111,6 +111,7 @@ struct OBJ_REFR {
     uint64_t unk28;
 };
 
+class TESObjectCELL;
 class TESObjectREFR : public TESForm {
 public:
     bool IsFurniture() const;
@@ -138,7 +139,7 @@ public:
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     OBJ_REFR data;
 };
 

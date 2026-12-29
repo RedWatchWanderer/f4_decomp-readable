@@ -82,6 +82,8 @@ struct PostFinishArray
     }
 };
 
+class hkClassNameRegistry;
+class hkPackfileData;
 struct Copier
 {
     char m_todos[16];
@@ -89,8 +91,8 @@ struct Copier
     LiveMap m_liveInfoFromHandle;
     char m_copyStack[16];
     PostFinishArray m_postFinishObjects;
-    void* m_classReg;
-    void* m_trackedData;
+    hkClassNameRegistry* m_classReg;
+    hkPackfileData* m_trackedData;
     unsigned int m_allocatedOnHeap;
     unsigned int m_destroyOnCopy;
 

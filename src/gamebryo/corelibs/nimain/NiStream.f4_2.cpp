@@ -84,6 +84,7 @@ struct BSStreamHeader {
 extern uint32_t NiStream_ms_uiNifMaxVersion, NiStream_ms_uiNifMaxUserDefinedVersion;
 extern bool NiStream_bUseDefaultPath;
 
+class NiSearchPath;
 class NiStream {
 public:
     virtual ~NiStream();
@@ -93,7 +94,7 @@ public:
     uint32_t maxVersion, maxUserVersion;
     char inputFilePath[260];
     bool littleEndian, swapAllowed;
-    void* loadData;
+    NiSearchPath* loadData;
     NiTLargeObjectArray<NiPointer<NiObject> > objects;
     NiTLargePrimitiveArray<uint32_t> objectSizes;
     NiTLargeObjectArray<NiPointer<NiObject> > topObjects;
@@ -259,6 +260,7 @@ public:
     BSTArrayBase base;
 };
 
+class NiSearchPath;
 class NiStream {
 public:
     virtual ~NiStream();
@@ -275,7 +277,7 @@ public:
     char m_acFileName[260];
     uint16_t unk30C;
     uint16_t unk30E;
-    void* m_pkSearchPath;
+    NiSearchPath* m_pkSearchPath;
     NiTLargeObjectArray<NiPointer<NiObject> > m_kObjects;
     NiTLargePrimitiveArray<uint32_t> m_kTopObjects;
     NiTLargeObjectArray<NiPointer<NiObject> > m_kLinkIDs;

@@ -92,6 +92,7 @@ namespace ns_hkaQuantizedAnimation_getSizeInBytes {
 class hkaSkeleton;
 
 
+class hkaAnimatedReferenceFrame;
 class hkaAnimation
 {
 public:
@@ -103,7 +104,7 @@ public:
     float m_duration;
     int m_numberOfTransformTracks;
     int m_numberOfFloatTracks;
-    void* m_extractedMotion;
+    hkaAnimatedReferenceFrame* m_extractedMotion;
     hkArray<void*> m_annotationTracks;
 };
 

@@ -3175,9 +3175,10 @@ Obj* BSTArray_ctor_MovementMessageUpdateRequestImmediate(Obj* self)
 // @f4 0x140de07e0
 namespace ns_BSTArray_Actor_BSScrapArrayAllocator_ctor_uint {
 // An allocator object: its vtable, a pointer to the object it serves and a scratch slot.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    const void* vtable;    // +0x00
+    const ScrapHeap* vtable;    // +0x00
     void* owner;           // +0x08
     uint32_t scratch;      // +0x10
 };
@@ -8931,9 +8932,10 @@ void __fastcall BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocati
     const BSPointerHandle_TESObjectREFR *handle,
     BSPointerHandleSmartPointer_TESObjectREFR *spref);
 
+class TESBoundObject;
 struct FindObjRefIDFunctor
 {
-    void *pObject;
+    TESBoundObject* pObject;
     unsigned int iID;
     bool bFound;
     unsigned int __fastcall FindObjRefIDFunctor_operator_call_ExtraDataList(const ExtraDataList *arExtra);
@@ -11517,10 +11519,11 @@ uint32_t BSTArray_SpellItem_BSTSmallArrayHeapAllocator_8_Add(SmallPointerArray* 
 // @f4 0x140de8a20
 namespace ns_BSTArray_TESPackage_BSScrapArrayAllocator_Add {
 // The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     void** data;                // 0x08
     uint32_t capacity;          // 0x10
 };

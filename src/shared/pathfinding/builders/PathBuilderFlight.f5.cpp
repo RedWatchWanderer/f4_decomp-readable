@@ -150,6 +150,7 @@ public:
     T* pPointer;
 };
 
+class BSNavmeshInfo;
 class BSPathingLocation {
 public:
     BSPathingLocation(const NiPoint3& arLocation, const BSTSmartPointer<BSPathingCell>& aspCell);
@@ -159,7 +160,7 @@ public:
     const BSTSmartPointer<BSPathingCell>& GetCell() const;
 
     NiPoint3 Location;   // 0x0
-    const void* pNavMesh;   // 0x10
+    const BSNavmeshInfo* pNavMesh;   // 0x10
     const void* pNavMeshes;   // 0x18
     BSTSmartPointer<BSPathingCell> spCell;   // 0x20
     unsigned short usTriangle;   // 0x28
@@ -238,16 +239,17 @@ public:
     };
 };
 
+class MovementMessage;
 class BSPathingNode {
 public:
     BSPathingLocation Location;   // 0x0
-    void* spActionAtNode;   // 0x30
+    MovementMessage* spActionAtNode;   // 0x30
     NiPoint3 Tangent;   // 0x38
 };
 class BSVirtualPathingNode {
 public:
     BSPathingLocation Location;   // 0x0
-    void* spActionAtNode;   // 0x30
+    MovementMessage* spActionAtNode;   // 0x30
 };
 class BSPathingSolution {
 public:
@@ -526,6 +528,7 @@ public:
     float fGoalRadius;   // 0x44
     float fNormalizedSpeedAtGoal;   // 0x48
 };
+class TESIdleForm;
 class PathingRequestFly {
 public:
     // The last release invokes the first virtual slot with the deletion flag set.
@@ -575,16 +578,17 @@ public:
 // Locations travel by value. Each caller constructs a copy in the outgoing argument slot.
 extern unsigned int BSTArray_Add_BSPathingNode(void *self, BSPathingLocation *location, NiPoint3 tangent);
 extern unsigned int BSTArray_Add_BSVirtualPathingNode_112_BSPathingLocation(void *self, BSPathingLocation *location);
+class MovementMessage;
 class BSPathingNode {
 public:
     BSPathingLocation Location;   // 0x0
-    void* spActionAtNode;   // 0x30
+    MovementMessage* spActionAtNode;   // 0x30
     NiPoint3 Tangent;   // 0x38
 };
 class BSVirtualPathingNode {
 public:
     BSPathingLocation Location;   // 0x0
-    void* spActionAtNode;   // 0x30
+    MovementMessage* spActionAtNode;   // 0x30
 };
 class BSPathingSolution {
 public:
@@ -923,6 +927,10 @@ class TESForm
 };
 
 // src: PC_PDB_2019 TESObjectREFR
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
   public:
@@ -943,11 +951,11 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     OBJ_REFR data;
-    void* pLoadedData;
-    void* pInventoryList;
-    void* spExtraList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
     uint64_t unk108;
 };
 
@@ -1047,13 +1055,14 @@ class BSPathingGoal
 };
 
 // src: PC_PDB_2019 BSPathingActorAttributes
+class BSPathingLockData;
 class BSPathingActorAttributes
 {
   public:
     float fRadius;
     float fHeight;
     float fFloatHeight;
-    void* spLockData;
+    BSPathingLockData* spLockData;
     unsigned int uiData;
     unsigned char ucTraversalFlags;
 };

@@ -118,6 +118,7 @@ extern void BSTArrayBase_ctor(BSTArrayBase *);
 class TESForm;
 extern bool TESForm_IsCreated(TESForm const *self);
 extern unsigned BSTArray_TESForm_BSTArrayHeapAllocator_Add_ExtraDataList(void *self, TESForm *const &aValue);
+class TESFileArray;
 class TESForm {
 public:
   struct Dispatch {
@@ -127,7 +128,7 @@ public:
     class TESObjectREFR *(*AsReference)(TESForm *);
   };
   Dispatch *vtable;
-  void *SourceFiles;
+  TESFileArray* SourceFiles;
   unsigned iFormFlags, iFormID;
   unsigned short sInGameFormFlags;
   unsigned char cFormType;
@@ -209,11 +210,12 @@ extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 class TESForm;
 extern void TESForm_ctor(TESForm*);
 
+class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
     TESForm() { TESForm_ctor(this); }
     virtual ~TESForm();
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned iFormFlags;
     unsigned iFormID;
     unsigned short sInGameFormFlags;

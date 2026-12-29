@@ -547,6 +547,7 @@ struct hknpShapeType
 };
 
 // src: PC_PDB_2019 (hknpShape, 0x30 bytes: hkReferencedObject, then m_convexRadius at 0x14); getType is virtual slot 4
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -557,7 +558,7 @@ public:
     hkUint8 m_dispatchType;       // 0x13
     float m_convexRadius;         // 0x14
     hkUint64 m_userData;          // 0x18
-    void* m_properties;           // 0x20
+    hkRefCountedProperties* m_properties;           // 0x20
 };
 
 // src: PC_PDB_2019 (hknpCollisionFilter, 0x18 bytes)
@@ -1104,11 +1105,12 @@ namespace bhkUtilFunctions
 
 extern unsigned int bhkCharacterController_uiBumperMaterialIDS;
 
+class hknpBSWorld;
 class bhkWorld
 {
 public:
 	char pad0[0x60];
-	void* pWorld;
+	hknpBSWorld* pWorld;
 };
 
 class bhkCharacterController
@@ -1663,11 +1665,13 @@ public:
   virtual NiControllerManager *IsNiControllerManager();
   virtual void unresolved_vfunc_39();
 };
+class NiTimeController;
+class NiExtraDataContainer;
 class NiObjectNET : public NiObject {
 public:
   BSFixedString m_kName;
-  void *m_spControllers;
-  void *pExtra;
+  NiTimeController* m_spControllers;
+  NiExtraDataContainer* pExtra;
   NiExtraData *GetExtraData(const BSFixedString &) const;
 };
 class NiCollisionObject : public NiObject {
@@ -2165,8 +2169,9 @@ struct hknpCompoundShapeCinfo {
     hknpShapeInstanceId *m_instanceIdsOut;
     hknpCompoundShapeCinfo(const hknpShapeInstance *, int, const hknpShape::MassConfig * = 0);
 };
+class hknpDynamicCompoundShapeData;
 class hknpDynamicCompoundShape : public hknpCompoundShape {
-    void *m_boundingVolumeData;
+    hknpDynamicCompoundShapeData* m_boundingVolumeData;
 public:
     hknpDynamicCompoundShape(const hknpCompoundShapeCinfo &);
 };

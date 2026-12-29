@@ -87,13 +87,15 @@ class TESForm : public BaseFormComponent {
     bool IsDeleted() const { return ((unsigned char)(iFormFlags >> 5) & 1) != 0; }
 };
 class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
   public:
     unsigned char unmodeledInterfaces[136];
     TESObjectCELL *pParentCell;
     OBJ_REFR data;
-    void *pLoadedData;
-    void *pInventoryList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
     uint64_t unmodeledExtraList;
     unsigned short usRefScale;
     unsigned char eModelState;

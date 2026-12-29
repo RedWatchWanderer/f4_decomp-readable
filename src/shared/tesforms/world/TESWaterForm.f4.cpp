@@ -57,12 +57,13 @@ public:
     uint8_t pad08[0x38];
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
+class DestructibleObjectData;
 class BGSDestructibleObjectForm : public BaseFormComponent {
 public:
     // src: PC_PDB_2019 (bound name)
     BGSDestructibleObjectForm();
     virtual ~BGSDestructibleObjectForm();
-    void* data;
+    DestructibleObjectData* data;
 };
 // A form with keywords.  src: PC_PDB_2019 (class name)
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
@@ -80,20 +81,22 @@ public:
     void* properties;   // +08
 };
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
+class BGSLocationRefType;
 class BGSForcedLocRefType : public BaseFormComponent {
 public:
     // src: PC_PDB_2019 (bound name)
     BGSForcedLocRefType();
     virtual ~BGSForcedLocRefType();
-    void* forcedType;
+    BGSLocationRefType* forcedType;
 };
 // A form's terminal.  src: PC_PDB_2019 (class name)
+class BGSTerminal;
 class BGSNativeTerminalForm : public BaseFormComponent {
 public:
     // src: PC_PDB_2019 (bound name)
     BGSNativeTerminalForm();
     virtual ~BGSNativeTerminalForm();
-    void* terminal;
+    BGSTerminal* terminal;
 };
 
 // A form's texture.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)

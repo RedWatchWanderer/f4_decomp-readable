@@ -214,6 +214,9 @@ public:
     }
 };
 
+class BSPathingAvoidNodeArray;
+class BSPathingLockData;
+class IMovementParameters;
 class CombatPathingRequest {
 public:
     virtual ~CombatPathingRequest();
@@ -226,7 +229,7 @@ public:
     BSPathingLocation goal;
     float angle, goalRadius;
     unsigned goalFlags;
-    void* target;
+    BSPathingAvoidNodeArray* target;
     NiPoint3 direction;
     float distance;
     struct SearchParameters {
@@ -235,7 +238,7 @@ public:
     } search;
     float radius, height;
     unsigned boundsFlags;
-    void* movement;
+    BSPathingLockData* movement;
     unsigned flags;
     unsigned char mode;
     struct AvoidanceParameters {
@@ -244,7 +247,7 @@ public:
         NiPoint3 heading;
         float weight;
     } avoidance;
-    void* avoidanceData;
+    IMovementParameters* avoidanceData;
     unsigned avoidanceCount;
     NiPoint3 offset;
     void* filter;
@@ -295,14 +298,18 @@ public:
 
 extern NiPointer<CombatPath>& NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(NiPointer<CombatPath>*, CombatPath*);
 
+class CombatCoverLocation;
+class CombatCoverSearchResult;
+class CombatAimController;
+class CombatSuppressiveFireBehavior;
 class CombatCoveredPath : public CombatPath {
 public:
     unsigned coverFlags;
-    void* cover;
-    void* targetCover;
-    void* coverPath;
-    void* coverRequest;
-    void* coverTarget;
+    CombatPath* cover;
+    CombatCoverLocation* targetCover;
+    CombatCoverSearchResult* coverPath;
+    CombatAimController* coverRequest;
+    CombatSuppressiveFireBehavior* coverTarget;
     AITimer coverTimer;
 };
 

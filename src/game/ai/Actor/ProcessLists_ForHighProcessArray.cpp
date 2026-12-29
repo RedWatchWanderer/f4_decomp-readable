@@ -119,10 +119,11 @@ public:
 };
 
 // src: PC_PDB_2019 (name); three pointers wide, members unresolved.
+class BSExtraData;
 class BaseExtraList
 {
 public:
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     void* pFlags;
 };

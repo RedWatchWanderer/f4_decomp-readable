@@ -315,10 +315,11 @@ struct RefCountedObject
 };
 
 // Scrap-heap allocator of the array: heap pointer, entry pointer, capacity.
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* scrapHeap;
+    ScrapHeap* scrapHeap;
     RefCountedObject** entries;
     uint32_t capacity;
 };

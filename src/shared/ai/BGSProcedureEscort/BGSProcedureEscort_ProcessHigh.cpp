@@ -411,10 +411,11 @@ class IPackageDataAIWorldLocationHandle : public IPackageDataBase, public Proced
 {
 };
 
+class TESQuest;
 struct BGSProcessParams
 {
     Actor* pActor;
-    void* pQuest;
+    TESQuest* pQuest;
     void* key;   // 0x10
     void* pPackage;   // 0x18
 };
@@ -512,14 +513,15 @@ public:
     Data ActionData;
 };
 
+class TESIdleForm;
 struct ActionOutput
 {
     ActionOutput() : iResult(0), pSequence(0), pAnimObjIdle(0), uiSequenceIndex(0) {}
     BSFixedString AnimEvent;
     BSFixedString TargetAnimEvent;
     int iResult;
-    void* pSequence;
-    const void* pAnimObjIdle;
+    TESIdleForm* pSequence;
+    const TESIdleForm* pAnimObjIdle;
     unsigned int uiSequenceIndex;
 };
 

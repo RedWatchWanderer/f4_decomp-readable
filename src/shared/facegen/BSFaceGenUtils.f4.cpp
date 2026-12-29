@@ -55,10 +55,11 @@ public:
     void RemoveAllExtraData();
 };
 
+class NiCamera;
 class NiUpdateData {
 public:
     float time;
-    void* camera;
+    NiCamera* camera;
     void* context;
     unsigned int flags;
     NiUpdateData() : time(0.0f), camera(0), context(0), flags(0) {}
@@ -541,12 +542,13 @@ public:
     float radius;
 };
 
+class NiCamera;
 class NiUpdateData {
 public:
     NiUpdateData() : time(0.0f), context(nullptr), state(0), updateState(0) {}
 
     float time;
-    void* context;
+    NiCamera* context;
     union {
         uint64_t state;
         struct {
@@ -3840,33 +3842,39 @@ public:
     bool RemoveExtraData(const BSFixedString& kKey);
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class BSShaderProperty {
 public:
     void* pUnknown00;
     void* pUnknown08;
     void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
+    NiTimeController* pUnknown18;
+    NiExtraDataContainer* pUnknown20;
     int iUnknown28;
     int iLastRenderPassState;
     uint64_t uiFlags;
 };
 
+class NiSkinData;
+class NiSkinPartition;
 class NiSkinInstance {
 public:
     void* pUnknown00;
     void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
+    NiSkinData* pUnknown10;
+    NiSkinPartition* pUnknown18;
     unsigned int uiBoneCount;
 };
 
+class NiNode;
+class NiCollisionObject;
 class BSGeometry : public NiObjectNET {
 public:
     void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
+    NiTimeController* pUnknown18;
+    NiExtraDataContainer* pUnknown20;
+    NiNode* pUnknown28;
     void* pUnknown30;
     void* pUnknown38;
     void* pUnknown40;
@@ -3893,7 +3901,7 @@ public:
     void* pUnknownE8;
     void* pUnknownF0;
     void* pUnknownF8;
-    void* pUnknown100;
+    NiCollisionObject* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
     void* pUnknown118;

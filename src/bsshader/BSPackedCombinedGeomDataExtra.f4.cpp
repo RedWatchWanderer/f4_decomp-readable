@@ -779,8 +779,9 @@ extern const BSFixedString BSPackedCombinedGeomDataExtra_TagS;
 extern const NiRTTI BSLightingShaderProperty_ms_RTTI;
 extern const NiPoint3 NiPoint3_ZERO;
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
-    void *pArena;
+    ScrapHeap* pArena;
     BSTObjectArenaScrapAllocBase();
     ~BSTObjectArenaScrapAllocBase();
 };

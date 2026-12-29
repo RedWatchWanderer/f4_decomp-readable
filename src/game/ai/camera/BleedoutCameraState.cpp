@@ -312,11 +312,12 @@ struct Actor {
   BSHandleRefObject handle;
   void release() { handle.release(); }
 };
+class NiCamera;
 struct NiUpdateData {
   NiUpdateData()
       : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
   float time;
-  void *camera;
+  NiCamera* camera;
   unsigned flags, renderObjects, fadeNodeDepth;
 };
 struct NiTransform {

@@ -204989,7 +204989,7 @@
 "functions":[
 {
 "address":"0x1413865c0",
-"symbol":"?PlayIdleAction@GameScript@ns_GameScript_PlayIdleAction@@YA_NPEAVActor@@PEAVBGSAction@2@PEAVTESObjectREFR@@PEAVIVirtualMachine@BSScript@2@I@Z",
+"symbol":"?PlayIdleAction@GameScript@ns_GameScript_PlayIdleAction@@YA_NPEAVActor@@PEAVBGSAction@2@PEAVTESObjectREFR@2@PEAVIVirtualMachine@BSScript@2@I@Z",
 "size":396
 },
 {

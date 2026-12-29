@@ -761,6 +761,7 @@ public:
 	uint32_t refCount;
 };
 
+class BSGeometrySegmentSharedData;
 class BSGeometrySegmentData : public SegmentDataBase_NiObject_ctor
 {
 public:
@@ -770,7 +771,7 @@ public:
 
 	void Init(uint32_t a, uint32_t b);
 
-	void* segments;
+	BSGeometrySegmentSharedData* segments;
 	void* subSegments;
 	void* extra;
 	uint8_t pad28[0x10];

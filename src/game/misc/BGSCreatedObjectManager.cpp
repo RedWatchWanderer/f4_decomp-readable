@@ -1136,12 +1136,13 @@ extern bool BGSLoadGameBuffer_LoadFormID(BGSLoadGameBuffer *, unsigned &);
 extern void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer *, void *, unsigned, unsigned);
 extern unsigned BGSLoadGameBuffer_LoadVariableSizedValue(BGSLoadGameBuffer *);
 
+class TESConditionItem;
 class EffectItem {
 public:
   char data[16];
   class EffectSetting *pEffectSetting;
   float fRawCost;
-  void *Conditions;
+  TESConditionItem* Conditions;
 };
 extern bool BSTArray_EffectItem_BSTArrayHeapAllocator_SetSize(void *, unsigned);
 extern void EffectItem_LoadGame(EffectItem *, BGSLoadGameBuffer *);
@@ -2210,13 +2211,15 @@ void MagicItemSet::BSTScatterTableBase_ForEachImpl_MagicItem<SetForEachShimFunct
 // @f4 0x140d168d0
 namespace ns_IndexForMatch {
 
+class EffectSetting;
+class TESConditionItem;
 struct EffectItem
 {
     EffectItemData Data;            // 0x00
-    void* pEffectSetting;           // 0x10
+    EffectSetting* pEffectSetting;           // 0x10
     float fRawCost;                 // 0x18
     uint32_t uiPadding1C;           // 0x1C
-    void* pConditionsHead;          // 0x20
+    TESConditionItem* pConditionsHead;          // 0x20
 };
 
 extern "C" bool EffectItem_Compare(const EffectItem* apLeft, const EffectItem* apRight);

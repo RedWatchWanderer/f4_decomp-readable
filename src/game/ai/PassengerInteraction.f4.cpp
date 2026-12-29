@@ -965,10 +965,11 @@ public:
     void SetNoSim(bool abNoSim);
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formID;
     char formState[8];

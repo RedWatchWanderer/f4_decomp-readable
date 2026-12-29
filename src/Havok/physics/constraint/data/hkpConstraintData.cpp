@@ -968,6 +968,7 @@ void hkpLinConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 namespace ns_hkpLinFrictionConstraintAtom_addToConstraintInfo {
 // src: PC_PDB_2019 0x1419c8810
 
+class hkpConstraintMotor;
 struct hkpLinMotorConstraintAtom
 {
     void addToConstraintInfo(hkpConstraintInfo& infoOut) const;
@@ -978,7 +979,7 @@ struct hkpLinMotorConstraintAtom
     short m_initializedOffset;             // 0x04
     short m_previousTargetPositionOffset;  // 0x06
     float m_targetPosition;                // 0x08
-    void* m_motor;                         // 0x10
+    hkpConstraintMotor* m_motor;                         // 0x10
 };
 
 void hkpLinMotorConstraintAtom::addToConstraintInfo(hkpConstraintInfo& infoOut) const

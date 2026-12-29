@@ -353,10 +353,12 @@ extern "C" void ContainerItemExtra_dtor(void* extra);                           
 extern "C" void MemoryManager_UpdateInitState(void* cbuffer, void* fence);                  // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 extern "C" void MemoryManager_Deallocate(void* cbuffer, void* object, int zero);       // MemoryManager::Deallocate  // src: PDB 1.10.155
 
+class TESBoundObject;
+class ContainerItemExtra;
 struct ContainerObject {       // src: PDB 1.10.155
     void* vtable;
-    void* pObj;                 // 0x8
-    void* pItemExtra;           // 0x10
+    TESBoundObject* pObj;                 // 0x8
+    ContainerItemExtra* pItemExtra;           // 0x10
 };
 
 // Saves the thread-local allocation tag when constructed.
@@ -457,9 +459,10 @@ struct MemoryContextScope {
 class ContainerItemExtra;
 void ContainerItemExtra_dtor(ContainerItemExtra* extra);
 
+class TESBoundObject;
 struct ContainerObject {
     int i_count;
-    void* pObj;
+    TESBoundObject* pObj;
     ContainerItemExtra* pItemExtra;
 };
 

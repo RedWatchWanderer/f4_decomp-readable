@@ -89,6 +89,7 @@ struct TargetHub
 	TargetState* m_state;  // 68
 };
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread
 {
 public:
@@ -131,10 +132,10 @@ public:
 	void* m_unk110;
 	void* m_unk118;
 	void* m_unk120;
-	void* m_unk128;
+	CombatBehaviorThread* m_unk128;
 	void* m_unk130;
-	void* m_unk138;
-	void* m_unk140;
+	CombatBehaviorTreeNode* m_unk138;
+	CombatBehaviorTreeNode* m_unk140;
 	int m_unk148;
 	int m_mode;  // 14C
 	void* m_unk150;

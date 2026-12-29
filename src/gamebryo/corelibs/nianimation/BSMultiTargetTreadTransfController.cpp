@@ -90,13 +90,14 @@ public:
     void* unk40;
 };
 
+class BSBlendTreadTransfInterpolator;
 class BSMultiTargetTreadTransfController : public NiTimeController_NiInterpController_ctor {
 public:
     static void* operator new(size_t size) { return HeapAllocate(size); }
     static void operator delete(void*) {}
     BSMultiTargetTreadTransfController() : targets(0), targetCount(0), transforms(0), transformCount(0) {}
     virtual ~BSMultiTargetTreadTransfController() {}
-    void* targets;
+    BSBlendTreadTransfInterpolator* targets;
     uint16_t targetCount;
     void* transforms;
     uint16_t transformCount;
@@ -514,10 +515,11 @@ namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorCount {
 // BSMultiTargetTreadTransfController::GetInterpolatorCount  // src: PDB 1.10.155
 // Only the fields needed by this accessor are declared; the NiInterpController
 // base occupies the first 0x48 bytes.
+class BSBlendTreadTransfInterpolator;
 struct BSMultiTargetTreadTransfController
 {
     char base[0x48];              // NiInterpController base subobject
-    void* BlendInterpsA;          // 0x48
+    BSBlendTreadTransfInterpolator* BlendInterpsA;          // 0x48
     unsigned short usNumInterps;  // 0x50
 };
 
@@ -739,6 +741,8 @@ public:
 };
 
 // src: RTTI (.?AVBSMultiTargetTreadTransfController@@); fields from this function
+class NiObjectNET;
+class NiTimeController;
 class BSMultiTargetTreadTransfController {
 public:
     virtual ~BSMultiTargetTreadTransfController();
@@ -749,8 +753,8 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_pkTarget;
-    void* m_spNext_m_pObject;
+    NiObjectNET* m_pkTarget;
+    NiTimeController* m_spNext_m_pObject;
     TreadInterpolator* interpolators;  // 48
     uint16_t interpolatorCount;  // 50
 };

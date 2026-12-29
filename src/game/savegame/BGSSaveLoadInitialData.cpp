@@ -279,7 +279,7 @@ public:
     bool bCellDetached;
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
     union {
-        void* pCellData;
+        INTERIOR_DATA* pCellData;
         EXTERIOR_DATA* pCellDataExterior;
         INTERIOR_DATA* pCellDataInterior;
     };
@@ -824,6 +824,7 @@ enum INITIAL_DATA_TYPE {
   Created,
   Moved
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual void FormMethod0();
@@ -900,7 +901,7 @@ public:
   virtual void FormMethod71();
   virtual void FormMethod72();
   virtual void FormMethod73();
-  void *pSourceFiles;
+  TESFileArray* pSourceFiles;
   unsigned uiFormFlags;
   unsigned uiFormID;
   unsigned short usInGameFormFlags;
@@ -926,6 +927,7 @@ struct LoadedRefData {
   unsigned char flags;
   bool HasHavok() const { return flags & 1; }
 };
+class BGSInventoryList;
 class TESObjectREFR : public TESForm {
 public:
   virtual void RefMethod74();
@@ -1004,7 +1006,7 @@ public:
   TESForm *pBaseObject;
   void *renderState;
   LoadedRefData *pLoadedData;
-  void *refState;
+  BGSInventoryList* refState;
   ExtraDataList *pExtraList;
 };
 class BGSSaveGameBuffer {

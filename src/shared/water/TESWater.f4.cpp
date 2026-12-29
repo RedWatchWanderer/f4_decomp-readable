@@ -290,6 +290,7 @@ public:
 class NiNode;
 
 // src: PC_PDB_2019 (NiAVObject layout); only the virtual this function calls is named, the other slots are placeholders
+class NiCollisionObject;
 class NiAVObject : public NiRefObject
 {
 public:
@@ -367,7 +368,7 @@ public:
     NiTransform m_kWorld;   // 0x70
     NiBound m_kWorldBound;   // 0xb0
     NiTransform m_kPreviousWorld;   // 0xc0
-    void* m_spCollisionObject;   // 0x100 (NiPointer<NiCollisionObject>)
+    NiCollisionObject* m_spCollisionObject;   // 0x100 (NiPointer<NiCollisionObject>)
     NiTFlags<unsigned __int64, NiAVObject> m_uFlags;   // 0x108
     unsigned __int64 uiUserData;   // 0x110
     float fFadeAmount;   // 0x118
@@ -819,6 +820,9 @@ NiCamera* Main_WorldRootCamera();   // src: PC_PDB_2019 Main::MenuRootCamera (no
 int SortCubeMapSides(const void* pA, const void* pB);   // qsort comparator of the sides (no map name)
 
 // src: PC_PDB_2019 (TESWaterReflections layout)
+class BSShaderAccumulator;
+class BSCullingProcess;
+class BSWaterShaderMaterial;
 class TESWaterReflections : public NiRefObject
 {
 public:
@@ -838,9 +842,9 @@ public:
     unsigned short usFlags;   // 0x10
     NiPlane ReflectWaterPlane;   // 0x14
     NiPointer<BSCubeMapCamera> spCubeMapCamera;   // 0x28
-    void* spSorter;   // 0x30
-    void* pCullingProcess;   // 0x38
-    void* spWaterMaterial;   // 0x40
+    BSShaderAccumulator* spSorter;   // 0x30
+    BSCullingProcess* pCullingProcess;   // 0x38
+    BSWaterShaderMaterial* spWaterMaterial;   // 0x40
     float fReflectionUpdateTimer;   // 0x48
     unsigned int uiCurrentCubeMapFace;   // 0x4c
     CubeMapSide SortedCubeMapSideA[6];   // 0x50
@@ -1759,8 +1763,16 @@ TESWaterSystem::TESWaterSystem()
 
 // @f4 0x1407df1d0
 namespace ns_TESWaterSystem_RemoveWater {
-class TESWaterObject; class TESWaterReflections; class TESWaterNormals; class TESWaterDisplacement;
-class TESWaterForm; class TESObjectCELL; class TESWorldSpace; class NiAVObject; class NiNode; class BSMultiBoundAABB;
+class TESWaterObject;
+class TESWaterReflections;
+class TESWaterNormals;
+class TESWaterDisplacement;
+class TESWaterForm;
+class TESObjectCELL;
+class TESWorldSpace;
+class NiAVObject;
+class NiNode;
+class BSMultiBoundAABB;
 class NiPlane {public:NiPoint3 m_kNormal;float m_fConstant;};
 
 template<class T>class NiPointer
@@ -1868,10 +1880,11 @@ public:
 };
 class TESWaterReflections:public NiRefObject {};
 class TESWaterNormals:public NiRefObject {};
+class BSWaterShaderMaterial;
 class TESWaterDisplacement:public NiRefObject
 {
 public:
- void* spWaterMaterial;
+ BSWaterShaderMaterial* spWaterMaterial;
  TESWaterForm* pWaterType;
  float fHeight;
  unsigned int uiStencilBit;

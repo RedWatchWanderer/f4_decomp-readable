@@ -69,6 +69,7 @@ public:
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: modding-community layout (its own virtual functions fill slots 4a to c5 of the primary virtual table;
 // none of them is used here, each carries its slot number)
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -136,7 +137,7 @@ public:
     uint64_t pLoadedData;                         // f0
     uint64_t pInventoryList;                         // f8
     // src: PC_PDB_2019 (spExtraList, the reference's extra data)
-    void* spExtraList;             // 100
+    ExtraDataList* spExtraList;             // 100
     uint64_t unk108;                        // 108
 
 };
@@ -163,6 +164,18 @@ struct ActorEventSource
 
 // src: PC_PDB_2019 (Actor: TESObjectREFR at 0, MagicTarget at 110, ActorState at 128, pCombatController at 328)
 
+class BGSLocation;
+class AIProcess;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class TESFaction;
+class BGSDialogueBranch;
+class CastPowerItem;
+class TESRace;
+class Perks;
+class BipedAnim;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
 public:
@@ -190,16 +203,16 @@ public:
     float EditorLocCoord[3];                // 2d8
     float EditorLocRot[3];                  // 2e4
     TESForm* pEditorLocForm;                // 2f0
-    void* pEditorLocation;                  // 2f8
-    void* pCurrentProcess;                  // 300
-    void* pActorMover;                      // 308
-    void* pSpeakingAnimArchType;            // 310
-    void* spMovementController;             // 318
-    void* pInitialPackage;                  // 320
+    BGSLocation* pEditorLocation;                  // 2f8
+    AIProcess* pCurrentProcess;                  // 300
+    ActorMover* pActorMover;                      // 308
+    BGSKeyword* pSpeakingAnimArchType;            // 310
+    MovementControllerNPC* spMovementController;             // 318
+    TESPackage* pInitialPackage;                  // 320
     CombatController* pCombatController;          // 328
-    void* pVendorFaction;                   // 330
+    TESFaction* pVendorFaction;                   // 330
     ActorValueStorage AVStorage;            // 338
-    void* pExclusiveBranch;                 // 370
+    BGSDialogueBranch* pExclusiveBranch;                 // 370
     uint32_t eCriticalStage;                // 378
     uint32_t hDialogueItemTarget;           // 37c
     uint32_t hCurrentCombatTarget;          // 380
@@ -219,11 +232,11 @@ public:
     void* AddedSpellsInline;                // 3c0
     void* pMagicCastersA[4];                // 3c8
     void* pSelectedSpell[4];                // 3e8
-    void* pCastPowerItems;                  // 408
+    CastPowerItem* pCastPowerItems;                  // 408
     TESForm* pSelectedPower;                // 410
-    void* pRace;                            // 418
-    void* pPerks;                           // 420
-    void* spBiped;                          // 428
+    TESRace* pRace;                            // 418
+    Perks* pPerks;                           // 420
+    BipedAnim* spBiped;                          // 428
     uint32_t AddingToOrRemovingFromScene;   // 430  BSNonReentrantSpinLock
     uint32_t PerkArrayLockWriter;           // 434  BSReadWriteLock
     uint32_t PerkArrayLockCount;            // 438
@@ -869,7 +882,7 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* pParent;                  // 10
+	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 
@@ -1045,7 +1058,7 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* pParent;                  // 10
+	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 

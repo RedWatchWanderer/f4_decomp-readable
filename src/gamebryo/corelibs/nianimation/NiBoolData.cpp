@@ -176,10 +176,11 @@ void NiBoolData_SaveBinary(SerializedRecord* record, Archive* archive)
 namespace ns_NiBoolData_IsEqual {
 typedef bool (__cdecl* KeyCompare)(void*, void*);
 extern KeyCompare NiAnimationKey_ms_equals_30[];
+class NiFloatKey;
 struct NiFloatData {
     uintptr_t unk00, unk08;
     unsigned int m_uiNumKeys;
-    void* m_pKeyArray;
+    NiFloatKey* m_pKeyArray;
     int m_eRequestType;
     unsigned char m_ucKeyDataSize;
     bool NiObject_IsEqual(NiFloatData* other);
@@ -249,6 +250,7 @@ public:
     char unknown0c[4];
 };
 
+class NiBoolKey;
 class NiBoolData : public NiObject_ctor_
 {
 public:
@@ -264,7 +266,7 @@ public:
 
     uint32_t count;
     uint32_t pad14;
-    void* keys;
+    NiBoolKey* keys;
     uint32_t keyType;
     uint8_t flag;
 };
@@ -425,10 +427,11 @@ struct Base_NiObject_ctor
     long referenceCount;
     Base_NiObject_ctor() throw();
 };
+class NiBoolKey;
 struct NiBoolData : Base_NiObject_ctor
 {
     unsigned int count;
-    void* keys;
+    NiBoolKey* keys;
     int type;
     unsigned char typeByte;
     NiBoolData() throw();

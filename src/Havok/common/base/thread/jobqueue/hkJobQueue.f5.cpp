@@ -5,9 +5,10 @@
 // @f4 0x1418ef9b0
 namespace ns_hkJobQueue_setMasterThreadFinishingFlags {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-	void* DebugInfo;
+	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
 	long LockCount;
 	long RecursionCount;
 	void* OwningThread;
@@ -195,9 +196,10 @@ void hkJobQueue::unlockQueue(DynamicData* dynamicDataStorage)
 // @f4 0x1418efa40
 namespace ns_hkJobQueue_setQueueCapacityForJobType {
 // Windows critical section (the kit has no windows.h)
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION
 {
-	void* DebugInfo;
+	_RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
 	long LockCount;
 	long RecursionCount;
 	void* OwningThread;

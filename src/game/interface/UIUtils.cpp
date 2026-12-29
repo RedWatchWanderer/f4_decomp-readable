@@ -2605,9 +2605,10 @@ struct ObjectPointer {
 };
 
 // Allocator that keeps its items in the scrap heap's block.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* heap;
+    ScrapHeap* heap;
     ObjectPointer* entries;
     uint32_t capacity;
 };

@@ -88,12 +88,13 @@ struct hkbCharacterSetup : hkReferencedObject {
   hkArray<hkRefPtr<const hkaSkeletonMapper>> m_retargetingSkeletonMappers;
   hkRefPtr<const hkaSkeleton> m_animationSkeleton;
 };
+class hkbGeneratorOutput;
 class hkbCharacter : public hkReferencedObject {
 public:
   hkArray<hkbCharacter *> m_nearbyCharacters;
   hkUint64 m_userData;
   short m_currentLod, m_numTracksInLod;
-  void *m_generatorOutput;
+  hkbGeneratorOutput* m_generatorOutput;
   hkStringPtr m_name;
   void *m_ragdollDriver, *m_ragdollInterface, *m_characterControllerDriver,
       *m_footIkDriver, *m_handIkDriver;

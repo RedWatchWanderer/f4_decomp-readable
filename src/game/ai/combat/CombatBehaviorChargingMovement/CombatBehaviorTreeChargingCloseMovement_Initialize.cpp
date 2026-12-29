@@ -43,7 +43,7 @@ public:
     void AddChild(CombatBehaviorTreeNode* apNode);
 
     BSFixedString Name;
-    void* pChildData;
+    CombatBehaviorTreeNode* pChildData;
     unsigned int uiChildCapacity;
     unsigned int uiPad1c;
     unsigned int uiChildCount;

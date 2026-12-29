@@ -3455,6 +3455,7 @@ class NiAlphaProperty;
 class BSShaderProperty;
 class BSShaderAccumulator;
 
+class BSInstanceGroupPass;
 class BSRenderPass
 {
 public:
@@ -3464,8 +3465,8 @@ public:
     char* pCommandBuffer;
     void* pShader;
     BSShaderProperty* pShaderProperty;
-    void* pGeometry;
-    void* pInstanceGroupPass;
+    BSGeometry* pGeometry;
+    BSInstanceGroupPass* pInstanceGroupPass;
     void* pDebrisInstanceGroupPass;
     void* ppSceneLights;
     BSRenderPass* pNext;

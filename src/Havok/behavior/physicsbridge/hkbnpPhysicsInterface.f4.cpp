@@ -855,7 +855,7 @@ public:
 struct hknpClosestPointsQuery : hknpCollisionQuery {
   hknpSphereShape *m_shape;
   float m_maxDistance;
-  void *m_body;
+  hknpBody* m_body;
   hknpClosestPointsQuery() : m_shape(0), m_maxDistance(0), m_body(0) {}
 };
 class hknpThreadSafetyCheck {
@@ -1021,16 +1021,18 @@ struct hknpThreadSafetyCheck
     };
 };
 
+class hkpConstraintData;
+class hkpConstraintAtom;
 struct hknpConstraint
 {
     unsigned int m_bodyIdA;
     unsigned int m_bodyIdB;
-    void* m_data;
+    hkpConstraintData* m_data;
     hknpConstraintId m_id;
     unsigned short m_immediateId;
     unsigned char m_flags;
     unsigned char m_type;
-    const void* m_atoms;
+    const hkpConstraintAtom* m_atoms;
     unsigned short m_sizeOfAtoms;
     unsigned short m_sizeOfSchemas;
     unsigned char m_numSolverResults;

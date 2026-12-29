@@ -336,16 +336,17 @@ bool CombatAreaShape::CheckLocation(const NiPoint3& arLocation, float afBufferRa
 namespace ns_CombatAreaShape_CheckLocation_BGSWorldLocation {
 // CombatAreaShape::CheckLocation  // src: PDB 1.10.155
 // Minimal declaration of the argument's layout; only the space pointer is read.
+class TESForm;
 struct BGSWorldLocation {
     char m_pad0[0x10];
-    void* pSpace;  // +0x10
+    TESForm* pSpace;  // +0x10
 };
 
 // CombatAreaShape  // src: RTTI
 struct CombatAreaShape {
     void** m_vtable;                    // +0x00
     char m_pad[0xd0 - sizeof(void**)];
-    void* pSpace;                       // +0xd0
+    TESForm* pSpace;                       // +0xd0
 };
 
 typedef bool (*CheckLocationFn)(CombatAreaShape*, const BGSWorldLocation*, float);
@@ -1028,12 +1029,13 @@ namespace ns_CombatAreaHoldPosition_dtor {
 
 struct CombatAreaHoldPosition;
 
+class CombatController;
 struct CombatAreaHoldPosition
 {
     ~CombatAreaHoldPosition();
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* pCombatController; // +0x10
+    CombatController* pCombatController; // +0x10
     uint8_t pad18[0xd0];
     void* HoldAreaArray_pBuffer; // +0xe8
     uint8_t padf0[0x8];
@@ -2969,11 +2971,12 @@ struct HandleRefObject {        // src: PDB 1.10.155
     volatile long m_uiRefCount;
 };
 
+class CombatController;
 struct Actor {                  // src: PDB 1.10.155
     char pad0[0x20];
     HandleRefObject refObject;
     char pad1[0x2F8];
-    void* pCombatController;
+    CombatController* pCombatController;
 };
 
 struct NiPointerActor {         // src: PDB 1.10.155

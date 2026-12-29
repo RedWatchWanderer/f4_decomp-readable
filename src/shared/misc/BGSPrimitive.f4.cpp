@@ -135,11 +135,12 @@ struct ContextGuard {
 };
 
 
+class BSFadeNode;
 struct BGSPrimitive {
     void** vtable;
     uint32_t eType;
     NiPoint3 Radii;
-    void* spNode;
+    BSFadeNode* spNode;
 
     BGSPrimitive() : spNode(0) {}
 };

@@ -14,6 +14,7 @@ extern "C" char BSModifyOnceModifier_vftable[];
 extern "C" void hkbNode_ctor_hkbNodeType(void* self, uint32_t uArg);
 
 // The modifier that runs its change only once.  src: RTTI (BSModifyOnceModifier)
+class hkbModifier;
 struct BSModifyOnceModifier {
     void* m_pVTable;          // +0x00
     uint8_t m_pad08[0x28];
@@ -21,9 +22,9 @@ struct BSModifyOnceModifier {
     uint8_t m_pad38[0x18];
     uint8_t m_ucField50;      // +0x50
     uint8_t m_pad51[0x0f];
-    void* m_pField60;         // +0x60
+    hkbModifier* m_pField60;         // +0x60
     uint8_t m_pad68[0x08];
-    void* m_pField70;         // +0x70
+    hkbModifier* m_pField70;         // +0x70
 };
 
 // Initialises the modifier.  src: RTTI (BSModifyOnceModifier)
@@ -200,12 +201,13 @@ struct hkbNodeInfo {
   void setHasActivateBeenCalled() throw() { m_flags.orWith(FLAG_HAS_ACTIVATE_BEEN_CALLED); }
 };
 
+class hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject {
 public:
   virtual void collectBindables(void *);
   virtual hkBool32 copyVariablesToMembers(hkbSyncVariableSetup &syncVariableSetup, hkbBehaviorGraph &rootBehavior, bool reverse);
   virtual void copyVariableToEnable(hkbSyncVariableSetup &, hkbBehaviorGraph &);
-  void *m_variableBindingSet;
+  hkbVariableBindingSet* m_variableBindingSet;
   hkArray<hkbBindable *> m_cachedBindables;
   hkBool m_areBindablesCached, m_hasEnableChanged;
 };
@@ -331,12 +333,13 @@ struct hkbNodeInfo {
   void setHasActivateBeenCalled() throw() { m_flags.orWith(FLAG_HAS_ACTIVATE_BEEN_CALLED); }
 };
 
+class hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject {
 public:
   virtual void collectBindables(void *);
   virtual hkBool32 copyVariablesToMembers(hkbSyncVariableSetup &syncVariableSetup, hkbBehaviorGraph &rootBehavior, bool reverse);
   virtual void copyVariableToEnable(hkbSyncVariableSetup &, hkbBehaviorGraph &);
-  void *m_variableBindingSet;
+  hkbVariableBindingSet* m_variableBindingSet;
   hkArray<hkbBindable *> m_cachedBindables;
   hkBool m_areBindablesCached, m_hasEnableChanged;
 };

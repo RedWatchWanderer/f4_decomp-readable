@@ -4400,10 +4400,11 @@ scan:
 
 // @f4 0x1403342e0
 namespace ns_BGSObjectInstanceExtra_ForEachModIndexData_lambda_aed367fd {
+class TESFileArray;
 struct TESForm
 {
     void* methods;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
 
     bool IsExcluded() const { return (static_cast<uint8_t>(flags >> 7) & 1) != 0; }

@@ -316,9 +316,10 @@ struct MiddleHighProcessData {
     BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount> spStanceData;
 };
 
+class MiddleLowProcessData;
 class AIProcess {
 public:
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
 
     bool GetStanceData(BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>& arOutData) const;
@@ -923,6 +924,7 @@ struct ProcessSubGraphs
 };
 
 // src: PC_PDB_2019 (MiddleHighProcessData)
+class TESIdleForm;
 struct MiddleHighProcessData
 {
     char cData000[0xdc];
@@ -932,7 +934,7 @@ struct MiddleHighProcessData
     char cData2C0[0xe4];
     BSPointerHandle<TESObjectREFR> hOccupiedFurniture;  // 0x3a4
     char cData3A8[0x18];
-    void* pFurnitureData;                               // 0x3c0
+    TESIdleForm* pFurnitureData;                               // 0x3c0
     char cData3C8[0x50];
     int iFurnitureEntry;                                // 0x418
     float fFurnitureAngle;                              // 0x41c
@@ -1282,13 +1284,14 @@ public:
 typedef BSPointerHandle<TESObjectREFR> RefHandle;
 
 // The package an actor is running and the reference it is aimed at.
+class ActorPackageData;
 struct ActorPackage
 {
     void SetTarget(RefHandle ahTarget) { hTarget = ahTarget; }
 
     uint64_t uiPackageLock;  // +0x00
     TESPackage* pPackage;    // +0x08
-    void* pPackageData;      // +0x10
+    ActorPackageData* pPackageData;      // +0x10
     RefHandle hTarget;       // +0x18
     int32_t iCurrentProcedureIndex;  // +0x1c
     float fPackageStartTime;         // +0x20
@@ -1312,6 +1315,11 @@ struct MiddleHighProcessData
     unsigned int uiReservedMarkerIndex;     // +0x46c
 };
 
+class MiddleLowProcessData;
+class HighProcessData;
+class CachedValues;
+class ObjectstoAcquire;
+class TESBoundObject;
 class AIProcess
 {
 public:
@@ -1326,25 +1334,25 @@ public:
 
     void SetTarget_MiddleHigh(Actor* apActor, RefHandle ahRef);
 
-    void* pMiddleLow;                    // +0x00
+    MiddleLowProcessData* pMiddleLow;                    // +0x00
     MiddleHighProcessData* pMiddleHigh;  // +0x08
-    void* pHigh;                         // +0x10
+    HighProcessData* pHigh;                         // +0x10
     ActorPackage CurrentPackage;         // +0x18
     float fHourLastProcessed;            // +0x48
     float fTimeAdjustmentsMade;          // +0x4c
     unsigned int iDateLastProcessed;     // +0x50
-    void* pCachedValues;                 // +0x58
+    CachedValues* pCachedValues;                 // +0x58
     int iNumberItemsActivate;            // +0x60
-    void* pObjectListItem;               // +0x68 ObjectList
+    ObjectstoAcquire* pObjectListItem;               // +0x68 ObjectList
     void* pObjectListNext;
-    void* pGenericLocationsItem;         // +0x78 GenericLocationsList
+    TESObjectREFR* pGenericLocationsItem;         // +0x78 GenericLocationsList
     void* pGenericLocationsNext;
-    void* pAcquireObject;                // +0x88
-    void* pSavedAcquireObject;           // +0x90
+    ObjectstoAcquire* pAcquireObject;                // +0x88
+    ObjectstoAcquire* pSavedAcquireObject;           // +0x90
     float fEssentialDownTimer;           // +0x98
     float fDeathTime;                    // +0x9c
     float fTrackedDamage;                // +0xa0
-    void* pItemBeingUsed;                // +0xa8
+    TESBoundObject* pItemBeingUsed;                // +0xa8
     float fCombatDelayTimerStart;        // +0xb0 fCombatDelayTimer
     float fCombatDelayTimerDuration;     // +0xb4
     RefHandle hFollowTarget;             // +0xb8
@@ -1919,11 +1927,12 @@ struct MiddleHighProcessData {
     BSTArray<SubGraphIdleRootData> subGraphIdleManagerRoots;
 };
 
+class MiddleLowProcessData;
 class AIProcess {
 public:
     bool GetSubGraphIdleManagerRoots(bool abForFirst, BSScrapArray<BSFixedString>& arBehaviorRootA) const;
 
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
 };
 
@@ -2023,12 +2032,13 @@ struct MiddleHighProcessData {
     BSTArray<SubGraphIdleRootData> subGraphIdleManagerRoots;
 };
 
+class MiddleLowProcessData;
 class AIProcess {
 public:
     bool GetSubGraphRootData(bool abOnlyCollectActiveRoots, BSScrapArray<BGSBehaviorRootData>& arBehaviorRootA,
                              bool abAllowReleasedRoots) const;
 
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
 };
 
@@ -2098,12 +2108,13 @@ struct MiddleHighProcessData {
     uint32_t rootDataCount;        // +0x278
 };
 
+class MiddleLowProcessData;
 class AIProcess {
 public:
     bool GetActiveButReleasedRootData(
         BSTObjectArena<BGSBehaviorRootData, BSTObjectArenaScrapAlloc, 32>& arBehaviorRootA) const;
 
-    void* pMiddleLow;                   // +0x00
+    MiddleLowProcessData* pMiddleLow;                   // +0x00
     MiddleHighProcessData* pMiddleHigh;  // +0x08
 };
 
@@ -2401,9 +2412,10 @@ struct MiddleHighProcessData {
     SubgraphIdentifier CurrentFurnitureSubgraphID;
     unsigned iCurrentFurnitureMarkerId;
 };
+class MiddleLowProcessData;
 class AIProcess {
 public:
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
     char packageState[0xb0];
     RefHandle hGenericLocation;
@@ -2837,13 +2849,14 @@ extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;   // PlayerCam
 
 class MiddleHighProcessData;
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
     void ClearKnockState(Actor& arActor, bool aQueryMobilityForKnockState);
     BSFaceGenAnimationData* GetFaceAnimationData(Actor& arActor);
 
-    void* pMiddleLow;                    // 00
+    MiddleLowProcessData* pMiddleLow;                    // 00
     MiddleHighProcessData* pMiddleHigh;  // 08
 };
 
@@ -3020,9 +3033,10 @@ public:
   BSTSmartPointer<QueuedFile, BSTSmartPointerGamebryoRefCount> spBodyPartPreload;
 };
 
+class MiddleLowProcessData;
 class AIProcess {
 public:
-  void *pMiddleLow;
+  MiddleLowProcessData* pMiddleLow;
   MiddleHighProcessData *pMiddleHigh;
   void QueueBodyPartData(const Actor &arActor, IO_TASK_PRIORITY aePriority);
 };
@@ -3660,13 +3674,14 @@ enum ENUM_FORM_ID {
     FORM_TYPE_ACHR = 0x41
 };
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
     ENUM_FORM_ID GetFormType() const { return static_cast<ENUM_FORM_ID>(cFormType); }
 
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     uint32_t iFormFlags;                  // +0x10
     uint32_t iFormID;                     // +0x14
     uint16_t sInGameFormFlags;            // +0x18
@@ -3681,6 +3696,10 @@ public:
     bool CanSleepOn();
 };
 
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     bool IsFurniture() const;
@@ -3703,14 +3722,14 @@ public:
     void* pUnknown0A0;
     void* pUnknown0A8;
     void* pUnknown0B0;
-    void* pUnknown0B8;
+    TESObjectCELL* pUnknown0B8;
     float Angle[4];                       // +0xc0, data.Angle (NiPoint3A)
     float Location[4];                    // +0xd0, data.Location (NiPoint3A)
     TESBoundObject* pObjectReference;     // +0xe0, data.pObjectReference
     void* pUnknown0E8;
-    void* pUnknown0F0;
-    void* pUnknown0F8;
-    void* pUnknown100;
+    LOADED_REF_DATA* pUnknown0F0;
+    BGSInventoryList* pUnknown0F8;
+    ExtraDataList* pUnknown100;
     void* pUnknown108;
 };
 
@@ -3749,15 +3768,18 @@ struct UnknownBlock100 {
     void* pUnknownF8;
 };
 
+class TESRace;
+class Perks;
+class BipedAnim;
 class Actor : public TESObjectREFR {
 public:
     bool IsAMount() const { return (uiFlags & 2) != 0; }
 
     UnknownBlock100 Unknown110[3];
-    void* pUnknown410;
-    void* pUnknown418;
-    void* pUnknown420;
-    void* pUnknown428;
+    TESForm* pUnknown410;
+    TESRace* pUnknown418;
+    Perks* pUnknown420;
+    BipedAnim* pUnknown428;
     uint32_t AddingToOrRemovingFromScene;    // +0x430
     uint32_t uiUnknown434;
     uint32_t uiUnknown438;
@@ -3770,6 +3792,7 @@ inline Actor* AsActor(TESObjectREFR* pRef)
     return pRef->GetFormType() == FORM_TYPE_ACHR ? static_cast<Actor*>(pRef) : nullptr;
 }
 
+class IAnimationStanceData;
 class MiddleHighProcessData {
 public:
     UnknownBlock100 Unknown000[3];
@@ -3783,7 +3806,7 @@ public:
     void* pUnknown338;
     void* pUnknown340;
     void* pUnknown348;
-    void* pUnknown350;
+    IAnimationStanceData* pUnknown350;
     void* pUnknown358;
     void* pUnknown360;
     void* pUnknown368;
@@ -3798,6 +3821,7 @@ public:
     ObjectRefHandle hOccupiedFurniture;   // +0x3a8
 };
 
+class MiddleLowProcessData;
 class AIProcess {
 public:
     bool GetIsFurnitureForSleeping(bool bCheckOccupied) const;
@@ -3805,7 +3829,7 @@ public:
     ObjectRefHandle GetOccupiedFurniture() const { return pMiddleHigh ? pMiddleHigh->hOccupiedFurniture : BSUntypedPointerHandle_21_5_hNull; }
     ObjectRefHandle GetCurrentFurniture() const { return pMiddleHigh ? pMiddleHigh->hCurrentFurniture : BSUntypedPointerHandle_21_5_hNull; }
 
-    void* pMiddleLow;                     // +0x00
+    MiddleLowProcessData* pMiddleLow;                     // +0x00
     MiddleHighProcessData* pMiddleHigh;   // +0x08
 };
 
@@ -3865,6 +3889,7 @@ public:
     bool CanSitOn();
 };
 
+class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     bool IsFurniture() const;
@@ -3887,7 +3912,7 @@ public:
     void* pUnknown0A0;
     void* pUnknown0A8;
     void* pUnknown0B0;
-    void* pUnknown0B8;
+    TESObjectCELL* pUnknown0B8;
     float Angle[4];                       // +0xc0, data.Angle (NiPoint3A)
     float Location[4];                    // +0xd0, data.Location (NiPoint3A)
     TESBoundObject* pObjectReference;     // +0xe0, data.pObjectReference
@@ -3928,6 +3953,7 @@ struct UnknownBlock100 {
     void* pUnknownF8;
 };
 
+class IAnimationStanceData;
 class MiddleHighProcessData {
 public:
     UnknownBlock100 Unknown000[3];
@@ -3941,7 +3967,7 @@ public:
     void* pUnknown338;
     void* pUnknown340;
     void* pUnknown348;
-    void* pUnknown350;
+    IAnimationStanceData* pUnknown350;
     void* pUnknown358;
     void* pUnknown360;
     void* pUnknown368;
@@ -3956,6 +3982,7 @@ public:
     ObjectRefHandle hOccupiedFurniture;   // +0x3a8
 };
 
+class MiddleLowProcessData;
 class AIProcess {
 public:
     bool GetIsFurnitureForSitting(bool bCheckOccupied) const;
@@ -3963,7 +3990,7 @@ public:
     ObjectRefHandle GetOccupiedFurniture() const { return pMiddleHigh ? pMiddleHigh->hOccupiedFurniture : BSUntypedPointerHandle_21_5_hNull; }
     ObjectRefHandle GetCurrentFurniture() const { return pMiddleHigh ? pMiddleHigh->hCurrentFurniture : BSUntypedPointerHandle_21_5_hNull; }
 
-    void* pMiddleLow;                     // +0x00
+    MiddleLowProcessData* pMiddleLow;                     // +0x00
     MiddleHighProcessData* pMiddleHigh;   // +0x08
 };
 
@@ -5519,17 +5546,19 @@ extern Actor* pPlayer_2;
 extern bool bAllowShadowcasterNPCLights_uValue_str;
 extern float appTimer_fDelta;
 
+class TESIdleForm;
 struct MiddleHighProcessData {
     char pad0[0x3c0];
-    void* torchBlocker;
+    TESIdleForm* torchBlocker;
     char pad3c8[0x7c];
     float torchTimer;
 };
+class MiddleLowProcessData;
 class AIProcess {
 public:
     void ComputeShouldUseTorch(Actor* apActor);
     BGSObjectInstance GetEquippedItem(const BGSEquipSlot*) const;
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
 };
 
@@ -6225,6 +6254,7 @@ public:
 
 
 
+class TESFileArray;
 class TESObjectREFR {
 public:
     enum { kActor = 0x41 };
@@ -6252,7 +6282,7 @@ protected:
     };
 
     const Dispatch* dispatch;
-    const void* sourceFiles;
+    const TESFileArray* sourceFiles;
     unsigned int : 5;
     unsigned int deleted : 1;
     unsigned int : 5;
@@ -6531,6 +6561,8 @@ extern "C" void BSSimpleList_TESObjectREFR_RemoveAll(BSSimpleList<TESObjectREFR*
 Owner* ReleaseOwner(Owner*, unsigned int);
 void SetByteBitAtDEMask20(unsigned char*, bool);
 
+class MiddleLowProcessData;
+class HighProcessData;
 class AIProcess {
 public:
     bool CheckforNewPackage(Actor*, bool);
@@ -6580,9 +6612,9 @@ private:
     void ProcessCustom(Actor*, bool, bool, float);
     void ProcessMovementBlocked(Actor*);
 
-    void* middleLow;
+    MiddleLowProcessData* middleLow;
     MiddleHighProcessData* middleHigh;
-    void* high;
+    HighProcessData* high;
     ActorPackage currentPackage;
     char packageData[8];
     BSSimpleList<ObjectstoAcquire*> objectsToAcquire;
@@ -10140,12 +10172,15 @@ public:
 
 // An equipped item: the object, its instance data, the slot and the equip index.  src: PC_PDB_2019 (struct name).
 // Reasoned layout.
+class TBO_InstanceData;
+class BGSEquipSlot;
+class EquippedItemData;
 struct EquippedItem {
     TESForm* pObject;
-    void* pInstanceData;
-    const void* pEquipSlot;
+    TBO_InstanceData* pInstanceData;
+    const BGSEquipSlot* pEquipSlot;
     unsigned int uiEquipIndex;   // +0x18
-    void* pData;
+    EquippedItemData* pData;
 };
 
 
@@ -10229,12 +10264,15 @@ public:
 
 // An equipped item: the object, its instance data, the slot and the equip index.  src: PC_PDB_2019 (struct name).
 // Reasoned layout.
+class TBO_InstanceData;
+class BGSEquipSlot;
+class EquippedItemData;
 struct EquippedItem {
     TESForm* pObject;
-    void* pInstanceData;
-    const void* pEquipSlot;
+    TBO_InstanceData* pInstanceData;
+    const BGSEquipSlot* pEquipSlot;
     unsigned int uiEquipIndex;   // +0x18
-    void* pData;
+    EquippedItemData* pData;
 };
 
 
@@ -10586,13 +10624,14 @@ struct ReleaseMuzzleFlashFunctor
     }
 };
 
+class MiddleLowProcessData;
 class AIProcess
 {
 public:
     template <class F>
     BSContainer::ForEachResult ForEachEquippedItem(unsigned char aeFormType, const F& arFunctor) const;
 
-    void* pMiddleLow;                       // 00
+    MiddleLowProcessData* pMiddleLow;                       // 00
     MiddleHighProcessData* pMiddleHigh;     // 08
 };
 
@@ -10697,12 +10736,15 @@ public:
 
 // An equipped item: the object, its instance data, the slot and the equip index.  src: PC_PDB_2019 (struct name).
 // Reasoned layout.
+class TBO_InstanceData;
+class BGSEquipSlot;
+class EquippedItemData;
 struct EquippedItem {
     TESForm* pObject;
-    void* pInstanceData;
-    const void* pEquipSlot;
+    TBO_InstanceData* pInstanceData;
+    const BGSEquipSlot* pEquipSlot;
     unsigned int uiEquipIndex;   // +0x18
-    void* pData;
+    EquippedItemData* pData;
 };
 
 

@@ -64,6 +64,7 @@ public:
     char solverData[12];
     hkSimdFloat32 damping;
 };
+class bhkTrapListener;
 class bhkWorld : public NiObject {
 public:
     hkRefPtr<hkReferencedObject> spTaskQueue;
@@ -77,7 +78,7 @@ public:
     hkRefPtr<hclBSWorld> spClothWorld;
     char *pClothStepBuffer;
     int iClothStepBufferSize, eAdditionMode;
-    void *pTrapListener;
+    bhkTrapListener* pTrapListener;
     float fOriginalTau, fOriginalDamping;
     bool bGlobalWindActivated, bAdded, bEnabled;
     bhkWorld(const hknpWorldCinfo &arhknpWInfo);

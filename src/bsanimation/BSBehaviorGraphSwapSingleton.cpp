@@ -5585,12 +5585,13 @@ void LocalBehaviorGraphSwapData::BehaviorGraphSwapData_Clear()
 // @f4 0x1416fa970
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_ClearFront {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
+class ScrapHeap;
 class BSTObjectArenaScrapAlloc {
 public:
     // BSTObjectArenaScrapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)
     void BSTObjectArenaScrapAlloc_Deallocate(void* block);
 
-    void* heap;  // src: reasoned (8 bytes before the arena's fields)
+    ScrapHeap* heap;  // src: reasoned (8 bytes before the arena's fields)
 };
 
 // A stand-in for uint (4 bytes, read from the page size).  src: reasoned

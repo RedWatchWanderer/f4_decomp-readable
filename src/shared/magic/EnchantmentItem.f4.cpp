@@ -15,13 +15,15 @@ class TESFullName {public: virtual ~TESFullName(); void* name;};
 class BGSKeyword;
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {BGSKeyword** pKeywordsA;unsigned int uiNumKeywords;};
 struct EffectArray : BSTArrayHeapAllocator, BSTArrayBase {};
+class EffectSetting;
+class QueuedFile;
 class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordForm
 {
     EffectArray listOfEffects;
     int iHostileCount;
-    void* pAVEffectSetting;
+    EffectSetting* pAVEffectSetting;
     unsigned int uiPreloadCount;
-    void* spPreloadedItem;
+    QueuedFile* spPreloadedItem;
 public:
     class Data {public: int iCostOverride;unsigned int iFlags;Data() : iCostOverride(-1) {}};
     MagicItem();

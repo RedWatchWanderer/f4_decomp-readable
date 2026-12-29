@@ -90,11 +90,12 @@ extern const float NiInterpController_INVALID_TIME;
 class NiObjectNET;
 
 // src: PC_PDB_2019 (NiUpdateData)
+class NiCamera;
 class NiUpdateData
 {
 public:
     float fTime;                 // 00
-    void* pCamera;               // 08
+    NiCamera* pCamera;               // 08
     unsigned int Flags;          // 10
     unsigned int RenderObjects;  // 14
     unsigned int FadeNodeDepth;  // 18

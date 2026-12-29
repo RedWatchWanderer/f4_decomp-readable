@@ -57,6 +57,11 @@ public:
     uint8_t unk00[0x20];
 };
 
+class NiTexture;
+class TESBoundObject;
+class TESEffectShader;
+class BSEffectShaderData;
+class NiAVObject;
 class ShaderReferenceEffect : public EffectBase_ReferenceEffect_ctor {
 public:
     ShaderReferenceEffect();
@@ -68,13 +73,13 @@ public:
     PtrArray array98;                   // +0x98
     PtrArray arrayB0;                   // +0xb0
     IdPair ids;
-    void* spTextureShaderTexture_m_pObject;
-    void* spTextureBlockOutTexture_m_pObject;
-    void* spTexturePaletteTexture_m_pObject;
-    void* pWornObject;
-    void* pEffectData;
-    void* pEffectShaderData;
-    void* spLastRootNode_m_pObject;
+    NiTexture* spTextureShaderTexture_m_pObject;
+    NiTexture* spTextureBlockOutTexture_m_pObject;
+    NiTexture* spTexturePaletteTexture_m_pObject;
+    TESBoundObject* pWornObject;
+    TESEffectShader* pEffectData;
+    BSEffectShaderData* pEffectShaderData;
+    NiAVObject* spLastRootNode_m_pObject;
     TailData tail;                      // +0x108
 };
 
@@ -557,6 +562,7 @@ public:
 };
 
 // A temporary effect attached to a reference.  src: RTTI (ReferenceEffect)
+class ReferenceEffectController;
 class ReferenceEffect : public NiObject {
 public:
     virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry();
@@ -582,7 +588,7 @@ public:
     float fAge;  // +0x20
     bool bInitialized;  // +0x24
     uint32_t uiEffectID;  // +0x28
-    void* pController;  // +0x30
+    ReferenceEffectController* pController;  // +0x30
     BSPointerHandle<TESObjectREFR> hTarget;  // +0x38
     BSPointerHandle<TESObjectREFR> hAimAtTarget;  // +0x3c
     bool bFinished;  // +0x40
@@ -1068,6 +1074,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 
 
 class TESObjectREFR;
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
@@ -1211,7 +1218,7 @@ public:
   virtual void Unk8a();
   virtual NiAVObject *Get3D() const;
   virtual NiAVObject *Get3D(bool abFirstPerson) const;
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags;
   unsigned formID;
   char formState[8];
@@ -1507,6 +1514,7 @@ class BSMagicShaderParticles {
     unsigned char particleState[0x20];
 };
 
+class TESBoundObject;
 class ShaderReferenceEffect : public ReferenceEffect {
 public:
     virtual bool GetStackableMatch(BSTempEffect* effect) const;
@@ -1529,7 +1537,7 @@ private:
     NiPointer<NiTexture> fillTexture;
     NiPointer<NiTexture> particleTexture;
     NiPointer<NiTexture> holesTexture;
-    void* textureState;
+    TESBoundObject* textureState;
     TESEffectShader* effectShader;
     BSEffectShaderData* effectShaderData;
     NiPointer<NiAVObject> attachRoot;
@@ -1716,6 +1724,7 @@ public:
 };
 
 class TESObjectREFR;
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
@@ -1858,7 +1867,7 @@ public:
   virtual void Unk89();
   virtual void Unk8a();
   virtual NiAVObject *Get3D(bool abFirstPerson) const;
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags;
   unsigned formID;
   char formState[8];

@@ -122,6 +122,7 @@ struct hkRelArrayVertices {
     }
 };
 
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -129,7 +130,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 
     __forceinline const class hknpConvexShape* asConvexShape() const
     {
@@ -879,13 +880,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery {
     hkFloat32 m_accuracy;                     // 0x68
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;                   // 0x00
     const class hknpShape* m_rootShape;       // 0x08
     const class hknpShape* m_parentShape;     // 0x10
     hknpShapeKeyPath m_shapeKeyPath;          // 0x18
     const hkTransformf* m_shapeToWorld;       // 0x20
-    const void* m_scalingInternals;           // 0x28
+    const hknpShapeKeyMask* m_scalingInternals;           // 0x28
     hkFloat32 m_scaledRadius;                 // 0x30
     hkBool32 m_isScaled;                      // 0x34
     hkUint64 m_pad38;                         // 0x38
@@ -2354,9 +2356,10 @@ public:
 	};
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
 	void* Allocate(unsigned int auiSize) const;
-	void* pArena;
+	ScrapHeap* pArena;
 };
 
 template <class Key, class Value, class EntryT, class Alloc, int Size, int Unk>
@@ -2898,8 +2901,9 @@ struct hknpQueryFilterData {
     uint64_t m_userData;
 };
 
+class hknpCollisionFilter;
 struct hknpCollisionQuery {
-    void* m_filter;
+    hknpCollisionFilter* m_filter;
     hknpQueryFilterData m_filterData;
     uint8_t m_levelOfDetail;
     uint8_t unk19[7];
@@ -6501,6 +6505,9 @@ namespace ns_hknpShapeInstance_getShapeTag {
 // NiMultiTargetTransformController is named by the game's RTTI. The shared
 // headers do not define it yet, so only the layout this function reads is
 // declared here, with the fields named by their offsets.
+class NiObjectNET;
+class NiTimeController;
+class NiBlendTransformInterpolator;
 class NiMultiTargetTransformController {
 public:
     void* vtable;          // 0x00
@@ -6511,9 +6518,9 @@ public:
     void* unk20;           // 0x20
     void* unk28;           // 0x28
     void* unk30;           // 0x30
-    void* m_pkTarget;           // 0x38
-    void* m_spNext_m_pObject;           // 0x40
-    void* m_pkBlendInterps;           // 0x48
+    NiObjectNET* m_pkTarget;           // 0x38
+    NiTimeController* m_spNext_m_pObject;           // 0x40
+    NiBlendTransformInterpolator* m_pkBlendInterps;           // 0x48
     void* m_ppkTargets;           // 0x50
     unsigned short m_usNumInterps;  // 0x58
 
@@ -6737,11 +6744,12 @@ public:
     __m128 m_earlyOut;
 };
 
+class hknpCollisionResult;
 class hknpAllHitsCollector : public hknpCollisionQueryCollector {
 public:
     virtual void reset();
 
-    void* m_hitsData;
+    hknpCollisionResult* m_hitsData;
     int m_hitsSize;
     int m_hitsCapacityAndFlags;
 };

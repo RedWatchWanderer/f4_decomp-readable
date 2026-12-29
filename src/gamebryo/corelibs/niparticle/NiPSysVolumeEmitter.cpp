@@ -111,10 +111,11 @@ namespace ns_NiPSysVolumeEmitter_IsEqual {
 // NiPSysVolumeEmitter::IsEqual (vtable slot 31): equal when the base emitter
 // data matches and both either have or lack an emitter object.
 
+class NiAVObject;
 struct NiPSysVolumeEmitter
 {
 	char pad00[0x70];
-	void* emitterObj;  // +0x70
+	NiAVObject* emitterObj;  // +0x70
 };
 
 bool NiPSysEmitter_IsEqual(NiPSysVolumeEmitter* self, NiPSysVolumeEmitter* other);

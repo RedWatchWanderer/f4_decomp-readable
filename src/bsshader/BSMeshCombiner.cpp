@@ -220,12 +220,14 @@ public:
     virtual BSTriShape* IsTriShape();
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class BSTriShape : public NiAVObject
 {
 public:
     BSFixedString kName;
-    void* pControllers;
-    void* pExtraData;
+    NiTimeController* pControllers;
+    NiExtraDataContainer* pExtraData;
     uint64_t m_pkParent;
     void* pParent;
     uint64_t unk38;
@@ -590,8 +592,9 @@ void Tree::BSTBTreePolicy_ClearNode_MeshOffsetsEntry(Node*& nodeRef, void* scrat
 
 // @f4 0x14283ede0
 namespace ns_BSTBTreePolicy_InsertEntry_ushort_MeshOffsetsEntry_BSTObjectArenaScrapAlloc {
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* arena;
+    ScrapHeap* arena;
 };
 struct MeshOffsetsEntry {
     const void *key;

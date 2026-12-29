@@ -62,11 +62,13 @@ struct EquippedItemData
     EquippedSubData* pSubData;
 };
 
+class TBO_InstanceData;
+class BGSEquipSlot;
 struct EquippedItem
 {
     TESForm* pForm;
-    void* pInstanceData;
-    void* pEquipSlot;
+    TBO_InstanceData* pInstanceData;
+    BGSEquipSlot* pEquipSlot;
     void* pStackData;
     EquippedItemData* pData;
 };

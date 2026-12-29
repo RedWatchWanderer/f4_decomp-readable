@@ -274,6 +274,9 @@ struct ActorLoadState : ActorState {
   bool IsFlying() const { return nFlyState != 0 && nFlyState != 5; }
 };
 // The load override and its primary virtual calls require the extended actor table.
+class TESPackage;
+class TESFaction;
+class CastPowerItem;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorLoadState {
 public:
   virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
@@ -489,9 +492,9 @@ public:
   ActorMover *pActorMover;
   BGSKeyword *pSpeakingAnimArchType;
   BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> spMovementController;
-  void *pInitialPackage;
+  TESPackage* pInitialPackage;
   CombatController *pCombatController;
-  void *pVendorFaction;
+  TESFaction* pVendorFaction;
   ActorValueStorage AVStorage;
   BGSDialogueBranch *pExclusiveBranch;
   ACTOR_CRITICAL_STAGE eCriticalStage;
@@ -511,7 +514,7 @@ public:
   AddedSpellArray AddedSpellsA;
   void *pMagicCastersA[4];
   MagicItem *pSelectedSpell[4];
-  void *pCastPowerItems;
+  CastPowerItem* pCastPowerItems;
   TESForm *pSelectedPower;
   TESRace *pRace;
   Perks *pPerks;

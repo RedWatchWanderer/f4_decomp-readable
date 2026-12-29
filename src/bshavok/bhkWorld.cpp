@@ -2474,7 +2474,7 @@ struct hknpWorldCinfo {
   hkAabb m_broadPhaseAabb;
   hkRefPtr<hknpBSBroadPhaseConfig> m_broadPhaseConfig;
   hkRefPtr<hkReferencedObject> m_collisionFilter;
-  void *m_shapeTagCodec;
+  hknpShapeTagCodec* m_shapeTagCodec;
   float m_collisionTolerance, m_relativeCollisionAccuracy;
   hkBool m_enableWeldingForDefaultObjects, m_enableWeldingForCriticalObjects;
   char solverSettings[42];
@@ -6579,9 +6579,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryRouter_alignedFree(void* heap, void* p);
 
+class hkMemoryAllocator;
 struct hkMemoryRouter {
     uint64_t unk00[11];
-    void* m_heap;
+    hkMemoryAllocator* m_heap;
 };
 
 void hkAlignedDeallocate_BSTLocklessQueue_PtrMultiProdCons(void* p) {

@@ -481,10 +481,11 @@ template <class T, unsigned N> struct FactoryManager {
 };
 extern FactoryManager<ExecStateCreator, 256> &BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern BSFixedString BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
+class BGSProcedureUseIdleMarkerExecState;
 struct BGSProcedurePatrolExecState {
   char treeState[0x10];
   PatrolActorPackageData *pPatrolData;
-  void *pIdleMarkerState;
+  BGSProcedureUseIdleMarkerExecState* pIdleMarkerState;
   BGSProcedureSitSleepExecState *pSitSleepState;
   IAITarget furniture;
   char travelState[0x32];
@@ -796,10 +797,11 @@ struct Actor {
 };
 
 // src: PDB 1.10.155
+class TESObjectCELL;
 struct TESObjectREFR {
     void** vtable;                  // 0x00
     char pad0[0xb8 - 8];
-    void* pParentCell;              // 0xb8
+    TESObjectCELL* pParentCell;              // 0xb8
     char pad1[0xd0 - 0xc0];
     struct NiPoint3 { float x, y, z; } Location;  // 0xd0
 };
@@ -1164,11 +1166,12 @@ public:
     void* parentState;
 };
 
+class BSActorPathingMessageQueue;
 class BGSProcedurePatrolExecState : public IProcedureTreeExecState {
 public:
     PatrolActorPackageData* patrolData;
     std::aligned_storage<0x58, 8>::type patrolState;
-    void* buildQueue;
+    BSActorPathingMessageQueue* buildQueue;
 };
 
 class BGSProcessParams {
@@ -2261,10 +2264,11 @@ extern "C" BSScrapArrayAllocator* BSScrapArray_BSPathingLocation_ctor(BSScrapArr
 // @f4 0x1406f16b0
 namespace ns_BSTArray_BSPathingLocation_BSScrapArrayAllocator_ctor {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void* storage;
     uint32_t capacity;
 };

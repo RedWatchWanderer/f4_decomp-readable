@@ -2747,10 +2747,11 @@ class CombatBehaviorThread;
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
+class CombatCoverLocation;
 class CombatBehaviorContextSearch
 {
 public:
-    void* pVtable;   // 0x00
+    CombatCoverLocation* pVtable;   // 0x00
 };
 
 template <unsigned int N>
@@ -2928,10 +2929,11 @@ class CombatBehaviorThread;
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
+class CombatCoverLocation;
 class CombatBehaviorContextSearch
 {
 public:
-    void* pVtable;   // 0x00
+    CombatCoverLocation* pVtable;   // 0x00
 };
 
 template <unsigned int N>
@@ -3438,6 +3440,11 @@ public:
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
 // A behavior that takes cover while searching.  src: RTTI (name); layout src: reasoned
+class CombatPath;
+class CombatCoverSearch;
+class CombatCoverSearchResult;
+class CombatCoverLocation;
+class CombatAimController;
 class CombatBehaviorSearchTakeCover {
 public:
     CombatBehaviorSearchTakeCover() : first(0), second(0), third(0), fourth(0), fifth(0), startTime(-FLT_MAX), endTime(-FLT_MAX) {}
@@ -3448,11 +3455,11 @@ public:
 
     }
 
-    void* first;
-    void* second;
-    void* third;
-    void* fourth;
-    void* fifth;
+    CombatPath* first;
+    CombatCoverSearch* second;
+    CombatCoverSearchResult* third;
+    CombatCoverLocation* fourth;
+    CombatAimController* fifth;
     float startTime;
     float endTime;
 };
@@ -10097,19 +10104,21 @@ struct CombatNavmeshSearch : AStarSearchBase  // src: PDB 1.10.155
 };
 
 
+class BSPathingLOSGridMap;
+class BSPathingLOSMap;
 struct CombatPathingGoalPolicySearchWander : CombatPathingGoalPolicy  // src: PDB 1.10.155
 {
   unsigned int hActor;         // 08
-  void* spLOSGridMap;          // 10
+  BSPathingLOSGridMap* spLOSGridMap;          // 10
   float WanderLocation[3];     // 18
   int unk24;                   // 24
-  void* spLOSMap;              // 28
+  BSPathingLOSMap* spLOSMap;              // 28
 };
 
 
 struct CombatPathingSearchPolicyStandard : CombatPathingSearchPolicy  // src: PDB 1.10.155
 {
-  void* pRequest;         // 08
+  CombatPathingRequest* pRequest;         // 08
   bool bBackwardSearch;   // 10
   bool bLargeActor;       // 11
   bool bCanWalk;          // 12
@@ -11456,11 +11465,13 @@ public:
 };
 
 
+class CombatNavmeshSearch;
+class CombatCoverSearch;
 class CombatPathingGoalPolicyInvestigateLocation {
 public:
     CombatPathingGoalPolicyInvestigateLocation() : pSearch(0), spCoverSearch_m_pObject(0) {}
-    void* pSearch;
-    void* spCoverSearch_m_pObject;
+    CombatNavmeshSearch* pSearch;
+    CombatCoverSearch* spCoverSearch_m_pObject;
     char pad10[0x28];
 };
 template <class Goal, class Search>
@@ -11839,11 +11850,13 @@ public:
 
 
 
+class CombatNavmeshSearch;
+class CombatCoverSearch;
 class CombatPathingGoalPolicyInvestigateLocation {
 public:
     CombatPathingGoalPolicyInvestigateLocation() : pSearch(0), spCoverSearch_m_pObject(0) {}
-    void* pSearch;
-    void* spCoverSearch_m_pObject;
+    CombatNavmeshSearch* pSearch;
+    CombatCoverSearch* spCoverSearch_m_pObject;
     char pad10[0x28];
 };
 template <class Goal, class Search>
@@ -12194,13 +12207,15 @@ struct PolicyArray : PolicyArrayAllocator, PolicyArrayBase {
 };
 
 // The goal policy of a search request.  src: RTTI
+class CombatNavmeshSearch;
+class BSPathingLOSGridMap;
 class CombatPathingGoalPolicySearch {
 public:
     CombatPathingGoalPolicySearch() : unk00(0), unk08(0), unk10(0) {}
 
-    void* unk00;
+    CombatNavmeshSearch* unk00;
     uint32_t unk08;
-    void* unk10;
+    BSPathingLOSGridMap* unk10;
     PolicyArray unk18;
     uint64_t unk30;
     uint64_t unk38;
@@ -12223,8 +12238,8 @@ class CombatPathingSearchPolicyStandard {
 public:
     CombatPathingSearchPolicyStandard() : unk00(0), unk08(0), unk10(0), unk1C(false) { flags = 0x10000; }
 
-    void* unk00;
-    void* unk08;
+    CombatNavmeshSearch* unk00;
+    CombatPathingRequest* unk08;
     void* unk10;
     PathFlags flags;
     bool unk1C;
@@ -12806,8 +12821,8 @@ class CombatBehaviorThread : public CombatBehaviorStack {
 public:
     void* pUnknown120;
     CombatBehaviorStackEntryPtr<CombatBehaviorContextBase> CurrentContext;    // +0x128
-    void* pUnknown138;
-    void* pUnknown140;
+    CombatBehaviorTreeNode* pUnknown138;
+    CombatBehaviorTreeNode* pUnknown140;
     uint32_t uiResult;          // +0x148, 0 = not failed, 1 = failed (SetFailed)
     uint32_t uiUnknown14C;
     void* pUnknown150;
@@ -12831,12 +12846,14 @@ public:
     float fTime;
 };
 
+class CombatCoverLocation;
+class TESForm;
 class CombatBehaviorContextSearch {
 public:
-    void* pUnknown00;
+    CombatCoverLocation* pUnknown00;
     void* pUnknown08;
     void* pUnknown10;
-    void* pUnknown18;
+    TESForm* pUnknown18;
     void* pUnknown20;
     AITimeStamp SearchTimeStamp;      // +0x28
     unsigned int uiSearchPriority;    // +0x2c
@@ -13260,8 +13277,8 @@ class CombatBehaviorThread : public CombatBehaviorStack {
 public:
     void* pUnknown120;
     CombatBehaviorStackEntryPtr<CombatBehaviorContextBase> CurrentContext;    // +0x128
-    void* pUnknown138;
-    void* pUnknown140;
+    CombatBehaviorTreeNode* pUnknown138;
+    CombatBehaviorTreeNode* pUnknown140;
     uint32_t uiResult;          // +0x148, 0 = not failed, 1 = failed (SetFailed)
     uint32_t uiUnknown14C;
     void* pUnknown150;
@@ -13285,12 +13302,14 @@ public:
     float fTime;
 };
 
+class CombatCoverLocation;
+class TESForm;
 class CombatBehaviorContextSearch {
 public:
-    void* pUnknown00;
+    CombatCoverLocation* pUnknown00;
     void* pUnknown08;
     void* pUnknown10;
-    void* pUnknown18;
+    TESForm* pUnknown18;
     void* pUnknown20;
     AITimeStamp SearchTimeStamp;      // +0x28
     unsigned int uiSearchPriority;    // +0x2c
@@ -13425,16 +13444,19 @@ struct BSTArray {
 };
 
 // Where a combat actor searching for a target goes.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class CombatNavmeshSearch;
+class BSPathingLOSGridMap;
+class BSPathingLOSMap;
 class CombatPathingGoalPolicySearch {
 public:
     CombatPathingGoalPolicySearch();
 
-    void* target;
+    CombatNavmeshSearch* target;
     uint32_t flags;
-    void* area;
+    BSPathingLOSGridMap* area;
     BSTArray locations;
     uint8_t unknown30[0x18];
-    void* best;
+    BSPathingLOSMap* best;
 };
 
 // src: modding community (Buffout 4 PDB)

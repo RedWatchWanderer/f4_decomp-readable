@@ -50,7 +50,7 @@ class ImageSpaceManager {
     const ImageSpaceBaseData* pBaseData;
     char overrideAndCurrentData[0xc8];
     ImageSpaceLUTData LUTData;
-    void* pOverrideLUTData;
+    ImageSpaceLUTData* pOverrideLUTData;
     float MotionBlurIntensity, MotionBlurMaxBlur;
     unsigned ForceNoBokehDepthOfField;
     bool bIsReady;
@@ -4516,9 +4516,10 @@ public:
     BSImagespaceShader(const char* shaderName);
 };
 
+class BSShadowFrustumLight;
 class BSImagespaceShaderVLSSliceInterp : public BSImagespaceShader {
 public:
-    void* pLight;
+    BSShadowFrustumLight* pLight;
     BSImagespaceShaderVLSSliceInterp();
 };
 
@@ -4668,9 +4669,10 @@ public:
     BSImagespaceShader(const char* shaderName);
 };
 
+class BSShadowFrustumLight;
 class BSImagespaceShaderVLSSliceStencil : public BSImagespaceShader {
 public:
-    void* pLight;
+    BSShadowFrustumLight* pLight;
     BSImagespaceShaderVLSSliceStencil();
 };
 

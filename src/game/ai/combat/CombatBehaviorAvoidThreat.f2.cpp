@@ -642,11 +642,12 @@ public:
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
 // src: PC_PDB_2019 OBJ_REFR  (shared/tesforms/world/tesobjectrefr.h)
+class TESBoundObject;
 struct OBJ_REFR
 {
     NiPoint3A Angle;                                            // +0x000
     NiPoint3A Location;                                         // +0x010
-    void* pObjectReference;                                     // +0x020
+    TESBoundObject* pObjectReference;                                     // +0x020
 };
 
 // src: PC_PDB_2019 TESObjectREFR  (shared/tesforms/world/tesobjectrefr.h)
@@ -1550,9 +1551,10 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyAvoidThreat, CombatPathingSearchPoli
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyAvoidThreat_CombatPathingSearchPolicyStandard {
 // src: PC_PDB_2019 0x1410eb200
 
+class BSNavmesh;
 class CombatNavmeshSearchNode {
 public:
-    void* pTri;
+    BSNavmesh* pTri;
     unsigned short triId;
     char pad0[6];
     float x;
@@ -1565,7 +1567,7 @@ public:
 };
 
 struct BSFastNavmeshEdgeHandle {
-    void* pTri;
+    BSNavmesh* pTri;
     unsigned short triId;
     char pad0[6];
     int iEdgeIndex;

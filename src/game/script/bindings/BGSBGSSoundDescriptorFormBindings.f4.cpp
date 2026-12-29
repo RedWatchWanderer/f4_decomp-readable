@@ -134,6 +134,7 @@ public:
 } // namespace BSScript
 
 // src: PC_PDB_2019 (TESForm, TESObjectREFR vtable slots)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -279,7 +280,7 @@ public:
     virtual void Unk458();  // 0x458
     virtual NiAVObject* Get3D() const;  // 0x460
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -304,10 +305,11 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSSoundDescriptorForm)
+class BGSSoundDescriptor;
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
 {
 public:
-    void* pImpl;
+    BGSSoundDescriptor* pImpl;
 };
 
 // src: PC_PDB_2019 (BSSoundHandle)

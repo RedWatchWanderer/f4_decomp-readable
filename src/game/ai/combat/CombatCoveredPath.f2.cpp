@@ -43,10 +43,11 @@
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 namespace ns_CombatCoveredPath_UpdateQueuedPath {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+class MovementMessage;
 struct BSPathingNode {
   NiPoint3 Position;
   char locationData[0x24];
-  void *spActionAtNode;
+  MovementMessage* spActionAtNode;
   NiPoint3 Tangent;
 };
 struct BSPathingSolution {
@@ -78,10 +79,11 @@ struct CombatCoverLocation {
   char CoverEdgeData[0x80];
   NiPoint3 CoverLocation;
 };
+class CombatPathController;
 struct CombatPath : NiRefObject {
   unsigned hActor, eState, eLastState, eSpeed;
   float RetryTimer[2], WaitTimer[2];
-  void *spPathController;
+  CombatPathController* spPathController;
   unsigned Flags;
 };
 class CombatCoveredPath : public CombatPath {
@@ -4840,6 +4842,7 @@ public:
     uint64_t aReqSuffix[12];
 };
 
+class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest {
 public:
     uint32_t hActor;
@@ -4848,7 +4851,7 @@ public:
     float fSearchRadius;
     float fSearchDistance;
     NiPointer<CombatPathingSearchArea> spSearchArea;
-    void* pUpdatingPath;
+    BSPathingSolution* pUpdatingPath;
 };
 
 class CombatPathBuilder;
@@ -5180,6 +5183,7 @@ public:
     uint64_t aReqSuffix[12];
 };
 
+class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest {
 public:
     uint32_t hActor;
@@ -5188,7 +5192,7 @@ public:
     float fSearchRadius;
     float fSearchDistance;
     NiPointer<CombatPathingSearchArea> spSearchArea;
-    void* pUpdatingPath;
+    BSPathingSolution* pUpdatingPath;
 };
 
 class CombatPathBuilder;
@@ -5496,6 +5500,7 @@ public:
 };
 
 
+class BSPathingCell;
 class CombatPathingRequest : public BSPathingRequest {
 public:
     uint32_t hActor;
@@ -5504,7 +5509,7 @@ public:
     float fSearchRadius;
     float fSearchDistance;
     NiPointer<CombatPathingSearchArea> spSearchArea;
-    void* pUpdatingPath;
+    BSPathingCell* pUpdatingPath;
 };
 
 

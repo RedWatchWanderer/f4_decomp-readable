@@ -1977,10 +1977,11 @@ struct Entry
     float value;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     Entry* data;      // 0x08
     uint32_t capacity;          // 0x10
 };

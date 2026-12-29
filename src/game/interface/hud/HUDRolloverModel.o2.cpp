@@ -1795,13 +1795,14 @@ public:
 };
 
 // What the view caster currently points at.
+class NiAVObject;
 struct ViewCasterData {
     ObjectRefHandle unk00;
     ObjectRefHandle unk04;
     ObjectRefHandle unk08;
     ObjectRefHandle unk0C;
-    void* pAVObject;
-    void* pShapeCastAVObject;
+    NiAVObject* pAVObject;
+    NiAVObject* pShapeCastAVObject;
     uint32_t uiCollisionGroup;
 };
 

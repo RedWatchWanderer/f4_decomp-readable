@@ -24,6 +24,7 @@
 namespace ns_hkOstream_ctor_hkStreamWriter {
 struct hkOstream;
 
+class hkStreamWriter;
 struct hkOstream
 {
     void* m0; // +0x0
@@ -518,9 +519,10 @@ public:
 };
 
 
+class hkStreamWriter;
 class hkOstream : public hkReferencedObject {
 public:
-    void* m_writer;
+    hkStreamWriter* m_writer;
     hkOstream& operator<<(hkSimdFloat32 const& f);
 };
 
@@ -699,13 +701,14 @@ public:
     double m_x, m_y, m_z, m_w;
 };
 
+class hkStreamWriter;
 class hkOstream {
 public:
     hkOstream& operator<<(const hkQuaterniond& q);
     void printf(const char* format, ...);
 
     void* m_pad[2];
-    void* m_writer;
+    hkStreamWriter* m_writer;
 };
 
 // src: PC_PDB_2019 0x14174d470

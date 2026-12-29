@@ -705,11 +705,12 @@ protected:
     static void AddActivateChoiceFunction(TESObjectREFR* apPerkOwner, ENTRY_POINT_FUNCTION_TYPE aeFunctionType, unsigned char acArgumentCount, void** apFunctionArgument, void* apData);
 };
 
+class BGSPerk;
 class BGSEntryPointFunctionDataActivateChoice {
 public:
     virtual void UnknownVirtual00();
     virtual int GetType();
-    void* pUnknown08;
+    BGSPerk* pUnknown08;
     uint16_t usUnknown10;
     uint16_t usUnknown12;
     uint32_t uiUnknown14;

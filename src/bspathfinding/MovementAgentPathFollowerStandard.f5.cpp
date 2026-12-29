@@ -163,11 +163,12 @@ template <unsigned int N> class BSTSmallArrayHeapAllocator
 
 
 // One node of a built path: where it is and the navmesh triangle it lies on.
+class MovementMessage;
 class BSPathingNode
 {
   public:
     BSPathingLocation Location;
-    const void* pTriangle;
+    const MovementMessage* pTriangle;
     unsigned __int64 unk38;
     unsigned __int64 unk40;
 };
@@ -783,6 +784,7 @@ public:
     IMovementState* pMovementState;  // 0x10
 };
 
+class NiNode;
 class MovementAgentPathFollowerStandard : public MovementAgent,
     public IMovementPlannerAgent,
     public IMovementPathManagerAgent,
@@ -799,8 +801,8 @@ public:
     BSTSmartPointer<BSPathingRequest> spRequest;            // 0x1b0
     BSTSmartPointer<BSPathingSolution> spPath;              // 0x1b8
     BSTSmartPointer<PathIdleData> spStoredIdle;             // 0x1c0
-    void* spPathDebugGeometry;                              // 0x1c8
-    void* spCurrentStateDebugGeometry;                      // 0x1d0
+    NiNode* spPathDebugGeometry;                              // 0x1c8
+    NiNode* spCurrentStateDebugGeometry;                      // 0x1d0
     PathFollowerStatePlayIdle* pCurrentState;               // 0x1d8
     float fPointOnRadiusParameter;                          // 0x1e0
     float fNextActionParameter;                             // 0x1e4

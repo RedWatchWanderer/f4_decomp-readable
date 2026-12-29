@@ -60,9 +60,10 @@ public:
     BSTSmartPointer<ExtraDataList> spExtraList;
 };
 
+class ScrapHeap;
 struct BSScrapArrayAllocator {
     void Deallocate() throw();
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     unsigned int capacity;
 };

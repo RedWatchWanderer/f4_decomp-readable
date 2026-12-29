@@ -1103,10 +1103,11 @@ static inline XMMATRIX XMMatrixRotationZ(float Angle) {
     M.r[3] = DirectX_g_XMIdentityR2;
     return M;
 }
+class NiCamera;
 class NiUpdateData {
 public:
     float fTime;
-    void *pCamera;
+    NiCamera* pCamera;
     void *pReserved;
     unsigned int uiFlags;
     NiUpdateData() : fTime(0.0f), pCamera(0), pReserved(0), uiFlags(0) {}

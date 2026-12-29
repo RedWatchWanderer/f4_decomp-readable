@@ -341,11 +341,12 @@ public:
     NiTransform m_transform;               // 0x20
 };
 
+class hclInstantiationOutput;
 class hclInstantiationUtil : public hkReferencedObject
 {
 public:
     const hclInstantiationInput* m_input;   // 0x10
-    void* m_reserved;                       // 0x18
+    hclInstantiationOutput* m_reserved;                       // 0x18
 };
 
 // src: Havok (hkLocalArray: an array whose buffer comes from the thread's stack allocator; constructor as verified in

@@ -135,10 +135,11 @@ Handle QBuildRobot();
 struct RobotSelection : RefPointer {
   RobotSelection(const Handle &handle) { BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, *this); }
 };
+class BGSMessage;
 class TutorialEvent {
 public:
   BSFixedString id;
-  void *context;
+  BGSMessage* context;
   TutorialEvent(const BSFixedString &name) : id(name), context(0) {}
 };
 struct TutorialEvents {

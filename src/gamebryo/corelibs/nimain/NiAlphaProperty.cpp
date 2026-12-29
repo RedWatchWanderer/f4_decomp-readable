@@ -109,6 +109,8 @@ void NiAlphaProperty_CopyMembers(Object* apThis, Arg1* apArg1)
 // @f4 0x141bab080
 namespace ns_NiAlphaProperty_LoadBinary {
 // src: RTTI (.?AVNiAlphaProperty@@); fields from this function, flag layout from the modding community (Gamebryo)
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAlphaProperty {
 public:
     virtual ~NiAlphaProperty();
@@ -122,8 +124,8 @@ public:
 
     void* unk08;
     void* m_kName_pData;
-    void* m_spControllers_m_pObject;
-    void* pExtra;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
     uint16_t flags;       // 28
     uint8_t testRef;      // 2A
 };
@@ -232,6 +234,8 @@ void NiAlphaProperty_SaveBinary(Record* record, SaveContext* context)
 // @f4 0x141bab180
 namespace ns_NiAlphaProperty_IsEqual {
 // src: RTTI (.?AVNiAlphaProperty@@); fields from this function, flag layout from the modding community (Gamebryo)
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAlphaProperty {
 public:
     virtual ~NiAlphaProperty();
@@ -245,8 +249,8 @@ public:
 
     void* unk08;
     void* m_kName_pData;
-    void* m_spControllers_m_pObject;
-    void* pExtra;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
     uint16_t flags;       // 28
     uint8_t testRef;      // 2A
 };

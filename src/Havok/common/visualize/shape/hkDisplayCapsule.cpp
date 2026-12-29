@@ -18,12 +18,13 @@ struct hkDisplayCapsule;
 struct Object2;
 struct Object3;
 
+class hkGeometry;
 struct hkDisplayCapsule
 {
     void* m0; // +0x0
     unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m_geometry; // +0x10
+    hkGeometry* m_geometry; // +0x10
     uint8_t pad18[0x8];
     __m128 m20; // +0x20
     __m128 m30; // +0x30

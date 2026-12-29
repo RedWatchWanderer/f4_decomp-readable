@@ -534,10 +534,11 @@ struct ActorRef {
     }
   }
 };
+class TESForm;
 class BGSWorldLocation {
 public:
   NiPoint3 Point;
-  void *pSpace;
+  TESForm* pSpace;
   BGSWorldLocation() {}
   BGSWorldLocation(const BSPathingLocation &arLocation);
 };
@@ -689,13 +690,14 @@ public:
   void ModifyUnreachableTargetDistance(Actor *apTarget, const BGSWorldLocation &arTargetWorldLoc, float afDistance,
                                        bool abMax);
 };
+class CombatBlackboard;
 class CombatController {
 public:
   char controllerState[0x40];
   CombatGroup *pCombatGroup;
   CombatState *pCombatState;
   CombatInventory *pCombatInventory;
-  void *pCombatBlackboard;
+  CombatBlackboard* pCombatBlackboard;
   CombatBehaviorController *pBehaviorController;
   ActorHandle hAttacker, hTarget;
   char cacheState[0x178 - 0x70];

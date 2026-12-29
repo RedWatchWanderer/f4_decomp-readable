@@ -131,6 +131,8 @@ extern "C" bool bSkipRemovePart;
 
 class BGSTextureSet;
 class BGSObjectInstanceExtra;
+class WeaponAnimationGraphManagerHolder;
+class ModelReferenceEffect;
 struct BIPOBJECT {
     BGSObjectInstance Parent;
     BGSObjectInstanceExtra* pModExtra;
@@ -139,8 +141,8 @@ struct BIPOBJECT {
     BGSTextureSet* pSkinTexture;
     NiAVObject* spPartClone;
     void* HandleList;
-    void* spObjectGraphManager;
-    void* spHitEffect;
+    WeaponAnimationGraphManagerHolder* spObjectGraphManager;
+    ModelReferenceEffect* spHitEffect;
     bool bSkinned;
 };
 

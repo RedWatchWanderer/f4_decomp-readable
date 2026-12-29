@@ -80,13 +80,14 @@ public:
     uint8_t m_boneIndices[0x10];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
     HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 class hkbBehaviorGraphData : public hkReferencedObject {
@@ -242,13 +243,14 @@ public:
     uint8_t m_boneIndices[0x10];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
     HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 class hkbBehaviorGraphData : public hkReferencedObject {
@@ -395,12 +397,13 @@ public:
     uint8_t m_boneIndices[0x10];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 class hkbBehaviorGraphData : public hkReferencedObject {
@@ -579,13 +582,14 @@ struct hkbNodeInfo {
   bool isGenerator() const { return m_flags.anyIsSet(FLAG_IS_GENERATOR); }
 };
 
+class hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject {
 public:
   virtual void collectBindables(void *);
   virtual hkBool32 copyVariablesToMembers(hkbSyncVariableSetup &syncVariableSetup, hkbBehaviorGraph &rootBehavior,
                                           bool reverse);
   virtual void copyVariableToEnable(hkbSyncVariableSetup &, hkbBehaviorGraph &);
-  void *m_variableBindingSet;
+  hkbVariableBindingSet* m_variableBindingSet;
   hkArray<hkbBindable *> m_cachedBindables;
   hkBool m_areBindablesCached, m_hasEnableChanged;
 };
@@ -1124,6 +1128,9 @@ public:
     hkRefPtr<hkbSymbolIdMap> m_eventIdMap;
 };
 
+class hkPseudoRandomGenerator;
+class hkbVariableValueSet;
+class hkbNodePartitionInfo;
 class hkbBehaviorGraph : public hkbGenerator
 {
 public:
@@ -1146,7 +1153,7 @@ public:
     hkArray<hkUint16> m_uniqueIdPool;
     void* m_idToStateMachineTemplateMap;
     hkArray<int> m_mirroredExternalIdMap;
-    void* m_pseudoRandomGenerator;
+    hkPseudoRandomGenerator* m_pseudoRandomGenerator;
     hkRefPtr<hkbGenerator> m_rootGenerator;
     hkRefPtr<hkbBehaviorGraphData> m_data;
     hkRefPtr<hkbBehaviorGraph> m_template;
@@ -1157,11 +1164,11 @@ public:
     hkRefPtr<hkbSymbolIdMap> m_attributeIdMap;
     hkRefPtr<hkbSymbolIdMap> m_variableIdMap;
     hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;
-    void* m_variableValueSet;
+    hkbVariableValueSet* m_variableValueSet;
     void* m_nodeTemplateToCloneMap;
     void* m_stateListenerTemplateToCloneMap;
     hkArray<void*> m_recentlyCreatedClones;
-    void* m_nodePartitionInfo;
+    hkbNodePartitionInfo* m_nodePartitionInfo;
     int m_numIntermediateOutputs;
     hkArray<short> m_intermediateOutputSizes;
     hkArray<void*> m_jobs;
@@ -2519,13 +2526,14 @@ public:
     uint8_t m_boneIndices[0x10];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
     HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 class hkbBehaviorGraphData : public hkReferencedObject {
@@ -3473,13 +3481,14 @@ public:
     uint8_t m_boneIndices[0x10];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
+class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
 protected:
     hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
     HK_FORCE_INLINE hkbGenerator(hkFinishLoadedObjectFlag flag) : hkbNode(flag) {}
 public:
     hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    void* m_syncInfo;                           // +78
+    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
     uint64_t pad80;
 };
 class hkbBehaviorGraphData : public hkReferencedObject {

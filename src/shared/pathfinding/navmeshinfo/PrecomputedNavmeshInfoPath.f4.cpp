@@ -182,6 +182,8 @@ public:
 };
 
 // A navmesh's connection info.  src: PC_PDB_2019 BSNavmeshInfo
+class BSNavmesh;
+class BSCompressedNavmeshBounds;
 class BSNavmeshInfo {
 public:
     uint32_t NavMeshID;
@@ -193,8 +195,8 @@ public:
     uint16_t usConnectedDoorCount;
     uint16_t usAdjacentMeshCount;
     float fPreferredPercent;
-    void* pNavMesh;
-    void* pBounds;
+    BSNavmesh* pNavMesh;
+    BSCompressedNavmeshBounds* pBounds;
     BSPathingCell* spCell;
     uint16_t usPreferredStartIndex;
     uint8_t uiFlags;
@@ -329,13 +331,14 @@ struct Unknown_Singleton {
 };
 
 // The game's data: forms and plugin files.  src: PC_PDB_2019 (TESDataHandler)
+class TESRegionList;
 class TESDataHandler {
 public:
     Unknown_EventSource hotloadEvents;
     Unknown_Singleton singleton;
     void* pObjectList;
     Unknown_FormArray pFormArrayA[159];
-    void* pRegionList;
+    TESRegionList* pRegionList;
     Unknown_PrimitiveArray arrayInteriorCells;
 };
 

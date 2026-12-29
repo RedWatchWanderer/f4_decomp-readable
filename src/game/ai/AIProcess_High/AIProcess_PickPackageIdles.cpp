@@ -53,6 +53,9 @@ struct MiddleHighProcessData
 
 // src: PDB 1.10.155 (TESPackage; the members this step walks are the pack type, the idle
 // collection and the idle of the begin event)
+class TESPackageData;
+class PackageLocation;
+class PackageTarget;
 class TESPackage : public TESForm
 {
 public:
@@ -60,9 +63,9 @@ public:
     char cPackType;   // 0x24
     unsigned char pad_0025[0x3];
     unsigned char pad_0028[0x8];
-    void* pPackData;   // 0x30
-    void* pPackLoc;   // 0x38
-    void* pPackTarg;   // 0x40
+    TESPackageData* pPackData;   // 0x30
+    PackageLocation* pPackLoc;   // 0x38
+    PackageTarget* pPackTarg;   // 0x40
     BGSIdleCollection* pIdleCollection;   // 0x48
     unsigned char pad_0050[0x28];
     TESIdleForm* pBeginIdle;   // 0x78: OnBegin.pIdle

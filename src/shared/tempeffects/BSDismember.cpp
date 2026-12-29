@@ -1653,6 +1653,7 @@ public:
       m_pObject->DecRefCount();
   }
 };
+class ActorValueInfo;
 struct DISMEMBERMENT_CREATION_DATA {
   struct __declspec(align(16)) NiTransform {
     float rotation[3][4];
@@ -1663,7 +1664,7 @@ struct DISMEMBERMENT_CREATION_DATA {
   NiNode *spModelRoot, *spDismemberBone;
   void *spDismemberTexSet, *spMeatCollarTexSet;
   unsigned char DismemberObject[16];
-  void *pDismemberLocation;
+  ActorValueInfo* pDismemberLocation;
   float fCutOffset, fCutRadius, fTessellationFactor;
   int eLimb, eDismemberCause;
   unsigned uiSeg;
@@ -1987,6 +1988,7 @@ public:
       m_pObject->DecRefCount();
   }
 };
+class ActorValueInfo;
 struct DISMEMBERMENT_CREATION_DATA {
   struct __declspec(align(16)) NiTransform {
     float rotation[3][4];
@@ -1997,7 +1999,7 @@ struct DISMEMBERMENT_CREATION_DATA {
   NiNode *spModelRoot, *spDismemberBone;
   void *spDismemberTexSet, *spMeatCollarTexSet;
   unsigned char DismemberObject[16];
-  void *pDismemberLocation;
+  ActorValueInfo* pDismemberLocation;
   float fCutOffset, fCutRadius, fTessellationFactor;
   int eLimb, eDismemberCause;
   unsigned uiSeg;
@@ -6055,8 +6057,9 @@ struct HavokBodySaveLoad {
     uint64_t data[7];
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 template <class T, class AllocT, uint32_t PageCount>
@@ -7227,9 +7230,10 @@ namespace ns_NiNode_ForEachChild_lambda_cca81bb2 {
 class NiNode;
 
 // The scrap-heap block of a BSScrapArray.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pData;
     uint32_t uiCapacity;
 };
@@ -7321,6 +7325,9 @@ namespace BSDismember {
     };
 }
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 class NiNode : public NiAVObject {
 public:
     // ForEachChild<lambda>, instantiated for the clone lambda (the lambda's name cannot be written).
@@ -7328,9 +7335,9 @@ public:
 
     void* pUnknown08;
     void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
+    NiTimeController* pUnknown18;
+    NiExtraDataContainer* pUnknown20;
+    NiNode* pUnknown28;
     void* pUnknown30;
     void* pUnknown38;
     void* pUnknown40;
@@ -7357,7 +7364,7 @@ public:
     void* pUnknownE8;
     void* pUnknownF0;
     void* pUnknownF8;
-    void* pUnknown100;
+    NiCollisionObject* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
     void* pUnknown118;
@@ -8856,12 +8863,15 @@ public:
 };
 
 // NiObjectNET (0x10-0x27) and NiAVObject (0x28-0x11F) fields; this function reads none of them.
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 class NiAVObject : public NiObject {
 public:
     void* pUnknown10;
-    void* pUnknown18;
-    void* pUnknown20;
-    void* pUnknown28;
+    NiTimeController* pUnknown18;
+    NiExtraDataContainer* pUnknown20;
+    NiNode* pUnknown28;
     void* pUnknown30;
     void* pUnknown38;
     void* pUnknown40;
@@ -8888,7 +8898,7 @@ public:
     void* pUnknownE8;
     void* pUnknownF0;
     void* pUnknownF8;
-    void* pUnknown100;
+    NiCollisionObject* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
     void* pUnknown118;
@@ -9999,6 +10009,7 @@ struct NiExtraData {
     BSFixedString name;
 };
 
+class BSShaderMaterial;
 struct BSShaderMaterialExtraData : NiExtraData {
     void* material;
 };
@@ -10800,11 +10811,12 @@ namespace ns_BSShaderMaterialExtraData_dtor {
 extern "C" void* BSShaderMaterialExtraData_vftable;
 extern "C" void NiExtraData_dtor(void* self);
 
+class BSShaderMaterial;
 struct BSShaderMaterialExtraData {
     void* vtable;
     uint64_t unk08;
     uint64_t m_kName_pData;
-    void* pSecondaryMaterial;
+    BSShaderMaterial* pSecondaryMaterial;
 };
 
 extern "C" void BSShaderMaterialExtraData_dtor(BSShaderMaterialExtraData* self)
@@ -11816,10 +11828,11 @@ uint32_t BSTArray_BSDismember_DismemberCSData_BSTArrayHeapAllocator_Add(FormArra
 // @f4 0x1402bdb60
 namespace ns_BSTArray_NiNode_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

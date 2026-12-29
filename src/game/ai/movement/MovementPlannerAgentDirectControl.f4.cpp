@@ -27,12 +27,13 @@ public:
     volatile uint32_t uiLock;
 };
 
+class IMovementState;
 class MovementAgent {
 public:
     virtual ~MovementAgent();
 
     void* unk08;
-    void* pMovementState;
+    IMovementState* pMovementState;
 };
 
 class MovementPlannerAgent : public MovementAgent, public IMovementPlannerAgent {

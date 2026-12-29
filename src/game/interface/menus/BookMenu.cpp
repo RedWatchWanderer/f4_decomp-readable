@@ -197,13 +197,15 @@ protected:
 class GameMenuBase;
 void GameMenuBase_dtor(GameMenuBase*);
 
+class BSGFxShaderFXTarget;
+class ButtonHintBar;
 class GameMenuBase : public IMenu {
 protected:
 
     BSTArrayHeapAllocator shaderTargetAllocator;
     BSTArrayBase shaderTargetCount;
-    void* shaderFilters;
-    void* buttonHintBar;
+    BSGFxShaderFXTarget* shaderFilters;
+    ButtonHintBar* buttonHintBar;
     void* menuDisplay;
     float viewportLeft;
     float viewportRight;
@@ -220,12 +222,14 @@ protected:
 class SimpleAnimationGraphManagerHolder;
 void SimpleAnimationGraphManagerHolder_dtor(SimpleAnimationGraphManagerHolder*);
 
+class BSAnimationGraphManager;
+class SimpleAnimationGraphManagerLoadingTask;
 class SimpleAnimationGraphManagerHolder {
 public:
     const MenuVTable* animationVTable;
 
-    void* animationGraphManager;
-    void* animationGraphOwner;
+    BSAnimationGraphManager* animationGraphManager;
+    SimpleAnimationGraphManagerLoadingTask* animationGraphOwner;
 };
 
 struct BSAnimationGraphEvent;
@@ -629,6 +633,8 @@ public:
 };
 
 // src: PDB 1.10.155
+class BSAnimationGraphManager;
+class SimpleAnimationGraphManagerLoadingTask;
 class SimpleAnimationGraphManagerHolder {
     // Virtual methods preceding the Boolean graph-variable getter.
     virtual void UnmappedSlot00();
@@ -657,8 +663,8 @@ protected:
     virtual bool GetGraphVariableImpl(const BSFixedString& name, bool& value) const;
 
 private:
-    void* spAnimationGraphManager;
-    void* spAnimationLoadingTask;
+    BSAnimationGraphManager* spAnimationGraphManager;
+    SimpleAnimationGraphManagerLoadingTask* spAnimationLoadingTask;
 };
 
 class BSAnimationGraphEvent;

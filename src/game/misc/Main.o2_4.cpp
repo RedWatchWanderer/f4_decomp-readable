@@ -102,11 +102,12 @@ public:
     float worldFOV;   // 0x168
 };
 
+class HWND__;
 class Main {
 public:
     void RunCameraPath();
     unsigned char mainState[0x30];
-    void *hWnd;   // 0x30
+    HWND__* hWnd;   // 0x30
 };
 
 namespace BSResource {

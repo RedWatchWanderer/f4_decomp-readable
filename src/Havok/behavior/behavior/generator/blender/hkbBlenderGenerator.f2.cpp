@@ -118,7 +118,7 @@ class hkbBlenderGeneratorChild
 {
 public:
     char pad00[0x30];
-    void* m_generator;                  // 0x30
+    hkbGenerator* m_generator;                  // 0x30
     char pad38[8];
     float m_weight;                     // 0x40
     float m_worldFromModelWeight;       // 0x44

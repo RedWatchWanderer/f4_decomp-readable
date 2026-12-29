@@ -416,6 +416,7 @@ struct hknpMinMaxQuadTree
     unsigned char unknown028[8];
 };
 
+class hkRefCountedProperties;
 class hknpCompositeShape
 {
 public:
@@ -465,7 +466,7 @@ public:
     unsigned char m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     unsigned char unknown028[8];
     unsigned char m_edgeWeldingMap[0x28];
     unsigned int m_shapeTagCodecInfo;
@@ -1064,13 +1065,14 @@ template <class T> class hkBlockStream {
   public:
     class Writer;
 };
+class hkRefCountedProperties;
 struct __declspec(align(16)) hknpShape : hkReferencedObject {
     enum ScaleMode { Surface, Vertices };
     unsigned short m_flags;
     unsigned char m_numShapeKeyBits, m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void *m_properties;
+    hkRefCountedProperties* m_properties;
     struct SdfQuery;
     struct SdfContactPoint;
     struct GetShapeKeysConfig;
@@ -1326,13 +1328,14 @@ template <class T> class hkBlockStream {
 public:
   class Writer;
 };
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
   unsigned short m_flags;
   unsigned char m_numShapeKeyBits, m_dispatchType;
   float m_convexRadius;
   hkUint64 m_userData;
-  void *m_properties;
+  hkRefCountedProperties* m_properties;
   struct SdfQuery;
   struct SdfContactPoint;
   struct GetShapeKeysConfig;
@@ -2117,9 +2120,10 @@ public:
     virtual bool isCollisionEnabled(int queryType, bool targetShapeIsB, const FilterInput& shapeInputA, const FilterInput& shapeInputB) const;
 };
 
+class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext
 {
-    void* m_dispatcher;
+    hknpCollisionQueryDispatcherBase* m_dispatcher;
     const hknpShapeTagCodec* m_shapeTagCodec;
 };
 
@@ -2710,6 +2714,7 @@ namespace hkAabbUtil
     void calcAabb(const hkTransformf& BtoA, const hkAabb& aabb, hkAabb& aabbOut);
 }
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -2718,7 +2723,7 @@ public:
     hkUint8 m_dispatchType;
     hkReal m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     hkUint64 m_pad;
 };
 

@@ -297,6 +297,7 @@ protected:
 };
 
 // src: PDB 1.10.155 (bases, the destructor, the new virtual functions up to Get3D in the PDB's order, the members; the size, 0x110)
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
     public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
     public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner
@@ -378,7 +379,7 @@ public:
     virtual bool Is3rdPersonVisible() const;
 
     uint8_t unknown060[0x98];
-    void* pInventoryList;  // f8
+    BGSInventoryList* pInventoryList;  // f8
     uint8_t unknown100[0x10];
 };
 

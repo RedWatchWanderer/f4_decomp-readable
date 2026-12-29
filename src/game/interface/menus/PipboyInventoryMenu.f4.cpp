@@ -1455,12 +1455,13 @@ void PipboyInventoryMenu::SetItemSortingForTab()
 
 // @f4 0x140b8f220
 namespace ns_PipboyInventoryMenu_UseItem {
+class TESFileArray;
 class TESForm {
 public:
     enum FormType : uint8_t { kBook = 0x1e, kNote = 0x32 };
     virtual ~TESForm();
 
-    void* formData;
+    TESFileArray* formData;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

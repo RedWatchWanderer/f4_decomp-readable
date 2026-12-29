@@ -319,6 +319,7 @@ struct ItemSet {
     void* unk[3];
 };
 
+class BSGFxShaderFXTarget;
 struct ContainerMenu {
     void* vtable;
     uint8_t unk08[0x18];
@@ -326,7 +327,7 @@ struct ContainerMenu {
     uint8_t unk40[0x18];
     uint32_t flags;
     uint8_t unk5C[0x11c];
-    void* pContainerList_mc__Myptr;
+    BSGFxShaderFXTarget* pContainerList_mc__Myptr;
     uint8_t unk180[0x260];
     ItemSet playerItems;
     ItemSet containerItems;
@@ -658,6 +659,7 @@ public:
   T *pPtr;
 };
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
@@ -676,7 +678,7 @@ public:
   virtual void unresolved_vfunc_73();
   bool IsDisabled() const { return (uiFormFlags >> 11) & 1; }
   bool IsDeleted() const { return (uiFormFlags >> 5) & 1; }
-  void *pSourceFiles;
+  TESFileArray* pSourceFiles;
   unsigned int uiFormFlags;
   unsigned int iFormID;
   unsigned short sInGameFormFlags;
@@ -1005,12 +1007,13 @@ public:
   ObjectRefHandle hContainerRef;
   unsigned int pad42c;
 };
+class BSGFxShaderFXTarget;
 class ContainerMenu : public ContainerMenuBase {
 public:
   enum TRANSFER_RESULT { TRANSFER_0, TRANSFER_1, TRANSFER_2, TRANSFER_3, TRANSFER_4 };
   TRANSFER_RESULT TransferItem(const InventoryUserUIInterfaceEntry &arEntry, unsigned int auiAmount,
                                bool abFromContainer);
-  void *pPickpocketInfo_mc;
+  BSGFxShaderFXTarget* pPickpocketInfo_mc;
   unsigned int uiValueStolenFromContainer;
   bool bContainerAccessed;
   bool bAddedTempItems;

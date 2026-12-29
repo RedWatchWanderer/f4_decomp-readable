@@ -41,6 +41,7 @@ struct ScaledObject {
 };
 
 // src: RTTI (.?AVBSSimpleScaleController@@); fields from this function
+class NiTimeController;
 class BSSimpleScaleController {
 public:
     virtual ~BSSimpleScaleController();
@@ -54,7 +55,7 @@ public:
     float m_fWeightedLastTime;
     void* unk30;
     ScaledObject* target;  // 38
-    void* m_spNext_m_pObject;
+    NiTimeController* m_spNext_m_pObject;
     float startScale;      // 48
     float endScale;        // 4C
     float endTime;         // 50

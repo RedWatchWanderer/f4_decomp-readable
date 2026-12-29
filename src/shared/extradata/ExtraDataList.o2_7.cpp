@@ -228,10 +228,12 @@ public:
 };
 
 // The extra data of type 0x71 (a pending say-to topic).  src: reasoned name (layout from the code)
+class TESTopic;
+class DialogueItem;
 struct ExtraSayToTopicInfo : BSExtraData
 {
-    void* pTopic;               // 18 src: reasoned name
-    void* pTopicInfo;           // 20 src: reasoned name
+    TESTopic* pTopic;               // 18 src: reasoned name
+    DialogueItem* pTopicInfo;           // 20 src: reasoned name
 };
 
 // The extra data of type 0x32 (active effects).  src: reasoned name (layout from the code)

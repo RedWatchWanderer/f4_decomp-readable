@@ -450,6 +450,7 @@ struct hkVisualDebuggerTrackedObject
 typedef void (__cdecl* hkVisualDebuggerTrackedObjectCallback)(void* ptr, const hkClass* klass, hkBool wasAdded, hkUlong tagId, void* userHandle);
 
 // src: PC_PDB_2019 (hkVisualDebugger, fields this function uses)
+class hkSocket;
 class hkVisualDebugger
 {
 public:
@@ -463,7 +464,7 @@ public:
 
     void* m_vtable;                                                   // 00 hkReferencedObject
     unsigned int m_memSizeAndRefCount;                                // 08
-    void* m_server;                                                   // 10
+    hkSocket* m_server;                                                   // 10
     bool s_SuppressPollForNewClients;                                 // 18
     hkArray<void*> m_clients;                                         // 20 hkVisualDebuggerClient, not used here
     hkArray<void*> m_contexts;                                        // 30
@@ -500,8 +501,9 @@ public:
     virtual hkResult createProcess(int) = 0;
 };
 class hkServerProcessHandler : public hkReferencedObject, public hkProcessHandler {};
+class hkSocket;
 struct hkVisualDebuggerClient {
-    void* m_socket;
+    hkSocket* m_socket;
     hkServerProcessHandler* m_processHandler;
 };
 class hkVisualDebugger : public hkReferencedObject {
@@ -582,6 +584,7 @@ void hkVisualDebugger::addTrackedObjectCallback(
 
 // @f4 0x1419c68e0
 namespace ns_hkVisualDebugger_removeTrackedObjectCallback {
+class hkSocket;
 class hkVisualDebugger : public hkReferencedObject
 {
 public:
@@ -589,7 +592,7 @@ public:
 
     void removeTrackedObjectCallback(TrackedObjectCallback callback);
 
-    void* m_server;
+    hkSocket* m_server;
     void* m_unk18;
     hkArrayBase<void*> m_clients;
     hkArrayBase<void*> m_contexts;
@@ -709,6 +712,7 @@ public:
     virtual ~hkProcessHandler();
 };
 
+class hkDisplaySerializeIStream;
 class hkProcess {
 public:
     virtual ~hkProcess();
@@ -721,7 +725,7 @@ public:
     virtual void step(float);
 
     bool m_selectable;
-    void* m_inStream;
+    hkDisplaySerializeIStream* m_inStream;
     hkOArchive* m_outStream;
 };
 
@@ -1207,9 +1211,11 @@ public:
     int m_capacityAndFlags;
 };
 
+class hkSocket;
+class hkServerProcessHandler;
 struct hkVisualDebuggerClient {
-    void* m_socket;
-    void* m_processHandler;
+    hkSocket* m_socket;
+    hkServerProcessHandler* m_processHandler;
 };
 
 // src: PC_PDB_2019 0x1419c74f0

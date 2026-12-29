@@ -123,9 +123,10 @@ struct MiddleHighProcessData {
     char pad000[0x4b2];
     bool bStopIdleFailed; // 0x4b2
 };
+class IAIWorldLocation;
 struct HighProcessData {
     char pad000[0x70];
-    const void* pSandBoxLocation; // 0x70
+    const IAIWorldLocation* pSandBoxLocation; // 0x70
     char pad078[0x1a8];
     int eFadeState;   // 0x220
     float fFadeAlpha; // 0x224

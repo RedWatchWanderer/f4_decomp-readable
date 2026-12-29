@@ -31,6 +31,7 @@ public:
 
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -41,7 +42,7 @@ public:
     // src: reasoned name (virtual slot 0d; called with 1 right after a flag of the form is set)
     virtual void SetFormFlagChanged(uint32_t auiValue);
 
-    void* sourceFiles;          // 08  container of the files that define or change the form
+    TESFileArray* sourceFiles;          // 08  container of the files that define or change the form
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -65,6 +66,9 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -87,13 +91,13 @@ public:
     uint64_t unka0;                         // a0
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
-    void* parentCell;                       // b8
+    TESObjectCELL* parentCell;                       // b8
     float angle[4];                         // c0
     float location[4];                      // d0
     TESForm* pObjectReference;              // e0
     uint64_t unke8;                         // e8
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
+    LOADED_REF_DATA* pLoadedData;                      // f0
+    BGSInventoryList* pInventoryList;                   // f8
     ExtraDataList* spExtraList;             // 100
 };
 

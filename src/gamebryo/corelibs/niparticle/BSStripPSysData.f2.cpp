@@ -11,6 +11,10 @@
 // @f4 0x141c7d4b0
 namespace ns_BSStripPSysData_IsEqual {
 // src: RTTI (.?AVBSStripPSysData@@); compared fields from this function
+class NiQuaternion;
+class NiPoint3;
+class NiColorA;
+class NiParticleInfo;
 class BSStripPSysData {
 public:
     virtual ~BSStripPSysData();
@@ -20,19 +24,19 @@ public:
     void* unk18;
     void* unk20;
     void* unk28;
-    void* m_pkRotations;
-    void* pPositions;
-    void* pColors;
+    NiQuaternion* m_pkRotations;
+    NiPoint3* pPositions;
+    NiColorA* pColors;
     void* m_pfRadii;
     void* m_pfSizes;
     void* m_pfRotationAngles;
-    void* m_pkRotationAxes;
-    void* m_pkSubTextureOffsets;
+    NiPoint3* m_pkRotationAxes;
+    NiColorA* m_pkSubTextureOffsets;
     void* m_pucTextureIndices;
     void* unk78;
     void* unk80;
     void* unk88;
-    void* m_pkParticleInfo;
+    NiParticleInfo* m_pkParticleInfo;
     void* m_pfRotationSpeeds;
     void* unkA0;
     void* unkA8;

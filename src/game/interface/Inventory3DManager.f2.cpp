@@ -256,9 +256,11 @@ public:
 };
 
 
+class TESForm;
+class TESBoundObject;
 struct LoadedInventoryModel {
-  void *spItemBase;
-  void *pModelObj;
+  TESForm* spItemBase;
+  TESBoundObject* pModelObj;
   NiAVObject *spModel;
   float minX, minZ, maxX, maxZ;
   char pad[0xa0 - 0x28];
@@ -488,10 +490,11 @@ public:
   NiQuaternion() {}
   void FromRotation(const NiMatrix3 &);
 };
+class NiCamera;
 class NiUpdateData {
 public:
   float time;
-  void *camera;
+  NiCamera* camera;
   unsigned flags, renderObjects, fadeNodeDepth;
   NiUpdateData()
       : time(0), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
@@ -516,9 +519,11 @@ struct RotationPositionInfo {
   NiPoint3 position;
   NiQuaternion rotation;
 };
+class TESForm;
+class TESBoundObject;
 struct LoadedInventoryModel {
-  void *spItemBase;
-  void *pModelObj;
+  TESForm* spItemBase;
+  TESBoundObject* pModelObj;
   NiAVObject *spModel;
   float PanMinima[2], PanMaxima[2];
   float fInitialDistance;
@@ -638,10 +643,13 @@ template <class T, class Interp, class Functor> class BSTInterpolator {
 public:
   void StartInterpolation(T aStart, T aFinish, float afMilliseconds, float afStartPercent);
 };
+class TESForm;
+class TESBoundObject;
+class NiAVObject;
 struct LoadedInventoryModel {
-  void *spItemBase;
-  void *pModelObj;
-  void *spModel;
+  TESForm* spItemBase;
+  TESBoundObject* pModelObj;
+  NiAVObject* spModel;
   float PanMinima[2], PanMaxima[2];
   float fInitialDistance;
   char modelData[0x40 - 0x2c];

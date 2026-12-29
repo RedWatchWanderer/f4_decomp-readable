@@ -156,12 +156,13 @@ public:
 };
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pAllocator(nullptr), data(nullptr), capacity(0) {}
     void Deallocate();
 
-    void* pAllocator;
+    ScrapHeap* pAllocator;
     void* data;
     uint32_t capacity;
 };
@@ -297,13 +298,14 @@ bool BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAlloca
 void BSTArrayBase_dtor(BSTArrayBase* base);
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pScrapHeap(0), pData(0), uiCapacity(0) {}
     void* GetBuffer() const { return pData; }
     void Deallocate();
 
-    void* pScrapHeap;           // 00
+    ScrapHeap* pScrapHeap;           // 00
     void* pData;                // 08
     unsigned int uiCapacity;    // 10
 };
@@ -543,12 +545,13 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pAllocator(nullptr), data(nullptr), capacity(0) {}
     void Deallocate();
 
-    void* pAllocator;
+    ScrapHeap* pAllocator;
     void* data;
     uint32_t capacity;
 };
@@ -781,12 +784,13 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // The scrap-heap block of a BSScrapArray.  src: f4decomp_symbols.json (BSScrapArrayAllocator::Deallocate)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     BSScrapArrayAllocator() : pAllocator(nullptr), data(nullptr), capacity(0) {}
     void Deallocate();
 
-    void* pAllocator;
+    ScrapHeap* pAllocator;
     void* data;
     uint32_t capacity;
 };

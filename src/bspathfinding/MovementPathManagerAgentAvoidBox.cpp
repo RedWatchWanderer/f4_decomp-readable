@@ -28,6 +28,7 @@ struct Object4;
 struct Object5;
 struct Object6;
 
+class IMovementControllerRegisterInterface;
 struct MovementPathManagerAgentAvoidBox
 {
     ~MovementPathManagerAgentAvoidBox();
@@ -35,7 +36,7 @@ struct MovementPathManagerAgentAvoidBox
     uint8_t pad8[0x10];
     unsigned char m18; // +0x18
     uint8_t pad19[0xf];
-    void* pRegisterInterface; // +0x28
+    IMovementControllerRegisterInterface* pRegisterInterface; // +0x28
     uint8_t pad30[0x8];
     unsigned char m38; // +0x38
     uint8_t pad39[0x47];

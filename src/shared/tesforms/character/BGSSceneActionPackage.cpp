@@ -319,10 +319,11 @@ struct BGSSceneActionPackage
     int PackagesA_iSize; // +0x38
 };
 
+class TESQuest;
 struct BGSScene
 {
     uint8_t pad0[0xa8];
-    void* pParentQuest; // +0xa8
+    TESQuest* pParentQuest; // +0xa8
 };
 
 struct Object3

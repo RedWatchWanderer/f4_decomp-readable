@@ -98,10 +98,11 @@ extern "C" {
     void BGSAIWorldLocationPrimitive_Setup(BGSAIWorldLocationPrimitive* self);
 }
 
+class BGSPrimitive;
 struct BGSAIWorldLocationPrimitive {
     const uintptr_t* vtable;
     void* reference;
-    void* primitive;
+    BGSPrimitive* primitive;
     float x;
     float y;
     float z;

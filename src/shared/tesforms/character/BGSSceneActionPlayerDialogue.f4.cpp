@@ -202,10 +202,11 @@ public:
                                                                        *this);
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned int formFlags;
   unsigned int formID;
   unsigned short inGameFormFlags;
@@ -498,12 +499,13 @@ class BGSScene {
         return (uiFlags >> 6) & 1;
     }
 };
+class BSInputEnableLayer;
 class MenuTopicManager {
   public:
     char pad_0000[0x14];
     ObjectRefHandle hSpeaker;     // 0x14
     ObjectRefHandle hLastSpeaker; // 0x18
-    void *pInputLayer;            // 0x20
+    BSInputEnableLayer* pInputLayer;            // 0x20
     float fReLookTimer;           // 0x28
     float fNotInMenuTimer;        // 0x2c
     char pad_0030[0x4c - 0x30];

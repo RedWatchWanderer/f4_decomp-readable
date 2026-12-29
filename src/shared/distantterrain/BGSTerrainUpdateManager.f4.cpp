@@ -178,11 +178,12 @@ inline MemoryManager& MemoryManager::GetSingleton() {
     return MemoryManager_Instance_cbuffer;
 }
 
+class TESWorldSpace;
 class BGSTerrainManager {
 public:
     void* unk00;
-    void* pWorld;
-    void* pRootNode;
+    TESWorldSpace* pWorld;
+    BGSTerrainNode* pRootNode;
     uint32_t unk18;
     uint32_t uiMaxLOD;  // +0x1c
 };

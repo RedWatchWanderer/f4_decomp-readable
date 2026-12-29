@@ -144,11 +144,12 @@ public:
 	uint32_t unk3c;
 };
 
+class DestructibleObjectData;
 class BGSDestructibleObjectForm
 {
 public:
 	virtual ~BGSDestructibleObjectForm();
-	void* data;
+	DestructibleObjectData* data;
 };
 
 class ScrollItem : public ScrollItemBase, public TESModel, public BGSDestructibleObjectForm

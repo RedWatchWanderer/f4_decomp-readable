@@ -615,6 +615,7 @@ namespace hkcdPlanarGeometryPrimitives {
 extern const char str_Node_d_Parent_d_Left_d_Right_d_PlaneId_d[];  // node print format
 
 // src: PC_PDB_2019 (class name)
+class hkcdPlanarEntityDebugger;
 class hkcdPlanarSolid : public hkReferencedObject {
 public:
     // src: PC_PDB_2019 (class name)
@@ -635,7 +636,7 @@ public:
 
     void dbgPrint() const;
 
-    void* m_planes;          // src: reasoned name
+    hkcdPlanarEntityDebugger* m_planes;          // src: reasoned name
     NodeStorage* m_nodes;    // src: reasoned name
 };
 

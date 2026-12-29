@@ -230,7 +230,7 @@ extern "C" float BSGFxObject_GetMemberFloat(void* object, const char* property);
 struct BSGFxDisplayObject {
     void* vtable;      // +0x00
     char object[0x38]; // +0x08
-    void* pParentDisplayObject;       // +0x40
+    BSGFxDisplayObject* pParentDisplayObject;       // +0x40
     float width;       // +0x48
     float height;      // +0x4c
 

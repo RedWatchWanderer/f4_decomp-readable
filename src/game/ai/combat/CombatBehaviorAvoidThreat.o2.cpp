@@ -184,7 +184,7 @@ public:
     BehaviorFrames StackFrameArray;
     unsigned int uiStackPosition;
     ObjectPtr ContextPtr;
-    const void* pActiveNode;
+    const CombatBehaviorTreeNode* pActiveNode;
     char pad140[8];
     int eStatus;
     void Ascend();

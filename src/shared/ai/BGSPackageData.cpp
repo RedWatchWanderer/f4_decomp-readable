@@ -1585,11 +1585,12 @@ namespace ns_BGSPackageDataTargetSelector_GetDescription {
 void PackageTarget_GetDescription(void* selector);
 
 // src: RTTI (BGSPackageDataTargetSelector, virtual slot 10)
+class PackageTarget;
 class BGSPackageDataTargetSelector
 {
 public:
     char pad00[0x10];
-    void* selector;   // 0x10
+    PackageTarget* selector;   // 0x10
 
     void GetDescription();
 };

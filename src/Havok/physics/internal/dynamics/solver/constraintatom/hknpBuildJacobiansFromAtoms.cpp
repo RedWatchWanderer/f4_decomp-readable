@@ -844,8 +844,9 @@ struct AngularLimitInfo {
 struct hkpSolverResults {
   float impulseApplied, internalSolverData;
 };
+class hkpJacobianSchema;
 struct hkpConstraintQueryOut {
-  void *m_jacobianSchemas;
+  hkpJacobianSchema* m_jacobianSchemas;
   hkpSolverResults *m_constraintRuntime;
 };
 extern const unsigned char modulo3Table[];

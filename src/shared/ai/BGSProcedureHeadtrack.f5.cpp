@@ -256,11 +256,12 @@ public:
     uint8_t AllocateLocation[0x18];
 };
 
+class TESBoundObject;
 struct OBJ_REFR
 {
     NiPoint3A Angle;
     NiPoint3A Location;
-    void* pObjectReference;
+    TESBoundObject* pObjectReference;
     uint8_t unknown028[0x8];
 };
 
@@ -555,6 +556,7 @@ public:
     bool bSuccessCompletesPackage;
 };
 
+class BGSPackageFlagOverrides;
 class BGSProcedureBase : public IProcedure
 {
 public:
@@ -571,7 +573,7 @@ public:
 
     ParameterArray Parameters;
     unsigned int uiFlags;
-    void* pFlagOverrides;
+    BGSPackageFlagOverrides* pFlagOverrides;
 };
 
 class BGSProcedureHeadtrack : public BGSProcedureBase

@@ -310,29 +310,35 @@ struct TESModel_vtable {
     InitializeDataComponentFunc InitializeDataComponent;
 };
 
+class TESObjectLIGH;
+class BGSExplosion;
+class BGSSoundDescriptorForm;
+class TESObjectWEAP;
+class BGSTextureSet;
+class BGSCollisionLayer;
 struct BGSProjectileData {
     unsigned int iFlags;             // +0x00
     float fGravity;                  // +0x04
     float fSpeed;                    // +0x08
     float fRange;                    // +0x0C
-    void *pLight;                    // +0x10
-    void *pMuzzleFlashLight;         // +0x18
+    TESObjectLIGH* pLight;                    // +0x10
+    TESObjectLIGH* pMuzzleFlashLight;         // +0x18
     float fExplosionProximity;       // +0x20
     float fExplosionTimer;           // +0x24
-    void *pExplosionType;            // +0x28
-    void *pActiveSoundLoop;          // +0x30
+    BGSExplosion* pExplosionType;            // +0x28
+    BGSSoundDescriptorForm* pActiveSoundLoop;          // +0x30
     float fMuzzleFlashDuration;      // +0x38
     float fFadeOutTime;              // +0x3C
     float fForce;                    // +0x40
-    void *pCountdownSound;           // +0x48
-    void *pDeactivateSound;          // +0x50
-    void *pDefaultWeaponSource;      // +0x58
+    BGSSoundDescriptorForm* pCountdownSound;           // +0x48
+    BGSSoundDescriptorForm* pDeactivateSound;          // +0x50
+    TESObjectWEAP* pDefaultWeaponSource;      // +0x58
     float fConeSpread;               // +0x60
     float fCollisionRadius;          // +0x64
     float fLifetime;                 // +0x68
     float fRelaunchInterval;         // +0x6C
-    void *pDecalData;                // +0x70
-    void *pCollisionLayer;           // +0x78
+    BGSTextureSet* pDecalData;                // +0x70
+    BGSCollisionLayer* pCollisionLayer;           // +0x78
     void *pVATSProjectile;           // +0x80
     unsigned __int8 ucTracerFrequency; // +0x88
 };
@@ -669,10 +675,11 @@ bool BGSProjectile::Load(TESFile* file)
 // @f4 0x1402fa6c0
 namespace ns_BGSProjectile_InitItemImpl {
 class TESFile;
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags, formID;
   unsigned short changeFlags;
   unsigned char formType;

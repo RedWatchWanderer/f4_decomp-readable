@@ -462,6 +462,11 @@ struct CellVisHandle {
     CellVisHandle() throw() : pEntry(0) {}
 };
 
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
+class LOADED_CELL_DATA;
+class BGSLightingTemplate;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     TESObjectCELL() throw();
@@ -474,17 +479,17 @@ public:
     bool bAutoWaterLoaded;
     bool bCellDetached;
     SmartPtr<ExtraDataList> spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     CellRefArray ReferencesA;
     SmartPtr<ExtraDataList> spAutoWater;
     CellWaterSet WaterSet;
     CellSpinLock kSpinLock;
     void* pWorldSpace;
-    void* pLoadedData;
-    void* pLightingTemplate;
+    LOADED_CELL_DATA* pLoadedData;
+    BGSLightingTemplate* pLightingTemplate;
     CellVisHandle hVisibilityData;
     uint32_t RootVisibilityCellID;
     uint16_t usVisCalcDate;
@@ -590,7 +595,7 @@ public:
     ExtraDataList* spExtraList;             // 0x48
     union
     {
-        void* pCellData;
+        INTERIOR_DATA* pCellData;
         EXTERIOR_DATA* pCellDataExterior;
         INTERIOR_DATA* pCellDataInterior;
     };                                      // 0x50
@@ -965,10 +970,11 @@ struct CellCoordinates
     int32_t y;
 };
 
+class TESFileArray;
 struct TESObjectCELL
 {
     void* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formID;
     uint64_t unk18;
@@ -2111,6 +2117,7 @@ struct CellSpinLock
 
 class ExtraDataList;
 struct InteriorCellData;
+class INTERIOR_DATA;
 struct TESObjectCELL : TESForm, TESFullName
 {
     CellSpinLock grassCreateLock;
@@ -2123,7 +2130,7 @@ struct TESObjectCELL : TESForm, TESFullName
     ExtraDataList* extraList;
     union
     {
-        void* cellData;
+        INTERIOR_DATA* cellData;
         InteriorCellData* interiorData;
     };
     InteriorCellData* GetInteriorData() const;
@@ -2176,6 +2183,7 @@ struct CellSpinLock
 
 class ExtraDataList;
 struct InteriorCellData;
+class INTERIOR_DATA;
 struct TESObjectCELL : TESForm, TESFullName
 {
     CellSpinLock grassCreateLock;
@@ -2188,7 +2196,7 @@ struct TESObjectCELL : TESForm, TESFullName
     ExtraDataList* extraList;
     union
     {
-        void* cellData;
+        INTERIOR_DATA* cellData;
         InteriorCellData* interiorData;
     };
     InteriorCellData* GetInteriorData() const;
@@ -4753,6 +4761,9 @@ struct SceneFlags {
         else value &= ~static_cast<unsigned __int64>(flag);
     }
 };
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 struct NiNode : NiRefObject {
     void SetAppCulled(bool culled) { methods->setAppCulled(this, culled); }
     void AttachChild(NiNode* child, bool firstAvailable) { methods->attachChild(this, child, firstAvailable); }
@@ -4760,13 +4771,13 @@ struct NiNode : NiRefObject {
     void NiObjectNET_SetName_2(FixedString& name);
     static NiNode* Create(unsigned short childCount = 0);
     const char* name;
-    void* controller;
-    void* extraData;
+    NiTimeController* controller;
+    NiExtraDataContainer* extraData;
     NiNode* parent;
     NiTransform local, world;
     NiBound worldBound;
     NiTransform previousWorld;
-    void* collisionObject;
+    NiCollisionObject* collisionObject;
     SceneFlags flags;
     void SetFixedBound(bool fixed) {
         flags.Set(SceneFlags::FixedBound, fixed);
@@ -4803,10 +4814,11 @@ struct BSMultiBoundNode : NiNode {
     NiPointer<BSMultiBound> bound;
     unsigned cullMode, lastAccumulatedTime;
 };
+class NiCamera;
 struct NiUpdateData {
     NiUpdateData() : time(0.0f), camera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
     float time;
-    void* camera;
+    NiCamera* camera;
     unsigned flags, renderObjects, fadeNodeDepth;
 };
 struct CellExterior {
@@ -4835,6 +4847,9 @@ enum CellCullMask {
     CullSoundMarkers = 1u << 10
 };
 
+class ExtraDataList;
+class TESObjectLAND;
+class NavMeshArray;
 struct TESObjectCELL {
     enum CellState : unsigned char { Loading = 3, Loaded = 4 };
     void CreateLoadedData();
@@ -4848,11 +4863,11 @@ struct TESObjectCELL {
     unsigned short cellFlags, cellGameFlags;
     CellState cellState;
     bool autoWaterLoaded, cellDetached;
-    void* extraList;
+    ExtraDataList* extraList;
     CellExterior* exterior;
-    void* land;
+    TESObjectLAND* land;
     float waterHeight;
-    void* navMeshes;
+    NavMeshArray* navMeshes;
     unsigned char references[0x18];
     void* autoWater;
     unsigned char waterSet[0x30];
@@ -6256,6 +6271,9 @@ public:
     uint64_t sFullName;
 };
 
+class ExtraDataList;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     bool IsInterior() const { return (sCellFlags & 1) != 0; }
@@ -6271,11 +6289,11 @@ public:
     uint8_t cCellState;              // +0x44
     bool bAutoWaterLoaded;           // +0x45
     bool bCellDetached;              // +0x46
-    void* spExtraList;               // +0x48
+    ExtraDataList* spExtraList;               // +0x48
     EXTERIOR_DATA* pCellDataExterior;  // +0x50
-    void* pCellLand;                 // +0x58
+    TESObjectLAND* pCellLand;                 // +0x58
     float fWaterHeight;              // +0x60
-    void* pNavMeshes;                // +0x68
+    NavMeshArray* pNavMeshes;                // +0x68
     void* ReferencesA[3];            // +0x70
     void* spAutoWater;               // +0x88
     void* WaterSet[6];               // +0x90
@@ -6959,6 +6977,7 @@ public:
 
 extern TES* tes_2;
 
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm {
 public:
     bool IsInterior() const { return (sCellFlags & 1) != 0; }
@@ -6992,7 +7011,7 @@ public:
     bool bAutoWaterLoaded;
     bool bCellDetached;
     ExtraDataList* spExtraList;
-    void* pCellData;
+    INTERIOR_DATA* pCellData;
     TESObjectLAND* pCellLand;
     float fWaterHeight;
     NavMeshArray* pNavMeshes;
@@ -7395,13 +7414,14 @@ namespace ns_TESObjectCELL_GetImageSpaceLUTData {
 struct TESObjectCELL;
 struct Object2;
 
+class ExtraDataList;
 struct TESObjectCELL
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
     unsigned char m41; // +0x41
     uint8_t pad42[0x6];
-    void* m48; // +0x48
+    ExtraDataList* m48; // +0x48
     uint8_t pad50[0x78];
     Object2* mc8; // +0xc8
 };
@@ -8759,11 +8779,12 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
   void **Methods() { return *reinterpret_cast<void ***>(this); }
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   bool IsSkyCell() const { return ((flags >> 13) & 1) != 0; }
   bool IsPersistent() const { return ((flags >> 14) & 1) != 0; }
@@ -9383,10 +9404,11 @@ struct Position
     float z;
 };
 
+class TESFileArray;
 struct Actor
 {
     const ActorMethod* methods;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formId;
     uint64_t formState;
@@ -9820,6 +9842,8 @@ public:
       DeleteThis();
   }
 };
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   struct Methods {
@@ -9830,8 +9854,8 @@ public:
     (*reinterpret_cast<const Methods *const *>(this))->Set3D(this, node, queue);
   }
   char referenceState[0xc0];
-  void *pLoadedData;
-  void *pInventoryList;
+  LOADED_REF_DATA* pLoadedData;
+  BGSInventoryList* pInventoryList;
   ExtraDataList *spExtraList;
 };
 extern TESObjectREFR *TESObjectREFR_pPlayerRefr;
@@ -11649,6 +11673,7 @@ struct TESBoundObject {
     uint32_t flags;
 };
 
+class ExtraDataList;
 struct TESObjectREFR {
     char pad0[0x10];
     uint32_t iFormFlags;
@@ -11657,7 +11682,7 @@ struct TESObjectREFR {
     char pad30[0xb0];
     TESBoundObject* pObjectReference;
     char padE8[0x18];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 struct TESObjectCELL {
@@ -12821,6 +12846,7 @@ struct SeenData
     virtual void LoadGame(BGSLoadFormBuffer* buffer) = 0;
 };
 
+class ExtraDataList;
 class TESObjectCELL
 {
 public:
@@ -12844,7 +12870,7 @@ public:
     uint16_t flags;
     uint16_t flags2;
     uint8_t unk44Bytes[4];
-    void* extraData;
+    ExtraDataList* extraData;
 };
 
 void TESForm_LoadGame(TESObjectCELL* cell, BGSLoadFormBuffer* buffer);  // TESForm::LoadGame
@@ -14548,10 +14574,11 @@ enum FormType : uint8_t {
 };
 
 // src: modding community
+class TESFileArray;
 class TESForm {
 public:
     const void* const* virtualFunctions;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -14728,6 +14755,7 @@ class TESFullName {
 };
 
 // src: PC_PDB_2019 0x1403c2da0
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName {
 public:
     void ActivateAllSubmergedReferencesIslands();
@@ -14741,7 +14769,7 @@ private:
     bool bAutoWaterLoaded;
     bool bCellDetached;
     ExtraDataList* spExtraList;
-    void* pCellData;
+    INTERIOR_DATA* pCellData;
     TESObjectLAND* pCellLand;
     float fWaterHeight;
     NavMeshArray* pNavMeshes;
@@ -14818,10 +14846,11 @@ void TESObjectCELL_QueueGrassData(QueuedObject* a_object)
 
 // @f4 0x1403c2fc0
 namespace ns_TESObjectCELL_LoadGrassData {
+class BSExtraData;
 struct ExtraDataList
 {
     void* records;
-    void* presenceBits;
+    BSExtraData* presenceBits;
     uint32_t count;
 };
 
@@ -15816,6 +15845,10 @@ struct RefArray
     }
 };
 
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL
 {
     uint64_t form00;
@@ -15831,11 +15864,11 @@ class TESObjectCELL
     uint8_t cCellState;           // 0x44
     bool bAutoWaterLoaded;        // 0x45
     bool bCellDetached;           // 0x46
-    void* spExtraList;            // 0x48
-    void* pCellData;              // 0x50
-    void* pCellLand;              // 0x58
+    ExtraDataList* spExtraList;            // 0x48
+    INTERIOR_DATA* pCellData;              // 0x50
+    TESObjectLAND* pCellLand;              // 0x58
     float fWaterHeight;           // 0x60
-    void* pNavMeshes;             // 0x68
+    NavMeshArray* pNavMeshes;             // 0x68
     RefArray ReferencesA;         // 0x70
     void* spAutoWater;            // 0x88
     uint64_t waterSet90;
@@ -16043,6 +16076,7 @@ struct hkRelArrayVertices {
     }
 };
 
+class hkRefCountedProperties;
 class __declspec(align(16)) hknpShape : public hkReferencedObject {
 public:
     uint16_t m_flags;
@@ -16050,7 +16084,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
 
     __forceinline const class hknpConvexShape* asConvexShape() const
     {
@@ -16858,13 +16892,14 @@ struct hknpShapeCastQuery : public hknpCollisionQuery {
     hkFloat32 m_accuracy;                     // 0x68
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     const hknpBody* m_body;                   // 0x00
     const class hknpShape* m_rootShape;       // 0x08
     const class hknpShape* m_parentShape;     // 0x10
     hknpShapeKeyPath m_shapeKeyPath;          // 0x18
     const hkTransformf* m_shapeToWorld;       // 0x20
-    const void* m_scalingInternals;           // 0x28
+    const hknpShapeKeyMask* m_scalingInternals;           // 0x28
     hkFloat32 m_scaledRadius;                 // 0x30
     hkBool32 m_isScaled;                      // 0x34
     hkUint64 m_pad38;                         // 0x38
@@ -21013,10 +21048,11 @@ struct Ref {
     void Release() { count.Release(); }
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     Ref** data;
     uint32_t capacity;
 };

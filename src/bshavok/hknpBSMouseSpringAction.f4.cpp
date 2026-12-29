@@ -40,12 +40,13 @@ struct hknpCollisionFlags
     hkUint32 m_storage;
 };
 
+class hknpShape;
 struct hknpBody
 {
     hkTransformf m_transform;
     hkUint32 m_flags;
     hkUint32 m_collisionFilterInfo;
-    void* m_shape;
+    hknpShape* m_shape;
     hkUint32 m_id;
     hkUint32 m_nextAttachedBodyId;
     hkUint32 m_broadPhaseId;

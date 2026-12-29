@@ -240,6 +240,7 @@ struct hknpAabbQueryUtil
 	}
 };
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 	public:
@@ -249,7 +250,7 @@ class hknpShape : public hkReferencedObject
 		hkUint8 m_dispatchType;
 		float m_convexRadius;
 		hkUint64 m_userData;
-		const void* m_properties;
+		const hkRefCountedProperties* m_properties;
 };
 
 // A bit per element: words, then the number of bits.

@@ -536,19 +536,21 @@ public:
     std::aligned_storage<0x168, 8>::type m_threadState;
 };
 
+class hkTaskGraph;
 struct hknpSimulationContext  // src: PDB 1.10.155
 {
-    void* m_taskGraph;                                 // 0x000
+    hkTaskGraph* m_taskGraph;                                 // 0x000
     int m_numCpuThreads;                               // 0x008
     int m_numSpuThreads;                               // 0x00c
     hknpSimulationThreadContext m_threadContexts[12];  // 0x010
 };
 
+class hknpBody;
 struct hknpHybridBroadPhaseTaskContext  // src: PDB 1.10.155
 {
     hknpSimulationContext* m_simulationContext;  // 0x00
     struct hknpHybridBroadPhase* m_broadPhase;   // 0x08
-    void* m_bodies;                              // 0x10
+    hknpBody* m_bodies;                              // 0x10
     const hkAabb16* m_previousAabbs;             // 0x18
 };
 

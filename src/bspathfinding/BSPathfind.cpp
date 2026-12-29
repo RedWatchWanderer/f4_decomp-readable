@@ -771,8 +771,9 @@ struct BSFastNavmeshTriLocation {};
 struct BSFastNavmeshEdgeHandle {};
 
 // BSScrapArrayAllocator: pScrapHeap(8) + pBuffer(8) + uiAllocSize(4) + pad(4) = 24 bytes
+class ScrapHeap;
 struct BSScrapArrayAllocator {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     unsigned int uiAllocSize;
 };
@@ -1495,6 +1496,7 @@ struct LocalNiPoint3
     float x, y, z;
 };
 
+class BSNavmesh;
 struct BSFastNavmeshEdgeLocation
 {
     void* pNavmesh;                  // 0x00
@@ -1508,10 +1510,11 @@ struct BSFastNavmeshEdgeLocation
     uint8_t pad24[4];                // 0x24
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                      // 0x00
+    ScrapHeap* heap;                      // 0x00
     BSFastNavmeshEdgeLocation* data; // 0x08
     uint32_t capacity;               // 0x10
 };
@@ -1573,10 +1576,11 @@ struct BSFastNavmeshEdgeLocation
     NiPoint3 position;                  // 0x18
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     BSFastNavmeshEdgeLocation* data;    // 0x08
     uint32_t capacity;          // 0x10
 };
@@ -4943,10 +4947,11 @@ struct BSNavmeshEdgeLocation : BSNavmeshEdgeHandle
 };
 
 // src: RTTI (BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     BSNavmeshEdgeLocation* data;    // 0x08
     uint32_t capacity;          // 0x10
 };
@@ -4971,10 +4976,11 @@ uint32_t ScrapArray::BSTArray_BSNavmeshEdgeLocation_BSScrapArrayAllocator_Add(BS
 // @f4 0x14249ab30
 namespace ns_BSTArray_CrossedTriangle_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };
@@ -6223,12 +6229,13 @@ void Array::BSTArray_SetAllocSize_BSPathingDoor(uint32_t count)
 
 // @f4 0x14249bf10
 namespace ns_BSTArray_SegmentData_BSTAlignedScrapArrayAllocator_16_Allocator_SetSize {
+class ScrapHeap;
 class BSTAlignedScrapArrayAllocatorBase {
 public:
     bool Allocate(uint8_t alignment, uint32_t count, uint32_t itemSize);
     bool Reallocate(uint8_t alignment, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
-    void* heap;
+    ScrapHeap* heap;
     void* data;
     uint32_t capacity;
 };

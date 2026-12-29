@@ -412,6 +412,8 @@ public:
     void ForEachLinkedRef(const CheckRefAgainstConditionsFunc& arFunctor);   // ForEachLinkedRef<CheckRefAgainstConditionsFunc>
 };
 
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner
 {
 public:
@@ -554,8 +556,8 @@ public:
     uint64_t ActorValueEventSource[11];   // 0x60
     TESObjectCELL* pParentCell;         // 0xb8
     OBJ_REFR data;                      // 0xc0
-    void* pLoadedData;                  // 0xf0
-    void* pInventoryList;               // 0xf8
+    LOADED_REF_DATA* pLoadedData;                  // 0xf0
+    BGSInventoryList* pInventoryList;               // 0xf8
     BSTSmartPointer<ExtraDataList, ::BSTSmartPointerIntrusiveRefCount> spExtraList;   // 0x100
     unsigned short usRefScale;          // 0x108
     unsigned char eModelState;          // 0x10a
@@ -695,13 +697,14 @@ struct ConditionCheckParams
     bool bUnk64;                        // 0x64
 };
 
+class TESConditionItem;
 class TESCondition
 {
 public:
     bool IsEmpty() const { return pHead == 0; }
     bool IsTrue(ConditionCheckParams& arParams) const;
 
-    void* pHead;                        // 0x0
+    TESConditionItem* pHead;                        // 0x0
 };
 
 // ---- leveled lists and object templates ----

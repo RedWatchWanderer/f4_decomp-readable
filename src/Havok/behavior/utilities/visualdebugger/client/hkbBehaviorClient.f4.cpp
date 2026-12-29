@@ -41,6 +41,9 @@ struct hkbClientSub16 {
     }
 };
 
+class hkbBehaviorGraphData;
+class hkbBehaviorGraphInternalState;
+class hkaSkeleton;
 class hkbClientCharacterState : public hkReferencedObject {
 public:
     hkArray<void*> m_a10;
@@ -55,12 +58,12 @@ public:
     hkStringPtr m_s88;
     hkStringPtr m_s90;
     hkStringPtr m_s98;
-    void* m_pA0;
-    void* m_pA8;
+    hkbBehaviorGraphData* m_pA0;
+    hkbBehaviorGraphInternalState* m_pA8;
     hkbClientSub16* m_pB0;
     bool m_visible_m_bool;
     int m_iBC;
-    void* m_pC0;
+    hkaSkeleton* m_pC0;
     unsigned long long m_uC8;
     __m128 m_vD0;
     __m128 m_vE0;

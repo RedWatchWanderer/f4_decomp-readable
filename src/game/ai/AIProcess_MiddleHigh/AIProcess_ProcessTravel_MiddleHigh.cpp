@@ -108,7 +108,7 @@ public:
 
 struct MiddleHighProcessData {
   char pad000[0x68];
-  void *pPathing;
+  TESPackage* pPathing;
   char pad070[0xdc - 0x70];
   NiPoint3 furnitureEntryPoint;
   NiPoint3 lastTargetLocation;
@@ -136,10 +136,11 @@ struct BGSObjectInstance {
       delete instance;
   }
 };
+class BGSEquipSlot;
 class EquippedItem {
 public:
   BGSObjectInstance item;
-  void *equipSlot;
+  BGSEquipSlot* equipSlot;
   void *equipIndex;
   NiPointer<EquippedRefObject> data;
 };

@@ -1578,6 +1578,7 @@ enum TextureAddressMode : int {};
 
 } // namespace BSGraphics
 
+class NiTexture;
 class ImageSpaceTexture
 {
 public:
@@ -1585,7 +1586,7 @@ public:
 private:
     bool bForceAniso;                          // +0x00
     char pad01[0x07];
-    void* pTexture;                            // +0x08
+    NiTexture* pTexture;                            // +0x08
     int iRenderTarget;                         // +0x10
     int iDepthBuffer;                          // +0x14
     int iStencilBuffer;                        // +0x18

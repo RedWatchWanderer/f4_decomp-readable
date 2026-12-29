@@ -2216,11 +2216,12 @@ struct BIPOBJECT
     char pad1[0x20];             // +0x38
 };
 
+class NiNode;
 struct BipedAnim
 {
     volatile long refCount;      // BSIntrusiveRefCounted, +0  // src: PDB 1.10.155
     char pad0[4];
-    void* pRoot;                 // +8  // src: PDB 1.10.155
+    NiNode* pRoot;                 // +8  // src: PDB 1.10.155
     BIPOBJECT object[44];        // +0x10  // src: PDB 1.10.155
 };
 
@@ -4524,6 +4525,7 @@ void    Actor_UpdateAlpha(void* player);
 int32_t AIProcess_GetFadeState(void* state);
 
 // src: RTTI
+class AIProcess;
 class PlayerCharacter
 {
 public:
@@ -4783,7 +4785,7 @@ public:
     virtual float GetValue();            // slot 253
 
     uint8_t unk008[0x2F8];
-    void*   state; // 0x300
+    AIProcess*   state; // 0x300
 };
 
 // Virtual slot 251: refreshes, then (when the state allows) clamps the value to the minimum.
@@ -5043,11 +5045,12 @@ struct PlayerVtbl
 };
 
 // src: RTTI (PlayerCharacter)
+class NiNode;
 struct PlayerCharacter
 {
     PlayerVtbl* m_vtable;                // 0x00
     uint8_t pad[0xb78 - 0x08];
-    void* sp1stPerson3D_m_pObject;                         // 0xb78
+    NiNode* sp1stPerson3D_m_pObject;                         // 0xb78
 };
 
 // src: reasoned name — resolves an actor's current 3D data.
@@ -5135,6 +5138,8 @@ inline void DeallocateFromHeap(void* apMemory)
 
 class NiNode;
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject
 {
 public:
@@ -5205,8 +5210,8 @@ public:
 
 	volatile long m_uiRefCount;
 	void* m_name;
-	void* m_controllers;
-	void* m_extra;
+	NiTimeController* m_controllers;
+	NiExtraDataContainer* m_extra;
 	NiNode* m_pkParent;
 	uint8_t m_localTransform[0xd8];
 	uint64_t m_uFlags;
@@ -10496,6 +10501,7 @@ struct SmartPtr
 bool ResolveHandle(const uint32_t* handle, SmartPtr& out);
 uint32_t* AIProcess_GetCurrentFurnitureHandle(void* process, uint32_t* out);
 
+class AIProcess;
 class Actor
 {
 public:
@@ -10730,7 +10736,7 @@ public:
     char pad08[0x2d0 - 8];
     uint32_t flags2d0;      // 0x2d0
     char pad2d4[0x300 - 0x2d4];
-    void* process;          // 0x300
+    AIProcess* process;          // 0x300
 };
 
 class PlayerCharacter : public Actor
@@ -13540,10 +13546,11 @@ struct AutoWriteLock {
     BSReadWriteLock* lock;
 };
 
+class BSExtraData;
 class ExtraDataList {
 public:
     void* unk000;
-    void* ExtraData_pHead;
+    BSExtraData* ExtraData_pHead;
     void* ExtraData_ppTail;
     void* ExtraData_pFlags;
     BSReadWriteLock lock;
@@ -13551,9 +13558,14 @@ public:
 
 BSExtraData* GetFollowerExtraData(const ExtraDataList* list);
 
+class TESFileArray;
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
 struct TESObjectREFR {
     void* unk000;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk010;
     void* unk018;
     void* unk020;
@@ -13575,15 +13587,15 @@ struct TESObjectREFR {
     void* unk0a0;
     void* unk0a8;
     void* unk0b0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unk0c0;
     void* unk0c8;
     void* unk0d0;
     void* unk0d8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* unk0e8;
-    void* pLoadedData;
-    void* pInventoryList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
     ExtraDataList* extraList;
 };
 
@@ -18381,6 +18393,7 @@ struct PrisonGuardOwner {
 };
 extern PrisonGuardOwner *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
 
+class Crime;
 class PlayerCharacter : public Actor {
 public:
   char pad308[0xa28 - 0x308];
@@ -18388,7 +18401,7 @@ public:
   char padA30[0xb1c - 0xa30];
   ActorHandle hActorDoingPlayerCommand;
   char padB20[0xcf8 - 0xb20];
-  void *pArrestTarget;
+  Crime* pArrestTarget;
   char padD00[0xdff - 0xd00];
   unsigned char ucFlagsDFF;
   unsigned char ucFlagsE00;

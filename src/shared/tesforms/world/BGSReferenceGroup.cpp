@@ -572,10 +572,11 @@ extern const void* const BGSReferenceGroup_vftable;
 
 void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
+class TESFileArray;
 struct BGSReferenceGroup
 {
 	const void* const* vtable;
-	void* SourceFiles_pArray;
+	TESFileArray* SourceFiles_pArray;
 	uint32_t iFormFlags;
 	uint32_t iFormID;
 	uint16_t sInGameFormFlags;

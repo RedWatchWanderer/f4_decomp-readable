@@ -80,9 +80,10 @@ public:
     float uiUnknown48; // meaning unknown
 };
 
+class BSPathingAvoidNodeArray;
 class BSPathingRestrictions {
 public:
-    void* uiUnknown00; // meaning unknown
+    BSPathingAvoidNodeArray* uiUnknown00; // meaning unknown
     float uiUnknown08; // meaning unknown
     float uiUnknown0C; // meaning unknown
     float uiUnknown10; // meaning unknown

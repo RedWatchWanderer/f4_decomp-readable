@@ -606,12 +606,13 @@ namespace ns_NiColorInterpolator_GetKeyCount {
 
 // src: RTTI (NiColorData); its key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys,
 // Interpolation, Keys).
+class NiColorKey;
 class NiColorData : public NiObject
 {
 public:
     uint32_t numKeys;
     unsigned char unknown014[0x4];
-    void* keys;
+    NiColorKey* keys;
     uint32_t interpolation;
 };
 
@@ -642,12 +643,13 @@ namespace ns_NiColorInterpolator_GetKeyType {
 
 // src: RTTI (NiColorData); its key group as the NIF format describes it (NifTools nif.xml: Num Keys, Interpolation,
 // Keys), with the size in bytes of one key after them.
+class NiColorKey;
 class NiColorData : public NiObject
 {
 public:
     uint32_t numKeys;
     unsigned char unknown014[0x4];
-    void* keys;
+    NiColorKey* keys;
     uint32_t interpolation;
     uint8_t keySize;
 };
@@ -686,12 +688,13 @@ namespace ns_NiColorInterpolator_GetKeyArray {
 
 // src: RTTI (NiColorData); its key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys,
 // Interpolation, Keys).
+class NiColorKey;
 class NiColorData : public NiObject
 {
 public:
     uint32_t numKeys;
     unsigned char unknown014[0x4];
-    void* keys;
+    NiColorKey* keys;
     uint32_t interpolation;
 };
 
@@ -722,12 +725,13 @@ namespace ns_NiColorInterpolator_GetKeyStride {
 
 // src: RTTI (NiColorData); its key group as the NIF format describes it (NifTools nif.xml: Num Keys, Interpolation,
 // Keys), with the size in bytes of one key after them.
+class NiColorKey;
 class NiColorData : public NiObject
 {
 public:
     uint32_t numKeys;
     unsigned char unknown014[0x4];
-    void* keys;
+    NiColorKey* keys;
     uint32_t interpolation;
     uint8_t keySize;
 };
@@ -759,12 +763,13 @@ namespace ns_NiColorInterpolator_GuaranteeTimeRange {
 
 // src: RTTI (NiColorData); its key group as the NIF format describes it (src: nif.xml (NifTools), KeyGroup: Num Keys,
 // Interpolation, Keys).
+class NiColorKey;
 class NiColorData : public NiObject
 {
 public:
     uint32_t numKeys;
     unsigned char unknown014[0x4];
-    void* keys;
+    NiColorKey* keys;
     uint32_t interpolation;
 };
 

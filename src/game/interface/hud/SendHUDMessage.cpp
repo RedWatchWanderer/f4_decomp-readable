@@ -915,6 +915,7 @@ struct BSFixedStringRep {
     void* pData;
 };
 
+class BGSSoundDescriptorForm;
 struct HUDPerkVaultBoyData {
     BSFixedStringRep swfName;
     void* soundForm;

@@ -704,6 +704,9 @@ struct DetectionStateClearer
 };
 
 // src: PC_PDB_2019 (AIProcess; only the high-process data is read here)
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess
 {
 public:
@@ -723,9 +726,9 @@ public:
         }
     }
 
-    void* pMiddleLow;    // 0x00
-    void* pMiddleHigh;   // 0x08
-    void* pHigh;         // 0x10
+    MiddleLowProcessData* pMiddleLow;    // 0x00
+    MiddleHighProcessData* pMiddleHigh;   // 0x08
+    HighProcessData* pHigh;         // 0x10
 };
 
 // src: PC_PDB_2019 (Actor::currentProcess at 0x300)
@@ -2992,6 +2995,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESForm)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -3057,7 +3061,7 @@ public:
 
     unsigned int GetFormID() const { return iFormID; }
 
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sInGameFormFlags;
@@ -3590,11 +3594,12 @@ public:
 };
 
 // src: PC_PDB_2019 (OBJ_REFR)
+class TESBoundObject;
 struct OBJ_REFR
 {
     NiPoint3A Angle;
     NiPoint3A Location;
-    void* pObjectReference;
+    TESBoundObject* pObjectReference;
 };
 
 // src: PC_PDB_2019 (TESObjectREFR)

@@ -93,10 +93,11 @@ struct hknpShapeQueryInfo
 };
 
 // src: PDB 1.10.155 (class and members)
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext
 {
     const hknpCollisionQueryDispatcherBase* m_dispatcher;
-    const void* m_shapeTagCodec;
+    const hknpShapeTagCodec* m_shapeTagCodec;
     hknpTriangleShape* m_queryTriangle;
     hknpTriangleShape* m_targetTriangle;
     unsigned int m_externallyAllocatedTriangles;
@@ -117,6 +118,7 @@ struct hknpAabbQuery : public hknpCollisionQuery
 };
 
 // src: PDB 1.10.155 (class and members)
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -171,7 +173,7 @@ public:
     hkEnum<hknpCollisionDispatchType::Enum, hkUint8> m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
 };
 
 // src: PDB 1.10.155 (class and members)
@@ -626,6 +628,7 @@ struct hknpQueryFilterData;
 class hkTransformf;
 class hknpCollisionQueryCollector;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual void queryAabbImpl(
@@ -650,7 +653,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     uint64_t m_shapeTail;
 };
 
@@ -1101,6 +1104,7 @@ struct hknpQueryFilterData;
 class hkTransformf;
 class hknpCollisionQueryCollector;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual void queryAabbImpl(
@@ -1125,7 +1129,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     uint64_t m_shapeTail;
 };
 
@@ -1479,6 +1483,7 @@ struct hknpShapeKeyPath
     int m_size;
 };
 
+class hkRefCountedProperties;
 class hknpShape
 {
 public:
@@ -1497,7 +1502,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     hkUint64 unk28;
 };
 
@@ -6782,13 +6787,14 @@ template <class T> class hkBlockStream {
 public:
   class Writer;
 };
+class hkRefCountedProperties;
 struct __declspec(align(16)) hknpShape : hkReferencedObject {
   enum ScaleMode { Surface, Vertices };
   unsigned short m_flags;
   unsigned char m_numShapeKeyBits, m_dispatchType;
   float m_convexRadius;
   hkUint64 m_userData;
-  void *m_properties;
+  hkRefCountedProperties* m_properties;
   struct SdfQuery;
   struct SdfContactPoint;
   struct GetShapeKeysConfig;

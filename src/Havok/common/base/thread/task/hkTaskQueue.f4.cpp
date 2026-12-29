@@ -22,13 +22,14 @@ private:
     void* m_platformSemaphore;
 };
 
+class _RTL_CRITICAL_SECTION_DEBUG;
 class hkCriticalSection
 {
 public:
     hkCriticalSection(int spinCount);
     ~hkCriticalSection();
 private:
-    void* m_ownerThread;        // +0x00
+    _RTL_CRITICAL_SECTION_DEBUG* m_ownerThread;        // +0x00
     int   m_lockCount;          // +0x08
     int   m_recursionCount;     // +0x0c
     void* m_semaphore;          // +0x10

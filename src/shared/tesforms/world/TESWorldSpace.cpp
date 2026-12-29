@@ -1014,6 +1014,9 @@ extern const float real_3f800000;   // the floor's step of one (a shared float c
 extern int32_t uGridsToLoad_uValue_str;       // the fixed world's size in cells (its name is not known)
 
 // src: PC_PDB_2019 (layout)
+class TESObjectCELL;
+class BGSTerrainManager;
+class TESClimate;
 class TESWorldSpace : public TESForm {
 public:
     struct ShortPoint {
@@ -1028,9 +1031,9 @@ public:
     void* pTextureVtable;           // 0x30 TESTexture
     const char* pTextureName;       // 0x38
     void* CellMap[6];               // 0x40 BSTHashMap<int, TESObjectCELL*>
-    void* pPersistentCell;          // 0x70
-    void* pTerrainManager;          // 0x78
-    void* pClimate;                 // 0x80
+    TESObjectCELL* pPersistentCell;          // 0x70
+    BGSTerrainManager* pTerrainManager;          // 0x78
+    TESClimate* pClimate;                 // 0x80
     unsigned char cFlags;           // 0x88
     unsigned short sParentUseFlags; // 0x8a
     unsigned char cWorldFlags;      // 0x8c
@@ -1273,10 +1276,11 @@ struct TESFormFlagBits {
 };
 
 // TESForm: the base of every plugin form.
+class TESFileArray;
 class TESForm {
 public:
     void* vtbl;
-    void* pStatic;
+    TESFileArray* pStatic;
     union {
         unsigned int flags;
         TESFormFlagBits flagBits;
@@ -3173,8 +3177,9 @@ Created* Owner::TESWorldSpace_CreatePersistentCell()
 // @f4 0x140495f50
 namespace ns_TESWorldSpace_BuildTeleportDoorList {
 class TESObjectREFR;
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
-  void *allocator;
+  ScrapHeap* allocator;
 };
 extern void *BSTObjectArenaScrapAlloc_Allocate(const BSTObjectArenaScrapAlloc *self,
                            unsigned auiSize);
@@ -3788,6 +3793,8 @@ struct ReferenceMethods {
     TESObjectCELL* (*GetSaveParentCell)(TESObjectREFR*);
 };
 
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR {
 public:
     ReferenceMethods* methods;
@@ -3798,8 +3805,8 @@ public:
     char pad30[136];
     TESObjectCELL* parentCell;
     char data[48];
-    void* loadedData;
-    void* inventoryList;
+    LOADED_REF_DATA* loadedData;
+    BGSInventoryList* inventoryList;
     ExtraDataList* extraList;
 
     void IncRefCount() { handleRef.IncRefCount(); }
@@ -5921,9 +5928,10 @@ namespace ns_TESObjectCELL_ForEachReference_LargeRefDataUpdateFunc {
 class TESObjectREFR;
 
 // Payload of the functor a cell's reference walk passes to every reference.
+class BGSLargeRefData;
 struct LargeRefDataUpdateFunc
 {
-    void* pData;
+    BGSLargeRefData* pData;
 };
 
 // The reference list of a cell, newest entry last.  src: PDB 1.10.155
@@ -8032,10 +8040,11 @@ namespace BSContainer {
     };
 }
 
+class TESFileArray;
 class TESForm {
 public:
     void* __vftable;
-    void* SourceFiles;          // 0x08
+    TESFileArray* SourceFiles;          // 0x08
     unsigned int iFormFlags;    // 0x10
     unsigned int iFormID;       // 0x14
 };

@@ -421,7 +421,7 @@ public:
 struct hknpBridgeConstraintAtom
 {
     unsigned short m_type;                  // 00
-    void* m_buildJacobianFunc;              // 08
+    hkpConstraintData* m_buildJacobianFunc;              // 08
     hkpConstraintData* m_constraintData;    // 10
 };
 

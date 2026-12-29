@@ -98,6 +98,8 @@ public:
 };
 
 // src: RTTI
+class NiVisibleArray;
+class NiCamera;
 class NiCullingProcess {
 public:
     void DoCulling(NiAVObject* object);
@@ -107,8 +109,8 @@ public:
 
     const void* const* vtable;
     void* unk08;
-    void* m_pkVisibleSet;
-    void* m_pkCamera;
+    NiVisibleArray* m_pkVisibleSet;
+    NiCamera* m_pkCamera;
     void* unk20;
     void* unk28;
     void* unk30;

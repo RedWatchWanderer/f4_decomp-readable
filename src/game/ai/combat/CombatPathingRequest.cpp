@@ -1148,6 +1148,7 @@ public:
   virtual void Write(BSPathingStreamWrite &) const;
   char requestState[0x138];
 };
+class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest {
 public:
   virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
@@ -1157,7 +1158,7 @@ public:
   float fSearchRadius;
   float fSearchDistance;
   CombatObject *spSearchArea;
-  void *spUpdatingPath;
+  BSPathingSolution* spUpdatingPath;
 };
 // src: PC_PDB_2019 0x1411ee360
 void CombatPathingRequest::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
@@ -4235,6 +4236,7 @@ public:
 };
 
 // src: PC_PDB_2019 (CombatPathingGoalPolicyMultiGoal, reduced)
+class BSNavmesh;
 class CombatPathingGoalPolicyMultiGoal
 {
 public:
@@ -4254,7 +4256,7 @@ public:
     }
 
     CombatNavmeshSearch* pSearch;   // 00
-    void* pGoalNavmesh;             // 08 (reasoned names)
+    BSNavmesh* pGoalNavmesh;             // 08 (reasoned names)
     unsigned short usGoalTriangle;  // 10
     char m_unk12[0x6];
     NiPoint3 Goal;                  // 18
@@ -4268,8 +4270,8 @@ public:
 
     void Setup(CombatNavmeshSearch* apSearch);
 
-    void* pFirst;            // 00 (reasoned names)
-    void* pSecond;           // 08
+    CombatNavmeshSearch* pFirst;            // 00 (reasoned names)
+    CombatPathingRequest* pSecond;           // 08
     unsigned short usCount;  // 10
     unsigned short usStep;   // 12
     bool bDone;              // 14
@@ -7225,8 +7227,9 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;
@@ -7471,8 +7474,9 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* pNavmesh;        // +0x00
+    BSNavmesh* pNavmesh;        // +0x00
     uint16_t usTriangle;   // +0x08
     uint16_t unk0a;
     uint32_t unk0c;

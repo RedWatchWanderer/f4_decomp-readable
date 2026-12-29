@@ -39,6 +39,7 @@ public:
         hkString::memSet4(m_words.begin(), 0, m_words.getSize());
     }
 };
+class hknpHybridBroadPhaseTaskContext;
 class hknpHybridBroadPhase {
     typedef hknpHybridAabbTree<unsigned,unsigned,hkAabb16> Tree;
     hkRefPtr<const hknpBroadPhaseConfig> m_broadPhaseConfig;
@@ -48,7 +49,7 @@ class hknpHybridBroadPhase {
     hkArray<int> m_collideTreePairs;
     hkBitField m_dirtyBodies;
     unsigned m_minDirtyBodiesBit, m_maxDirtyBodiesBit;
-    void* m_taskContext;
+    hknpHybridBroadPhaseTaskContext* m_taskContext;
 public:
     virtual ~hknpHybridBroadPhase();
     hknpHybridBroadPhase(int maxNumBodies,const hknpBroadPhaseConfig* broadPhaseConfig);
@@ -515,9 +516,10 @@ struct hknpBodyId {
     unsigned m_value;
     explicit hknpBodyId(unsigned value) : m_value(value) {}
 };
+class hknpBroadPhaseConfig;
 class hknpHybridBroadPhase {
     virtual ~hknpHybridBroadPhase();
-    const void *m_broadPhaseConfig;
+    const hknpBroadPhaseConfig* m_broadPhaseConfig;
     HybridTree *m_trees[8];
     hkBool m_isTreeVolatile[8], m_isTreeDirty[8];
     int m_numLayers;
@@ -577,11 +579,12 @@ struct hknpBodyId {
   unsigned m_value;
   explicit hknpBodyId(unsigned v) : m_value(v) {}
 };
+class hknpShape;
 class hknpBody {
 public:
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
-  const void *m_shape;
+  const hknpShape* m_shape;
   hkAabb16 m_aabb;
   const hkAabb16 &getAabb() const { return m_aabb; }
   hknpBodyId m_id, m_nextAttachedBodyId;
@@ -671,13 +674,14 @@ struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdBaseDisc
 };
 
 // src: PC_PDB_2019 (field names and offsets from the pdb layout; types simplified)
+class hknpShape;
 class hknpBody
 {
 public:
     hkVector4f m_transform[4];        // 00 (hkTransformf: rotation columns and translation)
     hkUint32 m_flags;                 // 40
     hkUint32 m_collisionFilterInfo;   // 44
-    const void* m_shape;              // 48
+    const hknpShape* m_shape;              // 48
     hkAabb16 m_aabb;                  // 50
     hknpBodyId m_id;                  // 60
     hknpBodyId m_nextAttachedBodyId;  // 64
@@ -727,6 +731,7 @@ public:
     virtual void removeBodies(const hknpBodyId* ids, int numIds, hknpBody* bodies) = 0;
 };
 
+class hknpHybridBroadPhaseTaskContext;
 class hknpHybridBroadPhase : public hknpBroadPhase
 {
 public:
@@ -741,7 +746,7 @@ public:
     hkBitField m_dirtyBodies;                                                   // 78
     hkUint32 m_minDirtyBodiesBit;                                               // 90
     hkUint32 m_maxDirtyBodiesBit;                                               // 94
-    void* m_taskContext;                                                        // 98
+    hknpHybridBroadPhaseTaskContext* m_taskContext;                                                        // 98
 };
 
 // src: PC_PDB_2019 0x14178ad70
@@ -2769,6 +2774,7 @@ struct hknpQueryFilterData
 };
 
 // src: PDB 1.10.155 (the shape: the convex radius at its offset; the rest is a gap named by its offset)
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject
 {
 public:
@@ -2781,7 +2787,7 @@ public:
     hkUint8 m_dispatchType;
     float m_convexRadius;
     hkUint64 m_userData;
-    const void* m_properties;
+    const hkRefCountedProperties* m_properties;
     hkUint64 unknown028;
 };
 
@@ -3525,11 +3531,12 @@ struct __declspec(align(16)) hkAabb16 {
 struct hknpBodyId {
   unsigned m_value;
 };
+class hknpShape;
 class hknpBody {
 public:
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
-  const void *m_shape;
+  const hknpShape* m_shape;
   hkAabb16 m_aabb;
   const hkAabb16 &getAabb() const { return m_aabb; }
   hknpBodyId m_id, m_nextAttachedBodyId;
@@ -3736,11 +3743,12 @@ struct hknpBodyId
     : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdDiscriminant> {};
 struct hknpMotionId
     : hkHandle<unsigned, 0x7fffffff, struct hknpMotionIdDiscriminant> {};
+class hknpShape;
 class hknpBody {
 public:
   hkTransformf m_transform;
   unsigned m_flags, m_collisionFilterInfo;
-  const void *m_shape;
+  const hknpShape* m_shape;
   hkUint16 m_aabb[8];
   hknpBodyId m_id, m_nextAttachedBodyId;
   hknpMotionId m_motionId;

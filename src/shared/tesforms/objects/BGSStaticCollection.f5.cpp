@@ -330,6 +330,7 @@ int hkString_memCmp(const void* apBuf1, const void* apBuf2, int aiSize);
 
 // Havok 2014.1 physics material.
 
+class hknpSurfaceVelocity;
 class hknpMaterial
 {
 public:
@@ -359,14 +360,15 @@ public:
     hkHalf m_softContactForceFactor;                     // 0x28
     hkHalf m_softContactDampFactor;                      // 0x2A
     hkUint8 m_softContactSeperationVelocity;             // 0x2C
-    void* m_surfaceVelocity;                             // 0x30
+    hknpSurfaceVelocity* m_surfaceVelocity;                             // 0x30
     hkHalf m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance;   // 0x38
     hkUint64 m_userData;                                 // 0x40
 };
 
+class hknpShape;
 struct hknpBodyCinfo
 {
-    void* m_shape;               // 0x00
+    hknpShape* m_shape;               // 0x00
     hkUint32 m_reservedBodyId;   // 0x08
     hkUint32 m_motionId;         // 0x0C
     hkUint8 m_qualityId;         // 0x10
@@ -484,6 +486,8 @@ public:
     NiAVObject* m_pkSceneObject;   // 0x10
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject : public NiRefObject
 {
 public:
@@ -495,8 +499,8 @@ public:
     }
 
     void* m_kName;                                   // 0x10
-    void* m_spControllers;                           // 0x18
-    void* m_pExtra;                                  // 0x20
+    NiTimeController* m_spControllers;                           // 0x18
+    NiExtraDataContainer* m_pExtra;                                  // 0x20
     NiAVObject* m_pkParent;                          // 0x28
     NiTransform m_kLocal;                            // 0x30
     NiTransform m_kWorld;                            // 0x70
@@ -534,9 +538,10 @@ public:
     unsigned int uiSystemBodyIdx;              // 0x28
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc
 {
-    void* pHeap;
+    ScrapHeap* pHeap;
 };
 
 template <class T, class Alloc, unsigned int N>
@@ -648,6 +653,7 @@ namespace ns_BGSStaticCollection_lambda_2e21cd35_operator_call {
 extern const DirectX::XMVECTORF32 vBS2HkScaleSC_BGSStaticCollection;
 
 
+class hkLocalFrame;
 struct hknpBodyCinfo {
     hknpBodyCinfo();
     hknpBodyCinfo& operator=(const hknpBodyCinfo& arOther);
@@ -665,7 +671,7 @@ struct hknpBodyCinfo {
     hkVector4f m_position;
     hkQuaternionf m_orientation;
     unsigned char m_spuFlags;
-    void* m_localFrame;
+    hkLocalFrame* m_localFrame;
 };
 
 
@@ -723,6 +729,8 @@ struct NiTransform {
     float m_fScale;
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class NiAVObject : public NiRefObject {
 public:
     __forceinline void SetCollisionObject(NiCollisionObject* apObject)
@@ -733,8 +741,8 @@ public:
     }
 
     NiAVObject* m_pParent;              // 10
-    void* m_spControllers_m_pObject;
-    void* pExtra;
+    NiTimeController* m_spControllers_m_pObject;
+    NiExtraDataContainer* pExtra;
     void* m_pkParent;
     NiTransform m_kLocal;               // 30
     NiTransform m_kWorld;               // 70

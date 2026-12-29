@@ -577,6 +577,7 @@ public:
     virtual void SetAimController(CombatProjectileAimController* apController);  // src: reasoned
 };
 
+class BGSEquipSlot;
 class CombatInventoryItem
 {
 public:
@@ -606,7 +607,7 @@ public:
 
     unsigned char pad08[0x1c];
     int Flags;
-    void* Slot;
+    BGSEquipSlot* Slot;
 };
 
 // The magic aim speed multipliers for concentration and fire-and-forget spells, and the current game time.
@@ -1063,6 +1064,15 @@ public:
     T* pPtr;
 };
 
+class CombatGroup;
+class CombatState;
+class CombatInventory;
+class CombatBlackboard;
+class TESCombatStyle;
+class CombatAimController;
+class CombatViewController;
+class CombatArea;
+class CombatTargetSelector;
 class CombatController {
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
@@ -1075,36 +1085,36 @@ public:
     void* pUnknown028;
     void* pUnknown030;
     void* pUnknown038;
-    void* pUnknown040;
-    void* pUnknown048;
-    void* pUnknown050;
-    void* pUnknown058;
+    CombatGroup* pUnknown040;
+    CombatState* pUnknown048;
+    CombatInventory* pUnknown050;
+    CombatBlackboard* pUnknown058;
     void* pUnknown060;
     BSPointerHandle<Actor> hAttacker;         // +0x068
     BSPointerHandle<Actor> hTarget;           // +0x06c
     void* pUnknown070;
     void* pUnknown078;
-    void* pUnknown080;
+    TESCombatStyle* pUnknown080;
     void* pUnknown088;
     void* pUnknown090;
     void* pUnknown098;
     void* pUnknown0A0;
     void* pUnknown0A8;
-    void* pUnknown0B0;
-    void* pUnknown0B8;
+    CombatAimController* pUnknown0B0;
+    CombatAimController* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
     void* pUnknown0D0;
-    void* pUnknown0D8;
+    CombatViewController* pUnknown0D8;
     void* pUnknown0E0;
     void* pUnknown0E8;
     void* pUnknown0F0;
-    void* pUnknown0F8;
+    CombatArea* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
-    void* pUnknown118;
-    void* pUnknown120;
+    CombatTargetSelector* pUnknown118;
+    CombatTargetSelector* pUnknown120;
     void* pUnknown128;
     void* pUnknown130;
     void* pUnknown138;
@@ -1135,12 +1145,13 @@ public:
     void* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
-    void* pUnknown60;
+    CombatBehaviorThread* pUnknown60;
     CombatController* pCombatController;    // +0x68
 
     static CombatController* GetCurrentCombatController();
 };
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void* pUnknown000;
@@ -1180,10 +1191,10 @@ public:
     void* pUnknown110;
     void* pUnknown118;
     void* pUnknown120;
-    void* pUnknown128;
+    CombatBehaviorThread* pUnknown128;
     void* pUnknown130;
-    void* pUnknown138;
-    void* pUnknown140;
+    CombatBehaviorTreeNode* pUnknown138;
+    CombatBehaviorTreeNode* pUnknown140;
     void* pUnknown148;
     void* pUnknown150;
     CombatBehaviorController* pController;    // +0x158
@@ -1231,7 +1242,7 @@ public:
     void* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
-    void* pUnknown28;    // +0x28, casting is not started while set
+    MagicItem* pUnknown28;    // +0x28, casting is not started while set
 };
 
 class ActorMagicCaster : public MagicCaster {
@@ -1633,11 +1644,12 @@ public:
 
 
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     void* pUnknown10;
     void* pUnknown18;
 };
@@ -1723,6 +1735,15 @@ public:
     T* pPtr;
 };
 
+class CombatGroup;
+class CombatState;
+class CombatInventory;
+class CombatBlackboard;
+class TESCombatStyle;
+class CombatAimController;
+class CombatViewController;
+class CombatArea;
+class CombatTargetSelector;
 class CombatController {
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
@@ -1735,36 +1756,36 @@ public:
     void* pUnknown028;
     void* pUnknown030;
     void* pUnknown038;
-    void* pUnknown040;
-    void* pUnknown048;
-    void* pUnknown050;
-    void* pUnknown058;
+    CombatGroup* pUnknown040;
+    CombatState* pUnknown048;
+    CombatInventory* pUnknown050;
+    CombatBlackboard* pUnknown058;
     void* pUnknown060;
     BSPointerHandle<Actor> hAttacker;         // +0x068
     BSPointerHandle<Actor> hTarget;           // +0x06c
     void* pUnknown070;
     void* pUnknown078;
-    void* pUnknown080;
+    TESCombatStyle* pUnknown080;
     void* pUnknown088;
     void* pUnknown090;
     void* pUnknown098;
     void* pUnknown0A0;
     void* pUnknown0A8;
-    void* pUnknown0B0;
-    void* pUnknown0B8;
+    CombatAimController* pUnknown0B0;
+    CombatAimController* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
     void* pUnknown0D0;
-    void* pUnknown0D8;
+    CombatViewController* pUnknown0D8;
     void* pUnknown0E0;
     void* pUnknown0E8;
     void* pUnknown0F0;
-    void* pUnknown0F8;
+    CombatArea* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
-    void* pUnknown118;
-    void* pUnknown120;
+    CombatTargetSelector* pUnknown118;
+    CombatTargetSelector* pUnknown120;
     void* pUnknown128;
     void* pUnknown130;
     void* pUnknown138;
@@ -1795,12 +1816,13 @@ public:
     void* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
-    void* pUnknown60;
+    CombatBehaviorThread* pUnknown60;
     CombatController* pCombatController;    // +0x68
 
     static CombatController* GetCurrentCombatController();
 };
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void* pUnknown000;
@@ -1840,10 +1862,10 @@ public:
     void* pUnknown110;
     void* pUnknown118;
     void* pUnknown120;
-    void* pUnknown128;
+    CombatBehaviorThread* pUnknown128;
     void* pUnknown130;
-    void* pUnknown138;
-    void* pUnknown140;
+    CombatBehaviorTreeNode* pUnknown138;
+    CombatBehaviorTreeNode* pUnknown140;
     void* pUnknown148;
     void* pUnknown150;
     CombatBehaviorController* pController;    // +0x158
@@ -1882,7 +1904,7 @@ public:
     void* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
-    void* pUnknown28;    // +0x28, a spell is being cast while set
+    MagicItem* pUnknown28;    // +0x28, a spell is being cast while set
 };
 
 class ActorMagicCaster : public MagicCaster {
@@ -2512,6 +2534,7 @@ public:
 
 // Virtual slot names come from the symbol map (TESForm vtable);
 // slots it does not name are UnknownVirtual<offset>. Parameter names are guesses.
+class TESFileArray;
 class TESForm
 {
 public:
@@ -2590,7 +2613,7 @@ public:
     virtual void UnknownVirtual240();
     virtual void UnknownVirtual248();
 
-    void* SourceFiles;  // +08 a TESFileContainer, not used here
+    TESFileArray* SourceFiles;  // +08 a TESFileContainer, not used here
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -3276,9 +3299,10 @@ static inline CombatController *GetCombatController() {
   return CombatBehaviorController_pCurrentThread->pController->pCombatController;
 }
 extern float fCombatMagicDualCastInterruptTime_uValue_str;
+class ActorMagicCaster;
 class CombatBehaviorContextMagic {
 public:
-  void *pad00;
+  ActorMagicCaster* pad00;
   MagicItem *pSpell;
   bool CheckDualCastSpells() const throw();
 };
@@ -3610,7 +3634,7 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* pParent;                  // 10
+	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };
@@ -3739,6 +3763,7 @@ public:
 };
 
 // One running behavior tree.  src: RTTI
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
@@ -3749,7 +3774,7 @@ public:
     uint32_t lastObjectOffset;  // src: reasoned (the new context is the object at this offset minus one)
     uint8_t pad11c[0xC];
     CombatBehaviorStack::ObjectPtr context;
-    void* activeNode;  // src: reasoned (compared before and after the context's Enter)
+    CombatBehaviorTreeNode* activeNode;  // src: reasoned (compared before and after the context's Enter)
     uint8_t pad140[0x8];
     uint32_t state;  // src: reasoned (1: do not descend)
 };
@@ -3784,6 +3809,8 @@ public:
 
 
 // The context CombatBehaviorContextMagic behaviors run in.  src: RTTI (name); layout src: reasoned (32 bytes)
+class CombatMagicCaster;
+class CombatProjectileAimController;
 class CombatBehaviorContextMagic : public CombatStaticBlackboard<ContextBlackboard> {
 public:
     CombatBehaviorContextMagic() : first(0), second(0) {}
@@ -3794,8 +3821,8 @@ public:
     void Update() {}
 
     uint8_t unset[0x10];  // src: reasoned (not set by the constructor)
-    void* first;  // src: reasoned (cleared by the constructor)
-    void* second;  // src: reasoned (cleared by the constructor)
+    CombatMagicCaster* first;  // src: reasoned (cleared by the constructor)
+    CombatProjectileAimController* second;  // src: reasoned (cleared by the constructor)
 };
 
 // A tree node that makes a new context for its children.  src: RTTI

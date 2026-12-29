@@ -169,13 +169,14 @@ public:
   TESObjectCELL *GetCurrentCell();
 };
 extern TES *tes_2;
+class NiNode;
 class DECAL_CREATION_DATA {
 public:
   NiMatrix3 kProjection;
   NiPoint3A pOrigin, pDirection, pSurfaceNormal;
   Handle hObjRefr;
   NiPointer<NiAVObject> spAVObj;
-  void *pClone;
+  NiNode* pClone;
   BGSTextureSet *pTexSet, *pTexSet2;
   int iIndex;
   float fDecalWidth, fDecalHeight, fDecalDepth;

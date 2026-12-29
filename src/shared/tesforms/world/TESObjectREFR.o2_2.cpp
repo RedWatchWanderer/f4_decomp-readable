@@ -2628,13 +2628,14 @@ struct Object
     unsigned short m24;
 };
 
+class TESBoundObject;
 struct InitWornFunctor
 {
     Object3* rRef;
     void* rspBipedAnim;
     uint8_t pad10[0x4];
     int eCurrentFormType;
-    void* pCurrentObj;
+    TESBoundObject* pCurrentObj;
     uint8_t pad20[0x1];
     unsigned char bOK;
 };
@@ -3737,10 +3738,11 @@ uint32_t BSTEventSinkActivation_EventPtrArray::BSTArray_BSTEventSink_Activation_
 // @f4 0x1404294d0
 namespace ns_BSTArray_NiAVObject_BSScrapArrayAllocator_Add_TESObjectREFR {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };
@@ -4114,11 +4116,12 @@ enum FormType : unsigned char {
 };  // src: modding community
 
 // src: modding community
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFlags;
@@ -7983,10 +7986,11 @@ struct BGSZoneTargetListener;
 struct Object2;
 struct Object3;
 
+class ZoneEntry;
 struct BGSZoneTargetListener
 {
     uint8_t pad0[0x8];
-    void* pZones;
+    ZoneEntry* pZones;
 };
 
 struct Object2
@@ -9477,6 +9481,7 @@ struct TOPIC_INFO_DATA
     unsigned char m_ucPad0[0x02];
 };
 
+class TESGlobal;
 class TESTopicInfo
 {
 public:
@@ -9485,7 +9490,7 @@ public:
 private:
     char m_kUnused00[0x20];            // +0x00
     TESTopic* pParentTopic;            // +0x20
-    void* pResetGlobal;                // +0x28
+    TESGlobal* pResetGlobal;                // +0x28
     TESTopicInfo* pDataInfo;           // +0x30
     char m_kConditions[0x08];          // +0x38
     unsigned short iInfoIndex;         // +0x40

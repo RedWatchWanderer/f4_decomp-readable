@@ -190,13 +190,15 @@ public:
 };
 
 // src: PDB 1.10.155
+class hknpPhysicsSystemData;
+class hknpPhysicsSystem;
 class bhkPhysicsSystem {
 public:
 	const bhkWorld* getBhkWorld() const;
 
 	unsigned char unknown000[0x10];
-	void* spSystemData;
-	void* spSystemInstance;
+	hknpPhysicsSystemData* spSystemData;
+	hknpPhysicsSystem* spSystemInstance;
 	bool ActivateOnAdd;
 };
 

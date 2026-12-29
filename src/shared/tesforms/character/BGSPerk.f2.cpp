@@ -8,15 +8,19 @@ namespace ns_BGSPerk_IsPerkAttainable {
 // Walks perk conditions; for sex (0x46) runs GetIsSexConditionFunction and keeps the 1.0 result.
 
 
+class TESQuest;
+class BGSStoryEvent;
+class Actor;
+class BGSPackageDataList;
 struct ConditionCheckParams {
 	ConditionCheckParams(TESObjectREFR* apActionRef);
 
 	TESObjectREFR* pActionRef;
 	TESObjectREFR* pTargetRef;
-	const void* pScopeQuest;
-	const void* pScopeEvent;
-	void* pScopeActor;
-	const void* pRunningPackageData;
+	const TESQuest* pScopeQuest;
+	const BGSStoryEvent* pScopeEvent;
+	Actor* pScopeActor;
+	const BGSPackageDataList* pRunningPackageData;
 	void* pObjectTemplateItem;
 	const void* pExtraForms[5];
 	unsigned int uiExtraFormCount;

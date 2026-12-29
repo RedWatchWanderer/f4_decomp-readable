@@ -179,11 +179,12 @@ public:
     MEM_CONTEXT ePrevious;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
 
-    void* pHeap;
+    ScrapHeap* pHeap;
     void* pBuffer;
     uint32_t uiBufferSize;
 };

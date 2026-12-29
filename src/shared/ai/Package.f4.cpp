@@ -201,11 +201,12 @@ struct PACKAGE_DATA
 	uint32_t pad0C;
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
 	const void* const* vtable;
-	void* pSourceFiles;
+	TESFileArray* pSourceFiles;
 	uint32_t iFormFlags;
 	uint32_t iFormID;
 	uint16_t sInGameFormFlags;
@@ -393,9 +394,10 @@ public:
   void LoadVMData(TESFile *apFile) const;
   void LoadSoundTagComponent(TESFile *apFile);
 };
+class TESConditionItem;
 class TESCondition {
 public:
-  void *pHead;
+  TESConditionItem* pHead;
   void Load(TESFile *apFile);
 };
 class BGSIdleCollection {
@@ -1085,6 +1087,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESPackage: its TESForm base is at 0)
+class TESPackageData;
 class TESPackage : public TESForm
 {
 public:
@@ -1095,7 +1098,7 @@ public:
     uint64_t unk20;                 // 20
     uint64_t unk28;                 // 28
     // src: PC_PDB_2019 (the members)
-    void* pPackData;                // 30  TESPackageData
+    TESPackageData* pPackData;                // 30  TESPackageData
     PackageLocation* pPackLoc;      // 38
 };
 
@@ -1469,6 +1472,12 @@ public:
 };
 
 // src: PC_PDB_2019 (TESPackage: its TESForm base is at 0; 0xc8 bytes)
+class TESPackageData;
+class PackageTarget;
+class BGSIdleCollection;
+class TESConditionItem;
+class TESCombatStyle;
+class TESQuest;
 class TESPackage : public TESForm
 {
 public:
@@ -1483,15 +1492,15 @@ public:
     uint16_t unk26;                 // 26
     uint64_t unk28;                 // 28
     // src: PC_PDB_2019 (the members; the member structures are written as plain words)
-    void* pPackData;                // 30  TESPackageData
+    TESPackageData* pPackData;                // 30  TESPackageData
     PackageLocation* pPackLoc;      // 38
-    void* pPackTarg;                // 40  PackageTarget
-    void* pIdleCollection;          // 48  BGSIdleCollection
+    PackageTarget* pPackTarg;                // 40  PackageTarget
+    BGSIdleCollection* pIdleCollection;          // 48  BGSIdleCollection
     uint64_t packSched;             // 50  PackageSchedule, 50 to 60
     uint64_t unk58;                 // 58
-    void* packConditions;           // 60  TESCondition
-    void* pCombatStyle;             // 68  TESCombatStyle
-    void* pOwnerQuest;              // 70  TESQuest
+    TESConditionItem* packConditions;           // 60  TESCondition
+    TESCombatStyle* pCombatStyle;             // 68  TESCombatStyle
+    TESQuest* pOwnerQuest;              // 70  TESQuest
     uint64_t OnBegin;               // 78  PackageEventAction, 78 to 90
     uint64_t unk80;                 // 80
     uint64_t unk88;                 // 88

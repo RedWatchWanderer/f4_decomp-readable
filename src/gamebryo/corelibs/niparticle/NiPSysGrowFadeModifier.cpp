@@ -6,6 +6,7 @@
 namespace ns_NiPSysGrowFadeModifier_CopyMembers {
 // Particle modifier that scales a particle by age: it grows from birth, then fades out.
 // Class name from the RTTI vtable ??_7NiPSysGrowFadeModifier@@6B@.
+class NiParticleSystem;
 class NiPSysGrowFadeModifier {
 public:
     void CopyMembers(NiPSysGrowFadeModifier* pkDest);
@@ -16,7 +17,7 @@ public:
     void* m_pkName;                // 0x10
     uint32_t m_uiOrder;            // 0x18
     uint32_t m_uiUnk1C;            // 0x1C
-    void* m_pkTarget;              // 0x20
+    NiParticleSystem* m_pkTarget;              // 0x20
     bool m_bActive;                // 0x28
     uint8_t m_ucUnk29;             // 0x29
     uint16_t m_usUnk2A;            // 0x2A

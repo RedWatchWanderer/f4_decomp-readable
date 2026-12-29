@@ -87,10 +87,11 @@ void* hkbCharacter_getName(Owner* self, void* result)
 namespace ns_hkbCharacter_getSpatialQueryInterface {
 
 
+class hkbPhysicsInterface;
 class hkbWorld {
 public:
     char m_reserved[0xf8];
-    void* m_spatialQueryHolder;
+    hkbPhysicsInterface* m_spatialQueryHolder;
 };
 
 class hkbCharacter {
@@ -274,7 +275,7 @@ public:
     NameRef m_originalSkeletonName;
     char m_pad[8];
     hkMatrix4f m_boneFromAttachment;
-    void* m_attachment;
+    hkReferencedObject* m_attachment;
     NameRef m_name;
     hkInt16 m_boneIndex;
 };
@@ -310,6 +311,7 @@ public:
     hkBool m_isActive;
 };
 
+class hkbGeneratorOutput;
 class hkbCharacter
 {
 public:
@@ -317,7 +319,7 @@ public:
     void allocateOutput() throw();
 
     char m_pad0[0x30];
-    void* m_generatorOutput;
+    hkbGeneratorOutput* m_generatorOutput;
     char m_pad1[0x78 - 0x38];
     hkbCharacterSetup* m_setup;
     hkbBehaviorGraph* m_behaviorGraph;

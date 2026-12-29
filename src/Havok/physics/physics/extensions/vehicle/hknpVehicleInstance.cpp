@@ -129,25 +129,37 @@ struct hkpVehicleFrictionStatus {
     }
 };
 
+class hknpVehicleData;
+class hknpVehicleDriverInput;
+class hknpVehicleSteering;
+class hknpVehicleEngine;
+class hknpVehicleTransmission;
+class hknpVehicleBrake;
+class hknpVehicleSuspension;
+class hknpVehicleAerodynamics;
+class hknpVehicleWheelCollide;
+class hknpTyremarksInfo;
+class hknpVehicleVelocityDamper;
+class hknpVehicleDriverInputStatus;
 class hknpVehicleInstance : public hknpUnaryAction {
 public:
     hknpVehicleInstance(hknpBodyId chassis, hknpWorld* world);
 
     hknpWorld* m_world;
-    void* m_data;
-    void* m_driverInput;
-    void* m_steering;
-    void* m_engine;
-    void* m_transmission;
-    void* m_brake;
-    void* m_suspension;
-    void* m_aerodynamics;
-    void* m_wheelCollide;
-    void* m_tyreMarks;
-    void* m_velocityDamper;
+    hknpVehicleData* m_data;
+    hknpVehicleDriverInput* m_driverInput;
+    hknpVehicleSteering* m_steering;
+    hknpVehicleEngine* m_engine;
+    hknpVehicleTransmission* m_transmission;
+    hknpVehicleBrake* m_brake;
+    hknpVehicleSuspension* m_suspension;
+    hknpVehicleAerodynamics* m_aerodynamics;
+    hknpVehicleWheelCollide* m_wheelCollide;
+    hknpTyremarksInfo* m_tyreMarks;
+    hknpVehicleVelocityDamper* m_velocityDamper;
     hkArray<uint8_t> m_wheelsInfo;
     hkpVehicleFrictionStatus m_frictionStatus;
-    void* m_deviceStatus;
+    hknpVehicleDriverInputStatus* m_deviceStatus;
     hkArray<uint8_t> m_isFixed;
     float m_wheelsTimeSinceMaxPedalInput;
     uint8_t m_tryingToReverse;
@@ -214,7 +226,7 @@ template <> struct hknpThreadSafetyCheck::Accessor<1> {
   ~Accessor() { m_owner.releaseWriteAccess(); }
 };
 struct hknpBodyManager {
-  void *m_world;
+  hknpWorld* m_world;
   void *m_motionManager;
   hkArray<hknpBody> m_bodies;
   char m_state[168];
@@ -298,6 +310,8 @@ public:
   bool m_alreadyUsed;
   virtual void init(const hknpVehicleInstance *);
 };
+class hknpVehicleAerodynamics;
+class hknpVehicleDriverInputStatus;
 class hknpVehicleInstance : public hknpUnaryAction {
 public:
   struct WheelInfo {
@@ -318,12 +332,12 @@ public:
   hknpVehicleData *m_data;
   void *m_driverInput, *m_steering, *m_engine, *m_transmission, *m_brake;
   hknpVehicleSuspension *m_suspension;
-  void *m_aerodynamics;
+  hknpVehicleAerodynamics* m_aerodynamics;
   hknpVehicleWheelCollide *m_wheelCollide;
   void *m_tyreMarks, *m_velocityDamper;
   hkArray<WheelInfo> m_wheelsInfo;
   float m_frictionStatus[18];
-  void *m_deviceStatus;
+  hknpVehicleDriverInputStatus* m_deviceStatus;
   hkArray<hkBool> m_isFixed;
   float m_wheelsTimeSinceMaxPedalInput;
   hkBool m_tryingToReverse;
@@ -1146,6 +1160,7 @@ struct ThreadSafetyWorld
     uint8_t* motions;
 };
 
+class hknpVehicleVelocityDamper;
 struct hknpVehicleInstance
 {
     struct StepResults;
@@ -1154,7 +1169,7 @@ struct hknpVehicleInstance
     int32_t m_bodyId;
     ThreadSafetyWorld* m_world;
     uint8_t padding28[0x78 - 0x28];
-    const void* m_velocityDamper;
+    const hknpVehicleVelocityDamper* m_velocityDamper;
 
     void simulateVehicle(
         float deltaTime,
@@ -2882,7 +2897,7 @@ template <int Mode> struct hknpThreadSafetyCheck::Accessor {
     __forceinline ~Accessor() { m_owner.releaseReadAccess(); }
 };
 struct hknpBodyManager {
-    void* m_world;
+    hknpWorld* m_world;
     void* m_motionManager;
     hkArray<hknpBody> m_bodies;
     char m_state[168];
@@ -2893,12 +2908,13 @@ struct hknpMotionManager {
     hkArray<hknpMotion> m_motions;
     __forceinline const hknpMotion& getMotion(hknpMotionId id) const { return m_motions[int(id.value())]; }
 };
+class hknpMotionPropertiesLibrary;
 class hknpWorld : public hkReferencedObject {
 public:
     hknpBodyManager m_bodyManager;
     hknpMotionManager m_motionManager;
     char m_simulationState[1248];
-    void* m_motionPropertiesLibrary;
+    hknpMotionPropertiesLibrary* m_motionPropertiesLibrary;
     char m_worldSettings[184];
     mutable hknpThreadSafetyCheck m_threadSafetyCheck;
 
@@ -3129,6 +3145,8 @@ class hknpAction : public hkReferencedObject {
 class hknpUnaryAction : public hknpAction {
     unsigned m_bodyId;
 };
+class hknpWorld;
+class hknpVehicleDriverInputStatus;
 class hknpVehicleInstance : public hknpUnaryAction {
     struct WheelInfo {
         hkContactPoint m_contactPoint;
@@ -3142,13 +3160,13 @@ class hknpVehicleInstance : public hknpUnaryAction {
         float m_sideForce, m_forwardSlipVelocity, m_sideSlipVelocity;
     };
     struct FrictionStatus { float m_axis[2][9]; };
-    void *m_world;
+    hknpWorld* m_world;
     hknpVehicleData *m_data;
     void *m_driverInput, *m_steering, *m_engine, *m_transmission, *m_brake;
     void *m_suspension, *m_aerodynamics, *m_wheelCollide, *m_tyreMarks, *m_velocityDamper;
     hkArray<WheelInfo> m_wheelsInfo;
     FrictionStatus m_frictionStatus;
-    void *m_deviceStatus;
+    hknpVehicleDriverInputStatus* m_deviceStatus;
     hkArray<hkBool> m_isFixed;
 protected:
     void getAxleParamsFromWheel(int, float, float, float, hkpVehicleFrictionSolverAxleParams&);
@@ -4302,7 +4320,7 @@ template <int Mode> struct hknpThreadSafetyCheck::Accessor {
   ~Accessor() { m_owner.releaseReadAccess(); }
 };
 struct hknpBodyManager {
-  void *m_world;
+  hknpWorld* m_world;
   void *m_motionManager;
   hkArray<hknpBody> m_bodies;
   char m_state[168];
@@ -4499,10 +4517,11 @@ void hknpVehicleInstance::applySuspensionForces(float deltaTime,
 namespace ns_hknpVehicleInstance_applyDampingToAxleAccumulators {
 #define g_vectorfConstants g_vectorfConstants_2
 
+class hknpShape;
 struct hknpBody {
     hkTransformf m_transform;
     unsigned m_flags, m_collisionFilterInfo;
-    const void* m_shape;
+    const hknpShape* m_shape;
     hkUint16 m_aabb[8];
     hknpBodyId m_id, m_nextAttachedBodyId;
     hknpMotionId m_motionId;
@@ -4538,7 +4557,7 @@ template <int Mode> struct hknpThreadSafetyCheck::Accessor {
     ~Accessor() { m_owner.releaseReadAccess(); }
 };
 struct hknpBodyManager {
-    void* m_world;
+    hknpWorld* m_world;
     void* m_motionManager;
     hkArray<hknpBody> m_bodies;
     char m_state[168];
@@ -4738,12 +4757,13 @@ struct hkpVehicleFrictionDescription { char unk[8]; };
 struct hkpVehicleFrictionSolverParams { char unk[8]; };
 struct hknpVehicleData { char unk00[0xb0]; hkpVehicleFrictionDescription m_frictionDescription; };
 void hkVehicleFrictionApplyVehicleFriction(const hkpVehicleStepInfo&, const hkpVehicleFrictionDescription&, hkpVehicleFrictionSolverParams&, hkpVehicleFrictionStatus&);
+class hknpWorld;
 class hknpVehicleInstance
 {
 public:
     virtual void v0();
     char unk08[0x18];
-    void* m_world;
+    hknpWorld* m_world;
     hknpVehicleData* m_data;
     char unk30[0x60];
     hkpVehicleFrictionStatus m_frictionStatus;

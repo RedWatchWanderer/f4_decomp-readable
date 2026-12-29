@@ -138,12 +138,13 @@ public:
   char formData[0x20];
   TESTopic *pParentTopic;
 };
+class TESQuest;
 class DialogueItem {
 public:
   char responses[0x18];
   TESTopicInfo *pInfo;
   TESTopic *pTopic;
-  void *pQuest;
+  TESQuest* pQuest;
   TESObjectREFR *pSpeaker;
   unsigned CurrentResponse;
   bool bEndResponse, bCanSkip, bSubtitle;
@@ -152,7 +153,7 @@ public:
 };
 struct BGSProcessParams {
   Actor *actor;
-  void *package;
+  TESQuest* package;
   BGSPackageDataList *packageData;
 };
 struct BGSProcedureSayExecState {
@@ -174,12 +175,13 @@ public:
       ptr->handleRef.DecRefCount();
   }
 };
+class BGSPackageFlagOverrides;
 class BGSProcedureBase {
 public:
   virtual void Process(BGSProcessContext &arContext) const = 0;
   char Parameters[32];
   unsigned uiFlags;
-  void *pFlagOverrides;
+  BGSPackageFlagOverrides* pFlagOverrides;
   IPackageData *Param(BGSProcessContext &context, unsigned index) const {
     return BGSProcedureBase_ParameterArray_GetParam_2(const_cast<char *>(Parameters), index,
                          context.GetPackageData());

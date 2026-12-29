@@ -497,11 +497,12 @@ public:
     virtual void Destroy(IAIWorldLocation* location);          // 0x10
 };
 
+class TESQuest;
 class BGSProcessParams
 {
 public:
     void* rProcessingActor;
-    void* pQuest;
+    TESQuest* pQuest;
     struct BGSPackageDataList* pDataList;   // 0x10
 };
 

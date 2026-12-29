@@ -20,6 +20,7 @@ struct TESTopic
     uint8_t flags;
 };
 
+class TESGlobal;
 class TESTopicInfo
 {
 public:
@@ -40,7 +41,7 @@ public:
 
     uint8_t pad08[0x18];
     TESTopic* pParentTopic;
-    void* pSharedInfo;
+    TESGlobal* pSharedInfo;
     uint8_t pad30[0x13];
     uint8_t cSaidOnce;
     union

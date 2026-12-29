@@ -616,11 +616,12 @@ struct TargetVTable {
     void (*RemoveChild)(void* self, void* child);
 };
 
+class NiExtraDataContainer;
 class NiNode {
 public:
     TargetVTable* vtable;
     uint64_t reserved[3];
-    void* printData;
+    NiExtraDataContainer* printData;
 };
 
 struct PrintDataArray {

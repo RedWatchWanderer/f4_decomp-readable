@@ -387,9 +387,10 @@ class NiRTTI {public:
 };
 extern const NiRTTI NiPointLight_ms_RTTI;
 
+class NiCamera;
 class NiUpdateData {public:
 	float fTime;
-	void* pCamera;
+	NiCamera* pCamera;
 	void* pExtra;
 	unsigned int uiFlags;
 	NiUpdateData() : fTime(0.0f), pCamera(0), pExtra(0), uiFlags(0) {}
@@ -741,6 +742,7 @@ public:
 // The MultiCellVisibilityData singleton instance.
 extern BSPrecomputedVisibility::MultiCellVisibilityData* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
+class BSFogProperty;
 class ShadowSceneNode : public NiNode
 {
 public:
@@ -769,7 +771,7 @@ public:
     bool bWireframe;                                                         // +0x226
     bool bOpaqueWireframe;                                                   // +0x227
     bool bAlwaysUpdateLights;                                                // +0x228
-    void* spFog;                                                             // +0x230
+    BSFogProperty* spFog;                                                             // +0x230
     BSPortalGraph* pBSPortalGraph;                                           // +0x238
     BSTArray<BSShadowLight*, BSTArrayHeapAllocator> lShadowLightAccum;       // +0x240
 };
@@ -3012,6 +3014,8 @@ struct LightMethods {
   void *lightMethods[3];
   bool (*GetIsShadowLight)(const BSLight *);
 };
+class BSPortalGraph;
+class NiTexture;
 class BSLight {
 public:
   LightMethods *methods;
@@ -3027,9 +3031,9 @@ public:
   char renderState[0xb8 - 0x1c];
   NiLight *spLight;
   char sceneState[0x138 - 0xc0];
-  void *pPortalGraph;
+  BSPortalGraph* pPortalGraph;
   char portalState[0x158 - 0x140];
-  void *spGoboTexture;
+  NiTexture* spGoboTexture;
   char runtimeState[0x172 - 0x160];
   bool bDynamicLight;
   char flags[5];
@@ -3039,7 +3043,7 @@ public:
 class ShadowSceneNode {
 public:
   char node[0x238];
-  void *pBSPortalGraph;
+  BSPortalGraph* pBSPortalGraph;
 };
 class NiCullingProcess;
 extern void ShadowSceneNode_UpdateQueuedDynamicLight(ShadowSceneNode *, BSLight *);
@@ -4372,9 +4376,10 @@ uint32_t BSLightPtrArray::Add(BSLight* const& item)
 namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode {
 // The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 
@@ -4401,10 +4406,11 @@ uint32_t ScrapPointerArray::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_
 // @f4 0x1428171c0
 namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode_2 {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

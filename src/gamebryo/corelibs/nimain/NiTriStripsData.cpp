@@ -442,7 +442,9 @@ NiTriStripsData::NiTriStripsData(uint16_t usVertices, NiGeometryData::TPtrAlloca
 // @f4 0x141bd6bb0
 namespace ns_NiTriStripsData_ctor_ushort_NiPoint2 {
 // src: PC_PDB_2019 0x141bd6bb0
-class NiPoint2; class NiPoint3; class NiColorA;
+class NiPoint2;
+class NiPoint3;
+class NiColorA;
 class NiGeometryData {
 public:
     enum DataFlags { NONE = 0 };
@@ -473,7 +475,9 @@ NiTriStripsData::NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtr
 // @f4 0x141bd6c40
 namespace ns_NiTriStripsData_ctor_NiColorA_DataFlags {
 // src: PC_PDB_2019 0x141bd6c40
-class NiPoint2; class NiPoint3; class NiColorA;
+class NiPoint2;
+class NiPoint3;
+class NiColorA;
 class NiGeometryData {
 public:
     enum DataFlags { NONE = 0 };
@@ -504,7 +508,9 @@ NiTriStripsData::NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtr
 // @f4 0x141bd6cd0
 namespace ns_NiTriStripsData_ctor_ushort_NiColorA {
 // src: PC_PDB_2019 0x141bd6cd0
-class NiPoint2; class NiPoint3; class NiColorA;
+class NiPoint2;
+class NiPoint3;
+class NiColorA;
 class NiGeometryData {
 public:
     enum DataFlags { NONE = 0 };
@@ -739,6 +745,10 @@ Object* NiTriStripsData_ctor(Object* apThis)
 // @f4 0x141bd6fa0
 namespace ns_NiTriStripsData_GetTriangleIndices {
 // src: RTTI (.?AVNiTriStripsData@@); fields from this function, names from the modding community (Gamebryo)
+class NiPoint3;
+class NiColorA;
+class NiPoint2;
+class NiAdditionalGeometryData;
 class NiTriStripsData {
 public:
     virtual ~NiTriStripsData();
@@ -748,13 +758,13 @@ public:
     void* unk18;
     void* unk20;
     void* unk28;
-    void* VertexA_Ptr;
-    void* NormalA_Ptr;
-    void* ColorA_Ptr;
-    void* TextureA_Ptr;
+    NiPoint3* VertexA_Ptr;
+    NiPoint3* NormalA_Ptr;
+    NiColorA* ColorA_Ptr;
+    NiPoint2* TextureA_Ptr;
     void* unk50;
     void* unk58;
-    void* m_spAdditionalGeomData_m_pObject;
+    NiAdditionalGeometryData* m_spAdditionalGeomData_m_pObject;
     void* unk68;
     void* unk70;
     void* unk78;

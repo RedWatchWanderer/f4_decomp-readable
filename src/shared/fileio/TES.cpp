@@ -615,19 +615,22 @@ void TES::UpdateCurrentGridCell(const NiPoint3& arPos, bool abAllowQueue,
 namespace ns_TES_UpdateLoadedAreaBound {
 struct TES;
 
+class GridCellArray;
+class TESObjectCELL;
+class LoadedAreaBound;
 struct TES
 {
     void UpdateLoadedAreaBound(bool);
 
     uint8_t unknown000[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     uint8_t unknown020[0x28];
     int iCurrentGridX;
     int iCurrentGridY;
     uint8_t unknown050[0x8];
-    void* pInteriorCell;
+    TESObjectCELL* pInteriorCell;
     uint8_t unknown060[0xd0];
-    void* spLoadedAreaBound_m_pObject;
+    LoadedAreaBound* spLoadedAreaBound_m_pObject;
 };
 
 void* TES_GetGridCellCell(TES*, int, int);  // TES::GetGridCellCell (src: PDB 1.10.155)
@@ -662,8 +665,9 @@ void TES::UpdateLoadedAreaBound(bool clearFirst)
 // @f4 0x1400f6600
 namespace ns_TES_ResizeGrid {
 // Grid cell stored in a GridCellArray; its first word is the cell reference.
+class TESObjectCELL;
 struct GridCell {
-    void* pCell;
+    TESObjectCELL* pCell;
 };
 
 // GridArray is the polymorphic base of GridCellArray.
@@ -1631,10 +1635,11 @@ namespace ns_TES_RunReferenceMovement {
 extern void BSTArrayBase_ctor(BSTArrayBase* self) throw();  // BSTArrayBase::BSTArrayBase
 extern void BSTArrayBase_dtor(BSTArrayBase* self) throw();  // BSTArrayBase::~BSTArrayBase
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate() throw();
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 };
@@ -2810,10 +2815,11 @@ extern "C" void BSTEventSource_LoadingStatusChanged_Event_Notify(void* apSource,
 extern "C" BSFixedString const& InterfaceStrings_QLoadingMenuNewLocation();
 extern "C" void SendLoadingMenuMessage(UI_MESSAGE_TYPE aType, BSFixedString const& arText, BGSLocation* apLocation, bool aInterior);
 
+class Sky;
 class TES {
     unsigned char before[0x98];
 public:
-    void* pSky;                                  // 0x98
+    Sky* pSky;                                  // 0x98
 private:
     unsigned char between[0x25];
 public:
@@ -2896,10 +2902,11 @@ public:
     GridCell* Get(unsigned int x, unsigned int y) const;
 };
 
+class TESFileArray;
 class TESObjectCELL {
 public:
     void* unk00;      // 0x00
-    void* SourceFiles_pArray;      // 0x08
+    TESFileArray* SourceFiles_pArray;      // 0x08
     void* unk10;      // 0x10
     void* unk18;      // 0x18
     void* unk20;      // 0x20
@@ -2948,6 +2955,10 @@ extern void TESObjectCELL_ForEachReference_SetCullMarkersMultiBoundFunctor(TESOb
 extern void SetCullCellMarkers(TESObjectCELL* pCell, bool abDohide);
 }
 
+class NiDirectionalLight;
+class NiFogProperty;
+class TESRegion;
+class Sky;
 class TES {
 public:
     void CullMarkers(bool abDohide);
@@ -2957,10 +2968,10 @@ public:
     void* pGridDistantA;                     // 0x10
     GridCellArray* pGridCellA;               // 0x18
     NiNode* pObjRoot;                        // 0x20
-    void* pLODLandRoot;                      // 0x28
-    void* pObjLODWaterRoot;                  // 0x30
-    void* pObjLight;                         // 0x38
-    void* pObjFog;                           // 0x40
+    NiNode* pLODLandRoot;                      // 0x28
+    NiNode* pObjLODWaterRoot;                  // 0x30
+    NiDirectionalLight* pObjLight;                         // 0x38
+    NiFogProperty* pObjFog;                           // 0x40
     int iCurrentGridX;                       // 0x48
     int iCurrentGridY;                       // 0x4C
     int iCurrentQueuedX;                     // 0x50
@@ -2974,8 +2985,8 @@ public:
     int iSaveGridY;                          // 0x7C
     void* pfnTACCallbackFunc;                // 0x80
     void* pTACCallbackData;                  // 0x88
-    void* pTACRegionFilter;                  // 0x90
-    void* pSky;                              // 0x98
+    TESRegion* pTACRegionFilter;                  // 0x90
+    Sky* pSky;                              // 0x98
     uint64_t listActiveImageSpaceModifiers0; // 0xA0
     uint64_t listActiveImageSpaceModifiers1; // 0xA8
     unsigned int iTotalToLoad;               // 0xB0
@@ -3051,10 +3062,11 @@ public:
     GridCell* Get(unsigned int x, unsigned int y) const;
 };
 
+class TESFileArray;
 class TESObjectCELL {
 public:
     void* unk00;      // 0x00
-    void* SourceFiles_pArray;      // 0x08
+    TESFileArray* SourceFiles_pArray;      // 0x08
     void* unk10;      // 0x10
     void* unk18;      // 0x18
     void* unk20;      // 0x20
@@ -3102,6 +3114,10 @@ extern TESObjectCELL* pBoundMarker;
 extern void TESObjectCELL_ForEachReference_SetCullMarkersMultiBoundFunctor(TESObjectCELL* pCell, SetCullMarkersMultiBoundFunctor* pFunctor);
 }
 
+class NiDirectionalLight;
+class NiFogProperty;
+class TESRegion;
+class Sky;
 class TES {
 public:
     void CullMultibounds(bool abDohide);
@@ -3111,10 +3127,10 @@ public:
     void* pGridDistantA;                     // 0x10
     GridCellArray* pGridCellA;               // 0x18
     NiNode* pObjRoot;                        // 0x20
-    void* pLODLandRoot;                      // 0x28
-    void* pObjLODWaterRoot;                  // 0x30
-    void* pObjLight;                         // 0x38
-    void* pObjFog;                           // 0x40
+    NiNode* pLODLandRoot;                      // 0x28
+    NiNode* pObjLODWaterRoot;                  // 0x30
+    NiDirectionalLight* pObjLight;                         // 0x38
+    NiFogProperty* pObjFog;                           // 0x40
     int iCurrentGridX;                       // 0x48
     int iCurrentGridY;                       // 0x4C
     int iCurrentQueuedX;                     // 0x50
@@ -3128,8 +3144,8 @@ public:
     int iSaveGridY;                          // 0x7C
     void* pfnTACCallbackFunc;                // 0x80
     void* pTACCallbackData;                  // 0x88
-    void* pTACRegionFilter;                  // 0x90
-    void* pSky;                              // 0x98
+    TESRegion* pTACRegionFilter;                  // 0x90
+    Sky* pSky;                              // 0x98
     uint64_t listActiveImageSpaceModifiers0; // 0xA0
     uint64_t listActiveImageSpaceModifiers1; // 0xA8
     unsigned int iTotalToLoad;               // 0xB0
@@ -3960,8 +3976,9 @@ struct TESLoad {
     void* DeadCount;            // 0xe0 (BSTArray data pointer)
 };
 
+class TESObjectCELL;
 struct GridCell {
-    void* vtable;               // 0x0
+    TESObjectCELL* vtable;               // 0x0
     char pad2[0xC];
     unsigned int iFormID;       // 0x14
 };
@@ -5801,9 +5818,10 @@ bool TES_FindClosestReferenceOfBaseObjectWithinRadius(const void* self, const vo
 
 // @f4 0x1400feec0
 namespace ns_TES_FindRandomReferenceOfBaseObjectWithinRadius {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void* data;
     uint32_t capacity;
 };
@@ -6095,9 +6113,10 @@ bool TES_FindClosestReferenceOfAnyBaseObjectOfSetWithinRadius(const void* self, 
 
 // @f4 0x1400ff1d0
 namespace ns_TES_FindRandomReferenceOfAnyBaseObjectOfSetWithinRadius {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void* data;
     uint32_t capacity;
 };
@@ -7167,6 +7186,10 @@ class TESWorldSpace;
 class ImageSpaceModifierInstance;
 
 // Layout from PC_PDB_2019; only the fields up to pWorldSpace are declared.
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL {
 public:
     // TESForm base (0x00-0x1F) and TESFullName base (0x20-0x2F): not used here.
@@ -7183,11 +7206,11 @@ public:
     unsigned char cCellState;       // 0x44
     bool bAutoWaterLoaded;          // 0x45
     bool bCellDetached;             // 0x46
-    void* spExtraList;              // 0x48 BSTSmartPointer<ExtraDataList>
-    void* pCellData;                // 0x50
-    void* pCellLand;                // 0x58
+    ExtraDataList* spExtraList;              // 0x48 BSTSmartPointer<ExtraDataList>
+    INTERIOR_DATA* pCellData;                // 0x50
+    TESObjectLAND* pCellLand;                // 0x58
     float fWaterHeight;             // 0x60
-    void* pNavMeshes;               // 0x68
+    NavMeshArray* pNavMeshes;               // 0x68
     void* pReferencesData;          // 0x70 ReferencesA (BSTArray, not used here)
     uint32_t uiReferencesCapacity;  // 0x78
     uint32_t uiUnknown7C;           // meaning unknown (padding)
@@ -7217,17 +7240,23 @@ extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDa
 extern unsigned int uGridsToLoad_uValue_str;      // grid size (cells per side)
 extern unsigned int iExteriorBufferSize_uValue_str;      // exterior buffer size
 
+class GridCellArray;
+class NiNode;
+class NiDirectionalLight;
+class NiFogProperty;
+class TESRegion;
+class Sky;
 class TES {
 public:
     void* pEventSinkVtblA;              // 0x00 BSTEventSink<StreamOpenedEvent> base
     void* pEventSinkVtblB;              // 0x08 BSTEventSink<PositionPlayerEvent> base
     void* pGridDistantA;
-    void* pGridCellA;
-    void* pObjRoot;
-    void* pLODLandRoot;
-    void* pObjLODWaterRoot;
-    void* pObjLight;
-    void* pObjFog;
+    GridCellArray* pGridCellA;
+    NiNode* pObjRoot;
+    NiNode* pLODLandRoot;
+    NiNode* pObjLODWaterRoot;
+    NiDirectionalLight* pObjLight;
+    NiFogProperty* pObjFog;
     int iCurrentGridX;
     int iCurrentGridY;
     int iCurrentQueuedX;
@@ -7241,8 +7270,8 @@ public:
     int iSaveGridY;
     void* pfnTACCallbackFunc;
     void* pTACCallbackData;
-    void* pTACRegionFilter;
-    void* pSky;
+    TESRegion* pTACRegionFilter;
+    Sky* pSky;
     BSSimpleList<ImageSpaceModifierInstance*> listActiveImageSpaceModifiers;
     unsigned int iTotalToLoad;
     unsigned int iLoaded;
@@ -9515,9 +9544,10 @@ public:
     ForEachResult GridCellArray_ForEachAttachedCell_GatherQueuedRefFunctor(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
+class TESFileArray;
 struct TESForm {
     virtual ~TESForm();
-    void* pFormData;
+    TESFileArray* pFormData;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sFormInfo;
@@ -9692,9 +9722,10 @@ public:
     ForEachResult ForEachAttachedCell(const ForEachReferenceFunc<LoadedRefFunc>& func);
 };
 
+class TESFileArray;
 struct TESForm {
     virtual ~TESForm();
-    void* pFormData;
+    TESFileArray* pFormData;
     unsigned int iFormFlags;
     unsigned int iFormID;
     unsigned short sFormInfo;
@@ -10903,9 +10934,10 @@ struct Unknown_Functor {
     void* allocator;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* allocator;
+    ScrapHeap* allocator;
     void* data;
     uint32_t capacity;
 };
@@ -11119,12 +11151,14 @@ enum ForEachResult {
 }
 
 // Only the base object pointer at +0xE0 (OBJ_REFR::objectReference) is read here.
+class TESFileArray;
+class TESObjectCELL;
 class TESObjectREFR {
 public:
     TESBoundObject* GetObjectReference() const { return pObjectReference; }
 
     void* pUnknown00;
-    void* pUnknown08;
+    TESFileArray* pUnknown08;
     void* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
@@ -11146,7 +11180,7 @@ public:
     void* pUnknownA0;
     void* pUnknownA8;
     void* pUnknownB0;
-    void* pUnknownB8;
+    TESObjectCELL* pUnknownB8;
     void* pUnknownC0;
     void* pUnknownC8;
     void* pUnknownD0;

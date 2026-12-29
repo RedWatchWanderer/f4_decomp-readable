@@ -72,14 +72,17 @@ public:
 class BGSStoryManagerQuestNode : public BGSStoryManagerTreeForm {
 };
 // The parameters of a condition test.  src: PC_PDB_2019 (the constructor)
+class BGSStoryEvent;
+class Actor;
+class BGSPackageDataList;
 struct ConditionCheckParams {
     ConditionCheckParams() {}
     TESObjectREFR* pSubject;
     TESObjectREFR* pTarget;
     const TESForm* pForm;
-    void* pStoryEvent;  // 18
-    void* pScopeActor;
-    void* pRunningPackageData;
+    BGSStoryEvent* pStoryEvent;  // 18
+    Actor* pScopeActor;
+    BGSPackageDataList* pRunningPackageData;
     void* pObjectTemplateItem;
     void* unk38;
     void* unk40;
@@ -211,7 +214,7 @@ public:
     uint32_t unk3c;
     uint32_t uiEventID;                  // 40
     uint32_t unk44;
-    void* pEvent;                    // 48
+    BGSStoryEvent* pEvent;                    // 48
     uint64_t pFoundQuestA;
     uint8_t bSharedEvent;                     // 58
     uint8_t bStillLooking;                    // 59

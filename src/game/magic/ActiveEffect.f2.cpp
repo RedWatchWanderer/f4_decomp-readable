@@ -57,9 +57,10 @@ struct TBO_InstanceData
     volatile long refCount;           // 0x08
 };
 
+class TESForm;
 struct BGSObjectInstance
 {
-    void* pForm;                      // 0x00
+    TESForm* pForm;                      // 0x00
     TBO_InstanceData* pInstanceData;  // 0x08
 };
 
@@ -737,12 +738,13 @@ public:
 };
 
 // src: PC_PDB_2019 (TESCondition)
+class TESConditionItem;
 class TESCondition
 {
 public:
     bool IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) const throw();
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 // src: PC_PDB_2019 (EffectItem: its conditions at 0x20)
@@ -755,6 +757,7 @@ public:
 
 
 // src: PC_PDB_2019 (ActiveEffect; fields from 0x38 on)
+class MagicItem;
 class ActiveEffect
 {
 public:
@@ -777,7 +780,7 @@ public:
     EffectItem* pEffect;               // 0x50
     MagicTarget* pTarget;              // 0x58
     char cData60[0x70 - 0x60];
-    void* pDisplacementSpell;          // 0x70
+    MagicItem* pDisplacementSpell;          // 0x70
     float fElapsedSeconds;             // 0x78
     char cData7c[0x84 - 0x7c];
     uint32_t uiFlags;                  // 0x84

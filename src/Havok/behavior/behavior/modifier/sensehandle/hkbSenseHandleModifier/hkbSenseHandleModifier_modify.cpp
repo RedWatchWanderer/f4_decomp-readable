@@ -60,10 +60,11 @@ public:
 };
 
 // src: PDB 1.10.155
+class hkLocalFrame;
 class hkbHandle : public hkReferencedObject
 {
 public:
-    const void* m_frame;
+    const hkLocalFrame* m_frame;
     hkRefPtr<hkReferencedObject> m_rigidBody;
     hkbCharacter* m_character;
     __int16 m_animationBoneIndex;

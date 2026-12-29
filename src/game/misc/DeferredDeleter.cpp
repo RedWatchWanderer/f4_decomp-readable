@@ -8919,8 +8919,9 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_MuzzleFlash(Object* object, v
 // @f4 0x140d2c660
 namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_MovieResource {
 // src: PC_PDB_2019 0x140d2c660
+class BINKTEXTURESET;
 struct MovieResource {
-    void* pTextureSet;
+    BINKTEXTURESET* pTextureSet;
     unsigned int uiQueueFrame;
 };
 
@@ -9770,6 +9771,10 @@ protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
 };
 
+class NiAVObject;
+class NiLight;
+class BGSProjectile;
+class TESObjectWEAP;
 class MuzzleFlash
 {
 public:
@@ -9782,11 +9787,11 @@ public:
     bool bUpdateLight;        // 0x02
     float fEnableTimer;       // 0x04
     float fDurationTimer;     // 0x08
-    void* spAVObject;         // 0x10
-    void* spFireNode;         // 0x18
-    void* spLight;            // 0x20
-    void* pProjectile;        // 0x28
-    void* pWeaponSource;      // 0x30
+    NiAVObject* spAVObject;         // 0x10
+    NiAVObject* spFireNode;         // 0x18
+    NiLight* spLight;            // 0x20
+    BGSProjectile* pProjectile;        // 0x28
+    TESObjectWEAP* pWeaponSource;      // 0x30
     uint32_t hParentReference;   // 0x38
 };
 

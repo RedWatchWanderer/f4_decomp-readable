@@ -117,12 +117,13 @@ public:
 };
 
 // src: PC_PDB_2019 0x141c5d4c0 (NiPSysEmitterCtlr)
+class NiInterpolator;
 class NiPSysEmitterCtlr : public NiPSysModifierCtlr {
 public:
     NiPSysEmitterCtlr(const char* pcModifierName);
 
-    void* m_spEmitterActiveInterpolator;   // +0x60
-    void* m_pkLastBirthRateInterpolator;   // +0x68
+    NiInterpolator* m_spEmitterActiveInterpolator;   // +0x60
+    NiInterpolator* m_pkLastBirthRateInterpolator;   // +0x68
 
     // volatile so cl keeps the -FLT_MAX store after the zero stores: the game
     // stores 0x60, 0x68, 0x74, 0x78 first, then 0x70.

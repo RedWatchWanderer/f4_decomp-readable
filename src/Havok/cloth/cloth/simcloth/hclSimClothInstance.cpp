@@ -513,9 +513,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void hkMemoryRouter_easyFree(void* heap, void* p);
 
+class hkMemoryAllocator;
 struct hkMemoryRouter {
     uint64_t unk00[11];
-    void* m_heap;
+    hkMemoryAllocator* m_heap;
 };
 
 void hkDeallocate_hclCollidable(void* p) {
@@ -1143,6 +1144,7 @@ struct hclCollidableList_x
     int m_size; // 0x18
 };
 
+class hclCollidable;
 class hclSimClothInstance
 {
 public:
@@ -1151,7 +1153,7 @@ public:
     char pad[0x10];
     const hclSimClothData* m_simClothData;  // 0x10
     char pad18[0xd8];
-    void* m_landscapeCollidable;            // 0xf0
+    hclCollidable* m_landscapeCollidable;            // 0xf0
     hclCollidableList_x* m_collidablesA;    // 0xf8
     hclCollidableList_x* m_collidablesB;    // 0x100
 };

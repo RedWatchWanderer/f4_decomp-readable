@@ -58,10 +58,11 @@ static __forceinline void CopyRotation(NiMatrix3 &dst, const NiMatrix3 &src) {
     CopyRow(dst.m_pEntry[i], src.m_pEntry[i]);
 }
 
+class NiCamera;
 class NiUpdateData {
 public:
   float fTime;
-  void *pCamera;
+  NiCamera* pCamera;
   unsigned Flags, RenderObjects, FadeNodeDepth;
   NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
 };

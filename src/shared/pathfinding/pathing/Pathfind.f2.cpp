@@ -33,14 +33,16 @@ struct DoorResults {
     void* visited; unsigned visitedCapacity, visitedFlags, visitedCount;
     DoorStep* doors; unsigned capacity, flags, count; void* lastLocation[3]; bool partial;
 };
+class BSPathingLockData;
 struct TeleportDoorSearch {
     char traversal[0x158]; void* origin[3]; PathLocation destination;
     unsigned char useTarget; void* target[2]; unsigned flags; float cost;
-    void* context; unsigned mode;
+    BSPathingLockData* context; unsigned mode;
 };
+class BSNavmeshInfo;
 struct BSNavmeshInfoSearch {
     char traversal[0x210]; void* start; Point end;
-    void* endMesh; void* filter; unsigned mode; unsigned char flags[4];
+    BSNavmeshInfo* endMesh; void* filter; unsigned mode; unsigned char flags[4];
 };
 struct RouteManager;
 extern unsigned BSUntypedPointerHandle_21_5_hNull;

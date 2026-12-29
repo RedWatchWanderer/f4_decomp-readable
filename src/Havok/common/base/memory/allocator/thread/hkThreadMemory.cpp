@@ -703,6 +703,7 @@ void hkThreadMemory::clearRow(int rowIndex)
 // @f4 0x141e21730
 namespace ns_hkThreadMemory_initLookupTables {
 // Per-thread small-block memory: free lists per size row plus the size/row lookup tables.
+class hkMemoryAllocator;
 class hkThreadMemory
 {
 public:
@@ -749,7 +750,7 @@ public:
     void initLookupTables();
 
     void* m_vtable;                                               // 0x000
-    void* m_memory;                                               // 0x008
+    hkMemoryAllocator* m_memory;                                               // 0x008
     int m_maxNumElemsOnFreeList;                                  // 0x010
     Stack m_free_list[MEMORY_MAX_ALL_ROW];                        // 0x018
     int m_row_to_size_lookup_table[MEMORY_MAX_ALL_ROW];           // 0x128

@@ -151,13 +151,14 @@ public:
     unsigned char uiClientData;
 };
 
+class MovementMessage;
 class BSPathingNode
 {
 public:
     ~BSPathingNode();
 
     BSPathingLocation Position;
-    void* spAction;
+    MovementMessage* spAction;
     NiPoint3 Tangent;
 };
 

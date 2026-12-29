@@ -691,7 +691,7 @@ public:
 class hkbCharacterSetup {
 public:
     uint8_t m_unk00[0x38];
-    void* m_animationBindingSet;
+    hkbAnimationBindingSet* m_animationBindingSet;
 };
 
 class hkbCharacter {
@@ -699,7 +699,7 @@ public:
     uint8_t m_unk00[0x78];
     hkbCharacterSetup* m_setup;
     uint8_t m_unk80[0x10];
-    void* m_animationBindingSet;
+    hkbAnimationBindingSet* m_animationBindingSet;
 
     hkbAnimationBindingSet* accessAnimationBindingSet();
     const void* getAnimationBindingSet() const {

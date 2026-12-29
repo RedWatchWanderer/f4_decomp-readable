@@ -1139,10 +1139,11 @@ struct RadioReceiverData {
     bool NoStatic;
 };
 }
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
-    void* pSourceFiles;               // +08
+    TESFileArray* pSourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short usInGameFormFlags; // +18
@@ -1955,6 +1956,8 @@ struct REFR_LOCK {
   TESBoundObject *key;
   unsigned char flags;
 };
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm {
 public:
   char refInterfaces[0x30];
@@ -1966,8 +1969,8 @@ public:
     TESBoundObject *objectReference;
     char scale[8];
   } data;
-  void *pLoadedData;
-  void *pInventoryList;
+  LOADED_REF_DATA* pLoadedData;
+  BGSInventoryList* pInventoryList;
   ExtraDataList *spExtraList;
   unsigned short usRefScale;
   unsigned char eModelState, bPredestroyed;
@@ -2857,6 +2860,8 @@ public:
     void RemoveEnableStateChild(BSPointerHandle<TESObjectREFR> ahChild);
 };
 
+class LOADED_REF_DATA;
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject,
                       public BSTEventSink<BSActiveGraphIfInactiveEvent>,
                       public BSTEventSink<BSAnimationGraphEvent>,
@@ -2869,8 +2874,8 @@ public:
 
     TESObjectCELL* pParentCell;     // 0xB8
     OBJ_REFR data;                  // 0xC0
-    void* pLoadedData;              // 0xF0
-    void* pInventoryList;           // 0xF8
+    LOADED_REF_DATA* pLoadedData;              // 0xF0
+    BGSInventoryList* pInventoryList;           // 0xF8
     ExtraDataList* spExtraList;     // 0x100
 };
 
@@ -3040,10 +3045,11 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
   return spSmartPointerOut.m_pObject != 0;
 }
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *pSourceFiles;
+  TESFileArray* pSourceFiles;
   unsigned iFormFlags;
   unsigned iFormID;
   unsigned short sInGameFormFlags;
@@ -3450,11 +3456,12 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
   return spSmartPointerOut.m_pObject != 0;
 }
 
+class BGSInventoryList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char pad30[0xf0 - 0x30];
   LOADED_REF_DATA *pLoadedData;
-  void *pInventoryList;
+  BGSInventoryList* pInventoryList;
   ExtraDataList *spExtraList;
 
   void UpdateChildMarkerPositions();
@@ -4155,6 +4162,9 @@ public:
 };
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -4191,9 +4201,9 @@ public:
     uint64_t unke8;                         // e8  the last 8 bytes of the block
     // src: PC_PDB_2019 (TESObjectREFR: the members from f0 on; the three pointers stand for LOADED_REF_DATA*,
     // BGSInventoryList* and BSTSmartPointer<ExtraDataList>)
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
-    void* spExtraList;                      // 100
+    LOADED_REF_DATA* pLoadedData;                      // f0
+    BGSInventoryList* pInventoryList;                   // f8
+    ExtraDataList* spExtraList;                      // 100
     uint16_t usRefScale;                    // 108
     uint8_t eModelState;                    // 10a
     bool bPredestroyed;                     // 10b
@@ -4393,6 +4403,9 @@ public:
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -4429,9 +4442,9 @@ public:
     uint64_t unke8;                         // e8  the last 8 bytes of the block
     // src: PC_PDB_2019 (TESObjectREFR: the members from f0 on; the three pointers stand for LOADED_REF_DATA*,
     // BGSInventoryList* and BSTSmartPointer<ExtraDataList>)
-    void* pLoadedData;                      // f0
-    void* pInventoryList;                   // f8
-    void* spExtraList;                      // 100
+    LOADED_REF_DATA* pLoadedData;                      // f0
+    BGSInventoryList* pInventoryList;                   // f8
+    ExtraDataList* spExtraList;                      // 100
     uint16_t usRefScale;                    // 108
     uint8_t eModelState;                    // 10a
     bool bPredestroyed;                     // 10b
@@ -4445,6 +4458,7 @@ public:
 };
 
 // src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
+class BGSLocation;
 class Actor : public TESObjectREFR
 {
 public:
@@ -4518,7 +4532,7 @@ public:
     NiPoint3 EditorLocCoord;                // 2d8
     NiPoint3 EditorLocRot;                  // 2e4
     TESForm* pEditorLocForm;                // 2f0
-    void* pEditorLocation;                  // 2f8  BGSLocation*
+    BGSLocation* pEditorLocation;                  // 2f8  BGSLocation*
     AIProcess* pCurrentProcess;             // 300
 };
 

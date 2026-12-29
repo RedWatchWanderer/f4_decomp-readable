@@ -96,9 +96,10 @@ struct NiAVObject : NiRefObject {
     NiTransform m_kWorld;
 };
 
+class NiCamera;
 struct NiUpdateData {
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     void* pReserved;
     int uiFlags;
     NiUpdateData() throw() : fTime(0.0f), pCamera(0), pReserved(0), uiFlags(0) {}
@@ -303,6 +304,9 @@ public:
 
 
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 class NiAVObject {
 public:
     virtual void UnidentifiedVirtual00();
@@ -317,14 +321,14 @@ public:
 
     uint32_t refCount;
     const char* name;
-    void* controller;
-    void* extraData;
+    NiTimeController* controller;
+    NiExtraDataContainer* extraData;
     NiNode* parent;
     NiTransform local;
     NiTransform world;
     NiTransform previousWorld;
     NiBound worldBound;
-    void* collisionObject;
+    NiCollisionObject* collisionObject;
     uint64_t flags;
     void* userData;
     float fadeAmount;
@@ -1780,6 +1784,7 @@ public:
 
 // A skinned mesh's segment table: how many segments it has and whether the
 // dismemberment code treats it as a single one.  // src: PDB 1.10.155
+class BSGeometrySegmentSharedData;
 class BSGeometrySegmentData
 {
 public:
@@ -1789,7 +1794,7 @@ public:
     void* apVtbl;                             // 0x00
     unsigned int m_uiRefCount;                // 0x08
     unsigned int pad0C;                       // 0x0C
-    void* spSharedData;                       // 0x10
+    BSGeometrySegmentSharedData* spSharedData;                       // 0x10
     Segment* pSegments;                       // 0x18
     DrawData* pSegmentDrawData;               // 0x20
     unsigned int uiNumDraws;                  // 0x28
@@ -5235,11 +5240,12 @@ protected:
 };
 
 // src: PC_PDB_2019 (class name).  Reasoned layout.
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate();
 
-    void* pScrapHeap;         // 00
+    ScrapHeap* pScrapHeap;         // 00
     void* pBuffer;            // 08
     unsigned int uiCapacity;  // 10
 };
@@ -5310,10 +5316,11 @@ void* BSDismember_DismembermentData_scalar_deleting_dtor(void* object, uint32_t 
 // @f4 0x1402a0b20
 namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Add {
 // BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void** elements;
     uint32_t capacity;
 };

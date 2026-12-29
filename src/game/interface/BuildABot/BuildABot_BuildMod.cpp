@@ -50,11 +50,12 @@ public:
     ActorValueInfo* pCarryWeight;   // 0xd8
 };
 
+class BSExtraData;
 class BaseExtraList
 {
 public:
     BSExtraData* GetExtraData(unsigned char aeType) const;
-    void* pHead;
+    BSExtraData* pHead;
     void* pTail;
     unsigned char* pFlags;
 };

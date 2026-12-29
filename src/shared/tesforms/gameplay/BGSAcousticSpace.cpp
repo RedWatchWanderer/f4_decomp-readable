@@ -826,11 +826,15 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 extern const void* BGSAcousticSpace_vftable[];
 
+class TESFileArray;
+class BGSSoundDescriptorForm;
+class TESRegion;
+class BGSReverbParameters;
 class BGSAcousticSpace
 {
 public:
     const void* const* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formID;
     uint16_t sInGameFormFlags;
@@ -846,9 +850,9 @@ public:
     uint64_t unk50;
     uint64_t PreviewTransform_pTransform;
     uint64_t SoundTagComponent;
-    void* loopingSound;
-    void* soundRegion;
-    void* reverbType;
+    BGSSoundDescriptorForm* loopingSound;
+    TESRegion* soundRegion;
+    BGSReverbParameters* reverbType;
     uint16_t WeatherAttenMillibels;
     uint8_t bIsInterior;
 

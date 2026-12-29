@@ -1159,10 +1159,11 @@ class BSTransformExtra : public NiExtraData {
         return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
+class NiCamera;
 class NiUpdateData {
   public:
     float fTime;
-    void *pCamera;
+    NiCamera* pCamera;
     unsigned flags, renderObjects, fadeNodeDepth;
     NiUpdateData() : fTime(0.0f), pCamera(0), flags(0), renderObjects(0), fadeNodeDepth(0) {}
 };

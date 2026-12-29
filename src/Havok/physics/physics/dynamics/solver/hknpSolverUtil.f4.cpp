@@ -165,11 +165,16 @@ struct hknpSolverStep
     hkSimdFloat32 m_stepFlags;
 };
 
+class hkBlockStreamAllocator;
+class hknpBody;
+class hknpMotion;
+class hknpBodyQuality;
+class hknpConstraint;
 class hknpSolverStepInfo
 {
 public:
-    void* m_tempAllocator;
-    void* m_heapAllocator;
+    hkBlockStreamAllocator* m_tempAllocator;
+    hkBlockStreamAllocator* m_heapAllocator;
     hknpSimulationContext* m_simulationContext;
     hknpSolverData* m_solverData;
     hkBool m_ready;
@@ -177,11 +182,11 @@ public:
     const hknpSpaceSplitter* m_spaceSplitter;
     const void* m_intSpaceUtil;
     hknpIdxRange* m_cellIdxToGlobalSolverId;
-    void* m_bodies;
-    void* m_motions;
-    void* m_eventDispatcher;
+    hknpBody* m_bodies;
+    hknpMotion* m_motions;
+    hknpBodyQuality* m_eventDispatcher;
     hknpSolverVelocity* m_solverVelocities;
-    void* m_constraints;
+    hknpConstraint* m_constraints;
     void* m_movingJacGrid;
     void* m_fixedJacGrid;
     void* m_constraintJacGrid;
@@ -403,7 +408,7 @@ public:
 class hknpDeactivationManager
 {
 public:
-    void* m_world;
+    hknpWorld* m_world;
     hknpDeactivationState* m_deactivationStates;
 };
 
@@ -417,6 +422,7 @@ struct hkIntSpaceUtil
     hkVector4f m_aabbMax;
 };
 
+class hknpBroadPhase;
 class hknpWorld
 {
 public:
@@ -485,7 +491,7 @@ public:
     hkUint64 m_unk160;
     hkUint64 m_unk168;
     hknpSpaceSplitter* m_spaceSplitter;
-    void* m_broadPhase;
+    hknpBroadPhase* m_broadPhase;
     hkIntSpaceUtil m_intSpaceUtil;
     hkUint64 m_unk1e0;
     hkUint64 m_unk1e8;

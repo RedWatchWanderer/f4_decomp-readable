@@ -935,8 +935,9 @@ struct UserPoolBase {
     Pool MyPool;  // src: PDB 1.10.155
 };
 
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct BSCriticalSection {
-    void* CriticalSection;
+    _RTL_CRITICAL_SECTION_DEBUG* CriticalSection;
 };
 
 // Holds the critical section pointer across the allocation loop.

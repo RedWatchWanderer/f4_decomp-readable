@@ -112,12 +112,14 @@ extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern void BSPathingLocation_ctor_2(BSPathingLocation *,
                           const BSPathingLocation &) throw();
 extern void BSPathingLocation_dtor(BSPathingLocation *) throw();
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Location;
-  void *mesh;
+  BSNavmeshInfo* mesh;
   void *meshes;
-  void *cell;
+  BSPathingCell* cell;
   unsigned short triangle;
   unsigned char flags, client;
   BSPathingLocation(const BSPathingLocation &s) throw() {
@@ -305,12 +307,14 @@ struct AStarNode
 };
 
 // src: PDB 1.10.155
+class PathingRequestLOS;
+class BSPathingLOSMap;
 struct NavMeshSearchLOS
 {
     char pad00[0x168];                       // AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>
-    void* spCurrentRequest;                  // 0x168
+    PathingRequestLOS* spCurrentRequest;                  // 0x168
     BSFastNavmeshTriLocation StartNode;      // 0x170
-    void* spLOSMap;                          // 0x190
+    BSPathingLOSMap* spLOSMap;                          // 0x190
     bool bHasGoalNode;                       // 0x198
     BSFastNavmeshTriLocation GoalNode;       // 0x1a0
 

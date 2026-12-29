@@ -408,11 +408,13 @@ struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
     AlignedPoint3A operator-() const { return AlignedPoint3A(XMVectorSubtract(XMVectorZero(), *this)); }
 };
 
+class bhkNPCollisionObject;
+class BSNavmeshObstacleCoverData;
 class BSNavmeshObstacleData : public NiRefObject
 {
 public:
-    void* pColObj;                    // 0x10
-    void* spCoverData;                // 0x18
+    bhkNPCollisionObject* pColObj;                    // 0x10
+    BSNavmeshObstacleCoverData* spCoverData;                // 0x18
     AlignedPoint3A Center;                 // 0x20
     AlignedPoint3A hkRot;                  // 0x30
     NiMatrix3 OriginalOrientation;    // 0x40

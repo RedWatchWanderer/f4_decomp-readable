@@ -461,12 +461,13 @@ void destructArray(T* data, int32_t count)
     }
 }
 
+class hkaAnimationBinding;
 class hkbAnimationBindingWithTriggers
 {
 public:
     uint64_t unk00;
     uint64_t unk08;
-    void* m_binding;
+    hkaAnimationBinding* m_binding;
     TriggerEntry* m_triggersData;
     int32_t m_triggersSize;
     int32_t m_triggersCapacityAndFlags;

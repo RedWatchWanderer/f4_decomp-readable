@@ -763,10 +763,11 @@ void RegisterProcedureRangeFactory() // src: RTTI
 namespace ns_BGSProcedureRangeExecState_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *pSourceFiles;
+  TESFileArray* pSourceFiles;
   unsigned iFormFlags;
   unsigned iFormID;
   unsigned short sInGameFormFlags;
@@ -1324,22 +1325,27 @@ public:
 };
 
 // src: PC_PDB_2019 (BGSProcedureRangeExecState)
+class NiNode;
+class MovementParameters;
+class BSActorPathingMessageQueue;
+class BSPathingSolution;
+class TESObjectREFR;
 class BGSProcedureRangeExecState : public IProcedureTreeExecState, public MovementMessageUpdateRequestImmediateSink
 {
 public:
     virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData*);
 
-    void* spWaypointGeometry;                                       // 10
+    NiNode* spWaypointGeometry;                                       // 10
     BSPathingLocation CurrentTargetLocation;                        // 18
     uint8_t pad48[0x9c - 0x48];
     ActorHandle hActor;                                             // 9c
     BSTSmartPointer<BSPathingRequest> spRequest;                    // a0
-    void* spParameters;                                             // a8
-    void* spMessageQueue;                                           // b0
+    MovementParameters* spParameters;                                             // a8
+    BSActorPathingMessageQueue* spMessageQueue;                                           // b0
     BSTSmartPointer<BSPathingRequest> spRequestFromLeaderToLocation;  // b8
     int32_t eState;                                                 // c0
     int32_t eDestination;                                           // c4
-    void* spSolution;                                               // c8
+    BSPathingSolution* spSolution;                                               // c8
     int32_t iSpliceStartIndex;                                      // d0
     int32_t iSpliceEndIndex;                                        // d4
     AITimeStamp MovementTimer;                                      // d8
@@ -1350,7 +1356,7 @@ public:
     bool bPreferRightSide;                                          // f1
     bool RequiresDirectPathFromLeader;                              // f2
     bool IsVisible;                                                 // f3
-    void* spLeaderRef;                                              // f8
+    TESObjectREFR* spLeaderRef;                                              // f8
 };
 
 // src: PC_PDB_2019 0x140018130
@@ -5069,9 +5075,12 @@ Tracker::Tracker()
 namespace ns_bhkPickData_ctor_BGSProcedureRange {
 struct bhkPickData;
 
+class hknpCollisionFilter;
+class hknpBSWorld;
+class hknpCollisionQueryCollector;
 struct bhkPickData
 {
-    void* npCastQuery_m_filter_m_storage; // +0x0
+    hknpCollisionFilter* npCastQuery_m_filter_m_storage; // +0x0
     unsigned short npCastQuery_m_filterData_m_materialId_m_value; // +0x8
     uint8_t pada[0x2];
     int npCastQuery_m_filterData_m_collisionFilterInfo_m_storage; // +0xc
@@ -5097,9 +5106,9 @@ struct bhkPickData
     int npResult_m_hitBodyInfo_m_shapeCollisionFilterInfo_m_storage; // +0xac
     void* npResult_m_hitBodyInfo_m_shapeUserData_m_storage; // +0xb0
     void* mb8; // +0xb8
-    void* spCastWorld_m_pntr; // +0xc0
+    hknpBSWorld* spCastWorld_m_pntr; // +0xc0
     void* CustomCollideLayers; // +0xc8
-    void* pnpCollector; // +0xd0
+    hknpCollisionQueryCollector* pnpCollector; // +0xd0
     int eCollectorType; // +0xd8
     uint8_t IncrementPickTime;
     uint8_t mdc_hi; // +0xdc
@@ -9702,13 +9711,14 @@ extern void* SettingT_INISettingCollection_pCollection;
 void MemoryManager_UpdateInitState(void*, void*);
 void* MemoryManager_Allocate(void*, uint32_t, uint32_t, uint32_t);
 
+class Setting;
 class INISettingCollection {
 public:
     virtual void anchor() {}
     uint8_t f8;
     char pad9[0x107];
     void* pHandle;
-    void* SettingsA_m_item;
+    Setting* SettingsA_m_item;
     void* SettingsA_m_pkNext;
 };
 

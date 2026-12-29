@@ -791,10 +791,11 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const HandleTy
 }
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned formFlags, formID;
   unsigned short inGameFormFlags;
   unsigned char formType;
@@ -1099,7 +1100,7 @@ public:
 class BGSWorldLocation {
 public:
   NiPoint3 Point;
-  void *pSpace;
+  TESForm* pSpace;
 };
 
 class TESAmmo : public TESForm {};
@@ -1171,10 +1172,11 @@ public:
   float fSearchRadius;
 };
 
+class CombatState;
 class CombatController {
 public:
   char pad00[0x48];
-  void *pTarget;
+  CombatState* pTarget;
   CombatInventory *pInventory;
   CombatInventory *GetInventory() const { return pInventory; }
 };
@@ -1198,6 +1200,7 @@ public:
     return fMinRange + fraction * (fMaxRange - fMinRange);
   }
 };
+class CombatPath;
 class CombatBehaviorFindObject {
 public:
   class SearchData {
@@ -1218,7 +1221,7 @@ public:
                            float aP2) throw();
   };
   ObjectArrayT ObjectArray;
-  void *spPath;
+  CombatPath* spPath;
 
 protected:
   void EvaluateWeapon(TESObjectREFR *apWeaponRef,

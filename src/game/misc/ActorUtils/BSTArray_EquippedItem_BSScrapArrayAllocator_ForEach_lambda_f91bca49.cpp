@@ -18,11 +18,12 @@ public:
 extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
 
 
+class EquippedItemData;
 struct EquippedItem {
     BGSObjectInstance item;
     const BGSEquipSlot* equipSlot;
     void* extra;
-    void* stack;
+    EquippedItemData* stack;
 };
 
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }

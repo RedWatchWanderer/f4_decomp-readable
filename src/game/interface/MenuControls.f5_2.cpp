@@ -662,6 +662,7 @@ public:
 };
 
 // The base of every input event.
+class InputEvent;
 class IDEvent
 {
 public:
@@ -672,7 +673,7 @@ public:
     unsigned int device;            // 0x08
     unsigned int _DeviceID;             // 0x0C
     void* unk10;                    // 0x10
-    void* pNext;                    // 0x18
+    InputEvent* pNext;                    // 0x18
     unsigned int uiTimeCode;             // 0x20
     unsigned int eHandled;             // 0x24
     void* strUserEvent_pData;                    // 0x28

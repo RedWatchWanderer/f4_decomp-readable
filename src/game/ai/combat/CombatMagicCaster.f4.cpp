@@ -49,10 +49,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -301,6 +302,7 @@ MagicSystem::CastingSource Actor_GetMagicCastingSource_BGSEquipSlot(Actor* apAct
 
 // src: PC_PDB_2019 (CombatInventoryItemMagic, 88 bytes: pEffect 0x38, fDuration 0x40, fMagnitude 0x44, fCost 0x48; the base
 // CombatInventoryItem's equip slot at 0x28 and its slot 22 giving the spell are assumed)
+class EffectItem;
 class CombatInventoryItemMagic
 {
 public:
@@ -331,7 +333,7 @@ public:
     char cData08[0x28 - 0x08];
     BGSEquipSlot* pEquipSlot;   // 0x28
     char cData30[0x38 - 0x30];
-    void* pEffect;              // 0x38
+    EffectItem* pEffect;              // 0x38
     float fDuration;            // 0x40
     float fMagnitude;           // 0x44
     float fCost;                // 0x48
@@ -1081,11 +1083,12 @@ bool CombatMagicCaster::FindAreaEffectTargets(const CombatController *apCombatCo
 // @f4 0x141054f80
 namespace ns_CombatMagicCasterOffensive_CalcCastMagicChance {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -1630,6 +1633,16 @@ public:
     T* pPtr;
 };
 
+class CombatGroup;
+class CombatState;
+class CombatInventory;
+class CombatBlackboard;
+class CombatBehaviorController;
+class TESCombatStyle;
+class CombatAimController;
+class CombatViewController;
+class CombatArea;
+class CombatTargetSelector;
 class CombatController {
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
@@ -1642,36 +1655,36 @@ public:
     void* pUnknown028;
     void* pUnknown030;
     void* pUnknown038;
-    void* pUnknown040;
-    void* pUnknown048;
-    void* pUnknown050;
-    void* pUnknown058;
-    void* pUnknown060;
+    CombatGroup* pUnknown040;
+    CombatState* pUnknown048;
+    CombatInventory* pUnknown050;
+    CombatBlackboard* pUnknown058;
+    CombatBehaviorController* pUnknown060;
     BSPointerHandle<Actor> hAttacker;         // +0x068
     BSPointerHandle<Actor> hTarget;           // +0x06c
     void* pUnknown070;
     void* pUnknown078;
-    void* pUnknown080;
+    TESCombatStyle* pUnknown080;
     void* pUnknown088;
     void* pUnknown090;
     void* pUnknown098;
     void* pUnknown0A0;
     void* pUnknown0A8;
-    void* pUnknown0B0;
-    void* pUnknown0B8;
+    CombatAimController* pUnknown0B0;
+    CombatAimController* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
     void* pUnknown0D0;
-    void* pUnknown0D8;
+    CombatViewController* pUnknown0D8;
     void* pUnknown0E0;
     void* pUnknown0E8;
     void* pUnknown0F0;
-    void* pUnknown0F8;
+    CombatArea* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
-    void* pUnknown118;
-    void* pUnknown120;
+    CombatTargetSelector* pUnknown118;
+    CombatTargetSelector* pUnknown120;
     void* pUnknown128;
     void* pUnknown130;
     void* pUnknown138;
@@ -1700,11 +1713,12 @@ public:
 };
 
 
+class CombatInventoryItemMagic;
 class CombatMagicCasterOffensive : public CombatMagicCaster {
 public:
     virtual float CalcMagicHoldTime(const CombatController* apCombatController) const;
 
-    void* pUnknown18;
+    CombatInventoryItemMagic* pUnknown18;
     AITimer CastTimer;    // +0x20
     AITimer WaitTimer;    // +0x28
 };
@@ -2699,6 +2713,7 @@ public:
 };
 
 // src: PC_PDB_2019 (CombatMagicCaster; 0x20 bytes)
+class MagicItem;
 class CombatMagicCaster
 {
 public:
@@ -2717,7 +2732,7 @@ public:
 
     long m_uiRefCount;                                          // 08
     NiPointer<CombatInventoryItemMagic> spMagicItem;            // 10
-    void* pMagic;                                               // 18
+    MagicItem* pMagic;                                               // 18
 };
 
 // src: PC_PDB_2019 (CombatMagicCasterRestore; 0x30 bytes)
@@ -2787,12 +2802,13 @@ public:
 };
 
 // Only the members this function needs. No virtual function of TESForm is called here.
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* SourceFiles;                // +08 real type TESFileContainer
+    TESFileArray* SourceFiles;                // +08 real type TESFileContainer
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags;  // +18
@@ -4556,12 +4572,13 @@ public:
 };
 
 // Only the members this function needs. No virtual function of TESForm is called here.
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* SourceFiles;                // +08 real type TESFileContainer
+    TESFileArray* SourceFiles;                // +08 real type TESFileContainer
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short sInGameFormFlags;  // +18

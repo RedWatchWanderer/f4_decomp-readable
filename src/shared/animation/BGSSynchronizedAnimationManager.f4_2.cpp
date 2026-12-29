@@ -144,9 +144,10 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-  void *heap;
+  ScrapHeap* heap;
   void *data;
   unsigned int capacity;
   BSScrapArrayAllocator() throw() : heap(0), data(0), capacity(0) {}

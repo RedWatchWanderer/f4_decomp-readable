@@ -88,7 +88,7 @@ public:
     PATH_FOLLOWER_STATE eState;
     BSTSmartPointer<BSPathingRequest> spRequest;
     BSTSmartPointer<BSPathingSolution> spPath;
-    void* pRegisterInterface;
+    BSPathingRequest* pRegisterInterface;
 };
 
 IMovementSetPathFollowing::STOP_MOVING_RESULT MovementAgentPathFollowerVirtual::StopMoving(STOP_MOVING_PREFERENCE aePreference)

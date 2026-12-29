@@ -58,6 +58,7 @@ public:
     NiBound m_kWorldBound;       // 0x120
 };
 
+class NiColorA;
 class NiPSysData {
 public:
     virtual void Unk00();
@@ -110,8 +111,8 @@ public:
     char pad08[0x14 - 0x08];
     unsigned short m_usActiveVertices;  // 0x14
     char pad16[0x38 - 0x16];
-    void* m_pkVertex;   // 0x38
-    void* m_pkColor;    // 0x40
+    NiPoint3* m_pkVertex;   // 0x38
+    NiColorA* m_pkColor;    // 0x40
 };
 
 class NiPSysModifier {

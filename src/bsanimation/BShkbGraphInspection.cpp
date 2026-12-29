@@ -356,10 +356,11 @@ public:
   hkbSymbolIdMap *m_variableIdMap, *m_characterPropertyIdMap;
 };
 class hkbCharacterSetup;
+class hkbGeneratorOutput;
 class hkbCharacter {
 public:
   char m_configuration[0x30];
-  void *m_generatorOutput;
+  hkbGeneratorOutput* m_generatorOutput;
   char m_runtime[0x40];
   hkbCharacterSetup *m_setup;
   hkbBehaviorGraph *m_behaviorGraph;
@@ -505,10 +506,11 @@ struct hkbCharacter
     hkbBehaviorGraph* behavior;
 };
 
+class hkbVariableValueSet;
 struct hkbBehaviorGraph
 {
     char data[0x110];
-    void* wildcardFlags;
+    hkbVariableValueSet* wildcardFlags;
     char data2[0x178 - 0x118];
     void* m_internalToRootVariableIdMap_m_data;
 };

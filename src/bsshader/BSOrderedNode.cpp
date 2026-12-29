@@ -254,6 +254,7 @@ public:
 
 class NiNode;
 
+class NiCollisionObject;
 class NiAVObject : public NiObjectNET {
 public:
     bool GetFixedBound() const { return ((m_uFlags >> 13) & 1) != 0; }
@@ -263,7 +264,7 @@ public:
     NiTransform m_kWorld;
     NiBound m_kWorldBound;
     NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     unsigned __int64 m_uFlags;
     unsigned __int64 uiUserData;
     float fFadeAmount;

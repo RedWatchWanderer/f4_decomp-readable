@@ -40,9 +40,10 @@ public:
 struct IDLE_DATA {
     unsigned char loopMin, loopMax, flags;
 };
+class TESConditionItem;
 class TESIdleForm : public TESForm {
 public:
-    void* Conditions;
+    TESConditionItem* Conditions;
     IDLE_DATA data;
     NiFormArray* pChildIdles;
     TESIdleForm* pParentIdle;

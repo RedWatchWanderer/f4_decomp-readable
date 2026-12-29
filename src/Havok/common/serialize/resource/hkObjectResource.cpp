@@ -113,11 +113,12 @@ uint64_t hkObjectResource_getContentsPointer(int64_t self,int64_t typeName)
 // @f4 0x141940da0
 namespace ns_hkObjectResource_stealContentsPointer {
 // An object resource: the vtable, then the two object pointers it can give away.
+class hkClass;
 struct hkObjectResource {
     void** m_vtable;
     void* unk08;
     void* m_topLevelObject;   // 10
-    void* m_secondaryObject;  // 18
+    hkClass* m_secondaryObject;  // 18
 };
 
 // Calls the virtual function in slot 7 (taking the contents pointer); when it returns something, forgets both

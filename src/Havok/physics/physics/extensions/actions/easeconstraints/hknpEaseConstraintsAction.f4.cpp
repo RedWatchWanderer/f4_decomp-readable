@@ -40,6 +40,7 @@ class hkpConstraintData : public hkReferencedObject {
 public:
   virtual int getType() const;
 };
+class hkpConstraintAtom;
 class hknpConstraint {
 public:
   hknpBodyId m_bodyIdA, m_bodyIdB;
@@ -47,7 +48,7 @@ public:
   hknpConstraintId m_id;
   unsigned short m_immediateId;
   unsigned char m_flags, m_type;
-  void *m_atoms;
+  hkpConstraintAtom* m_atoms;
   unsigned short m_sizeOfAtoms, m_sizeOfSchemas;
   unsigned char m_numSolverResults, m_numSolverElemTemps;
   unsigned short m_runtimeSize;
@@ -145,6 +146,7 @@ public:
   virtual int getType() const;
   hkUlong m_userData;
 };
+class hkpConstraintAtom;
 class hknpConstraint {
 public:
   hknpBodyId m_bodyIdA, m_bodyIdB;
@@ -152,7 +154,7 @@ public:
   hknpConstraintId m_id;
   unsigned short m_immediateId;
   unsigned char m_flags, m_type;
-  void *m_atoms;
+  hkpConstraintAtom* m_atoms;
   unsigned short m_sizeOfAtoms, m_sizeOfSchemas;
   unsigned char m_numSolverResults, m_numSolverElemTemps;
   unsigned short m_runtimeSize;

@@ -422,6 +422,7 @@ struct hknpCollisionQueryContext;
 struct hknpAabbQuery;
 struct hknpShapeQueryInfo;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual void vfn1();
@@ -469,7 +470,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     uint64_t m_shapeTail;
 };
 
@@ -588,6 +589,7 @@ struct hknpCollisionQueryContext;
 struct hknpAabbQuery;
 struct hknpShapeQueryInfo;
 
+class hkRefCountedProperties;
 class hknpShape : public hkReferencedObject {
 public:
     virtual void vfn1();
@@ -635,7 +637,7 @@ public:
     uint8_t m_dispatchType;
     float m_convexRadius;
     uint64_t m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     uint64_t m_shapeTail;
 };
 
@@ -724,14 +726,17 @@ namespace ns_hknpMaskedShape_castRayImpl {
 struct hknpRayCastQuery;
 class hknpCollisionQueryCollector;
 
+class hknpBody;
+class hkTransformf;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
-    const void* m_body;
+    const hknpBody* m_body;
     const void* m_rootShape;
     const void* m_parentShape;
     unsigned __int64 m_shapeKeyPath;
-    const void* m_shapeToWorld;
-    const void* m_shapeKeyMask;
+    const hkTransformf* m_shapeToWorld;
+    const hknpShapeKeyMask* m_shapeKeyMask;
     unsigned int m_shapeConvexRadius;
     unsigned int m_shapeFraction;
     unsigned int m_shapeIsScaled;
@@ -773,7 +778,7 @@ class hknpMaskedShape : public hknpDecoratorShape
 public:
     virtual void castRayImpl(hknpCollisionQueryContext* queryContext, const hknpRayCastQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const;
     char pad38[8];
-    const void* m_maskWrapper; // +0x40
+    const hknpShapeKeyMask* m_maskWrapper; // +0x40
 };
 
 void hknpMaskedShape::castRayImpl(hknpCollisionQueryContext* queryContext, const hknpRayCastQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const
@@ -825,7 +830,7 @@ public:
     struct MaskWrapper
     {
         void* m_shape;  // 0x00
-        void* m_mask;   // 0x08
+        hknpShapeKeyMask* m_mask;   // 0x08
     };
 
     virtual hknpShapeSignals* getMutationSignals();

@@ -73,11 +73,12 @@ struct BGSObjectInstance {
     // Only the identity of the instance is compared.
     TBO_InstanceData *spInstanceData;
 };
+class BGSTextureSet;
 struct BIPOBJECT {
     BGSObjectInstance Parent;
     void *pModExtra, *pArmorAddon;
     class TESModel *pPart;
-    void *pSkinTexture;
+    BGSTextureSet* pSkinTexture;
     NiPointer<NiAVObject> spPartClone;
     char graphAndEffects[0x20];
 };

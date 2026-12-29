@@ -995,9 +995,10 @@ void* BSTArray_ctor_TriggerVolumeEventCmd(void* array)
 
 // @f4 0x141dd3170
 namespace ns_bhkCharProxyManager_ThreadLocalCharRBDeferredCmds_ctor {
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
-    void* heap;
+    ScrapHeap* heap;
     void* data;
 };
 

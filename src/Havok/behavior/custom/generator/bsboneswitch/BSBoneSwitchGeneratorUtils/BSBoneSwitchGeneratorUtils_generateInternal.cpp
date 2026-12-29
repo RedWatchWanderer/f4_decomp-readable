@@ -3,8 +3,9 @@
 #include "hkPlanarPrelude.h"
 #include "hkbGeneratorOutput.h"
 
+class hkbVariableBindingSet;
 class hkbBindable : public hkReferencedObject {
-    void* m_variableBindingSet;
+    hkbVariableBindingSet* m_variableBindingSet;
     hkArray<hkbBindable*, hkContainerHeapAllocator> m_cachedBindables;
     hkBool m_areBindablesCached;
 };

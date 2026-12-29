@@ -478,7 +478,7 @@ struct BSPathSmootherPOV
 	uint8_t unk14[0x1C];   // 14
 	float fWeight;         // 30
 	uint32_t pad34;        // 34
-	void* pParent;         // 38
+	BSPathSmootherPOV* pParent;         // 38
 };
 
 class BSPathSmootherPOVSearchListener
@@ -2639,9 +2639,10 @@ namespace ns_BSScrapArray_BSPathSmootherPOVLink_ctor {
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // BSScrapArrayAllocator  // src: PDB 1.10.155
+class ScrapHeap;
 struct __declspec(align(8)) BSScrapArrayAllocator
 {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
 };
@@ -2710,12 +2711,13 @@ char* BSTArray_ctor_BSPathSmootherPOVNode(char* object)
 
 // @f4 0x1424d34f0
 namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_ctor {
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
     BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
 
-    void* heap;                 // 0x00
+    ScrapHeap* heap;                 // 0x00
     void* data;                 // 0x08
     uint32_t capacity;          // 0x10
 };

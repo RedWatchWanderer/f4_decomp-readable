@@ -17,6 +17,8 @@ inline bool SamePoint(const NiPoint3& a, const NiPoint3& b)
 }
 
 // src: RTTI (.?AVBSPSysInheritVelocityModifier@@); compared fields from this function
+class NiParticleSystem;
+class NiAVObject;
 class BSPSysInheritVelocityModifier {
 public:
     virtual ~BSPSysInheritVelocityModifier();
@@ -24,9 +26,9 @@ public:
     void* unk08;
     void* m_kName_pData;
     void* unk18;
-    void* m_pkTarget;
+    NiParticleSystem* m_pkTarget;
     void* unk28;
-    void* pEmitter;
+    NiAVObject* pEmitter;
     NiPoint3 value38;   // 38
     NiPoint3 value44;   // 44
     float value50;      // 50

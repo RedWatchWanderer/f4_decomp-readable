@@ -76,11 +76,12 @@ struct FormMethods {
     void* referenceMethods[124];
     void (*MoveHavok)(TESObjectREFR*, bool);
 };
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     FormMethods* Methods() const { return *reinterpret_cast<FormMethods* const*>(this); }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned flags, formID;
     unsigned short changeFlags;
     unsigned char formType;
@@ -119,6 +120,9 @@ public:
     MagicTarget* target;
     unsigned char runtimeData[0x38];
 };
+class BGSPrimitive;
+class INSTANCE_FILTER;
+class BGSObjectInstanceExtra;
 struct NEW_REFR_DATA {
     virtual void HandlePre3D(TESObjectREFR*) {}
     NiPoint3 location, direction;
@@ -126,11 +130,11 @@ struct NEW_REFR_DATA {
     TESObjectCELL* interior;
     TESWorldSpace* world;
     TESObjectREFR* reference;
-    void* addPrimitive;
+    BGSPrimitive* addPrimitive;
     void* additionalData;
     struct ExtraOwner { ExtraDataList* ptr; ~ExtraOwner() { if (ptr) ptr->release(); } } extra;
-    void* instanceFilter;
-    void* modExtra;
+    INSTANCE_FILTER* instanceFilter;
+    BGSObjectInstanceExtra* modExtra;
     unsigned short maxLevel;
     bool forcePersist, clearStillLoadingFlag, initializeScripts, initiallyDisabled;
 };
@@ -185,11 +189,12 @@ public:
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     RefManager;
+class SummonPlacementEffect;
 class SummonCreatureEffect : public ActiveEffect {
 public:
     NiPoint3 AppearLocation, AppearRotation;
     ActorHandle hSummonedCreature;
-    void* spSummonVisual;
+    SummonPlacementEffect* spSummonVisual;
     bool bPlacement, bSummonStarted, bSummonVisualPlaced;
     void DoSummon();
 };

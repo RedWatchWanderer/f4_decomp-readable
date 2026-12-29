@@ -293,16 +293,18 @@ class BGSAIWorldLocationFactory {
 public:
   static void DestroySafe(const IAIWorldLocation *) throw();
 };
+class BSPathingRequest;
+class BGSProcedureDialogueExecState;
 class BGSProcedureDialogueActivateExecState {
 public:
   virtual ~BGSProcedureDialogueActivateExecState();
   const IAIWorldLocation *pWaitLocation;
   const IAIWorldLocation *pTargetTriggerLocation;
-  void *spPathRequest;
+  BSPathingRequest* spPathRequest;
   ActorHandle hActorToSpeakTo;
   float fEventWaitTimer;
   unsigned __int64 TopicSelection;
-  void *pDialogueExecState;
+  BGSProcedureDialogueExecState* pDialogueExecState;
   bool bHeadTrackTarget;
   ActorHandle GetActorToSpeakTo() const { return hActorToSpeakTo; }
 };

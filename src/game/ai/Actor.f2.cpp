@@ -1201,6 +1201,7 @@ enum ACTOR_LIFE_STATE {
     kEssentialDown = 7
 };
 
+class TESBoundObject;
 class TESObjectREFR {
 public:
     bool GetRefRespawns() const;
@@ -1232,7 +1233,7 @@ protected:
     char beforeParentCell[0xb8 - 0x60];
     TESObjectCELL* parentCell;
     char beforeLoadedData[0xe0 - 0xc0];
-    void* loadedData;
+    TESBoundObject* loadedData;
     char beforeExtraList[0x100 - 0xe8];
     ExtraDataList* extraList;
 };
@@ -1885,9 +1886,10 @@ extern float appTimer_fDelta;
 extern ReplayDelayArray* AIProcess_GetReplayDelayArray(AIProcess* self);
 extern float AIProcess_GetPCapVoiceFailsafeTimer(const AIProcess* self);
 
+class NiNode;
 struct NiAVObject {
     char objectData[0x28];
-    void* pParent;
+    NiNode* pParent;
 };
 
 class TESObjectREFR {
@@ -7591,6 +7593,7 @@ void ActorMovementView::Actor_ModifyMovementTypeBasedOnCurrentState(Movement::Ty
 
 // @f4 0x140dc4520
 namespace ns_Actor_ModifyAnimationUpdateData {
+class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData {
   float fDeltaTime;
   const NiPoint3 *pOptionalEyePosition;

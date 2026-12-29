@@ -185,8 +185,9 @@ public:
     T const& operator[](unsigned int i) const { return m_pData[i]; }
 };
 
+class NiNode;
 class BSNiTriShapeConstructor {
-    void* spParentNode;
+    NiNode* spParentNode;
     NiPoint3* pVertexArray;
     NiColorA* pColorArray;
     unsigned short* pIndicesArray;

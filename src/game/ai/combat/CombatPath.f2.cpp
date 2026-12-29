@@ -8,10 +8,11 @@ extern float fFlightLandingSearchRadiusBaseDefault_uValue_str;
 
 class CombatPath;
 
+class CombatPathingRequest;
 class CombatPathRequestLanding
 {
 public:
-    void* vft;
+    CombatPathingRequest* vft;
     uint32_t hLandingRef;
     float fHeading;
     uint32_t eLandingType;

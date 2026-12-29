@@ -86,14 +86,17 @@ public:
 class hkBlockStreamCommandWriter { public: void* m_prefix0; void* m_prefix8; hkBlockStreamBase::Writer m_writer; };
 struct __declspec(align(16)) OpaqueCommandBlockStream { unsigned char m_opaqueStreamStorage[256]; };
 // hkPadSpu stores the corresponding pointer directly on PC.
+class hknpWorld;
+class hknpMaterial;
+class hknpDeactivationStepInfo;
 class hknpSimulationThreadContext {
 public:
-    void* m_world; const void* m_qualities; unsigned int m_numQualities;
-    const void* m_materials; unsigned int m_numMaterials; const void* m_motionProperties;
+    hknpWorld* m_world; const void* m_qualities; unsigned int m_numQualities;
+    const hknpMaterial* m_materials; unsigned int m_numMaterials; const void* m_motionProperties;
     hknpModifierManager* m_modifierManager; const void* m_shapeTagCodec; int m_contactSolverType;
     hknpInplaceTriangleShape m_triangleShapePrototype0, m_triangleShapePrototype1;
     void* m_triangleShapePrototypes[2]; void* m_deactivationData; void* m_solverStepInfo;
-    void* m_deactivationStepInfo; void* m_cellIdxToGlobalSolverId; void* m_spaceSplitterData;
+    hknpDeactivationStepInfo* m_deactivationStepInfo; void* m_cellIdxToGlobalSolverId; void* m_spaceSplitterData;
     bool m_useHeapMemoryForJacobians; void* m_tempAllocator; void* m_heapAllocator; void* m_jacobianAllocator;
     void* m_jacInjectors[3]; OpaqueCommandBlockStream m_commandBlockStream;
     hkBlockStreamCommandWriter* m_commandWriter; void* m_commandGrid;

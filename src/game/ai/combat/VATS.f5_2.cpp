@@ -280,6 +280,7 @@ struct ActionInputData {
 };
 
 // src: PDB 1.10.155
+class SpellItem;
 struct __declspec(align(16)) VATSCommand {
     enum Action {
         AttackSighted = 4,
@@ -296,7 +297,7 @@ struct __declspec(align(16)) VATSCommand {
     unsigned limb;
     NiAVObject* aimAt;
     unsigned char hitData[0xe8];
-    void* meleeImpactEffect;
+    SpellItem* meleeImpactEffect;
     float actionPointCost;
     float minActionTime;
     float actionExecuteDelay;
@@ -588,6 +589,8 @@ struct VATSCameraContext {
 };
 static_assert(offsetof(VATSCameraContext, dollyStartingPos) == 0x70, "VATSCameraContext layout");
 
+class TESIdleForm;
+class BSLight;
 struct VATS {
     enum Mode { None, Playback };
     void Update();
@@ -603,8 +606,8 @@ struct VATS {
     NiPointer<Projectile> firstProjectile;
     NiPointer<Projectile> lastProjectile;
     float fakeShotCounter;
-    void* meleeAttack;
-    void* light;
+    TESIdleForm* meleeAttack;
+    BSLight* light;
     int killCount;
     float magicTimeSlowdown;
     float playerMagicTimeSlowdown;
@@ -800,8 +803,8 @@ struct ActionOutput {
     FixedString animEvent;
     FixedString targetAnimEvent;
     int result;
-    const void* sequence;
-    const void* animIdle;
+    const TESIdleForm* sequence;
+    const TESIdleForm* animIdle;
     unsigned sequenceIndex;
 
     ActionOutput() {

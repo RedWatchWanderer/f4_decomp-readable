@@ -236,6 +236,7 @@ public:
 };
 
 // src: PC_PDB_2019 (TESObjectCELL, 0xf0 bytes; ReferencesA at 0x70, kSpinLock at 0xc0)
+class INTERIOR_DATA;
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -261,7 +262,7 @@ public:
     bool bAutoWaterLoaded;                                                                   // 0x45
     bool bCellDetached;                                                                      // 0x46
     BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;            // 0x48
-    void* pCellData;                                                                         // 0x50
+    INTERIOR_DATA* pCellData;                                                                         // 0x50
     TESObjectLAND* pCellLand;                                                                // 0x58
     float fWaterHeight;                                                                      // 0x60
     NavMeshArray* pNavMeshes;                                                                // 0x68
@@ -482,13 +483,14 @@ class BSPointerHandle : public Handle
 
 
 // src: PC_PDB_2019 (TESForm); only what this function uses
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
     void SetNeedToChangeProcess(bool abNeed);
 
-    void* pSourceFiles;         // +08
+    TESFileArray* pSourceFiles;         // +08
     unsigned int uiFormFlags;   // +10
     unsigned int uiFormID;      // +14
     unsigned short usInGameFormFlags;   // +18
@@ -815,10 +817,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   unsigned short formInfo;
@@ -991,10 +994,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -2102,10 +2106,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -2600,6 +2605,7 @@ inline NiPointer<T> BSPointerHandle<T, Handle>::get() const
     return spObject;
 }
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -2607,7 +2613,7 @@ public:
 
     static TESForm* GetFormByNumericID(uint32_t auiFormID);
 
-    void* pSourceFiles;        // 08
+    TESFileArray* pSourceFiles;        // 08
     uint32_t uiFormFlags;      // 10
     uint32_t uiFormID;         // 14
     uint16_t usInGameFlags;    // 18
@@ -6019,9 +6025,10 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
   return spSmartPointerOut.m_pObject != nullptr;
 }
 
+class TESObjectCELL;
 class DoorTeleportData {
 public:
-  void *pTransitionCell;
+  TESObjectCELL* pTransitionCell;
   BSPointerHandle<TESObjectREFR> hLinkedDoor;
   const NiPoint3 &GetTeleportPosition();
 };
@@ -8071,10 +8078,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -8928,6 +8936,7 @@ public:
 // src: PC_PDB_2019 (TESForm; 0x20 bytes)
 // src: modding-community layout (the members; the virtual functions of the reference and the actor that are used
 // here sit in slots 8C and D0 of the shared table)
+class TESFileArray;
 class TESForm
 {
 public:
@@ -8979,7 +8988,7 @@ public:
     // src: reasoned name (moves the actor to where the foot IK left it, over the given time)
     virtual void UpdateTransformFromFootIK(float afTime);  // D0
 
-    void* sourceFiles;          // 08
+    TESFileArray* sourceFiles;          // 08
     uint32_t formFlags;         // 10
     uint32_t formID;            // 14
     uint16_t inGameFormFlags;   // 18
@@ -8988,6 +8997,8 @@ public:
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes)
+class TESObjectCELL;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -9011,7 +9022,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    void* parentCell;                       // b8
+    TESObjectCELL* parentCell;                       // b8
     uint64_t unkc0;                         // c0
     uint64_t unkc8;                         // c8
     uint64_t unkd0;                         // d0
@@ -9020,7 +9031,7 @@ public:
     uint64_t unke8;                         // e8
     uint64_t unkf0;                         // f0
     uint64_t unkf8;                         // f8
-    void* spExtraList;                      // 100
+    ExtraDataList* spExtraList;                      // 100
     uint64_t unk108;                        // 108
 };
 
@@ -9458,6 +9469,7 @@ class Actor;
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
 // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes; only the members up to the base object are needed here)
+class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -9484,7 +9496,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: PC_PDB_2019 (pParentCell at b8, then the OBJ_REFR data: rotation at c0, position at d0, base object at e0)
-    void* pParentCell;                      // b8
+    TESObjectCELL* pParentCell;                      // b8
     float fRotationX, fRotationY, fRotationZ, fRotationW;   // c0
     float fPositionX, fPositionY, fPositionZ, fPositionW;   // d0
     TESBoundObject* pObjectReference;       // e0
@@ -10251,6 +10263,8 @@ public:
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its further members are not used here)
 // src: modding-community layout (its own virtual functions fill slots 4a and up of the primary virtual table;
 // only IsDead in slot c0 is used here, the others carry their slot numbers)
+class TESObjectCELL;
+class ExtraDataList;
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -10309,7 +10323,7 @@ public:
     uint64_t unka8;                         // a8
     uint64_t unkb0;                         // b0
     // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
-    void* parentCell;              // b8
+    TESObjectCELL* parentCell;              // b8
     uint64_t unkc0;                         // c0
     uint64_t unkc8;                         // c8
     uint64_t unkd0;                         // d0
@@ -10320,7 +10334,7 @@ public:
     uint64_t unkf0;                         // f0
     uint64_t unkf8;                         // f8
     // src: PC_PDB_2019 (spExtraList, the reference's extra data)
-    void* spExtraList;             // 100
+    ExtraDataList* spExtraList;             // 100
     uint64_t unk108;                        // 108
 
     // src: PC_PDB_2019 0x14040ec60
@@ -10944,10 +10958,11 @@ public:
       DeleteThis();
   }
 };
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
-  void *sourceFiles;
+  TESFileArray* sourceFiles;
   unsigned flags;
   unsigned formID;
   char formState[8];
@@ -10998,10 +11013,11 @@ struct ActorMethods {
   void *before[254];
   bool (*slot254)(Actor *);
 };
+class TESObjectCELL;
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
   char referenceData[0xb8 - 0x30];
-  void *parentCell;
+  TESObjectCELL* parentCell;
 };
 class Actor : public TESObjectREFR {
 public:
@@ -11339,6 +11355,7 @@ public:
     }
 };
 
+class TESFileArray;
 class TESForm
 {
 public:
@@ -11535,7 +11552,7 @@ public:
     virtual void UnknownVirtual5F0();
     virtual void UnknownVirtual5F8();
 
-    void* pSourceFiles;      // +0x08 TESFileContainer
+    TESFileArray* pSourceFiles;      // +0x08 TESFileContainer
     unsigned int iFormFlags; // +0x10
     unsigned int iFormID;    // +0x14
     uint16_t sInGameFormFlags;  // +0x18
@@ -12774,6 +12791,7 @@ BSTempEffect* ProcessLists::FindBipedAnimHitEffect(ObjectRefHandle subject, BGSA
 // @f4 0x140f11ff0
 namespace ns_CheckFaceVisible {
 // The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -12909,7 +12927,7 @@ public:
     // Form flag 0x20 marks a deleted form.
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -15329,8 +15347,9 @@ struct ActorHandles : BSTArrayHeapAllocator, BSTArrayBase {
 
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+class ScrapHeap;
 struct BSScrapArrayAllocator {
-  void* scrapHeap;
+  ScrapHeap* scrapHeap;
   ActorPtr* data;
   unsigned capacity;
 };

@@ -3989,8 +3989,9 @@ __declspec(dllimport) int atoi(const char* aString);     // msvcr110.dll!atoi
 
 struct TBO_InstanceData;
 
+class TESForm;
 struct BGSObjectInstance {
-    void* base;
+    TESForm* base;
     TBO_InstanceData* spInstanceData;
 };
 
@@ -5542,10 +5543,11 @@ struct SmartPtr
     TESObjectREFR* ptr;
 };
 
+class AIProcess;
 struct Actor : TESObjectREFR
 {
     char pad2[0x300 - 0x30];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 uint32_t* AIProcess_GetCurrentFurnitureHandle(void* process, uint32_t* out);
@@ -7583,9 +7585,10 @@ struct Reference {
     RefCounted handleRef;
 };
 
+class AIProcess;
 struct Actor {
     char pad[0x300];
-    void* process;
+    AIProcess* process;
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -7638,9 +7641,10 @@ struct Reference {
     RefCounted handleRef;
 };
 
+class AIProcess;
 struct Actor {
     char pad[0x300];
-    void* process;
+    AIProcess* process;
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -7736,21 +7740,23 @@ struct ActionInputData { // ActionInput::Data  // src: PDB 1.10.155
     };
 };
 
+class TESObjectREFR;
 struct ActionInput { // src: PDB 1.10.155
     void** vftable;
-    void* spRef;
-    void* spTargetRef;
+    TESObjectREFR* spRef;
+    TESObjectREFR* spTargetRef;
     BGSAction* pAction;
     int ePriority;
     ActionInputData ActionData;
 };
 
+class TESIdleForm;
 struct ActionOutput { // src: PDB 1.10.155
     BSFixedString AnimEvent;
     BSFixedString TargetAnimEvent;
     int iResult;
-    void* pSequence;
-    void* pAnimObjIdle;
+    TESIdleForm* pSequence;
+    TESIdleForm* pAnimObjIdle;
     unsigned int uiSequenceIndex;
 };
 
@@ -8106,6 +8112,7 @@ struct BSPointerHandle {
     uint32_t value;
 };
 
+class AIProcess;
 struct Actor {
     virtual void unk00() {}  virtual void GetFormComponentType() {}  virtual void InitializeDataComponent() {}  virtual void ClearDataComponent() {}
     virtual void InitComponent() {}  virtual void unk28() {}  virtual void unk30() {}  virtual void InitializeData() {}
@@ -8134,7 +8141,7 @@ struct Actor {
     virtual void SetExclusiveBranch() {}
     virtual void StopCurrentDialogue(int arg) {}
     uint8_t unk08Data[0x2f8];
-    void* aiProcess;
+    AIProcess* aiProcess;
 };
 
 void TESObjectREFR_GetHandle(Actor* actor, BSPointerHandle* handle);
@@ -8588,21 +8595,23 @@ struct ActionInputData { // ActionInput::Data  // src: PDB 1.10.155
     };
 };
 
+class TESObjectREFR;
 struct ActionInput { // src: PDB 1.10.155
     void** vftable;
-    void* spRef;
-    void* spTargetRef;
+    TESObjectREFR* spRef;
+    TESObjectREFR* spTargetRef;
     BGSAction* pAction;
     int ePriority;
     ActionInputData ActionData;
 };
 
+class TESIdleForm;
 struct ActionOutput { // src: PDB 1.10.155
     BSFixedString AnimEvent;
     BSFixedString TargetAnimEvent;
     int iResult;
-    void* pSequence;
-    const void* pAnimObjIdle;
+    TESIdleForm* pSequence;
+    const TESIdleForm* pAnimObjIdle;
     unsigned int uiSequenceIndex;
 };
 

@@ -130,9 +130,10 @@ extern const void *WeightedModifierVisitor_NiPoint3_vftable[];
 extern const void *WeightedModifierVisitor_MovementVector_vftable[];
 extern const void *WeightedModifierVisitor_vftable[];
 
+class ScrapHeap;
 class BSTAlignedScrapArrayAllocatorBase {
 public:
-  void *allocator;
+  ScrapHeap* allocator;
   void *data;
   uint32_t capacity;
   void Deallocate();

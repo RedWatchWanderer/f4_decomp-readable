@@ -18,6 +18,7 @@ class NiAVObject;
 
 
 // src: PC_PDB_2019 (NiTimeController, reduced)
+class NiObjectNET;
 class NiTimeController : public NiRefObject
 {
 public:
@@ -34,7 +35,7 @@ public:
     float m_fLastTime;                      // 28
     float m_fWeightedLastTime;              // 2C
     float m_fScaledTime;                    // 30
-    void* m_pkTarget;                       // 38
+    NiObjectNET* m_pkTarget;                       // 38
     NiPointer<NiTimeController> m_spNext;   // 40
 };
 
@@ -119,10 +120,11 @@ extern "C" void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicO
 
 class NiNode;
 
+class NiCamera;
 struct NiUpdateData
 {
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     unsigned long long uiFlags;
     unsigned int uiUpdateMode;
 
@@ -166,6 +168,7 @@ public:
     NiTransform m_kLocal;   // 0x30
 };
 
+class BGSParticleObjectCloneTask;
 class BSTempEffectParticle
 {
 public:
@@ -173,7 +176,7 @@ public:
     float fLifetime;                // 0x10
     char m_pad14[0x1c];
     NiAVObject* spParticleObject;   // 0x30
-    void* spCloneTask;              // 0x38
+    BGSParticleObjectCloneTask* spCloneTask;              // 0x38
     void* ModelHandle;              // 0x40
     NiNode* spParentNode;           // 0x48
     NiMatrix3 Rotation;             // 0x50

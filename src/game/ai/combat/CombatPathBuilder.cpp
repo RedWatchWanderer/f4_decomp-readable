@@ -259,6 +259,7 @@ struct HeapArray {
     uint32_t size;
 };
 
+class CombatPathingRequest;
 struct CombatRayCastPath {
     void* spRequest;
     BSPathingLocation StartLocation;
@@ -267,6 +268,7 @@ struct CombatRayCastPath {
     HeapArray PathNodeArray;
 };
 
+class BSPathingRequest;
 struct BSRayCastPathRequest {
     int eType;
     void* spRequest;
@@ -438,6 +440,7 @@ extern "C" {
     void CombatRayCastPath_BuildPath_BSRayCastPathRequest(void*, void*) throw();
 }
 
+class BSPathingCell;
 class BSPathingLocation {
 public:
     BSPathingLocation() throw() { BSPathingLocation_ctor(this); }
@@ -446,7 +449,7 @@ public:
     float x, y, z;
     void const* pNavMesh;
     void const* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     unsigned short usTriangle;
     unsigned char uiFlags;
     unsigned char uiClientData;
@@ -779,10 +782,11 @@ struct BSPathingNode
 };
 
 
+class BSPathingRequest;
 struct BSRayCastPathRequest
 {
     uint32_t eType;
-    void* spInitialPathRequest;
+    BSPathingRequest* spInitialPathRequest;
     BSPathingLocation StartLocation;
     BSPathingLocation GoalLocation;
     uint64_t Edges0, Edges8, Edges10;
@@ -850,9 +854,10 @@ public:
 extern float real_7f7fffff;
 bool BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(const BSTArrayHeapAllocator* a_source, void* a_dest) throw();
 
+class CombatPathingRequest;
 struct CombatRayCastPath
 {
-    void* spRequest;
+    CombatPathingRequest* spRequest;
     BSPathingLocation StartLocation;
     BSPathingLocation EndLocation;
     RAYCASTPATH_RESULT eResult;
@@ -965,6 +970,7 @@ struct FindTriangleForLocationWaterFilter : FindTriangleForLocationFilter {
     unsigned char data[0x20];
 };
 
+class CombatNavmeshSearch;
 class CombatPathBuilder {
 public:
     CombatPathBuilder(BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> const& arspRequest,
@@ -975,7 +981,7 @@ public:
     BSPathingLocation StartLocation;
     uint32_t eState;
     uint32_t uiStage;
-    void* spSearch;
+    CombatNavmeshSearch* spSearch;
     unsigned char NavmeshLock;
     unsigned char pad[7];
     BadLinkArrayType BadLinkArray;
@@ -1144,6 +1150,7 @@ enum STATE
 };
 
 
+class BSPathingSolution;
 class CombatPathBuilder : public IPathBuilder
 {
 public:
@@ -1154,7 +1161,7 @@ public:
     virtual void Finish();
 
     CombatPathingRequest* spRequest;    // 0x08
-    void*                 spSolution;   // 0x10
+    BSPathingSolution*                 spSolution;   // 0x10
     BSPathingLocation     StartLocation;// 0x18
     int                   eState;       // 0x48
     unsigned int          uiStage;      // 0x4C
@@ -1814,6 +1821,7 @@ struct Unknown_StartArray {
 };
 
 // The pathing request of a combat path.  src: PC_PDB_2019 BSPathingRequest, CombatPathingRequest (layout)
+class BSPathingLockData;
 class CombatPathingRequest {
 public:
     uint64_t unk000;
@@ -1843,7 +1851,7 @@ public:
     float fRadius;
     float fHeight;
     float fFloatHeight;
-    void* spLockData;
+    BSPathingLockData* spLockData;
     uint32_t uiData;
     uint8_t ucTraversalFlags;
     uint64_t unk0E0;
@@ -1904,11 +1912,12 @@ public:
 };
 
 // src: PC_PDB_2019 CombatPathBuilder (layout)
+class BSPathingSolution;
 class CombatPathBuilder {
 public:
     void* pVtable;
     CombatPathingRequest* spRequest;
-    void* spSolution;
+    BSPathingSolution* spSolution;
     BSPathingLocation StartLocation;
 
 protected:
@@ -3285,6 +3294,8 @@ struct Object3;
 struct Object4;
 struct Object5;
 
+class CombatPathBuilder;
+class CombatPathingRequest;
 struct CombatNavmeshSearch
 {
     void* m0; // +0x0
@@ -4808,9 +4819,10 @@ class BSVirtualPathingNode;
 extern void BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathingNode*, const BSNavmeshInfo*, const NiPoint3&, const DoorPointer&) throw();
 
 
+class MovementMessage;
 class BSVirtualPathingNode {
     BSPathingLocation Location;
-    void* spActionAtNode;
+    MovementMessage* spActionAtNode;
 public:
     BSVirtualPathingNode(const BSNavmeshInfo* info, const NiPoint3& point, const DoorPointer& door) {
         BSVirtualPathingNode_ctor_BSTSmartPointer(this, info, point, door);
@@ -4991,9 +5003,10 @@ struct NavPoint
     float z;
 };
 
+class BSNavmeshInfo;
 struct BSNavmeshEdgeLocation
 {
-    void* pNavmesh;
+    BSNavmeshInfo* pNavmesh;
     uint16_t usTriangle;
     __declspec(align(8)) uint32_t unk10;
     __declspec(align(8)) NavPoint kPoint;
@@ -6562,11 +6575,12 @@ public:
     }
 };
 
+class CombatPathingRequest;
 class CombatRayCastPath {
 public:
     CombatRayCastPath();
 
-    void* spRequest;
+    CombatPathingRequest* spRequest;
     BSPathingLocation StartLocation;
     BSPathingLocation EndLocation;
     int32_t eResult;
@@ -7724,12 +7738,13 @@ public:
 };
 
 // src: PC_PDB_2019 (CombatRayCastPath, reduced)
+class CombatPathingRequest;
 class CombatRayCastPath
 {
 public:
     void ClearPath();
 
-    void* spRequest;                                           // 00
+    CombatPathingRequest* spRequest;                                           // 00
     char StartLocation[0x30];                                  // 08
     char EndLocation[0x30];                                    // 38
     uint32_t eResult;                                          // 68
@@ -8498,13 +8513,14 @@ struct BSPrecisionTimer
     int64_t Remaining2() const { return accumulatedTicks + (startTick - BSPrecisionTimer_GetTimer()); }
 };
 
+class PathManagerImpl;
 class BSPathManager
 {
 public:
     float QUpdateTimeRemaining() const;
 
 private:
-    void* pImpl;
+    PathManagerImpl* pImpl;
     BSPrecisionTimer UpdateTimer;
     uint8_t PerformanceTimer;
     bool bForceImmediate;

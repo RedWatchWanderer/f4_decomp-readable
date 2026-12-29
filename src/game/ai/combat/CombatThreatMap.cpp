@@ -2392,8 +2392,9 @@ void BSTArrayBase_ctor(BSTArrayBase* array) throw();
 void BSTArrayBase_dtor(BSTArrayBase* array) throw();
 void BSScrapArrayAllocator_Deallocate(void* allocator) throw();
 
+class ScrapHeap;
 struct BSScrapArrayAllocator {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     NiPointer<CombatThreat>* pData;
     uint32_t uiCapacity;
 };

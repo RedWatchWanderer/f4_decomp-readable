@@ -621,7 +621,7 @@ class BSExtraData
 public:
     virtual void Unk_00();
 
-    void* m_pNext;         // +0x08
+    BSExtraData* m_pNext;         // +0x08
     void* m_pUnk10;        // +0x10
     uint32_t m_uiFormID;   // +0x18
 };
@@ -1939,7 +1939,7 @@ struct StackData {
 
 class BGSInventoryItem {
 public:
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
     void InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
@@ -2133,6 +2133,7 @@ bool HasIndexedStackActivity(const void *owner, uint32_t index) {
 
 // @f4 0x1401a6c60
 namespace ns_BGSInventoryItem_GetEquippedCount {
+class TESBoundObject;
 class BGSInventoryItem
 {
 public:
@@ -2157,7 +2158,7 @@ public:
         return eResult;
     }
 
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* pStackData;
 };
 
@@ -3064,6 +3065,7 @@ void BGSInventoryItem_Poison(Item* self, void* apPoison, unsigned int auiUses)
 namespace ns_BGSInventoryItem_Enchant {
 struct EnchantmentItem;
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
     struct Stack
@@ -3084,7 +3086,7 @@ struct BGSInventoryItem
         uint32_t uiTargetIndex;
     };
 
-    void* pObject;
+    TESBoundObject* pObject;
     StackPointer spStackData;
 
     void Enchant(EnchantmentItem* apEnch) const;
@@ -3488,6 +3490,7 @@ struct ExtraDataList {
   unsigned char ExtraDataList_GetQuickkeyIndex() throw();
   void SetFavorite(unsigned char) throw();
 };
+class TESBoundObject;
 struct BGSInventoryItem {
   struct Stack {
     virtual ~Stack() throw();
@@ -3502,7 +3505,7 @@ struct BGSInventoryItem {
     unsigned count;
     unsigned short flags;
   };
-  void *object;
+  TESBoundObject* object;
   StackOwner<Stack> stackData;
   bool RemoveStack(Stack *) throw();
   static Stack *hold(Stack *ptr) {
@@ -5866,10 +5869,11 @@ uint32_t BSTArray_Add_BGSInventoryItemEvent(PointerArray* array, void* const& it
 // @f4 0x1401aa390
 namespace ns_BSTArray_BGSEquipSlot_BSScrapArrayAllocator_Add {
 // The scrap-backed allocator of the array.  src: reasoned name
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* m_pHeap;        // 0x00
+    ScrapHeap* m_pHeap;        // 0x00
     void* m_pData;        // 0x08
     uint32_t m_uCapacity; // 0x10
 };

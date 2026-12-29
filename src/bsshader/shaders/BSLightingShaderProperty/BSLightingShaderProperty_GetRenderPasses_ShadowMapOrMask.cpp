@@ -54,11 +54,12 @@ public:
 };
 
 // src: PC_PDB_2019 class BSEffectShaderData (pointer read at 0x20)
+class NiTexture;
 class BSEffectShaderData
 {
 public:
     char pad_0000[0x20];
-    void* pPaletteTexture; // 0x20
+    NiTexture* pPaletteTexture; // 0x20
 };
 
 // src: PC_PDB_2019 class BSShaderProperty field offsets and virtual slots used here, with nested RenderPassArray

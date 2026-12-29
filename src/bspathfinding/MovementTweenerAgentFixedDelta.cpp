@@ -441,12 +441,13 @@ namespace BSPathingStream {
     }
 }
 
+class IMovementState;
 class MovementAgent {
 public:
     virtual ~MovementAgent();
     virtual void LoadGame(BSPathingStreamRead& arStream);
     void* unk08;
-    void* pMovementState;
+    IMovementState* pMovementState;
     void* unk18;
 };
 

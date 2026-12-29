@@ -1497,12 +1497,13 @@ bool bnet_impl_FixedVector_IsOverflowEnabled_UgcReleaseNote()
 
 // @f4 0x1426b0ac0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_10 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_10();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_10()
@@ -1513,12 +1514,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_10()
 
 // @f4 0x1426b0ad0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_16 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_16();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_16()
@@ -1529,12 +1531,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_16()
 
 // @f4 0x1426b0ae0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_20 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_20();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_20()
@@ -1545,12 +1548,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_20()
 
 // @f4 0x1426b0af0
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_25 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_25();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_25()
@@ -1561,12 +1565,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_ElementNode_25()
 
 // @f4 0x1426b0b00
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_10 {
+class TESFileArray;
 class TESForm {
 public:
     bool bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_10();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_10()
@@ -1577,12 +1582,13 @@ bool TESForm::bnet_impl_FixedVector_IsUsingDynamicBuffer_JsonSubString_10()
 
 // @f4 0x1426b0b10
 namespace ns_bnet_impl_FixedVector_IsUsingDynamicBuffer_UgcComment {
+class TESFileArray;
 class TESForm {
 public:
     bool IsInitialized();
 
     void* vtable;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
 };
 
 bool TESForm::IsInitialized()

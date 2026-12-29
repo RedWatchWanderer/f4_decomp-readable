@@ -289,6 +289,8 @@ public:
     T Flags;
 };
 
+class CombatPathingSearchArea;
+class BSPathingSolution;
 class CombatPathingRequest : public BSPathingRequest {
 public:
     enum {
@@ -303,8 +305,8 @@ public:
     float fTargetHeight;
     float fSearchRadius;
     float fSearchDistance;
-    void* spSearchArea;
-    void* spUpdatingPath;
+    CombatPathingSearchArea* spSearchArea;
+    BSPathingSolution* spUpdatingPath;
 };
 
 class CombatTunnelPathController {
@@ -1904,7 +1906,7 @@ public:
     CombatPathController() : path(0) {}
     virtual ~CombatPathController();
 
-    void* path;
+    CombatPathController* path;
 };
 
 // Moves a combat actor through a tunnel.  src: RTTI (vtable name); layout src: reasoned

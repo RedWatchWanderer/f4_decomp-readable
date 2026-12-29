@@ -858,10 +858,11 @@ struct FormSaveBuffer
     }
 };
 
+class TESFileArray;
 struct AlchemyItem
 {
     void* vtable;
-    void* file;
+    TESFileArray* file;
     uint32_t flags;
     uint32_t formId;
     uint16_t loadState;
@@ -2221,11 +2222,12 @@ void TESForm::TESForm_RemoveFromDataStructures()
 
 // @f4 0x140153ae0
 namespace ns_TESForm_SetNeedToChangeProcess {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2403,11 +2405,12 @@ bool TESForm_GetHiResFirstPerson(Record* record)
 
 // @f4 0x140153c10
 namespace ns_TESForm_SetOnLocalMap {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2671,11 +2674,12 @@ void TESForm::SetAltered(bool altered)
 
 // @f4 0x140153de0
 namespace ns_TESForm_SetIgnore {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2763,11 +2767,12 @@ void TESForm_SetUnlockedFlag(Obj* self, bool enable)
 
 // @f4 0x140153ea0
 namespace ns_TESForm_SetTreatAsPowerFlag {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2785,11 +2790,12 @@ void TESForm_SetTreatAsPowerFlag(TESForm* form, bool enabled)
 
 // @f4 0x140153ec0
 namespace ns_TESForm_SetRandomAnim {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2807,11 +2813,12 @@ void TESForm_SetRandomAnim(TESForm* form, bool enabled)
 
 // @f4 0x140153ee0
 namespace ns_TESForm_SetFireOff {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2858,11 +2865,12 @@ void TESForm::SetTemporary()
 
 // @f4 0x140153f80
 namespace ns_TESForm_SetIgnoreFriendlyHits {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2903,11 +2911,12 @@ void TESForm_SetObstacle(TESForm* form, bool enabled)
 
 // @f4 0x140153fc0
 namespace ns_TESForm_SetNoAIAcquire {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2925,11 +2934,12 @@ void TESForm_SetNoAIAcquire(TESForm* form, bool enabled)
 
 // @f4 0x140153fe0
 namespace ns_TESForm_SetReflectedByAutoWater {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2947,11 +2957,12 @@ void TESForm_SetReflectedByAutoWater(TESForm* form, bool enabled)
 
 // @f4 0x140154000
 namespace ns_TESForm_SetLockMultiBound {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2981,11 +2992,12 @@ void SetDwordBitAt10Mask40(uint32_t* fields, bool enabled) {
 
 // @f4 0x140154040
 namespace ns_TESForm_SetChildCanUse {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -3003,11 +3015,12 @@ void TESForm_SetChildCanUse(TESForm* form, bool enabled)
 
 // @f4 0x140154060
 namespace ns_TESForm_SetPersistentFlag {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -3068,11 +3081,12 @@ void TESForm_SetDisabled(TESForm* form, bool enabled)
 
 // @f4 0x1401540d0
 namespace ns_TESForm_SetEmpty {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -3090,11 +3104,12 @@ void TESForm_SetEmpty(TESForm* form, bool enabled)
 
 // @f4 0x1401540f0
 namespace ns_TESForm_SetResetDestruct {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -3155,11 +3170,12 @@ void TESForm_SetDestroyed(TESForm* form, bool enabled)
 
 // @f4 0x140154160
 namespace ns_TESForm_SetDestructible {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -3219,11 +3235,12 @@ void TESForm_SetVATSTargetOverride(FlagOwner* owner, bool state)
 
 // @f4 0x1401541d0
 namespace ns_TESForm_SetHasResults {
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
     uint32_t GetFormType() const { return formType; }
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -3685,9 +3702,10 @@ void TESForm_ReleaseFormDataStructures()
 // @f4 0x140154b40
 namespace ns_TESForm_GetFormComponent {
 // src: RTTI
+class TESFileArray;
 struct TESForm {
     void* unk00;
-    void* SourceFiles_pArray;
+    TESFileArray* SourceFiles_pArray;
     void* unk10;
     uint16_t sInGameFormFlags;
     uint8_t formType;

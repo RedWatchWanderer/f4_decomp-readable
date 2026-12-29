@@ -103,6 +103,7 @@ protected:
   MeshList<Vertex> m_vertices;
   MeshList<Triangle> m_triangles;
 };
+class hkgpConvexHull;
 class hkgpMesh
     : public hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex,
                               hkgpMeshBase::Triangle,
@@ -114,7 +115,7 @@ class hkgpMesh
   void *m_trianglesTree;
   hkArray<hkVector4f> m_randSamples, m_planes;
   hkArray<Triangle *> m_planeRoots;
-  void *m_convexHull;
+  hkgpConvexHull* m_convexHull;
   bool m_hasErrors, m_hasPerVertexNormals;
 
 public:

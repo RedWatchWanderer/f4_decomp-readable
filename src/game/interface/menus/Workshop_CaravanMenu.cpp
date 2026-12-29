@@ -298,12 +298,13 @@ public:
 }
 
 // src: RTTI and modding community form layout.
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned int formData;

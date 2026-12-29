@@ -138,6 +138,7 @@ public:
 };
 extern __declspec(thread) CombatBehaviorThread *CombatBehaviorController_pCurrentThread;
 
+class TESForm;
 class BGSWorldLocation {
 public:
   NiPoint3 Point;
@@ -169,6 +170,7 @@ public:
     flags = (flags & 0xffffffffffffULL) | (static_cast<unsigned __int64>(parameter) << 48);
   }
 };
+class CombatAimController;
 class CombatCoverSearchData {
 public:
   ActorHandle hActor;
@@ -182,7 +184,7 @@ public:
     void *data;
     unsigned capacity, size;
   } SecondaryThreatArray;
-  void *spAimController;
+  CombatAimController* spAimController;
   CombatCoverSearchData(CombatController *, CombatFlagsT<int>, const CombatRange &, const CombatRange &);
   ~CombatCoverSearchData();
 };

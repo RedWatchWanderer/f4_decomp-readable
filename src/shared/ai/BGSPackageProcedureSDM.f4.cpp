@@ -73,12 +73,13 @@ public:
     BSTArrayBase base;
 };
 
+class TESConditionItem;
 class TESCondition
 {
 public:
     TESCondition();
 
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 class BGSProcedureTreeConditionalItem : public IProcedureTreeItem

@@ -27,12 +27,14 @@ struct hknpBodyId
     uint32_t value;
 };
 
+class hknpBody;
+class hknpMotion;
 struct hknpWorld
 {
     char pad00[0x20];
-    void* bodyManager;
+    hknpBody* bodyManager;
     char pad28[0xb8];
-    void* bodyData;
+    hknpMotion* bodyData;
 };
 
 struct hknpRagdollKeyFrameHierarchyUtility
@@ -1007,9 +1009,10 @@ class hkaSkeleton : public hkReferencedObject {
     hkArray<hkaBone> m_bones;
 };
 
+class hknpPhysicsSystemData;
 class hknpPhysicsSystem : public hkReferencedObject {
   public:
-    void *m_data;
+    hknpPhysicsSystemData* m_data;
     hknpWorld *m_world;
     hkArray<hknpBodyId> m_bodyIds;
     hkArray<unsigned> m_constraintIds;

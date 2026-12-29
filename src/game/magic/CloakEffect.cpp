@@ -399,10 +399,11 @@ public:
 	unsigned int uiSize;
 };
 
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-	void* pPad0;
+	ScrapHeap* pPad0;
 	void* pData;
 	void* pPad1;
 
@@ -570,10 +571,11 @@ namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_DestructItems {
 
 
 // src: PC_PDB_2019 (BSScrapArrayAllocator, reduced)
+class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
-    void* pAllocator;        // 00
+    ScrapHeap* pAllocator;        // 00
     void* pBuffer;           // 08
     unsigned int uiBufferSize;   // 10
 };

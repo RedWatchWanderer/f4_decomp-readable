@@ -105,10 +105,11 @@ public:
   }
   float &operator[](unsigned index) { return static_cast<float *>(GetAllocator().GetBuffer())[index]; }
 };
+class TESForm;
 class BGSWorldLocation {
 public:
   NiPoint3 Point;
-  void *pSpace;
+  TESForm* pSpace;
   BGSWorldLocation() : Point(NiPoint3::ZERO), pSpace(0) {}
 };
 // The actor supplies the flight test through its primary virtual table.
@@ -170,13 +171,14 @@ public:
   bool GetTargetLastSuspectedLocation(NiPoint3 &arLastSuspectedLocation) const;
   bool IsInCover() const { return bInCover && !bLeavingCover; }
 };
+class CombatBlackboard;
 class CombatController {
 public:
   char controllerState[0x40];
   CombatGroup *pCombatGroup;
   CombatState *pCombatState;
   CombatInventory *pCombatInventory;
-  void *pCombatBlackboard;
+  CombatBlackboard* pCombatBlackboard;
   CombatBehaviorController *pBehaviorController;
   ActorHandle hAttacker, hTarget;
   char updateState[0xb0 - 0x70];
@@ -1202,6 +1204,7 @@ struct BSFastNavmeshEdgeHandle : public BSFastNavmeshTriHandle
     unsigned char pad14[0x4];
 };
 
+class BSNavmeshInfo;
 struct BSNavmeshTriHandle
 {
     BSNavmeshTriHandle& operator=(const BSNavmeshTriHandle& r)
@@ -1211,7 +1214,7 @@ struct BSNavmeshTriHandle
         return *this;
     }
 
-    void* pNavMeshInfo;      // +0x00
+    BSNavmeshInfo* pNavMeshInfo;      // +0x00
     unsigned short usTriIdx; // +0x08
     unsigned char pad0A[0x6];
 };

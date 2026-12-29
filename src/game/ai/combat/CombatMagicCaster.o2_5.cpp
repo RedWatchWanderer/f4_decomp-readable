@@ -1638,9 +1638,10 @@ void init_BSAttachTechniques_AttachTechniqueM_CombatMagicCaster()
 // @f4 0x142ab9530
 namespace ns_init_CombatMagicEffectDataArray {
 struct Setting;
+class TESFileArray;
 struct ActorValueInfo {
     void* dispatch;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned flags;
     unsigned formId;
 };

@@ -44,12 +44,13 @@ class HandleManager;
 
 
 // Only the members this function needs.
+class TESFileArray;
 class TESForm
 {
 public:
     virtual ~TESForm();
 
-    void* pSourceFiles;               // +08
+    TESFileArray* pSourceFiles;               // +08
     unsigned int iFormFlags;          // +10
     unsigned int iFormID;             // +14
     unsigned short usInGameFormFlags; // +18
@@ -596,6 +597,14 @@ public:
 };
 
 
+class CombatGroup;
+class CombatInventory;
+class CombatBlackboard;
+class TESCombatStyle;
+class CombatAimController;
+class CombatViewController;
+class CombatArea;
+class CombatTargetSelector;
 class CombatController {
 public:
     CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
@@ -609,36 +618,36 @@ public:
     void* pUnknown028;
     void* pUnknown030;
     void* pUnknown038;
-    void* pUnknown040;
+    CombatGroup* pUnknown040;
     CombatState* pCombatState;                // +0x048
-    void* pUnknown050;
-    void* pUnknown058;
+    CombatInventory* pUnknown050;
+    CombatBlackboard* pUnknown058;
     void* pUnknown060;
     BSPointerHandle<Actor> hAttacker;         // +0x068
     BSPointerHandle<Actor> hTarget;           // +0x06c
     void* pUnknown070;
     void* pUnknown078;
-    void* pUnknown080;
+    TESCombatStyle* pUnknown080;
     void* pUnknown088;
     void* pUnknown090;
     void* pUnknown098;
     void* pUnknown0A0;
     void* pUnknown0A8;
-    void* pUnknown0B0;
-    void* pUnknown0B8;
+    CombatAimController* pUnknown0B0;
+    CombatAimController* pUnknown0B8;
     void* pUnknown0C0;
     void* pUnknown0C8;
     void* pUnknown0D0;
-    void* pUnknown0D8;
+    CombatViewController* pUnknown0D8;
     void* pUnknown0E0;
     void* pUnknown0E8;
     void* pUnknown0F0;
-    void* pUnknown0F8;
+    CombatArea* pUnknown0F8;
     void* pUnknown100;
     void* pUnknown108;
     void* pUnknown110;
-    void* pUnknown118;
-    void* pUnknown120;
+    CombatTargetSelector* pUnknown118;
+    CombatTargetSelector* pUnknown120;
     void* pUnknown128;
     void* pUnknown130;
     void* pUnknown138;
@@ -674,10 +683,11 @@ public:
     void* pUnknown48;
     void* pUnknown50;
     void* pUnknown58;
-    void* pUnknown60;
+    CombatBehaviorThread* pUnknown60;
     CombatController* pCombatController;      // +0x68
 };
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
     void Ascend();
@@ -719,10 +729,10 @@ public:
     void* pUnknown110;
     void* pUnknown118;
     void* pUnknown120;
-    void* pUnknown128;
+    CombatBehaviorThread* pUnknown128;
     void* pUnknown130;
-    void* pUnknown138;
-    void* pUnknown140;
+    CombatBehaviorTreeNode* pUnknown138;
+    CombatBehaviorTreeNode* pUnknown140;
     void* pUnknown148;
     void* pUnknown150;
     CombatBehaviorController* pController;    // +0x158
@@ -2064,7 +2074,7 @@ struct CombatBehaviorTreeNode
 {
 	const void* const* m_vtable;  // 00
 	BSFixedString m_name;         // 08
-	void* pParent;                  // 10
+	CombatBehaviorTreeNode* pParent;                  // 10
 	void* pChildArray;                  // 18
 	void* unk20;                  // 20
 };
@@ -2153,6 +2163,7 @@ typedef CombatBehaviorStaticBlackboardBase<class CombatBehaviorContextGun, Comba
 CombatStaticBlackboardMemberArray<CombatBehaviorContextGunBase>* BSTSingletonImplicit_QInstance_CombatBehaviorContextGun();
 
 // The state a gun combat behaviour keeps.
+class CombatProjectileAimController;
 class CombatBehaviorContextGun : public CombatStaticBlackboard<CombatBehaviorContextGunBase> {
 public:
     CombatBehaviorContextGun() :
@@ -2173,7 +2184,7 @@ public:
         void* pSecond;
     };
     Pair Targets;                 // 0x10
-    void* pUnk20;                 // 0x20
+    CombatProjectileAimController* pUnk20;                 // 0x20
     BGSObjectInstance Weapon;     // 0x28
     int32_t iEquipIndex;          // 0x38
 };

@@ -624,6 +624,7 @@ struct hknpQueryFilterData
     unsigned m_collisionFilterInfo;
     void *m_userData;
 };
+class hknpCollisionFilter;
 struct hknpCollisionQuery
 {
     hknpCollisionQuery()
@@ -631,7 +632,7 @@ struct hknpCollisionQuery
         m_filter = 0;
         m_levelOfDetail = 0;
     }
-    const void *m_filter;
+    const hknpCollisionFilter* m_filter;
     hknpQueryFilterData m_filterData;
     unsigned char m_levelOfDetail;
 };
@@ -643,7 +644,7 @@ struct hknpClosestPointsQuery : hknpCollisionQuery
     }
     const hknpShape *m_shape;
     float m_maxDistance;
-    const void *m_body;
+    const hknpBody* m_body;
 };
 struct hknpShapeKeyPath
 {
@@ -730,6 +731,7 @@ class hknpClosestHitCollector : public hknpCollisionQueryCollector
     hknpCollisionResult m_hit;
     bool m_hasHit;
 };
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext
 {
     hknpCollisionQueryContext();
@@ -742,7 +744,7 @@ struct hknpCollisionQueryContext
         }
     }
     const hknpCollisionQueryDispatcherBase *m_dispatcher;
-    void *m_pad8;
+    hknpShapeTagCodec* m_pad8;
     hkReferencedObject *m_queryTriangle;
     hkReferencedObject *m_targetTriangle;
     int m_flag;
@@ -760,13 +762,14 @@ struct hknpBodyId
     hknpBodyId() : m_serialAndIndex(0x7fffffff) {}
     unsigned m_serialAndIndex;
 };
+class NiAVObject;
 class bhkNPCollisionObject
 {
   public:
     CFilter GetCollisionFilterInfo() const;
     hknpBodyId GetBodyId() const;
     char pad[0x10];
-    void *m_sceneObject;
+    NiAVObject* m_sceneObject;
     char pad2[0x8];
     bhkPhysicsSystem *m_system;
 };
@@ -1465,7 +1468,7 @@ class hknpBodyManager
 public:
     struct PropertyBuffer
     {
-        void* m_world;
+        hknpWorld* m_world;
         hkBitField m_occupancy;
         uint8_t* m_properties;
     };

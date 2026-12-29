@@ -82,6 +82,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return spSmartPointerOut.pObject != 0;
 }
 
+class TESFileArray;
 class TESForm {
 public:
     virtual ~TESForm();
@@ -163,7 +164,7 @@ public:
     virtual void Virtual076();
     virtual void Virtual077();
     virtual bool Virtual078();
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     unsigned int formFlags;
     unsigned int formID;
     unsigned short inGameFormFlags;

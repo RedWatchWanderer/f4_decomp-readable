@@ -351,6 +351,7 @@ struct OrientationCache {
 
 
 
+class hkCriticalSection;
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject {
 public:
     virtual ~hkcdPlanarGeometryPlanesCollection();
@@ -358,7 +359,7 @@ public:
     hkVector4f offsetAndScale;
     hkArray<Plane, 64> planes;
     OrientationCache* cache;
-    void* criticalAccess;
+    hkCriticalSection* criticalAccess;
 };
 
 // src: PC_PDB_2019 0x141f22f10

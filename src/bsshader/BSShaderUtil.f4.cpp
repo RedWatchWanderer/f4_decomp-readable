@@ -120,6 +120,7 @@ public:
     uint32_t uiCount;
 };
 
+class BSCompoundFrustum;
 class BSCullingGroup {
 public:
     struct CullerArenaAlloc;
@@ -136,13 +137,13 @@ public:
     uint8_t pad00[0x60];
     BSTObjectArena<CullingJob::SubGroup, CullerArenaAlloc, 16> kSubGroups;
     BSTObjectArena<BSCuller, CullerArenaAlloc, 1> kCullers0;
-    void* p0;
+    BSCuller* p0;
     BSTObjectArena<BSCuller, CullerArenaAlloc, 1> kCullers1;
-    void* p1;
+    BSCuller* p1;
     BSTObjectArena<BSCuller, CullerArenaAlloc, 1> kCullers2;
-    void* p2;
-    void* p3;
-    void* p4;
+    BSCuller* p2;
+    BSCompoundFrustum* p3;
+    NiCamera* p4;
     bool b0;
     bool bFadeNodeOnVisible;
     bool b2;
@@ -704,10 +705,11 @@ struct BSShaderMaterial {
   char materialState[0x28];
   unsigned uiUniqueCode;
 };
+class NiTexture;
 struct BSLightingShaderMaterialBase : BSShaderMaterial {
   char textureState[0x48 - 0x38];
   NiPointer<RefObject> spDiffuseTexture, spNormalTexture;
-  void *otherMap;
+  NiTexture* otherMap;
   NiPointer<RefObject> spSmoothnessSpecMaskTexture;
 };
 class BSShaderProperty : public RefObject {

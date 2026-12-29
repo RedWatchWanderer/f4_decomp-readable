@@ -112,6 +112,7 @@ struct FindTriangleForLocationFilter
     float unknown00c;
 };
 
+class BSNavmeshInfo;
 class BSPathingLocation
 {
 public:
@@ -129,7 +130,7 @@ public:
     bool ResolveToClosestNavmeshAndTriangle(FindTriangleForLocationFilter& kFilter);
     NiPoint3 Location;
     unsigned char unknown00c[4];
-    const void* pNavMesh;
+    const BSNavmeshInfo* pNavMesh;
     const void* pNavMeshes;
     BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> spCell;
     unsigned short usTriangle;
@@ -625,6 +626,7 @@ public:
     virtual ~IVisitProcedures();
 };
 
+class IAITarget;
 class BGSVisitProceduresInitActorLocation : public IVisitProcedures
 {
 public:
@@ -642,7 +644,7 @@ public:
     }
     virtual ~BGSVisitProceduresInitActorLocation();
     VisitorLocation* unknown008;
-    void* unknown010;
+    IAITarget* unknown010;
     unsigned int unknown018;
     bool bRandomizeLocationInInterior;
     bool bRandomizeLocationAtPerimeter;

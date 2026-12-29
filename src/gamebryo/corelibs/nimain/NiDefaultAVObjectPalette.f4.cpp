@@ -72,6 +72,7 @@ public:
 
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject[];
 
+class NiAVObject;
 class NiDefaultAVObjectPalette : public NiAVObjectPalette
 {
 public:
@@ -124,7 +125,7 @@ private:
     void* m_kHash_pTerminator;
     char pad48[8];
     void* m_kHash_pTable;
-    void* m_pkScene;
+    NiAVObject* m_pkScene;
 };
 
 // src: PC_PDB_2019 0x141bbfb10

@@ -13,6 +13,7 @@ inline bool SamePoint(const NiPoint3& a, const NiPoint3& b)
 }
 
 // src: RTTI (.?AVBSPSysRecycleBoundModifier@@); fields from this function, names from the modding community (nif format)
+class NiParticleSystem;
 class BSPSysRecycleBoundModifier {
 public:
     virtual ~BSPSysRecycleBoundModifier();
@@ -20,7 +21,7 @@ public:
     void* unk08;
     void* m_kName_pData;
     void* unk18;
-    void* m_pkTarget;
+    NiParticleSystem* m_pkTarget;
     void* unk28;
     NiPoint3 boundOffset;   // 30
     NiPoint3 boundExtent;   // 3C

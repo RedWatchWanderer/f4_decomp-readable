@@ -292,10 +292,11 @@ void ContainerItemExtra_SetOwnerFaction(Obj* self, void* value)
 
 // @f4 0x14007ec20
 namespace ns_ContainerItemExtra_GetOwnerFactionRank {
+class TESFileArray;
 struct TESForm
 {
     const void* vtable;
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t flags;
     uint32_t formId;
     uint16_t version;
