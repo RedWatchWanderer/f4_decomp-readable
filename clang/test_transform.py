@@ -42,15 +42,16 @@ def main():
     args = parser.parse_args()
     obj = args.objects / (UNIT.replace('/', '__') + '.obj')
     # Take the type declarations from the same source, leaving the method
-    # definition in the compiled object as the only implementation.
+    # definition in the compiled object as the only implementation. NiPoint4
+    # is the one type among them that comes from include/.
     src = (ROOT / UNIT).read_text(encoding='latin-1')
     start = src.index('namespace ns_NiPoint3_TransformPoint {')
     end = src.index('void NiPoint3::TransformPoint(', start)
     with tempfile.TemporaryDirectory() as folder:
         driver = Path(folder) / 'test.cpp'
-        driver.write_text('#include <xmmintrin.h>\n' + src[start:end] + '}\n' + TEST)
+        driver.write_text('#include <xmmintrin.h>\n#include "NiPoint4.h"\n' + src[start:end] + '}\n' + TEST)
         exe = Path(folder) / 'test.exe'
-        flags = ['-fdeclspec', '-O2']
+        flags = ['-fdeclspec', '-O2', f'-I{ROOT / "include"}']
         if sys.platform == 'win32':
             flags += ['-fuse-ld=lld', '-Wl,/opt:ref']
         else:
