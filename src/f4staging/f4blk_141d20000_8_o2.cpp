@@ -443,7 +443,6 @@ private:
     NiExtraDataContainer* m_pExtraData;
 };
 
-struct NiTransform { float m_rotation[3][4]; NiPoint3 m_translation; float m_scale; };
 struct NiBound { NiPoint3 m_center; float m_radius; };
 
 class NiAVObject : public NiObjectNET {

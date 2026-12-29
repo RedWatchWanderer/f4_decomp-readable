@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e90000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -664,7 +665,6 @@ public:
 };
 
 class NiAVObject;
-class NiTransform;
 class ExtraDataList;
 class BSAnimationGraphManager;
 class RefrInteraction;
@@ -1181,20 +1181,6 @@ public:
     bhkCharacterController* GetCharController() const;
     void SetMountDismount(bool abMountDismount);
     void ForceUpdateCachedMovementType();
-};
-
-class NiMatrix3
-{
-public:
-    float entry[3][4];   // three rows, each padded to 16 bytes
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;     // +00
-    NiPoint3 m_Translate;   // +30
-    float m_fScale;         // +3C
 };
 
 class NiNode;

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1404f0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -95,16 +96,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {
 public:
     BSPointerHandle() {}
-};
-
-struct NiMatrix3 {
-    float entry[3][4];              // 0x00
-};
-
-struct NiTransform {
-    NiMatrix3 rotate;               // 0x00
-    NiPoint3 translate;             // 0x30
-    float scale;                    // 0x3C
 };
 
 struct NiBound {

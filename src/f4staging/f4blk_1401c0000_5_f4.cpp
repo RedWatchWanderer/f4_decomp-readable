@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401c0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -34,13 +35,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-};
-
-// src: PC_PDB_2019 (NiTransform: rotate, translate, scale; 0x40 bytes)
-class NiTransform
-{
-public:
-    float afData[16];
 };
 
 // src: reasoned (NiTransform::IDENTITY)

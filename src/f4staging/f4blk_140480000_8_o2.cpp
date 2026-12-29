@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140480000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -92,20 +93,6 @@ public:
     NiExtraData** m_ppkExtra;
 };
 
-class NiMatrix3
-{
-public:
-    float m_aafEntry[3][4];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
-
 class NiBound
 {
 public:
@@ -193,29 +180,6 @@ namespace BSVisit
 
 // @f4 0x1404881c0
 namespace f4m_1404881c0 {
-struct NiMatrix3
-{
-    float m00;
-    float m01;
-    float m02;
-    float m03;
-    float m10;
-    float m11;
-    float m12;
-    float m13;
-    float m20;
-    float m21;
-    float m22;
-    float m23;
-};
-
-struct NiTransform
-{
-    NiPoint3 m_Translate;
-    NiMatrix3 m_Rotate;
-    float m_fScale;
-};
-
 struct REFRSyncController
 {
     void* vftable;

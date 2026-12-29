@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e00000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
@@ -928,7 +929,6 @@ bool FUN_140e0d770(Owner_140e0d770* owner, FlagHolder_140e0d770* holder)
 // @f4 0x140e0d790
 namespace f4m_140e0d790 {
 extern const NiPoint3 DAT_145c08da0;   // NiPoint3::ZERO
-class NiTransform { public: float m_Rotate[12]; NiPoint3 m_Translate; float m_fScale; };
 class NiAVObject {
 public:
     uint64_t unk00;

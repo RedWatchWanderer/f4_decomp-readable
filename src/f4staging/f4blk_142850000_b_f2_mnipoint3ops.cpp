@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "NiPoint3A.h"
@@ -42,14 +43,6 @@ class NiMatrix3
 {
 public:
     __m128 m_aafEntry[3];
-};
-
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
 };
 
 class NiColor

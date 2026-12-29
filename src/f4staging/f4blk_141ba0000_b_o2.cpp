@@ -1,8 +1,8 @@
 // src/f4staging/f4blk_141ba0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include <intrin.h>
-#include "NiPoint3.h"
 #include <stdint.h>
 
 // @f4 0x141bab040
@@ -617,18 +617,6 @@ namespace f4m_141babc40 {
 // NiCamera::CopyMembers  // src: PDB 1.10.155
 
 struct NiCloningProcess;  // src: PDB 1.10.155
-
-struct NiMatrix3  // src: PDB 1.10.155
-{
-    float m_afEntry[3][4];
-};
-
-struct NiTransform  // src: PDB 1.10.155
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 struct NiRectF  // src: PDB 1.10.155
 {

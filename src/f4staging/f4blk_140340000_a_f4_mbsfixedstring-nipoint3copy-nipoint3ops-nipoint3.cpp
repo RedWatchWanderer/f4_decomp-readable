@@ -5,6 +5,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include <new>
 #include <stdlib.h>
 #include <xmmintrin.h>
@@ -81,15 +82,6 @@ public:
     }
 
     NiPoint4 m_pEntry[3];   // 0x00
-};
-
-// src: PC_PDB_2019 class NiTransform (size 0x40)
-class NiTransform
-{
-public:
-    NiMatrix3 m_Rotate;     // 0x00
-    NiPoint3 m_Translate;   // 0x30
-    float m_fScale;         // 0x3c
 };
 
 // src: PC_PDB_2019 struct OBJ_REFR (size 0x30)

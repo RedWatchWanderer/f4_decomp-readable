@@ -233,18 +233,6 @@ Created* FUN_141bb33a0(Owner* a_owner, void* a_context)
 
 // @f4 0x141bb3570
 namespace f4m_141bb3570 {
-struct NiMatrix3
-{
-    float entry[3][4];
-};
-
-struct NiTransform
-{
-    NiMatrix3 rotate;
-    NiPoint3 translate;
-    float scale;
-};
-
 class NiNode;
 
 class NiObjectNET : public NiObject
@@ -500,11 +488,6 @@ void FUN_141bb3860(Object* apThis, unsigned int auiArg1)
 
 // @f4 0x141bb38b0
 namespace f4m_141bb38b0 {
-struct NiTransform {
-  float rotation[3][4];
-  float translation[3];
-  float scale;
-};
 struct NiAVObject : NiObject {
   const char *name;
   void *controllers;

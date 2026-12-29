@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403d0000_6_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 
 
 // @f4 0x1403d6de0
@@ -20,14 +21,6 @@ struct AnimatedRefJobData
 {
     char pad[0x14];
     unsigned char bAllowTransformUpdates;
-};
-
-// src: PDB 1.10.155 - NiTransform (rotation matrix, translation, scale).
-struct NiTransform
-{
-    float m_Rotate[12];
-    float m_Translate[3];
-    float m_fScale;
 };
 
 // src: PDB 1.10.155 - NiBound.

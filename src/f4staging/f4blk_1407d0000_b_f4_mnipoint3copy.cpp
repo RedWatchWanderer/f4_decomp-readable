@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <string.h>
@@ -233,14 +234,6 @@ struct NiColorA
 struct __declspec(align(16)) NiMatrix3
 {
     float m_pEntry[3][4];
-};
-
-// src: PC_PDB_2019 (NiTransform)
-struct NiTransform
-{
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
 };
 
 // src: PC_PDB_2019 (NiFrustum)

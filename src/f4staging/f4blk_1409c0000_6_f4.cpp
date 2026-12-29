@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409c0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "NiTransform.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -214,7 +215,6 @@ public:
 
 struct NiAVObject;
 struct NiNode;
-struct NiTransform { float m[16]; };
 struct CFilter { uint16_t lo; uint16_t group; };
 struct TaskQueueInterface;
 extern TaskQueueInterface* DAT_145ac64f0;
@@ -725,13 +725,6 @@ public:
 };
 
 class __declspec(align(16)) NiPoint4 { public: float x, y, z, w; };
-class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };
-class NiTransform {
-public:
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 class NiAVObject : public NiObjectNET {
 public:
     NiNode* m_pkParent;
