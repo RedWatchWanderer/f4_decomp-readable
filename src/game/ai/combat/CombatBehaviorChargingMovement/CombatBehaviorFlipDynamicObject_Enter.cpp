@@ -334,6 +334,13 @@ public:
     static BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > GetHandle(T* apObject);
 };
 
+template <>
+bool BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
+    const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<Actor>& arspOut);
+template <>
+bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<TESObjectREFR>& arspOut);
+
 // The null actor handle (BSUntypedPointerHandle<21,5>::hNull).
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 

@@ -1336,7 +1336,11 @@ struct RayCastQuery : public RayCastQueryBase
 				result.m_queryBodyInfo.m_shapeUserData = m_query->m_filterData.m_userData;
 				// Q14: the body has a name of its own; the name is our choice
 				const hknpBody* targetBody = m_targetShapeInfo->m_body;
+#ifdef __clang__
+				result.m_hitBodyInfo.m_bodyId = targetBody ? targetBody->m_id : hknpBodyId(hknpBodyId::invalid());
+#else
 				result.m_hitBodyInfo.m_bodyId = targetBody ? targetBody->m_id : hknpBodyId::invalid();
+#endif
 				result.m_hitBodyInfo.m_shapeKey = shapeKey;
 				result.m_hitBodyInfo.m_shapeMaterialId = targetChildShapeFilterData.m_materialId;
 				result.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetChildShapeFilterData.m_collisionFilterInfo;

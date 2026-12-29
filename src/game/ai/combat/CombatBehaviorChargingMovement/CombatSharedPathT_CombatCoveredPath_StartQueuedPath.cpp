@@ -293,7 +293,7 @@ bool CombatSharedPathT<Path>::StartQueuedPath()
         eInternalState = CombatPath::STATE(2);
         spPath = 0;
 
-        CombatHandlePtr<Actor> spactor(hActor);
+        CombatHandlePtr<Actor> spactor(this->hActor);
         CombatHandlePtr<Actor> sppartner(
             PartnerArray.size ? *static_cast<const ActorHandle*>(PartnerArray.data) : BSUntypedPointerHandle_21_5_hNull);
         CombatPathController* pController;

@@ -12651,7 +12651,7 @@ struct hknpRayCastQuery : hknpCollisionQuery
 
 __forceinline hknpBodyId getBodyIdOrInvalid(const hknpBody* body)
 {
-    return body ? body->m_id : hknpBodyId::invalid();
+    return body ? body->m_id : hknpBodyId(hknpBodyId::invalid());
 }
 
 struct hknpCollisionResult

@@ -68,6 +68,8 @@ class BSTSingletonSDM
 public:
     BSTSingletonSDM() throw();
 };
+template <> BSTSingletonSDM<IMovementAvoidanceManager>::BSTSingletonSDM() throw();
+template <> BSTSingletonSDM<MovementAvoidanceManager>::BSTSingletonSDM() throw();
 
 struct AvoidanceLock : BSSpinLock
 {

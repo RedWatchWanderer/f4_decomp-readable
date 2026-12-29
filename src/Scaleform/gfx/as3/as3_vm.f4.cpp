@@ -46938,7 +46938,8 @@ protected:
  } KeyQueue;
  UByte Keymap[Key::KeyCount / 8 + 1];
 };
-}template<class C,class HashF=FixedSizeHash<C>,
+}template<class C> class FixedSizeHash;
+template<class C,class HashF=FixedSizeHash<C>,
  class AltHashF=HashF,
  class Allocator=AllocatorGH<C>,
  class Entry=HashsetCachedEntry<C,HashF> >
@@ -84956,6 +84957,7 @@ class AvmSprite : public AvmDisplayObjContainer, public AvmSpriteBase
 class AvmBitmap : public GFx::DisplayObject, public AvmDisplayObj
 {
 public:
+    void AddRef();
     void SetImage(ImageResource*);
 };
 

@@ -480,7 +480,7 @@ bool BGSConveyorBelt_SetReverse(ObjectReference* reference, bool enabled)
 
         if (action[3].m128_u8[1] != (uint8_t)enabled)
         {
-            __m128* state = (__m128*)action[1].m128_u64[0];
+            __m128* state = (__m128*)(action[1].m128_u64[0]);
             action[3].m128_i8[1] = enabled;
             if (state != nullptr)
             {

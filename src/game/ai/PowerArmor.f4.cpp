@@ -3512,7 +3512,12 @@ class TESContainer
 {
 public:
     template <class TFunctor>
-    BSContainer::ForEachResult ForEachContainerObject(const TFunctor& arFunc);
+    BSContainer::ForEachResult ForEachContainerObject(const TFunctor& arFunc)
+#ifdef __clang__   // never reached: the caller has checked that there is an inventory list
+    { return BSContainer::Continue; }
+#else
+    ;
+#endif
 };
 
 // src: PDB 1.10.155 (member, HasContainer and the member template ForEachInventoryItem; the size, 0x110)

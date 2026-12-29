@@ -275,7 +275,11 @@ bool CombatGroup::MergeGroups(CombatGroup* apCombatGroup1, CombatGroup* apCombat
         else
             end = static_cast<ClusterPtr*>(oldGroup->ClusterArray.data) + oldGroup->ClusterArray.size;
         // Q14: keep the destination by reference throughout the cluster traversal.
+#ifdef __clang__
+        struct { CombatGroup** p; CombatGroup*& get() const { return *p; } } destination = { &pnewGroup };
+#else
         auto destination = std::ref(pnewGroup);
+#endif
         for (ClusterPtr* it = begin; it != end; ++it) {
             CombatCluster* cluster = *it;
             BSTArray<ClusterPtr, BSTArrayHeapAllocator>& clusters = destination.get()->ClusterArray;

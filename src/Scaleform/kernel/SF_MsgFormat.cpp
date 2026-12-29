@@ -7085,7 +7085,7 @@ template <typename T>   inline const T PMin(const T a, const T b)
 }
 }}
 namespace Scaleform {
-template<int SID = Stat_Default_Mem>
+template<int SID = 2>
 class AllocatorBaseGH
 {
 };
@@ -7093,7 +7093,7 @@ template<class T>
 class ConstructorPOD
 {
 };
-template<class T, int SID = Stat_Default_Mem> struct AllocatorGH_POD : AllocatorBaseGH<SID>, ConstructorPOD<T> {};
+template<class T, int SID = 2> struct AllocatorGH_POD : AllocatorBaseGH<SID>, ConstructorPOD<T> {};
 }
 namespace Scaleform {
 template<class T, class Allocator, class SizePolicy> struct ArrayDataBase

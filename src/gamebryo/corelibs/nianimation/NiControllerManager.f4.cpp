@@ -484,7 +484,7 @@ public:
 class NiDefaultAVObjectPalette : public NiAVObjectPalette {
 public:
     // Q14: __forceinline is shaping, as on the table's constructor
-    __forceinline NiDefaultAVObjectPalette(NiAVObject* pkScene) : m_kHash(79), m_pkScene(pkScene) { ResetAndFillFromScenegraph(); }
+    __forceinline NiDefaultAVObjectPalette(NiAVObject* pkScene) : m_kHash(79), m_pkScene(pkScene) { NiDefaultAVObjectPalette::ResetAndFillFromScenegraph(); }
     virtual ~NiDefaultAVObjectPalette();
     virtual void ResetAndFillFromScenegraph();
 

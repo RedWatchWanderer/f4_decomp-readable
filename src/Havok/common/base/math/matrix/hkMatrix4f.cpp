@@ -403,13 +403,14 @@ public:
     hkVector4f m_col2;
     hkVector4f m_col3;
 
-    __m128 getElement() const;
+    hkVector4f getElement() const;
 };
 
-__m128 hkMatrix4f::getElement() const
+hkVector4f hkMatrix4f::getElement() const
 {
-    __m128 row = m_col1.value;
-    return _mm_shuffle_ps(row, row, 0xff);
+    hkVector4f result;
+    result.value = _mm_shuffle_ps(m_col1.value, m_col1.value, 0xff);
+    return result;
 }
 }   // namespace ns_hkMatrix4f_getElement_3_1
 

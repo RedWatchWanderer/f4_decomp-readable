@@ -797,7 +797,11 @@ bool QueuedCellAttachManager::DispatchToJobs(void (*apPerformAttachFunc)(TESObje
     }
 
     bool bDispatched = localQueue.QSize() != 0; // Q14: whether any job was dispatched, kept for the bytes (the PDB lists no such local)
+#ifdef __clang__
+    BSTArrayIterator<std::unique_ptr<QueuedNodeAttaches> > iter = localQueue.begin();
+#else
     BSTArrayIterator<std::unique_ptr<QueuedNodeAttaches> >& iter = localQueue.begin();
+#endif
     BSTArrayIterator<std::unique_ptr<QueuedNodeAttaches> > iterEnd = localQueue.end();
     for (; iter != iterEnd; ++iter)
     {

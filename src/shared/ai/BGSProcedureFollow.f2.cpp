@@ -545,7 +545,11 @@ void CalculateAnticipatedTargetLocation(const Actor& arTarget, float aTimeDelta,
             float turn = fabsf(rotationalSpeed);
             if (turn < fSmallAngleSpeedS_BGSProcedureFollow)
                 arAnticipatedLocation = MotionVector(_mm_load_ps(&arAnticipatedLocation.x)) +
+#ifdef __clang__
+                    MotionVector(_mm_mul_ps(_mm_load_ps(&movementVector_WS.x), _mm_set1_ps(aTimeDelta)));
+#else
                     _mm_mul_ps(_mm_load_ps(&movementVector_WS.x), _mm_set1_ps(aTimeDelta));
+#endif
             else
             {
                 float angle = rotationalSpeed * aTimeDelta, period = TWOPI_BGSProcedureFollow;
@@ -566,7 +570,11 @@ void CalculateAnticipatedTargetLocation(const Actor& arTarget, float aTimeDelta,
                 __m128 unit = unitVector(accelerationVector);
                 NiPoint3A center;
                 center = MotionVector(_mm_load_ps(&arAnticipatedLocation.x)) +
+#ifdef __clang__
+                         MotionVector(_mm_mul_ps(unit, _mm_set1_ps(radius)));
+#else
                          _mm_mul_ps(unit, _mm_set1_ps(radius));
+#endif
                 float sine, cosine;
                 DirectX::XMScalarSinCos(&sine, &cosine, -angle);
                 MotionVector x = _mm_unpacklo_ps(_mm_set_ss(cosine), _mm_set_ss(sine));

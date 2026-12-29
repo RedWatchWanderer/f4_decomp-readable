@@ -1701,7 +1701,11 @@ inline NiPoint3A NiTransform::operator*(const NiPoint3& arPt) const
 
 // Q14: a by-value wrapper around a vector, used for the first row of the matrix product below; the form is chosen for the operand order
 struct NiSimd { __m128 m; };
+#ifdef __clang__
+static __forceinline __m128 Mul(NiSimd a, NiSimd b) { return _mm_mul_ps(a.m, b.m); }
+#else
 static __forceinline __m128 Mul(NiSimd a, NiSimd b) { return DirectX::operator*(a.m, b.m); }
+#endif
 __forceinline NiMatrix3 NiMatrix3::operator*(const NiMatrix3& mat) const
 {
   using namespace DirectX;

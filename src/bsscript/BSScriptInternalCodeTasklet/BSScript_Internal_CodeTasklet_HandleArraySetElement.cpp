@@ -201,5 +201,10 @@ __forceinline void SetArrayElement(CodeTasklet* self, BSBitReader& arArgStream, 
 
 void BSScript::Internal::CodeTasklet::HandleArraySetElement(BSBitReader& arArgStream)
 {
+#ifdef __clang__
+    Argument source, index, array;
+    SetArrayElement(this, arArgStream, source, index, array);
+#else
     SetArrayElement(this, arArgStream, Argument(), Argument(), Argument());
+#endif
 }

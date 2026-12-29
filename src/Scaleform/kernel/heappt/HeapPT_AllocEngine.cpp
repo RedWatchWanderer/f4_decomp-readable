@@ -1019,13 +1019,12 @@ int Scaleform_HeapPT_AllocEngine_ReleaseCachedMem(Object* apArg1)
 namespace ns_Scaleform_HeapPT_AllocEngine_SetLimit {
 extern uint64_t Scaleform_HeapPT_AllocEngine_calcDynaSize(void);
 
-void Scaleform_HeapPT_AllocEngine_SetLimit(int64_t argument1,int64_t argument2)
+uint64_t Scaleform_HeapPT_AllocEngine_SetLimit(int64_t argument1,int64_t argument2)
 {
   uint64_t value1;
 
   value1 = Scaleform_HeapPT_AllocEngine_calcDynaSize();
-  *(uint64_t *)(argument1 + 0x740) = ((argument2 + -1 + value1) / value1) * value1;
-  return;
+  return *(uint64_t *)(argument1 + 0x740) = ((argument2 + -1 + value1) / value1) * value1;
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_SetLimit
 

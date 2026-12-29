@@ -17170,7 +17170,7 @@ template <class T>
 class IBSTCreator {
 public:
     virtual ~IBSTCreator() {}
-    virtual T* Create() = 0;
+    virtual T* Create();   // pure in the original; Clang gives an abstract class no deleting destructor
 
     static void operator delete(void* block)
     {

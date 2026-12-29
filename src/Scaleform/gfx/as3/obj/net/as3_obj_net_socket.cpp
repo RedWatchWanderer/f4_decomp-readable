@@ -17649,7 +17649,7 @@ struct Node
 extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateIOErrorEventObject(void* owner, Node** out, void* arg);
 extern "C" void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(void* ptr, void* owner);
 extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent(void* owner, void* node, uint32_t flags);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteErrorEvent(void* owner, void* arg)
 {
@@ -17658,13 +17658,14 @@ void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteErrorEvent(void* owner,
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr((char*)node + 0x50, owner);
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent(owner, node, 0);
 
-    if (node != 0 && ((uint8_t)(uintptr_t)node & 1) == 0)
+    Node* last = node;
+    if (last != 0 && ((uint8_t)(uintptr_t)last & 1) == 0)
     {
-        uint32_t flags = node->flags;
+        uint32_t flags = last->flags;
         if ((flags & 0x3fffff) != 0)
         {
-            node->flags = flags - 1;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+            last->flags = flags - 1;
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)last);
         }
     }
 }
@@ -17693,7 +17694,7 @@ struct LocalNode
 extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateIOErrorEventObject(void*, Node**, void*);
 extern "C" void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(void* ptr, void* owner);
 extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent(void* owner, void* node, uint32_t flags);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_ExecuteIOErrorEvent(void* owner, void* arg)
 {
@@ -17702,13 +17703,14 @@ void Scaleform_GFx_AS3_Instances_fl_net_Socket_ExecuteIOErrorEvent(void* owner, 
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr((char*)node + 0x50, owner);
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent(owner, node, 0);
 
-    if (node != 0 && ((uint8_t)(uintptr_t)node & 1) == 0)
+    LocalNode* last = node;
+    if (last != 0 && ((uint8_t)(uintptr_t)last & 1) == 0)
     {
-        uint32_t flags = node->flags;
+        uint32_t flags = last->flags;
         if ((flags & 0x3fffff) != 0)
         {
-            node->flags = flags - 1;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+            last->flags = flags - 1;
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)last);
         }
     }
 }
@@ -19796,7 +19798,7 @@ bool SharedObject::SetNameAndLocalPath(const ASString& name, const ASString& loc
 
 // @f4 0x1421c89a0
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_SharedObject {
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_SharedObject(uint64_t* arg1, uint64_t arg2)
 {
@@ -19811,7 +19813,7 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_SharedObject(uint64_t* arg1, uint64_t ar
                 *arg1 = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
         *arg1 = arg2;

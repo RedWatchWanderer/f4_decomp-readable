@@ -475,7 +475,11 @@ private:
                     {
                         typename ValueType::PointerTargetType* pPtr = pEntry->QValue().pPtr;
                         pEntry->pNext = 0;
+#ifdef __clang__
+                        ValueType::PolicyType::Release(pPtr);
+#else
                         typename ValueType::PolicyType::Release(pPtr);
+#endif
                     }
                 }
                 ++pEntry;
@@ -528,7 +532,12 @@ class BSTDefaultScrapScatterTable
     : public BSTScatterTable<TKey, TValue, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableScrapAllocator, 8>
 {
 public:
+#ifdef __clang__
+    BSTDefaultScrapScatterTable(unsigned int auiSize)
+        : BSTScatterTable<TKey, TValue, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableScrapAllocator, 8>(auiSize) {}
+#else
     BSTDefaultScrapScatterTable(unsigned int auiSize) : ScatterTableType(auiSize) {}
+#endif
     __forceinline ~BSTDefaultScrapScatterTable() {}
 };
 

@@ -19057,7 +19057,7 @@ ReadMnObject::ReadMnObject(VMAbcFile& file, State& s, unsigned long mn_index)
 namespace ns_Scaleform_GFx_AS3_ReadMnObjectRef_ctor {
 extern "C" void Scaleform_GFx_AS3_Multiname_ctor_VMFile(void* self);
 extern "C" void Scaleform_GFx_AS3_StackReader_Read(void* self, void* ptr);
-extern "C" void Scaleform_GFx_AS3_StackReader_CheckObject(void* self);
+extern "C" void Scaleform_GFx_AS3_StackReader_CheckObject(void* self, void* value);
 
 struct Cls {
     uint8_t unk00[0x08];
@@ -19078,8 +19078,9 @@ extern "C" Cls* Scaleform_GFx_AS3_ReadMnObjectRef_ctor(Cls* self, void* src)
     Scaleform_GFx_AS3_Multiname_ctor_VMFile(rcx);
     Scaleform_GFx_AS3_StackReader_Read(self, &self->unk10);
     void** v = static_cast<void**>(self->unk08);
-    self->unk40 = *v;
-    Scaleform_GFx_AS3_StackReader_CheckObject(self);
+    void* value = *v;
+    self->unk40 = value;
+    Scaleform_GFx_AS3_StackReader_CheckObject(self, value);
     return self;
 }
 }   // namespace ns_Scaleform_GFx_AS3_ReadMnObjectRef_ctor

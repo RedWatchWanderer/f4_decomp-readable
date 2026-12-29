@@ -626,7 +626,11 @@ public:
     unsigned int Add(NameArg aP0, ValueArg aP1) {
         T* item = static_cast<T*>(Reserve());
         if (item) {
+#ifdef __clang__
+            new (&item->name) BSFixedString(aP0);
+#else
             item->name.BSFixedString::BSFixedString(aP0);
+#endif
             float* valueSlot = &item->value;
             *valueSlot = aP1;
             item->flagA = true;

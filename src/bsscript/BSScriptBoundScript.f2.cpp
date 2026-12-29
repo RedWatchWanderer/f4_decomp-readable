@@ -56,11 +56,12 @@ namespace BSScript
             } data;
         };
 
-        struct SimpleValue::StructEntry
-        {
-            uint64_t key;
-            SimpleValue value;
-        };
+    };
+
+    struct BoundScript::SimpleValue::StructEntry
+    {
+        uint64_t key;
+        SimpleValue value;
     };
 }
 

@@ -812,7 +812,6 @@ public:
 
 struct hkClass
 {
-	struct hkClass;;
 };
 
 template <typename T>

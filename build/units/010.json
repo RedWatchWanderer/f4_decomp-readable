@@ -12644,7 +12644,7 @@
 },
 {
 "address":"0x141e18750",
-"symbol":"?hclClothData_createInstance@ns_hclClothData_createInstance@@YAX_JPEAI@Z",
+"symbol":"?hclClothData_createInstance@ns_hclClothData_createInstance@@YA_J_JPEAI@Z",
 "size":328
 },
 {
@@ -47577,7 +47577,7 @@
 },
 {
 "address":"0x14197ddd0",
-"symbol":"?getElement@hkMatrix4f@ns_hkMatrix4f_getElement_3_1@@QEBA?AT__m128@@XZ",
+"symbol":"?getElement@hkMatrix4f@ns_hkMatrix4f_getElement_3_1@@QEBA?AUhkVector4f@2@XZ",
 "size":15
 },
 {

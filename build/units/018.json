@@ -111845,7 +111845,7 @@
 },
 {
 "address":"0x14034cdd0",
-"symbol":"?EvaluateInstanceOrBaseScalar@ns_TESObjectWEAP_GetSoundLevelValue@@YAMPEBX0@Z",
+"symbol":"?EvaluateInstanceOrBaseScalar@ns_TESObjectWEAP_GetSoundLevelValue@@YAHPEBX0@Z",
 "size":43
 },
 {
@@ -113631,7 +113631,7 @@
 "?AddRequest@TESQueuedHandles@TESModelDB@ns_TESObjectWEAP_QueueModelsImpl@@QEAAXPEAVTESModel@3@AEBUArgsType@DBTraits@BSModelDB@3@@Z":"0x1401376b0",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z":"0x141b10d80",
 "?AdoptNodeEntry@EntryAccum@?$BSTBTreePolicy@USubgraphIdentifier@ns_BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect@@U12@UEntry@?$BSTScrapSet@USubgraphIdentifier@ns_BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect@@@2@UBSTObjectArenaScrapAlloc@2@$0IA@$0A@@ns_BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect@@QEAAXPEAUNode@23@I@Z":"0x140359100",
-"?AiFormulas_GetSoundLevelValue@ns_TESObjectWEAP_GetSoundLevelValue@@YAMIM@Z":"0x14065cb60",
+"?AiFormulas_GetSoundLevelValue@ns_TESObjectWEAP_GetSoundLevelValue@@YAHIM@Z":"0x14065cb60",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?Allocate@MemoryManager@ns_WeaponProperties_GetOrCreateZoomData@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
 "?BGSAimModel_Data_ctor@ns_WeaponProperties_GetAMfAimModelBaseStability@@YAPEAUBGSAimModelData@@PEAU2@@Z":"0x1402e4dd0",
@@ -138141,7 +138141,7 @@
 },
 {
 "address":"0x14039b610",
-"symbol":"?TESImageSpaceModifier_GetPowerArmorHudRain@ns_TESImageSpaceModifier_GetPowerArmorHudRain@@YAXXZ",
+"symbol":"?TESImageSpaceModifier_GetPowerArmorHudRain@ns_TESImageSpaceModifier_GetPowerArmorHudRain@@YAPEAXXZ",
 "size":26
 },
 {

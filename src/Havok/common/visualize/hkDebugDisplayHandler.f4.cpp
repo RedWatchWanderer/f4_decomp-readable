@@ -84,7 +84,8 @@ public:
     int m_capacityAndFlags;
 };
 
-template<typename T, int N, typename Allocator = struct hkContainerHeapAllocator>
+struct hkContainerHeapAllocator;
+template<typename T, int N, typename Allocator = hkContainerHeapAllocator>
 class hkInplaceArray;
 
 struct hkContainerHeapAllocator
@@ -110,7 +111,7 @@ class hkArray : public hkArrayBase<T>
 public:
     ~hkArray()
     {
-        this->_clearAndDeallocate(Allocator::get(this));
+        this->_clearAndDeallocate(Allocator().get(this));
     }
 };
 

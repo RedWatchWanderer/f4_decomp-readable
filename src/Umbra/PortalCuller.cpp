@@ -429,7 +429,11 @@ bool Umbra_Transformer_computeActivePlaneSet_2(Umbra::Transformer* transformer, 
 // Q14: each loader spells its masks separately so they stay separate loads.
 static __forceinline __m128 LoadW1(const float* p)
 {
+#ifdef __clang__
+    static const __declspec(align(16)) __m128i wMask = _mm_set_epi32(-1, 0, 0, 0);
+#else
     static const __m128i wMask = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1 };
+#endif
     return _mm_or_ps(_mm_andnot_ps(_mm_castsi128_ps(_mm_set_epi32(-1, 0, 0, 0)), _mm_load_ps(p)), _mm_and_ps(_mm_set1_ps(1.0f), _mm_castsi128_ps(wMask)));
 }
 
@@ -457,7 +461,11 @@ static __forceinline __m128 ReciprocalEstimate(__m128 value)
 // Loads an unaligned point and sets its W component to 1.
 static __forceinline __m128 LoadW1Unaligned(const float* p)
 {
+#ifdef __clang__
+    static const __declspec(align(16)) __m128i wMask = _mm_set_epi32(-1, 0, 0, 0);
+#else
     static const __m128i wMask = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1 };
+#endif
     return _mm_or_ps(_mm_andnot_ps(_mm_castsi128_ps(_mm_setr_epi32(0, 0, 0, -1)), _mm_loadu_ps(p)), _mm_and_ps(_mm_set1_ps(1.0f), _mm_castsi128_ps(wMask)));
 }
 
@@ -499,7 +507,14 @@ void Umbra::PortalCuller::enterTile(const Tile& tile)
         _mm_store_si128((__m128i*)&cameraGridPosition, _mm_cvttps_epi32(_mm_mul_ps(_mm_sub_ps(_mm_load_ps((const float*)&camera), boxMin), refined)));
         _mm_store_si128((__m128i*)&gridExpansion, _mm_cvttps_epi32(_mm_add_ps(_mm_mul_ps(refined, expansion), _mm_set1_ps(1.0f))));
         tileExpansion = expansion;
+#ifdef __clang__
+        {
+            __m128 lower = _mm_sub_ps(boxMin, expansion), upper = _mm_add_ps(expansion, boxMax);
+            Umbra_Transformer_computeActivePlaneSet_2(transformer, activePlaneSet, nullptr, lower, upper);
+        }
+#else
         Umbra_Transformer_computeActivePlaneSet_2(transformer, activePlaneSet, nullptr, _mm_sub_ps(boxMin, expansion), _mm_add_ps(expansion, boxMax));
+#endif
     }
 
     // Transfer the tile queue to the active cell list.

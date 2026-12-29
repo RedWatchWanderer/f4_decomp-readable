@@ -298,7 +298,7 @@ template <class T>
 inline Rect<T>& Rect<T>::ExpandToPoint(T x, T y)
 {
     x1 = Alg::Min<T>(x1, x);
-    y1 = Alg::Min<T>(y1, y);
+    this->y1 = Alg::Min<T>(this->y1, y);
     x2 = Alg::Max<T>(x2, x);
     y2 = Alg::Max<T>(y2, y);
     return *this;
@@ -4168,7 +4168,7 @@ template <class T>
 inline Rect<T>& Rect<T>::ExpandToPoint(T x, T y)
 {
     x1 = Alg::Min<T>(x1, x);
-    y1 = Alg::Min<T>(y1, y);
+    this->y1 = Alg::Min<T>(this->y1, y);
     x2 = Alg::Max<T>(x2, x);
     y2 = Alg::Max<T>(y2, y);
     return *this;

@@ -463,7 +463,11 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 struct BSSafeSleep { unsigned int uiCounter; };
 template <class T> struct BSTAtomicValue {
   volatile long value;
+#ifdef __clang__
+  bool CompareExchange(unsigned int aExpected, unsigned int aNew) {
+#else
   bool CompareExchange(const volatile unsigned int& aExpected, const volatile unsigned int& aNew) {
+#endif
     return (unsigned int)_InterlockedCompareExchange(&value, (long)aNew, (long)aExpected) == 1u;
   }
 };

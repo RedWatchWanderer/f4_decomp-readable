@@ -2834,7 +2834,7 @@ struct BoundTransform {
 };
 
 template <>
-class BSTArray<BoundTransform, BoneAllocator> : public BoneAllocator, public BSTArrayBase {
+class BSTArray<ns_BSGraphics_Utility_CreateCustomizationRemapData::BSSkin::BoundTransform, ns_BSGraphics_Utility_CreateCustomizationRemapData::BoneAllocator> : public ns_BSGraphics_Utility_CreateCustomizationRemapData::BoneAllocator, public BSTArrayBase {
 public:
   BSTArray(unsigned count) { BSTArray_InitialSetup_BSSkin(this, count, count); }
   ~BSTArray() {
@@ -2843,11 +2843,11 @@ public:
       size = 0;
     }
   }
-  BoundTransform *GetData() const {
-    return static_cast<BoundTransform *>(pBuffer);
+  ns_BSGraphics_Utility_CreateCustomizationRemapData::BSSkin::BoundTransform *GetData() const {
+    return static_cast<ns_BSGraphics_Utility_CreateCustomizationRemapData::BSSkin::BoundTransform *>(pBuffer);
   }
-  BoundTransform *begin() const { return GetData(); }
-  BoundTransform &operator[](size_t i) const { return begin()[i]; }
+  ns_BSGraphics_Utility_CreateCustomizationRemapData::BSSkin::BoundTransform *begin() const { return GetData(); }
+  ns_BSGraphics_Utility_CreateCustomizationRemapData::BSSkin::BoundTransform &operator[](size_t i) const { return begin()[i]; }
 };
 struct BoundArray : BSTArray<BoundTransform, BoneAllocator> {
   BoundArray(unsigned count) : BSTArray<BoundTransform, BoneAllocator>(count) {}
@@ -3469,15 +3469,15 @@ template <class T> class NiPointer {
     }
 };
 template <>
-class BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator,
+class BSTArray<ns_BSGraphics_Utility_CombineIntoTriShapes::NiPointer<ns_BSGraphics_Utility_CombineIntoTriShapes::BSTriShape>, BSTArrayHeapAllocator> : public BSTArrayHeapAllocator,
                                                                public BSTArrayBase {
   public:
     ~BSTArray() {
-        NiPointer<BSTriShape> *objects = static_cast<NiPointer<BSTriShape> *>(data);
+        ns_BSGraphics_Utility_CombineIntoTriShapes::NiPointer<ns_BSGraphics_Utility_CombineIntoTriShapes::BSTriShape> *objects = static_cast<ns_BSGraphics_Utility_CombineIntoTriShapes::NiPointer<ns_BSGraphics_Utility_CombineIntoTriShapes::BSTriShape> *>(data);
         if (objects) {
             const unsigned count = size;
             for (unsigned i = 0; i < count; ++i)
-                objects[i].~NiPointer<BSTriShape>();
+                objects[i].~NiPointer<ns_BSGraphics_Utility_CombineIntoTriShapes::BSTriShape>();
             Deallocate();
             size = 0;
         }

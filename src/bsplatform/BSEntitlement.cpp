@@ -9283,7 +9283,7 @@ struct StringLess
 };
 
 // src: PDB 1.10.155 - std::_Unguarded_partition for FixedString iterators.
-void std_Unguarded_partition_FixedString(std::pair<GameString*, GameString*>* result,
+void* std_Unguarded_partition_FixedString(std::pair<GameString*, GameString*>* result,
                    GameString* first, GameString* last)
 {
     GameString* mid = first + (last - first) / 2;
@@ -9330,7 +9330,7 @@ void std_Unguarded_partition_FixedString(std::pair<GameString*, GameString*>* re
         {
             result->first = pfirst;
             result->second = plast;
-            return;
+            return result;
         }
 
         if (glast == first)

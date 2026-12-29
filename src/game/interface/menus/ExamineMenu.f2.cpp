@@ -391,7 +391,7 @@ void ExamineMenu::HandleEvent(const ButtonEvent* apEvent)
         ForwardEventTo3D(apEvent);
         if (InspectModeRepeatHandler_ShouldHandleEvent(&InputRepeatHandler, apEvent))
         {
-            InputRepeatHandler.HandleEvent(apEvent);
+            InputRepeatHandler.InspectModeRepeatHandler::HandleEvent(apEvent);
             if (apEvent->unk24 == 2 && InputRepeatHandler.unk020 && InputRepeatHandler.unk018)
             {
                 if (*apEvent->GetUserEvent() == UserEvents::QLTrigger())

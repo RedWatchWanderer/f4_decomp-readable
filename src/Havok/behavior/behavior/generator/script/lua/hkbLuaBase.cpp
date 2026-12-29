@@ -4382,7 +4382,7 @@ static inline void Help_1(__m128& y, __m128 v)
     y = y;
 }
 
-static __forceinline void Help_2(__m128& v, void*& L)
+static __forceinline void Help_2(const __m128& v, void* L)
 {
     {
       __m128 y = _mm_shuffle_ps(v, v, 0x55);

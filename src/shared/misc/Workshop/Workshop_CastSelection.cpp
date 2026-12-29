@@ -1355,19 +1355,19 @@ bool Workshop::CastSelection(const ContextData& arContext, const PlacementItemDa
                     {
                         hkVector4f& corner = *position;
                         corner = upperCorner;
-                        corner.getQuad().m128_f32[1] = faceY;
+                        ((float*)&corner.getQuad())[1] = faceY;
                         if (i == 1)
                         {
-                            corner.getQuad().m128_f32[2] = lowerZ;
+                            ((float*)&corner.getQuad())[2] = lowerZ;
                         }
                         else if (i == 2)
                         {
-                            corner.getQuad().m128_f32[2] = lowerZ;
-                            corner.getQuad().m128_f32[0] = lowerX;
+                            ((float*)&corner.getQuad())[2] = lowerZ;
+                            ((float*)&corner.getQuad())[0] = lowerX;
                         }
                         else if (i == 3)
                         {
-                            corner.getQuad().m128_f32[0] = lowerX;
+                            ((float*)&corner.getQuad())[0] = lowerX;
                         }
                         ++position;
                     } while (++i < 4);

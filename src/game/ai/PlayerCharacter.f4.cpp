@@ -1760,6 +1760,7 @@ public:
 };
 
 // src: PDB 1.10.155 (base over NiPointer<TESObjectREFR>, the constructors and their parameters)
+class TESObjectREFR;
 template <class Manager>
 class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR>
 {

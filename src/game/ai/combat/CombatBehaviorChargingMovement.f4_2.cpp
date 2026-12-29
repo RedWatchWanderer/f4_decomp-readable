@@ -1821,7 +1821,7 @@ public:
 template <class Path>
 CombatSharedPathT<Path>::~CombatSharedPathT()
 {
-    CombatHandlePtr<Actor> spactor(hActor);
+    CombatHandlePtr<Actor> spactor((this->hActor));
     if (spactor && spactor->pCombatController)
         spactor->pCombatController->pCombatBlackboard->uiFlags &= ~CombatBlackboardDisableMovementRequestFlag_uiFlag;
 

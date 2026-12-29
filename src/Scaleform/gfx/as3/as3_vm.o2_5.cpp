@@ -11246,7 +11246,7 @@ namespace ns_Scaleform_GFx_AS3_AvmTextField_NotifyChanged {
 typedef uint64_t code_t(...);
 
 
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 uint64_t Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(uint64_t, uint64_t);
 uint64_t
 Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateEventObject(int64_t a1,uint64_t a2,uint64_t a3,uint8_t a4,
@@ -11277,9 +11277,10 @@ void Scaleform_GFx_AS3_AvmTextField_NotifyChanged(int64_t a1)
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateEventObject(u2,(uint64_t)(&h8),l3,1,0);
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(h8 + 0x50,u2);
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(u2,h8,*(uint64_t *)(a1 + -0x30));
-    if (((h8 != 0) && ((h8 & 1) == 0)) && ((*(uint32_t *)(h8 + 0x20) & 0x3fffff) != 0)) {
-      *(uint32_t *)(h8 + 0x20) = *(uint32_t *)(h8 + 0x20) - 1;
-      Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+    uint64_t last = h8;
+    if (((last != 0) && ((last & 1) == 0)) && ((*(uint32_t *)(last + 0x20) & 0x3fffff) != 0)) {
+      *(uint32_t *)(last + 0x20) = *(uint32_t *)(last + 0x20) - 1;
+      Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)last);
     }
   }
   return;

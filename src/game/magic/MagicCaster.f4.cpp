@@ -116,6 +116,7 @@ public:
 };
 
 // src: PDB 1.10.155 (the class template over TESObjectREFR: the constructors, the size, 0x8)
+class TESObjectREFR;
 template <class TInterface>
 class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR>
 {

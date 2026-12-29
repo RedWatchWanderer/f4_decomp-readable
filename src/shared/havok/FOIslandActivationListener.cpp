@@ -1057,7 +1057,7 @@ struct hkSlot
     const void* vtable;
     uint64_t next;
     void* owner;
-    void (*method)(hknpWorld*, hknpBodyId) throw();
+    void (*method)(hknpWorld*, hknpBodyId);
 };
 
 struct hkSignalAllocatorVTable

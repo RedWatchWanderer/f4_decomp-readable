@@ -1740,7 +1740,7 @@ namespace ns_CombatPathUtilities_GetDesiredSpeed {
 extern "C" bool Actor_GetWantSprinting(void* self);
 extern "C" bool Actor_IsPathing(void* self);
 extern "C" bool Actor_GetCurrentPathingRequest(void* self, void** out);
-extern "C" int CombatPathUtilities_GetSpeed();
+extern "C" int CombatPathUtilities_GetSpeed(float speed);
 
 extern "C" int CombatPathUtilities_GetDesiredSpeed(void* self)
 {
@@ -1753,8 +1753,7 @@ extern "C" int CombatPathUtilities_GetDesiredSpeed(void* self)
         if (Actor_GetCurrentPathingRequest(self, &ptr)) {
             void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ptr) + 0x100);
             void** vtbl = *reinterpret_cast<void***>(inner);
-            reinterpret_cast<void(*)(void*)>(vtbl[1])(inner);
-            result = CombatPathUtilities_GetSpeed();
+            result = CombatPathUtilities_GetSpeed(reinterpret_cast<float(*)(void*)>(vtbl[1])(inner));
         }
     }
     if (ptr != nullptr) {

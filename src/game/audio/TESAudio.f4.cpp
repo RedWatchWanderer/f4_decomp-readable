@@ -199,8 +199,16 @@ extern float TESAudio_VoiceCategoryMgmt_fInterestingHighlightRadius_uValue_str;
 extern unsigned int MenuModeHandler_RadioPauseCounter;
 extern bool ESMLoaded;
 extern BSSpinLock TESAudio_VoiceCategoryMgmt_SpeechLock;
+#ifdef __clang__   // 0x140c93000, by its name: a template on a lambda cannot be defined in another file
+void f4_ConditionalRemove(void* apArray, const void* apFunctor, bool abAllowRemove) __asm__("?BSTArray_ConditionalRemove_TESAudio@@YAXPEAV?$BSTArray@V?$BSTSmartPointer@VSpeechEntry@VoiceCategoryMgmt@TESAudio@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@AEBVlambda_26f296d4447897fe0edbd042418c4ea5@@_N@Z");
+#endif
 struct SpeechArray : BSTArrayHeapAllocator, BSTArrayBase {
-    template <class F> void ForEach_BSTArray_ConditionalRemove_TESAudio(const F& aFunctor, bool abAllowRemove);
+    template <class F> void ForEach_BSTArray_ConditionalRemove_TESAudio(const F& aFunctor, bool abAllowRemove)
+#ifdef __clang__
+    { f4_ConditionalRemove(this, &aFunctor, abAllowRemove); }
+#else
+    ;
+#endif
 };
 extern SpeechArray TESAudio_VoiceCategoryMgmt_SpeakingA;
 

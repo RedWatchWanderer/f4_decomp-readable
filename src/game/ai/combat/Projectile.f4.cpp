@@ -8161,7 +8161,7 @@ bool Projectile::CheckTriggerBox(TESObjectREFR* apTarget, COL_LAYER aeCollisionL
                     uiSourceFormID = pSource->GetFormID();
 
                 ActorCause* pCause = GetActorCause();
-                BSPointerHandle<TESObjectREFR> hrefrCause = pCause ? pCause->hActor : BSUntypedPointerHandle_21_5_hNull;
+                BSPointerHandle<TESObjectREFR> hrefrCause = pCause ? BSPointerHandle<TESObjectREFR>(pCause->hActor) : BSPointerHandle<TESObjectREFR>(BSUntypedPointerHandle_21_5_hNull);
                 NiPointer<TESObjectREFR> spref;
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hrefrCause, spref);
                 TESObjectREFR_Events::SendHit(apTarget, spref, uiSourceFormID, GetProjectileBase()->GetFormID(),

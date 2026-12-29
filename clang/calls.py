@@ -47,10 +47,10 @@ def result(t):
 class Bad(Exception): pass
 
 
-def function(lines, at, facts, names, told):
-    """One function, with its own address or None. Returns its new lines and the names it uses that need a declaration."""
-    head = lines[0]; m = DEFINE.match(head); end = close(head, m.end()); params = pieces(head[m.end():end]); entry, slots, wide, extra = [], {}, {}, {}; new = {}; declare = {}; count = [0]; rows = (facts['calls'].get(at) or {}) if at else {}
-    kinds = [bits(p.split()[0]) for p in params]; values = [p.split()[-1] for p in params]; varargs = '...' in params
+def function(lines, at, facts, names, told, quiet=frozenset(), defined=frozenset()):
+    """One function, with its own address or None. quiet: the functions of leaves(). defined: those of its file. Returns its new lines and the names it uses that need a declaration."""
+    head = lines[0]; m = DEFINE.match(head); end = close(head, m.end()); params = pieces(head[m.end():end]); entry, slots, wide, extra = [], {}, {}, {}; new = {}; swap = {}; declare = {}; count = [0]; rows = (facts['calls'].get(at) or {}) if at else {}
+    kinds = [bits(p.split()[0]) for p in params]; values = [p.split()[-1] for p in params]; declared = [p.split()[0] for p in params]; varargs = '...' in params
 
     def name():
         count[0] += 1; return '%%f4v%d' % count[0]
@@ -62,15 +62,17 @@ def function(lines, at, facts, names, told):
         if (k, f) not in new:
             if (extra.get(k) == 'double') == (not f) and k in extra: raise Bad('one of its arguments is of another kind')
             if k >= len(params): extra[k] = 'double' if f else 'i64'; new[k, f] = ('%%f4p%d' % k, -64 if f else 64)
-            elif (kinds[k] < 0) != f and k < 4: raise Bad('one of its arguments is of another kind')
+            elif (kinds[k] < 0) != f and k < 4:   # the source only passes it on, so nobody noticed that it comes in a register of the other kind
+                if swap.get(k, f) != f or (k, not f) in new or k in wide or not re.fullmatch(r'ptr|i\d+|float|double', params[k].split()[0]): raise Bad('one of its arguments is of another kind')
+                swap[k] = f; new[k, f] = ('%%f4p%d' % k, -64 if f else 64)
             else: new[k, f] = (values[k], kinds[k])
-        elif k in extra and (extra[k] == 'double') != f: raise Bad('one of its arguments is of another kind')
+        elif k in swap and swap[k] != f or k in extra and (extra[k] == 'double') != f: raise Bad('one of its arguments is of another kind')
         if k in extra and (extra[k] == 'double') != f and k < 4: raise Bad('one of its arguments is of another kind')
         v, b = new[k, f]; to = '%%f4e%d%s' % (k, 'f' if f else '')
-        if k < len(params) and 0 < b and max(b, 8) < 8 * n: wide[k] = b
+        if k < len(params) and k not in swap and 0 < b and max(b, 8) < 8 * n: wide[k] = b
         if (k, f) not in incoming.done:
-            incoming.done.add((k, f)); t = 'ptr' if k < len(params) and params[k].split()[0] == 'ptr' else None
-            if k < len(params) and b == 64 and t is None and params[k].split()[0] != 'i64': raise Bad('an argument of an unusual type')
+            incoming.done.add((k, f)); t = 'ptr' if k < len(params) and k not in swap and params[k].split()[0] == 'ptr' else None
+            if k < len(params) and k not in swap and b == 64 and t is None and params[k].split()[0] != 'i64': raise Bad('an argument of an unusual type')
             entry.append((k, f, to, b, t))
         return to
     incoming.done = set()
@@ -136,11 +138,12 @@ def function(lines, at, facts, names, told):
         if g and g[1]: return str(int(g[3]) * (8 if g[1] == 'ptr' else 1))
         return next(iter(tables)) if len(through) == len(tables) == 1 else None
 
-    def state(): return dict(extra), dict(new), dict(wide), dict(slots), list(entry), set(incoming.done)
+    def state(): return dict(extra), dict(new), dict(wide), dict(slots), dict(swap), list(entry), set(incoming.done)
 
     def back(saved):
-        for x, y in zip((extra, new, wide, slots), saved): x.clear(); x.update(y)
-        entry[:] = saved[4]; incoming.done = saved[5]
+        for x, y in zip((extra, new, wide, slots, swap), saved): x.clear(); x.update(y)
+        entry[:] = saved[5]; incoming.done = saved[6]
+    late = bool(at and 'through' in ((facts['results'].get(at) or [0, 0, None])[2] or ()))   # it returns what a call through a pointer or a table gave it
     for line in lines[1:]:
         c = CALL.match(line) if '@' in line else None
         if tables and not c and (c := THROUGH.match(line)):
@@ -152,27 +155,40 @@ def function(lines, at, facts, names, told):
                     own = int(v[1].rstrip('f')) if v[0] == 'in' else len(params); saved = state(); out = []
                     try: more = arguments(args, {p: 4 if own < len(params) and 0 < kinds[own] <= 32 else 8}, {p: v}, out)
                     except Bad: back(saved); continue
+                    if len(swap) > len(saved[4]): back(saved); continue   # these registers may hold anything: no reason to doubt the declaration
                     args = more; body += out; mended = True; told('table', at, place(c.group(5)))
                 line = '%s%s%s %s%s(%s%s' % (c.group(1), c.group(2).replace('musttail', 'tail'), c.group(3), c.group(4), c.group(5), ', '.join(args), line[e:])
-            body.append(line); continue
+        if late and (not c or c.re is THROUGH) and (c := THROUGH.match(line)): body.append(None); calls.append((len(body) - 1, line, c, close(line, c.end()), ['through'])); continue
+        if c and c.re is THROUGH: body.append(line); continue
         if not c or c.group(5).startswith('llvm.') or ' asm ' in c.group(4): body.append(line); continue
         e = close(line, c.end()); to = names.get(bare(c.group(5))) or []; body.append(None); calls.append((len(body) - 1, line, c, e, to))
+    same = unchanged(lines, values, declared) if at and not varargs else {}
     for i, line, c, e, to in calls:   # the arguments
         need = next((facts['needs'][t] for t in to if t in facts['needs']), None); out = []; args = pieces(line[c.end():e]); t = next((t for t in to if t in rows), to[0] if to else None); body[i] = [out, line, c, e, args, t, None]
-        if not need or '...' in args or c.group(4).rstrip().endswith(')'): continue
-        saved = state()
+        if '...' in args or c.group(4).rstrip().endswith(')'): continue
+        if same and to and bare(c.group(5)) not in defined:   # an argument passed on as it came keeps its register: the source may take a pointer for a number, and Visual C++ never touched it
+            for k, v in enumerate(args):
+                if v.startswith('i32 ') and (p := same.get(v.split()[-1])) is not None:
+                    saved = state()
+                    try: args[k] = 'i64 ' + incoming(str(p), 8); body[i][6] = args
+                    except Bad: back(saved)
+        if not need: continue
+        saved = state(); held = body[i][6]
         try: body[i][6] = arguments(args, need, rows.get(t) if at else None, out)
         except Bad as x:
             out.clear(); body[i][6] = x; back(saved)
         if body[i][6] is not None: told('call', at, t)
+        elif held: body[i][6] = held
         if isinstance(body[i][6], Bad): told('bad', at, '%s: %s %s' % (body[i][6], t, [(p, n, (rows.get(t) or {}).get(p)) for p, n in need.items()]))
     want = facts['results'].get(at) if at else None; mine = result(m.group(1)); gives = None; wrong = None   # the function's own result
     if want and not any(' sret(' in p for p in params):
         kind, n, source = want; b = bits(mine); f = kind == 'fret'
         if f and b < 0 or not f and b and max(b, 8) >= 8 * n: want = None
-        elif source: gives = ('double' if f else 'i64', [slots.setdefault((s, f), '%%f4s%d' % len(slots)) for s in source], source)
+        elif source and (b or source != ['through']): gives = ('double' if f else 'i64', [slots.setdefault((s, f), '%%f4s%d' % len(slots)) for s in source], source)
         elif not f and b > 0: gives = ('i64', None, None)
+        elif not f and not b: gives = ('i64', ['%f4last'], None)   # the source has it return nothing; its callers get what its last call left in rax
         else: wrong = 'a result it does not return'
+        if want and f and mine.endswith('>'): want = wrong = gives = None   # all of xmm0
         if want: told('result', at, None)
     if gives and gives[2] and len(gives[2]) > 1:   # the last call counts, whichever it was
         first = gives[1][0]
@@ -192,17 +208,41 @@ def function(lines, at, facts, names, told):
                 q = name(); after = ['  %s.i = bitcast float %s to i32' % (q, v)] * (b < 0) + ['  %s = zext i%d %s to i64' % (q, abs(b), q + '.i' if b < 0 else v), '  store i64 %s, ptr %s' % (q, slots[s, f])]
         if fixed is None and not keep: out.append(line); continue
         to = ('f4bad$' if isinstance(fixed, Bad) else 'f4fit$') + plain; declare[to] = 'declare void @"%s"()' % to; use = args if fixed is None or isinstance(fixed, Bad) else fixed
-        out += before + ['%s%s%s %s@"%s"(%s%s' % (start, c.group(2).replace('musttail', 'tail'), c.group(3), returns, to, ', '.join(use), tail)] + after; changed = True
+        if t == 'through': del declare[to]
+        out += before + ['%s%s%s %s%s(%s%s' % (start, c.group(2).replace('musttail', 'tail'), c.group(3), returns, callee if t == 'through' else '@"%s"' % to, ', '.join(use), tail)] + after; changed = True
     if not changed and not entry and not wrong: return lines, declare
     if any(k not in done for k in slots) and not wrong: wrong = 'a result it does not return'
     top = ['  %s = alloca i64, align 8' % s for s in sorted(set(slots.values()))] + ['  store i64 undef, ptr %s' % s for s in sorted(set(slots.values()))]; rename = {}
+    if gives and gives[1] == ['%f4last']:
+        top += ['  %f4last = alloca i64, align 8', '  store i64 0, ptr %f4last']; again = [head]   # 0: what it found where it calls nothing, such as no function in a pointer
+        for x in out[1:]:
+            c = (CALL.match(x) if '@' in x else None) or THROUGH.match(x)
+            if not c or c.group(3) == 'invoke' or c.group(5).startswith(('llvm.', '"llvm.')) or ' asm ' in c.group(4): again.append(x); continue
+            t = result(c.group(4)); b = bits(t); callee = c.group(5); v = c.group(1).strip().removesuffix(' =').strip()
+            if b < 0 or t[:1] in '{[<%' or bare(callee) in quiet: again.append(x); continue
+            if not b:
+                v = name(); plain = callee.strip('"')
+                if callee[0] != '%' and not plain.startswith(('f4fit$', 'f4bad$')): callee = '"f4fit$%s"' % plain; declare['f4fit$' + plain] = 'declare void @%s()' % callee
+                x = '  %s = %s%s i64 %s%s(%s' % (v, c.group(2).replace('musttail', 'tail'), c.group(3), '' if callee[0] == '%' else '@', callee, x[c.end():])
+            elif not v: v = name(); x = '  %s = %s' % (v, x.strip())
+            again.append(x)
+            if t == 'ptr': q = name(); again += ['  %s = ptrtoint ptr %s to i64' % (q, v), '  store i64 %s, ptr %%f4last' % q]
+            elif b in (0, 64): again.append('  store i64 %s, ptr %%f4last' % v)
+            else: q = name(); again += ['  %s = zext i%d %s to i64' % (q, b, v), '  store i64 %s, ptr %%f4last' % q]
+        out = again
     for k in wide:   # a wider argument than the source says; the source's part of it is cut out
         v = values[k]; params[k] = 'i64 ' + v; rename[v] = '%%f4w%d' % k; top.append('  %%f4w%d = trunc i64 %s to i%d' % (k, v, wide[k]))
+    for k, f in swap.items():
+        v = rename[values[k]] = '%%f4s%dc' % k; q = '%%f4s%dw' % k; params[k] = '%s %%f4p%d' % ('double' if f else 'i64', k); top.append('  %s = %s' % (q, 'bitcast double %%f4p%d to i64' % k if f else 'add i64 %%f4p%d, 0' % k)); old = declared[k]
+        if old == 'ptr': top.append('  %s = inttoptr i64 %s to ptr' % (v, q))
+        elif old == 'float': top += ['  %s.n = trunc i64 %s to i32' % (q, q), '  %s = bitcast i32 %s.n to float' % (v, q)]
+        elif old in ('double', 'i64'): top.append('  %s = bitcast i64 %s to %s' % (v, q, old))
+        else: top.append('  %s = trunc i64 %s to %s' % (v, q, old))
     text = out[1:]
     if rename:
         r = re.compile(r'(?:%s)(?![-\w$.])' % '|'.join(re.escape(v) for v in rename)); text = [r.sub(lambda x: rename[x.group()], x) for x in text]
     for k, f, to, b, t in entry:
-        v = values[k] if k < len(params) and k not in extra else '%%f4p%d' % k
+        v = values[k] if k < len(params) and k not in extra and k not in swap else '%%f4p%d' % k
         if t == 'ptr': top.append('  %s = ptrtoint ptr %s to i64' % (to, v))
         elif k in wide or b == 64: top.append('  %s = add i64 %s, 0' % (to, v))
         elif b == -64: top.append('  %s = bitcast double %s to i64' % (to, v))
@@ -227,6 +267,33 @@ def function(lines, at, facts, names, told):
     return [head] + text[:label] + top + text[label:], declare
 
 
+def unchanged(lines, values, declared):
+    """{value: position} of what a function reads of its own 32-bit arguments in registers, where it never changes them"""
+    home = {}; out = {}
+    for x in lines[1:]:
+        if (m := re.match(r'\s*store i32 (%s), ptr (%s)(?=,|$)' % (('%' + NAME,) * 2), x)) and m.group(1) in values[:4]: home[m.group(2)] = values.index(m.group(1))
+    if not home: return out
+    uses = {h: 0 for h in home}
+    for x in lines[1:]:
+        for h in home:
+            if h not in x or not re.search(re.escape(h) + r'(?![-\w$.])', x) or re.match(r'\s*(?:%s = alloca|call void @llvm\.(?:lifetime|dbg))' % re.escape(h), x): continue
+            if m := re.match(r'\s*(%s) = load i32, ptr %s(?=,|$)' % ('%' + NAME, re.escape(h)), x): out[m.group(1)] = home[h]
+            else: uses[h] += 1   # the store itself, or something that may change it
+    return {v: k for v, k in out.items() if all(uses[h] == 1 for h, p in home.items() if p == k)}
+
+
+def leaves(lines, names):
+    """The functions of a file that call nothing and have no address in the game: Visual C++ always put them into their callers, so what they return never was the result of a call"""
+    calls = {}; at = None
+    for x in lines:
+        if m := DEFINE.match(x): at = calls.setdefault(bare(m.group(2)), set())
+        elif x == '}': at = None
+        elif at is not None and (c := (CALL.match(x) if '@' in x else None) or THROUGH.match(x)) and not c.group(5).startswith(('llvm.', '"llvm.')) and ' asm ' not in c.group(4): at.add(bare(c.group(5)))
+    out = {n for n in calls if n not in names}
+    while less := {n for n in out if calls[n] - out}: out -= less
+    return out
+
+
 def through(lines, unit, own, defined):
     """[place, method] of the virtual functions that Clang calls directly in a function and Visual C++ through the object's table: its object file never names them. Clang takes a member
     that is an object to be of exactly its declared class; the source often declares a base there. The place is the namespace around the function called, the caller's address, or *."""
@@ -248,10 +315,37 @@ def outside(head):
     group = re.search(r' (#\d+)', re.sub(NAME, lambda q: q.group() if q.group()[0] != '"' else '"' + 'x' * (len(q.group()) - 2) + '"', head[end:])); return re.sub(r'^define', 'declare', before) + (' ' + group.group(1) if group else '')
 
 
+def clear(ir):
+    """Clears the upper half of a register that carries a 32-bit argument. Clang leaves there what it finds, as it may, and Visual C++ does in effect clear it whenever it moves
+    the number. That matters where the source takes an argument for smaller than it is, such as the length memset is called with."""
+    lines = ir.split('\n'); defined = {m.group(2) for m in map(DEFINE.match, lines) if m}; out = []
+    for x in lines:
+        c = CALL.match(x) or THROUGH.match(x) if 'i32 ' in x and '(' in x else None
+        if c and c.group(2) != 'musttail ' and '...' not in c.group(4) and c.group(5) not in defined and not c.group(5).startswith('llvm.'):
+            a, z = c.end(), close(x, c.end()); args = pieces(x[a:z]); changed = False
+            for n, v in enumerate(args[:4]):
+                m = re.match(r'i32 ((?:noundef )?)(%%%s)$' % NAME, v)
+                if m: new = '%%f4z.%d' % len(out); out.append('  %s = zext i32 %s to i64' % (new, m.group(2))); args[n] = 'i64 ' + m.group(1) + new; changed = True
+            if changed: x = x[:a] + ', '.join(args) + x[z:]
+        out.append(x)
+    return '\n'.join(out)
+
+
+def unwinding(ir, unit, found, told):
+    """Leaves out calls in the clean-up after an exception that the original compiler's code does not have: it saw that nothing there can throw. names.py follows its clean-up code and
+    knows the address of whatever that calls; found: what it says of this file."""
+    known = {*unit['symbols'], *(f['symbol'] for f in unit['functions']), *found}; there = {bare(m.group(2)) for m in map(DEFINE.match, ir.split('\n')) if m}
+    def drop(m):
+        n = bare(m.group('name'))
+        if n in known or n in there or n.startswith(('llvm.', '__')): return m.group()
+        told('unwinding', None, n); return m.group('pad') + 'br label ' + m.group('to') if m.group('to') else ''
+    return re.sub(r'(?m)^(?P<pad>[ \t]*)(?:call|invoke) void @(?P<name>%s)\([^\n]*\[ "funclet"\(token [^\n]*?\) \](?:, ![^\n]*|\n\s*to label (?P<to>%%%s) unwind label [^\n]*)?$' % (NAME, NAME), drop, ir)
+
+
 def fix(ir, unit, facts, told=lambda *x: None):
     """The code of one file with its calls mended. facts: this file's part of registers.json, and of tables.json as 'tables'. told(what, function, called) hears about every place that needed it."""
     names = {k: ([v] if isinstance(v, str) else v) for k, v in unit['symbols'].items()}; names.update({f['symbol']: [f['address']] for f in unit['functions']}); own = {f['symbol']: f['address'] for f in unit['functions']}
-    lines = ir.split('\n'); out = []; declare = {}; i = 0; moved = set(); defined = {bare(m.group(2)) for m in map(DEFINE.match, lines) if m}
+    lines = ir.split('\n'); out = []; declare = {}; i = 0; moved = set(); quiet = leaves(lines, names); defined = {bare(m.group(2)) for m in map(DEFINE.match, lines) if m}
     while i < len(lines):
         m = DEFINE.match(lines[i])
         if not m: out.append(lines[i]); i += 1; continue
@@ -261,11 +355,14 @@ def fix(ir, unit, facts, told=lambda *x: None):
         if n not in own and isinstance(unit['symbols'].get(n), str) and n[:4] not in ('??_7', '??_R'):   # Visual C++ calls this one where the game has it, so nobody ever compared the body the source gives it
             out.append(outside(lines[i])); told('outside', n, None); i = j + 1; continue
         for x in through(lines[i:j], unit, own, defined): told('through', *x)
-        new, more = function(lines[i:j], own.get(bare(m.group(2))), facts, names, told); declare.update(more)
+        def hear(what, at, about):
+            told(what, at, about)
+            if what == 'bad' and at is None: told('within', n, about)   # build.py puts this one into its callers, whose registers are known
+        new, more = function(lines[i:j], own.get(n), facts, names, hear, quiet, defined); declare.update(more)
         if new is not lines and new[0] != lines[i]: moved.add(m.group(2))
         out += new; i = j
     if moved:   # a function that takes or returns more than before is called from its own file like any other
         for i, x in enumerate(out):
             c = CALL.match(x) if '@' in x else None
             if c and c.group(5) in moved: n = 'f4fit$' + c.group(5).strip('"'); declare[n] = 'declare void @"%s"()' % n; out[i] = x[:c.start(5)] + '"%s"' % n + x[c.end(5):]
-    return '\n'.join(out + [''] + list(declare.values()) + [''])
+    return clear('\n'.join(out + [''] + list(declare.values()) + ['']))

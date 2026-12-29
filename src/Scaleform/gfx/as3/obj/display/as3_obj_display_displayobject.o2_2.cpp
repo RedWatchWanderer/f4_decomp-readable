@@ -221,7 +221,7 @@ struct Slot {
 void* Scaleform_GFx_AS3_VM_GetITraitsApplicationDomain(void* argument);
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_ctor(void* object, void* found);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 void Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_SetAppDomain(void* object, void* value);
 
 void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_applicationDomainGet_SPtr(Owner* owner, Slot* slot)
@@ -244,7 +244,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_applicationDomainGet_SPtr
                 slot->object = (RefCounted*)((uintptr_t)previous - 1);
             } else if ((previous->flags & 0x3fffff) != 0) {
                 --previous->flags;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)previous);
             }
         }
         slot->object = replacement;

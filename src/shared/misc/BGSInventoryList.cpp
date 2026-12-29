@@ -5672,7 +5672,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_RemoveFast(ItemArray* self,
 // @f4 0x1401b10e0
 namespace ns_ModTimeLeftFunctor_WriteDataImpl {
 extern "C" float ExtraDataList_GetTimeLeft(void* self);
-extern "C" void ExtraDataList_SetTimeLeft(void* self);
+extern "C" void ExtraDataList_SetTimeLeft(void* self, float timeLeft);
 
 extern "C" void ModTimeLeftFunctor_WriteDataImpl(void* self, void* unused, void* obj)
 {
@@ -5685,7 +5685,7 @@ extern "C" void ModTimeLeftFunctor_WriteDataImpl(void* self, void* unused, void*
         result = sum;
     }
     *reinterpret_cast<float*>(p + 0x10) = result;
-    ExtraDataList_SetTimeLeft(*reinterpret_cast<void**>(o + 0x18));
+    ExtraDataList_SetTimeLeft(*reinterpret_cast<void**>(o + 0x18), result);
 }
 }   // namespace ns_ModTimeLeftFunctor_WriteDataImpl
 

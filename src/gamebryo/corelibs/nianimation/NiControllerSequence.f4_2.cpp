@@ -166,8 +166,7 @@ public:
 
     class IDTag {
     public:
-        IDTag(const BSFixedString& kAVObjectName = 0, const BSFixedString& kPropertyType = 0, const BSFixedString& kCtlrType = 0,
-            const BSFixedString& kCtlrID = 0, const BSFixedString& kInterpolatorID = 0);
+        IDTag();   // the game calls the closure that gives all five strings their default
         void LoadBinary(NiStream& kStream)
         {
             kStream.LoadFixedString(m_kAVObjectName);

@@ -66,7 +66,6 @@ public:
 class PathingRequestRotate : public BSPathingRequest
 {
 public:
-    static unsigned int GetClassType();   // 0x140798180 (the map binds no name to it: called as PathingRequestRotate_GetClassType below)
 };
 
 class BSVirtualPathingNode;

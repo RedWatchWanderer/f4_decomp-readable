@@ -102,7 +102,6 @@ struct hkJobQueue::JobQueueEntry
     char data[0x100];
 };
 
-struct hkJobQueue::DynamicData;
 
 struct hkbBehaviorJobQueueUtils
 {

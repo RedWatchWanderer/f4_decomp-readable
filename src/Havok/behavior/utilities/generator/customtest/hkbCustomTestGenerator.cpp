@@ -2181,7 +2181,7 @@ hkArray<hkRefPtr<hkbModifier>, hkContainerHeapAllocator>::operator=(const hkArra
         int requested = srcSize;
         if (requested < capacity + capacity)
             requested = capacity + capacity;
-        hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, requested, (int)sizeof(T));
+        hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, requested, (int)sizeof(hkRefPtr<hkbModifier>));
     }
 
     hkRefPtr<hkbModifier>* const base = m_data + srcSize;

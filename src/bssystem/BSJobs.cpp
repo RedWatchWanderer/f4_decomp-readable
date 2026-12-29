@@ -2716,11 +2716,11 @@ void BSJobs::JobThread::OnResubmit(BSJobs::ThreadJobListState const& arState)
     {
         while (!this->pRingBuffer->TrySubmit(d, static_cast<int>(value & 0x7FFFFFFFu)))
         {
-            ::ReleaseSemaphore(this->pSemaphore->hSemaphore, BSJobs_JobThread_uiNumJobThreads, nullptr);
-            ::SwitchToThread();
+            ReleaseSemaphore(this->pSemaphore->hSemaphore, BSJobs_JobThread_uiNumJobThreads, nullptr);
+            SwitchToThread();
             value = static_cast<unsigned int*>(arState.pJobList->StalledJobCountA.data)[arState.SignalIndex - 1];
         }
-        ::ReleaseSemaphore(this->pSemaphore->hSemaphore, arState.pJobList->UsedThreads, nullptr);
+        ReleaseSemaphore(this->pSemaphore->hSemaphore, arState.pJobList->UsedThreads, nullptr);
     }
 }
 }   // namespace ns_BSJobs_JobThread_OnResubmit

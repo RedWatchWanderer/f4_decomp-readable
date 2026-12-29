@@ -195,7 +195,7 @@ void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
     current = (uint8_t*)base + 0x13600;
     do
     {
-        BSResource_EntryBucketQueue_Process_lambda_f9a5821f(current, &base);
+        BSResource_EntryBucketQueue_Process_lambda_f9a5821f(current, (void**)&base);
         --count;
     } while (count != 0);
 
@@ -205,7 +205,7 @@ void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
     current = (uint8_t*)base + 0x14600;
     do
     {
-        BSResource_EntryBucketQueue_Process_lambda_0ad29ab3(current, &base);
+        BSResource_EntryBucketQueue_Process_lambda_0ad29ab3(current, (void**)&base);
         --count;
     } while (count != 0);
 
@@ -214,7 +214,7 @@ void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
     current = (uint8_t*)base + 0x22600;
     do
     {
-        BSResource_EntryBucketQueue_Process_lambda_8ae753ca(current, &base);
+        BSResource_EntryBucketQueue_Process_lambda_8ae753ca(current, (void**)&base);
         --count;
     } while (count);
 
@@ -226,7 +226,7 @@ void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
     current = (uint8_t*)base + 0x2600;
     do
     {
-        BSResource_EntryBucketQueue_Process_lambda_14b3056f(current, &base);
+        BSResource_EntryBucketQueue_Process_lambda_14b3056f(current, (void**)&base);
         --count;
     } while (count != 0);
 
@@ -235,7 +235,7 @@ void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
     current = (uint8_t*)base + 0x2600;
     do
     {
-        BSResource_EntryBucketQueue_Process_lambda_bd5620dd(current, &base);
+        BSResource_EntryBucketQueue_Process_lambda_bd5620dd(current, (void**)&base);
         --count;
     } while (count != 0);
 
@@ -244,7 +244,7 @@ void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
     current = (uint8_t*)base + 0x2600;
     do
     {
-        BSResource_EntryBucketQueue_Process_lambda_c1846ae7(current, &base);
+        BSResource_EntryBucketQueue_Process_lambda_c1846ae7(current, (void**)&base);
         --count;
     } while (count != 0);
 
@@ -255,7 +255,7 @@ void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
     do
     {
         --count;
-        BSResource_EntryBucketQueue_Process_lambda_8478b32b(current, &base);
+        BSResource_EntryBucketQueue_Process_lambda_8478b32b(current, (void**)&base);
     } while (count != 0);
 
     count = 0x40;
@@ -264,7 +264,7 @@ void MemoryLevelManager_FreeReleasedObjects(int unusedArg1)
     do
     {
         --count;
-        BSResource_EntryBucketQueue_Process_lambda_f0b46634(current, &base);
+        BSResource_EntryBucketQueue_Process_lambda_f0b46634(current, (void**)&base);
     } while (0 != count);
 }
 }   // namespace ns_MemoryLevelManager_FreeReleasedObjects

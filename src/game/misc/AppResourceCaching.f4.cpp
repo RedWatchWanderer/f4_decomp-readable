@@ -401,6 +401,7 @@ namespace BSResource {
         class Op : public ICacheDriveOp {
         public:
             Op(const BSFixedString& arPath, Location& arLocation);
+            virtual ~Op();
 
             static void* operator new(size_t auiSize) {
                 return MemoryManager::Instance().Allocate(auiSize, 0, false);

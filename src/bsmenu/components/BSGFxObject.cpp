@@ -185,8 +185,10 @@ namespace Scaleform {
 namespace GFx {
 class Value {
 public:
+#ifdef __clang__
     // Made in place by a function that returns a Value. A copy would be released with the temporary.
     Value(Value (*make)(const Value&, const char*), const Value& from, const char* path) { new (static_cast<void*>(this)) Value(make(from, path)); }
+#endif
     ~Value();
 
 private:
@@ -237,7 +239,11 @@ protected:
 
 // src: PC_PDB_2019 0x1420f0840
 BSGFxObject::BSGFxObject(const Scaleform::GFx::Value& arFlashObject, const char* apRelativePathToMember)
+#ifdef __clang__
     : Value(&AcquireFlashObjectByMemberName, arFlashObject, apRelativePathToMember) {}
+#else
+    : Value(AcquireFlashObjectByMemberName(arFlashObject, apRelativePathToMember)) {}
+#endif
 }   // namespace ns_BSGFxObject_ctor_Value_char
 
 // @f4 0x1420f0880

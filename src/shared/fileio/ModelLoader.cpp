@@ -1845,8 +1845,13 @@ void IOManager_ProcessQueue_Pop(void*, void*);
 
 bool ModelLoader_UpdateAttachDistant3DQueue(ModelLoader* apThis)
 {
+#ifdef __clang__
     void* task;
     void** taskSlot = &task;
+#else
+    void* dummy;
+    void** taskSlot = &dummy + 1;
+#endif
     *taskSlot = 0;
     IOManager_ProcessQueue_Pop(&apThis->m80, taskSlot);
     if (*taskSlot != 0)
@@ -11518,7 +11523,9 @@ struct LookupOptions
 {
     uint64_t unk00;
     uint8_t unk08;
+#ifdef __clang__
     LocalString unk10;   // 0x10
+#endif
 };
 
 struct OwnerObject
@@ -11534,17 +11541,29 @@ void BSFixedString_dtor(void**);
 
 void BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB(OwnerObject* owner, void* key)
 {
+#ifdef __clang__
+#else
+    LocalString localString;
+#endif
     LookupOptions options;
     options.unk00 = 0;
     options.unk08 = 1;
 
+#ifdef __clang__
     BSFixedString_ctor(&options.unk10);
+#else
+    BSFixedString_ctor(&localString);
+#endif
 
     void* entry = BSResource_Streamer_PopMatchingEntry_NiTexture((void*)((uint8_t*)owner + 0x100), key, &options);
     if (entry != 0)
         BSResource_EntryDBBase_LoadEntryFromQueue_BSTextureDB(owner, key, &options, 0);
 
+#ifdef __clang__
     BSFixedString_dtor((void**)&options.unk10);
+#else
+    BSFixedString_dtor((void**)&localString);
+#endif
 }
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_BSTextureDB
 
@@ -11590,7 +11609,9 @@ struct StackObj20
     uint8_t mc;
     uint8_t mc_hi; // +0xc
     unsigned char me; // +0xe
+#ifdef __clang__
     unsigned char m10[16]; // +0x10
+#endif
 };
 
 void BSResource_EntryDBBase_LoadEntryFromQueue_BSFaceGenDB(void*, void*, void*, int);
@@ -11601,16 +11622,28 @@ void BSFixedString_dtor(void*);
 void BSResource_EntryDBBase_ForceLoadEntry_ModelLoader(Object* apEntry, void* apArg1)
 {
     StackObj20 tmp;
+#ifdef __clang__
+#else
+    unsigned char tmp2[16];
+#endif
     BSFixedString_ctor(&tmp);
     tmp.m8 = 0;
     tmp.mc = 0x0; tmp.mc_hi = 0x0;
     tmp.me = 0;
+#ifdef __clang__
     BSFixedString_ctor(tmp.m10);
+#else
+    BSFixedString_ctor(tmp2);
+#endif
     if ((BSResource_Streamer_PopMatchingEntry_BSTSmartPointer(&apEntry->m100, apArg1, &tmp)) != 0)
     {
         BSResource_EntryDBBase_LoadEntryFromQueue_BSFaceGenDB(apEntry, apArg1, &tmp, 0);
     }
+#ifdef __clang__
     BSFixedString_dtor(tmp.m10);
+#else
+    BSFixedString_dtor(tmp2);
+#endif
     BSFixedString_dtor(&tmp);
 }
 }   // namespace ns_BSResource_EntryDBBase_ForceLoadEntry_ModelLoader

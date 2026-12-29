@@ -715,6 +715,7 @@ public:
 };
 class NiTransform {
 public:
+  NiTransform() {}
   NiMatrix3 rotate;
   union {
     float packed[4];

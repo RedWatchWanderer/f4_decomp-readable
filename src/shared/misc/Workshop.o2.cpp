@@ -9989,11 +9989,19 @@ struct WorkshopReferenceEventSink :
 
 WorkshopReferenceEventSink* WorkshopReferenceEventSink::Workshop_WorkshopReferenceEventSink_scalar_deleting_dtor(uint32_t flags)
 {
+#ifdef __clang__
+    typedef BSTEventSink<Bleedout::Event> Sink0; static_cast<Sink0*>(this)->Sink0::~Sink0();
+    typedef BSTEventSink<LocationLinked::Event> Sink1; static_cast<Sink1*>(this)->Sink1::~Sink1();
+    typedef BSTEventSink<TESHarvestEvent::ItemHarvested> Sink2; static_cast<Sink2*>(this)->Sink2::~Sink2();
+    typedef BSTEventSink<TESDestructionStageChangedEvent> Sink3; static_cast<Sink3*>(this)->Sink3::~Sink3();
+    typedef BSTEventSink<TESOpenCloseEvent> Sink4; static_cast<Sink4*>(this)->Sink4::~Sink4();
+#else
     this->BSTEventSink<Bleedout::Event>::~BSTEventSink();
     this->BSTEventSink<LocationLinked::Event>::~BSTEventSink();
     this->BSTEventSink<TESHarvestEvent::ItemHarvested>::~BSTEventSink();
     this->BSTEventSink<TESDestructionStageChangedEvent>::~BSTEventSink();
     this->BSTEventSink<TESOpenCloseEvent>::~BSTEventSink();
+#endif
 
     if (flags & 1)
     {

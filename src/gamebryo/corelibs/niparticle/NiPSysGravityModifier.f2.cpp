@@ -207,6 +207,10 @@ struct FieldTransform {
         rotation.row[2] = _mm_load_ps(src.m_Rotate.m_pEntry[2].m_pt);
         _mm_store_ps(packed, _mm_load_ps(&src.m_Translate.x));
     }
+    FieldTransform(const FieldTransform &src) {
+        rotation = src.rotation;
+        _mm_store_ps(packed, src.vector());
+    }
     FieldTransform &operator=(const FieldTransform &src) {
         rotation = src.rotation;
         _mm_store_ps(packed, src.vector());

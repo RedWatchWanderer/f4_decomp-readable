@@ -166,10 +166,10 @@ public:
     BSTArrayIterator<const FACTION_RANK> end() const { return BSTArrayIterator<const FACTION_RANK>(size == 0 ? 0 : static_cast<const FACTION_RANK*>(this->QBuffer()) + size); }
 };
 
-template<> class BSTArray<TESFaction*, BSTSmallArrayHeapAllocator<1024> > : public BSTSmallArrayHeapAllocator<1024>, public BSTArrayBase
+template<> class BSTArray<ns_FactionUtil_IntegrateFactionArrays::TESFaction*, ns_FactionUtil_IntegrateFactionArrays::BSTSmallArrayHeapAllocator<1024> > : public ns_FactionUtil_IntegrateFactionArrays::BSTSmallArrayHeapAllocator<1024>, public BSTArrayBase
 {
 public:
-    unsigned int Add(TESFaction* const& arItem);
+    unsigned int Add(ns_FactionUtil_IntegrateFactionArrays::TESFaction* const& arItem);
 };
 
 template<class T, unsigned int N>

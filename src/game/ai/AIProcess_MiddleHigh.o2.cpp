@@ -373,7 +373,7 @@ struct BitArray {
     uint32_t capacity;
 };
 
-void BSBitFieldHeapAllocator_Allocate(BitArray* array);
+void BSBitFieldHeapAllocator_Allocate(BitArray* array, uint32_t words);
 
 BitArray* BSBitField_BSBitFieldHeapAllocator_ctor_bool(BitArray* array, uint32_t bitCount, uint8_t fill)
 {
@@ -384,7 +384,7 @@ BitArray* BSBitField_BSBitFieldHeapAllocator_ctor_bool(BitArray* array, uint32_t
 
     if (words > 1)
     {
-        BSBitFieldHeapAllocator_Allocate(array);
+        BSBitFieldHeapAllocator_Allocate(array, words);
         array->unk08 = array->data;
     }
 

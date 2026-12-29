@@ -3436,6 +3436,11 @@ public:
 bool BGSChargenUtils::GetFacialRegionSupportsIntensity(unsigned int auiRegionID) const {
   bool bSupports = false;
   const BGSCharacterMorph::Group *pmorphGroup;
+#ifdef __clang__
+  // The game never sets this when the region is not in the map. Visual C++ keeps the hash of the region in the same place,
+  // so the game finds something other than 0 there and answers true.
+  pmorphGroup = reinterpret_cast<const BGSCharacterMorph::Group *>(1);
+#endif
   RegionIDToMorphGroupMap.kernel.GetAt(auiRegionID, pmorphGroup);
   if (pmorphGroup) {
     bSupports = true;

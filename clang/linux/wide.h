@@ -28,6 +28,7 @@ F4_WIDE unsigned long f4__shiftright128(unsigned long lo, unsigned long hi, unsi
 F4_WIDE void f4__stosq(unsigned long *d, unsigned long v, unsigned long n) { __asm__ volatile("rep stosq" : "+D"(d), "+c"(n) : "a"(v) : "memory"); }
 F4_WIDE void f4__movsq(unsigned long *d, const unsigned long *s, unsigned long n) { __asm__ volatile("rep movsq" : "+D"(d), "+S"(s), "+c"(n) : : "memory"); }
 #ifdef __cplusplus
+extern "C" void f4_elided();   // never defined: stands in what copies a smart pointer that Clang makes in place
 struct f4_lvalue {};   // "f4_lvalue()->*X()" is X() as something a non-const reference can be bound to, which Visual C++ allows
 template <class T> struct f4_never; template <long long N> struct f4_number;   // never defined: bases that only a template nobody uses has
 template <class T> inline T &operator->*(const f4_lvalue &, T &&x) { return x; }

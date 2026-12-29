@@ -2081,7 +2081,11 @@ int hknpHybridAabbTree<unsigned int,unsigned int,hkAabb16>::leafLeafCollision(Le
 	isect = _mm_min_epi16(va, *(const __m128i*)&nodeB->m_volume);
 	__m128i vmax = _mm_max_epi16(va, *(const __m128i*)&nodeB->m_volume);
 	_mm_store_si128(&isect, _mm_min_epi16(va, *(const __m128i*)&nodeB->m_volume));
+#ifdef __clang__
 	_mm_store_sd((double*)&isect, _mm_castsi128_pd(vmax));   // the lower half only: the upper one keeps the smaller maximum
+#else
+	*(__m128i*)&isect = _mm_castpd_si128(_mm_load_sd((const double*)&vmax));
+#endif
 	const unsigned short* im;
 	hkAabb16 aabbDataA[31];
 	im = (const uint16_t*)&isect;

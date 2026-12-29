@@ -1267,7 +1267,12 @@ struct fd_set {
 
 extern "C" {
 __declspec(dllimport) int __stdcall select(int nfds, fd_set* readfds, fd_set* writefds, fd_set* exceptfds, const struct timeval* timeout);
+#ifdef __clang__   // winsock.h declares it too, with its own fd_set
+int f4_WSAFDIsSet(unsigned __int64 fd, fd_set* set) __asm__("__WSAFDIsSet");
+#define __WSAFDIsSet f4_WSAFDIsSet
+#else
 int __WSAFDIsSet(unsigned __int64 fd, fd_set* set);
+#endif
 }
 
 namespace hkbInternal {

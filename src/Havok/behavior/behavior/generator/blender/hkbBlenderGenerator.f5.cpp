@@ -283,7 +283,7 @@ int hkError_messageWarning(int id, const char* description, const char* file, in
 
 void hkbBlenderGenerator::updateSync(const hkbContext& context)
 {
-	hkbBehaviorGraph* behaviorGraph = context.m_rootBehavior ? context.m_rootBehavior : context.m_character->m_behaviorGraph;
+	hkbBehaviorGraph* behaviorGraph = context.m_rootBehavior ? context.m_rootBehavior : static_cast<hkbBehaviorGraph*>(context.m_character->m_behaviorGraph);
 
 	hkbGeneratorSyncInfo& syncInfo = behaviorGraph->accessSyncInfo<hkbNode::NODE_IS_CLONE>(this);
 

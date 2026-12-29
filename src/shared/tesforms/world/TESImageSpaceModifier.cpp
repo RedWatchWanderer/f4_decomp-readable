@@ -395,7 +395,7 @@ extern "C" {
     extern void* PowerArmorHudRainEffect_pForm;
 }
 
-void TESImageSpaceModifier_GetPowerArmorHudRain()
+void* TESImageSpaceModifier_GetPowerArmorHudRain()
 {
     void* result = TESImageSpaceModifier_pPowerArmorHudRain;
 
@@ -405,6 +405,7 @@ void TESImageSpaceModifier_GetPowerArmorHudRain()
     }
 
     TESImageSpaceModifier_pPowerArmorHudRain = result;
+    return result;
 }
 }   // namespace ns_TESImageSpaceModifier_GetPowerArmorHudRain
 

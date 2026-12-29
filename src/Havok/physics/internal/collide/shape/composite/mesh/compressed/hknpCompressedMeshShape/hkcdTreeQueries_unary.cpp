@@ -1545,7 +1545,11 @@ struct hknpCompressedMeshShapeInternals : public hknpCompressedMeshShape
 					result.m_queryBodyInfo.m_shapeMaterialId = m_query->m_filterData.m_materialId;
 					result.m_queryBodyInfo.m_shapeCollisionFilterInfo = m_query->m_filterData.m_collisionFilterInfo;
 					result.m_queryBodyInfo.m_shapeUserData = m_query->m_filterData.m_userData;
+#ifdef __clang__
+					if (m_targetShapeInfo->m_body) result.m_hitBodyInfo.m_bodyId = m_targetShapeInfo->m_body->m_id; else result.m_hitBodyInfo.m_bodyId = hknpBodyId::invalid();
+#else
 					result.m_hitBodyInfo.m_bodyId = m_targetShapeInfo->m_body ? m_targetShapeInfo->m_body->m_id : hknpBodyId::invalid();
+#endif
 					result.m_hitBodyInfo.m_shapeKey = shapeKey;
 					result.m_hitBodyInfo.m_shapeMaterialId = targetChildShapeFilterData.m_materialId;
 					result.m_hitBodyInfo.m_shapeCollisionFilterInfo = targetChildShapeFilterData.m_collisionFilterInfo;

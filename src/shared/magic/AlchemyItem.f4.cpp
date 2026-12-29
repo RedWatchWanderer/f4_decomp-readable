@@ -220,7 +220,11 @@ public:
 AlchemyItem::AlchemyItem()
 {
     formType = 0x30;
+#ifdef __clang__
     MagicItem::InitializeData();
+#else
+    InitializeData();
+#endif
 }
 }   // namespace ns_AlchemyItem_ctor
 

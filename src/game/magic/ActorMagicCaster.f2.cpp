@@ -229,7 +229,7 @@ bool EffectArchetypes_IsFlagSet(uint32_t flags, uint32_t mask);
 uint32_t MagicUtilities_GetAssociatedResourceReason(ObjectReference* reference, uint32_t slot);
 bool Actor_IsInCastPowerList(Actor* actor, ObjectReference* reference);
 Settings* BSTSingletonImplicit_ActorValue_QInstance();
-float MagicFormulas_GetWortcraftEffectStrength();
+float MagicFormulas_GetWortcraftEffectStrength(float scalar);
 
 bool ActorMagicCaster::CheckCast(ObjectReference* reference, bool useBonus, float* value, uint32_t* reason, bool useBase)
 {
@@ -344,9 +344,9 @@ bool ActorMagicCaster::CheckCast(ObjectReference* reference, bool useBonus, floa
                     if (target->IsLocked()) {
                         *value = 0.0f;
                     } else {
-                        actor->GetValue(BSTSingletonImplicit_ActorValue_QInstance()->value);
+                        const float strength = actor->GetValue(BSTSingletonImplicit_ActorValue_QInstance()->value);
                         if (value)
-                            *value = MagicFormulas_GetWortcraftEffectStrength();
+                            *value = MagicFormulas_GetWortcraftEffectStrength(strength);
                     }
                     result = true;
                     break;

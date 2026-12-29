@@ -17,8 +17,8 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 class BSAnimationGraphManager;
 class BSInputEnableLayer;
-class NiAVObject;
-class QueuedAnimationObject;
+class NiAVObject : public NiRefObject {};
+class QueuedAnimationObject : public NiRefObject {};
 class SimpleAnimationGraphManagerLoadingTask;
 class TESObjectREFR;
 struct BSAnimationGraphEvent;

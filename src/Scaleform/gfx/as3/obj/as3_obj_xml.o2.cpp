@@ -365,7 +365,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_FunctionAOT_dtor {
 extern uint8_t Scaleform_GFx_AS3_Instances_FunctionBase_vftable[];
 extern void Scaleform_ArrayDataBase_dtor_Value_AllocatorDH(uint64_t);
 extern void Scaleform_GFx_AS3_Instance_dtor(uint64_t);
-extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void);
+extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 void Scaleform_GFx_AS3_Instances_FunctionAOT_dtor(uint64_t *argument1)
 {
@@ -382,7 +382,7 @@ void Scaleform_GFx_AS3_Instances_FunctionAOT_dtor(uint64_t *argument1)
     }
     if ((*(uint32_t *)(value1 + 0x20) & 0x3fffff) != 0) {
       *(uint32_t *)(value1 + 0x20) = *(uint32_t *)(value1 + 0x20) - 1;
-      Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+      Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
     }
   }
   Scaleform_GFx_AS3_Instance_dtor((uint64_t)(argument1));
@@ -2648,20 +2648,21 @@ extern const char Scaleform_GFx_AS3_Instances_fl_XML_vftable;
 void Scaleform_ArrayDataBase_dtor_XML(void* member);
 void Scaleform_ArrayDataBase_dtor_XMLAttr(void* member);
 void Scaleform_ArrayDataBase_dtor_Namespace(void* member);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* node);
 void Scaleform_GFx_AS3_Instance_dtor(void* object);
 
 static inline void ReleaseRef(RefCounted*& ref)
 {
-    if (ref)
+    RefCounted* last = ref;
+    if (last)
     {
-        if ((uintptr_t)ref & 1)
-            ref = (RefCounted*)((uintptr_t)ref - 1);
-        else if (ref->counter & 0x3fffff)
+        if ((uintptr_t)last & 1)
+            ref = (RefCounted*)((uintptr_t)last - 1);
+        else if (last->counter & 0x3fffff)
         {
-            --ref->counter;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+            --last->counter;
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)last);
         }
     }
 }
@@ -26751,7 +26752,7 @@ public:
 
 extern "C" MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal();
+extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(void* value);
 
 namespace GFx
 {
@@ -26769,7 +26770,7 @@ public:
             if (weak & 1)
                 ReleaseWeakRef();
             else
-                Scaleform_GFx_AS3_Value_ReleaseInternal();
+                Scaleform_GFx_AS3_Value_ReleaseInternal(this);
         }
     }
 

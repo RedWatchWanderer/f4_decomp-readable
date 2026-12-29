@@ -423,9 +423,10 @@ extern "C" float AiFormulas_GetFollowRadiusStop(float scalar)
 
 // @f4 0x14065cfe0
 namespace ns_AiFormulas_GetFollowRadiusSlow {
-// Does nothing (an empty override or callback).
-void AiFormulas_GetFollowRadiusSlow()
+// Gives the radius back as it is.
+float AiFormulas_GetFollowRadiusSlow(float afBasePackRadius)
 {
+    return afBasePackRadius;
 }
 }   // namespace ns_AiFormulas_GetFollowRadiusSlow
 

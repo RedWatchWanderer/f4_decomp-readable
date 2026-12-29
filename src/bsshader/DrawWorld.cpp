@@ -2099,7 +2099,16 @@ int DrawWorld::DecalSortCompare(BSDeferredDecal::BSDFDecal* arLeft, BSDeferredDe
 
 // @f4 0x142852520
 namespace ns_DrawWorld_DecalHasAllRequiredTextures {
-void DrawWorld_DecalHasAllRequiredTextures(int64_t argument1)
+// The callers read the result from al. The original compiler left it there by itself; Clang has to be told.
+#ifdef __clang__
+#define F4_RESULT bool
+#define F4_RETURN(value) return value
+bool DrawWorld_DecalHasAllRequiredTextures(int64_t) __asm__("?DrawWorld_DecalHasAllRequiredTextures@ns_DrawWorld_DecalHasAllRequiredTextures@@YAX_J@Z");
+#else
+#define F4_RESULT void
+#define F4_RETURN(value) return
+#endif
+F4_RESULT DrawWorld_DecalHasAllRequiredTextures(int64_t argument1)
 {
   int64_t *value1;
   uint32_t value2;
@@ -2116,7 +2125,7 @@ void DrawWorld_DecalHasAllRequiredTextures(int64_t argument1)
   value1 = (int64_t *)(argument1 + 0x18);
   do {
     if (!value3) {
-      return;
+      F4_RETURN(value3);
     }
     if ((*value1 == 0) ||
         (((elementKind = *(uint32_t *)(*value1 + 0xc) & 0x70000000),
@@ -2129,8 +2138,10 @@ void DrawWorld_DecalHasAllRequiredTextures(int64_t argument1)
     value2 = value2 + 1;
     value1 = value1 + 1;
   } while (value2 < 10);
-  return;
+  F4_RETURN(value3);
 }
+#undef F4_RESULT
+#undef F4_RETURN
 }   // namespace ns_DrawWorld_DecalHasAllRequiredTextures
 
 // @f4 0x1428527c0

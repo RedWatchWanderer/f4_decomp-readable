@@ -589,7 +589,7 @@ class CombatThreatProjectile : public CombatThreat
 {
 public:
     // Q14: GetClassType(), its function-local static written as the compiler emits it
-    static unsigned int GetClassType()
+    static unsigned int ClassType()
     {
         unsigned int uiGuard = CombatThreatProjectile_GetClassType_local_static_guard;
         if ((uiGuard & 1) == 0)
@@ -605,7 +605,7 @@ class CombatThreatExplosion : public CombatThreat
 {
 public:
     // Q14: GetClassType(), its function-local static written as the compiler emits it
-    static unsigned int GetClassType()
+    static unsigned int ClassType()
     {
         unsigned int uiGuard = CombatThreatExplosion_GetClassType_local_static_guard;
         if ((uiGuard & 1) == 0)
@@ -687,8 +687,8 @@ public:
 bool CombatBehaviorContextAvoidThreat::CheckShouldUseCover() const
 {
     bool bResult = false;
-    if (spThreat->GetClassType() == CombatThreatProjectile::GetClassType() ||
-        (spThreat->GetClassType() == CombatThreatExplosion::GetClassType() &&
+    if (spThreat->GetClassType() == CombatThreatProjectile::ClassType() ||
+        (spThreat->GetClassType() == CombatThreatExplosion::ClassType() &&
          ((unsigned char)(spThreat->Flags >> 2) & 1)))   // Q14: the flag read as a byte, bit 2
     {
         CombatHandlePtr<Actor> spattacker = CombatBehaviorAccessors::GetAttacker();

@@ -8,7 +8,7 @@
 // @f4 0x142250a80
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent {
 extern uint64_t security_cookie;
-extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void);
+extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 extern void Scaleform_SFsprintf(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(uint64_t, uint64_t);
 extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateIOErrorEventObject(uint64_t, uint64_t, uint64_t);
@@ -29,10 +29,11 @@ void Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent(int64_t arg
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateIOErrorEventObject((uint64_t)(value1), (uint64_t)(buffer428), (uint64_t)(buffer418));
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr((uint64_t)(buffer428[0] + 0x50), (uint64_t)(value1));
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent((uint64_t)(value1), (uint64_t)(buffer428[0]), (uint64_t)(0));
-    if (((buffer428[0] != 0) && ((buffer428[0] & 1) == 0)) &&
-       ((*(uint32_t *)(buffer428[0] + 0x20) & 0x3fffff) != 0)) {
-      *(uint32_t *)(buffer428[0] + 0x20) = *(uint32_t *)(buffer428[0] + 0x20) - 1;
-      Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+    uint64_t last = buffer428[0];
+    if (((last != 0) && ((last & 1) == 0)) &&
+       ((*(uint32_t *)(last + 0x20) & 0x3fffff) != 0)) {
+      *(uint32_t *)(last + 0x20) = *(uint32_t *)(last + 0x20) - 1;
+      Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)last);
     }
   }
   return;

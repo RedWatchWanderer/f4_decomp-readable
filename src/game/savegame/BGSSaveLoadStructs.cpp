@@ -67,7 +67,7 @@ bool BGSSaveLoadStructs_lambda_4b841932_operator_call(void* context, ManagedObje
 namespace ns_BGSNumericIDIndex_GetNumericID {
 class ColorTable;
 extern uint8_t* pSaveLoadGame;
-uint32_t BGSSaveLoadFormIDMap_GetFormID(void* table);
+uint32_t BGSSaveLoadFormIDMap_GetFormID(void* table, uint32_t index);
 
 // Decodes a packed colour: bits 22-23 mark a literal (bit 22 keeps the alpha clear); otherwise uses the default colour.
 uint32_t BGSNumericIDIndex_GetNumericID(const uint8_t* color) {
@@ -75,7 +75,7 @@ uint32_t BGSNumericIDIndex_GetNumericID(const uint8_t* color) {
     if (value & 0xc00000) {
         return ((value & 0x400000) ? 0 : 0xff000000) | (value & 0xff3fffff);
     }
-    return BGSSaveLoadFormIDMap_GetFormID(pSaveLoadGame + 0x2b8);
+    return BGSSaveLoadFormIDMap_GetFormID(pSaveLoadGame + 0x2b8, value);
 }
 }   // namespace ns_BGSNumericIDIndex_GetNumericID
 

@@ -3582,7 +3582,7 @@ uint64_t * Scaleform_HashNode_ctor_Render_ShapeMeshProvider_Ptr_FixedSizeHash_No
 
 // @f4 0x1421f0680
 namespace ns_Scaleform_HashNode_ctor_GFx_ResourceId_ResourceHandle_HashOp {
-extern void Scaleform_GFx_Resource_AddRef(void);
+extern void Scaleform_GFx_Resource_AddRef(void*);
 
 uint32_t * Scaleform_HashNode_ctor_GFx_ResourceId_ResourceHandle_HashOp(uint32_t *argument1,uint32_t *argument2)
 {
@@ -3595,7 +3595,7 @@ uint32_t * Scaleform_HashNode_ctor_GFx_ResourceId_ResourceHandle_HashOp(uint32_t
   value2 = *(int64_t *)(argument2 + 4);
   *(int64_t *)(argument1 + 4) = value2;
   if ((value1 == 0) && (value2 != 0)) {
-    Scaleform_GFx_Resource_AddRef();
+    Scaleform_GFx_Resource_AddRef((void*)value2);
   }
   return argument1;
 }
@@ -3603,7 +3603,7 @@ uint32_t * Scaleform_HashNode_ctor_GFx_ResourceId_ResourceHandle_HashOp(uint32_t
 
 // @f4 0x1421f06c0
 namespace ns_Scaleform_HashNode_ctor_ResourceId_ResourceHandle_HashOp_NodeRef {
-extern void Scaleform_GFx_Resource_AddRef(void);
+extern void Scaleform_GFx_Resource_AddRef(void*);
 
 uint32_t * Scaleform_HashNode_ctor_ResourceId_ResourceHandle_HashOp_NodeRef(uint32_t *argument1,uint64_t *argument2)
 {
@@ -3618,7 +3618,7 @@ uint32_t * Scaleform_HashNode_ctor_ResourceId_ResourceHandle_HashOp_NodeRef(uint
   value3 = *(int64_t *)(value2 + 2);
   *(int64_t *)(argument1 + 4) = value3;
   if ((value1 == 0) && (value3 != 0)) {
-    Scaleform_GFx_Resource_AddRef();
+    Scaleform_GFx_Resource_AddRef((void*)value3);
   }
   return argument1;
 }
@@ -4598,7 +4598,7 @@ template class HashsetNodeEntry<HashNode<GFx::ResourceId, GFx::ResourceHandle, G
 
 // @f4 0x1421f0db0
 namespace ns_Scaleform_HashsetNodeEntry_ctor_ResourceId_ResourceHandle_HashOp_NodeRef {
-extern void Scaleform_GFx_Resource_AddRef(void);
+extern void Scaleform_GFx_Resource_AddRef(void*);
 
 uint64_t * Scaleform_HashsetNodeEntry_ctor_ResourceId_ResourceHandle_HashOp_NodeRef(uint64_t *argument1,uint64_t *argument2,uint64_t argument3)
 {
@@ -4614,7 +4614,7 @@ uint64_t * Scaleform_HashsetNodeEntry_ctor_ResourceId_ResourceHandle_HashOp_Node
   value3 = *(int64_t *)(value2 + 2);
   argument1[3] = value3;
   if ((value1 == 0) && (value3 != 0)) {
-    Scaleform_GFx_Resource_AddRef();
+    Scaleform_GFx_Resource_AddRef((void*)value3);
   }
   return argument1;
 }
@@ -4622,7 +4622,7 @@ uint64_t * Scaleform_HashsetNodeEntry_ctor_ResourceId_ResourceHandle_HashOp_Node
 
 // @f4 0x1421f0df0
 namespace ns_Scaleform_HashsetNodeEntry_ctor_GFx_ResourceId_ResourceHandle_HashOp {
-extern void Scaleform_GFx_Resource_AddRef(void);
+extern void Scaleform_GFx_Resource_AddRef(void*);
 
 uint64_t * Scaleform_HashsetNodeEntry_ctor_GFx_ResourceId_ResourceHandle_HashOp(uint64_t *argument1,uint64_t *argument2)
 {
@@ -4636,7 +4636,7 @@ uint64_t * Scaleform_HashsetNodeEntry_ctor_GFx_ResourceId_ResourceHandle_HashOp(
   value2 = argument2[3];
   argument1[3] = value2;
   if ((value1 == 0) && (value2 != 0)) {
-    Scaleform_GFx_Resource_AddRef();
+    Scaleform_GFx_Resource_AddRef((void*)value2);
   }
   return argument1;
 }
@@ -4762,7 +4762,7 @@ void* Scaleform_StringLH_HashNode_ctor_uint_NodeRef(Object3* apArg1, Object* apA
 // @f4 0x1421f1140
 namespace ns_Scaleform_StringLH_HashNode_ctor_GFx_ResourceHandle {
 extern void Scaleform_StringLH_CopyConstructHelper(void);
-extern void Scaleform_GFx_Resource_AddRef(void);
+extern void Scaleform_GFx_Resource_AddRef(void*);
 
 int64_t Scaleform_StringLH_HashNode_ctor_GFx(int64_t argument1,int64_t argument2)
 {
@@ -4775,7 +4775,7 @@ int64_t Scaleform_StringLH_HashNode_ctor_GFx(int64_t argument1,int64_t argument2
   value2 = *(int64_t *)(argument2 + 0x10);
   *(int64_t *)(argument1 + 0x10) = value2;
   if ((value1 == 0) && (value2 != 0)) {
-    Scaleform_GFx_Resource_AddRef();
+    Scaleform_GFx_Resource_AddRef((void*)value2);
   }
   return argument1;
 }
@@ -4784,7 +4784,7 @@ int64_t Scaleform_StringLH_HashNode_ctor_GFx(int64_t argument1,int64_t argument2
 // @f4 0x1421f1180
 namespace ns_Scaleform_StringLH_HashNode_ctor_GFx_ResourceHandle_NodeRef {
 extern void Scaleform_StringLH_CopyConstructHelper(uint64_t, uint64_t);
-extern void Scaleform_GFx_Resource_AddRef(void);
+extern void Scaleform_GFx_Resource_AddRef(void*);
 
 int64_t Scaleform_StringLH_HashNode_ctor_GFx_ResourceHandle_NodeRef(int64_t argument1,uint64_t *argument2)
 {
@@ -4799,7 +4799,7 @@ int64_t Scaleform_StringLH_HashNode_ctor_GFx_ResourceHandle_NodeRef(int64_t argu
   value3 = *(int64_t *)(value2 + 2);
   *(int64_t *)(argument1 + 0x10) = value3;
   if ((value1 == 0) && (value3 != 0)) {
-    Scaleform_GFx_Resource_AddRef();
+    Scaleform_GFx_Resource_AddRef((void*)value3);
   }
   return argument1;
 }

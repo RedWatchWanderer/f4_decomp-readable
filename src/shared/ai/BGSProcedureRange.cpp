@@ -960,7 +960,7 @@ BGSProcedureRangeExecState::~BGSProcedureRangeExecState() throw() {
   Actor *actor = spactor.m_pObject;
   if (actor)
     actor->immediateUpdates.UnregisterSink(this);
-  RecycleChildren();
+  BGSProcedureRangeExecState::RecycleChildren();
 }
 }   // namespace ns_BGSProcedureRangeExecState_dtor
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

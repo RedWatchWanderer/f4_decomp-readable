@@ -310,7 +310,7 @@ public:
                     Entry* newEntry = GetNewEntry(apTable);
                     if (newEntry)
                     {
-                        Entry* home = HashToEntry(apTable, typename Traits::HashPolicyType::Hash(entry->QKey()));
+                        Entry* home = HashToEntry(apTable, Traits::HashPolicyType::Hash(entry->QKey()));
                         if (entry == home)
                         {
                             Entry* next = entry->pNext;
@@ -359,14 +359,14 @@ public:
 protected:
     bool GetAtImpl(const KeyType& arKey, ValueType& arValue) const
     {
-        return Kernel::GetAt(pTable, typename Traits::HashPolicyType::Hash(arKey), arKey, arValue);
+        return Kernel::GetAt(pTable, Traits::HashPolicyType::Hash(arKey), arKey, arValue);
     }
 
 public:
     // __forceinline: measured need; without it the insert stays a call and the function is 389 B instead of 747 B
     __forceinline bool SetAtIfNotPresentImpl(const KeyType& arKey, const ValueType& arValue)
     {
-        unsigned int uiHash = typename Traits::HashPolicyType::Hash(arKey);
+        unsigned int uiHash = Traits::HashPolicyType::Hash(arKey);
         typename Kernel::NoOpPreviousValueFunctor functor;
         while (!Kernel::SetAt(pTable, uiHash, arKey, arValue, functor))
             Rehash();

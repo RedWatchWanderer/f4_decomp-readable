@@ -5715,8 +5715,10 @@ public:
 };
 
 // src: PC_PDB_2019 0x141f9b3f0
+template <>
 hkLocalArray<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>::hkLocalArray(int capacity)
 {
+    typedef hknpVehicleWheelCollide::CollisionDetectionWheelOutput T;
     m_capacity = 0x80000000;
     m_initialCapacity = capacity;
     m_data = 0;

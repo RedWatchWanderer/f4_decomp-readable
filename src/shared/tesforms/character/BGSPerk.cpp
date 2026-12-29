@@ -2196,7 +2196,16 @@ namespace ns_BGSPerk_GetIsPlayable {
 extern uint64_t pPlayer_2;
 uint64_t TESConditionItem_IsTrue_TESObjectREFR(uint64_t, uint64_t, uint64_t);
 
-void BGSPerk_GetIsPlayable(int64_t argument1)
+// The callers read the result from al. The original compiler left it there by itself; Clang has to be told.
+#ifdef __clang__
+#define F4_RESULT char
+#define F4_RETURN(value) return value
+char BGSPerk_GetIsPlayable(int64_t) __asm__("?BGSPerk_GetIsPlayable@ns_BGSPerk_GetIsPlayable@@YAX_J@Z");
+#else
+#define F4_RESULT void
+#define F4_RETURN(value) return
+#endif
+F4_RESULT BGSPerk_GetIsPlayable(int64_t argument1)
 
 {
   char value1;
@@ -2207,7 +2216,7 @@ void BGSPerk_GetIsPlayable(int64_t argument1)
     value2 = *(uint64_t **)(argument1 + 0x60);
     do {
       if (value2 == (uint64_t *)0x0) {
-        return;
+        F4_RETURN(value1);
       }
       if (*(short *)(value2 + 3) == 0x46) {
         value1 = (char)(TESConditionItem_IsTrue_TESObjectREFR((uint64_t)(value2),(uint64_t)(pPlayer_2),(uint64_t)(0)));
@@ -2215,8 +2224,10 @@ void BGSPerk_GetIsPlayable(int64_t argument1)
       value2 = (uint64_t *)*value2;
     } while (value1 != '\0');
   }
-  return;
+  F4_RETURN(value1);
 }
+#undef F4_RESULT
+#undef F4_RETURN
 }   // namespace ns_BGSPerk_GetIsPlayable
 
 // @f4 0x140570fa0

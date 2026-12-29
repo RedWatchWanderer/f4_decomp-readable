@@ -39928,7 +39928,7 @@
 },
 {
 "address":"0x1402024d0",
-"symbol":"?ProcessUncachedForm@ns_Workshop_lambda_26acf42a_operator_call@@YAXPEAUFormProcessingContext@1@PEAVTESForm@@@Z",
+"symbol":"?ProcessUncachedForm@ns_Workshop_lambda_26acf42a_operator_call@@YA_NPEAUFormProcessingContext@1@PEAVTESForm@@@Z",
 "size":79
 },
 {
@@ -41925,7 +41925,7 @@
 "?Workshop_lambda_251b328c_operator_call@ns_Workshop_lambda_aad38bcc_operator_call@@YAHPEAXPEAUObjectReference@1@@Z":"0x1401ff910",
 "?Workshop_lambda_4835b2d0_operator_call@ns_Workshop_lambda_42820167_operator_call@@YAXPEAUFormRegistry@1@PEAUFormOwner@1@PEAUTESForm@1@12@Z":"0x140211cf0",
 "?Workshop_lambda_4835b2d0_operator_call@ns_Workshop_lambda_5fc654ea_operator_call@@YA_K_K0II0@Z":"0x140211cf0",
-"?Workshop_lambda_58352a7c_operator_call@ns_Workshop_lambda_26acf42a_operator_call@@YAXPEAXPEAVTESForm@@@Z":"0x140202360",
+"?Workshop_lambda_58352a7c_operator_call@ns_Workshop_lambda_26acf42a_operator_call@@YA_NPEAXPEAVTESForm@@@Z":"0x140202360",
 "?Workshop_lambda_5a6045c1_operator_call@ns_Workshop_lambda_6406f82a_operator_call@@YAHPEAXPEAUObjectReference@1@@Z":"0x1401ff200",
 "?Workshop_lambda_711f7a2c_operator_call@ns_Workshop_lambda_303ce1ae_operator_call@@YAIPEAUCollector@1@PEAPEAUVisitedItem@1@@Z":"0x1402001f0",
 "?Workshop_lambda_73129c84_operator_call@AddForm@WorkshopMenuNode@Workshop@ns_Workshop_WorkshopMenuNode_AddFormList@@QEAAHPEAVTESForm@4@@Z":"0x1402118e0",
@@ -207685,7 +207685,7 @@
 "?TESRace_FaceRelatedData_dtor@ns_TESRace_FaceRelatedData_scalar_deleting_dtor@@YAXPEAX@Z":"0x140607030",
 "?TESRace_GetFacialBoneRegion_uint@ns_TESRace_CalcFacialBoneTransform@@YAPEAUEffectMap@1@PEAUEffectManager@1@I@Z":"0x140604930",
 "?TESRace_InitializeData@ns_TESRace_ctor@@YAXPEAVTESRace@1@@Z":"0x1405fe4c0",
-"?TESRace_RemoveDefaultHeadPart@ns_TESRace_AddDefaultHeadPart@@YAXPEAUSlotOwner@1@H@Z":"0x1406030a0",
+"?TESRace_RemoveDefaultHeadPart@ns_TESRace_AddDefaultHeadPart@@YAXPEAUSlotOwner@1@HPEAUSlotted@1@@Z":"0x1406030a0",
 "?TESRace_ctor@TESRace@ns_ConcreteFormFactory_TESRace_17_Create@@QEAAPEAVTESForm@2@XZ":"0x1405fde60",
 "?TESRace_dtor@ns_TESRace_scalar_deleting_dtor@@YAXPEAX@Z":"0x1405fe110",
 "?TESRace_strUnknownBipedObjectName@ns_init_TESRace_strUnknownBipedObjectName@@3VBSFixedString@1@A":"0x1459db3d0",

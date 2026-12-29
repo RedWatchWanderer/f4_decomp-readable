@@ -208,7 +208,7 @@ extern unsigned int CombatThreatMelee_GetClassType_local_static_guard;
 class CombatThreatProjectile : public CombatThreat
 {
 public:
-    __forceinline static unsigned int GetClassType()
+    __forceinline static unsigned int ClassType()
     {
         const unsigned int uiGenerated = CombatThreatProjectile_GetClassType_local_static_guard;
         if ((uiGenerated & 1) == 0)
@@ -224,7 +224,7 @@ public:
 class CombatThreatMelee : public CombatThreat
 {
 public:
-    __forceinline static unsigned int GetClassType()
+    __forceinline static unsigned int ClassType()
     {
         const unsigned int uiGenerated = CombatThreatMelee_GetClassType_local_static_guard;
         if ((uiGenerated & 1) == 0)
@@ -513,12 +513,12 @@ bool CombatBehaviorContextAvoidThreat::CheckShouldDodge() const
                 !pattacker->GetMobilityCrippled();
 
             bool bAvoidable;
-            if (uiThreatType == CombatThreatProjectile::GetClassType() ||
+            if (uiThreatType == CombatThreatProjectile::ClassType() ||
                 (eCoverType == COVER_TYPE_NONE && uiThreatType == CombatThreatLOF_GetClassType() &&
                  !Actor_IsPathing(pattacker)))
                 bAvoidable = bCanDodge || pattacker->State.CanStrafe();
             else
-                bAvoidable = uiThreatType == CombatThreatMelee::GetClassType() && bCanDodge;
+                bAvoidable = uiThreatType == CombatThreatMelee::ClassType() && bCanDodge;
 
             if (bAvoidable)
             {

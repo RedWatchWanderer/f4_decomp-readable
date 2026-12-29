@@ -3498,7 +3498,7 @@ void Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_SetAppDomain(Object
 
 // @f4 0x1422aa980
 namespace ns_Scaleform_GFx_AS3_SPtr_SetPtr_fl_system {
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_system(uint64_t* arg1, uint64_t arg2)
 {
@@ -3513,7 +3513,7 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_system(uint64_t* arg1, uint64_t arg2)
                 *arg1 = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
             }
         }
         *arg1 = arg2;

@@ -5,6 +5,9 @@
 // hkMultiMap<hkUint64, hkUint64>::insert (SDK Source/Common/Base/Container/PointerMultiMap/hkMultiMap.h:101, not carried in the shared hkMultiMap.h), called by address.
 extern "C" void hkMultiMap_insert_uint64_hkMultiMapOperations(hkMultiMap<hkUint64, hkUint64>* map, hkUint64 key, hkUint64 val);
 
+template <>
+inline hkMultiMap<hkUint64, hkUint64>::Iterator hkMultiMap<hkUint64, hkUint64>::getNext(Iterator it, hkUint64 key) const;
+
 class hkFreeList
 {
 public:

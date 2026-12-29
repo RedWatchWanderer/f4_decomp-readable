@@ -435,7 +435,7 @@ template <class T>
 class Rect : public RectData<T>
 {
 public:
-    inline Point<T> TopLeft() const       { return Point<T>(x1, y1); }
+    inline Point<T> TopLeft() const       { return Point<T>(this->x1, this->y1); }
 };
 }}
 namespace Scaleform {

@@ -86,19 +86,19 @@ void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(void*, 
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Dispatch_fl_events(HandleObject*, LocalObject*, Context*);
 bool Scaleform_GFx_AS3_AvmDisplayObj_IsStageAccessible(Scaleform::GFx::AS3::AvmDisplayObj*);
 void Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateEventObject(void*, LocalObject**, uint8_t*, bool, bool);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 static inline void ReleaseLocal(LocalObject* object)
 {
     if (!object) return;
     if ((uintptr_t)object & 1) return;
     uint32_t count = object->refCount;
-    if (count & 0x3fffff) { --object->refCount; Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(); }
+    if (count & 0x3fffff) { --object->refCount; Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)object); }
 }
 static inline void ReleaseHandle(HandleObject* object)
 {
     uint32_t count = object->refCount;
-    if (count & 0x3fffff) { --object->refCount; Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(); }
+    if (count & 0x3fffff) { --object->refCount; Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)object); }
 }
 
 void Scaleform::GFx::AS3::AvmDisplayObj::OnRemoved(bool flag)

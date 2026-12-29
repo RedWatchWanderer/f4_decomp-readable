@@ -250,7 +250,7 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 
 // src: PDB 1.10.155 (class template BSTStaticHashMap: base)
 template <class TLookup, class TStored, unsigned int CHUNK, template <class> class THashPolicy>
-class BSTStaticHashMap : public BSTHashMap<TLookup, TStored, BSTStaticHashMapBase<TLookup, TStored, CHUNK, THashPolicy>::ScatterTableType>
+class BSTStaticHashMap : public BSTHashMap<TLookup, TStored, BSTStaticHashMapBase<TLookup, TStored, CHUNK, THashPolicy>::template ScatterTableType>
 {
 };
 

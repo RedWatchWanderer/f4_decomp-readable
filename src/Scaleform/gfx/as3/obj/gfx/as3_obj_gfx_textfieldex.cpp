@@ -13882,7 +13882,7 @@ void Scaleform_GFx_TextField_ClearImageSubstitutor(uint64_t arg1)
 
 // @f4 0x1424125d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_Clone {
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void);
+void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 void Scaleform_GFx_AS3_Instances_fl_events_Event_Clone(uint64_t, uint64_t);
 
 int64_t * Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_Clone(int64_t arg1,int64_t *arg2)
@@ -13909,7 +13909,7 @@ int64_t * Scaleform_GFx_AS3_Instances_fl_gfx_FocusEventEx_Clone(int64_t arg1,int
       else {
         if ((*(uint32_t *)(value4 + 0x20) & 0x3fffff) != 0) {
           *(uint32_t *)(value4 + 0x20) = *(uint32_t *)(value4 + 0x20) - 1;
-          Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal();
+          Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value4);
         }
       }
     }

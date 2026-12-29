@@ -466,7 +466,7 @@ public:
 };
 
 // src: PC_PDB_2019, graph list element and event sink type.
-class BShkbAnimationGraph;
+class BShkbAnimationGraph { public: virtual ~BShkbAnimationGraph(); unsigned int uiRefCount; };   // the count at 8, as this function counts it
 struct BSAnimationGraphEvent;
 
 // src: PC_PDB_2019, the event queue stores pairs of fixed strings.

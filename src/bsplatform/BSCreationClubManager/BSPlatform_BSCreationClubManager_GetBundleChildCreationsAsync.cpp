@@ -91,7 +91,16 @@ namespace std
     // the conversion of the game's functor: stores it through the game's allocator helper
     template <>
     template <>
-    inline void function<void (BSPlatform::BNetResult, unsigned __int64, BSTArray<unsigned int, BSTArrayHeapAllocator> const&)>::_Reset<BundleChildCreationsFunctor>(BundleChildCreationsFunctor&& _Val)
+    inline
+#ifndef __clang__
+    void
+#endif
+    function<void (BSPlatform::BNetResult, unsigned __int64, BSTArray<unsigned int, BSTArrayHeapAllocator> const&)>::
+#ifdef __clang__   // _Reset is a member of the base class, which cannot be specialized through this one
+        function(BundleChildCreationsFunctor&& _Val)
+#else
+        _Reset<BundleChildCreationsFunctor>(BundleChildCreationsFunctor&& _Val)
+#endif
     {
         std::allocator<EntitlementListCallback> _Ax;
         std_Func_class_Do_alloc_lambda_f0b55f18::QDoAlloc(this, &_Val, &_Ax);

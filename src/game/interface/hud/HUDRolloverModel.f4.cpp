@@ -366,18 +366,18 @@ struct Plain {
     Plain() : has(false) {}
 };
 // The inputs of one deferred computation and the function that reads them, one template per input count.
-template <class R, R (*Body)(const void*) = 0>
+template <class R, R (*Body)(const void*) = nullptr>
 struct In0 {
     R operator()() const { return Body(this); }
 };
-template <class R, R (*Body)(const void*) = 0>
+template <class R, R (*Body)(const void*) = nullptr>
 struct In1 {
     void* a;
     In1(void* a_)
         : a(a_) {}
     R operator()() const { return Body(this); }
 };
-template <class R, R (*Body)(const void*) = 0>
+template <class R, R (*Body)(const void*) = nullptr>
 struct In2 {
     void* a;
     void* b;
@@ -385,7 +385,7 @@ struct In2 {
         : a(a_), b(b_) {}
     R operator()() const { return Body(this); }
 };
-template <class R, R (*Body)(const void*) = 0>
+template <class R, R (*Body)(const void*) = nullptr>
 struct In3 {
     void* a;
     void* b;
@@ -394,7 +394,7 @@ struct In3 {
         : a(a_), b(b_), c(c_) {}
     R operator()() const { return Body(this); }
 };
-template <class R, R (*Body)(const void*) = 0>
+template <class R, R (*Body)(const void*) = nullptr>
 struct In4 {
     void* a;
     void* b;
@@ -404,7 +404,7 @@ struct In4 {
         : a(a_), b(b_), c(c_), d(d_) {}
     R operator()() const { return Body(this); }
 };
-template <class R, R (*Body)(const void*) = 0>
+template <class R, R (*Body)(const void*) = nullptr>
 struct In5 {
     void* a;
     void* b;
@@ -415,7 +415,7 @@ struct In5 {
         : a(a_), b(b_), c(c_), d(d_), e(e_) {}
     R operator()() const { return Body(this); }
 };
-template <class R, R (*Body)(const void*) = 0>
+template <class R, R (*Body)(const void*) = nullptr>
 struct In6 {
     void* a;
     void* b;
@@ -427,7 +427,7 @@ struct In6 {
         : a(a_), b(b_), c(c_), d(d_), e(e_), f(f_) {}
     R operator()() const { return Body(this); }
 };
-template <class R, R (*Body)(const void*) = 0>
+template <class R, R (*Body)(const void*) = nullptr>
 struct In7 {
     void* a;
     void* b;
@@ -440,7 +440,7 @@ struct In7 {
         : a(a_), b(b_), c(c_), d(d_), e(e_), f(f_), g(g_) {}
     R operator()() const { return Body(this); }
 };
-template <class R, R (*Body)(const void*) = 0>
+template <class R, R (*Body)(const void*) = nullptr>
 struct In8 {
     void* a;
     void* b;
@@ -454,7 +454,7 @@ struct In8 {
         : a(a_), b(b_), c(c_), d(d_), e(e_), f(f_), g(g_), h(h_) {}
     R operator()() const { return Body(this); }
 };
-template <class R, R (*Body)(const void*) = 0>
+template <class R, R (*Body)(const void*) = nullptr>
 struct In9 {
     void* a;
     void* b;
@@ -469,7 +469,7 @@ struct In9 {
         : a(a_), b(b_), c(c_), d(d_), e(e_), f(f_), g(g_), h(h_), i(i_) {}
     R operator()() const { return Body(this); }
 };
-template <class R, R (*Body)(const void*) = 0>
+template <class R, R (*Body)(const void*) = nullptr>
 struct In10 {
     void* a;
     void* b;
@@ -485,7 +485,7 @@ struct In10 {
         : a(a_), b(b_), c(c_), d(d_), e(e_), f(f_), g(g_), h(h_), i(i_), j(j_) {}
     R operator()() const { return Body(this); }
 };
-template <class R, R (*Body)(const void*) = 0>
+template <class R, R (*Body)(const void*) = nullptr>
 struct In11 {
     void* a;
     void* b;

@@ -596,7 +596,7 @@ namespace Scaleform { namespace Render { namespace D3D1x {
 class VertexBuffer;
 class IndexBuffer;
 template<class Buffer>
-class MeshBufferSetImpl : public MeshBufferSet
+class MeshBufferSetImpl
 {
 };
 class MeshCache : public Render::MeshCache

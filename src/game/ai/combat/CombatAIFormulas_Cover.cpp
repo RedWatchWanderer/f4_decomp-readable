@@ -156,17 +156,17 @@ void CombatAIFormulas::CalcCoverRanges(Actor* apActor, const NiPoint3& arTargetL
 // @f4 0x14123ccd0
 namespace ns_CombatAIFormulas_CalcCoverSearchDistance {
 uint64_t Actor_GetCombatStyle();
-uint64_t CombatAIFormulas_Interpolate(float, float, float);
+float CombatAIFormulas_Interpolate(float, float, float);
 
 extern float fCombatCoverSearchDistanceMax_uValue_str;
 extern float fCombatCoverSearchDistanceMin_uValue_str;
 
-uint64_t CombatAIFormulas_CalcCoverSearchDistance()
+float CombatAIFormulas_CalcCoverSearchDistance()
 {
     const uint64_t callResult41 = Actor_GetCombatStyle();
     const float value121 = *reinterpret_cast<const float*>(callResult41 + 0xbc);
     if (!(value121 > _mm_cvtss_f32(_mm_setzero_ps()))) {
-        return callResult41;
+        return 0.0f;
     } else {
         const float value251 = fCombatCoverSearchDistanceMax_uValue_str;
         const float value331 = fCombatCoverSearchDistanceMin_uValue_str;

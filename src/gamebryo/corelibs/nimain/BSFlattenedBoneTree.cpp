@@ -1421,9 +1421,9 @@ template <> class NiPointer<NiAVObject> {
 };
 
 class NiNode : public NiAVObject {};
-template <> class NiPointer<NiNode> {
+template <> class NiPointer<ns_BSFlattenedBoneTree_lambda_0a73bcf7_operator_call::NiNode> {
   public:
-    NiNode *m_pObject;
+    ns_BSFlattenedBoneTree_lambda_0a73bcf7_operator_call::NiNode *m_pObject;
 };
 
 class BSFlattenedBoneTree : public NiNode {

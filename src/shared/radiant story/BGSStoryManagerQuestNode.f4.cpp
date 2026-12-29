@@ -141,7 +141,7 @@ public:
 // A branch, quest or event node.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BGSStoryManagerNodeBase : public BGSStoryManagerTreeForm {
 public:
-    BGSStoryManagerNodeBase() { InitializeData(); }
+    BGSStoryManagerNodeBase() { BGSStoryManagerNodeBase::InitializeData(); }
     virtual ~BGSStoryManagerNodeBase();
     // src: PC_PDB_2019 (bound name)
     virtual void InitializeData();

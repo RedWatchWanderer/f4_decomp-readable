@@ -1419,7 +1419,7 @@ void TESWorldSpace::ClearPortalGraph()
             RefHandle href;
             NiPointer<BSMultiBoundNode> spNode;
             iter.Get(href, spNode);
-            __forceinline MultiboundEntryAdvance(iter.pCurrent, limit)();
+            MultiboundEntryAdvance(iter.pCurrent, limit)();
 
             NiPointer<TESObjectREFR> spref;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(href, spref);

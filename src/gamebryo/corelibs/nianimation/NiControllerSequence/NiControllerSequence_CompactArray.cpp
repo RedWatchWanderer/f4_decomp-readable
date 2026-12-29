@@ -128,8 +128,7 @@ public:
 
     class IDTag {
     public:
-        IDTag(const BSFixedString& kAVObjectName = 0, const BSFixedString& kPropertyType = 0, const BSFixedString& kCtlrType = 0,
-            const BSFixedString& kCtlrID = 0, const BSFixedString& kInterpolatorID = 0);
+        IDTag();   // the game calls the closure that gives all five strings their default
 
         static void* operator new[](size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
         static void operator delete[](void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }

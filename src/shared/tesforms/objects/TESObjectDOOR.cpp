@@ -1619,10 +1619,10 @@ bool TESObjectDOOR::RandomlyTeleportsTo(TESForm* apSpace)
     {
         switch (GetFormType(apSpace))
         {
-        case FORM_TYPE_CELL:
+        case 0x3F:   // FORM_TYPE_CELL
             if (!static_cast<TESObjectCELL*>(apSpace)->IsInterior())
                 break;
-        case FORM_TYPE_WORLDSPACE:
+        case 0x4A:   // FORM_TYPE_WORLDSPACE
             bResult = FindIndexOf(RandomTeleports, apSpace) != 0xFFFFFFFF;
             break;
         }

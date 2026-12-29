@@ -8766,7 +8766,7 @@ namespace Scaleform { namespace GFx
 
 // @f4 0x1421e99b0
 namespace ns_Scaleform_GFx_DisplayObject_SetOriginalName {
-extern void Scaleform_GFx_ASStringNode_ReleaseNode(void);
+extern void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 extern uint64_t Scaleform_GFx_DisplayObject_CreateCharacterHandle(uint64_t);
 extern void Scaleform_GFx_DisplayObject_SetName(void);
 
@@ -8784,10 +8784,11 @@ void Scaleform_GFx_DisplayObject_SetOriginalName(int64_t argument1,int64_t *argu
   value2 = *argument2;
   value1 = (int *)(value2 + 0x18);
   *value1 = *value1 + 1;
-  value1 = (int *)(*(int64_t *)(value3 + 0x20) + 0x18);
+  int64_t last = *(int64_t *)(value3 + 0x20);
+  value1 = (int *)(last + 0x18);
   *value1 = *value1 + -1;
   if (*value1 == 0) {
-    Scaleform_GFx_ASStringNode_ReleaseNode();
+    Scaleform_GFx_ASStringNode_ReleaseNode((void *)last);
   }
   *(int64_t *)(value3 + 0x20) = value2;
   return;

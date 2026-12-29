@@ -1180,7 +1180,7 @@ inline SlotGroup* GetGroup(SlotOwner* owner, int32_t slot) {
     return reinterpret_cast<SlotGroup**>(reinterpret_cast<char*>(owner) + 0x698)[slot];
 }
 
-void TESRace_RemoveDefaultHeadPart(SlotOwner* owner, int32_t slot);
+void TESRace_RemoveDefaultHeadPart(SlotOwner* owner, int32_t slot, Slotted* item);
 bool TESRace_AddDefaultHeadPartSimple(SlotOwner* owner, int32_t slot, Slotted* item);
 
 // Clears slot first when item's type is selected and the slot already holds an item of that type, then equips.
@@ -1199,7 +1199,7 @@ bool TESRace_AddDefaultHeadPart(SlotOwner* owner, int32_t slot, Slotted* item) {
                 }
             }
             if (found) {
-                TESRace_RemoveDefaultHeadPart(owner, slot);
+                TESRace_RemoveDefaultHeadPart(owner, slot, found);
             }
         }
     }

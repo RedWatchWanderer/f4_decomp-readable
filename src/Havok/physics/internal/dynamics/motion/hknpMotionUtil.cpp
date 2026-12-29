@@ -544,7 +544,7 @@ public:
 		angVelLocal.setW(one);
 
 		hkMxQuaternionf<M> orientation;
-		orientation.gather<sizeof(hknpMotion)>(&motionsInOut[0]->m_orientation);
+		orientation.template gather<sizeof(hknpMotion)>(&motionsInOut[0]->m_orientation);
 		orientation.setMulQ(orientation, static_cast<const hkMxQuaternionf<M>&>(angVelLocal));
 		// Q14: per-lane normalize keeps the /GS- register schedule matching the game.
 		for (int i = 0; i < M; ++i)
@@ -556,7 +556,7 @@ public:
 		hkMxSinglef<M> dt(deltaTime);
 		massCenterOut.addMul(linVel, dt);
 
-		orientation.scatter<sizeof(hknpMotion)>(&motionsInOut[0]->m_orientation);
+		orientation.template scatter<sizeof(hknpMotion)>(&motionsInOut[0]->m_orientation);
 		massCenterOut.store(motionsInOut[0]->m_centerOfMassAndMassFactor.getComponentAddress<0>());
 	}
 };
@@ -1065,7 +1065,7 @@ public:
 	hkMxQuaternion<1> worldQmotion;
 	hkMxVector<1> centerShift;
 
-	hknpInternalMotionUtilFunctions::calcMxAngDeltaU8<1>(solverInfo, angularTravel, &bodies[0], &angDeltaU8, &deltaDist);
+	hknpInternalMotionUtilFunctions::calcMxAngDeltaU8<1>(solverInfo, angularTravel, (const hknpBody* const*)&bodies[0], &angDeltaU8, &deltaDist);
 
 	velSqrdMx.setDot<3>(linVel, linVel);
 	velSqrd.setZero(); velSqrdMx.storePacked(velSqrd);

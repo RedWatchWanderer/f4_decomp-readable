@@ -2048,10 +2048,17 @@ void* CombatBehaviorTreeConditionalNode__Describe(void* owner, const char* text,
     FormatTextBuffer(label, sizeof(label), "ConditionalNode - %s", text);
 
     auto* typedNode = reinterpret_cast<CombatBehaviorTreeConditionalNode*>(node);
+#ifdef __clang__
     BSFixedString name(label);
     BSFixedString_operator_assign_2(&typedNode->name, name);
 
     BSFixedString_dtor(&name);
+#else
+    BSFixedString_operator_assign_2(&typedNode->name, BSFixedString(label));
+
+    // The temporary string built above is released; it occupies the slot just past the label.
+    BSFixedString_dtor(reinterpret_cast<BSFixedString*>(label + 0x120));
+#endif
 
     CombatBehaviorTreeNode_AddChild(node, argument);
     CombatBehaviorTree_AddNode(owner, text, argument);

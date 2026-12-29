@@ -20,12 +20,12 @@ public:
 
 class hkReferencedObject : public hkBaseObject {
 public:
-    mutable union {
+    union {
         struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
+            mutable uint16_t m_referenceCount;
+            mutable uint16_t m_memSizeAndFlags;
         };
-        long m_memSizeAndRefCount;
+        mutable long m_memSizeAndRefCount;
     };
 
     static void removeReferences(const hkReferencedObject* const* objects, int numObjects, int pointerStriding);

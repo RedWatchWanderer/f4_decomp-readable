@@ -6305,6 +6305,7 @@ public:
 class RefCountVImpl {
 public:
     virtual ~RefCountVImpl();
+    void AddRef();
     void Release();
 };
 
@@ -9873,6 +9874,9 @@ class   MovieDefImpl;
 class   ASMovieRootBase;
 class State :  public RefCountBase<State, Stat_Default_Mem>
 {
+public:
+    void AddRef();
+private:
 public:
     enum StateType
     {

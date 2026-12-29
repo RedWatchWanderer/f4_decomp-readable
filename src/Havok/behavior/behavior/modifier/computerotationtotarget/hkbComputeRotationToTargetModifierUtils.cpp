@@ -53,7 +53,11 @@ void hkbComputeRotationToTargetModifierUtils::modifyInternal(hkbComputeRotationT
         mod.m_localAxisOfRotation.normalize<3>();
         rotation.m_vec = mod.m_localAxisOfRotation;
       }
+#ifdef __clang__
+      if (mod.m_resultIsDelta) {
+#else
       if (mod.m_resultIsDelta != nullptr) {
+#endif
         mod.m_rotationOut = rotation;
       } else {
         auto t1 = mod.m_currentRotation;

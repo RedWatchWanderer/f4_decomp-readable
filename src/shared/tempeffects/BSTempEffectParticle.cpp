@@ -820,6 +820,7 @@ public:
 class NiTransform
 {
 public:
+    NiTransform(const NiTransform& a) : m_Rotate(a.m_Rotate) { _mm_storeu_ps(packed, _mm_loadu_ps(a.packed)); }
     NiMatrix3 m_Rotate;
     union
     {

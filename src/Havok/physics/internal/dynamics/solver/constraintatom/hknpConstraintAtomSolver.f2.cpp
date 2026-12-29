@@ -138,7 +138,7 @@ static_assert(offsetof(ExportAccumulators,m_initialized)==0xc0,"cache flag");
 // ExportAccumulators::use reads solver info and the integration factor.
 void ExportAccumulators_use(ExportAccumulators*, const hknpSolverInfo*, const hkSimdFloat32*);
 
-static inline void writeZero(unsigned char*& runtime, int stride, const float*& rhs)
+static inline void writeZero(unsigned char* __restrict& runtime, int stride, const float* __restrict& rhs)
 {
     SolverResult* result = reinterpret_cast<SolverResult*>(runtime);
     hkSimdFloat32 zero = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
@@ -147,7 +147,7 @@ static inline void writeZero(unsigned char*& runtime, int stride, const float*& 
     runtime += stride;
     rhs++;
 }
-static inline void writeThree(unsigned char*& runtime, int stride, const float*& rhs)
+static inline void writeThree(unsigned char* __restrict& runtime, int stride, const float* __restrict& rhs)
 {
     hkVector4f impulses; impulses.load<3>(rhs);
     impulses.zeroComponent<3>();

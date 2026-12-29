@@ -22683,7 +22683,7 @@
 "?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcChargeDistance@@YAMMMM@Z":"0x14123ba30",
 "?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcCircleChance@@YAMMMM@Z":"0x14123ba30",
 "?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcCircleDistantChance@@YAMMMM@Z":"0x14123ba30",
-"?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcCoverSearchDistance@@YA_KMMM@Z":"0x14123ba30",
+"?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcCoverSearchDistance@@YAMMMM@Z":"0x14123ba30",
 "?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcFlankDistance@@YAMMMM@Z":"0x14123ba30",
 "?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcStalkTime@@YAMMMM@Z":"0x14123ba30",
 "?CombatAIFormulas_Interpolate_3@ns_CombatAIFormulas_CalcCoverAttackTime@@YAMMMMM@Z":"0x14123ba90",
@@ -23385,7 +23385,7 @@
 },
 {
 "address":"0x14123ccd0",
-"symbol":"?CombatAIFormulas_CalcCoverSearchDistance@ns_CombatAIFormulas_CalcCoverSearchDistance@@YA_KXZ",
+"symbol":"?CombatAIFormulas_CalcCoverSearchDistance@ns_CombatAIFormulas_CalcCoverSearchDistance@@YAMXZ",
 "size":58
 },
 {
@@ -23811,7 +23811,7 @@
 "?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcChargeDistance@@YAMMMM@Z":"0x14123ba30",
 "?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcCircleChance@@YAMMMM@Z":"0x14123ba30",
 "?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcCircleDistantChance@@YAMMMM@Z":"0x14123ba30",
-"?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcCoverSearchDistance@@YA_KMMM@Z":"0x14123ba30",
+"?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcCoverSearchDistance@@YAMMMM@Z":"0x14123ba30",
 "?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcDiveBombChance@@YAMMMM@Z":"0x14123ba30",
 "?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcFlankDistance@@YAMMMM@Z":"0x14123ba30",
 "?CombatAIFormulas_Interpolate@ns_CombatAIFormulas_CalcFlyingAttackChance@@YAMMMM@Z":"0x14123ba30",

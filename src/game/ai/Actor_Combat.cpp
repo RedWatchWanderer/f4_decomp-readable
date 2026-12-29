@@ -1969,7 +1969,7 @@ namespace ns_Actor_GetArmorRating {
 // The object at +0x58: its second virtual function receives one pointer.
 struct Receiver {
     virtual void unk00();
-    virtual void unk08(void* value);
+    virtual float unk08(void* value);
 };
 
 struct Owner {
@@ -1990,10 +1990,10 @@ struct Owner {
 char* BSTSingletonImplicit_ActorValue_QInstance(Owner* self);
 
 // Actor_GetArmorRating: passes the pointer at +0xa8 of a looked-up object to the receiver.  src: reasoned name (placeholder kept)
-void Actor_GetArmorRating(Owner* self)
+float Actor_GetArmorRating(Owner* self)
 {
     char* source = BSTSingletonImplicit_ActorValue_QInstance(self);
-    self->receiver.unk08(*(void**)(source + 0xa8));
+    return self->receiver.unk08(*(void**)(source + 0xa8));
 }
 }   // namespace ns_Actor_GetArmorRating
 
@@ -7837,7 +7837,7 @@ struct Source
     Record* record;
 };
 
-extern "C" void StopActorAttack_Actor_Combat(void* target, uint32_t index);
+extern "C" void StopActorAttack_Actor_Combat(void* target, uint32_t index, uint32_t state);
 
 uint32_t Actor_Combat_lambda_8b7375a5_operator_call(Outer* outer, Source* source)
 {
@@ -7847,7 +7847,7 @@ uint32_t Actor_Combat_lambda_8b7375a5_operator_call(Outer* outer, Source* source
     int enabled = (holder->flag != 0 || value - 1 <= 5) ? 1 : 0;
     holder->flag = (uint8_t)enabled;
     if (value != 0)
-        StopActorAttack_Actor_Combat(*outer->target, source->index);
+        StopActorAttack_Actor_Combat(*outer->target, source->index, value);
     return 1;
 }
 }   // namespace ns_Actor_Combat_lambda_8b7375a5_operator_call
@@ -8062,7 +8062,7 @@ struct Item
 };
 
 struct Target;
-void StopActorAttack_Actor_Combat(Target* target, uint32_t id);
+void StopActorAttack_Actor_Combat(Target* target, uint32_t id, uint32_t state);
 
 struct Captures
 {
@@ -8084,7 +8084,7 @@ int Visitor::Actor_Combat_lambda_26e7295b_operator_call(Item* item)
     bool* found = c->found;
     *found = *found || (type - 1) <= 5;
     if (type)
-        StopActorAttack_Actor_Combat(*c->target, item->id);
+        StopActorAttack_Actor_Combat(*c->target, item->id, type);
     return true;
 }
 }   // namespace ns_Actor_Combat_lambda_26e7295b_operator_call

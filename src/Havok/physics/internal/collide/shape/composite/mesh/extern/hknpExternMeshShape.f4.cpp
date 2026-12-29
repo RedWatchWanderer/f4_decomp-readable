@@ -65,17 +65,17 @@ public:
 class hkTimeBlock
 {
 public:
-    __forceinline hkTimeBlock(hkMonitorStream*& stream) : m_stream(stream) {}
+    __forceinline hkTimeBlock(hkMonitorStream* __restrict& stream) : m_stream(stream) {}
     __forceinline ~hkTimeBlock() { m_stream->addTimer("Et"); }
 
-    hkMonitorStream*& m_stream;
+    hkMonitorStream* __restrict& m_stream;
 };
 
 // Q14: the Prepare block keeps its own copy of the stream pointer (taken by const reference)
 class hkTimeBlockCopy
 {
 public:
-    __forceinline hkTimeBlockCopy(hkMonitorStream* const& stream) : m_stream(stream) {}
+    __forceinline hkTimeBlockCopy(hkMonitorStream* __restrict const& stream) : m_stream(stream) {}
     __forceinline ~hkTimeBlockCopy() { m_stream->addTimer("Et"); }
 
     hkMonitorStream* m_stream;

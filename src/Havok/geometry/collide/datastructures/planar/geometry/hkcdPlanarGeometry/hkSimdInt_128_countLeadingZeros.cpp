@@ -42,7 +42,7 @@ template <> class hkSimdInt<128>
 {
 public:
     __m128i m_quad;
-    template <int I> inline uint64_t getDoubleWord() const { return (uint64_t)m_quad.m128i_i64[I]; }
+    template <int I> inline uint64_t getDoubleWord() const { return ((const uint64_t*)&m_quad)[I]; }
     int countLeadingZeros() const;
 };
 

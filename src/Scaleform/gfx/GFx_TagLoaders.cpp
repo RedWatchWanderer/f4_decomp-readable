@@ -3096,7 +3096,7 @@ ImportData::ImportData()
 
 // @f4 0x142134070
 namespace ns_Scaleform_GFx_ResourceHandle_ctor_GFx_TagLoaders {
-extern void Scaleform_GFx_Resource_AddRef(void);
+extern void Scaleform_GFx_Resource_AddRef(void*);
 
 int * Scaleform_GFx_ResourceHandle_ctor_GFx_TagLoaders(int *argument1,int *argument2)
 {
@@ -3108,7 +3108,7 @@ int * Scaleform_GFx_ResourceHandle_ctor_GFx_TagLoaders(int *argument1,int *argum
   value2 = *(int64_t *)(argument2 + 2);
   *(int64_t *)(argument1 + 2) = value2;
   if ((value1 == 0) && (value2 != 0)) {
-    Scaleform_GFx_Resource_AddRef();
+    Scaleform_GFx_Resource_AddRef((void*)value2);
   }
   return argument1;
 }

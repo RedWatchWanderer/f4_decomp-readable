@@ -1493,7 +1493,11 @@ bool VirtualMachine::LoadObjectTable(
 
         for (auto& msg : messagesToKeepA) {
             if (!QueueFunctionCall(msg.pStack.get(), msg.pFuncQuery)) {
+#ifdef __clang__
+                PostErrorToLogger<const char*>("Unable to restore a function call request - an object may fail to be initialized", ErrorLogger::ERR_ERROR);
+#else
                 PostErrorToLogger("Unable to restore a function call request - an object may fail to be initialized", ErrorLogger::ERR_ERROR);
+#endif
                 arbDataValid = false;
             }
         }

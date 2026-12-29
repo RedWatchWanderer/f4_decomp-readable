@@ -110525,7 +110525,7 @@
 },
 {
 "address":"0x140dff8d0",
-"symbol":"?Actor_GetArmorRating@ns_Actor_GetArmorRating@@YAXPEAUOwner@1@@Z",
+"symbol":"?Actor_GetArmorRating@ns_Actor_GetArmorRating@@YAMPEAUOwner@1@@Z",
 "size":38
 },
 {
@@ -112320,7 +112320,7 @@
 "?StartCombatSpinLock_uiLockCount@ns_init_StartCombatSpinLock@@3HA":"0x145ac702c",
 "?StartDeferredKill@AIProcess@ns_Actor_StartKillMove@@QEAAX_N@Z":"0x140e79b40",
 "?StopActorAttack_Actor_Combat@ns_Actor_Combat_lambda_193bef10_operator_call@@YAX_KII@Z":"0x140e08900",
-"?StopActorAttack_Actor_Combat@ns_Actor_Combat_lambda_26e7295b_operator_call@@YAXPEAUTarget@1@I@Z":"0x140e08900",
+"?StopActorAttack_Actor_Combat@ns_Actor_Combat_lambda_26e7295b_operator_call@@YAXPEAUTarget@1@II@Z":"0x140e08900",
 "?StopActorAttack_Actor_Combat@ns_Actor_StopAttack@@YAXPEAVActor@1@VBGSEquipIndex@1@W4ATTACK_STATE_ENUM@1@@Z":"0x140e08900",
 "?StopActorAttack_Actor_Combat@ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b467c6d8@@YAXPEAUActionTarget@1@II@Z":"0x140e08900",
 "?SubgraphIdentifier_ctor_BSSubGraphDataTypes@ns_Actor_GetAttackArray@@YA?AUEquipmentSelection@1@XZ":"0x1414a5bd0",
@@ -142224,7 +142224,7 @@
 "?BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState@ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_High@@3PAEA":"0x1458cd150",
 "?BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState@ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_MiddleHigh@@3DA":"0x1458cd150",
 "?BSAnimationGraphManager_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor@ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_RestoreOriginalMassInRagdollFunctor@@YAXPEAVResult@1@PEAX@Z":"0x140e8a010",
-"?BSBitFieldHeapAllocator_Allocate@ns_BSBitField_BSBitFieldHeapAllocator_ctor_bool@@YAXPEAUBitArray@1@@Z":"0x1407cb820",
+"?BSBitFieldHeapAllocator_Allocate@ns_BSBitField_BSBitFieldHeapAllocator_ctor_bool@@YAXPEAUBitArray@1@I@Z":"0x1407cb820",
 "?BSClothExtraData_ExtraDataStr@ns_BSVisit_TraverseScenegraphAVObjects_lambda_c0f2f1cc@@3VBSFixedString@@B":"0x146544208",
 "?BSDoorHavokController_ListCritSection@ns_atexit_BSDoorHavokController_ListCritSection@@3U_RTL_CRITICAL_SECTION@1@A":"0x145ac7a78",
 "?BSDoorHavokController_ListCritSection@ns_init_BSDoorHavokController_ListCritSection@@3PAEA":"0x145ac7a78",

@@ -1021,7 +1021,12 @@ class BSGeometry;
 // BSVisit::TraverseScenegraphGeometries<lambda>
 template <class F>
 struct BSVisit_TraverseScenegraphGeometries_lambda_a13b353f_ {
-    static BSVisitControl Call(NiAVObject* apAVObject, const F& visitor);
+    static BSVisitControl Call(NiAVObject* apAVObject, const F& visitor)
+#ifdef __clang__   // the only visitor does nothing
+    { return BSVC_CONTINUE; }
+#else
+    ;
+#endif
 };
 
 template <class F>

@@ -3277,10 +3277,10 @@ int TESObjectWEAP_GetDamagePerSecond(StandInOwner* owner, StandInArg* arg) {
 
 // @f4 0x14034cdd0
 namespace ns_TESObjectWEAP_GetSoundLevelValue {
-extern float AiFormulas_GetSoundLevelValue(uint32_t mode, float value);
+extern int AiFormulas_GetSoundLevelValue(uint32_t mode, float value);
 // src: reasoned — evaluates mode and scalar parameters from instance or base
 // data.
-float EvaluateInstanceOrBaseScalar(const void *owner, const void *instance) {
+int EvaluateInstanceOrBaseScalar(const void *owner, const void *instance) {
   if (instance) {
     const uint8_t *data = static_cast<const uint8_t *>(instance);
     return AiFormulas_GetSoundLevelValue(*reinterpret_cast<const uint32_t *>(data + 0x114),

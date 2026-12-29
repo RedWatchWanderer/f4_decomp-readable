@@ -996,7 +996,11 @@ static inline NiMatrix3 product(const NiMatrix3& left, const NiMatrix3& right)
 {
     NiMatrix3 result;
     const AxisValue xAxis = _mm_load_ps(left.m_pEntry[0].m_pt);
+#ifdef __clang__
+    const AxisValue yAxis = _mm_load_ps(left.m_pEntry[1].m_pt);
+#else
     const __m128 yAxis = _mm_load_ps(left.m_pEntry[1].m_pt);
+#endif
     const AxisValue zAxis = _mm_load_ps(left.m_pEntry[2].m_pt);
     const AxisValue first = _mm_load_ps(right.m_pEntry[0].m_pt);
     const AxisValue second = _mm_load_ps(right.m_pEntry[1].m_pt);

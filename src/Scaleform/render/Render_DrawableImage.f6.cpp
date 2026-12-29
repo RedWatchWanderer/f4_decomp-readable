@@ -1131,7 +1131,7 @@ class RefCountBaseStatImpl : public Base
 {
 public:
     void* operator new(UPInt sz);
-    void  operator delete(void* p);
+    void operator delete(void* p);
 };
 template<class C, int Stat>
 class RefCountBase : public RefCountBaseStatImpl<RefCountImpl, Stat> { };
@@ -1658,6 +1658,7 @@ class MeshProvider_RCImpl : public RefCountBase<MeshProvider_RCImpl, Stat_Defaul
     public MeshProvider
 {
 public:
+    virtual void AddRef() ;
     virtual void Release() ;
 };
 class MeshKeyManager;

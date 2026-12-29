@@ -400,9 +400,9 @@ template <class TManager>
 class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR>
 {
 public:
-    BSPointerHandleSmartPointer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& ahHandle)
+    BSPointerHandleSmartPointer(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& ahHandle)
     {
-        TManager::GetSmartPointer(ahHandle, *this);
+        TManager::GetSmartPointer(const_cast<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >&>(ahHandle), *this);
     }
 };
 

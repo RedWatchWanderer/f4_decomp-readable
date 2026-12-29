@@ -137,13 +137,13 @@ struct LogContext
     uint32_t unknown000;
 };
 
-StreamLog* Scaleform_GFx_Stream_GetLog();
+StreamLog* Scaleform_GFx_Stream_GetLog(StreamLog* object);
 
 void Scaleform_GFx_LogBase_Scaleform_GFx_Stream_LogWarning(StreamLog* object, const char* format, ...)
 {
     va_list args;
     va_start(args, format);
-    StreamLog* logger = Scaleform_GFx_Stream_GetLog();
+    StreamLog* logger = Scaleform_GFx_Stream_GetLog(object);
     if (logger != NULL)
     {
         LogContext context;

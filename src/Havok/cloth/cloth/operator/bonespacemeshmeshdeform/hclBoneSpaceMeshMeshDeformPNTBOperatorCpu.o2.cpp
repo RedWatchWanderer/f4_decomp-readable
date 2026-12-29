@@ -196,7 +196,7 @@ struct TimerBuffer
 
 static __forceinline void timer_begin(TimerBuffer* __restrict tls, const char* name)
 {
-    TimerEntry*& current = tls->m_current;
+    TimerEntry* __restrict& current = tls->m_current;
     if (current < tls->m_end)
     {
         current->m_name = name;

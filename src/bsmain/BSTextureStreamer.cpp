@@ -4011,7 +4011,7 @@ struct TextureHeaderDesc {
     uint64_t uiHeaderWords[16];
 };
 struct TextureRequest {
-    TextureRequest(uint32_t auiDefault = 0);
+    TextureRequest();   // the game calls the closure that passes true for abQueueAllocated
 
     TextureHeaderDesc Desc;
     uint32_t uiUncompressedSizesA[4];

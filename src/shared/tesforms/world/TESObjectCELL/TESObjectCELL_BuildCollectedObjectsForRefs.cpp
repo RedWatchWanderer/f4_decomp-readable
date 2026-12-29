@@ -188,6 +188,8 @@ typedef BSTScatterTableBase<BSTScatterTableTraits<
         NiNode*, TESObjectREFR*, BSTScatterTableDefaultKVStorage> >,
     8> >
     PortalGraphRefTable;
+template <>
+inline PortalGraphRefTable::~BSTScatterTableBase();
 
 struct PortalGraphRefMap {
     void* policy;

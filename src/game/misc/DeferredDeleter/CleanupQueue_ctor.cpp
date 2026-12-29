@@ -112,6 +112,7 @@ struct BSTSingletonSDM
 
 // The shared symbol map names the process policy base constructor with the policy at global scope.
 struct TempEffectQueuePolicy;
+typedef TempEffectQueuePolicy GlobalTempEffectQueuePolicy;   // the unnamed namespace below has its own
 
 template <class POLICY>
 class __declspec(align(128)) ProcessQueuePolicyBase
@@ -130,7 +131,7 @@ namespace
     };
 
     template <class POLICY>
-    class TempEffectProcessPolicy : public ProcessQueuePolicyBase< ::TempEffectQueuePolicy>
+    class TempEffectProcessPolicy : public ProcessQueuePolicyBase<GlobalTempEffectQueuePolicy>
     {
     public:
         TempEffectProcessPolicy() {}

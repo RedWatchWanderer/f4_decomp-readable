@@ -1964,7 +1964,7 @@ namespace ns_ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_scalar_deleting_dto
 // runs the IFormFactory destructor and frees the object on the engine heap when asked.
 // src: RTTI (??_7?$ConcreteFormFactory@VBGSEquipSlot@@$0HM@@@6B@)
 
-enum ENUM_FORM_ID {};
+enum ENUM_FORM_ID : int {};
 
 class BGSEquipSlot;
 

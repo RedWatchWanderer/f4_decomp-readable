@@ -769,7 +769,7 @@ TESWorldSpace::~TESWorldSpace()
         delete terrainManager;
         terrainManager = 0;
     }
-    ClearData();
+    TESWorldSpace::ClearData();
     ClearCellMap();
     delete unk070;
     unk070 = 0;

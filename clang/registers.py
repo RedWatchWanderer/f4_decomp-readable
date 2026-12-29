@@ -10,7 +10,7 @@ what they hold at each call, and which results are read. No copy of the game is 
 registers.json: "needs": {function: {position: bytes}}, "calls": {caller: {function: {position: value}}}, "results": {function: value}. A position is that of an argument, 0 to 3 in
 registers and from 4 on the stack, with f for a floating-point register. A value is ["in", position], ["const", n], ["at", address], ["add", value, n], ["load", value, bytes],
 ["zext" or "sext" or "trunc", value, bytes], ["result", [functions]], "any" (nothing in particular), or null when it can't be said."""
-import argparse, collections, json, os, pickle, re, struct, subprocess, sys, tempfile, time
+import argparse, collections, json, os, pickle, re, shutil, struct, subprocess, sys, tempfile, time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 import iced_x86 as I
@@ -21,6 +21,9 @@ INT = {R.RCX: '0', R.RDX: '1', R.R8: '2', R.R9: '3'}; FLOAT = {R.XMM0: '0f', R.X
 VOLATILE = [*INT, R.RAX, R.R10, R.R11, *(R.XMM0 + i for i in range(6))]; READ = (A.READ, A.READ_WRITE, A.COND_READ, A.READ_COND_WRITE); WRITE = (A.WRITE, A.READ_WRITE, A.COND_WRITE, A.READ_COND_WRITE)
 FOUR = {getattr(M, x + 'SS') for x in 'MOV ADD SUB MUL DIV COMI UCOMI MAX MIN SQRT'.split()} | {M.CVTTSS2SI, M.CVTSS2SI, M.CVTSS2SD}
 EIGHT = {getattr(M, x + 'SD') for x in 'MOV ADD SUB MUL DIV COMI UCOMI MAX MIN SQRT'.split()} | {M.CVTTSD2SI, M.CVTSD2SI, M.CVTSD2SS}
+MERGE = {M.CVTSI2SS, M.CVTSI2SD, M.CVTSS2SD, M.CVTSD2SS, M.SQRTSS, M.SQRTSD, M.RCPSS, M.RSQRTSS, M.MOVSS, M.MOVSD}   # these leave the upper part of the register they write as it was, which nobody looks at
+SAME = {M.XOR, M.SUB, M.XORPS, M.PXOR, M.XORPD, M.SBB, M.PCMPEQB, M.PCMPEQW, M.PCMPEQD, M.PSUBB, M.PSUBD}   # with one register twice: what it held does not matter
+NOTHING = {0x141b12e50, 0x141a02c90, 0x1402a2c30, 0x1405b4790, 0x1407296f0, 0x140aa1640, 0x14000ac90}   # read by hand: no caller uses what it finds in the register after these (a table of jumps hides that it is set again)
 EXTEND = {M.MOVZX: 'zext', M.MOVSX: 'sext', M.MOVSXD: 'sext'}
 
 
@@ -36,6 +39,7 @@ def split(e): return (e[1], e[2]) if e and e[0] == 'add' else (e, 0)
 
 
 OTHER = {0x141b029b0: 5, 0x141b016c4: 2, 0x14245fb00: 2, 0x14247a9a0: 3, 0x14247aa60: 3}   # the arguments of functions made with another compiler that are called without them
+COUNTS = {0x141b56d40: 2}   # inflate(stream, flush): its name does not say how many arguments it has, and a table of jumps hides that it sets a place on the stack
 QUIET = {}; HELPERS = {'__chkstk': [], '_alloca_probe': [], '__security_check_cookie': [R.RCX]}   # what these change, of the registers that matter
 
 
@@ -65,7 +69,7 @@ def function(at, code):
         def go(t):
             old = state.get(t)
             if old is None: state[t] = dict(st); todo.append(t); return
-            new = {k: v if st[k] == v else ('phi', t, k) for k, v in old.items() if k in st}; known = {x for s in (old, st) for x in s.get('known', ())}
+            new = {k: v if v is None or st[k] == v else ('phi', t, k) for k, v in old.items() if k in st}; new.update({k: None for k in PLACE if (k in old) != (k in st)}); known = {x for s in (old, st) for x in s.get('known', ())}
             if known: new['known'] = ('known', *sorted(x for x in known if x != 'known'))
             if new != old: state[t] = new; todo.append(t)
 
@@ -87,7 +91,7 @@ def function(at, code):
             return now
 
         def leave(ip, to, jump):
-            sp = st.get(R.RSP); held = {p: st.get(r) for r, p in PLACE.items()}
+            sp = st.get(R.RSP); held = {p: st.get(r, ()) for r, p in PLACE.items()}   # (): left over from a call, so nobody means it; None: a value that can't be said
             if sp and sp[0] == 'sp':
                 for k in range(8): held[str(4 + k)] = value(('sp', sp[1] + (0x28 if jump else 0x20) + 8 * k), 8) if jump else st.get(('sp', sp[1] + 0x20 + 8 * k))
             if to is None and (d := slot(ins[ip])) is not None: held['slot'] = ('slot', d); held['table'] = st.get(whole(ins[ip].memory_base)) if ins[ip].op0_kind == K.MEMORY else split(st[ins[ip].op0_register][1])[0]
@@ -100,13 +104,14 @@ def function(at, code):
 
         while ip in ins:
             i = ins[ip]; m = i.mnemonic; kind = i.flow_control; uses = info.info(i).used_registers(); same = i.op_count >= 2 and i.op0_kind == i.op1_kind == K.REGISTER and i.op0_register == i.op1_register
-            clear = same and m in (M.XOR, M.SUB, M.XORPS, M.PXOR); memory = next((k for k in range(i.op_count) if i.op_kind(k) == K.MEMORY), None); e = place(i) if memory is not None and m not in (M.LEA, M.NOP) else None
+            fill = m == M.OR and i.op0_kind == K.REGISTER and i.op1_kind not in (K.REGISTER, K.MEMORY) and signed(i.immediate(1)) == -1   # or r8d, -1: a short way to set it, what was there does not matter
+            clear = fill or same and m in SAME; merge = whole(i.op0_register) if m in MERGE and i.op0_kind == K.REGISTER and not (i.op1_kind == K.REGISTER and whole(i.op1_register) == whole(i.op0_register)) else None; memory = next((k for k in range(i.op_count) if i.op_kind(k) == K.MEMORY), None); e = place(i) if memory is not None and m not in (M.LEA, M.NOP) else None
             if m == M.MOV and e and memory == 0 and i.op1_kind == K.REGISTER and i.op1_register in INT and e == ('sp', 8 * int(INT[i.op1_register]) + 8) and st.get(i.op1_register) == ('in', INT[i.op1_register]):
                 reads['home' + INT[i.op1_register]] = 8   # put in its place on the stack: read only if that is, which a function with `...` does with all
             elif not clear and m not in (M.PUSH, M.NOP):
                 for u in uses:
                     r = whole(u.register); v = st.get(r)
-                    if u.access in READ and (r not in INT or kind != F.CALL): note(v, width(u.register) if r < R.XMM0 or r > R.ZMM31 else 4 if m in FOUR else 8 if m in EIGHT else 16)
+                    if u.access in READ and r != merge and (r not in INT or kind != F.CALL): note(v, width(u.register) if r < R.XMM0 or r > R.ZMM31 else 4 if m in FOUR else 8 if m in EIGHT else 16)
                 if e and e[0] == 'sp' and e[1] >= 0x28 and (memory or m in (M.CMP, M.TEST, M.ADD, M.SUB, M.INC, M.DEC, M.AND, M.OR, M.PUSH)): note(value(e, 0), min(8, I.MemorySizeExt.size(i.memory_size)))
             if kind in (F.CALL, F.INDIRECT_CALL):
                 if kind == F.CALL and i.near_branch_target in QUIET:
@@ -134,7 +139,7 @@ def function(at, code):
             else:
                 to = whole(i.op0_register) if i.op_count and i.op0_kind == K.REGISTER else None; n = width(i.op0_register) if to else 0; new = None; source = st.get(whole(i.op1_register)) if i.op_count > 1 and i.op1_kind == K.REGISTER else None; skip = False
                 immediate = i.op_count == 2 and i.op1_kind not in (K.REGISTER, K.MEMORY)
-                if clear: new = ('const', 0)
+                if clear: new = ('const', (1 << 8 * min(n, 8)) - 1) if fill else ('const', 0) if m in (M.XOR, M.SUB, M.XORPS, M.PXOR, M.XORPD, M.PSUBB, M.PSUBD) else None
                 elif m == M.PUSH:
                     sp = st.get(R.RSP); st[R.RSP] = None
                     if sp and sp[0] == 'sp': st[R.RSP] = ('sp', sp[1] - 8); st['sp', sp[1] - 8] = st.get(whole(i.op0_register)) if i.op0_kind == K.REGISTER else None
@@ -228,9 +233,45 @@ def plain(v, sites):
     return None
 
 
-def table(O, variable):
+def declared(names):
+    """{function: how many arguments its own source gives it}, for the ones whose name says it"""
+    if sys.platform == 'win32':
+        import ctypes
+        f = ctypes.WinDLL('dbghelp').UnDecorateSymbolName; f.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint32, ctypes.c_uint32]; b = ctypes.create_string_buffer(16384)
+        text = {n: b.value.decode('latin-1') for n in names.values() if n[0] == '?' and f(n.encode(), b, len(b), 0)}
+    else:
+        tool = next(filter(None, map(shutil.which, ('llvm-undname', *('llvm-undname-%d' % i for i in range(30, 13, -1))))), None)
+        if not tool: raise SystemExit('llvm-undname is needed')
+        text = dict(re.findall(r'(?m)^(\?\S*)\n(.+)$', subprocess.run([tool], input='\n'.join(n for n in names.values() if n[0] == '?') + '\n', capture_output=True, text=True).stdout))
+    out = {}; kinds = {}
+    for a, n in names.items():
+        t = text.get(n, ''); depth = 0; i = len(t)
+        m = re.search(r'\)(?:const |const|volatile |volatile| ?__ptr64)*$', t); static = t.startswith(('public: static', 'protected: static', 'private: static')); member = t.startswith(('public: ', 'protected: ', 'private: ')) and not static
+        if not m or '__cdecl' not in t or '`' in t: continue
+        parts = 1; cut = [m.start()]
+        for i in range(m.start(), -1, -1):
+            depth += (t[i] in ')>]') - (t[i] in '(<[')
+            if depth == 0: break
+            if t[i] == ',' and depth == 1: parts += 1; cut.append(i)
+        inside = t[i + 1:m.start()].strip()
+        before = t[:i]
+        while (x := re.sub(r'<[^<>]*>', '', before)) != before: before = x
+        if '...' in inside or t[i:i + 1] != '(' or '(' in before: continue   # it returns a pointer to a function
+        result, _, name = before.partition('__cdecl'); hidden = member and ' operator' in name or not re.sub(r'\b(?:public|protected|private|virtual|static|:)\W*', '', result).strip() or re.search(r'\b(?:class|struct|union) [^*&]*$', result)
+        out[a] = (0 if inside in ('void', '') else parts) + member + bool(hidden)   # one more: the place for a structure, or whether a constructor makes the virtual bases
+        cut = [i, *reversed(cut)]; types = [t[x + 1:y].strip() for x, y in zip(cut, cut[1:])]
+        kinds[a] = [None] * bool(hidden) + ['pointer'] * member + types if inside not in ('void', '') else []
+    return out, kinds
+
+
+def table(O, variable, count={}, kinds={}):
+    O = {**{t: ({str(k): 8 for k in range(n)}, {}, {}, {}) for t, n in OTHER.items() if t not in O}, **O}
     needs = {a: {p.removeprefix('home'): n for p, n in v[0].items() if p[0] != 'h' or a not in variable} for a, v in O.items()}
     for a, v in O.items(): needs[a].update({p: n for p, n in v[0].items() if p[0] != 'h'})
+    for a, n in count.items():   # This very source gave this code: what it reads beyond its own arguments is a leftover, such as a variable without a value
+        if a in needs: needs[a] = {p: b for p, b in needs[a].items() if int(p.rstrip('f')) < n}
+    for a, k in kinds.items():   # a table of jumps can hide that a register is set before it is read: what holds a pointer or a number does not come in the other kind of register
+        if a in needs: needs[a] = {p: b for p, b in needs[a].items() if int(p.rstrip('f')) >= min(len(k), 4) or (t := k[int(p.rstrip('f'))]) is None or p[-1] != 'f' or re.search(r'\b(?:float|double)$', t) or not re.search(r'[*&]$|^(?:unsigned |signed )?(?:int|char|short|long|__int64|bool)$|^pointer$|^enum ', re.sub(r'(?: ?const| ?__ptr64)+$', '', t))}
     up = collections.defaultdict(list); results = collections.defaultdict(dict); down = collections.defaultdict(set)
     for a, (_, sites, _, _) in O.items():   # a function reads what a function it passes its own arguments on to reads
         for to, held in sites.values():
@@ -248,6 +289,7 @@ def table(O, variable):
             if sites[ip][0] in O: read(sites[ip][0], kind, n)
         for to, held in sites.values():
             for p, v in held.items():
+                if (p.removesuffix('f') if p.endswith('f') else p + 'f') in needs.get(to, ()): continue   # an argument comes in one kind of register: the other one held something left over
                 if v and v[0] in ('ret', 'fret') and p in needs.get(to, ()) and sites[v[1]][0] in O: read(sites[v[1]][0], v[0], needs[to][p])
         for pair in rets.values():
             for v in pair:
@@ -265,13 +307,14 @@ def table(O, variable):
         for to, held in by.items():
             row = {}
             for p in needs[to]:
-                v = [plain(h.get(p), sites) if h.get(p) else 'any' if p in h else None for h in held]; real = [x for x in v if x != 'any']
+                v = [plain(h.get(p), sites) if h.get(p) else 'any' if h.get(p) == () or to in variable and int(p.rstrip('f')) > 3 else None for h in held]; real = [x for x in v if x != 'any']
                 row[p] = 'any' if not real else real[0] if all(x == real[0] for x in real) else None
             if row: calls.setdefault(a, {})[to] = row
     out = {}
     for a, q in results.items():
+        if a in NOTHING: continue
         r = O[a][2].values(); kind, i = ('ret', 0) if q.get('ret') else ('fret', 1); v = [x[i] for x in r]
-        if v and all(x and x[0] == kind and sites_to(O[a][1], x) for x in v): out[a] = [kind, q[kind], sorted({hex(O[a][1][x[1]][0]) for x in v})]
+        if v and all(x and x[0] == kind for x in v): out[a] = [kind, q[kind], sorted({hex(t) if (t := sites_to(O[a][1], x)) else 'through' for x in v})]   # 'through': of a call through a pointer or a table
         else: out[a] = [kind, q[kind], None]
     return needs, calls, out
 
@@ -295,7 +338,7 @@ def main():
     for u in units:
         plain = [f for f in u['functions'] if f['symbol'][0] != '?']
         if plain: text = (ROOT / u['source']).read_text(encoding='latin-1'); variable |= {int(f['address'], 16) for f in plain if re.search(r'\b%s\s*\([^(){};]*\.\.\.\s*\)' % re.escape(f['symbol']), text)}
-    needs, calls, results = table(O, variable); print('%d functions, %d s' % (len(O), time.time() - t0))
+    count, kinds = declared({int(f['address'], 16): f['symbol'] for u in units for f in u['functions']}); needs, calls, results = table(O, variable, {**count, **COUNTS}, kinds); print('%d functions, %d s' % (len(O), time.time() - t0))
     # only what Clang's code for a file lacks is worth keeping: compile everything with all there is, and see
     needs.update({x: {str(k): 8 for k in range(n)} for x, n in OTHER.items() if x not in needs}); everything = {}; row = lambda x: {p: x[p] for p in sorted(x)}
     for u in every:
@@ -313,7 +356,11 @@ def main():
         f = everything[source]; o = out[source] = dict(needs={}, calls={}, results={})
         for what, x, t in said:
             if what == 'bad': continue
-            if what == 'result': o['results'][x] = f['results'][x]; continue
+            if what == 'result':
+                if x in f['results']: o['results'][x] = f['results'][x]
+                continue
+            if what not in ('call',): continue
+            if t not in f['needs']: continue   # with --again: an older report
             o['needs'][t] = f['needs'][t]
             if x and t in f['calls'].get(x, ()): o['calls'].setdefault(x, {})[t] = f['calls'][x][t]
     Path(a.out).write_text('{\n' + ',\n'.join('%s: %s' % (json.dumps(k), json.dumps(v, separators=(',', ':'))) for k, v in out.items()) + '\n}\n'); print(len(out), 'files,', Path(a.out).stat().st_size, 'bytes,', int(time.time() - t0), 's')

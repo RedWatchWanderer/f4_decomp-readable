@@ -1521,7 +1521,7 @@ struct Manager
     uint32_t lastCounter;
 };
 
-void CompactingStore_Store_MergeFrom(Manager* manager);
+void CompactingStore_Store_MergeFrom(Manager* manager, BlockHeader* header);
 void CompactingStore_Store_TryDecommit(Manager* manager);
 
 void CompactingStore_Store_DeallocateBlock(Manager* manager, void* unused1, void* unused2, Handle* handle)
@@ -1557,7 +1557,7 @@ void CompactingStore_Store_DeallocateBlock(Manager* manager, void* unused1, void
     ++manager->freeCount;
     manager->availableBytes -= size;
     --manager->activeCount;
-    CompactingStore_Store_MergeFrom(manager);
+    CompactingStore_Store_MergeFrom(manager, header);
     CompactingStore_Store_TryDecommit(manager);
 
     handle->marker = 0xffffffff;

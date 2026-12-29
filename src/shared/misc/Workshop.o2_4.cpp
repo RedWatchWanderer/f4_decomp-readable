@@ -6640,10 +6640,10 @@ struct FormProcessingContext {
   void *target;
 };
 extern bool PowerUtils_ItemInterruptsPower(TESForm *form);
-extern void Workshop_lambda_58352a7c_operator_call(void *target, TESForm *form);
+extern bool Workshop_lambda_58352a7c_operator_call(void *target, TESForm *form);
 // src: reasoned — reuses the cached processing decision for the same form
 // identifier.
-void ProcessUncachedForm(FormProcessingContext *context, TESForm *form) {
+bool ProcessUncachedForm(FormProcessingContext *context, TESForm *form) {
   TESForm *cached = *context->cachedForm;
   bool processed;
   if (cached && cached->iFormID == form->iFormID)
@@ -6651,7 +6651,8 @@ void ProcessUncachedForm(FormProcessingContext *context, TESForm *form) {
   else
     processed = PowerUtils_ItemInterruptsPower(form);
   if (!processed)
-    Workshop_lambda_58352a7c_operator_call(context->target, form);
+    return Workshop_lambda_58352a7c_operator_call(context->target, form);
+  return processed;
 }
 }   // namespace ns_Workshop_lambda_26acf42a_operator_call
 
@@ -7546,7 +7547,7 @@ int VisitPowerLink::Workshop_lambda_8ba356db_operator_call(void* connector, int 
                     float weight = real_bf800000;
                     GridSaveArray* saveArray = *array;
                     (&scratch.itemArgument)[0] = item;
-                    BSTArray_Add_BSTTuple3(saveArray, &scratch.itemArgument, weight, 0);
+                    BSTArray_Add_BSTTuple3((void*)saveArray, (void*)&scratch.itemArgument, weight, 0);
 
                     RefObject* ref = (RefObject*)&item->handleRef;
                     long remaining = _InterlockedDecrement(&ref->refs);

@@ -113,7 +113,7 @@ public:
 
 // --- hkcdPlanarEntity / hkcdPlanarGeometry (src: Havok 2014.1.0 hkcdPlanarEntity.h, hkcdPlanarGeometry.h/.inl) ---
 class hkcdPlanarGeometryPlanesCollection;
-class hkcdPlanarEntityDebugger;
+class hkcdPlanarEntityDebugger : public hkReferencedObject {};
 class hkcdConvexCellsTree2D;
 
 class hkcdPlanarEntity : public hkReferencedObject

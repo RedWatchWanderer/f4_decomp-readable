@@ -44,7 +44,7 @@ void FadeController::BSTempEffectWeaponBlood_SetBlood(float value, bool force) {
 
 // @f4 0x140739330
 namespace ns_BSTempEffectWeaponBlood_AddBlood {
-extern "C" void BSShaderUtil_SetWeaponBloodAmount(void* self);
+extern "C" void BSShaderUtil_SetWeaponBloodAmount(void* self, float amount);
 extern "C" void BSEffectShader_SetBloodParams(float a, float b);
 extern "C" float real_3f800000;
 extern "C" float fWeaponBloodAlphaToRGBScale_uValue_str;
@@ -71,7 +71,7 @@ extern "C" void BSTempEffectWeaponBlood_AddBlood(Cls* self, float xmm1)
         v = 0.0f;
     }
     self->unk38 = v;
-    BSShaderUtil_SetWeaponBloodAmount(self->unk30);
+    BSShaderUtil_SetWeaponBloodAmount(self->unk30, v);
     BSEffectShader_SetBloodParams(fWeaponBloodFalloffThreshold_uValue_str, fWeaponBloodAlphaToRGBScale_uValue_str);
     self->unk10 = fWeaponBloodLifetime_uValue_str + self->unk20;
 }

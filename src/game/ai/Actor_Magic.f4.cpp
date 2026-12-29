@@ -2122,7 +2122,7 @@ public:
 
     BSPointerHandle<TESObjectREFR> QCommandingActor() const
     {
-        return pCurrentProcess ? BSPointerHandle<TESObjectREFR>(pCurrentProcess->GetCommandingActor()) : BSUntypedPointerHandle_21_5_hNull;
+        return pCurrentProcess ? BSPointerHandle<TESObjectREFR>(pCurrentProcess->GetCommandingActor()) : BSPointerHandle<TESObjectREFR>(BSUntypedPointerHandle_21_5_hNull);
     }
     ActiveEffect* CheckSummonedActor(bool abRemove);
     void InitCommandedActor(Actor* apCommander, ActiveEffect* apEffect);

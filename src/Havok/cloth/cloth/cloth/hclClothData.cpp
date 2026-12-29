@@ -280,7 +280,7 @@ struct Router
     virtual int64_t vf1(int size);
 };
 
-void hclClothData_createInstance(int64_t aThis, uint32_t* options)
+int64_t hclClothData_createInstance(int64_t aThis, uint32_t* options)
 {
     void* tls = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Router* router = *(Router**)((uint8_t*)tls + 0x58);
@@ -318,6 +318,7 @@ void hclClothData_createInstance(int64_t aThis, uint32_t* options)
             } while (i < *(int32_t*)((uint8_t*)aThis + 0x20));
         }
     }
+    return inst;
 }
 }   // namespace ns_hclClothData_createInstance
 

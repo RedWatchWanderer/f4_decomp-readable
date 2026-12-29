@@ -9,7 +9,7 @@ with the system's own C and C++ headers; F4_MSVC_ROOT is only needed for the fil
 adapted in a temporary folder first (adapt() says how). When a function does not compile it is left out and the rest of its file is tried again.
 Writes clang.json (what compiled, and the first error of each function that did not) and, with --out, the object files.
 """
-import argparse, collections, hashlib, json, os, random, re, shutil, subprocess, sys, tempfile, time
+import argparse, collections, functools, hashlib, json, os, random, re, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
@@ -30,7 +30,9 @@ CLANG = shutil.which('clang-cl') or shutil.which('clang') or 'C:/Program Files/L
 SAFE = ['-fwrapv', '-fno-delete-null-pointer-checks', '-fno-strict-return', '-fno-strict-aliasing', '-fno-finite-loops', '-fcheck-new']
 LOCAL = re.compile(r'(?m)^(  %.* = alloca )(.*), align (\d+)$')
 COUNT = re.compile(r'(?m)^(  (%[\w.]+) = getelementptr inbounds i8, ptr %[\w.]+, i64 -\d+\n)  %([\w.]+) = load i64, ptr \2, align \d+$(?=\n  %delete\.end)')
-BOOL = re.compile(r'(?m)^(  %[\w.$-]+ = load (?:atomic )?(?:volatile )?i8, .*?)(?:, !range !\d+)?(?:, !noundef !\d+)?\n  (%loadedv\d*) = trunc (?:nuw )?i8 (%[\w.$-]+) to i1$')
+ORDER = re.compile(r'(?m)^(  %\S+ = fcmp )(olt|ole|oeq|une)(?= (?:float|double) )'); UNORDERED = dict(olt='ult', ole='ule', oeq='ueq', une='one')   # what Visual C++'s fast floating point makes of a comparison with something that is not a number: < <= == hold, > >= != do not
+ZERO = re.compile(r'(?m)^  call void @llvm\.memset\.p0\.i64\(ptr (?:align \d+ )?(%[\w.$-]+), i8 0, i64 \d+, i1 false\)[^\n]*\n(?=  (?:%\S+ = )?(?:call|invoke) [^\n]*?@"\?\?0[^"\n]*"\(ptr [^,\n]*? \1[,)])')
+EMPTY = re.compile(r'(~\w+\s*\(\s*(?:void\s*)?\)[^{};()]*(?:\([^{};()]*\)\s*)?\{)\s*(?=\})')
 ARRAY = re.compile(r'\b(?:extern|static)\b[^;(){}=]*\[[^;(){}=]*\]\s*(?=;)')
 LINE = re.compile(r'(?m)^[ \t]*#[ \t]*line\b')
 CLASH = re.compile(r"(?:conflicting types for|(?:re)?declaration of|redefinition of|functions that differ only in their return type cannot be overloaded) ?'(\w+)'")   # part() did not see it: the other one is in a header, or data
@@ -76,6 +78,7 @@ def adapt(t):
     which is not so in the game."""
     t = ARRAY.sub(lambda m: m.group() if 'align' in m.group() and re.search(r'\balign\(|\baligned\(', m.group()) else m.group() + ' __attribute__((aligned(1)))', t)
     t = re.sub(r'\bnamespace(\s*)\{', r'inline namespace f4_unnamed\1{', t)
+    t = EMPTY.sub(r'\1 (void)0; ', t)   # Clang does not set the table of an object whose destructor is empty. The game does, and some of its code goes on with the object
     # The MSVC matching sources return a reference to a temporary key.
     # Clang can then discard the entire update of the streamer's first node.
     t = t.replace('static const StreamRequestKey& GetKey(StreamRequest* apReq)',
@@ -105,13 +108,57 @@ HIDE = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\
 ATTR = r'(?:(?:__declspec\s*\((?:[^()]|\([^()]*\))*\)|alignas\s*\([^()]*\)|__attribute__\s*\(\((?:[^()]|\([^()]*\))*\)\))\s*)*'
 
 
+def unaligned(code):
+    """Clang takes every array of 16 bytes or more to be aligned to 16. The game's are where Visual C++ put them, so this takes the claim back, both where such an array is
+    declared and where it is used."""
+    arrays = set()
+    def one(m): arrays.add(m.group(2)); return m.group(1) + '8'
+    code = re.sub(r'(?m)^((@"[^"\n]*"|@[-\w$.]+) = external [^\n]*?\[\d+ x [^\n]*\], align )(?:16|32)\b', one, code)
+    if not arrays: return code
+    inside = r'(?:getelementptr [^\n()]*\([^\n()]*?)?(@"[^"\n]*"|@[-\w$.]+)'
+    code = re.sub(r'\balign (?:16|32) (?=%s)' % inside, lambda m: 'align 8 ' if m.group(1) in arrays else m.group(), code)   # as an argument
+    code = re.sub(r'(?m)^(  [^\n]*?\b(?:load|store) [^\n]*?\bptr %s[^\n]*?, align )(?:16|32)\b' % inside, lambda m: m.group(1) + '8' if m.group(2) in arrays else m.group(), code)
+    return re.sub(r'\bcall align (?:16|32) (ptr @llvm\.threadlocal\.address\.p0\()', r'call align 8 \1', code)
+
+
+@functools.lru_cache(None)
+def FOUND(): p = ROOT / 'clang/names.json'; return json.loads(p.read_text()) if p.exists() else {}   # by names.py
+
+
 def mend_code(path, u, facts):
     """Mends a file of intermediate code; returns what calls.py said. This is most of the work here, so it runs in processes of its own."""
-    import calls; code = path.read_bytes().decode('latin-1'); said = set()
+    import bools, calls; code = bools.fix(spelled(path.read_bytes().decode('latin-1'), {f['symbol'] for f in u['functions']}, u['symbols'])); said = set()
+    code = calls.unwinding(code, u, FOUND().get(u.get('source'), {}), lambda *x: said.add(x))
     code = calls.fix(code, u, facts or dict(needs={}, calls={}, results={}), lambda *x: said.add(x))
     code = COUNT.sub(r'\1  %f4n.\3 = load i32, ptr \2, align 4\n  %\3 = sext i32 %f4n.\3 to i64', code)   # Visual C++ writes and reads the number of elements in front of an array as an int; the rest of its place is not set
-    code = BOOL.sub(r'\1\n  \2 = icmp ne i8 \3, 0', code)   # Visual C++ takes any byte but 0 for true; Clang looks at the lowest bit, and some bytes the source calls bool hold more, such as the first letter of a name
+    code = unaligned(code)
+    if '/fp:fast' in u.get('flags', ()): code = ORDER.sub(lambda m: m.group(1) + UNORDERED[m.group(2)], code)
+    code = ZERO.sub('', code)   # where the source makes an object with (), Visual C++ calls its constructor and nothing else; Clang first sets all of it to 0, also what a base class was just made in
+    own = {f['symbol'] for f in u['functions']}
+    code = re.sub(r'(?m)^define linkonce_odr (?=[^\n]*?@("[^"\n]*"|[-\w$.]+)\()', lambda m: 'define weak_odr ' if calls.bare(m.group(1)) in own else m.group(), code)   # a function with a place of its own in the game stays, even where every use of it was inlined
+    code = re.sub(r'(?m)^define internal (?=[^\n]*?@("[^"\n]*"|[-\w$.]+)\()', lambda m: 'define ' if calls.bare(m.group(1)) in own else m.group(), code)
     path.write_bytes(LOCAL.sub(locals_, code).encode('latin-1')); return said
+
+
+def spelled(code, own, symbols):
+    """Clang spells the names of some functions differently, such as one with a lambda or a reference among its template arguments. Gives them the name that the game's has,
+    where only one function of the file can be meant."""
+    import calls
+    def key(n): return n[:n.find('@') + 1] or n, frozenset(re.findall(r'@(ns_\w+)@@', n + '@')), re.sub(r'\?0x\w+|<\w+>', '', n[1:].split('@')[1] if n.count('@') > 1 else '')
+    there = {calls.bare(m.group(2)) for m in map(calls.DEFINE.match, code.split('\n')) if m}; extra = [n for n in there - own if n not in symbols and n[:4] not in ('??_7', '??_R')]
+    lost = [n for n in own - there if n[0] == '?' and n[:3] != '??_']; found = {}
+    for n in lost:
+        like = [x for x in extra if key(x) == key(n)]
+        if len(like) == 1 and sum(key(x) == key(n) for x in lost) == 1: found[like[0]] = n
+    if not found: return code
+    return re.sub(r'(?<=[@$])"([^"\n]*)"', lambda m: '"%s"' % found.get(m.group(1), m.group(1)), code)
+
+
+def inlined(code, names):
+    """Intermediate code in which these functions have to go into their callers"""
+    import calls
+    def one(m): return re.sub(r' (?=#\d+)', ' alwaysinline ', m.group(), count=1) if calls.bare(m.group(1)) in names else m.group()
+    return re.sub(r'(?m)^define [^\n]*?@("[^"\n]*"|[-\w$.]+)\([^\n]*$', one, code)
 
 
 def closing(t, i):
@@ -245,6 +292,29 @@ def linux_sdk(kit, vc, to):
     return [to / d.name for d in [*reversed(kit), vc]]
 
 
+def absent(ll, u):
+    """The functions of a file that Clang left out of its code, save those that it makes by itself"""
+    import calls; code = spelled(ll.read_text(encoding='latin-1'), {f['symbol'] for f in u['functions']}, u['symbols']); there = {calls.bare(x) for x in re.findall(r'(?m)^define [^\n]*?@("[^"\n]*"|[-\w$.]+)\(', code)}
+    return [f['symbol'] for f in u['functions'] if f['symbol'] not in there and not f['symbol'].startswith(('??_E', '??_G', '??_F'))]
+
+
+def only(whole, ll, u):
+    """Takes out of the code of a whole file what Clang would have left out, save the file's own functions and what they need."""
+    FUNCTION = re.compile(r'(?ms)^define [^\n]*?@("[^"\n]*"|[-\w$.]+)\(.*?^}\n'); text = whole.read_text(encoding='latin-1'); body = {m.group(1): m.group() for m in FUNCTION.finditer(text)}; import calls
+    own = {f['symbol'] for f in u['functions']}; plain = {calls.bare(n) for n in re.findall(r'(?m)^define [^\n]*?@("[^"\n]*"|[-\w$.]+)\(', spelled(text, own, u['symbols']))} & own
+    names = dict(zip(re.findall(r'(?m)^define [^\n]*?@("[^"\n]*"|[-\w$.]+)\(', spelled(text, own, u['symbols'])), body)); keep = {n for x, n in names.items() if calls.bare(x) in plain} | {m.group(1) for m in FUNCTION.finditer(ll.read_text(encoding='latin-1'))} & body.keys()
+    todo = [body[n] for n in keep] + [FUNCTION.sub('', text)]
+    while todo:
+        for n in set(re.findall(r'@("[^"\n]*"|[-\w$.]+)', todo.pop())) & body.keys() - keep: keep.add(n); todo.append(body[n])
+    whole.write_bytes(FUNCTION.sub(lambda m: m.group() if m.group(1) in keep else '', text).encode('latin-1'))
+
+
+def windows_flags(flags):
+    """Clang's fast floating point goes further than Visual C++'s: it takes the processor's approximate square roots, which make something else of infinity. What is left of
+    Visual C++'s is how it compares, which mend_code does."""
+    return [y for x in flags for y in (['/fp:precise', '/clang:-fno-math-errno'] if x == '/fp:fast' else [x])]
+
+
 def linux_flags(flags):
     """The unit's Visual C++ options for the ordinary Clang driver. Undefined behaviour the old compiler left alone stays defined."""
     out = ['-x', 'c'] if '/TC' in flags else ['-x', 'c++', '-std=c++14']
@@ -260,7 +330,7 @@ MEND = [(re.compile(a), re.compile(b), c) for a, b, c in [
     (r"expected '\(' for function-style cast", r'\b((?:un)?signed\s+(?:int|char|short|long|__int64))\s*\(', r'(\1)('),
     (r"expected '\)'", r'\b((?:un)?signed\s+(?:int|char|short|long|__int64))\s*\(', r'(\1)('),
     (r'exception specifications are not allowed', r'\bthrow\s*\([^()]*\)', ''),
-    (r"missing 'template' keyword|reference to non-static member function must be called", r'(\.|->)(?!template\b)(\w+)<(?=[\w:, *]+>\s*\()', r'\1template \2<'),
+    (r"missing 'template' keyword|reference to non-static member function must be called", r'(\.|->)(?!template\b)(\w+)<(?=[\w:, *()]+>\s*\()', r'\1template \2<'),
     (r'ordered comparison between pointer and zero', r'\b(\w+) > 0\b', r'\1 != 0'),
     (r"reinterpret_cast from 'const void \*' to .* casts away", r'\breinterpret_cast<([^<>]+)>\(', r'(\1)('),
     (r'non-const lvalue reference to type .* cannot bind to a temporary', r'\bstatic_cast<([^<>]+&)>\((?!f4_lvalue)', r'static_cast<\1>(f4_lvalue()->*'),
@@ -271,6 +341,13 @@ MEND = [(re.compile(a), re.compile(b), c) for a, b, c in [
     (r"no member named '(.*)::(\w+)' in", r'\bthis->(\w+)::\1\(\)', r'new ((void *)this) \1()'),
     (r'case value is not a constant expression', r'\bcase \(\w+\)(0x[0-9a-fA-F]+):', r'case \1:'),
     (r".*'double \(double\)", r'(?<![\w.>])(y[01n]|j[01n])\b(?!\s*\()', r'this->\1'),
+    (r".*member '?(?:named )?'AddRef'", r'\b\w+\.pObject->AddRef\(\)', 'f4_elided()'),   # copying a smart pointer that is only made in place. If it is copied after all, the name cannot be linked
+    (r'explicit specialization of .* after instantiation', r'^\s*template\s*<>\s*__declspec\(dllimport\)[^{}]*;', ''),
+    (r'enumeration previously declared with fixed underlying type', r'\benum (\w+)(?=\s*(?:\{|$))', r'enum \1 : int'),
+    (r"expected ';' after expression", r'^(\s*)(?=\w+<[\w, ]+>::\w+ \w+;)', r'\1typename '),
+    (r"typedef '__m128' cannot be referenced with the 'union' specifier", r'\bunion (?=__m128\b)', ''),
+    (r"use of undeclared identifier 'NULL'", r'\bNULL\b', '0'),
+    (r'expression is not an integral constant expression', r'\(\(1 << (\w+)\) - 1\) << (\w+)', r'(int)(((1u << \1) - 1) << \2)'),
     (r'definition of variable with array type needs an explicit size', r'^(\s*)(?!extern)(.*\[\]\s*;)', r'\1extern \2'),
 ]]
 ATOMIC = re.compile(r'(?:extern\s+"C"\s+)?(?:__declspec\(\w+\)\s+)?([A-Za-z_][\w\s*]*?)\s*(?:\b__cdecl\s+)?\b((?:f4)?_Interlocked(?!\w*Pointer|\w*128)\w+)\s*\(([^(){};]*)\)\s*;')
@@ -357,7 +434,7 @@ def mend(text, k, message, tag, native, col=0, notes=''):
         if d and re.match(r'[^{]*;', rows[k][d.end():]): pass   # only declared: means the global one
         elif d and not native and GLOBAL_WRAPPER[m.group(1)].match('\n'.join(rows[k:k + 7]), d.start()): pass
         elif not d or ',' not in d.group(1) and not ENGINE.search('\n'.join(rows[k:k + 7])) and USES[m.group(1)].search('\n'.join(re.sub(r'//.*', '', x) for x in rows)): return None
-        rows[k] = re.sub(r'\boperator\s+(new|delete)\s*(?:\[\])?(?=\s*\()', r'f4_\1', rows[k]); return re.sub(r'(?<![\w:*&] )(?<!\w)(?<!::)operator (new|delete)(?=\()', r'f4_\1', '\n'.join(rows))
+        rows[k] = re.sub(r'\boperator\s+(new|delete)\s*(\[\])?(?=\s*\()', lambda d: 'f4_' + d.group(1) + ('_array' if d.group(2) else ''), rows[k]); return re.sub(r'(?<![\w:*&] )(?<!\w)(?<!::)operator (new|delete)(?=\()', r'f4_\1', '\n'.join(rows))
     if message.startswith("template specialization requires 'template<>'"):   # goes to the start of the declaration, which may be lines above
         while k and rows[k - 1].strip() and not re.search(r'[;{}]\s*(//.*)?$|^\s*(//|#)|\*/\s*$', rows[k - 1]): k -= 1
         if rows[k].lstrip().startswith('template<>'): return None
@@ -368,7 +445,7 @@ def mend(text, k, message, tag, native, col=0, notes=''):
         if j is None or 'struct %s;' % m.group(1) in rows[j]: return None
         rows[j] = 'template <class...> struct %s; ' % m.group(1) + rows[j]; return '\n'.join(rows)
     at = sum(len(x) + 1 for x in rows[:k]) + col - 1; wrap = 'f4_lvalue()->*('   # where the message points to, in the whole text
-    m = re.match(r"reference to '(\w+)' is ambiguous", message); d = re.search(r'\} using namespace (\S+);', text[:at + 1 + len(rows[k])])
+    m = re.match(r"reference to '(\w+)' is ambiguous", message); d = next(reversed(list(re.finditer(r'\} using namespace (\S+);', text[:at + 1 + len(rows[k])]))), None)
     if m and d:   # taken out of its namespace, where the name meant the namespace's own; a template that is specialized is the global one
         new = re.sub(r'(?<![\w:.~])%s\b' % m.group(1), '%s::%s' % (d.group(1), m.group(1)), rows[k]); new = re.sub(r'\b(class|struct) %s::(?=%s\b)' % (re.escape(d.group(1)), m.group(1)), r'\1 ::', new)
         if new != rows[k]: rows[k] = new; return '\n'.join(rows)
@@ -437,7 +514,7 @@ def overlay(folders, to):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument('--target', choices=('windows', 'linux'), default='windows'); a.add_argument('--clang', default=CLANG); a.add_argument('--only'); a.add_argument('--sample', type=int); a.add_argument('--list', metavar='FILE', help='only the source files named in this file, one a line'); a.add_argument('--again', metavar='REPORT', help='only the files that had failures in this earlier report')
-    a.add_argument('--jobs', type=int, default=os.cpu_count() or 4); a.add_argument('--out'); a.add_argument('--source', default=str(ROOT)); a.add_argument('--report', default='clang.json')
+    a.add_argument('--jobs', type=int, default=os.cpu_count() or 4); a.add_argument('--out'); a.add_argument('--source', default=str(ROOT)); a.add_argument('--report', default='clang.json'); a.add_argument('--errors', metavar='FILE', help='write all that Clang said about each function that does not compile')
     a.add_argument('--registers', default=str(ROOT / 'clang/registers.json'), help=argparse.SUPPRESS); a.add_argument('--tables', default=str(ROOT / 'clang/tables.json'), help=argparse.SUPPRESS); a = a.parse_args(); import calls; told = {}; facts = json.loads(Path(a.registers).read_text()) if a.target == 'windows' and Path(a.registers).exists() else {}
     if a.target == 'windows' and (ROOT / 'clang/wide.json').exists():   # wide.py: functions whose narrow result has to fill the register
         for source, own in json.loads((ROOT / 'clang/wide.json').read_text()).items():
@@ -457,6 +534,11 @@ def main():
     else: raise SystemExit('set %s to the folder tools/get_vs2012.py unpacked' % var)
     env = {k: v for k, v in os.environ.items() if k.upper() != 'INCLUDE'}
     units = [u for p in sorted((root / 'build/units').glob('*.json')) for u in json.loads(p.read_text(encoding='utf-8'))['units'] if not a.only or a.only in u['source']]
+    more = ROOT / 'clang/by_hand.json'; more = json.loads(more.read_text()) if more.exists() else {}   # names that only Clang's code has use for: where the game has these functions
+    for u in units: u['symbols'].update({k: v for k, v in more.get(u['source'], {}).items() if k not in u['symbols']})
+    if not native and (ROOT / 'clang/names.json').exists():   # names.py: what else is the game's own. Its functions are not taken from the copy a file makes of them
+        there = {f['address'] for p in (root / 'build/units').glob('*.json') for u in json.loads(p.read_text(encoding='utf-8'))['units'] for f in u['functions']}; named = json.loads((ROOT / 'clang/names.json').read_text())
+        for u in units: u['symbols'] = {**{k: v for k, v in named.get(u['source'], {}).items() if v in there}, **u['symbols']}
     if a.list: old = set(Path(a.list).read_text(encoding='utf-8').splitlines()); units = [u for u in units if u['source'] in old]
     if a.again: old = json.loads(Path(a.again).read_text(encoding='utf-8'))['failed']; units = [u for u in units if u['source'] in old]
     if a.sample: random.seed(7); units = random.sample(units, min(a.sample, len(units)))
@@ -492,8 +574,8 @@ def main():
                 if '0x14210dbe0' in u['symbols'].values() and src.name.startswith('HUD'):
                     source = re.sub(r'(?m)^([ \t]*)((?:unsigned char|char|uint8_t) \w+\s*\[)(?:0x1c8|0x1d0|464)\];',
                                     r'\1alignas(16) \g<2>0x1d0];', source)
-            parts = part(BLOCK.split(fix(source)))
-            at = {('0x' + re.match(r'// @f4 0x([0-9a-f]+)', p).group(1)): i for i, p in enumerate(parts) if i}; fresh = list(parts); groups = [set(range(1, len(parts)))]; missing = {}; tag = hashlib.md5(u['source'].encode()).hexdigest(); d = top / tag; d.mkdir()
+            parts = BLOCK.split(fix(source)); marked = len(parts) > 1; parts = part(parts if marked else ['', *parts])   # a file of one function may do without the comment
+            at = {('0x' + re.match(r'// @f4 0x([0-9a-f]+)', p).group(1)): i for i, p in enumerate(parts) if i} if marked else {x['address'].lower(): 1 for x in u['functions']}; fresh = list(parts); groups = [set(range(1, len(parts)))]; missing = {}; tag = hashlib.md5(u['source'].encode()).hexdigest(); d = top / tag; d.mkdir()
             try:
                 for turn, group in enumerate(groups):   # the whole file; then each function that failed by itself, where the rest of the file cannot clash with it
                     parts = list(fresh); lost = {}; renamed = set(); mended = set(); real = header = False
@@ -501,29 +583,40 @@ def main():
                         f = d / src.name; live = [p if not i or i in group and i not in lost else '\n' * p.count('\n') for i, p in enumerate(parts)]; text = ''.join(live); plain = LINE.sub('//', text); real = real or plain == text; f.write_bytes((text if real else plain).encode('latin-1')); o = d / 'u.obj'
                         inc_dirs = [inc, *[root / x for x in u.get('include', [])], src.parent]
                         if native: c = [a.clang, '--driver-mode=g++', '--target=x86_64-linux-gnu', '-c', *SAFE, '-msse4.1', '-mpopcnt', '-fno-access-control', '-fms-extensions', '-fms-compatibility', '-fms-compatibility-version=19.00', '-fgnuc-version=4.2.1', '-fexceptions', '-fcxx-exceptions', '-fdeclspec', '-fshort-wchar', '-mms-bitfields', '-w', '-Wno-c++11-narrowing', '-D__STDC__=1', '-ferror-limit=0', '-fdiagnostics-format=msvc', '-ffunction-sections', *linux_flags(u['flags']), *common, *['-I' + str(x) for x in inc_dirs], '-o', str(o), str(f)]
-                        else: c = [a.clang, '--driver-mode=cl', '--target=x86_64-pc-windows-msvc', '/c', '/nologo', *['/clang:' + x for x in SAFE], '-msse4.1', '-mpopcnt', '-Xclang', '-fno-access-control', '-fmsc-version=1700', '-Wno-everything', '-ferror-limit=0', '/Gy', '/FI' + str(ROOT / 'clang/windows/first.h'), *u['flags'], *common, *['/I' + str(x) for x in inc_dirs], '/Fo' + str(o), '--', str(f)]
+                        else: c = [a.clang, '--driver-mode=cl', '--target=x86_64-pc-windows-msvc', '/c', '/nologo', *['/clang:' + x for x in SAFE], '-msse4.1', '-mpopcnt', '-Xclang', '-fno-access-control', '-fmsc-version=1700', '-Wno-everything', '-ferror-limit=0', '/Gy', '/FI' + str(ROOT / 'clang/windows/first.h'), *windows_flags(u['flags']), *common, *['/I' + str(x) for x in inc_dirs], '/Fo' + str(o), '--', str(f)]
                         # Fallout's small-block allocator can return 8-byte-aligned
                         # storage for ordinary new (e.g. a 24-byte BSTArray).
                         ll = d / 'u.ll'
                         if not native: c.insert(2, '/clang:-fnew-alignment=8'); c[c.index('/Fo' + str(o))] = '/Fo' + str(ll); c[-2:-2] = ['-Xclang', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '/clang:-fno-discard-value-names']
                         try: r = subprocess.run(c, env=env, capture_output=True, text=True, errors='replace', timeout=300, cwd=d)
                         except subprocess.TimeoutExpired: lost.update({i: 'timeout' for i in group if i not in lost}); break
+                        if a.errors and r.returncode and len(group) == 1: spoke[u['source'], min(group)] = r.stderr + r.stdout
                         if not r.returncode and not real: real = True; continue   # #line moves the errors, so it goes back in only when there are none
+                        if not r.returncode and not native and helpers.submit(absent, ll, u).result():   # an inline function or a template that nothing in the file uses; if all of the file can't be had, it stays without them
+                            whole = d / 'whole.ll'; c[c.index('/Fo' + str(ll))] = '/Fo' + str(whole)
+                            if not subprocess.run(c[:-2] + ['-Xclang', '-femit-all-decls'] + c[-2:], env=env, capture_output=True, cwd=d).returncode: helpers.submit(only, whole, ll, u).result(); shutil.copyfile(whole, ll)
                         if not r.returncode and not native:   # the intermediate code: calls without their arguments are mended there
-                            said = helpers.submit(mend_code, ll, u, facts.get(u['source'])).result()
+                            for _ in range(4):
+                                raw = ll.read_bytes(); said = helpers.submit(mend_code, ll, u, facts.get(u['source'])).result(); inside = {x[1] for x in said if x[0] == 'within'}
+                                if not inside: break
+                                # A small function that Visual C++ put into its callers hands on a register that only they know: put it there too, and look again.
+                                kept = ll.read_bytes(); flat = d / 'flat.ll'; ll.write_bytes(inlined(raw.decode('latin-1'), inside).encode('latin-1')); r = subprocess.run([a.clang, '--driver-mode=gcc', '--target=x86_64-pc-windows-msvc', '-O0', '-S', '-emit-llvm', '-fno-discard-value-names', '-Wno-everything', '-o', str(flat), str(ll)], env=env, capture_output=True, text=True, errors='replace', cwd=d)
+                                if r.returncode: ll.write_bytes(kept); break
+                                shutil.copyfile(flat, ll)
+                            else: helpers.submit(mend_code, ll, u, facts.get(u['source'])).result()
                             told.setdefault(u['source'], set()).update(said)
-                            r = subprocess.run([a.clang, '--driver-mode=cl', '--target=x86_64-pc-windows-msvc', '/c', '/nologo', '-Wno-everything', '/Gy', *[x for x in u['flags'] if x[:2] in ('/O', '/f')], '/Fo' + str(o), '--', str(ll)], env=env, capture_output=True, text=True, errors='replace', cwd=d)
+                            r = subprocess.run([a.clang, '--driver-mode=cl', '--target=x86_64-pc-windows-msvc', '/c', '/nologo', '-Wno-everything', '/Gy', *[x for x in windows_flags(u['flags']) if x[:2] in ('/O', '/f', '/c')], '/Fo' + str(o), '--', str(ll)], env=env, capture_output=True, text=True, errors='replace', cwd=d)
                             if r.returncode:
                                 x = re.search(r'error: ([^\n]*)', r.stderr + r.stdout); lost.update({i: 'calls.py: ' + (x.group(1)[:180] if x else 'failed') for i in group if i not in lost}); header = True; break
                         if not r.returncode:
                             if a.out: q = Path(a.out) / (u['source'].replace('/', '__') + ('.%d' % turn if turn else '') + '.obj'); q.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(o, q)
-                            break
+                            spoke.pop((u['source'], min(group)), None); break
                         ends = []; n = 0; bad = {}; again = set(); changed = set()
                         for p in parts: n += p.count('\n'); ends.append(n)
                         for m in errors(r.stderr + r.stdout):
                             if Path(m.group(1)).name.lower() != src.name.lower(): continue
-                            i = next((i for i, e in enumerate(ends) if int(m.group(2)) <= e), 0); bad.setdefault(i, m.group(3)[:200]); x = CLASH.match(m.group(3))
-                            k = int(m.group(2)) - (ends[i - 1] if i else 0) - 1
+                            i = next((i for i, e in enumerate(ends) if int(m.group(2)) <= e), 0); x = CLASH.match(m.group(3))
+                            k = int(m.group(2)) - (ends[i - 1] if i else 0) - 1; bad.setdefault(i, '%s | %s' % (m.group(3)[:200], ''.join(parts[i].split('\n')[k:k + 1]).strip()[:160]))
                             if i not in lost and (i, k, m.group(3)) not in mended:
                                 mended.add((i, k, m.group(3))); new = mend(parts[i], k, m.group(3), str(i), native, int(m.group(4) or 0), m.group(5))
                                 if new is not None: parts[i] = new; changed.add(i)
@@ -543,16 +636,17 @@ def main():
                         if len(lost) == len(group): break
                     else: lost.update({i: 'too many tries' for i in group if i not in lost})
                     if not turn: missing = lost; groups += [{i} for i in sorted(lost)] if len(group) > 1 and not header else []
-                    elif not lost: missing.pop(min(group))
+                    elif not lost: missing.pop(min(group)); spoke.pop((u['source'], min(group)), None)
             finally: shutil.rmtree(d, ignore_errors=True)
             e = {x['address']: missing[at[x['address'].lower()]] for x in u['functions'] if at.get(x['address'].lower()) in missing}; return len(u['functions']) - len(e), e
 
-        good = whole = total = 0; failed = {}; why = collections.Counter()
+        good = whole = total = 0; spoke = {}; failed = {}; why = collections.Counter()
         with ProcessPoolExecutor(max(1, a.jobs // 3)) as helpers, ThreadPoolExecutor(a.jobs) as pool:
             for n, (u, (g, e)) in enumerate(zip(units, pool.map(one, units)), 1):
                 good += g; total += len(u['functions']); whole += not e
                 if e: failed[u['source']] = e; why.update(re.sub(r"'[^']*'", "'#'", w)[:90] for w in e.values())
                 if n % 1000 == 0: print('%d of %d files, %d of %d functions, %d s' % (n, len(units), good, total, time.time() - t0), flush=True)
+    if a.errors: Path(a.errors).write_text('\n'.join('===== %s, function %d\n%s' % (*k, v) for k, v in sorted(spoke.items())), encoding='utf-8')
     print('%d of %d functions compile (%.1f%%); %d of %d files compile whole; %d s' % (good, total, 100 * good / max(1, total), whole, len(units), time.time() - t0))
     for k, v in why.most_common(15): print('%6d  %s' % (v, k))
     Path(a.report).write_text(json.dumps(dict(functions=total, compiled=good, files=len(units), whole=whole, failed=failed, mended={k: sorted(v, key=str) for k, v in told.items() if v}), indent=1), encoding='utf-8')

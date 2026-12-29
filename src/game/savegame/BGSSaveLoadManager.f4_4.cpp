@@ -51,7 +51,7 @@ private:
     __forceinline void SaveOnExit() {
         char pexitfilename[260];
         GenerateSaveFileName(pexitfilename, false, EXIT_SAVE);
-        auto current = std::ref(ExitsaveFileName);
+        struct { BSFixedString* p; BSFixedString& get() const { return *p; } } current = { &ExitsaveFileName };
         SavefileNameToDelete = current.get();
         SaveGame(pexitfilename, -1, 0, false);
         current.get() = BSFixedString(pexitfilename);

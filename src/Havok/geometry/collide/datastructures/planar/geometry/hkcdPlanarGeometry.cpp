@@ -830,7 +830,7 @@ void hkcdPlanarGeometry::transformVerticesCache(const hkQTransform& transform, b
     hkVector4f scaled = transform.getTranslation();
     scaled.mul(m_planes->m_offsetAndScale.getComponent<3>());
     hkVector4d offset;
-    scaled.store<4, HK_IO_BYTE_ALIGNED>(offset.getQuad().xy.m128d_f64);
+    scaled.store<4, HK_IO_BYTE_ALIGNED>(reinterpret_cast<hkDouble64*>(&offset));
     if (rotate)
     {
         hkQuaterniond q;

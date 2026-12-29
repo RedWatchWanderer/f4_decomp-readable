@@ -408,6 +408,9 @@ struct TreeNodeAccessor
     static       NodeMH*  GetChild   (      NodeMH* n, UPInt i) { return  n->Child[i]; }
     static const NodeMH*  GetChild   (const NodeMH* n, UPInt i) { return  n->Child[i]; }
 };
+}
+template<> const HeapMH::NodeMH* RadixTree<HeapMH::NodeMH, HeapMH::TreeNodeAccessor>::FindGrEq(UPInt key) const;
+namespace HeapMH {
 class PageMH;
 
 struct PageInfoMH
