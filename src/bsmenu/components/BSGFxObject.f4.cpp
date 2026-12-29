@@ -13,9 +13,19 @@ namespace ns_BSGFxObject_ctor_Movie_char {
 namespace Scaleform {
 namespace GFx {
 class Movie;
+class Value;
+}
+}
+extern "C" bool Scaleform_GFx_Movie_GetVariable(const Scaleform::GFx::Movie& movie, Scaleform::GFx::Value* value,
+                               const char* path);
+namespace Scaleform {
+namespace GFx {
 class Value {
 public:
-    Value() : pObjectInterface(nullptr), Type(VT_Undefined) {}
+    // Filled in place. A copy of a returned Value would be released with the temporary.
+    Value(const Movie& movie, const char* path) : pObjectInterface(nullptr), Type(VT_Undefined) {
+        Scaleform_GFx_Movie_GetVariable(movie, this, path);
+    }
     ~Value();
 
 private:
@@ -56,24 +66,16 @@ class UsesBSGFXFunctionHandler {
     BSTArray<std::unique_ptr<BSGFxFunctionBase>, BSTArrayHeapAllocator> functions;
 };
 
-extern "C" bool Scaleform_GFx_Movie_GetVariable(const Scaleform::GFx::Movie& movie, Scaleform::GFx::Value* value,
-                               const char* path);
 
 class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
 public:
     BSGFxObject(const Scaleform::GFx::Movie& movie, const char* path);
 
-protected:
-    static Scaleform::GFx::Value AcquireFlashObjectByName(const Scaleform::GFx::Movie& movie, const char* path) {
-        Scaleform::GFx::Value object;
-        Scaleform_GFx_Movie_GetVariable(movie, &object, path);
-        return object;
-    }
 };
 
 // src: PC_PDB_2019 0x1420f07f0
 BSGFxObject::BSGFxObject(const Scaleform::GFx::Movie& movie, const char* path)
-    : Value(AcquireFlashObjectByName(movie, path)) {}
+    : Value(movie, path) {}
 }   // namespace ns_BSGFxObject_ctor_Movie_char
 
 // @f4 0x1420f08d0

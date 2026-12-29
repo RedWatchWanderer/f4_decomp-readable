@@ -106,14 +106,21 @@ comes from the game's executable. `build.py` compiles those files to LLVM's inte
 source stays as it is. A mended call goes to `f4fit$NAME`, one that could not be mended to `f4bad$NAME`: whoever links the objects has to know both. Only for the Windows target; native Linux still has
 the wrong calls. The functions of the 2005, 2008 and 2010 compilers were not analysed. Run `registers.py` again when the source changes much (it needs `iced-x86` from pip).
 
+**Bodies nobody compared.** An inline function that Visual C++ left out of line is a call in the matched code, so only the call was ever compared with the game, not the body the
+source gives. Many of these bodies are guesses and some are wrong; Clang puts them into the caller. `calls.py` therefore turns every definition whose name has an address in the
+file's `symbols` into a declaration (5,378 in 2,091 files), and the linker takes the game's function or its own source.
+
+**Returned objects as a base class.** Visual C++ lets a function build the object it returns right inside a base class; Clang makes a temporary, copies it bit by bit and
+destroys it. Where the source declares a destructor but no copy constructor, that releases what the copy holds. The two constructors of `BSGFxObject` were the only case that mattered.
+
 **Linking.** `tools/clang_exe.py` of f4_decomp_exe (branch `clang`) links the Windows objects by address and puts them into a copy of the game's executable:
-265,541 of 269,826 functions are used. A function that is not used keeps the game's code: 90 do not compile, 2,096 need a name with no known address, 843 sit at a call that
-lacks something, 452 leave a result that could not be given, 444 use data that is less aligned in the game, and about 310 have other reasons.
+with `--pdb` 265,588 of 269,826 functions are used, about 440 fewer without. A function that is not used keeps the game's code. Most of those need a name with no known address (1,637),
+sit at a call that lacks something (796), are not in the object file (649), behaved differently in the comparison below (564) or use data that is less aligned in the game (444).
 With `--link` it does not patch: `tools/link_exe.py` turns the owner's executable into one object file with the data and the remaining code, and `lld-link` links
 that with an object file per source file.
 A small program that stands in for the game (calls, globals, thread-local variables, imports,
 exceptions, virtual calls, jump tables) runs correctly with its functions replaced this way. 
-**It has not been started in the game yet.**
+**In the game:** with all 265,588 functions switched over, a save in Sanctuary loads and its dialogue scene looks as it does in the original. Beyond that scene little has been played.
 
 **Comparison without the game.** `tools/compare_run.py` there runs each function in the game's version and in Clang's with the same made-up memory and arguments.
 Of the 265,541 functions 134,436 can be tested so; the others stop early without the running game. 567 behaved differently, 57 of them by a crash. With those left to the game
