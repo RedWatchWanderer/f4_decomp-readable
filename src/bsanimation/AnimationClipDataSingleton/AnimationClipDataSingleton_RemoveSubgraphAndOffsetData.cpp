@@ -388,6 +388,12 @@ public:
 };
 
 
+// A name that is released with its owner: ??_GSubgraphClipData 0x141617ad0 calls ~BSFixedString for it.
+struct OwnedFixedString : BSFixedString
+{
+    ~OwnedFixedString();
+};
+
 // src: PDB 1.10.155 (struct SubgraphClipData: the constructors, the copy assignment, the members and the size, 0x58)
 struct SubgraphClipData
 {
@@ -398,7 +404,7 @@ struct SubgraphClipData
                      const bool abShouldBePermanent, const bool abBindingsAddedToSingletonC);
     SubgraphClipData& operator=(const SubgraphClipData& arCopy);
 
-    BSFixedString RootBehaviorName;                                                         // 00
+    OwnedFixedString RootBehaviorName;                                                      // 00
     BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable> mAnimationToAnimationFilepath;    // 08
     BSTArray<BSTSmartPointer<BoundAnimationData, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> spBoundAnimHolderA;    // 38
     bool bPermanent;                                                                        // 50

@@ -1083,13 +1083,34 @@ public:
     long m_refCount;
 };
 
-class BSActorPathingMessageList
+void BSActorPathingMessageArray_BaseDtor(unsigned int* apSize);   // BSTArrayBase::~BSTArrayBase
+// The items of the queue: room for one message inside, or a buffer on the heap; the size follows.  layout: ??_GBSActorPathingMessageQueue 0x14000da30
+class BSActorPathingMessageArray
 {
 public:
-    ~BSActorPathingMessageList();
+    ~BSActorPathingMessageArray()
+    {
+        if (QBuffer())
+        {
+            DestructItems(0, uiSize);
+            Deallocate();
+            uiSize = 0;
+        }
+        BSActorPathingMessageArray_BaseDtor(&uiSize);
+    }
+    void DestructItems(unsigned int auiStart, unsigned int auiCount);
+    void Deallocate();
+    void* QBuffer() { return (uiLocalCapacity & 0x80000000) ? static_cast<void*>(LocalBuffer) : pHeapBuffer; }
 
-    int unk00;
+    unsigned int uiLocalCapacity;
+    union
+    {
+        void* pHeapBuffer;
+        unsigned char LocalBuffer[24];
+    };
+    unsigned int uiSize;
 };
+
 
 class BSIntrusiveRefCounted
 {
@@ -1100,17 +1121,9 @@ public:
 class BSActorPathingMessageQueue : public BSIntrusiveRefCounted
 {
 public:
-    ~BSActorPathingMessageQueue()
-    {
-        ClearMessages();
-        ClearMessages();
-        ClearMessages();
-    }
-    void ClearMessages();
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
-    BSActorPathingMessageList Pending;
-    BSActorPathingMessageList Active;
-    BSActorPathingMessageList Free;
+    BSActorPathingMessageArray Messages;
 };
 
 template <class T>

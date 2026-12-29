@@ -120,7 +120,14 @@ part (`whole()` in `build.py`). A `memcpy` whose two sides overlap copies upward
 source gives. Many of these bodies are guesses and some are wrong; Clang puts them into the caller. `calls.py` therefore turns every definition whose name has an address in the
 file's `symbols` into a declaration (5,378 in 2,091 files), and the linker takes the game's function or its own source.
 Where a file calls such a body and `build/units` does not say so, `bodies()` in `names.py` finds it: of 6,777 bodies 73 are not what the game has, and `names.json` lists them.
-The files of the 2008 compiler (623) have not been searched.
+The 623 files of the 2008 compiler (`tools/get_vs2008.py`) have none.
+`delete` on a class without virtual functions is the case this does not see: Visual C++ calls the deleting destructor (`??_G`, `??_E`), which has an address, and Clang never uses that
+name but puts the destructor of the source into the caller. 48 files call one that they define themselves. 30 are the game's to the byte and 13 do the same with other registers or order; five
+did something else (the message queue of `BGSProcedureRange` and `BGSProcedureSandbox`, `SubgraphClipData`) and are corrected in the source. The queue crashed a walk through a town.
+
+**Alignment and pointer differences.** Some classes ask for 16 bytes, but the game's allocator is often only asked for 8. Visual C++ counts on it for values of SSE types alone; Clang
+wrote neighbouring members of any kind together with `movaps`, and the first fight crashed in the constructor of `AStarSearch`. `lower()` in `build.py` takes the claim back everywhere but on
+the stack; of what is left, only two functions of Scaleform work with aligned instructions where the game does not, on addresses they round themselves. Clang also counts on two pointers being a whole number of elements apart and multiplies by an inverse; `divided()` shifts or divides as Visual C++ does.
 
 **Returned objects as a base class.** Visual C++ lets a function build the object it returns right inside a base class; Clang makes a temporary, copies it bit by bit and
 destroys it. Where the source declares a destructor but no copy constructor, that releases what the copy holds. The two constructors of `BSGFxObject` were the only case that mattered.

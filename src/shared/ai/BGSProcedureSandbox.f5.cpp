@@ -281,10 +281,19 @@ public:
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spSolution;
 };
 
+// The allocator holds the buffer and comes before the size.  layout: ??_GBSActorPathingMessageQueue 0x14000da30
 class BSTSmallArrayHeapAllocatorCore
 {
 public:
     void Deallocate();
+    void* QBuffer() { return (uiLocalCapacity & 0x80000000) ? static_cast<void*>(LocalBuffer) : pHeapBuffer; }
+
+    unsigned int uiLocalCapacity;
+    union
+    {
+        void* pHeapBuffer;
+        unsigned char LocalBuffer[24];
+    };
 };
 
 class BSActorPathingMessageArray : public BSTSmallArrayHeapAllocatorCore, public BSTArrayBase   // BSTSmallArray<BSActorPathingMessage, 1>
@@ -300,14 +309,6 @@ public:
         }
     }
     void DestructItems(unsigned int auiStart, unsigned int auiCount);
-    void* QBuffer() { return (uiLocalCapacity & 0x80000000) ? static_cast<void*>(LocalBuffer) : pHeapBuffer; }
-
-    unsigned int uiLocalCapacity;
-    union
-    {
-        void* pHeapBuffer;
-        unsigned char LocalBuffer[24];
-    };
 };
 
 class BSActorPathingMessageQueue

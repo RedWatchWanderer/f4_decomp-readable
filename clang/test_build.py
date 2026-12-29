@@ -149,6 +149,20 @@ class NotANumber(unittest.TestCase):
     def test_reference_is_no_promise(self):
         self.assertEqual(build.PROMISE.sub('', 'define void @f(ptr noundef nonnull align 4 dereferenceable(16) %p)'), 'define void @f(ptr noundef align 4 %p)')
 
+    def test_only_what_is_on_the_stack_is_taken_to_be_aligned(self):
+        for x, y in (('  store ptr null, ptr %head, align 16', '  store ptr null, ptr %head, align 8'), ('  %a = load i64, ptr %p, align 32, !tbaa !1', '  %a = load i64, ptr %p, align 8, !tbaa !1'),
+                     ('define void @f(ptr noundef align 16 %p) #0 {', 'define void @f(ptr noundef align 8 %p) #0 {'),
+                     ('  store <4 x float> %v, ptr %p, align 16', '  store <4 x float> %v, ptr %p, align 8'), ('  %v = load <4 x float>, ptr %p, align 16', '  %v = load <4 x float>, ptr %p, align 8'),
+                     ('  %a = load ptr, ptr %p.addr, align 8, !nonnull !3, !align !17', '  %a = load ptr, ptr %p.addr, align 8, !nonnull !3'),
+                     ('  call void @llvm.memcpy.p0.p0.i64(ptr align 16 %a, ptr align 16 %b, i64 64, i1 false)', '  call void @llvm.memcpy.p0.p0.i64(ptr align 8 %a, ptr align 8 %b, i64 64, i1 false)')):
+            self.assertEqual(build.lower(x), y)
+        for x in ('  store <4 x float> %v, ptr %p, align 16, !nontemporal !5', '  %v = alloca %class.V, align 16', '@v = global [4 x i32] zeroinitializer, align 16',
+                  '  %x = cmpxchg volatile ptr %p, i128 %a, i128 %b seq_cst seq_cst, align 16', '  store i32 0, ptr %p, align 4'): self.assertEqual(build.lower(x), x)
+
+    def test_pointers_that_are_no_whole_number_of_elements_apart(self):
+        for x, y in (('  %d = sdiv exact i64 %s, 8', '  %d = ashr i64 %s, 3'), ('  %d = sdiv exact i64 %s, 56, !dbg !1', '  %d = sdiv i64 %s, 56, !dbg !1'), ('  %d = sdiv exact i64 %s, 1', '  %d = ashr i64 %s, 0'),
+                     ('  %d = sdiv i64 %s, 8', '  %d = sdiv i64 %s, 8')): self.assertEqual(build.EXACT.sub(build.divided, x), y)
+
     def test_a_float_that_does_not_fit_leaves_its_lowest_part(self):
         self.assertEqual(build.WHOLE.sub(build.whole, '  %a = fptoui float %x to i8'), '  %f4i.0 = fptosi float %x to i64\n  %a = trunc i64 %f4i.0 to i8')
         self.assertEqual(build.WHOLE.sub(build.whole, '  %a = fptosi double %x to i16, !dbg !1'), '  %f4i.0 = fptosi double %x to i32\n  %a = trunc i32 %f4i.0 to i16, !dbg !1')

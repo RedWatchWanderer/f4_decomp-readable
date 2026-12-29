@@ -977,12 +977,15 @@ struct SmallArray {
     SmallArray() : capacity(0x80000000) { BSTArrayBase_ctor(&base); }
     ~SmallArray()
     {
-        if (!(capacity & 0x80000000) && heap) {
-            MemoryManager::GetSingleton().Deallocate(heap, false);
-            heap = 0;
+        if ((capacity & 0x80000000) ? static_cast<void*>(local) : heap) {
+            DestructItems(0, *reinterpret_cast<uint32_t*>(&base));
+            Deallocate();
+            *reinterpret_cast<uint32_t*>(&base) = 0;
         }
         BSTArrayBase_dtor(&base);
     }
+    void DestructItems(uint32_t start, uint32_t count);   // of the messages in it: 0x14000df10
+    void Deallocate();                                    // 0x141b11be0
     uint32_t capacity;
     union {
         void* heap;

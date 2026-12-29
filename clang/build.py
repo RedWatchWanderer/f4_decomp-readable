@@ -123,6 +123,24 @@ def unaligned(code):
     return re.sub(r'\bcall align (?:16|32) (ptr @llvm\.threadlocal\.address\.p0\()', r'call align 8 \1', code)
 
 
+CLAIM = re.compile(r'\balign (?:16|32|64|128)\b'); KEPT = re.compile(r'@|\s*(?:%(?:"[^"]*"|[-\w$.]+) = )?(?:alloca|atomicrmw|cmpxchg|(?:load|store) atomic)\b|module asm|!|attributes ')
+
+
+def lower(code):
+    """An object whose class asks for 16 bytes is not always aligned: the game's allocator is often only asked for 8. Visual C++ counts on it only where it works on a value in memory, and
+    copies even SSE values with movups in places; Clang counts on it for every member next to each other. So only what is on the stack keeps the claim. On memory that is aligned movups takes no longer."""
+    return '\n'.join(x if 'align ' not in x or KEPT.match(x) or ' asm ' in x or '!nontemporal' in x else re.sub(r', !align !\d+', '', CLAIM.sub('align 8', x)) for x in code.split('\n'))
+
+
+EXACT = re.compile(r'\bsdiv exact (i64|i32) (\S+), (\d+)(?=,|$)', re.M)
+
+
+def divided(m):
+    """How many elements lie between two pointers. Clang counts on there being no rest and multiplies by an inverse, which gives a huge number if there is one; Visual C++ shifts or divides."""
+    n = int(m.group(3)); t, x = m.group(1, 2)
+    return 'ashr %s %s, %d' % (t, x, n.bit_length() - 1) if n & (n - 1) == 0 else 'sdiv %s %s, %d' % (t, x, n)
+
+
 @functools.lru_cache(None)
 def FOUND(): p = ROOT / 'clang/names.json'; return json.loads(p.read_text()) if p.exists() else {}   # by names.py
 
@@ -138,6 +156,8 @@ def mend_code(path, u, facts):
     code = calls.fix(code, u, facts or dict(needs={}, calls={}, results={}), lambda *x: said.add(x))
     code = COUNT.sub(r'\1  %f4n.\3 = load i32, ptr \2, align 4\n  %\3 = sext i32 %f4n.\3 to i64', code)   # Visual C++ writes and reads the number of elements in front of an array as an int; the rest of its place is not set
     code = unaligned(code)
+    code = lower(code)
+    code = EXACT.sub(divided, code)
     code = PROMISE.sub('', code)
     code = WHOLE.sub(whole, code)
     code = compared(code)
@@ -599,6 +619,7 @@ def main():
     if a.list: old = set(Path(a.list).read_text(encoding='utf-8').splitlines()); units = [u for u in units if u['source'] in old]
     if a.again: old = json.loads(Path(a.again).read_text(encoding='utf-8'))['failed']; units = [u for u in units if u['source'] in old]
     if a.sample: random.seed(7); units = random.sample(units, min(a.sample, len(units)))
+    units.sort(key=lambda u: -(root / u['source']).stat().st_size)   # the longest first, so that none of them is left to run alone at the end
     t0 = time.time()
     if a.out and Path(a.out).is_dir():   # objects of an earlier run
         mine = {u['source'].replace('/', '__') for u in units}
@@ -698,7 +719,7 @@ def main():
             e = {x['address']: missing[at[x['address'].lower()]] for x in u['functions'] if at.get(x['address'].lower()) in missing}; return len(u['functions']) - len(e), e
 
         good = whole = total = 0; spoke = {}; failed = {}; why = collections.Counter()
-        with ProcessPoolExecutor(max(1, a.jobs // 3)) as helpers, ThreadPoolExecutor(a.jobs) as pool:
+        with ProcessPoolExecutor(max(1, a.jobs // 2)) as helpers, ThreadPoolExecutor(a.jobs) as pool:
             for n, (u, (g, e)) in enumerate(zip(units, pool.map(one, units)), 1):
                 good += g; total += len(u['functions']); whole += not e
                 if e: failed[u['source']] = e; why.update(re.sub(r"'[^']*'", "'#'", w)[:90] for w in e.values())
