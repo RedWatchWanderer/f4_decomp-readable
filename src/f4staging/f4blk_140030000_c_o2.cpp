@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140030000_c_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BaseFormComponent.h"
 #include "TESForm.h"
 #include "BSFixedString.h"
@@ -106,11 +107,6 @@ uint32_t FUN_14003c840(CountQuery* query)
 
 // @f4 0x14003c8f0
 namespace f4m_14003c8f0 {
-struct BSReadWriteLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
-
 void FUN_141b10930(BSReadWriteLock* lock) throw(); // lock for read
 void FUN_141b10bf0(BSReadWriteLock* lock) throw(); // unlock read
 

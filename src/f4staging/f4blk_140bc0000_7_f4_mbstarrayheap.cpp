@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -294,19 +295,6 @@ public:
 
 protected:
     T* m_pObject;
-};
-
-// src: PC_PDB_2019 (class BSReadWriteLock: LockForRead 0x141b10930, UnlockRead 0x141b10bf0); src: PDB 1.10.155 (the members). A
-// private stand-in: the shared BSReadWriteLock header declares neither member yet.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
 };
 
 // src: PDB 1.10.155 (struct template BSAutoLockReadLockPolicy: Lock and Unlock)

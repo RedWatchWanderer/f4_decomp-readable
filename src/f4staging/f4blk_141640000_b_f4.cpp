@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141640000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 
 // @f4 0x14164bd40
@@ -20,20 +21,6 @@ namespace BSCRC32
 struct SubgraphIdentifier
 {
     unsigned __int64 ulIdentifier;
-};
-
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0, 0x141b109b0, 0x141b10c00; src: PDB 1.10.155 (its members). A private
-// stand-in: the kit's BSReadWriteLock header is flag-only and does not declare these members.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 // src: PDB 1.10.155 (struct template BSAutoLockReadLockPolicy: Lock and Unlock)

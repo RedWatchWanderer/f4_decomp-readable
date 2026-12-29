@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f30000_c_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <math.h>
@@ -20,13 +21,6 @@ extern float DAT_142c54430;
 struct IMovementState {
     bool CanStrafe() const;
     bool CanMoveBackwards() const;
-};
-
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-
-    uint8_t unk00[8];
 };
 
 struct BSPathingFaceTarget {

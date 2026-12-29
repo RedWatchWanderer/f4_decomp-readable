@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140470000_d_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -9,19 +10,6 @@
 
 // @f4 0x14047d4e0
 namespace f4m_14047d4e0 {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
 {
@@ -588,14 +576,6 @@ public:
     unsigned char* pPresenceBits;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-};
-
 template <class T>
 struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -674,19 +654,6 @@ bool TESObjectREFR::SetReceiverActive(bool abActive)
 
 // @f4 0x14047d9f0
 namespace f4m_14047d9f0 {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
 {
@@ -904,19 +871,6 @@ bool TESObjectREFR::SetReceiverFrequency(float afFrequency)
 
 // @f4 0x14047dcd0
 namespace f4m_14047dcd0 {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
 {

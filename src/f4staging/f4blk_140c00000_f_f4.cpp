@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c00000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <new>
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -246,16 +247,6 @@ public:
             new (static_cast<T*>(data) + index) T(item);
         }
     }
-};
-
-// A read/write lock.  src: f4decomp_symbols.json (BSReadWriteLock members)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t owningThread;
-    uint32_t lockCount;
 };
 
 // Holds a read lock for its scope.

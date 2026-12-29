@@ -1,18 +1,7 @@
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "TESForm.h"
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    int iLock;
-};
 
 class BSAutoReadLock
 {

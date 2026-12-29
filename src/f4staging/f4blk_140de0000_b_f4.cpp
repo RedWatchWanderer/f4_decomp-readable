@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140de0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "hkPlanarPrelude.h"
 #include "NiObject.h"
@@ -106,11 +107,6 @@ class hknpBSWorld : public hknpWorld {};
 class hkTaskQueue;
 class bhkIWorldStepListener;
 class hkbnpPhysicsInterface;
-
-class BSReadWriteLock {
-    hkUint32 writerThread;
-    hkUint32 lockState;
-};
 
 class bhkWorld : public NiObject {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "Setting.h"
 #include "BSSimpleList.h"
@@ -121,15 +122,9 @@ namespace f4m_14008c390 {
 typedef uint64_t vfunc_t(...);
 
 class BSExtraData;
-class BSReadWriteLock;
 class BaseExtraList;
 class ExtraDataList;
 void FUN_14008c390(uint8_t *self,uint8_t *a2);
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 class BaseExtraList {
 public:
     BSExtraData * UnlinkExtra(unsigned char);
@@ -627,14 +622,6 @@ public:
     BSExtraData* UnlinkExtra(uint8_t aeType) throw();
     BSExtraData* pData;
     char pad[0x10];
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t threadID;
-    uint32_t lockCount;
 };
 
 template <class T>

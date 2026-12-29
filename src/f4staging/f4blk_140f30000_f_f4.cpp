@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f30000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "NiObject.h"
@@ -23,17 +24,6 @@ public:
 
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
-
-// The engine read/write lock (8 bytes); only the two calls are used here.
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;       // meaning reasoned
-    volatile uint32_t uiLockCount; // meaning reasoned
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -277,14 +267,6 @@ void MovementTweenerAgentNodeFollower::Update(const MovementHandlerOutputDataSma
 
 // @f4 0x140f3f2f0
 namespace f4m_140f3f2f0 {
-struct BSReadWriteLock
-{
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
 void FUN_141b109b0(BSReadWriteLock* lock) throw();     // LockForWrite
 
 struct BSAutoWriteLock_140f3f2f0

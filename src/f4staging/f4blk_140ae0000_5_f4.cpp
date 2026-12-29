@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ae0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "BSTArray.h"
 
@@ -117,12 +118,6 @@ public:
 
 private:
     const char* data;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 };
 
 class ReadLock {

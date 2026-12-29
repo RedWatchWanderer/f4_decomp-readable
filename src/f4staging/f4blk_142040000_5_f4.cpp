@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142040000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSFixedString.h"
@@ -8,17 +9,6 @@
 
 // @f4 0x142045010
 namespace f4m_142045010 {
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
 {
@@ -457,16 +447,6 @@ template void BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator>::ConstructI
 
 // @f4 0x142045cc0
 namespace f4m_142045cc0 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();   // 0x141b10930
-    void UnlockRead();    // 0x141b10bf0
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
-
 class BSAutoReadLock
 {
 public:
@@ -679,17 +659,6 @@ public:
     typedef BSTArrayIterator<T> iterator;
     iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(data)); }
     iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
-};
-
-// BSReadWriteLock.h layout, plus its members LockForRead 0x141b10930 / UnlockRead 0x141b10bf0 (the shared header is flag-only and declares no members yet)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4 (volatile in the PDB; left out as in the shared header)
 };
 
 class BSAutoReadLock   // src: reasoned (scoped read lock: LockForRead in the constructor, null-tested UnlockRead at the end)

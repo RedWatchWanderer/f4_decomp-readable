@@ -1,16 +1,13 @@
 // src/f4staging/f4blk_1401a0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <new>
 
 // @f4 0x1401a81b0
 namespace f4m_1401a81b0 {
-struct BSReadWriteLock {
-    uint8_t unk[8];
-};
-
 extern void FUN_141b109b0(BSReadWriteLock* lock);
 extern void FUN_141b10c00(BSReadWriteLock* lock);
 
@@ -97,17 +94,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
         UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
     return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
 }
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
-};
 
 // Holds a read lock for its scope.
 class BSAutoReadLock {

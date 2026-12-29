@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 #include "Setting.h"
@@ -50,17 +51,6 @@ class BGSDialogueBranch;
 class BGSEquipIndex;
 class BGSEquipSlot;
 class BGSKeyword;
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0 (LockForRead, UnlockRead); src: PDB 1.10.155 (its members): a private
-// stand-in because the shared header declares no lock methods
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class BGSLoadFormBuffer;
 class BGSLocation;

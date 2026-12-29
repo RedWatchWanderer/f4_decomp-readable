@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 
@@ -12,17 +13,6 @@
 namespace f4m_141cf04d0 {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
-
-// a lock with many readers and one writer
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // +0x00
-    volatile uint32_t uiLock;   // +0x04
-};
 
 // holds a write lock for a scope
 class BSAutoWriteLock

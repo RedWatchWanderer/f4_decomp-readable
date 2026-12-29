@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <new>
 #include <string.h>
@@ -1464,14 +1465,6 @@ public:
 
 // ---- the list
 extern "C" const unsigned DAT_1436d0f40[];     // the change flag each extra type is saved under, by type
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    unsigned uiWriterThread;
-    unsigned uiLock;
-};
 struct WriteLockPolicy
 {
     static void Lock(BSReadWriteLock& aLock) { aLock.LockForWrite(); }

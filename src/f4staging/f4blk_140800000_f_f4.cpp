@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140800000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -9,15 +10,6 @@
 
 // @f4 0x14080f830
 namespace f4m_14080f830 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-    unsigned uiWriterThread;
-    volatile unsigned uiLockCount;
-};
 template<class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }

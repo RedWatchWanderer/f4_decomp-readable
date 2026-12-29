@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -252,18 +253,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
 public:
     BSScrapArray() {}
     BSScrapArray(unsigned int auiReserveSize) : BSTArray<T, BSScrapArrayAllocator>(auiReserveSize) {}
-};
-
-// src: PC_PDB_2019 0x141b10930, 0x141b10bf0 (the two members); src: PDB 1.10.155 (its members): a private stand-in
-// because the shared header declares the fields only
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 // src: PDB 1.10.155 (the read-lock policy: its two static members and their parameter)

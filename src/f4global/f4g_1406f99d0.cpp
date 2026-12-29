@@ -2,6 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSPointerHandle.h"
@@ -50,16 +51,6 @@ namespace TupleUtils
         bool operator()(const BSTTuple<T, U>& a, const BSTTuple<T, U>& b) const { return a.Second > b.Second; }
     };
 }
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 class ExtraDataList
 {

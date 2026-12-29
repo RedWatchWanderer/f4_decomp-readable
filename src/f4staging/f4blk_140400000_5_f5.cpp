@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140400000_5_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x140405810
@@ -14,17 +15,6 @@ class TESEffectShader;
 class ShaderReferenceEffect;
 class TESBoundObject;
 class TESObjectREFR;
-
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock

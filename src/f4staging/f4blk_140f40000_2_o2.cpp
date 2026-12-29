@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f40000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
 
@@ -153,11 +154,6 @@ protected:
     ~PlayerControlsRegistration() throw() {
         DAT_1459da218 = 0;
     }
-};
-
-struct BSReadWriteLock {
-    uint32_t state;
-    uint32_t owner;
 };
 
 struct MenuEventSources {
@@ -425,12 +421,6 @@ extern "C" int FUN_140f429e0(void* self, uint8_t* flags)
 
 // @f4 0x140f42a20
 namespace f4m_140f42a20 {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
-
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 

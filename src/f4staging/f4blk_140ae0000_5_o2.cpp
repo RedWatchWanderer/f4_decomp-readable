@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ae0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -190,13 +191,6 @@ Params_140ae5770* FUN_140ae5770(Params_140ae5770* self, uint32_t id, float a, fl
 
 // @f4 0x140ae5890
 namespace f4m_140ae5890 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-};
 class MemoryManager {
 public:
     void Deallocate(void* memory, bool aligned);
@@ -273,10 +267,6 @@ void Interface3D::Renderer::KillSDM() // src: PC_PDB_2019 0x140ae5890
 
 // @f4 0x140ae59b0
 namespace f4m_140ae59b0 {
-struct BSReadWriteLock {
-    uint8_t unk[8];
-};
-
 extern void FUN_141b109b0(BSReadWriteLock* lock);
 extern void FUN_141b10c00(BSReadWriteLock* lock);
 
@@ -336,13 +326,6 @@ ObjAe59b0* fn_140ae59b0(void* arg1, uint32_t arg2, float fArg3, uint8_t bArg4) {
 
 // @f4 0x140ae5ad0
 namespace f4m_140ae5ad0 {
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
-
 extern char DAT_1438cc980[];       // cbuffer
 extern unsigned DAT_1438cce00;     // uiinitFence
 

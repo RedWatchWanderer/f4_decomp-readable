@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140620000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <string.h>
 
 // @f4 0x140622120
@@ -70,17 +71,6 @@ namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
-
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 class TESActorBase;
 
@@ -301,17 +291,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
-
 
 
 // src: symbol map (scatter table template parameters)
@@ -528,10 +507,6 @@ namespace f4m_140622620 {
 class BGSScene;
 class TESTopicInfo;
 
-struct BSReadWriteLock {
-    uint64_t pad;
-};
-
 extern void FUN_141b10830(uint32_t& outCrc, uint64_t value, uint32_t seed);
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);
@@ -606,12 +581,6 @@ class BGSScene;
 class TESTopicInfo {
 public:
     unsigned int GetSceneStartPhaseIndex() const;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 };
 
 namespace BSCRC32 {
@@ -691,17 +660,6 @@ namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
-
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 
 
@@ -963,17 +921,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
 
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
-
 
 
 // src: symbol map (scatter table template parameters)
@@ -1229,17 +1176,6 @@ namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
-
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 
 
@@ -1569,17 +1505,6 @@ namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
-
-// src: PC_PDB_2019
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;    // 00
-    volatile long iLock;        // 04
-};
 
 class BGSSoundOutput;
 

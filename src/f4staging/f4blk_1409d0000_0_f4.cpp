@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409d0000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -143,16 +144,6 @@ public:
         }
         return arspObject != 0;
     }
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;  // +00 guess
-    unsigned int uiLockCount;     // +04 guess
 };
 
 class BSAutoReadLock

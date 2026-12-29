@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140300000_1_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <string.h>
@@ -62,13 +63,6 @@ inline void* GameHeapAlloc(size_t size)
         FUN_141b0f450(&DAT_1438cc980, &DAT_1438cce00);
     return FUN_141b0efd0(&DAT_1438cc980, size, 0, false);
 }
-
-// Read/write lock taken for writing here.
-struct BSReadWriteLock
-{
-    uint32_t threadID;
-    long lockCount;
-};
 
 void FUN_141b109b0(BSReadWriteLock* lock) throw();
 void FUN_141b10c00(BSReadWriteLock* lock) throw();

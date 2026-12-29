@@ -2,6 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
@@ -126,16 +127,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 public:
     BSScrapArray() {}
     explicit BSScrapArray(uint32_t auiInitialReserve) : BSTArray<T, BSScrapArrayAllocator>(auiInitialReserve) {}
-};
-
-// The engine's reader/writer lock.  src: PC_PDB_2019 (class key, members)
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile long uiLock;
 };
 
 // A navigation mesh, reference counted.  src: PC_PDB_2019 (class key, GetBounds)

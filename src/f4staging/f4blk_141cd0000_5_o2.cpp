@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141cd0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -861,7 +862,6 @@ namespace f4m_141cd5c40 {
 class NiAVObject;
 class NiNode;
 class BSParticleSystemManager;
-class BSReadWriteLock;
 
 extern BSReadWriteLock DAT_14609a038;
 
@@ -1013,15 +1013,6 @@ struct NodeHolder {
         if (m_pObject)
             m_pObject->DecRefCount();
     }
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
 };
 
 extern BSReadWriteLock DAT_14609a038;     // ParticleSystemManagerLock
@@ -1189,13 +1180,6 @@ void FUN_141cd5e10(void* unused0, void* unused1, void* unused2, Counted_141cd5e1
 namespace f4m_141cd5e40 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long) throw();
 
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
-  void LockForRead() throw();
-  void UnlockRead() throw();
-};
 struct BSAutoWriteLock {
   BSReadWriteLock *lock;
   explicit BSAutoWriteLock(BSReadWriteLock &arLock) throw() : lock(&arLock) { lock->LockForWrite(); }

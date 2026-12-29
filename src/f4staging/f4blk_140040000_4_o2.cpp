@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140040000_4_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include <string.h>
 #include <wchar.h>
@@ -657,19 +658,6 @@ bool ExtraInitActions::Remove(InitActionI* action) {
 
 // @f4 0x140044cb0
 namespace f4m_140044cb0 {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;            // 00
-    volatile uint32_t uiLockCount;      // 04
-};
-
 // src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
 {

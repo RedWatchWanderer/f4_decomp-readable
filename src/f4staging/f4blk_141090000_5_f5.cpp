@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141090000_5_f5.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 
 // @f4 0x141095b40
@@ -124,16 +125,6 @@ public:
 template <class K, class V, template <class, class> class Table>
 class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<K, V, Table> >
 {
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;     // name is a guess
-    volatile unsigned int uiLockCount;   // name is a guess
 };
 
 template <class T>

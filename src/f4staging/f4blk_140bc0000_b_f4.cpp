@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140bc0000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <memory>
 #include <new>
@@ -211,14 +212,6 @@ void TerminalMenuUtils::StripCarriageReturns(BSStringT<char, -1, DynamicMemoryMa
 
 // @f4 0x140bcb820
 namespace f4m_140bcb820 {
-// A lock with readers and writers.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForRead();
-    void UnlockRead();
-    uint8_t pad00[8];
-};
 // Holds a read lock for its scope.  src: PC_PDB_2019 (class name)
 class BSAutoReadLock {
 public:

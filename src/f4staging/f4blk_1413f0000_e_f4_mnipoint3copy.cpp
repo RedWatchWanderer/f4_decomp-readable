@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -122,17 +123,6 @@ public:
     }
 
     float w;
-};
-
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 // src: PC_PDB_2019 (BSAutoReadLock)

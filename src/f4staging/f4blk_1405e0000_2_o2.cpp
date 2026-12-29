@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405e0000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
@@ -280,11 +281,6 @@ class BSUntypedPointerHandle {
 
 template <class T, unsigned int InlineCapacity>
 class BSTSmallArray;
-
-class BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lockState;
-};
 
 struct QUEST_DATA {
     uint16_t flags;

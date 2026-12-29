@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140dc0000_9_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -505,13 +506,6 @@ public:
     NiTObjectArray<NiPointer<NiAVObject>> m_kChildren;
     uint32_t DirtyState;
     float fMeshLODFadeAmount;
-};
-
-// src: modding community
-class BSReadWriteLock
-{
-    uint32_t writerThread;
-    uint32_t lockValue;
 };
 
 // src: PC_PDB_2019 0x140dc95b0

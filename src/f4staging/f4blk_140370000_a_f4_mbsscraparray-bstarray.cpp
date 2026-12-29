@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include <new>
 #include "NiPoint3.h"
@@ -124,15 +125,6 @@ public:
 namespace BSContainer {
 enum ForEachResult { kStop = 0, kContinue = 1 };
 }
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
 
 class BSAutoReadLock {
 public:

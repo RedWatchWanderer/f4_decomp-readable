@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403f0000_e_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <cstdint>
 #include "BSSpinLock.h"
@@ -122,15 +123,6 @@ uint32_t FUN_1403fe0e0(SlotTableOwner* owner, void* key, uint32_t value)
 
 // @f4 0x1403fe140
 namespace f4m_1403fe140 {
-// A lock that many readers or one writer can hold.  src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t unk00;
-    uint32_t unk04;
-};
-
 // Holds a read lock for as long as it lives.
 struct BSAutoReadLock {
     explicit BSAutoReadLock(BSReadWriteLock* toLock) throw() : lock(toLock) { lock->LockForRead(); }

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d90000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -14,17 +15,6 @@ class Actor;
 class AIProcess;
 class TESPackage;
 class HandleManager;
-
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 // src: PC_PDB_2019 (BSAutoLock<BSReadWriteLock,BSAutoLockReadLockPolicy>: the read-lock policy of the scoped guard).
 template <class T>

@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <new>
@@ -16,11 +17,6 @@ public:
   unsigned LoadVariableSizedValue();
   bool LoadFormID(unsigned &);
   void LoadDataEndian(void *, unsigned, unsigned);
-};
-class BSReadWriteLock {
-public:
-  void LockForWrite();
-  void UnlockWrite();
 };
 extern BSReadWriteLock DAT_1459d6538;
 extern __declspec(thread) unsigned DAT_146a8c9c0;

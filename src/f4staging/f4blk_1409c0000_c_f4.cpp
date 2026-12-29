@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409c0000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -38,16 +39,6 @@ enum ForEachResult
     CONTINUE = 1
 };
 }
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x0
-    volatile unsigned int uiLock;  // 0x4
-};
 
 // Holds a lock for reading for its scope.
 class BSAutoReadLock
@@ -680,15 +671,6 @@ public:
     uint32_t iFormID;                     // +0x14
     uint16_t sInGameFormFlags;            // +0x18
     uint8_t cFormType;                    // +0x1a
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
 };
 
 class BSAutoWriteLock {

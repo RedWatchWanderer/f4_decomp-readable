@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -17,17 +18,6 @@ namespace BSCRC32
 {
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
-
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -217,19 +207,6 @@ namespace BSCRC32
 {
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
-
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-	void LockForWrite();
-	void UnlockWrite();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -478,19 +455,6 @@ namespace BSCRC32
 {
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
-
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-	void LockForWrite();
-	void UnlockWrite();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy
@@ -784,19 +748,6 @@ namespace BSCRC32
 {
 	void GenerateCRC(unsigned int& aruiCRC, unsigned int auiData, unsigned int auiSeed);
 }
-
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes: the writing thread's id, then the lock count).
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-	void LockForWrite();
-	void UnlockWrite();
-
-	uint32_t uiWriterThread;
-	volatile uint32_t uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

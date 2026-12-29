@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140f30000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <math.h>
 #include <stdint.h>
 
@@ -25,11 +26,6 @@ struct NiPoint3 {
     }
 };
 
-class BSReadWriteLock {
-public:
-    void UnlockWrite();
-    uint32_t writer, state;
-};
 void FUN_141b109b0(BSReadWriteLock*);
 struct WriteGuard {
     BSReadWriteLock* lock;
@@ -78,12 +74,6 @@ void SetRotationTarget(RotationState& rotation, const NiPoint3& requested, float
 
 // @f4 0x140f384c0
 namespace f4m_140f384c0 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
-
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
 struct AutoWriteLock {

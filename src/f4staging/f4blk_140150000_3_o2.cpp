@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140150000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <string.h>
 #include <stdlib.h>
 #include <windows.h>
@@ -8,12 +9,6 @@
 
 // @f4 0x140153120
 namespace f4m_140153120 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
-
 class BGSSaveGameBuffer {
 public:
     void SaveFormID(unsigned int auiFormID, unsigned int auiVersion);
@@ -102,19 +97,6 @@ namespace BSCRC32
 {
     void GenerateCRC(uint32_t& crc, uint32_t key, uint32_t seed);
 }
-
-// src: symbol map (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile int32_t iLock;
-};
 
 // src: PC_PDB_2019 (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
@@ -745,7 +727,6 @@ struct SavedContext {
     uint32_t context;
 };
 
-class BSReadWriteLock;
 extern BSReadWriteLock DAT_1458d4130;
 extern BSReadWriteLock DAT_1458d4138;
 void FUN_141b109b0(BSReadWriteLock* lock);

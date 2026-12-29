@@ -151,16 +151,6 @@ void BGSInventoryList::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
 
 // @f4 0x1401ad400
 namespace f4m_1401ad400 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile uint32_t uiWriterThread;
-    volatile uint32_t uiLockValue;
-};
-
 class BSAutoReadLock
 {
 public:
@@ -235,12 +225,6 @@ void BGSInventoryList::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x1401ad570
 namespace f4m_1401ad570 {
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
-
 struct BSAutoWriteLock {
     BSReadWriteLock* lk;
     BSAutoWriteLock(BSReadWriteLock* l) : lk(l) { lk->LockForWrite(); }
@@ -671,17 +655,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     }
     return arspPointer.get() != 0;
 }
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned int m_uiWriterThread;
-    unsigned int m_uiLockCount;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy

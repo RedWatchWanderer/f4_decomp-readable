@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d30000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSPointerHandle.h"
@@ -766,17 +767,6 @@ void ReferenceCleanupQueue::PostCleanup()
 
 // @f4 0x140d32b90
 namespace f4m_140d32b90 {
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
 // Scoped read lock.  src: PC_PDB_2019 (BSAutoReadLock)
 class BSAutoReadLock
 {

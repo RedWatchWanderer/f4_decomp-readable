@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 
@@ -9,16 +10,6 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace f4m_140f3c230 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
-
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e20000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -27,12 +28,6 @@ public:
 };
 
 class ActorValueInfo : public TESForm {};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {
@@ -193,17 +188,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
 // Scoped write lock.  src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
 {
@@ -261,12 +245,6 @@ void ActorValueStorage::RemoveBaseActorValue(const ActorValueInfo& arInfo)
 
 // @f4 0x140e25e30
 namespace f4m_140e25e30 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
-
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
 struct AutoWriteLock {
@@ -316,14 +294,6 @@ struct MemoryContextScope {
     MemoryContextScope(uint32_t c) : uiPrevious(DAT_146a8c9c0) { DAT_146a8c9c0 = c; }
     ~MemoryContextScope() { DAT_146a8c9c0 = uiPrevious; }
     uint32_t uiPrevious;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
 };
 
 class BSAutoWriteLock {

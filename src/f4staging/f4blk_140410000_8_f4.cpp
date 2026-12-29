@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140410000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <new>
 
 // @f4 0x140418140
@@ -21,17 +22,6 @@ public:
 
 protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    uint32_t uiThreadID;
-    volatile uint32_t uiLockCount;
 };
 
 class BSAutoReadLock {

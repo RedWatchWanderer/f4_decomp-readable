@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140740000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -10,16 +11,6 @@ namespace f4m_14074f3c0 {
 namespace BSContainer {
 enum ForEachResult { kStop, kContinue };
 }
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
@@ -180,15 +171,6 @@ public:
     ~AutoMemContext() { DAT_146a8c9c0 = previous; }
 
     uint32_t previous;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
 };
 
 class BSAutoWriteLock {
@@ -498,9 +480,6 @@ void NavMeshInfoMap::AddNavMeshInfo(NavMeshInfo* apNavMeshInfo)
 
 // @f4 0x14074f610
 namespace f4m_14074f610 {
-class BSReadWriteLock {
-  unsigned state[2];
-};
 extern void FUN_141b109b0(BSReadWriteLock *self);
 extern void FUN_141b10c00(BSReadWriteLock *self);
 extern void FUN_141b107a0(unsigned &aiCRC, unsigned auiData,
@@ -613,7 +592,6 @@ void NavMeshInfoMap::RemoveNavMeshInfo(unsigned auiNavMeshID) {
 // @f4 0x14074f7d0
 namespace f4m_14074f7d0 {
 class BSNavmeshInfo;
-class BSReadWriteLock;
 class MemoryManager;
 class NavMeshInfoMap;
 class TESFile;
@@ -729,9 +707,6 @@ struct InfoTable {
 struct MapMethods {
   void (*methods[0x148 / 8])();
   void (*SetAltered)(NavMeshInfoMap *, bool);
-};
-class BSReadWriteLock {
-  unsigned state[2];
 };
 class NavMeshInfoMap {
   MapMethods *vtable;

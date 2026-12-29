@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
@@ -162,12 +163,6 @@ public:
     else
       m_owner.releaseReadAccess();
   }
-};
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-  void UnlockWrite();
 };
 class hknpWorld : public hkReferencedObject {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c40000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -1605,16 +1606,6 @@ void PipboyStatusData::UpdateMenuOpened()
 
 // @f4 0x140c45c30
 namespace f4m_140c45c30 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
-};
-
 template <class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }

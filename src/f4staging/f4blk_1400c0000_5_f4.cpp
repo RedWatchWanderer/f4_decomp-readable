@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400c0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
@@ -17,15 +18,6 @@ template <class T1, class T2>
 struct BSTTuple {
     T1 first;
     T2 second;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 class BSAutoReadLock {
@@ -208,15 +200,6 @@ bool FUN_1400c5350(ExtraKeywordsState_1400c5350* self, void* arKeyword, bool aAl
 
 // @f4 0x1400c5450
 namespace f4m_1400c5450 {
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
 class BSAutoReadLock {
 public:
     BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
@@ -379,16 +362,6 @@ struct Unknown1400c58a0ScrapArray {
 
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
-};
-
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock, f4decomp_symbols.json
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
 };
 
 // Locks a BSReadWriteLock for reading.  src: PC_PDB_2019 (BSAutoLockReadLockPolicy)

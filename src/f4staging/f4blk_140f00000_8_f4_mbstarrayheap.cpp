@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -461,15 +462,6 @@ public:
     {
         TManagerInterface::GetSmartPointer(ahHandle, *this);
     }
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 class BSExtraData

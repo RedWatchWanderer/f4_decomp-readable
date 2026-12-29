@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140800000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -22,12 +23,6 @@ template <class T, class H> class BSPointerHandle {
     bool operator==(const BSPointerHandle &rhs) const { return handle.uiHandle == rhs.handle.uiHandle; }
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> ObjectRefHandle;
-class BSReadWriteLock {
-  public:
-    unsigned writer, state;
-    void LockForWrite() throw();
-    void UnlockWrite();
-};
 template <class T> struct WritePolicy {
     static void Lock(T &lock) { lock.LockForWrite(); }
     static void Unlock(T &lock) { lock.UnlockWrite(); }

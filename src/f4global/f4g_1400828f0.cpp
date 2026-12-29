@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #define FTOK(a,b,c,d) ((unsigned int)(((a)) | ((b) << 8) | ((c) << 16) | ((d) << 24)))
 #include <new>
 #include <intrin.h>
@@ -86,7 +87,6 @@ class BSIntrusiveRefCounted;
 
 class BaseExtraList;
 
-class BSReadWriteLock;
 
 class ExtraDataList;
 
@@ -368,13 +368,6 @@ public:
 
 
 
-
-class BSReadWriteLock
-{
-public:
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
-};
 
 
 

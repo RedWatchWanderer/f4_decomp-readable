@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401a0000_f_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -10,16 +11,6 @@ namespace f4m_1401af000 {
 class BGSLoadFormBuffer;
 class TESBoundObject;
 class InventoryStack;
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    volatile uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 struct InventoryReadLock {
     BSReadWriteLock* lock;
@@ -1232,16 +1223,6 @@ namespace f4m_1401afa20 {
 class BGSLoadFormBuffer;
 class TESBoundObject;
 class InventoryStack;
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    volatile uint32_t writerThread;
-    volatile uint32_t lockState;
-};
 
 struct InventoryReadLock {
     BSReadWriteLock* lock;

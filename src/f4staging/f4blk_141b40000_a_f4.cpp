@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b40000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 
 // @f4 0x141b4a560
@@ -178,9 +179,6 @@ struct PathMap {
 };
 struct PathArray {
   char pad[24];
-};
-struct BSReadWriteLock {
-  char pad[8];
 };
 
 namespace BSSystemFileStreamer {

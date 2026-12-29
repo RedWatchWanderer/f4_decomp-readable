@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -10,16 +11,6 @@
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace f4m_141b8d010 {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x141b109b0, 0x141b10c00
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
 
 // src: reasoned name (RAII write-lock guard for BSReadWriteLock)
 class BSAutoWriteLock {

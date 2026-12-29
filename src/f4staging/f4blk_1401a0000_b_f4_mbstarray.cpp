@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
@@ -78,14 +79,6 @@ template<int IndexBits, int AgeBits> class BSUntypedPointerHandle {
 template<class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-private:
-    unsigned owningThread;
-    volatile unsigned lockCount;
-};
 template<class T> struct BSAutoLockReadLockPolicy {
     static void Lock(T& lock) { lock.LockForRead(); }
     static void Unlock(T& lock) { lock.UnlockRead(); }

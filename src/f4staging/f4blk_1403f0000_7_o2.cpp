@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403f0000_7_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -156,15 +157,6 @@ namespace f4m_1403f71a0 {
 class Actor;
 class TESFurniture;
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 0 };
-
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
 
 class BSAutoWriteLock
 {

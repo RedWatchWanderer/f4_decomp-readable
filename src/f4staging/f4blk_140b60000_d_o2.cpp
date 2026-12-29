@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b60000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include <functional>
@@ -134,7 +135,6 @@ Entry* FUN_140b6da70(const char* str)
 
 // @f4 0x140b6db30
 namespace f4m_140b6db30 {
-class BSReadWriteLock { public: void LockForWrite(); void UnlockWrite(); };
 struct ImageReceiver;
 struct ImageDownloadRequest { char unk00[0x3c]; int state; };
 extern BSTArrayHeapAllocator DAT_145a67bb8;

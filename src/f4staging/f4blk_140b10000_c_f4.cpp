@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b10000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "NiExtraData.h"
@@ -623,11 +624,6 @@ void ExamineMenu::AttachModToPreview(bool abStoreModelPosition) {
 
 // @f4 0x140b1c8c0
 namespace f4m_140b1c8c0 {
-struct BSReadWriteLock {
-    uint32_t threadID;
-    uint32_t lockCount;
-};
-
 extern void FUN_141b10930(BSReadWriteLock* lock);
 extern void FUN_141b10bf0(BSReadWriteLock* lock);
 

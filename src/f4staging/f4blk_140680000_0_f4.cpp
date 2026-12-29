@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140680000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -27,16 +28,6 @@ namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
 }
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile unsigned int uiWriterThread;
-    volatile unsigned int uiLockValue;
-};
 
 class BSAutoReadLock
 {
@@ -217,16 +208,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
 }
 
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile unsigned int uiWriterThread;
-    volatile unsigned int uiLockValue;
-};
-
 class BSAutoReadLock
 {
 public:
@@ -396,13 +377,6 @@ bool BSFaceGenModelMap::GetAt(const char* apName, NiPointer<BSFaceGenModel>& rsp
 
 // @f4 0x1406803d0
 namespace f4m_1406803d0 {
-class BSReadWriteLock {
-  unsigned writerThread;
-  volatile unsigned lockCount;
-
-public:
-  void UnlockWrite();
-};
 extern void FUN_141b109b0(BSReadWriteLock *);
 class BSWriteLockGuard {
   BSReadWriteLock *lock;
@@ -589,13 +563,6 @@ void BSFaceGenModelMap::RemoveAllUnusedModels() {
 
 // @f4 0x1406806a0
 namespace f4m_1406806a0 {
-class BSReadWriteLock {
-  unsigned writerThread;
-  volatile unsigned lockCount;
-
-public:
-  void UnlockWrite();
-};
 extern void FUN_141b109b0(BSReadWriteLock *);
 class BSWriteLockGuard {
   BSReadWriteLock *lock;

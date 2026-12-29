@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140eb0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <new>
@@ -34,14 +35,6 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     T& operator[](unsigned int auiIndex) const { return static_cast<T*>(data)[auiIndex]; }
-};
-
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 };
 
 // src: PC_PDB_2019 (BSAutoReadAndWriteLockPolicy: the read side)
@@ -266,11 +259,6 @@ typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
 
 
 
-class BSReadWriteLock {
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-};
 class BSAutoReadLock {
     BSReadWriteLock* lock;
 

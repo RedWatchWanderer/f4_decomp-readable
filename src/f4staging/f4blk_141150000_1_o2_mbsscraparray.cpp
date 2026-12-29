@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSSpinLock.h"
 #include "BSScrapArray.h"
@@ -429,17 +430,6 @@ public:
         pThread->SetFailed(true);
         pThread->Ascend();
     }
-};
-
-// src: PC_PDB_2019 BSReadWriteLock
-class BSReadWriteLock
-{
-public:
-    void LockForRead();        // 0x141b10930
-    void UnlockRead();         // 0x141b10bf0
-
-    unsigned int uiWriterThread;
-    unsigned int uiLockValue;
 };
 
 struct FindPerchFunctor;

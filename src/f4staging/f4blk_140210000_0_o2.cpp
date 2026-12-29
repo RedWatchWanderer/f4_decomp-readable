@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140210000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -214,12 +215,6 @@ class TESDataHandler {
 public:
   char earlierArrays[0x998];
   BSTArray<ActorValueInfo *> actorValueInfos;
-};
-
-class BSReadWriteLock {
-public:
-  void LockForWrite() throw();
-  void UnlockWrite() throw();
 };
 
 template <class T, class Allocator>

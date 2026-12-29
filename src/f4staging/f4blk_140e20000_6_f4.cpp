@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140e20000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -73,18 +74,6 @@ public:
         return Range(first, last);
     }
 
-};
-
-// src: PC_PDB_2019, lock type and method names
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    // src: reasoned names for the lock's owner and state
-    uint32_t writerThread;
-    uint32_t lockState;
 };
 
 // src: PC_PDB_2019, read-lock policy
@@ -172,12 +161,6 @@ void ActorValueStorage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) {
 
 // @f4 0x140e266b0
 namespace f4m_140e266b0 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
-
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
 struct AutoWriteLock {

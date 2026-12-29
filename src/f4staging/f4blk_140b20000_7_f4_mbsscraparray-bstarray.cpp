@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
@@ -81,15 +82,6 @@ public:
             BSTArrayBase::size = 0;
         }
     }
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiThreadID;
-    volatile uint32_t uiSem;
 };
 
 template <class T>

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1416a0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 
@@ -12,12 +13,6 @@ class BSFixedString {
 public:
     BSFixedString& operator=(const BSFixedString& other);
     void* pData;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
 };
 
 class BSAutoReadLock {
@@ -175,17 +170,6 @@ public:
     void* pHandle[2];                 // 0x08
     unsigned __int64 uiRequestID;     // 0x18
     const void* pOwner;               // 0x20
-};
-
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 // Scoped write lock.  src: PC_PDB_2019 (BSAutoWriteLock)

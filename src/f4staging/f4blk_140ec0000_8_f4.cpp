@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140ec0000_8_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -22,15 +23,6 @@ public:
         void* heap;
         char local[N];
     };
-};
-
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
 };
 
 struct BSAutoWriteLock_140ec8640

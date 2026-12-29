@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140090000_b_f2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 
@@ -31,13 +32,6 @@ struct Deletable {
 struct ExtraProjectedDecalData : BSExtraData {
     volatile float width;
     volatile float height;
-};
-
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-    unsigned int owningThread;
-    volatile unsigned int lockCount;
 };
 
 struct BaseExtraList {

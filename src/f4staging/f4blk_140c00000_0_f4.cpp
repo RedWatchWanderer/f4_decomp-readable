@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140c00000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
@@ -90,10 +91,6 @@ class HUDModeType;
 namespace HUDMode { const HUDModeType& QWorkshopCaravanMode(); }
 extern void FUN_140ae1ff0(const HUDModeType& mode); // SendHUDMessage::PopHudMode
 
-class BSReadWriteLock {
-    unsigned writerThread;
-    unsigned lock;
-};
 template<unsigned Alignment>
 class BSTAlignedHeapArrayAllocator {
 public:

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141b20000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <new>
@@ -138,17 +139,6 @@ void FUN_141b282b0(void* apArg1)
 
 // @f4 0x141b285a0
 namespace f4m_141b285a0 {
-// src: PC_PDB_2019 (BSReadWriteLock, 8 bytes)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
-
 extern BSReadWriteLock DAT_145b5be70;   // guards the input context stack
 
 namespace UserEvents
@@ -247,13 +237,6 @@ public:
     BSFixedString& operator=(const BSFixedString& rhs) throw();
 
     BSStringPool::Entry* pData;
-};
-
-// src: PC_PDB_2019
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead() throw();
 };
 
 extern BSReadWriteLock DAT_145b5be70;

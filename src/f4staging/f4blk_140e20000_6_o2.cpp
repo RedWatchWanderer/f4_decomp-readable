@@ -1,20 +1,13 @@
 // src/f4staging/f4blk_140e20000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include "BSScrapArray.h"
 
 // @f4 0x140e260a0
 namespace f4m_140e260a0 {
-// src: modding community (lock type)
-struct BSReadWriteLock {
-    __declspec(nothrow) void UnlockWrite();
-
-    uint32_t owningThread;
-    uint32_t lockState;
-};
-
 __declspec(nothrow) void FUN_141b109b0(BSReadWriteLock* lock);
 
 // src: reasoned name (a scoped write lock)
@@ -171,15 +164,6 @@ extern "C" void FUN_141b109b0(void* lock);
 extern "C" void FUN_140e27040(void* context, void* object);
 extern "C" void FUN_140e271c0(void* context, void* array);
 
-// The engine's read/write lock.  src: modding community
-struct BSReadWriteLock
-{
-    uint32_t m_uOwningThread;  // 0x00
-    uint32_t m_uLockCount;     // 0x04
-
-    void UnlockWrite();
-};
-
 // The object the write session touches.  src: reasoned name
 struct CacheObject
 {
@@ -241,11 +225,6 @@ void FUN_140e26440(void)
 
 // @f4 0x140e26450
 namespace f4m_140e26450 {
-// The write lock held while the two arrays are replaced.
-struct BSReadWriteLock {
-    void UnlockWrite();
-};
-
 void FUN_141b109b0(BSReadWriteLock* lock);   // acquire write lock
 void FUN_140e266b0(void* target);            // release the target's arrays
 void FUN_140e26d40(const void* source, void* target);

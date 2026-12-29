@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1409d0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 
@@ -9,15 +10,6 @@ namespace f4m_1409d5000 {
 class BSExtraData;
 class TBO_InstanceData;
 class BGSMod;
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiWriterThread;
-    int32_t iLock;
-};
 
 class BSAutoReadLock
 {
@@ -151,17 +143,6 @@ namespace Attachment {
 class Mod;
 }
 }
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLockState;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {

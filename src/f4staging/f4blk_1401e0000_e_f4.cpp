@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401e0000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -822,15 +823,6 @@ struct OBJ_REFR {
     TESBoundObject* pObjectReference;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
-
 struct BSAutoReadLock {
     BSReadWriteLock* pLock;
 
@@ -938,15 +930,6 @@ Workshop::AssignmentCategory Workshop::GetAssignmentCategoryForActor(TESObjectRE
 
 // @f4 0x1401eeab0
 namespace f4m_1401eeab0 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned char m_pad_0000[8];
-};
-
 template <class T>
 struct BSAutoLockReadLockPolicy
 {

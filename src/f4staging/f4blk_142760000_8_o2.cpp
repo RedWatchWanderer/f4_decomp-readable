@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142760000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -39,18 +40,6 @@ namespace f4m_142768000 {
 
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // __imp_Sleep 0x142c175b8
-
-// 8 bytes: the writing thread's id, then the reader count with the write flag 0x80000000. All four are calls.
-class BSReadWriteLock {
-public:
-    void LockForRead();     // 0x141b10930
-    void LockForWrite();    // 0x141b109b0
-    void UnlockRead();      // 0x141b10bf0
-    void UnlockWrite();     // 0x141b10c00
-
-    uint32_t writerThread;
-    uint32_t lockState;
-};
 
 // 4 bytes, one word: 0 free, 1 taken. Both halves are inline in the game; Lock below is byte for byte the
 // out-of-line copy at 0x140004c90.

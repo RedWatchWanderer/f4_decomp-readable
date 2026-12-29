@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1413f0000_d_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <intrin.h>
 
@@ -150,16 +151,6 @@ class BSSimpleList
 public:
     T kItem;
     BSSimpleList* pNext;
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    volatile int iLock;
 };
 
 class BSAutoReadLock

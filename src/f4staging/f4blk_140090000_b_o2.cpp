@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140090000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -121,11 +122,6 @@ struct BaseExtraList {
     BSExtraData* pExtraData;                        // 0x00
     uint32_t uiUnk08;                               // 0x08
     uint64_t uiUnk10;                               // 0x10
-};
-
-struct BSReadWriteLock {
-    uint32_t uiUnk00;                               // 0x00
-    uint32_t uiUnk04;                               // 0x04
 };
 
 struct ExtraObjectSavedUnrecoverableSubgraphs : BSExtraData {

@@ -1,9 +1,9 @@
 // src/f4staging/f4blk_140b60000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <functional>
-#include "BSSpinLock.h"
 
 // @f4 0x140b6e220
 #pragma push_macro("SF_INLINE")
@@ -392,16 +392,6 @@ public:
 
 
 
-// The engine's reader-writer lock.  src: PC_PDB_2019 (class name)
-class BSReadWriteLock {
-public:
-    // src: PC_PDB_2019 (bound names)
-    void LockForRead();
-    void UnlockRead();
-    uint32_t threadID;
-    int lockValue;
-};
-
 // A position in a BSTArray.  src: PC_PDB_2019 (class name; the game passes it by address, so it has a copy
 // constructor)
 template <class T>
@@ -502,10 +492,6 @@ struct DictionaryEntry {
     int32_t value;   // +0x14, written from the first argument
     uint64_t unk18;
     BSStringT text;  // +0x20, written from the third argument
-};
-
-struct BSReadWriteLock {
-    BSSpinLock spinLock;
 };
 
 extern DictionaryEntry** DAT_145a67bd0;  // entry table

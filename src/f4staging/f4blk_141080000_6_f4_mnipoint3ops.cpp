@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
@@ -467,16 +468,6 @@ public:
     Entry* pTerminator;
     uint64_t uiAllocator;      
     Entry* pTable;
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 template <class T>

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142500000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <xmmintrin.h>
@@ -86,11 +87,6 @@ void FUN_141b10bf0(void*);
 float FUN_14250a360(const void*, float);
 }
 
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    volatile uint32_t lock;
-};
-
 struct BSAutoReadLock {
     BSReadWriteLock* lock;
     BSAutoReadLock(BSReadWriteLock* l) : lock(l) { FUN_141b10930(lock); }
@@ -148,12 +144,6 @@ bool fn_142506780(const PathFollowerSub* self, float* afDist) {
 
 // @f4 0x142506830
 namespace f4m_142506830 {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
-
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 
@@ -213,16 +203,6 @@ bool FUN_142506830(PathFollowerStandardTimeView* part, void* result)
 
 // @f4 0x1425068d0
 namespace f4m_1425068d0 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLock;
-};
-
 class BSAutoReadLock
 {
 public:
@@ -328,12 +308,6 @@ bool MovementAgentPathFollowerStandard::GetStoppingPoint(NiPoint3A& arRetStoppin
 
 // @f4 0x1425069b0
 namespace f4m_1425069b0 {
-// src: modding community (BSReadWriteLock)
-struct BSReadWriteLock {
-    uint32_t threadID;
-    volatile long lock;
-};
-
 void FUN_141b10930(BSReadWriteLock* lock) throw();  // BSReadWriteLock::LockForRead
 void FUN_141b10bf0(BSReadWriteLock* lock) throw();  // BSReadWriteLock::UnlockRead
 

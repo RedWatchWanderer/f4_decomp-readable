@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140da0000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include <stdint.h>
 #include <emmintrin.h>
@@ -110,14 +111,6 @@ void Actor::ProcessDamageImpacts()
 
 // @f4 0x140da6200
 namespace f4m_140da6200 {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
 extern int DAT_1438cce00;
 extern uint32_t DAT_1438cce04;
 extern MemoryManager DAT_1438cc980;
@@ -194,12 +187,6 @@ void FUN_140da6200(Owner* self, void* p, bool flag)
 
 // @f4 0x140da6310
 namespace f4m_140da6310 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
-
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
 struct AutoWriteLock {
@@ -285,12 +272,6 @@ void Target_140da6310::Fn(void* arg2) {
 
 // @f4 0x140da6510
 namespace f4m_140da6510 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
-
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
 struct AutoWriteLock {

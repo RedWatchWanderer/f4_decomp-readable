@@ -175,15 +175,6 @@ static inline void* AllocateMemory(size_t size)
     return MemoryManager::GetSingleton()->Allocate(size, 0, false);
 }
 
-struct BSReadWriteLock
-{
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
 template <class T>
 struct BSAutoLockWriteLockPolicy
 {
@@ -415,15 +406,6 @@ void MovementPathManagerArbiter::ClearGoal()
 
 // @f4 0x1424ff960
 namespace f4m_1424ff960 {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
 void FUN_141b109b0(BSReadWriteLock* lock);
 
 class BSAutoWriteLock_1424ff960
@@ -620,16 +602,6 @@ public:
     void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
 protected:
     static void UpdateInitState(char* buffer, uint32_t* initFence);
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
 };
 
 class BSAutoWriteLock

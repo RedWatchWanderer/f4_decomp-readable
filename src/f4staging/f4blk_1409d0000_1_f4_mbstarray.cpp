@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSTSmallArrayHeapAllocator_16.h"
 #include "TESForm.h"
@@ -198,14 +199,6 @@ public:
     ScopedInventoryChangeMessageContext(bool, bool);
     ~ScopedInventoryChangeMessageContext();
   };
-};
-class BSReadWriteLock {
-public:
-  unsigned state[2];
-  void LockForWrite();
-  void UnlockWrite();
-  void LockForRead();
-  void UnlockRead();
 };
 template <class L> struct WritePolicy {
   static void Lock(L &lock) { lock.LockForWrite(); }

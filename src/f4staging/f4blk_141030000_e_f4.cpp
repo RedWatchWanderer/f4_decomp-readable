@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141030000_e_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -11,15 +12,6 @@
 // @f4 0x14103e680
 namespace f4m_14103e680 {
 extern float DAT_145ac7a08;
-
-struct BSReadWriteLock
-{
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-
-    uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
 
 struct BSAutoWriteLock_14103e680
 {

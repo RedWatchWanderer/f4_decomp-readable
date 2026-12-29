@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140400000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 
 // @f4 0x140404410
@@ -30,16 +31,6 @@ public:
 
     iterator begin() { return iterator(size == 0 ? 0 : (T*)data); }
     iterator end() { return iterator(size == 0 ? 0 : (T*)data + size); }
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    volatile unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
 };
 
 class BSAutoReadLock

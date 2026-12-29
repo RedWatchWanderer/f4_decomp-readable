@@ -1,6 +1,7 @@
 // src: PC_PDB_2019 0x140088e30 (function name, parameter names)
 // src: PDB 1.10.155 (class, member, method, parameter and enumerator names, layouts, the lock policy)
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 // The shared header's own switch: it declares the array bases' constructors, which the game's code calls out of line.
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
@@ -64,17 +65,6 @@ private:
 enum EXTRA_DATA_TYPE
 {
     EXTRA_FOLLOWER = 0x1d
-};
-
-// src: PDB 1.10.155 (members and methods this function uses; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock

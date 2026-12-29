@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140410000_8_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 
 // @f4 0x140418060
@@ -88,13 +89,6 @@ public:
     ActorValueStorage storage;
 };
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t readers;
-};
-
 struct LockRef {
     BSReadWriteLock* pLock;
     void ReadLock() const { pLock->LockForRead(); }
@@ -133,16 +127,6 @@ ActorValueStorage* FUN_1404180e0(const TESObjectREFR& arReference)
 
 // @f4 0x140418290
 namespace f4m_140418290 {
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
-};
-
 struct BSAutoReadLock
 {
     BSReadWriteLock* pLock;

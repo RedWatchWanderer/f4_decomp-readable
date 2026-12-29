@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403b0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -16,10 +17,6 @@ struct ScopedMemoryContext {
   uint32_t saved;
 };
 
-class BSReadWriteLock {
-public:
-  char lockData[8];
-};
 extern void FUN_141b10930(BSReadWriteLock *self) throw();
 extern void FUN_141b10bf0(BSReadWriteLock *self) throw();
 

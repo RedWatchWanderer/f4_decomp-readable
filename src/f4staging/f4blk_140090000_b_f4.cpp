@@ -1,16 +1,12 @@
 // src/f4staging/f4blk_140090000_b_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 
 // @f4 0x14009b670
 namespace f4m_14009b670 {
 struct BGSKeyword;
-
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-};
 
 extern void FUN_141b109b0(BSReadWriteLock*);
 extern void FUN_141b10c00(BSReadWriteLock*);

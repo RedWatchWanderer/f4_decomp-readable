@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_0_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
@@ -160,17 +161,6 @@ private:
     MEM_CONTEXT iOldMemContext;
 };
 
-// src: PDB 1.10.155 (members and methods this function uses; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -261,12 +251,6 @@ public:
     DAT_146a8c9c0 = context;
   }
   ~MemoryContext() { DAT_146a8c9c0 = saved; }
-};
-class BSReadWriteLock {
-public:
-  unsigned uiWriterThread, uiLock;
-  void LockForWrite();
-  void UnlockWrite();
 };
 class BSAutoWriteLock {
   BSReadWriteLock *pLock;

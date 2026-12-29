@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
@@ -40,19 +41,6 @@ struct BSTTuple
 {
     TFirst First;
     TSecond Second;
-};
-
-// src: PDB 1.10.155 (the two members, the four lock methods used and the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLock;
 };
 
 // src: PDB 1.10.155 (the read lock policy of the scoped lock: its two static calls)

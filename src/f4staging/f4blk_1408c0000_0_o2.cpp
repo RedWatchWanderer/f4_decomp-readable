@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1408c0000_0_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -32,14 +33,6 @@ class Actor {
 public:
     BSPointerHandle<Actor> GetActorHandle() throw();
     float GetRadius() const throw();
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiThreadID;
-    uint32_t uiLockCount;
 };
 
 template <class T>

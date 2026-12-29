@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142540000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <intrin.h>
 
 // @f4 0x14254b0e0
@@ -327,11 +328,6 @@ unsigned char FUN_14254b530() { return 16; }
 
 // @f4 0x14254b540
 namespace f4m_14254b540 {
-struct BSReadWriteLock {
-    volatile int32_t writerThread;
-    volatile int32_t lockCount;
-};
-
 void FUN_141b109b0(BSReadWriteLock* lock) throw();  // lock for write
 void FUN_141b10c00(BSReadWriteLock* lock) throw();  // unlock for write
 
@@ -428,12 +424,6 @@ void MovementPathManagerAgentAvoidBox::Update(const AvoidBoxPathRef& ref, void* 
 
 // @f4 0x14254b630
 namespace f4m_14254b630 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
-
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
 struct AutoWriteLock {

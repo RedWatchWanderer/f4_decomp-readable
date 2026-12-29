@@ -306,12 +306,6 @@ struct UIMenuEntry {
     void* pfStaticUpdate;
 };
 
-struct BSReadWriteLock {
-    void LockForWrite();
-    void UnlockWrite();
-    uint64_t unk00;
-};
-
 template <class T, class Allocator>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
@@ -379,10 +373,6 @@ void UI::AddToMenuStack(UIMenuEntry& menuEntry)
 
 // @f4 0x142044740
 namespace f4m_142044740 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-};
-
 extern BSReadWriteLock DAT_1465774b0;
 
 bool FUN_142045010(void* self, void* item, void** out);
@@ -428,16 +418,6 @@ bool FUN_142044740(Manager* self, Item* item)
 
 // @f4 0x142044af0
 namespace f4m_142044af0 {
-class BSReadWriteLock {
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    unsigned int uiWriterThread;
-    volatile unsigned int uiLockCount;
-};
-
 class BSAutoReadLock {
 public:
     explicit BSAutoReadLock(BSReadWriteLock &arLock) throw() : pLock(&arLock) { pLock->LockForRead(); }

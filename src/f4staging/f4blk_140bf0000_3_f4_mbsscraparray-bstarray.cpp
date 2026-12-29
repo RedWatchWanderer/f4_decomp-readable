@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
@@ -789,16 +790,6 @@ struct RequirementVisitor
     Value* pEntryList;
 };
 struct PerkVisitor { WorkshopMenu* pMenu; Value* pPerks; };
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;     // 0x0
-    volatile unsigned int uiLock;    // 0x4
-};
 
 // A wire attached to a reference, and which of its connections it uses.
 struct PowerConnection

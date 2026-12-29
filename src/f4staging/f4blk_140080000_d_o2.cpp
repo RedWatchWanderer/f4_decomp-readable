@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_d_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSimpleList.h"
 #include <intrin.h>
 #include <type_traits>
@@ -1114,15 +1115,6 @@ struct ScopedMemoryContext
     ~ScopedMemoryContext() throw() { DAT_146a8c9c0 = saved; }
 
     uint32_t saved;
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForWrite() throw();
-    void UnlockWrite() throw();
-    uint32_t uiWriterThread;
-    volatile uint32_t uiLockCount;
 };
 
 class BSAutoWriteLock

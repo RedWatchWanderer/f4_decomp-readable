@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403f0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdlib.h>
 #include <new>
 #include "NiPoint3.h"
@@ -592,16 +593,6 @@ class TBO_InstanceData
 public:
     virtual ~TBO_InstanceData();
     virtual BGSKeywordForm* GetKeywordData() const;     // 08
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
 };
 
 class BSAutoReadLock

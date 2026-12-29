@@ -1,6 +1,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
@@ -343,12 +344,6 @@ public:
 
     BGSChangeFlags changeFlags;
     BGSUnloadedFormBuffer Buffer;
-};
-
-class BSReadWriteLock {
-public:
-    uint32_t writerThread;
-    uint32_t lockCount;
 };
 
 class BGSSaveLoadChangesMap : public BSTHashMap<unsigned int, BGSFormChanges, BSTDefaultScatterTable> {

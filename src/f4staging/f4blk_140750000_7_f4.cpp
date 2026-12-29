@@ -1,13 +1,13 @@
 // src/f4staging/f4blk_140750000_7_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <new>
 #include <stdlib.h>
 
 // @f4 0x140757d30
 namespace f4m_140757d30 {
 class BSPathManager;
-class BSReadWriteLock;
 class NavMeshObstacleManager;
 class BSPathManager {
 public:
@@ -15,11 +15,6 @@ public:
     void RequestPause();
     bool QPaused();
     void Resume();
-};
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
 };
 class NavMeshObstacleManager {
 public:
@@ -180,15 +175,6 @@ struct BSSpinCount {
     }
 
     uint32_t uiCount;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
 };
 
 class BSAutoWriteLock {

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140390000_3_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -10,15 +11,6 @@
 namespace f4m_140393110 {
 class NiNode;
 class ExteriorCellLoader;
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    uint32_t unk00;
-    uint32_t unk04;
-};
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
@@ -152,11 +144,6 @@ void ExteriorCellLoader::AttachLoadedCell(TESObjectCELL* apCell, bool abPreload)
 
 // @f4 0x1403931e0
 namespace f4m_1403931e0 {
-struct BSReadWriteLock {
-    uint32_t writerThread;
-    uint32_t lock;
-};
-
 extern "C" void FUN_141b10930(BSReadWriteLock* lock);
 extern "C" void FUN_141b10bf0(BSReadWriteLock* lock);
 

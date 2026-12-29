@@ -3,6 +3,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
@@ -17,11 +18,6 @@ namespace f4m_140d8ca80 {
 class TESPackage;
 class Calendar;
 class PackageList {};
-class BSReadWriteLock {
-public:
-  unsigned writerThread;
-  volatile unsigned lockCount;
-};
 struct BaseExtraList {
   void *head, *tail, *presence;
 };

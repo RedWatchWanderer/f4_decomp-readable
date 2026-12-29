@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140a90000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include "TESForm.h"
@@ -489,13 +490,6 @@ public:
     class Stack;
     TESBoundObject* pObject;
     BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spStackData;
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
 };
 
 template <class T>

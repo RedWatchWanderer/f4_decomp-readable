@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1408c0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include "TESForm.h"
@@ -230,15 +231,6 @@ struct BSTSingletonSDMBase
 template <class T, template <class> class Policy>
 struct BSTSingletonSDM : public Policy<T>, public BSTSingletonSDMBase
 {
-};
-
-// src: PC_PDB_2019 (BSReadWriteLock; 8 bytes)
-// src: modding-community layout (the writer thread and the lock count)
-class BSReadWriteLock
-{
-public:
-    uint32_t uiWriterThread;    // 00
-    uint32_t uiLockValue;       // 04
 };
 
 // src: PC_PDB_2019 (CombatPositionMap; 0x40 bytes, Map at 08, Lock at 38)

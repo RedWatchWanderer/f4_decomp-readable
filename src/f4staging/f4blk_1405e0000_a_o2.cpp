@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405e0000_a_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include "TESForm.h"
@@ -1201,13 +1202,6 @@ public:
     uint64_t uiUnknown08;   // meaning unknown
     uint64_t uiUnknown10;   // meaning unknown
     uint64_t uiUnknown18;   // meaning unknown
-};
-
-class BSReadWriteLock
-{
-public:
-    uint32_t uiUnknown00;   // meaning unknown
-    uint32_t uiUnknown04;   // meaning unknown
 };
 
 class TESCondition

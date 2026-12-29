@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141250000_c_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -59,14 +60,6 @@ public:
     void DeleteAllDebugText();
     int Print(const char* text, float x, float y, int alignment, int id,
               float duration, int flags, const NiColorA* color);
-};
-
-struct BSReadWriteLock {
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 struct ReadExtraDataLock {

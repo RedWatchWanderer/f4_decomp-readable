@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1405d0000_a_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -55,12 +56,6 @@ public:
     bool HasExternalLink() const { return ((flags >> 20) & 1) != 0; }
     void DetachFromAlias(BGSBaseAlias*);
     void UpdateLinkedAliases() const;
-};
-class BSReadWriteLock {
-    unsigned writerThread, lock;
-public:
-    void LockForWrite();
-    void UnlockWrite();
 };
 struct BSWriteLockGuard {
     BSReadWriteLock* lock;
@@ -223,17 +218,6 @@ namespace f4m_1405dadd0 {
 class BGSLocation;
 class BGSStoryEvent;
 class TESObjectREFR;
-
-// A read/write lock (private copy of the flag-only BSReadWriteLock.h with the two members called here).
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;   // 0x0
-    unsigned int uiLock;           // 0x4
-};
 
 // Holds a lock for writing for its scope.  src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
@@ -505,14 +489,6 @@ void TESQuest::ClearPartialAliasFill()
 
 // @f4 0x1405daf40
 namespace f4m_1405daf40 {
-// src: modding community
-struct BSReadWriteLock {
-    void UnlockWrite();
-
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
-
 void FUN_141b109b0(BSReadWriteLock* lock);
 
 // Holds a write lock for a scope.  src: modding community (BSAutoWriteLock)

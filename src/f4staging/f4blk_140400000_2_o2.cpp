@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140400000_2_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x140402270
@@ -171,14 +172,6 @@ bool TESObjectREFR::FUN_140402360() throw()
 
 // @f4 0x140402520
 namespace f4m_140402520 {
-// src: PC_PDB_2019 (BSReadWriteLock)
-class BSReadWriteLock
-{
-public:
-    void LockForRead() throw();
-    void UnlockRead() throw();
-};
-
 // Holds a read lock for its scope.
 class BSAutoReadLock
 {

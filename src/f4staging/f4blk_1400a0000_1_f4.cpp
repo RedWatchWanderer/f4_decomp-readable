@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1400a0000_1_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <new>
@@ -207,14 +208,6 @@ public:
     BSExtraData* pHead;    // name is a guess
     BSExtraData** ppTail;  // name is a guess
     void* pPresence;       // name is a guess
-};
-
-// src: PC_PDB_2019 (class BSReadWriteLock, 8 bytes; the field names are reasoned).
-class BSReadWriteLock
-{
-public:
-    uint32_t uiWriterThread;
-    uint32_t uiLockCount;
 };
 
 class ExtraDataList

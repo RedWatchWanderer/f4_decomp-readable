@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1401a0000_5_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -82,12 +83,6 @@ bool FUN_1401a5410()
 
 // @f4 0x1401a5420
 namespace f4m_1401a5420 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
-
 extern "C" void FUN_141b109b0(BSReadWriteLock* lock);
 
 struct AutoWriteLock {
@@ -817,14 +812,6 @@ extern "C" void* FUN_141b0efd0(void* apManager, unsigned __int64 auiSize, unsign
 extern "C" void FUN_141b0f450(void* apManager, unsigned int* apuiInitFence);
 extern "C" void FUN_141b109b0(void* apLock);
 extern "C" void FUN_141b10c00(void* apLock);
-
-// The engine's read/write lock, 8 bytes: owner thread, then the reader count.
-class BSReadWriteLock
-{
-public:
-    uint32_t m_uiWriterThread;
-    uint32_t m_uiReaderCount;
-};
 
 // The list of extra data attached to an item.
 class BaseExtraList

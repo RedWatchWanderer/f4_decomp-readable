@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <new>
 #include <string.h>
@@ -11,11 +12,6 @@
 namespace f4m_140b6f080 {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-};
 namespace BSPlatform {
 enum BNetResult : int;
 }

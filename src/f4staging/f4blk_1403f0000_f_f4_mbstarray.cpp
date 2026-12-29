@@ -2,6 +2,7 @@
 // into their original files: standards Q8).
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include "TESForm.h"
 #include <float.h>
@@ -96,11 +97,6 @@ public:
   Stack *spStackData;
   template <class F> BSContainer::ForEachResult ForEachStack(const F &) const;
   static BGSInventoryItem &GetScratchItem();
-};
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
 };
 class InventoryReadGuard {
   BSReadWriteLock *lock;
@@ -329,16 +325,6 @@ class TESForm
 {
 public:
     void* FUN_140154b60(unsigned int auiType);   // TESForm::GetFormComponent (PC_PDB_2019 callee name)
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x00
-    unsigned int uiLock;           // 0x04
 };
 
 class BSAutoReadLock
@@ -700,11 +686,6 @@ public:
   template <class F> BSContainer::ForEachResult ForEachStack(const F &) const;
   static BGSInventoryItem &GetScratchItem();
 };
-class BSReadWriteLock {
-public:
-  void LockForRead();
-  void UnlockRead();
-};
 class InventoryReadGuard {
   BSReadWriteLock *lock;
 
@@ -943,16 +924,6 @@ class TESForm
 {
 public:
     void* FUN_140154b60(unsigned int auiType);   // TESForm::GetFormComponent (PC_PDB_2019 callee name)
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-
-    unsigned int uiWriterThread;   // 0x00
-    unsigned int uiLock;           // 0x04
 };
 
 class BSAutoReadLock

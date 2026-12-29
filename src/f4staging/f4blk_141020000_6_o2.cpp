@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_141020000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -60,16 +61,6 @@ class CombatTarget : public CombatActor {
     AITimeStamp lastLostTime;
     ActorHandle detectingActor;
     uint16_t attackerCount;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
 };
 
 template <class T> struct BSAutoLockReadLockPolicy {
@@ -341,16 +332,6 @@ template <class T> class NiPointer { T* object; };
 
 class CombatMember : public CombatActor {
     NiPointer<CombatCluster> cluster;
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    uint32_t writerThread;
-    volatile uint32_t lockState;
 };
 
 template <class T> struct BSAutoLockReadLockPolicy {

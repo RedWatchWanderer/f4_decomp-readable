@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140080000_2_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 
 // @f4 0x140082240
@@ -40,19 +41,6 @@ public:
 
 private:
     MEM_CONTEXT iOldMemContext;
-};
-
-// src: PDB 1.10.155 (members and methods this function uses; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
 };
 
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the read-lock and write-lock policies of the shared header's
@@ -138,19 +126,6 @@ struct MemoryContextScope
     ~MemoryContextScope() { DAT_146a8c9c0 = uiSaved; }
 
     uint32_t uiSaved;
-};
-
-// src: PC_PDB_2019 (BSReadWriteLock, reduced)
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void LockForWrite();
-    void UnlockRead();
-    void UnlockWrite();
-
-    uint32_t uiWriterThread;   // 00
-    uint32_t uiLockCount;      // 04
 };
 
 // src: PC_PDB_2019 (BSAutoReadLock)
@@ -312,17 +287,6 @@ enum EXTRA_FLAGS_ENUM
     EXTRA_FLAGS_DO_NOT_CLEAR_MASK = 0x20
 };
 
-// src: PDB 1.10.155 (members and methods this function uses; the size, 0x8)
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();
-    void UnlockWrite();
-
-    unsigned int uiWriterThread;
-    unsigned int uiLock;
-};
-
 // src: PDB 1.10.155 (Lock and Unlock with their parameter): the write-lock policy of the shared header's BSAutoLock
 template <class T>
 struct BSAutoLockWriteLockPolicy
@@ -458,16 +422,6 @@ class BSIntrusiveRefCounted
 {
 public:
 	volatile uint32_t RefCount;	// +0x00
-};
-
-class BSReadWriteLock
-{
-public:
-	void LockForRead();
-	void UnlockRead();
-
-	uint32_t uiReaderThread;	// +0x00
-	uint32_t uiReaderCount;		// +0x04
 };
 
 class BSAutoReadLock

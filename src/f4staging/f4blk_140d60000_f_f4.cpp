@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140d60000_f_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 
 
 // @f4 0x140d6fa70
@@ -13,16 +14,6 @@ class TESForm;
 class MagicItem;
 
 extern uint32_t DAT_1438cce04;
-
-class BSReadWriteLock
-{
-public:
-	void LockForWrite();
-	void UnlockWrite();
-
-	volatile int32_t iWriterThread;
-	volatile int32_t iLockCount;
-};
 
 class BSAutoWriteLock
 {

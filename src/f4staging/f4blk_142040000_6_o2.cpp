@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_142040000_6_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -216,12 +217,6 @@ void Dispatcher_142046110::FUN_142046110(Event_142046110* event)
 namespace f4m_1420461d0 {
 class BSFixedString;
 
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
-
 namespace Scaleform {
 class RefCountVImpl {
 public:
@@ -306,12 +301,6 @@ void FUN_1420461d0(UI* ui)
 // @f4 0x1420462d0
 namespace f4m_1420462d0 {
 class BSFixedString;
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-};
 
 namespace Scaleform {
 class RefCountVImpl {

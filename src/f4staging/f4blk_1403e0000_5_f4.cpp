@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1403e0000_5_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
@@ -70,15 +71,6 @@ NiExtraData* FUN_1403e5290()
 
 // @f4 0x1403e5ac0
 namespace f4m_1403e5ac0 {
-class BSReadWriteLock
-{
-public:
-    void UnlockWrite();
-
-    uint32_t writerThread;
-    uint32_t lockCount;
-};
-
 void FUN_141b109b0(BSReadWriteLock* lock);
 
 class BSAutoWriteLock

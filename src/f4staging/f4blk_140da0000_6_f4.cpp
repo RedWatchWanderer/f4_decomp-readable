@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140da0000_6_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -62,10 +63,6 @@ void FUN_140da6180(Owner_140da6180* self, void* value)
 
 // @f4 0x140da6400
 namespace f4m_140da6400 {
-struct BSReadWriteLock {
-    uint8_t unk[8];
-};
-
 extern void FUN_141b109b0(BSReadWriteLock* lock);
 extern void FUN_141b10c00(BSReadWriteLock* lock);
 

@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b10000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -65,12 +66,6 @@ public:
 struct Unknown140b13630HeapArray {
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock (layout)
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
 };
 
 // The input handler part of a menu.  src: PC_PDB_2019 BSInputEventUser (layout)

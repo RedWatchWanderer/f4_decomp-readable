@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_1413f0000_b_o2.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include <cstdint>
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -597,16 +598,6 @@ public:
 class ActorValueOwner {
 public:
     virtual ~ActorValueOwner();
-};
-
-class BSReadWriteLock {
-public:
-    void LockForRead();
-    void UnlockRead();
-
-private:
-    unsigned int owningThread;
-    unsigned int lockCount;
 };
 
 template <class T>

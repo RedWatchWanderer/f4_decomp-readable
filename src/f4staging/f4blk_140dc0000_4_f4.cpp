@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140dc0000_4_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -188,15 +189,6 @@ public:
     BSExtraData* pHead;          // name is a guess
     BSExtraData** ppTail;        // name is a guess
     unsigned char* pPresenceBits;   // name is a guess
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockRead();
-    uint32_t uiUnknown00;   // meaning unknown
-    uint32_t uiUnknown04;   // meaning unknown
 };
 
 template <class T>

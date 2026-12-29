@@ -1,6 +1,7 @@
 // src/f4staging/f4blk_140b80000_3_f4.cpp: Fallout 4 staging unit (functions of one address window and flag set, until the unit map moves them
 // into their original files: standards Q8).
 #include "f4_common.h"
+#include "BSReadWriteLock.h"
 #include "BSTArray.h"
 #include <memory>
 #include <stdint.h>
@@ -253,12 +254,6 @@ public:
     bool bHasDoneFirstAdvanceMovie;
     uint8_t ucDepthPriority;
     uint32_t eInputContext;
-};
-
-// The engine's reader/writer lock.  src: PC_PDB_2019 BSReadWriteLock (layout)
-struct BSReadWriteLock {
-    uint32_t uiWriterThread;
-    uint32_t uiLock;
 };
 
 // An optional HUD mode.  src: PC_PDB_2019 BSTOptional<HUDModeType> (layout)
