@@ -98,7 +98,7 @@ def start(cured):
         build.CLANG, '--driver-mode=cl', '--target=x86_64-pc-windows-msvc', '-fsyntax-only', '/nologo', '-msse4.1',
         '-Xclang', '-fno-access-control', '-fmsc-version=1700', '-Wno-everything', '-ferror-limit=0',
         '/FI' + str(ROOT / 'clang/windows/first.h'), '/X', *['/imsvc' + str(x) for x in system], '/I' + str(inc),
-        '-Xclang', '-fdump-record-layouts-complete'
+        '-Xclang', '-fdump-record-layouts-complete', *(build.overlay(system, TOP / 'case.json') if os.name != 'nt' else [])
     ]
 
 
@@ -120,10 +120,15 @@ def one(u):
                 )
             ).encode('latin-1')
         )
-        text = subprocess.run(
+        done = subprocess.run(
             [*CLANG, *u['flags'], *['/I' + x for x in extra], '/I' + str(src.parent), '--', str(f)], env=ENV,
             capture_output=True, cwd=d
-        ).stdout.decode('latin-1')
+        )
+        text = done.stdout.decode('latin-1')
+        # Clang stops reading at a header it does not find: no class after it would be seen
+        stop = re.search(r'fatal error: .*', text + done.stderr.decode('latin-1'))
+        if stop:
+            raise SystemExit('layouts.py: %s: %s' % (u['source'], stop.group()))
         if not CL:
             return u['source'], sorted({n for n, _, align, own, members in ours(text) if own and align > 8}), 0
         r = msvc.run(

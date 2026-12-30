@@ -9,7 +9,7 @@
 "hkbDockingGenerator"
 ],
 "src/Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifierInternalState.cpp": [
-"ns_hkbComputeRotationToTargetModifier_setInternalState::hkbComputeRotationToTargetModifier"
+"hkbComputeRotationToTargetModifier"
 ],
 "src/Havok/behavior/behavior/modifier/evaluatehandle/hkbEvaluateHandleModifier.cpp": [
 "ns_hkbEvaluateHandleModifier_activate::hkbEvaluateHandleModifier"
@@ -393,7 +393,7 @@
 ],
 "src/game/ai/PlayerCharacter.cpp": [
 "ns_PlayerCharacter_CalculateLOSLocation::TESObjectREFR",
-"ns_PlayerCharacter_InitiateCannibalPackage::Object3",
+"ns_PlayerCharacter_InitiateCannibalPackage::PlayerCharacter",
 "ns_PlayerCharacter_UpdateScenegraph::NiAVObject"
 ],
 "src/game/ai/PlayerCharacter.f5_2.cpp": [
@@ -528,7 +528,7 @@
 "ns_NiMeshPSysData_CreateClone::NiPSysData"
 ],
 "src/gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp": [
-"ns_NiMeshParticleSystem_CreateClone::NiParticleSystem_ctor_"
+"NiParticleSystem_ctor_"
 ],
 "src/shared/ai/BGSAIWorldLocationPrimitive.cpp": [
 "ns_BGSAIWorldLocationPrimitive_ctor::BGSAIWorldLocationPrimitive"
@@ -542,7 +542,7 @@
 "src/shared/camera/CameraCaster.cpp": [
 "ns_CameraCollisionRigImpl_ProcessSamples::hknpCollisionQueryCollector",
 "ns_hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster::hknpCollisionQueryCollector",
-"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_CameraCaster::Collector",
+"ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_CameraCaster::hknpCollisionQueryCollector",
 "ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsDynamicCompound_CameraCaster::hknpCollisionQueryCollector",
 "ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsExternMesh_CameraCaster::hknpCollisionQueryCollector",
 "ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsHeightField_CameraCaster::hknpCollisionQueryCollector",
@@ -601,6 +601,7 @@
 "ns_RecurseAndGetObjectByIndexInSceneGraph::NiAVObject"
 ],
 "src/shared/misc/RagDollData.cpp": [
+"ns_BSVisit_TraverseScenegraphNPCollision_lambda_10e70517::NiAVObject",
 "ns_RagDollData_UpdateRagDollDataFromBip01Node::NiAVObject",
 "ns_RagDollData_UpdateRagDollDataFromNode::NiAVObject"
 ],
@@ -680,5 +681,8 @@
 ],
 "include/types/NiOBBRoot.h": [
 "NiOBBRoot"
+],
+"include/types/bhkCharacterControllerCinfo.h": [
+"bhkCharacterControllerCinfo"
 ]
 }
