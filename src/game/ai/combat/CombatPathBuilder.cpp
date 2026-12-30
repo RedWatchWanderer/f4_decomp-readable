@@ -3163,13 +3163,13 @@ struct CombatPathBuilderOpen
     uint64_t unk20;
     uint64_t StartLocation_pNavMesh;
     uint64_t StartLocation_pNavMeshes;
-    uint64_t unk38;
+    uint64_t StartLocation_spCell_pPtr;
     uint64_t unk40;
     uint32_t status;
-    uint32_t unk4c;
-    uint64_t unk50;
+    uint32_t uiStage;
+    uint64_t spSearch_pPtr;
     uint64_t unk58;
-    uint64_t unk60;
+    uint64_t BadLinkArray_pBuffer;
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;

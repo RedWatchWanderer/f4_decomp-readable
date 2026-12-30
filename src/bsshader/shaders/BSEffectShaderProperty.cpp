@@ -317,11 +317,11 @@ struct NiBinaryStream
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual uint64_t unk30(const void* data, uint32_t size) = 0;
+    virtual void Seek() = 0;
+    virtual void GetPosition() = 0;
+    virtual void GetBufferInfo() = 0;
+    virtual void DoRead() = 0;
+    virtual uint64_t DoWrite(const void* data, uint32_t size) = 0;
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -369,7 +369,7 @@ static inline void SaveString(BSFixedString* text, NiStream* stream)
 
 static inline void WriteRaw(NiBinaryStream* writer, void* data, uint32_t size)
 {
-    writer->m_uiAbsoluteCurrentPos += writer->unk30(data, size);
+    writer->m_uiAbsoluteCurrentPos += writer->DoWrite(data, size);
 }
 
 static inline void WriteFloat(NiBinaryStream* writer, float value)

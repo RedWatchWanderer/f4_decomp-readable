@@ -44,7 +44,7 @@ struct DebrisInstanceGroup
 struct BSGeometry
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -73,7 +73,7 @@ void NVFlex_DebrisInstanceGroup_dtor(DebrisInstanceGroup* apArg1)
         long count0 = _InterlockedDecrement((long*)&apArg1->m188->m_uiRefCount);
         if (count0 == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if (apArg1->m180 != 0)

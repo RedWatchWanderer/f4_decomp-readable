@@ -150,9 +150,9 @@ public:
     virtual void Unk10();
     virtual void ReadFormIDOrNone(uint32_t* id, bool* none);  // 11
     virtual void ReadRawID(uint32_t* id);                      // 12
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
+    virtual void DoReadPathingRequest();
+    virtual void DoReadPathingSolution();
+    virtual void DoReadPlayIdleResult();
     virtual void Unk16();
     virtual uint32_t GetTypeID();                              // 17
 };

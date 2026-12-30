@@ -486,12 +486,12 @@ class PlayerCamera {
 public:
     int unk00;
     int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
+    int RotationInput_x;
+    int RotationInput_y;
+    int TranslationInput_x;
+    int TranslationInput_y;
+    int TranslationInput_z;
+    int fZoomInput;
     int unk20;
     int unk24;
     int unk28;
@@ -500,7 +500,7 @@ public:
     int unk34;
     int unk38;
     int unk3c;
-    int unk40;
+    int uiCurrInputTimeCount;
     int unk44;
     int unk48;
     int unk4c;
@@ -509,7 +509,7 @@ public:
     int unk58;
     int unk5c;
     int unk60;
-    int unk64;
+    int hCameraTarget_iBits;
     int unk68;
     int unk6c;
     int unk70;
@@ -538,7 +538,7 @@ public:
     int unkcc;
     int unkd0;
     int unkd4;
-    int unkd8;
+    int TempReturnStatesA_iSize;
     int unkdc;
     VectorHolder* holder;   // 0xe0
 
@@ -614,9 +614,9 @@ void TESCamera_SetState(void* self, void* arg);
 
 struct PlayerCamera {
     uint8_t unk00[0x28];
-    void* unk28;
+    void* spCurrentState_pPtr;
     uint8_t unk30[0x34];
-    uint32_t unk64;
+    uint32_t hCameraTarget_iBits;
     uint8_t unk68[0x78];
     void* unkE0;
     void Set1stPerson();
@@ -628,13 +628,13 @@ void PlayerCamera::Set1stPerson()
     {
         uint32_t value;
         uint32_t* result = Actor_GetMountHandle(pPlayer_2, &value);
-        if (unk64 == *result)
-            unk64 = hPlayer_2;
+        if (hCameraTarget_iBits == *result)
+            hCameraTarget_iBits = hPlayer_2;
     }
 
-    if (unk64 == hPlayer_2)
+    if (hCameraTarget_iBits == hPlayer_2)
     {
-        void* p = unk28;
+        void* p = spCurrentState_pPtr;
         if (p == 0 || p != unkE0)
         {
             if (PlayerControls_QAllowChangePOV(BSTSingletonSDMBase_pinstanceS_PlayerControls))
@@ -767,8 +767,8 @@ struct PlayerCamera {
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t spCameraRoot_m_pObject;  // 20
+    uint64_t spCurrentState_pPtr;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -1444,20 +1444,20 @@ struct Target
 struct PlayerCamera
 {
     uint8_t unknown000[0x28];
-    Target* unknown028;
+    Target* spCurrentState_pPtr;
     uint8_t unknown030[0xb0];
     Target* unknown0e0;
     uint8_t unknown0e8[0xc0];
-    uint8_t unknown1a8;
+    uint8_t bZeroOutPitch;
     bool IsCameraDrivingLooking();
 };
 
 bool PlayerCamera::IsCameraDrivingLooking()
 {
-    Target* field = unknown028;
+    Target* field = spCurrentState_pPtr;
     Target* other = unknown0e0;
     return (field != NULL && field == other && other->unknown080 != 0) ||
-           unknown1a8 != 0;
+           bZeroOutPitch != 0;
 }
 }   // namespace ns_PlayerCamera_IsCameraDrivingLooking
 
@@ -1617,8 +1617,8 @@ struct PlayerCamera {
     uint64_t unk08;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
+    uint64_t spCameraRoot_m_pObject;  // 20
+    uint64_t spCurrentState_pPtr;  // 28
     uint64_t unk30;  // 30
     uint64_t unk38;  // 38
     uint64_t unk40;  // 40
@@ -1671,7 +1671,7 @@ extern "C" {
 struct PlayerCamera
 {
     uint8_t unk00[0x1a4];
-    uint8_t unk1a4;
+    uint8_t bAllowAutoVanityMode;
 };
 
 extern "C" void PlayerCamera_SetAllowAutoVanityMode(PlayerCamera* self, bool flag)
@@ -1680,12 +1680,12 @@ extern "C" void PlayerCamera_SetAllowAutoVanityMode(PlayerCamera* self, bool fla
     {
         if (bDisableAutoVanityMode_G_uValue_str == 0)
         {
-            self->unk1a4 = 1;
+            self->bAllowAutoVanityMode = 1;
             return;
         }
     }
 
-    self->unk1a4 = 0;
+    self->bAllowAutoVanityMode = 0;
 }
 }   // namespace ns_PlayerCamera_SetAllowAutoVanityMode
 
@@ -2146,12 +2146,12 @@ extern "C" void PlayerCamera_StartVATSMode(void* self);
 
 struct PlayerCamera {
     uint8_t unk00[0x64];
-    uint32_t unk64;
+    uint32_t hCameraTarget_iBits;
 };
 
 extern "C" void PlayerCamera_StartPlayerDeathCamera(PlayerCamera* self)
 {
-    if (self->unk64 == hPlayer_2) {
+    if (self->hCameraTarget_iBits == hPlayer_2) {
         if (!PlayerCamera_IsInVATSState()) {
             PlayerCharacter_StopDialogueCamera(pPlayer_2, 0, 0);
             PlayerCamera_StartVATSMode(self);
@@ -2415,7 +2415,7 @@ struct Object4;
 struct PlayerCamera
 {
     uint8_t pad0[0x28];
-    TESCameraState* m28;
+    TESCameraState* spCurrentState_pPtr;
     uint8_t pad30[0x38];
     unsigned char m68;
     uint8_t pad69[0x8f];
@@ -2475,25 +2475,25 @@ void PlayerCamera::ToggleFreeCameraMode(bool apArg2)
 {
     unsigned char tmp[16];
     StackObj20 tmp2;
-    if (m28 != 0 && (void*)m28 == (void*)mf8)
+    if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == (void*)mf8)
     {
         void* result = PlayerCamera_PopState(this);
         TESCamera_SetState(this, result);
     }
     else
     {
-        m28->GetRotation(tmp);
+        spCurrentState_pPtr->GetRotation(tmp);
         PlayerCamera_GetCameraPosition(this, &tmp2, true);
         Object3* value11;
         void* value5 = mf8;
-        if (m28 != 0 && (void*)m28 == (void*)m110)
+        if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == (void*)m110)
         {
             BSTArray_Add_PlayerCamera(&m68, value5);
             value11 = (Object3*)value5;
         }
         else
         {
-            BSTArray_Add_PlayerCamera_2(&m68, &m28);
+            BSTArray_Add_PlayerCamera_2(&m68, &spCurrentState_pPtr);
             TESCamera_SetState(this, value5);
             value11 = (Object3*)value5;
         }
@@ -2502,7 +2502,7 @@ void PlayerCamera::ToggleFreeCameraMode(bool apArg2)
         value11->m30 = tmp2.m8;
         FreeCameraState_SetRotation(value11, tmp);
     }
-    if (m28 != 0 && (void*)m28 == (void*)mf8 && apArg2)
+    if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == (void*)mf8 && apArg2)
     {
         appMain->m2a = 1;
         return;
@@ -2990,9 +2990,9 @@ struct Object2;
 struct PlayerCamera
 {
     uint8_t pad0[0x28];
-    void* m28;
+    void* spCurrentState_pPtr;
     uint8_t pad30[0x34];
-    int m64;
+    int hCameraTarget_iBits;
     uint8_t pad68[0xc8];
     void* m130;
     void StartMountMode(Object2* apArg2);
@@ -3014,7 +3014,7 @@ void PlayerCamera::StartMountMode(Object2* apArg2)
 {
     int tmp;
     void* mount;
-    if ((m28 == 0 || m28 != (void*)m130) && apArg2->m0 != 0)
+    if ((spCurrentState_pPtr == 0 || spCurrentState_pPtr != (void*)m130) && apArg2->m0 != 0)
     {
         int value2;
         if ((apArg2->m0->m_uiRefCount & 0x3ff) == 0)
@@ -3026,7 +3026,7 @@ void PlayerCamera::StartMountMode(Object2* apArg2)
             BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp, apArg2->m0);
             value2 = tmp;
         }
-        (&m64)[0] = value2;
+        (&hCameraTarget_iBits)[0] = value2;
         mount = m130;
         if (apArg2->m0 != 0 && (apArg2->m0->m_uiRefCount & 0x3ff) == 0)
         {
@@ -4331,10 +4331,10 @@ struct PlayerCamera
     uint8_t pad0[0x64];
     unsigned char m64; // +0x64
     uint8_t pad65[0x133];
-    int m198; // +0x198
-    float m19c; // +0x19c
+    int fTimeInPitchZero; // +0x198
+    float fOriginalPitchToZero; // +0x19c
     uint8_t pad1a0[0x8];
-    unsigned char m1a8; // +0x1a8
+    unsigned char bZeroOutPitch; // +0x1a8
     void SetZeroOutPitch(bool apArg2);
 };
 
@@ -4358,7 +4358,7 @@ float Actor_GetLooking(void*);
 void PlayerCamera::SetZeroOutPitch(bool apArg2)
 {
     void* tmp;
-    m1a8 = apArg2;
+    bZeroOutPitch = apArg2;
     tmp = 0;
     if (apArg2 != 0)
     {
@@ -4368,8 +4368,8 @@ void PlayerCamera::SetZeroOutPitch(bool apArg2)
         {
             void* value2 = tmp;
             float result2 = Actor_GetLooking(tmp);
-            m198 = 0;
-            m19c = result2;
+            fTimeInPitchZero = 0;
+            fOriginalPitchToZero = result2;
             value4 = (Object2*)value2;
         }
         if (value4 != 0)
@@ -4393,26 +4393,26 @@ extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 struct PlayerCamera {
     uint8_t unk00[0x160];
-    uint32_t unk160;
+    uint32_t hSavedCollidedActor_iBits;
     uint8_t unk164[0x20];
-    uint32_t unk184;
+    uint32_t fCurPlayerVisible;
     uint8_t unk188[0x24];
-    uint8_t unk1ac;
+    uint8_t bSavedFadeOutCloseActors;
 };
 
 extern "C" void PlayerCamera_RestoreCollidedActorFade(PlayerCamera* self)
 {
     void* result = nullptr;
-    bool ok = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&self->unk160, &result);
+    bool ok = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&self->hSavedCollidedActor_iBits, &result);
     void* ptr = result;
     if (ok) {
-        if (self->unk1ac != 0) {
+        if (self->bSavedFadeOutCloseActors != 0) {
             Actor_FadeIn(ptr);
         }
         uint32_t v = BSUntypedPointerHandle_21_5_hNull;
         std::atomic_signal_fence(std::memory_order_seq_cst);
-        self->unk160 = v;
-        self->unk184 = 0x3f800000U;
+        self->hSavedCollidedActor_iBits = v;
+        self->fCurPlayerVisible = 0x3f800000U;
     }
     if (ptr != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
@@ -4530,22 +4530,22 @@ extern "C" int hPlayer_2;
 
 struct PlayerCamera {
     uint8_t unk00[0x28];
-    void* unk28;
+    void* spCurrentState_pPtr;
     uint8_t unk30[0x34];
-    int unk64;
+    int hCameraTarget_iBits;
     uint8_t unk68[0x80];
     void* unk_e8;
 };
 
 extern "C" void PlayerCamera_StopAutoVanityMode(PlayerCamera* self)
 {
-    void* rax = self->unk28;
+    void* rax = self->spCurrentState_pPtr;
     if (rax != nullptr && rax == self->unk_e8) {
         if (Actor_IsOnMount(pPlayer_2)) {
             void* out;
             void* p = Actor_GetMountHandle(pPlayer_2, &out);
-            if (self->unk64 == *reinterpret_cast<int*>(p)) {
-                self->unk64 = hPlayer_2;
+            if (self->hCameraTarget_iBits == *reinterpret_cast<int*>(p)) {
+                self->hCameraTarget_iBits = hPlayer_2;
             }
         }
     } else {

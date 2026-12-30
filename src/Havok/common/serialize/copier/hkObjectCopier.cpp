@@ -512,9 +512,9 @@ public:
     struct Global
     {
     public:
-        void* unk00;
+        void* m_local_m_data;
         void* unk08;
-        void* unk10;
+        void* m_global_m_data;
         void* unk18;
     };
 };
