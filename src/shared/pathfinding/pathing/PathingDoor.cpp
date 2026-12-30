@@ -179,9 +179,9 @@ struct BSPathingStreamRead
     virtual void unknown060(uint8_t* data) {}
 };
 
-void PathingDoor_Read(PathingDoor* object, BSPathingStreamRead* source)
+void PathingDoor_Read(PathingDoor* object, BSPathingStreamRead& source)
 {
-    source->unknown060(&object->unknown010);
+    source.unknown060(&object->unknown010);
     object->ThisSideDoorLoc_uiFlags |= 2;
     object->OtherSideDoorLoc_uiFlags |= 2;
     object->hDoor = BSUntypedPointerHandle_21_5_hNull;

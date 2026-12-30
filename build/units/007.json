@@ -635,7 +635,7 @@
 },
 {
 "address":"0x14142b490",
-"symbol":"?GameScript_WaitFor3DFunctor_ctor@ns_GameScript_WaitFor3DFunctor_ctor@@YAPEAUWaitFor3DFunctor@1@PEAU21@PEAXPEAURefCounted@@H@Z",
+"symbol":"?GameScript_WaitFor3DFunctor_ctor@ns_GameScript_WaitFor3DFunctor_ctor@@YAPEAUWaitFor3DFunctor@1@PEAU21@PEAXPEAURefCounted@@I@Z",
 "size":83
 },
 {
@@ -14345,7 +14345,7 @@
 },
 {
 "address":"0x14144aa80",
-"symbol":"?GameScript_BindTESQuestToScript_mem_Quest_FailAllObjectives_Quest_FailAllObjectives@ns_GameScript_BindTESQuestToScript_mem_Quest_FailAllObjectives_Quest_FailAllObjectives@@YAXPEAX00@Z",
+"symbol":"?GameScript_BindTESQuestToScript_mem_Quest_FailAllObjectives_Quest_FailAllObjectives@ns_GameScript_BindTESQuestToScript_mem_Quest_FailAllObjectives_Quest_FailAllObjectives@@YAXPEAX0PEAVTESQuest@1@@Z",
 "size":8
 },
 {
@@ -14355,12 +14355,12 @@
 },
 {
 "address":"0x14144aab0",
-"symbol":"?GameScript_BindTESQuestToScript_mem_Quest_GetCurrentStageID_Quest_GetCurrentStageID@ns_GameScript_BindTESQuestToScript_mem_Quest_GetCurrentStageID_Quest_GetCurrentStageID@@YAXPEAX00@Z",
+"symbol":"?GameScript_BindTESQuestToScript_mem_Quest_GetCurrentStageID_Quest_GetCurrentStageID@ns_GameScript_BindTESQuestToScript_mem_Quest_GetCurrentStageID_Quest_GetCurrentStageID@@YAXPEAX0PEAVTESQuest@1@@Z",
 "size":8
 },
 {
 "address":"0x14144aac0",
-"symbol":"?GameScript_BindTESQuestToScript_mem_Quest_IsActive_Quest_IsActive@ns_GameScript_BindTESQuestToScript_mem_Quest_IsActive_Quest_IsActive@@YAXPEAX00@Z",
+"symbol":"?GameScript_BindTESQuestToScript_mem_Quest_IsActive_Quest_IsActive@ns_GameScript_BindTESQuestToScript_mem_Quest_IsActive_Quest_IsActive@@YAXPEAX0PEAVTESQuest@1@@Z",
 "size":8
 },
 {
@@ -21057,7 +21057,7 @@
 },
 {
 "address":"0x141450040",
-"symbol":"?GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather_EnableAmbientParticles@ns_GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather_EnableAmbientParticles@@YAXPEAX00E@Z",
+"symbol":"?GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather_EnableAmbientParticles@ns_GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather_EnableAmbientParticles@@YAXPEAX00_N@Z",
 "size":8
 },
 {
@@ -27303,7 +27303,7 @@
 },
 {
 "address":"0x1412cfaa0",
-"symbol":"?GameScript_Internal_CallbackList_ctor@ns_GameScript_Internal_CallbackList_ctor_BSFixedString@@YAPEAUCallbackList@1@PEAU21@IPEBUBSFixedString@1@@Z",
+"symbol":"?GameScript_Internal_CallbackList_ctor@ns_GameScript_Internal_CallbackList_ctor_BSFixedString@@YAPEAUCallbackList@1@PEAU21@IAEBUBSFixedString@1@@Z",
 "size":96
 },
 {
@@ -40093,7 +40093,7 @@
 },
 {
 "address":"0x1412ec210",
-"symbol":"?GameScript_CombatEventHandler_DumpEventInformationToLog@ns_GameScript_CombatEventHandler_DumpEventInformationToLog@@YAX_J0000@Z",
+"symbol":"?GameScript_CombatEventHandler_DumpEventInformationToLog@ns_GameScript_CombatEventHandler_DumpEventInformationToLog@@YAX_J0_K00@Z",
 "size":449
 },
 {
@@ -40123,7 +40123,7 @@
 },
 {
 "address":"0x1412ec9e0",
-"symbol":"?GameScript_HitFilter_Save@ns_GameScript_HitFilter_Save@@YA_NPEBUHitFilter@1@PEAPEAUSaveContext@1@PEAUBSStorage@1@@Z",
+"symbol":"?GameScript_HitFilter_Save@ns_GameScript_HitFilter_Save@@YA_NPEBUHitFilter@1@PEAPEAUSaveContext@1@AEAUBSStorage@1@@Z",
 "size":556
 },
 {
@@ -40158,7 +40158,7 @@
 },
 {
 "address":"0x1412ed1f0",
-"symbol":"?GameScript_HitFilterSet_SaveEmpty@ns_GameScript_HitFilterSet_SaveEmpty@@YA_NPEAVBSStorage@1@@Z",
+"symbol":"?GameScript_HitFilterSet_SaveEmpty@ns_GameScript_HitFilterSet_SaveEmpty@@YA_NAEAVBSStorage@1@@Z",
 "size":111
 },
 {
@@ -40193,7 +40193,7 @@
 },
 {
 "address":"0x1412eda80",
-"symbol":"?AddFilter@MagicEffectApplyFilterSet@ns_GameScript_MagicEffectApplyFilterSet_AddFilter@@QEAAXPEAXPEAUTESForm@2@_N@Z",
+"symbol":"?AddFilter@MagicEffectApplyFilterSet@ns_GameScript_MagicEffectApplyFilterSet_AddFilter@@QEAAXPEAXPEBUTESForm@2@_N@Z",
 "size":200
 },
 {
@@ -40203,12 +40203,12 @@
 },
 {
 "address":"0x1412ede80",
-"symbol":"?GameScript_MagicEffectApplyFilterSet_SaveEmpty@ns_GameScript_MagicEffectApplyFilterSet_SaveEmpty@@YA_NPEAVBSStorage@1@@Z",
+"symbol":"?GameScript_MagicEffectApplyFilterSet_SaveEmpty@ns_GameScript_MagicEffectApplyFilterSet_SaveEmpty@@YA_NAEAVBSStorage@1@@Z",
 "size":111
 },
 {
 "address":"0x1412ee0c0",
-"symbol":"?GameScript_MagicEffectApplyFilterSet_ForceReleaseObject@ns_GameScript_MagicEffectApplyFilterSet_ForceReleaseObject@@YAHPEAUMagicEffectApplyFilterSet@1@_J@Z",
+"symbol":"?GameScript_MagicEffectApplyFilterSet_ForceReleaseObject@ns_GameScript_MagicEffectApplyFilterSet_ForceReleaseObject@@YAHPEAUMagicEffectApplyFilterSet@1@_K@Z",
 "size":230
 },
 {
@@ -40228,12 +40228,12 @@
 },
 {
 "address":"0x1412ee540",
-"symbol":"?GameScript_Internal_HitRegistrationList_AddRegistration@ns_GameScript_Internal_HitRegistrationList_AddRegistration@@YAXPEAUObject@1@PEAX11111111@Z",
+"symbol":"?GameScript_Internal_HitRegistrationList_AddRegistration@ns_GameScript_Internal_HitRegistrationList_AddRegistration@@YAXPEAUObject@1@PEAX1PEBVTESForm@1@211111@Z",
 "size":97
 },
 {
 "address":"0x1412ee5b0",
-"symbol":"?RemoveRegistration@HitRegistrationList@ns_GameScript_Internal_HitRegistrationList_RemoveRegistration@@QEAAXPEAX00000000@Z",
+"symbol":"?RemoveRegistration@HitRegistrationList@ns_GameScript_Internal_HitRegistrationList_RemoveRegistration@@QEAAXPEAX0PEBVTESForm@2@100000@Z",
 "size":97
 },
 {
@@ -40303,7 +40303,7 @@
 },
 {
 "address":"0x1412ef3e0",
-"symbol":"?AddRegistration@MagicEffectApplyRegistrationList@ns_GameScript_Internal_MagicEffectApplyRegistrationList_AddRegistration@@QEAAXPEAX000@Z",
+"symbol":"?AddRegistration@MagicEffectApplyRegistrationList@ns_GameScript_Internal_MagicEffectApplyRegistrationList_AddRegistration@@QEAAXPEAX0PEBVTESForm@2@0@Z",
 "size":57
 },
 {
@@ -46549,7 +46549,7 @@
 },
 {
 "address":"0x141314310",
-"symbol":"?GameScript_Internal_CustomEventRelay_SaveEmpty@ns_GameScript_Internal_CustomEventRelay_SaveEmpty@@YA_NPEAVBSStorage@1@@Z",
+"symbol":"?GameScript_Internal_CustomEventRelay_SaveEmpty@ns_GameScript_Internal_CustomEventRelay_SaveEmpty@@YA_NAEAVBSStorage@1@@Z",
 "size":111
 },
 {
@@ -49431,12 +49431,12 @@
 },
 {
 "address":"0x14147b520",
-"symbol":"?GameScript_Internal_DistanceEventData_Save@ns_GameScript_Internal_DistanceEventData_Save@@YA_NPEAUDistanceEventData@Internal@GameScript@1@PEAVBSStorage@1@PEAUIVMSaveLoadInterface@BSScript@1@PEBUIHandleReaderWriter@71@@Z",
+"symbol":"?GameScript_Internal_DistanceEventData_Save@ns_GameScript_Internal_DistanceEventData_Save@@YA_NPEAUDistanceEventData@Internal@GameScript@1@AEAVBSStorage@1@PEAUIVMSaveLoadInterface@BSScript@1@PEBUIHandleReaderWriter@71@@Z",
 "size":405
 },
 {
 "address":"0x14147bae0",
-"symbol":"?GameScript_Internal_DistanceEventData_DumpToLogIfMatches@ns_GameScript_Internal_DistanceEventData_DumpToLogIfMatches@@YAX_J0000@Z",
+"symbol":"?GameScript_Internal_DistanceEventData_DumpToLogIfMatches@ns_GameScript_Internal_DistanceEventData_DumpToLogIfMatches@@YAX_J0_K00@Z",
 "size":229
 },
 {
@@ -56891,7 +56891,7 @@
 },
 {
 "address":"0x141329080",
-"symbol":"?RemoveFilter@InventoryFilter@ns_GameScript_Internal_InventoryFilter_RemoveFilter@@QEAAXPEAUTESForm@2@@Z",
+"symbol":"?RemoveFilter@InventoryFilter@ns_GameScript_Internal_InventoryFilter_RemoveFilter@@QEAAXPEBUTESForm@2@@Z",
 "size":299
 },
 {
@@ -56906,7 +56906,7 @@
 },
 {
 "address":"0x141329370",
-"symbol":"?GameScript_Internal_InventoryFilter_SaveEmpty@ns_GameScript_Internal_InventoryFilter_SaveEmpty@@YA_NPEAVBSStorage@1@@Z",
+"symbol":"?GameScript_Internal_InventoryFilter_SaveEmpty@ns_GameScript_Internal_InventoryFilter_SaveEmpty@@YA_NAEAVBSStorage@1@@Z",
 "size":111
 },
 {
@@ -59959,7 +59959,7 @@
 },
 {
 "address":"0x141331370",
-"symbol":"?GameScript_Internal_LOSEventData_Save@ns_GameScript_Internal_LOSEventData_Save@@YA_NPEAULOSEventData@1@PEAUBSStorage@1@PEAUIVMSaveLoadInterface@1@PEAUIHandleReaderWriter@1@@Z",
+"symbol":"?GameScript_Internal_LOSEventData_Save@ns_GameScript_Internal_LOSEventData_Save@@YA_NPEAULOSEventData@1@AEAUBSStorage@1@PEAUIVMSaveLoadInterface@1@PEAUIHandleReaderWriter@1@@Z",
 "size":379
 },
 {
@@ -65671,7 +65671,7 @@
 "functions":[
 {
 "address":"0x14133fc10",
-"symbol":"?GameScript_Internal_LatentPathingCallback_Save@ns_GameScript_Internal_LatentPathingCallback_Save@@YA_NPEAULatentPathingCallback@1@PEAUBSStorage@1@@Z",
+"symbol":"?GameScript_Internal_LatentPathingCallback_Save@ns_GameScript_Internal_LatentPathingCallback_Save@@YA_NPEAULatentPathingCallback@1@AEAUBSStorage@1@@Z",
 "size":178
 },
 {
@@ -71452,7 +71452,7 @@
 },
 {
 "address":"0x141355e40",
-"symbol":"?SaveGame@SoundCallbackMgr@ns_GameScript_SoundCallbackMgr_SaveGame@@QEAA_NPEAUBSStorage@2@@Z",
+"symbol":"?SaveGame@SoundCallbackMgr@ns_GameScript_SoundCallbackMgr_SaveGame@@QEAA_NAEAUBSStorage@2@@Z",
 "size":549
 },
 {
@@ -76691,7 +76691,7 @@
 },
 {
 "address":"0x141475550",
-"symbol":"?GameScript_Internal_StatsEventList_SaveEmpty@ns_GameScript_Internal_StatsEventList_SaveEmpty@@YA_NPEAVBSStorage@1@@Z",
+"symbol":"?GameScript_Internal_StatsEventList_SaveEmpty@ns_GameScript_Internal_StatsEventList_SaveEmpty@@YA_NAEAVBSStorage@1@@Z",
 "size":111
 },
 {
@@ -80585,7 +80585,7 @@
 },
 {
 "address":"0x141c47e60",
-"symbol":"?BSAnimNotes_LoadBinary@ns_BSAnimNotes_LoadBinary@@YAXPEAUBSAnimNotes@1@PEAVNiStream@1@@Z",
+"symbol":"?BSAnimNotes_LoadBinary@ns_BSAnimNotes_LoadBinary@@YAXPEAUBSAnimNotes@1@AEAVNiStream@1@@Z",
 "size":199
 },
 {
@@ -81963,7 +81963,7 @@
 },
 {
 "address":"0x141c4aa70",
-"symbol":"?BSFrustumFOVController_InterpTargetIsCorrectType@ns_BSFrustumFOVController_InterpTargetIsCorrectType@@YA_NPEAXPEAUNiObjectNET@1@@Z",
+"symbol":"?BSFrustumFOVController_InterpTargetIsCorrectType@ns_BSFrustumFOVController_InterpTargetIsCorrectType@@YA_NPEBVBSFrustumFOVController@1@PEAUNiObjectNET@1@@Z",
 "size":60
 },
 {
@@ -82464,7 +82464,7 @@
 },
 {
 "address":"0x141c484b0",
-"symbol":"?BSGrabIKNote_SaveBinary@ns_BSGrabIKNote_SaveBinary@@YAXPEAUBSGrabIKNote@1@PEAUNiStream@1@@Z",
+"symbol":"?BSGrabIKNote_SaveBinary@ns_BSGrabIKNote_SaveBinary@@YAXPEAUBSGrabIKNote@1@AEAUNiStream@1@@Z",
 "size":132
 },
 {
@@ -83630,7 +83630,7 @@
 },
 {
 "address":"0x141c1aac0",
-"symbol":"?BSMultiTargetTreadTransfController_GetBlendInterpolator@ns_BSMultiTargetTreadTransfController_GetBlendInterpolator@@YAPEAUBSBlendTreadTransfInterpolator@1@PEBUBSMultiTargetTreadTransfController@1@G@Z",
+"symbol":"?BSMultiTargetTreadTransfController_GetBlendInterpolator@ns_BSMultiTargetTreadTransfController_GetBlendInterpolator@@YAPEAUBSBlendTreadTransfInterpolator@1@PEAUBSMultiTargetTreadTransfController@1@G@Z",
 "size":16
 },
 {
@@ -83650,7 +83650,7 @@
 },
 {
 "address":"0x141c1ab80",
-"symbol":"?GetInterpolatorTargetIndex@BSMultiTargetTreadTransfController@ns_BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex@@QEAAGPEAX@Z",
+"symbol":"?GetInterpolatorTargetIndex@BSMultiTargetTreadTransfController@ns_BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex@@QEAAGPEAVNiAVObject@2@@Z",
 "size":49
 },
 {
@@ -83720,7 +83720,7 @@
 },
 {
 "address":"0x141c1b3e0",
-"symbol":"?BSMultiTargetTreadTransfController_TargetIsRequiredType@ns_BSMultiTargetTreadTransfController_TargetIsRequiredType@@YA_NPEAUBSMultiTargetTreadTransfController@1@@Z",
+"symbol":"?BSMultiTargetTreadTransfController_TargetIsRequiredType@ns_BSMultiTargetTreadTransfController_TargetIsRequiredType@@YA_NPEBUBSMultiTargetTreadTransfController@1@@Z",
 "size":60
 },
 {
@@ -84865,7 +84865,7 @@
 },
 {
 "address":"0x141c49cb0",
-"symbol":"?SaveBinary@BSTreadTransfInterpolator@ns_BSTreadTransfInterpolator_SaveBinary@@QEAAXPEAVNiStream@2@@Z",
+"symbol":"?SaveBinary@BSTreadTransfInterpolator@ns_BSTreadTransfInterpolator_SaveBinary@@QEAAXAEAVNiStream@2@@Z",
 "size":199
 },
 {
@@ -85420,7 +85420,7 @@
 "functions":[
 {
 "address":"0x141c4a3b0",
-"symbol":"?BSTreadTransfInterpolator_Update_NiQuatTransform@@YA_NPEAVBSTreadTransfInterpolator@@MPEAX1@Z",
+"symbol":"?BSTreadTransfInterpolator_Update_NiQuatTransform@@YA_NPEAVBSTreadTransfInterpolator@@MPEAVNiObjectNET@@PEAX@Z",
 "size":165
 },
 {
@@ -85653,7 +85653,7 @@
 },
 {
 "address":"0x141c2bfd0",
-"symbol":"?NiAnimationKey_SaveBinary@ns_NiAnimationKey_SaveBinary@@YAXPEAUNiStream@1@PEAX@Z",
+"symbol":"?NiAnimationKey_SaveBinary@ns_NiAnimationKey_SaveBinary@@YAXAEAUNiStream@1@PEAVNiAnimationKey@1@@Z",
 "size":38
 },
 {
@@ -86231,7 +86231,7 @@
 },
 {
 "address":"0x141c4aea0",
-"symbol":"?NiBezFloatKey_SaveToStream@ns_NiBezFloatKey_SaveToStream@@YAXPEAUNiStream@1@PEAURecord@1@I@Z",
+"symbol":"?NiBezFloatKey_SaveToStream@ns_NiBezFloatKey_SaveToStream@@YAXAEAUNiStream@1@PEAURecord@1@I@Z",
 "size":150
 },
 {
@@ -86246,7 +86246,7 @@
 },
 {
 "address":"0x141c4b070",
-"symbol":"?NiBezFloatKey_DeleteArray@ns_NiBezFloatKey_DeleteArray@@YAXPEAX@Z",
+"symbol":"?NiBezFloatKey_DeleteArray@ns_NiBezFloatKey_DeleteArray@@YAXPEAVNiAnimationKey@1@@Z",
 "size":83
 },
 {
@@ -86261,7 +86261,7 @@
 },
 {
 "address":"0x141c4b470",
-"symbol":"?NiBezFloatKeyautoloader_ctor@ns_NiBezFloatKeyautoloader_ctor@@YAPEAXPEAX@Z",
+"symbol":"?NiBezFloatKeyautoloader_ctor@ns_NiBezFloatKeyautoloader_ctor@@YAPEAXPEAUNiBezFloatKeyautoloader@1@@Z",
 "size":29
 },
 {
@@ -86832,7 +86832,7 @@
 },
 {
 "address":"0x141c4c4a0",
-"symbol":"?NiBezPosKeyautoloader_ctor@ns_NiBezPosKeyautoloader_ctor@@YAPEAXPEAX@Z",
+"symbol":"?NiBezPosKeyautoloader_ctor@ns_NiBezPosKeyautoloader_ctor@@YAPEAXPEAUNiBezPosKeyautoloader@1@@Z",
 "size":29
 },
 {
@@ -88408,7 +88408,7 @@
 },
 {
 "address":"0x141c28120",
-"symbol":"?StoreSingleValue@NiBlendAccumTransformInterpolator@ns_NiBlendAccumTransformInterpolator_StoreSingleValue@@QEAA_NMPEAXAEAUNiQuatTransform@2@@Z",
+"symbol":"?StoreSingleValue@NiBlendAccumTransformInterpolator@ns_NiBlendAccumTransformInterpolator_StoreSingleValue@@QEAA_NMPEAVNiObjectNET@2@AEAUNiQuatTransform@2@@Z",
 "size":570
 },
 {
@@ -88418,7 +88418,7 @@
 },
 {
 "address":"0x141c28b00",
-"symbol":"?CalculateSingleValue@NiBlendAccumTransformInterpolator@ns_NiBlendAccumTransformInterpolator_CalculateSingleValue@@QEAAXMPEAX@Z",
+"symbol":"?CalculateSingleValue@NiBlendAccumTransformInterpolator@ns_NiBlendAccumTransformInterpolator_CalculateSingleValue@@QEAAXMPEAVNiObjectNET@2@@Z",
 "size":740
 },
 {
@@ -88635,7 +88635,7 @@
 },
 {
 "address":"0x141c313a0",
-"symbol":"?NiBlendBoolInterpolator_LoadBinary@NiBlendBoolInterpolator@ns_NiBlendBoolInterpolator_LoadBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiBlendBoolInterpolator_LoadBinary@NiBlendBoolInterpolator@ns_NiBlendBoolInterpolator_LoadBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -88650,7 +88650,7 @@
 },
 {
 "address":"0x141c31410",
-"symbol":"?NiBlendBoolInterpolator_SaveBinary@NiBlendBoolInterpolator@ns_NiBlendBoolInterpolator_SaveBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiBlendBoolInterpolator_SaveBinary@NiBlendBoolInterpolator@ns_NiBlendBoolInterpolator_SaveBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -90230,7 +90230,7 @@
 },
 {
 "address":"0x141c254d0",
-"symbol":"?NiBlendFloatInterpolator_StoreSingleValue@NiBlendFloatInterpolator@ns_NiBlendFloatInterpolator_StoreSingleValue@@QEAA_NMPEAXPEAM@Z",
+"symbol":"?NiBlendFloatInterpolator_StoreSingleValue@NiBlendFloatInterpolator@ns_NiBlendFloatInterpolator_StoreSingleValue@@QEAA_NMPEAVNiObjectNET@2@PEAM@Z",
 "size":123
 },
 {
@@ -92099,7 +92099,7 @@
 },
 {
 "address":"0x141c32fe0",
-"symbol":"?NiBlendQuaternionInterpolator_StoreSingleValue@NiBlendQuaternionInterpolator@ns_NiBlendQuaternionInterpolator_StoreSingleValue@@QEAA_NMPEAXPEAUNiQuaternion@@@Z",
+"symbol":"?NiBlendQuaternionInterpolator_StoreSingleValue@NiBlendQuaternionInterpolator@ns_NiBlendQuaternionInterpolator_StoreSingleValue@@QEAA_NMPEAVNiObjectNET@2@PEAUNiQuaternion@@@Z",
 "size":243
 },
 {
@@ -93464,7 +93464,7 @@
 },
 {
 "address":"0x141c557c0",
-"symbol":"?NiBoolInterpController_CreateBlendInterpolator@ns_NiBoolInterpController_CreateBlendInterpolator@@YAXPEAXIE0ME@Z",
+"symbol":"?NiBoolInterpController_CreateBlendInterpolator@ns_NiBoolInterpController_CreateBlendInterpolator@@YAXPEBVNiBoolInterpController@1@I_NPEAXME@Z",
 "size":99
 },
 {
@@ -93842,7 +93842,7 @@
 },
 {
 "address":"0x141c33fb0",
-"symbol":"?SaveBinary@NiBoolInterpolator@ns_NiBoolInterpolator_SaveBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?SaveBinary@NiBoolInterpolator@ns_NiBoolInterpolator_SaveBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":85
 },
 {
@@ -93862,7 +93862,7 @@
 },
 {
 "address":"0x141c341c0",
-"symbol":"?NiBoolInterpolator_ctor_bool@ns_NiBoolInterpolator_ctor_bool@@YAPEAUNiBoolInterpolator@1@PEAU21@E@Z",
+"symbol":"?NiBoolInterpolator_ctor_bool@ns_NiBoolInterpolator_ctor_bool@@YAPEAUNiBoolInterpolator@1@PEAU21@_N@Z",
 "size":57
 },
 {
@@ -94497,7 +94497,7 @@
 },
 {
 "address":"0x141c4d420",
-"symbol":"?NiBoolKeyautoloader_ctor@ns_NiBoolKeyautoloader_ctor@@YAPEAXPEAX@Z",
+"symbol":"?NiBoolKeyautoloader_ctor@ns_NiBoolKeyautoloader_ctor@@YAPEAXPEAUNiBoolKeyautoloader@1@@Z",
 "size":29
 },
 {
@@ -95485,7 +95485,7 @@
 "functions":[
 {
 "address":"0x141c34d30",
-"symbol":"?NiBSplineBasisData_LoadBinary@NiBSplineBasisData@ns_NiBSplineBasisData_LoadBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiBSplineBasisData_LoadBinary@NiBSplineBasisData@ns_NiBSplineBasisData_LoadBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -95500,7 +95500,7 @@
 },
 {
 "address":"0x141c34da0",
-"symbol":"?NiBSplineBasisData_SaveBinary@NiBSplineBasisData@ns_NiBSplineBasisData_SaveBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiBSplineBasisData_SaveBinary@NiBSplineBasisData@ns_NiBSplineBasisData_SaveBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -96508,7 +96508,7 @@
 },
 {
 "address":"0x141c36be0",
-"symbol":"?NiBSplineCompColorInterpolator_LoadBinary@NiBSplineCompColorInterpolator@ns_NiBSplineCompColorInterpolator_LoadBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiBSplineCompColorInterpolator_LoadBinary@NiBSplineCompColorInterpolator@ns_NiBSplineCompColorInterpolator_LoadBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -96523,7 +96523,7 @@
 },
 {
 "address":"0x141c36c60",
-"symbol":"?NiBSplineCompColorInterpolator_SaveBinary@NiBSplineCompColorInterpolator@ns_NiBSplineCompColorInterpolator_SaveBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiBSplineCompColorInterpolator_SaveBinary@NiBSplineCompColorInterpolator@ns_NiBSplineCompColorInterpolator_SaveBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -97086,7 +97086,7 @@
 },
 {
 "address":"0x141c37200",
-"symbol":"?NiBSplineCompFloatInterpolator_LoadBinary@NiBSplineCompFloatInterpolator@ns_NiBSplineCompFloatInterpolator_LoadBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiBSplineCompFloatInterpolator_LoadBinary@NiBSplineCompFloatInterpolator@ns_NiBSplineCompFloatInterpolator_LoadBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -97101,7 +97101,7 @@
 },
 {
 "address":"0x141c37280",
-"symbol":"?NiBSplineCompFloatInterpolator_SaveBinary@NiBSplineCompFloatInterpolator@ns_NiBSplineCompFloatInterpolator_SaveBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiBSplineCompFloatInterpolator_SaveBinary@NiBSplineCompFloatInterpolator@ns_NiBSplineCompFloatInterpolator_SaveBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -97631,7 +97631,7 @@
 },
 {
 "address":"0x141c377d0",
-"symbol":"?NiBSplineCompPoint3Interpolator_LoadBinary@NiBSplineCompPoint3Interpolator@ns_NiBSplineCompPoint3Interpolator_LoadBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiBSplineCompPoint3Interpolator_LoadBinary@NiBSplineCompPoint3Interpolator@ns_NiBSplineCompPoint3Interpolator_LoadBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -97646,7 +97646,7 @@
 },
 {
 "address":"0x141c37850",
-"symbol":"?NiBSplineCompPoint3Interpolator_SaveBinary@NiBSplineCompPoint3Interpolator@ns_NiBSplineCompPoint3Interpolator_SaveBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiBSplineCompPoint3Interpolator_SaveBinary@NiBSplineCompPoint3Interpolator@ns_NiBSplineCompPoint3Interpolator_SaveBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -99803,7 +99803,7 @@
 "functions":[
 {
 "address":"0x141c38790",
-"symbol":"?NiBSplineFloatInterpolator_IsEqual@@YA_NPEBUNiBSplineFloatInterpolator@@0@Z",
+"symbol":"?NiBSplineFloatInterpolator_IsEqual@@YA_NPEAUNiBSplineFloatInterpolator@@PEBU1@@Z",
 "size":69
 },
 {
@@ -99955,7 +99955,7 @@
 },
 {
 "address":"0x141c55f20",
-"symbol":"?NiBSplineInterpolator_GetActiveTimeRangeImpl@ns_NiBSplineInterpolator_GetActiveTimeRangeImpl@@YAXPEAUNiBSplineInterpolator@1@PEAUArg1@1@PEAUArg2@1@@Z",
+"symbol":"?NiBSplineInterpolator_GetActiveTimeRangeImpl@ns_NiBSplineInterpolator_GetActiveTimeRangeImpl@@YAXPEBUNiBSplineInterpolator@1@PEAUArg1@1@PEAUArg2@1@@Z",
 "size":12
 },
 {
@@ -100446,12 +100446,12 @@
 },
 {
 "address":"0x141c38f00",
-"symbol":"?NiBSplinePoint3Interpolator_ctor_NiBSplineData@NiBSplinePoint3Interpolator@ns_NiBSplinePoint3Interpolator_ctor_NiBSplineData@@QEAAPEAU12@PEAXI0@Z",
+"symbol":"?NiBSplinePoint3Interpolator_ctor_NiBSplineData@NiBSplinePoint3Interpolator@ns_NiBSplinePoint3Interpolator_ctor_NiBSplineData@@QEAAPEAU12@PEAVNiBSplineData@2@IPEAVNiBSplineBasisData@2@@Z",
 "size":60
 },
 {
 "address":"0x141c38f50",
-"symbol":"?NiBSplinePoint3Interpolator_ctor_NiPoint3@ns_NiBSplinePoint3Interpolator_ctor_NiPoint3@@YAPEAUNiBSplinePoint3Interpolator@1@PEAU21@PEAUNiPoint3@1@@Z",
+"symbol":"?NiBSplinePoint3Interpolator_ctor_NiPoint3@ns_NiBSplinePoint3Interpolator_ctor_NiPoint3@@YAPEAUNiBSplinePoint3Interpolator@1@PEAU21@AEBUNiPoint3@1@@Z",
 "size":74
 },
 {
@@ -100471,12 +100471,12 @@
 },
 {
 "address":"0x141c390f0",
-"symbol":"?NiBSplinePoint3Interpolator_GetDimension@ns_NiBSplinePoint3Interpolator_GetDimension@@YAIPEAXG@Z",
+"symbol":"?NiBSplinePoint3Interpolator_GetDimension@ns_NiBSplinePoint3Interpolator_GetDimension@@YAIPEBVNiBSplinePoint3Interpolator@1@G@Z",
 "size":18
 },
 {
 "address":"0x141c39110",
-"symbol":"?NiBSplinePoint3Interpolator_GetDegree@ns_NiBSplinePoint3Interpolator_GetDegree@@YAIPEAXG@Z",
+"symbol":"?NiBSplinePoint3Interpolator_GetDegree@ns_NiBSplinePoint3Interpolator_GetDegree@@YAIPEBVNiBSplinePoint3Interpolator@1@G@Z",
 "size":18
 },
 {
@@ -102639,7 +102639,7 @@
 },
 {
 "address":"0x141c1f090",
-"symbol":"?NiColorInterpolatorCtor@ns_NiColorInterpolator_ctor_NiColorA@@YAPEAXPEAXPEAUNiColorSource@1@@Z",
+"symbol":"?NiColorInterpolatorCtor@ns_NiColorInterpolator_ctor_NiColorA@@YAPEAXPEAUNiColorInterpolator@1@PEAUNiColorSource@1@@Z",
 "size":77
 },
 {
@@ -103729,7 +103729,7 @@
 "functions":[
 {
 "address":"0x141c0c090",
-"symbol":"?NiControllerManager_CreateClone@ns_NiControllerManager_CreateClone@@YAPEAXPEAX0@Z",
+"symbol":"?NiControllerManager_CreateClone@ns_NiControllerManager_CreateClone@@YAPEAXPEAVNiControllerManager@1@PEAX@Z",
 "size":185
 },
 {
@@ -103764,7 +103764,7 @@
 },
 {
 "address":"0x141c0d570",
-"symbol":"?RemoveSequence@NiControllerManager@ns_NiControllerManager_RemoveSequence_BSFixedString@@QEAAXPEAUBSFixedString@2@PEAUArg2@2@@Z",
+"symbol":"?RemoveSequence@NiControllerManager@ns_NiControllerManager_RemoveSequence_BSFixedString@@QEAAXAEBUBSFixedString@2@PEAUArg2@2@@Z",
 "size":199
 },
 {
@@ -103789,7 +103789,7 @@
 },
 {
 "address":"0x141c0dd10",
-"symbol":"?CrossFade@NiControllerManager@ns_NiControllerManager_CrossFade_NiControllerSequence@@QEAA_NPEAUNiControllerSequence@2@PEAUEntry@2@MH_NMPEAX@Z",
+"symbol":"?CrossFade@NiControllerManager@ns_NiControllerManager_CrossFade_NiControllerSequence@@QEAA_NPEAUNiControllerSequence@2@PEAUEntry@2@MH_NM0@Z",
 "size":138
 },
 {
@@ -103849,12 +103849,12 @@
 },
 {
 "address":"0x141c0ec70",
-"symbol":"?NiControllerManager_BlendFromPose_BSFixedString@ns_NiControllerManager_BlendFromPose_NiControllerSequence_BSFixedString@@YA_NPEAX00MH0@Z",
+"symbol":"?NiControllerManager_BlendFromPose_BSFixedString@ns_NiControllerManager_BlendFromPose_NiControllerSequence_BSFixedString@@YA_NPEAVNiControllerManager@1@PEAVNiControllerSequence@1@PEAXMH1@Z",
 "size":131
 },
 {
 "address":"0x141c0ed00",
-"symbol":"?NiControllerManager_BlendFromPose@ns_NiControllerManager_BlendFromPose_NiControllerSequence@@YA_NPEAXPEAUNiControllerSequence@1@MMH0@Z",
+"symbol":"?NiControllerManager_BlendFromPose@ns_NiControllerManager_BlendFromPose_NiControllerSequence@@YA_NPEAVNiControllerManager@1@PEAUNiControllerSequence@1@MMH1@Z",
 "size":135
 },
 {
@@ -103869,7 +103869,7 @@
 },
 {
 "address":"0x141c0ef80",
-"symbol":"?NiControllerManager_Sum@ns_NiControllerManager_Sum_NiControllerSequence@@YA_NPEAX00MEM@Z",
+"symbol":"?NiControllerManager_Sum@ns_NiControllerManager_Sum_NiControllerSequence@@YA_NPEAVNiControllerManager@1@PEAVNiControllerSequence@1@1MEM@Z",
 "size":161
 },
 {
@@ -103914,7 +103914,7 @@
 },
 {
 "address":"0x141c0f990",
-"symbol":"?NiControllerManager_TargetIsRequiredType@ns_NiControllerManager_TargetIsRequiredType@@YA_NPEAUNiControllerManager@1@@Z",
+"symbol":"?NiControllerManager_TargetIsRequiredType@ns_NiControllerManager_TargetIsRequiredType@@YA_NPEBUNiControllerManager@1@@Z",
 "size":60
 },
 {
@@ -104099,7 +104099,7 @@
 },
 {
 "address":"0x141c111a0",
-"symbol":"?NiTimeController_GetTarget@NiTimeController@ns_NiTimeController_GetTarget@@QEAAPEAXXZ",
+"symbol":"?NiTimeController_GetTarget@NiTimeController@ns_NiTimeController_GetTarget@@QEAAPEAVNiObjectNET@2@XZ",
 "size":5
 },
 {
@@ -104974,7 +104974,7 @@
 },
 {
 "address":"0x141c11720",
-"symbol":"?SetAccumulatedTransform@NiBlendAccumTransformInterpolator@@QEAAXPEAUNiQuatTransform@@@Z",
+"symbol":"?SetAccumulatedTransform@NiBlendAccumTransformInterpolator@@QEAAXAEBUNiQuatTransform@@@Z",
 "size":84
 },
 {
@@ -105419,7 +105419,7 @@
 },
 {
 "address":"0x141c131c0",
-"symbol":"?NiControllerSequence_CreateSequenceFromFile_char@ns_NiControllerSequence_CreateSequenceFromFile_char@@YAXPEAXHPEAUObject@1@@Z",
+"symbol":"?NiControllerSequence_CreateSequenceFromFile_char@ns_NiControllerSequence_CreateSequenceFromFile_char@@YAXPEAXIPEAUObject@1@@Z",
 "size":229
 },
 {
@@ -105799,7 +105799,7 @@
 },
 {
 "address":"0x141c1a190",
-"symbol":"?NiSequence_GetTextKeys@NiSequence@ns_NiSequence_GetTextKeys@@QEAAPEAXXZ",
+"symbol":"?NiSequence_GetTextKeys@NiSequence@ns_NiSequence_GetTextKeys@@QEAAPEAVNiTextKeyExtraData@2@XZ",
 "size":5
 },
 {
@@ -105819,7 +105819,7 @@
 },
 {
 "address":"0x141c1a250",
-"symbol":"?NiControllerManager_NotifySequenceActivate@ns_NiControllerManager_NotifySequenceActivate@@YAXPEAUNiControllerManager@1@PEAX@Z",
+"symbol":"?NiControllerManager_NotifySequenceActivate@ns_NiControllerManager_NotifySequenceActivate@@YAXPEAUNiControllerManager@1@PEAVNiControllerSequence@1@@Z",
 "size":104
 },
 {
@@ -106742,7 +106742,7 @@
 },
 {
 "address":"0x141c18270",
-"symbol":"?ResolveTransformInterpolators@NiControllerSequence@ns_NiControllerSequence_ResolveTransformInterpolators@@QEAA_NPEAVNiObjectNET@2@PEAVNiAVObjectPalette@2@H@Z",
+"symbol":"?ResolveTransformInterpolators@NiControllerSequence@ns_NiControllerSequence_ResolveTransformInterpolators@@QEAA_NPEAVNiObjectNET@2@PEAVNiAVObjectPalette@2@I@Z",
 "size":1890
 }
 ],
@@ -107224,7 +107224,7 @@
 },
 {
 "address":"0x141c4d750",
-"symbol":"?LoadBinary@NiEulerRotKey@ns_NiEulerRotKey_LoadBinary@@QEAAXPEAVNiStream@2@@Z",
+"symbol":"?LoadBinary@NiEulerRotKey@ns_NiEulerRotKey_LoadBinary@@QEAAXAEAVNiStream@2@@Z",
 "size":231
 },
 {
@@ -107284,7 +107284,7 @@
 },
 {
 "address":"0x141c4e310",
-"symbol":"?NiEulerRotKeyautoloader_ctor@ns_NiEulerRotKeyautoloader_ctor@@YAPEAXPEAX@Z",
+"symbol":"?NiEulerRotKeyautoloader_ctor@ns_NiEulerRotKeyautoloader_ctor@@YAPEAXPEAUNiEulerRotKeyautoloader@1@@Z",
 "size":29
 },
 {
@@ -108360,7 +108360,7 @@
 },
 {
 "address":"0x141c567a0",
-"symbol":"?NiFloatController_RegisterStreamables@ns_NiFloatController_RegisterStreamables@@YA_NPEAUNiFloatController@1@PEAUNiStream@1@@Z",
+"symbol":"?NiFloatController_RegisterStreamables@ns_NiFloatController_RegisterStreamables@@YA_NPEAUNiFloatController@1@AEAUNiStream@1@@Z",
 "size":65
 },
 {
@@ -108370,7 +108370,7 @@
 },
 {
 "address":"0x141c56830",
-"symbol":"?NiFloatController_IsEqual@ns_NiFloatController_IsEqual@@YA_NPEBUNiFloatController@1@0@Z",
+"symbol":"?NiFloatController_IsEqual@ns_NiFloatController_IsEqual@@YA_NPEAUNiFloatController@1@PEBU21@@Z",
 "size":69
 },
 {
@@ -108726,7 +108726,7 @@
 "functions":[
 {
 "address":"0x141c1d250",
-"symbol":"?NiFloatData_LoadBinary@ns_NiFloatData_LoadBinary@@YAXPEAUNiFloatData@1@PEAVNiStream@1@@Z",
+"symbol":"?NiFloatData_LoadBinary@ns_NiFloatData_LoadBinary@@YAXPEAUNiFloatData@1@AEAVNiStream@1@@Z",
 "size":200
 },
 {
@@ -109711,7 +109711,7 @@
 },
 {
 "address":"0x141c56570",
-"symbol":"?NiFloatInterpController_CreateBlendInterpolator@ns_NiFloatInterpController_CreateBlendInterpolator@@YAXPEAXIE0ME@Z",
+"symbol":"?NiFloatInterpController_CreateBlendInterpolator@ns_NiFloatInterpController_CreateBlendInterpolator@@YAXPEBVNiFloatInterpController@1@I_NPEAXME@Z",
 "size":99
 },
 {
@@ -110106,7 +110106,7 @@
 },
 {
 "address":"0x141c1dd30",
-"symbol":"?NiFloatInterpolator_SaveBinary@NiFloatInterpolator@ns_NiFloatInterpolator_SaveBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiFloatInterpolator_SaveBinary@NiFloatInterpolator@ns_NiFloatInterpolator_SaveBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":85
 },
 {
@@ -111232,7 +111232,7 @@
 },
 {
 "address":"0x141c3a3a0",
-"symbol":"?NiFloatsExtraDataController_LoadBinary@NiFloatsExtraDataController@ns_NiFloatsExtraDataController_LoadBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiFloatsExtraDataController_LoadBinary@NiFloatsExtraDataController@ns_NiFloatsExtraDataController_LoadBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -111247,7 +111247,7 @@
 },
 {
 "address":"0x141c3a410",
-"symbol":"?NiFloatsExtraDataController_SaveBinary@NiFloatsExtraDataController@ns_NiFloatsExtraDataController_SaveBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiFloatsExtraDataController_SaveBinary@NiFloatsExtraDataController@ns_NiFloatsExtraDataController_SaveBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -111762,7 +111762,7 @@
 },
 {
 "address":"0x141c3aaf0",
-"symbol":"?NiFloatsExtraDataPoint3Controller_LoadBinary@NiFloatsExtraDataPoint3Controller@ns_NiFloatsExtraDataPoint3Controller_LoadBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiFloatsExtraDataPoint3Controller_LoadBinary@NiFloatsExtraDataPoint3Controller@ns_NiFloatsExtraDataPoint3Controller_LoadBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -111777,7 +111777,7 @@
 },
 {
 "address":"0x141c3ab60",
-"symbol":"?NiFloatsExtraDataPoint3Controller_SaveBinary@NiFloatsExtraDataPoint3Controller@ns_NiFloatsExtraDataPoint3Controller_SaveBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiFloatsExtraDataPoint3Controller_SaveBinary@NiFloatsExtraDataPoint3Controller@ns_NiFloatsExtraDataPoint3Controller_SaveBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -111792,7 +111792,7 @@
 },
 {
 "address":"0x141c3acb0",
-"symbol":"?NiFloatsExtraDataPoint3Controller_ctor_BSFixedString@ns_NiFloatsExtraDataPoint3Controller_ctor_BSFixedString@@YAPEAUObject@1@PEAU21@PEAXI@Z",
+"symbol":"?NiFloatsExtraDataPoint3Controller_ctor_BSFixedString@ns_NiFloatsExtraDataPoint3Controller_ctor_BSFixedString@@YAPEAUObject@1@PEAU21@PEAXH@Z",
 "size":57
 },
 {
@@ -111817,7 +111817,7 @@
 },
 {
 "address":"0x141c3af90",
-"symbol":"?NiFloatsExtraDataPoint3Controller_CreateBlendInterpolator@ns_NiFloatsExtraDataPoint3Controller_CreateBlendInterpolator@@YAPEAUNiBlendInterpolator@1@PEAX0E0ME@Z",
+"symbol":"?NiFloatsExtraDataPoint3Controller_CreateBlendInterpolator@ns_NiFloatsExtraDataPoint3Controller_CreateBlendInterpolator@@YAPEAUNiBlendInterpolator@1@PEBVNiFloatsExtraDataPoint3Controller@1@PEAX_N1ME@Z",
 "size":99
 },
 {
@@ -114076,7 +114076,7 @@
 },
 {
 "address":"0x141c3b550",
-"symbol":"?NiKeyframeManager_TargetIsRequiredType@ns_NiKeyframeManager_TargetIsRequiredType@@YA_NPEAUNiKeyframeManager@1@@Z",
+"symbol":"?NiKeyframeManager_TargetIsRequiredType@ns_NiKeyframeManager_TargetIsRequiredType@@YA_NPEBUNiKeyframeManager@1@@Z",
 "size":60
 },
 {
@@ -114832,7 +114832,7 @@
 },
 {
 "address":"0x141c3c230",
-"symbol":"?NiLightColorController_LoadBinary@NiLightColorController@ns_NiLightColorController_LoadBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiLightColorController_LoadBinary@NiLightColorController@ns_NiLightColorController_LoadBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -114847,7 +114847,7 @@
 },
 {
 "address":"0x141c3c2b0",
-"symbol":"?NiLightColorController_SaveBinary@NiLightColorController@ns_NiLightColorController_SaveBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiLightColorController_SaveBinary@NiLightColorController@ns_NiLightColorController_SaveBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
@@ -116481,7 +116481,7 @@
 },
 {
 "address":"0x141c4e9f0",
-"symbol":"?NiLinColorKeyautoloader_ctor@ns_NiLinColorKeyautoloader_ctor@@YAPEAXPEAX@Z",
+"symbol":"?NiLinColorKeyautoloader_ctor@ns_NiLinColorKeyautoloader_ctor@@YAPEAXPEAUNiLinColorKeyautoloader@1@@Z",
 "size":29
 },
 {
@@ -117393,7 +117393,7 @@
 },
 {
 "address":"0x141c4f370",
-"symbol":"?NiLinPosKey_DeleteArray@ns_NiLinPosKey_DeleteArray@@YAXPEAX@Z",
+"symbol":"?NiLinPosKey_DeleteArray@ns_NiLinPosKey_DeleteArray@@YAXPEAVNiAnimationKey@1@@Z",
 "size":83
 },
 {
@@ -117418,7 +117418,7 @@
 },
 {
 "address":"0x141c4f690",
-"symbol":"?NiLinPosKeyautoloader_ctor@ns_NiLinPosKeyautoloader_ctor@@YAPEAXPEAX@Z",
+"symbol":"?NiLinPosKeyautoloader_ctor@ns_NiLinPosKeyautoloader_ctor@@YAPEAXPEAUNiLinPosKeyautoloader@1@@Z",
 "size":29
 },
 {
@@ -118503,7 +118503,7 @@
 },
 {
 "address":"0x141c3d350",
-"symbol":"?LoadBinary@NiLookAtController@ns_NiLookAtController_LoadBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?LoadBinary@NiLookAtController@ns_NiLookAtController_LoadBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":79
 },
 {
@@ -118533,7 +118533,7 @@
 },
 {
 "address":"0x141c3dc20",
-"symbol":"?NiLookAtController_ProcessClone@ns_NiLookAtController_ProcessClone@@YAXPEAUNiLookAtController@1@PEAUNiCloningProcess@1@@Z",
+"symbol":"?NiLookAtController_ProcessClone@ns_NiLookAtController_ProcessClone@@YAXPEAUNiLookAtController@1@AEAUNiCloningProcess@1@@Z",
 "size":260
 },
 {
@@ -119113,7 +119113,7 @@
 },
 {
 "address":"0x141c3f080",
-"symbol":"?NiLookAtInterpolator_ProcessClone@ns_NiLookAtInterpolator_ProcessClone@@YAXPEAUNiLookAtInterpolator@1@PEAUNiCloningProcess@1@@Z",
+"symbol":"?NiLookAtInterpolator_ProcessClone@ns_NiLookAtInterpolator_ProcessClone@@YAXPEAUNiLookAtInterpolator@1@AEAUNiCloningProcess@1@@Z",
 "size":260
 },
 {
@@ -119798,7 +119798,7 @@
 },
 {
 "address":"0x141c3f890",
-"symbol":"?NiMorphData_SaveBinary@ns_NiMorphData_SaveBinary@@YAXPEAUNiMorphData@1@PEAVNiStream@1@@Z",
+"symbol":"?NiMorphData_SaveBinary@ns_NiMorphData_SaveBinary@@YAXPEAUNiMorphData@1@AEAVNiStream@1@@Z",
 "size":245
 },
 {
@@ -119838,12 +119838,12 @@
 },
 {
 "address":"0x141c3fcd0",
-"symbol":"?NiMorphData_MorphTarget_LoadBinary@MorphTarget@ns_NiMorphData_MorphTarget_LoadBinary@@QEAAXPEAUNiStream@2@I@Z",
+"symbol":"?NiMorphData_MorphTarget_LoadBinary@MorphTarget@ns_NiMorphData_MorphTarget_LoadBinary@@QEAAXAEAUNiStream@2@I@Z",
 "size":170
 },
 {
 "address":"0x141c3fd80",
-"symbol":"?NiMorphData_MorphTarget_SaveBinary@MorphTarget@ns_NiMorphData_MorphTarget_SaveBinary@@QEAAXPEAUNiStream@2@I@Z",
+"symbol":"?NiMorphData_MorphTarget_SaveBinary@MorphTarget@ns_NiMorphData_MorphTarget_SaveBinary@@QEAAXAEAUNiStream@2@I@Z",
 "size":88
 },
 {
@@ -120409,7 +120409,7 @@
 },
 {
 "address":"0x141c1cd20",
-"symbol":"?NiMultiTargetTransformController_TargetIsRequiredType@ns_NiMultiTargetTransformController_TargetIsRequiredType@@YA_NPEAUNiMultiTargetTransformController@1@@Z",
+"symbol":"?NiMultiTargetTransformController_TargetIsRequiredType@ns_NiMultiTargetTransformController_TargetIsRequiredType@@YA_NPEBUNiMultiTargetTransformController@1@@Z",
 "size":60
 },
 {
@@ -120424,7 +120424,7 @@
 },
 {
 "address":"0x141c1cf80",
-"symbol":"?NiMultiTargetTransformController_InterpolatorIsCorrectType@NiMultiTargetTransformController@ns_NiMultiTargetTransformController_InterpolatorIsCorrectType@@QEBA_NPEBVNiInterpolator@2@G@Z",
+"symbol":"?NiMultiTargetTransformController_InterpolatorIsCorrectType@NiMultiTargetTransformController@ns_NiMultiTargetTransformController_InterpolatorIsCorrectType@@QEBA_NPEAVNiInterpolator@2@G@Z",
 "size":13
 },
 {
@@ -121029,12 +121029,12 @@
 },
 {
 "address":"0x141c30f30",
-"symbol":"?SetKeys@NiFloatInterpolator@ns_NiFloatInterpolator_SetKeys@@QEAAXPEAXHH@Z",
+"symbol":"?SetKeys@NiFloatInterpolator@ns_NiFloatInterpolator_SetKeys@@QEAAXPEAVNiFloatKey@2@IH@Z",
 "size":275
 },
 {
 "address":"0x141c31050",
-"symbol":"?SetKeys@NiPoint3Interpolator@ns_NiPoint3Interpolator_SetKeys@@QEAAXPEAXHH@Z",
+"symbol":"?SetKeys@NiPoint3Interpolator@ns_NiPoint3Interpolator_SetKeys@@QEAAXPEAVNiPosKey@2@IH@Z",
 "size":275
 },
 {
@@ -121331,7 +121331,7 @@
 },
 {
 "address":"0x141c40fd0",
-"symbol":"?NiPathController_ReplacePctData@ns_NiPathController_ReplacePctData@@YAX_J0HH@Z",
+"symbol":"?NiPathController_ReplacePctData@ns_NiPathController_ReplacePctData@@YAX_J0IH@Z",
 "size":283
 },
 {
@@ -121456,7 +121456,7 @@
 },
 {
 "address":"0x141c42870",
-"symbol":"?NiPathController_TargetIsRequiredType@ns_NiPathController_TargetIsRequiredType@@YA_NPEAUNiPathController@1@@Z",
+"symbol":"?NiPathController_TargetIsRequiredType@ns_NiPathController_TargetIsRequiredType@@YA_NPEBUNiPathController@1@@Z",
 "size":60
 },
 {
@@ -122096,7 +122096,7 @@
 },
 {
 "address":"0x141c21f70",
-"symbol":"?ReplacePctKeys@NiPathInterpolator@ns_NiPathInterpolator_ReplacePctKeys@@QEAAXPEAXHH@Z",
+"symbol":"?ReplacePctKeys@NiPathInterpolator@ns_NiPathInterpolator_ReplacePctKeys@@QEAAXPEAVNiFloatKey@2@IH@Z",
 "size":232
 },
 {
@@ -122853,7 +122853,7 @@
 },
 {
 "address":"0x141c21ba0",
-"symbol":"?Update@NiPathInterpolator@ns_NiPathInterpolator_Update_NiQuatTransform@@QEAA_NMPEAXAEAUNiQuatTransform@2@@Z",
+"symbol":"?Update@NiPathInterpolator@ns_NiPathInterpolator_Update_NiQuatTransform@@QEAA_NMPEAVNiObjectNET@2@AEAUNiQuatTransform@2@@Z",
 "size":542
 },
 {
@@ -123106,7 +123106,7 @@
 },
 {
 "address":"0x141c562e0",
-"symbol":"?NiPoint3InterpController_CreateBlendInterpolator@ns_NiPoint3InterpController_CreateBlendInterpolator@@YAPEAUNiBlendInterpolator@1@PEAX0E0ME@Z",
+"symbol":"?NiPoint3InterpController_CreateBlendInterpolator@ns_NiPoint3InterpController_CreateBlendInterpolator@@YAPEAUNiBlendInterpolator@1@PEBVNiPoint3InterpController@1@PEAX_N1ME@Z",
 "size":99
 },
 {
@@ -123483,7 +123483,7 @@
 },
 {
 "address":"0x141c42b40",
-"symbol":"?SaveBinary@NiPoint3Interpolator@ns_NiPoint3Interpolator_SaveBinary@@QEAAXPEAVNiStream@2@@Z",
+"symbol":"?SaveBinary@NiPoint3Interpolator@ns_NiPoint3Interpolator_SaveBinary@@QEAAXAEAVNiStream@2@@Z",
 "size":57
 },
 {
@@ -124070,7 +124070,7 @@
 "functions":[
 {
 "address":"0x141c2fba0",
-"symbol":"?NiPosData_LoadBinary@ns_NiPosData_LoadBinary@@YAXPEAUNiPosData@1@PEAVNiStream@1@@Z",
+"symbol":"?NiPosData_LoadBinary@ns_NiPosData_LoadBinary@@YAXPEAUNiPosData@1@AEAVNiStream@1@@Z",
 "size":200
 },
 {
@@ -124543,7 +124543,7 @@
 },
 {
 "address":"0x141c2ecd0",
-"symbol":"?NiPosKeyautoloader_ctor@ns_NiPosKeyautoloader_ctor@@YAPEAXPEAX@Z",
+"symbol":"?NiPosKeyautoloader_ctor@ns_NiPosKeyautoloader_ctor@@YAPEAXPEAUNiPosKeyautoloader@1@@Z",
 "size":29
 },
 {
@@ -124939,7 +124939,7 @@
 },
 {
 "address":"0x141c2e8f0",
-"symbol":"?NiPosKey_CoordinateFrame@ns_NiPosKey_CoordinateFrame@@YAXMPEBUNiPosKey@1@0HAEAUNiPoint3@1@11AEAM@Z",
+"symbol":"?NiPosKey_CoordinateFrame@ns_NiPosKey_CoordinateFrame@@YAXMPEAUNiPosKey@1@0HAEAUNiPoint3@1@11AEAM@Z",
 "size":700
 }
 ],
@@ -124993,7 +124993,7 @@
 },
 {
 "address":"0x141c43620",
-"symbol":"?NiQuaternionInterpolator_SaveBinary@ns_NiQuaternionInterpolator_SaveBinary@@YAXPEAUNiQuaternionInterpolator@1@PEAVNiStream@1@@Z",
+"symbol":"?NiQuaternionInterpolator_SaveBinary@ns_NiQuaternionInterpolator_SaveBinary@@YAXPEAUNiQuaternionInterpolator@1@AEAVNiStream@1@@Z",
 "size":57
 },
 {
@@ -126687,7 +126687,7 @@
 "functions":[
 {
 "address":"0x141c44600",
-"symbol":"?NiRotData_LoadBinary@ns_NiRotData_LoadBinary@@YAXPEAUNiRotData@1@PEAVNiStream@1@@Z",
+"symbol":"?NiRotData_LoadBinary@ns_NiRotData_LoadBinary@@YAXPEAUNiRotData@1@AEAVNiStream@1@@Z",
 "size":200
 },
 {
@@ -127291,7 +127291,7 @@
 },
 {
 "address":"0x141c2e420",
-"symbol":"?NiRotKeyautoloader_ctor@ns_NiRotKeyautoloader_ctor@@YAPEAXPEAX@Z",
+"symbol":"?NiRotKeyautoloader_ctor@ns_NiRotKeyautoloader_ctor@@YAPEAXPEAUNiRotKeyautoloader@1@@Z",
 "size":29
 },
 {
@@ -127868,7 +127868,7 @@
 "functions":[
 {
 "address":"0x141c44c90",
-"symbol":"?LoadBinary@NiSequence@ns_NiSequence_LoadBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?LoadBinary@NiSequence@ns_NiSequence_LoadBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":271
 },
 {
@@ -129208,7 +129208,7 @@
 },
 {
 "address":"0x141c1f910",
-"symbol":"?NiSingleInterpController_SaveBinary@NiSingleInterpController@ns_NiSingleInterpController_SaveBinary@@QEAA_NPEAVNiStream@2@@Z",
+"symbol":"?NiSingleInterpController_SaveBinary@NiSingleInterpController@ns_NiSingleInterpController_SaveBinary@@QEAA_NAEAVNiStream@2@@Z",
 "size":45
 },
 {
@@ -129664,7 +129664,7 @@
 },
 {
 "address":"0x141c50490",
-"symbol":"?NiStepBoolKeyautoloader_ctor@ns_NiStepBoolKeyautoloader_ctor@@YAPEAXPEAX@Z",
+"symbol":"?NiStepBoolKeyautoloader_ctor@ns_NiStepBoolKeyautoloader_ctor@@YAPEAXPEAUNiStepBoolKeyautoloader@1@@Z",
 "size":29
 },
 {
@@ -130180,7 +130180,7 @@
 },
 {
 "address":"0x141c50bb0",
-"symbol":"?NiStepColorKeyautoloader_ctor@ns_NiStepColorKeyautoloader_ctor@@YAPEAXPEAX@Z",
+"symbol":"?NiStepColorKeyautoloader_ctor@ns_NiStepColorKeyautoloader_ctor@@YAPEAXPEAUNiStepColorKeyautoloader@1@@Z",
 "size":29
 },
 {
@@ -130683,7 +130683,7 @@
 },
 {
 "address":"0x141c51230",
-"symbol":"?NiStepFloatKeyautoloader_ctor@ns_NiStepFloatKeyautoloader_ctor@@YAPEAXPEAX@Z",
+"symbol":"?NiStepFloatKeyautoloader_ctor@ns_NiStepFloatKeyautoloader_ctor@@YAPEAXPEAUNiStepFloatKeyautoloader@1@@Z",
 "size":29
 },
 {
@@ -131220,7 +131220,7 @@
 },
 {
 "address":"0x141c51670",
-"symbol":"?NiStepPosKey_DeleteArray@ns_NiStepPosKey_DeleteArray@@YAXPEAX@Z",
+"symbol":"?NiStepPosKey_DeleteArray@ns_NiStepPosKey_DeleteArray@@YAXPEAVNiAnimationKey@1@@Z",
 "size":83
 },
 {
@@ -131240,7 +131240,7 @@
 },
 {
 "address":"0x141c51970",
-"symbol":"?NiStepPosKeyautoloader_ctor@ns_NiStepPosKeyautoloader_ctor@@YAPEAXPEAX@Z",
+"symbol":"?NiStepPosKeyautoloader_ctor@ns_NiStepPosKeyautoloader_ctor@@YAPEAXPEAUNiStepPosKeyautoloader@1@@Z",
 "size":29
 },
 {
@@ -131692,7 +131692,7 @@
 },
 {
 "address":"0x141c51e00",
-"symbol":"?NiStepRotKey_DeleteArray@ns_NiStepRotKey_DeleteArray@@YAXPEAX@Z",
+"symbol":"?NiStepRotKey_DeleteArray@ns_NiStepRotKey_DeleteArray@@YAXPEAVNiAnimationKey@1@@Z",
 "size":83
 },
 {
@@ -131707,7 +131707,7 @@
 },
 {
 "address":"0x141c52130",
-"symbol":"?NiStepRotKeyautoloader_ctor@ns_NiStepRotKeyautoloader_ctor@@YAPEAXPEAX@Z",
+"symbol":"?NiStepRotKeyautoloader_ctor@ns_NiStepRotKeyautoloader_ctor@@YAPEAXPEAUNiStepRotKeyautoloader@1@@Z",
 "size":29
 },
 {
@@ -132332,7 +132332,7 @@
 "functions":[
 {
 "address":"0x141c463f0",
-"symbol":"?LoadBinary@NiStringPalette@ns_NiStringPalette_LoadBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?LoadBinary@NiStringPalette@ns_NiStringPalette_LoadBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":160
 },
 {
@@ -132755,7 +132755,7 @@
 },
 {
 "address":"0x141c52520",
-"symbol":"?NiTCBFloatKey_SaveToStream@ns_NiTCBFloatKey_SaveToStream@@YAXPEAUNiStream@1@PEAURecord@1@I@Z",
+"symbol":"?NiTCBFloatKey_SaveToStream@ns_NiTCBFloatKey_SaveToStream@@YAXAEAUNiStream@1@PEAURecord@1@I@Z",
 "size":180
 },
 {
@@ -132770,7 +132770,7 @@
 },
 {
 "address":"0x141c52740",
-"symbol":"?NiTCBFloatKey_DeleteArray@ns_NiTCBFloatKey_DeleteArray@@YAXPEAX@Z",
+"symbol":"?NiTCBFloatKey_DeleteArray@ns_NiTCBFloatKey_DeleteArray@@YAXPEAVNiAnimationKey@1@@Z",
 "size":83
 },
 {
@@ -133153,7 +133153,7 @@
 "functions":[
 {
 "address":"0x141c52340",
-"symbol":"?NiTCBFloatKey_CreateFromStream@ns_NiTCBFloatKey_CreateFromStream@@YAPEAUTCBFloatKey@1@PEAVNiStream@1@I@Z",
+"symbol":"?NiTCBFloatKey_CreateFromStream@ns_NiTCBFloatKey_CreateFromStream@@YAPEAUTCBFloatKey@1@AEAVNiStream@1@I@Z",
 "size":317
 },
 {
@@ -133236,7 +133236,7 @@
 },
 {
 "address":"0x141c53090",
-"symbol":"?NiTCBPosKey_SaveToStream@ns_NiTCBPosKey_SaveToStream@@YAXPEAUNiStream@1@PEAURecord@1@I@Z",
+"symbol":"?NiTCBPosKey_SaveToStream@ns_NiTCBPosKey_SaveToStream@@YAXAEAUNiStream@1@PEAURecord@1@I@Z",
 "size":180
 },
 {
@@ -133281,7 +133281,7 @@
 },
 {
 "address":"0x141c53f00",
-"symbol":"?NiTCBPosKeyautoloader_ctor@ns_NiTCBPosKeyautoloader_ctor@@YAPEAXPEAX@Z",
+"symbol":"?NiTCBPosKeyautoloader_ctor@ns_NiTCBPosKeyautoloader_ctor@@YAPEAXPEAUNiTCBPosKeyautoloader@1@@Z",
 "size":29
 },
 {
@@ -133778,7 +133778,7 @@
 },
 {
 "address":"0x141c542f0",
-"symbol":"?NiTCBRotKey_SaveToStream@ns_NiTCBRotKey_SaveToStream@@YAXPEAUNiStream@1@PEAURecord@1@I@Z",
+"symbol":"?NiTCBRotKey_SaveToStream@ns_NiTCBRotKey_SaveToStream@@YAXAEAUNiStream@1@PEAURecord@1@I@Z",
 "size":180
 },
 {
@@ -134303,17 +134303,17 @@
 },
 {
 "address":"0x141c56ba0",
-"symbol":"?NiTextKey_LoadBinary@Object@ns_NiTextKey_LoadBinary@@QEAAXPEAVNiStream@2@@Z",
+"symbol":"?NiTextKey_LoadBinary@Object@ns_NiTextKey_LoadBinary@@QEAAXAEAVNiStream@2@@Z",
 "size":77
 },
 {
 "address":"0x141c56c00",
-"symbol":"?NiTextKey_SaveBinary@ns_NiTextKey_SaveBinary@@YAXPEAUNiTextKey@1@PEAUNiStream@1@@Z",
+"symbol":"?NiTextKey_SaveBinary@ns_NiTextKey_SaveBinary@@YAXPEAUNiTextKey@1@AEAUNiStream@1@@Z",
 "size":77
 },
 {
 "address":"0x141c56c60",
-"symbol":"?RegisterStreamables@NiTextKey@ns_NiTextKey_RegisterStreamables@@QEAAXPEAVNiStream@2@@Z",
+"symbol":"?RegisterStreamables@NiTextKey@ns_NiTextKey_RegisterStreamables@@QEAAXAEAVNiStream@2@@Z",
 "size":17
 }
 ],
@@ -135003,12 +135003,12 @@
 },
 {
 "address":"0x141c26740",
-"symbol":"?NiTransformController_CreateBlendInterpolator@ns_NiTransformController_CreateBlendInterpolator@@YAIPEAX0EEME@Z",
+"symbol":"?NiTransformController_CreateBlendInterpolator@ns_NiTransformController_CreateBlendInterpolator@@YAIPEAX0_N1ME@Z",
 "size":189
 },
 {
 "address":"0x141c26810",
-"symbol":"?InterpTargetIsCorrectType@NiTransformController@ns_NiTransformController_InterpTargetIsCorrectType@@QEBA_NPEBVNiObjectNET@2@@Z",
+"symbol":"?InterpTargetIsCorrectType@NiTransformController@ns_NiTransformController_InterpTargetIsCorrectType@@QEBA_NPEAVNiObjectNET@2@@Z",
 "size":60
 },
 {
@@ -135648,12 +135648,12 @@
 },
 {
 "address":"0x141c2f480",
-"symbol":"?NiTransformData_ReplaceRotAnim@ns_NiTransformData_ReplaceRotAnim@@YAXPEAUNiTransformData@1@PEAXIH@Z",
+"symbol":"?NiTransformData_ReplaceRotAnim@ns_NiTransformData_ReplaceRotAnim@@YAXPEAUNiTransformData@1@PEAVNiRotKey@1@IH@Z",
 "size":154
 },
 {
 "address":"0x141c2f560",
-"symbol":"?NiTransformData_ReplacePosAnim@NiTransformData@ns_NiTransformData_ReplacePosAnim@@QEAAXPEAXIH@Z",
+"symbol":"?NiTransformData_ReplacePosAnim@NiTransformData@ns_NiTransformData_ReplacePosAnim@@QEAAXPEAVNiPosKey@2@IH@Z",
 "size":140
 },
 {
@@ -135663,12 +135663,12 @@
 },
 {
 "address":"0x141c2f640",
-"symbol":"?NiTransformData_ReplaceScaleAnim@NiTransformData@ns_NiTransformData_ReplaceScaleAnim@@QEAAXPEAXHH@Z",
+"symbol":"?NiTransformData_ReplaceScaleAnim@NiTransformData@ns_NiTransformData_ReplaceScaleAnim@@QEAAXPEAVNiFloatKey@2@IH@Z",
 "size":140
 },
 {
 "address":"0x141c2f6e0",
-"symbol":"?SetScaleAnim@NiTransformData@ns_NiTransformData_SetScaleAnim@@QEAAXPEAXIH@Z",
+"symbol":"?SetScaleAnim@NiTransformData@ns_NiTransformData_SetScaleAnim@@QEAAXPEAVNiFloatKey@2@IH@Z",
 "size":58
 },
 {
@@ -138803,7 +138803,7 @@
 "functions":[
 {
 "address":"0x141bfe3b0",
-"symbol":"?NiCapsule_LoadBinary@@YAXPEAUState@@PEAUNiStream@@@Z",
+"symbol":"?NiCapsule_LoadBinary@@YAXPEAUState@@AEAUNiStream@@@Z",
 "size":62
 },
 {
@@ -139051,7 +139051,7 @@
 "functions":[
 {
 "address":"0x141becf90",
-"symbol":"?NiCapsuleBV_CapsuleSphereTestIntersect@ns_NiCapsuleBV_CapsuleSphereTestIntersect@@YA_NMPEBUNiBoundingVolume@1@PEBUNiPoint3@1@PEBUCollisionSphere@1@1@Z",
+"symbol":"?NiCapsuleBV_CapsuleSphereTestIntersect@ns_NiCapsuleBV_CapsuleSphereTestIntersect@@YA_NMAEBUNiBoundingVolume@1@AEBUNiPoint3@1@PEBUCollisionSphere@1@1@Z",
 "size":226
 },
 {
@@ -139222,7 +139222,7 @@
 "functions":[
 {
 "address":"0x141bfe440",
-"symbol":"?NiCapsuleCapsuleIntersector_ctor@@YAPEAUNiCapsuleCapsuleIntersector@@PEAU1@PEAUNiCapsuleBV@@PEAUArg2@@MMMI@Z",
+"symbol":"?NiCapsuleCapsuleIntersector_ctor@@YAPEAUNiCapsuleCapsuleIntersector@@PEAU1@PEAUNiCapsuleBV@@PEAUArg2@@MMMH@Z",
 "size":134
 },
 {
@@ -139507,7 +139507,7 @@
 "functions":[
 {
 "address":"0x141bf32b0",
-"symbol":"?NiCollisionConvert_ConvertToSphereBV_Fast@ns_NiCollisionConvert_ConvertToSphereBV_Fast@@YAPEAXMPEBUNiPoint3@1@@Z",
+"symbol":"?NiCollisionConvert_ConvertToSphereBV_Fast@ns_NiCollisionConvert_ConvertToSphereBV_Fast@@YAPEAXMAEBUNiPoint3@1@@Z",
 "size":54
 },
 {
@@ -140073,7 +140073,7 @@
 },
 {
 "address":"0x141be00e0",
-"symbol":"?SaveBinary@NiCollisionData@ns_NiCollisionData_SaveBinary@@QEAAXPEAVNiStream@2@@Z",
+"symbol":"?SaveBinary@NiCollisionData@ns_NiCollisionData_SaveBinary@@QEAAXAEAVNiStream@2@@Z",
 "size":189
 },
 {
@@ -140168,12 +140168,12 @@
 },
 {
 "address":"0x141be0b90",
-"symbol":"?NiCollisionData_TestOBBCollisions@NiCollisionData@ns_NiCollisionData_TestOBBCollisions@@QEAAXMPEAU12@PEAXPEADII@Z",
+"symbol":"?NiCollisionData_TestOBBCollisions@NiCollisionData@ns_NiCollisionData_TestOBBCollisions@@QEAAXMPEAU12@PEAVNiAVObject@2@PEADHH@Z",
 "size":184
 },
 {
 "address":"0x141be0c50",
-"symbol":"?FindOBBCollisions@NiCollisionData@ns_NiCollisionData_FindOBBCollisions@@QEAAXMPEAU12@PEAX11PEAUNiAVObject@2@II1@Z",
+"symbol":"?FindOBBCollisions@NiCollisionData@ns_NiCollisionData_FindOBBCollisions@@QEAAXMPEAU12@PEAUNiAVObject@2@111HHPEAX@Z",
 "size":229
 },
 {
@@ -140193,7 +140193,7 @@
 },
 {
 "address":"0x141be0f00",
-"symbol":"?NiCollisionData_FindAncestorWithCollisionData@ns_NiCollisionData_FindAncestorWithCollisionData@@YAPEAUNiAVObject@1@PEAXPEAU21@@Z",
+"symbol":"?NiCollisionData_FindAncestorWithCollisionData@ns_NiCollisionData_FindAncestorWithCollisionData@@YAPEAUNiAVObject@1@PEAVNiCollisionData@1@PEAU21@@Z",
 "size":31
 },
 {
@@ -141040,7 +141040,7 @@
 },
 {
 "address":"0x141bdde90",
-"symbol":"?NiCollisionTraversals_Find_NIBOUNDvsNIBOUND@ns_NiCollisionTraversals_Find_NIBOUNDvsNIBOUND@@YAIPEAXPEAUArg1@1@PEAUArg2@1@EPEAUArg4@1@PEAUArg5@1@@Z",
+"symbol":"?NiCollisionTraversals_Find_NIBOUNDvsNIBOUND@ns_NiCollisionTraversals_Find_NIBOUNDvsNIBOUND@@YAIPEAXPEAUArg1@1@PEAUArg2@1@_NPEAUArg4@1@PEAUArg5@1@@Z",
 "size":143
 },
 {
@@ -141065,7 +141065,7 @@
 },
 {
 "address":"0x141bde2d0",
-"symbol":"?NiCollisionTraversals_Find_ABVvsABV@ns_NiCollisionTraversals_Find_ABVvsABV@@YAIPEAXPEAUArg1@1@PEAUArg2@1@EPEAUArg4@1@PEAUArg5@1@@Z",
+"symbol":"?NiCollisionTraversals_Find_ABVvsABV@ns_NiCollisionTraversals_Find_ABVvsABV@@YAIPEAXPEAUArg1@1@PEAUArg2@1@_NPEAUArg4@1@PEAUArg5@1@@Z",
 "size":143
 },
 {
@@ -142208,7 +142208,7 @@
 "functions":[
 {
 "address":"0x141bff460",
-"symbol":"?NiSqrDistance_Compute_NiPoint3_NiSegment@@YAMPEBUNiPoint3@@PEBUSegment@@PEAM@Z",
+"symbol":"?NiSqrDistance_Compute_NiPoint3_NiSegment@@YAMAEBUNiPoint3@@PEBUSegment@@PEAM@Z",
 "size":228
 }
 ],
@@ -142868,12 +142868,12 @@
 "functions":[
 {
 "address":"0x141c05b50",
-"symbol":"?NiOBBLeaf_TestCollision@CollisionNode@ns_NiOBBLeaf_TestCollision@@QEAA_NPEAU12@PEAE1IIHH@Z",
+"symbol":"?NiOBBLeaf_TestCollision@CollisionNode@ns_NiOBBLeaf_TestCollision@@QEAA_NPEAU12@PEAE1HHII@Z",
 "size":330
 },
 {
 "address":"0x141c05ca0",
-"symbol":"?NiOBBLeaf_FindCollisions@Node@ns_NiOBBLeaf_FindCollisions@@UEAAHPEAU12@PEAX1PEAUNiAVObject@2@2HHHH1@Z",
+"symbol":"?NiOBBLeaf_FindCollisions@Node@ns_NiOBBLeaf_FindCollisions@@UEAAHPEAU12@PEAUNiAVObject@2@111HHIIPEAX@Z",
 "size":511
 },
 {
@@ -143065,7 +143065,7 @@
 },
 {
 "address":"0x141c03da0",
-"symbol":"?NiOBBNode_CreateRecursive@NiOBBNode@ns_NiOBBNode_CreateRecursive@@QEAAXPEAXPEBGPEBUNiPoint3@2@2PEAMPEAU32@HHPEAH5H@Z",
+"symbol":"?NiOBBNode_CreateRecursive@NiOBBNode@ns_NiOBBNode_CreateRecursive@@QEAAXPEAVNiOBBRoot@2@PEBGPEBUNiPoint3@2@2PEAMPEAU42@HHPEAH5H@Z",
 "size":922
 },
 {
@@ -143075,7 +143075,7 @@
 },
 {
 "address":"0x141c04ee0",
-"symbol":"?NiOBBNode_CollisionCallback@ns_NiOBBNode_CollisionCallback@@YAIPEAXAEAUIntersect@1@@Z",
+"symbol":"?NiOBBNode_CollisionCallback@ns_NiOBBNode_CollisionCallback@@YAIPEAVNiOBBNode@1@AEAUIntersect@1@@Z",
 "size":248
 },
 {
@@ -143734,12 +143734,12 @@
 "functions":[
 {
 "address":"0x141c026b0",
-"symbol":"?NiSphere_LoadBinary@NiSphere@ns_NiSphere_LoadBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiSphere_LoadBinary@NiSphere@ns_NiSphere_LoadBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 },
 {
 "address":"0x141c02700",
-"symbol":"?NiSphere_SaveBinary@NiSphere@ns_NiSphere_SaveBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?NiSphere_SaveBinary@NiSphere@ns_NiSphere_SaveBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":62
 }
 ],
@@ -144133,7 +144133,7 @@
 "functions":[
 {
 "address":"0x141bf3d70",
-"symbol":"?NiTriIntersect_ctor@ns_NiTriIntersect_ctor@@YAPEAUNiTriIntersect@1@PEAU21@PEBQEBUNiPoint3@1@PEBU31@12@Z",
+"symbol":"?NiTriIntersect_ctor@ns_NiTriIntersect_ctor@@YAPEAUNiTriIntersect@1@PEAU21@PEBQEBUNiPoint3@1@AEBU31@12@Z",
 "size":1509
 },
 {
@@ -144910,7 +144910,7 @@
 },
 {
 "address":"0x142976b10",
-"symbol":"?BSDynamicLines_SaveBinary@BSDynamicLines@ns_BSDynamicLines_SaveBinary@@QEAAXPEAUNiStream@2@@Z",
+"symbol":"?BSDynamicLines_SaveBinary@BSDynamicLines@ns_BSDynamicLines_SaveBinary@@QEAAXAEAUNiStream@2@@Z",
 "size":65
 },
 {

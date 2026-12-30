@@ -1006,7 +1006,7 @@ namespace ns_MagicCaster_CastWornEnchantment {
 void MagicCaster_FindTargets_uint(char*, float, uint32_t*, char*, uint8_t, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MagicCaster_CastWornEnchantment(char* self, char* apSpell, char* apSource, uint8_t abLoadCast)
+void MagicCaster_CastWornEnchantment(char* self, char* apSpell, char* apSource, bool abLoadCast)
 {
     uint32_t out1;
     if (apSpell != 0) {

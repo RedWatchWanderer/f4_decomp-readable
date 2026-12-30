@@ -16,10 +16,11 @@
 
 // @f4 0x1419ae590
 namespace ns_hkaReferencePoseAnimation_sampleTracks {
+class hkQsTransformf;
 class hkaReferencePoseAnimation
 {
 public:
-    virtual void hkaReferencePoseAnimation_sampleTracks(float time, void* transformTracksOut, float* floatTracksOut) const;
+    virtual void hkaReferencePoseAnimation_sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const;
     virtual void vfunc1() = 0;
     virtual void getClassType() = 0;
     virtual void deleteThisReferencedObject() = 0;
@@ -32,7 +33,7 @@ public:
     int m_numFloatTracks;
 };
 
-void hkaReferencePoseAnimation::hkaReferencePoseAnimation_sampleTracks(float time, void* transformTracksOut, float* floatTracksOut) const
+void hkaReferencePoseAnimation::hkaReferencePoseAnimation_sampleTracks(float time, hkQsTransformf* transformTracksOut, float* floatTracksOut) const
 {
     sampleTracks(time, m_numTransformTracks, transformTracksOut, m_numFloatTracks, floatTracksOut);
 }

@@ -9360,7 +9360,7 @@ float Scaleform_GFx_CompactedFont_GetGlyphHeight_ArrayUnsafeLH_POD(ValueLookupBl
 
 // Scaleform_GFx_FontDataCompactedGfx_GetGlyphHeight: returns the interpolated value, or forwards the lookup to the
 // vtable entry when the index is the sentinel 0xffff.
-float Scaleform_GFx_FontDataCompactedGfx_GetGlyphHeight(FontDataCompactedGfx* self, int index)
+float Scaleform_GFx_FontDataCompactedGfx_GetGlyphHeight(FontDataCompactedGfx* self, unsigned int index)
 {
     if ((index & 0xffff) == 0xffff)
         return self->virt16();

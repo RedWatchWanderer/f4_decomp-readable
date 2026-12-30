@@ -1505,6 +1505,7 @@ hknpPhysicsSystemData* hknpPhysicsSceneData::getSystemByName(void* context)
 
 // @f4 0x141f93c30
 namespace ns_hknpPhysicsSceneData_getBodyCinfo {
+class hknpPhysicsSceneData;
 struct hknpBodyCinfo
 {
     uint8_t unk00[0x40];
@@ -1688,7 +1689,7 @@ struct hknpPhysicsSceneData {
     int32_t m_systemDatas_m_size;
 };
 
-Segment* hknpPhysicsSceneData_getBodySystem(hknpPhysicsSceneData* list, int32_t* offset)
+Segment* hknpPhysicsSceneData_getBodySystem(const hknpPhysicsSceneData* list, int32_t* offset)
 {
     int64_t count = list->m_systemDatas_m_size;
     int32_t target = *offset;

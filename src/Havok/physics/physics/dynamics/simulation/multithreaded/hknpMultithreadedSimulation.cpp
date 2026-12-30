@@ -351,7 +351,7 @@ struct hknpMultithreadedSimulation
     int m_reactivatedConstraintGroups_m_capacityAndFlags; // +0x144
     uint8_t pad148[0x8];
     hknpSolverData* m_solverData; // +0x150
-    void* collideStage3(hknpSimulationThreadContext* apArg2, void* apArg3);
+    hknpSolverData* collideStage3(const hknpSimulationThreadContext& apArg2, void* apArg3);
 };
 
 struct hknpWorld
@@ -397,7 +397,7 @@ void* hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults(void*, void*
 void* hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void* hknpMultithreadedSimulation::collideStage3(hknpSimulationThreadContext* apArg2, void* apArg3)
+hknpSolverData* hknpMultithreadedSimulation::collideStage3(const hknpSimulationThreadContext& apArg2, void* apArg3)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -408,18 +408,18 @@ void* hknpMultithreadedSimulation::collideStage3(hknpSimulationThreadContext* ap
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m18;
     }
-    hknpWorld* value3 = apArg2->m_world;
-    hknpCollisionCacheManager* value4 = apArg2->m_world->m_collisionCacheManager;
-    hknpMultithreadedSimulation_processNarrowPhaseResults(this, apArg3, apArg2->m_world->m_collisionCacheManager, m_solverData);
+    hknpWorld* value3 = apArg2.m_world;
+    hknpCollisionCacheManager* value4 = apArg2.m_world->m_collisionCacheManager;
+    hknpMultithreadedSimulation_processNarrowPhaseResults(this, apArg3, apArg2.m_world->m_collisionCacheManager, m_solverData);
     hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults(this, apArg3, value4, m_solverData);
     hknpThreadSafetyCheck_acquireReadAccess(&value3->m690);
     hknpThreadSafetyCheck_releaseReadAccess(&value3->m690);
     if (value4->m_crossGridCacheStream_m_numTotalElements != 0)
     {
-        hkBlockStreamBase_Stream_append(&value4->m400, apArg2->m_heapAllocator, &value4->ma00);
-        hkBlockStreamBase_Stream_append(&value4->m500, apArg2->m_heapAllocator, &value4->mb00);
-        hkBlockStreamBase_Stream_reset(&value4->ma00, apArg2->m_heapAllocator);
-        hkBlockStreamBase_Stream_reset(&value4->mb00, apArg2->m_heapAllocator);
+        hkBlockStreamBase_Stream_append(&value4->m400, apArg2.m_heapAllocator, &value4->ma00);
+        hkBlockStreamBase_Stream_append(&value4->m500, apArg2.m_heapAllocator, &value4->mb00);
+        hkBlockStreamBase_Stream_reset(&value4->ma00, apArg2.m_heapAllocator);
+        hkBlockStreamBase_Stream_reset(&value4->mb00, apArg2.m_heapAllocator);
     }
     hknpConstraintAtomSolverSetup_ConstraintStates_clearAndDeallocate(&m110);
     int value14 = m_activeConstraintGroups_m_capacityAndFlags;
@@ -452,6 +452,8 @@ void* hknpMultithreadedSimulation::collideStage3(hknpSimulationThreadContext* ap
 
 // @f4 0x14177af40
 namespace ns_hknpMultithreadedSimulation_solveStage1 {
+class hknpSimulationThreadContext;
+class hknpSolverData;
 struct Object;
 struct Object2;
 struct Object3;
@@ -488,7 +490,7 @@ struct hknpMultithreadedSimulation
     int m_nextStage; // +0x8
     uint8_t padc[0x184];
     void* m_solverTask; // +0x190
-    void solveStage1(void* apArg2, void* apArg3, void* apArg4);
+    void solveStage1(hknpSimulationThreadContext* apArg2, void* apArg3, hknpSolverData* apArg4);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -515,7 +517,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpMultithreadedSimulation::solveStage1(void* apArg2, void* apArg3, void* apArg4)
+void hknpMultithreadedSimulation::solveStage1(hknpSimulationThreadContext* apArg2, void* apArg3, hknpSolverData* apArg4)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -590,11 +592,11 @@ void hknpSimulation_checkConsistencyOfCacheStream(Object*, int, void*, void*, un
 class hknpMultithreadedSimulation
 {
 public:
-    static void checkConsistencyOfCollisionCaches(Object* world, int checkFlags, unsigned char allowNewGridsToBeInvalid);
+    static void checkConsistencyOfCollisionCaches(Object* world, int checkFlags, bool allowNewGridsToBeInvalid);
 };
 
 // src: PC_PDB_2019 0x14177bab0
-void hknpMultithreadedSimulation::checkConsistencyOfCollisionCaches(Object* world, int checkFlags, unsigned char allowNewGridsToBeInvalid)
+void hknpMultithreadedSimulation::checkConsistencyOfCollisionCaches(Object* world, int checkFlags, bool allowNewGridsToBeInvalid)
 {
     hknpSimulation_checkConsistencyOfCacheGrids(world, checkFlags, world->m1f0, &world->m1f0->m100, &world->m1f0->mc10, 0, 0);
     hknpSimulation_checkConsistencyOfCacheStream(world, checkFlags, &world->m1f0->m400, &world->m1f0->m500, 0);

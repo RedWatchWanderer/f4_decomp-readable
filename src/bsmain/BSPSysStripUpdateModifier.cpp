@@ -182,6 +182,8 @@ void* Create_BSPSysStripUpdateModifier()
 
 // @f4 0x141cfd8b0
 namespace ns_BSPSysStripUpdateModifier_Update {
+class NiColorA;
+class NiPoint3;
 // src: reasoned layout. The strip particle data the modifier updates (its active particle count at +0x14).
 struct NiPSysData {
     void* unk00;
@@ -208,8 +210,8 @@ public:
 
 // src: RTTI (slot 40 of BSPSysStripUpdateModifier's vtable) and a reasoned name. Adds a new strip point to every
 // active particle whose last point is older than the update interval.
-bool Update(BSPSysStripUpdateModifier* modifier, float time, NiPSysData* data, void* system, void* unused,
-            void* transform)
+bool Update(BSPSysStripUpdateModifier* modifier, float time, NiPSysData* data, NiPoint3* system, NiPoint3* unused,
+            NiColorA* transform)
 {
     int count = data->m_usActive;
     for (uint16_t i = 0; i < count; ++i) {

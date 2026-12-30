@@ -118,11 +118,12 @@ extern "C" uint64_t IFormFactory_GetFormFactory(uint8_t index)
 
 // @f4 0x140151bd0
 namespace ns_IFormFactory_RegisterFormFactory {
+class IFormFactory;
 extern "C" void* memset_2(void* dest, int value, size_t count);
 extern "C" uint8_t bFormFactoriesInitialized;
 extern "C" uint8_t pFormFactoriesA;
 
-extern "C" void IFormFactory_RegisterFormFactory(uint8_t index, void* value)
+extern "C" void IFormFactory_RegisterFormFactory(uint8_t index, IFormFactory* value)
 {
     if (bFormFactoriesInitialized == 0) {
         memset_2(&pFormFactoriesA, 0, 0x4F8);
@@ -612,11 +613,12 @@ void TESForm::ClearDataAllComponents()
 
 // @f4 0x140152370
 namespace ns_TESForm_GetFormComponentFromForm {
+class TESForm;
 typedef uint32_t (*TESForm_GetFormComponentFromForm_Handler)(void* context, uint32_t value);
 extern TESForm_GetFormComponentFromForm_Handler pComponentAccessFuncA[]; // handlers by type
 
 // Reasoned: runs the handler registered for the type, or returns 0.
-uint32_t TESForm_GetFormComponentFromForm(void* context, uint32_t type, uint32_t value)
+uint32_t TESForm_GetFormComponentFromForm(TESForm* context, uint32_t type, uint32_t value)
 {
     TESForm_GetFormComponentFromForm_Handler handler = pComponentAccessFuncA[type];
     if (handler)
@@ -739,10 +741,11 @@ void TESForm::MakeUniqueEditorID(char* apBuf, unsigned int auiBufSize, bool abIn
 
 // @f4 0x140152950
 namespace ns_TESForm_AddChange {
+class TESForm;
 extern void* pSaveLoadGame;
 bool BGSSaveLoadGame_AddChange(void* manager, void* a, int b, void* c);
 
-bool TESForm_AddChange(void* a, int b)
+bool TESForm_AddChange(TESForm* a, int b)
 {
     void* manager = pSaveLoadGame;
     if (manager != NULL)
@@ -788,10 +791,10 @@ class TESForm
 {
 public:
     virtual ~TESForm();
-    void RemoveChange(uint32_t changeFlags);   // TESForm::RemoveChange (src: CommonLibF4 TESForms.h, slot 0x0E)
+    void RemoveChange(int changeFlags);   // TESForm::RemoveChange (src: CommonLibF4 TESForms.h, slot 0x0E)
 };
 
-void TESForm::RemoveChange(uint32_t changeFlags)
+void TESForm::RemoveChange(int changeFlags)
 {
     if (pSaveLoadGame)
         BGSSaveLoadGame_RemoveChange(pSaveLoadGame, this, changeFlags);
@@ -1074,7 +1077,7 @@ struct LookupRecord
 LookupRecord* TESForm_GetFormByNumericID(int id);
 unsigned char TESFile_GetTypeForTransientFormID(int id);
 
-unsigned char TESForm_GetFormTypeByNumericID(int id)
+unsigned char TESForm_GetFormTypeByNumericID(unsigned int id)
 {
     LookupRecord* record = TESForm_GetFormByNumericID(id);
     if (record != nullptr)
@@ -3410,12 +3413,13 @@ void TESForm_CopyAllComponents(uint64_t self,uint64_t apCopy)
 
 // @f4 0x1401546a0
 namespace ns_TESForm_InitAllComponents {
+class TESForm;
 extern "C" void FormComponentCollection_ctor(void* self);
 extern "C" void FormComponentCollection_InitFormComponentArray(void* self, void* arg);
 extern "C" void FormComponentCollection_InitAllComponents(void* self, void* arg);
 extern "C" void FormComponentCollection_dtor(void* self);
 
-extern "C" void TESForm_InitAllComponents(void* arg)
+extern "C" void TESForm_InitAllComponents(TESForm* arg)
 {
     uint8_t buffer[0x170];
     FormComponentCollection_ctor(buffer);
@@ -6817,10 +6821,10 @@ class TESFile;
 struct TESDataHandler {
     char m_pad_0x0[0xfa8];
     TESFile* pActiveFile;
-    void* GetActiveFile();
+    TESFile* GetActiveFile();
 };
 
-void* TESDataHandler::GetActiveFile() { return pActiveFile; }
+TESFile* TESDataHandler::GetActiveFile() { return pActiveFile; }
 }   // namespace ns_TESDataHandler_GetActiveFile
 
 // @f4 0x1401581d0
@@ -7242,13 +7246,14 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedString_TESForm()
 
 // @f4 0x140158790
 namespace ns_BSVMLoadTask_PostProcess {
+class BSVMLoadTask;
 extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
 extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-extern "C" void BSVMLoadTask_PostProcess(void* self)
+extern "C" void BSVMLoadTask_PostProcess(BSVMLoadTask* self)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

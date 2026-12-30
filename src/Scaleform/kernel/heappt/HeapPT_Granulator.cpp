@@ -1130,11 +1130,11 @@ struct Granulator
     uint8_t Unk00[0x10];  // +0x00
     uintptr_t BaseAddress;
 
-    void visitSegments(Segment* psegment, MemVisitor* pvisitor, int type);
+    void visitSegments(Segment* psegment, MemVisitor* pvisitor, unsigned int type);
 };
 
 // src: PDB 1.10.155
-void Granulator::visitSegments(Segment* psegment, MemVisitor* pvisitor, int type)
+void Granulator::visitSegments(Segment* psegment, MemVisitor* pvisitor, unsigned int type)
 {
     if (!psegment)
         return;

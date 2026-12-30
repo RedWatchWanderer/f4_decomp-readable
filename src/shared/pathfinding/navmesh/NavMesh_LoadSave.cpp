@@ -57,7 +57,7 @@ struct NavMesh {
     uint8_t unk18[0x10];
 };
 
-extern "C" void NavMesh_SetDelete(NavMesh* self, uint8_t flag)
+extern "C" void NavMesh_SetDelete(NavMesh* self, bool flag)
 {
     uint32_t bit = (self->iFormFlags >> 5) & 1;
     if (flag != (uint8_t)bit) {

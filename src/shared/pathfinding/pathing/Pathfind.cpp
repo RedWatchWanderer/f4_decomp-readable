@@ -290,6 +290,7 @@ uint64_t Pathing_dtor(uint64_t self)
 
 // @f4 0x1407681a0
 namespace ns_Pathing_GetAllLoadedNavmeshes_BSTArray_BSTSmartPointer {
+class Pathing;
 // Pathing_GetAllLoadedNavmeshes_BSTArray_BSTSmartPointer: hands a functor made from the given context to NavMeshArray_ForEachNonDeleted_BSTArray for the global manager's current entry (through
 // TESObjectCELL_GetNavMeshArray) when there is one, otherwise for every entry of the manager's list that TESObjectCELL_GetNavMeshArray resolves;
 // always returns true. The first argument is not used. The manager, its entries and the functor are private stand-ins
@@ -318,7 +319,7 @@ struct EntryManager
 
 extern EntryManager* tes_2;
 
-bool Pathing_GetAllLoadedNavmeshes_BSTArray_BSTSmartPointer(void* unused, void* context)
+bool Pathing_GetAllLoadedNavmeshes_BSTArray_BSTSmartPointer(Pathing* unused, void* context)
 {
     EntryFunctor functor = { context };
     EntryManager* manager = tes_2;
@@ -361,6 +362,7 @@ uint32_t Pathing::Pathing_GetAllLoadedNavmeshes_BSTObjectArena(void* value)
 
 // @f4 0x140768260
 namespace ns_Pathing_GetAllLoadedNavmeshes_BSTArray_BSNavmeshInfo {
+class Pathing;
 // Pathing_GetAllLoadedNavmeshes_BSTArray_BSNavmeshInfo: hands a functor made from the given context to NavMeshArray_ForEachNonDeleted_FetchNavmeshInfo_BSTArrayHeapAllocator for the global manager's current entry (through
 // TESObjectCELL_GetNavMeshArray) when there is one, otherwise for every entry of the manager's list that TESObjectCELL_GetNavMeshArray resolves;
 // always returns true. The first argument is not used. The manager, its entries and the functor are private stand-ins
@@ -389,7 +391,7 @@ struct EntryManager
 
 extern EntryManager* tes_2;
 
-bool Pathing_GetAllLoadedNavmeshes_BSTArray_BSNavmeshInfo(void* unused, void* context)
+bool Pathing_GetAllLoadedNavmeshes_BSTArray_BSNavmeshInfo(Pathing* unused, void* context)
 {
     EntryFunctor functor = { context };
     EntryManager* manager = tes_2;
@@ -913,12 +915,13 @@ void Pathing_GetPotentialNavMeshInfoForLocation_BSPathingCell(void*, Arg1* apArg
 
 // @f4 0x1407689d0
 namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_TESObjectCELL {
+class TESObjectCELL;
 extern void* tes_2;
 
 void* TES_GetNavMeshInfoMap(void*);
 void NavMeshInfoMap_FindNavMeshInfoForCell(void*, void*);
 
-void Pathing_GetPotentialNavMeshInfoForLocation_TESObjectCELL(void*, void* object)
+void Pathing_GetPotentialNavMeshInfoForLocation_TESObjectCELL(void*, TESObjectCELL* object)
 {
     NavMeshInfoMap_FindNavMeshInfoForCell(TES_GetNavMeshInfoMap(tes_2), object);
 }
@@ -930,7 +933,7 @@ extern unsigned __int64 tes_2;
 unsigned __int64 TES_GetNavMeshInfoMap(unsigned __int64);
 void NavMeshInfoMap_FindNavMeshInfoForCellKey(unsigned __int64, unsigned __int64, unsigned int);
 
-void Pathing_GetPotentialNavMeshInfoForLocation_int(void*, unsigned __int64 auiArg1, unsigned int auiArg2)
+void Pathing_GetPotentialNavMeshInfoForLocation_int(void*, unsigned __int64 auiArg1, int auiArg2)
 {
 	unsigned __int64 navMeshInfoMap = TES_GetNavMeshInfoMap(tes_2);
 	NavMeshInfoMap_FindNavMeshInfoForCellKey(navMeshInfoMap, auiArg1, (unsigned int)auiArg2);
@@ -939,13 +942,14 @@ void Pathing_GetPotentialNavMeshInfoForLocation_int(void*, unsigned __int64 auiA
 
 // @f4 0x140768a40
 namespace ns_Pathing_GetPotentialNavMeshInfoForLocation_NiPoint3 {
+class TESWorldSpace;
 extern void* tes_2;
 
 void* TES_GetNavMeshInfoMap(void*);
 uint32_t TESWorldSpace_GetKeyForWorldCoord(void*);
 void NavMeshInfoMap_FindNavMeshInfoForCellKey(void*, void*, uint32_t);
 
-void Pathing_GetPotentialNavMeshInfoForLocation_NiPoint3(void*, void* object, void* object2)
+void Pathing_GetPotentialNavMeshInfoForLocation_NiPoint3(void*, TESWorldSpace* object, void* object2)
 {
     NavMeshInfoMap_FindNavMeshInfoForCellKey(TES_GetNavMeshInfoMap(tes_2), object, TESWorldSpace_GetKeyForWorldCoord(object2));
 }
@@ -953,6 +957,7 @@ void Pathing_GetPotentialNavMeshInfoForLocation_NiPoint3(void*, void* object, vo
 
 // @f4 0x140768a90
 namespace ns_Pathing_GetPotentialNavMeshInfoForActorLocation {
+class Pathing;
 extern "C" void* TESObjectREFR_GetWorldSpace(void* self);
 extern "C" uint32_t TESWorldSpace_GetKeyForWorldCoord(void* self);
 extern "C" void* TES_GetNavMeshInfoMap(void* self);
@@ -968,7 +973,7 @@ struct TESObjectREFR {
     uint8_t unk_d0;
 };
 
-extern "C" void Pathing_GetPotentialNavMeshInfoForActorLocation(void* a, TESObjectREFR* self)
+extern "C" void Pathing_GetPotentialNavMeshInfoForActorLocation(Pathing* a, TESObjectREFR* self)
 {
     void* rbx = self->pParentCell;
     if (rbx == nullptr) {
@@ -1264,6 +1269,7 @@ float Pathing_ComputeTeleportDoorPathLength(PathSearch* search, PathActor* actor
 
 // @f4 0x14076ad80
 namespace ns_Pathing_BuildLowStraightLinePath {
+class Pathing;
 // A point (three floats).
 struct BSPathingLocation {
     float Location_x;   // 00
@@ -1294,12 +1300,12 @@ void* PathingCell_GetInteriorCell(void* shape);               // the shape's end
 // src: reasoned name (records a step between two points; the real name is not known yet).
 // Fails without a list or a shape at the end point; otherwise appends the shape's start and end as a step and stores
 // both points.
-bool Pathing_BuildLowStraightLinePath(void* unused, const BSPathingLocation* from, const BSPathingLocation* to, TeleportPath* list)
+bool Pathing_BuildLowStraightLinePath(Pathing* unused, BSPathingLocation& from, BSPathingLocation& to, TeleportPath* list)
 {
-    if (!list || !*BSPathingLocation_GetCell(to)) {
+    if (!list || !*BSPathingLocation_GetCell(&to)) {
         return false;
     }
-    void* shape = *BSPathingLocation_GetCell(to);
+    void* shape = *BSPathingLocation_GetCell(&to);
     void* start = PathingCell_GetWorldSpace(shape);
     void* end = PathingCell_GetInteriorCell(shape);
     AD80Step step;
@@ -1311,8 +1317,8 @@ bool Pathing_BuildLowStraightLinePath(void* unused, const BSPathingLocation* fro
     if (index != static_cast<uint32_t>(-1)) {
         new (&static_cast<AD80Step*>(list->allocator.data)[index]) AD80Step(step);
     }
-    list->Start = *from;
-    list->End = *to;
+    list->Start = from;
+    list->End = to;
     return true;
 }
 }   // namespace ns_Pathing_BuildLowStraightLinePath
@@ -1483,27 +1489,28 @@ void ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray(void* navMesh, const 
 class Pathing
 {
 public:
-    void Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer(BSPathingLocation* location, float radius, uint64_t filter);
+    void Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer(BSPathingLocation& location, float radius, uint64_t filter);
 };
 
-void Pathing::Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer(BSPathingLocation* location, float radius, uint64_t filter)
+void Pathing::Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer(BSPathingLocation& location, float radius, uint64_t filter)
 {
     uint64_t search = filter;
     NiPoint3 max;
     NiPoint3 min;
-    min.x = location->x - radius;
-    min.y = location->y - radius;
+    min.x = location.x - radius;
+    min.y = location.y - radius;
     min.z = real_ff7fffff;
-    max.x = location->x + radius;
-    max.y = location->y + radius;
+    max.x = location.x + radius;
+    max.y = location.y + radius;
     max.z = real_7f7fffff;
-    if (BSPathingLocation_ResolveNavMeshInfo(location))
-        ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray(location->pNavMesh, &min, &max, &search);
+    if (BSPathingLocation_ResolveNavMeshInfo(&location))
+        ForEachConnectedNavmeshWithinRadiusRecursive_BSTArray(location.pNavMesh, &min, &max, &search);
 }
 }   // namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer
 
 // @f4 0x14076baf0
 namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena {
+class Pathing;
 // Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena: visits what lies within a square around an area's point: builds the box from the point less and plus
 // the radius in x and y (the height bounds are the fixed values in real_ff7fffff and real_7f7fffff) and, when
 // BSPathingLocation_ResolveNavMeshInfo accepts the area, hands the box and a visitor made from the given context to ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena with the
@@ -1520,7 +1527,7 @@ extern float real_7f7fffff;   // the highest height of the box
 bool BSPathingLocation_ResolveNavMeshInfo(Area* area);
 void ForEachConnectedNavmeshWithinRadiusRecursive_BSTObjectArena(CellSet* cells, const Point3& lower, const Point3& upper, Visitor& visitor);
 
-void Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena(void* owner, Area* area, float radius, void* context)
+void Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena(const Pathing* owner, Area* area, float radius, void* context)
 {
     Visitor visitor = { context };
     Point3 lower = { area->x - radius, area->y - radius, real_ff7fffff };
@@ -1532,6 +1539,7 @@ void Pathing_FindConnectedNavmeshesForLocation_BSTObjectArena(void* owner, Area*
 
 // @f4 0x14076bb80
 namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo {
+class Pathing;
 // Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo: visits what lies within a square around an area's point: builds the box from the point less and plus
 // the radius in x and y (the height bounds are the fixed values in real_ff7fffff and real_7f7fffff) and, when
 // BSPathingLocation_ResolveNavMeshInfo accepts the area, hands the box and a visitor made from the given context to ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor with the
@@ -1548,7 +1556,7 @@ extern float real_7f7fffff;   // the highest height of the box
 bool BSPathingLocation_ResolveNavMeshInfo(Area* area);
 void ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshinfoFunctor(CellSet* cells, const Point3& lower, const Point3& upper, Visitor& visitor);
 
-void Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo(void* owner, Area* area, float radius, void* context)
+void Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo(const Pathing* owner, Area* area, float radius, void* context)
 {
     Visitor visitor = { context };
     Point3 lower = { area->x - radius, area->y - radius, real_ff7fffff };
@@ -1560,6 +1568,7 @@ void Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSNavmeshInfo(void* owne
 
 // @f4 0x14076bc10
 namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSScrapArray {
+class Pathing;
 // Pathing_FindConnectedNavmeshesForLocation_BSScrapArray: visits what lies within a square around an area's point: builds the box from the point less and plus
 // the radius in x and y (the height bounds are the fixed values in real_ff7fffff and real_7f7fffff) and, when
 // BSPathingLocation_ResolveNavMeshInfo accepts the area, hands the box and a visitor made from the given context to ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator with the
@@ -1576,7 +1585,7 @@ extern float real_7f7fffff;   // the highest height of the box
 bool BSPathingLocation_ResolveNavMeshInfo(Area* area);
 void ForEachConnectedNavmeshWithinRadiusRecursive_BSScrapArrayAllocator(CellSet* cells, const Point3& lower, const Point3& upper, Visitor& visitor);
 
-void Pathing_FindConnectedNavmeshesForLocation_BSScrapArray(void* owner, Area* area, float radius, void* context)
+void Pathing_FindConnectedNavmeshesForLocation_BSScrapArray(const Pathing* owner, Area* area, float radius, void* context)
 {
     Visitor visitor = { context };
     Point3 lower = { area->x - radius, area->y - radius, real_ff7fffff };
@@ -1658,9 +1667,11 @@ float Pathing_GetWaterHeight(uint8_t *self,uint8_t *arLocation)
 
 // @f4 0x14076bd70
 namespace ns_Pathing_FindConnectedNavmeshes_BSTArray_BSTSmartPointer {
+class BSNavmeshInfo;
+class Pathing;
 void ForEachConnectedNavmesh_BSTArray(void* arg0, void* arg1, void* arg2);
 
-void Pathing_FindConnectedNavmeshes_BSTArray_BSTSmartPointer(void* self, void* apNavmesh, void* arRetNavMeshes)
+void Pathing_FindConnectedNavmeshes_BSTArray_BSTSmartPointer(const Pathing* self, void* apNavmesh, void* arRetNavMeshes)
 {
     void* local = arRetNavMeshes;
     ForEachConnectedNavmesh_BSTArray(apNavmesh, &local, arRetNavMeshes);
@@ -1669,9 +1680,11 @@ void Pathing_FindConnectedNavmeshes_BSTArray_BSTSmartPointer(void* self, void* a
 
 // @f4 0x14076bda0
 namespace ns_Pathing_FindConnectedNavmeshes_BSScrapArray_BSTSmartPointer {
+class BSNavmeshInfo;
+class Pathing;
 void ForEachConnectedNavmesh_BSScrapArray(void* arg0, void* arg1, void* arg2);
 
-void Pathing_FindConnectedNavmeshes_BSScrapArray_BSTSmartPointer(void* self, void* apNavmesh, void* arRetNavMeshes)
+void Pathing_FindConnectedNavmeshes_BSScrapArray_BSTSmartPointer(const Pathing* self, void* apNavmesh, void* arRetNavMeshes)
 {
     void* local = arRetNavMeshes;
     ForEachConnectedNavmesh_BSScrapArray(apNavmesh, &local, arRetNavMeshes);
@@ -1680,9 +1693,11 @@ void Pathing_FindConnectedNavmeshes_BSScrapArray_BSTSmartPointer(void* self, voi
 
 // @f4 0x14076bdd0
 namespace ns_Pathing_FindConnectedNavmeshes_BSTObjectArena {
+class BSNavmeshInfo;
+class Pathing;
 void ForEachConnectedNavmesh_BSTObjectArena(void* arg0, void* arg1, void* arg2);
 
-void Pathing_FindConnectedNavmeshes_BSTObjectArena(void* self, void* apNavmesh, void* arRetNavMeshes)
+void Pathing_FindConnectedNavmeshes_BSTObjectArena(const Pathing* self, void* apNavmesh, void* arRetNavMeshes)
 {
     void* local = arRetNavMeshes;
     ForEachConnectedNavmesh_BSTObjectArena(apNavmesh, &local, arRetNavMeshes);
@@ -1691,9 +1706,11 @@ void Pathing_FindConnectedNavmeshes_BSTObjectArena(void* self, void* apNavmesh, 
 
 // @f4 0x14076be00
 namespace ns_Pathing_FindConnectedNavmeshes_BSTArray {
+class BSNavmeshInfo;
+class Pathing;
 void ForEachConnectedNavmesh_FetchConnectedNavmeshinfoFunctor(void* arg0, void* arg1, void* arg2);
 
-void Pathing_FindConnectedNavmeshes_BSTArray(void* self, void* apNavmesh, void* arRetNavMeshes)
+void Pathing_FindConnectedNavmeshes_BSTArray(const Pathing* self, void* apNavmesh, void* arRetNavMeshes)
 {
     void* local = arRetNavMeshes;
     ForEachConnectedNavmesh_FetchConnectedNavmeshinfoFunctor(apNavmesh, &local, arRetNavMeshes);
@@ -1702,9 +1719,11 @@ void Pathing_FindConnectedNavmeshes_BSTArray(void* self, void* apNavmesh, void* 
 
 // @f4 0x14076be30
 namespace ns_Pathing_FindConnectedNavmeshes_BSScrapArray {
+class BSNavmeshInfo;
+class Pathing;
 void ForEachConnectedNavmesh_BSScrapArrayAllocator(void* arg0, void* arg1, void* arg2);
 
-void Pathing_FindConnectedNavmeshes_BSScrapArray(void* self, void* apNavmesh, void* arRetNavMeshes)
+void Pathing_FindConnectedNavmeshes_BSScrapArray(const Pathing* self, void* apNavmesh, void* arRetNavMeshes)
 {
     void* local = arRetNavMeshes;
     ForEachConnectedNavmesh_BSScrapArrayAllocator(apNavmesh, &local, arRetNavMeshes);
@@ -1735,6 +1754,7 @@ bool CombineValues(void* owner, Tracked* first, Tracked* second)
 
 // @f4 0x14076bed0
 namespace ns_Pathing_CheckNavmeshesConnected {
+class Pathing;
 
 // BSScrapArrayAllocator  // src: PDB 1.10.155
 struct BSScrapArrayAllocator
@@ -1784,7 +1804,7 @@ bool CheckNavmeshesConnectedRecursive(const BSNavmeshInfo* apNavmesh1, const BSN
 }
 
 // Pathing::CheckNavmeshesConnected  // src: PDB 1.10.155
-bool Pathing_CheckNavmeshesConnected(void* aThis, const BSNavmeshInfo* apNavmesh1, const BSNavmeshInfo* apNavmesh2)
+bool Pathing_CheckNavmeshesConnected(const Pathing* aThis, const BSNavmeshInfo* apNavmesh1, const BSNavmeshInfo* apNavmesh2)
 {
     if (apNavmesh1 == apNavmesh2)
         return true;
@@ -2145,6 +2165,7 @@ bool Pathing::Pathing_GetPathingCell_NiPoint3_TESObjectCELL(const NiPoint3& arLo
 
 // @f4 0x14076c780
 namespace ns_Pathing_MakePathingSpace {
+class Pathing;
 // A game form, as far as this lookup needs it.
 struct Form {
     void* vtable;
@@ -2179,7 +2200,7 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
 // Looks the form up, splits it into the two roles by type and stores the result.
-void Pathing_MakePathingSpace(void* unused, uint32_t formId, RefCountedPtr* target)
+void Pathing_MakePathingSpace(Pathing* unused, uint32_t formId, RefCountedPtr* target)
 {
     Form* secondary = 0;
     Form* primary = 0;
@@ -2235,6 +2256,7 @@ void* ResolveOptionalTaggedFormReferenceAt0(const void*, void* const* fields) {
 
 // @f4 0x14076c880
 namespace ns_Pathing_MakePathingDoor_TESObjectREFR {
+class Pathing;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
@@ -2258,7 +2280,7 @@ struct TESObjectREFR {
 };
 
 // Creates a 0x78-byte object for source's id; null when out of memory.
-CreatedObject* Pathing_MakePathingDoor_TESObjectREFR(void* unused, const TESObjectREFR* source) {
+CreatedObject* Pathing_MakePathingDoor_TESObjectREFR(Pathing* unused, TESObjectREFR* source) {
     void* memory = GetMemoryManager().Allocate(0x78, 0, false);
     if (memory) {
         return PathingDoor_ctor(memory, source->iFormID);
@@ -2269,13 +2291,14 @@ CreatedObject* Pathing_MakePathingDoor_TESObjectREFR(void* unused, const TESObje
 
 // @f4 0x14076c8e0
 namespace ns_Pathing_MakePathingDoor_uint {
+class Pathing;
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
 extern "C" void PathingDoor_ctor(void* self, uint32_t flags);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
-extern "C" void Pathing_MakePathingDoor_uint(void* self, uint32_t flags)
+extern "C" void Pathing_MakePathingDoor_uint(Pathing* self, uint32_t flags)
 {
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

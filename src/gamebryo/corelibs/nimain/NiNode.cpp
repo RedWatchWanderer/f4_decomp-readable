@@ -1153,9 +1153,9 @@ struct NiNode {
     uint16_t m_kChildren_m_usSize;
 };
 
-void NiNode_PerformOp(NiNode* table, PerformOpFunc* visitor)
+void NiNode_PerformOp(NiNode* table, PerformOpFunc& visitor)
 {
-    if (!visitor->unk08(table))
+    if (!visitor.unk08(table))
         return;
 
     uint16_t count = table->m_kChildren_m_usSize;
@@ -1163,7 +1163,7 @@ void NiNode_PerformOp(NiNode* table, PerformOpFunc* visitor)
     {
         Entry* entry = table->m_kChildren_m_pBase[i];
         if (entry != 0)
-            entry->unk148(visitor);
+            entry->unk148(&visitor);
     }
 }
 }   // namespace ns_NiNode_PerformOp
@@ -1314,19 +1314,19 @@ struct NiNode
     uint16_t m_kChildren_m_usSize;               // 0x132
 };
 
-void NiNode_UpdateControllers(NiNode* self, NiUpdateData* visitor)
+void NiNode_UpdateControllers(NiNode* self, NiUpdateData& visitor)
 {
-    if (visitor->flags & 1)
+    if (visitor.flags & 1)
     {
         for (NiTimeController* child = self->m_spControllers; child; child = child->m_spNext)
-            child->Accept(visitor);
+            child->Accept(&visitor);
     }
     uint32_t count = self->m_kChildren_m_usSize;
     for (uint32_t i = 0; i < count; ++i)
     {
         Item* item = self->m_kChildren_m_pBase[i];
         if (item)
-            item->Accept(visitor);
+            item->Accept(&visitor);
     }
 }
 }   // namespace ns_NiNode_UpdateControllers
@@ -1682,33 +1682,33 @@ struct NiNode : NiAVObject {
     unsigned int DirtyState;
     float fMeshLODFadeAmount;
 
-    void UpdateSelectedDownwardPass(NiUpdateData* arData, unsigned int uFlags);
+    void UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlags);
 };
 
 void NiBound_Merge(NiBound* self, const NiBound* other);
 
-void NiNode::UpdateSelectedDownwardPass(NiUpdateData* arData, unsigned int uFlags)
+void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlags)
 {
-    char savedControllersFlag = (char)(arData->Flags & 1);
+    char savedControllersFlag = (char)(arData.Flags & 1);
     if ((unsigned char)(m_uFlags.Flags >> 3) & 1)
-        arData->Flags |= 1;
+        arData.Flags |= 1;
     else
-        arData->Flags &= ~1;
+        arData.Flags &= ~1;
 
-    if ((arData->Flags & 1) != 0)
+    if ((arData.Flags & 1) != 0)
     {
         for (NiTimeController* controller = m_spControllers.m_pObject; controller != nullptr; controller = controller->m_spNext.m_pObject)
-            controller->Update(arData);
+            controller->Update(&arData);
     }
 
     if (savedControllersFlag != 0)
-        arData->Flags |= 1;
+        arData.Flags |= 1;
     else
-        arData->Flags &= ~1;
+        arData.Flags &= ~1;
 
-    bool updateTransforms = (arData->Flags & 2) == 0;
+    bool updateTransforms = (arData.Flags & 2) == 0;
     if (updateTransforms && ((unsigned char)(m_uFlags.Flags >> 2) & 1))
-        UpdateWorldData(arData);
+        UpdateWorldData(&arData);
 
     if ((unsigned char)m_uFlags.Flags & 1)
         uFlags |= 1;
@@ -1728,9 +1728,9 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData* arData, unsigned int uFlag
                 if ((unsigned char)(childFlags >> 1) & 1)
                 {
                     if ((unsigned char)(childFlags >> 4) & 1)
-                        child->UpdateRigidDownwardPass(arData, uFlags);
+                        child->UpdateRigidDownwardPass(&arData, uFlags);
                     else
-                        child->UpdateSelectedDownwardPass(arData, uFlags);
+                        child->UpdateSelectedDownwardPass(&arData, uFlags);
                 }
                 if (child->m_kWorldBound.m_iRadiusAsInt != 0 && updateTransforms)
                 {
@@ -1755,9 +1755,9 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData* arData, unsigned int uFlag
             if ((unsigned char)(childFlags >> 1) & 1)
             {
                 if ((unsigned char)(childFlags >> 4) & 1)
-                    child->UpdateRigidDownwardPass(arData, uFlags);
+                    child->UpdateRigidDownwardPass(&arData, uFlags);
                 else
-                    child->UpdateSelectedDownwardPass(arData, uFlags);
+                    child->UpdateSelectedDownwardPass(&arData, uFlags);
             }
             if (((unsigned char)(m_uFlags.Flags >> 13) & 1) == 0 && child->m_kWorldBound.m_iRadiusAsInt != 0)
                 NiBound_Merge(&m_kWorldBound, &child->m_kWorldBound);
@@ -2893,6 +2893,7 @@ unsigned int NiTArray<NiPointer<NiAVObject>, NiTNewInterface<NiPointer<NiAVObjec
 
 // @f4 0x141b9a200
 namespace ns_NiNode_GetRTTI {
+class NiRTTI;
 extern char NiNode_ms_RTTI;
 
 class BGSProcedureRangeExecState

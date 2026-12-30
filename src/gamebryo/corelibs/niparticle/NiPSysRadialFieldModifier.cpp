@@ -43,10 +43,10 @@ struct NiPSysRadialFieldModifier
 
 void NiPSysFieldModifier_LoadBinary(NiPSysRadialFieldModifier* self, NiStream* stream);
 
-void NiPSysRadialFieldModifier_LoadBinary(NiPSysRadialFieldModifier* self, NiStream* stream)
+void NiPSysRadialFieldModifier_LoadBinary(NiPSysRadialFieldModifier* self, NiStream& stream)
 {
-	NiPSysFieldModifier_LoadBinary(self, stream);
-	StreamRead(stream, &self->radialType, 4);
+	NiPSysFieldModifier_LoadBinary(self, &stream);
+	StreamRead(&stream, &self->radialType, 4);
 }
 }   // namespace ns_NiPSysRadialFieldModifier_LoadBinary
 
@@ -179,15 +179,15 @@ struct NiPSysRadialFieldModifier {
     NiObject* fieldObj; // +0x30
 };
 
-void NiPSysRadialFieldModifier_ProcessClone(NiPSysRadialFieldModifier* self, NiCloningProcess* cloning)
+void NiPSysRadialFieldModifier_ProcessClone(NiPSysRadialFieldModifier* self, NiCloningProcess& cloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, &cloning);
     NiObject* clone = 0;
-    cloning->cloneMap.Lookup((NiObject*)self, clone);
+    cloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysRadialFieldModifier* dest = (NiPSysRadialFieldModifier*)clone;
     if (self->fieldObj) {
         NiObject* fieldClone;
-        bool cloned = cloning->cloneMap.Lookup(self->fieldObj, fieldClone);
+        bool cloned = cloning.cloneMap.Lookup(self->fieldObj, fieldClone);
         dest->fieldObj = cloned ? fieldClone : self->fieldObj;
     }
 }

@@ -441,7 +441,7 @@ struct FffTriFileDataS {
 };
 
 //  src: PDB 1.10.155 (FffTriFileDataS::GetSMFirstVertex)
-extern "C" __int64 FffTriFileDataS_GetSMFirstVertex(FffTriFileDataS* self, unsigned int index)
+extern "C" __int64 FffTriFileDataS_GetSMFirstVertex(const FffTriFileDataS* self, unsigned int index)
 {
     void* access[2];
     CompactingStore_Accessor_ctor(access);

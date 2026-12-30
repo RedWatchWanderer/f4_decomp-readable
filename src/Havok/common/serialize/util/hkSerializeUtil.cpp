@@ -1123,6 +1123,7 @@ HavokRecord::HavokRecord(const HavokRecord& rhs)
 
 // @f4 0x141503120
 namespace ns_PeekStreamReader_ctor {
+class hkStreamReader;
 extern void* PeekStreamReader_vftable[]; // ??_7PeekStreamReader@?A0xf0ca5a43@@6B@
 
 struct PeekStreamReader;
@@ -1131,7 +1132,7 @@ void PeekStreamReader_expandPeekBuffer(PeekStreamReader* reader, uint32_t size);
 // src: RTTI (PeekStreamReader, anonymous namespace; Havok stream reader base)
 struct PeekStreamReader
 {
-    PeekStreamReader* PeekStreamReader_ctor(void* stream); // constructor
+    PeekStreamReader* PeekStreamReader_ctor(hkStreamReader* stream); // constructor
 
     void**   vtable;   // 0x00
     uint32_t header;   // 0x08, Havok object header 0xffff0001
@@ -1152,7 +1153,7 @@ struct PeekStreamReader
     uint32_t position; // 0x28
 };
 
-PeekStreamReader* PeekStreamReader::PeekStreamReader_ctor(void* s)
+PeekStreamReader* PeekStreamReader::PeekStreamReader_ctor(hkStreamReader* s)
 {
     stream = s;
     header = 0xffff0001;
@@ -2754,7 +2755,7 @@ struct hkTypeInfoRegistry
     uint32_t m_finishFlag;
 };
 
-void* hkTypeInfoRegistry_finishLoadedObject(hkTypeInfoRegistry* context, void* key, void* allocator)
+void* hkTypeInfoRegistry_finishLoadedObject(const hkTypeInfoRegistry* context, void* key, void* allocator)
 {
     void* object = hkCachedHashMap_getWithDefault_hkContainerHeapAllocator((uint8_t*)context + 0x10, allocator, 0);
     if (object != nullptr)
@@ -3009,7 +3010,7 @@ struct PeekStreamReader {
     int32_t unk28;
 };
 
-extern "C" uint32_t PeekStreamReader_peek(PeekStreamReader* self, const void* src, uint32_t count)
+extern "C" uint32_t PeekStreamReader_peek(PeekStreamReader* self, const void* src, int count)
 {
     int32_t r8d = self->unk28 + count;
     if (r8d >= static_cast<int32_t>(self->unk20)) {

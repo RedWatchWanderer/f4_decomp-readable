@@ -131,7 +131,7 @@ struct ExtraRegionList {
     ExtraRegionList() {}
 };
 
-ExtraRegionList* ExtraRegionList_ctor(ExtraRegionList* self, void* p)
+ExtraRegionList* ExtraRegionList_ctor(ExtraRegionList* self, TESRegionList* p)
 {
     self->type = 4;
     self->pList = p;
@@ -165,7 +165,7 @@ struct ExtraCellMusicType {
     ExtraCellMusicType() {}
 };
 
-ExtraCellMusicType* ExtraCellMusicType_ctor(ExtraCellMusicType* self, void* p)
+ExtraCellMusicType* ExtraCellMusicType_ctor(ExtraCellMusicType* self, BGSMusicType* p)
 {
     self->type = 7;
     self->pType = p;
@@ -209,7 +209,7 @@ struct ExtraCellAcousticSpace {
     ExtraCellAcousticSpace() {}
 };
 
-ExtraCellAcousticSpace* ExtraCellAcousticSpace_ctor(ExtraCellAcousticSpace* self, void* p)
+ExtraCellAcousticSpace* ExtraCellAcousticSpace_ctor(ExtraCellAcousticSpace* self, BGSAcousticSpace* p)
 {
     self->type = 0x7d;
     self->pSpace = p;
@@ -253,7 +253,7 @@ struct ExtraCellSkyRegion {
     ExtraCellSkyRegion() {}
 };
 
-ExtraCellSkyRegion* ExtraCellSkyRegion_ctor(ExtraCellSkyRegion* self, void* p)
+ExtraCellSkyRegion* ExtraCellSkyRegion_ctor(ExtraCellSkyRegion* self, TESRegion* p)
 {
     self->type = 8;
     self->pSkyRegion = p;
@@ -297,7 +297,7 @@ struct ExtraCellImageSpace {
     ExtraCellImageSpace() {}
 };
 
-ExtraCellImageSpace* ExtraCellImageSpace_ctor(ExtraCellImageSpace* self, void* p)
+ExtraCellImageSpace* ExtraCellImageSpace_ctor(ExtraCellImageSpace* self, TESImageSpace* p)
 {
     self->type = 0x56;
     self->pImageSpace = p;

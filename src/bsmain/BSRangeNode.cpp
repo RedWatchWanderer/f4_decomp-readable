@@ -50,16 +50,16 @@ public:
 
     void BSRangeNode_SetCurrent(uint32_t flag) throw();
 
-    BSRangeNode* CreateClone(NiCloningProcess* process);
+    BSRangeNode* CreateClone(NiCloningProcess& process);
 
     uint32_t value;     // 0x140 (bytes 0x141..0x143 are flags)
     char pad144[0x150 - 0x144];
 };
 
-BSRangeNode* BSRangeNode::CreateClone(NiCloningProcess* process)
+BSRangeNode* BSRangeNode::CreateClone(NiCloningProcess& process)
 {
     BSRangeNode* clone = new BSRangeNode();
-    BSNiNode_CopyMembers(clone, process);
+    BSNiNode_CopyMembers(clone, &process);
     ((uint8_t*)clone)[0x142] = ((uint8_t*)this)[0x142];
     ((uint8_t*)clone)[0x143] = ((uint8_t*)this)[0x143];
     clone->BSRangeNode_SetCurrent(((uint8_t*)this)[0x141]);

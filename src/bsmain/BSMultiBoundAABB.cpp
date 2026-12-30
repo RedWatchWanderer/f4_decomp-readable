@@ -580,7 +580,7 @@ struct NiBound
 
 extern __m128 DirectX_g_XMInfinity;
 
-void BSMultiBoundAABB_GetNiBound(BSMultiBoundAABB* object, NiBound* result)
+void BSMultiBoundAABB_GetNiBound(const BSMultiBoundAABB* object, NiBound& result)
 {
     __m128 sum = object->vector030;
     sum = _mm_mul_ps(sum, sum);
@@ -591,10 +591,10 @@ void BSMultiBoundAABB_GetNiBound(BSMultiBoundAABB* object, NiBound* result)
     sum = _mm_shuffle_ps(sum, sum, 0);
     scratch = _mm_sqrt_ps(sum);
     __m128 mask = _mm_load_ps((const float*)&DirectX_g_XMInfinity);
-    result->m_kCenter_x = object->Center_x;
-    result->m_kCenter_y = object->Center_y;
-    result->m_kCenter_z = object->Center_z;
-    _mm_store_ss(&result->m_fRadius, _mm_and_ps(_mm_cmpneq_ps(mask, scratch), scratch));
+    result.m_kCenter_x = object->Center_x;
+    result.m_kCenter_y = object->Center_y;
+    result.m_kCenter_z = object->Center_z;
+    _mm_store_ss(&result.m_fRadius, _mm_and_ps(_mm_cmpneq_ps(mask, scratch), scratch));
 }
 }   // namespace ns_BSMultiBoundAABB_GetNiBound
 

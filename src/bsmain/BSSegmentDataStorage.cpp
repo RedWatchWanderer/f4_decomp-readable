@@ -102,10 +102,11 @@ void* BSSegmentDataStorage_ApplyTo(const Object_141cf9c00* object, Target_141cf9
 
 // @f4 0x141cf9c20
 namespace ns_BSSegmentDataStorage_Restore {
+class BSSubIndexTriShape;
 extern "C" void* NiObjectNET_GetExtraData(void* self, void* type);
 extern "C" void* BSSegmentDataStorage_TagS;
 
-extern "C" void BSSegmentDataStorage_Restore(void* self)
+extern "C" void BSSegmentDataStorage_Restore(BSSubIndexTriShape* self)
 {
     if (self == nullptr) {
         return;

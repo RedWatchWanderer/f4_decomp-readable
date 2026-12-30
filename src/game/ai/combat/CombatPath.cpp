@@ -3422,7 +3422,7 @@ struct CombatPath
     uint32_t hActor;
 };
 
-void CombatPathRequestFlight_SetupRequest(CombatPathRequestFlight* object, const CombatPath* source)
+void CombatPathRequestFlight_SetupRequest(CombatPathRequestFlight* object, CombatPath* source)
 {
     RefCounted* target = object->unknown000->unknown168;
     if (target != 0)
@@ -3506,6 +3506,7 @@ void** CombatPathRequestLanding_ctor(void** apThis)
 
 // @f4 0x1411dcd80
 namespace ns_CombatPathRequestLanding_ctor_TESObjectREFR {
+class TESObjectREFR;
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void* self);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -5015,6 +5016,7 @@ void CombatPathDestinationActor::CombatPathDestinationActor_LoadGame(Stream* str
 
 // @f4 0x1411de410
 namespace ns_CombatPathDestinationActor_CalculateRefLocation {
+class CombatPathDestinationActor;
 struct TESObjectREFR;
 struct Actor;
 struct Object3;
@@ -5058,17 +5060,17 @@ Object3* Actor_GetActorHandle(TESObjectREFR*, void*, TESObjectREFR*);
 unsigned char CombatGroup_GetTargetLastKnownLocation(void*, TESObjectREFR*, void*, float);
 void CombatPathDestinationActor_CalculateActorLocation(void*, TESObjectREFR*, void*);
 
-void CombatPathDestinationActor_CalculateRefLocation(void* apArg1, Actor* apArg2, TESObjectREFR* apArg3, void* apArg4)
+void CombatPathDestinationActor_CalculateRefLocation(CombatPathDestinationActor* apArg1, const Actor& apArg2, TESObjectREFR& apArg3, void* apArg4)
 {
     __int64 tmp;
-    TESObjectREFR* value3 = (TESObjectREFR*)(apArg3->cFormType == 0x41 ? apArg3 : 0);
-    if ((apArg3->cFormType == 0x41 ? apArg3 : 0) != 0)
+    TESObjectREFR* value3 = (TESObjectREFR*)(apArg3.cFormType == 0x41 ? &apArg3 : 0);
+    if ((apArg3.cFormType == 0x41 ? &apArg3 : 0) != 0)
     {
-        TESObjectREFR* value = (TESObjectREFR*)(apArg3->cFormType == 0x41 ? apArg3 : 0);
-        int value2 = apArg2->hCurrentCombatTarget;
-        if (((Actor_GetActorHandle((apArg3->cFormType == 0x41 ? apArg3 : 0), &tmp, apArg3))->m0) == value2 && apArg2->pCombatController->pCombatState->bTargetKnown == 0)
+        TESObjectREFR* value = (TESObjectREFR*)(apArg3.cFormType == 0x41 ? &apArg3 : 0);
+        int value2 = apArg2.hCurrentCombatTarget;
+        if (((Actor_GetActorHandle((apArg3.cFormType == 0x41 ? &apArg3 : 0), &tmp, &apArg3))->m0) == value2 && apArg2.pCombatController->pCombatState->bTargetKnown == 0)
         {
-            if ((CombatGroup_GetTargetLastKnownLocation(apArg2->pCombatController->pCombatGroup, value, apArg4, 3.402823466e+38f)) != 0)
+            if ((CombatGroup_GetTargetLastKnownLocation(apArg2.pCombatController->pCombatGroup, value, apArg4, 3.402823466e+38f)) != 0)
             {
                 return;
             }
@@ -5250,6 +5252,7 @@ void CombatPathDestinationFollowActor::LoadGame(unsigned __int64 auiArg1)
 
 // @f4 0x1411de730
 namespace ns_CombatPathDestinationFollowActor_CalculateRefLocation {
+class CombatPathDestinationFollowActor;
 class TESObjectREFR;
 
 void CombatPathDestinationActor_CalculateActorLocation(void* context, TESObjectREFR* target, void* extra);
@@ -5260,9 +5263,9 @@ public:
     uint8_t cFormType;
 };
 
-void CombatPathDestinationFollowActor_CalculateRefLocation(void* context, void* owner, TESObjectREFR* obj, void* extra)
+void CombatPathDestinationFollowActor_CalculateRefLocation(CombatPathDestinationFollowActor* context, void* owner, TESObjectREFR& obj, void* extra)
 {
-    TESObjectREFR* target = (obj->cFormType == 0x41) ? obj : nullptr;
+    TESObjectREFR* target = (obj.cFormType == 0x41) ? &obj : nullptr;
     if (target) {
         CombatPathDestinationActor_CalculateActorLocation(context, target, extra);
     }
@@ -5271,6 +5274,7 @@ void CombatPathDestinationFollowActor_CalculateRefLocation(void* context, void* 
 
 // @f4 0x1411de750
 namespace ns_CombatPathDestinationFollowActor_UpdateRef {
+class CombatPath;
 extern float DEG_5_CombatPath;
 
 float GetAngleDelta_BGSProcedureActivate(float a, float b);
@@ -5286,7 +5290,7 @@ class CombatPathDestinationFollowActor
 {
 public:
     virtual void CalculateRefLocation();
-    virtual bool CombatPathDestinationFollowActor_UpdateRef(void* unused, TESObjectREFR* form);    // slot 1
+    virtual bool CombatPathDestinationFollowActor_UpdateRef(CombatPath* unused, TESObjectREFR& form);    // slot 1
 
     bool CombatPathDestinationRef_UpdateRef();
 
@@ -5294,11 +5298,11 @@ public:
     float value;                // 0x40
 };
 
-bool CombatPathDestinationFollowActor::CombatPathDestinationFollowActor_UpdateRef(void* unused, TESObjectREFR* form)
+bool CombatPathDestinationFollowActor::CombatPathDestinationFollowActor_UpdateRef(CombatPath* unused, TESObjectREFR& form)
 {
     float previous = value;
     bool result = CombatPathDestinationRef_UpdateRef();
-    TESObjectREFR* actor = form->cFormType == 0x41 ? form : 0;
+    TESObjectREFR* actor = form.cFormType == 0x41 ? &form : 0;
     value = actor ? Actor_GetAimHeading(actor) : 0.0f;
     if (!result)
     {
@@ -5499,6 +5503,8 @@ bool CombatPathManager_QueuePath(uint8_t *self,uint8_t *apPath, uint8_t *arspReq
 
 // @f4 0x1411de9e0
 namespace ns_CombatPathManager_QueueRequest {
+class CombatPath;
+class CombatPathManager;
 struct Object;
 struct Object2;
 struct Object3;
@@ -5681,6 +5687,7 @@ bool CombatPathManager_QueueRequest(void* apArg1, void* apArg2, Object3* apArg3)
 
 // @f4 0x1411debe0
 namespace ns_CombatPathManager_SetPath {
+class CombatPath;
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
 struct Object;
 struct BSPathingRequest;
@@ -5800,6 +5807,8 @@ bool CombatPathManager::SetPath(void* apPath, Object* arspRequest, Object3* arsp
 
 // @f4 0x1411decc0
 namespace ns_CombatPathManager_GetPath {
+class CombatPath;
+class CombatPathManager;
 // A reference-counted object; slot 0 is its deleting destructor.
 struct BSPathingRequest {
     virtual void DeleteThis(uint32_t flags);
@@ -6266,6 +6275,7 @@ bool CombatPathManager::CombatPathManager_GetPathData(uint64_t key, Value& out) 
 
 // @f4 0x1411df330
 namespace ns_CombatAnimatedPath_ctor {
+class Actor;
 extern "C" void CombatPath_ctor(void* self, void* a2, void* a3);
 extern "C" void* CombatAnimatedPath_vftable;
 
@@ -6277,7 +6287,7 @@ struct CombatAnimatedPath {
     uint32_t Destination_z;
 };
 
-extern "C" CombatAnimatedPath* CombatAnimatedPath_ctor(CombatAnimatedPath* self, void* apActor, uint32_t* arDestination, void* aParameters)
+extern "C" CombatAnimatedPath* CombatAnimatedPath_ctor(CombatAnimatedPath* self, Actor* apActor, uint32_t* arDestination, void* aParameters)
 {
     CombatPath_ctor(self, apActor, aParameters);
     self->vtable = &CombatAnimatedPath_vftable;
@@ -6531,10 +6541,12 @@ void CombatAnimatedPath::SaveGame(BGSSaveGameBuffer* buffer)
 
 // @f4 0x1411df710
 namespace ns_CombatAnimatedPath_LoadGame {
+class BGSLoadGameBuffer;
+class CombatAnimatedPath;
 extern "C" void CombatPath_LoadGame(void* self);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* dst, void* src, uint32_t size, uint32_t count);
 
-extern "C" void CombatAnimatedPath_LoadGame(void* self, void* dst)
+extern "C" void CombatAnimatedPath_LoadGame(CombatAnimatedPath* self, BGSLoadGameBuffer* dst)
 {
     CombatPath_LoadGame(self);
     BGSLoadGameBuffer_LoadDataEndian(dst, reinterpret_cast<uint8_t*>(self) + 0x40, 0xC, 4);
@@ -8614,10 +8626,10 @@ class BSPathingRequest;
 struct CombatPathingRequestAdapter {
     char m_pad_0x0[0x168];
     BSPathingRequest* spRequest;
-    void* GetAdaptedRequest();
+    BSPathingRequest* GetAdaptedRequest();
 };
 
-void* CombatPathingRequestAdapter::GetAdaptedRequest() { return spRequest; }
+BSPathingRequest* CombatPathingRequestAdapter::GetAdaptedRequest() { return spRequest; }
 }   // namespace ns_CombatPathingRequestAdapter_GetAdaptedRequest
 
 // @f4 0x1411e19f0
@@ -8980,10 +8992,10 @@ struct CombatPathController {
     uint64_t unk00;
     uint64_t unk08;
     CombatPathController* spNextController;
-    void* QNextController();
+    CombatPathController* QNextController();
 };
 
-void* CombatPathController::QNextController() {
+CombatPathController* CombatPathController::QNextController() {
     return spNextController;
 }
 }   // namespace ns_CombatPathController_QNextController

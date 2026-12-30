@@ -35,7 +35,7 @@ namespace ns_hkString_toLower {
 // addr: 0x141654780
 // src: REASONED: ASCII upper-to-lower fold on one byte; the address is unnamed in the symbol map.
 
-unsigned char hkString_toLower(unsigned char c)
+unsigned char hkString_toLower(char c)
 {
     if (c >= 'A' && c <= 'Z')
         c += 'a' - 'A';

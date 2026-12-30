@@ -268,13 +268,13 @@ struct hclInstantiationInput
 
 struct hclInstantiationUtil
 {
-    void hclInstantiationUtil_addDisplayBuffer(int index, hkReferencedObject* object);
+    void hclInstantiationUtil_addDisplayBuffer(unsigned int index, hkReferencedObject* object);
 
     uint8_t unknown000[0x10];
     hclInstantiationInput* m_input;
 };
 
-void hclInstantiationUtil::hclInstantiationUtil_addDisplayBuffer(int index, hkReferencedObject* object)
+void hclInstantiationUtil::hclInstantiationUtil_addDisplayBuffer(unsigned int index, hkReferencedObject* object)
 {
     m_input->target->hclClothInstance_setBuffer(index, object);
     object->removeReference();
@@ -305,13 +305,13 @@ struct hclInstantiationInput
 
 struct hclInstantiationUtil
 {
-    void hclInstantiationUtil_addStaticBuffer(int index, hkReferencedObject* object);
+    void hclInstantiationUtil_addStaticBuffer(unsigned int index, hkReferencedObject* object);
 
     uint8_t unknown000[0x10];
     hclInstantiationInput* m_input;
 };
 
-void hclInstantiationUtil::hclInstantiationUtil_addStaticBuffer(int index, hkReferencedObject* object)
+void hclInstantiationUtil::hclInstantiationUtil_addStaticBuffer(unsigned int index, hkReferencedObject* object)
 {
     m_input->target->hclClothInstance_setBuffer(index, object);
     object->removeReference();
@@ -834,13 +834,13 @@ struct hclInstantiationInput
 
 struct hclInstantiationUtil
 {
-    void hclInstantiationUtil_addShadowBuffer(int index, hkReferencedObject* object);
+    void hclInstantiationUtil_addShadowBuffer(unsigned int index, hkReferencedObject* object);
 
     uint8_t unknown000[0x10];
     hclInstantiationInput* m_input;
 };
 
-void hclInstantiationUtil::hclInstantiationUtil_addShadowBuffer(int index, hkReferencedObject* object)
+void hclInstantiationUtil::hclInstantiationUtil_addShadowBuffer(unsigned int index, hkReferencedObject* object)
 {
     m_input->target->hclClothInstance_setBuffer(index, object);
     object->removeReference();
@@ -871,13 +871,13 @@ struct hclInstantiationInput
 
 struct hclInstantiationUtil
 {
-    void hclInstantiationUtil_addStaticShadowBuffer(int index, hkReferencedObject* object);
+    void hclInstantiationUtil_addStaticShadowBuffer(unsigned int index, hkReferencedObject* object);
 
     uint8_t unknown000[0x10];
     hclInstantiationInput* m_input;
 };
 
-void hclInstantiationUtil::hclInstantiationUtil_addStaticShadowBuffer(int index, hkReferencedObject* object)
+void hclInstantiationUtil::hclInstantiationUtil_addStaticShadowBuffer(unsigned int index, hkReferencedObject* object)
 {
     m_input->target->hclClothInstance_setBuffer(index, object);
     object->removeReference();

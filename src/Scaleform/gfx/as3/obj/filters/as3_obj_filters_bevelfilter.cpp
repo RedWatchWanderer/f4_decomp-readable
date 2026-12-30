@@ -14224,14 +14224,14 @@ namespace fl_filters {
 class DisplacementMapFilter
 {
 public:
-    void colorSet(Value& result, UInt32 value);
+    void colorSet(Value& result, unsigned long value);
 
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
     FilterParameters* pFilter;
 };
 
 // src: STRING "color" (property setter of the ActionScript class flash.filters.DisplacementMapFilter)
-void DisplacementMapFilter::colorSet(Value&, UInt32 value)
+void DisplacementMapFilter::colorSet(Value&, unsigned long value)
 {
     pFilter->color.SetRgb(value);       // the alpha channel is a property of its own
 }
@@ -14285,14 +14285,14 @@ namespace fl_filters {
 class DropShadowFilter
 {
 public:
-    void colorSet(Value& result, UInt32 value);
+    void colorSet(Value& result, unsigned long value);
 
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
     FilterParameters* pFilter;
 };
 
 // src: STRING "color" (property setter of the ActionScript class flash.filters.DropShadowFilter)
-void DropShadowFilter::colorSet(Value&, UInt32 value)
+void DropShadowFilter::colorSet(Value&, unsigned long value)
 {
     pFilter->color.SetRgb(value);       // the alpha channel is a property of its own
 }
@@ -14346,14 +14346,14 @@ namespace fl_filters {
 class GlowFilter
 {
 public:
-    void colorSet(Value& result, UInt32 value);
+    void colorSet(Value& result, unsigned long value);
 
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
     FilterParameters* pFilter;
 };
 
 // src: STRING "color" (property setter of the ActionScript class flash.filters.GlowFilter)
-void GlowFilter::colorSet(Value&, UInt32 value)
+void GlowFilter::colorSet(Value&, unsigned long value)
 {
     pFilter->color.SetRgb(value);       // the alpha channel is a property of its own
 }
@@ -14411,7 +14411,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_compon
 struct Data { unsigned char unknown[0x28]; unsigned value; };
 struct Owner { unsigned char unknown[0x40]; Data* data; };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentXSet(Owner* self, void*, unsigned value)
+void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentXSet(Owner* self, void*, unsigned long value)
 {
     self->data->value = value;
 }
@@ -14464,7 +14464,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_compon
 struct Data { unsigned char unknown[0x2c]; unsigned value; };
 struct Owner { unsigned char unknown[0x40]; Data* data; };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentYSet(Owner* self, void*, unsigned value)
+void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_componentYSet(Owner* self, void*, unsigned long value)
 {
     self->data->value = value;
 }
@@ -16419,10 +16419,10 @@ public:
     virtual void Unk012();
     virtual void Unk013();    virtual Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorSet_Entry* Get(void* key); // 0xa0
 
-    void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorSet(void* key, uint32_t value);
+    void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorSet(void* key, unsigned long value);
 };
 
-void BevelFilter::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorSet(void* key, uint32_t value)
+void BevelFilter::Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorSet(void* key, unsigned long value)
 {
     Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowColorSet_Entry* entry = Get(key);
     uint8_t top = entry->bytes[3];

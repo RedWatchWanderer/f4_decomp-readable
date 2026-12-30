@@ -304,7 +304,7 @@ struct hkpHingeConstraintData
 };
 
 
-float hkpHingeConstraintData_getBreachImpulse(hkpHingeConstraintData* apArg1)
+float hkpHingeConstraintData_getBreachImpulse(const hkpHingeConstraintData* apArg1)
 {
     return apArg1->m_atoms_m_ballSocket_m_breachImpulse;
 }
@@ -337,7 +337,7 @@ struct hkpHingeConstraintData
     uint8_t m_atoms_m_ballSocket_m_bodiesToNotify;
 };
 
-uint32_t hkpHingeConstraintData_getNotifiedBodyIndex(hkpHingeConstraintData* obj)
+uint32_t hkpHingeConstraintData_getNotifiedBodyIndex(const hkpHingeConstraintData* obj)
 {
     return obj->m_atoms_m_ballSocket_m_bodiesToNotify >> 1;
 }

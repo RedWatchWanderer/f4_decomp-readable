@@ -268,7 +268,7 @@ struct Node
 
 extern Node NiAVObject_ms_RTTI;
 
-bool BSPlayerDistanceCheckController_TargetIsRequiredType(BSPlayerDistanceCheckController* object)
+bool BSPlayerDistanceCheckController_TargetIsRequiredType(const BSPlayerDistanceCheckController* object)
 {
     NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)

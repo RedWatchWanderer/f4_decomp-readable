@@ -48,6 +48,7 @@ void hkInspectProcess_registerProcess()
 
 // @f4 0x141a8db40
 namespace ns_hkInspectProcess_getConsumableCommands {
+class hkInspectProcess;
 struct Object;
 struct Object2;
 
@@ -63,7 +64,7 @@ struct Object2
 
 extern unsigned char inspectProcess_cmds[];
 
-void* hkInspectProcess_getConsumableCommands(void* apArg1, Object* apArg2, Object2* apArg3)
+void* hkInspectProcess_getConsumableCommands(hkInspectProcess* apArg1, Object* apArg2, Object2* apArg3)
 {
     apArg2->m0 = inspectProcess_cmds;
     apArg3->m0 = 5;

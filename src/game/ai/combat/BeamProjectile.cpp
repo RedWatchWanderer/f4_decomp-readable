@@ -623,10 +623,12 @@ void BeamProjectile_Revert(void)
 
 // @f4 0x140fa5810
 namespace ns_BeamProjectile_ScaleBeam3D {
+class BeamProjectile;
+class NiAVObject;
 extern "C" float BeamProjectile_FindBeamLength(void* self);
 extern "C" void ScaleBeamUtil_ScaleYRotation(void* self, float value);
 
-extern "C" void BeamProjectile_ScaleBeam3D(void* self, void* param)
+extern "C" void BeamProjectile_ScaleBeam3D(BeamProjectile* self, NiAVObject* param)
 {
     float result = BeamProjectile_FindBeamLength(self);
     if (result > 0.0f && param != nullptr) {

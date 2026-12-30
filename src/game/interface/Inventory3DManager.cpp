@@ -159,7 +159,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 unsigned char TESForm_IsCreated(void*, void*, void*, void*);
 void BGSCreatedObjectManager_IncrementRef(void*, void*);
 
-void* BaseLoadedInventoryModel_ctor_TESForm(BaseLoadedInventoryModel* apArg1, TESForm* apArg2, void* apArg3, Object3* apArg4, float apArg5)
+void* BaseLoadedInventoryModel_ctor_TESForm(BaseLoadedInventoryModel* apArg1, TESForm* apArg2, TESBoundObject* apArg3, Object3* apArg4, float apArg5)
 {
     apArg1->spItemBase = apArg2;
     if ((apArg2 != 0 && (TESForm_IsCreated(apArg2, apArg2, apArg3, apArg4)) != 0) && apArg2->cFormType == 0x30)
@@ -1803,7 +1803,7 @@ extern "C" void BSTScatterTableBase_ForEachImpl_Inventory3DManager(void* aHandle
 
 // Stores the input mode and notifies the handler.
 // src: reasoned name
-void Inventory3DManager_SetAllRenderingDisabled(unsigned char aDisabled)
+void Inventory3DManager_SetAllRenderingDisabled(bool aDisabled)
 {
     Inventory3DManager_AllRenderingDisabled = aDisabled;
     unsigned char flag;
@@ -8598,6 +8598,7 @@ bool Inventory3DManager::QActive() { return pTempRef != 0; }
 
 // @f4 0x1412957d0
 namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_QBound {
+class TESBoundObject;
 struct NewInventoryMenuItemLoadTask {
     uint8_t pad0[0xd8];
     void* pBound;

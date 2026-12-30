@@ -20,7 +20,7 @@ extern const wchar_t Delimiter[];   // L"\""
 extern const wchar_t ValidateCreateProcessParameters_data[];   // L" "
 
 // src: reasoned name (nvapi secure-load helpers: may the executable named by these process arguments be started?)
-int ValidateCreateProcessParameters(const wchar_t* lpApplicationName, const wchar_t* lpCommandLine, unsigned long dwSecureFlags)
+int ValidateCreateProcessParameters(const wchar_t* lpApplicationName, const wchar_t* lpCommandLine, int dwSecureFlags)
 {
     wchar_t* cmdLine = 0;
     wchar_t* pszExecutable = 0;

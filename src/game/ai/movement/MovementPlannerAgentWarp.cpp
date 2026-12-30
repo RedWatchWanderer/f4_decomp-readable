@@ -185,11 +185,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementPlannerArbiter's vtable); the function's name is not known. Keeps the registry it is given at +0xa8 and
 // asks it (its second virtual function) for the interface IMovementSetWarp_TypeString, stored at +0x20.
-void MovementPlannerAgentWarp_RegisterWithController(MovementPlannerArbiter* object, IMovementControllerRegisterInterface* registry)
+void MovementPlannerAgentWarp_RegisterWithController(MovementPlannerArbiter* object, IMovementControllerRegisterInterface& registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xa8) = registry;
-    registry->Find(&IMovementSetWarp_TypeString, bytes + 0x20);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xa8) = &registry;
+    registry.Find(&IMovementSetWarp_TypeString, bytes + 0x20);
 }
 }   // namespace ns_MovementPlannerAgentWarp_RegisterWithController
 
@@ -587,22 +587,22 @@ struct MovementPlannerAgentWarp
     }
 };
 
-void MovementPlannerAgentWarp_LoadGame(MovementPlannerAgentWarp* state, BSPathingStreamRead* buffer)
+void MovementPlannerAgentWarp_LoadGame(MovementPlannerAgentWarp* state, BSPathingStreamRead& buffer)
 {
-    state->LoadBase(buffer);
-    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x28), buffer);
-    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x58), buffer);
-    buffer->ReadFloat(state->FieldAt<float>(0x88));
+    state->LoadBase(&buffer);
+    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x28), &buffer);
+    BSPathingLocation_Read(&state->FieldAt<EffectTransform>(0x58), &buffer);
+    buffer.ReadFloat(state->FieldAt<float>(0x88));
 
     uint32_t actorId;
-    buffer->ReadFormId(actorId);
+    buffer.ReadFormId(actorId);
     Form* actor = TESForm_GetFormByNumericID(actorId);
     state->FieldAt<Form*>(0x90) = actor ? (actor->type == 0x41 ? actor : 0) : 0;
 
     uint32_t mode;
-    buffer->ReadWord(mode);
+    buffer.ReadWord(mode);
     state->FieldAt<uint32_t>(0xb0) = mode;
-    buffer->ReadWord(state->FieldAt<uint32_t>(0xb4));
+    buffer.ReadWord(state->FieldAt<uint32_t>(0xb4));
 
     Form* owner = state->FieldAt<Form*>(0x90);
     if (owner)
@@ -1467,7 +1467,7 @@ struct MovementPlannerAgentWarp {
     unsigned char m_value;
 };
 
-void MovementPlannerAgentWarp_AllowPlayerDialogueWarping(MovementPlannerAgentWarp* self, unsigned char v) { self->m_value = v; }
+void MovementPlannerAgentWarp_AllowPlayerDialogueWarping(MovementPlannerAgentWarp* self, bool v) { self->m_value = v; }
 }   // namespace ns_MovementPlannerAgentWarp_AllowPlayerDialogueWarping
 
 // @f4 0x140f3ecd0

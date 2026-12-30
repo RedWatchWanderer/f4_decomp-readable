@@ -270,7 +270,7 @@ public:
 
 void Scaleform_BufferedFile_FlushBuffer();
 
-void Scaleform_BufferedFile_ChangeSize(BufferedFile* apThis, unsigned int auiArg1)
+void Scaleform_BufferedFile_ChangeSize(BufferedFile* apThis, int auiArg1)
 {
 	Scaleform_BufferedFile_FlushBuffer();
 	apThis->p10->V17((unsigned int)auiArg1);
@@ -543,7 +543,7 @@ struct BufferedFile {
 
 void Scaleform_BufferedFile_FlushBuffer(BufferedFile* timer, uint64_t delta, uint32_t direction);
 
-uint64_t Scaleform_BufferedFile_LSeek(BufferedFile* timer, uint64_t delta, uint32_t direction)
+uint64_t Scaleform_BufferedFile_LSeek(BufferedFile* timer, __int64 delta, int direction)
 {
     uint64_t value = delta;
     if (timer->mode == 1) {

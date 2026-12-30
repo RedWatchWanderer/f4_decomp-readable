@@ -104,7 +104,7 @@ struct PathFollowerStateUpdateData {
 void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(TargetData*);
 bool BSPathingSolution_ComputeLocationFromParameter(void* first, float value, void* data);
 
-void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float(PathFollowerStateFollowPathToParameter* obj, PathFollowerStateUpdateData* context, float afNextNodeSpeed, uint8_t abNormalizedSpeed, float afNextNodeParameter, uint64_t arCheckEndReachedFunctorC, bool abPassedParameterIsGoalC)
+void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float(PathFollowerStateFollowPathToParameter* obj, const PathFollowerStateUpdateData& context, float afNextNodeSpeed, bool abNormalizedSpeed, float afNextNodeParameter, uint64_t arCheckEndReachedFunctorC, bool abPassedParameterIsGoalC)
 {
     void* old = obj->spAnimationAtEndParameter;
     int found = 0;
@@ -117,7 +117,7 @@ void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_flo
     obj->fNextNodeSpeed = afNextNodeSpeed;
     obj->pEndReachedFunctor = arCheckEndReachedFunctorC;
     obj->fNextNodeParameter = afNextNodeParameter;
-    found = abPassedParameterIsGoalC && BSPathingSolution_ComputeLocationFromParameter(context->spPath, afNextNodeParameter, obj->unk10);
+    found = abPassedParameterIsGoalC && BSPathingSolution_ComputeLocationFromParameter(context.spPath, afNextNodeParameter, obj->unk10);
     obj->bNextNodeSpeedNormalized = flags;
     obj->bPassedParameterIsGoal = found;
     obj->bActorVectorToPathContributing = 0;
@@ -150,14 +150,14 @@ struct PathFollowerStateFollowPathToParameter {
     unsigned char bActorVectorToPathContributing;
     unsigned char bPassedParameterIsGoal;
     unsigned char bNextNodeSpeedNormalized;
-    void Init(PathFollowerStateUpdateData* arDataC, PathIdleData** aspAnimationAtEndParameterC, float f, bool b1, float f2, void* p, bool b2);
+    void Init(const PathFollowerStateUpdateData& arDataC, PathIdleData** aspAnimationAtEndParameterC, float f, bool b1, float f2, void* p, bool b2);
 };
 
 extern void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData* old);
 extern char BSPathingSolution_ComputeLocationFromParameter(void* a, float f, unsigned char* out);
 
 // src: reasoned name (config constructor with refcounted source assign)
-void PathFollowerStateFollowPathToParameter::Init(PathFollowerStateUpdateData* arDataC, PathIdleData** aspAnimationAtEndParameterC, float f, bool b1, float f2, void* p, bool b2)
+void PathFollowerStateFollowPathToParameter::Init(const PathFollowerStateUpdateData& arDataC, PathIdleData** aspAnimationAtEndParameterC, float f, bool b1, float f2, void* p, bool b2)
 {
     PathIdleData* n = *aspAnimationAtEndParameterC;
     PathIdleData* o = spAnimationAtEndParameter;
@@ -170,7 +170,7 @@ void PathFollowerStateFollowPathToParameter::Init(PathFollowerStateUpdateData* a
     pEndReachedFunctor = p;
     fNextNodeSpeed = f;
     fNextNodeParameter = f2;
-    int r = (b2 && BSPathingSolution_ComputeLocationFromParameter(arDataC->spPath, f2, out) != 0);
+    int r = (b2 && BSPathingSolution_ComputeLocationFromParameter(arDataC.spPath, f2, out) != 0);
     bPassedParameterIsGoal = (unsigned char)r;
     bNextNodeSpeedNormalized = b1;
     bActorVectorToPathContributing = 0;

@@ -1673,7 +1673,7 @@ struct TESEffectShader
     unsigned int uiFlags;
 };
 
-bool __fastcall TESEffectShader_IsFlagSet(TESEffectShader *a_this, unsigned int aeFlag)
+bool __fastcall TESEffectShader_IsFlagSet(const TESEffectShader* a_this, unsigned int aeFlag)
 {
     return (aeFlag & a_this->uiFlags) != 0;
 }
@@ -1692,10 +1692,10 @@ class BGSSoundDescriptorForm;
 struct TESEffectShader {
     char m_pad_0x0[0xc0];
     BGSSoundDescriptorForm* Data_pAmbientSound;
-    void* QAmbientSound();
+    BGSSoundDescriptorForm* QAmbientSound();
 };
 
-void* TESEffectShader::QAmbientSound() { return Data_pAmbientSound; }
+BGSSoundDescriptorForm* TESEffectShader::QAmbientSound() { return Data_pAmbientSound; }
 }   // namespace ns_TESEffectShader_QAmbientSound
 
 // @f4 0x1403132c0
@@ -1809,10 +1809,10 @@ namespace ns_BSEffectShaderData_SetAlpha {
 struct BSEffectShaderData {
     char m_pad[0x83];
     unsigned char bAlpha;
-    void SetAlpha(unsigned char v);
+    void SetAlpha(bool v);
 };
 
-void BSEffectShaderData::SetAlpha(unsigned char v) { bAlpha = v; }
+void BSEffectShaderData::SetAlpha(bool v) { bAlpha = v; }
 }   // namespace ns_BSEffectShaderData_SetAlpha
 
 // @f4 0x140313320
@@ -1821,11 +1821,11 @@ namespace ns_BSEffectShaderData_SetAlphaDestBlend {
 struct BSEffectShaderData {
     uint8_t unknown0[116];
     int eDestBlend;
-    void SetAlphaDestBlend(int value);
+    void SetAlphaDestBlend(unsigned int value);
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData::SetAlphaDestBlend(int value) { eDestBlend = value; }
+void BSEffectShaderData::SetAlphaDestBlend(unsigned int value) { eDestBlend = value; }
 }   // namespace ns_BSEffectShaderData_SetAlphaDestBlend
 
 // @f4 0x140313330
@@ -1834,11 +1834,11 @@ namespace ns_BSEffectShaderData_SetAlphaSrcBlend {
 struct BSEffectShaderData {
     uint8_t unknown0[112];
     int eSrcBlend;
-    void SetAlphaSrcBlend(int value);
+    void SetAlphaSrcBlend(unsigned int value);
 };
 
 // Stores the incoming value into the object's field.
-void BSEffectShaderData::SetAlphaSrcBlend(int value) { eSrcBlend = value; }
+void BSEffectShaderData::SetAlphaSrcBlend(unsigned int value) { eSrcBlend = value; }
 }   // namespace ns_BSEffectShaderData_SetAlphaSrcBlend
 
 // @f4 0x140313340
@@ -1926,10 +1926,10 @@ namespace ns_BSEffectShaderData_SetBaseTextureProjectedUVs {
 struct BSEffectShaderData {
     char m_pad[0x80];
     unsigned char bBaseTextureProjectedUVs;
-    void SetBaseTextureProjectedUVs(unsigned char v);
+    void SetBaseTextureProjectedUVs(bool v);
 };
 
-void BSEffectShaderData::SetBaseTextureProjectedUVs(unsigned char v) { bBaseTextureProjectedUVs = v; }
+void BSEffectShaderData::SetBaseTextureProjectedUVs(bool v) { bBaseTextureProjectedUVs = v; }
 }   // namespace ns_BSEffectShaderData_SetBaseTextureProjectedUVs
 
 // @f4 0x140313390
@@ -2077,10 +2077,10 @@ namespace ns_BSEffectShaderData_SetIgnoreBaseGeometryTextureAlpha {
 struct BSEffectShaderData {
     char m_pad[0x81];
     unsigned char bIgnoreBaseGeomTexAlpha;
-    void SetIgnoreBaseGeometryTextureAlpha(unsigned char v);
+    void SetIgnoreBaseGeometryTextureAlpha(bool v);
 };
 
-void BSEffectShaderData::SetIgnoreBaseGeometryTextureAlpha(unsigned char v) { bIgnoreBaseGeomTexAlpha = v; }
+void BSEffectShaderData::SetIgnoreBaseGeometryTextureAlpha(bool v) { bIgnoreBaseGeomTexAlpha = v; }
 }   // namespace ns_BSEffectShaderData_SetIgnoreBaseGeometryTextureAlpha
 
 // @f4 0x140313420
@@ -2101,10 +2101,10 @@ namespace ns_BSEffectShaderData_SetLighting {
 struct BSEffectShaderData {
     char m_pad[0x82];
     unsigned char bLighting;
-    void SetLighting(unsigned char v);
+    void SetLighting(bool v);
 };
 
-void BSEffectShaderData::SetLighting(unsigned char v) { bLighting = v; }
+void BSEffectShaderData::SetLighting(bool v) { bLighting = v; }
 }   // namespace ns_BSEffectShaderData_SetLighting
 
 // @f4 0x140313440

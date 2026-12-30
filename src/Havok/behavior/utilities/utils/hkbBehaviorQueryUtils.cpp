@@ -62,7 +62,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void* hkArrayUtil_reserve(void*, void*, Object*, int, int);
 void* hkArrayUtil_reserveMore(void*, void*, int);
 
-int hkbBehaviorQueryUtils_getLoadedBundles(hkbAnimationBindingSet* apArg1, Object* apArg2)
+int hkbBehaviorQueryUtils_getLoadedBundles(const hkbAnimationBindingSet* apArg1, Object* apArg2)
 {
     __int64 tmp;
     int result = 0;

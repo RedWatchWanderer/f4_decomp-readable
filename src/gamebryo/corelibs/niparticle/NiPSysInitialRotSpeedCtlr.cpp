@@ -8,6 +8,7 @@
 
 // @f4 0x141c746a0
 namespace ns_NiPSysInitialRotSpeedCtlr_CreateClone {
+class NiCloningProcess;
 // NiPSysInitialRotSpeedCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
@@ -36,7 +37,7 @@ struct NiPSysInitialRotSpeedCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysInitialRotSpeedCtlr_CreateClone(NiPSysInitialRotSpeedCtlr* self, NiCloningProcess* cloning)
+NiObject* NiPSysInitialRotSpeedCtlr_CreateClone(NiPSysInitialRotSpeedCtlr* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysInitialRotSpeedCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -49,7 +50,7 @@ NiObject* NiPSysInitialRotSpeedCtlr_CreateClone(NiPSysInitialRotSpeedCtlr* self,
 		clone->vtbl = &NiPSysInitialRotSpeedCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
 	save.Restore();
 	return (NiObject*)clone;
 }

@@ -58,16 +58,16 @@ struct NiBlendBoolInterpolator {
     char unknown000[0x48];
     uint8_t m_bBoolValue;
 
-    void NiBlendBoolInterpolator_LoadBinary(NiStream* file);
+    void NiBlendBoolInterpolator_LoadBinary(NiStream& file);
 };
 
 void NiBlendInterpolator_LoadBinary(NiBlendBoolInterpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiBlendBoolInterpolator::NiBlendBoolInterpolator_LoadBinary(NiStream* file)
+void NiBlendBoolInterpolator::NiBlendBoolInterpolator_LoadBinary(NiStream& file)
 {
-    NiBlendInterpolator_LoadBinary(this, file);
-    NiBinaryStream* s = file->m_pkIstr;
+    NiBlendInterpolator_LoadBinary(this, &file);
+    NiBinaryStream* s = file.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_bBoolValue, 1);
 }
 }   // namespace ns_NiBlendBoolInterpolator_LoadBinary
@@ -115,16 +115,16 @@ struct NiBlendBoolInterpolator {
     char unknown000[0x48];
     uint8_t m_bBoolValue;
 
-    void NiBlendBoolInterpolator_SaveBinary(NiStream* file);
+    void NiBlendBoolInterpolator_SaveBinary(NiStream& file);
 };
 
 void NiBlendInterpolator_SaveBinary(NiBlendBoolInterpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiBlendBoolInterpolator::NiBlendBoolInterpolator_SaveBinary(NiStream* file)
+void NiBlendBoolInterpolator::NiBlendBoolInterpolator_SaveBinary(NiStream& file)
 {
-    NiBlendInterpolator_SaveBinary(this, file);
-    NiBinaryStream* s = file->m_pkOstr;
+    NiBlendInterpolator_SaveBinary(this, &file);
+    NiBinaryStream* s = file.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_bBoolValue, 1);
 }
 }   // namespace ns_NiBlendBoolInterpolator_SaveBinary

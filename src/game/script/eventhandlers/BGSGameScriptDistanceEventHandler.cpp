@@ -676,26 +676,26 @@ namespace GameScript
 // src: PDB 1.10.155 -- GameScript::Internal::DistanceEventData::Save
 bool GameScript_Internal_DistanceEventData_Save(
 	GameScript::Internal::DistanceEventData* apEvent,
-	BSStorage* arStorage,
+	BSStorage& arStorage,
 	BSScript::IVMSaveLoadInterface* apSaveLoad,
 	const BSScript::IHandleReaderWriter* apHandleReaderWriter)
 {
-	if (arStorage->Write(apSaveLoad->GetSaveHandleForObject(apEvent->pObject.pPtr)) != 0) {
+	if (arStorage.Write(apSaveLoad->GetSaveHandleForObject(apEvent->pObject.pPtr)) != 0) {
 		return false;
 	}
 
-	if (!apHandleReaderWriter->WriteHandle(arStorage, apEvent->hObj1)) {
+	if (!apHandleReaderWriter->WriteHandle(&arStorage, apEvent->hObj1)) {
 		return false;
 	}
-	if (!apHandleReaderWriter->WriteHandle(arStorage, apEvent->hObj2)) {
-		return false;
-	}
-
-	if (arStorage->Write(static_cast<unsigned char>(apEvent->eEventType)) != 0) {
+	if (!apHandleReaderWriter->WriteHandle(&arStorage, apEvent->hObj2)) {
 		return false;
 	}
 
-	if (arStorage->Write(apEvent->fDistanceSq) == 0) {
+	if (arStorage.Write(static_cast<unsigned char>(apEvent->eEventType)) != 0) {
+		return false;
+	}
+
+	if (arStorage.Write(apEvent->fDistanceSq) == 0) {
 		return true;
 	}
 
@@ -769,7 +769,7 @@ void BSScript_ICachedErrorMessage_dtor(__int64);
 void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(__int64, __int64, int);
 unsigned char BSScript_IsTypeOrParentType(__int64, __int64);
 
-void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(__int64 obj, __int64 value, __int64 value2, __int64 value3, __int64 obj2)
+void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(__int64 obj, __int64 value, unsigned __int64 value2, __int64 value3, __int64 obj2)
 {
     struct Locals {
         __int64 first;

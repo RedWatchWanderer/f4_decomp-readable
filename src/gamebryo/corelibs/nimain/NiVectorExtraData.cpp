@@ -75,7 +75,7 @@ public:
 
 struct NiVectorExtraData
 {
-    void NiVectorExtraData_LoadBinary(NiStream* stream);
+    void NiVectorExtraData_LoadBinary(NiStream& stream);
 
     uint8_t  unk00[0x18];
     uint32_t unk18; // 0x18
@@ -87,13 +87,13 @@ struct NiVectorExtraData
 void NiExtraData_LoadBinary(NiVectorExtraData* object, NiStream* stream); // base class load
 
 // Loads the base, then four 32-bit values.
-void NiVectorExtraData::NiVectorExtraData_LoadBinary(NiStream* stream)
+void NiVectorExtraData::NiVectorExtraData_LoadBinary(NiStream& stream)
 {
-    NiExtraData_LoadBinary(this, stream);
-    stream->ReadBytes(&unk18, 4);
-    stream->ReadBytes(&unk1C, 4);
-    stream->ReadBytes(&unk20, 4);
-    stream->ReadBytes(&unk24, 4);
+    NiExtraData_LoadBinary(this, &stream);
+    stream.ReadBytes(&unk18, 4);
+    stream.ReadBytes(&unk1C, 4);
+    stream.ReadBytes(&unk20, 4);
+    stream.ReadBytes(&unk24, 4);
 }
 }   // namespace ns_NiVectorExtraData_LoadBinary
 

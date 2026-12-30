@@ -135,7 +135,7 @@ struct Node
 
 extern Node NiAVObject_ms_RTTI;
 
-bool NiKeyframeManager_TargetIsRequiredType(NiKeyframeManager* object)
+bool NiKeyframeManager_TargetIsRequiredType(const NiKeyframeManager* object)
 {
     NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)

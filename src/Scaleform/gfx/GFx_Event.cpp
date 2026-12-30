@@ -659,11 +659,11 @@ struct KeyQueue
     unsigned int m640; // +0x640
     uint8_t pad644[0x4];
     unsigned int m648; // +0x648
-    void Put(unsigned short apArg2, unsigned char apArg3, int apArg4, int apArg5, unsigned char apArg6);
+    void Put(short apArg2, unsigned char apArg3, unsigned long apArg4, int apArg5, unsigned char apArg6);
 };
 
 
-void KeyQueue::Put(unsigned short apArg2, unsigned char apArg3, int apArg4, int apArg5, unsigned char apArg6)
+void KeyQueue::Put(short apArg2, unsigned char apArg3, unsigned long apArg4, int apArg5, unsigned char apArg6)
 {
     if (m648 < 0x64)
     {
@@ -853,10 +853,10 @@ struct KeyboardState
     uint8_t field682;
     uint8_t field683;
     uint8_t field684;
-    void SetKeyToggled(int type, uint8_t value);
+    void SetKeyToggled(int type, bool value);
 };
 
-void KeyboardState::SetKeyToggled(int type, uint8_t value)
+void KeyboardState::SetKeyToggled(int type, bool value)
 {
     switch (type)
     {

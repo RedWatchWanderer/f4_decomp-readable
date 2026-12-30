@@ -16,7 +16,7 @@ public:
     virtual ~hclObjectSpaceMeshMeshDeformPNTOperator();
 };
 
-void finishLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator(void* a_object, uint32_t a_flag)
+void finishLoadedObjecthclObjectSpaceMeshMeshDeformPNTOperator(void* a_object, int a_flag)
 {
     ::new (a_object) hclObjectSpaceMeshMeshDeformPNTOperator(a_flag);
 }

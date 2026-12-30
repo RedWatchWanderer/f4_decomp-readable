@@ -111,6 +111,7 @@ TESTopicInfo* BGSTopicSubtypeUnion_GetTopicInfo(
 
 // @f4 0x1405a0f30
 namespace ns_BGSTopicSubtypeUnion_QTopicSpecific {
+class TESTopic;
 struct BGSTopicSubtypeUnion
 {
     uint32_t eMode;
@@ -119,7 +120,7 @@ struct BGSTopicSubtypeUnion
 
 extern "C" void* TESForm_GetFormByNumericID(uint32_t val);
 
-extern "C" void* BGSTopicSubtypeUnion_QTopicSpecific(BGSTopicSubtypeUnion* self)
+extern "C" void* BGSTopicSubtypeUnion_QTopicSpecific(const BGSTopicSubtypeUnion* self)
 {
     if (self->eMode == 0)
     {

@@ -52,18 +52,18 @@ static inline void ReadBytes_141c1d250(NiStream* stream, void* buffer, uint32_t 
     r->m_uiAbsoluteCurrentPos += r->Read(buffer, size);
 }
 
-void NiFloatData_LoadBinary(NiFloatData* self, NiStream* stream)
+void NiFloatData_LoadBinary(NiFloatData* self, NiStream& stream)
 {
     int type;
     uint32_t count;
 
-    NiObject_LoadBinary(self, stream);
-    ReadBytes_141c1d250(stream, &count, 4);
+    NiObject_LoadBinary(self, &stream);
+    ReadBytes_141c1d250(&stream, &count, 4);
     if (count > 0) {
-        ReadBytes_141c1d250(stream, &type, 4);
+        ReadBytes_141c1d250(&stream, &type, 4);
         self->unk24 = NiAnimationKey_ms_keysizes[type];
         MakeFunc_141c1d250 make = NiAnimationKey_ms_loaders[type];
-        void* data = make(stream, count);
+        void* data = make(&stream, count);
         NiAnimationKey_ms_fillderived[type](data, count, self->unk24);
         NiFloatData_ReplaceAnim(self, data, count, type);
     }

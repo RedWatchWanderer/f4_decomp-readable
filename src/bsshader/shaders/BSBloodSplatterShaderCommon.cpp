@@ -133,14 +133,14 @@ Names* BSBloodSplatterShaderMacros_Get(uint32_t index, Names* names)
 
 // @f4 0x1428dc170
 // Returns the value it was given unchanged.
-int BSBloodSplatterShaderMacros_GetVertexShaderID(int value)
+int BSBloodSplatterShaderMacros_GetVertexShaderID(unsigned int value)
 {
     return value;
 }
 
 // @f4 0x1428dc180
 // Returns the handle it was given unchanged.
-int BSBloodSplatterShaderMacros_GetPixelShaderID(int handle)
+int BSBloodSplatterShaderMacros_GetPixelShaderID(unsigned int handle)
 {
     return handle;
 }

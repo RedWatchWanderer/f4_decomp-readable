@@ -135,6 +135,7 @@ BSBehaviorGraphSwapGenerator* BSBehaviorGraphSwapGenerator::BSBehaviorGraphSwapG
 
 // @f4 0x1418a4860
 namespace ns_BSBehaviorGraphSwapGenerator_activate {
+class BSBehaviorGraphSwapGenerator;
 // src: reasoned; the global listener at 0x145b072d0 (slots 1 and 2 take the event and its sender)
 class Listener {
 public:
@@ -146,7 +147,7 @@ public:
 extern Listener* IBehaviorGraphSwapSingleton_pInstance;
 
 // src: reasoned; passes the event to slot 1 of the global listener, when there is one. Name unknown.
-void BSBehaviorGraphSwapGenerator_activate(void* sender, void* event)
+void BSBehaviorGraphSwapGenerator_activate(BSBehaviorGraphSwapGenerator* sender, void* event)
 {
     Listener* listener = IBehaviorGraphSwapSingleton_pInstance;
     if (listener) {
@@ -157,6 +158,7 @@ void BSBehaviorGraphSwapGenerator_activate(void* sender, void* event)
 
 // @f4 0x1418a4880
 namespace ns_BSBehaviorGraphSwapGenerator_deactivate {
+class BSBehaviorGraphSwapGenerator;
 // src: reasoned; the global listener at 0x145b072d0 (slots 1 and 2 take the event and its sender)
 class Listener {
 public:
@@ -168,7 +170,7 @@ public:
 extern Listener* IBehaviorGraphSwapSingleton_pInstance;
 
 // src: reasoned; passes the event to slot 2 of the global listener, when there is one. Name unknown.
-void BSBehaviorGraphSwapGenerator_deactivate(void* sender, void* event)
+void BSBehaviorGraphSwapGenerator_deactivate(BSBehaviorGraphSwapGenerator* sender, void* event)
 {
     Listener* listener = IBehaviorGraphSwapSingleton_pInstance;
     if (listener) {
@@ -427,12 +429,12 @@ extern "C" hkbGeneratorSyncInfo* hkbGeneratorSyncInfo_ctor(void* mem);
 extern "C" void hkString_memCpy(hkbGeneratorSyncInfo* dst, void* src, uint32_t sz);
 extern "C" void hkbGenerator_updateSync(BSBehaviorGraphSwapGenerator* self);
 
-void BSBehaviorGraphSwapGenerator_updateSync(BSBehaviorGraphSwapGenerator* self, hkbContext* arContext) {
+void BSBehaviorGraphSwapGenerator_updateSync(BSBehaviorGraphSwapGenerator* self, const hkbContext& arContext) {
     void* p90 = self->m_pDefaultGenerator;
     if (p90) {
-        void* key = arContext->m_rootBehavior;
+        void* key = arContext.m_rootBehavior;
         if (!key) {
-            key = arContext->m_character->m_behaviorGraph;
+            key = arContext.m_character->m_behaviorGraph;
         }
         void* src = hkbBehaviorGraph_getNodeClone(key, p90)->unk78;
         if (!self->m_syncInfo) {

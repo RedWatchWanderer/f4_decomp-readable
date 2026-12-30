@@ -69,7 +69,7 @@ extern "C" void* HUDMode_QInvalid();
 extern "C" void GenerateHUDMessage_SendHUDMessage(void* a, uint8_t b, void* c);
 extern "C" char HUDCRC32_HDT_SET_MODE;
 
-extern "C" void SendHUDMessage_SetHUDMode(void* self, uint8_t flag)
+extern "C" void SendHUDMessage_SetHUDMode(void* self, bool flag)
 {
     void* p = HUDMode_QInvalid();
     void* v = *reinterpret_cast<void**>(p);
@@ -204,9 +204,9 @@ struct ActorValueInfo {
 void GenerateHUDMessage_uint(RequestQueueGlobal* queue, bool add, void* extra, uint32_t id);  // queues the request
 
 // src: reasoned name (a forwarder). Queues an add request for the holder's id.
-void SendHUDMessage_SendFlashMeterMessage(ActorValueInfo* holder)
+void SendHUDMessage_SendFlashMeterMessage(const ActorValueInfo& holder)
 {
-    GenerateHUDMessage_uint(&HUDCRC32_HDT_FLASH_METER, true, 0, holder->iFormID);
+    GenerateHUDMessage_uint(&HUDCRC32_HDT_FLASH_METER, true, 0, holder.iFormID);
 }
 }   // namespace ns_SendHUDMessage_SendFlashMeterMessage
 
@@ -549,7 +549,7 @@ extern "C" void GenerateHUDMessage_SendHUDMessage(void* a, bool b, void* c);
 extern "C" void* pPlayer_2;
 extern "C" uint8_t HUDCRC32_HDT_SET_MODE;
 
-extern "C" void SendHUDMessage_SetCharGenHUDMode(int index)
+extern "C" void SendHUDMessage_SetCharGenHUDMode(unsigned int index)
 {
     uint8_t* base = static_cast<uint8_t*>(pPlayer_2);
     *reinterpret_cast<int*>(base + 0xdf8) = index;
@@ -846,7 +846,7 @@ namespace ns_SendHUDMessage_ShowStealthMeter {
 extern char HUDCRC32_HDT_SHOW_STEALTH_METER[];
 void GenerateHUDMessage_float(void*, unsigned int, unsigned __int64, float);
 
-void SendHUDMessage_ShowStealthMeter(unsigned __int64 auiArg0, float afArg1, unsigned char auiArg2)
+void SendHUDMessage_ShowStealthMeter(unsigned __int64 auiArg0, float afArg1, bool auiArg2)
 {
 	GenerateHUDMessage_float(HUDCRC32_HDT_SHOW_STEALTH_METER, (unsigned char)auiArg2, auiArg0, afArg1);
 }
@@ -932,10 +932,10 @@ extern "C" void BSTEventSource_HUDPerkVaultBoyData_Notify(void* source, const vo
 
 struct BSFixedString {
     // src: PC_PDB_2019 0x140ae2b70
-    static void ShowPerkVaultBoyOnHUD(const BGSSoundDescriptorForm& arPerkVaultBoySwfName, const void* apSoundForm);
+    static void ShowPerkVaultBoyOnHUD(const BGSSoundDescriptorForm& arPerkVaultBoySwfName, const BGSSoundDescriptorForm* apSoundForm);
 };
 
-void BSFixedString::ShowPerkVaultBoyOnHUD(const BGSSoundDescriptorForm& arPerkVaultBoySwfName, const void* apSoundForm)
+void BSFixedString::ShowPerkVaultBoyOnHUD(const BGSSoundDescriptorForm& arPerkVaultBoySwfName, const BGSSoundDescriptorForm* apSoundForm)
 {
     HUDPerkVaultBoyData perkVBData;
     BSFixedString_ctor(&perkVBData.swfName);

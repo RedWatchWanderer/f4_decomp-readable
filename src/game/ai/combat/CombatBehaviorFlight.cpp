@@ -493,6 +493,8 @@ void CombatBehaviorHover::CombatBehaviorHover_LoadGame(Source* source)
 
 // @f4 0x141150320
 namespace ns_CombatBehaviorOrbit_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorOrbit;
 void AITimer_SaveGame(void*, void*);
 void CombatObjectT_Save_CombatObject(void*, void*);
 
@@ -505,6 +507,7 @@ void CombatBehaviorOrbit_SaveGame(void* apArg1, void* apArg2)
 
 // @f4 0x141150360
 namespace ns_CombatBehaviorOrbit_LoadGame {
+class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -552,10 +555,10 @@ struct CombatBehaviorOrbit
 	NiPointer<NiRefObject> m_pointer;  // 00
 	AITimer               OrbitTimer;   // 08
 
-	void CombatBehaviorOrbit_LoadGame(void* a_source);
+	void CombatBehaviorOrbit_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorOrbit::CombatBehaviorOrbit_LoadGame(void* a_source)
+void CombatBehaviorOrbit::CombatBehaviorOrbit_LoadGame(BGSLoadFormBuffer* a_source)
 {
 	NiRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a_source);
 	NiRefObject* old = m_pointer.m_object;
@@ -574,6 +577,8 @@ void CombatBehaviorOrbit::CombatBehaviorOrbit_LoadGame(void* a_source)
 
 // @f4 0x141150c10
 namespace ns_CombatBehaviorGroundAttack_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorGroundAttack;
 void AITimer_SaveGame(void*, void*);
 void CombatObjectT_Save_CombatObject(void*, void*);
 
@@ -670,7 +675,7 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatBehaviorLand_SaveGame(CombatBehaviorLand* self, BGSSaveFormBuffer* buffer)
+extern "C" void CombatBehaviorLand_SaveGame(const CombatBehaviorLand* self, BGSSaveFormBuffer* buffer)
 {
     CombatObjectT_Save_CombatObject(buffer, self->spPath);
     CombatObjectT_Save_CombatObject(buffer, self->spDisableActionController);
@@ -1387,6 +1392,7 @@ void CombatBehaviorPerchAttack::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x141151f80
 namespace ns_CombatBehaviorPerchAttack_CheckTargetAngle {
+class CombatBehaviorPerchAttack;
 // CombatBehaviorPerchAttack_CheckTargetAngle: is the target within the allowed heading cone of the actor.
 
 struct NiPoint3
@@ -1408,7 +1414,7 @@ float GetAngleDelta_BGSProcedureActivate(float a, float b);
 extern float fCombatPerchMaxTargetAngle_uValue_str;
 extern float DEG_1_CombatBehaviorFlight;
 
-bool CombatBehaviorPerchAttack_CheckTargetAngle(void* context, Actor* actor, Actor* target)
+bool CombatBehaviorPerchAttack_CheckTargetAngle(const CombatBehaviorPerchAttack* context, Actor* actor, Actor* target)
 {
     __m128 d = _mm_sub_ps(target->position, actor->position);
     NiPoint3 delta;
@@ -1816,12 +1822,14 @@ void DiveBombPathController_SaveGame(DiveBombPathController* controller, DiveBom
 
 // @f4 0x141154490
 namespace ns_DiveBombPathController_LoadGame {
+class BGSLoadGameBuffer;
+class DiveBombPathController;
 extern "C" {
     void CombatPathController_LoadGame(void* param1);
     void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void* param1, void* param2);
 }
 
-void DiveBombPathController_LoadGame(void* self, void* apLoadGameBuffer) {
+void DiveBombPathController_LoadGame(DiveBombPathController* self, BGSLoadGameBuffer* apLoadGameBuffer) {
     void* param_rbx = self;
     void* param_rdi = apLoadGameBuffer;
 

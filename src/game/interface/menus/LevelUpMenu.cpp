@@ -541,12 +541,12 @@ struct LevelUpMenu {
     void* MenuObj_mValue;      // +0x30
     char pad038[0x152];
     uint8_t bPerkAdded;   // +0x18a
-    void SelectPerk(void* unused, int32_t firstRank);
+    void SelectPerk(void* unused, unsigned int firstRank);
 };
 
 // Selects the perk menu screen and publishes the perk count to it.
 // src: reasoned name ("perkCount", "UIPerkMenuChoosePerk")
-void LevelUpMenu::SelectPerk(void* unused, int32_t firstRank)
+void LevelUpMenu::SelectPerk(void* unused, unsigned int firstRank)
 {
     PlayerCharacter_SelectPerk(pPlayer_2);
 
@@ -864,6 +864,7 @@ void PerkAccumulatorFunc::CreatePerkObject(const BGSPerk *apPerk, unsigned auiCu
 
 // @f4 0x140b39f00
 namespace ns_PerkAccumulatorFunc_PopulateItem {
+class PerkAccumulatorFunc;
 struct Object { const char* text; };
 struct ObjectInterface {void* methods; void* movie;};
 struct Value;
@@ -948,7 +949,7 @@ inline void FreeText(char* data) {
     }
 }
 
-void PerkAccumulatorFunc_PopulateItem(void* menu, Object2* movie, Value* display, BGSPerk* first, uint32_t rank, uint32_t maxRank, bool owned) {
+void PerkAccumulatorFunc_PopulateItem(PerkAccumulatorFunc* menu, Object2* movie, Value* display, BGSPerk* first, uint32_t rank, uint32_t maxRank, bool owned) {
     if (!first) return;
     BGSPerk* shown = first;
     uint32_t displayRank = rank;
@@ -1117,7 +1118,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" uint8_t nsLevelUpMenu_ShouldPlayLevelUpSound;
 extern "C" uint8_t nsLevelUpMenu_LevelUpReminderTimer_IsActive;
 
-extern "C" void nsLevelUpMenu_ShowMenu(uint8_t flag)
+extern "C" void nsLevelUpMenu_ShowMenu(bool flag)
 {
     if (flag == 0) {
         void* rbx = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;

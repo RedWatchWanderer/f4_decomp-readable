@@ -739,7 +739,7 @@ struct Accelerometer
     MovieContext* VMRef;
 
     void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEventListener(void* parent, const ASString& objectClass, ObjectInitData* init,
-                       bool initialize, uint32_t flags, bool update);
+                       bool initialize, long flags, bool update);
 };
 
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_addEventListener(Accelerometer* object, void* parent, const ASString& objectClass,
@@ -747,7 +747,7 @@ void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_addEventListener(Acce
 void Scaleform_GFx_AS3_MovieRoot_AddToAccelerometers(DisplayObjectList* list, Accelerometer* object);
 
 void Accelerometer::Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEventListener(void* parent, const ASString& objectClass,
-                                 ObjectInitData* init, bool initialize, uint32_t flags, bool update)
+                                 ObjectInitData* init, bool initialize, long flags, bool update)
 {
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_addEventListener(this, parent, objectClass, init, initialize, flags, update);
     if (VMRef->classes->trackedClass == objectClass.value)

@@ -643,6 +643,7 @@ bool BGSCombinedCellGeometryDB_ModelDB_DBTraits_IsReleasable()
 
 // @f4 0x14035c460
 namespace ns_BGSCombinedCellGeometryDB_ModelDB_QueuedHandles_ctor {
+class QueuedFile;
 // BGSCombinedCellGeometryDB::ModelDB::QueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits>, 2> (primary vtable at +0,
 // BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
 struct QueuedHandles {
@@ -668,7 +669,7 @@ void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(QueuedHandles* collect
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BGSCombinedCellGeometryDB::ModelDB::QueuedHandles (BSQueuedResourceCollection constructor inlined)
-QueuedHandles* ConstructBGSCombinedCellGeometryDB_ModelDB_QueuedHandles(QueuedHandles* handles, void* aePriority, void* apParent)
+QueuedHandles* ConstructBGSCombinedCellGeometryDB_ModelDB_QueuedHandles(QueuedHandles* handles, void* aePriority, QueuedFile* apParent)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, false);
     handles->vtable = BSQueuedResourceCollection_vftable_BGSCombinedCellGeometryDB_ModelDB_QueuedFile;
@@ -1023,7 +1024,7 @@ namespace ns_BGSCombinedCellGeometryDB_PreloadGrid {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_CDX;
 void BGSCombinedCellGeometryDB_CDX_PreloadGrid(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned __int64, unsigned int);
 
-void BGSCombinedCellGeometryDB_PreloadGrid(unsigned int auiArg0, unsigned int auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
+void BGSCombinedCellGeometryDB_PreloadGrid(unsigned int auiArg0, int auiArg1, int auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4)
 {
 	BGSCombinedCellGeometryDB_CDX_PreloadGrid(BSTSingletonSDMBase_pinstanceS_CDX, (unsigned int)auiArg0, (unsigned int)auiArg1, (unsigned int)auiArg2, auiArg3, (unsigned int)auiArg4);
 }
@@ -1037,7 +1038,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
 void BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_FlushReleases_bool(void*, uint32_t);
 void BSResource_EntryDB_FlushReleases_bool(void*, uint32_t);
 
-void BGSCombinedCellGeometryDB_PurgeCache(uint8_t value)
+void BGSCombinedCellGeometryDB_PurgeCache(bool value)
 {
     if (BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB != 0) {
         BSResource_EntryDB_BGSCombinedCellGeometryDB_DBTraits_FlushReleases_bool(BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB, value);

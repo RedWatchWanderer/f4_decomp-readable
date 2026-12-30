@@ -14,7 +14,7 @@ extern ModuleInvoke nvapi_vtbl_132;
 
 int ValidateModuleHandle(int moduleId);
 
-int NvAPI_GPU_QueryDPTopology(int moduleId, void* argument, void* userData)
+int NvAPI_GPU_QueryDPTopology(unsigned long moduleId, void* argument, void* userData)
 {
     struct __declspec(align(16)) CallFrame
     {

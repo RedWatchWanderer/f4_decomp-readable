@@ -358,11 +358,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementPlannerArbiter's vtable); the function's name is not known. Keeps the registry it is given at +0x60 and
 // asks it (its second virtual function) for the interface IMovementPlannerSetArbitration_TypeString, stored at +0x18.
-void MovementPlannerArbiter_RegisterWithController(MovementPlannerArbiter* object, IMovementControllerRegisterInterface* registry)
+void MovementPlannerArbiter_RegisterWithController(MovementPlannerArbiter* object, IMovementControllerRegisterInterface& registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x60) = registry;
-    registry->Find(&IMovementPlannerSetArbitration_TypeString, bytes + 0x18);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x60) = &registry;
+    registry.Find(&IMovementPlannerSetArbitration_TypeString, bytes + 0x18);
 }
 }   // namespace ns_MovementPlannerArbiter_RegisterWithController
 
@@ -447,20 +447,20 @@ public:
     virtual void Activate();
     virtual void Init();
     virtual void UpdateSmallDelta();
-    virtual void MovementPlannerArbiter_UpdateLargeDelta(MovementUpdateDataLargeDelta* input);     // slot 9
+    virtual void MovementPlannerArbiter_UpdateLargeDelta(MovementUpdateDataLargeDelta& input);     // slot 9
 
     char pad08[0x30 - 0x08];
     PlannerArray planners;    // 0x30
 };
 
-void MovementPlannerArbiter::MovementPlannerArbiter_UpdateLargeDelta(MovementUpdateDataLargeDelta* input)
+void MovementPlannerArbiter::MovementPlannerArbiter_UpdateLargeDelta(MovementUpdateDataLargeDelta& input)
 {
     if (!planners.empty())
     {
         Planner** it = planners.begin();
         Planner** last = planners.end();
         for (; it != last; ++it)
-            (*it)->Plan(input->data);
+            (*it)->Plan(input.data);
     }
 }
 }   // namespace ns_MovementPlannerArbiter_UpdateLargeDelta
@@ -765,11 +765,11 @@ struct BSPathingStreamWrite {
 
 // src: RTTI (slot 13 of MovementPlannerArbiter's vtable); the function's name is not known. Writes the flag at +0x24
 // and the float at +0x20 to the stream.
-void MovementPlannerArbiter_SaveGame(MovementPlannerArbiter* object, BSPathingStreamWrite* stream)
+void MovementPlannerArbiter_SaveGame(const MovementPlannerArbiter* object, BSPathingStreamWrite& stream)
 {
     const char* bytes = reinterpret_cast<const char*>(object);
-    stream->WriteFlag(*reinterpret_cast<const bool*>(bytes + 0x24));
-    stream->WriteFloat(*reinterpret_cast<const float*>(bytes + 0x20));
+    stream.WriteFlag(*reinterpret_cast<const bool*>(bytes + 0x24));
+    stream.WriteFloat(*reinterpret_cast<const float*>(bytes + 0x20));
 }
 }   // namespace ns_MovementPlannerArbiter_SaveGame
 

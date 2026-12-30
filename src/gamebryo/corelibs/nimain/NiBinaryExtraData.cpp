@@ -79,7 +79,7 @@ struct NiBinaryStream
 
 struct NiBinaryExtraData
 {
-    void LoadBinary(NiStream*);
+    void LoadBinary(NiStream&);
 
     uint8_t unknown000[0x18];
     void* m_pcBinaryData;
@@ -90,21 +90,21 @@ void* NiMalloc_uint64(uint64_t);  // _NiMalloc (src: PDB 1.10.155)
 void NiExtraData_LoadBinary(NiBinaryExtraData*, NiStream*);  // NiExtraData::LoadBinary (src: f4decomp symbol map)
 
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
-void NiBinaryExtraData::LoadBinary(NiStream* stream)
+void NiBinaryExtraData::LoadBinary(NiStream& stream)
 {
     NiBinaryStream* entry;
     int64_t value;
     void* object;
 
-    NiExtraData_LoadBinary(this, stream);
-    entry = stream->m_pkIstr;
+    NiExtraData_LoadBinary(this, &stream);
+    entry = stream.m_pkIstr;
     value = entry->DoRead(&this->m_uiSize, 4);
     entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
     if (this->m_uiSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiSize);
         this->m_pcBinaryData = object;
-        entry = stream->m_pkIstr;
+        entry = stream.m_pkIstr;
         value = entry->DoRead(object, this->m_uiSize);
         entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
     }

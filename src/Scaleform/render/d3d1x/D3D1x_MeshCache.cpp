@@ -2670,6 +2670,7 @@ bool MeshCache::Initialize(ID3D11Device* pdevice,
 
 // @f4 0x142338ac0
 namespace ns_Scaleform_Render_D3D1x_MeshBuffer_Lock {
+struct ID3D11DeviceContext;
 struct ChainHandler {
     virtual void unk00();
     virtual void unk08();
@@ -2687,7 +2688,7 @@ struct LockList {
     MeshBuffer* head;
 };
 
-void* Scaleform_Render_D3D1x_MeshBuffer_Lock(MeshBuffer* owner, LockList* list, void* ctx)
+void* Scaleform_Render_D3D1x_MeshBuffer_Lock(MeshBuffer* owner, LockList* list, ID3D11DeviceContext* ctx)
 {
     if (owner->target == 0) {
         ChainHandler* handler = (ChainHandler*)owner;

@@ -131,7 +131,7 @@ struct NiEulerRotKey {
     uint8_t kind[3];
     uint8_t unk2f;
     void* data[3];
-    void LoadBinary(NiStream* stream);
+    void LoadBinary(NiStream& stream);
 };
 
 static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
@@ -140,17 +140,17 @@ static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
     r->m_uiAbsoluteCurrentPos += r->Read(buffer, size);
 }
 
-void NiEulerRotKey::LoadBinary(NiStream* stream)
+void NiEulerRotKey::LoadBinary(NiStream& stream)
 {
     for (int i = 0; i < 3; ++i) {
-        ReadBytes(stream, &count[i], 4);
+        ReadBytes(&stream, &count[i], 4);
         if (count[i] > 0) {
             int type;
-            ReadBytes(stream, &type, 4);
+            ReadBytes(&stream, &type, 4);
             this->type[i] = type;
             kind[i] = lambda_1472f570_operator_call_helper[0x5c0b7e0 + type];
             MakeFunc make = reinterpret_cast<MakeFunc*>(&lambda_1472f570_operator_call_helper[0x5c0aa60])[type];
-            data[i] = make(stream, count[i]);
+            data[i] = make(&stream, count[i]);
         }
     }
 }
@@ -830,10 +830,11 @@ void NiEulerRotKey_GetActiveTimeRange(BoundsSource* source, float* minOut, float
 
 // @f4 0x141c4e310
 namespace ns_NiEulerRotKeyautoloader_ctor {
+struct NiEulerRotKeyautoloader;
 extern int NiEulerRotKeyautoloaderresult;
 int NiEulerRotKey_RegisterLoader(void*);
 
-void* NiEulerRotKeyautoloader_ctor(void* apArg1)
+void* NiEulerRotKeyautoloader_ctor(NiEulerRotKeyautoloader* apArg1)
 {
     NiEulerRotKeyautoloaderresult = NiEulerRotKey_RegisterLoader(apArg1);
     return apArg1;

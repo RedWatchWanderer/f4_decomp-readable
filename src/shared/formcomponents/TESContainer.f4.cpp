@@ -71,6 +71,7 @@ void TESContainer::FreeObjectList()
 
 // @f4 0x14014e9d0
 namespace ns_TESContainer_AddObject_TESObject {
+class TESObject;
 extern __declspec(thread) uint32_t etMemContextS;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -117,10 +118,10 @@ struct TESContainer {
     uint32_t uiNumContainerObjects;           // +0x10
 
     void TESContainer_AddToHead(ContainerObject* entry);
-    ContainerObject* TESContainer_AddObject_TESObject(const void* key, uint32_t amount, ContainerItemExtra* extra);
+    ContainerObject* TESContainer_AddObject_TESObject(TESObject* key, int amount, ContainerItemExtra* extra);
 };
 
-ContainerObject* TESContainer::TESContainer_AddObject_TESObject(const void* key, uint32_t amount, ContainerItemExtra* extra)
+ContainerObject* TESContainer::TESContainer_AddObject_TESObject(TESObject* key, int amount, ContainerItemExtra* extra)
 {
     MemoryContextScope scope(0x62);
     if (!key || !amount)

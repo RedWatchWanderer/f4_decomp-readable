@@ -736,6 +736,7 @@ void hkbBehaviorGraph::setActiveGeneratorLocalTime(hkbContext const& context, hk
 
 // @f4 0x14173d880
 namespace ns_hkbBehaviorGraph_getNodeClone {
+class hkbNode;
 struct hkbBehaviorGraph
 {
     uint8_t unk00[0x118];
@@ -744,7 +745,7 @@ struct hkbBehaviorGraph
 
 void* hkMapBase_getWithDefault_uint64(void* target, void* arg, int flags);
 
-void* hkbBehaviorGraph_getNodeClone(hkbBehaviorGraph* owner, void* arg)
+void* hkbBehaviorGraph_getNodeClone(const hkbBehaviorGraph* owner, hkbNode* arg)
 {
     void* target = owner->m_nodeTemplateToCloneMap;
     if (target != 0)
@@ -1081,7 +1082,7 @@ struct hkbNode
     uint16_t m_id;
 };
 
-uint16_t hkbBehaviorGraph_getDynamicChildNodeId(const hkbBehaviorGraph* object, const hkbNode* parentNode)
+uint16_t hkbBehaviorGraph_getDynamicChildNodeId(hkbBehaviorGraph* object, const hkbNode* parentNode)
 {
     uint16_t value = parentNode->m_id;
     return 0xfbff - ++value;

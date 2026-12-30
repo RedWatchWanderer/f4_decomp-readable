@@ -215,12 +215,12 @@ Object4* hkbBehaviorGraph_getNodeClone(void*, void*);
 void* hkbGeneratorSyncInfo_ctor(void*);
 extern "C" __declspec(dllimport) Object5* __stdcall TlsGetValue(int);
 
-void hkbScriptGenerator_updateSync(hkbScriptGenerator* apArg1, hkbContext* apArg2)
+void hkbScriptGenerator_updateSync(hkbScriptGenerator* apArg1, const hkbContext& apArg2)
 {
-    void* value = apArg2->m_rootBehavior;
-    if (apArg2->m_rootBehavior == 0)
+    void* value = apArg2.m_rootBehavior;
+    if (apArg2.m_rootBehavior == 0)
     {
-        value = apArg2->m_character->m_behaviorGraph;
+        value = apArg2.m_character->m_behaviorGraph;
     }
     Object4* result = (Object4*)(hkbBehaviorGraph_getNodeClone(value, apArg1->m_child));
     void* value8 = result->m78;

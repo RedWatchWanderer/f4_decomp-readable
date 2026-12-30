@@ -37,6 +37,7 @@
 
 // @f4 0x1427d4dd0
 namespace ns_BSShaderManager_GetShader {
+class BSShader;
 extern void* BSShaderManager_pspShader[];
 
 void* BSShaderManager_GetShader(int32_t index)
@@ -112,7 +113,7 @@ void* BSDFDecals_Compute_KillSDM();
 void* BSSkinnedDecalCompute_KillSDM();
 void* BSMeshCombinerComputeShader_KillSDM();
 
-void BSShaderManager_Free(unsigned char apArg1)
+void BSShaderManager_Free(bool apArg1)
 {
     unsigned char tmp[256];
     if (apArg1 != 0)
@@ -545,7 +546,7 @@ extern uint8_t BSShaderManager_St_bInterior;
 extern float BSShadowLight_fFadeDistance;
 extern float BSShadowLight_fFadeDistanceSquared;
 
-void BSShaderManager_SetInterior(uint8_t value)
+void BSShaderManager_SetInterior(bool value)
 {
     BSShaderManager_St_bInterior = value;
     BSShadowLight_fFadeDistance = 200000.0f;
@@ -555,9 +556,10 @@ void BSShaderManager_SetInterior(uint8_t value)
 
 // @f4 0x1427d6130
 namespace ns_BSShaderManager_SetEmittanceRecurse {
+class NiAVObject;
 extern "C" void BSVisit_TraverseScenegraphGeometries_SetEmittanceFunctor(void* arg1, void** arg2);
 
-extern "C" void BSShaderManager_SetEmittanceRecurse(void* apObject, void* aColor)
+extern "C" void BSShaderManager_SetEmittanceRecurse(NiAVObject* apObject, void* aColor)
 {
     if (apObject != nullptr)
     {
@@ -569,9 +571,11 @@ extern "C" void BSShaderManager_SetEmittanceRecurse(void* apObject, void* aColor
 
 // @f4 0x1427d6160
 namespace ns_BSShaderManager_SetExternalEmittanceRecurse {
+class NiAVObject;
+class NiColor;
 extern "C" void BSVisit_TraverseScenegraphGeometries_SetExternalEmittanceFunctor(void* arg1, void** arg2);
 
-extern "C" void BSShaderManager_SetExternalEmittanceRecurse(void* apObject, void* apColor)
+extern "C" void BSShaderManager_SetExternalEmittanceRecurse(NiAVObject* apObject, NiColor* apColor)
 {
     if (apObject != nullptr)
     {
@@ -583,10 +587,11 @@ extern "C" void BSShaderManager_SetExternalEmittanceRecurse(void* apObject, void
 
 // @f4 0x1427d6190
 namespace ns_BSShaderManager_SetShadowSceneNode {
+class ShadowSceneNode;
 extern void* BSShaderManager_St[];
 
 // Stores value in slot index of the global table at 0x146721b70.
-void BSShaderManager_SetShadowSceneNode(int32_t index, void* value)
+void BSShaderManager_SetShadowSceneNode(int32_t index, ShadowSceneNode* value)
 {
     BSShaderManager_St[index] = value;
 }
@@ -606,6 +611,7 @@ void BSShaderManager_SetFogProperty(int32_t index)
 
 // @f4 0x1427d61d0
 namespace ns_BSShaderManager_GetFogProperty {
+class BSFogProperty;
 extern void* BSShaderManager_St[];
 
 // The pointer at +0x230 of entry index of the table at 0x146721b70.
@@ -1025,7 +1031,7 @@ extern void BSDFDecals_Compute_ReloadShaders(void);
 extern void BSSkinnedDecalCompute_ReloadShaders(void);
 extern void BSMeshCombinerComputeShader_ReloadShaders(void);
 
-void BSShaderManager_ReloadShaders_bool(uint8_t abClear)
+void BSShaderManager_ReloadShaders_bool(bool abClear)
 {
   int64_t *value1;
   int64_t *value2;
@@ -1141,6 +1147,7 @@ void BSShaderManager_ClearAllRenderPasses()
 
 // @f4 0x1427d6ff0
 namespace ns_BSShaderManager_GetCurrentAccumulator {
+class BSShaderAccumulator;
 extern void* BSShaderManager_pCurrentShaderAccumulator;
 
 void* BSShaderManager_GetCurrentAccumulator()
@@ -1151,9 +1158,10 @@ void* BSShaderManager_GetCurrentAccumulator()
 
 // @f4 0x1427d7000
 namespace ns_BSShaderManager_SetCurrentAccumulator {
+class BSShaderAccumulator;
 extern void* BSShaderManager_pCurrentShaderAccumulator;
 
-void BSShaderManager_SetCurrentAccumulator(void* rcx)
+void BSShaderManager_SetCurrentAccumulator(BSShaderAccumulator* rcx)
 {
     BSShaderManager_pCurrentShaderAccumulator = rcx;
 }
@@ -1249,11 +1257,12 @@ void BSShaderManager_SetFOV(float fieldOfView) {
 
 // @f4 0x1427d7270
 namespace ns_BSShaderManager_AddToMapForInstancing {
+class NiNode;
 extern char BSShaderManager_IMap[];
 void* BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(void* object, void** value);
 
 // Calls BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap with the address of the global at 0x1438c50c8.
-void* BSShaderManager_AddToMapForInstancing(void* object)
+void* BSShaderManager_AddToMapForInstancing(NiNode* object)
 {
     void* value = BSShaderManager_IMap;
     return BSVisit_TraverseScenegraphAVObjects_DoAddToInstanceMap(object, &value);

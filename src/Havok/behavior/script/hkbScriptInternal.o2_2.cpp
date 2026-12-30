@@ -502,13 +502,13 @@ extern "C" void hkbInternal_hksi_lua_pushlstring(void*, const char*, uint64_t);
 extern "C" void hkbInternal_hks_obj_tolstring(void*, void*, uint64_t*);
 extern "C" void hkbInternal_hksi_lua_pushfstring(void*, const char*, ...);
 
-void hkbInternal_hks_inspectPrintConstant(lua_State* a, Object* b, uint64_t* c)
+void hkbInternal_hks_inspectPrintConstant(lua_State* a, Object* b, unsigned __int64& c)
 {
     uint32_t type = *(uint32_t*)b & 0xf;
     if (type == 0)
     {
         hkbInternal_hksi_lua_pushlstring(a, str_nil, 3);
-        ++*c;
+        ++c;
         return;
     }
     if (type == 3)
@@ -522,7 +522,7 @@ void hkbInternal_hks_inspectPrintConstant(lua_State* a, Object* b, uint64_t* c)
         Object4* begin = (Object4*)((uint8_t*)end - 0x10);
         if ((uint8_t*)begin >= *(uint8_t**)((uint8_t*)a + 0x50))
             hkbInternal_hks_obj_tolstring(a, begin, 0);
-        ++*c;
+        ++c;
         return;
     }
     if (type == 4)
@@ -532,15 +532,15 @@ void hkbInternal_hks_inspectPrintConstant(lua_State* a, Object* b, uint64_t* c)
         if (len <= 8)
         {
             hkbInternal_hksi_lua_pushfstring(a, "'%s'", (char*)b->m8 + 0x14);
-            ++*c;
+            ++c;
             return;
         }
         hkbInternal_hksi_lua_pushlstring(a, str_empty_41, 1);
-        ++*c;
+        ++c;
         hkbInternal_hksi_lua_pushlstring(a, (char*)b->m8 + 0x14, 8);
-        ++*c;
+        ++c;
         hkbInternal_hksi_lua_pushlstring(a, "...'", 4);
-        ++*c;
+        ++c;
         return;
     }
     if (type == 1)
@@ -549,7 +549,7 @@ void hkbInternal_hks_inspectPrintConstant(lua_State* a, Object* b, uint64_t* c)
             hkbInternal_hksi_lua_pushlstring(a, "true", 4);
         else
             hkbInternal_hksi_lua_pushlstring(a, "false", 5);
-        ++*c;
+        ++c;
         return;
     }
     if (type == 2)
@@ -583,11 +583,11 @@ struct Proto
 void hkbInternal_hks_inspectPrintConstant(hkbInternal::lua_State* s, hkbInternal::hks::HksValue value, uint64_t* sc);
 
 // src: PC_PDB_2019 0x141a3a140
-void hkbInternal_hks_inspectPrintKBx(hkbInternal::lua_State* s, hkbInternal::hks::Proto* m, uint32_t val, uint64_t* sc)
+void hkbInternal_hks_inspectPrintKBx(hkbInternal::lua_State* s, hkbInternal::hks::Proto* m, uint32_t val, unsigned __int64& sc)
 {
     hkbInternal::hksi_lua_pushfstring(s, ", K(%d)#", val);
-    ++*sc;
-    hkbInternal_hks_inspectPrintConstant(s, m->constants[val], sc);
+    ++sc;
+    hkbInternal_hks_inspectPrintConstant(s, m->constants[val], &sc);
 }
 }   // namespace ns_hkbInternal_hks_inspectPrintKBx
 
@@ -613,22 +613,22 @@ void hkbInternal_hks_inspectPrintConstant(hkbInternal::lua_State* s, hkbInternal
 namespace hkbInternal { namespace hks {
 
 // src: PC_PDB_2019 0x141a3a1b0
-void inspectPrintRK(lua_State* s, HkStack* m, uint32_t val, size_t* sc)
+void inspectPrintRK(lua_State* s, HkStack* m, uint32_t val, unsigned __int64& sc)
 {
     hksi_lua_pushlstring(s, str_empty_24, 2);
-    ++*sc;
+    ++sc;
 
     if (val >= 0x100)
     {
         hksi_lua_pushfstring(s, str_K_d, (uint8_t)val);
-        ++*sc;
+        ++sc;
 
-        hkbInternal_hks_inspectPrintConstant(s, m->values[(uint8_t)val], sc);
+        hkbInternal_hks_inspectPrintConstant(s, m->values[(uint8_t)val], &sc);
     }
     else
     {
         hksi_lua_pushfstring(s, str_R_d, val);
-        ++*sc;
+        ++sc;
     }
 }
 
@@ -982,7 +982,7 @@ struct lua_State
     hkbInternal::HksObject table;
 };
 
-void hkbInternal_hks_setDefaultFile(lua_State* object, void* source, uint32_t value, uint32_t extra)
+void hkbInternal_hks_setDefaultFile(lua_State* object, void* source, int value, int extra)
 {
     if (source != NULL)
     {
@@ -4560,7 +4560,7 @@ namespace ns_hkbInternal_hks_getNextFile {
 namespace hkbInternal {
 namespace hks {
 
-size_t getNextFile(const char* sPath, char* buff, const char* name, size_t index)
+size_t getNextFile(const char* sPath, char* buff, const char* name, __int64 index)
 {
     size_t nameLen = strlen(name);
     size_t pathLen = strlen(sPath);
@@ -20367,7 +20367,7 @@ struct InternString
 
 void hkbInternal_hkss_stringCopy(void*, int, void*, void*);
 
-InternString* hkbInternal_hks_InternString_ctor(InternString* apArg1, void* apArg2, int apArg3, void* apArg4)
+InternString* hkbInternal_hks_InternString_ctor(InternString* apArg1, void* apArg2, unsigned int apArg3, void* apArg4)
 {
     apArg1->m8 = apArg2;
     apArg1->m10 = apArg3;
@@ -23257,7 +23257,7 @@ void* hkbInternal_LuaPlus_LuaState_GetGlobals(void* apArg1, void* apArg2)
 namespace ns_hkbInternal_hks_Breakpoint_Init {
 extern void hkbInternal_hkss_stringCopy(uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_Breakpoint_Init(int64_t self,uint64_t file,uint32_t line)
+void hkbInternal_hks_Breakpoint_Init(int64_t self,uint64_t file,int line)
 {
   hkbInternal_hkss_stringCopy((uint64_t)(self), (uint64_t)(0x200), (uint64_t)(file));
   *(uint32_t *)(self + 0x420) = line;
@@ -25796,7 +25796,7 @@ void hkbInternal_hksi_luaL_error(lua_State* arg2, void* data, uint32_t arg5, voi
 void* hkbInternal_hks_HashTable_Create(lua_State* arg2, uint32_t arg3, uint32_t arg4);
 void hkbInternal_hks_GarbageCollector_writeBarrier(GarbageCollector* target, Context* context, Local* local);
 
-void* hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(Context* context, lua_State* s, uint32_t arraySize, uint32_t hashSize, uint32_t index)
+void* hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(Context* context, lua_State* s, uint32_t arraySize, uint32_t hashSize, int index)
 {
     void* result = context->cachedResult;
     if (result == 0) {
@@ -25968,7 +25968,7 @@ void hkbInternal_hks_GarbageCollector_writeBarrier(__int64, __int64, __int64);
 void hkbInternal_hksi_luaL_error(__int64, __int64, __int64, __int64);
 __int64 hkbInternal_hks_HashTable_Create(__int64, int, int);
 
-__int64 hkbInternal_hks_StructInst_ensureBackTableForStringInsert(__int64 obj, __int64 obj2, int value, int value2, __int64 value3)
+__int64 hkbInternal_hks_StructInst_ensureBackTableForStringInsert(__int64 obj, __int64 obj2, unsigned int value, unsigned int value2, __int64 value3)
 {
     struct Locals {
         int first;

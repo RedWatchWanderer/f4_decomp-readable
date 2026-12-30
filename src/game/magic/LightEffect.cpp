@@ -82,6 +82,9 @@ LightEffect* LightEffect_ctor(LightEffect* apThis)
 
 // @f4 0x140c61910
 namespace ns_LightEffect_Instantiate {
+class Actor;
+class EffectItem;
+class MagicItem;
 struct MemoryManager {
     void* Allocate(size_t size, uint32_t align, bool aligned) throw();
 };
@@ -105,7 +108,7 @@ struct ContextGuard {
     ~ContextGuard() { etMemContextS = saved; }
 };
 
-LightEffect* LightEffect_Instantiate(void* apActor, void* apMagicItem, void* apEffectItem)
+LightEffect* LightEffect_Instantiate(Actor* apActor, MagicItem* apMagicItem, EffectItem* apEffectItem)
 {
     ContextGuard guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -126,6 +129,7 @@ LightEffect* LightEffect_Instantiate(void* apActor, void* apMagicItem, void* apE
 
 // @f4 0x140c619e0
 namespace ns_LightEffect_SwitchAttachedRoot {
+class NiNode;
 struct TargetNode {
     virtual void vf00() throw() {}
     virtual void vf08() throw() {}
@@ -214,10 +218,10 @@ struct AttachLightHitEffectVisitor {
 
 class ActiveEffect {
 public:
-    void LightEffect_SwitchAttachedRoot(void* unused, void* arg3);
+    void LightEffect_SwitchAttachedRoot(NiNode* unused, NiNode* arg3);
 };
 
-void ActiveEffect::LightEffect_SwitchAttachedRoot(void* unused, void* arg3)
+void ActiveEffect::LightEffect_SwitchAttachedRoot(NiNode* unused, NiNode* arg3)
 {
     void* p58 = *(void**)(this + 0x58);
     if (p58 && MagicTarget_GetTargetAsActor(p58) && *(void**)(this + 0x98)) {

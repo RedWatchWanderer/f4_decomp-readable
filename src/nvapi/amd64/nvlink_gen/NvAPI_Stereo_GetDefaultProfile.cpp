@@ -14,7 +14,7 @@ extern ModuleInvoke nvapi_vtbl_511;
 
 int ValidateModuleHandle(int moduleId);
 
-int NvAPI_Stereo_GetDefaultProfile(int moduleId, void* argument, void* userData)
+int NvAPI_Stereo_GetDefaultProfile(unsigned long moduleId, void* argument, void* userData)
 {
     struct __declspec(align(16)) CallFrame
     {

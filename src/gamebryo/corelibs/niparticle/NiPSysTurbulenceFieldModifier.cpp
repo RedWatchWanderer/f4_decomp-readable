@@ -21,6 +21,7 @@
 
 // @f4 0x141c7ad10
 namespace ns_NiPSysTurbulenceFieldModifier_CreateClone {
+class NiCloningProcess;
 // NiPSysTurbulenceFieldModifier::CreateClone (vtable slot 26): makes a new
 // modifier on the game heap (memory context 0x3E), copies the base members,
 // then copies the frequency and works out the frequency timer from it.
@@ -56,7 +57,7 @@ struct NiPSysTurbulenceFieldModifier
 	uint32_t pad5C;
 };
 
-NiObject* NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifier* self, NiCloningProcess* cloning)
+NiObject* NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifier* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysTurbulenceFieldModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -72,7 +73,7 @@ NiObject* NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifie
 		clone->frequencyTimer = 10000.0f;
 	} else
 		clone = 0;
-	NiPSysFieldModifier_CopyMembers(self, clone, cloning);
+	NiPSysFieldModifier_CopyMembers(self, clone, &cloning);
 	float frequency = self->frequency;
 	if (!(frequency >= real_38d1b717)) {
 		clone->frequency = frequency;
@@ -126,10 +127,10 @@ inline void StreamRead(NiStream* stream, float* value)
     s->absolutePos += s->DoRead(value, 4);
 }
 
-void NiPSysTurbulenceFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* self, NiStream* stream)
+void NiPSysTurbulenceFieldModifier_LoadBinary(NiPSysTurbulenceFieldModifier* self, NiStream& stream)
 {
-    NiPSysFieldModifier_LoadBinary(self, stream);
-    StreamRead(stream, &self->frequency);
+    NiPSysFieldModifier_LoadBinary(self, &stream);
+    StreamRead(&stream, &self->frequency);
     float frequency = self->frequency;
     if (!(frequency >= real_38d1b717))
         self->frequencyTimer = 10000.0f;
@@ -190,15 +191,15 @@ struct NiPSysTurbulenceFieldModifier
         return *reinterpret_cast<const float*>(storage + frequencyOffset);
     }
 
-    void SaveBinary(NiStream* stream);
+    void SaveBinary(NiStream& stream);
 };
 
 void NiPSysFieldModifier_SaveBinary(NiPSysTurbulenceFieldModifier* modifier, NiStream* stream);
 
-void NiPSysTurbulenceFieldModifier::SaveBinary(NiStream* stream)
+void NiPSysTurbulenceFieldModifier::SaveBinary(NiStream& stream)
 {
-    NiPSysFieldModifier_SaveBinary(this, stream);
-    BinaryStream* output = stream->Output();
+    NiPSysFieldModifier_SaveBinary(this, &stream);
+    BinaryStream* output = stream.Output();
     output->bytesTransferred += output->Write(&Frequency(), sizeof(float));
 }
 }   // namespace ns_NiPSysTurbulenceFieldModifier_SaveBinary
@@ -335,15 +336,15 @@ struct NiPSysTurbulenceFieldModifier {
     NiObject* fieldObj; // +0x30
 };
 
-void NiPSysTurbulenceFieldModifier_ProcessClone(NiPSysTurbulenceFieldModifier* self, NiCloningProcess* cloning)
+void NiPSysTurbulenceFieldModifier_ProcessClone(NiPSysTurbulenceFieldModifier* self, NiCloningProcess& cloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, &cloning);
     NiObject* clone = 0;
-    cloning->cloneMap.Lookup((NiObject*)self, clone);
+    cloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysTurbulenceFieldModifier* dest = (NiPSysTurbulenceFieldModifier*)clone;
     if (self->fieldObj) {
         NiObject* fieldClone;
-        bool cloned = cloning->cloneMap.Lookup(self->fieldObj, fieldClone);
+        bool cloned = cloning.cloneMap.Lookup(self->fieldObj, fieldClone);
         dest->fieldObj = cloned ? fieldClone : self->fieldObj;
     }
 }

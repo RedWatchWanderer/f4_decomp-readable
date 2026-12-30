@@ -964,10 +964,10 @@ struct BGSAcousticSpace {
     uint64_t PreviewTransform_pTransform;
     uint64_t SoundTagComponent;
     void* pLoopingSound;
-    void SetLoopingSound(void* value);
+    void SetLoopingSound(BGSSoundDescriptorForm* value);
 };
 
-void BGSAcousticSpace::SetLoopingSound(void* value) {
+void BGSAcousticSpace::SetLoopingSound(BGSSoundDescriptorForm* value) {
     pLoopingSound = value;
 }
 }   // namespace ns_BGSAcousticSpace_SetLoopingSound
@@ -991,10 +991,10 @@ struct BGSAcousticSpace {
     uint64_t SoundTagComponent;
     uint64_t pLoopingSound;
     void* pSoundRegion;
-    void SetRegion(void* value);
+    void SetRegion(TESRegion* value);
 };
 
-void BGSAcousticSpace::SetRegion(void* value) {
+void BGSAcousticSpace::SetRegion(TESRegion* value) {
     pSoundRegion = value;
 }
 }   // namespace ns_BGSAcousticSpace_SetRegion
@@ -1019,10 +1019,10 @@ struct BGSAcousticSpace {
     uint64_t pLoopingSound;
     uint64_t pSoundRegion;
     void* pReverbType;
-    void SetReverbType(void* value);
+    void SetReverbType(BGSReverbParameters* value);
 };
 
-void BGSAcousticSpace::SetReverbType(void* value) {
+void BGSAcousticSpace::SetReverbType(BGSReverbParameters* value) {
     pReverbType = value;
 }
 }   // namespace ns_BGSAcousticSpace_SetReverbType

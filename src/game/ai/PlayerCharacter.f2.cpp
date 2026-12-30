@@ -446,6 +446,7 @@ extern "C" void PlayerCharacter_ModGrabUserRotation(PlayerCharacter* self, uint8
 
 // @f4 0x140eb1cd0
 namespace ns_PlayerCharacter_ModStealWarning {
+class PlayerCharacter;
 extern float real_bf800000;
 extern float fWarningTimer_uValue_str;
 
@@ -746,13 +747,14 @@ float PlayerCharacter::PlayerCharacter_GetTimerforAction(int32_t index) const
 
 // @f4 0x140eb3850
 namespace ns_PlayerCharacter_UpdateLowHealthIMod {
+class PlayerCharacter;
 extern uint8_t bLowHealthIModEnabled_uValue_str;
 extern float fPlayerHealthHeartbeatSlow_uValue_str;
 extern bool bshouldPlayLowHealthIMod;
 extern float real_bf800000;
 extern float fLowHealthIModTimer;
 
-bool PlayerCharacter_UpdateLowHealthIMod(void* object, float value)
+bool PlayerCharacter_UpdateLowHealthIMod(PlayerCharacter* object, float value)
 {
     bool enabled = bLowHealthIModEnabled_uValue_str != 0 && value <= fPlayerHealthHeartbeatSlow_uValue_str;
     if (enabled != bshouldPlayLowHealthIMod)
@@ -2548,12 +2550,12 @@ unsigned char BSTScatterTableBase_QContainsKeyImpl_VatsEffectTarget(__int64, __i
 float CombatUtilities_CalculateDistanceSquared_NiPoint3(__int64, __int64);
 float CombatUtilities_CalculateBoundDistanceSquared(__int64, __int64);
 
-bool PerkUtilities_CheckComponentRadarDistance(TESObjectREFR* arRef, float afRadarDistance)
+bool PerkUtilities_CheckComponentRadarDistance(TESObjectREFR& arRef, float afRadarDistance)
 {
     uint64_t handle;
     bool result = false;
-    __int64 ref = (__int64)arRef;
-    __int64 vtable = (__int64)arRef->vtable;
+    __int64 ref = (__int64)&arRef;
+    __int64 vtable = (__int64)arRef.vtable;
 
     float threshold;
     float boundDistance;

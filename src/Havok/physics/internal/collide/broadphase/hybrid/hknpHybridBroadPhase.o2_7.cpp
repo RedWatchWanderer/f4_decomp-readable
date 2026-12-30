@@ -12,6 +12,7 @@
 
 // @f4 0x14178e6c0
 namespace ns_hknpHybridBroadPhase_updateVolatileTree {
+class hknpBody;
 extern uint32_t hkMonitorStream_m_instance;
 extern const char str_Et;
 
@@ -63,10 +64,10 @@ struct hknpHybridBroadPhase {
     uint64_t unk48;
     uint64_t m_isTreeVolatile;
     uint8_t state[1];
-    void updateVolatileTree(void* bodies, int index);
+    void updateVolatileTree(hknpBody* bodies, int index);
 };
 
-void hknpHybridBroadPhase::updateVolatileTree(void* bodies, int index)
+void hknpHybridBroadPhase::updateVolatileTree(hknpBody* bodies, int index)
 {
     PushTrace((TraceState*)TlsGetValue(hkMonitorStream_m_instance), "TtUpdateVolatileTree");
 
@@ -80,6 +81,8 @@ void hknpHybridBroadPhase::updateVolatileTree(void* bodies, int index)
 
 // @f4 0x14178e780
 namespace ns_hknpHybridBroadPhase_updateNonVolatileTree {
+class hknpBody;
+class hknpHybridBroadPhase;
 struct Object;
 struct Object2;
 struct Object3;
@@ -111,7 +114,7 @@ extern int hkMonitorStream_m_instance;
 void* hknpHybridBroadPhaseUtils_update(int, Object3*, void*, int, unsigned char, int);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hknpHybridBroadPhase_updateNonVolatileTree(void* apArg1, void* apArg2, int apArg3, unsigned char apArg4)
+void hknpHybridBroadPhase_updateNonVolatileTree(hknpHybridBroadPhase* apArg1, hknpBody* apArg2, int apArg3, bool apArg4)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if ((void*)result->m8 < (void*)result->m18)

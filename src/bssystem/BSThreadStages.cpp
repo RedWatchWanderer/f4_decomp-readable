@@ -181,7 +181,7 @@ struct BSThreadStagesManager {
     BSThreadStages** pElements;
 };
 
-extern "C" bool BSThreadStagesManager_Test(BSThreadStagesManager* self, uint32_t index, uint32_t handleIndex)
+extern "C" bool BSThreadStagesManager_Test(const BSThreadStagesManager* self, uint32_t index, uint32_t handleIndex)
 {
     BSThreadStages* inner = self->pElements[index];
     if (inner != nullptr) {
@@ -252,7 +252,7 @@ extern Object* BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 extern __declspec(thread) int uiThreadStageIndex;
 extern "C" __declspec(dllimport) void __stdcall SetEvent(void*);
 
-void BSThreadStagesManager_SetThreadStage(int auiStage)
+void BSThreadStagesManager_SetThreadStage(unsigned int auiStage)
 {
     Object2* sub = (Object2*)(((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[(unsigned int)uiThreadStageIndex]);
     SetEvent(((void**)sub->m0)[(unsigned int)auiStage]);

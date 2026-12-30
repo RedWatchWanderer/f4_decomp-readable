@@ -118,6 +118,7 @@ bool BGSProcedure_lambda_4b841932_operator_call(void* unused, Record** recordSlo
 
 // @f4 0x1406c03a0
 namespace ns_BGSPackageFlagOverrides_Load {
+class TESFile;
 extern "C" void TESFile_GetChunkData_uint(void* self, void* out, uint32_t size);
 extern "C" void TESFile_NextChunk(void* self);
 
@@ -139,7 +140,7 @@ struct Local {
     uint16_t unk0e;
 };
 
-extern "C" void BGSPackageFlagOverrides_Load(BGSPackageFlagOverrides* self, void* src)
+extern "C" void BGSPackageFlagOverrides_Load(BGSPackageFlagOverrides* self, TESFile* src)
 {
     Local local;
     local.unk00 = 0;
@@ -161,6 +162,7 @@ extern "C" void BGSPackageFlagOverrides_Load(BGSPackageFlagOverrides* self, void
 
 // @f4 0x1406c0410
 namespace ns_BGSPackageFlagOverrides_Load_DEPRECATED {
+class TESFile;
 extern "C" void TESFile_GetChunkData_uint(void* self, void* out, uint32_t size);
 extern "C" void TESFile_NextChunk(void* self);
 
@@ -179,7 +181,7 @@ struct Src {
     uint16_t unk0a;
 };
 
-extern "C" void BGSPackageFlagOverrides_Load_DEPRECATED(BGSPackageFlagOverrides* self, void* src)
+extern "C" void BGSPackageFlagOverrides_Load_DEPRECATED(BGSPackageFlagOverrides* self, TESFile* src)
 {
     Src tmp;
     tmp.unk00 = 0;
@@ -340,12 +342,13 @@ void BGSProcedureBase::InitItem()
 
 // @f4 0x1406c0610
 namespace ns_BGSProcedureBase_SetParameterListToPointerMode {
+class BGSProcedureBase;
 // The two dispatch targets reached through the +8 sub-object.  src: reasoned name
 extern "C" void BGSProcedureBase_ParameterArray_SetPointerMode(void* self, void* arg);
 extern "C" void BGSProcedureBase_ParameterArray_SetIndexMode(void* self, void* arg);
 
 // Dispatches to one of the two update routines.  src: reasoned name
-void BGSProcedureBase_SetParameterListToPointerMode(void* self, void* arg, bool flag)
+void BGSProcedureBase_SetParameterListToPointerMode(BGSProcedureBase* self, void* arg, bool flag)
 {
     if (flag)
         BGSProcedureBase_ParameterArray_SetPointerMode((char*)self + 8, arg);
@@ -447,6 +450,7 @@ extern "C" bool BGSProcedureBase_ValidateExecState(void* self, void* obj)
 
 // @f4 0x1406c0730
 namespace ns_BGSProcedureBase_CreateExecState {
+class BGSProcedureBase;
 extern "C" void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern "C" void* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* a, void* b);
 
@@ -595,7 +599,7 @@ struct BGSProcedureBase
     void* pFlagOverrides;
 };
 
-extern "C" void BGSProcedureBase_SetFlagOverrides(BGSProcedureBase* self, void* newPtr)
+extern "C" void BGSProcedureBase_SetFlagOverrides(BGSProcedureBase* self, BGSPackageFlagOverrides* newPtr)
 {
     void* oldPtr = self->pFlagOverrides;
     if (oldPtr != nullptr) {
@@ -882,6 +886,7 @@ void ResetEntries(ResettableEntryBuffer* buffer, uint32_t count)
 
 // @f4 0x1406c0c60
 namespace ns_BGSProcedureBase_ParameterArray_SetParam {
+class IPackageData;
 extern "C" void BSTArray_SetSize_BGSProcedureBase(void* self, uint32_t count);
 
 struct ParameterArray {
@@ -891,7 +896,7 @@ struct ParameterArray {
     uint32_t ParametersA_iSize;
 };
 
-extern "C" void BGSProcedureBase_ParameterArray_SetParam(ParameterArray* self, uint32_t index, void* value)
+extern "C" void BGSProcedureBase_ParameterArray_SetParam(ParameterArray* self, uint32_t index, IPackageData* value)
 {
     if (self->ParametersA_iSize <= index) {
         BSTArray_SetSize_BGSProcedureBase(self, index + 1);
@@ -1872,9 +1877,9 @@ struct BGSProcessParams
 struct BGSProcessContext
 {
     BGSProcessParams* rParams;
-    void SetPackageDone(unsigned char value);
+    void SetPackageDone(bool value);
 };
-void BGSProcessContext::SetPackageDone(unsigned char value)
+void BGSProcessContext::SetPackageDone(bool value)
 {
     rParams->bPackageDone = value;
 }
@@ -1892,10 +1897,10 @@ struct BGSProcessParams
     uint64_t rVisitor;   // 20
     uint64_t unk28;   // 28
     uint8_t bPackageDone;   // 30
-    void SetPackageDone(uint8_t value);
+    void SetPackageDone(bool value);
 };
 
-void BGSProcessParams::SetPackageDone(uint8_t value)
+void BGSProcessParams::SetPackageDone(bool value)
 {
     bPackageDone = value;
 }

@@ -3607,10 +3607,10 @@ struct ImageSpaceManager {
     uint64_t spScreenTriShapeColors;
     uint64_t spDynamicScreenTriShape;
     BSTriShape* spPartialScreenTriShape;
-    void* QPartialScreenTriShape();
+    BSTriShape* QPartialScreenTriShape();
 };
 
-void* ImageSpaceManager::QPartialScreenTriShape() {
+BSTriShape* ImageSpaceManager::QPartialScreenTriShape() {
     return spPartialScreenTriShape;
 }
 }   // namespace ns_ImageSpaceManager_QPartialScreenTriShape
@@ -3657,10 +3657,10 @@ struct BSShaderProperty {
     uint64_t pEffectData;
     uint64_t pMaterial;
     int uiLastAccumTime;
-    void SetLastAccumTime(int value);
+    void SetLastAccumTime(unsigned int value);
 };
 
-void BSShaderProperty::SetLastAccumTime(int value) {
+void BSShaderProperty::SetLastAccumTime(unsigned int value) {
     uiLastAccumTime = value;
 }
 }   // namespace ns_BSShaderProperty_SetLastAccumTime
@@ -3670,10 +3670,10 @@ namespace ns_BSShaderPropertyLightData_SetLightListChanged {
 struct BSShaderPropertyLightData {
     uint64_t unk00;
     int uiLightListChanged;
-    void SetLightListChanged(int value);
+    void SetLightListChanged(unsigned int value);
 };
 
-void BSShaderPropertyLightData::SetLightListChanged(int value) {
+void BSShaderPropertyLightData::SetLightListChanged(unsigned int value) {
     uiLightListChanged = value;
 }
 }   // namespace ns_BSShaderPropertyLightData_SetLightListChanged

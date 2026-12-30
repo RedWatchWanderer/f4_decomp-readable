@@ -1153,7 +1153,7 @@ struct CombatMagicCaster
 void CombatObjectT_SaveGame_CombatFormObject();
 void CombatObjectT_Save_CombatFormObject(unsigned __int64, unsigned __int64);
 
-void CombatMagicCaster_SaveGame(CombatMagicCaster* apThis, unsigned __int64 auiArg1)
+void CombatMagicCaster_SaveGame(const CombatMagicCaster* apThis, unsigned __int64 auiArg1)
 {
 	CombatObjectT_SaveGame_CombatFormObject();
 	CombatObjectT_Save_CombatFormObject(auiArg1, apThis->spMagicItem);
@@ -1542,6 +1542,7 @@ CombatHandlePtrProxy<Actor> CombatMagicCaster::GetMagicTarget(
 
 // @f4 0x141054de0
 namespace ns_CombatMagicCaster_CheckTargetValid {
+class CombatController;
 struct CombatMagicCaster;
 struct Object2;
 struct Object3;
@@ -1638,6 +1639,7 @@ int CombatMagicCaster_CheckTargetValid(CombatMagicCaster* apArg1, void* apArg2)
 
 // @f4 0x141054e80
 namespace ns_CombatMagicCaster_CheckAlreadyCast_CombatController {
+class CombatController;
 struct ObjectRefPointer
 {
     TESObjectREFR* object;
@@ -2704,6 +2706,7 @@ bool CombatMagicCasterRestore::CheckStartCast(const CombatController* apCombatCo
 
 // @f4 0x1410562e0
 namespace ns_CombatMagicCasterRestore_NotifyStartCast {
+class CombatController;
 extern float AITimer_fTimer;
 
 struct Actor
@@ -2868,7 +2871,7 @@ struct CombatInventoryItemMagic {
     EffectItem* pEffect;
 };
 
-extern "C" void CombatMagicCasterRestore_Unequip(CombatController* self, CombatInventoryItemMagic* arg)
+extern "C" void CombatMagicCasterRestore_Unequip(const CombatController* self, const CombatInventoryItemMagic* arg)
 {
     void* rax = arg->pEffect;
     void* rdx = *reinterpret_cast<void**>(static_cast<uint8_t*>(rax) + 0x10);
@@ -3042,7 +3045,7 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterSummon_GetCategory(CombatMagicCasterSummon* apObject)
+int CombatMagicCasterSummon_GetCategory(const CombatMagicCasterSummon* apObject)
 {
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
@@ -3116,7 +3119,7 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterStagger_GetCategory(CombatMagicCasterStagger* apObject)
+int CombatMagicCasterStagger_GetCategory(const CombatMagicCasterStagger* apObject)
 {
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
@@ -3371,11 +3374,11 @@ struct CombatController {
 // The stagger reaction of a combat magic caster.  src: RTTI
 class CombatMagicCasterStagger {
 public:
-    void NotifyStopCast(CombatController* state);
+    void NotifyStopCast(const CombatController* state);
 };
 
 // Picks a random stagger strength and sends it with the fixed direction to the actor's graph.
-void CombatMagicCasterStagger::NotifyStopCast(CombatController* state) {
+void CombatMagicCasterStagger::NotifyStopCast(const CombatController* state) {
     float strength = BSRandom_Float(fCombatMagicStaggerRestrictTimeMin_uValue_str, fCombatMagicStaggerRestrictTimeMax_uValue_str);
     float values[2] = { AITimer_fTimer, strength };
     CombatBlackboard_Set_AITimer(state->pCombatBlackboard, &MagicStaggerRestrictionTimerKey, values);
@@ -3654,7 +3657,7 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterCloak_GetCategory(CombatMagicCasterCloak* apObject)
+int CombatMagicCasterCloak_GetCategory(const CombatMagicCasterCloak* apObject)
 {
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
@@ -3948,6 +3951,7 @@ bool CombatMagicCasterLight::CheckShouldEquip(const CombatController *apCombatCo
 
 // @f4 0x141057af0
 namespace ns_CombatMagicCasterLight_CheckStartCast {
+class CombatController;
 // The object these tests run on (nothing of its layout is read here).
 struct CombatMagicCasterLight
 {
@@ -4009,7 +4013,7 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterInvisibility_GetCategory(CombatMagicCasterInvisibility* apObject)
+int CombatMagicCasterInvisibility_GetCategory(const CombatMagicCasterInvisibility* apObject)
 {
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
@@ -4022,6 +4026,7 @@ int CombatMagicCasterInvisibility_GetCategory(CombatMagicCasterInvisibility* apO
 
 // @f4 0x141057d30
 namespace ns_CombatMagicCasterInvisibility_CheckStartCast {
+class CombatController;
 // The object these tests run on (nothing of its layout is read here).
 struct CombatMagicCasterInvisibility
 {
@@ -4075,7 +4080,7 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterChameleon_GetCategory(CombatMagicCasterChameleon* apObject)
+int CombatMagicCasterChameleon_GetCategory(const CombatMagicCasterChameleon* apObject)
 {
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
@@ -4088,6 +4093,7 @@ int CombatMagicCasterChameleon_GetCategory(CombatMagicCasterChameleon* apObject)
 
 // @f4 0x141057f10
 namespace ns_CombatMagicCasterChameleon_CheckStartCast {
+class CombatController;
 // The object these tests run on (nothing of its layout is read here).
 struct CombatMagicCasterChameleon
 {
@@ -4141,7 +4147,7 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterBoundItem_GetCategory(CombatMagicCasterBoundItem* apObject)
+int CombatMagicCasterBoundItem_GetCategory(const CombatMagicCasterBoundItem* apObject)
 {
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
@@ -4487,7 +4493,7 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterArmor_GetCategory(CombatMagicCasterArmor* apObject)
+int CombatMagicCasterArmor_GetCategory(const CombatMagicCasterArmor* apObject)
 {
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatMagicTacticalDuration_uValue_str > pNestedObject->field)
@@ -4682,6 +4688,7 @@ bool CombatMagicCasterArmor::CheckShouldEquip(
 
 // @f4 0x1410585d0
 namespace ns_CombatMagicCasterArmor_CheckStartCast {
+class CombatController;
 // The object these tests run on (nothing of its layout is read here).
 struct CombatMagicCasterArmor
 {
@@ -4936,6 +4943,7 @@ bool CombatMagicCasterTargetEffect::CheckShouldEquip(const CombatController *apC
 
 // @f4 0x141058a00
 namespace ns_CombatMagicCasterTargetEffect_CheckStartCast {
+class CombatController;
 class CombatMagicCasterTargetEffect
 {
 public:

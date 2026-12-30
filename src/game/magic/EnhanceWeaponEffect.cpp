@@ -1408,6 +1408,8 @@ EnhanceWeaponEffect* EnhanceWeaponEffect_scalar_deleting_dtor(EnhanceWeaponEffec
 
 // @f4 0x140d23940
 namespace ns_EnhanceWeaponEffect_CheckCast {
+class EffectItem;
+class MagicItem;
 // addr: 0x140d23940
 // src: PC_PDB_2019 0x140d23940
 // src: reasoned from the PDB name EnhanceWeaponEffect::CheckCast, field layout reasoned from use
@@ -1458,7 +1460,7 @@ const char* EnhanceWeaponEffect_GetNoWeaponString_address();
 extern unsigned int uiWeaponEnchantedReason;
 extern unsigned int uiNoWeaponReason;
 
-bool EnhanceWeaponEffect_CheckCast(MagicCaster* apCaster, void* apItem, void* apEffect, unsigned int& auiReason)
+bool EnhanceWeaponEffect_CheckCast(MagicCaster* apCaster, MagicItem* apItem, EffectItem* apEffect, unsigned int& auiReason)
 {
     if (apCaster)
     {
@@ -1764,6 +1766,7 @@ void EnhanceWeaponEffect::Finish()
 
 // @f4 0x140d23be0
 namespace ns_EnhanceWeaponEffect_FinishLoadGame {
+class BGSLoadFormBuffer;
 extern "C" bool EnhanceWeaponEffect_SetWeaponEnchantment(void* self);
 extern "C" void ActiveEffect_Dispel(void* self, bool flag);
 extern "C" void ActiveEffect_FinishLoadGame(void* self, void* arg);
@@ -1773,7 +1776,7 @@ struct EnhanceWeaponEffect {
     uint32_t uiFlags;
 };
 
-extern "C" void EnhanceWeaponEffect_FinishLoadGame(EnhanceWeaponEffect* self, void* arg)
+extern "C" void EnhanceWeaponEffect_FinishLoadGame(EnhanceWeaponEffect* self, BGSLoadFormBuffer* arg)
 {
     uint8_t v = static_cast<uint8_t>(self->uiFlags >> 0xf);
     uint8_t n = static_cast<uint8_t>(~v);
@@ -1904,7 +1907,7 @@ Object6* MagicTarget_GetTargetAsActor(void*);
 void Actor_SetCurrentWeaponEnchantment(int64_t, uint64_t, uint32_t);
 void Actor_SetSelectedSpell(int64_t, uint32_t, uint64_t);
 
-int EnhanceWeaponEffect_ProcessEvent(Object* apThis, ActorInventoryEvent* apEvent, void* apSource)
+int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& apEvent, void* apSource)
 {
     Object6* actor;
     Object4* sink;
@@ -1934,9 +1937,9 @@ int EnhanceWeaponEffect_ProcessEvent(Object* apThis, ActorInventoryEvent* apEven
         sameActorValue = false;
     }
 
-    if (apEvent->eEvent)
+    if (apEvent.eEvent)
     {
-        if (apEvent->eEvent != 2)
+        if (apEvent.eEvent != 2)
         {
             return 0;
         }
@@ -2164,11 +2167,12 @@ uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(EnhanceWeaponEffect* apArg1)
 
 // @f4 0x140d24080
 namespace ns_EnhanceWeaponEffect_Start {
+class EnhanceWeaponEffect;
 void ActiveEffect_Dispel(void*, bool);
 void ValueModifierEffect_Start(void*);
 uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(void*);
 
-void EnhanceWeaponEffect_Start(void* object)
+void EnhanceWeaponEffect_Start(EnhanceWeaponEffect* object)
 {
     if (EnhanceWeaponEffect_SetWeaponEnchantment(object) == 0) {
         ActiveEffect_Dispel(object, true);

@@ -226,6 +226,7 @@ void hkpRagdollLimitsData_getConstraintInfo(hkpRagdollLimitsData* apArg1, void* 
 
 // @f4 0x14192c9d0
 namespace ns_hkpRagdollLimitsData_getRuntimeInfo {
+class hkpRagdollLimitsData;
 struct RuntimeInfo;
 
 struct RuntimeInfo
@@ -235,7 +236,7 @@ struct RuntimeInfo
 };
 
 
-void hkpRagdollLimitsData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpRagdollLimitsData_getRuntimeInfo(const hkpRagdollLimitsData* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
     apArg3->m_numSolverResults = 3;
     apArg3->m_sizeOfExternalRuntime = 0x1c;

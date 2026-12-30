@@ -444,7 +444,7 @@ struct ImageSpaceEffect {
     unsigned int iNbOutput;
     bool bUseDynamicResolution;
 
-    void SetEffectCount(unsigned int aiCount);  // src: PDB 1.10.155
+    void SetEffectCount(int aiCount);  // src: PDB 1.10.155
 };
 
 void NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_SetSize(NiTPrimitiveArray<ImageSpaceEffect*>* pList, unsigned int aiCount);
@@ -453,7 +453,7 @@ void NiTArray_SetSize_ImageSpaceEffect(NiTPrimitiveArray<EffectInput*>* pList, u
 void NiTArray_int_NiTMallocInterface_int_SetSize(NiTPrimitiveArray<int*>* pList, unsigned int aiCount);
 
 // Resizes every per-pass array of this effect to the new pass count.
-void ImageSpaceEffect::SetEffectCount(unsigned int aiCount)
+void ImageSpaceEffect::SetEffectCount(int aiCount)
 {
     NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_SetSize(&pEffectList, aiCount);
     NiTArray_SetSize_ImageSpaceEffectParam(&pEffectParamList, aiCount);
@@ -464,6 +464,7 @@ void ImageSpaceEffect::SetEffectCount(unsigned int aiCount)
 
 // @f4 0x1428ce830
 namespace ns_ImageSpaceEffect_SetEffect {
+class ImageSpaceEffectParam;
 // Three parallel NiTArray-style pointer arrays (base, max size, size, effective size)
 // filled at the same index; the third slot gets a small 16-byte record holding an int.
 
@@ -517,7 +518,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-void ImageSpaceEffect_SetEffect(ImageSpaceEffect* owner, uint32_t index, Target* a, void* b, int value)
+void ImageSpaceEffect_SetEffect(ImageSpaceEffect* owner, uint32_t index, Target* a, ImageSpaceEffectParam* b, int value)
 {
     owner->pEffectList.SetAt(index, a);
     owner->pEffectParamList.SetAt(index, b);
@@ -536,6 +537,7 @@ void ImageSpaceEffect_SetEffect(ImageSpaceEffect* owner, uint32_t index, Target*
 
 // @f4 0x1428ce990
 namespace ns_ImageSpaceEffect_SetEffect_2 {
+class ImageSpaceEffectParam;
 // Three parallel NiTArray-style pointer arrays (base, max size, size, effective size)
 // filled at the same index; the third slot gets a small 16-byte record holding 2 ints.
 
@@ -589,7 +591,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-void ImageSpaceEffect_SetEffect_2(ImageSpaceEffect* owner, uint32_t index, Target* a, void* b, int aiOutput1, int aiOutput2)
+void ImageSpaceEffect_SetEffect_2(ImageSpaceEffect* owner, uint32_t index, Target* a, ImageSpaceEffectParam* b, int aiOutput1, int aiOutput2)
 {
     owner->pEffectList.SetAt(index, a);
     owner->pEffectParamList.SetAt(index, b);
@@ -609,6 +611,7 @@ void ImageSpaceEffect_SetEffect_2(ImageSpaceEffect* owner, uint32_t index, Targe
 
 // @f4 0x1428ceaf0
 namespace ns_ImageSpaceEffect_SetEffect_3 {
+class ImageSpaceEffectParam;
 // Three parallel NiTArray-style pointer arrays (base, max size, size, effective size)
 // filled at the same index; the third slot gets a small 16-byte record holding 3 ints.
 
@@ -662,7 +665,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-void ImageSpaceEffect_SetEffect_3(ImageSpaceEffect* owner, uint32_t index, Target* a, void* b, int aiOutput1, int aiOutput2, int aiOutput3)
+void ImageSpaceEffect_SetEffect_3(ImageSpaceEffect* owner, uint32_t index, Target* a, ImageSpaceEffectParam* b, int aiOutput1, int aiOutput2, int aiOutput3)
 {
     owner->pEffectList.SetAt(index, a);
     owner->pEffectParamList.SetAt(index, b);
@@ -683,6 +686,7 @@ void ImageSpaceEffect_SetEffect_3(ImageSpaceEffect* owner, uint32_t index, Targe
 
 // @f4 0x1428cec60
 namespace ns_ImageSpaceEffect_SetEffect_4 {
+class ImageSpaceEffectParam;
 // Three parallel NiTArray-style pointer arrays (base, max size, size, effective size)
 // filled at the same index; the third slot gets a small 16-byte record holding 4 ints.
 
@@ -736,7 +740,7 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
-void ImageSpaceEffect_SetEffect_4(ImageSpaceEffect* owner, uint32_t index, Target* a, void* b, int aiOutput1, int aiOutput2, int aiOutput3, int aiOutput4)
+void ImageSpaceEffect_SetEffect_4(ImageSpaceEffect* owner, uint32_t index, Target* a, ImageSpaceEffectParam* b, int aiOutput1, int aiOutput2, int aiOutput3, int aiOutput4)
 {
     owner->pEffectList.SetAt(index, a);
     owner->pEffectParamList.SetAt(index, b);
@@ -1203,18 +1207,19 @@ void ImageSpaceEffect::SetEffectInputs(int aiEffectIndex, int aiInput1, int aiIn
 
 // @f4 0x1428cf2d0
 namespace ns_ImageSpaceEffect_SetTexture {
+class ImageSpaceTexture;
 struct ImageSpaceEffect {
     uint8_t unk00[0x48];
     void** pTextures_m_pBase;
     uint16_t pTextures_m_usMaxSize;
     uint16_t pTextures_m_usSize;
     uint16_t pTextures_m_usESize;
-    void SetTexture(uint32_t index, void* object, uint32_t arg);
+    void SetTexture(uint32_t index, ImageSpaceTexture* object, uint32_t arg);
 };
 
 void ImageSpaceTexture_SetFilterMode(void* object, uint32_t index);
 
-void ImageSpaceEffect::SetTexture(uint32_t index, void* object, uint32_t arg)
+void ImageSpaceEffect::SetTexture(uint32_t index, ImageSpaceTexture* object, uint32_t arg)
 {
     uint16_t highWater = pTextures_m_usSize;
     if (index >= highWater) {

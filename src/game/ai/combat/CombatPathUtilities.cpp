@@ -927,6 +927,7 @@ CombatPath *CombatPathUtilities::CreatePath(
 
 // @f4 0x1411f84a0
 namespace ns_CombatPathUtilities_CreateStraightPath {
+class Actor;
 struct NiPoint3
 {
     float x;
@@ -952,7 +953,7 @@ struct CombatFlags
 void* TESObjectREFR_GetSpace(void*, void*, float, void*);
 void* CombatPathUtilities_CreateCombatPath_CombatPathRequestStraightPath(void*, void*, uint64_t, float);
 
-void* CombatPathUtilities_CreateStraightPath(void* apActor, NiPoint3* apDestination, float afRadius, CombatFlags aParameters)
+void* CombatPathUtilities_CreateStraightPath(Actor* apActor, NiPoint3* apDestination, float afRadius, CombatFlags aParameters)
 {
     Location location;
     void* space = TESObjectREFR_GetSpace(apActor, apDestination, afRadius, (void*)aParameters.value);
@@ -1412,6 +1413,7 @@ bool CombatPathUtilities_CalculateAlternatePathStartLocations(uint64_t apActor,i
 
 // @f4 0x1411f8bf0
 namespace ns_CombatPathUtilities_StartFollowingPath {
+class Actor;
 // src: PC_PDB_2019 0x1411f8bf0
 
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -1509,7 +1511,7 @@ void* CombatMantlePathController_ctor(void* memory, CombatCoverLocation* object)
 void CombatPath_AddPathController(void* holder, void* created);
 void CombatPath_Fail(void* holder);
 
-void CombatPathUtilities_StartFollowingPath(void* context, CombatPath* holder)
+void CombatPathUtilities_StartFollowingPath(Actor* context, CombatPath* holder)
 {
     if (CombatPathUtilities_GetChildPath(holder) != 0)
         return;
@@ -1697,12 +1699,13 @@ int Actor::CombatPathUtilities_GetCurrentSpeed()
 
 // @f4 0x1411f8f90
 namespace ns_CombatPathUtilities_GetDesiredSpeed {
+class Actor;
 extern "C" bool Actor_GetWantSprinting(void* self);
 extern "C" bool Actor_IsPathing(void* self);
 extern "C" bool Actor_GetCurrentPathingRequest(void* self, void** out);
 extern "C" int CombatPathUtilities_GetSpeed(float speed);
 
-extern "C" int CombatPathUtilities_GetDesiredSpeed(void* self)
+extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* self)
 {
     int result = 0;
     if (Actor_GetWantSprinting(self)) {
@@ -1884,11 +1887,11 @@ struct StoredValue {
 extern "C" Wrapper* Actor_QMovementControllerNPC(void* provider, CombatPathingSolution* dest);
 extern "C" void BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(CombatPathingSolution* dest, const StoredValue* value);
 
-bool CombatPathUtilities_GetCurrentPath(void* provider, CombatPathingSolution* dest)
+bool CombatPathUtilities_GetCurrentPath(void* provider, CombatPathingSolution& dest)
 {
     bool changed = false;
     Request* request = 0;
-    Wrapper* wrapper = Actor_QMovementControllerNPC(provider, dest);
+    Wrapper* wrapper = Actor_QMovementControllerNPC(provider, &dest);
     Item* item = wrapper->inner->unk18(&IMovementQueryPathFollowing_TypeString);
     if (item != 0 && item->unk38(&request))
     {
@@ -1899,8 +1902,8 @@ bool CombatPathUtilities_GetCurrentPath(void* provider, CombatPathingSolution* d
             _InterlockedIncrement(&stored.request->refCount);
         Request* held = stored.request;
         stored.value = value;
-        BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(dest, &stored);
-        dest->fPosition = value;
+        BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(&dest, &stored);
+        dest.fPosition = value;
         if (held && _InterlockedDecrement(&held->refCount) == 0) {
             Request* toRelease = stored.request;
             BSPathingSolution_dtor(toRelease);
@@ -2233,6 +2236,7 @@ extern "C" void CombatPathingSolution_LoadGame(CombatPathingSolution_LoadGame_St
 
 // @f4 0x1411fa240
 namespace ns_CombatApproachTargetPathController_LoadGame {
+class BGSLoadGameBuffer;
 void CombatPathController_LoadGame(void* self, void* stream) throw();
 void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void* stream, void* p) throw();
 void* BGSLoadGameBuffer_LoadDataEndian(void* stream, void* buf, uint32_t size, uint32_t align) throw();
@@ -2245,7 +2249,7 @@ struct CombatApproachTargetPathController
     virtual void DeleteThis();
     virtual void GetObjectType();
     virtual void SaveGame();
-    virtual void LoadGame(void* stream);
+    virtual void LoadGame(BGSLoadGameBuffer* stream);
 
     char pad8[0x10];
     char f18[4];
@@ -2258,7 +2262,7 @@ struct CombatApproachTargetPathController
     char f34[4];
 };
 
-void CombatApproachTargetPathController::LoadGame(void* stream)
+void CombatApproachTargetPathController::LoadGame(BGSLoadGameBuffer* stream)
 {
     CombatPathController_LoadGame(this, stream);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(stream, f18);
@@ -2536,9 +2540,11 @@ void PointRadius::CombatPathingGoalPolicyRetreat_SaveGame(ByteStream* stream) co
 
 // @f4 0x1411facd0
 namespace ns_CombatPathingGoalPolicyRetreat_LoadGame {
+class BGSLoadGameBuffer;
+class CombatPathingGoalPolicyRetreat;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* out, uint32_t size, uint32_t count);
 
-extern "C" void CombatPathingGoalPolicyRetreat_LoadGame(void* self, void* reader)
+extern "C" void CombatPathingGoalPolicyRetreat_LoadGame(CombatPathingGoalPolicyRetreat* self, BGSLoadGameBuffer* reader)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     BGSLoadGameBuffer_LoadDataEndian(reader, p + 8, 0xC, 4);
@@ -2811,6 +2817,7 @@ CombatPathingGoalPolicy::RESULT CombatPathingGoalPolicyFollow::IsGoal(const Comb
 
 // @f4 0x1411fbdf0
 namespace ns_CombatPathingTweener_ctor {
+class Actor;
 struct CombatPathingTweener;
 struct NiPoint3;
 struct Object3;
@@ -2852,7 +2859,7 @@ extern unsigned char NiRefObject_vftable[];
 extern unsigned char CombatPathingTweener_vftable[];
 Object3* Actor_GetActorHandle(void*, void*, NiPoint3*);
 
-void* CombatPathingTweener_ctor(CombatPathingTweener* apArg1, void* apArg2, NiPoint3* apArg3, float apArg4, float apArg5, float apArg6)
+void* CombatPathingTweener_ctor(CombatPathingTweener* apArg1, Actor* apArg2, NiPoint3* apArg3, float apArg4, float apArg5, float apArg6)
 {
     StackObj48 tmp;
     apArg1->m0 = NiRefObject_vftable;
@@ -3003,6 +3010,7 @@ void CombatPathingTweener::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 
 // @f4 0x1411fc1d0
 namespace ns_CombatPathingTweener_LoadGame {
+class BGSLoadGameBuffer;
 // CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>::LoadGame
 void CombatObjectT_LoadGame_CombatObject(void* apThis, void* apLoadGameBuffer);
 
@@ -3030,7 +3038,7 @@ struct CombatPathingTweener  // src: PDB 1.10.155
 
 // CombatPathingTweener::LoadGame  // src: PDB 1.10.155
 // Restores the tweener's state from a save-game buffer.
-void CombatPathingTweener_LoadGame(CombatPathingTweener* apThis, void* apLoadGameBuffer)
+void CombatPathingTweener_LoadGame(CombatPathingTweener* apThis, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(apThis, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &apThis->hActor);

@@ -409,10 +409,10 @@ struct AnimationStreamSaveGame {
     BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
-extern "C" bool AnimationStreamSaveGame_WriteImpl_uint(AnimationStreamSaveGame* self, uint32_t* value)
+extern "C" bool AnimationStreamSaveGame_WriteImpl_uint(AnimationStreamSaveGame* self, const unsigned int& value)
 {
     BGSSaveGameBuffer* c = self->apSaveGameBuffer;
-    uint32_t v = *value;
+    uint32_t v = value;
     uint32_t newSize = c->iBufferPosition + 4;
     if (newSize > c->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(c, newSize);
@@ -460,6 +460,7 @@ extern "C" bool AnimationStreamSaveGame_WriteImpl_int(AnimationStreamSaveGame* s
 
 // @f4 0x140f8fdd0
 namespace ns_AnimationStreamSaveGame_WriteImpl_ushort {
+class AnimationStreamSaveGame;
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Cls {
@@ -469,10 +470,10 @@ struct Cls {
     uint32_t size;
 };
 
-extern "C" bool AnimationStreamSaveGame_WriteImpl_ushort(void* self, uint16_t* value)
+extern "C" bool AnimationStreamSaveGame_WriteImpl_ushort(AnimationStreamSaveGame* self, const unsigned short& value)
 {
     Cls* arr = *reinterpret_cast<Cls**>(reinterpret_cast<uint8_t*>(self) + 8);
-    uint16_t val = *value;
+    uint16_t val = value;
     uint32_t newSize = arr->size + 2;
     if (newSize > arr->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(arr, newSize);
@@ -535,10 +536,10 @@ struct AnimationStreamSaveGame {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t needed);
 
 // Appends the byte to the owner's buffer.
-bool AnimationStreamSaveGame_WriteImpl_uchar(AnimationStreamSaveGame* self, const uint8_t* value)
+bool AnimationStreamSaveGame_WriteImpl_uchar(AnimationStreamSaveGame* self, const unsigned char& value)
 {
     BGSSaveGameBuffer* buffer = self->buffer;
-    uint8_t byte = *value;
+    uint8_t byte = value;
 
     uint32_t needed = buffer->iBufferPosition + 1;
     if (needed > buffer->iBufferSize)
@@ -596,10 +597,10 @@ struct AnimationStreamSaveGame {
 
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, uint32_t);
 
-bool AnimationStreamSaveGame_WriteImpl_float(AnimationStreamSaveGame* stream, const float* sample)
+bool AnimationStreamSaveGame_WriteImpl_float(AnimationStreamSaveGame* stream, const float& sample)
 {
     BGSSaveGameBuffer* buffer = stream->apSaveGameBuffer;
-    const float value = *sample;
+    const float value = sample;
     const uint32_t next = buffer->iBufferPosition + sizeof(value);
     if (next > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, next);

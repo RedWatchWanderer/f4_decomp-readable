@@ -319,23 +319,23 @@ public:
     virtual void unk20(uint32_t value);
 };
 
-void VelocityObstacle_Polygon_Write(Polygon* shape, BSPathingStreamWrite* stream)
+void VelocityObstacle_Polygon_Write(Polygon* shape, BSPathingStreamWrite& stream)
 {
-    stream->unk08(shape->f00);
-    stream->unk08(shape->f04);
-    stream->unk08(shape->f08);
-    stream->unk08(shape->f0c);
-    stream->unk08(shape->f10);
-    stream->unk08(shape->f14);
-    stream->unk20(shape->count);
+    stream.unk08(shape->f00);
+    stream.unk08(shape->f04);
+    stream.unk08(shape->f08);
+    stream.unk08(shape->f0c);
+    stream.unk08(shape->f10);
+    stream.unk08(shape->f14);
+    stream.unk20(shape->count);
 
     for (uint32_t i = 0; i < shape->count; ++i) {
         Object_1425638f0* points = shape->inlinePoints;
         if ((shape->flags & 0x80000000) == 0)
             points = shape->points;
-        stream->unk08(points[i].x);
-        stream->unk08(points[i].y);
-        stream->unk08(points[i].z);
+        stream.unk08(points[i].x);
+        stream.unk08(points[i].y);
+        stream.unk08(points[i].z);
     }
 }
 }   // namespace ns_VelocityObstacle_Polygon_Write
@@ -703,10 +703,10 @@ struct BSPathingStreamWrite {
 
 // Runs VelocityObstacle_Polygon_Write for the object and the target, then hands the object's 32-bit value at +0xA0 to the target's
 // fifth virtual function.
-void VelocityObstacle_ObstaclePolygon_Write(char* object, BSPathingStreamWrite* target)
+void VelocityObstacle_ObstaclePolygon_Write(char* object, BSPathingStreamWrite& target)
 {
-    VelocityObstacle_Polygon_Write(object, target);
-    target->Apply(*reinterpret_cast<uint32_t*>(object + 0xA0));
+    VelocityObstacle_Polygon_Write(object, &target);
+    target.Apply(*reinterpret_cast<uint32_t*>(object + 0xA0));
 }
 }   // namespace ns_VelocityObstacle_ObstaclePolygon_Write
 
@@ -765,14 +765,14 @@ struct Localm18
 
 void BSNavmeshMath_RaySphereIntersection(float, void*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void VelocityObstacle_Utilities_RaySphereIntersection(NiPoint3* apThis, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
+void VelocityObstacle_Utilities_RaySphereIntersection(const NiPoint3& apThis, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
 {
 	Localm18 kLocalm18;
-	float v0 = apArg1->f4 - apThis->f4;
-	kLocalm18.f0 = apArg1->f0 - apThis->f0;
+	float v0 = apArg1->f4 - apThis.f4;
+	kLocalm18.f0 = apArg1->f0 - apThis.f0;
 	float v1 = apArg1->f8;
 	kLocalm18.f4 = v0;
-	float v2 = v1 - apThis->z;
+	float v2 = v1 - apThis.z;
 	kLocalm18.f8 = v2;
 	BSNavmeshMath_RaySphereIntersection(v2, &kLocalm18, auiArg2, auiArg3, auiArg4, auiArg5);
 }
@@ -797,9 +797,9 @@ struct MovingSphere
 
 void* BSNavmeshMath_RaySphereIntersection(NiPoint3* origin, NiPoint3* offset, MovingSphere* shape, float radius, void* e, void* f);
 
-void* VelocityObstacle_Utilities_RayMovingSphereIntersection(NiPoint3* origin, NiPoint3* point, MovingSphere* shape, void* e, void* f)
+void* VelocityObstacle_Utilities_RayMovingSphereIntersection(NiPoint3* origin, const NiPoint3& point, MovingSphere* shape, void* e, void* f)
 {
-    NiPoint3 offset = *point - shape->center - *origin;
+    NiPoint3 offset = point - shape->center - *origin;
     return BSNavmeshMath_RaySphereIntersection(origin, &offset, shape, shape->radius, e, f);
 }
 }   // namespace ns_VelocityObstacle_Utilities_RayMovingSphereIntersection

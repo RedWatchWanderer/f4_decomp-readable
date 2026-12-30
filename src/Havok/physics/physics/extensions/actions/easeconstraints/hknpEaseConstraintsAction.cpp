@@ -234,9 +234,9 @@ void* hkErrStream_ctor(void*, void*, int);
 void hkErrStream_dtor(void*);
 void* hkOstream_operator_shl_char_2(void*, const char*);
 
-int hknpEaseConstraintsAction_partiallyRestoreConstraint(hknpConstraint* apArg1, float* apArg2, float apArg3)
+int hknpEaseConstraintsAction_partiallyRestoreConstraint(const hknpConstraint& apArg1, float* apArg2, float apArg3)
 {
-    Object* constraint = apArg1->m_data;
+    Object* constraint = apArg1.m_data;
     Object3* vtable = (Object3*)*(void**)constraint;
     int type = ((int (*)(Object*))*(void**)((uint8_t*)vtable + 0x20))(constraint);
     if (type != 2)

@@ -49,11 +49,11 @@ extern "C" __declspec(dllimport) ISteamUserStats* __cdecl SteamUserStats();
 // The Steam side of the awards system.  src: RTTI (the class owning this virtual function)
 class BSSteamAwardsSystemUtility {
 public:
-    void DoClearAward(uint32_t award);
+    void DoClearAward(int award);
 };
 
 // Clears the Steam achievement that belongs to the award number and, when that worked, stores the change.
-void BSSteamAwardsSystemUtility::DoClearAward(uint32_t award)
+void BSSteamAwardsSystemUtility::DoClearAward(int award)
 {
     if (SteamUserStats()) {
         char name[32];

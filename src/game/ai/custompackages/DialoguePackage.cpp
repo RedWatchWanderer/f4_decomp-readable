@@ -363,7 +363,7 @@ struct DialoguePackage
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const ReferenceHandle* handle, Actor** reference);
 
-bool DialoguePackage_IsPackageOwner(const DialoguePackage* owner, const Actor* candidate)
+bool DialoguePackage_IsPackageOwner(DialoguePackage* owner, Actor* candidate)
 {
     Actor* resolved = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&owner->target, &resolved);
@@ -394,7 +394,7 @@ struct DialoguePackage
     int hTargetActor_iBits; // +0xd4
     uint8_t padd8[0xc];
     unsigned char bSceneGenerated; // +0xe4
-    void SetSceneGenerated(unsigned char abFlag);
+    void SetSceneGenerated(bool abFlag);
 };
 
 struct Object2
@@ -689,7 +689,7 @@ void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSPro
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void*, void*);
 void* Actor_StopMoving(void*, float);
 
-void DialoguePackage::SetSceneGenerated(unsigned char abFlag)
+void DialoguePackage::SetSceneGenerated(bool abFlag)
 {
     Object2* tmp;
     Object3* tmp2;

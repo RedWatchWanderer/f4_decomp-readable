@@ -361,7 +361,7 @@ struct ActorState {
 };
 
 // src: reasoned — flag bit 8 of the dword at 0x8
-bool ActorState_DoGetSprinting(ActorState* self)
+bool ActorState_DoGetSprinting(const ActorState* self)
 {
     if ((self->value >> 8) & 1)
         return true;

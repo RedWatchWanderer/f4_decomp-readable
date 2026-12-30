@@ -229,15 +229,15 @@ struct PathingRequestFlyHover  // src: PDB 1.10.155
     void* ProspectiveGoalsA;
 };
 
-void PathingRequestFlyHover_Read(PathingRequestFlyHover* self, BSPathingStreamRead* arStream)
+void PathingRequestFlyHover_Read(PathingRequestFlyHover* self, BSPathingStreamRead& arStream)
 {
     float* px = &self->HoverX;
     void* goals = &self->ProspectiveGoalsA;
-    PathingRequestFly_Read(self, arStream);
-    arStream->DoRead_2(px);
-    arStream->DoRead_2(px + 1);
-    arStream->DoRead_2(px + 2);
-    BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read(arStream, goals);
+    PathingRequestFly_Read(self, &arStream);
+    arStream.DoRead_2(px);
+    arStream.DoRead_2(px + 1);
+    arStream.DoRead_2(px + 2);
+    BSPathingStream_Trait_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Read(&arStream, goals);
 }
 }   // namespace ns_PathingRequestFlyHover_Read
 

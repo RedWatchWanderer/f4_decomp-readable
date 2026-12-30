@@ -74,7 +74,7 @@ public:
     BGSPerk* pParent;     // 0x28
 };
 
-BGSPerkEntry* BGSPerkEntry_CreatePerkEntryOfType(uint32_t a_type, void* a_arg)
+BGSPerkEntry* BGSPerkEntry_CreatePerkEntryOfType(uint32_t a_type, BGSPerk* a_arg)
 {
     BGSPerkEntry* entry = 0;
     switch (a_type)

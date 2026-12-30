@@ -288,7 +288,7 @@ struct BGSCompoundSoundDef {
 //
 // The callee writes the value through the pointer pair: the pointer lives in
 // the rdx home slot and points at the float in the rcx home slot.
-float BGSCompoundSoundDef_DoGetMaxAudibleDistance(BGSCompoundSoundDef* self)
+float BGSCompoundSoundDef_DoGetMaxAudibleDistance(const BGSCompoundSoundDef* self)
 {
     float fValue = 0.0f;
     float* pValue = &fValue;
@@ -672,6 +672,7 @@ bool BGSCompoundSoundDef_DoGetMultiResolves()
 
 // @f4 0x1402ce6b0
 namespace ns_BGSCompoundSoundDef_DoHasChildForm {
+class TESForm;
 struct Request {
     void* name;
     uint32_t value;

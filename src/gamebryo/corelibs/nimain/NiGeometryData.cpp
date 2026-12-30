@@ -514,7 +514,7 @@ struct NiGeometryData {
     void* VertexA;
 };
 
-extern "C" void NiGeometryData_CreateVertices(NiGeometryData* self, uint8_t flag)
+extern "C" void NiGeometryData_CreateVertices(NiGeometryData* self, bool flag)
 {
     if (self->VertexA == nullptr) {
         uint32_t size = static_cast<uint32_t>(self->m_usVertices) * 12;
@@ -548,7 +548,7 @@ struct NiGeometryData {
     void* NormalA;
 };
 
-extern "C" void NiGeometryData_CreateNormals(NiGeometryData* self, uint8_t clear)
+extern "C" void NiGeometryData_CreateNormals(NiGeometryData* self, bool clear)
 {
     uint32_t stride = 1;
     if ((self->m_usDataFlags & 0xf000U) != 0) {
@@ -1177,12 +1177,13 @@ extern "C" void NiGeometryData_IndexSort(NiGeometryData* self, void** out1, void
 
 // @f4 0x141baf750
 namespace ns_NiGeometryData_VertexCompare {
+class NiGeometryData;
 struct NiPoint3 { float x, y, z; };
 struct NiColorA { float r, g, b, a; };
 struct NiPoint2 { float x, y; };
 
 // src: PC_PDB_2019 0x141baf750
-int NiGeometryData_VertexCompare(void* self, uint16_t v0, uint16_t v1,
+int NiGeometryData_VertexCompare(const NiGeometryData* self, uint16_t v0, uint16_t v1,
                   const NiPoint3* apVertices, const NiPoint3* apNormals,
                   const NiColorA* apColors, const NiPoint2* apTextures)
 {
@@ -1419,6 +1420,7 @@ void NiGeometryData_DeallocateTextures(Obj* self)
 
 // @f4 0x141bafde0
 namespace ns_NiGeometryData_IndexQSort {
+class NiGeometryData;
 int NiGeometryData_VertexCompare(void* owner, uint16_t first, uint16_t second, const float* positions, const float* normals, const float* tangents, const float* coords);
 int NiGeometryData_ChoosePivot(void* owner, uint16_t* items, int left, int right, const float* positions, const float* normals, const float* tangents, const float* coords);
 
@@ -1727,7 +1729,7 @@ struct NiGeometryData {
     uint16_t m_usVertices;
 };
 
-unsigned int NiGeometryData_GetActiveVertexCount(NiGeometryData* self) {
+unsigned int NiGeometryData_GetActiveVertexCount(const NiGeometryData* self) {
     return self->m_usVertices;
 }
 }   // namespace ns_NiGeometryData_GetActiveVertexCount
@@ -1749,10 +1751,10 @@ struct NiGeometryData {
     uint64_t VBLock;
     uint64_t unk58;
     NiAdditionalGeometryData* m_spAdditionalGeomData;
-    void* GetAdditionalGeometryData();
+    NiAdditionalGeometryData* GetAdditionalGeometryData();
 };
 
-void* NiGeometryData::GetAdditionalGeometryData() {
+NiAdditionalGeometryData* NiGeometryData::GetAdditionalGeometryData() {
     return m_spAdditionalGeomData;
 }
 }   // namespace ns_NiGeometryData_GetAdditionalGeometryData
@@ -2021,9 +2023,9 @@ struct NiStream
 };
 
 // Enqueues a run of count double-word records.  src: reasoned name
-void NiPoint2_LoadBinary_uint(NiStream* self, uint32_t uiFlags, uint32_t uiCount)
+void NiPoint2_LoadBinary_uint(NiStream& self, uint32_t uiFlags, uint32_t uiCount)
 {
-    NiBinaryStream* pTarget = self->m_pkIstr;
+    NiBinaryStream* pTarget = self.m_pkIstr;
     uint64_t uiBytes = (uint64_t)(uiCount * 2) * sizeof(uint32_t);
     uint64_t uiWritten =
         ((uint64_t (__fastcall*)(NiBinaryStream*, uint32_t, uint64_t))pTarget->m_pVtable[5])(
@@ -2052,9 +2054,9 @@ struct NiStream
     NiBinaryStream* m_pkIstr;
 };
 
-void NiPoint3_LoadBinary_uint(NiStream* object, uint64_t context, uint32_t count)
+void NiPoint3_LoadBinary_uint(NiStream& object, uint64_t context, uint32_t count)
 {
-    NiBinaryStream* child = object->m_pkIstr;
+    NiBinaryStream* child = object.m_pkIstr;
     child->m_uiAbsoluteCurrentPos += child->DoRead(context, (uint64_t)(count * 3) * 4);
 }
 }   // namespace ns_NiPoint3_LoadBinary_uint

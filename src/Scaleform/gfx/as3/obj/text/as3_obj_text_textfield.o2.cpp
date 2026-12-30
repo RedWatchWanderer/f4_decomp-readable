@@ -40,7 +40,7 @@ struct Object3
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet(Object* apArg1, void* apArg2, unsigned char apArg3)
+void* Scaleform_GFx_AS3_Instances_fl_text_TextField_embedFontsSet(Object* apArg1, void* apArg2, bool apArg3)
 {
     if (apArg3 != 0)
     {
@@ -126,7 +126,7 @@ extern int Scaleform_GFx_StaticTextSnapshotData_FindTextA(StaticTextSnapshotData
                          bool caseSensitive);
 
 // Scaleform::GFx::AS3::Instances::fl_text::TextSnapshot::findText  // src: PDB 1.10.155
-void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_findText(TextSnapshot* self, int* result, int beginIndex, const ASString* textToFind, bool caseSensitive)
+void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_findText(TextSnapshot* self, int* result, long beginIndex, const ASString* textToFind, bool caseSensitive)
 {
     String query;
     Scaleform_String_ctor_uint64(&query, textToFind->pNode->pData, textToFind->pNode->Size);
@@ -456,7 +456,7 @@ struct Inner
 
 struct TextField
 {
-    void Scaleform_GFx_AS3_Instances_fl_text_TextField_getFirstCharInParagraph(int* result, int index);
+    void Scaleform_GFx_AS3_Instances_fl_text_TextField_getFirstCharInParagraph(int* result, long index);
 
     char pad0[0x60];
     Inner* inner;     // 0x60
@@ -464,7 +464,7 @@ struct TextField
 
 int64_t Scaleform_Render_Text_DocView_GetFirstCharInParagraph(void* lookup, int index);
 
-void TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_getFirstCharInParagraph(int* result, int index)
+void TextField::Scaleform_GFx_AS3_Instances_fl_text_TextField_getFirstCharInParagraph(int* result, long index)
 {
     if (index < 0) { *result = -1; return; }
     void* lookup = inner->lookup;
@@ -634,7 +634,7 @@ struct TextSnapshot
 
 // Applies the requested count and stores the result.
 // src: reasoned name
-void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getSelected(TextSnapshot* self, bool* result, int beginIndex, int endIndex)
+void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getSelected(TextSnapshot* self, bool* result, long beginIndex, long endIndex)
 {
     int count = (endIndex > beginIndex) ? endIndex : (beginIndex + 1);
     *result = Scaleform_GFx_StaticTextSnapshotData_IsSelected((char*)self + 0x40, beginIndex, count);
@@ -799,7 +799,7 @@ void Scaleform_GFx_StaticTextSnapshotData_GetSubString(void* arg, LocalState* st
 RefObject* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void* arg1, void* arg2, uint64_t arg3);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefObj*);
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText(TextSnapshot* context, RefObject** slot, int index1, int index2, uint8_t flag)
+void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText(TextSnapshot* context, RefObject** slot, long index1, long index2, bool flag)
 {
     int adjusted = index2 > index1 ? index2 : index1 + 1;
 
@@ -1499,7 +1499,7 @@ struct Object3
 };
 
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsSet(TextField* apArg1, void* apArg2, int apArg3)
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_maxCharsSet(TextField* apArg1, void* apArg2, long apArg3)
 {
     if (apArg3 >= 0)
     {
@@ -1589,7 +1589,7 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledSet(TextField* apArg1, void* apArg2, unsigned char apArg3)
+void* Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledSet(TextField* apArg1, void* apArg2, bool apArg3)
 {
     if (apArg3 != 0)
     {
@@ -2074,7 +2074,7 @@ void Scaleform_Render_Text_DocView_SetHScrollOffset(void* timeline, __int64 tick
 void Scaleform_GFx_TextField_SetDirtyFlag(Movie* movie);
 
 // Seeks the movie to the given frame (negative clamps to 0; 20 ticks per frame) and refreshes it.
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHSet(TextField* player, void* unused, int frame)
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_scrollHSet(TextField* player, void* unused, long frame)
 {
     Movie* movie = player->movie;
     if (frame < 0)
@@ -2277,7 +2277,7 @@ class StaticTextSnapshotData { public: void SetSelected(uint64_t, uint64_t, bool
 }}
 struct SnapshotBinding { unsigned char unknown[0x40]; Scaleform::GFx::StaticTextSnapshotData snapshot; };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelected(const SnapshotBinding* self, void*, int start, int end, bool selected)
+void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_setSelected(const SnapshotBinding* self, void*, long start, long end, bool selected)
 {
     if (end <= start) end = start + 1;
     self->snapshot.SetSelected(start, end, selected);
@@ -2289,7 +2289,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection {
 namespace Scaleform { namespace GFx { class TextField { public: void SetSelection(int64_t, int64_t); }; }}
 struct Record { unsigned char unknown[0x60]; Scaleform::GFx::TextField* field; };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection(Record* self, void*, int start, int end)
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_setSelection(Record* self, void*, long start, long end)
 {
     self->field->SetSelection(start, end);
 }

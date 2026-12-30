@@ -681,10 +681,10 @@ struct TESActorBaseData {
     uint64_t pDeathItem;
     uint64_t pVoiceType;
     TESForm* pBaseTemplateForm;
-    void* QBaseTemplateForm();
+    TESForm* QBaseTemplateForm();
 };
 
-void* TESActorBaseData::QBaseTemplateForm() {
+TESForm* TESActorBaseData::QBaseTemplateForm() {
     return pBaseTemplateForm;
 }
 }   // namespace ns_TESActorBaseData_QBaseTemplateForm
@@ -733,10 +733,10 @@ struct TESActorBaseData {
     uint64_t pDeathItem;
     uint64_t pVoiceType;
     void* pBaseTemplateForm;
-    void SetBaseTemplateForm(void* value);
+    void SetBaseTemplateForm(TESForm* value);
 };
 
-void TESActorBaseData::SetBaseTemplateForm(void* value) {
+void TESActorBaseData::SetBaseTemplateForm(TESForm* value) {
     pBaseTemplateForm = value;
 }
 }   // namespace ns_TESActorBaseData_SetBaseTemplateForm
@@ -1689,10 +1689,10 @@ struct TESActorBaseData // src: reasoned
         return empty() ? nullptr : ( FactionsA_pBuffer + FactionsA_iSize );
     }
 
-    uint8_t TESActorBaseData_GetFactionRank( TESFaction* target, bool filterFlag ) const;
+    uint8_t TESActorBaseData_GetFactionRank( const TESFaction* target, bool filterFlag ) const;
 };
 
-uint8_t TESActorBaseData::TESActorBaseData_GetFactionRank( TESFaction* target, bool filterFlag ) const
+uint8_t TESActorBaseData::TESActorBaseData_GetFactionRank( const TESFaction* target, bool filterFlag ) const
 {
     ObjectByteEntry* it = begin();
     ObjectByteEntry* last = end();
@@ -1809,11 +1809,11 @@ struct TESActorBaseData {
     uint64_t unk10;   // 0x10
     uint32_t unk18;   // 0x18
     uint32_t iChangeFlags;   // 0x1c
-    void RemoveChangeFlags(uint32_t mask);
+    void RemoveChangeFlags(int mask);
 };
 
 // Clears the given flag bits.
-void TESActorBaseData::RemoveChangeFlags(uint32_t mask)
+void TESActorBaseData::RemoveChangeFlags(int mask)
 {
     iChangeFlags &= ~mask;
 }

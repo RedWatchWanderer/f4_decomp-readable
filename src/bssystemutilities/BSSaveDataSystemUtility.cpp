@@ -400,7 +400,7 @@ struct BSSaveDataSystemUtility {
     void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_AutoLoadData(BSSaveDataSystemUtility* self, void* value) {
+void BSSaveDataSystemUtility_AutoLoadData(BSSaveDataSystemUtility* self, BSSaveDataSystemUtilityFile* value) {
     self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_AutoLoadData
@@ -416,7 +416,7 @@ struct BSSaveDataSystemUtility {
     void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_AutoSaveData(BSSaveDataSystemUtility* self, void* value) {
+void BSSaveDataSystemUtility_AutoSaveData(BSSaveDataSystemUtility* self, BSSaveDataSystemUtilityFile* value) {
     self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_AutoSaveData
@@ -508,7 +508,7 @@ struct BSSaveDataSystemUtility {
     void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_LoadData(BSSaveDataSystemUtility* self, void* value) {
+void BSSaveDataSystemUtility_LoadData(BSSaveDataSystemUtility* self, BSSaveDataSystemUtilityFile* value) {
     self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_LoadData
@@ -524,7 +524,7 @@ struct BSSaveDataSystemUtility {
     void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_LoadUserData(BSSaveDataSystemUtility* self, void* value) {
+void BSSaveDataSystemUtility_LoadUserData(BSSaveDataSystemUtility* self, BSSaveDataSystemUtilityFile* value) {
     self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_LoadUserData
@@ -540,7 +540,7 @@ struct BSSaveDataSystemUtility {
     void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_QuickLoadData(BSSaveDataSystemUtility* self, void* value) {
+void BSSaveDataSystemUtility_QuickLoadData(BSSaveDataSystemUtility* self, BSSaveDataSystemUtilityFile* value) {
     self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_QuickLoadData
@@ -556,7 +556,7 @@ struct BSSaveDataSystemUtility {
     void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_QuickSaveData(BSSaveDataSystemUtility* self, void* value) {
+void BSSaveDataSystemUtility_QuickSaveData(BSSaveDataSystemUtility* self, BSSaveDataSystemUtilityFile* value) {
     self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_QuickSaveData
@@ -572,7 +572,7 @@ struct BSSaveDataSystemUtility {
     void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_SaveData(BSSaveDataSystemUtility* self, void* value) {
+void BSSaveDataSystemUtility_SaveData(BSSaveDataSystemUtility* self, BSSaveDataSystemUtilityFile* value) {
     self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_SaveData
@@ -588,7 +588,7 @@ struct BSSaveDataSystemUtility {
     void* pSaveDataFile;
 };
 
-void BSSaveDataSystemUtility_SaveUserData(BSSaveDataSystemUtility* self, void* value) {
+void BSSaveDataSystemUtility_SaveUserData(BSSaveDataSystemUtility* self, BSSaveDataSystemUtilityFile* value) {
     self->pSaveDataFile = value;
 }
 }   // namespace ns_BSSaveDataSystemUtility_SaveUserData

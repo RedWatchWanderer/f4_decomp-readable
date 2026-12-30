@@ -1014,12 +1014,13 @@ void BGSLoadGameSubBuffer::DeleteBuffer()
 
 // @f4 0x1400d9500
 namespace ns_BGSSaveLoadBuffer_DeleteBuffer {
+class BGSSaveLoadBuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BGSSaveLoadBuffer_DeleteBuffer(void* apArg1)
+void BGSSaveLoadBuffer_DeleteBuffer(BGSSaveLoadBuffer* apArg1)
 {
     void* lValue = *(void**)apArg1;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2496,9 +2497,11 @@ int BSSimpleList_TESObjectREFR_ItemsInList(ListEntry* entry)
 
 // @f4 0x1400da980
 namespace ns_BGSLoadGameBuffer_LoadData_NiColorA {
+class BGSLoadGameBuffer;
+class NiColorA;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, void*, int);
 
-void BGSLoadGameBuffer_LoadData_NiColorA(void* apArg1, void* apArg2, void* apArg3)
+void BGSLoadGameBuffer_LoadData_NiColorA(BGSLoadGameBuffer* apArg1, NiColorA* apArg2, void* apArg3)
 {
     BGSLoadGameBuffer_LoadDataEndian(apArg1, apArg2, apArg3, 4);
 }
@@ -2506,9 +2509,10 @@ void BGSLoadGameBuffer_LoadData_NiColorA(void* apArg1, void* apArg2, void* apArg
 
 // @f4 0x1400da990
 namespace ns_BGSLoadGameBuffer_LoadData_int64 {
+class BGSLoadGameBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, void*, int);
 
-void BGSLoadGameBuffer_LoadData_int64(void* apArg1, void* apArg2, void* apArg3)
+void BGSLoadGameBuffer_LoadData_int64(BGSLoadGameBuffer* apArg1, void* apArg2, void* apArg3)
 {
     BGSLoadGameBuffer_LoadDataEndian(apArg1, apArg2, apArg3, 8);
 }
@@ -2516,9 +2520,10 @@ void BGSLoadGameBuffer_LoadData_int64(void* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x1400da9a0
 namespace ns_BGSLoadGameBuffer_LoadData_uint64 {
+class BGSLoadGameBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, void*, int);
 
-void BGSLoadGameBuffer_LoadData_uint64(void* apArg1, void* apArg2, void* apArg3)
+void BGSLoadGameBuffer_LoadData_uint64(BGSLoadGameBuffer* apArg1, void* apArg2, void* apArg3)
 {
     BGSLoadGameBuffer_LoadDataEndian(apArg1, apArg2, apArg3, 8);
 }
@@ -4208,6 +4213,7 @@ void BSTObjectArena<BSTTupleBSTTupleBSFixedStringBoolSubgraphIdentifierItem, BST
 
 // @f4 0x1400dc640
 namespace ns_BGSSaveGameBuffer_SaveData_NiColorA {
+class NiColorA;
 // addr: 0x1400dc640
 // src: reasoned name -- save buffer raw write of a 16 byte block
 
@@ -4596,7 +4602,7 @@ struct BSPathingSplineKey
 
 void BSPathingSpline_SetKeys_NiPoint3(unsigned __int64, BSPathingSplineKey*, void*, Arg2*, void*, unsigned char);
 
-void BSPathingSpline_SetKeys_BSPathingSplineKey(unsigned __int64 auiArg0, BSPathingSplineKey* apArg1, Arg2* apArg2, unsigned char auiArg3)
+void BSPathingSpline_SetKeys_BSPathingSplineKey(unsigned __int64 auiArg0, BSPathingSplineKey* apArg1, Arg2* apArg2, bool auiArg3)
 {
 	BSPathingSpline_SetKeys_NiPoint3(auiArg0, apArg1, &apArg1->Tangent, apArg2, &apArg2->kc, (unsigned char)auiArg3);
 }

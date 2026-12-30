@@ -75,12 +75,12 @@ struct NiPSysSphericalCollider
 
 void NiPSysCollider_LoadBinary(NiPSysSphericalCollider* self, NiStream* stream);
 
-void NiPSysSphericalCollider_LoadBinary(NiPSysSphericalCollider* self, NiStream* stream)
+void NiPSysSphericalCollider_LoadBinary(NiPSysSphericalCollider* self, NiStream& stream)
 {
-	NiPSysCollider_LoadBinary(self, stream);
-	NiStream_ReadLinkID(stream);
-	if (stream->fileVersion >= 0x0A000113)
-		StreamRead(stream, &self->radius, 4);
+	NiPSysCollider_LoadBinary(self, &stream);
+	NiStream_ReadLinkID(&stream);
+	if (stream.fileVersion >= 0x0A000113)
+		StreamRead(&stream, &self->radius, 4);
 }
 }   // namespace ns_NiPSysSphericalCollider_LoadBinary
 
@@ -626,15 +626,15 @@ struct NiPSysSphericalCollider {
     NiObject* m_pkColliderObj;   // +0x40
 };
 
-void NiPSysSphericalCollider_ProcessClone(NiPSysSphericalCollider* self, NiCloningProcess* cloning)
+void NiPSysSphericalCollider_ProcessClone(NiPSysSphericalCollider* self, NiCloningProcess& cloning)
 {
-    NiPSysCollider_ProcessClone((NiObject*)self, cloning);
+    NiPSysCollider_ProcessClone((NiObject*)self, &cloning);
     NiObject* clone = 0;
-    cloning->cloneMap.Lookup((NiObject*)self, clone);
+    cloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysSphericalCollider* dest = (NiPSysSphericalCollider*)clone;
     if (self->m_pkColliderObj) {
         NiObject* fieldClone;
-        bool cloned = cloning->cloneMap.Lookup(self->m_pkColliderObj, fieldClone);
+        bool cloned = cloning.cloneMap.Lookup(self->m_pkColliderObj, fieldClone);
         dest->m_pkColliderObj = cloned ? fieldClone : self->m_pkColliderObj;
     }
 }

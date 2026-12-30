@@ -284,7 +284,7 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_Allocate(uint64_t, uint32_t, uint64_t, uint8_t);
 
-bool BSTAlignedHeapArrayAllocatorBase_Allocate(int64_t *self,uint8_t aucAlignment,uint32_t aiMinNewSize,int aiElemSize)
+bool BSTAlignedHeapArrayAllocatorBase_Allocate(int64_t *self,uint8_t aucAlignment,uint32_t aiMinNewSize,unsigned int aiElemSize)
 
 {
   int64_t allocate;
@@ -431,7 +431,7 @@ extern "C" BSTAlignedScrapArrayAllocatorBase* BSTAlignedScrapArrayAllocatorBase_
 namespace ns_BSTAlignedScrapArrayAllocatorBase_Allocate {
 uint64_t ScrapHeap_Allocate(uint64_t, uint64_t, uint64_t);
 
-bool BSTAlignedScrapArrayAllocatorBase_Allocate(uint64_t *self,uint8_t aucAlignment,uint32_t aiMinNewSize,int aiElemSize)
+bool BSTAlignedScrapArrayAllocatorBase_Allocate(uint64_t *self,uint8_t aucAlignment,uint32_t aiMinNewSize,unsigned int aiElemSize)
 
 {
 

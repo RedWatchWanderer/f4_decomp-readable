@@ -19,7 +19,7 @@ struct hkbSymbolLinker
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(uint8_t* field, uint8_t value, uint32_t count);
 void hkbSymbolLinker_addSymbols_char(hkbSymbolLinker* object, void* source, uint32_t count);
 
-hkbSymbolLinker* hkbSymbolLinker_ctor_char(hkbSymbolLinker* object, void* source, uint32_t count)
+hkbSymbolLinker* hkbSymbolLinker_ctor_char(hkbSymbolLinker* object, void* source, int count)
 {
     object->m_idToNameMap_m_capacityAndFlags = 0x80000000;
     object->m_idToNameMap_m_data = nullptr;
@@ -44,7 +44,7 @@ struct hkbSymbolLinker
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(uint8_t* field, uint8_t value, uint32_t count);
 void hkbSymbolLinker_addSymbols_hkStringPtr(hkbSymbolLinker* object, void* source, uint32_t count);
 
-hkbSymbolLinker* hkbSymbolLinker_ctor_hkStringPtr(hkbSymbolLinker* object, void* source, uint32_t count)
+hkbSymbolLinker* hkbSymbolLinker_ctor_hkStringPtr(hkbSymbolLinker* object, hkStringPtr* source, int count)
 {
     object->m_idToNameMap_m_capacityAndFlags = 0x80000000;
     object->m_idToNameMap_m_data = nullptr;

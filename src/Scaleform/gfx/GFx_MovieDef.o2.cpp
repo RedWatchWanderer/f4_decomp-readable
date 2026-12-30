@@ -299,7 +299,7 @@ struct MovieBindProcess {
 
 void Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState(void* target, int mode);
 
-void Scaleform_GFx_MovieBindProcess_OnAbandon(MovieBindProcess* self, uint8_t flag) {
+void Scaleform_GFx_MovieBindProcess_OnAbandon(MovieBindProcess* self, bool flag) {
     uint8_t* target = self->pBindData;
     if (target == 0)
         return;
@@ -3531,11 +3531,11 @@ struct BindTaskData
     uint8_t pad0[0xf0];
     int BindingFrame; // +0xf0
     int BytesLoaded; // +0xf4
-    void UpdateBindingFrame(int apArg2, int apArg3);
+    void UpdateBindingFrame(unsigned int apArg2, unsigned long apArg3);
 };
 
 
-void BindTaskData::UpdateBindingFrame(int apArg2, int apArg3)
+void BindTaskData::UpdateBindingFrame(unsigned int apArg2, unsigned long apArg3)
 {
     BytesLoaded = apArg3;
     BindingFrame = apArg2;

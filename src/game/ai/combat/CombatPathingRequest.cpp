@@ -104,6 +104,7 @@ void CombatPathingSearchArea_SaveGame(CombatPathingSearchArea* source, Target* t
 
 // @f4 0x1411ed500
 namespace ns_CombatPathingSearchArea_LoadGame {
+class BGSLoadGameBuffer;
 // The base-class stub.  src: traced callee
 extern "C" void CombatObjectT_LoadGame_CombatObject(void* p);
 
@@ -117,7 +118,7 @@ struct CombatPathingSearchArea {
 };
 
 // Builds the path from the search area.  src: reasoned name
-void CombatPathingSearchArea_LoadGame(CombatPathingSearchArea* self, void* apLoadGameBuffer)
+void CombatPathingSearchArea_LoadGame(CombatPathingSearchArea* self, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(self);
     return CombatMathUtilities_Load_ShapeCollection(apLoadGameBuffer, self ? (char*)self + 0x10 : (char*)0);
@@ -440,6 +441,7 @@ void CombatPathingRequest_FinishedSearch(CombatPathingRequest*)
 
 // @f4 0x1411edae0
 namespace ns_CombatPathingRequest_FinishedBuilding {
+class CombatPathBuilder;
 extern "C" void BSPathingSolution_dtor(void* self);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
@@ -458,7 +460,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void CombatPathingRequest_FinishedBuilding(CombatPathingRequest* self, void* other)
+extern "C" void CombatPathingRequest_FinishedBuilding(CombatPathingRequest* self, CombatPathBuilder* other)
 {
     self->Flags |= 1U;
     if (other == nullptr || *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(other) + 0x48) != 5) {
@@ -750,6 +752,7 @@ void CombatPathingRequest_AddAlternatePathStart(EntryCollection* collection, con
 
 // @f4 0x1411ede50
 namespace ns_CombatPathingRequest_AddAlternatePathStarts {
+class CombatPathingRequest;
 struct Entry
 {
     char pad00[0x2b];
@@ -772,7 +775,7 @@ struct EntryArray
 
 void BSPathingRequest_AddOptionalStart(void* self, Entry* entry, bool flag, float value, bool extra);
 
-void CombatPathingRequest_AddAlternatePathStarts(void* self, EntryArray* array)
+void CombatPathingRequest_AddAlternatePathStarts(CombatPathingRequest* self, EntryArray* array)
 {
     Entry* it = array->begin();
     Entry* last = array->end();
@@ -1260,6 +1263,7 @@ void CombatPathingRequest::LoadGame(BGSLoadGameBuffer * apLoadGameBuffer)
 
 // @f4 0x1411ee5d0
 namespace ns_CombatPathingRequestStandard_GetType {
+class CombatPathingRequestStandard;
 extern const char str_CombatPathingRequestStandard[];  // "CombatPathingRequestStandard"
 extern unsigned CombatPathingRequestStandard_GetClassType_uiclassType;
 extern unsigned CombatPathingRequestStandard_GetClassType_local_static_guard;
@@ -1267,7 +1271,7 @@ extern unsigned CombatPathingRequestStandard_GetClassType_local_static_guard;
 extern "C" void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* crc, const char* text, int caseMode, int flags);
 
 // src: PDB 1.10.155 - CombatPathingRequestStandard::GetType
-unsigned int CombatPathingRequestStandard_GetType(void* self)
+unsigned int CombatPathingRequestStandard_GetType(const CombatPathingRequestStandard* self)
 {
     unsigned int guard = CombatPathingRequestStandard_GetClassType_local_static_guard;
     if ((guard & 1) == 0) {
@@ -1443,6 +1447,7 @@ void CombatPathingRequestAdapter_LoadGame(int64_t self,uint64_t apLoadGameBuffer
 
 // @f4 0x1411ee840
 namespace ns_CombatPathingRequestMultiGoal_SetupSearch {
+class CombatNavmeshSearch;
 // CombatPathingRequestMultiGoal virtual function slot 8: unless flag bit 1 is set, marks the path state of the given
 // context; always reports success.  src: RTTI (owner class)
 
@@ -1460,7 +1465,7 @@ class CombatPathingRequestMultiGoal  // src: RTTI
 public:
 	bool IsFlag1Set() const { return ((flags >> 1) & 1) != 0; }
 
-	bool SetupSearch(void* a_context);
+	bool SetupSearch(CombatNavmeshSearch* a_context);
 
 	uint64_t unk000;  // 000
 	uint64_t unk008;  // 008
@@ -1506,7 +1511,7 @@ public:
 	uint32_t flags;    // 144
 };
 
-bool CombatPathingRequestMultiGoal::SetupSearch(void* a_context)
+bool CombatPathingRequestMultiGoal::SetupSearch(CombatNavmeshSearch* a_context)
 {
 	if (!IsFlag1Set())
 		CombatNavmeshSearch_GetSearchPolicy_CombatPathingSearchPolicyStandard(a_context)->marked = true;
@@ -1692,6 +1697,7 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
 
 // @f4 0x1411ef000
 namespace ns_CombatPathingRequestBuilder_BuildPath {
+class CombatPathingRequestBuilder;
 extern uint8_t BSPathManager_QInstance_instance;
 extern uint32_t BSPathManager_QInstance_local_static_guard;
 extern uint8_t atexit_BSPathManager_QInstance_instance;
@@ -1746,7 +1752,7 @@ static inline void ReleaseReference(RefObject* object)
         object->unk00(1);
 }
 
-bool CombatPathingRequestBuilder_BuildPath(void* unused, RefObject** slot, Param* param)
+bool CombatPathingRequestBuilder_BuildPath(const CombatPathingRequestBuilder* unused, RefObject** slot, Param* param)
 {
     RefObject* object = *slot;
     if (object != 0)
@@ -4364,10 +4370,10 @@ struct CombatPathingLocationWeightedGoal {
 
 void BSPathingLocation_ctor_2(CombatPathingLocationWeightedGoal* self, const CombatPathingLocationWeightedGoal* other) throw();
 
-CombatPathingLocationWeightedGoal* CombatPathingLocationWeightedGoal_ctor_CombatPathingRequest(CombatPathingLocationWeightedGoal* self, const CombatPathingLocationWeightedGoal* other) {
-    BSPathingLocation_ctor_2(self, other);
-    self->fRadius = other->fRadius;
-    self->fCost = other->fCost;
+CombatPathingLocationWeightedGoal* CombatPathingLocationWeightedGoal_ctor_CombatPathingRequest(CombatPathingLocationWeightedGoal* self, const CombatPathingLocationWeightedGoal& other) {
+    BSPathingLocation_ctor_2(self, &other);
+    self->fRadius = other.fRadius;
+    self->fCost = other.fCost;
     return self;
 }
 }   // namespace ns_CombatPathingLocationWeightedGoal_ctor_CombatPathingRequest

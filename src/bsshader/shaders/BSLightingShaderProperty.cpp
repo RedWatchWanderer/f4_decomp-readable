@@ -1142,7 +1142,7 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting_Recurse
 // @f4 0x1427cd3e0
 namespace ns_BSLightingShaderProperty_GetRootName {
 struct BSLightingShaderProperty { char m_pad[1]; };
-BSLightingShaderProperty* BSLightingShaderProperty_GetRootName(BSLightingShaderProperty* self) { return (BSLightingShaderProperty*)(self + 0xc0); }
+BSLightingShaderProperty* BSLightingShaderProperty_GetRootName(const BSLightingShaderProperty* self) { return (BSLightingShaderProperty*)(self + 0xc0); }
 }   // namespace ns_BSLightingShaderProperty_GetRootName
 
 // @f4 0x1427cd3f0
@@ -1828,6 +1828,7 @@ void BSTArray_NiColor_BSTArrayHeapAllocator_DestructItems()
 
 // @f4 0x1427d0100
 namespace ns_BSLightingShaderProperty_GetBaseTexture {
+class NiTexture;
 struct Inner
 {
     uint8_t unk00[0x48];
@@ -1999,10 +2000,10 @@ struct BSEffectShaderData {
     uint64_t spBaseTexture;
     uint64_t spPaletteTexture;
     NiTexture* spBlockOutTexture;
-    void* QBlockOutTexture();
+    NiTexture* QBlockOutTexture();
 };
 
-void* BSEffectShaderData::QBlockOutTexture() {
+NiTexture* BSEffectShaderData::QBlockOutTexture() {
     return spBlockOutTexture;
 }
 }   // namespace ns_BSEffectShaderData_QBlockOutTexture
@@ -2025,10 +2026,10 @@ class NiTexture;
 struct BSLightingShaderMaterialEnvmap {
     char m_pad_0x0[0xc0];
     NiTexture* spEnvTexture;
-    void* QEnvTexture();
+    NiTexture* QEnvTexture();
 };
 
-void* BSLightingShaderMaterialEnvmap::QEnvTexture() { return spEnvTexture; }
+NiTexture* BSLightingShaderMaterialEnvmap::QEnvTexture() { return spEnvTexture; }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_QEnvTexture
 
 // @f4 0x1427d0230
@@ -2166,7 +2167,7 @@ struct BSLightingShaderProperty {
 };
 
 // src: reasoned - reads a float at +0x80 of the object held at +0x58.
-float BSLightingShaderProperty_QMaterialAlpha(BSLightingShaderProperty* self)
+float BSLightingShaderProperty_QMaterialAlpha(const BSLightingShaderProperty* self)
 {
     return self->pMaterial->value;
 }
@@ -2240,7 +2241,7 @@ struct BSLightingShaderProperty
     int m30; // +0x30
     uint8_t pad34[0x84];
     void* pEmitColor; // +0xb8
-    void ReplaceEmitColor(void* apArg2);
+    void ReplaceEmitColor(NiColor* apArg2);
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -2249,7 +2250,7 @@ void* MemoryManager_Deallocate(void*, void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 void BSShaderProperty_SetFlag(BSLightingShaderProperty*, int, int);
 
-void BSLightingShaderProperty::ReplaceEmitColor(void* apArg2)
+void BSLightingShaderProperty::ReplaceEmitColor(NiColor* apArg2)
 {
     if ((unsigned __int64)(m30 & 0x400000) > 0)
     {

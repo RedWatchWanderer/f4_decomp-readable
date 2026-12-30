@@ -72,7 +72,7 @@ extern Object* hkSingleton_hkHardwareInfo_s_instance;
 void hkcdSimdTreeUtils_treeOverlaps(void*, void*, void*, void*, int);
 void hkcdSimdTreeUtils_treeOverlaps_hkcdSimdTreeUtils_CompactAndCount_SSE42(void*, void*, void*, void*, int);
 
-void hkcdSimdTree_treeOverlaps(void* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5)
+void hkcdSimdTree_treeOverlaps(void* apArg1, void* apArg2, void* apArg3, void* apArg4, unsigned int apArg5)
 {
     if ((hkSingleton_hkHardwareInfo_s_instance->m14 & 0x820040) == 0x820040)
     {

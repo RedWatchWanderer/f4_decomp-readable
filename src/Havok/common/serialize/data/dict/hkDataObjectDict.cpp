@@ -63,7 +63,7 @@ void* hkDataWorldDict_ObjectTracker_ctor(void*, void*);
 void hkTypeManager_ctor(void*, void*);
 extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
 
-void* hkDataWorldDict_ctor(hkDataWorldDict* apArg1, void* apArg2)
+void* hkDataWorldDict_ctor(hkDataWorldDict* apArg1, hkMemoryAllocator* apArg2)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkDataWorldDict_vftable;
@@ -709,16 +709,16 @@ void hkDataWorldDict_ObjectTracker_untrackClass(void*, void*);
 void hkTypeManager_removeClass(void*, void*);
 void* hkTypeManager_getClass(void*, void*);
 
-void hkDataWorldDict_removeClass(hkDataWorldDict* apArg1, hkDataClass* apArg2)
+void hkDataWorldDict_removeClass(hkDataWorldDict* apArg1, hkDataClass& apArg2)
 {
-    void* result = apArg2->m_impl->getName(apArg2);
+    void* result = apArg2.m_impl->getName(&apArg2);
     void* result2 = hkTypeManager_getClass(&apArg1->m20, result);
     if (result2 != 0)
     {
         hkTypeManager_removeClass(&apArg1->m20, result2);
     }
-    hkDataClassImpl* value4 = apArg2->m_impl;
-    apArg2->m_impl = 0;
+    hkDataClassImpl* value4 = apArg2.m_impl;
+    apArg2.m_impl = 0;
     hkDataWorldDict_ObjectTracker_untrackClass(apArg1->m_tracker, value4);
     if (--value4->m_count == 0)
     {
@@ -729,6 +729,7 @@ void hkDataWorldDict_removeClass(hkDataWorldDict* apArg1, hkDataClass* apArg2)
 
 // @f4 0x1417cb280
 namespace ns_hkDataWorldDict_setClassVersion {
+class hkDataWorldDict;
 struct hkDataClass;
 struct Object2;
 
@@ -744,10 +745,10 @@ struct Object2
 };
 
 
-void* hkDataWorldDict_setClassVersion(void* apArg1, hkDataClass* apArg2, int apArg3)
+void* hkDataWorldDict_setClassVersion(hkDataWorldDict* apArg1, hkDataClass& apArg2, int apArg3)
 {
-    void* value = apArg2->m_impl;
-    apArg2->m_impl->m20 = apArg3;
+    void* value = apArg2.m_impl;
+    apArg2.m_impl->m20 = apArg3;
     return value;
 }
 }   // namespace ns_hkDataWorldDict_setClassVersion
@@ -803,15 +804,15 @@ struct hkDataWorldDict
 
 void hkDataWorldDict_ObjectTracker_retrackDerivedClass(void*, void*, void*);
 
-void hkDataWorldDict_setClassParent(hkDataWorldDict* apArg1, hkDataClass* apArg2, Object3* apArg3)
+void hkDataWorldDict_setClassParent(hkDataWorldDict* apArg1, hkDataClass& apArg2, Object3* apArg3)
 {
-    void* result = apArg2->m_impl->vf4(apArg2, apArg3);
+    void* result = apArg2.m_impl->vf4(&apArg2, apArg3);
     void* value4 = apArg3->m0;
-    Object2* value5 = apArg2->m_impl;
+    Object2* value5 = apArg2.m_impl;
     if (apArg3->m0 != 0)
     {
         void* value2 = apArg3->m0;
-        void* value3 = apArg2->m_impl;
+        void* value3 = apArg2.m_impl;
         ++apArg3->m0->m_count;
         value4 = value2;
         value5 = (Object2*)value3;
@@ -825,7 +826,7 @@ void hkDataWorldDict_setClassParent(hkDataWorldDict* apArg1, hkDataClass* apArg2
         }
     }
     value5->m28 = (Object5*)value4;
-    hkDataWorldDict_ObjectTracker_retrackDerivedClass(apArg1->m_tracker, result, apArg2->m_impl);
+    hkDataWorldDict_ObjectTracker_retrackDerivedClass(apArg1->m_tracker, result, apArg2.m_impl);
 }
 }   // namespace ns_hkDataWorldDict_setClassParent
 
@@ -954,10 +955,10 @@ void* hkString_strDup(void*);
 void* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int, void*);
 void* hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert(void*, void*, void*);
 
-void* hkDataWorldDict_setClassMemberDefault(hkDataWorldDict* apArg1, hkDataClass* apArg2, void* apArg3, void* apArg4)
+void* hkDataWorldDict_setClassMemberDefault(hkDataWorldDict* apArg1, hkDataClass& apArg2, void* apArg3, void* apArg4)
 {
     ObjectTracker* tracker = apArg1->m_tracker;
-    void* arg2Value = (&apArg2->m_impl)[0];
+    void* arg2Value = (&apArg2.m_impl)[0];
     void* result2;
     void* value7;
     void* result;
@@ -1038,14 +1039,15 @@ struct hkDataWorldDict
 
 void hkDataWorldDict_ObjectTracker_retractCastedObject(void*, void*, void*);
 
-void hkDataWorldDict_castObject(hkDataWorldDict* apArg1, hkDataObject* apArg2, hkDataClass* apArg3)
+void hkDataWorldDict_castObject(hkDataWorldDict* apArg1, hkDataObject& apArg2, const hkDataClass& apArg3)
 {
-    hkDataWorldDict_ObjectTracker_retractCastedObject(apArg1->m_tracker, apArg2->m_impl, apArg3->m_impl);
+    hkDataWorldDict_ObjectTracker_retractCastedObject(apArg1->m_tracker, apArg2.m_impl, apArg3.m_impl);
 }
 }   // namespace ns_hkDataWorldDict_castObject
 
 // @f4 0x1417cbaf0
 namespace ns_hkDataWorldDict_findObjectsByBaseClass {
+class hkDataWorldDict;
 struct OutArray {
     void* data;
     int size;
@@ -1055,7 +1057,7 @@ struct OutArray {
 // src: PC_PDB_2019 0x1417cbaf0 (hkDataWorldDict::findObjectsByExactClass; name unverified)
 extern "C" void hkDataWorldDict_ObjectTracker_findTrackedObjectsByBase(void* tracker, const char* className, int a, int b, OutArray* out);
 
-void hkDataWorldDict_findObjectsByBaseClass(void* self, const char* className, OutArray* out)
+void hkDataWorldDict_findObjectsByBaseClass(const hkDataWorldDict* self, const char* className, OutArray* out)
 {
     void* tracker = *(void* *)&((fields::hkDataWorldDict *)self)->m_tracker;
     out->size = 0;
@@ -1850,7 +1852,7 @@ struct ByteArrayImplementation
 
 extern unsigned char ByteArrayImplementation_vftable[];
 
-ByteArrayImplementation* ByteArrayImplementation_ctor(ByteArrayImplementation* apThis, void* apArg1, void* apArg2)
+ByteArrayImplementation* ByteArrayImplementation_ctor(ByteArrayImplementation* apThis, hkDataWorldDict* apArg1, void* apArg2)
 {
     apThis->m_memSizeAndExternalCount = 0xffff0000;
     apThis->m_count = 0;
@@ -2050,7 +2052,7 @@ struct hkDataWorldDict
 
 extern unsigned char hkDataClassDict_vftable[];
 void hkDataWorldDict_ObjectTracker_internClassNameHandle(void*, void*, void*, int) throw();
-void* hkDataClassDict_ctor(hkDataClassDict* apArg1, hkDataWorldDict* apArg2, void* apArg3, uint32_t apArg4)
+void* hkDataClassDict_ctor(hkDataClassDict* apArg1, hkDataWorldDict* apArg2, void* apArg3, int apArg4)
 {
     apArg1->m_memSizeAndExternalCount = 0xffff0000;
     apArg1->m_count = 0;
@@ -7257,13 +7259,13 @@ public:
     virtual void setInt64();
     virtual void asObject();
     virtual void setObject();
-    virtual View* asArray(uint32_t n);    // slot 23
+    virtual View* asArray(int n);    // slot 23
 
     char pad08[0x18];
     uint32_t stride;                    // 0x20
 };
 
-ArrayOfTuplesImplementation::View* ArrayOfTuplesImplementation::asArray(uint32_t n)
+ArrayOfTuplesImplementation::View* ArrayOfTuplesImplementation::asArray(int n)
 {
     void* memory = hkDataRefCounted::operator new(sizeof(View));
     if (memory)
@@ -7328,7 +7330,7 @@ struct Alloc {
     uint32_t unk20;
 };
 
-extern "C" void* VecArrayImplementation_asArray(VecArrayImplementation* self, int count)
+extern "C" void* VecArrayImplementation_asArray(const VecArrayImplementation* self, int count)
 {
     void* owner = self->m_type;
     int stride = hkTypeManager_Type_getTupleSize(owner);
@@ -7892,6 +7894,7 @@ void* StructArrayImplementation_Object_asObject(const Object* view)
 
 // @f4 0x1417d2040
 namespace ns_PointerArrayImplementation_asObject {
+class hkDataObjectImpl;
 // src: reasoned layout: an element array at +0x10
 struct PointerArrayImplementation {
     void* unk00;  // 00
@@ -7944,6 +7947,7 @@ hkDataObjectImpl* StructArrayImplementation::asObject(int i) const {
 
 // @f4 0x1417d20c0
 namespace ns_ArrayOfTuplesImplementation_View_asObject {
+class hkDataObjectImpl;
 // src: reasoned; the object the view forwards to
 class Target {
 public:
@@ -8981,6 +8985,7 @@ void Object::StructArrayImplementation_Object_assign_float(uint64_t unused, floa
 
 // @f4 0x1417d2720
 namespace ns_StructArrayImplementation_Object_assign_hkDataArrayImpl {
+class hkDataArrayImpl;
 extern "C" int32_t StructArrayImplementation_findOrAdd(void* self);
 
 struct Object {
@@ -8991,7 +8996,7 @@ struct Object {
     uint32_t unk1c;
 };
 
-extern "C" void StructArrayImplementation_Object_assign_hkDataArrayImpl(Object* self, void* handle, void* valueIn)
+extern "C" void StructArrayImplementation_Object_assign_hkDataArrayImpl(Object* self, void* handle, hkDataArrayImpl* valueIn)
 {
     int32_t index = StructArrayImplementation_findOrAdd(self->m_impl);
     uint8_t* base = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(self->m_impl) + 0x10);
@@ -12558,6 +12563,7 @@ int RealArrayView_getClass(const RealArrayView*)
 
 // @f4 0x1417d3fb0
 namespace ns_StructArrayImplementation_getClass {
+class hkDataClassImpl;
 class hkDataClassDict;
 struct StructArrayImplementation {
     uint64_t unk00;
@@ -12567,7 +12573,7 @@ struct StructArrayImplementation {
     hkDataClassDict* m_class;
 };
 
-void* StructArrayImplementation_getClass(StructArrayImplementation* self) {
+void* StructArrayImplementation_getClass(const StructArrayImplementation* self) {
     return self->m_class;
 }
 }   // namespace ns_StructArrayImplementation_getClass
@@ -13101,14 +13107,14 @@ struct hkDataClassDict
 
 struct hkDataObjectDict
 {
-    void* hkDataObjectDict_getInnerWorld() const;
+    hkDataWorldDict* hkDataObjectDict_getInnerWorld() const;
 
     uint8_t unk00[0x10];
     hkDataClassDict* m_class; // 0x10
 };
 
 // Returns the inner object's value.
-void* hkDataObjectDict::hkDataObjectDict_getInnerWorld() const
+hkDataWorldDict* hkDataObjectDict::hkDataObjectDict_getInnerWorld() const
 {
     return m_class->value;
 }
@@ -13126,7 +13132,7 @@ struct VariableIntArrayImplementation
     int unk14;
     int m_arrayType;
 };
-int VariableIntArrayImplementation_getIntType(const VariableIntArrayImplementation* record)
+int VariableIntArrayImplementation_getIntType(VariableIntArrayImplementation* record)
 {
     return record->m_arrayType;
 }
@@ -13627,7 +13633,7 @@ struct InternedStringRefCounted
 };
 
 
-void* hkDataClassDict_getName(hkDataClassDict* apArg1)
+void* hkDataClassDict_getName(const hkDataClassDict* apArg1)
 {
     return apArg1->m_name->m10;
 }
@@ -13853,7 +13859,7 @@ struct hkDataClassDict {
     uint32_t m_memberInfo_m_size;
 };
 
-uint32_t hkDataClassDict_getNumMembers(hkDataClassDict* node)
+uint32_t hkDataClassDict_getNumMembers(const hkDataClassDict* node)
 {
     hkDataClassDict* child = node->m_parent;
     uint32_t total = node->m_memberInfo_m_size;
@@ -14858,7 +14864,7 @@ struct StructArrayImplementation {
     void* m_type;
 };
 
-void* StructArrayImplementation_getType(StructArrayImplementation* self) {
+void* StructArrayImplementation_getType(const StructArrayImplementation* self) {
     return self->m_type;
 }
 }   // namespace ns_StructArrayImplementation_getType
@@ -14897,7 +14903,7 @@ struct VecArrayImplementation {
     void* m_type;
 };
 
-void* VecArrayImplementation_getType(VecArrayImplementation* self) {
+void* VecArrayImplementation_getType(const VecArrayImplementation* self) {
     return self->m_type;
 }
 }   // namespace ns_VecArrayImplementation_getType

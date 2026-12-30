@@ -280,7 +280,7 @@ extern char StartMenuBase_PopulateSaveLoadListForContinueCharacter_address[];
 extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void StartMenuBase_OnSaveLoadPress(char* self, char* arSaveList, char* auiBatchSize, uint8_t aSetContinueCharacter)
+void StartMenuBase_OnSaveLoadPress(char* self, char* arSaveList, char* auiBatchSize, bool aSetContinueCharacter)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
     UISaveLoadManager_SetSaveLoadListParams(value1);
@@ -362,6 +362,7 @@ void StartMenuBase_PrepSaveGameScreenshot(char* self, char* aiSaveIndex, char* a
 
 // @f4 0x140bbce70
 namespace ns_StartMenuBase_CheckForValidSavedGame {
+class StartMenuBase;
 // A Scaleform value (type in the low bits of the flags).  src: modding community (GFx::Value)
 struct Value {
     bool IsObject() const { return (type & 0x8f) == 0xa; }
@@ -384,7 +385,7 @@ void MessageMenuManager_CreateOKMessage(MessageQueue* queue, const char* menu, v
 void Scaleform_GFx_Value_ObjectInterface_Invoke(void* objectInterface, void* data, void* result, const char* method, void* arguments, void* argumentCount, bool isObject);
 
 // Asks the menu to confirm loading the save, or shows the default message when it cannot be loaded.
-void StartMenuBase_CheckForValidSavedGame(void* unused, Value* menu, uint32_t saveId) {
+void StartMenuBase_CheckForValidSavedGame(StartMenuBase* unused, Value* menu, int saveId) {
     if (!UISaveLoadManager_IsSaveValid(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, saveId)) {
         MessageMenuManager_CreateOKMessage(BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, sSaveGameCorruptMenuMessage_uValue_str, 0, 6, false);
         return;
@@ -395,6 +396,7 @@ void StartMenuBase_CheckForValidSavedGame(void* unused, Value* menu, uint32_t sa
 
 // @f4 0x140bbcf10
 namespace ns_StartMenuBase_ShouldHandleEvent {
+class StartMenuBase;
 struct InputEvent;
 struct Object2;
 

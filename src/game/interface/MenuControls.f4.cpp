@@ -144,6 +144,7 @@ MenuControls::~MenuControls()
 
 // @f4 0x1412a7e40
 namespace ns_MenuControls_ForceResumeGame {
+class MenuControls;
 struct BGSAppPausedEvent;
 
 // src: Bethesda's BSTGlobalEvent::EventSource<T> (constructor is a named function)
@@ -167,7 +168,7 @@ extern uint8_t*                BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BST
 
 void BSTEventSource_BGSAppPausedEvent_Notify(void* sinks, bool* paused);
 
-void MenuControls_ForceResumeGame(void* unused)
+void MenuControls_ForceResumeGame(MenuControls* unused)
 {
     PausedSource* source = BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent;
     bool paused = false;

@@ -474,12 +474,13 @@ void LoadedAreaBound::WarpBodiesNotOverlappingBound(
 
 // @f4 0x1406388a0
 namespace ns_LoadedAreaBound_WarpActor {
+class LoadedAreaBound;
 struct Actor {
     void** vtbl;
 };
 void LoadedAreaBound_FindWarpLocation(void* self, Actor* target, void* field, void* output, void* value);
 void* Actor_GetCharController(Actor* target);
-void LoadedAreaBound_WarpActor(void* self, Actor* target, void* value)
+void LoadedAreaBound_WarpActor(LoadedAreaBound* self, Actor* target, void* value)
 {
     void* output[2];
     LoadedAreaBound_FindWarpLocation(self, target, reinterpret_cast<char*>(target) + 0xd0, output, value);

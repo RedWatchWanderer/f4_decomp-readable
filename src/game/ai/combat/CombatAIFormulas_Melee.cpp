@@ -269,6 +269,7 @@ float CombatAIFormulas::CalcMeleeRetargetAttackChance(Actor* apActor) {
 
 // @f4 0x14123e340
 namespace ns_CombatAIFormulas_CalcSpecialAttackChance {
+class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatSpecialAttackChanceMin_uValue_str;
@@ -276,7 +277,7 @@ extern float fCombatSpecialAttackChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0x6C of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatSpecialAttackChanceMin_uValue_str and fCombatSpecialAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcSpecialAttackChance(void* object)
+float CombatAIFormulas_CalcSpecialAttackChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0x6C), fCombatSpecialAttackChanceMin_uValue_str, fCombatSpecialAttackChanceMax_uValue_str);
 }
@@ -327,6 +328,7 @@ float CombatAIFormulas_CalcBlockStartDistance(CombatPath* path, CombatActor* act
 
 // @f4 0x14123e550
 namespace ns_CombatAIFormulas_CalcBlockStopDistance {
+class Actor;
 extern "C" float CombatAIFormulas_CalcDefensiveMult(void* self);
 extern "C" bool CombatUtilities_IsActorUsingMagic(void* self);
 extern "C" float CombatAIFormulas_Interpolate(float a, float b, float c);
@@ -334,7 +336,7 @@ extern "C" float CombatUtilities_CalculateMeleeAttackRange(void* self, void* oth
 extern "C" float fCombatBlockStopDistanceMax_uValue_str;
 extern "C" float fCombatBlockStopDistanceMin_uValue_str;
 
-extern "C" float CombatAIFormulas_CalcBlockStopDistance(void* self, void* other)
+extern "C" float CombatAIFormulas_CalcBlockStopDistance(Actor* self, Actor* other)
 {
     float f = CombatAIFormulas_CalcDefensiveMult(self);
     if (CombatUtilities_IsActorUsingMagic(other)) {
@@ -437,7 +439,7 @@ bool Actor_IsAttacking(Actor* subject, int value);
 bool Actor_GetBlocking(Actor* subject);
 bool CombatUtilities_IsTargetWithinStrikeAngle(Actor* subject, void* first, int mode, float scale, void* unused, bool flag);
 
-float CombatAIFormulas_CalcBashChanceMult(void* first, Actor* second)
+float CombatAIFormulas_CalcBashChanceMult(Actor* first, Actor* second)
 {
     Result* result = Actor_GetCombatStyle(first, second);
     float value = result->unk5c;

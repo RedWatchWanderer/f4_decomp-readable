@@ -566,7 +566,7 @@ struct hkbCharacter
 {
     uint8_t pad0[0xc8];
     void* m_assetManager; // +0xc8
-    void setAssetManager(void* apArg2);
+    void setAssetManager(hkbProjectAssetManager* apArg2);
 };
 
 void hkbProjectAssetManager_unloadCharacterInstanceInternal(void*, void*);
@@ -605,7 +605,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbCharacter::setAssetManager(void* apArg2)
+void hkbCharacter::setAssetManager(hkbProjectAssetManager* apArg2)
 {
     if (m_assetManager != apArg2)
     {
@@ -753,7 +753,7 @@ struct hkbCharacter
     uint8_t pad0[0x40];
     hkbRagdollDriver* m_ragdollDriver; // +0x40
     void* m_ragdollInterface; // +0x48
-    void setRagdollInterface(void* apArg2);
+    void setRagdollInterface(hkbRagdollInterface* apArg2);
 };
 
 
@@ -804,7 +804,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbCharacter::setRagdollInterface(void* apArg2)
+void hkbCharacter::setRagdollInterface(hkbRagdollInterface* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -845,7 +845,7 @@ void* hkbCharacter::getLuaState()
 namespace ns_hkbCharacter_clearUnsupportedBits {
 extern void hkbCharacter_ensureDriversSupportCapabilities(uint64_t, uint64_t);
 
-void hkbCharacter_clearUnsupportedBits(int64_t self,uint32_t *capabilities,char ensureDriverSupport)
+void hkbCharacter_clearUnsupportedBits(int64_t self,uint32_t *capabilities,bool ensureDriverSupport)
 {
   int64_t value1;
 

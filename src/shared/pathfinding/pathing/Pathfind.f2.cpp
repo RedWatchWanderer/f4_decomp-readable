@@ -79,18 +79,18 @@ static inline void clearRoute(Route& route) {
 }
 
 // Finds the next door on a route and optionally measures the distance to the destination.
-bool Pathing_FindFirstDoorToGoal(RouteManager* manager, const BSPathingLocation* start, const BSPathingLocation* end, void* context,
+bool Pathing_FindFirstDoorToGoal(RouteManager* manager, BSPathingLocation& start, BSPathingLocation& end, void* context,
                    ObjectHandle* outHandle, unsigned mode, float* distance) {
     outHandle->value = BSUntypedPointerHandle_21_5_hNull;
     bool found = false, searchDoors = true;
-    if (BSPathingLocation_ResolveNavMeshInfo(start) && BSPathingLocation_ResolveNavMeshInfo(end)) {
+    if (BSPathingLocation_ResolveNavMeshInfo(&start) && BSPathingLocation_ResolveNavMeshInfo(&end)) {
         Route route;
         BSScrapNavmeshInfoPath_ctor(&route);
-        MeshInfo* goalMesh = end->mesh;
-        MeshInfo* startMesh = start->mesh;
-        if (BSPathing_BuildNavmeshInfoPathUsingPrecomputedPaths(manager, 0, &start->position, startMesh, &end->position, goalMesh, &route, mode)) {
+        MeshInfo* goalMesh = end.mesh;
+        MeshInfo* startMesh = start.mesh;
+        if (BSPathing_BuildNavmeshInfoPathUsingPrecomputedPaths(manager, 0, &start.position, startMesh, &end.position, goalMesh, &route, mode)) {
             searchDoors = false;
-            if (distance) *distance = BSPathing_ComputeApproxPathLengthFromInfoSearchResults(manager, start, end, &route);
+            if (distance) *distance = BSPathing_ComputeApproxPathLengthFromInfoSearchResults(manager, &start, &end, &route);
             if (route.links.count) {
                 for (unsigned i = 0; i < route.links.count; ++i) {
                     if (route.links.data[i]) {
@@ -108,14 +108,14 @@ bool Pathing_FindFirstDoorToGoal(RouteManager* manager, const BSPathingLocation*
         TeleportDoorSearch_ctor(&finder);
         DoorResults result;
         TeleportPath_ctor(&result);
-        if (TeleportDoorSearch_BuildNodePath(&finder, start, end, &result, 0, 0.0f, context, mode)) {
+        if (TeleportDoorSearch_BuildNodePath(&finder, &start, &end, &result, 0, 0.0f, context, mode)) {
             if (result.count) {
                 Door* first = result.doors[0].door;
                 ObjectHandle handle;
                 *outHandle = *TESObjectREFR_GetHandle(first, &handle);
                 found = true;
                 if (distance) {
-                    Point position = start->position;
+                    Point position = start.position;
                     float total = 0;
                     unsigned index = 0;
                     BSNavmeshInfoSearch search;
@@ -130,8 +130,8 @@ bool Pathing_FindFirstDoorToGoal(RouteManager* manager, const BSPathingLocation*
                     if (held && !_InterlockedDecrement(&held->references))
                         delete held;
                     if (BSPathingLocation_ResolveNavMeshInfo(&atDoor) &&
-                       BSNavmeshInfoSearch_Pathfind(&search, 0, &start->position, start->mesh, &atDoor.position, atDoor.mesh, &route, mode, false)) {
-                        total = BSPathing_ComputeApproxPathLengthFromInfoSearchResults(manager, start, &atDoor, &route);
+                       BSNavmeshInfoSearch_Pathfind(&search, 0, &start.position, start.mesh, &atDoor.position, atDoor.mesh, &route, mode, false)) {
+                        total = BSPathing_ComputeApproxPathLengthFromInfoSearchResults(manager, &start, &atDoor, &route);
                         position = *TESObjectREFR_GetLinkedDoorTeleportPosition(first);
                         index = 1;
                     }
@@ -140,12 +140,12 @@ bool Pathing_FindFirstDoorToGoal(RouteManager* manager, const BSPathingLocation*
                         total += door->position.distance(position);
                         position = *DoorTeleportData_GetTeleportPosition(TESObjectREFR_GetTeleport(door));
                     }
-                    *distance = end->position.distance(position)+total;
+                    *distance = end.position.distance(position)+total;
                     BSPathingLocation_dtor(&atDoor);
                     clearRoute(route);
                     BSNavmeshInfoSearch_dtor(&search);
                 }
-            } else if (distance) *distance = start->position.distance(end->position);
+            } else if (distance) *distance = start.position.distance(end.position);
         }
         TeleportPath_dtor(&result);
         TeleportDoorSearch_dtor(&finder);

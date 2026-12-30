@@ -161,10 +161,12 @@ void BSOcclusionPlane::UpdateVertices() {
 
 // @f4 0x141cc9fa0
 namespace ns_BSOcclusionPlane_GetVertices {
+class BSOcclusionPlane;
+class NiPoint3;
 extern "C" void BSOcclusionPlane_UpdateVertices(void* self);
 extern "C" void* imp_memcpy_s;
 
-extern "C" int BSOcclusionPlane_GetVertices(void* self, void* dest)
+extern "C" int BSOcclusionPlane_GetVertices(BSOcclusionPlane* self, NiPoint3* dest)
 {
     BSOcclusionPlane_UpdateVertices(self);
     return reinterpret_cast<int(__cdecl*)(void*, size_t, const void*, size_t)>(imp_memcpy_s)(dest, 0x30, reinterpret_cast<uint8_t*>(self) + 0xD8, 0x30);
@@ -467,22 +469,22 @@ struct BSOcclusionPlane
     uint8_t headerData[0xd8];
     Point3 corners[4];  // 0xd8
 
-    bool BSOcclusionPlane_CompletelyWithinFrustum(const NiFrustumPlanes* frustum);
+    bool BSOcclusionPlane_CompletelyWithinFrustum(const NiFrustumPlanes& frustum);
 };
 
 void BSOcclusionPlane_UpdateVertices(BSOcclusionPlane* bounds);
 
 // True when all four corners lie on the inner side of every active plane.
-bool BSOcclusionPlane::BSOcclusionPlane_CompletelyWithinFrustum(const NiFrustumPlanes* frustum)
+bool BSOcclusionPlane::BSOcclusionPlane_CompletelyWithinFrustum(const NiFrustumPlanes& frustum)
 {
     BSOcclusionPlane_UpdateVertices(this);
     Point3 points[4];
     memcpy_s(points, sizeof(points), corners, sizeof(points));
     for (int i = 0; i < 6; ++i)
     {
-        if (frustum->m_uiActivePlanes & (1 << i))
+        if (frustum.m_uiActivePlanes & (1 << i))
         {
-            const NiPlane& plane = frustum->planes[i];
+            const NiPlane& plane = frustum.planes[i];
             for (int j = 0; j < 4; ++j)
             {
                 if (!plane.IsOnInnerSide(points[j]))

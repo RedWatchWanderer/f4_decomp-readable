@@ -26,11 +26,11 @@ struct BSPathingStreamWrite {
 };
 
 // Writes the record's 32-bit id, 16-bit index and byte (offsets 0, 4 and 6) to the stream.
-void BSNavmeshTriangleEdgePortal_Write(const char* record, BSPathingStreamWrite* stream)
+void BSNavmeshTriangleEdgePortal_Write(const char* record, BSPathingStreamWrite& stream)
 {
-    stream->WriteUInt32(*reinterpret_cast<const uint32_t*>(record));
-    stream->WriteUInt16(*reinterpret_cast<const uint16_t*>(record + 4));
-    stream->WriteUInt8(*reinterpret_cast<const uint8_t*>(record + 6));
+    stream.WriteUInt32(*reinterpret_cast<const uint32_t*>(record));
+    stream.WriteUInt16(*reinterpret_cast<const uint16_t*>(record + 4));
+    stream.WriteUInt8(*reinterpret_cast<const uint8_t*>(record + 6));
 }
 }   // namespace ns_BSNavmeshTriangleEdgePortal_Write
 
@@ -194,10 +194,10 @@ struct BSPathingStreamRead {
 void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead* stream, void* object);
 
 // Writes the object's member at +0x8 to the stream (its seventh virtual function), then the rest with BSTPathingFactoryManager_Read_BSPathingDoor.
-void BSNavmeshTriangleDoorPortal_Read(char* object, BSPathingStreamRead* stream)
+void BSNavmeshTriangleDoorPortal_Read(char* object, BSPathingStreamRead& stream)
 {
-    stream->Write(object + 8);
-    BSTPathingFactoryManager_Read_BSPathingDoor(stream, object);
+    stream.Write(object + 8);
+    BSTPathingFactoryManager_Read_BSPathingDoor(&stream, object);
 }
 }   // namespace ns_BSNavmeshTriangleDoorPortal_Read
 

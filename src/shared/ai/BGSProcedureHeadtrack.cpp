@@ -179,8 +179,9 @@ void RegisterProcedureHeadtrackFactory() // src: RTTI
 
 // @f4 0x14000f9a0
 namespace ns_BGSProcedureHeadtrackExecState_ctor {
+class BGSProcedureHeadtrackExecState;
 extern char BGSProcedureHeadtrackExecState_vftable;
-void* BGSProcedureHeadtrackExecState_ctor(void* self) {
+void* BGSProcedureHeadtrackExecState_ctor(BGSProcedureHeadtrackExecState* self) {
     void** p = (void**)self;
     *p++ = &BGSProcedureHeadtrackExecState_vftable;
     *(float*)p = -3.402823466e38f;
@@ -1150,13 +1151,13 @@ struct EquippedWeapon {
     void* spData;
 };
 
-EquippedWeapon* EquippedWeapon_ctor_BGSProcedureHeadtrack(EquippedWeapon* self, EquippedWeapon* src)
+EquippedWeapon* EquippedWeapon_ctor_BGSProcedureHeadtrack(EquippedWeapon* self, const EquippedWeapon& src)
 {
     BGSObjectInstance_ctor(self);
-    self->pEquipSlot = src->pEquipSlot;
-    self->EquipIndex = src->EquipIndex;
-    self->spData = src->spData;
-    void* p = src->spData;
+    self->pEquipSlot = src.pEquipSlot;
+    self->EquipIndex = src.EquipIndex;
+    self->spData = src.spData;
+    void* p = src.spData;
     if (p)
         _InterlockedIncrement((long*)((char*)p + 8));
     self->spData = p;
@@ -2606,11 +2607,11 @@ struct Actor {
     uint8_t unk000[0x300];
     AIProcess* pCurrentProcess;
 
-    void* Actor_GetCurrentAIProcess();
+    AIProcess* Actor_GetCurrentAIProcess();
 };
 
 // Returns the pointer stored at offset 0x300.
-void* Actor::Actor_GetCurrentAIProcess()
+AIProcess* Actor::Actor_GetCurrentAIProcess()
 {
     return pCurrentProcess;
 }
@@ -2753,7 +2754,7 @@ struct BGSProcedureBase {
     BGSPackageFlagOverrides* pFlagOverrides;
 };
 
-void* BGSProcedureBase_GetFlagOverrides(BGSProcedureBase* self) {
+const BGSPackageFlagOverrides* BGSProcedureBase_GetFlagOverrides(const BGSProcedureBase* self) {
     return self->pFlagOverrides;
 }
 }   // namespace ns_BGSProcedureBase_GetFlagOverrides
@@ -2884,7 +2885,7 @@ struct BGSProcedureBase {
 };
 
 // Returns the lowest flag bit of the object.
-uint32_t BGSProcedureBase_GetSuccessCompletesPackage(BGSProcedureBase* object)
+uint32_t BGSProcedureBase_GetSuccessCompletesPackage(const BGSProcedureBase* object)
 {
     return object->uiFlags & 1;
 }

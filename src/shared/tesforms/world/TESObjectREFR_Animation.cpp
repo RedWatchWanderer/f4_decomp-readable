@@ -281,17 +281,17 @@ public:
 	virtual void CheckAndFixSkinAndBoneOrder();
 	virtual void ModifyAnimationUpdateData(BSAnimationUpdateData*);
 public:
-    BSAnimationUpdateData* SetupAnimationUpdateDataForReference(BSAnimationUpdateData* apArg1);
+    BSAnimationUpdateData* SetupAnimationUpdateDataForReference(BSAnimationUpdateData& apArg1);
 };
 
 unsigned char TESObjectREFR_GetHasMandatoryAnimUpdate();
 
-BSAnimationUpdateData* TESObjectREFR::SetupAnimationUpdateDataForReference(BSAnimationUpdateData* apArg1)
+BSAnimationUpdateData* TESObjectREFR::SetupAnimationUpdateDataForReference(BSAnimationUpdateData& apArg1)
 {
 	unsigned char hasMandatoryAnimUpdate = TESObjectREFR_GetHasMandatoryAnimUpdate();
-	apArg1->bForceUpdate = (unsigned char)hasMandatoryAnimUpdate;
-	ModifyAnimationUpdateData(apArg1);
-	return apArg1;
+	apArg1.bForceUpdate = (unsigned char)hasMandatoryAnimUpdate;
+	ModifyAnimationUpdateData(&apArg1);
+	return &apArg1;
 }
 }   // namespace ns_TESObjectREFR_SetupAnimationUpdateDataForReference
 
@@ -810,6 +810,7 @@ extern "C" void TESObjectREFR_InitKFAnimation(TESObjectREFR* self, void* a)
 
 // @f4 0x140430f40
 namespace ns_TESObjectREFR_UpdateWeaponAnimations {
+class TESObjectREFR;
 // Iterator state handed to the per-element worker.
 struct UpdateAnimationBIPObjectVisitor { void* value; };
 
@@ -825,7 +826,7 @@ UpdateAnimationBIPObjectVisitor* UpdateAnimationBIPObjectVisitor_ctor(UpdateAnim
 // Runs the worker over one element; returns whether iteration should continue.
 bool UpdateAnimationBIPObjectVisitor_operator_call(UpdateAnimationBIPObjectVisitor* it, int* index, Element* element);
 
-bool TESObjectREFR_UpdateWeaponAnimations(void* unused, Container** pp, void* arUpdateData)
+bool TESObjectREFR_UpdateWeaponAnimations(TESObjectREFR* unused, Container** pp, void* arUpdateData)
 {
     if (*pp != 0)
     {
@@ -1669,7 +1670,7 @@ struct BGSBehaviorRootData {
     uint8_t bFirstPerson;
 };
 
-extern "C" BGSBehaviorRootData* BGSBehaviorRootData_ctor_BSFixedString(BGSBehaviorRootData* self, void* arIdleManagerRootToUse, void* arBehaviorRootFilename, uint64_t* arIdentifier, uint8_t abFirstC)
+extern "C" BGSBehaviorRootData* BGSBehaviorRootData_ctor_BSFixedString(BGSBehaviorRootData* self, void* arIdleManagerRootToUse, void* arBehaviorRootFilename, uint64_t* arIdentifier, bool abFirstC)
 {
     BSFixedString_ctor_2(self, arIdleManagerRootToUse);
     BSFixedString_ctor_2(reinterpret_cast<uint8_t*>(self) + 8, arBehaviorRootFilename);

@@ -585,6 +585,7 @@ uint8_t LocalFn(Obj0f01c70* self) {
 
 // @f4 0x140f01cf0
 namespace ns_PlayerRegionState_SaveGame {
+class BGSSaveFormBuffer;
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 
@@ -618,10 +619,10 @@ struct PlayerRegionState
     TESRegion* MyData_pLastKnownWeatherRegion;
     char pad50[0x18];
     void* MyDataLock;
-    void SaveGame(void* arg);
+    void SaveGame(BGSSaveFormBuffer* arg);
 };
 
-void PlayerRegionState::SaveGame(void* arg)
+void PlayerRegionState::SaveGame(BGSSaveFormBuffer* arg)
 {
     ScopedLock lock((void*)&MyDataLock);
 

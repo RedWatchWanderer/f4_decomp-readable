@@ -181,7 +181,7 @@ void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(int64_t a1,uint64_t a2)
 uint64_t MemoryManager_Allocate(uint64_t, int, int, int);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
-int64_t CombatBehavior_CreateChildThread(uint64_t self,uint32_t auiChildIndex,char abAddThread)
+int64_t CombatBehavior_CreateChildThread(uint64_t self,uint32_t auiChildIndex,bool abAddThread)
 {
   int64_t l1;
   int64_t l2;
@@ -213,7 +213,7 @@ extern __declspec(thread) int64_t CombatBehaviorController_pCurrentThread;
 void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(uint64_t, uint64_t);
 void CombatBehaviorController_AddThread(uint64_t, uint64_t);
 
-void CombatBehavior_StartChildThread(uint64_t self,int64_t apThread,uint32_t auiChildIndex,char abAddThread)
+void CombatBehavior_StartChildThread(uint64_t self,int64_t apThread,uint32_t auiChildIndex,bool abAddThread)
 
 {
   int64_t value1;

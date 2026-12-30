@@ -7070,7 +7070,7 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommand_GetColorBoundsRect_vftable[];
 
-uint64_t * Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DrawableImage(uint64_t *self,int64_t *image,uint32_t mask,uint32_t color, uint8_t findColor,uint64_t result)
+uint64_t * Scaleform_Render_DICommand_GetColorBoundsRect_ctor_DrawableImage(uint64_t *self,int64_t *image,unsigned long mask,unsigned long color, bool findColor,uint64_t result)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
   if (image != (int64_t *)0x0) {
@@ -7161,7 +7161,7 @@ struct DrawableImage
 extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern unsigned char Scaleform_Render_DICommand_GetPixel32_vftable[];
 
-void* Scaleform_Render_DICommand_GetPixel32_ctor_DrawableImage(DICommand_GetPixel32* apArg1, DrawableImage* apArg2, int apArg3, int apArg4, void* apArg5)
+void* Scaleform_Render_DICommand_GetPixel32_ctor_DrawableImage(DICommand_GetPixel32* apArg1, DrawableImage* apArg2, long apArg3, long apArg4, void* apArg5)
 {
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
     if (apArg2 != 0)
@@ -7405,7 +7405,7 @@ struct DICommand_HitTest
     int m38; // +0x38
     int m3c; // +0x3c
     void* m40; // +0x40
-    void* Scaleform_Render_DICommand_HitTest_ctor_Rect(DrawableImage* apArg2, Object4* apArg3, Object3* apArg4, int apArg5, void* apArg6);
+    void* Scaleform_Render_DICommand_HitTest_ctor_Rect(DrawableImage* apArg2, Object4* apArg3, Object3* apArg4, unsigned int apArg5, void* apArg6);
 };
 
 struct DrawableImage
@@ -7431,7 +7431,7 @@ struct Object4
 extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern bool Scaleform_Render_DICommand_HitTest_vftable[];
 
-void* DICommand_HitTest::Scaleform_Render_DICommand_HitTest_ctor_Rect(DrawableImage* apArg2, Object4* apArg3, Object3* apArg4, int apArg5, void* __restrict apArg6)
+void* DICommand_HitTest::Scaleform_Render_DICommand_HitTest_ctor_Rect(DrawableImage* apArg2, Object4* apArg3, Object3* apArg4, unsigned int apArg5, void* __restrict apArg6)
 {
     this->m0 = Scaleform_Render_DICommand_vftable;
     if (0 != apArg2)
@@ -7550,7 +7550,7 @@ struct DICommand_Merge
 extern unsigned char Scaleform_Render_DICommand_Merge_vftable[];
 void Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(void*, void*, void*, void*, void*);
 
-void* Scaleform_Render_DICommand_Merge_ctor_DrawableImage(DICommand_Merge* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, int apArg6, int apArg7, int apArg8, int apArg9)
+void* Scaleform_Render_DICommand_Merge_ctor_DrawableImage(DICommand_Merge* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, unsigned int apArg6, unsigned int apArg7, unsigned int apArg8, unsigned int apArg9)
 {
     Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(apArg1, apArg2, apArg3, apArg4, apArg5);
     apArg1->m0 = Scaleform_Render_DICommand_Merge_vftable;
@@ -7623,7 +7623,7 @@ typedef void (*Callback1V)(uint64_t);
 extern uint8_t Scaleform_Render_DICommand_vftable[];
 extern uint8_t Scaleform_Render_DICommand_Noise_vftable[];
 
-uint64_t * Scaleform_Render_DICommand_Noise_ctor_DrawableImage(uint64_t *self,int64_t *image,uint32_t randomSeed,uint32_t low, uint32_t high,uint32_t channelMask,uint8_t grayscale)
+uint64_t * Scaleform_Render_DICommand_Noise_ctor_DrawableImage(uint64_t *self,int64_t *image,uint32_t randomSeed,uint32_t low, uint32_t high,uint32_t channelMask,bool grayscale)
 {
   *self = reinterpret_cast<uint64_t>(Scaleform_Render_DICommand_vftable);
   if (image != (int64_t *)0x0) {
@@ -7866,7 +7866,7 @@ extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern unsigned char Scaleform_Render_DICommand_PerlinNoise_vftable[];
 void* memcpy_2(void*, void*, unsigned __int64);
 
-void* Scaleform_Render_DICommand_PerlinNoise_ctor_DrawableImage(DICommand_PerlinNoise* apArg1, DrawableImage* apArg2, float apArg3, float apArg4, int apArg5, int apArg6, unsigned char apArg7, unsigned char apArg8, int apArg9, unsigned char apArg10, void* apArg11, int apArg12)
+void* Scaleform_Render_DICommand_PerlinNoise_ctor_DrawableImage(DICommand_PerlinNoise* apArg1, DrawableImage* apArg2, float apArg3, float apArg4, unsigned int apArg5, unsigned int apArg6, bool apArg7, bool apArg8, unsigned int apArg9, bool apArg10, void* apArg11, unsigned int apArg12)
 {
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
     if (apArg2 != 0)
@@ -8051,7 +8051,7 @@ struct Object3
 extern unsigned char Scaleform_Render_DICommand_vftable[];
 extern unsigned char Scaleform_Render_DICommand_SetPixel32_vftable[];
 
-void* Scaleform_Render_DICommand_SetPixel32_ctor_DrawableImage(DICommand_SetPixel32* apArg1, DrawableImage* apArg2, int apArg3, int apArg4, Object3* apArg5, unsigned char apArg6)
+void* Scaleform_Render_DICommand_SetPixel32_ctor_DrawableImage(DICommand_SetPixel32* apArg1, DrawableImage* apArg2, unsigned long apArg3, unsigned long apArg4, Object3* apArg5, bool apArg6)
 {
     apArg1->m0 = Scaleform_Render_DICommand_vftable;
     if (apArg2 != 0)
@@ -8301,7 +8301,7 @@ struct DICommand_Threshold
 extern unsigned char Scaleform_Render_DICommand_Threshold_vftable[];
 void Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(void*, void*, void*, void*, void*);
 
-void* Scaleform_Render_DICommand_Threshold_ctor_DrawableImage(DICommand_Threshold* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, int apArg6, int apArg7, int apArg8, int apArg9, unsigned char apArg10)
+void* Scaleform_Render_DICommand_Threshold_ctor_DrawableImage(DICommand_Threshold* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, int apArg6, unsigned int apArg7, unsigned int apArg8, unsigned int apArg9, bool apArg10)
 {
     Scaleform_Render_DICommand_SourceRect_ctor_DrawableImage(apArg1, apArg2, apArg3, apArg4, apArg5);
     apArg1->m0 = Scaleform_Render_DICommand_Threshold_vftable;
@@ -13039,7 +13039,7 @@ extern bool Scaleform_Render_DICommand_ExecuteSWOnAddCommand(Context* context, D
 void* Scaleform_Render_DICommandQueue_allocCommandFromPage(void*,uint32_t,void*);
 void Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(void*);
 
-void Scaleform_Render_DrawableImage_Noise(DrawableImage* obj, uint32_t randomSeed, uint32_t low, uint32_t high, uint32_t channelMask, uint8_t grayscale)
+void Scaleform_Render_DrawableImage_Noise(DrawableImage* obj, uint32_t randomSeed, uint32_t low, uint32_t high, uint32_t channelMask, bool grayscale)
 {
     Context context;
     context.header = reinterpret_cast<const ContextVtable*>(&Scaleform_Render_DICommand_vftable);

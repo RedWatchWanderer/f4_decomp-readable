@@ -60,6 +60,10 @@ __m128 hkMath_quadReciprocal_hkbnpPhysicsInterface(const __m128* values)
 
 // @f4 0x1418d4200
 namespace ns_hkbnpPhysicsInterface_ctor_hknpWorld {
+class hkBlockStreamAllocator;
+class hkTaskQueue;
+class hkThreadPool;
+class hknpWorld;
 struct hkbnpPhysicsInterface;
 
 struct hkbnpPhysicsInterface
@@ -97,7 +101,7 @@ extern unsigned char hkbnpPhysicsInterface_vftable_hkReferencedObject[];
 extern unsigned char hkbnpPhysicsInterface_vftable_hkbSpatialQueryInterface[];
 void hkbnpPhysicsInterface_init(void*, void*, void*, void*, void*);
 
-void* hkbnpPhysicsInterface_ctor_hknpWorld(hkbnpPhysicsInterface* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5)
+void* hkbnpPhysicsInterface_ctor_hknpWorld(hkbnpPhysicsInterface* apArg1, hknpWorld* apArg2, hkTaskQueue* apArg3, hkThreadPool* apArg4, hkBlockStreamAllocator* apArg5)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkbnpPhysicsInterface_vftable_hkReferencedObject;
@@ -1823,6 +1827,7 @@ hkbRagdollInterface * hkbnpPhysicsInterface::createRagdollInterface(hkbCharacter
 
 // @f4 0x1418d54a0
 namespace ns_hkbnpPhysicsInterface_createRagdollController {
+class hkbnpPhysicsInterface;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 struct Provider
@@ -1852,10 +1857,10 @@ static inline void* Acquire()
     return static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->unk58->unk08(0x18);
 }
 
-void* hkbnpPhysicsInterface_createRagdollController(void* owner, const int8_t* selector, hkbRagdollControllerInstanceSetup* source)
+void* hkbnpPhysicsInterface_createRagdollController(const hkbnpPhysicsInterface* owner, const int8_t* selector, const hkbRagdollControllerInstanceSetup& source)
 {
     int value = *selector;
-    void* item = source->m_ragdollInterface;
+    void* item = source.m_ragdollInterface;
     switch (value)
     {
     case 2:
@@ -2322,6 +2327,7 @@ void hkbnpPhysicsInterface_step(Self* self, float value)
 
 // @f4 0x1418d5f90
 namespace ns_hkbnpPhysicsInterface_endFrame {
+class hkbnpPhysicsInterface;
 struct Object;
 struct Object2;
 
@@ -2346,7 +2352,7 @@ extern int hkMonitorStream_m_instance;
 void* hkbnpPhysicsInterface_cleanUpHandles(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hkbnpPhysicsInterface_endFrame(void* apArg1)
+void hkbnpPhysicsInterface_endFrame(hkbnpPhysicsInterface* apArg1)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -2646,6 +2652,7 @@ void hkbnpPhysicsInterface::getRigidBodyFutureTransformImpl(hkReferencedObject* 
 
 // @f4 0x1418d63e0
 namespace ns_hkbnpPhysicsInterface_getRigidBodyLocalFrameImpl {
+class hkReferencedObject;
 struct hkbnpPhysicsInterface;
 struct Object2;
 
@@ -3893,7 +3900,7 @@ struct hkbnpPhysicsInterface
     CRITICAL_SECTION* m_criticalSection;
 };
 
-void hkbnpPhysicsInterface_lock(hkbnpPhysicsInterface* const object)
+void hkbnpPhysicsInterface_lock(hkbnpPhysicsInterface* object)
 {
     if (object->unknown008 != 0)
         EnterCriticalSection(object->m_criticalSection);
@@ -7038,6 +7045,7 @@ void hkbPhysicsInterface::endFrame()
 
 // @f4 0x1418dab00
 namespace ns_hkbPhysicsInterface_getRigidBodyFutureTransformImpl {
+class hkReferencedObject;
 struct hkbPhysicsInterface;
 
 struct hkbPhysicsInterface

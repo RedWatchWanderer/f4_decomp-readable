@@ -366,6 +366,7 @@ BSMultiBoundNode* BSMultiBoundNode_ctor(BSMultiBoundNode* apThis)
 
 // @f4 0x141cd87d0
 namespace ns_BSMultiBoundNode_ctor_NiNode {
+class NiNode;
 extern "C" void BSNiNode_ctor_NiNode(void* self, void* param, uint8_t flag);
 extern "C" void* BSMultiBoundNode_vftable;
 
@@ -377,7 +378,7 @@ struct BSMultiBoundNode {
     void* unk148;
 };
 
-extern "C" BSMultiBoundNode* BSMultiBoundNode_ctor_NiNode(BSMultiBoundNode* self, void* param)
+extern "C" BSMultiBoundNode* BSMultiBoundNode_ctor_NiNode(BSMultiBoundNode* self, NiNode* param)
 {
     BSNiNode_ctor_NiNode(self, param, 1);
     self->vtable = &BSMultiBoundNode_vftable;

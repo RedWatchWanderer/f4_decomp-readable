@@ -286,6 +286,7 @@ bool BSPathSmootherPOVSearch_IsGoalNode(BSPathSmootherPOVSearch* object, void** 
 
 // @f4 0x1424ccf90
 namespace ns_BSPathSmootherPOVSearch_BuildPOVList {
+class BSPathSmootherPOVSearch;
 void BSPathSmootherPOVSearch_AddStartPOV(void*);
 void BSPathSmootherPOVSearch_AddPOVsFromTrianglePath(void*);
 void BSPathSmootherPOVSearch_AddPOVsFromAvoidNodes(void*);
@@ -293,7 +294,7 @@ void BSPathSmootherPOVSearch_AddPOVsFromStaticAvoidNodes(void*);
 void BSPathSmootherPOVSearch_AddGoalPOV(void*);
 void BSPathSmootherPOVSearch_AddGoalPOVsForGoalsOnNavMeshEdge(void*);
 
-void BSPathSmootherPOVSearch_BuildPOVList(void* apArg1)
+void BSPathSmootherPOVSearch_BuildPOVList(BSPathSmootherPOVSearch* apArg1)
 {
     BSPathSmootherPOVSearch_AddStartPOV(apArg1);
     BSPathSmootherPOVSearch_AddPOVsFromTrianglePath(apArg1);

@@ -552,6 +552,7 @@ void Owner::PlayerCharacter_RemoveActorFromPlayercombatList()
 
 // @f4 0x140efbc40
 namespace ns_PlayerCharacter_AddActorToPlayerCombatList {
+class Actor;
 extern "C" void* CombatManager_CreateCombatGroup(void* self);
 extern "C" void CombatGroup_AddMember(void* self, void* obj);
 extern "C" void CombatGroup_AddTarget(void* self, void* arg);
@@ -564,7 +565,7 @@ struct PlayerCharacter {
     void* pCombatGroup;
 };
 
-extern "C" void PlayerCharacter_AddActorToPlayerCombatList(PlayerCharacter* self, void* arg)
+extern "C" void PlayerCharacter_AddActorToPlayerCombatList(PlayerCharacter* self, Actor* arg)
 {
     bool created = (self->pCombatGroup == nullptr);
     if (created) {
@@ -716,10 +717,11 @@ void PlayerCharacter::UpdatePlayerCombat(float afDelta) {
 
 // @f4 0x140efbe80
 namespace ns_PlayerCharacter_StopPlayerCombat {
+class PlayerCharacter;
 extern "C" void CombatGroup_RemoveMember_Actor(void* a, void* b);
 extern "C" void Actor_NotifyCombatStateChanged(void* self, int flag);
 
-extern "C" void PlayerCharacter_StopPlayerCombat(void* self)
+extern "C" void PlayerCharacter_StopPlayerCombat(PlayerCharacter* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     void* ptr = *reinterpret_cast<void**>(p + 0xC78);

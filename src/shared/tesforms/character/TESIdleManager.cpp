@@ -258,6 +258,7 @@ void TESIdleManager::AddLoadedIdle(TESIdleForm* apIdle) {
 
 // @f4 0x1405aa300
 namespace ns_TESIdleManager_RemoveLoadedIdle {
+class TESIdleForm;
 struct Member {
     uint64_t value;
 };
@@ -310,6 +311,7 @@ void TESIdleManager_AddIdleForAction(void* unused, void* value, TESIdleManager_A
 
 // @f4 0x1405aa550
 namespace ns_TESIdleManager_IsRootIdle {
+class TESIdleManager;
 class TESForm;
 struct IDLE_ANIM_ROOT {
     uint64_t unk00;
@@ -320,7 +322,7 @@ struct IDLE_ANIM_ROOT {
 TESForm* NiFormArray_GetFormAt(IDLE_ANIM_ROOT* list, uint32_t index);
 
 // True when form is one of the list's entries.
-bool TESIdleManager_IsRootIdle(void* unused, TESForm* form, IDLE_ANIM_ROOT* list) {
+bool TESIdleManager_IsRootIdle(const TESIdleManager* unused, TESForm* form, IDLE_ANIM_ROOT* list) {
     bool found = false;
     if (form && list) {
         uint32_t count = list->ActionAnimA_m_uiSize;
@@ -977,11 +979,13 @@ NiFormArray* TESIdleManager::GetLooseIdleArray(const char* apBehaviorGraphName) 
 
 // @f4 0x1405aaf80
 namespace ns_TESIdleManager_GetLooseIdleArray_TESForm {
+class TESForm;
+class TESIdleManager;
 void* TESIdleManager_GetIdleAnimRoot_TESForm(void* self);
 
 // Returns the entry sitting past the header of the object found for the
 // given side, or null when there is none.
-void* TESIdleManager_GetLooseIdleArray(void* self, void* other)
+void* TESIdleManager_GetLooseIdleArray(void* self, TESForm* other)
 {
     void* result = NULL;
 
@@ -1061,6 +1065,8 @@ void TESIdleManager::TESIdleManager_RemoveAsActionRoot(TESForm* form)
 
 // @f4 0x1405ab170
 namespace ns_TESIdleManager_GetIdleToPlay_TESObjectREFR {
+class TESIdleManager;
+class TESObjectREFR;
 // Scrap-heap allocator of a local array: heap pointer, entry pointer, capacity.
 class BSScrapArrayAllocator
 {
@@ -1132,7 +1138,7 @@ QueryContext* ConditionCheckParams_ctor_TESForm(QueryContext* context, Form* for
 Match* TESIdleForm_GetIdleToPlay(Entry* entry, QueryContext* context, void* referenceData);
 bool TESIdleForm_CheckIdleEvent(Match* match);
 
-Match* TESIdleManager_GetIdleToPlay_TESObjectREFR(void* source, Form* form, void* target, BGSAction* owner)
+Match* TESIdleManager_GetIdleToPlay_TESObjectREFR(TESIdleManager* source, Form* form, TESObjectREFR* target, const BGSAction* owner)
 {
     Match* result = 0;
     if (owner == 0)
@@ -1347,6 +1353,8 @@ bool TESIdleManager::CollectActionIdlesForRoot(
 
 // @f4 0x1405ab8c0
 namespace ns_TESIdleManager_GetBehaviorGraphNameForForm {
+class NiAVObject;
+class TESForm;
 void* TESModel_GetModel_TESForm(void* form);
 void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(void* model, void* argA, void* argB);
 void* BSFixedString_operator_assign(void* target, void* source);

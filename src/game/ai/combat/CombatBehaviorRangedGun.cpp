@@ -1484,18 +1484,19 @@ void CombatBehaviorGunBurstFire::Enter() throw() {
 
 // @f4 0x140890a20
 namespace ns_CombatBehaviorGunBurstFire_SaveGame {
+class BGSSaveFormBuffer;
 // src: reasoned name. Three pointer-sized parts handled the same way.
 struct CombatBehaviorGunBurstFire {
     void* UpdateTimer;   // 00
     void* FireTimer;  // 08
     void* CooldownTimer;   // 10
-    void SaveGame(void* argument);
+    void SaveGame(BGSSaveFormBuffer* argument);
 };
 
 void AITimer_SaveGame(void* part, void* argument);  // handles one part
 
 // src: reasoned name (one instance of a template). Hands each of the three parts and the argument to 0x140e8f060.
-void CombatBehaviorGunBurstFire::SaveGame(void* argument)
+void CombatBehaviorGunBurstFire::SaveGame(BGSSaveFormBuffer* argument)
 {
     AITimer_SaveGame(&UpdateTimer, argument);
     AITimer_SaveGame(&FireTimer, argument);
@@ -1505,18 +1506,19 @@ void CombatBehaviorGunBurstFire::SaveGame(void* argument)
 
 // @f4 0x140890a60
 namespace ns_CombatBehaviorGunBurstFire_LoadGame {
+class BGSLoadFormBuffer;
 // src: reasoned name. Three pointer-sized parts handled the same way.
 struct CombatBehaviorGunBurstFire {
     void* UpdateTimer;   // 00
     void* FireTimer;  // 08
     void* CooldownTimer;   // 10
-    void LoadGame(void* argument);
+    void LoadGame(BGSLoadFormBuffer* argument);
 };
 
 void AITimer_LoadGame(void* part, void* argument);  // handles one part
 
 // src: reasoned name (one instance of a template). Hands each of the three parts and the argument to 0x140e8f110.
-void CombatBehaviorGunBurstFire::LoadGame(void* argument)
+void CombatBehaviorGunBurstFire::LoadGame(BGSLoadFormBuffer* argument)
 {
     AITimer_LoadGame(&UpdateTimer, argument);
     AITimer_LoadGame(&FireTimer, argument);
@@ -2425,16 +2427,17 @@ void CombatBehaviorGunFireCharge::Update()
 
 // @f4 0x140891490
 namespace ns_CombatBehaviorGunFireCharge_SaveGame {
+class BGSSaveFormBuffer;
 struct CombatBehaviorGunFireCharge
 {
     uint8_t unknown000[0x8];
     uint8_t unknown008;
-    void SaveGame(void* data);
+    void SaveGame(BGSSaveFormBuffer* data);
 };
 
 void AITimer_SaveGame(void* object, void* data);
 
-void CombatBehaviorGunFireCharge::SaveGame(void* data)
+void CombatBehaviorGunFireCharge::SaveGame(BGSSaveFormBuffer* data)
 {
     AITimer_SaveGame(this, data);
     AITimer_SaveGame(&unknown008, data);
@@ -2443,9 +2446,10 @@ void CombatBehaviorGunFireCharge::SaveGame(void* data)
 
 // @f4 0x1408914d0
 namespace ns_CombatBehaviorGunFireCharge_LoadGame {
+class BGSLoadFormBuffer;
 void AITimer_LoadGame(NiObject* object, void* arg);
 
-void CombatBehaviorGunFireCharge_LoadGame(NiObject* object, void* arg)
+void CombatBehaviorGunFireCharge_LoadGame(NiObject* object, BGSLoadFormBuffer* arg)
 {
     AITimer_LoadGame(object, arg);
     AITimer_LoadGame(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object) + 8), arg);
@@ -2817,7 +2821,7 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatBehaviorGunReloadBehindCover_SaveGame(CombatBehaviorGunReloadBehindCover* self, BGSSaveFormBuffer* buffer)
+extern "C" void CombatBehaviorGunReloadBehindCover_SaveGame(const CombatBehaviorGunReloadBehindCover* self, BGSSaveFormBuffer* buffer)
 {
     CombatObjectT_Save_CombatObject(buffer, self->spPath);
     float x = self->StartLocation_x;

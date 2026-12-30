@@ -133,18 +133,18 @@ inline void StreamRead(NiStream* stream, float* value)
     s->absolutePos += s->DoRead(value, 4);
 }
 
-void BSPSysSimpleColorModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStream* stream)
+void BSPSysSimpleColorModifier_LoadBinary(BSPSysSimpleColorModifier* self, NiStream& stream)
 {
-    NiPSysModifier_LoadBinary(self, stream);
-    StreamRead(stream, &self->fadeInPercent);
-    StreamRead(stream, &self->fadeOutPercent);
-    StreamRead(stream, &self->color1EndPercent);
-    StreamRead(stream, &self->color1StartPercent);
-    StreamRead(stream, &self->color2EndPercent);
-    StreamRead(stream, &self->color2StartPercent);
-    NiColorA_LoadBinary(&self->colors[0], stream);
-    NiColorA_LoadBinary(&self->colors[1], stream);
-    NiColorA_LoadBinary(&self->colors[2], stream);
+    NiPSysModifier_LoadBinary(self, &stream);
+    StreamRead(&stream, &self->fadeInPercent);
+    StreamRead(&stream, &self->fadeOutPercent);
+    StreamRead(&stream, &self->color1EndPercent);
+    StreamRead(&stream, &self->color1StartPercent);
+    StreamRead(&stream, &self->color2EndPercent);
+    StreamRead(&stream, &self->color2StartPercent);
+    NiColorA_LoadBinary(&self->colors[0], &stream);
+    NiColorA_LoadBinary(&self->colors[1], &stream);
+    NiColorA_LoadBinary(&self->colors[2], &stream);
 }
 }   // namespace ns_BSPSysSimpleColorModifier_LoadBinary
 
@@ -191,22 +191,22 @@ struct BSPSysSimpleColorModifier
     float color2EndPercent;   // 70
     float color2StartPercent; // 74
 
-    void SaveBinary(NiStream* stream);
+    void SaveBinary(NiStream& stream);
 };
 
 // src: RTTI BSPSysSimpleColorModifier, virtual slot 30 (stream save)
-void BSPSysSimpleColorModifier::SaveBinary(NiStream* stream)
+void BSPSysSimpleColorModifier::SaveBinary(NiStream& stream)
 {
-    NiPSysModifier_SaveBinary(this, stream);
-    stream->output->Write(&fadeInPercent, 4);
-    stream->output->Write(&fadeOutPercent, 4);
-    stream->output->Write(&color1EndPercent, 4);
-    stream->output->Write(&color1StartPercent, 4);
-    stream->output->Write(&color2EndPercent, 4);
-    stream->output->Write(&color2StartPercent, 4);
-    NiColorA_SaveBinary(&colors[0], stream);
-    NiColorA_SaveBinary(&colors[1], stream);
-    NiColorA_SaveBinary(&colors[2], stream);
+    NiPSysModifier_SaveBinary(this, &stream);
+    stream.output->Write(&fadeInPercent, 4);
+    stream.output->Write(&fadeOutPercent, 4);
+    stream.output->Write(&color1EndPercent, 4);
+    stream.output->Write(&color1StartPercent, 4);
+    stream.output->Write(&color2EndPercent, 4);
+    stream.output->Write(&color2StartPercent, 4);
+    NiColorA_SaveBinary(&colors[0], &stream);
+    NiColorA_SaveBinary(&colors[1], &stream);
+    NiColorA_SaveBinary(&colors[2], &stream);
 }
 }   // namespace ns_BSPSysSimpleColorModifier_SaveBinary
 

@@ -43109,14 +43109,14 @@ namespace Scaleform
 			class AS3Vectoruint_DIPixelProvider : public Render::DIPixelProvider
 			{
 			public:
-				virtual void WriteNextPixel(UInt32 pixel);
+				virtual void WriteNextPixel(unsigned long pixel);
 
 				UInt32 Location;
 				Instances::fl_vec::Vector_uint& PixelVector;
 			};
 
 			// src: PC_PDB_2019 0x142256430 (Scaleform 4 AS3_Obj_Display_BitmapData.cpp)
-			void AS3Vectoruint_DIPixelProvider::WriteNextPixel(UInt32 pixel)
+			void AS3Vectoruint_DIPixelProvider::WriteNextPixel(unsigned long pixel)
 			{
 				PixelVector.V.Set(Location++, Value(pixel), PixelVector.GetVM().GetClassTraitsUInt());
 			}
@@ -54249,10 +54249,10 @@ public:
     SPtr<Event> CreateEventObject(const ASString& type, bool bubbles, bool cancelable);
     bool Dispatch(Event* evtObj, GFx::DisplayObject* dispObj);
 
-    void tabIndexSet(void* unused, int val);
+    void tabIndexSet(void* unused, long val);
 };
 
-void EventDispatcher::tabIndexSet(void* unused, int val) {
+void EventDispatcher::tabIndexSet(void* unused, long val) {
     pDispObj->TabIndex = static_cast<short>(val);
     ASStringManager* sm = pTraits->pVM->pSub->pStringManager;
     SPtr<Event> e = CreateEventObject(

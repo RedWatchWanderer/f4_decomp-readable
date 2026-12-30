@@ -620,29 +620,29 @@ struct BSLightingShaderMaterial {
     float backLightPower;
     float lookupScale;
 
-    void SaveBinary(NiStream* stream);
+    void SaveBinary(NiStream& stream);
 };
 
 // src: BSLightingShaderMaterial RTTI for the owner, CommonLibF4 BSShaderMaterial.h for the method and material field order.
-void BSLightingShaderMaterial::SaveBinary(NiStream* stream) {
-    stream->output->Write(textureClampMode);
-    stream->output->Write(materialAlpha);
-    stream->output->Write(refractionPower);
-    stream->output->Write(smoothness);
-    NiColor_SaveBinary(specularColor, *stream);
-    stream->output->Write(specularColorScale);
-    stream->output->Write(subSurfaceLightRolloff);
+void BSLightingShaderMaterial::SaveBinary(NiStream& stream) {
+    stream.output->Write(textureClampMode);
+    stream.output->Write(materialAlpha);
+    stream.output->Write(refractionPower);
+    stream.output->Write(smoothness);
+    NiColor_SaveBinary(specularColor, stream);
+    stream.output->Write(specularColorScale);
+    stream.output->Write(subSurfaceLightRolloff);
     float limit = FLT_MAX;
-    stream->output->Write(limit);
-    stream->output->Write(backLightPower);
-    stream->output->Write(lookupScale);
-    stream->output->Write(fresnelPower);
-    stream->output->Write(wetSpecularScale);
-    stream->output->Write(wetSpecularPowerScale);
-    stream->output->Write(wetSpecularMinimum);
-    stream->output->Write(wetEnvironmentMapScale);
-    stream->output->Write(wetFresnelPower);
-    stream->output->Write(wetMetalness);
+    stream.output->Write(limit);
+    stream.output->Write(backLightPower);
+    stream.output->Write(lookupScale);
+    stream.output->Write(fresnelPower);
+    stream.output->Write(wetSpecularScale);
+    stream.output->Write(wetSpecularPowerScale);
+    stream.output->Write(wetSpecularMinimum);
+    stream.output->Write(wetEnvironmentMapScale);
+    stream.output->Write(wetFresnelPower);
+    stream.output->Write(wetMetalness);
 }
 }   // namespace ns_BSLightingShaderMaterialBase_SaveBinary
 
@@ -657,6 +657,8 @@ int BSLightingShaderMaterialBase_GetType(void* self) { return 2; }
 
 // @f4 0x142827270
 namespace ns_BSLightingShaderMaterialBase_OnPrefetchTextures {
+class BSLightingShaderMaterialBase;
+class BSTextureSet;
 extern char BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[];
 void* BSTextureSet_AttemptPrefetch(void* a, void* b, void* table, uint32_t count, uint32_t flags);
 
@@ -1361,15 +1363,15 @@ struct BSLightingShaderMaterialEnvmap {
 void BSLightingShaderMaterialBase_SaveBinary(BSLightingShaderMaterialEnvmap* object, NiStream* context);
 
 // Saves the base part, then the value and the two flags.
-void BSLightingShaderMaterialEnvmap_SaveBinary(BSLightingShaderMaterialEnvmap* object, NiStream* context)
+void BSLightingShaderMaterialEnvmap_SaveBinary(BSLightingShaderMaterialEnvmap* object, NiStream& context)
 {
-    BSLightingShaderMaterialBase_SaveBinary(object, context);
+    BSLightingShaderMaterialBase_SaveBinary(object, &context);
 
-    NiBinaryStream* stream = context->m_pkOstr;
+    NiBinaryStream* stream = context.m_pkOstr;
     stream->m_uiAbsoluteCurrentPos += stream->Write(&object->fEnvmapScale, 4);
-    stream = context->m_pkOstr;
+    stream = context.m_pkOstr;
     stream->m_uiAbsoluteCurrentPos += stream->Write(&object->bUseScreenSpaceReflections, 1);
-    stream = context->m_pkOstr;
+    stream = context.m_pkOstr;
     stream->m_uiAbsoluteCurrentPos += stream->Write(&object->bWetnessControl_UseScreenSpaceReflections, 1);
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_SaveBinary
@@ -1426,6 +1428,8 @@ void BSLightingShaderMaterialEnvmap_LoadBinary(BSLightingShaderMaterialEnvmap* m
 
 // @f4 0x142827950
 namespace ns_BSLightingShaderMaterialEnvmap_OnPrefetchTextures {
+class BSLightingShaderMaterialEnvmap;
+class BSTextureSet;
 extern unsigned char BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[];
 extern unsigned char ctextures_BSLightingShaderMaterial[];
 
@@ -1656,10 +1660,10 @@ struct BSLightingShaderMaterialEnvmap {
 };
 
 // Takes the source's flag (+0x54) unless the object's flag (+0xd5) is already set.
-void BSLightingShaderMaterialEnvmap_DoReceiveValuesFromRootMaterial(BSLightingShaderMaterialEnvmap* object, BSShaderData* source)
+void BSLightingShaderMaterialEnvmap_DoReceiveValuesFromRootMaterial(BSLightingShaderMaterialEnvmap* object, const BSShaderData& source)
 {
     if (!object->value) {
-        object->value = source->value;
+        object->value = source.value;
     }
 }
 }   // namespace ns_BSLightingShaderMaterialEnvmap_DoReceiveValuesFromRootMaterial
@@ -2498,6 +2502,8 @@ void LoadBinary(BSLightingShaderMaterialEye* material, NiStream& stream)
 
 // @f4 0x142828100
 namespace ns_BSLightingShaderMaterialEye_OnPrefetchTextures {
+class BSLightingShaderMaterialEye;
+class BSTextureSet;
 extern const char BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[];
 extern const char ctextures_BSLightingShaderMaterial_2[];
 
@@ -4282,6 +4288,7 @@ int BSLightingShaderMaterialParallax_GetFeature(void* self) { return 3; }
 
 // @f4 0x142828870
 namespace ns_BSLightingShaderMaterialParallax_OnPrefetchTextures {
+class BSTextureSet;
 // Two constant tables of texture slots (read-only data): five entries shared by the material classes, then this
 // class's own one.
 extern const int BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[];
@@ -5390,6 +5397,7 @@ void LoadBinary(BSLightingShaderMaterialParallaxOcc* object, NiStream& stream)
 
 // @f4 0x142828dc0
 namespace ns_BSLightingShaderMaterialParallaxOcc_OnPrefetchTextures {
+class BSTextureSet;
 // Two constant tables of texture slots (read-only data): five entries shared by the material classes, then this
 // class's own one.
 extern const int BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[];
@@ -6262,6 +6270,7 @@ void BSLightingShaderMaterialDismemberment_LoadBinary(void)
 
 // @f4 0x1428291c0
 namespace ns_BSLightingShaderMaterialDismemberment_OnPrefetchTextures {
+class BSTextureSet;
 // Two constant tables of texture slots (read-only data): five entries shared by the material classes, then this
 // class's own one.
 extern const int BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[];
@@ -7567,9 +7576,9 @@ struct BSLightingShaderMaterialSkinTint {
 void BSLightingShaderMaterialBase_SaveBinary(BSLightingShaderMaterialSkinTint* material, NiStream* stream);
 void NiColorA_SaveBinary(const NiColorA* tint, NiStream* stream);
 
-void BSLightingShaderMaterialSkinTint_SaveBinary(BSLightingShaderMaterialSkinTint* material, NiStream* stream) {
-    BSLightingShaderMaterialBase_SaveBinary(material, stream);
-    NiColorA_SaveBinary(&material->kTintColor, stream);
+void BSLightingShaderMaterialSkinTint_SaveBinary(BSLightingShaderMaterialSkinTint* material, NiStream& stream) {
+    BSLightingShaderMaterialBase_SaveBinary(material, &stream);
+    NiColorA_SaveBinary(&material->kTintColor, &stream);
 }
 }   // namespace ns_BSLightingShaderMaterialSkinTint_SaveBinary
 
@@ -7591,10 +7600,10 @@ struct BSLightingShaderMaterialSkinTint {
 extern void BSLightingShaderMaterialBase_LoadBinary(BSLightingShaderMaterialSkinTint*, NiStream*);
 extern void NiColorA_LoadBinary(NiColorA*, NiStream*);
 
-void BSLightingShaderMaterialSkinTint_LoadBinary(BSLightingShaderMaterialSkinTint* material, NiStream* stream)
+void BSLightingShaderMaterialSkinTint_LoadBinary(BSLightingShaderMaterialSkinTint* material, NiStream& stream)
 {
-    BSLightingShaderMaterialBase_LoadBinary(material, stream);
-    NiColorA_LoadBinary(&material->kTintColor, stream);
+    BSLightingShaderMaterialBase_LoadBinary(material, &stream);
+    NiColorA_LoadBinary(&material->kTintColor, &stream);
 }
 }   // namespace ns_BSLightingShaderMaterialSkinTint_LoadBinary
 
@@ -8984,6 +8993,7 @@ int BSLightingShaderMaterialSnow_GetFeature(void* self) { return 14; }
 
 // @f4 0x14282aaa0
 namespace ns_BSLightingShaderMaterialSnow_SaveBinary {
+class NiStream;
 
 struct NiColorA {
     float r;
@@ -9004,10 +9014,10 @@ struct BSLightingShaderMaterialSnow : BSLightingShaderMaterial {
 
 extern void NiColorA_SaveBinary(const NiColorA* color, NiStream* stream);
 
-void BSLightingShaderMaterialSnow_SaveBinary(BSLightingShaderMaterialSnow* material, NiStream* stream)
+void BSLightingShaderMaterialSnow_SaveBinary(BSLightingShaderMaterialSnow* material, NiStream& stream)
 {
-    material->SaveBinary(stream);
-    NiColorA_SaveBinary(&material->kSparkleParams, stream);
+    material->SaveBinary(&stream);
+    NiColorA_SaveBinary(&material->kSparkleParams, &stream);
 }
 }   // namespace ns_BSLightingShaderMaterialSnow_SaveBinary
 
@@ -9783,6 +9793,7 @@ uint64_t BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, ui
 
 // @f4 0x14282b240
 namespace ns_BSLightingShaderMaterialMultiLayerParallax_OnPrefetchTextures {
+class BSTextureSet;
 extern uint8_t BSLightingShaderMaterialBase_PrefetchBaseTextures_cbaseTextures[]; // the layer texture slots
 extern uint8_t ctextures_BSLightingShaderMaterial_7[]; // the parallax texture slots
 

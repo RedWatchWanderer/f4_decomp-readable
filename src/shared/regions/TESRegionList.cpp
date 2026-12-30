@@ -361,10 +361,11 @@ TESRegion* TESRegionList::Find(uint32_t id)
 
 // @f4 0x1402926e0
 namespace ns_TESRegionList_Find_BSStringT {
+class TESRegionList;
 extern char str_empty[];
 extern "C" void* TESRegionList_Find_char(void* self, const char* s);
 
-void* TESRegionList_Find_BSStringT(void* self, const char** p)
+void* TESRegionList_Find_BSStringT(TESRegionList* self, const char** p)
 {
     if (!p)
         return nullptr;
@@ -471,7 +472,7 @@ namespace ns_TESRegionList_HasData {
 typedef uint64_t (*Callback1R)(uint64_t);
 extern uint64_t TESRegionDataList_Find(uint64_t, uint32_t);
 
-uint8_t TESRegionList_HasData(int64_t self,uint32_t aeFind,char abValidate)
+uint8_t TESRegionList_HasData(int64_t self,uint32_t aeFind,bool abValidate)
 {
   int64_t *value1;
   char value2;
@@ -511,12 +512,12 @@ struct NiPoint2
 void TESRegionPoint_ctor(void*);
 void TESRegionList_GetDerivedData_TESRegionPoint(unsigned __int64, unsigned int, void*, unsigned __int64);
 
-void TESRegionList_GetDerivedData_NiPoint2(unsigned __int64 auiArg0, unsigned int auiArg1, NiPoint2* apArg2, unsigned __int64 auiArg3)
+void TESRegionList_GetDerivedData_NiPoint2(unsigned __int64 auiArg0, unsigned int auiArg1, const NiPoint2& apArg2, unsigned __int64 auiArg3)
 {
 	Local18 kLocal18;
 	TESRegionPoint_ctor(&kLocal18);
-	float v0 = apArg2->x;
-	float v1 = apArg2->y;
+	float v0 = apArg2.x;
+	float v1 = apArg2.y;
 	kLocal18.f0 = v0;
 	kLocal18.f4 = v1;
 	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, (unsigned int)auiArg1, &kLocal18, auiArg3);
@@ -543,12 +544,12 @@ struct NiPoint3
 void TESRegionPoint_ctor(void*);
 void TESRegionList_GetDerivedData_TESRegionPoint(unsigned __int64, unsigned int, void*, unsigned __int64);
 
-void TESRegionList_GetDerivedData_NiPoint3(unsigned __int64 auiArg0, unsigned int auiArg1, NiPoint3* apArg2, unsigned __int64 auiArg3)
+void TESRegionList_GetDerivedData_NiPoint3(unsigned __int64 auiArg0, unsigned int auiArg1, const NiPoint3& apArg2, unsigned __int64 auiArg3)
 {
 	Local18 kLocal18;
 	TESRegionPoint_ctor(&kLocal18);
-	float v0 = apArg2->x;
-	float v1 = apArg2->y;
+	float v0 = apArg2.x;
+	float v1 = apArg2.y;
 	kLocal18.f0 = v0;
 	kLocal18.f4 = v1;
 	TESRegionList_GetDerivedData_TESRegionPoint(auiArg0, (unsigned int)auiArg1, &kLocal18, auiArg3);

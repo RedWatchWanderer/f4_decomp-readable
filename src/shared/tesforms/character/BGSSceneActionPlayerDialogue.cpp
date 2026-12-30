@@ -412,6 +412,7 @@ void BGSSceneActionPlayerDialogue::ResetSpeechChallengeInfo()
 
 // @f4 0x1402c5d00
 namespace ns_BGSSceneActionPlayerDialogue_LoadGame {
+class BGSScene;
 
 struct Reader;
 
@@ -459,7 +460,7 @@ TESTopic* ReadTopic(Reader* reader)
     return dynamic_cast<TESTopic*>(TESForm_GetFormByNumericID(formID));
 }
 
-void BGSSceneActionPlayerDialogue_LoadGame(BGSSceneActionPlayerDialogue* data, void* second, Reader* reader)
+void BGSSceneActionPlayerDialogue_LoadGame(BGSSceneActionPlayerDialogue* data, BGSScene* second, Reader* reader)
 {
     data->topic = ReadTopic(reader);
     return BGSSceneAction_LoadGame(data, second, reader);

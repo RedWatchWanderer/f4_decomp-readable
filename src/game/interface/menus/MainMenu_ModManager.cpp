@@ -2905,7 +2905,7 @@ BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance() throw();
 extern const char* sModsDownloadDirectory_uValue_str;
 
 // Builds the manifest path of a Creation Club entry from its contentId and version members.
-void ModManagerPluginUtility_GetManifestFilepath(const Value* entry, BSFixedString* manifestPath)
+void ModManagerPluginUtility_GetManifestFilepath(const Value* entry, BSFixedString& manifestPath)
 {
     ManifestPathString path;
     ManifestMembers members;
@@ -2930,7 +2930,7 @@ void ModManagerPluginUtility_GetManifestFilepath(const Value* entry, BSFixedStri
         const char* dataPath = BSGameDataSystemUtility_QInstance()->dataPath;
         path.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
     }
-    manifestPath->BSFixedString_operator_shl(path.c_str());
+    manifestPath.BSFixedString_operator_shl(path.c_str());
 }
 }   // namespace ns_ModManagerPluginUtility_GetManifestFilepath
 

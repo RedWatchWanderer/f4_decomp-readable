@@ -108,7 +108,7 @@ struct Sub {
     uint64_t unk10;
 };
 
-extern "C" uint64_t SaveStorageWrapper_GetPosition(SaveStorageWrapper* self)
+extern "C" uint64_t SaveStorageWrapper_GetPosition(const SaveStorageWrapper* self)
 {
     uint64_t rdi = 0;
     if (self->UseStreamBuffer != 0) {
@@ -257,7 +257,7 @@ struct LoadStorageWrapper
 
 unsigned int BGSSaveLoadFile_GetFilePosition(unsigned __int64);
 
-unsigned int LoadStorageWrapper_GetPosition(LoadStorageWrapper* apThis)
+unsigned int LoadStorageWrapper_GetPosition(const LoadStorageWrapper* apThis)
 {
 	unsigned int u202 = BGSSaveLoadFile_GetFilePosition(apThis->rFile);
 	return (unsigned int)u202 - apThis->uiStartingFilePosition;

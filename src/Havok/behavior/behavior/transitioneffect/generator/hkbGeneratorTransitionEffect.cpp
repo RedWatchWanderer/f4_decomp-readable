@@ -818,6 +818,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1418d41a0
 namespace ns_hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect {
+class hkbBehaviorGraph;
 struct hkbGenerator;
 struct Object2;
 

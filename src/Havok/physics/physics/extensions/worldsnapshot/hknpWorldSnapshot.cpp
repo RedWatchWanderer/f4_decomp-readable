@@ -456,6 +456,7 @@ AddObjectListener* hkPackfileWriter_AddObjectListener_ctor(AddObjectListener* ap
 
 // @f4 0x141dd89f0
 namespace ns_ObjectConverter_ctor {
+class hkVtableClassRegistry;
 struct ObjectConverter;
 
 struct ObjectConverter
@@ -491,6 +492,8 @@ ObjectConverter* ObjectConverter_ctor(ObjectConverter* apArg1, void* apArg2)
 
 // @f4 0x141dd8a30
 namespace ns_ObjectConverter_ReplacedGeometry_ctor {
+class hknpDefaultExternMeshShapeGeometry;
+class hknpExternMeshShapeGeometry;
 struct ReplacedGeometry;
 
 struct ReplacedGeometry

@@ -335,7 +335,7 @@ struct hkStorageSkinnedMeshShape
     Part* m_parts_m_data;
 };
 
-void hkStorageSkinnedMeshShape_getPart(hkStorageSkinnedMeshShape* container, int index, Part* out)
+void hkStorageSkinnedMeshShape_getPart(const hkStorageSkinnedMeshShape* container, int index, Part* out)
 {
     Part* entry = &container->m_parts_m_data[index];
     out->unk00 = entry->unk00;

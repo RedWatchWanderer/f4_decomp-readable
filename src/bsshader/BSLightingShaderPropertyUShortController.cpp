@@ -150,16 +150,16 @@ struct BSLightingShaderPropertyUShortController {
     char unknown000[0x50];
     uint32_t uiType;
 
-    void BSLightingShaderPropertyUShortController_LoadBinary(NiStream* file);
+    void BSLightingShaderPropertyUShortController_LoadBinary(NiStream& file);
 };
 
 void NiFloatInterpController_LoadBinary(BSLightingShaderPropertyUShortController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController_LoadBinary(NiStream* file)
+void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController_LoadBinary(NiStream& file)
 {
-    NiFloatInterpController_LoadBinary(this, file);
-    NiBinaryStream* s = file->m_pkIstr;
+    NiFloatInterpController_LoadBinary(this, &file);
+    NiBinaryStream* s = file.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_LoadBinary
@@ -172,11 +172,11 @@ struct NiStream;
 extern __declspec(thread) unsigned int etMemContextS;
 void NiFloatInterpController_LinkObject(BSLightingShaderPropertyUShortController* controller, NiStream* stream) throw();
 
-void BSLightingShaderPropertyUShortController_LinkObject(BSLightingShaderPropertyUShortController* controller, NiStream* stream) {
+void BSLightingShaderPropertyUShortController_LinkObject(BSLightingShaderPropertyUShortController* controller, NiStream& stream) {
     const unsigned int kShaderControllerContext = 0x1C;
     const unsigned int previousContext = etMemContextS;
     etMemContextS = kShaderControllerContext;
-    NiFloatInterpController_LinkObject(controller, stream);
+    NiFloatInterpController_LinkObject(controller, &stream);
     etMemContextS = previousContext;
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_LinkObject
@@ -215,16 +215,16 @@ struct BSLightingShaderPropertyUShortController {
     char unknown000[0x50];
     uint32_t uiType;
 
-    void BSLightingShaderPropertyUShortController_SaveBinary(NiStream* file);
+    void BSLightingShaderPropertyUShortController_SaveBinary(NiStream& file);
 };
 
 void NiFloatInterpController_SaveBinary(BSLightingShaderPropertyUShortController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController_SaveBinary(NiStream* file)
+void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortController_SaveBinary(NiStream& file)
 {
-    NiFloatInterpController_SaveBinary(this, file);
-    NiBinaryStream* s = file->m_pkOstr;
+    NiFloatInterpController_SaveBinary(this, &file);
+    NiBinaryStream* s = file.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_SaveBinary
@@ -595,10 +595,10 @@ struct BSLightingShaderPropertyUShortController {
     uint64_t m_spNext;
     uint64_t m_spInterpolator;
     int uiType;
-    void SetType(int value);
+    void SetType(unsigned int value);
 };
 
-void BSLightingShaderPropertyUShortController::SetType(int value) {
+void BSLightingShaderPropertyUShortController::SetType(unsigned int value) {
     uiType = value;
 }
 }   // namespace ns_BSLightingShaderPropertyUShortController_SetType

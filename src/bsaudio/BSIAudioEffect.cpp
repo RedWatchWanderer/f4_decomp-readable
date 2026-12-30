@@ -359,26 +359,26 @@ struct BSOverdriveParams {
     float gain, mix, output, drive;
 };
 
-bool BSAudioEffects_BSOverdriveParams_Serialize(const BSOverdriveParams* effect, BSStorage* stream) {
+bool BSAudioEffects_BSOverdriveParams_Serialize(const BSOverdriveParams* effect, BSStorage& stream) {
     {
         unsigned version = 1;
-        if (stream->put(version)) goto failed;
+        if (stream.put(version)) goto failed;
     }
     {
         float gain = effect->gain;
-        if (stream->put(gain)) goto failed;
+        if (stream.put(gain)) goto failed;
     }
     {
         float mix = effect->mix;
-        if (stream->put(mix)) goto failed;
+        if (stream.put(mix)) goto failed;
     }
     {
         float drive = effect->drive;
-        if (stream->put(drive)) goto failed;
+        if (stream.put(drive)) goto failed;
     }
     {
         float output = effect->output;
-        if (stream->put(output)) goto failed;
+        if (stream.put(output)) goto failed;
     }
     return true;
 failed:

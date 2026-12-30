@@ -292,6 +292,7 @@ ErrorCode Demand(const char *apNameText, RHandle &arResult, bool abForceReload) 
 
 // @f4 0x141c9d210
 namespace ns_BSMaterialDB_QueuedHandles_ctor {
+class QueuedFile;
 // BSMaterialDB::QueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2> (primary vtable at +0,
 // BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
 struct QueuedHandles {
@@ -317,7 +318,7 @@ void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(QueuedHandles* collect
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSMaterialDB::QueuedHandles (BSQueuedResourceCollection constructor inlined)
-QueuedHandles* ConstructBSMaterialDB_QueuedHandles(QueuedHandles* handles, void* aePriority, void* apParent)
+QueuedHandles* ConstructBSMaterialDB_QueuedHandles(QueuedHandles* handles, void* aePriority, QueuedFile* apParent)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, false);
     handles->vtable = BSQueuedResourceCollection_vftable_BSMaterialDB_QueuedFile;

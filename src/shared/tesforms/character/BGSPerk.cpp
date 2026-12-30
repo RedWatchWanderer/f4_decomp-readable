@@ -155,6 +155,8 @@ void PerkAdded_UnregisterSink(Object* object)
 
 // @f4 0x14056f330
 namespace ns_PerkAdded_NotifyOfAddedPerk {
+class Actor;
+class BGSPerk;
 // The lookup key handed to the registry call.  src: reasoned name
 struct Event {
     void* owner;    // +0x00
@@ -510,6 +512,7 @@ void BGSQuestPerkEntry_ApplyPerkEntry(BGSQuestPerkEntry* objective, Actor* actor
 
 // @f4 0x14056f830
 namespace ns_BGSQuestPerkEntry_RemovePerkEntry {
+class Actor;
 extern "C" void* Actor_GetActorHandle(void* self, void* out);
 extern "C" void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_Notify(void* self, void* out, uint32_t value);
 
@@ -517,7 +520,7 @@ struct BGSQuestPerkEntry {
     uint8_t unk00[0x220];
 };
 
-extern "C" void BGSQuestPerkEntry_RemovePerkEntry(BGSQuestPerkEntry* self, void* arg)
+extern "C" void BGSQuestPerkEntry_RemovePerkEntry(BGSQuestPerkEntry* self, Actor* arg)
 {
     void* out;
     uint32_t value = *static_cast<uint32_t*>(Actor_GetActorHandle(arg, &out));
@@ -916,6 +919,7 @@ void BGSEntryPointPerkEntry::ClearData()
 
 // @f4 0x14056ff20
 namespace ns_BGSEntryPointPerkEntry_InitItem {
+class TESForm;
 // A perk-entry effect object.  src: reasoned name
 class BGSEntryPointFunctionData
 {
@@ -952,7 +956,7 @@ public:
 extern "C" void TESCondition_InitItem(TESCondition* pData, void* pArg);
 
 // Runs the perk entry point.  src: reasoned name
-void BGSEntryPointPerkEntry_InitItem(BGSEntryPointPerkEntry* pThis, void* pArg)
+void BGSEntryPointPerkEntry_InitItem(BGSEntryPointPerkEntry* pThis, TESForm* pArg)
 {
     for (uint32_t i = 0; i < pThis->m_uiCount; ++i)
         TESCondition_InitItem(&pThis->m_pData[i], pArg);
@@ -1074,7 +1078,7 @@ struct BGSEntryPointPerkEntry
 
 extern void BGSEntryPoint_SetConditionParams(int index, void* context, void* const* values);
 
-void BGSEntryPointPerkEntry_SetConditionParams(const BGSEntryPointPerkEntry* record, void* context, void* const* values)
+void BGSEntryPointPerkEntry_SetConditionParams(BGSEntryPointPerkEntry* record, void* context, void* const* values)
 {
     BGSEntryPoint_SetConditionParams(record->Data_cEntryPoint, context, values);
 }
@@ -2256,7 +2260,7 @@ struct BGSPerkEntry
     unsigned char index, priority;
 };
 
-int BGSPerk_PerkEntryPrioritySortFunction(const BGSPerkEntry* left, const BGSPerkEntry* right)
+int BGSPerk_PerkEntryPrioritySortFunction(BGSPerkEntry* left, BGSPerkEntry* right)
 {
     if (left->priority > right->priority) return -1;
     if (left->priority < right->priority) return 1;
@@ -2372,6 +2376,7 @@ void BGSPerk::ApplyPerk(Actor* apActor, unsigned char acOldRank, unsigned char a
 
 // @f4 0x140571190
 namespace ns_BGSPerk_RemovePerk {
+class Actor;
 struct Child
 {
     virtual ~Child();
@@ -2425,11 +2430,11 @@ struct BGSPerk
     uint64_t PerkConditions;
     ChildArray children;
 
-    void BGSPerk_RemovePerk(void* arg);
+    void BGSPerk_RemovePerk(Actor* arg);
 };
 
 // Passes the argument to every child in the array (slot 12), skipping empty entries.
-void BGSPerk::BGSPerk_RemovePerk(void* arg)
+void BGSPerk::BGSPerk_RemovePerk(Actor* arg)
 {
     for (Child* child : children) {
         if (child)
@@ -5869,10 +5874,10 @@ namespace ns_BGSPerk_SetNextPerk {
 struct BGSPerk {
     char m_pad_0x0[0x80];
     void* pNextPerk;
-    void SetNextPerk(void* v);
+    void SetNextPerk(BGSPerk* v);
 };
 
-void BGSPerk::SetNextPerk(void* v) { pNextPerk = v; }
+void BGSPerk::SetNextPerk(BGSPerk* v) { pNextPerk = v; }
 }   // namespace ns_BGSPerk_SetNextPerk
 
 // @f4 0x1405742d0

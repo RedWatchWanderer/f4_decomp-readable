@@ -559,7 +559,7 @@ struct InputMappingCollector
 	unsigned char bUsePCKey;
 };
 
-InputMappingCollector* nsStartMenu_InputMapping_InputMappingCollector_ctor(InputMappingCollector* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4)
+InputMappingCollector* nsStartMenu_InputMapping_InputMappingCollector_ctor(InputMappingCollector* apThis, unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, bool auiArg4)
 {
 	apThis->rMovie = auiArg1;
 	apThis->eDevice = (unsigned int)auiArg2;

@@ -577,10 +577,11 @@ void BGSInventoryList_RemoveTemporaryItems(void* apArg1)
 
 // @f4 0x1401ac290
 namespace ns_BGSInventoryList_RemoveDefaultLeveledItems {
+class BGSInventoryList;
 void BGSInventoryList_RemoveItemsConditionally(void*, void (*)());
 void StackConditionFunctions_IsLeveledItem();
 
-void BGSInventoryList_RemoveDefaultLeveledItems(void* apArg1)
+void BGSInventoryList_RemoveDefaultLeveledItems(BGSInventoryList* apArg1)
 {
     BGSInventoryList_RemoveItemsConditionally(apArg1, StackConditionFunctions_IsLeveledItem);
 }
@@ -588,10 +589,11 @@ void BGSInventoryList_RemoveDefaultLeveledItems(void* apArg1)
 
 // @f4 0x1401ac2b0
 namespace ns_BGSInventoryList_RemoveNonAliasItems {
+class BGSInventoryList;
 void BGSInventoryList_RemoveItemsConditionally(void*, void (*)());
 void StackConditionFunctions_IsNotAliased();
 
-void BGSInventoryList_RemoveNonAliasItems(void* apArg1)
+void BGSInventoryList_RemoveNonAliasItems(BGSInventoryList* apArg1)
 {
     BGSInventoryList_RemoveItemsConditionally(apArg1, StackConditionFunctions_IsNotAliased);
 }
@@ -5367,10 +5369,10 @@ struct ProcessWeaponStrikeMagicFunctor {
     uint64_t unk08;
     uint64_t unk10;
     EnchantmentItem* pEnchantmentOUT;
-    void* QFoundEnchantment();
+    EnchantmentItem* QFoundEnchantment();
 };
 
-void* ProcessWeaponStrikeMagicFunctor::QFoundEnchantment() {
+EnchantmentItem* ProcessWeaponStrikeMagicFunctor::QFoundEnchantment() {
     return pEnchantmentOUT;
 }
 }   // namespace ns_ProcessWeaponStrikeMagicFunctor_QFoundEnchantment
@@ -5384,10 +5386,10 @@ struct ProcessWeaponStrikeMagicFunctor {
     uint64_t unk10;
     uint64_t pEnchantmentOUT;
     AlchemyItem* pPoisonOUT;
-    void* QFoundPoison();
+    AlchemyItem* QFoundPoison();
 };
 
-void* ProcessWeaponStrikeMagicFunctor::QFoundPoison() {
+AlchemyItem* ProcessWeaponStrikeMagicFunctor::QFoundPoison() {
     return pPoisonOUT;
 }
 }   // namespace ns_ProcessWeaponStrikeMagicFunctor_QFoundPoison
@@ -5500,10 +5502,11 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_RemoveFast(ItemArray* self,
 
 // @f4 0x1401b10e0
 namespace ns_ModTimeLeftFunctor_WriteDataImpl {
+class ModTimeLeftFunctor;
 extern "C" float ExtraDataList_GetTimeLeft(void* self);
 extern "C" void ExtraDataList_SetTimeLeft(void* self, float timeLeft);
 
-extern "C" void ModTimeLeftFunctor_WriteDataImpl(void* self, void* unused, void* obj)
+extern "C" void ModTimeLeftFunctor_WriteDataImpl(ModTimeLeftFunctor* self, void* unused, void* obj)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     uint8_t* o = reinterpret_cast<uint8_t*>(obj);
@@ -5604,7 +5607,7 @@ struct Stack {
 void ExtraDataList_SetOriginalReferenceExtra(Target* target, uint32_t* value);
 
 // Hands the source's value to the holder's target.
-void SetItemOriginalReferenceFunctor_WriteDataImpl(const SetItemOriginalReferenceFunctor* source, Unused* unused, Stack* holder)
+void SetItemOriginalReferenceFunctor_WriteDataImpl(SetItemOriginalReferenceFunctor* source, Unused* unused, Stack* holder)
 {
     uint32_t value = source->hRef;
     ExtraDataList_SetOriginalReferenceExtra(holder->spExtra, &value);

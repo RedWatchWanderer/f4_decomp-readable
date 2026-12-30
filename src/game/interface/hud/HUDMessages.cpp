@@ -2915,13 +2915,13 @@ void BSFixedString_ctor_2(void* string, const void* other);  // copies one strin
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies both strings and
 // the three bytes; returns the copy.
-ShowHUDMessageEvent* ShowHUDMessageEvent_ctor_HUDMessages(ShowHUDMessageEvent* record, const ShowHUDMessageEvent* other)
+ShowHUDMessageEvent* ShowHUDMessageEvent_ctor_HUDMessages(ShowHUDMessageEvent* record, const ShowHUDMessageEvent& other)
 {
-    BSFixedString_ctor_2(&record->MessageText, &other->MessageText);
-    BSFixedString_ctor_2(&record->SoundName, &other->SoundName);
-    record->CanBeThrottled = other->CanBeThrottled;
-    record->IsWarningMessage = other->IsWarningMessage;
-    record->IsRadioMessage = other->IsRadioMessage;
+    BSFixedString_ctor_2(&record->MessageText, &other.MessageText);
+    BSFixedString_ctor_2(&record->SoundName, &other.SoundName);
+    record->CanBeThrottled = other.CanBeThrottled;
+    record->IsWarningMessage = other.IsWarningMessage;
+    record->IsRadioMessage = other.IsRadioMessage;
     return record;
 }
 }   // namespace ns_ShowHUDMessageEvent_ctor_HUDMessages

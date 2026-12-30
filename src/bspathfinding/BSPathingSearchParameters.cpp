@@ -38,7 +38,7 @@ struct BSPathingSearchParameters {
     uint16_t uiFlags;
 };
 
-extern "C" void BSPathingSearchParameters_Write(BSPathingSearchParameters* self, void* obj)
+extern "C" void BSPathingSearchParameters_Write(const BSPathingSearchParameters* self, void* obj)
 {
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef void (*Fn8)(void*, float);

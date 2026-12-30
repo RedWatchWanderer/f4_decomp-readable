@@ -199,7 +199,7 @@ struct BSXAudio2GameSound {
 };
 
 // src: reasoned; true when the voice has a format and BSXAudio2DataSrc_DoTestAsyncOpenReady accepts it. Name unknown.
-bool BSXAudio2GameSound_TestAsyncOpenReady(const BSXAudio2GameSound* voice)
+bool BSXAudio2GameSound_TestAsyncOpenReady(BSXAudio2GameSound* voice)
 {
     void* format = voice->spSource;
     return format && BSXAudio2DataSrc_DoTestAsyncOpenReady(format);
@@ -1840,11 +1840,11 @@ struct BSXAudio2GameSound
     uint8_t unk228[0x10];
     int32_t iNetSamplesAtStart;
 
-    int32_t BSXAudio2GameSound_StartXAudio2Voice(int32_t base);
+    int32_t BSXAudio2GameSound_StartXAudio2Voice(unsigned int base);
 };
 
 // Rebases the offset on the player's current position and restarts the player; fails when no player is attached.
-int32_t BSXAudio2GameSound::BSXAudio2GameSound_StartXAudio2Voice(int32_t base)
+int32_t BSXAudio2GameSound::BSXAudio2GameSound_StartXAudio2Voice(unsigned int base)
 {
     if (player)
     {
@@ -3327,10 +3327,10 @@ extern char str_empty;
 class BGSProcedureRangeExecState
 {
 public:
-    const void* BSGameSound_QDebugIDCString() const;
+    const char* BSGameSound_QDebugIDCString() const;
 };
 
-const void* BGSProcedureRangeExecState::BSGameSound_QDebugIDCString() const
+const char* BGSProcedureRangeExecState::BSGameSound_QDebugIDCString() const
 {
     return &str_empty;
 }
@@ -3464,6 +3464,7 @@ unsigned int BSXAudio2DataSrc::QSourceChannels() {
 
 // @f4 0x141b00480
 namespace ns_BSXAudio2GameSound_QSrc {
+class BSXAudio2DataSrc;
 class BSAudioDataSrcBase;
 struct BSXAudio2GameSound {
     uint64_t unk00;
@@ -3490,6 +3491,7 @@ void* BSXAudio2GameSound::QSrc() {
 
 // @f4 0x141b00490
 namespace ns_BSXAudio2GameSound_QSrc_2 {
+class BSXAudio2DataSrc;
 class BSAudioDataSrcBase;
 struct BSXAudio2GameSound {
     uint64_t unk00;

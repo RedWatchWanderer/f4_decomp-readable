@@ -176,7 +176,7 @@ extern unsigned char bDelayRemovalOperations;
 extern int SpaceDataLock;
 extern long SpaceDataLock_uiLockCount;
 
-void BGSAcousticSpaceListener_EnableDelayedRemoval(uint8_t value)
+void BGSAcousticSpaceListener_EnableDelayedRemoval(bool value)
 {
     BSSpinLock_Lock(&SpaceDataLock, 0);
     bDelayRemovalOperations = value;

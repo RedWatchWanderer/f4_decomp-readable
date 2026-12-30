@@ -88,10 +88,11 @@ void BGSInstanceNamingRulesForm_InitComponent(BGSInstanceNamingRulesForm* link, 
 
 // @f4 0x14004a080
 namespace ns_BGSInstanceNamingRulesForm_CopyComponent {
+class BaseFormComponent;
 extern "C" char BaseFormComponent_RTTI_Type_Descriptor[];
 extern "C" char BGSInstanceNamingRulesForm_RTTI_Type_Descriptor[];
 struct BGSInstanceNamingRulesForm { void* f0; void* f8; };
-void BGSInstanceNamingRulesForm_CopyComponent(BGSInstanceNamingRulesForm* self, void* p) {
+void BGSInstanceNamingRulesForm_CopyComponent(BGSInstanceNamingRulesForm* self, BaseFormComponent* p) {
     void* r = __RTDynamicCast(p, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSInstanceNamingRulesForm_RTTI_Type_Descriptor, 0);
     if (r) self->f8 = *(void**)((char*)r + 8);
 }

@@ -370,7 +370,7 @@ public:
     virtual void RegisterWithController();
     virtual void GetDebugRenderingInterface();
     virtual void Activate();
-    virtual void Init(BSPathingStreamRead* stream);     // 0x38
+    virtual void Init(BSPathingStreamRead& stream);     // 0x38
 
     void CheckIdleState();
 
@@ -385,9 +385,9 @@ public:
     uint32_t value;                 // 0x68
 };
 
-void MovementHandlerAgentPlayerControls::Init(BSPathingStreamRead* stream)
+void MovementHandlerAgentPlayerControls::Init(BSPathingStreamRead& stream)
 {
-    SetValue(LoadedValue(stream));
+    SetValue(LoadedValue(&stream));
     CheckIdleState();
 }
 }   // namespace ns_MovementHandlerAgentPlayerControls_Init
@@ -466,7 +466,7 @@ struct MovementHandlerAgentPlayerControls {
     float DampenAccelerationMultiplier;
 };
 
-extern "C" void MovementHandlerAgentPlayerControls_SaveGame(MovementHandlerAgentPlayerControls* self, VTable** obj)
+extern "C" void MovementHandlerAgentPlayerControls_SaveGame(const MovementHandlerAgentPlayerControls* self, VTable** obj)
 {
     VTable* vtable = *obj;
     vtable->unk20(obj, self->eInputType);
@@ -827,9 +827,9 @@ struct MovementHandlerAgentPlayerControls {
 };
 
 // Returns the sub-controller matching the descriptor's type tag, or null.
-void* MovementHandlerAgentPlayerControls_GetPipelineStageInterface(MovementHandlerAgentPlayerControls* self, const BSFixedString* desc)
+void* MovementHandlerAgentPlayerControls_GetPipelineStageInterface(MovementHandlerAgentPlayerControls* self, const BSFixedString& desc)
 {
-    uint64_t type = desc->pData;
+    uint64_t type = desc.pData;
     if (type == IMovementHandlerAgent_StageString) {
         if (!self) return nullptr;
         return &self->field18;

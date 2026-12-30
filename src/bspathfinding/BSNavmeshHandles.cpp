@@ -36,7 +36,7 @@ struct BSNavmeshVertHandle {
     uint32_t unk0c;
 };
 
-extern "C" int BSNavmeshVertHandle_Print(BSNavmeshVertHandle* self, char* buffer, uint32_t value)
+extern "C" int BSNavmeshVertHandle_Print(const BSNavmeshVertHandle* self, char* buffer, uint32_t value)
 {
     uint32_t* p = self->pNavMeshInfo;
     uint32_t nav;
@@ -143,13 +143,13 @@ struct BSNavmeshTriLocation {
     uint32_t Location_z;
 };
 
-extern "C" BSNavmeshTriLocation* BSNavmeshTriLocation_ctor(BSNavmeshTriLocation* dst, BSFastNavmeshTriLocation* src)
+extern "C" BSNavmeshTriLocation* BSNavmeshTriLocation_ctor(BSNavmeshTriLocation* dst, const BSFastNavmeshTriLocation& src)
 {
-    dst->pNavMeshInfo = BSNavmesh_QNavmeshInfo(src->pNavMesh);
-    dst->usTriangle = src->usTriangle;
-    dst->Location_x = src->Location_x;
-    dst->Location_y = src->Location_y;
-    dst->Location_z = src->Location_z;
+    dst->pNavMeshInfo = BSNavmesh_QNavmeshInfo(src.pNavMesh);
+    dst->usTriangle = src.usTriangle;
+    dst->Location_x = src.Location_x;
+    dst->Location_y = src.Location_y;
+    dst->Location_z = src.Location_z;
     return dst;
 }
 }   // namespace ns_BSNavmeshTriLocation_ctor

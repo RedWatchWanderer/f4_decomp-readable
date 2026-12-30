@@ -9,6 +9,7 @@
 
 // @f4 0x141c714e0
 namespace ns_NiPSysEmitterPlanarAngleVarCtlr_CreateClone {
+class NiCloningProcess;
 // NiPSysEmitterPlanarAngleVarCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
@@ -37,7 +38,7 @@ struct NiPSysEmitterPlanarAngleVarCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysEmitterPlanarAngleVarCtlr_CreateClone(NiPSysEmitterPlanarAngleVarCtlr* self, NiCloningProcess* cloning)
+NiObject* NiPSysEmitterPlanarAngleVarCtlr_CreateClone(NiPSysEmitterPlanarAngleVarCtlr* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysEmitterPlanarAngleVarCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -50,7 +51,7 @@ NiObject* NiPSysEmitterPlanarAngleVarCtlr_CreateClone(NiPSysEmitterPlanarAngleVa
 		clone->vtbl = &NiPSysEmitterPlanarAngleVarCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
 	save.Restore();
 	return (NiObject*)clone;
 }

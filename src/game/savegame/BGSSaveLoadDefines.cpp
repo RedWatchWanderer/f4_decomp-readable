@@ -237,10 +237,11 @@ unsigned int LoadVariableSizedValueFromBuffer(char* apBuffer, unsigned int& ariV
 
 // @f4 0x140cda090
 namespace ns_SaveGameStringToFile {
+class BGSSaveLoadFile;
 extern void BGSSaveLoadFile_Write(void* obj, const void* data, uint32_t len);
 
 // src: reasoned from disassembly
-void SaveGameStringToFile(void* obj, const char* str) {
+void SaveGameStringToFile(BGSSaveLoadFile* obj, const char* str) {
     uint16_t len = (uint16_t)(str ? strlen(str) : 0);
     BGSSaveLoadFile_Write(obj, &len, 2);
     if (str) {

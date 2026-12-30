@@ -3644,6 +3644,7 @@ long long PlayerCharacter_GetCombatGroup(void* self)
 
 // @f4 0x140ee3000
 namespace ns_CombatManager_GetCombatGroupByIndex {
+class CombatGroup;
 // CombatManager_GetCombatGroupByIndex: returns entry a_index of the pointer array whose data is at +0x10.
 // src: reasoned (name unknown)
 struct CombatManager {

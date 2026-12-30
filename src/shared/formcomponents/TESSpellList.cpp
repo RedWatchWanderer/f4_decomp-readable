@@ -375,6 +375,7 @@ void TESSpellList::TESSpellList_RemoveSpell_TESShout(LocalTESShout* apSpell, boo
 
 // @f4 0x140167b30
 namespace ns_TESSpellList_RemoveSpell_TESForm {
+class TESSpellList;
 struct TESForm;
 
 struct TESForm
@@ -392,7 +393,7 @@ void TESSpellList_RemoveSpell_TESLevSpell(void*, void*, unsigned char);
 void TESSpellList_RemoveSpell_TESShout(void*, void*, unsigned char);
 void* RTDynamicCast(void*, int, void*, void*, int);
 
-void TESSpellList_RemoveSpell_TESForm(void* apThis, TESForm* apSpell, unsigned char abMaintainOrder)
+void TESSpellList_RemoveSpell_TESForm(TESSpellList* apThis, TESForm* apSpell, bool abMaintainOrder)
 {
     uint32_t type = apSpell->cFormType;
     unsigned char maintain = abMaintainOrder;

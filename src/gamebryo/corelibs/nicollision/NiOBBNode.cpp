@@ -396,6 +396,7 @@ int RayNode::NiOBBNode_FindIntersections(void* self, void* origin, void* dir, vo
 
 // @f4 0x141c03da0
 namespace ns_NiOBBNode_CreateRecursive {
+class NiOBBRoot;
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct NiPoint3{float x,y,z;};struct Leaf_NiOBBLeaf_ctor;
 struct NiOBBNode{
@@ -403,10 +404,10 @@ void* field0;void* field8;void* field10;void* field18;void* field20;void* field2
 NiOBBNode() throw();static void* operator new(size_t size) throw(){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.Allocate(size,0,false);}
 void NiOBBNode_ComputeOBB(void*,const unsigned short*,const NiPoint3*,float*,NiPoint3*,int,int,int*);
 void NiOBBNode_DivideTriangles(NiPoint3*,int,int,int*,int*,int*,int*);
-void NiOBBNode_CreateRecursive(void*,const unsigned short*,const NiPoint3*,const NiPoint3*,float*,NiPoint3*,int,int,int*,int*,int);
+void NiOBBNode_CreateRecursive(NiOBBRoot*,const unsigned short*,const NiPoint3*,const NiPoint3*,float*,NiPoint3*,int,int,int*,int*,int);
 };
 struct Leaf_NiOBBLeaf_ctor:NiOBBNode{void* fielda0;void* fielda8;void* fieldb0;Leaf_NiOBBLeaf_ctor(void*,const unsigned short*,const NiPoint3*,const NiPoint3*,unsigned short) throw();};
-void NiOBBNode::NiOBBNode_CreateRecursive(void* context,const unsigned short* indices,const NiPoint3* vertices,const NiPoint3* extra,float* bounds,NiPoint3* centers,int start,int end,int* scratch,int* order,int minimum){
+void NiOBBNode::NiOBBNode_CreateRecursive(NiOBBRoot* context,const unsigned short* indices,const NiPoint3* vertices,const NiPoint3* extra,float* bounds,NiPoint3* centers,int start,int end,int* scratch,int* order,int minimum){
 NiOBBNode_ComputeOBB(context,indices,vertices,bounds,centers,start,end,scratch);
 if(end-start<minimum){left=0;right=0;return;}
 int split,next;{int middle=0,rightStart=0;NiOBBNode_DivideTriangles(centers,start,end,scratch,&middle,&rightStart,order);split=middle;next=rightStart;}
@@ -528,6 +529,7 @@ NiMatrix3 NiOBBNode::ComputeCovarianceAndMean(
 
 // @f4 0x141c04ee0
 namespace ns_NiOBBNode_CollisionCallback {
+class NiOBBNode;
 struct Intersect;
 typedef uint32_t (*ContactCallback)(Intersect* event);
 
@@ -585,7 +587,7 @@ inline ContactData* FindData(NiAVObject* object, NiAVObject* const& fallback)
     return data;
 }
 
-uint32_t NiOBBNode_CollisionCallback(void* dispatcher, Intersect& event)
+uint32_t NiOBBNode_CollisionCallback(NiOBBNode* dispatcher, Intersect& event)
 {
     uint32_t firstResult = 0;
     uint32_t secondResult = 0;

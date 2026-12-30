@@ -1756,6 +1756,7 @@ unsigned int CombatStyleFormFactory::ConcreteObjectFormFactory_TESCombatStyle_83
 
 // @f4 0x14030fdb0
 namespace ns_TESCombatStyle_QCloseRangeData {
+struct CombatStyleCloseRangeData;
 struct TESCombatStyle {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -1817,6 +1818,7 @@ TESCombatStyle* TESCombatStyle::QFlightData() { return (TESCombatStyle*)((char*)
 
 // @f4 0x14030fe00
 namespace ns_TESCombatStyle_QGeneralData {
+struct CombatStyleGeneralData;
 struct TESCombatStyle {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -1841,6 +1843,7 @@ TESCombatStyle* TESCombatStyle::QLongRangeData() { return (TESCombatStyle*)((cha
 
 // @f4 0x14030fe20
 namespace ns_TESCombatStyle_QMeleeData {
+struct CombatStyleMeleeData;
 struct TESCombatStyle {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -1863,6 +1866,7 @@ void* TESCombatStyle::QMeleeData() {
 
 // @f4 0x14030fe30
 namespace ns_TESCombatStyle_QRangedData {
+struct CombatStyleRangedData;
 struct TESCombatStyle {
     uint64_t unk00;
     uint64_t SourceFiles;

@@ -138,6 +138,7 @@ void BGSProcedurePlayIdle_InitActorLocation()
 
 // @f4 0x140012ac0
 namespace ns_BGSProcedurePlayIdle_Process {
+class BGSProcedurePlayIdle;
 struct Entry {
     char pad[0x300];
     void* f300;
@@ -991,6 +992,8 @@ BGSProcedurePlayIdle::BGSProcedurePlayIdle()
 
 // @f4 0x140013d50
 namespace ns_TESActionData_ctor_ActionInput {
+class BGSAction;
+class TESObjectREFR;
 // addr: 0x140013d50
 // src: reasoned constructor sequence with a staged subobject address
 
@@ -1013,7 +1016,7 @@ extern void ActionInput_ctor(void*, void*, void*, void*, void*, int);
 extern void BSFixedString_ctor(void*);
 extern void* TESActionData_vftable[];
 
-TESActionData* TESActionData_ctor_ActionInput(TESActionData* self, void* a, void* b, void* c, void* d, int e) {
+TESActionData* TESActionData_ctor_ActionInput(TESActionData* self, void* a, TESObjectREFR* b, BGSAction* c, TESObjectREFR* d, int e) {
     void* arr[1];
     arr[0] = (void*)((char*)self + 0x28);
     ActionInput_ctor(self, a, b, c, d, e);

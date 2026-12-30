@@ -121,6 +121,7 @@ void* hkRemoteObjectProcess_dtor(hkRemoteObjectProcess* apArg1)
 
 // @f4 0x141a8f0d0
 namespace ns_hkRemoteObjectProcess_addListener {
+class hkRemoteObjectServerSideListener;
 // src: PC_PDB_2019 0x141a8f0d0
 
 extern char hkContainerHeapAllocator_s_alloc;
@@ -150,11 +151,11 @@ struct hkRemoteObjectProcess
     hkDebugDisplayHandler* m_displayHandler;
     hkProcessHandler* m_processHandler;
     Array m_listeners;  // 40
-    void addListener(void* listener);
+    void addListener(hkRemoteObjectServerSideListener* listener);
 };
 
 // Appends a listener pointer to the owner's array, growing it by one step first when it is full.
-void hkRemoteObjectProcess::addListener(void* listener)
+void hkRemoteObjectProcess::addListener(hkRemoteObjectServerSideListener* listener)
 {
     Array& a = m_listeners;
     int n = a.m_capacity & 0x3fffffff;
@@ -209,6 +210,7 @@ void Obj::hkRemoteObjectProcess_init()
 
 // @f4 0x141a8f220
 namespace ns_hkRemoteObjectProcess_getConsumableCommands {
+class hkRemoteObjectProcess;
 struct Object;
 struct Object2;
 
@@ -224,7 +226,7 @@ struct Object2
 
 extern unsigned char remoteObject_cmds[];
 
-void* hkRemoteObjectProcess_getConsumableCommands(void* apArg1, Object* apArg2, Object2* apArg3)
+void* hkRemoteObjectProcess_getConsumableCommands(hkRemoteObjectProcess* apArg1, Object* apArg2, Object2* apArg3)
 {
     apArg2->m0 = remoteObject_cmds;
     apArg3->m0 = 1;

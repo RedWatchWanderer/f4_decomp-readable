@@ -194,6 +194,9 @@ void PeakValueModifierEffect::ClearTargetImpl()
 
 // @f4 0x140c799b0
 namespace ns_PeakValueModifierEffect_Instantiate {
+class Actor;
+class EffectItem;
+class MagicItem;
 struct PeakValueModifierEffect {
     void* volatile vtable;
     uint8_t pad8[0xa0];
@@ -214,7 +217,7 @@ struct ContextGuard {
     ~ContextGuard() { etMemContextS = saved; }
 };
 
-PeakValueModifierEffect* PeakValueModifierEffect_Instantiate(void* apActor, void* apMagicItem, void* apEffectItem)
+PeakValueModifierEffect* PeakValueModifierEffect_Instantiate(Actor* apActor, MagicItem* apMagicItem, EffectItem* apEffectItem)
 {
     ContextGuard guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -235,10 +238,12 @@ PeakValueModifierEffect* PeakValueModifierEffect_Instantiate(void* apActor, void
 
 // @f4 0x140c79a80
 namespace ns_PeakValueModifierEffect_OnAdd {
+class MagicTarget;
+class PeakValueModifierEffect;
 void PeakValueModifierEffect_FindListPosition(void*, void*);
 void ValueModifierEffect_OnAdd(void*, void*);
 
-void PeakValueModifierEffect_OnAdd(void* apArg1, void* apArg2)
+void PeakValueModifierEffect_OnAdd(PeakValueModifierEffect* apArg1, MagicTarget* apArg2)
 {
     PeakValueModifierEffect_FindListPosition(apArg1, apArg2);
     ValueModifierEffect_OnAdd(apArg1, apArg2);
@@ -412,10 +417,12 @@ void PeakValueModifierEffect::OnRemove()
 
 // @f4 0x140c79be0
 namespace ns_PeakValueModifierEffect_FinishLoadGame {
+class BGSLoadFormBuffer;
+class PeakValueModifierEffect;
 void ActiveEffect_FinishLoadGame(void*, void*);
 void PeakValueModifierEffect_FindListPosition(void*, void*);
 
-void PeakValueModifierEffect_FinishLoadGame(void* apArg1, void* apArg2)
+void PeakValueModifierEffect_FinishLoadGame(PeakValueModifierEffect* apArg1, BGSLoadFormBuffer* apArg2)
 {
     PeakValueModifierEffect_FindListPosition(apArg1, apArg2);
     ActiveEffect_FinishLoadGame(apArg1, apArg2);
@@ -558,10 +565,11 @@ void PeakValueModifierEffect_GetKeyword(Arg* arg)
 
 // @f4 0x140c79db0
 namespace ns_PeakValueModifierEffect_HasMatchingKeyword {
+class PeakValueModifierEffect;
 void* EffectSetting_GetAssociatedKeyword(void*);
 void* ActiveEffect_QEffectSetting(void*);
 
-bool PeakValueModifierEffect_HasMatchingKeyword(void* object, void* object2)
+bool PeakValueModifierEffect_HasMatchingKeyword(PeakValueModifierEffect* object, PeakValueModifierEffect* object2)
 {
     if (object2 != 0) {
         void* result = EffectSetting_GetAssociatedKeyword(ActiveEffect_QEffectSetting(object2));

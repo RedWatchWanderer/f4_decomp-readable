@@ -235,7 +235,7 @@ bool BGSAttackData::BGSAttackData_Compare(BGSAttackData* apCompare)
 namespace ns_BGSAttackData_GetAttackClipData_char {
 class AnimationClipDataSingleton;
 namespace BSSubBehaviorUtils { bool CreateID(char const *, SubgraphIdentifier &); }
-bool BGSAttackData_GetAttackClipData_char(char *a1,uint8_t *a2,float *a3,uint8_t *a4, uint8_t *a5);
+bool BGSAttackData_GetAttackClipData_char(const char* a1,uint8_t *a2,float *a3,uint8_t *a4, uint8_t *a5);
 class AnimationClipDataSingleton {
 public:
     class AnimationClipData;
@@ -253,7 +253,7 @@ uint8_t SubgraphIdentifier_ctor_BSSubGraphDataTypes(uint8_t *);
 
 uint64_t BSTInterpolatorData_NiPoint3_GetZeroItem(uint8_t *);
 
-bool BGSAttackData_GetAttackClipData_char(char *apProjectName,uint8_t *arClipName,float *arfHitFrameTime,uint8_t *arHitFrameTranslation, uint8_t *arClipTranslation)
+bool BGSAttackData_GetAttackClipData_char(const char* apProjectName,uint8_t *arClipName,float *arfHitFrameTime,uint8_t *arHitFrameTranslation, uint8_t *arClipTranslation)
 {
     bool v1;
     uint32_t *v2;
@@ -1910,6 +1910,7 @@ ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BGSAttackData(ScatterTable24* 
 
 // @f4 0x1406a6310
 namespace ns_BGSAttackDataMap_GetNextAttackData {
+class BGSAttackDataMap;
 struct BGSAttackData
 {
     virtual void unknown000() = 0;
@@ -1935,7 +1936,7 @@ struct Iterator
     Entry* end;
 };
 
-void BGSAttackDataMap_GetNextAttackData(void* object, Iterator* iterator, RefSlot* slot)
+void BGSAttackDataMap_GetNextAttackData(const BGSAttackDataMap* object, Iterator* iterator, RefSlot* slot)
 {
     Entry* entry = iterator->current;
     if (entry != NULL)
@@ -1987,10 +1988,10 @@ struct BGSAttackData {
     uint64_t Event;
     uint64_t unk18;
     SpellItem* Data_pAttackSpell;
-    void* QAttackSpell();
+    SpellItem* QAttackSpell();
 };
 
-void* BGSAttackData::QAttackSpell() {
+SpellItem* BGSAttackData::QAttackSpell() {
     return Data_pAttackSpell;
 }
 }   // namespace ns_BGSAttackData_QAttackSpell
@@ -2108,10 +2109,10 @@ struct BGSAttackData {
     uint64_t unk48;
     uint64_t pWeaponEquipSlot;
     BGSEquipSlot* pRequiredEquipSlot;
-    void* QRequiredEquipSlot();
+    BGSEquipSlot* QRequiredEquipSlot();
 };
 
-void* BGSAttackData::QRequiredEquipSlot() {
+BGSEquipSlot* BGSAttackData::QRequiredEquipSlot() {
     return pRequiredEquipSlot;
 }
 }   // namespace ns_BGSAttackData_QRequiredEquipSlot
@@ -2212,10 +2213,10 @@ struct BGSAttackData {
     uint64_t unk40;
     uint64_t unk48;
     BGSEquipSlot* pWeaponEquipSlot;
-    void* QWeaponEquipSlot();
+    BGSEquipSlot* QWeaponEquipSlot();
 };
 
-void* BGSAttackData::QWeaponEquipSlot() {
+BGSEquipSlot* BGSAttackData::QWeaponEquipSlot() {
     return pWeaponEquipSlot;
 }
 }   // namespace ns_BGSAttackData_QWeaponEquipSlot

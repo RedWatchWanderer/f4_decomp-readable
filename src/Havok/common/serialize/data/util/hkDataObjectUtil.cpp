@@ -4443,6 +4443,7 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 
 // @f4 0x1417df910
 namespace ns_Copier_toObject {
+class hkTypeInfoRegistry;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" void* (*imp_TlsGetValue)(uint32_t index);
 
@@ -4523,7 +4524,7 @@ static inline void ReleaseRef(hkPackfileData* object)
 }
 
 // src: PC_PDB_2019 0x1417df910
-ObjectResource* Copier_toObject(Copier* copier, const void* obj, const void* typeReg)
+ObjectResource* Copier_toObject(Copier* copier, const void* obj, const hkTypeInfoRegistry* typeReg)
 {
     void* memory = AllocateMemory(0xa8);
     hkPackfileData* data = memory ? hkPackfileData_ctor(memory, 0) : 0;

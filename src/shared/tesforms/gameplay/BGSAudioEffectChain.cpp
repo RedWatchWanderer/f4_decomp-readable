@@ -87,7 +87,7 @@ struct BGSAudioEffectChain {
 };
 
 // Reads the value through argument 1.
-int BGSAudioEffectChain_QEffectCount(BGSAudioEffectChain* p) { return p->value; }
+int BGSAudioEffectChain_QEffectCount(const BGSAudioEffectChain* p) { return p->value; }
 }   // namespace ns_BGSAudioEffectChain_QEffectCount
 
 // @f4 0x1402c9c10

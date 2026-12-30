@@ -875,7 +875,7 @@ struct BSFaceGenNiNode {
     uint16_t m_kChildren_m_usSize;
 };
 
-extern "C" bool BSFaceGenNiNode_QMorphLoaded(BSFaceGenNiNode* self, uint8_t a)
+extern "C" bool BSFaceGenNiNode_QMorphLoaded(const BSFaceGenNiNode* self, uint8_t a)
 {
     uint32_t count = self->m_kChildren_m_usSize;
     bool found = false;

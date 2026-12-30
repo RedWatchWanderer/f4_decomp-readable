@@ -420,13 +420,14 @@ void TESDataHandler::CleanUpBadForms()
 
 // @f4 0x14010eeb0
 namespace ns_TESDataHandler_NotUniqueID {
+class TESDataHandler;
 struct Form { char pad[0x1a]; uint8_t type; };
 
 void MemoryManager_AutoScrapBuffer_ctor_uint64(char**, size_t, unsigned int);
 void MemoryManager_AutoScrapBuffer_dtor(char**);
 Form* TESForm_GetFormByEditorID_char(const char*);
 
-uint8_t TESDataHandler_NotUniqueID(void* unused, const char* name)
+uint8_t TESDataHandler_NotUniqueID(TESDataHandler* unused, const char* name)
 {
     size_t size = strlen(name) + 1;
     char* buffer;
@@ -542,6 +543,7 @@ void TESDataHandler::UpdateAutoCalcNPCs()
 
 // @f4 0x140112530
 namespace ns_TESDataHandler_EnumReferencesCloseToPoint {
+class TESDataHandler;
 class EventTarget;
 class EventSource;
 struct TES {
@@ -555,7 +557,7 @@ EventSource* TES_GetWorldSpace(TES* manager);
 void TESWorldSpace_EnumReferencesCloseToPoint(EventSource* source, void* sender, float value, void* data, float weight, void* extra, void* context);
 
 // Forwards the event to the manager's override target when one is set, otherwise to its current source.
-void TESDataHandler_EnumReferencesCloseToPoint(void* unused, void* sender, float value, void* data, float weight, void* extra, void* context) {
+void TESDataHandler_EnumReferencesCloseToPoint(TESDataHandler* unused, void* sender, float value, void* data, float weight, void* extra, void* context) {
     TES* manager = tes_2;
     if (manager->pInteriorCell) {
         TESObjectCELL_EnumReferencesCloseToPointFromInterior(manager->pInteriorCell, sender, value, data, weight, extra, context);
@@ -567,6 +569,7 @@ void TESDataHandler_EnumReferencesCloseToPoint(void* unused, void* sender, float
 
 // @f4 0x1401125e0
 namespace ns_TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL {
+class TESDataHandler;
 struct TESObjectCELL {
     uint8_t pad0[0x40];
     uint8_t flags;
@@ -577,7 +580,7 @@ struct TESObjectCELL {
 void TESWorldSpace_EnumReferencesCloseToPoint(void* h, void* c, float d, void* e, float f, void* g, void* hh);
 void TESObjectCELL_EnumReferencesCloseToPoint(void* o, void* c, float d, void* e, float f, void* g, void* hh);
 
-void TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(void* a, TESObjectCELL* b, void* c, float d, void* e, float f, void* g, void* h)
+void TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(TESDataHandler* a, TESObjectCELL* b, void* c, float d, void* e, float f, void* g, void* h)
 {
     if (b) {
         if (g) {
@@ -631,6 +634,7 @@ void ForwardImpactEffect(void* self, ImpactEffectOwner* owner, float scale, void
 
 // @f4 0x140112760
 namespace ns_TESDataHandler_GetFormOfTypeAtIndex {
+class TESForm;
 // One array of pointers per category (24 bytes: items, capacity, size).
 struct ItemArray {
     void** items;
@@ -682,6 +686,7 @@ uint32_t FindGroupedReferenceIndex(const void *owner, uint8_t group,
 
 // @f4 0x1401127e0
 namespace ns_TESDataHandler_RemoveFastFromFormList {
+class TESForm;
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
@@ -701,10 +706,10 @@ struct TESDataHandler {
     uint64_t pObjectList;
     PointerArray groups[2];
 
-    void TESDataHandler_RemoveFastFromFormList(uint8_t index, void* item);
+    void TESDataHandler_RemoveFastFromFormList(uint8_t index, TESForm* item);
 };
 
-void TESDataHandler::TESDataHandler_RemoveFastFromFormList(uint8_t index, void* item)
+void TESDataHandler::TESDataHandler_RemoveFastFromFormList(uint8_t index, TESForm* item)
 {
     PointerArray* arr = &groups[index];
     uint32_t found = 0xffffffff;
@@ -1002,9 +1007,10 @@ uint16_t TESDataHandler::TESDataHandler_GetInteriorCellCount() const
 
 // @f4 0x140112d00
 namespace ns_TESDataHandler_GetInteriorCellByIndex {
+class TESDataHandler;
 extern "C" void NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_Compact(void* self);
 
-extern "C" void* TESDataHandler_GetInteriorCellByIndex(void* self, uint32_t index)
+extern "C" void* TESDataHandler_GetInteriorCellByIndex(TESDataHandler* self, uint32_t index)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_Compact(p + 0xF58);
@@ -1179,7 +1185,7 @@ static inline int Cell(float v)
     return (int)f >> 12;
 }
 
-void TESDataHandler_GetCellFromWorldCoord(Obj* self, float x, float y, uint64_t c, uint8_t flag)
+void TESDataHandler_GetCellFromWorldCoord(Obj* self, float x, float y, uint64_t c, bool flag)
 {
     int cx = Cell(x);
     int cy = Cell(y);
@@ -1194,7 +1200,7 @@ extern __declspec(thread) char TESDataHandler_bSaveLoad;
 uint64_t TESWorldSpace_GetCellFromKey(uint64_t, uint32_t);
 uint64_t TESDataHandler_NewCell(uint64_t, uint64_t, uint32_t, uint32_t, uint64_t);
 
-int64_t TESDataHandler_GetCellFromCellCoord(uint64_t self,int aiX,uint32_t aiY,int64_t apWorldSpace,char abCreateCell)
+int64_t TESDataHandler_GetCellFromCellCoord(uint64_t self,int aiX,int aiY,int64_t apWorldSpace,bool abCreateCell)
 
 {
   int64_t value1;
@@ -1301,6 +1307,7 @@ TESWorldSpace* TESDataHandler::GetWorldSpaceForCell(const TESObjectCELL* apCell)
 
 // @f4 0x140113a60
 namespace ns_TESDataHandler_UnloadCell_short {
+class TESWorldSpace;
 // The thread heap flag (TLS offset 0x9c0) and the cache-state byte (0x6f9).  src: reasoned name
 extern "C" __declspec(thread) int32_t etMemContextS;
 extern "C" __declspec(thread) uint8_t TESDataHandler_bSaveLoad;
@@ -1315,7 +1322,7 @@ struct TESDataHandler
 {
     uint8_t m_auGap00[0x10];
     void* m_pField10;  // 0x10
-    void UnloadCell(int16_t first, int16_t second, void* object);
+    void UnloadCell(int16_t first, int16_t second, TESWorldSpace* object);
 };
 
 // Saves and restores the thread heap flag.  src: reasoned name
@@ -1331,7 +1338,7 @@ struct ThreadFlagGuard
 };
 
 // src: reasoned name — resolves or builds the entry for the packed key pair.
-void TESDataHandler::UnloadCell(int16_t first, int16_t second, void* object)
+void TESDataHandler::UnloadCell(int16_t first, int16_t second, TESWorldSpace* object)
 {
     ThreadFlagGuard flag(0x67);
 
@@ -2459,7 +2466,7 @@ struct TESDataHandler {
     uint8_t unk_ff8[0x18];
 };
 
-extern "C" uint8_t TESDataHandler_CheckModsLoaded(TESDataHandler* self, uint8_t flag)
+extern "C" uint8_t TESDataHandler_CheckModsLoaded(TESDataHandler* self, bool flag)
 {
     uint8_t result = 0;
     if (flag) {
@@ -2735,6 +2742,7 @@ bool TESDataHandler::SortAndLoadPluginsFromPluginsFile(bool abSortOnly) {
 
 // @f4 0x1401186f0
 namespace ns_TESDataHandler_CloseAllTES {
+class TESDataHandler;
 extern "C" void TESFile_CloseTES(void* self, uint8_t flag);
 extern "C" void TESFile_ClearThreadSafeFiles(void* self);
 
@@ -2743,7 +2751,7 @@ struct Node {
     Node* unk08;
 };
 
-extern "C" void TESDataHandler_CloseAllTES(void* self, uint8_t flag)
+extern "C" void TESDataHandler_CloseAllTES(TESDataHandler* self, bool flag)
 {
     Node* node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(self) + 0xFB0);
     if (node != nullptr) {
@@ -2975,6 +2983,7 @@ unsigned __int8 TESDataHandler::ConstructObjectList(TESFile* pFile, bool abNoExi
 
 // @f4 0x140119d70
 namespace ns_TESDataHandler_FormGroupLoadsInGame {
+class TESFile;
 struct FORM {
     uint8_t unk00[8];
     uint32_t formID;
@@ -2995,11 +3004,11 @@ extern "C" bool TESFile_GetMaster(void* target);
 
 class TESDataHandler {
 public:
-    bool FormGroupLoadsInGame(void* apFile, FORM* apFormGroup);
+    bool FormGroupLoadsInGame(TESFile* apFile, FORM* apFormGroup);
 };
 
 // src: PC_PDB_2019 0x140119d70
-bool TESDataHandler::FormGroupLoadsInGame(void* apFile, FORM* apFormGroup)
+bool TESDataHandler::FormGroupLoadsInGame(TESFile* apFile, FORM* apFormGroup)
 {
     bool result = true;
     if (apFormGroup != 0) {
@@ -3269,6 +3278,7 @@ TESFile* TESDataHandler::GetCompiledFileForFormID(uint32_t auiFormID)
 
 // @f4 0x14011ae80
 namespace ns_TESDataHandler_GetCompiledFile {
+class TESFile;
 // TESDataHandler_GetCompiledFile: entry a_index of the pointer array at +0xFC0, or null when a_index is not below the count at +0xFD0.
 // src: reasoned (name unknown)
 struct TESDataHandler {
@@ -13918,6 +13928,7 @@ uint32_t ObjArray::Add(PtrHolder* src)
 
 // @f4 0x140126ce0
 namespace ns_TESFileCollection_AddNormalFile {
+class TESFile;
 // An array of pointers grown on demand: the element count lives in its base.
 class TESFileCollection : public BSTArrayHeapAllocator
 {
@@ -13926,7 +13937,7 @@ public:
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t TESFileCollection_AddNormalFile(TESFileCollection* array, void* value)
+uint32_t TESFileCollection_AddNormalFile(TESFileCollection* array, TESFile* value)
 {
     const uint32_t available = array->capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
@@ -13939,12 +13950,13 @@ uint32_t TESFileCollection_AddNormalFile(TESFileCollection* array, void* value)
 
 // @f4 0x140126d40
 namespace ns_TESFileCollection_AddSmallFile {
+class TESFile;
 // addr: 0x140126d40
 // src: reasoned from disassembly and shared BSTArray RTTI
 
 struct LocalA : public BSTArrayHeapAllocator { BSTArrayBase base; };
 
-uint32_t TESFileCollection_AddSmallFile(char* bytes, void* item)
+uint32_t TESFileCollection_AddSmallFile(char* bytes, TESFile* item)
 {
     LocalA* arr = reinterpret_cast<LocalA*>(bytes + 0x18);
     uint32_t capacity = arr->capacity;

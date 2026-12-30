@@ -2912,10 +2912,10 @@ class bhkNPCollisionObject;
 struct bhkCharacterController {
     char m_pad_0x0[0x390];
     bhkNPCollisionObject* spSupportBody;
-    void* GetSupportBody();
+    bhkNPCollisionObject* GetSupportBody();
 };
 
-void* bhkCharacterController::GetSupportBody() { return spSupportBody; }
+bhkNPCollisionObject* bhkCharacterController::GetSupportBody() { return spSupportBody; }
 }   // namespace ns_bhkCharacterController_GetSupportBody
 
 // @f4 0x141d9a8a0
@@ -2955,10 +2955,10 @@ class bhkNPCollisionObject;
 struct bhkCharacterController {
     char m_pad_0x0[0x3a0];
     bhkNPCollisionObject* spBumpedBody;
-    void* GetBumpedBody();
+    bhkNPCollisionObject* GetBumpedBody();
 };
 
-void* bhkCharacterController::GetBumpedBody() { return spBumpedBody; }
+bhkNPCollisionObject* bhkCharacterController::GetBumpedBody() { return spBumpedBody; }
 }   // namespace ns_bhkCharacterController_GetBumpedBody
 
 // @f4 0x141d9a8f0
@@ -3348,6 +3348,7 @@ bool bhkCharacterController_CheckLayerForGoodPos(int kind, const CheckGoodType* 
 
 // @f4 0x141d9c690
 namespace ns_bhkCharacterController_GetCharController {
+class hknpBSWorld;
 void bhkCharacterController_FindBSReference(int, void*, void*);
 
 void bhkCharacterController_GetCharController(void* apArg1, void* apArg2)
@@ -4154,6 +4155,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 
 // @f4 0x141d9e840
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController {
+class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
@@ -4218,10 +4220,10 @@ void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
+void hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController(Walker* walker, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& context,
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
-    Shape* shape = (Shape*)query->shape;
+    Shape* shape = (Shape*)query.shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
@@ -4232,16 +4234,16 @@ void hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController(Walker* walk
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        hknpShapeQueryInfo childContext(*context);
+        hknpShapeQueryInfo childContext(context);
         childContext.path.Append(i, shape->keyBits);
 
-        hknpClosestPointsQuery childQuery = *query;
+        hknpClosestPointsQuery childQuery = query;
         childQuery.shape = child;
 
         if (walker->listener)
         {
             unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
+            walker->listener->OnChild(childKey, 4, context.unk00, context.unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
         hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
@@ -4251,6 +4253,7 @@ void hknpClosestPointFuncs_externMeshVsShape_bhkCharacterController(Walker* walk
 
 // @f4 0x141d9ea80
 namespace ns_hknpClosestPointFuncs_compoundVsShape_bhkCharacterController {
+class hknpCollisionQueryCollector;
 // stand-in: hkVector4 (Havok SIMD vector)
 struct hkVector4 {
     hkVector4() {}
@@ -4432,8 +4435,8 @@ struct hknpCollisionQueryContext {
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
 void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
-    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
-    void* collector)
+    const hknpShape* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
+    hknpCollisionQueryCollector* collector)
 {
     const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
     for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
@@ -8990,6 +8993,7 @@ float bhkCharacterController::QBumpedForce()
 
 // @f4 0x141da4b30
 namespace ns_FindCharacterWorldObjFunctor_QBumper {
+class bhkNPCollisionObject;
 // Stand-in for the object whose layout is not yet in the shared headers:
 // the only known member is a pointer at offset 0x20.
 class FindCharacterWorldObjFunctor

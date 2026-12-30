@@ -118,7 +118,7 @@ struct NavMeshArray
     Object** m_pData;      // 0x00
     uint8_t m_auGap08[8];  // 0x08
     uint32_t m_uCount;     // 0x10
-    void RemoveNavMeshByID(int32_t id);
+    void RemoveNavMeshByID(unsigned int id);
 };
 
 // Finds the index of the object with the given id under the read lock.
@@ -141,7 +141,7 @@ static __forceinline int32_t FindIndex(NavMeshArray* self, int32_t id)
 }
 
 // src: reasoned name — rebinds the object with the given id under the write lock.
-void NavMeshArray::RemoveNavMeshByID(int32_t id)
+void NavMeshArray::RemoveNavMeshByID(unsigned int id)
 {
     int32_t index = FindIndex(this, id);
     if (index != -1)
@@ -155,12 +155,13 @@ void NavMeshArray::RemoveNavMeshByID(int32_t id)
 
 // @f4 0x14074b6b0
 namespace ns_NavMeshArray_RemoveNavMeshByIndex {
+class NavMeshArray;
 extern unsigned char NavMeshArray_ArrayAccessLock[];
 void NavMeshArray_RemoveNavMeshByIndexInternal(void*, int);
 void BSReadWriteLock_LockForWrite(void*, int);
 void BSReadWriteLock_UnlockWrite(void*);
 
-void NavMeshArray_RemoveNavMeshByIndex(void* apArg1, int apArg2)
+void NavMeshArray_RemoveNavMeshByIndex(NavMeshArray* apArg1, unsigned int apArg2)
 {
     BSReadWriteLock_LockForWrite(NavMeshArray_ArrayAccessLock, apArg2);
     NavMeshArray_RemoveNavMeshByIndexInternal(apArg1, apArg2);

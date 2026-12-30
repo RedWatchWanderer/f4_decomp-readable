@@ -327,7 +327,7 @@ struct Child {
 };
 
 struct Node {
-    bool BSScript_Internal_SuspendedStack_WriteStack(BSStorage* stream, void* context);
+    bool BSScript_Internal_SuspendedStack_WriteStack(BSStorage& stream, void* context);
 
     Header* header;
     Child* child;
@@ -335,15 +335,15 @@ struct Node {
 
 // Saves the node: its header's id, a byte saying whether it has a child, and then the child itself. Returns false
 // as soon as a write fails.
-bool Node::BSScript_Internal_SuspendedStack_WriteStack(BSStorage* stream, void* context)
+bool Node::BSScript_Internal_SuspendedStack_WriteStack(BSStorage& stream, void* context)
 {
-    int32_t error = stream->Write<uint32_t>(header->id);
+    int32_t error = stream.Write<uint32_t>(header->id);
     uint8_t hasChild = child != 0;
     if (error == 0) {
-        error = stream->Write<bool>(hasChild != 0);
+        error = stream.Write<bool>(hasChild != 0);
         if (error == 0) {
             if (hasChild) {
-                return child->BSScript_Internal_IFuncCallQuery_WriteQuery(stream, context);
+                return child->BSScript_Internal_IFuncCallQuery_WriteQuery(&stream, context);
             }
             return true;
         }
@@ -554,7 +554,7 @@ struct VirtualMachine {
     unsigned char m_value;
 };
 
-void BSScript_Internal_VirtualMachine_SetOverstressed(VirtualMachine* self, unsigned char v) { self->m_value = v; }
+void BSScript_Internal_VirtualMachine_SetOverstressed(VirtualMachine* self, bool v) { self->m_value = v; }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SetOverstressed
 
 // @f4 0x142732090
@@ -732,14 +732,14 @@ struct LockHolder
 bool BSScript_Internal_VirtualMachine_GetTypeIDForScriptObject(
     VirtualMachine* apVM,
     void* asObjectTypeName,
-    unsigned int* auiTypeID)
+    unsigned int& auiTypeID)
 {
     GuardHolder guard;
     LockHolder holder(apVM);
 
     BSSpinLock_Lock(holder.lock, nullptr);
 
-    bool result = BSTScatterTableBase_GetAtImpl_BSFixedString_uint(&apVM->kObjectTypeToTypeID, asObjectTypeName, auiTypeID);
+    bool result = BSTScatterTableBase_GetAtImpl_BSFixedString_uint(&apVM->kObjectTypeToTypeID, asObjectTypeName, &auiTypeID);
 
     if (holder.lock != nullptr)
     {
@@ -1387,7 +1387,7 @@ struct VirtualMachine {
 
 extern "C" bool BSScript_Internal_VirtualMachine_FindBoundObjectImpl(VirtualMachine* self, void* a, void* b, uint8_t c, uint8_t e, void* d);
 
-bool BSScript_Internal_VirtualMachine_FindBoundObject(VirtualMachine* self, void* a, void* b, uint8_t c, void* d, uint8_t e) {
+bool BSScript_Internal_VirtualMachine_FindBoundObject(VirtualMachine* self, void* a, void* b, bool c, void* d, bool e) {
     LockGuard guard(&self->lock);
     return BSScript_Internal_VirtualMachine_FindBoundObjectImpl(self, a, b, c, e, d);
 }
@@ -2210,7 +2210,7 @@ public:
 class IVMSaveLoadInterface {
 public:
     virtual void V00();
-    virtual bool SaveGame(BSStorage* stream, void* context, bool force);
+    virtual bool SaveGame(BSStorage& stream, void* context, bool force);
     virtual void V02();
     virtual void V03();
     virtual void V04();
@@ -2222,7 +2222,7 @@ public:
 
 class VirtualMachine : public VMBase, public IVMSaveLoadInterface {
 public:
-    bool SaveGame(BSStorage* stream, void* context, bool force);
+    bool SaveGame(BSStorage& stream, void* context, bool force);
 
     void PreSave() throw();
     bool SaveObjectTable(BSStorage* stream, void* context) throw();
@@ -2277,19 +2277,19 @@ public:
     TypeReloader reloader;                  // +0xc028
 };
 
-bool VirtualMachine::SaveGame(BSStorage* stream, void* context, bool force)
+bool VirtualMachine::SaveGame(BSStorage& stream, void* context, bool force)
 {
     uint16_t version = 3;
-    bool ok = stream->Write(&version) == 0;
+    bool ok = stream.Write(&version) == 0;
     if (ok) {
     if (force || !unkBFEC || !unkBFF0 || !unkBFF4 || !objects.data || !objects.data->count || reloader.BSScript_Internal_WritableTypeTable_QEmpty())
         PreSave();
 
-    ok = objects.BSScript_Internal_WritableStringTable_Write(stream);
+    ok = objects.BSScript_Internal_WritableStringTable_Write(&stream);
     if (!ok) {
         ErrorLogger* log = logger;
         log->PostCachedError(BSScript::Internal::CachedErrorMessageImpl<const char*>(str_Failed_to_write_string_table_for_interna), 2);
-    } else if (!reloader.BSScript_Internal_WritableTypeTable_Write(stream, this)) {
+    } else if (!reloader.BSScript_Internal_WritableTypeTable_Write(&stream, this)) {
         ok = false;
         logger->PostError(str_Failed_to_write_type_table_for_internal, 2);
     }
@@ -2299,42 +2299,42 @@ bool VirtualMachine::SaveGame(BSStorage* stream, void* context, bool force)
         SpinLockGuard b(&lockBD58);
         SpinLockGuard c(&lockBE80);
         SpinLockGuard d(&lockBE58);
-        ok = ok && SaveObjectTable(stream, context) && SaveStructTable(stream) && SaveArrayTable(stream)
-            && SaveStackTable(stream) && SaveObjects(stream) && SaveStructs(stream)
-            && SaveArrays(stream) && SaveStacks(stream);
+        ok = ok && SaveObjectTable(&stream, context) && SaveStructTable(&stream) && SaveArrayTable(&stream)
+            && SaveStackTable(&stream) && SaveObjects(&stream) && SaveStructs(&stream)
+            && SaveArrays(&stream) && SaveStacks(&stream);
     }
     {
         SpinLockGuard a(&lock240);
-        ok = ok && SaveFuncMsgQueue(stream);
+        ok = ok && SaveFuncMsgQueue(&stream);
     }
     {
         SpinLockGuard a(&lockBD30);
-        ok = ok && SaveSuspendQueues(stream);
+        ok = ok && SaveSuspendQueues(&stream);
     }
     {
         SpinLockGuard a(&lockBDC4);
-        ok = ok && BSStorage_Write_unsigned_int(stream, frameCount) == 0
-            && (frameCount <= 0 || BSStorage_Write_unsigned_int(stream, frame->id) == 0)
-            && SavePendingLatentReturns(stream);
+        ok = ok && BSStorage_Write_unsigned_int(&stream, frameCount) == 0
+            && (frameCount <= 0 || BSStorage_Write_unsigned_int(&stream, frame->id) == 0)
+            && SavePendingLatentReturns(&stream);
     }
     {
         uint32_t i;
         SpinLockHolder a(&lockBEA8);
-        ok = ok && BSStorage_Write_unsigned_int(stream, handleCount) == 0;
+        ok = ok && BSStorage_Write_unsigned_int(&stream, handleCount) == 0;
         for (i = 0; i < handleCount && ok; ++i) {
             void* object = handles[i];
             uint64_t handle = GetHandle(object);
-            ok = ok && stream->Write(&handle) == 0;
+            ok = ok && stream.Write(&handle) == 0;
         }
         a.Release();
     }
 
     LockSpin(lockBF90);
-    ok = ok && SaveQueuedUnbindArray(stream);
+    ok = ok && SaveQueuedUnbindArray(&stream);
     UnlockSpin(lockBF90);
 
     LockSpin(lockBFB0);
-    ok = ok && SaveEventRelays(stream, context);
+    ok = ok && SaveEventRelays(&stream, context);
     UnlockSpin(lockBFB0);
     }
     return ok;
@@ -4789,7 +4789,7 @@ struct VirtualMachine : VMBase, SaveLoad
     Entry* entries; // +0xbf98
     uint8_t padbfa0[0x8];
     uint32_t count; // +0xbfa8
-    bool SaveQueuedUnbindArray(BSStorage* storage);
+    bool SaveQueuedUnbindArray(BSStorage& storage);
 };
 
 struct StackObj20
@@ -4883,9 +4883,9 @@ static __forceinline bool DoSave(VirtualMachine* vm, BSStorage* storage)
     return ok;
 }
 
-bool VirtualMachine::SaveQueuedUnbindArray(BSStorage* storage)
+bool VirtualMachine::SaveQueuedUnbindArray(BSStorage& storage)
 {
-    return DoSave(this, storage);
+    return DoSave(this, &storage);
 }
 }   // namespace ns_BSScript_Internal_VirtualMachine_SaveQueuedUnbindArray
 

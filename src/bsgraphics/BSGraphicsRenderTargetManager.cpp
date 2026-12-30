@@ -565,7 +565,7 @@ extern "C" {
     extern uint8_t lambda_1472f570_operator_call_helper[];
 }
 
-extern "C" void BSGraphics_RenderTargetManager_SetRenderTargetPersistency(void* unused_rcx, int32_t index, uint8_t value)
+extern "C" void BSGraphics_RenderTargetManager_SetRenderTargetPersistency(void* unused_rcx, int32_t index, bool value)
 {
     uint8_t* base = lambda_1472f570_operator_call_helper;
     if (*reinterpret_cast<int64_t*>(&base[0x6542660 + (index * 8)]) != -1)
@@ -3067,10 +3067,10 @@ namespace ns_BSGraphics_RenderTargetManager_SetUseDynamicResolutionViewportAsDef
 struct RenderTargetManager {
     char m_pad[0xfa7];
     unsigned char m_value;
-    void SetUseDynamicResolutionViewportAsDefaultViewport(unsigned char v);
+    void SetUseDynamicResolutionViewportAsDefaultViewport(bool v);
 };
 
-void RenderTargetManager::SetUseDynamicResolutionViewportAsDefaultViewport(unsigned char v) { m_value = v; }
+void RenderTargetManager::SetUseDynamicResolutionViewportAsDefaultViewport(bool v) { m_value = v; }
 }   // namespace ns_BSGraphics_RenderTargetManager_SetUseDynamicResolutionViewportAsDefaultViewport
 
 // @f4 0x141d31e20
@@ -7940,7 +7940,7 @@ extern "C" {
     void BSGraphics_Renderer_AliasRenderTarget(void* rcx, uint32_t edx, uint32_t r8d);
 }
 
-void BSGraphics_RenderTargetManager_AliasRenderTarget(void* rcx, uint32_t edx, uint32_t r8d) {
+void BSGraphics_RenderTargetManager_AliasRenderTarget(void* rcx, int edx, int r8d) {
     struct ParamStruct {
         uint8_t unk00[0xdc4];
         uint32_t data[1];
@@ -11085,11 +11085,11 @@ namespace ns_BSGraphics_RendererShadowState_SetCSTextureDirty {
 struct RendererShadowState {
     char unk00[0x1c];
     unsigned int mask;  // 1c
-    void SetCSTextureDirty(unsigned int n);
+    void SetCSTextureDirty(int n);
 };
 
 // src: reasoned; sets bit n of the +0x1c mask. Name unknown.
-void RendererShadowState::SetCSTextureDirty(unsigned int n)
+void RendererShadowState::SetCSTextureDirty(int n)
 {
     mask |= 1 << n;
 }
@@ -12532,11 +12532,11 @@ namespace ns_BSGraphics_RendererShadowState_SetCSTextureStateDirty {
 struct RendererShadowState {
     char unk00[0x20];
     unsigned int mask;  // 20
-    void SetCSTextureStateDirty(unsigned int n);
+    void SetCSTextureStateDirty(int n);
 };
 
 // src: reasoned; sets bit n of the +0x20 mask. Name unknown.
-void RendererShadowState::SetCSTextureStateDirty(unsigned int n)
+void RendererShadowState::SetCSTextureStateDirty(int n)
 {
     mask |= 1 << n;
 }
@@ -12547,11 +12547,11 @@ namespace ns_BSGraphics_RendererShadowState_SetCSUAVDirty {
 struct RendererShadowState {
     char unk00[0x24];
     unsigned int mask;  // 24
-    void SetCSUAVDirty(unsigned int n);
+    void SetCSUAVDirty(int n);
 };
 
 // src: reasoned; sets bit n of the +0x24 mask. Name unknown.
-void RendererShadowState::SetCSUAVDirty(unsigned int n)
+void RendererShadowState::SetCSUAVDirty(int n)
 {
     mask |= 1 << n;
 }
@@ -12609,7 +12609,7 @@ extern uint32_t BSGraphics_gState_uiFrameID;
 extern __declspec(thread) uint32_t BSGraphics_pContext;
 extern void BSGraphics_CheckCurrentThread(void);
 
-void BSGraphics_Renderer_SetRenderTarget(int64_t self,uint32_t *arShadowState,uint32_t auiIndex,uint32_t aiTarget,uint32_t aeMode)
+void BSGraphics_Renderer_SetRenderTarget(int64_t self,uint32_t *arShadowState,uint32_t auiIndex,int aiTarget,uint32_t aeMode)
 {
   int64_t *value1;
 
@@ -16689,11 +16689,11 @@ namespace ns_BSGraphics_RendererShadowState_SetVSTextureStateDirty {
 struct RendererShadowState {
     void* unk00;        // 00
     unsigned int uiVSTextureStateDirty;  // 08
-    void SetVSTextureStateDirty(unsigned int n);
+    void SetVSTextureStateDirty(int n);
 };
 
 // src: reasoned; sets bit n of the +8 mask. Name unknown.
-void RendererShadowState::SetVSTextureStateDirty(unsigned int n)
+void RendererShadowState::SetVSTextureStateDirty(int n)
 {
     uiVSTextureStateDirty |= 1 << n;
 }

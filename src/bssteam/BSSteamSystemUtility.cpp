@@ -471,7 +471,7 @@ class BSSteamSystemUtility;
 
 // src: RTTI (slot 15 of BSSteamSystemUtility's vtable); the function's name is not known. Says whether the DLC at the
 // index is available (index 0, the base game, always is) through Steam.
-bool BSSteamSystemUtility_DoGetAdditionalContentIsAvailable(BSSteamSystemUtility* utility, uint32_t index)
+bool BSSteamSystemUtility_DoGetAdditionalContentIsAvailable(const BSSteamSystemUtility* utility, uint32_t index)
 {
     bool available = index == 0;
     ISteamApps* apps = SteamApps();

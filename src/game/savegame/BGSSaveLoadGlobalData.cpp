@@ -891,7 +891,7 @@ extern "C" void BGSLoadGameBuffer_ctor(void* self);
 extern "C" void BGSLoadGameBuffer_dtor(void* self);
 extern "C" void BGSSaveLoadGlobalData_RevertGlobalData_uint(uint32_t index, void* self, uint8_t flag);
 
-extern "C" void BGSSaveLoadGlobalData_RevertGlobalData(uint8_t flag)
+extern "C" void BGSSaveLoadGlobalData_RevertGlobalData(bool flag)
 {
     uint8_t buf[0x30];
     BGSLoadGameBuffer_ctor(buf);
@@ -920,7 +920,7 @@ extern "C" void BGSLoadGameBuffer_ctor(void* self);
 extern "C" void BGSSaveLoadGlobalData_RevertGlobalData_uint(uint32_t index, void* self, uint8_t flag);
 extern "C" void BGSLoadGameBuffer_dtor(void* self);
 
-extern "C" void BGSSaveLoadGlobalData_RevertGlobalDataRange(uint32_t start, uint32_t end, uint8_t flag)
+extern "C" void BGSSaveLoadGlobalData_RevertGlobalDataRange(uint32_t start, uint32_t end, bool flag)
 {
     uint8_t buf[0x30];
     BGSLoadGameBuffer_ctor(buf);
@@ -1613,6 +1613,7 @@ void BGSSaveLoadGlobalData::SaveEffects(BGSSaveGameBuffer *apSaveGameBuffer)
 
 // @f4 0x140ce6a90
 namespace ns_BGSSaveLoadGlobalData_LoadEffects {
+class BGSLoadGameBuffer;
 struct Object;
 
 struct Object
@@ -1635,7 +1636,7 @@ int BGSLoadGameBuffer_LoadVariableSizedValue(void*);
 void* BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 void* RTDynamicCast(void*, int, void*, void*, int);
 
-void BGSSaveLoadGlobalData_LoadEffects(void* apArg1)
+void BGSSaveLoadGlobalData_LoadEffects(BGSLoadGameBuffer* apArg1)
 {
     int result = BGSLoadGameBuffer_LoadVariableSizedValue(apArg1);
     {

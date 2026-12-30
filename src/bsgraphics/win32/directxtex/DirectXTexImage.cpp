@@ -1069,7 +1069,7 @@ struct ScratchImage
 
 void DirectX_ComputePitch(DXGI_FORMAT fmt, size_t width, size_t height, size_t& rowPitch, size_t& slicePitch, uint32_t flags); // ComputePitch
 
-void DirectX_DetermineImageArray(const TexMetadata& metadata, uint32_t cpFlags, size_t& nImages, size_t& pixelSize)
+void DirectX_DetermineImageArray(const TexMetadata& metadata, unsigned long cpFlags, size_t& nImages, size_t& pixelSize)
 {
     size_t totalPixelSize = 0;
     size_t nimages = 0;
@@ -1192,7 +1192,7 @@ struct ScratchImage
 
 void DirectX_ComputePitch(DXGI_FORMAT fmt, size_t width, size_t height, size_t& rowPitch, size_t& slicePitch, uint32_t flags); // ComputePitch
 
-bool DirectX_SetupImageArray(uint8_t* pMemory, size_t pixelSize, const TexMetadata& metadata, uint32_t cpFlags, Image* images, size_t nImages)
+bool DirectX_SetupImageArray(uint8_t* pMemory, size_t pixelSize, const TexMetadata& metadata, unsigned long cpFlags, Image* images, size_t nImages)
 {
     if (!images)
         return false;

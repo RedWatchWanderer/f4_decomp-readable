@@ -66,8 +66,8 @@ struct BGSScriptEvent
     uint32_t uiValue2;
 };
 
-BGSScriptEvent* BGSScriptEvent_ctor(BGSScriptEvent* out, void* firstObject,
-                                    void* secondObject, TESObjectREFR* firstReference,
+BGSScriptEvent* BGSScriptEvent_ctor(BGSScriptEvent* out, BGSKeyword* firstObject,
+                                    BGSLocation* secondObject, TESObjectREFR* firstReference,
                                     TESObjectREFR* secondReference,
                                     uint32_t firstValue, uint32_t secondValue)
 {
@@ -128,7 +128,7 @@ struct BGSDialogueEvent {
     PairOfUInt32  hActor1;      // +0x08
 };
 
-BGSDialogueEvent* BGSDialogueEvent_ctor(BGSDialogueEvent* self, void* object, TESObjectREFR* firstSource, TESObjectREFR* secondSource)
+BGSDialogueEvent* BGSDialogueEvent_ctor(BGSDialogueEvent* self, BGSLocation* object, TESObjectREFR* firstSource, TESObjectREFR* secondSource)
 {
     memset(&self->hActor1, 0, sizeof(PairOfUInt32));
     self->pLocation = object;
@@ -377,7 +377,7 @@ struct BGSRemoveFromPlayerEvent
 BGSRemoveFromPlayerEvent* BGSRemoveFromPlayerEvent_ctor(BGSRemoveFromPlayerEvent* out,
                                       TESObjectREFR* first,
                                       TESObjectREFR* second,
-                                      void* context,
+                                      BGSLocation* context,
                                       uint64_t unk10,
                                       uint32_t unk18,
                                       uint32_t unk1c)
@@ -417,6 +417,8 @@ BGSRemoveFromPlayerEvent* BGSRemoveFromPlayerEvent_ctor(BGSRemoveFromPlayerEvent
 
 // @f4 0x1407e75c0
 namespace ns_BGSCraftItemEvent_ctor {
+class BGSLocation;
+class TESForm;
 struct TESObjectREFR {
     char pad00[0x28];
     unsigned int m_uiRefCount;        // 0x28
@@ -431,7 +433,7 @@ extern int BSUntypedPointerHandle_21_5_hNull;
 
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(int* out, TESObjectREFR* object);
 
-BGSCraftItemEvent* BGSCraftItemEvent_ctor(BGSCraftItemEvent* result, TESObjectREFR* object, void* apLocation, void* apBaseObject)
+BGSCraftItemEvent* BGSCraftItemEvent_ctor(BGSCraftItemEvent* result, TESObjectREFR* object, BGSLocation* apLocation, TESForm* apBaseObject)
 {
     int value;
     result->hBench = 0;
@@ -470,7 +472,7 @@ struct BGSPickLockEvent
 };
 
 BGSPickLockEvent* BGSPickLockEvent_ctor(BGSPickLockEvent* out, TESObjectREFR* first,
-                                    TESObjectREFR* second, uint8_t flag)
+                                    TESObjectREFR* second, bool flag)
 {
     uint64_t zero = 0;
     *(uint64_t*)out = zero;
@@ -518,7 +520,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 uint32_t BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* result);
 
-BGSInfectionEvent* BGSInfectionEvent_ctor(BGSInfectionEvent* object, const TESObjectREFR* source, void* value)
+BGSInfectionEvent* BGSInfectionEvent_ctor(BGSInfectionEvent* object, TESObjectREFR* source, TESForm* value)
 {
     object->hTransmittingActor = 0;
     uint32_t field;
@@ -596,7 +598,7 @@ extern "C" int32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Temp* temp, TESObjectREFR* input);
 
 // Resolves the two inputs into the result.
-extern "C" BGSDiscoverDeadBodyEvent* BGSDiscoverDeadBodyEvent_ctor(BGSDiscoverDeadBodyEvent* out, TESObjectREFR* first, TESObjectREFR* second, void* extra)
+extern "C" BGSDiscoverDeadBodyEvent* BGSDiscoverDeadBodyEvent_ctor(BGSDiscoverDeadBodyEvent* out, TESObjectREFR* first, TESObjectREFR* second, BGSLocation* extra)
 {
     out->hActor = 0;
     out->hDeadActor = 0;
@@ -990,7 +992,7 @@ struct BGSTrespassEvent
 };
 
 BGSTrespassEvent* BGSTrespassEvent_ctor(BGSTrespassEvent* out, TESObjectREFR* first,
-                                    TESObjectREFR* second, void* context, uint8_t flag)
+                                    TESObjectREFR* second, BGSLocation* context, bool flag)
 {
     out->hVictim = 0;
     out->hTrespasser = 0;
@@ -1049,7 +1051,7 @@ static uint32_t GetId(TESObjectREFR* o)
     return id;
 }
 
-BGSCrimeGoldEvent* BGSCrimeGoldEvent_ctor(BGSCrimeGoldEvent* self, TESObjectREFR* a, TESObjectREFR* b, void* ptr, uint32_t d, uint32_t e)
+BGSCrimeGoldEvent* BGSCrimeGoldEvent_ctor(BGSCrimeGoldEvent* self, TESObjectREFR* a, TESObjectREFR* b, TESForm* ptr, uint32_t d, uint32_t e)
 {
     self->hVictim = 0;
     self->hCriminal = 0;
@@ -1087,7 +1089,7 @@ struct BGSArrestEvent
 };
 
 BGSArrestEvent* BGSArrestEvent_ctor(BGSArrestEvent* out, TESObjectREFR* first,
-                                    TESObjectREFR* second, void* context, uint32_t flag)
+                                    TESObjectREFR* second, BGSLocation* context, uint32_t flag)
 {
     out->hArrestingGuard = 0;
     out->hCriminal = 0;
@@ -1141,7 +1143,7 @@ struct BGSCastMagicEvent
 };
 
 BGSCastMagicEvent* BGSCastMagicEvent_ctor(BGSCastMagicEvent* out, TESObjectREFR* first,
-                                    TESObjectREFR* second, void* context, uint64_t extra)
+                                    TESObjectREFR* second, BGSLocation* context, uint64_t extra)
 {
     out->hCastingActor = 0;
     out->hSpellTarget = 0;
@@ -1192,7 +1194,7 @@ struct TESObjectREFR {
     uint32_t m_uiRefCount;
 };
 
-extern "C" BGSOnActorAttachEvent* BGSOnActorAttachEvent_ctor(BGSOnActorAttachEvent* self, void* apLocation, TESObjectREFR* apRef)
+extern "C" BGSOnActorAttachEvent* BGSOnActorAttachEvent_ctor(BGSOnActorAttachEvent* self, BGSLocation* apLocation, TESObjectREFR* apRef)
 {
     self->hActor = 0;
     uint32_t val;
@@ -1296,7 +1298,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 uint32_t BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* result);
 
-BGSIronSights* BGSIronSights_ctor(BGSIronSights* object, const TESObjectREFR* source, void* value)
+BGSIronSights* BGSIronSights_ctor(BGSIronSights* object, TESObjectREFR* source, TESObjectWEAP* value)
 {
     object->hActor = 0;
     uint32_t field;

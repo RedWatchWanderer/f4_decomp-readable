@@ -243,7 +243,7 @@ static inline float ScaledLength(const float* values, __m128 mask)
 
 bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
     ObjectA* state,
-    IMovementSelectIdle* selector,
+    IMovementSelectIdle& selector,
     ObjectB* query,
     ObjectC* data,
     float speed,
@@ -261,7 +261,7 @@ bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
     selection.bCheckFinalHeadingC = flag1;
     selection.bCheckFinalMovementRotationC = flag2;
 
-    bool accepted = selector->SelectIdle(data, &selection, &result);
+    bool accepted = selector.SelectIdle(data, &selection, &result);
     if (accepted)
     {
         __m128 mask = _mm_load_ps(DirectX_g_XMInfinity.m128_f32);
@@ -487,10 +487,10 @@ struct BSPathingStreamWrite {
 };
 
 // Writes the object's member at +0xD0 (the stream's first virtual function) and its 32-bit value at +0xD8.
-void IdleResultMovementData_Write(char* object, BSPathingStreamWrite* stream)
+void IdleResultMovementData_Write(char* object, BSPathingStreamWrite& stream)
 {
-    stream->Write(object + 0xD0);
-    stream->WriteValue(*reinterpret_cast<uint32_t*>(object + 0xD8));
+    stream.Write(object + 0xD0);
+    stream.WriteValue(*reinterpret_cast<uint32_t*>(object + 0xD8));
 }
 }   // namespace ns_IdleResultMovementData_Write
 
@@ -505,10 +505,10 @@ struct BSPathingStreamRead {
 };
 
 // Reads the object's member at +0xD0 (the stream's first virtual function) and its value at +0xD8 (the fifth).
-void IdleResultMovementData_Read(char* object, BSPathingStreamRead* stream)
+void IdleResultMovementData_Read(char* object, BSPathingStreamRead& stream)
 {
-    stream->Read(object + 0xD0);
-    stream->ReadValue(object + 0xD8);
+    stream.Read(object + 0xD0);
+    stream.ReadValue(object + 0xD8);
 }
 }   // namespace ns_IdleResultMovementData_Read
 

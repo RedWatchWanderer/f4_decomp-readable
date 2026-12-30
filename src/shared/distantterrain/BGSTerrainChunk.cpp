@@ -218,7 +218,7 @@ void BSTextureDB_Request_char(const char* path, void** stream, bool read, void* 
 
 // src: reasoned name (opens a source's two streams; the real name is not known yet).
 // Records the source and indices, then opens the stream for each of the source's two paths.
-ArgsType* BGSBtrDB_DBTraits_ArgsType_ctor(ArgsType* streams, BGSTerrainNode* source, uint32_t unk, int16_t index1, int16_t index2)
+ArgsType* BGSBtrDB_DBTraits_ArgsType_ctor(ArgsType* streams, BGSTerrainNode* source, int unk, int16_t index1, int16_t index2)
 {
     streams->source = source;
     streams->index1 = index1;
@@ -505,7 +505,7 @@ void BSResource_EntryQueue_Push_BGSTerrainChunk(__int64, __int64);
 void BSResource_REntryCache_ForEach_lambda_5daafa0c(__int64, __int64);
 unsigned char BSResource_EntryDBBaseUtil_ReleaseEntryAction(__int64);
 
-void BGSBtrDB_OutputCache(__int64 apStream, int auiMinReferences)
+void BGSBtrDB_OutputCache(__int64 apStream, unsigned int auiMinReferences)
 {
     struct { __int64 q[52]; } lframe;
     __int64 v1004;
@@ -774,11 +774,11 @@ void BSResource_RHandleType_operator_assign_BGSTerrainChunk(Context* context, ui
 struct BGSBtrDB
 {
     static int32_t Demand(Context* context, BGSTerrainNode* request,
-                          uint32_t flags, uint16_t arg4, uint16_t arg5);
+                          int flags, short arg4, short arg5);
 };
 
 int32_t BGSBtrDB::Demand(Context* context, BGSTerrainNode* request,
-                        uint32_t flags, uint16_t asCellX, uint16_t asCellY)
+                        int flags, short asCellX, short asCellY)
 {
     uint16_t a4 = asCellX;
     uint32_t fl = flags;
@@ -1663,6 +1663,7 @@ void* BGSTerrainChunk::GetTexture(int index)
 
 // @f4 0x1407b9910
 namespace ns_BGSTerrainChunk_UpdateMultiBoundVisibility {
+class NiCamera;
 // addr: 0x1407b9910
 // src: PC_PDB_2019 0x1407b9910
 // src: reasoned name

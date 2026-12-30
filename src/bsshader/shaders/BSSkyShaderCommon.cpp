@@ -6,14 +6,14 @@
 
 // @f4 0x1428def90
 // Returns the index it was given unchanged.
-int BSSkyShaderMacros_GetVertexShaderID(int index)
+int BSSkyShaderMacros_GetVertexShaderID(unsigned int index)
 {
     return index;
 }
 
 // @f4 0x1428defa0
 // Returns the identifier it was given unchanged.
-int BSSkyShaderMacros_GetPixelShaderID(int id)
+int BSSkyShaderMacros_GetPixelShaderID(unsigned int id)
 {
     return id;
 }

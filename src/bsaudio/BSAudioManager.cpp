@@ -1041,7 +1041,7 @@ struct BSAudioManager
 {
     uint8_t pad0[0x228];
     void* AudioCallbacks_pfnNameCallback; // +0x228
-    void GetSoundHandleByName(BSSoundHandle* apArg2, void* apArg3, float apArg4, int apArg5, void* apArg6);
+    void GetSoundHandleByName(BSSoundHandle& apArg2, void* apArg3, float apArg4, unsigned int apArg5, void* apArg6);
 };
 
 struct BSSoundHandle
@@ -1058,7 +1058,7 @@ struct StackObj50
 
 void BSAudioManager_GetSoundHandle(BSAudioManager*, void*, void*, float, int, void*);
 
-void BSAudioManager::GetSoundHandleByName(BSSoundHandle* apArg2, void* apArg3, float apArg4, int apArg5, void* apArg6)
+void BSAudioManager::GetSoundHandleByName(BSSoundHandle& apArg2, void* apArg3, float apArg4, unsigned int apArg5, void* apArg6)
 {
     StackObj50 tmp;
     void* value = AudioCallbacks_pfnNameCallback;
@@ -1067,12 +1067,12 @@ void BSAudioManager::GetSoundHandleByName(BSSoundHandle* apArg2, void* apArg3, f
     {
         if ((((unsigned char (*)(void*, void*))value)(apArg3, &tmp)) != 0)
         {
-            BSAudioManager_GetSoundHandle(this, apArg2, tmp.m0, apArg4, apArg5, apArg6);
+            BSAudioManager_GetSoundHandle(this, &apArg2, tmp.m0, apArg4, apArg5, apArg6);
             return;
         }
     }
-    apArg2->iSoundID = 0xffffffff;
-    apArg2->bAssumeSuccess = 0x0; apArg2->eState = 0x0;
+    apArg2.iSoundID = 0xffffffff;
+    apArg2.bAssumeSuccess = 0x0; apArg2.eState = 0x0;
 }
 }   // namespace ns_BSAudioManager_GetSoundHandleByName
 
@@ -1332,6 +1332,7 @@ void BSAudioManager_SetLocationOverride(uint64_t self, uint64_t apAVObj, uint64_
 
 // @f4 0x141acaf50
 namespace ns_BSAudioManager_ClearLocationOverride {
+class NiAVObject;
 template <int N>
 struct F4Skip {
     F4Skip<N / 2> a;
@@ -1854,6 +1855,7 @@ void BSAudioManager_SetSoundOutputModel(uint64_t self, uint64_t auiSoundID, uint
 
 // @f4 0x141acbb80
 namespace ns_BSAudioManager_SetEffectChain {
+class BSIAudioEffectChain;
 struct RenderQueue;
 struct RenderCommand;
 
@@ -1864,7 +1866,7 @@ struct BSAudioManager
     uint32_t uiMaxSizeForCachedSound;
     uint32_t uiStateFlags;
 
-    void BSAudioManager_SetEffectChain(uint32_t type, const void* data);
+    void BSAudioManager_SetEffectChain(uint32_t type, const BSIAudioEffectChain* data);
 };
 
 extern uint32_t MessageSpinLock;
@@ -1892,7 +1894,7 @@ inline void ReleaseQueueLock()
     }
 }
 
-void BSAudioManager::BSAudioManager_SetEffectChain(uint32_t type, const void* data)
+void BSAudioManager::BSAudioManager_SetEffectChain(uint32_t type, const BSIAudioEffectChain* data)
 {
     if (uiStateFlags & 1)
     {
@@ -2155,10 +2157,11 @@ void* BSAudioManager::BSAudioManager_GetDuration()
 
 // @f4 0x141acc2d0
 namespace ns_BSAudioManager_SetPosition {
+class BSAudioManager;
 void BSAudioManager_ComposeMessage(void* manager, unsigned int message, unsigned int id, unsigned long long a, void* b, void* c, void* d);
 
 // src: reasoned; posts message 0x13 for the id with the pointer. Name unknown.
-void BSAudioManager_SetPosition(void* manager, unsigned int id, void* pointer)
+void BSAudioManager_SetPosition(BSAudioManager* manager, unsigned int id, void* pointer)
 {
     BSAudioManager_ComposeMessage(manager, 0x13, id, 0, 0, 0, pointer);
 }
@@ -2166,10 +2169,11 @@ void BSAudioManager_SetPosition(void* manager, unsigned int id, void* pointer)
 
 // @f4 0x141acc300
 namespace ns_BSAudioManager_SetBeamEnd {
+class BSAudioManager;
 void BSAudioManager_ComposeMessage(void* manager, unsigned int message, unsigned int id, unsigned long long a, void* b, void* c, void* d);
 
 // src: reasoned; posts message 0x14 for the id with the pointer. Name unknown.
-void BSAudioManager_SetBeamEnd(void* manager, unsigned int id, void* pointer)
+void BSAudioManager_SetBeamEnd(BSAudioManager* manager, unsigned int id, void* pointer)
 {
     BSAudioManager_ComposeMessage(manager, 0x14, id, 0, 0, 0, pointer);
 }
@@ -2406,13 +2410,14 @@ void BSAudioManager_SetCompletionCallback(unsigned __int64 auiArg0, unsigned int
 
 // @f4 0x141acc660
 namespace ns_BSAudioManager_SetObjectToFollow {
+class NiAVObject;
 struct BSAudioManager {
     int32_t iMessageListIndex;
     uint32_t iMessageProcessingListIndex;
     void* lists[2];
     uint8_t unk18[0x1f4];
     uint32_t uiStateFlags;
-    void SetObjectToFollow(uint32_t a, void* c);
+    void SetObjectToFollow(uint32_t a, NiAVObject* c);
 };
 
 extern "C" {
@@ -2422,7 +2427,7 @@ void* BSAudioManager_AcquireMessage(BSAudioManager* self, uint32_t type, uint32_
 void SoundMessageList_AddTail(void* list, void* cmd);
 }
 
-void BSAudioManager::SetObjectToFollow(uint32_t a, void* c) {
+void BSAudioManager::SetObjectToFollow(uint32_t a, NiAVObject* c) {
     if (uiStateFlags & 1) {
         MessageSpinLock.Lock();
         void* cmd = BSAudioManager_AcquireMessage(this, 0x1c, a, 0, 0, c, &NiPoint3_ZERO);
@@ -2485,6 +2490,7 @@ void BSAudioManager::BSAudioManager_ClearFollowedObject(uint32_t value)
 
 // @f4 0x141acc7e0
 namespace ns_BSAudioManager_FollowedObjectSwap {
+class NiAVObject;
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();
 
 // Holds a spin lock for the lifetime of the scope.
@@ -2521,14 +2527,14 @@ struct BSAudioManager
     uint8_t pad208[4];
     uint32_t uiStateFlags;               // 0x20c
 
-    void BSAudioManager_FollowedObjectSwap(void* first, void* second);
+    void BSAudioManager_FollowedObjectSwap(NiAVObject* first, NiAVObject* second);
 };
 
 Message* BSAudioManager_AcquireMessage(BSAudioManager* logger, uint32_t kind, void* arg2, void* arg3, void* first, void* second, void* context) throw();
 void SoundMessageList_AddTail(OutputTarget* target, Message* message) throw();
 
 // When enabled, formats the message under the global lock and sends it to the current output.
-void BSAudioManager::BSAudioManager_FollowedObjectSwap(void* first, void* second)
+void BSAudioManager::BSAudioManager_FollowedObjectSwap(NiAVObject* first, NiAVObject* second)
 {
     if (uiStateFlags & 1)
     {
@@ -2565,12 +2571,12 @@ struct BSAudioManager {
     void* slots[0x40];     // 0x008
     uint8_t pad208[0x04];  // 0x208
     uint8_t flag20c;       // 0x20c
-    void Seek(int32_t auiSoundID, void* auiMilliseconds);
+    void Seek(unsigned int auiSoundID, void* auiMilliseconds);
 };
 
 // Dispatches the event while the flag is set, then releases the lock.
 // src: reasoned name
-void BSAudioManager::Seek(int32_t auiSoundID, void* auiMilliseconds)
+void BSAudioManager::Seek(unsigned int auiSoundID, void* auiMilliseconds)
 {
     if ((flag20c & 1) == 0)
         return;
@@ -2749,14 +2755,14 @@ struct BSAudioManager {
     char unknown208[4];
     uint8_t flags;
 
-    void BSAudioManager_SetPriority(uint32_t value, bool option);
+    void BSAudioManager_SetPriority(uint32_t value, unsigned char option);
 };
 
 void* BSAudioManager_AcquireMessage(BSAudioManager* source, int type, uint32_t value, uint32_t option, void* a, void* b, void* c) throw();
 void SoundMessageList_AddTail(EventTarget* target, void* event) throw();
 
 // Posts an event of type 0x27 to the current target while posting is enabled.
-void BSAudioManager::BSAudioManager_SetPriority(uint32_t value, bool option)
+void BSAudioManager::BSAudioManager_SetPriority(uint32_t value, unsigned char option)
 {
     if (flags & 1) {
         AutoLock guard(&MessageSpinLock);
@@ -2800,14 +2806,14 @@ struct BSAudioManager {
     char unknown208[4];
     uint8_t flags;
 
-    void BSAudioManager_SetReverbIndex(uint32_t value, bool option);
+    void BSAudioManager_SetReverbIndex(uint32_t value, unsigned char option);
 };
 
 void* BSAudioManager_AcquireMessage(BSAudioManager* source, int type, uint32_t value, uint32_t option, void* a, void* b, void* c) throw();
 void SoundMessageList_AddTail(EventTarget* target, void* event) throw();
 
 // Posts an event of type 0x2d to the current target while posting is enabled.
-void BSAudioManager::BSAudioManager_SetReverbIndex(uint32_t value, bool option)
+void BSAudioManager::BSAudioManager_SetReverbIndex(uint32_t value, unsigned char option)
 {
     if (flags & 1) {
         AutoLock guard(&MessageSpinLock);
@@ -2830,10 +2836,11 @@ void BSAudioManager_StopMovingSounds(unsigned __int64 auiArg0, unsigned __int64 
 
 // @f4 0x141acce10
 namespace ns_BSAudioManager_PositionListener {
+class BSAudioManager;
 void BSAudioManager_ComposeMessage(void* manager, unsigned int message, unsigned int id, unsigned long long a, void* b, void* c, void* d);
 
 // src: reasoned; posts message 0x21 (no id) with the pointer. Name unknown.
-void BSAudioManager_PositionListener(void* manager, void* pointer)
+void BSAudioManager_PositionListener(BSAudioManager* manager, void* pointer)
 {
     BSAudioManager_ComposeMessage(manager, 0x21, 0, 0, 0, 0, pointer);
 }
@@ -2841,9 +2848,10 @@ void BSAudioManager_PositionListener(void* manager, void* pointer)
 
 // @f4 0x141acce40
 namespace ns_BSAudioManager_OrientListener {
+class BSAudioManager;
 void BSAudioManager_ComposeMessage(void*, uint32_t, int, int, int64_t, int64_t, void*);
 
-void BSAudioManager_OrientListener(void* object, void* object2, void* object3)
+void BSAudioManager_OrientListener(BSAudioManager* object, void* object2, void* object3)
 {
     BSAudioManager_ComposeMessage(object, 34, 0, 0, 0, 0, object2);
     BSAudioManager_ComposeMessage(object, 35, 0, 0, 0, 0, object3);
@@ -2885,10 +2893,11 @@ void BSAudioManager_GetListenerTop()
 
 // @f4 0x141accf70
 namespace ns_BSAudioManager_GetListenerDistanceSq {
+class BSAudioManager;
 extern "C" void* tPlatformInstanceS;
 extern "C" float* BSAudio_GetListenerPosition(void* self);
 
-extern "C" float BSAudioManager_GetListenerDistanceSq(void* self, float* pos)
+extern "C" float BSAudioManager_GetListenerDistanceSq(const BSAudioManager* self, float* pos)
 {
     float* origin = BSAudio_GetListenerPosition(tPlatformInstanceS);
     float dx = pos[0] - origin[0];
@@ -3061,6 +3070,7 @@ uint32_t BSAudioManager::BSAudioManager_GetCacheEnabled() const
 
 // @f4 0x141acd110
 namespace ns_BSAudioManager_ComposeMessage {
+class NiAVObject;
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flags);
 extern "C" void* BSAudioManager_AcquireMessage(void* self, int a, uint32_t b, void* c, void* d, void* e, void* f);
 extern "C" void SoundMessageList_AddTail(void* self, void* cmd);
@@ -3072,7 +3082,7 @@ struct BSAudioManager {
     uint8_t unk20c;
 };
 
-extern "C" void BSAudioManager_ComposeMessage(BSAudioManager* self, int a, uint32_t b, void* c, void* d, void* e, void* f)
+extern "C" void BSAudioManager_ComposeMessage(BSAudioManager* self, int a, uint32_t b, void* c, void* d, NiAVObject* e, void* f)
 {
     if ((self->unk20c & 1) != 0 || (uint32_t)(a - 1) <= 1U) {
         BSSpinLock_Lock(&MessageSpinLock, 0);
@@ -3439,7 +3449,7 @@ struct BSAudioManager
 {
 	char pad00[0x28];
 	HashTable0 SoundMap;
-    unsigned char DropOrDeferMessage(BSSoundMessage* apArg1, Arg2* apArg2, Arg3* apArg3);
+    unsigned char DropOrDeferMessage(BSSoundMessage& apArg1, Arg2* apArg2, Arg3* apArg3);
 };
 #pragma pack(pop)
 
@@ -3467,10 +3477,10 @@ struct BSGameSound
 
 void BSGameSound_QueueMessage(unsigned __int64, BSSoundMessage*);
 
-unsigned char BSAudioManager::DropOrDeferMessage(BSSoundMessage* apArg1, Arg2* apArg2, Arg3* apArg3)
+unsigned char BSAudioManager::DropOrDeferMessage(BSSoundMessage& apArg1, Arg2* apArg2, Arg3* apArg3)
 {
 	apArg3->u0 = 0;
-	unsigned int u382 = apArg1->uiID;
+	unsigned int u382 = apArg1.uiID;
 	BSGameSound* hv0;
 	bool r0 = Get(SoundMap, u382, hv0);
 	if (r0)
@@ -3482,7 +3492,7 @@ unsigned char BSAudioManager::DropOrDeferMessage(BSSoundMessage* apArg1, Arg2* a
 	return 0;
 	}
 	apArg3->u0 = 1;
-	BSGameSound_QueueMessage(apArg2->u0, apArg1);
+	BSGameSound_QueueMessage(apArg2->u0, &apArg1);
 	}
 	return 1;
 }
@@ -3969,7 +3979,7 @@ struct BSAudioManager {
     uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
     uint64_t unk140, unk148, unk150, unk158, unk160, unk168, unk170;
     SyncedPlaybackManager SyncManager;      // +0x178
-    void DoStartPlayback(BSGameSound* subject);
+    void DoStartPlayback(BSGameSound& subject);
 };
 
 // External routines, by address.
@@ -3979,17 +3989,17 @@ void BSGameSound_CalcInitialFrequency(BSGameSound* subject);
 void BSGameSound_Play(BSGameSound* subject);
 void BSGameSound_Pause(BSGameSound* subject, bool flag);
 
-void BSAudioManager::DoStartPlayback(BSGameSound* subject) {
-    BSGameSound_SetVolume(subject, subject->fCurrentVolume);
-    if (!BSAudioManager_SyncedPlaybackManager_HandlePlayStart(&SyncManager, subject)) {
-        BSGameSound_CalcInitialFrequency(subject);
-        subject->onUpdate();
-        BSGameSound_Play(subject);
-        if (subject->pCategory && subject->pCategory->shouldNotify()) {
-            BSGameSound_Pause(subject, true);
+void BSAudioManager::DoStartPlayback(BSGameSound& subject) {
+    BSGameSound_SetVolume(&subject, subject.fCurrentVolume);
+    if (!BSAudioManager_SyncedPlaybackManager_HandlePlayStart(&SyncManager, &subject)) {
+        BSGameSound_CalcInitialFrequency(&subject);
+        subject.onUpdate();
+        BSGameSound_Play(&subject);
+        if (subject.pCategory && subject.pCategory->shouldNotify()) {
+            BSGameSound_Pause(&subject, true);
         }
     }
-    subject->uiStateFlags |= 0x100;
+    subject.uiStateFlags |= 0x100;
 }
 }   // namespace ns_BSAudioManager_DoStartPlayback
 
@@ -4020,14 +4030,14 @@ public:
 struct BSAudioManager {
     char unk000[0x178];
     char list[8];  // 178
-    void DoApplySeek(BSGameSound* sound, unsigned int value);
+    void DoApplySeek(BSGameSound& sound, unsigned int value);
 };
 
 // src: reasoned; passes the value to slot 15 of the sound unless BSAudioManager_SyncedPlaybackManager_HandleSeek holds for the +0x178 list. Name unknown.
-void BSAudioManager::DoApplySeek(BSGameSound* sound, unsigned int value)
+void BSAudioManager::DoApplySeek(BSGameSound& sound, unsigned int value)
 {
     if (!BSAudioManager_SyncedPlaybackManager_HandleSeek(list)) {
-        sound->Seek(value);
+        sound.Seek(value);
     }
 }
 }   // namespace ns_BSAudioManager_DoApplySeek
@@ -4193,6 +4203,7 @@ unsigned int BSAudioManager::GetMultisoundMasterID(unsigned int auiMultisoundID)
 
 // @f4 0x141ad3490
 namespace ns_AudioLoadTask_ctor {
+class BSGameSound;
 extern "C" void QueuedFile_ctor(void* self, uint32_t a, uint32_t b, uint8_t c);
 extern "C" void* AudioLoadTask_vftable;
 extern "C" volatile long AudioLoadTask_uiTaskCount;
@@ -13034,7 +13045,7 @@ struct AudioLoadForPlaybackTask {
     void* pSound;
 };
 
-extern "C" AudioLoadForPlaybackTask* AudioLoadForPlaybackTask_ctor(AudioLoadForPlaybackTask* self, void* arg)
+extern "C" AudioLoadForPlaybackTask* AudioLoadForPlaybackTask_ctor(AudioLoadForPlaybackTask* self, BSGameSound* arg)
 {
     uint32_t edx = 0;
     uint32_t eax = 4;

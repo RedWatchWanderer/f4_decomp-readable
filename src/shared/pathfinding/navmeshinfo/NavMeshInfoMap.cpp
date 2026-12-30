@@ -608,6 +608,7 @@ uint64_t NavMeshInfoMap_ClearAllPrecomputedPathFlags(uint64_t self)
 
 // @f4 0x140750a60
 namespace ns_NavMeshInfoMap_FindNavMeshInfoForCell {
+class NavMeshInfoMap;
 struct TESWorldSpace;
 struct NavMeshInfoArray;
 
@@ -626,7 +627,7 @@ NavMeshInfoArray* NavMeshInfoMap_FindNavMeshInfoForInteriorCell(void* apMap, TES
 }
 
 // NavMeshInfoMap::FindNavMeshInfoForCell  // src: PDB 1.10.155
-extern "C" NavMeshInfoArray* NavMeshInfoMap_FindNavMeshInfoForCell(void* apMap, TESObjectCELL* apCell)
+extern "C" NavMeshInfoArray* NavMeshInfoMap_FindNavMeshInfoForCell(NavMeshInfoMap* apMap, TESObjectCELL* apCell)
 {
     NavMeshInfoArray* pResult = nullptr;
     TESWorldSpace* pWorldSpace = nullptr;
@@ -3353,6 +3354,7 @@ uint64_t* BSNavmeshInfo_QCell(Word50Holder* object)
 
 // @f4 0x1407540c0
 namespace ns_NavMeshInfo_QCell {
+class PathingCell;
 class BSPathingCell;
 struct NavMeshInfo {
     uint64_t unk00;

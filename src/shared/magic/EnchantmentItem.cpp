@@ -75,9 +75,10 @@ void EnchantmentItem_InitializeData(S3570* self)
 
 // @f4 0x1400735d0
 namespace ns_EnchantmentItem_ClearData {
+class EnchantmentItem;
 extern "C" void MagicItem_RemoveAllEffects(void* self);
 // src: PC_PDB_2019 0x1400735d0
-void EnchantmentItem_ClearData(void* self) { MagicItem_RemoveAllEffects(self); }
+void EnchantmentItem_ClearData(EnchantmentItem* self) { MagicItem_RemoveAllEffects(self); }
 }   // namespace ns_EnchantmentItem_ClearData
 
 // @f4 0x1400735e0

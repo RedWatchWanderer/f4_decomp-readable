@@ -178,6 +178,7 @@ void FreeCameraState::SetRotation(unsigned __int64 auiArg1)
 
 // @f4 0x141245600
 namespace ns_FreeCameraState_ShouldHandleEvent {
+class FreeCameraState;
 struct GlobalState
 {
     uint8_t unk00[0x1aa];
@@ -220,7 +221,7 @@ struct InputEvent
     uint32_t _DeviceID;
 };
 
-bool FreeCameraState_ShouldHandleEvent(void* unused, InputEvent* object)
+bool FreeCameraState_ShouldHandleEvent(FreeCameraState* unused, InputEvent* object)
 {
     if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->flag != 0 && bUseDebugGamepad_uValue_str != 0 && object->_DeviceID == 1)
         return true;
@@ -380,6 +381,7 @@ extern "C" void FreeCameraState_SaveGame(FreeCameraState* src, BGSSaveFormBuffer
 
 // @f4 0x141245a00
 namespace ns_FreeCameraState_LoadGame {
+class BGSLoadFormBuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 // src: PDB 1.10.155 - BSTPoint2<float, BSTPointDefaultOps<float> >
@@ -402,14 +404,14 @@ struct FreeCameraState
     bool bRunInput;             // 0x56
     bool bLockToZPlane;         // 0x57
 
-    void LoadGame(void* apLoadGameBuffer);  // src: PDB 1.10.155
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);  // src: PDB 1.10.155
 };
 
 extern "C" bool PlayerCamera_QCameraEquals(unsigned __int64 camera, unsigned int cameraId);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* buffer, void* data, unsigned int size, unsigned int elemSize);
 
 // src: PDB 1.10.155 - FreeCameraState::LoadGame
-void FreeCameraState::LoadGame(void* apLoadGameBuffer)
+void FreeCameraState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     NiPoint3 tempPosition;
     char tempData;

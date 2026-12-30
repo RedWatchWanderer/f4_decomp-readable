@@ -232,7 +232,7 @@ struct hkbEventDrivenModifier
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(void*, void*, __int64, int);
 
-void hkbEventDrivenModifier_getActiveEvents(hkbEventDrivenModifier* apArg1, void* apArg2)
+void hkbEventDrivenModifier_getActiveEvents(const hkbEventDrivenModifier* apArg1, void* apArg2)
 {
     if (apArg1->m_activateEventId >= 0)
     {

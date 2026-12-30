@@ -82,7 +82,7 @@ struct ContextSave_NiPSysMeshEmitter_CreateClone
 	uint32_t old;
 };
 
-NiObject* NiPSysMeshEmitter_CreateClone(NiPSysMeshEmitter* self, NiCloningProcess* cloning)
+NiObject* NiPSysMeshEmitter_CreateClone(NiPSysMeshEmitter* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysMeshEmitter_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -93,7 +93,7 @@ NiObject* NiPSysMeshEmitter_CreateClone(NiPSysMeshEmitter* self, NiCloningProces
 		clone = NiPSysMeshEmitter_ctor(memory);
 	else
 		clone = 0;
-	NiPSysEmitter_CopyMembers(self, clone, cloning);
+	NiPSysEmitter_CopyMembers(self, clone, &cloning);
 	NiTArray_SetSize_BSTriShape(&clone->meshes, self->meshes.freeIndex);
 	clone->initVelocityType = self->initVelocityType;
 	clone->emissionType = self->emissionType;
@@ -170,13 +170,13 @@ struct NiPSysMeshEmitter
 void NiPSysEmitter_LoadBinary(NiPSysMeshEmitter* self, NiStream* stream);
 void NiStream_ReadMultipleLinkIDs(NiStream* stream);
 
-void NiPSysMeshEmitter_LoadBinary(NiPSysMeshEmitter* self, NiStream* stream)
+void NiPSysMeshEmitter_LoadBinary(NiPSysMeshEmitter* self, NiStream& stream)
 {
-	NiPSysEmitter_LoadBinary(self, stream);
-	NiStream_ReadMultipleLinkIDs(stream);
-	StreamRead(stream, &self->velocityType, 4);
-	StreamRead(stream, &self->emissionType, 4);
-	NiPoint3_LoadBinary(&self->emissionAxis, stream);
+	NiPSysEmitter_LoadBinary(self, &stream);
+	NiStream_ReadMultipleLinkIDs(&stream);
+	StreamRead(&stream, &self->velocityType, 4);
+	StreamRead(&stream, &self->emissionType, 4);
+	NiPoint3_LoadBinary(&self->emissionAxis, &stream);
 }
 }   // namespace ns_NiPSysMeshEmitter_LoadBinary
 
@@ -246,7 +246,7 @@ struct NiPoint3A {
 
 struct NiPSysMeshEmitter {
     void NiPSysEmitter_SaveBinary(NiStream* stream);
-    void NiPSysMeshEmitter_SaveBinary(NiStream* stream);
+    void NiPSysMeshEmitter_SaveBinary(NiStream& stream);
 
     uint8_t unk00[0xb8];
     NiObject** m_kGeomEmitterArray_m_pBase;
@@ -260,16 +260,16 @@ struct NiPSysMeshEmitter {
 };
 
 // Saves the holder to the stream.
-void NiPSysMeshEmitter::NiPSysMeshEmitter_SaveBinary(NiStream* stream) {
-    NiPSysEmitter_SaveBinary(stream);
+void NiPSysMeshEmitter::NiPSysMeshEmitter_SaveBinary(NiStream& stream) {
+    NiPSysEmitter_SaveBinary(&stream);
     uint32_t count = m_kGeomEmitterArray_m_usSize;
-    WriteValue(stream, &count);
+    WriteValue(&stream, &count);
     for (uint32_t i = 0; i < count; ++i) {
-        stream->SaveLinkID(m_kGeomEmitterArray_m_pBase[i]);
+        stream.SaveLinkID(m_kGeomEmitterArray_m_pBase[i]);
     }
-    WriteValue(stream, &m_eInitVelocityType);
-    WriteValue(stream, &m_eEmissionType);
-    bound.NiPoint3_SaveBinary(stream);
+    WriteValue(&stream, &m_eInitVelocityType);
+    WriteValue(&stream, &m_eEmissionType);
+    bound.NiPoint3_SaveBinary(&stream);
 }
 }   // namespace ns_NiPSysMeshEmitter_SaveBinary
 
@@ -2082,7 +2082,7 @@ struct NiPSysModifier
 };
 
 // Sets the 8-bit field at offset 0x28.
-void NiPSysModifier_SetActive(NiPSysModifier* object, uint8_t value)
+void NiPSysModifier_SetActive(NiPSysModifier* object, bool value)
 {
     object->m_bActive = value;
 }

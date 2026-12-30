@@ -16,12 +16,12 @@ struct hknpCsContactJacWriter {
 struct hknpMxJacobianSorter {
     uint8_t unk000[0x810];
     hknpCsContactJacWriter* m_jacWriter;
-    int getJacobianLocation(int unused, void** out1, void** out2);
+    int getJacobianLocation(unsigned int unused, void** out1, void** out2);
 };
 
 void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(hknpCsContactJacWriter* block);
 
-int hknpMxJacobianSorter::getJacobianLocation(int unused, void** out1, void** out2)
+int hknpMxJacobianSorter::getJacobianLocation(unsigned int unused, void** out1, void** out2)
 {
     hknpCsContactJacWriter* block = m_jacWriter;
     int32_t offset = block->m_currentByteLocation;

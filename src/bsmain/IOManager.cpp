@@ -229,11 +229,11 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(v
 struct BSTaskThread {
     char unk00[0x88];
     void* TaskEvent;  // 88
-    unsigned long WaitTask(unsigned long milliseconds) const;
+    unsigned long WaitTask(unsigned int milliseconds) const;
 };
 
 // src: Windows import (WaitForSingleObjectEx); waits on the thread handle, not alertable. Name unknown.
-unsigned long BSTaskThread::WaitTask(unsigned long milliseconds) const
+unsigned long BSTaskThread::WaitTask(unsigned int milliseconds) const
 {
     return WaitForSingleObjectEx(TaskEvent, milliseconds, 0);
 }
@@ -2724,10 +2724,11 @@ void IOTask_dtor(IOTask* self) { self->m_vt = &IOTask_vftable; _InterlockedDecre
 
 // @f4 0x141ca4c50
 namespace ns_IOTask_GetDescription {
+class IOTask;
 // IOTask_GetDescription: AttachDistant3DTask virtual slot 1. Copies the default
 // name "Unnamed" into the caller's buffer and reports failure.
 // The receiver (rcx) is unused by the original routine.
-bool IOTask_GetDescription(void* receiver, char* dest, unsigned int count)
+bool IOTask_GetDescription(const IOTask* receiver, char* dest, unsigned int count)
 {
     (void)receiver;
     strncpy_s(dest, (size_t)count + 1, "Unnamed", (size_t)count);
@@ -2770,10 +2771,11 @@ void IOTask_PostProcess(AudioLoadForPlaybackTask*)
 
 // @f4 0x141ca4cc0
 namespace ns_IOTask_Requeue {
+class IOTask;
 extern void* pIOManager_2;
 void IOManager_RequeueTask(void*, void*, int);
 
-void IOTask_Requeue(void* apArg1, int apArg2)
+void IOTask_Requeue(IOTask* apArg1, int apArg2)
 {
     IOManager_RequeueTask(pIOManager_2, apArg1, apArg2);
 }
@@ -4134,7 +4136,7 @@ extern unsigned char IOManagerThread_vftable[];
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(int, int, int, int);
 void BSThread_ctor(void*, void*);
 
-void* IOManagerThread_ctor(IOManagerThread* apArg1, void* apArg2)
+void* IOManagerThread_ctor(IOManagerThread* apArg1, IOManager* apArg2)
 {
     BSThread_ctor(apArg1, apArg2);
     apArg1->m0 = BSTaskThread_vftable;

@@ -1016,6 +1016,7 @@ void BGSProcedureFlee::ProcessHigh(BGSProcessContext &arContext) const {
 
 // @f4 0x1406d43f0
 namespace ns_BGSProcedureFlee_ProcessLow {
+class BGSProcedureFlee;
 class Actor;
 
 // A procedure object made by a factory.
@@ -1444,6 +1445,7 @@ void BGSProcedureFleeExecState_RecycleChildren(BGSProcedureFleeExecState* apArg1
 
 // @f4 0x1406d4f10
 namespace ns_BGSProcedureFleeExecState_CleanUp {
+class BGSProcedureFleeExecState;
 class AIProcess;
 struct Actor
 {
@@ -1454,7 +1456,7 @@ struct Actor
 void AIProcess_StopCurrentIdle(void* item, Actor* container, int index, bool flag);
 void AIProcess_SetFleeing(void* item, int index);
 
-void BGSProcedureFleeExecState_CleanUp(void* object, Actor* const& containerRef)
+void BGSProcedureFleeExecState_CleanUp(BGSProcedureFleeExecState* object, Actor* const& containerRef)
 {
     Actor* container = containerRef;
     void* item = container->pCurrentProcess;
@@ -2474,6 +2476,7 @@ void BGSProcedureFleeExecState::BGSProcedureFleeExecState_SetRefFleeTo(TESObject
 
 // @f4 0x1406d61f0
 namespace ns_BGSProcedureFleeExecState_SetTeleportDoor {
+class TESObjectREFR;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* out);
 
@@ -2482,7 +2485,7 @@ struct BGSProcedureFleeExecState {
     uint32_t hTeleportDoor;
 };
 
-extern "C" void BGSProcedureFleeExecState_SetTeleportDoor(BGSProcedureFleeExecState* self, void* obj)
+extern "C" void BGSProcedureFleeExecState_SetTeleportDoor(BGSProcedureFleeExecState* self, TESObjectREFR* obj)
 {
     uint32_t value;
     if (obj != nullptr && (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(obj) + 0x28) & 0x3FF) == 0) {

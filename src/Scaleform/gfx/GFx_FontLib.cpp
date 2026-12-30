@@ -1392,7 +1392,7 @@ extern void Scaleform_GFx_Resource_AddRef(uint64_t);
 extern void Scaleform_GFx_Resource_Release(uint64_t);
 extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef(uint64_t, uint64_t, uint64_t);
 
-void Scaleform_GFx_FontLib_AddFontsFrom(int64_t self,int64_t md,char pin)
+void Scaleform_GFx_FontLib_AddFontsFrom(int64_t self,int64_t md,bool pin)
 {
   int64_t value1;
   int64_t *value2;

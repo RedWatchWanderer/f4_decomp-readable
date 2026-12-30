@@ -281,7 +281,7 @@ extern void* BSDismembermentLimbExtraData_vftable[];
 void NiExtraData_ctor();
 void NiExtraData_SetName(BSDismembermentLimbExtraData*, void*);
 
-BSDismembermentLimbExtraData* BSDismembermentLimbExtraData_ctor(BSDismembermentLimbExtraData* apThis, unsigned int auiArg1, unsigned int auiArg2)
+BSDismembermentLimbExtraData* BSDismembermentLimbExtraData_ctor(BSDismembermentLimbExtraData* apThis, int auiArg1, unsigned int auiArg2)
 {
 	NiExtraData_ctor();
 	apThis->pVtable = BSDismembermentLimbExtraData_vftable;
@@ -724,11 +724,12 @@ void BGSDismembermentManager_dtor(BGSDismembermentManager* apThis)
 
 // @f4 0x1402adb30
 namespace ns_BGSDismembermentManager_QueueDismemberment {
+class BGSDismembermentManager;
 extern void BGSDismembermentManager_DismemberStateRing_TryPush(void*);
 struct DISMEMBERMENT_CREATION_DATA { char pad[0x8c]; int32_t val; char pad2[0xd]; uint8_t flag; };
-void BGSDismembermentManager_QueueDismemberment(void* a, DISMEMBERMENT_CREATION_DATA* s)
+void BGSDismembermentManager_QueueDismemberment(BGSDismembermentManager* a, const DISMEMBERMENT_CREATION_DATA& s)
 {
-    if (s->val > 0xf && s->flag == 0) return;
+    if (s.val > 0xf && s.flag == 0) return;
     BGSDismembermentManager_DismemberStateRing_TryPush((char*)a + 0x80);
 }
 }   // namespace ns_BGSDismembermentManager_QueueDismemberment
@@ -1197,6 +1198,8 @@ bool BGSDismembermentManager::BGSDismembermentManager_CollectShapes(DISMEMBERMEN
 
 // @f4 0x1402affc0
 namespace ns_BGSDismembermentManager_FindValidOffset {
+class BGSDismembermentManager;
+class NiNode;
 // Shared float constant read at the start of the function.
 extern float real_7f7fffff;
 
@@ -1205,7 +1208,7 @@ void BSTArray_ForEach_lambda_49bfad98(void* context, void* record, uint64_t valu
 
 // Forwards the value and the extra argument to BSTArray_ForEach_lambda_49bfad98 through a record of references
 // and returns the flag the callee sets.
-bool BGSDismembermentManager_FindValidOffset(void* unused, void* ref, uint64_t value, void* context, uint64_t extra)
+bool BGSDismembermentManager_FindValidOffset(BGSDismembermentManager* unused, const NiNode* ref, uint64_t value, void* context, uint64_t extra)
 {
     float scale = real_7f7fffff;
     bool done = false;
@@ -9997,7 +10000,7 @@ NiExtraData* NiExtraData_ctor(NiExtraData* data);
 void NiExtraData_SetName(NiExtraData* data, const BSFixedString& name);
 
 // RTTI: BSShaderMaterialExtraData.
-extern "C" BSShaderMaterialExtraData* BSShaderMaterialExtraData_ctor(BSShaderMaterialExtraData* data, void* material)
+extern "C" BSShaderMaterialExtraData* BSShaderMaterialExtraData_ctor(BSShaderMaterialExtraData* data, BSShaderMaterial* material)
 {
     NiExtraData_ctor(data);
     data->dispatch = BSShaderMaterialExtraData_vftable;
@@ -13599,21 +13602,21 @@ struct NiTransform
     NiMatrix3 m_Rotate;
     Vector3 translation;
     float m_fScale;
-    void InvertNonUniform(NiTransform* inverse) const;
+    void InvertNonUniform(NiTransform& inverse) const;
 };
 
 void NiMatrix3_Inverse_Workshop(const NiMatrix3* input, NiMatrix3* inverse);
 
-void NiTransform::InvertNonUniform(NiTransform* inverse) const
+void NiTransform::InvertNonUniform(NiTransform& inverse) const
 {
-    NiMatrix3_Inverse_Workshop(&m_Rotate, &inverse->m_Rotate);
+    NiMatrix3_Inverse_Workshop(&m_Rotate, &inverse.m_Rotate);
     const float inverseScale = 1.0f / m_fScale;
-    inverse->m_fScale = inverseScale;
+    inverse.m_fScale = inverseScale;
 
     const float x = -translation.x;
     const float y = -translation.y;
     const float z = -translation.z;
-    const NiMatrix3& matrix = inverse->m_Rotate;
+    const NiMatrix3& matrix = inverse.m_Rotate;
 
     AlignedVector3 rotated;
     rotated.x = y * matrix.row[1][0] + x * matrix.row[0][0] + z * matrix.row[2][0];
@@ -13622,9 +13625,9 @@ void NiTransform::InvertNonUniform(NiTransform* inverse) const
 
     // Only the three coordinate lanes are stored. The fourth lane is padding.
     const __m128 translated = _mm_mul_ps(_mm_load_ps(&rotated.x), _mm_load1_ps(&inverseScale));
-    inverse->translation.x = translated.m128_f32[0];
-    inverse->translation.y = translated.m128_f32[1];
-    inverse->translation.z = translated.m128_f32[2];
+    inverse.translation.x = translated.m128_f32[0];
+    inverse.translation.y = translated.m128_f32[1];
+    inverse.translation.z = translated.m128_f32[2];
 }
 }   // namespace ns_NiTransform_InvertNonUniform
 

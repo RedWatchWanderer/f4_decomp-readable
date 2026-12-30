@@ -963,7 +963,7 @@ struct hknpVehicleInstance
 };
 
 
-float hknpVehicleInstance_calcRPM(hknpVehicleInstance* apArg1)
+float hknpVehicleInstance_calcRPM(const hknpVehicleInstance* apArg1)
 {
     return apArg1->m_rpm;
 }

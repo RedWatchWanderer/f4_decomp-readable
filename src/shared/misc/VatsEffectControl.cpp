@@ -369,7 +369,7 @@ extern float real_3f800000;
 void ImageSpaceEffectVatsTarget_SetOverrideColor(float a, float b, float c);
 void ImageSpaceEffectVatsTarget_ClearOverrideColor();
 
-void VatsEffectControl_Enable(uint8_t enable, uint8_t mode)
+void VatsEffectControl_Enable(bool enable, bool mode)
 {
     VatsEffectControl_bEffectEnabled = 1;
     VatsEffectControl_bDepthTestMask = mode;
@@ -710,6 +710,7 @@ void VatsEffectControl_SetCustomCamera(NiCamera* object)
 
 // @f4 0x1401e95f0
 namespace ns_VatsEffectControl_RenderDebugMask {
+class NiCamera;
 extern unsigned char BSGraphics_gRenderTargetManager[];
 extern unsigned char BSGeometrySegmentFlagData_SegmentBoneDisabledC[];
 extern unsigned char BSGraphics_gRenderer[];
@@ -3542,7 +3543,7 @@ struct BSGeometrySegmentFlagData
     BSFixedString BaseBoneName;    // 0x30
 };
 
-BSGeometrySegmentFlagData* BSGeometrySegmentFlagData_ctor(BSGeometrySegmentFlagData* self, const BSGeometrySegmentFlagData* other)
+BSGeometrySegmentFlagData* BSGeometrySegmentFlagData_ctor(BSGeometrySegmentFlagData* self, const BSGeometrySegmentFlagData& other)
 {
     self->SegmentDeltas_uiSize = 0;
     self->SegmentDeltas_uiFree = 0;
@@ -3550,7 +3551,7 @@ BSGeometrySegmentFlagData* BSGeometrySegmentFlagData_ctor(BSGeometrySegmentFlagD
     self->SegmentDeltas_pTerminator = BSTScatterTableKernel_deadbeef_uint_BSFixedString;
     self->SegmentDeltas_pTable = 0;
     BSFixedString_ctor(&self->BaseBoneName);
-    BSGeometrySegmentFlagData_operator_assign(self, other);
+    BSGeometrySegmentFlagData_operator_assign(self, &other);
     return self;
 }
 }   // namespace ns_BSGeometrySegmentFlagData_ctor_VatsEffectControl

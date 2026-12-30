@@ -21,7 +21,7 @@ struct __declspec(align(16)) CallFrame
     int nvapiModuleId;
 };
 
-int NvAPI_D3D9_PathVerticesNV(int path, void* vertices)
+int NvAPI_D3D9_PathVerticesNV(unsigned long path, void* vertices)
 {
     CallFrame frame;
     frame.nvapiModuleId = 0;

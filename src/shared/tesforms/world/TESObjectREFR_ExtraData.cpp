@@ -403,7 +403,7 @@ struct TESObjectREFR {
     TESBoundObject* data_pObjectReference;
 };
 
-extern "C" bool TESObjectREFR_IsFurniture(TESObjectREFR* self)
+extern "C" bool TESObjectREFR_IsFurniture(const TESObjectREFR* self)
 {
     TESBoundObject* node = self->data_pObjectReference;
     if (node != nullptr)
@@ -2570,6 +2570,7 @@ InstanceData* TESObjectREFR_GetEncounterZone(TESObjectREFR* reference)
 
 // @f4 0x14047f500
 namespace ns_TESObjectREFR_GetLocationEncounterZone {
+class TESObjectREFR;
 extern "C" void* TESObjectCELL_GetEncounterZone(void* self);
 extern "C" void* TESObjectREFR_GetWorldSpace(void* self);
 extern "C" void* TESWorldSpace_GetEncounterZone(void* self);
@@ -3131,12 +3132,13 @@ extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(void* self)
 
 // @f4 0x14047fc80
 namespace ns_TESObjectREFR_GetLinkedDoorTeleportRotation {
+class TESObjectREFR;
 extern "C" void* ExtraDataList_GetTeleport(void* self);
 extern "C" void* GetLinkedTeleportData(void* self);
 extern "C" void* DoorTeleportData_GetTeleportRotation(void* self);
 extern "C" void* NiPoint3_ZERO;
 
-extern "C" void* TESObjectREFR_GetLinkedDoorTeleportRotation(void* self)
+extern "C" void* TESObjectREFR_GetLinkedDoorTeleportRotation(TESObjectREFR* self)
 {
     void* p = ExtraDataList_GetTeleport(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x100));
     void* result = GetLinkedTeleportData(p);
@@ -3320,7 +3322,7 @@ DoorTeleportData* ExtraDataList_GetTeleport(void* extraList) throw();
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, TESObjectREFR** out) throw();
 void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(DoorTeleportData* teleport, TESObjectREFR** out) throw();
 
-REFR_LOCK* TESObjectREFR_GetLock(TESObjectREFR* refr)
+REFR_LOCK* TESObjectREFR_GetLock(const TESObjectREFR* refr)
 {
     REFR_LOCK* lock = ExtraDataList_GetLock(refr->extraList);
     if (!lock)
@@ -3395,10 +3397,11 @@ void TESObjectREFR::TESObjectREFR_GetMyLock()
 
 // @f4 0x14047ffb0
 namespace ns_TESObjectREFR_GetLockLevel {
+class TESObjectREFR;
 void REFR_LOCK_GetLevel(void*, void*);
 void* TESObjectREFR_GetLock(void*);
 
-void TESObjectREFR_GetLockLevel(void* object)
+void TESObjectREFR_GetLockLevel(TESObjectREFR* object)
 {
     void* result = TESObjectREFR_GetLock(object);
     if (result != 0) {
@@ -3423,11 +3426,12 @@ extern "C" void TESObjectREFR_UnLock(void* self)
 
 // @f4 0x140480020
 namespace ns_TESObjectREFR_Lock {
+class TESObjectREFR;
 extern "C" void* TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(void* self);
 extern "C" void REFR_LOCK_SetLocked(void* self, bool flag);
 extern "C" void TESObjectREFR_AddLockChange(void* self);
 
-extern "C" void TESObjectREFR_Lock(void* self)
+extern "C" void TESObjectREFR_Lock(TESObjectREFR* self)
 {
     void* p = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData_2(self);
     if (p != nullptr) {
@@ -3709,6 +3713,7 @@ extern "C" bool TESObjectREFR_QBoundInsideMultibound(TESObjectREFR* self, BSMult
 
 // @f4 0x140480620
 namespace ns_TESObjectREFR_QCenterInsideMultibound {
+class BSMultiBound;
 struct Vec3 {
     float x;
     float y;
@@ -3724,7 +3729,7 @@ struct TESObjectREFR {
     float z;
 };
 
-extern "C" void TESObjectREFR_QCenterInsideMultibound(TESObjectREFR* self, void* out)
+extern "C" void TESObjectREFR_QCenterInsideMultibound(const TESObjectREFR* self, void* out)
 {
     Vec3 v;
     v.x = self->x;
@@ -4863,9 +4868,10 @@ void TESObjectREFR::SetAcousticParent(Object5 aParentSpace)
 
 // @f4 0x140481820
 namespace ns_TESObjectREFR_IsActivatingChildren {
+class TESObjectREFR;
 extern "C" float ExtraDataList_GetActivateChildrenTimer(void* param_rcx);
 
-extern "C" bool TESObjectREFR_IsActivatingChildren(void* param_rcx)
+extern "C" bool TESObjectREFR_IsActivatingChildren(TESObjectREFR* param_rcx)
 {
     struct Object {
         uint8_t unk00[0x100];
@@ -8695,6 +8701,7 @@ bool FormFlagTable::BSTScatterTableBase_GetAtImpl_TESObjectREFR_bool_BSTScatterT
 
 // @f4 0x140486670
 namespace ns_GetLinkedDoorFromTeleportData {
+class DoorTeleportData;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, void** out);
 
 struct Obj {
@@ -8702,7 +8709,7 @@ struct Obj {
     volatile long refCount;
 };
 
-extern "C" void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(void* self, void** slot)
+extern "C" void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(DoorTeleportData* self, void** slot)
 {
     if (self != nullptr) {
         uint32_t handle = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 8);
@@ -8940,10 +8947,10 @@ class BGSLocationRefType;
 struct BGSForcedLocRefType {
     uint64_t unk00;
     BGSLocationRefType* pForcedType;
-    void* QForcedType();
+    BGSLocationRefType* QForcedType();
 };
 
-void* BGSForcedLocRefType::QForcedType() {
+BGSLocationRefType* BGSForcedLocRefType::QForcedType() {
     return pForcedType;
 }
 }   // namespace ns_BGSForcedLocRefType_QForcedType
@@ -9015,10 +9022,10 @@ class NiAVObject;
 struct BSAttachRefController {
     char m_pad_0x0[0x98];
     NiAVObject* spParentNode;
-    void* QParentNode();
+    NiAVObject* QParentNode();
 };
 
-void* BSAttachRefController::QParentNode() { return spParentNode; }
+NiAVObject* BSAttachRefController::QParentNode() { return spParentNode; }
 }   // namespace ns_BSAttachRefController_QParentNode
 
 // @f4 0x140486a60

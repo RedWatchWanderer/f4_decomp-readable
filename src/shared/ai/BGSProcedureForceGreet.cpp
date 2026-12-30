@@ -247,6 +247,7 @@ IProcedureTreeExecState* BGSProcedureForceGreet::BGSProcedureForceGreet_CreateEx
 
 // @f4 0x1406e0dd0
 namespace ns_BGSProcedureForceGreet_ValidateExecState {
+class BGSProcedureForceGreet;
 struct Result
 {
     void* unknown000;
@@ -264,7 +265,7 @@ struct IProcedureTreeExecState
 
 extern void* BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState;
 
-bool BGSProcedureForceGreet_ValidateExecState(void* context, IProcedureTreeExecState* object)
+bool BGSProcedureForceGreet_ValidateExecState(const BGSProcedureForceGreet* context, IProcedureTreeExecState* object)
 {
     Result* result = object->QType();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState;
@@ -429,9 +430,9 @@ struct BGSProcessContext {
     Inner* rExecState;
 };
 
-extern "C" void BGSProcedureForceGreet_InitActorLocation(BGSProcedureForceGreet* self, BGSProcessContext* arg, void* out)
+extern "C" void BGSProcedureForceGreet_InitActorLocation(BGSProcedureForceGreet* self, BGSProcessContext& arg, void* out)
 {
-    Inner* inner = arg->rExecState;
+    Inner* inner = arg.rExecState;
     if (inner->ptr == nullptr) {
         self->vtable->func48(self);
     }

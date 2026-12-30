@@ -977,12 +977,13 @@ void Main::OnIdle_UpdatePlayer() {
 
 // @f4 0x140d3a040
 namespace ns_Main_OnIdle_UpdateCurrentGridCell {
+class Main;
 extern "C" uint8_t UpdateCurrentGridCell_PlayerOnFlyingMount(void* self);
 extern "C" void TES_UpdateCurrentGridCell(void* a, void* b, uint8_t c, uint32_t d);
 extern "C" void* pPlayer_2;
 extern "C" void* tes_2;
 
-extern "C" void Main_OnIdle_UpdateCurrentGridCell(void* self)
+extern "C" void Main_OnIdle_UpdateCurrentGridCell(Main* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     if (p[0x1D0] != 0) {
@@ -1779,6 +1780,7 @@ void Main_CleanUpWorld()
 
 // @f4 0x140d3e270
 namespace ns_Main_DrawGamePause {
+class Main;
 struct UI
 {
 	char unk000[0x248];
@@ -1837,7 +1839,7 @@ void Main_BeginScaleformRender(void* owner);
 void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum(ImageSpaceManager* manager, int a, int b, int c, void* d);
 void ImageSpaceManager_Copy(int a, int b);
 
-bool Main_DrawGamePause(void* owner)
+bool Main_DrawGamePause(Main* owner)
 {
 	NiColorA value;
 	value.first = 0;

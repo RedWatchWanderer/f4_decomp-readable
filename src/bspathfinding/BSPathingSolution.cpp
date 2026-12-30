@@ -277,21 +277,21 @@ struct BSPathingSolution
     bool bIncompletePath;
     bool bRequestGoalUnused;
 
-    void BSPathingSolution_Write(BSPathingStreamWrite* writer);
+    void BSPathingSolution_Write(BSPathingStreamWrite& writer);
 };
 
-void BSPathingSolution::BSPathingSolution_Write(BSPathingStreamWrite* writer)
+void BSPathingSolution::BSPathingSolution_Write(BSPathingStreamWrite& writer)
 {
-    BSPathingStream_Trait_Write_BSVirtualPathingNode(writer, &header);
-    writer->WriteUInt(iFirstLoadedVirtualNodeIndex);
-    writer->WriteUInt(iLastLoadedVirtualNodeIndex);
+    BSPathingStream_Trait_Write_BSVirtualPathingNode(&writer, &header);
+    writer.WriteUInt(iFirstLoadedVirtualNodeIndex);
+    writer.WriteUInt(iLastLoadedVirtualNodeIndex);
     uint32_t count = entries.size;
-    writer->WriteCount(count);
+    writer.WriteCount(count);
     for (uint32_t i = 0; i < count; ++i)
-        BSPathingNode_Write(&entries.data[i], writer);
-    writer->WriteFloat(fGoalRadius);
-    writer->WriteBool(bIncompletePath);
-    writer->WriteBool(bRequestGoalUnused);
+        BSPathingNode_Write(&entries.data[i], &writer);
+    writer.WriteFloat(fGoalRadius);
+    writer.WriteBool(bIncompletePath);
+    writer.WriteBool(bRequestGoalUnused);
 
     ScrapEntryArray extra;
     extra.heap = 0;
@@ -299,9 +299,9 @@ void BSPathingSolution::BSPathingSolution_Write(BSPathingStreamWrite* writer)
     extra.capacity = 0;
     BSTArrayBase_ctor(&extra.base);
     uint32_t extraCount = extra.base.size;
-    writer->WriteCount(extraCount);
+    writer.WriteCount(extraCount);
     for (uint32_t i = 0; i < extraCount; ++i)
-        BSPathingNode_Write(&extra.data[i], writer);
+        BSPathingNode_Write(&extra.data[i], &writer);
     if (extra.data)
     {
         Entry* e = extra.data;
@@ -438,8 +438,9 @@ bool BSPathingSolution::IsValid() const
 
 // @f4 0x14249cb80
 namespace ns_BSPathingSolution_SetLoadedVirtualNodeIndices {
+class BSPathingSolution;
 // src: reasoned - stores two dwords at +0x88/+0x8c
-void BSPathingSolution_SetLoadedVirtualNodeIndices(void* self, unsigned int a, unsigned int b)
+void BSPathingSolution_SetLoadedVirtualNodeIndices(BSPathingSolution* self, int a, int b)
 {
     *(unsigned int *)&((fields::BSPathingSolution *)self)->iFirstLoadedVirtualNodeIndex = a;
     *(unsigned int *)&((fields::BSPathingSolution *)self)->iLastLoadedVirtualNodeIndex = b;
@@ -695,7 +696,7 @@ struct StackObj80
 bool BSPathingSolution_ComputeLocationFromParameter(BSPathingSolution*, float, void*);
 bool BSPathingSolution_FindPointOnPathImpl_BSPathingSpline(BSPathingSolution*, void*, float, float, unsigned char, void*, void*, float);
 
-bool BSPathingSolution_FindPointOnPath(BSPathingSolution* apArg1, float apArg2, float apArg3, unsigned char apArg4, void* apArg5, void* apArg6, float apArg7)
+bool BSPathingSolution_FindPointOnPath(BSPathingSolution* apArg1, float apArg2, float apArg3, bool apArg4, void* apArg5, void* apArg6, float apArg7)
 {
     unsigned char tmp[12];
     StackObj80 tmp2;
@@ -2698,7 +2699,7 @@ struct BSPathingSolution
     uint32_t CurrentPathingNodes_iSize;
 };
 
-extern "C" uint64_t BSPathingSolution_GetFirstNode(BSPathingSolution* self)
+extern "C" uint64_t BSPathingSolution_GetFirstNode(const BSPathingSolution* self)
 {
     if (self->CurrentPathingNodes_iSize == 0)
     {

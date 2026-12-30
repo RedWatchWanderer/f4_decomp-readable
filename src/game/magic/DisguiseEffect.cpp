@@ -342,6 +342,7 @@ void* CreateEffect(void* a, void* b, void* c) {
 
 // @f4 0x140c5b6b0
 namespace ns_DisguiseEffect_DetectionChecker_ctor {
+class DisguiseEffect;
 extern "C" void DetectionCollector_ctor(void* self, int a);
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void* out, void* self);
@@ -355,7 +356,7 @@ struct DetectionChecker {
     uint32_t hEffectTarget;
 };
 
-extern "C" DetectionChecker* DisguiseEffect_DetectionChecker_ctor(DetectionChecker* self, void* arg)
+extern "C" DetectionChecker* DisguiseEffect_DetectionChecker_ctor(DetectionChecker* self, DisguiseEffect* arg)
 {
     DetectionCollector_ctor(self, 8);
     self->pDisguiseEffect = arg;

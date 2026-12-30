@@ -4385,7 +4385,7 @@ ActorMovementData* ActorMovementData_ctor(ActorMovementData* self)
 // @f4 0x140de1bb0
 namespace ns_ActorStance_ctor {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ActorStance_ctor(char* self, uint8_t aeStance, uint8_t aeStanceModifier, uint8_t abMirrored)
+char* ActorStance_ctor(char* self, uint8_t aeStance, uint8_t aeStanceModifier, bool abMirrored)
 {
     *self = aeStance;
     *reinterpret_cast<uint8_t*>((self + 0x1)) = aeStanceModifier;
@@ -4470,9 +4470,9 @@ void BSTArrayBase_InitialReserve(BSTArrayBase* self, BSTArrayBase::IAllocatorFun
 }
 
 // src: PDB 1.10.155 ActorUtils::ArmorRatingVisitor::ArmorRatingVisitor
-ActorUtils::ArmorRatingVisitor* ActorUtils_ArmorRatingVisitor_ctor(ActorUtils::ArmorRatingVisitor* self, const Actor* arActor, bool abCheckEquipped)
+ActorUtils::ArmorRatingVisitor* ActorUtils_ArmorRatingVisitor_ctor(ActorUtils::ArmorRatingVisitor* self, const Actor& arActor, bool abCheckEquipped)
 {
-    ActorUtils_ArmorRatingVisitorBase_ctor(self, arActor, abCheckEquipped);
+    ActorUtils_ArmorRatingVisitorBase_ctor(self, &arActor, abCheckEquipped);
     auto* foundArmor = &self->FoundArmorA;
     self->__vftable = (void*)ActorUtils_ArmorRatingVisitor_vftable;
     foundArmor->heap = nullptr;
@@ -4537,11 +4537,11 @@ struct CombatAnimationEvent {
 
 // Copy assignment: the leading word is copied and both counted pointers are
 // assigned one after the other.
-CombatAnimationEvent* CombatAnimationEvent_ctor_Actor_2(CombatAnimationEvent* self, const CombatAnimationEvent* rhs)
+CombatAnimationEvent* CombatAnimationEvent_ctor_Actor_2(CombatAnimationEvent* self, const CombatAnimationEvent& rhs)
 {
-    self->rActor = rhs->rActor;
-    BSFixedString_ctor_2((RefPtr*)&self->Event, (const RefPtr*)&rhs->Event);
-    BSFixedString_ctor_2((RefPtr*)&self->Payload, (const RefPtr*)&rhs->Payload);
+    self->rActor = rhs.rActor;
+    BSFixedString_ctor_2((RefPtr*)&self->Event, (const RefPtr*)&rhs.Event);
+    BSFixedString_ctor_2((RefPtr*)&self->Payload, (const RefPtr*)&rhs.Payload);
     return self;
 }
 }   // namespace ns_CombatAnimationEvent_ctor_Actor_2
@@ -4868,7 +4868,7 @@ struct EquipActorOutfitItemsFunctor {
     uint8_t bQueueItem;
 };
 
-extern "C" EquipActorOutfitItemsFunctor* EquipActorOutfitItemsFunctor_ctor(EquipActorOutfitItemsFunctor* self, uint32_t auiOutfitID, uint32_t arInventoryOwner, uint8_t abQueueItem)
+extern "C" EquipActorOutfitItemsFunctor* EquipActorOutfitItemsFunctor_ctor(EquipActorOutfitItemsFunctor* self, uint32_t auiOutfitID, uint32_t arInventoryOwner, bool abQueueItem)
 {
     uint8_t flag = abQueueItem;
     EquipActorOutfitItemsFunctor* obj = self;
@@ -5023,9 +5023,10 @@ MovementHandlerOutputDataLargeDelta* MovementHandlerOutputDataLargeDelta_ctor(Mo
 
 // @f4 0x140de28f0
 namespace ns_PathingStreamLoadGameScrapMaps_ctor {
+struct PathingStreamLoadGameScrapMaps;
 void PathingStreamScrapMaps_ctor(void* apThis);
 
-void* PathingStreamLoadGameScrapMaps_ctor(void* apThis)
+void* PathingStreamLoadGameScrapMaps_ctor(PathingStreamLoadGameScrapMaps* apThis)
 {
 	PathingStreamScrapMaps_ctor(apThis);
 	return apThis;
@@ -5034,9 +5035,10 @@ void* PathingStreamLoadGameScrapMaps_ctor(void* apThis)
 
 // @f4 0x140de2910
 namespace ns_PathingStreamSaveGameScrapMaps_ctor {
+struct PathingStreamSaveGameScrapMaps;
 void PathingStreamScrapMaps_ctor(void* apThis);
 
-void* PathingStreamSaveGameScrapMaps_ctor(void* apThis)
+void* PathingStreamSaveGameScrapMaps_ctor(PathingStreamSaveGameScrapMaps* apThis)
 {
 	PathingStreamScrapMaps_ctor(apThis);
 	return apThis;
@@ -13099,10 +13101,11 @@ void ChunkQueue::Clear(bool freePages) {
 
 // @f4 0x140de9e20
 namespace ns_AIProcess_ClearArchetypeChangeType {
+class AIProcess;
 void AIProcess_SetArchetypeChangeType(void*, uint8_t*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void AIProcess_ClearArchetypeChangeType(void* self)
+void AIProcess_ClearArchetypeChangeType(AIProcess* self)
 {
     uint8_t l38;
     l38 = 0x0;
@@ -13317,10 +13320,12 @@ void BSTObjectArena<BGSBodyPartDefs_LIMB_ENUMItem, BSTObjectArenaScrapAlignAlloc
 
 // @f4 0x140dea170
 namespace ns_TESNPC_ComputeDefaultPackage {
+class Actor;
+class TESNPC;
 void* TESNPC_GetDefaultPackList(void*);
 void TESNPC_ComputePackage(void*, void*, void*);
 
-void TESNPC_ComputeDefaultPackage(void* object, void* object2)
+void TESNPC_ComputeDefaultPackage(TESNPC* object, Actor* object2)
 {
     TESNPC_ComputePackage(object, object2, TESNPC_GetDefaultPackList(object));
 }
@@ -13919,11 +13924,12 @@ unsigned int Actor_GetActionSoundValue(C* self)
 
 // @f4 0x140dea8f0
 namespace ns_Actor_GetActorLevel {
+class Actor;
 extern "C" {
     extern void TESActorBaseData_GetLevel(void* rcx);
 }
 
-void Actor_GetActorLevel(void* rcx) {
+void Actor_GetActorLevel(Actor* rcx) {
     void* rcx_ptr = *(void* *)&((fields::Actor *)rcx)->data_pObjectReference;
     void* target_rcx = (void*)((uintptr_t)rcx_ptr + 0x68);
 
@@ -13951,6 +13957,7 @@ uint32_t ActorState::ActorState_GetAllowedToFly() const
 
 // @f4 0x140dea910
 namespace ns_ActorPackage_GetAllowsSwim {
+class ActorPackage;
 // src: reasoned name (a flag test: bit 18 of the uint32_t at offset 0x24; its real name is not known yet).
 uint8_t ActorPackage_GetAllowsSwim(const void* object)
 {
@@ -13960,6 +13967,7 @@ uint8_t ActorPackage_GetAllowsSwim(const void* object)
 
 // @f4 0x140dea920
 namespace ns_ActorPackage_GetAlwaysSneak {
+class ActorPackage;
 // src: reasoned name (a flag test: bit 17 of the uint32_t at offset 0x24; its real name is not known yet).
 uint8_t ActorPackage_GetAlwaysSneak(const void* object)
 {
@@ -13973,10 +13981,10 @@ class BGSKeyword;
 struct DialogueResponse {
     uint64_t cText;
     BGSKeyword* pAnimFaceArchType;
-    void* GetAnimArchTypeKeyword();
+    BGSKeyword* GetAnimArchTypeKeyword();
 };
 
-void* DialogueResponse::GetAnimArchTypeKeyword() {
+BGSKeyword* DialogueResponse::GetAnimArchTypeKeyword() {
     return pAnimFaceArchType;
 }
 }   // namespace ns_DialogueResponse_GetAnimArchTypeKeyword

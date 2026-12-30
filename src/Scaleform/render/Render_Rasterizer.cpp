@@ -1576,12 +1576,12 @@ struct Rasterizer
     uint32_t c0;            // 0x2a0
     uint32_t c1;            // 0x2a4
 
-    void Scaleform_Render_Rasterizer_setCurrCell(uint32_t newA, uint32_t newB);
+    void Scaleform_Render_Rasterizer_setCurrCell(int newA, int newB);
 };
 
 void Scaleform_Render_ArrayPaged_PushBack_Rasterizer(Sub* sub, uint32_t* key);
 
-void Rasterizer::Scaleform_Render_Rasterizer_setCurrCell(uint32_t newA, uint32_t newB)
+void Rasterizer::Scaleform_Render_Rasterizer_setCurrCell(int newA, int newB)
 {
     if ((a - newA) | (b - newB))
     {

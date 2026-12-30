@@ -5892,12 +5892,12 @@ struct Sprite
 {
     uint8_t unk00[0x138];
     uint8_t flags;
-    void SetLoadedSeparately(uint8_t enable);
+    void SetLoadedSeparately(bool enable);
 };
 
 void Scaleform_GFx_DisplayObjContainer_AssignRootNode(Sprite* object, uint8_t value);
 
-void Sprite::SetLoadedSeparately(uint8_t enable)
+void Sprite::SetLoadedSeparately(bool enable)
 {
     uint32_t flags = this->flags;
     if (enable)

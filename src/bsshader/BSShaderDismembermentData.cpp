@@ -174,6 +174,7 @@ void BSShaderDismembermentExtraData::AddHitData(const Blade* arHitData)
 
 // @f4 0x14283a5c0
 namespace ns_BSDismember_BSShaderDismembermentExtraData_ChangeHitBone {
+class NiNode;
 struct Entry {
     char pad00[0xc0];
     void* value;  // C0
@@ -182,11 +183,11 @@ struct Entry {
 struct BSShaderDismembermentExtraData {
     char pad00[0x18];
     Entry* kHitData_pBuffer;  // 18
-    void ChangeHitBone(uint32_t index, void* value);
+    void ChangeHitBone(uint32_t index, NiNode* value);
 };
 
 // Stores the value in entry index (0xe0 bytes each) at +0xc0.
-void BSShaderDismembermentExtraData::ChangeHitBone(uint32_t index, void* value)
+void BSShaderDismembermentExtraData::ChangeHitBone(uint32_t index, NiNode* value)
 {
     kHitData_pBuffer[index].value = value;
 }
@@ -403,6 +404,7 @@ void BSDismember_BladeArray::Clear(bool freeMemory)
 
 // @f4 0x14283ab40
 namespace ns_BSDismember_BSShaderDismembermentExtraData_GetRTTI {
+class NiRTTI;
 extern char BSDismember_BSShaderDismembermentExtraData_ms_RTTI;
 
 class BGSProcedureRangeExecState

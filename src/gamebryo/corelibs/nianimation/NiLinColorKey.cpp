@@ -172,10 +172,11 @@ void NiLinColorKey::Interpolate(float fTime, NiAnimationKey const* pkKey0,
 
 // @f4 0x141c4e9f0
 namespace ns_NiLinColorKeyautoloader_ctor {
+struct NiLinColorKeyautoloader;
 extern int NiLinColorKeyautoloaderresult;
 int NiLinColorKey_RegisterLoader(void*);
 
-void* NiLinColorKeyautoloader_ctor(void* apArg1)
+void* NiLinColorKeyautoloader_ctor(NiLinColorKeyautoloader* apArg1)
 {
     NiLinColorKeyautoloaderresult = NiLinColorKey_RegisterLoader(apArg1);
     return apArg1;

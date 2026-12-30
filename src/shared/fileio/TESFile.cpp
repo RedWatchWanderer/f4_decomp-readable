@@ -358,7 +358,7 @@ struct TESFile
 
 void TESFile_OpenTES_char(TESFile*, void*, void*, unsigned int, unsigned char);
 
-void TESFile_OpenTES(TESFile* apThis, unsigned int auiArg1, unsigned char auiArg2)
+void TESFile_OpenTES(TESFile* apThis, unsigned int auiArg1, bool auiArg2)
 {
 	TESFile_OpenTES_char(apThis, &apThis->k174, &apThis->k70, (unsigned int)auiArg1, (unsigned char)((unsigned char)auiArg2));
 }
@@ -403,7 +403,7 @@ struct TESObjectCELL {
     uint32_t key;
 };
 
-extern "C" uint32_t TESFile_GetTempOffsetForCell(TESFile* self, TESObjectCELL* query)
+extern "C" uint32_t TESFile_GetTempOffsetForCell(const TESFile* self, TESObjectCELL* query)
 {
     Table* table = self->pInteriorCellOffsetData;
     uint32_t result = 0;
@@ -447,7 +447,7 @@ struct TESObjectCELL {
     uint32_t iFormID;
 };
 
-extern "C" uint32_t TESFile_GetInteriorOffsetForCell(TESFile* self, TESObjectCELL* arg)
+extern "C" uint32_t TESFile_GetInteriorOffsetForCell(const TESFile* self, TESObjectCELL* arg)
 {
     Table* table = self->pInteriorCellOffsetData;
     uint32_t r8d = 0;
@@ -733,10 +733,10 @@ struct TESFile {
     uint32_t pad35c;
     const void** m_pMasterPtrs;
 
-    uint32_t TESFile_GetFileIndex(const void* target);
+    uint32_t TESFile_GetFileIndex(TESFile* target);
 };
 
-uint32_t TESFile::TESFile_GetFileIndex(const void* target) {
+uint32_t TESFile::TESFile_GetFileIndex(TESFile* target) {
     const void** arr = m_pMasterPtrs;
     uint32_t n = iMasterCount;
     uint32_t i = 0;
@@ -1064,6 +1064,7 @@ bool TESFile_CheckValidIDForSmallFile(unsigned int a_value)
 
 // @f4 0x1401306c0
 namespace ns_TESFile_StartGroup {
+struct FORM;
 extern "C" void TESFile_OpenGroup(void* self, void* a);
 extern "C" void TESFile_EasyWrite(void* self, void* a, uint32_t b);
 extern "C" uint32_t NiFile_ms_iSeekEnd;
@@ -1079,7 +1080,7 @@ struct TESFile {
     uint32_t fileHeaderInfo_iFormCount;
 };
 
-extern "C" void TESFile_StartGroup(TESFile* self, void* a)
+extern "C" void TESFile_StartGroup(TESFile* self, FORM* a)
 {
     if (a == nullptr) {
         return;
@@ -1222,7 +1223,7 @@ struct TESFile
     EntryLink* m_grouplist_m_pkNext;      // 0x2f8
 };
 
-void TESFile_OpenGroup(TESFile* owner, const FORM* data)
+void TESFile_OpenGroup(TESFile* owner, FORM* data)
 {
     ScopedMemoryContext scope(0x61);
     if (data)
@@ -2719,9 +2720,10 @@ bool TESFile::GetChunkData(void* chunkData, uint32_t maxSize)
 
 // @f4 0x140131a50
 namespace ns_TESFile_GetChunkData_char {
+class TESFile;
 void TESFile_GetChunkData_uint(void*, void*, int);
 
-void TESFile_GetChunkData_char(void* apArg1, void* apArg2)
+void TESFile_GetChunkData_char(TESFile* apArg1, void* apArg2)
 {
     TESFile_GetChunkData_uint(apArg1, apArg2, 0);
 }
@@ -6575,11 +6577,11 @@ extern "C" __declspec(dllimport) int FileTimeToLocalFileTime(const _FILETIME* fi
 extern "C" __declspec(dllimport) int FileTimeToSystemTime(const _FILETIME* fileTime, _SYSTEMTIME* systemTime);
 
 // Converts a UTC file time to local system time.
-extern "C" int BSFileTimeToLocalSystemTime(_SYSTEMTIME* result, const _FILETIME* fileTime)
+extern "C" int BSFileTimeToLocalSystemTime(_SYSTEMTIME& result, const _FILETIME& fileTime)
 {
     _FILETIME localTime;
-    FileTimeToLocalFileTime(fileTime, &localTime);
-    return FileTimeToSystemTime(&localTime, result);
+    FileTimeToLocalFileTime(&fileTime, &localTime);
+    return FileTimeToSystemTime(&localTime, &result);
 }
 }   // namespace ns_BSFileTimeToLocalSystemTime
 

@@ -1167,7 +1167,7 @@ void Scaleform_GFx_AS3_Value_Assign_AS3_All(__int64, __int64);
 void Scaleform_GFx_AS3_Class_Construct(__int64, __int64, int, __int64, unsigned char);
 __int64 Scaleform_GFx_AS3_VM_GetValueTraits(__int64, __int64);
 
-void Scaleform_GFx_AS3_Classes_fl_QName_Construct(__int64 obj, __int64 value, int value2, __int64 value3, unsigned char flag)
+void Scaleform_GFx_AS3_Classes_fl_QName_Construct(__int64 obj, __int64 value, unsigned int value2, __int64 value3, bool flag)
 {
     __int64 value4;
     __int64 ptr;
@@ -1192,7 +1192,7 @@ void Scaleform_GFx_AS3_Value_Assign_AS3_All(__int64, __int64);
 void Scaleform_GFx_AS3_Class_Construct(__int64, __int64, int, __int64, unsigned char);
 __int64 Scaleform_GFx_AS3_VM_GetValueTraits(__int64, __int64);
 
-void Scaleform_GFx_AS3_Classes_fl_XMLList_Construct(__int64 obj, __int64 value, int value2, __int64 value3, unsigned char flag)
+void Scaleform_GFx_AS3_Classes_fl_XMLList_Construct(__int64 obj, __int64 value, unsigned int value2, __int64 value3, bool flag)
 {
     __int64 value4;
     __int64 ptr;
@@ -4745,7 +4745,7 @@ extern "C" void Scaleform_GFx_AS3_VM_ThrowTypeError(void*, void*);
 extern "C" void Scaleform_GFx_AS3_Instances_ThunkFunction_Execute(CheckTypeTF*, void*, int, void*, bool);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 
-void Scaleform_GFx_AS3_Instances_CheckTypeTF_Execute(CheckTypeTF* apArg1, void* apArg2, int apArg3, void* apArg4, bool apArg5)
+void Scaleform_GFx_AS3_Instances_CheckTypeTF_Execute(CheckTypeTF* apArg1, void* apArg2, unsigned int apArg3, void* apArg4, bool apArg5)
 {
     StackObj30 tmp;
     Object2* dataType = apArg1->DataTypeClass;
@@ -4934,7 +4934,7 @@ extern "C" void Scaleform_GFx_AS3_VM_ThrowTypeError(void*, void*);
 extern "C" void Scaleform_GFx_AS3_Instances_ThunkFunction_ExecuteUnsafe(CheckTypeTF*, void*, void*, int, void*);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 
-void Scaleform_GFx_AS3_Instances_CheckTypeTF_ExecuteUnsafe(CheckTypeTF* apArg1, void* apArg2, void* apArg3, int apArg4, void* apArg5)
+void Scaleform_GFx_AS3_Instances_CheckTypeTF_ExecuteUnsafe(CheckTypeTF* apArg1, void* apArg2, void* apArg3, unsigned int apArg4, void* apArg5)
 {
     StackObj30 tmp;
     void* value = apArg1->DataTypeClass->m28;
@@ -4994,7 +4994,7 @@ struct Function
     int m20; // +0x20
     uint8_t pad24[0x4];
     Object2* m28; // +0x28
-    void Scaleform_GFx_AS3_Instances_Function_ExecuteUnsafe(void* apArg2, void* apArg3, int apArg4, void* apArg5);
+    void Scaleform_GFx_AS3_Instances_Function_ExecuteUnsafe(void* apArg2, void* apArg3, unsigned int apArg4, void* apArg5);
 };
 
 struct Object2
@@ -5013,7 +5013,7 @@ void* Scaleform_GFx_AS3_VM_ExecuteCode(void*, int);
 void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Function*);
 void* Scaleform_GFx_AS3_Instances_FunctionBase_RetrieveResult(Function*, void*);
 
-void Function::Scaleform_GFx_AS3_Instances_Function_ExecuteUnsafe(void* apArg2, void* apArg3, int apArg4, void* apArg5)
+void Function::Scaleform_GFx_AS3_Instances_Function_ExecuteUnsafe(void* apArg2, void* apArg3, unsigned int apArg4, void* apArg5)
 {
     this->vf21(apArg2, apArg4, apArg5, 0);
     if (this->m28->m80->ma8 == 0)
@@ -5070,7 +5070,7 @@ void Scaleform_GFx_AS3_VM_ExecuteInternalUnsafe(void*, void*, void*, void*, int,
 void Scaleform_GFx_AS3_Value_ReleaseInternal(void*);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void*);
 
-void Scaleform_GFx_AS3_Instances_ThunkFunction_ExecuteUnsafe(ThunkFunction* apArg1, void* apArg2, void* apArg3, int apArg4, void* apArg5)
+void Scaleform_GFx_AS3_Instances_ThunkFunction_ExecuteUnsafe(ThunkFunction* apArg1, void* apArg2, void* apArg3, unsigned int apArg4, void* apArg5)
 {
     StackObj40 tmp;
     Object2* value = apArg1->m28;
@@ -18847,7 +18847,7 @@ struct ASString
 int Scaleform_GFx_ASConstString_GetLength(ASString* source);
 void Scaleform_GFx_ASConstString_LocaleCompare_CaseCheck(void* self, void* arg, int value, uint8_t flag);
 
-void Scaleform_GFx_ASString_LocaleCompare_CaseCheck(void* self, ASString* source, uint8_t flag)
+void Scaleform_GFx_ASString_LocaleCompare_CaseCheck(void* self, ASString* source, bool flag)
 {
     void** innerPtr = *(void***)source;
     void* inner = *innerPtr;

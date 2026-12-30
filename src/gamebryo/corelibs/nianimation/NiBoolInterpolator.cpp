@@ -187,16 +187,16 @@ struct NiBoolInterpolator
     bool value;
     const NiBoolData* data;
 
-    void SaveBinary(NiStream* stream);
+    void SaveBinary(NiStream& stream);
 };
 
 void NiKeyBasedInterpolator_SaveBinary(NiBoolInterpolator* interpolator, NiStream* stream);
 
-void NiBoolInterpolator::SaveBinary(NiStream* stream)
+void NiBoolInterpolator::SaveBinary(NiStream& stream)
 {
-    NiKeyBasedInterpolator_SaveBinary(this, stream);
-    stream->m_pkOstr->Write(&value, sizeof(value));
-    return stream->dispatch->SaveLink(stream, data);
+    NiKeyBasedInterpolator_SaveBinary(this, &stream);
+    stream.m_pkOstr->Write(&value, sizeof(value));
+    return stream.dispatch->SaveLink(&stream, data);
 }
 }   // namespace ns_NiBoolInterpolator_SaveBinary
 
@@ -370,7 +370,7 @@ extern "C" char NiBoolInterpolator_vftable[];
 extern "C" void NiKeyBasedInterpolator_ctor(NiBoolInterpolator* self);
 
 // Constructs a boolean interpolator.  src: RTTI
-NiBoolInterpolator* NiBoolInterpolator_ctor_bool(NiBoolInterpolator* self, uint8_t value)
+NiBoolInterpolator* NiBoolInterpolator_ctor_bool(NiBoolInterpolator* self, bool value)
 {
     NiKeyBasedInterpolator_ctor(self);
 

@@ -83,7 +83,7 @@ char* SPECIALMenuEvent_QSource();
 void BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void SPECIALMenuEvent_Notify(char* apFullName, uint8_t abCommitted)
+void SPECIALMenuEvent_Notify(char* apFullName, bool abCommitted)
 {
     struct Local20 {
         char* f0;
@@ -184,7 +184,7 @@ extern "C" const BSFixedString* UserEvents_QCancel();
 extern "C" bool Scaleform_GFx_Value_ObjectInterface_Invoke(void* objectInterface, void* movieRoot, Value* result, const char* name, const Value* args, uint64_t count, bool isDisplay);
 extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* object, Value* value, void* data);
 
-bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString* button)
+bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString& button)
 {
     bool handled = true;
     Value value;
@@ -197,7 +197,7 @@ bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString* bu
         BSFixedString_ctor_char(&UserEvents_QYButton_YButtonStr, str_YButton);
         atexit_atonexit(&atexit_UserEvents_QYButton_YButtonStr);
     }
-    if (button->pData == UserEvents_QYButton_YButtonStr.pData) {
+    if (button.pData == UserEvents_QYButton_YButtonStr.pData) {
         if (!value.data.boolean)
             SPECIALMenu_ConfirmReset(menu);
     } else {
@@ -206,13 +206,13 @@ bool SPECIALMenu_OnButtonEventRelease(SPECIALMenu* menu, const BSFixedString* bu
             BSFixedString_ctor_char(&UserEvents_QXButton_XButtonStr, str_XButton);
             atexit_atonexit(&atexit_UserEvents_QXButton_XButtonStr);
         }
-        if (button->pData == UserEvents_QXButton_XButtonStr.pData) {
+        if (button.pData == UserEvents_QXButton_XButtonStr.pData) {
             if (!value.data.boolean)
                 SPECIALMenu_TryAccept(menu);
-        } else if (button->pData == UserEvents_QAccept()->pData) {
+        } else if (button.pData == UserEvents_QAccept()->pData) {
             if (!value.data.boolean)
                 Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, str_IncrementPoints, 0, 0, (menu->MenuObj_Type & 0x8F) == 0xA);
-        } else if (button->pData == UserEvents_QCancel()->pData) {
+        } else if (button.pData == UserEvents_QCancel()->pData) {
             if (!value.data.boolean)
                 Scaleform_GFx_Value_ObjectInterface_Invoke(menu->MenuObj_pObjectInterface, menu->MenuObj_mValue, 0, "DecrementPoints", 0, 0, (menu->MenuObj_Type & 0x8F) == 0xA);
         } else {

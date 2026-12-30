@@ -168,6 +168,7 @@ void* TESFileArray_RemoveNonMasters(SourceArray* self)
 
 // @f4 0x140150ec0
 namespace ns_TESFileArray_AddNew {
+class TESFile;
 void TESFileArray_GetOrCreate(void* const* item, uint32_t count);
 
 void TESFileArray_AddNew(void* item)

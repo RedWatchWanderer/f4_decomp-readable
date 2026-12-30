@@ -83,10 +83,14 @@ void CullingJob_WaitBatch()
 
 // @f4 0x141ccb8c0
 namespace ns_CullingJob_AddGroupToBatch {
+class BSCullingGroup;
+class BSShaderAccumulator;
+class NiCamera;
+class NiFrustumPlanes;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BatchCull;
 extern "C" void CullingJob_BatchCull_AddGroupToBatch(void* self, void* a2, uint8_t a3, uint8_t a4, void* a5, void* a6, void* a7);
 
-extern "C" void CullingJob_AddGroupToBatch(void* apGroup, uint8_t abFirstStageOnly, uint8_t abUseExistingVis, void* apAccumulator, void* apCustomCamera, void* apCustomPlanes)
+extern "C" void CullingJob_AddGroupToBatch(void* apGroup, bool abFirstStageOnly, bool abUseExistingVis, void* apAccumulator, void* apCustomCamera, void* apCustomPlanes)
 {
     CullingJob_BatchCull_AddGroupToBatch(BSTSingletonSDMBase_pinstanceS_BatchCull, apGroup, abFirstStageOnly, abUseExistingVis, apAccumulator, apCustomCamera, apCustomPlanes);
 }
@@ -236,7 +240,7 @@ unsigned char BSPreCulledObjects_QEnabled();
 void BSCuller_ProcessCompoundFrustum(BSCuller*, unsigned int);
 void BSCuller_ProcessVectorFrustum(BSCuller*, unsigned int);
 
-void BSCuller_Process(BSCuller* apThis, unsigned char auiArg1)
+void BSCuller_Process(BSCuller* apThis, bool auiArg1)
 {
 	if (apThis->uiSize > 0)
 	{
@@ -573,11 +577,11 @@ struct BSCullingGroup {
     BatchGroup secondaryBatches;
     ChunkedList<RenderBatch, 1> tertiaryBatches;
 
-    void BSCullingGroup_SetClipPlanes(const NiFrustumPlanes* src);
+    void BSCullingGroup_SetClipPlanes(const NiFrustumPlanes& src);
 };
 
-void BSCullingGroup::BSCullingGroup_SetClipPlanes(const NiFrustumPlanes* src) {
-    const float (*s)[4] = src->planes;
+void BSCullingGroup::BSCullingGroup_SetClipPlanes(const NiFrustumPlanes& src) {
+    const float (*s)[4] = src.planes;
     __m128* d = frustum.planes;
     size_t n = 6;
     do {
@@ -1161,13 +1165,13 @@ struct BSCullingGroup
 	unsigned __int64 pCurP1;
 	Member118_Object kP2GeomCuller;
 	unsigned __int64 pCurP2;
-    void Cleanup(unsigned char auiArg1, unsigned char auiArg2);
+    void Cleanup(bool auiArg1, bool auiArg2);
 };
 
 void BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Clear(void*, unsigned char);
 void BSTObjectArena_Clear_CullingJob(void*, unsigned char);
 
-void BSCullingGroup::Cleanup(unsigned char auiArg1, unsigned char auiArg2)
+void BSCullingGroup::Cleanup(bool auiArg1, bool auiArg2)
 {
 	if ((unsigned char)auiArg1)
 	{
@@ -1312,7 +1316,7 @@ namespace ns_BSCullingGroup_CullerArenaAlloc_Allocate {
 extern void* BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap;
 void CullerArenaScrapHeap_Allocate(void*, int);
 
-void BSCullingGroup_CullerArenaAlloc_Allocate(int apArg1)
+void BSCullingGroup_CullerArenaAlloc_Allocate(unsigned int apArg1)
 {
     CullerArenaScrapHeap_Allocate(BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap, apArg1);
 }
@@ -2193,9 +2197,9 @@ struct BSCullingProcess
 	NiFrustumPlanes m_kPlanes;
 };
 
-void BSCullingProcess_TestBaseVisibility_BSMultiBound(BSCullingProcess* apThis, BSMultiBound* apArg1)
+void BSCullingProcess_TestBaseVisibility_BSMultiBound(BSCullingProcess* apThis, BSMultiBound& apArg1)
 {
-	apArg1->spShape->WithinFrustum(&apThis->m_kPlanes, apThis);
+	apArg1.spShape->WithinFrustum(&apThis->m_kPlanes, apThis);
 }
 }   // namespace ns_BSCullingProcess_TestBaseVisibility_BSMultiBound
 
@@ -2256,9 +2260,9 @@ public:
 };
 
 // src: reasoned; slot 44 of the target with this object +0x3c part. Name unknown.
-void* BSCullingProcess_TestBaseVisibility_BSMultiBoundShape(BSCullingProcess* object, BSMultiBoundShape* target)
+void* BSCullingProcess_TestBaseVisibility_BSMultiBoundShape(BSCullingProcess* object, BSMultiBoundShape& target)
 {
-    return target->WithinFrustum(object->part);
+    return target.WithinFrustum(object->part);
 }
 }   // namespace ns_BSCullingProcess_TestBaseVisibility_BSMultiBoundShape
 
@@ -3781,7 +3785,7 @@ typedef uint64_t code_t(...);
 
 extern "C" uint64_t BSTArray_CullingJob_BatchCull_BatchParam_BSTArrayHeapAllocator_Add(int64_t *a1);
 
-void CullingJob_BatchCull_AddGroupToBatch(int64_t self, uint64_t apGroup, uint8_t abFirstStageOnly, uint8_t abUseExistingVis,
+void CullingJob_BatchCull_AddGroupToBatch(int64_t self, uint64_t apGroup, bool abFirstStageOnly, bool abUseExistingVis,
                    int64_t *apAccumulator, uint64_t apCustomCamera, uint64_t apCustomPlanes)
 {
     uint32_t u3;
@@ -3862,6 +3866,8 @@ void BSCullingGroup::BSCullingGroup_AddP1FadeNode(BSFadeNode* source, void* extr
 
 // @f4 0x141cd09e0
 namespace ns_BSCullingGroup_AddP1Node {
+class BSCullingGroup;
+class NiNode;
 extern "C" void NiNode_ForEachChild_lambda_e672c220(void* arg2, void* context, void* arg3);
 
 // src: reasoned name
@@ -3872,7 +3878,7 @@ struct Context
 };
 
 // src: reasoned name
-void BSCullingGroup_AddP1Node(void* self, void* apNode, void* apSubGroup)
+void BSCullingGroup_AddP1Node(BSCullingGroup* self, NiNode* apNode, void* apSubGroup)
 {
     Context context;
     context.m_pSelf = self;
@@ -5326,6 +5332,7 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_NiAVObject_bool(Sc
 
 // @f4 0x141cd26c0
 namespace ns_BSCullingProcess_GetRTTI {
+class NiRTTI;
 extern char BSCullingProcess_ms_RTTI;
 
 class BGSProcedureRangeExecState
@@ -5792,10 +5799,10 @@ class NiCamera;
 struct BSCullingGroup {
     char m_pad_0x0[0x160];
     NiCamera* pCamera;
-    void* QCamera();
+    const NiCamera* QCamera();
 };
 
-void* BSCullingGroup::QCamera() { return pCamera; }
+const NiCamera* BSCullingGroup::QCamera() { return pCamera; }
 }   // namespace ns_BSCullingGroup_QCamera
 
 // @f4 0x141cd2bd0
@@ -6016,6 +6023,7 @@ void* BSTScatterTableEntry_QKey_NiAVObject_bool(void* value)
 
 // @f4 0x141cd2cd0
 namespace ns_BSCuller_QObj {
+class NiAVObject;
 struct BSCuller
 {
     void* BSCuller_QObj(uint32_t index) const;

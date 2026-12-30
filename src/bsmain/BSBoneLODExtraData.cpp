@@ -44,12 +44,12 @@ struct NiStream
 
 void NiStream_SaveFixedString(NiStream* source, uint8_t* data);
 
-void BSBoneLODTuple_SaveBinary(BSBoneLODTuple* result, NiStream* source)
+void BSBoneLODTuple_SaveBinary(BSBoneLODTuple* result, NiStream& source)
 {
-    NiBinaryStream* accumulator = source->m_pkOstr;
+    NiBinaryStream* accumulator = source.m_pkOstr;
     uint64_t added = accumulator->DoWrite(result, 4);
     accumulator->m_uiAbsoluteCurrentPos += added;
-    NiStream_SaveFixedString(source, &result->unknown008);
+    NiStream_SaveFixedString(&source, &result->unknown008);
 }
 }   // namespace ns_BSBoneLODTuple_SaveBinary
 
@@ -86,16 +86,16 @@ struct BSBoneLODTuple
 {
     uint32_t uiDistance;
     BSFixedString BoneName;
-    void LoadBinary(NiStream* reader);
+    void LoadBinary(NiStream& reader);
 };
 
 void NiStream_LoadFixedString(NiStream* reader, BSFixedString* name);
 
-void BSBoneLODTuple::LoadBinary(NiStream* reader)
+void BSBoneLODTuple::LoadBinary(NiStream& reader)
 {
-    BinaryInput* input = reader->Input();
+    BinaryInput* input = reader.Input();
     input->bytesRead += input->Read(&uiDistance, sizeof(uiDistance));
-    NiStream_LoadFixedString(reader, &BoneName);
+    NiStream_LoadFixedString(&reader, &BoneName);
 }
 }   // namespace ns_BSBoneLODTuple_LoadBinary
 
@@ -226,19 +226,19 @@ extern "C" void NiExtraData_SaveBinary(BSBoneLODExtraData *self, NiStream *strea
 extern "C" void NiStream_SaveFixedString(NiStream *stream, BSFixedString *string);
 
 // BSBoneLODExtraData::SaveBinary // src: PDB 1.10.155
-extern "C" void __fastcall BSBoneLODExtraData_SaveBinary(BSBoneLODExtraData *self, NiStream *stream)
+extern "C" void __fastcall BSBoneLODExtraData_SaveBinary(BSBoneLODExtraData *self, NiStream& stream)
 {
-    NiExtraData_SaveBinary(self, stream);
+    NiExtraData_SaveBinary(self, &stream);
     unsigned int boneLODCount = self->BoneLODA.size;
-    NiBinaryStream *ostr = stream->m_pkOstr;
+    NiBinaryStream *ostr = stream.m_pkOstr;
     ostr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)ostr->vtbl)[0x30 / 8])(ostr, &boneLODCount, 4u);
 
     for (unsigned int i = 0; i < boneLODCount; ++i)
     {
-        ostr = stream->m_pkOstr;
+        ostr = stream.m_pkOstr;
         BSFixedString *entry = (BSFixedString *)((char *)self->BoneLODA.data + (uint64_t)i * 16);
         ostr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)ostr->vtbl)[0x30 / 8])(ostr, entry, 4u);
-        NiStream_SaveFixedString(stream, entry + 1);
+        NiStream_SaveFixedString(&stream, entry + 1);
     }
 }
 }   // namespace ns_BSBoneLODExtraData_SaveBinary

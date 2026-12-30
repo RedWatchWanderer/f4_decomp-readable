@@ -1418,10 +1418,10 @@ struct BGSMessage {
     uint64_t unk40;
     uint64_t pIcon;
     TESQuest* pOwnerQuest;
-    void* QOwnerQuest();
+    TESQuest* QOwnerQuest();
 };
 
-void* BGSMessage::QOwnerQuest() {
+TESQuest* BGSMessage::QOwnerQuest() {
     return pOwnerQuest;
 }
 }   // namespace ns_BGSMessage_QOwnerQuest

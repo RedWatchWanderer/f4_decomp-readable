@@ -1312,11 +1312,11 @@ void hkbCharacter_clearUnsupportedBits(void* object, unsigned int* flags, void* 
 struct hkbCharacter {
     char unk00[0xd4];
     unsigned int m_effectiveCapabilities;  // d4
-    bool isCapableOf(unsigned int mask);
+    bool isCapableOf(int mask);
 };
 
 // src: reasoned; true when all the mask bits are set in the flags hkbCharacter_clearUnsupportedBits computes. Name unknown.
-bool hkbCharacter::isCapableOf(unsigned int mask)
+bool hkbCharacter::isCapableOf(int mask)
 {
     unsigned int flags = m_effectiveCapabilities;
     hkbCharacter_clearUnsupportedBits(this, &flags, 0);

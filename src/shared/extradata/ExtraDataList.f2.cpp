@@ -953,29 +953,30 @@ class ExtraDataList
 public:
     Node_ExtraWaterCurrentZoneData_ctor* ExtraDataList_GetExtraData(uint8_t type);
     void ExtraDataList_AddExtra(Node_ExtraWaterCurrentZoneData_ctor* node);
-    void ExtraDataList_SetWaterCurrentZoneLinearVelocity(const NiPoint3* v);
+    void ExtraDataList_SetWaterCurrentZoneLinearVelocity(const NiPoint3& v);
 };
 
-void ExtraDataList::ExtraDataList_SetWaterCurrentZoneLinearVelocity(const NiPoint3* v)
+void ExtraDataList::ExtraDataList_SetWaterCurrentZoneLinearVelocity(const NiPoint3& v)
 {
     Node_ExtraWaterCurrentZoneData_ctor* node = ExtraDataList_GetExtraData(0xab);
     if (!node)
     {
-        if (v->x == NiPoint3_ZERO && v->y == NiPoint3_ZERO_y && v->z == NiPoint3_ZERO_z)
+        if (v.x == NiPoint3_ZERO && v.y == NiPoint3_ZERO_y && v.z == NiPoint3_ZERO_z)
             return;
         node = new Node_ExtraWaterCurrentZoneData_ctor();
         ExtraDataList_AddExtra(node);
         if (!node)
             return;
     }
-    node->x = v->x;
-    node->y = v->y;
-    node->z = v->z;
+    node->x = v.x;
+    node->y = v.y;
+    node->z = v.z;
 }
 }   // namespace ns_ExtraDataList_SetWaterCurrentZoneLinearVelocity
 
 // @f4 0x14009a400
 namespace ns_ExtraDataList_SetWaterCurrentZoneAngularVelocity {
+class ExtraDataList;
 // The global memory manager instance.  src: reasoned name
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 // Its one-time-init state.  src: reasoned name
@@ -1008,7 +1009,7 @@ struct VectorObject
 
 // Looks the object up and stores the vector on it, creating it when absent.
 // src: reasoned name
-void ExtraDataList_SetWaterCurrentZoneAngularVelocity(void* self, const float* aVec)
+void ExtraDataList_SetWaterCurrentZoneAngularVelocity(ExtraDataList* self, const float* aVec)
 {
     VectorObject* obj = (VectorObject*)ExtraDataList_GetExtraData(self, 0xAB);
 

@@ -51,16 +51,16 @@ struct NiFloatsExtraDataController {
     char unknown000[0x60];
     uint32_t m_iFloatsExtraDataIndex;
 
-    void NiFloatsExtraDataController_LoadBinary(NiStream* file);
+    void NiFloatsExtraDataController_LoadBinary(NiStream& file);
 };
 
 void NiExtraDataController_LoadBinary(NiFloatsExtraDataController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiFloatsExtraDataController::NiFloatsExtraDataController_LoadBinary(NiStream* file)
+void NiFloatsExtraDataController::NiFloatsExtraDataController_LoadBinary(NiStream& file)
 {
-    NiExtraDataController_LoadBinary(this, file);
-    NiBinaryStream* s = file->m_pkIstr;
+    NiExtraDataController_LoadBinary(this, &file);
+    NiBinaryStream* s = file.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_iFloatsExtraDataIndex, 4);
 }
 }   // namespace ns_NiFloatsExtraDataController_LoadBinary
@@ -108,16 +108,16 @@ struct NiFloatsExtraDataController {
     char unknown000[0x60];
     uint32_t m_iFloatsExtraDataIndex;
 
-    void NiFloatsExtraDataController_SaveBinary(NiStream* file);
+    void NiFloatsExtraDataController_SaveBinary(NiStream& file);
 };
 
 void NiExtraDataController_SaveBinary(NiFloatsExtraDataController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiFloatsExtraDataController::NiFloatsExtraDataController_SaveBinary(NiStream* file)
+void NiFloatsExtraDataController::NiFloatsExtraDataController_SaveBinary(NiStream& file)
 {
-    NiExtraDataController_SaveBinary(this, file);
-    NiBinaryStream* s = file->m_pkOstr;
+    NiExtraDataController_SaveBinary(this, &file);
+    NiBinaryStream* s = file.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_iFloatsExtraDataIndex, 4);
 }
 }   // namespace ns_NiFloatsExtraDataController_SaveBinary
@@ -225,7 +225,7 @@ struct NiFloatsExtraDataController {
     uint8_t unk68[0x10];
 };
 
-extern "C" NiFloatsExtraDataController* NiFloatsExtraDataController_ctor_BSFixedString(NiFloatsExtraDataController* self, uint32_t kFloatsExtraDataName, uint32_t iFloatsExtraDataIndex)
+extern "C" NiFloatsExtraDataController* NiFloatsExtraDataController_ctor_BSFixedString(NiFloatsExtraDataController* self, uint32_t kFloatsExtraDataName, int iFloatsExtraDataIndex)
 {
     NiExtraDataController_ctor_BSFixedString(self);
     self->vtable = &NiFloatsExtraDataController_vftable;

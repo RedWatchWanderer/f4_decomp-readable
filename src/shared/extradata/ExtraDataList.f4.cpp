@@ -3604,6 +3604,7 @@ bool ExtraDataList::ApplyKeywordOverrides(const BGSKeyword& arKeyword, bool aAlr
 
 // @f4 0x14008a260
 namespace ns_ExtraDataList_CreateInstanceData {
+class TESBoundObject;
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct AllocatorContext
@@ -3711,14 +3712,14 @@ void ExtraDataList_SetDisplayNameFromInstanceData(ExtraDataList* list, BSExtraDa
 class ExtraDataList
 {
 public:
-    void* ExtraDataList_CreateInstanceData(void* owner, bool notify);
+    void* ExtraDataList_CreateInstanceData(TESBoundObject* owner, bool notify);
 
     uint64_t unk00;
     BaseExtraList extraData;
     BSReadWriteLock lock;
 };
 
-void* ExtraDataList::ExtraDataList_CreateInstanceData(void* owner, bool notify)
+void* ExtraDataList::ExtraDataList_CreateInstanceData(TESBoundObject* owner, bool notify)
 {
     AllocatorContext context(0x5e);
     BSAutoWriteLock locker(&lock);
@@ -8392,6 +8393,7 @@ void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *apTask)
 
 // @f4 0x140099440
 namespace ns_ExtraDataList_GetAddGrassTask {
+class ExtraDataList;
 struct AddCellGrassTask {
     virtual void DeleteThis(int a) = 0;
 };
@@ -8434,7 +8436,7 @@ struct TaskPtr {
     }
 };
 
-void ExtraDataList_GetAddGrassTask(void* self, TaskPtr& arTask)
+void ExtraDataList_GetAddGrassTask(ExtraDataList* self, TaskPtr& arTask)
 {
     void* extra = ExtraDataList_GetExtraData(self, 0xa7);
     arTask = extra ? TaskPtr(*(AddCellGrassTask**)((char*)extra + 0x30)) : TaskPtr((AddCellGrassTask*)0);

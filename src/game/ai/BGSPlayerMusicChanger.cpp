@@ -118,10 +118,12 @@ int BGSPlayerMusicChanger::BGSPlayerMusicChanger_ProcessEvent(void* event)
 
 // @f4 0x140e900d0
 namespace ns_BGSPlayerMusicChanger_SetPlayer {
+class BGSPlayerMusicChanger;
+class PlayerCharacter;
 extern "C" void BSTEventSource_BGSActorCellEvent_RegisterSink(void* self, void* arg);
 extern "C" void BSTEventSource_BGSActorDeathEvent_RegisterSink(void* self, void* arg);
 
-extern "C" void BGSPlayerMusicChanger_SetPlayer(void* self, void* arg)
+extern "C" void BGSPlayerMusicChanger_SetPlayer(BGSPlayerMusicChanger* self, PlayerCharacter* arg)
 {
     if (arg == nullptr) {
         return;
@@ -189,6 +191,7 @@ void BGSPlayerMusicChanger_SaveGame(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x140e90190
 namespace ns_BGSPlayerMusicChanger_LoadGame {
+class BGSLoadGameBuffer;
 extern "C" void BGSLoadGameBuffer_LoadFormID(void* self, void* out);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t handle);
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flags);
@@ -207,7 +210,7 @@ struct Ref {
     uint8_t unk00[0x20];
 };
 
-extern "C" void BGSPlayerMusicChanger_LoadGame(BGSPlayerMusicChanger* self, void* arg)
+extern "C" void BGSPlayerMusicChanger_LoadGame(BGSPlayerMusicChanger* self, BGSLoadGameBuffer* arg)
 {
     uint32_t handle = 0;
     BGSLoadGameBuffer_LoadFormID(arg, &handle);

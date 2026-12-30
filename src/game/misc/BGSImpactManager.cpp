@@ -103,19 +103,19 @@ struct SoundHandlePool
     char pad08[8];
     uint32_t Entries_iSize;                          // 0x10
 
-    bool BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, const NiPoint3* position, Extra* extra);
+    bool BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, const NiPoint3& position, Extra* extra);
 };
 
 // Assigns the source to a free slot, or steals the oldest slot whose source scores worse.
-bool SoundHandlePool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, const NiPoint3* position, Extra* extra)
+bool SoundHandlePool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* source, const NiPoint3& position, Extra* extra)
 {
-    if (!source || !ImpactSoundDistanceTest(source, position))
+    if (!source || !ImpactSoundDistanceTest(source, &position))
         return false;
     Slot* best = 0;
     NiPoint3 listener = *BSAudioManager_QInstance()->BSAudioManager_GetListenerPosition();
-    float dy = listener.y - position->y;
-    float dx = listener.x - position->x;
-    float dz = listener.z - position->z;
+    float dy = listener.y - position.y;
+    float dx = listener.x - position.x;
+    float dz = listener.z - position.z;
     float score = dx * dx + dy * dy + dz * dz;
     float falloff = BGSSoundDescriptorForm_GetMaxAudibleDistance(source);
     if (!(falloff > real_3f800000))
@@ -138,7 +138,7 @@ bool SoundHandlePool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* sour
         best->lastUsed = GetTickCount64();
         best->score = score;
         best->BSSoundHandle_Stop();
-        best->PlayOneShot(source, position, extra, false);
+        best->PlayOneShot(source, &position, extra, false);
     }
     return true;
 }
@@ -2168,10 +2168,10 @@ struct BGSImpactData {
     uint64_t pDecalTextureSet;
     uint64_t pDecalTextureSet2;
     BGSSoundDescriptorForm* pSound1;
-    void* GetSound1();
+    BGSSoundDescriptorForm* GetSound1();
 };
 
-void* BGSImpactData::GetSound1() {
+BGSSoundDescriptorForm* BGSImpactData::GetSound1() {
     return pSound1;
 }
 }   // namespace ns_BGSImpactData_GetSound1
@@ -2182,10 +2182,10 @@ class BGSSoundDescriptorForm;
 struct BGSImpactData {
     uint8_t pad0[0x80];
     BGSSoundDescriptorForm* pSound2;
-    void* GetSound2();
+    BGSSoundDescriptorForm* GetSound2();
 };
 
-void* BGSImpactData::GetSound2()
+BGSSoundDescriptorForm* BGSImpactData::GetSound2()
 {
     return pSound2;
 }

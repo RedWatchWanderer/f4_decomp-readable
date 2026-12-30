@@ -427,9 +427,10 @@ void PipboyDataManager::Update()
 
 // @f4 0x140c063e0
 namespace ns_PipboyDataManager_Clear {
+class PipboyDataManager;
 extern "C" void PipboyDataGroup_Clear(void* self);
 
-extern "C" void PipboyDataManager_Clear(void* self)
+extern "C" void PipboyDataManager_Clear(PipboyDataManager* self)
 {
     int64_t count = 0xA;
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0xD10;
@@ -996,9 +997,10 @@ void LockedProcessor::PipboyDataManager_SerializeChanges(void* a_request, bool a
 
 // @f4 0x140c065b0
 namespace ns_PipboyDataManager_LockData {
+class PipboyDataManager;
 extern "C" void PipboyDataGroup_LockDataGroup(void* ptr);
 
-extern "C" void PipboyDataManager_LockData(void* self)
+extern "C" void PipboyDataManager_LockData(PipboyDataManager* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0xCC0;
     uint64_t count = 0xB;
@@ -1011,9 +1013,10 @@ extern "C" void PipboyDataManager_LockData(void* self)
 
 // @f4 0x140c065f0
 namespace ns_PipboyDataManager_UnlockData {
+class PipboyDataManager;
 extern "C" void PipboyDataGroup_UnlockDataGroup(void* ptr);
 
-extern "C" void PipboyDataManager_UnlockData(void* self)
+extern "C" void PipboyDataManager_UnlockData(PipboyDataManager* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0xCC0;
     uint64_t count = 0xB;

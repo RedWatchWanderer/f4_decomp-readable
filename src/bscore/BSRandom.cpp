@@ -75,7 +75,7 @@ extern float Float01Dist_Par_Max;
 extern float real_2f800000;
 uint32_t std_mersenne_twister_operator_call(void* generator);
 
-int BSRandom_UnsignedInt_uint_2(int low, int high)
+int BSRandom_UnsignedInt_uint_2(unsigned int low, unsigned int high)
 {
     if (high == 0)
         return 0;

@@ -235,10 +235,11 @@ void BSFaceGenManager_UnloadAllCachedFaceGenData()
 
 // @f4 0x140678af0
 namespace ns_BSFaceGenManager_UnloadAllCachedModelMeshData {
+class BSFaceGenManager;
 extern "C" void BSFaceGenModelMap_UnloadAllMeshData(void* arg1);
 extern "C" void BSFaceGenDB_FlushReleases(uint8_t arg1);
 
-extern "C" void BSFaceGenManager_UnloadAllCachedModelMeshData(void* self)
+extern "C" void BSFaceGenManager_UnloadAllCachedModelMeshData(BSFaceGenManager* self)
 {
     BSFaceGenModelMap_UnloadAllMeshData((uint8_t*)self + 0x34b0);
     BSFaceGenDB_FlushReleases(1);
@@ -480,6 +481,8 @@ void BSFaceGenManager::BSFaceGenManager_ApplyHairMorph(Obj* obj, float t)
 
 // @f4 0x140679010
 namespace ns_BSFaceGenManager_ApplyCharGenMorphToHead {
+class BSFaceGenManager;
+class BSFaceGenNiNode;
 extern "C" bool TESNPC_QUsingAlternateHeadPartList(void* self);
 extern "C" void* TESNPC_GetAlternateHeadPartList(void* self);
 extern "C" uint32_t TESNPC_GetAlternateHeadPartListSize(void* self);
@@ -493,7 +496,7 @@ struct TESNPC {
     uint8_t uiNumHeadParts;
 };
 
-extern "C" void BSFaceGenManager_ApplyCharGenMorphToHead(void* a, void* b, TESNPC* self, void* d, float e)
+extern "C" void BSFaceGenManager_ApplyCharGenMorphToHead(BSFaceGenManager* a, BSFaceGenNiNode* b, TESNPC* self, void* d, float e)
 {
     void** rbx = self->pHeadPartsA;
     uint64_t rdi = self->uiNumHeadParts;
@@ -518,6 +521,8 @@ extern "C" void BSFaceGenManager_ApplyCharGenMorphToHead(void* a, void* b, TESNP
 
 // @f4 0x1406790d0
 namespace ns_BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray {
+class BSFaceGenNiNode;
+class TESNPC;
 
 struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase
 {
@@ -553,10 +558,10 @@ extern ItemManager* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 
 struct BSFaceGenManager
 {
-    void BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray(ItemList* list, void* target, void* unused, void* context, float value);
+    void BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray(ItemList* list, BSFaceGenNiNode* target, const TESNPC* unused, void* context, float value);
 };
 
-void BSFaceGenManager::BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray(ItemList* list, void* target, void* unused, void* context, float value)
+void BSFaceGenManager::BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray(ItemList* list, BSFaceGenNiNode* target, const TESNPC* unused, void* context, float value)
 {
     for (TESForm* item : list->items)
     {
@@ -568,6 +573,7 @@ void BSFaceGenManager::BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray(Ite
 
 // @f4 0x140679160
 namespace ns_BSFaceGenManager_ApplyCharGenMorphToHeadPart {
+class BSFaceGenManager;
 struct RefObject {
     void** vtbl;
     long refCount;
@@ -630,7 +636,7 @@ void BSFaceGenManager_GetFaceGenModel(void* controller, RefObject* ref, int mode
 void BSFaceGenModel_ApplyMorphToExistingMesh(RefObject* effect, void* argument, Nested* nested,
                    RefObject** ref, float value, bool flag);
 
-void BSFaceGenManager_ApplyCharGenMorphToHeadPart(void* controller, BSFaceGenNiNode* source, BGSHeadPart* target,
+void BSFaceGenManager_ApplyCharGenMorphToHeadPart(BSFaceGenManager* controller, BSFaceGenNiNode* source, BGSHeadPart* target,
                    void* argument, float value)
 {
     if (target == 0)
@@ -929,6 +935,10 @@ CopyRecord* BSFaceGenManager_PendingCustomizationData_operator_assign(CopyRecord
 
 // @f4 0x14067a530
 namespace ns_BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData {
+class BSFaceGenManager;
+class BSFaceGenPendingHeadData;
+class NiAVObject;
+class TESNPC;
 // Forwards a pending-entry record to BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_2: three register-held
 // references pass through, while six trailing values are laid down as stack
 // arguments (flag, value, three zeroed fields and an entry reference).
@@ -936,8 +946,8 @@ void BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_
                    unsigned char inFlag, void* inValue, void* unusedA,
                    void* unusedB, void* unusedC, void* inTracker);
 
-void BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData(void* manager, void* key, void* ref, bool flag,
-                   unsigned char inFlag, void* inValue, void* inTracker)
+void BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData(BSFaceGenManager* manager, TESNPC* key, NiAVObject* ref, bool flag,
+                   bool inFlag, BSFaceGenPendingHeadData* inValue, void* inTracker)
 {
     BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_2(manager, key, ref, flag, inFlag, inValue, 0, 0, 0, inTracker);
 }
@@ -947,7 +957,7 @@ void BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData(
 namespace ns_BSFaceGenManager_QueueCustomizationTexturesForNPC {
 void BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_2(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void BSFaceGenManager_QueueCustomizationTexturesForNPC(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4, unsigned __int64 auiArg5)
+void BSFaceGenManager_QueueCustomizationTexturesForNPC(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, bool auiArg4, unsigned __int64 auiArg5)
 {
 	BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_2(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned char)((unsigned char)auiArg4), 0, 0, 0, 0, auiArg5);
 }
@@ -955,11 +965,14 @@ void BSFaceGenManager_QueueCustomizationTexturesForNPC(unsigned __int64 auiArg0,
 
 // @f4 0x14067a5d0
 namespace ns_BSFaceGenManager_QueueCustomizationTexturesForNPC_2 {
+class BSFaceGenManager;
+class NiAVObject;
+class TESNPC;
 void* BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_2(void* target, void* arg1, void* arg2, void* arg3, bool flag, void* extra, void* arg5, void* arg6,
                     void* arg7, void* arg8);
 
 // Forwards every argument, with a null sixth argument inserted.
-void* BSFaceGenManager_QueueCustomizationTexturesForNPC_2(void* target, void* apNPC, void* ap3D, void* abUpdateBodyTint, bool flag, void* apOnQueued, void* apOnFinish, void* apData,
+void* BSFaceGenManager_QueueCustomizationTexturesForNPC_2(BSFaceGenManager* target, TESNPC* apNPC, NiAVObject* ap3D, void* abUpdateBodyTint, bool flag, void* apOnQueued, void* apOnFinish, void* apData,
                     void* aspFaceGenData)
 {
     return BSFaceGenManager_QueueCustomizationTexturesForNPC_BSFaceGenPendingHeadData_2(target, apNPC, ap3D, abUpdateBodyTint, flag, 0, apOnQueued, apOnFinish, apData, aspFaceGenData);
@@ -2588,6 +2601,7 @@ Buffers* Buffers::BSTLocklessQueue_PtrMultiProdCons_ctor_BSFaceGenManager()
 
 // @f4 0x14067cda0
 namespace ns_BSFaceGenDB_TRI_QueuedHandles_ctor {
+class QueuedFile;
 // BSFaceGenDB::TRI::QueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>, 2> (primary vtable at +0,
 // BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
 struct QueuedHandles {
@@ -2613,7 +2627,7 @@ void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(QueuedHandles* collect
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSFaceGenDB::TRI::QueuedHandles (BSQueuedResourceCollection constructor inlined)
-QueuedHandles* ConstructBSFaceGenDB_TRI_QueuedHandles(QueuedHandles* handles, void* aePriority, void* apParent)
+QueuedHandles* ConstructBSFaceGenDB_TRI_QueuedHandles(QueuedHandles* handles, void* aePriority, QueuedFile* apParent)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, true);
     handles->vtable = BSQueuedResourceCollection_vftable_BSFaceGenDB_TRI_QueuedFile;
@@ -4513,6 +4527,7 @@ bool Object::BSTObjectArena_QEmpty_BSFaceGenManager()
 
 // @f4 0x14067e380
 namespace ns_TESNPC_QFaceDetails {
+class BGSTextureSet;
 struct TESNPC {
     char m_pad_0x0[0x248];
     char* pHeadRelatedData;

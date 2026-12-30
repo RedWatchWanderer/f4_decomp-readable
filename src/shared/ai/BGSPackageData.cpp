@@ -352,6 +352,7 @@ void BGSPackageDataBool::SaveGame(BGSSaveFormBuffer* buffer) const
 
 // @f4 0x1406a9740
 namespace ns_BGSPackageDataBool_LoadGame {
+class BGSLoadFormBuffer;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* out, uint32_t a, uint32_t b);
 
 struct BGSPackageDataBool {
@@ -359,7 +360,7 @@ struct BGSPackageDataBool {
     uint64_t NameAndFlags;
 };
 
-extern "C" void BGSPackageDataBool_LoadGame(BGSPackageDataBool* self, void* arg)
+extern "C" void BGSPackageDataBool_LoadGame(BGSPackageDataBool* self, BGSLoadFormBuffer* arg)
 {
     uint8_t v = static_cast<uint8_t>((self->NameAndFlags >> 1) & 1);
     BGSLoadGameBuffer_LoadDataEndian(arg, &v, 1, 1);
@@ -407,6 +408,7 @@ int BGSPackageDataFloat_GetDataAsString(void* obj, BSString* str)
 
 // @f4 0x1406a97e0
 namespace ns_BGSPackageDataFloat_SaveGame {
+class BGSPackageDataFloat;
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct BGSSaveFormBuffer {
@@ -432,9 +434,11 @@ extern "C" void BGSPackageDataFloat_SaveGame(void* src, BGSSaveFormBuffer* dst)
 
 // @f4 0x1406a9840
 namespace ns_BGSPackageDataFloat_LoadGame {
+class BGSLoadFormBuffer;
+class BGSPackageDataFloat;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* rcx, void* rdx, uint32_t r8, uint32_t r9);
 
-extern "C" void BGSPackageDataFloat_LoadGame(void* rcx, void* rdx) {
+extern "C" void BGSPackageDataFloat_LoadGame(BGSPackageDataFloat* rcx, BGSLoadFormBuffer* rdx) {
     void* r8_val = (void*)4;
     void* rdx_val = (uint8_t*)rcx + 0x10;
     void* rcx_val = rdx;
@@ -496,7 +500,7 @@ struct BGSPackageDataInt {
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t newSize);
 
-void BGSPackageDataInt_SaveGame(BGSPackageDataInt* source, BGSSaveFormBuffer* buffer)
+void BGSPackageDataInt_SaveGame(const BGSPackageDataInt* source, BGSSaveFormBuffer* buffer)
 {
     uint32_t value = source->Data;
     uint32_t newPosition = buffer->iBufferPosition + 4;
@@ -509,9 +513,11 @@ void BGSPackageDataInt_SaveGame(BGSPackageDataInt* source, BGSSaveFormBuffer* bu
 
 // @f4 0x1406a98e0
 namespace ns_BGSPackageDataInt_LoadGame {
+class BGSLoadFormBuffer;
+class BGSPackageDataInt;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* rcx, void* rdx, uint32_t r8, uint32_t r9);
 
-extern "C" void BGSPackageDataInt_LoadGame(void* rcx, void* rdx) {
+extern "C" void BGSPackageDataInt_LoadGame(BGSPackageDataInt* rcx, BGSLoadFormBuffer* rdx) {
     void* r8_val = (void*)4;
     void* rdx_val = (uint8_t*)rcx + 0x10;
     void* rcx_val = rdx;
@@ -621,7 +627,7 @@ struct Object3
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 
-void* BGSPackageDataRefOLD_GetObjectA(BGSPackageDataRefOLD* apArg1, Tag)
+void* BGSPackageDataRefOLD_GetObjectA(const BGSPackageDataRefOLD* apArg1, Tag)
 {
     int handleIndex = (&apArg1->Data)[0];
     Object2* spRef;
@@ -987,6 +993,7 @@ void* BGSPackageDataLocation::BGSPackageDataLocation_GetAsPackageLocation()
 
 // @f4 0x1406a9d30
 namespace ns_BGSPackageDataLocation_IsRefAtLocation {
+class TESObjectREFR;
 class Inner
 {
 public:
@@ -1009,10 +1016,10 @@ class BGSPackageDataLocation
 public:
     char pad[0x18];
     PackageLocation* provider; // 0x18
-    bool BGSPackageDataLocation_IsRefAtLocation(void* a, void* b);
+    bool BGSPackageDataLocation_IsRefAtLocation(void* a, TESObjectREFR* b);
 };
 
-bool BGSPackageDataLocation::BGSPackageDataLocation_IsRefAtLocation(void* a, void* b)
+bool BGSPackageDataLocation::BGSPackageDataLocation_IsRefAtLocation(void* a, TESObjectREFR* b)
 {
     bool result = false;
     if (provider)
@@ -2717,11 +2724,12 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_IPackageData(uint64_t a, const voi
 
 // @f4 0x1406ab450
 namespace ns_BGSPackageDataBool_ctor {
+class BGSPackageDataBool;
 extern "C" void* BGSNamedPackageData_IPackageData_vftable;
 extern "C" void* BGSPackageDataBool_vftable;
 extern "C" void BSFixedString_ctor(void* self);
 
-extern "C" void* BGSPackageDataBool_ctor(void* self)
+extern "C" void* BGSPackageDataBool_ctor(BGSPackageDataBool* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     *reinterpret_cast<void**>(p) = &BGSNamedPackageData_IPackageData_vftable;
@@ -5776,6 +5784,7 @@ void BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_Destroy(void*, 
 
 // @f4 0x1406ad9d0
 namespace ns_BGSAIWorldLocationFactory_DestroySafe {
+class IAIWorldLocation;
 extern "C" void* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 extern "C" void* BSTFactoryManager_GetFactory_IAIWorldLocation(void* a, void* b);
 

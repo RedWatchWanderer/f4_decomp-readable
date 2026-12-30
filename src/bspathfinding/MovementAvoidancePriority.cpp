@@ -19,16 +19,16 @@ public:
 
 struct MovementAvoidancePriority
 {
-    void MovementAvoidancePriority_Write(BSPathingStreamWrite* stream);
+    void MovementAvoidancePriority_Write(BSPathingStreamWrite& stream);
 
     uint32_t iPriority;
     uint32_t iTieBreaker;
 };
 
-void MovementAvoidancePriority::MovementAvoidancePriority_Write(BSPathingStreamWrite* stream)
+void MovementAvoidancePriority::MovementAvoidancePriority_Write(BSPathingStreamWrite& stream)
 {
-    stream->WriteUInt32(iPriority);
-    stream->WriteUInt32(iTieBreaker);
+    stream.WriteUInt32(iPriority);
+    stream.WriteUInt32(iTieBreaker);
 }
 }   // namespace ns_MovementAvoidancePriority_Write
 
@@ -43,10 +43,10 @@ struct BSPathingStreamRead {
 };
 
 // Writes the object's first two 32-bit members to the stream, one after the other (its fifth virtual function).
-void MovementAvoidancePriority_Read(uint32_t* object, BSPathingStreamRead* stream)
+void MovementAvoidancePriority_Read(uint32_t* object, BSPathingStreamRead& stream)
 {
-    stream->Write(object);
-    stream->Write(object + 1);
+    stream.Write(object);
+    stream.Write(object + 1);
 }
 }   // namespace ns_MovementAvoidancePriority_Read
 

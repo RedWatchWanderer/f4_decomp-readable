@@ -219,12 +219,16 @@ void ImageSpaceManager::RenderEffect(ImageSpaceEffect*shader,int source1,int sou
 
 // @f4 0x1427da5c0
 namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture_2 {
+class ImageSpaceEffectParam;
+class NiTexture;
 extern __declspec(thread) unsigned etMemContextS;extern unsigned char BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport;struct Tag{unsigned old;Tag(unsigned t):old(etMemContextS){etMemContextS=t;}~Tag(){etMemContextS=old;}};struct Texture{bool flag;void* data;__int64 field10;int field18;unsigned field1c,field20;bool field24;Texture():flag(false),data(0),field10(-1),field18(-1),field1c(0),field20(0),field24(false){}void ImageSpaceTexture_dtor();~Texture(){ImageSpaceTexture_dtor();}void ImageSpaceTexture_SetTextureRenderTarget(unsigned);void ImageSpaceTexture_SetTexture(void*);};struct Shader{virtual void v0();virtual void Render(void*,void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;bool alternate;void ImageSpaceEffect_SetTexture(unsigned,Texture*,int);};struct ImageSpaceManager{void* field0;void* field8;void* field10;Shader** effects;void* field20;void* geometry;void* field30;void* alternateGeometry;void* forcedGeometry;bool force;void ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture_2(unsigned,void*,void*,unsigned,void*);};// src: PC_PDB_2019 0x1427da5c0
 void ImageSpaceManager::ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture_2(unsigned effect,void* source1,void* source2,unsigned dest,void* args){Tag tag(0x1f);Shader* shader=effects[effect];Texture a;Texture b;Texture c;a.ImageSpaceTexture_SetTexture(source1);b.ImageSpaceTexture_SetTexture(source2);c.ImageSpaceTexture_SetTextureRenderTarget(dest);if(shader){shader->ImageSpaceEffect_SetTexture(0,&c,0);shader->ImageSpaceEffect_SetTexture(1,&a,0);shader->ImageSpaceEffect_SetTexture(2,&b,0);void** geom;if(force)geom=&forcedGeometry;else if(shader->alternate&&BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport)geom=&alternateGeometry;else geom=&geometry;shader->Render(*geom,args);shader->ImageSpaceEffect_SetTexture(0,0,0);shader->ImageSpaceEffect_SetTexture(1,0,0);shader->ImageSpaceEffect_SetTexture(2,0,0);}}
 }   // namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_NiTexture_2
 
 // @f4 0x1427da780
 namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffect_NiTexture {
+class ImageSpaceEffectParam;
+class NiTexture;
 // src: FNV ImageSpaceTexture two-texture render lifecycle; target wrapper fields, geometry flags, TLS tag and Render ABI independently adapted.
 extern __declspec(thread) unsigned etMemContextS;extern bool BSGraphics_gRenderTargetManager_bUseDynamicResolutionViewportAsDefaultViewport;
 struct TagScope{unsigned old;TagScope(unsigned tag):old(etMemContextS){etMemContextS=tag;}~TagScope(){etMemContextS=old;}};

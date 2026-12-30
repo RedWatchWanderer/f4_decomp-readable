@@ -487,6 +487,7 @@ void BGSLargeRefData::BGSLargeRefData_ClearAllOverlapData() {
 
 // @f4 0x140374de0
 namespace ns_BGSLargeRefData_AddOverlapDataForRef {
+class BGSLargeRefData;
 extern __declspec(thread) int32_t etMemContextS;
 
 // Remembers the thread's allocation context while another one is active.
@@ -570,7 +571,7 @@ inline uint32_t PackCellCoordinates(int16_t cellX, int16_t cellY)
 void BGSLargeRefData_AddOverlapData(void* occupancyMap, uint32_t formID, uint32_t homeCell, uint32_t cell);
 
 // Records, for every cell the reference spans, that the reference from its home cell occupies it.
-void BGSLargeRefData_AddOverlapDataForRef(void* occupancyMap, TESObjectREFR* reference)
+void BGSLargeRefData_AddOverlapDataForRef(BGSLargeRefData* occupancyMap, TESObjectREFR* reference)
 {
     AllocationContextScope scope;
     scope.Enter(0x68);

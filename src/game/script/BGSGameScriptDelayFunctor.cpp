@@ -84,17 +84,17 @@ struct DelayFunctor
     virtual uint8_t GetType();                        // slot 4
     virtual bool    SaveData(BSStorage* buffer); // slot 5
 
-    bool GameScript_DelayFunctor_Save(BSStorage* buffer);
+    bool GameScript_DelayFunctor_Save(BSStorage& buffer);
 
     uint32_t unk08;
     uint32_t id; // 0x0C
 };
 
 // Writes the object's type byte and id, then its own data.
-bool DelayFunctor::GameScript_DelayFunctor_Save(BSStorage* buffer)
+bool DelayFunctor::GameScript_DelayFunctor_Save(BSStorage& buffer)
 {
     uint8_t type = GetType();
-    if (type < 0x1F && !buffer->Write(type) && !buffer->Write(id) && SaveData(buffer))
+    if (type < 0x1F && !buffer.Write(type) && !buffer.Write(id) && SaveData(&buffer))
     {
         return true;
     }

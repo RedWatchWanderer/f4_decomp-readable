@@ -619,7 +619,7 @@ inline void WriterFloat(Writer* writer, float value)
     writer->used = end;
 }
 
-void CombatEquipment_SaveGame(CombatEquipment* data, Writer* writer)
+void CombatEquipment_SaveGame(const CombatEquipment* data, Writer* writer)
 {
     uint32_t count = data ? data->ItemArray.count : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(writer, count);
@@ -637,6 +637,7 @@ void CombatEquipment_SaveGame(CombatEquipment* data, Writer* writer)
 
 // @f4 0x14103dc40
 namespace ns_CombatEquipment_LoadGame {
+class BGSLoadFormBuffer;
 struct CombatEquipment;
 struct Object2;
 struct Object3;
@@ -655,7 +656,7 @@ struct CombatEquipment
     unsigned char m24;
     uint8_t pad25[0x3];
     unsigned char m28;
-    void LoadGame(void* apArg2);
+    void LoadGame(BGSLoadFormBuffer* apArg2);
 };
 
 struct Object2
@@ -697,7 +698,7 @@ extern "C" void BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_Rem
 extern "C" void BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_SetSize(void*, int);
 extern "C" Object3* CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(void*);
 
-void CombatEquipment::LoadGame(void* apArg2)
+void CombatEquipment::LoadGame(BGSLoadFormBuffer* apArg2)
 {
     int count = BGSLoadGameBuffer_LoadVariableSizedValue(apArg2);
     BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_SetSize(this, count);
@@ -745,6 +746,8 @@ void CombatEquipment::LoadGame(void* apArg2)
 
 // @f4 0x14103dd60
 namespace ns_CombatEquippedItem_SaveGame {
+class BGSSaveFormBuffer;
+class CombatEquippedItem;
 void AITimeStamp_SaveGame(void*, void*);
 void CombatObjectT_Save_CombatFormObject(void*, void*);
 
@@ -757,6 +760,7 @@ void CombatEquippedItem_SaveGame(void* apArg1, void* apArg2)
 
 // @f4 0x14103dda0
 namespace ns_CombatEquippedItem_LoadGame {
+class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -804,10 +808,10 @@ struct CombatEquippedItem
 	NiPointer<NiRefObject> m_pointer;  // 00
 	AITimeStamp               fEquippedTimeStamp;   // 08
 
-	void CombatEquippedItem_LoadGame(void* a_source);
+	void CombatEquippedItem_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatEquippedItem::CombatEquippedItem_LoadGame(void* a_source)
+void CombatEquippedItem::CombatEquippedItem_LoadGame(BGSLoadFormBuffer* a_source)
 {
 	NiRefObject* object = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(a_source);
 	NiRefObject* old = m_pointer.m_object;
@@ -826,6 +830,7 @@ void CombatEquippedItem::CombatEquippedItem_LoadGame(void* a_source)
 
 // @f4 0x14103de00
 namespace ns_CombatInventoryItemDataMap_SaveGame {
+class BGSSaveFormBuffer;
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(void* self, uint32_t count);
 extern "C" void BSTScatterTableBase_ForEachImpl_lambda_e5e79c06(void* self, void* out);
 
@@ -1228,6 +1233,7 @@ uint64_t CombatInventory_GetEquipSlot(uint64_t self, uint64_t auiIndex)
 
 // @f4 0x14103e760
 namespace ns_CombatInventory_GetItem_BGSObjectInstance {
+class CombatInventory;
 extern "C" void CombatInventory_ForEachItem_lambda_559f23a0(void* a1, void* ctx);
 
 uint64_t CombatInventory_GetItem_BGSObjectInstance(void* self, void* arItem)
@@ -1414,6 +1420,7 @@ void CombatInventory::Equip(unsigned auiSlot, CombatInventoryItem *apItem) {
 
 // @f4 0x14103eb80
 namespace ns_CombatInventory_IsItemEquipped_CombatInventoryItem {
+class CombatInventoryItem;
 struct CombatInventory {
     uint8_t unk00[0x190];
     void** EquippedItemArray_pBuffer;
@@ -1421,7 +1428,7 @@ struct CombatInventory {
     uint32_t EquippedItemArray_iSize;
 };
 
-extern "C" bool CombatInventory_IsItemEquipped_CombatInventoryItem(CombatInventory* self, void* value)
+extern "C" bool CombatInventory_IsItemEquipped_CombatInventoryItem(const CombatInventory* self, CombatInventoryItem* value)
 {
     uint32_t count = self->EquippedItemArray_iSize;
     uint32_t idx = 0xFFFFFFFF;
@@ -1685,7 +1692,7 @@ bool CombatInventory_IsItemValid(ObjectA*,ObjectB*);
 bool CombatInventory_CheckMinimumRange(ObjectA*,ObjectB*);
 bool CombatInventory_IsItemEquipped_CombatInventoryItem(ObjectA*,ObjectB*);
 
-float CombatInventory_CalculateCurrentEquipmentScore(CombatInventory* target, CombatInventoryItem* source)
+float CombatInventory_CalculateCurrentEquipmentScore(const CombatInventory* target, CombatInventoryItem* source)
 {
     float result = real_bf800000;
 
@@ -1731,6 +1738,7 @@ done:
 
 // @f4 0x14103f160
 namespace ns_CombatInventory_CalculateCurrentMaximumRange {
+class CombatInventory;
 extern "C" void* CombatInventory_FindCurrentMaximumRangeItem(void* arg1, int32_t arg2);
 
 // src: reasoned name
@@ -1938,6 +1946,7 @@ bool CombatInventory::CheckSlot(const BGSEquipSlot* apSlot) const
 
 // @f4 0x14103fa30
 namespace ns_CombatInventory_CreateSlot {
+class CombatInventory;
 struct Result
 {
     uint32_t value;
@@ -10494,9 +10503,10 @@ __int64 CombatInventory_QCombatController(const __int64* value)
 
 // @f4 0x14104c3b0
 namespace ns_TESRace_QEquipSlotArray {
+class TESRace;
 // TESRace_QEquipSlotArray: returns address 0x5d8 into self.
 // src: reasoned â€” sub-object address via byte arithmetic (Q4).
-void* TESRace_QEquipSlotArray(void* self) { return (char*)self + 0x5d8; }
+void* TESRace_QEquipSlotArray(const TESRace* self) { return (char*)self + 0x5d8; }
 }   // namespace ns_TESRace_QEquipSlotArray
 
 // @f4 0x14104c3c0
@@ -10580,6 +10590,7 @@ bool WordAt1E8HasMaskBits(const uint16_t* fields, uint16_t mask) {
 
 // @f4 0x14104c410
 namespace ns_CombatInventoryItem_QID {
+class CombatInventoryItem;
 extern "C" void BGSObjectInstance_ctor(void* out, void* src);
 
 struct RefCounted {
@@ -11368,7 +11379,7 @@ struct CombatInventoryItemDataMap
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
-    void SetCount(void* apArg2, int apArg3);
+    void SetCount(void* apArg2, unsigned int apArg3);
 };
 
 struct Object2
@@ -11381,7 +11392,7 @@ unsigned char BSTScatterTableKernel_SetAt_BGSObjectInstance_NoOpPreviousValueFun
 void BSTScatterTableBase_Rehash_BGSObjectInstance_uint(Object2*);
 void BSCRC32_GenerateCRC(void*, void*, int, int);
 
-void CombatInventoryItemDataMap::SetCount(void* apArg2, int apArg3)
+void CombatInventoryItemDataMap::SetCount(void* apArg2, unsigned int apArg3)
 {
     int tmp;
     char tmp2;

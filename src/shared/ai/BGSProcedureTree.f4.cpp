@@ -64,6 +64,7 @@ BGSProcedureTreeBranch::~BGSProcedureTreeBranch() {
 
 // @f4 0x140706730
 namespace ns_BGSProcedureTreeOneChildExecState_LoadGame {
+class CustomActorPackageData;
 class BGSLoadGameBuffer;
 class IProcedureTreeExecState;
 
@@ -160,10 +161,10 @@ struct BGSProcedureTreeOneChildExecState
     uint8_t pad4[0x4];
     IProcedureTreeExecState* pChildState;
 
-    void BGSProcedureTreeOneChildExecState_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData);
+    void BGSProcedureTreeOneChildExecState_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);
 };
 
-void BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData)
+void BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_LoadGame(BGSLoadGameBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData)
 {
     BSFixedString string;
     BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, &string);
@@ -183,6 +184,7 @@ void BGSProcedureTreeOneChildExecState::BGSProcedureTreeOneChildExecState_LoadGa
 
 // @f4 0x140707660
 namespace ns_BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame {
+class CustomActorPackageData;
 // addr: 0x140707660
 // src: public symbol name, PC_PDB_2019 0x140707660
 // BGSProcedureTreeSimultaneousExecState::ChildInfo::LoadGame
@@ -286,11 +288,11 @@ struct ChildInfo
     unsigned int iIndex;                            // +0x00
     IProcedureTreeExecState* pExecState;  // +0x08
 
-    void BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData);
+    void BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);
 };
 
 // Restores the child index, then recreates the child state from its saved factory name and loads it.
-void ChildInfo::BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData)
+void ChildInfo::BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &iIndex, 4, 4);
     LocalBSFixedString string;

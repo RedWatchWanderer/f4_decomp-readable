@@ -38,15 +38,15 @@ struct MovementCorrection {
     uint32_t f8c;
 };
 
-extern "C" MovementCorrection* MovementCorrection_ctor_2(MovementCorrection* dst, MovementCorrection* src)
+extern "C" MovementCorrection* MovementCorrection_ctor_2(MovementCorrection* dst, const MovementCorrection& src)
 {
-    dst->f00 = src->f00;
-    dst->f7c = src->f7c;
-    dst->f80 = src->f80;
-    dst->f84 = src->f84;
-    dst->f88 = src->f88;
-    dst->f8c = src->f8c;
-    memcpy_s(&dst->f00 + 1, 0x78, &src->f00 + 1, 0x78);
+    dst->f00 = src.f00;
+    dst->f7c = src.f7c;
+    dst->f80 = src.f80;
+    dst->f84 = src.f84;
+    dst->f88 = src.f88;
+    dst->f8c = src.f8c;
+    memcpy_s(&dst->f00 + 1, 0x78, &src.f00 + 1, 0x78);
     return dst;
 }
 }   // namespace ns_MovementCorrection_ctor_2
@@ -308,7 +308,7 @@ struct BSPathingStreamRead
 
 struct MovementCorrection
 {
-    void Read(BSPathingStreamRead* arStream);
+    void Read(BSPathingStreamRead& arStream);
     int eCorrectionType; // +0x0
     uint8_t pad4[0x8];
     unsigned char mc; // +0xc
@@ -326,28 +326,28 @@ struct MovementCorrection
 
 
 // src: PC_PDB_2019 0x142537250
-void MovementCorrection::Read(BSPathingStreamRead* arStream)
+void MovementCorrection::Read(BSPathingStreamRead& arStream)
 {
     {
         int tmp;
-        arStream->vf4(&tmp);
+        arStream.vf4(&tmp);
         this->eCorrectionType = tmp;
     }
     void* cur = &this->mc;
     __int64 cur2 = 0xa;
     do
     {
-        arStream->vf1((uint8_t*)cur - 8);
-        arStream->vf1((uint8_t*)cur - 4);
-        arStream->vf1(cur);
+        arStream.vf1((uint8_t*)cur - 8);
+        arStream.vf1((uint8_t*)cur - 4);
+        arStream.vf1(cur);
         cur = (uint8_t*)cur + 0xc;
         cur2 = cur2 - 1;
     } while ((cur2) != 0);
-    arStream->vf1(&this->m7c);
-    arStream->vf1(&this->m80);
-    arStream->vf1(&this->m8c);
-    arStream->vf1(&this->m84);
-    arStream->vf1(&this->m88);
+    arStream.vf1(&this->m7c);
+    arStream.vf1(&this->m80);
+    arStream.vf1(&this->m8c);
+    arStream.vf1(&this->m84);
+    arStream.vf1(&this->m88);
 }
 }   // namespace ns_MovementCorrection_Read
 

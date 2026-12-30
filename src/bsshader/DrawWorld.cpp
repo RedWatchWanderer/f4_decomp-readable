@@ -99,6 +99,7 @@ bool NVHBAO_QEnabled()
 
 // @f4 0x14284d790
 namespace ns_DrawWorld_InitShadowSceneNode {
+class ShadowSceneNode;
 struct View {
     char pad00[0x558];
     void* target;  // 558
@@ -108,7 +109,7 @@ extern View* DrawWorld_spDraw1stPersonAccum;
 extern View* DrawWorld_spScreenSplatterAccum;
 
 // Points the three global views at the target.
-void DrawWorld_InitShadowSceneNode(void* target)
+void DrawWorld_InitShadowSceneNode(ShadowSceneNode* target)
 {
     DrawWorld_spDrawWorldAccum->target = target;
     DrawWorld_spDraw1stPersonAccum->target = target;
@@ -1982,17 +1983,19 @@ void DrawWorld_ImagespaceSAO()
 
 // @f4 0x142851760
 namespace ns_DrawWorld_DrawPointLight {
+class BSDFLightShader;
+class BSLight;
 struct BSRenderPass { uint8_t unknown0[0x48]; uint32_t f48; };
 void BSDFLightShader_SetupPointLightGeometryStencil(void* a, void* b);
 void BSBatchRenderer_Draw(BSRenderPass* c);
 void BSDFLightShader_SetupPointLightGeometry(void* a, void* b, uint32_t v, bool flag);
 // Swaps the pair into the target, applies the update, and releases it.
-void DrawWorld_DrawPointLight(void* a, void* b, BSRenderPass* c)
+void DrawWorld_DrawPointLight(BSLight* a, BSDFLightShader* b, BSRenderPass& c)
 {
     BSDFLightShader_SetupPointLightGeometryStencil(b, a);
-    BSBatchRenderer_Draw(c);
-    BSDFLightShader_SetupPointLightGeometry(b, a, c->f48, true);
-    BSBatchRenderer_Draw(c);
+    BSBatchRenderer_Draw(&c);
+    BSDFLightShader_SetupPointLightGeometry(b, a, c.f48, true);
+    BSBatchRenderer_Draw(&c);
 }
 }   // namespace ns_DrawWorld_DrawPointLight
 
@@ -3099,6 +3102,7 @@ void DrawWorld_Render_PostUI(void)
 
 // @f4 0x142857720
 namespace ns_DrawWorld_QWorldAccum {
+class BSShaderAccumulator;
 // A global singleton pointer.
 extern void* DrawWorld_spDrawWorldAccum;
 
@@ -3111,6 +3115,7 @@ void* DrawWorld_QWorldAccum()
 
 // @f4 0x142857730
 namespace ns_DrawWorld_Q1stPersonAccum {
+class BSShaderAccumulator;
 extern void* DrawWorld_spDraw1stPersonAccum;
 
 void* DrawWorld_Q1stPersonAccum()
@@ -3121,6 +3126,7 @@ void* DrawWorld_Q1stPersonAccum()
 
 // @f4 0x142857740
 namespace ns_DrawWorld_QGeometryListCullingProcess {
+class BSGeometryListCullingProcess;
 extern void* DrawWorld_pDrawWorldGeomListCullProc0;
 
 void* DrawWorld_QGeometryListCullingProcess()
@@ -3131,6 +3137,7 @@ void* DrawWorld_QGeometryListCullingProcess()
 
 // @f4 0x142857750
 namespace ns_DrawWorld_Q1stPersonCamera {
+class NiCamera;
 extern void* DrawWorld_sp1stPersonCamera;
 
 void* DrawWorld_Q1stPersonCamera()
@@ -3156,9 +3163,10 @@ void DrawWorld_Set1stPersonCameraLocation(const float* value)
 
 // @f4 0x142857790
 namespace ns_DrawWorld_SetSkyRoot {
+class BSMultiBoundNode;
 extern void* DrawWorld_pSkyRoot;
 
-void DrawWorld_SetSkyRoot(void* rcx)
+void DrawWorld_SetSkyRoot(BSMultiBoundNode* rcx)
 {
     DrawWorld_pSkyRoot = rcx;
 }
@@ -3166,9 +3174,10 @@ void DrawWorld_SetSkyRoot(void* rcx)
 
 // @f4 0x1428577a0
 namespace ns_DrawWorld_SetWeatherRoot {
+class NiNode;
 extern void* DrawWorld_pWeatherRoot;
 
-void DrawWorld_SetWeatherRoot(void* rcx)
+void DrawWorld_SetWeatherRoot(NiNode* rcx)
 {
     DrawWorld_pWeatherRoot = rcx;
 }
@@ -3176,9 +3185,10 @@ void DrawWorld_SetWeatherRoot(void* rcx)
 
 // @f4 0x1428577b0
 namespace ns_DrawWorld_SetSunQueryGeom {
+class BSTriShape;
 extern void* DrawWorld_pSunQueryGeom;
 
-void DrawWorld_SetSunQueryGeom(void* rcx)
+void DrawWorld_SetSunQueryGeom(BSTriShape* rcx)
 {
     DrawWorld_pSunQueryGeom = rcx;
 }
@@ -3202,9 +3212,10 @@ void DrawWorld_SetPathingDebugZBiasRoot(void* rcx)
 
 // @f4 0x1428577e0
 namespace ns_DrawWorld_Set1stPerson {
+class NiAVObject;
 extern void* DrawWorld_p1stPerson;
 
-void DrawWorld_Set1stPerson(void* rcx)
+void DrawWorld_Set1stPerson(NiAVObject* rcx)
 {
     DrawWorld_p1stPerson = rcx;
 }
@@ -3260,9 +3271,10 @@ void DrawWorld_SetScreenSplatterRoot(void* rcx)
 
 // @f4 0x142857850
 namespace ns_DrawWorld_SetCamera {
+class NiCamera;
 extern void* DrawWorld_pCamera;
 
-void DrawWorld_SetCamera(void* rcx)
+void DrawWorld_SetCamera(NiCamera* rcx)
 {
     DrawWorld_pCamera = rcx;
 }
@@ -3580,9 +3592,9 @@ namespace ns_DrawWorld_SetRainDistance {
 extern float DrawWorld_fRainDistance;
 
 // Stores the float in the global at 0x1467231d4.
-void DrawWorld_SetRainDistance(const float* value)
+void DrawWorld_SetRainDistance(const float& value)
 {
-    DrawWorld_fRainDistance = *value;
+    DrawWorld_fRainDistance = value;
 }
 }   // namespace ns_DrawWorld_SetRainDistance
 

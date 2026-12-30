@@ -245,7 +245,7 @@ struct QueuedAnimationObject
 extern unsigned char AnimationObject_vftable[];
 void SimpleAnimationGraphManagerHolder_ctor(void*, void*, void*, void*);
 
-void* AnimationObject_ctor_BSPointerHandle(AnimationObject* apArg1, Object2* apArg2, void* apArg3, Object3* apArg4)
+void* AnimationObject_ctor_BSPointerHandle(AnimationObject* apArg1, Object2* apArg2, TESObjectANIO* apArg3, Object3* apArg4)
 {
     SimpleAnimationGraphManagerHolder_ctor(apArg1, apArg2, apArg3, apArg4);
     apArg1->uiRefCount = 0;

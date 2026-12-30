@@ -86,6 +86,7 @@ bool BGSGrassManager_lambda_4b841932_operator_call(void* context, ManagedObject*
 
 // @f4 0x14018f870
 namespace ns_BGSQueuedGrassModelHandles_ctor {
+class QueuedFile;
 // BGSQueuedGrassModelHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2> (primary vtable at +0,
 // BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
 struct BGSQueuedGrassModelHandles {
@@ -111,7 +112,7 @@ void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(BGSQueuedGrassModelHan
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BGSQueuedGrassModelHandles (BSQueuedResourceCollection constructor inlined)
-BGSQueuedGrassModelHandles* ConstructBGSQueuedGrassModelHandles(BGSQueuedGrassModelHandles* handles, void* aePriority, void* apParent)
+BGSQueuedGrassModelHandles* ConstructBGSQueuedGrassModelHandles(BGSQueuedGrassModelHandles* handles, void* aePriority, QueuedFile* apParent)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, true);
     handles->vtable = BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
@@ -514,7 +515,7 @@ struct TESObjectCELL {
 
 class BGSGrassManager {
 public:
-    void BGSGrassManager_ShowCellGrass(TESObjectCELL* source, bool flag);
+    void BGSGrassManager_ShowCellGrass(TESObjectCELL& source, bool flag);
     bool Lookup(const Item* item, uint32_t hash, SlotTable**& binding);
 
     uint64_t unk00;
@@ -551,9 +552,9 @@ bool BGSGrassManager::Lookup(const Item* item, uint32_t hash, SlotTable**& bindi
     return ok;
 }
 
-void BGSGrassManager::BGSGrassManager_ShowCellGrass(TESObjectCELL* source, bool flag)
+void BGSGrassManager::BGSGrassManager_ShowCellGrass(TESObjectCELL& source, bool flag)
 {
-    ItemArray* array = ExtraDataList_GetGrassHandleArray(source->spExtraList, 0);
+    ItemArray* array = ExtraDataList_GetGrassHandleArray(source.spExtraList, 0);
     if (!array)
         return;
     for (uint32_t i = 0; i < array->size; ++i) {
@@ -579,12 +580,13 @@ void BGSGrassManager::BGSGrassManager_ShowCellGrass(TESObjectCELL* source, bool 
 
 // @f4 0x140191d20
 namespace ns_BGSGrassManager_SetEnabled {
+class BGSGrassManager;
 extern "C" uint8_t bDrawShaderGrass_uValue_str;
 extern "C" float fGrassMinStartFadeDistance_uValue_str;
 extern "C" float fGrassStartFadeDistance_uValue_str;
 extern "C" float real_3f000000;
 
-extern "C" void BGSGrassManager_SetEnabled(void* self, uint8_t flag)
+extern "C" void BGSGrassManager_SetEnabled(BGSGrassManager* self, bool flag)
 {
     if (flag != 0 && bDrawShaderGrass_uValue_str != 0) {
         float threshold = real_3f000000 + fGrassMinStartFadeDistance_uValue_str;

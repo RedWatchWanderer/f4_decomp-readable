@@ -958,6 +958,7 @@ void BSImagespaceShaderHUDGlassCopy::RestoreGeometry() {
 
 // @f4 0x1428d7660
 namespace ns_BSImagespaceShaderHUDGlassCopy_Render {
+class ImageSpaceEffectParam;
 struct BSTriShape;
 
 struct GeometryProvider
@@ -998,7 +999,7 @@ static inline RenderState* getRenderState(GlobalState* state)
 }
 
 // src: PC_PDB_2019 0x1428d7660
-void BSImagespaceShaderHUDGlassCopy_Render(Shader* self, void* apGeometry, void* formal)
+void BSImagespaceShaderHUDGlassCopy_Render(Shader* self, BSTriShape* apGeometry, ImageSpaceEffectParam* formal)
 {
     void* geometry = apGeometry;
     if (!geometry)

@@ -849,6 +849,7 @@ int32_t ProcessLists_ProcessEvent_Sink::ProcessLists_ProcessEvent(const int32_t*
 
 // @f4 0x140f04900
 namespace ns_ProcessLists_QueueLowMovementMessage {
+class ProcessLists;
 extern "C" uint32_t* Actor_GetActorHandle(void* arg, uint32_t* out);
 extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_Actor(void* queue);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_Actor(void* arg1, void* arg2);
@@ -859,7 +860,7 @@ extern "C" char MovementMessageQueue_Free_QueueA_0;
 extern "C" char MovementMessageQueue_Queued_QueueA_0;
 
 // ProcessLists_QueueLowMovementMessage: 117 bytes.
-extern "C" void ProcessLists_QueueLowMovementMessage(void* self, void* arActor)
+extern "C" void ProcessLists_QueueLowMovementMessage(ProcessLists* self, void* arActor)
 {
     (void)self;
     uint32_t value;
@@ -2334,9 +2335,10 @@ bool ProcessLists::IsInRandomDialogueActorList(const uint32_t& value)
 
 // @f4 0x140f070d0
 namespace ns_ProcessLists_EnableAI {
+class ProcessLists;
 void ProcessLists_TurnOffMovementinHigh();
 
-void ProcessLists_EnableAI(void *object, uint8_t value) {
+void ProcessLists_EnableAI(void *object, bool value) {
   *reinterpret_cast<uint8_t *>(static_cast<char *>(object) + 0x214) = value;
   if (value) {
     return;
@@ -2538,7 +2540,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatManager;
 extern uint64_t TESObjectREFR_pPlayerRefr;
 extern uint64_t pPlayer_2;
 
-void ProcessLists_StopCombatandAlarmonActor(uint64_t self, uint64_t apActor, uint8_t bNotAlarm)
+void ProcessLists_StopCombatandAlarmonActor(uint64_t self, uint64_t apActor, bool bNotAlarm)
 {
     if (!(apActor == 0)) {
         const uint64_t value271 = BSTSingletonSDMBase_pinstanceS_CombatManager;
@@ -3193,13 +3195,13 @@ struct Node
 class ProcessLists
 {
 public:
-    Crime* ProcessLists_GetCrimeinGlobalCrimeList(int32_t kind, int32_t key);
+    Crime* ProcessLists_GetCrimeinGlobalCrimeList(int32_t kind, unsigned int key);
 
     char pad00[0xc0];
     Node* lists[8];   // 0xc0
 };
 
-Crime* ProcessLists::ProcessLists_GetCrimeinGlobalCrimeList(int32_t kind, int32_t key)
+Crime* ProcessLists::ProcessLists_GetCrimeinGlobalCrimeList(int32_t kind, unsigned int key)
 {
     if ((uint32_t)kind <= 7)
     {
@@ -3901,6 +3903,7 @@ void ProcessLists_RemoveTempEffect()
 
 // @f4 0x140f0db00
 namespace ns_ProcessLists_RemoveParticleTempEffectsFor3D {
+class NiAVObject;
 extern "C" void BSTArray_ConditionalRemove_lambda_298eee52(void*, void**, int);
 
 struct LockGuard {
@@ -3915,7 +3918,7 @@ struct LockGuard {
     }
 };
 
-void ProcessLists_RemoveParticleTempEffectsFor3D(char* self, void* apFollow3D) {
+void ProcessLists_RemoveParticleTempEffectsFor3D(char* self, NiAVObject* apFollow3D) {
     LockGuard lock((BSSpinLock*)(self + 0x110));
     if (apFollow3D && ((fields::ProcessLists *)self)->GlobalTempEffectA_iSize) {
         void* p = &apFollow3D;
@@ -4601,6 +4604,7 @@ void ProcessLists_PrintActorsInDialog()
 
 // @f4 0x140f0f090
 namespace ns_ProcessLists_AlertGuardsToPlayerResistingArrest {
+class TESFaction;
 struct RefHolder
 {
     virtual void Dummy0();
@@ -4725,7 +4729,7 @@ struct ProcessLists
     uint32_t* begin() { return HighActorHandleArray_iSize == 0 ? 0 : HighActorHandleArray_pBuffer; }
     uint32_t* end() { return HighActorHandleArray_iSize == 0 ? 0 : HighActorHandleArray_pBuffer + HighActorHandleArray_iSize; }
 
-    void ProcessLists_AlertGuardsToPlayerResistingArrest(void* target);
+    void ProcessLists_AlertGuardsToPlayerResistingArrest(TESFaction* target);
 };
 
 extern void* pPlayer_2;
@@ -4735,7 +4739,7 @@ void* Actor_GetCrimeTrackingFaction(TESObjectREFR* refr) throw();
 int Actor_RequestDetectionLevel(TESObjectREFR* refr, void* player, int mode) throw();
 void Actor_StartCombat(TESObjectREFR* refr, void* player, int flag) throw();
 
-void ProcessLists::ProcessLists_AlertGuardsToPlayerResistingArrest(void* target)
+void ProcessLists::ProcessLists_AlertGuardsToPlayerResistingArrest(TESFaction* target)
 {
     Iter it(begin());
     uint32_t* last = end();
@@ -5212,6 +5216,7 @@ void ProcessLists::SaveTempEffects(BGSSaveGameBuffer* apSaveGameBuffer) throw()
 
 // @f4 0x140f107f0
 namespace ns_ProcessLists_GetActorsWithinRangeOfReference {
+class ProcessLists;
 // ProcessLists_GetActorsWithinRangeOfReference: releases the referenced objects held by an array wrapper,
 // then forwards the remaining state to ProcessLists_GetActorsWithinRangeOfPoint_GetActorsbyPtrFunctor.
 
@@ -5266,6 +5271,7 @@ void ProcessLists_GetActorsWithinRangeOfReference(void* pThis, char* apReference
 
 // @f4 0x140f108a0
 namespace ns_ProcessLists_GetActorsWithinRangeOfPointFilter_Actor {
+class ProcessLists;
 // ProcessLists_GetActorsWithinRangeOfPointFilter_Actor: empties a scrap array of counted reference pointers (each element destroyed, releasing its
 // reference; the buffer is kept) and hands it, together with the fifth argument, to ProcessLists_GetActorsWithinRangeOfPoint_GetActorsbyPtrFunctorFilter along with the
 // first three arguments. References keep their BSHandleRefObject part at +0x20 (CommonLibF4 TESObjectREFRs.h: the
@@ -5494,6 +5500,7 @@ void ProcessLists::GetActorsWithinRangeOfPoint(const NiPoint3& center, float rad
 
 // @f4 0x140f10af0
 namespace ns_ProcessLists_GetMovementState {
+class ProcessLists;
 
 struct Object
 {
@@ -5507,7 +5514,7 @@ struct Object
 
 Object* TESForm_GetFormByNumericID(uint32_t id) throw();
 
-void* ProcessLists_GetMovementState(void* self, uint32_t id)
+void* ProcessLists_GetMovementState(const ProcessLists* self, uint32_t id)
 {
 	void* result = 0;
 	Object* object = TESForm_GetFormByNumericID(id);
@@ -5525,6 +5532,7 @@ void* ProcessLists_GetMovementState(void* self, uint32_t id)
 
 // @f4 0x140f10b50
 namespace ns_ProcessLists_ForOneMovementController {
+class ProcessLists;
 struct Object;
 struct Object2;
 struct Object3;
@@ -5569,9 +5577,9 @@ struct Object5
 Object* TESForm_GetFormByNumericID(int, int, void*);
 Object2* Actor_QMovementControllerNPC(Object*);
 
-void ProcessLists_ForOneMovementController(void* apArg1, int apArg2, IMovementControllerFunctor* apArg3)
+void ProcessLists_ForOneMovementController(const ProcessLists* apArg1, unsigned int apArg2, IMovementControllerFunctor& apArg3)
 {
-    Object* result = (Object*)(TESForm_GetFormByNumericID(apArg2, apArg2, apArg3));
+    Object* result = (Object*)(TESForm_GetFormByNumericID(apArg2, apArg2, &apArg3));
     if (result != 0 && result->m1a == 0x41)
     {
         _InterlockedIncrement((long*)&result->m28);
@@ -5585,7 +5593,7 @@ void ProcessLists_ForOneMovementController(void* apArg1, int apArg2, IMovementCo
         }
         if (value4 != 0)
         {
-            apArg3->vf1(value4);
+            apArg3.vf1(value4);
             if (_InterlockedDecrement((long*)&value4->m8) == 0)
             {
                 value4->vf0(-1 + 2);
@@ -11493,7 +11501,7 @@ struct ChangeProcessLevelFunctor
 
 void BSTArrayBase_ctor(void*);
 
-ChangeProcessLevelFunctor* ChangeProcessLevelFunctor_ctor(ChangeProcessLevelFunctor* apThis, unsigned char auiArg1, unsigned char auiArg2)
+ChangeProcessLevelFunctor* ChangeProcessLevelFunctor_ctor(ChangeProcessLevelFunctor* apThis, bool auiArg1, bool auiArg2)
 {
 	apThis->ActorForTempchange_pScrapHeap = 0;
 	apThis->ActorForTempchange_pBuffer = 0;
@@ -11557,10 +11565,11 @@ char* LowListIndex_ctor_float(char* thisPtr, float aTimeout, float aHour, bool a
 
 // @f4 0x140f184d0
 namespace ns_LowListIndex_ctor_ProcessLists {
+class LowListIndex;
 extern long LowListIndex_Active;
 extern HANDLE LowListIndex_StartEvent;
 
-void* LowListIndex_ctor_ProcessLists(void* object)
+void* LowListIndex_ctor_ProcessLists(LowListIndex* object)
 {
     InterlockedIncrement(&LowListIndex_Active);
     WaitForSingleObjectEx(LowListIndex_StartEvent, 0xffffffff, FALSE);
@@ -13610,7 +13619,7 @@ extern "C" uint64_t LowListIndex_Timer;
 extern "C" uint64_t LowListIndex_Timer_iTargetTime;
 extern "C" uint8_t LowListIndex_bTimeout;
 
-extern "C" uint8_t LowListIndex_CheckTime(uint8_t flag)
+extern "C" uint8_t LowListIndex_CheckTime(bool flag)
 {
     if (flag) {
         int64_t delta = (int64_t)(BSPrecisionTimer_GetTimer() - LowListIndex_Timer);
@@ -14045,6 +14054,7 @@ void BSTArray_DestructItems_SyncQueueObj(RefObjectPtrArray* a_array, uint32_t a_
 
 // @f4 0x140f1abb0
 namespace ns_ProcessListMovementInterface_ForEachMovementController {
+class ProcessListMovementInterface;
 // The movement controller global.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
@@ -14063,7 +14073,7 @@ struct Adapter
 
 // Applies the movement controller adapter.
 // src: reasoned name
-void ProcessListMovementInterface_ForEachMovementController(void* self, void* arFunctor)
+void ProcessListMovementInterface_ForEachMovementController(const ProcessListMovementInterface* self, void* arFunctor)
 {
     Adapter adapter;
     adapter.m_pVtbl = MovementControllerAIAdapter_vftable;
@@ -14088,10 +14098,10 @@ namespace ns_Actor_ForceLastSeenTime {
 struct Actor {
     char m_pad[0x478];
     int iLastSeenTime;
-    void ForceLastSeenTime(int v);
+    void ForceLastSeenTime(unsigned int v);
 };
 
-void Actor::ForceLastSeenTime(int v) { iLastSeenTime = v; }
+void Actor::ForceLastSeenTime(unsigned int v) { iLastSeenTime = v; }
 }   // namespace ns_Actor_ForceLastSeenTime
 
 // @f4 0x140f1ac00
@@ -14158,6 +14168,7 @@ void* BSSimpleList_MuzzleFlash_GetItem(void* value)
 
 // @f4 0x140f1ac90
 namespace ns_ProcessListMovementInterface_GetMovementState {
+class ProcessListMovementInterface;
 
 struct Object
 {
@@ -14171,7 +14182,7 @@ struct Object
 
 Object* TESForm_GetFormByNumericID(uint32_t id) throw();
 
-void* ProcessListMovementInterface_GetMovementState(void* self, uint32_t id)
+void* ProcessListMovementInterface_GetMovementState(const ProcessListMovementInterface* self, uint32_t id)
 {
 	void* result = 0;
 	Object* object = TESForm_GetFormByNumericID(id);

@@ -163,27 +163,27 @@ uint32_t TryRemoveBehaviorGraphSwap(BShkbAnimationGraph* owner, BShkbAnimationGr
 
 struct BSBehaviorGraphSwapSingleton
 {
-    void BSBehaviorGraphSwapSingleton_ReleaseAllSubGraphs(BShkbAnimationGraph* owner);
+    void BSBehaviorGraphSwapSingleton_ReleaseAllSubGraphs(BShkbAnimationGraph& owner);
 };
 
-void BSBehaviorGraphSwapSingleton::BSBehaviorGraphSwapSingleton_ReleaseAllSubGraphs(BShkbAnimationGraph* owner)
+void BSBehaviorGraphSwapSingleton::BSBehaviorGraphSwapSingleton_ReleaseAllSubGraphs(BShkbAnimationGraph& owner)
 {
-    if (owner->pSwapData)
+    if (owner.pSwapData)
     {
-        AutoLock guard(owner->pSwapData->rInstanceDataLock);
-        for (uint32_t i = 0; i < owner->pSwapData->SubBehaviorA_iSize; )
+        AutoLock guard(owner.pSwapData->rInstanceDataLock);
+        for (uint32_t i = 0; i < owner.pSwapData->SubBehaviorA_iSize; )
         {
-            if (owner->pSwapData->SubBehaviorA_pBuffer[i].IsActive())
+            if (owner.pSwapData->SubBehaviorA_pBuffer[i].IsActive())
             {
-                for (uint32_t j = 1; j < owner->pSwapData->SubBehaviorA_pBuffer[i].pending; ++j)
-                    BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton->BSSubBehaviorGraphSingleton_RemoveSubGraph(&owner->pSwapData->SubBehaviorA_pBuffer[i]);
-                owner->pSwapData->SubBehaviorA_pBuffer[i].started = 1;
-                if (!(TryRemoveBehaviorGraphSwap(owner, owner->pSwapData, i) & 2))
+                for (uint32_t j = 1; j < owner.pSwapData->SubBehaviorA_pBuffer[i].pending; ++j)
+                    BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingleton->BSSubBehaviorGraphSingleton_RemoveSubGraph(&owner.pSwapData->SubBehaviorA_pBuffer[i]);
+                owner.pSwapData->SubBehaviorA_pBuffer[i].started = 1;
+                if (!(TryRemoveBehaviorGraphSwap(&owner, owner.pSwapData, i) & 2))
                     ++i;
             }
         }
     }
-    BShkbAnimationGraphSwapData* array = owner->pSwapData;
+    BShkbAnimationGraphSwapData* array = owner.pSwapData;
     if (array)
     {
         DestroyManagedArray(array);
@@ -191,7 +191,7 @@ void BSBehaviorGraphSwapSingleton::BSBehaviorGraphSwapSingleton_ReleaseAllSubGra
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(array, false);
     }
-    owner->pSwapData = 0;
+    owner.pSwapData = 0;
 }
 }   // namespace ns_BSBehaviorGraphSwapSingleton_ReleaseAllSubGraphs
 
@@ -345,6 +345,7 @@ bool BSBehaviorGraphSwapSingleton::PerformQueuedGlobalTransitionRelink(BShkbAnim
 
 // @f4 0x1416f42f0
 namespace ns_BSBehaviorGraphSwapSingleton_GetInternalEventID {
+class BSBehaviorGraphSwapSingleton;
 struct hkbBehaviorGraph
 {
     uint8_t m_auGap00[0x30];
@@ -363,11 +364,11 @@ struct T
 
 extern "C" void* BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(void* a1, void* a2, void* a3);
 
-int BSBehaviorGraphSwapSingleton_GetInternalEventID(void* self, void* arRootBehavior, hkbBehaviorGraph* arLocalTemplate, uint32_t aExternalID)
+int BSBehaviorGraphSwapSingleton_GetInternalEventID(BSBehaviorGraphSwapSingleton* self, void* arRootBehavior, hkbBehaviorGraph& arLocalTemplate, int aExternalID)
 {
-    if (arLocalTemplate->m_userData)
+    if (arLocalTemplate.m_userData)
     {
-        T* p = (T*)BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(self, arRootBehavior, arLocalTemplate);
+        T* p = (T*)BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(self, arRootBehavior, &arLocalTemplate);
         if (p)
             return p->V5(aExternalID);
     }
@@ -377,13 +378,14 @@ int BSBehaviorGraphSwapSingleton_GetInternalEventID(void* self, void* arRootBeha
 
 // @f4 0x1416f4bc0
 namespace ns_BSBehaviorGraphSwapSingleton_GetExternalEventIDImpl {
+class BSBehaviorGraphSwapSingleton;
 extern "C" void* BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper(void* self, uint32_t a2, uint32_t a3, uint32_t a4);
 
 // src: reasoned name
 typedef uint32_t (*VFunc)(void* self, uint32_t arg);
 
 // src: reasoned name
-uint32_t BSBehaviorGraphSwapSingleton_GetExternalEventIDImpl(void* self, uint32_t arRootBehavior, uint32_t arLocalTemplate, uint32_t aiInternalID)
+uint32_t BSBehaviorGraphSwapSingleton_GetExternalEventIDImpl(BSBehaviorGraphSwapSingleton* self, uint32_t arRootBehavior, uint32_t arLocalTemplate, int aiInternalID)
 {
     void* p = BSBehaviorGraphSwapSingleton_GetEventSymbolMapHelper((char*)self - 8, arRootBehavior, arLocalTemplate, aiInternalID);
     if (p)
@@ -7260,10 +7262,10 @@ public:
     uint8_t unknown000[0xf0];
     hkbSymbolIdMap* m_eventIdMap;
 public:
-    uint32_t getExternalEventId(uint32_t value);
+    uint32_t getExternalEventId(int value);
 };
 
-uint32_t hkbBehaviorGraph::getExternalEventId(uint32_t value)
+uint32_t hkbBehaviorGraph::getExternalEventId(int value)
 {
     hkbSymbolIdMap* target = m_eventIdMap;
     if (target == NULL)
@@ -7301,10 +7303,10 @@ struct hkbBehaviorGraph
 {
     uint8_t unknown000[0xf0];
     hkbSymbolIdMap* m_eventIdMap;
-    uint32_t getInternalEventId(uint32_t value);
+    uint32_t getInternalEventId(int value);
 };
 
-uint32_t hkbBehaviorGraph::getInternalEventId(uint32_t value)
+uint32_t hkbBehaviorGraph::getInternalEventId(int value)
 {
     hkbSymbolIdMap* node = m_eventIdMap;
     if (node == NULL)
@@ -7412,10 +7414,10 @@ class hkbGenerator;
 struct hkbBehaviorGraph {
     char m_pad_0x0[0xc0];
     hkbGenerator* m_rootGenerator;
-    void* getRootGenerator();
+    hkbGenerator* getRootGenerator();
 };
 
-void* hkbBehaviorGraph::getRootGenerator() { return m_rootGenerator; }
+hkbGenerator* hkbBehaviorGraph::getRootGenerator() { return m_rootGenerator; }
 }   // namespace ns_hkbBehaviorGraph_getRootGenerator
 
 // @f4 0x1416fc740
@@ -7538,10 +7540,10 @@ class hkbSymbolIdMap;
 struct hkbBehaviorGraph {
     char m_pad_0x0[0x100];
     hkbSymbolIdMap* m_variableIdMap;
-    void* getVariableIdMap();
+    hkbSymbolIdMap* getVariableIdMap();
 };
 
-void* hkbBehaviorGraph::getVariableIdMap() { return m_variableIdMap; }
+hkbSymbolIdMap* hkbBehaviorGraph::getVariableIdMap() { return m_variableIdMap; }
 }   // namespace ns_hkbBehaviorGraph_getVariableIdMap
 
 // @f4 0x1416fc7b0

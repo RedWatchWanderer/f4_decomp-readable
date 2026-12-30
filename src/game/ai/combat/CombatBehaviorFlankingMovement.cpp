@@ -191,6 +191,7 @@ bool CombatBehaviorFlankingMovement_lambda_4b841932_operator_call(void* context,
 
 // @f4 0x1411177c0
 namespace ns_CombatBehaviorContextFlankingMovement_SaveGame {
+class BGSSaveFormBuffer;
 struct CombatTargetLocation; // src: PDB 1.10.155
 
 // src: PDB 1.10.155
@@ -198,14 +199,14 @@ struct CombatBehaviorContextFlankingMovement
 {
     CombatTargetLocation* spTargetLocation; // NiPointer
 
-    void SaveGame(void* apSaveGameBuffer);
+    void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
 extern void CombatStaticBlackboard_SaveGame_CombatBehaviorContextFlankingMovement(CombatBehaviorContextFlankingMovement* apThis, void* apSaveGameBuffer);
 extern void CombatObjectT_Save_CombatObject(void* apSaveGameBuffer, unsigned __int64 auiTarget);
 
 // src: PDB 1.10.155
-void CombatBehaviorContextFlankingMovement::SaveGame(void* apSaveGameBuffer)
+void CombatBehaviorContextFlankingMovement::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextFlankingMovement(this, apSaveGameBuffer);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, (unsigned __int64)this->spTargetLocation);
@@ -242,6 +243,7 @@ void CombatBehaviorContextFlankingMovement::CombatBehaviorContextFlankingMovemen
 
 // @f4 0x141118140
 namespace ns_CombatBehaviorFlank_SaveGame {
+class BGSSaveFormBuffer;
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* value);
 
 class CombatPath;
@@ -255,7 +257,7 @@ struct CombatBehaviorFlank {
     CombatTargetLocationSearchResult* spTargetLocationSearchResult;
 };
 
-extern "C" void CombatBehaviorFlank_SaveGame(CombatBehaviorFlank* self, void* out)
+extern "C" void CombatBehaviorFlank_SaveGame(const CombatBehaviorFlank* self, BGSSaveFormBuffer* out)
 {
     CombatObjectT_Save_CombatObject(out, self->spPath);
     CombatObjectT_Save_CombatObject(out, self->spAimController);
@@ -266,6 +268,7 @@ extern "C" void CombatBehaviorFlank_SaveGame(CombatBehaviorFlank* self, void* ou
 
 // @f4 0x141118190
 namespace ns_CombatBehaviorFlank_LoadGame {
+class BGSLoadFormBuffer;
 inline long AtomicDecrement(volatile long* value)
 {
     long count = _InterlockedDecrement(value);
@@ -289,10 +292,10 @@ public:
     RefObj* spAimController;              // 0x08
     RefObj* spTargetLocationSearch;       // 0x10
     RefObj* spTargetLocationSearchResult; // 0x18
-    void LoadGame(void* apLoadGameBuffer);
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
-void CombatBehaviorFlank::LoadGame(void* apLoadGameBuffer)
+void CombatBehaviorFlank::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     RefObj* n = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
     RefObj* old = spPath;
@@ -353,6 +356,7 @@ void CollectValues(CollectSource* self, Collector* collector)
 
 // @f4 0x141118b20
 namespace ns_CombatBehaviorChase_LoadGame {
+class BGSLoadFormBuffer;
 extern "C" void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* self);
 
 class CombatPath;
@@ -384,7 +388,7 @@ static inline void Assign(void** slot, void* value)
     }
 }
 
-extern "C" void CombatBehaviorChase_LoadGame(CombatBehaviorChase* self, void* arg)
+extern "C" void CombatBehaviorChase_LoadGame(CombatBehaviorChase* self, BGSLoadFormBuffer* arg)
 {
     void* r = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(arg);
     Assign(&self->spPath, r);
@@ -546,6 +550,8 @@ void CombatBehaviorFlankDistant::Update()
 
 // @f4 0x141119730
 namespace ns_CombatBehaviorFlankDistant_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorFlankDistant;
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* value);
 
 extern "C" void CombatBehaviorFlankDistant_SaveGame(void* self, void* out)
@@ -559,6 +565,7 @@ extern "C" void CombatBehaviorFlankDistant_SaveGame(void* self, void* out)
 
 // @f4 0x141119770
 namespace ns_CombatBehaviorFlankDistant_LoadGame {
+class BGSLoadFormBuffer;
 // Points both slots of the holder at the object the callee resolves from the source, keeping each
 // slot's reference count in step with the pointer it holds.
 
@@ -571,12 +578,12 @@ struct RefCountedObject {
 struct CombatBehaviorFlankDistant {
     RefCountedObject* spPath;               // 0x0
     RefCountedObject* spAimController;              // 0x8
-    void LoadGame(void* source);
+    void LoadGame(BGSLoadFormBuffer* source);
 };
 
 RefCountedObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 
-void CombatBehaviorFlankDistant::LoadGame(void* source)
+void CombatBehaviorFlankDistant::LoadGame(BGSLoadFormBuffer* source)
 {
     RefCountedObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
     RefCountedObject* previous = spPath;
@@ -1436,7 +1443,7 @@ struct CombatNavmeshSearchNode
     float Location_y;                // 0x14
 };
 
-uint32_t CombatPathingSearchPolicyFlank_GetNodeKey(CombatPathingSearchPolicyFlank* context, const CombatNavmeshSearchNode* pos)
+uint32_t CombatPathingSearchPolicyFlank_GetNodeKey(CombatPathingSearchPolicyFlank* context, const CombatNavmeshSearchNode& pos)
 {
     Inner* inner = context->pSearch->pLastSearchedNode;
     uint32_t low;
@@ -1449,8 +1456,8 @@ uint32_t CombatPathingSearchPolicyFlank_GetNodeKey(CombatPathingSearchPolicyFlan
     }
     else
         low = context->spSearchData->uiDirection;
-    int y = (int)pos->Location_y;
-    int x = (int)pos->Location_x;
+    int y = (int)pos.Location_y;
+    int x = (int)pos.Location_x;
     return ((uint32_t)(x << 18) & 0xfffc0000) | (((uint32_t)y & 0x3fff) << 4) | low;
 }
 }   // namespace ns_CombatPathingSearchPolicyFlank_GetNodeKey
@@ -1660,6 +1667,7 @@ void CombatPathingSearchPolicyFlank::SaveGame(unsigned __int64 auiArg1)
 
 // @f4 0x14111c7b0
 namespace ns_CombatPathingSearchPolicyFlank_LoadGame {
+class BGSLoadGameBuffer;
 class RefObject {
 public:
     virtual void Unknown();
@@ -1700,13 +1708,13 @@ struct CombatPathingSearchPolicyFlank {
     uint64_t field10;
     RefPointer spSearchData;
     RefPointer spTargetLocationSearch;
-    void CombatPathingSearchPolicyFlank_LoadGame(void* source);
+    void CombatPathingSearchPolicyFlank_LoadGame(BGSLoadGameBuffer* source);
 };
 
 void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyFlank* holder, void* source);
 RefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 
-void CombatPathingSearchPolicyFlank::CombatPathingSearchPolicyFlank_LoadGame(void* source)
+void CombatPathingSearchPolicyFlank::CombatPathingSearchPolicyFlank_LoadGame(BGSLoadGameBuffer* source)
 {
     CombatPathingSearchPolicyStandard_LoadGame(this, source);
     spTargetLocationSearch = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
@@ -1863,6 +1871,7 @@ void CombatPathingGoalPolicyFlankDistant::CombatPathingGoalPolicyFlankDistant_Lo
 
 // @f4 0x14111cb10
 namespace ns_CombatPathingGoalPolicyDistract_LoadGame {
+class BGSLoadGameBuffer;
 extern "C" void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* self);
 
 
@@ -1875,7 +1884,7 @@ struct CombatPathingGoalPolicyDistract {
     RefCounted* spSearchData;
 };
 
-extern "C" void CombatPathingGoalPolicyDistract_LoadGame(CombatPathingGoalPolicyDistract* self, void* arg)
+extern "C" void CombatPathingGoalPolicyDistract_LoadGame(CombatPathingGoalPolicyDistract* self, BGSLoadGameBuffer* arg)
 {
     RefCounted* newPtr = static_cast<RefCounted*>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(arg));
     RefCounted* oldPtr = self->spSearchData;
@@ -12267,20 +12276,20 @@ struct CombatPathingSearchPolicyFlank {
 
 void BSTScatterTableBase_ctor_BSTTuple_uchar(void* sub, uint32_t n);
 
-CombatPathingSearchPolicyFlank* CombatPathingSearchPolicyFlank_ctor(CombatPathingSearchPolicyFlank* self, const CombatPathingSearchPolicyFlank* other) {
-    self->a = other->a;
-    self->b = other->b;
-    self->c = other->c;
-    self->spSearchData = other->spSearchData;
-    Ref* p = other->spSearchData;
+CombatPathingSearchPolicyFlank* CombatPathingSearchPolicyFlank_ctor(CombatPathingSearchPolicyFlank* self, const CombatPathingSearchPolicyFlank& other) {
+    self->a = other.a;
+    self->b = other.b;
+    self->c = other.c;
+    self->spSearchData = other.spSearchData;
+    Ref* p = other.spSearchData;
     if (p)
         _InterlockedIncrement(&p->refCount);
     self->spSearchData = p;
-    self->spTargetLocationSearch = other->spTargetLocationSearch;
-    Ref* q = other->spTargetLocationSearch;
+    self->spTargetLocationSearch = other.spTargetLocationSearch;
+    Ref* q = other.spTargetLocationSearch;
     if (q)
         _InterlockedIncrement(&q->refCount);
-    SrcTable* src = (SrcTable*)&other->src;
+    SrcTable* src = (SrcTable*)&other.src;
     uint64_t* dst = &self->table;
     self->spTargetLocationSearch = q;
     BSTScatterTableBase_ctor_BSTTuple_uchar(dst + 1, src->count - src->free);

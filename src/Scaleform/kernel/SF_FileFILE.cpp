@@ -24,7 +24,7 @@ struct Vol_0_uint32_t
     uint32_t volatile f;
 };
 
-uint64_t Scaleform_FILEFile_ctor(uint64_t self, uint64_t pfile, uint64_t pfileName, uint32_t closeFd)
+uint64_t Scaleform_FILEFile_ctor(uint64_t self, uint64_t pfile, uint64_t pfileName, int closeFd)
 {
     uint32_t v0;
     *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x10) - 0x10) = (uint64_t)Scaleform_RefCountImplCore_vftable;

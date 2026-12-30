@@ -365,7 +365,7 @@ struct hkMemoryTrackStreamReader
 
 extern unsigned char hkMemoryTrackStreamReader_vftable[];
 
-hkMemoryTrackStreamReader* hkMemoryTrackStreamReader_ctor(hkMemoryTrackStreamReader* apArg1, void* apArg2, int apArg3, unsigned char apArg4)
+hkMemoryTrackStreamReader* hkMemoryTrackStreamReader_ctor(hkMemoryTrackStreamReader* apArg1, void* apArg2, int apArg3, bool apArg4)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m_memType = apArg3;

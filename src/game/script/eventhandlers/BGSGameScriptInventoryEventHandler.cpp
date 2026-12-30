@@ -796,12 +796,12 @@ struct InventoryFilter
     FilterEntry* sentinel;
     uint8_t unk28[8];
     FilterEntry* table;
-    void RemoveFilter(TESForm* form);
+    void RemoveFilter(const TESForm* form);
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t value, uint32_t seed);
 
-void InventoryFilter::RemoveFilter(TESForm* form)
+void InventoryFilter::RemoveFilter(const TESForm* form)
 {
     uint32_t crc;
     if (form != 0) {
@@ -1106,16 +1106,16 @@ public:
 
 int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_Internal_InventoryFilter_SaveEmpty(BSStorage* object)
+bool GameScript_Internal_InventoryFilter_SaveEmpty(BSStorage& object)
 {
     int value = 0;
-    if (object->UseStreamBuffer == 0 || object->upStreamBuffer == 0)
-        return object->Write(4, &value) == 0;
+    if (object.UseStreamBuffer == 0 || object.upStreamBuffer == 0)
+        return object.Write(4, &value) == 0;
 
-    int result = BSStorage_PrepareStreamBuffer(object, 4);
+    int result = BSStorage_PrepareStreamBuffer(&object, 4);
     if (result == 0)
     {
-        StreamBuffer* buffer = object->upStreamBuffer;
+        StreamBuffer* buffer = object.upStreamBuffer;
         *buffer->writePointer = value;
         ++buffer->writePointer;
     }

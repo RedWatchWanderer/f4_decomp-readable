@@ -285,7 +285,7 @@ struct ModelReferenceEffect {
     NiAVObject* spArtObject3D;
 };
 
-void* ModelReferenceEffect_Get3D(ModelReferenceEffect* self) { return self->spArtObject3D; }
+NiAVObject* ModelReferenceEffect_Get3D(const ModelReferenceEffect* self) { return self->spArtObject3D; }
 }   // namespace ns_ModelReferenceEffect_Get3D
 
 // @f4 0x140c74c00
@@ -1665,6 +1665,7 @@ void ModelReferenceEffect::ModelReferenceEffect_SwitchFirstThirdPerson()
 
 // @f4 0x140c76270
 namespace ns_ModelReferenceEffect_PostChangeAnimationManager {
+class ModelReferenceEffect;
 // src: modding community (NiRefObject-style reference count at +8; slot 0 the scalar deleting destructor)
 class ModelReferenceNode {
 public:
@@ -1706,7 +1707,7 @@ void BSAnimationGraphManager_RemoveDependentManager(ModelReferenceNode* node, vo
 
 // src: RTTI (slot 13 of ModelReferenceEffect's vtable for its base at +0x48); the function's name is not known. Gets
 // the model's node and applies each value that is set to it.
-void ModelReferenceEffect_PostChangeAnimationManager(void* base, void** first, void** second)
+void ModelReferenceEffect_PostChangeAnimationManager(ModelReferenceEffect* base, void** first, void** second)
 {
     ModelReferenceNodePointer node;
     node.object = 0;

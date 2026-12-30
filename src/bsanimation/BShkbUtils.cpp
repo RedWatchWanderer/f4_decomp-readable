@@ -521,22 +521,22 @@ void BSiStateTaggingUtils_TagStateMachinesForiState(Expression* expression);
 void BShkbUtils_GraphInspection(Params* params, Expression* expression, Functor* functor);
 void hkbCharacter_dtor(Expression* expression);
 
-void BShkbUtils_LinkSubBehavior(hkbBehaviorGraph* state, void* source, bool value)
+void BShkbUtils_LinkSubBehavior(hkbBehaviorGraph& state, void* source, unsigned char value)
 {
     Params params;
     Expression first;
     Expression second;
 
-    state->m_isLinked = true;
-    BShkbUtils_LinkSubBehaviorSymbols(state);
-    LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(state, source, 1, value, 1);
+    state.m_isLinked = true;
+    BShkbUtils_LinkSubBehaviorSymbols(&state);
+    LinkBehaviorReferencesInternal_BSTSmallArrayHeapAllocator_8(&state, source, 1, value, 1);
 
     hkbCharacter_ctor(&second);
-    hkbCharacter_setBehavior(&second, state);
+    hkbCharacter_setBehavior(&second, &state);
     BSiStateTaggingUtils_TagStateMachinesForiState(&second);
 
     hkbCharacter_ctor(&first);
-    hkbCharacter_setBehavior(&first, state);
+    hkbCharacter_setBehavior(&first, &state);
 
     if (first.unk80 != 0)
     {
@@ -1033,16 +1033,16 @@ struct ClipParams
 extern void* ClipAddingFunctor_vftable[];
 extern bool BShkbUtils_GraphInspection(ClipParams* params, hkbCharacter* object, ClipAddingFunctor* functor);
 
-bool BShkbUtils_GetActiveClips(hkbCharacter* object, float value, void* data)
+bool BShkbUtils_GetActiveClips(hkbCharacter& object, float value, void* data)
 {
-    if (object->m_behaviorGraph)
+    if (object.m_behaviorGraph)
     {
         ClipAddingFunctor functor = { ClipAddingFunctor_vftable, data };
         ClipParams params;
         params.value = value;
         *reinterpret_cast<uint64_t*>(&params.first) = 0x10001;
         params.flag = false;
-        return BShkbUtils_GraphInspection(&params, object, &functor);
+        return BShkbUtils_GraphInspection(&params, &object, &functor);
     }
     return false;
 }
@@ -1140,6 +1140,7 @@ uint32_t BShkbUtils_RetrieveBindingFromContainer(void* apArg1, Object* apArg2)
 
 // @f4 0x141705c30
 namespace ns_BShkbUtils_GraphTraverser_ctor {
+class hkbNode;
 extern "C" void BSTObjectArenaScrapAllocBase_ctor(void* self);
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void* self, uint32_t size);
 extern "C" void* BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_Reserve(void* self);
@@ -1163,7 +1164,7 @@ struct GraphTraverser {
     uint32_t unk60;
 };
 
-extern "C" GraphTraverser* BShkbUtils_GraphTraverser_ctor(GraphTraverser* self, uint32_t aFlags, void* apFirst)
+extern "C" GraphTraverser* BShkbUtils_GraphTraverser_ctor(GraphTraverser* self, int aFlags, hkbNode* apFirst)
 {
     BSTObjectArenaScrapAllocBase_ctor(self);
     self->unk08 = nullptr;
@@ -1277,7 +1278,7 @@ void hkbBehaviorGraph_setStateOfStateMachine(ScriptRuntime* runtime, ScriptStack
                    uint32_t instruction, hkbContext* invocation,
                    bool allowCallbacks, bool allowTasks, bool resume);
 
-void BShkbUtils_SetStateOfStateMachine(hkbContext* invocation, ScriptFrame* frame, uint32_t instruction)
+void BShkbUtils_SetStateOfStateMachine(hkbContext* invocation, ScriptFrame* frame, int instruction)
 {
     ScriptRuntime* runtime = invocation->runtime;
     ScriptStack* stack = invocation->stack;
@@ -5053,9 +5054,9 @@ struct WeightedClipData
 
 void BSFixedString_ctor_char(void*, void*);
 
-void* AnimationGraphData_WeightedClipData_ctor_SubgraphIdentifier(WeightedClipData* apArg1, SubgraphIdentifier* apArg2, void* apArg3, void* apArg4, float apArg5, float apArg6, float apArg7, float apArg8, unsigned char apArg9, unsigned char apArg10, unsigned char apArg11)
+void* AnimationGraphData_WeightedClipData_ctor_SubgraphIdentifier(WeightedClipData* apArg1, const SubgraphIdentifier& apArg2, void* apArg3, void* apArg4, float apArg5, float apArg6, float apArg7, float apArg8, bool apArg9, bool apArg10, bool apArg11)
 {
-    apArg1->ulIdentifier = apArg2->m0;
+    apArg1->ulIdentifier = apArg2.m0;
     BSFixedString_ctor_char(&apArg1->m8, apArg3);
     BSFixedString_ctor_char(&apArg1->m10, apArg4);
     apArg1->fPlaybackSpeed = apArg5;
@@ -5117,12 +5118,12 @@ struct hkbEventProperty
 };
 
 // src: reasoned name — copies the value and its reference.
-hkbEventProperty* hkbEventProperty_ctor_BShkbUtils(hkbEventProperty* self, const hkbEventProperty* rhs)
+hkbEventProperty* hkbEventProperty_ctor_BShkbUtils(hkbEventProperty* self, const hkbEventProperty& rhs)
 {
-    self->m_id = rhs->m_id;
+    self->m_id = rhs.m_id;
     self->m_payload = NULL;
 
-    hkbEventPayload* object = rhs->m_payload;
+    hkbEventPayload* object = rhs.m_payload;
     if (object && object->m_uFlags)
         AddRef(object);
 
@@ -5181,7 +5182,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbEventProperty_ctor_int(hkbEventProperty* apArg1, int apArg2, void* apArg3)
+void* hkbEventProperty_ctor_int(hkbEventProperty* apArg1, int apArg2, hkbEventPayload* apArg3)
 {
     apArg1->m_id = apArg2;
     apArg1->m_payload = 0;
@@ -7985,6 +7986,7 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 
 // @f4 0x14170e570
 namespace ns_BShkbHkxDB_ProjectDBData_QhkbProjectData {
+class hkbProjectData;
 struct ProjectDBData {
     char m_pad_0x0[0x150];
     void* phkbProjectData;

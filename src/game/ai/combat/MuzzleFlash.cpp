@@ -270,6 +270,7 @@ void MuzzleFlash::Init(unsigned __int64 auiArg1)
 
 // @f4 0x140fc7320
 namespace ns_MuzzleFlash_Update {
+class TESObjectREFR;
 struct MuzzleFlash;
 struct NiAVObject;
 struct Object3;
@@ -361,7 +362,7 @@ void MuzzleFlash_Position3D(MuzzleFlash*, void*, unsigned char);
 void MuzzleFlash_UpdateLight(MuzzleFlash*, int);
 unsigned char PlayerCamera_QCameraEquals(void*, int);
 
-void MuzzleFlash_Update(MuzzleFlash* apArg1, float apArg2, void* apArg3)
+void MuzzleFlash_Update(MuzzleFlash* apArg1, float apArg2, TESObjectREFR* apArg3)
 {
     if (apArg1->spAVObject == 0)
     {

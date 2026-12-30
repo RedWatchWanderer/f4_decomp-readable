@@ -260,10 +260,10 @@ struct hkAabb
     __m128 unknown010;
 };
 
-bool NVFlex_isEmpty_hkAabb(const hkAabb* object)
+bool NVFlex_isEmpty_hkAabb(const hkAabb& object)
 {
-    __m128 second = object->unknown010;
-    __m128 first = object->unknown000;
+    __m128 second = object.unknown010;
+    __m128 first = object.unknown000;
     return _mm_ucomilt_ss(_mm_shuffle_ps(second, second, 0), _mm_shuffle_ps(first, first, 0))
         || _mm_ucomilt_ss(_mm_shuffle_ps(second, second, 0x55), _mm_shuffle_ps(first, first, 0x55))
         || _mm_ucomilt_ss(_mm_shuffle_ps(second, second, 0xaa), _mm_shuffle_ps(first, first, 0xaa));
@@ -282,11 +282,11 @@ struct hkAabb16 {
     uint16_t maxZ;
 };
 
-int NVFlex_printInt(const hkAabb16* box)
+int NVFlex_printInt(const hkAabb16& box)
 {
     return printf("[(%i, %i, %i), (%i, %i, %i)]",
-                  box->minX, box->minY, box->minZ,
-                  box->maxX, box->maxY, box->maxZ);
+                  box.minX, box.minY, box.minZ,
+                  box.maxX, box.maxY, box.maxZ);
 }
 }   // namespace ns_NVFlex_printInt
 
@@ -2783,7 +2783,7 @@ struct hknpShapeCollector {
     int32_t m_shapeTagPath_m_size;
     uint8_t unk184[0x28c];
     uint16_t entries[1];
-    void reset(const hkTransformf* source, int count);
+    void reset(const hkTransformf& source, int count);
 };
 
 extern __m128 g_vectorfConstants_3_m128_f32_0;
@@ -2793,7 +2793,7 @@ extern uint8_t g_vectorfConstants_29_m128_f32_0;
 
 bool hkMatrix3f_isApproximatelyEqualSimd(const hkTransformf* source, const uint8_t* param, hkSimdFloat32* local);
 
-void hknpShapeCollector::reset(const hkTransformf* source, int count)
+void hknpShapeCollector::reset(const hkTransformf& source, int count)
 {
     m_shapeOut = 0;
     (&m_parentShape)[0] = 0;
@@ -2803,10 +2803,10 @@ void hknpShapeCollector::reset(const hkTransformf* source, int count)
     hkSimdFloat32 local;
     hkSimdFloat32* localArg = &local;
 
-    unk00 = source->unk00;
-    unk10 = source->unk10;
-    unk20 = source->unk20;
-    __m128 last = source->unk30;
+    unk00 = source.unk00;
+    unk10 = source.unk10;
+    unk20 = source.unk20;
+    __m128 last = source.unk30;
     const uint8_t* param = &g_vectorfConstants_29_m128_f32_0;
     unk30 = last;
     __m128 vec4 = g_vectorfConstants_3_m128_f32_0;
@@ -2817,10 +2817,10 @@ void hknpShapeCollector::reset(const hkTransformf* source, int count)
     __m128 localValue = g_vectorfConstants_35_m128_f32_0;
     local.value = localValue;
 
-    if (hkMatrix3f_isApproximatelyEqualSimd(source, param, localArg))
+    if (hkMatrix3f_isApproximatelyEqualSimd(&source, param, localArg))
     {
         m_flags |= 4;
-        __m128 diff = _mm_sub_ps(source->unk30, g_vectorfConstants_2_m128_f32_0);
+        __m128 diff = _mm_sub_ps(source.unk30, g_vectorfConstants_2_m128_f32_0);
         __m128 absdiff = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(diff), 1), 1));
         __m128 mask = _mm_cmple_ps(absdiff, g_vectorfConstants_35_m128_f32_0);
         if ((_mm_movemask_ps(mask) & 7) == 7)

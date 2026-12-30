@@ -1989,7 +1989,7 @@ namespace ns_saveToTGA {
 extern "C" void hkString_memSet(void* buffer, uint32_t value, uint32_t size);
 extern "C" void hkOstream_write(void* destination, void* source, uint32_t count);
 
-bool saveToTGA(void* output, void* state, uint32_t width, uint32_t height)
+bool saveToTGA(void* output, void* state, int width, int height)
 {
     char header[0x12];
     hkString_memSet(header, 0, 0x12);
@@ -2070,7 +2070,7 @@ static void clearAndDeallocate(hkMemoryAllocator& alloc, PtrArray& arr)
 extern "C" void outputStatsForFrame(Node* node, float absoluteFrameStartTimes, float ratio,
                               int count, void* outNodes, int mode);
 
-void* getNodeSampledAtTick(hkMonitorStreamFrameInfo* info, int frameIndex, int tick,
+void* getNodeSampledAtTick(hkMonitorStreamFrameInfo& info, int frameIndex, int tick,
                            NodeArray* nodes, int maxX, float frameTime,
                            float absoluteFrameStartTimes)
 {
@@ -2084,7 +2084,7 @@ void* getNodeSampledAtTick(hkMonitorStreamFrameInfo* info, int frameIndex, int t
     if (nodes->m_data[frameIndex]->m_sampleCount > 0)
     {
         timerNodesAtTicks.m_size = 0;
-        int mode = (info->m_absoluteTimeCounter == 0) ? info->m_indexOfTimer0 : info->m_indexOfTimer1;
+        int mode = (info.m_absoluteTimeCounter == 0) ? info.m_indexOfTimer0 : info.m_indexOfTimer1;
         outputStatsForFrame(nodes->m_data[frameIndex], absoluteFrameStartTimes, ratio, maxX,
                       &timerNodesAtTicks, mode);
         if (tick < timerNodesAtTicks.m_size)
@@ -2645,7 +2645,7 @@ struct ColorPair
 
 void hkStringPtr_ctor_char(void*, void*, int);
 
-void* hkMonitorStreamColorTable_ColorPair_ctor_char(ColorPair* apArg1, void* apArg2, int apArg3)
+void* hkMonitorStreamColorTable_ColorPair_ctor_char(ColorPair* apArg1, void* apArg2, unsigned int apArg3)
 {
     hkStringPtr_ctor_char(apArg1, apArg2, apArg3);
     apArg1->m_color = apArg3;

@@ -45,7 +45,8 @@ void BGSNativeTerminalForm_InitializeDataComponent(__int64 self)
 
 // @f4 0x140054500
 namespace ns_BGSNativeTerminalForm_ClearDataComponent {
-void BGSNativeTerminalForm_ClearDataComponent(void* rcx)
+class BGSNativeTerminalForm;
+void BGSNativeTerminalForm_ClearDataComponent(BGSNativeTerminalForm* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }

@@ -3697,11 +3697,11 @@ struct TextMeshProvider
     void* target;
     RenderResources* resources;
 
-    void Scaleform_Render_TextMeshProvider_addBackground(TmpTextStorage* queue, uint32_t layer, uint32_t flags, const ScreenRectangle* bounds);
+    void Scaleform_Render_TextMeshProvider_addBackground(TmpTextStorage* queue, unsigned long layer, unsigned long flags, const ScreenRectangle* bounds);
 };
 
 // Appends a command for the default resource (referenced once more) covering the given bounds.
-void TextMeshProvider::Scaleform_Render_TextMeshProvider_addBackground(TmpTextStorage* queue, uint32_t layer, uint32_t flags, const ScreenRectangle* bounds)
+void TextMeshProvider::Scaleform_Render_TextMeshProvider_addBackground(TmpTextStorage* queue, unsigned long layer, unsigned long flags, const ScreenRectangle* bounds)
 {
     TmpTextMeshEntry command;
     memset(&command.operation, 0, sizeof(command.operation));
@@ -3796,7 +3796,7 @@ static __forceinline void Help_1(TmpTextMeshEntry& record, TmpTextStorage*& cont
 }
 
 // src: PC_PDB_2019 0x14246d880
-void Scaleform_Render_TextMeshProvider_addCursor(TextMeshProvider* manager, TmpTextStorage* container, uint32_t value, Position* position)
+void Scaleform_Render_TextMeshProvider_addCursor(TextMeshProvider* manager, TmpTextStorage* container, unsigned long value, Position* position)
 {
     {
       {
@@ -4225,7 +4225,7 @@ public:
 
     float snapX(const GlyphRunData& data) const;
     void addRasterGlyph(TmpTextStorage& storage, TextLayerType type, GlyphRunData& data,
-                        UInt32 color, GlyphNode* node, float screenSize, bool snap, float stretch);
+                        unsigned long color, GlyphNode* node, float screenSize, bool snap, float stretch);
 };
 
 float TextMeshProvider::snapX(const GlyphRunData& data) const
@@ -4239,7 +4239,7 @@ float TextMeshProvider::snapX(const GlyphRunData& data) const
 }
 
 void TextMeshProvider::addRasterGlyph(TmpTextStorage& storage, TextLayerType type, GlyphRunData& data,
-                                      UInt32 color, GlyphNode* node, float screenSize, bool snap, float stretch)
+                                      unsigned long color, GlyphNode* node, float screenSize, bool snap, float stretch)
 {
     float data_NewLineX = data.NewLineX;
     if (snap &&
@@ -4672,7 +4672,7 @@ class TextMeshProvider : public ListNode<TextMeshProvider>, public MeshProvider
 public:
     virtual bool        GetData(MeshBase *mesh, VertexOutput* out, unsigned meshGenFlags);
 private:
-    void addSelection(TmpTextStorage& storage, UInt32 color, const RectF& rect);
+    void addSelection(TmpTextStorage& storage, unsigned long color, const RectF& rect);
     GlyphCache*                 pCache;
 };
 }}
@@ -4695,7 +4695,7 @@ public:
 };
 }}
 namespace Scaleform { namespace Render {
-void TextMeshProvider::addSelection(TmpTextStorage& storage, UInt32 color, const RectF& rect)
+void TextMeshProvider::addSelection(TmpTextStorage& storage, unsigned long color, const RectF& rect)
 {
     TmpTextMeshEntry e;
     e.LayerType = TextLayer_Selection;
@@ -5043,7 +5043,7 @@ class TextMeshProvider : public ListNode<TextMeshProvider>, public MeshProvider
 public:
     virtual bool        GetData(MeshBase *mesh, VertexOutput* out, unsigned meshGenFlags);
 private:
-    void addUnderline(TmpTextStorage& storage, UInt32 color, TextUnderlineStyle style, float x, float y, float len);
+    void addUnderline(TmpTextStorage& storage, unsigned long color, TextUnderlineStyle style, float x, float y, float len);
     GlyphCache*                 pCache;
 };
 }}
@@ -5072,7 +5072,7 @@ public:
 };
 }}
 namespace Scaleform { namespace Render {
-void TextMeshProvider::addUnderline(TmpTextStorage& storage, UInt32 color, TextUnderlineStyle style, float x, float y, float len)
+void TextMeshProvider::addUnderline(TmpTextStorage& storage, unsigned long color, TextUnderlineStyle style, float x, float y, float len)
 {
     TmpTextMeshEntry e;
     e.LayerType = TextLayer_Underline;

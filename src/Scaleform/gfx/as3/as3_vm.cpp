@@ -15088,7 +15088,7 @@ static inline void Help_1(__int64& a0, __int64& v1009, __int64& v1010, __int64& 
     v1012 = (__int64)((__int64)(a5));
 }
 
-__int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __int64 file, int mbi_ind, unsigned char discard_result, __int64 _saved_scope, __int64 ot)
+__int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __int64 file, int mbi_ind, bool discard_result, __int64 _saved_scope, __int64 ot)
 {
     unsigned int v1004;
     __int64 v1005;
@@ -15932,7 +15932,7 @@ struct Timer
 extern unsigned char Scaleform_RefCountImplCore_vftable[];
 extern unsigned char Scaleform_GFx_AS3_IntervalTimer_vftable[];
 
-IntervalTimer* Scaleform_GFx_AS3_IntervalTimer_ctor(IntervalTimer* apArg1, Timer* apArg2, int apArg3, int apArg4, int apArg5)
+IntervalTimer* Scaleform_GFx_AS3_IntervalTimer_ctor(IntervalTimer* apArg1, Timer* apArg2, unsigned int apArg3, unsigned int apArg4, unsigned int apArg5)
 {
     apArg1->m0 = Scaleform_RefCountImplCore_vftable;
     apArg1->m8 = 1;
@@ -16637,7 +16637,7 @@ void* Scaleform_String_ctor_SF_String_2(void*);
 void* Scaleform_String_operator_assign_SF_String(void*, void*);
 Object* Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(void*, void*, void*, int);
 
-void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_net_URLRequest(LoadQueueEntry* apArg1, void* apArg2, void* apArg3, int apArg4, unsigned char apArg5)
+void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_fl_net_URLRequest(LoadQueueEntry* apArg1, void* apArg2, void* apArg3, int apArg4, bool apArg5)
 {
     StackObj40 tmp;
     void* value2;
@@ -16776,7 +16776,7 @@ void* Scaleform_String_ctor_SF_String_2(void*);
 void* Scaleform_String_operator_assign_SF_String(void*, void*);
 Object* Scaleform_GFx_AS3_Instances_fl_net_URLRequest_GetUrl(void*, void*, void*, int);
 
-void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_URLLoader(LoadQueueEntry* apArg1, void* apArg2, void* apArg3, int apArg4, unsigned char apArg5)
+void* Scaleform_GFx_AS3_LoadQueueEntry_ctor_URLLoader(LoadQueueEntry* apArg1, void* apArg2, void* apArg3, int apArg4, bool apArg5)
 {
     StackObj40 tmp;
     void* value2;
@@ -18352,7 +18352,7 @@ void Scaleform_GFx_AS3_Multiname_ctor_VMFile(void*, Arg1*, unsigned __int64);
 unsigned int Scaleform_GFx_AS3_TR_StackReader_Read(Object*, void*);
 void Scaleform_ArrayBase_Pop_AS3(void*, void*);
 
-Object* Scaleform_GFx_AS3_TR_ReadArgsMnObject_ctor(Object* apThis, Arg1* apArg1, Arg2* apArg2, void*, unsigned int auiArg4)
+Object* Scaleform_GFx_AS3_TR_ReadArgsMnObject_ctor(Object* apThis, Arg1* apArg1, Arg2* apArg2, void*, unsigned long auiArg4)
 {
 	Scaleform_GFx_AS3_TR_ReadArgs_ctor(apThis, apArg1->u28);
 	apThis->p140 = apArg1;
@@ -18465,12 +18465,12 @@ struct ReadArgsObject
     ExtraArgs extraArgs;
     Value self;
 
-    ReadArgsObject* Scaleform_GFx_AS3_ReadArgsObject_ctor(VM* machine, uint32_t count);
+    ReadArgsObject* Scaleform_GFx_AS3_ReadArgsObject_ctor(VM* machine, unsigned long count);
     ReadArgsObject* Scaleform_GFx_AS3_ReadArgs_ctor(VM* machine, uint32_t count);
     void Scaleform_GFx_AS3_StackReader_CheckObject(const Value& object);
 };
 
-ReadArgsObject* ReadArgsObject::Scaleform_GFx_AS3_ReadArgsObject_ctor(VM* machine, uint32_t count)
+ReadArgsObject* ReadArgsObject::Scaleform_GFx_AS3_ReadArgsObject_ctor(VM* machine, unsigned long count)
 {
     Scaleform_GFx_AS3_ReadArgs_ctor(machine, count);
     self.PickTop(*opStack);
@@ -19025,7 +19025,7 @@ void Scaleform_ArrayBase_Pop_AS3(void* list, void* link);
 void Scaleform_GFx_AS3_Multiname_ctor_VMFile(void* block, VMAbcFile* source, char* entry);
 int Scaleform_GFx_AS3_TR_StackReader_Read(ReadValueMnObject* node, void* block);
 
-ReadValueMnObject* Scaleform_GFx_AS3_TR_ReadValueMnObject_ctor(ReadValueMnObject* node, VMAbcFile* source, State* parent, uint32_t index)
+ReadValueMnObject* Scaleform_GFx_AS3_TR_ReadValueMnObject_ctor(ReadValueMnObject* node, VMAbcFile* source, State* parent, unsigned long index)
 {
     node->VMRef = source->first;
     node->StateRef = parent;

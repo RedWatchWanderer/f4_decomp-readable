@@ -349,6 +349,7 @@ void NiBlendAccumTransformInterpolator::RemoveInterpInfo(uint8_t index)
 
 // @f4 0x141c28120
 namespace ns_NiBlendAccumTransformInterpolator_StoreSingleValue {
+class NiObjectNET;
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;
 extern const float NiQuatTransform_INVALID_SCALE, NiBlendInterpolator_INVALID_TIME;
@@ -384,9 +385,9 @@ struct NiBlendAccumTransformInterpolator {
   AccumArrayItem *entries;
   bool reset;
   void CalculateSingleValue(float, void *);
-  bool StoreSingleValue(float, void *, NiQuatTransform &);
+  bool StoreSingleValue(float, NiObjectNET*, NiQuatTransform &);
 };
-bool NiBlendAccumTransformInterpolator::StoreSingleValue(float time, void *target,
+bool NiBlendAccumTransformInterpolator::StoreSingleValue(float time, NiObjectNET* target,
                                                       NiQuatTransform &result) {
   if (flags & 1)
     time = singleTime;
@@ -591,6 +592,7 @@ bool NiBlendAccumTransformInterpolator::BlendValues(float, NiObjectNET *pkInterp
 
 // @f4 0x141c28b00
 namespace ns_NiBlendAccumTransformInterpolator_CalculateSingleValue {
+class NiObjectNET;
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;
 extern const float NiQuatTransform_INVALID_SCALE;
@@ -643,10 +645,10 @@ struct NiBlendAccumTransformInterpolator {
   NiQuatTransform accumulated;
   AccumArrayItem *entries;
   bool reset;
-  void CalculateSingleValue(float, void *);
+  void CalculateSingleValue(float, NiObjectNET*);
 };
 
-void NiBlendAccumTransformInterpolator::CalculateSingleValue(float time, void *target) {
+void NiBlendAccumTransformInterpolator::CalculateSingleValue(float time, NiObjectNET* target) {
   NiInterpolator *child = items[singleIndex].interpolator;
   AccumArrayItem &entry = entries[singleIndex];
   if (entry.m_fLastTime != time) {

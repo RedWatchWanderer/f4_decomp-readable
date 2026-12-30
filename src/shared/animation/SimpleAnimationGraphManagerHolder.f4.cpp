@@ -178,6 +178,7 @@ bool SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager(
 
 // @f4 0x1408218e0
 namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject {
+class SimpleAnimationGraphManagerHolder;
 extern "C" unsigned tls_index;                    // _tls_index
 extern "C" __declspec(thread) int etMemContextS;      // src: PDB 1.10.155
 
@@ -235,7 +236,7 @@ extern "C" void BSTArrayBase_dtor(BSTArrayBase* base);                       // 
 extern "C" void BSFixedString_dtor(BSFixedString* str);                       // BSFixedString::~BSFixedString  // src: PDB 1.10.155
 
 // SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager  src: PDB 1.10.155
-bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(void* holder, void* ar3DForInfo, int priority)
+bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(SimpleAnimationGraphManagerHolder* holder, void* ar3DForInfo, int priority)
 {
     TagGuard guard;
     bool result = false;

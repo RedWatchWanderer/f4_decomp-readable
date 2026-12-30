@@ -369,13 +369,14 @@ void* MemoryManager::AllocateCompactablePinned(unsigned __int64 auiSize, unsigne
 
 // @f4 0x141b0e2f0
 namespace ns_MemoryManager_SetExternalHavokAllocator {
+class IMemoryHeap;
 struct MemoryManager {
     char m_pad_0x0[0x440];
     void* m_value;
-    void SetExternalHavokAllocator(void* v);
+    void SetExternalHavokAllocator(IMemoryHeap* v);
 };
 
-void MemoryManager::SetExternalHavokAllocator(void* v) { m_value = v; }
+void MemoryManager::SetExternalHavokAllocator(IMemoryHeap* v) { m_value = v; }
 }   // namespace ns_MemoryManager_SetExternalHavokAllocator
 
 // @f4 0x141b0e300
@@ -408,6 +409,7 @@ void MemoryManager::GetExternalHavokAllocatorStats(void** result) const
 
 // @f4 0x141b0e330
 namespace ns_MemoryManager_QExternalHavokAllocator {
+class IMemoryHeap;
 struct MemoryManager {
     char m_pad_0x0[0x440];
     void* m_value;
@@ -558,6 +560,7 @@ uint8_t MemoryManager_GetHeapStats(uint64_t self, uint64_t auiIndex, uint64_t ab
 
 // @f4 0x141b0e5c0
 namespace ns_MemoryManager_GetPhysicalHeapStats {
+struct HeapStats;
 class IMemoryHeap {
 public:
     virtual void s0();
@@ -576,7 +579,7 @@ public:
 };
 
 struct MemoryManager {
-    bool MemoryManager_GetPhysicalHeapStats(uint32_t index, void* extra, void* data);
+    bool MemoryManager_GetPhysicalHeapStats(uint32_t index, void* extra, HeapStats* data);
 
     uint16_t unk00;
     uint16_t localCount;
@@ -588,7 +591,7 @@ struct MemoryManager {
 };
 
 // Dispatches data to the handler at index.
-bool MemoryManager::MemoryManager_GetPhysicalHeapStats(uint32_t index, void* extra, void* data) {
+bool MemoryManager::MemoryManager_GetPhysicalHeapStats(uint32_t index, void* extra, HeapStats* data) {
     uint32_t base = localCount;
     uint32_t slot = base + index;
     IMemoryHeap* handler;
@@ -658,16 +661,17 @@ uint8_t MemoryManager_GetDefaultHeapStats(uint64_t self, uint64_t auiDefaultHeap
 
 // @f4 0x141b0e660
 namespace ns_MemoryManager_GetCompactingStoreHeapStats {
+struct HeapStats;
 void CompactingStore_Store_GetHeapStats(void* session, void* value, bool flag);
 
 struct MemoryManager {
     char unk000[0x438];
     void* pCompactingStore;  // 438
-    bool GetCompactingStoreHeapStats(bool flag, void* value) const;
+    bool GetCompactingStoreHeapStats(bool flag, HeapStats* value) const;
 };
 
 // src: reasoned; CompactingStore_Store_GetHeapStats on the session with the value and flag; true when there is a session. Name unknown.
-bool MemoryManager::GetCompactingStoreHeapStats(bool flag, void* value) const
+bool MemoryManager::GetCompactingStoreHeapStats(bool flag, HeapStats* value) const
 {
     void* session = pCompactingStore;
     bool ok = session != 0;
@@ -729,10 +733,11 @@ bool IsValidIndex(Holder* self, uint32_t index)
 
 // @f4 0x141b0e7a0
 namespace ns_MemoryManager_GetPoolContextInfo {
+class MemoryManager;
 extern "C" void* __cdecl memset(void* destination, int value, unsigned long long size);
 
 // src: reasoned; clears the 0x1fc-byte block and returns false. Name unknown.
-bool MemoryManager_GetPoolContextInfo(void* unused0, void* unused1, void* block)
+bool MemoryManager_GetPoolContextInfo(const MemoryManager* unused0, void* unused1, void* block)
 {
     memset(block, 0, 0x1fc);
     return false;
@@ -856,6 +861,7 @@ bool MemoryManager_EnableFailedAlloc(bool value)
 
 // @f4 0x141b0e960
 namespace ns_MemoryManager_GetHeapByIndex {
+class IMemoryHeap;
 struct MemoryManager {
     unsigned short unk00;     // 00
     unsigned short local;     // 02
@@ -953,7 +959,7 @@ struct MemoryManager
     IMemoryHeap** items;             // 0x418
 };
 
-IMemoryHeap* MemoryManager_GetHeapForPhysicalPointer(MemoryManager* self, void* key)
+IMemoryHeap* MemoryManager_GetHeapForPhysicalPointer(const MemoryManager* self, void* key)
 {
     IMemoryHeap* result = 0;
     for (uint16_t i = 0; i < self->count; ++i)

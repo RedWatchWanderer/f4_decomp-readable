@@ -1164,11 +1164,11 @@ struct DisplayInfo
 {
     uint8_t pad0[0xd4];
     unsigned short VarsSet; // +0xd4
-    bool IsFlagSet(int apArg2);
+    bool IsFlagSet(unsigned int apArg2);
 };
 
 
-bool DisplayInfo::IsFlagSet(int apArg2)
+bool DisplayInfo::IsFlagSet(unsigned int apArg2)
 {
     return ((apArg2 & VarsSet) != 0);
 }

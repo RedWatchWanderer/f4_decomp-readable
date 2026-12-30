@@ -93,6 +93,7 @@ bool NiBlendBoolInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, b
 
 // @f4 0x141c316c0
 namespace ns_NiBlendBoolInterpolator_StoreSingleValue {
+class NiObjectNET;
 // The state object that is asked whether the operation may proceed.
 class NiInterpolator;
 struct NiBlendBoolInterpolator
@@ -111,7 +112,7 @@ extern "C" float NiBlendInterpolator_INVALID_TIME;
 extern "C" uint8_t NiInterpolator_INVALID_BOOL;
 
 // Checks the state's flag and object, then records the result.
-extern "C" bool NiBlendBoolInterpolator_StoreSingleValue(NiBlendBoolInterpolator* self, float value, void* unused, uint8_t* out)
+extern "C" bool NiBlendBoolInterpolator_StoreSingleValue(NiBlendBoolInterpolator* self, float value, NiObjectNET* unused, uint8_t* out)
 {
     if ((self->m_uFlags & 1) != 0)
         value = self->m_fSingleTime;

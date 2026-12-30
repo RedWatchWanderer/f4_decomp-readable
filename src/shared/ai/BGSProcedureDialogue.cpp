@@ -160,20 +160,20 @@ int Actor_GetProcessLevel(void* key);
 int BGSProcedureDialogueExecState_ProcessHigh(void* value, BGSProcessContext* slot);
 int BGSProcedureDialogueExecState_ProcessLow(void* value, BGSProcessContext* slot);
 
-int BGSProcedureDialogue_Process(BGSProcedureDialogue* dialogue, BGSProcessContext* slot)
+int BGSProcedureDialogue_Process(const BGSProcedureDialogue* dialogue, BGSProcessContext& slot)
 {
-    BGSProcessParams* keyHolder = slot->rParams;
-    void* value = slot->rExecState;
+    BGSProcessParams* keyHolder = slot.rParams;
+    void* value = slot.rExecState;
     void* key = keyHolder->rProcessingActor;
     int kind = Actor_GetProcessLevel(key);
     int result = kind;
     if (kind >= 0) {
         if (kind > 1) {
             if (kind <= 3) {
-                return BGSProcedureDialogueExecState_ProcessLow(value, slot);
+                return BGSProcedureDialogueExecState_ProcessLow(value, &slot);
             }
         } else {
-            result = BGSProcedureDialogueExecState_ProcessHigh(value, slot);
+            result = BGSProcedureDialogueExecState_ProcessHigh(value, &slot);
         }
     }
     return result;
@@ -322,11 +322,12 @@ void BGSProcedureDialogueExecState::RecycleChildren()
 
 // @f4 0x1406c84b0
 namespace ns_BGSProcedureDialogueExecState_Process {
+class BGSProcedureDialogueExecState;
 extern "C" int Actor_GetProcessLevel(void* self);
 extern "C" void BGSProcedureDialogueExecState_ProcessLow(void* self, void* arg);
 extern "C" void BGSProcedureDialogueExecState_ProcessHigh(void* self, void* arg);
 
-extern "C" void BGSProcedureDialogueExecState_Process(void* self, void* arg)
+extern "C" void BGSProcedureDialogueExecState_Process(BGSProcedureDialogueExecState* self, void* arg)
 {
     void* vtable = *reinterpret_cast<void**>(arg);
     void* obj = *reinterpret_cast<void**>(vtable);

@@ -261,7 +261,7 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 uint64_t MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 void BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint32_t * BSResource_MkBuffer(int64_t aiSize,uint64_t arName)
+uint32_t * BSResource_MkBuffer(unsigned __int64 aiSize,uint64_t arName)
 
 {
   uint32_t *destination1;

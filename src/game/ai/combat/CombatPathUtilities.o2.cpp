@@ -7185,13 +7185,14 @@ void* CombatPathDestinationLocations_ctor_BSScrapArray(void* apThis)
 
 // @f4 0x14120de30
 namespace ns_CombatPathDestinationLocations_ctor_CombatPathUtilities_2 {
+class CombatPathDestinationLocations;
 extern "C" {
 void BSTArrayHeapAllocator_ctor(void* self);
 void BSTArrayBase_ctor(void* self);
 }
 
 // CombatPathDestinationLocations_ctor_CombatPathUtilities_2: construct the array allocator and base, then return it.
-void* CombatPathDestinationLocations_ctor_CombatPathUtilities_2(void* array)
+void* CombatPathDestinationLocations_ctor_CombatPathUtilities_2(CombatPathDestinationLocations* array)
 {
     BSTArrayHeapAllocator_ctor(array);
     BSTArrayBase_ctor((char*)array + 0x10);
@@ -7339,9 +7340,10 @@ extern "C" void* CombatPathRequestHover_ctor_CombatPathUtilities(void* dest, voi
 
 // @f4 0x14120e0d0
 namespace ns_CombatPathRequestWeightedMultiGoal_ctor_CombatPathUtilities {
+class CombatPathRequestWeightedMultiGoal;
 extern "C" void BSTArray_float_BSTArrayHeapAllocator_ctor_CombatPathUtilities(void* dest, void* src);
 
-extern "C" void* CombatPathRequestWeightedMultiGoal_ctor_CombatPathUtilities(void* dest, void* src)
+extern "C" void* CombatPathRequestWeightedMultiGoal_ctor_CombatPathUtilities(CombatPathRequestWeightedMultiGoal* dest, void* src)
 {
     uint64_t* d = reinterpret_cast<uint64_t*>(dest);
     uint64_t* s = reinterpret_cast<uint64_t*>(src);

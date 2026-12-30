@@ -248,6 +248,7 @@ void PipboyStatsData_DoClearData(PipboyStatsData* a)
 
 // @f4 0x140c40b40
 namespace ns_PipboyStatsData_DoClearSink {
+class PipboyStatsData;
 class PlayerCharacter;
 
 // src: reasoned (the data object seen as one of its event-sink bases: null stays null)
@@ -267,7 +268,7 @@ void BGSInventoryItemEvent_UnregisterSink(void* sink);                          
 
 // src: RTTI (slot 3 of PipboyStatsData's vtable); the function's name is not known. Unregisters the data's event
 // sinks (its bases at +0x98 to +0xC0) from their sources.
-void PipboyStatsData_DoClearSink(void* data)
+void PipboyStatsData_DoClearSink(PipboyStatsData* data)
 {
     void* sinkB0 = PipboyStatsSink(data, 0xb0);
     if (BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent) {
@@ -967,6 +968,7 @@ uint32_t PipboyStatsData_PopulateActiveEffectsFunctor_operator_call(char* arg0, 
 
 // @f4 0x140c41390
 namespace ns_PipboyStatsData_GetKeyByActorValue {
+class PipboyStatsData;
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" uint8_t PipboyStatsData_LArmConditionKeySC;
 extern "C" uint8_t PipboyStatsData_RArmConditionKeySC;
@@ -976,7 +978,7 @@ extern "C" uint8_t PipboyStatsData_HeadConditionKeySC;
 extern "C" uint8_t PipboyStatsData_TorsoConditionKeySC;
 extern "C" uint8_t PipboyStatsData_DefaultConditionKeySC;
 
-extern "C" void* PipboyStatsData_GetKeyByActorValue(void* self, void* key)
+extern "C" void* PipboyStatsData_GetKeyByActorValue(PipboyStatsData* self, void* key)
 {
     void* rax = BSTSingletonImplicit_ActorValue_QInstance();
     if (key == *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x118)) {

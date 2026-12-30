@@ -25,11 +25,11 @@ struct BSGFxEventBuffer
     char pad08[0x14 - 0x8];
     KeyEvent entries[32];    // 0x14
 
-    KeyEvent* BSGFxEventBuffer_GetKeyEvent(uint32_t id, uint32_t first, uint8_t flag, uint32_t second, uint8_t mode);
+    KeyEvent* BSGFxEventBuffer_GetKeyEvent(uint32_t id, uint32_t first, uint8_t flag, unsigned long second, uint8_t mode);
 };
 
 // Appends an entry; null when the table is full.
-KeyEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetKeyEvent(uint32_t id, uint32_t first, uint8_t flag, uint32_t second, uint8_t mode)
+KeyEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetKeyEvent(uint32_t id, uint32_t first, uint8_t flag, unsigned long second, uint8_t mode)
 {
     KeyEvent* result = 0;
     if (uiTopKeyEventIndex < 32)
@@ -64,10 +64,10 @@ struct BSGFxEventBuffer
     uint8_t padC[0x314 - 0xC];
     CharEvent entries[32];
 
-    CharEvent* BSGFxEventBuffer_GetCharEvent(uint32_t value, uint8_t flag);
+    CharEvent* BSGFxEventBuffer_GetCharEvent(unsigned long value, uint8_t flag);
 };
 
-CharEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetCharEvent(uint32_t value, uint8_t flag)
+CharEvent* BSGFxEventBuffer::BSGFxEventBuffer_GetCharEvent(unsigned long value, uint8_t flag)
 {
     CharEvent* result = 0;
     if (uiTopCharEventIndex < 32) {

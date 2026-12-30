@@ -1367,6 +1367,7 @@ BSEventNotifyControl PipboyInventoryData::ProcessEvent(const FavoriteMgr_Events:
 
 // @f4 0x140c0df50
 namespace ns_PipboyInventoryData_InitializeItem {
+class PipboyInventoryData;
 // src: RTTI (PipboyPrimitiveValue<T>). Fills a Pipboy object with the members
 // of one form entry (id, name, counts, flags), then adds the common members.
 
@@ -1602,6 +1603,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
 
 // @f4 0x140c0f690
 namespace ns_PipboyInventoryData_AddItemCardInfoEntry_int {
+class PipboyInventoryData;
 extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void* heap, void* initState);
@@ -1632,7 +1634,7 @@ void BSFixedStringCS_dtor(void* name);
 uint64_t PipboyInventoryData_BaseAddItemCardInfoEntry(void* self, void* name, void* arg);
 void PipboyObject_AddMember(uint64_t object, void* name, PipboyValue* value);
 
-uint64_t PipboyInventoryData_AddItemCardInfoEntry_int(void* self, void* unused, int amount, void* arg)
+uint64_t PipboyInventoryData_AddItemCardInfoEntry_int(PipboyInventoryData* self, void* unused, int amount, void* arg)
 {
     void* storage[1];
     uint64_t object = PipboyInventoryData_BaseAddItemCardInfoEntry(self, BSFixedStringCS_ctor_2(storage), arg);
@@ -1745,6 +1747,7 @@ PipboyObject& PipboyInventoryData::BaseAddItemCardInfoEntry(const BSFixedStringC
 
 // @f4 0x140c0fcb0
 namespace ns_PipboyInventoryData_PopulateComparisonInfoForItem {
+class PipboyObject;
 // The block of a BSScrapArray (scrap-heap backed).  src: RTTI (class key)
 class BSScrapArrayAllocator
 {
@@ -1778,12 +1781,12 @@ public:
 class PipboyInventoryData
 {
 public:
-    void PipboyInventoryData_PopulateComparisonInfoForItem(uint32_t index, void* value);
+    void PipboyInventoryData_PopulateComparisonInfoForItem(uint32_t index, PipboyObject* value);
     void PipboyInventoryData_GetComparisonItems(uint32_t index, ScrapArray* array);
     void PipboyInventoryData_PopulateComparisonInfo(uint32_t index, void* value, ScrapArray* array);
 };
 
-void PipboyInventoryData::PipboyInventoryData_PopulateComparisonInfoForItem(uint32_t index, void* value)
+void PipboyInventoryData::PipboyInventoryData_PopulateComparisonInfoForItem(uint32_t index, PipboyObject* value)
 {
     ScrapArray array;
     PipboyInventoryData_GetComparisonItems(index, &array);

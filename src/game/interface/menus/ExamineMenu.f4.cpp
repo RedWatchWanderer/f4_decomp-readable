@@ -2201,7 +2201,7 @@ struct Scope {
 };
 
 void ExamineMenu_ShowInspectMenu(Source* source, void* params, uint32_t value,
-                   uint8_t flag, uint8_t extra1, uint8_t extra2)
+                   bool flag, bool extra1, bool extra2)
 {
     Scope scope(0x42);
     void* manager = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;

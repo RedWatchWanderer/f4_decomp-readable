@@ -192,12 +192,12 @@ public:
 void NiPSysModifier_SaveBinary();
 void NiPoint3_SaveBinary(void*, NiStream*);
 
-void BSPSysRecycleBoundModifier_SaveBinary(BSPSysRecycleBoundModifier* apThis, NiStream* apArg1)
+void BSPSysRecycleBoundModifier_SaveBinary(BSPSysRecycleBoundModifier* apThis, NiStream& apArg1)
 {
 	NiPSysModifier_SaveBinary();
-	NiPoint3_SaveBinary(&apThis->BoundOffset, apArg1);
-	NiPoint3_SaveBinary(&apThis->BoundExtents, apArg1);
-	apArg1->SaveLinkID(apThis->spBound);
+	NiPoint3_SaveBinary(&apThis->BoundOffset, &apArg1);
+	NiPoint3_SaveBinary(&apThis->BoundExtents, &apArg1);
+	apArg1.SaveLinkID(apThis->spBound);
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_SaveBinary
 

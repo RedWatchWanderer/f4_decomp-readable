@@ -697,7 +697,7 @@ struct hkIndexedTransformSet
 };
 
 
-void* hkMemoryMeshBody_getIndexMappings(hkMemoryMeshBody* apArg1)
+const hkMeshBoneIndexMapping* hkMemoryMeshBody_getIndexMappings(const hkMemoryMeshBody* apArg1)
 {
     return apArg1->m_transformSet_m_pntr->m_indexMappings_m_data;
 }
@@ -735,7 +735,7 @@ struct hkIndexedTransformSet
 };
 
 
-void* hkMemoryMeshBody_getIndexTransformNames(hkMemoryMeshBody* apArg1)
+const hkStringPtr* hkMemoryMeshBody_getIndexTransformNames(const hkMemoryMeshBody* apArg1)
 {
     return apArg1->m_transformSet->m_matricesNames_m_data;
 }
@@ -772,7 +772,7 @@ struct hkIndexedTransformSet
 };
 
 
-void* hkMemoryMeshBody_getIndexTransformsOrder(hkMemoryMeshBody* apArg1)
+void* hkMemoryMeshBody_getIndexTransformsOrder(const hkMemoryMeshBody* apArg1)
 {
     return apArg1->m_transformSet->m_matricesOrder_m_data;
 }
@@ -836,10 +836,10 @@ struct hkMemoryMeshBody
 {
     char pad[88];
     hkMeshShape* m_shape;
-    void* hkMemoryMeshBody_getMeshShape();
+    const hkMeshShape* hkMemoryMeshBody_getMeshShape();
 };
 
-void* hkMemoryMeshBody::hkMemoryMeshBody_getMeshShape()
+const hkMeshShape* hkMemoryMeshBody::hkMemoryMeshBody_getMeshShape()
 {
     return m_shape;
 }
@@ -917,7 +917,7 @@ struct hkMemoryMeshBody
     hkIndexedTransformSet* transformSet;
 };
 
-int hkMemoryMeshBody_getNumIndexedTransforms(hkMemoryMeshBody* const object)
+int hkMemoryMeshBody_getNumIndexedTransforms(hkMemoryMeshBody* object)
 {
     hkIndexedTransformSet* transformSet = object->transformSet;
     if (transformSet != nullptr)

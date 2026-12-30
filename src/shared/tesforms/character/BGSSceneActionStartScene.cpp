@@ -217,6 +217,7 @@ void BGSSceneActionStartScene_ResetActionData(void)
 
 // @f4 0x1402c8d40
 namespace ns_BGSSceneActionStartScene_LoadGame {
+class BGSLoadFormBuffer;
 class BGSScene : public TESForm { };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t id);
@@ -241,10 +242,10 @@ public:
     BGSScene* scene;        // 0x38
     uint16_t value;         // 0x40
     uint8_t flag;           // 0x42
-    void BGSSceneActionStartScene_LoadGame(void* arg, void* stream);
+    void BGSSceneActionStartScene_LoadGame(BGSScene* arg, BGSLoadFormBuffer* stream);
 };
 
-void BGSSceneActionStartScene::BGSSceneActionStartScene_LoadGame(void* arg, void* stream)
+void BGSSceneActionStartScene::BGSSceneActionStartScene_LoadGame(BGSScene* arg, BGSLoadFormBuffer* stream)
 {
     scene = dynamic_cast<BGSScene*>(TESForm_GetFormByNumericID(ReadFormID(stream)));
     BGSLoadGameBuffer_LoadDataEndian(stream, &value, 2, 2);

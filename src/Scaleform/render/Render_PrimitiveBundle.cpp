@@ -214,7 +214,7 @@ extern char Scaleform_Render_BlendPrimitive_vftable_RefCountBase[];
 extern char Scaleform_Render_BlendPrimitive_vftable_RenderQueueItem[];
 void Scaleform_Render_CacheablePrimitive_ctor(BlendPrimitive*, unsigned int);
 
-BlendPrimitive* Scaleform_Render_BlendPrimitive_ctor(BlendPrimitive* apThis, unsigned int auiArg1, unsigned char auiArg2)
+BlendPrimitive* Scaleform_Render_BlendPrimitive_ctor(BlendPrimitive* apThis, unsigned int auiArg1, bool auiArg2)
 {
 	Scaleform_Render_CacheablePrimitive_ctor(apThis, (unsigned char)auiArg2);
 	apThis->BlendModeValue = (unsigned int)auiArg1;
@@ -509,7 +509,7 @@ extern char Scaleform_Render_FilterPrimitive_vftable_RenderQueueItem[];
 void Scaleform_Render_CacheablePrimitive_ctor(FilterPrimitive*, unsigned int);
 void Scaleform_RefCountImpl_AddRef(unsigned __int64);
 
-FilterPrimitive* Scaleform_Render_FilterPrimitive_ctor(FilterPrimitive* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
+FilterPrimitive* Scaleform_Render_FilterPrimitive_ctor(FilterPrimitive* apThis, unsigned __int64 auiArg1, bool auiArg2)
 {
 	Scaleform_Render_CacheablePrimitive_ctor(apThis, (unsigned char)auiArg2);
 	apThis->p0 = Scaleform_Render_FilterPrimitive_vftable_RefCountBase;

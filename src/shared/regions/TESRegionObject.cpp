@@ -903,10 +903,10 @@ struct TESRegionObject {
     uint64_t unk38;
     uint64_t pChildren;
     void* pParent;
-    void SetParent(void* value);
+    void SetParent(TESRegionObject* value);
 };
 
-void TESRegionObject::SetParent(void* value) {
+void TESRegionObject::SetParent(TESRegionObject* value) {
     pParent = value;
 }
 }   // namespace ns_TESRegionObject_SetParent

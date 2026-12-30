@@ -13,6 +13,7 @@
 
 // @f4 0x14150e5d0
 namespace ns_hkcdGsk_linearCast {
+class hkcdVertex;
 // src: RTTI hkcdGsk_Vector4ShapeInterface
 extern void* hkcdGsk_Vector4ShapeInterface_vftable[];
 
@@ -43,7 +44,7 @@ void hkcdGskImpl_hkcdGsk_Vector4ShapeInterface_linearCast_hkcdGsk_Cache(Result* 
                    void* cache, LinearCastOutput* output, void* normal);
 
 // Runs GSK between two vertex lists.  src: reasoned name
-void hkcdGsk_linearCast(const void* verticesA, int32_t countA, const void* verticesB, int32_t countB,
+void hkcdGsk_linearCast(const hkcdVertex* verticesA, int32_t countA, const hkcdVertex* verticesB, int32_t countB,
                    void* transform, void* cache, LinearCastOutput* output)
 {
     ShapeInterface shape;
@@ -56,6 +57,7 @@ void hkcdGsk_linearCast(const void* verticesA, int32_t countA, const void* verti
 
 // @f4 0x14150e650
 namespace ns_hkcdGsk_rayCast_hkcdVertex {
+class hkcdVertex;
 struct StackObj20
 {
     void* m0; // +0x0

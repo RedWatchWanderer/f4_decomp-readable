@@ -109,16 +109,16 @@ struct BSLightingShaderPropertyColorController {
     char unknown000[0x50];
     uint32_t uiType;
 
-    void BSLightingShaderPropertyColorController_LoadBinary(NiStream* file);
+    void BSLightingShaderPropertyColorController_LoadBinary(NiStream& file);
 };
 
 void NiPoint3InterpController_LoadBinary(BSLightingShaderPropertyColorController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController_LoadBinary(NiStream* file)
+void BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController_LoadBinary(NiStream& file)
 {
-    NiPoint3InterpController_LoadBinary(this, file);
-    NiBinaryStream* s = file->m_pkIstr;
+    NiPoint3InterpController_LoadBinary(this, &file);
+    NiBinaryStream* s = file.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_LoadBinary
@@ -166,16 +166,16 @@ struct BSLightingShaderPropertyColorController {
     char unknown000[0x50];
     uint32_t value;
 
-    void BSLightingShaderPropertyColorController_SaveBinary(NiStream* file);
+    void BSLightingShaderPropertyColorController_SaveBinary(NiStream& file);
 };
 
 void NiPoint3InterpController_SaveBinary(BSLightingShaderPropertyColorController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController_SaveBinary(NiStream* file)
+void BSLightingShaderPropertyColorController::BSLightingShaderPropertyColorController_SaveBinary(NiStream& file)
 {
-    NiPoint3InterpController_SaveBinary(this, file);
-    NiBinaryStream* s = file->m_pkOstr;
+    NiPoint3InterpController_SaveBinary(this, &file);
+    NiBinaryStream* s = file.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&value, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_SaveBinary
@@ -681,10 +681,10 @@ struct BSLightingShaderPropertyColorController {
     uint64_t m_spNext;
     uint64_t m_spInterpolator;
     int uiType;
-    void SetType(int value);
+    void SetType(unsigned int value);
 };
 
-void BSLightingShaderPropertyColorController::SetType(int value) {
+void BSLightingShaderPropertyColorController::SetType(unsigned int value) {
     uiType = value;
 }
 }   // namespace ns_BSLightingShaderPropertyColorController_SetType

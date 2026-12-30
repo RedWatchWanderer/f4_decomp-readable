@@ -56,6 +56,7 @@ bool CombatAIFormulas_lambda_4b841932_operator_call(void* context, ManagedObject
 
 // @f4 0x14123b6f0
 namespace ns_CombatAIFormulas_CalcOffensiveMult {
+class Actor;
 // The object passed in is forwarded unchanged to the helper; its result carries a
 // float at offset 0x20 which is returned to the caller.
 struct ResultWithFloatAt20 {
@@ -66,17 +67,18 @@ struct ResultWithFloatAt20 {
 extern "C" ResultWithFloatAt20* Actor_GetCombatStyle(void* object);
 
 // CombatAIFormulas_CalcOffensiveMult: name unknown (flagged Q9).
-float CombatAIFormulas_CalcOffensiveMult(void* object) {
+float CombatAIFormulas_CalcOffensiveMult(Actor* object) {
     return Actor_GetCombatStyle(object)->value;
 }
 }   // namespace ns_CombatAIFormulas_CalcOffensiveMult
 
 // @f4 0x14123b710
 namespace ns_CombatAIFormulas_CalcDefensiveMult {
+class Actor;
 char* Actor_GetCombatStyle(void* object);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-float CombatAIFormulas_CalcDefensiveMult(void* apActor)
+float CombatAIFormulas_CalcDefensiveMult(Actor* apActor)
 {
     char* combatStyle = Actor_GetCombatStyle(apActor);
     float v2 = *reinterpret_cast<float*>((combatStyle + 0x24));
@@ -98,9 +100,10 @@ extern "C" float CombatAIFormulas_CalcOffensiveMultOffset(void* self)
 
 // @f4 0x14123b770
 namespace ns_CombatAIFormulas_CalcDefensiveMultOffset {
+class Actor;
 extern "C" void* Actor_GetCombatStyle(void* self);
 
-extern "C" float CombatAIFormulas_CalcDefensiveMultOffset(void* self)
+extern "C" float CombatAIFormulas_CalcDefensiveMultOffset(Actor* self)
 {
     void* a = Actor_GetCombatStyle(self);
     float hi = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(a) + 0x24);
@@ -112,11 +115,12 @@ extern "C" float CombatAIFormulas_CalcDefensiveMultOffset(void* self)
 
 // @f4 0x14123b7b0
 namespace ns_CombatAIFormulas_CalcModifiedOffensiveMult {
+class Actor;
 extern "C" void* Actor_GetCombatStyle(void* self);
 extern "C" float CombatAIFormulas_CalcGroupOffensiveMult(void* self);
 extern "C" float fCombatGroupOffensiveMultMin_uValue_str;
 
-extern "C" float CombatAIFormulas_CalcModifiedOffensiveMult(void* self)
+extern "C" float CombatAIFormulas_CalcModifiedOffensiveMult(Actor* self)
 {
     void* obj = Actor_GetCombatStyle(self);
     float xmm6 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(obj) + 0x20);
@@ -148,7 +152,7 @@ extern float fCombatGroupOffensiveMultMin_uValue_str;
 const MovementTuning* Actor_GetCombatStyle(const Actor* actor);
 float CombatAIFormulas_CalcGroupOffensiveMult(const Actor* actor);
 
-float CombatAIFormulas_CalcModifiedOffensiveMultOffset(const Actor* actor)
+float CombatAIFormulas_CalcModifiedOffensiveMultOffset(Actor* actor)
 {
     const float scale = Actor_GetCombatStyle(actor)->scale;
     float movement = CombatAIFormulas_CalcGroupOffensiveMult(actor);
@@ -164,11 +168,12 @@ float CombatAIFormulas_CalcModifiedOffensiveMultOffset(const Actor* actor)
 
 // @f4 0x14123b870
 namespace ns_CombatAIFormulas_CalcModifiedDefensiveMultOffset {
+class Actor;
 extern "C" void* Actor_GetCombatStyle(void* self);
 extern "C" float CombatAIFormulas_CalcGroupOffensiveMult(void* self);
 extern "C" float fCombatGroupOffensiveMultMin_uValue_str;
 
-extern "C" float CombatAIFormulas_CalcModifiedDefensiveMultOffset(void* self)
+extern "C" float CombatAIFormulas_CalcModifiedDefensiveMultOffset(Actor* self)
 {
     void* a = Actor_GetCombatStyle(self);
     float xmm6 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(a) + 0x24);

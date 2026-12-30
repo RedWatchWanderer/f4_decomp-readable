@@ -142,7 +142,7 @@ struct IAnimationStreamWrite
 
 void BSAnimationGraphManager_Save(BSAnimationGraphManager* object, IAnimationStreamWrite* target, uint8_t flag);
 
-bool IAnimationGraphManagerHolder_SaveAnimationGraphManager(IAnimationGraphManagerHolder* source, IAnimationStreamWrite* target, uint8_t flag)
+bool IAnimationGraphManagerHolder_SaveAnimationGraphManager(IAnimationGraphManagerHolder* source, IAnimationStreamWrite& target, bool flag)
 {
     BSAnimationGraphManager* object = 0;
     source->GetAnimationGraphManagerImpl(&object);
@@ -151,14 +151,14 @@ bool IAnimationGraphManagerHolder_SaveAnimationGraphManager(IAnimationGraphManag
     if (object != 0)
     {
         bool setFlag = true;
-        target->unk38(&setFlag);
-        BSAnimationGraphManager_Save(object, target, flag);
+        target.unk38(&setFlag);
+        BSAnimationGraphManager_Save(object, &target, flag);
         result = true;
     }
     else
     {
         bool setFlag = false;
-        target->unk38(&setFlag);
+        target.unk38(&setFlag);
     }
 
     BSAnimationGraphManager* ref = object;
@@ -411,20 +411,20 @@ void BSAnimationGraphManager_Load(BSAnimationGraphManager* target, IAnimationStr
 void BSAnimationGraphManager_ctor(BSAnimationGraphManager* target);
 void BSAnimationGraphManager_dtor(BSAnimationGraphManager* target);
 
-bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(IAnimationStreamRead* object, Holder* holder)
+bool IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(IAnimationStreamRead& object, Holder* holder)
 {
     bool flag = true;
-    object->unk40(&flag);
+    object.unk40(&flag);
     if (flag)
     {
         BSAnimationGraphManager* target = holder->target;
         if (target)
-            BSAnimationGraphManager_Load(target, object);
+            BSAnimationGraphManager_Load(target, &object);
         else
         {
             BSAnimationGraphManager temp;
             BSAnimationGraphManager_ctor(&temp);
-            BSAnimationGraphManager_Load(&temp, object);
+            BSAnimationGraphManager_Load(&temp, &object);
             BSAnimationGraphManager_dtor(&temp);
         }
     }
@@ -550,10 +550,11 @@ void IAnimationGraphManagerHolder_SetGraphVariable_bool(void* first, void* secon
 
 // @f4 0x14081d3f0
 namespace ns_IAnimationGraphManagerHolder_SetGraphVariable_int {
+class IAnimationGraphManagerHolder;
 void IAnimationGraphManagerHolder_SetGraphVariableHelper_int(void* first, void* second, const uint32_t* value);  // takes the value by address
 
 // src: reasoned name (one instance of a template). Passes the value to 0x14081f940 by address.
-void IAnimationGraphManagerHolder_SetGraphVariable_int(void* first, void* second, uint32_t value)
+void IAnimationGraphManagerHolder_SetGraphVariable_int(IAnimationGraphManagerHolder* first, void* second, uint32_t value)
 {
     IAnimationGraphManagerHolder_SetGraphVariableHelper_int(first, second, &value);
 }
@@ -561,10 +562,11 @@ void IAnimationGraphManagerHolder_SetGraphVariable_int(void* first, void* second
 
 // @f4 0x14081d410
 namespace ns_IAnimationGraphManagerHolder_SetGraphVariable_float {
+class IAnimationGraphManagerHolder;
 void IAnimationGraphManagerHolder_SetGraphVariableHelper_float(void* first, void* second, const float* value);  // takes the value by address
 
 // src: reasoned name (one instance of a template). Passes the value to 0x14081f9e0 by address.
-void IAnimationGraphManagerHolder_SetGraphVariable_float(void* first, void* second, float value)
+void IAnimationGraphManagerHolder_SetGraphVariable_float(IAnimationGraphManagerHolder* first, void* second, float value)
 {
     IAnimationGraphManagerHolder_SetGraphVariableHelper_float(first, second, &value);
 }
@@ -1268,6 +1270,7 @@ bool IAnimationGraphManagerHolder_CreateAnimationChannels(const ExtraAnimGraphPr
 
 // @f4 0x14081e140
 namespace ns_IAnimationGraphManagerHolder_SetupAnimationChannels {
+class IAnimationGraphManagerHolder;
 class HeldTarget;
 
 // src: reasoned name. A holder of a target object.
@@ -1279,7 +1282,7 @@ bool BSAnimationGraphManager_RegisterChannels(HeldTarget* target, void* argument
 
 // src: reasoned name (one instance of a functor template; the first parameter is unused). Runs the test on the held
 // target with the argument; false without one.
-bool IAnimationGraphManagerHolder_SetupAnimationChannels(void* owner, TargetHolder* holder, void* argument)
+bool IAnimationGraphManagerHolder_SetupAnimationChannels(const IAnimationGraphManagerHolder* owner, TargetHolder* holder, void* argument)
 {
     if (holder->target) {
         return BSAnimationGraphManager_RegisterChannels(holder->target, argument);

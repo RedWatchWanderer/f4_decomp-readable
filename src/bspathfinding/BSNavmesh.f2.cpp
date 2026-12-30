@@ -103,17 +103,17 @@ struct BSNavmesh {
     uint8_t unkD4[0x08];
     NiPoint3 position;
     NiPoint3 rotation;
-    bool GetBounds(NiPoint3* outPos, NiPoint3* outRot);
+    bool GetBounds(NiPoint3& outPos, NiPoint3& outRot);
 };
 
-bool BSNavmesh::GetBounds(NiPoint3* outPos, NiPoint3* outRot)
+bool BSNavmesh::GetBounds(NiPoint3& outPos, NiPoint3& outRot)
 {
-    outPos->x = position.x;
-    outPos->y = position.y;
-    outPos->z = position.z;
-    outRot->x = rotation.x;
-    outRot->y = rotation.y;
-    outRot->z = rotation.z;
+    outPos.x = position.x;
+    outPos.y = position.y;
+    outPos.z = position.z;
+    outRot.x = rotation.x;
+    outRot.y = rotation.y;
+    outRot.z = rotation.z;
 
     if (flag == 0 && real_7f7fffff == position.x)
         return false;

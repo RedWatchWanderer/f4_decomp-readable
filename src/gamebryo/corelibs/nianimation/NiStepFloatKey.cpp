@@ -154,10 +154,11 @@ void NiStepFloatKey_FillDerivedVals()
 
 // @f4 0x141c51230
 namespace ns_NiStepFloatKeyautoloader_ctor {
+struct NiStepFloatKeyautoloader;
 extern int NiStepFloatKeyautoloaderresult;
 int NiStepFloatKey_RegisterLoader(void*);
 
-void* NiStepFloatKeyautoloader_ctor(void* apArg1)
+void* NiStepFloatKeyautoloader_ctor(NiStepFloatKeyautoloader* apArg1)
 {
     NiStepFloatKeyautoloaderresult = NiStepFloatKey_RegisterLoader(apArg1);
     return apArg1;

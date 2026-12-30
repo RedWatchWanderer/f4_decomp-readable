@@ -21,7 +21,7 @@ struct __declspec(align(16)) CallFrame
     int nvapiModuleId;
 };
 
-int NvAPI_DISP_GetVirtualModeData(int displayId, void* virtualModeData)
+int NvAPI_DISP_GetVirtualModeData(unsigned long displayId, void* virtualModeData)
 {
     CallFrame frame;
     frame.nvapiModuleId = 0;

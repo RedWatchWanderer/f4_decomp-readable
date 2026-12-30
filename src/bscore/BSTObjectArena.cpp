@@ -43,12 +43,13 @@ void BSTObjectArenaHeapAlloc_Deallocate(void*, void* block)
 
 // @f4 0x141b13830
 namespace ns_BSTObjectArenaScrapAllocBase_ctor {
+struct BSTObjectArenaScrapAllocBase;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* MemoryManager_GetThreadScrapHeap(void*);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void* BSTObjectArenaScrapAllocBase_ctor(void* apArg1)
+void* BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase* apArg1)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {

@@ -6015,7 +6015,8 @@ void PlayerCharacter_SetCombatGroup(void* self, long long value)
 
 // @f4 0x140ef54c0
 namespace ns_PlayerCharacter_SetDialogueCameraConsiderResume {
-extern "C" void PlayerCharacter_SetDialogueCameraConsiderResume(void* rcx, uint32_t edx)
+class PlayerCharacter;
+extern "C" void PlayerCharacter_SetDialogueCameraConsiderResume(PlayerCharacter* rcx, uint32_t edx)
 {
     uint8_t* target = (uint8_t*)rcx + 0xe01;
 
@@ -6067,15 +6068,15 @@ namespace ns_PlayerCamera_SetFreeCameraRotation {
 struct PlayerCamera {
     char m_pad[0x1a6];
     unsigned char bFreeRotationReady;
-    void SetFreeCameraRotation(unsigned char v);
+    void SetFreeCameraRotation(bool v);
 };
 
-void PlayerCamera::SetFreeCameraRotation(unsigned char v) { bFreeRotationReady = v; }
+void PlayerCamera::SetFreeCameraRotation(bool v) { bFreeRotationReady = v; }
 }   // namespace ns_PlayerCamera_SetFreeCameraRotation
 
 // @f4 0x140ef5520
 namespace ns_PlayerCharacter_SetIdleChatter {
-void PlayerCharacter_SetIdleChatter(void *object, uint8_t value) {
+void PlayerCharacter_SetIdleChatter(void *object, bool value) {
   uint8_t *flag =
       reinterpret_cast<uint8_t *>(static_cast<char *>(object) + 0xe02);
   *flag &= 0xfe;
@@ -6090,9 +6091,9 @@ struct BGSInstancedQuestObjective
     int unk00;
     int unk04;
     int uiInstanceID;
-    void SetInstanceID(int value);
+    void SetInstanceID(unsigned int value);
 };
-void BGSInstancedQuestObjective::SetInstanceID(int value)
+void BGSInstancedQuestObjective::SetInstanceID(unsigned int value)
 {
     uiInstanceID = value;
 }
@@ -6114,8 +6115,9 @@ void PlayerCharacter_SetLastRiddenMount(PlayerCharacter* self, const int* src)
 
 // @f4 0x140ef5560
 namespace ns_PlayerCharacter_SetLastUsedThrownWeapon {
+class PlayerCharacter;
 // src: reasoned - set qword at 0xda0
-void PlayerCharacter_SetLastUsedThrownWeapon(void* self, long long value)
+void PlayerCharacter_SetLastUsedThrownWeapon(PlayerCharacter* self, long long value)
 {
     *(long long*)((char*)self + 0xda0) = value;
 }
@@ -6123,8 +6125,9 @@ void PlayerCharacter_SetLastUsedThrownWeapon(void* self, long long value)
 
 // @f4 0x140ef5570
 namespace ns_TESObjectREFR_SetParentCellSimple {
+class TESObjectREFR;
 // src: reasoned - set qword at 0xb8
-void TESObjectREFR_SetParentCellSimple(void* self, long long value)
+void TESObjectREFR_SetParentCellSimple(TESObjectREFR* self, long long value)
 {
     *(long long*)((char*)self + 0xb8) = value;
 }
@@ -6147,11 +6150,12 @@ void ProcessLists::SetPlayerActionsCommentTimer(float value)
 
 // @f4 0x140ef5590
 namespace ns_TESObjectREFR_SetPlayerRefr {
+class TESObjectREFR;
 // TESObjectREFR_SetPlayerRefr: stores self into a global pointer slot.
 // src: reasoned â€” RIP-relative qword store to a DAT_-bound global.
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
-void TESObjectREFR_SetPlayerRefr(void* self) {
+void TESObjectREFR_SetPlayerRefr(TESObjectREFR* self) {
     TESObjectREFR_pPlayerRefr = self;
 }
 }   // namespace ns_TESObjectREFR_SetPlayerRefr

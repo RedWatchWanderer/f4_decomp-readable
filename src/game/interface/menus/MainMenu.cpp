@@ -388,7 +388,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern "C" void* InterfaceStrings_QMainMenu();
 extern "C" void UIMessageQueue_AddMessage(void* a, void* b, uint32_t c);
 
-extern "C" void MainMenu_OpenMainMenu(uint8_t value)
+extern "C" void MainMenu_OpenMainMenu(bool value)
 {
     nsMainMenu_bInitialLoad = value;
     if (StartMenuBase_pMenu_S == nullptr) {
@@ -579,7 +579,7 @@ void AppResourceCaching_Pause();
 void Main_DoBeforeNewOrLoad();
 void UISaveLoadManager_LoadSavedGame(unsigned __int64, unsigned int);
 
-void MainMenu_DoLoadGame(MainMenu* apThis, unsigned int auiArg1)
+void MainMenu_DoLoadGame(MainMenu* apThis, int auiArg1)
 {
 	AppResourceCaching_Pause();
 	apThis->eMainMenuExitCondition = 3;
@@ -876,7 +876,7 @@ void BSUIMessageData_SendUIStringBoolMessage(char*, uint32_t, char*, uint8_t);
 extern char MainMenu_ValidateUserFinishedFS[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MainMenu_UserValidatedCB(uint8_t abOperationResult)
+void MainMenu_UserValidatedCB(bool abOperationResult)
 {
     char* result1 = InterfaceStrings_QMainMenu();
     BSUIMessageData_SendUIStringBoolMessage(result1, 6, MainMenu_ValidateUserFinishedFS, abOperationResult);
@@ -890,7 +890,7 @@ void BSUIMessageData_SendUIStringBoolMessage(char*, uint32_t, char*, uint8_t);
 extern char MainMenu_LoadSaveListFinishedFS[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void MainMenu_LoadSavesCB(uint8_t abOperationResult)
+void MainMenu_LoadSavesCB(bool abOperationResult)
 {
     char* result1 = InterfaceStrings_QMainMenu();
     BSUIMessageData_SendUIStringBoolMessage(result1, 6, MainMenu_LoadSaveListFinishedFS, abOperationResult);
@@ -1711,7 +1711,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 extern uint32_t LoginFunctions_iAuthResult;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void LoginFunctions_BasicAuthCallback(uint32_t aResult)
+void LoginFunctions_BasicAuthCallback(int aResult)
 {
     struct Local20 {
         char* f0;
@@ -1880,7 +1880,7 @@ extern char std_Func_impl_vftable_lambda_a83b60c3[];
 extern char* BSTSingletonSDMBase_pinstanceS_BSPlatform;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void LoginFunctions_AcceptLegalDocument(uint32_t aiLegalDocIndex)
+void LoginFunctions_AcceptLegalDocument(int aiLegalDocIndex)
 {
     struct Local20 {
         char* f0;

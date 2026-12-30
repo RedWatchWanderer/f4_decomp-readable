@@ -722,14 +722,14 @@ struct BGSSaveLoadStatsMap {
   void BGSSaveLoadStatsMap_AddForm(unsigned id, struct TESForm *data, unsigned formType,
                      BGSChangeFlags changes, unsigned length, unsigned source,
                      unsigned offset, unsigned extra, unsigned char version,
-                     unsigned char flags);
+                     bool flags);
 };
 
 void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_AddForm(unsigned id, struct TESForm *data,
                                  unsigned formType, BGSChangeFlags changes,
                                  unsigned length, unsigned source,
                                  unsigned offset, unsigned extra,
-                                 unsigned char version, unsigned char flags) {
+                                 unsigned char version, bool flags) {
   SavedFormData *record = new SavedFormData;
   record->id = id;
   record->data = data;

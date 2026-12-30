@@ -1220,7 +1220,7 @@ struct Vol_20_uint8_t
     uint8_t volatile f;
 };
 
-uint64_t Scaleform_GFx_ResourceLib_ctor(uint8_t* self, uint8_t debug)
+uint64_t Scaleform_GFx_ResourceLib_ctor(uint8_t* self, bool debug)
 {
     uint64_t t0;
     uint64_t t1;

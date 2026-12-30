@@ -670,12 +670,14 @@ void BGSTerminal::BGSTerminal_InitItemImpl()
 
 // @f4 0x140308050
 namespace ns_BGSTerminal_Show {
+class BGSTerminal;
+class TESObjectREFR;
 extern "C" void* TESObjectREFR_GetHandle(void* self, void* out);
 extern "C" void* InterfaceStrings_QTerminalMenu();
 extern "C" void SendUIRefHandleMessage(void* self, int flag, void* ptr);
 extern "C" void SendUITESFormMessage(void* self, int flag, void* ptr);
 
-extern "C" void BGSTerminal_Show(void* self, void* arg)
+extern "C" void BGSTerminal_Show(BGSTerminal* self, TESObjectREFR* arg)
 {
     if (arg != nullptr) {
         void* out;
@@ -774,6 +776,7 @@ LOCK_LEVEL BGSTerminal::GetHackDifficultyLockLevel(TESObjectREFR* apRef)
 
 // @f4 0x140308150
 namespace ns_BGSTerminal_Activate {
+class TESBoundObject;
 // src: BGSTerminal virtual slot 64 (Activate).
 
 extern "C" const char str_empty[];
@@ -922,10 +925,10 @@ void TESFurniture_Activate(BGSTerminal* terminal, TESObjectREFR* target, Actor_B
 class BGSTerminal
 {
 public:
-    bool Activate(TESObjectREFR* target, Actor_BGSTerminal_Activate* activator, void* object, int count);
+    bool Activate(TESObjectREFR* target, Actor_BGSTerminal_Activate* activator, TESBoundObject* object, int count);
 };
 
-bool BGSTerminal::Activate(TESObjectREFR* target, Actor_BGSTerminal_Activate* activator, void* object, int count)
+bool BGSTerminal::Activate(TESObjectREFR* target, Actor_BGSTerminal_Activate* activator, TESBoundObject* object, int count)
 {
     if (!activator)
         return false;

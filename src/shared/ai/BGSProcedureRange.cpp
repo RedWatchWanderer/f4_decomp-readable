@@ -320,9 +320,10 @@ BGSProcedureRange* BGSProcedureRange::BGSProcedureRange_ctor()
 
 // @f4 0x140014c70
 namespace ns_BGSProcedureRange_GetNumParamsExpected {
+class BGSProcedureRange;
 // BGSProcedureRange_GetNumParamsExpected: returns the constant 15.
 // src: reasoned â€” immediate-return shape.
-int BGSProcedureRange_GetNumParamsExpected(void* self) { return 15; }
+int BGSProcedureRange_GetNumParamsExpected(const BGSProcedureRange* self) { return 15; }
 }   // namespace ns_BGSProcedureRange_GetNumParamsExpected
 
 // @f4 0x140014c80
@@ -1793,6 +1794,7 @@ extern "C" int BGSProcedureRangeExecState_ProcessEvent(BGSProcedureRangeExecStat
 
 // @f4 0x140018ca0
 namespace ns_BGSProcedureRangeExecState_SelectBestWaypointForActor {
+class Actor;
 extern uint64_t appTimer_uiLastTime;     // tick counter
 extern const float real_3a83126f;  // tick scale
 extern const float fRangingSearchDistanceSC_uValue_str;
@@ -1947,6 +1949,7 @@ void RangeFollowerInfo_LoadGame(int* self, void* apLoadGameBuffer)
 
 // @f4 0x140019a00
 namespace ns_RangeLeaderInfo_LoadGame {
+class BGSLoadGameBuffer;
 void AITimeStamp_LoadGame(void*, void*);
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void*);
 void BSTArray_SetSize_Actor(void*, uint32_t);
@@ -1955,10 +1958,10 @@ void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void*, void*
 struct RangeLeaderInfo {
     char pad[8];
     int* FollowersA_pBuffer;
-    void LoadGame(void* apLoadGameBuffer);
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
 
-void RangeLeaderInfo::LoadGame(void* apLoadGameBuffer)
+void RangeLeaderInfo::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     AITimeStamp_LoadGame(this, apLoadGameBuffer);
     uint32_t n = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
@@ -4895,9 +4898,10 @@ S* SettingT_INISettingCollection_ctor_bool(S* self, void* arg, uint8_t val)
 
 // @f4 0x14001f380
 namespace ns_BSTObjectArenaScrapAlloc_ctor {
+struct BSTObjectArenaScrapAlloc;
 void BSTObjectArenaScrapAllocBase_ctor(void*);
 
-void* BSTObjectArenaScrapAlloc_ctor(void* first)
+void* BSTObjectArenaScrapAlloc_ctor(BSTObjectArenaScrapAlloc* first)
 {
     BSTObjectArenaScrapAllocBase_ctor(first);
     return first;
@@ -5164,8 +5168,9 @@ hkBaseObject hkBaseObject_ctor_BGSProcedureRange()
 
 // @f4 0x14001f830
 namespace ns_hkBool_ctor {
+class hkBool;
 // Hands the object pointer straight back.
-void* hkBool_ctor(void* object)
+void* hkBool_ctor(hkBool* object)
 {
     return object;
 }
@@ -5173,8 +5178,9 @@ void* hkBool_ctor(void* object)
 
 // @f4 0x14001f840
 namespace ns_hkSimdFloat32_ctor {
+class hkSimdFloat32;
 // Hands the object pointer straight back.
-void* hkSimdFloat32_ctor(void* object)
+void* hkSimdFloat32_ctor(hkSimdFloat32* object)
 {
     return object;
 }
@@ -5201,8 +5207,9 @@ Vector4& Vector4::operator=(const Vector4& a_rhs)
 
 // @f4 0x14001f860
 namespace ns_hkVector4f_ctor_BGSProcedureRange_2 {
+class hkVector4f;
 // Hands the object pointer straight back.
-void* hkVector4f_ctor(void* object)
+void* hkVector4f_ctor(hkVector4f* object)
 {
     return object;
 }
@@ -5210,8 +5217,9 @@ void* hkVector4f_ctor(void* object)
 
 // @f4 0x14001f870
 namespace ns_hkcdRay_ctor {
+struct hkcdRay;
 // Hands the object pointer straight back.
-void* hkcdRay_ctor(void* object)
+void* hkcdRay_ctor(hkcdRay* object)
 {
     return object;
 }
@@ -5236,8 +5244,9 @@ Value& Value::hknpBodyId_ctor_hkHandle(const Value& other)
 
 // @f4 0x14001f890
 namespace ns_hknpBodyId_ctor_BGSProcedureRange {
+struct hknpBodyId;
 // Hands the object pointer straight back.
-void* hknpBodyId_ctor_BGSProcedureRange(void* object)
+void* hknpBodyId_ctor_BGSProcedureRange(hknpBodyId* object)
 {
     return object;
 }
@@ -5419,8 +5428,9 @@ unsigned short* CopyWordValue(unsigned short* destination, const unsigned short*
 
 // @f4 0x14001fa20
 namespace ns_hknpMaterialId_ctor_BGSProcedureRange {
+struct hknpMaterialId;
 // Hands the object pointer straight back.
-void* hknpMaterialId_ctor(void* object)
+void* hknpMaterialId_ctor(hknpMaterialId* object)
 {
     return object;
 }
@@ -8201,14 +8211,14 @@ namespace ns_NiPoint3_Dot {
 struct NiPoint3
 {
     float x, y, z;
-    float NiPoint3_Dot(const NiPoint3* o) const;
+    float NiPoint3_Dot(const NiPoint3& o) const;
     float Dot(const NiPoint3& o) const { return y * o.y + x * o.x + z * o.z; }
     float DotR(const NiPoint3& o) const { return o.y * y + o.x * x + o.z * z; }
 };
 
-float NiPoint3::NiPoint3_Dot(const NiPoint3* o) const
+float NiPoint3::NiPoint3_Dot(const NiPoint3& o) const
 {
-    return Dot(*o);
+    return Dot(o);
 }
 }   // namespace ns_NiPoint3_Dot
 
@@ -8220,12 +8230,12 @@ struct NiPoint3A
     float y;
     float z;
     float w;
-    float NiPoint3A_Dot(NiPoint3A* b);
+    float NiPoint3A_Dot(const NiPoint3A& b);
 };
 
-float NiPoint3A::NiPoint3A_Dot(NiPoint3A* b)
+float NiPoint3A::NiPoint3A_Dot(const NiPoint3A& b)
 {
-    __m128 t = _mm_mul_ps(_mm_load_ps((float*)this), _mm_load_ps((float*)b));
+    __m128 t = _mm_mul_ps(_mm_load_ps((float*)this), _mm_load_ps((float*)&b));
     __m128 u = _mm_shuffle_ps(t, t, 0x99);
     t = _mm_add_ss(t, u);
     u = _mm_shuffle_ps(u, u, 0x55);
@@ -8426,6 +8436,7 @@ void** FUN_00000000(const uint8_t* self, void** result)
 
 // @f4 0x140022ed0
 namespace ns_BSNavmeshRaycast_FindExitEdge {
+class BSNavmeshRaycast;
 extern "C" int BSNavmesh_FindExitEdge(void* a, uint16_t b, void* c, void* d, void* e);
 
 class BSNavmesh;
@@ -8437,10 +8448,10 @@ struct BSFastNavmeshEdgeLocation {
     char pad2[8];
 };
 
-bool BSNavmeshRaycast_FindExitEdge(void* unused, BSFastNavmeshEdgeLocation* s, void* arRayStart, void* arRayEnd)
+bool BSNavmeshRaycast_FindExitEdge(BSNavmeshRaycast* unused, BSFastNavmeshEdgeLocation& s, void* arRayStart, void* arRayEnd)
 {
-    int r = BSNavmesh_FindExitEdge(s->pNavMesh, s->usTriangle, arRayStart, arRayEnd, (char*)s + 0x18);
-    s->iEdgeIndex = r;
+    int r = BSNavmesh_FindExitEdge(s.pNavMesh, s.usTriangle, arRayStart, arRayEnd, (char*)&s + 0x18);
+    s.iEdgeIndex = r;
     return r != -1;
 }
 }   // namespace ns_BSNavmeshRaycast_FindExitEdge
@@ -8453,7 +8464,7 @@ struct MovementParameters {
     void* f00; void* f08; void* f10; void* f18;
     float fAcceleration;
 };
-float MovementParameters_GetAcceleration(MovementParameters* self) { return self->fAcceleration; }
+float MovementParameters_GetAcceleration(const MovementParameters* self) { return self->fAcceleration; }
 }   // namespace ns_MovementParameters_GetAcceleration
 
 // @f4 0x140022f20
@@ -8879,7 +8890,7 @@ struct MovementParameters {
     int   fAcceleration;
     float fDeceleration;
 };
-float MovementParameters_GetDeceleration(MovementParameters* self) { return self->fDeceleration; }
+float MovementParameters_GetDeceleration(const MovementParameters* self) { return self->fDeceleration; }
 }   // namespace ns_MovementParameters_GetDeceleration
 
 // @f4 0x140023430
@@ -9233,6 +9244,7 @@ void* BSTSmartPointer_GetPtr_BSPathingSolution(RawHolder* self)
 
 // @f4 0x140023710
 namespace ns_GetPtr_IMovementParameters {
+class IMovementParameters;
 // Object read by this accessor: the pointer it holds sits at 0.
 struct PointerField
 {
@@ -11968,9 +11980,10 @@ void ShiftInsertRanges(uint8_t* base, uint32_t index, uint32_t endIndex)
 
 // @f4 0x140026a20
 namespace ns_NiPoint3A_Unitize {
+class NiPoint3A;
 extern __m128 DirectX_g_XMInfinity;
 
-void NiPoint3A_Unitize(void* p)
+void NiPoint3A_Unitize(NiPoint3A* p)
 {
     float* pf = (float*)p;
     __m128 v = _mm_load_ps(pf);
@@ -12051,15 +12064,15 @@ public:
     virtual void set(float v) {}
 };
 
-void MovementParameters_Write(MovementParameters* self, BSPathingStreamWrite* sink)
+void MovementParameters_Write(const MovementParameters* self, BSPathingStreamWrite& sink)
 {
-    sink->set(self->f1c);
-    sink->set(self->f20);
-    sink->set(self->f24);
-    sink->set(self->f10);
-    sink->set(self->f14);
-    sink->set(self->f18);
-    sink->set(self->f28);
+    sink.set(self->f1c);
+    sink.set(self->f20);
+    sink.set(self->f24);
+    sink.set(self->f10);
+    sink.set(self->f14);
+    sink.set(self->f18);
+    sink.set(self->f28);
 }
 }   // namespace ns_MovementParameters_Write
 

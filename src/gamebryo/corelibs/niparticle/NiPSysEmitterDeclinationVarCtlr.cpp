@@ -35,7 +35,7 @@ struct NiPSysEmitterDeclinationVarCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysEmitterDeclinationVarCtlr_CreateClone(NiPSysEmitterDeclinationVarCtlr* self, NiCloningProcess* cloning)
+NiObject* NiPSysEmitterDeclinationVarCtlr_CreateClone(NiPSysEmitterDeclinationVarCtlr* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysEmitterDeclinationVarCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -48,7 +48,7 @@ NiObject* NiPSysEmitterDeclinationVarCtlr_CreateClone(NiPSysEmitterDeclinationVa
 		clone->vtbl = &NiPSysEmitterDeclinationVarCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
 	save.Restore();
 	return (NiObject*)clone;
 }

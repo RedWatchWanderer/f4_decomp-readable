@@ -88,7 +88,7 @@ struct hknpClosestHitCollector
 };
 
 
-bool hknpClosestHitCollector_hasHit(hknpClosestHitCollector* apArg1)
+bool hknpClosestHitCollector_hasHit(const hknpClosestHitCollector* apArg1)
 {
     return (apArg1->m_hasHit != 0);
 }

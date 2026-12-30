@@ -208,6 +208,7 @@ void hkPseudoRandomGenerator::getRandomVectorRange(float value, hkVector4f& out)
 
 // @f4 0x141892040
 namespace ns_hkPseudoRandomGenerator_getRandomVector01 {
+class hkPseudoRandomGenerator;
 float hkPseudoRandomGenerator_getRandReal01(void* generator);
 
 struct hkVector4f
@@ -218,12 +219,12 @@ struct hkVector4f
     float w;
 };
 
-void hkPseudoRandomGenerator_getRandomVector01(void* generator, hkVector4f* out)
+void hkPseudoRandomGenerator_getRandomVector01(hkPseudoRandomGenerator* generator, hkVector4f& out)
 {
-    out->x = hkPseudoRandomGenerator_getRandReal01(generator);
-    out->y = hkPseudoRandomGenerator_getRandReal01(generator);
-    out->z = hkPseudoRandomGenerator_getRandReal01(generator);
-    out->w = hkPseudoRandomGenerator_getRandReal01(generator);
+    out.x = hkPseudoRandomGenerator_getRandReal01(generator);
+    out.y = hkPseudoRandomGenerator_getRandReal01(generator);
+    out.z = hkPseudoRandomGenerator_getRandReal01(generator);
+    out.w = hkPseudoRandomGenerator_getRandReal01(generator);
 }
 }   // namespace ns_hkPseudoRandomGenerator_getRandomVector01
 

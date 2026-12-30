@@ -177,7 +177,7 @@ struct PipboyCommand {
     uint32_t uiId;
 };
 
-extern "C" void PipboyCommand_DoValidate(PipboyCommand* self)
+extern "C" void PipboyCommand_DoValidate(const PipboyCommand* self)
 {
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

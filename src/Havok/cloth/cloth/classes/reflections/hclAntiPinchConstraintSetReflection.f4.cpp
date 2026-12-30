@@ -15,7 +15,7 @@ public:
     virtual ~hclAntiPinchConstraintSet();
 };
 
-void finishLoadedObjecthclAntiPinchConstraintSet(void* a_object, uint32_t a_flag)
+void finishLoadedObjecthclAntiPinchConstraintSet(void* a_object, int a_flag)
 {
     ::new (a_object) hclAntiPinchConstraintSet(a_flag);
 }

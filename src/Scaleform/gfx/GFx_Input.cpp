@@ -181,7 +181,7 @@ struct EventData
 
 EventData* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(void* self);
 
-void Scaleform_GFx_InputEventsQueue_AddGamePadAnalogEvent(void* self, uint32_t value, float x, float y, uint8_t flag)
+void Scaleform_GFx_InputEventsQueue_AddGamePadAnalogEvent(void* self, unsigned long value, float x, float y, uint8_t flag)
 {
     EventData* data = Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(self);
     data->type = 4;
@@ -294,13 +294,13 @@ struct Object {
 struct InputEventsQueue {
     uint8_t unk00[0x1f58];
     uint32_t mask;
-    Object* AddMouseButtonEvent(int index, float* pos, int buttonsSt, uint8_t flags);
+    Object* AddMouseButtonEvent(unsigned int index, float* pos, unsigned int buttonsSt, uint8_t flags);
 };
 
 extern float real_00800000;
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
-Object* InputEventsQueue::AddMouseButtonEvent(int index, float* pos, int buttonsSt, uint8_t flags)
+Object* InputEventsQueue::AddMouseButtonEvent(unsigned int index, float* pos, unsigned int buttonsSt, uint8_t flags)
 {
     float x = pos[0];
     if (x != real_00800000)
@@ -361,11 +361,11 @@ struct Object {
 struct InputEventsQueue {
     uint8_t unk00[0x1f58];
     uint32_t mask;
-    Object* AddMouseWheel(int index, const float* value, int flags);
+    Object* AddMouseWheel(unsigned int index, const float* value, int flags);
 };
 uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer*);
 
-Object* InputEventsQueue::AddMouseWheel(int index, const float* value, int flags)
+Object* InputEventsQueue::AddMouseWheel(unsigned int index, const float* value, int flags)
 {
     float v = value[0];
     if (v != real_00800000)

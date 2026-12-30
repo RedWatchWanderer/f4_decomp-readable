@@ -490,6 +490,7 @@ bool IMenu::PassesRenderConditionText(MENU_RENDER_CONTEXT aeReason, const BSFixe
 
 // @f4 0x14210f450
 namespace ns_IMenu_DisplayMenu {
+class IMenu;
 struct Settings {
     uint8_t pad0[0x248];
     uint8_t flag;
@@ -519,7 +520,7 @@ struct Handle {
     }
 };
 
-extern "C" void IMenu_DisplayMenu(void* self, bool enable)
+extern "C" void IMenu_DisplayMenu(IMenu* self, bool enable)
 {
     void* obj = *(void* *)&((fields::IMenu *)self)->pUIMovie_pObject;
     if (obj) {

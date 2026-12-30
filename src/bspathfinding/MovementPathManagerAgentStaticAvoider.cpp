@@ -269,11 +269,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Keeps the
 // registry at +0x38 and asks it for its two interfaces, stored at +0x20 and +0x28.
-void MovementPathManagerAgentStaticAvoider_RegisterWithController(MovementPathManagerAgentStaticAvoider* object, IMovementControllerRegisterInterface* registry)
+void MovementPathManagerAgentStaticAvoider_RegisterWithController(MovementPathManagerAgentStaticAvoider* object, IMovementControllerRegisterInterface& registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38) = registry;
-    registry->Find(&IMovementQueryStaticAvoider_TypeString, bytes + 0x20);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38) = &registry;
+    registry.Find(&IMovementQueryStaticAvoider_TypeString, bytes + 0x20);
     (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38))->Find(&IMovementSetStaticAvoider_TypeString, bytes + 0x28);
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_RegisterWithController
@@ -515,7 +515,7 @@ extern const float fAcceptableErrorRatioC_uValue_str;  // a scale factor (0.9)
 
 // src: RTTI (slot 2 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Answers true
 // while the value at +0x9C is below +0x3C and the scaled value at +0x48 is below +0x40.
-bool MovementPathManagerAgentStaticAvoider_GetIsBlocked(MovementPathManagerAgentStaticAvoider* object)
+bool MovementPathManagerAgentStaticAvoider_GetIsBlocked(const MovementPathManagerAgentStaticAvoider* object)
 {
     const float* fields = reinterpret_cast<const float*>(object);
     if (fields[0x9C / 4] >= fields[0x3C / 4] || fAcceptableErrorRatioC_uValue_str * fields[0x48 / 4] >= fields[0x40 / 4]) {
@@ -665,15 +665,15 @@ void BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* stream, 
 // src: RTTI (slot 12 of MovementPathManagerAgentStaticAvoider's vtable); the function's name is not known. Loads what
 // slot 11 saves: the members at +0x40 and +0x78, the handle at +0xB0, the floats at +0xB8 and +0xBC and the value at
 // +0xC0.
-void MovementPathManagerAgentStaticAvoider_LoadGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamRead* stream)
+void MovementPathManagerAgentStaticAvoider_LoadGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamRead& stream)
 {
-    MovementErrorTracker_Read(agent->unk40, stream);
-    BSPathingStream_Trait_Read_BSPathingAvoidNode(stream, agent->unk78);
-    stream->ReadHandle(agent->unkB0);
-    stream->ReadFloat(&agent->fErrorDistanceThreshold);
-    stream->ReadFloat(&agent->fErrorTimeThreshold);
+    MovementErrorTracker_Read(agent->unk40, &stream);
+    BSPathingStream_Trait_Read_BSPathingAvoidNode(&stream, agent->unk78);
+    stream.ReadHandle(agent->unkB0);
+    stream.ReadFloat(&agent->fErrorDistanceThreshold);
+    stream.ReadFloat(&agent->fErrorTimeThreshold);
     uint32_t value;
-    stream->ReadUInt32(&value);
+    stream.ReadUInt32(&value);
     agent->eState = value;
 }
 }   // namespace ns_MovementPathManagerAgentStaticAvoider_LoadGame

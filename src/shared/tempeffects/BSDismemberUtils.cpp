@@ -679,6 +679,8 @@ void BSDismember_CalculateValidDismembermentLocations_bool(Actor* context, bool 
 
 // @f4 0x1402996e0
 namespace ns_BSDismember_CalculateValidDismembermentLocations_NiAVObject {
+class Actor;
+class NiAVObject;
 struct ItemBlock
 {
     void* items[0x20];
@@ -703,7 +705,7 @@ extern "C" void BSDismember_CalculateValidDismembermentLocations_BSGeometry(void
 extern "C" void BSTObjectArena_dtor_BSSubIndexTriShape(Collection* collection);
 
 // src: PC_PDB_2019 0x1402996e0
-void BSDismember_CalculateValidDismembermentLocations_NiAVObject(void* context, void* source)
+void BSDismember_CalculateValidDismembermentLocations_NiAVObject(Actor* context, NiAVObject* source)
 {
     Collection collection;
     BSTObjectArenaScrapAllocBase_ctor(&collection);
@@ -5825,14 +5827,15 @@ void BSGeometrySegmentSharedData::BSGeometrySegmentSharedData_ClearValidCutOffse
 
 // @f4 0x1402a1340
 namespace ns_NiPoint3A_CloseEnough {
+class NiPoint3A;
     struct __declspec(align(16)) NiPoint3A { float x, y, z, w;
-    bool CloseEnough(NiPoint3A* b, float eps);
+    bool CloseEnough(const NiPoint3A& b, float eps);
 };
-bool NiPoint3A::CloseEnough(NiPoint3A* b, float eps)
+bool NiPoint3A::CloseEnough(const NiPoint3A& b, float eps)
 {
     __m128 av = _mm_load_ps(&x);
     __m128 z = _mm_setzero_ps();
-    __m128 d = _mm_sub_ps(av, _mm_load_ps(&b->x));
+    __m128 d = _mm_sub_ps(av, _mm_load_ps(&b.x));
     __m128 ad = _mm_max_ps(_mm_sub_ps(z, d), d);
     __m128 e = _mm_set1_ps(eps);
     __m128 c = _mm_cmple_ps(ad, e);
@@ -6282,6 +6285,7 @@ int BSSubIndexTriShape::QNumCustomIndices() { return uiNumCustomIndices; }
 
 // @f4 0x1402a19b0
 namespace ns_BSDismember_DismembermentData_QOriginalTri {
+class BSSubIndexTriShape;
 struct DismembermentData {
     char m_pad_0x0[0x347110];
     void* pOriginalTri;
@@ -6305,6 +6309,7 @@ uint32_t BSGeometrySegmentData::QProcessedCutOffsets()
 
 // @f4 0x1402a19d0
 namespace ns_BSSkin_Instance_QRootParent {
+class NiAVObject;
 struct Instance {
     uint64_t unk00;
     uint64_t unk08;

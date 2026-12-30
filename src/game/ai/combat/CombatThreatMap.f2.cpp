@@ -248,7 +248,7 @@ struct CombatThreat
     float fEndTimeStamp;
 };
 
-bool CombatThreat_CheckValid(CombatThreat* target, TESObjectREFR* object)
+bool CombatThreat_CheckValid(const CombatThreat* target, TESObjectREFR* object)
 {
     if (object != nullptr)
     {
@@ -343,7 +343,7 @@ struct TESObjectREFR
 
 // Reports whether the object qualifies.
 // src: reasoned name
-bool CombatThreatMelee_CheckValid(CombatThreatMelee* self, TESObjectREFR* apThreat)
+bool CombatThreatMelee_CheckValid(const CombatThreatMelee* self, TESObjectREFR* apThreat)
 {
     if (apThreat != NULL)
     {

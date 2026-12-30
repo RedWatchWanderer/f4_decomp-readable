@@ -570,10 +570,11 @@ void TESObjectREFR::TESObjectREFRSync_Remove()
 
 // @f4 0x140487600
 namespace ns_TESObjectREFRSync_ClearSyncControllerFrom3D {
+class NiAVObject;
 void ClearSyncControllerFrom3DFunctor();
 void BSVisit_TraverseScenegraphAVObjects_BSVisitControl(void*, void (*)());
 
-void TESObjectREFRSync_ClearSyncControllerFrom3D(void* apArg1)
+void TESObjectREFRSync_ClearSyncControllerFrom3D(NiAVObject* apArg1)
 {
     BSVisit_TraverseScenegraphAVObjects_BSVisitControl(apArg1, ClearSyncControllerFrom3DFunctor);
 }
@@ -706,12 +707,13 @@ TESObjectREFRSync::REFRSyncController::Add(
 
 // @f4 0x140487e80
 namespace ns_TESObjectREFRSync_REFRSyncController_Remove {
+class NiAVObject;
 extern unsigned char TESObjectREFRSync_REFRSyncController_ms_RTTI[];
 
 void NiObjectNET_RemoveController(void*, void*);
 void* NiObjectNET_GetController(void*, void*);
 
-bool TESObjectREFRSync_REFRSyncController_Remove(void* object)
+bool TESObjectREFRSync_REFRSyncController_Remove(NiAVObject* object)
 {
     if (object != 0) {
         void* result = NiObjectNET_GetController(object, TESObjectREFRSync_REFRSyncController_ms_RTTI);

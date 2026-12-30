@@ -2755,10 +2755,10 @@ class BGSProjectile;
 struct TESAmmo {
     char m_pad_0x0[0x160];
     BGSProjectile* data_pProjectile;
-    void* GetProjectile();
+    BGSProjectile* GetProjectile();
 };
 
-void* TESAmmo::GetProjectile() { return data_pProjectile; }
+BGSProjectile* TESAmmo::GetProjectile() { return data_pProjectile; }
 }   // namespace ns_TESAmmo_GetProjectile
 
 // @f4 0x14030e830
@@ -2812,10 +2812,10 @@ class BGSProjectile;
 struct TESAmmo {
     char m_pad_0x0[0x160];
     void* data_pProjectile;
-    void SetProjectile(void* v);
+    void SetProjectile(BGSProjectile* v);
 };
 
-void TESAmmo::SetProjectile(void* v) { data_pProjectile = v; }
+void TESAmmo::SetProjectile(BGSProjectile* v) { data_pProjectile = v; }
 }   // namespace ns_TESAmmo_SetProjectile
 
 // @f4 0x14030e8d0

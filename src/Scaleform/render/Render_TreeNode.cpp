@@ -1992,7 +1992,7 @@ void Scaleform_Render_StateBag_SetStateVoid(void*, void*, Obj_t*);
 void Scaleform_RefCountImpl_Release(Obj_t*);
 }
 
-void Scaleform_Render_TreeNode_DisableBatching(void* source, uint8_t flag)
+void Scaleform_Render_TreeNode_DisableBatching(void* source, bool flag)
 {
     void* context = Scaleform_Render_ContextImpl_Entry_getWritableData(source, 0x400000);
     uintptr_t src = (uintptr_t)source;
@@ -4672,7 +4672,7 @@ namespace ns_Scaleform_Render_TreeNodeArray_allocByCapacity {
 typedef uint64_t (*Callback4R)(uint64_t, uint64_t, uint64_t, uint64_t);
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_TreeNodeArray_allocByCapacity(uint64_t self,int64_t capacity,uint64_t size)
+void Scaleform_Render_TreeNodeArray_allocByCapacity(uint64_t self,unsigned __int64 capacity,uint64_t size)
 {
   uint32_t *value1;
 

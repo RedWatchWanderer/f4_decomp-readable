@@ -819,7 +819,7 @@ struct Node
 
 extern Node NiAVObject_ms_RTTI;
 
-bool NiMultiTargetTransformController_TargetIsRequiredType(NiMultiTargetTransformController* object)
+bool NiMultiTargetTransformController_TargetIsRequiredType(const NiMultiTargetTransformController* object)
 {
     NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
@@ -1109,10 +1109,10 @@ class NiInterpolator : public NiObject
 class NiMultiTargetTransformController : public NiObject
 {
 public:
-    bool NiMultiTargetTransformController_InterpolatorIsCorrectType(const NiInterpolator* interpolator, uint16_t index) const;
+    bool NiMultiTargetTransformController_InterpolatorIsCorrectType(NiInterpolator* interpolator, uint16_t index) const;
 };
 
-bool NiMultiTargetTransformController::NiMultiTargetTransformController_InterpolatorIsCorrectType(const NiInterpolator* interpolator, uint16_t index) const
+bool NiMultiTargetTransformController::NiMultiTargetTransformController_InterpolatorIsCorrectType(NiInterpolator* interpolator, uint16_t index) const
 {
     return interpolator->unknown198();
 }

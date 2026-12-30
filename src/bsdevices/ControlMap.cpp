@@ -157,12 +157,12 @@ struct Source;
 struct ControlMap
 {
     bool ControlMap_DoRemapButton(const void* source, uint32_t pass, uint32_t limit, Scratch* scratch, uint32_t* next);
-    bool ControlMap_RemapButton(Source* source, uint32_t pass, uint32_t limit);
+    bool ControlMap_RemapButton(Source* source, uint32_t pass, int limit);
 };
 
 // Runs one pass over the source.  For passes 0 and 1 a successful run is followed by the opposite pass, and
 // then by a pass over whatever that left in the scratch buffer.
-bool ControlMap::ControlMap_RemapButton(Source* source, uint32_t pass, uint32_t limit)
+bool ControlMap::ControlMap_RemapButton(Source* source, uint32_t pass, int limit)
 {
     Scratch scratch;
     BSFixedString_ctor(&scratch);
@@ -311,10 +311,11 @@ void __fastcall ControlMap_LoadRemappingsFromFile(ControlMap* controlMap)
 
 // @f4 0x141b282b0
 namespace ns_ControlMap_ClearRemappings {
+class ControlMap;
 extern unsigned char ControlMapString[];
 void ControlMap_DoLoadControlMapFile(void*, void*);
 
-void ControlMap_ClearRemappings(void* apArg1)
+void ControlMap_ClearRemappings(ControlMap* apArg1)
 {
     ControlMap_DoLoadControlMapFile(apArg1, ControlMapString);
 }

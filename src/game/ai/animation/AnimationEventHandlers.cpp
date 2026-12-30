@@ -1192,13 +1192,14 @@ int32_t AnimationEventHandlers_lambda_dd3e9cc0_operator_call(void** owner)
 
 // @f4 0x140f6b2b0
 namespace ns_AttackWinStartHandler_executeHandler {
+class AttackWinStartHandler;
 struct Tag {};
 
 void GetMeleeEquipIndexFromPayload(void*, void*);
 extern "C" __declspec(noalias) int Actor_GetAttackState(void*, int);
 __declspec(noalias) void* Actor_SetAttackState(void*, int32_t, int);
 
-uint8_t AttackWinStartHandler_executeHandler(void* apThis, void* arActor, Tag)
+uint8_t AttackWinStartHandler_executeHandler(AttackWinStartHandler* apThis, void* arActor, Tag)
 {
     int equipIndex;
     GetMeleeEquipIndexFromPayload(&equipIndex, arActor);
@@ -2240,6 +2241,7 @@ bool VoiceSpellCastHandler_executeHandler(void* apArg1, Actor* apArg2)
 
 // @f4 0x140f6b6c0
 namespace ns_WeaponBeginDrawHandler_executeHandler {
+class WeaponBeginDrawHandler;
 struct AIProcess {
     uint8_t unk00;
 };
@@ -2270,15 +2272,15 @@ bool Actor_IsOnMount(Actor* obj);
 void PlayerCamera_ProcessWeaponDrawnChange(PlayerCamera* manager, bool flag);
 }
 
-bool WeaponBeginDrawHandler_executeHandler(void* unused, Actor* obj, void* unused2)
+bool WeaponBeginDrawHandler_executeHandler(WeaponBeginDrawHandler* unused, Actor& obj, void* unused2)
 {
     void* holder[2];
-    holder[0] = obj;
+    holder[0] = &obj;
     uint8_t code = 0x2b;
     holder[1] = holder;
 
-    AIProcess* source = obj->pCurrentProcess;
-    BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(source, obj);
+    AIProcess* source = obj.pCurrentProcess;
+    BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(source, &obj);
     if (lock)
         lock->Lock();
 
@@ -2293,12 +2295,12 @@ bool WeaponBeginDrawHandler_executeHandler(void* unused, Actor* obj, void* unuse
     if (lock)
         lock->Unlock();
 
-    uint32_t masked = (obj->flags >> 1) & 7u;
+    uint32_t masked = (obj.flags >> 1) & 7u;
     if ((int32_t)masked < 3) {
         uint64_t output;
         PlayerCamera* manager = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-        Result* result = Actor_GetActorHandle(obj, &output);
-        if (result->value == manager->hCameraTarget || Actor_IsOnMount(obj))
+        Result* result = Actor_GetActorHandle(&obj, &output);
+        if (result->value == manager->hCameraTarget || Actor_IsOnMount(&obj))
             PlayerCamera_ProcessWeaponDrawnChange(BSTSingletonSDMBase_pinstanceS_PlayerCamera, true);
     }
 
@@ -2665,6 +2667,7 @@ bool HitFrameHandler::executeHandler(Actor& arActor, const BSFixedString& arPayl
 
 // @f4 0x140f6b9a0
 namespace ns_AnticipateAttackHandler_executeHandler {
+class AnticipateAttackHandler;
 // The 8-byte result filled by the lookup.  src: reasoned name
 struct AttackInfo {
     uint64_t m_uValue;   // +0x00
@@ -2678,7 +2681,7 @@ extern "C" void Actor_AnticipateMeleeAttack(void* pTarget, uint32_t uValue);
 
 // Starts the handler with the looked-up value.
 // src: RTTI (AnticipateAttackHandler, virtual function slot 1)
-bool AnticipateAttackHandler_executeHandler(void* self, void* pTarget, void* pArg)
+bool AnticipateAttackHandler_executeHandler(AnticipateAttackHandler* self, void* pTarget, void* pArg)
 {
     (void)self;
 
@@ -3060,13 +3063,13 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 void PlayerCamera_StopFurnitureMode(unsigned __int64, unsigned char);
 void BedEnterHandler_executeHandler(unsigned __int64, Actor*, unsigned __int64);
 
-void PlayerBedEnterHandler_executeHandler(unsigned __int64 auiArg0, Actor* apArg1, unsigned __int64 auiArg2)
+void PlayerBedEnterHandler_executeHandler(unsigned __int64 auiArg0, Actor& apArg1, unsigned __int64 auiArg2)
 {
-	if ((apArg1->u134 & 0xc0000) == 0x40000)
+	if ((apArg1.u134 & 0xc0000) == 0x40000)
 	{
 	PlayerCamera_StopFurnitureMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1);
 	}
-	BedEnterHandler_executeHandler(auiArg0, apArg1, auiArg2);
+	BedEnterHandler_executeHandler(auiArg0, &apArg1, auiArg2);
 }
 }   // namespace ns_PlayerBedEnterHandler_executeHandler
 
@@ -3839,9 +3842,10 @@ bool ExecuteHandler(FlightActionEndHandler* handler, Actor& actor, const BSFixed
 
 // @f4 0x140f6c650
 namespace ns_FlightActionGrabHandler_executeHandler {
+class FlightActionGrabHandler;
 void FlightActionHelper_ConfigureConstraint(void*, void*, unsigned char);
 
-void FlightActionGrabHandler_executeHandler(void* apArg1, void* apArg2, void* apArg3)
+void FlightActionGrabHandler_executeHandler(FlightActionGrabHandler* apArg1, void* apArg2, void* apArg3)
 {
     FlightActionHelper_ConfigureConstraint(apArg2, apArg3, 1);
 }
@@ -3849,9 +3853,10 @@ void FlightActionGrabHandler_executeHandler(void* apArg1, void* apArg2, void* ap
 
 // @f4 0x140f6c670
 namespace ns_FlightActionReleaseHandler_executeHandler {
+class FlightActionReleaseHandler;
 void FlightActionHelper_ConfigureConstraint(void*, void*, int);
 
-void FlightActionReleaseHandler_executeHandler(void* apArg1, void* apArg2, void* apArg3)
+void FlightActionReleaseHandler_executeHandler(FlightActionReleaseHandler* apArg1, void* apArg2, void* apArg3)
 {
     FlightActionHelper_ConfigureConstraint(apArg2, apArg3, 0);
 }
@@ -3970,6 +3975,8 @@ bool BowDrawnHandler::executeHandler(Actor& arActor, const BSFixedString& arPayl
 
 // @f4 0x140f6c9a0
 namespace ns_BowReleaseHandler_executeHandler {
+class Actor;
+class BowReleaseHandler;
 extern "C" {
 int BSFixedString_QLength(void* aPayload);                       // BSFixedString::QLength
 const char* BSFixedString_QString(void* aPayload);               // BSFixedString::QString
@@ -3996,7 +4003,7 @@ BGSEquipIndex* Actor_GetWeaponEquipIndex(Actor* aActor, BGSEquipIndex* aOut, con
 void Actor_SetAttackState(Actor* aActor, BGSEquipIndex aState, unsigned int aAttackState); // Actor::SetAttackState
 }
 
-char BowReleaseHandler_executeHandler(void* aThis, Actor* arActor, void* arPayload) // BowReleaseHandler::executeHandler  // src: PDB 1.10.155
+char BowReleaseHandler_executeHandler(BowReleaseHandler* aThis, Actor& arActor, void* arPayload) // BowReleaseHandler::executeHandler  // src: PDB 1.10.155
 {
     int fromPayload = 0;
     int payloadEquipIndex = 0;
@@ -4008,7 +4015,7 @@ char BowReleaseHandler_executeHandler(void* aThis, Actor* arActor, void* arPaylo
     {
         BGSObjectInstance_ctor_TESForm(&defaultInstance, nullptr, nullptr);
         fromPayload = 1;
-        weaponEquipIndex = Actor_GetWeaponEquipIndex(arActor, &defaultEquipIndex, &defaultInstance);
+        weaponEquipIndex = Actor_GetWeaponEquipIndex(&arActor, &defaultEquipIndex, &defaultInstance);
     }
     else
     {
@@ -4029,7 +4036,7 @@ char BowReleaseHandler_executeHandler(void* aThis, Actor* arActor, void* arPaylo
             }
         }
     }
-    Actor_SetAttackState(arActor, equipState, 0xBu);
+    Actor_SetAttackState(&arActor, equipState, 0xBu);
     return 1;
 }
 }   // namespace ns_BowReleaseHandler_executeHandler
@@ -6007,7 +6014,7 @@ struct Actor
 
 struct IdleDialogueExitHandler
 {
-    bool IdleDialogueExitHandler_executeHandler(Actor* actor, uint32_t taskFlags);
+    bool IdleDialogueExitHandler_executeHandler(Actor& actor, uint32_t taskFlags);
 };
 
 ActorPackage* AIProcess_GetCurrentProcessIdle(ActorProcess* process);
@@ -6016,9 +6023,9 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 void AIProcess_SetupSpecialIdle(ActorProcess* process, Actor* actor, uint32_t reason,
                    ActorPackage* package, bool immediate, ObjectReference* target);
 
-bool IdleDialogueExitHandler::IdleDialogueExitHandler_executeHandler(Actor* actor, uint32_t taskFlags)
+bool IdleDialogueExitHandler::IdleDialogueExitHandler_executeHandler(Actor& actor, uint32_t taskFlags)
 {
-    ActorProcess* process = actor->Process();
+    ActorProcess* process = actor.Process();
     if (process)
     {
         ActorPackage* package = AIProcess_GetCurrentProcessIdle(process);
@@ -6030,7 +6037,7 @@ bool IdleDialogueExitHandler::IdleDialogueExitHandler_executeHandler(Actor* acto
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(handle, &lookup.reference);
         const ReferenceLookup target = lookup;
         if (package)
-            AIProcess_SetupSpecialIdle(process, actor, 0x35, package, true, target.reference);
+            AIProcess_SetupSpecialIdle(process, &actor, 0x35, package, true, target.reference);
         target.Release();
     }
     return true;
@@ -7036,9 +7043,10 @@ bool ExecuteHandler(AttackStateChangeHandler0* handler, Actor& actor, const BSFi
 
 // @f4 0x140f6e810
 namespace ns_AttackStateChangeHandler1_executeHandler {
+class AttackStateChangeHandler1;
 void AttackStateChangeHandler_HandleAttackStateChange(void* a, void* b, void* c, uint32_t kind);
 
-bool AttackStateChangeHandler1_executeHandler(void* a, void* b, void* c)
+bool AttackStateChangeHandler1_executeHandler(AttackStateChangeHandler1* a, void* b, void* c)
 {
     AttackStateChangeHandler_HandleAttackStateChange(a, b, c, 1);
     return true;
@@ -7047,9 +7055,10 @@ bool AttackStateChangeHandler1_executeHandler(void* a, void* b, void* c)
 
 // @f4 0x140f6e830
 namespace ns_AttackStateChangeHandler2_executeHandler {
+class AttackStateChangeHandler2;
 void AttackStateChangeHandler_HandleAttackStateChange(void* a, void* b, void* c, uint32_t kind);
 
-bool AttackStateChangeHandler2_executeHandler(void* a, void* b, void* c)
+bool AttackStateChangeHandler2_executeHandler(AttackStateChangeHandler2* a, void* b, void* c)
 {
     AttackStateChangeHandler_HandleAttackStateChange(a, b, c, 2);
     return true;
@@ -7058,9 +7067,10 @@ bool AttackStateChangeHandler2_executeHandler(void* a, void* b, void* c)
 
 // @f4 0x140f6e850
 namespace ns_AttackStateChangeHandler3_executeHandler {
+class AttackStateChangeHandler3;
 void AttackStateChangeHandler_HandleAttackStateChange(void* a, void* b, void* c, uint32_t kind);
 
-bool AttackStateChangeHandler3_executeHandler(void* a, void* b, void* c)
+bool AttackStateChangeHandler3_executeHandler(AttackStateChangeHandler3* a, void* b, void* c)
 {
     AttackStateChangeHandler_HandleAttackStateChange(a, b, c, 3);
     return true;
@@ -7069,9 +7079,10 @@ bool AttackStateChangeHandler3_executeHandler(void* a, void* b, void* c)
 
 // @f4 0x140f6e870
 namespace ns_AttackStateChangeHandler4_executeHandler {
+class AttackStateChangeHandler4;
 void AttackStateChangeHandler_HandleAttackStateChange(void* a, void* b, void* c, uint32_t kind);
 
-bool AttackStateChangeHandler4_executeHandler(void* a, void* b, void* c)
+bool AttackStateChangeHandler4_executeHandler(AttackStateChangeHandler4* a, void* b, void* c)
 {
     AttackStateChangeHandler_HandleAttackStateChange(a, b, c, 4);
     return true;
@@ -7112,15 +7123,15 @@ void Actor_SetGunState(Actor* actor, int a, bool b) throw();
 class AlertStateChangeHandler {
 public:
     virtual void Slot0();
-    virtual bool executeHandler(Actor* actor, const BSFixedString* event);
+    virtual bool executeHandler(Actor& actor, const BSFixedString& event);
 };
 
-bool AlertStateChangeHandler::executeHandler(Actor* actor, const BSFixedString* event)
+bool AlertStateChangeHandler::executeHandler(Actor& actor, const BSFixedString& event)
 {
-    if (event->pData == *BSAnimationGraphEventUtils_QStateEnterPayload())
-        Actor_SetGunState(actor, 3, true);
-    else if (event->pData == *BSAnimationGraphEventUtils_QStateExitPayload())
-        Actor_SetGunState(actor, 3, false);
+    if (event.pData == *BSAnimationGraphEventUtils_QStateEnterPayload())
+        Actor_SetGunState(&actor, 3, true);
+    else if (event.pData == *BSAnimationGraphEventUtils_QStateExitPayload())
+        Actor_SetGunState(&actor, 3, false);
     return true;
 }
 }   // namespace ns_AlertStateChangeHandler_executeHandler
@@ -7143,11 +7154,12 @@ bool HandlePairedObjectFlagEvent(void* handler, void* object, void* const* event
 
 // @f4 0x140f6e9b0
 namespace ns_GunDownStateChangeHandler_executeHandler {
+class GunDownStateChangeHandler;
 void* BSAnimationGraphEventUtils_QStateEnterPayload();
 void* BSAnimationGraphEventUtils_QStateExitPayload();
 void Actor_SetGunState(void* object, int flags, bool value);
 
-bool GunDownStateChangeHandler_executeHandler(void* unused, void* object, uint64_t* expected)
+bool GunDownStateChangeHandler_executeHandler(GunDownStateChangeHandler* unused, void* object, uint64_t* expected)
 {
     (void)unused;
     uint64_t* first = (uint64_t*)BSAnimationGraphEventUtils_QStateEnterPayload();
@@ -7170,6 +7182,7 @@ bool GunDownStateChangeHandler_executeHandler(void* unused, void* object, uint64
 
 // @f4 0x140f6ea10
 namespace ns_SneakStateChangeHandler_executeHandler {
+class SneakStateChangeHandler;
 // The object whose virtual is called.  src: reasoned name
 struct Actor
 {
@@ -7191,13 +7204,13 @@ extern "C" void** BSAnimationGraphEventUtils_QStateExitPayload(void* a1);
 
 // Selects the flag from the current pointer and applies it.
 // src: reasoned name
-bool SneakStateChangeHandler_executeHandler(void* self, Actor* arActor, void** arPayload)
+bool SneakStateChangeHandler_executeHandler(SneakStateChangeHandler* self, Actor& arActor, void** arPayload)
 {
     void* p = *BSAnimationGraphEventUtils_QStateEnterPayload(self);
     if (*arPayload == p)
-        ((VTable*)arActor->m_pVtable)->m_pVf900(arActor, true);
+        ((VTable*)arActor.m_pVtable)->m_pVf900(&arActor, true);
     else if (*arPayload == *BSAnimationGraphEventUtils_QStateExitPayload(p))
-        ((VTable*)arActor->m_pVtable)->m_pVf900(arActor, false);
+        ((VTable*)arActor.m_pVtable)->m_pVf900(&arActor, false);
 
     return true;
 }
@@ -7516,16 +7529,16 @@ LocalId* BSAnimationGraphEventUtils_QStateExitPayload();
 
 struct PlayerSneakStateChangeHandler {
     virtual void Reserved0();
-    virtual bool PlayerSneakStateChangeHandler_executeHandler(Actor* actor, const BSFixedString* event);
+    virtual bool PlayerSneakStateChangeHandler_executeHandler(Actor& actor, const BSFixedString& event);
 };
 
-bool PlayerSneakStateChangeHandler::PlayerSneakStateChangeHandler_executeHandler(Actor* actor, const BSFixedString* event)
+bool PlayerSneakStateChangeHandler::PlayerSneakStateChangeHandler_executeHandler(Actor& actor, const BSFixedString& event)
 {
     if (!(pPlayer_2->flags & 2)) {
-        if (event->pData == BSAnimationGraphEventUtils_QStateEnterPayload()->value)
-            actor->SetSneaking(true);
-        else if (event->pData == BSAnimationGraphEventUtils_QStateExitPayload()->value)
-            actor->SetSneaking(false);
+        if (event.pData == BSAnimationGraphEventUtils_QStateEnterPayload()->value)
+            actor.SetSneaking(true);
+        else if (event.pData == BSAnimationGraphEventUtils_QStateExitPayload()->value)
+            actor.SetSneaking(false);
     }
     return true;
 }
@@ -7549,9 +7562,10 @@ bool LoopingActivateHandler_executeHandler(void*, void* value2)
 
 // @f4 0x140f6ebd0
 namespace ns_UncullBoneHandler_executeHandler {
+class UncullBoneHandler;
 void TESObjectREFR_SetBoneCulled(void*, void*, int);
 
-void UncullBoneHandler_executeHandler(void* apArg1, void* apArg2, void* apArg3)
+void UncullBoneHandler_executeHandler(UncullBoneHandler* apArg1, void* apArg2, void* apArg3)
 {
     TESObjectREFR_SetBoneCulled(apArg2, apArg3, 0);
 }
@@ -7583,16 +7597,16 @@ bool TESObjectREFR_SetBoneCulled(Reference* ref, void* arg, bool flag);
 
 struct CullFurnitureBoneHandler {
     virtual void v0();
-    virtual bool executeHandler(Actor* actor, void* arg);
+    virtual bool executeHandler(Actor& actor, void* arg);
 };
 
-bool CullFurnitureBoneHandler::executeHandler(Actor* actor, void* arg)
+bool CullFurnitureBoneHandler::executeHandler(Actor& actor, void* arg)
 {
     uint32_t tmp;
     uint32_t a, b;
     const uint32_t* src;
-    if (actor->process) {
-        a = *AIProcess_GetCurrentFurnitureHandle(actor->process, &tmp);
+    if (actor.process) {
+        a = *AIProcess_GetCurrentFurnitureHandle(actor.process, &tmp);
         src = &a;
     } else {
         b = BSUntypedPointerHandle_21_5_hNull;
@@ -7639,16 +7653,16 @@ bool TESObjectREFR_SetBoneCulled(Reference* ref, void* arg, int flag);
 
 struct UncullFurnitureBoneHandler {
     virtual void v0();
-    virtual bool executeHandler(Actor* actor, void* arg);
+    virtual bool executeHandler(Actor& actor, void* arg);
 };
 
-bool UncullFurnitureBoneHandler::executeHandler(Actor* actor, void* arg)
+bool UncullFurnitureBoneHandler::executeHandler(Actor& actor, void* arg)
 {
     uint32_t tmp;
     uint32_t a, b;
     const uint32_t* src;
-    if (actor->process) {
-        a = *AIProcess_GetCurrentFurnitureHandle(actor->process, &tmp);
+    if (actor.process) {
+        a = *AIProcess_GetCurrentFurnitureHandle(actor.process, &tmp);
         src = &a;
     } else {
         b = BSUntypedPointerHandle_21_5_hNull;
@@ -7717,6 +7731,7 @@ unsigned char UncullWeaponsHandler_executeHandler(void*, Arg1* apArg1)
 
 // @f4 0x140f6edf0
 namespace ns_IdleFlavorHandler_executeHandler {
+class IdleFlavorHandler;
 struct Data { // ActionInput::Data  // src: PDB 1.10.155
     union {
         float fData;
@@ -7765,13 +7780,13 @@ void BSFixedString_dtor(BSFixedString* pString);              // BSFixedString::
 void ActionInput_dtor(ActionInput* pInput);                 // ActionInput::~ActionInput  // src: PDB 1.10.155
 }
 
-bool IdleFlavorHandler_executeHandler(void* aThis, Actor* arActor, void* arPayload) // IdleFlavorHandler::executeHandler  // src: PDB 1.10.155
+bool IdleFlavorHandler_executeHandler(IdleFlavorHandler* aThis, Actor& arActor, void* arPayload) // IdleFlavorHandler::executeHandler  // src: PDB 1.10.155
 {
     if (BSFixedString_QLength(arPayload) != 0)
     {
         const char* payloadString = BSFixedString_QString(arPayload);
         int flavorIndex = atoi(payloadString);
-        IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor->IAnimationGraphManagerHolder, (const BSFixedString*)FlavorIdleFilterIndexStrSC, flavorIndex);
+        IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor.IAnimationGraphManagerHolder, (const BSFixedString*)FlavorIdleFilterIndexStrSC, flavorIndex);
     }
 
     Data actionInputData;
@@ -7779,7 +7794,7 @@ bool IdleFlavorHandler_executeHandler(void* aThis, Actor* arActor, void* arPaylo
     BGSAction* action = (BGSAction*)AnimationSystemUtils_GetDefaultObjectForActionIdleFlavor();
 
     TESActionData actionData;
-    ActionInput_ctor(&actionData, 2, arActor, action, nullptr, actionInputData);
+    ActionInput_ctor(&actionData, 2, &arActor, action, nullptr, actionInputData);
     BSFixedString_ctor(&actionData.AnimEvent);
     BSFixedString_ctor(&actionData.TargetAnimEvent);
     actionData.pSequence = nullptr;
@@ -7789,8 +7804,8 @@ bool IdleFlavorHandler_executeHandler(void* aThis, Actor* arActor, void* arPaylo
     actionData.uiSequenceIndex = 0;
     actionData.uiFlags = 0;
 
-    bool result = BGSAnimationSystemUtils_RunActionOnActor_bool(arActor, &actionData, false);
-    IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor->IAnimationGraphManagerHolder, (const BSFixedString*)FlavorIdleFilterIndexStrSC, -1);
+    bool result = BGSAnimationSystemUtils_RunActionOnActor_bool(&arActor, &actionData, false);
+    IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor.IAnimationGraphManagerHolder, (const BSFixedString*)FlavorIdleFilterIndexStrSC, -1);
     actionData.vftable = (void**)BGSActionData_vftable;
     BSFixedString_dtor(&actionData.TargetAnimEvent);
     BSFixedString_dtor(&actionData.AnimEvent);
@@ -8079,6 +8094,7 @@ bool ExecuteHandler(AwakeSoundResumeHandler* handler, Actor& actor, const BSFixe
 
 // @f4 0x140f6f5f0
 namespace ns_PairedAttackDialogueHandler_executeHandler {
+class PairedAttackDialogueHandler;
 struct BSFixedString {
     const char* pData;
 };
@@ -8163,8 +8179,8 @@ struct BSScrapArray {
     BSTArrayBase base;
 };
 
-bool PairedAttackDialogueHandler_executeHandler(void* self, Actor& actor,
-                   const BSFixedString* unused)
+bool PairedAttackDialogueHandler_executeHandler(PairedAttackDialogueHandler* self, Actor& actor,
+                   const BSFixedString& unused)
 {
     actor.StopCurrentDialogue(0);
     BSPointerHandle actorHandle;
@@ -8558,6 +8574,7 @@ bool ExecuteHandler(SandManKillHandler* handler, Actor& actor, const BSFixedStri
 
 // @f4 0x140f6fba0
 namespace ns_KnockdownHandler_executeHandler {
+class KnockdownHandler;
 
 struct Data { // ActionInput::Data  // src: PDB 1.10.155
     union {
@@ -8619,27 +8636,27 @@ void TESActionData_DoIt(TESActionData* pData);                          // TESAc
 void ActionInput_dtor(ActionInput* pInput);                           // ActionInput::~ActionInput  // src: PDB 1.10.155
 }
 
-char KnockdownHandler_executeHandler(void* aThis, Actor* arActor, const void* arFormal) // KnockdownHandler::executeHandler  // src: PDB 1.10.155
+char KnockdownHandler_executeHandler(KnockdownHandler* aThis, Actor& arActor, const void* arFormal) // KnockdownHandler::executeHandler  // src: PDB 1.10.155
 {
-    if (Actor_CanKnockDown(arActor, false))
+    if (Actor_CanKnockDown(&arActor, false))
     {
-        AIProcess* currentProcess = arActor->pCurrentProcess;
-        if (currentProcess != nullptr && Actor_GetProcessLevel(arActor) == 0)
+        AIProcess* currentProcess = arActor.pCurrentProcess;
+        if (currentProcess != nullptr && Actor_GetProcessLevel(&arActor) == 0)
         {
-            AIProcess_KnockExplosion(currentProcess, arActor, &arActor->data.Location, 0.0f);
+            AIProcess_KnockExplosion(currentProcess, &arActor, &arActor.data.Location, 0.0f);
             void* syncManager = (void*)BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
             unsigned __int64 handleOut;
-            void* handle = TESObjectREFR_GetHandle(arActor, &handleOut);
+            void* handle = TESObjectREFR_GetHandle(&arActor, &handleOut);
             BGSSynchronizedAnimationManager_DisableSynchronizationForReference(syncManager, handle);
         }
     }
-    else if (((bool(__fastcall*)(Actor*, bool))arActor->vftable[0xC0])(arActor, true))
+    else if (((bool(__fastcall*)(Actor*, bool))arActor.vftable[0xC0])(&arActor, true))
     {
         Data actionInputData;
         actionInputData.fData = 0.0f;
         BGSAction* action = (BGSAction*)AnimationSystemUtils_GetDefaultObjectForActionInitializeToBaseState();
         TESActionData actionData;
-        ActionInput_ctor(&actionData, 2, arActor, action, nullptr, actionInputData);
+        ActionInput_ctor(&actionData, 2, &arActor, action, nullptr, actionInputData);
         BSFixedString_ctor(&actionData.AnimEvent);
         BSFixedString_ctor(&actionData.TargetAnimEvent);
         actionData.pSequence = nullptr;
@@ -8790,16 +8807,16 @@ void Actor_EndDeferredKill(Actor* actor, bool value);
 class SyncDeferDeathHandler
 {
 public:
-    bool executeHandler(Actor* actor, const FixedString* eventName);
+    bool executeHandler(Actor& actor, const FixedString* eventName);
 };
 
 // Clears the matching deferred-death state on the actor for either of the two sync events.
-bool SyncDeferDeathHandler::executeHandler(Actor* actor, const FixedString* eventName)
+bool SyncDeferDeathHandler::executeHandler(Actor& actor, const FixedString* eventName)
 {
     if (eventName->data == BSAnimationGraphEventUtils_QStateEnterPayload()->data)
-        Actor_StartDeferredKill(actor, false);
+        Actor_StartDeferredKill(&actor, false);
     else if (eventName->data == BSAnimationGraphEventUtils_QStateExitPayload()->data)
-        Actor_EndDeferredKill(actor, false);
+        Actor_EndDeferredKill(&actor, false);
     return true;
 }
 }   // namespace ns_SyncDeferDeathHandler_executeHandler
@@ -9034,14 +9051,14 @@ void RefrInteraction_Desync(Actor* actor, bool desync);
 // DesyncInteractionHandler, IHandlerFunctor<Actor, BSFixedString>   // src: RTTI
 struct DesyncInteractionHandler
 {
-    bool executeHandler(Actor* actor, const BSFixedString& formal);
+    bool executeHandler(Actor& actor, const BSFixedString& formal);
 };
 
 // src: PDB 1.10.155
-bool DesyncInteractionHandler::executeHandler(Actor* actor, const BSFixedString& formal)
+bool DesyncInteractionHandler::executeHandler(Actor& actor, const BSFixedString& formal)
 {
     (void)formal;
-    RefrInteraction_Desync(actor, true);
+    RefrInteraction_Desync(&actor, true);
     return true;
 }
 }   // namespace ns_DesyncInteractionHandler_executeHandler
@@ -9410,9 +9427,9 @@ struct Result0
 
 unsigned char MagicCaster_ReleaseCast(Result0*, unsigned int, unsigned char);
 
-unsigned char MagicEventHelper_ReleaseCastForActor(Actor* apThis, Arg1* apArg1)
+unsigned char MagicEventHelper_ReleaseCastForActor(Actor& apThis, Arg1* apArg1)
 {
-	Result0* r0 = apThis->GetMagicCaster(apArg1->u0);
+	Result0* r0 = apThis.GetMagicCaster(apArg1->u0);
 	Result0* v0 = r0;
 	if (v0)
 	{

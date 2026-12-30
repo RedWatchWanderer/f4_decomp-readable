@@ -8,11 +8,11 @@ extern const hkUint8 s_planeIntersectEdgeTable[27];
 
 namespace hkcdTriangleUtil
 {
-	int clipWithPlane(hkVector4fParameter a, hkVector4fParameter b, hkVector4fParameter c, hkVector4fParameter plane, hkSimdFloat32Parameter tolerance, hkVector4f* const edgesOut);
+	int clipWithPlane(hkVector4fParameter a, hkVector4fParameter b, hkVector4fParameter c, hkVector4fParameter plane, hkSimdFloat32Parameter tolerance, hkVector4f* edgesOut);
 }
 
 // src: PC_PDB_2019 0x1416a31f0
-int hkcdTriangleUtil::clipWithPlane(hkVector4fParameter a, hkVector4fParameter b, hkVector4fParameter c, hkVector4fParameter plane, hkSimdFloat32Parameter tolerance, hkVector4f* const edgesOut)
+int hkcdTriangleUtil::clipWithPlane(hkVector4fParameter a, hkVector4fParameter b, hkVector4fParameter c, hkVector4fParameter plane, hkSimdFloat32Parameter tolerance, hkVector4f* edgesOut)
 {
 	hkVector4f d012;
 	{

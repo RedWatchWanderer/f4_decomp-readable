@@ -328,6 +328,7 @@ void hknpStaticCompoundShape::castRayImpl(hknpCollisionQueryContext* queryContex
 
 // @f4 0x141542de0
 namespace ns_hknpStaticCompoundShape_createShapeKeyMask {
+class hknpStaticCompoundShape;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 void* hknpStaticCompoundShapeKeyMask_ctor(void* allocated, void* arg);
@@ -1048,6 +1049,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 
 // @f4 0x1415448e0
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpStaticCompoundShape {
+class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
@@ -1112,10 +1114,10 @@ void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_hknpStaticCompoundShape(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
+void hknpClosestPointFuncs_externMeshVsShape_hknpStaticCompoundShape(Walker* walker, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& context,
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
-    Shape* shape = (Shape*)query->shape;
+    Shape* shape = (Shape*)query.shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
@@ -1126,16 +1128,16 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpStaticCompoundShape(Walker* wal
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        hknpShapeQueryInfo childContext(*context);
+        hknpShapeQueryInfo childContext(context);
         childContext.path.Append(i, shape->keyBits);
 
-        hknpClosestPointsQuery childQuery = *query;
+        hknpClosestPointsQuery childQuery = query;
         childQuery.shape = child;
 
         if (walker->listener)
         {
             unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
+            walker->listener->OnChild(childKey, 4, context.unk00, context.unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
         hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
@@ -1145,6 +1147,7 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpStaticCompoundShape(Walker* wal
 
 // @f4 0x141544b20
 namespace ns_hknpClosestPointFuncs_compoundVsShape_hknpStaticCompoundShape {
+class hknpCollisionQueryCollector;
 // stand-in: hkVector4 (Havok SIMD vector)
 struct hkVector4 {
     hkVector4() {}
@@ -1309,8 +1312,8 @@ struct hknpCollisionQueryContext {
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
 void hknpClosestPointFuncs_compoundVsShape_hknpStaticCompoundShape(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
-    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
-    void* collector)
+    const hknpShape* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
+    hknpCollisionQueryCollector* collector)
 {
     const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
     for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
@@ -1353,10 +1356,11 @@ void hknpClosestPointFuncs_compoundVsShape_hknpStaticCompoundShape(hknpCollision
 
 // @f4 0x141544e60
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_hknpStaticCompoundShape {
+struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_hknpStaticCompoundShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_hknpStaticCompoundShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_hknpStaticCompoundShape(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_hknpStaticCompoundShape(hknpCollisionQueryContext* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, bool mode, uint64_t data)
 {
     if (source->unknown020->unknown012 > context->unknown012)
         hknpClosestPointFuncs_getClosestPointsFlipped_hknpStaticCompoundShape(object, source, count, context, value, index, flags, mode, data);
@@ -56995,12 +56999,12 @@ namespace ns_hkIntVector_setMergeHead8 {
 struct hkIntVector
 {
 	__m128i m_quad;
-	void setMergeHead8(const hkIntVector *a, const hkIntVector *b); // src: PDB 1.10.155
+	void setMergeHead8(const hkIntVector& a, const hkIntVector& b); // src: PDB 1.10.155
 };
 
-void hkIntVector::setMergeHead8(const hkIntVector *a, const hkIntVector *b)
+void hkIntVector::setMergeHead8(const hkIntVector& a, const hkIntVector& b)
 {
-	this->m_quad = _mm_unpacklo_epi8(a->m_quad, b->m_quad);
+	this->m_quad = _mm_unpacklo_epi8(a.m_quad, b.m_quad);
 }
 }   // namespace ns_hkIntVector_setMergeHead8
 

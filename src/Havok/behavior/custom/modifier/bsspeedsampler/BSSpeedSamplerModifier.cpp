@@ -360,7 +360,7 @@ public:
 extern ValueProvider* BSISpeedSamplerDB_pInstanceS;
 
 // Asks the installed provider for the value, or returns the default when none is installed.
-float BSISpeedSamplerDB_QuerySpeed(void* object, uint32_t id, float value, float defaultValue)
+float BSISpeedSamplerDB_QuerySpeed(void* object, int id, float value, float defaultValue)
 {
     if (BSISpeedSamplerDB_pInstanceS)
         return BSISpeedSamplerDB_pInstanceS->GetValue(object, id, value, defaultValue);

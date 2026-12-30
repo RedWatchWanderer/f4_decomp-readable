@@ -79,6 +79,7 @@ bool BSShaderPropertyLightData_AreLightsSorted(TrackSet* set, void* time) {
 
 // @f4 0x1428b9840
 namespace ns_BSShaderPropertyLightData_RemoveFromLights {
+class BSFadeNode;
 struct Arr {
     BSTArrayHeapAllocator heap;
     BSTArrayBase base;
@@ -100,12 +101,12 @@ struct BSShaderPropertyLightData {
     int32_t uiShadowAccumFlags;
     int64_t unk08;
     Arr lLightList;
-    void RemoveFromLights(void* arg);
+    void RemoveFromLights(BSFadeNode* arg);
 };
 
 void BSLight_RemoveFadeNode(void* item, void* arg);
 
-void BSShaderPropertyLightData::RemoveFromLights(void* arg)
+void BSShaderPropertyLightData::RemoveFromLights(BSFadeNode* arg)
 {
     if (!arg)
         return;
@@ -315,6 +316,7 @@ void BSShaderPropertyLightData_FenceAllLights(Obj* self) { self->m_value = 0; }
 
 // @f4 0x1428b9c10
 namespace ns_BSShaderPropertyLightData_RemoveFencedLights {
+class BSFadeNode;
 // src: reasoned name unknown; kept as the placeholder.
 // Runs and removes the queued items from the back down to the cursor, then clears the cursor.
 
@@ -352,10 +354,10 @@ struct BSShaderPropertyLightData
     uint32_t unk0c;
     ItemArray items;
 
-    void BSShaderPropertyLightData_RemoveFencedLights(void* context);
+    void BSShaderPropertyLightData_RemoveFencedLights(BSFadeNode* context);
 };
 
-void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveFencedLights(void* context)
+void BSShaderPropertyLightData::BSShaderPropertyLightData_RemoveFencedLights(BSFadeNode* context)
 {
     if (uiLightListFence != 0xffffffff)
         uiLightListChanged = BSShaderManager_St_uiFrameCount;

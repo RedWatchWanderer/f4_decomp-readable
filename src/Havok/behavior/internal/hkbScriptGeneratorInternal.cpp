@@ -530,6 +530,7 @@ void hkbScriptGenerator::preUpdate(const hkbContext &context, float timestep) {
 
 // @f4 0x141fd4340
 namespace ns_callLua {
+class hkbContext;
 // src: PC_PDB_2019 0x141fd4340
 extern "C" void hkbLuaBase_LuaOptions_ctor(void* self, void* context);
 extern "C" int hkbLuaBase_callLua(void* options, bool a, bool b);
@@ -544,7 +545,7 @@ struct Options {
     uint32_t pConst;  // +0x38
     void* self;       // +0x40
 };
-uint32_t callLua(void* self, uint64_t* script, uint32_t n3, void* context, uint64_t output, uint64_t event, float f7)
+uint32_t callLua(void* self, uint64_t* script, int n3, void* context, uint64_t output, uint64_t event, float f7)
 {
     Options opts;
     hkbLuaBase_LuaOptions_ctor(&opts, context);

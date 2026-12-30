@@ -677,13 +677,13 @@ void BSFlattenedBoneTree_AttachDeferredNodes();
 void NiNode_UpdateSelectedDownwardPass(unsigned __int64, NiUpdateData*, unsigned int);
 void BSFlattenedBoneTree_UpdateBoneArray(unsigned __int64);
 
-void BSFlattenedBoneTree_UpdateSelectedDownwardPass(unsigned __int64 auiArg0, NiUpdateData* apArg1, unsigned int auiArg2)
+void BSFlattenedBoneTree_UpdateSelectedDownwardPass(unsigned __int64 auiArg0, NiUpdateData& apArg1, unsigned int auiArg2)
 {
-	if (!((unsigned char)(apArg1->Flags >> 1) & 1))
+	if (!((unsigned char)(apArg1.Flags >> 1) & 1))
 	{
 	BSFlattenedBoneTree_AttachDeferredNodes();
 	}
-	NiNode_UpdateSelectedDownwardPass(auiArg0, apArg1, (unsigned int)auiArg2);
+	NiNode_UpdateSelectedDownwardPass(auiArg0, &apArg1, (unsigned int)auiArg2);
 	BSFlattenedBoneTree_UpdateBoneArray(auiArg0);
 }
 }   // namespace ns_BSFlattenedBoneTree_UpdateSelectedDownwardPass

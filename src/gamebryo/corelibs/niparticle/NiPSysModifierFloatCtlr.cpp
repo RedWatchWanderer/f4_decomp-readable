@@ -406,6 +406,7 @@ void NiPSysModifierFloatCtlr::SynchronizePoseInterpolator(NiInterpolator* pkInte
 
 // @f4 0x141c80180
 namespace ns_NiPSysModifierFloatCtlr_CreateBlendInterpolator {
+class NiPSysModifierFloatCtlr;
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -415,7 +416,7 @@ void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void* MemoryManager_Allocate(MemoryManager* pool, int size, int flags, int reserved);
 void NiBlendFloatInterpolator_ctor_bool(void* slot, uint8_t flag, float value, uint8_t extra);
 
-void NiPSysModifierFloatCtlr_CreateBlendInterpolator(void* object, uint32_t index, uint8_t flag, void* context, float value, uint8_t extra)
+void NiPSysModifierFloatCtlr_CreateBlendInterpolator(const NiPSysModifierFloatCtlr* object, uint32_t index, bool flag, void* context, float value, uint8_t extra)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

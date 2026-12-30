@@ -9,6 +9,7 @@
 
 // @f4 0x1407f51b0
 namespace ns_BGSStoryManagerQuestNode_GetQuestHoursUntilReset {
+class TESQuest;
 // One entry of the value map (24 bytes): its key, value and chain link.
 struct KeyedValueEntry {
     const void* key;          // 00

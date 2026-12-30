@@ -1673,7 +1673,7 @@ struct Object3
 };
 
 
-void Scaleform_GFx_InteractiveObject_OnFocus(InteractiveObject* apArg1, int apArg2, void* apArg3, int apArg4, int apArg5)
+void Scaleform_GFx_InteractiveObject_OnFocus(InteractiveObject* apArg1, int apArg2, void* apArg3, unsigned int apArg4, int apArg5)
 {
     if (apArg1->m6d != 0)
     {

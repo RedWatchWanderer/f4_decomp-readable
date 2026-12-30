@@ -21,7 +21,7 @@ extern DisplaySettingsFn nvapi_vtbl_5;
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID);
 
-_NvAPI_Status NvAPI_SetDisplaySettings(uint64_t hNvDisplay, uint64_t paths, uint32_t pathCount)
+_NvAPI_Status NvAPI_SetDisplaySettings(uint64_t hNvDisplay, uint64_t paths, unsigned long pathCount)
 {
     DisplaySettingsFn cast;
     uint64_t callStart;

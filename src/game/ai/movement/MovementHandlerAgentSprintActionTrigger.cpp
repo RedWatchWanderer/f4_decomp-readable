@@ -307,10 +307,10 @@ struct MovementHandlerAgentSprintActionTrigger {
     uint32_t eState;
 };
 
-void MovementHandlerAgentSprintActionTrigger_Init(MovementHandlerAgentSprintActionTrigger* object, BSPathingStreamRead* source)
+void MovementHandlerAgentSprintActionTrigger_Init(MovementHandlerAgentSprintActionTrigger* object, BSPathingStreamRead& source)
 {
     uint32_t result;
-    source->unknown020(result);
+    source.unknown020(result);
     object->eState = result;
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_Init
@@ -400,7 +400,7 @@ struct MovementHandlerAgentSprintActionTrigger
     int unk18;
     unsigned char unk1c;
 };
-void MovementHandlerAgentSprintActionTrigger_SetSprinting(MovementHandlerAgentSprintActionTrigger* record, unsigned char value)
+void MovementHandlerAgentSprintActionTrigger_SetSprinting(MovementHandlerAgentSprintActionTrigger* record, bool value)
 {
     record->unk1c = value;
 }
@@ -420,7 +420,7 @@ struct MovementHandlerAgentSprintActionTrigger
     unsigned char unk1c;
     unsigned char unk1d;
 };
-void MovementHandlerAgentSprintActionTrigger_SetCrippled(MovementHandlerAgentSprintActionTrigger* record, unsigned char value)
+void MovementHandlerAgentSprintActionTrigger_SetCrippled(MovementHandlerAgentSprintActionTrigger* record, bool value)
 {
     record->unk1d = value;
 }
@@ -1295,7 +1295,7 @@ struct MovementHandlerAgentSprintActionTrigger
     uint8_t unk1d;
 };
 
-extern "C" bool MovementHandlerAgentSprintActionTrigger_GetWantSprinting(MovementHandlerAgentSprintActionTrigger* self)
+extern "C" bool MovementHandlerAgentSprintActionTrigger_GetWantSprinting(const MovementHandlerAgentSprintActionTrigger* self)
 {
     if (self->unk1c != 0)
     {
@@ -1318,7 +1318,7 @@ struct MovementHandlerAgentSprintActionTrigger
     uint8_t bCrippled;
 };
 
-extern "C" bool MovementHandlerAgentSprintActionTrigger_GetWantSprintingInternal(MovementHandlerAgentSprintActionTrigger* self)
+extern "C" bool MovementHandlerAgentSprintActionTrigger_GetWantSprintingInternal(const MovementHandlerAgentSprintActionTrigger* self)
 {
     if (self->bWantSprinting != 0)
     {

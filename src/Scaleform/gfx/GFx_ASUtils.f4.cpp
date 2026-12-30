@@ -200,7 +200,7 @@ __forceinline  SInt32 readDigit (char c)
     else
         return -1;
 }
-GFx::Double __stdcall StringToInt( const char* str, UInt32 strLen, SInt32 radix, UInt32 *endIndex )
+GFx::Double __stdcall StringToInt( const char* str, unsigned long strLen, SInt32 radix, UInt32 *endIndex )
 {
     SInt32      sign = 1;
     UInt32      &offset = *endIndex;

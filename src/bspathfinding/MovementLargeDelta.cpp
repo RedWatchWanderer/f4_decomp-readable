@@ -39,12 +39,12 @@ struct BSPathingStreamRead {
     VTable* vtable;
 };
 
-extern "C" void MovementLargeDelta_CurrentState_LoadGame(uint32_t* out, BSPathingStreamRead* obj)
+extern "C" void MovementLargeDelta_CurrentState_LoadGame(uint32_t* out, BSPathingStreamRead& obj)
 {
     uint32_t value;
-    obj->vtable->func20(obj, &value);
+    obj.vtable->func20(&obj, &value);
     out[0] = value;
-    obj->vtable->func20(obj, &value);
+    obj.vtable->func20(&obj, &value);
     out[1] = value;
 }
 }   // namespace ns_MovementLargeDelta_CurrentState_LoadGame
@@ -96,12 +96,12 @@ struct BSPathingStreamRead {
     VTable* vtable;
 };
 
-extern "C" void MovementLargeDelta_DesiredState_LoadGame(uint32_t* out, BSPathingStreamRead* obj)
+extern "C" void MovementLargeDelta_DesiredState_LoadGame(uint32_t* out, BSPathingStreamRead& obj)
 {
     uint32_t value;
-    obj->vtable->func20(obj, &value);
+    obj.vtable->func20(&obj, &value);
     out[0] = value;
-    obj->vtable->func20(obj, &value);
+    obj.vtable->func20(&obj, &value);
     out[1] = value;
 }
 }   // namespace ns_MovementLargeDelta_DesiredState_LoadGame

@@ -343,6 +343,7 @@ void NiPoint3InterpController::SynchronizePoseInterpolator(NiInterpolator* pkInt
 
 // @f4 0x141c562e0
 namespace ns_NiPoint3InterpController_CreateBlendInterpolator {
+class NiPoint3InterpController;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -361,7 +362,7 @@ struct NiBlendInterpolator
 
 NiBlendInterpolator* NiBlendPoint3Interpolator_ctor(void* memory, uint8_t flag, float value, uint8_t other);
 
-NiBlendInterpolator* NiPoint3InterpController_CreateBlendInterpolator(void* self, void* unused, uint8_t flag, void* unused2, float value, uint8_t other)
+NiBlendInterpolator* NiPoint3InterpController_CreateBlendInterpolator(const NiPoint3InterpController* self, void* unused, bool flag, void* unused2, float value, uint8_t other)
 {
     void* memory = new NiBlendInterpolator;
     if (memory)

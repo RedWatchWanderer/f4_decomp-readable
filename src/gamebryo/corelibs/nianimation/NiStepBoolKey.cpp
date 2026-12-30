@@ -133,10 +133,11 @@ void NiStepBoolKey_Interpolate(float weight, const Entry* left, const Entry* rig
 
 // @f4 0x141c50490
 namespace ns_NiStepBoolKeyautoloader_ctor {
+struct NiStepBoolKeyautoloader;
 extern int NiStepBoolKeyautoloaderresult;
 int NiStepBoolKey_RegisterLoader(void*);
 
-void* NiStepBoolKeyautoloader_ctor(void* apArg1)
+void* NiStepBoolKeyautoloader_ctor(NiStepBoolKeyautoloader* apArg1)
 {
     NiStepBoolKeyautoloaderresult = NiStepBoolKey_RegisterLoader(apArg1);
     return apArg1;

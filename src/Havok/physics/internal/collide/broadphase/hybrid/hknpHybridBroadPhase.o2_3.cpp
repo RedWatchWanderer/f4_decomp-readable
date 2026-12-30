@@ -375,6 +375,8 @@ template class hkLocalBuffer<Elem>;
 
 // @f4 0x1417986a0
 namespace ns_ClosestPointVisitor_ctor {
+class hknpBody;
+class hknpCollisionQueryCollector;
 extern __declspec(align(16)) unsigned char xmm_3f8000003f8000003f8000003f800000[];
 void hknpInplaceTriangleShape_ctor(void*, float) throw();
 
@@ -386,10 +388,10 @@ struct TwoVec
 
 struct ClosestPointVisitor
 {
-    ClosestPointVisitor* ClosestPointVisitor_ctor(void* query, const hkVector4f& posInWorldSpace, const hkVector4f& halfExtentInWorldSpace, void* bodies, const void* intSpaceUtil, void* collector);
+    ClosestPointVisitor* ClosestPointVisitor_ctor(void* query, const hkVector4f& posInWorldSpace, const hkVector4f& halfExtentInWorldSpace, const hknpBody* bodies, const void* intSpaceUtil, hknpCollisionQueryCollector* collector);
 };
 
-ClosestPointVisitor* ClosestPointVisitor::ClosestPointVisitor_ctor(void* query, const hkVector4f& posInWorldSpace, const hkVector4f& halfExtentInWorldSpace, void* bodies, const void* intSpaceUtil, void* collector)
+ClosestPointVisitor* ClosestPointVisitor::ClosestPointVisitor_ctor(void* query, const hkVector4f& posInWorldSpace, const hkVector4f& halfExtentInWorldSpace, const hknpBody* bodies, const void* intSpaceUtil, hknpCollisionQueryCollector* collector)
 {
     __int64 shapeA = (__int64)this + 64;
     __int64 self = (__int64)this;
@@ -431,6 +433,7 @@ ClosestPointVisitor* ClosestPointVisitor::ClosestPointVisitor_ctor(void* query, 
 
 // @f4 0x1417987b0
 namespace ns_PointQueryVisitor_ctor {
+class hknpBody;
 struct PointQueryVisitor;
 
 struct PointQueryVisitor

@@ -199,9 +199,9 @@ extern uint8_t atexit_MovementStateFollowPath_QClassAgentType_typeString_address
 void BSFixedString_ctor_char(Object* self, const char* text);
 void atexit_atonexit(void* target);
 
-void MovementStateFollowPath_RegisterWithController(MovementStateFollowPath* __restrict event, IMovementControllerRegisterInterface* state)
+void MovementStateFollowPath_RegisterWithController(MovementStateFollowPath* __restrict event, IMovementControllerRegisterInterface& state)
 {
-    event->pRegisterInterface = state;
+    event->pRegisterInterface = &state;
     void* outParam = &event->outParam;
     uint32_t flags = S4_MovementStateFollowPath;
     if ((flags & 1) == 0)
@@ -210,7 +210,7 @@ void MovementStateFollowPath_RegisterWithController(MovementStateFollowPath* __r
         BSFixedString_ctor_char(&typeString_MovementStateFollowPath, str_Path_Following_Movement_State);
         atexit_atonexit(&atexit_MovementStateFollowPath_QClassAgentType_typeString_address);
     }
-    state->RegisterInterface(&typeString_MovementStateFollowPath, outParam);
+    state.RegisterInterface(&typeString_MovementStateFollowPath, outParam);
 }
 }   // namespace ns_MovementStateFollowPath_RegisterWithController
 

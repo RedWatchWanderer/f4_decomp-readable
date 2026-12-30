@@ -1639,10 +1639,10 @@ struct BSEffectShaderProperty {
     uint64_t unk60;
     uint64_t unk68;
     BSParticleShaderCubeEmitter* pEnvCubeEmitter;
-    void* QEnvCubeEmitter();
+    BSParticleShaderCubeEmitter* QEnvCubeEmitter();
 };
 
-void* BSEffectShaderProperty::QEnvCubeEmitter() {
+BSParticleShaderCubeEmitter* BSEffectShaderProperty::QEnvCubeEmitter() {
     return pEnvCubeEmitter;
 }
 }   // namespace ns_BSEffectShaderProperty_QEnvCubeEmitter
@@ -1703,6 +1703,7 @@ void CopyDword0ToF28And4ToF2CAnd8ToF30(uint32_t* dest, const uint32_t* src) {
 
 // @f4 0x140390a40
 namespace ns_BGSShaderParticleGeometryData_SetData_uint {
+class BGSShaderParticleGeometryData;
 struct Entry {
   uint32_t value;
   uint32_t unk04;
@@ -1755,10 +1756,10 @@ struct BSEffectShaderProperty {
     uint64_t unk60;
     uint64_t unk68;
     void* pEnvCubeEmitter;
-    void SetEnvCubeEmitter(void* value);
+    void SetEnvCubeEmitter(BSParticleShaderCubeEmitter* value);
 };
 
-void BSEffectShaderProperty::SetEnvCubeEmitter(void* value) {
+void BSEffectShaderProperty::SetEnvCubeEmitter(BSParticleShaderCubeEmitter* value) {
     pEnvCubeEmitter = value;
 }
 }   // namespace ns_BSEffectShaderProperty_SetEnvCubeEmitter
@@ -1800,13 +1801,13 @@ struct BSParticleShaderCubeEmitter {
     char unknown000[0xf68];
     NiPoint3 slots[1];
 
-    void BSParticleShaderCubeEmitter_SetInstanceOffset(uint32_t index, const NiPoint3* value);
+    void BSParticleShaderCubeEmitter_SetInstanceOffset(uint32_t index, const NiPoint3& value);
 };
 
 // Stores the value in the slot.
-void BSParticleShaderCubeEmitter::BSParticleShaderCubeEmitter_SetInstanceOffset(uint32_t index, const NiPoint3* value)
+void BSParticleShaderCubeEmitter::BSParticleShaderCubeEmitter_SetInstanceOffset(uint32_t index, const NiPoint3& value)
 {
-    slots[index] = *value;
+    slots[index] = value;
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_SetInstanceOffset
 

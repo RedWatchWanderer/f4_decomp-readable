@@ -379,10 +379,11 @@ void RobotModMenu_AdvanceMovie(RobotModMenu* menu, float time)
 
 // @f4 0x140babba0
 namespace ns_RobotModMenu_RevertToInventoryItem {
+class RobotModMenu;
 void BuildABot_RevertMod(void*);
 void RobotModMenu_SetCurrentModTreeNode(void*);
 
-void RobotModMenu_RevertToInventoryItem(void* apArg1)
+void RobotModMenu_RevertToInventoryItem(RobotModMenu* apArg1)
 {
     BuildABot_RevertMod(apArg1);
     RobotModMenu_SetCurrentModTreeNode(apArg1);
@@ -482,10 +483,11 @@ void RobotModMenu_UpdateModChoiceList(RobotModMenu* menu)
 
 // @f4 0x140bac300
 namespace ns_RobotModMenu_PreviousItemPart {
+class RobotModMenu;
 void ExamineMenu_PreviousItemPart(void*);
 void RobotModMenu_SetCurrentModTreeNode(void*);
 
-void RobotModMenu_PreviousItemPart(void* apArg1)
+void RobotModMenu_PreviousItemPart(RobotModMenu* apArg1)
 {
     ExamineMenu_PreviousItemPart(apArg1);
     RobotModMenu_SetCurrentModTreeNode(apArg1);
@@ -494,10 +496,11 @@ void RobotModMenu_PreviousItemPart(void* apArg1)
 
 // @f4 0x140bac330
 namespace ns_RobotModMenu_NextItemPart {
+class RobotModMenu;
 void ExamineMenu_NextItemPart(void*);
 void RobotModMenu_SetCurrentModTreeNode(void*);
 
-void RobotModMenu_NextItemPart(void* apArg1)
+void RobotModMenu_NextItemPart(RobotModMenu* apArg1)
 {
     ExamineMenu_NextItemPart(apArg1);
     RobotModMenu_SetCurrentModTreeNode(apArg1);
@@ -600,8 +603,9 @@ TESBoundObject* RobotModMenu::GetCurrentObj() {
 
 // @f4 0x140bacae0
 namespace ns_RobotModMenu_SetMouseRotation {
+class RobotModMenu;
 extern unsigned char BuildABot_inputHandler_bMouseRotation;
-void RobotModMenu_SetMouseRotation(const void* context, unsigned char value)
+void RobotModMenu_SetMouseRotation(RobotModMenu* context, bool value)
 {
     BuildABot_inputHandler_bMouseRotation = value;
 }
@@ -821,6 +825,7 @@ bool RobotModMenu::AddLooseModToModChoiceArray(BGSMod::Attachment::Mod* pmod, un
 
 // @f4 0x140bacd40
 namespace ns_RobotModMenu_HandleEvent {
+class MouseMoveEvent;
 void BuildABot_InputHandler_HandleEvent(char*);
 extern char BuildABot_inputHandler_at_10[];
 

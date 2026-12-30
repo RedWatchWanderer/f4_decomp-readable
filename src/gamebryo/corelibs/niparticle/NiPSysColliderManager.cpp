@@ -199,10 +199,10 @@ struct NiPSysColliderManager
 
 void NiPSysModifier_SaveBinary();
 
-void NiPSysColliderManager_SaveBinary(NiPSysColliderManager* apThis, NiStream* apArg1)
+void NiPSysColliderManager_SaveBinary(NiPSysColliderManager* apThis, NiStream& apArg1)
 {
 	NiPSysModifier_SaveBinary();
-	apArg1->SaveLinkID(apThis->m_spColliders);
+	apArg1.SaveLinkID(apThis->m_spColliders);
 }
 }   // namespace ns_NiPSysColliderManager_SaveBinary
 

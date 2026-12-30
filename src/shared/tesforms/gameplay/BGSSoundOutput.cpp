@@ -711,7 +711,7 @@ struct BGSSoundOutput {
     TESFileArray* SourceFiles;
 };
 
-void* BGSSoundOutput_DoGetAttenuation(BGSSoundOutput* self) {
+void* BGSSoundOutput_DoGetAttenuation(const BGSSoundOutput* self) {
     return self->SourceFiles;
 }
 }   // namespace ns_BGSSoundOutput_DoGetAttenuation
@@ -875,7 +875,7 @@ struct BGSSoundOutput {
 
 // Reports whether the value is valid for the output.  src: RTTI
 // (BGSSoundOutput, virtual function slot 11)
-bool BGSSoundOutput_DoGetSupportsMonitor(BGSSoundOutput* self, uint32_t uValue)
+bool BGSSoundOutput_DoGetSupportsMonitor(const BGSSoundOutput* self, uint32_t uValue)
 {
     uint32_t uFlags = self->m_uField20;
     uint8_t ucBit = (uint8_t)(uFlags >> 1) & 1;
@@ -900,7 +900,7 @@ struct BGSSoundOutput {
     uint16_t unk28;
 };
 
-unsigned int BGSSoundOutput_DoGetStaticAttenuation(BGSSoundOutput* self) {
+unsigned int BGSSoundOutput_DoGetStaticAttenuation(const BGSSoundOutput* self) {
     return self->unk28;
 }
 }   // namespace ns_BGSSoundOutput_DoGetStaticAttenuation

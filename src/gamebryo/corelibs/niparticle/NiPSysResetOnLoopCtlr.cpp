@@ -166,7 +166,7 @@ struct Node
 
 extern Node NiParticleSystem_ms_RTTI;
 
-bool NiPSysResetOnLoopCtlr_TargetIsRequiredType(NiPSysResetOnLoopCtlr* object)
+bool NiPSysResetOnLoopCtlr_TargetIsRequiredType(const NiPSysResetOnLoopCtlr* object)
 {
     NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)

@@ -435,6 +435,8 @@ void TESObjectREFR::BGSOpenCloseForm_HandleActivate(ItemForm* item)
 
 // @f4 0x140143020
 namespace ns_BGSOpenCloseForm_HandleAnimEnd_NiControllerSequence {
+class NiControllerSequence;
+class TESObjectREFR;
 // Callees, named by their image address.
 const char* BSFixedString_QString(const void* field);
 void BGSOpenCloseForm_HandleAnimEndHavok(void* self, void* other);
@@ -442,7 +444,7 @@ void BGSOpenCloseForm_HandleAnimEnd_bool(void* self, bool open);
 
 // Compares the text of a field of `other` against "Open" and "Close"; when either matches, notifies `self`
 // and passes whether the text was "Open".
-void BGSOpenCloseForm_HandleAnimEnd_NiControllerSequence(void* self, void* other) {
+void BGSOpenCloseForm_HandleAnimEnd_NiControllerSequence(TESObjectREFR* self, void* other) {
     if (self == NULL || other == NULL) {
         return;
     }
@@ -2494,6 +2496,7 @@ extern "C" const NiRTTI* BSAutoCloseController_GetRTTI(const NiObject*)
 
 // @f4 0x1401451a0
 namespace ns_NiControllerManager_GetSequenceAt {
+class NiControllerSequence;
 // NiControllerManager_GetSequenceAt: returns entry a_index of the pointer array whose data is at +0x50.
 // src: reasoned (name unknown)
 struct NiControllerManager {

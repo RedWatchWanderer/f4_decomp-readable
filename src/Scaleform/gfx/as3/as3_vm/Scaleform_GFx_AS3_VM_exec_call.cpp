@@ -327,7 +327,7 @@ namespace Scaleform
                 };
 
                 StringManager& GetStringManager() const { return StringManagerRef; }
-                void exec_call(UInt32 arg_count);
+                void exec_call(unsigned long arg_count);
                 bool IsException() const { return HandleException; }
                 void ExecuteUnsafe(const Value& func, const Value& _this, unsigned argc, const Value* argv);
 
@@ -634,7 +634,7 @@ namespace Scaleform
             }
 
             // src: PC_PDB_2019 0x1420ddab0
-            void VM::exec_call(UInt32 arg_count)
+            void VM::exec_call(unsigned long arg_count)
             {
                 ReadArgsObjectValue args(*this, arg_count);
                 if (IsException())

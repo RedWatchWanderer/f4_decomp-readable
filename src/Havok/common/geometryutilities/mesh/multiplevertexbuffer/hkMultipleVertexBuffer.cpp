@@ -431,6 +431,7 @@ void hkMultipleVertexBuffer::setElementVectorArray(const hkMeshVertexBuffer::Loc
 
 // @f4 0x141f5fcc0
 namespace ns_hkMultipleVertexBuffer_getElementIntArray {
+class hkMultipleVertexBuffer;
 
 class hkMeshVertexBuffer
 {
@@ -447,7 +448,7 @@ public:
     static hkResult getElementIntArray(const hkMeshVertexBuffer::LockedVertices& lockedVertices, int elementIndex, int* data);
 };
 
-void hkMultipleVertexBuffer_getElementIntArray(void* pThis, const hkMeshVertexBuffer::LockedVertices& lockedVertices, int elementIndex, int* data)
+void hkMultipleVertexBuffer_getElementIntArray(hkMultipleVertexBuffer* pThis, const hkMeshVertexBuffer::LockedVertices& lockedVertices, int elementIndex, int* data)
 {
     hkMeshVertexBufferUtil::getElementIntArray(lockedVertices, elementIndex, data);
 }

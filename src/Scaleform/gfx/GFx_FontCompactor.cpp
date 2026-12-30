@@ -3104,13 +3104,13 @@ struct FontCompactor
 {
 	char pad00[0xb8];
 	unsigned int ub8;
-    void EndGlyph(unsigned int auiArg1, unsigned int auiArg2, unsigned char auiArg3);
+    void EndGlyph(unsigned int auiArg1, int auiArg2, bool auiArg3);
 };
 
 void Scaleform_GFx_FontCompactor_EndGlyph(FontCompactor*, unsigned int);
 void Scaleform_GFx_FontCompactor_AssignGlyphInfo(FontCompactor*, unsigned int, unsigned int, unsigned int);
 
-void FontCompactor::EndGlyph(unsigned int auiArg1, unsigned int auiArg2, unsigned char auiArg3)
+void FontCompactor::EndGlyph(unsigned int auiArg1, int auiArg2, bool auiArg3)
 {
 	Scaleform_GFx_FontCompactor_EndGlyph(this, (unsigned char)auiArg3);
 	Scaleform_GFx_FontCompactor_AssignGlyphInfo(this, ub8 - 1, (unsigned int)auiArg1, (unsigned int)auiArg2);
@@ -3557,13 +3557,13 @@ struct FontCompactor {
     uint8_t unk00[0x30];
     BlockQueue<DrawCommand> commands;
     BlockQueue<DrawRange> ranges;
-    void MoveTo(uint16_t offset, uint16_t value);
+    void MoveTo(short offset, short value);
 };
 
 void Scaleform_GFx_FontCompactor_normalizeLastContour(FontCompactor* list);
 
 // Starts a new range at the current command and appends the command (offset doubled).
-void FontCompactor::MoveTo(uint16_t offset, uint16_t value) {
+void FontCompactor::MoveTo(short offset, short value) {
     if (ranges.count) {
         Scaleform_GFx_FontCompactor_normalizeLastContour(this);
     }

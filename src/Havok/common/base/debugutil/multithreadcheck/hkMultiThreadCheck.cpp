@@ -78,6 +78,7 @@ void hkMtcTarget::mtcVirtual() {}
 
 // @f4 0x14175b040
 namespace ns_hkMultiThreadCheck_staticInit {
+class hkMemoryAllocator;
 struct Object;
 struct Object2;
 
@@ -104,7 +105,7 @@ extern void* s_stackTreeMemory_2;
 void* hkCriticalSection_ctor(void*, int);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void* hkMultiThreadCheck_staticInit(void* apArg1)
+void* hkMultiThreadCheck_staticInit(hkMemoryAllocator* apArg1)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m58->vf1(0x28);

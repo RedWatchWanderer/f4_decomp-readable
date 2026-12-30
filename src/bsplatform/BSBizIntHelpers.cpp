@@ -555,7 +555,7 @@ struct BSBizIntEventManager {
     uint8_t f84;
 };
 
-extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(BSBizIntEventManager* self, uint8_t flag)
+extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(BSBizIntEventManager* self, bool flag)
 {
     if (self->f84 == 0 || flag != 0) {
         return;
@@ -912,7 +912,7 @@ struct BSEventLogInfo
 	unsigned int u38;
 };
 
-BSEventLogInfo* BSPlatform_BSEventLogInfo_ctor(BSEventLogInfo* apThis, unsigned int auiArg1, unsigned __int64 auiArg2)
+BSEventLogInfo* BSPlatform_BSEventLogInfo_ctor(BSEventLogInfo* apThis, unsigned int auiArg1, __int64 auiArg2)
 {
 	apThis->u0 = (unsigned int)auiArg1;
 	apThis->u8 = auiArg2;

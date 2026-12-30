@@ -762,6 +762,7 @@ void hkp2dAngConstraintAtom_addToConstraintInfo(void*, AllocationStats* stats) {
 
 // @f4 0x1419c8740
 namespace ns_hkp3dAngConstraintAtom_addToConstraintInfo {
+struct hkp3dAngConstraintAtom;
 struct hkpConstraintInfo
 {
     uint32_t m_maxSizeOfSchema;
@@ -770,11 +771,11 @@ struct hkpConstraintInfo
     uint32_t m_numSolverElemTemps;
 };
 
-void hkp3dAngConstraintAtom_addToConstraintInfo(void* unused, hkpConstraintInfo* counters)
+void hkp3dAngConstraintAtom_addToConstraintInfo(const hkp3dAngConstraintAtom* unused, hkpConstraintInfo& counters)
 {
-    counters->m_sizeOfSchemas += 0x30;
-    counters->m_numSolverResults += 3;
-    counters->m_numSolverElemTemps += 3;
+    counters.m_sizeOfSchemas += 0x30;
+    counters.m_numSolverResults += 3;
+    counters.m_numSolverElemTemps += 3;
 }
 }   // namespace ns_hkp3dAngConstraintAtom_addToConstraintInfo
 
@@ -998,6 +999,7 @@ void hkpLinLimitConstraintAtom_addToConstraintInfo(void* unused, Stats* stats)
 
 // @f4 0x1419c8830
 namespace ns_hkpLinMotorConstraintAtom_addToConstraintInfo {
+struct hkpLinMotorConstraintAtom;
 struct hkpConstraintInfo
 {
     uint32_t m_maxSizeOfSchema;
@@ -1006,11 +1008,11 @@ struct hkpConstraintInfo
     uint32_t m_numSolverElemTemps;
 };
 
-void hkpLinMotorConstraintAtom_addToConstraintInfo(void* unused, hkpConstraintInfo* stats)
+void hkpLinMotorConstraintAtom_addToConstraintInfo(const hkpLinMotorConstraintAtom* unused, hkpConstraintInfo& stats)
 {
-    stats->m_sizeOfSchemas += 0x50;
-    stats->m_numSolverResults += 2;
-    stats->m_numSolverElemTemps += 2;
+    stats.m_sizeOfSchemas += 0x50;
+    stats.m_numSolverResults += 2;
+    stats.m_numSolverElemTemps += 2;
 }
 }   // namespace ns_hkpLinMotorConstraintAtom_addToConstraintInfo
 
@@ -1183,6 +1185,7 @@ struct hkpConstraintAtom * hkpAngMotorConstraintAtom::next() const
 
 // @f4 0x1419c8910
 namespace ns_hkpBallSocketConstraintAtom_next {
+struct hkpConstraintAtom;
 struct Obj
 {
     char pad[16];
@@ -1212,6 +1215,7 @@ struct hkpConstraintAtom * hkpCogWheelConstraintAtom::next() const
 
 // @f4 0x1419c8930
 namespace ns_hkpConeLimitConstraintAtom_next {
+struct hkpConstraintAtom;
 struct Obj
 {
     char pad[32];
@@ -1241,6 +1245,7 @@ struct hkpConstraintAtom * hkpDeformableAngConstraintAtom::next() const
 
 // @f4 0x1419c8950
 namespace ns_hkpDeformableLinConstraintAtom_next {
+struct hkpConstraintAtom;
 struct Obj
 {
     char pad[96];
@@ -1360,6 +1365,7 @@ int* hkpSetLocalRotationsConstraintAtom_next(Container* container) {
 
 // @f4 0x1419c89e0
 namespace ns_hkpSetLocalTransformsConstraintAtom_next {
+struct hkpConstraintAtom;
 struct Object;
 
 struct Object

@@ -1069,7 +1069,7 @@ struct Buffer {
 
 void hkMeshVertexBufferUtil_stridedCopy(void* src, uint32_t srcSize, void* dst, uint32_t dstSize, uint32_t elemSize, uint32_t count);
 
-void hkMeshVertexBufferUtil_copy(FormatDesc* src, Buffer* dst, uint32_t count)
+void hkMeshVertexBufferUtil_copy(FormatDesc* src, Buffer* dst, int count)
 {
     uint32_t elemSize;
     if (src->format == 8) {

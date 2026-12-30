@@ -1188,6 +1188,7 @@ void TESObjectMISC::SetDefaultMod(void* arg)
 
 // @f4 0x140344f50
 namespace ns_TESObjectMISC_GetComponentsValue {
+class TESObjectMISC;
 // TESForm: base form type // src: PDB 1.10.155
 struct TESForm
 {
@@ -1213,7 +1214,7 @@ struct ComponentArray : BSTArrayHeapAllocator, BSTArrayBase
 
 // TESObjectMISC::GetComponentsValue // src: PDB 1.10.155
 // Returns the sum of component values where the form's type is 8.
-unsigned int __fastcall TESObjectMISC_GetComponentsValue(void* thisPtr)
+unsigned int __fastcall TESObjectMISC_GetComponentsValue(const TESObjectMISC* thisPtr)
 {
     ComponentArray* pComponentDataA = *(ComponentArray* *)&((fields::TESObjectMISC *)thisPtr)->pComponentDataA;
     unsigned int result = 0;
@@ -1247,7 +1248,9 @@ unsigned int __fastcall TESObjectMISC_GetComponentsValue(void* thisPtr)
 
 // @f4 0x140344fc0
 namespace ns_GetComponentsMISC {
-extern "C" void* GetComponentsMISC(void* self, uint32_t type)
+class BaseFormComponent;
+class TESForm;
+extern "C" void* GetComponentsMISC(TESForm* self, uint32_t type)
 {
     if (type == 0x4d494546)
     {

@@ -525,6 +525,7 @@ void BGSSceneActionRadio::StartAction(BGSScene* apParentScene) throw() {
 
 // @f4 0x1402c7ad0
 namespace ns_BGSSceneActionRadio_LoadGame {
+class BGSScene;
 
 
 struct BGSLoadFormBuffer
@@ -545,7 +546,7 @@ static inline TESForm* ReadForm_1402c7ad0(BGSLoadFormBuffer* file)
 class BGSSceneActionRadio
 {
 public:
-    void BGSSceneActionRadio_LoadGame(void* arg, BGSLoadFormBuffer* file);
+    void BGSSceneActionRadio_LoadGame(BGSScene* arg, BGSLoadFormBuffer* file);
     void BGSSceneAction_LoadGame(void* arg, BGSLoadFormBuffer* file);
 
     char pad[0x40];
@@ -556,7 +557,7 @@ public:
     TESTopic* pCurrentTopic;                // 0x58
 };
 
-void BGSSceneActionRadio::BGSSceneActionRadio_LoadGame(void* arg, BGSLoadFormBuffer* file)
+void BGSSceneActionRadio::BGSSceneActionRadio_LoadGame(BGSScene* arg, BGSLoadFormBuffer* file)
 {
     pTopicSound = dynamic_cast<BGSSoundDescriptorForm*>(ReadForm_1402c7ad0(file));
     BGSLoadGameBuffer_LoadDataEndian(file, &fSoundDuration, 4, 4);

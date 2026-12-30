@@ -5648,6 +5648,7 @@ MapStub *MapStub::NiTMapBase_ctor_uchar(unsigned int buckets_)
 
 // @f4 0x140ed8660
 namespace ns_CheckForQuestTargetsUpdateFunctor_ctor {
+class TESObjectREFR;
 void ConditionCheckParams_ctor_TESCondition(void* self) throw();
 
 struct CheckForQuestTargetsUpdateFunctor
@@ -5658,7 +5659,7 @@ struct CheckForQuestTargetsUpdateFunctor
     char member[0x20];  // 0x10
 };
 
-CheckForQuestTargetsUpdateFunctor* CheckForQuestTargetsUpdateFunctor_ctor(CheckForQuestTargetsUpdateFunctor* self, void* object)
+CheckForQuestTargetsUpdateFunctor* CheckForQuestTargetsUpdateFunctor_ctor(CheckForQuestTargetsUpdateFunctor* self, TESObjectREFR* object)
 {
     self->pMovingRef = object;
     ConditionCheckParams_ctor_TESCondition(&self->member);

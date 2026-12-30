@@ -908,6 +908,7 @@ void BGSProcedureAcquireExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer,
 
 // @f4 0x1406c2b90
 namespace ns_BGSProcedureAcquireExecState_LoadGame {
+class CustomActorPackageData;
 class L2B90Loader;
 
 // src: RTTI .?AVTESBoundObject@@ (a TESForm)
@@ -1012,7 +1013,7 @@ __forceinline BGSProcedureActivateExecState* L2B90Make(L2B90Registry* registry, 
 // src: reasoned name (loads procedure data; the real name is not known yet).
 // Reads the data's values, handle and bound object; when the save says it had a procedure object, makes one of the
 // registered type and lets it load itself.
-void BGSProcedureAcquireExecState_LoadGame(BGSProcedureAcquireExecState* data, L2B90Loader* loader, void* unk)
+void BGSProcedureAcquireExecState_LoadGame(BGSProcedureAcquireExecState* data, L2B90Loader* loader, CustomActorPackageData* unk)
 {
     bool hasProcedure = false;
     BGSLoadGameBuffer_LoadDataEndian(loader, &data->uiAcquireCount, 4, 4);

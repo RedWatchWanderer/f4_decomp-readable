@@ -341,7 +341,7 @@ struct BSDirectAtModifier
 extern char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned int);
 
-void BSDirectAtModifier_getActiveEvents(BSDirectAtModifier* apThis, unsigned __int64 auiArg1)
+void BSDirectAtModifier_getActiveEvents(const BSDirectAtModifier* apThis, unsigned __int64 auiArg1)
 {
 	int u982 = apThis->m_useCurrentSourceBonePoseEventId;
 	if ((int)((unsigned int)u982) >= 0)

@@ -330,7 +330,7 @@ struct hkbContext
     uint8_t pad0[0x50];
     void* m_physicsInterface; // +0x50
     hkbAttachmentManager* m_attachmentManager; // +0x58
-    void setPhysicsInterface(void* apArg2);
+    void setPhysicsInterface(hkbPhysicsInterface* apArg2);
 };
 
 
@@ -379,7 +379,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbContext::setPhysicsInterface(void* apArg2)
+void hkbContext::setPhysicsInterface(hkbPhysicsInterface* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -862,6 +862,7 @@ extern "C" void hkArrayBase_hkbSharedEventQueue_QueueEntry_pushBack(Cls* self, v
 
 // @f4 0x141720ca0
 namespace ns_hkbSharedEventQueue_enqueue {
+class hkbCharacter;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" void hkArrayUtil_reserveMore(void* a, void* b, uint32_t c);
@@ -883,7 +884,7 @@ struct Entry {
     uint32_t unk20;
 };
 
-extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uint64_t* key, void* value)
+extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uint64_t* key, hkbCharacter* value)
 {
     uint64_t rbp = key[0];
     void* r14 = *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(key) + 8);
@@ -910,6 +911,7 @@ extern "C" void hkbSharedEventQueue_enqueue(hkbSharedEventQueue* self, const uin
 
 // @f4 0x141720d50
 namespace ns_hkbEventQueue_enqueueWithInternalId_hkbEvent {
+class hkbEventQueue;
 extern "C" void hkQueue_hkbEvent_enqueue(void* self, void* value);
 
 struct VTable {

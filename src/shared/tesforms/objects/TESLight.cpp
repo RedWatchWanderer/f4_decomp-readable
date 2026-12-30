@@ -421,26 +421,26 @@ bool BGSOpenCloseForm_SetOpenState(void* object, bool flag, int zero);
 bool TESObjectREFR_HasLight(void* object);
 void TaskQueueInterface_QueueAddOrRemoveLight(void* manager, void* object, bool mode, int zero);
 
-void TESObjectLIGH_SwitchLight(TESObjectREFR* object, bool flag)
+void TESObjectLIGH_SwitchLight(TESObjectREFR& object, bool flag)
 {
-    if (object->data_pObjectReference->formType != 0x22)
+    if (object.data_pObjectReference->formType != 0x22)
         return;
 
-    if (BGSOpenCloseForm_SetOpenState(object, flag, 0))
+    if (BGSOpenCloseForm_SetOpenState(&object, flag, 0))
         return;
 
-    if (flag && TESObjectREFR_HasLight(object))
+    if (flag && TESObjectREFR_HasLight(&object))
     {
-        TaskQueueInterface_QueueAddOrRemoveLight(TaskQueueInterface_pInstance, object, false, 0);
+        TaskQueueInterface_QueueAddOrRemoveLight(TaskQueueInterface_pInstance, &object, false, 0);
         return;
     }
 
-    if (object->unk460() == 0)
+    if (object.unk460() == 0)
         return;
-    if (TESObjectREFR_HasLight(object))
+    if (TESObjectREFR_HasLight(&object))
         return;
 
-    TaskQueueInterface_QueueAddOrRemoveLight(TaskQueueInterface_pInstance, object, true, 0);
+    TaskQueueInterface_QueueAddOrRemoveLight(TaskQueueInterface_pInstance, &object, true, 0);
 }
 }   // namespace ns_TESObjectLIGH_SwitchLight
 
@@ -1559,10 +1559,10 @@ class BGSLensFlare;
 struct TESObjectLIGH {
     char m_pad_0x0[0x1b0];
     BGSLensFlare* pLensFlare;
-    void* GetLensFlare();
+    BGSLensFlare* GetLensFlare();
 };
 
-void* TESObjectLIGH::GetLensFlare() { return pLensFlare; }
+BGSLensFlare* TESObjectLIGH::GetLensFlare() { return pLensFlare; }
 }   // namespace ns_TESObjectLIGH_GetLensFlare
 
 // @f4 0x140323240
@@ -1786,10 +1786,10 @@ class BGSGodRays;
 struct TESObjectLIGH {
     char m_pad_0x0[0x1b8];
     BGSGodRays* pGodRays;
-    void* QGodRays();
+    BGSGodRays* QGodRays();
 };
 
-void* TESObjectLIGH::QGodRays() { return pGodRays; }
+BGSGodRays* TESObjectLIGH::QGodRays() { return pGodRays; }
 }   // namespace ns_TESObjectLIGH_QGodRays
 
 // @f4 0x1403233b0
@@ -2165,10 +2165,10 @@ class BGSSoundDescriptorForm;
 struct TESObjectLIGH {
     char m_pad_0x0[0x188];
     void* pSound;
-    void SetSound(void* v);
+    void SetSound(BGSSoundDescriptorForm* v);
 };
 
-void TESObjectLIGH::SetSound(void* v) { pSound = v; }
+void TESObjectLIGH::SetSound(BGSSoundDescriptorForm* v) { pSound = v; }
 }   // namespace ns_TESObjectLIGH_SetSound
 
 // @f4 0x1403234a0

@@ -467,12 +467,12 @@ struct TESObjectREFR {
     uint8_t cFormType;
 };
 
-float GamePlayFormulas_SwimBreathTime(TESObjectREFR* form)
+float GamePlayFormulas_SwimBreathTime(TESObjectREFR& form)
 {
     float value;
     TESObjectREFR* target = 0;
-    if (form->cFormType == 0x41)
-        target = form;
+    if (form.cFormType == 0x41)
+        target = &form;
     value = fActorSwimBreathTime_uValue_str;
 
     if (target != 0)

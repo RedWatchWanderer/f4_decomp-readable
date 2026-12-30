@@ -371,10 +371,11 @@ void TESObjectLAND::SetFormID(uint32_t aiID, bool abUpdateFile)
 
 // @f4 0x14039cfc0
 namespace ns_TESObjectLAND_ClearData {
+class TESObjectLAND;
 void TESForm_ClearData(void*);
 void TESObjectLAND_UnLoadVertices(void*);
 
-void TESObjectLAND_ClearData(void* apArg1)
+void TESObjectLAND_ClearData(TESObjectLAND* apArg1)
 {
     TESForm_ClearData(apArg1);
     TESObjectLAND_UnLoadVertices(apArg1);
@@ -1139,7 +1140,7 @@ struct LoadedLandData {
 
 class TESObjectLAND {
 public:
-    int32_t TESObjectLAND_GetFirstFreeIndex(uint8_t row, TESLandTexture* entry);
+    int32_t TESObjectLAND_GetFirstFreeIndex(uint8_t row, const TESLandTexture& entry);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -1154,7 +1155,7 @@ public:
 
 // Collects the distinct entries of a row (its main entry first) and returns the first empty column of the row; -1
 // when the row is full, out of range, or when more than three distinct entries are found and entry is not among them.
-int32_t TESObjectLAND::TESObjectLAND_GetFirstFreeIndex(uint8_t row, TESLandTexture* entry)
+int32_t TESObjectLAND::TESObjectLAND_GetFirstFreeIndex(uint8_t row, const TESLandTexture& entry)
 {
     int32_t result = -1;
     if (row < 4 && unk40) {
@@ -1178,7 +1179,7 @@ int32_t TESObjectLAND::TESObjectLAND_GetFirstFreeIndex(uint8_t row, TESLandTextu
             }
         }
         if (result != -1 && entries.base.size > 3) {
-            void* value = entry->pTextureSet;
+            void* value = entry.pTextureSet;
             if (entries.GetItemIndex(value) == 0xffffffff) {
                 result = -1;
             }
@@ -1631,7 +1632,7 @@ struct TESObjectLAND {
     void* unk40;
 };
 
-extern "C" void TESObjectLAND_GetWorldCellXY(TESObjectLAND* self, float* outX, float* outY)
+extern "C" void TESObjectLAND_GetWorldCellXY(const TESObjectLAND* self, float* outX, float* outY)
 {
     void* r9 = self->unk40;
     int eax;
@@ -1669,7 +1670,7 @@ struct TESObjectLAND {
     void* ptr40;
 };
 
-extern "C" float TESObjectLAND_GetWorldCellX(TESObjectLAND* self)
+extern "C" float TESObjectLAND_GetWorldCellX(const TESObjectLAND* self)
 {
     uint32_t value;
     if (self->ptr40 != nullptr) {
@@ -1697,7 +1698,7 @@ struct TESObjectLAND {
     void* field40;
 };
 
-extern "C" float TESObjectLAND_GetWorldCellY(TESObjectLAND* self)
+extern "C" float TESObjectLAND_GetWorldCellY(const TESObjectLAND* self)
 {
     void* p = self->field40;
     if (p != nullptr) {
@@ -2599,9 +2600,9 @@ struct COORD_DATA {
 void TESObjectLAND_GetColorA(Target* target, uint32_t first, uint32_t second, Arg* arg);
 
 // Passes the source's two values on; always succeeds.
-bool TESObjectLAND_GetLandColor_COORD_DATA(Target* target, const COORD_DATA* source, Arg* arg)
+bool TESObjectLAND_GetLandColor_COORD_DATA(Target* target, const COORD_DATA& source, Arg* arg)
 {
-    TESObjectLAND_GetColorA(target, source->iBlock, source->iVertidx, arg);
+    TESObjectLAND_GetColorA(target, source.iBlock, source.iVertidx, arg);
     return true;
 }
 }   // namespace ns_TESObjectLAND_GetLandColor_COORD_DATA
@@ -2713,7 +2714,7 @@ struct TESObjectLAND {
     LoadedLandData* grid;
 };
 
-void TESObjectLAND_GetColorA(TESObjectLAND* self, int32_t y, int32_t x, NiColorA* out) {
+void TESObjectLAND_GetColorA(const TESObjectLAND* self, int32_t y, int32_t x, NiColorA* out) {
     if (!self->grid) {
         *out = NiColorA_WHITE;
         return;
@@ -2925,6 +2926,7 @@ void SetDwordBitAt28Mask8(uint32_t* fields, bool enabled) {
 
 // @f4 0x1403a5f60
 namespace ns_TESObjectLAND_GetDefaultTexture {
+class TESLandTexture;
 extern void* pDefText;
 
 void* TESObjectLAND_GetDefaultTexture()
@@ -2953,7 +2955,7 @@ struct TESObjectLAND
 {
 	char pad00[0x28];
 	unsigned char u28;
-    void RunGeometryEnum(NiPoint3* apArg1, float afArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4);
+    void RunGeometryEnum(const NiPoint3& apArg1, float afArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4);
 };
 
 struct NiPoint3
@@ -2973,14 +2975,14 @@ struct Localm18
 
 void TESObjectLAND_RunGeometryEnum_NiBound(float, void*, unsigned __int64, unsigned __int64);
 
-void TESObjectLAND::RunGeometryEnum(NiPoint3* apArg1, float afArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void TESObjectLAND::RunGeometryEnum(const NiPoint3& apArg1, float afArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
 	Localm18 kLocalm18;
 	if ((u28 & 8))
 	{
-	float v0 = apArg1->y;
-	kLocalm18.f0 = apArg1->x;
-	float v1 = apArg1->z;
+	float v0 = apArg1.y;
+	kLocalm18.f0 = apArg1.x;
+	float v1 = apArg1.z;
 	kLocalm18.f4 = v0;
 	kLocalm18.f8 = v1;
 	kLocalm18.fc = afArg2;
@@ -5168,10 +5170,10 @@ struct TESLandTexture {
     uint64_t unk10;
     uint64_t unk18;
     BGSTextureSet* pTextureSet;
-    void* GetTextureSet();
+    BGSTextureSet* GetTextureSet();
 };
 
-void* TESLandTexture::GetTextureSet() {
+BGSTextureSet* TESLandTexture::GetTextureSet() {
     return pTextureSet;
 }
 }   // namespace ns_TESLandTexture_GetTextureSet
@@ -5377,14 +5379,14 @@ struct NiBound
 	unsigned int u4;
 	unsigned int m_kCenter_z;
 	float m_fRadius;
-    void SetCenterAndRadius(NiPoint3* apArg1, float afArg2);
+    void SetCenterAndRadius(const NiPoint3& apArg1, float afArg2);
 };
 
-void NiBound::SetCenterAndRadius(NiPoint3* apArg1, float afArg2)
+void NiBound::SetCenterAndRadius(const NiPoint3& apArg1, float afArg2)
 {
-	u0 = apArg1->u0;
-	u4 = apArg1->u4;
-	unsigned int v0 = apArg1->z;
+	u0 = apArg1.u0;
+	u4 = apArg1.u4;
+	unsigned int v0 = apArg1.z;
 	m_kCenter_z = v0;
 	m_fRadius = afArg2;
 }
@@ -5430,10 +5432,10 @@ struct TESLandTexture {
     uint64_t unk10;
     uint64_t unk18;
     void* pTextureSet;
-    void SetTextureSet(void* value);
+    void SetTextureSet(BGSTextureSet* value);
 };
 
-void TESLandTexture::SetTextureSet(void* value) {
+void TESLandTexture::SetTextureSet(BGSTextureSet* value) {
     pTextureSet = value;
 }
 }   // namespace ns_TESLandTexture_SetTextureSet

@@ -372,15 +372,15 @@ struct __declspec(align(16)) hclCapsuleShape : hclShape {
     float m_capLenSqrdInv;
 
     // src: PDB 1.10.155 hclCapsuleShape::createTransformedShapeVirtual, vtable slot 4
-    hclCapsuleShape* createTransformedShapeVirtual(const hkTransformf* transform, hclShape::hclShapeBufferStorage* buffer);
+    hclCapsuleShape* createTransformedShapeVirtual(const hkTransformf& transform, hclShape::hclShapeBufferStorage* buffer);
 };
 
 hclCapsuleShape* hclCapsuleShape_ctor_hkVector4f(hclCapsuleShape* self, const hkVector4f* start, const hkVector4f* end, float radius);
 
-hclCapsuleShape* hclCapsuleShape::createTransformedShapeVirtual(const hkTransformf* transform, hclShape::hclShapeBufferStorage* buffer)
+hclCapsuleShape* hclCapsuleShape::createTransformedShapeVirtual(const hkTransformf& transform, hclShape::hclShapeBufferStorage* buffer)
 {
-    hkVector4f start = transform->transform(m_start);
-    hkVector4f end = transform->transform(m_end);
+    hkVector4f start = transform.transform(m_start);
+    hkVector4f end = transform.transform(m_end);
     if (buffer != nullptr)
         return hclCapsuleShape_ctor_hkVector4f(reinterpret_cast<hclCapsuleShape*>(buffer), &start, &end, m_radius);
     return nullptr;

@@ -580,7 +580,7 @@ public:
     const char* cFormEditorID_pString;
     unsigned long long raw;
 };
-const char* TESGlobal_GetFormEditorID(TESGlobal* self) { return (unsigned long long)self->cFormEditorID_pString >= 1 ? self->cFormEditorID_pString : str_empty; }
+const char* TESGlobal_GetFormEditorID(const TESGlobal* self) { return (unsigned long long)self->cFormEditorID_pString >= 1 ? self->cFormEditorID_pString : str_empty; }
 }   // namespace ns_TESGlobal_GetFormEditorID
 
 // @f4 0x1404df660

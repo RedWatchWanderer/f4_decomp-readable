@@ -154,6 +154,7 @@ extern "C" void LoadedReferenceMap_dtor(LoadedReferenceMap* self)
 
 // @f4 0x140379c30
 namespace ns_FindObjectIterator_ctor_ENUM_FORM_ID {
+class TESObjectREFR;
 extern "C" void BSTArrayBase_ctor(void* self);
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void* out, void* obj);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -1199,12 +1200,12 @@ struct TESObjectREFR {
 };
 bool ExtraDataList_GetOwnedNoCrime(void*);
 bool TESObjectREFR_IsAnOwner(TESObjectREFR*, Record*, bool, bool);
-bool CheckCanAccess(TESObjectREFR* owner, Record* record)
+bool CheckCanAccess(TESObjectREFR& owner, Record* record)
 {
     if (record) {
         Record* selected = record->type == 0x41 ? record : 0;
-        if (selected && !ExtraDataList_GetOwnedNoCrime(owner->spExtraList)) {
-            if (!TESObjectREFR_IsAnOwner(owner, selected, true, false))
+        if (selected && !ExtraDataList_GetOwnedNoCrime(owner.spExtraList)) {
+            if (!TESObjectREFR_IsAnOwner(&owner, selected, true, false))
                 return false;
         }
     }

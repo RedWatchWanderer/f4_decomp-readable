@@ -286,6 +286,10 @@ void BSTreeManager::SetTreesEnabled(bool value) { bTreesEnabled = value; }
 
 // @f4 0x140696120
 namespace ns_BSTreeManager_UpdateBranchAnimations {
+class BSTreeManager;
+class BSTreeNode;
+class TESObjectTREE;
+struct BaseTreeData;
 extern "C" void UpdateBranchAnimations_Impl(void* self, void* a2, void* a3, void* a4, float a5);
 
 extern "C" void BSTreeManager_UpdateBranchAnimations(void* self, void* apTreeNode, void* apTreeRef, void* apBaseData)

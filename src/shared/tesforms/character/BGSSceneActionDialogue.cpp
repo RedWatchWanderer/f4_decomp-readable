@@ -1398,10 +1398,10 @@ struct BGSSceneActionDialogue {
     uint64_t unk40;
     uint64_t unk48;
     BGSKeyword* pAnimFaceArchType;
-    void* QDialogueAnimFaceArchType();
+    BGSKeyword* QDialogueAnimFaceArchType();
 };
 
-void* BGSSceneActionDialogue::QDialogueAnimFaceArchType() {
+BGSKeyword* BGSSceneActionDialogue::QDialogueAnimFaceArchType() {
     return pAnimFaceArchType;
 }
 }   // namespace ns_BGSSceneActionDialogue_QDialogueAnimFaceArchType
@@ -1524,10 +1524,10 @@ struct BGSSceneActionDialogue {
     uint64_t pAnimFaceArchType;
     uint64_t pSubtypeKeyword;
     BGSSoundOutput* pOutputModel;
-    void* QSoundOutputModel();
+    BGSSoundOutput* QSoundOutputModel();
 };
 
-void* BGSSceneActionDialogue::QSoundOutputModel() {
+BGSSoundOutput* BGSSceneActionDialogue::QSoundOutputModel() {
     return pOutputModel;
 }
 }   // namespace ns_BGSSceneActionDialogue_QSoundOutputModel
@@ -1564,10 +1564,10 @@ struct BGSSceneActionDialogue {
     uint64_t unk48;
     uint64_t pAnimFaceArchType;
     BGSKeyword* pSubtypeKeyword;
-    void* QSubtypeKeyword();
+    BGSKeyword* QSubtypeKeyword();
 };
 
-void* BGSSceneActionDialogue::QSubtypeKeyword() {
+BGSKeyword* BGSSceneActionDialogue::QSubtypeKeyword() {
     return pSubtypeKeyword;
 }
 }   // namespace ns_BGSSceneActionDialogue_QSubtypeKeyword

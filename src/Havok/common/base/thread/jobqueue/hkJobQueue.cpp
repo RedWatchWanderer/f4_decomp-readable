@@ -2153,6 +2153,7 @@ void hkJobQueue_registerJobHandler(Table* table, int index, Data* source)
 
 // @f4 0x1418efec0
 namespace ns_hkJobQueue_addJob_hkJob {
+class hkJobQueue;
 struct hkJob
 {
     uint16_t unk00;
@@ -2168,10 +2169,10 @@ struct JobQueueEntry
 void hkString_memCpy(JobQueueEntry* output, hkJob* source, uint16_t arg);
 void hkJobQueue_addJob_JobQueueEntry(void* target, JobQueueEntry* buffer, uint32_t value);
 
-void hkJobQueue_addJob_hkJob(void* target, hkJob* source, uint32_t value)
+void hkJobQueue_addJob_hkJob(hkJobQueue* target, hkJob& source, uint32_t value)
 {
     JobQueueEntry buffer;
-    hkString_memCpy(&buffer, source, source->m_size);
+    hkString_memCpy(&buffer, &source, source.m_size);
     hkJobQueue_addJob_JobQueueEntry(target, &buffer, value);
 }
 }   // namespace ns_hkJobQueue_addJob_hkJob

@@ -248,22 +248,23 @@ struct hkbBoneIndexArray
 };
 
 
-void hkbPoweredRagdollControlsModifier_collectBindables(hkbPoweredRagdollControlsModifier* apArg1, hkbBindableCollector* apArg2)
+void hkbPoweredRagdollControlsModifier_collectBindables(hkbPoweredRagdollControlsModifier* apArg1, hkbBindableCollector& apArg2)
 {
-    apArg2->collectBindable(apArg1);
+    apArg2.collectBindable(apArg1);
     if (apArg1->m_boneWeights != 0)
     {
-        apArg1->m_boneWeights->collectBindables(apArg2);
+        apArg1->m_boneWeights->collectBindables(&apArg2);
     }
     if (apArg1->m_bones != 0)
     {
-        apArg1->m_bones->collectBindables(apArg2);
+        apArg1->m_bones->collectBindables(&apArg2);
     }
 }
 }   // namespace ns_hkbPoweredRagdollControlsModifier_collectBindables
 
 // @f4 0x141ef1dc0
 namespace ns_hkbPoweredRagdollControlsModifier_isValid {
+class hkbCharacter;
 struct hkbPoweredRagdollControlsModifier;
 struct hkbBoneIndexArray;
 struct hkbBoneWeightArray;
@@ -298,7 +299,7 @@ struct hkbBoneWeightArray
 void hkStringPtr_operator_assign_char(void*, const char*);
 void* hkbVariableBindingSet_findBindingByMemberPath(void*, const char*);
 
-unsigned char hkbPoweredRagdollControlsModifier_isValid(hkbPoweredRagdollControlsModifier* apArg1, void* apArg2, void* apArg3)
+unsigned char hkbPoweredRagdollControlsModifier_isValid(const hkbPoweredRagdollControlsModifier* apArg1, const hkbCharacter* apArg2, void* apArg3)
 {
     void* value2;
     void* value7;

@@ -711,7 +711,7 @@ void IMenu_SetMenuCanBeVisible(char*, uint32_t);
 extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void PauseMenu_DoLoadGame(char* self, uint32_t aiSaveIndex)
+void PauseMenu_DoLoadGame(char* self, int aiSaveIndex)
 {
     *((self + 0x261)) = 0x0;
     IMenu_SetMenuCanBeVisible(self, 0);
@@ -729,7 +729,7 @@ void UISaveLoadManager_OverwriteSave(unsigned __int64, unsigned int);
 unsigned __int64 InterfaceStrings_QPauseMenu();
 void UIMessageQueue_AddMessage(unsigned __int64, unsigned __int64, unsigned int);
 
-void PauseMenu_DoSaveGame(void*, unsigned int auiArg1)
+void PauseMenu_DoSaveGame(void*, int auiArg1)
 {
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 	if (!(unsigned int)auiArg1)

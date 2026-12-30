@@ -375,6 +375,7 @@ void bhkUtilFunctions_GenerateCombinedShape_BSTObjectArena(void)
 
 // @f4 0x141d8ce00
 namespace ns_bhkUtilFunctions_CalculateTotalCenterOfMass {
+class NiAVObject;
 struct Arguments {
     uint32_t* count;
     __m128* sum;
@@ -383,7 +384,7 @@ struct Arguments {
 void BSVisit_TraverseScenegraphNPCollision_lambda_b4a1bce6(void* object, Arguments* arguments);
 
 // Clears the count and the sum, then lets BSVisit_TraverseScenegraphNPCollision_lambda_b4a1bce6 accumulate into them through a local argument record.
-void bhkUtilFunctions_CalculateTotalCenterOfMass(void* object, __m128* sum, uint32_t* count)
+void bhkUtilFunctions_CalculateTotalCenterOfMass(NiAVObject* object, __m128* sum, uint32_t* count)
 {
     *count = 0;
     Arguments arguments;
@@ -396,10 +397,11 @@ void bhkUtilFunctions_CalculateTotalCenterOfMass(void* object, __m128* sum, uint
 
 // @f4 0x141d8ce30
 namespace ns_bhkUtilFunctions_GatherBodies {
+class NiAVObject;
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphNPCollision_lambda_cbe814fe(void* owner, void* value);
 
-void bhkUtilFunctions_GatherBodies(void* owner, void* value)
+void bhkUtilFunctions_GatherBodies(NiAVObject* owner, void* value)
 {
     void* saved = value;
     BSVisit_TraverseScenegraphNPCollision_lambda_cbe814fe(owner, &saved);
@@ -418,10 +420,11 @@ void bhkUtilFunctions_GatherNPCollisionObjects(void* owner, void* value)
 
 // @f4 0x141d8ce70
 namespace ns_bhkUtilFunctions_FindFirstCollisionObject {
+class NiAVObject;
 // The callee writes the result through the back-pointer slot.
 void BSVisit_TraverseScenegraphNPCollision_lambda_da74148e(void* context, void** slot);
 
-void* bhkUtilFunctions_FindFirstCollisionObject(void* context) {
+void* bhkUtilFunctions_FindFirstCollisionObject(NiAVObject* context) {
     void* result = 0;
     void* back = &result;
     BSVisit_TraverseScenegraphNPCollision_lambda_da74148e(context, &back);
@@ -453,6 +456,7 @@ void bhkUtilFunctions_AddVelocity_hkVector4f(ActionContext* context, uint64_t ha
 
 // @f4 0x141d8cee0
 namespace ns_bhkUtilFunctions_AddVelocity_NiPoint3 {
+class NiAVObject;
 extern float fBS2HkScaleSC_bhkUtilFunctions;
 
 struct Vector4
@@ -465,7 +469,7 @@ struct Vector4
 
 void BSVisit_TraverseScenegraphNPCollision_lambda_e1fd6e01(void* object, void** results);
 
-void bhkUtilFunctions_AddVelocity_NiPoint3(void* object, Vector3* source, uint8_t flag)
+void bhkUtilFunctions_AddVelocity_NiPoint3(NiAVObject* object, Vector3* source, bool flag)
 {
     float scale = fBS2HkScaleSC_bhkUtilFunctions;
     Vector4 result;
@@ -483,6 +487,7 @@ void bhkUtilFunctions_AddVelocity_NiPoint3(void* object, Vector3* source, uint8_
 
 // @f4 0x141d8cf50
 namespace ns_bhkUtilFunctions_AddAngularVelocity_hkVector4f {
+class NiAVObject;
 struct Arguments {
     void* value;
     bool* flag;
@@ -491,7 +496,7 @@ struct Arguments {
 void BSVisit_TraverseScenegraphNPCollision_lambda_e0993463(void* object, Arguments* arguments);
 
 // Packs the value and the address of the flag into a local record for BSVisit_TraverseScenegraphNPCollision_lambda_e0993463.
-void bhkUtilFunctions_AddAngularVelocity_hkVector4f(void* object, void* value, bool flag)
+void bhkUtilFunctions_AddAngularVelocity_hkVector4f(NiAVObject* object, void* value, bool flag)
 {
     Arguments arguments;
     arguments.value = value;
@@ -502,6 +507,7 @@ void bhkUtilFunctions_AddAngularVelocity_hkVector4f(void* object, void* value, b
 
 // @f4 0x141d8cf80
 namespace ns_bhkUtilFunctions_AddAngularVelocity_NiPoint3 {
+class NiAVObject;
 extern float fBS2HkScaleSC_bhkUtilFunctions;
 
 struct Vector4
@@ -514,7 +520,7 @@ struct Vector4
 
 void BSVisit_TraverseScenegraphNPCollision_lambda_e0993463(void* object, void** results);
 
-void bhkUtilFunctions_AddAngularVelocity_NiPoint3(void* object, Vector3* source, uint8_t flag)
+void bhkUtilFunctions_AddAngularVelocity_NiPoint3(NiAVObject* object, Vector3* source, bool flag)
 {
     float scale = fBS2HkScaleSC_bhkUtilFunctions;
     Vector4 result;
@@ -543,6 +549,7 @@ bool bhkUtilFunctions_CheckForDynamicBody(void* apThis)
 
 // @f4 0x141d8d020
 namespace ns_bhkUtilFunctions_RemoveHavokFromSceneGraph {
+class NiAVObject;
 // bhkUtilFunctions_RemoveHavokFromSceneGraph: starts a recursive walk of a scene object's tree (BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30) with a fresh visitor, and returns
 // the walk's answer. The visitor is a private stand-in: it holds no state (its work is inlined in the walk).
 
@@ -552,7 +559,7 @@ struct WalkVisitor
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30(void* object, const WalkVisitor& visitor);   // the recursive walk
 
-int bhkUtilFunctions_RemoveHavokFromSceneGraph(void* object)
+int bhkUtilFunctions_RemoveHavokFromSceneGraph(NiAVObject* object)
 {
     return BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30(object, WalkVisitor());
 }
@@ -1510,6 +1517,7 @@ void bhkUtilFunctions_SetLayer(void* object, uint32_t value)
 
 // @f4 0x141d8da50
 namespace ns_bhkUtilFunctions_SetLayerAndGroup {
+class NiAVObject;
 struct Pair
 {
     uint32_t first;
@@ -1518,7 +1526,7 @@ struct Pair
 
 void BSVisit_TraverseScenegraphNPCollision_lambda_65a5f2f2(void* self, Pair* pair);
 
-void bhkUtilFunctions_SetLayerAndGroup(void* self, uint32_t first, uint32_t second)
+void bhkUtilFunctions_SetLayerAndGroup(NiAVObject* self, uint32_t first, uint32_t second)
 {
     if (first || second)
     {
@@ -1532,6 +1540,7 @@ void bhkUtilFunctions_SetLayerAndGroup(void* self, uint32_t first, uint32_t seco
 
 // @f4 0x141d8da80
 namespace ns_bhkUtilFunctions_SetLayerAndSync {
+class NiAVObject;
 struct Pair {
     uint32_t value;
     bool flag;
@@ -1540,7 +1549,7 @@ struct Pair {
 void BSVisit_TraverseScenegraphNPCollision_lambda_a6a52f4f(void* object, const Pair* pair);
 
 // Hands the value and the flag, packed in a local pair, to BSVisit_TraverseScenegraphNPCollision_lambda_a6a52f4f.
-void bhkUtilFunctions_SetLayerAndSync(void* object, uint32_t value, bool flag)
+void bhkUtilFunctions_SetLayerAndSync(NiAVObject* object, uint32_t value, bool flag)
 {
     Pair pair;
     pair.value = value;
@@ -1899,12 +1908,13 @@ void MoveFirstCollisionObjectToRoot(NiAVObject& arRootObj, NiAVObject* apRootToP
 
 // @f4 0x141d8f480
 namespace ns_bhkUtilFunctions_GetLeftUp {
+class NiAVObject;
 // An empty tag passed by value.
 struct Tag {
 };
 void GetDirectionUp_lambda_bbfe5385(Tag tag, void* first, void* second);
 
-void bhkUtilFunctions_GetLeftUp(void* first, void* second)
+void bhkUtilFunctions_GetLeftUp(NiAVObject* first, void* second)
 {
     GetDirectionUp_lambda_bbfe5385(Tag(), first, second);
 }
@@ -1912,12 +1922,13 @@ void bhkUtilFunctions_GetLeftUp(void* first, void* second)
 
 // @f4 0x141d8f4a0
 namespace ns_bhkUtilFunctions_GetFaceUp {
+class NiAVObject;
 // An empty tag passed by value.
 struct Tag {
 };
 void GetDirectionUp_lambda_51162b4a(Tag tag, void* first, void* second);
 
-void bhkUtilFunctions_GetFaceUp(void* first, void* second)
+void bhkUtilFunctions_GetFaceUp(NiAVObject* first, void* second)
 {
     GetDirectionUp_lambda_51162b4a(Tag(), first, second);
 }

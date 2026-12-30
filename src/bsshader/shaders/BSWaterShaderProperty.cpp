@@ -126,7 +126,7 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-extern "C" void BSWaterShaderProperty_LoadBinary(BSWaterShaderProperty* self, NiStream* src)
+extern "C" void BSWaterShaderProperty_LoadBinary(BSWaterShaderProperty* self, NiStream& src)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -141,8 +141,8 @@ extern "C" void BSWaterShaderProperty_LoadBinary(BSWaterShaderProperty* self, Ni
     }
     BSShaderProperty_SetMaterial(self, 0, 0);
     self->unk58 = obj;
-    BSShaderProperty_LoadBinary_BSShaderMaterial(self, src, obj);
-    void* rbx = src->m_pkIstr;
+    BSShaderProperty_LoadBinary_BSShaderMaterial(self, &src, obj);
+    void* rbx = src.m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(rbx);
     uint64_t r = reinterpret_cast<uint64_t(*)(void*, void*, uint32_t)>(vtbl[5])(rbx, &self->unk70, 4);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(rbx) + 8) += r;
@@ -374,6 +374,7 @@ unsigned int BSWaterShaderProperty_QShader(const BSWaterShaderProperty*)
 
 // @f4 0x142831b10
 namespace ns_BSWaterShaderProperty_GetRenderPasses {
+class BSGeometry;
 // BSWaterShaderProperty, virtual function slot 43 (src: RTTI owner).
 // Builds the water render pass list for one geometry and render mode.
 
@@ -434,7 +435,7 @@ struct BSWaterShaderProperty
     uint8_t pad64[0x0c];
     uint32_t flags;              // 70
 
-    RenderPassArray* GetRenderPasses(void* geometry, int renderMode, BSShaderAccumulator* accumulator);
+    RenderPassArray* GetRenderPasses(BSGeometry* geometry, unsigned int renderMode, BSShaderAccumulator* accumulator);
 };
 
 extern uint8_t BSWaterShaderProperty_bEnabled;
@@ -454,7 +455,7 @@ uint32_t BSShaderPropertyLightData_GetNumberofShadowLights(BSShaderPropertyLight
 uint32_t BSShaderPropertyLightData_GetNumberofActiveLights(BSShaderPropertyLightData* data);
 uint32_t BSShaderPropertyLightData_CreateActiveLightList(BSShaderPropertyLightData* data, BSLight** lights, uint32_t maxLights, void* context, uint8_t a4);
 
-RenderPassArray* BSWaterShaderProperty::GetRenderPasses(void* geometry, int renderMode, BSShaderAccumulator* accumulator)
+RenderPassArray* BSWaterShaderProperty::GetRenderPasses(BSGeometry* geometry, unsigned int renderMode, BSShaderAccumulator* accumulator)
 {
     if (!BSWaterShaderProperty_bEnabled)
         return 0;
@@ -1077,10 +1078,10 @@ struct BSWaterShaderMaterial {
     uint64_t unk30;
     uint64_t spStaticReflectionMap;
     NiTexture* spNormalMap01;
-    void* QNormalTexture01();
+    NiTexture* QNormalTexture01();
 };
 
-void* BSWaterShaderMaterial::QNormalTexture01() {
+NiTexture* BSWaterShaderMaterial::QNormalTexture01() {
     return spNormalMap01;
 }
 }   // namespace ns_BSWaterShaderMaterial_QNormalTexture01
@@ -1113,6 +1114,7 @@ bool Owner::BSWaterShaderProperty_QSSREnabled() const
 
 // @f4 0x1428325d0
 namespace ns_BSWaterShaderProperty_QWaterShaderMaterial {
+class BSWaterShaderMaterial;
 class BSShaderMaterial;
 struct BSWaterShaderProperty {
     uint64_t unk00;

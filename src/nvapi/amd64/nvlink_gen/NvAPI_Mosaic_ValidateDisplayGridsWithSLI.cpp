@@ -18,7 +18,7 @@ extern void* g_nvapi_lpNvAPI_gpuQueryInterface;
 extern void* g_nvapi_callStart;
 extern void* g_nvapi_callReturn;
 
-_NvAPI_Status NvAPI_Mosaic_ValidateDisplayGridsWithSLI(void* pGpuTopologies, void* pGridTopologies, void* pTopoStatus, uint32_t gridCount)
+_NvAPI_Status NvAPI_Mosaic_ValidateDisplayGridsWithSLI(void* pGpuTopologies, void* pGridTopologies, void* pTopoStatus, unsigned long gridCount)
 {
     NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_DEFAULT;
     _NvAPI_Status retCode;

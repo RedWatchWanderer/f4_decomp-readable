@@ -642,6 +642,7 @@ void hknpCollideTimers::clear(bool enabled)
 
 // @f4 0x1419d24c0
 namespace ns_hknpCollideTimers_exportTimers {
+class hkMonitorStream;
 struct hknpCollideTimers;
 
 struct hknpCollideTimers
@@ -654,7 +655,7 @@ struct hknpCollideTimers
     unsigned char m268; // +0x268
     uint8_t pad269[0x1a7];
     unsigned char m_enabled; // +0x410
-    void exportTimers(void* apArg2);
+    void exportTimers(hkMonitorStream* apArg2);
 };
 
 void hknpCvxCvxDetectorTimers_exportTimers(hknpCollideTimers*, void*);
@@ -662,7 +663,7 @@ void hknpSdfDetectorTimers_exportTimers(void*, void*);
 void hknpCvxCompositeTimers_exportTimers(void*, void*);
 void hknpCompositeCompositeTimers_exportTimers(void*, void*);
 
-void hknpCollideTimers::exportTimers(void* apArg2)
+void hknpCollideTimers::exportTimers(hkMonitorStream* apArg2)
 {
     if (m_enabled != 0)
     {

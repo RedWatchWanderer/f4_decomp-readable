@@ -21,7 +21,7 @@ struct __declspec(align(16)) CallFrame
     int nvapiModuleId;
 };
 
-int NvAPI_Disp_ColorControl(int displayId, void* pColorData)
+int NvAPI_Disp_ColorControl(unsigned long displayId, void* pColorData)
 {
     CallFrame frame;
     frame.nvapiModuleId = 0;

@@ -3214,7 +3214,7 @@ struct JobThread {
     uint32_t unk_a70;
 };
 
-extern "C" void BSJobs_JobThread_Start(JobThread* self, uint32_t a, uint32_t b, uint32_t c, uint32_t index)
+extern "C" void BSJobs_JobThread_Start(JobThread* self, uint32_t a, int b, int c, uint32_t index)
 {
     char buffer[0x20];
     self->unk_a70 = index;

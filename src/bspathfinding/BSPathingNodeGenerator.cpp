@@ -46,10 +46,10 @@ struct BSPathingRequest
 
 extern void* GroundPathRayValidator_vftable[];
 
-GroundPathRayValidator* GroundPathRayValidator_ctor(GroundPathRayValidator* apThis, BSPathingRequest* apOther)
+GroundPathRayValidator* GroundPathRayValidator_ctor(GroundPathRayValidator* apThis, const BSPathingRequest& apOther)
 {
 	apThis->pVtable = GroundPathRayValidator_vftable;
-	apThis->fGoalZDelta = apOther->Goal_fZDelta;
+	apThis->fGoalZDelta = apOther.Goal_fZDelta;
 	return apThis;
 }
 }   // namespace ns_GroundPathRayValidator_ctor
@@ -296,14 +296,14 @@ struct BSPathingRequest {
     uint8_t ActorAttributes_ucTraversalFlags;
 };
 
-extern "C" GroundPathPathingNodeGenerator* GroundPathPathingNodeGenerator_ctor(GroundPathPathingNodeGenerator* self, BSPathingRequest* src, void* arArcParameters, void* arOutNodes)
+extern "C" GroundPathPathingNodeGenerator* GroundPathPathingNodeGenerator_ctor(GroundPathPathingNodeGenerator* self, const BSPathingRequest& src, void* arArcParameters, void* arOutNodes)
 {
     self->rOutNodes = arOutNodes;
     self->rArcParameters = arArcParameters;
     self->vtable = &GroundPathPathingNodeGenerator_vftable;
-    self->fActorRadius = src->ActorAttributes_fRadius;
-    self->fActorHeight = src->ActorAttributes_fHeight;
-    self->bCanFloat = static_cast<uint8_t>((src->ActorAttributes_ucTraversalFlags >> 3) & 1);
+    self->fActorRadius = src.ActorAttributes_fRadius;
+    self->fActorHeight = src.ActorAttributes_fHeight;
+    self->bCanFloat = static_cast<uint8_t>((src.ActorAttributes_ucTraversalFlags >> 3) & 1);
     return self;
 }
 }   // namespace ns_GroundPathPathingNodeGenerator_ctor
@@ -389,16 +389,16 @@ struct Arg4
 
 extern void* WaterPathPathingNodeGenerator_vftable[];
 
-WaterPathPathingNodeGenerator* WaterPathPathingNodeGenerator_ctor(WaterPathPathingNodeGenerator* apThis, BSPathingRequest* apArg1, unsigned __int64 auiArg2, NiPoint3* apArg3, Arg4* apArg4, unsigned __int64 auiArg5)
+WaterPathPathingNodeGenerator* WaterPathPathingNodeGenerator_ctor(WaterPathPathingNodeGenerator* apThis, const BSPathingRequest& apArg1, unsigned __int64 auiArg2, const NiPoint3& apArg3, Arg4* apArg4, unsigned __int64 auiArg5)
 {
 	apThis->rArcParameters = auiArg2;
 	apThis->rOutNodes = auiArg5;
 	apThis->pVtable = WaterPathPathingNodeGenerator_vftable;
-	apThis->fActorRadius = apArg1->ActorAttributes_fRadius;
-	apThis->fActorHeight = apArg1->ActorAttributes_fHeight;
-	apThis->PlaneOrigin_x = apArg3->x;
-	apThis->PlaneOrigin_y = apArg3->y;
-	apThis->PlaneOrigin_z = apArg3->z;
+	apThis->fActorRadius = apArg1.ActorAttributes_fRadius;
+	apThis->fActorHeight = apArg1.ActorAttributes_fHeight;
+	apThis->PlaneOrigin_x = apArg3.x;
+	apThis->PlaneOrigin_y = apArg3.y;
+	apThis->PlaneOrigin_z = apArg3.z;
 	apThis->PlaneNormal_x = apArg4->u0;
 	apThis->PlaneNormal_y = apArg4->u4;
 	apThis->PlaneNormal_z = apArg4->u8;

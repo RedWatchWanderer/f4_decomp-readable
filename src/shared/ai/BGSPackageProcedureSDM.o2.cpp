@@ -236,10 +236,11 @@ void BSTDerivedCreator_Destroy_BGSProcedureWanderExecState(void*, IProcedureTree
 
 // @f4 0x1406be890
 namespace ns_BGSProcedureTreeExecStateFactory_DestroySafe {
+class IProcedureTreeExecState;
 extern "C" void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern "C" void* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* self, void* arg);
 
-extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(void* self)
+extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(IProcedureTreeExecState* self)
 {
     if (self == nullptr) {
         return;
@@ -409,6 +410,7 @@ bool IProcedureTreeItem_GetCombatProcedure(const IProcedureTreeItem*)
 
 // @f4 0x1406bea50
 namespace ns_BGSProcedureDialogueExecState_GetDialogueTopicSelection {
+class BGSTopicSubtypeUnion;
 struct BGSProcedureDialogueExecState {
     uint64_t unk00;
     uint64_t unk08;
@@ -423,6 +425,7 @@ void* BGSProcedureDialogueExecState_GetDialogueTopicSelection(BGSProcedureDialog
 
 // @f4 0x1406bea60
 namespace ns_BGSProcedureTreeOneChildExecState_GetDialogueTopicSelection {
+class BGSTopicSubtypeUnion;
 // Hands out a value.  src: reasoned name
 struct IProcedureTreeExecState {
     virtual void Unknown00();
@@ -564,7 +567,7 @@ struct BGSProcedureTreeSimultaneous {
     BGSPackageFlagOverrides* pFlagOverrides;
 };
 
-void* BGSProcedureTreeSimultaneous_GetFlagOverrides(BGSProcedureTreeSimultaneous* self) {
+const BGSPackageFlagOverrides* BGSProcedureTreeSimultaneous_GetFlagOverrides(const BGSProcedureTreeSimultaneous* self) {
     return self->pFlagOverrides;
 }
 }   // namespace ns_BGSProcedureTreeSimultaneous_GetFlagOverrides
@@ -577,13 +580,14 @@ struct BGSProcedureHoldPositionExecState {
     IAIWorldLocation* pHoldLocation;
 };
 
-void* BGSProcedureHoldPositionExecState_GetHoldPositionLocation(BGSProcedureHoldPositionExecState* self) {
+const IAIWorldLocation* BGSProcedureHoldPositionExecState_GetHoldPositionLocation(const BGSProcedureHoldPositionExecState* self) {
     return self->pHoldLocation;
 }
 }   // namespace ns_BGSProcedureHoldPositionExecState_GetHoldPositionLocation
 
 // @f4 0x1406beba0
 namespace ns_BGSProcedureTreeOneChildExecState_GetHoldPositionLocation {
+class IAIWorldLocation;
 // Hands out a value.  src: reasoned name
 struct IProcedureTreeExecState {
     virtual void Unknown00();

@@ -25,21 +25,21 @@ struct BSLookAtModifierBoneData
 };
 
 // src: PC_PDB_2019 0x14200a0c0
-void BSLookAtModifierUtils_ComputeRefPoseBoneModelSpaceTransform(const hkaSkeleton* arSkeletonC,
-                   const BSLookAtModifierBoneData* arBoneC,
+void BSLookAtModifierUtils_ComputeRefPoseBoneModelSpaceTransform(const hkaSkeleton& arSkeletonC,
+                   const BSLookAtModifierBoneData& arBoneC,
                    hkQsTransformf& arBoneMS)
 {
-    const hkQsTransformf* refPose = arSkeletonC->m_referencePose.data;
-    int32_t idx = arBoneC->m_index;
+    const hkQsTransformf* refPose = arSkeletonC.m_referencePose.data;
+    int32_t idx = arBoneC.m_index;
     arBoneMS = refPose[idx];
 
-    int32_t parent = arSkeletonC->m_parentIndices.data[arBoneC->m_index];
+    int32_t parent = arSkeletonC.m_parentIndices.data[arBoneC.m_index];
     if (parent > -1)
     {
         do
         {
             arBoneMS.setMul(refPose[parent], arBoneMS);
-            parent = arSkeletonC->m_parentIndices.data[parent];
+            parent = arSkeletonC.m_parentIndices.data[parent];
         } while (parent > -1);
     }
 }

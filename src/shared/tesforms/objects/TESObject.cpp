@@ -530,6 +530,8 @@ void TESObject_GetModelFileName(unsigned __int64 auiArg0, Arg1* apArg1)
 
 // @f4 0x140323910
 namespace ns_TESObject_GetScaledModelFileName {
+class TESObject;
+class TESObjectREFR;
 // The object the formatter names; only the two helpers below touch it.
 // src: reasoned name
 struct NamedSource;
@@ -544,7 +546,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 // Builds the "<name>.<value>" base string for the source and its argument.
 // src: reasoned name (the "%s.%.2f" literal; the string is later completed with a path and extension)
-int TESObject_GetScaledModelFileName(void* self, void* arg, char* buffer)
+int TESObject_GetScaledModelFileName(TESObject* self, TESObjectREFR* arg, char* buffer)
 {
     const char* name = TESObject_GetModelFileName(self, arg);
     float value = TESObjectREFR_GetScale(arg);
@@ -567,13 +569,15 @@ void TESObject::GetLODFlatFileName(TESObjectREFR* apRef, char* pnewFileName)
 
 // @f4 0x140323a00
 namespace ns_TESObject_GetDirectionalMaterialFilename {
+class TESObject;
+class TESObjectREFR;
 extern "C" __declspec(dllimport) int __stdcall strcpy_s(char*, size_t, const char*);
 extern "C" __declspec(dllimport) int __stdcall strcat_s(char*, size_t, const char*);
 extern "C" size_t strlen(const char*);
 
 const char* TESObject_GetModelFileName(void*, void*);
 
-void TESObject_GetDirectionalMaterialFilename(void* a, void* b, char* buf, bool flag)
+void TESObject_GetDirectionalMaterialFilename(TESObject* a, TESObjectREFR* b, char* buf, bool flag)
 {
     const char* name = TESObject_GetModelFileName(a, b);
     strcpy_s(buf, 0x104, "Data\\Meshes\\");
@@ -1151,6 +1155,7 @@ void TESBoundObject_GetSoundForTag(TESBoundObject* apArg1)
 
 // @f4 0x140325540
 namespace ns_TESBoundObject_Clone3D_TESObject {
+class TESObjectREFR;
 struct AlchemyItem
 {
     virtual void v0();
@@ -1233,10 +1238,10 @@ struct AlchemyItem
     virtual void SetAutoCalc();
     virtual void* Slot78(void* a, void* b, uint32_t c);
 
-    void* TESBoundObject_Clone3D_TESObject(void* a, void* b);
+    void* TESBoundObject_Clone3D_TESObject(TESObjectREFR* a, void* b);
 };
 
-void* AlchemyItem::TESBoundObject_Clone3D_TESObject(void* a, void* b)
+void* AlchemyItem::TESBoundObject_Clone3D_TESObject(TESObjectREFR* a, void* b)
 {
     return Slot78(a, b, 0);
 }
@@ -1341,7 +1346,7 @@ public:
 extern __declspec(thread) unsigned int etMemContextS;
 void TESBoundObject_CloneLoadedGraphics(TESBoundObject*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
 
-void TESBoundObject_Clone3D_bool(TESBoundObject* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
+void TESBoundObject_Clone3D_bool(TESBoundObject* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x64;
@@ -1725,11 +1730,11 @@ public:
 
 class AlchemyItem {
 public:
-    bool TESBoundObject_Activate(TESBoundObject* item, TESObjectREFR* target, void* unused, uint32_t count);
+    bool TESBoundObject_Activate(TESBoundObject* item, TESObjectREFR* target, TESBoundObject* unused, int count);
 };
 
 // Applies the item to the target when it is an actor, through the actor's equip slot; false otherwise.
-bool AlchemyItem::TESBoundObject_Activate(TESBoundObject* item, TESObjectREFR* target, void* unused, uint32_t count)
+bool AlchemyItem::TESBoundObject_Activate(TESBoundObject* item, TESObjectREFR* target, TESBoundObject* unused, int count)
 {
     Actor* actor = dynamic_cast<Actor*>(target);
     if (actor && item) {
@@ -1846,6 +1851,7 @@ bool TESBoundObject::GetActivateText(TESObjectREFR* apItemActivated, BSString& a
 
 // @f4 0x1403257b0
 namespace ns_TESBoundObject_CalculateDoFavor {
+class TESBoundObject;
 class AIProcess;
 struct Actor
 {
@@ -1858,7 +1864,7 @@ extern void* pPlayer_2;
 
 void AIProcess_ProcessGreet_DIALOGUE_TYPE(void* object, void* source, uint32_t count, uint32_t flags, void* data, void* context, uint8_t first, uint8_t second, uint8_t third, uint8_t fourth);
 
-uint32_t TESBoundObject_CalculateDoFavor(void* object, Actor* source, uint8_t enabled, uint32_t mode, float value)
+uint32_t TESBoundObject_CalculateDoFavor(const TESBoundObject* object, Actor* source, bool enabled, uint32_t mode, float value)
 {
     if (enabled != 0)
     {

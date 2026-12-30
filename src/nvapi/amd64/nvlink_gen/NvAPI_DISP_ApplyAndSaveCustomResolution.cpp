@@ -21,7 +21,7 @@ struct __declspec(align(16)) CallFrame
     int nvapiModuleId;
 };
 
-int NvAPI_DISP_ApplyAndSaveCustomResolution(int displayId, void* pResolution)
+int NvAPI_DISP_ApplyAndSaveCustomResolution(unsigned long displayId, void* pResolution)
 {
     CallFrame frame;
     frame.nvapiModuleId = 0;

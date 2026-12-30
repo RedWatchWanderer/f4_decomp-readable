@@ -389,7 +389,7 @@ struct NestedObject
     float field;
 };
 
-int CombatMagicCasterParalyze_GetCategory(CombatMagicCasterParalyze* apObject)
+int CombatMagicCasterParalyze_GetCategory(const CombatMagicCasterParalyze* apObject)
 {
     NestedObject* pNestedObject = static_cast<NestedObject*>(apObject->spMagicItem);
     if (fCombatParalyzeTacticalDuration_uValue_str > pNestedObject->field)
@@ -420,6 +420,7 @@ bool Pair_Compare(void* self, void* other)
 
 // @f4 0x141059940
 namespace ns_CombatMagicCasterParalyze_NotifyStopCast {
+class CombatMagicCasterParalyze;
 struct CombatController { char pad[0x58]; void* target; };
 struct Pair_141059940 { float a; float b; };
 extern float AITimer_fTimer;
@@ -427,7 +428,7 @@ extern float fCombatMagicParalyzeRestrictTime_uValue_str;
 extern char MagicParalyzeRestrictionTimerKey;
 void CombatBlackboard_Set_AITimer(void* target, void* key, Pair_141059940* p);
 
-void CombatMagicCasterParalyze_NotifyStopCast(void* self, CombatController* ctx)
+void CombatMagicCasterParalyze_NotifyStopCast(CombatMagicCasterParalyze* self, const CombatController* ctx)
 {
     Pair_141059940 p;
     p.a = AITimer_fTimer;
@@ -643,6 +644,8 @@ bool CombatMagicCasterScript::CheckShouldEquip(
 
 // @f4 0x141059bc0
 namespace ns_CombatMagicCasterScript_CheckStartCast {
+class CombatController;
+class CombatMagicCasterScript;
 // The two cast stages of the script.  src: reasoned name
 extern "C" bool CombatMagicCaster_CheckCost(void* pThis, void* pArg);
 extern "C" bool CombatMagicCaster_CheckAlreadyCast_CombatController(void* pThis, void* pArg);

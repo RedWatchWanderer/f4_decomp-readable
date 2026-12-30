@@ -194,11 +194,12 @@ void DynamicAnimationTaggingGenerator::getChildren(int, hkbNode::ChildrenInfo& a
 
 // @f4 0x141f772b0
 namespace ns_DynamicAnimationTaggingGenerator_isValid {
+class hkbCharacter;
 struct DynamicAnimationTaggingGenerator { uint8_t unknown0[0x90]; void* f90; };
 void hkStringPtr_operator_assign_char(void* ctx, const char* msg);
 int hkStringPtr_getLength(void* ctx);
 // Warns when no default generator is set, then reports whether the context is empty.
-bool DynamicAnimationTaggingGenerator_isValid(DynamicAnimationTaggingGenerator* a, void* b, void* ctx)
+bool DynamicAnimationTaggingGenerator_isValid(const DynamicAnimationTaggingGenerator* a, const hkbCharacter* b, void* ctx)
 {
     if (!a->f90)
         hkStringPtr_operator_assign_char(ctx, "Default Generator not set.");
@@ -323,12 +324,12 @@ extern "C" hkbGeneratorSyncInfo* hkbGeneratorSyncInfo_ctor(void* mem);
 extern "C" void hkString_memCpy(hkbGeneratorSyncInfo* dst, void* src, uint32_t sz);
 extern "C" void hkbGenerator_updateSync(DynamicAnimationTaggingGenerator* self);
 
-void DynamicAnimationTaggingGenerator_updateSync(DynamicAnimationTaggingGenerator* self, hkbContext* arContext) {
+void DynamicAnimationTaggingGenerator_updateSync(DynamicAnimationTaggingGenerator* self, const hkbContext& arContext) {
     void* p90 = self->m_pDefaultGenerator;
     if (p90) {
-        void* key = arContext->m_rootBehavior;
+        void* key = arContext.m_rootBehavior;
         if (!key) {
-            key = arContext->m_character->m_behaviorGraph;
+            key = arContext.m_character->m_behaviorGraph;
         }
         void* src = hkbBehaviorGraph_getNodeClone(key, p90)->unk78;
         if (!self->m_syncInfo) {
@@ -377,14 +378,14 @@ struct DynamicAnimationTaggingGenerator
 // DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator  // src: PDB 1.10.155
 DynamicAnimationTaggingGenerator *DynamicAnimationTaggingGenerator_ctor_2(
     DynamicAnimationTaggingGenerator *this_,
-    const DynamicAnimationTaggingGenerator *arToCopy)
+    const DynamicAnimationTaggingGenerator& arToCopy)
 {
-    hkbNode_ctor(this_, arToCopy);
+    hkbNode_ctor(this_, &arToCopy);
     this_->__vftable = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&this_->m_partitionInfo);
     this_->__vftable = DynamicAnimationTaggingGenerator_vftable;
     this_->m_syncInfo = nullptr;
-    hkbGenerator *defaultGenerator = arToCopy->m_pDefaultGenerator;
+    hkbGenerator *defaultGenerator = arToCopy.m_pDefaultGenerator;
     this_->m_userData |= 1;
     this_->m_pDefaultGenerator = defaultGenerator;
     return this_;

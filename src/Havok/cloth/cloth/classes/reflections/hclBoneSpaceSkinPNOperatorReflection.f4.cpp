@@ -16,7 +16,7 @@ public:
     virtual ~hclBoneSpaceSkinPNOperator();
 };
 
-void finishLoadedObjecthclBoneSpaceSkinPNOperator(void* a_object, uint32_t a_flag)
+void finishLoadedObjecthclBoneSpaceSkinPNOperator(void* a_object, int a_flag)
 {
     ::new (a_object) hclBoneSpaceSkinPNOperator(a_flag);
 }

@@ -13,21 +13,21 @@ struct hkbGeneratorTransitionEffect
     float m_effectiveBlendOutDuration;
 };
 
-void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(hkbGeneratorTransitionEffect* layout, float* outFirst, float* outSecond)
+void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(const hkbGeneratorTransitionEffect& layout, float* outFirst, float* outSecond)
 {
-    float first = layout->m_effectiveBlendInDuration;
-    float sum = first + layout->m_effectiveBlendOutDuration;
+    float first = layout.m_effectiveBlendInDuration;
+    float sum = first + layout.m_effectiveBlendOutDuration;
 
-    if (sum > layout->m_duration)
+    if (sum > layout.m_duration)
     {
-        float scaled = layout->m_duration / sum * first;
+        float scaled = layout.m_duration / sum * first;
         *outFirst = scaled;
-        *outSecond = layout->m_duration - scaled;
+        *outSecond = layout.m_duration - scaled;
     }
     else
     {
         *outFirst = first;
-        *outSecond = layout->m_effectiveBlendOutDuration;
+        *outSecond = layout.m_effectiveBlendOutDuration;
     }
 }
 

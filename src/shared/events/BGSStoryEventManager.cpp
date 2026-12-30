@@ -47,7 +47,7 @@ struct BGSRegisteredStoryEvent
 
 // Initialises the object and its sub-record.
 // src: reasoned name
-BGSRegisteredStoryEvent* BGSRegisteredStoryEvent_ctor(BGSRegisteredStoryEvent* self, void* apName, unsigned int auiUniqueID, void* apMemberArray, unsigned char abImmediate)
+BGSRegisteredStoryEvent* BGSRegisteredStoryEvent_ctor(BGSRegisteredStoryEvent* self, void* apName, unsigned int auiUniqueID, void* apMemberArray, bool abImmediate)
 {
     self->uiUniqueID = auiUniqueID;
     self->pMemberArray = apMemberArray;
@@ -703,6 +703,7 @@ void BGSStoryEventManager::BGSStoryEventManager_SaveGame(BGSSaveGameBuffer* stre
 
 // @f4 0x1407ed790
 namespace ns_BGSStoryEventManager_LoadGame {
+class BGSLoadGameBuffer;
 extern char BGSStoryEvent_uiNextID[];
 
 struct BGSStoryEvent {
@@ -735,7 +736,7 @@ struct BGSStoryEventManager {
     void* field38;
     void* RegisteredEventIDMap_pTable;
     BGSStoryEventArray EventArray;
-    void LoadGame(void* stream);
+    void LoadGame(BGSLoadGameBuffer* stream);
 };
 
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, const char* tag, uint32_t a, uint32_t b);
@@ -743,7 +744,7 @@ uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream);
 void BGSStoryEvent_LoadGame(BGSStoryEvent* entry, void* stream);
 
 // BGSStoryEventManager_LoadGame: reads the event count and then each event entry from the stream.
-void BGSStoryEventManager::LoadGame(void* stream)
+void BGSStoryEventManager::LoadGame(BGSLoadGameBuffer* stream)
 {
     BGSLoadGameBuffer_LoadDataEndian(stream, BGSStoryEvent_uiNextID, 4, 4);
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);

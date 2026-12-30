@@ -25741,7 +25741,7 @@ struct MovieRoot
     MemoryContextImpl* MemContext;
 };
 
-void Scaleform_GFx_AS3_MovieRoot_ScheduleGC(MovieRoot* outer, int mode)
+void Scaleform_GFx_AS3_MovieRoot_ScheduleGC(MovieRoot* outer, unsigned int mode)
 {
     switch (mode)
     {

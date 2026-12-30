@@ -1454,9 +1454,10 @@ void JobOwner_Sync(JobOwner* self, Job* job, Job* other)
 
 // @f4 0x140bcb190
 namespace ns_TerminalMenuButtons_MapCodeObjectFunctions {
+class TerminalMenuButtons;
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
-void TerminalMenuButtons_MapCodeObjectFunctions(void* apArg1)
+void TerminalMenuButtons_MapCodeObjectFunctions(TerminalMenuButtons* apArg1)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "BackLevel", 0xa);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "HolotapeActivate", 0xd);
@@ -1514,6 +1515,7 @@ int TerminalMenu_lambda_7c64538a_operator_call(Target** slot)
 
 // @f4 0x140bcb530
 namespace ns_TerminalMenuUtils_GetTopLevel {
+class BGSTerminal;
 struct Player {
     char pad000[0xe0];
     void* current;   // e0
@@ -2117,7 +2119,7 @@ extern "C" int32_t HackingGame_uiCurIndex;
 
 // Updates the cached grid value when the position falls in the next window.
 // src: reasoned name
-void HackingGame_SetSelection(int32_t a, int32_t b)
+void HackingGame_SetSelection(unsigned int a, unsigned int b)
 {
     int32_t x = a - b * 40;
     uint32_t k = (uint32_t)((float)x * real_3ccccccd * real_40000000);
@@ -2184,7 +2186,7 @@ namespace ns_HackingGame_ConvertCharIndexInverse {
 extern float real_40000000;
 extern float real_3ccccccd;
 
-int HackingGame_ConvertCharIndexInverse(int auiIndex,int auiLine)
+int HackingGame_ConvertCharIndexInverse(unsigned int auiIndex,unsigned int auiLine)
 {
   int value1;
   int value2;
@@ -5096,9 +5098,10 @@ Registration* TMenuFactory_TerminalMenuButtons_g_pTerminalMenuButtonsNameA_ctor(
 
 // @f4 0x140bd0ef0
 namespace ns_HolotapeMenuItemHandler_ctor {
+class HolotapeMenuItemHandler;
 void BGSTerminal_MenuItem_ctor(void* apThis);
 
-void* HolotapeMenuItemHandler_ctor(void* apThis)
+void* HolotapeMenuItemHandler_ctor(HolotapeMenuItemHandler* apThis)
 {
 	BGSTerminal_MenuItem_ctor(apThis);
 	return apThis;
@@ -6127,13 +6130,14 @@ Cursor* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Begin(Contain
 
 // @f4 0x140bd2100
 namespace ns_HolotapeMenuItemHandler_CheckActivateOptionText {
+class HolotapeMenuItemHandler;
 extern void* sPlayTape_uValue_str;
 extern void* sStopTape_uValue_str;
 
 void BGSLocalizedString_SetString(void*, void*);
 uint8_t BGSLocalizedString_GetEquals_char(void*, void*);
 
-bool HolotapeMenuItemHandler_CheckActivateOptionText(void* object)
+bool HolotapeMenuItemHandler_CheckActivateOptionText(HolotapeMenuItemHandler* object)
 {
     if (BGSLocalizedString_GetEquals_char(object, sStopTape_uValue_str) != 0) {
         BGSLocalizedString_SetString(object, sPlayTape_uValue_str);

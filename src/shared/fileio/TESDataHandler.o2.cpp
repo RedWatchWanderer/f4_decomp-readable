@@ -333,6 +333,7 @@ bool BSTScatterTableBase_GetAtImpl_BSPointerHandle_char(LookupTable* tableObj, L
 
 // @f4 0x140128b60
 namespace ns_BGSStoryManagerBranchNode_GetChild {
+class BGSStoryManagerTreeForm;
 // BGSStoryManagerBranchNode_GetChild: returns entry a_index of the pointer array whose data is at +0x48.
 // src: reasoned (name unknown)
 struct BGSStoryManagerBranchNode {
@@ -419,7 +420,7 @@ struct TESFileCollection {
     uint32_t SmallFileA_iSize;
 };
 
-extern "C" void* TESFileCollection_GetFileForID(TESFileCollection* self, uint32_t handle)
+extern "C" void* TESFileCollection_GetFileForID(const TESFileCollection* self, uint32_t handle)
 {
     uint32_t high = handle >> 0x18;
     if (high == 0xFE) {
@@ -2585,7 +2586,7 @@ struct BGSStoryManagerBranchNode {
 };
 
 // Reads the value through argument 1.
-int BGSStoryManagerBranchNode_QChildCount(BGSStoryManagerBranchNode* p) { return p->Children_iSize; }
+int BGSStoryManagerBranchNode_QChildCount(const BGSStoryManagerBranchNode* p) { return p->Children_iSize; }
 }   // namespace ns_BGSStoryManagerBranchNode_QChildCount
 
 // @f4 0x14012aa20
@@ -3192,10 +3193,10 @@ class TESFaction;
 struct Actor {
     char m_pad_0x0[0x330];
     TESFaction* pVendorFaction;
-    void* QVendorFaction();
+    TESFaction* QVendorFaction();
 };
 
-void* Actor::QVendorFaction() { return pVendorFaction; }
+TESFaction* Actor::QVendorFaction() { return pVendorFaction; }
 }   // namespace ns_Actor_QVendorFaction
 
 // @f4 0x14012b2a0
@@ -4400,6 +4401,7 @@ void PointerArray::SetAt(unsigned int uiIndex, char* const& element)
 
 // @f4 0x14012c7c0
 namespace ns_TESForm_AllFormsByEditorID_SetAt {
+class TESForm;
 struct Object;
 struct AllFormsByEditorID;
 struct Object3;
@@ -4413,7 +4415,7 @@ struct AllFormsByEditorID
 {
     uint8_t pad0[0x8];
     unsigned char m8;
-    uint8_t SetAt(const char* apStr, void* apValue);
+    uint8_t SetAt(const char* apStr, TESForm* apValue);
 };
 
 struct Object3
@@ -4432,7 +4434,7 @@ void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 Object* BSFixedString_ctor_char(void*, const char*);
 void BSFixedString_dtor(void*);
 
-uint8_t AllFormsByEditorID::SetAt(const char* apStr, void* apValue)
+uint8_t AllFormsByEditorID::SetAt(const char* apStr, TESForm* apValue)
 {
     unsigned char tmp[16];
     int tmp2;

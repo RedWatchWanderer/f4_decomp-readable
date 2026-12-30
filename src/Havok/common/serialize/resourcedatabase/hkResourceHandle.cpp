@@ -204,6 +204,7 @@ void hkResourceContainer_getPath(hkResourceContainer* node, void* target)
 
 // @f4 0x141ef7b70
 namespace ns_hkResourceContainer_tryToResolveLinks {
+class hkResourceContainer;
 class Allocator {
 public:
     virtual void unk00();
@@ -241,7 +242,7 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 
 void hkResourceContainer_findAllResourceRecursively(void* source, Object* array);
 
-void hkResourceContainer_tryToResolveLinks(void* source, void* arg)
+void hkResourceContainer_tryToResolveLinks(hkResourceContainer* source, void* arg)
 {
     Object array;
     array.data = 0;

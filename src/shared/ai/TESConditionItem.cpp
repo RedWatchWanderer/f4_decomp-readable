@@ -783,10 +783,10 @@ struct TESConditionItem
     void* volatile m_p20;  // 0x20
     void* volatile m_p28;  // 0x28
     char Data_iFlags;            // 0x30
-    void SetHasAliasParams(unsigned char abVal);
+    void SetHasAliasParams(bool abVal);
 };
 
-void TESConditionItem::SetHasAliasParams(unsigned char abVal)
+void TESConditionItem::SetHasAliasParams(bool abVal)
 {
     int flags = Data_iFlags;
     unsigned char bit = (unsigned char)(((unsigned int)flags >> 1) & 1);
@@ -818,12 +818,12 @@ struct TESConditionItem
     void* volatile m_p20;  // 0x20
     void* volatile m_p28;  // 0x28
     char m_b30;   // 0x30
-    void SetHasPackDataParams(unsigned char abVal);
+    void SetHasPackDataParams(bool abVal);
 };
 
 // Sets or clears the third state bit and resets the two pointers.
 // src: reasoned name
-void TESConditionItem::SetHasPackDataParams(unsigned char abVal)
+void TESConditionItem::SetHasPackDataParams(bool abVal)
 {
     int flags = m_b30;
     unsigned char bit = (unsigned char)(((unsigned int)flags >> 3) & 1);
@@ -854,10 +854,10 @@ struct TESConditionItem
     void* unknown008;
     uint8_t unknown010[0x20];
     uint8_t flags;
-    void SetValueIsGlobal(uint8_t value);
+    void SetValueIsGlobal(bool value);
 };
 
-void TESConditionItem::SetValueIsGlobal(uint8_t value)
+void TESConditionItem::SetValueIsGlobal(bool value)
 {
     int8_t flags = this->flags;
     uint8_t bit = (static_cast<uint32_t>(flags) >> 2) & 1;

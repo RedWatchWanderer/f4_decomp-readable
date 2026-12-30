@@ -183,11 +183,11 @@ struct CombatCoverSegment
     float fEnd;
 };
 
-extern "C" bool CombatCoverSegment_CheckOverlap(const CombatCoverSegment* self, const CombatCoverSegment* other)
+extern "C" bool CombatCoverSegment_CheckOverlap(const CombatCoverSegment* self, const CombatCoverSegment& other)
 {
-    if (self->fEnd >= other->fStart)
+    if (self->fEnd >= other.fStart)
     {
-        if (other->fEnd >= self->fStart)
+        if (other.fEnd >= self->fStart)
         {
             return true;
         }
@@ -897,7 +897,7 @@ struct Obj {
     uint8_t m_o88[1];
 };
 
-void AddCoverOffset(Obj* self, float afOffset, uint32_t auiDirection, uint8_t abEdge) {
+void AddCoverOffset(Obj* self, float afOffset, uint32_t auiDirection, bool abEdge) {
     CombatCoverUtilities_SetCoverOffsetData(&afOffset, auiDirection, abEdge);
     Functor functor;
     functor.vftable = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable;

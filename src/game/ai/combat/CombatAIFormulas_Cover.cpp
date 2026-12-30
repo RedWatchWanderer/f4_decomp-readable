@@ -172,6 +172,7 @@ float CombatAIFormulas_CalcCoverSearchDistance()
 
 // @f4 0x14123cd10
 namespace ns_CombatAIFormulas_CalcCoverWaitTime {
+class Actor;
 float CombatAIFormulas_CalcModifiedDefensiveMultOffset(void* subject) throw();
 float CombatAIFormulas_Interpolate_3(float value, float first, float second, float third) throw();
 // A random number between the two bounds.
@@ -183,7 +184,7 @@ extern float fCombatCoverWaitTimeMax_uValue_str;
 extern float fCombatCoverWaitTimeVariance_uValue_str;
 
 // The subject's value shaped by three settings and then varied at random by up to the fourth setting.
-float CombatAIFormulas_CalcCoverWaitTime(void* subject)
+float CombatAIFormulas_CalcCoverWaitTime(Actor* subject)
 {
     float shaped = CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcModifiedDefensiveMultOffset(subject), fCombatCoverWaitTimeMin_uValue_str, fCombatCoverWaitTimeMid_uValue_str, fCombatCoverWaitTimeMax_uValue_str);
     return (BSRandom_Float(-fCombatCoverWaitTimeVariance_uValue_str, fCombatCoverWaitTimeVariance_uValue_str) + 1.0f) * shaped;

@@ -21,7 +21,7 @@ struct __declspec(align(16)) CallFrame
     int nvapiModuleId;
 };
 
-int NvAPI_Disp_InfoFrameControl(int displayId, void* pInfoframeData)
+int NvAPI_Disp_InfoFrameControl(unsigned long displayId, void* pInfoframeData)
 {
     CallFrame frame;
     frame.nvapiModuleId = 0;

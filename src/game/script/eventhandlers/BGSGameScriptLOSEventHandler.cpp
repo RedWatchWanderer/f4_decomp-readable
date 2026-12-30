@@ -456,7 +456,7 @@ struct LOSEventData
 
 extern "C" int BSStorage_PrepareStreamBuffer(void*, unsigned __int64);
 
-bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, BSStorage* arStorage, IVMSaveLoadInterface* aSaveLoadInterface, IHandleReaderWriter* aHandleReaderWriter)
+bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, BSStorage& arStorage, IVMSaveLoadInterface* aSaveLoadInterface, IHandleReaderWriter* aHandleReaderWriter)
 {
     union
     {
@@ -465,64 +465,64 @@ bool GameScript_Internal_LOSEventData_Save(LOSEventData* apThis, BSStorage* arSt
     } tmp;
     bool ok;
     tmp.b = ((unsigned char(*)(LOSEventData*))apThis->vtbl[2])(apThis);
-    if (arStorage->UseStreamBuffer != 0 && arStorage->upStreamBuffer != 0)
+    if (arStorage.UseStreamBuffer != 0 && arStorage.upStreamBuffer != 0)
     {
-        if (BSStorage_PrepareStreamBuffer(arStorage, 1) != 0)
+        if (BSStorage_PrepareStreamBuffer(&arStorage, 1) != 0)
         {
             goto fail;
         }
-        StreamBuffer* buf = arStorage->upStreamBuffer;
+        StreamBuffer* buf = arStorage.upStreamBuffer;
         *buf->pHead = tmp.b;
         buf->pHead = buf->pHead + 1;
     }
     else
     {
-        if (((int(*)(BSStorage*, unsigned __int64, unsigned char*))arStorage->vtbl[5])(arStorage, 1, &tmp.b) != 0)
+        if (((int(*)(BSStorage*, unsigned __int64, unsigned char*))arStorage.vtbl[5])(&arStorage, 1, &tmp.b) != 0)
         {
             goto fail;
         }
     }
     tmp.q = ((unsigned __int64(*)(IVMSaveLoadInterface*, StreamBuffer*))aSaveLoadInterface->vtbl[8])(aSaveLoadInterface, apThis->pObject);
-    if (arStorage->UseStreamBuffer != 0 && arStorage->upStreamBuffer != 0)
+    if (arStorage.UseStreamBuffer != 0 && arStorage.upStreamBuffer != 0)
     {
-        if (BSStorage_PrepareStreamBuffer(arStorage, 8) != 0)
+        if (BSStorage_PrepareStreamBuffer(&arStorage, 8) != 0)
         {
             goto fail;
         }
-        StreamBuffer* buf = arStorage->upStreamBuffer;
+        StreamBuffer* buf = arStorage.upStreamBuffer;
         *(unsigned __int64*)buf->pHead = tmp.q;
         buf->pHead = buf->pHead + 8;
     }
     else
     {
-        if (((int(*)(BSStorage*, unsigned __int64, unsigned __int64*))arStorage->vtbl[5])(arStorage, 8, &tmp.q) != 0)
+        if (((int(*)(BSStorage*, unsigned __int64, unsigned __int64*))arStorage.vtbl[5])(&arStorage, 8, &tmp.q) != 0)
         {
             goto fail;
         }
     }
-    if (((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, arStorage, (void*)apThis->ViewerHandle) == false)
+    if (((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, &arStorage, (void*)apThis->ViewerHandle) == false)
     {
         goto fail;
     }
-    if (((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, arStorage, (void*)apThis->TargetHandle) == false)
+    if (((bool(*)(IHandleReaderWriter*, BSStorage*, void*))aHandleReaderWriter->vtbl[2])(aHandleReaderWriter, &arStorage, (void*)apThis->TargetHandle) == false)
     {
         goto fail;
     }
     tmp.b = apThis->eEventType;
-    if (arStorage->UseStreamBuffer != 0 && arStorage->upStreamBuffer != 0)
+    if (arStorage.UseStreamBuffer != 0 && arStorage.upStreamBuffer != 0)
     {
-        if (BSStorage_PrepareStreamBuffer(arStorage, 1) != 0)
+        if (BSStorage_PrepareStreamBuffer(&arStorage, 1) != 0)
         {
             goto fail;
         }
-        StreamBuffer* buf = arStorage->upStreamBuffer;
+        StreamBuffer* buf = arStorage.upStreamBuffer;
         *buf->pHead = tmp.b;
         buf->pHead = buf->pHead + 1;
         ok = true;
     }
     else
     {
-        if (((int(*)(BSStorage*, unsigned __int64, unsigned char*))arStorage->vtbl[5])(arStorage, 1, &tmp.b) != 0)
+        if (((int(*)(BSStorage*, unsigned __int64, unsigned char*))arStorage.vtbl[5])(&arStorage, 1, &tmp.b) != 0)
         {
             goto fail;
         }

@@ -250,12 +250,12 @@ struct BGSQuestObjective
     uint32_t uiNumTargets;
     uint8_t unknown01c[0x2];
     uint8_t bInitialized;
-    void InitItem(void* value);
+    void InitItem(TESQuest* value);
 };
 
 void TESQuestTarget_InitItem(void* item, void* value);
 
-void BGSQuestObjective::InitItem(void* value)
+void BGSQuestObjective::InitItem(TESQuest* value)
 {
     if (bInitialized == 0)
     {
@@ -546,12 +546,12 @@ struct BGSQuestObjective {
     uint16_t usIndex;
     uint8_t bInitialized;
     uint8_t cState;
-    void BGSQuestObjective_UpdateCurrentTargetList(void* source, uint8_t flag);
+    void BGSQuestObjective_UpdateCurrentTargetList(void* source, bool flag);
 };
 
 void BGSQuestObjective_VisitTargets_TargetListUpdater_TESQuestTarget(BGSQuestObjective* self, Job_BGSQuestObjective_UpdateCurrentTargetList* job);
 
-void BGSQuestObjective::BGSQuestObjective_UpdateCurrentTargetList(void* source, uint8_t flag)
+void BGSQuestObjective::BGSQuestObjective_UpdateCurrentTargetList(void* source, bool flag)
 {
     if (cState == 1) {
         Scratch_BGSQuestObjective_UpdateCurrentTargetList scratch;

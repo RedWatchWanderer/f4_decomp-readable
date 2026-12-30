@@ -108,24 +108,24 @@ struct NiParticleSystem {
     char unknown1[0xee];
     bool resetTransform;
 
-    void LoadBinary(NiStream* stream);
+    void LoadBinary(NiStream& stream);
 };
 
 void NiParticles_LoadBinary(NiParticleSystem* system, NiStream* stream);
 void NiTransform_MakeIdentity(NiTransform* transform);
 void NiStream_ReadMultipleLinkIDs(NiStream* stream);
 
-void NiParticleSystem::LoadBinary(NiStream* stream)
+void NiParticleSystem::LoadBinary(NiStream& stream)
 {
-    NiParticles_LoadBinary(this, stream);
+    NiParticles_LoadBinary(this, &stream);
     uint8_t flag;
-    NiBinaryStream* input = stream->m_pkIstr;
+    NiBinaryStream* input = stream.m_pkIstr;
     input->m_uiAbsoluteCurrentPos += input->Read(&flag, sizeof(flag));
     resetTransform = flag != 0;
     if (resetTransform) {
         NiTransform_MakeIdentity(&transform);
     }
-    NiStream_ReadMultipleLinkIDs(stream);
+    NiStream_ReadMultipleLinkIDs(&stream);
 }
 }   // namespace ns_NiParticleSystem_LoadBinary
 
@@ -531,6 +531,7 @@ void NiParticleSystem_UpdateSystem(NiParticleSystem* apArg1)
 
 // @f4 0x141c57bc0
 namespace ns_NiParticleSystem_InitializeNewParticle {
+class NiPoint3;
 class NiParticlesData
 {
 public:
@@ -591,10 +592,10 @@ struct NiParticleSystem
     NiParticlesData* m_spModelData;
     uint8_t unknown168[0x8];
     ListNode* m_kModifierList_m_pkHead;
-    void InitializeNewParticle(uint16_t kind, void* context);
+    void InitializeNewParticle(uint16_t kind, NiPoint3* context);
 };
 
-void NiParticleSystem::InitializeNewParticle(uint16_t kind, void* context)
+void NiParticleSystem::InitializeNewParticle(uint16_t kind, NiPoint3* context)
 {
     NiParticlesData* m_spModelData = this->m_spModelData;
     ListNode* current = m_kModifierList_m_pkHead;

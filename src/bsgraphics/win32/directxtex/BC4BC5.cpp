@@ -165,7 +165,7 @@ namespace DirectX
         uint8_t indices[6];
     };
 
-    void D3DXEncodeBC4U(uint8_t* pBC, const XMVECTOR* pColor, uint32_t flags);
+    void D3DXEncodeBC4U(uint8_t* pBC, const XMVECTOR* pColor, unsigned long flags);
 }
 
 using namespace DirectX;
@@ -175,7 +175,7 @@ static const size_t NUM_PIXELS_PER_BLOCK = 16;
 void DirectX_FindEndPointsBC4U(const float theTexelsU[], uint8_t& endpointU_0, uint8_t& endpointU_1);   // FindEndPointsBC4U
 void DirectX_FindClosestUNORM(BC4_UNORM* pBC, const float theTexelsU[]);                              // FindClosestUNORM
 
-void DirectX::D3DXEncodeBC4U(uint8_t* pBC, const XMVECTOR* pColor, uint32_t flags)
+void DirectX::D3DXEncodeBC4U(uint8_t* pBC, const XMVECTOR* pColor, unsigned long flags)
 {
     memset(pBC, 0, sizeof(BC4_UNORM));
     BC4_UNORM* pBC4 = reinterpret_cast<BC4_UNORM*>(pBC);
@@ -229,7 +229,7 @@ namespace DirectX
         uint8_t indices[6];
     };
 
-    void D3DXEncodeBC4S(uint8_t* pBC, const XMVECTOR* pColor, uint32_t flags);
+    void D3DXEncodeBC4S(uint8_t* pBC, const XMVECTOR* pColor, unsigned long flags);
 }
 
 using namespace DirectX;
@@ -239,7 +239,7 @@ static const size_t NUM_PIXELS_PER_BLOCK = 16;
 void DirectX_FindEndPointsBC4S(const float theTexelsU[], int8_t& endpointU_0, int8_t& endpointU_1);   // FindEndPointsBC4S
 void DirectX_FindClosestSNORM(BC4_SNORM* pBC, const float theTexelsU[]);                            // FindClosestSNORM
 
-void DirectX::D3DXEncodeBC4S(uint8_t* pBC, const XMVECTOR* pColor, uint32_t flags)
+void DirectX::D3DXEncodeBC4S(uint8_t* pBC, const XMVECTOR* pColor, unsigned long flags)
 {
     memset(pBC, 0, sizeof(BC4_UNORM));
     BC4_SNORM* pBC4 = reinterpret_cast<BC4_SNORM*>(pBC);
@@ -286,7 +286,7 @@ namespace DirectX
         uint8_t indices[6];
     };
 
-    void D3DXEncodeBC5U(uint8_t* pBC, const XMVECTOR* pColor, uint32_t flags);
+    void D3DXEncodeBC5U(uint8_t* pBC, const XMVECTOR* pColor, unsigned long flags);
 }
 
 using namespace DirectX;
@@ -296,7 +296,7 @@ static const size_t NUM_PIXELS_PER_BLOCK = 16;
 void DirectX_FindEndPointsBC4U(const float theTexelsU[], uint8_t& endpointU_0, uint8_t& endpointU_1);   // FindEndPointsBC4U
 void DirectX_FindClosestUNORM(BC4_UNORM* pBC, const float theTexelsU[]);                              // FindClosestUNORM
 
-void DirectX::D3DXEncodeBC5U(uint8_t* pBC, const XMVECTOR* pColor, uint32_t flags)
+void DirectX::D3DXEncodeBC5U(uint8_t* pBC, const XMVECTOR* pColor, unsigned long flags)
 {
     memset(pBC, 0, sizeof(BC4_UNORM) * 2);
     BC4_UNORM* pBCR = reinterpret_cast<BC4_UNORM*>(pBC);
@@ -356,7 +356,7 @@ namespace DirectX
         uint8_t indices[6];
     };
 
-    void D3DXEncodeBC5S(uint8_t* pBC, const XMVECTOR* pColor, uint32_t flags);
+    void D3DXEncodeBC5S(uint8_t* pBC, const XMVECTOR* pColor, unsigned long flags);
 }
 
 using namespace DirectX;
@@ -366,7 +366,7 @@ static const size_t NUM_PIXELS_PER_BLOCK = 16;
 void DirectX_FindEndPointsBC4S(const float theTexelsU[], int8_t& endpointU_0, int8_t& endpointU_1);   // FindEndPointsBC4S
 void DirectX_FindClosestSNORM(BC4_SNORM* pBC, const float theTexelsU[]);                            // FindClosestSNORM
 
-void DirectX::D3DXEncodeBC5S(uint8_t* pBC, const XMVECTOR* pColor, uint32_t flags)
+void DirectX::D3DXEncodeBC5S(uint8_t* pBC, const XMVECTOR* pColor, unsigned long flags)
 {
     memset(pBC, 0, sizeof(BC4_UNORM) * 2);
     BC4_SNORM* pBCR = reinterpret_cast<BC4_SNORM*>(pBC);

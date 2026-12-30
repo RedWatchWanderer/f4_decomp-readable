@@ -35,7 +35,7 @@ struct NiPSysInitialRotSpeedVarCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysInitialRotSpeedVarCtlr_CreateClone(NiPSysInitialRotSpeedVarCtlr* self, NiCloningProcess* cloning)
+NiObject* NiPSysInitialRotSpeedVarCtlr_CreateClone(NiPSysInitialRotSpeedVarCtlr* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysInitialRotSpeedVarCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -48,7 +48,7 @@ NiObject* NiPSysInitialRotSpeedVarCtlr_CreateClone(NiPSysInitialRotSpeedVarCtlr*
 		clone->vtbl = &NiPSysInitialRotSpeedVarCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
 	save.Restore();
 	return (NiObject*)clone;
 }

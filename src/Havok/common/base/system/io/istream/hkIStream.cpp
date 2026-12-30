@@ -40,7 +40,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkIstream_ctor_hkStreamReader(hkIstream* apArg1, void* apArg2)
+void* hkIstream_ctor_hkStreamReader(hkIstream* apArg1, hkStreamReader* apArg2)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkIstream_vftable;
@@ -128,6 +128,7 @@ hkIstream* hkIstream_ctor_int(hkIstream* apArg1, void* apArg2, int apArg3)
 
 // @f4 0x1417c95e0
 namespace ns_hkIstream_ctor_hkMemoryTrack {
+class hkMemoryTrack;
 struct hkIstream;
 struct Object2;
 struct Object3;

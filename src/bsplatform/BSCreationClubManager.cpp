@@ -14064,12 +14064,12 @@ struct UgcCreationInfo
     char reserved[0x1b9a];
     unsigned char m_cc_isCreationClubContent_m_data;
     unsigned char m_cc_isCreationClubContent_m_hasData;
-    void SetCreationClubContent(unsigned char value);
+    void SetCreationClubContent(bool value);
 };
 
 unsigned char* bnet_detail_Optional_bool_GetRefData_BSModsManager(unsigned char* slot);
 
-void UgcCreationInfo::SetCreationClubContent(unsigned char value)
+void UgcCreationInfo::SetCreationClubContent(bool value)
 {
     unsigned char* slot = &m_cc_isCreationClubContent_m_data;
     if (slot[1])
@@ -14099,12 +14099,12 @@ struct UgcFilterInfo
     char reserved[0x1250];
     unsigned char m_creationClubContent_m_data;
     unsigned char m_creationClubContent_m_hasData;
-    void SetCreationClubContent(unsigned char value);
+    void SetCreationClubContent(bool value);
 };
 
 unsigned char* bnet_detail_Optional_bool_GetRefData_BSModsManager(unsigned char* slot);
 
-void UgcFilterInfo::SetCreationClubContent(unsigned char value)
+void UgcFilterInfo::SetCreationClubContent(bool value)
 {
     unsigned char* slot = &m_creationClubContent_m_data;
     if (slot[1])
@@ -14134,12 +14134,12 @@ struct UgcCreationInfo
     char reserved[0x1b9c];
     unsigned char m_isBundle_m_data;
     unsigned char m_isBundle_m_hasData;
-    void SetIsBundle(unsigned char value);
+    void SetIsBundle(bool value);
 };
 
 unsigned char* bnet_detail_Optional_bool_GetRefData_BSModsManager(unsigned char* slot);
 
-void UgcCreationInfo::SetIsBundle(unsigned char value)
+void UgcCreationInfo::SetIsBundle(bool value)
 {
     unsigned char* slot = &m_isBundle_m_data;
     if (slot[1])

@@ -99,10 +99,10 @@ struct NiPSysVolumeEmitter
 
 void NiPSysEmitter_SaveBinary();
 
-void NiPSysVolumeEmitter_SaveBinary(NiPSysVolumeEmitter* apThis, NiStream* apArg1)
+void NiPSysVolumeEmitter_SaveBinary(NiPSysVolumeEmitter* apThis, NiStream& apArg1)
 {
 	NiPSysEmitter_SaveBinary();
-	apArg1->SaveLinkID(apThis->m_pkEmitterObj);
+	apArg1.SaveLinkID(apThis->m_pkEmitterObj);
 }
 }   // namespace ns_NiPSysVolumeEmitter_SaveBinary
 

@@ -1203,6 +1203,7 @@ hknpCharacterProxy_getInternals::hknpCharacterProxy_getInternals()
 
 // @f4 0x141a6e270
 namespace ns_hknpCharacterProxyInternals_QueryCollector_ctor {
+class hknpMaterialLibrary;
 extern void* const hknpCollisionQueryCollector_vftable[];
 extern void* const hknpCharacterProxyInternals_QueryCollector_vftable[];
 extern __m128 g_vectorfConstants_34_m128_f32_0;
@@ -1228,9 +1229,9 @@ struct QueryCollector
 };
 
 QueryCollector* hknpCharacterProxyInternals_QueryCollector_ctor(QueryCollector* self,
-                                         const hknpAllHitsCollector* input,
+                                         hknpAllHitsCollector* input,
                                          void* context,
-                                         uint8_t flags)
+                                         bool flags)
 {
     self->vfptr = (void*)hknpCollisionQueryCollector_vftable;
     self->unk08 = 0;

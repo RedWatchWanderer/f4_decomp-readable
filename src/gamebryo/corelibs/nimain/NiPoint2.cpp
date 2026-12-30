@@ -67,11 +67,11 @@ struct NiPoint2
 {
     uint32_t x;
     uint32_t y;
-    void SaveBinary(NiStream* context) const;
+    void SaveBinary(NiStream& context) const;
 };
 
-void NiPoint2::SaveBinary(NiStream* context) const
+void NiPoint2::SaveBinary(NiStream& context) const
 {
-    context->GetStream()->WriteValue(x);
-    context->GetStream()->WriteValue(y);
+    context.GetStream()->WriteValue(x);
+    context.GetStream()->WriteValue(y);
 }

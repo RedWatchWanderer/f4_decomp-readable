@@ -805,7 +805,7 @@ char* Actor_GetBodyPartData(char*);
 void ActorUtils_GetBodyPart3D_BGSBodyPartData(char*, char*, char*, uint8_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ActorUtils_GetBodyPart3D_Actor(char* arActor, char* arePart, uint8_t abCheckFirst, uint8_t abTarget)
+void ActorUtils_GetBodyPart3D_Actor(char* arActor, char* arePart, bool abCheckFirst, bool abTarget)
 {
     char* value1 = *reinterpret_cast<char**>(arActor);
     char* result2 = (*reinterpret_cast<char* (***)(char*, uint8_t)>(arActor))[139](arActor, abCheckFirst);
@@ -821,7 +821,7 @@ namespace ns_ActorUtils_GetBodyPart3D_Actor_NiAVObject {
 extern "C" void* Actor_GetBodyPartData(void* self);
 extern "C" void ActorUtils_GetBodyPart3D_BGSBodyPartData(void* a, void* b, void* c, uint8_t d);
 
-extern "C" void ActorUtils_GetBodyPart3D_Actor_NiAVObject(void* self, void* ar3D, void* arePart, uint8_t abTarget)
+extern "C" void ActorUtils_GetBodyPart3D_Actor_NiAVObject(void* self, void* ar3D, void* arePart, bool abTarget)
 {
     void* r = Actor_GetBodyPartData(self);
     ActorUtils_GetBodyPart3D_BGSBodyPartData(r, ar3D, arePart, abTarget);
@@ -1545,17 +1545,17 @@ struct Object3
 Object3* BSTSingletonImplicit_ActorValue_QInstance();
 unsigned char ActorUtils_IsConditionDismembered(void*, void*);
 
-bool ActorUtils_CanAlterActorValue(Actor* apArg1, ActorValueInfo* apArg2)
+bool ActorUtils_CanAlterActorValue(Actor& apArg1, ActorValueInfo* apArg2)
 {
     if (apArg2->eAVType == 5)
     {
-        if (apArg1->IsDead(1) == 0)
+        if (apArg1.IsDead(1) == 0)
         {
             if ((void*)apArg2 != (void*)BSTSingletonImplicit_ActorValue_QInstance()->m128 && (void*)apArg2 != (void*)BSTSingletonImplicit_ActorValue_QInstance()->m208)
             {
-                return ((ActorUtils_IsConditionDismembered(apArg1, apArg2)) == 0);
+                return ((ActorUtils_IsConditionDismembered(&apArg1, apArg2)) == 0);
             }
-            if ((ActorUtils_IsConditionDismembered(apArg1, BSTSingletonImplicit_ActorValue_QInstance()->m128)) != 0 || (ActorUtils_IsConditionDismembered(apArg1, BSTSingletonImplicit_ActorValue_QInstance()->m208)) != 0)
+            if ((ActorUtils_IsConditionDismembered(&apArg1, BSTSingletonImplicit_ActorValue_QInstance()->m128)) != 0 || (ActorUtils_IsConditionDismembered(&apArg1, BSTSingletonImplicit_ActorValue_QInstance()->m208)) != 0)
             {
                 return false;
             }
@@ -1644,17 +1644,17 @@ struct Actor
 
 void AIProcess_ForEachEquippedItem_lambda_ee49d3d5(void* target, uint8_t index, float*** result);
 
-float ActorUtils_GetDrawnWeaponWeight(Actor* object)
+float ActorUtils_GetDrawnWeaponWeight(const Actor& object)
 {
     float result = 0.0f;
-    if (object->pCurrentProcess != 0)
+    if (object.pCurrentProcess != 0)
     {
-        int32_t state = (object->unknown134 >> 1) & 7;
+        int32_t state = (object.unknown134 >> 1) & 7;
         if (state >= 3)
         {
             float* value = &result;
             float** values = &value;
-            AIProcess_ForEachEquippedItem_lambda_ee49d3d5(object->pCurrentProcess, 0x2b, &values);
+            AIProcess_ForEachEquippedItem_lambda_ee49d3d5(object.pCurrentProcess, 0x2b, &values);
         }
     }
     return result;

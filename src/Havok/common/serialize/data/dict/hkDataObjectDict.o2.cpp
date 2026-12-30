@@ -394,6 +394,7 @@ const StructArrayStorage* ArrayOfTuplesImplementation::ArrayOfTuplesImplementati
 
 // @f4 0x1417d4e10
 namespace ns_RealArrayView_getWorld {
+class hkDataWorld;
 class hkDataWorldDict;
 struct RealArrayView {
     uint64_t unk00;
@@ -401,13 +402,14 @@ struct RealArrayView {
     hkDataWorldDict* m_world;
 };
 
-void* RealArrayView_getWorld(RealArrayView* self) {
+void* RealArrayView_getWorld(const RealArrayView* self) {
     return self->m_world;
 }
 }   // namespace ns_RealArrayView_getWorld
 
 // @f4 0x1417d4e20
 namespace ns_StructArrayImplementation_getWorld {
+class hkDataWorld;
 class hkDataWorldDict;
 struct StructArrayImplementation {
     uint64_t unk00;
@@ -420,13 +422,14 @@ struct StructArrayImplementation {
     hkDataWorldDict* m_world;
 };
 
-void* StructArrayImplementation_getWorld(StructArrayImplementation* self) {
+void* StructArrayImplementation_getWorld(const StructArrayImplementation* self) {
     return self->m_world;
 }
 }   // namespace ns_StructArrayImplementation_getWorld
 
 // @f4 0x1417d4e30
 namespace ns_VariableIntArrayImplementation_getWorld {
+class hkDataWorld;
 class hkDataWorldDict;
 struct VariableIntArrayImplementation {
     uint64_t unk00;
@@ -434,13 +437,14 @@ struct VariableIntArrayImplementation {
     hkDataWorldDict* m_world;
 };
 
-void* VariableIntArrayImplementation_getWorld(VariableIntArrayImplementation* self) {
+void* VariableIntArrayImplementation_getWorld(const VariableIntArrayImplementation* self) {
     return self->m_world;
 }
 }   // namespace ns_VariableIntArrayImplementation_getWorld
 
 // @f4 0x1417d4e40
 namespace ns_VecArrayImplementation_getWorld {
+class hkDataWorld;
 class hkDataWorldDict;
 struct VecArrayImplementation {
     uint64_t unk00;
@@ -450,7 +454,7 @@ struct VecArrayImplementation {
     hkDataWorldDict* m_world;
 };
 
-void* VecArrayImplementation_getWorld(VecArrayImplementation* self) {
+void* VecArrayImplementation_getWorld(const VecArrayImplementation* self) {
     return self->m_world;
 }
 }   // namespace ns_VecArrayImplementation_getWorld
@@ -2724,7 +2728,7 @@ struct ArrayOfTuplesImplementation {
 };
 
 // src: reasoned; slot 3 of the target with the index scaled by the stride. Name unknown.
-void* ArrayOfTuplesImplementation_reserve(const ArrayOfTuplesImplementation* view, int index)
+void* ArrayOfTuplesImplementation_reserve(ArrayOfTuplesImplementation* view, int index)
 {
     return view->m_impl->reserve(view->m_tupleCount * index);
 }
@@ -3731,7 +3735,7 @@ struct RealArrayView {
 };
 
 // src: reasoned; hkString_memCpy on the target with the count scaled to bytes (4 per element). Name unknown.
-void* RealArrayView_setAll(const RealArrayView* view, void* data, int count)
+void* RealArrayView_setAll(RealArrayView* view, void* data, int count)
 {
     return hkString_memCpy(view->m_data, data, count * 4);
 }
@@ -4324,7 +4328,7 @@ struct View {
     uint32_t unk1c;
 };
 
-void ArrayOfTuplesImplementation_View_setAll_uchar(View* container, uint8_t* data, int count)
+void ArrayOfTuplesImplementation_View_setAll_uchar(View* container, const unsigned char* data, int count)
 {
     uint32_t offset = 0;
     int64_t i = 0;
@@ -4917,7 +4921,7 @@ struct View {
 };
 
 // src: reasoned; stores the value through slot 24 of the owner target, with the index offset by this view base. Name unknown.
-void ArrayOfTuplesImplementation_View_setArray(const View* view, int index, void* value)
+void ArrayOfTuplesImplementation_View_setArray(const View* view, int index, hkDataArrayImpl* value)
 {
     view->owner->m_impl->setArray(index + view->base, value);
 }
@@ -5360,10 +5364,10 @@ public:
     MemberData* entries;
     int32_t count;
 
-    void StructArrayImplementation_setObject(uint32_t id, hkDataObjectImpl* visitor);
+    void StructArrayImplementation_setObject(int id, hkDataObjectImpl* visitor);
 };
 
-void StructArrayImplementation::StructArrayImplementation_setObject(uint32_t id, hkDataObjectImpl* visitor)
+void StructArrayImplementation::StructArrayImplementation_setObject(int id, hkDataObjectImpl* visitor)
 {
     ++visitor->m_count;
     for (int i = 0; i < count; ++i) {
@@ -5377,6 +5381,7 @@ void StructArrayImplementation::StructArrayImplementation_setObject(uint32_t id,
 
 // @f4 0x1417d7950
 namespace ns_ArrayOfTuplesImplementation_View_setObject {
+class hkDataObjectImpl;
 // src: reasoned; the object the view forwards to
 class hkDataArrayImpl {
 public:
@@ -5418,7 +5423,7 @@ struct View {
 };
 
 // src: reasoned; stores the value through slot 22 of the owner target, with the index offset by this view base. Name unknown.
-void ArrayOfTuplesImplementation_View_setObject(const View* view, int index, void* value)
+void ArrayOfTuplesImplementation_View_setObject(const View* view, int index, hkDataObjectImpl* value)
 {
     view->owner->m_impl->setObject(index + view->base, value);
 }
@@ -5917,7 +5922,7 @@ struct ArrayOfTuplesImplementation {
 };
 
 // src: reasoned; slot 4 of the target with the index scaled by the stride. Name unknown.
-void* ArrayOfTuplesImplementation_setSize(const ArrayOfTuplesImplementation* view, int index)
+void* ArrayOfTuplesImplementation_setSize(ArrayOfTuplesImplementation* view, int index)
 {
     return view->m_impl->Slot04(view->m_tupleCount * index);
 }
@@ -6273,11 +6278,11 @@ struct hkDataClassDict
 {
     uint8_t unk00[0x20];
     uint32_t m_version; // 0x20
-    void setVersion(uint32_t value);
+    void setVersion(int value);
 };
 
 // Sets the 32-bit field at offset 0x20.
-void hkDataClassDict::setVersion(uint32_t value)
+void hkDataClassDict::setVersion(int value)
 {
     m_version = value;
 }

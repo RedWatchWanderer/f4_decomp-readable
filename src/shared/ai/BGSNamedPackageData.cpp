@@ -678,6 +678,7 @@ void BGSPackageDataList::SaveGameAllData(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x1406a7a80
 namespace ns_BGSPackageDataList_LoadGame {
+class BGSLoadFormBuffer;
 // A loaded object: deleted through slot 0, loaded through slot 8 (vtable offset 0x40).
 class IPackageData {
 public:
@@ -721,7 +722,7 @@ struct BGSPackageDataList {
     IPackageData** objects;      // 00
     uint8_t* types;              // 08
     uint16_t count;              // 10
-    void LoadGame(void* stream);
+    void LoadGame(BGSLoadFormBuffer* stream);
 };
 
 // A pooled name (BSFixedString).
@@ -762,7 +763,7 @@ inline FactoryEntry* FactoryFind(FactoryRegistry* registry, const LoadedObjectNa
 // src: reasoned name (loads an owner's objects; the real name is not known yet).
 // Reads the object count, then for each a type byte and a factory name: makes the object with that factory, loads
 // it, and either replaces the owner's object of the same type (deleting the old one) or adds it.
-void BGSPackageDataList::LoadGame(void* stream)
+void BGSPackageDataList::LoadGame(BGSLoadFormBuffer* stream)
 {
     const uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
     if (count) {

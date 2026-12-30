@@ -30,7 +30,7 @@ struct Value {
     uint8_t unk00[0x20];
 };
 
-extern "C" Value* BGSJSONUtil_CreateRangedType_JSONMetaData(Value* self, float f, int i)
+extern "C" Value* BGSJSONUtil_CreateRangedType_JSONMetaData(Value* self, float f, unsigned int i)
 {
     uint8_t token[0x30];
     void* t = Json_Value_ctor_char_jsoncpp_2(token, static_cast<const char*>(TYPE_FLOAT_JSON_VALUE));
@@ -68,7 +68,7 @@ void CreateRangeT_float_JSONMetaData_2(ShaderNode* node, StringToken* token, flo
 void Json_Value_dtor(StringToken* token);
 
 // Binds the default parameter token and forwards the values.
-ShaderNode* BGSJSONUtil_CreateRangedType_JSONMetaData_2(ShaderNode* node, float a, float b, int32_t c) {
+ShaderNode* BGSJSONUtil_CreateRangedType_JSONMetaData_2(ShaderNode* node, float a, float b, unsigned int c) {
     StringToken token;
     StringToken* initialized = token.InitFromString(TYPE_FLOAT_JSON_VALUE);
     Json_Value_operator_assign(Json_Value_operator_index_char_jsoncpp(node, BGSJSONUtil_TYPE_JSON_NAME), initialized);
@@ -187,7 +187,7 @@ void Json_Value_ctor_ValueType(LocalStringToken* self, int mode);
 void CreateRangeT_unsigned_int_JSONMetaData_2(void* self, LocalStringToken* token, int a, int b, int c);
 void Json_Value_dtor(LocalStringToken* self);
 
-void* BGSJSONUtil_CreateRangedUnsignedType_JSONMetaData_2(void* self, int auiMin, int auiMax, int auiFlags)
+void* BGSJSONUtil_CreateRangedUnsignedType_JSONMetaData_2(void* self, unsigned int auiMin, unsigned int auiMax, unsigned int auiFlags)
 {
     LocalStringToken token;
     LocalStringToken* result = Json_Value_ctor_char_jsoncpp_2(&token, TYPE_UNSIGNED_JSON_VALUE);
@@ -541,7 +541,7 @@ uint64_t Json_Value_operator_index_char_jsoncpp(uint64_t, uint64_t);
 void Json_Value_operator_assign(uint64_t, uint64_t);
 uint64_t Json_Value_ctor_bool(uint64_t, uint8_t);
 
-uint64_t BGSJSONUtil_AddDependency(uint64_t arParent,uint64_t apDependencyName,char abInverse)
+uint64_t BGSJSONUtil_AddDependency(uint64_t arParent,uint64_t apDependencyName,bool abInverse)
 
 {
   uint64_t value1;
@@ -791,7 +791,7 @@ struct JsonTemp
     unsigned char data[40];
 };
 
-void* BGSJSONUtil_AddSpinnerData(void* apArg1, float apArg2, float apArg3, float apArg4, int apArg5)
+void* BGSJSONUtil_AddSpinnerData(void* apArg1, float apArg2, float apArg3, float apArg4, unsigned int apArg5)
 {
     JsonValue root;
     JsonTemp temp;

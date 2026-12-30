@@ -113,15 +113,15 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkMemoryMeshShape_unlockSection(hkMemoryMeshShape* apArg1, hkMeshSection* apArg2)
+void hkMemoryMeshShape_unlockSection(const hkMemoryMeshShape* apArg1, const hkMeshSection& apArg2)
 {
-    Object3* value3 = (Object3*)((uint8_t*)apArg1->m_sections_m_data + ((__int64)apArg2->m_sectionIndex * 0x38));
-    void* value4 = apArg2->m_material;
-    if (apArg2->m_material != 0)
+    Object3* value3 = (Object3*)((uint8_t*)apArg1->m_sections_m_data + ((__int64)apArg2.m_sectionIndex * 0x38));
+    void* value4 = apArg2.m_material;
+    if (apArg2.m_material != 0)
     {
-        void* value = (uint8_t*)apArg1->m_sections_m_data + ((__int64)apArg2->m_sectionIndex * 0x38);
-        void* value2 = apArg2->m_material;
-        HkAddReference(apArg2->m_material);
+        void* value = (uint8_t*)apArg1->m_sections_m_data + ((__int64)apArg2.m_sectionIndex * 0x38);
+        void* value2 = apArg2.m_material;
+        HkAddReference(apArg2.m_material);
         value3 = (Object3*)value;
         value4 = value2;
     }

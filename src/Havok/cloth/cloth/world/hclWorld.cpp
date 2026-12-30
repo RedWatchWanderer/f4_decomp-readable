@@ -32,6 +32,7 @@ FlagByte* hclWorld_Options_ctor(FlagByte* self)
 
 // @f4 0x141dcf0e0
 namespace ns_hclWorld_registerWithJobQueue {
+class hkJobQueue;
 
 struct hkJobHandlerFuncs {
     void* m_processJobFuncs;
@@ -59,7 +60,7 @@ void hclFullClothJobCpu();
 void hclOperatorSequenceJobCpu();
 void hkJobQueue_registerJobHandler(void* arg, uint32_t size, hkJobHandlerFuncs state);
 
-void hclWorld_registerWithJobQueue(void* arg)
+void hclWorld_registerWithJobQueue(hkJobQueue* arg)
 {
     Storage storage;
 
@@ -399,6 +400,7 @@ void hclWorld::hclWorld_unregisterWorldCollidable(hclCollidable* entry)
 
 // @f4 0x141dcf6e0
 namespace ns_hclWorld_addClothJobs {
+class hkJobQueue;
 struct Object;
 struct Object2;
 struct hclWorld;
@@ -447,7 +449,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 void hclWorld_allocateBuffers(hclWorld*, void*, int);
 void hclWorld_fullClothInitStep(hclWorld*, void*, float, bool, void*, void*);
 
-void hclWorld_addClothJobs(hclWorld* apArg1, void* apArg2, int apArg3, float apArg4, void* apArg5, void* apArg6)
+void hclWorld_addClothJobs(hclWorld* apArg1, hkJobQueue* apArg2, int apArg3, float apArg4, void* apArg5, void* apArg6)
 {
     Object* result = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -517,6 +519,7 @@ void hclWorld_addClothJobs(hclWorld* apArg1, void* apArg2, int apArg3, float apA
 
 // @f4 0x141dcf8e0
 namespace ns_hclWorld_addValidClothJobs {
+class hkJobQueue;
 extern "C" {
 extern uint32_t hkMonitorStream_m_instance;
 extern const char str_Et[];
@@ -582,13 +585,13 @@ struct hclWorld
     uint8_t unk00[0x40];
     hclWorldListener** jobs;
     int32_t jobCount;
-    void addValidClothJobs(void* queue, int32_t count, float value, void* context);
+    void addValidClothJobs(hkJobQueue* queue, int32_t count, float value, void* context);
 };
 
 extern "C" void hclWorld_allocateBuffers(hclWorld* world, void* context, int32_t count);
 extern "C" void hclWorld_fullClothInitStep(hclWorld* world, void* queue, float value, bool flag, void* context, void* array);
 
-void hclWorld::addValidClothJobs(void* queue, int32_t count, float value, void* context)
+void hclWorld::addValidClothJobs(hkJobQueue* queue, int32_t count, float value, void* context)
 {
     AddTrace(str_TtAdd_Cloth_Jobs);
     hclWorld_allocateBuffers(this, context, count);
@@ -822,6 +825,7 @@ int hclWorld::calcStepBufferSize(int numThreads)
 
 // @f4 0x141dcfdc0
 namespace ns_hclWorld_addWorldListener {
+class hclWorldListener;
 struct PushArray {
     void** data;
     int32_t count;
@@ -838,13 +842,13 @@ struct hclWorld {
     uint64_t unk30;
     uint64_t unk38;
     PushArray arr;
-    void addWorldListener(void* value);
+    void addWorldListener(hclWorldListener* value);
 };
 
 extern "C" void hkArrayUtil_reserveMore(void* a, void* b, uint32_t c);
 extern "C" char hkContainerHeapAllocator_s_alloc;
 
-void hclWorld::addWorldListener(void* value) {
+void hclWorld::addWorldListener(hclWorldListener* value) {
     PushArray* arr = &this->arr;
     if (arr->count == (int32_t)(arr->capacity & 0x3fffffff)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);

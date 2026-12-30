@@ -181,7 +181,7 @@ struct hkbCharacter {
 
 bool hkbLuaBase_isLuaDebuggerConnected(void* target);
 
-bool hkbCharacter_isLuaDebuggerConnected(hkbCharacter* object)
+bool hkbCharacter_isLuaDebuggerConnected(const hkbCharacter* object)
 {
     void* target = object->pTarget;
     if (target != 0)
@@ -257,6 +257,7 @@ int hkbCharacter::getLineNumberFromFunction(uint64_t* keyPtr)
 
 // @f4 0x14198d0e0
 namespace ns_hkbCharacter_activateInternal {
+class hkbContext;
 struct LookupResult;
 
 struct hkbCharacter

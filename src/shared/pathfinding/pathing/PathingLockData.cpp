@@ -176,10 +176,11 @@ void PathingLockData_dtor(PathingLockData* apThis)
 
 // @f4 0x140779df0
 namespace ns_PathingLockData_GetType {
+class PathingLockData;
 void BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* a, void* b);
 
 // Reasoned: the id registered for "PathingLockData".
-uint32_t PathingLockData_GetType(void* unused)
+uint32_t PathingLockData_GetType(const PathingLockData* unused)
 {
     uint32_t id;
     BSCRC32_GenerateCRC_char_ForceCaseMode(&id, "PathingLockData", NULL, NULL);
@@ -215,7 +216,7 @@ struct PathingLockData {
     uint32_t hActor;
 };
 
-void* PathingLockData_Copy(PathingLockData* src)
+void* PathingLockData_Copy(const PathingLockData* src)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -341,7 +342,7 @@ struct PathingLockData
     bool bRespectMinUse;
 
 // src: PC_PDB_2019 0x14077a200
-    void PathingLockData_Read(BSPathingStreamRead* arStream);
+    void PathingLockData_Read(BSPathingStreamRead& arStream);
 };
 
 TESForm* TESForm_GetFormByNumericID(uint32_t id);
@@ -350,17 +351,17 @@ ActorLockData* ActorLockData_ctor_DoorLock(ActorLockData* p);
 void ActorLockData_operator_assign(void* dest, const void* src);
 void ActorLockData_dtor(void* p);
 
-void PathingLockData::PathingLockData_Read(BSPathingStreamRead* arStream)
+void PathingLockData::PathingLockData_Read(BSPathingStreamRead& arStream)
 {
     hActor = BSUntypedPointerHandle_21_5_hNull;
     (this)[0].bRespectMinUse = true;
 
     bool bhasActor = false;
-    arStream->unk50(bhasActor);
+    arStream.unk50(bhasActor);
     if (bhasActor)
     {
         uint32_t uiactorID = 0;
-        arStream->unk60(uiactorID);
+        arStream.unk60(uiactorID);
 
         TESForm* form = TESForm_GetFormByNumericID(uiactorID);
         if (form != 0)
@@ -377,7 +378,7 @@ void PathingLockData::PathingLockData_Read(BSPathingStreamRead* arStream)
                 ActorLockData_dtor(&lockData);
             }
         }
-        arStream->unk50(bRespectMinUse);
+        arStream.unk50(bRespectMinUse);
     }
 }
 }   // namespace ns_PathingLockData_Read

@@ -14577,7 +14577,7 @@ namespace fl_geom {
 class ColorTransform
 {
 public:
-    void colorSet(const Value& result, UInt32 value);
+    void colorSet(const Value& result, unsigned long value);
 
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
     double alphaMultiplier;
@@ -14591,7 +14591,7 @@ public:
 };
 
 // src: STRING "color" (property setter of the ActionScript class flash.geom.ColorTransform)
-void ColorTransform::colorSet(const Value&, UInt32 value)
+void ColorTransform::colorSet(const Value&, unsigned long value)
 {
     redMultiplier = greenMultiplier = blueMultiplier = 0.0;
     redOffset = static_cast<float>((value >> 16) & 0xFF);

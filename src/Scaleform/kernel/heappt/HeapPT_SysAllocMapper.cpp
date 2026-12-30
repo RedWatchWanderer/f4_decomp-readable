@@ -9,7 +9,7 @@ typedef uint64_t (*Callback1R)(uint64_t);
 extern uint8_t Scaleform_SysAllocMapper_vftable[];
 extern uint64_t Scaleform_Alg_UpperBit(uint64_t);
 
-uint64_t * Scaleform_SysAllocMapper_ctor(uint64_t *self,uint64_t *mapper,uint64_t segSize,int64_t granularity, uint8_t bestFit)
+uint64_t * Scaleform_SysAllocMapper_ctor(uint64_t *self,uint64_t *mapper,uint64_t segSize,unsigned __int64 granularity, bool bestFit)
 {
   uint8_t upperBit;
   int64_t value2;

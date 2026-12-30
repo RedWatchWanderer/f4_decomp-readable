@@ -119,7 +119,7 @@ extern void* NiRefObject_vftable;
 extern void* BSFaceGenModel_vftable;
 extern long NiRefObject_ms_uiObjects;
 
-BSFaceGenModel* BSFaceGenModel_ctor_2(BSFaceGenModel* self, BSFaceGenModel* source)
+BSFaceGenModel* BSFaceGenModel_ctor_2(BSFaceGenModel* self, const BSFaceGenModel& source)
 {
     self->vtable = &NiRefObject_vftable;
     self->m_uiRefCount = 0;
@@ -127,8 +127,8 @@ BSFaceGenModel* BSFaceGenModel_ctor_2(BSFaceGenModel* self, BSFaceGenModel* sour
 
     self->vtable = &BSFaceGenModel_vftable;
 
-    self->spMeshData_pPtr = source->spMeshData_pPtr;
-    BSFaceGenModelMeshData* ref = source->spMeshData_pPtr;
+    self->spMeshData_pPtr = source.spMeshData_pPtr;
+    BSFaceGenModelMeshData* ref = source.spMeshData_pPtr;
     if (ref)
         _InterlockedIncrement(&ref->uiRefCount);
 

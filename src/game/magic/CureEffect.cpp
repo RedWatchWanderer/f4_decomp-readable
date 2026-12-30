@@ -104,6 +104,8 @@ Object* CureEffect_ctor_EffectArchetypes(Object* apThis, void*, void*, void*, un
 
 // @f4 0x140c59240
 namespace ns_CureEffect_InstantiateCureAddiction {
+class Actor;
+class EffectItem;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
@@ -158,7 +160,7 @@ public:
     uint32_t flags9c;
 };
 
-CureEffect* CureEffect_InstantiateCureAddiction(void* caster, void* target, void* effect)
+CureEffect* CureEffect_InstantiateCureAddiction(Actor* caster, MagicItem* target, EffectItem* effect)
 {
     ContextSave context(0x5c);
     CureEffect* result = new CureEffect(caster, target, effect);

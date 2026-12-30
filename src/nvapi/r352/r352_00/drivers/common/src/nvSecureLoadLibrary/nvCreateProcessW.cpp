@@ -17,7 +17,7 @@ int ValidateCreateProcessParameters(const wchar_t* lpApplicationName, wchar_t* l
 extern "C" int __cdecl nvCreateProcessW(const wchar_t* lpApplicationName, wchar_t* lpCommandLine,
     SECURITY_ATTRIBUTES* lpProcessAttributes, SECURITY_ATTRIBUTES* lpThreadAttributes,
     int bInheritHandles, unsigned long dwCreationFlags, void* lpEnvironment, const wchar_t* lpCurrentDirectory,
-    STARTUPINFOW* lpStartupInfo, unsigned long dwSecureFlags, PROCESS_INFORMATION* lpProcessInformation)
+    STARTUPINFOW* lpStartupInfo, int dwSecureFlags, PROCESS_INFORMATION* lpProcessInformation)
 {
     SetLastError(0);
 

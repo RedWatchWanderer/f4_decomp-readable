@@ -1481,17 +1481,17 @@ struct ShowRolloverParameters {
 
 // src: reasoned name (the record's copy constructor, written out). Copy-constructs the three strings and copies the rest member by
 // member; returns this.
-ShowRolloverParameters* ShowRolloverParameters_ctor_HUDRollover(ShowRolloverParameters* record, const ShowRolloverParameters* other)
+ShowRolloverParameters* ShowRolloverParameters_ctor_HUDRollover(ShowRolloverParameters* record, const ShowRolloverParameters& other)
 {
-    BSFixedString_ctor_2(&record->RolloverNoun, &other->RolloverNoun);
-    BSFixedString_ctor_2(&record->ActivateButtonText, &other->ActivateButtonText);
-    BSFixedString_ctor_2(&record->ActivateButtonTextSecondary, &other->ActivateButtonTextSecondary);
-    record->ActivateButtonEnabled = other->ActivateButtonEnabled;
-    record->SecondaryButtonEnabled = other->SecondaryButtonEnabled;
-    record->Holotape = other->Holotape;
-    record->Legendary = other->Legendary;
-    record->TaggedForSearch = other->TaggedForSearch;
-    record->InputContextOverride = other->InputContextOverride;
+    BSFixedString_ctor_2(&record->RolloverNoun, &other.RolloverNoun);
+    BSFixedString_ctor_2(&record->ActivateButtonText, &other.ActivateButtonText);
+    BSFixedString_ctor_2(&record->ActivateButtonTextSecondary, &other.ActivateButtonTextSecondary);
+    record->ActivateButtonEnabled = other.ActivateButtonEnabled;
+    record->SecondaryButtonEnabled = other.SecondaryButtonEnabled;
+    record->Holotape = other.Holotape;
+    record->Legendary = other.Legendary;
+    record->TaggedForSearch = other.TaggedForSearch;
+    record->InputContextOverride = other.InputContextOverride;
     return record;
 }
 }   // namespace ns_ShowRolloverParameters_ctor_HUDRollover

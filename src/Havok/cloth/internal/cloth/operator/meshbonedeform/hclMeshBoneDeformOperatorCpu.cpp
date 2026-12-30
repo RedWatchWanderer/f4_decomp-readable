@@ -105,7 +105,7 @@ struct hclMeshBoneDeformOperator
 void hclBufferUsageTracker_flagTrianglesRead(unsigned __int64, unsigned int);
 void hclBufferUsageTracker_flagAllVerticesRead(unsigned __int64, unsigned int, unsigned int);
 
-void hclMeshBoneDeformOperator_getBufferUsage(hclMeshBoneDeformOperator* apThis, unsigned __int64 auiArg1)
+void hclMeshBoneDeformOperator_getBufferUsage(const hclMeshBoneDeformOperator* apThis, unsigned __int64 auiArg1)
 {
 	hclBufferUsageTracker_flagTrianglesRead(auiArg1, apThis->m_inputBufferIdx);
 	hclBufferUsageTracker_flagAllVerticesRead(auiArg1, apThis->m_inputBufferIdx, 0);

@@ -3760,7 +3760,7 @@ void BSFixedString_operator_shl(BSScript::BSFixedString* string, const char* tex
 namespace BSScript
 {
 	// Splits "Element[]" into its element type and reports whether asType is an array type.
-	char StringIsArrayType(const char* asType, BSFixedString* asElementType)  // src: PDB 1.10.155
+	char StringIsArrayType(const char* asType, BSFixedString& asElementType)  // src: PDB 1.10.155
 	{
 		size_t len = strlen(asType);
 		if (len <= 2 || asType[len - 2] != '[' || asType[len - 1] != ']')
@@ -3772,7 +3772,7 @@ namespace BSScript
 		size_t count = len - 2;
 		strncpy_s(pPtr, count + 1, asType, count);
 		pPtr[len - 2] = 0;
-		BSFixedString_operator_shl(asElementType, pPtr);
+		BSFixedString_operator_shl(&asElementType, pPtr);
 		MemoryManager_AutoScrapBuffer_dtor(&buffer);
 		return 1;
 	}

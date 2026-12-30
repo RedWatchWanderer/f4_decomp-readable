@@ -509,11 +509,11 @@ struct AnimationFileLookupSingletonHelper
 
 extern char EmptyAS[];
 
-unsigned __int64 AnimationFileLookupSingletonHelper_GetBehaviorProjectFilenames(AnimationFileLookupSingletonHelper* apThis, BSFixedString* apArg1)
+unsigned __int64 AnimationFileLookupSingletonHelper_GetBehaviorProjectFilenames(AnimationFileLookupSingletonHelper* apThis, const BSFixedString& apArg1)
 {
 	unsigned __int64 hv0;
 	hv0 = 0;
-	Get(apThis->k18, apArg1->pData, hv0);
+	Get(apThis->k18, apArg1.pData, hv0);
 	return hv0 ? hv0 : (unsigned __int64)EmptyAS;
 }
 }   // namespace ns_AnimationFileLookupSingletonHelper_GetBehaviorProjectFilenames

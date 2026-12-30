@@ -65,10 +65,10 @@ struct NiPoint3 {
     float y;
 };
 
-extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(const NiPoint3* a, const NiPoint3* b)
+extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(const NiPoint3& a, const NiPoint3& b)
 {
-    float angle = atan2f_2(b->x, b->y);
-    float result = angle - atan2f_2(a->x, a->y);
+    float angle = atan2f_2(b.x, b.y);
+    float result = angle - atan2f_2(a.x, a.y);
     if (result < real_c0490fdb) {
         result += real_40c90fdb;
     }

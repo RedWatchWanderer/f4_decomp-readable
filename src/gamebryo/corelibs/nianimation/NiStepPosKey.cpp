@@ -139,12 +139,13 @@ void NiStepPosKey_Copy(FourU32* dst, const FourU32* src) {
 
 // @f4 0x141c51670
 namespace ns_NiStepPosKey_DeleteArray {
+class NiAnimationKey;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiStepPosKey_DeleteArray(void* apArg1)
+void NiStepPosKey_DeleteArray(NiAnimationKey* apArg1)
 {
     if (apArg1 != 0)
     {
@@ -206,10 +207,11 @@ void NiStepPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*sta
 
 // @f4 0x141c51970
 namespace ns_NiStepPosKeyautoloader_ctor {
+struct NiStepPosKeyautoloader;
 extern int NiStepPosKeyautoloaderresult;
 int NiStepPosKey_RegisterLoader(void*);
 
-void* NiStepPosKeyautoloader_ctor(void* apArg1)
+void* NiStepPosKeyautoloader_ctor(NiStepPosKeyautoloader* apArg1)
 {
     NiStepPosKeyautoloaderresult = NiStepPosKey_RegisterLoader(apArg1);
     return apArg1;

@@ -250,6 +250,7 @@ uint64_t CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGame
 
 // @f4 0x141196310
 namespace ns_CombatBehaviorContextSearch_LoadGame {
+class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -324,12 +325,12 @@ struct CombatBehaviorContextSearch
 	AITimeStamp fCurrentSearchStartTimeStamp;  // 28
 	unsigned int             uiCurrentSearchPriority;     // 2C
 
-	void CombatBehaviorContextSearch_LoadGame(void* a_source);
+	void CombatBehaviorContextSearch_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
 // Runs CombatStaticBlackboard_LoadGame_CombatBehaviorContextSearch on the object first, then assigns the pointer from the source (counted assignment written out)
 // and reads every other member in order; the last read is the tail call.
-void CombatBehaviorContextSearch::CombatBehaviorContextSearch_LoadGame(void* a_source)
+void CombatBehaviorContextSearch::CombatBehaviorContextSearch_LoadGame(BGSLoadFormBuffer* a_source)
 {
 	CombatStaticBlackboard_LoadGame_CombatBehaviorContextSearch(this, a_source);
 	NiRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a_source);
@@ -352,6 +353,8 @@ void CombatBehaviorContextSearch::CombatBehaviorContextSearch_LoadGame(void* a_s
 
 // @f4 0x141196d10
 namespace ns_CombatBehaviorSearch_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorSearch;
 void AITimer_SaveGame(void*, void*);
 void CombatObjectT_Save_CombatObject(void*, void*);
 
@@ -364,6 +367,7 @@ void CombatBehaviorSearch_SaveGame(void* apArg1, void* apArg2)
 
 // @f4 0x141196d50
 namespace ns_CombatBehaviorSearch_LoadGame {
+class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -411,10 +415,10 @@ struct CombatBehaviorSearch
 	NiPointer<NiRefObject> m_pointer;  // 00
 	AITimer               CheckTimer;   // 08
 
-	void CombatBehaviorSearch_LoadGame(void* a_source);
+	void CombatBehaviorSearch_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorSearch::CombatBehaviorSearch_LoadGame(void* a_source)
+void CombatBehaviorSearch::CombatBehaviorSearch_LoadGame(BGSLoadFormBuffer* a_source)
 {
 	NiRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a_source);
 	NiRefObject* old = m_pointer.m_object;
@@ -617,6 +621,7 @@ void CombatBehaviorSearchCenter::CombatBehaviorSearchCenter_Update()
 
 // @f4 0x141198920
 namespace ns_CombatBehaviorSearchCenter_LoadGame {
+class BGSLoadFormBuffer;
 extern "C" long _InterlockedIncrement(long* addend);
 extern "C" long _InterlockedDecrement(long* addend);
 
@@ -630,12 +635,12 @@ struct CombatPath
 struct CombatBehaviorSearchCenter
 {
     CombatPath* spPath;
-    void LoadGame(void* source);
+    void LoadGame(BGSLoadFormBuffer* source);
 };
 
 CombatPath* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 
-void CombatBehaviorSearchCenter::LoadGame(void* source)
+void CombatBehaviorSearchCenter::LoadGame(BGSLoadFormBuffer* source)
 {
     CombatPath* newObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
     CombatPath* oldObject = spPath;
@@ -654,6 +659,7 @@ void CombatBehaviorSearchCenter::LoadGame(void* source)
 
 // @f4 0x1411990b0
 namespace ns_CombatBehaviorSearchInvestigateDoor_SaveGame {
+class BGSSaveFormBuffer;
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 extern "C" void AITimer_SaveGame(void* self, void* arg);
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* out, void* in);
@@ -692,6 +698,7 @@ extern "C" void CombatBehaviorSearchInvestigateDoor_SaveGame(CombatBehaviorSearc
 
 // @f4 0x141199140
 namespace ns_CombatBehaviorSearchInvestigateDoor_LoadGame {
+class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -744,10 +751,10 @@ struct CombatBehaviorSearchInvestigateDoor
 	unsigned int           hSearchDoor;    // 08
 	AITimer              FadeTimer;     // 0C
 
-	void CombatBehaviorSearchInvestigateDoor_LoadGame(void* a_source);
+	void CombatBehaviorSearchInvestigateDoor_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorSearchInvestigateDoor::CombatBehaviorSearchInvestigateDoor_LoadGame(void* a_source)
+void CombatBehaviorSearchInvestigateDoor::CombatBehaviorSearchInvestigateDoor_LoadGame(BGSLoadFormBuffer* a_source)
 {
 	NiRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a_source);
 	NiRefObject* old = m_pointer.m_object;
@@ -12695,7 +12702,8 @@ CombatBehaviorSearchAction::CombatBehaviorSearchAction(uint32_t auiPriority)
 
 // @f4 0x1411a3860
 namespace ns_CombatBehaviorSearchAction_ctor {
-void* CombatBehaviorSearchAction_ctor(void* value)
+class CombatBehaviorSearchAction;
+void* CombatBehaviorSearchAction_ctor(CombatBehaviorSearchAction* value)
 {
     return value;
 }

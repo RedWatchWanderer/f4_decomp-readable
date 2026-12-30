@@ -52,16 +52,16 @@ struct NiFloatsExtraDataPoint3Controller {
     char unknown000[0x60];
     uint32_t m_iFloatsExtraDataIndex;
 
-    void NiFloatsExtraDataPoint3Controller_LoadBinary(NiStream* file);
+    void NiFloatsExtraDataPoint3Controller_LoadBinary(NiStream& file);
 };
 
 void NiExtraDataController_LoadBinary(NiFloatsExtraDataPoint3Controller* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_LoadBinary(NiStream* file)
+void NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_LoadBinary(NiStream& file)
 {
-    NiExtraDataController_LoadBinary(this, file);
-    NiBinaryStream* s = file->m_pkIstr;
+    NiExtraDataController_LoadBinary(this, &file);
+    NiBinaryStream* s = file.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_iFloatsExtraDataIndex, 4);
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_LoadBinary
@@ -109,16 +109,16 @@ struct NiFloatsExtraDataPoint3Controller {
     char unknown000[0x60];
     uint32_t m_iFloatsExtraDataIndex;
 
-    void NiFloatsExtraDataPoint3Controller_SaveBinary(NiStream* file);
+    void NiFloatsExtraDataPoint3Controller_SaveBinary(NiStream& file);
 };
 
 void NiExtraDataController_SaveBinary(NiFloatsExtraDataPoint3Controller* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_SaveBinary(NiStream* file)
+void NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_SaveBinary(NiStream& file)
 {
-    NiExtraDataController_SaveBinary(this, file);
-    NiBinaryStream* s = file->m_pkOstr;
+    NiExtraDataController_SaveBinary(this, &file);
+    NiBinaryStream* s = file.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_iFloatsExtraDataIndex, 4);
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_SaveBinary
@@ -237,7 +237,7 @@ extern void* NiFloatsExtraDataPoint3Controller_vftable[];
 void NiExtraDataController_ctor_BSFixedString();
 void BSFixedString_ctor(void*);
 
-Object* NiFloatsExtraDataPoint3Controller_ctor_BSFixedString(Object* apThis, void*, unsigned int auiArg2)
+Object* NiFloatsExtraDataPoint3Controller_ctor_BSFixedString(Object* apThis, void*, int auiArg2)
 {
 	NiExtraDataController_ctor_BSFixedString();
 	apThis->u60 = (unsigned int)auiArg2;
@@ -479,6 +479,7 @@ void NiFloatsExtraDataPoint3Controller_SynchronizePoseInterpolator(NiFloatsExtra
 
 // @f4 0x141c3af90
 namespace ns_NiFloatsExtraDataPoint3Controller_CreateBlendInterpolator {
+class NiFloatsExtraDataPoint3Controller;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -497,7 +498,7 @@ struct NiBlendInterpolator
 
 NiBlendInterpolator* NiBlendPoint3Interpolator_ctor(void* memory, uint8_t flag, float value, uint8_t other);
 
-NiBlendInterpolator* NiFloatsExtraDataPoint3Controller_CreateBlendInterpolator(void* self, void* unused, uint8_t flag, void* unused2, float value, uint8_t other)
+NiBlendInterpolator* NiFloatsExtraDataPoint3Controller_CreateBlendInterpolator(const NiFloatsExtraDataPoint3Controller* self, void* unused, bool flag, void* unused2, float value, uint8_t other)
 {
     void* memory = new NiBlendInterpolator;
     if (memory)

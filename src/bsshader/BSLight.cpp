@@ -353,6 +353,7 @@ BSLight::~BSLight()
 
 // @f4 0x14285d690
 namespace ns_BSLight_ParseObjectAddRadius {
+class BSCullingProcess;
 struct NiPoint3 {
   float x, y, z;
   NiPoint3() {}
@@ -420,7 +421,7 @@ struct BSLight {
   void BSLight_ParseObjectAddRadiusRec(SceneObject *, void *, bool);
 };
 
-void BSLight_ParseObjectAddRadius(BSLight *traversal, SceneObject *object, void *context,
+void BSLight_ParseObjectAddRadius(BSLight *traversal, SceneObject *object, BSCullingProcess* context,
                    bool filter) {
   if (!object)
     return;
@@ -1360,10 +1361,10 @@ class BSGeometry;
 struct BSDFLightShader {
     char m_pad_0x0[0x130];
     BSGeometry* spHemisphereShape;
-    void* QHemisphereShape();
+    BSGeometry* QHemisphereShape();
 };
 
-void* BSDFLightShader::QHemisphereShape() { return spHemisphereShape; }
+BSGeometry* BSDFLightShader::QHemisphereShape() { return spHemisphereShape; }
 }   // namespace ns_BSDFLightShader_QHemisphereShape
 
 // @f4 0x14285f2f0

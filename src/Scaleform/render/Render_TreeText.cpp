@@ -1470,7 +1470,7 @@ extern "C" {
     void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(void* object);
 }
 
-void Scaleform_Render_TreeText_SetBackgroundColor_ulong(TreeText* node, uint32_t index)
+void Scaleform_Render_TreeText_SetBackgroundColor_ulong(TreeText* node, unsigned long index)
 {
     int64_t address = (int64_t)node;
     PageHeader* page = (PageHeader*)(address & 0xFFFFFFFFFFFFF000LL);

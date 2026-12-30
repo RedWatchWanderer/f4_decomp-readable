@@ -28,6 +28,7 @@ void Object_141276af0::HelpMessageManager_ResetHelpMessage(int arg, float value,
 
 // @f4 0x141276b20
 namespace ns_HelpMessageManager_DeactivateHelpMessage {
+class HelpMessageManager;
 // The key value passed by address.
 struct T
 {
@@ -37,7 +38,7 @@ struct T
 extern "C" int HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage(void* a, T* key);
 extern "C" void __declspec(noalias) HelpMessageManager_DeactivateMessageIndex(void* a, int32_t result);
 
-extern "C" void HelpMessageManager_DeactivateHelpMessage(void* a, T key)
+extern "C" void HelpMessageManager_DeactivateHelpMessage(HelpMessageManager* a, T key)
 {
     int32_t result = HelpMessageManager_FindDataAndPreventCompletionEvent_BGSMessage(a, &key);
     HelpMessageManager_DeactivateMessageIndex(a, result);

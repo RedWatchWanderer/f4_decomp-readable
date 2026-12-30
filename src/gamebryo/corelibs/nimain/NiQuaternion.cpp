@@ -239,16 +239,16 @@ struct NiStream
 void __fastcall NiQuaternion_Snap(NiQuaternion *quaternion);
 
 // NiQuaternion::SaveBinary // src: PDB 1.10.155
-void __fastcall NiQuaternion_SaveBinary(NiQuaternion *quaternion, NiStream *stream)
+void __fastcall NiQuaternion_SaveBinary(NiQuaternion *quaternion, NiStream& stream)
 {
     NiQuaternion_Snap(quaternion);
-    NiBinaryStream *m_pkOstr = stream->m_pkOstr;
+    NiBinaryStream *m_pkOstr = stream.m_pkOstr;
     m_pkOstr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)m_pkOstr->vtbl)[0x30 / 8])(m_pkOstr, quaternion, 4u);
-    m_pkOstr = stream->m_pkOstr;
+    m_pkOstr = stream.m_pkOstr;
     m_pkOstr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)m_pkOstr->vtbl)[0x30 / 8])(m_pkOstr, &quaternion->m_fX, 4u);
-    m_pkOstr = stream->m_pkOstr;
+    m_pkOstr = stream.m_pkOstr;
     m_pkOstr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)m_pkOstr->vtbl)[0x30 / 8])(m_pkOstr, &quaternion->m_fY, 4u);
-    m_pkOstr = stream->m_pkOstr;
+    m_pkOstr = stream.m_pkOstr;
     m_pkOstr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)m_pkOstr->vtbl)[0x30 / 8])(m_pkOstr, &quaternion->m_fZ, 4u);
 }
 }   // namespace ns_NiQuaternion_SaveBinary

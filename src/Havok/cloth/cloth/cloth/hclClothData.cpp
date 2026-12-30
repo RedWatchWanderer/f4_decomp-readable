@@ -88,7 +88,7 @@ struct Elem {
     int unk1c;
 };
 
-extern "C" int hclClothData_findMeshBufferIndex(hclClothData* self, void* rdx, int r8d, int r9d)
+extern "C" int hclClothData_findMeshBufferIndex(const hclClothData* self, void* rdx, int r8d, int r9d)
 {
     int ebx = 0;
     if (self->m_bufferDefinitions_m_size > 0) {

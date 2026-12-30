@@ -711,6 +711,7 @@ RefCountedNode** BSFixedStringW_ctor(RefCountedNode** handle)
 
 // @f4 0x141b42240
 namespace ns_BSFixedStringW_ctor_wchar_t {
+class BSFixedStringW;
 void GetEntry_wchar_t(void* object, void* source, uint8_t flag);
 
 void* BSFixedStringW_ctor_wchar_t(void* object, void* source)

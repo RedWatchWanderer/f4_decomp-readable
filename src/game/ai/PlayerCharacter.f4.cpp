@@ -10100,6 +10100,7 @@ void PlayerCharacter::UpdateWhenAIControlledOrDead(float delta) {
 // @f4 0x140ebf810
 #pragma push_macro("CH")
 namespace ns_PlayerCharacter_CreateAnimationChannels {
+class PlayerCharacter;
 
 extern bool Actor_CreateAnimationChannels(void *self, void *arChannelA);
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
@@ -10194,7 +10195,7 @@ public:
 
 #define CH(Impl) BSTAnimationGraphDataChannel<Actor, float, Impl>
 
-bool PlayerCharacter_CreateAnimationChannels(void *self, void *arChannelA) {
+bool PlayerCharacter_CreateAnimationChannels(PlayerCharacter* self, void *arChannelA) {
     char *base = (char *)self;
     if (Actor_CreateAnimationChannels(self, arChannelA)) {
     BSTArray_Add_PlayerPitchDeltaSmoothedChannel(arChannelA, new CH(PlayerPitchDeltaSmoothedChannel)(BSFixedString("PitchDeltaSmoothed"), (Actor *)(base - 0x48)));

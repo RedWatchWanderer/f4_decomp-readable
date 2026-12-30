@@ -40,10 +40,10 @@ struct BSSystemFile {
     uint64_t unk_field_8;
 };
 
-TargetData* BSSystemFile_ctor_BSSystemFile_Win32_2(TargetData* self, BSSystemFile* source) {
-    self->unk_field_0 = source->unk_field_0;
-    self->unk_field_8 = source->unk_field_8;
-    BSSystemFile_Invalidate(source);
+TargetData* BSSystemFile_ctor_BSSystemFile_Win32_2(TargetData* self, BSSystemFile& source) {
+    self->unk_field_0 = source.unk_field_0;
+    self->unk_field_8 = source.unk_field_8;
+    BSSystemFile_Invalidate(&source);
     return self;
 }
 }   // namespace ns_BSSystemFile_ctor_BSSystemFile_Win32_2
@@ -542,7 +542,7 @@ struct BSSystemFile {
     void* hFile;
 };
 
-extern "C" int BSSystemFile_DoGetSize(BSSystemFile* self, uint64_t* outSize)
+extern "C" int BSSystemFile_DoGetSize(const BSSystemFile* self, uint64_t* outSize)
 {
     int64_t size;
     if (GetFileSizeEx(self->hFile, &size)) {
@@ -605,27 +605,27 @@ struct BSSystemFile
     uint32_t uiFlags;
     HANDLE file;
 
-    int32_t BSSystemFile_DoReadAsync(void* destination, size_t length, uint64_t offset, BSSystemFileAsyncFunctor* request);
+    int32_t BSSystemFile_DoReadAsync(void* destination, size_t length, uint64_t offset, BSSystemFileAsyncFunctor& request);
 };
 
 void __stdcall BSSystemFileIOCompletionRoutine(DWORD error, DWORD bytesRead, _OVERLAPPED* operation);
 int32_t BSTranslateFileError_ulong(DWORD error);
 
-int32_t BSSystemFile::BSSystemFile_DoReadAsync(void* destination, size_t length, uint64_t offset, BSSystemFileAsyncFunctor* request)
+int32_t BSSystemFile::BSSystemFile_DoReadAsync(void* destination, size_t length, uint64_t offset, BSSystemFileAsyncFunctor& request)
 {
     const uint32_t asyncFlag = 0x80000000;
     if (uiFlags & asyncFlag)
     {
-        request->Data.Offset = static_cast<DWORD>(offset);
-        request->Data.hEvent = request;
-        request->Data.OffsetHigh = static_cast<DWORD>(offset >> 32);
-        request->issuingThread = GetCurrentThreadId();
-        request->status = -1;
+        request.Data.Offset = static_cast<DWORD>(offset);
+        request.Data.hEvent = &request;
+        request.Data.OffsetHigh = static_cast<DWORD>(offset >> 32);
+        request.issuingThread = GetCurrentThreadId();
+        request.status = -1;
 
-        if (!ReadFileEx(file, destination, static_cast<DWORD>(length), &request->Data, BSSystemFileIOCompletionRoutine))
+        if (!ReadFileEx(file, destination, static_cast<DWORD>(length), &request.Data, BSSystemFileIOCompletionRoutine))
         {
             const DWORD error = GetLastError();
-            request->status = 0;
+            request.status = 0;
             const DWORD endOfFile = 38;
             if (error != endOfFile)
                 return BSTranslateFileError_ulong(error);

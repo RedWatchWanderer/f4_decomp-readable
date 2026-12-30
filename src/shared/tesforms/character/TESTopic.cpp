@@ -573,7 +573,7 @@ void TESTopic::CreateGroupData(FORM* header, FORM_GROUP* group)
 namespace ns_TESTopic_GetDialogueSubtypeFrom4CC {
 extern char pTopicSubtypeData_0_uiUniqueID[];
 struct Rec { int key; char rest[0x24]; };
-int TESTopic_GetDialogueSubtypeFrom4CC(int key)
+int TESTopic_GetDialogueSubtypeFrom4CC(unsigned int key)
 {
     const Rec* table = (const Rec*)pTopicSubtypeData_0_uiUniqueID;
     int found = 0x7d;
@@ -590,10 +590,11 @@ done:
 
 // @f4 0x1406195e0
 namespace ns_TESTopic_SetTopicPriority {
+class TESTopic;
 extern "C" float real_42c80000;
 extern "C" float real_3f800000;
 
-extern "C" void TESTopic_SetTopicPriority(void* self, float value)
+extern "C" void TESTopic_SetTopicPriority(TESTopic* self, float value)
 {
     uint32_t eax = 0;
     if (value > real_42c80000) {
@@ -830,7 +831,7 @@ struct TESTopic {
 
 extern LocalizedTextEntry* pTopicSubtypeData_0_pDefaultTopicTextSetting[];
 
-const char* TESTopic_GetFullName(TESTopic* owner)
+const char* TESTopic_GetFullName(const TESTopic* owner)
 {
     if (BGSLocalizedString_QString(&owner->SourceFiles) != 0)
     {
@@ -1160,10 +1161,10 @@ namespace ns_TESTopic_IsFormTypeChild {
 class TESTopic
 {
 public:
-    virtual bool IsFormTypeChild(char c);
+    virtual bool IsFormTypeChild(unsigned char c);
 };
 
-bool TESTopic::IsFormTypeChild(char c)
+bool TESTopic::IsFormTypeChild(unsigned char c)
 {
     return c == 'O';
 }
@@ -1397,6 +1398,7 @@ extern "C" void TESTopic_ResetTopics(TESTopic_ResetTopics_Obj* self)
 
 // @f4 0x14061abb0
 namespace ns_TESTopic_GetFormEditorID {
+class TESTopic;
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" void* str_empty;
 
@@ -1508,9 +1510,12 @@ void TESTopic_KillSDM()
 
 // @f4 0x14061b030
 namespace ns_TESTopic_GetMatchingInfo_BSSimpleList_DialogueItem {
+class TESTopicInfo;
+class TESObjectREFR;
+class TESTopic;
 void* TESTopic_GetMatchingInfo_TESTopicInfo(void* a, void* b, void* c, void* d, uint8_t e, void* f, void* g, void* h);
 
-void* TESTopic_GetMatchingInfo_BSSimpleList_DialogueItem(void* a, void* b, void* c, void* d, uint8_t e, void* f, void* g) {
+void* TESTopic_GetMatchingInfo_BSSimpleList_DialogueItem(void* a, void* b, void* c, void* d, bool e, void* f, void* g) {
     if (a)
         return TESTopic_GetMatchingInfo_TESTopicInfo(a, b, c, d, e, f, g, 0);
     return 0;
@@ -1519,6 +1524,7 @@ void* TESTopic_GetMatchingInfo_BSSimpleList_DialogueItem(void* a, void* b, void*
 
 // @f4 0x14061c0d0
 namespace ns_TESTopic_InsertTopicInfoAt {
+class TESTopicInfo;
 class MemoryManager {
 public:
     void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
@@ -1565,7 +1571,7 @@ void TESTopic_Compact(TESTopic* owner, void* unk);   // prepares the list
 // src: reasoned name (inserts into the owner's list; the real name is not known yet).
 // Inserts the item at the index (at most the end), moving the later items up; a full list is regrown to twice its
 // capacity (at least 2) first.
-void TESTopic_InsertTopicInfoAt(TESTopic* owner, uint32_t index, void* item)
+void TESTopic_InsertTopicInfoAt(TESTopic* owner, uint32_t index, TESTopicInfo* item)
 {
     TESTopic_Compact(owner, NULL);
     const uint32_t size = owner->uiNumTopicInfos;

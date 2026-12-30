@@ -72,6 +72,8 @@ bool CombatState_lambda_4b841932_operator_call(void* unused, ResEntry** entryPtr
 
 // @f4 0x14108c4e0
 namespace ns_UnreachableLocation_SaveGame {
+class BGSSaveFormBuffer;
+class UnreachableLocation;
 void BGSWorldLocation_SaveGame(void*, void*);
 void AITimeStamp_SaveGame(void*, void*);
 
@@ -84,10 +86,12 @@ void UnreachableLocation_SaveGame(void* apArg1, void* apArg2)
 
 // @f4 0x14108c520
 namespace ns_UnreachableLocation_LoadGame {
+class BGSLoadFormBuffer;
+class UnreachableLocation;
 void BGSWorldLocation_LoadGame(void*, void*);
 void AITimeStamp_LoadGame(void*, void*);
 
-void UnreachableLocation_LoadGame(void* apArg1, void* apArg2)
+void UnreachableLocation_LoadGame(UnreachableLocation* apArg1, BGSLoadFormBuffer* apArg2)
 {
     BGSWorldLocation_LoadGame(apArg1, apArg2);
     AITimeStamp_LoadGame((uint8_t*)apArg1 + 0x18, apArg2);
@@ -1310,17 +1314,17 @@ struct BGSWorldLocation {
 struct CombatState {
     char beforeSubObject[0x98];
     CalcBlock UnreachableLocations;
-    void AddUnreachableLocation(const BGSWorldLocation* input);
+    void AddUnreachableLocation(const BGSWorldLocation& input);
 };
 
 extern void BSTArray_Add_UnreachableLocation(void* subObject, CalcBlock* block, float factor);
 
-void CombatState::AddUnreachableLocation(const BGSWorldLocation* input) {
+void CombatState::AddUnreachableLocation(const BGSWorldLocation& input) {
     CalcBlock block;
-    block.f0 = input->Point_x;
-    block.f4 = input->Point_y;
-    block.f8 = input->Point_z;
-    block.ptr = input->ptr;
+    block.f0 = input.Point_x;
+    block.f4 = input.Point_y;
+    block.f8 = input.Point_z;
+    block.ptr = input.ptr;
     BSTArray_Add_UnreachableLocation(&UnreachableLocations, &block, AITimer_fTimer);
 }
 }   // namespace ns_CombatState_AddUnreachableLocation
@@ -1898,6 +1902,8 @@ uint64_t CombatState_GetUnreachableTargetLocation()
 
 // @f4 0x14108e980
 namespace ns_CombatState_GetUnreachableTargetTime {
+class Actor;
+class CombatState;
 // The result holding the value at +0x24.  src: reasoned name
 struct Result
 {
@@ -1914,7 +1920,7 @@ extern "C" float AITimer_fTimer;
 extern "C" float real_ff7fffff;
 
 // Subtracts the looked-up value from the base.  src: reasoned name
-float CombatState_GetUnreachableTargetTime(void* unused1, void* unused2)
+float CombatState_GetUnreachableTargetTime(const CombatState* unused1, Actor* unused2)
 {
     Result* r = CombatState_GetUnreachableTarget();
     if (r != NULL)

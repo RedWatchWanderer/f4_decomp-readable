@@ -59,7 +59,7 @@ extern float fLooksMenuHeadTrackPitchMin_uValue_str;
 
 void LooksMenu_UpdateLookTarget();
 
-void LooksMenu_MoveHead(void* self, float dx, float dy)
+void LooksMenu_MoveHead(LooksMenu* self, float dx, float dy)
 {
     float x = LooksMenuUtils_HeadTrackYaw - dx;
     float y = LooksMenuUtils_HeadTrackPitch + dy;

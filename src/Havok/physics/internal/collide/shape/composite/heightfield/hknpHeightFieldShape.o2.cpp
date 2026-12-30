@@ -1274,7 +1274,7 @@ extern void QuadTreeWalker_0_0_ctor(QuadTreeWalker<0, 0> *, const hknpHeightFiel
                           const hkVector4f &);
 
 // src: REASONED height bounds for a height field cell
-void hknpHeightFieldShape_getCellMinMax(const hknpHeightFieldShape *shape, int x, int z, int level, int gridSize,
+void hknpHeightFieldShape_getCellMinMax(hknpHeightFieldShape* shape, int x, int z, int level, int gridSize,
                    hkSimdFloat32 &minHeight, hkSimdFloat32 &maxHeight) {
     QuadTreeWalker<0, 0> walker;
     {

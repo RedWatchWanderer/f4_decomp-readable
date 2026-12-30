@@ -292,6 +292,7 @@ void MagicLight_dtor(MagicLight* apThis)
 
 // @f4 0x140c6a550
 namespace ns_MagicLight_Transfer_TESObjectREFR {
+class TESObjectREFR;
 class NiNode;
 class TESObjectLIGH;
 class NiLight;
@@ -302,7 +303,7 @@ struct MagicLight {
 };
 
 
-extern "C" void MagicLight_Transfer_TESObjectREFR(MagicLight* self, void* arg)
+extern "C" void MagicLight_Transfer_TESObjectREFR(MagicLight* self, TESObjectREFR* arg)
 {
     void** vtbl = *reinterpret_cast<void***>(arg);
     void* rax = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(arg);

@@ -427,12 +427,12 @@ struct TESObjectREFR
 
 extern void* Workshop_WorkshopHideHappinessBarAVObject_pForm;
 
-bool Workshop_ShouldHideHappinessBar(TESObjectREFR* object)
+bool Workshop_ShouldHideHappinessBar(TESObjectREFR& object)
 {
     void* value = Workshop_WorkshopHideHappinessBarAVObject_pForm;
     if (value != NULL)
     {
-        if (object->unknown058.unknown008(value) != 0.0f)
+        if (object.unknown058.unknown008(value) != 0.0f)
         {
             return true;
         }
@@ -1411,7 +1411,7 @@ bool Workshop_CheckSplineIntersections(Linker* linker, TESObjectREFR* reference,
 bool Workshop_IsSplineValid(TESObjectREFR* reference);
 
 // Centres the reference between the two path points, scales it by the span length and links it.
-bool SplineUtils_UpdateSpline(Linker* linker, TESObjectREFR* reference, Path* first, uint32_t firstIndex, Path* second,
+bool SplineUtils_UpdateSpline(Linker* linker, TESObjectREFR& reference, Path* first, uint32_t firstIndex, Path* second,
                    uint32_t secondIndex)
 {
     NiPoint3 start;
@@ -1419,7 +1419,7 @@ bool SplineUtils_UpdateSpline(Linker* linker, TESObjectREFR* reference, Path* fi
     NiPoint3 end;
     SplineUtils_GetSplineSnapPointLocation(second, secondIndex, &end);
     NiPoint3 center = (start + end) * 0.5f;
-    TESObjectREFR_SetLocationOnReference(reference, &center);
+    TESObjectREFR_SetLocationOnReference(&reference, &center);
     NiPoint3 delta = end - start;
     NiPoint3 extent = delta * 0.5f;
     float squaredLength = delta.SquaredLength();
@@ -1430,10 +1430,10 @@ bool SplineUtils_UpdateSpline(Linker* linker, TESObjectREFR* reference, Path* fi
     if (squaredLimit != 0.0f)
         ratio = 1.0f - (squaredLimit - squaredLength) / squaredLimit;
     float scale = (fWorkshopSplineMaxSlack_uValue_str - fWorkshopSplineMinSlack_uValue_str) * ratio + fWorkshopSplineMinSlack_uValue_str;
-    ExtraDataList_SetBendableSplineInfo(reference->node, 0, &scale, &extent, 0);
-    TaskQueueInterface_QueueRebuildBendableSpline(TaskQueueInterface_pInstance, reference, true, 0);
-    reference->SetFlags(0x80000000);
-    return !(linker && Workshop_CheckSplineIntersections(linker, reference, first, second)) && Workshop_IsSplineValid(reference);
+    ExtraDataList_SetBendableSplineInfo(reference.node, 0, &scale, &extent, 0);
+    TaskQueueInterface_QueueRebuildBendableSpline(TaskQueueInterface_pInstance, &reference, true, 0);
+    reference.SetFlags(0x80000000);
+    return !(linker && Workshop_CheckSplineIntersections(linker, &reference, first, second)) && Workshop_IsSplineValid(&reference);
 }
 }   // namespace ns_SplineUtils_UpdateSpline_uint
 
@@ -1983,12 +1983,12 @@ struct TESObjectREFR
 
 extern void* WorkshopStacksWhenSnappedAV_pForm;
 
-bool Workshop_ItemStacksWhenSnapped(TESObjectREFR* object)
+bool Workshop_ItemStacksWhenSnapped(TESObjectREFR& object)
 {
     void* value = WorkshopStacksWhenSnappedAV_pForm;
     if (value != NULL)
     {
-        if (object->unknown058.unknown008(value) != 0.0f)
+        if (object.unknown058.unknown008(value) != 0.0f)
         {
             return true;
         }

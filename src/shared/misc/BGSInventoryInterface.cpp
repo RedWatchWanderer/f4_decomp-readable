@@ -167,6 +167,7 @@ extern "C" void* BGSInventoryInterface_GetObjectA()
 
 // @f4 0x1401a3770
 namespace ns_BGSInventoryInterface_GetInstanceData {
+class BGSInventoryInterface;
 extern "C" {
     void* BGSInventoryInterface_RequestInventoryItem(void* param1, void* param2, uint32_t param3);
     void BGSInventoryItem_GetInstanceData(void* param1, uint32_t param2);
@@ -184,6 +185,7 @@ void BGSInventoryInterface_GetInstanceData(void* self, void* arHandleID, uint32_
 
 // @f4 0x1401a37a0
 namespace ns_BGSInventoryInterface_GetDisplayFullName {
+class BGSInventoryInterface;
 extern "C" {
     void* BGSInventoryInterface_RequestInventoryItem(void* param1, void* param2, uint32_t param3);
     void BGSInventoryItem_GetDisplayFullName_uint(void* param1, uint32_t param2);
@@ -247,6 +249,7 @@ uint64_t BGSInventoryInterface_GetFirstExtra()
 
 // @f4 0x1401a3880
 namespace ns_BGSInventoryInterface_IsItemQuestObject {
+class BGSInventoryInterface;
 extern "C" void* BGSInventoryInterface_RequestInventoryItem(void* self);
 extern "C" bool BGSInventoryItem_IsQuestObject(void* self, uint32_t value);
 
@@ -304,7 +307,7 @@ int32_t BGSInventoryItem_GetStealValue(InventoryEntry* entry, InventoryItem* ite
                      uint32_t quantity, bool includeBase);
 
 int32_t BGSInventoryInterface_GetStealValue(Inventory* inventory, const InventoryHandle& handle, uint32_t stackIndex,
-                     TESObjectREFR* form, uint32_t quantity, bool includeBase)
+                     TESObjectREFR* form, int quantity, bool includeBase)
 {
     int32_t result = 0;
     if (form)
@@ -340,10 +343,11 @@ unsigned char BGSInventoryInterface_GetQuickkeyIndex(void*, void*, unsigned int 
 
 // @f4 0x1401a39c0
 namespace ns_BGSInventoryInterface_IsFavorite {
+class BGSInventoryInterface;
 extern "C" void* BGSInventoryInterface_RequestInventoryItem(void* self);
 extern "C" uint8_t BGSInventoryItem_GetQuickkeyIndex(void* self, uint32_t index);
 
-extern "C" bool BGSInventoryInterface_IsFavorite(void* self, uint32_t arHandleID, uint32_t auiStackID)
+extern "C" bool BGSInventoryInterface_IsFavorite(BGSInventoryInterface* self, uint32_t arHandleID, uint32_t auiStackID)
 {
     void* p = BGSInventoryInterface_RequestInventoryItem(self);
     if (p != nullptr) {
@@ -357,6 +361,7 @@ extern "C" bool BGSInventoryInterface_IsFavorite(void* self, uint32_t arHandleID
 
 // @f4 0x1401a3a00
 namespace ns_BGSInventoryInterface_FindFeaturedItemStack {
+class BGSInventoryInterface;
 // src: reasoned name unknown; kept as the placeholder.
 // Looks an entry up, resolves its first field and, when both exist, lets BGSInventoryItem_ForEachStack_lambda_e2efda42 fill in an index
 // (-1 when nothing is found).
@@ -379,7 +384,7 @@ struct Query
 
 void BGSInventoryItem_ForEachStack_lambda_e2efda42(Entry* entry, Query* query);
 
-int32_t BGSInventoryInterface_FindFeaturedItemStack(void* id, void* context)
+int32_t BGSInventoryInterface_FindFeaturedItemStack(BGSInventoryInterface* id, void* context)
 {
     int32_t index = -1;
     Entry* entry = BGSInventoryInterface_RequestInventoryItem(id, context);
@@ -474,13 +479,14 @@ void BGSInventoryList::SetPlayerHasTakenStack(TESBoundObject* object, uint32_t s
 
 // @f4 0x1401a3ae0
 namespace ns_BGSInventoryInterface_FindStackPlayerHasNotTaken {
+class BGSInventoryInterface;
 // addr: 0x1401a3ae0
 // src: public symbol name 0x1401a3ae0
 extern "C" const void* BGSInventoryInterface_RequestInventoryItem(const void*, const unsigned int*);
 extern "C" bool ExtraDataList_GetExtraFlag(void*, unsigned int);
-unsigned int BGSInventoryInterface_FindStackPlayerHasNotTaken(const void* self, const unsigned int* id, unsigned int* out) {
+unsigned int BGSInventoryInterface_FindStackPlayerHasNotTaken(BGSInventoryInterface* self, const unsigned int& id, unsigned int* out) {
     int found = -1;
-    const void* item = BGSInventoryInterface_RequestInventoryItem(self, id);
+    const void* item = BGSInventoryInterface_RequestInventoryItem(self, &id);
     if (item) {
         void* node = *(void**)((const char*)item + 8);
         int count = 0;
@@ -504,6 +510,7 @@ unsigned int BGSInventoryInterface_FindStackPlayerHasNotTaken(const void* self, 
 
 // @f4 0x1401a3b70
 namespace ns_BGSInventoryInterface_GetEquippedItemData {
+class BGSInventoryInterface;
 struct RefObject
 {
     virtual void Destroy(uint32_t flags) throw();
@@ -564,7 +571,7 @@ void* ExtraDataList_GetInstanceData(void* field) throw();
 Handle BGSObjectInstance_ctor_TESForm(void* source, void* extra) throw();
 void BGSObjectInstance_operator_assign(EquippedItemData* out, const Handle& handle) throw();
 
-void BGSInventoryInterface_GetEquippedItemData(void* a, void* b, uint32_t id, EquippedItemData* out)
+void BGSInventoryInterface_GetEquippedItemData(BGSInventoryInterface* a, void* b, uint32_t id, EquippedItemData* out)
 {
     Owner* owner = BGSInventoryInterface_RequestInventoryItem(a, b);
     if (owner)
@@ -601,6 +608,8 @@ void UpdateResolvedItemState(void *owner, const void *key, uint32_t value,
 
 // @f4 0x1401a3c90
 namespace ns_BGSInventoryInterface_RemoveItemExtra_ExtraDataList {
+class BGSInventoryInterface;
+class ExtraDataList;
 struct StackObj40
 {
     void* m0; // +0x0
@@ -758,7 +767,7 @@ struct BGSInventoryInterface {
     uint8_t unk60[0x10];
 };
 
-extern "C" void BGSInventoryInterface_SetQuickkeyIndex(BGSInventoryInterface* self, uint32_t a, uint32_t b, uint8_t c)
+extern "C" void BGSInventoryInterface_SetQuickkeyIndex(BGSInventoryInterface* self, uint32_t a, uint32_t b, char c)
 {
     void* rbx = BGSInventoryInterface_RequestInventoryItem(self);
     if (rbx != nullptr) {
@@ -772,14 +781,14 @@ extern "C" void BGSInventoryInterface_SetQuickkeyIndex(BGSInventoryInterface* se
 // @f4 0x1401a3ec0
 namespace ns_BGSInventoryInterface_ToggleFavorite {
     struct BGSInventoryInterface { uint8_t unknown0[0x60]; void* f60;
-    void ToggleFavorite(void* b, int c);
+    void ToggleFavorite(void* b, unsigned int c);
 };
 void* BGSInventoryInterface_RequestInventoryItem(BGSInventoryInterface* a);
 void BGSInventoryItem_ToggleFavorite(void* p, int c);
 void BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify(void* slot, void** value);
 
 // Resolves a child, configures it, and links it into the object's slot.
-void BGSInventoryInterface::ToggleFavorite(void* b, int c)
+void BGSInventoryInterface::ToggleFavorite(void* b, unsigned int c)
 {
     void* p = BGSInventoryInterface_RequestInventoryItem(this);
     if (p) {

@@ -1351,9 +1351,9 @@ public:
 
 void NiAVObject_UpdateTransforms();
 
-void BSGeometry_UpdateTransforms(BSGeometry* apThis, NiUpdateData* apArg1)
+void BSGeometry_UpdateTransforms(BSGeometry* apThis, NiUpdateData& apArg1)
 {
-	++apArg1->RenderObjects;
+	++apArg1.RenderObjects;
 	NiAVObject_UpdateTransforms();
 	apThis->UpdateWorldBound();
 }

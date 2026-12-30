@@ -121,7 +121,7 @@ struct NiPSysRotationModifier {
     virtual void IsBhkLimitedHingeConstraint();
     virtual void IsbhkNPCollisionObject();
     virtual void CreateClone();
-    virtual void LoadBinary(NiStream* stream);
+    virtual void LoadBinary(NiStream& stream);
 
     uint8_t base_8[0x28];
     float initialRotSpeed;
@@ -134,22 +134,22 @@ struct NiPSysRotationModifier {
 };
 
 // src: RTTI (NiPSysRotationModifier, virtual function slot 27); field names from the New Vegas twin; the method name is reasoned from what the slot does (it reads the object from a stream)
-void NiPSysRotationModifier::LoadBinary(NiStream* stream)
+void NiPSysRotationModifier::LoadBinary(NiStream& stream)
 {
-    NiPSysModifier_LoadBinary(this, stream);
-    stream->ReadBytes(&initialRotSpeed, 4);
-    if (stream->nifVersion >= 0x14000002) {
-        stream->ReadBytes(&initialRotSpeedVar, 4);
-        stream->ReadBytes(&initialRotAngle, 4);
-        stream->ReadBytes(&initialRotAngleVar, 4);
+    NiPSysModifier_LoadBinary(this, &stream);
+    stream.ReadBytes(&initialRotSpeed, 4);
+    if (stream.nifVersion >= 0x14000002) {
+        stream.ReadBytes(&initialRotSpeedVar, 4);
+        stream.ReadBytes(&initialRotAngle, 4);
+        stream.ReadBytes(&initialRotAngleVar, 4);
         uint8_t flag;
-        stream->ReadBytes(&flag, 1);
+        stream.ReadBytes(&flag, 1);
         randomInitialAxis = flag != 0;
     }
     uint8_t signFlag;
-    stream->ReadBytes(&signFlag, 1);
+    stream.ReadBytes(&signFlag, 1);
     randomRotSpeedSign = signFlag != 0;
-    NiPoint3_LoadBinary(initialAxis, stream);
+    NiPoint3_LoadBinary(initialAxis, &stream);
 }
 }   // namespace ns_NiPSysRotationModifier_LoadBinary
 
@@ -251,16 +251,16 @@ struct NiPSysRotationModifier {
 void NiPSysModifier_SaveBinary(NiPSysRotationModifier* self, NiStream* stream);
 void NiPoint3_SaveBinary(Record*,LocalStream*);
 
-void NiPSysRotationModifier_SaveBinary(NiPSysRotationModifier* self, NiStream* stream)
+void NiPSysRotationModifier_SaveBinary(NiPSysRotationModifier* self, NiStream& stream)
 {
-    NiPSysModifier_SaveBinary(self, stream);
-    WriteBytes(stream, &self->m_fInitialRotSpeed, 4);
-    WriteBytes(stream, &self->m_fInitialRotSpeedVar, 4);
-    WriteBytes(stream, &self->m_fInitialRotAngle, 4);
-    WriteBytes(stream, &self->m_fInitialRotAngleVar, 4);
-    WriteByte(stream, self->m_bRandomRotSpeedSign);
-    WriteByte(stream, self->m_bRandomInitialAxis);
-    NiPoint3_SaveBinary((Record*)&self->unk40, (LocalStream*)stream);
+    NiPSysModifier_SaveBinary(self, &stream);
+    WriteBytes(&stream, &self->m_fInitialRotSpeed, 4);
+    WriteBytes(&stream, &self->m_fInitialRotSpeedVar, 4);
+    WriteBytes(&stream, &self->m_fInitialRotAngle, 4);
+    WriteBytes(&stream, &self->m_fInitialRotAngleVar, 4);
+    WriteByte(&stream, self->m_bRandomRotSpeedSign);
+    WriteByte(&stream, self->m_bRandomInitialAxis);
+    NiPoint3_SaveBinary((Record*)&self->unk40, (LocalStream*)&stream);
 }
 }   // namespace ns_NiPSysRotationModifier_SaveBinary
 

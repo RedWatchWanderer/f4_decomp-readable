@@ -203,10 +203,12 @@ void AbsorbEffect::ModifyOnStart()
 
 // @f4 0x140c4cad0
 namespace ns_AbsorbEffect_ModifyOnFinish {
+class AbsorbEffect;
+class Actor;
 
 void ValueModifierEffect_ModifyOnFinish(void* self, void* a, void* b, float c);
 
-void AbsorbEffect_ModifyOnFinish(void* self, void* a, void* b, float c)
+void AbsorbEffect_ModifyOnFinish(AbsorbEffect* self, Actor* a, Actor* b, float c)
 {
     ValueModifierEffect_ModifyOnFinish(self, a, b, c);
     ValueModifierEffect_ModifyOnFinish(self, b, a, -c);

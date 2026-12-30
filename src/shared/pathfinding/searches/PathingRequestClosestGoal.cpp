@@ -205,11 +205,11 @@ public:
 void PathingRequest_Read();
 void BSPathingStream_Trait_Read_BSPathingLocation(BSPathingStreamRead*, void*);
 
-void PathingRequestClosestGoal_Read(PathingRequestClosestGoal* apThis, BSPathingStreamRead* apArg1)
+void PathingRequestClosestGoal_Read(PathingRequestClosestGoal* apThis, BSPathingStreamRead& apArg1)
 {
 	PathingRequest_Read();
-	BSPathingStream_Trait_Read_BSPathingLocation(apArg1, &apThis->k140);
-	apArg1->V4(&apThis->k158);
+	BSPathingStream_Trait_Read_BSPathingLocation(&apArg1, &apThis->k140);
+	apArg1.V4(&apThis->k158);
 }
 }   // namespace ns_PathingRequestClosestGoal_Read
 

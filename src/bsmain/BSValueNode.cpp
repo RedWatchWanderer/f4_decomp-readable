@@ -66,15 +66,15 @@ public:
     void v18(); void v19(); void v20(); void v21(); void v22(); void v23(); void v24(); void v25();
 
     void CopyMembers(BSValueNode* clone, NiCloningProcess* process) throw();
-    BSValueNode* CreateClone(NiCloningProcess* process);
+    BSValueNode* CreateClone(NiCloningProcess& process);
 
     ValueData data;
 };
 
-BSValueNode* BSValueNode::CreateClone(NiCloningProcess* process)
+BSValueNode* BSValueNode::CreateClone(NiCloningProcess& process)
 {
     BSValueNode* clone = new BSValueNode();
-    CopyMembers(clone, process);
+    CopyMembers(clone, &process);
     return clone;
 }
 }   // namespace ns_BSValueNode_CreateClone
@@ -289,7 +289,7 @@ public:
     virtual void v27();
     virtual void v28();
     virtual void v29();
-    virtual void BSValueNode_SaveBinary(NiStream* stream);
+    virtual void BSValueNode_SaveBinary(NiStream& stream);
 
     void NiNode_SaveBinary(NiStream* stream);
 
@@ -299,13 +299,13 @@ public:
     uint32_t value;                 // 0x144
 };
 
-void BSValueNode::BSValueNode_SaveBinary(NiStream* stream)
+void BSValueNode::BSValueNode_SaveBinary(NiStream& stream)
 {
-    NiNode_SaveBinary(stream);
+    NiNode_SaveBinary(&stream);
     uint32_t local = value;
-    NiBinaryStream* out = stream->m_pkOstr;
+    NiBinaryStream* out = stream.m_pkOstr;
     out->m_uiAbsoluteCurrentPos += out->Write(&local, 4);
-    out = stream->m_pkOstr;
+    out = stream.m_pkOstr;
     out->m_uiAbsoluteCurrentPos += out->Write(&flag, 1);
 }
 }   // namespace ns_BSValueNode_SaveBinary

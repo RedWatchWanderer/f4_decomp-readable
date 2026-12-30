@@ -370,7 +370,7 @@ struct BSPathingLOSGridMap
 	uint32_t fSightRadius;
 	BSSpinLock lock;
 
-	void BSPathingLOSGridMap_CopyTo(BSPathingLOSGridMap* dst);
+	void BSPathingLOSGridMap_CopyTo(BSPathingLOSGridMap& dst);
 };
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -403,12 +403,12 @@ static bool IsEmpty(const Entry* cur, const Entry* end)
 	return cur < end && cur->next == 0;
 }
 
-void BSPathingLOSGridMap::BSPathingLOSGridMap_CopyTo(BSPathingLOSGridMap* dst)
+void BSPathingLOSGridMap::BSPathingLOSGridMap_CopyTo(BSPathingLOSGridMap& dst)
 {
 	LockGuard_BSPathingLOSGridMap_CopyTo guard(&lock);
 	Entry* data = NavMeshToLOSGridMap_pTable;
 	SourceRef ref;
-	ref.target = dst;
+	ref.target = &dst;
 	Entry* last = 0;
 	EntryRange range(data, NavMeshToLOSGridMap_uiSize);
 	if (data) {
@@ -424,10 +424,10 @@ void BSPathingLOSGridMap::BSPathingLOSGridMap_CopyTo(BSPathingLOSGridMap* dst)
 		while (IsEmpty(range.cur, range.end))
 			++range.cur;
 	}
-	dst->fPercentSeen = fPercentSeen;
-	BSPathingLocation_operator_assign(&dst->Center, &Center);
-	dst->fRadius = fRadius;
-	dst->fSightRadius = fSightRadius;
+	dst.fPercentSeen = fPercentSeen;
+	BSPathingLocation_operator_assign(&dst.Center, &Center);
+	dst.fRadius = fRadius;
+	dst.fSightRadius = fSightRadius;
 	guard.Release();
 }
 }   // namespace ns_BSPathingLOSGridMap_CopyTo
@@ -737,7 +737,7 @@ struct AddToCollectionFunctor
 class BSNavmeshInfo;
 struct BSPathingLOSGrid
 {
-    void CopyTo(BSPathingLOSGrid* target);
+    void CopyTo(BSPathingLOSGrid& target);
 
     Item** begin() { Item** p = 0; if (size) p = items; return p; }
     Item** end() { Item** p = 0; if (size) p = items + size; return p; }
@@ -751,14 +751,14 @@ struct BSPathingLOSGrid
     BSNavmeshInfo* pNavMeshInfo;          // 20
 };
 
-void BSPathingLOSGrid::CopyTo(BSPathingLOSGrid* target)
+void BSPathingLOSGrid::CopyTo(BSPathingLOSGrid& target)
 {
-    AddToCollectionFunctor add = { target };
+    AddToCollectionFunctor add = { &target };
     for (Item** it = begin(), **last = end(); it != last; ++it) {
         if (add.BSPathingLOSGridMap_lambda_cf1976af_operator_call(*it) != kContinue)
             break;
     }
-    target->pNavMeshInfo = pNavMeshInfo;
+    target.pNavMeshInfo = pNavMeshInfo;
 }
 }   // namespace ns_BSPathingLOSGrid_CopyTo
 
@@ -775,7 +775,7 @@ struct BSPathingLOSGrid {
     uint32_t LOSGridCells_iSize;
 };
 
-extern "C" bool BSPathingLOSGrid_IsLocationSeen(BSPathingLOSGrid* self, void* arg)
+extern "C" bool BSPathingLOSGrid_IsLocationSeen(const BSPathingLOSGrid* self, void* arg)
 {
     void* result = nullptr;
     bool b;
@@ -848,15 +848,15 @@ extern EntryResolver* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstan
 void BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetSize(BSTArrayHeapAllocator* allocator, uint32_t count);
 void BSPathingStream_Trait_BSPathingLOSGridCell_Read(BSPathingStreamRead* source, Entry* entry);
 
-void BSPathingLOSGrid_Read(BSPathingLOSGrid* list, BSPathingStreamRead* source)
+void BSPathingLOSGrid_Read(BSPathingLOSGrid* list, BSPathingStreamRead& source)
 {
     uint32_t count;
-    source->GetEntryCount(&count);
+    source.GetEntryCount(&count);
     BSTArray_BSPathingLOSGridCell_BSTArrayHeapAllocator_SetSize(&list->allocator, count);
     for (uint32_t i = 0; i < count; ++i)
-        BSPathingStream_Trait_BSPathingLOSGridCell_Read(source, static_cast<Entry*>(list->allocator.data) + i);
+        BSPathingStream_Trait_BSPathingLOSGridCell_Read(&source, static_cast<Entry*>(list->allocator.data) + i);
     count = 0;
-    source->GetSelectedCount(&count);
+    source.GetSelectedCount(&count);
     if (count != 0)
         list->pNavMeshInfo = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->Resolve(count);
     else
@@ -1113,22 +1113,22 @@ struct BSPathingLOSGridCell
     uint32_t iNavMeshGridCellIndex;
 };
 
-void BSPathingLOSGridCell_Write(BSPathingLOSGridCell* source, BSPathingStreamWrite* writer)
+void BSPathingLOSGridCell_Write(const BSPathingLOSGridCell* source, BSPathingStreamWrite& writer)
 {
-    writer->unk50(source->bAllSeen);
+    writer.unk50(source->bAllSeen);
 
     uint32_t count = source->SeenTriangleList_iSize;
-    writer->unk20(count);
+    writer.unk20(count);
 
     for (uint32_t i = 0; i < count; ++i)
-        writer->unk48(source->SeenTriangleList_pBuffer[i]);
+        writer.unk48(source->SeenTriangleList_pBuffer[i]);
 
     uint32_t extra = 0;
     if (source->pNavMeshInfo != 0)
         extra = *source->pNavMeshInfo;
-    writer->DoWriteNumericID(extra);
+    writer.DoWriteNumericID(extra);
 
-    writer->unk20(source->iNavMeshGridCellIndex);
+    writer.unk20(source->iNavMeshGridCellIndex);
 }
 }   // namespace ns_BSPathingLOSGridCell_Write
 

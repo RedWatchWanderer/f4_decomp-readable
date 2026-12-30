@@ -9,6 +9,7 @@
 
 // @f4 0x141cc0340
 namespace ns_BSBlastNode_CreateClone {
+class BSBlastNode;
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, uint8_t flag);
 extern "C" void BSRangeNode_ctor(void* self);
@@ -17,7 +18,7 @@ extern "C" void* BSBlastNode_vftable;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-extern "C" void* BSBlastNode_CreateClone(void* self, void* arg)
+extern "C" void* BSBlastNode_CreateClone(BSBlastNode* self, void* arg)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

@@ -1317,6 +1317,7 @@ void BGSSynchronizedAnimationInstance::PrintDebugText(IDebugText &arText) const 
 
 // @f4 0x14080d310
 namespace ns_BGSSynchronizedAnimationInstance_LoadGame {
+class BGSLoadGameBuffer;
 
 struct RefHandle
 {
@@ -1422,7 +1423,7 @@ struct ExtraArray
 class BGSSynchronizedAnimationInstance
 {
 public:
-    void BGSSynchronizedAnimationInstance_LoadGame(void* a_stream);
+    void BGSSynchronizedAnimationInstance_LoadGame(BGSLoadGameBuffer* a_stream);
 
     bool BGSSynchronizedAnimationInstance_AddCharacter(const RefHandle& a_ref, const BSFixedString& a_name);
     void BGSSynchronizedAnimationInstance_AddCharactersToScene();
@@ -1449,7 +1450,7 @@ public:
     uint32_t loadedCount;
 };
 
-void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_LoadGame(void* a_stream)
+void BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance_LoadGame(BGSLoadGameBuffer* a_stream)
 {
     BGSLoadGameBuffer_LoadDataEndian(a_stream, &fSceneLocalTimeOffset, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(a_stream, &loadedCount, 4, 4);

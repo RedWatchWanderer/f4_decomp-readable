@@ -568,6 +568,7 @@ bool hkgpMesh::setPlane(const hkVector4f& a, const hkVector4f& b, const hkVector
 
 // @f4 0x141947e20
 namespace ns_hkgpMesh_setPlane_hkgpMeshBase {
+class hkgpMesh;
 struct hkVector4f {
     uint64_t unk00;
     uint64_t unk08;
@@ -591,7 +592,7 @@ struct Triangle {
 
 void hkgpMesh_setPlane(void* context, hkVector4f* a, hkVector4f* b, hkVector4f* c, void* extra, bool flag);
 
-void hkgpMesh_setPlane_hkgpMeshBase(void* context, const Triangle* holder, void* extra, bool flag)
+void hkgpMesh_setPlane_hkgpMeshBase(hkgpMesh* context, const Triangle* holder, void* extra, bool flag)
 {
     hkgpMesh_setPlane(context, &holder->first->payload, &holder->second->payload, &holder->third->payload, extra, flag);
 }
@@ -1486,11 +1487,11 @@ struct hkgpMesh
 {
     uint8_t pad0[0x80];
     hkgpConvexHull* m_convexHull; // +0x80
-    void* getConvexHull();
+    hkgpConvexHull* getConvexHull();
 };
 
 
-void* hkgpMesh::getConvexHull()
+hkgpConvexHull* hkgpMesh::getConvexHull()
 {
     return m_convexHull;
 }
@@ -2328,6 +2329,7 @@ hkSimdFloat32 hkgpMesh::tetrahedronVolume6(hkgpMeshBase::Edge edge)
 
 // @f4 0x14194ec30
 namespace ns_hkgpMesh_createTriangle {
+class hkgpMesh;
 struct Payload;
 
 struct Vertex {
@@ -2358,7 +2360,7 @@ struct Triangle {
 Triangle* hkgpAbstractMeshDefinitions_List_allocate_hkgpMeshBase_Triangle_BaseVertex_hkgpMesh_2(void* owner);
 void hkgpMesh_setPlane(void*,Payload*,Payload*,Payload*,void*,bool);
 
-Triangle* hkgpMesh_createTriangle(void* owner, Vertex* a, Vertex* b, Vertex* c)
+Triangle* hkgpMesh_createTriangle(hkgpMesh* owner, Vertex* a, Vertex* b, Vertex* c)
 {
     Triangle* node = hkgpAbstractMeshDefinitions_List_allocate_hkgpMeshBase_Triangle_BaseVertex_hkgpMesh_2((uint8_t*)owner + 0x28);
     node->unk50 = -1;
@@ -2962,6 +2964,7 @@ void hkgpMesh::reportInvalidEdgeWinding()
 
 // @f4 0x141951460
 namespace ns_hkgpMesh_hasValidTopology {
+class hkgpMesh;
 struct StringBuilder
 {
     uint64_t unk00;
@@ -13343,6 +13346,7 @@ void call(hkArrayBase* a, hkMemoryAllocator& alloc, int n) {
 
 // @f4 0x1419656f0
 namespace ns_IConvexOverlapImpl_ShapeInterface_unpackCache {
+class hkcdVertex;
 struct __declspec(align(16)) Temp {
     uint32_t v[4];
 };
@@ -13356,7 +13360,7 @@ struct Sink {
 };
 
 void IConvexOverlapImpl_ShapeInterface_unpackCache(void *, void *, Sink *first, Sink *second,
-                   int *flagA, void *pA, int *flagB, void *pB)
+                   int *flagA, hkcdVertex* pA, int *flagB, hkcdVertex* pB)
 {
     Temp t = g_vectorfConstants_29_m128_f32_0;
     *flagA = 1;

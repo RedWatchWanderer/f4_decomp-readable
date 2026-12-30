@@ -39,12 +39,12 @@ struct hkbBoneIndexArray
 };
 
 
-void hkbKeyframeBonesModifier_collectBindables(hkbKeyframeBonesModifier* apArg1, hkbBindableCollector* apArg2)
+void hkbKeyframeBonesModifier_collectBindables(hkbKeyframeBonesModifier* apArg1, hkbBindableCollector& apArg2)
 {
-    apArg2->collectBindable(apArg1);
+    apArg2.collectBindable(apArg1);
     if (apArg1->m_keyframedBonesList != 0)
     {
-        apArg1->m_keyframedBonesList->collectBindables(apArg2);
+        apArg1->m_keyframedBonesList->collectBindables(&apArg2);
     }
 }
 }   // namespace ns_hkbKeyframeBonesModifier_collectBindables

@@ -68,6 +68,7 @@ CombatViewControllerGlance::CombatViewControllerGlance(CombatController* control
 
 // @f4 0x1409bc5e0
 namespace ns_CombatViewControllerGlance_SaveGame {
+class BGSSaveGameBuffer;
 // addr: 0x1409bc5e0
 // src: reasoned; PC_PDB_2019 0x1409bc5e0 (CombatViewControllerGlance::SaveGame, param apSaveGameBuffer)
 
@@ -111,7 +112,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 void BGSSaveGameBuffer_SaveFormID_TESForm(void* apSaveGameBuffer, const TESObjectREFR* apForm, uint32_t auiFlags);
 void AITimer_SaveGame(const AITimer* apTimer, void* apSaveGameBuffer);
 
-void CombatViewControllerGlance_SaveGame(const CombatViewControllerGlance* apThis, void* apSaveGameBuffer) {
+void CombatViewControllerGlance_SaveGame(const CombatViewControllerGlance* apThis, BGSSaveGameBuffer* apSaveGameBuffer) {
     CombatViewController_SaveGame(apThis, apSaveGameBuffer);
     {
         BSPointerHandle hRef = apThis->hRef;

@@ -304,7 +304,7 @@ extern const char str_You_must_specify_unique_bone_indices_for_2[];  // "You mus
 // Requires the base generator to be valid, all four bone indices to be set
 // (directly or through the variable binding set) and the first three to be
 // distinct when they are set directly.
-bool hkbPoseMatchingGenerator_isValid(hkbPoseMatchingGenerator* self, const hkbCharacter* character, hkStringPtr& errorString)
+bool hkbPoseMatchingGenerator_isValid(const hkbPoseMatchingGenerator* self, const hkbCharacter* character, hkStringPtr& errorString)
 {
     if (!self->hkbBlenderGenerator::isValid(character, errorString))
         return false;

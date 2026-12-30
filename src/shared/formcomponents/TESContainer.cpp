@@ -685,11 +685,11 @@ struct ContainerObject
 
 struct TESContainer
 {
-    int8_t TESContainer_Compare(const ContainerObject* a, const ContainerObject* b) const;
+    int8_t TESContainer_Compare(ContainerObject* a, ContainerObject* b) const;
 };
 
 // Orders two inventory entries: armour, then weapons and ammunition, then the rest by form type.
-int8_t TESContainer::TESContainer_Compare(const ContainerObject* a, const ContainerObject* b) const
+int8_t TESContainer::TESContainer_Compare(ContainerObject* a, ContainerObject* b) const
 {
     if (!a || !b)
         return 0;

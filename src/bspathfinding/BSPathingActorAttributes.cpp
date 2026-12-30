@@ -34,7 +34,7 @@ public:
 };
 
 struct BSPathingActorAttributes {
-    void BSPathingActorAttributes_Write(BSPathingStreamWrite* stream);
+    void BSPathingActorAttributes_Write(BSPathingStreamWrite& stream);
 
     float fRadius;
     float fHeight;
@@ -46,20 +46,20 @@ struct BSPathingActorAttributes {
 };
 
 // Writes the record to the stream.
-void BSPathingActorAttributes::BSPathingActorAttributes_Write(BSPathingStreamWrite* stream) {
-    stream->WriteFloat(fRadius);
-    stream->WriteFloat(fHeight);
-    stream->WriteFloat(fFloatHeight);
-    stream->WriteUInt32(uiData);
-    stream->WriteBool(ucTraversalFlags);
+void BSPathingActorAttributes::BSPathingActorAttributes_Write(BSPathingStreamWrite& stream) {
+    stream.WriteFloat(fRadius);
+    stream.WriteFloat(fHeight);
+    stream.WriteFloat(fFloatHeight);
+    stream.WriteUInt32(uiData);
+    stream.WriteBool(ucTraversalFlags);
     if (attachment) {
         uint32_t type = attachment->GetType();
-        stream->WriteUInt32(type);
-        attachment->Save(stream);
+        stream.WriteUInt32(type);
+        attachment->Save(&stream);
     } else {
-        stream->WriteUInt32(0);
+        stream.WriteUInt32(0);
     }
-    stream->EndBlock(0);
+    stream.EndBlock(0);
 }
 
 // @f4 0x1425621c0

@@ -1320,7 +1320,7 @@ void BSScript_ICachedErrorMessage_ctor(__int64);
 void BSScript_ICachedErrorMessage_dtor(__int64);
 void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(__int64, __int64, int);
 
-void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int64 value, __int64 value2, __int64 value3, __int64 obj2)
+void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int64 value, unsigned __int64 value2, __int64 value3, __int64 obj2)
 {
     struct Locals {
         __int64 first;
@@ -1730,6 +1730,8 @@ HitFilter* GameScript_HitFilter_ctor(HitFilter* result)
 
 // @f4 0x1412ec830
 namespace ns_GameScript_HitFilter_PassesFilter {
+class BGSProjectile;
+class TESObjectREFR;
 struct HitFilter
 {
     void* source;
@@ -1852,20 +1854,20 @@ struct HitFilter {
     bool enabled;
 };
 extern bool GameScript_WriteFormIDToSave(BSStorage*, unsigned);
-bool GameScript_HitFilter_Save(const HitFilter* action, SaveContext** context, BSStorage* stream) {
-    if (!(*context)->writeReference(context, stream, action->reference) ||
-        !GameScript_WriteFormIDToSave(stream, action->firstID) || !GameScript_WriteFormIDToSave(stream, action->secondID))
+bool GameScript_HitFilter_Save(const HitFilter* action, SaveContext** context, BSStorage& stream) {
+    if (!(*context)->writeReference(context, &stream, action->reference) ||
+        !GameScript_WriteFormIDToSave(&stream, action->firstID) || !GameScript_WriteFormIDToSave(&stream, action->secondID))
         return false;
     unsigned char value = static_cast<unsigned char>(action->mode);
-    if (stream->put(value)) return false;
+    if (stream.put(value)) return false;
     value = static_cast<unsigned char>(action->direction);
-    if (stream->put(value)) return false;
+    if (stream.put(value)) return false;
     value = static_cast<unsigned char>(action->kind);
-    if (stream->put(value)) return false;
+    if (stream.put(value)) return false;
     value = static_cast<unsigned char>(action->state);
-    if (stream->put(value)) return false;
+    if (stream.put(value)) return false;
     value = action->enabled != 0;
-    if (stream->put(value)) return false;
+    if (stream.put(value)) return false;
     return true;
 }
 }   // namespace ns_GameScript_HitFilter_Save
@@ -2350,16 +2352,16 @@ public:
 
 int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_HitFilterSet_SaveEmpty(BSStorage* object)
+bool GameScript_HitFilterSet_SaveEmpty(BSStorage& object)
 {
     int value = 0;
-    if (object->UseStreamBuffer == 0 || object->upStreamBuffer == 0)
-        return object->Write(4, &value) == 0;
+    if (object.UseStreamBuffer == 0 || object.upStreamBuffer == 0)
+        return object.Write(4, &value) == 0;
 
-    int result = BSStorage_PrepareStreamBuffer(object, 4);
+    int result = BSStorage_PrepareStreamBuffer(&object, 4);
     if (result == 0)
     {
-        WriteBuffer* buffer = object->upStreamBuffer;
+        WriteBuffer* buffer = object.upStreamBuffer;
         *buffer->writePointer = value;
         ++buffer->writePointer;
     }
@@ -2808,10 +2810,10 @@ struct MagicEffectApplyFilterSet
 {
     uint8_t unk00[8];
     EntryArray entries;
-    void AddFilter(void* key, TESForm* source, bool flag);
+    void AddFilter(void* key, const TESForm* source, bool flag);
 };
 
-void MagicEffectApplyFilterSet::AddFilter(void* key, TESForm* source, bool flag)
+void MagicEffectApplyFilterSet::AddFilter(void* key, const TESForm* source, bool flag)
 {
     uint32_t id = source ? source->iFormID : 0;
     Entry value;
@@ -2976,16 +2978,16 @@ public:
 
 int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_MagicEffectApplyFilterSet_SaveEmpty(BSStorage* object)
+bool GameScript_MagicEffectApplyFilterSet_SaveEmpty(BSStorage& object)
 {
     int value = 0;
-    if (object->UseStreamBuffer == 0 || object->upStreamBuffer == 0)
-        return object->Write(4, &value) == 0;
+    if (object.UseStreamBuffer == 0 || object.upStreamBuffer == 0)
+        return object.Write(4, &value) == 0;
 
-    int result = BSStorage_PrepareStreamBuffer(object, 4);
+    int result = BSStorage_PrepareStreamBuffer(&object, 4);
     if (result == 0)
     {
-        WriteBuffer* buffer = object->upStreamBuffer;
+        WriteBuffer* buffer = object.upStreamBuffer;
         *buffer->writePointer = value;
         ++buffer->writePointer;
     }
@@ -3006,7 +3008,7 @@ struct MagicEffectApplyFilterSet {
 };
 struct Kept_int { volatile int v; };
 
-int GameScript_MagicEffectApplyFilterSet_ForceReleaseObject(MagicEffectApplyFilterSet* self, __int64 key)
+int GameScript_MagicEffectApplyFilterSet_ForceReleaseObject(MagicEffectApplyFilterSet* self, unsigned __int64 key)
 {
     unsigned int count = self->count;
     unsigned int flags = 0;
@@ -3191,6 +3193,7 @@ void OutputEventRegistrationToLog(char const* apLinePrefix, char const* apEventT
 
 // @f4 0x1412ee540
 namespace ns_GameScript_Internal_HitRegistrationList_AddRegistration {
+class TESForm;
 struct Object
 {
     uint8_t unknown000[8];
@@ -3211,7 +3214,7 @@ struct ArgList
 
 void GameScript_AddToMapAndCall_HitFilterSet(void* object, void* context, ArgList* args);
 
-void GameScript_Internal_HitRegistrationList_AddRegistration(Object* object, void* context, void* first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth)
+void GameScript_Internal_HitRegistrationList_AddRegistration(Object* object, void* context, void* first, const TESForm* second, const TESForm* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth)
 {
     ArgList args;
     args.unknown000 = &first;
@@ -3228,11 +3231,12 @@ void GameScript_Internal_HitRegistrationList_AddRegistration(Object* object, voi
 
 // @f4 0x1412ee5b0
 namespace ns_GameScript_Internal_HitRegistrationList_RemoveRegistration {
+class TESForm;
 struct HitRegistrationList
 {
     uint8_t unknown000[8];
     uint8_t unknown008;
-    void RemoveRegistration(void* context, void* first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth);
+    void RemoveRegistration(void* context, void* first, const TESForm* second, const TESForm* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth);
 };
 
 struct ArgList
@@ -3249,7 +3253,7 @@ struct ArgList
 
 void GameScript_GetFromMapCallAndClear_HitFilterSet(void* object, void* context, ArgList* args);
 
-void HitRegistrationList::RemoveRegistration(void* context, void* first, void* second, void* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth)
+void HitRegistrationList::RemoveRegistration(void* context, void* first, const TESForm* second, const TESForm* third, void* fourth, void* fifth, void* sixth, void* seventh, void* eighth)
 {
     ArgList args;
     args.unknown000 = &first;
@@ -4077,11 +4081,12 @@ extern "C" int BGSGameScriptCombatEventHandler_lambda_e7abf569_operator_call(BGS
 
 // @f4 0x1412ef3e0
 namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_AddRegistration {
+class TESForm;
 struct MagicEffectApplyRegistrationList
 {
     uint8_t unknown000[8];
     uint8_t unknown008;
-    void AddRegistration(void* context, void* first, void* second, void* third);
+    void AddRegistration(void* context, void* first, const TESForm* second, void* third);
 };
 
 struct ArgList
@@ -4093,7 +4098,7 @@ struct ArgList
 
 extern "C" void GameScript_AddToMapAndCall_MagicEffectApplyFilterSet(void* object, void* context, ArgList* args);
 
-void MagicEffectApplyRegistrationList::AddRegistration(void* context, void* first, void* second, void* third)
+void MagicEffectApplyRegistrationList::AddRegistration(void* context, void* first, const TESForm* second, void* third)
 {
     ArgList args;
     args.unknown000 = &first;
@@ -4139,6 +4144,7 @@ void MagicEffectApplyRegistrationList::RemoveRegistration(const FixedString& nam
 
 // @f4 0x1412ef460
 namespace ns_GameScript_Internal_MagicEffectApplyRegistrationList_HandleEvent {
+class EffectSetting;
 struct GameScript_Internal_MagicEffectApplyRegistrationList_HandleEvent_Arguments {
     void* fourth;
     void** fifth;
@@ -4851,25 +4857,25 @@ struct Local {
     void* unk08;
 };
 
-extern "C" bool GameScript_Internal_RadiationDamageRegistrationList_Save(RadiationDamageRegistrationList* self, void* aSaveLoadInterface, void* a3, BSStorage* arStorage)
+extern "C" bool GameScript_Internal_RadiationDamageRegistrationList_Save(RadiationDamageRegistrationList* self, void* aSaveLoadInterface, void* a3, BSStorage& arStorage)
 {
     uint32_t* pbase = &self->unk10;
     uint32_t diff = self->unk14 - pbase[2];
     Local local;
-    local.unk00 = arStorage;
+    local.unk00 = &arStorage;
     local.unk08 = aSaveLoadInterface;
     int result;
-    if (arStorage->UseStreamBuffer != 0 && arStorage->upStreamBuffer != nullptr) {
-        result = BSStorage_PrepareStreamBuffer(arStorage, 4);
+    if (arStorage.UseStreamBuffer != 0 && arStorage.upStreamBuffer != nullptr) {
+        result = BSStorage_PrepareStreamBuffer(&arStorage, 4);
         if (result == 0) {
-            void* p = arStorage->upStreamBuffer;
+            void* p = arStorage.upStreamBuffer;
             *reinterpret_cast<uint32_t*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x10)) = diff;
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x10) =
                 reinterpret_cast<uint8_t*>(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x10)) + 4;
         }
     } else {
-        void** vtbl = *reinterpret_cast<void***>(arStorage);
-        result = reinterpret_cast<int(*)(BSStorage*, int, uint32_t*)>(vtbl[5])(arStorage, 4, &diff);
+        void** vtbl = *reinterpret_cast<void***>(&arStorage);
+        result = reinterpret_cast<int(*)(BSStorage*, int, uint32_t*)>(vtbl[5])(&arStorage, 4, &diff);
     }
     bool ok = (result == 0);
     if (ok) {

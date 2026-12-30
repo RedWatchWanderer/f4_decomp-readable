@@ -143,12 +143,12 @@ struct hkbBoneIndexArray
 };
 
 
-void hkbPinBonesGenerator_collectBindables(hkbPinBonesGenerator* apArg1, hkbBindableCollector* apArg2)
+void hkbPinBonesGenerator_collectBindables(hkbPinBonesGenerator* apArg1, hkbBindableCollector& apArg2)
 {
-    apArg2->collectBindable(apArg1);
+    apArg2.collectBindable(apArg1);
     if (apArg1->m_boneIndices != 0)
     {
-        apArg1->m_boneIndices->collectBindables(apArg2);
+        apArg1->m_boneIndices->collectBindables(&apArg2);
     }
 }
 }   // namespace ns_hkbPinBonesGenerator_collectBindables
@@ -273,7 +273,7 @@ struct hkbCharacter
 class hkbGenerator;
 struct hkbPinBonesGenerator
 {
-    void updateSync(hkbContext* context);
+    void updateSync(const hkbContext& context);
     uint8_t pad0[0x78];
     hkbGeneratorSyncInfo* m_syncInfo; // +0x78
     uint8_t pad80[0x10];
@@ -311,12 +311,12 @@ void* hkbGeneratorSyncInfo_ctor(void*);
 extern "C" __declspec(dllimport) Object4* __stdcall TlsGetValue(int);
 
 // src: PC_PDB_2019 0x141f52990
-void hkbPinBonesGenerator::updateSync(hkbContext* context)
+void hkbPinBonesGenerator::updateSync(const hkbContext& context)
 {
-    void* value = context->m_rootBehavior;
-    if (context->m_rootBehavior == 0)
+    void* value = context.m_rootBehavior;
+    if (context.m_rootBehavior == 0)
     {
-        value = context->m_character->m_behaviorGraph;
+        value = context.m_character->m_behaviorGraph;
     }
     if (this->m_syncInfo == 0)
     {

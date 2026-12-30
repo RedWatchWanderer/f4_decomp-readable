@@ -237,10 +237,11 @@ NiQuaternion NiRotKey::GenInterpDefault(float fTime, NiRotKey* pkKeys, KeyType e
 
 // @f4 0x141c2e420
 namespace ns_NiRotKeyautoloader_ctor {
+struct NiRotKeyautoloader;
 extern int NiRotKeyautoloaderresult;
 int NiRotKey_RegisterLoader(void*);
 
-void* NiRotKeyautoloader_ctor(void* apArg1)
+void* NiRotKeyautoloader_ctor(NiRotKeyautoloader* apArg1)
 {
     NiRotKeyautoloaderresult = NiRotKey_RegisterLoader(apArg1);
     return apArg1;

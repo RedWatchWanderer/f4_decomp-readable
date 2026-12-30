@@ -26,16 +26,16 @@ struct NiSphere {
     char unknown000[0xc];
     uint32_t m_fRadius;
 
-    void NiSphere_LoadBinary(NiStream* file);
+    void NiSphere_LoadBinary(NiStream& file);
 };
 
 void NiPoint3_LoadBinary(NiSphere* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiSphere::NiSphere_LoadBinary(NiStream* file)
+void NiSphere::NiSphere_LoadBinary(NiStream& file)
 {
-    NiPoint3_LoadBinary(this, file);
-    NiBinaryStream* s = file->m_pkIstr;
+    NiPoint3_LoadBinary(this, &file);
+    NiBinaryStream* s = file.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_fRadius, 4);
 }
 }   // namespace ns_NiSphere_LoadBinary
@@ -65,16 +65,16 @@ struct NiSphere {
     char unknown000[0xc];
     uint32_t m_fRadius;
 
-    void NiSphere_SaveBinary(NiStream* file);
+    void NiSphere_SaveBinary(NiStream& file);
 };
 
 void NiPoint3_SaveBinary(NiSphere* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiSphere::NiSphere_SaveBinary(NiStream* file)
+void NiSphere::NiSphere_SaveBinary(NiStream& file)
 {
-    NiPoint3_SaveBinary(this, file);
-    NiBinaryStream* s = file->m_pkOstr;
+    NiPoint3_SaveBinary(this, &file);
+    NiBinaryStream* s = file.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_fRadius, 4);
 }
 }   // namespace ns_NiSphere_SaveBinary

@@ -580,14 +580,14 @@ struct NiLookAtInterpolator {
     NiObject* lookAt;   // +0x20
 };
 
-void NiLookAtInterpolator_ProcessClone(NiLookAtInterpolator* self, NiCloningProcess* cloning)
+void NiLookAtInterpolator_ProcessClone(NiLookAtInterpolator* self, NiCloningProcess& cloning)
 {
-    NiObject_ProcessClone((NiObject*)self, cloning);
+    NiObject_ProcessClone((NiObject*)self, &cloning);
     NiObject* clone = 0;
-    cloning->cloneMap.Lookup((NiObject*)self, clone);
+    cloning.cloneMap.Lookup((NiObject*)self, clone);
     NiLookAtInterpolator* dest = (NiLookAtInterpolator*)clone;
     NiObject* lookAtClone;
-    bool cloned = cloning->cloneMap.Lookup(self->lookAt, lookAtClone);
+    bool cloned = cloning.cloneMap.Lookup(self->lookAt, lookAtClone);
     dest->lookAt = cloned ? lookAtClone : self->lookAt;
 }
 }   // namespace ns_NiLookAtInterpolator_ProcessClone
@@ -986,6 +986,7 @@ long long NiLookAtInterpolator::GetRollInterpolator()
 
 // @f4 0x141c3f620
 namespace ns_NiLookAtInterpolator_GetScaleInterpolator {
+class NiInterpolator;
 struct NiLookAtInterpolator {
     long long unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48;
     long long unk50, unk58;

@@ -110,13 +110,13 @@ hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* apArg2, unsigned c
 namespace ns_hkOArchive_write8 {
 class hkOArchive : public hkReferencedObject {
 public:
-    void write8u(uint8_t u);
+    void write8u(signed char u);
     hkRefPtr<hkStreamWriter> m_writer;   // 10
     bool m_byteSwap;                     // 18
 };
 
 // src: PC_PDB_2019 0x1417c5920
-void hkOArchive::write8u(uint8_t u) {
+void hkOArchive::write8u(signed char u) {
     m_writer->write(&u, 1);
 }
 }   // namespace ns_hkOArchive_write8
@@ -140,10 +140,10 @@ class hkOArchive
 public:
     void writeArrayGeneric(void const *, int, int);
 public:
-    void write16(uint16_t value);
+    void write16(short value);
 };
 
-void hkOArchive::write16(uint16_t value)
+void hkOArchive::write16(short value)
 {
     writeArrayGeneric(&value, 2, 1);
 }
@@ -194,10 +194,10 @@ class hkOArchive
 public:
     void writeArrayGeneric(void const * data, int count, int size);
 public:
-    void write32u(int value);
+    void write32u(unsigned int value);
 };
 
-void hkOArchive::write32u(int value)
+void hkOArchive::write32u(unsigned int value)
 {
     writeArrayGeneric(&value, 4, 1);
 }
@@ -213,7 +213,7 @@ public:
     void writeArrayGeneric(void const* data, int count, int elementSize);
 };
 
-void hkOArchive_write64(void* object, void const* value)
+void hkOArchive_write64(hkOArchive* object, void const* value)
 {
     ((hkOArchive*)object)->writeArrayGeneric(&value, 8, 1);
 }
@@ -229,7 +229,7 @@ public:
     void writeArrayGeneric(void const* data, int count, int elementSize);
 };
 
-void hkOArchive_write64u(void* object, void const* value)
+void hkOArchive_write64u(hkOArchive* object, void const* value)
 {
     ((hkOArchive*)object)->writeArrayGeneric(&value, 8, 1);
 }

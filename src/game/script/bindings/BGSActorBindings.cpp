@@ -6291,7 +6291,7 @@ struct Actor
 };
 
 
-void GameScript_BindActorToScript_mem_Actor_AllowBleedoutDialogue_Actor_AllowBleedoutDialogue(void* apArg1, void* apArg2, Actor* apArg3, unsigned char apArg4)
+void GameScript_BindActorToScript_mem_Actor_AllowBleedoutDialogue_Actor_AllowBleedoutDialogue(void* apArg1, void* apArg2, Actor* apArg3, bool apArg4)
 {
     if (apArg4 != 0)
     {
@@ -6304,11 +6304,12 @@ void GameScript_BindActorToScript_mem_Actor_AllowBleedoutDialogue_Actor_AllowBle
 
 // @f4 0x141390ec0
 namespace ns_GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_CanFlyHere(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_CanFlyHere(apArg3, apArg2, apArg3);
 }
@@ -6316,11 +6317,12 @@ void GameScript_BindActorToScript_mem_Actor_CanFlyHere_Actor_CanFlyHere(void* ap
 
 // @f4 0x141390ed0
 namespace ns_GameScript_BindActorToScript_mem_Actor_Dismount_Actor_Dismount {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_InitiateDismountPackage(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_Dismount_Actor_Dismount(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_Dismount_Actor_Dismount(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_InitiateDismountPackage(apArg3, apArg2, apArg3);
 }
@@ -6394,11 +6396,12 @@ void EnableAI(BSScript::IVirtualMachine*, unsigned int, Actor* apActor, bool abE
 
 // @f4 0x141390f40
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetBribeAmount_Actor_GetBribeAmount {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_CalculateBribeAmount(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_GetBribeAmount_Actor_GetBribeAmount(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_GetBribeAmount_Actor_GetBribeAmount(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_CalculateBribeAmount(apArg3, apArg2, apArg3);
 }
@@ -6406,11 +6409,12 @@ void GameScript_BindActorToScript_mem_Actor_GetBribeAmount_Actor_GetBribeAmount(
 
 // @f4 0x141390f50
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetCrimeFaction_Actor_GetCrimeFaction {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_GetCrimeTrackingFaction(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_GetCrimeFaction_Actor_GetCrimeFaction(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_GetCrimeFaction_Actor_GetCrimeFaction(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_GetCrimeTrackingFaction(apArg3, apArg2, apArg3);
 }
@@ -6470,11 +6474,12 @@ unsigned GameScript_BindActorToScript_mem_Actor_GetFlyingState_Actor_GetFlyingSt
 
 // @f4 0x141390fc0
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetGoldAmount_Actor_GetGoldAmount {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void TESObjectREFR_GetGoldAmount(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_GetGoldAmount_Actor_GetGoldAmount(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_GetGoldAmount_Actor_GetGoldAmount(void* apArg1, void* apArg2, Actor* apArg3)
 {
     TESObjectREFR_GetGoldAmount(apArg3, apArg2, apArg3);
 }
@@ -6487,7 +6492,7 @@ struct Actor;
 
 uint16_t Actor_GetLevel(const Actor* actor);
 
-uint32_t GameScript_BindActorToScript_mem_Actor_GetLevel_Actor_GetLevel(ScriptVM* virtualMachine, uint32_t stackId, const Actor* actor)
+uint32_t GameScript_BindActorToScript_mem_Actor_GetLevel_Actor_GetLevel(ScriptVM* virtualMachine, uint32_t stackId, Actor* actor)
 {
     return Actor_GetLevel(actor);
 }
@@ -6495,11 +6500,12 @@ uint32_t GameScript_BindActorToScript_mem_Actor_GetLevel_Actor_GetLevel(ScriptVM
 
 // @f4 0x141390ff0
 namespace ns_GameScript_BindActorToScript_mem_Actor_GetLightLevel_Actor_GetLightLevel {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_CalculateNormalizedLightLevel(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_GetLightLevel_Actor_GetLightLevel(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_GetLightLevel_Actor_GetLightLevel(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_CalculateNormalizedLightLevel(apArg3, apArg2, apArg3);
 }
@@ -6553,11 +6559,12 @@ bool IsAIEnabled(BSScript::IVirtualMachine*, unsigned int, Actor* apActor)
 
 // @f4 0x141391050
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_GetAlert(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_GetAlert(apArg3, apArg2, apArg3);
 }
@@ -6565,11 +6572,12 @@ void GameScript_BindActorToScript_mem_Actor_IsAlerted_Actor_IsAlerted(void* apAr
 
 // @f4 0x141391060
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingTarget {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_IsArrestingActor(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingTarget(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingTarget(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_IsArrestingActor(apArg3, apArg2, apArg3);
 }
@@ -6577,11 +6585,12 @@ void GameScript_BindActorToScript_mem_Actor_IsArrestingTarget_Actor_IsArrestingT
 
 // @f4 0x141391070
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsBeingRidden_Actor_IsBeingRidden {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_IsBeingRidden(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsBeingRidden_Actor_IsBeingRidden(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_IsBeingRidden_Actor_IsBeingRidden(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_IsBeingRidden(apArg3, apArg2, apArg3);
 }
@@ -6607,11 +6616,12 @@ bool IsBeingRiddenBy(BSScript::IVirtualMachine*, unsigned int, Actor* apActor, A
 
 // @f4 0x1413910a0
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsBribed_Actor_IsBribed {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_GetBribedbyPlayer(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsBribed_Actor_IsBribed(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_IsBribed_Actor_IsBribed(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_GetBribedbyPlayer(apArg3, apArg2, apArg3);
 }
@@ -6734,11 +6744,12 @@ unsigned char GameScript_BindActorToScript_mem_Actor_IsCommandedActor_Actor_IsCo
 
 // @f4 0x1413910f0
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_GetCommandState(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_IsDoingFavor_Actor_IsDoingFavor(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_GetCommandState(apArg3, apArg2, apArg3);
 }
@@ -6783,11 +6794,12 @@ bool GameScript_BindActorToScript_mem_Actor_IsFlying_Actor_IsFlying(void* apArg1
 
 // @f4 0x141391140
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsGhost_Actor_IsGhost {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_GetGhost(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsGhost_Actor_IsGhost(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_IsGhost_Actor_IsGhost(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_GetGhost(apArg3, apArg2, apArg3);
 }
@@ -7132,11 +7144,12 @@ bool GameScript_BindActorToScript_mem_Actor_IsInIronSights_Actor_IsInIronSights(
 
 // @f4 0x1413911f0
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsInKillMove_Actor_IsInKillMove {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_InKillMove(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsInKillMove_Actor_IsInKillMove(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_IsInKillMove_Actor_IsInKillMove(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_InKillMove(apArg3, apArg2, apArg3);
 }
@@ -7158,11 +7171,12 @@ unsigned GameScript_BindActorToScript_mem_Actor_IsInScene_Actor_IsInScene(void*,
 
 // @f4 0x141391220
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimidated {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_GetIntimidatedbyPlayer(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimidated(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimidated(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_GetIntimidatedbyPlayer(apArg3, apArg2, apArg3);
 }
@@ -7170,11 +7184,12 @@ void GameScript_BindActorToScript_mem_Actor_IsIntimidated_Actor_IsIntimidated(vo
 
 // @f4 0x141391230
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_IsOnMount(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_IsOnMount(apArg3, apArg2, apArg3);
 }
@@ -7182,11 +7197,12 @@ void GameScript_BindActorToScript_mem_Actor_IsOnMount_Actor_IsOnMount(void* apAr
 
 // @f4 0x141391240
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsOverEncumbered_Actor_IsOverEncumbered {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_IsOverEncumbered(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsOverEncumbered_Actor_IsOverEncumbered(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_IsOverEncumbered_Actor_IsOverEncumbered(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_IsOverEncumbered(apArg3, apArg2, apArg3);
 }
@@ -7208,11 +7224,12 @@ unsigned GameScript_BindActorToScript_mem_Actor_IsPlayerTeammate_Actor_IsPlayerT
 
 // @f4 0x141391270
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsRunning_Actor_IsRunning {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_IsRunning(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsRunning_Actor_IsRunning(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_IsRunning_Actor_IsRunning(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_IsRunning(apArg3, apArg2, apArg3);
 }
@@ -7220,9 +7237,11 @@ void GameScript_BindActorToScript_mem_Actor_IsRunning_Actor_IsRunning(void* apAr
 
 // @f4 0x141391280
 namespace ns_GameScript_BindActorToScript_mem_Actor_IsSeatOccupied_Actor_IsSeatOccupied {
+class Actor;
+class BGSKeyword;
 void Actor_IsSeatOccupied(void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_IsSeatOccupied_Actor_IsSeatOccupied(void*, void*, void* object, void* value)
+void GameScript_BindActorToScript_mem_Actor_IsSeatOccupied_Actor_IsSeatOccupied(void*, void*, Actor* object, BGSKeyword* value)
 {
     Actor_IsSeatOccupied(object, value);
 }
@@ -7244,7 +7263,7 @@ bool ActorState_DoGetMoveModeBits(const ActorState* state, unsigned int mode);
 bool PowerArmor_QActorInPowerArmor(const Actor* actor);
 bool Actor_IsOnMount(const Actor* actor);
 
-bool GameScript_BindActorToScript_mem_Actor_IsSneaking_Actor_IsSneaking(void*, void*, const Actor* actor)
+bool GameScript_BindActorToScript_mem_Actor_IsSneaking_Actor_IsSneaking(void*, void*, Actor* actor)
 {
     if ((actor->moveFlags & 0x3800u) != 0x800u)
         goto fail;
@@ -7419,11 +7438,12 @@ void RemoveFromFaction(BSScript::IVirtualMachine*, unsigned int, Actor* apActor,
 
 // @f4 0x1413913c0
 namespace ns_GameScript_BindActorToScript_mem_Actor_ResetHealthAndLimbs_Actor_ResetHealthAndLimbs {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_RestoreFullHealthAndConditions(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_ResetHealthAndLimbs_Actor_ResetHealthAndLimbs(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_ResetHealthAndLimbs_Actor_ResetHealthAndLimbs(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_RestoreFullHealthAndConditions(apArg3, apArg2, apArg3);
 }
@@ -7459,9 +7479,10 @@ void GameScript_BindActorToScript_mem_Actor_SetAttackActorOnSight_Actor_SetAttac
 
 // @f4 0x141391410
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetBribed_Actor_SetBribed {
+class Actor;
 void Actor_SetBribedbyPlayer(void*, bool);
 
-void GameScript_BindActorToScript_mem_Actor_SetBribed_Actor_SetBribed(void*, void*, void* object, bool value)
+void GameScript_BindActorToScript_mem_Actor_SetBribed_Actor_SetBribed(void*, void*, Actor* object, bool value)
 {
     Actor_SetBribedbyPlayer(object, value);
 }
@@ -7469,9 +7490,10 @@ void GameScript_BindActorToScript_mem_Actor_SetBribed_Actor_SetBribed(void*, voi
 
 // @f4 0x141391430
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetCanDoCommand_Actor_SetCanDoCommand {
+class Actor;
 void Actor_SetCanDoFavor(void*, bool);
 
-void GameScript_BindActorToScript_mem_Actor_SetCanDoCommand_Actor_SetCanDoCommand(void*, void*, void* object, bool value)
+void GameScript_BindActorToScript_mem_Actor_SetCanDoCommand_Actor_SetCanDoCommand(void*, void*, Actor* object, bool value)
 {
     Actor_SetCanDoFavor(object, value);
 }
@@ -7479,9 +7501,11 @@ void GameScript_BindActorToScript_mem_Actor_SetCanDoCommand_Actor_SetCanDoComman
 
 // @f4 0x141391450
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetCombatStyle_Actor_SetCombatStyle {
+class Actor;
+class TESCombatStyle;
 void Actor_SetCombatStyle(void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_SetCombatStyle_Actor_SetCombatStyle(void*, void*, void* object, void* value)
+void GameScript_BindActorToScript_mem_Actor_SetCombatStyle_Actor_SetCombatStyle(void*, void*, Actor* object, TESCombatStyle* value)
 {
     Actor_SetCombatStyle(object, value);
 }
@@ -7562,9 +7586,10 @@ void SetHasChargenSkeleton(BSScript::IVirtualMachine*, unsigned int, Actor* apAc
 
 // @f4 0x1413914f0
 namespace ns_GameScript_BindActorToScript_mem_Actor_SetIntimidated_Actor_SetIntimidated {
+class Actor;
 void Actor_SetIntimidatedbyPlayer(void*, bool);
 
-void GameScript_BindActorToScript_mem_Actor_SetIntimidated_Actor_SetIntimidated(void*, void*, void* object, bool value)
+void GameScript_BindActorToScript_mem_Actor_SetIntimidated_Actor_SetIntimidated(void*, void*, Actor* object, bool value)
 {
     Actor_SetIntimidatedbyPlayer(object, value);
 }
@@ -7626,11 +7651,12 @@ void SetPlayerTeammate(BSScript::IVirtualMachine*, unsigned int, Actor* apActor,
 
 // @f4 0x141391570
 namespace ns_GameScript_BindActorToScript_mem_Actor_WillIntimidateSucceed_Actor_WillIntimidateSucceed {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_CalculateIntimidateSuccess(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_WillIntimidateSucceed_Actor_WillIntimidateSucceed(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_WillIntimidateSucceed_Actor_WillIntimidateSucceed(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_CalculateIntimidateSuccess(apArg3, apArg2, apArg3);
 }
@@ -7638,11 +7664,12 @@ void GameScript_BindActorToScript_mem_Actor_WillIntimidateSucceed_Actor_WillInti
 
 // @f4 0x141391580
 namespace ns_GameScript_BindActorToScript_mem_Actor_DogDropItems_Actor_DogDropItems {
+class Actor;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void Actor_DropDogItems(void*, void*, void*);
 
-void GameScript_BindActorToScript_mem_Actor_DogDropItems_Actor_DogDropItems(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActorToScript_mem_Actor_DogDropItems_Actor_DogDropItems(void* apArg1, void* apArg2, Actor* apArg3)
 {
     Actor_DropDogItems(apArg3, apArg2, apArg3);
 }

@@ -127,11 +127,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementHandlerAgentStorePlannerOutput's vtable); the function's name is not known. Keeps the registry it is given at +0x60 and
 // asks it (its second virtual function) for the interface IMovementQueryDesiredDeltas_TypeString, stored at +0x20.
-void MovementHandlerAgentStorePlannerOutput_RegisterWithController(MovementHandlerAgentStorePlannerOutput* object, IMovementControllerRegisterInterface* registry)
+void MovementHandlerAgentStorePlannerOutput_RegisterWithController(MovementHandlerAgentStorePlannerOutput* object, IMovementControllerRegisterInterface& registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x60) = registry;
-    registry->Find(&IMovementQueryDesiredDeltas_TypeString, bytes + 0x20);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x60) = &registry;
+    registry.Find(&IMovementQueryDesiredDeltas_TypeString, bytes + 0x20);
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_RegisterWithController
 
@@ -344,6 +344,7 @@ float MovementHandlerAgentStorePlannerOutput_GetDesiredMovementSpeed(Obj* self) 
 
 // @f4 0x142550c80
 namespace ns_MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle {
+class MovementHandlerAgentStorePlannerOutput;
 struct MovementHandlerAgentStorePlannerOutput_GetDesiredMovementAngle_Sub {
     void* vtable;
 };
@@ -419,15 +420,15 @@ struct MovementHandlerAgentStorePlannerOutput {
     float State_Angle_z;
 };
 
-void MovementHandlerAgentStorePlannerOutput_SaveGame(MovementHandlerAgentStorePlannerOutput* self, BSPathingStreamWrite* writer)
+void MovementHandlerAgentStorePlannerOutput_SaveGame(const MovementHandlerAgentStorePlannerOutput* self, BSPathingStreamWrite& writer)
 {
-    writer->WriteFloat(self->State_Translation_EulerAngles_x);
-    writer->WriteFloat(self->State_Translation_EulerAngles_y);
-    writer->WriteFloat(self->State_Translation_EulerAngles_z);
-    writer->WriteFloat(self->State_Translation_fSpeed);
-    writer->WriteFloat(self->State_Angle_x);
-    writer->WriteFloat(self->State_Angle_y);
-    writer->WriteFloat(self->State_Angle_z);
+    writer.WriteFloat(self->State_Translation_EulerAngles_x);
+    writer.WriteFloat(self->State_Translation_EulerAngles_y);
+    writer.WriteFloat(self->State_Translation_EulerAngles_z);
+    writer.WriteFloat(self->State_Translation_fSpeed);
+    writer.WriteFloat(self->State_Angle_x);
+    writer.WriteFloat(self->State_Angle_y);
+    writer.WriteFloat(self->State_Angle_z);
 }
 }   // namespace ns_MovementHandlerAgentStorePlannerOutput_SaveGame
 

@@ -302,18 +302,18 @@ void NiQuaternion_operator_mul_assign(NiQuaternion* rotation, const NiQuaternion
 // src: reasoned name (samples a pose relative to the start; the real name is not known yet).
 // Samples the source at the time and at 0; makes the sampled pose relative to the start pose (offset taken off,
 // rotation combined with the normalised inverse start rotation). Fails when either sample fails.
-bool AnimationSystemUtils_SumAnimationDataToTime(P_FE10Source* source, float time, NiPoint3* point, NiQuaternion* rotation)
+bool AnimationSystemUtils_SumAnimationDataToTime(P_FE10Source* source, float time, NiPoint3& point, NiQuaternion& rotation)
 {
     NiPoint3 startPoint(NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
     NiQuaternion startRotation = NiQuaternion_IDENTITY;
-    if (GetAnimationDataAtTime(source, time, point, rotation) && GetAnimationDataAtTime(source, 0.0f, &startPoint, &startRotation)) {
+    if (GetAnimationDataAtTime(source, time, &point, &rotation) && GetAnimationDataAtTime(source, 0.0f, &startPoint, &startRotation)) {
         NiQuaternion_FastNormalize(&startRotation);
         NiQuaternion normalised;
         startRotation = *NiQuaternion_UnitInverse(&normalised, &startRotation);
-        point->x -= startPoint.x;
-        point->y -= startPoint.y;
-        point->z -= startPoint.z;
-        NiQuaternion_operator_mul_assign(rotation, &startRotation);
+        point.x -= startPoint.x;
+        point.y -= startPoint.y;
+        point.z -= startPoint.z;
+        NiQuaternion_operator_mul_assign(&rotation, &startRotation);
         return true;
     }
     return false;
@@ -1148,11 +1148,11 @@ NamedLookupEntry* NiObjectNET_GetExtraData(NameTable* table, LookupKey* key);  /
 
 // src: reasoned name (the second parameter is unused). Copies the name found for the key into the result; false when
 // there is none.
-bool AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(NameTable* table, void* unused, BSFixedString* result)
+bool AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(NameTable* table, void* unused, BSFixedString& result)
 {
     NamedLookupEntry* entry = NiObjectNET_GetExtraData(table, &BSBehaviorGraphExtraData_TagS);
     if (entry) {
-        BSFixedString_operator_assign(result, &entry->name);
+        BSFixedString_operator_assign(&result, &entry->name);
         return true;
     }
     return false;

@@ -61,6 +61,7 @@ extern "C" void BGSLoadGameBuffer_Load(void* self, void* dst)
 
 // @f4 0x140d06a60
 namespace ns_BGSLoadGameBuffer_Load_uint {
+class BGSSaveLoadFile;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct Scope
@@ -81,10 +82,10 @@ struct BGSLoadGameBuffer
     uint64_t pad18;
     uint32_t iBufferSize;
 
-    void BGSLoadGameBuffer_Load_uint(void* dst, uint32_t n);
+    void BGSLoadGameBuffer_Load_uint(BGSSaveLoadFile* dst, uint32_t n);
 };
 
-void BGSLoadGameBuffer::BGSLoadGameBuffer_Load_uint(void* dst, uint32_t n)
+void BGSLoadGameBuffer::BGSLoadGameBuffer_Load_uint(BGSSaveLoadFile* dst, uint32_t n)
 {
     Scope scope(0x58);
     iBufferSize = n;
@@ -192,6 +193,7 @@ bool Reader_BGSLoadGameBuffer_LoadFormID::BGSLoadGameBuffer_LoadFormID(uint32_t*
 
 // @f4 0x140d06d40
 namespace ns_BGSLoadGameBuffer_LoadStringA_BSFixedString {
+class BGSLoadGameBuffer;
 class BSFixedString
 {
 public:
@@ -200,7 +202,7 @@ public:
 
 extern "C" void BGSLoadGameBuffer_LoadStringA_char(void* object, char* buffer);
 
-void BGSLoadGameBuffer_LoadStringA_BSFixedString(void* object, BSFixedString* result)
+void BGSLoadGameBuffer_LoadStringA_BSFixedString(BGSLoadGameBuffer* object, BSFixedString* result)
 {
     char buffer[0x3f0];
     BGSLoadGameBuffer_LoadStringA_char(object, buffer);
@@ -210,6 +212,7 @@ void BGSLoadGameBuffer_LoadStringA_BSFixedString(void* object, BSFixedString* re
 
 // @f4 0x140d06d80
 namespace ns_BGSLoadGameBuffer_LoadStringA_BSFixedStringCS {
+class BGSLoadGameBuffer;
 // The parsed description the reader fills.  src: reasoned name
 struct ParsedDescription {
     char bytes[0x3F0];
@@ -222,7 +225,7 @@ extern "C" void BGSLoadGameBuffer_LoadStringA_char(void* source, ParsedDescripti
 extern "C" void BSFixedStringCS_operator_shl(void* target, ParsedDescription* description);
 
 // Reads the description and applies it to the target.  src: reasoned name
-void BGSLoadGameBuffer_LoadStringA_BSFixedStringCS(void* source, void* target)
+void BGSLoadGameBuffer_LoadStringA_BSFixedStringCS(BGSLoadGameBuffer* source, void* target)
 {
     ParsedDescription description;
     BGSLoadGameBuffer_LoadStringA_char(source, &description);

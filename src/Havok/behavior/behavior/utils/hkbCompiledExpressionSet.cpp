@@ -929,6 +929,7 @@ bool hkbCompiledExpressionSet::getNextFunctionOperatorToken(const hkStringBuf &e
 
 // @f4 0x141a656f0
 namespace ns_hkbCompiledExpressionSet_isNextCharacterOperand {
+class hkbCompiledExpressionSet;
 extern void* OPERATORS_2;
 extern "C" void* hkString_strStr(void* context, uint8_t* bytes);
 
@@ -938,13 +939,13 @@ struct hkStringBuf
     uint32_t m_string_m_size;
 };
 
-bool hkbCompiledExpressionSet_isNextCharacterOperand(void* self, const hkStringBuf* data, int32_t index)
+bool hkbCompiledExpressionSet_isNextCharacterOperand(hkbCompiledExpressionSet* self, const hkStringBuf& data, int32_t index)
 {
-    int32_t limit = (int32_t)data->m_string_m_size - 2;
+    int32_t limit = (int32_t)data.m_string_m_size - 2;
     if (index > limit)
         return false;
 
-    uint8_t ch = data->m_string_m_data[index];
+    uint8_t ch = data.m_string_m_data[index];
     uint8_t bytes[2];
     bytes[1] = 0;
     bytes[0] = ch;

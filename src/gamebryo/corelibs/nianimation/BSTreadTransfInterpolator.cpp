@@ -200,19 +200,19 @@ public:
     uint64_t unk28;
     NiFloatData* target;
 
-    void SaveBinary(NiStream* stream);
+    void SaveBinary(NiStream& stream);
 };
 
-void BSTreadTransfInterpolator::SaveBinary(NiStream* stream)
+void BSTreadTransfInterpolator::SaveBinary(NiStream& stream)
 {
-    NiKeyBasedInterpolator_SaveBinary(this, stream);
-    WriteBytes(stream, &itemCount, 4);
+    NiKeyBasedInterpolator_SaveBinary(this, &stream);
+    WriteBytes(&stream, &itemCount, 4);
     for (uint32_t i = 0; i < itemCount; i++) {
-        NiStream_SaveFixedString(stream, &items[i].third);
-        NiQuatTransform_SaveBinary(&items[i].first, stream);
-        NiQuatTransform_SaveBinary(&items[i].second, stream);
+        NiStream_SaveFixedString(&stream, &items[i].third);
+        NiQuatTransform_SaveBinary(&items[i].first, &stream);
+        NiQuatTransform_SaveBinary(&items[i].second, &stream);
     }
-    stream->SaveRef(target);
+    stream.SaveRef(target);
 }
 }   // namespace ns_BSTreadTransfInterpolator_SaveBinary
 
@@ -472,6 +472,7 @@ uint32_t BSTreadTransfInterpolator::GetKeyContent(uint16_t channel) const
 
 // @f4 0x141c4a340
 namespace ns_BSTreadTransfInterpolator_GetKeyArray {
+class NiAnimationKey;
 // The key array of a channel: the data's for channel 0, the only one; null otherwise.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 

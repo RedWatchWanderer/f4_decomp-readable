@@ -161,17 +161,17 @@ struct Record {
 
 void NiRotKey_SaveBinary(NiStream* loader, Record* record);
 
-void NiTCBRotKey_SaveToStream(NiStream* loader, Record* records, uint32_t count)
+void NiTCBRotKey_SaveToStream(NiStream& loader, Record* records, uint32_t count)
 {
     for (uint32_t i = 0; i < count; i++)
     {
         Record* record = &records[i];
-        NiRotKey_SaveBinary(loader, record);
-        NiBinaryStream* stream = loader->m_pkOstr;
+        NiRotKey_SaveBinary(&loader, record);
+        NiBinaryStream* stream = loader.m_pkOstr;
         stream->m_uiAbsoluteCurrentPos += stream->Read(&record->first, 4);
-        stream = loader->m_pkOstr;
+        stream = loader.m_pkOstr;
         stream->m_uiAbsoluteCurrentPos += stream->Read(&record->second, 4);
-        stream = loader->m_pkOstr;
+        stream = loader.m_pkOstr;
         stream->m_uiAbsoluteCurrentPos += stream->Read(&record->third, 4);
     }
 }
@@ -280,6 +280,7 @@ void NiTCBRotKey_Copy(NiAnimationKey* target, const NiAnimationKey* source)
 
 // @f4 0x141c54580
 namespace ns_NiTCBRotKey_DeleteArray {
+class NiAnimationKey;
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 

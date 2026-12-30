@@ -2540,7 +2540,7 @@ struct EncodeParams {
     uint8_t unk610[0xC0];
 };
 
-extern "C" EncodeParams* DirectX_D3DX_BC6H_EncodeParams_ctor(EncodeParams* self, void* a, uint8_t b)
+extern "C" EncodeParams* DirectX_D3DX_BC6H_EncodeParams_ctor(EncodeParams* self, void* a, bool b)
 {
     self->fBestErr = 3.402823466e38f;
     self->bSigned = b;

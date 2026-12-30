@@ -160,7 +160,7 @@ public:
 
 // src: RTTI (slot 44 of BSMultiBoundSphere's vtable) and a reasoned name. True unless the sphere lies entirely behind
 // one of the active frustum planes.
-bool WithinFrustum(BSMultiBoundSphere* sphere, const NiFrustumPlanes& frustum)
+bool WithinFrustum(const BSMultiBoundSphere* sphere, const NiFrustumPlanes& frustum)
 {
     NiPoint3 center = sphere->center;
     float radius = sphere->radius;
@@ -205,7 +205,7 @@ public:
 
 // src: RTTI (slot 45 of BSMultiBoundSphere's vtable) and a reasoned name. True when the whole sphere lies in front of
 // every active frustum plane.
-bool CompletelyWithinFrustum(BSMultiBoundSphere* sphere, const NiFrustumPlanes& frustum)
+bool CompletelyWithinFrustum(const BSMultiBoundSphere* sphere, const NiFrustumPlanes& frustum)
 {
     NiPoint3 center = sphere->center;
     float radius = sphere->radius;
@@ -239,11 +239,11 @@ struct Sphere {
     float radius;
 };
 
-bool BSMultiBoundSphere_GetPointWithin(Sphere* sphere, NiPoint3* point)
+bool BSMultiBoundSphere_GetPointWithin(Sphere* sphere, const NiPoint3& point)
 {
-    float dx = point->x - sphere->center_x;
-    float dy = point->y - sphere->center_y;
-    float dz = point->z - sphere->center_z;
+    float dx = point.x - sphere->center_x;
+    float dy = point.y - sphere->center_y;
+    float dz = point.z - sphere->center_z;
 
     float distance_squared = dx * dx + dy * dy + dz * dz;
     float distance = sqrtf(distance_squared);

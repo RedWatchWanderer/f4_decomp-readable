@@ -26,6 +26,8 @@ int hkMath_min2_int_int_hknpExternMeshShape(int apArg1, int apArg2)
 
 // @f4 0x141e25480
 namespace ns_hknpExternMeshShape_ctor_hknpExternMeshShapeData {
+class hknpExternMeshShapeGeometry;
+struct hknpExternMeshShapeData;
 struct hknpExternMeshShape;
 
 struct hknpExternMeshShape

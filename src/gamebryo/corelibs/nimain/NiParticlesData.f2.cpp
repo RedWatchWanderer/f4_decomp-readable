@@ -102,99 +102,99 @@ static inline void StreamReadArray(NiStream* stream, T* data, uint32_t count)
     s->absolutePos += s->DoRead(data, count * sizeof(T));
 }
 
-void NiParticlesData_LoadBinary(NiGeometryData* self, NiStream* stream)
+void NiParticlesData_LoadBinary(NiGeometryData* self, NiStream& stream)
 {
-    NiObject_LoadBinary(self, stream);
+    NiObject_LoadBinary(self, &stream);
     uint32_t linkID;
-    StreamRead(stream, &linkID, 4);
-    NiStream_GetGroupFromID(stream, linkID);
-    StreamRead(stream, &self->vertexCount, 2);
+    StreamRead(&stream, &linkID, 4);
+    NiStream_GetGroupFromID(&stream, linkID);
+    StreamRead(&stream, &self->vertexCount, 2);
     uint8_t flagA;
-    StreamRead(stream, &flagA, 1);
-    StreamRead(stream, &flagA, 1);
+    StreamRead(&stream, &flagA, 1);
+    StreamRead(&stream, &flagA, 1);
     uint8_t flagB;
-    StreamRead(stream, &flagB, 1);
+    StreamRead(&stream, &flagB, 1);
     self->vertices = (NiPoint3*)NiMalloc_uint64(self->vertexCount * sizeof(NiPoint3));
     memset(self->vertices, 0, self->vertexCount * sizeof(NiPoint3));
     uint16_t texSetCount;
-    StreamRead(stream, &texSetCount, 2);
+    StreamRead(&stream, &texSetCount, 2);
     uint32_t extraFlags;
-    StreamRead(stream, &extraFlags, 4);
-    StreamRead(stream, &flagB, 1);
-    NiBound_LoadBinary(&self->bound, stream);
+    StreamRead(&stream, &extraFlags, 4);
+    StreamRead(&stream, &flagB, 1);
+    NiBound_LoadBinary(&self->bound, &stream);
     uint8_t hasColors;
-    StreamRead(stream, &hasColors, 1);
+    StreamRead(&stream, &hasColors, 1);
     self->normals = (NiColorA*)NiMalloc_uint64(self->vertexCount * sizeof(NiColorA));
-    StreamRead(stream, &texSetCount, 2);
-    NiStream_ReadLinkID(stream);
+    StreamRead(&stream, &texSetCount, 2);
+    NiStream_ReadLinkID(&stream);
     self->TextureA_Ptr = (float*)NiMalloc_uint64(self->vertexCount * sizeof(float));
     uint8_t hasWeights;
-    StreamRead(stream, &hasWeights, 1);
-    if (hasWeights && stream->version < 0x13) {
-        StreamReadArray(stream, self->TextureA_Ptr, self->vertexCount);
+    StreamRead(&stream, &hasWeights, 1);
+    if (hasWeights && stream.version < 0x13) {
+        StreamReadArray(&stream, self->TextureA_Ptr, self->vertexCount);
     } else {
         for (uint16_t i = 0; i < self->vertexCount; ++i) self->TextureA_Ptr[i] = 1.0f;
     }
-    StreamRead(stream, &self->m_usDirtyFlags, 2);
+    StreamRead(&stream, &self->m_usDirtyFlags, 2);
     uint8_t hasUnk50;
-    StreamRead(stream, &hasUnk50, 1);
+    StreamRead(&stream, &hasUnk50, 1);
     self->unk50 = (float*)NiMalloc_uint64(self->vertexCount * sizeof(float));
     for (uint16_t i = 0; i < self->vertexCount; ++i) self->unk50[i] = 1.0f;
     {
     if (self->keepFlags) {
         uint8_t flagD;
-        StreamRead(stream, &flagD, 1);
+        StreamRead(&stream, &flagD, 1);
         self->colors = new NiColorA[self->vertexCount];
         if (flagD) {
-            for (uint32_t i = 0; i < self->vertexCount; ++i) NiQuaternion_LoadBinary(&self->colors[i], stream);
+            for (uint32_t i = 0; i < self->vertexCount; ++i) NiQuaternion_LoadBinary(&self->colors[i], &stream);
         } else {
             for (uint32_t i = 0; i < self->vertexCount; ++i) self->colors[i] = NiQuaternion_IDENTITY;
         }
     } else {
         uint8_t flagD;
-        StreamRead(stream, &flagD, 1);
+        StreamRead(&stream, &flagD, 1);
         if (flagD) {
             self->colors = new NiColorA[self->vertexCount];
-            if (stream->version < 0x13) {
-                for (uint16_t i = 0; i < self->vertexCount; ++i) NiQuaternion_LoadBinary(&self->colors[i], stream);
+            if (stream.version < 0x13) {
+                for (uint16_t i = 0; i < self->vertexCount; ++i) NiQuaternion_LoadBinary(&self->colors[i], &stream);
             }
         }
     }
     }
     {
     uint8_t hasUnk58;
-    StreamRead(stream, &hasUnk58, 1);
+    StreamRead(&stream, &hasUnk58, 1);
     if (hasUnk58) {
         self->unk58 = (float*)NiMalloc_uint64(self->vertexCount * sizeof(float));
-        if (stream->version < 0x13) {
-            for (uint16_t i = 0; i < self->vertexCount; ++i) StreamRead(stream, &self->unk58[i], 4);
+        if (stream.version < 0x13) {
+            for (uint16_t i = 0; i < self->vertexCount; ++i) StreamRead(&stream, &self->unk58[i], 4);
         }
     }
     }
     uint8_t hasTexSets;
-    StreamRead(stream, &hasTexSets, 1);
+    StreamRead(&stream, &hasTexSets, 1);
     if (hasTexSets) {
         self->texSets = new NiAdditionalGeometryData[self->vertexCount];
-        if (stream->version < 0x13) {
-            for (uint16_t i = 0; i < self->vertexCount; ++i) NiPoint3_LoadBinary(&self->texSets[i], stream);
+        if (stream.version < 0x13) {
+            for (uint16_t i = 0; i < self->vertexCount; ++i) NiPoint3_LoadBinary(&self->texSets[i], &stream);
         }
     }
     uint8_t hasUnk70;
-    StreamRead(stream, &hasUnk70, 1);
+    StreamRead(&stream, &hasUnk70, 1);
     if (hasUnk70) {
         self->unk70 = (uint8_t*)NiMalloc_uint64(self->vertexCount);
         memset(self->unk70, 0, self->vertexCount);
     }
-    StreamRead(stream, &self->extraCount, 4);
+    StreamRead(&stream, &self->extraCount, 4);
     if (self->extraCount) {
         self->extra = (NiColorA*)NiMalloc_uint64(self->extraCount * sizeof(NiColorA));
-        for (uint16_t i = 0; i < self->extraCount; ++i) NiColorA_LoadBinary(&self->extra[i], stream);
+        for (uint16_t i = 0; i < self->extraCount; ++i) NiColorA_LoadBinary(&self->extra[i], &stream);
     }
-    StreamRead(stream, &self->unk7c, 4);
-    StreamRead(stream, &self->flags, 2);
-    StreamRead(stream, &self->unk80, 4);
-    StreamRead(stream, &self->unk84, 4);
-    StreamRead(stream, &self->unk88, 4);
+    StreamRead(&stream, &self->unk7c, 4);
+    StreamRead(&stream, &self->flags, 2);
+    StreamRead(&stream, &self->unk80, 4);
+    StreamRead(&stream, &self->unk84, 4);
+    StreamRead(&stream, &self->unk88, 4);
     if ((self->flags & 0x100) && self->unk84 == self->unk88) self->flags &= 0xfeff;
 }
 

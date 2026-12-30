@@ -4727,7 +4727,7 @@ namespace ns_Scaleform_GFx_InputEventsQueue_AddCharTyped {
 extern "C" void Scaleform_GFx_InputEventsQueue_AddKeyEvent(void* self, int a, unsigned char b, int c,
                               unsigned char d, unsigned char e, unsigned char f);
 
-void Scaleform_GFx_InputEventsQueue_AddCharTyped(void* self, int value, unsigned char flag)
+void Scaleform_GFx_InputEventsQueue_AddCharTyped(void* self, unsigned long value, unsigned char flag)
 {
     Scaleform_GFx_InputEventsQueue_AddKeyEvent(self, 0, 0, value, 1, 0x80, flag);
 }
@@ -7448,7 +7448,7 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void* Scaleform_GFx_MovieDataDef_ctor(void* mem, void* a, int32_t b, void* c, MemoryHeap* alloc, uint8_t flag, void* d);
 
 // Allocates a 0x48-byte object from the given allocator (or the default one) and constructs it.
-void* Scaleform_GFx_MovieDataDef_Create(void* a, int32_t b, void* c, MemoryHeap* alloc, uint8_t flag, void* d)
+void* Scaleform_GFx_MovieDataDef_Create(void* a, int32_t b, void* c, MemoryHeap* alloc, bool flag, void* d)
 {
     MemoryHeap* use = alloc ? alloc : Scaleform_Memory_pGlobalHeap;
     void* mem = use->Allocate(0x48, 0);
@@ -17352,7 +17352,7 @@ void MovieImpl::ResetFocusStates()
 namespace ns_Scaleform_GFx_MovieImpl_ResetInputFocus {
 void Scaleform_GFx_MovieImpl_SetFocusTo(void*, int, int, int);
 
-void Scaleform_GFx_MovieImpl_ResetInputFocus(void* apArg1, int apArg2)
+void Scaleform_GFx_MovieImpl_ResetInputFocus(void* apArg1, unsigned int apArg2)
 {
     Scaleform_GFx_MovieImpl_SetFocusTo(apArg1, 0, apArg2, 3);
 }

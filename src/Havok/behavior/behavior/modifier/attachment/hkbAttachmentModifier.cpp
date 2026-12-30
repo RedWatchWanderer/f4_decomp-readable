@@ -746,6 +746,9 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ecbc50
 namespace ns_hkbAttachmentModifier_sendEventToCharacter {
+class hkbAttachmentModifier;
+class hkbCharacter;
+class hkbSymbolIdMap;
 struct hkbEventProperty;
 
 class hkbEventPayload;
@@ -766,13 +769,13 @@ struct StackObj20
 
 void hkbContext_sendEventToCharacter(void*, void*, void*, void*);
 
-void hkbAttachmentModifier_sendEventToCharacter(void* apArg1, void* apArg2, hkbEventProperty* apArg3, void* apArg4, void* apArg5)
+void hkbAttachmentModifier_sendEventToCharacter(hkbAttachmentModifier* apArg1, void* apArg2, const hkbEventProperty& apArg3, hkbSymbolIdMap* apArg4, hkbCharacter* apArg5)
 {
     StackObj20 tmp;
-    if (apArg3->m_id != -1 && apArg5 != 0)
+    if (apArg3.m_id != -1 && apArg5 != 0)
     {
-        void* value = apArg3->m_payload;
-        tmp.m0 = apArg3->m_id;
+        void* value = apArg3.m_payload;
+        tmp.m0 = apArg3.m_id;
         tmp.m10 = 0;
         tmp.m8 = value;
         hkbContext_sendEventToCharacter(apArg2, &tmp, apArg5, apArg4);

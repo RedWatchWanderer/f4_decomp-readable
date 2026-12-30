@@ -437,6 +437,7 @@ bool CombatMagicCasterWard::CheckForHostileTarget(
 
 // @f4 0x141056350
 namespace ns_CombatMagicCasterRestore_NotifyStopCast {
+class CombatController;
 extern float AITimer_fTimer;  // the current game time, in seconds
 
 // src: reasoned layout: the caster's actor (slot 105 reports its state; 2 is the one restoring applies to)

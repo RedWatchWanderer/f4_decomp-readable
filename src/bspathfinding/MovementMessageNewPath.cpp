@@ -115,9 +115,9 @@ struct BSPathingStreamRead {
 
 // src: RTTI (slot 4 of MovementMessagePathEvent's vtable, shared by its path-complete, failed and cleared messages); the
 // function's name is not known. Hands the message's data (at +0x10) to the receiver's fourteenth virtual function.
-void MovementMessagePathEvent_Read(MovementMessagePathEvent* object, BSPathingStreamRead* receiver)
+void MovementMessagePathEvent_Read(MovementMessagePathEvent* object, BSPathingStreamRead& receiver)
 {
-    receiver->Receive(reinterpret_cast<char*>(object) + 0x10);
+    receiver.Receive(reinterpret_cast<char*>(object) + 0x10);
 }
 }   // namespace ns_MovementMessagePathEvent_Read
 
@@ -196,17 +196,17 @@ struct BSPathingStreamRead
 class MovementMessageNewPath
 {
 public:
-    void Read(BSPathingStreamRead* stream);
+    void Read(BSPathingStreamRead& stream);
 
     char pad[0x10];
     uint64_t first;     // 0x10
     uint64_t second;    // 0x18
 };
 
-void MovementMessageNewPath::Read(BSPathingStreamRead* stream)
+void MovementMessageNewPath::Read(BSPathingStreamRead& stream)
 {
-    stream->Serialize1(&first);
-    stream->Serialize2(&second);
+    stream.Serialize1(&first);
+    stream.Serialize2(&second);
 }
 }   // namespace ns_MovementMessageNewPath_Read
 

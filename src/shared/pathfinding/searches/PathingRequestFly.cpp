@@ -107,16 +107,16 @@ extern const unsigned char PathingRequestFly_vftable[];
 extern void PathingRequest_ctor_2(PathingRequestFly* dest, const PathingRequestFly* source);
 
 // PathingRequestFly copy constructor  // src: PDB 1.10.155
-PathingRequestFly* PathingRequestFly_ctor_2(PathingRequestFly* dest, const PathingRequestFly* source)
+PathingRequestFly* PathingRequestFly_ctor_2(PathingRequestFly* dest, const PathingRequestFly& source)
 {
-    PathingRequest_ctor_2(dest, source);
+    PathingRequest_ctor_2(dest, &source);
     dest->vftable = PathingRequestFly_vftable;
-    dest->hRef = source->hRef;
-    dest->pIdle = source->pIdle;
-    dest->fIdleTargetSpeed = source->fIdleTargetSpeed;
-    dest->fHeightOffsetMin = source->fHeightOffsetMin;
-    dest->fHeightOffsetMax = source->fHeightOffsetMax;
-    dest->bUseHeightOffset = source->bUseHeightOffset;
+    dest->hRef = source.hRef;
+    dest->pIdle = source.pIdle;
+    dest->fIdleTargetSpeed = source.fIdleTargetSpeed;
+    dest->fHeightOffsetMin = source.fHeightOffsetMin;
+    dest->fHeightOffsetMax = source.fHeightOffsetMax;
+    dest->bUseHeightOffset = source.bUseHeightOffset;
     return dest;
 }
 }   // namespace ns_PathingRequestFly_ctor_2
@@ -166,7 +166,7 @@ struct Arg1
 
 void BSPathingRequest_CopyTo();
 
-void PathingRequestFly_CopyTo(PathingRequestFly* apThis, Arg1* apArg1)
+void PathingRequestFly_CopyTo(const PathingRequestFly* apThis, Arg1* apArg1)
 {
 	apArg1->u140 = apThis->u140;
 	apArg1->u148 = apThis->u148;
@@ -247,15 +247,15 @@ inline TESObjectREFR* PathingFlyAsActor(TESForm* form)
 // src: RTTI .?AVPathingRequestFly@@, virtual function slot 4; the real name is not known yet.
 // Loads the fly request: the base request, the actor to fly (kept as a handle), the furniture form (type 0x51) and
 // four more values.
-void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead* stream)
+void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& stream)
 {
-    PathingRequest_Read(request, stream);
+    PathingRequest_Read(request, &stream);
     char* self = reinterpret_cast<char*>(request);
     bool hasActor = false;
-    stream->ReadBool(&hasActor);
+    stream.ReadBool(&hasActor);
     if (hasActor) {
         uint32_t formID;
-        stream->ReadFormID(&formID);
+        stream.ReadFormID(&formID);
         TESForm* form = TESForm_GetFormByNumericID(formID);
         TESObjectREFR* actor = NULL;
         if (form) {
@@ -272,10 +272,10 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead* str
         *reinterpret_cast<uint32_t*>(self + 0x140) = handle;
     }
     bool hasFurniture = false;
-    stream->ReadBool(&hasFurniture);
+    stream.ReadBool(&hasFurniture);
     if (hasFurniture) {
         uint32_t formID;
-        stream->ReadFormID(&formID);
+        stream.ReadFormID(&formID);
         TESForm* form = TESForm_GetFormByNumericID(formID);
         TESForm* furniture = NULL;
         if (form && reinterpret_cast<const uint8_t*>(form)[0x1A] == 0x51) {
@@ -283,10 +283,10 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead* str
         }
         *reinterpret_cast<TESForm**>(self + 0x148) = furniture;
     }
-    stream->Read4(self + 0x150);
-    stream->ReadBool(reinterpret_cast<bool*>(self + 0x15C));
-    stream->Read4(self + 0x154);
-    stream->Read4(self + 0x158);
+    stream.Read4(self + 0x150);
+    stream.ReadBool(reinterpret_cast<bool*>(self + 0x15C));
+    stream.Read4(self + 0x154);
+    stream.Read4(self + 0x158);
 }
 }   // namespace ns_PathingRequestFly_Read
 
@@ -737,10 +737,10 @@ class TESIdleForm;
 struct PathingRequestFly {
     char m_pad_0x0[0x148];
     TESIdleForm* pIdle;
-    void* QIdle();
+    const TESIdleForm* QIdle();
 };
 
-void* PathingRequestFly::QIdle() { return pIdle; }
+const TESIdleForm* PathingRequestFly::QIdle() { return pIdle; }
 }   // namespace ns_PathingRequestFly_QIdle
 
 // @f4 0x140792fa0

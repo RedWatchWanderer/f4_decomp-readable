@@ -249,7 +249,7 @@ struct ImageSpaceEffectSunbeams {
 };
 
 // True when both the object's flag and the global flag at 0x146732914 are set.
-bool ImageSpaceEffectSunbeams_IsActive(ImageSpaceEffectSunbeams* object)
+bool ImageSpaceEffectSunbeams_IsActive(const ImageSpaceEffectSunbeams* object)
 {
     return object->bIsActive && ImageSpaceEffectSunbeams_bEnabled;
 }

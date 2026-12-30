@@ -5231,7 +5231,7 @@ struct Value {
 };
 
 // src: reasoned; initializes the record (kind, type 5, flag clear, three null pointers) and returns it. Name unknown.
-Value* Json_Value_ctor_bool(Value* record, char kind)
+Value* Json_Value_ctor_bool(Value* record, bool kind)
 {
     record->type = 5;
     record->flag = 0;

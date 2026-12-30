@@ -2080,11 +2080,12 @@ void CombatCoveredPathParameters::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x1408ad6a0
 namespace ns_CombatCoveredPathParameters_LoadGame {
+class BGSLoadGameBuffer;
 // CombatCoveredPathParameters_LoadGame: writes the four 32-bit components of a value to a byte stream,
 // advancing the stream's write position after each component.
 void BGSLoadGameBuffer_LoadDataEndian(void* dest, const void* src, uint32_t size, uint32_t count);
 
-void CombatCoveredPathParameters_LoadGame(const uint32_t* src, void* dest)
+void CombatCoveredPathParameters_LoadGame(const uint32_t* src, BGSLoadGameBuffer* dest)
 {
     BGSLoadGameBuffer_LoadDataEndian(dest, &src[0], 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(dest, &src[1], 4, 4);
@@ -2448,6 +2449,7 @@ void CombatPathingRequestCovered_SaveGame(CombatPathingRequestCovered* self, BGS
 
 // @f4 0x1408addd0
 namespace ns_CombatPathingRequestCovered_GetType {
+class CombatPathingRequestCovered;
 uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name, void* unk1, void* unk2);  // looks the type name up
 
 extern uint32_t CombatPathingRequestCovered_GetClassType_local_static_guard;  // initialization flags of the cached id below (bit 0 once computed)
@@ -2455,7 +2457,7 @@ extern uint32_t CombatPathingRequestCovered_GetClassType_uiclassType;  // the ca
 
 // src: STRING "CombatPathingRequestCovered" (the type name looked up once and cached); reasoned name for the rest. Returns the id of the
 // type, computing it the first time (the parameter is the unused owner).
-uint32_t CombatPathingRequestCovered_GetType(void* owner)
+uint32_t CombatPathingRequestCovered_GetType(const CombatPathingRequestCovered* owner)
 {
     uint32_t id;
     if (!(CombatPathingRequestCovered_GetClassType_local_static_guard & 1)) {
@@ -10512,7 +10514,7 @@ public:
     static void operator delete(void*) throw() {}
 };
 
-CombatPathingSearchArea* CombatPathingSearchArea_Clone(void* self) {
+CombatPathingSearchArea* CombatPathingSearchArea_Clone(const CombatPathingSearchArea* self) {
     CombatPathingSearchArea* area = new CombatPathingSearchArea();
     BSTArray_CopyTo_CombatMathUtilities((uint8_t*)self + 0x10, area ? &area->m_data : nullptr);
     return area;
@@ -15125,15 +15127,15 @@ struct CombatPathingSearchPolicyCovered {
     char unk00[0x18];
     NiPoint3 Start;  // 18
     float fDirection;        // 24
-    void SetData(const NiPoint3* position, const void* direction);
+    void SetData(const NiPoint3& position, const void* direction);
 };
 
 // src: reasoned name. Sets the position and the heading from the direction.
-void CombatPathingSearchPolicyCovered::SetData(const NiPoint3* position, const void* direction)
+void CombatPathingSearchPolicyCovered::SetData(const NiPoint3& position, const void* direction)
 {
-    Start.x = position->x;
-    Start.y = position->y;
-    Start.z = position->z;
+    Start.x = position.x;
+    Start.y = position.y;
+    Start.z = position.z;
     fDirection = NiPoint3_GetZAngleFromVector(direction);
 }
 }   // namespace ns_CombatPathingSearchPolicyCovered_SetData

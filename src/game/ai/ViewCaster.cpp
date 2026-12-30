@@ -993,6 +993,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 
 // @f4 0x1409e10c0
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_ViewCaster {
+class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
@@ -1057,10 +1058,10 @@ void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_ViewCaster(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
+void hknpClosestPointFuncs_externMeshVsShape_ViewCaster(Walker* walker, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& context,
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
-    Shape* shape = (Shape*)query->shape;
+    Shape* shape = (Shape*)query.shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
@@ -1071,16 +1072,16 @@ void hknpClosestPointFuncs_externMeshVsShape_ViewCaster(Walker* walker, const hk
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        hknpShapeQueryInfo childContext(*context);
+        hknpShapeQueryInfo childContext(context);
         childContext.path.Append(i, shape->keyBits);
 
-        hknpClosestPointsQuery childQuery = *query;
+        hknpClosestPointsQuery childQuery = query;
         childQuery.shape = child;
 
         if (walker->listener)
         {
             unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
+            walker->listener->OnChild(childKey, 4, context.unk00, context.unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
         hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
@@ -1090,6 +1091,7 @@ void hknpClosestPointFuncs_externMeshVsShape_ViewCaster(Walker* walker, const hk
 
 // @f4 0x1409e1300
 namespace ns_hknpClosestPointFuncs_compoundVsShape_ViewCaster {
+class hknpCollisionQueryCollector;
 // stand-in: hkVector4 (Havok SIMD vector)
 struct hkVector4 {
     hkVector4() {}
@@ -1254,8 +1256,8 @@ struct hknpCollisionQueryContext {
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
 void hknpClosestPointFuncs_compoundVsShape_ViewCaster(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
-    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
-    void* collector)
+    const hknpShape* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
+    hknpCollisionQueryCollector* collector)
 {
     const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
     for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
@@ -1298,10 +1300,11 @@ void hknpClosestPointFuncs_compoundVsShape_ViewCaster(hknpCollisionQueryContext*
 
 // @f4 0x1409e1640
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_ViewCaster {
+struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_ViewCaster(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_ViewCaster(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_ViewCaster(hknpCollisionQueryContext* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, bool mode, uint64_t data)
 {
     if (source->unknown020->unknown012 > context->unknown012)
         hknpClosestPointFuncs_getClosestPointsFlipped_ViewCaster(object, source, count, context, value, index, flags, mode, data);

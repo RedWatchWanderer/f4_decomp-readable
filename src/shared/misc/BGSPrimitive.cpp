@@ -56,7 +56,7 @@ extern unsigned int NiColorA_BLACK_b;
 extern unsigned int NiColorA_BLACK_a;
 void BGSPrimitive_CreateAbstract(unsigned int, void*, void*);
 
-void BGSPrimitive_Copy(BGSPrimitive* apThis)
+void BGSPrimitive_Copy(const BGSPrimitive* apThis)
 {
 	Localm28 kLocalm28;
 	Localm18 kLocalm18;

@@ -71,9 +71,10 @@ bool Console_lambda_4b841932_operator_call(void* context, ManagedObject* const& 
 
 // @f4 0x14125b370
 namespace ns_Console_MapCodeObjectFunctions {
+class Console;
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void*, const char*, int);
 
-void Console_MapCodeObjectFunctions(void* apArg1)
+void Console_MapCodeObjectFunctions(Console* apArg1)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "executeCommand", 0);
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(apArg1, "onHideComplete", 1);
@@ -189,9 +190,10 @@ void Console_SetTargetREFR(const uint32_t* commandId)
 
 // @f4 0x14125bc80
 namespace ns_Console_SetScopeQuest {
+class TESQuest;
 extern void* Console_pScopeQuest;
 
-void Console_SetScopeQuest(void* rcx)
+void Console_SetScopeQuest(TESQuest* rcx)
 {
     Console_pScopeQuest = rcx;
 }
@@ -3790,10 +3792,10 @@ struct NiPick {
     uint64_t unk08;
     uint64_t unk10;
     NiAVObject* m_spRoot;
-    void* GetTarget();
+    NiAVObject* GetTarget();
 };
 
-void* NiPick::GetTarget() {
+NiAVObject* NiPick::GetTarget() {
     return m_spRoot;
 }
 }   // namespace ns_NiPick_GetTarget

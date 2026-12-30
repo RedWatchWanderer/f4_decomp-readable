@@ -12,6 +12,7 @@
 
 // @f4 0x141f9dc90
 namespace ns_hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrame {
+class hkaDefaultAnimatedReferenceFrame;
 struct hkaAngularReferenceFrame;
 
 class hkVector4f;

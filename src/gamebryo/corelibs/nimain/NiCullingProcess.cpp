@@ -348,6 +348,7 @@ void SetDwordAt60To3F(uint32_t* fields) {
 
 // @f4 0x141bc4ee0
 namespace ns_NiCullingProcess_GetRTTI {
+class NiRTTI;
 extern char NiCullingProcess_ms_RTTI;
 
 class BGSProcedureRangeExecState

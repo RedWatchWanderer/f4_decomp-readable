@@ -469,7 +469,7 @@ class TESNPC : public TESForm
 {
 public:
     SEX GetSex();
-    float GetHeight(const TESObjectREFR* ref, TESRace* useRace);
+    float GetHeight(const TESObjectREFR& ref, const TESRace* useRace);
 
     char m_pad2[0x1b8 - 0x18];
     TESRace* race;      // +0x1b8
@@ -480,12 +480,12 @@ public:
 
 // src: reasoned name. The NPC's height for a reference: a per-reference pick between the NPC's min and max height,
 // scaled by the race's height for the NPC's sex (the player's base NPC, form 7, keeps the default scale).
-float TESNPC::GetHeight(const TESObjectREFR* ref, TESRace* useRace)
+float TESNPC::GetHeight(const TESObjectREFR& ref, const TESRace* useRace)
 {
     float height = minHeight;
     float range = maxHeight - minHeight;
     if (range != 0.0f)
-        height += BSRandom_Float0To1Seed(ref->formID) * range;
+        height += BSRandom_Float0To1Seed(ref.formID) * range;
 
     float scale = real_3f800000;
     if (formID != 7)

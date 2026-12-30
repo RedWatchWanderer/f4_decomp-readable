@@ -159,7 +159,7 @@ struct hknpShape
 };
 
 
-void hknpDecoratorShape_getNumberOfSupportVertices(hknpDecoratorShape* apArg1)
+void hknpDecoratorShape_getNumberOfSupportVertices(const hknpDecoratorShape* apArg1)
 {
     apArg1->m_coreShape->getNumberOfSupportVertices();
 }
@@ -293,7 +293,7 @@ struct hknpShape
 };
 
 
-void hknpDecoratorShape_getNumberOfFaces(hknpDecoratorShape* apArg1)
+void hknpDecoratorShape_getNumberOfFaces(const hknpDecoratorShape* apArg1)
 {
     apArg1->m_coreShape->getNumberOfFaces();
 }
@@ -451,7 +451,7 @@ struct hknpShape
 };
 
 
-void hknpDecoratorShape_calcMinAngleBetweenFaces(hknpDecoratorShape* apArg1)
+void hknpDecoratorShape_calcMinAngleBetweenFaces(const hknpDecoratorShape* apArg1)
 {
     apArg1->m_coreShape->calcMinAngleBetweenFaces();
 }
@@ -636,7 +636,7 @@ public:
     int m_coreShapeSize;          // 0x38
 };
 
-extern "C" int hknpDecoratorShape_getShapeKeys(const hknpDecoratorShape* self, unsigned int* shapeKeys, int numShapeKeys, int flags,
+extern "C" int hknpDecoratorShape_getShapeKeys(const hknpDecoratorShape* self, unsigned int* shapeKeys, int numShapeKeys, unsigned int flags,
                              const hknpShape::GetShapeKeysConfig& config)
 {
     return self->m_coreShape->getShapeKeys(shapeKeys, numShapeKeys, flags, config);

@@ -254,6 +254,8 @@ void hknpRagdollKeyFrameHierarchyController::reinitialize(int boneIndex)
 
 // @f4 0x141a76ad0
 namespace ns_hknpRagdollKeyFrameHierarchyController_ctor_bool {
+class hknpRagdoll;
+class hknpWorld;
 // src: reasoned - hknpRagdollKeyFrameHierarchyController constructor.
 
 extern "C" char hknpRagdollKeyFrameHierarchyController_vftable[];
@@ -280,7 +282,7 @@ struct hknpRagdollKeyFrameHierarchyController
 void hknpRagdollController_ctor(void* self, void* arg, bool flag);
 void hknpRagdollKeyFrameHierarchyController_init(void* self, void* a, void* b, bool flag);
 
-hknpRagdollKeyFrameHierarchyController* hknpRagdollKeyFrameHierarchyController_ctor_bool(hknpRagdollKeyFrameHierarchyController* self, void* ragdoll, void* world, bool flag)
+hknpRagdollKeyFrameHierarchyController* hknpRagdollKeyFrameHierarchyController_ctor_bool(hknpRagdollKeyFrameHierarchyController* self, hknpRagdoll* ragdoll, hknpWorld* world, bool flag)
 {
     hknpRagdollController_ctor(self, ragdoll, flag);
 

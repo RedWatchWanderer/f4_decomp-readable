@@ -117,12 +117,12 @@ struct BSPathingStreamWrite {
     virtual void VirtualSlot11(int value);
 };
 
-void PathingCell_Write(PathingCell* cell, BSPathingStreamWrite* visitor) {
-    visitor->VirtualSlot11(cell->Info_WorldSpaceID);
+void PathingCell_Write(const PathingCell* cell, BSPathingStreamWrite& visitor) {
+    visitor.VirtualSlot11(cell->Info_WorldSpaceID);
     if (cell->Info_WorldSpaceID != 0) {
-        return visitor->VirtualSlot5(cell->Info_CellID);
+        return visitor.VirtualSlot5(cell->Info_CellID);
     }
-    return visitor->VirtualSlot11(cell->Info_CellID);
+    return visitor.VirtualSlot11(cell->Info_CellID);
 }
 }   // namespace ns_PathingCell_Write
 
@@ -180,27 +180,27 @@ inline uint32_t PathingMasterFileReadType()
 // src: RTTI .?AVPathingCell@@, virtual function slot 3; the real name is not known yet.
 // Loads the cell's ids: an exterior cell (no worldspace) reads a raw cell id, an interior one a form id; when the
 // stream is not a master-file stream, an id the cell manager does not know is cleared.
-void PathingCell_Read(PathingCell* ids, BSPathingStreamRead* stream)
+void PathingCell_Read(PathingCell* ids, BSPathingStreamRead& stream)
 {
     bool none = false;
     uint32_t worldID;
-    stream->ReadFormIDOrNone(&worldID, &none);
+    stream.ReadFormIDOrNone(&worldID, &none);
     ids->Info_WorldSpaceID = worldID;
     uint32_t cellID;
     if (!worldID && !none) {
-        stream->ReadRawID(&cellID);
+        stream.ReadRawID(&cellID);
         const uint32_t masterType = PathingMasterFileReadType();
-        if (stream->GetTypeID() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, cellID)) {
+        if (stream.GetTypeID() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, cellID)) {
             ids->Info_iCellKey = 0;
             return;
         }
         ids->Info_iCellKey = cellID;
         return;
     }
-    stream->ReadFormID(&cellID);
+    stream.ReadFormID(&cellID);
     ids->Info_iCellKey = cellID;
     const uint32_t masterType = PathingMasterFileReadType();
-    if (stream->GetTypeID() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, worldID)) {
+    if (stream.GetTypeID() != masterType && !Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, worldID)) {
         ids->Info_WorldSpaceID = 0;
     }
 }
@@ -243,7 +243,7 @@ struct PathingCell {
     uint32_t Info_iCellKey;
 };
 
-extern "C" void* PathingCell_GetParentSpace(PathingCell* self)
+extern "C" void* PathingCell_GetParentSpace(const PathingCell* self)
 {
     uint32_t id = self->Info_WorldSpaceID;
     if (id == 0) {
@@ -292,7 +292,7 @@ struct PathingCell {
     uint32_t Info_iCellKey;
 };
 
-extern "C" void* PathingCell_GetInteriorCell(PathingCell* self)
+extern "C" void* PathingCell_GetInteriorCell(const PathingCell* self)
 {
     void* result = nullptr;
     if (self->Info_WorldSpaceID == 0) {

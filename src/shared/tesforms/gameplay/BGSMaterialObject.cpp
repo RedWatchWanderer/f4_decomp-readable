@@ -1212,6 +1212,7 @@ void* ConcreteFormFactory_BGSMaterialObject_130_GetFormName(UnkObject* self) {
 
 // @f4 0x1404b2de0
 namespace ns_NiStream_GetObjectAt {
+class NiObject;
 // NiStream_GetObjectAt: returns entry a_index of the pointer array whose data is at +0x360.
 // src: reasoned (name unknown)
 struct NiStream {

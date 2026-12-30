@@ -171,7 +171,7 @@ struct BSGFxShaderFXTarget
     int ShaderFX_EnabledStates; // +0x8c
     uint8_t pad90[0x1c];
     int eBackgroundColorType; // +0xac
-    int EnableShadedBackground(NiColor* apArg2, float apArg3);
+    int EnableShadedBackground(const NiColor& apArg2, float apArg3);
 };
 
 struct NiColor
@@ -182,12 +182,12 @@ struct NiColor
 };
 
 
-int BSGFxShaderFXTarget::EnableShadedBackground(NiColor* apArg2, float apArg3)
+int BSGFxShaderFXTarget::EnableShadedBackground(const NiColor& apArg2, float apArg3)
 {
     eBackgroundColorType = 4;
-    ShaderFX_BackgroundColor_r = apArg2->r;
-    ShaderFX_BackgroundColor_g = apArg2->g;
-    int value = apArg2->b;
+    ShaderFX_BackgroundColor_r = apArg2.r;
+    ShaderFX_BackgroundColor_g = apArg2.g;
+    int value = apArg2.b;
     ShaderFX_BackgroundColor_a = 0;
     ShaderFX_BackgroundColor_b = value;
     (&ShaderFX_BackgroundQuad_m_left)[0] = (1.0f - apArg3) * 0.5f;

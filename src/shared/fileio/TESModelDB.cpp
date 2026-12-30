@@ -119,7 +119,7 @@ void TESModel_QueueMaterials(void*, void*);
 void TESModel_QueueTextures(void*, void*, int);
 void QueuedFile_QueueMe(void*);
 
-void TESModelDB_QueueTextureSet(void* apThis, TESModel* apTESModel, unsigned int aTextureLoadLevel)
+void TESModelDB_QueueTextureSet(TESModel* apThis, TESModel* apTESModel, unsigned int aTextureLoadLevel)
 {
     StackObj40 queuedtex;
     StackObj20 queuedmat;
@@ -400,10 +400,11 @@ void* TESModelDB_TESQueuedHandles_AddRequest(void* self, TESModel* apTESModel, A
 
 // @f4 0x140137710
 namespace ns_TESModelDB_TESQueuedHandles_AddRequest_char {
+class TESModel;
 extern "C" void TESModelDB_QueueTextureSet(void* self, void* arg2, uint32_t arg3);
 extern "C" void BSModelDB_QueuedHandles_AddRequest(void* self, void* arg2, void* arg3);
 
-extern "C" void TESModelDB_TESQueuedHandles_AddRequest_char(void* self, void* apTESModel, void* apAlternateName, void* arArgs)
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest_char(void* self, TESModel* apTESModel, void* apAlternateName, void* arArgs)
 {
     uint32_t count = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arArgs) + 4);
     TESModelDB_QueueTextureSet(apTESModel, self, count);

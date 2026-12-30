@@ -114,6 +114,7 @@ void CreditsMenu_MapCodeObjectFunctions(void* apArg1)
 
 // @f4 0x14126a4b0
 namespace ns_CreditsMenu_Call {
+class CreditsMenu;
 struct Value
 {
     void* pObjectInterface;
@@ -142,7 +143,7 @@ void* InterfaceStrings_QCreditsMenu(void* object, Params* config);
 void UIMessageQueue_AddMessage(void* target, void* result, uint32_t value);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* handle, Value* holder, uint64_t bits);
 
-void CreditsMenu_Call(void* object, Params* config)
+void CreditsMenu_Call(CreditsMenu* object, Params* config)
 {
     switch (config->kind)
     {

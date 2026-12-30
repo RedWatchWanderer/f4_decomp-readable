@@ -539,6 +539,7 @@ extern "C" const char* TESCustomPackageData_GetName(void* self)
 
 // @f4 0x140720590
 namespace ns_TESCustomPackageData_SetName {
+class IPackageData;
 // Looks up a value in the sub-object.  src: reasoned name
 extern "C" unsigned char BGSPackageDataList_GetUIDForData(void* aSub, void* a2, void* a3);
 
@@ -580,7 +581,7 @@ struct TESCustomPackageData {
     uint16_t iVersion;
 };
 
-extern "C" bool TESCustomPackageData_IsVersionCurrent(TESCustomPackageData* self, uint32_t value)
+extern "C" bool TESCustomPackageData_IsVersionCurrent(const TESCustomPackageData* self, uint32_t value)
 {
     uint32_t count = self->iVersion;
     void* p = self->pTemplateParent;

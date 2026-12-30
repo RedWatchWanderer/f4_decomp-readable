@@ -77,7 +77,7 @@ struct hkTransformf
     __declspec(align(16)) float position[4];
 };
 
-void hkFourTransposedPointsf_setTransformedInversePos(void* object, hkTransformf* actor, hkFourTransposedPointsf* target)
+void hkFourTransposedPointsf_setTransformedInversePos(hkFourTransposedPointsf* object, hkTransformf* actor, const hkFourTransposedPointsf& target)
 {
     __m128 origin = *(__m128*)actor->position;
     __m128 a = _mm_shuffle_ps(origin, origin, 0);
@@ -85,9 +85,9 @@ void hkFourTransposedPointsf_setTransformedInversePos(void* object, hkTransformf
     __m128 c = _mm_shuffle_ps(origin, origin, 0xaa);
 
     __declspec(align(16)) float result[3][4];
-    *(__m128*)result[0] = _mm_sub_ps(*(__m128*)target->components, a);
-    *(__m128*)result[1] = _mm_sub_ps(*(__m128*)&target->components[4], b);
-    *(__m128*)result[2] = _mm_sub_ps(*(__m128*)&target->components[8], c);
+    *(__m128*)result[0] = _mm_sub_ps(*(__m128*)target.components, a);
+    *(__m128*)result[1] = _mm_sub_ps(*(__m128*)&target.components[4], b);
+    *(__m128*)result[2] = _mm_sub_ps(*(__m128*)&target.components[8], c);
 
     hkFourTransposedPointsf_setTransformedInverseDir(object, actor, result);
 }
@@ -288,7 +288,7 @@ struct Actor
     __declspec(align(16)) float position[4];
 };
 
-void hkFourTransposedPointsf_setTransformedInversePos_2(void* object, Actor* actor, hkFourTransposedPointsf* target)
+void hkFourTransposedPointsf_setTransformedInversePos_2(hkFourTransposedPointsf* object, Actor* actor, const hkFourTransposedPointsf& target)
 {
     __m128 origin = *(__m128*)actor->position;
     __m128 a = _mm_shuffle_ps(origin, origin, 0);
@@ -296,9 +296,9 @@ void hkFourTransposedPointsf_setTransformedInversePos_2(void* object, Actor* act
     __m128 c = _mm_shuffle_ps(origin, origin, 0xaa);
 
     __declspec(align(16)) float result[3][4];
-    *(__m128*)result[0] = _mm_sub_ps(*(__m128*)target->components, a);
-    *(__m128*)result[1] = _mm_sub_ps(*(__m128*)&target->components[4], b);
-    *(__m128*)result[2] = _mm_sub_ps(*(__m128*)&target->components[8], c);
+    *(__m128*)result[0] = _mm_sub_ps(*(__m128*)target.components, a);
+    *(__m128*)result[1] = _mm_sub_ps(*(__m128*)&target.components[4], b);
+    *(__m128*)result[2] = _mm_sub_ps(*(__m128*)&target.components[8], c);
 
     hkFourTransposedPointsf_setTransformedInverseDir(object, actor, result);
 }

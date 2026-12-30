@@ -996,19 +996,19 @@ void hknpHeightFieldShape_queryAabb_0(hknpCollisionQueryContext* queryContext, c
 // Height-field AABB query: rejects a query box that misses the shape, otherwise
 // converts the overlap box to the shape's integer grid and descends the tree.
 // Real name: Shape::queryAabbImpl  // src: PC_PDB_2019 0x1414e5ed0
-void hknpHeightFieldShape_queryAabbImpl_hkArray(hknpHeightFieldShape* heightFieldThis,hknpCollisionQueryContext* queryContext,
-                                         const hknpAabbQuery* query, const hknpShapeQueryInfo* queryShapeInfo,
-                                         const hknpQueryFilterData* targetShapeFilterData,
-                                         const hknpShapeQueryInfo* targetShapeInfo,
+void hknpHeightFieldShape_queryAabbImpl_hkArray(const hknpHeightFieldShape* heightFieldThis,hknpCollisionQueryContext* queryContext,
+                                         const hknpAabbQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+                                         const hknpQueryFilterData& targetShapeFilterData,
+                                         const hknpShapeQueryInfo& targetShapeInfo,
                                          hknpShapeKeyArray* hits, hkAabb* nmpInOut) {
     const hknpHeightFieldShape* heightField = heightFieldThis;
     hkAabb intersectAabb;
-    intersectAabb.setIntersection(heightField->m_aabb, query->m_aabb);
+    intersectAabb.setIntersection(heightField->m_aabb, query.m_aabb);
     if (intersectAabb.isEmpty()) {
         if (nmpInOut != nullptr) {
             // No overlap: shrink the caller's search box so that a repeat
             // query of it cannot hit the shape either.
-            query->m_aabb.overlapsUpdateSmallestNonExtraHitAabb(heightField->m_aabb, *nmpInOut);
+            query.m_aabb.overlapsUpdateSmallestNonExtraHitAabb(heightField->m_aabb, *nmpInOut);
         }
         return;
     }
@@ -1020,13 +1020,13 @@ void hknpHeightFieldShape_queryAabbImpl_hkArray(hknpHeightFieldShape* heightFiel
         hkAabb nmp;
         nmp.m_min.setMul(heightField->m_floatToIntScale, nmpInOut->m_min);
         nmp.m_max.setMul(heightField->m_floatToIntScale, nmpInOut->m_max);
-        hknpHeightFieldShape_queryAabb_1(queryContext, query, queryShapeInfo, &intAabb, heightField, targetShapeInfo,
-                      targetShapeFilterData, hits, &nmp);
+        hknpHeightFieldShape_queryAabb_1(queryContext, &query, &queryShapeInfo, &intAabb, heightField, &targetShapeInfo,
+                      &targetShapeFilterData, hits, &nmp);
         nmpInOut->m_min.setMul(heightField->m_intToFloatScale, nmp.m_min);
         nmpInOut->m_max.setMul(heightField->m_intToFloatScale, nmp.m_max);
     } else {
-        hknpHeightFieldShape_queryAabb_0(queryContext, query, queryShapeInfo, &intAabb, heightField, targetShapeInfo,
-                      targetShapeFilterData, hits, nullptr);
+        hknpHeightFieldShape_queryAabb_0(queryContext, &query, &queryShapeInfo, &intAabb, heightField, &targetShapeInfo,
+                      &targetShapeFilterData, hits, nullptr);
     }
 }
 }   // namespace ns_hknpHeightFieldShape_queryAabbImpl_hkArray
@@ -1187,19 +1187,19 @@ void hknpHeightFieldShape_queryAabb_hknpCollisionQueryCollector_0(hknpCollisionQ
 // Height-field AABB query: rejects a query box that misses the shape, otherwise
 // converts the overlap box to the shape's integer grid and descends the tree.
 // Real name: Shape::queryAabbImpl  // src: PC_PDB_2019 0x1414e6090
-void hknpHeightFieldShape_queryAabbImpl_hknpCollisionQueryCollector(hknpHeightFieldShape* heightFieldThis,hknpCollisionQueryContext* queryContext,
-                                         const hknpAabbQuery* query, const hknpShapeQueryInfo* queryShapeInfo,
-                                         const hknpQueryFilterData* targetShapeFilterData,
-                                         const hknpShapeQueryInfo* targetShapeInfo,
+void hknpHeightFieldShape_queryAabbImpl_hknpCollisionQueryCollector(const hknpHeightFieldShape* heightFieldThis,hknpCollisionQueryContext* queryContext,
+                                         const hknpAabbQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
+                                         const hknpQueryFilterData& targetShapeFilterData,
+                                         const hknpShapeQueryInfo& targetShapeInfo,
                                          hknpShapeKeyArray* hits, hkAabb* nmpInOut) {
     const hknpHeightFieldShape* heightField = heightFieldThis;
     hkAabb intersectAabb;
-    intersectAabb.setIntersection(heightField->m_aabb, query->m_aabb);
+    intersectAabb.setIntersection(heightField->m_aabb, query.m_aabb);
     if (intersectAabb.isEmpty()) {
         if (nmpInOut != nullptr) {
             // No overlap: shrink the caller's search box so that a repeat
             // query of it cannot hit the shape either.
-            query->m_aabb.overlapsUpdateSmallestNonExtraHitAabb(heightField->m_aabb, *nmpInOut);
+            query.m_aabb.overlapsUpdateSmallestNonExtraHitAabb(heightField->m_aabb, *nmpInOut);
         }
         return;
     }
@@ -1211,13 +1211,13 @@ void hknpHeightFieldShape_queryAabbImpl_hknpCollisionQueryCollector(hknpHeightFi
         hkAabb nmp;
         nmp.m_min.setMul(heightField->m_floatToIntScale, nmpInOut->m_min);
         nmp.m_max.setMul(heightField->m_floatToIntScale, nmpInOut->m_max);
-        hknpHeightFieldShape_queryAabb_hknpCollisionQueryCollector_1(queryContext, query, queryShapeInfo, &intAabb, heightField, targetShapeInfo,
-                      targetShapeFilterData, hits, &nmp);
+        hknpHeightFieldShape_queryAabb_hknpCollisionQueryCollector_1(queryContext, &query, &queryShapeInfo, &intAabb, heightField, &targetShapeInfo,
+                      &targetShapeFilterData, hits, &nmp);
         nmpInOut->m_min.setMul(heightField->m_intToFloatScale, nmp.m_min);
         nmpInOut->m_max.setMul(heightField->m_intToFloatScale, nmp.m_max);
     } else {
-        hknpHeightFieldShape_queryAabb_hknpCollisionQueryCollector_0(queryContext, query, queryShapeInfo, &intAabb, heightField, targetShapeInfo,
-                      targetShapeFilterData, hits, nullptr);
+        hknpHeightFieldShape_queryAabb_hknpCollisionQueryCollector_0(queryContext, &query, &queryShapeInfo, &intAabb, heightField, &targetShapeInfo,
+                      &targetShapeFilterData, hits, nullptr);
     }
 }
 }   // namespace ns_hknpHeightFieldShape_queryAabbImpl_hknpCollisionQueryCollector
@@ -1912,23 +1912,23 @@ void hkVector4f_setRotatedDir_hkMatrix3f(hkVector4f* out, const hkRotationf* rot
 
 // Fills one collision query result from the shape query data.
 // Real name: hknpHeightFieldShapeUtils::fillQueryResult  // src: PC_PDB_2019 0x1414e7d50
-void hknpHeightFieldShapeUtils_fillQueryResult(hknpCollisionResult* resultOut, int queryType, const hkVector4f* pos,
-                   const hkVector4f* normal, const hknpRayCastQuery* ray,
-                   const hknpShapeQueryInfo* shapeInfo, const hkSimdFloat32* hitFraction,
-                   unsigned int shapeKey, int bitsPerKey, const hknpQueryFilterData* shapeFilterData,
+void hknpHeightFieldShapeUtils_fillQueryResult(hknpCollisionResult* resultOut, int queryType, const hkVector4f& pos,
+                   const hkVector4f& normal, const hknpRayCastQuery& ray,
+                   const hknpShapeQueryInfo& shapeInfo, const hkSimdFloat32& hitFraction,
+                   unsigned int shapeKey, int bitsPerKey, const hknpQueryFilterData& shapeFilterData,
                    unsigned int hitResult) {
     resultOut->m_queryType = queryType;
-    hkVector4f_setTransformedPos_hkTransformf(&resultOut->m_position, shapeInfo->m_shapeToWorld, pos);
-    hkVector4f_setRotatedDir_hkMatrix3f(&resultOut->m_normal, &shapeInfo->m_shapeToWorld->m_rotation, normal);
-    resultOut->m_fraction = hitFraction->getReal();
-    resultOut->m_queryBodyInfo.m_shapeMaterialId = ray->m_filterData.m_materialId;
-    resultOut->m_queryBodyInfo.m_shapeCollisionFilterInfo = ray->m_filterData.m_collisionFilterInfo;
-    resultOut->m_queryBodyInfo.m_shapeUserData = ray->m_filterData.m_userData;
-    resultOut->m_hitBodyInfo.m_bodyId = shapeInfo->m_body ? shapeInfo->m_body->m_id : hknpBodyId(0x7FFFFFFF);
+    hkVector4f_setTransformedPos_hkTransformf(&resultOut->m_position, shapeInfo.m_shapeToWorld, &pos);
+    hkVector4f_setRotatedDir_hkMatrix3f(&resultOut->m_normal, &shapeInfo.m_shapeToWorld->m_rotation, &normal);
+    resultOut->m_fraction = hitFraction.getReal();
+    resultOut->m_queryBodyInfo.m_shapeMaterialId = ray.m_filterData.m_materialId;
+    resultOut->m_queryBodyInfo.m_shapeCollisionFilterInfo = ray.m_filterData.m_collisionFilterInfo;
+    resultOut->m_queryBodyInfo.m_shapeUserData = ray.m_filterData.m_userData;
+    resultOut->m_hitBodyInfo.m_bodyId = shapeInfo.m_body ? shapeInfo.m_body->m_id : hknpBodyId(0x7FFFFFFF);
     resultOut->m_hitBodyInfo.m_shapeKey = shapeKey;
-    resultOut->m_hitBodyInfo.m_shapeMaterialId = shapeFilterData->m_materialId;
-    resultOut->m_hitBodyInfo.m_shapeCollisionFilterInfo = shapeFilterData->m_collisionFilterInfo;
-    resultOut->m_hitBodyInfo.m_shapeUserData = shapeFilterData->m_userData;
+    resultOut->m_hitBodyInfo.m_shapeMaterialId = shapeFilterData.m_materialId;
+    resultOut->m_hitBodyInfo.m_shapeCollisionFilterInfo = shapeFilterData.m_collisionFilterInfo;
+    resultOut->m_hitBodyInfo.m_shapeUserData = shapeFilterData.m_userData;
     resultOut->m_hitResult = hitResult;
 }
 }   // namespace ns_hknpHeightFieldShapeUtils_fillQueryResult
@@ -2552,6 +2552,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 
 // @f4 0x1414ea500
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape {
+class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
@@ -2616,10 +2617,10 @@ void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
+void hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape(Walker* walker, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& context,
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
-    Shape* shape = (Shape*)query->shape;
+    Shape* shape = (Shape*)query.shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
@@ -2630,16 +2631,16 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpHeightFieldShape(Walker* walker
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        hknpShapeQueryInfo childContext(*context);
+        hknpShapeQueryInfo childContext(context);
         childContext.path.Append(i, shape->keyBits);
 
-        hknpClosestPointsQuery childQuery = *query;
+        hknpClosestPointsQuery childQuery = query;
         childQuery.shape = child;
 
         if (walker->listener)
         {
             unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
+            walker->listener->OnChild(childKey, 4, context.unk00, context.unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
         hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
@@ -3325,6 +3326,7 @@ void hknpTriangleShape::_setVertices(hkVector4f const& a, hkVector4f const& b, h
 
 // @f4 0x1414f9170
 namespace ns_hknpAabbQueryUtil_addHit_hkArray_hkContainerHeapAllocator {
+class hknpBody;
 struct IntArray {
     int32_t* data;
     uint32_t unk08;
@@ -3335,7 +3337,7 @@ extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, IntArray* array, uint32_t allocatorTag);
 
-void hknpAabbQueryUtil_addHit_hknpHeightFieldShape(void* queryBody, void* targetBody, int32_t value, IntArray* array)
+void hknpAabbQueryUtil_addHit_hknpHeightFieldShape(const hknpBody* queryBody, const hknpBody* targetBody, unsigned int value, IntArray* array)
 {
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
@@ -3495,6 +3497,7 @@ void hknpAabbQueryUtil::addHit(const hknpBody* __restrict queryBody,
 
 // @f4 0x1414f9270
 namespace ns_hknpAabbQueryUtil_addHit_hknpQueryFilterData_hkArray {
+class hknpBody;
 struct IntArray;
 
 struct IntArray_f9270 {
@@ -3506,7 +3509,7 @@ struct IntArray_f9270 {
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*,IntArray*,uint32_t);
 
-void hknpAabbQueryUtil_addHit_hknpQueryFilterData(void* queryBody, void* queryShapeFilterData, void* targetBody, int32_t value, void* targetShapeFilterData, IntArray_f9270* array)
+void hknpAabbQueryUtil_addHit_hknpQueryFilterData(const hknpBody* queryBody, void* queryShapeFilterData, const hknpBody* targetBody, unsigned int value, void* targetShapeFilterData, IntArray_f9270* array)
 {
     if (array->unk08 == (array->unk0c & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (IntArray*)array, 4);

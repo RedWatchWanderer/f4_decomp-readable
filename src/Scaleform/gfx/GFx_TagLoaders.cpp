@@ -2939,7 +2939,7 @@ struct FrameLabelInfo
 
 void Scaleform_StringDH_CopyConstructHelper(void*, void*, void*, int);
 
-void* Scaleform_GFx_MovieDataDef_FrameLabelInfo_ctor_MemoryHeap(FrameLabelInfo* apArg1, void* apArg2, void* apArg3, int apArg4)
+void* Scaleform_GFx_MovieDataDef_FrameLabelInfo_ctor_MemoryHeap(FrameLabelInfo* apArg1, void* apArg2, void* apArg3, unsigned long apArg4)
 {
     Scaleform_StringDH_CopyConstructHelper(apArg1, apArg3, apArg2, apArg4);
     apArg1->m10 = apArg4;
@@ -3247,7 +3247,7 @@ struct Object2
 extern unsigned char Scaleform_GFx_TextureGlyphData_vftable[];
 extern "C" void Scaleform_ArrayData_Resize_TextureGlyph(Object2*, uint64_t, unsigned char);
 
-TextureGlyphData* Scaleform_GFx_TextureGlyphData_ctor(TextureGlyphData* apArg1, uint32_t apArg2, unsigned char apArg3)
+TextureGlyphData* Scaleform_GFx_TextureGlyphData_ctor(TextureGlyphData* apArg1, uint32_t apArg2, bool apArg3)
 {
     apArg1->RefCount = 1;
     apArg1->m0 = Scaleform_GFx_TextureGlyphData_vftable;
@@ -5393,7 +5393,7 @@ struct ImportData
 {
     Symbol* elements;
     uint64_t count;
-    void AddSymbol(void* value, uint32_t third, uint32_t fourth);
+    void AddSymbol(void* value, int third, uint32_t fourth);
 };
 
 struct Local
@@ -5436,7 +5436,7 @@ static inline void ReleaseRef(void* tagged)
         (*reinterpret_cast<Deleter**>(&Scaleform_Memory_pGlobalHeap))->unk60(object);
 }
 
-void ImportData::AddSymbol(void* value, uint32_t third, uint32_t fourth)
+void ImportData::AddSymbol(void* value, int third, uint32_t fourth)
 {
     Local local;
     Scaleform_String_ctor_SF_String_2(&local);
@@ -8790,7 +8790,7 @@ struct LoadProcess
 {
     uint8_t pad0[0x38];
     LoadTaskData* pLoadData; // +0x38
-    void* SetFileAttributesA(int apArg2);
+    void* SetFileAttributesA(unsigned int apArg2);
 };
 
 struct LoadTaskData
@@ -8800,7 +8800,7 @@ struct LoadTaskData
 };
 
 
-void* LoadProcess::SetFileAttributesA(int apArg2)
+void* LoadProcess::SetFileAttributesA(unsigned int apArg2)
 {
     void* value = pLoadData;
     pLoadData->md0 = apArg2;

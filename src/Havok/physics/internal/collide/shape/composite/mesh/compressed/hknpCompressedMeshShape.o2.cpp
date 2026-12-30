@@ -3201,9 +3201,9 @@ struct hknpCompressedMeshShapeData
 };
 
 
-void* hknpCompressedMeshShapeInternals_getMesh(hknpCompressedMeshShape* apArg1)
+void* hknpCompressedMeshShapeInternals_getMesh(hknpCompressedMeshShape& apArg1)
 {
-    return &apArg1->m_data->m10;
+    return &apArg1.m_data->m10;
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_getMesh
 
@@ -3225,9 +3225,9 @@ struct hknpCompressedMeshShapeData
 };
 
 
-void* hknpCompressedMeshShapeInternals_getMesh_2(hknpCompressedMeshShape* apArg1)
+void* hknpCompressedMeshShapeInternals_getMesh_2(const hknpCompressedMeshShape& apArg1)
 {
-    return &apArg1->m_data->m10;
+    return &apArg1.m_data->m10;
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_getMesh_2
 

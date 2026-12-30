@@ -243,12 +243,13 @@ bool hkaAnimation_requiresSkeleton()
 
 // @f4 0x141a61660
 namespace ns_hkaAnimation_getSkeleton {
+class hkaSkeleton;
 struct hkaAnimation
 {
-    void* hkaAnimation_getSkeleton();
+    const hkaSkeleton* hkaAnimation_getSkeleton();
 };
 
-void* hkaAnimation::hkaAnimation_getSkeleton()
+const hkaSkeleton* hkaAnimation::hkaAnimation_getSkeleton()
 {
     return 0;
 }

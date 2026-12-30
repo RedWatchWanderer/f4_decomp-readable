@@ -81,18 +81,18 @@ struct LoadedEntry {
 
 // Reads the entry; data older than version 0x3a has no value or options, so the value gets the default and the
 // options are derived from the flags.
-void BSNavmeshTriangle_Read(LoadedEntry* entry, BSPathingStreamRead* stream)
+void BSNavmeshTriangle_Read(LoadedEntry* entry, BSPathingStreamRead& stream)
 {
     for (int i = 0; i < 3; ++i)
-        stream->ReadUInt16(&entry->first[i]);
+        stream.ReadUInt16(&entry->first[i]);
     for (int i = 0; i < 3; ++i)
-        stream->ReadUInt16(&entry->second[i]);
-    if (stream->GetVersion() >= 0x3a) {
-        stream->ReadFloat(&entry->value);
-        stream->ReadUInt8(&entry->options);
+        stream.ReadUInt16(&entry->second[i]);
+    if (stream.GetVersion() >= 0x3a) {
+        stream.ReadFloat(&entry->value);
+        stream.ReadUInt8(&entry->options);
     }
-    stream->ReadUInt32(&entry->flags);
-    if (stream->GetVersion() < 0x3a) {
+    stream.ReadUInt32(&entry->flags);
+    if (stream.GetVersion() < 0x3a) {
         entry->value = BSNavmeshTriangle_fMinHeightS;
         entry->options = 0;
         if (entry->flags & 0x10)

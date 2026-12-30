@@ -248,6 +248,7 @@ void BGSNote::SetNoteType(NOTE_TYPE aeVal)
 
 // @f4 0x14056ea70
 namespace ns_BGSNote_GetNoteScene {
+class BGSScene;
 void* TESForm_GetFormByNumericID(uint32_t id); // looks an object up by id
 
 // Reasoned: the object for the id at 0xf8 while the mode (0x100) is 1, else NULL.
@@ -307,6 +308,7 @@ void* BGSNote::GetNoteProgram()
 
 // @f4 0x14056eb10
 namespace ns_BGSNote_GetNoteTerminal {
+class BGSTerminal;
 void* TESForm_GetFormByNumericID(uint32_t id); // looks an object up by id
 
 // Reasoned: the object for the id at 0xf8 while the mode (0x100) is 3, else NULL.

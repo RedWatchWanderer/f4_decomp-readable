@@ -281,6 +281,7 @@ void QuestStatus_UnregisterSink(Object* object)
 
 // @f4 0x1405d4160
 namespace ns_QuestStatus_NotifyOfQuestStatus {
+class TESQuest;
 // The parameter block handed to the second call.  src: reasoned name
 struct CallParams
 {
@@ -1042,6 +1043,7 @@ void TESQuest_GetRevertFile(void)
 
 // @f4 0x1405d5770
 namespace ns_TESQuest_GetQuestDataFile {
+class TESQuest;
 // Hash map lookup (pointer key, value at +8), falls back to TESForm_GetFile when not found.
 struct MapEntry
 {
@@ -2374,7 +2376,7 @@ uint64_t PlayerCharacter_OnQuestCompleted(uint64_t, uint64_t);
 
 extern uint64_t pPlayer_2;
 
-uint64_t TESQuest_SetCompleted(uint64_t self, uint8_t abCompleted)
+uint64_t TESQuest_SetCompleted(uint64_t self, bool abCompleted)
 {
     struct LocalHelperState1 {
         uint32_t value1;
@@ -3344,10 +3346,11 @@ void TESQuest::StopAllScenes()
 
 // @f4 0x1405d7af0
 namespace ns_TESQuest_UpdateQuest {
+class TESQuest;
 void TESQuest_StartOrEndScenes(void*);
 void TESQuest_RunActiveScenes(void*);
 
-void TESQuest_UpdateQuest(void* apArg1)
+void TESQuest_UpdateQuest(TESQuest* apArg1)
 {
     TESQuest_StartOrEndScenes(apArg1);
     TESQuest_RunActiveScenes(apArg1);
@@ -3356,10 +3359,11 @@ void TESQuest_UpdateQuest(void* apArg1)
 
 // @f4 0x1405d7b20
 namespace ns_TESQuest_AddQuestUpdateJob {
+class TESQuest;
 void UpdateQuestJob();
 void BSJobs_JobList_AddJob(void*, void (*)(), void*, int);
 
-void TESQuest_AddQuestUpdateJob(void* apArg1, void* apArg2)
+void TESQuest_AddQuestUpdateJob(TESQuest* apArg1, void* apArg2)
 {
     BSJobs_JobList_AddJob(apArg2, UpdateQuestJob, apArg1, 0);
 }
@@ -4205,11 +4209,12 @@ void TESQuest::LoadGameStaticData(BGSLoadGameBuffer* apLoadGameBuffer)
 
 // @f4 0x1405d9620
 namespace ns_TESQuest_RevertStaticData {
+class BGSLoadGameBuffer;
 void BGSScene_RevertStaticData(void*);
 void TESQuest_ClearPartialQuestData(void*);
 void TESQuest_ReleaseAllReservedForms();
 
-void TESQuest_RevertStaticData(void* apArg1)
+void TESQuest_RevertStaticData(BGSLoadGameBuffer* apArg1)
 {
     TESQuest_ClearPartialQuestData(apArg1);
     TESQuest_ReleaseAllReservedForms();
@@ -4515,10 +4520,12 @@ void TESQuest::TESQuest_ClearCachedTextDataOnAliases() throw()
 
 // @f4 0x1405d98e0
 namespace ns_TESQuest_GetAlias_uint {
+class BGSBaseAlias;
+class TESQuest;
 extern "C" void* TESQuest_pPlayerDefaultAlias;
 extern "C" uint32_t TESQuest_GetAliasIndex_uint(void* self, int id);
 
-extern "C" void* TESQuest_GetAlias_uint(void* self, int id)
+extern "C" void* TESQuest_GetAlias_uint(void* self, unsigned int id)
 {
     if (id == -2) {
         return TESQuest_pPlayerDefaultAlias;
@@ -4645,7 +4652,7 @@ extern uint64_t BGSLocAlias_Type;
 extern uint64_t TESQuest_pPlayerDefaultAlias;
 extern uint64_t TESQuest_GetAliasIndex_uint(void);
 
-int64_t * TESQuest_GetLocAlias(int64_t self,int aiAliasID)
+int64_t * TESQuest_GetLocAlias(int64_t self,unsigned int aiAliasID)
 {
   uint32_t uint;
   int64_t *value2;
@@ -4973,6 +4980,7 @@ void TESQuest::StoreRefHandleInAlias(void* auiAliasID, uint32_t* value)
 
 // @f4 0x1405db0b0
 namespace ns_TESQuest_ForceRefIntoAlias {
+class TESObjectREFR;
 struct TESQuest;
 struct Object2;
 struct Object3;
@@ -4987,7 +4995,7 @@ struct TESQuest
     void* hAliasedHandlesA_pBuffer;
     uint8_t padc0[0x10];
     unsigned char md0;
-    void ForceRefIntoAlias(void* auiAliasID, void* apRef);
+    void ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef);
 };
 
 struct Object2
@@ -5030,7 +5038,7 @@ void* BSReadWriteLock_LockForWrite(void*);
 void* BSReadWriteLock_UnlockRead(void*);
 void* BSReadWriteLock_UnlockWrite(void*);
 
-void TESQuest::ForceRefIntoAlias(void* auiAliasID, void* apRef)
+void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
 {
     char tmp;
     int tmp2;
@@ -5593,7 +5601,7 @@ extern uint32_t BGSLocation_IsRefDead(uint64_t);
 extern uint32_t BGSLocation_IsRefDestroyed(uint64_t);
 extern uint32_t TESQuest_IsFormReserved(uint64_t);
 
-bool TESQuest_CanRefBeAlias_SpecialRefData(int64_t aSpecialRefData,char abAllowDead,char abAllowDisabled,char abAllowReserved,char abAllowDestroyed)
+bool TESQuest_CanRefBeAlias_SpecialRefData(int64_t aSpecialRefData,bool abAllowDead,bool abAllowDisabled,bool abAllowReserved,bool abAllowDestroyed)
 {
   char value1;
   bool value2;
@@ -6414,7 +6422,7 @@ void TESQuest::GetCurrentJournalText(void* out) const {
 namespace ns_TESQuest_GetJournalTextForInstance {
 extern uint64_t BGSQuestInstanceText_GetJournalText(uint64_t, uint64_t, uint64_t);
 
-void TESQuest_GetJournalTextForInstance(int64_t self,uint64_t arOutString,int auiInstance)
+void TESQuest_GetJournalTextForInstance(int64_t self,uint64_t arOutString,unsigned int auiInstance)
 {
   int *instanceDataA_pBuffer;
   int *value2;
@@ -7836,6 +7844,7 @@ void TESQuest::AddBranch(DIALOGUE_TYPE aeType, BGSDialogueBranch* apBranch)
 
 // @f4 0x1405dfd10
 namespace ns_TESQuest_RemoveBranch {
+class BGSDialogueBranch;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
 
@@ -7889,12 +7898,12 @@ struct DFD10Map {
 struct TESQuest {
     char unk000[0x1A8];      // 000
     DFD10Map maps[1];        // 1A8
-    void RemoveBranch(int32_t kind, const void* key);
+    void RemoveBranch(int32_t kind, BGSDialogueBranch* key);
 };
 
 // src: reasoned name (removes a key from one of the owner's maps; the real name is not known yet).
 // Removes the key from the map of the given kind (keeping the chain intact) and destroys and frees its list.
-void TESQuest::RemoveBranch(int32_t kind, const void* key)
+void TESQuest::RemoveBranch(int32_t kind, BGSDialogueBranch* key)
 {
     if (!key) {
         return;
@@ -8186,6 +8195,8 @@ void *FindFormWithIndexedContext(void *owner, uint32_t index, void *context) {
 
 // @f4 0x1405dff60
 namespace ns_TESQuest_GetContainsKeywordDialogue {
+class BGSDialogueBranch;
+class BGSKeyword;
 struct FoundItem;
 struct ItemContainer;
 
@@ -8204,7 +8215,7 @@ struct FindVisitor {
 void TESQuest_ForEachTopicArray_ContainsKeywordDialogueFunctor(ItemContainer* container, FindVisitor& visitor);
 
 // Walks container for the item matching key and filter; null when none does.
-FoundItem* TESQuest_GetContainsKeywordDialogue(ItemContainer* container, void* key, void* filter) {
+FoundItem* TESQuest_GetContainsKeywordDialogue(ItemContainer* container, BGSKeyword* key, BGSDialogueBranch* filter) {
     FindContext context;
     context.result = 0;
     context.key = key;

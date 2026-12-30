@@ -138,7 +138,7 @@ public:
 class Object
 {
 public:
-    void NiTextKey_LoadBinary(NiStream* stream);
+    void NiTextKey_LoadBinary(NiStream& stream);
 
     uint8_t unknown000[0x8];
     BSFixedString string008;
@@ -146,12 +146,12 @@ public:
     NiBinaryStream* interface398;
 };
 
-void Object::NiTextKey_LoadBinary(NiStream* stream)
+void Object::NiTextKey_LoadBinary(NiStream& stream)
 {
-    NiBinaryStream* reader = stream->interface398;
+    NiBinaryStream* reader = stream.interface398;
     uint64_t result = reader->DoRead(this, 4);
     reader->m_uiAbsoluteCurrentPos += result;
-    stream->LoadFixedString(string008);
+    stream.LoadFixedString(string008);
 }
 }   // namespace ns_NiTextKey_LoadBinary
 
@@ -184,12 +184,12 @@ struct NiStream
 
 void NiStream_SaveFixedString(NiStream* source, uint8_t* data);
 
-void NiTextKey_SaveBinary(NiTextKey* result, NiStream* source)
+void NiTextKey_SaveBinary(NiTextKey* result, NiStream& source)
 {
-    NiBinaryStream* accumulator = source->m_pkOstr;
+    NiBinaryStream* accumulator = source.m_pkOstr;
     uint64_t added = accumulator->DoWrite(result, 4);
     accumulator->m_uiAbsoluteCurrentPos += added;
-    NiStream_SaveFixedString(source, &result->unknown008);
+    NiStream_SaveFixedString(&source, &result->unknown008);
 }
 }   // namespace ns_NiTextKey_SaveBinary
 
@@ -212,11 +212,11 @@ struct NiTextKey
 {
     uint8_t unknown000[0x8];
     uint8_t unknown008;
-    void RegisterStreamables(NiStream* object);
+    void RegisterStreamables(NiStream& object);
 };
 
-void NiTextKey::RegisterStreamables(NiStream* object)
+void NiTextKey::RegisterStreamables(NiStream& object)
 {
-    object->RegisterFixedString(&unknown008);
+    object.RegisterFixedString(&unknown008);
 }
 }   // namespace ns_NiTextKey_RegisterStreamables

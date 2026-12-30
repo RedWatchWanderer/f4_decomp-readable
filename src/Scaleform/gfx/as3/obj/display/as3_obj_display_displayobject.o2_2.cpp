@@ -103,7 +103,7 @@ struct Stage
     Traits* m28; // +0x28
     uint8_t pad30[0x30];
     Object6* pDispObj; // +0x60
-    void addEventListener(void* apArg2, ASString* apArg3, void* apArg4, unsigned char apArg5, int apArg6, unsigned char apArg7);
+    void addEventListener(void* apArg2, ASString* apArg3, void* apArg4, bool apArg5, long apArg6, bool apArg7);
 };
 
 struct Traits
@@ -137,7 +137,7 @@ struct Object6
 
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_addEventListener(void*, void*, void*, void*, unsigned char, int, unsigned char);
 
-void Stage::addEventListener(void* apArg2, ASString* apArg3, void* apArg4, unsigned char apArg5, int apArg6, unsigned char apArg7)
+void Stage::addEventListener(void* apArg2, ASString* apArg3, void* apArg4, bool apArg5, long apArg6, bool apArg7)
 {
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_addEventListener(this, apArg2, apArg3, apArg4, apArg5, apArg6, apArg7);
     if (apArg3->m0 == m28->m80->m2d0->m2d0)
@@ -1242,7 +1242,7 @@ struct Sprite
 {
     uint8_t pad0[0x60];
     Object2* m60; // +0x60
-    void* buttonModeSet(void* apArg2, unsigned char apArg3);
+    void* buttonModeSet(void* apArg2, bool apArg3);
 };
 
 struct Object2
@@ -1258,7 +1258,7 @@ struct Object3
 };
 
 
-void* Sprite::buttonModeSet(void* apArg2, unsigned char apArg3)
+void* Sprite::buttonModeSet(void* apArg2, bool apArg3)
 {
     Object3* value;
     if (m60 == 0)
@@ -4650,7 +4650,7 @@ struct BitmapData
 {
     uint8_t pad0[0x28];
     Object2* m28;
-    void floodFill(void* apArg2, int apArg3, int apArg4, int apArg5);
+    void floodFill(void* apArg2, long apArg3, long apArg4, unsigned long apArg5);
 };
 
 struct Object2
@@ -4678,7 +4678,7 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 void* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(void*, void*);
 void Scaleform_Render_DrawableImage_FloodFill(void*, void*, void*);
 
-void BitmapData::floodFill(void* apArg2, int apArg3, int apArg4, int apArg5)
+void BitmapData::floodFill(void* apArg2, long apArg3, long apArg4, unsigned long apArg5)
 {
     StackObj28 tmp;
     unsigned int tmp2;
@@ -6092,7 +6092,7 @@ struct BitmapData
 {
     uint8_t pad0[0x28];
     Object2* pTraits;
-    void getPixel32(Object5* apArg2, int apArg3, int apArg4);
+    void getPixel32(Object5* apArg2, long apArg3, long apArg4);
 };
 
 struct Object2
@@ -6129,7 +6129,7 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 void* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(void*, void*);
 Object4* Scaleform_Render_DrawableImage_GetPixel32(void*, void*, int, int);
 
-void BitmapData::getPixel32(Object5* apArg2, int apArg3, int apArg4)
+void BitmapData::getPixel32(Object5* apArg2, long apArg3, long apArg4)
 {
     StackObj28 tmp;
     unsigned char tmp2[8];
@@ -7712,7 +7712,7 @@ struct Graphics;
 
 struct Graphics
 {
-    void lineGradientStyle(void* apArg2, int argc, void* argv);
+    void lineGradientStyle(void* apArg2, unsigned int argc, void* argv);
     uint8_t pad0[0x40];
     void* m40; // +0x40
 };
@@ -7721,7 +7721,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_Graphics_CreateGradientHelper(void*,
 void* Scaleform_GFx_DrawingContext_CreateLineComplexFill(void*, void*, int, void*);
 
 // src: PC_PDB_2019 0x14225f790
-void Graphics::lineGradientStyle(void* apArg2, int argc, void* argv)
+void Graphics::lineGradientStyle(void* apArg2, unsigned int argc, void* argv)
 {
     void* result = Scaleform_GFx_DrawingContext_CreateLineComplexFill(this->m40, apArg2, argc, argv);
     Scaleform_GFx_AS3_Instances_fl_display_Graphics_CreateGradientHelper(this, argc, argv, result);
@@ -11162,7 +11162,7 @@ struct DisplayObjectContainer {
     uint64_t unk50;
     uint64_t pLoaderInfo;
     Table* table;
-    void removeChildren(void* unused, int start, int end);
+    void removeChildren(void* unused, long start, long end);
 };
 
 struct AllocatedItem {
@@ -11197,7 +11197,7 @@ void Scaleform_GFx_AS3_VM_ThrowRangeError(VM* child, void* error);
 void Scaleform_GFx_ASStringNode_ReleaseNode(ErrorRef* ref);
 }
 
-void DisplayObjectContainer::removeChildren(void* unused, int start, int end)
+void DisplayObjectContainer::removeChildren(void* unused, long start, long end)
 {
     Table* table = this->table;
     int count = table->count;
@@ -12723,7 +12723,7 @@ struct Traits {
 struct BitmapData {
     uint8_t unk00[0x28];
     Traits* pTraits;
-    void setPixel32(void* context, uint32_t first, uint32_t second, uint32_t value);
+    void setPixel32(void* context, long first, long second, unsigned long value);
 };
 
 struct DrawableImage {
@@ -12737,7 +12737,7 @@ extern void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* creator, void* result)
 extern void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted* object);
 
 // src: PC_PDB_2019 0x1422630c0
-void BitmapData::setPixel32(void* context, uint32_t first, uint32_t second, uint32_t value)
+void BitmapData::setPixel32(void* context, long first, long second, unsigned long value)
 {
     DrawableImage* found = Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(this, this);
     if (found == 0) {
@@ -13539,7 +13539,7 @@ struct Stage
 {
     uint8_t pad0[0x60];
     Object2* m60; // +0x60
-    void* stageFocusRectSet(void* apArg2, unsigned char apArg3);
+    void* stageFocusRectSet(void* apArg2, bool apArg3);
 };
 
 struct Object2
@@ -13549,7 +13549,7 @@ struct Object2
 };
 
 
-void* Stage::stageFocusRectSet(void* apArg2, unsigned char apArg3)
+void* Stage::stageFocusRectSet(void* apArg2, bool apArg3)
 {
     if (apArg3 != 0)
     {

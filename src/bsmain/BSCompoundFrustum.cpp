@@ -411,6 +411,7 @@ void BSCompoundFrustum::Reset()
 
 // @f4 0x141cf0eb0
 namespace ns_BSCompoundFrustum_Process_NiAVObject {
+class BSCompoundFrustum;
 bool BSCompoundFrustum_Process_NiBound(void* a, void* part);
 
 struct NiAVObject {
@@ -420,7 +421,7 @@ struct NiAVObject {
 };
 
 // src: reasoned; BSCompoundFrustum_Process_NiBound on the +0xb0 part when the count is set, else false. Name unknown.
-bool BSCompoundFrustum_Process_NiAVObject(void* a, NiAVObject* object)
+bool BSCompoundFrustum_Process_NiAVObject(BSCompoundFrustum* a, NiAVObject* object)
 {
     if (object->m_kWorldBound_m_fRadius) {
         return BSCompoundFrustum_Process_NiBound(a, object->part);
@@ -2061,10 +2062,10 @@ class BSMultiBoundShape;
 struct BSOcclusionBox {
     char m_pad_0x0[0x1d0];
     BSMultiBoundShape* pMBShape;
-    void* QMBShape();
+    BSMultiBoundShape* QMBShape();
 };
 
-void* BSOcclusionBox::QMBShape() { return pMBShape; }
+BSMultiBoundShape* BSOcclusionBox::QMBShape() { return pMBShape; }
 }   // namespace ns_BSOcclusionBox_QMBShape
 
 // @f4 0x141cf3320

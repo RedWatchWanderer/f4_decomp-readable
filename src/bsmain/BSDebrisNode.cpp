@@ -21,7 +21,7 @@ struct BSDebrisNode {
     void* vtable;
 };
 
-extern "C" void* BSDebrisNode_CreateClone(void* self, void* arg)
+extern "C" void* BSDebrisNode_CreateClone(BSDebrisNode* self, void* arg)
 {
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

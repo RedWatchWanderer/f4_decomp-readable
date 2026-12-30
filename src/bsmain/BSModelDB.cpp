@@ -731,7 +731,7 @@ struct EntryBase;
 class EntryDBBaseUtil;
 }
 namespace BSResource { char const * PrepareName(char *, unsigned int, char const *, char const *); }
-void BSModelDB_AddModel(char *a1,uint8_t *a2, uint8_t *a3);
+void BSModelDB_AddModel(const char* a1,uint8_t *a2, uint8_t *a3);
 namespace BSResource {
 class EntryDBBaseUtil {
 public:
@@ -755,7 +755,7 @@ inline uint32_t decref_21(int64_t * v1, int64_t * v2, int64_t * v3)
     return count;
 }
 
-void BSModelDB_AddModel(char *apNameText,uint8_t *arModel, uint8_t *arResult)
+void BSModelDB_AddModel(const char* apNameText,uint8_t *arModel, uint8_t *arResult)
 {
     int64_t *v1;
     int64_t *v2;
@@ -794,7 +794,7 @@ void BSResource_EntryQueue_Push_NiNode(__int64, __int64);
 void BSResource_REntryCache_ForEach_lambda_bfaa8ed0(__int64, __int64);
 unsigned char BSResource_EntryDBBaseUtil_ReleaseEntryAction(__int64);
 
-void BSModelDB_OutputCache(__int64 apStream, int auiMinReferences)
+void BSModelDB_OutputCache(__int64 apStream, unsigned int auiMinReferences)
 {
     struct { __int64 q[52]; } lframe;
     __int64 v1004;

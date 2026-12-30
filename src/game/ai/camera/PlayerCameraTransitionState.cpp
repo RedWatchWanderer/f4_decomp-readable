@@ -173,19 +173,19 @@ struct PlayerCameraTransitionState {
     void* rCamera;
 };
 
-extern "C" void PlayerCameraTransitionState_GetTranslation(PlayerCameraTransitionState* self, NiPoint3* out)
+extern "C" void PlayerCameraTransitionState_GetTranslation(const PlayerCameraTransitionState* self, NiPoint3& out)
 {
     void* result = nullptr;
     bool ok = TESCamera_GetCameraRoot(self->rCamera, &result);
     void* rc = result;
     if (ok) {
-        out->x = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa0);
-        out->y = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa4);
-        out->z = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa8);
+        out.x = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa0);
+        out.y = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa4);
+        out.z = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rc) + 0xa8);
     } else {
-        out->x = NiPoint3_ZERO;
-        out->y = NiPoint3_ZERO_y;
-        out->z = NiPoint3_ZERO_z;
+        out.x = NiPoint3_ZERO;
+        out.y = NiPoint3_ZERO_y;
+        out.z = NiPoint3_ZERO_z;
     }
     if (rc != nullptr) {
         RefCounted* r = reinterpret_cast<RefCounted*>(rc);

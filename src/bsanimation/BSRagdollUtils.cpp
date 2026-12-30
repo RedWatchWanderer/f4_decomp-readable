@@ -24,9 +24,10 @@
 
 // @f4 0x141734a60
 namespace ns_hkbnpSerializedRagdollInterfaceClass_ctor {
+class hkbnpSerializedRagdollInterfaceClass;
 void hkClass_ctor(void*, const char*, int, int, __int64, int, __int64, int, __int64, int, __int64, __int64, int, int);
 
-void* hkbnpSerializedRagdollInterfaceClass_ctor(void* apArg1)
+void* hkbnpSerializedRagdollInterfaceClass_ctor(hkbnpSerializedRagdollInterfaceClass* apArg1)
 {
     hkClass_ctor(apArg1, "hkbnpSerializedRagdollInterfaceClass", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     return apArg1;
@@ -56,7 +57,7 @@ struct hkbnpSerializedRagdollInterface
 
 extern unsigned char hkbnpSerializedRagdollInterface_vftable[];
 
-hkbnpSerializedRagdollInterface* hkbnpSerializedRagdollInterface_ctor(hkbnpSerializedRagdollInterface* apArg1, void* apArg2)
+hkbnpSerializedRagdollInterface* hkbnpSerializedRagdollInterface_ctor(hkbnpSerializedRagdollInterface* apArg1, hknpRagdollData* apArg2)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->pRagdollData = apArg2;

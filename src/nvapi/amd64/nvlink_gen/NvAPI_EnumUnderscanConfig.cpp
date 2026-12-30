@@ -10,7 +10,7 @@ extern void (*g_nvapi_callReturn)(int, uint64_t, int);
 
 int ValidateModuleHandle(int);
 
-int NvAPI_EnumUnderscanConfig(uint64_t hNvDisplay, uint32_t displayOutputId, uint32_t index, uint64_t config)
+int NvAPI_EnumUnderscanConfig(uint64_t hNvDisplay, unsigned long displayOutputId, unsigned long index, uint64_t config)
 {
     int s14 = 0;
     g_module_numApiInUse[s14] = g_module_numApiInUse[s14] + 1;

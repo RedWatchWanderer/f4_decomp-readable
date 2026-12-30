@@ -833,11 +833,12 @@ void CombatBehaviorEnableBlackboardFlag::SaveGame(BGSSaveFormBuffer* buffer) con
 
 // @f4 0x14116d700
 namespace ns_CombatBehaviorEnableBlackboardFlag_LoadGame {
+class BGSLoadFormBuffer;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, uint32_t* out, uint32_t a, uint32_t b);
 extern "C" void* BSTSingletonImplicit_CombatBlackboardManager_QInstance();
 extern "C" void* CombatBlackboardManager_GetFlag(void* self, uint32_t value);
 
-extern "C" void CombatBehaviorEnableBlackboardFlag_LoadGame(void** out, void* self)
+extern "C" void CombatBehaviorEnableBlackboardFlag_LoadGame(void** out, BGSLoadFormBuffer* self)
 {
     uint32_t value = 0;
     BGSLoadGameBuffer_LoadDataEndian(self, &value, 4, 4);
@@ -850,7 +851,7 @@ extern "C" void CombatBehaviorEnableBlackboardFlag_LoadGame(void** out, void* se
 namespace ns_CombatBehaviorSetBlackboardFlag_ctor {
 extern __declspec(thread) int64_t CombatBehaviorController_pCurrentThread;
 
-uint64_t CombatBehaviorSetBlackboardFlag_ctor(uint64_t self,int64_t apFlag,char abValue)
+uint64_t CombatBehaviorSetBlackboardFlag_ctor(uint64_t self,int64_t apFlag,bool abValue)
 
 {
   uint32_t *destination1;
@@ -1807,6 +1808,8 @@ void CombatBehaviorReturnToCombatArea_Update(uint8_t* self)
 
 // @f4 0x14116efe0
 namespace ns_CombatBehaviorReturnToCombatArea_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorReturnToCombatArea;
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* value);
 
 extern "C" void CombatBehaviorReturnToCombatArea_SaveGame(void* self, void* out)
@@ -1820,6 +1823,7 @@ extern "C" void CombatBehaviorReturnToCombatArea_SaveGame(void* self, void* out)
 
 // @f4 0x14116f020
 namespace ns_CombatBehaviorReturnToCombatArea_LoadGame {
+class BGSLoadFormBuffer;
 // Points both slots of the holder at the object the callee resolves from the source, keeping each
 // slot's reference count in step with the pointer it holds.
 
@@ -1832,12 +1836,12 @@ struct RefCountedObject {
 struct CombatBehaviorReturnToCombatArea {
     RefCountedObject* spPath;               // 0x0
     RefCountedObject* spCombatArea;              // 0x8
-    void LoadGame(void* source);
+    void LoadGame(BGSLoadFormBuffer* source);
 };
 
 RefCountedObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 
-void CombatBehaviorReturnToCombatArea::LoadGame(void* source)
+void CombatBehaviorReturnToCombatArea::LoadGame(BGSLoadFormBuffer* source)
 {
     RefCountedObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
     RefCountedObject* previous = spPath;
@@ -1959,6 +1963,7 @@ void CombatBehaviorFindValidLocation::LoadGame(void* source)
 
 // @f4 0x14116f990
 namespace ns_CombatDisableActionController_ctor {
+class Actor;
 extern "C" void* NiRefObject_vftable;
 extern "C" void* CombatDisableActionController_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
@@ -1971,7 +1976,7 @@ struct CombatDisableActionController {
     uint64_t unk10;
 };
 
-extern "C" CombatDisableActionController* CombatDisableActionController_ctor(CombatDisableActionController* self, void* arg)
+extern "C" CombatDisableActionController* CombatDisableActionController_ctor(CombatDisableActionController* self, Actor* arg)
 {
     self->vtable = &NiRefObject_vftable;
     self->refCount = 0;
@@ -2486,7 +2491,7 @@ struct BGSSaveGameBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatPathingGoalPolicyFindValidLocation_SaveGame(CombatPathingGoalPolicyFindValidLocation* src, BGSSaveGameBuffer* dst)
+extern "C" void CombatPathingGoalPolicyFindValidLocation_SaveGame(const CombatPathingGoalPolicyFindValidLocation* src, BGSSaveGameBuffer* dst)
 {
     uint32_t edi = dst->iBufferPosition + 0xc;
     float x = src->GoalLocation_x;

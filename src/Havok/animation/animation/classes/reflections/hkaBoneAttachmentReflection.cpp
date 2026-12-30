@@ -27,7 +27,7 @@ struct BoneAttachment
 
 void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object, uint32_t value);
 
-void finishLoadedObjecthkaBoneAttachment(BoneAttachment* attachment, uint32_t value)
+void finishLoadedObjecthkaBoneAttachment(BoneAttachment* attachment, int value)
 {
     if (attachment == 0)
         return;

@@ -136,7 +136,7 @@ static inline LocalAllocator* GlobalAllocator()
     return reinterpret_cast<LocalAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
-void hkbLayerGenerator_getInternalState(hkbLayerGenerator* source, Dest* dest)
+void hkbLayerGenerator_getInternalState(const hkbLayerGenerator* source, Dest* dest)
 {
     dest->unk10 = source->m_numActiveLayers;
 

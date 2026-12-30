@@ -20,6 +20,7 @@ void* hkRootLevelContainer_ctor(void* value)
 
 // @f4 0x141748c60
 namespace ns_hkRootLevelContainer_NamedVariant_ctor_hkClass {
+class hkClass;
 struct NamedVariant
 {
     uint64_t unk00;
@@ -415,6 +416,7 @@ void* NamedVariant::getTypeName()
 
 // @f4 0x141749900
 namespace ns_hkRootLevelContainer_NamedVariant_set_hkClass {
+class hkClass;
 void hkStringPtr_operator_assign_char(void* self, void* arg);
 void hkRefVariant_set(void* self, void* a, void* b);
 void* hkRefVariant_getClass(void* self);

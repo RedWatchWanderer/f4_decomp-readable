@@ -360,13 +360,14 @@ struct BSTempEffectDebris {
     NiAVObject* sp3D;
 };
 
-void* BSTempEffectDebris_Get3D(BSTempEffectDebris* self) {
+NiAVObject* BSTempEffectDebris_Get3D(const BSTempEffectDebris* self) {
     return self->sp3D;
 }
 }   // namespace ns_BSTempEffectDebris_Get3D
 
 // @f4 0x14072f9f0
 namespace ns_BSTempEffectDebris_AddtoDebrisCounter {
+class BSTempEffectDebris;
 // A node of the global doubly-linked list.  src: reasoned from the field accesses.
 struct ListNode {
     ListNode* next;   // +0x00
@@ -387,7 +388,7 @@ extern uint32_t      BSTempEffectDebris_DebrisLimitList_m_uiCount;  // element c
 
 // BSTempEffectDebris_AddtoDebrisCounter: insert value at the head of the global list.
 // Name unknown; kept as the address placeholder (Q9).
-void BSTempEffectDebris_AddtoDebrisCounter(void* value) {
+void BSTempEffectDebris_AddtoDebrisCounter(BSTempEffectDebris* value) {
     if (!value)
         return;
 
@@ -411,6 +412,7 @@ void BSTempEffectDebris_AddtoDebrisCounter(void* value) {
 
 // @f4 0x14072fa70
 namespace ns_BSTempEffectDebris_RemoveFromDebrisCounter {
+class BSTempEffectDebris;
 // A node of the global list: next, previous and the item.
 struct GlobalListNode {
     GlobalListNode* next;   // 00
@@ -441,7 +443,7 @@ inline GlobalList* GlobalListAllocator()
 // src: reasoned name (removes an item from a global list; the real name is not known yet).
 // Removes the last node holding the item (searching from the tail), relinking its neighbours or the list's ends,
 // and frees it.
-void BSTempEffectDebris_RemoveFromDebrisCounter(void* item)
+void BSTempEffectDebris_RemoveFromDebrisCounter(BSTempEffectDebris* item)
 {
     if (!item || !BSTempEffectDebris_DebrisLimitList.count) {
         return;

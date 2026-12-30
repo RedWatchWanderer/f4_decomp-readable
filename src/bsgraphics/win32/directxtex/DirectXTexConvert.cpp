@@ -406,7 +406,7 @@ enum
     TEXP_SCANLINE_SETALPHA = 0x1
 };
 
-void _CopyScanline(void* pDestination, size_t outSize, const void* pSource, size_t inSize, DXGI_FORMAT format, uint32_t flags)
+void _CopyScanline(void* pDestination, size_t outSize, const void* pSource, size_t inSize, DXGI_FORMAT format, unsigned long flags)
 {
     if ( flags & TEXP_SCANLINE_SETALPHA )
     {
@@ -612,7 +612,7 @@ enum
     TEXP_SCANLINE_LEGACY = 0x2
 };
 
-void _SwizzleScanline(void* pDestination, size_t outSize, const void* pSource, size_t inSize, DXGI_FORMAT format, uint32_t flags)
+void _SwizzleScanline(void* pDestination, size_t outSize, const void* pSource, size_t inSize, DXGI_FORMAT format, unsigned long flags)
 {
     switch (format)
     {
@@ -732,7 +732,7 @@ enum
     TEXP_SCANLINE_SETALPHA = 0x1
 };
 
-bool _ExpandScanline(void* pDestination, size_t outSize, DXGI_FORMAT outFormat, const void* pSource, size_t inSize, DXGI_FORMAT inFormat, uint32_t flags)
+bool _ExpandScanline(void* pDestination, size_t outSize, DXGI_FORMAT outFormat, const void* pSource, size_t inSize, DXGI_FORMAT inFormat, unsigned long flags)
 {
     switch (inFormat)
     {

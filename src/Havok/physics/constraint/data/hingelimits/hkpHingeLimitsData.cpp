@@ -382,6 +382,7 @@ void hkpHingeLimitsData_getConstraintInfo(hkpHingeLimitsData* apArg1, void* apAr
 
 // @f4 0x14192d050
 namespace ns_hkpHingeLimitsData_getRuntimeInfo {
+class hkpHingeLimitsData;
 struct RuntimeInfo;
 
 struct RuntimeInfo
@@ -391,7 +392,7 @@ struct RuntimeInfo
 };
 
 
-void hkpHingeLimitsData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpHingeLimitsData_getRuntimeInfo(const hkpHingeLimitsData* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
     apArg3->m_numSolverResults = 3;
     apArg3->m_sizeOfExternalRuntime = 0x1c;

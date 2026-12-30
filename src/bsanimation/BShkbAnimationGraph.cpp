@@ -2428,10 +2428,10 @@ class NiAVObject;
 struct BShkbAnimationGraph {
     char m_pad_0x0[0x388];
     NiAVObject* spSkeletonRoot;
-    void* GetTargetImpl();
+    NiAVObject* GetTargetImpl();
 };
 
-void* BShkbAnimationGraph::GetTargetImpl() { return spSkeletonRoot; }
+NiAVObject* BShkbAnimationGraph::GetTargetImpl() { return spSkeletonRoot; }
 }   // namespace ns_BShkbAnimationGraph_GetTargetImpl
 
 // @f4 0x141622190
@@ -2647,10 +2647,10 @@ struct BShkbAnimationGraph
     ProjectDBData* data;       // 0x370
     hkbBehaviorGraph* sphkbBehaviorGraph;                   // 0x378
 
-    bool BShkbAnimationGraph_GetStateImpl(BSFixedString* out);
+    bool BShkbAnimationGraph_GetStateImpl(BSFixedString& out);
 };
 
-bool BShkbAnimationGraph::BShkbAnimationGraph_GetStateImpl(BSFixedString* out)
+bool BShkbAnimationGraph::BShkbAnimationGraph_GetStateImpl(BSFixedString& out)
 {
     IndexData* indexData = BShkbUtils_GetCurrentVariableSetFromGraph(sphkbBehaviorGraph);
     if (indexData)
@@ -2668,7 +2668,7 @@ bool BShkbAnimationGraph::BShkbAnimationGraph_GetStateImpl(BSFixedString* out)
             int nameIndex = indexData->indices[index];
             if (nameIndex >= 0 && (uint32_t)nameIndex < data->nameCount)
             {
-                BSFixedString_operator_assign(out, &data->names[(uint32_t)nameIndex]);
+                BSFixedString_operator_assign(&out, &data->names[(uint32_t)nameIndex]);
                 return true;
             }
         }
@@ -2882,6 +2882,7 @@ bool BShkbAnimationGraph::BShkbAnimationGraph_GetVariableImpl_NiPoint3(void* key
 
 // @f4 0x141626bb0
 namespace ns_BShkbAnimationGraph_GetVariableImpl_NiQuaternion {
+class BShkbAnimationGraph;
 extern "C" bool BShkbAnimationGraph_GetQuadVariableImplHelper_hkQuaternionf(void* self, void* a2, void* out);
 
 extern "C" void BShkbAnimationGraph_GetVariableImpl_NiQuaternion(void* self, void* arVarName, float* out)
@@ -2915,7 +2916,7 @@ struct BShkbAnimationGraph {
     hkbRagdollInterface* CharacterInstance_m_ragdollInterface;
 };
 
-bool BShkbAnimationGraph_HasRagdollImpl(BShkbAnimationGraph* self) { return self->CharacterInstance_m_ragdollInterface != 0; }
+bool BShkbAnimationGraph_HasRagdollImpl(const BShkbAnimationGraph* self) { return self->CharacterInstance_m_ragdollInterface != 0; }
 }   // namespace ns_BShkbAnimationGraph_HasRagdollImpl
 
 // @f4 0x141626c40
@@ -2955,7 +2956,7 @@ struct BShkbAnimationGraph {
     void* pPhysicsWorld;
 };
 
-void BShkbAnimationGraph_SetPhysicsWorldImpl(BShkbAnimationGraph* self, void* v) { self->pPhysicsWorld = v; }
+void BShkbAnimationGraph_SetPhysicsWorldImpl(BShkbAnimationGraph* self, bhkWorld* v) { self->pPhysicsWorld = v; }
 }   // namespace ns_BShkbAnimationGraph_SetPhysicsWorldImpl
 
 // @f4 0x141627190
@@ -3363,7 +3364,7 @@ struct BShkbAnimationGraph
     hkbRagdollInterface* CharacterInstance_m_ragdollInterface;
 };
 
-void BShkbAnimationGraph_GetRagdollPoseAABBImpl(BShkbAnimationGraph* self, hkAabb& out)
+void BShkbAnimationGraph_GetRagdollPoseAABBImpl(const BShkbAnimationGraph* self, hkAabb& out)
 {
     void* iface = BSRagdollUtils_GetNPRagdollInterface(self->CharacterInstance_m_ragdollInterface);
     if (!iface)
@@ -3385,8 +3386,9 @@ void BShkbAnimationGraph_GetRagdollPoseAABBImpl(BShkbAnimationGraph* self, hkAab
 
 // @f4 0x141627b30
 namespace ns_BShkbAnimationGraph_GetRagdollPhysicsWorldImpl {
+class BShkbAnimationGraph;
 extern "C" void* BSRagdollUtils_GetNPRagdollInterface(void*);
-void BShkbAnimationGraph_GetRagdollPhysicsWorldImpl(const void* self, void** outWorld, void** outBh) {
+void BShkbAnimationGraph_GetRagdollPhysicsWorldImpl(BShkbAnimationGraph* self, void** outWorld, void** outBh) {
     void* rag = *(void**)((const char*)self + 0x210);
     void* iface = BSRagdollUtils_GetNPRagdollInterface(rag);
     if (iface && *(void**)((char*)iface + 0x18)) {
@@ -3447,7 +3449,7 @@ public:
 
 unsigned __int64 BSRagdollUtils_GetNPRagdollInterface(hkbRagdollInterface*);
 
-unsigned char BShkbAnimationGraph_IsPhysicsDrivenImpl(BShkbAnimationGraph* apThis)
+unsigned char BShkbAnimationGraph_IsPhysicsDrivenImpl(const BShkbAnimationGraph* apThis)
 {
 	if (apThis->pPhysicsWorld)
 	{
@@ -3573,7 +3575,7 @@ struct BShkbAnimationGraph {
 };
 
 // src: reasoned; hkbnpRagdollInterface_setAddedToWorld with the flag on what BSRagdollUtils_GetNPRagdollInterface finds for the +0x210 source. Name unknown.
-void BShkbAnimationGraph_SetRagdollInWorldCacheValueImpl(const BShkbAnimationGraph* object, bool flag)
+void BShkbAnimationGraph_SetRagdollInWorldCacheValueImpl(BShkbAnimationGraph* object, bool flag)
 {
     void* item = BSRagdollUtils_GetNPRagdollInterface(object->CharacterInstance_m_ragdollInterface);
     if (item) {
@@ -3598,6 +3600,7 @@ hkbBehaviorGraph* p = arContext.m_behavior ? arContext.m_behavior : arContext.m_
 
 // @f4 0x141627dd0
 namespace ns_BShkbAnimationGraphHelpers_GetGraphFromRootBehavior {
+class BShkbAnimationGraph;
 struct hkbBehaviorGraph {
     uint64_t unk00;
     uint64_t unk08;
@@ -3608,8 +3611,8 @@ struct hkbBehaviorGraph {
     void* m_userData;
 };
 
-void* BShkbAnimationGraphHelpers_GetGraphFromRootBehavior(hkbBehaviorGraph* self) {
-    return self->m_userData;
+void* BShkbAnimationGraphHelpers_GetGraphFromRootBehavior(const hkbBehaviorGraph& self) {
+    return self.m_userData;
 }
 }   // namespace ns_BShkbAnimationGraphHelpers_GetGraphFromRootBehavior
 
@@ -3625,7 +3628,9 @@ float BShkbAnimationGraphHelpers_GetMinimumInterpolationDistance()
 
 // @f4 0x141627df0
 namespace ns_BShkbAnimationGraphHelpers_GetStringEventPayloadFromPayload {
-void* BShkbAnimationGraphHelpers_GetStringEventPayloadFromPayload(void* value)
+class hkbStringEventPayload;
+class hkbEventPayload;
+void* BShkbAnimationGraphHelpers_GetStringEventPayloadFromPayload(hkbEventPayload* value)
 {
     return value;
 }
@@ -15258,10 +15263,10 @@ struct NonTransControllerTargetFinder
     void* pRoot;                // 0x08
     uint32_t id;                // 0x10
 
-    NonTransControllerTargetFinder* NonTransControllerTargetFinder_ctor(Ref* source, void* extra);
+    NonTransControllerTargetFinder* NonTransControllerTargetFinder_ctor(Ref* source, NiAVObject* extra);
 };
 
-NonTransControllerTargetFinder* NonTransControllerTargetFinder::NonTransControllerTargetFinder_ctor(Ref* source, void* extraArg)
+NonTransControllerTargetFinder* NonTransControllerTargetFinder::NonTransControllerTargetFinder_ctor(Ref* source, NiAVObject* extraArg)
 {
     object = *source;
     pRoot = extraArg;

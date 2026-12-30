@@ -202,10 +202,11 @@ Vec3_141c2ebf0* NiPosKey_GenInterpDefault(Vec3_141c2ebf0* out, float t, const ch
 
 // @f4 0x141c2ecd0
 namespace ns_NiPosKeyautoloader_ctor {
+struct NiPosKeyautoloader;
 extern int NiPosKeyautoloaderresult;
 int NiPosKey_RegisterLoader(void*);
 
-void* NiPosKeyautoloader_ctor(void* apArg1)
+void* NiPosKeyautoloader_ctor(NiPosKeyautoloader* apArg1)
 {
     NiPosKeyautoloaderresult = NiPosKey_RegisterLoader(apArg1);
     return apArg1;

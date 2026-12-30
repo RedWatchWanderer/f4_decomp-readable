@@ -200,6 +200,7 @@ Record::~Record()
 
 // @f4 0x1410bf710
 namespace ns_CombatBehaviorController_Start {
+class CombatBehaviorTreeNode;
 extern int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
@@ -413,6 +414,7 @@ void CombatBehaviorController::CombatBehaviorController_Update()
 
 // @f4 0x1410bf9c0
 namespace ns_CombatBehaviorController_UpdateThread {
+class CombatBehaviorController;
 struct CombatBehaviorThread;
 
 class CombatBehaviorTreeNode;
@@ -427,7 +429,7 @@ void CombatBehaviorController_RemoveThread(void*, void*);
 unsigned char CombatBehaviorThread_StartUpdate(void*, void*);
 unsigned char CombatBehaviorThread_Update(void*);
 
-void CombatBehaviorController_UpdateThread(void* apArg1, CombatBehaviorThread* apArg2)
+void CombatBehaviorController_UpdateThread(CombatBehaviorController* apArg1, CombatBehaviorThread* apArg2)
 {
     if ((CombatBehaviorThread_StartUpdate(apArg2, apArg2)) != 0)
     {
@@ -514,6 +516,7 @@ void CombatBehaviorController::Abort()
 
 // @f4 0x1410bfbb0
 namespace ns_CombatBehaviorController_AbortThreads {
+class CombatBehaviorTreeNode;
 class BSScrapArrayAllocator {
 public:
     void Deallocate() throw();
@@ -651,6 +654,7 @@ void CombatBehaviorController::AddThread(CombatBehaviorThread* apThread)
 
 // @f4 0x1410bff20
 namespace ns_CombatBehaviorController_QueueThread {
+class CombatBehaviorThread;
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern __declspec(thread) void* CombatBehaviorController_pCurrentThread;
 
@@ -662,13 +666,13 @@ struct ThreadStack {
 struct CombatBehaviorController {
     char pad0[0x48];
     ThreadStack currentThreadStack;
-    void QueueThread(void* thread);
+    void QueueThread(CombatBehaviorThread* thread);
 };
 
 void BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Remove(ThreadStack* stack, uint32_t index, uint32_t count);
 uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t itemSize);
 
-void CombatBehaviorController::QueueThread(void* thread)
+void CombatBehaviorController::QueueThread(CombatBehaviorThread* thread)
 {
     if (CombatBehaviorController_pCurrentThread != 0) {
         ThreadStack* stack = &currentThreadStack;
@@ -1362,6 +1366,7 @@ void CombatBehaviorController::FindThreads(CombatBehaviorThread* apThread, Comba
 
 // @f4 0x1410c0b30
 namespace ns_CombatBehaviorController_GetCurrentCombatState {
+class CombatState;
 // src: reasoned name
 struct Leaf {
     char unknown000[0x48];
@@ -1391,6 +1396,7 @@ void* CombatBehaviorController_GetCurrentCombatState()
 
 // @f4 0x1410c0b70
 namespace ns_CombatBehaviorController_GetCurrentCombatInventory {
+class CombatInventory;
 // src: reasoned name
 struct Leaf {
     char unknown000[0x50];
@@ -1420,6 +1426,7 @@ void* CombatBehaviorController_GetCurrentCombatInventory()
 
 // @f4 0x1410c0bb0
 namespace ns_CombatBehaviorController_GetCurrentCombatGroup {
+class CombatGroup;
 // src: reasoned name
 struct Leaf {
     char unknown000[0x40];
@@ -1449,6 +1456,7 @@ void* CombatBehaviorController_GetCurrentCombatGroup()
 
 // @f4 0x1410c0bf0
 namespace ns_CombatBehaviorController_GetCurrentCombatStyle {
+class TESCombatStyle;
 // src: reasoned name
 struct Leaf {
     char unknown000[0x80];
@@ -1491,6 +1499,7 @@ uint64_t CombatBehaviorController_GetCurrentCombatController()
 
 // @f4 0x1410c0c60
 namespace ns_CombatBehaviorController_GetCurrentCombatBlackboard {
+class CombatBlackboard;
 // src: reasoned name
 struct Leaf {
     char unknown000[0x58];

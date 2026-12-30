@@ -66,7 +66,7 @@ inline void operator delete(void*, void*) {}
 
 
 // src: PC_PDB_2019 0x140e37ec0
-void AIProcess_SetActorsDetectionEvent(Self* self, void* unused, Arg3* arLocation, uint32_t aiSoundLevel, Extra* apRef)
+void AIProcess_SetActorsDetectionEvent(Self* self, void* unused, Arg3* arLocation, int aiSoundLevel, Extra* apRef)
 {
     Holder* holder = self->holder;
     if (holder == 0)

@@ -139,7 +139,7 @@ struct ButtonEvent
     float fHeldDownSecs;
 };
 
-bool TerminalMenuUtils_IsCloseMenuButtonEvent(ButtonEvent* state)
+bool TerminalMenuUtils_IsCloseMenuButtonEvent(const ButtonEvent& state)
 {
     if ((UserEvents_QCancel_local_static_guard & 1) == 0)
     {
@@ -148,11 +148,11 @@ bool TerminalMenuUtils_IsCloseMenuButtonEvent(ButtonEvent* state)
         atexit_atonexit(&atexit_UserEvents_QCancel_CancelStr);
     }
 
-    if (state->strUserEvent == UserEvents_QCancel_CancelStr)
+    if (state.strUserEvent == UserEvents_QCancel_CancelStr)
     {
-        if (state->fValue != 0.0f)
+        if (state.fValue != 0.0f)
         {
-            if (fTerminalHoldButtonClose_uValue_str <= state->fHeldDownSecs)
+            if (fTerminalHoldButtonClose_uValue_str <= state.fHeldDownSecs)
                 return true;
         }
     }

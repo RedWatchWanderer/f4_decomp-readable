@@ -686,6 +686,7 @@ void CombatBehaviorAdvance::Exit()
 
 // @f4 0x1410f8440
 namespace ns_CombatBehaviorAdvance_SaveGame {
+class BGSSaveFormBuffer;
 // Callee at 0x14108bbf0: feeds one tagged value into the object in rcx.
 void CombatObjectT_Save_CombatObject(void* collector, void* value);
 
@@ -699,11 +700,11 @@ struct CombatBehaviorAdvance {
     CombatTrackTargetAimController* spAimController;
     CombatTargetLocationSearch* spTargetLocationSearch;
     CombatTargetLocationSearchResult* spTargetLocationSearchResult;
-    void SaveGame(void* collector);
+    void SaveGame(BGSSaveFormBuffer* collector);
 };
 
 // Visit all four values held by this quad with the given collector.
-void CombatBehaviorAdvance::SaveGame(void* collector)
+void CombatBehaviorAdvance::SaveGame(BGSSaveFormBuffer* collector)
 {
     CombatObjectT_Save_CombatObject(collector, spPath);
     CombatObjectT_Save_CombatObject(collector, spAimController);
@@ -846,6 +847,7 @@ void CombatBehaviorSurround::SaveGame(unsigned __int64 auiArg1)
 
 // @f4 0x1410f8d00
 namespace ns_CombatBehaviorSurround_LoadGame {
+class BGSLoadFormBuffer;
 extern "C" long _InterlockedIncrement(long* addend);
 extern "C" long _InterlockedDecrement(long* addend);
 
@@ -859,12 +861,12 @@ struct CombatPath
 struct CombatBehaviorSurround
 {
     CombatPath* spPath;
-    void LoadGame(void* source);
+    void LoadGame(BGSLoadFormBuffer* source);
 };
 
 CombatPath* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 
-void CombatBehaviorSurround::LoadGame(void* source)
+void CombatBehaviorSurround::LoadGame(BGSLoadFormBuffer* source)
 {
     CombatPath* newObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
     CombatPath* oldObject = spPath;
@@ -1335,6 +1337,8 @@ void CombatBehaviorFallback::Enter()
 
 // @f4 0x1410f9550
 namespace ns_CombatBehaviorFallback_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorFallback;
 extern "C" void AITimer_SaveGame(void* self, void* arg);
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 
@@ -1349,6 +1353,7 @@ extern "C" void CombatBehaviorFallback_SaveGame(void* self, void* arg)
 
 // @f4 0x1410f9590
 namespace ns_CombatBehaviorFallback_LoadGame {
+class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -1398,10 +1403,10 @@ struct CombatBehaviorFallback
 	AITimer               CheckPathTimer;    // 08
 	AITimer               WaitTimer;   // 10
 
-	void CombatBehaviorFallback_LoadGame(void* a_source);
+	void CombatBehaviorFallback_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorFallback::CombatBehaviorFallback_LoadGame(void* a_source)
+void CombatBehaviorFallback::CombatBehaviorFallback_LoadGame(BGSLoadFormBuffer* a_source)
 {
 	AITimer_LoadGame(&CheckPathTimer, a_source);
 	AITimer_LoadGame(&WaitTimer, a_source);
@@ -1421,6 +1426,8 @@ void CombatBehaviorFallback::CombatBehaviorFallback_LoadGame(void* a_source)
 
 // @f4 0x1410f9c20
 namespace ns_CombatBehaviorFallbackToRanged_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorFallbackToRanged;
 void AITimer_SaveGame(void*, void*);
 void CombatObjectT_Save_CombatObject(void*, void*);
 
@@ -1433,6 +1440,7 @@ void CombatBehaviorFallbackToRanged_SaveGame(void* apArg1, void* apArg2)
 
 // @f4 0x1410f9c60
 namespace ns_CombatBehaviorFallbackToRanged_LoadGame {
+class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -1480,10 +1488,10 @@ struct CombatBehaviorFallbackToRanged
 	NiPointer<NiRefObject> m_pointer;  // 00
 	AITimer               CheckPathTimer;   // 08
 
-	void CombatBehaviorFallbackToRanged_LoadGame(void* a_source);
+	void CombatBehaviorFallbackToRanged_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorFallbackToRanged::CombatBehaviorFallbackToRanged_LoadGame(void* a_source)
+void CombatBehaviorFallbackToRanged::CombatBehaviorFallbackToRanged_LoadGame(BGSLoadFormBuffer* a_source)
 {
 	NiRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a_source);
 	NiRefObject* old = m_pointer.m_object;
@@ -1502,6 +1510,8 @@ void CombatBehaviorFallbackToRanged::CombatBehaviorFallbackToRanged_LoadGame(voi
 
 // @f4 0x1410fa670
 namespace ns_CombatBehaviorCircle_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorCircle;
 extern "C" {
     void AITimer_SaveGame(void* param);
     void CombatObjectT_Save_CombatObject(void* param1, void* param2);
@@ -1520,6 +1530,7 @@ void CombatBehaviorCircle_SaveGame(void* self, void* apSaveGameBuffer) {
 
 // @f4 0x1410fa6b0
 namespace ns_CombatBehaviorCircle_LoadGame {
+class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -1567,10 +1578,10 @@ struct CombatBehaviorCircle
 	NiPointer<NiRefObject> m_pointer;  // 00
 	AITimer               CheckPathTimer;   // 08
 
-	void CombatBehaviorCircle_LoadGame(void* a_source);
+	void CombatBehaviorCircle_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorCircle::CombatBehaviorCircle_LoadGame(void* a_source)
+void CombatBehaviorCircle::CombatBehaviorCircle_LoadGame(BGSLoadFormBuffer* a_source)
 {
 	AITimer_LoadGame(&CheckPathTimer, a_source);
 	NiRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a_source);
@@ -1589,6 +1600,8 @@ void CombatBehaviorCircle::CombatBehaviorCircle_LoadGame(void* a_source)
 
 // @f4 0x1410fad60
 namespace ns_CombatBehaviorBackoff_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorBackoff;
 extern "C" {
     void AITimer_SaveGame(void* param);
     void CombatObjectT_Save_CombatObject(void* param1, void* param2);
@@ -1607,6 +1620,7 @@ void CombatBehaviorBackoff_SaveGame(void* self, void* apSaveGameBuffer) {
 
 // @f4 0x1410fada0
 namespace ns_CombatBehaviorBackoff_LoadGame {
+class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -1654,10 +1668,10 @@ struct CombatBehaviorBackoff
 	NiPointer<NiRefObject> m_pointer;  // 00
 	AITimer               CheckPathTimer;   // 08
 
-	void CombatBehaviorBackoff_LoadGame(void* a_source);
+	void CombatBehaviorBackoff_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorBackoff::CombatBehaviorBackoff_LoadGame(void* a_source)
+void CombatBehaviorBackoff::CombatBehaviorBackoff_LoadGame(BGSLoadFormBuffer* a_source)
 {
 	AITimer_LoadGame(&CheckPathTimer, a_source);
 	NiRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a_source);

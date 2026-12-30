@@ -453,7 +453,7 @@ __int64 TESQuest_GetAlias_uint(__int64, int);
 __int64 GameScript_GetInventoryObjectBase(__int64, __int64);
 unsigned char BSInputEnableManager_IsLayerInUse(__int64, __int64);
 
-unsigned char GameScript_HandlePolicy_IsHandleObjectAvailable(__int64 self, __int64 auiHandle)
+unsigned char GameScript_HandlePolicy_IsHandleObjectAvailable(__int64 self, unsigned __int64 auiHandle)
 {
     __int64 v1003;
     __int64 v1004;
@@ -4564,6 +4564,7 @@ void BSTScatterTableKernel_NoOpFunctor_uint64_bool()
 
 // @f4 0x1412e7d40
 namespace ns_GameScript_FindActiveEffectFunctor_QEffect {
+class ActiveEffect;
 struct FindActiveEffectFunctor {
     uint64_t unk00;
     void* spEffect;

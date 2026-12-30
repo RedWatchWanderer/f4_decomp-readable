@@ -596,7 +596,7 @@ struct MissileProjectile
 	unsigned int eImpactResult;
 };
 
-unsigned char MissileProjectile_GetKillOnCollision(MissileProjectile* apThis)
+unsigned char MissileProjectile_GetKillOnCollision(const MissileProjectile* apThis)
 {
 	if (apThis->eImpactResult == 1)
 	{
@@ -622,7 +622,7 @@ struct MissileProjectile
 
 unsigned char Projectile_GetAllowMovement();
 
-unsigned char MissileProjectile_GetAllowMovement(MissileProjectile* apThis)
+unsigned char MissileProjectile_GetAllowMovement(const MissileProjectile* apThis)
 {
 	unsigned char allowMovement = Projectile_GetAllowMovement();
 	if (!(unsigned char)allowMovement)
@@ -979,6 +979,7 @@ void MissileProjectile_Revert(uint8_t* self, uint8_t* apLoadGameBuffer)
 
 // @f4 0x140fc4910
 namespace ns_MissileProjectile_ShouldReorient {
+class MissileProjectile;
 // The object reached through the projectile's slot at +0xe0.  src: reasoned name
 struct Node
 {

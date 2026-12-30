@@ -248,6 +248,7 @@ void hkbWorld_deactivateAllCharacters(Container* container)
 
 // @f4 0x1418c2100
 namespace ns_hkbWorld_addListener {
+class hkbWorldListener;
 struct PtrArray {
     void** data;
     uint32_t size;
@@ -257,14 +258,14 @@ struct PtrArray {
 struct hkbWorld {
     uint8_t unk00[0x30];
     PtrArray array;
-    void addListener(void* value);
+    void addListener(hkbWorldListener* value);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, PtrArray* array, uint32_t allocatorTag);
 
-void hkbWorld::addListener(void* value)
+void hkbWorld::addListener(hkbWorldListener* value)
 {
     PtrArray* array = &this->array;
 
@@ -531,7 +532,7 @@ void hkbWorld_beginStepMultithreaded(hkbWorld*, float);
 unsigned char hkbWorld_getMoreJobsMultithreaded(hkbWorld*, void*);
 void hkJobQueue_processAllJobs(void*, unsigned char);
 
-void hkbWorld_stepMultithreaded(hkbWorld* apArg1, float apArg2, void* apArg3, hkThreadPool* apArg4)
+void hkbWorld_stepMultithreaded(hkbWorld* apArg1, float apArg2, void* apArg3, hkThreadPool& apArg4)
 {
     Object2* tls;
     Object3* entry;
@@ -571,9 +572,9 @@ void hkbWorld_stepMultithreaded(hkbWorld* apArg1, float apArg2, void* apArg3, hk
         void* stage3 = (void*)str_Ststage3;
         do
         {
-            apArg4->processJobQueue(apArg3, 15);
+            apArg4.processJobQueue(apArg3, 15);
             hkJobQueue_processAllJobs(apArg3, 1);
-            apArg4->waitForCompletion();
+            apArg4.waitForCompletion();
             count = count + 1;
             if (count == 1)
             {
@@ -1169,6 +1170,7 @@ void hkbWorld::updateAllCharacters(float deltaTime)
 
 // @f4 0x1418c3560
 namespace ns_hkbWorld_updateCharacter {
+class hkbWorld;
 struct Object;
 struct Object2;
 struct hkbCharacter;
@@ -1222,7 +1224,7 @@ void* hkbBehaviorGraph_handleEvents(void*, void*, void*);
 void* hkbWorld_notifyListenersOfEvents(void*, void*, void*, unsigned char);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hkbWorld_updateCharacter(float apArg1, void* apArg2, hkbCharacter* apArg3, void* apArg4)
+void hkbWorld_updateCharacter(float apArg1, void* apArg2, hkbCharacter& apArg3, hkbWorld* apArg4)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -1232,13 +1234,13 @@ void hkbWorld_updateCharacter(float apArg1, void* apArg2, hkbCharacter* apArg3, 
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    hkbBehaviorGraph* value6 = apArg3->m_behaviorGraph;
-    void* value7 = apArg3->m_eventQueue;
+    hkbBehaviorGraph* value6 = apArg3.m_behaviorGraph;
+    void* value7 = apArg3.m_eventQueue;
     if (apArg4 != 0)
     {
         void* value3 = value6;
         void* value4 = value7;
-        hkbWorld_notifyListenersOfEvents(apArg4, apArg3, value7, 0);
+        hkbWorld_notifyListenersOfEvents(apArg4, &apArg3, value7, 0);
         value6 = (hkbBehaviorGraph*)value3;
         value7 = value4;
     }
@@ -1246,12 +1248,12 @@ void hkbWorld_updateCharacter(float apArg1, void* apArg2, hkbCharacter* apArg3, 
     value6->update(apArg2, apArg1);
     if (apArg4 != 0)
     {
-        hkbWorld_notifyListenersOfEvents(apArg4, apArg3, value7, 1);
+        hkbWorld_notifyListenersOfEvents(apArg4, &apArg3, value7, 1);
     }
     hkbBehaviorGraph_handleEvents(value6, apArg2, value7);
-    if (apArg3->m_ragdollDriver != 0)
+    if (apArg3.m_ragdollDriver != 0)
     {
-        hkbRagdollDriver_preGenerate(apArg3->m_ragdollDriver, apArg2, 0.0f);
+        hkbRagdollDriver_preGenerate(apArg3.m_ragdollDriver, apArg2, 0.0f);
     }
     Object* result8 = TlsGetValue(hkMonitorStream_m_instance);
     if (result8->m8 < result8->m18)

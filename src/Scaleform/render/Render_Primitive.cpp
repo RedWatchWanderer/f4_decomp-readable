@@ -5625,7 +5625,7 @@ unsigned char Scaleform_RefCountImpl_Release(__int64);
 unsigned char Scaleform_ArrayBase_InsertAt_Primitive(__int64, __int64, __int64);
 unsigned char Scaleform_Render_MatrixPoolImpl_DataHeader_Release(__int64);
 
-unsigned char Scaleform_Render_Primitive_Insert(__int64 self, int index, __int64 pmesh, __int64 m)
+unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index, __int64 pmesh, __int64 m)
 {
     struct { __int64 q[2]; } lframe;
     __int64 v1008;

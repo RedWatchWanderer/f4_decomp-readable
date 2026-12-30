@@ -62,7 +62,7 @@ struct BSNavmeshWaypoint {
     uint32_t uiFlags;
 };
 
-extern "C" void BSNavmeshWaypoint_Write(BSNavmeshWaypoint* self, void* writer)
+extern "C" void BSNavmeshWaypoint_Write(const BSNavmeshWaypoint* self, void* writer)
 {
     void** vtbl = *reinterpret_cast<void***>(writer);
     typedef void (*SetFloatFn)(void*, float);
@@ -205,10 +205,10 @@ class BSNavmeshInfo;
 struct BSNavmesh {
     char m_pad_0x0[0x1e8];
     BSNavmeshInfo* pNavmeshInfo;
-    void* QNavmeshInfo();
+    BSNavmeshInfo* QNavmeshInfo();
 };
 
-void* BSNavmesh::QNavmeshInfo() { return pNavmeshInfo; }
+BSNavmeshInfo* BSNavmesh::QNavmeshInfo() { return pNavmeshInfo; }
 }   // namespace ns_BSNavmesh_QNavmeshInfo
 
 // @f4 0x1424ad090
@@ -239,14 +239,14 @@ struct BSNavmeshTriHandle
 
 bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(void* object, Holder** out);
 
-BSNavmeshTriangle* BSNavmesh_GetTriangle(BSNavmeshTriHandle* handle)
+BSNavmeshTriangle* BSNavmesh_GetTriangle(const BSNavmeshTriHandle& handle)
 {
     BSNavmeshTriangle* result = 0;
     Holder* holder = 0;
-    if (handle->pNavMeshInfo && BSNavmeshInfo_GetNavMesh_BSTSmartPointer(handle->pNavMeshInfo, &holder))
+    if (handle.pNavMeshInfo && BSNavmeshInfo_GetNavMesh_BSTSmartPointer(handle.pNavMeshInfo, &holder))
     {
-        if (handle->usTriangle < holder->count)
-            result = holder->entries + handle->usTriangle;
+        if (handle.usTriangle < holder->count)
+            result = holder->entries + handle.usTriangle;
     }
     Holder* p = holder;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
@@ -1335,9 +1335,10 @@ bool BSNavmesh::GetMatchingTri(unsigned short ausTriangleIndex, int aiEdgeIndex,
 
 // @f4 0x1424aefe0
 namespace ns_BSNavmesh_GetMatchingTri_ushort_int {
+class BSNavmesh;
 bool BSNavmesh_GetMatchingEdge_ushort_int(void* a, void* b, void* c, void** result, void* e, uint8_t* extra);
 
-bool BSNavmesh_GetMatchingTri_ushort(void* a, void* b, void* c, void** out, void* e)
+bool BSNavmesh_GetMatchingTri_ushort(BSNavmesh* a, void* b, void* c, void** out, void* e)
 {
     void* result = 0;
     uint8_t extra;
@@ -1598,8 +1599,8 @@ int32_t BSNavmesh_GetMatchingEdge_ushort_int(void* data, uint16_t kind, uint32_t
 
 // Forwards the source's data, kind and count to BSNavmesh_GetMatchingEdge_ushort_int together with the target and the addresses of its
 // two trailing fields. Returns the callee's result.
-int32_t BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(BSFastNavmeshEdgeHandle* source, KeyedTarget* target) {
-    int32_t result = BSNavmesh_GetMatchingEdge_ushort_int(source->pNavMesh, source->usTriangle, source->iEdgeIndex, target, &target->field08,
+int32_t BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& source, KeyedTarget* target) {
+    int32_t result = BSNavmesh_GetMatchingEdge_ushort_int(source.pNavMesh, source.usTriangle, source.iEdgeIndex, target, &target->field08,
                                    &target->field10);
     return result;
 }
@@ -1746,15 +1747,15 @@ struct BSFastNavmeshEdgeHandle
     int32_t iEdgeIndex;
 };
 
-int32_t BSNavmesh_GetEdgeType(BSFastNavmeshEdgeHandle* object)
+int32_t BSNavmesh_GetEdgeType(const BSFastNavmeshEdgeHandle& object)
 {
-    uint16_t count = object->usTriangle;
-    Entry* entry = &object->pNavMesh->Triangles_pBuffer[count];
-    int32_t index = object->iEdgeIndex;
+    uint16_t count = object.usTriangle;
+    Entry* entry = &object.pNavMesh->Triangles_pBuffer[count];
+    int32_t index = object.iEdgeIndex;
     if (entry->flags & (1u << index))
     {
         uint16_t value = entry->indices[index];
-        return object->pNavMesh->ExtraEdgeInfo_pBuffer[value * 3];
+        return object.pNavMesh->ExtraEdgeInfo_pBuffer[value * 3];
     }
     return -1;
 }
@@ -2755,6 +2756,7 @@ void BSNavmesh::GetCircumCenter2D(unsigned short triangleIndex, NiPoint3& center
 
 // @f4 0x1424b26b0
 namespace ns_BSNavmesh_FindTriangleForLocation {
+class BSNavmesh;
 struct Holder {
     uint64_t pad00;
     uint8_t member[8];   // 08
@@ -2791,6 +2793,7 @@ void BSNavmesh_FindClosestTriangleForLocation(unsigned __int64 auiArg0, unsigned
 
 // @f4 0x1424b3120
 namespace ns_BSNavmesh_IsPointInsideNavmesh {
+class BSNavmesh;
 // The global owner of the queried object.  src: reasoned name
 extern "C" void* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
@@ -2799,7 +2802,7 @@ extern "C" unsigned short BSNavmesh_FindTriangleForLocation_float(void* a1, void
 
 // Reports whether the object has a valid identifier.
 // src: reasoned name
-bool BSNavmesh_IsPointInsideNavmesh(void* self, void* arPoint)
+bool BSNavmesh_IsPointInsideNavmesh(BSNavmesh* self, void* arPoint)
 {
     unsigned short local;
     unsigned short id = BSNavmesh_FindTriangleForLocation_float(self, arPoint, (char*)BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8, &local);
@@ -2809,9 +2812,10 @@ bool BSNavmesh_IsPointInsideNavmesh(void* self, void* arPoint)
 
 // @f4 0x1424b3150
 namespace ns_BSNavmesh_IsPointInsideNavmesh_FindTriangleForLocationFilter {
+class BSNavmesh;
 uint16_t BSNavmesh_FindTriangleForLocation_float(void* a, void* b, void* c, void* out);
 
-bool BSNavmesh_IsPointInsideNavmesh_FindTriangleForLocationFilter(void* a, void* b, void* c)
+bool BSNavmesh_IsPointInsideNavmesh_FindTriangleForLocationFilter(BSNavmesh* a, void* b, void* c)
 {
     uint64_t out;
     return BSNavmesh_FindTriangleForLocation_float(a, b, c, &out) != 0xffff;
@@ -2932,6 +2936,7 @@ bool BSNavmesh::IsPointInsideTriangle(unsigned short asTriangleIndex, const NiPo
 
 // @f4 0x1424b34d0
 namespace ns_BSNavmesh_ComputeNavMeshZForLocation {
+class BSNavmesh;
 struct FindTriangleForLocationFilterCheckDeltaZ {
   virtual void Check();
   float x;
@@ -3607,6 +3612,7 @@ bool BSNavmesh::DoesSegmentCrossEdge(unsigned short aiTriangle, int aiEdge,
 
 // @f4 0x1424b5510
 namespace ns_BSNavmesh_AddObstacle {
+class BSNavmesh;
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSlot {
@@ -3623,7 +3629,7 @@ void BSNavmeshObstacleCutter_ctor(BSNavmeshObstacleCutter* w);
 bool BSNavmeshObstacleCutter_CutNavmesh(BSNavmeshObstacleCutter* w, void* a, void* b, bool x, bool y);
 void BSNavmeshObstacleCutter_dtor(BSNavmeshObstacleCutter* w);
 
-bool BSNavmesh_AddObstacle(void* a, void* b)
+bool BSNavmesh_AddObstacle(BSNavmesh* a, void* b)
 {
     ContextSlot context(0x48);
     BSNavmeshObstacleCutter w;
@@ -4882,6 +4888,7 @@ void BSNavmesh::GetPrecutIDsForTriangle(uint16_t word, ResultArray* result)
 
 // @f4 0x1424b86e0
 namespace ns_BSNavmesh_ApplyActivePrecuts {
+class BSNavmesh;
 extern "C" void BSNavmesh_UpdatePrecutState(void* ctx, uint32_t key, bool flag);
 struct Entry {
     uint32_t key;
@@ -4932,7 +4939,7 @@ struct Table {
 
 // Iterates occupied precut entries and applies each active precut.
 // src: PC_PDB_2019 0x1424b86e0
-void ApplyActivePrecuts(void* ctx, Table* table) {
+void ApplyActivePrecuts(BSNavmesh* ctx, Table* table) {
     Iter it = table->Begin();
     Entry* end = table->End();
     while (it.cur != end) {
@@ -10985,7 +10992,7 @@ struct BSNavmeshGrid
 	unsigned int GridBoundsMax_x;
 	unsigned int GridBoundsMax_y;
 	unsigned int GridBoundsMax_z;
-    void GetMeshBounds(NiPoint3* apArg1, Arg2* apArg2);
+    void GetMeshBounds(NiPoint3& apArg1, Arg2* apArg2);
 };
 
 struct NiPoint3
@@ -11002,11 +11009,11 @@ struct Arg2
 	unsigned int u8;
 };
 
-void BSNavmeshGrid::GetMeshBounds(NiPoint3* apArg1, Arg2* apArg2)
+void BSNavmeshGrid::GetMeshBounds(NiPoint3& apArg1, Arg2* apArg2)
 {
-	apArg1->x = GridBoundsMin_x;
-	apArg1->y = GridBoundsMin_y;
-	apArg1->z = GridBoundsMin_z;
+	apArg1.x = GridBoundsMin_x;
+	apArg1.y = GridBoundsMin_y;
+	apArg1.z = GridBoundsMin_z;
 	apArg2->u0 = GridBoundsMax_x;
 	apArg2->u4 = GridBoundsMax_y;
 	unsigned int u202 = GridBoundsMax_z;

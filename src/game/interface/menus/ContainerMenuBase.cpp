@@ -62,10 +62,11 @@ bool ContainerMenuBase_lambda_4b841932_operator_call(void* context, ManagedObjec
 
 // @f4 0x140b096b0
 namespace ns_DisableHeavyItemsFunc_SetContainerRef {
+class DisableHeavyItemsFunc;
 void DisableHeavyItemsFunc_FindEncumbrance(void*, uint32_t*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void DisableHeavyItemsFunc_SetContainerRef(void* self, char* arContainerRef)
+void DisableHeavyItemsFunc_SetContainerRef(DisableHeavyItemsFunc* self, char* arContainerRef)
 {
     uint32_t l38;
     uint32_t v1 = *reinterpret_cast<uint32_t*>(arContainerRef);
@@ -771,6 +772,7 @@ unsigned int ContainerMenuBase::GetItemValue(int aItemIndex, bool aInContainer)
 
 // @f4 0x140b0bc40
 namespace ns_ContainerMenuBase_GetInventoryItemByListIndex {
+class InventoryUserUIInterfaceEntry;
 extern "C" uint8_t InventoryUserUIInterface_INVALID_ENTRY[];
 
 void* ContainerMenuBase_GetInventoryItemByListIndex(uint8_t* self, uint8_t flag, int32_t idx)
@@ -841,7 +843,7 @@ struct ContainerMenuBase {
     uint8_t unk000[0xf0];
     uint8_t first[0x3c];            // f0
     uint8_t second[4];              // 12c
-    void UpdateList_Helper(InventoryUserUIInterface* target, PointerArray* array, Value* source, uint64_t key, bool useFirst);
+    void UpdateList_Helper(InventoryUserUIInterface& target, PointerArray* array, Value* source, uint64_t key, bool useFirst);
 };
 
 void InventoryUserUIInterface_UpdateInventory_Partial_ContainerMenuBase(InventoryUserUIInterface* target, PointerArray* array, uint64_t key, void* slot);
@@ -849,10 +851,10 @@ void Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* first, uint64_t se
 void InventoryUserUIInterface_ClearEntries(InventoryUserUIInterface* target);
 void InventoryUserUIInterface_AddEntries_ContainerMenuBase(InventoryUserUIInterface* target, uint64_t key, void* slot);
 
-void ContainerMenuBase::UpdateList_Helper(InventoryUserUIInterface* target, PointerArray* array, Value* source, uint64_t key, bool useFirst)
+void ContainerMenuBase::UpdateList_Helper(InventoryUserUIInterface& target, PointerArray* array, Value* source, uint64_t key, bool useFirst)
 {
     if (array->base.size != 0) {
-        InventoryUserUIInterface_UpdateInventory_Partial_ContainerMenuBase(target, array, key, useFirst ? first : second);
+        InventoryUserUIInterface_UpdateInventory_Partial_ContainerMenuBase(&target, array, key, useFirst ? first : second);
         if (array->allocator.data) {
             array->allocator.Deallocate();
             array->base.size = 0;
@@ -860,9 +862,9 @@ void ContainerMenuBase::UpdateList_Helper(InventoryUserUIInterface* target, Poin
     } else {
         Scaleform_GFx_Value_ObjectInterface_RemoveElements(source->first, source->second, 0, 0xffffffff);
         void* slot = useFirst ? first : second;
-        InventoryUserUIInterface_ClearEntries(target);
-        InventoryUserUIInterface_AddEntries_ContainerMenuBase(target, key, slot);
-        target->bEntriesInvalid = 0;
+        InventoryUserUIInterface_ClearEntries(&target);
+        InventoryUserUIInterface_AddEntries_ContainerMenuBase(&target, key, slot);
+        target.bEntriesInvalid = 0;
     }
 }
 }   // namespace ns_ContainerMenuBase_UpdateList_Helper
@@ -877,7 +879,7 @@ struct ContainerMenuBase {
     void* vtable;
 };
 
-extern "C" void ContainerMenuBase_ShowCurrent3D(ContainerMenuBase* self, int index, uint8_t flag)
+extern "C" void ContainerMenuBase_ShowCurrent3D(ContainerMenuBase* self, int index, bool flag)
 {
     void* rbx;
     if (index != -1) {
@@ -3401,7 +3403,7 @@ struct Value {
     uint8_t byte10;
 };
 
-extern "C" void Scaleform_GFx_Value_SetBoolean(Value* self, uint8_t arg)
+extern "C" void Scaleform_GFx_Value_SetBoolean(Value* self, bool arg)
 {
     uint32_t eax = self->flags08;
     uint8_t bit = static_cast<uint8_t>(eax >> 6) & 1;

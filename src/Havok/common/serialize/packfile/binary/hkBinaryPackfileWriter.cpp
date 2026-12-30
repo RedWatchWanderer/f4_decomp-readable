@@ -164,6 +164,7 @@ extern "C" int padUp(hkStreamWriter* self, int alignment, uint8_t fillChar) {
 
 // @f4 0x1417e1130
 namespace ns_saveFileHeader {
+class hkStreamWriter;
 // src: PC_PDB_2019 0x1417e1130
 
 extern uint8_t hkPackfileHeaderClass;
@@ -239,7 +240,7 @@ void padUp(void* target, uint32_t count, uint32_t flags);
 void hkOArchive_dtor(hkOArchive* output);
 void hkRelocationInfo_dtor(RangeSet* ranges);
 
-void saveFileHeader(hkPlatformObjectWriter* owner, void* target, Options* config, uint32_t numSections)
+void saveFileHeader(hkPlatformObjectWriter& owner, hkStreamWriter* target, Options* config, int numSections)
 {
     Descriptor descriptor;
     hkString_memSet(&descriptor, -1, 0x40);
@@ -267,7 +268,7 @@ void saveFileHeader(hkPlatformObjectWriter* owner, void* target, Options* config
     };
     uint32_t result;
 
-    owner->process(&result, target, &descriptor, &hkPackfileHeaderClass, &ranges);
+    owner.process(&result, target, &descriptor, &hkPackfileHeaderClass, &ranges);
 
     if (config->m_truePredicates_m_size != 0)
     {

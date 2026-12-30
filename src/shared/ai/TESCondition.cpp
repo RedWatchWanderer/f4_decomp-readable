@@ -80,6 +80,7 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50
 
 // @f4 0x14072a770
 namespace ns_ConditionCheckParams_ctor_TESForm {
+class TESForm;
 class TESObjectREFR;
 struct ConditionCheckParams {
     void* pActionRef;
@@ -100,7 +101,7 @@ struct ConditionCheckParams {
 
 ConditionCheckParams* ConditionCheckParams_InitFromForm(ConditionCheckParams* record, void* arg);
 
-ConditionCheckParams* ConditionCheckParams_ctor_TESForm(ConditionCheckParams* record, void* first, void* second, void* arg)
+ConditionCheckParams* ConditionCheckParams_ctor_TESForm(ConditionCheckParams* record, TESObjectREFR* first, TESObjectREFR* second, void* arg)
 {
     ConditionCheckParams* self = record;
     self->pActionRef = first;
@@ -543,13 +544,14 @@ void TESCondition::Load(RecordReader* reader)
 
 // @f4 0x14072aae0
 namespace ns_TESCondition_InitItem {
+class TESForm;
 extern "C" void TESConditionItem_InitItem(void* self, void* arg);
 
 struct Node {
     Node* next;
 };
 
-extern "C" void TESCondition_InitItem(Node** head, void* arg)
+extern "C" void TESCondition_InitItem(Node** head, TESForm* arg)
 {
     Node* node = *head;
     while (node != nullptr) {
@@ -618,6 +620,7 @@ void TESCondition_LoadCompact(TESConditionItem** head, TESFile* file)
 
 // @f4 0x14072ac20
 namespace ns_TESCondition_Copy {
+class TESForm;
 extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
@@ -632,7 +635,7 @@ struct Node {
     Node* next;
 };
 
-void TESCondition_Copy(void** out, Node** source, void* arg)
+void TESCondition_Copy(void** out, Node** source, TESForm* arg)
 {
     TESCondition_ClearAllConditionItems(out, source);
     if (source && *source)
@@ -1051,10 +1054,10 @@ struct TESConditionItem
 struct TESCondition
 {
     TESConditionItem* pHead;
-    void GetConditionItem(uint32_t count);
+    void GetConditionItem(int count);
 };
 
-void TESCondition::GetConditionItem(uint32_t count)
+void TESCondition::GetConditionItem(int count)
 {
     TESConditionItem* node = pHead;
     if (!node)

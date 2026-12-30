@@ -122,14 +122,14 @@ ShaderMacro* BSDistantTreeShaderMacros_Get(uint32_t mode, ShaderMacro* macros)
 
 // @f4 0x1428dfb80
 // Returns the value it was given unchanged.
-int BSDistantTreeShaderMacros_GetVertexShaderID(int value)
+int BSDistantTreeShaderMacros_GetVertexShaderID(unsigned int value)
 {
     return value;
 }
 
 // @f4 0x1428dfb90
 // Returns the value it was given unchanged.
-int BSDistantTreeShaderMacros_GetPixelShaderID(int value)
+int BSDistantTreeShaderMacros_GetPixelShaderID(unsigned int value)
 {
     return value;
 }

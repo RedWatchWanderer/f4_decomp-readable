@@ -415,6 +415,7 @@ extern "C" void NiTransformData_dtor(NiTransformData* self)
 
 // @f4 0x141c2f480
 namespace ns_NiTransformData_ReplaceRotAnim {
+class NiRotKey;
 struct NiTransformData {
     uint8_t unk00[0x10];
     uint16_t unk10;
@@ -432,7 +433,7 @@ extern uint8_t NiAnimationKey_ms_keysizes_12[];
 
 void NiEulerRotKey_CleanUp(void* p);
 
-void NiTransformData_ReplaceRotAnim(NiTransformData* obj, void* data, uint32_t size, int32_t type)
+void NiTransformData_ReplaceRotAnim(NiTransformData* obj, NiRotKey* data, uint32_t size, int32_t type)
 {
     void* old = obj->unk28;
     if (old)
@@ -463,6 +464,7 @@ void NiTransformData_ReplaceRotAnim(NiTransformData* obj, void* data, uint32_t s
 
 // @f4 0x141c2f560
 namespace ns_NiTransformData_ReplacePosAnim {
+class NiPosKey;
 typedef void (*ReleaseStorage)(void* storage);
 extern ReleaseStorage const NiAnimationKey_ms_deletes_6[];
 extern uint8_t const NiAnimationKey_ms_keysizes_6[];
@@ -481,10 +483,10 @@ struct NiTransformData
     void* allocator;
     void* data;
 
-    void NiTransformData_ReplacePosAnim(void* replacement, uint32_t size, int32_t replacementFormat);
+    void NiTransformData_ReplacePosAnim(NiPosKey* replacement, uint32_t size, int32_t replacementFormat);
 };
 
-void NiTransformData::NiTransformData_ReplacePosAnim(void* replacement, uint32_t size, int32_t replacementFormat)
+void NiTransformData::NiTransformData_ReplacePosAnim(NiPosKey* replacement, uint32_t size, int32_t replacementFormat)
 {
     if (data)
     {
@@ -552,6 +554,7 @@ void NiTransformData::SetPosAnim(NiPosKey *pkKeys, unsigned int uiNumKeys, int e
 
 // @f4 0x141c2f640
 namespace ns_NiTransformData_ReplaceScaleAnim {
+class NiFloatKey;
 extern void (*NiAnimationKey_ms_deletes[])(void*);
 extern uint8_t NiAnimationKey_ms_keysizes[];
 
@@ -566,10 +569,10 @@ struct NiTransformData
     char pad27[0x11];
     void* data;             // 0x38
 
-    void NiTransformData_ReplaceScaleAnim(void* newData, int newCount, int newType);
+    void NiTransformData_ReplaceScaleAnim(NiFloatKey* newData, unsigned int newCount, int newType);
 };
 
-void NiTransformData::NiTransformData_ReplaceScaleAnim(void* newData, int newCount, int newType)
+void NiTransformData::NiTransformData_ReplaceScaleAnim(NiFloatKey* newData, unsigned int newCount, int newType)
 {
     if (data)
         NiAnimationKey_ms_deletes[type](data);
@@ -594,6 +597,7 @@ void NiTransformData::NiTransformData_ReplaceScaleAnim(void* newData, int newCou
 
 // @f4 0x141c2f6e0
 namespace ns_NiTransformData_SetScaleAnim {
+class NiFloatKey;
 extern unsigned char NiAnimationKey_ms_keysizes[];
 
 struct NiTransformData
@@ -606,10 +610,10 @@ struct NiTransformData
     uint8_t selection;
     uint8_t unknown027[0x11];
     void* pointer;
-    void SetScaleAnim(void* pointer, uint32_t value, int32_t index);
+    void SetScaleAnim(NiFloatKey* pointer, uint32_t value, int32_t index);
 };
 
-void NiTransformData::SetScaleAnim(void* pointer, uint32_t value, int32_t index)
+void NiTransformData::SetScaleAnim(NiFloatKey* pointer, uint32_t value, int32_t index)
 {
     if (pointer != nullptr && value != 0)
     {

@@ -258,12 +258,13 @@ bool BGSSceneActionTimer::Load(TESFile* apFile) {
 
 // @f4 0x14059cf60
 namespace ns_BGSSceneActionTimer_ClearData {
+class BGSSceneActionTimer;
 extern uint16_t TESQuestStage_usInvalidStageIndexC;
 
 void BGSSceneAction_ClearData(void*);
 void BGSSceneActionTimer_SetQuestStage(void*, uint32_t);
 
-void BGSSceneActionTimer_ClearData(void* object)
+void BGSSceneActionTimer_ClearData(BGSSceneActionTimer* object)
 {
     BGSSceneAction_ClearData(object);
     BGSSceneActionTimer_SetQuestStage(object, TESQuestStage_usInvalidStageIndexC);

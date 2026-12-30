@@ -95,7 +95,7 @@ struct hkbBlendingTransitionEffectInternalState : hkReferencedObject
 };
 
 // hkbBlendingTransitionEffect::getInternalState  // src: PC_PDB_2019 0x141f50e10
-void hkbBlendingTransitionEffect_getInternalState(hkbBlendingTransitionEffect* thisPtr,
+void hkbBlendingTransitionEffect_getInternalState(const hkbBlendingTransitionEffect* thisPtr,
                    hkReferencedObject& internalStateOut)
 {
     hkbBlendingTransitionEffectInternalState& out =

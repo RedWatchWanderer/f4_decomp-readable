@@ -319,6 +319,7 @@ extern "C" void AIProcess_Update(void* self, void* other)
 
 // @f4 0x140e28240
 namespace ns_AIProcess_Update_float {
+class Actor;
 extern "C" void AIProcess_UpdateHigh_float(void* self, void* arg);
 extern "C" void AIProcess_UpdateMiddleHigh_float(void* self, void* arg);
 extern "C" void AIProcess_UpdateMissedPackages(void* self, void* arg, bool flag);
@@ -333,7 +334,7 @@ struct AIProcess {
     HighProcessData* pHigh;
 };
 
-extern "C" void AIProcess_Update_float(AIProcess* self, void* arg, float xmm2)
+extern "C" void AIProcess_Update_float(AIProcess* self, Actor* arg, float xmm2)
 {
     if (arg == nullptr) {
         return;
@@ -683,6 +684,7 @@ uint32_t AIProcess_GetPackageEvaluateHour_Slot::AIProcess_GetPackageEvaluateHour
 
 // @f4 0x140e29280
 namespace ns_AIProcess_SetLocationForPackage {
+class Actor;
 struct TESObjectREFR
 {
     uint8_t unk00[0x28];
@@ -697,7 +699,7 @@ struct AIProcess
     uint8_t unk28[0x98];
     uint32_t hGenericLocation;
     uint32_t hGenericSecondLocation;
-    TESObjectREFR* SetLocationForPackage(void* arg, uint8_t flag);
+    TESObjectREFR* SetLocationForPackage(Actor* arg, bool flag);
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -705,7 +707,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* handle, TESObjectREFR* reference);
 TESObjectREFR* AIProcess_GetLocationForPackage(AIProcess* object, void* arg, void* ptr, uint8_t flag);
 
-TESObjectREFR* AIProcess::SetLocationForPackage(void* arg, uint8_t flag)
+TESObjectREFR* AIProcess::SetLocationForPackage(Actor* arg, bool flag)
 {
     void* ptr = CurrentPackage_pPackage;
     if (ptr)
@@ -1106,10 +1108,10 @@ namespace ns_AIProcess_SetIgnoringCombat {
 struct AIProcess {
     char m_pad[0xe1];
     unsigned char bIgnoringCombat;
-    void SetIgnoringCombat(unsigned char v);
+    void SetIgnoringCombat(bool v);
 };
 
-void AIProcess::SetIgnoringCombat(unsigned char v) { bIgnoringCombat = v; }
+void AIProcess::SetIgnoringCombat(bool v) { bIgnoringCombat = v; }
 }   // namespace ns_AIProcess_SetIgnoringCombat
 
 // @f4 0x140e2a1b0
@@ -1304,6 +1306,7 @@ unsigned char AIProcess_IsEscortingPlayer(void* self, void* a2)
 
 // @f4 0x140e2a2a0
 namespace ns_AIProcess_SetTarget {
+class Actor;
 // Packed reference to a world object.  // src: PDB 1.10.155
 struct TargetHandle
 {
@@ -1327,7 +1330,7 @@ struct AIProcess
 extern "C" void AIProcess_SetTarget_MiddleHigh(AIProcess* self, void* apActor, TargetHandle* handle);
 
 // AIProcess::SetTarget  // src: PDB 1.10.155
-void AIProcess_SetTarget(AIProcess* self, void* apActor, unsigned int* ahRef)
+void AIProcess_SetTarget(AIProcess* self, Actor* apActor, unsigned int* ahRef)
 {
     if (self->pMiddleHigh != nullptr)
     {
@@ -1378,10 +1381,10 @@ namespace ns_AIProcess_SetEscortingPlayer {
 struct AIProcess {
     char m_pad[0xe3];
     unsigned char bEscortingPlayer;
-    void SetEscortingPlayer(unsigned char v);
+    void SetEscortingPlayer(bool v);
 };
 
-void AIProcess::SetEscortingPlayer(unsigned char v) { bEscortingPlayer = v; }
+void AIProcess::SetEscortingPlayer(bool v) { bEscortingPlayer = v; }
 }   // namespace ns_AIProcess_SetEscortingPlayer
 
 // @f4 0x140e2a310
@@ -1412,10 +1415,10 @@ namespace ns_AIProcess_SetUpdateEditorDeadActorModel {
 struct AIProcess {
     char m_pad[0xe4];
     unsigned char bUpdateEditorDeadModel;
-    void SetUpdateEditorDeadActorModel(unsigned char v);
+    void SetUpdateEditorDeadActorModel(bool v);
 };
 
-void AIProcess::SetUpdateEditorDeadActorModel(unsigned char v) { bUpdateEditorDeadModel = v; }
+void AIProcess::SetUpdateEditorDeadActorModel(bool v) { bUpdateEditorDeadModel = v; }
 }   // namespace ns_AIProcess_SetUpdateEditorDeadActorModel
 
 // @f4 0x140e2a340
@@ -1431,10 +1434,10 @@ namespace ns_AIProcess_SetEditorDeadActorActive {
 struct AIProcess {
     char m_pad[0xe5];
     unsigned char bEditorDeadActive;
-    void SetEditorDeadActorActive(unsigned char v);
+    void SetEditorDeadActorActive(bool v);
 };
 
-void AIProcess::SetEditorDeadActorActive(unsigned char v) { bEditorDeadActive = v; }
+void AIProcess::SetEditorDeadActorActive(bool v) { bEditorDeadActive = v; }
 }   // namespace ns_AIProcess_SetEditorDeadActorActive
 
 // @f4 0x140e2a360
@@ -1618,10 +1621,10 @@ class TESBoundObject;
 struct AIProcess {
     char m_pad_0x0[0xa8];
     void* pItemBeingUsed;
-    void SetItemBeingUsed(void* v);
+    void SetItemBeingUsed(TESBoundObject* v);
 };
 
-void AIProcess::SetItemBeingUsed(void* v) { pItemBeingUsed = v; }
+void AIProcess::SetItemBeingUsed(TESBoundObject* v) { pItemBeingUsed = v; }
 }   // namespace ns_AIProcess_SetItemBeingUsed
 
 // @f4 0x140e2a520
@@ -1658,7 +1661,7 @@ struct AIProcess {
     float fCombatDelayTimer_fTargetTime;
 };
 
-extern "C" bool AIProcess_CheckCombatDelayTimer(AIProcess* self)
+extern "C" bool AIProcess_CheckCombatDelayTimer(const AIProcess* self)
 {
     float base = AITimer_fTimer;
     float diff = base - self->fCombatDelayTimer_fStartTime;
@@ -3711,6 +3714,8 @@ void AIProcess::NotifyItemEquipped(Actor* apActor, const EquippedItem& arEquippe
 
 // @f4 0x140e2cbe0
 namespace ns_AIProcess_NotifyItemUnequipped {
+class AIProcess;
+class Actor;
 extern "C" void EquippedWeaponData_ReleaseSounds(void* self, int value);
 extern "C" void AIProcess_NotifyInventoryEvent(void* self, void* data);
 
@@ -3722,7 +3727,7 @@ struct EquippedItem {
     EquippedItemData* spData;
 };
 
-extern "C" void AIProcess_NotifyItemUnequipped(void* self, void* unused, EquippedItem* obj)
+extern "C" void AIProcess_NotifyItemUnequipped(AIProcess* self, Actor* unused, EquippedItem* obj)
 {
     uint8_t* p = *reinterpret_cast<uint8_t**>(obj);
     if (p[0x1a] == 0x2b) {
@@ -3751,10 +3756,10 @@ namespace ns_AIProcess_SetEndAlarm {
 struct AIProcess {
     char m_pad[0xe2];
     unsigned char bEndAlarmOnActor;
-    void SetEndAlarm(unsigned char v);
+    void SetEndAlarm(bool v);
 };
 
-void AIProcess::SetEndAlarm(unsigned char v) { bEndAlarmOnActor = v; }
+void AIProcess::SetEndAlarm(bool v) { bEndAlarmOnActor = v; }
 }   // namespace ns_AIProcess_SetEndAlarm
 
 // @f4 0x140e2cc80
@@ -3838,6 +3843,7 @@ uint32_t AIProcess_GetPackedDate()
 
 // @f4 0x140e2cd70
 namespace ns_AIProcess_ResetTarget {
+class Actor;
 struct AIProcess;
 struct Object2;
 struct Object3;
@@ -3855,7 +3861,7 @@ struct AIProcess
     TESPackage* CurrentPackage_pPackage;
     uint8_t pad28[0x94];
     int hTarget;
-    void ResetTarget(void* apArg2);
+    void ResetTarget(Actor* apArg2);
 };
 
 struct Object2
@@ -3893,7 +3899,7 @@ Object3* PackageTarget_GetTargReference(void*, void*);
 int AIProcess_SetTarget_MiddleHigh(void*, void*, void*);
 void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(void*);
 
-void AIProcess::ResetTarget(void* apArg2)
+void AIProcess::ResetTarget(Actor* apArg2)
 {
     unsigned char tmp[4];
     int tmp2;
@@ -4514,6 +4520,7 @@ applyPackage:
 
 // @f4 0x140e2f020
 namespace ns_AIProcess_ProcessPursue_Low {
+class Actor;
 struct AIProcess;
 struct Object2;
 struct Object3;
@@ -4576,7 +4583,7 @@ void* AIProcess_ProcessFollow_High(void*, void*, int, int, unsigned char);
 void* AIProcess_SetTargetForPackage(void*, void*);
 void* AIProcess_ProcessFollow_MiddleHigh(void*, void*, int, int);
 
-void AIProcess_ProcessPursue_Low(AIProcess* apArg1, void* apArg2, int apArg3)
+void AIProcess_ProcessPursue_Low(AIProcess* apArg1, Actor* apArg2, int apArg3)
 {
     Object2* tmp;
     Object5* value22;
@@ -4686,9 +4693,11 @@ void AIProcess_EnterCombat_Low(void*, void* object, void* object2, void* object3
 
 // @f4 0x140e2fb20
 namespace ns_AIProcess_ProcessLand_Low {
+class AIProcess;
+class Actor;
 void AIProcess_AddToProcedureIndexRunning(void*, void*, int);
 
-void AIProcess_ProcessLand_Low(void* apArg1, void* apArg2)
+void AIProcess_ProcessLand_Low(AIProcess* apArg1, Actor* apArg2)
 {
     AIProcess_AddToProcedureIndexRunning(apArg1, apArg2, 1);
 }
@@ -4696,6 +4705,7 @@ void AIProcess_ProcessLand_Low(void* apArg1, void* apArg2)
 
 // @f4 0x140e30010
 namespace ns_AIProcess_ProcessUseItem_Low_Generic {
+class Actor;
 extern float real_bf800000;
 
 void AIProcess_AddToProcedureIndexRunning(void* self, void* arg, int mode);
@@ -4789,10 +4799,10 @@ struct AIProcess
 {
     char pad00[0x20];
     TESPackage* CurrentPackage_pPackage;
-    bool ProcessUseItem_Low_Generic(void* arg);
+    bool ProcessUseItem_Low_Generic(Actor* arg);
 };
 
-bool AIProcess::ProcessUseItem_Low_Generic(void* arg)
+bool AIProcess::ProcessUseItem_Low_Generic(Actor* arg)
 {
     TESPackage* sub = CurrentPackage_pPackage;
     if (sub != 0)
@@ -5171,9 +5181,11 @@ void AIProcess::ProcessCustom(Actor *apActor, bool abNewPackage,
 
 // @f4 0x140e310b0
 namespace ns_AIProcess_ProcessAvoidArea_Low {
+class AIProcess;
+class Actor;
 void AIProcess_AddToProcedureIndexRunning(void*, void*, int);
 
-void AIProcess_ProcessAvoidArea_Low(void* apArg1, void* apArg2)
+void AIProcess_ProcessAvoidArea_Low(AIProcess* apArg1, Actor* apArg2)
 {
     AIProcess_AddToProcedureIndexRunning(apArg1, apArg2, 1);
 }

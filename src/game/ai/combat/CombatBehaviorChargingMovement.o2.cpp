@@ -47,9 +47,10 @@
 
 // @f4 0x140860af0
 namespace ns_CombatDelegateBase_ctor_CombatBehaviorThread {
+class CombatBehaviorThread;
 void CombatPtr_ctor_CombatBehaviorThread(void* apThis, void* apA, void* apB);
 
-void** CombatDelegateBase_ctor_CombatBehaviorThread(void** apThis, void* apA, void* apB, void* apC)
+void** CombatDelegateBase_ctor_CombatBehaviorThread(void** apThis, CombatBehaviorThread* apA, void* apB, void* apC)
 {
 	CombatPtr_ctor_CombatBehaviorThread(apThis, apA, apB);
 	apThis[2] = apC;
@@ -86,20 +87,20 @@ struct CombatPathingSearchPolicyCharge {
 
 void BSTScatterTableBase_ctor_BSTTuple_uchar(void* sub, uint32_t n);
 
-CombatPathingSearchPolicyCharge* CombatPathingSearchPolicyCharge_ctor(CombatPathingSearchPolicyCharge* self, const CombatPathingSearchPolicyCharge* other) {
-    self->a = other->a;
-    self->b = other->b;
-    self->c = other->c;
-    self->spTargetLocationSearch = other->spTargetLocationSearch;
-    Ref* p = other->spTargetLocationSearch;
+CombatPathingSearchPolicyCharge* CombatPathingSearchPolicyCharge_ctor(CombatPathingSearchPolicyCharge* self, const CombatPathingSearchPolicyCharge& other) {
+    self->a = other.a;
+    self->b = other.b;
+    self->c = other.c;
+    self->spTargetLocationSearch = other.spTargetLocationSearch;
+    Ref* p = other.spTargetLocationSearch;
     if (p)
         _InterlockedIncrement(&p->refCount);
     self->spTargetLocationSearch = p;
-    self->spSearchData = other->spSearchData;
-    Ref* q = other->spSearchData;
+    self->spSearchData = other.spSearchData;
+    Ref* q = other.spSearchData;
     if (q)
         _InterlockedIncrement(&q->refCount);
-    SrcTable* src = (SrcTable*)&other->src;
+    SrcTable* src = (SrcTable*)&other.src;
     uint64_t* dst = &self->table;
     self->spSearchData = q;
     BSTScatterTableBase_ctor_BSTTuple_uchar(dst + 1, src->count - src->free);
@@ -9798,9 +9799,11 @@ void CombatState_AddUnreachableTarget_CombatBehaviorChargingMovement(unsigned __
 
 // @f4 0x14086a760
 namespace ns_CombatState_AddUnreachableTarget_Actor {
+class Actor;
+class CombatState;
 void CombatState_ModifyUnreachableTargetDistance(void* first, void* second, void* third, void* fourth, uint8_t fifth);
 
-void CombatState_AddUnreachableTarget_Actor(void* first, void* second, void* third, void* fourth)
+void CombatState_AddUnreachableTarget_Actor(CombatState* first, Actor* second, void* third, void* fourth)
 {
     CombatState_ModifyUnreachableTargetDistance(first, second, third, fourth, 1);
 }
@@ -11785,6 +11788,7 @@ void CombatPathT_CloneRequest_CombatPath_CombatPathRequestGeneric_CombatPathingG
 
 // @f4 0x14086ce00
 namespace ns_BSPathingSolution_ComputeApproxLocationForDistance_CombatBehaviorChargingMovement {
+class BSPathingSolution;
 // src: reasoned name. An empty tag; its address is handed on.
 struct EmptyTag {
 };

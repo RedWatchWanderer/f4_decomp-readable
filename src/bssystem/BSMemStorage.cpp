@@ -10760,7 +10760,7 @@ struct BSMemStorage {
     void* uiBufferSize;
 };
 
-void* BSMemStorage_GetSize(BSMemStorage* self) {
+void* BSMemStorage_GetSize(const BSMemStorage* self) {
     return self->uiBufferSize;
 }
 }   // namespace ns_BSMemStorage_GetSize
@@ -10776,7 +10776,7 @@ struct BSMemStorage {
     void* uiCurrentPos;
 };
 
-void* BSMemStorage_GetPosition(BSMemStorage* self) {
+void* BSMemStorage_GetPosition(const BSMemStorage* self) {
     return self->uiCurrentPos;
 }
 }   // namespace ns_BSMemStorage_GetPosition
@@ -10918,7 +10918,7 @@ struct BSCounterStorage {
     void* uiBufferSize;
 };
 
-void* BSCounterStorage_GetSize(BSCounterStorage* self) {
+void* BSCounterStorage_GetSize(const BSCounterStorage* self) {
     return self->uiBufferSize;
 }
 }   // namespace ns_BSCounterStorage_GetSize
@@ -10934,7 +10934,7 @@ struct BSCounterStorage {
     void* uiCurrentPos;
 };
 
-void* BSCounterStorage_GetPosition(BSCounterStorage* self) {
+void* BSCounterStorage_GetPosition(const BSCounterStorage* self) {
     return self->uiCurrentPos;
 }
 }   // namespace ns_BSCounterStorage_GetPosition

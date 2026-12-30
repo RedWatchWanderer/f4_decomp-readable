@@ -29,7 +29,7 @@ struct NiFrustum
     uint8_t m_bOrtho;
 };
 
-NiFrustum* NiFrustum_ctor_float(NiFrustum* object, float value000, float value004, float value008, float value00c, float value010, float value014, uint8_t value018)
+NiFrustum* NiFrustum_ctor_float(NiFrustum* object, float value000, float value004, float value008, float value00c, float value010, float value014, bool value018)
 {
     object->m_fLeft = value000;
     object->m_fRight = value004;

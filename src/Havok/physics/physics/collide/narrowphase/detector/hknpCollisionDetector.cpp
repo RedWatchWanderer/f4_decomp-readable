@@ -126,6 +126,7 @@ extern "C" void hknpCompositeCollisionDetector_moveAndConsumeChildCachesZeroJaco
 
 // @f4 0x14176bc40
 namespace ns_hknpCompositeCollisionDetector_destructAndKillJacobian {
+class hknpModifierSharedData;
 // Havok types (not in shared headers, flagged Q5)
 
 
@@ -157,8 +158,8 @@ struct hknpCollisionDetector {
 
 struct hknpCompositeCollisionDetector : hknpCollisionDetector {
     virtual void destructAndKillJacobian(
-        const hknpSimulationThreadContext *tl,
-        const hknpModifierSharedData *sharedData,
+        const hknpSimulationThreadContext& tl,
+        const hknpModifierSharedData& sharedData,
         hknpCollisionCache *cacheToDestruct,
         hknpCollisionCacheStream *childCdCacheStream,
         hknpCollisionCacheStream *childCdCacheStreamPpu,
@@ -186,8 +187,8 @@ extern "C" void hkBlockStreamBase_Reader_setToRange(hkBlockStreamBase::Reader *r
 extern "C" const void *hkBlockStreamBase_Reader_advanceToNewBlock(hkBlockStreamBase::Reader *reader);
 
 void hknpCompositeCollisionDetector::destructAndKillJacobian(  // src: PC_PDB_2019 0x14176bc40
-    const hknpSimulationThreadContext *tl,
-    const hknpModifierSharedData *sharedData,
+    const hknpSimulationThreadContext& tl,
+    const hknpModifierSharedData& sharedData,
     hknpCollisionCache *cacheToDestruct,
     hknpCollisionCacheStream *childCdCacheStream,
     hknpCollisionCacheStream *childCdCacheStreamPpu,
@@ -206,8 +207,8 @@ void hknpCompositeCollisionDetector::destructAndKillJacobian(  // src: PC_PDB_20
         else if (type == 2) {
             cdBodyA->m_shapeKey = *(const unsigned int *)m_currentByteLocation;
         }
-        hknpCollisionDetector *detector = ((hknpCollisionDetector **)((const char *)tl->m_modifierManager + 0x5a8))[type];
-        detector->destructAndKillJacobian(tl, sharedData, (hknpCollisionCache *)m_currentByteLocation,
+        hknpCollisionDetector *detector = ((hknpCollisionDetector **)((const char *)tl.m_modifierManager + 0x5a8))[type];
+        detector->destructAndKillJacobian(&tl, &sharedData, (hknpCollisionCache *)m_currentByteLocation,
             childCdCacheStream, childCdCacheStreamPpu, cdBodyA, cdBodyB, reason);
         int stride = 16 * ((const unsigned char *)m_currentByteLocation)[9];
         if (--childReader.m_numElementsToReadInThisBlock > 0) {

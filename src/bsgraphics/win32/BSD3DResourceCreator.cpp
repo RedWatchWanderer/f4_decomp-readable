@@ -688,6 +688,7 @@ void BSD3DResourceCreator::AddTextureToCreate(const TextureCreationRequest& arRe
 
 // @f4 0x141d495a0
 namespace ns_BSD3DResourceCreator_AddDeferredTextureCopy {
+struct D3D11_SUBRESOURCE_DATA;
 struct BSD3DResourceCreator;
 struct Object2;
 struct Object3;
@@ -707,7 +708,7 @@ struct BSD3DResourceCreator
     void* RequestAvailable;
     void* RequestAdded;
     int64_t CurrentEventFlagIndex;
-    void AddDeferredTextureCopy(Texture* apArg2, int32_t apArg3, void* apArg4);
+    void AddDeferredTextureCopy(Texture* apArg2, unsigned int apArg3, D3D11_SUBRESOURCE_DATA* apArg4);
 };
 
 struct Object2
@@ -745,7 +746,7 @@ void BSGraphics_Renderer_IncRef_Texture(void*, void*);
 Object3* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_40_BSGraphics(void*);
 void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void*, Object2*);
 Object2* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void*) throw();
-void BSD3DResourceCreator::AddDeferredTextureCopy(Texture* apArg2, int32_t apArg3, void* apArg4)
+void BSD3DResourceCreator::AddDeferredTextureCopy(Texture* apArg2, unsigned int apArg3, D3D11_SUBRESOURCE_DATA* apArg4)
 {
     Object2* result2;
     auto t2 = RequestAvailable;
@@ -1086,6 +1087,7 @@ void BSD3DResourceCreator::AddUAVToCreate(Texture* apArg2)
 
 // @f4 0x141d499a0
 namespace ns_BSD3DResourceCreator_AddBufferToRelease {
+class BSD3DResourceCreator;
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(void* handle, uint32_t milliseconds);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
@@ -1093,7 +1095,7 @@ extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_Request(void* self, void* event);
 extern "C" void BSD3DResourceCreator_ReleaseBufferRequested(void* self, void* param);
 
-extern "C" void BSD3DResourceCreator_AddBufferToRelease(void* self, void* param)
+extern "C" void BSD3DResourceCreator_AddBufferToRelease(BSD3DResourceCreator* self, void* param)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
     if (GetCurrentThreadId() != *reinterpret_cast<uint32_t*>(base + 0x40)) {
@@ -1559,6 +1561,7 @@ void BSD3DResourceCreator::FrameUpdate(ID3D11DeviceContext* apContext)
 
 // @f4 0x141d49f40
 namespace ns_BSD3DResourceCreator_Flush {
+struct ID3D11DeviceContext;
 struct BSD3DResourceCreator
 {
     uint8_t pad00[0x99130];
@@ -1567,12 +1570,12 @@ struct BSD3DResourceCreator
     uint8_t pad99140[0x99160 - 0x99140];
     volatile long lock;         // 0x99160
 
-    void BSD3DResourceCreator_Flush(void* arg);
+    void BSD3DResourceCreator_Flush(ID3D11DeviceContext* arg);
 };
 
 void BSD3DResourceCreator_FlushCommands(BSD3DResourceCreator* queue, void* item, void* arg);
 
-void BSD3DResourceCreator::BSD3DResourceCreator_Flush(void* arg)
+void BSD3DResourceCreator::BSD3DResourceCreator_Flush(ID3D11DeviceContext* arg)
 {
     void** slot = &pIssueCopyHead;
     if (*slot)
@@ -2890,6 +2893,7 @@ void BSD3DResourceCreator::CreateDeferredTextureCopyRequested(BSGraphics::Deferr
 
 // @f4 0x141d4ac20
 namespace ns_BSD3DResourceCreator_CreateSRVRequested_Buffer {
+class BSD3DResourceCreator;
 // The argument object is a reference-counted task descriptor.
 struct Buffer {
     void* ptr00;
@@ -2935,7 +2939,7 @@ extern "C" volatile uint32_t BSGraphics_PresentBarrier;
 extern "C" TaskSink* pDeviceProxy;
 extern "C" __declspec(dllimport) void Sleep(uint32_t milliseconds);
 
-void BSD3DResourceCreator_CreateSRVRequested(void* unused, Buffer* arg)
+void BSD3DResourceCreator_CreateSRVRequested(BSD3DResourceCreator* unused, Buffer* arg)
 {
     (void)unused;
     _InterlockedIncrement(&arg->refs3c);
@@ -3123,6 +3127,7 @@ void BSD3DResourceCreator::CreateSRVRequested(BSGraphics::Texture* apTexture)
 
 // @f4 0x141d4ae50
 namespace ns_BSD3DResourceCreator_CreateUAVRequested_Texture {
+class BSD3DResourceCreator;
 struct Texture;
 struct Object2;
 
@@ -3155,7 +3160,7 @@ extern unsigned char BSGraphics_gRenderer[];
 void BSGraphics_Renderer_DecRef_Texture(void*, Texture*);
 extern "C" __declspec(dllimport) void __stdcall Sleep(int);
 
-void BSD3DResourceCreator_CreateUAVRequested(void* apArg1, Texture* apArg2)
+void BSD3DResourceCreator_CreateUAVRequested(BSD3DResourceCreator* apArg1, Texture* apArg2)
 {
     if (apArg2->m10 == 0 && apArg2->m34 > 1)
     {

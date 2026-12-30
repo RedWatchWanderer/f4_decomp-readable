@@ -955,7 +955,7 @@ struct BGSDistantTreeBlock {
     uint32_t TreeGroups_iSize;
 };
 
-extern "C" void BGSDistantTreeBlock_CullTrees(BGSDistantTreeBlock* self, uint8_t flag)
+extern "C" void BGSDistantTreeBlock_CullTrees(BGSDistantTreeBlock* self, bool flag)
 {
     uint32_t i = 0;
     if (self->TreeGroups_iSize > 0) {

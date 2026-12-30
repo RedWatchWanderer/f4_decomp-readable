@@ -84,6 +84,7 @@
 
 // @f4 0x140ebf760
 namespace ns_PlayerCharacter_ConstructAnimationGraph {
+class PlayerCharacter;
 class MemoryManager;
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -124,7 +125,7 @@ BShkbAnimationGraph* BShkbAnimationGraph_ctor(void* memory, PlayerCharacterCreat
 // src: RTTI (slot 7 of PlayerCharacter's vtable for its base at +0x48); the function's name is not known. Makes a new
 // 0x3D0-byte object for the player on the engine heap (16-byte aligned), stores it in the pointer and says whether it
 // is set.
-bool PlayerCharacter_ConstructAnimationGraph(void* base, PlayerCreatedPointer* result)
+bool PlayerCharacter_ConstructAnimationGraph(PlayerCharacter* base, PlayerCreatedPointer* result)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1172,6 +1173,7 @@ bool PlayerCharacter_ComputeMotionFeedbackSpeedAndDirection(PlayerCharacter* obj
 
 // @f4 0x140ec0ac0
 namespace ns_PlayerCharacter_EffectAdded {
+class PlayerCharacter;
 extern "C" void SendHUDMessage_ShowHUDMessage(void* self, uint32_t a, uint8_t b, uint8_t c);
 extern "C" void Actor_EffectAdded(void* self, void* obj);
 extern "C" void* PlayerActiveEffectChanged_QEventSource();
@@ -1192,7 +1194,7 @@ struct Holder {
     uint32_t flag;
 };
 
-extern "C" void PlayerCharacter_EffectAdded(void* self, ActiveEffect* obj)
+extern "C" void PlayerCharacter_EffectAdded(PlayerCharacter* self, ActiveEffect* obj)
 {
     if (obj != nullptr) {
         void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x48);
@@ -1239,6 +1241,7 @@ extern "C" void PlayerCharacter_EffectAdded(void* self, ActiveEffect* obj)
 
 // @f4 0x140ec0ba0
 namespace ns_PlayerCharacter_EffectRemoved {
+class PlayerCharacter;
 extern "C" void Actor_EffectRemoved(void* self);
 extern "C" void* PlayerActiveEffectChanged_QEventSource();
 extern "C" void BSTEventSource_PlayerActiveEffectChanged_Event_Notify(void* self, void* ref);
@@ -1248,7 +1251,7 @@ struct ActiveEffect {
     volatile long refCount;
 };
 
-extern "C" void PlayerCharacter_EffectRemoved(void* self, ActiveEffect* ref)
+extern "C" void PlayerCharacter_EffectRemoved(PlayerCharacter* self, ActiveEffect* ref)
 {
     Actor_EffectRemoved(self);
     struct {
@@ -1480,6 +1483,7 @@ bool PlayerCharacter::SetInIronSightsImpl(bool abSighted) throw() {
 
 // @f4 0x140ec13a0
 namespace ns_PlayerCharacter_SetReloadingImpl {
+class PlayerCharacter;
 // src: modding community (BSIntrusiveRefCounted: the reference count at +8; the last release deletes it)
 class PlayerQueryRefCounted {
 public:
@@ -1521,7 +1525,7 @@ void PlayerControls_DoAction(PlayerTutorialManager* manager, uint32_t message, u
 // src: RTTI (slot 38 of PlayerCharacter's vtable for its base at +0x128); the function's name is not known. Unless
 // the flag is set, runs the query and, for a type-9 item, posts message 0x6E (first state) or the result's message
 // (second state) to BSTSingletonSDMBase_pinstanceS_PlayerControls.
-void PlayerCharacter_SetReloadingImpl(void* base, bool flag)
+void PlayerCharacter_SetReloadingImpl(PlayerCharacter* base, bool flag)
 {
     PlayerQueryResult result;
     Actor_GetCurrentWeapon(reinterpret_cast<PlayerCharacterQueryView*>(reinterpret_cast<char*>(base) - 0x128), &result, BGSEquipIndex_DEFAULT);

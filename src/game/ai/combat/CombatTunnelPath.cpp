@@ -2231,11 +2231,11 @@ struct CombatTunnelPathController {
     char unknown000[0x40];
     uint32_t Flags;
 
-    void CombatTunnelPathController_SetFlag(uint32_t mask, bool on);
+    void CombatTunnelPathController_SetFlag(int mask, bool on);
 };
 
 // Sets or clears the masked flags.
-void CombatTunnelPathController::CombatTunnelPathController_SetFlag(uint32_t mask, bool on)
+void CombatTunnelPathController::CombatTunnelPathController_SetFlag(int mask, bool on)
 {
     if (on)
         Flags |= mask;

@@ -448,6 +448,7 @@ void* hknpContactJacobianUtil_accessPointRhs(int kind, void* base, int index)
 
 // @f4 0x1418948d0
 namespace ns_hknpContactJacobianUtil_setManifoldCollisionCache {
+struct hknpManifoldCollisionCache;
 struct Object;
 
 struct Object
@@ -459,7 +460,7 @@ struct Object
 };
 
 
-void hknpContactJacobianUtil_setManifoldCollisionCache(int apArg1, Object* apArg2, void* apArg3)
+void hknpContactJacobianUtil_setManifoldCollisionCache(int apArg1, Object* apArg2, hknpManifoldCollisionCache* apArg3)
 {
     if (apArg1 == 1)
     {

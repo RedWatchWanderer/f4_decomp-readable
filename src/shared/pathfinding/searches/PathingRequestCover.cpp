@@ -1032,10 +1032,10 @@ namespace ns_PathingRequestCover_SetFindBehindTarget {
 struct PathingRequestCover {
     char m_pad[0x15e];
     unsigned char bFindBehindTarget;
-    void SetFindBehindTarget(unsigned char v);
+    void SetFindBehindTarget(bool v);
 };
 
-void PathingRequestCover::SetFindBehindTarget(unsigned char v) { bFindBehindTarget = v; }
+void PathingRequestCover::SetFindBehindTarget(bool v) { bFindBehindTarget = v; }
 }   // namespace ns_PathingRequestCover_SetFindBehindTarget
 
 // @f4 0x140791e40
@@ -1043,10 +1043,10 @@ namespace ns_PathingRequestCover_SetFindBothSides {
 struct PathingRequestCover {
     char m_pad[0x15d];
     unsigned char bFindBothSides;
-    void SetFindBothSides(unsigned char v);
+    void SetFindBothSides(bool v);
 };
 
-void PathingRequestCover::SetFindBothSides(unsigned char v) { bFindBothSides = v; }
+void PathingRequestCover::SetFindBothSides(bool v) { bFindBothSides = v; }
 }   // namespace ns_PathingRequestCover_SetFindBothSides
 
 // @f4 0x140791e50
@@ -1054,10 +1054,10 @@ namespace ns_PathingRequestCover_SetHideCover {
 struct PathingRequestCover {
     char m_pad[0x161];
     unsigned char bHideCover;
-    void SetHideCover(unsigned char v);
+    void SetHideCover(bool v);
 };
 
-void PathingRequestCover::SetHideCover(unsigned char v) { bHideCover = v; }
+void PathingRequestCover::SetHideCover(bool v) { bHideCover = v; }
 }   // namespace ns_PathingRequestCover_SetHideCover
 
 // @f4 0x140791e60
@@ -1077,10 +1077,10 @@ namespace ns_PathingRequestCover_SetMaxResults {
 struct PathingRequestCover {
     char m_pad[0x158];
     int iMaxResults;
-    void SetMaxResults(int v);
+    void SetMaxResults(unsigned int v);
 };
 
-void PathingRequestCover::SetMaxResults(int v) { iMaxResults = v; }
+void PathingRequestCover::SetMaxResults(unsigned int v) { iMaxResults = v; }
 }   // namespace ns_PathingRequestCover_SetMaxResults
 
 // @f4 0x140791e90
@@ -1088,10 +1088,10 @@ namespace ns_PathingRequestCover_SetSortDistanceFromTarget {
 struct PathingRequestCover {
     char m_pad[0x160];
     unsigned char bSortDistanceFromTarget;
-    void SetSortDistanceFromTarget(unsigned char v);
+    void SetSortDistanceFromTarget(bool v);
 };
 
-void PathingRequestCover::SetSortDistanceFromTarget(unsigned char v) { bSortDistanceFromTarget = v; }
+void PathingRequestCover::SetSortDistanceFromTarget(bool v) { bSortDistanceFromTarget = v; }
 }   // namespace ns_PathingRequestCover_SetSortDistanceFromTarget
 
 // @f4 0x140791ea0
@@ -1099,10 +1099,10 @@ namespace ns_PathingRequestCover_SetSortFarthestFirst {
 struct PathingRequestCover {
     char m_pad[0x15f];
     unsigned char bSortFarthestFirst;
-    void SetSortFarthestFirst(unsigned char v);
+    void SetSortFarthestFirst(bool v);
 };
 
-void PathingRequestCover::SetSortFarthestFirst(unsigned char v) { bSortFarthestFirst = v; }
+void PathingRequestCover::SetSortFarthestFirst(bool v) { bSortFarthestFirst = v; }
 }   // namespace ns_PathingRequestCover_SetSortFarthestFirst
 
 // @f4 0x140791eb0

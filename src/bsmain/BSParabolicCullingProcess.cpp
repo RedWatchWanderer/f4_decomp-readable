@@ -852,14 +852,14 @@ public:
 
 // src: RTTI (slot 29 of BSParabolicCullingProcess's vtable); the function's name is not known. Builds the argument
 // object's query block from the start point (slot 46) and hands it to the process's slot 31.
-void BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound(BSParabolicCullingProcess* process, BSMultiBound* argument)
+void BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound(BSParabolicCullingProcess* process, BSMultiBound& argument)
 {
     ParabolicQuery query;
     query.unk0C = 0;
     query.center.x = NiPoint3_ZERO.x;
     query.center.y = NiPoint3_ZERO.y;
     query.center.z = NiPoint3_ZERO.z;
-    argument->spShape->GetNiBound(query);
+    argument.spShape->GetNiBound(query);
     process->Slot31(query);
 }
 }   // namespace ns_BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound

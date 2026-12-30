@@ -56,7 +56,7 @@ extern __m128 g_vectorfConstants_31_m128_f32_0;
 extern unsigned char hkDisplayGeometry_vftable[];
 extern unsigned char hkDisplayCapsule_vftable[];
 
-hkDisplayCapsule* hkDisplayCapsule_ctor(hkDisplayCapsule* apThis, hkVector4f* top, Object3* bottom, float radius, int numSides, int numHeightSegments)
+hkDisplayCapsule* hkDisplayCapsule_ctor(hkDisplayCapsule* apThis, const hkVector4f& top, Object3* bottom, float radius, int numSides, int numHeightSegments)
 {
     apThis->m_memSizeAndRefCount = 0xffff0001;
     apThis->m_geometry = 0;
@@ -69,7 +69,7 @@ hkDisplayCapsule* hkDisplayCapsule_ctor(hkDisplayCapsule* apThis, hkVector4f* to
     (&apThis->m0)[0] = hkDisplayCapsule_vftable;
     apThis->m_numSides = numSides;
     apThis->m_numHeightSegments = numHeightSegments;
-    apThis->m70 = (&top->m0)[0];
+    apThis->m70 = (&top.m0)[0];
     __m128 value2 = (&bottom->m0)[0];
     apThis->m_radius = radius;
     apThis->m80 = value2;

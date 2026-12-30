@@ -238,6 +238,7 @@ void hkbLuaBase::openLuaUtilsBase(lua_State* L)
 
 // @f4 0x1419f8260
 namespace ns_hkbLuaBase_LuaOptions_ctor_hkbCharacter {
+class hkbContext;
 struct LuaOptions;
 struct hkbCharacter;
 struct hkbProjectData;
@@ -2253,7 +2254,7 @@ uint64_t hkbInternal_lua_error(uint64_t a1);
 int64_t hkbInternal_lua_pushvfstring(uint64_t a1, uint64_t a2, uint64_t a3);
 void hkbInternal_luaL_where(uint64_t a1, int a2);
 
-int hkbLuaBase_hklua_error(uint64_t a1, char a2, uint64_t a3, ...)
+int hkbLuaBase_hklua_error(uint64_t a1, bool a2, uint64_t a3, ...)
 {
     if (a2 != '\0')
         return 0;
@@ -3315,7 +3316,7 @@ bool hkbLuaBase_bool_check()
 namespace ns_hkbLuaBase_bool_push {
 void hkbInternal_lua_pushboolean(void*, int);
 
-void hkbLuaBase_bool_push(void* apArg1, unsigned char apArg2)
+void hkbLuaBase_bool_push(void* apArg1, bool apArg2)
 {
     hkbInternal_lua_pushboolean(apArg1, apArg2);
 }
@@ -5214,14 +5215,14 @@ void* hkbInternal_luaL_getmetatable(void*, const char*);
 void* hkbInternal_lua_setmetatable(void*, unsigned int);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void* hkbLuaBase_hkVector4_push(void* L, hkVector4f* vv)
+void* hkbLuaBase_hkVector4_push(void* L, const hkVector4f& vv)
 {
     Object5* result = (Object5*)(hkbInternal_lua_newuserdata(L, 8));
     Object* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Object4* result3 = result2->m58->vf1(0x10);
     if (result3 != 0)
     {
-        result3->m0 = vv->m0;
+        result3->m0 = vv.m0;
     }
     result->m0 = result3;
     hkbInternal_luaL_getmetatable(L, "Havok.hkVector4");
@@ -5306,7 +5307,7 @@ void* hkbLuaBase_hkVector4_push(void* object, FloatQuad* value);
 void hkbInternal_lua_replace(void* object, uint32_t type);
 void hkbInternal_luaL_argcheck(void* object, int code, uint32_t type, const char* message);
 
-void* hkbLuaBase_hkVector4_check(void* object, uint32_t type)
+void* hkbLuaBase_hkVector4_check(void* object, int type)
 {
     if (hkbLuaBase_hkVector4_isType(object, type))
         return *hkbInternal_lua_touserdata(object, type);
@@ -6395,14 +6396,14 @@ void* hkbInternal_luaL_getmetatable(void*, const char*);
 void* hkbInternal_lua_setmetatable(void*, unsigned int);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void* hkbLuaBase_hkQuaternion_push(void* apArg1, hkQuaternionf* apArg2)
+void* hkbLuaBase_hkQuaternion_push(void* apArg1, const hkQuaternionf& apArg2)
 {
     Object5* result = (Object5*)(hkbInternal_lua_newuserdata(apArg1, 8));
     Object* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Object4* result3 = result2->m58->vf1(0x10);
     if (result3 != 0)
     {
-        result3->m0 = apArg2->m0;
+        result3->m0 = apArg2.m0;
     }
     result->m0 = result3;
     hkbInternal_luaL_getmetatable(apArg1, "Havok.hkQuaternion");

@@ -288,21 +288,21 @@ struct ScopedLockMenuMemory {
 };
 
 struct LockpickingMenu {
-    int ProcessMessage(UIMessage* message);
+    int ProcessMessage(UIMessage& message);
 };
 
 void LockpickingMenu_CreateSweetSpot(LockpickingMenu* menu) throw();
 int IMenu_ProcessMessage(LockpickingMenu* menu, UIMessage* message) throw();
 
-int LockpickingMenu::ProcessMessage(UIMessage* message)
+int LockpickingMenu::ProcessMessage(UIMessage& message)
 {
     ScopedLockMenuMemory memory;
-    switch (message->eType) {
+    switch (message.eType) {
     case 1:
         LockpickingMenu_CreateSweetSpot(this);
         return 0;
     default:
-        return IMenu_ProcessMessage(this, message);
+        return IMenu_ProcessMessage(this, &message);
     }
 }
 }   // namespace ns_LockpickingMenu_ProcessMessage
@@ -739,7 +739,7 @@ struct LockpickingMenu
     bool bAnimating;
 };
 
-void LockpickingMenu_PlayAnimation(LockpickingMenu* self, void* key, void* obj)
+void LockpickingMenu_PlayAnimation(LockpickingMenu* self, NiControllerManager* key, NiControllerSequence* obj)
 {
     if (!key)
         return;

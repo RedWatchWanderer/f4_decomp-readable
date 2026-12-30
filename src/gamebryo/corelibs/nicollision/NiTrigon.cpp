@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
+class NiTrigon;
 // @f4 0x141bfed60
 struct TrianglePoint
 {

@@ -16,7 +16,7 @@ public:
     virtual ~hclCopyVerticesOperator();
 };
 
-void finishLoadedObjecthclCopyVerticesOperator(void* a_object, uint32_t a_flag)
+void finishLoadedObjecthclCopyVerticesOperator(void* a_object, int a_flag)
 {
     ::new (a_object) hclCopyVerticesOperator(a_flag);
 }

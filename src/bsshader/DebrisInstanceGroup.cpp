@@ -348,6 +348,7 @@ void DebrisInstanceGroup::RemoveAll()
 
 // @f4 0x142835570
 namespace ns_NVFlex_DebrisInstanceGroup_GetRenderPasses_uint {
+class BSShaderAccumulator;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern char std_Func_impl_vftable_lambda_8e243b3f[];
@@ -406,6 +407,7 @@ void NVFlex_DebrisInstanceGroup_GetRenderPasses_uint(void* self, unsigned int au
 
 // @f4 0x142835620
 namespace ns_NVFlex_DebrisInstanceGroup_GetRenderPasses_ShadowMapOrMask {
+class BSShaderAccumulator;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern char std_Func_impl_vftable_lambda_cc5f5a55[];
@@ -2499,6 +2501,7 @@ void BSTArray_DestructItems_DebrisInstanceNode(RefCounted*** apThis, unsigned in
 
 // @f4 0x142838d60
 namespace ns_NVFlex_DebrisInstanceGroup_GetRTTI {
+class NiRTTI;
 extern char NVFlex_DebrisInstanceGroup_ms_RTTI;
 
 class BGSProcedureRangeExecState

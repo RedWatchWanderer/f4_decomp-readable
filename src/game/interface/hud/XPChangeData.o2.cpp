@@ -17,7 +17,7 @@ struct XPChangeData
     uint8_t SyncedXP;
 };
 
-XPChangeData* XPChangeData_ctor(XPChangeData* self, uint32_t id, float a, float b, uint8_t flag)
+XPChangeData* XPChangeData_ctor(XPChangeData* self, uint32_t id, float a, float b, bool flag)
 {
     self->PlayerLevel = id;
     self->InitialExperiencePoints = a;

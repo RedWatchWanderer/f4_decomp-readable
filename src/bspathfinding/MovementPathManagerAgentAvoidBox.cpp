@@ -418,15 +418,15 @@ uint32_t MovementPathManagerAgentAvoidBox_Update(void* p, void* arg2);
 void BSPathingLocation_operator_assign(void* dst, void* src);
 }
 
-void MovementPathManagerAgentAvoidBox_PathManagerUpdate(MovementPathManagerAgentAvoidBox* self, void* arUpdateData, MovementPathManagerAgentReturnData* out) {
-    out->eResult = 0;
+void MovementPathManagerAgentAvoidBox_PathManagerUpdate(MovementPathManagerAgentAvoidBox* self, void* arUpdateData, MovementPathManagerAgentReturnData& out) {
+    out.eResult = 0;
     if (bUseActorAvoidBox_uValue_str) {
         AutoWriteLock guard(&self->lock78);
         uint32_t st = MovementPathManagerAgentAvoidBox_Update(reinterpret_cast<uint8_t*>(self) - 0x18, arUpdateData);
-        out->eResult = st;
+        out.eResult = st;
         if (st == 4) {
-            BSPathingLocation_operator_assign(out->data08, self->data20);
-            out->fFailureRadius = fDefaultAvoidBoxAvoidNodeRadiusSC_uValue_str;
+            BSPathingLocation_operator_assign(out.data08, self->data20);
+            out.fFailureRadius = fDefaultAvoidBoxAvoidNodeRadiusSC_uValue_str;
         }
     }
 }

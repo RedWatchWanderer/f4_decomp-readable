@@ -74,10 +74,10 @@ struct TESWeatherList
 {
     WeatherEntry* m_item;
     TESWeatherList* m_pkNext;
-    void* GetRandomWeather();
+    TESWeather* GetRandomWeather();
 };
 
-void* TESWeatherList::GetRandomWeather()
+TESWeather* TESWeatherList::GetRandomWeather()
 {
     uint32_t total = 0;
     for (TESWeatherList* n = this; n; n = n->m_pkNext)
@@ -133,12 +133,12 @@ struct TESWeatherList
 {
     WeatherEntry* m_item;     // +0x00
     TESWeatherList* m_pkNext; // +0x08
-    TESWeather* GetWeatherOfType(int auiFlagNum);
+    TESWeather* GetWeatherOfType(unsigned int auiFlagNum);
 };
 
 // Picks the lowest-value weather of the requested type from a list chain.
 // src: PDB 1.10.155 TESWeatherList::GetWeatherOfType
-TESWeather* TESWeatherList::GetWeatherOfType(int auiFlagNum)
+TESWeather* TESWeatherList::GetWeatherOfType(unsigned int auiFlagNum)
 {
     TESWeather* pBestWeather = nullptr;
     unsigned int uiBestValue = 0xFFFFFFFFu;
@@ -192,7 +192,7 @@ struct TESWeatherList {
 };
 
 // Returns whether the list holds a nonzero entry for key.
-uint32_t TESWeatherList_UsesWeather(TESWeatherList* node, void* key) {
+uint32_t TESWeatherList_UsesWeather(const TESWeatherList* node, TESWeather* key) {
     bool found = false;
     for (; !found && node && node->m_item; node = node->m_pkNext) {
         WeatherEntry* item = node->m_item;
@@ -590,7 +590,7 @@ void BSSimpleList_WeatherEntry_Sort(WeatherList* apList, WeatherEntryCompare apC
 namespace ns_TESWeatherList_SortCompare {
 struct WeatherEntry { unsigned char unknown[8]; unsigned key; };
 
-int TESWeatherList_SortCompare(const WeatherEntry* left, const WeatherEntry* right)
+int TESWeatherList_SortCompare(WeatherEntry* left, WeatherEntry* right)
 {
     if (left->key > right->key) return -1;
     return left->key < right->key;

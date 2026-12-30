@@ -3404,7 +3404,7 @@ typedef BSTScatterTableTraits<
 // src: PC_PDB_2019 (class and member names; reasoned layout)
 class BSAudioManager {
 public:
-    bool GetMultisoundHandle(BSSoundHandle& arHandle, const BSISoundDescriptor* apDescriptor, float afUnk,
+    bool GetMultisoundHandle(BSSoundHandle& arHandle, const BSISoundDescriptor& apDescriptor, float afUnk,
                              unsigned int auiFlags, BSISoundDescriptor::ExtraResolutionData* apExtra);
 
     char pad00[0x120];
@@ -3412,12 +3412,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x141ad2fa0
-bool BSAudioManager::GetMultisoundHandle(BSSoundHandle& arHandle, const BSISoundDescriptor* apDescriptor, float afUnk,
+bool BSAudioManager::GetMultisoundHandle(BSSoundHandle& arHandle, const BSISoundDescriptor& apDescriptor, float afUnk,
                                          unsigned int auiFlags, BSISoundDescriptor::ExtraResolutionData* apExtra)
 {
     bool bResult = false;
     BSScrapArray<BSISoundDescriptor::Resolution> kResolutions;
-    if (apDescriptor->Resolve(kResolutions, apExtra)) {
+    if (apDescriptor.Resolve(kResolutions, apExtra)) {
         BSMultisound* pMultisound = new BSMultisound(kResolutions, afUnk, auiFlags);
         unsigned int uiMasterID = pMultisound->QMasterID();
         bResult = true;

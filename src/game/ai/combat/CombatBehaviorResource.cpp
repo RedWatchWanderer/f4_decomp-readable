@@ -667,7 +667,7 @@ struct CombatBehaviorResource {
     void* pOwner;
 };
 
-extern "C" void CombatBehaviorResource_SetOwner(CombatBehaviorResource* self, void* arg)
+extern "C" void CombatBehaviorResource_SetOwner(CombatBehaviorResource* self, CombatBehaviorThread* arg)
 {
     void* existing = self->pOwner;
     if (existing != nullptr) {
@@ -708,10 +708,10 @@ struct CombatBehaviorResource
     Arr_CombatBehaviorResource_ClearOwner<void*> stack;                 // 0x28 (data,cap,size at 0x38)
     Arr_CombatBehaviorResource_ClearOwner<Entry_CombatBehaviorResource_ClearOwner> entries; // 0x40
 
-    void CombatBehaviorResource_ClearOwner(void* item);
+    void CombatBehaviorResource_ClearOwner(CombatBehaviorThread* item);
 };
 
-void CombatBehaviorResource::CombatBehaviorResource_ClearOwner(void* item)
+void CombatBehaviorResource::CombatBehaviorResource_ClearOwner(CombatBehaviorThread* item)
 {
     if (item == pOwner)
     {

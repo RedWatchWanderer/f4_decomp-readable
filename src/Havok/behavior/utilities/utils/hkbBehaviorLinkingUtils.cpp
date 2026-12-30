@@ -26,6 +26,7 @@
 
 // @f4 0x1418b1cc0
 namespace ns_hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph {
+class hkbSymbolLinker;
 class Allocator {
 public:
     virtual void Slot0();
@@ -72,10 +73,10 @@ void hkbBehaviorLinkingUtils_linkCharacterProperties(hkbCharacterSetup* m, void*
 void hkbBehaviorLinkingUtils_linkBehavior(hkbBehaviorGraph* item, void* a, void* b, void* c, void* d);
 void hkbBehaviorLinkingUtils_linkClipBindings(void* table, hkbBehaviorGraph* item, ScrapArray* out);
 
-void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph(hkbCharacter* self, hkbBehaviorGraph* item, void* a, void* b, void* c, void* d)
+void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph(hkbCharacter& self, hkbBehaviorGraph* item, hkbSymbolLinker* a, hkbSymbolLinker* b, hkbSymbolLinker* c, hkbSymbolLinker* d)
 {
     if (!item) return;
-    hkbCharacterSetup* m = self->m_setup;
+    hkbCharacterSetup* m = self.m_setup;
     if (item->m_isLinked) return;
     hkbBehaviorLinkingUtils_linkCharacterProperties(m, d);
     hkbBehaviorLinkingUtils_linkBehavior(item, a, b, c, d);
@@ -101,9 +102,9 @@ struct hkbCharacter
 
 void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph(hkbCharacter*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
 
-void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors(hkbCharacter* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+void hkbBehaviorLinkingUtils_linkCharacterAndBehaviors(hkbCharacter& apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
 {
-	hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph(apThis, apThis->m_behaviorGraph, auiArg1, auiArg2, auiArg3, auiArg4);
+	hkbBehaviorLinkingUtils_linkCharacterAndBehaviors_hkbBehaviorGraph(&apThis, apThis.m_behaviorGraph, auiArg1, auiArg2, auiArg3, auiArg4);
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_linkCharacterAndBehaviors
 
@@ -138,9 +139,9 @@ struct hkbCharacter {
 void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph(void* unused, void* item);
 
 // src: reasoned; hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph on the owner and its +0x80 item. Name unknown.
-void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(hkbCharacter* owner)
+void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors(hkbCharacter& owner)
 {
-    hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph(owner, owner->m_behaviorGraph);
+    hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph(&owner, owner.m_behaviorGraph);
 }
 }   // namespace ns_hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors
 
@@ -243,13 +244,13 @@ struct Cls_ref {
     uint16_t unk0e;
 };
 
-extern "C" void hkbBehaviorLinkingUtils_linkBehaviorEvents(hkbBehaviorGraph* self, void* a)
+extern "C" void hkbBehaviorLinkingUtils_linkBehaviorEvents(hkbBehaviorGraph& self, void* a)
 {
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->m_data) + 0x68);
+    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self.m_data) + 0x68);
     uint32_t count = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x18);
     void* data = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x10);
     void* result = hkbSymbolLinker_link(a, data, count);
-    hkbBehaviorGraph_setEventIdMap(self, result);
+    hkbBehaviorGraph_setEventIdMap(&self, result);
     Cls_ref* obj = static_cast<Cls_ref*>(result);
     if (obj != nullptr && *reinterpret_cast<uint16_t*>(reinterpret_cast<uint8_t*>(obj) + 0xa) != 0) {
         long old;
@@ -394,13 +395,13 @@ hkReferencedObject* hkbSymbolLinker_link(void* arg, void* data, uint32_t count);
 void hkbBehaviorGraph_setCharacterPropertyIdMap(hkbBehaviorGraph* self, hkReferencedObject* object);
 
 // hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties: builds the shared object from the source data, hands it over and drops the local reference.
-void hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(hkbBehaviorGraph* self, void* arg)
+void hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(hkbBehaviorGraph& self, void* arg)
 {
-    hkbBehaviorGraphStringData* info = self->m_data->m_stringData;
+    hkbBehaviorGraphStringData* info = self.m_data->m_stringData;
     uint32_t count = info->m_characterPropertyNames_m_size;
     void* data = info->m_characterPropertyNames_m_data;
     hkReferencedObject* object = hkbSymbolLinker_link(arg, data, count);
-    hkbBehaviorGraph_setCharacterPropertyIdMap(self, object);
+    hkbBehaviorGraph_setCharacterPropertyIdMap(&self, object);
     if (object && object->referenceCount != 0) {
         long old;
         long updated;
@@ -585,10 +586,10 @@ struct OverlapArray
 void hkbUtils_collectNodesLeafFirst(PhysicsWorld* world, hkbBehaviorGraph* body, int32_t queryType, OverlapArray* overlaps);
 void hkbClipGenerator_removeAnnotationTriggers(hkbClipGenerator* object);
 
-void hkbBehaviorLinkingUtils_removeAnnotationTriggers(hkbBehaviorGraph* body)
+void hkbBehaviorLinkingUtils_removeAnnotationTriggers(hkbBehaviorGraph& body)
 {
     OverlapArray overlaps;
-    hkbUtils_collectNodesLeafFirst(body->m_rootGenerator, body, 4, &overlaps);
+    hkbUtils_collectNodesLeafFirst(body.m_rootGenerator, &body, 4, &overlaps);
     ptrdiff_t remaining = overlaps.count;
     if (remaining > 0)
     {
@@ -678,6 +679,7 @@ void hkbBehaviorLinkingUtils::connectAllReferenceBehaviors(hkbGenerator *node, c
 
 // @f4 0x1418b4340
 namespace ns_hkbBehaviorLinkingUtils_copyIdMappersAndAnimationBindings {
+class hkbBehaviorGraph;
 extern "C" void hkbBehaviorLinkingUtils_copyIdMappersAndAnimationBindingsInternal(void* self, void* a2, void* a3);
 extern "C" void hkMapBase_clearAndDeallocate_uint64(void* self, const float* value);
 extern "C" void hkMapBase_dtor_uint64(void* self);
@@ -689,7 +691,7 @@ struct Local {
     uint32_t unk0c;
 };
 
-extern "C" void hkbBehaviorLinkingUtils_copyIdMappersAndAnimationBindings(void* from, void* to)
+extern "C" void hkbBehaviorLinkingUtils_copyIdMappersAndAnimationBindings(hkbBehaviorGraph* from, hkbBehaviorGraph* to)
 {
     Local local;
     local.unk00 = nullptr;
@@ -868,7 +870,7 @@ typedef void (*EntryMethod)(void* object, void* self);
 typedef void (*DeallocateFn)(void* allocator, void* data, uint32_t size);
 
 // src: reasoned name — forwards each entry to its object.
-void hkbBehaviorLinkingUtils_precomputeNodeTemplates(hkbContext* self, hkbBehaviorGraph* arg)
+void hkbBehaviorLinkingUtils_precomputeNodeTemplates(hkbContext& self, hkbBehaviorGraph* arg)
 {
     Array array;
     array.m_pData = NULL;
@@ -877,14 +879,14 @@ void hkbBehaviorLinkingUtils_precomputeNodeTemplates(hkbContext* self, hkbBehavi
 
     hkbUtils_collectNodesLeafFirst(arg->m_rootGenerator, arg, 0, &array);
 
-    void* saved = self->m_behavior;
+    void* saved = self.m_behavior;
     for (int i = 0; i < (int)array.m_uSize; ++i)
     {
-        self->m_behavior = array.m_pData[i].m_pValue;
+        self.m_behavior = array.m_pData[i].m_pValue;
         void* object = array.m_pData[i].m_pObject;
-        ((EntryMethod*)*(void***)object)[14](object, self);
+        ((EntryMethod*)*(void***)object)[14](object, &self);
     }
-    self->m_behavior = saved;
+    self.m_behavior = saved;
 
     array.m_uSize = 0;
     if ((int)array.m_uCapacity >= 0)

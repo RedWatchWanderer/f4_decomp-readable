@@ -211,7 +211,7 @@ extern "C" bool UI_GetMenuOpen_BSFixedString(void* a, void* b);
 extern "C" void* InterfaceStrings_QMessageBoxMenu();
 extern "C" void UIMessageQueue_AddMessage(void* a, void* b, uint32_t c);
 
-extern "C" void MessageMenuManager_ShowMessages(void* self)
+extern "C" void MessageMenuManager_ShowMessages(MessageMenuManager* self)
 {
     if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x20) == 0) {
         return;

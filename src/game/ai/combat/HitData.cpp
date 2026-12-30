@@ -956,6 +956,7 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, Projectile*
 
 // @f4 0x140fbed90
 namespace ns_HitData_InitializeHitData_float {
+class Actor;
 struct HitData {
     uint8_t unk00[0x40];
     uint32_t hAggressor;
@@ -964,7 +965,7 @@ struct HitData {
     uint8_t unk4c[0x44];
     float fHealthDamage;
     float fTotalDamage;
-    void InitializeHitData(void* sourceA, void* sourceB, float value);
+    void InitializeHitData(Actor* sourceA, Actor* sourceB, float value);
 };
 
 uint32_t* Actor_GetActorHandle(void* source, void* out);
@@ -972,7 +973,7 @@ uint32_t* TESObjectREFR_GetHandle(void* source, void* out);
 void HitData_ReduceDamage(HitData* target, int flag);
 void HitData_DetermineOutcome(HitData* target);
 
-void HitData::InitializeHitData(void* sourceA, void* sourceB, float value)
+void HitData::InitializeHitData(Actor* sourceA, Actor* sourceB, float value)
 {
     if (sourceA != 0) {
         uint32_t scratch;
@@ -994,6 +995,7 @@ void HitData::InitializeHitData(void* sourceA, void* sourceB, float value)
 
 // @f4 0x140fbee30
 namespace ns_HitData_InitializeExplosionData_Explosion {
+class Actor;
 
 // Object pointer plus a counted owner reference; released by hand.
 struct SharedTarget {
@@ -1035,16 +1037,16 @@ struct HitData {
     ObjectHandle hSourceRef;
 
     void HitData_InitializeExplosionData_BGSObjectInstanceT(void* first, void* second, SharedTarget* target, void* extra, float scale, float value);
-    void HitData_InitializeExplosionData_Explosion(void* first, void* second, Explosion* source, float value);
+    void HitData_InitializeExplosionData_Explosion(Actor* first, Actor* second, Explosion& source, float value);
 };
 
-void HitData::HitData_InitializeExplosionData_Explosion(void* first, void* second, Explosion* source, float value) {
+void HitData::HitData_InitializeExplosionData_Explosion(Actor* first, Actor* second, Explosion& source, float value) {
     SharedTarget target;
-    target.BGSObjectInstance_ctor(source->WeaponSource);
-    HitData_InitializeExplosionData_BGSObjectInstanceT(first, second, &target, source->Explosion_GetExplosionBase(), source->Explosion_GetDamage(), value);
+    target.BGSObjectInstance_ctor(source.WeaponSource);
+    HitData_InitializeExplosionData_BGSObjectInstanceT(first, second, &target, source.Explosion_GetExplosionBase(), source.Explosion_GetDamage(), value);
     target.Release();
-    hSourceRef = source->TESObjectREFR_GetHandle();
-    if (source->IsFlag7Set())
+    hSourceRef = source.TESObjectREFR_GetHandle();
+    if (source.IsFlag7Set())
         hAggressor = BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_HitData_InitializeExplosionData_Explosion
@@ -1256,6 +1258,7 @@ void HitData::ApplyTypedDamageToDestructibleRef(TESObjectREFR* target, float mul
 
 // @f4 0x140fbfd40
 namespace ns_HitData_ClearVATSCommand {
+class HitData;
 struct HitData_ClearVATSCommand_Object
 {
     uint8_t unk00[0x78];
@@ -1264,7 +1267,7 @@ struct HitData_ClearVATSCommand_Object
 
 extern "C" void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* rcx);
 
-extern "C" void HitData_ClearVATSCommand(void* rcx)
+extern "C" void HitData_ClearVATSCommand(HitData* rcx)
 {
     HitData_ClearVATSCommand_Object* self = (HitData_ClearVATSCommand_Object*)rcx;
     void* target = self->target;

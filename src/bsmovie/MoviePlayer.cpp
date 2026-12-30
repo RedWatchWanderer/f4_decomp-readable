@@ -308,12 +308,12 @@ extern "C" void Movie_Stop(Movie* self)
 namespace ns_Movie_AppendSuffixToFilename {
 class Movie // src: PC_PDB_2019
 {
-    static void AppendSuffixToFilename(char* const apPath, size_t aPathSize, const char* const apSuffix);
+    static void AppendSuffixToFilename(char* apPath, size_t aPathSize, const char* const apSuffix);
 };
 
 // src: PC_PDB_2019 0x1424839f0
 // Inserts the suffix in front of the extension; a path without an extension gets it at its end.
-void Movie::AppendSuffixToFilename(char* const apPath, size_t aPathSize, const char* const apSuffix)
+void Movie::AppendSuffixToFilename(char* apPath, size_t aPathSize, const char* const apSuffix)
 {
     const size_t pathLength = strlen(apPath);
     const size_t suffixLength = strlen(apSuffix);
@@ -798,10 +798,10 @@ public:
 	virtual void UnlockRenderer();
 	virtual unsigned int GetScreenWidth();
 public:
-    float CalculateXOffset(float afArg1, unsigned int auiArg2, unsigned char auiArg3);
+    float CalculateXOffset(float afArg1, unsigned int auiArg2, bool auiArg3);
 };
 
-float MoviePlayer::CalculateXOffset(float afArg1, unsigned int auiArg2, unsigned char auiArg3)
+float MoviePlayer::CalculateXOffset(float afArg1, unsigned int auiArg2, bool auiArg3)
 {
 	if ((unsigned char)auiArg3)
 	{
@@ -832,10 +832,10 @@ public:
 	virtual void GetScreenWidth();
 	virtual unsigned int GetScreenHeight();
 public:
-    float CalculateYOffset(float afArg1, unsigned int auiArg2, unsigned char auiArg3);
+    float CalculateYOffset(float afArg1, unsigned int auiArg2, bool auiArg3);
 };
 
-float MoviePlayer::CalculateYOffset(float afArg1, unsigned int auiArg2, unsigned char auiArg3)
+float MoviePlayer::CalculateYOffset(float afArg1, unsigned int auiArg2, bool auiArg3)
 {
 	if (!(unsigned char)auiArg3)
 	{
@@ -1062,10 +1062,10 @@ struct MoviePlayer
     bool bUseThreadLoadedMovie;
     uint8_t unknown031[0x7];
     void (*callback)(MoviePlayer* object);
-    void SetThreadLoadedMovie(void* source);
+    void SetThreadLoadedMovie(Movie* source);
 };
 
-void MoviePlayer::SetThreadLoadedMovie(void* source)
+void MoviePlayer::SetThreadLoadedMovie(Movie* source)
 {
     pThreadLoadedMovie = source;
     bUseThreadLoadedMovie = source != nullptr;

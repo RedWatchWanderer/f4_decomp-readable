@@ -886,6 +886,7 @@ void BGSCreatedObjectManager::AddPoison(void* aspCreatedItem, void* arEffectData
 
 // @f4 0x140d149a0
 namespace ns_BGSCreatedObjectManager_DestroyEnchantment {
+class EnchantmentItem;
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
 struct BSAutoLock
@@ -938,10 +939,10 @@ struct BGSCreatedObjectManager
     char pad38[0xc8 - 0x38];
     BSSpinLock lock;                // 0xc8
 
-    void BGSCreatedObjectManager_DestroyEnchantment(void* key, bool useFirst);
+    void BGSCreatedObjectManager_DestroyEnchantment(EnchantmentItem* key, bool useFirst);
 };
 
-void BGSCreatedObjectManager::BGSCreatedObjectManager_DestroyEnchantment(void* key, bool useFirst)
+void BGSCreatedObjectManager::BGSCreatedObjectManager_DestroyEnchantment(EnchantmentItem* key, bool useFirst)
 {
     if (!key)
         return;
@@ -1007,34 +1008,34 @@ typedef unsigned int (*GetNameLengthFn)(void* self);
 typedef const char* (*GetNameFn)(void* self);
 
 // BGSCreatedObjectManager::InitEnchantment  // src: PDB 1.10.155
-void BGSCreatedObjectManager_InitEnchantment(EnchantmentItem* arEnchantment, const EffectItemArray* arEffectDataA, bool abWeapon)
+void BGSCreatedObjectManager_InitEnchantment(EnchantmentItem& arEnchantment, const EffectItemArray* arEffectDataA, bool abWeapon)
 {
     void* pDefaultObjects = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     void* pCastingForm = ((BGSDefaultObjectManager*)pDefaultObjects)->pObjectArray[240 + (abWeapon ? -1 : 0)];
 
-    void** vtable = *(void***)arEnchantment;
+    void** vtable = *(void***)&arEnchantment;
     if (pCastingForm != nullptr) {
-        ((CopyFormFn)vtable[54])(arEnchantment, pCastingForm);
+        ((CopyFormFn)vtable[54])(&arEnchantment, pCastingForm);
     } else {
         int weapon = abWeapon != 0;
-        ((SetCastingFn)vtable[104])(arEnchantment, weapon);
-        ((SetCastingFn)(*(void***)arEnchantment)[106])(arEnchantment, weapon);
+        ((SetCastingFn)vtable[104])(&arEnchantment, weapon);
+        ((SetCastingFn)(*(void***)&arEnchantment)[106])(&arEnchantment, weapon);
     }
 
     if (arEffectDataA->size != 0) {
-        BGSCreatedObjectManager_SetEffectItemData(arEffectDataA, arEnchantment);
+        BGSCreatedObjectManager_SetEffectItemData(arEffectDataA, &arEnchantment);
     }
 
-    void** fullNameVtable = *(void***)&arEnchantment->fullNameVftable;
-    unsigned int nameLength = ((GetNameLengthFn)fullNameVtable[7])(&arEnchantment->fullNameVftable);
+    void** fullNameVtable = *(void***)&arEnchantment.fullNameVftable;
+    unsigned int nameLength = ((GetNameLengthFn)fullNameVtable[7])(&arEnchantment.fullNameVftable);
     if (nameLength != 0) {
         return;
     }
-    if (arEnchantment->listOfEffects.size <= nameLength) {
+    if (arEnchantment.listOfEffects.size <= nameLength) {
         return;
     }
 
-    EffectItem* pFirstEffect = *(EffectItem**)arEnchantment->listOfEffects.data;
+    EffectItem* pFirstEffect = *(EffectItem**)arEnchantment.listOfEffects.data;
     if (pFirstEffect == nullptr) {
         return;
     }
@@ -1045,7 +1046,7 @@ void BGSCreatedObjectManager_InitEnchantment(EnchantmentItem* arEnchantment, con
 
     int savedTag = etMemContextS;
     etMemContextS = 98;
-    BGSLocalizedString_SetString(arEnchantment->strFullName, pName);
+    BGSLocalizedString_SetString(arEnchantment.strFullName, pName);
     etMemContextS = savedTag;
 }
 }   // namespace ns_BGSCreatedObjectManager_InitEnchantment
@@ -1090,15 +1091,15 @@ void MagicItem_AddEffect(MagicItem* destination, void* item);
 void MagicItem_RemoveEffect(MagicItem* destination, void* item);
 }
 
-void BGSCreatedObjectManager_SetEffectItemData(Source* source, MagicItem* destination)
+void BGSCreatedObjectManager_SetEffectItemData(Source* source, MagicItem& destination)
 {
     uint32_t index = 0;
 
     for (; index < source->count; ++index)
     {
-        if (index < destination->listOfEffects_iSize)
+        if (index < destination.listOfEffects_iSize)
         {
-            void* existing = destination->listOfEffects_pBuffer[index];
+            void* existing = destination.listOfEffects_pBuffer[index];
             if (existing != 0)
             {
                 EffectItem_Copy(existing, &source->elements[index]);
@@ -1122,11 +1123,11 @@ void BGSCreatedObjectManager_SetEffectItemData(Source* source, MagicItem* destin
         }
 
         EffectItem_SetConditions(item, 0);
-        MagicItem_AddEffect(destination, item);
+        MagicItem_AddEffect(&destination, item);
     }
 
-    for (; index < destination->listOfEffects_iSize; ++index)
-        MagicItem_RemoveEffect(destination, destination->listOfEffects_pBuffer[index]);
+    for (; index < destination.listOfEffects_iSize; ++index)
+        MagicItem_RemoveEffect(&destination, destination.listOfEffects_pBuffer[index]);
 }
 }   // namespace ns_BGSCreatedObjectManager_SetEffectItemData
 
@@ -1446,7 +1447,7 @@ unsigned __int64 EnchantmentItem_ctor(unsigned __int64);
 void BGSCreatedObjectManager_InitEnchantment(unsigned __int64, unsigned __int64, unsigned int);
 void TESDataHandler_AddFormToDataHandler(unsigned __int64, unsigned __int64);
 
-unsigned __int64 MagicItemCreationHelpers_CreateNewEnchantment(unsigned __int64 auiArg0, unsigned char auiArg1)
+unsigned __int64 MagicItemCreationHelpers_CreateNewEnchantment(unsigned __int64 auiArg0, bool auiArg1)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{

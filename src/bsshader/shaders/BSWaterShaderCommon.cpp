@@ -341,7 +341,7 @@ ShaderMacro* BSWaterShaderMacros_Get(unsigned flags, ShaderMacro* macros)
 
 // @f4 0x1428e01c0
 // Returns argument 1 unchanged.
-int BSWaterShaderMacros_GetVertexShaderID(int value) { return value; }
+int BSWaterShaderMacros_GetVertexShaderID(unsigned int value) { return value; }
 
 // @f4 0x1428e01d0
 // Keeps only the 4-bit field at bit 13 when it is 9 or 10; other values pass unchanged.

@@ -200,16 +200,16 @@ public:
     char pad00[0x48];
     NiInterpolator* interpolator;   // 0x48
 
-    bool NiSingleInterpController_SaveBinary(NiStream* stream);
+    bool NiSingleInterpController_SaveBinary(NiStream& stream);
 };
 
 void NiInterpController_SaveBinary(NiSingleInterpController* controller, NiStream* stream);
 
 // Runs the base step for the stream, then hands the interpolator to the stream.
-bool NiSingleInterpController::NiSingleInterpController_SaveBinary(NiStream* stream)
+bool NiSingleInterpController::NiSingleInterpController_SaveBinary(NiStream& stream)
 {
-    NiInterpController_SaveBinary(this, stream);
-    return stream->Process(interpolator);
+    NiInterpController_SaveBinary(this, &stream);
+    return stream.Process(interpolator);
 }
 }   // namespace ns_NiSingleInterpController_SaveBinary
 

@@ -152,15 +152,15 @@ struct Record {
 
 void NiFloatKey_SaveBinary(NiStream* loader, Record* record);
 
-void NiBezFloatKey_SaveToStream(NiStream* loader, Record* records, uint32_t count)
+void NiBezFloatKey_SaveToStream(NiStream& loader, Record* records, uint32_t count)
 {
     for (uint32_t i = 0; i < count; i++)
     {
         Record* record = &records[i];
-        NiFloatKey_SaveBinary(loader, record);
-        NiBinaryStream* stream = loader->m_pkOstr;
+        NiFloatKey_SaveBinary(&loader, record);
+        NiBinaryStream* stream = loader.m_pkOstr;
         stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->first, 4);
-        stream = loader->m_pkOstr;
+        stream = loader.m_pkOstr;
         stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->second, 4);
     }
 }
@@ -222,12 +222,13 @@ void NiBezFloatKey_Copy(FourU32* dst, const FourU32* src) {
 
 // @f4 0x141c4b070
 namespace ns_NiBezFloatKey_DeleteArray {
+class NiAnimationKey;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiBezFloatKey_DeleteArray(void* apArg1)
+void NiBezFloatKey_DeleteArray(NiAnimationKey* apArg1)
 {
     if (apArg1 != 0)
     {
@@ -274,10 +275,11 @@ void NiBezFloatKey_FillDerivedVals()
 
 // @f4 0x141c4b470
 namespace ns_NiBezFloatKeyautoloader_ctor {
+struct NiBezFloatKeyautoloader;
 extern int NiBezFloatKeyautoloaderresult;
 int NiBezFloatKey_RegisterLoader(void*);
 
-void* NiBezFloatKeyautoloader_ctor(void* apArg1)
+void* NiBezFloatKeyautoloader_ctor(NiBezFloatKeyautoloader* apArg1)
 {
     NiBezFloatKeyautoloaderresult = NiBezFloatKey_RegisterLoader(apArg1);
     return apArg1;

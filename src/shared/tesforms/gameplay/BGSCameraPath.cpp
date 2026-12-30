@@ -1619,6 +1619,8 @@ void BGSCameraPath::InsertShotAfter(Entry *item, Entry *after) {
 
 // @f4 0x1404a0ea0
 namespace ns_BGSCameraPath_CheckShotConditions {
+class BGSCameraPath;
+class TESObjectREFR;
 extern "C" bool TESCondition_IsTrue_TESObjectREFR(void* self, void* a, void* b);
 
 struct Node {
@@ -1626,7 +1628,7 @@ struct Node {
     Node* next;
 };
 
-extern "C" bool BGSCameraPath_CheckShotConditions(void* a, void* b, void* c, Node* node)
+extern "C" bool BGSCameraPath_CheckShotConditions(BGSCameraPath* a, TESObjectREFR* b, TESObjectREFR* c, Node* node)
 {
     if (node != nullptr) {
         do {
@@ -2345,10 +2347,10 @@ struct BGSCameraPath {
     uint64_t unk38;
     uint64_t pChildPaths;
     BGSCameraPath* pParentPath;
-    void* GetParentPath();
+    BGSCameraPath* GetParentPath();
 };
 
-void* BGSCameraPath::GetParentPath() {
+BGSCameraPath* BGSCameraPath::GetParentPath() {
     return pParentPath;
 }
 }   // namespace ns_BGSCameraPath_GetParentPath
@@ -2367,10 +2369,10 @@ struct BGSCameraPath {
     uint64_t pChildPaths;
     uint64_t pParentPath;
     BGSCameraPath* pPrevPath;
-    void* GetPrevPath();
+    BGSCameraPath* GetPrevPath();
 };
 
-void* BGSCameraPath::GetPrevPath() {
+BGSCameraPath* BGSCameraPath::GetPrevPath() {
     return pPrevPath;
 }
 }   // namespace ns_BGSCameraPath_GetPrevPath

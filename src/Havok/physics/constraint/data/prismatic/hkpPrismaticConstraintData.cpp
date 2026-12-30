@@ -349,7 +349,7 @@ struct hkpPrismaticConstraintData
 {
     uint8_t pad0[0xc0];
     void* m_atoms_m_motor_m_motor; // +0xc0
-    void setMotor(void* apArg2);
+    void setMotor(hkpConstraintMotor* apArg2);
 };
 
 static inline void HkAddReference(void* p)
@@ -386,7 +386,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkpPrismaticConstraintData::setMotor(void* apArg2)
+void hkpPrismaticConstraintData::setMotor(hkpConstraintMotor* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -469,6 +469,7 @@ void hkpPrismaticConstraintData_getConstraintInfo(hkpPrismaticConstraintData* ap
 
 // @f4 0x14192f7f0
 namespace ns_hkpPrismaticConstraintData_getRuntimeInfo {
+class hkpPrismaticConstraintData;
 struct RuntimeInfo;
 
 struct RuntimeInfo
@@ -478,7 +479,7 @@ struct RuntimeInfo
 };
 
 
-void hkpPrismaticConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpPrismaticConstraintData_getRuntimeInfo(const hkpPrismaticConstraintData* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
     apArg3->m_numSolverResults = 0xa;
     apArg3->m_sizeOfExternalRuntime = 0x58;
@@ -623,7 +624,7 @@ struct hkpLinMotorConstraintAtom
     hkpConstraintMotor* m_motor;
 };
 
-hkpLinMotorConstraintAtom* hkpLinMotorConstraintAtom_ctor(hkpLinMotorConstraintAtom* const object, hkFinishLoadedObjectFlag f)
+hkpLinMotorConstraintAtom* hkpLinMotorConstraintAtom_ctor(hkpLinMotorConstraintAtom* object, hkFinishLoadedObjectFlag f)
 {
     object->m_initializedOffset = -1;
     object->m_previousTargetPositionOffset = -1;

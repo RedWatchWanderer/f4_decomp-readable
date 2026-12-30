@@ -49,11 +49,15 @@ bool ScriptEffect_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140c7eb90
 namespace ns_ScriptEffect_ctor {
+class Actor;
+class EffectItem;
+class MagicItem;
+class ScriptEffect;
 extern "C" void ActiveEffect_ctor(void* self);
 extern "C" void* EffectItem_GetScript(void* self);
 extern "C" void* ScriptEffect_vftable;
 
-extern "C" void* ScriptEffect_ctor(void* self, void* apCaster, void* apSpell, void* apEffect)
+extern "C" void* ScriptEffect_ctor(ScriptEffect* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ActiveEffect_ctor(self);
     *(void**)self = &ScriptEffect_vftable;
@@ -319,6 +323,7 @@ void ScriptEffect::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const
 
 // @f4 0x140c7ef50
 namespace ns_ScriptEffect_LoadGame {
+class BGSLoadFormBuffer;
 extern "C" void ActiveEffect_LoadGame(void* self);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* out, uint32_t a, uint32_t b);
 extern "C" void* Script_CloneLocals(void* self);
@@ -334,7 +339,7 @@ struct ScriptEffect {
     void* pEffectLocals;
 };
 
-extern "C" void ScriptEffect_LoadGame(ScriptEffect* self, void* arg)
+extern "C" void ScriptEffect_LoadGame(ScriptEffect* self, BGSLoadFormBuffer* arg)
 {
     ActiveEffect_LoadGame(self);
     uint8_t flag = 0;

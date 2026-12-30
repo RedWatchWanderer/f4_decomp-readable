@@ -705,7 +705,7 @@ uint64_t TESObjectCELL_GetOwner(uint64_t);
 uint64_t TESObjectCELL_SetTempPublic(uint64_t, uint32_t);
 uint64_t TESObjectCELL_SetWarnToLeave(uint64_t, uint32_t);
 
-void DoorTeleportData_SetConnectedCellsPublic(uint64_t self, uint64_t apDoorRef, uint8_t abIsPublic)
+void DoorTeleportData_SetConnectedCellsPublic(uint64_t self, uint64_t apDoorRef, bool abIsPublic)
 {
     if (!(apDoorRef == 0)) {
         const uint64_t callResult311 = DoorTeleportData_GetTeleportCell();

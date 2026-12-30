@@ -51,6 +51,7 @@ short * hkContentPredicate_findPredicate(short id)
 
 // @f4 0x1417face0
 namespace ns_hkContentPredicate_mergePredicateList {
+class hkContentPredicate;
 struct Object;
 
 struct Object
@@ -63,7 +64,7 @@ struct Object
 extern void* volatile hkContentPredicate_m_head;
 void* hkContentPredicate_findPredicate(uint64_t) throw();
 
-void hkContentPredicate_mergePredicateList(void* apArg1)
+void hkContentPredicate_mergePredicateList(hkContentPredicate* apArg1)
 {
     if (0 != apArg1)
     {

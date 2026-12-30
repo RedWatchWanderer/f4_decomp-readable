@@ -20359,6 +20359,7 @@ unsigned int read_buf(z_stream_s* strm, unsigned char* buf, unsigned int size)
 
 // @f4 0x141b66d40
 namespace ns_IDDQueueCollection_RegisterQueue {
+class IGCQueue;
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 struct BSTArray : Allocator, BSTArrayBase // src: PDB 1.10.155
@@ -20381,13 +20382,13 @@ struct IDDQueueCollection // src: PDB 1.10.155
     void* vftable;
     BSTArray<IGCQueue*> QueuesToPumpA;
 
-    void RegisterQueue(IGCQueue* arQueueToAdd); // src: PDB 1.10.155
+    void RegisterQueue(IGCQueue& arQueueToAdd); // src: PDB 1.10.155
 };
 
 // IDDQueueCollection::RegisterQueue  // src: PDB 1.10.155
-void IDDQueueCollection::RegisterQueue(IGCQueue* arQueueToAdd)
+void IDDQueueCollection::RegisterQueue(IGCQueue& arQueueToAdd)
 {
-    this->QueuesToPumpA.Add(arQueueToAdd);
+    this->QueuesToPumpA.Add(&arQueueToAdd);
 }
 }   // namespace ns_IDDQueueCollection_RegisterQueue
 

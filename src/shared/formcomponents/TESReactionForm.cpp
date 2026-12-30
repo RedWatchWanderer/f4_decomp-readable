@@ -117,9 +117,10 @@ void TESReactionForm_InitializeDataComponent(UnkObject* self) {
 
 // @f4 0x1401652d0
 namespace ns_TESReactionForm_ClearDataComponent {
+class TESReactionForm;
 extern "C" void TESReactionForm_FreeReactionList(void* self);
 // src: PC_PDB_2019 0x1401652d0
-void TESReactionForm_ClearDataComponent(void* self) { TESReactionForm_FreeReactionList(self); }
+void TESReactionForm_ClearDataComponent(TESReactionForm* self) { TESReactionForm_FreeReactionList(self); }
 }   // namespace ns_TESReactionForm_ClearDataComponent
 
 // @f4 0x1401652e0
@@ -434,10 +435,10 @@ struct TESReactionForm
 {
     uint8_t unknown000[8];
     Link m_reactionList;
-    uint32_t GetReaction(void* key);
+    uint32_t GetReaction(TESForm* key);
 };
 
-uint32_t TESReactionForm::GetReaction(void* key)
+uint32_t TESReactionForm::GetReaction(TESForm* key)
 {
     if (key == nullptr)
         return 0;
@@ -592,10 +593,10 @@ struct TESReactionForm
 {
     uint8_t unknown000[8];
     Node m_reactionList;
-    uint32_t GetFactionCombatRelation(void* key);
+    uint32_t GetFactionCombatRelation(TESForm* key);
 };
 
-uint32_t TESReactionForm::GetFactionCombatRelation(void* key)
+uint32_t TESReactionForm::GetFactionCombatRelation(TESForm* key)
 {
     if (key == nullptr)
         return 0;
@@ -803,6 +804,7 @@ void TESReactionForm::TESReactionForm_LoadGame(TESFile* file)
 
 // @f4 0x140165fd0
 namespace ns_TESReactionForm_RemoveReactionItem {
+struct GROUP_REACTION;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -836,10 +838,10 @@ struct TESReactionForm
     char pad00[8];
     Node m_reactionList;       // 0x08
 
-    void TESReactionForm_RemoveReactionItem(void* key);
+    void TESReactionForm_RemoveReactionItem(GROUP_REACTION* key);
 };
 
-void TESReactionForm::TESReactionForm_RemoveReactionItem(void* key)
+void TESReactionForm::TESReactionForm_RemoveReactionItem(GROUP_REACTION* key)
 {
     ScopedMemoryContext scope(0x62);
     for (Node* node = &m_reactionList; node; node = node->next)

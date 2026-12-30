@@ -7,6 +7,7 @@
 
 // @f4 0x141fadd10
 namespace ns_hclScratchBuffer_ctor {
+class hclScratchBufferDefinition;
 // Havok object model types, layouts from the PDB. // src: PDB 1.10.155
 
 struct hkBaseObject {

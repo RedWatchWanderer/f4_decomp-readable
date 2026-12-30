@@ -657,10 +657,10 @@ struct BSEffectShaderPropertyColorController {
     uint64_t m_spNext;
     uint64_t m_spInterpolator;
     int uiType;
-    void SetType(int value);
+    void SetType(unsigned int value);
 };
 
-void BSEffectShaderPropertyColorController::SetType(int value) {
+void BSEffectShaderPropertyColorController::SetType(unsigned int value) {
     uiType = value;
 }
 }   // namespace ns_BSEffectShaderPropertyColorController_SetType

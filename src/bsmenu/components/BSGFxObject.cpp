@@ -770,7 +770,7 @@ struct Value_BSGFxObject_GetMemberUInt {
 void Scaleform_GFx_Value_ObjectInterface_GetMember(void* owner, void* item, void* arg, Value_BSGFxObject_GetMemberUInt* out, bool flag);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* ptr, Value_BSGFxObject_GetMemberUInt* value, void* data);
 
-int32_t BSGFxObject_GetMemberUInt(BSGFxObject* src, void* arg) {
+int32_t BSGFxObject_GetMemberUInt(const BSGFxObject* src, void* arg) {
     Value_BSGFxObject_GetMemberUInt val;
     val.ptr = 0;
     val.type = 0;

@@ -73,10 +73,10 @@ public:
 
 extern unsigned char IMovementQueryState_TypeString[];
 
-void MovementPlannerAgentDirectControl_RegisterWithController(MovementPlannerAgentDirectControl* holder, IMovementControllerRegisterInterface* listener)
+void MovementPlannerAgentDirectControl_RegisterWithController(MovementPlannerAgentDirectControl* holder, IMovementControllerRegisterInterface& listener)
 {
-    holder->pRegisterInterface = listener;
-    listener->RegisterInterface(IMovementQueryState_TypeString, &holder->unknown020);
+    holder->pRegisterInterface = &listener;
+    listener.RegisterInterface(IMovementQueryState_TypeString, &holder->unknown020);
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_RegisterWithController
 
@@ -1015,14 +1015,14 @@ struct MovementVector
 	unsigned int EulerAngles_z;
 	char pad0c[0x4];
 	float fSpeed;
-    void SetEulerAnglesAndSpeed(NiPoint3* apArg1, float afArg2);
+    void SetEulerAnglesAndSpeed(const NiPoint3& apArg1, float afArg2);
 };
 
-void MovementVector::SetEulerAnglesAndSpeed(NiPoint3* apArg1, float afArg2)
+void MovementVector::SetEulerAnglesAndSpeed(const NiPoint3& apArg1, float afArg2)
 {
-	u0 = apArg1->u0;
-	u4 = apArg1->u4;
-	unsigned int v0 = apArg1->z;
+	u0 = apArg1.u0;
+	u4 = apArg1.u4;
+	unsigned int v0 = apArg1.z;
 	EulerAngles_z = v0;
 	fSpeed = afArg2;
 }

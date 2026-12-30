@@ -29,7 +29,7 @@ struct IMovementState {
     virtual void DoGetMovementRotation(void* out);
 };
 
-extern "C" void IMovementState_GetDirectionVector(IMovementState* self, void* arg, uint8_t flag)
+extern "C" void IMovementState_GetDirectionVector(IMovementState* self, void* arg, bool flag)
 {
     float a = NiPoint3_ZERO;
     float b = NiPoint3_ZERO_y;
@@ -790,18 +790,18 @@ struct MaxSpeeds {
 
 void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float value, MaxSpeeds* scratch, NiPoint3* out);
 
-void IMovementState_DenormalizeMaxRotationSpeed(IMovementState* self, float value, NiPoint3* out)
+void IMovementState_DenormalizeMaxRotationSpeed(IMovementState* self, float value, NiPoint3& out)
 {
     MaxSpeeds scratch;
     for (int i = 0; i < 28; i++) {
         scratch.data[i] = 0;
     }
-    out->x = NiPoint3_ZERO;
-    out->y = NiPoint3_ZERO_y;
-    out->z = NiPoint3_ZERO_z;
+    out.x = NiPoint3_ZERO;
+    out.y = NiPoint3_ZERO_y;
+    out.z = NiPoint3_ZERO_z;
     bool ok = ((bool (*)(IMovementState*, MaxSpeeds*))self->vtable[10])(self, &scratch);
     if (ok) {
-        MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(value, &scratch, out);
+        MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(value, &scratch, &out);
     }
 }
 }   // namespace ns_IMovementState_DenormalizeMaxRotationSpeed
@@ -949,11 +949,12 @@ void NullMovementState_DoGetPathingLocation(NullMovementState* object)
 
 // @f4 0x1424cbee0
 namespace ns_NullMovementState_DoGetLocation {
+struct NullMovementState;
 extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
-void NullMovementState_DoGetLocation(void* unused_rcx, float* out_ptr)
+void NullMovementState_DoGetLocation(const NullMovementState* unused_rcx, float* out_ptr)
 {
     float val0 = NiPoint3_ZERO;
     out_ptr[0] = val0;
@@ -1018,11 +1019,12 @@ float NullMovementState_DoGetCurrentSpeed()
 
 // @f4 0x1424cbf70
 namespace ns_NullMovementState_DoGetRotationSpeed {
+struct NullMovementState;
 extern "C" float NiPoint3_ZERO;
 extern "C" float NiPoint3_ZERO_y;
 extern "C" float NiPoint3_ZERO_z;
 
-void NullMovementState_DoGetRotationSpeed(void* unused_rcx, float* out_ptr)
+void NullMovementState_DoGetRotationSpeed(const NullMovementState* unused_rcx, float* out_ptr)
 {
     float val0 = NiPoint3_ZERO;
     out_ptr[0] = val0;

@@ -376,24 +376,24 @@ class BGSProcedureEscort
 public:
     void ProcessHigh(BGSProcessContext* context);
     void ProcessLow(BGSProcessContext* context);
-    void Process(BGSProcessContext* context);
+    void Process(BGSProcessContext& context);
 };
 
 // src: RTTI BGSProcedureEscort, virtual slot 12
-void BGSProcedureEscort::Process(BGSProcessContext* context)
+void BGSProcedureEscort::Process(BGSProcessContext& context)
 {
-    if (context->rExecState->done) {
-        BGSProcessContext_SetNodeSucceeded(context);
+    if (context.rExecState->done) {
+        BGSProcessContext_SetNodeSucceeded(&context);
         return;
     }
-    switch (Actor_GetProcessLevel(context->rParams->GetActor())) {
+    switch (Actor_GetProcessLevel(context.rParams->GetActor())) {
     case 0:
-        ProcessHigh(context);
+        ProcessHigh(&context);
         break;
     case 1:
     case 2:
     case 3:
-        ProcessLow(context);
+        ProcessLow(&context);
         break;
     }
 }

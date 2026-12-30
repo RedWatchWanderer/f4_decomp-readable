@@ -200,6 +200,7 @@ int* MountInteraction_GetTargetActorHandle(Self* self, int* out)
 
 // @f4 0x140e93a50
 namespace ns_MountInteraction_CanBeginInteractionImpl {
+class Actor;
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class MountHandleRefObject {
 public:
@@ -437,7 +438,7 @@ bool RefrInteraction_GetTargetAsActor(MountInteraction* interaction, MountActorP
 
 // src: RTTI (slot 8 of MountInteraction's vtable); the function's name is not known. True when the interaction has an
 // actor whose flag bit 1 (+0x43C) is set and whose slot 192 (with 0) answers false.
-bool MountInteraction_CanBeginInteractionImpl(MountInteraction* interaction, void* unused)
+bool MountInteraction_CanBeginInteractionImpl(MountInteraction* interaction, Actor* unused)
 {
     MountActorPointer actor;
     actor.object = 0;

@@ -194,10 +194,13 @@ bool ActorEquipManager::EquipSpell(Actor* apActor, SpellItem* apSpell, BGSEquipS
 
 // @f4 0x140e1c040
 namespace ns_ActorEquipManager_EquipSpell_MagicSystem {
+class Actor;
+class ActorEquipManager;
+class SpellItem;
 extern "C" void* Actor_GetMagicEquipSlot(void* self, uint32_t arg);
 extern "C" bool ActorEquipManager_EquipSpell_BGSEquipSlot(void* self, void* a, void* b, void* c);
 
-extern "C" bool ActorEquipManager_EquipSpell_MagicSystem(void* self, void* a, void* b, uint32_t arg)
+extern "C" bool ActorEquipManager_EquipSpell_MagicSystem(ActorEquipManager* self, Actor* a, SpellItem* b, uint32_t arg)
 {
     if (a == nullptr || b == nullptr) {
         return true;
@@ -209,10 +212,13 @@ extern "C" bool ActorEquipManager_EquipSpell_MagicSystem(void* self, void* a, vo
 
 // @f4 0x140e1c330
 namespace ns_ActorEquipManager_UnequipSpell_MagicSystem {
+class Actor;
+class ActorEquipManager;
+class SpellItem;
 extern "C" void* Actor_GetMagicEquipSlot(void* self, uint32_t index);
 extern "C" void ActorEquipManager_UnequipSpell_BGSEquipSlot(void* self, void* a, void* b, void* c);
 
-extern "C" void ActorEquipManager_UnequipSpell_MagicSystem(void* self, void* rdx, void* r8, uint32_t r9d)
+extern "C" void ActorEquipManager_UnequipSpell_MagicSystem(ActorEquipManager* self, Actor* rdx, SpellItem* r8, uint32_t r9d)
 {
     if (rdx == nullptr) {
         return;

@@ -75,7 +75,7 @@ struct BSParticleShaderObjectEmitter {
     NiAVObject* spBoundsObject;
 };
 
-void* BSParticleShaderObjectEmitter_GetBoundsObject(BSParticleShaderObjectEmitter* self) { return self->spBoundsObject; }
+NiAVObject* BSParticleShaderObjectEmitter_GetBoundsObject(const BSParticleShaderObjectEmitter* self) { return self->spBoundsObject; }
 }   // namespace ns_BSParticleShaderObjectEmitter_GetBoundsObject
 
 // @f4 0x14284a8d0

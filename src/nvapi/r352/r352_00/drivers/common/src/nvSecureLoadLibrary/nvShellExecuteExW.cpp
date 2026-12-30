@@ -26,7 +26,7 @@ extern HINSTANCE* hModShell32;               // shell32, loaded on first use
 extern LocalShellExecuteExW pfnShellExecuteExW;          // its ShellExecuteExW
 
 // src: PC_PDB_2019 0x14296c730 (ShellExecuteExW after the secure-load checks)
-extern "C" int __cdecl nvShellExecuteExW(_SHELLEXECUTEINFOW* pExecInfo, unsigned long dwSecureFlags)
+extern "C" int __cdecl nvShellExecuteExW(_SHELLEXECUTEINFOW* pExecInfo, int dwSecureFlags)
 {
     SetLastError(0);
 

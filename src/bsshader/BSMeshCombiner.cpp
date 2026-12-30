@@ -29,6 +29,8 @@
 
 // @f4 0x14283b5a0
 namespace ns_BSMeshCombiner_AddLODTriShape {
+class BSLeafAnimNode;
+class BSMeshCombiner;
 struct BSMeshLODTriShape {
     uint8_t unk00[0x170];
     uint32_t counts[3];
@@ -36,7 +38,7 @@ struct BSMeshLODTriShape {
 
 void BSMeshCombiner_AddTriShape(void* a, BSMeshLODTriShape* ctx, uint8_t flag, uint16_t index, int slot, uint32_t count, void* arg, int* out);
 
-void BSMeshCombiner_AddLODTriShape(void* a, BSMeshLODTriShape* ctx, uint8_t flag, void* arg)
+void BSMeshCombiner_AddLODTriShape(BSMeshCombiner* a, BSMeshLODTriShape* ctx, bool flag, BSLeafAnimNode* arg)
 {
     int out = -1;
     uint16_t total = 0;
@@ -73,7 +75,7 @@ struct Local8
 
 void BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(unsigned __int64, void*);
 
-unsigned int BSMeshCombiner_AddAllMeshes(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned char auiArg2)
+unsigned int BSMeshCombiner_AddAllMeshes(unsigned __int64 auiArg0, unsigned __int64 auiArg1, bool auiArg2)
 {
 	Localm28 kLocalm28;
 	Local8 kLocal8;

@@ -873,7 +873,7 @@ namespace ns_BookMenu_SetBookVisibility {
 extern char* pBookMenu;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void BookMenu_SetBookVisibility(uint8_t aVisible)
+void BookMenu_SetBookVisibility(bool aVisible)
 {
     char* value1 = pBookMenu;
     if (value1 != 0) {
@@ -1607,16 +1607,16 @@ struct LocationRotationInterpolator
 {
     uint8_t unk00[0x18];
     NiQuaternion rotations[2];
-    void GetRotation(NiQuaternion* out);
+    void GetRotation(NiQuaternion& out);
 };
 
 float LocationRotationInterpolator_GetPercent(LocationRotationInterpolator* interpolator);
 void NiQuaternion_Slerp(NiQuaternion* result, float percent, NiQuaternion* from, NiQuaternion* to);
 
 // Interpolates the rotation between the two stored quaternions, at the fraction LocationRotationInterpolator_GetPercent returns.
-void LocationRotationInterpolator::GetRotation(NiQuaternion* out)
+void LocationRotationInterpolator::GetRotation(NiQuaternion& out)
 {
-    NiQuaternion_Slerp(out, LocationRotationInterpolator_GetPercent(this), &rotations[0], &rotations[1]);
+    NiQuaternion_Slerp(&out, LocationRotationInterpolator_GetPercent(this), &rotations[0], &rotations[1]);
 }
 }   // namespace ns_LocationRotationInterpolator_GetRotation
 

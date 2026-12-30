@@ -13774,7 +13774,7 @@ void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m
 namespace ns_Scaleform_Render_Tessellator_replaceMonotone_PendingEndType {
 uint64_t Scaleform_Render_Tessellator_startMonotone(uint64_t, uint32_t);
 
-void Scaleform_Render_Tessellator_replaceMonotone_PendingEndType(uint64_t self,int64_t pe,int style)
+void Scaleform_Render_Tessellator_replaceMonotone_PendingEndType(uint64_t self,int64_t pe,unsigned int style)
 
 {
   uint64_t *value1;

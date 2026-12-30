@@ -66,13 +66,14 @@ extern "C" void CombatAIFormulas_CalcRangedMovementWaitTime()
 
 // @f4 0x1412412e0
 namespace ns_CombatAIFormulas_CalcStrafeDistance {
+class Actor;
 extern "C" float fCombatStrafeDistanceMax_uValue_str;
 extern "C" float fCombatStrafeDistanceMin_uValue_str;
 extern "C" float fCombatStrafeMinDistanceRadiusMult_uValue_str;
 extern "C" float BSRandom_Float(float a, float b);
 extern "C" float Actor_GetRadius(void* self);
 
-extern "C" float CombatAIFormulas_CalcStrafeDistance(void* self)
+extern "C" float CombatAIFormulas_CalcStrafeDistance(Actor* self)
 {
     float xmm7 = BSRandom_Float(fCombatStrafeDistanceMin_uValue_str, fCombatStrafeDistanceMax_uValue_str);
     float xmm6 = fCombatStrafeMinDistanceRadiusMult_uValue_str;
@@ -155,6 +156,7 @@ float CombatAIFormulas_CalcStrafeDelayTime(void* object)
 
 // @f4 0x141241460
 namespace ns_CombatAIFormulas_CalcAdjustRangeChance {
+class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatAdjustRangeChanceMin_uValue_str;
@@ -162,7 +164,7 @@ extern float fCombatAdjustRangeChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xAC of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatAdjustRangeChanceMin_uValue_str and fCombatAdjustRangeChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcAdjustRangeChance(void* object)
+float CombatAIFormulas_CalcAdjustRangeChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xAC), fCombatAdjustRangeChanceMin_uValue_str, fCombatAdjustRangeChanceMax_uValue_str);
 }

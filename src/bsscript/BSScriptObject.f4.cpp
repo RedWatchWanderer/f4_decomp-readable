@@ -167,7 +167,7 @@ extern "C" const char str_unknown_variable[];
 
 class ScriptObject {
 public:
-    bool BSScript_Object_SaveObject(BSStorage* stream, IVMSaveLoadInterface* vm, IVirtualMachine* log);
+    bool BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInterface* vm, IVirtualMachine* log);
     uint8_t PackFlags(const void* bound) const
     {
         uint32_t bits = flags;
@@ -203,14 +203,14 @@ struct BoundObject {
     uint32_t id80;
 };
 
-bool ScriptObject::BSScript_Object_SaveObject(BSStorage* stream, IVMSaveLoadInterface* vm, IVirtualMachine* log)
+bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInterface* vm, IVirtualMachine* log)
 {
     char buffer[1024];
     uint32_t* bound = (uint32_t*)(boundBits & ~(uint64_t)1);
-    bool ok = stream->Write(PackFlags(bound)) && BSScript_Internal_WritableStringTable_WriteString(vm->GetTypeTable(), stream, &typeRef);
-    ok = ok && stream->Write((uint32_t)(flags >> 3));
+    bool ok = stream.Write(PackFlags(bound)) && BSScript_Internal_WritableStringTable_WriteString(vm->GetTypeTable(), &stream, &typeRef);
+    ok = ok && stream.Write((uint32_t)(flags >> 3));
     if (bound)
-        ok = ok && BSStorage_Write_unsigned_int(stream, bound[0x80 / 4]) == 0;
+        ok = ok && BSStorage_Write_unsigned_int(&stream, bound[0x80 / 4]) == 0;
     if (!ok) {
         ContextSlot context(0x12);
         {
@@ -225,9 +225,9 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage* stream, IVMSaveLoadInte
     bool result;
     if (flags & 1) {
         uint32_t count = BSScript_ObjectTypeInfo_GetVariableCount(type);
-        result = ok && BSStorage_Write_unsigned_int(stream, count) == 0;
+        result = ok && BSStorage_Write_unsigned_int(&stream, count) == 0;
         for (uint32_t i = 0; result && i < count; ++i) {
-            result = result && BSScript_Variable_WriteVariable(&variables[i], stream, vm);
+            result = result && BSScript_Variable_WriteVariable(&variables[i], &stream, vm);
             if (!result) {
                 CachedString_BSFixedString_ctor typeName;
                 BSScript_Object_pHandlePolicy->GetTypeName(handle, &typeName.str);
@@ -240,7 +240,7 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage* stream, IVMSaveLoadInte
         }
     }
     else
-        result = ok && stream->Write((uint32_t)0);
+        result = ok && stream.Write((uint32_t)0);
     return result;
 }
 }   // namespace ns_BSScript_Object_SaveObject

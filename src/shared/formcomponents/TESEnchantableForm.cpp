@@ -155,12 +155,14 @@ void TESEnchantableForm::TESEnchantableForm_CopyComponent(BaseFormComponent* cop
 
 // @f4 0x1401505a0
 namespace ns_TESEnchantableForm_GetFormEnchanting {
+class ExtraDataList;
+class TESForm;
 extern "C" void* TESEnchantableForm_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flags);
 extern "C" void* ExtraDataList_GetEnchantment(void* self);
 
-extern "C" void* TESEnchantableForm_GetFormEnchanting(void* self, void* arg)
+extern "C" void* TESEnchantableForm_GetFormEnchanting(TESForm* self, void* arg)
 {
     void* rbx = nullptr;
     void* rax = RTDynamicCast(self, nullptr, &TESForm_RTTI_Type_Descriptor, &TESEnchantableForm_RTTI_Type_Descriptor, 0);
@@ -179,6 +181,8 @@ extern "C" void* TESEnchantableForm_GetFormEnchanting(void* self, void* arg)
 
 // @f4 0x140150610
 namespace ns_TESEnchantableForm_GetFormBaseCharge {
+class ExtraDataList;
+class TESForm;
 // addr: 0x140150610
 // src: RTTI
 
@@ -193,7 +197,7 @@ struct EnchantableFormData_140150610 {
 
 uint16_t ExtraDataList_GetBaseCharge(void* form);
 
-uint16_t TESEnchantableForm_GetFormBaseCharge(void* form, void* fallback)
+uint16_t TESEnchantableForm_GetFormBaseCharge(TESForm* form, void* fallback)
 {
     uint16_t enchantmentId = 0;
     EnchantableFormData_140150610* enchantable =
@@ -365,10 +369,10 @@ class EnchantmentItem;
 struct TESEnchantableForm {
     uint64_t unk00;
     EnchantmentItem* pFormEnchanting;
-    void* QBaseEnchanting();
+    EnchantmentItem* QBaseEnchanting();
 };
 
-void* TESEnchantableForm::QBaseEnchanting() {
+EnchantmentItem* TESEnchantableForm::QBaseEnchanting() {
     return pFormEnchanting;
 }
 }   // namespace ns_TESEnchantableForm_QBaseEnchanting
@@ -394,10 +398,10 @@ class EnchantmentItem;
 struct TESEnchantableForm {
     uint64_t unk00;
     void* pFormEnchanting;
-    void SetBaseEnchanting(void* value);
+    void SetBaseEnchanting(EnchantmentItem* value);
 };
 
-void TESEnchantableForm::SetBaseEnchanting(void* value) {
+void TESEnchantableForm::SetBaseEnchanting(EnchantmentItem* value) {
     pFormEnchanting = value;
 }
 }   // namespace ns_TESEnchantableForm_SetBaseEnchanting

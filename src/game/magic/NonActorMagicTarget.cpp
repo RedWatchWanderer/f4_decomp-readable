@@ -10,6 +10,7 @@
 
 // @f4 0x140c783d0
 namespace ns_NonActorMagicTarget_GetTargetStatsObject {
+class TESObjectREFR;
 struct NonActorMagicTarget {
     uint64_t unk00;
     uint64_t pNext;
@@ -33,10 +34,10 @@ struct NonActorMagicTarget {
     uint64_t pPostUpdateDispelList;
     uint64_t unk28;
     void* pTargetObject;
-    void SetTargetStatsObject(void* value);
+    void SetTargetStatsObject(TESObjectREFR* value);
 };
 
-void NonActorMagicTarget::SetTargetStatsObject(void* value) {
+void NonActorMagicTarget::SetTargetStatsObject(TESObjectREFR* value) {
     pTargetObject = value;
 }
 }   // namespace ns_NonActorMagicTarget_SetTargetStatsObject
@@ -66,6 +67,7 @@ bool NonActorMagicTarget_CanAddActiveEffect(const NonActorMagicTarget*)
 
 // @f4 0x140c78440
 namespace ns_NonActorMagicTarget_GetActiveEffectList {
+class ActiveEffectList;
 struct NonActorMagicTarget {
     uint64_t unk00;
     uint64_t pNext;

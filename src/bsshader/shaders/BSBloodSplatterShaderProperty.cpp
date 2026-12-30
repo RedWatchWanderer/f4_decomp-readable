@@ -256,6 +256,7 @@ const NiRTTI* BSBloodSplatterShaderProperty::GetRTTI() const
 
 // @f4 0x142832b00
 namespace ns_BSBloodSplatterShaderProperty_QTexture {
+class NiTexture;
 struct BSBloodSplatterShaderProperty
 {
     void* BSBloodSplatterShaderProperty_QTexture(uint32_t index) const;

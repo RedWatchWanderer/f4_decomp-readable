@@ -11994,7 +11994,7 @@ extern "C" void* Scaleform_GFx_AS3_VM_Error_ctor(Message* message, uint32_t code
 extern "C" void Scaleform_GFx_AS3_VM_ThrowErrorInternal(void* target, void* result, const void* name);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* counted);
 
-void Scaleform_GFx_AS3_Class_Call(Class* owner, void* arg2, void* arg3, int mode, void* value)
+void Scaleform_GFx_AS3_Class_Call(Class* owner, void* arg2, void* arg3, unsigned int mode, void* value)
 {
     Message message;
     void* object;
@@ -20077,7 +20077,7 @@ struct MovieDefRootNode
 
 extern uint8_t Scaleform_GFx_AS3_MovieDefRootNode_vftable[];
 
-MovieDefRootNode* Scaleform_GFx_AS3_MovieRoot_CreateMovieDefRootNode(void* apArg1, MemoryHeap* apArg2, void* apArg3, char apArg4)
+MovieDefRootNode* Scaleform_GFx_AS3_MovieRoot_CreateMovieDefRootNode(void* apArg1, MemoryHeap* apArg2, void* apArg3, bool apArg4)
 {
     MovieDefRootNode* result = apArg2->PointerInHeap(0x58, 0, apArg4);
     MovieDefRootNode* ret;

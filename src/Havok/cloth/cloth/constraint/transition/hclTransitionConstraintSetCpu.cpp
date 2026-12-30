@@ -334,6 +334,7 @@ void hclTransitionConstraintSet::hclTransitionConstraintSet_dtor() {
 
 // @f4 0x141f8f6c0
 namespace ns_hclTransitionConstraintSet_createInstanceData {
+class hclSimClothInstance;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 

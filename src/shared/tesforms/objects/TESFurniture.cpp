@@ -624,13 +624,13 @@ extern BGSKeyword* IgnoreWorkbenchData_DO_pForm;
 class TESFurniture : public FurnitureBase, public BGSKeywordForm
 {
 public:
-    bool IsWorkbench(TESObjectREFR* apRef) const;
+    bool IsWorkbench(const TESObjectREFR* apRef) const;
 
     bool bWorkbench;
 };
 
 // src: PC_PDB_2019 0x1403151f0
-bool TESFurniture::IsWorkbench(TESObjectREFR* apRef) const
+bool TESFurniture::IsWorkbench(const TESObjectREFR* apRef) const
 {
     return bWorkbench && ((apRef && !apRef->HasKeyword(IgnoreWorkbenchData_DO_pForm, 0))
         || !this->HasKeyword(IgnoreWorkbenchData_DO_pForm, 0));
@@ -823,6 +823,7 @@ bool TESFurniture_CanUseForCombat(TESObjectREFR* object)
 
 // @f4 0x1403153a0
 namespace ns_TESFurniture_GetIgnoreWorkbenchDataKeyword {
+class BGSKeyword;
 extern void* IgnoreWorkbenchData_DO_pForm;
 
 void* TESFurniture_GetIgnoreWorkbenchDataKeyword()
@@ -869,6 +870,7 @@ void TESFurniture_Clone3D(void)
 
 // @f4 0x1403153f0
 namespace ns_TESFurniture_GetMarkerActorMustHaveKeyword {
+class BGSKeyword;
 // A 32-byte entry whose third word is a pointer.
 struct Entry {
     void* unk00;
@@ -895,6 +897,7 @@ void* TESFurniture::GetMarkerActorMustHaveKeyword(uint32_t index)
 
 // @f4 0x140315420
 namespace ns_TESFurniture_SetMarkerActorMustHaveKeyword {
+class BGSKeyword;
 struct TESFurniture_SetMarkerActorMustHaveKeyword_Entry
 {
     uint8_t unk00[0x10];
@@ -905,13 +908,13 @@ struct TESFurniture_SetMarkerActorMustHaveKeyword_Entry
 // Reasoned: sets the object of entry i (32-byte entries at 0x188).
 struct TESFurniture
 {
-    void TESFurniture_SetMarkerActorMustHaveKeyword(uint32_t index, void* object);
+    void TESFurniture_SetMarkerActorMustHaveKeyword(uint32_t index, BGSKeyword* object);
 
     uint8_t              unk000[0x188];
     TESFurniture_SetMarkerActorMustHaveKeyword_Entry* entries; // 0x188
 };
 
-void TESFurniture::TESFurniture_SetMarkerActorMustHaveKeyword(uint32_t index, void* object)
+void TESFurniture::TESFurniture_SetMarkerActorMustHaveKeyword(uint32_t index, BGSKeyword* object)
 {
     entries[index].object = object;
 }
@@ -4913,10 +4916,10 @@ struct BSFurnitureMarker {
     uint64_t unk00;
     uint64_t unk08;
     BGSKeyword* pActorMustHaveKeyword;
-    void* QActorMustHaveKeyword();
+    BGSKeyword* QActorMustHaveKeyword();
 };
 
-void* BSFurnitureMarker::QActorMustHaveKeyword() {
+BGSKeyword* BSFurnitureMarker::QActorMustHaveKeyword() {
     return pActorMustHaveKeyword;
 }
 }   // namespace ns_BSFurnitureMarker_QActorMustHaveKeyword

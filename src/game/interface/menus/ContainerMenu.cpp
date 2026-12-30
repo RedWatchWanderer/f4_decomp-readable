@@ -100,17 +100,17 @@ struct OpenContainerMenuEventData
     uint32_t eMode;
     bool ContainerAnimatingOpen;
 
-    OpenContainerMenuEventData* OpenContainerMenuEventData_ctor(TESObjectREFR* reference, uint32_t requestedMode, bool fallback);
+    OpenContainerMenuEventData* OpenContainerMenuEventData_ctor(TESObjectREFR& reference, uint32_t requestedMode, bool fallback);
 };
 
-OpenContainerMenuEventData* OpenContainerMenuEventData::OpenContainerMenuEventData_ctor(TESObjectREFR* reference, uint32_t requestedMode, bool fallback)
+OpenContainerMenuEventData* OpenContainerMenuEventData::OpenContainerMenuEventData_ctor(TESObjectREFR& reference, uint32_t requestedMode, bool fallback)
 {
-    TESObjectREFR_GetHandle(reference, &handle);
+    TESObjectREFR_GetHandle(&reference, &handle);
     eMode = requestedMode;
     ContainerAnimatingOpen = fallback;
-    if (requestedMode == 0 && !reference->AsActor()
-        && !TESObjectREFR_IsAnOwner(reference, pPlayer_2, true, false)
-        && !ExtraDataList_GetOwnedNoCrime(reference->GetExtraData()))
+    if (requestedMode == 0 && !reference.AsActor()
+        && !TESObjectREFR_IsAnOwner(&reference, pPlayer_2, true, false)
+        && !ExtraDataList_GetOwnedNoCrime(reference.GetExtraData()))
     {
         eMode = 1;
     }

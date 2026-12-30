@@ -148,7 +148,7 @@ struct hclSkinOperator
 
 void hclTransformSetUsageTracker_flagTransformRead(void* context, uint32_t value, uint32_t code, uint8_t flag);
 
-void hclSkinOperator_getTransformSetUsage(hclSkinOperator* owner, void* context)
+void hclSkinOperator_getTransformSetUsage(const hclSkinOperator* owner, void* context)
 {
     for (int index = 0; index < owner->m_boneInfluences_m_size; ++index)
     {
@@ -1587,7 +1587,7 @@ struct Object2
 
 void hclBuffer_operator_assign(void*, void*, int, void*);
 
-void hclBufferUtils_clampBuffer(hclBuffer* apArg1, int apArg2, int apArg3, Object2* apArg4)
+void hclBufferUtils_clampBuffer(hclBuffer* apArg1, unsigned int apArg2, unsigned int apArg3, Object2* apArg4)
 {
     hclBuffer_operator_assign(apArg4, apArg1, apArg3, apArg4);
     apArg4->m10 = ((uint8_t*)apArg1->m_positions_m_bufferStart + ((unsigned __int64)(unsigned int)(apArg1->m_positions_m_stride * apArg2)));

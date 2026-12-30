@@ -253,7 +253,7 @@ bool BSTScatterTableBase_GetAtImpl_MELEE_ATTACK_SPEED(const void* table, const u
 // @f4 0x140359720
 namespace ns_TESObjectWEAP_GetBaseInstanceData {
 struct TESObjectWEAP { char m_pad[1]; };
-TESObjectWEAP* TESObjectWEAP_GetBaseInstanceData(TESObjectWEAP* self) { return (TESObjectWEAP*)(self + 0x198); }
+TESObjectWEAP* TESObjectWEAP_GetBaseInstanceData(const TESObjectWEAP* self) { return (TESObjectWEAP*)(self + 0x198); }
 }   // namespace ns_TESObjectWEAP_GetBaseInstanceData
 
 // @f4 0x140359730
@@ -715,7 +715,7 @@ struct TESObjectWEAP
     uint32_t WeaponData_uiFlags;
 };
 
-bool TESObjectWEAP_GetPlayable(TESObjectWEAP* apArg1, Object* apArg2)
+bool TESObjectWEAP_GetPlayable(const TESObjectWEAP* apArg1, Object* apArg2)
 {
     uint8_t playable;
     if (apArg2 != 0)
@@ -1051,7 +1051,7 @@ struct InstanceData {
     float fReloadSpeed;
 };
 
-extern "C" float TESObjectWEAP_GetReloadSpeed(TESObjectWEAP* self, InstanceData* sub)
+extern "C" float TESObjectWEAP_GetReloadSpeed(const TESObjectWEAP* self, InstanceData* sub)
 {
     if (sub != nullptr) {
         return sub->fReloadSpeed;

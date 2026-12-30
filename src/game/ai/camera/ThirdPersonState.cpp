@@ -329,7 +329,7 @@ namespace ns_ThirdPersonState_InitTransition {
 extern float fMinCurrentZoom_G_uValue_str;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ThirdPersonState_InitTransition(char* self, uint8_t abDolly)
+void ThirdPersonState_InitTransition(char* self, bool abDolly)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x60));
     *reinterpret_cast<uint32_t*>((self + 0x6C)) = value1;
@@ -969,6 +969,7 @@ void ThirdPersonState::SetFreeRotationMode(bool abCameraEnable, bool abModifyRot
 
 // @f4 0x141252300
 namespace ns_ThirdPersonState_ShouldHandleEvent {
+class ThirdPersonState;
 struct InputEvent;
 struct Object2;
 struct Object3;
@@ -1001,7 +1002,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QTogglePOV_TogglePOVStr();
 void atexit_UserEvents_QZoomIn_ZoomInStr();
 
-bool ThirdPersonState_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
+bool ThirdPersonState_ShouldHandleEvent(ThirdPersonState* apArg1, InputEvent* apArg2)
 {
     int tmp;
     if ((UserEvents_QTogglePOV_local_static_guard & 1) == 0)

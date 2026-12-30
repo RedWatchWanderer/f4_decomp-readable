@@ -142,7 +142,7 @@ struct TESObjectREFR {
     TESObjectCELL* pParentCell;
 };
 
-float BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom(BGSAIWorldLocationInteriorCell* self, TESObjectREFR* other)
+float BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom(const BGSAIWorldLocationInteriorCell* self, TESObjectREFR* other)
 {
     if (other->pParentCell == self->ptr8)
         return 0.0f;
@@ -225,6 +225,8 @@ bool BGSAIWorldLocationInteriorCell_GetPreferSoftPathing()
 
 // @f4 0x140007420
 namespace ns_BGSAIWorldLocationInteriorCell_SaveGame {
+class BGSAIWorldLocationInteriorCell;
+class BGSSaveFormBuffer;
 extern "C" {
 void BGSSaveGameBuffer_SaveFormID_TESForm(void* buffer, const void* value, uint32_t flags);
 void BGSSaveGameBuffer_ExpandBuffer(void* buffer, uint32_t capacity);
@@ -290,6 +292,7 @@ void BGSAIWorldLocationInteriorCell_InitLoadGame()
 
 // @f4 0x140007540
 namespace ns_BGSAIWorldLocationInteriorCell_Allocate {
+class TESObjectCELL;
 // Node produced by the shared provider and filled in with the caller's state.
 struct Node
 {
@@ -310,7 +313,7 @@ extern Provider* BGSAIWorldLocationInteriorCell_LocFactory;
 
 void TESObjectCELL_DetermineCOCPlacement(void* self, NiPoint3* pos, NiPoint3* rot);
 
-void* BGSAIWorldLocationInteriorCell_Allocate(void* self)
+void* BGSAIWorldLocationInteriorCell_Allocate(TESObjectCELL* self)
 {
     Node* node = BGSAIWorldLocationInteriorCell_LocFactory->GetNode();
     node->owner = self;
@@ -549,7 +552,8 @@ ScalarTriple* CopyScalarTriple(ScalarTriple* target, const ScalarTriple* source)
 
 // @f4 0x140007970
 namespace ns_NiPoint3_ctor_BGSAIWorldLocationCell_2 {
-void* NiPoint3_ctor(void* value)
+class NiPoint3;
+void* NiPoint3_ctor(NiPoint3* value)
 {
     return value;
 }
@@ -798,9 +802,11 @@ void AutoMemContext::Leave()
 
 // @f4 0x140007bf0
 namespace ns_BGSLoadGameBuffer_LoadData_NiPoint3 {
+class BGSLoadGameBuffer;
+class NiPoint3;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, void*, int);
 
-void BGSLoadGameBuffer_LoadData_NiPoint3(void* apArg1, void* apArg2, void* apArg3)
+void BGSLoadGameBuffer_LoadData_NiPoint3(BGSLoadGameBuffer* apArg1, NiPoint3* apArg2, void* apArg3)
 {
     BGSLoadGameBuffer_LoadDataEndian(apArg1, apArg2, apArg3, 4);
 }

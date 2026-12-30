@@ -80,12 +80,12 @@ struct hkbBoneIndexArray
 };
 
 
-void hkbJigglerGroup_collectBindables(hkbJigglerGroup* apArg1, hkbBindableCollector* apArg2)
+void hkbJigglerGroup_collectBindables(hkbJigglerGroup* apArg1, hkbBindableCollector& apArg2)
 {
-    apArg2->collectBindable(apArg1);
+    apArg2.collectBindable(apArg1);
     if (apArg1->m_boneIndices != 0)
     {
-        apArg1->m_boneIndices->collectBindables(apArg2);
+        apArg1->m_boneIndices->collectBindables(&apArg2);
     }
 }
 }   // namespace ns_hkbJigglerGroup_collectBindables

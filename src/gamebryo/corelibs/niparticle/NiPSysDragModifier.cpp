@@ -52,7 +52,7 @@ struct ContextSave_NiPSysDragModifier_CreateClone
 	uint32_t old;
 };
 
-NiObject* NiPSysDragModifier_CreateClone(NiPSysDragModifier* self, NiCloningProcess* cloning)
+NiObject* NiPSysDragModifier_CreateClone(NiPSysDragModifier* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysDragModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -63,7 +63,7 @@ NiObject* NiPSysDragModifier_CreateClone(NiPSysDragModifier* self, NiCloningProc
 		clone = NiPSysDragModifier_ctor(memory);
 	else
 		clone = 0;
-	NiPSysModifier_CopyMembers(self, clone, cloning);
+	NiPSysModifier_CopyMembers(self, clone, &cloning);
 	clone->dragAxis = self->dragAxis;
 	clone->percentage = self->percentage;
 	clone->range = self->range;
@@ -159,14 +159,14 @@ struct NiPSysDragModifier
 
 void NiPSysModifier_LoadBinary(NiPSysDragModifier* self, NiStream* stream);
 
-void NiPSysDragModifier_LoadBinary(NiPSysDragModifier* self, NiStream* stream)
+void NiPSysDragModifier_LoadBinary(NiPSysDragModifier* self, NiStream& stream)
 {
-	NiPSysModifier_LoadBinary(self, stream);
-	NiStream_ReadLinkID(stream);
-	NiPoint3_LoadBinary(&self->dragAxis, stream);
-	StreamRead(stream, &self->percentage, 4);
-	StreamRead(stream, &self->range, 4);
-	StreamRead(stream, &self->rangeFalloff, 4);
+	NiPSysModifier_LoadBinary(self, &stream);
+	NiStream_ReadLinkID(&stream);
+	NiPoint3_LoadBinary(&self->dragAxis, &stream);
+	StreamRead(&stream, &self->percentage, 4);
+	StreamRead(&stream, &self->range, 4);
+	StreamRead(&stream, &self->rangeFalloff, 4);
 }
 }   // namespace ns_NiPSysDragModifier_LoadBinary
 
@@ -294,7 +294,7 @@ void* BSFixedString_ctor_char(void* buf, const char* s);
 void BSFixedString_dtor(void* buf);
 void* NiPSysModifier_ctor_BSFixedString(void* self, void* name, uint32_t order);
 
-NiPSysDragModifier* NiPSysDragModifier_ctor_char(NiPSysDragModifier* self, const char* name, void* p, const Vec3* ax, float a, float b, float c)
+NiPSysDragModifier* NiPSysDragModifier_ctor_char(NiPSysDragModifier* self, const char* name, NiAVObject* p, const Vec3* ax, float a, float b, float c)
 {
     void* s;
     NiPSysModifier_ctor_BSFixedString(self, BSFixedString_ctor_char(&s, name), 0xfa0);
@@ -369,15 +369,15 @@ struct NiPSysDragModifier {
     NiObject* fieldObj; // +0x30
 };
 
-void NiPSysDragModifier_ProcessClone(NiPSysDragModifier* self, NiCloningProcess* cloning)
+void NiPSysDragModifier_ProcessClone(NiPSysDragModifier* self, NiCloningProcess& cloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, &cloning);
     NiObject* clone = 0;
-    cloning->cloneMap.Lookup((NiObject*)self, clone);
+    cloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysDragModifier* dest = (NiPSysDragModifier*)clone;
     if (self->fieldObj) {
         NiObject* fieldClone;
-        bool cloned = cloning->cloneMap.Lookup(self->fieldObj, fieldClone);
+        bool cloned = cloning.cloneMap.Lookup(self->fieldObj, fieldClone);
         dest->fieldObj = cloned ? fieldClone : self->fieldObj;
     }
 }

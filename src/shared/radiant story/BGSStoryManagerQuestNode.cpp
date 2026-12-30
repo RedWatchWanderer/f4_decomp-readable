@@ -467,6 +467,7 @@ uint32_t BGSStoryManagerQuestNode::GetQuestFlags(TESQuest* quest) const
 
 // @f4 0x1407f5440
 namespace ns_BGSStoryManagerQuestNode_GetChild {
+class BGSStoryManagerTreeForm;
 // BGSStoryManagerQuestNode_GetChild: returns entry a_index of the pointer array whose data is at +0x48.
 // src: reasoned (name unknown)
 struct BGSStoryManagerQuestNode {
@@ -2946,7 +2947,7 @@ struct BGSStoryManagerQuestNode {
     int Children_iSize;
 };
 
-int BGSStoryManagerQuestNode_QChildCount(BGSStoryManagerQuestNode* self)
+int BGSStoryManagerQuestNode_QChildCount(const BGSStoryManagerQuestNode* self)
 {
     return self->Children_iSize;
 }

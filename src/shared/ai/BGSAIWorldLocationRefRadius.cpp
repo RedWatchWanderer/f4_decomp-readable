@@ -468,12 +468,12 @@ struct BGSAIWorldLocationRefRadius
 
     uint32_t centerHandle;
 
-    float GetRefDistanceSqFrom(const TESObjectREFR* candidate);
+    float GetRefDistanceSqFrom(TESObjectREFR* candidate);
 };
 
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, ReferencePtr* result);
 
-float BGSAIWorldLocationRefRadius::GetRefDistanceSqFrom(const TESObjectREFR* candidate)
+float BGSAIWorldLocationRefRadius::GetRefDistanceSqFrom(TESObjectREFR* candidate)
 {
     float distance = FLT_MAX;
     ReferencePtr center = {nullptr};
@@ -672,7 +672,7 @@ struct BGSAIWorldLocationRefRadius {
     int   fHeight;
     float fAngleTolerance;
 };
-float BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance(BGSAIWorldLocationRefRadius* self) { return self->fAngleTolerance; }
+float BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance(const BGSAIWorldLocationRefRadius* self) { return self->fAngleTolerance; }
 }   // namespace ns_BGSAIWorldLocationRefRadius_GetPathingOrientAtEndTolerance
 
 // @f4 0x14000bae0
@@ -1409,7 +1409,7 @@ struct BGSAIWorldLocationRefRadius {
     int   hRef;
     float fRadius;
 };
-float BGSAIWorldLocationRefRadius_GetRadius(BGSAIWorldLocationRefRadius* self) { return self->fRadius; }
+float BGSAIWorldLocationRefRadius_GetRadius(const BGSAIWorldLocationRefRadius* self) { return self->fRadius; }
 }   // namespace ns_BGSAIWorldLocationRefRadius_GetRadius
 
 // @f4 0x14000c480

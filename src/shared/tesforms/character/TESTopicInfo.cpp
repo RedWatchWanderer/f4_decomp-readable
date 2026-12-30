@@ -1163,9 +1163,11 @@ void TESTopicInfo::ClearData() {
 
 // @f4 0x140620b90
 namespace ns_TESTopicInfo_RemoveInfoFromTopic {
+class TESTopic;
+class TESTopicInfo;
 extern "C" void TESTopic_RemoveTopicInfo(void* rcx, void* rdx);
 
-extern "C" void TESTopicInfo_RemoveInfoFromTopic(void* rcx, void* rdx)
+extern "C" void TESTopicInfo_RemoveInfoFromTopic(TESTopicInfo* rcx, TESTopic* rdx)
 {
     if (rdx != nullptr)
     {
@@ -1239,7 +1241,7 @@ struct FORM_GROUP {
     uint32_t GroupData_iFormID;
 };
 
-void TESTopicInfo_CreateGroupData(uint64_t self, FORM* typed2, const FORM_GROUP* typed3)
+void TESTopicInfo_CreateGroupData(uint64_t self, FORM* typed2, FORM_GROUP* typed3)
 {
     if (!(reinterpret_cast<uintptr_t>(typed2) == 0)) {
         typed2->form = 0;
@@ -1823,6 +1825,7 @@ extern "C" void TESTopicInfo_SetHasPlayerHeardAlready(TESTopicInfo* self, bool e
 
 // @f4 0x140621400
 namespace ns_TESTopicInfo_GetParentInfoGroup {
+class TESTopicInfo;
 extern BSReadWriteLock InfoMapLock;
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
@@ -1862,7 +1865,7 @@ inline MapIterator FindEntry(const void* key)
     return MapIterator(found);
 }
 // Returns the value mapped to key in the global lock-guarded map, or null.
-void* TESTopicInfo_GetParentInfoGroup(const void* key)
+void* TESTopicInfo_GetParentInfoGroup(const TESTopicInfo* key)
 {
     const void* lookup = key;
     BSReadWriteLock_LockForRead(&InfoMapLock);
@@ -2181,6 +2184,7 @@ const char* TESTopicInfo::GetOverrideFilename() const
 
 // @f4 0x140621710
 namespace ns_TESTopicInfo_SetOverrideFilename {
+class TESTopicInfo;
 struct Object;
 
 struct Object
@@ -2200,7 +2204,7 @@ void BSReadWriteLock_UnlockWrite(void*);
 void* BSFixedString_ctor_char(void*, void*);
 void* BSFixedString_dtor(void*);
 
-void TESTopicInfo_SetOverrideFilename(void* apThis, Object* apFilename)
+void TESTopicInfo_SetOverrideFilename(TESTopicInfo* apThis, Object* apFilename)
 {
     BSReadWriteLock_LockForWrite(InfoMapLock, apFilename);
     {
@@ -2911,6 +2915,7 @@ void TESTopicInfo::SetSuccessLevel(CHARISMA_CHALLENGE_SUCCESS aueLevel)
 
 // @f4 0x140621ff0
 namespace ns_TESTopicInfo_SetPrompt {
+class TESTopicInfo;
 // Globals used by TESTopicInfo::SetPrompt. // src: PDB 1.10.155
 extern "C" unsigned char AllPromptMap_at_8[];
 extern "C" unsigned __int64 AllPromptMap_pTable;
@@ -2939,7 +2944,7 @@ void __fastcall BSTScatterTableKernel_ConditionalRemoveAt_TESTopicInfo_BGSLocali
                               const void** key, AlwaysMatchFunctor* match);
 
 // TESTopicInfo::SetPrompt // src: PDB 1.10.155
-void __fastcall TESTopicInfo_SetPrompt(void* thisPtr, const char* apPrompt)
+void __fastcall TESTopicInfo_SetPrompt(TESTopicInfo* thisPtr, const char* apPrompt)
 {
     BSReadWriteLock_LockForWrite(InfoMapLock);
 
@@ -4962,13 +4967,14 @@ void TESTopicInfo::ResetSaidOnceFlags()
 
 // @f4 0x140623960
 namespace ns_TESTopicInfo_SaveGameStaticData {
+class BGSSaveGameBuffer;
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(void* self, uint32_t count);
 extern "C" void BSTScatterTableBase_ForEachImpl_TESTopicInfo(void* a, void* b);
 extern "C" uint32_t AllSuccessChallengeMap_uiSize;
 extern "C" uint32_t AllSuccessChallengeMap_uiFree;
 extern "C" char AllSuccessChallengeMap_at_8;
 
-extern "C" void TESTopicInfo_SaveGameStaticData(void* self)
+extern "C" void TESTopicInfo_SaveGameStaticData(BGSSaveGameBuffer* self)
 {
     uint32_t count = AllSuccessChallengeMap_uiSize - AllSuccessChallengeMap_uiFree;
     BGSSaveGameBuffer_SaveVariableSizedValue(self, count);
@@ -5518,6 +5524,7 @@ uint8_t TESTopicInfo_GetPlayerAddressDataForName(uint64_t arPlayerName, uint64_t
 
 // @f4 0x140623df0
 namespace ns_TESTopicInfo_GetResponseList {
+class ResponseListWrapper;
 class TESResponse;
 struct TESTopicInfo
 {
@@ -5529,7 +5536,7 @@ struct TESTopicInfo
 
 void ResponseListWrapper_CopyResponseList(void*, void*);
 
-void* TESTopicInfo_GetResponseList(TESTopicInfo* object, void* value)
+void* TESTopicInfo_GetResponseList(TESTopicInfo* object, ResponseListWrapper* value)
 {
     TESTopicInfo* next = object->pDataInfo;
     while (next != NULL)
@@ -11693,6 +11700,7 @@ void* ConcreteFormFactory_TESTopicInfo_79_GetFormName(UnkObject* self) {
 
 // @f4 0x14062b410
 namespace ns_TESTopicInfo_GetInfoConditions {
+class TESCondition;
 struct TESTopicInfo {
     uint64_t unk00;
     uint64_t SourceFiles;

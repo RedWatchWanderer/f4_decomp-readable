@@ -140,12 +140,12 @@ void BSGeometry_OnVisible(BSMultiStreamInstanceTriShape* shape, NiCullingProcess
 
 // Tests every instance against the culling planes, with the far plane pulled in to the view distance when one is
 // set, and reports the shape as visible when any instance passed.
-void BSMultiStreamInstanceTriShape_OnVisible(BSMultiStreamInstanceTriShape* shape, NiCullingProcess* process)
+void BSMultiStreamInstanceTriShape_OnVisible(BSMultiStreamInstanceTriShape* shape, NiCullingProcess& process)
 {
-    NiFrustumPlanes planes = process->planes;
+    NiFrustumPlanes planes = process.planes;
     float viewDistance = shape->viewDistance;
     if (viewDistance != 0.0f) {
-        const NiTransform& world = process->camera->world;
+        const NiTransform& world = process.camera->world;
         NiPoint3 direction(world.rotate.entry[0][0], world.rotate.entry[0][1], world.rotate.entry[0][2]);
         NiPoint3 point = direction * viewDistance;
         point += world.translate;
@@ -170,7 +170,7 @@ void BSMultiStreamInstanceTriShape_OnVisible(BSMultiStreamInstanceTriShape* shap
         }
     }
     if (visibleCount != 0) {
-        BSGeometry_OnVisible(shape, process);
+        BSGeometry_OnVisible(shape, &process);
     }
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_OnVisible

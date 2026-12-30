@@ -441,7 +441,7 @@ struct UI3DSceneManager
 {
 	char pad00[0x18];
 	NiCamera* spUICamera;
-    void SetCameraPosition(NiPoint3* apArg1);
+    void SetCameraPosition(const NiPoint3& apArg1);
 };
 
 struct NiPoint3
@@ -470,15 +470,15 @@ struct Localm28
 
 void NiAVObject_Update(NiCamera*, void*);
 
-void UI3DSceneManager::SetCameraPosition(NiPoint3* apArg1)
+void UI3DSceneManager::SetCameraPosition(const NiPoint3& apArg1)
 {
 	Localm28 kLocalm28;
 	NiCamera* p182 = spUICamera;
 	if (p182)
 	{
-	p182->m_kLocal_m_Translate_x = apArg1->x;
-	p182->m_kLocal_m_Translate_y = apArg1->y;
-	unsigned int v1 = apArg1->z;
+	p182->m_kLocal_m_Translate_x = apArg1.x;
+	p182->m_kLocal_m_Translate_y = apArg1.y;
+	unsigned int v1 = apArg1.z;
 	p182->m_kLocal_m_Translate_z = v1;
 	kLocalm28.u8 = 0;
 	kLocalm28.u10 = 0;
@@ -840,14 +840,14 @@ class NiCamera;
 struct UI3DSceneManager {
     uint8_t m_pad00[0x18];
     NiCamera* spUICamera;   // +0x18
-    void GetScreenPointFromWorldPoint(NiPoint3* pRecord, void* pSource);
+    void GetScreenPointFromWorldPoint(NiPoint3& pRecord, void* pSource);
 };
 
 // Forwards the record to the interpolation routine.  src: reasoned name
-void UI3DSceneManager::GetScreenPointFromWorldPoint(NiPoint3* pRecord, void* pSource)
+void UI3DSceneManager::GetScreenPointFromWorldPoint(NiPoint3& pRecord, void* pSource)
 {
-    NiCamera_WorldPtToScreenPt3(spUICamera, pSource, pRecord,
-                  (char*)pRecord + 4, (char*)pRecord + 8, real_3727c5ac);
+    NiCamera_WorldPtToScreenPt3(spUICamera, pSource, &pRecord,
+                  (char*)&pRecord + 4, (char*)&pRecord + 8, real_3727c5ac);
 }
 }   // namespace ns_UI3DSceneManager_GetScreenPointFromWorldPoint
 
@@ -1307,7 +1307,7 @@ struct MenuLight
     void* pNext;
 };
 
-void MenuLight_SetLast(MenuLight* object, void* child)
+void MenuLight_SetLast(MenuLight* object, MenuLight* child)
 {
     void* previous = object->pNext;
     if (previous)

@@ -237,7 +237,7 @@ struct MovementHandlerAgentStandard
     uint64_t unk20;
 };
 
-void MovementHandlerAgentStandard_GetTweenerAgentType(MovementHandlerAgentStandard* self)
+void MovementHandlerAgentStandard_GetTweenerAgentType(const MovementHandlerAgentStandard* self)
 {
     MovementHandlerAgentStandard* other = (MovementHandlerAgentStandard*)((uint8_t*)self - 0x20);
     ((void (**)(MovementHandlerAgentStandard*))other->vftable)[1](other);
@@ -361,13 +361,13 @@ public:
     void* unk78;
     MovementInterfaceProvider* provider;
 
-    void Init(BSPathingStreamRead* source);
+    void Init(BSPathingStreamRead& source);
 };
 
-void MovementHandlerAgentStandard::Init(BSPathingStreamRead* source)
+void MovementHandlerAgentStandard::Init(BSPathingStreamRead& source)
 {
     bool active = true;
-    source->GetActive(&active);
+    source.GetActive(&active);
     if (state == 2 || state == 3) {
         MovementGraphInterface* graph;
         if (provider && (graph = provider->QueryInterface(&IMovementSelectIdle_TypeString)) != 0) {

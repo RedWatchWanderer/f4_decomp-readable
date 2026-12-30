@@ -455,6 +455,8 @@ void BGSSaveLoadReferencesMap::BGSSaveLoadReferencesMap_Clear()
 
 // @f4 0x140cfd350
 namespace ns_BGSSaveLoadReferencesMap_LoadChangedReference {
+class BGSReconstructFormsInAllFilesMap;
+class BGSSaveLoadReferencesMap;
 namespace {
 struct GlobalData { uint8_t unk00[0x350]; void* unk350; };
 struct Query { uint32_t unk00; void* unk08; };
@@ -482,7 +484,7 @@ void BGSConstructFormsInAllFilesMap_AddReference_TESWorldSpace(void* target, voi
 
 // src: PC_PDB_2019 0x140cfd350
 
-void BGSSaveLoadReferencesMap_LoadChangedReference(void* unused, uint32_t id, void* target)
+void BGSSaveLoadReferencesMap_LoadChangedReference(BGSSaveLoadReferencesMap* unused, uint32_t id, BGSReconstructFormsInAllFilesMap* target)
 {
     uint64_t zero = 0;
     Query query;

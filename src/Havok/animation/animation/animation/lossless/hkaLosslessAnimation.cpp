@@ -657,7 +657,7 @@ public:
     LosslessTrackType compare(const hkQuaternionf& firstFrame, const hkQuaternionf& currentFrame, const hkQuaternionf& referenceFrame, float tolerance);
 };
 
-hkaLosslessCompressedAnimation::LosslessTrackType hkaLosslessCompressedAnimation_compare(hkaLosslessCompressedAnimation* const this_ptr, const hkQuaternionf& firstFrame, const hkQuaternionf& currentFrame, const hkQuaternionf& referenceFrame, float tolerance)
+hkaLosslessCompressedAnimation::LosslessTrackType hkaLosslessCompressedAnimation_compare(hkaLosslessCompressedAnimation* this_ptr, const hkQuaternionf& firstFrame, const hkQuaternionf& currentFrame, const hkQuaternionf& referenceFrame, float tolerance)
 {
     __m128 tolerance_vec = _mm_set1_ps(tolerance);
     __m128 current = _mm_load_ps((const float*)&currentFrame);

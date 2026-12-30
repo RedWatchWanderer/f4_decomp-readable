@@ -1123,7 +1123,7 @@ struct SpectatorPackage
     void* ThreatInfoList_pBuffer; // +0xf0
     uint8_t padf8[0x8];
     int ThreatInfoList_iSize; // +0x100
-    void AddThreatFromObject(TESObjectREFR* apArg2);
+    void AddThreatFromObject(TESObjectREFR& apArg2);
 };
 
 struct Object2
@@ -1158,7 +1158,7 @@ void SpectatorPackage_ComputeCenterPoint(SpectatorPackage*);
 void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(void*, int);
 extern "C" __declspec(dllimport) void* __stdcall GetTickCount64();
 
-void SpectatorPackage::AddThreatFromObject(TESObjectREFR* apArg2)
+void SpectatorPackage::AddThreatFromObject(TESObjectREFR& apArg2)
 {
     int value = ThreatInfoList_iSize;
     BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize(&ThreatInfoList_pBuffer, ThreatInfoList_iSize + 1);
@@ -1167,12 +1167,12 @@ void SpectatorPackage::AddThreatFromObject(TESObjectREFR* apArg2)
     (&sub->m4)[0] = BSUntypedPointerHandle_21_5_hNull;
     sub->m34 = 0x0; sub->m34_hi = 0x1;
     (&sub->m10)[0] = GetTickCount64();
-    sub->m28 = apArg2->data_Location_x;
-    sub->m2c = apArg2->data_Location_y;
-    sub->m30 = apArg2->data_Location_z;
-    sub->m1c = apArg2->data_Location_x;
-    sub->m20 = apArg2->data_Location_y;
-    sub->m24 = apArg2->data_Location_z;
+    sub->m28 = apArg2.data_Location_x;
+    sub->m2c = apArg2.data_Location_y;
+    sub->m30 = apArg2.data_Location_z;
+    sub->m1c = apArg2.data_Location_x;
+    sub->m20 = apArg2.data_Location_y;
+    sub->m24 = apArg2.data_Location_z;
     (&sub->m8)[0] = 3;
     sub->m18 = fAISpectatorThreatDistExplosion_uValue_str;
     SpectatorPackage_ComputeCenterPoint(this);

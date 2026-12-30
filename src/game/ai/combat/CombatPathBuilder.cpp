@@ -1210,7 +1210,7 @@ struct CombatPathBuilder {
     BSPathingSolution* spSolution;
 };
 
-extern "C" bool CombatPathBuilder_CheckPathingDistance(CombatPathBuilder* self, void* a, void* b, float dist)
+extern "C" bool CombatPathBuilder_CheckPathingDistance(const CombatPathBuilder* self, void* a, void* b, float dist)
 {
     BSPathingSolution* p = self->spSolution;
     float radius;
@@ -3327,7 +3327,7 @@ void BSTArrayBase_ctor(void*);
 void BSTArrayBase_InitialReserve(void*, void*, int, int);
 void BSTArrayHeapAllocator_ctor(void*);
 
-void* CombatNavmeshSearch_ctor(CombatNavmeshSearch* apThis, void* apBuilder, Object2* arspRequest)
+void* CombatNavmeshSearch_ctor(CombatNavmeshSearch* apThis, CombatPathBuilder* apBuilder, Object2* arspRequest)
 {
     StackObj20 tmp;
     StackObj30 tmp2;

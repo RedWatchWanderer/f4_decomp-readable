@@ -273,6 +273,7 @@ IProcedureTreeExecState* BGSProcedureFollow::BGSProcedureFollow_CreateExecState(
 
 // @f4 0x1406da580
 namespace ns_BGSProcedureFollow_ValidateExecState {
+class BGSProcedureFollow;
 struct Result
 {
     void* unknown000;
@@ -290,7 +291,7 @@ struct IProcedureTreeExecState
 
 extern void* BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 
-bool BGSProcedureFollow_ValidateExecState(void* context, IProcedureTreeExecState* object)
+bool BGSProcedureFollow_ValidateExecState(const BGSProcedureFollow* context, IProcedureTreeExecState* object)
 {
     Result* result = object->QType();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureFollowExecState;
@@ -299,6 +300,7 @@ bool BGSProcedureFollow_ValidateExecState(void* context, IProcedureTreeExecState
 
 // @f4 0x1406da5b0
 namespace ns_BGSProcedureFollow_InitActorLocation {
+class BGSProcedureFollow;
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* self, uint64_t key, void* arg);
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(void* self, void* arg);
 
@@ -708,6 +710,7 @@ IProcedureTreeExecState* BGSProcedureFollowTo::BGSProcedureFollowTo_CreateExecSt
 
 // @f4 0x1406dabe0
 namespace ns_BGSProcedureFollowTo_ValidateExecState {
+class BGSProcedureFollowTo;
 struct Result
 {
     void* unknown000;
@@ -725,7 +728,7 @@ struct IProcedureTreeExecState
 
 extern void* BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 
-bool BGSProcedureFollowTo_ValidateExecState(void* context, IProcedureTreeExecState* object)
+bool BGSProcedureFollowTo_ValidateExecState(const BGSProcedureFollowTo* context, IProcedureTreeExecState* object)
 {
     Result* result = object->QType();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureFollowExecState;
@@ -734,6 +737,7 @@ bool BGSProcedureFollowTo_ValidateExecState(void* context, IProcedureTreeExecSta
 
 // @f4 0x1406dac10
 namespace ns_BGSProcedureFollowTo_InitActorLocation {
+class BGSProcedureFollowTo;
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* self, uint64_t key, void* arg);
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(void* self, void* arg);
 
@@ -1115,11 +1119,11 @@ extern "C" void* Actor_GetMount(void*, void*);
 extern "C" void AIProcess_SetFollowTarget(void*, void*);
 extern "C" void MovementControllerNPC_SetSprinting(void*, int);
 
-void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BGSProcedureCleanUpContext* apArg2)
+void BGSProcedureFollowExecState_CleanUp(BGSProcedureFollowExecState* apArg1, BGSProcedureCleanUpContext& apArg2)
 {
     StackObj48_6db2b0 tmp;
     int tmp2;
-    Actor* value = apArg2->rActor;
+    Actor* value = apArg2.rActor;
     tmp.m0 = 0;
     Actor_GetMount(value, &tmp);
     Object2_6db2b0* result2 = Actor_QMovementControllerNPC(value);
@@ -1313,11 +1317,11 @@ void BGSProcedureFollowExecState_ProcessHigh(BGSProcedureFollowExecState*, BGSPr
 float Calendar_GetHour(unsigned __int64);
 void AIProcess_SetLastTimeProcessed(unsigned __int64, float, unsigned char);
 
-void BGSProcedureFollowExecState_Process(BGSProcedureFollowExecState* apThis, BGSProcessContext* apArg1, unsigned char auiArg2)
+void BGSProcedureFollowExecState_Process(BGSProcedureFollowExecState* apThis, BGSProcessContext& apArg1, bool auiArg2)
 {
 	Local10 kLocal10;
-	Actor* v0 = apArg1->p0->p0;
-	unsigned __int64 u3002 = apArg1->p0->p0->u300;
+	Actor* v0 = apArg1.p0->p0;
+	unsigned __int64 u3002 = apArg1.p0->p0->u300;
 	if (u3002)
 	{
 	kLocal10.u0 = apThis->hTarget;
@@ -1329,11 +1333,11 @@ void BGSProcedureFollowExecState_Process(BGSProcedureFollowExecState* apThis, BG
 	{
 	if (((unsigned int)processLevel + 0xfffffffe) <= 1)
 	{
-	BGSProcedureFollowExecState_ProcessLow(apThis, apArg1, (unsigned char)((unsigned char)auiArg2));
+	BGSProcedureFollowExecState_ProcessLow(apThis, &apArg1, (unsigned char)((unsigned char)auiArg2));
 	}
 	return;
 	}
-	BGSProcedureFollowExecState_ProcessHigh(apThis, apArg1, (unsigned char)((unsigned char)auiArg2));
+	BGSProcedureFollowExecState_ProcessHigh(apThis, &apArg1, (unsigned char)((unsigned char)auiArg2));
 	if (apThis->hTarget == hPlayer_2)
 	{
 	float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
@@ -1342,7 +1346,7 @@ void BGSProcedureFollowExecState_Process(BGSProcedureFollowExecState* apThis, BG
 	}
 	else
 	{
-	BGSProcedureFollowExecState_ProcessHigh(apThis, apArg1, (unsigned char)((unsigned char)auiArg2));
+	BGSProcedureFollowExecState_ProcessHigh(apThis, &apArg1, (unsigned char)((unsigned char)auiArg2));
 	}
 	}
 }
@@ -2026,9 +2030,10 @@ void BGSProcedureFollowExecState::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuff
 
 // @f4 0x1406deb00
 namespace ns_BGSProcedureFollowExecState_SetTargetNotFollowingPath {
+class BGSProcedureFollowExecState;
 extern "C" void BGSProcedureFollowExecState_ClearTargetNotFollowingPathData(void* self);
 
-extern "C" void BGSProcedureFollowExecState_SetTargetNotFollowingPath(void* self, uint8_t value)
+extern "C" void BGSProcedureFollowExecState_SetTargetNotFollowingPath(BGSProcedureFollowExecState* self, bool value)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     uint8_t old = p[0x6D];

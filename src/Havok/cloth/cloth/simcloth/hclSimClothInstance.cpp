@@ -301,7 +301,7 @@ struct hclSimClothInstance {
     unsigned char m_updateCollisionAabbs;
 };
 
-void hclSimClothInstance_enableCollisionAabbsUpdate(hclSimClothInstance* self, unsigned char v) { self->m_updateCollisionAabbs = v; }
+void hclSimClothInstance_enableCollisionAabbsUpdate(hclSimClothInstance* self, bool v) { self->m_updateCollisionAabbs = v; }
 }   // namespace ns_hclSimClothInstance_enableCollisionAabbsUpdate
 
 // @f4 0x141ddb050

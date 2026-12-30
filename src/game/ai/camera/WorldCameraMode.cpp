@@ -1400,9 +1400,10 @@ BSContainer::ForEachResult TES::TES_ForEachLoadedCell_CullCellNodeFunctor(const 
 
 // @f4 0x140841d40
 namespace ns_BSTimer_ctor {
+class BSTimer;
 void BSTimer_Init(void*, int);
 
-void* BSTimer_ctor(void* apArg1)
+void* BSTimer_ctor(BSTimer* apArg1)
 {
     BSTimer_Init(apArg1, 0);
     return apArg1;

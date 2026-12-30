@@ -36,15 +36,16 @@ void NiAnimationKey_LoadBinary(uint64_t value, void* owner)
 
 // @f4 0x141c2bfd0
 namespace ns_NiAnimationKey_SaveBinary {
+class NiAnimationKey;
 struct NiStream
 {
     uint8_t unknown000[0x3a0];
     VirtualObject* m_pkOstr;
 };
 
-void NiAnimationKey_SaveBinary(NiStream* object, void* context)
+void NiAnimationKey_SaveBinary(NiStream& object, NiAnimationKey* context)
 {
-    VirtualObject* vo = object->m_pkOstr;
+    VirtualObject* vo = object.m_pkOstr;
     uint64_t value = vo->unknown030(context, 4);
     vo->total += value;
 }

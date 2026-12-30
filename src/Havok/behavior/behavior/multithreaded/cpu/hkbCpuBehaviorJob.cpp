@@ -587,12 +587,12 @@ int hkbBehaviorGraph_getNumAttributes(hkbBehaviorGraph* source);
 
 // Takes the count the source object reports and, while the target holds no pending
 // pointer yet, records the count and the pointer stored beside it.
-void addAttributesToJob(hkbGenerateNodesJob* target, hkbBehaviorGraph* source)
+void addAttributesToJob(hkbGenerateNodesJob& target, hkbBehaviorGraph* source)
 {
     int32_t count = hkbBehaviorGraph_getNumAttributes(source);
-    if (count != 0 && target->m_attributes == 0) {
-        target->m_numAttributes = static_cast<uint16_t>(count);
-        target->m_attributes = source->m_data->m_attributeDefaults_m_data;
+    if (count != 0 && target.m_attributes == 0) {
+        target.m_numAttributes = static_cast<uint16_t>(count);
+        target.m_attributes = source->m_data->m_attributeDefaults_m_data;
     }
 }
 }   // namespace ns_addAttributesToJob

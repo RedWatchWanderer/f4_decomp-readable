@@ -878,6 +878,7 @@ void BSCompanionConnection::BSCompanionConnection_ClearReceptionQueue()
 
 // @f4 0x141b0b4e0
 namespace ns_BSCompanionConnection_PrepareHeader {
+class BSCompanionConnection;
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, unsigned long long size, const void* source, unsigned long long count);
 
 // src: reasoned; a 32-bit value followed by a tag byte
@@ -887,7 +888,7 @@ struct Tagged {
 };
 
 // src: CRT import (memcpy_s); writes the tag and copies the 32-bit value in front of it. Name unknown.
-int BSCompanionConnection_PrepareHeader(void* unused, unsigned char tag, unsigned int value, Tagged* out)
+int BSCompanionConnection_PrepareHeader(BSCompanionConnection* unused, unsigned char tag, unsigned int value, Tagged* out)
 {
     out->tag = tag;
     unsigned int local = value;
@@ -897,9 +898,10 @@ int BSCompanionConnection_PrepareHeader(void* unused, unsigned char tag, unsigne
 
 // @f4 0x141b0b510
 namespace ns_BSCompanionConnection_ParseHeader {
+class BSCompanionConnection;
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 
-extern "C" void BSCompanionConnection_ParseHeader(void* unused, uint8_t* src, uint64_t* out, uint8_t* flag)
+extern "C" void BSCompanionConnection_ParseHeader(const BSCompanionConnection* unused, const unsigned char* src, uint64_t* out, uint8_t* flag)
 {
     *flag = src[4];
     uint32_t value;

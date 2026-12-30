@@ -79,7 +79,7 @@ struct Object2
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void* hkArrayUtil_reserveMore(void*, Indenter*, int);
 
-Indenter* Indenter_ctor_int(Indenter* apArg1, int apArg2, unsigned char apArg3)
+Indenter* Indenter_ctor_int(Indenter* apArg1, int apArg2, char apArg3)
 {
     apArg1->m_indent_m_capacityAndFlags = 0x80000000;
     apArg1->m_indent_m_data = 0;

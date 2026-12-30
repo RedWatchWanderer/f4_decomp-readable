@@ -3375,13 +3375,13 @@ struct ShapeMeshProvider {
     uint8_t unk00[0x58];
     PrimaryObject* primary;
     MorphShapeData* middle;
-    void GetFillStyle(int index, FillStyleType* target, float value);
+    void GetFillStyle(unsigned int index, FillStyleType* target, float value);
 };
 
 extern uint32_t* Scaleform_Render_Color_Blend(uint32_t* out, uint32_t* in, uint32_t* state, float value);
 extern void Scaleform_RefCountImpl_Release(void* ptr);
 
-void ShapeMeshProvider::GetFillStyle(int index, FillStyleType* target, float value)
+void ShapeMeshProvider::GetFillStyle(unsigned int index, FillStyleType* target, float value)
 {
     primary->apply(index, target, value);
 
@@ -7964,7 +7964,7 @@ struct ShapeDataInterface
 
 void Scaleform_RefCountImpl_Release(void* ptr);
 
-bool Scaleform_Render_fillStyleIsComplex(ShapeDataInterface* object, int flag)
+bool Scaleform_Render_fillStyleIsComplex(ShapeDataInterface* object, unsigned int flag)
 {
     if (flag != 0)
     {

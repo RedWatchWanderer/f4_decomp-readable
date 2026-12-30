@@ -196,9 +196,10 @@ void* BGSObjectInstanceExtra::GetItem(void* source) const
 
 // @f4 0x14003b9a0
 namespace ns_BGSObjectInstanceExtra_GetNumMods {
+class BGSObjectInstanceExtra;
 extern "C" void BGSObjectInstanceExtra_ForEachModIndexData_lambda_400aa30d(void* self, void* arguments);
 
-uint32_t BGSObjectInstanceExtra_GetNumMods(void* self, uint8_t value)
+uint32_t BGSObjectInstanceExtra_GetNumMods(void* self, bool value)
 {
     uint32_t result = 0;
     void* arguments[] = { &value, &result };
@@ -209,12 +210,13 @@ uint32_t BGSObjectInstanceExtra_GetNumMods(void* self, uint8_t value)
 
 // @f4 0x14003b9e0
 namespace ns_BGSObjectInstanceExtra_Queue_TESModelDB_TESQueuedHandles {
+class BGSObjectInstanceExtra;
 struct B { void* p0; void* p1; void* p2; void* p3; };
 struct A { void* ptr; };
 
 extern "C" void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(void* p, A* a);
 
-uint32_t BGSObjectInstanceExtra_Queue_TESModelDB_TESQueuedHandles(void* self, void* arQueue, void* arArgs, uint8_t aForPlayer)
+uint32_t BGSObjectInstanceExtra_Queue_TESModelDB_TESQueuedHandles(void* self, void* arQueue, void* arArgs, bool aForPlayer)
 {
     uint32_t result = 0;
     A a;
@@ -260,6 +262,7 @@ uint32_t CountWithContext(void* self, const CountInput* input)
 
 // @f4 0x14003ba90
 namespace ns_BGSObjectInstanceExtra_Queue_BSAutoQueuedResourceCollection {
+class BGSObjectInstanceExtra;
 struct CountVisitor
 {
     uint32_t& count;
@@ -270,7 +273,7 @@ struct CountVisitor
 
 extern "C" void BGSObjectInstanceExtra_ForEachModIndexData_lambda_01bd8345(void* self, CountVisitor** visitor);
 
-uint32_t BGSObjectInstanceExtra_Queue_BSAutoQueuedResourceCollection(void* self, const void* first, const void* second, bool flag)
+uint32_t BGSObjectInstanceExtra_Queue_BSAutoQueuedResourceCollection(BGSObjectInstanceExtra* self, const void* first, const void* second, bool flag)
 {
     uint32_t count = 0;
     CountVisitor visitor = { count, first, second, flag };
@@ -282,12 +285,13 @@ uint32_t BGSObjectInstanceExtra_Queue_BSAutoQueuedResourceCollection(void* self,
 
 // @f4 0x14003c3b0
 namespace ns_BGSObjectInstanceExtra_HasMod {
+class BGSObjectInstanceExtra;
 struct B { void* p0; void* p1; };
 struct A { void* ptr; };
 
 extern "C" void BGSObjectInstanceExtra_ForEachModIndexData_lambda_5b40e9bd(void* p, A* a);
 
-uint8_t BGSObjectInstanceExtra_HasMod(void* p, void* data)
+uint8_t BGSObjectInstanceExtra_HasMod(BGSObjectInstanceExtra* p, void* data)
 {
     uint8_t result = 0;
     A a;
@@ -357,9 +361,9 @@ struct CountVisitor
 void BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(ExtraData* data, CountVisitor** visitor);
 
 // Counts the matching entries of the object's type 0x35 extra data; zero when it has none.
-uint32_t BGSObjectInstanceExtra_TryQueue(QueueData* query)
+uint32_t BGSObjectInstanceExtra_TryQueue(const QueueData& query)
 {
-    ExtraDataList* extraList = query->pRef->spExtraList;
+    ExtraDataList* extraList = query.pRef->spExtraList;
     ExtraData* data;
     {
         ScopedReadLock lock(reinterpret_cast<ReadWriteLock*>(extraList->lock));
@@ -369,7 +373,7 @@ uint32_t BGSObjectInstanceExtra_TryQueue(QueueData* query)
     {
         bool stop = false;
         uint32_t count = 0;
-        CountVisitor visitor = { &count, query->firstKey, query->secondKey, &stop };
+        CountVisitor visitor = { &count, query.firstKey, query.secondKey, &stop };
         CountVisitor* visitorRef = &visitor;
         BGSObjectInstanceExtra_ForEachModIndexData_lambda_89d22ce3(data, &visitorRef);
         return count;
@@ -1368,17 +1372,17 @@ struct BGSObjectInstanceExtra : BSExtraData
     ModAttachmentData* attachments;
     uint16_t instanceIndex;
 
-    bool CompareImpl(const BSExtraData* other) const;
+    bool CompareImpl(const BSExtraData& other) const;
 };
 
 bool CommonCompare(const BGSObjectInstanceExtra* instance,
     const BGSObjectInstanceExtra* other, uint16_t index, uint16_t otherIndex);
 
-bool BGSObjectInstanceExtra::CompareImpl(const BSExtraData* other) const
+bool BGSObjectInstanceExtra::CompareImpl(const BSExtraData& other) const
 {
-    if (other->cEtype == cEtype)
+    if (other.cEtype == cEtype)
     {
-        const BGSObjectInstanceExtra* instance = static_cast<const BGSObjectInstanceExtra*>(other);
+        const BGSObjectInstanceExtra* instance = static_cast<const BGSObjectInstanceExtra*>(&other);
         return CommonCompare(this, instance, instanceIndex, instance->instanceIndex);
     }
     return true;
@@ -8202,6 +8206,7 @@ uint32_t BSTArray_BGSMod_Attachment_Mod_BSScrapArrayAllocator_Add_BGSObjectInsta
 
 // @f4 0x140042fa0
 namespace ns_ExtraDataList_AddExtra {
+class BSExtraData;
 
 struct BSAutoWriteLock
 {
@@ -8230,10 +8235,10 @@ struct ExtraDataList
     uint8_t table[0x18];        // 0x08
     BSReadWriteLock lock;       // 0x20
 
-    Result* ExtraDataList_AddExtra(void* key);
+    Result* ExtraDataList_AddExtra(BSExtraData* key);
 };
 
-Result* ExtraDataList::ExtraDataList_AddExtra(void* key)
+Result* ExtraDataList::ExtraDataList_AddExtra(BSExtraData* key)
 {
     BSAutoWriteLock guard(&lock);
     return BaseExtraList_AddExtra(table, key);
@@ -8702,10 +8707,10 @@ class TESRace;
 struct Actor {
     char m_pad_0x0[0x418];
     TESRace* pRace;
-    void* GetRace();
+    TESRace* GetRace();
 };
 
-void* Actor::GetRace() { return pRace; }
+TESRace* Actor::GetRace() { return pRace; }
 }   // namespace ns_Actor_GetRace
 
 // @f4 0x140043860
@@ -8930,11 +8935,11 @@ struct BGSBodyPart {
     uint8_t unk000[0x100];
     ActorValueInfo* Data_pActorValue;
 
-    void* BGSBodyPart_QActorValue();
+    const ActorValueInfo* BGSBodyPart_QActorValue();
 };
 
 // Returns the pointer stored at +0x100.
-void* BGSBodyPart::BGSBodyPart_QActorValue()
+const ActorValueInfo* BGSBodyPart::BGSBodyPart_QActorValue()
 {
     return Data_pActorValue;
 }

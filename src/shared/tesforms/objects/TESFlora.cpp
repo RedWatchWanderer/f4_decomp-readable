@@ -897,10 +897,10 @@ class BGSSoundDescriptorForm;
 struct TESProduceForm {
     uint64_t unk00;
     void* pHarvestSound;
-    void SetHarvestSound(void* value);
+    void SetHarvestSound(BGSSoundDescriptorForm* value);
 };
 
-void TESProduceForm::SetHarvestSound(void* value) {
+void TESProduceForm::SetHarvestSound(BGSSoundDescriptorForm* value) {
     pHarvestSound = value;
 }
 }   // namespace ns_TESProduceForm_SetHarvestSound

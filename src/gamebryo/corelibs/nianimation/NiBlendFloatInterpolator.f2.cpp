@@ -76,6 +76,7 @@ bool NiBlendFloatInterpolator::NiBlendFloatInterpolator_IsEqual(NiObject* object
 
 // @f4 0x141c254d0
 namespace ns_NiBlendFloatInterpolator_StoreSingleValue {
+class NiObjectNET;
 extern float NiBlendInterpolator_INVALID_TIME;
 extern float NiInterpolator_INVALID_FLOAT;
 
@@ -138,11 +139,11 @@ struct NiBlendFloatInterpolator {
     uint8_t unk38[0x10];
     float result;
 
-    bool NiBlendFloatInterpolator_StoreSingleValue(float value, void* context, float* out);
+    bool NiBlendFloatInterpolator_StoreSingleValue(float value, NiObjectNET* context, float* out);
 };
 
 // Evaluates value (or the override when flag 1 is set); on failure stores the fallback result.
-bool NiBlendFloatInterpolator::NiBlendFloatInterpolator_StoreSingleValue(float value, void* context, float* out) {
+bool NiBlendFloatInterpolator::NiBlendFloatInterpolator_StoreSingleValue(float value, NiObjectNET* context, float* out) {
     if (m_uFlags & 1) {
         value = m_fSingleTime;
     }

@@ -1584,7 +1584,7 @@ struct MovieDef {
     virtual void unkc0(Object2& config, uint8_t flag, void* arg4, void* arg5) = 0;
 };
 
-void Scaleform_GFx_MovieDef_CreateInstance(MovieDef* __restrict self, uint8_t flag, void* ptr, void* actionControl, void* queue)
+void Scaleform_GFx_MovieDef_CreateInstance(MovieDef* __restrict self, bool flag, void* ptr, void* actionControl, void* queue)
 {
     Object2 config;
     config.unk00 = 0;

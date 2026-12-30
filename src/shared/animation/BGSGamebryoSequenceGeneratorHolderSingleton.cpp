@@ -178,13 +178,13 @@ struct BGSGamebryoSequenceGenerator
 
 struct BGSGamebryoSequenceGeneratorHolderSingleton
 {
-    bool BGSGamebryoSequenceGeneratorHolderSingleton_DeactivateSequenceImpl(BGSGamebryoSequenceGenerator* holder);
+    bool BGSGamebryoSequenceGeneratorHolderSingleton_DeactivateSequenceImpl(const BGSGamebryoSequenceGenerator& holder);
 };
 
 // Updates the holder's object and drops the reference it carried; false when there is none.
-bool BGSGamebryoSequenceGeneratorHolderSingleton::BGSGamebryoSequenceGeneratorHolderSingleton_DeactivateSequenceImpl(BGSGamebryoSequenceGenerator* holder)
+bool BGSGamebryoSequenceGeneratorHolderSingleton::BGSGamebryoSequenceGeneratorHolderSingleton_DeactivateSequenceImpl(const BGSGamebryoSequenceGenerator& holder)
 {
-    NiAVObject* object = holder->m_userData;
+    NiAVObject* object = holder.m_userData;
     if (object)
     {
         object->Update(0.0f, NULL);
@@ -200,6 +200,7 @@ bool BGSGamebryoSequenceGeneratorHolderSingleton::BGSGamebryoSequenceGeneratorHo
 
 // @f4 0x14080b000
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl {
+class BGSGamebryoSequenceGeneratorHolderSingleton;
 // The fade entity the alpha is applied to.  src: reasoned name
 struct NiControllerSequence {
     char pad00[0x30];
@@ -224,16 +225,16 @@ extern "C" void NiControllerSequence_Update(NiControllerSequence* entity, float 
 float GetFadeAlpha(const BGSGamebryoSequenceGenerator* state);
 
 // Applies the fade alpha and reports the fade progress.  src: reasoned name
-bool BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl(void* self, const BGSGamebryoSequenceGenerator* state, float* progress)
+bool BGSGamebryoSequenceGeneratorHolderSingleton_UpdateSequenceImpl(BGSGamebryoSequenceGeneratorHolderSingleton* self, const BGSGamebryoSequenceGenerator& state, float* progress)
 {
-    NiControllerSequence* entity = state->m_userData;
+    NiControllerSequence* entity = state.m_userData;
     if (entity != NULL) {
-        float alpha = GetFadeAlpha(state);
+        float alpha = GetFadeAlpha(&state);
         entity->m_fSeqWeight = alpha;
         if (!(alpha >= 0.0f))
             entity->m_fSeqWeight = 0.0f;
 
-        NiControllerSequence_Update(entity, state->m_fTime, true);
+        NiControllerSequence_Update(entity, state.m_fTime, true);
 
         *progress = (entity->m_fEndKeyTime - entity->m_fBeginKeyTime) / entity->m_fFrequency;
         return true;

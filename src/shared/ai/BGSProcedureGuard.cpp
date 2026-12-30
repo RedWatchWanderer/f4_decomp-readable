@@ -746,6 +746,7 @@ IProcedureTreeExecState* BGSProcedureGuardArea::BGSProcedureGuardArea_CreateExec
 
 // @f4 0x1406e20e0
 namespace ns_BGSProcedureGuardArea_InitExecState {
+class BGSProcedureGuardArea;
 extern "C" void BGSProcedureBase_AllocateLocation(void* self, void* a, uint32_t index, void* out);
 
 struct Cls {
@@ -3073,6 +3074,7 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureGuardParamTypes(const void*
 
 // @f4 0x1406e3c80
 namespace ns_GuardUtils_FindActorToWarn_QActorToWarn {
+class Actor;
 struct FindActorToWarn {
     uint64_t pGuardedRef;
     uint64_t rActor;
@@ -3094,10 +3096,10 @@ struct BGSProcedureGuardExecState {
     uint64_t pWarnOnlyArea;
     uint64_t pWarnAndAttackArea;
     IAIWorldLocation* pAttackImmediatelyArea;
-    void* QAttackImmediatelyArea();
+    const IAIWorldLocation* QAttackImmediatelyArea();
 };
 
-void* BGSProcedureGuardExecState::QAttackImmediatelyArea() {
+const IAIWorldLocation* BGSProcedureGuardExecState::QAttackImmediatelyArea() {
     return pAttackImmediatelyArea;
 }
 }   // namespace ns_BGSProcedureGuardExecState_QAttackImmediatelyArea
@@ -3306,10 +3308,10 @@ struct BGSProcedureGuardExecState {
     uint64_t unk00;
     uint64_t pWarnOnlyArea;
     IAIWorldLocation* pWarnAndAttackArea;
-    void* QWarnAndAttackArea();
+    const IAIWorldLocation* QWarnAndAttackArea();
 };
 
-void* BGSProcedureGuardExecState::QWarnAndAttackArea() {
+const IAIWorldLocation* BGSProcedureGuardExecState::QWarnAndAttackArea() {
     return pWarnAndAttackArea;
 }
 }   // namespace ns_BGSProcedureGuardExecState_QWarnAndAttackArea
@@ -3320,10 +3322,10 @@ class IAIWorldLocation;
 struct BGSProcedureGuardExecState {
     uint64_t unk00;
     IAIWorldLocation* pWarnOnlyArea;
-    void* QWarnOnlyArea();
+    const IAIWorldLocation* QWarnOnlyArea();
 };
 
-void* BGSProcedureGuardExecState::QWarnOnlyArea() {
+const IAIWorldLocation* BGSProcedureGuardExecState::QWarnOnlyArea() {
     return pWarnOnlyArea;
 }
 }   // namespace ns_BGSProcedureGuardExecState_QWarnOnlyArea

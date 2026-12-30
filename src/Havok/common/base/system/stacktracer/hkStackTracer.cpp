@@ -698,6 +698,7 @@ void hkStackTracer::dumpStackTrace(const unsigned __int64* trace, int maxtrace,
 
 // @f4 0x1418e4d50
 namespace ns_hkStackTracer_getStackTrace {
+class hkStackTracer;
 struct Object;
 
 struct Object
@@ -709,7 +710,7 @@ struct Object
 extern Object* s_impl;
 void hkStackTracerImpl_ensureInitialized(void*, void*, int, int);
 
-int hkStackTracer_getStackTrace(void* apArg1, void* apArg2, int apArg3, int apArg4)
+int hkStackTracer_getStackTrace(hkStackTracer* apArg1, void* apArg2, int apArg3, int apArg4)
 {
     hkStackTracerImpl_ensureInitialized(s_impl, apArg2, apArg3, apArg4);
     if (s_impl->m90 != 0)
@@ -751,12 +752,13 @@ void hkStackTracer_refreshSymbols()
 
 // @f4 0x1418e4e10
 namespace ns_hkStackTracer_getModuleInfo {
+class hkStackTracer;
 extern void* s_impl;
 void hkString_snprintf(void*, int, const char*, void*);
 void hkStackTracerImpl_ensureInitialized(void*, void*, void*);
 extern "C" __declspec(dllimport) int __stdcall GetModuleFileNameA(int, void*, int);
 
-void hkStackTracer_getModuleInfo(void* apArg1, void* apArg2, void* apArg3)
+void hkStackTracer_getModuleInfo(const hkStackTracer* apArg1, void* apArg2, void* apArg3)
 {
     unsigned char tmp[1024];
     unsigned char tmp2[1024];

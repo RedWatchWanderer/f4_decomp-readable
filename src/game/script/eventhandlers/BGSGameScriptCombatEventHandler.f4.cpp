@@ -249,6 +249,7 @@ bool Obj::TargetFunc(void* a2, void* a3, void* a4, uint16_t a5, void* a6) {
 
 // @f4 0x1412eab50
 namespace ns_GameScript_CombatEventHandler_RegisterForHitEvent {
+class TESForm;
 // Thread-local state value; saved, set for the duration of the call, then restored.
 extern __declspec(thread) int etMemContextS;
 

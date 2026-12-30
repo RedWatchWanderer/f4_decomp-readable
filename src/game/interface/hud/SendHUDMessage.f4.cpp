@@ -34,7 +34,7 @@ void* ShowHUDMessageEvent_ctor_char(Output* output, void* arg1, void* arg2, uint
 uint8_t* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(uint8_t* context, uint8_t* source);
 void BSTEventSource_ShowHUDMessageEvent_Notify(uint8_t* target, void* value);
 
-void SendHUDMessage_ShowHUDMessage(void* apcMessageA, void* apcSoundA, uint8_t abThrottle, uint8_t abWarning)
+void SendHUDMessage_ShowHUDMessage(void* apcMessageA, void* apcSoundA, bool abThrottle, bool abWarning)
 {
     Output output;
     void* value = ShowHUDMessageEvent_ctor_char(&output, apcMessageA, apcSoundA, abThrottle, abWarning, 0);

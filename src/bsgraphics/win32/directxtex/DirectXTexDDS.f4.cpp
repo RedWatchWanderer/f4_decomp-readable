@@ -63,7 +63,7 @@ private:
     HANDLE _handle;
 };
 
-long DirectX_GetMetadataFromDDSFile(const wchar_t* szFile, uint32_t flags, TexMetadata* metadata)
+long DirectX_GetMetadataFromDDSFile(const wchar_t* szFile, unsigned long flags, TexMetadata* metadata)
 {
     if (!szFile)
         return 0x80070057; // E_INVALIDARG

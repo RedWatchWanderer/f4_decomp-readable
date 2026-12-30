@@ -312,6 +312,7 @@ void BSShader::SetupGeometryAlphaBlending(const NiAlphaProperty* apAlpha, BSShad
 
 // @f4 0x142890f10
 namespace ns_BSShader_SetupBoneMatrices {
+class BSShader;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
@@ -339,7 +340,7 @@ struct BSGeometry
 
 void BSGraphics_Utility_CalculateBoneMatrices(BSGeometry* owner) throw();
 
-void BSShader_SetupBoneMatrices(void* unused, BSGeometry* owner, void* dstFirst, void* dstSecond, uint32_t size)
+void BSShader_SetupBoneMatrices(BSShader* unused, BSGeometry* owner, void* dstFirst, void* dstSecond, uint32_t size)
 {
     ScopedMemoryContext memoryContext(0x18);
     Instance* b = owner->spSkinInstance;
@@ -1141,7 +1142,7 @@ extern unsigned char BSShader_pCurrentDomainShader[];
 extern unsigned char BSShader_pCurrentPixelShader[];
 unsigned char BSGraphics_Renderer_SetShaders(__int64, __int64, __int64, __int64, __int64);
 
-unsigned char BSShader_BeginTechnique(__int64 self, int auiVsID, int auiHsID, int auiDsID, int auiPsID)
+unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsigned int auiHsID, unsigned int auiDsID, unsigned int auiPsID)
 {
     __int64 v1005;
     __int64 v1006;

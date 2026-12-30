@@ -865,7 +865,7 @@ void BSsprintf_char_uint64(char* buffer, uint32_t size, const char* format, ...)
 // src: reasoned name (a response's file name; the real name is not known yet).
 // Builds the response's file name: "New Response" for response 0, else the info's editor id or its file-local id
 // (with the topic's name in front when asked) followed by the response number.
-void TESResponse_GetAudioFilename(TESResponse* response, char* name, R24F0Form* topic, R24F0Form* info, bool withTopic)
+void TESResponse_GetAudioFilename(const TESResponse* response, char* name, R24F0Form* topic, R24F0Form* info, bool withTopic)
 {
     if (!topic || !info) {
         return;
@@ -2392,6 +2392,8 @@ void TESResponse::SetStopOnSceneEnd(bool abFlag)
 
 // @f4 0x1406135d0
 namespace ns_TESResponse_GetAudioFullPath {
+class TESResponse;
+class TESTopic;
 
 struct TESTopicInfo
 {
@@ -2446,7 +2448,7 @@ void TESResponse_GetAudioFilename(const void* owner, char* fileName, void* speak
 bool BuildVoiceFilePath(const void* owner, char* path, const char* root, const char* plugin, const char* voiceType, const char* fileName, const char* extension);
 
 // Builds the voice file path of a topic info line for a voice type.
-bool TESResponse_GetAudioFullPath(const void* owner, char* path, TESForm* voiceType, void* speaker, TESTopicInfo* info)
+bool TESResponse_GetAudioFullPath(TESResponse* owner, char* path, TESForm* voiceType, TESTopic* speaker, TESTopicInfo* info)
 {
     char fileName[260];
     TESResponse_GetAudioFilename(owner, fileName, speaker, info, false);
@@ -4087,6 +4089,7 @@ void BSTScatterTableBase_SetAtImpl_TESResponse_bool_BSTScatterTableKernel(Scatte
 
 // @f4 0x140615a50
 namespace ns_BGSLocalizedStringIL_ctor {
+class BGSLocalizedStringIL;
 extern const char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
@@ -4097,7 +4100,7 @@ void BSFixedStringCS_ctor_char(void*, void*);
 void atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void* BGSLocalizedStringIL_ctor(void* object)
+void* BGSLocalizedStringIL_ctor(BGSLocalizedStringIL* object)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -5432,10 +5435,10 @@ struct TESTopicInfo {
     uint64_t pParentTopic;
     uint64_t pResetGlobal;
     TESTopicInfo* pDataInfo;
-    void* QDataInfo();
+    TESTopicInfo* QDataInfo();
 };
 
-void* TESTopicInfo::QDataInfo() {
+TESTopicInfo* TESTopicInfo::QDataInfo() {
     return pDataInfo;
 }
 }   // namespace ns_TESTopicInfo_QDataInfo
@@ -5485,10 +5488,10 @@ namespace ns_TESResponse_QNext {
 struct TESResponse {
     uint64_t ResponseText;
     TESResponse* pNext;
-    void* QNext();
+    TESResponse* QNext();
 };
 
-void* TESResponse::QNext() {
+TESResponse* TESResponse::QNext() {
     return pNext;
 }
 }   // namespace ns_TESResponse_QNext

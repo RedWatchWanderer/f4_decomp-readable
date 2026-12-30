@@ -6,6 +6,7 @@
 #include "hkPlanarPrelude.h"
 #include "types/hclShape.h"
 
+class hkVector4f;
 // @f4 0x141f8e660
 #pragma push_macro("HKMASKALIGN_SPECIAL_MEMBERS")
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -21,7 +22,7 @@ class hclTaperedCapsuleShape : public hclShape
 {
 public:
 	// src: PC_PDB_2019 0x141f8e660
-	void getClosestPoint4(hkVector4f const* const P, hkVector4f const& particleRadii, uint16_t const* const particleIndices, hkVector4f* const pointOnSurface, hkVector4f* const normal, hkVector4f& signedDistance) const;
+	void getClosestPoint4(hkVector4f const* const P, hkVector4f const& particleRadii, uint16_t const* const particleIndices, hkVector4f* pointOnSurface, hkVector4f* normal, hkVector4f& signedDistance) const;
 
 	hkVector4f m_small;
 	hkVector4f m_big;
@@ -42,7 +43,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x141f8e660
-void hclTaperedCapsuleShape::getClosestPoint4(hkVector4f const* const P, hkVector4f const& particleRadii, unsigned short const* const particleIndices, hkVector4f* const pointOnSurface, hkVector4f* const normal, hkVector4f& signedDistance) const
+void hclTaperedCapsuleShape::getClosestPoint4(hkVector4f const* const P, hkVector4f const& particleRadii, unsigned short const* const particleIndices, hkVector4f* pointOnSurface, hkVector4f* normal, hkVector4f& signedDistance) const
 {
 	hkVector4f v0; v0.setSub(P[0], m_coneApex);
 	hkVector4f v1; v1.setSub(P[1], m_coneApex);

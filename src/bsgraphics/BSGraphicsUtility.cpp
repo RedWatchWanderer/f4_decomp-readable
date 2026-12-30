@@ -1488,9 +1488,9 @@ struct NiColorA
 
 // Logs the point.
 // src: reasoned name
-void BSGraphics_Utility_SetClearColor(NiColorA* point)
+void BSGraphics_Utility_SetClearColor(const NiColorA& point)
 {
-    BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, point->r, point->g, point->b, point->a);
+    BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, point.r, point.g, point.b, point.a);
 }
 }   // namespace ns_BSGraphics_Utility_SetClearColor
 
@@ -2034,6 +2034,7 @@ uint64_t BSGraphics_Utility_GetCustomizationRemapExtraData(uint64_t apSrcTriShap
 
 // @f4 0x141d2b4e0
 namespace ns_BSGraphics_Utility_GetCustomizationRemapNewBonesExtraData {
+class BSTriShape;
 struct NiExtraData
 {
     void* unk00; // +0x00
@@ -2046,7 +2047,7 @@ struct NiExtraData
 extern uint8_t CustomizationRemapNewBonesExtraDataKey;
 extern "C" void* NiObjectNET_GetExtraData(void* apTriShape, void* apName);
 
-unsigned char* BSGraphics_Utility_GetCustomizationRemapNewBonesExtraData(void* apSrcTriShape, unsigned int& auiNewBones)
+unsigned char* BSGraphics_Utility_GetCustomizationRemapNewBonesExtraData(BSTriShape* apSrcTriShape, unsigned int& auiNewBones)
 {
     unsigned char* result = 0;
     NiExtraData* pData = static_cast<NiExtraData*>(NiObjectNET_GetExtraData(apSrcTriShape, &CustomizationRemapNewBonesExtraDataKey));
@@ -6587,10 +6588,10 @@ namespace ns_BSSkin_Instance_SetFrameID {
 struct Instance {
     char m_pad[0xbc];
     int uiFrameID;
-    void SetFrameID(int v);
+    void SetFrameID(unsigned int v);
 };
 
-void Instance::SetFrameID(int v) { uiFrameID = v; }
+void Instance::SetFrameID(unsigned int v) { uiFrameID = v; }
 }   // namespace ns_BSSkin_Instance_SetFrameID
 
 // @f4 0x141d306b0
@@ -6654,13 +6655,13 @@ struct Record {
     uint32_t m_fDistance;
     NiPoint2 m_texture;
 
-    void NiPick_Record_SetTexture(const NiPoint2* value);
+    void NiPick_Record_SetTexture(const NiPoint2& value);
 };
 
 static_assert(offsetof(Record, m_texture) == 0x24, "pair sits at 0x24");
 
 // Stores the pointed-to pair into the field at 0x24.
-void Record::NiPick_Record_SetTexture(const NiPoint2* value) { m_texture = *value; }
+void Record::NiPick_Record_SetTexture(const NiPoint2& value) { m_texture = value; }
 }   // namespace ns_NiPick_Record_SetTexture
 
 // @f4 0x141d30710

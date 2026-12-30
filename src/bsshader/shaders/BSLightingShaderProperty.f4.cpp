@@ -159,6 +159,7 @@ BSLightingShaderProperty::~BSLightingShaderProperty()
 
 // @f4 0x1427cf290
 namespace ns_BSLightingShaderProperty_GetRenderPasses_LocalMap {
+class BSShaderAccumulator;
 // The allocation context of the current thread.  src: reasoned
 extern __declspec(thread) int32_t etMemContextS;
 
@@ -223,7 +224,7 @@ typedef uint32_t (*GetTechniqueCall)(void* property);
 
 // A lighting shader property.  src: RTTI (BSLightingShaderProperty)
 struct BSLightingShaderProperty {
-    RenderPassArray* GetRenderPasses_LocalMap(BSGeometry* geometry, uint32_t renderMode, void* accumulator);
+    RenderPassArray* GetRenderPasses_LocalMap(BSGeometry* geometry, uint32_t renderMode, BSShaderAccumulator* accumulator);
 
     void** vtable;
     uint8_t unknown08[0x24];
@@ -237,7 +238,7 @@ struct BSLightingShaderProperty {
 };
 
 // Builds the property's render pass for one render mode, or returns none when the object is hidden.
-RenderPassArray* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* geometry, uint32_t renderMode, void* accumulator)
+RenderPassArray* BSLightingShaderProperty::GetRenderPasses_LocalMap(BSGeometry* geometry, uint32_t renderMode, BSShaderAccumulator* accumulator)
 {
     MemoryContextScope context(28);
     RenderPassArray* result = 0;

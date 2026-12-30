@@ -137,7 +137,7 @@ struct Node
 
 extern Node NiAVObject_ms_RTTI;
 
-bool BSSimpleScaleController_TargetIsRequiredType(BSSimpleScaleController* object)
+bool BSSimpleScaleController_TargetIsRequiredType(const BSSimpleScaleController* object)
 {
     NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)

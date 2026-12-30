@@ -255,6 +255,7 @@ void ActorPackage_StealInstanceData(Self* self)
 
 // @f4 0x140e21bc0
 namespace ns_ActorPackage_GetProcedureExecState {
+class IProcedureTreeExecState;
 // Hands out a value.  src: reasoned name
 struct ActorPackageData {
     virtual void Unknown00();
@@ -619,6 +620,7 @@ void ActorPackage_ApplyFlagOverrides(FlagTarget* target, FlagSource* source)
 
 // @f4 0x140e22430
 namespace ns_ActorPackage_SetPackage {
+class IProcedureTreeExecState;
 extern "C" void ActorPackage_ClearPackage(void* self);
 
 class TESPackage;
@@ -632,7 +634,7 @@ struct ActorPackage_SetPackage_Ref {
     volatile long refCount;
 };
 
-extern "C" void ActorPackage_SetPackage(ActorPackage* self, void* rdx, void* r8, void* r9)
+extern "C" void ActorPackage_SetPackage(ActorPackage* self, IProcedureTreeExecState* rdx, void* r8, void* r9)
 {
     ActorPackage_SetPackage_Ref* obj = static_cast<ActorPackage_SetPackage_Ref*>(r9);
     if (obj != self->pPackage) {
@@ -705,7 +707,7 @@ struct ActorPackage {
     void* pData;
 };
 
-extern "C" void ActorPackage_SetPackageData(ActorPackage* self, void* ptr)
+extern "C" void ActorPackage_SetPackageData(ActorPackage* self, ActorPackageData* ptr)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(self);
     BSSpinLock_Lock(lock, 0);

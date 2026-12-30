@@ -132,7 +132,7 @@ struct ImageSpaceEffectMotionBlur {
 };
 
 // True when both the global flag at 0x1438c9ad8 and the object's flag are set.
-bool ImageSpaceEffectMotionBlur_IsActive(ImageSpaceEffectMotionBlur* object)
+bool ImageSpaceEffectMotionBlur_IsActive(const ImageSpaceEffectMotionBlur* object)
 {
     return bMBEnable_uValue_str && object->enabled;
 }

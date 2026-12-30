@@ -331,9 +331,10 @@ bool BSStream::BSStream_Load_char_NiBinaryStream(const char* apFileName, NiBinar
 
 // @f4 0x141cdfee0
 namespace ns_BSStream_Load_char {
+class BSStream;
 void BSStream_Load_char_NiBinaryStream(void*, void*, int);
 
-void BSStream_Load_char(void* apArg1, void* apArg2)
+void BSStream_Load_char(BSStream* apArg1, void* apArg2)
 {
     BSStream_Load_char_NiBinaryStream(apArg1, apArg2, 0);
 }

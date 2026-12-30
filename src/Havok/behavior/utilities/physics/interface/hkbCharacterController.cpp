@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 
+class hkbCharacterController;
 // @f4 0x141a8a000
 struct VirtualObject
 {
@@ -19,7 +20,7 @@ struct VirtualObject
 
 VirtualObject* hkbContext_getPhysicsInterface(void* arg);
 
-void hkbCharacterController_applyVelocityModifiers(void* unused, void* source, void* unused2, __m128* base,
+void hkbCharacterController_applyVelocityModifiers(hkbCharacterController* unused, void* source, void* unused2, __m128* base,
                    float scale1, float scale2, __m128* out)
 {
     VirtualObject* object = hkbContext_getPhysicsInterface(source);

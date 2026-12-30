@@ -65,7 +65,7 @@ struct BSXAudio2DataSrc {
     int LeadBuff_uiSize;
 };
 
-int BSXAudio2DataSrc_GetStorageSize(BSXAudio2DataSrc* self) { return self->LeadBuff_uiSize; }
+int BSXAudio2DataSrc_GetStorageSize(const BSXAudio2DataSrc* self) { return self->LeadBuff_uiSize; }
 }   // namespace ns_BSXAudio2DataSrc_GetStorageSize
 
 // @f4 0x141af5db0
@@ -131,7 +131,7 @@ public:
 
 // src: RTTI (slot 2 of BSXAudio2DataSrc's vtable) and a reasoned name. The sound's length in milliseconds: its sample
 // count (from the PCM data size, the last xWMA packet's cumulative byte count, or the XMA2 header) over the sample rate.
-uint32_t GetDurationMS(BSXAudio2DataSrc* source)
+uint32_t GetDurationMS(const BSXAudio2DataSrc* source)
 {
     uint32_t samples = 0;
     switch (source->format.WavFmt_Format_wFormatTag) {
@@ -754,6 +754,7 @@ unsigned int BSXAudio2DataSrc::GetSampleIndexForDataOffset(unsigned int auiDataO
 
 // @f4 0x141af6eb0
 namespace ns_BSXAudio2DataSrc_SamplesToMilliseconds {
+class BSXAudio2DataSrc;
 struct Format {
     char unk00[0x24];
     unsigned int rate;  // 24

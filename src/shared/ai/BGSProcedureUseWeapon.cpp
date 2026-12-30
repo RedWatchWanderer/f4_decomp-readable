@@ -1091,6 +1091,7 @@ void BGSProcedureUseWeaponExecState_RecycleChildren(int64_t self)
 
 // @f4 0x140711b50
 namespace ns_BGSProcedureUseWeaponExecState_SaveGame {
+class CustomActorPackageData;
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *, unsigned);
 class BGSSaveGameBuffer {
@@ -1158,7 +1159,7 @@ struct ResolvedReference {
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const ReferenceHandle &, ObjectReference *&);
 class BGSProcedureUseWeaponExecState {
 public:
-  void SaveGame(BGSSaveFormBuffer *out, void *context) const;
+  void SaveGame(BGSSaveFormBuffer *out, CustomActorPackageData* context) const;
   void *procedureType;
   void *eventSink;
   IAIWorldLocation *target, *location;
@@ -1173,7 +1174,7 @@ public:
 };
 // src: RTTI BGSProcedureUseWeaponExecState, virtual slot 6
 void BGSProcedureUseWeaponExecState::SaveGame(BGSSaveFormBuffer *out,
-                                              void *context) const {
+                                              CustomActorPackageData* context) const {
   {
     bool present = this->target != 0;
     out->SaveData(&present, sizeof(present));

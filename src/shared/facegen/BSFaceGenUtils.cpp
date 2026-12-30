@@ -346,7 +346,7 @@ struct Param {
     uint8_t unk0e;
 };
 
-extern "C" void BSFaceGenUtils_LoadFaceGenMorphData(BSFaceGenModelMeshData* self, char* name, uint8_t flag)
+extern "C" void BSFaceGenUtils_LoadFaceGenMorphData(BSFaceGenModelMeshData* self, char* name, bool flag)
 {
     if (name == nullptr) {
         return;
@@ -368,6 +368,7 @@ extern "C" void BSFaceGenUtils_LoadFaceGenMorphData(BSFaceGenModelMeshData* self
 
 // @f4 0x140687d10
 namespace ns_BSFaceGenUtils_GetFaceGenMorphData {
+class BSTriShape;
 struct Object;
 struct Object2;
 
@@ -427,7 +428,7 @@ static __forceinline void Help_3(Object2* value4)
     Help_2(value4);
 }
 
-void* BSFaceGenUtils_GetFaceGenMorphData(void* apArg1)
+void* BSFaceGenUtils_GetFaceGenMorphData(BSTriShape* apArg1)
 {
 
     Object* value2;
@@ -1322,13 +1323,16 @@ bool BSFaceGenUtils_VerifyFileOkay(const char* source, bool useExtension)
 
 // @f4 0x14068bbc0
 namespace ns_BSFaceGenUtils_PreparePreprocessedHeadPart {
+class BGSHeadPart;
+class BSFaceGenNiNode;
+class TESNPC;
 extern "C" int BSFixedString_QLength(void* self);
 extern "C" void BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" bool BSFaceGenUtils_PrepareHeadGeometry(void* self, void* a, void* b);
 
 
-extern "C" bool BSFaceGenUtils_PreparePreprocessedHeadPart(void* self, void* apFaceNode, void* apHeadPart)
+extern "C" bool BSFaceGenUtils_PreparePreprocessedHeadPart(void* self, BSFaceGenNiNode* apFaceNode, void* apHeadPart)
 {
     bool result = false;
     if (apHeadPart != nullptr) {
@@ -1355,10 +1359,11 @@ extern "C" bool BSFaceGenUtils_PreparePreprocessedHeadPart(void* self, void* apF
 
 // @f4 0x14068c530
 namespace ns_BSFaceGenUtils_UpdateBodyTintColorsOnScene {
+class NiAVObject;
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(void* owner, void* value);
 
-void BSFaceGenUtils_UpdateBodyTintColorsOnScene(void* owner, void* value)
+void BSFaceGenUtils_UpdateBodyTintColorsOnScene(NiAVObject* owner, void* value)
 {
     void* saved = value;
     BSVisit_TraverseScenegraphGeometries_BSFaceGenUtils_DoUpdateBodyTint(owner, &saved);
@@ -1382,7 +1387,7 @@ void BSGraphics_Renderer_Lock(void*);
 void BSVisit_TraverseScenegraphGeometries_UpdateFaceCustomizationTexturesFunctor(unsigned __int64, void*);
 void BSGraphics_Renderer_Unlock(void*);
 
-void BSFaceGenUtils_UpdateFaceCustomizationTexturesOnScene(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned char auiArg2, unsigned char auiArg3)
+void BSFaceGenUtils_UpdateFaceCustomizationTexturesOnScene(unsigned __int64 auiArg0, unsigned __int64 auiArg1, bool auiArg2, bool auiArg3)
 {
 	Localm18 kLocalm18;
 	BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
@@ -2053,6 +2058,7 @@ void BSFaceGenUtils_AddHeadPartOnActor(BSFaceGenUtils* apThis, Actor* apActor)
 
 // @f4 0x14068c7e0
 namespace ns_BSFaceGenUtils_RemoveHeadPartOnActor {
+class BGSHeadPart;
 extern "C" void* Actor_GetNPC(void* self);
 extern "C" void BSVisit_TraverseScenegraphAVObjectsPostOrder_BSFaceGenUtils(void* self, void* args);
 
@@ -2066,7 +2072,7 @@ struct Args {
     void* unk10;
 };
 
-extern "C" void BSFaceGenUtils_RemoveHeadPartOnActor(Actor* self, void* apHeadPartToRemove)
+extern "C" void BSFaceGenUtils_RemoveHeadPartOnActor(Actor* self, BGSHeadPart* apHeadPartToRemove)
 {
     void* rdi = Actor_GetNPC(self);
     void** vtable2 = self->vtable;
@@ -8559,14 +8565,15 @@ bool BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils_2(const TypeInfo* type,cons
 
 // @f4 0x1406940a0
 namespace ns_TESNPC_IsHeadPartInArray {
+class BGSHeadPart;
 struct TESNPC {
     char pad[0x2d0]; void** items; char pad2[0x10]; unsigned char count;
     bool TESNPC_QUsingAlternateHeadPartList();
     void** TESNPC_GetAlternateHeadPartList();
     unsigned int TESNPC_GetAlternateHeadPartListSize();
-    bool TESNPC_IsHeadPartInArray(void* item);
+    bool TESNPC_IsHeadPartInArray(BGSHeadPart* item);
 };
-bool TESNPC::TESNPC_IsHeadPartInArray(void* item) {
+bool TESNPC::TESNPC_IsHeadPartInArray(BGSHeadPart* item) {
     void** it = items;
     unsigned int n = count;
     if (TESNPC_QUsingAlternateHeadPartList()) {

@@ -99,6 +99,7 @@ void hclConvexHeightFieldShape::setResolution(int res)
 
 // @f4 0x141f83e50
 namespace ns_hclConvexHeightFieldShape_createTransformedShape {
+class hclConvexHeightFieldShape;
 extern "C" void hkString_memCpy(void* dst, void* src, uint32_t size);
 extern "C" void hkTransformf_setMulMulInverse(void* dst, void* src, void* arg);
 

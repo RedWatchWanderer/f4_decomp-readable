@@ -20004,14 +20004,14 @@ union VU
 class Value
 {
 public:
-    void AssignUnsafe(unsigned long v);
+    void AssignUnsafe(long v);
 
     unsigned long Flags;       // 0x00
     unsigned char m_unk008[8];  // 0x08
     VU value;                  // 0x10
 };
 
-void Value::AssignUnsafe(unsigned long v)
+void Value::AssignUnsafe(long v)
 {
     Flags = (Flags & ~0x1dul) | 2ul;
 

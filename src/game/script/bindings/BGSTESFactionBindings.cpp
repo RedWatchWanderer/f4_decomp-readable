@@ -241,28 +241,28 @@ struct SendPlayerToJailFunctor
     uint64_t unk08;
     uint32_t id;
     uint8_t byteValue;
-    bool SaveImpl(BSStorage* target);
+    bool SaveImpl(BSStorage& target);
 };
 
 bool GameScript_WriteFormIDToSave(BSStorage* target, uint32_t id);
 int BSStorage_PrepareStreamBuffer(BSStorage* target, int arg);
 
-bool SendPlayerToJailFunctor::SaveImpl(BSStorage* target)
+bool SendPlayerToJailFunctor::SaveImpl(BSStorage& target)
 {
-    if (GameScript_WriteFormIDToSave(target, id))
+    if (GameScript_WriteFormIDToSave(&target, id))
     {
         uint8_t value = byteValue;
-        if (target->UseStreamBuffer && target->upStreamBuffer)
+        if (target.UseStreamBuffer && target.upStreamBuffer)
         {
-            if (BSStorage_PrepareStreamBuffer(target, 1) != 0)
+            if (BSStorage_PrepareStreamBuffer(&target, 1) != 0)
                 return false;
-            StreamBuffer* buffer = target->upStreamBuffer;
+            StreamBuffer* buffer = target.upStreamBuffer;
             *buffer->pHead = value;
             ++buffer->pHead;
         }
         else
         {
-            if (target->Write(1, &value) != 0)
+            if (target.Write(1, &value) != 0)
                 return false;
         }
         return true;
@@ -1426,11 +1426,12 @@ bool GameScript_BindTESFactionToScript_mem_Faction_IsFactionInCrimeGroup_Faction
 
 // @f4 0x1413eb610
 namespace ns_GameScript_BindTESFactionToScript_mem_Faction_IsPlayerEnemy_Faction_IsPlayerEnemy {
+class TESFaction;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void TESFaction_GetPCAnEnemy(void*, void*, void*);
 
-void GameScript_BindTESFactionToScript_mem_Faction_IsPlayerEnemy_Faction_IsPlayerEnemy(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESFactionToScript_mem_Faction_IsPlayerEnemy_Faction_IsPlayerEnemy(void* apArg1, void* apArg2, TESFaction* apArg3)
 {
     TESFaction_GetPCAnEnemy(apArg3, apArg2, apArg3);
 }
@@ -1461,9 +1462,10 @@ void GameScript_BindTESFactionToScript_mem_Faction_SetPlayerEnemy_Faction_SetPla
 
 // @f4 0x1413eb650
 namespace ns_GameScript_BindTESFactionToScript_mem_Faction_SetPlayerExpelled_Faction_SetPlayerExpelled {
+class TESFaction;
 void TESFaction_SetFlag(void*, unsigned, bool);
 
-void GameScript_BindTESFactionToScript_mem_Faction_SetPlayerExpelled_Faction_SetPlayerExpelled(void*, void*, void* faction, bool enabled)
+void GameScript_BindTESFactionToScript_mem_Faction_SetPlayerExpelled_Faction_SetPlayerExpelled(void*, void*, TESFaction* faction, bool enabled)
 {
     TESFaction_SetFlag(faction, 4, enabled);
 }

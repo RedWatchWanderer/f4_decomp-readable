@@ -31,7 +31,7 @@ extern uint32_t BSDFTiledLighting_uiBuffer;                 // current lane
 extern uint32_t BSDFTiledLighting_uiNumLights[];               // per-lane record counters
 extern Record BSDFTiledLighting_pLightDataList[][0x271];  // records per lane
 
-void BSDFTiledLighting_AddLight(int mode, const Vec3* a, float value, const Vec3* b,
+void BSDFTiledLighting_AddLight(unsigned int mode, const Vec3* a, float value, const Vec3* b,
                    const Vec3* c, bool f1, bool f2, bool f3, bool f4)
 {
 	uint32_t lane = BSDFTiledLighting_uiBuffer;

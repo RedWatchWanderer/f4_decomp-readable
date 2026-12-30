@@ -1023,6 +1023,7 @@ void hkTypeManager::garbageCollect()
 
 // @f4 0x1419368c0
 namespace ns_hkTypeManager_makePointer {
+class hkTypeManager;
 struct StackObj20
 {
     int m0; // +0x0
@@ -1033,7 +1034,7 @@ struct StackObj20
 
 void hkTypeManager_addType(void*, void*);
 
-void hkTypeManager_makePointer(void* apArg1, void* apArg2)
+void hkTypeManager_makePointer(hkTypeManager* apArg1, void* apArg2)
 {
     StackObj20 tmp;
     tmp.m8 = apArg2;
@@ -1074,6 +1075,7 @@ hkTypeManager::Type* hkTypeManager::makeArray(Type* parent)
 
 // @f4 0x141936920
 namespace ns_hkTypeManager_makeTuple {
+class hkTypeManager;
 struct StackObj20
 {
     int m0; // +0x0
@@ -1084,7 +1086,7 @@ struct StackObj20
 
 void hkTypeManager_addType(void*, void*, int);
 
-void hkTypeManager_makeTuple(void* apArg1, void* apArg2, int apArg3)
+void hkTypeManager_makeTuple(hkTypeManager* apArg1, void* apArg2, int apArg3)
 {
     StackObj20 tmp;
     tmp.m8 = apArg2;

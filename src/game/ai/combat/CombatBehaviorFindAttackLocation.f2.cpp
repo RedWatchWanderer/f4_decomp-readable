@@ -71,11 +71,11 @@ struct CombatNavmeshSearchNode {
     float Location_z;
 };
 
-extern "C" float CombatPathingGoalPolicyFindAttackLocation_GetHeuristic(const CombatPathingGoalPolicyFindAttackLocation* self, const CombatNavmeshSearchNode* other)
+extern "C" float CombatPathingGoalPolicyFindAttackLocation_GetHeuristic(const CombatPathingGoalPolicyFindAttackLocation* self, const CombatNavmeshSearchNode& other)
 {
-    float dx = other->Location_x - self->Goal_Location_x;
-    float dy = other->Location_y - self->Goal_Location_y;
-    float dz = other->Location_z - self->Goal_Location_z;
+    float dx = other.Location_x - self->Goal_Location_x;
+    float dy = other.Location_y - self->Goal_Location_y;
+    float dz = other.Location_z - self->Goal_Location_z;
     float distSq = dy * dy + dx * dx + dz * dz;
     float inner = self->OptimalRange_fMinRange;
     if (distSq < inner * inner) {

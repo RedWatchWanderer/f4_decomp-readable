@@ -14,6 +14,7 @@
 
 // @f4 0x1419ab950
 namespace ns_hkaAnimationControl_sampleTracks {
+class hkQsTransformf;
 struct hkaAnimationControl;
 struct hkaAnimationBinding;
 struct hkaAnimation;
@@ -42,7 +43,7 @@ struct hkaAnimation
 };
 
 
-void hkaAnimationControl_sampleTracks(hkaAnimationControl* apArg1, void* apArg2, void* apArg3)
+void hkaAnimationControl_sampleTracks(const hkaAnimationControl* apArg1, hkQsTransformf* apArg2, void* apArg3)
 {
     apArg1->m_binding->m_animation->sampleTracks(apArg1->m_localTime, apArg2, apArg3);
 }
@@ -157,6 +158,7 @@ void hkaAnimationControl::setAnimationBinding(void* apArg2)
 
 // @f4 0x1419aba60
 namespace ns_hkaAnimationControl_addAnimationControlListener {
+class hkaAnimationControlListener;
 // src: PC_PDB_2019 0x1419aba60
 
 extern char hkContainerHeapAllocator_s_alloc;
@@ -184,11 +186,11 @@ struct hkaAnimationControl
     hkaAnimationBinding* m_binding;
     Array m_listeners;  // 40
     float m_motionTrackWeight;    // 50
-    void addAnimationControlListener(void* listener);
+    void addAnimationControlListener(hkaAnimationControlListener* listener);
 };
 
 // Appends a listener pointer to the owner's array, growing it by one step first when it is full.
-void hkaAnimationControl::addAnimationControlListener(void* listener)
+void hkaAnimationControl::addAnimationControlListener(hkaAnimationControlListener* listener)
 {
     Array& a = m_listeners;
     int n = a.m_capacity & 0x3fffffff;
@@ -264,7 +266,7 @@ struct hkaAnimation
 };
 
 
-int hkaAnimationControl_getNumberOfTransformTracks(hkaAnimationControl* apArg1)
+int hkaAnimationControl_getNumberOfTransformTracks(const hkaAnimationControl* apArg1)
 {
     return apArg1->m_binding_m_pntr->m_animation->m_numberOfTransformTracks;
 }
@@ -295,7 +297,7 @@ struct hkaAnimation
 };
 
 
-int hkaAnimationControl_getNumberOfFloatTracks(hkaAnimationControl* apArg1)
+int hkaAnimationControl_getNumberOfFloatTracks(const hkaAnimationControl* apArg1)
 {
     return apArg1->m_binding->m_animation->m_numberOfFloatTracks;
 }
@@ -319,7 +321,7 @@ struct hkaAnimationBinding
 };
 
 
-int hkaAnimationControl_getNumTransformTrackToBoneIndices(hkaAnimationControl* apArg1)
+int hkaAnimationControl_getNumTransformTrackToBoneIndices(const hkaAnimationControl* apArg1)
 {
     return apArg1->m_binding->m_transformTrackToBoneIndices_m_size;
 }
@@ -343,7 +345,7 @@ struct hkaAnimationBinding
 };
 
 
-void* hkaAnimationControl_getTransformTrackToBoneIndices(hkaAnimationControl* apArg1)
+void* hkaAnimationControl_getTransformTrackToBoneIndices(const hkaAnimationControl* apArg1)
 {
     return apArg1->m_binding->m_transformTrackToBoneIndices_m_data;
 }
@@ -367,7 +369,7 @@ struct hkaAnimationBinding
 };
 
 
-int hkaAnimationControl_getNumFloatTrackToFloatSlotIndices(hkaAnimationControl* apArg1)
+int hkaAnimationControl_getNumFloatTrackToFloatSlotIndices(const hkaAnimationControl* apArg1)
 {
     return apArg1->m_binding_m_pntr->m_floatTrackToFloatSlotIndices_m_size;
 }
@@ -391,7 +393,7 @@ struct hkaAnimationBinding
 };
 
 
-void* hkaAnimationControl_getFloatTrackToFloatSlotIndices(hkaAnimationControl* apArg1)
+void* hkaAnimationControl_getFloatTrackToFloatSlotIndices(const hkaAnimationControl* apArg1)
 {
     return apArg1->m_binding->m_floatTrackToFloatSlotIndices_m_data;
 }
@@ -415,7 +417,7 @@ struct hkaAnimationBinding
 };
 
 
-int hkaAnimationControl_getNumPartitionIndices(hkaAnimationControl* apArg1)
+int hkaAnimationControl_getNumPartitionIndices(const hkaAnimationControl* apArg1)
 {
     return apArg1->m_binding->m_partitionIndices_m_size;
 }
@@ -439,7 +441,7 @@ struct hkaAnimationBinding
 };
 
 
-void* hkaAnimationControl_getPartitionIndices(hkaAnimationControl* apArg1)
+void* hkaAnimationControl_getPartitionIndices(const hkaAnimationControl* apArg1)
 {
     return apArg1->m_binding->m_partitionIndices_m_data;
 }

@@ -652,14 +652,14 @@ struct Sky {
     uint8_t  pad364[0x2c];
     uint32_t fAccelBeginPct;  // +0x390
     uint32_t uiFlags;  // +0x394
-    void SetWeatherExternal(void* apWeather, bool abOverride, bool abAccelerate);
+    void SetWeatherExternal(TESWeather* apWeather, bool abOverride, bool abAccelerate);
 };
 
 extern "C" GlobalObject* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern "C" void Sky_ForceWeather(Sky* self, void* a2, bool a3, bool a4);
 
 // Attaches or clears the attachment flags.  src: reasoned name
-void Sky::SetWeatherExternal(void* apWeather, bool abOverride, bool abAccelerate)
+void Sky::SetWeatherExternal(TESWeather* apWeather, bool abOverride, bool abAccelerate)
 {
     if (pCurrentWeather != NULL)
     {
@@ -840,7 +840,7 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
 void Sky_ResetWeather();
 float Calendar_GetHour(unsigned __int64);
 
-unsigned int Sky_ForceWeather(Sky* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
+unsigned int Sky_ForceWeather(Sky* apThis, unsigned __int64 auiArg1, bool auiArg2)
 {
 	Sky_ResetWeather();
 	apThis->pCurrentWeather = auiArg1;
@@ -886,10 +886,11 @@ extern "C" void Sky_ReleaseWeatherOverride(Sky_ReleaseWeatherOverride_Target* se
 
 // @f4 0x140651cb0
 namespace ns_Sky_DetermineDefaultWeather {
+class Sky;
 extern "C" void* TESWeatherList_GetRandomWeather(void* self);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 
-extern "C" void* Sky_DetermineDefaultWeather(void* self, uint8_t force)
+extern "C" void* Sky_DetermineDefaultWeather(Sky* self, bool force)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     if (*reinterpret_cast<void**>(p + 0x58) == nullptr || force != 0) {
@@ -1247,6 +1248,7 @@ void Sky::FillColorBlend(Sky::COLOR_BLEND & aColorBlend, TESWeather::ColorTime &
 
 // @f4 0x1406535b0
 namespace ns_Sky_FillColorBlendColors {
+class Sky;
 struct TESWeather
 {
     uint8_t unknown000[0xac8];
@@ -1258,7 +1260,7 @@ struct COLOR_BLEND
     uint32_t values[4];
 };
 
-void Sky_FillColorBlendColors(void* object, COLOR_BLEND* result, TESWeather* first, TESWeather* second, int column, int* firstIndex, int* secondIndex)
+void Sky_FillColorBlendColors(Sky* object, COLOR_BLEND* result, TESWeather* first, TESWeather* second, int column, int* firstIndex, int* secondIndex)
 {
     if (first != nullptr)
     {
@@ -2404,6 +2406,7 @@ void Sky::LoadGame(BGSLoadGameBuffer* buffer)
 
 // @f4 0x140655180
 namespace ns_Sky_FinishLoadGame {
+class BGSLoadGameBuffer;
 struct Sky;
 struct ReferenceEffect;
 struct Object3;
@@ -2424,7 +2427,7 @@ struct Sky
     uint8_t pad398[0x88];
     ReferenceEffect* spCurrentReferenceEffect;
     Object3* spLastReferenceEffect;
-    void FinishLoadGame(void* apArg2);
+    void FinishLoadGame(BGSLoadGameBuffer* apArg2);
 };
 
 struct ReferenceEffect
@@ -2479,7 +2482,7 @@ struct ReferenceEffect
     virtual void GetType();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void* FinishLoadGame(void*);
+    virtual void* FinishLoadGame(BGSLoadGameBuffer*);
 };
 
 struct Object3
@@ -2548,7 +2551,7 @@ void* Clouds_SetBaseTexturesFromWeather(void*, void*);
 void Sky_Update(void*, float);
 void* ProcessLists_AddTempEffect(void*, void*);
 
-void Sky::FinishLoadGame(void* apArg2)
+void Sky::FinishLoadGame(BGSLoadGameBuffer* apArg2)
 {
     if (spCurrentReferenceEffect != 0)
     {
@@ -3768,7 +3771,7 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BSSimpleList_SkySound_dtor(uint64_t);
 
-void Sky_ClearSounds(int64_t self,char abDestruct)
+void Sky_ClearSounds(int64_t self,bool abDestruct)
 
 {
   int64_t value1;
@@ -5277,14 +5280,15 @@ class Clouds;
 struct Sky {
     char m_pad_0x0[0x88];
     Clouds* pClouds;
-    void* GetClouds();
+    Clouds* GetClouds();
 };
 
-void* Sky::GetClouds() { return pClouds; }
+Clouds* Sky::GetClouds() { return pClouds; }
 }   // namespace ns_Sky_GetClouds
 
 // @f4 0x140658150
 namespace ns_Clouds_GetCloudsGeo {
+class BSGeometry;
 struct Clouds
 {
     void* Clouds_GetCloudsGeo(int32_t index) const;

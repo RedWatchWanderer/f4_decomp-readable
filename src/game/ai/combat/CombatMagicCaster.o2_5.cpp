@@ -175,10 +175,10 @@ struct CombatAimController {
     uint64_t unk00;
     uint64_t unk08;
     CombatController* pCombatController;
-    void* QCombatController();
+    CombatController* QCombatController();
 };
 
-void* CombatAimController::QCombatController() {
+CombatController* CombatAimController::QCombatController() {
     return pCombatController;
 }
 }   // namespace ns_CombatAimController_QCombatController
@@ -221,10 +221,10 @@ struct CombatInventoryItemMagic {
     uint64_t Slot_pEquipSlot;
     uint64_t unk30;
     EffectItem* pEffect;
-    void* QEffect();
+    EffectItem* QEffect();
 };
 
-void* CombatInventoryItemMagic::QEffect() {
+EffectItem* CombatInventoryItemMagic::QEffect() {
     return pEffect;
 }
 }   // namespace ns_CombatInventoryItemMagic_QEffect
@@ -298,10 +298,10 @@ struct CombatMagicItemData {
     uint64_t unk00;
     uint64_t result;
     MagicItem* pMagic;
-    void* QMagic();
+    const MagicItem* QMagic();
 };
 
-void* CombatMagicItemData::QMagic() {
+const MagicItem* CombatMagicItemData::QMagic() {
     return pMagic;
 }
 }   // namespace ns_CombatMagicItemData_QMagic

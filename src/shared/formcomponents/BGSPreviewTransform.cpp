@@ -25,7 +25,7 @@ BGSPreviewTransform::BGSPreviewTransform()
 
 // @f4 0x140054a00
 namespace ns_BGSPreviewTransform_InitializeDataComponent {
-void BGSPreviewTransform_InitializeDataComponent(void* rcx)
+void BGSPreviewTransform_InitializeDataComponent(BGSPreviewTransform* rcx)
 {
     *(uintptr_t*)((uintptr_t)rcx + 8) = 0;
 }
@@ -39,9 +39,10 @@ void BGSPreviewTransform_ClearDataComponent()
 
 // @f4 0x140054a20
 namespace ns_BGSPreviewTransform_Load {
+class TESFile;
 extern "C" void TESFile_GetChunkData_uint(void* a, uint32_t* out, uint32_t n);
 
-void BGSPreviewTransform_Load(char* self, void* p)
+void BGSPreviewTransform_Load(char* self, TESFile* p)
 {
     if (p) {
         uint32_t out = 0;

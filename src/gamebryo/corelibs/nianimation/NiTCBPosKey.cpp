@@ -143,17 +143,17 @@ struct Record {
 
 void NiPosKey_SaveBinary(NiStream* loader, Record* record);
 
-void NiTCBPosKey_SaveToStream(NiStream* loader, Record* records, uint32_t count)
+void NiTCBPosKey_SaveToStream(NiStream& loader, Record* records, uint32_t count)
 {
     for (uint32_t i = 0; i < count; i++)
     {
         Record* record = &records[i];
-        NiPosKey_SaveBinary(loader, record);
-        NiBinaryStream* stream = loader->m_pkOstr;
+        NiPosKey_SaveBinary(&loader, record);
+        NiBinaryStream* stream = loader.m_pkOstr;
         stream->m_uiAbsoluteCurrentPos += stream->Read(&record->first, 4);
-        stream = loader->m_pkOstr;
+        stream = loader.m_pkOstr;
         stream->m_uiAbsoluteCurrentPos += stream->Read(&record->second, 4);
-        stream = loader->m_pkOstr;
+        stream = loader.m_pkOstr;
         stream->m_uiAbsoluteCurrentPos += stream->Read(&record->third, 4);
     }
 }
@@ -502,10 +502,11 @@ void NiTCBPosKey_CalculateDVals(NiTCBPosKey* key, const NiPoint3& previous, cons
 
 // @f4 0x141c53f00
 namespace ns_NiTCBPosKeyautoloader_ctor {
+struct NiTCBPosKeyautoloader;
 extern int NiTCBPosKeyautoloaderresult;
 int NiTCBPosKey_RegisterLoader(void*);
 
-void* NiTCBPosKeyautoloader_ctor(void* apArg1)
+void* NiTCBPosKeyautoloader_ctor(NiTCBPosKeyautoloader* apArg1)
 {
     NiTCBPosKeyautoloaderresult = NiTCBPosKey_RegisterLoader(apArg1);
     return apArg1;

@@ -431,6 +431,7 @@ void* bhkPhysicsSystem_accessBhkWorld(const char* object)
 
 // @f4 0x141d83de0
 namespace ns_bhkPhysicsSystem_getWorld {
+class hknpBSWorld;
 struct bhkPhysicsSystem {
     char m_pad_0x0[0x18];
     char* spSystemInstance;

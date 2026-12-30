@@ -64,10 +64,11 @@ void BSTimer_Init(uint64_t *self,uint32_t auiTime)
 
 // @f4 0x141b1a1a0
 namespace ns_BSTimer_GetHighPrecisionTime {
+class BSTimer;
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(long long* count);
 
 // src: Windows import (QueryPerformanceCounter); the current performance counter (a member form). Name unknown.
-long long BSTimer_GetHighPrecisionTime(void* unused)
+long long BSTimer_GetHighPrecisionTime(const BSTimer* unused)
 {
     long long count = 0;
     QueryPerformanceCounter(&count);

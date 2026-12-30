@@ -229,6 +229,7 @@ void hkpCogWheelConstraintData_getConstraintInfo(hkpCogWheelConstraintData* apAr
 
 // @f4 0x141f715d0
 namespace ns_hkpCogWheelConstraintData_getRuntimeInfo {
+class hkpCogWheelConstraintData;
 struct RuntimeInfo;
 
 struct RuntimeInfo
@@ -238,7 +239,7 @@ struct RuntimeInfo
 };
 
 
-void hkpCogWheelConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpCogWheelConstraintData_getRuntimeInfo(const hkpCogWheelConstraintData* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
     apArg3->m_numSolverResults = 1;
     apArg3->m_sizeOfExternalRuntime = 0x20;

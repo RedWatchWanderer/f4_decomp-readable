@@ -270,7 +270,7 @@ extern void BSGraphics_State_BuildCameraStateData(uint64_t, uint64_t, uint64_t, 
 extern uint64_t BSGraphics_State_FindCameraStateData(void);
 extern uint64_t BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(uint64_t);
 
-void BSGraphics_State_CacheCameraData(int64_t self,uint64_t apCamera,uint8_t aAddJitter)
+void BSGraphics_State_CacheCameraData(int64_t self,uint64_t apCamera,bool aAddJitter)
 {
   uint32_t add;
   int64_t value2;

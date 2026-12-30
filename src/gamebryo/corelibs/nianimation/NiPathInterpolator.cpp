@@ -947,6 +947,7 @@ bool NiPathInterpolator_IsTransformValueSupported(const NiPathInterpolator*)
 
 // @f4 0x141c21f70
 namespace ns_NiPathInterpolator_ReplacePctKeys {
+class NiFloatKey;
 struct NiPathInterpolator;
 struct Object2;
 struct NiFloatData;
@@ -957,7 +958,7 @@ struct NiPathInterpolator
     int m_uiLastPctIdx; // +0x20
     uint8_t pad24[0xc];
     NiFloatData* m_spPctData; // +0x30
-    void ReplacePctKeys(void* apArg2, int apArg3, int apArg4);
+    void ReplacePctKeys(NiFloatKey* apArg2, unsigned int apArg3, int apArg4);
 };
 
 struct Object2
@@ -988,7 +989,7 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiFloatData_ReplaceAnim(void*, void*, int, int);
 
-void NiPathInterpolator::ReplacePctKeys(void* apArg2, int apArg3, int apArg4)
+void NiPathInterpolator::ReplacePctKeys(NiFloatKey* apArg2, unsigned int apArg3, int apArg4)
 {
     if (m_spPctData == 0)
     {
@@ -1234,6 +1235,7 @@ uint32_t NiPathInterpolator::NiPathInterpolator_GetKeyContent(uint16_t channel) 
 
 // @f4 0x141c221f0
 namespace ns_NiPathInterpolator_GetKeyArray {
+class NiAnimationKey;
 // The key array of a channel: the path's for channel 0, the percent's for 1; null otherwise.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 

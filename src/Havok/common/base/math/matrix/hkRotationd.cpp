@@ -28,6 +28,8 @@ void* hkRotationd_setAxisAngle_double(void* arg)
 
 // @f4 0x141a96030
 namespace ns_hkRotationd_setAxisAngle_hkSimdDouble64 {
+class hkSimdDouble64;
+class hkVector4d;
 // src: PC_PDB_2019 0x141a96030
 
 
@@ -38,10 +40,10 @@ namespace ns_hkRotationd_setAxisAngle_hkSimdDouble64 {
 void hkQuaterniond_setAxisAngle_hkSimdDouble64(hkQuaterniond* q, const hkVector4d* axis, const hkSimdDouble64* angle);
 void hkRotationd_set(hkRotationd* self, const hkQuaterniond* q);
 
-void hkRotationd_setAxisAngle_hkSimdDouble64(hkRotationd* self, const hkVector4d* axis, const hkSimdDouble64* angle)
+void hkRotationd_setAxisAngle_hkSimdDouble64(hkRotationd* self, const hkVector4d& axis, const hkSimdDouble64& angle)
 {
     hkQuaterniond q;
-    hkQuaterniond_setAxisAngle_hkSimdDouble64(&q, axis, angle);
+    hkQuaterniond_setAxisAngle_hkSimdDouble64(&q, &axis, &angle);
     hkRotationd_set(self, &q);
 }
 }   // namespace ns_hkRotationd_setAxisAngle_hkSimdDouble64

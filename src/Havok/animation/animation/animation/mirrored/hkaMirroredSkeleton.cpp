@@ -240,12 +240,12 @@ struct hkaMirroredSkeleton
 {
     char m_padding[0x38];
     __m128* m_boneInvariants;
-    void setBoneInvariant(int bone, const hkQuaternionf* axis);
+    void setBoneInvariant(int bone, const hkQuaternionf& axis);
 };
 
-void hkaMirroredSkeleton::setBoneInvariant(int bone, const hkQuaternionf* axis)
+void hkaMirroredSkeleton::setBoneInvariant(int bone, const hkQuaternionf& axis)
 {
-    m_boneInvariants[bone + 1] = axis->m_quad;
+    m_boneInvariants[bone + 1] = axis.m_quad;
 }
 }   // namespace ns_hkaMirroredSkeleton_setBoneInvariant
 

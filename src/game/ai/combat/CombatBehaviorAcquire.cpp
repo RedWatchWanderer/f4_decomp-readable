@@ -111,6 +111,7 @@ bool CombatBehaviorAcquire_lambda_4b841932_operator_call(void* context, ManagedO
 
 // @f4 0x1410cc760
 namespace ns_CombatAcquireObject_LoadGame {
+class BGSLoadGameBuffer;
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* stream, void* object);
 void BGSObjectInstance_LoadGame_BSPointerHandle(void* list, void* stream, const uint32_t& count);
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t elementSize);
@@ -118,7 +119,7 @@ void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, u
 // src: reasoned
 struct CombatAcquireObject
 {
-    void CombatAcquireObject_LoadGame(void* stream);
+    void CombatAcquireObject_LoadGame(BGSLoadGameBuffer* stream);
 
     int32_t  hRef;      // 0x00
     uint32_t unk04;
@@ -129,7 +130,7 @@ struct CombatAcquireObject
 };
 
 // Writes the record to the stream.
-void CombatAcquireObject::CombatAcquireObject_LoadGame(void* stream)
+void CombatAcquireObject::CombatAcquireObject_LoadGame(BGSLoadGameBuffer* stream)
 {
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(stream, this);
     BGSObjectInstance_LoadGame_BSPointerHandle(list, stream, hRef);
@@ -141,10 +142,11 @@ void CombatAcquireObject::CombatAcquireObject_LoadGame(void* stream)
 
 // @f4 0x1410ccae0
 namespace ns_CombatBehaviorContextAcquireObject_Update {
+class CombatBehaviorContextAcquireObject;
 extern "C" bool CombatBehaviorContextAcquireObject_CheckObject(void* self, void* other);
 extern "C" void CombatBehaviorContext_CombatBehaviorContextAcquireObject_Fail(void* self);
 
-extern "C" void CombatBehaviorContextAcquireObject_Update(void* self)
+extern "C" void CombatBehaviorContextAcquireObject_Update(CombatBehaviorContextAcquireObject* self)
 {
     if (CombatBehaviorContextAcquireObject_CheckObject(self, self)) {
         if (CombatBehaviorContextAcquireObject_CheckObject(self, reinterpret_cast<uint8_t*>(self) + 0x30)) {
@@ -157,6 +159,8 @@ extern "C" void CombatBehaviorContextAcquireObject_Update(void* self)
 
 // @f4 0x1410ccff0
 namespace ns_CombatBehaviorContextAcquireObject_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorContextAcquireObject;
 extern "C" void CombatStaticBlackboard_SaveGame_CombatBehaviorContextAcquireObject(void* self);
 extern "C" void CombatAcquireObject_SaveGame(void* self, void* arg);
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
@@ -433,6 +437,7 @@ void CombatBehaviorAcquireFurniture::SaveGame(unsigned __int64 auiArg1)
 
 // @f4 0x1410d0690
 namespace ns_CombatBehaviorAcquireFurniture_LoadGame {
+class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -482,10 +487,10 @@ struct CombatBehaviorAcquireFurniture
 	CombatAimController*                  spAimController;    // 08
 	CombatAcquireObject               Furniture;   // 10
 
-	void CombatBehaviorAcquireFurniture_LoadGame(void* a_source);
+	void CombatBehaviorAcquireFurniture_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorAcquireFurniture::CombatBehaviorAcquireFurniture_LoadGame(void* a_source)
+void CombatBehaviorAcquireFurniture::CombatBehaviorAcquireFurniture_LoadGame(BGSLoadFormBuffer* a_source)
 {
 	NiRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a_source);
 	NiRefObject* old = m_pointer.m_object;
@@ -4438,15 +4443,15 @@ struct CombatAcquireObject
     uint32_t fAngle;
 };
 
-CombatAcquireObject* CombatAcquireObject_ctor_CombatBehaviorAcquire(CombatAcquireObject* self, const CombatAcquireObject* other)
+CombatAcquireObject* CombatAcquireObject_ctor_CombatBehaviorAcquire(CombatAcquireObject* self, const CombatAcquireObject& other)
 {
-    self->hRef = other->hRef;
-    self->Object.BGSObjectInstance_ctor(&other->Object);
-    self->fRadius = other->fRadius;
-    self->Location_x = other->Location_x;
-    self->Location_y = other->Location_y;
-    self->Location_z = other->Location_z;
-    self->fAngle = other->fAngle;
+    self->hRef = other.hRef;
+    self->Object.BGSObjectInstance_ctor(&other.Object);
+    self->fRadius = other.fRadius;
+    self->Location_x = other.Location_x;
+    self->Location_y = other.Location_y;
+    self->Location_z = other.Location_z;
+    self->fAngle = other.fAngle;
     return self;
 }
 }   // namespace ns_CombatAcquireObject_ctor_CombatBehaviorAcquire

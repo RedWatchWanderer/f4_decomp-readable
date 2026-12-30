@@ -812,7 +812,7 @@ struct SysFile {
 
 // Loads the object; with flag 0x20 the result is wrapped in a 0x38-byte holder. On failure an empty
 // placeholder is stored and false returned.
-bool Scaleform_SysFile_Open(SysFile* self, void* source, uint32_t flags, int mode)
+bool Scaleform_SysFile_Open(SysFile* self, void* source, int flags, int mode)
 {
     self->Set(Scaleform_FileFILEOpen(source, flags, mode));
     if (self->pFile && self->pFile->IsValid()) {

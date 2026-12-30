@@ -73,6 +73,7 @@ uint8_t TESRegionGrassObjectList_Add(int64_t self,int64_t apObject)
 
 // @f4 0x1402915f0
 namespace ns_TESRegionGrassObjectList_AddTailSimple {
+class TESRegionGrassObject;
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct Node {void* object;Node* next;Node(void* value):object(value),next(0){}};
 struct TESRegionGrassObjectList {void* field0;Node head;int field18;unsigned int count;void TESRegionGrassObjectList_AddTailSimple(void*);};

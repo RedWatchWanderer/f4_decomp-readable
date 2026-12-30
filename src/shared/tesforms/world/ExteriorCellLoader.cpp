@@ -617,7 +617,7 @@ struct Sub {
     int32_t unk14;
 };
 
-extern "C" bool CellLoaderTask_GetDescription(CellLoaderTask* self, char* buffer, uint32_t size)
+extern "C" bool CellLoaderTask_GetDescription(const CellLoaderTask* self, char* buffer, uint32_t size)
 {
     if (self->CellData_bInterior != 0) {
         void* p = self->CellData_pCell;

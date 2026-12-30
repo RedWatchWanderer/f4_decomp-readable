@@ -167,7 +167,7 @@ struct NiStream {
     NiBinaryStream* m_pkOstr;
 };
 
-void NiTCBFloatKey_SaveToStream(NiStream* owner, Record* records, uint32_t count)
+void NiTCBFloatKey_SaveToStream(NiStream& owner, Record* records, uint32_t count)
 {
     if (count == 0)
         return;
@@ -175,15 +175,15 @@ void NiTCBFloatKey_SaveToStream(NiStream* owner, Record* records, uint32_t count
     uint64_t remaining = count;
     Record* record = records;
     do {
-        NiFloatKey_SaveBinary(owner, record);
+        NiFloatKey_SaveBinary(&owner, record);
 
-        NiBinaryStream* stream = owner->m_pkOstr;
+        NiBinaryStream* stream = owner.m_pkOstr;
         stream->m_uiAbsoluteCurrentPos += stream->append(&record->word08, 4);
 
-        stream = owner->m_pkOstr;
+        stream = owner.m_pkOstr;
         stream->m_uiAbsoluteCurrentPos += stream->append(&record->word0C, 4);
 
-        stream = owner->m_pkOstr;
+        stream = owner.m_pkOstr;
         stream->m_uiAbsoluteCurrentPos += stream->append(&record->word10, 4);
 
         ++record;
@@ -271,12 +271,13 @@ extern "C" void NiTCBFloatKey_Copy(DataBlock7* dest, DataBlock7* src)
 
 // @f4 0x141c52740
 namespace ns_NiTCBFloatKey_DeleteArray {
+class NiAnimationKey;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiTCBFloatKey_DeleteArray(void* apArg1)
+void NiTCBFloatKey_DeleteArray(NiAnimationKey* apArg1)
 {
     if (apArg1 != 0)
     {

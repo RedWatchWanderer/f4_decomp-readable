@@ -19,7 +19,7 @@ struct hclBonePlanesConstraintSet {
     int   m_bonePlanes_capacityAndFlags;
 };
 
-void* hclBonePlanesConstraintSet_ctor(void* self)
+void* hclBonePlanesConstraintSet_ctor(hclBonePlanesConstraintSet* self)
 {
     hclBonePlanesConstraintSet* obj = static_cast<hclBonePlanesConstraintSet*>(self);
     int* tail = &obj->m_bonePlanes_capacityAndFlags;

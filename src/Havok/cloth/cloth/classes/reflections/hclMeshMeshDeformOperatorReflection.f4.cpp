@@ -16,7 +16,7 @@ public:
     virtual ~hclMeshMeshDeformOperator();
 };
 
-void finishLoadedObjecthclMeshMeshDeformOperator(void* a_object, uint32_t a_flag)
+void finishLoadedObjecthclMeshMeshDeformOperator(void* a_object, int a_flag)
 {
     ::new (a_object) hclMeshMeshDeformOperator(a_flag);
 }

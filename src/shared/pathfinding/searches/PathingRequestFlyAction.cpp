@@ -874,10 +874,10 @@ class TESIdleForm;
 struct PathingRequestFlyAction {
     char m_pad_0x0[0x188];
     TESIdleForm* pFormActionFailed;
-    void* QActionFailedIdle();
+    const TESIdleForm* QActionFailedIdle();
 };
 
-void* PathingRequestFlyAction::QActionFailedIdle() { return pFormActionFailed; }
+const TESIdleForm* PathingRequestFlyAction::QActionFailedIdle() { return pFormActionFailed; }
 }   // namespace ns_PathingRequestFlyAction_QActionFailedIdle
 
 // @f4 0x140793c70
@@ -886,10 +886,10 @@ class TESIdleForm;
 struct PathingRequestFlyAction {
     char m_pad_0x0[0x180];
     TESIdleForm* pFormAction;
-    void* QActionIdle();
+    const TESIdleForm* QActionIdle();
 };
 
-void* PathingRequestFlyAction::QActionIdle() { return pFormAction; }
+const TESIdleForm* PathingRequestFlyAction::QActionIdle() { return pFormAction; }
 }   // namespace ns_PathingRequestFlyAction_QActionIdle
 
 // @f4 0x140793c80
@@ -898,10 +898,10 @@ class TESIdleForm;
 struct PathingRequestFlyAction {
     char m_pad_0x0[0x178];
     TESIdleForm* pFormEntry;
-    void* QEntryIdle();
+    const TESIdleForm* QEntryIdle();
 };
 
-void* PathingRequestFlyAction::QEntryIdle() { return pFormEntry; }
+const TESIdleForm* PathingRequestFlyAction::QEntryIdle() { return pFormEntry; }
 }   // namespace ns_PathingRequestFlyAction_QEntryIdle
 
 // @f4 0x140793c90

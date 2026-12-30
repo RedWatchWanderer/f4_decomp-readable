@@ -1996,14 +1996,14 @@ struct DuckingModeManager
     uint32_t CooldownMS;     // 08
     uint32_t DuckingType;        // 0C
     bool CurrentlyDucking;          // 10
-    void Update(int32_t force);
+    void Update(unsigned int force);
 };
 
 void BSReadWriteLock_LockForWrite(BSSpinLock* lock);
 void BSReadWriteLock_UnlockWrite(BSSpinLock* lock);
 void TESAudio_DuckingMgmt_AddRemoveCategoryDucking(uint32_t mode, bool active);
 
-void DuckingModeManager::Update(int32_t force)
+void DuckingModeManager::Update(unsigned int force)
 {
     bool active = force != 0;
     if (active) {

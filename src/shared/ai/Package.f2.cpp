@@ -840,7 +840,7 @@ extern bool TESFormUtils_IsSpellForm(const TESForm *);
 extern bool TESFurniture_CanSleepOn(const TESForm *);
 extern bool TESFurniture_CanSitOn(const TESForm *);
 
-bool TESPackage_FormMatchesPackageObjectType(const TESForm *form, PackageObjectType category) {
+bool TESPackage_FormMatchesPackageObjectType(TESForm* form, PackageObjectType category) {
     bool matches = false;
     if (form && category != None) {
         bool matchesActivator = false;

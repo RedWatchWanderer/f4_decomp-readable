@@ -138,6 +138,8 @@ __int64 BGSSoundTagComponent_GetTagSet(__int64 form)
 
 // @f4 0x140055160
 namespace ns_BGSSoundTagComponent_SetTagSet {
+class BGSSoundTagComponent;
+class BGSSoundTagSet;
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 
 struct BSAutoLock
@@ -194,7 +196,7 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed) throw(
 bool BSTScatterTableKernel_SetAt_BGSSoundTagComponent_BGSSoundTagSet_NoOpPreviousValueFunctor(Table* table, Entry* entries, uint32_t hash, void* const* key, void* const* value, uint8_t* inserted) throw();
 void BSTScatterTableBase_Rehash_BGSSoundTagComponent(Table* table) throw();
 
-void BGSSoundTagComponent_SetTagSet(void* key, void* value)
+void BGSSoundTagComponent_SetTagSet(BGSSoundTagComponent* key, void* value)
 {
     void* newValue = value;
     BSAutoLock guard(&ComponentMapLock);

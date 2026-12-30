@@ -121,12 +121,13 @@ extern "C" void* TESRaceForm_GetFormRace(void* obj)
 
 // @f4 0x140164e70
 namespace ns_TESRaceForm_GetFormRaceEditorID {
+class TESForm;
 extern "C" void* TESRaceForm_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 extern "C" void* str_empty;
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flag);
 
-extern "C" void* TESRaceForm_GetFormRaceEditorID(void* obj)
+extern "C" void* TESRaceForm_GetFormRaceEditorID(TESForm* obj)
 {
     void* p = RTDynamicCast(obj, nullptr, &TESForm_RTTI_Type_Descriptor, &TESRaceForm_RTTI_Type_Descriptor, 0);
     if (p != nullptr) {

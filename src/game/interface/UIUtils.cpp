@@ -465,7 +465,7 @@ struct LabelBuffer {
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(LabelBuffer* text, const char* data, size_t length);
 void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(LabelBuffer* result, const LabelBuffer* source, size_t offset, size_t count);
 
-bool UIUtils_GetButtonHTMLFromUserEvent(const BSFixedStringCS* action, LabelOutput* label, uint32_t fontSize)
+bool UIUtils_GetButtonHTMLFromUserEvent(const BSFixedStringCS& action, LabelOutput* label, uint32_t fontSize)
 {
     if ((UIUtils_ButtonCodeToCharMap_at_8.capacity - UIUtils_ButtonCodeToCharMap_at_8.freeCount) == 0) {
         {
@@ -868,8 +868,8 @@ bool UIUtils_GetButtonHTMLFromUserEvent(const BSFixedStringCS* action, LabelOutp
     }
 
     BSFixedStringCS actionName;
-    BSFixedStringCS_ctor_2(&actionName, action);
-    const char* text = BSFixedStringCS_QString(action);
+    BSFixedStringCS_ctor_2(&actionName, &action);
+    const char* text = BSFixedStringCS_QString(&action);
     LabelBuffer fullName;
     fullName.Initialize();
     const size_t textLength = *text == '\0' ? 0 : strlen(text);
@@ -1215,9 +1215,10 @@ extern "C" void* UIUtils_GetSPECIALActorValueInfoByFormID(uint32_t ecx)
 
 // @f4 0x1412c1500
 namespace ns_UIUtils_GetSPECIALIndex {
+class ActorValueInfo;
 extern void* pSPECIAL_ActorValues[];
 
-int UIUtils_GetSPECIALIndex(void* object)
+int UIUtils_GetSPECIALIndex(const ActorValueInfo* object)
 {
     int result = -1;
     void** array = pSPECIAL_ActorValues;
@@ -1407,9 +1408,10 @@ uint8_t UIUtils_GetRefractionOffset(uint32_t* a, uint32_t* b) {
 
 // @f4 0x1412c1820
 namespace ns_UIUtils_SetScreenGeometry {
+class NiAVObject;
 extern void* UIUtils_pScreenTarget;
 
-void UIUtils_SetScreenGeometry(void* rcx)
+void UIUtils_SetScreenGeometry(NiAVObject* rcx)
 {
     UIUtils_pScreenTarget = rcx;
 }
@@ -1417,6 +1419,8 @@ void UIUtils_SetScreenGeometry(void* rcx)
 
 // @f4 0x1412c1ce0
 namespace ns_UIUtils_ShouldShowModSlot {
+class BGSInventoryItem;
+class BGSKeyword;
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 // Operator() of the two capture objects used below.
@@ -1461,7 +1465,7 @@ struct ModSlotCaptures {
 };
 
 // UIUtils::ShouldShowModSlot  // src: PDB 1.10.155
-bool UIUtils_ShouldShowModSlot(const void* apKeyword, const void* apItem, const void* apStack,
+bool UIUtils_ShouldShowModSlot(const BGSKeyword* apKeyword, const BGSInventoryItem* apItem, const void* apStack,
                    const LooseModArray* arLooseModContainersA)
 {
     bool result = false;

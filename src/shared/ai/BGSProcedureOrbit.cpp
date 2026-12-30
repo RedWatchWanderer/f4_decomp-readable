@@ -206,23 +206,23 @@ void BGSProcessContext_SetNodeFailed(BGSProcessContext* context);
 
 struct BGSProcedureOrbit {
     void BGSProcedureBase_AllocateLocation(BGSProcessContext* context, void* unused, Mover** mover);
-    void BGSProcedureOrbit_InitExecState(BGSProcessContext* context);
+    void BGSProcedureOrbit_InitExecState(BGSProcessContext& context);
 };
 
 // Starts the mover if needed and queues the equipment change.
-void BGSProcedureOrbit::BGSProcedureOrbit_InitExecState(BGSProcessContext* context) {
-    Inner* inner = context->rExecState;
+void BGSProcedureOrbit::BGSProcedureOrbit_InitExecState(BGSProcessContext& context) {
+    Inner* inner = context.rExecState;
     if (inner->mover && inner->mover->IsActive()) {
         return;
     }
-    BGSProcedureBase_AllocateLocation(context, 0, &inner->mover);
+    BGSProcedureBase_AllocateLocation(&context, 0, &inner->mover);
     if (inner->mover && inner->mover->IsActive()) {
-        Actor* actor = context->rParams->rProcessingActor;
+        Actor* actor = context.rParams->rProcessingActor;
         int32_t state = Actor_GetProcessLevel(actor);
         if (state != 2 && state != 3) {
             return;
         }
-        ActorPackage* data = context->rParams->rActorPackage;
+        ActorPackage* data = context.rParams->rActorPackage;
         if (!data->IsQueued()) {
             return;
         }
@@ -231,7 +231,7 @@ void BGSProcedureOrbit::BGSProcedureOrbit_InitExecState(BGSProcessContext* conte
             actor->equipment.ActorState_DoSetMoveMode(index);
         }
     } else {
-        BGSProcessContext_SetNodeFailed(context);
+        BGSProcessContext_SetNodeFailed(&context);
     }
 }
 }   // namespace ns_BGSProcedureOrbit_InitExecState
@@ -915,6 +915,7 @@ extern "C" void BGSProcedureOrbitExecState_RecycleChildren(BGSProcedureOrbitExec
 
 // @f4 0x1406eb080
 namespace ns_BGSProcedureOrbitExecState_SaveGame {
+class CustomActorPackageData;
 // addr: 0x1406eb080
 // src: public symbol name, PC_PDB_2019 0x1406eb080 BGSProcedureOrbitExecState::SaveGame
 
@@ -975,7 +976,7 @@ class PathingRequest;
 class BGSProcedureOrbitExecState
 {
 public:
-    virtual void BGSProcedureOrbitExecState_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, void* __formal);
+    virtual void BGSProcedureOrbitExecState_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, CustomActorPackageData* __formal);
 
     const IAIWorldLocation* pTargetLocation;
     PathingRequest* spPathRequest;
@@ -984,7 +985,7 @@ public:
 };
 
 // Writes the in-flight flag, the target location (if any) and the pathing request flag.
-void BGSProcedureOrbitExecState::BGSProcedureOrbitExecState_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, void* __formal)
+void BGSProcedureOrbitExecState::BGSProcedureOrbitExecState_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, CustomActorPackageData* __formal)
 {
     apSaveGameBuffer->Put(bInitInFlight, sizeof(bool));
     bool bhasTargetLocation = pTargetLocation != 0;

@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 
+class BGSLoadGameBuffer;
 // @f4 0x140f5f440
 class DetectionLevels {
 public:

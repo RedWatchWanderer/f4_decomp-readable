@@ -285,11 +285,11 @@ public:
 void PathingRequest_Read();
 void BSPathingLocation_Read(void*, BSPathingStreamRead*);
 
-void PathingRequestHide_Read(PathingRequestHide* apThis, BSPathingStreamRead* apArg1)
+void PathingRequestHide_Read(PathingRequestHide* apThis, BSPathingStreamRead& apArg1)
 {
 	PathingRequest_Read();
-	BSPathingLocation_Read(&apThis->ThreatLocation, apArg1);
-	apArg1->V1(&apThis->k170);
+	BSPathingLocation_Read(&apThis->ThreatLocation, &apArg1);
+	apArg1.V1(&apThis->k170);
 }
 }   // namespace ns_PathingRequestHide_Read
 

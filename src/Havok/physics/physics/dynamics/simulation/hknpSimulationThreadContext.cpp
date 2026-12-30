@@ -196,6 +196,7 @@ void hknpSimulationThreadContext::hknpSimulationThreadContext_appendCommands(voi
 
 // @f4 0x14176b4f0
 namespace ns_hknpSimulationThreadContext_dispatchCommands {
+class hkPrimaryCommandDispatcher;
 extern "C" void hkBlockStreamBase_Writer_finalize(void* self);
 extern "C" void hknpCommandGrid_dispatchCommands(void* self, void* arg);
 
@@ -297,7 +298,7 @@ struct hknpSimulationThreadContext {
     char listHead[0x18];
     char subobject[0x100];
     hkBlockStreamCommandWriter* m_commandWriter;
-    void shutdownThreadContext(void* tempAllocator, void* heapAllocator);
+    void shutdownThreadContext(hkThreadLocalBlockStreamAllocator* tempAllocator, hkThreadLocalBlockStreamAllocator* heapAllocator);
 };
 
 // Frees a single tracked element through the thread-local allocator.
@@ -308,7 +309,7 @@ static void releaseItem(void* item)
     memory->allocator->deallocate(item, 0x58);
 }
 
-void hknpSimulationThreadContext::shutdownThreadContext(void* tempAllocator, void* heapAllocator)
+void hknpSimulationThreadContext::shutdownThreadContext(hkThreadLocalBlockStreamAllocator* tempAllocator, hkThreadLocalBlockStreamAllocator* heapAllocator)
 {
     delete m_commandWriter;
     m_commandWriter = nullptr;

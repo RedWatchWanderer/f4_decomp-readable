@@ -175,11 +175,11 @@ void NiExtraData_LoadBinary(void* object, void* stream);
 void BSTArray_BSFurnitureMarker_BSTArrayHeapAllocator_SetSize(Object_141cc6980** entries, uint32_t count);
 void NiPoint3_LoadBinary(Object_141cc6980* entry, NiStream* stream);
 
-void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream* stream)
+void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream& stream)
 {
-    NiExtraData_LoadBinary(self, stream);
+    NiExtraData_LoadBinary(self, &stream);
 
-    NiBinaryStream* reader = stream->m_pkIstr;
+    NiBinaryStream* reader = stream.m_pkIstr;
     uint32_t count;
     reader->m_uiAbsoluteCurrentPos += reader->DoRead(&count, 4);
 
@@ -198,13 +198,13 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream* str
 
     uint32_t index = 0;
     while (index < count) {
-        NiPoint3_LoadBinary(&item, stream);
+        NiPoint3_LoadBinary(&item, &stream);
 
-        reader = stream->m_pkIstr;
+        reader = stream.m_pkIstr;
         reader->m_uiAbsoluteCurrentPos += reader->DoRead(&item.unk18, 4);
 
         uint32_t skipped = 0;
-        reader = stream->m_pkIstr;
+        reader = stream.m_pkIstr;
         reader->m_uiAbsoluteCurrentPos += reader->DoRead(&skipped, 4);
 
         Object_141cc6980* dest = &self->MarkersA_pBuffer[index];
@@ -322,19 +322,19 @@ public:
     uint64_t unk20;
     uint32_t markerCount;
 
-    void BSFurnitureMarkerNode_SaveBinary(NiStream* stream);
+    void BSFurnitureMarkerNode_SaveBinary(NiStream& stream);
 };
 
-void BSFurnitureMarkerNode::BSFurnitureMarkerNode_SaveBinary(NiStream* stream)
+void BSFurnitureMarkerNode::BSFurnitureMarkerNode_SaveBinary(NiStream& stream)
 {
-    SaveBinary(*stream);
+    SaveBinary(stream);
     uint32_t count = markerCount;
-    WriteBytes(stream, &count, 4);
+    WriteBytes(&stream, &count, 4);
     for (uint32_t i = 0; i < count; i++) {
         Marker_141cc6b10* marker = &markers[i];
-        NiPoint3_SaveBinary(marker, stream);
-        WriteBytes(stream, &marker->value18, 4);
-        WriteValue(stream, 0);
+        NiPoint3_SaveBinary(marker, &stream);
+        WriteBytes(&stream, &marker->value18, 4);
+        WriteValue(&stream, 0);
     }
 }
 }   // namespace ns_BSFurnitureMarkerNode_SaveBinary

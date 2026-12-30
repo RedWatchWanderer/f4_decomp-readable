@@ -21,7 +21,7 @@ struct __declspec(align(16)) CallFrame
     int nvapiModuleId;
 };
 
-int NvAPI_D3D_ReleaseDirectModeDisplay(int vendorId, void* phDisplay)
+int NvAPI_D3D_ReleaseDirectModeDisplay(unsigned long vendorId, void* phDisplay)
 {
     CallFrame frame;
     frame.nvapiModuleId = 0;

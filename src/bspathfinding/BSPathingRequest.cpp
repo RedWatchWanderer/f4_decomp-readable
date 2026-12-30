@@ -1522,9 +1522,9 @@ struct BSPathingStart {
     uint32_t Tangent;
 };
 
-BSPathingStart* BSPathingStart_ctor_BSPathingRequest(BSPathingStart* self, BSPathingStart* source) {
+BSPathingStart* BSPathingStart_ctor_BSPathingRequest(BSPathingStart* self, const BSPathingStart& source) {
     BSPathingLocation_ctor_2(self);
-    uint32_t val = source->Tangent;
+    uint32_t val = source.Tangent;
     self->Tangent = val;
     return self;
 }

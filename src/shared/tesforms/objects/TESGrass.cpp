@@ -834,7 +834,7 @@ struct TESGrass {
     float Data_fColorRange;
 };
 
-float TESGrass_GetColorRange(TESGrass* self) { return self->Data_fColorRange; }
+float TESGrass_GetColorRange(const TESGrass* self) { return self->Data_fColorRange; }
 }   // namespace ns_TESGrass_GetColorRange
 
 // @f4 0x14031afe0
@@ -895,7 +895,7 @@ struct TESGrass {
     float Data_fHeightRange;
 };
 
-float TESGrass_GetHeightRange(TESGrass* self) { return self->Data_fHeightRange; }
+float TESGrass_GetHeightRange(const TESGrass* self) { return self->Data_fHeightRange; }
 }   // namespace ns_TESGrass_GetHeightRange
 
 // @f4 0x14031b040
@@ -1033,7 +1033,7 @@ struct TESGrass {
     float Data_fPositionRange;
 };
 
-float TESGrass_GetPositionRange(TESGrass* self) { return self->Data_fPositionRange; }
+float TESGrass_GetPositionRange(const TESGrass* self) { return self->Data_fPositionRange; }
 }   // namespace ns_TESGrass_GetPositionRange
 
 // @f4 0x14031b0e0
@@ -1102,7 +1102,7 @@ struct TESGrass {
     float Data_fWavePeriod;
 };
 
-float TESGrass_GetWavePeriod(TESGrass* self) { return self->Data_fWavePeriod; }
+float TESGrass_GetWavePeriod(const TESGrass* self) { return self->Data_fWavePeriod; }
 }   // namespace ns_TESGrass_GetWavePeriod
 
 // @f4 0x14031b120

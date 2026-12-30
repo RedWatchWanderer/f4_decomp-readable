@@ -395,21 +395,21 @@ struct Procedure
     void* m_vtbl;
     char m_data[0x30];
 
-    void BGSProcedureWander_InitExecState(BGSProcessContext* arContext);
+    void BGSProcedureWander_InitExecState(BGSProcessContext& arContext);
 };
 
 extern "C" void* BGSProcedureBase_AllocateLocation(Procedure* self, BGSProcessContext* context, unsigned int index, IAIWorldLocation** location);
 
-void Procedure::BGSProcedureWander_InitExecState(BGSProcessContext* arContext)
+void Procedure::BGSProcedureWander_InitExecState(BGSProcessContext& arContext)
 {
-    ExecState* state = arContext->rExecState;
+    ExecState* state = arContext.rExecState;
     if (!state->m_location || !state->m_location->IsValid())
     {
-        BGSProcedureBase_AllocateLocation(this, arContext, 0, &state->m_location);
-        state->m_flag = GetBoolData((DataBool*)GetPackageData(m_data, 1, arContext->rParams->PackageData));
+        BGSProcedureBase_AllocateLocation(this, &arContext, 0, &state->m_location);
+        state->m_flag = GetBoolData((DataBool*)GetPackageData(m_data, 1, arContext.rParams->PackageData));
     }
     float fallback = fAIWanderDefaultMinDist_uValue_str;
-    DataFloat* dist = (DataFloat*)GetPackageData(m_data, 3, arContext->rParams->PackageData);
+    DataFloat* dist = (DataFloat*)GetPackageData(m_data, 3, arContext.rParams->PackageData);
     state->m_wanderDistance = dist ? dist->m_value : fallback;
 }
 }   // namespace ns_BGSProcedureWander_InitExecState
@@ -2368,10 +2368,10 @@ struct PathingRequestClosePoint
     uint8_t unknown000[0x180];
     uint8_t bPreferredTrisOnly;
     uint8_t NonPreferredTrisOnly;
-    void SetNonPreferredTrisOnly(uint8_t value);
+    void SetNonPreferredTrisOnly(bool value);
 };
 
-void PathingRequestClosePoint::SetNonPreferredTrisOnly(uint8_t value)
+void PathingRequestClosePoint::SetNonPreferredTrisOnly(bool value)
 {
     NonPreferredTrisOnly = value;
     if (value != 0)
@@ -2388,10 +2388,10 @@ struct PathingRequestClosePoint
     uint8_t unknown000[0x180];
     uint8_t bPreferredTrisOnly;
     uint8_t NonPreferredTrisOnly;
-    void SetPreferredTrisOnly(uint8_t value);
+    void SetPreferredTrisOnly(bool value);
 };
 
-void PathingRequestClosePoint::SetPreferredTrisOnly(uint8_t value)
+void PathingRequestClosePoint::SetPreferredTrisOnly(bool value)
 {
     bPreferredTrisOnly = value;
     if (value != 0)
@@ -2404,10 +2404,10 @@ namespace ns_PathingRequestClosePoint_SetStochasticGoalSearch {
 struct PathingRequestClosePoint {
     char m_pad[0x182];
     unsigned char bStochastic;
-    void SetStochasticGoalSearch(unsigned char v);
+    void SetStochasticGoalSearch(bool v);
 };
 
-void PathingRequestClosePoint::SetStochasticGoalSearch(unsigned char v) { bStochastic = v; }
+void PathingRequestClosePoint::SetStochasticGoalSearch(bool v) { bStochastic = v; }
 }   // namespace ns_PathingRequestClosePoint_SetStochasticGoalSearch
 
 // @f4 0x142a61fc0

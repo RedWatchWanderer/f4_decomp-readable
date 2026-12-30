@@ -11,6 +11,7 @@
 
 // @f4 0x141c69ee0
 namespace ns_NiPSysAgeDeathModifier_CreateClone {
+class NiCloningProcess;
 // NiPSysAgeDeathModifier::CreateClone (vtable slot 26): makes a new modifier on
 // the game heap (memory context 0x3E), copies the base modifier members, then
 // copies the spawn-on-death flag.
@@ -44,7 +45,7 @@ struct ContextSave_NiPSysAgeDeathModifier_CreateClone
 	uint32_t old;
 };
 
-NiObject* NiPSysAgeDeathModifier_CreateClone(NiPSysAgeDeathModifier* self, NiCloningProcess* cloning)
+NiObject* NiPSysAgeDeathModifier_CreateClone(NiPSysAgeDeathModifier* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysAgeDeathModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -59,7 +60,7 @@ NiObject* NiPSysAgeDeathModifier_CreateClone(NiPSysAgeDeathModifier* self, NiClo
 		clone->spawnModifier = 0;
 	} else
 		clone = 0;
-	NiPSysModifier_CopyMembers(self, clone, cloning);
+	NiPSysModifier_CopyMembers(self, clone, &cloning);
 	clone->spawnOnDeath = self->spawnOnDeath;
 	save.Restore();
 	return (NiObject*)clone;
@@ -136,13 +137,13 @@ struct NiPSysAgeDeathModifier
 
 void NiPSysModifier_LoadBinary(NiPSysAgeDeathModifier* self, NiStream* stream);
 
-void NiPSysAgeDeathModifier_LoadBinary(NiPSysAgeDeathModifier* self, NiStream* stream)
+void NiPSysAgeDeathModifier_LoadBinary(NiPSysAgeDeathModifier* self, NiStream& stream)
 {
-	NiPSysModifier_LoadBinary(self, stream);
+	NiPSysModifier_LoadBinary(self, &stream);
 	char value;
-	StreamRead(stream, &value, 1);
+	StreamRead(&stream, &value, 1);
 	self->spawnOnDeath = value != 0;
-	NiStream_ReadLinkID(stream);
+	NiStream_ReadLinkID(&stream);
 	self->order = 0;
 }
 }   // namespace ns_NiPSysAgeDeathModifier_LoadBinary
@@ -408,15 +409,15 @@ struct NiPSysAgeDeathModifier {
     NiObject* m_pkSpawnModifier;   // +0x38
 };
 
-void NiPSysAgeDeathModifier_ProcessClone(NiPSysAgeDeathModifier* self, NiCloningProcess* cloning)
+void NiPSysAgeDeathModifier_ProcessClone(NiPSysAgeDeathModifier* self, NiCloningProcess& cloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, &cloning);
     NiObject* clone = 0;
-    cloning->cloneMap.Lookup((NiObject*)self, clone);
+    cloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysAgeDeathModifier* dest = (NiPSysAgeDeathModifier*)clone;
     if (self->m_pkSpawnModifier) {
         NiObject* fieldClone;
-        bool cloned = cloning->cloneMap.Lookup(self->m_pkSpawnModifier, fieldClone);
+        bool cloned = cloning.cloneMap.Lookup(self->m_pkSpawnModifier, fieldClone);
         dest->m_pkSpawnModifier = cloned ? fieldClone : self->m_pkSpawnModifier;
     }
 }

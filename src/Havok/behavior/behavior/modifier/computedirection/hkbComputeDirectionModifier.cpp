@@ -49,6 +49,7 @@ void* hkbComputeDirectionModifier_ctor(hkbComputeDirectionModifier* apArg1)
 
 // @f4 0x141ece1c0
 namespace ns_hkbComputeDirectionModifier_ctor_2 {
+class hkbComputeDirectionModifier;
 // Stand-in for the Havok object layout (src: PC_PDB_2019 0x141ece1c0).
 // Offsets match hkbComputeDirectionModifier: base data, one modifier byte at
 // +0x50, then the copy-constructed fields from +0x60 onward.
@@ -77,19 +78,19 @@ extern "C" {
     void hkString_memCpy(void* dst, const void* src, int count);
 }
 
-extern "C" hkbComputeDirectionModifier* hkbComputeDirectionModifier_ctor_2(hkbComputeDirectionModifier* self, const hkbComputeDirectionModifier* that)
+extern "C" hkbComputeDirectionModifier* hkbComputeDirectionModifier_ctor_2(hkbComputeDirectionModifier* self, const hkbComputeDirectionModifier& that)
 {
-    hkbNode_ctor(self, that);
+    hkbNode_ctor(self, &that);
     *(char**)self = hkbModifier_vftable;
-    self->m_modifierFlag = that->m_modifierFlag;
+    self->m_modifierFlag = that.m_modifierFlag;
     *(char**)self = hkbComputeDirectionModifier_vftable;
 
-    self->m_pointIn = that->m_pointIn;
+    self->m_pointIn = that.m_pointIn;
     _mm_store_ps((float*)&self->m_pointOut, _mm_load_ps((const float*)&g_vectorfConstants_2_m128_f32_0));
     self->m_groundAngleOut = 0.0f;
     self->m_upAngleOut = 0.0f;
     self->m_computedOutput = 0;
-    hkString_memCpy(&self->m_verticalOffset, &that->m_verticalOffset, 9);
+    hkString_memCpy(&self->m_verticalOffset, &that.m_verticalOffset, 9);
     return self;
 }
 }   // namespace ns_hkbComputeDirectionModifier_ctor_2

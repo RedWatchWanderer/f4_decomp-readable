@@ -312,9 +312,9 @@ struct ReadScope
     }
 };
 
-ExtraData* PassengerInteraction_GetInteractionExtra(TESObjectREFR* reference)
+ExtraData* PassengerInteraction_GetInteractionExtra(const TESObjectREFR& reference)
 {
-    ObjectData* data = reference->spExtraList;
+    ObjectData* data = reference.spExtraList;
     ReadScope scope;
     scope.Enter(&data->extras.lock);
     ExtraData* record = BaseExtraList_GetExtraData(&data->extras, 0xa9);
@@ -433,6 +433,7 @@ uint64_t PassengerInteraction_DetermineSeatKeyword(uint64_t arRider, uint64_t ar
 
 // @f4 0x1409c5950
 namespace ns_PassengerInteraction_SeatIsAvailable {
+class BGSKeyword;
 extern char BSConnectPoint_Parents_TagS;
 
 class TESObjectREFR {
@@ -707,6 +708,7 @@ ActorHandle PassengerInteraction::GetTargetActorHandle() const
 
 // @f4 0x1409c5aa0
 namespace ns_PassengerInteraction_CanBeginInteractionImpl {
+class Actor;
 // src: modding community (BSHandleRefObject: reference count in the low 10 bits at +8, DeleteThis is vtable slot 1)
 class MountHandleRefObject {
 public:
@@ -944,7 +946,7 @@ bool RefrInteraction_GetTargetAsActor(MountInteraction* interaction, MountActorP
 
 // src: RTTI (slot 8 of MountInteraction's vtable); the function's name is not known. True when the interaction has an
 // actor whose flag bit 1 (+0x43C) is set and whose slot 192 (with 0) answers false.
-bool PassengerInteraction_CanBeginInteractionImpl(MountInteraction* interaction, void* unused)
+bool PassengerInteraction_CanBeginInteractionImpl(MountInteraction* interaction, Actor* unused)
 {
     MountActorPointer actor;
     actor.object = 0;
@@ -1089,7 +1091,7 @@ struct PassengerInteraction {
     uint8_t bSynced;
 };
 
-extern "C" bool PassengerInteraction_DesyncImpl(PassengerInteraction* self, void** arg, uint8_t flag)
+extern "C" bool PassengerInteraction_DesyncImpl(PassengerInteraction* self, void** arg, bool flag)
 {
     void* result = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(self->unk10, &result);

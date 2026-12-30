@@ -61,6 +61,7 @@
 
 // @f4 0x140099e90
 namespace ns_ExtraDataList_GetWater {
+class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
 void* ExtraDataList_GetWater(void* a)
 {
@@ -72,6 +73,7 @@ void* ExtraDataList_GetWater(void* a)
 
 // @f4 0x14009a080
 namespace ns_ExtraDataList_GetWaterCurrentLinearVelocity {
+class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
 extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void*, uint32_t, uint32_t);
 extern "C" float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
@@ -99,6 +101,7 @@ void ExtraDataList_GetWaterCurrentLinearVelocity(void* self, float* out)
 
 // @f4 0x14009a110
 namespace ns_ExtraDataList_GetWaterCurrentAngularVelocity {
+class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
 extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void*, uint32_t, uint32_t);
 extern "C" float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
@@ -194,6 +197,7 @@ BSCurrent::ActionArray* ExtraDataList::GetWaterCurrentActionArray(bool abCreate,
 
 // @f4 0x14009a2b0
 namespace ns_ExtraDataList_ClearWaterCurrentActionArray {
+class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
 extern "C" void BSCurrent_ActionArray_dtor(void*);
 extern "C" int MemoryManager_Instance_uiinitFence;
@@ -201,7 +205,7 @@ extern "C" char MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void MemoryManager_Deallocate(void*, void*, int);
 
-void ExtraDataList_ClearWaterCurrentActionArray(void* self)
+void ExtraDataList_ClearWaterCurrentActionArray(ExtraDataList* self)
 {
     void* p = ExtraDataList_GetExtraData(self, 0xaa);
     if (!p) return;
@@ -218,6 +222,7 @@ void ExtraDataList_ClearWaterCurrentActionArray(void* self)
 
 // @f4 0x14009a4d0
 namespace ns_ExtraDataList_GetWaterCurrentZoneLinearVelocity {
+class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void*, uint8_t);
 extern "C" float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
 void ExtraDataList_GetWaterCurrentZoneLinearVelocity(void* self, float* out)
@@ -502,9 +507,9 @@ unsigned char ExtraBendableSplineParams_IsDefault(Object2*);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void ExtraDataList_CopyBendableSplineInfo(void* apThis, TESObjectREFR* arSource)
+void ExtraDataList_CopyBendableSplineInfo(ExtraDataList* apThis, const TESObjectREFR& arSource)
 {
-    Object2* result = (Object2*)(ExtraDataList_GetExtraData(arSource->spExtraList, 0xb4));
+    Object2* result = (Object2*)(ExtraDataList_GetExtraData(arSource.spExtraList, 0xb4));
     if (result != 0)
     {
         unsigned char result2 = ExtraBendableSplineParams_IsDefault(result);
@@ -547,6 +552,7 @@ void ExtraDataList_CopyBendableSplineInfo(void* apThis, TESObjectREFR* arSource)
 
 // @f4 0x14009ab80
 namespace ns_ExtraDataList_GetMaterialSwap {
+class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t tag);
 void* ExtraDataList_GetMaterialSwap(void* a)
 {
@@ -721,6 +727,7 @@ void ExtraDataList::SetDirectAtTarget(uint32_t* id)
 
 // @f4 0x14009aec0
 namespace ns_ExtraDataList_GetDirectAtTarget {
+class ExtraDataList;
 extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern int32_t BSUntypedPointerHandle_21_5_hNull; }
 void ExtraDataList_GetDirectAtTarget(void* unused, int32_t* out)
 {
@@ -731,6 +738,7 @@ void ExtraDataList_GetDirectAtTarget(void* unused, int32_t* out)
 
 // @f4 0x14009af00
 namespace ns_ExtraDataList_GetProjectedDecalWidthScale {
+class ExtraDataList;
 extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_3f800000; }
 float ExtraDataList_GetProjectedDecalWidthScale(void* unused)
 {
@@ -741,6 +749,7 @@ float ExtraDataList_GetProjectedDecalWidthScale(void* unused)
 
 // @f4 0x14009af30
 namespace ns_ExtraDataList_GetProjectedDecalHeightScale {
+class ExtraDataList;
 extern "C" { void* ExtraDataList_GetExtraData(void* a, uint8_t id); extern float real_3f800000; }
 float ExtraDataList_GetProjectedDecalHeightScale(void* unused)
 {
@@ -942,11 +951,12 @@ bool CopyObjectDataToOutputs(void* object, void* firstOutput, void* secondOutput
 
 // @f4 0x14009b470
 namespace ns_ExtraDataList_SetSavedActiveButReleasedSubgraphHandles {
+class ExtraDataList;
 extern "C" {
     void* ExtraDataList_GetExtraData(void* a, uint8_t id);
     void ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedActiveButReleasedSubgraphHandles(void* a, void* b);
 }
-void ExtraDataList_SetSavedActiveButReleasedSubgraphHandles(void* unused, void* out)
+void ExtraDataList_SetSavedActiveButReleasedSubgraphHandles(ExtraDataList* unused, void* out)
 {
     void* p = ExtraDataList_GetExtraData(unused, 0xd1);
     if (p) ExtraObjectSavedUnrecoverableSubgraphs_StoreSavedActiveButReleasedSubgraphHandles(p, out);
@@ -1112,6 +1122,7 @@ bool ExtraDataList::QAttractionKeywordIgnored(const BGSKeyword* apKeyword) const
 
 // @f4 0x14009b5d0
 namespace ns_ExtraDataList_AddIgnoredAttractionKeyword {
+class ExtraDataList;
 struct BGSKeyword {};
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -1124,7 +1135,7 @@ extern void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign
 extern void* ExtraIgnoredAttractKeywords_ctor(void* aMemory);
 extern void AddUnique_BGSKeyword_BSTArrayHeapAllocator_ExtraDataList(void* aArray, void* aKeyword);
 
-void ExtraDataList_AddIgnoredAttractionKeyword(void* self, const BGSKeyword* apKeyword) // src: PDB 1.10.155
+void ExtraDataList_AddIgnoredAttractionKeyword(ExtraDataList* self, const BGSKeyword* apKeyword) // src: PDB 1.10.155
 {
     if (apKeyword == nullptr) return;
     void* extraData = ExtraDataList_GetExtraData(self, 0xC8);
@@ -1160,6 +1171,7 @@ bool RemoveIgnoredAttractKeywordsExtraData(ExtraDataList* list)
 
 // @f4 0x14009b710
 namespace ns_ExtraDataList_GetInteriorLODWorldSpace {
+class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 void* ExtraDataList_GetInteriorLODWorldSpace(void* unused)
 {
@@ -1267,8 +1279,9 @@ void GetExtraDataVector(const void* object, void* output)
 
 // @f4 0x14009b890
 namespace ns_ExtraDataList_SetInteriorLODWorldSpaceOffset {
+class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
-void ExtraDataList_SetInteriorLODWorldSpaceOffset(void* unused, uint32_t* src)
+void ExtraDataList_SetInteriorLODWorldSpaceOffset(ExtraDataList* unused, uint32_t* src)
 {
     void* p = ExtraDataList_GetExtraData(unused, 0xca);
     if (p) {
@@ -1281,6 +1294,7 @@ void ExtraDataList_SetInteriorLODWorldSpaceOffset(void* unused, uint32_t* src)
 
 // @f4 0x14009b8d0
 namespace ns_ExtraDataList_IsUsingAnimPreloadData {
+class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t id);
 bool ExtraDataList_IsUsingAnimPreloadData(void* unused)
 {
@@ -1312,6 +1326,7 @@ bool TryGetFlagFromExtraData17(void* owner, bool* flag)
 
 // @f4 0x14009b940
 namespace ns_ExtraDataList_GetProtectedOverridden {
+class ExtraDataList;
 // src: reasoned name unknown; kept as the placeholder.
 struct Entry {
     uint8_t unk00[0x19];
@@ -1321,7 +1336,7 @@ struct Entry {
 Entry* ExtraDataList_GetExtraData(void* owner, uint8_t kind);
 
 // Looks up entry kind 0x17; reports whether its state byte is set and, if so, whether it equals 1.
-bool ExtraDataList_GetProtectedOverridden(void* owner, bool* isOne)
+bool ExtraDataList_GetProtectedOverridden(ExtraDataList* owner, bool* isOne)
 {
     Entry* entry = ExtraDataList_GetExtraData(owner, 0x17);
     uint64_t wide = entry ? entry->unk19 : 0;
@@ -1438,6 +1453,7 @@ extern "C" void ExtraDataList_OverrideProtected(ExtraDataList* self, bool flag) 
 
 // @f4 0x14009bae0
 namespace ns_ExtraDataList_GetExtraInvestedGold {
+class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
 
 uint64_t ExtraDataList_GetExtraInvestedGold(void* a)
@@ -1494,7 +1510,7 @@ inline void* AllocateExtra(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-void ExtraDataList_AddExtraInvestedGold(ExtraDataList* extras, int32_t amount)
+void ExtraDataList_AddExtraInvestedGold(ExtraDataList* extras, unsigned int amount)
 {
     if (amount)
     {
@@ -1544,14 +1560,14 @@ class ExtraDataList
 public:
     bool ExtraDataList_HasExtra(uint8_t type);
     void ExtraDataList_AddExtra(Node_ExtraFurnitureEntryData_ctor* node);
-    void ExtraDataList_CreateFurnitureEntryData_QueuedFile(void* name, QueuedFile* source);
+    void ExtraDataList_CreateFurnitureEntryData_QueuedFile(void* name, QueuedFile& source);
 };
 
-void ExtraDataList::ExtraDataList_CreateFurnitureEntryData_QueuedFile(void* name, QueuedFile* source)
+void ExtraDataList::ExtraDataList_CreateFurnitureEntryData_QueuedFile(void* name, QueuedFile& source)
 {
     if (!ExtraDataList_HasExtra(0xd4))
     {
-        Node_ExtraFurnitureEntryData_ctor* node = new Node_ExtraFurnitureEntryData_ctor(source->type, name, source);
+        Node_ExtraFurnitureEntryData_ctor* node = new Node_ExtraFurnitureEntryData_ctor(source.type, name, &source);
         ExtraDataList_AddExtra(node);
     }
 }
@@ -1559,6 +1575,7 @@ void ExtraDataList::ExtraDataList_CreateFurnitureEntryData_QueuedFile(void* name
 
 // @f4 0x14009bc50
 namespace ns_ExtraDataList_CreateFurnitureEntryData_IO_TASK_PRIORITY {
+class ExtraDataList;
 // The global memory manager instance.  src: reasoned name
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 // Its one-time-init state.  src: reasoned name
@@ -1578,7 +1595,7 @@ extern "C" void ExtraDataList_AddExtra(void* aTarget, void* aValue);
 
 // Creates the 0x20-byte object unless the target already has one.
 // src: reasoned name
-void ExtraDataList_CreateFurnitureEntryData_IO_TASK_PRIORITY(void* aTarget, void* arRefrC, unsigned int aePriority)
+void ExtraDataList_CreateFurnitureEntryData_IO_TASK_PRIORITY(ExtraDataList* aTarget, void* arRefrC, unsigned int aePriority)
 {
     if (ExtraDataList_HasExtra(aTarget, 0xD4))
         return;
@@ -1697,6 +1714,7 @@ void ExtraDataList::SetOverrideVoiceType(VoiceType* voiceType)
 
 // @f4 0x14009be00
 namespace ns_ExtraDataList_GetOverrideVoiceType {
+class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
 
 void* ExtraDataList_GetOverrideVoiceType(void* a)
@@ -1710,6 +1728,7 @@ void* ExtraDataList_GetOverrideVoiceType(void* a)
 
 // @f4 0x14009be30
 namespace ns_ExtraDataList_GetBoneScaleMap {
+class ExtraDataList;
 extern "C" void* ExtraDataList_GetExtraData(void* a, uint8_t type);
 
 void* ExtraDataList_GetBoneScaleMap(void* a)
@@ -8519,11 +8538,11 @@ struct FACTION_RANK
 	void* pFaction;       // 00
 	unsigned char cRank;  // 08
 
-	FACTION_RANK* FACTION_RANK_ctor(void* a_pointer, unsigned char a_byte);
+	FACTION_RANK* FACTION_RANK_ctor(TESFaction* a_pointer, char a_byte);
 };
 
 // Sets both and returns the object.
-FACTION_RANK* FACTION_RANK::FACTION_RANK_ctor(void* a_pointer, unsigned char a_byte)
+FACTION_RANK* FACTION_RANK::FACTION_RANK_ctor(TESFaction* a_pointer, char a_byte)
 {
 	pFaction = a_pointer;
 	cRank = a_byte;
@@ -8533,8 +8552,9 @@ FACTION_RANK* FACTION_RANK::FACTION_RANK_ctor(void* a_pointer, unsigned char a_b
 
 // @f4 0x1400aa3f0
 namespace ns_FILE_POS_ROT_ctor {
+struct FILE_POS_ROT;
 // Returns the object it is given unchanged.
-void* FILE_POS_ROT_ctor(void* object)
+void* FILE_POS_ROT_ctor(FILE_POS_ROT* object)
 {
     return object;
 }
@@ -8656,6 +8676,7 @@ uint8_t* InitializeValueAt0AndDwordAt8(uint8_t* fields, uint64_t value, const ui
 
 // @f4 0x1400aa4a0
 namespace ns_LinkedRefFinder_ctor {
+class BGSKeyword;
 extern "C" char LinkedRefFinder_vftable;
 
 struct LinkedRefFinder {
@@ -8663,10 +8684,10 @@ struct LinkedRefFinder {
     void* pRef;
     void* pKeyword;
 
-    LinkedRefFinder* LinkedRefFinder_ctor(void* p);
+    LinkedRefFinder* LinkedRefFinder_ctor(BGSKeyword* p);
 };
 
-LinkedRefFinder* LinkedRefFinder::LinkedRefFinder_ctor(void* p)
+LinkedRefFinder* LinkedRefFinder::LinkedRefFinder_ctor(BGSKeyword* p)
 {
     vtable = &LinkedRefFinder_vftable;
     pRef = 0;
@@ -8682,9 +8703,9 @@ struct NAVMESH_PORTAL {
   uint16_t iTriIndex;
 };
 
-NAVMESH_PORTAL *NAVMESH_PORTAL_ctor(NAVMESH_PORTAL *destination, const NAVMESH_PORTAL *source) {
-  destination->pNavMesh = source->pNavMesh;
-  destination->iTriIndex = source->iTriIndex;
+NAVMESH_PORTAL *NAVMESH_PORTAL_ctor(NAVMESH_PORTAL *destination, const NAVMESH_PORTAL& source) {
+  destination->pNavMesh = source.pNavMesh;
+  destination->iTriIndex = source.iTriIndex;
   return destination;
 }
 }   // namespace ns_NAVMESH_PORTAL_ctor_NAVMESH_PORTAL

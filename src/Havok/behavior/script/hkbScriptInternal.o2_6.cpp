@@ -1156,7 +1156,7 @@ void hkbInternal_hks_netTransport_dtor(netTransport* self)
 namespace ns_hkbInternal_hks_netTransport_testBufferOverFlow {
 extern uint64_t hkbInternal_hks_Debugger_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
 
-void hkbInternal_hks_netTransport_testBufferOverFlow(int64_t self,uint64_t reqSize,char copyContents)
+void hkbInternal_hks_netTransport_testBufferOverFlow(int64_t self,uint64_t reqSize,bool copyContents)
 {
   uint64_t allocate;
 
@@ -1562,7 +1562,7 @@ extern unsigned char hkbInternal_hks_netTransportTCPIP_vftable[];
 void hkbInternal_hks_netTransport_ctor(void*, void*, int, unsigned char);
 void hkbInternal_hks_netTransportTCPIP_StartNetworking(void*);
 
-void* hkbInternal_hks_netTransportTCPIP_ctor(netTransportTCPIP* apArg1, void* apArg2, int apArg3, unsigned char apArg4)
+void* hkbInternal_hks_netTransportTCPIP_ctor(netTransportTCPIP* apArg1, void* apArg2, int apArg3, bool apArg4)
 {
     hkbInternal_hks_netTransport_ctor(apArg1, apArg2, apArg3, apArg4);
     apArg1->m38 = apArg3;
@@ -1975,7 +1975,7 @@ struct HksStateSettings {
 void hkbInternal_HksStateSettings_ctor(HksStateSettings* state);
 void hkbInternal_LuaPlus_LuaState_Create_HksStateSettings(HksStateSettings* state, uint8_t flag);
 
-void hkbInternal_LuaPlus_LuaState_Create_hkbScriptInternal(uint8_t flag)
+void hkbInternal_LuaPlus_LuaState_Create_hkbScriptInternal(bool flag)
 {
     HksStateSettings state;
     hkbInternal_HksStateSettings_ctor(&state);
@@ -1996,7 +1996,7 @@ struct HksStateSettings
 void* hkbInternal_hks_newstate(HksStateSettings*, unsigned char);
 void hkbInternal_luaL_openlibs(void*);
 
-void* hkbInternal_LuaPlus_LuaState_Create_HksStateSettings(HksStateSettings* apArg1, unsigned char apArg2)
+void* hkbInternal_LuaPlus_LuaState_Create_HksStateSettings(HksStateSettings* apArg1, bool apArg2)
 {
     apArg1->m_heapAssertionFrequency = 0xffffffff;
     void* result = hkbInternal_hks_newstate(apArg1, apArg2);
@@ -2699,12 +2699,12 @@ struct LuaObject
     int m_object_t; // +0x8
     uint8_t padc[0x4];
     int m10; // +0x10
-    bool AssignBoolean(void* apArg2, unsigned char apArg3);
+    bool AssignBoolean(void* apArg2, bool apArg3);
 };
 
 void hkbInternal_LuaPlus_LuaObject_ChangeState(void*, void*, unsigned char);
 
-bool LuaObject::AssignBoolean(void* apArg2, unsigned char apArg3)
+bool LuaObject::AssignBoolean(void* apArg2, bool apArg3)
 {
     hkbInternal_LuaPlus_LuaObject_ChangeState(this, apArg2, apArg3);
     m_object_t = 1;
@@ -3826,7 +3826,7 @@ struct HksFile
     FILE* file;
 };
 
-int hkbInternal_hksf_fclose(HksFile* object, uint8_t closeFile)
+int hkbInternal_hksf_fclose(HksFile* object, bool closeFile)
 {
     int result = 0;
     if (closeFile)

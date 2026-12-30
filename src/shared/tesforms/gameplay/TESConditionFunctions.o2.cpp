@@ -1663,6 +1663,7 @@ Cls* Cls::BSTArray_EquippedItem_BSScrapArrayAllocator_ctor()
 
 // @f4 0x1404dd010
 namespace ns_FindAliasWithScript_ctor {
+class TESQuest;
 struct FindAliasWithScript;
 struct Object2;
 struct ObjectTypeInfo;
@@ -3192,6 +3193,7 @@ unsigned char PlayerCamera_GetVATSReturnsTo1stPerson(void* self)
 
 // @f4 0x1404de4b0
 namespace ns_TESObjectREFR_IsInWater {
+class TESObjectREFR;
 extern "C" {
     float TESObjectREFR_GetRelevantWaterHeight(void* self);
 }
@@ -3354,10 +3356,10 @@ struct BGSRelationship {
     uint64_t pNPC1;
     uint64_t pNPC2;
     BGSAssociationType* pAssocType;
-    void* QAssociationType();
+    const BGSAssociationType* QAssociationType();
 };
 
-void* BGSRelationship::QAssociationType() {
+const BGSAssociationType* BGSRelationship::QAssociationType() {
     return pAssocType;
 }
 }   // namespace ns_BGSRelationship_QAssociationType
@@ -3374,10 +3376,10 @@ struct BGSAttackData {
     uint64_t unk28;
     uint64_t unk30;
     BGSKeyword* Data_pAttackType;
-    void* QAttackType();
+    BGSKeyword* QAttackType();
 };
 
-void* BGSAttackData::QAttackType() {
+BGSKeyword* BGSAttackData::QAttackType() {
     return Data_pAttackType;
 }
 }   // namespace ns_BGSAttackData_QAttackType
@@ -3864,6 +3866,7 @@ int GetItemCountFunctor::QCount() { return uiCount; }
 
 // @f4 0x1404de840
 namespace ns_TESIdleManager_QCurrentActionData {
+class BGSActionData;
 // The per-thread pointer at .tls offset 0x8a0.  src: reasoned name
 extern "C" __declspec(thread) void* TESIdleManager_pCurrentActionData;
 
@@ -3881,10 +3884,10 @@ class EffectSetting;
 struct PlayerCharacter {
     char m_pad_0x0[0xd18];
     EffectSetting* pCurrentAlchemyEffect;
-    void* QCurrentAlchemyEffect();
+    EffectSetting* QCurrentAlchemyEffect();
 };
 
-void* PlayerCharacter::QCurrentAlchemyEffect() { return pCurrentAlchemyEffect; }
+EffectSetting* PlayerCharacter::QCurrentAlchemyEffect() { return pCurrentAlchemyEffect; }
 }   // namespace ns_PlayerCharacter_QCurrentAlchemyEffect
 
 // @f4 0x1404de870
@@ -4617,10 +4620,10 @@ struct TESCustomPackageData {
     uint64_t pProcedureTree;
     uint64_t spNameMap;
     TESPackage* pTemplateParent;
-    void* QTemplateParent();
+    const TESPackage* QTemplateParent();
 };
 
-void* TESCustomPackageData::QTemplateParent() {
+const TESPackage* TESCustomPackageData::QTemplateParent() {
     return pTemplateParent;
 }
 }   // namespace ns_TESCustomPackageData_QTemplateParent

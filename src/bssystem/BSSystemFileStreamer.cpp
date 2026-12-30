@@ -357,6 +357,7 @@ BSSystemFile::ErrorCode BSSystemFileStreamer::ReadAt(const BSSystemFile* apFile,
 
 // @f4 0x141b48350
 namespace ns_BSSystemFileStreamer_ReadAtAsync_AsyncParams {
+class BSSystemFile;
 // src: PC_PDB_2019 0x141b48350
 
 extern "C" void* BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
@@ -364,7 +365,7 @@ extern "C" bool BSSystemFileStreamer_Streamer_ReadAtAsync(void* streamer, const 
 
 struct Streamer { uint8_t pad[0x275]; volatile uint8_t flag; };
 
-int32_t ReadAtAsync(const void* file, const uint64_t& id, void* buffer, uint64_t size, uint64_t aOffset, uint64_t arParams) {
+int32_t ReadAtAsync(const BSSystemFile* file, const uint64_t& id, void* buffer, uint64_t size, uint64_t aOffset, uint64_t arParams) {
     Streamer* s = (Streamer*)BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
     int32_t result = 6;
     if (s->flag) {
@@ -431,10 +432,11 @@ namespace BSSystemFileStreamer
 
 // @f4 0x141b484d0
 namespace ns_BSSystemFileStreamer_WaitOnSignalCount {
+class BSEventFlag;
 extern "C" void* BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
 extern "C" void BSSystemFileStreamer_Streamer_WaitOnSignalCount(void* self, void* a, uint32_t b, uint8_t c, void* d);
 
-extern "C" void BSSystemFileStreamer_WaitOnSignalCount(void* a, uint32_t b, uint8_t c, void* d)
+extern "C" void BSSystemFileStreamer_WaitOnSignalCount(void* a, uint32_t b, bool c, BSEventFlag* d)
 {
     void* p = BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
     BSSystemFileStreamer_Streamer_WaitOnSignalCount(p, a, b, c, d);
@@ -724,7 +726,7 @@ struct AsyncParams {
     uint8_t unk1c;
 };
 
-extern "C" AsyncParams* BSSystemFileStreamer_AsyncParams_Reset(AsyncParams* self, uint32_t aPriority, uint8_t abCache)
+extern "C" AsyncParams* BSSystemFileStreamer_AsyncParams_Reset(AsyncParams* self, uint32_t aPriority, bool abCache)
 {
     void* p = self->unk00;
     if (p != nullptr) {
@@ -3413,6 +3415,7 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt18(const uintptr_t* node) {
 
 // @f4 0x141b4bb80
 namespace ns_BSSystemFileStreamer_Streamer_GetThreadEventFlag {
+class BSEventFlag;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 // src: reasoned layout: a TLS slot index at +0x26c
@@ -4065,6 +4068,7 @@ void BSSystemFile::ReadAt(unsigned __int64 auiArg1, unsigned __int64 auiArg2, un
 
 // @f4 0x141b4c490
 namespace ns_BSSystemFileStreamer_Streamer_ReadAt {
+class BSSystemFile;
 struct AsyncParams;
 
 struct AsyncParams
@@ -6198,6 +6202,7 @@ bool BSTArray_unsigned_int64_BSTArrayHeapAllocator_SetSize(PointerArray* array, 
 
 // @f4 0x141b4e770
 namespace ns_BSSystemFileStreamer_Streamer_SetThreadEventFlag {
+class BSEventFlag;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(uint32_t dwTlsIndex, void* lpTlsValue);
 
@@ -6206,7 +6211,7 @@ struct Streamer {
     uint32_t tlsIndex;
 };
 
-extern "C" void* BSSystemFileStreamer_Streamer_SetThreadEventFlag(Streamer* self, void* value)
+extern "C" void* BSSystemFileStreamer_Streamer_SetThreadEventFlag(Streamer* self, BSEventFlag* value)
 {
     void* old = TlsGetValue(self->tlsIndex);
     TlsSetValue(self->tlsIndex, value);

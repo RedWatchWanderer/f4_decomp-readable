@@ -164,7 +164,7 @@ extern __declspec(thread) int etMemContextS;
 extern void* BSTSingletonSDMBase_pinstanceS_ScaleformFile;
 void BSResource_EntryDB_ScaleformFile_DBTraits_FlushReleases(void*, int);
 
-void BSScaleformFileOpener_FlushReleases(unsigned char apArg1)
+void BSScaleformFileOpener_FlushReleases(bool apArg1)
 {
     int value = etMemContextS;
     etMemContextS = 0x43;
@@ -1783,7 +1783,7 @@ struct FileData
 
 void BSFixedString_ctor_2(void*, void*, void*);
 
-FileData* ScaleformFile_FileData_ctor(FileData* apArg1, int apArg2, void* apArg3)
+FileData* ScaleformFile_FileData_ctor(FileData* apArg1, unsigned int apArg2, void* apArg3)
 {
     apArg1->m0 = apArg2;
     BSFixedString_ctor_2(&apArg1->m8, apArg3, apArg3);

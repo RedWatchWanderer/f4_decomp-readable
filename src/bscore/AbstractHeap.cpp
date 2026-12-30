@@ -42,7 +42,7 @@ struct AbstractHeap {
     uint8_t bSupportsSwapping;
 };
 
-AbstractHeap* AbstractHeap_ctor(AbstractHeap* self, uint64_t aiSize, uint64_t aiInitialSize, uint64_t apName, uint32_t aiPageSize, uint8_t arga5, uint8_t arga4)
+AbstractHeap* AbstractHeap_ctor(AbstractHeap* self, uint64_t aiSize, uint64_t aiInitialSize, uint64_t apName, uint32_t aiPageSize, bool arga5, bool arga4)
 {
     IMemoryStore_ctor((ConstructedObject*)self);
     self->vtable = &AbstractHeap_vftable;
@@ -219,7 +219,7 @@ struct MemoryStats {
 };
 
 // src: reasoned; fills the heap statistics. Name unknown.
-void AbstractHeap_GetMemoryStats(const AbstractHeap* heap, MemoryStats* stats)
+void AbstractHeap_GetMemoryStats(AbstractHeap* heap, MemoryStats* stats)
 {
     stats->pName = heap->pName;
     stats->used = heap->used;

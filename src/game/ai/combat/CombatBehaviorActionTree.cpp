@@ -2493,9 +2493,10 @@ void* CombatStaticBlackboardMemberArray_ctor_CombatBehaviorEquipContext(void* ar
 
 // @f4 0x1410dd860
 namespace ns_CombatBehaviorEquipContext_ctor_CombatBehaviorActionTree {
+class CombatBehaviorEquipContext;
 void CombatStaticBlackboard_ctor_CombatBehaviorEquipContext(void*);
 
-void* CombatBehaviorEquipContext_ctor_CombatBehaviorActionTree(void* apArg1)
+void* CombatBehaviorEquipContext_ctor_CombatBehaviorActionTree(CombatBehaviorEquipContext* apArg1)
 {
     CombatStaticBlackboard_ctor_CombatBehaviorEquipContext(apArg1);
     *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(apArg1) + 8) = 0;

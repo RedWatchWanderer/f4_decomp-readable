@@ -1541,6 +1541,7 @@ bool MagicItem_GetSkillUsageData()
 
 // @f4 0x140078680
 namespace ns_MagicItem_AddEffect {
+class EffectItem;
 class BSTArrayHeapAllocator {  // src: RTTI
 public:
     void** data;
@@ -1591,10 +1592,10 @@ struct MagicItem {  // src: reasoned
     uint32_t unkB4;
     uint64_t pAVEffectSetting;
 
-    void MagicItem_AddEffect(void* item);  // src: reasoned
+    void MagicItem_AddEffect(EffectItem* item);  // src: reasoned
 };
 
-void MagicItem::MagicItem_AddEffect(void* item) {
+void MagicItem::MagicItem_AddEffect(EffectItem* item) {
     if (!item) {
         return;
     }
@@ -1751,10 +1752,10 @@ public:
     uint32_t listOfEffects_iSize;
 
     // src: named from layout; searches the array for the given object
-    bool MagicItem_HasEffect_EffectSetting(EffectSetting* a2);
+    bool MagicItem_HasEffect_EffectSetting(const EffectSetting* a2);
 };
 
-bool MagicItem::MagicItem_HasEffect_EffectSetting(EffectSetting* self) {
+bool MagicItem::MagicItem_HasEffect_EffectSetting(const EffectSetting* self) {
     bool found = false;
     uint32_t n = listOfEffects_iSize;
     for (uint32_t i = 0; i < n && !found; ++i) {
@@ -3083,6 +3084,7 @@ QueuedHandles* QueuedHandles::BSModelDB_QueuedHandles_ctor()
 
 // @f4 0x14007a000
 namespace ns_QueuedMagicItem_ctor {
+class MagicItem;
 struct QueuedMagicItem;
 struct EffectSetting;
 struct BGSProjectile;
@@ -3131,7 +3133,7 @@ void* TESModelDB_TESQueuedHandles_AddRequest(void*, void*, void*);
 void* BSTArrayBase_ctor(void*);
 void* BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(void*, int, int, unsigned char);
 
-void* QueuedMagicItem_ctor(QueuedMagicItem* apThis, void* apMagicItem, EffectSetting* apAVEffect)
+void* QueuedMagicItem_ctor(QueuedMagicItem* apThis, MagicItem* apMagicItem, EffectSetting* apAVEffect)
 {
     StackObj20 tmp;
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(apThis, 0, 0, 1);
@@ -3167,6 +3169,7 @@ void* QueuedMagicItem_ctor(QueuedMagicItem* apThis, void* apMagicItem, EffectSet
 
 // @f4 0x14007a160
 namespace ns_TESModelDB_TESQueuedHandles_ctor {
+class QueuedFile;
 // TESModelDB::TESQueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2> (primary vtable at +0,
 // BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
 struct TESQueuedHandles {
@@ -3192,7 +3195,7 @@ void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(TESQueuedHandles* coll
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of TESModelDB::TESQueuedHandles (BSQueuedResourceCollection constructor inlined)
-TESQueuedHandles* ConstructTESModelDB_TESQueuedHandles(TESQueuedHandles* handles, void* aePriority, void* apParent)
+TESQueuedHandles* ConstructTESModelDB_TESQueuedHandles(TESQueuedHandles* handles, void* aePriority, QueuedFile* apParent)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, true);
     handles->vtable = BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;
@@ -4529,10 +4532,10 @@ class BGSArtObject;
 struct EffectSetting {
     char m_pad_0x0[0x100];
     BGSArtObject* data_pCastingArt;
-    void* QCastingArt();
+    BGSArtObject* QCastingArt();
 };
 
-void* EffectSetting::QCastingArt() { return data_pCastingArt; }
+BGSArtObject* EffectSetting::QCastingArt() { return data_pCastingArt; }
 }   // namespace ns_EffectSetting_QCastingArt
 
 // @f4 0x14007b500
@@ -4583,6 +4586,7 @@ int LongestDurationFunctor::QDuration() { return result_i; }
 
 // @f4 0x14007b540
 namespace ns_MagicItem_QEffect {
+class EffectItem;
 // MagicItem_QEffect: returns entry a_index of the pointer array whose data is at +0x98.
 // src: reasoned (name unknown)
 struct MagicItem {

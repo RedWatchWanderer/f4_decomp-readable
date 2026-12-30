@@ -28,10 +28,10 @@ struct hkTransformf {
     __m128 unk30;
 };
 
-void hkQsTransformf_setFromTransformNoScale(hkQsTransformf* self, const hkTransformf* source)
+void hkQsTransformf_setFromTransformNoScale(hkQsTransformf* self, const hkTransformf& source)
 {
     hkQuaternionf_set(&self->unk10);
-    self->unk00 = source->unk30;
+    self->unk00 = source.unk30;
     self->unk20 = g_vectorfConstants_3_m128_f32_0;
 }
 }   // namespace ns_hkQsTransformf_setFromTransformNoScale

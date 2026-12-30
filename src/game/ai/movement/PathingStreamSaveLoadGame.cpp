@@ -29,7 +29,7 @@ struct PathingStreamLoadGame {
 };
 
 extern "C" char PathingStreamLoadGame_vftable;
-PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* self, void* v) { self->apLoadGameBuffer = v; self->m_vt = &PathingStreamLoadGame_vftable; return self; }
+PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* self, BGSLoadGameBuffer* v) { self->apLoadGameBuffer = v; self->m_vt = &PathingStreamLoadGame_vftable; return self; }
 }   // namespace ns_PathingStreamLoadGame_ctor
 
 // @f4 0x140f3fa40
@@ -419,7 +419,7 @@ struct PathingStreamSaveGame {
 };
 
 extern "C" char PathingStreamSaveGame_vftable;
-PathingStreamSaveGame* PathingStreamSaveGame_ctor(PathingStreamSaveGame* self, void* v) { self->apSaveGameBuffer = v; self->m_vt = &PathingStreamSaveGame_vftable; return self; }
+PathingStreamSaveGame* PathingStreamSaveGame_ctor(PathingStreamSaveGame* self, BGSSaveGameBuffer* v) { self->apSaveGameBuffer = v; self->m_vt = &PathingStreamSaveGame_vftable; return self; }
 }   // namespace ns_PathingStreamSaveGame_ctor
 
 // @f4 0x140f3fe30
@@ -486,7 +486,7 @@ struct Inner {
     uint32_t size;
 };
 
-extern "C" bool PathingStreamSaveGame_DoWrite_bool(PathingStreamSaveGame* self, uint8_t value)
+extern "C" bool PathingStreamSaveGame_DoWrite_bool(PathingStreamSaveGame* self, bool value)
 {
     Inner* inner = static_cast<Inner*>(self->apSaveGameBuffer);
     uint32_t newSize = inner->size + 1;
@@ -516,7 +516,7 @@ struct Inner {
     uint32_t size;
 };
 
-extern "C" bool PathingStreamSaveGame_DoWrite_char(PathingStreamSaveGame* self, uint8_t value)
+extern "C" bool PathingStreamSaveGame_DoWrite_char(PathingStreamSaveGame* self, char value)
 {
     Inner* inner = static_cast<Inner*>(self->apSaveGameBuffer);
     uint32_t newSize = inner->size + 1;
@@ -573,7 +573,7 @@ struct Inner {
     uint32_t size;
 };
 
-extern "C" bool PathingStreamSaveGame_DoWrite_short(PathingStreamSaveGame* self, uint16_t value)
+extern "C" bool PathingStreamSaveGame_DoWrite_short(PathingStreamSaveGame* self, short value)
 {
     Inner* inner = static_cast<Inner*>(self->apSaveGameBuffer);
     uint32_t newSize = inner->size + 2;
@@ -636,7 +636,7 @@ struct PathingStreamSaveGame {
     BGSSaveGameBuffer* apSaveGameBuffer;
 };
 
-extern "C" bool PathingStreamSaveGame_DoWrite_int(PathingStreamSaveGame* self, uint32_t value)
+extern "C" bool PathingStreamSaveGame_DoWrite_int(PathingStreamSaveGame* self, int value)
 {
     BGSSaveGameBuffer* buf = self->apSaveGameBuffer;
     uint32_t newSize = buf->iBufferPosition + 4;
@@ -693,7 +693,7 @@ struct Buffer {
     uint32_t size;
 };
 
-extern "C" bool PathingStreamSaveGame_DoWrite_int64(Buffer* self, uint64_t value)
+extern "C" bool PathingStreamSaveGame_DoWrite_int64(Buffer* self, __int64 value)
 {
     Buffer* buf = reinterpret_cast<Buffer*>(self->data);
     uint32_t newSize = buf->size + 8;

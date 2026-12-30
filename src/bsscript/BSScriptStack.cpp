@@ -1121,11 +1121,11 @@ struct Stack {
     StackFrame* head;    // 60
 
     void BSScript_Stack_TranslateStackFrame(StackFrame* entry, BSFixedString* name, bool flag);
-    void BSScript_Stack_GetStackTraceFrame(uint32_t index, bool flag, BSFixedString* name);
+    void BSScript_Stack_GetStackTraceFrame(uint32_t index, bool flag, BSFixedString& name);
 };
 
 // Clears the name, then fills it from the entry at the given position in the list.
-void Stack::BSScript_Stack_GetStackTraceFrame(uint32_t index, bool flag, BSFixedString* name)
+void Stack::BSScript_Stack_GetStackTraceFrame(uint32_t index, bool flag, BSFixedString& name)
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x12;
@@ -1134,12 +1134,12 @@ void Stack::BSScript_Stack_GetStackTraceFrame(uint32_t index, bool flag, BSFixed
         BSFixedString_QEmptyString_empty.BSFixedString_ctor_char("");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    name->BSFixedString_operator_assign(BSFixedString_QEmptyString_empty);
+    name.BSFixedString_operator_assign(BSFixedString_QEmptyString_empty);
     if (index < count) {
         uint32_t i = 0;
         for (StackFrame* entry = head; entry; entry = entry->next, ++i) {
             if (i == index) {
-                BSScript_Stack_TranslateStackFrame(entry, name, flag);
+                BSScript_Stack_TranslateStackFrame(entry, &name, flag);
                 break;
             }
         }

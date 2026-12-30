@@ -1166,6 +1166,7 @@ long CaptureTexture(ID3D11Device* pDevice, ID3D11DeviceContext* pContext, ID3D11
 
 // @f4 0x141d48380
 namespace ns_DirectX_Capture {
+struct ID3D11Resource;
 
 enum TexDimension
 {
@@ -1243,7 +1244,7 @@ static size_t ScanlineCount(int format, size_t height)
 }
 
 // DirectX::_Capture  // src: PDB 1.10.155
-extern "C" long DirectX_Capture(ID3D11DeviceContext* pContext, void* pSource, const TexMetadata& metadata, const ScratchImage& result)
+extern "C" long DirectX_Capture(ID3D11DeviceContext* pContext, ID3D11Resource* pSource, const TexMetadata& metadata, const ScratchImage& result)
 {
     if (!pContext || !pSource || !result.memory)
         return (long)0x80004003;

@@ -642,10 +642,10 @@ struct ZLibFileImpl
     uint8_t unk70[0x107c - 0x70];
     uint8_t input[0x1000];
 
-    uint32_t Scaleform_GFx_ZLibFileImpl_InflateFromStream(uint8_t* buffer, uint32_t size);
+    uint32_t Scaleform_GFx_ZLibFileImpl_InflateFromStream(uint8_t* buffer, int size);
 };
 
-uint32_t ZLibFileImpl::Scaleform_GFx_ZLibFileImpl_InflateFromStream(uint8_t* buffer, uint32_t size)
+uint32_t ZLibFileImpl::Scaleform_GFx_ZLibFileImpl_InflateFromStream(uint8_t* buffer, int size)
 {
     if (ErrorCode)
         return 0;
@@ -875,7 +875,7 @@ struct ZLibFile {
 
 extern "C" void Scaleform_GFx_ZLibFileImpl_SetPosition(ZLibFileImpl* inner, int32_t value);
 
-int32_t Scaleform_GFx_ZLibFile_Seek(ZLibFile* object, int32_t value, uint32_t mode)
+int32_t Scaleform_GFx_ZLibFile_Seek(ZLibFile* object, int32_t value, int mode)
 {
     ZLibFileImpl* inner = object->pImpl;
     if (inner == 0)
@@ -978,7 +978,7 @@ struct Dispatcher {
 
 extern Dispatcher* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_GFx_ZLibAllocFunc(void* target, int factor, int count)
+void Scaleform_GFx_ZLibAllocFunc(void* target, unsigned int factor, unsigned int count)
 {
     Scaleform_Memory_pGlobalHeap->dispatch(target, count * factor, 0);
 }

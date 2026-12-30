@@ -51,7 +51,7 @@ struct NiPSysVortexFieldModifier
 	uint32_t pad5C;
 };
 
-NiObject* NiPSysVortexFieldModifier_CreateClone(NiPSysVortexFieldModifier* self, NiCloningProcess* cloning)
+NiObject* NiPSysVortexFieldModifier_CreateClone(NiPSysVortexFieldModifier* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysVortexFieldModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -67,7 +67,7 @@ NiObject* NiPSysVortexFieldModifier_CreateClone(NiPSysVortexFieldModifier* self,
 		clone->direction.z = NiPoint3_ZERO.z;
 	} else
 		clone = 0;
-	NiPSysFieldModifier_CopyMembers(self, clone, cloning);
+	NiPSysFieldModifier_CopyMembers(self, clone, &cloning);
 	clone->direction = self->direction;
 	save.Restore();
 	return (NiObject*)clone;
@@ -89,6 +89,7 @@ extern "C" void NiPSysVortexFieldModifier_CopyMembers(void* self, void* other)
 
 // @f4 0x141c7bc40
 namespace ns_NiPSysVortexFieldModifier_LoadBinary {
+class NiStream;
 // NiPSysVortexFieldModifier::LoadBinary (vtable slot 27): loads the base
 // field-modifier data, then the vortex direction.
 
@@ -102,10 +103,10 @@ struct NiPSysVortexFieldModifier
 void NiPSysFieldModifier_LoadBinary(NiPSysVortexFieldModifier* self, NiStream* stream);
 void NiPoint3_LoadBinary(NiPoint3* point, NiStream* stream);
 
-void NiPSysVortexFieldModifier_LoadBinary(NiPSysVortexFieldModifier* self, NiStream* stream)
+void NiPSysVortexFieldModifier_LoadBinary(NiPSysVortexFieldModifier* self, NiStream& stream)
 {
-	NiPSysFieldModifier_LoadBinary(self, stream);
-	NiPoint3_LoadBinary(&self->direction, stream);
+	NiPSysFieldModifier_LoadBinary(self, &stream);
+	NiPoint3_LoadBinary(&self->direction, &stream);
 }
 }   // namespace ns_NiPSysVortexFieldModifier_LoadBinary
 
@@ -155,15 +156,16 @@ void Owner::NiPSysVortexFieldModifier_SaveBinary(Arg* arg)
 
 // @f4 0x141c7be10
 namespace ns_NiPSysVortexFieldModifier_ctor_char {
+class NiAVObject;
 struct NiPoint3 { float x, y, z; };
 void* NiPSysFieldModifier_ctor_char(void* self, void* a, void* b, void* c, float d, bool e, float f);
 struct NiPSysVortexFieldModifier {
     virtual ~NiPSysVortexFieldModifier() {}
     char pad[0x48];
     NiPoint3 direction;
-    NiPSysVortexFieldModifier* NiPSysVortexFieldModifier_ctor_char(void* a, void* b, void* c, float d, bool e, float f, const NiPoint3& dir);
+    NiPSysVortexFieldModifier* NiPSysVortexFieldModifier_ctor_char(void* a, NiAVObject* b, void* c, float d, bool e, float f, const NiPoint3& dir);
 };
-NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::NiPSysVortexFieldModifier_ctor_char(void* a, void* b, void* c, float d, bool e, float f, const NiPoint3& dir) {
+NiPSysVortexFieldModifier* NiPSysVortexFieldModifier::NiPSysVortexFieldModifier_ctor_char(void* a, NiAVObject* b, void* c, float d, bool e, float f, const NiPoint3& dir) {
     NiPSysFieldModifier_ctor_char(this, a, b, c, d, e, f);
     this->NiPSysVortexFieldModifier::~NiPSysVortexFieldModifier();
     direction = dir;
@@ -229,15 +231,15 @@ struct NiPSysVortexFieldModifier {
     NiObject* fieldObj; // +0x30
 };
 
-void NiPSysVortexFieldModifier_ProcessClone(NiPSysVortexFieldModifier* self, NiCloningProcess* cloning)
+void NiPSysVortexFieldModifier_ProcessClone(NiPSysVortexFieldModifier* self, NiCloningProcess& cloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, &cloning);
     NiObject* clone = 0;
-    cloning->cloneMap.Lookup((NiObject*)self, clone);
+    cloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysVortexFieldModifier* dest = (NiPSysVortexFieldModifier*)clone;
     if (self->fieldObj) {
         NiObject* fieldClone;
-        bool cloned = cloning->cloneMap.Lookup(self->fieldObj, fieldClone);
+        bool cloned = cloning.cloneMap.Lookup(self->fieldObj, fieldClone);
         dest->fieldObj = cloned ? fieldClone : self->fieldObj;
     }
 }

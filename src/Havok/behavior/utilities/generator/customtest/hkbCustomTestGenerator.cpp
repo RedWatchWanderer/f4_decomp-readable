@@ -312,16 +312,16 @@ struct hkbBoneWeightArray
 };
 
 
-void hkbCustomTestGenerator_collectBindables(hkbCustomTestGenerator* apArg1, hkbBindableCollector* apArg2)
+void hkbCustomTestGenerator_collectBindables(hkbCustomTestGenerator* apArg1, hkbBindableCollector& apArg2)
 {
-    apArg2->collectBindable(apArg1);
+    apArg2.collectBindable(apArg1);
     if (apArg1->m_boneIndexArray != 0)
     {
-        apArg1->m_boneIndexArray->collectBindables(apArg2);
+        apArg1->m_boneIndexArray->collectBindables(&apArg2);
     }
     if (apArg1->m_boneWeightArray != 0)
     {
-        apArg1->m_boneWeightArray->collectBindables(apArg2);
+        apArg1->m_boneWeightArray->collectBindables(&apArg2);
     }
 }
 }   // namespace ns_hkbCustomTestGenerator_collectBindables

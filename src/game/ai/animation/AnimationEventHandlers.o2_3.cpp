@@ -4378,7 +4378,7 @@ struct InstanceData
     void* pEquipSound;
 };
 
-extern "C" void* TESObjectWEAP_GetEquipSound(TESObjectWEAP* self, InstanceData* param)
+extern "C" void* TESObjectWEAP_GetEquipSound(const TESObjectWEAP* self, InstanceData* param)
 {
     if (param != nullptr)
     {
@@ -4404,7 +4404,7 @@ struct InstanceData
     void* pFastEquipSound;
 };
 
-extern "C" void* TESObjectWEAP_GetFastEquipSound(TESObjectWEAP* self, InstanceData* param)
+extern "C" void* TESObjectWEAP_GetFastEquipSound(const TESObjectWEAP* self, InstanceData* param)
 {
     if (param != nullptr)
     {

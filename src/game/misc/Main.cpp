@@ -2080,6 +2080,7 @@ void* MainCullingCamera_GetCamera() { return ((Obj*)Main_spWorldRoot)->m_v; }
 
 // @f4 0x140d4d180
 namespace ns_ScreenSplatter_GetCamera {
+class NiCamera;
 extern void* ScreenSplatter_spCamera;
 
 void* ScreenSplatter_GetCamera()
@@ -2122,10 +2123,10 @@ class BSCullingProcess;
 struct BSSceneGraph {
     char m_pad_0x0[0x150];
     BSCullingProcess* pCuller;
-    void* GetCullingProcess();
+    BSCullingProcess* GetCullingProcess();
 };
 
-void* BSSceneGraph::GetCullingProcess() { return pCuller; }
+BSCullingProcess* BSSceneGraph::GetCullingProcess() { return pCuller; }
 }   // namespace ns_BSSceneGraph_GetCullingProcess
 
 // @f4 0x140d4d1c0
@@ -8170,6 +8171,7 @@ int PlayerSleepWaitMovementControllerAdapter::ProcessEvent(Message* msg)
 
 // @f4 0x140d51b90
 namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESSleepStartEvent {
+class PlayerSleepWaitMovementControllerAdapter;
 extern "C" const unsigned char PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable[];
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
@@ -8177,7 +8179,7 @@ void ProcessLists_ForEachMovementController(unsigned __int64 instance, const uns
 void IMovementControllerNPCFunctor_dtor(const unsigned char** functor);  // IMovementControllerNPCFunctor::~IMovementControllerNPCFunctor  // src: PDB 1.10.155
 
 // PlayerSleepWaitMovementControllerAdapter::ProcessEvent  // src: PDB 1.10.155
-__int64 PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESSleepStartEvent(void* self, void* event, void* source)
+__int64 PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESSleepStartEvent(PlayerSleepWaitMovementControllerAdapter* self, void* event, void* source)
 {
     const unsigned char* functor = PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;
     ProcessLists_ForEachMovementController(BSTSingletonSDMBase_pinstanceS_ProcessLists, &functor);
@@ -8227,6 +8229,7 @@ int32_t PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESSleepStopEvent(
 
 // @f4 0x140d51c30
 namespace ns_PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESWaitStartEvent {
+class PlayerSleepWaitMovementControllerAdapter;
 // The movement controller manager pointer.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
@@ -8246,7 +8249,7 @@ struct SwitchToUnloadedSetControllerFunctor {
 
 // Applies the switch-to-unloaded functor and destroys it.
 // src: RTTI (PlayerSleepWaitMovementControllerAdapter, virtual slot 1)
-uint32_t PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESWaitStartEvent(void* self, void* pArg1, void* pArg2)
+uint32_t PlayerSleepWaitMovementControllerAdapter_ProcessEvent_TESWaitStartEvent(PlayerSleepWaitMovementControllerAdapter* self, void* pArg1, void* pArg2)
 {
     SwitchToUnloadedSetControllerFunctor functor;
     functor.m_pVTable = PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;
@@ -9121,7 +9124,7 @@ public:
     };
 };
 
-void PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet(void* unused)
+void PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet(PlayerSleepWaitMovementControllerAdapter* unused)
 {
     IdArray* array = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSetControllerFunctor functor;
@@ -9136,6 +9139,7 @@ void PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet(void* unused)
 
 // @f4 0x140d53540
 namespace ns_PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSet {
+class PlayerSleepWaitMovementControllerAdapter;
 extern const void* const PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable[];
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
@@ -9146,7 +9150,7 @@ struct Functor {
 void ProcessLists_ForEachMovementController(void* state, Functor* functor);
 void IMovementControllerNPCFunctor_dtor(Functor* functor);
 
-void PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSet(void* unused)
+void PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSet(PlayerSleepWaitMovementControllerAdapter* unused)
 {
     Functor functor;
     functor.vtable = PlayerSleepWaitMovementControllerAdapter_SwitchToUnloadedSetControllerFunctor_vftable;

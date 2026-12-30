@@ -841,7 +841,7 @@ struct Cls {
     void* unk00;
 };
 
-extern "C" int BSTextureDB_WaitFor(Cls* self, uint8_t flag)
+extern "C" int BSTextureDB_WaitFor(Cls* self, bool flag)
 {
     void* rbx = self->unk00;
     void* rsi = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
@@ -1089,7 +1089,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases_bool(void*, uint32_t);
 
-void BSTextureDB_PurgeUnusedTextures(uint8_t value)
+void BSTextureDB_PurgeUnusedTextures(bool value)
 {
     BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases_bool(BSTSingletonSDMBase_pinstanceS_BSTextureDB, value);
 }
@@ -1102,7 +1102,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
 void BSResource_EntryBucketQueue_Process_lambda_592d2cd0(void* target, char** source);
 
-void BSTextureDB_CacheClear(uint8_t flag)
+void BSTextureDB_CacheClear(bool flag)
 {
     uint8_t saved = BSTextureDB_bForceRelease;
     BSTextureDB_bForceRelease = flag;
@@ -1241,6 +1241,7 @@ void BSTextureDB_GetTextureFromHandle(uint8_t* arspTexture, uint8_t* arHandle)
 
 // @f4 0x141c97a50
 namespace ns_BSTextureDB_QueuedHandles_ctor {
+class QueuedFile;
 // BSTextureDB::QueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2> (primary vtable at +0,
 // BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
 struct QueuedHandles {
@@ -1266,7 +1267,7 @@ void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(QueuedHandles* collect
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSTextureDB::QueuedHandles (BSQueuedResourceCollection constructor inlined)
-QueuedHandles* ConstructBSTextureDB_QueuedHandles(QueuedHandles* handles, void* aePriority, void* apParent)
+QueuedHandles* ConstructBSTextureDB_QueuedHandles(QueuedHandles* handles, void* aePriority, QueuedFile* apParent)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, false);
     handles->vtable = BSQueuedResourceCollection_vftable_BSTextureDB_QueuedFile;
@@ -1802,7 +1803,7 @@ struct Locals {
     FixedStringBuffer fixedString;
 };
 
-int BSTextureDB_StreamerRequest_char(void* handle, const char* path, unsigned char flag, uint32_t auiMinLOD, uint32_t auiPriority, unsigned char lastFlag)
+int BSTextureDB_StreamerRequest_char(void* handle, const char* path, bool flag, uint32_t auiMinLOD, uint32_t auiPriority, bool lastFlag)
 {
     Locals locals;
     BSTextureStreamer_TextureDescHeader_ctor_ushort(&locals.desc, 0, flag, auiMinLOD);

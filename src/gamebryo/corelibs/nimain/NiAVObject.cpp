@@ -386,21 +386,21 @@ void __fastcall NiPoint3_SaveBinary(NiPoint3 *point, NiStream *stream);
 void __fastcall NiMatrix3_SaveBinary(NiMatrix3 *matrix, NiStream *stream);
 
 // NiAVObject::SaveBinary // src: PDB 1.10.155
-void __fastcall NiAVObject_SaveBinary(NiAVObject *thisObj, NiStream *stream)
+void __fastcall NiAVObject_SaveBinary(NiAVObject *thisObj, NiStream& stream)
 {
-    NiObjectNET_SaveBinary(thisObj, stream);
+    NiObjectNET_SaveBinary(thisObj, &stream);
 
     uint32_t uflags = (uint32_t)thisObj->m_uFlags;
-    NiBinaryStream *ostr = stream->m_pkOstr;
+    NiBinaryStream *ostr = stream.m_pkOstr;
     ostr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)ostr->vtbl)[0x30 / 8])(ostr, &uflags, 4u);
 
-    NiPoint3_SaveBinary(&thisObj->m_kLocal.m_Translate, stream);
-    NiMatrix3_SaveBinary(&thisObj->m_kLocal.m_Rotate, stream);
+    NiPoint3_SaveBinary(&thisObj->m_kLocal.m_Translate, &stream);
+    NiMatrix3_SaveBinary(&thisObj->m_kLocal.m_Rotate, &stream);
 
-    ostr = stream->m_pkOstr;
+    ostr = stream.m_pkOstr;
     ostr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream *, const void *, uint32_t))((void **)ostr->vtbl)[0x30 / 8])(ostr, &thisObj->m_kLocal.m_fScale, 4u);
 
-    ((void (*)(NiStream *, void *))((void **)stream->vtbl)[0x58 / 8])(stream, thisObj->m_spCollisionObject);
+    ((void (*)(NiStream *, void *))((void **)stream.vtbl)[0x58 / 8])(&stream, thisObj->m_spCollisionObject);
 }
 }   // namespace ns_NiAVObject_SaveBinary
 
@@ -553,13 +553,13 @@ public:
 class NiAVObject
 {
 public:
-    void NiAVObject_PerformOp(PerformOpFunc* visitor);
+    void NiAVObject_PerformOp(PerformOpFunc& visitor);
 };
 
 // Lets the visitor visit this object.
-void NiAVObject::NiAVObject_PerformOp(PerformOpFunc* visitor)
+void NiAVObject::NiAVObject_PerformOp(PerformOpFunc& visitor)
 {
-    visitor->Visit(this);
+    visitor.Visit(this);
 }
 }   // namespace ns_NiAVObject_PerformOp
 
@@ -600,7 +600,7 @@ struct Object2
 };
 
 
-void NiAVObject_SetAppCulled(NiAVObject* apArg1, unsigned char apArg2)
+void NiAVObject_SetAppCulled(NiAVObject* apArg1, bool apArg2)
 {
     if ((apArg1->m108 & 1) != apArg2)
     {

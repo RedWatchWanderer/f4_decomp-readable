@@ -1698,14 +1698,14 @@ void hkSignal2_subscribe_hknpBodyId_NavMeshObstacleManager(Table** table, NavMes
 class NavMeshObstacleManager
 {
 public:
-    void NavMeshObstacleManager_SubscribeToBodyRemoval(bhkWorld* world);
+    void NavMeshObstacleManager_SubscribeToBodyRemoval(bhkWorld& world);
 };
 
-void NavMeshObstacleManager::NavMeshObstacleManager_SubscribeToBodyRemoval(bhkWorld* world)
+void NavMeshObstacleManager::NavMeshObstacleManager_SubscribeToBodyRemoval(bhkWorld& world)
 {
-    WorldLock lock(world);
+    WorldLock lock(&world);
     Callback callback = { NavMeshObstacleManager_onBodyRemovedSignal, 0 };
-    hkSignal2_subscribe_hknpBodyId_NavMeshObstacleManager(&world->spWorldNP->m_signals_m_bodyRemoved, this, callback, "NavMeshObstacleManager");
+    hkSignal2_subscribe_hknpBodyId_NavMeshObstacleManager(&world.spWorldNP->m_signals_m_bodyRemoved, this, callback, "NavMeshObstacleManager");
 }
 }   // namespace ns_NavMeshObstacleManager_SubscribeToBodyRemoval
 
@@ -2648,6 +2648,7 @@ bool ObstacleJobber::QueueTask(ObstacleTaskData* task) {
 
 // @f4 0x14075bca0
 namespace ns_NavMeshObstacleManager_RemoveColObjHelper {
+class bhkNPCollisionObject;
 extern void* BSTSingletonSDMBase_pinstanceS_NavMeshObstacleManager;
 void NavMeshObstacleManager_RemoveActivationListener(void*, void*);
 
@@ -2801,11 +2802,12 @@ unlock:
 
 // @f4 0x14075be70
 namespace ns_NavMeshObstacleManager_onBodyDeactivatedEvent {
+class NavMeshObstacleManager;
 extern "C" void* bhkNPCollisionObject_Getbhk_hknpBSWorld(void* self, void* key);
 extern "C" void NavMeshObstacleManager_AddObstacleToUpdateList(void* self, void* ptr);
 extern "C" void NavMeshObstacleManager_RemoveObstacleFromUpdateList(void* self, void* ptr);
 
-extern "C" void NavMeshObstacleManager_onBodyDeactivatedEvent(void* self, void* a, uint8_t* b)
+extern "C" void NavMeshObstacleManager_onBodyDeactivatedEvent(NavMeshObstacleManager* self, void* a, uint8_t* b)
 {
     void* result = bhkNPCollisionObject_Getbhk_hknpBSWorld(*static_cast<void**>(a), b + 8);
     if (result != nullptr) {
@@ -2975,6 +2977,7 @@ void NavMeshObstacleManager::UpdateObstacleActiveStatus(NiPointer<BSNavmeshObsta
 
 // @f4 0x14075ced0
 namespace ns_NavMeshObstacleManager_FindFirstObstacleFor3D {
+class NiAVObject;
 class bhkNPCollisionObject;
 struct BSNavmeshObstacleData {
     uint8_t unk00[0x10];
@@ -2985,11 +2988,11 @@ struct BSNavmeshObstacleData {
 
 void BSVisit_TraverseScenegraphNPCollision_lambda_ba8eb634(void* context, void** slot);
 
-bool NavMeshObstacleManager_FindFirstObstacleFor3D(void* context, BSNavmeshObstacleData* target)
+bool NavMeshObstacleManager_FindFirstObstacleFor3D(NiAVObject* context, BSNavmeshObstacleData& target)
 {
-    void* slot = target;
+    void* slot = &target;
     BSVisit_TraverseScenegraphNPCollision_lambda_ba8eb634(context, &slot);
-    if (target->pColObj != 0 || target->bExternallyControlled != 0)
+    if (target.pColObj != 0 || target.bExternallyControlled != 0)
         return true;
     return false;
 }
@@ -3141,6 +3144,7 @@ void NavMeshObstacleManager::CheckTasks()
 
 // @f4 0x14075d160
 namespace ns_NavMeshObstacleManager_CheckNavMeshesVersusObstacle {
+class NavMeshObstacleManager;
 // A reference-counted object: the count at +0x08, the release slot at +0x08.
 // src: reasoned name
 class RefObject {
@@ -3188,7 +3192,7 @@ struct Holder {
 
 // Drops the temporary reference of every queued element of the given kind.
 // src: reasoned name
-void NavMeshObstacleManager_CheckNavMeshesVersusObstacle(void* unused, Holder** ppHolder)
+void NavMeshObstacleManager_CheckNavMeshesVersusObstacle(NavMeshObstacleManager* unused, Holder** ppHolder)
 {
     for (uint32_t i = 0; i < (*ppHolder)->m_uiCount138; ++i)
     {
@@ -3207,10 +3211,11 @@ void NavMeshObstacleManager_CheckNavMeshesVersusObstacle(void* unused, Holder** 
 
 // @f4 0x14075d1d0
 namespace ns_NavMeshObstacleManagerAutoLock_ctor {
+struct NavMeshObstacleManagerAutoLock;
 extern unsigned char UpdateLock[];
 void BSReadWriteLock_LockForRead(void*);
 
-void* NavMeshObstacleManagerAutoLock_ctor(void* apArg1)
+void* NavMeshObstacleManagerAutoLock_ctor(NavMeshObstacleManagerAutoLock* apArg1)
 {
     BSReadWriteLock_LockForRead(UpdateLock);
     return apArg1;

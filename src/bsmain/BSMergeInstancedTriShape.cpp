@@ -112,6 +112,7 @@ BSMergeInstancedTriShape* BSMergeInstancedTriShape_ctor(BSMergeInstancedTriShape
 
 // @f4 0x141cd7e40
 namespace ns_BSMergeInstancedTriShape_ctor_BSTriShape {
+class BSTriShape;
 extern char BSMergeInstancedTriShape_vftable;
 extern float NiPoint3_UNIT_ALL;
 extern float NiPoint3_UNIT_ALL_y;
@@ -169,7 +170,7 @@ extern "C" void BSTriShape_CopyMembers(void* record, BSMergeInstancedTriShape* s
 extern "C" void BSTScatterTableBase_dtor_NiObject_bool_256(Local2* data);
 extern "C" void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(Local1* data);
 
-BSMergeInstancedTriShape* BSMergeInstancedTriShape_ctor_BSTriShape(BSMergeInstancedTriShape* shape, void* record)
+BSMergeInstancedTriShape* BSMergeInstancedTriShape_ctor_BSTriShape(BSMergeInstancedTriShape* shape, BSTriShape* record)
 {
     BSTriShape_ctor(shape, record);
     shape->vtable = &BSMergeInstancedTriShape_vftable;

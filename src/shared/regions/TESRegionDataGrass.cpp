@@ -188,6 +188,7 @@ TESRegionDataGrass* TESRegionDataGrass_Copy(const TESRegionDataGrass& source)
 
 // @f4 0x14028c980
 namespace ns_TESRegionDataGrass_Blend {
+class TESRegionData;
 struct TESRegionDataGrass
 {
     virtual void unknown000();
@@ -268,7 +269,7 @@ struct TESRegionDataGrass
 };
 
 // Returns the 64-bit field at offset 0x10.
-uint64_t TESRegionDataGrass_GetObjectList(const TESRegionDataGrass* object)
+uint64_t TESRegionDataGrass_GetObjectList(TESRegionDataGrass* object)
 {
     return object->pObjects;
 }

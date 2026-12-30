@@ -42,11 +42,12 @@ void PathingRequest_dtor(DispatchObject* self)
 
 // @f4 0x14077b5c0
 namespace ns_PathingRequest_ctor_2 {
+class PathingRequest;
 extern "C" void BSPathingRequest_ctor(void* self);
 extern "C" void BSPathingRequest_CopyTo(void* self, void* arg);
 extern "C" void* PathingRequest_vftable;
 
-extern "C" void* PathingRequest_ctor_2(void* self, void* arg)
+extern "C" void* PathingRequest_ctor_2(PathingRequest* self, void* arg)
 {
     BSPathingRequest_ctor(self);
     *(void**)self = &PathingRequest_vftable;

@@ -340,23 +340,23 @@ public:
     virtual void BGSProcedureUseIdleMarker_InitExecState(BGSProcessContext* context);
     virtual void InitActorLocation();
     virtual void InitActorAnimPose();
-    virtual void Process(BGSProcessContext* context);
+    virtual void Process(BGSProcessContext& context);
 };
 
 // Uses the idle marker once its handle is valid (refreshing it once if needed), otherwise marks the procedure failed.
-void BGSProcedureUseIdleMarker::Process(BGSProcessContext* context)
+void BGSProcedureUseIdleMarker::Process(BGSProcessContext& context)
 {
-    BGSProcedureUseIdleMarkerExecState* rExecState = context->rExecState;
+    BGSProcedureUseIdleMarkerExecState* rExecState = context.rExecState;
     if (IsHandleValid(rExecState->markerHandle))
     {
-        BGSProcedureUseIdleMarkerExecState_Process(rExecState, context);
+        BGSProcedureUseIdleMarkerExecState_Process(rExecState, &context);
         return;
     }
-    BGSProcedureUseIdleMarker_InitExecState(context);
+    BGSProcedureUseIdleMarker_InitExecState(&context);
     if (IsHandleValid(rExecState->markerHandle))
-        BGSProcedureUseIdleMarkerExecState_Process(rExecState, context);
+        BGSProcedureUseIdleMarkerExecState_Process(rExecState, &context);
     else
-        BGSProcessContext_SetNodeFailed(context);
+        BGSProcessContext_SetNodeFailed(&context);
 }
 }   // namespace ns_BGSProcedureUseIdleMarker_Process
 

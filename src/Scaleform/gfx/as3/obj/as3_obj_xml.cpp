@@ -660,7 +660,7 @@ static inline void ReleaseNode(Node* node)
     }
 }
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_XML_PropertyIsEnumerableProto(void* apArg1, VM* apArg2, Value* apArg3, void* apArg4, int apArg5, void* apArg6)
+void Scaleform_GFx_AS3_InstanceTraits_fl_XML_PropertyIsEnumerableProto(void* apArg1, VM* apArg2, Value* apArg3, void* apArg4, unsigned int apArg5, void* apArg6)
 {
     if (apArg3->IsObject())
     {
@@ -14188,7 +14188,7 @@ void* Scaleform_GFx_AS3_Traits_GetConstructor_AS3_All(void*);
 void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Class_SetPtr(void*, void*);
 void Scaleform_GFx_AS3_InstanceTraits_Function_RegisterSlots(void*);
 
-void* Scaleform_GFx_AS3_InstanceTraits_Function_ctor_VMAbcFile(Function* apArg1, VMAbcFile* apArg2, void* apArg3, int apArg4, GlobalObjectScript* apArg5)
+void* Scaleform_GFx_AS3_InstanceTraits_Function_ctor_VMAbcFile(Function* apArg1, VMAbcFile* apArg2, void* apArg3, unsigned long apArg4, GlobalObjectScript* apArg5)
 {
     Scaleform_GFx_AS3_InstanceTraits_CTraits_ctor(apArg1, apArg2->VMRef, apArg3, apArg4);
     apArg1->m0 = Scaleform_GFx_AS3_InstanceTraits_Function_vftable;

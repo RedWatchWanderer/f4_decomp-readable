@@ -184,7 +184,7 @@ static void hkCalculateFrictionalEllipsoidScale( const hkpVehicleFrictionDescrip
 }
 
 // src: PC_PDB_2019 0x142012b40
-void hkVehicleFrictionSolverClipImpulse( const hkpVehicleFrictionSolverAxleParams* apar,
+void hkVehicleFrictionSolverClipImpulse( const hkpVehicleFrictionSolverAxleParams& apar,
 										 hkpVehicleFrictionAxisTmp* atmp,
 										 const hkpVehicleFrictionDescription::AxisDescription* adesc,
 										 hkpVehicleFrictionStatus::AxisStatus* astatus )

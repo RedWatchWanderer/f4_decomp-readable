@@ -65,9 +65,9 @@ struct PathingStreamMasterFileRead
     uint8_t* pPointer;
 };
 
-bool PathingStreamMasterFileRead_DoRead_uchar(PathingStreamMasterFileRead* object, uint8_t* destination)
+bool PathingStreamMasterFileRead_DoRead_uchar(PathingStreamMasterFileRead* object, unsigned char& destination)
 {
-    memcpy_s(destination, 1, object->pPointer, 1);
+    memcpy_s(&destination, 1, object->pPointer, 1);
     ++object->pPointer;
     return true;
 }
@@ -285,7 +285,7 @@ struct MasterFilePathingStreamWriteToBuffer
     uint8_t* pPointer;
 };
 
-bool MasterFilePathingStreamWriteToBuffer_DoWrite_bool(MasterFilePathingStreamWriteToBuffer* object, uint8_t value)
+bool MasterFilePathingStreamWriteToBuffer_DoWrite_bool(MasterFilePathingStreamWriteToBuffer* object, bool value)
 {
     memcpy_s(object->pPointer, 1, &value, 1);
     ++object->pPointer;
@@ -301,7 +301,7 @@ struct MasterFilePathingStreamWriteToBuffer
     uint8_t* pPointer;
 };
 
-bool MasterFilePathingStreamWriteToBuffer_DoWrite_char(MasterFilePathingStreamWriteToBuffer* object, uint8_t value)
+bool MasterFilePathingStreamWriteToBuffer_DoWrite_char(MasterFilePathingStreamWriteToBuffer* object, char value)
 {
     memcpy_s(object->pPointer, 1, &value, 1);
     ++object->pPointer;
@@ -334,7 +334,7 @@ struct MasterFilePathingStreamWriteToBuffer {
     uint8_t* pPointer;
 };
 
-extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_short(MasterFilePathingStreamWriteToBuffer* self, uint16_t value)
+extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_short(MasterFilePathingStreamWriteToBuffer* self, short value)
 {
     memcpy_s(self->pPointer, 2, &value, 2);
     self->pPointer += 2;
@@ -369,7 +369,7 @@ struct MasterFilePathingStreamWriteToBuffer {
     uint8_t* pPointer;
 };
 
-extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_int(MasterFilePathingStreamWriteToBuffer* self, uint32_t value)
+extern "C" bool MasterFilePathingStreamWriteToBuffer_DoWrite_int(MasterFilePathingStreamWriteToBuffer* self, int value)
 {
     memcpy_s(self->pPointer, 4, &value, 4);
     self->pPointer += 4;

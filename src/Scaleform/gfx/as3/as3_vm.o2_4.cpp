@@ -5611,10 +5611,10 @@ struct SlotContainerType
 {
     uint64_t Size;
     Object* VArray_Data_Data;
-    uint64_t GetPrevInd(uint64_t index);
+    uint64_t GetPrevInd(__int64 index);
 };
 
-uint64_t SlotContainerType::GetPrevInd(uint64_t index)
+uint64_t SlotContainerType::GetPrevInd(__int64 index)
 {
     return VArray_Data_Data[index].unk08;
 }

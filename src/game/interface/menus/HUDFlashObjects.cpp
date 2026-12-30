@@ -60,10 +60,11 @@ bool FlashHitIndicator::ProcessHUDMessage(const UIMessage* message)
 
 // @f4 0x140b34730
 namespace ns_FlashHitIndicator_ShowHitIndicator {
+class FlashHitIndicator;
 void HUDComponentBase_EnableWidgetDisplay(void*);
 void BSGFxDisplayObject_GotoAndPlay(void*, const char*);
 
-void FlashHitIndicator_ShowHitIndicator(void* apArg1)
+void FlashHitIndicator_ShowHitIndicator(FlashHitIndicator* apArg1)
 {
     HUDComponentBase_EnableWidgetDisplay(apArg1);
     BSGFxDisplayObject_GotoAndPlay(apArg1, "Start");
@@ -525,7 +526,7 @@ struct SingleDirectionalHitIndicator
 {
 	char pad00[0xb0];
 	BSGFxDisplayObject Arc_mc;
-    void OnDirectionalHitIndicatorActive(float afArg1, unsigned char auiArg2);
+    void OnDirectionalHitIndicatorActive(float afArg1, bool auiArg2);
 };
 
 void BSGFxDisplayObjectScopedUpdate_ctor(void*, SingleDirectionalHitIndicator*);
@@ -534,7 +535,7 @@ void BSGFxDisplayObjectScopedUpdate_SetRotation(void*, float);
 void BSGFxDisplayObject_GotoAndPlayI(void*, unsigned int);
 void BSGFxDisplayObjectScopedUpdate_dtor(void*);
 
-void SingleDirectionalHitIndicator::OnDirectionalHitIndicatorActive(float afArg1, unsigned char auiArg2)
+void SingleDirectionalHitIndicator::OnDirectionalHitIndicatorActive(float afArg1, bool auiArg2)
 {
 	Localm1e8 kLocalm1e8;
 	BSGFxDisplayObjectScopedUpdate_ctor(&kLocalm1e8, this);

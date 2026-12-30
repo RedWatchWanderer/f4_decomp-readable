@@ -51,7 +51,7 @@ struct ContextSave_NiPSysData_CreateClone
 	uint32_t old;
 };
 
-NiObject* NiPSysData_CreateClone(NiPSysData* self, NiCloningProcess* cloning)
+NiObject* NiPSysData_CreateClone(NiPSysData* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysData_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -67,7 +67,7 @@ NiObject* NiPSysData_CreateClone(NiPSysData* self, NiCloningProcess* cloning)
 		clone->addedCount = 0;
 	} else
 		clone = 0;
-	NiPSysData_CopyMembers(self, clone, cloning);
+	NiPSysData_CopyMembers(self, clone, &cloning);
 	save.Restore();
 	return (NiObject*)clone;
 }

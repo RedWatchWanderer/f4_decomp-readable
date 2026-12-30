@@ -807,7 +807,7 @@ struct DrawingContext
     int32_t m78;
     uint8_t pad7c[0x50];
     unsigned char mcc;
-    void ChangeLineStyle(float apArg2, int apArg3, unsigned char apArg4, int apArg5, int apArg6, int apArg7, float apArg8);
+    void ChangeLineStyle(float apArg2, unsigned int apArg3, bool apArg4, unsigned int apArg5, unsigned int apArg6, unsigned int apArg7, float apArg8);
 };
 
 struct PackedShape
@@ -834,7 +834,7 @@ extern "C" bool Scaleform_GFx_DrawingContext_SameLineStyle(float, float, int, un
 extern "C" void Scaleform_GFx_DrawingContext_SetLineStyle(void*, float, int, unsigned char, int, int, int, float);
 extern "C" unsigned int Scaleform_Render_PathDataEncoder_WriteEndPath_ArrayDH(void*);
 
-void DrawingContext::ChangeLineStyle(float apArg2, int apArg3, unsigned char apArg4, int apArg5, int apArg6, int apArg7, float apArg8)
+void DrawingContext::ChangeLineStyle(float apArg2, unsigned int apArg3, bool apArg4, unsigned int apArg5, unsigned int apArg6, unsigned int apArg7, float apArg8)
 {
     StackObj40 tmp;
     unsigned char hinting8 = apArg4;

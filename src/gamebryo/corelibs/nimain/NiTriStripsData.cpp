@@ -774,7 +774,7 @@ public:
 // src: modding community (NiTriBasedGeomData::GetTriangleIndices, overridden by NiTriStripsData) and RTTI. Finds the
 // strip that holds triangle index and returns its three vertex indices, swapping the first two on odd triangles so
 // every triangle keeps the same winding.
-void GetTriangleIndices(NiTriStripsData* data, uint16_t index, uint16_t& i0, uint16_t& i1, uint16_t& i2)
+void GetTriangleIndices(const NiTriStripsData* data, uint16_t index, uint16_t& i0, uint16_t& i1, uint16_t& i2)
 {
     uint16_t* strip = data->stripLists;
     uint16_t triangles;

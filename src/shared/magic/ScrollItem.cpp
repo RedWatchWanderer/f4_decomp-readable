@@ -125,6 +125,7 @@ int ScrollItem_GetAssociatedSkill()
 
 // @f4 0x14007c900
 namespace ns_ScrollItem_LoadMagicItemChunk {
+class TESFile;
 class ScrollItemBase
 {
 public:
@@ -158,7 +159,7 @@ void BGSDestructibleObjectForm_LoadChunk(BGSDestructibleObjectForm* destructible
 void TESModel_LoadModelChunk(TESModel* model, void* file);
 
 // Loads one record chunk of a scroll.
-void ScrollItem_LoadMagicItemChunk(ScrollItem* item, void* file, int32_t chunk)
+void ScrollItem_LoadMagicItemChunk(ScrollItem* item, TESFile* file, int32_t chunk)
 {
 	SpellItem_LoadMagicItemChunk(item, file, chunk);
 	switch (chunk)
@@ -591,7 +592,7 @@ SpellItem* SpellItem_GetData_ScrollItem(SpellItem* self) { return (SpellItem*)(s
 // @f4 0x14007d130
 namespace ns_SpellItem_GetData_ScrollItem_2 {
 struct SpellItem { char m_pad[1]; };
-SpellItem* SpellItem_GetData_ScrollItem_2(SpellItem* self) { return (SpellItem*)(self + 0x108); }
+SpellItem* SpellItem_GetData_ScrollItem_2(const SpellItem* self) { return (SpellItem*)(self + 0x108); }
 }   // namespace ns_SpellItem_GetData_ScrollItem_2
 
 // @f4 0x14007d140
@@ -609,7 +610,7 @@ struct SpellItem {
     int data_eDelivery;
 };
 
-int SpellItem_GetDelivery(SpellItem* self) { return self->data_eDelivery; }
+int SpellItem_GetDelivery(const SpellItem* self) { return self->data_eDelivery; }
 }   // namespace ns_SpellItem_GetDelivery
 
 // @f4 0x14007d160

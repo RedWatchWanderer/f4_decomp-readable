@@ -103,7 +103,7 @@ struct hkFixedBlockStreamAllocator {
     uint32_t m_capacity;
 };
 
-uint64_t hkFixedBlockStreamAllocator_getBytesUsed(hkFixedBlockStreamAllocator* obj)
+uint64_t hkFixedBlockStreamAllocator_getBytesUsed(const hkFixedBlockStreamAllocator* obj)
 {
     return (uint64_t)(uint32_t)(obj->m_capacity - obj->m_freeList_m_size) << 12;
 }
@@ -117,7 +117,7 @@ struct hkFixedBlockStreamAllocator {
     int m_minFreeListSize;
 };
 
-uint64_t hkFixedBlockStreamAllocator_getMaxBytesUsed(hkFixedBlockStreamAllocator* obj)
+uint64_t hkFixedBlockStreamAllocator_getMaxBytesUsed(const hkFixedBlockStreamAllocator* obj)
 {
     return (uint64_t)(uint32_t)(obj->m_capacity - obj->m_minFreeListSize) << 12;
 }

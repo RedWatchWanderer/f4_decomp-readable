@@ -643,6 +643,7 @@ void CombatDialogueManager::SetDialogueTimer(CombatBlackboard* blackboard, int t
 
 // @f4 0x141023550
 namespace ns_CombatDialogueManager_CheckCanSpeak {
+class CombatDialogueManager;
 extern uint8_t bDisableCombatDialogue_uValue_str;
 
 int Actor_GetProcessLevel(void* obj);
@@ -733,7 +734,7 @@ struct Actor
     uint32_t uiFlags;
 };
 
-bool CombatDialogueManager_CheckCanSpeak(void* self, Actor* target, bool abInterrupt)
+bool CombatDialogueManager_CheckCanSpeak(const CombatDialogueManager* self, Actor* target, bool abInterrupt)
 {
     return bDisableCombatDialogue_uValue_str == 0
         && target != 0

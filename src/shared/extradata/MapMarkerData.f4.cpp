@@ -22,14 +22,14 @@ struct MemoryContextScope {
 // class key unknown (no RTTI)
 class MapMarkerData {
 public:
-    void SetLocationName(char* value);
+    void SetLocationName(const char* value);
 
     uint8_t pad00[0x8];
     BGSLocalizedString bGSLocalizedString;
 };
 
 // Forwards to the bGSLocalizedString in memory context 98.  src: modding community (Buffout 4 PDB)
-void MapMarkerData::SetLocationName(char* value)
+void MapMarkerData::SetLocationName(const char* value)
 {
     MemoryContextScope context(98);
     bGSLocalizedString.SetString(value);

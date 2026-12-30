@@ -64,7 +64,7 @@ struct LatentPathingCallback {
 };
 
 // src: PDB 1.10.155  GameScript::Internal::LatentPathingCallback::Save
-bool __fastcall GameScript_Internal_LatentPathingCallback_Save(LatentPathingCallback* thisptr, BSStorage* arkStorage)
+bool __fastcall GameScript_Internal_LatentPathingCallback_Save(LatentPathingCallback* thisptr, BSStorage& arkStorage)
 {
     IVirtualMachine* vm = nullptr;
     IVirtualMachine* current = ((GameVMHolder*)BSTSingletonSDMBase_pinstanceS_GameVM)->pVM;
@@ -78,20 +78,20 @@ bool __fastcall GameScript_Internal_LatentPathingCallback_Save(LatentPathingCall
     if (thisptr->pVM != vm)
         goto fail;
     {
-        bool useBuffer = arkStorage->UseStreamBuffer;
+        bool useBuffer = arkStorage.UseStreamBuffer;
         unsigned int stackID = thisptr->uiStackID;
-        if (useBuffer && arkStorage->pStreamBuffer)
+        if (useBuffer && arkStorage.pStreamBuffer)
         {
-            if (BSStorage_PrepareStreamBuffer(arkStorage, 4) != 0)
+            if (BSStorage_PrepareStreamBuffer(&arkStorage, 4) != 0)
                 goto fail;
-            StreamBuffer* buf = arkStorage->pStreamBuffer;
+            StreamBuffer* buf = arkStorage.pStreamBuffer;
             success = true;
             *(unsigned int*)buf->pHead = stackID;
             buf->pHead += 4;
         }
         else
         {
-            if (arkStorage->Write(4, &stackID) != 0)
+            if (arkStorage.Write(4, &stackID) != 0)
                 goto fail;
             success = true;
         }

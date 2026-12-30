@@ -490,10 +490,10 @@ namespace ns_BSShadowLight_SetGodrayEmitter {
 struct BSShadowLight {
     char m_pad_0x0[0x1dc];
     unsigned char bIsGodrayEmitter;
-    void SetGodrayEmitter(unsigned char v);
+    void SetGodrayEmitter(bool v);
 };
 
-void BSShadowLight::SetGodrayEmitter(unsigned char v) { bIsGodrayEmitter = v; }
+void BSShadowLight::SetGodrayEmitter(bool v) { bIsGodrayEmitter = v; }
 }   // namespace ns_BSShadowLight_SetGodrayEmitter
 
 // @f4 0x1428c9aa0
@@ -531,10 +531,10 @@ namespace ns_BSShadowLight_SetGodrayGridResolution {
 struct BSShadowLight {
     char m_pad_0x0[0x1e8];
     int uiGodrayGridResolution;
-    void SetGodrayGridResolution(int v);
+    void SetGodrayGridResolution(unsigned int v);
 };
 
-void BSShadowLight::SetGodrayGridResolution(int v) { uiGodrayGridResolution = v; }
+void BSShadowLight::SetGodrayGridResolution(unsigned int v) { uiGodrayGridResolution = v; }
 }   // namespace ns_BSShadowLight_SetGodrayGridResolution
 
 // @f4 0x1428c9b00

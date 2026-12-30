@@ -291,10 +291,10 @@ struct BGSSaveFormBuffer {
     uint64_t unk18;
     uint64_t unk20;
     void* pForm;
-    void SetForm(void* value);
+    void SetForm(TESForm* value);
 };
 
-void BGSSaveFormBuffer::SetForm(void* value) {
+void BGSSaveFormBuffer::SetForm(TESForm* value) {
     pForm = value;
 }
 }   // namespace ns_BGSSaveFormBuffer_SetForm
@@ -404,24 +404,26 @@ void BGSLoadFormData::SetLoadingPackageFromExtraData(bool set)
 
 // @f4 0x1400b5f30
 namespace ns_BSPortal_SetMultiBoundRoomLeft {
+class BSMultiBoundRoom;
 struct BSPortal {
     char m_pad_0x0[0x130];
     void* m_value;
-    void SetMultiBoundRoomLeft(void* v);
+    void SetMultiBoundRoomLeft(BSMultiBoundRoom* v);
 };
 
-void BSPortal::SetMultiBoundRoomLeft(void* v) { m_value = v; }
+void BSPortal::SetMultiBoundRoomLeft(BSMultiBoundRoom* v) { m_value = v; }
 }   // namespace ns_BSPortal_SetMultiBoundRoomLeft
 
 // @f4 0x1400b5f40
 namespace ns_BSPortal_SetMultiBoundRoomRight {
+class BSMultiBoundRoom;
 struct BSPortal {
     char m_pad_0x0[0x138];
     void* m_value;
-    void SetMultiBoundRoomRight(void* v);
+    void SetMultiBoundRoomRight(BSMultiBoundRoom* v);
 };
 
-void BSPortal::SetMultiBoundRoomRight(void* v) { m_value = v; }
+void BSPortal::SetMultiBoundRoomRight(BSMultiBoundRoom* v) { m_value = v; }
 }   // namespace ns_BSPortal_SetMultiBoundRoomRight
 
 // @f4 0x1400b5f50
@@ -432,10 +434,10 @@ struct ExtraOcclusionPlaneRefData {
     uint64_t pNext;
     uint64_t unk10;
     void* pData;
-    void SetOcclusionPlaneLinkedRefData(void* value);
+    void SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* value);
 };
 
-void ExtraOcclusionPlaneRefData::SetOcclusionPlaneLinkedRefData(void* value) {
+void ExtraOcclusionPlaneRefData::SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData* value) {
     pData = value;
 }
 }   // namespace ns_ExtraOcclusionPlaneRefData_SetOcclusionPlaneLinkedRefData
@@ -473,10 +475,10 @@ struct ExtraPatrolRefData {
     uint64_t pNext;
     uint64_t unk10;
     void* pPatrolData;
-    void SetPatrolRefData(void* value);
+    void SetPatrolRefData(PatrolRefData* value);
 };
 
-void ExtraPatrolRefData::SetPatrolRefData(void* value) {
+void ExtraPatrolRefData::SetPatrolRefData(PatrolRefData* value) {
     pPatrolData = value;
 }
 }   // namespace ns_ExtraPatrolRefData_SetPatrolRefData
@@ -525,10 +527,10 @@ struct ExtraPortalRefData {
     uint64_t pNext;
     uint64_t unk10;
     void* pData;
-    void SetPortalLinkedRefData(void* value);
+    void SetPortalLinkedRefData(PortalLinkedRefData* value);
 };
 
-void ExtraPortalRefData::SetPortalLinkedRefData(void* value) {
+void ExtraPortalRefData::SetPortalLinkedRefData(PortalLinkedRefData* value) {
     pData = value;
 }
 }   // namespace ns_ExtraPortalRefData_SetPortalLinkedRefData
@@ -589,10 +591,10 @@ struct ExtraRoomRefData {
     uint64_t pNext;
     uint64_t unk10;
     void* pData;
-    void SetRoomLinkedRefData(void* value);
+    void SetRoomLinkedRefData(RoomRefData* value);
 };
 
-void ExtraRoomRefData::SetRoomLinkedRefData(void* value) {
+void ExtraRoomRefData::SetRoomLinkedRefData(RoomRefData* value) {
     pData = value;
 }
 }   // namespace ns_ExtraRoomRefData_SetRoomLinkedRefData
@@ -1240,11 +1242,11 @@ namespace ns_ExtraSayToTopicInfo_SetSoundID {
 struct ExtraSayToTopicInfo {
     uint8_t unknown0[84];
     int SoundID;
-    void SetSoundID(int value);
+    void SetSoundID(unsigned int value);
 };
 
 // Stores the incoming value into the object's field.
-void ExtraSayToTopicInfo::SetSoundID(int value) { SoundID = value; }
+void ExtraSayToTopicInfo::SetSoundID(unsigned int value) { SoundID = value; }
 }   // namespace ns_ExtraSayToTopicInfo_SetSoundID
 
 // @f4 0x1400b6820

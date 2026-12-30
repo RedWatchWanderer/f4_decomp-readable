@@ -87,6 +87,7 @@ hknpSafeEaseConstraintsAction::~hknpSafeEaseConstraintsAction() throw()
 
 // @f4 0x141dcdf90
 namespace ns_hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal {
+class hknpWorld;
 struct hknpSafeEaseConstraintsAction;
 struct Object2;
 
@@ -109,7 +110,7 @@ void* hknpActionManager_removeAction(void*, void*, hknpSafeEaseConstraintsAction
 void* hknpEaseConstraintsAction_restoreConstraints(hknpSafeEaseConstraintsAction*, void*, float, int);
 void* hknpBSWorld_getActionManager(void*);
 
-void hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal(hknpSafeEaseConstraintsAction* apArg1, void* apArg2, int apArg3)
+void hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal(hknpSafeEaseConstraintsAction* apArg1, hknpWorld* apArg2, int apArg3)
 {
     __int64 tmp;
     __int64 value;

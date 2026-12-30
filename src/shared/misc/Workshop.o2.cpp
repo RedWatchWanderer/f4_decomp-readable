@@ -127,11 +127,11 @@ struct DeletedItemInfo
 	int uiFormID;   // 00
 	int uiCount;  // 04
 
-	DeletedItemInfo* Workshop_DeletedItemInfo_ctor(int a_first, int a_second);
+	DeletedItemInfo* Workshop_DeletedItemInfo_ctor(unsigned int a_first, unsigned int a_second);
 };
 
 // Sets both values and returns the pair.
-DeletedItemInfo* DeletedItemInfo::Workshop_DeletedItemInfo_ctor(int a_first, int a_second)
+DeletedItemInfo* DeletedItemInfo::Workshop_DeletedItemInfo_ctor(unsigned int a_first, unsigned int a_second)
 {
 	uiFormID = a_first;
 	uiCount = a_second;
@@ -360,6 +360,7 @@ GroundInfo::GroundInfo()
 
 // @f4 0x140235ee0
 namespace ns_Workshop_GroundIntersectCollector_ctor {
+class TESObjectREFR;
 struct GroundIntersectCollector;
 
 struct GroundIntersectCollector
@@ -442,13 +443,14 @@ GroundIntersectCollector* Workshop_GroundIntersectCollector_ctor(GroundIntersect
 
 // @f4 0x140235fd0
 namespace ns_ExamineConfirmMenu_ICallback_ctor {
+class ExamineMenu;
 struct ICallback {
     void* m_vt;
     void* pThisMenu;
 };
 
 extern "C" char ExamineConfirmMenu_ICallback_vftable;
-ICallback* ExamineConfirmMenu_ICallback_ctor(ICallback* self, void* v) { self->pThisMenu = v; self->m_vt = &ExamineConfirmMenu_ICallback_vftable; return self; }
+ICallback* ExamineConfirmMenu_ICallback_ctor(ICallback* self, ExamineMenu* v) { self->pThisMenu = v; self->m_vt = &ExamineConfirmMenu_ICallback_vftable; return self; }
 }   // namespace ns_ExamineConfirmMenu_ICallback_ctor
 
 // @f4 0x140235ff0
@@ -834,6 +836,9 @@ PowerGrid::PowerGrid() : workshop(0)
 
 // @f4 0x140236510
 namespace ns_TESObjectREFR_RemoveItemData_ctor {
+class NiPoint3;
+class TESBoundObject;
+class TESObjectREFR;
 // The allocator that keeps a bounded array's first elements inside itself.  src: RTTI
 template <unsigned int InlineBytes>
 class BSTSmallArrayHeapAllocator {
@@ -869,8 +874,8 @@ struct RemoveItemData {
 };
 
 // Fills in a selection and seeds its index array with the initial index.
-RemoveItemData* TESObjectREFR_RemoveItemData_ctor(RemoveItemData* selection, void* source, uint32_t first, uint32_t length,
-                             uint32_t initialIndex, void* owner, void* filter, void* context)
+RemoveItemData* TESObjectREFR_RemoveItemData_ctor(RemoveItemData* selection, TESBoundObject* source, int first, uint32_t length,
+                             uint32_t initialIndex, TESObjectREFR* owner, void* filter, void* context)
 {
     selection->storage.capacityAndFlags = 0x80000000u;
     BSTArrayBase_ctor(&selection->size);
@@ -13525,6 +13530,7 @@ Entry* BSTScatterTableKernel_GetOccupied_PowerUtils_GridConnection(Entry* a_begi
 
 // @f4 0x140243a50
 namespace ns_TESObjectREFR_GetRelevantWaterType {
+class TESWaterForm;
 struct TESObjectREFR {
     char m_pad_0x0[0xf0];
     char* pLoadedData;
@@ -13980,15 +13986,15 @@ struct Array : public BSTArrayHeapAllocator, public BSTArrayBase
 
 struct PowerGrid
 {
-    bool PowerUtils_PowerGrid_IsPowered(const TESObjectREFR* item) const;
+    bool PowerUtils_PowerGrid_IsPowered(TESObjectREFR& item) const;
 
     uint8_t unk00[0x50];
     Array<uint32_t> ids;
 };
 
-bool PowerGrid::PowerUtils_PowerGrid_IsPowered(const TESObjectREFR* item) const
+bool PowerGrid::PowerUtils_PowerGrid_IsPowered(TESObjectREFR& item) const
 {
-    uint32_t id = item->iFormID;
+    uint32_t id = item.iFormID;
     bool found = false;
     if (!ids.empty())
     {
@@ -14446,6 +14452,7 @@ void PowerGrid::PowerUtils_PowerGrid_LoadGrid(TESFile* apFile)
 
 // @f4 0x140244f50
 namespace ns_PowerUtils_PowerGrid_LoadNode {
+class TESFile;
 struct Entry {
     uint32_t unk00;
     uint32_t unk04;
@@ -14463,12 +14470,12 @@ struct PowerGrid {
     uint64_t unk38;
     uint64_t unk40;
     uint32_t LoadElement;
-    void LoadNode(void* src);
+    void LoadNode(TESFile* src);
 };
 
 void TESFile_GetChunkData_uint(void* dest, void* src, uint32_t size);
 
-void PowerGrid::LoadNode(void* src)
+void PowerGrid::LoadNode(TESFile* src)
 {
     uint32_t index = LoadElement;
     Entry* slot = LoadGameDataA_pBuffer + index;

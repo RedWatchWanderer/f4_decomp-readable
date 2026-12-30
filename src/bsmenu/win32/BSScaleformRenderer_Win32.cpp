@@ -2618,7 +2618,7 @@ void BSGraphics_Renderer_Lock(void* state);
 void Scaleform_Render_TextureManager_unmapTexture(void* self, void* arg, uint8_t flag);
 void BSGraphics_Renderer_Unlock(void* state);
 
-void BSScaleformTextureManager_unmapTexture(void* self, void* arg, uint8_t flag)
+void BSScaleformTextureManager_unmapTexture(void* self, void* arg, bool flag)
 {
     uint8_t savedFlag = flag;
     void* savedArg = arg;

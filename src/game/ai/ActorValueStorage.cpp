@@ -255,7 +255,7 @@ struct ActorValueStorage
     uint32_t ModifiersA_iSize;
 };
 
-extern "C" bool ActorValueStorage_IsEmpty(ActorValueStorage* self)
+extern "C" bool ActorValueStorage_IsEmpty(const ActorValueStorage* self)
 {
     if (self->BaseValuesA_iSize == 0)
     {
@@ -619,6 +619,7 @@ void ActorValueStorage::ActorValueStorage_DeleteModifiers(const TESForm* form)
 
 // @f4 0x140e263a0
 namespace ns_ActorValueStorage_LoadGame {
+class BGSLoadFormBuffer;
 // The per-thread heap lock flag (TLS offset 0x9c0).  src: reasoned name
 extern "C" __declspec(thread) int32_t etMemContextS;
 
@@ -634,7 +635,7 @@ struct ActorValueStorage
     uint64_t ModifiersA_pBuffer;       // 0x18
     uint8_t m_auGap20[0x10];
     BSReadWriteLock m_kLock;   // 0x30
-    void LoadGame(void* context);
+    void LoadGame(BGSLoadFormBuffer* context);
 };
 
 // Saves and restores the thread heap flag.  src: reasoned name
@@ -666,7 +667,7 @@ struct WriteLockGuard
 };
 
 // src: reasoned name — rebuilds a cache under the write lock.
-void ActorValueStorage::LoadGame(void* context)
+void ActorValueStorage::LoadGame(BGSLoadFormBuffer* context)
 {
     ThreadFlagGuard flag(0x65);
     WriteLockGuard lock(&m_kLock);

@@ -38,8 +38,8 @@ struct BGSKillActorEvent
 };
 
 BGSKillActorEvent* BGSKillActorEvent_ctor(BGSKillActorEvent* out, TESObjectREFR* first,
-                                    TESObjectREFR* second, void* context,
-                                    uint32_t value1, uint32_t value2)
+                                    TESObjectREFR* second, BGSLocation* context,
+                                    uint32_t value1, int value2)
 {
     out->hVictim = 0;
     out->hKiller = 0;
@@ -94,7 +94,7 @@ struct BGSAssualtActorEvent
 };
 
 BGSAssualtActorEvent* BGSAssualtActorEvent_ctor(BGSAssualtActorEvent* out, TESObjectREFR* first,
-                                    TESObjectREFR* second, void* context, uint8_t flag)
+                                    TESObjectREFR* second, BGSLocation* context, bool flag)
 {
     out->hVictim = 0;
     out->hAttacker = 0;

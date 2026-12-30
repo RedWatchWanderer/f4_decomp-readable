@@ -307,6 +307,8 @@ NiObject* NiBSplinePoint3Interpolator::CreateObject()
 
 // @f4 0x141c38f00
 namespace ns_NiBSplinePoint3Interpolator_ctor_NiBSplineData {
+class NiBSplineBasisData;
+class NiBSplineData;
 extern void* NiBSplinePoint3Interpolator_vftable[]; // ??_7NiBSplinePoint3Interpolator@@6B@
 
 struct NiBSplinePoint3Interpolator;
@@ -315,7 +317,7 @@ void NiBSplineInterpolator_ctor(NiBSplinePoint3Interpolator* object, void* data,
 // src: RTTI
 struct NiBSplinePoint3Interpolator
 {
-    NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor_NiBSplineData(void* data, uint32_t handle, void* basis); // constructor
+    NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor_NiBSplineData(NiBSplineData* data, uint32_t handle, NiBSplineBasisData* basis); // constructor
 
     void**   vtable; // 0x00
     uint8_t  m_uiRefCount[0x28];
@@ -334,7 +336,7 @@ struct NiBSplinePoint3Interpolator
     uint32_t handle; // 0x3c
 };
 
-NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_ctor_NiBSplineData(void* data, uint32_t h, void* basis)
+NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator::NiBSplinePoint3Interpolator_ctor_NiBSplineData(NiBSplineData* data, uint32_t h, NiBSplineBasisData* basis)
 {
     NiBSplineInterpolator_ctor(this, data, basis);
     vtable = NiBSplinePoint3Interpolator_vftable;
@@ -369,13 +371,13 @@ struct NiPoint3
 extern void* NiBSplinePoint3Interpolator_vftable[];
 void NiBSplineInterpolator_ctor(NiBSplinePoint3Interpolator*, unsigned int, unsigned int);
 
-NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor_NiPoint3(NiBSplinePoint3Interpolator* apThis, NiPoint3* apArg1)
+NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor_NiPoint3(NiBSplinePoint3Interpolator* apThis, const NiPoint3& apArg1)
 {
 	NiBSplineInterpolator_ctor(apThis, 0, 0);
 	apThis->pVtable = NiBSplinePoint3Interpolator_vftable;
-	apThis->u30 = apArg1->x;
-	apThis->u34 = apArg1->y;
-	apThis->u38 = apArg1->z;
+	apThis->u30 = apArg1.x;
+	apThis->u34 = apArg1.y;
+	apThis->u38 = apArg1.z;
 	apThis->u3c = 0xffff;
 	return apThis;
 }
@@ -436,11 +438,12 @@ unsigned int NiBSplinePoint3Interpolator_GetChannelCount(const NiBSplineCompPoin
 
 // @f4 0x141c390f0
 namespace ns_NiBSplinePoint3Interpolator_GetDimension {
+class NiBSplinePoint3Interpolator;
 // Channel numbers of NiBSplineCompPoint3Interpolator.
 enum BSplineCompPoint3InterpolatorChannel { POINT3_CHANNEL };
 
 // NiBSplinePoint3Interpolator_GetDimension: NiBSplineCompPoint3Interpolator, virtual function slot 62; returns 3 for the first channel and 0 for any other.  src: RTTI (class and slot), placeholder name
-uint32_t NiBSplinePoint3Interpolator_GetDimension(void* self, uint16_t channel)
+uint32_t NiBSplinePoint3Interpolator_GetDimension(const NiBSplinePoint3Interpolator* self, uint16_t channel)
 {
     if (POINT3_CHANNEL == channel)
         return 3;
@@ -450,11 +453,12 @@ uint32_t NiBSplinePoint3Interpolator_GetDimension(void* self, uint16_t channel)
 
 // @f4 0x141c39110
 namespace ns_NiBSplinePoint3Interpolator_GetDegree {
+class NiBSplinePoint3Interpolator;
 // Channel numbers of NiBSplineCompPoint3Interpolator.
 enum BSplineCompPoint3InterpolatorChannel { POINT3_CHANNEL };
 
 // NiBSplinePoint3Interpolator_GetDegree: NiBSplineCompPoint3Interpolator, virtual function slot 63; returns 3 for the first channel and 0 for any other.  src: RTTI (class and slot), placeholder name
-uint32_t NiBSplinePoint3Interpolator_GetDegree(void* self, uint16_t channel)
+uint32_t NiBSplinePoint3Interpolator_GetDegree(const NiBSplinePoint3Interpolator* self, uint16_t channel)
 {
     if (POINT3_CHANNEL == channel)
         return 3;

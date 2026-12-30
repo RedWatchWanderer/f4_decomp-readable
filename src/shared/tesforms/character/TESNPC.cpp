@@ -204,12 +204,13 @@ char* NPCUtils_GetFemaleKeyword()
 
 // @f4 0x1405ae640
 namespace ns_HeadPart_HideShowHair {
+class NiAVObject;
 extern "C" uint32_t BSGeometrySegmentData_GetNumSegments(void* self);
 extern "C" uint32_t BSGeometrySegmentData_GetSubSegmentIndex(void* self, uint32_t a, uint32_t b);
 extern "C" void BSGeometrySegmentData_DisableSegment(void* self, uint32_t a, uint32_t b, uint32_t c);
 extern "C" void BSGeometrySegmentData_EnableSegment(void* self, uint32_t a, uint32_t b, uint32_t c);
 
-extern "C" void HeadPart_HideShowHair(void* self, uint32_t index, uint8_t flag)
+extern "C" void HeadPart_HideShowHair(NiAVObject* self, uint32_t index, bool flag)
 {
     if (self == nullptr) {
         return;
@@ -961,6 +962,7 @@ void TESNPC_InstanceData_PostAttach3D(void* a, NiAVObject* obj, Form* form)
 
 // @f4 0x1405b2a10
 namespace ns_TESNPC_InstanceData_GetKeywordData {
+class BGSKeywordForm;
 struct InstanceData {
     uint64_t unk00;
     uint64_t unk08;
@@ -1392,6 +1394,8 @@ TBO_InstanceData* TESNPC::CreateInstanceData(const TBO_InstanceData* apCopyFrom)
 
 // @f4 0x1405b2e00
 namespace ns_TESNPC_HasKeyword {
+class BGSKeyword;
+class TBO_InstanceData;
 // addr: 0x1405b2e00
 // src: reasoned name -- TESNPC::HasKeyword, PC_PDB_2019 0x1405b2e00
 
@@ -1402,7 +1406,7 @@ extern "C" void* FemaleKeyword_pForm;
 struct TemplateData { char pad[0x1d8]; unsigned int flags; };
 struct TESNPC { char pad[0x58]; TemplateData* tmpl; };
 
-bool TESNPC_HasKeyword(TESNPC* self, const void* kw, const void* data)
+bool TESNPC_HasKeyword(const TESNPC* self, const BGSKeyword* kw, const TBO_InstanceData* data)
 {
     bool result = BGSKeywordForm_HasKeyword(self, kw, data);
     if (!result) {
@@ -1942,11 +1946,13 @@ TESNPC* TESNPC_GetRootFaceNPC_2(TESNPC* node)
 
 // @f4 0x1405b37d0
 namespace ns_TESNPC_ComputeSpectatorOverrideInteruptPackage {
+class Actor;
+class TESNPC;
 extern "C" void* ExtraDataList_GetExtraAliasInstanceArray(const void* extraDataList);
 extern "C" void* ExtraAliasInstanceArray_FindSpectatorOverrideInteruptPackage(void* extraData, void* ref);
 extern "C" void* TESNPC_ComputePackage(void* self, void* ref, void* extra);
 
-extern "C" void* TESNPC_ComputeSpectatorOverrideInteruptPackage(void* self, void* ref)
+extern "C" void* TESNPC_ComputeSpectatorOverrideInteruptPackage(TESNPC* self, Actor* ref)
 {
     void* extra = ExtraDataList_GetExtraAliasInstanceArray(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ref) + 0x100));
     if (extra != nullptr) {
@@ -1981,6 +1987,7 @@ void TESNPC_ComputeCorpseOverrideInteruptPackage(int64_t self,int64_t apActor)
 
 // @f4 0x1405b3890
 namespace ns_TESNPC_ComputeGuardWarnOverrideInteruptPackage {
+class Actor;
 extern "C" void* ExtraDataList_GetExtraAliasInstanceArray(const void* extraDataList);
 extern "C" void* ExtraAliasInstanceArray_FindGuardWarnOverrideInteruptPackage(void* extraData, void* ref);
 extern "C" void TESNPC_ComputePackage(void* self, void* ref, void* arg);
@@ -1991,7 +1998,7 @@ struct TESNPC {
     BGSListForm* pGuardWarnOverRidePackList;
 };
 
-extern "C" void TESNPC_ComputeGuardWarnOverrideInteruptPackage(TESNPC* self, void* ref)
+extern "C" void TESNPC_ComputeGuardWarnOverrideInteruptPackage(TESNPC* self, Actor* ref)
 {
     void* extra = ExtraDataList_GetExtraAliasInstanceArray(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(ref) + 0x100));
     if (extra != nullptr) {
@@ -2035,6 +2042,7 @@ extern "C" void TESNPC_ComputeEnterCombatOverrideInteruptPackage(TESNPC* self, A
 
 // @f4 0x1405b3950
 namespace ns_TESNPC_ComputeFollowerCommandPackage {
+class Actor;
 struct TESNPC;
 
 void TESNPC_ComputePackage(TESNPC* object, void* argument, void* member);
@@ -2042,14 +2050,14 @@ void TESNPC_ComputePackage(TESNPC* object, void* argument, void* member);
 class BGSListForm;
 struct TESNPC
 {
-    void TESNPC_ComputeFollowerCommandPackage(void* argument);
+    void TESNPC_ComputeFollowerCommandPackage(Actor* argument);
 
     uint8_t unk00[0x1E8];
     BGSListForm* pFollowerCommandPackList; // 0x1E8
 };
 
 // Forwards with the member.
-void TESNPC::TESNPC_ComputeFollowerCommandPackage(void* argument)
+void TESNPC::TESNPC_ComputeFollowerCommandPackage(Actor* argument)
 {
     TESNPC_ComputePackage(this, argument, pFollowerCommandPackList);
 }
@@ -2057,6 +2065,7 @@ void TESNPC::TESNPC_ComputeFollowerCommandPackage(void* argument)
 
 // @f4 0x1405b3970
 namespace ns_TESNPC_ComputePlayerOnElevatorOverridePackage {
+class Actor;
 struct TESNPC;
 
 void TESNPC_ComputePackage(TESNPC* object, void* argument, void* member);
@@ -2064,14 +2073,14 @@ void TESNPC_ComputePackage(TESNPC* object, void* argument, void* member);
 class BGSListForm;
 struct TESNPC
 {
-    void TESNPC_ComputePlayerOnElevatorOverridePackage(void* argument);
+    void TESNPC_ComputePlayerOnElevatorOverridePackage(Actor* argument);
 
     uint8_t unk00[0x1F0];
     BGSListForm* pElevatorOverRidePackList; // 0x1F0
 };
 
 // Forwards with the member.
-void TESNPC::TESNPC_ComputePlayerOnElevatorOverridePackage(void* argument)
+void TESNPC::TESNPC_ComputePlayerOnElevatorOverridePackage(Actor* argument)
 {
     TESNPC_ComputePackage(this, argument, pElevatorOverRidePackList);
 }
@@ -2770,7 +2779,7 @@ __int64 TESRace_GetOwnerMorphGroupForPreset(__int64, int);
 __int64 TESRace_GetMorphPreset(__int64);
 void BSCRC32_GenerateCRC_2(__int64, int, int);
 
-unsigned char TESNPC_AddMorphPreset(__int64 self, int auiPresetID, float afValue)
+unsigned char TESNPC_AddMorphPreset(__int64 self, unsigned int auiPresetID, float afValue)
 {
     struct { __int64 q[5]; } lframe;
     __int64 v1004;
@@ -3429,7 +3438,7 @@ __declspec(noalias) void BGSCharacterMorph_Transform_operator_assign(__int64, __
 unsigned char BSTScatterTableBase_GetAtImpl_Transform(__int64, __int64);
 __int64 TESRace_GetFacialBoneRegion_uint(__int64, int);
 
-void TESNPC_GetFacialBoneRegionTransform(__int64 self, int auiRegionID, __int64 arTransform)
+void TESNPC_GetFacialBoneRegionTransform(__int64 self, unsigned int auiRegionID, __int64 arTransform)
 {
     __int64 v1004;
     __int64 v1005;
@@ -4486,12 +4495,13 @@ const BGSColorForm* TESNPC::GetFacialHairColor() const
 
 // @f4 0x1405b51c0
 namespace ns_TESNPC_SetFacialHairColor {
+class BGSColorForm;
 // The object owning the lazily allocated record.  src: reasoned name
 struct TESNPC
 {
     uint8_t pad000[0x248];
     void*   pHeadRelatedData;   // +0x248
-    void SetFacialHairColor(void* argument);
+    void SetFacialHairColor(BGSColorForm* argument);
 };
 
 // The lazily allocated record.  src: reasoned name
@@ -4510,7 +4520,7 @@ extern "C" void MemoryManager_UpdateInitState(void* heap, void* info);
 extern "C" void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t flags, uint32_t align);
 
 // Allocates the record on first use and stores the argument.  src: reasoned name
-void TESNPC::SetFacialHairColor(void* argument)
+void TESNPC::SetFacialHairColor(BGSColorForm* argument)
 {
     if (pHeadRelatedData == NULL && argument != NULL)
     {
@@ -4539,6 +4549,7 @@ void TESNPC::SetFacialHairColor(void* argument)
 
 // @f4 0x1405b5250
 namespace ns_TESNPC_SetFaceDetails {
+class BGSTextureSet;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
 
@@ -4558,10 +4569,10 @@ struct TESNPC
     HeadRelatedData *pHeadRelatedData;
 
     // src: PDB 1.10.155
-    void SetFaceDetails(void *apFaceDetails);
+    void SetFaceDetails(BGSTextureSet* apFaceDetails);
 };
 
-void TESNPC::SetFaceDetails(void *apFaceDetails)
+void TESNPC::SetFaceDetails(BGSTextureSet* apFaceDetails)
 {
     if (pHeadRelatedData == nullptr && apFaceDetails != nullptr)
     {
@@ -5923,7 +5934,7 @@ struct TESNPC {
     TESCombatStyle* pCombatStyle;
 };
 
-void* TESNPC_GetCombatStyle(TESNPC* self) { return self->pCombatStyle; }
+TESCombatStyle* TESNPC_GetCombatStyle(TESNPC* self) { return self->pCombatStyle; }
 }   // namespace ns_TESNPC_GetCombatStyle
 
 // @f4 0x1405ba140
@@ -8808,7 +8819,7 @@ struct TESNPC {
     float** pMorphRegionSliderValuesA;
 };
 
-extern "C" float TESNPC_GetBodyMorphRegionValue_BGSCharacterMorph(TESNPC* self, uint32_t index)
+extern "C" float TESNPC_GetBodyMorphRegionValue_BGSCharacterMorph(const TESNPC* self, uint32_t index)
 {
     if (self->pMorphRegionSliderValuesA != nullptr)
     {
@@ -8949,6 +8960,7 @@ bool TESNPC::QUsingAlternateHeadPartList() const
 
 // @f4 0x1405c0230
 namespace ns_TESNPC_GetAlternateHeadPartList {
+class TESNPC;
 struct Target {
     void* first;
     uint32_t pad08;
@@ -9002,6 +9014,7 @@ void* TESNPC_GetAlternateHeadPartList(void* key)
 
 // @f4 0x1405c02e0
 namespace ns_TESNPC_GetAlternateHeadPartListSize {
+class TESNPC;
 void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);  // CRC32 of the key
 
 struct FormInfo
@@ -9141,7 +9154,7 @@ struct TESNPC {
     void* pCombatStyle;
 };
 
-void TESNPC_SetCombatStyle(TESNPC* self, void* v) { self->pCombatStyle = v; }
+void TESNPC_SetCombatStyle(TESNPC* self, TESCombatStyle* v) { self->pCombatStyle = v; }
 }   // namespace ns_TESNPC_SetCombatStyle
 
 // @f4 0x1405c07b0
@@ -9204,11 +9217,12 @@ __int64 TESNPC_GetDefaultNPC(void)
 
 // @f4 0x1405c0950
 namespace ns_TESNPC_IntegrityCheckForPackFormLists {
+class TESNPC;
 extern "C" void* TESForm_GetFile(void* self, int32_t id);
 extern "C" void* TESForm_AddCompileIndex(void* out, void* arg);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 
-extern "C" void TESNPC_IntegrityCheckForPackFormLists(void* self, void** out, void* arg)
+extern "C" void TESNPC_IntegrityCheckForPackFormLists(TESNPC* self, void** out, void* arg)
 {
     if (*out == nullptr || arg == nullptr) {
         return;
@@ -9750,6 +9764,7 @@ void ModMaterialSwaps_TESNPC(void)
 
 // @f4 0x1405c14d0
 namespace ns_ModsXPOffset {
+class TESBoundObject;
 extern "C" uint16_t BGSMod_Property_Mod_StepValue_int(void* a, int32_t b, int32_t c, uint8_t d);
 
 struct InstanceData {

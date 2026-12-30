@@ -14,7 +14,7 @@ extern ModuleInvoke nvapi_vtbl_251;
 
 int ValidateModuleHandle(int moduleId);
 
-int NvAPI_GPU_SetupClusterTopology(int moduleId, void* argument, void* userData)
+int NvAPI_GPU_SetupClusterTopology(unsigned long moduleId, void* argument, void* userData)
 {
     struct __declspec(align(16)) CallFrame
     {

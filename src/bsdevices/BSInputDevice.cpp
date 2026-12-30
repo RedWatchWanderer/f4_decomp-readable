@@ -67,10 +67,10 @@ struct BSInputDevice
     char pad00[0x18];
     HashTable table;        // 0x18
 
-    bool BSInputDevice_GetButtonNameFromID(uint32_t id, void* out);
+    bool BSInputDevice_GetButtonNameFromID(int id, void* out);
 };
 
-bool BSInputDevice::BSInputDevice_GetButtonNameFromID(uint32_t id, void* out)
+bool BSInputDevice::BSInputDevice_GetButtonNameFromID(int id, void* out)
 {
     uint32_t key = id;
     uint32_t hash;
@@ -239,7 +239,7 @@ struct BSInputDevice
 {
 	char pad00[0x10];
 	HashTable0 DeviceButtons;
-    unsigned char GetKeyCodeFromID(unsigned int auiArg1, Arg2* apArg2);
+    unsigned char GetKeyCodeFromID(int auiArg1, Arg2* apArg2);
 };
 #pragma pack(pop)
 
@@ -254,7 +254,7 @@ struct InputButton
 	unsigned int uc;
 };
 
-unsigned char BSInputDevice::GetKeyCodeFromID(unsigned int auiArg1, Arg2* apArg2)
+unsigned char BSInputDevice::GetKeyCodeFromID(int auiArg1, Arg2* apArg2)
 {
 	InputButton* hv0;
 	bool r0 = Get(DeviceButtons, (unsigned int)auiArg1, hv0);

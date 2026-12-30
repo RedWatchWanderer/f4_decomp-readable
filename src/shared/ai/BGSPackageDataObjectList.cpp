@@ -394,7 +394,7 @@ struct ObjectListItem {
 };
 
 // Reads the value through argument 1.
-int ObjectListItem_GetAcquireType(ObjectListItem* p) { return p->uiAcquireType; }
+int ObjectListItem_GetAcquireType(const ObjectListItem* p) { return p->uiAcquireType; }
 }   // namespace ns_ObjectListItem_GetAcquireType
 
 // @f4 0x1406ae870
@@ -1450,6 +1450,7 @@ void BGSPackageDataObjectList::BGSPackageDataObjectList_SaveGame(SaveBuffer* buf
 
 // @f4 0x1406af740
 namespace ns_BGSPackageDataObjectList_LoadGame {
+class BGSLoadFormBuffer;
 extern "C" uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* self);
 extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 
@@ -1458,7 +1459,7 @@ struct BGSPackageDataObjectList {
     void** IterInterface;
 };
 
-extern "C" void BGSPackageDataObjectList_LoadGame(BGSPackageDataObjectList* self, void* arg)
+extern "C" void BGSPackageDataObjectList_LoadGame(BGSPackageDataObjectList* self, BGSLoadFormBuffer* arg)
 {
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(arg);
     BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(&self->IterInterface, count);

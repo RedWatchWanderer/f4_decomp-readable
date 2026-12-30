@@ -962,11 +962,12 @@ void GameScript_BindTESQuestToScript_mem_Quest_CompleteAllObjectives_Quest_Compl
 
 // @f4 0x14144aa80
 namespace ns_GameScript_BindTESQuestToScript_mem_Quest_FailAllObjectives_Quest_FailAllObjectives {
+class TESQuest;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void TESQuest_SetAllObjectivesFailed(void*, void*, void*);
 
-void GameScript_BindTESQuestToScript_mem_Quest_FailAllObjectives_Quest_FailAllObjectives(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESQuestToScript_mem_Quest_FailAllObjectives_Quest_FailAllObjectives(void* apArg1, void* apArg2, TESQuest* apArg3)
 {
     TESQuest_SetAllObjectivesFailed(apArg3, apArg2, apArg3);
 }
@@ -995,11 +996,12 @@ BGSBaseAlias* mem_Quest_GetAlias(BSScript::IVirtualMachine*, unsigned int, TESQu
 
 // @f4 0x14144aab0
 namespace ns_GameScript_BindTESQuestToScript_mem_Quest_GetCurrentStageID_Quest_GetCurrentStageID {
+class TESQuest;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void TESQuest_GetCurrentStage(void*, void*, void*);
 
-void GameScript_BindTESQuestToScript_mem_Quest_GetCurrentStageID_Quest_GetCurrentStageID(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESQuestToScript_mem_Quest_GetCurrentStageID_Quest_GetCurrentStageID(void* apArg1, void* apArg2, TESQuest* apArg3)
 {
     TESQuest_GetCurrentStage(apArg3, apArg2, apArg3);
 }
@@ -1007,11 +1009,12 @@ void GameScript_BindTESQuestToScript_mem_Quest_GetCurrentStageID_Quest_GetCurren
 
 // @f4 0x14144aac0
 namespace ns_GameScript_BindTESQuestToScript_mem_Quest_IsActive_Quest_IsActive {
+class TESQuest;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void TESQuest_GetActive(void*, void*, void*);
 
-void GameScript_BindTESQuestToScript_mem_Quest_IsActive_Quest_IsActive(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESQuestToScript_mem_Quest_IsActive_Quest_IsActive(void* apArg1, void* apArg2, TESQuest* apArg3)
 {
     TESQuest_GetActive(apArg3, apArg2, apArg3);
 }

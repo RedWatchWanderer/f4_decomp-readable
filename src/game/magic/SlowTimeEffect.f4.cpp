@@ -2,6 +2,9 @@
 #include "f4_common.h"
 #include "MemoryManager.h"
 
+class Actor;
+class EffectItem;
+class MagicItem;
 // @f4 0x140c83230
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -33,7 +36,7 @@ struct ContextGuard {
     ~ContextGuard() { etMemContextS = saved; }
 };
 
-ActiveEffect* SlowTimeEffect_Instantiate(void* apCaster, void* apSpell, void* apEffect)
+ActiveEffect* SlowTimeEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ContextGuard guard(0x5c);
     ActiveEffect* effect = (ActiveEffect*)MemoryManager::Instance().Allocate(0xc0, 0, false);

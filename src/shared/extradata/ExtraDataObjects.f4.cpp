@@ -473,7 +473,7 @@ inline void operator delete(void*, void*) {}
 struct ExtraRunOncePacks {
     char pad_00[0x18];
     ListNode* pPackageList;
-    void AddRunOncePack(void* key, bool flag);
+    void AddRunOncePack(TESPackage* key, bool flag);
 };
 
 struct AllocationTagScope {
@@ -493,7 +493,7 @@ static void* AllocateNode()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 16, 0, false);
 }
 
-void ExtraRunOncePacks::AddRunOncePack(void* key, bool flag)
+void ExtraRunOncePacks::AddRunOncePack(TESPackage* key, bool flag)
 {
     AllocationTagScope scope(0x5e);
 
@@ -2914,6 +2914,7 @@ bool ExtraPromotedRef::IsOwner(TESForm* owner) const {
 
 // @f4 0x1400c0640
 namespace ns_ExtraPromotedRef_RemoveOwner {
+class TESForm;
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 extern BSSpinLock ExtraPromotedRef_Lock;                  // guards the shared table
 
@@ -2952,7 +2953,7 @@ struct TableLocker
 // src: reasoned (a BSTArray of pointers at 0x18)
 struct ExtraPromotedRef
 {
-    void ExtraPromotedRef_RemoveOwner(void* item);
+    void ExtraPromotedRef_RemoveOwner(TESForm* item);
 
     uint8_t               unk00[0x18];
     BSTArrayHeapAllocator allocator; // 0x18
@@ -2960,7 +2961,7 @@ struct ExtraPromotedRef
 };
 
 // In memory context 0x5E and under the shared lock, removes the item from the array (the last entry fills its slot).
-void ExtraPromotedRef::ExtraPromotedRef_RemoveOwner(void* item)
+void ExtraPromotedRef::ExtraPromotedRef_RemoveOwner(TESForm* item)
 {
     MemoryContextScope    context(0x5E);
     TableLocker locker;

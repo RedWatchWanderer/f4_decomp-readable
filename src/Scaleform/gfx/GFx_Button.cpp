@@ -349,7 +349,7 @@ struct Button
     uint8_t flagsb8;
 };
 
-int Scaleform_GFx_Button_CheckAdvanceStatus(Button* object, uint8_t arg)
+int Scaleform_GFx_Button_CheckAdvanceStatus(Button* object, bool arg)
 {
     int result = 0;
 

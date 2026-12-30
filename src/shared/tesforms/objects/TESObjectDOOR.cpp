@@ -1386,7 +1386,7 @@ unsigned char PlayerCharacter_IsSleepingorResting(unsigned __int64);
 void TESObjectREFR_PlayOneShotSoundAtRef(Arg1*, unsigned __int64);
 unsigned __int64 BSPrecomputedVisibility_DoorStateData_SetDoorIDOpen(unsigned int, unsigned char);
 
-void TESObjectDOOR_HandleOpenStart(Object* apThis, Arg1* apArg1, void*, unsigned char auiArg3)
+void TESObjectDOOR_HandleOpenStart(Object* apThis, Arg1* apArg1, void*, bool auiArg3)
 {
 	if (apArg1)
 	{
@@ -1428,6 +1428,7 @@ void TESObjectDOOR_HandleOpenStart(Object* apThis, Arg1* apArg1, void*, unsigned
 
 // @f4 0x14033d4a0
 namespace ns_TESObjectDOOR_HandleCloseStart {
+class TESObjectREFR;
 extern "C" void* TESObjectREFR_GetTeleport(void* self);
 extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
 extern "C" void TESObjectREFR_PlayOneShotSoundAtRef(void* self, void* arg);
@@ -1439,7 +1440,7 @@ struct TESObjectDOOR {
     BGSTransform* PreviewTransform_pTransform;
 };
 
-extern "C" void TESObjectDOOR_HandleCloseStart(TESObjectDOOR* self, void* arg, uint8_t flag, uint8_t flag2)
+extern "C" void TESObjectDOOR_HandleCloseStart(TESObjectDOOR* self, TESObjectREFR* arg, uint8_t flag, bool flag2)
 {
     if (flag2 != 0) {
         return;
@@ -1478,10 +1479,12 @@ bool TESObjectREFR::TESObjectDOOR_CanActorIgnoreLock(Actor* actor, bool allowInt
 
 // @f4 0x14033df70
 namespace ns_TESObjectDOOR_CanActorOpenDoor {
+class Actor;
+class TESObjectREFR;
 extern "C" void DoorLock_ctor_TESObjectREFR(void* self, void* src);
 extern "C" void DoorLock_CanActorUnlockDoorLock_Actor(void* self, void* a, void* b, void* c);
 
-extern "C" void TESObjectDOOR_CanActorOpenDoor(void* a, void* b, void* c)
+extern "C" void TESObjectDOOR_CanActorOpenDoor(TESObjectREFR* a, Actor* b, void* c)
 {
     uint8_t buf[0x40];
     DoorLock_ctor_TESObjectREFR(buf, a);
@@ -1921,6 +1924,7 @@ void TESObjectDOOR::LinkRandomTeleportDoors(TESObjectREFR *apDoor1,
 
 // @f4 0x14033f6d0
 namespace ns_TESObjectDOOR_BreakTeleportLink {
+class TESObjectREFR;
 struct Object;
 struct Object2;
 struct Object3;
@@ -1949,7 +1953,7 @@ void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitiv
 void* TESObjectREFR_RemoveTeleport(void*);
 Object* TESObjectREFR_GetTeleport(void*);
 
-void TESObjectDOOR_BreakTeleportLink(void* apDoor)
+void TESObjectDOOR_BreakTeleportLink(TESObjectREFR* apDoor)
 {
     void* tmp;
     int tmp2;
@@ -2117,9 +2121,10 @@ void DoorLockpick_NotifyOfLockpick(uint64_t first, uint64_t second)
 
 // @f4 0x14033f8b0
 namespace ns_HasKeyframedDoorLayer {
+class NiAVObject;
 extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(void* self, void** out);
 
-extern "C" uint8_t HasKeyframedDoorLayer(void* self)
+extern "C" uint8_t HasKeyframedDoorLayer(NiAVObject* self)
 {
     uint8_t result = 0;
     if (self != nullptr) {

@@ -80,6 +80,7 @@ void Trespass_UnregisterSink(Object* object)
 
 // @f4 0x140f5bc50
 namespace ns_Trespass_NotifyOfTrespass {
+class Actor;
 void* Trespass_QEventSource();
 void BSTEventSource_Trespass_Event_Notify(void* apThis, void** apValue);
 

@@ -90,6 +90,7 @@ uint32_t GetParamCount(const AutoPropGetFunction*)
 
 // @f4 0x14276d710
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetParam {
+class BSFixedString;
 // The C runtime's exit-handler registration; used to destroy a static object.
 extern "C" int atexit_atonexit(void (__cdecl* function)(void));
 
@@ -126,20 +127,20 @@ namespace Internal {
 class AutoPropGetFunction {
 public:
     // Virtual function slot 6.  src: RTTI
-    void GetParam(uint32_t index, BSFixedString* name, TypeInfo* value) const;
+    void GetParam(uint32_t index, BSFixedString& name, TypeInfo* value) const;
 };
 
 // A property getter declares no parameters, so the caller's slots are filled
 // with the shared empty name and an unset value and nothing is reported.
 // src: reasoned name (the setter twin's slot reports its single argument)
-void AutoPropGetFunction::GetParam(uint32_t index, BSFixedString* name, TypeInfo* value) const
+void AutoPropGetFunction::GetParam(uint32_t index, BSFixedString& name, TypeInfo* value) const
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(reinterpret_cast<void (__cdecl*)(void)>(&atexit_BSFixedString_QEmptyString_empty_address));
     }
-    BSFixedString_operator_assign(name, &BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&name, &BSFixedString_QEmptyString_empty);
     *value = TypeInfo();
 }
 

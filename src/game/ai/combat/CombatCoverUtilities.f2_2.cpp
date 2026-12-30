@@ -225,7 +225,7 @@ struct CombatNavmeshSearchNode
     float Location_z;
 };
 
-float CombatPathingGoalPolicyFindCover_GetHeuristic(CombatPathingGoalPolicyFindCover* object, const CombatNavmeshSearchNode& point)
+float CombatPathingGoalPolicyFindCover_GetHeuristic(const CombatPathingGoalPolicyFindCover* object, const CombatNavmeshSearchNode& point)
 {
     CombatCoverSearch* shape = object->spCoverSearch;
     float dx = point.Location_x - shape->SearchData_ThreatLocation_x;

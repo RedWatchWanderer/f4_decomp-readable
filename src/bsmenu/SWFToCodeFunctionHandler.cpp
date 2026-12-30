@@ -100,6 +100,7 @@ void SWFToCodeFunctionHandler::RegisterCodeObject(void* apArg2, Value* apArg3)
 
 // @f4 0x142110220
 namespace ns_SWFToCodeFunctionHandler_UnregisterCodeObject {
+class SWFToCodeFunctionHandler;
 struct Value;
 
 struct Value
@@ -122,7 +123,7 @@ void* Scaleform_GFx_Value_ObjectInterface_Invoke(void*, void*, int, void*, __int
 void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*);
 void* Scaleform_GFx_Value_ObjectInterface_SetMember(void*, void*, void*, void*, unsigned char);
 
-void SWFToCodeFunctionHandler_UnregisterCodeObject(void* apArg1, Value* apArg2)
+void SWFToCodeFunctionHandler_UnregisterCodeObject(SWFToCodeFunctionHandler* apArg1, Value* apArg2)
 {
     if ((apArg2->m8 & 0x8f) != 0)
     {
@@ -175,6 +176,7 @@ void SWFToCodeFunctionHandler_Call(ButtonBarMenu* object)
 
 // @f4 0x142110390
 namespace ns_SWFToCodeFunctionHandler_MapCodeMethodToASFunction {
+class SWFToCodeFunctionHandler;
 struct Value {
     void* data;
     uint32_t flags;
@@ -201,7 +203,7 @@ void Scaleform_GFx_Movie_CreateFunction(void* context, Value* buffer, void* sour
 void Scaleform_GFx_Value_ObjectInterface_SetMember(void* target, void* extra, void* destination, Value* buffer, bool flag);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* data, Value* buffer, void* owner);
 
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* source, void* destination, int length)
+void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(SWFToCodeFunctionHandler* source, void* destination, int length)
 {
     if (nsSWFFunctionHandler_spMovie && (nsSWFFunctionHandler_CodeObj_Type & 0x8f) != 1) {
         Value buffer;

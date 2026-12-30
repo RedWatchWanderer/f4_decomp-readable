@@ -339,6 +339,7 @@ void SetOptionalForm65(void *object, void *form) {
 
 // @f4 0x140306380
 namespace ns_BGSTalkingActivator_GetTempRef {
+class Actor;
 class TESObjectREFR;
 struct BGSTalkingActivator {
     char m_pad_0x0[0x148];
@@ -954,10 +955,10 @@ struct TESTopic {
     uint64_t unk30;
     uint64_t pOwnerBranch;
     TESQuest* pOwnerQuest;
-    void* GetOwnerQuest();
+    TESQuest* GetOwnerQuest();
 };
 
-void* TESTopic::GetOwnerQuest() {
+TESQuest* TESTopic::GetOwnerQuest() {
     return pOwnerQuest;
 }
 }   // namespace ns_TESTopic_GetOwnerQuest

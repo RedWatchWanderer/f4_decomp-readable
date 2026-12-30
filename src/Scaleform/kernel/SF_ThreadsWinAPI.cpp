@@ -317,7 +317,7 @@ extern uint8_t Scaleform_Mutex_AreadyLockedAcquireInterface_vftable[];
 extern "C" __declspec(dllimport) uint64_t __stdcall CreateMutexA(uint32_t, uint32_t, uint32_t);
 extern "C" __declspec(dllimport) uint64_t __stdcall CreateSemaphoreA(uint32_t, uint32_t, uint32_t, uint32_t);
 
-uint64_t Scaleform_MutexImpl_ctor(uint8_t* self, uint64_t pmutex, uint8_t recursive)
+uint64_t Scaleform_MutexImpl_ctor(uint8_t* self, uint64_t pmutex, bool recursive)
 {
     uint64_t r0;
     uint64_t r1;
@@ -2576,7 +2576,7 @@ void Scaleform_Thread_SetThreadName() {
 namespace ns_Scaleform_Thread_Sleep {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t);
 
-uint8_t Scaleform_Thread_Sleep(int secs)
+uint8_t Scaleform_Thread_Sleep(unsigned int secs)
 {
   Sleep((uint32_t)(secs * 1000));
   return 1;

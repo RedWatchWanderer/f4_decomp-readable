@@ -319,7 +319,7 @@ void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void IOManager_Pause(uint64_t);
 void BSGraphics_Renderer_Lock(uint64_t);
 
-void MemoryLevelManager_BeginMemoryFree(int64_t self,char *aFreeData,char abLockRenderer,char abPauseIOManager)
+void MemoryLevelManager_BeginMemoryFree(int64_t self,char *aFreeData,bool abLockRenderer,bool abPauseIOManager)
 
 {
   if ((abPauseIOManager != '\0') && (*(char *)&((fields::MemoryLevelManager *)self)->bBackgroundThreadOOM == '\0')) {

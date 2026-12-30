@@ -654,14 +654,14 @@ void BSFixedString_ctor_2(void* string, const void* other);  // copies the strin
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies the string with
 // 0x141b41d70 and the plain fields one by one; returns the copy.
-HUDEnemyHealthDisplayData* HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter(HUDEnemyHealthDisplayData* record, const HUDEnemyHealthDisplayData* other)
+HUDEnemyHealthDisplayData* HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter(HUDEnemyHealthDisplayData* record, const HUDEnemyHealthDisplayData& other)
 {
-    BSFixedString_ctor_2(&record->TargetName, &other->TargetName);
-    record->EnemyHealth = other->EnemyHealth;
-    record->BackgroundHealth = other->BackgroundHealth;
-    record->UseHUDWarningColor = other->UseHUDWarningColor;
-    record->ShowLegendaryIcon = other->ShowLegendaryIcon;
-    record->ShowSkullIcon = other->ShowSkullIcon;
+    BSFixedString_ctor_2(&record->TargetName, &other.TargetName);
+    record->EnemyHealth = other.EnemyHealth;
+    record->BackgroundHealth = other.BackgroundHealth;
+    record->UseHUDWarningColor = other.UseHUDWarningColor;
+    record->ShowLegendaryIcon = other.ShowLegendaryIcon;
+    record->ShowSkullIcon = other.ShowSkullIcon;
     return record;
 }
 }   // namespace ns_HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter

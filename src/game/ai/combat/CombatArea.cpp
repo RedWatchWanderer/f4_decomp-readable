@@ -679,6 +679,7 @@ void CombatAreaShape_SaveGame(CombatAreaShape* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x140ffba20
 namespace ns_CombatAreaShape_LoadGame {
+class BGSLoadGameBuffer;
 extern "C" void CombatArea_LoadGame(void* self);
 extern "C" void CombatMathUtilities_Load_Shape(void* self, void* src);
 extern "C" void BGSLoadGameBuffer_LoadFormID(void* self, uint32_t* out);
@@ -691,7 +692,7 @@ struct CombatAreaShape {
     void* pSpace;
 };
 
-extern "C" void CombatAreaShape_LoadGame(CombatAreaShape* self, void* arg)
+extern "C" void CombatAreaShape_LoadGame(CombatAreaShape* self, BGSLoadGameBuffer* arg)
 {
     CombatArea_LoadGame(self);
     CombatMathUtilities_Load_Shape(arg, self->field30);
@@ -1346,6 +1347,7 @@ void* CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGam
 
 // @f4 0x140ffd2f0
 namespace ns_CombatAreaHoldPosition_LoadGame {
+class BGSLoadGameBuffer;
 struct NiObject;
 
 struct CombatAreaHoldPosition
@@ -1377,7 +1379,7 @@ void AITimer_LoadGame(NiObject*, void*);
 void CombatAreaReference_LoadGame(void*, void*);
 bool BSTArray_SetSize_CombatAreaHoldPosition(void*, uint32_t);
 
-void CombatAreaHoldPosition_LoadGame(CombatAreaHoldPosition* apThis, void* buffer)
+void CombatAreaHoldPosition_LoadGame(CombatAreaHoldPosition* apThis, BGSLoadGameBuffer* buffer)
 {
     CombatAreaReference_LoadGame(apThis, buffer);
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(buffer);

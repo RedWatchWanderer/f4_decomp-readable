@@ -33,11 +33,12 @@ extern "C" void* ITempEffectFactory_GetFactory(uint8_t index)
 
 // @f4 0x14072e470
 namespace ns_ITempEffectFactory_RegisterFactory {
+class ITempEffectFactory;
 extern "C" void* memset_2(void* dest, int value, size_t count);
 extern "C" uint8_t bTempEffectFactoriesInitialized;
 extern "C" void* pTempEffectFactoriesA;
 
-extern "C" void ITempEffectFactory_RegisterFactory(uint8_t index, void* value)
+extern "C" void ITempEffectFactory_RegisterFactory(uint8_t index, ITempEffectFactory* value)
 {
     if (bTempEffectFactoriesInitialized == 0) {
         memset_2(&pTempEffectFactoriesA, 0, 0x60);

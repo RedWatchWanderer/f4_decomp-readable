@@ -511,6 +511,7 @@ bool TESObjectREFR::SetSequencePosition(NiControllerManager* apManager, const ch
 
 // @f4 0x1403f2e80
 namespace ns_TESObjectREFR_SaveControllerManager {
+class BGSSaveGameBuffer;
 extern float fCellAppTime; // the default scale
 
 // src: reasoned (an entry with a name at 0x10 and a count at 0x68)
@@ -541,7 +542,7 @@ void        SequenceSaveGame(NiControllerSequence* entry, void* writer, float sc
 void        BGSSaveGameBuffer_SaveVariableSizedValue_2(void* writer, uint32_t count, uint32_t start);
 
 // Writes every used entry of the form (scaled; -1 means the default scale), then closes the list with the count.
-void TESObjectREFR_SaveControllerManager(NiControllerManager* form, void* writer, float scale)
+void TESObjectREFR_SaveControllerManager(NiControllerManager* form, BGSSaveGameBuffer* writer, float scale)
 {
     if (scale == -1.0f)
         scale = fCellAppTime;
@@ -1646,7 +1647,7 @@ struct ReferenceActorValueOwner
         return reinterpret_cast<ActorValueEventSource*>(reinterpret_cast<uint8_t*>(this) + 8);
     }
 
-    void TESObjectREFR_ModBaseActorValue(const ActorValueInfo* value, float delta);
+    void TESObjectREFR_ModBaseActorValue(const ActorValueInfo& value, float delta);
 };
 
 ActorValueStorage* CreateActorValueStorage(TESObjectREFR* reference);
@@ -1655,18 +1656,18 @@ void ActorValueStorage_SetBaseActorValue(ActorValueStorage* storage, const Actor
 void TESObjectREFR_CheckActorValueStorage(TESObjectREFR* reference, const ActorValueInfo* value);
 void BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(ActorValueEventSource* source, const ActorValueChangeEvent* event);
 
-void ReferenceActorValueOwner::TESObjectREFR_ModBaseActorValue(const ActorValueInfo* value, float delta)
+void ReferenceActorValueOwner::TESObjectREFR_ModBaseActorValue(const ActorValueInfo& value, float delta)
 {
     if (delta != 0.0f)
     {
         TESObjectREFR* reference = Reference();
         ActorValueStorage* storage = CreateActorValueStorage(reference);
-        const float amount = ActorValueStorage_GetBaseActorValue(storage, value);
-        ActorValueStorage_SetBaseActorValue(storage, value, amount + delta);
-        TESObjectREFR_CheckActorValueStorage(reference, value);
+        const float amount = ActorValueStorage_GetBaseActorValue(storage, &value);
+        ActorValueStorage_SetBaseActorValue(storage, &value, amount + delta);
+        TESObjectREFR_CheckActorValueStorage(reference, &value);
         reference->AddChange(0x80000000u);
 
-        const ActorValueChangeEvent event = { value, reference };
+        const ActorValueChangeEvent event = { &value, reference };
         BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(Events(), &event);
     }
 }

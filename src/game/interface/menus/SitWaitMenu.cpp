@@ -162,7 +162,7 @@ struct SitWaitMenu
     uint8_t unk62[0x6];
     uint32_t menuFlags;  // 0x68
 
-    uint32_t ProcessMessage(UIMessage* message);
+    uint32_t ProcessMessage(UIMessage& message);
 };
 
 extern InputLayer* BSTSingletonSDMBase_pinstanceS_ControlMap;
@@ -173,14 +173,14 @@ void SitWaitMenu_UpdateSitWaitVisibility(SitWaitMenu* menu);
 void ControlMap_SetInputContext(InputLayer* layer, uint32_t context, bool enable);
 
 // Handles a menu message: on update for this menu, refreshes the sitting state and the input context when it changed.
-uint32_t SitWaitMenu::ProcessMessage(UIMessage* message)
+uint32_t SitWaitMenu::ProcessMessage(UIMessage& message)
 {
-    if (message->type != 0)
+    if (message.type != 0)
     {
         if (sitting)
-            return IMenu_ProcessMessage(this, message);
+            return IMenu_ProcessMessage(this, &message);
     }
-    else if (message->menu.data == InterfaceStrings_QSitWaitMenu()->data)
+    else if (message.menu.data == InterfaceStrings_QSitWaitMenu()->data)
     {
         bool wasSitting = sitting;
         SitWaitMenu_UpdateSitWaitVisibility(this);

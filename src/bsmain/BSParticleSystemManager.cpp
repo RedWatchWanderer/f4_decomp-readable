@@ -1213,7 +1213,7 @@ extern unsigned char ParticleSystemManagerLock[];
 void BSReadWriteLock_LockForRead(__int64);
 void BSReadWriteLock_UnlockRead(__int64);
 
-void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, int value)
+void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, unsigned int value)
 {
     __int64 ptr;
     __int64 value4;
@@ -1292,6 +1292,7 @@ SceneObject* BSParticleSystemManager::BSParticleSystemManager_GetMasterParticleS
 
 // @f4 0x141cd67c0
 namespace ns_BSParticleSystemManager_FindChildIndex {
+class NiAVObject;
 extern "C" unsigned char ParticleSystemManagerLock[];
 extern "C" void BSReadWriteLock_LockForRead(void*);
 extern "C" void BSReadWriteLock_UnlockRead(void*);
@@ -1302,10 +1303,10 @@ struct BSParticleSystemManager
     void** m_kChildren_m_pBase;
     uint8_t pad130[0x2];
     unsigned short m_kChildren_m_usSize;
-    unsigned int FindChildIndex(void* apChild);
+    unsigned int FindChildIndex(NiAVObject* apChild);
 };
 
-unsigned int BSParticleSystemManager::FindChildIndex(void* apChild)
+unsigned int BSParticleSystemManager::FindChildIndex(NiAVObject* apChild)
 {
     unsigned int index;
     unsigned int count;
@@ -1338,6 +1339,7 @@ found:
 
 // @f4 0x141cd6830
 namespace ns_BSParticleSystemManager_ReplaceEmitterRecurse {
+class BSMasterParticleSystem;
 // Reference: saved confirmed F03 FUN_00aae800 traversal; target omits logging/world checks and instead marks system and assigns modifier context.
 extern const unsigned char NiParticleSystem_ms_RTTI[],BSPSysMultiTargetEmitterCtlr_ms_RTTI[];
 struct Modifier {virtual void slot0();virtual void slot1();virtual const void* GetRTTI();
@@ -1418,7 +1420,7 @@ void* field180;
 void* field188;
 void* field190;
 unsigned field198;unsigned short field19c;bool marked;};
-bool BSParticleSystemManager_ReplaceEmitterRecurse(Object* object,void* context){if(!object)return false;if(object->Category()){if(object->GetRTTI()==NiParticleSystem_ms_RTTI){object->marked=true;Modifier* modifier=object->modifiers;while(modifier){if(modifier->GetRTTI()==BSPSysMultiTargetEmitterCtlr_ms_RTTI){modifier->context=context;return true;}modifier=modifier->next;}}return false;}else{Object* node=object?object->AsNode():0;if(node){unsigned count=node->count;for(unsigned i=0;i<count;++i){Object* child=node->children[i];if(child && !BSParticleSystemManager_ReplaceEmitterRecurse(child,context))return false;}}}return true;}
+bool BSParticleSystemManager_ReplaceEmitterRecurse(Object* object,BSMasterParticleSystem* context){if(!object)return false;if(object->Category()){if(object->GetRTTI()==NiParticleSystem_ms_RTTI){object->marked=true;Modifier* modifier=object->modifiers;while(modifier){if(modifier->GetRTTI()==BSPSysMultiTargetEmitterCtlr_ms_RTTI){modifier->context=context;return true;}modifier=modifier->next;}}return false;}else{Object* node=object?object->AsNode():0;if(node){unsigned count=node->count;for(unsigned i=0;i<count;++i){Object* child=node->children[i];if(child && !BSParticleSystemManager_ReplaceEmitterRecurse(child,context))return false;}}}return true;}
 }   // namespace ns_BSParticleSystemManager_ReplaceEmitterRecurse
 
 // @f4 0x141cd6950

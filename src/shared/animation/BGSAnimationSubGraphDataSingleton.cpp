@@ -432,7 +432,7 @@ struct ReadGuard
 };
 
 bool BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData(BGSAnimationSubGraphDataSingleton* table, uint32_t id, const LookupContext* context,
-                  BSFixedString* output, ReferenceQueue* references)
+                  BSFixedString& output, ReferenceQueue* references)
 {
     bool found = false;
     ReadGuard guard;
@@ -441,7 +441,7 @@ bool BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData(BGSAnimationSubGraph
     if (entry)
     {
         found = true;
-        BSFixedString_operator_assign(output, entry->value);
+        BSFixedString_operator_assign(&output, entry->value);
         BSTArray_AppendTo_BSFixedString_8_32(&entry->references, references);
     }
     guard.Leave();

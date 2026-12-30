@@ -4940,7 +4940,7 @@ struct ImageCreateExportInfo
 
 void Scaleform_String_ctor_SF_String_2(void*, void*, int, int);
 
-void* Scaleform_GFx_ImageCreateExportInfo_ctor(ImageCreateExportInfo* apArg1, void* apArg2, int apArg3, int apArg4)
+void* Scaleform_GFx_ImageCreateExportInfo_ctor(ImageCreateExportInfo* apArg1, void* apArg2, unsigned int apArg3, int apArg4)
 {
     apArg1->Type = 2;
     apArg1->pHeap = apArg2;
@@ -5365,7 +5365,7 @@ struct SceneInfo
 
 void Scaleform_StringDH_CopyConstructHelper(void*, void*, void*, int);
 
-void* Scaleform_GFx_MovieDataDef_SceneInfo_ctor_MemoryHeap(SceneInfo* apArg1, void* apArg2, void* apArg3, int apArg4)
+void* Scaleform_GFx_MovieDataDef_SceneInfo_ctor_MemoryHeap(SceneInfo* apArg1, void* apArg2, void* apArg3, unsigned long apArg4)
 {
     Scaleform_StringDH_CopyConstructHelper(apArg1, apArg3, apArg2, apArg4);
     apArg1->Offset = apArg4;
@@ -10767,7 +10767,7 @@ void Scaleform_GFx_MovieDefImpl_BindTaskData_AddResourceImportMovie(Scaleform::G
 namespace ns_Scaleform_GFx_DataAllocator_AllocIndividual {
 typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
 
-uint64_t * Scaleform_GFx_DataAllocator_AllocIndividual(int64_t self,int64_t bytes)
+uint64_t * Scaleform_GFx_DataAllocator_AllocIndividual(int64_t self,unsigned __int64 bytes)
 {
   uint64_t *value1;
 

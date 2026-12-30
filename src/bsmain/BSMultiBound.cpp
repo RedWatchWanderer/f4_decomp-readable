@@ -122,9 +122,10 @@ void BSMultiBound::LinkObject(NiStream& stream)
 
 // @f4 0x141caa700
 namespace ns_BSMultiBound_RegisterStreamables {
+class BSMultiBound;
 extern "C" bool NiObject_RegisterStreamables(void* self, void* arg);
 
-extern "C" bool BSMultiBound_RegisterStreamables(void* self, void* arg)
+extern "C" bool BSMultiBound_RegisterStreamables(BSMultiBound* self, void* arg)
 {
     if (!NiObject_RegisterStreamables(self, arg)) {
         return false;
@@ -169,10 +170,10 @@ struct BSMultiBound
 
 void NiObject_SaveBinary();
 
-void BSMultiBound_SaveBinary(BSMultiBound* apThis, NiStream* apArg1)
+void BSMultiBound_SaveBinary(BSMultiBound* apThis, NiStream& apArg1)
 {
 	NiObject_SaveBinary();
-	apArg1->SaveLinkID(apThis->spShape);
+	apArg1.SaveLinkID(apThis->spShape);
 }
 }   // namespace ns_BSMultiBound_SaveBinary
 

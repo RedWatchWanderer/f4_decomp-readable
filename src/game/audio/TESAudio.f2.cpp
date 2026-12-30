@@ -104,12 +104,12 @@ static __forceinline void Apply(Object* object, Object* fieldObject,
     BSSoundHandle_Play(object);
 }
 
-void TESAudio_PlayWeaponFireSounds(BGSSoundKeywordMapping* source, NiAVObject* subject,
+void TESAudio_PlayWeaponFireSounds(BGSSoundKeywordMapping* source, NiAVObject& subject,
                    Object* first, Object* second)
 {
     float scale = BSTimer_fGlobalTimeMultiplierTarget;
     float factor = VATS_GetUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS, 0) * scale;
-    float value = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &subject->m_kWorld_m_Translate_x);
+    float value = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), &subject.m_kWorld_m_Translate_x);
 
     Object* fieldObject;
     bool high;
@@ -125,7 +125,7 @@ void TESAudio_PlayWeaponFireSounds(BGSSoundKeywordMapping* source, NiAVObject* s
     }
 
     if (fieldObject)
-        Apply(first, fieldObject, subject, value);
+        Apply(first, fieldObject, &subject, value);
 
     if (high)
         return;
@@ -139,7 +139,7 @@ void TESAudio_PlayWeaponFireSounds(BGSSoundKeywordMapping* source, NiAVObject* s
         if (!secondaryField)
             return;
     }
-    Apply(second, secondaryField, subject, value);
+    Apply(second, secondaryField, &subject, value);
 }
 }   // namespace ns_TESAudio_PlayWeaponFireSounds
 

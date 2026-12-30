@@ -5730,7 +5730,7 @@ struct Variable {
     uint64_t unk08;
 };
 
-extern "C" void BSScript_Variable_FromBool(Variable* self, uint8_t flag)
+extern "C" void BSScript_Variable_FromBool(Variable* self, bool flag)
 {
     int result = BSScript_TypeInfo_GetRawType(self);
     if (result == 5) {
@@ -5881,10 +5881,10 @@ struct NiTexture {
     uint64_t unk18;
     uint64_t m_pkPrev;
     NiTexture* m_pkNext;
-    void* GetListNext();
+    NiTexture* GetListNext();
 };
 
-void* NiTexture::GetListNext() {
+NiTexture* NiTexture::GetListNext() {
     return m_pkNext;
 }
 }   // namespace ns_NiTexture_GetListNext
@@ -6092,10 +6092,10 @@ struct TESQuestStageItem {
     uint64_t m_pNextQuest;
     uint64_t unk10;
     TESQuest* m_pOwner;
-    void* GetOwner();
+    TESQuest* GetOwner();
 };
 
-void* TESQuestStageItem::GetOwner() {
+TESQuest* TESQuestStageItem::GetOwner() {
     return m_pOwner;
 }
 }   // namespace ns_TESQuestStageItem_GetOwner
@@ -9024,7 +9024,7 @@ void BSTaskThread_SetUpdateSleepValue(unsigned int value)
 // @f4 0x140551600
 namespace ns_ImageSpaceEffectScalableAmbientObscuranceCS_SetUseAsync {
 extern unsigned char ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync;
-void ImageSpaceEffectScalableAmbientObscuranceCS_SetUseAsync(unsigned char value)
+void ImageSpaceEffectScalableAmbientObscuranceCS_SetUseAsync(bool value)
 {
     ImageSpaceEffectScalableAmbientObscuranceCS_UseAsync = value;
 }
@@ -9035,10 +9035,10 @@ namespace ns_BSFaceGenManager_SetUseEmotions {
 struct BSFaceGenManager {
     char m_pad[0x34a4];
     unsigned char bEmotions;
-    void SetUseEmotions(unsigned char v);
+    void SetUseEmotions(bool v);
 };
 
-void BSFaceGenManager::SetUseEmotions(unsigned char v) { bEmotions = v; }
+void BSFaceGenManager::SetUseEmotions(bool v) { bEmotions = v; }
 }   // namespace ns_BSFaceGenManager_SetUseEmotions
 
 // @f4 0x140551620
@@ -9046,10 +9046,10 @@ namespace ns_BSFaceGenManager_SetUseProceduralEyeBlinking {
 struct BSFaceGenManager {
     char m_pad[0x34f0];
     unsigned char bUseProceduralEyeBlinking;
-    void SetUseProceduralEyeBlinking(unsigned char v);
+    void SetUseProceduralEyeBlinking(bool v);
 };
 
-void BSFaceGenManager::SetUseProceduralEyeBlinking(unsigned char v) { bUseProceduralEyeBlinking = v; }
+void BSFaceGenManager::SetUseProceduralEyeBlinking(bool v) { bUseProceduralEyeBlinking = v; }
 }   // namespace ns_BSFaceGenManager_SetUseProceduralEyeBlinking
 
 // @f4 0x140551630
@@ -9111,10 +9111,10 @@ namespace ns_ShadowSceneNode_SetWireframe {
 struct ShadowSceneNode {
     char m_pad[0x226];
     unsigned char bWireframe;
-    void SetWireframe(unsigned char v);
+    void SetWireframe(bool v);
 };
 
-void ShadowSceneNode::SetWireframe(unsigned char v) { bWireframe = v; }
+void ShadowSceneNode::SetWireframe(bool v) { bWireframe = v; }
 }   // namespace ns_ShadowSceneNode_SetWireframe
 
 // @f4 0x140551690

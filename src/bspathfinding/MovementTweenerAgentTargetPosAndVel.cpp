@@ -205,11 +205,11 @@ struct MovementTweenerAgentTargetPosAndVel
 	float fClipTime;
 	bool UpdateToFaceTarget;
 
-	void Init(BSPathingStreamRead* arInitStream);
+	void Init(BSPathingStreamRead& arInitStream);
 };
 
 // MovementTweenerAgentTargetPosAndVel::Init
-void MovementTweenerAgentTargetPosAndVel::Init(BSPathingStreamRead* arInitStream)
+void MovementTweenerAgentTargetPosAndVel::Init(BSPathingStreamRead& arInitStream)
 {
 	State.fCurrentTime = 0.0f;
 	State.PreviousLocation.SetToZero();
@@ -223,7 +223,7 @@ void MovementTweenerAgentTargetPosAndVel::Init(BSPathingStreamRead* arInitStream
 	fStartTimeRotate = 0.0f;
 	fEndTimeRotate = 0.0f;
 	fClipTime = 0.0f;
-	arInitStream->DoRead_11(&UpdateToFaceTarget);
+	arInitStream.DoRead_11(&UpdateToFaceTarget);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_Init
 
@@ -241,11 +241,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementTweenerAgentTargetPosAndVel's vtable); the function's name is not known. Keeps the registry at +0x98 and asks it
 // for its two interfaces, stored at +0x20 and +0x28.
-void MovementTweenerAgentTargetPosAndVel_RegisterWithController(MovementTweenerAgentTargetPosAndVel* object, IMovementControllerRegisterInterface* registry)
+void MovementTweenerAgentTargetPosAndVel_RegisterWithController(MovementTweenerAgentTargetPosAndVel* object, IMovementControllerRegisterInterface& registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x98) = registry;
-    registry->Find(&IMovementSetCorrectionData_TypeString, bytes + 0x20);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x98) = &registry;
+    registry.Find(&IMovementSetCorrectionData_TypeString, bytes + 0x20);
     (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x98))->Find(&IMovementQueryTweenerState_TypeString, bytes + 0x28);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_RegisterWithController
@@ -394,33 +394,33 @@ public:
 	virtual void V10(unsigned int);
 };
 
-void MovementTweenerAgentTargetPosAndVel_SaveGame(MovementTweenerAgentTargetPosAndVel* apThis, BSPathingStreamWrite* apArg1)
+void MovementTweenerAgentTargetPosAndVel_SaveGame(const MovementTweenerAgentTargetPosAndVel* apThis, BSPathingStreamWrite& apArg1)
 {
-	apArg1->V1(apThis->GoalLocation_x);
-	apArg1->V1(apThis->GoalLocation_y);
-	apArg1->V1(apThis->GoalLocation_z);
-	apArg1->V1(apThis->EndVelocity_x);
-	apArg1->V1(apThis->EndVelocity_y);
-	apArg1->V1(apThis->EndVelocity_z);
-	apArg1->V1(apThis->GoalRotation_x);
-	apArg1->V1(apThis->GoalRotation_y);
-	apArg1->V1(apThis->GoalRotation_z);
-	apArg1->V1(apThis->EndRotSpeed_x);
-	apArg1->V1(apThis->EndRotSpeed_y);
-	apArg1->V1(apThis->EndRotSpeed_z);
-	apArg1->V1(apThis->fStartTime);
-	apArg1->V1(apThis->fEndTime);
-	apArg1->V1(apThis->fClipTime);
-	apArg1->V1(apThis->State_fCurrentTime);
-	apArg1->V1(apThis->State_PreviousLocation_x);
-	apArg1->V1(apThis->State_PreviousLocation_y);
-	apArg1->V1(apThis->State_PreviousLocation_z);
-	apArg1->V1(apThis->State_PreviousEuler_x);
-	apArg1->V1(apThis->State_PreviousEuler_y);
-	apArg1->V1(apThis->State_PreviousEuler_z);
-	apArg1->V10(apThis->UpdateToFaceTarget);
-	apArg1->V1(apThis->fStartTimeRotate);
-	apArg1->V1(apThis->fEndTimeRotate);
+	apArg1.V1(apThis->GoalLocation_x);
+	apArg1.V1(apThis->GoalLocation_y);
+	apArg1.V1(apThis->GoalLocation_z);
+	apArg1.V1(apThis->EndVelocity_x);
+	apArg1.V1(apThis->EndVelocity_y);
+	apArg1.V1(apThis->EndVelocity_z);
+	apArg1.V1(apThis->GoalRotation_x);
+	apArg1.V1(apThis->GoalRotation_y);
+	apArg1.V1(apThis->GoalRotation_z);
+	apArg1.V1(apThis->EndRotSpeed_x);
+	apArg1.V1(apThis->EndRotSpeed_y);
+	apArg1.V1(apThis->EndRotSpeed_z);
+	apArg1.V1(apThis->fStartTime);
+	apArg1.V1(apThis->fEndTime);
+	apArg1.V1(apThis->fClipTime);
+	apArg1.V1(apThis->State_fCurrentTime);
+	apArg1.V1(apThis->State_PreviousLocation_x);
+	apArg1.V1(apThis->State_PreviousLocation_y);
+	apArg1.V1(apThis->State_PreviousLocation_z);
+	apArg1.V1(apThis->State_PreviousEuler_x);
+	apArg1.V1(apThis->State_PreviousEuler_y);
+	apArg1.V1(apThis->State_PreviousEuler_z);
+	apArg1.V10(apThis->UpdateToFaceTarget);
+	apArg1.V1(apThis->fStartTimeRotate);
+	apArg1.V1(apThis->fEndTimeRotate);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_SaveGame
 
@@ -555,7 +555,7 @@ class MovementTweenerAgentTargetPosAndVel;
 
 // src: RTTI (slot 1 of MovementTweenerAgentTargetPosAndVel's vtable); the function's name is not known. Answers whether
 // the time at +0x20 lies in the window [+0x58, +0x5C).
-bool MovementTweenerAgentTargetPosAndVel_GetTweenerActive(MovementTweenerAgentTargetPosAndVel* object)
+bool MovementTweenerAgentTargetPosAndVel_GetTweenerActive(const MovementTweenerAgentTargetPosAndVel* object)
 {
     const float* fields = reinterpret_cast<const float*>(object);
     float time = fields[0x20 / 4];
@@ -569,7 +569,7 @@ class MovementTweenerAgentTargetPosAndVel;
 
 // src: RTTI (slot 2 of MovementTweenerAgentTargetPosAndVel's vtable); the function's name is not known. Returns the time
 // left until the end of the window (+0x5C minus +0x20), or 0 when none is left.
-float MovementTweenerAgentTargetPosAndVel_GetTweenerTimeRemaining(MovementTweenerAgentTargetPosAndVel* object)
+float MovementTweenerAgentTargetPosAndVel_GetTweenerTimeRemaining(const MovementTweenerAgentTargetPosAndVel* object)
 {
     const float* fields = reinterpret_cast<const float*>(object);
     float left = fields[0x5C / 4] - fields[0x20 / 4];
@@ -655,11 +655,11 @@ struct IMovementState
     virtual void DoGetEulerAngles(void*);
 };
 
-void MovementTweenerAgentTargetPosAndVel_SetCorrection(MovementTweenerAgentTargetPosAndVel* apArg1, NiPoint3* apArg2, Object3* apArg3, Object4* apArg4, Object5* apArg5, float apArg6, float apArg7, float apArg8, float apArg9, float apArg10)
+void MovementTweenerAgentTargetPosAndVel_SetCorrection(MovementTweenerAgentTargetPosAndVel* apArg1, const NiPoint3& apArg2, Object3* apArg3, Object4* apArg4, Object5* apArg5, float apArg6, float apArg7, float apArg8, float apArg9, float apArg10)
 {
-    apArg1->GoalLocation_x = apArg2->x;
-    apArg1->GoalLocation_y = apArg2->y;
-    apArg1->GoalLocation_z = apArg2->z;
+    apArg1->GoalLocation_x = apArg2.x;
+    apArg1->GoalLocation_y = apArg2.y;
+    apArg1->GoalLocation_z = apArg2.z;
     apArg1->GoalRotation_x = apArg3->m0;
     apArg1->GoalRotation_y = apArg3->m4;
     apArg1->GoalRotation_z = apArg3->m8;

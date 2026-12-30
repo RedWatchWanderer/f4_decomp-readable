@@ -63,26 +63,26 @@ struct hknpClosestHitCollector
     uint8_t m_hasHit;
 };
 
-void hknpClosestHitCollector_addHit(hknpClosestHitCollector* dest, const hknpCollisionResult* source)
+void hknpClosestHitCollector_addHit(hknpClosestHitCollector* dest, const hknpCollisionResult& source)
 {
-    if (dest->extent.value > source->extent.value)
+    if (dest->extent.value > source.extent.value)
     {
-        dest->blocks = source->blocks;
-        dest->extent.bits = source->extent.bits;
-        dest->m_hit_m_queryBodyInfo_m_bodyId = source->m_queryBodyInfo_m_bodyId;
-        dest->m_hit_m_queryBodyInfo_m_shapeMaterialId = source->m_queryBodyInfo_m_shapeMaterialId;
-        dest->m_hit_m_queryBodyInfo_m_shapeKey = source->m_queryBodyInfo_m_shapeKey;
-        dest->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo = source->m_queryBodyInfo_m_shapeCollisionFilterInfo;
-        dest->m_hit_m_queryBodyInfo_m_shapeUserData = source->m_queryBodyInfo_m_shapeUserData;
-        dest->m_hit_m_hitBodyInfo_m_bodyId = source->m_hitBodyInfo_m_bodyId;
-        dest->m_hit_m_hitBodyInfo_m_shapeMaterialId = source->m_hitBodyInfo_m_shapeMaterialId;
-        dest->m_hit_m_hitBodyInfo_m_shapeKey = source->m_hitBodyInfo_m_shapeKey;
-        dest->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo = source->m_hitBodyInfo_m_shapeCollisionFilterInfo;
-        dest->m_hit_m_hitBodyInfo_m_shapeUserData = source->m_hitBodyInfo_m_shapeUserData;
-        dest->m_hit_m_queryType = source->m_queryType;
-        dest->m_hit_m_hitResult = source->m_hitResult;
+        dest->blocks = source.blocks;
+        dest->extent.bits = source.extent.bits;
+        dest->m_hit_m_queryBodyInfo_m_bodyId = source.m_queryBodyInfo_m_bodyId;
+        dest->m_hit_m_queryBodyInfo_m_shapeMaterialId = source.m_queryBodyInfo_m_shapeMaterialId;
+        dest->m_hit_m_queryBodyInfo_m_shapeKey = source.m_queryBodyInfo_m_shapeKey;
+        dest->m_hit_m_queryBodyInfo_m_shapeCollisionFilterInfo = source.m_queryBodyInfo_m_shapeCollisionFilterInfo;
+        dest->m_hit_m_queryBodyInfo_m_shapeUserData = source.m_queryBodyInfo_m_shapeUserData;
+        dest->m_hit_m_hitBodyInfo_m_bodyId = source.m_hitBodyInfo_m_bodyId;
+        dest->m_hit_m_hitBodyInfo_m_shapeMaterialId = source.m_hitBodyInfo_m_shapeMaterialId;
+        dest->m_hit_m_hitBodyInfo_m_shapeKey = source.m_hitBodyInfo_m_shapeKey;
+        dest->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo = source.m_hitBodyInfo_m_shapeCollisionFilterInfo;
+        dest->m_hit_m_hitBodyInfo_m_shapeUserData = source.m_hitBodyInfo_m_shapeUserData;
+        dest->m_hit_m_queryType = source.m_queryType;
+        dest->m_hit_m_hitResult = source.m_hitResult;
         (&dest->m_hasHit)[0] = 1;
-        dest->broadcast = _mm_set1_ps(source->extent.value);
+        dest->broadcast = _mm_set1_ps(source.extent.value);
     }
 }
 

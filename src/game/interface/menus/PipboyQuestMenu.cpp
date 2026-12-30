@@ -166,6 +166,7 @@ void PipboyQuestMenu_UpdateData(PipboyQuestMenu* apThis)
 
 // @f4 0x140b99680
 namespace ns_PipboyQuestMenu_PopulateObjectivesData {
+class PipboyQuestMenu;
 struct Value;
 struct Object2;
 struct ObjectInterface;
@@ -236,7 +237,7 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(void*, void*, void*, const char*
 void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, void*, void*);
 void* Scaleform_GFx_Value_ObjectInterface_RemoveElements(void*, void*, int, int);
 
-void PipboyQuestMenu_PopulateObjectivesData(void* apThis, Object2* arObjectiveArray, Value* arSelectedQuest, Object5* arQuestMenu)
+void PipboyQuestMenu_PopulateObjectivesData(PipboyQuestMenu* apThis, Object2* arObjectiveArray, Value* arSelectedQuest, Object5* arQuestMenu)
 {
     uint32_t questFlags = arSelectedQuest->m8 & 0x8f;
     if ((uint32_t)(questFlags - 8) <= 3)

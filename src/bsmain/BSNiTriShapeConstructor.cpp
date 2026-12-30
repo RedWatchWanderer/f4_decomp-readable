@@ -110,12 +110,12 @@ struct BSNiTriShapeConstructor
     uint16_t* pIndicesArray;
     uint32_t uiVertexCount;
     uint32_t uiIndicesCount;
-    void AddTriangles(uint32_t count, const Source* source, const NiColorA* vertex);
+    void AddTriangles(uint32_t count, const Source* source, const NiColorA& vertex);
 };
 
 void BSNiTriShapeConstructor_Flush(BSNiTriShapeConstructor* builder);
 
-void BSNiTriShapeConstructor::AddTriangles(uint32_t count, const Source* source, const NiColorA* vertex)
+void BSNiTriShapeConstructor::AddTriangles(uint32_t count, const Source* source, const NiColorA& vertex)
 {
     if (uiVertexCount + count > 0xffff || uiIndicesCount + count > 0x2fffd)
         BSNiTriShapeConstructor_Flush(this);
@@ -129,7 +129,7 @@ void BSNiTriShapeConstructor::AddTriangles(uint32_t count, const Source* source,
 
     for (uint32_t i = 0; i < count; ++i)
     {
-        pColorArray[uiVertexCount + i] = *vertex;
+        pColorArray[uiVertexCount + i] = vertex;
         pIndicesArray[uiIndicesCount + i] = (uint16_t)i + (uint16_t)uiVertexCount;
     }
 
@@ -149,13 +149,13 @@ struct BSNiTriShapeConstructor {
     uint16_t* pIndicesArray;
     uint32_t uiVertexCount;
     uint32_t uiIndicesCount;
-    void AddTriangles(uint32_t vertexCount, uint32_t indexCount, const void* vertexData, const void* unkData, const uint16_t* indexData);
+    void AddTriangles(uint32_t vertexCount, uint32_t indexCount, const NiPoint3* vertexData, const NiColorA* unkData, const uint16_t* indexData);
 };
 
 void BSNiTriShapeConstructor_Flush(BSNiTriShapeConstructor* self);
 
 void BSNiTriShapeConstructor::AddTriangles(uint32_t vertexCount, uint32_t indexCount,
-                   const void* vertexData, const void* unkData, const uint16_t* indexData)
+                   const NiPoint3* vertexData, const NiColorA* unkData, const uint16_t* indexData)
 {
     if (uiVertexCount + vertexCount > 0xffff || uiIndicesCount + indexCount > 0x2fffd)
         BSNiTriShapeConstructor_Flush(this);

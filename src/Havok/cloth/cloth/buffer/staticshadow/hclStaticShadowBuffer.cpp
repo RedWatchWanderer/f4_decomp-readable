@@ -68,7 +68,7 @@ struct hclStaticShadowBufferDefinition
 extern void* hclStaticShadowBuffer_vftable[];
 void hclBuffer_ctor();
 
-hclStaticShadowBuffer* hclStaticShadowBuffer_ctor(hclStaticShadowBuffer* apThis, hclStaticShadowBufferDefinition* apArg1)
+hclStaticShadowBuffer* hclStaticShadowBuffer_ctor(hclStaticShadowBuffer* apThis, const hclStaticShadowBufferDefinition* apArg1)
 {
 	hclBuffer_ctor();
 	apThis->pVtable = hclStaticShadowBuffer_vftable;

@@ -324,7 +324,7 @@ extern "C" void TESActorBaseData_SetFlagBit(void* aObject, unsigned int aMask,
 
 // Sets or clears the two option bits on the object's flags word.
 // src: reasoned name
-void GameScript_BindTESNPCToScript_mem_ActorBase_SetEssential_ActorBase_SetEssential(void* aUnused, void* aUnused2, char* aObject, unsigned char aFlag)
+void GameScript_BindTESNPCToScript_mem_ActorBase_SetEssential_ActorBase_SetEssential(void* aUnused, void* aUnused2, char* aObject, bool aFlag)
 {
     void* flags = aObject + 0x68;
 

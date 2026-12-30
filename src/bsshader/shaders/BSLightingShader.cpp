@@ -1449,7 +1449,7 @@ extern LightShaderManager BSGraphics_gRenderer;
 extern const LightVector &BSGraphics_Renderer_QPosAdjust(LightShaderManager *);
 extern LightVector BSShaderManager_St_ForwardLightOffset_x;
 
-void BSLightingShader_GeometrySetupConstantPointLights(ConstantGroup *group, const BSRenderPass *pass, const XMMATRIX &matrix,
+void BSLightingShader_GeometrySetupConstantPointLights(ConstantGroup *group, BSRenderPass* pass, const XMMATRIX &matrix,
                    int count, int, float scale, int space) {
     LightConstant *colors = group->slot(BSShader_pCurrentPixelShader->color);
     LightConstant *positions = group->slot(BSShader_pCurrentPixelShader->position);
@@ -1950,7 +1950,7 @@ struct Context {
 extern __declspec(thread) Context* BSGraphics_pCurContext;
 extern Context* BSGraphics_pDefaultContext;
 
-void BSLightingShader_MaterialSetupTexture(uint32_t index, NiTexture* holder, BSLightingShaderMaterialBase* params, bool flag)
+void BSLightingShader_MaterialSetupTexture(uint32_t index, NiTexture* holder, const BSLightingShaderMaterialBase* params, bool flag)
 {
     uint32_t value = flag ? 0 : params->eTextureClampMode;
     Texture* source = holder ? holder->pRendererTexture : 0;

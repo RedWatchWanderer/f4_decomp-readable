@@ -250,6 +250,9 @@ void DamageEffect::AdjustForPerks(Actor *apCaster, MagicTarget *apTarget) {
 
 // @f4 0x140c59e60
 namespace ns_DamageEffect_Instantiate {
+class Actor;
+class EffectItem;
+class MagicItem;
 extern __declspec(thread) int32_t etMemContextS;
 
 struct AllocContext
@@ -306,7 +309,7 @@ public:
 	virtual void Unk00();
 };
 
-DamageEffect* DamageEffect_Instantiate(void* a_caster, void* a_target, void* a_effect)
+DamageEffect* DamageEffect_Instantiate(Actor* a_caster, MagicItem* a_target, EffectItem* a_effect)
 {
 	AllocContext context(0x5C);
 	DamageEffect* effect = new DamageEffect(a_caster, a_target, a_effect, BSTSingletonImplicit_ActorValue_QInstance()->unkD8);

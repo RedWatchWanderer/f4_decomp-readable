@@ -362,7 +362,7 @@ struct Object
 extern void* ReanimateEffect_vftable[];
 void CommandEffect_ctor();
 
-Object* ReanimateEffect_ctor(Object* apThis, void*, void*, void*, unsigned char auiArg4)
+Object* ReanimateEffect_ctor(Object* apThis, void*, void*, void*, bool auiArg4)
 {
 	CommandEffect_ctor();
 	apThis->pVtable = ReanimateEffect_vftable;

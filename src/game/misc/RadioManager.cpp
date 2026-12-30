@@ -189,9 +189,10 @@ void RadioManager_Revert()
 
 // @f4 0x140cc10c0
 namespace ns_RadioManager_RegisterRadioTransmitter {
+class TESObjectREFR;
 void RegisterRadioTransmitterImpl(void*, void*, void*, unsigned char);
 
-void RadioManager_RegisterRadioTransmitter(void* apArg1, void* apArg2, void* apArg3)
+void RadioManager_RegisterRadioTransmitter(void* apArg1, void* apArg2, TESObjectREFR* apArg3)
 {
     RegisterRadioTransmitterImpl(apArg1, apArg2, apArg3, 1);
 }
@@ -300,7 +301,7 @@ void* TESObjectREFR_GetHandle(void*, void*);
 void* RadioManager_SetReceiverFrequency(void*, float);
 void* BSTEventSource_RadioManager_PipboyRadioTuningEvent_Notify(void*, void*);
 
-void RadioManager_TunePlayerRadio(float apArg1, unsigned char apArg2)
+void RadioManager_TunePlayerRadio(float apArg1, bool apArg2)
 {
     int tmp;
     StackObj60 tmp2;
@@ -453,12 +454,12 @@ uint32_t *__fastcall TESObjectREFR_GetHandle(TESObjectREFR *arRef, uint32_t *auH
 void *__fastcall GetFirstActiveReceiver(uint32_t *auHandle);
 
 // RadioManager::GetIsAnyoneListening // src: PDB 1.10.155
-bool __fastcall RadioManager_GetIsAnyoneListening(TESObjectREFR *arTransmitterRef)
+bool __fastcall RadioManager_GetIsAnyoneListening(TESObjectREFR& arTransmitterRef)
 {
     BSReadWriteLock_LockForRead(RadioStateLock);
 
     uint32_t uTransmitterHandle;
-    bool bListening = GetFirstActiveReceiver(TESObjectREFR_GetHandle(arTransmitterRef, &uTransmitterHandle)) != nullptr;
+    bool bListening = GetFirstActiveReceiver(TESObjectREFR_GetHandle(&arTransmitterRef, &uTransmitterHandle)) != nullptr;
 
     BSReadWriteLock_UnlockRead(RadioStateLock);
     return bListening;
@@ -9998,7 +9999,7 @@ struct PipboyFrequencyDetectionEvent {
 
 // Stores the supplied scalar and flag into the record and returns the record.
 // src: reasoned from the instruction sequence (12-byte leaf setter).
-PipboyFrequencyDetectionEvent* RadioManager_PipboyFrequencyDetectionEvent_ctor(PipboyFrequencyDetectionEvent* record, float value, uint8_t flag)
+PipboyFrequencyDetectionEvent* RadioManager_PipboyFrequencyDetectionEvent_ctor(PipboyFrequencyDetectionEvent* record, float value, bool flag)
 {
     record->fFrequency = value;
     record->bDetected = flag;

@@ -1251,12 +1251,12 @@ struct EffectSetting
     bool (*validateFilter)(EffectSetting* candidate, void* context);
     void* filterContext;
     EffectSettingData properties;
-    uint8_t FilterCompare(const EffectSetting* filter, bool matchAnyFlag, uint32_t excludedFlags);
+    uint8_t FilterCompare(EffectSetting* filter, bool matchAnyFlag, uint32_t excludedFlags);
 };
 
 // EffectSetting::FilterCompare (this = the candidate); the low byte of the 0/1 result is returned.
 // src: PC_PDB_2019 0x14006fb70
-uint8_t EffectSetting::FilterCompare(const EffectSetting* filter,
+uint8_t EffectSetting::FilterCompare(EffectSetting* filter,
                    bool matchAnyFlag, uint32_t excludedFlags)
 {
     if (!filter)
@@ -1436,7 +1436,7 @@ struct EffectSetting {
     uint32_t EffectSounds_iSize;
 };
 
-extern "C" void* EffectSetting_GetSound(EffectSetting* self, uint32_t key)
+extern "C" void* EffectSetting_GetSound(const EffectSetting* self, uint32_t key)
 {
     uint32_t count = self->EffectSounds_iSize;
     void* result = nullptr;
@@ -1847,7 +1847,7 @@ void EffectSetting::CheckConditions()
 namespace ns_EffectSetting_IsAssociatedItemLoaded {
 class EffectSetting;
 
-uint32_t EffectSetting_IsAssociatedItemLoaded(const EffectSetting* setting)
+uint32_t EffectSetting_IsAssociatedItemLoaded(EffectSetting* setting)
 {
     return *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x1a4) > 0;
 }
@@ -1857,7 +1857,7 @@ uint32_t EffectSetting_IsAssociatedItemLoaded(const EffectSetting* setting)
 namespace ns_EffectSetting_IsAssociatedItemQueued {
 class EffectSetting;
 
-uint32_t EffectSetting_IsAssociatedItemQueued(const EffectSetting* setting)
+uint32_t EffectSetting_IsAssociatedItemQueued(EffectSetting* setting)
 {
     return *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x1a4) < 0;
 }
@@ -1919,7 +1919,7 @@ int EffectSetting::QueueAssociatedItemFinished()
 namespace ns_EffectSetting_IsEffectLoaded {
 class EffectSetting;
 
-uint32_t EffectSetting_IsEffectLoaded(const EffectSetting* setting)
+uint32_t EffectSetting_IsEffectLoaded(EffectSetting* setting)
 {
     return *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x1a0) > 0;
 }
@@ -1929,7 +1929,7 @@ uint32_t EffectSetting_IsEffectLoaded(const EffectSetting* setting)
 namespace ns_EffectSetting_IsEffectQueued {
 class EffectSetting;
 
-uint32_t EffectSetting_IsEffectQueued(const EffectSetting* setting)
+uint32_t EffectSetting_IsEffectQueued(EffectSetting* setting)
 {
     return *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(setting) + 0x1a0) < 0;
 }

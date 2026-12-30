@@ -35,7 +35,7 @@ struct NiPSysEmitterSpeedCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysEmitterSpeedCtlr_CreateClone(NiPSysEmitterSpeedCtlr* self, NiCloningProcess* cloning)
+NiObject* NiPSysEmitterSpeedCtlr_CreateClone(NiPSysEmitterSpeedCtlr* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysEmitterSpeedCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -48,7 +48,7 @@ NiObject* NiPSysEmitterSpeedCtlr_CreateClone(NiPSysEmitterSpeedCtlr* self, NiClo
 		clone->vtbl = &NiPSysEmitterSpeedCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
 	save.Restore();
 	return (NiObject*)clone;
 }

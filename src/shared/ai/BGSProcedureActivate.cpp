@@ -501,10 +501,10 @@ struct BGSProcedureActivateExecState
 	unsigned int fActivateAnimTimer;
 	unsigned char bActivateAnim;
 	unsigned char bLocationIsExactForFurniture;
-    void Init(unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5);
+    void Init(unsigned __int64 auiArg1, int auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, bool auiArg5);
 };
 
-void BGSProcedureActivateExecState::Init(unsigned __int64 auiArg1, unsigned int auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5)
+void BGSProcedureActivateExecState::Init(unsigned __int64 auiArg1, int auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, bool auiArg5)
 {
 	pActivateItem = auiArg1;
 	pActivateObject = auiArg3;
@@ -533,7 +533,7 @@ struct Object
 
 void BGSProcedureActivateExecState_SetLocationFromTarget();
 
-void BGSProcedureActivateExecState_Init_BGSProcessContext(Object* apThis, void*, unsigned __int64 auiArg2, unsigned int auiArg3, unsigned __int64 auiArg4)
+void BGSProcedureActivateExecState_Init_BGSProcessContext(Object* apThis, void*, unsigned __int64 auiArg2, int auiArg3, unsigned __int64 auiArg4)
 {
 	apThis->u30 = auiArg2;
 	apThis->u58 = (unsigned int)auiArg3;
@@ -727,10 +727,10 @@ struct BGSProcedureActivateExecState {
     uint64_t DeferredPathHelper_spRequest;
     uint64_t unk28;
     void* pActivateItem;
-    void SetExternalTarget(void* value);
+    void SetExternalTarget(IAITarget* value);
 };
 
-void BGSProcedureActivateExecState::SetExternalTarget(void* value) {
+void BGSProcedureActivateExecState::SetExternalTarget(IAITarget* value) {
     pActivateItem = value;
 }
 }   // namespace ns_BGSProcedureActivateExecState_SetExternalTarget

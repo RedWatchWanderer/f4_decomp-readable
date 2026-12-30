@@ -20,6 +20,7 @@
 
 // @f4 0x1400f70a0
 namespace ns_TES_PurgeBufferedCells {
+class TES;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTSingletonImplicit_MemoryLevelManager_QInstance(void*);
@@ -30,7 +31,7 @@ void* MemoryLevelManager_EndMemoryFree(void*, void*);
 void MemoryManager_CleanCompactingStore(void*, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void TES_PurgeBufferedCells(void* apThis)
+void TES_PurgeBufferedCells(TES* apThis)
 {
     {
         void* tmp;
@@ -231,16 +232,17 @@ bool Checker::TES_IsCellLoaded(Item* item, bool flag)
 
 // @f4 0x1400f73d0
 namespace ns_TES_MoveInteriorCellToBufferPosition {
+class TESObjectCELL;
 extern uint32_t iInteriorBufferSize_uValue_str;
 
 struct TES
 {
     uint8_t unk00[0x60];
     void** pInteriorBuffer;
-    void MoveInteriorCellToBufferPosition(void* value, uint32_t index);
+    void MoveInteriorCellToBufferPosition(TESObjectCELL* value, uint32_t index);
 };
 
-void TES::MoveInteriorCellToBufferPosition(void* value, uint32_t index)
+void TES::MoveInteriorCellToBufferPosition(TESObjectCELL* value, uint32_t index)
 {
     uint32_t count = iInteriorBufferSize_uValue_str;
     if (index >= count)
@@ -318,7 +320,7 @@ struct NiPoint3 { float x; float y; };
 struct tagRECT { int a; int b; int c; int d; };
 struct Flag { char pad[0x58]; void* active; };
     struct TES { char pad0[0x48]; int cellX; int cellY; char pad1[0x88]; void* extra;
-    void* LineIntersectsLoadedCells(void* a, void* b, NiPoint3* pos, float margin);
+    void* LineIntersectsLoadedCells(void* a, void* b, NiPoint3& pos, float margin);
 };
 
 extern Flag* tes_2;
@@ -328,7 +330,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 bool TES_LineVsRect(tagRECT* r, void* a, void* b, NiPoint3* pos);
 void* TESDataHandler_GetCellFromWorldCoord(void* world, float x, float y, void* extra, uint8_t flag);
 
-void* TES::LineIntersectsLoadedCells(void* a, void* b, NiPoint3* pos, float margin)
+void* TES::LineIntersectsLoadedCells(void* a, void* b, NiPoint3& pos, float margin)
 {
     if (tes_2->active)
         return 0;
@@ -340,8 +342,8 @@ void* TES::LineIntersectsLoadedCells(void* a, void* b, NiPoint3* pos, float marg
     r.c = ((half + 1 + cellX) << 12) - m;
     r.b = ((half + 1 + cellY) << 12) - m;
     void* result = 0;
-    if (TES_LineVsRect(&r, a, b, pos))
-        result = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pos->x, pos->y, extra, 0);
+    if (TES_LineVsRect(&r, a, b, &pos))
+        result = TESDataHandler_GetCellFromWorldCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pos.x, pos.y, extra, 0);
     return result;
 }
 }   // namespace ns_TES_LineIntersectsLoadedCells
@@ -352,10 +354,10 @@ class TESWorldSpace;
 struct TES {
     uint8_t pad0[0xd8];
     TESWorldSpace* pWorldSpace;
-    void* GetWorldSpace();
+    TESWorldSpace* GetWorldSpace();
 };
 
-void* TES::GetWorldSpace()
+TESWorldSpace* TES::GetWorldSpace()
 {
     return pWorldSpace;
 }

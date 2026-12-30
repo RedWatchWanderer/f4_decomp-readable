@@ -106,7 +106,7 @@ struct hkbGeneratorOutput {
 
 Tracks* hkMemoryRouter_easyAlloc(void* allocator, uint32_t size);
 
-hkbGeneratorOutput* hkbGeneratorOutput_ctor_int(hkbGeneratorOutput* handle, uint32_t size)
+hkbGeneratorOutput* hkbGeneratorOutput_ctor_int(hkbGeneratorOutput* handle, int size)
 {
     handle->m_deleteTracks = 1;
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);

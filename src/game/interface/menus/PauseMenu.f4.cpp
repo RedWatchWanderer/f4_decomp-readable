@@ -1212,6 +1212,7 @@ void PauseMenu::InitMainList()
 
 // @f4 0x140b80020
 namespace ns_PauseMenu_OnBackOutFromLoadGame {
+class PauseMenu;
 extern __declspec(thread) uint32_t etMemContextS;
 extern float fLoadGameFadeSecs_uValue_str;
 void SendUIMessage_StartLoadingScreenFade(bool, float, void*, float);
@@ -1225,7 +1226,7 @@ struct TlsScope
     ~TlsScope() { etMemContextS = prev; }
 };
 
-void PauseMenu_OnBackOutFromLoadGame(void* self, bool aToMainState)
+void PauseMenu_OnBackOutFromLoadGame(PauseMenu* self, bool aToMainState)
 {
     TlsScope scope(0x42);
     IMenu_SetMenuCanBeVisible(self, 1);

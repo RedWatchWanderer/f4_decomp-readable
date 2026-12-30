@@ -62,14 +62,14 @@ struct Display
     char pad0[8];
     Scaleform::GFx::Value root;
 
-    void BSGFxDisplayObject_RemoveChild(BSGFxDisplayObject* child);
+    void BSGFxDisplayObject_RemoveChild(const BSGFxDisplayObject& child);
 };
 
-void Display::BSGFxDisplayObject_RemoveChild(BSGFxDisplayObject* child)
+void Display::BSGFxDisplayObject_RemoveChild(const BSGFxDisplayObject& child)
 {
     Scaleform::GFx::Value result;
     Scaleform::GFx::Value arg;
-    Scaleform_GFx_Value_operator_assign(&arg, child->inner);
+    Scaleform_GFx_Value_operator_assign(&arg, child.inner);
     root.Invoke("removeChild", &result, &arg, 1);
 }
 }   // namespace ns_BSGFxDisplayObject_RemoveChild

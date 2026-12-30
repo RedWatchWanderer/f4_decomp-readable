@@ -284,7 +284,7 @@ public:
 class MovementPathManagerAgentLoadedAreaMonitor  // src: RTTI
 {
 public:
-	void SaveGame(BSPathingStreamWrite* a_stream);
+	void SaveGame(BSPathingStreamWrite& a_stream);
 
 	uint64_t unk00;  // 00
 	uint64_t unk08;  // 08
@@ -295,10 +295,10 @@ public:
 	uint64_t spPath_pPtr;  // 30
 };
 
-void MovementPathManagerAgentLoadedAreaMonitor::SaveGame(BSPathingStreamWrite* a_stream)
+void MovementPathManagerAgentLoadedAreaMonitor::SaveGame(BSPathingStreamWrite& a_stream)
 {
-	a_stream->Serialize12(&spRequest_pPtr);
-	a_stream->Serialize13(&spPath_pPtr);
+	a_stream.Serialize12(&spRequest_pPtr);
+	a_stream.Serialize13(&spPath_pPtr);
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_SaveGame
 
@@ -335,18 +335,18 @@ struct MovementPathManagerAgentLoadedAreaMonitor {
     char pad2c[4];
     char area[8];     // 30
 
-    void MovementPathManagerAgentLoadedAreaMonitor_LoadGame(BSPathingStreamRead* stream);
+    void MovementPathManagerAgentLoadedAreaMonitor_LoadGame(BSPathingStreamRead& stream);
 };
 
 // src: RTTI - MovementPathManagerAgentLoadedAreaMonitor, virtual function slot 12: load (the radius exists from
 // stream version 11).
-void MovementPathManagerAgentLoadedAreaMonitor::MovementPathManagerAgentLoadedAreaMonitor_LoadGame(BSPathingStreamRead* stream)
+void MovementPathManagerAgentLoadedAreaMonitor::MovementPathManagerAgentLoadedAreaMonitor_LoadGame(BSPathingStreamRead& stream)
 {
-    if (stream->GetVersion() >= 11)
+    if (stream.GetVersion() >= 11)
     {
-        stream->ReadFloat(&radius);
+        stream.ReadFloat(&radius);
     }
-    stream->ReadValue(area);
+    stream.ReadValue(area);
 }
 }   // namespace ns_MovementPathManagerAgentLoadedAreaMonitor_LoadGame
 

@@ -22,11 +22,11 @@ struct ImageSpaceTexture
 	unsigned __int64 pTexture;
 	unsigned int iRenderTarget;
 	unsigned __int64 u14;
-    void SetTextureRenderTarget(unsigned int auiArg1);
+    void SetTextureRenderTarget(int auiArg1);
 };
 #pragma pack(pop)
 
-void ImageSpaceTexture::SetTextureRenderTarget(unsigned int auiArg1)
+void ImageSpaceTexture::SetTextureRenderTarget(int auiArg1)
 {
 	iRenderTarget = (unsigned int)auiArg1;
 	pTexture = 0;
@@ -43,11 +43,11 @@ struct ImageSpaceTexture {
     int32_t iRenderTarget;   // 10
     uint32_t iDepthBuffer;   // 14
     int32_t iStencilBuffer;  // 18
-    void SetTextureDepthBuffer(uint32_t kind);
+    void SetTextureDepthBuffer(int kind);
 };
 
 // Initializes to the kind with no data and two invalid indices.
-void ImageSpaceTexture::SetTextureDepthBuffer(uint32_t kind)
+void ImageSpaceTexture::SetTextureDepthBuffer(int kind)
 {
     iRenderTarget = -1;
     iStencilBuffer = -1;
@@ -66,10 +66,10 @@ struct ImageSpaceTexture
 	unsigned __int64 pTexture;
 	unsigned __int64 u10;
 	unsigned int iStencilBuffer;
-    void SetTextureStencilBuffer(unsigned int auiArg1);
+    void SetTextureStencilBuffer(int auiArg1);
 };
 
-void ImageSpaceTexture::SetTextureStencilBuffer(unsigned int auiArg1)
+void ImageSpaceTexture::SetTextureStencilBuffer(int auiArg1)
 {
 	u10 = 0xffffffffffffffff;
 	pTexture = 0;
@@ -85,11 +85,11 @@ struct ImageSpaceTexture {
     void* pTexture;      // 08
     int64_t handle;  // 10
     int32_t iStencilBuffer;   // 18
-    void SetTexture(void* data);
+    void SetTexture(NiTexture* data);
 };
 
 // Initializes with the data, an invalid handle and an invalid index.
-void ImageSpaceTexture::SetTexture(void* data)
+void ImageSpaceTexture::SetTexture(NiTexture* data)
 {
     pTexture = data;
     handle = -1;

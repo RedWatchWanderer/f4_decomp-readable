@@ -489,7 +489,7 @@ struct ImageSpaceEffectScalableAmbientObscurance {
 };
 
 // True when both the global flag at 0x1438c9b28 and the object's flag are set.
-bool ImageSpaceEffectScalableAmbientObscurance_IsActive(ImageSpaceEffectScalableAmbientObscurance* object)
+bool ImageSpaceEffectScalableAmbientObscurance_IsActive(const ImageSpaceEffectScalableAmbientObscurance* object)
 {
     return bSAOEnable_uValue_str && object->bIsActive;
 }

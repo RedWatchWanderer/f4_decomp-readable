@@ -5366,7 +5366,7 @@ struct ImageData
     void* m28; // +0x28
     void* m30; // +0x30
     void* m38; // +0x38
-    void Initialize(int apArg2, int apArg3, ImagePlane* apArg4, int apArg5, unsigned char apArg6);
+    void Initialize(int apArg2, unsigned int apArg3, ImagePlane* apArg4, unsigned int apArg5, bool apArg6);
 };
 
 struct ImagePlane
@@ -5380,7 +5380,7 @@ struct ImagePlane
 
 void Scaleform_Render_ImageData_Clear(void*, int, int, void*);
 
-void ImageData::Initialize(int apArg2, int apArg3, ImagePlane* apArg4, int apArg5, unsigned char apArg6)
+void ImageData::Initialize(int apArg2, unsigned int apArg3, ImagePlane* apArg4, unsigned int apArg5, bool apArg6)
 {
     Scaleform_Render_ImageData_Clear(this, apArg2, apArg3, apArg4);
     m0 = apArg2;
@@ -5499,7 +5499,7 @@ namespace ns_Scaleform_Render_ImageData_Initialize_ImageFormat_bool {
 void Scaleform_Render_ImageData_Clear(void* self, int a, int b, uint8_t c);
 void Scaleform_Render_ImageData_allocPlanes(void* self, int a, int b, uint8_t c);
 
-void Scaleform_Render_ImageData_Initialize(void* self, int a, int b, uint8_t c)
+void Scaleform_Render_ImageData_Initialize(void* self, int a, unsigned int b, bool c)
 {
     Scaleform_Render_ImageData_Clear(self, a, b, c);
     Scaleform_Render_ImageData_allocPlanes(self, a, b, c);
@@ -7833,7 +7833,7 @@ public:
 class ImageData
 {
 public:
-    void Write(File& file, UInt32 version) const;
+    void Write(File& file, unsigned long version) const;
 
     ImageFormat Format;
     unsigned Use;
@@ -7847,7 +7847,7 @@ private:
     ImagePlane Plane0;
 };
 
-void ImageData::Write(File& file, UInt32 version) const
+void ImageData::Write(File& file, unsigned long version) const
 {
     file.WriteSInt32(Format);
     file.WriteUInt32(Use);
@@ -8587,7 +8587,7 @@ struct TextureManager
 };
 
 
-void Scaleform_Render_TextureManager_unmapTexture(TextureManager* apArg1, Texture* apArg2, unsigned char apArg3)
+void Scaleform_Render_TextureManager_unmapTexture(TextureManager* apArg1, Texture* apArg2, bool apArg3)
 {
     MappedTextureBase* value = apArg2->pMap;
     apArg2->pMap->vf2(apArg3, apArg3);

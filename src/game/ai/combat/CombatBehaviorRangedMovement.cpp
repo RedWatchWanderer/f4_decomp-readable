@@ -735,6 +735,7 @@ uint64_t CombatBehaviorMaintainOptimalRange_SaveGame(uint64_t self, uint64_t apS
 
 // @f4 0x14118cce0
 namespace ns_CombatBehaviorMaintainOptimalRange_LoadGame {
+class BGSLoadFormBuffer;
 
 
 
@@ -754,10 +755,10 @@ struct CombatBehaviorMaintainOptimalRange
 	AITimer               CheckPathTimer;   // 08
 	NiPoint3               m_point;    // 10
 
-	void CombatBehaviorMaintainOptimalRange_LoadGame(void* a_source);
+	void CombatBehaviorMaintainOptimalRange_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorMaintainOptimalRange::CombatBehaviorMaintainOptimalRange_LoadGame(void* a_source)
+void CombatBehaviorMaintainOptimalRange::CombatBehaviorMaintainOptimalRange_LoadGame(BGSLoadFormBuffer* a_source)
 {
 	AITimer_LoadGame(&CheckPathTimer, a_source);
 	m_pointer = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a_source);
@@ -767,6 +768,8 @@ void CombatBehaviorMaintainOptimalRange::CombatBehaviorMaintainOptimalRange_Load
 
 // @f4 0x14118e3f0
 namespace ns_CombatBehaviorAcquireOptimalRange_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorAcquireOptimalRange;
 void AITimer_SaveGame(void*, void*);
 void CombatObjectT_Save_CombatObject(void*, void*);
 
@@ -779,6 +782,7 @@ void CombatBehaviorAcquireOptimalRange_SaveGame(void* apArg1, void* apArg2)
 
 // @f4 0x14118e430
 namespace ns_CombatBehaviorAcquireOptimalRange_LoadGame {
+class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -836,10 +840,10 @@ struct CombatBehaviorAcquireOptimalRange
 	NiPointer<NiRefObject> m_pointer;  // 00
 	AITimer               CheckPathTimer;   // 08
 
-	void CombatBehaviorAcquireOptimalRange_LoadGame(void* a_source);
+	void CombatBehaviorAcquireOptimalRange_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorAcquireOptimalRange::CombatBehaviorAcquireOptimalRange_LoadGame(void* a_source)
+void CombatBehaviorAcquireOptimalRange::CombatBehaviorAcquireOptimalRange_LoadGame(BGSLoadFormBuffer* a_source)
 {
 	NiRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a_source);
 	NiRefObject* old = m_pointer.m_object;

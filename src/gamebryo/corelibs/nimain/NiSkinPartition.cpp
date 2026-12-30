@@ -533,7 +533,7 @@ struct Partition {
     void* unk38;
 };
 
-extern "C" void NiSkinPartition_Partition_PostPrecache(Partition* self, uint8_t flag)
+extern "C" void NiSkinPartition_Partition_PostPrecache(Partition* self, bool flag)
 {
     NiFree_NiMemoryDefines(self->unk20);
     self->unk20 = nullptr;
@@ -649,10 +649,10 @@ struct NiSkinPartition {
     int32_t m_uiPartitions;     // 0x10
     uint32_t pad14;    // 0x14
     Partition* m_pkPartitions;     // 0x18
-    void ReplacePartitions(Partition* data, int32_t count);
+    void ReplacePartitions(Partition* data, unsigned int count);
 };
 
-void NiSkinPartition::ReplacePartitions(Partition* data, int32_t count)
+void NiSkinPartition::ReplacePartitions(Partition* data, unsigned int count)
 {
     if (m_pkPartitions != NULL) {
         ArrayBlock* block = (ArrayBlock*)((char*)m_pkPartitions - 8);

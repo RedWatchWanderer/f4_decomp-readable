@@ -1123,16 +1123,16 @@ public:
 
 int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_SaveEmptyMap(BSStorage* object)
+bool GameScript_SaveEmptyMap(BSStorage& object)
 {
     int value = 0;
-    if (object->UseStreamBuffer == 0 || object->upStreamBuffer == 0)
-        return object->Write(4, &value) == 0;
+    if (object.UseStreamBuffer == 0 || object.upStreamBuffer == 0)
+        return object.Write(4, &value) == 0;
 
-    int result = BSStorage_PrepareStreamBuffer(object, 4);
+    int result = BSStorage_PrepareStreamBuffer(&object, 4);
     if (result == 0)
     {
-        StreamBuffer* buffer = object->upStreamBuffer;
+        StreamBuffer* buffer = object.upStreamBuffer;
         *buffer->pHead = value;
         ++buffer->pHead;
     }
@@ -1165,16 +1165,16 @@ public:
 
 int BSStorage_PrepareStreamBuffer(BSStorage* object, int count);
 
-bool GameScript_SaveEmptySet(BSStorage* object)
+bool GameScript_SaveEmptySet(BSStorage& object)
 {
     int value = 0;
-    if (object->UseStreamBuffer == 0 || object->upStreamBuffer == 0)
-        return object->Write(4, &value) == 0;
+    if (object.UseStreamBuffer == 0 || object.upStreamBuffer == 0)
+        return object.Write(4, &value) == 0;
 
-    int result = BSStorage_PrepareStreamBuffer(object, 4);
+    int result = BSStorage_PrepareStreamBuffer(&object, 4);
     if (result == 0)
     {
-        WriteBuffer* buffer = object->upStreamBuffer;
+        WriteBuffer* buffer = object.upStreamBuffer;
         *buffer->writePointer = value;
         ++buffer->writePointer;
     }

@@ -126,6 +126,7 @@ void hknpGunProjectile::destroy()
 
 // @f4 0x141f8c6e0
 namespace ns_hknpGunProjectile_setHitListening {
+class hknpWorld;
 void hknpWorld_enableBodyFlags(void* context, uint32_t id, uint32_t mask, uint32_t extra);
 void hknpWorld_disableBodyFlags(void* context, uint32_t id, uint32_t mask, uint32_t extra);
 
@@ -133,7 +134,7 @@ struct hknpGunProjectile
 {
     bool IsEnabled() const { return (m_flags >> 2) & 1; }
 
-    void hknpGunProjectile_setHitListening(void* context, bool enable);
+    void hknpGunProjectile_setHitListening(hknpWorld* context, bool enable);
 
     char pad00[0x10];
     uint8_t m_flags;      // 0x10
@@ -141,7 +142,7 @@ struct hknpGunProjectile
     uint32_t m_bodyId;        // 0x14
 };
 
-void hknpGunProjectile::hknpGunProjectile_setHitListening(void* context, bool enable)
+void hknpGunProjectile::hknpGunProjectile_setHitListening(hknpWorld* context, bool enable)
 {
     if (enable != IsEnabled())
     {
@@ -174,10 +175,11 @@ void* hknpGunProjectile_addToWorld(const char* object, void* block)
 
 // @f4 0x141f8c770
 namespace ns_hknpGunProjectile_removeFromWorld {
+class hknpWorld;
 void hknpWorld_removeBodies(void* registry, uint32_t* handle, int first, int second);
 
 // Releases the operator's handle (+0x14) in the registry with hknpWorld_removeBodies when it is set, and marks it unset.
-void hknpGunProjectile_removeFromWorld(char* object, void* registry)
+void hknpGunProjectile_removeFromWorld(char* object, hknpWorld* registry)
 {
     uint32_t* handle = reinterpret_cast<uint32_t*>(object + 0x14);
     if (*handle != 0x7FFFFFFF) {
@@ -189,6 +191,7 @@ void hknpGunProjectile_removeFromWorld(char* object, void* registry)
 
 // @f4 0x141f8c7b0
 namespace ns_hknpGunProjectile_update {
+class hknpWorld;
 struct hknpGunProjectile {
     virtual void Unused0();
     virtual void Unused1();
@@ -201,7 +204,7 @@ struct hknpGunProjectile {
 
 // Unless the operator is disabled (bit 0 of +0x10), advances its time (+0x18) by the step and runs its seventh
 // virtual function with the same arguments.
-void hknpGunProjectile_update(hknpGunProjectile* object, void* first, float delta)
+void hknpGunProjectile_update(hknpGunProjectile* object, hknpWorld* first, float delta)
 {
     char* bytes = reinterpret_cast<char*>(object);
     if (!(bytes[0x10] & 1)) {

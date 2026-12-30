@@ -9,17 +9,18 @@
 
 // @f4 0x1418eed50
 namespace ns_hknpBodyActivationEvent_printCommand {
+class hknpWorld;
 struct hknpBodyActivationEvent {
     uint64_t unk00;
     uint32_t m_bodyId;
     uint8_t m_activated;
-    void* printCommand(void* unused, void* stream);
+    void* printCommand(hknpWorld* unused, void* stream);
 };
 
 void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 
-void* hknpBodyActivationEvent::printCommand(void* unused, void* stream)
+void* hknpBodyActivationEvent::printCommand(hknpWorld* unused, void* stream)
 {
     hkOstream_operator_shl_char_2(stream, "BodyActivationEvent ");
     if (m_activated != 0)

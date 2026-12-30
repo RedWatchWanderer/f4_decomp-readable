@@ -106,12 +106,13 @@ void NiStepRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 
 // @f4 0x141c51e00
 namespace ns_NiStepRotKey_DeleteArray {
+class NiAnimationKey;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiStepRotKey_DeleteArray(void* apArg1)
+void NiStepRotKey_DeleteArray(NiAnimationKey* apArg1)
 {
     if (apArg1 != 0)
     {
@@ -165,10 +166,11 @@ TimedFloat4* TimedFloat4::NiStepRotKey_ctor()
 
 // @f4 0x141c52130
 namespace ns_NiStepRotKeyautoloader_ctor {
+struct NiStepRotKeyautoloader;
 extern int NiStepRotKeyautoloaderresult;
 int NiStepRotKey_RegisterLoader(void*);
 
-void* NiStepRotKeyautoloader_ctor(void* apArg1)
+void* NiStepRotKeyautoloader_ctor(NiStepRotKeyautoloader* apArg1)
 {
     NiStepRotKeyautoloaderresult = NiStepRotKey_RegisterLoader(apArg1);
     return apArg1;

@@ -826,10 +826,10 @@ struct Functor {
 extern "C" uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* array, void* functor, uint32_t capacity, uint32_t elementSize);
 extern "C" uint32_t BSRandom_UnsignedInt_uint_2(uint32_t difference, uint32_t total);
 extern "C" uint16_t BSProceduralGeometry_Lightning_GetBranchSubdivisions(uint16_t value);
-extern "C" void BSProceduralGeometry_Lightning_CreateBranches(Array* array, uint32_t index, uint16_t arg3, uint16_t arg4,
+extern "C" void BSProceduralGeometry_Lightning_CreateBranches(Array* array, int index, uint16_t arg3, uint16_t arg4,
                               uint16_t arg5, uint16_t arg6);
 
-void BSProceduralGeometry_Lightning_CreateBranches(Array* array, uint32_t index, uint16_t ausBranchAvg, uint16_t ausBranchVar,
+void BSProceduralGeometry_Lightning_CreateBranches(Array* array, int index, uint16_t ausBranchAvg, uint16_t ausBranchVar,
                    uint16_t ausSubdivisions, uint16_t ausDepth)
 {
     Functor functor;

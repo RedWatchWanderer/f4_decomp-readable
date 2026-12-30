@@ -2820,7 +2820,7 @@ BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance() throw();
 extern const char* sCreationsDownloadDirectory_uValue_str;
 
 // Builds the manifest path of a Creation Club entry from its contentId and version members.
-void CreationClubPluginUtility_GetManifestFilepath(const Value* entry, BSFixedString* manifestPath)
+void CreationClubPluginUtility_GetManifestFilepath(const Value* entry, BSFixedString& manifestPath)
 {
     ManifestPathString path;
     ManifestMembers members;
@@ -2845,7 +2845,7 @@ void CreationClubPluginUtility_GetManifestFilepath(const Value* entry, BSFixedSt
         const char* dataPath = BSGameDataSystemUtility_QInstance()->dataPath;
         path.BSStringT_char_260_FixedLengthMemoryManagementPol_SPrintF("%s%s/%s-%d.manifest", dataPath, prefix, id, number);
     }
-    manifestPath->BSFixedString_operator_shl(path.c_str());
+    manifestPath.BSFixedString_operator_shl(path.c_str());
 }
 }   // namespace ns_CreationClubPluginUtility_GetManifestFilepath
 
@@ -2930,7 +2930,7 @@ void BSReadWriteLock_UnlockRead(char*);
 extern char CreationClub_AsyncLogLock[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void CreationClub_BnetInt32CallbackFn(uint32_t aeResult, char* aRequestID, uint32_t aiInt32)
+void CreationClub_BnetInt32CallbackFn(uint32_t aeResult, char* aRequestID, int aiInt32)
 {
     BSReadWriteLock_LockForRead(CreationClub_AsyncLogLock);
     char* result2 = CreationClub_GetAsyncRequestByID(aRequestID);
@@ -4715,7 +4715,7 @@ extern "C" void TESDataHandler_SortAndLoadPluginsFromPluginsFile(void* self, boo
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern "C" uint8_t CreationClub_bChangedPluginOrder;
 
-extern "C" void CreationClub_SetLoadedPlugins(uint8_t flag)
+extern "C" void CreationClub_SetLoadedPlugins(bool flag)
 {
     uint8_t saved = flag;
     if (flag) {

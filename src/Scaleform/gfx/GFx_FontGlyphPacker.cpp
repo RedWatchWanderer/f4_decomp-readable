@@ -679,7 +679,7 @@ void* Scaleform_RefCountImpl_AddRef(void*);
 void* Scaleform_Render_RectPacker_ctor(void*);
 void* Scaleform_Render_Rasterizer_ctor(void*, void*);
 
-FontGlyphPacker* Scaleform_GFx_FontGlyphPacker_ctor(FontGlyphPacker* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, unsigned char apArg7)
+FontGlyphPacker* Scaleform_GFx_FontGlyphPacker_ctor(FontGlyphPacker* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, bool apArg7)
 {
     apArg1->m8 = 1;
     apArg1->m10 = (FontPackParams*)apArg2;
@@ -1684,7 +1684,7 @@ extern "C" void Scaleform_RefCountNTSImpl_Release(void* request);
 
 // Creates a request object for the caller and hands it to the dispatcher.
 // src: reasoned name
-void Scaleform_GFx_GFx_GenerateFontBitmaps(void* self, void* fonts, void* pimageCreator, void* plog, void* pidGenerator, void* fontHeap, uint8_t threadedLoading)
+void Scaleform_GFx_GFx_GenerateFontBitmaps(void* self, void* fonts, void* pimageCreator, void* plog, void* pidGenerator, void* fontHeap, bool threadedLoading)
 {
     if (self == NULL)
         return;

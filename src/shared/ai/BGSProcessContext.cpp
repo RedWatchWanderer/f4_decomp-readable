@@ -136,17 +136,17 @@ class BGSVisitProceduresProcess
 {
 public:
     virtual void v00();
-    virtual void BGSVisitProceduresProcess_Visit(IProcedure* visitor, BGSProcessContext* item);   // slot 1
+    virtual void BGSVisitProceduresProcess_Visit(IProcedure* visitor, BGSProcessContext& item);   // slot 1
 
     bool active;                // 0x08
 };
 
-void BGSVisitProceduresProcess::BGSVisitProceduresProcess_Visit(IProcedure* visitor, BGSProcessContext* item)
+void BGSVisitProceduresProcess::BGSVisitProceduresProcess_Visit(IProcedure* visitor, BGSProcessContext& item)
 {
-    if (item->rParams->info->IsActive())
+    if (item.rParams->info->IsActive())
         active = true;
-    visitor->Visit(item);
-    if (item->rParams->stop)
+    visitor->Visit(&item);
+    if (item.rParams->stop)
         active = false;
 }
 }   // namespace ns_BGSVisitProceduresProcess_Visit

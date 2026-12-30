@@ -183,9 +183,9 @@ extern uint8_t ShapeCastRequestA;
 
 void bhkCollisionQueryRequest_Cancel(void* entry);
 
-bool bhkCollisionQuery_CancelQuery(bhkCollisionQueryResultHandle* handle)
+bool bhkCollisionQuery_CancelQuery(const bhkCollisionQueryResultHandle& handle)
 {
-    uint64_t value = handle->ullData;
+    uint64_t value = handle.ullData;
     uint64_t index = value & 0x1fffffffffffffffULL;
     uint8_t type = (uint8_t)((value >> 0x3d) & 7);
     bool result = false;
@@ -198,7 +198,7 @@ bool bhkCollisionQuery_CancelQuery(bhkCollisionQueryResultHandle* handle)
         result = true;
     }
 
-    uint64_t value3 = handle->ullData;
+    uint64_t value3 = handle.ullData;
     uint8_t type2 = (uint8_t)((value3 >> 0x3d) & 7);
     if (type2 == 1 && index >= ullShapeCastRequestedBegin && index <= ullShapeCastRequestedEnd)
     {

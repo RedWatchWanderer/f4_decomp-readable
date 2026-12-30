@@ -135,10 +135,11 @@ void Bleedout_UnregisterSink(void* item)
 
 // @f4 0x140dfca20
 namespace ns_Bleedout_NotifyOfBleedout {
+class Actor;
 void* Bleedout_QEventSource();
 void BSTEventSource_Bleedout_Event_Notify(void* apThis, void** apValue);
 
-void Bleedout_NotifyOfBleedout(void* apValue)
+void Bleedout_NotifyOfBleedout(Actor* apValue)
 {
 	void* pValue = apValue;
 	BSTEventSource_Bleedout_Event_Notify(Bleedout_QEventSource(), &pValue);
@@ -432,13 +433,13 @@ struct Actor
     virtual void SetAlpha();
     virtual void GetAlpha();
     virtual bool IsInCombat();
-    void SetNoBleedoutRecovery(uint8_t enable);
+    void SetNoBleedoutRecovery(bool enable);
 };
 
 bool Actor_GetEssential(Actor* self, bool flag);
 void Actor_RestoreFullHealthAndConditions(Actor* self);
 
-void Actor::SetNoBleedoutRecovery(uint8_t enable)
+void Actor::SetNoBleedoutRecovery(bool enable)
 {
     uint32_t flags = ((fields::Actor *)this)->uiFlags;
     uint8_t wasSet = (uint8_t)((flags >> 5) & 1);
@@ -1161,11 +1162,11 @@ struct Actor {
     char unknown000[0x328];
     CombatController* part;
 
-    void* Actor_GetCombatGroup() const;
+    CombatGroup* Actor_GetCombatGroup() const;
 };
 
 // The part's value, or null when there is no part.
-void* Actor::Actor_GetCombatGroup() const
+CombatGroup* Actor::Actor_GetCombatGroup() const
 {
     return part ? part->value : 0;
 }
@@ -1185,11 +1186,11 @@ struct Actor {
     char unknown000[0x328];
     CombatController* pCombatController;
 
-    void Actor_SetCombatGroup(void* value);
+    void Actor_SetCombatGroup(CombatGroup* value);
 };
 
 // Sets the part's setting, if there is a part.
-void Actor::Actor_SetCombatGroup(void* value)
+void Actor::Actor_SetCombatGroup(CombatGroup* value)
 {
     if (pCombatController)
         pCombatController->setting = value;
@@ -2756,10 +2757,11 @@ void Actor_SetBeenAttacked(Actor* owner)
 
 // @f4 0x140e006c0
 namespace ns_Actor_HitMe {
+class Actor;
 extern void* TaskQueueInterface_pInstance;
 void TaskQueueInterface_QueueActorHitMe(void*, void*, void*);
 
-void Actor_HitMe(void* apArg1, void* apArg2)
+void Actor_HitMe(Actor* apArg1, void* apArg2)
 {
     TaskQueueInterface_QueueActorHitMe(TaskQueueInterface_pInstance, apArg1, apArg2);
 }
@@ -4878,6 +4880,8 @@ bool Actor::Actor_IsDeferredKill()
 
 // @f4 0x140e03ec0
 namespace ns_Actor_DoCombatSpellApply {
+class Actor;
+class TESObjectREFR;
 // addr: 0x140e03ec0
 // src: reasoned name from call targets
 
@@ -5006,9 +5010,9 @@ public:
     virtual int GetType();
 };
 
-void Actor_DoCombatSpellApply(void* self, MagicItem* spell, void* target)
+void Actor_DoCombatSpellApply(Actor* self, MagicItem& spell, TESObjectREFR* target)
 {
-    bool isDisease = spell->GetType() == 1;
+    bool isDisease = spell.GetType() == 1;
     bool apply = true;
     if (isDisease) {
         float roll = BSRandom_Float(0.0f, real_42c80000);
@@ -5018,7 +5022,7 @@ void Actor_DoCombatSpellApply(void* self, MagicItem* spell, void* target)
         return;
     }
     QuickReleaseParameters p;
-    p.pSpell = spell;
+    p.pSpell = &spell;
     p.pTarget = target;
     p.pSource = 0;
     p.pSuccessCallback = 0;
@@ -10980,7 +10984,7 @@ struct AutoCacheCombatActorHandles {
 
 void CombatController_CacheActorHandles(void* value);
 
-AutoCacheCombatActorHandles* AutoCacheCombatActorHandles_ctor(AutoCacheCombatActorHandles* object, void* value)
+AutoCacheCombatActorHandles* AutoCacheCombatActorHandles_ctor(AutoCacheCombatActorHandles* object, CombatController* value)
 {
     object->pCombatController = value;
     CombatController_CacheActorHandles(value);

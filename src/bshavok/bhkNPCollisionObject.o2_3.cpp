@@ -606,7 +606,7 @@ struct bhkNPCollisionProxyObject {
 };
 
 // bhkNPCollisionProxyObject::bhkNPCollisionProxyObject  // src: PC_PDB_2019 0x141d81c90
-bhkNPCollisionProxyObject* bhkNPCollisionProxyObject_ctor(bhkNPCollisionProxyObject* self, bhkNPCollisionObject* colObject, NiTransform* offset)
+bhkNPCollisionProxyObject* bhkNPCollisionProxyObject_ctor(bhkNPCollisionProxyObject* self, bhkNPCollisionObject* colObject, const NiTransform& offset)
 {
     NiCollisionObject_ctor(self);
     self->m_uFlags = 0;
@@ -619,7 +619,7 @@ bhkNPCollisionProxyObject* bhkNPCollisionProxyObject_ctor(bhkNPCollisionProxyObj
 
     // Three rotation rows, the unit scale, then the translation (including its
     // trailing scale word, which the source copies from the offset transform).
-    const float* src = (const float*)offset;
+    const float* src = (const float*)&offset;
     float* dst = (float*)&self->OffsetTransf;
     _mm_store_ps(dst + 0, _mm_load_ps(src + 0));
     _mm_store_ps(dst + 4, _mm_load_ps(src + 4));

@@ -134,6 +134,7 @@ unsigned int TESRegionDataLandscape_GetID(const TESRegionDataLandscape*)
 
 // @f4 0x14028cf80
 namespace ns_TESRegionDataLandscape_GetCanopyShadowTexture {
+class TESRegionDataLandscape;
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, const char* str, uint32_t flag);
 extern "C" const char str_empty;
@@ -187,6 +188,7 @@ bool TESRegionDataLandscape::TESRegionDataLandscape_SetCanopyShadowTexture(const
 
 // @f4 0x14028d0a0
 namespace ns_TESRegionDataLandscape_Copy {
+class TESRegionDataLandscape;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t MemoryManager_Instance_uiinitFence;
 

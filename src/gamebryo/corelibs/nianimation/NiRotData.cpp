@@ -54,18 +54,18 @@ static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
     r->m_uiAbsoluteCurrentPos += r->Read(buffer, size);
 }
 
-void NiRotData_LoadBinary(NiRotData* self, NiStream* stream)
+void NiRotData_LoadBinary(NiRotData* self, NiStream& stream)
 {
     int type;
     uint32_t count;
 
-    NiObject_LoadBinary(self, stream);
-    ReadBytes(stream, &count, 4);
+    NiObject_LoadBinary(self, &stream);
+    ReadBytes(&stream, &count, 4);
     if (count > 0) {
-        ReadBytes(stream, &type, 4);
+        ReadBytes(&stream, &type, 4);
         self->unk24 = NiAnimationKey_ms_keysizes_12[type];
         MakeFunc make = NiAnimationKey_ms_loaders_12[type];
-        void* data = make(stream, count);
+        void* data = make(&stream, count);
         NiAnimationKey_ms_fillderived_12[type](data, count, self->unk24);
         NiRotData_ReplaceAnim(self, data, count, type);
     }

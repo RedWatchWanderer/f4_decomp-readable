@@ -658,7 +658,7 @@ struct Arg2
 	unsigned int u0;
 };
 
-void NiBSplineInterpolator_GetActiveTimeRangeImpl(NiBSplineInterpolator* apThis, Arg1* apArg1, Arg2* apArg2)
+void NiBSplineInterpolator_GetActiveTimeRangeImpl(const NiBSplineInterpolator* apThis, Arg1* apArg1, Arg2* apArg2)
 {
 	apArg1->u0 = apThis->m_fStartTime;
 	unsigned int u1c2 = apThis->m_fEndTime;

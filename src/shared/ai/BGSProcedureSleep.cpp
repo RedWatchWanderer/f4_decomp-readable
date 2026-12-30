@@ -279,6 +279,7 @@ IProcedureTreeExecState* BGSProcedureSit::BGSProcedureSit_CreateExecState()
 
 // @f4 0x1406fedc0
 namespace ns_BGSProcedureSit_ValidateExecState {
+class BGSProcedureSit;
 struct Result
 {
     void* unknown000;
@@ -296,7 +297,7 @@ struct IProcedureTreeExecState
 
 extern void* BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 
-bool BGSProcedureSit_ValidateExecState(void* context, IProcedureTreeExecState* object)
+bool BGSProcedureSit_ValidateExecState(const BGSProcedureSit* context, IProcedureTreeExecState* object)
 {
     Result* result = object->QType();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
@@ -453,7 +454,7 @@ struct BGSProcedureSit
     void* __vftable;
     ParameterArray Parameters;
 
-    void Process(BGSProcessContext* arContext);
+    void Process(BGSProcessContext& arContext);
 };
 
 IPackageData* __fastcall BGSProcedureBase_ParameterArray_GetParam_2(ParameterArray* pParameters, unsigned int aiIndex,
@@ -464,19 +465,19 @@ void __fastcall BGSProcedureSitSleepExecState_ProcessHigh(BGSProcedureSitSleepEx
 void __fastcall BGSProcedureSitSleepExecState_ProcessLow(BGSProcedureSitSleepExecState* rExecState,
                               BGSProcessContext* arContext);            // BGSProcedureSitSleepExecState::ProcessLow
 
-void BGSProcedureSit::Process(BGSProcessContext* arContext)
+void BGSProcedureSit::Process(BGSProcessContext& arContext)
 {
-    BGSProcedureSitSleepExecState* rExecState = (BGSProcedureSitSleepExecState*)arContext->rExecState;
+    BGSProcedureSitSleepExecState* rExecState = (BGSProcedureSitSleepExecState*)arContext.rExecState;
     if (rExecState->pFurniture == nullptr)
     {
-        BGSProcessParams* rParams = arContext->rParams;
+        BGSProcessParams* rParams = arContext.rParams;
         BGSPackageDataList* pPackageData = rParams->PackageData;
         IPackageData* pParam = BGSProcedureBase_ParameterArray_GetParam_2(&this->Parameters, 0, pPackageData);
         rExecState->pFurniture = pParam != nullptr ? (IAITarget*)pParam : nullptr;
         rExecState->bSleep = false;
     }
 
-    Actor* rProcessingActor = arContext->rParams->rProcessingActor;
+    Actor* rProcessingActor = arContext.rParams->rProcessingActor;
     if (rProcessingActor->pCurrentProcess != nullptr)
     {
         PROCESS_TYPE eProcessLevel = Actor_GetProcessLevel(rProcessingActor);
@@ -485,11 +486,11 @@ void BGSProcedureSit::Process(BGSProcessContext* arContext)
             if (eProcessLevel > PROCESS_TYPE_MIDDLE_HIGH)
             {
                 if (eProcessLevel <= PROCESS_TYPE_LOW)
-                    BGSProcedureSitSleepExecState_ProcessLow(rExecState, arContext);
+                    BGSProcedureSitSleepExecState_ProcessLow(rExecState, &arContext);
             }
             else
             {
-                BGSProcedureSitSleepExecState_ProcessHigh(rExecState, arContext);
+                BGSProcedureSitSleepExecState_ProcessHigh(rExecState, &arContext);
             }
         }
     }
@@ -743,6 +744,7 @@ IProcedureTreeExecState* BGSProcedureSleep::BGSProcedureSleep_CreateExecState()
 
 // @f4 0x1406ff6e0
 namespace ns_BGSProcedureSleep_ValidateExecState {
+class BGSProcedureSleep;
 struct Result
 {
     void* unknown000;
@@ -760,7 +762,7 @@ struct IProcedureTreeExecState
 
 extern void* BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 
-bool BGSProcedureSleep_ValidateExecState(void* context, IProcedureTreeExecState* object)
+bool BGSProcedureSleep_ValidateExecState(const BGSProcedureSleep* context, IProcedureTreeExecState* object)
 {
     Result* result = object->QType();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
@@ -803,15 +805,15 @@ struct BGSProcessContext {
 // The sleep procedure.  src: RTTI (the class owning this virtual function)
 class BGSProcedureSleep : public ProcedureHeader, public ProcedureTreeItem {
 public:
-    void InitExecState(BGSProcessContext* context);
+    void InitExecState(BGSProcessContext& context);
 };
 
 // Makes sure the context's state has its procedure instance: creates it for the owner's target when it is missing.
-void BGSProcedureSleep::InitExecState(BGSProcessContext* context)
+void BGSProcedureSleep::InitExecState(BGSProcessContext& context)
 {
-    ProcedureState* state = context->rExecState;
+    ProcedureState* state = context.rExecState;
     if (!state->instance) {
-        void* target = context->rParams->PackageData;
+        void* target = context.rParams->PackageData;
         state->instance = static_cast<BGSProcedureSleep*>(BGSProcedureBase_ParameterArray_GetParam_2(0, target));
         state->instanceCreated = true;
     }
@@ -820,6 +822,7 @@ void BGSProcedureSleep::InitExecState(BGSProcessContext* context)
 
 // @f4 0x1406ffb80
 namespace ns_BGSProcedureSleep_InitActorLocation {
+class BGSProcedureSleep;
 extern "C" void* BGSProcedureBase_ParameterArray_GetParam_2(void* self, uint64_t key, void* arg);
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(void* self, void* arg);
 
@@ -1010,6 +1013,7 @@ BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState() : m8(0), m10(0), 
 
 // @f4 0x1406ffdd0
 namespace ns_BGSProcedureSitSleepExecState_InitSit {
+class IAITarget;
 struct BGSProcedureSitSleepExecState;
 struct BGSProcedureActivateExecState;
 struct Object3;
@@ -1023,7 +1027,7 @@ struct BGSProcedureSitSleepExecState
     BSPathingRequest* m18; // +0x18
     uint8_t m20;
     uint8_t m20_hi; // +0x20
-    void InitSit(void* apArg2);
+    void InitSit(IAITarget* apArg2);
 };
 
 struct BGSProcedureActivateExecState
@@ -1053,7 +1057,7 @@ struct BSPathingRequest
 Object3* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void*, void*);
 void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 
-void BGSProcedureSitSleepExecState::InitSit(void* apArg2)
+void BGSProcedureSitSleepExecState::InitSit(IAITarget* apArg2)
 {
     void* value6 = m10;
     if (m10 != 0)
@@ -1087,6 +1091,7 @@ void BGSProcedureSitSleepExecState::InitSit(void* apArg2)
 
 // @f4 0x1406ffe80
 namespace ns_BGSProcedureSitSleepExecState_InitSleep {
+class IAITarget;
 struct Owner;
 void* ScatterTableFindValue(Owner* owner, const uint64_t& key);
 Owner* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
@@ -1136,11 +1141,11 @@ struct BGSProcedureSitSleepExecState
     bool unk20;               // 20
     bool unk21;               // 21
 
-    void BGSProcedureSitSleepExecState_InitSleep(void* newOwner);
+    void BGSProcedureSitSleepExecState_InitSleep(IAITarget* newOwner);
 };
 
 // Hands the held object back to its handler, then resets the slot for a new owner.
-void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_InitSleep(void* newOwner)
+void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_InitSleep(IAITarget* newOwner)
 {
     BGSProcedureActivateExecState* current = object;
     if (current)
@@ -1160,6 +1165,7 @@ void BGSProcedureSitSleepExecState::BGSProcedureSitSleepExecState_InitSleep(void
 
 // @f4 0x1406fff20
 namespace ns_BGSProcedureSitSleepExecState_SetExternalTarget {
+class IAITarget;
 extern "C" void BGSProcedureActivateExecState_SetExternalTarget(void* self, void* arg);
 extern "C" void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern "C" void* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* a, void* b);
@@ -1170,7 +1176,7 @@ struct BGSProcedureSitSleepExecState {
     void* unk10;
 };
 
-extern "C" void BGSProcedureSitSleepExecState_SetExternalTarget(BGSProcedureSitSleepExecState* self, void* arg)
+extern "C" void BGSProcedureSitSleepExecState_SetExternalTarget(BGSProcedureSitSleepExecState* self, IAITarget* arg)
 {
     void* rdi = self->unk10;
     self->unk08 = arg;
@@ -1341,11 +1347,12 @@ void BGSProcedureSitSleepExecState_RecycleChildren(BGSProcedureSitSleepExecState
 
 // @f4 0x1407000e0
 namespace ns_BGSProcedureSitSleepExecState_Process {
+class BGSProcedureSitSleepExecState;
 extern "C" int Actor_GetProcessLevel(void* self);
 extern "C" void BGSProcedureSitSleepExecState_ProcessLow(void* self, void* arg);
 extern "C" void BGSProcedureSitSleepExecState_ProcessHigh(void* self, void* arg);
 
-extern "C" void BGSProcedureSitSleepExecState_Process(void* self, void* arg)
+extern "C" void BGSProcedureSitSleepExecState_Process(BGSProcedureSitSleepExecState* self, void* arg)
 {
     void* vtable = *reinterpret_cast<void**>(arg);
     void* obj = *reinterpret_cast<void**>(vtable);

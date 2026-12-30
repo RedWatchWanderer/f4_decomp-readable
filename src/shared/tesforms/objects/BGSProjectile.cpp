@@ -1084,7 +1084,7 @@ unsigned char TESDataHandler_IsFormIDCreated(void*, int);
 void* BSClonePools_RequestClone(void*, void*, Object*);
 void* TESBoundObject_CloneLoadedGraphics(void*, void*, void*, Object*, unsigned char);
 
-void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Object* arsp3d, unsigned char aDeepCopy)
+void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Object* arsp3d, bool aDeepCopy)
 {
     NiAVObject* value;
     void* result;
@@ -2456,10 +2456,10 @@ class TESAmmo;
 struct Projectile {
     char m_pad_0x0[0x248];
     TESAmmo* pAmmoSource;
-    void* QAmmoSource();
+    TESAmmo* QAmmoSource();
 };
 
-void* Projectile::QAmmoSource() { return pAmmoSource; }
+TESAmmo* Projectile::QAmmoSource() { return pAmmoSource; }
 }   // namespace ns_Projectile_QAmmoSource
 
 // @f4 0x1402fbbf0
@@ -2503,10 +2503,10 @@ class MagicItem;
 struct Projectile {
     char m_pad_0x0[0x1c8];
     MagicItem* pSpell;
-    void* QSpell();
+    MagicItem* QSpell();
 };
 
-void* Projectile::QSpell() { return pSpell; }
+MagicItem* Projectile::QSpell() { return pSpell; }
 }   // namespace ns_Projectile_QSpell
 
 // @f4 0x1402fbc30
@@ -2515,10 +2515,10 @@ class NiAVObject;
 struct Projectile {
     char m_pad_0x0[0x210];
     void* pClonePoolKey;
-    void SetClonePoolKey(void* v);
+    void SetClonePoolKey(NiAVObject* v);
 };
 
-void Projectile::SetClonePoolKey(void* v) { pClonePoolKey = v; }
+void Projectile::SetClonePoolKey(NiAVObject* v) { pClonePoolKey = v; }
 }   // namespace ns_Projectile_SetClonePoolKey
 
 // @f4 0x1402fbc40
@@ -2527,10 +2527,10 @@ class BGSExplosion;
 struct BGSProjectile {
     char m_pad_0x0[0xe8];
     void* Data_pExplosionType;
-    void SetExplosion(void* v);
+    void SetExplosion(BGSExplosion* v);
 };
 
-void BGSProjectile::SetExplosion(void* v) { Data_pExplosionType = v; }
+void BGSProjectile::SetExplosion(BGSExplosion* v) { Data_pExplosionType = v; }
 }   // namespace ns_BGSProjectile_SetExplosion
 
 // @f4 0x1429c22e0

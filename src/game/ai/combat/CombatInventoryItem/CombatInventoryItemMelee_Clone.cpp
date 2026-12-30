@@ -34,6 +34,6 @@ struct CombatInventoryItemMelee : CombatInventoryItem {
     virtual void Unk00() {}
 };
 
-CombatInventoryItemMelee* CombatInventoryItemMelee_Clone(CombatInventoryItemMelee* other) {
+CombatInventoryItemMelee* CombatInventoryItemMelee_Clone(const CombatInventoryItemMelee* other) {
     return new CombatInventoryItemMelee(*other);
 }

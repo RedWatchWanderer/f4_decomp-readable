@@ -2074,10 +2074,10 @@ struct TESIdleForm {
     uint64_t unk28;
     uint64_t pChildIdles;
     TESIdleForm* pParentIdle;
-    void* GetParentIdle();
+    TESIdleForm* GetParentIdle();
 };
 
-void* TESIdleForm::GetParentIdle() {
+TESIdleForm* TESIdleForm::GetParentIdle() {
     return pParentIdle;
 }
 }   // namespace ns_TESIdleForm_GetParentIdle
@@ -2094,10 +2094,10 @@ struct TESIdleForm {
     uint64_t pChildIdles;
     uint64_t pParentIdle;
     TESIdleForm* pPrevIdle;
-    void* GetPrevIdle();
+    TESIdleForm* GetPrevIdle();
 };
 
-void* TESIdleForm::GetPrevIdle() {
+TESIdleForm* TESIdleForm::GetPrevIdle() {
     return pPrevIdle;
 }
 }   // namespace ns_TESIdleForm_GetPrevIdle
@@ -2159,10 +2159,10 @@ struct TESIdleForm {
     uint64_t unk28;
     uint64_t pChildIdles;
     void* pParentIdle;
-    void SetParentIdle(void* value);
+    void SetParentIdle(TESIdleForm* value);
 };
 
-void TESIdleForm::SetParentIdle(void* value) {
+void TESIdleForm::SetParentIdle(TESIdleForm* value) {
     pParentIdle = value;
 }
 }   // namespace ns_TESIdleForm_SetParentIdle
@@ -2179,10 +2179,10 @@ struct TESIdleForm {
     uint64_t pChildIdles;
     uint64_t pParentIdle;
     void* pPrevIdle;
-    void SetPrevIdle(void* value);
+    void SetPrevIdle(TESIdleForm* value);
 };
 
-void TESIdleForm::SetPrevIdle(void* value) {
+void TESIdleForm::SetPrevIdle(TESIdleForm* value) {
     pPrevIdle = value;
 }
 }   // namespace ns_TESIdleForm_SetPrevIdle

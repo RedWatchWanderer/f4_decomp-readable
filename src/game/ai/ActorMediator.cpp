@@ -136,20 +136,20 @@ bool ActorMediator_DoActionRunEvent(Context* context, BGSActionData* record);
 void ActorStateManager_SetStatesBeforeAction(BGSActionData* record);
 void ActorStateManager_SetStatesAfterAction(BGSActionData* record, int flags);
 
-bool ActorMediator_DoAction(Context* context, BGSActionData* record)
+bool ActorMediator_DoAction(Context* context, BGSActionData& record)
 {
-    if (record->spRef != 0 && !IAnimationGraphManagerHolder_HasAnimationGraphManager(&record->spRef->unk48))
+    if (record.spRef != 0 && !IAnimationGraphManagerHolder_HasAnimationGraphManager(&record.spRef->unk48))
         return false;
 
-    bool success = ActorMediator_DoActionGetEvent(context, record);
+    bool success = ActorMediator_DoActionGetEvent(context, &record);
     if (success) {
-        if ((record->uiFlags & 1) != 0)
-            record->uiFlags = 2;
+        if ((record.uiFlags & 1) != 0)
+            record.uiFlags = 2;
         else
-            success = ActorMediator_DoActionRunEvent(context, record);
-    } else if ((record->uiFlags & 1) == 0) {
-        ActorStateManager_SetStatesBeforeAction(record);
-        ActorStateManager_SetStatesAfterAction(record, 0);
+            success = ActorMediator_DoActionRunEvent(context, &record);
+    } else if ((record.uiFlags & 1) == 0) {
+        ActorStateManager_SetStatesBeforeAction(&record);
+        ActorStateManager_SetStatesAfterAction(&record, 0);
     }
 
     return success;

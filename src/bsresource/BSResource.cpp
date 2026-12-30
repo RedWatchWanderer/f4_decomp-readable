@@ -399,7 +399,7 @@ namespace ns_BSResource_UnregisterDBExtension {
 extern void* BSTSingletonSDMBase_pinstanceS_ExtensionToDB;
 void BSResource_ExtensionToDB_Unregister(void*, int, void*);
 
-void BSResource_UnregisterDBExtension(int apArg1, void* apArg2)
+void BSResource_UnregisterDBExtension(unsigned int apArg1, void* apArg2)
 {
     BSResource_ExtensionToDB_Unregister(BSTSingletonSDMBase_pinstanceS_ExtensionToDB, apArg1, apArg2);
 }
@@ -4291,7 +4291,7 @@ struct ArgumentBlock
 
 void BSResource_GlobalLocations_Traverse_AsyncStream(uint64_t object, uint64_t source, ArgumentBlock* block);
 
-void BSResource_GlobalLocations_DoCreateAsyncStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, uint8_t flag, uint64_t value)
+void BSResource_GlobalLocations_DoCreateAsyncStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, bool flag, uint64_t value)
 {
     ArgumentBlock block;
     block.unknown000 = primary;
@@ -4339,7 +4339,7 @@ struct ArgumentBlock
 
 void BSResource_LocationTree_Traverse_AsyncStream(uint64_t object, uint64_t source, ArgumentBlock* block);
 
-void BSResource_LocationTree_DoCreateAsyncStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, uint8_t flag, uint64_t value)
+void BSResource_LocationTree_DoCreateAsyncStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, bool flag, uint64_t value)
 {
     ArgumentBlock block;
     block.unknown000 = primary;
@@ -4385,7 +4385,7 @@ struct ArgumentBlock
 
 void BSResource_GlobalLocations_Traverse_Stream(uint64_t object, uint64_t source, ArgumentBlock* block);
 
-void BSResource_GlobalLocations_DoCreateStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, uint8_t flag, uint64_t value)
+void BSResource_GlobalLocations_DoCreateStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, bool flag, uint64_t value)
 {
     ArgumentBlock block;
     block.unknown000 = primary;
@@ -4408,7 +4408,7 @@ struct ArgumentBlock
 
 void BSResource_GlobalPaths_Traverse_Stream(uint64_t object, uint64_t source, ArgumentBlock* block);
 
-void BSResource_GlobalPaths_DoCreateStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, uint8_t flag, uint64_t value)
+void BSResource_GlobalPaths_DoCreateStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, bool flag, uint64_t value)
 {
     ArgumentBlock block;
     block.unknown000 = primary;
@@ -4431,7 +4431,7 @@ struct ArgumentBlock
 
 void BSResource_LocationTree_Traverse_Stream(uint64_t object, uint64_t source, ArgumentBlock* block);
 
-void BSResource_LocationTree_DoCreateStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, uint8_t flag, uint64_t value)
+void BSResource_LocationTree_DoCreateStream(uint64_t object, uint64_t source, uint64_t primary, uint64_t secondary, bool flag, uint64_t value)
 {
     ArgumentBlock block;
     block.unknown000 = primary;
@@ -4821,7 +4821,7 @@ struct ExtensionToDB {
     HashNode* chainEnd;    // +0x28
     char pad030[0xc00];
     HashNode* buckets;     // +0xc30
-    bool GetDB(int32_t key, void** out);
+    bool GetDB(unsigned int key, void** out);
 };
 
 // Holds the spin lock for the length of the enclosing scope.  src: reasoned name
@@ -4840,7 +4840,7 @@ public:
 
 // Looks a key up under the table's lock and reports the stored value.
 // src: reasoned name
-bool ExtensionToDB::GetDB(int32_t key, void** out)
+bool ExtensionToDB::GetDB(unsigned int key, void** out)
 {
     LockGuard guard(lock);
 
@@ -5950,7 +5950,7 @@ namespace ns_BSResource_GlobalLocations_Register {
 void BSResource_GlobalLocations_FlushPendingMounts(void*, void*, int);
 void BSResource_GlobalLocations_Insert(void*, void*, int);
 
-void BSResource_GlobalLocations_Register(void* apArg1, void* apArg2, int apArg3)
+void BSResource_GlobalLocations_Register(void* apArg1, void* apArg2, unsigned int apArg3)
 {
     BSResource_GlobalLocations_FlushPendingMounts(apArg1, apArg2, apArg3);
     BSResource_GlobalLocations_Insert(apArg1, apArg2, apArg3);

@@ -199,7 +199,7 @@ struct BGSSaveLoadFile
 	BSFile* pFile;
 	char pad110[0x4];
 	unsigned int iSimulatedFilePosition;
-    void SeekSet(unsigned int auiArg1);
+    void SeekSet(int auiArg1);
 };
 
 class BSFile
@@ -219,7 +219,7 @@ public:
 extern Type* pSaveLoadManager;
 extern unsigned int NiFile_ms_iSeekSet;
 
-void BGSSaveLoadFile::SeekSet(unsigned int auiArg1)
+void BGSSaveLoadFile::SeekSet(int auiArg1)
 {
 	Type* v0 = pSaveLoadManager;
 	if (pSaveLoadManager->u3c)
@@ -249,7 +249,7 @@ struct BGSSaveLoadFile
 	BSFile* pFile;
 	char pad110[0x4];
 	unsigned int iSimulatedFilePosition;
-    void SeekCurrent(unsigned int auiArg1);
+    void SeekCurrent(int auiArg1);
 };
 
 class BSFile
@@ -269,7 +269,7 @@ public:
 extern Type* pSaveLoadManager;
 extern unsigned int NiFile_ms_iSeekCur;
 
-void BGSSaveLoadFile::SeekCurrent(unsigned int auiArg1)
+void BGSSaveLoadFile::SeekCurrent(int auiArg1)
 {
 	Type* v0 = pSaveLoadManager;
 	if (pSaveLoadManager->u3c)
@@ -812,9 +812,10 @@ extern "C" uint32_t BGSSaveLoadFileEntry_GetScreenShotsSize(void* self)
 
 // @f4 0x140cdad10
 namespace ns_BGSSaveLoadFileEntry_IsExitsave {
+class BGSSaveLoadFileEntry;
 void BGSSaveLoadManager_IsSaveFileNameExitsave(void*);
 
-void BGSSaveLoadFileEntry_IsExitsave(void* apArg1)
+void BGSSaveLoadFileEntry_IsExitsave(BGSSaveLoadFileEntry* apArg1)
 {
     BGSSaveLoadManager_IsSaveFileNameExitsave(*(void**)apArg1);
 }
@@ -822,9 +823,10 @@ void BGSSaveLoadFileEntry_IsExitsave(void* apArg1)
 
 // @f4 0x140cdad20
 namespace ns_BGSSaveLoadFileEntry_IsQuicksave {
+class BGSSaveLoadFileEntry;
 void BGSSaveLoadManager_IsSaveFileNameQuicksave(void*);
 
-void BGSSaveLoadFileEntry_IsQuicksave(void* apArg1)
+void BGSSaveLoadFileEntry_IsQuicksave(BGSSaveLoadFileEntry* apArg1)
 {
     BGSSaveLoadManager_IsSaveFileNameQuicksave(*(void**)apArg1);
 }
@@ -832,9 +834,10 @@ void BGSSaveLoadFileEntry_IsQuicksave(void* apArg1)
 
 // @f4 0x140cdad30
 namespace ns_BGSSaveLoadFileEntry_IsAutosave {
+class BGSSaveLoadFileEntry;
 void BGSSaveLoadManager_IsSaveFileNameAutosave(void*);
 
-void BGSSaveLoadFileEntry_IsAutosave(void* apArg1)
+void BGSSaveLoadFileEntry_IsAutosave(BGSSaveLoadFileEntry* apArg1)
 {
     BGSSaveLoadManager_IsSaveFileNameAutosave(*(void**)apArg1);
 }
@@ -932,6 +935,7 @@ void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* apThis)
 
 // @f4 0x140cdae20
 namespace ns_BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile {
+class BGSSaveLoadFile;
 extern "C" void BGSSaveLoadHeader_LoadHeaderData(void* self, void* a);
 extern "C" bool BGSSaveLoadManager_IsSaveFileNameCustom(void* self, void* a);
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
@@ -950,7 +954,7 @@ struct BGSSaveLoadFileEntry {
     uint8_t bLoaded;
 };
 
-extern "C" void BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(BGSSaveLoadFileEntry* self, void* a)
+extern "C" void BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(BGSSaveLoadFileEntry* self, BGSSaveLoadFile* a)
 {
     BGSSaveLoadHeader_LoadHeaderData(a, self);
     char* ptr = static_cast<char*>(self->pFileName);

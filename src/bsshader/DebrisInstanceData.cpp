@@ -920,6 +920,7 @@ void BSTArray_DestructItems_DebrisInstanceData(RefCounted*** apThis, unsigned in
 
 // @f4 0x1428dcc10
 namespace ns_NVFlex_DebrisInstanceDataOwner_GetRTTI {
+class NiRTTI;
 extern char NVFlex_DebrisInstanceDataOwner_ms_RTTI;
 
 class BGSProcedureRangeExecState

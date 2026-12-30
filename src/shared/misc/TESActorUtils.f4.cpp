@@ -35,7 +35,7 @@ struct NiAVObject
 	void* BSUtilities_GetObjectByName(const BSFixedString& a_name, bool a_recursive, bool a_exact);
 };
 
-void* ActorUtils_GetBodyPart3D_BGSBodyPartData(BGSBodyPartData* a_table, NiAVObject* a_root, const int32_t* a_index, bool a_short)
+void* ActorUtils_GetBodyPart3D_BGSBodyPartData(BGSBodyPartData* a_table, NiAVObject& a_root, const int32_t* a_index, bool a_short)
 {
 	void* result = 0;
 	if (*a_index < 0x1A) {
@@ -47,7 +47,7 @@ void* ActorUtils_GetBodyPart3D_BGSBodyPartData(BGSBodyPartData* a_table, NiAVObj
 				name.BSFixedString_operator_assign(a_short ? entry->shortName : entry->name);
 		}
 		if (name.QLength())
-			result = a_root->BSUtilities_GetObjectByName(name, true, true);
+			result = a_root.BSUtilities_GetObjectByName(name, true, true);
 	}
 	return result;
 }

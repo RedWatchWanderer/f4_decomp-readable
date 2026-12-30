@@ -35,7 +35,7 @@ struct NiPSysFieldAttenuationCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysFieldAttenuationCtlr_CreateClone(NiPSysFieldAttenuationCtlr* self, NiCloningProcess* cloning)
+NiObject* NiPSysFieldAttenuationCtlr_CreateClone(NiPSysFieldAttenuationCtlr* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysFieldAttenuationCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -48,7 +48,7 @@ NiObject* NiPSysFieldAttenuationCtlr_CreateClone(NiPSysFieldAttenuationCtlr* sel
 		clone->vtbl = &NiPSysFieldAttenuationCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
 	save.Restore();
 	return (NiObject*)clone;
 }

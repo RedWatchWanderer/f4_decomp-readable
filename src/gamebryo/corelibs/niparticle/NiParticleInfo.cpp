@@ -59,35 +59,35 @@ struct NiStream {
     Writer* m_pkIstr;
 };
 
-extern "C" void NiParticleInfo_LoadBinary(NiParticleInfo* self, NiStream* ctx)
+extern "C" void NiParticleInfo_LoadBinary(NiParticleInfo* self, NiStream& ctx)
 {
-    NiPoint3_LoadBinary(self, ctx);
-    if (ctx->m_uiNifFileVersion < 0xa030005U) {
+    NiPoint3_LoadBinary(self, &ctx);
+    if (ctx.m_uiNifFileVersion < 0xa030005U) {
         uint8_t tmp[0x10];
-        NiPoint3_LoadBinary(tmp, ctx);
+        NiPoint3_LoadBinary(tmp, &ctx);
     }
 
-    Writer* w = ctx->m_pkIstr;
+    Writer* w = ctx.m_pkIstr;
     void** vtbl = *reinterpret_cast<void***>(w);
     uint64_t r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->m_fAge, 4);
     w->unk08 += r;
 
-    w = ctx->m_pkIstr;
+    w = ctx.m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
     r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->m_fLifeSpan, 4);
     w->unk08 += r;
 
-    w = ctx->m_pkIstr;
+    w = ctx.m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
     r = reinterpret_cast<uint64_t(*)(Writer*, uint32_t*, uint32_t)>(vtbl[5])(w, &self->m_fLastUpdate, 4);
     w->unk08 += r;
 
-    w = ctx->m_pkIstr;
+    w = ctx.m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
     r = reinterpret_cast<uint64_t(*)(Writer*, uint16_t*, uint32_t)>(vtbl[5])(w, &self->m_usGeneration, 2);
     w->unk08 += r;
 
-    w = ctx->m_pkIstr;
+    w = ctx.m_pkIstr;
     vtbl = *reinterpret_cast<void***>(w);
     r = reinterpret_cast<uint64_t(*)(Writer*, uint16_t*, uint32_t)>(vtbl[5])(w, &self->m_usCode, 2);
     w->unk08 += r;

@@ -179,6 +179,7 @@ hkResult hkClassEnum::decomposeFlags(int flagValue, hkArray<const char*, hkConta
 
 // @f4 0x1417c5450
 namespace ns_hkClassEnum_getSignature {
+class hkClassEnum;
 struct CrcWriter
 {
     void* unk00;

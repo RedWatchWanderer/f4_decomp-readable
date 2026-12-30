@@ -173,7 +173,7 @@ struct Triangle
 
 void hkOArchive_write32(void*, int);
 
-void hkDisplaySerializeOStream_writeTriangle(void* apArg1, Triangle* apArg2)
+void hkDisplaySerializeOStream_writeTriangle(hkDisplaySerializeOStream* apArg1, Triangle* apArg2)
 {
     hkOArchive_write32(apArg1, apArg2->m_a);
     hkOArchive_write32(apArg1, apArg2->m_b);
@@ -199,7 +199,7 @@ void hkDisplaySerializeOStream_writeVectorArray(void* dest, void* source);
 void hkOArchive_write32(void* dest, uint32_t count);
 void hkDisplaySerializeOStream_writeTriangle(void* dest, Triangle* element);
 
-void hkDisplaySerializeOStream_writeGeometry(void* dest, hkGeometry* source)
+void hkDisplaySerializeOStream_writeGeometry(hkDisplaySerializeOStream* dest, hkGeometry* source)
 {
     hkDisplaySerializeOStream_writeVectorArray(dest, &source->unk10);
     int count = source->m_triangles_m_size;
@@ -454,7 +454,7 @@ struct Object
 
 void hkOArchive_write64u(void*, void*);
 
-void hkDisplaySerializeOStream_writeHash(void* apArg1, Object* apArg2)
+void hkDisplaySerializeOStream_writeHash(hkDisplaySerializeOStream* apArg1, Object* apArg2)
 {
     hkOArchive_write64u(apArg1, apArg2->m0);
 }

@@ -284,9 +284,11 @@ unsigned char MultiCellVisibilityData::IsCellVisibilityActive(unsigned int auiAr
 
 // @f4 0x1427afc20
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_OcclusionBuffer {
+class NiAVObject;
+class NiCamera;
 void BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTObjectArena(void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count);
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_OcclusionBuffer(void* userData, void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count)
+void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_OcclusionBuffer(void* userData, void* object, void* context, void* source, bool firstFlag, bool secondFlag, uint64_t value, uint64_t count)
 {
     BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTObjectArena(object, context, source, firstFlag, secondFlag, value, count);
 }
@@ -294,9 +296,11 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_O
 
 // @f4 0x1427afc70
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_OcclusionBuffer_BSTArray {
+class NiAVObject;
+class NiCamera;
 void BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTArray(void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count);
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_OcclusionBuffer_BSTArray(void* userData, void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count)
+void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_OcclusionBuffer_BSTArray(void* userData, void* object, void* context, void* source, bool firstFlag, bool secondFlag, uint64_t value, uint64_t count)
 {
     BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_OcclusionBuffer_BSTArray(object, context, source, firstFlag, secondFlag, value, count);
 }
@@ -304,9 +308,11 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_O
 
 // @f4 0x1427afcc0
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_ShadowCullerExt {
+class NiAVObject;
+class NiCamera;
 void BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTObjectArena(void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count);
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_ShadowCullerExt(void* userData, void* object, void* context, void* source, uint8_t firstFlag, uint8_t secondFlag, uint64_t value, uint64_t count)
+void BSPrecomputedVisibility_MultiCellVisibilityData_ExecuteDynamicObjectQuery_ShadowCullerExt(void* userData, void* object, void* context, void* source, bool firstFlag, bool secondFlag, uint64_t value, uint64_t count)
 {
     BSPrecomputedVisibility_ExecuteDynamicObjectQueryImpl_ShadowCullerExt_BSTObjectArena(object, context, source, firstFlag, secondFlag, value, count);
 }
@@ -349,7 +355,7 @@ unsigned char BSDynamicObjectQueryManager_QEnabled();
 void BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(MultiCellVisibilityData*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer(MultiCellVisibilityData* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
+void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer(MultiCellVisibilityData* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
 {
 	unsigned char enabled = BSDynamicObjectQueryManager_QEnabled();
 	if ((unsigned char)enabled)
@@ -382,7 +388,7 @@ unsigned char BSDynamicObjectQueryManager_QEnabled();
 void BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(MultiCellVisibilityData*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt(MultiCellVisibilityData* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
+void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt(MultiCellVisibilityData* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
 {
 	unsigned char enabled = BSDynamicObjectQueryManager_QEnabled();
 	if ((unsigned char)enabled)
@@ -613,7 +619,7 @@ namespace ns_BSPrecomputedVisibility_EnableCameraBufferZone {
 
 extern "C" { extern unsigned char BSPrecomputedVisibility_bUseCameraBufferZone; }
 
-void BSPrecomputedVisibility_EnableCameraBufferZone(char v)
+void BSPrecomputedVisibility_EnableCameraBufferZone(bool v)
 {
     BSPrecomputedVisibility_bUseCameraBufferZone = v;
 }
@@ -625,7 +631,7 @@ namespace ns_BSPrecomputedVisibility_EnableCameraZShift {
 
 extern "C" { extern unsigned char BSPrecomputedVisibility_bUseCameraZShift; }
 
-void BSPrecomputedVisibility_EnableCameraZShift(char v)
+void BSPrecomputedVisibility_EnableCameraZShift(bool v)
 {
     BSPrecomputedVisibility_bUseCameraZShift = v;
 }
@@ -4374,17 +4380,17 @@ struct Matrix4x4
 };
 
 // Copies a transform into a 4x4 form with rows 0 and 2 exchanged; rows get w = 0, the position w = 1.
-void BSPrecomputedVisibility_ConvertNiTransformToUmbra4x4(const NiTransform* source, Matrix4x4* target)
+void BSPrecomputedVisibility_ConvertNiTransformToUmbra4x4(const NiTransform& source, Matrix4x4* target)
 {
-    float x0 = source->rows[0].x;
-    float y0 = source->rows[0].y;
-    float z0 = source->rows[0].z;
-    float x1 = source->rows[1].x;
-    float y1 = source->rows[1].y;
-    float z1 = source->rows[1].z;
-    float x2 = source->rows[2].x;
-    float y2 = source->rows[2].y;
-    float z2 = source->rows[2].z;
+    float x0 = source.rows[0].x;
+    float y0 = source.rows[0].y;
+    float z0 = source.rows[0].z;
+    float x1 = source.rows[1].x;
+    float y1 = source.rows[1].y;
+    float z1 = source.rows[1].z;
+    float x2 = source.rows[2].x;
+    float y2 = source.rows[2].y;
+    float z2 = source.rows[2].z;
     target->rows[0].w = 0.0f;
     target->rows[1].w = 0.0f;
     target->rows[2].w = 0.0f;
@@ -4397,9 +4403,9 @@ void BSPrecomputedVisibility_ConvertNiTransformToUmbra4x4(const NiTransform* sou
     target->rows[2].x = x0;
     target->rows[2].y = y0;
     target->rows[2].z = z0;
-    target->position.x = source->position.x;
-    target->position.y = source->position.y;
-    target->position.z = source->position.z;
+    target->position.x = source.position.x;
+    target->position.y = source.position.y;
+    target->position.z = source.position.z;
     target->position.w = 1.0f;
 
 }

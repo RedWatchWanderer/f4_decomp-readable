@@ -83,6 +83,7 @@ void* BGSLoadGameSubBuffer_ctor(void* self)
 
 // @f4 0x140d07290
 namespace ns_BGSLoadGameSubBuffer_LoadAnimation {
+class BGSLoadGameSubBuffer;
 extern "C" void BGSLoadGameBuffer_ctor(void* self);
 extern "C" void BGSLoadFormData_ctor(void* self);
 extern "C" void BGSLoadGameSubBuffer_CreateLoadFormData(void* self, void* buf, void* arg);
@@ -102,7 +103,7 @@ struct TESForm {
     uint32_t iFormID;
 };
 
-extern "C" void BGSLoadGameSubBuffer_LoadAnimation(void* self, TESForm* arg)
+extern "C" void BGSLoadGameSubBuffer_LoadAnimation(BGSLoadGameSubBuffer* self, TESForm* arg)
 {
     BGSLoadFormBuffer buf;
     BGSLoadGameBuffer_ctor(&buf);
@@ -634,9 +635,10 @@ void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self)
 
 // @f4 0x140d07cf0
 namespace ns_BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers {
+class BGSSaveLoadQueuedSubBufferMap;
 void BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(void*, int);
 
-void BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers(void* apArg1)
+void BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers(BGSSaveLoadQueuedSubBufferMap* apArg1)
 {
     BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(apArg1, 0);
     BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(apArg1, 1);
@@ -1857,7 +1859,7 @@ namespace ns_BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer {
 void BGSSaveGameBuffer_SaveDataToBuffer(char*, void*, void*, uint32_t, uint8_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer(char* self, void* apData, void* aiSize, uint8_t abDirectSave)
+void BGSSaveGameBuffer_SaveDataToBuffer_BGSLoadGameSubBuffer(char* self, void* apData, void* aiSize, bool abDirectSave)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x14));
     BGSSaveGameBuffer_SaveDataToBuffer(self, apData, aiSize, value1, abDirectSave);

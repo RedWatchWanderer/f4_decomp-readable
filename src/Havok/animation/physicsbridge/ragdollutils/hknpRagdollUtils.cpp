@@ -202,6 +202,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
 
 // @f4 0x1419c36e0
 namespace ns_hknpRagdollUtils_optimizeInertias {
+class hknpPhysicsSystemData;
 struct Context {
     void* handle;
     uint64_t unk08;
@@ -218,7 +219,7 @@ void hknpRagdollUtils_ConstraintTree_ctor(Context* context, void* obj);
 void hknpRagdollUtils_optimizeInertiaOfConstraintTreeRecursive(Result* result, void* obj, void* handle, __m128* vec);
 void hknpRagdollUtils_ConstraintTree_dtor(Context* context);
 
-void hknpRagdollUtils_optimizeInertias(void* obj, float value)
+void hknpRagdollUtils_optimizeInertias(hknpPhysicsSystemData* obj, float value)
 {
     __m128 loaded;
     __m128 vec;

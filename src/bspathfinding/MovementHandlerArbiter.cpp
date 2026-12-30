@@ -308,14 +308,14 @@ struct PtrArray : BSTArrayHeapAllocator, BSTArrayBase {
 
 class MovementHandlerArbiter {
 public:
-    void Init(BSPathingStreamRead* source);
+    void Init(BSPathingStreamRead& source);
 
     unsigned char pad00[0x48];
     PtrArray<MovementHandler*> handlers;   // 0x48
 };
 
 
-void MovementHandlerArbiter::Init(BSPathingStreamRead* source)
+void MovementHandlerArbiter::Init(BSPathingStreamRead& source)
 {
     NameArray names;
     names.heap = 0;
@@ -324,10 +324,10 @@ void MovementHandlerArbiter::Init(BSPathingStreamRead* source)
     BSTArrayBase_ctor(&names.base);
 
     uint32_t count;
-    source->GetCount(&count);
+    source.GetCount(&count);
     BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(&names, count);
     for (uint32_t i = 0; i < count; ++i)
-        source->Read(&names.data[i]);
+        source.Read(&names.data[i]);
 
     for (uint32_t i = 0; i < names.base.size; ++i) {
         uint32_t found = 0xffffffff;
@@ -842,6 +842,7 @@ void MovementHandlerAgent_GetHandlerAgentType(char* apThis)
 
 // @f4 0x1424e8520
 namespace ns_MovementHandlerAgent_GetPipelineStageInterface {
+struct IPipelineStageInterface;
 class MovementHandlerAgentAnimationDriven;
 
 extern void* IMovementHandlerAgent_StageString;  // the interface id this handler answers to

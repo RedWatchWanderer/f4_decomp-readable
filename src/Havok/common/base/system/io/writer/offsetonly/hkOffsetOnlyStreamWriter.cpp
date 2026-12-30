@@ -47,7 +47,7 @@ public:
     virtual int write(const void* source, int count);
 };
 
-int hkOffsetOnlyStreamWriter_write(hkOffsetOnlyStreamWriter* const object, const void* source, int count)
+int hkOffsetOnlyStreamWriter_write(hkOffsetOnlyStreamWriter* object, const void* source, int count)
 {
     int eofOffset = object->m_eofOffset;
     object->m_offset += count;

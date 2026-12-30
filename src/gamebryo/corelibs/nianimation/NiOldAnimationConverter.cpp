@@ -196,6 +196,7 @@ RefCell42a* NiPointer_NiTransformController_operator_assign_NiOldAnimationConver
 
 // @f4 0x141c30f30
 namespace ns_NiFloatInterpolator_SetKeys {
+class NiFloatKey;
 struct NiFloatInterpolator;
 struct Object2;
 struct NiFloatData;
@@ -205,7 +206,7 @@ struct NiFloatInterpolator
     uint8_t pad0[0x20];
     NiFloatData* m_spFloatData; // +0x20
     int m_uiLastIdx; // +0x28
-    void SetKeys(void* apArg2, int apArg3, int apArg4);
+    void SetKeys(NiFloatKey* apArg2, unsigned int apArg3, int apArg4);
 };
 
 struct Object2
@@ -236,7 +237,7 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiFloatData_SetAnim(void*, void*, int, int);
 
-void NiFloatInterpolator::SetKeys(void* apArg2, int apArg3, int apArg4)
+void NiFloatInterpolator::SetKeys(NiFloatKey* apArg2, unsigned int apArg3, int apArg4)
 {
     if (apArg3 != 0)
     {
@@ -295,6 +296,7 @@ void NiFloatInterpolator::SetKeys(void* apArg2, int apArg3, int apArg4)
 
 // @f4 0x141c31050
 namespace ns_NiPoint3Interpolator_SetKeys {
+class NiPosKey;
 struct NiPoint3Interpolator;
 struct Object2;
 struct NiPosData;
@@ -304,7 +306,7 @@ struct NiPoint3Interpolator
     uint8_t pad0[0x28];
     NiPosData* m_spPoint3Data; // +0x28
     int m_uiLastIdx; // +0x30
-    void SetKeys(void* apArg2, int apArg3, int apArg4);
+    void SetKeys(NiPosKey* apArg2, unsigned int apArg3, int apArg4);
 };
 
 struct Object2
@@ -335,7 +337,7 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiPosData_SetAnim(void*, void*, int, int);
 
-void NiPoint3Interpolator::SetKeys(void* apArg2, int apArg3, int apArg4)
+void NiPoint3Interpolator::SetKeys(NiPosKey* apArg2, unsigned int apArg3, int apArg4)
 {
     if (apArg3 != 0)
     {

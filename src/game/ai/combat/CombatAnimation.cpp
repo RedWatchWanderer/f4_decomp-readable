@@ -830,6 +830,7 @@ bool CombatAnimation_FindAnimation_float(SearchState* search, float centerX, flo
 
 // @f4 0x140ffa0d0
 namespace ns_CombatAnimation_Execute_Actor_ANIM {
+class Actor;
 struct BSFixedString {
     void* pData;
 };
@@ -893,7 +894,7 @@ void ActionInput_dtor(Anim* self);
 typedef bool (*ExecuteFn)(Anim* self);
 
 // src: PC_PDB_2019 0x140ffa0d0
-bool CombatAnimation_Execute_Actor(void* apActor, int aeAnim, uint32_t aActionData)
+bool CombatAnimation_Execute_Actor(Actor* apActor, int aeAnim, uint32_t aActionData)
 {
     Anim anim;
     ActionInput_ctor(&anim, 2, apActor, 0, 0, aActionData);

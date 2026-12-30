@@ -208,7 +208,7 @@ struct BSiStateTaggingGenerator
 void hkStringPtr_operator_assign_char(void* context, const char* message);
 int hkStringPtr_getLength(void* context);
 
-bool BSiStateTaggingGenerator_isValid(BSiStateTaggingGenerator* object, int flags, void* context)
+bool BSiStateTaggingGenerator_isValid(const BSiStateTaggingGenerator* object, int flags, void* context)
 {
     if (object->m_pDefaultGenerator == 0)
         hkStringPtr_operator_assign_char(context, "Default Generator not set.");
@@ -312,12 +312,12 @@ extern "C" hkbGeneratorSyncInfo* hkbGeneratorSyncInfo_ctor(void* mem);
 extern "C" void hkString_memCpy(hkbGeneratorSyncInfo* dst, void* src, uint32_t sz);
 extern "C" void hkbGenerator_updateSync(BSiStateTaggingGenerator* self);
 
-void BSiStateTaggingGenerator_updateSync(BSiStateTaggingGenerator* self, hkbContext* arContext) {
+void BSiStateTaggingGenerator_updateSync(BSiStateTaggingGenerator* self, const hkbContext& arContext) {
     void* p90 = self->m_pDefaultGenerator;
     if (p90) {
-        void* key = arContext->m_rootBehavior;
+        void* key = arContext.m_rootBehavior;
         if (!key) {
-            key = arContext->m_character->m_behaviorGraph;
+            key = arContext.m_character->m_behaviorGraph;
         }
         void* src = hkbBehaviorGraph_getNodeClone(key, p90)->unk78;
         if (!self->m_syncInfo) {
@@ -402,7 +402,7 @@ struct BSiStateTaggingStateListener
 
 extern void* BSiStateTaggingStateListener_vftable[];
 
-BSiStateTaggingStateListener* BSiStateTaggingStateListener_ctor_int(BSiStateTaggingStateListener* apThis, unsigned int auiArg1, unsigned int auiArg2)
+BSiStateTaggingStateListener* BSiStateTaggingStateListener_ctor_int(BSiStateTaggingStateListener* apThis, int auiArg1, int auiArg2)
 {
 	apThis->m_memSizeAndRefCount = 0xffff0001;
 	apThis->m_iStateToSetAs = (unsigned int)auiArg1;
@@ -1287,7 +1287,7 @@ struct Service
 
 extern Service* IiStateTaggingListenerSingleton_pInstance;
 
-void IiStateTaggingListenerSingleton_OnStateListenerExit(void* object, void* data, uint32_t first, uint32_t second)
+void IiStateTaggingListenerSingleton_OnStateListenerExit(void* object, void* data, int first, int second)
 {
     Service* service = IiStateTaggingListenerSingleton_pInstance;
     if (service != NULL)

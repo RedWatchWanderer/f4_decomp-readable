@@ -2102,12 +2102,12 @@ extern ConditionLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 const char* TESObjectREFR_GetBaseFullName(Actor* actor);
 void ConsoleLog_PrintLine(ConditionLog* log, const char* format, ...);
 
-bool Script_GetIsFlyingConditionFunction(const ConditionCheckParams* subject, const void* argument,
+bool Script_GetIsFlyingConditionFunction(ConditionCheckParams& subject, const void* argument,
                    const void* reserved, void* result)
 {
     const float grounded = 0.0f;
     memcpy(result, &grounded, sizeof(grounded));
-    Form* form = subject->pActionRef;
+    Form* form = subject.pActionRef;
     if (form)
     {
         Actor* actor = form->formType == 0x41 ? static_cast<Actor*>(form) : 0;
@@ -2748,9 +2748,9 @@ struct ConditionCheckParams
 };
 
 // Console function GetPathingCurrentSpeed: the length of the actor's pathing velocity.
-bool Script_GetPathingCurrentSpeedConditionFunction(ConditionCheckParams* arguments, void* unk2, void* unk3, float* result)
+bool Script_GetPathingCurrentSpeedConditionFunction(ConditionCheckParams& arguments, void* unk2, void* unk3, float* result)
 {
-    LocalReference* reference = arguments->pActionRef;
+    LocalReference* reference = arguments.pActionRef;
     if (reference)
     {
         LocalReference* actor = reference->formType == 0x41 ? reference : NULL;

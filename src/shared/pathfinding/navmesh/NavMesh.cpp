@@ -325,13 +325,14 @@ extern "C" void NavMesh_DeleteDoorPortalFromTriangle_ushort(NavMesh* self, uint1
 
 // @f4 0x14073e3e0
 namespace ns_NavMesh_SetNavMeshInfo {
+class NavMeshInfo;
 struct NavMesh {
     char m_pad_0x0[0x210];
     void* m_value;
-    void SetNavMeshInfo(void* v);
+    void SetNavMeshInfo(NavMeshInfo* v);
 };
 
-void NavMesh::SetNavMeshInfo(void* v) { m_value = v; }
+void NavMesh::SetNavMeshInfo(NavMeshInfo* v) { m_value = v; }
 }   // namespace ns_NavMesh_SetNavMeshInfo
 
 // @f4 0x14073e8d0
@@ -6487,7 +6488,7 @@ struct Ref {
     volatile long refCount;
 };
 
-extern "C" bool NavMeshInfo_GetNavMesh(NavMeshInfo* self, void** slot)
+extern "C" bool NavMeshInfo_GetNavMesh(const NavMeshInfo* self, void** slot)
 {
     void* raw = self->pNavMesh;
     void* obj;

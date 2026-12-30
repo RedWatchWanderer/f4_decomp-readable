@@ -219,21 +219,21 @@ class MovementErrorTracker
 {
 public:
     void MovementErrorTracker_WriteFrameBuffer(BSPathingStreamWrite* stream);
-    void MovementErrorTracker_Write(BSPathingStreamWrite* stream);
+    void MovementErrorTracker_Write(BSPathingStreamWrite& stream);
 
     char pad[0x18];
     float f18, f1c, f20, f24, f28, f2c;
 };
 
-void MovementErrorTracker::MovementErrorTracker_Write(BSPathingStreamWrite* stream)
+void MovementErrorTracker::MovementErrorTracker_Write(BSPathingStreamWrite& stream)
 {
-    stream->WriteFloat(f18);
-    MovementErrorTracker_WriteFrameBuffer(stream);
-    stream->WriteFloat(f1c);
-    stream->WriteFloat(f20);
-    stream->WriteFloat(f24);
-    stream->WriteFloat(f28);
-    stream->WriteFloat(f2c);
+    stream.WriteFloat(f18);
+    MovementErrorTracker_WriteFrameBuffer(&stream);
+    stream.WriteFloat(f1c);
+    stream.WriteFloat(f20);
+    stream.WriteFloat(f24);
+    stream.WriteFloat(f28);
+    stream.WriteFloat(f2c);
 }
 }   // namespace ns_MovementErrorTracker_Write
 
@@ -301,7 +301,7 @@ struct RingItem {
 void MovementErrorFrame_Write(RingItem* item, BSPathingStreamWrite* stream);
 
 struct MovementErrorTracker {
-    void MovementErrorTracker_WriteFrameBuffer(BSPathingStreamWrite* stream);
+    void MovementErrorTracker_WriteFrameBuffer(BSPathingStreamWrite& stream);
 
     RingItem* Frames_pBuffer;
     uint64_t unk08;
@@ -313,22 +313,22 @@ struct MovementErrorTracker {
 };
 
 // Saves the items in order (from the ring start when wrapped).
-void MovementErrorTracker::MovementErrorTracker_WriteFrameBuffer(BSPathingStreamWrite* stream) {
+void MovementErrorTracker::MovementErrorTracker_WriteFrameBuffer(BSPathingStreamWrite& stream) {
     if (Buffering) {
-        stream->WriteCount(Frames_iSize);
+        stream.WriteCount(Frames_iSize);
         uint16_t first = ErrorFrameCurrentIndex;
         uint16_t index = first;
         do {
-            MovementErrorFrame_Write(&Frames_pBuffer[index], stream);
+            MovementErrorFrame_Write(&Frames_pBuffer[index], &stream);
             if (++index >= ErrorBufferSize) {
                 index = 0;
             }
         } while (index != first);
     } else {
         uint32_t total = Frames_iSize;
-        stream->WriteCount(total);
+        stream.WriteCount(total);
         for (uint32_t i = 0; i < total; ++i) {
-            MovementErrorFrame_Write(&Frames_pBuffer[i], stream);
+            MovementErrorFrame_Write(&Frames_pBuffer[i], &stream);
         }
     }
 }
@@ -347,24 +347,24 @@ struct MovementErrorFrame
 {
     float v[13];
 
-    void MovementErrorFrame_Write(BSPathingStreamWrite* s);
+    void MovementErrorFrame_Write(BSPathingStreamWrite& s);
 };
 
-void MovementErrorFrame::MovementErrorFrame_Write(BSPathingStreamWrite* s)
+void MovementErrorFrame::MovementErrorFrame_Write(BSPathingStreamWrite& s)
 {
-    s->WriteFloat(v[0]);
-    s->WriteFloat(v[1]);
-    s->WriteFloat(v[2]);
-    s->WriteFloat(v[3]);
-    s->WriteFloat(v[4]);
-    s->WriteFloat(v[5]);
-    s->WriteFloat(v[6]);
-    s->WriteFloat(v[7]);
-    s->WriteFloat(v[8]);
-    s->WriteFloat(v[9]);
-    s->WriteFloat(v[10]);
-    s->WriteFloat(v[11]);
-    s->WriteFloat(v[12]);
+    s.WriteFloat(v[0]);
+    s.WriteFloat(v[1]);
+    s.WriteFloat(v[2]);
+    s.WriteFloat(v[3]);
+    s.WriteFloat(v[4]);
+    s.WriteFloat(v[5]);
+    s.WriteFloat(v[6]);
+    s.WriteFloat(v[7]);
+    s.WriteFloat(v[8]);
+    s.WriteFloat(v[9]);
+    s.WriteFloat(v[10]);
+    s.WriteFloat(v[11]);
+    s.WriteFloat(v[12]);
 }
 }   // namespace ns_MovementErrorFrame_Write
 

@@ -856,7 +856,7 @@ uint64_t BSScript_ObjectTypeInfo_GetVariableCount(uint64_t);
 void BSScript_Variable_Cleanup(uint64_t);
 void BSScript_Object_Construct(uint64_t);
 
-void BSScript_Object_Reset(uint32_t *self,int auiRemainingPropsToInit)
+void BSScript_Object_Reset(uint32_t *self,unsigned int auiRemainingPropsToInit)
 
 {
   uint32_t variableCount;

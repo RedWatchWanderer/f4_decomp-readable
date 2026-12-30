@@ -28,7 +28,7 @@ namespace ns_BSDiscBootSystemUtility_Initialize {
 class BSDiscBootSystemUtility {
 public:
     virtual void Unk00();
-    virtual void Initialize(const char* apcDefaultTitleID, int auiDefaultParentalLevel,
+    virtual void Initialize(const char* apcDefaultTitleID, unsigned int auiDefaultParentalLevel,
                                bool abAllowDiscEjectChange);
     virtual void Destroy();
 
@@ -43,7 +43,7 @@ public:
 
 // Resets the utility and stores the supplied title id, parental level and eject policy.
 void BSDiscBootSystemUtility::Initialize(const char* apcDefaultTitleID,
-                                            int auiDefaultParentalLevel,
+                                            unsigned int auiDefaultParentalLevel,
                                             bool abAllowDiscEjectChange) {
     Destroy();
     if (apcDefaultTitleID != nullptr) {

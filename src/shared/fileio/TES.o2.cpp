@@ -2714,9 +2714,10 @@ bool BSTTupleTESActorBaseUshortArray::SetSize(uint32_t newSize)
 
 // @f4 0x14010d770
 namespace ns_BGSSaveLoadGame_SetThreadAllowChanges {
+class BGSSaveLoadGame;
 extern "C" __declspec(thread) uint32_t BGSSaveLoadGame_iThreadSpecificFlags;
 
-bool BGSSaveLoadGame_SetThreadAllowChanges(void* unused, bool enable)
+bool BGSSaveLoadGame_SetThreadAllowChanges(BGSSaveLoadGame* unused, bool enable)
 {
     uint8_t v = (uint8_t)BGSSaveLoadGame_iThreadSpecificFlags;
     bool wasClear = (v & 1) == 0;

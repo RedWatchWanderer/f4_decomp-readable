@@ -2001,16 +2001,16 @@ struct VatsMenuObj {
     int VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(int forward);
     void VATSMenuPrivate_VatsMenuObj_SelectPart(int index);
     void VATSMenuPrivate_VatsMenuObj_SetMenuState(int mode);
-    void VATSMenuPrivate_VatsMenuObj_HandleMessage(UIMessage* message);
+    void VATSMenuPrivate_VatsMenuObj_HandleMessage(UIMessage& message);
 
     int GetState() const { return *reinterpret_cast<const int*>(reinterpret_cast<const uint8_t*>(this) + 0x1238); }
 };
 
 // Moves the selection when an arrow key press arrives while the menu is in state 3 or 4.
-void VatsMenuObj::VATSMenuPrivate_VatsMenuObj_HandleMessage(UIMessage* message)
+void VatsMenuObj::VATSMenuPrivate_VatsMenuObj_HandleMessage(UIMessage& message)
 {
-    if (message->QDataConst() && message->type == 5) {
-        const UIMessageData* data = message->QDataConst();
+    if (message.QDataConst() && message.type == 5) {
+        const UIMessageData* data = message.QDataConst();
         if (GetState() == 3 || GetState() == 4) {
             KeyEvent* key = data->scaleformEvent;
             if (key && key->type == 5) {
@@ -2098,7 +2098,7 @@ extern "C" float fVatsEffectBurstFadeRate_uValue_str;
 extern "C" float VatsEffectControl_ScreenEffects_fBurstState;
 extern "C" float VatsEffectControl_ScreenEffects_fBurstFadeRate;
 
-extern "C" void VATSMenuPrivate_VatsMenuObj_CycleBodyPart(void* self, uint8_t flag)
+extern "C" void VATSMenuPrivate_VatsMenuObj_CycleBodyPart(void* self, bool flag)
 {
     int index = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(self, flag == 0 ? 1 : 0);
     if (index == -1) {
@@ -3030,7 +3030,7 @@ unsigned char ActionPoints_IsAttackAction(int);
 void VATSMenuPrivate_SetVATSCommandValues(void*, void*, void*, unsigned char);
 void HitData_InitializeHitData_BSTSmartPointer(Object3*, void*);
 
-void VATSMenuPrivate_VatsMenuObj_InitializeVATSPredictionCommand(void* apArg1, VATSCommand* apArg2, ActionInfo* apArg3, unsigned char apArg4)
+void VATSMenuPrivate_VatsMenuObj_InitializeVATSPredictionCommand(void* apArg1, VATSCommand* apArg2, ActionInfo* apArg3, bool apArg4)
 {
     void* tmp;
     VATSMenuPrivate_SetVATSCommandValues(apArg2, apArg3, apArg3, apArg4);

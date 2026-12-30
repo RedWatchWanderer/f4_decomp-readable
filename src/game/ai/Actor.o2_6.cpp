@@ -11,6 +11,7 @@
 
 // @f4 0x140d85d90
 namespace ns_Actor_ComputeOffsetForFollowers {
+class Actor;
 // addr: 0x140d85d90
 // src: reasoned from PC_PDB_2019 0x140d85d90
 
@@ -33,7 +34,7 @@ struct ScrapArray {
     BSTArrayBase base;
 };
 
-float Actor_ComputeOffsetForFollowers(void* actor)
+float Actor_ComputeOffsetForFollowers(Actor* actor)
 {
     float result = 0.0f;
     ScrapArray followers;

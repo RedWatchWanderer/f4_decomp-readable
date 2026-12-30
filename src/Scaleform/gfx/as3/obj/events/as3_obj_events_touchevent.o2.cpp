@@ -1641,7 +1641,7 @@ void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 void* Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(void*, int, void*);
 void* Scaleform_GFx_AS3_SPtr_SetPtr_InteractiveObject(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_AS3Constructor(FocusEvent* apArg1, int apArg2, Object3* apArg3)
+void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_AS3Constructor(FocusEvent* apArg1, unsigned int apArg2, Object3* apArg3)
 {
     int tmp;
     StackObj48 tmp2;
@@ -2339,7 +2339,7 @@ void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 void* Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(void*, int, void*);
 void* Scaleform_GFx_AS3_SPtr_SetPtr_InteractiveObject(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_AS3Constructor(TouchEvent* apArg1, int apArg2, Object2* apArg3)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_AS3Constructor(TouchEvent* apArg1, unsigned int apArg2, Object2* apArg3)
 {
     StackObj58 tmp;
     double tmp2;
@@ -12020,7 +12020,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_altKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_altKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -12034,7 +12034,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_altKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_altKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -13380,7 +13380,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_commandKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_commandKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -13435,7 +13435,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_commandKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_commandKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -13449,7 +13449,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_commandKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_commandKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -13544,7 +13544,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_controlKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_controlKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -13599,7 +13599,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_controlKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_controlKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -13613,7 +13613,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_controlKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_controlKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -13708,7 +13708,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctrlKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctrlKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -13763,7 +13763,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctrlKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_ctrlKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -13777,7 +13777,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_ctrlKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_ctrlKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -13891,7 +13891,7 @@ struct Record
     unsigned value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_deltaSet(Record* self, void*, unsigned value)
+void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_deltaSet(Record* self, void*, long value)
 {
     self->value = value;
 }
@@ -14443,7 +14443,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isPrimaryTouchPointSet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_isPrimaryTouchPointSet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -14523,7 +14523,7 @@ struct Record
     unsigned value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_keyCodeSet(Record* self, void*, unsigned value)
+void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_keyCodeSet(Record* self, void*, unsigned long value)
 {
     self->value = value;
 }
@@ -14537,7 +14537,7 @@ struct Record
     unsigned value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_keyCodeSet(Record* self, void*, unsigned value)
+void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_keyCodeSet(Record* self, void*, unsigned long value)
 {
     self->value = value;
 }
@@ -14600,7 +14600,7 @@ struct Record
     unsigned value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_keyLocationSet(Record* self, void*, unsigned value)
+void Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_keyLocationSet(Record* self, void*, unsigned long value)
 {
     self->value = value;
 }
@@ -16175,7 +16175,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_shiftKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_FocusEvent_shiftKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -16189,7 +16189,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_shiftKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_shiftKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -16244,7 +16244,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_shiftKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_MouseEvent_shiftKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -16258,7 +16258,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_shiftKeySet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_shiftKeySet(Record* self, void*, bool value)
 {
     self->value = value;
 }

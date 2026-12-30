@@ -1599,6 +1599,7 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 
 // @f4 0x141506750
 namespace ns_hkDynamicClassNameRegistry_registerClass {
+class hkClass;
 struct hkDynamicClassNameRegistry
 {
     void* unk00;

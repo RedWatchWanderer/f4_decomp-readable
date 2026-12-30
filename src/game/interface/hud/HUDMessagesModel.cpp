@@ -1442,12 +1442,12 @@ struct ThrottleMessageData {
     int valueC;     // +0x10
 };
 
-extern "C" ThrottleMessageData* ThrottleMessageData_ctor_HUDMessagesModel(ThrottleMessageData* self, const ThrottleMessageData* other)
+extern "C" ThrottleMessageData* ThrottleMessageData_ctor_HUDMessagesModel(ThrottleMessageData* self, const ThrottleMessageData& other)
 {
-    BSFixedString_ctor_2(self, other);
-    self->ThrottleTimer_TimeRemaining = other->ThrottleTimer_TimeRemaining;
-    self->ThrottleTimer_CountdownDuration = other->ThrottleTimer_CountdownDuration;
-    self->valueC = other->valueC;
+    BSFixedString_ctor_2(self, &other);
+    self->ThrottleTimer_TimeRemaining = other.ThrottleTimer_TimeRemaining;
+    self->ThrottleTimer_CountdownDuration = other.ThrottleTimer_CountdownDuration;
+    self->valueC = other.valueC;
     return self;
 }
 }   // namespace ns_ThrottleMessageData_ctor_HUDMessagesModel

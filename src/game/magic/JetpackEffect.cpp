@@ -423,12 +423,13 @@ void JetpackEffect_Finish(JetpackEffect* effect)
 
 // @f4 0x140c61050
 namespace ns_JetpackEffect_RegisterHandlers {
+class JetpackEffect;
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void BSTEventSource_MenuModeChangeEvent_RegisterSink(void* self, void* arg);
 extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-extern "C" void JetpackEffect_RegisterHandlers(void* self)
+extern "C" void JetpackEffect_RegisterHandlers(JetpackEffect* self)
 {
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x58);
     if (p != nullptr) {

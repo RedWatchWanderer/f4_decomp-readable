@@ -855,6 +855,7 @@ void* NiStream::GetObjectFromLinkID()
 
 // @f4 0x141bba200
 namespace ns_NiStream_GetNumberOfLinkIDs {
+class NiStream;
 extern __declspec(thread) void *pLinkIDBlocksAS;
 
 uint32_t NiStream_GetNumberOfLinkIDs(void *object) {

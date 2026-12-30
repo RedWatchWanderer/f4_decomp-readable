@@ -354,6 +354,7 @@ __int64 BSInstanceGroup_Add(__int64 self, __int64 apGeom)
 
 // @f4 0x1428a1ca0
 namespace ns_BSInstanceGroup_Remove {
+class BSGeometry;
 extern "C" void BSTArrayBase_MoveItems(void* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
 
 struct BSInstanceGroup {
@@ -363,7 +364,7 @@ struct BSInstanceGroup {
     uint32_t kGeomArray_iSize;
 };
 
-extern "C" void BSInstanceGroup_Remove(BSInstanceGroup* self, void* item)
+extern "C" void BSInstanceGroup_Remove(BSInstanceGroup* self, BSGeometry* item)
 {
     uint32_t* pSize = &self->kGeomArray_iSize;
     uint32_t idx = 0xFFFFFFFF;
@@ -450,6 +451,7 @@ void BSInstanceGroup_RemoveAll(BSInstanceGroup* self)
 
 // @f4 0x1428a1dc0
 namespace ns_BSInstanceGroup_GetRenderPasses {
+class BSShaderAccumulator;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
@@ -523,11 +525,11 @@ struct BSInstanceGroup {
   bool filter;
   __declspec(align(16)) float transforms[5400];
   unsigned count;
-    RenderPassArray * GetRenderPasses(unsigned technique, void *context);
+    RenderPassArray * GetRenderPasses(unsigned technique, BSShaderAccumulator* context);
 };
 // src: instance transform copy and shader pass selection.
 RenderPassArray *BSInstanceGroup::GetRenderPasses(unsigned technique,
-                        void *context) {
+                        BSShaderAccumulator* context) {
   MemoryContext memory(30);
   RenderPassArray *result = 0;
   if (count > 0) {

@@ -23,12 +23,13 @@
 
 // @f4 0x140288920
 namespace ns_QuestPathingRequest_ctor {
+class QuestPathingRequest;
 extern "C" void BSPathingRequest_ctor(void* self);
 extern "C" void TeleportPath_ctor(void* self);
 extern "C" void TeleportPath_Clear(void* self);
 extern "C" void* QuestPathingRequest_vftable;
 
-extern "C" void* QuestPathingRequest_ctor(void* self)
+extern "C" void* QuestPathingRequest_ctor(QuestPathingRequest* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     BSPathingRequest_ctor(p);
@@ -99,10 +100,10 @@ namespace ns_QuestPathingRequest_SetStraightLinePath {
 struct QuestPathingRequest {
     char m_pad[0x139];
     unsigned char bRequiresPathStartIdle;
-    void SetStraightLinePath(unsigned char v);
+    void SetStraightLinePath(bool v);
 };
 
-void QuestPathingRequest::SetStraightLinePath(unsigned char v) { bRequiresPathStartIdle = v; }
+void QuestPathingRequest::SetStraightLinePath(bool v) { bRequiresPathStartIdle = v; }
 }   // namespace ns_QuestPathingRequest_SetStraightLinePath
 
 // @f4 0x140288a40

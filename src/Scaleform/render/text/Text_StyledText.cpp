@@ -9540,14 +9540,14 @@ struct Paragraph
     uint8_t unk00[0x20];
     uint8_t unk20[0x24];
     uint16_t count;
-    void InsertString(void* context, const wchar_t* text, const wchar_t* name, int64_t length);
+    void InsertString(void* context, const wchar_t* text, const wchar_t* name, unsigned __int64 length);
 };
 
 wchar_t* Scaleform_Render_Text_Paragraph_TextBuffer_CreatePosition(void* table, void* context, const wchar_t* name, int64_t length);
 void Scaleform_RangeDataArray_ExpandRange_Ptr(void* entries, const wchar_t* name, int64_t length);
 extern "C" void Scaleform_Render_Text_Paragraph_SetTermNullFormat(TextBuffer*);
 
-void Paragraph::InsertString(void* context, const wchar_t* text, const wchar_t* name, int64_t length)
+void Paragraph::InsertString(void* context, const wchar_t* text, const wchar_t* name, unsigned __int64 length)
 {
     if (length == 0)
         return;

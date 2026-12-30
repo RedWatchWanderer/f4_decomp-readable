@@ -294,10 +294,10 @@ void NiExtraData_ctor_BSFixedString(BSPositionData*, void*);
 void BSPositionData_LoadData(BSPositionData*, NiStream*, unsigned int);
 void NiObjectNET_AddExtraData(unsigned __int64, BSPositionData*);
 
-BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 auiArg0, NiStream* apArg1)
+BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 auiArg0, NiStream& apArg1)
 {
 	Local10 kLocal10;
-	NiBinaryStream* p3982 = apArg1->m_pkIstr;
+	NiBinaryStream* p3982 = apArg1.m_pkIstr;
 	kLocal10.u0 = 0;
 	unsigned __int64 r0 = p3982->DoRead(&kLocal10, 4);
 	p3982->m_uiAbsoluteCurrentPos = p3982->m_uiAbsoluteCurrentPos + r0;
@@ -324,7 +324,7 @@ BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 auiArg0, 
 	{
 	v1 = 0;
 	}
-	BSPositionData_LoadData(v1, apArg1, kLocal10.u0);
+	BSPositionData_LoadData(v1, &apArg1, kLocal10.u0);
 	NiObjectNET_AddExtraData(auiArg0, v1);
 	v2 = v1;
 	}

@@ -258,6 +258,7 @@ void CombatState::CombatBehaviorContextMovementRequest_SaveGame(SaveBuffer* buff
 
 // @f4 0x1408825a0
 namespace ns_CombatBehaviorContextMovementRequest_LoadGame {
+class BGSLoadFormBuffer;
 // A reference-counted object whose second virtual slot releases it.  src: reasoned name
 struct CombatMovementRequest {
     virtual void slot0();
@@ -268,14 +269,14 @@ struct CombatMovementRequest {
 // The owner holding one reference-counted slot.  src: reasoned name
 struct CombatBehaviorContextMovementRequest {
     CombatMovementRequest* spRequest;       // +0x00
-    void LoadGame(void* arg);
+    void LoadGame(BGSLoadFormBuffer* arg);
 };
 
 extern "C" void CombatStaticBlackboard_LoadGame_CombatBehaviorContextMovementRequest(CombatBehaviorContextMovementRequest* self);
 extern "C" void* CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager(void* arg);
 
 // Rebinds the owner's reference-counted object.  src: reasoned name
-void CombatBehaviorContextMovementRequest::LoadGame(void* arg)
+void CombatBehaviorContextMovementRequest::LoadGame(BGSLoadFormBuffer* arg)
 {
     CombatStaticBlackboard_LoadGame_CombatBehaviorContextMovementRequest(this);
 
@@ -3947,7 +3948,7 @@ namespace ns_BGSLoadGameBuffer_AdvanceBuffer {
 
 struct BGSLoadGameBuffer
 {
-    void BGSLoadGameBuffer_AdvanceBuffer(int a, int b);
+    void BGSLoadGameBuffer_AdvanceBuffer(unsigned int a, unsigned int b);
 
     int unk00;
     int unk04;
@@ -3963,7 +3964,7 @@ struct BGSLoadGameBuffer
 
 static_assert(offsetof(BGSLoadGameBuffer, iBufferPosition) == 0x24, "");
 
-void BGSLoadGameBuffer::BGSLoadGameBuffer_AdvanceBuffer(int a, int b)
+void BGSLoadGameBuffer::BGSLoadGameBuffer_AdvanceBuffer(unsigned int a, unsigned int b)
 {
     iBufferPosition = a + b;
 }

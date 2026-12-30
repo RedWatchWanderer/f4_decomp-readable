@@ -156,10 +156,10 @@ class BSPassByTargetTriggerModifierInterface;
 
 // src: RTTI (slot 1 of BSPassByTargetTriggerModifierInterface's vtable); the function's name is not known. True
 // unless the passing object (or else the owner's) is backed by a type-0x41 form whose reference is the player.
-bool BSPassByTargetTriggerModifierInterface_GetEnabledImpl(BSPassByTargetTriggerModifierInterface* modifier, hkbContext* arguments)
+bool BSPassByTargetTriggerModifierInterface_GetEnabledImpl(BSPassByTargetTriggerModifierInterface* modifier, const hkbContext& arguments)
 {
     bool result = true;
-    hkbBehaviorGraph* object = arguments->object ? arguments->object : arguments->owner->object;
+    hkbBehaviorGraph* object = arguments.object ? arguments.object : arguments.owner->object;
     if (object && object->data) {
         PassByForm* form = object->data->form;
         form = form->formType == 0x41 ? form : 0;

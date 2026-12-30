@@ -307,7 +307,7 @@ namespace ns_BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets {
 // Writes the byte field at offset 0x41.
 // src: reasoned name (field setter)
 
-void BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets(void* self, char value)
+void BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets(void* self, bool value)
 {
     *(static_cast<char*>(self) + 0x41) = value;
 }
@@ -362,7 +362,7 @@ NativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunct
                                               const char* nameText,
                                               const char* displayText,
                                               const char* descriptionText,
-                                              uint8_t flagValue,
+                                              bool flagValue,
                                               uint32_t value)
 {
     function->flags = 0;
@@ -437,7 +437,7 @@ NativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunct
     NativeFunctionBase* state,
     const char* name,
     const char* typeName,
-    uint8_t flag,
+    bool flag,
     uint32_t auiParamCount)
 {
     state->index = 0;

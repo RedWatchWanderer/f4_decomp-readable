@@ -77,7 +77,7 @@ struct CellInitialData
     int32_t a;
     int32_t b;
     int32_t iDetachTime;
-    void Initialize(const ExteriorCellInitialDataChar* src);
+    void Initialize(ExteriorCellInitialDataChar* src);
 };
 
 struct Mgr { char pad[0x30]; char table[1]; };
@@ -85,7 +85,7 @@ extern Mgr* pSaveLoadGame;
 
 int BGSSaveLoadFormIDMap_GetFormID(void* table, uint32_t id);
 
-void CellInitialData::Initialize(const ExteriorCellInitialDataChar* src)
+void CellInitialData::Initialize(ExteriorCellInitialDataChar* src)
 {
     a = src->a;
     b = src->b;

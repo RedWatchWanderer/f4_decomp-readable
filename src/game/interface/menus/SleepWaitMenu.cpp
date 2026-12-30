@@ -334,7 +334,7 @@ char* HoursPassed_QEventSource();
 void BSTEventSource_HoursPassed_Event_Notify(char*, uint8_t*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void HoursPassed_NotifyOfHoursPassed(uint8_t abSleeping)
+void HoursPassed_NotifyOfHoursPassed(bool abSleeping)
 {
     uint8_t out1;
     out1 = abSleeping;

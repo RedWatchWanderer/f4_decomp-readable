@@ -41,7 +41,7 @@ struct hkMeshShape
 };
 
 
-void hkSkinBinding_getNumSections(hkSkinBinding* apArg1)
+void hkSkinBinding_getNumSections(const hkSkinBinding* apArg1)
 {
     apArg1->m_skin->getNumSections();
 }
@@ -128,7 +128,7 @@ struct hkMeshShape
 };
 
 
-void hkSkinBinding_getName(hkSkinBinding* apArg1)
+void hkSkinBinding_getName(const hkSkinBinding* apArg1)
 {
     apArg1->m_skin->getName();
 }

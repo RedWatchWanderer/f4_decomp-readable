@@ -11,6 +11,7 @@
 
 // @f4 0x141c723a0
 namespace ns_NiPSysFieldMaxDistanceCtlr_CreateClone {
+class NiCloningProcess;
 // NiPSysFieldMaxDistanceCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
@@ -39,7 +40,7 @@ struct NiPSysFieldMaxDistanceCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysFieldMaxDistanceCtlr_CreateClone(NiPSysFieldMaxDistanceCtlr* self, NiCloningProcess* cloning)
+NiObject* NiPSysFieldMaxDistanceCtlr_CreateClone(NiPSysFieldMaxDistanceCtlr* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysFieldMaxDistanceCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -52,7 +53,7 @@ NiObject* NiPSysFieldMaxDistanceCtlr_CreateClone(NiPSysFieldMaxDistanceCtlr* sel
 		clone->vtbl = &NiPSysFieldMaxDistanceCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
 	save.Restore();
 	return (NiObject*)clone;
 }

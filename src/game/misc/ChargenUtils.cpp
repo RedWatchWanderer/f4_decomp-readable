@@ -1009,7 +1009,7 @@ struct BGSChargenUtils {
     uint32_t HairColorsA_iSize;
 };
 
-extern "C" uint32_t BGSChargenUtils_GetHairColorDefaultIndex(BGSChargenUtils* self)
+extern "C" uint32_t BGSChargenUtils_GetHairColorDefaultIndex(const BGSChargenUtils* self)
 {
     void* npc = self->pTargetNPC;
     void* rbx = *reinterpret_cast<void**>(static_cast<uint8_t*>(npc) + 0x1b8);
@@ -1340,7 +1340,7 @@ struct BGSChargenUtils {
 
 void* TESNPC_GetHeadPart_2(void* owner, int index);
 
-uint32_t BGSChargenUtils_GetHeadPartIndex(BGSChargenUtils* owner, int index)
+uint32_t BGSChargenUtils_GetHeadPartIndex(const BGSChargenUtils* owner, int index)
 {
     void* target = TESNPC_GetHeadPart_2(owner->pTargetNPC, index);
     ContainerEntry* entry = (ContainerEntry*)((char*)owner + (int64_t)index * 24);
@@ -1828,6 +1828,7 @@ uint32_t BGSChargenUtils_GetFacialBoneRegionCount(uint64_t self)
 
 // @f4 0x140cadd70
 namespace ns_BGSChargenUtils_GetFacialBoneRegionID {
+class BGSChargenUtils;
 extern "C" uint32_t TESActorBase_GetSex(void* self);
 extern "C" void* TESRace_GetFacialBoneRegionByIndex(void* self, uint32_t a, uint32_t b);
 
@@ -5262,7 +5263,7 @@ extern "C" {
     extern const char* BGSLocalizedString_QString(const void* str);
 }
 
-extern "C" const char* BGSChargenUtils_GetFaceExtraGroupName(BGSChargenUtils* self, uint32_t index)
+extern "C" const char* BGSChargenUtils_GetFaceExtraGroupName(const BGSChargenUtils* self, uint32_t index)
 {
     if (index < self->FaceExtraGroupsA_iSize)
     {
@@ -5290,7 +5291,7 @@ struct DataItem
     uint32_t value;
 };
 
-extern "C" uint32_t BGSChargenUtils_GetFaceExtraCount(BGSChargenUtils* self, uint32_t index)
+extern "C" uint32_t BGSChargenUtils_GetFaceExtraCount(const BGSChargenUtils* self, uint32_t index)
 {
     if (index < self->FaceExtraGroupsA_iSize)
     {
@@ -5927,7 +5928,7 @@ struct BGSChargenUtils
     unsigned int uiTempFaceExtra; // +0x388
     uint8_t pad38c[0x188];
     unsigned char bNeedsCustomizationUpdate; // +0x514
-    void RemoveTemporaryFaceExtra(int apArg2);
+    void RemoveTemporaryFaceExtra(unsigned int apArg2);
 };
 
 struct Object2
@@ -5966,7 +5967,7 @@ void TESNPC_SetTintingData(void*, int, float, int);
 void* Actor_GetNPC(void*);
 void PlayerCharacter_SetTintingData(void*, int, float, int);
 
-void BGSChargenUtils::RemoveTemporaryFaceExtra(int apArg2)
+void BGSChargenUtils::RemoveTemporaryFaceExtra(unsigned int apArg2)
 {
     if ((unsigned int)apArg2 < FaceExtraEntriesA_iSize && (((void**)FaceExtraEntriesA_pBuffer)[(unsigned int)apArg2]) != 0)
     {
@@ -6280,6 +6281,7 @@ uint64_t BGSChargenUtils_ForceFullUpdate(uint64_t self)
 
 // @f4 0x140cb0e80
 namespace ns_BGSChargenUtils_CreateUndoPoint {
+class BGSChargenUtils;
 void BGSChargenUtils_CreatePoint(void*, void*, uint32_t, uint32_t);
 
 // src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls BGSChargenUtils_CreatePoint).
@@ -6291,6 +6293,7 @@ void BGSChargenUtils_CreateUndoPoint(void* self, uint32_t aeType, uint32_t auiTa
 
 // @f4 0x140cb0ea0
 namespace ns_BGSChargenUtils_Undo {
+class BGSChargenUtils;
 void BGSChargenUtils_RestorePoint(void*, void*);
 
 // src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls BGSChargenUtils_RestorePoint).
@@ -6312,6 +6315,7 @@ void BGSChargenUtils_ClearSaveData(char* self)
 
 // @f4 0x140cb0ef0
 namespace ns_BGSChargenUtils_CreateSavePoint {
+class BGSChargenUtils;
 void BGSChargenUtils_CreatePoint(void*, void*, uint32_t, uint32_t);
 
 // src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls BGSChargenUtils_CreatePoint).
@@ -6323,6 +6327,7 @@ void BGSChargenUtils_CreateSavePoint(void* self, uint32_t aeType, uint32_t auiTa
 
 // @f4 0x140cb0f10
 namespace ns_BGSChargenUtils_Load {
+class BGSChargenUtils;
 void BGSChargenUtils_RestorePoint(void*, void*);
 
 // src: reasoned name (a forwarding stub: it rearranges its arguments and tail-calls BGSChargenUtils_RestorePoint).
@@ -12835,7 +12840,7 @@ struct TESNPC {
 void BSTScatterTableKernel_NoOpFunctor_uint_float(SlotEntry* entry, uint32_t* key);
 void BSTHashMapBase_CopyTo_float(void* tracker, SlotArray* array);
 
-void TESNPC_CopyMorphSlidersTo(TESNPC* self, SlotArray* array)
+void TESNPC_CopyMorphSlidersTo(const TESNPC* self, SlotArray* array)
 {
     SlotEntry* e = array->entries;
     if (e) {
@@ -14204,7 +14209,7 @@ struct TESRace // src: PDB 1.10.155
 };
 
 // TESRace::QAvailableHeadPresets -- returns the head preset list for a sex. // src: PDB 1.10.155
-FaceRelatedData* __fastcall TESRace_QAvailableHeadPresets(TESRace* thisPtr, int aeSex)
+FaceRelatedData* __fastcall TESRace_QAvailableHeadPresets(const TESRace* thisPtr, int aeSex)
 {
     FaceRelatedData* result = thisPtr->pFaceRelatedData[aeSex];
     if (result != nullptr)

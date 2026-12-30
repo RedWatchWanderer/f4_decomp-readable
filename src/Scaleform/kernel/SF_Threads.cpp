@@ -180,7 +180,7 @@ void Scaleform_Waitable_ctor(void*, int, unsigned char);
 void Scaleform_Mutex_ctor(void*, unsigned char, int);
 void Scaleform_WaitCondition_ctor(void*);
 
-void* Scaleform_Event_ctor(Event* apArg1, unsigned char apArg2, unsigned char apArg3)
+void* Scaleform_Event_ctor(Event* apArg1, bool apArg2, bool apArg3)
 {
     Scaleform_Waitable_ctor(apArg1, apArg3, apArg3);
     apArg1->m0 = Scaleform_Event_vftable_Waitable;
@@ -262,7 +262,7 @@ void Scaleform_Waitable_ctor(void*, int, unsigned char);
 void Scaleform_Mutex_ctor(void*, unsigned char, int);
 void Scaleform_WaitCondition_ctor(void*);
 
-void* Scaleform_Semaphore_ctor(Semaphore* apArg1, int apArg2, unsigned char apArg3)
+void* Scaleform_Semaphore_ctor(Semaphore* apArg1, int apArg2, bool apArg3)
 {
     Scaleform_Waitable_ctor(apArg1, apArg3, apArg3);
     apArg1->m0 = Scaleform_Semaphore_vftable_Waitable;

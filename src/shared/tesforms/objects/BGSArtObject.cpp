@@ -130,6 +130,7 @@ bool BGSArtObjectCloneTask::BGSArtObjectCloneTask_PollAvailableState() const
 
 // @f4 0x1402e57f0
 namespace ns_BGSArtObjectCloneTask_Create {
+class BGSArtObject;
 // The clone task created here is a reference-counted engine object whose first virtual
 // slot disposes of it when the last reference goes away.
 struct BGSArtObjectCloneTask {
@@ -154,7 +155,7 @@ void* QueuedFile_QueueMe(void* object);
 
 // Creates a fresh clone task for source and installs it in the slot, releasing the
 // previous task when its last reference is dropped.  // src: RTTI (BGSArtObjectCloneTask)
-void* BGSArtObjectCloneTask_Create(CloneTaskSlot* slot, void* source)
+void* BGSArtObjectCloneTask_Create(CloneTaskSlot* slot, BGSArtObject* source)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

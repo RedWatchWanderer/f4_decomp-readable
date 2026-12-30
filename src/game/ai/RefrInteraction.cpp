@@ -1759,7 +1759,7 @@ struct RefrInteraction {
     void** vtable;
 };
 
-extern "C" bool RefrInteraction_BeginInteractionHelper(RefrInteraction* self, uint32_t unused, uint8_t flag)
+extern "C" bool RefrInteraction_BeginInteractionHelper(RefrInteraction* self, uint32_t unused, bool flag)
 {
     typedef uint32_t (__fastcall *Fn88)(RefrInteraction*);
     typedef void (__fastcall *Fn70)(RefrInteraction*);

@@ -13,9 +13,10 @@
 
 // @f4 0x140c46a80
 namespace ns_PipboyThrottleManager_ctor {
+class PipboyThrottleManager;
 extern char BSTScatterTableKernel_deadbeef_IPipboyThrottledValue;
 
-void* PipboyThrottleManager_ctor(void* rcx)
+void* PipboyThrottleManager_ctor(PipboyThrottleManager* rcx)
 {
     *(uint64_t*)((uint8_t*)rcx + 0x0c) = 0;
     ((fields::PipboyThrottleManager *)rcx)->ValueMap_uiLastFree = 0;
@@ -49,7 +50,7 @@ unsigned char BSTScatterTableKernel_SetAt_IPipboyThrottledValue_NoOpPreviousValu
 void BSTScatterTableBase_Rehash_IPipboyThrottledValue(__int64);
 void BSCRC32_GenerateCRC_2(__int64, int, int);
 
-void PipboyThrottleManager_Register(__int64 self, __int64 apValue, int aId)
+void PipboyThrottleManager_Register(__int64 self, __int64 apValue, unsigned int aId)
 {
     __int64 v1003;
     unsigned int v1004;

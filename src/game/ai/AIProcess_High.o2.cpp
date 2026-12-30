@@ -729,6 +729,7 @@ void AIProcess::ProcessWarning_High(Actor *apActor) throw() {
 
 // @f4 0x140e601b0
 namespace ns_AIProcess_ProcessSleepOneHour_High {
+class AIProcess;
 extern "C" float real_bf800000;
 
 struct Interface {
@@ -818,7 +819,7 @@ Interface* AIProcess_GetPackageThatIsRunning_2(void* owner, Actor* context);
 void AIProcess_SetProcedureIndexRunning(void* owner, int zero);
 void AIProcess_SetCurrentActionComplete(void* owner, bool flag);
 
-bool AIProcess_ProcessSleepOneHour_High(void* owner, Actor* context)
+bool AIProcess_ProcessSleepOneHour_High(AIProcess* owner, Actor* context)
 {
     Interface* obj = AIProcess_GetPackageThatIsRunning_2(owner, context);
     if (obj == 0)
@@ -835,6 +836,7 @@ bool AIProcess_ProcessSleepOneHour_High(void* owner, Actor* context)
 
 // @f4 0x140e60240
 namespace ns_AIProcess_ProcessPickPocket_High {
+class AIProcess;
 // src: reasoned layout from this function: the second argument (flags at +0x130)
 struct Actor {
     uint8_t unk000[0x130];
@@ -844,7 +846,7 @@ struct Actor {
 bool AIProcess_ProcessActivate_High(void* owner, Actor* subject, void* extra);   // the guarded work
 
 // src: the function's name is not known. Sets flag 0x40000000 around AIProcess_ProcessActivate_High and clears it again when that succeeds.
-void AIProcess_ProcessPickPocket_High(void* owner, Actor* subject)
+void AIProcess_ProcessPickPocket_High(AIProcess* owner, Actor* subject)
 {
     subject->flags |= 0x40000000;
     if (AIProcess_ProcessActivate_High(owner, subject, 0)) {
@@ -923,6 +925,7 @@ void AIProcess_ProcessKill_High(AIProcess* this_, Actor* apActor)
 
 // @f4 0x140e60330
 namespace ns_AIProcess_ProcessSteal_High {
+class AIProcess;
 // src: reasoned layout from this function: the second argument (flags at +0x130)
 struct Actor {
     uint8_t unk000[0x130];
@@ -932,7 +935,7 @@ struct Actor {
 bool AIProcess_ProcessActivate_High(void* owner, Actor* subject, void* extra);   // the guarded work
 
 // src: the function's name is not known. Sets flag 0x40000000 around AIProcess_ProcessActivate_High and clears it again when that succeeds.
-void AIProcess_ProcessSteal_High(void* owner, Actor* subject)
+void AIProcess_ProcessSteal_High(AIProcess* owner, Actor* subject)
 {
     subject->flags |= 0x40000000;
     if (AIProcess_ProcessActivate_High(owner, subject, 0)) {
@@ -989,7 +992,7 @@ struct TESBoundObject
 unsigned __int64 TESObjectREFR_GetTeleport(TESObjectREFR*, unsigned __int64, unsigned int);
 void BSTArray_TESObjectREFR_BSScrapArrayAllocator_Add(unsigned __int64, void*);
 
-unsigned char AIProcessPriv_FindDoorsToSendYellAlarm(TESObjectREFR* apThis, unsigned __int64 auiArg1)
+unsigned char AIProcessPriv_FindDoorsToSendYellAlarm(TESObjectREFR* apThis, __int64 auiArg1)
 {
 	if (apThis)
 	{
@@ -3455,6 +3458,7 @@ int Closure::AIProcess_High_lambda_c5a9f73b_operator_call(EquippedItem* const* a
 
 // @f4 0x140e641b0
 namespace ns_PendingHeadTrackQueue_CheckPendingAndUpdateTarget {
+struct MiddleHighProcessData;
 extern BSSpinLock PendingLock;
 extern uint32_t uiCurrentNumPending;
 
@@ -3467,7 +3471,7 @@ struct Elem {
 
 extern Elem PendingTrackStaticDataA[];
 
-bool PendingHeadTrackQueue_CheckPendingAndUpdateTarget(void* key, const uint32_t* val) {
+bool PendingHeadTrackQueue_CheckPendingAndUpdateTarget(MiddleHighProcessData* key, const uint32_t* val) {
     PendingLock.Lock();
     uint32_t n = uiCurrentNumPending;
     bool found = false;

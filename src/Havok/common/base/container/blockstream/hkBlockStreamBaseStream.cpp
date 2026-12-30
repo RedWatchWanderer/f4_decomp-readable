@@ -31,12 +31,12 @@ struct Stream
     uint8_t padc[0xc];
     unsigned char m18;
     unsigned char m19;
-    void initBlockStream(hkThreadLocalBlockStreamAllocator* apArg2, unsigned char apArg3);
+    void initBlockStream(hkThreadLocalBlockStreamAllocator* apArg2, bool apArg3);
 };
 
 void hkBlockStreamBase_Stream_blockAlloc(Stream*, hkThreadLocalBlockStreamAllocator*, unsigned char);
 
-void Stream::initBlockStream(hkThreadLocalBlockStreamAllocator* apArg2, unsigned char apArg3)
+void Stream::initBlockStream(hkThreadLocalBlockStreamAllocator* apArg2, bool apArg3)
 {
     void* value = apArg2->m_blockStreamAllocator;
     m8 = 0;

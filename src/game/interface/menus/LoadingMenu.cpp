@@ -929,7 +929,7 @@ uint64_t BSSoundHandle_IsValid(uint64_t);
 void BSSoundHandle_Play(uint64_t);
 void BSSoundHandle_Stop(uint64_t);
 
-void LoadingMenu_UpdateSounds(int64_t self,int64_t aTime,char aAutoRotating)
+void LoadingMenu_UpdateSounds(int64_t self,unsigned __int64 aTime,bool aAutoRotating)
 
 {
   char valid;

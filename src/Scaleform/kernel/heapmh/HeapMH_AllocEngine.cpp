@@ -369,7 +369,7 @@ extern "C" void* Scaleform_HeapMH_GlobalRootMH;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 
-extern "C" void Scaleform_HeapMH_AllocEngineMH_Free(void* self, void* a, uint8_t b)
+extern "C" void Scaleform_HeapMH_AllocEngineMH_Free(void* self, void* a, bool b)
 {
     void* found = Scaleform_HeapMH_RootMH_ResolveAddress(Scaleform_HeapMH_GlobalRootMH);
     if (found != nullptr) {

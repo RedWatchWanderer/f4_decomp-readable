@@ -1269,6 +1269,7 @@ uint32_t CombatAimController_GetObjectType()
 
 // @f4 0x140ff0e40
 namespace ns_CombatTrackTargetAimController_ctor {
+class CombatController;
 // The derived class's vtable.  src: RTTI (??_7CombatTrackTargetAimController@@6B@)
 extern "C" uint8_t CombatTrackTargetAimController_vftable[];
 
@@ -1285,8 +1286,8 @@ struct CombatTrackTargetAimController {
 };
 
 // Builds the tracking aim controller.  src: reasoned name
-CombatTrackTargetAimController* CombatTrackTargetAimController_ctor(CombatTrackTargetAimController* self, void* owner,
-                                              int32_t mode, float value, uint8_t enabled)
+CombatTrackTargetAimController* CombatTrackTargetAimController_ctor(CombatTrackTargetAimController* self, CombatController* owner,
+                                              int32_t mode, float value, bool enabled)
 {
     CombatAimController_ctor(self, owner, mode);
     self->vtable = CombatTrackTargetAimController_vftable;
@@ -2014,9 +2015,9 @@ inline void SetTarget(CombatProjectileAimController* object, const NiPoint3& tar
 }
 
 // Sets the target (offset by the origin when relative), restarts the timer and marks the target pending.
-void CombatProjectileAimController_SetAim(CombatProjectileAimController* object, const NiPoint3* position)
+void CombatProjectileAimController_SetAim(CombatProjectileAimController* object, const NiPoint3& position)
 {
-    NiPoint3 target = object->IsRelative() ? object->AimOffset + *position : NiPoint3(position->x, position->y, position->z);
+    NiPoint3 target = object->IsRelative() ? object->AimOffset + position : NiPoint3(position.x, position.y, position.z);
     SetTarget(object, target);
     object->UpdateTimer.Start(AITimer_fTimer);
     object->Flags |= 1;
@@ -8590,9 +8591,11 @@ void* CombatProjectileAimController_GetTargetLocation(CombatProjectileAimControl
 
 // @f4 0x140ff9250
 namespace ns_BGSLoadGameBuffer_LoadData_NiPoint2 {
+class BGSLoadGameBuffer;
+class NiPoint2;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, void*, int);
 
-void BGSLoadGameBuffer_LoadData_NiPoint2(void* apArg1, void* apArg2, void* apArg3)
+void BGSLoadGameBuffer_LoadData_NiPoint2(BGSLoadGameBuffer* apArg1, NiPoint2* apArg2, void* apArg3)
 {
     BGSLoadGameBuffer_LoadDataEndian(apArg1, apArg2, apArg3, 4);
 }
@@ -8605,10 +8608,10 @@ struct CombatTargetPtr {
     uint64_t spObject;
     uint64_t pObject;
     Actor* pActor;
-    void* QActor();
+    Actor* QActor();
 };
 
-void* CombatTargetPtr::QActor() {
+Actor* CombatTargetPtr::QActor() {
     return pActor;
 }
 }   // namespace ns_CombatTargetPtr_QActor

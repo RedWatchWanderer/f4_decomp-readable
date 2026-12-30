@@ -64,16 +64,16 @@ struct NiBSplineCompColorInterpolator {
     char unknown000[0x48];
     uint64_t m_afCompScalars;
 
-    void NiBSplineCompColorInterpolator_LoadBinary(NiStream* file);
+    void NiBSplineCompColorInterpolator_LoadBinary(NiStream& file);
 };
 
 void NiBSplineColorInterpolator_LoadBinary(NiBSplineCompColorInterpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator_LoadBinary(NiStream* file)
+void NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator_LoadBinary(NiStream& file)
 {
-    NiBSplineColorInterpolator_LoadBinary(this, file);
-    NiBinaryStream* s = file->m_pkIstr;
+    NiBSplineColorInterpolator_LoadBinary(this, &file);
+    NiBinaryStream* s = file.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_afCompScalars, 8);
 }
 }   // namespace ns_NiBSplineCompColorInterpolator_LoadBinary
@@ -121,16 +121,16 @@ struct NiBSplineCompColorInterpolator {
     char unknown000[0x48];
     uint64_t m_afCompScalars;
 
-    void NiBSplineCompColorInterpolator_SaveBinary(NiStream* file);
+    void NiBSplineCompColorInterpolator_SaveBinary(NiStream& file);
 };
 
 void NiBSplineColorInterpolator_SaveBinary(NiBSplineCompColorInterpolator* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator_SaveBinary(NiStream* file)
+void NiBSplineCompColorInterpolator::NiBSplineCompColorInterpolator_SaveBinary(NiStream& file)
 {
-    NiBSplineColorInterpolator_SaveBinary(this, file);
-    NiBinaryStream* s = file->m_pkOstr;
+    NiBSplineColorInterpolator_SaveBinary(this, &file);
+    NiBinaryStream* s = file.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_afCompScalars, 8);
 }
 }   // namespace ns_NiBSplineCompColorInterpolator_SaveBinary

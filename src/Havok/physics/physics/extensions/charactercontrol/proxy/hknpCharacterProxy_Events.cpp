@@ -231,6 +231,7 @@ void hknpCharacterProxyInternals::fireConstraintsProcessed(void* manifold, void*
 
 // @f4 0x141a8c0c0
 namespace ns_hknpCharacterProxyInternals_fireCharacterInteraction {
+class hknpCharacterProxy;
 struct hknpCharacterProxyListener
 {
     virtual void unk00();
@@ -248,10 +249,10 @@ struct hknpCharacterProxyInternals
     char unk000[0x100];
     hknpCharacterProxyListener** m_listeners_m_data;
     uint32_t m_listeners_m_size;
-    void fireCharacterInteraction(void* otherProxy, void* contact);
+    void fireCharacterInteraction(hknpCharacterProxy* otherProxy, void* contact);
 };
 
-void hknpCharacterProxyInternals::fireCharacterInteraction(void* otherProxy, void* contact)
+void hknpCharacterProxyInternals::fireCharacterInteraction(hknpCharacterProxy* otherProxy, void* contact)
 {
     uint32_t count = m_listeners_m_size;
     if (count == 0)

@@ -425,10 +425,10 @@ public:
         return (ptr - (const UByte*)(&p->PageSize + 1)) < (int)p->PageSize;
     }
 
-    bool ReallocLastBlock(UByte* ptr, UInt32 oldSize, UInt32 newSize);
+    bool ReallocLastBlock(UByte* ptr, unsigned long oldSize, unsigned long newSize);
 };
 
-bool PathAllocator::ReallocLastBlock(UByte* ptr, UInt32 oldSize, UInt32 newSize)
+bool PathAllocator::ReallocLastBlock(UByte* ptr, unsigned long oldSize, unsigned long newSize)
 {
     if (newSize < oldSize && pLastPage && IsInPage(pLastPage, ptr))
     {

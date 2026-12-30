@@ -1107,6 +1107,8 @@ const char* BGSInventoryList::GetDisplayFullName(TESBoundObject* apObj, unsigned
 
 // @f4 0x1401ac6c0
 namespace ns_BGSInventoryList_PoisonObject {
+class AlchemyItem;
+class TESBoundObject;
 struct Object {
     void* key;
     void* value;
@@ -1119,7 +1121,7 @@ struct BGSInventoryList {
     uint32_t DataA_iSize;
     uint8_t unk6c[0xc];
     uint64_t RWLock;
-    void PoisonObject(void* key, void* arg, uint32_t flags);
+    void PoisonObject(TESBoundObject* key, AlchemyItem* arg, uint32_t flags);
 };
 
 void BSReadWriteLock_LockForRead(void* lock);
@@ -1132,7 +1134,7 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-void BGSInventoryList::PoisonObject(void* key, void* arg, uint32_t flags)
+void BGSInventoryList::PoisonObject(TESBoundObject* key, AlchemyItem* arg, uint32_t flags)
 {
     ReadGuard guard(&RWLock);
 

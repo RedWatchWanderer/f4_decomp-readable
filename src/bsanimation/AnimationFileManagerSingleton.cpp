@@ -643,6 +643,7 @@ unsigned int AnimationFileManagerSingleton_GetBindingForClipGeneratorImpl(void*,
 
 // @f4 0x1416a7400
 namespace ns_AnimationFileManagerSingleton_DeactivateDynamicClipImpl {
+class AnimationFileManagerSingleton;
 // AnimationFileManagerSingleton_DeactivateDynamicClipImpl - AnimationFileManagerSingleton::DeactivateDynamicClipImpl  // src: PDB 1.10.155
 
 class hkbNode {};
@@ -674,7 +675,7 @@ void MarkLoadedIdleForRemoval(BShkbAnimationGraph* graph, hkbNode* node);
 
 extern "C" int LoadedHandleAndBindingA_iSize;
 
-void AnimationFileManagerSingleton_DeactivateDynamicClipImpl(void* self, const hkbContext& context, const hkbNode* node)
+void AnimationFileManagerSingleton_DeactivateDynamicClipImpl(AnimationFileManagerSingleton* self, const hkbContext& context, const hkbNode* node)
 {
     if (!LoadedHandleAndBindingA_iSize)
         return;

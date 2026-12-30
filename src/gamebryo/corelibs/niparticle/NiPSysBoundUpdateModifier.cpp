@@ -47,7 +47,7 @@ struct ContextSave_NiPSysBoundUpdateModifier_CreateClone
 	uint32_t old;
 };
 
-NiObject* NiPSysBoundUpdateModifier_CreateClone(NiPSysBoundUpdateModifier* self, NiCloningProcess* cloning)
+NiObject* NiPSysBoundUpdateModifier_CreateClone(NiPSysBoundUpdateModifier* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysBoundUpdateModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -63,7 +63,7 @@ NiObject* NiPSysBoundUpdateModifier_CreateClone(NiPSysBoundUpdateModifier* self,
 		clone->system = 0;
 	} else
 		clone = 0;
-	NiPSysModifier_CopyMembers(self, clone, cloning);
+	NiPSysModifier_CopyMembers(self, clone, &cloning);
 	NiPSysBoundUpdateModifier_SetUpdateSkip(clone, self->updateSkip);
 	save.Restore();
 	return (NiObject*)clone;
@@ -132,15 +132,15 @@ struct NiPSysBoundUpdateModifier
 void NiPSysModifier_LoadBinary(NiPSysBoundUpdateModifier* self, NiStream* stream);
 void NiPSysBoundUpdateModifier_SetUpdateSkip(NiPSysBoundUpdateModifier* self, uint16_t skip);
 
-void NiPSysBoundUpdateModifier_LoadBinary(NiPSysBoundUpdateModifier* self, NiStream* stream)
+void NiPSysBoundUpdateModifier_LoadBinary(NiPSysBoundUpdateModifier* self, NiStream& stream)
 {
-	NiPSysModifier_LoadBinary(self, stream);
-	if (stream->fileVersion <= 0x0A010064) {
+	NiPSysModifier_LoadBinary(self, &stream);
+	if (stream.fileVersion <= 0x0A010064) {
 		uint16_t skip;
-		StreamRead(stream, &skip, 2);
+		StreamRead(&stream, &skip, 2);
 		NiPSysBoundUpdateModifier_SetUpdateSkip(self, skip);
 	} else {
-		StreamRead(stream, &self->updateSkip, 2);
+		StreamRead(&stream, &self->updateSkip, 2);
 		NiPSysBoundUpdateModifier_SetUpdateSkip(self, self->updateSkip);
 	}
 }

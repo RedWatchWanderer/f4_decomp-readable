@@ -255,13 +255,13 @@ struct State;
 struct State
 {
 	unsigned __int64 u0;
-    void exec_swap(unsigned char auiArg1);
+    void exec_swap(bool auiArg1);
 };
 
 void Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(unsigned __int64, unsigned int);
 void Scaleform_GFx_AS3_TR_State_SwapOp(State*);
 
-void State::exec_swap(unsigned char auiArg1)
+void State::exec_swap(bool auiArg1)
 {
 	if (!(unsigned char)auiArg1)
 	{

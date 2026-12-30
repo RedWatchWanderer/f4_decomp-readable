@@ -140,7 +140,7 @@ void Scaleform_RefCountImpl_AddRef(ImageDecoder* decoder);
 MemoryBufferZlibImage* Scaleform_GFx_MemoryBufferZlibImage_ctor(MemoryBufferZlibImage* image, ImageDecoder* decoder,
     uint32_t format, const ImageSize& dimensions, uint32_t decodeFlags,
     uint16_t encoding, uint32_t useFlags, ImageUpdateSync* updateSync,
-    ImageFile* file, size_t offset, size_t length)
+    ImageFile* file, __int64 offset, size_t length)
 {
     Scaleform_Render_MemoryBufferImage_ctor(image, format, dimensions, useFlags, updateSync, file, offset, length);
     image->vtable = Scaleform_GFx_MemoryBufferZlibImage_vftable;
@@ -225,7 +225,7 @@ struct Object6
 void Scaleform_Render_ImageScanlineBufferImpl_ctor(void*, int, int, int, void*, __int64);
 void memset_2(void*, int, void*);
 
-Params* Scaleform_GFx_Params_ctor(Params* apArg1, void* apArg2, int apArg3, int apArg4)
+Params* Scaleform_GFx_Params_ctor(Params* apArg1, void* apArg2, unsigned int apArg3, int apArg4)
 {
     Scaleform_Render_ImageScanlineBufferImpl_ctor(apArg1, 3, apArg3, 3, &apArg1->m40, 0x800);
     Object2* sub = (Object2*)&apArg1->m840;

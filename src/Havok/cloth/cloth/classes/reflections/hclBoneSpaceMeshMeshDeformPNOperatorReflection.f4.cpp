@@ -16,7 +16,7 @@ public:
     virtual ~hclBoneSpaceMeshMeshDeformPNOperator();
 };
 
-void finishLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator(void* a_object, uint32_t a_flag)
+void finishLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator(void* a_object, int a_flag)
 {
     ::new (a_object) hclBoneSpaceMeshMeshDeformPNOperator(a_flag);
 }

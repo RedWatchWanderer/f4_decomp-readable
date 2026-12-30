@@ -127,7 +127,7 @@ void* BSGraphics_RenderTargetManager_AcquireRenderTarget(void*, int, int, int);
 void BSGraphics_RenderTargetManager_ReleaseRenderTarget(void*, int);
 void* ImageSpaceManager_Gamma(int, int, unsigned char);
 
-void ScreenShot_BufferScreenShot(Object* apArg1, int apArg2, int apArg3, int apArg4)
+void ScreenShot_BufferScreenShot(Object* apArg1, unsigned int apArg2, unsigned int apArg3, int apArg4)
 {
     BSGraphics_RenderTargetManager_AcquireRenderTarget(BSGraphics_gRenderTargetManager, apArg3, apArg3, apArg4);
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);

@@ -665,10 +665,11 @@ uint64_t BGSExplosion_GetDecalTextureSet(uint64_t self)
 
 // @f4 0x1402edb90
 namespace ns_BGSExplosion_TestHavokLayer {
+class BGSExplosion;
 extern "C" int BSFixedString_QLength(void* self);
 extern "C" void BGSDebris_TestHavokLayer_char(void* self);
 
-extern "C" void BGSExplosion_TestHavokLayer(void* self)
+extern "C" void BGSExplosion_TestHavokLayer(BGSExplosion* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     if (BSFixedString_QLength(p + 0x80)) {
@@ -1219,10 +1220,10 @@ class BGSImpactDataSet;
 struct BGSExplosion {
     char m_pad_0x0[0xf0];
     BGSImpactDataSet* Data_pImpactDataSet;
-    void* GetImpactDataSet();
+    BGSImpactDataSet* GetImpactDataSet();
 };
 
-void* BGSExplosion::GetImpactDataSet() { return Data_pImpactDataSet; }
+BGSImpactDataSet* BGSExplosion::GetImpactDataSet() { return Data_pImpactDataSet; }
 }   // namespace ns_BGSExplosion_GetImpactDataSet
 
 // @f4 0x1402ee330

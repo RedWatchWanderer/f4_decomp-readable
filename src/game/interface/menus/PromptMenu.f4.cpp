@@ -709,6 +709,7 @@ UI_MESSAGE_RESULTS PromptMenu::ProcessMessage(UIMessage& arMessage)
 
 // @f4 0x140ba91f0
 namespace ns_PromptMenu_Call {
+class PromptMenu;
 namespace Scaleform {
 namespace GFx {
 class Value {
@@ -791,7 +792,7 @@ extern "C" BSStringT<char, -1, DynamicMemoryManagementPol> strtemp;
 extern "C" void atexit_PromptMenu_Call_strtemp();
 extern "C" int atexit(void (*func)());
 
-void PromptMenu_Call(void* self, Scaleform::GFx::Params& params) {
+void PromptMenu_Call(PromptMenu* self, Scaleform::GFx::Params& params) {
     if (params.userData == 0 && params.argCount == 1 && (params.args[0].type & 0x8F) == 6) {
         if ((S3_PromptMenu & 1) == 0) {
             S3_PromptMenu |= 1;

@@ -30,6 +30,7 @@
 
 // @f4 0x1401b2cf0
 namespace ns_BGSLocalizedString_ctor {
+class BGSLocalizedString;
 extern int BSFixedStringCS_QEmptyString_local_static_guard;
 extern unsigned char str_empty[];
 extern unsigned char BSFixedStringCS_QEmptyString_empty[];
@@ -38,7 +39,7 @@ void BSFixedStringCS_ctor_2(void*, void*);
 void atexit_atonexit(void (*)());
 void atexit_BSFixedStringCS_QEmptyString_empty();
 
-void* BGSLocalizedString_ctor(void* apArg1)
+void* BGSLocalizedString_ctor(BGSLocalizedString* apArg1)
 {
     if ((BSFixedStringCS_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -128,11 +129,12 @@ const char* GetTextAfterLocalizationId(const BSFixedStringCS& text)
 
 // @f4 0x1401b2e60
 namespace ns_BGSLocalizedString_SetString {
+class BGSLocalizedString;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 void UpdateTaggedString(void* a, void* b);
 
-void BGSLocalizedString_SetString(void* a, void* b)
+void BGSLocalizedString_SetString(BGSLocalizedString* a, void* b)
 {
     uint32_t saved = etMemContextS;
     etMemContextS = 0x61;
@@ -413,6 +415,7 @@ Integer* BGSLocalizedStringDL_ctor(Integer* integer)
 
 // @f4 0x1401b3380
 namespace ns_BGSLocalizedStringDL_LoadChunk {
+class BGSLocalizedStringDL;
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave {
@@ -426,7 +429,7 @@ struct Stream;
 bool TESFile_QDelocalized(Stream* stream);
 void TESFile_GetChunkData_uint(Stream* stream, void* value, uint32_t size);
 
-void BGSLocalizedStringDL_LoadChunk(void* value, Stream* stream)
+void BGSLocalizedStringDL_LoadChunk(BGSLocalizedStringDL* value, Stream* stream)
 {
     ContextSave context(0x61);
     if (TESFile_QDelocalized(stream))
@@ -3251,7 +3254,7 @@ void BSFixedStringCS_ctor_char(__int64, __int64);
 void BSFixedStringCS_operator_assign(__int64, __int64);
 void atexit_atonexit(__int64);
 
-void PersistentStringInfo_ResolveID(__int64 self, int auiID, __int64 arString)
+void PersistentStringInfo_ResolveID(__int64 self, unsigned int auiID, __int64 arString)
 {
     __int64 v1002;
     unsigned int v1003;

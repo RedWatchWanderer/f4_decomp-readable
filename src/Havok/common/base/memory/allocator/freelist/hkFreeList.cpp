@@ -912,6 +912,7 @@ size_t hkFreeList::_calculateBlockAllocatedSize(Block* cur) const
 
 // @f4 0x1419e9870
 namespace ns_hkFreeList_init_2 {
+class hkMemoryAllocator;
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
 struct hkFreeList
@@ -932,7 +933,7 @@ struct hkFreeList
     uint64_t unk68;
 };
 
-void hkFreeList_init(hkFreeList* allocator, uint64_t start, uint64_t end, uint64_t size, void* tlsArg, uint64_t extra)
+void hkFreeList_init(hkFreeList* allocator, uint64_t start, uint64_t end, uint64_t size, hkMemoryAllocator* tlsArg, uint64_t extra)
 {
     void* tls = tlsArg;
     if (tls == 0) {

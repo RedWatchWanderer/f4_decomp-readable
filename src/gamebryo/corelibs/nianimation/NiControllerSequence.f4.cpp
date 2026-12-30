@@ -1511,7 +1511,7 @@ struct NiControllerManager {
 
 class NiControllerSequence : public NiRefObject {
 public:
-    bool ResolveTransformInterpolators(NiObjectNET* a_target, NiAVObjectPalette* a_palette, int a_count);
+    bool ResolveTransformInterpolators(NiObjectNET* a_target, NiAVObjectPalette* a_palette, unsigned int a_count);
 
     unsigned char pad_10[0x8];
     unsigned int numBlocks;   // 0x18
@@ -1574,7 +1574,7 @@ inline unsigned short AddTarget(NiMultiTargetTransformController* a_ctrl, NiAVOb
     return NiInterpController_INVALID_INDEX;
 }
 
-bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, NiAVObjectPalette* a_palette, int a_count)
+bool NiControllerSequence::ResolveTransformInterpolators(NiObjectNET* a_target, NiAVObjectPalette* a_palette, unsigned int a_count)
 {
     bool bAdded = false;
     NiPtr<NiMultiTargetTransformController> spCtlr((NiMultiTargetTransformController*)a_target->GetController(&NiMultiTargetTransformController_ms_RTTI));

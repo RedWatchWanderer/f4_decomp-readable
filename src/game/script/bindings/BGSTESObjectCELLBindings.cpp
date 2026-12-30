@@ -424,9 +424,11 @@ unsigned char GameScript_BindTESObjectCELLToScript_mem_Cell_IsInterior_Cell_IsIn
 
 // @f4 0x1413f8590
 namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_SetActorOwner_Cell_SetActorOwner {
+class TESNPC;
+class TESObjectCELL;
 void TESObjectCELL_SetCellOwnership(void*, void*);
 
-void GameScript_BindTESObjectCELLToScript_mem_Cell_SetActorOwner_Cell_SetActorOwner(void*, void*, void* object, void* value)
+void GameScript_BindTESObjectCELLToScript_mem_Cell_SetActorOwner_Cell_SetActorOwner(void*, void*, TESObjectCELL* object, TESNPC* value)
 {
     TESObjectCELL_SetCellOwnership(object, value);
 }
@@ -434,9 +436,11 @@ void GameScript_BindTESObjectCELLToScript_mem_Cell_SetActorOwner_Cell_SetActorOw
 
 // @f4 0x1413f85b0
 namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_SetFactionOwner_Cell_SetFactionOwner {
+class TESFaction;
+class TESObjectCELL;
 void TESObjectCELL_SetCellOwnership(void*, void*);
 
-void GameScript_BindTESObjectCELLToScript_mem_Cell_SetFactionOwner_Cell_SetFactionOwner(void*, void*, void* object, void* value)
+void GameScript_BindTESObjectCELLToScript_mem_Cell_SetFactionOwner_Cell_SetFactionOwner(void*, void*, TESObjectCELL* object, TESFaction* value)
 {
     TESObjectCELL_SetCellOwnership(object, value);
 }
@@ -444,11 +448,12 @@ void GameScript_BindTESObjectCELLToScript_mem_Cell_SetFactionOwner_Cell_SetFacti
 
 // @f4 0x1413f85d0
 namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_SetFogPower_Cell_SetFogPower {
+class TESObjectCELL;
 // Same code as 0x1413f1340 (matched). Original name unknown.
 
 void TESObjectCELL_SetDataFogPower(void* a_target, float a_value);
 
-void GameScript_BindTESObjectCELLToScript_mem_Cell_SetFogPower_Cell_SetFogPower(void* a_context, void* a_source, void* a_target, float a_value)
+void GameScript_BindTESObjectCELLToScript_mem_Cell_SetFogPower_Cell_SetFogPower(void* a_context, void* a_source, TESObjectCELL* a_target, float a_value)
 {
 	TESObjectCELL_SetDataFogPower(a_target, a_value);
 }

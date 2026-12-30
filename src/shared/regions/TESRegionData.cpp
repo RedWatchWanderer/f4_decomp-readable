@@ -56,14 +56,14 @@ class TESRegionData
 {
 public:
     virtual ~TESRegionData();
-    bool LoadRegionData(const REGION_DATA_BASE* header);
+    bool LoadRegionData(REGION_DATA_BASE* header);
 
     uint8_t flags;
     unsigned char unknown009[0x1];
     uint8_t priority;
 };
 
-bool TESRegionData::LoadRegionData(const REGION_DATA_BASE* header)
+bool TESRegionData::LoadRegionData(REGION_DATA_BASE* header)
 {
     if (!header)
         return false;

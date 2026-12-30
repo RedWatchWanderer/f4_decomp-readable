@@ -783,11 +783,11 @@ extern uint8_t BSGraphics_bEnableDegrades;
 
 struct Renderer
 {
-    void BSGraphics_Renderer_SetDegradesEnabled(uint8_t value);
+    void BSGraphics_Renderer_SetDegradesEnabled(bool value);
 };
 
 // Sets the global value.
-void Renderer::BSGraphics_Renderer_SetDegradesEnabled(uint8_t value)
+void Renderer::BSGraphics_Renderer_SetDegradesEnabled(bool value)
 {
     BSGraphics_bEnableDegrades = value;
 }

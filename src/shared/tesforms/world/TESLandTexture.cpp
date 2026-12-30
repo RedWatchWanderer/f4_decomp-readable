@@ -583,6 +583,7 @@ void* TESLandTexture::GetGrassList() {
 
 // @f4 0x1403ab490
 namespace ns_TESLandTexture_AddGrass {
+class TESGrass;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -613,10 +614,10 @@ struct TESLandTexture
     char pad00[0x40];
     BSSimpleList<void*> list;       // 0x40
 
-    void TESLandTexture_AddGrass(void* item);
+    void TESLandTexture_AddGrass(TESGrass* item);
 };
 
-void TESLandTexture::TESLandTexture_AddGrass(void* item)
+void TESLandTexture::TESLandTexture_AddGrass(TESGrass* item)
 {
     ScopedMemoryContext scope(0x62);
     if (item)

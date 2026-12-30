@@ -64,6 +64,7 @@ void hclConvexGeometryShape_createConvexGeometry_hkArray(void* a_source, void* a
 
 // @f4 0x141f82d50
 namespace ns_hclConvexGeometryShape_createTransformedShape {
+class hclConvexGeometryShape;
 struct hkTransformf
 {
     __m128 r0, r1, r2, r3;

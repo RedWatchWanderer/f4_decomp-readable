@@ -46,11 +46,11 @@ struct PACK_ESCORT_DATA
 
 extern void* TESEscortPackageData_vftable[];
 
-TESEscortPackageData* TESEscortPackageData_ctor_PACK_ESCORT_DATA(TESEscortPackageData* apThis, PACK_ESCORT_DATA* apArg1)
+TESEscortPackageData* TESEscortPackageData_ctor_PACK_ESCORT_DATA(TESEscortPackageData* apThis, PACK_ESCORT_DATA& apArg1)
 {
 	apThis->u8 = 0;
 	apThis->pVtable = TESEscortPackageData_vftable;
-	apThis->u10 = apArg1->iFollowPackRadius;
+	apThis->u10 = apArg1.iFollowPackRadius;
 	return apThis;
 }
 }   // namespace ns_TESEscortPackageData_ctor_PACK_ESCORT_DATA

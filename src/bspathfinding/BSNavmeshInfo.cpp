@@ -204,18 +204,18 @@ struct BSNavmeshInfo
     uint16_t usAdjacentMeshCount;
     uint8_t unk3e[0x12];
     BSPathingNumericIDVisitor* spCell;
-    void FixupNumericIDs(BSPathingNumericIDVisitor* visitor);
+    void FixupNumericIDs(BSPathingNumericIDVisitor& visitor);
 };
 
-void BSNavmeshInfo::FixupNumericIDs(BSPathingNumericIDVisitor* visitor)
+void BSNavmeshInfo::FixupNumericIDs(BSPathingNumericIDVisitor& visitor)
 {
-    visitor->FixupNumericID(this);
+    visitor.FixupNumericID(this);
 
     uint32_t valueCount = usAdjacentMeshCount;
     uint32_t* value = pAdjacentMeshesA;
     for (uint32_t i = 0; i < valueCount; ++i)
     {
-        visitor->FixupNumericID(value);
+        visitor.FixupNumericID(value);
         ++value;
     }
 
@@ -223,11 +223,11 @@ void BSNavmeshInfo::FixupNumericIDs(BSPathingNumericIDVisitor* visitor)
     Item** item = pConnectedDoorsA;
     for (uint32_t i = 0; i < itemCount; ++i)
     {
-        (*item)->unk28(visitor);
+        (*item)->unk28(&visitor);
         ++item;
     }
 
-    spCell->unk20(visitor);
+    spCell->unk20(&visitor);
 }
 }   // namespace ns_BSNavmeshInfo_FixupNumericIDs
 

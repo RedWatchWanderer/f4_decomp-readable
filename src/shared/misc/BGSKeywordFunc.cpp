@@ -993,6 +993,7 @@ ChildOrigin* BSConnectPoint_ChildOrigin_ctor(ChildOrigin* apThis)
 
 // @f4 0x1401b2070
 namespace ns_BGSKeywordFunc_KeywordFunctionParameters_ctor {
+class NiAVObject;
 void BSTArrayBase_ctor(BSTArrayBase* base); // constructor
 
 class ScrapHeap;
@@ -1010,7 +1011,7 @@ public:
 
 struct KeywordFunctionParameters
 {
-    KeywordFunctionParameters* BGSKeywordFunc_KeywordFunctionParameters_ctor(void* second, void* first);
+    KeywordFunctionParameters* BGSKeywordFunc_KeywordFunctionParameters_ctor(NiAVObject* second, void* first);
 
     BSScrapArrayAllocator allocator; // 0x00
     BSTArrayBase          base;      // 0x18
@@ -1019,7 +1020,7 @@ struct KeywordFunctionParameters
 };
 
 // Constructor: an empty scrap array and the two values.
-KeywordFunctionParameters* KeywordFunctionParameters::BGSKeywordFunc_KeywordFunctionParameters_ctor(void* second, void* first)
+KeywordFunctionParameters* KeywordFunctionParameters::BGSKeywordFunc_KeywordFunctionParameters_ctor(NiAVObject* second, void* first)
 {
     allocator.BSScrapArrayAllocator::BSScrapArrayAllocator();
     BSTArrayBase_ctor(&base);

@@ -79,7 +79,7 @@ void BSResource_UnregisterNameFoundEventSink(Type*);
 void BSResource_UnregisterArchiveRegisteredEventSink(void*);
 void BSTEventSource_TESDataHandlerPostBuildFileListEvent_UnregisterSink(unsigned __int64, void*);
 
-void AppResourceCaching_Enable(unsigned char auiArg0)
+void AppResourceCaching_Enable(bool auiArg0)
 {
 	Type* v0 = BSTSingletonSDMBase_pinstanceS_AppResourceCaching;
 	if ((unsigned char)auiArg0 != v0->u12d)
@@ -1672,7 +1672,7 @@ struct Manager
 	Member8_Object k8;
 	Member10_Object k10;
 	unsigned char u12d;
-    void Enable(unsigned char auiArg1);
+    void Enable(bool auiArg1);
 };
 
 extern unsigned __int64 BSTSingletonExplicit_pInstanceS_TESDataHandlerPostBuildFileListSource;
@@ -1683,7 +1683,7 @@ void BSResource_UnregisterNameFoundEventSink();
 unsigned __int64 BSResource_UnregisterArchiveRegisteredEventSink(void*);
 void BSTEventSource_TESDataHandlerPostBuildFileListEvent_UnregisterSink(unsigned __int64, void*);
 
-void Manager::Enable(unsigned char auiArg1)
+void Manager::Enable(bool auiArg1)
 {
 	if ((unsigned char)auiArg1 != u12d)
 	{

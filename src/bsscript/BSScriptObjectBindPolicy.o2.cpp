@@ -9565,7 +9565,7 @@ extern "C" uint32_t BSStorage_PrepareStreamBuffer(BSStorage* object, uint64_t si
 
 
 // src: PC_PDB_2019 0x1426e48a0
-bool BSScript_ObjectBindPolicy_WriteString(BSStorage* object, BSFixedString* arkStorage)
+bool BSScript_ObjectBindPolicy_WriteString(BSStorage& object, BSFixedString* arkStorage)
 {
     const char* text = BSFixedString_QString(arkStorage);
     size_t rawLength = strlen(text);
@@ -9573,13 +9573,13 @@ bool BSScript_ObjectBindPolicy_WriteString(BSStorage* object, BSFixedString* ark
     uint16_t outParam = shortLength;
 
     uint32_t result;
-    if (object->lockOwner != 0 && object->pBindInterface != 0)
+    if (object.lockOwner != 0 && object.pBindInterface != 0)
     {
-        result = BSStorage_PrepareStreamBuffer(object, 2);
+        result = BSStorage_PrepareStreamBuffer(&object, 2);
         if (result == 0)
         {
             uint16_t value = outParam;
-            StreamBuffer* iface = object->pBindInterface;
+            StreamBuffer* iface = object.pBindInterface;
             uint16_t* destination = iface->pHead;
             destination[0] = value;
             (&iface->pHead)[0] += 1;
@@ -9587,14 +9587,14 @@ bool BSScript_ObjectBindPolicy_WriteString(BSStorage* object, BSFixedString* ark
     }
     else
     {
-        result = object->unk28(2, &outParam);
+        result = object.unk28(2, &outParam);
     }
 
     bool succeeded = (result == 0);
     if (succeeded && shortLength != 0)
     {
         const char* textAgain = BSFixedString_QString(arkStorage);
-        return object->unk28(shortLength, (void *)(textAgain)) == 0;
+        return object.unk28(shortLength, (void *)(textAgain)) == 0;
     }
     return succeeded;
 }

@@ -123,16 +123,17 @@ extern "C" void TESQuestStage_dtor(TESQuestStage* self)
 
 // @f4 0x1405f8e90
 namespace ns_TESQuestStage_AddStageItem {
+class TESQuestStageItem;
 // The array object: the heap block and its capacity, followed by the element count.
 struct TESQuestStage
 {
     BSTArrayHeapAllocator storage;  // 0x00
     BSTArrayBase base;              // 0x10
-    void AddStageItem(void* value);
+    void AddStageItem(TESQuestStageItem* value);
 };
 
 // Appends one pointer, growing the array first when it is full.
-void TESQuestStage::AddStageItem(void* value)
+void TESQuestStage::AddStageItem(TESQuestStageItem* value)
 {
     const uint32_t capacity = storage.capacity;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&storage);
@@ -255,9 +256,11 @@ void TESQuestStage::TESQuestStage_Load(TESFile* file)
 
 // @f4 0x1405f9010
 namespace ns_TESQuestStage_InitItem {
+class TESForm;
+class TESQuestStage;
 extern "C" void BSTArray_TESQuestStageItem_BSTArrayHeapAllocator_ForEach_lambda_aaceff5c(void* self, void* arg2);
 
-extern "C" void TESQuestStage_InitItem(void* self, void* apOwner)
+extern "C" void TESQuestStage_InitItem(TESQuestStage* self, TESForm* apOwner)
 {
     void* args[2];
     args[0] = self;
@@ -631,12 +634,12 @@ struct TESCondition
 struct TESQuestStageItem
 {
     char pad000[0x50];
-    void SetConditions(const TESCondition* apCond);
+    void SetConditions(TESCondition* apCond);
 };
 
 // Assigns the value, defaulting it when absent.
 // src: reasoned name
-void TESQuestStageItem::SetConditions(const TESCondition* apCond)
+void TESQuestStageItem::SetConditions(TESCondition* apCond)
 {
     if (apCond != NULL)
     {
@@ -2025,9 +2028,9 @@ static inline bool writeInline(BSStorage* writer, T& value)
     return true;
 }
 
-bool StageItemFinishedCallback_Save(StageItemFinishedCallback* source, BSStorage* writer)
+bool StageItemFinishedCallback_Save(StageItemFinishedCallback* source, BSStorage& writer)
 {
-    bool valid = REFREventCallbacks_IEventCallback_Save(source, writer);
+    bool valid = REFREventCallbacks_IEventCallback_Save(source, &writer);
     BGSNumericIDIndex header;
     *(uint8_t*)&header = 0;
     *(uint8_t*)((char*)&header + 1) = 0;
@@ -2035,16 +2038,16 @@ bool StageItemFinishedCallback_Save(StageItemFinishedCallback* source, BSStorage
     BGSNumericIDIndex_SetNumericID(&header, source->uiQuestFormID);
 
     if (valid) {
-        if (writer->write(3, &header) != 0)
+        if (writer.write(3, &header) != 0)
             return false;
 
         ValueLocal value;
         value.shortValue = source->shortValue;
-        if (!writeInline(writer, value.shortValue))
+        if (!writeInline(&writer, value.shortValue))
             return false;
 
         value.byteValue = source->byteValue;
-        if (!writeInline(writer, value.byteValue))
+        if (!writeInline(&writer, value.byteValue))
             return false;
 
         return true;

@@ -140,7 +140,7 @@ struct TESForm {
     uint8_t cFormType;
 };
 
-extern "C" void* BGSPickupPutdownSounds_GetPickupSound(TESForm* self, uint8_t flag)
+extern "C" void* BGSPickupPutdownSounds_GetPickupSound(TESForm* self, bool flag)
 {
     void* rbx = nullptr;
     int flags = 0;
@@ -372,7 +372,7 @@ extern uint8_t TESForm_RTTI_Type_Descriptor;
 
 GameSettings* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
-void* BGSPickupPutdownSounds_GetPutdownSound(TESForm* form, uint8_t useFallback)
+void* BGSPickupPutdownSounds_GetPutdownSound(TESForm* form, bool useFallback)
 {
     void* result = 0;
     Object2* sounds = (Object2*)__RTDynamicCast(

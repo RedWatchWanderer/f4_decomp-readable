@@ -1335,13 +1335,13 @@ struct CopyInfoOut
     uint64_t unk00;
     uint64_t unk08;
     LocalEntryArray array;
-    void addAlloc(void* ptr, uint32_t value);
+    void addAlloc(void* ptr, int value);
 };
 
 extern uint8_t hkContainerTempAllocator_s_alloc;
 void hkArrayUtil_reserveMore(void*, EntryArray*, uint32_t);
 
-void CopyInfoOut::addAlloc(void* ptr, uint32_t value)
+void CopyInfoOut::addAlloc(void* ptr, int value)
 {
     LocalEntryArray* array = &this->array;
 
@@ -1437,6 +1437,7 @@ void hkDataObjectToNative::CopyInfoOut::addPointer(const hkDataObject& obj, void
 
 // @f4 0x14193c9f0
 namespace ns_hkDataObjectToNative_CopyInfoOut_addVariant {
+struct hkVariant;
 struct Object;
 
 extern unsigned char hkContainerTempAllocator_s_alloc[];
@@ -1473,10 +1474,10 @@ struct CopyInfoOut
     int m_size;
     int m_capacityAndFlags;
 
-    void addVariant(const hkDataObject& obj, void* addr, unsigned int isOwning);
+    void addVariant(const hkDataObject& obj, hkVariant* addr, unsigned int isOwning);
 };
 
-void CopyInfoOut::addVariant(const hkDataObject& obj, void* addr, unsigned int isOwning)
+void CopyInfoOut::addVariant(const hkDataObject& obj, hkVariant* addr, unsigned int isOwning)
 {
     hkDataObject_Handle v = { 0, 0 };
     hkDataObject_Handle res = (obj.m_impl != 0) ? obj.m_impl->getVariant() : v;

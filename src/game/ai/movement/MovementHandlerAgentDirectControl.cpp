@@ -402,15 +402,15 @@ struct MovementHandlerAgentDirectControl
     char pad40[0x10];
     void* Lock;
     NiPoint3 TargetMovementDirectionEuler;
-    void SetMovementDirection(const NiPoint3* source);
+    void SetMovementDirection(const NiPoint3& source);
 };
 
-void MovementHandlerAgentDirectControl::SetMovementDirection(const NiPoint3* source)
+void MovementHandlerAgentDirectControl::SetMovementDirection(const NiPoint3& source)
 {
     ScopedLock lock((void*)&Lock);
 
-    State = *source;
-    TargetMovementDirectionEuler = *source;
+    State = source;
+    TargetMovementDirectionEuler = source;
     State_fMovementDirectionEulerTimeLeft = 0;
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_SetMovementDirection
@@ -488,14 +488,14 @@ struct MovementHandlerAgentDirectControl {
     int TargetMovementRotationSpeedMult_x;
     int TargetMovementRotationSpeedMult_y;
     int TargetMovementRotationSpeedMult_z;
-    void SetRotationSpeed(const NiPoint3* src);
+    void SetRotationSpeed(const NiPoint3& src);
 };
 
 // MovementHandlerAgentDirectControl_SetRotationSpeed
-void MovementHandlerAgentDirectControl::SetRotationSpeed(const NiPoint3* src) {
+void MovementHandlerAgentDirectControl::SetRotationSpeed(const NiPoint3& src) {
     WriteGuard guard(&Lock);
-    State_MovementRotationSpeedMult_x = src->x; State_MovementRotationSpeedMult_y = src->y; State_MovementRotationSpeedMult_z = src->z;
-    TargetMovementRotationSpeedMult_x = src->x; TargetMovementRotationSpeedMult_y = src->y; TargetMovementRotationSpeedMult_z = src->z;
+    State_MovementRotationSpeedMult_x = src.x; State_MovementRotationSpeedMult_y = src.y; State_MovementRotationSpeedMult_z = src.z;
+    TargetMovementRotationSpeedMult_x = src.x; TargetMovementRotationSpeedMult_y = src.y; TargetMovementRotationSpeedMult_z = src.z;
     int& s = State_fMovementRotationSpeedMultTimeLeft;
     s = 0;
 }

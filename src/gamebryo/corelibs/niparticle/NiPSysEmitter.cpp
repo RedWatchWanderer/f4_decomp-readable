@@ -126,21 +126,21 @@ struct NiPSysEmitter
 void NiPSysModifier_LoadBinary(NiPSysEmitter* self, NiStream* stream);
 void NiColorA_LoadBinary(NiColorA* color, NiStream* stream);
 
-void NiPSysEmitter_LoadBinary(NiPSysEmitter* self, NiStream* stream)
+void NiPSysEmitter_LoadBinary(NiPSysEmitter* self, NiStream& stream)
 {
-	NiPSysModifier_LoadBinary(self, stream);
-	StreamRead(stream, &self->speed, 4);
-	StreamRead(stream, &self->speedVar, 4);
-	StreamRead(stream, &self->declination, 4);
-	StreamRead(stream, &self->declinationVar, 4);
-	StreamRead(stream, &self->planarAngle, 4);
-	StreamRead(stream, &self->planarAngleVar, 4);
-	NiColorA_LoadBinary(&self->initialColor, stream);
-	StreamRead(stream, &self->initialRadius, 4);
-	if (stream->fileVersion >= 0x0A030002)
-		StreamRead(stream, &self->radiusVar, 4);
-	StreamRead(stream, &self->lifeSpan, 4);
-	StreamRead(stream, &self->lifeSpanVar, 4);
+	NiPSysModifier_LoadBinary(self, &stream);
+	StreamRead(&stream, &self->speed, 4);
+	StreamRead(&stream, &self->speedVar, 4);
+	StreamRead(&stream, &self->declination, 4);
+	StreamRead(&stream, &self->declinationVar, 4);
+	StreamRead(&stream, &self->planarAngle, 4);
+	StreamRead(&stream, &self->planarAngleVar, 4);
+	NiColorA_LoadBinary(&self->initialColor, &stream);
+	StreamRead(&stream, &self->initialRadius, 4);
+	if (stream.fileVersion >= 0x0A030002)
+		StreamRead(&stream, &self->radiusVar, 4);
+	StreamRead(&stream, &self->lifeSpan, 4);
+	StreamRead(&stream, &self->lifeSpanVar, 4);
 }
 }   // namespace ns_NiPSysEmitter_LoadBinary
 
@@ -710,10 +710,10 @@ class NiParticlesData;
 struct NiParticles {
     char m_pad_0x0[0x160];
     NiParticlesData* m_spModelData;
-    void* QModelData();
+    NiParticlesData* QModelData();
 };
 
-void* NiParticles::QModelData() { return m_spModelData; }
+NiParticlesData* NiParticles::QModelData() { return m_spModelData; }
 }   // namespace ns_NiParticles_QModelData
 
 // @f4 0x141c637a0

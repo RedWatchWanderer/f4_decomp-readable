@@ -344,6 +344,8 @@ void CombatBehaviorFindLateralAttackLocation::CombatBehaviorFindLateralAttackLoc
 
 // @f4 0x1411080c0
 namespace ns_CombatBehaviorFindLateralAttackLocation_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorFindLateralAttackLocation;
 void AITimer_SaveGame(void*, void*);
 void CombatObjectT_Save_CombatObject(void*, void*);
 
@@ -357,6 +359,7 @@ void CombatBehaviorFindLateralAttackLocation_SaveGame(void* apArg1, void* apArg2
 
 // @f4 0x141108110
 namespace ns_CombatBehaviorFindLateralAttackLocation_LoadGame {
+class BGSLoadFormBuffer;
 
 
 struct CombatBehaviorFindLateralAttackLocation {
@@ -369,7 +372,7 @@ extern NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(
 extern void AITimer_LoadGame(void* dest, void* object);
 
 // src: none; placeholder name.
-void CombatBehaviorFindLateralAttackLocation_LoadGame(CombatBehaviorFindLateralAttackLocation* self, void* object)
+void CombatBehaviorFindLateralAttackLocation_LoadGame(CombatBehaviorFindLateralAttackLocation* self, BGSLoadFormBuffer* object)
 {
     self->m_first = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(object);
     self->m_second = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(object);
@@ -705,6 +708,8 @@ extern "C" int CombatPathingGoalPolicyFindAttackLocation_CalculateKey(CombatPath
 
 // @f4 0x141108e90
 namespace ns_CombatBehaviorFindAttackLocation_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorFindAttackLocation;
 void AITimer_SaveGame(void*, void*);
 void CombatObjectT_Save_CombatObject(void*, void*);
 
@@ -718,6 +723,7 @@ void CombatBehaviorFindAttackLocation_SaveGame(void* apArg1, void* apArg2)
 
 // @f4 0x141108ee0
 namespace ns_CombatBehaviorFindAttackLocation_LoadGame {
+class BGSLoadFormBuffer;
 
 
 struct CombatBehaviorFindAttackLocation {
@@ -730,7 +736,7 @@ extern NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(
 extern void AITimer_LoadGame(void* dest, void* object);
 
 // src: none; placeholder name.
-void CombatBehaviorFindAttackLocation_LoadGame(CombatBehaviorFindAttackLocation* self, void* object)
+void CombatBehaviorFindAttackLocation_LoadGame(CombatBehaviorFindAttackLocation* self, BGSLoadFormBuffer* object)
 {
     self->m_first = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(object);
     self->m_second = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(object);
@@ -803,6 +809,8 @@ void CombatBehaviorFindAllyAttackLocation_Update(CombatBehaviorFindAllyAttackLoc
 
 // @f4 0x141109580
 namespace ns_CombatBehaviorFindAllyAttackLocation_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorFindAllyAttackLocation;
 void AITimer_SaveGame(void*, void*);
 void CombatObjectT_Save_CombatObject(void*, void*);
 
@@ -914,6 +922,8 @@ void CombatBehaviorFindHoldPositionAttackLocation_Update(CombatBehaviorFindHoldP
 
 // @f4 0x141109ac0
 namespace ns_CombatBehaviorFindHoldPositionAttackLocation_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorFindHoldPositionAttackLocation;
 void AITimer_SaveGame(void*, void*);
 void CombatObjectT_Save_CombatObject(void*, void*);
 
@@ -6013,9 +6023,10 @@ void* CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextFindAttackLoca
 
 // @f4 0x14110dd40
 namespace ns_CombatBehaviorContextFindAttackLocation_ctor {
+class CombatBehaviorContextFindAttackLocation;
 void CombatStaticBlackboard_ctor_CombatBehaviorContextFindAttackLocation(void* apThis);
 
-void* CombatBehaviorContextFindAttackLocation_ctor(void* apThis)
+void* CombatBehaviorContextFindAttackLocation_ctor(CombatBehaviorContextFindAttackLocation* apThis)
 {
 	CombatStaticBlackboard_ctor_CombatBehaviorContextFindAttackLocation(apThis);
 	return apThis;

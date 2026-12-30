@@ -397,15 +397,15 @@ struct CallData {
 
 void hk1dLinearBilateralConstraintUserTauBuildJacobian(CallData* data, void* arg2, void* arg5, const hkTransformf* transforms);
 
-void NpJacobianBuilder_buildJacobianFromLinSoftAtom(const hkpLinSoftConstraintAtom* control, void* in, const hkTransformf* source, const hkTransformf* transforms, void* out)
+void NpJacobianBuilder_buildJacobianFromLinSoftAtom(const hkpLinSoftConstraintAtom& control, void* in, const hkTransformf& source, const hkTransformf& transforms, void* out)
 {
     CallData data;
-    data.first = source->entries[3];
-    data.second = transforms->entries[3];
-    data.third = transforms->entries[control->m_axisIndex];
-    data.unk30 = control->m_tau;
-    data.unk34 = control->m_damping;
-    hk1dLinearBilateralConstraintUserTauBuildJacobian(&data, in, out, transforms);
+    data.first = source.entries[3];
+    data.second = transforms.entries[3];
+    data.third = transforms.entries[control.m_axisIndex];
+    data.unk30 = control.m_tau;
+    data.unk34 = control.m_damping;
+    hk1dLinearBilateralConstraintUserTauBuildJacobian(&data, in, out, &transforms);
 }
 }   // namespace ns_NpJacobianBuilder_buildJacobianFromLinSoftAtom
 
@@ -607,17 +607,17 @@ struct hkpAngConstraintAtom
 
 void hk1dAngularBilateralConstraintBuildJacobian(BlendItem* item, void* context, void* output);
 
-void NpJacobianBuilder_buildJacobianFromAngAtom(const hkpAngConstraintAtom* control, void* context,
+void NpJacobianBuilder_buildJacobianFromAngAtom(const hkpAngConstraintAtom& control, void* context,
                    const uint8_t* firstBuffer, const uint8_t* secondBuffer,
                    void* output)
 {
-    uint8_t mode = control->m_numConstrainedAxes;
+    uint8_t mode = control.m_numConstrainedAxes;
     BlendItem item;
 
     if (mode != 2)
     {
-        int32_t index = control->m_firstConstrainedAxis;
-        for (; index < control->m_numConstrainedAxes + control->m_firstConstrainedAxis; ++index)
+        int32_t index = control.m_firstConstrainedAxis;
+        for (; index < control.m_numConstrainedAxes + control.m_firstConstrainedAxis; ++index)
         {
             uint8_t t0 = modulo3Table[index];
             uint8_t t1 = modulo3Table[index + 1];
@@ -631,7 +631,7 @@ void NpJacobianBuilder_buildJacobianFromAngAtom(const hkpAngConstraintAtom* cont
     }
     else
     {
-        uint8_t m_firstConstrainedAxis = control->m_firstConstrainedAxis;
+        uint8_t m_firstConstrainedAxis = control.m_firstConstrainedAxis;
         uint8_t packed = modulo3Table[m_firstConstrainedAxis + 2];
         uint8_t index = packed >> 4;
         uint8_t i1 = modulo3Table[index + 1];

@@ -212,6 +212,7 @@ void LoadedReferenceMap::AddReference(TESObjectREFR* apRef)
 
 // @f4 0x140379b50
 namespace ns_LoadedReferenceMap_RemoveReference {
+class TESObjectREFR;
 void BSReadWriteLock_LockForWrite(void*);
 void BSCRC32_GenerateCRC_2(void*, int, int);
 void BSReadWriteLock_UnlockWrite(void*);
@@ -299,10 +300,10 @@ struct LoadedReferenceMap
     BSReadWriteLock Lock;
     HashMap ReferenceMap;
 
-    bool RemoveReference(void* apRef);
+    bool RemoveReference(TESObjectREFR* apRef);
 };
 
-bool LoadedReferenceMap::RemoveReference(void* apRef)
+bool LoadedReferenceMap::RemoveReference(TESObjectREFR* apRef)
 {
     BSAutoLock<BSReadWriteLock, BSAutoWriteLockPolicy> lock(Lock);
     return ReferenceMap.Remove(((fields::LoadedReferenceMap *)apRef)->ReferenceMap_uiSize);

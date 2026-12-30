@@ -166,7 +166,7 @@ struct Manager {
 extern Manager* BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 
 // src: reasoned; sets the global manager flag byte when the manager exists. Name unknown.
-void BSCompanionAutodiscover_SetIsBusy(char value)
+void BSCompanionAutodiscover_SetIsBusy(bool value)
 {
     Manager* manager = BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
     if (manager) {

@@ -144,7 +144,7 @@ struct ActorMover {
 };
 
 extern "C" char ActorMover_vftable;
-ActorMover* ActorMover_ctor(ActorMover* self, void* v) { self->pActor = v; self->m_vt = &ActorMover_vftable; return self; }
+ActorMover* ActorMover_ctor(ActorMover* self, Actor* v) { self->pActor = v; self->m_vt = &ActorMover_vftable; return self; }
 }   // namespace ns_ActorMover_ctor
 
 // @f4 0x140f1ed50
@@ -233,6 +233,8 @@ uint8_t ActorMover::ActorMover_SetGoal_BSTSmartPointer(void* apArg2)
 
 // @f4 0x140f1f050
 namespace ns_ActorMover_SetGoal_TESObjectREFR {
+class ActorMover;
+class BSPathingAvoidNodeArray;
 struct TESObjectREFR;
 
 class TESObjectCELL;
@@ -247,7 +249,7 @@ struct TESObjectREFR
 void* TESObjectREFR_GetWorldSpace(TESObjectREFR*);  // TESObjectREFR::GetWorldspace (src: f4decomp symbol map)
 bool ActorMover_SetGoal_NiPoint3(void*, uint8_t*, void*, void*, float, void*);  // ActorMover::SetGoal (src: PDB 1.10.155)
 
-bool ActorMover_SetGoal_TESObjectREFR(void* object, TESObjectREFR* object2, float amount, void* entry)
+bool ActorMover_SetGoal_TESObjectREFR(ActorMover* object, TESObjectREFR* object2, float amount, BSPathingAvoidNodeArray* entry)
 {
     void* node;
     bool flag;
@@ -262,6 +264,7 @@ bool ActorMover_SetGoal_TESObjectREFR(void* object, TESObjectREFR* object2, floa
 
 // @f4 0x140f1f270
 namespace ns_ActorMover_SetGoalAndAngle_TESObjectREFR {
+class BSPathingAvoidNodeArray;
 class TESObjectCELL;
 class TESWorldSpace;
 
@@ -283,7 +286,7 @@ struct Owner;
 void ActorMover_SetGoalAndAngle_NiPoint3(Owner* self, const float* pos, TESObjectCELL* cell, TESWorldSpace* world,
                    float rot, float a, float b, void* extra);
 
-void ActorMover_SetGoalAndAngle_TESObjectREFR(Owner* self, TESObjectREFR* refr, float a, float b, void* extra)
+void ActorMover_SetGoalAndAngle_TESObjectREFR(Owner* self, TESObjectREFR* refr, float a, float b, BSPathingAvoidNodeArray* extra)
 {
     TESObjectCELL* cell = refr->parentCell;
     ActorMover_SetGoalAndAngle_NiPoint3(self, refr->pos, cell, refr->GetWorldspace(), refr->rotZ, a, b, extra);

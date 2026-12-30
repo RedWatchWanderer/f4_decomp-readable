@@ -180,16 +180,16 @@ struct DebrisInstanceNode
     unsigned char objectState[0x148];
     BSGeometry* state;
 
-    void NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateData* update, uint32_t phase);
+    void NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateData& update, uint32_t phase);
 };
 
 void NiNode_UpdateDownwardPass(DebrisInstanceNode* object, NiUpdateData* update, uint32_t phase);
 void NVFlex_DebrisInstanceNode_CacheProperties(DebrisInstanceNode* object);
 
-void DebrisInstanceNode::NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateData* update, uint32_t phase)
+void DebrisInstanceNode::NVFlex_DebrisInstanceNode_UpdateDownwardPass(NiUpdateData& update, uint32_t phase)
 {
-    NiNode_UpdateDownwardPass(this, update, phase);
-    if ((update->flags & 1) && state->NeedsRefresh())
+    NiNode_UpdateDownwardPass(this, &update, phase);
+    if ((update.flags & 1) && state->NeedsRefresh())
         NVFlex_DebrisInstanceNode_CacheProperties(this);
 }
 }   // namespace ns_NVFlex_DebrisInstanceNode_UpdateDownwardPass
@@ -594,6 +594,7 @@ NVFlex::DebrisInstanceNode* NVFlex_DebrisInstanceNode_scalar_deleting_dtor(NVFle
 
 // @f4 0x142835080
 namespace ns_NVFlex_DebrisInstanceNode_GetRTTI {
+class NiRTTI;
 extern char NVFlex_DebrisInstanceNode_ms_RTTI;
 
 class BGSProcedureRangeExecState

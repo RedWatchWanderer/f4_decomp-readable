@@ -1446,7 +1446,7 @@ void ConsoleLog_PrintLine(ConsoleLog* log, const char* format, ...);
 bool ImageSpaceEffectAmbientOcclusion_SetBlurSigma(float sigma);
 
 bool Script_ToggleAO(const ScriptParameter* parameters, const ScriptData* data, ObjectReference* object,
-                   ObjectReference* container, Script* script, ScriptLocals* locals, double* result, uint32_t* offset)
+                   ObjectReference* container, Script* script, ScriptLocals* locals, double* result, unsigned int& offset)
 {
     char mode[512];
     char radius[512];
@@ -1456,7 +1456,7 @@ bool Script_ToggleAO(const ScriptParameter* parameters, const ScriptData* data, 
     radius[0] = 0;
     strength[0] = 0;
     mode[0] = 0;
-    if (parameters && !Script_ParseParameters(parameters, data, offset, object, container, script, locals, mode, strength, radius, sigma))
+    if (parameters && !Script_ParseParameters(parameters, data, &offset, object, container, script, locals, mode, strength, radius, sigma))
         return false;
 
     AmbientOcclusionShader* shader = ImageSpaceManager_pInstance->state->ambientOcclusion;
@@ -2724,6 +2724,10 @@ bool Script_ToggleZPrepass(const SCRIPT_PARAMETER* parameters, const char* compi
 
 // @f4 0x14051b6f0
 namespace ns_Script_ToggleSunbeams {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 extern "C" uint8_t ImageSpaceEffectSunbeams_bEnabled;
 
 bool Script_ParseParameters(void* a1, void* a2, void* a8, void* a3, void* a4, void* a5, void* a6, char* b4, char* b2, char* b1, char* b3);
@@ -2747,6 +2751,10 @@ bool Script_ToggleSunbeams(void* apParameters, void* apCompiledParams, void* apR
 
 // @f4 0x14051b7b0
 namespace ns_Script_RenderLocalMap {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct LocalMapCamera
 {
     uint64_t unk000;
@@ -2941,6 +2949,9 @@ bool Script_RenderLocalMap(void* paramInfo, void* scriptData, void* thisObject, 
 
 // @f4 0x14051b9c0
 namespace ns_Script_SetLODObjectDistanceFunction {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 struct TES;
 struct TESWorldSpace;
 struct BGSTerrainManager;
@@ -2965,7 +2976,7 @@ unsigned char PlayerCamera_QCameraEquals(PlayerCamera*, int);
 void BGSTerrainManager_Update(BGSTerrainManager*, const NiPoint3&, const int&, bool);
 void ConsoleLog_PrintLine(void*, const char*, ...);
 
-bool Script_SetLODObjectDistanceFunction(const void* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, void* apScript, void* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
+bool Script_SetLODObjectDistanceFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     float f0 = 0.0f;
     float f1 = 0.0f;
@@ -4048,13 +4059,13 @@ BSFogProperty* Atmosphere_GetFog(Atmosphere* controller);
 
 bool Script_SetFogDepthFunction(const ScriptParameter* parameters, const uint8_t* bytecode,
     ObjectReference* subject, ObjectReference* owner, Script* script,
-    ScriptEventList* events, double* result, uint32_t* offset)
+    ScriptEventList* events, double* result, unsigned int& offset)
 {
     int32_t vertical;
     int32_t horizontal;
     horizontal = 0;
     vertical = 0;
-    if (!Script_ParseParameters(parameters, bytecode, offset, subject, owner, script, events,
+    if (!Script_ParseParameters(parameters, bytecode, &offset, subject, owner, script, events,
         &horizontal, &vertical))
     {
         return false;
@@ -5104,10 +5115,10 @@ void BSStringT_char_512_FixedLengthMemoryManagementPol_Set(CommandBuffer* buffer
 void BSStringT_char_512_FixedLengthMemoryManagementPol_operator_add_assign(CommandBuffer* buffer, const char* text);
 
 bool Script_CenterOnCellFunction(const ScriptCommand* command, const uint8_t* data, ScriptTarget* target,
-                  ScriptTarget* caller, Script* script, ScriptLocals* locals, ScriptOutput* output, uint32_t* offset)
+                  ScriptTarget* caller, Script* script, ScriptLocals* locals, ScriptOutput* output, unsigned int& offset)
 {
     char destination[512] = { 0 };
-    if (!Script_ParseParameters(command, data, offset, target, caller, script, locals, destination))
+    if (!Script_ParseParameters(command, data, &offset, target, caller, script, locals, destination))
         return false;
 
     if (destination[0] && destination[1])
@@ -5470,6 +5481,9 @@ bool Script_HavokVDBCapture()
 
 // @f4 0x14051f6c0
 namespace ns_Script_PlaySyncAnim {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 // src: PC_PDB_2019 0x14051f6c0  static bool Script::PlaySyncAnim(...)
 
 
@@ -5533,9 +5547,9 @@ void ConsoleLog_PrintLine(void* logger, const char* format, ...);
 bool TESActionData_DoIt(LocalActionInput* input);
 void ActionInput_dtor(LocalActionInput* input);
 
-bool Script_PlaySyncAnim(const void* params, const char* scriptName,
+bool Script_PlaySyncAnim(const SCRIPT_PARAMETER* params, const char* scriptName,
                    TESObjectREFR* refA, TESObjectREFR* refB,
-                   void* script, void* locals, float& outFloat, uint32_t& outCount)
+                   Script* script, ScriptLocals* locals, float& outFloat, uint32_t& outCount)
 {
     bool result;
     Data inputData;
@@ -5862,6 +5876,9 @@ bool Script::ToggleDetectionStats(const SCRIPT_PARAMETER* apParameters, const ch
 
 // @f4 0x14051fdb0
 namespace ns_Script_SetTargetRefraction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
 struct SCRIPT_PARAMETER;  // src: PDB 1.10.155
 
 extern "C" unsigned char TESObjectREFR_RTTI_Type_Descriptor[];   // RTTI type descriptor of the reference's class
@@ -5886,15 +5903,15 @@ extern "C" void BSLightingShaderProperty_SetRefractionRecurse(void* pObject, boo
 
 // Script::SetTargetRefraction  // src: PDB 1.10.155
 bool Script_SetTargetRefraction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams,
-                   void* apRefObject, void* apContainer, void* apScript,
-                   void* apScriptLocals, float* afReturnValue, unsigned int* auiOffset)
+                   TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript,
+                   ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
     void* pNode;
     float famount[4];
     void* pObject = apRefObject;
 
     famount[0] = 0.0f;
-    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, pObject, apContainer,
+    if (!Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, pObject, apContainer,
                        apScript, apScriptLocals, famount))
         return false;
 
@@ -5980,13 +5997,13 @@ void ConsoleLog_PrintLine(Console* console, const char* message, ...);
 
 bool Script_SetTargetFalloff(const CommandParameter* parameters, const void* scriptData,
     ObjectReference* reference, ObjectReference* container, Script* script,
-    ScriptLocals* locals, double* result, uint32_t* opcodeOffset)
+    ScriptLocals* locals, double* result, unsigned int& opcodeOffset)
 {
     if (reference)
     {
         AxisScales scales = NiColorA_WHITE;
         scales.Multiply(-1.0f);
-        if (!Script_ParseParameters(parameters, scriptData, opcodeOffset,
+        if (!Script_ParseParameters(parameters, scriptData, &opcodeOffset,
                 reference, container, script, locals, &scales.x, &scales.y, &scales.z, &scales.uniform))
             return false;
     }
@@ -6026,6 +6043,10 @@ bool Script_ToggleFullScreenMotionBlur()
 
 // @f4 0x1405200c0
 namespace ns_Script_SetTrilinearThreshold {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
@@ -6387,6 +6408,10 @@ bool Cmd_ToggleFlyCam_Execute(const SCRIPT_PARAMETER* parameters, const char* co
 
 // @f4 0x1405206d0
 namespace ns_Script_ToggleFXCam {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 // Parses the command's arguments into the supplied outputs.  src: reasoned name
 extern "C" bool Script_ParseParameters(void* pArgs, void* pStream, void* pCursor,
                               void* pOut0, void* pOut1, void* pOut2, void* pOut3);
@@ -6502,11 +6527,11 @@ void SettingHandlerMap_SettingUpdated(FloatSetting* setting);
 
 bool Script_SetFreeCameraSpeedMult(const ScriptParameter* parameters, const uint8_t* bytecode,
                    ObjectReference* subject, ObjectReference* container, Script* script,
-                   ScriptLocals* locals, double* result, uint32_t* offset)
+                   ScriptLocals* locals, double* result, unsigned int& offset)
 {
     float secondValue = fFreeCameraRotationSpeed_G.value;
     float firstValue;
-    bool extracted = Script_ParseParameters(parameters, bytecode, offset, subject, container, script, locals,
+    bool extracted = Script_ParseParameters(parameters, bytecode, &offset, subject, container, script, locals,
                                   &firstValue, &secondValue);
     if (!extracted)
         return extracted;
@@ -6656,6 +6681,9 @@ bool Script_ExportPerfTrackingData()
 
 // @f4 0x140521410
 namespace ns_Script_GetActorValueInfoFunction {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 // GetValueInfo console command: prints how an actor value of the selected reference is made up (current and base
 // value, base value components, modifiers and, for the player, the level-up value).
 
@@ -8119,7 +8147,7 @@ namespace ns_Script_SetDisplayPlayerID {
 class BGSSaveLoadManager;
 class ConsoleLog;
 class Script;
-bool Script_SetDisplayPlayerID(uint8_t *a1,char *a2,uint8_t *a3, uint8_t *a4,uint8_t *a5,uint8_t *a6,float *a7, uint32_t *a8);
+bool Script_SetDisplayPlayerID(uint8_t *a1,const char* a2,uint8_t *a3, uint8_t *a4,uint8_t *a5,uint8_t *a6,float& a7, unsigned int& a8);
 class BGSSaveLoadManager {
 public:
     void GetDisplayPlayerName(unsigned __int64, BSFixedString &) const;
@@ -8140,7 +8168,7 @@ extern uint8_t * pSaveLoadManager;
 uint8_t BSFixedString_ctor(uint8_t *);
 void BSFixedString_dtor(uint8_t *);
 
-bool Script_SetDisplayPlayerID(uint8_t *apParameters,char *apCompiledParams,uint8_t *apRefObject, uint8_t *apContainer,uint8_t *apScript,uint8_t *apScriptLocals,float *afReturnValue, uint32_t *auiOffset)
+bool Script_SetDisplayPlayerID(uint8_t *apParameters,const char* apCompiledParams,uint8_t *apRefObject, uint8_t *apContainer,uint8_t *apScript,uint8_t *apScriptLocals,float& afReturnValue, unsigned int& auiOffset)
 {
     bool v1;
     uint32_t strtoui;
@@ -8151,7 +8179,7 @@ bool Script_SetDisplayPlayerID(uint8_t *apParameters,char *apCompiledParams,uint
 
     s208[0] = '\0';
     if (apParameters != (uint8_t *)0x0) {
-        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), (char const *)(apCompiledParams), *(unsigned int *)(auiOffset), (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), s208);
+        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), (char const *)(apCompiledParams), *(unsigned int *)(&auiOffset), (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), s208);
         if (!v1) {
             return false;
         }
@@ -8378,10 +8406,10 @@ void BSDFTiledLighting_ReloadShaders();
 void BSMeshCombinerComputeShader_ReloadShaders();
 
 bool Script_ReloadShaders(const ScriptParameters* parameters, const uint8_t* bytecode, ObjectReference* subject,
-    ObjectReference* source, Script* script, ScriptLocals* locals, double* result, unsigned* cursor)
+    ObjectReference* source, Script* script, ScriptLocals* locals, double* result, unsigned int& cursor)
 {
     char name[512] = {0};
-    if (!Script_ParseParameters(parameters, bytecode, cursor, subject, source, script, locals, name))
+    if (!Script_ParseParameters(parameters, bytecode, &cursor, subject, source, script, locals, name))
         return true;
     BSSystemFileStreamer_UncacheAll(true);
     if (name[0]) {
@@ -9185,7 +9213,7 @@ void BSInputEnableManager_ForceOtherEventEnabled(ControlMap* controls, uint32_t 
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
 bool Script_ForceEnablePlayerControls(const ScriptParameters* parameters, const uint8_t* bytecode, ObjectReference* subject,
-    ObjectReference* caller, Script* script, ScriptState* state, double* result, uint32_t* offset)
+    ObjectReference* caller, Script* script, ScriptState* state, double* result, unsigned int& offset)
 {
     uint32_t movement = 1;
     uint32_t activate = 1;
@@ -9199,7 +9227,7 @@ bool Script_ForceEnablePlayerControls(const ScriptParameters* parameters, const 
     uint32_t favorites = 1;
     uint32_t running = 1;
 
-    if (!Script_ParseParameters(parameters, bytecode, offset, subject, caller, script, state,
+    if (!Script_ParseParameters(parameters, bytecode, &offset, subject, caller, script, state,
         &movement, &fighting, &cameraSwitch, &looking, &sneaking, &menu,
         &activate, &journalTabs, &vats, &favorites, &running))
     {
@@ -9571,6 +9599,9 @@ bool Script_ShowQuestTargetsFunction(const SCRIPT_PARAMETER* apParameters, const
 
 // @f4 0x1405253f0
 namespace ns_Script_MoveToQuestTargetFunction {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 class HandleRefObject
 {
 public:
@@ -10355,10 +10386,10 @@ void TES_RunCellTest(GameState* state, uint32_t commandValue);
 
 bool Script_RunCellTest(const ScriptParameter* parameters, const uint8_t* bytecode,
                    ObjectReference* subject, ObjectReference* target, Script* script,
-                   ScriptLocals* locals, float* result, uint32_t* cursor)
+                   ScriptLocals* locals, float& result, unsigned int& cursor)
 {
     uint32_t commandValue = 0;
-    if (!Script_ParseParameters(parameters, bytecode, cursor, subject, target, script, locals,
+    if (!Script_ParseParameters(parameters, bytecode, &cursor, subject, target, script, locals,
                         &commandValue))
         return false;
 
@@ -10584,10 +10615,10 @@ uint8_t Script_ParseParameters(const ScriptParameter* parameters, const uint8_t*
 
 bool Script_WasteMemory(const ScriptParameter* parameters, const uint8_t* bytecode,
                    ScriptReference* callingReference, ScriptReference* containingReference,
-                   Script* script, ScriptLocals* locals, void* result, uint32_t* offset)
+                   Script* script, ScriptLocals* locals, void* result, unsigned int& offset)
 {
     float argument = 0.0f;
-    return Script_ParseParameters(parameters, bytecode, offset, callingReference,
+    return Script_ParseParameters(parameters, bytecode, &offset, callingReference,
                          containingReference, script, locals, &argument) != 0;
 }
 }   // namespace ns_Script_WasteMemory
@@ -10677,6 +10708,10 @@ bool Cmd_CloseFile_Execute(const SCRIPT_PARAMETER* parameters, const char* compi
 
 // @f4 0x140525ce0
 namespace ns_Script_SetDepthOfField {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
@@ -10700,6 +10735,10 @@ bool Script_SetDepthOfField(void* a, void* b, void* c, void* d, void* e, void* f
 
 // @f4 0x140525d70
 namespace ns_Script_SetDepthOfFieldRange {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 // src: F03 script extraction reference; target diagnostic Mesh LOD level override.
 extern bool Script_ParseParameters(void*,void*,unsigned*,void*,void*,void*,void*,...);extern __declspec(thread) unsigned char Script_m_bSystemOutput;extern unsigned char BSShaderManager_ucCurrentMeshLODLevel;extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;void ConsoleLog_PrintLine(void*,const char*,...);
 bool Script_SetDepthOfFieldRange(void* params,void* data,void* object,void* containing,void* script,void* events,double* result,unsigned* offset){float value=0;if(!Script_ParseParameters(params,data,offset,object,containing,script,events,&value))return false;BSShaderManager_ucCurrentMeshLODLevel=(unsigned char)value;if(Script_m_bSystemOutput)ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,"Mesh LOD level override set to %u",BSShaderManager_ucCurrentMeshLODLevel);return true;}
@@ -10876,6 +10915,10 @@ bool Cmd_ToggleDecalRendering_Execute(const SCRIPT_PARAMETER* parameters, const 
 
 // @f4 0x1405262e0
 namespace ns_Script_SetImageSpaceModifiersEnable {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 extern bool TESImageSpaceModifier_bEnable;
 bool Script_ParseParameters(void* a, void* b, void* c, void* d, void* e, void* f, void* g, int* state);
 
@@ -10912,6 +10955,8 @@ bool Script_ClearScreenBlood()
 
 // @f4 0x1405263a0
 namespace ns_Script_ResetDialogueFlags {
+class Script;
+class ScriptLocals;
 extern unsigned char Script_ResetDialogueFlags_MobDialogueFlagResetter_vftable[];
 
 class TESObjectREFR;
@@ -10946,8 +10991,8 @@ static inline TESObjectREFR** RefArrayEnd(BSTArrayHeapAllocator* allocator, uint
     return static_cast<TESObjectREFR**>(allocator->data) + *count;
 }
 
-bool Script_ResetDialogueFlags(SCRIPT_PARAMETER* param, const char* scriptData, TESObjectREFR* apRefObject,
-                   TESObjectREFR* apContainer, void* apScript, void* apScriptLocals, float& afReturnValue,
+bool Script_ResetDialogueFlags(const SCRIPT_PARAMETER* param, const char* scriptData, TESObjectREFR* apRefObject,
+                   TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue,
                    uint32_t& auiOffset)
 {
     {
@@ -11308,6 +11353,10 @@ bool Cmd_LoadFlashMovie_Execute(const SCRIPT_PARAMETER* parameters, const char* 
 
 // @f4 0x140526ca0
 namespace ns_Script_HideMenu {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 uint8_t Script_ParseParameters(void*, void*, void*, void*, void*, void*, void*, void*, void*);
 void* BSFixedString_ctor_char(void*, void*);
@@ -11349,6 +11398,10 @@ bool Script_HideMenu(void* apArg1, void* apArg2, void* apArg3, void* apArg4, voi
 
 // @f4 0x140526d70
 namespace ns_Script_RunConsoleBatch {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct NiBinaryStream
 {
     virtual void vf0(int);
@@ -11492,6 +11545,9 @@ bool Script_TestHandleManagerWarnAndKillSDM()
 
 // @f4 0x140527030
 namespace ns_Script_SetTreeTrunkFlexibility {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 class TESBoundObject { public: virtual ~TESBoundObject(); };
 class TESObjectTREE:public TESBoundObject {};
 class TESFileArray;
@@ -11535,6 +11591,9 @@ bool Script_SetTreeTrunkFlexibility(void* params,void* data,TESObjectREFR* objec
 
 // @f4 0x1405270e0
 namespace ns_Script_SetTreeBranchFlexibility {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 class TESBoundObject { public: virtual ~TESBoundObject(); };
 class TESObjectTREE:public TESBoundObject {};
 class TESFileArray;
@@ -11578,6 +11637,9 @@ bool Script_SetTreeBranchFlexibility(void* params,void* data,TESObjectREFR* obje
 
 // @f4 0x140527190
 namespace ns_Script_SetTreeBranchAnimationRange {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 // src: RTTI (type descriptors ??_R0?AVTESBoundObject@@@8 and ??_R0?AVTESObjectTREE@@@8)
 class TESBoundObject
 {
@@ -11825,10 +11887,10 @@ void BSTreeManager_SetTreeFlexibility(TreeManager* manager, TESObjectTREE* tree,
 
 bool Script_SetTreeLeafFlexibility(const ScriptParameters* parameters, const uint8_t* bytecode,
     ObjectReference* subject, ObjectReference* container, Script* script,
-    ScriptLocals* locals, float*, uint32_t* offset)
+    ScriptLocals* locals, float*, unsigned int& offset)
 {
     float value = 0.0f;
-    const bool parsed = Script_ParseParameters(parameters, bytecode, offset, subject, container, script, locals, &value);
+    const bool parsed = Script_ParseParameters(parameters, bytecode, &offset, subject, container, script, locals, &value);
     if (!parsed)
         return parsed;
 
@@ -11849,6 +11911,9 @@ bool Script_SetTreeLeafFlexibility(const ScriptParameters* parameters, const uin
 
 // @f4 0x140527370
 namespace ns_Script_SetTreeLeafAmplitude {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 struct Object3
 {
     uint8_t pad0[0x1c4];
@@ -12014,7 +12079,7 @@ extern char TESObjectTREE_RTTI_Type_Descriptor[];
 bool Script_ParseParameters(const void*, const char*, uint32_t&, TESObjectREFR*, TESObjectREFR*, void*, void*, ...);
 extern "C" void* __RTDynamicCast(void*, long, void*, void*, int);
 
-bool Script_SetTreeLeafAmplitude(const void* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, void* apScript, void* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
+bool Script_SetTreeLeafAmplitude(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject, TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     float fvalue = 0.0f;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &fvalue))
@@ -12243,14 +12308,14 @@ bool Script_ParseParameters(const ScriptParameter* parameters, const uint8_t* by
 
 bool Script_SetTreeWindDirection(const ScriptParameter* parameters, const uint8_t* bytecode,
     ObjectReference* subject, ObjectReference* owner, Script* script,
-    ScriptEventList* events, double*, uint32_t* opcodeOffset)
+    ScriptEventList* events, double*, unsigned int& opcodeOffset)
 {
     float maximum;
     float minimum;
     minimum = 0.0f;
     maximum = 0.0f;
 
-    const bool parsed = Script_ParseParameters(parameters, bytecode, opcodeOffset, subject,
+    const bool parsed = Script_ParseParameters(parameters, bytecode, &opcodeOffset, subject,
         owner, script, events, &minimum, &maximum);
     if (!parsed)
         return parsed;
@@ -12278,10 +12343,10 @@ void BSTreeManager_SetWindMagnitude(TreeManager* manager, float value);
 
 bool Script_SetTreeWindMagnitude(const ScriptParameter* parameters, const uint8_t* bytecode,
     ObjectReference* subject, ObjectReference* owner, Script* script,
-    ScriptEventList* events, double* result, uint32_t* opcodeOffset)
+    ScriptEventList* events, double* result, unsigned int& opcodeOffset)
 {
     float value = 0.0f;
-    const bool parsed = Script_ParseParameters(parameters, bytecode, opcodeOffset, subject,
+    const bool parsed = Script_ParseParameters(parameters, bytecode, &opcodeOffset, subject,
         owner, script, events, &value);
     if (!parsed)
         return parsed;
@@ -12293,6 +12358,10 @@ bool Script_SetTreeWindMagnitude(const ScriptParameter* parameters, const uint8_
 
 // @f4 0x140527620
 namespace ns_Script_RegisterPrefix {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 extern char str_data[];
 
 bool Script_ParseParameters(void* context, void* source, void* data, void* tag,
@@ -13142,12 +13211,12 @@ char __fastcall Script_DumpPapyrusPersistenceInfo(const SCRIPT_PARAMETER *apPara
                              TESObjectREFR *apContainer,
                              Script *apScript,
                              ScriptLocals *apScriptLocals,
-                             float *arReturnValue,
-                             unsigned int *aOffset)
+                             float& arReturnValue,
+                             unsigned int& aOffset)
 {
     char objectName[512] = { 0 };
 
-    if (Script_ParseParameters(apParameters, apCompiledParams, aOffset, apRefObject, apContainer, apScript, apScriptLocals, objectName))
+    if (Script_ParseParameters(apParameters, apCompiledParams, &aOffset, apRefObject, apContainer, apScript, apScriptLocals, objectName))
     {
         ScriptHandlePolicy *pPolicy = (ScriptHandlePolicy *)(BSTSingletonSDMBase_pinstanceS_GameVM + 0x1e0);
         unsigned __int64 handle = pPolicy->GetInvalidHandle();
@@ -14280,6 +14349,10 @@ bool Script::ForcePathFailureFunction(const SCRIPT_PARAMETER* apParameters, cons
 
 // @f4 0x14052a130
 namespace ns_Script_DumpFormListFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct Object;
 struct Object2;
 
@@ -14523,10 +14596,10 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligne
 
 bool Script_ResetInputEnableLayer(const ScriptParameter* parameters, const uint8_t* bytecode,
     ObjectReference* subject, ObjectReference* owner, Script* script,
-    ScriptEventList* events, float* result, uint32_t* offset)
+    ScriptEventList* events, float& result, unsigned int& offset)
 {
     int32_t layerId = 0;
-    if (!Script_ParseParameters(parameters, bytecode, offset, subject, owner, script, events, &layerId))
+    if (!Script_ParseParameters(parameters, bytecode, &offset, subject, owner, script, events, &layerId))
     {
         return false;
     }
@@ -15134,6 +15207,10 @@ bool Script_SpawnTemplatedObjectFunction()
 
 // @f4 0x14052a970
 namespace ns_Script_SetOutfit {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct BGSOutfit {
     char pad00[0x1a];
     uint8_t cFormType;
@@ -15168,7 +15245,7 @@ void Actor_Reset3D(ScriptOutfitActor* actor, int arg0, int arg1, bool arg2, int 
 
 // src: STRING "SetOutfit" (console command table entry, "Change the default outfit for the actor")
 bool SetOutfit_Execute(void* paramInfo, void* scriptData, ScriptOutfitActor* thisObj, void* containingObj, void* scriptObj,
-                       void* locals, float* result, uint32_t* opcodeOffset)
+                       void* locals, float& result, uint32_t* opcodeOffset)
 {
     BGSOutfit* outfit = 0;
     if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffset, thisObj, containingObj, scriptObj, locals, &outfit))
@@ -15710,12 +15787,12 @@ extern int BSGraphics_gRenderTargetManager_iNbFramePause;
 
 bool Script_DynamicResolution(const ScriptParameter* parameters, const uint8_t* bytecode,
                    TESObjectREFR* subject, TESObjectREFR* parent, Script* script,
-                   ScriptLocals* locals, double*, uint32_t* offset)
+                   ScriptLocals* locals, double*, unsigned int& offset)
 {
     char option[512], value[512], third[512], fourth[512];
     option[0] = value[0] = third[0] = fourth[0] = 0;
     if (parameters) {
-        const bool extracted = Script_ParseParameters(parameters, bytecode, offset, subject, parent,
+        const bool extracted = Script_ParseParameters(parameters, bytecode, &offset, subject, parent,
                                             script, locals, option, value, third, fourth);
         if (!extracted) return extracted;
     }
@@ -15782,9 +15859,9 @@ void ConsoleLog_PrintLine(Console* console, const char* format, ...);
 
 bool Script_SetBookViewport(const ScriptParameter* parameters, const uint8_t* bytecode,
                    ScriptReference* callingReference, ScriptReference* containingReference,
-                   Script* script, ScriptLocals* locals, void* result, uint32_t* offset)
+                   Script* script, ScriptLocals* locals, void* result, unsigned int& offset)
 {
-    if (!Script_ParseParameters(parameters, bytecode, offset, callingReference,
+    if (!Script_ParseParameters(parameters, bytecode, &offset, callingReference,
                         containingReference, script, locals, &fFPBookViewportX1,
                         &fFPBookViewportX2, &fFPBookViewportY1, &fFPBookViewportY2))
     {
@@ -15941,7 +16018,7 @@ namespace BGSCharacterMorph {
 class FacialBoneRegion;
 }
 namespace BSFaceGenUtils { void AddBoneTint(TESObjectREFR *, int); }
-bool Script_SetBoneTintRegionFunction(uint8_t *a1,char *a2,uint8_t *a3,uint8_t *a4, uint8_t *a5,uint8_t *a6,float *a7,uint32_t *a8);
+bool Script_SetBoneTintRegionFunction(uint8_t *a1,const char* a2,uint8_t *a3,uint8_t *a4, uint8_t *a5,uint8_t *a6,float& a7,unsigned int& a8);
 class ConsoleLog {
 public:
     void PrintLine(char const *, ...);
@@ -15962,7 +16039,7 @@ public:
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 extern __declspec(thread) char Script_m_bSystemOutput;
 
-bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,char *apCompiledParams,uint8_t *apRefObject,uint8_t *apContainer, uint8_t *apScript,uint8_t *apScriptLocals,float *afReturnValue,uint32_t *auiOffset)
+bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,const char* apCompiledParams,uint8_t *apRefObject,uint8_t *apContainer, uint8_t *apScript,uint8_t *apScriptLocals,float& afReturnValue,unsigned int& auiOffset)
 {
     bool v1;
     uint32_t SVar2;
@@ -15973,7 +16050,7 @@ bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,char *apCompiledPara
 
     if (apRefObject != (uint8_t *)0x0) {
         home_18 = 0x7fffffff;
-        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), (char const *)(apCompiledParams), *(unsigned int *)(auiOffset), (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), &home_18);
+        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), (char const *)(apCompiledParams), *(unsigned int *)(&auiOffset), (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), &home_18);
         if (!v1) {
             return false;
         }
@@ -16461,6 +16538,10 @@ bool Script_ShowMeshLODFunction()
 
 // @f4 0x14052c5b0
 namespace ns_Script_ForceKillSound {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 // Script::ForceKillSound — stop one sound or all sounds after parsing script parameters. // src: PDB 1.10.155
 bool Script_ParseParameters(void* apParameters, void* apCompiledParams, void* auiOffset, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, void* auSoundID);
 void* BSAudioManager_QInstance();
@@ -16489,6 +16570,9 @@ bool ForceKillSound(void* apParameters, void* apCompiledParams, void* apRefObjec
 
 // @f4 0x14052c650
 namespace ns_Script_DisableDistanceReferencesFunction {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 struct TESObjectREFR;
 struct TESObjectCELL;
 struct GridCellArray;
@@ -16600,8 +16684,8 @@ char __fastcall Script_FireAssertFunction(
     TESObjectREFR* apContainer,
     Script* apScript,
     ScriptLocals* apScriptLocals,
-    float* afReturnValue,
-    unsigned int* auiOffset)
+    float& afReturnValue,
+    unsigned int& auiOffset)
 {
     int ialsoCrash[1]; // [rsp+50h] [rbp-218h]
     char assertText[512]; // [rsp+60h] [rbp-208h]
@@ -16612,7 +16696,7 @@ char __fastcall Script_FireAssertFunction(
     if (Script_ParseParameters(
             apParameters,
             apCompiledParams,
-            auiOffset,
+            &auiOffset,
             apRefObject,
             apContainer,
             apScript,
@@ -17683,10 +17767,10 @@ void ConsoleLog_PrintLine(ScriptLog* log, const char* format, ...);
 
 bool Script_SetConsoleOutputFileFunction(const ScriptParameters* parameters, const uint8_t* bytecode,
     ObjectReference* subject, ObjectReference* container, Script* script,
-    ScriptLocals* locals, float* result, uint32_t* offset)
+    ScriptLocals* locals, float& result, unsigned int& offset)
 {
     char filename[260];
-    const bool parsed = Script_ParseParameters(parameters, bytecode, offset, subject, container,
+    const bool parsed = Script_ParseParameters(parameters, bytecode, &offset, subject, container,
         script, locals, filename);
     if (!parsed)
         return parsed;

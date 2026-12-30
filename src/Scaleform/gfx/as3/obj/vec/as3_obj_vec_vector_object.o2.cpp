@@ -10871,7 +10871,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedSet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedSet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -10885,7 +10885,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedSet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedSet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -10899,7 +10899,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedSet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedSet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -10913,7 +10913,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedSet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedSet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -10927,7 +10927,7 @@ struct Record
     unsigned char value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedSet(Record* self, void*, unsigned char value)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedSet(Record* self, void*, bool value)
 {
     self->value = value;
 }
@@ -11334,7 +11334,7 @@ namespace Scaleform
     }
 }
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_lengthSet(void* pThis, const Scaleform::GFx::AS3::Value& result, unsigned int value)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_lengthSet(void* pThis, const Scaleform::GFx::AS3::Value& result, unsigned long value)
 {
     ((Scaleform::GFx::AS3::VectorBase<Scaleform::GFx::AS3::Value>*)((char*)pThis + 0x40))->Resize(value);
 }

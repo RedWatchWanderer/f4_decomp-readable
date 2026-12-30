@@ -184,11 +184,12 @@ void GameScript_BindIngredientItemToScript_mem_Ingredient_LearnEffect_Ingredient
 
 // @f4 0x1413cf060
 namespace ns_GameScript_BindIngredientItemToScript_mem_Ingredient_LearnNextEffect_Ingredient_LearnNextEffect {
+class IngredientItem;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void IngredientItem_LearnNextIngredientEffect(void*, void*, void*);
 
-void GameScript_BindIngredientItemToScript_mem_Ingredient_LearnNextEffect_Ingredient_LearnNextEffect(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindIngredientItemToScript_mem_Ingredient_LearnNextEffect_Ingredient_LearnNextEffect(void* apArg1, void* apArg2, IngredientItem* apArg3)
 {
     IngredientItem_LearnNextIngredientEffect(apArg3, apArg2, apArg3);
 }
@@ -196,11 +197,12 @@ void GameScript_BindIngredientItemToScript_mem_Ingredient_LearnNextEffect_Ingred
 
 // @f4 0x1413cf070
 namespace ns_GameScript_BindIngredientItemToScript_mem_Ingredient_LearnAllEffects_Ingredient_LearnAllEffects {
+class IngredientItem;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void IngredientItem_LearnAllIngredientEffects(void*, void*, void*);
 
-void GameScript_BindIngredientItemToScript_mem_Ingredient_LearnAllEffects_Ingredient_LearnAllEffects(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindIngredientItemToScript_mem_Ingredient_LearnAllEffects_Ingredient_LearnAllEffects(void* apArg1, void* apArg2, IngredientItem* apArg3)
 {
     IngredientItem_LearnAllIngredientEffects(apArg3, apArg2, apArg3);
 }

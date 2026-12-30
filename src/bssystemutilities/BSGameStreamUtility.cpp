@@ -43,7 +43,7 @@ struct Object
 	unsigned int u10;
 };
 
-void BSGameStreamUtility_doInitialize(Object* apThis, unsigned char auiArg1, void*, void*, unsigned int auiArg4, unsigned int auiArg5, unsigned char auiArg6, unsigned char auiArg7)
+void BSGameStreamUtility_doInitialize(Object* apThis, bool auiArg1, void*, void*, unsigned int auiArg4, unsigned int auiArg5, bool auiArg6, bool auiArg7)
 {
 	apThis->u9 = (unsigned char)auiArg1;
 	apThis->uc = (unsigned int)auiArg4;

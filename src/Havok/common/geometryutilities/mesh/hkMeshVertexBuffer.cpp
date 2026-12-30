@@ -191,7 +191,7 @@ struct hkVertexFormat {
     int32_t m_numElements;
 };
 
-extern "C" int32_t hkVertexFormat_findElementIndex(hkVertexFormat* self, uint8_t key, uint32_t value)
+extern "C" int32_t hkVertexFormat_findElementIndex(hkVertexFormat* self, uint8_t key, int value)
 {
     int64_t count = self->m_numElements;
     int32_t index = 0;
@@ -336,7 +336,7 @@ struct LockedVertices {
     int32_t m_numBuffers;
 };
 
-extern "C" int32_t hkMeshVertexBuffer_LockedVertices_findBufferIndex(LockedVertices* self, uint8_t key, uint32_t value)
+extern "C" int32_t hkMeshVertexBuffer_LockedVertices_findBufferIndex(LockedVertices* self, uint8_t key, int value)
 {
     int64_t n = self->m_numBuffers;
     uint32_t idx = 0;

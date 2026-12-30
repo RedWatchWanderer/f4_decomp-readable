@@ -493,6 +493,7 @@ bool BGSInventoryItem::HasExtra(unsigned int auiStackID, EXTRA_DATA_TYPE aeExtra
 
 // @f4 0x1401a6fd0
 namespace ns_BGSInventoryItem_SetEquipState {
+class BGSEquipSlot;
 void* AllocateDefaultAlignedBytes(size_t size);
 
 // A reference count kept inside the object.  src: modding community (BSIntrusiveRefCounted)

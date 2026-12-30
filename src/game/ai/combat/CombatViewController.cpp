@@ -285,6 +285,7 @@ extern "C" void CombatViewController_SaveGame(CombatViewController* self, BGSSav
 
 // @f4 0x1409bbf80
 namespace ns_CombatViewController_LoadGame {
+class BGSLoadGameBuffer;
 extern "C" void CombatObjectT_LoadGame_CombatObject(void* self);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* dest, uint32_t count, uint32_t itemSize);
 extern "C" void CombatFlagsT_int_LoadGame(void* self, void* src);
@@ -298,7 +299,7 @@ struct CombatViewController {
     uint8_t unk2c[4];
 };
 
-extern "C" void CombatViewController_LoadGame(CombatViewController* self, void* src)
+extern "C" void CombatViewController_LoadGame(CombatViewController* self, BGSLoadGameBuffer* src)
 {
     CombatObjectT_LoadGame_CombatObject(self);
     self->pCombatController = nullptr;
@@ -353,7 +354,7 @@ extern unsigned char CombatViewController_vftable[];
 extern unsigned char CombatViewControllerStandard_vftable[];
 void CombatController_AddViewController(void*, void*, int);
 
-void* CombatViewControllerStandard_ctor(CombatViewControllerStandard* apArg1, void* apArg2, int apArg3)
+void* CombatViewControllerStandard_ctor(CombatViewControllerStandard* apArg1, CombatController* apArg2, int apArg3)
 {
     apArg1->m0 = NiRefObject_vftable;
     apArg1->m_uiRefCount = 0;
@@ -527,6 +528,7 @@ void CombatViewControllerGlance::Update()
 
 // @f4 0x1409bc670
 namespace ns_CombatViewControllerGlance_LoadGame {
+class BGSLoadGameBuffer;
 void CombatObjectT_LoadGame_CombatObject(void* object, void* arg);
 void BGSLoadGameBuffer_LoadDataEndian(void* arg, void* dest, uint32_t first, uint32_t second);
 void CombatFlagsT_int_LoadGame(void* dest, void* arg);
@@ -544,7 +546,7 @@ struct CombatViewControllerGlance {
     uint32_t Timer_fStartTime;
 };
 
-void CombatViewControllerGlance_LoadGame(CombatViewControllerGlance* self, void* arg) {
+void CombatViewControllerGlance_LoadGame(CombatViewControllerGlance* self, BGSLoadGameBuffer* arg) {
     const uint32_t count = 4;
     CombatObjectT_LoadGame_CombatObject(self, arg);
     self->pCombatController = 0;
@@ -607,7 +609,7 @@ void CombatController_AddViewController(void*, void*, int);
 void CombatPtr_ctor(void*, void*);
 void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath();
 
-void* CombatViewControllerPath_ctor(CombatViewControllerPath* apThis, void* apCombatController, int aePriority)
+void* CombatViewControllerPath_ctor(CombatViewControllerPath* apThis, CombatController* apCombatController, int aePriority)
 {
     StackObj20 tmp;
     apThis->m0 = NiRefObject_vftable;

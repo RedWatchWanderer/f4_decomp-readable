@@ -14,7 +14,7 @@ extern ModuleInvoke nvapi_vtbl_427;
 
 int ValidateModuleHandle(int moduleId);
 
-int NvAPI_D3D_AcquireDirectModeDisplay(int moduleId, void* argument, void* userData)
+int NvAPI_D3D_AcquireDirectModeDisplay(unsigned long moduleId, void* argument, void* userData)
 {
     struct __declspec(align(16)) CallFrame
     {

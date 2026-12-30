@@ -151,10 +151,10 @@ struct MouseMoveEvent
     uint32_t iMouseInputX;
     uint32_t iMouseInputY;
 
-    void MouseMoveEvent_Init(uint32_t id, uint32_t first, uint32_t second);
+    void MouseMoveEvent_Init(int id, int first, int second);
 };
 
-void MouseMoveEvent::MouseMoveEvent_Init(uint32_t id, uint32_t first, uint32_t second)
+void MouseMoveEvent::MouseMoveEvent_Init(int id, int first, int second)
 {
     eDevice = 1;
     _DeviceID = id;
@@ -250,12 +250,12 @@ struct ThumbstickEvent
     uint32_t ePrevDir;     // 0x40
     uint32_t eCurrDir;  // 0x44
 
-    void ThumbstickEvent_Init(uint32_t eventID, uint32_t eventTarget, float eventStart, float eventDuration,
+    void ThumbstickEvent_Init(int eventID, uint32_t eventTarget, float eventStart, float eventDuration,
                        uint32_t eventFlags, uint32_t eventPriority);
 };
 
 // Sets the event up as a type 2 event with the given timing and an empty name.
-void ThumbstickEvent::ThumbstickEvent_Init(uint32_t eventID, uint32_t eventTarget, float eventStart, float eventDuration,
+void ThumbstickEvent::ThumbstickEvent_Init(int eventID, uint32_t eventTarget, float eventStart, float eventDuration,
                                uint32_t eventFlags, uint32_t eventPriority)
 {
     eDevice = 2;
@@ -330,11 +330,11 @@ struct BSInputEventReceiver
     uint32_t uiCurrInputTimeCount;
 };
 
-void BSInputEventQueue_RestartTimeCount(BSInputEventQueue* self, BSInputEventReceiver* output)
+void BSInputEventQueue_RestartTimeCount(BSInputEventQueue* self, BSInputEventReceiver& output)
 {
     ScopedReadLock lock((void*)&self->InputLock);
 
-    output->uiCurrInputTimeCount = self->uiEventTimeCounter;
+    output.uiCurrInputTimeCount = self->uiEventTimeCounter;
 }
 }   // namespace ns_BSInputEventQueue_RestartTimeCount
 
@@ -345,9 +345,9 @@ struct BSInputEventQueue {
     void* vt; char pool[8];
     Cmd* BSInputEventQueue_GetCachedEvent_ButtonEvent(unsigned int, void*, unsigned char);
     void BSInputEventQueue_PushOntoInputQueue(Cmd*);
-    void BSInputEventQueue_AddButtonEvent(unsigned int a, unsigned int b, unsigned int c, float d, float e);
+    void BSInputEventQueue_AddButtonEvent(unsigned int a, int b, int c, float d, float e);
 };
-void BSInputEventQueue::BSInputEventQueue_AddButtonEvent(unsigned int a, unsigned int b, unsigned int c, float d, float e) {
+void BSInputEventQueue::BSInputEventQueue_AddButtonEvent(unsigned int a, int b, int c, float d, float e) {
     Cmd* cmd = BSInputEventQueue_GetCachedEvent_ButtonEvent(0, pool, 0x1e);
     if (cmd) {
         cmd->ButtonEvent_Init(a, b, c, d, e);
@@ -388,11 +388,12 @@ extern "C" void BSInputEventQueue_AddCharEvent(BSInputEventQueue* self, uint32_t
 
 // @f4 0x141b2d4e0
 namespace ns_BSInputEventQueue_AddMouseMoveEvent {
+class BSInputEventQueue;
 extern "C" void* BSInputEventQueue_GetCachedEvent_MouseMoveEvent(void* self, uint32_t a2, void* a3, uint8_t a4);
 extern "C" void MouseMoveEvent_Init(void* self, uint32_t a2, uint32_t a3, uint32_t a4);
 extern "C" void BSInputEventQueue_PushOntoInputQueue(void* self, void* a2);
 
-extern "C" void BSInputEventQueue_AddMouseMoveEvent(void* self, uint32_t aDeviceID, uint32_t aiInputX, uint32_t aiInputY)
+extern "C" void BSInputEventQueue_AddMouseMoveEvent(BSInputEventQueue* self, int aDeviceID, int aiInputX, int aiInputY)
 {
     void* result = BSInputEventQueue_GetCachedEvent_MouseMoveEvent(self, 1, (uint8_t*)self + 0xa58, 3);
     if (result != nullptr) {
@@ -578,14 +579,14 @@ struct BSInputEventQueue {
     InputEvent* pQueueTail;
     uint32_t uiCount;
 
-    void* BSInputEventQueue_GetQueueHead(uint32_t& arTimeCount);
+    InputEvent* BSInputEventQueue_GetQueueHead(uint32_t& arTimeCount);
 };
 
 static inline bool ShouldAdvance(InputEvent* cur, uint32_t* time) {
     return cur != 0 && cur->uiCount < *time;
 }
 
-void* BSInputEventQueue::BSInputEventQueue_GetQueueHead(uint32_t& arTimeCount) {
+InputEvent* BSInputEventQueue::BSInputEventQueue_GetQueueHead(uint32_t& arTimeCount) {
     ReadGuard guard(&lock);
 
     InputEvent* cur = pQueueHead;

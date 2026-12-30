@@ -154,11 +154,11 @@ struct FleePackage
     uint32_t hRefFleeTo;         // F4
     bool bEvaluatePoint;           // F8
 
-    bool FleePackage_FindTeleportDoor(TESObjectREFR* ref, void* context);
+    bool FleePackage_FindTeleportDoor(TESObjectREFR* ref, TESObjectREFR* context);
 };
 
 // Searches around the reference for the best candidate and stores its handle; returns whether one was found.
-bool FleePackage::FleePackage_FindTeleportDoor(TESObjectREFR* ref, void* context)
+bool FleePackage::FleePackage_FindTeleportDoor(TESObjectREFR* ref, TESObjectREFR* context)
 {
     if (!bEvaluatePoint)
         return false;

@@ -64,14 +64,14 @@ struct hkbStateMachine {
     int m_states_m_size;
 };
 
-void hkbStateMachine_collectBindables(hkbStateMachine* container, hkbBindableCollector* visitor)
+void hkbStateMachine_collectBindables(hkbStateMachine* container, hkbBindableCollector& visitor)
 {
-    visitor->vtable->accept(visitor, container);
+    visitor.vtable->accept(&visitor, container);
 
     int count = container->m_states_m_size;
     for (int i = 0; i < count; ++i) {
         StateInfo* child = container->m_states_m_data[i];
-        child->accept(visitor);
+        child->accept(&visitor);
     }
 }
 }   // namespace ns_hkbStateMachine_collectBindables
@@ -1323,13 +1323,14 @@ hkbStateMachine::TransitionInfoArray::TransitionInfoArray(hkFinishLoadedObjectFl
 
 // @f4 0x14189a9e0
 namespace ns_hkbStateMachine_StateInfo_setGenerator {
+class hkbGenerator;
 struct StateInfo;
 
 struct StateInfo
 {
     uint8_t pad0[0x58];
     void* m58; // +0x58
-    void setGenerator(void* apArg2);
+    void setGenerator(hkbGenerator* apArg2);
 };
 
 struct HkReferencedObject
@@ -1375,7 +1376,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void StateInfo::setGenerator(void* apArg2)
+void StateInfo::setGenerator(hkbGenerator* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -4518,7 +4519,7 @@ struct hkbStateMachine {
 
 void hkbStateMachine_removeTransitionsToState_TransitionInfoArray(uint32_t mode, void* target);
 
-void hkbStateMachine_removeTransitionsToState(hkbStateMachine* owner, uint32_t mode)
+void hkbStateMachine_removeTransitionsToState(hkbStateMachine* owner, int mode)
 {
     for (int32_t i = 0; i < owner->m_states_m_size; ++i) {
         StateInfo* entry = owner->m_states_m_data[i];

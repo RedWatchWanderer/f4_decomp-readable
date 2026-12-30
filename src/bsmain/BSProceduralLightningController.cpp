@@ -475,18 +475,18 @@ void NiTimeController_SaveBinary(BSProceduralLightningController* thisPtr, NiStr
 void BSProceduralGeometry_Lightning_GenerationParams_SaveBinary(GenerationParams* params, NiStream* arStream);
 void BSProceduralGeometry_Lightning_ProcessParams_SaveBinary(ProcessParams* params, NiStream* arStream);
 
-void BSProceduralLightningController_SaveBinary(BSProceduralLightningController* thisPtr, NiStream* arStream) // BSProceduralLightningController::SaveBinary  src: PDB 1.10.155
+void BSProceduralLightningController_SaveBinary(BSProceduralLightningController* thisPtr, NiStream& arStream) // BSProceduralLightningController::SaveBinary  src: PDB 1.10.155
 {
-    NiTimeController_SaveBinary(thisPtr, arStream);
+    NiTimeController_SaveBinary(thisPtr, &arStream);
     NiPointer_NiInterpolator* InterpolatorA = thisPtr->InterpolatorA;
     for (__int64 i = 9; i != 0; --i)
     {
-        arStream->m_vtable->SaveLinkID(arStream, InterpolatorA->m_pObject);
+        arStream.m_vtable->SaveLinkID(&arStream, InterpolatorA->m_pObject);
         ++InterpolatorA;
     }
-    BSProceduralGeometry_Lightning_GenerationParams_SaveBinary(&thisPtr->GenParams, arStream);
-    BSProceduralGeometry_Lightning_ProcessParams_SaveBinary(&thisPtr->ProcParams, arStream);
-    arStream->m_vtable->SaveLinkID(arStream, thisPtr->spShaderProperty.m_pObject);
+    BSProceduralGeometry_Lightning_GenerationParams_SaveBinary(&thisPtr->GenParams, &arStream);
+    BSProceduralGeometry_Lightning_ProcessParams_SaveBinary(&thisPtr->ProcParams, &arStream);
+    arStream.m_vtable->SaveLinkID(&arStream, thisPtr->spShaderProperty.m_pObject);
 }
 }   // namespace ns_BSProceduralLightningController_SaveBinary
 
@@ -673,7 +673,7 @@ public:
 	virtual unsigned __int64 V4();
 };
 
-unsigned char BSProceduralLightningController_TargetIsRequiredType(BSProceduralLightningController* apThis)
+unsigned char BSProceduralLightningController_TargetIsRequiredType(const BSProceduralLightningController* apThis)
 {
 	NiObjectNET* p382 = apThis->m_pkTarget;
 	if (p382)
@@ -874,6 +874,7 @@ void BSProceduralLightningController_SynchronizePoseInterpolator(BSProceduralLig
 
 // @f4 0x141cf5f50
 namespace ns_BSProceduralLightningController_CreateBlendInterpolator {
+class BSProceduralLightningController;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -884,7 +885,7 @@ void* AllocateDefaultAlignedBytes(size_t size);
 void* NiBlendFloatInterpolator_ctor_bool(void* memory, uint8_t flag, float value, uint8_t flag2);
 void* NiBlendBoolInterpolator_ctor_bool(void* memory, uint8_t flag, float value, uint8_t flag2);
 
-void* BSProceduralLightningController_CreateBlendInterpolator(void* context, uint16_t type, uint8_t flag, void* unused, float value, uint8_t flag2)
+void* BSProceduralLightningController_CreateBlendInterpolator(const BSProceduralLightningController* context, uint16_t type, bool flag, void* unused, float value, uint8_t flag2)
 {
     int kind = type;
     if (kind >= 0) {
@@ -2317,7 +2318,7 @@ class BSProceduralLightningController;
 // src: modding community (NiInterpController::InterpolatorIsCorrectType(interpolator, index), slot 62, overridden by
 // BSProceduralLightningController) and RTTI. Targets 0 and 1 take one exact interpolator class, 2 to 8 any float
 // interpolator.
-bool InterpolatorIsCorrectType(BSProceduralLightningController* controller, NiInterpolator* interpolator, unsigned short index)
+bool InterpolatorIsCorrectType(const BSProceduralLightningController* controller, NiInterpolator* interpolator, unsigned short index)
 {
     switch (index) {
     case 0:

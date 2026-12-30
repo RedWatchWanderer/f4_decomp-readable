@@ -7,6 +7,8 @@
 #include "types/NiAllocator.h"
 #include "types/NiMemManager.h"
 
+class NiMemManager;
+class NiInitOptions;
 // @f4 0x141b3f3e0
 // Does nothing (an empty override or callback).
 void NiMemManager_SDMShutdown()
@@ -25,7 +27,7 @@ bool NiMemManager_VerifyAddress(const void* pvMemory)  // NiMemManager::VerifyAd
 }
 
 // @f4 0x141b3f410
-void *NiMemManager_ctor(void *object) {
+void *NiMemManager_ctor(NiMemManager* object) {
   *reinterpret_cast<uint64_t *>(object) = 0;
   return object;
 }

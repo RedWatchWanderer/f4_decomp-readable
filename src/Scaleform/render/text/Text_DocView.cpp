@@ -951,7 +951,7 @@ struct GlyphInserter
 };
 
 
-GlyphInserter* Scaleform_Render_Text_LineBuffer_GlyphInserter_ctor_GlyphEntry(GlyphInserter* apArg1, void* apArg2, int apArg3, void* apArg4)
+GlyphInserter* Scaleform_Render_Text_LineBuffer_GlyphInserter_ctor_GlyphEntry(GlyphInserter* apArg1, void* apArg2, unsigned int apArg3, void* apArg4)
 {
     apArg1->m0 = apArg2;
     apArg1->m8 = apArg4;
@@ -1014,7 +1014,7 @@ struct GlyphIterator
 };
 
 void Scaleform_Render_Text_LineBuffer_GlyphIterator_UpdateDesc(GlyphIterator*, void*, int, void*) throw();
-GlyphIterator* Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Text_DocView(GlyphIterator* apArg1, void* apArg2, int32_t apArg3, void* apArg4)
+GlyphIterator* Scaleform_Render_Text_LineBuffer_GlyphIterator_ctor_Text_DocView(GlyphIterator* apArg1, void* apArg2, unsigned int apArg3, void* apArg4)
 {
     apArg1->m30 = -1;
     (&apArg1->m40)[0] = -1;

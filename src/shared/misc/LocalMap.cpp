@@ -2389,10 +2389,10 @@ struct BSDistantObjectInstanceRenderer
     uint64_t unk60;
     uint64_t unk68;
     uint8_t bEnabled;
-    void Enable(uint8_t value);
+    void Enable(bool value);
 };
 
-void BSDistantObjectInstanceRenderer::Enable(uint8_t value)
+void BSDistantObjectInstanceRenderer::Enable(bool value)
 {
     bEnabled = value;
 }
@@ -2504,6 +2504,7 @@ uint8_t ShadowSceneNode::GetDisableLightUpdate() const
 
 // @f4 0x1401e0660
 namespace ns_ImageSpaceManager_GetEffect {
+class ImageSpaceEffect;
 // ImageSpaceManager_GetEffect: returns entry a_index of the pointer array whose data is at +0x18.
 // src: reasoned (name unknown)
 struct ImageSpaceManager {
@@ -3081,10 +3082,10 @@ namespace ns_NiCullingProcess_SetCameraRelatedUpdates {
 struct NiCullingProcess {
     char m_pad[0x11c];
     unsigned char m_bCameraRelatedUpdates;
-    void SetCameraRelatedUpdates(unsigned char v);
+    void SetCameraRelatedUpdates(bool v);
 };
 
-void NiCullingProcess::SetCameraRelatedUpdates(unsigned char v) { m_bCameraRelatedUpdates = v; }
+void NiCullingProcess::SetCameraRelatedUpdates(bool v) { m_bCameraRelatedUpdates = v; }
 }   // namespace ns_NiCullingProcess_SetCameraRelatedUpdates
 
 // @f4 0x1401e0e60
@@ -3103,7 +3104,7 @@ namespace ns_BSShaderManager_SetCurrentSceneGraph {
 extern "C" char BSShaderManager_St_cSceneGraph;
 
 // src: reasoned - stores a byte into a global
-void BSShaderManager_SetCurrentSceneGraph(char value)
+void BSShaderManager_SetCurrentSceneGraph(unsigned char value)
 {
     BSShaderManager_St_cSceneGraph = value;
 }
@@ -3121,10 +3122,10 @@ namespace ns_ShadowSceneNode_SetDisableLightUpdate {
 struct ShadowSceneNode {
     char m_pad[0x225];
     unsigned char bDisableLightUpdate;
-    void SetDisableLightUpdate(unsigned char v);
+    void SetDisableLightUpdate(bool v);
 };
 
-void ShadowSceneNode::SetDisableLightUpdate(unsigned char v) { bDisableLightUpdate = v; }
+void ShadowSceneNode::SetDisableLightUpdate(bool v) { bDisableLightUpdate = v; }
 }   // namespace ns_ShadowSceneNode_SetDisableLightUpdate
 
 // @f4 0x1401e0ea0
@@ -3132,10 +3133,10 @@ namespace ns_ImageSpaceEffect_SetDynamicResolution {
 struct ImageSpaceEffect {
     char m_pad[0xa8];
     unsigned char bUseDynamicResolution;
-    void SetDynamicResolution(unsigned char v);
+    void SetDynamicResolution(bool v);
 };
 
-void ImageSpaceEffect::SetDynamicResolution(unsigned char v) { bUseDynamicResolution = v; }
+void ImageSpaceEffect::SetDynamicResolution(bool v) { bUseDynamicResolution = v; }
 }   // namespace ns_ImageSpaceEffect_SetDynamicResolution
 
 // @f4 0x1401e0eb0
@@ -3160,7 +3161,7 @@ struct BuildOverlayFunctor
 	unsigned int maxExtent_x;
 	unsigned int maxExtent_y;
 	unsigned int maxExtent_z;
-    void SetExtents(NiPoint3* apArg1, Arg2* apArg2);
+    void SetExtents(const NiPoint3& apArg1, Arg2* apArg2);
 };
 
 struct Arg2
@@ -3170,11 +3171,11 @@ struct Arg2
 	unsigned int u8;
 };
 
-void BuildOverlayFunctor::SetExtents(NiPoint3* apArg1, Arg2* apArg2)
+void BuildOverlayFunctor::SetExtents(const NiPoint3& apArg1, Arg2* apArg2)
 {
-	minExtent_x = apArg1->x;
-	minExtent_y = apArg1->y;
-	minExtent_z = apArg1->z;
+	minExtent_x = apArg1.x;
+	minExtent_y = apArg1.y;
+	minExtent_z = apArg1.z;
 	maxExtent_x = apArg2->u0;
 	maxExtent_y = apArg2->u4;
 	unsigned int v0 = apArg2->u8;
@@ -3377,7 +3378,7 @@ extern uint8_t BSFadeNode_bFadeEnabled;
 extern uint8_t BSFadeNode_bDrawFadingEnabled;
 extern uint32_t BSFadeNode_iFadeEnableCounter;
 
-void BSFadeNode_SetFadeEnabled(uint8_t value)
+void BSFadeNode_SetFadeEnabled(bool value)
 {
     BSFadeNode_bFadeEnabled = value;
     BSFadeNode_bDrawFadingEnabled = value;
@@ -3482,15 +3483,15 @@ struct BSShaderAccumulator
 	unsigned int kSilhouetteColor_g;
 	unsigned int kSilhouetteColor_b;
 	unsigned int kSilhouetteColor_a;
-    void SetSilhouetteColor(NiColorA* apArg1);
+    void SetSilhouetteColor(const NiColorA& apArg1);
 };
 
-void BSShaderAccumulator::SetSilhouetteColor(NiColorA* apArg1)
+void BSShaderAccumulator::SetSilhouetteColor(const NiColorA& apArg1)
 {
-	kSilhouetteColor_r = apArg1->r;
-	kSilhouetteColor_g = apArg1->g;
-	kSilhouetteColor_b = apArg1->b;
-	unsigned int v0 = apArg1->a;
+	kSilhouetteColor_r = apArg1.r;
+	kSilhouetteColor_g = apArg1.g;
+	kSilhouetteColor_b = apArg1.b;
+	unsigned int v0 = apArg1.a;
 	kSilhouetteColor_a = v0;
 }
 }   // namespace ns_BSShaderAccumulator_SetSilhouetteColor
@@ -3510,10 +3511,10 @@ struct RendererShadowState
 {
     uint8_t unknown000[0x14];
     uint32_t uiPSTextureDirty;
-    void SetTextureDirty(uint32_t bit);
+    void SetTextureDirty(int bit);
 };
 
-void RendererShadowState::SetTextureDirty(uint32_t bit)
+void RendererShadowState::SetTextureDirty(int bit)
 {
     uiPSTextureDirty |= 1u << bit;
 }
@@ -3545,10 +3546,10 @@ namespace ns_BSShaderAccumulator_SetZPrePass {
 struct BSShaderAccumulator {
     char m_pad[0xb1];
     unsigned char bZPrePass;
-    void SetZPrePass(unsigned char v);
+    void SetZPrePass(bool v);
 };
 
-void BSShaderAccumulator::SetZPrePass(unsigned char v) { bZPrePass = v; }
+void BSShaderAccumulator::SetZPrePass(bool v) { bZPrePass = v; }
 }   // namespace ns_BSShaderAccumulator_SetZPrePass
 
 // @f4 0x1401e1020

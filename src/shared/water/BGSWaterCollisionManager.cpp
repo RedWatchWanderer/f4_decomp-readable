@@ -643,12 +643,12 @@ struct Entry {
 void BGSWaterCollisionManager_BGSWaterUpdateI_Add(void* self, uint32_t value, uint64_t ptr);
 void BGSWaterCollisionManager_BGSWaterUpdateI_Remove(void* self, uint32_t value, uint64_t ptr);
 
-void BGSWaterCollisionManager_BGSWaterUpdateI_onTriggerEvent(void* self, hknpEventHandlerInput* data, Entry* entry)
+void BGSWaterCollisionManager_BGSWaterUpdateI_onTriggerEvent(void* self, const hknpEventHandlerInput& data, Entry* entry)
 {
     if (entry->mode == 0) {
-        BGSWaterCollisionManager_BGSWaterUpdateI_Add(self, entry->values[1 - data->m_bodiesAreReversed], data->m_world);
+        BGSWaterCollisionManager_BGSWaterUpdateI_Add(self, entry->values[1 - data.m_bodiesAreReversed], data.m_world);
     } else if (entry->mode == 1) {
-        BGSWaterCollisionManager_BGSWaterUpdateI_Remove(self, entry->values[1 - data->m_bodiesAreReversed], data->m_world);
+        BGSWaterCollisionManager_BGSWaterUpdateI_Remove(self, entry->values[1 - data.m_bodiesAreReversed], data.m_world);
     }
 }
 }   // namespace ns_BGSWaterCollisionManager_BGSWaterUpdateI_onTriggerEvent
@@ -665,7 +665,7 @@ struct Node {
     Node* next;
 };
 
-extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_SetAllEnabled(uint8_t flag)
+extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_SetAllEnabled(bool flag)
 {
     Node* node = static_cast<Node*>(BGSWaterCollisionManager_BGSWaterUpdateI_pHead);
     if (node != nullptr) {
@@ -3441,6 +3441,7 @@ hknpMotionPropertiesLibrary_getEntry_Entry* hknpMotionPropertiesLibrary_getEntry
 
 // @f4 0x1407db280
 namespace ns_hknpWorld_getGravity {
+class hknpWorld;
 extern "C" void hknpThreadSafetyCheck_acquireReadAccess(void* self);
 extern "C" void hknpThreadSafetyCheck_releaseReadAccess(void* self);
 
@@ -3477,10 +3478,10 @@ struct hknpWorld
     char pad5d8[0x690 - 0x5d8];
     hknpThreadSafetyCheck m_threadSafetyCheck;              // 0x690
 
-    void* hknpWorld_getMotionPropertiesLibrary();
+    const hknpMotionPropertiesLibrary* hknpWorld_getMotionPropertiesLibrary();
 };
 
-void* hknpWorld::hknpWorld_getMotionPropertiesLibrary()
+const hknpMotionPropertiesLibrary* hknpWorld::hknpWorld_getMotionPropertiesLibrary()
 {
     AutoLock guard(&m_threadSafetyCheck);
     return m_motionPropertiesLibrary;

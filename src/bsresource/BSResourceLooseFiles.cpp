@@ -28,7 +28,7 @@ extern "C" void BSSystemFileStreamer_Signal();
 
 // Sets the thread's marker and clears the pending work when it changes.
 // Returns the previous marker.  src: reasoned name
-uint8_t BSResource_EnableSignalOnPrefetch(uint8_t value)
+uint8_t BSResource_EnableSignalOnPrefetch(bool value)
 {
     uint8_t previous = BSResource_bEnableSignalOnPrefetch;
 
@@ -1025,12 +1025,12 @@ struct LooseFileAsyncChild
     uint8_t readerState[0x88];
     LooseFileAsyncStream* handle;
 
-    uint32_t BSResource_LooseFileAsyncChild_DoTruncate(int64_t distance);
+    uint32_t BSResource_LooseFileAsyncChild_DoTruncate(unsigned __int64 distance);
 };
 
 uint32_t BSSystemFile_DoTruncate(BSSystemFile* stream, int64_t distance);
 
-uint32_t LooseFileAsyncChild::BSResource_LooseFileAsyncChild_DoTruncate(int64_t distance)
+uint32_t LooseFileAsyncChild::BSResource_LooseFileAsyncChild_DoTruncate(unsigned __int64 distance)
 {
     LooseFileAsyncStream* current = handle;
     uint32_t status = BSSystemFile_DoTruncate(&current->stream, distance);
@@ -2535,13 +2535,13 @@ struct LooseFileStream {
     uint8_t unk00[0x18];
     BSFixedString first;
     BSFixedString second;
-    bool DoGetName(BSFixedString* result);
+    bool DoGetName(BSFixedString& result);
 };
 void* BSFixedString_QString(OwnerState*);
 extern "C" int (*imp_strcpy_s)(char* dest, size_t size, const char* src);
 extern "C" int (*imp_strcat_s)(char* dest, size_t size, const char* src);
 
-bool LooseFileStream::DoGetName(BSFixedString* result)
+bool LooseFileStream::DoGetName(BSFixedString& result)
 {
     if ((BSFixedString_QString(reinterpret_cast<OwnerState*>(&first))) == 0 ||
         (BSFixedString_QString(reinterpret_cast<OwnerState*>(&second))) == 0)
@@ -2550,7 +2550,7 @@ bool LooseFileStream::DoGetName(BSFixedString* result)
     char buffer[0x104];
     imp_strcpy_s(buffer, sizeof(buffer), reinterpret_cast<const char*>(BSFixedString_QString(reinterpret_cast<OwnerState*>(&first))));
     imp_strcat_s(buffer, sizeof(buffer), reinterpret_cast<const char*>(BSFixedString_QString(reinterpret_cast<OwnerState*>(&second))));
-    result->BSFixedString_operator_shl(buffer);
+    result.BSFixedString_operator_shl(buffer);
     return true;
 }
 }   // namespace ns_BSResource_LooseFileStream_DoGetName
@@ -3386,18 +3386,18 @@ struct LooseFileStream
     uint8_t pad2c[0x24];
     uint64_t uiFilePos;
     void* pBuffer;
-    uint32_t DoWrite(const void* apBuffer, uint64_t auiBytes, uint64_t* auiWrite);
+    uint32_t DoWrite(const void* apBuffer, uint64_t auiBytes, unsigned __int64& auiWrite);
 };
 
 extern "C" uint32_t __cdecl BSSystemFile_DoWrite(uint32_t* status);
 extern "C" uint32_t __cdecl BSResource_StreamBuffer_BSResource_LooseFileSBTraits_WriteAt(void* writer, const void* buffer, uint64_t bytes, uint64_t count, uint64_t* written);
 
-uint32_t LooseFileStream::DoWrite(const void* apBuffer, uint64_t auiBytes, uint64_t* auiWrite)
+uint32_t LooseFileStream::DoWrite(const void* apBuffer, uint64_t auiBytes, unsigned __int64& auiWrite)
 {
     uint32_t result;
     if (pBuffer != 0)
     {
-        result = BSResource_StreamBuffer_BSResource_LooseFileSBTraits_WriteAt(pBuffer, apBuffer, uiFilePos, auiBytes, auiWrite);
+        result = BSResource_StreamBuffer_BSResource_LooseFileSBTraits_WriteAt(pBuffer, apBuffer, uiFilePos, auiBytes, &auiWrite);
     }
     else
     {
@@ -3424,7 +3424,7 @@ uint32_t LooseFileStream::DoWrite(const void* apBuffer, uint64_t auiBytes, uint6
             break;
         }
     }
-    uiFilePos += *auiWrite;
+    uiFilePos += auiWrite;
     uint64_t currentOffset = uiFilePos;
     uint32_t limit = uiTotalSize;
     if (currentOffset <= limit)
@@ -3897,11 +3897,11 @@ struct BSSystemFile
 
 uint32_t BSSystemFile_DoSeek(BSSystemFile* object, void* source, uint32_t flag, void* context);
 
-uint32_t BSResource_LooseFileSBTraits_MovePosition(BSSystemFile* object, void* source, void* context)
+uint32_t BSResource_LooseFileSBTraits_MovePosition(BSSystemFile& object, void* source, void* context)
 {
-    uint32_t result = BSSystemFile_DoSeek(object, source, 1, context);
-    object->uiFlags &= 0x80000000;
-    object->uiFlags |= result;
+    uint32_t result = BSSystemFile_DoSeek(&object, source, 1, context);
+    object.uiFlags &= 0x80000000;
+    object.uiFlags |= result;
     switch (result)
     {
     case 0:

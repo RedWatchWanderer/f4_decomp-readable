@@ -31,6 +31,7 @@
 
 // @f4 0x140f42a90
 namespace ns_PlayerControls_QAllowChangePOV {
+class PlayerControls;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 extern void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
@@ -199,7 +200,7 @@ struct EntryRef
     Entry* ptr;
 };
 
-bool PlayerControls_QAllowChangePOV(void* self)
+bool PlayerControls_QAllowChangePOV(const PlayerControls* self)
 {
     EntryRef entry;
     uint8_t flag = 0;

@@ -16,6 +16,8 @@
 
 // @f4 0x141eef6c0
 namespace ns_hkbModifierGenerator_ctor_hkbModifier {
+class hkbGenerator;
+class hkbModifier;
 struct hkbModifierGenerator;
 
 struct hkbModifierGenerator
@@ -52,7 +54,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkbModifierGenerator_ctor_hkbModifier(hkbModifierGenerator* apArg1, void* apArg2, void* apArg3)
+void* hkbModifierGenerator_ctor_hkbModifier(hkbModifierGenerator* apArg1, hkbModifier* apArg2, hkbGenerator* apArg3)
 {
     hkbNode_ctor_hkbNodeType(apArg1, 6);
     apArg1->m0 = hkbGenerator_vftable;

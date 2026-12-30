@@ -156,6 +156,7 @@ void* BSFaceGenMorphDataHead_dtor(BSFaceGenMorphDataHead* apThis)
 
 // @f4 0x140683be0
 namespace ns_BSFaceGenMorphDataHead_ApplyDynamicMorph {
+class BSTriShape;
 // A 16-byte scratch handle the lookup fills in; its destructor drops the reference it holds.
 struct BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch
 {
@@ -184,7 +185,7 @@ void BSFaceGenMorph_ApplyMorphs(int count, BSFaceGenMorphDataHead_ApplyDynamicMo
 inline BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch::BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch() { CompactingStore_Accessor_ctor(this); }
 inline BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch::~BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch() { CompactingStore_Accessor_dtor(this); }
 
-bool BSFaceGenMorphDataHead_ApplyDynamicMorph(BSFaceGenMorphDataHead_ApplyDynamicMorph_MorphOwner* owner, const void* name, void* target, float value, bool absolute)
+bool BSFaceGenMorphDataHead_ApplyDynamicMorph(BSFaceGenMorphDataHead_ApplyDynamicMorph_MorphOwner* owner, const void* name, BSTriShape* target, float value, bool absolute)
 {
     bool applied = false;
     BSFaceGenMorphDataHead_ApplyDynamicMorph_LookupScratch scratch;
@@ -477,7 +478,7 @@ struct BSFaceGenMorphDataHead {
 };
 
 // Finds the listed model whose key equals key; indices below 0xb0 are primary, 0xb0 to 0xfe secondary.
-BSFixedString* BSFaceGenMorphDataHead_GetDynamicMorph(BSFaceGenMorphDataHead* list, ModelOwner* owner, const BSFixedString* key) {
+BSFixedString* BSFaceGenMorphDataHead_GetDynamicMorph(const BSFaceGenMorphDataHead* list, ModelOwner* owner, const BSFixedString* key) {
     for (uint32_t i = 0; i < list->DynamicMorphA_iSize; ++i) {
         const uint8_t* bytes = (list->flags & 0x80000000) ? list->localBytes : list->DynamicMorphA_ExtendedBuffer_Core_Buffer;
         uint32_t index = bytes[i];
@@ -594,12 +595,13 @@ void BSFaceGenBaseMorphExtraData::AllocateBaseVerts()
 
 // @f4 0x140684280
 namespace ns_BSFaceGenBaseMorphExtraData_FreeBaseVerts {
+class BSFaceGenBaseMorphExtraData;
 extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
 extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-extern "C" void BSFaceGenBaseMorphExtraData_FreeBaseVerts(void* self)
+extern "C" void BSFaceGenBaseMorphExtraData_FreeBaseVerts(BSFaceGenBaseMorphExtraData* self)
 {
     void* ptr = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x18);
     if (ptr != nullptr) {

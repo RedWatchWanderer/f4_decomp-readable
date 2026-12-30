@@ -917,7 +917,7 @@ namespace ns_hkbRagdollDriver_scaleTransf {
 extern const float hkbRagdollDriver_m_fAnimationToPhysicsScaleS;
 extern const float hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
 
-void hkbRagdollDriver_scaleTransf(uint8_t enabled, __m128* source, __m128* destination)
+void hkbRagdollDriver_scaleTransf(bool enabled, __m128* source, __m128* destination)
 {
     float scale = enabled != 0 ? hkbRagdollDriver_m_fAnimationToPhysicsScaleS : hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
     destination[0] = source[0];

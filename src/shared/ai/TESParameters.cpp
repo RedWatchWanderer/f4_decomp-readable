@@ -517,9 +517,9 @@ struct FUNCTION_DATA
 
 // Tests whether the index maps to an allowed value.
 // src: reasoned name
-bool TESParameters_GetParamIsReference(FUNCTION_DATA* self, unsigned int aiParam)
+bool TESParameters_GetParamIsReference(const FUNCTION_DATA& self, unsigned int aiParam)
 {
-    unsigned long long i = (unsigned long long)self->iFunction * 10;
+    unsigned long long i = (unsigned long long)self.iFunction * 10;
     char* base = scriptFunctions_2;
     if (aiParam < *(unsigned short*)(base + i * 8 + 0x22))
     {
@@ -588,9 +588,9 @@ struct FUNCTION_DATA
 
 extern "C" TableEntry scriptFunctions_2[];
 
-bool TESParameters_GetParamIsVMScriptVariable(FUNCTION_DATA* self, uint32_t idx)
+bool TESParameters_GetParamIsVMScriptVariable(const FUNCTION_DATA& self, uint32_t idx)
 {
-    uint32_t n = self->iFunction;
+    uint32_t n = self.iFunction;
     if (idx < scriptFunctions_2[n].m_uCount)
     {
         Item* p = scriptFunctions_2[n].m_pItems;
@@ -756,14 +756,14 @@ void BSFixedString_dtor(ConditionString* string);                             //
 // Sets one parameter of a condition. Functions with more than two parameters pack the first two as 16-bit halves
 // and keep the third whole. Otherwise a string parameter keeps its own heap string (made, reassigned or freed when
 // the text is empty), and any other parameter is stored as given.
-void TESParameters_SetParameter(FUNCTION_DATA* condition, uint32_t index, void* value)
+void TESParameters_SetParameter(FUNCTION_DATA& condition, uint32_t index, void* value)
 {
-    const uint16_t function = condition->iFunction;
+    const uint16_t function = condition.iFunction;
     if (scriptFunctions_2[function].paramCount <= 2) {
         if (index < scriptFunctions_2[function].paramCount) {
             const uint32_t type = scriptFunctions_2[function].params[index].type;
             if (type == 0x4A || type == 0 || type == 0x53) {
-                ConditionString** slot = reinterpret_cast<ConditionString**>(&condition->params[index]);
+                ConditionString** slot = reinterpret_cast<ConditionString**>(&condition.params[index]);
                 ConditionString* string = *slot;
                 const char* text = static_cast<const char*>(value);
                 if (text && *text) {
@@ -786,20 +786,20 @@ void TESParameters_SetParameter(FUNCTION_DATA* condition, uint32_t index, void* 
                 return;
             }
         }
-        condition->params[index] = value;
+        condition.params[index] = value;
         return;
     }
     switch (index) {
     case 0:
-        *reinterpret_cast<uint64_t*>(&condition->params[0]) =
-            (*reinterpret_cast<uint64_t*>(&condition->params[0]) & 0xFFFF0000) | static_cast<uint16_t>(reinterpret_cast<uintptr_t>(value));
+        *reinterpret_cast<uint64_t*>(&condition.params[0]) =
+            (*reinterpret_cast<uint64_t*>(&condition.params[0]) & 0xFFFF0000) | static_cast<uint16_t>(reinterpret_cast<uintptr_t>(value));
         break;
     case 1:
-        *reinterpret_cast<uint64_t*>(&condition->params[0]) =
-            (*reinterpret_cast<uint64_t*>(&condition->params[0]) & 0xFFFF) | (reinterpret_cast<uint64_t>(value) << 16);
+        *reinterpret_cast<uint64_t*>(&condition.params[0]) =
+            (*reinterpret_cast<uint64_t*>(&condition.params[0]) & 0xFFFF) | (reinterpret_cast<uint64_t>(value) << 16);
         break;
     case 2:
-        condition->params[1] = value;
+        condition.params[1] = value;
         break;
     }
 }

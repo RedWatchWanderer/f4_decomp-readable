@@ -250,10 +250,10 @@ public:
 
 extern unsigned char ITweenerNodeFollowerSetup_TypeString[];
 
-void MovementTweenerAgentNodeFollower_RegisterWithController(MovementTweenerAgentNodeFollower* holder, IMovementControllerRegisterInterface* listener)
+void MovementTweenerAgentNodeFollower_RegisterWithController(MovementTweenerAgentNodeFollower* holder, IMovementControllerRegisterInterface& listener)
 {
-    holder->pRegisterInterface = listener;
-    listener->RegisterInterface(ITweenerNodeFollowerSetup_TypeString, &holder->unknown020);
+    holder->pRegisterInterface = &listener;
+    listener.RegisterInterface(ITweenerNodeFollowerSetup_TypeString, &holder->unknown020);
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_RegisterWithController
 

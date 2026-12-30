@@ -307,15 +307,15 @@ public:
 };
 
 // Writes the movement parameters in their on-disk order.  src: reasoned name
-void MovementParametersFixed_Write(MovementParametersFixed* self, BSPathingStreamWrite* writer)
+void MovementParametersFixed_Write(const MovementParametersFixed* self, BSPathingStreamWrite& writer)
 {
-    writer->Write(self->fMaxSpeed);
-    writer->Write(self->fAcceleration);
-    writer->Write(self->fDeceleration);
-    writer->Write(self->MaxRotationSpeedMult_x);
-    writer->Write(self->MaxRotationSpeedMult_y);
-    writer->Write(self->MaxRotationSpeedMult_z);
-    writer->Write(self->fAngleAcceleration);
+    writer.Write(self->fMaxSpeed);
+    writer.Write(self->fAcceleration);
+    writer.Write(self->fDeceleration);
+    writer.Write(self->MaxRotationSpeedMult_x);
+    writer.Write(self->MaxRotationSpeedMult_y);
+    writer.Write(self->MaxRotationSpeedMult_z);
+    writer.Write(self->fAngleAcceleration);
 }
 }   // namespace ns_MovementParametersFixed_Write
 

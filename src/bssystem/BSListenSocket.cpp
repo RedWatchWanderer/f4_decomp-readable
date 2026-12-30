@@ -30,7 +30,7 @@ void BSSocket_ctor();
 void BSFixedString_ctor(void*);
 void BSListenSocket_Initialize(BSListenSocket*);
 
-BSListenSocket* BSListenSocket_ctor(BSListenSocket* apThis, unsigned short auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4)
+BSListenSocket* BSListenSocket_ctor(BSListenSocket* apThis, unsigned short auiArg1, int auiArg2, int auiArg3, int auiArg4)
 {
 	BSSocket_ctor();
 	apThis->pVtable = BSListenSocket_vftable;
@@ -208,7 +208,7 @@ struct BSListenSocket {
     int ReceiveTimeoutMs;
 };
 
-extern "C" void BSListenSocket_SetOptions(BSListenSocket* self)
+extern "C" void BSListenSocket_SetOptions(const BSListenSocket* self)
 {
     int optval = 1;
     int optlen = 4;

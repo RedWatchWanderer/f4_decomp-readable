@@ -560,12 +560,12 @@ extern "C" hkbGeneratorSyncInfo* hkbGeneratorSyncInfo_ctor(void* mem);
 extern "C" void hkString_memCpy(hkbGeneratorSyncInfo* dst, void* src, uint32_t sz);
 extern "C" void hkbGenerator_updateSync(BSCyclicBlendTransitionGenerator* self);
 
-void BSCyclicBlendTransitionGenerator_updateSync(BSCyclicBlendTransitionGenerator* self, hkbContext* arContext) {
+void BSCyclicBlendTransitionGenerator_updateSync(BSCyclicBlendTransitionGenerator* self, const hkbContext& arContext) {
     void* p90 = self->m_pBlenderGenerator;
     if (p90) {
-        void* key = arContext->m_rootBehavior;
+        void* key = arContext.m_rootBehavior;
         if (!key) {
-            key = arContext->m_character->m_behaviorGraph;
+            key = arContext.m_character->m_behaviorGraph;
         }
         void* src = hkbBehaviorGraph_getNodeClone(key, p90)->unk78;
         if (!self->m_syncInfo) {
@@ -584,6 +584,7 @@ void BSCyclicBlendTransitionGenerator_updateSync(BSCyclicBlendTransitionGenerato
 
 // @f4 0x141f64780
 namespace ns_BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate {
+class BSCyclicBlendTransitionGenerator;
 extern "C" void* hkbBehaviorGraph_getNodeClone(void* self, void* arg);
 
 struct hkbGenerator {
@@ -591,7 +592,7 @@ struct hkbGenerator {
     uint8_t m_type;
 };
 
-extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(void* self, void* arContext, hkbGenerator* apGenerator)
+extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(BSCyclicBlendTransitionGenerator* self, void* arContext, hkbGenerator* apGenerator)
 {
     void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arContext) + 8);
     if (rcx == nullptr) {
@@ -627,7 +628,7 @@ struct BSCyclicBlendTransitionGenerator {
     hkbGenerator* m_pBlenderGenerator;
 };
 
-bool BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren(BSCyclicBlendTransitionGenerator* self) { return self->m_pBlenderGenerator != 0; }
+bool BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren(const BSCyclicBlendTransitionGenerator* self) { return self->m_pBlenderGenerator != 0; }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren
 
 // @f4 0x141f64b60

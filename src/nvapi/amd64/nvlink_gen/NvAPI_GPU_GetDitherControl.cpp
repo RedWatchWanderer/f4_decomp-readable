@@ -21,7 +21,7 @@ struct __declspec(align(16)) CallFrame
     int nvapiModuleId;
 };
 
-int NvAPI_GPU_GetDitherControl(int displayId, void* pDitherData)
+int NvAPI_GPU_GetDitherControl(unsigned long displayId, void* pDitherData)
 {
     CallFrame frame;
     frame.nvapiModuleId = 0;

@@ -781,12 +781,12 @@ struct IDArray {
 struct EventTarget;
 
 struct FavoritesManager {
-    void FavoritesManager_SetQuickkeyItem_FavoritesMenu(EventTarget* target, uint32_t id, uint32_t flags);
+    void FavoritesManager_SetQuickkeyItem_FavoritesMenu(EventTarget* target, uint32_t id, int flags);
     void FavoritesManager_SetQuickkeyItem_BSTArray(EventTarget* target, IDArray* ids, uint32_t flags);
 };
 
 // Sends the event for a single ID.
-void FavoritesManager::FavoritesManager_SetQuickkeyItem_FavoritesMenu(EventTarget* target, uint32_t id, uint32_t flags) {
+void FavoritesManager::FavoritesManager_SetQuickkeyItem_FavoritesMenu(EventTarget* target, uint32_t id, int flags) {
     IDArray ids;
     BSTArrayHeapAllocator_ctor(&ids.allocator);
     BSTArrayBase_ctor(&ids.base);
@@ -1305,6 +1305,7 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
 
 // @f4 0x141270670
 namespace ns_FavoritesManager_IsModFavorite {
+class BGSConstructibleObject;
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, const void* key, uint32_t seed);
 
 struct SetEntry {
@@ -1328,10 +1329,10 @@ struct FavoritesManager {
     uint8_t unk000[0x158];
     PointerSet set;  // +0x158
 
-    bool FavoritesManager_IsModFavorite(const void* key);
+    bool FavoritesManager_IsModFavorite(const BGSConstructibleObject* key);
 };
 
-bool FavoritesManager::FavoritesManager_IsModFavorite(const void* key) {
+bool FavoritesManager::FavoritesManager_IsModFavorite(const BGSConstructibleObject* key) {
     uint32_t crc;
     BSCRC32_GenerateCRC_uint64(crc, key, 0);
     SetEntry* found = 0;
@@ -1894,6 +1895,7 @@ void FavoritesManager::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
 
 // @f4 0x141271480
 namespace ns_FavoritesManager_GetQuickkeyIndexFromString {
+class FavoritesManager;
 struct StringHandle {
     const char* data;
 };
@@ -1922,7 +1924,7 @@ BSFixedString* UserEvents_QQuickkey10();
 BSFixedString* UserEvents_QQuickkey11();
 BSFixedString* UserEvents_QQuickkey12();
 
-int FavoritesManager_GetQuickkeyIndexFromString(void* unused, BSFixedString* key)
+int FavoritesManager_GetQuickkeyIndexFromString(FavoritesManager* unused, const BSFixedString& key)
 {
     int result = 12;
     if ((UserEvents_QQuickkey1_local_static_guard & 1) == 0) {
@@ -1930,7 +1932,7 @@ int FavoritesManager_GetQuickkeyIndexFromString(void* unused, BSFixedString* key
         BSFixedString_ctor_char(&UserEvents_QQuickkey1_Quickkey1Str, "Quickkey1");
         atexit_atonexit(atexit_UserEvents_QQuickkey1_Quickkey1Str);
     }
-    if (key->pData == UserEvents_QQuickkey1_Quickkey1Str.data) {
+    if (key.pData == UserEvents_QQuickkey1_Quickkey1Str.data) {
         result = 0;
     } else {
         if ((UserEvents_QQuickkey2_local_static_guard & 1) == 0) {
@@ -1938,27 +1940,27 @@ int FavoritesManager_GetQuickkeyIndexFromString(void* unused, BSFixedString* key
             BSFixedString_ctor_char(&UserEvents_QQuickkey2_Quickkey2Str, "Quickkey2");
             atexit_atonexit(atexit_UserEvents_QQuickkey2_Quickkey2Str);
         }
-        if (key->pData == UserEvents_QQuickkey2_Quickkey2Str.data) {
+        if (key.pData == UserEvents_QQuickkey2_Quickkey2Str.data) {
             result = 1;
-        } else if (key->pData == UserEvents_QQuickkey3()->pData) {
+        } else if (key.pData == UserEvents_QQuickkey3()->pData) {
             result = 2;
-        } else if (key->pData == UserEvents_QQuickkey4()->pData) {
+        } else if (key.pData == UserEvents_QQuickkey4()->pData) {
             result = 3;
-        } else if (key->pData == UserEvents_QQuickkey5()->pData) {
+        } else if (key.pData == UserEvents_QQuickkey5()->pData) {
             result = 4;
-        } else if (key->pData == UserEvents_QQuickkey6()->pData) {
+        } else if (key.pData == UserEvents_QQuickkey6()->pData) {
             result = 5;
-        } else if (key->pData == UserEvents_QQuickkey7()->pData) {
+        } else if (key.pData == UserEvents_QQuickkey7()->pData) {
             result = 6;
-        } else if (key->pData == UserEvents_QQuickkey8()->pData) {
+        } else if (key.pData == UserEvents_QQuickkey8()->pData) {
             result = 7;
-        } else if (key->pData == UserEvents_QQuickkey9()->pData) {
+        } else if (key.pData == UserEvents_QQuickkey9()->pData) {
             result = 8;
-        } else if (key->pData == UserEvents_QQuickkey10()->pData) {
+        } else if (key.pData == UserEvents_QQuickkey10()->pData) {
             result = 9;
-        } else if (key->pData == UserEvents_QQuickkey11()->pData) {
+        } else if (key.pData == UserEvents_QQuickkey11()->pData) {
             result = 10;
-        } else if (key->pData == UserEvents_QQuickkey12()->pData) {
+        } else if (key.pData == UserEvents_QQuickkey12()->pData) {
             result = 11;
         }
     }
@@ -1968,6 +1970,7 @@ int FavoritesManager_GetQuickkeyIndexFromString(void* unused, BSFixedString* key
 
 // @f4 0x141271670
 namespace ns_FavoritesManager_GetQuickkeyInvEntry {
+class FavoritesManager;
 struct Item;
 struct Result;
 
@@ -1994,7 +1997,7 @@ struct Manager
 extern Manager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 
 // Finds the result for the id among the manager's items.
-Result* FavoritesManager_GetQuickkeyInvEntry(void* unused, uint32_t id)
+Result* FavoritesManager_GetQuickkeyInvEntry(FavoritesManager* unused, uint32_t id)
 {
     Result* result = NULL;
     Search search;

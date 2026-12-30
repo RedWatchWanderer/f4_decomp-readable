@@ -503,9 +503,10 @@ void GameVM_PreSave(char* self)
 
 // @f4 0x141371f90
 namespace ns_GameVM_LoadStackCallback {
+class GameVM;
 void BaseCallbackAdapter_LoadAndCreate(void*, void*, void*, void*);
 
-void GameVM_LoadStackCallback(void* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void GameVM_LoadStackCallback(const GameVM* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
     BaseCallbackAdapter_LoadAndCreate(apArg2, apArg4, apArg3, apArg4);
 }
@@ -1556,7 +1557,7 @@ struct IVMDebugInterface {
 struct GameVM {
     char pad00[0xC0];
     IVMDebugInterface* pDebugInterface;  // +0xC0
-    void GetStackFrame(int first, int second, BSFixedString* name);
+    void GetStackFrame(unsigned int first, unsigned int second, BSFixedString* name);
 };
 
 // Registers the static's destructor.  src: atexit
@@ -1573,7 +1574,7 @@ extern "C" uint32_t BSFixedString_QEmptyString_local_static_guard;
 
 // Fills the caller's name from the static "." and forwards the request to the
 // owner's handler.  src: reasoned name
-void GameVM::GetStackFrame(int first, int second, BSFixedString* name)
+void GameVM::GetStackFrame(unsigned int first, unsigned int second, BSFixedString* name)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -9316,6 +9317,7 @@ EventCallbackAdapter::EventCallbackAdapter() : BaseCallbackAdapter(&EventCallbac
 
 // @f4 0x14137d770
 namespace ns_EventRelayFunctor_ctor {
+class TESObjectREFR;
 void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString& other);
 
 extern const void* EventRelayFunctor_vftable[];
@@ -9343,11 +9345,11 @@ struct EventRelayFunctor
     const void* unk28;
     TargetPointer target;
 
-    EventRelayFunctor* EventRelayFunctor_ctor(const BSFixedString& name, const void* a, const void* b, const void* c,
+    EventRelayFunctor* EventRelayFunctor_ctor(const BSFixedString& name, const void* a, const TESObjectREFR* b, const void* c,
                                      const void* d, const TargetPointer& relayTarget);
 };
 
-EventRelayFunctor* EventRelayFunctor::EventRelayFunctor_ctor(const BSFixedString& name, const void* a, const void* b,
+EventRelayFunctor* EventRelayFunctor::EventRelayFunctor_ctor(const BSFixedString& name, const void* a, const TESObjectREFR* b,
                                                     const void* c, const void* d, const TargetPointer& relayTarget)
 {
     vtable = EventRelayFunctor_vftable;
@@ -15214,9 +15216,9 @@ struct SimpleAllocMemoryPagePolicy
     int uiMaxAllocatedMemoryC;
     int MaxStackDepthC;
     unsigned char bIgnoreMemoryLimit;
-    void IgnoreUpperMemoryLimit(unsigned char value);
+    void IgnoreUpperMemoryLimit(bool value);
 };
-void SimpleAllocMemoryPagePolicy::IgnoreUpperMemoryLimit(unsigned char value)
+void SimpleAllocMemoryPagePolicy::IgnoreUpperMemoryLimit(bool value)
 {
     bIgnoreMemoryLimit = value;
 }

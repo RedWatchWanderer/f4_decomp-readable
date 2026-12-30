@@ -253,6 +253,7 @@ bool BSInputDeviceManager::BSInputDeviceManager_IsDebugGamepadConnected() const
 
 // @f4 0x141b2bfd0
 namespace ns_BSInputDeviceManager_QGamepad {
+class BSGamepadDevice;
 struct BSInputDeviceManager {
     uint64_t unk00;
     uint64_t unk08;
@@ -268,6 +269,7 @@ void* BSInputDeviceManager::QGamepad() {
 
 // @f4 0x141b2bfe0
 namespace ns_BSInputDeviceManager_QDebugGamepad {
+class BSGamepadDevice;
 struct BSInputDeviceManager {
     uint64_t unk00;
     uint64_t unk08;
@@ -284,6 +286,7 @@ void* BSInputDeviceManager::QDebugGamepad() {
 
 // @f4 0x141b2bff0
 namespace ns_BSInputDeviceManager_QKeyboard {
+class BSKeyboardDevice;
 struct BSInputDeviceManager {
     uint64_t unk00;
     void* unk08;
@@ -297,6 +300,7 @@ void* BSInputDeviceManager::QKeyboard() {
 
 // @f4 0x141b2c000
 namespace ns_BSInputDeviceManager_QVkeyboard {
+class BSVirtualKeyboardDevice;
 struct BSInputDeviceManager {
     uint64_t unk00;
     uint64_t unk08;
@@ -314,6 +318,7 @@ void* BSInputDeviceManager::QVkeyboard() {
 
 // @f4 0x141b2c010
 namespace ns_BSInputDeviceManager_QMouse {
+class BSMouseDevice;
 struct BSInputDeviceManager {
     uint64_t unk00;
     uint64_t unk08;

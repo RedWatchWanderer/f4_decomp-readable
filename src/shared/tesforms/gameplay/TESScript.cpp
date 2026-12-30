@@ -309,7 +309,7 @@ struct ScriptLocals {
 };
 
 // src: reasoned name from the duplicate-key check and insertion at the list head.
-void ScriptLocals_AddActionObject(ScriptLocals* owner, const void* object)
+void ScriptLocals_AddActionObject(ScriptLocals* owner, TESForm* object)
 {
     ScopedAllocationContext context(20);
 
@@ -355,15 +355,16 @@ void ScriptLocals_AddActionObject(ScriptLocals* owner, const void* object)
 
 // @f4 0x1404e09d0
 namespace ns_ScriptLocals_CheckActionFlag {
+class TESForm;
 extern "C" void ScriptLocals_AddActionObject(void* self, void* a2, unsigned int a3);
 
 struct Node { void* m_p0; void* m_p8; };
 struct Entry { void* m_p0; unsigned int m_u8; };
     struct ScriptLocals { char pad000[0x10]; Node* m_p10;
-    bool CheckActionFlag(void* apActionForm, unsigned int aiFlag);
+    bool CheckActionFlag(TESForm* apActionForm, unsigned int aiFlag);
 };
 
-bool ScriptLocals::CheckActionFlag(void* apActionForm, unsigned int aiFlag)
+bool ScriptLocals::CheckActionFlag(TESForm* apActionForm, unsigned int aiFlag)
 {
     for (Node* n = m_p10; n != NULL; n = (Node*)n->m_p8)
     {
@@ -559,11 +560,11 @@ struct ScriptLocals {
     void* m_pMasterScript;   // +0x00
     uint8_t m_pad008[0x10];
     void* m_pLocalList;   // +0x18
-    void InitializeData(void* pArg);
+    void InitializeData(Script* pArg);
 };
 
 // Initialises the object and stores the resolved argument.  src: reasoned name
-void ScriptLocals::InitializeData(void* pArg)
+void ScriptLocals::InitializeData(Script* pArg)
 {
     ScriptLocals_ClearActionList(this);
     ScriptLocals_ClearVariableList(this);
@@ -1378,7 +1379,7 @@ struct Script {
     uint8_t firstList[0x10];
     uint8_t secondList[0x10];
 
-    void Script_CopyResultScript(const Script* source);
+    void Script_CopyResultScript(Script* source);
 };
 
 void Script_SetCompileData(Script* settings, uint32_t size, void* items);
@@ -1390,7 +1391,7 @@ void Script_SetText(Script* settings, void* extra);
 void TESForm_SetInitialized(Script* settings, bool shared);
 
 // Copies the settings from source, rebuilding the lists that belong to this object.
-void Script::Script_CopyResultScript(const Script* source)
+void Script::Script_CopyResultScript(Script* source)
 {
     if (source) {
         counters = source->counters;
@@ -2040,6 +2041,9 @@ bool Script_Run(Script *script, TESObjectREFR *subject, ScriptLocals *locals,
 
 // @f4 0x1404e2860
 namespace ns_Script_RunScriptEffectStart {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
 // Script_RunScriptEffectStart: target of this claim (address-derived name, flagged Q9).
 // The two helpers below are existing engine functions, referenced by their
 // address-derived names.
@@ -2048,7 +2052,7 @@ extern "C" void* ScriptRunManager_Instance(void* a, void* b, void* c);
 extern "C" void* ScriptRunManager_Run(void* result, void* a, void* b, void* c,
                                void* d, bool e, bool f, bool g, float h);
 
-void Script_RunScriptEffectStart(void* a, void* b, void* c)
+void Script_RunScriptEffectStart(Script* a, TESObjectREFR* b, ScriptLocals* c)
 {
     void* result = ScriptRunManager_Instance(a, b, c);
     ScriptRunManager_Run(result, a, b, c, nullptr, false, true, false, 0.0f);
@@ -2057,10 +2061,13 @@ void Script_RunScriptEffectStart(void* a, void* b, void* c)
 
 // @f4 0x1404e28d0
 namespace ns_Script_RunScriptEffectFinish {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
 void* ScriptRunManager_Instance(void*);
 void ScriptRunManager_Run(void*, void*, void*, void*, int64_t, uint8_t, uint8_t, bool, float);
 
-void Script_RunScriptEffectFinish(void* object, void* object2, void* object3)
+void Script_RunScriptEffectFinish(Script* object, TESObjectREFR* object2, ScriptLocals* object3)
 {
     ScriptRunManager_Run(ScriptRunManager_Instance(object), object, object2, object3, 0, 0, 0, true, 0.0f);
 }
@@ -2068,6 +2075,8 @@ void Script_RunScriptEffectFinish(void* object, void* object2, void* object3)
 
 // @f4 0x1404e2940
 namespace ns_Script_RunScriptEffectUpdate {
+class ScriptLocals;
+class TESObjectREFR;
 class Script;
 struct Manager;
 
@@ -2077,10 +2086,10 @@ void ScriptRunManager_Run(Manager* manager, Script* self, void* a, void* b, void
 class Script
 {
 public:
-    void Script_RunScriptEffectUpdate(void* a, void* b, float g);
+    void Script_RunScriptEffectUpdate(TESObjectREFR* a, ScriptLocals* b, float g);
 };
 
-void Script::Script_RunScriptEffectUpdate(void* a, void* b, float g)
+void Script::Script_RunScriptEffectUpdate(TESObjectREFR* a, ScriptLocals* b, float g)
 {
     ScriptRunManager_Run(ScriptRunManager_Instance(this), this, a, b, 0, false, false, false, g);
 }
@@ -3497,6 +3506,7 @@ void Script::AddPendingEnabledReference(TESObjectREFR* apRef)
 
 // @f4 0x1404e4820
 namespace ns_Script_IsPendingEnabledReference {
+class TESObjectREFR;
 struct Node
 {
     void* value;
@@ -3506,7 +3516,7 @@ struct Node
 extern CRITICAL_SECTION Script_ScriptRefListCrit;
 extern Node Script_ReferencesToEnable;
 
-bool Script_IsPendingEnabledReference(void* object)
+bool Script_IsPendingEnabledReference(TESObjectREFR* object)
 {
     bool found = false;
     EnterCriticalSection(&Script_ScriptRefListCrit);
@@ -3566,6 +3576,7 @@ bool Script_IsPendingDisabledReference(RegistryObject* object)
 
 // @f4 0x1404e4900
 namespace ns_Script_IsPendingFadeDisabledReference {
+class TESObjectREFR;
 struct Node
 {
     void* value;
@@ -3575,7 +3586,7 @@ struct Node
 extern CRITICAL_SECTION Script_ScriptRefListCrit;
 extern Node Script_ReferencesToFadeDisable;
 
-bool Script_IsPendingFadeDisabledReference(void* object)
+bool Script_IsPendingFadeDisabledReference(TESObjectREFR* object)
 {
     bool found = false;
     EnterCriticalSection(&Script_ScriptRefListCrit);
@@ -3599,6 +3610,7 @@ bool Script_IsPendingFadeDisabledReference(void* object)
 
 // @f4 0x1404e4970
 namespace ns_Script_RemoveDelayedScriptActionReference {
+class TESObjectREFR;
 struct CriticalSection;
 extern "C" __declspec(dllimport) void __stdcall
 EnterCriticalSection(CriticalSection *);
@@ -3624,7 +3636,7 @@ struct ObjectList {
 };
 extern ObjectList Script_ReferencesToEnable, Script_ReferencesToDisable, Script_ReferencesToFadeDisable, Script_ReferencesToDelete;
 
-void Script_RemoveDelayedScriptActionReference(void *object) {
+void Script_RemoveDelayedScriptActionReference(TESObjectREFR* object) {
   if (object) {
     EnterCriticalSection(&Script_ScriptRefListCrit);
     {
@@ -3878,7 +3890,7 @@ void Script::RunDelayedScriptActionsOnReferences() {
 // @f4 0x1404e5100
 namespace ns_Script_SetProcessScripts {
 extern unsigned char bProcessScripts;
-void Script_SetProcessScripts(unsigned char value)
+void Script_SetProcessScripts(bool value)
 {
     bProcessScripts = value;
 }
@@ -5782,10 +5794,10 @@ struct Script {
     uint64_t unk48;
     uint64_t unk50;
     TESQuest* pParentQuest;
-    void* QParentQuest();
+    TESQuest* QParentQuest();
 };
 
-void* Script::QParentQuest() {
+TESQuest* Script::QParentQuest() {
     return pParentQuest;
 }
 }   // namespace ns_Script_QParentQuest

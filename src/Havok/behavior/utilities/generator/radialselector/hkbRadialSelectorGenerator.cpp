@@ -326,7 +326,7 @@ struct hkbRadialSelectorGenerator
 };
 
 
-bool hkbRadialSelectorGenerator_canRecycleOutput(hkbRadialSelectorGenerator* apArg1)
+bool hkbRadialSelectorGenerator_canRecycleOutput(const hkbRadialSelectorGenerator* apArg1)
 {
     return (apArg1->m_currentEndpointIndex != -1);
 }

@@ -88,6 +88,7 @@ void BGSEntryPointFunction_ExecuteFunction(int32_t index, void* target, uint32_t
 
 // @f4 0x140561450
 namespace ns_BGSEntryPointFunction_CheckFunctionArguments {
+class TESObjectREFR;
 struct InputArgument;
 
 class ValidationRule
@@ -99,7 +100,7 @@ public:
 
 extern uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount[];
 
-bool BGSEntryPointFunction_CheckFunctionArguments(int32_t operation, uint8_t category, const void* context, int32_t expectedOperation,
+bool BGSEntryPointFunction_CheckFunctionArguments(int32_t operation, uint8_t category, TESObjectREFR* context, int32_t expectedOperation,
                    uint8_t count, InputArgument* const* arguments, const ValidationRule* rule)
 {
     if (operation != expectedOperation)
@@ -121,6 +122,7 @@ bool BGSEntryPointFunction_CheckFunctionArguments(int32_t operation, uint8_t cat
 
 // @f4 0x1405614c0
 namespace ns_BGSEntryPointFunction_SetValueFunction {
+class TESObjectREFR;
 class ArgumentHandler {
 public:
     virtual void Unk00();
@@ -134,7 +136,7 @@ extern uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
 void SendPerkEntryRun(ArgumentHandler* handler, void* unused, void* vm);
 
 // Native callback: stores the handler's value into the first argument when all arguments are present.
-void BGSEntryPointFunction_SetValueFunction(void* vm, uint32_t stackId, uint8_t argumentCount, void** arguments, ArgumentHandler* handler) {
+void BGSEntryPointFunction_SetValueFunction(TESObjectREFR* vm, uint32_t stackId, uint8_t argumentCount, void** arguments, ArgumentHandler* handler) {
     if (stackId) {
         return;
     }
@@ -156,6 +158,7 @@ void BGSEntryPointFunction_SetValueFunction(void* vm, uint32_t stackId, uint8_t 
 
 // @f4 0x140561550
 namespace ns_BGSEntryPointFunction_AddValueFunction {
+class TESObjectREFR;
 extern uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
 
 struct Obj
@@ -168,7 +171,7 @@ struct Obj
 
 void SendPerkEntryRun(Obj* obj, uint32_t a, void* b);
 
-void BGSEntryPointFunction_AddValueFunction(void* self, uint32_t a, uint8_t count, float** args, Obj* obj)
+void BGSEntryPointFunction_AddValueFunction(TESObjectREFR* self, uint32_t a, uint8_t count, float** args, Obj* obj)
 {
     if (a != 0)
         return;
@@ -188,6 +191,7 @@ void BGSEntryPointFunction_AddValueFunction(void* self, uint32_t a, uint8_t coun
 
 // @f4 0x1405615f0
 namespace ns_BGSEntryPointFunction_MultiplyValueFunction {
+class TESObjectREFR;
 extern "C" uint32_t BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
 extern "C" void SendPerkEntryRun(void* self, uint32_t a, void* b);
 
@@ -196,7 +200,7 @@ struct Cls {
     float unk18;
 };
 
-extern "C" void BGSEntryPointFunction_MultiplyValueFunction(void* self, uint32_t count, uint8_t flag, void** items, void* apData)
+extern "C" void BGSEntryPointFunction_MultiplyValueFunction(TESObjectREFR* self, uint32_t count, uint8_t flag, void** items, void* apData)
 {
     if (count != 0) {
         return;
@@ -235,6 +239,7 @@ extern "C" void BGSEntryPointFunction_MultiplyValueFunction(void* self, uint32_t
 
 // @f4 0x140561690
 namespace ns_BGSEntryPointFunction_AddRangeToValueFunction {
+class TESObjectREFR;
 extern int BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
 
 float BSRandom_Float(float left, float right);
@@ -249,7 +254,7 @@ struct SourceObject {
     float unk1c;
 };
 
-void BGSEntryPointFunction_AddRangeToValueFunction(void* context, int flag, uint8_t count, float** values, SourceObject* source)
+void BGSEntryPointFunction_AddRangeToValueFunction(TESObjectREFR* context, int flag, uint8_t count, float** values, SourceObject* source)
 {
     if (flag)
         return;
@@ -610,10 +615,11 @@ void BGSEntryPointFunction::MultiplyOnePlusActorValueMultFunction(TESObjectREFR*
 
 // @f4 0x140561b00
 namespace ns_BGSEntryPointFunction_AbsoluteValueFunction {
+class TESObjectREFR;
 extern "C" int BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount;
 extern "C" __m128 xmm_7fffffff7fffffff7fffffff7fffffff;
 
-extern "C" void BGSEntryPointFunction_AbsoluteValueFunction(void* self, int mode, uint8_t count, void** items, void* obj)
+extern "C" void BGSEntryPointFunction_AbsoluteValueFunction(TESObjectREFR* self, int mode, uint8_t count, void** items, void* obj)
 {
     if (mode != 0) {
         return;
@@ -775,6 +781,7 @@ void BGSEntryPointFunction::AddActivateChoiceFunction(TESObjectREFR* apPerkOwner
 
 // @f4 0x140561eb0
 namespace ns_BGSEntryPointFunction_SelectSpellFunction {
+class TESObjectREFR;
 extern "C" int BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount_4;
 
 struct Cls {
@@ -784,7 +791,7 @@ struct Cls {
     void* unk18;
 };
 
-extern "C" void BGSEntryPointFunction_SelectSpellFunction(void* apPerkOwner, int aeFunctionType, uint8_t acArgumentCount, void** apFunctionArgument, Cls* apData)
+extern "C" void BGSEntryPointFunction_SelectSpellFunction(TESObjectREFR* apPerkOwner, int aeFunctionType, uint8_t acArgumentCount, void** apFunctionArgument, Cls* apData)
 {
     if (aeFunctionType != 4) {
         return;
@@ -859,6 +866,7 @@ void BGSEntryPointFunction_SetTextFunction(void* handler, int32_t kind, uint8_t 
 
 // @f4 0x140562070
 namespace ns_BGSEntryPointFunctionData_Load {
+class TESFile;
 uint32_t TESFile_GetTESChunk(void* stream);
 void TESFile_GetChunkData_uint(void* stream, void* buf, uint32_t size);
 
@@ -874,10 +882,10 @@ struct BGSEntryPointFunctionData
     char pad[8];
     uint16_t data;
 
-    bool BGSEntryPointFunctionData_Load(void* stream);
+    bool BGSEntryPointFunctionData_Load(TESFile* stream);
 };
 
-bool BGSEntryPointFunctionData::BGSEntryPointFunctionData_Load(void* stream)
+bool BGSEntryPointFunctionData::BGSEntryPointFunctionData_Load(TESFile* stream)
 {
     bool result = true;
     if (TESFile_GetTESChunk(stream) != 0x42465045)
@@ -920,19 +928,21 @@ unsigned int BGSEntryPointFunctionData::GetID() {
 
 // @f4 0x1405620f0
 namespace ns_BGSEntryPointFunctionData_SetParentPerk {
+class BGSPerk;
 struct BGSEntryPointFunctionData {
     uint64_t unk00;
     void* pParent;
-    void SetParentPerk(void* value);
+    void SetParentPerk(BGSPerk* value);
 };
 
-void BGSEntryPointFunctionData::SetParentPerk(void* value) {
+void BGSEntryPointFunctionData::SetParentPerk(BGSPerk* value) {
     pParent = value;
 }
 }   // namespace ns_BGSEntryPointFunctionData_SetParentPerk
 
 // @f4 0x140562100
 namespace ns_BGSEntryPointFunctionData_GetParentPerk {
+class BGSPerk;
 struct BGSEntryPointFunctionData {
     uint64_t unk00;
     void* unk08;
@@ -946,6 +956,7 @@ void* BGSEntryPointFunctionData::GetParentPerk() {
 
 // @f4 0x140562110
 namespace ns_BGSEntryPointFunctionData_CreateFunctionDataOfType {
+class BGSPerk;
 struct TESLevItem;
 struct SpellItem;
 struct ActorValueInfo;
@@ -1016,7 +1027,7 @@ BGSEntryPointFunctionDataActivateChoice_ctor(BGSEntryPointFunctionDataActivateCh
 extern BGSEntryPointFunctionDataText *
 BGSEntryPointFunctionDataText_ctor(BGSEntryPointFunctionDataText *, void *, unsigned short);
 
-BGSEntryPointFunctionData *BGSEntryPointFunctionData_CreateFunctionDataOfType(int type, void *owner,
+BGSEntryPointFunctionData *BGSEntryPointFunctionData_CreateFunctionDataOfType(int type, BGSPerk* owner,
                                          unsigned short index) {
   switch (type) {
   case 1:
@@ -1205,6 +1216,7 @@ void BGSEntryPointFunctionDataAVAndValue_InitItem(uint64_t self, uint64_t apOwne
 
 // @f4 0x140562560
 namespace ns_BGSEntryPointFunctionDataAVAndValue_LoadImpl {
+class TESFile;
 extern "C" void TESFile_GetChunkData_uint(void* self, void* out, uint32_t count);
 
 struct BGSEntryPointFunctionDataAVAndValue {
@@ -2563,6 +2575,7 @@ unsigned int BGSEntryPointPerkEntry::GetEntryPoint() {
 
 // @f4 0x140563830
 namespace ns_BGSEntryPointFunctionDataLeveledList_GetLeveledList {
+class TESLevItem;
 struct BGSEntryPointFunctionDataLeveledList {
     uint64_t unk00;
     uint64_t unk08;
@@ -2798,10 +2811,10 @@ struct BGSEntryPointFunctionDataAVAndValue {
     uint64_t pParent;
     uint64_t unk10;
     ActorValueInfo* pActorValue;
-    void* QActorValue();
+    const ActorValueInfo* QActorValue();
 };
 
-void* BGSEntryPointFunctionDataAVAndValue::QActorValue() {
+const ActorValueInfo* BGSEntryPointFunctionDataAVAndValue::QActorValue() {
     return pActorValue;
 }
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_QActorValue
@@ -2815,10 +2828,10 @@ struct BGSEntryPointFunctionDataActivateChoice {
     uint64_t unk10;
     uint64_t ActivateChoiceLabel;
     SpellItem* pSpell;
-    void* QSpell();
+    SpellItem* QSpell();
 };
 
-void* BGSEntryPointFunctionDataActivateChoice::QSpell() {
+SpellItem* BGSEntryPointFunctionDataActivateChoice::QSpell() {
     return pSpell;
 }
 }   // namespace ns_BGSEntryPointFunctionDataActivateChoice_QSpell
@@ -2831,10 +2844,10 @@ struct BGSEntryPointFunctionDataSpellItem {
     uint64_t pParent;
     uint64_t unk10;
     SpellItem* pSpell;
-    void* QSpell();
+    SpellItem* QSpell();
 };
 
-void* BGSEntryPointFunctionDataSpellItem::QSpell() {
+SpellItem* BGSEntryPointFunctionDataSpellItem::QSpell() {
     return pSpell;
 }
 }   // namespace ns_BGSEntryPointFunctionDataSpellItem_QSpell
@@ -2901,10 +2914,10 @@ struct BGSEntryPointFunctionDataAVAndValue {
     uint64_t pParent;
     uint64_t unk10;
     void* pActorValue;
-    void SetActorValue(void* value);
+    void SetActorValue(ActorValueInfo* value);
 };
 
-void BGSEntryPointFunctionDataAVAndValue::SetActorValue(void* value) {
+void BGSEntryPointFunctionDataAVAndValue::SetActorValue(ActorValueInfo* value) {
     pActorValue = value;
 }
 }   // namespace ns_BGSEntryPointFunctionDataAVAndValue_SetActorValue

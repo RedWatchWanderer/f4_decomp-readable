@@ -151,14 +151,15 @@ TESNPC* ContainerItemExtra::GetOwnerNPC()
 
 // @f4 0x14007eb60
 namespace ns_ContainerItemExtra_SetOwnerNPC {
+class TESNPC;
 struct TESForm {
     void* unk00; void* unk08; unsigned short unk10; unsigned short unk12;
     unsigned short unk14; unsigned short unk16; unsigned short unk18; unsigned char type;
 };
     struct ContainerItemExtra { TESForm* unk00; void* unk08; float unk10;
-    void SetOwnerNPC(void* value);
+    void SetOwnerNPC(TESNPC* value);
 };
-void ContainerItemExtra::SetOwnerNPC(void* value)
+void ContainerItemExtra::SetOwnerNPC(TESNPC* value)
 {
     TESForm* old = unk00;
     if (old) {
@@ -222,13 +223,13 @@ struct ContainerItemExtra {
     TESForm* pOwnerForm;
     void* pOwnerGlobal;
     float fHealthMult;
-    void SetOwnerGlobal(void* value);
+    void SetOwnerGlobal(TESGlobal* value);
 };
 struct ObjInt {
     TESForm* unk00;
     int value08;
 };
-void ContainerItemExtra::SetOwnerGlobal(void* value)
+void ContainerItemExtra::SetOwnerGlobal(TESGlobal* value)
 {
     if (pOwnerForm && pOwnerForm->type == 0x2d)
         pOwnerGlobal = value;
@@ -269,14 +270,15 @@ TESFaction* ContainerItemExtra::GetOwnerFaction()
 
 // @f4 0x14007ebf0
 namespace ns_ContainerItemExtra_SetOwnerFaction {
+class TESFaction;
 struct TESForm {
     void* unk00; void* unk08; unsigned short unk10; unsigned short unk12;
     unsigned short unk14; unsigned short unk16; unsigned short unk18; unsigned char type;
 };
     struct ContainerItemExtra { TESForm* unk00; void* unk08; float unk10;
-    void SetOwnerFaction(void* value);
+    void SetOwnerFaction(TESFaction* value);
 };
-void ContainerItemExtra::SetOwnerFaction(void* value)
+void ContainerItemExtra::SetOwnerFaction(TESFaction* value)
 {
     TESForm* old = unk00;
     if (old) {

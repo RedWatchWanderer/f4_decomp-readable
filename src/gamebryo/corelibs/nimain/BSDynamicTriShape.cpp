@@ -823,7 +823,7 @@ inline void UnlockVertices(BSSpinLock &spinLock) {
     _InterlockedDecrement(depth);
 }
 
-void BSDynamicTriShape_UpdateDynamicLandTextureWeights(BSDynamicTriShape *mesh, const NiColorA *first, const NiColorA *second) {
+void BSDynamicTriShape_UpdateDynamicLandTextureWeights(BSDynamicTriShape *mesh, NiColorA* first, NiColorA* second) {
   BSSpinLock_Lock(&mesh->lock, 0);
   unsigned char *data = mesh->pDynamicData;
   unsigned stride = static_cast<unsigned>((mesh->uiVertexDesc >> 2) & 60);

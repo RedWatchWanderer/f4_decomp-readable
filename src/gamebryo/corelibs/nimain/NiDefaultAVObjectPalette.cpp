@@ -1793,7 +1793,7 @@ struct NiDefaultAVObjectPalette {
     NiAVObject* m_pkScene;
 };
 
-void* NiDefaultAVObjectPalette_GetScene(NiDefaultAVObjectPalette* self) {
+NiAVObject* NiDefaultAVObjectPalette_GetScene(NiDefaultAVObjectPalette* self) {
     return self->m_pkScene;
 }
 }   // namespace ns_NiDefaultAVObjectPalette_GetScene
@@ -2546,7 +2546,7 @@ struct NiDefaultAVObjectPalette {
     void* m_pkScene;
 };
 
-void NiDefaultAVObjectPalette_SetScene(NiDefaultAVObjectPalette* self, void* value) {
+void NiDefaultAVObjectPalette_SetScene(NiDefaultAVObjectPalette* self, NiAVObject* value) {
     self->m_pkScene = value;
 }
 }   // namespace ns_NiDefaultAVObjectPalette_SetScene

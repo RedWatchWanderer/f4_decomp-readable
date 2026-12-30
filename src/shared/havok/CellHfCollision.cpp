@@ -294,12 +294,12 @@ static void Release(PoolEntry* p)
     }
 }
 
-void CellHfCollision_LoadChunkData(TESFile* reader, Sink* sink)
+void CellHfCollision_LoadChunkData(TESFile& reader, Sink* sink)
 {
-    unsigned int size = reader->m_actualChunkSize;
+    unsigned int size = reader.m_actualChunkSize;
     char* buffer;
     MemoryManager_AutoScrapBuffer_ctor_uint64(&buffer, size, 8);
-    TESFile_GetChunkData_uint(reader, buffer, size);
+    TESFile_GetChunkData_uint(&reader, buffer, size);
     PoolEntry* entry = hkSerializeUtil_loadObject_hknpShape(buffer, size, 0);
     AddRef(entry);
     PoolEntry* argument = entry;
@@ -1410,8 +1410,9 @@ BSTArrayObj* BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_ctor(
 
 // @f4 0x14005dd00
 namespace ns_hkAabb_ctor {
+class hkAabb;
 // Returns the given object unchanged.
-void* hkAabb_ctor(void* object)
+void* hkAabb_ctor(hkAabb* object)
 {
     return object;
 }
@@ -4804,6 +4805,8 @@ void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
 
 // @f4 0x140060d70
 namespace ns_hknpShape_setProperty {
+class hkReferencedObject;
+class hknpShape;
 struct TlsBlock {
     uint8_t unk00[0x58];
     void* unk58;
@@ -4819,7 +4822,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;
 void* hkRefCountedProperties_ctor(void* object);
 void hkRefCountedProperties_addPropertyInternal(void* object, uint16_t index, void* value, int unused);
 
-void hknpShape_setProperty(void* self, uint16_t index, void* value)
+void hknpShape_setProperty(hknpShape* self, uint16_t index, hkReferencedObject* value)
 {
     if (*(void* *)&((fields::hknpShape *)self)->m_properties == 0)
     {

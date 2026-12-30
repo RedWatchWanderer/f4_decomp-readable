@@ -20,7 +20,7 @@ extern uint8_t hkBsdSocket_vftable[];
 extern void hkSocket_ctor(void);
 extern void hkBsdSocket_createSocket(uint64_t, uint64_t);
 
-uint64_t * hkBsdSocket_ctor(uint64_t *self,int64_t s)
+uint64_t * hkBsdSocket_ctor(uint64_t *self,unsigned __int64 s)
 {
   uint8_t buffer8 [8];
 
@@ -367,7 +367,7 @@ struct hkBsdSocket
     uint64_t m_socket;
 };
 
-void hkBsdSocket_getAddress(hkBsdSocket* info, void* arg, uint32_t* outPort)
+void hkBsdSocket_getAddress(const hkBsdSocket* info, void* arg, uint32_t* outPort)
 {
     ((void (*)(void*))hkSocket_s_platformGetAddressString)(arg);
 

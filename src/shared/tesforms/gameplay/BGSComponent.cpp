@@ -449,7 +449,9 @@ float BGSComponent_GetModScrapItemScalar(Owner* owner)
 
 // @f4 0x1402cd8b0
 namespace ns_GetComponentsCMPO {
-extern "C" void* GetComponentsCMPO(void* self, uint32_t type)
+class BaseFormComponent;
+class TESForm;
+extern "C" void* GetComponentsCMPO(TESForm* self, uint32_t type)
 {
     if (type == 0x53554343)
     {
@@ -951,10 +953,10 @@ class BGSSoundDescriptorForm;
 struct BGSCraftingUseSound {
     uint64_t unk00;
     void* pCraftingUseSound;
-    void SetCraftingUseSound(void* value);
+    void SetCraftingUseSound(BGSSoundDescriptorForm* value);
 };
 
-void BGSCraftingUseSound::SetCraftingUseSound(void* value) {
+void BGSCraftingUseSound::SetCraftingUseSound(BGSSoundDescriptorForm* value) {
     pCraftingUseSound = value;
 }
 }   // namespace ns_BGSCraftingUseSound_SetCraftingUseSound

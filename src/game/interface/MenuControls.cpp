@@ -2390,12 +2390,13 @@ Pair3* BSTValueEventSink_BlockPipboyOpeningEvent_CopyEventData(Holder* holder, P
 
 // @f4 0x1412aa9b0
 namespace ns_DisconnectHandler_HandleEvent {
+struct DisconnectHandler;
 extern "C" void UI_UpdateControllerType(void* self);
 extern "C" void UIUtils_UpdateGamepadDependentButtonCodes(uint8_t value);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 
-extern "C" void DisconnectHandler_HandleEvent(void* unused, uint8_t* obj)
+extern "C" void DisconnectHandler_HandleEvent(DisconnectHandler* unused, uint8_t* obj)
 {
     UI_UpdateControllerType(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
     uint8_t value = obj[0x28];
@@ -2583,6 +2584,7 @@ void GFxConvertHandler::HandleEvent(ThumbstickEvent const* apEvent)
 
 // @f4 0x1412ab8c0
 namespace ns_PipboyHandler_IsValidPipboyOpenEvent {
+struct PipboyHandler;
 extern const char str_Pipboy[];     // "Pipboy"
 extern const char str_QuickStats[];     // "QuickStats"
 extern unsigned __int64 UserEvents_QPipboy_PipboyStr; // PipboyStr.pData
@@ -2606,7 +2608,7 @@ extern "C" {
 }
 
 // src: PDB 1.10.155 PipboyHandler::IsValidPipboyOpenEvent
-bool IsValidPipboyOpenEvent(void* thisPtr, const unsigned __int64* arEventName)
+bool IsValidPipboyOpenEvent(PipboyHandler* thisPtr, const unsigned __int64* arEventName)
 {
     int guard = UserEvents_QPipboy_local_static_guard;
     if ((guard & 1) == 0)
@@ -3443,6 +3445,7 @@ void BSTArray_BSInputEventUser_BSTArrayHeapAllocator_RemoveFast(void* storage, u
 
 // @f4 0x1412ac850
 namespace ns_CameraZoomHandler_ShouldHandleEvent {
+struct CameraZoomHandler;
 struct InputEvent;
 struct Object2;
 
@@ -3467,7 +3470,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QZoomIn_ZoomInStr();
 void atexit_UserEvents_QZoomOut_ZoomOutStr();
 
-bool CameraZoomHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
+bool CameraZoomHandler_ShouldHandleEvent(CameraZoomHandler* apArg1, InputEvent* apArg2)
 {
     if ((UserEvents_QZoomIn_local_static_guard & 1) == 0)
     {
@@ -3577,6 +3580,7 @@ unsigned char GFxConvertHandler_ShouldHandleEvent(void*, Arg1* apArg1)
 
 // @f4 0x1412ac9a0
 namespace ns_MenuOpenHandler_ShouldHandleEvent {
+struct MenuOpenHandler;
 struct InputEvent;
 struct Object2;
 struct Object3;
@@ -3622,7 +3626,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QCameraPath_CameraPathStr();
 void atexit_UserEvents_QPause_PauseStr();
 
-bool MenuOpenHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
+bool MenuOpenHandler_ShouldHandleEvent(MenuOpenHandler* apArg1, InputEvent* apArg2)
 {
     if ((UserEvents_QCameraPath_local_static_guard & 1) == 0)
     {
@@ -3795,6 +3799,7 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
 
 // @f4 0x1412acbb0
 namespace ns_QuickSaveLoadHandler_ShouldHandleEvent {
+struct QuickSaveLoadHandler;
 struct Object;
 struct InputEvent;
 struct Object3;
@@ -3831,7 +3836,7 @@ void* BSFixedString_ctor_char(void*, const char*);
 void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QQuicksave_QuicksaveStr();
 
-bool QuickSaveLoadHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
+bool QuickSaveLoadHandler_ShouldHandleEvent(QuickSaveLoadHandler* apArg1, InputEvent* apArg2)
 {
     if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->m1e0 <= 0)
     {
@@ -3859,6 +3864,7 @@ bool QuickSaveLoadHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
 
 // @f4 0x1412acc50
 namespace ns_ScreenshotHandler_ShouldHandleEvent {
+struct ScreenshotHandler;
 struct InputEvent;
 struct Object2;
 struct Object3;
@@ -3892,7 +3898,7 @@ Object3* BSGameStreamUtility_QInstance(void*);
 void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QScreenshot_ScreenshotStr();
 
-bool ScreenshotHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
+bool ScreenshotHandler_ShouldHandleEvent(ScreenshotHandler* apArg1, InputEvent* apArg2)
 {
     if ((UserEvents_QScreenshot_local_static_guard & 1) == 0)
     {

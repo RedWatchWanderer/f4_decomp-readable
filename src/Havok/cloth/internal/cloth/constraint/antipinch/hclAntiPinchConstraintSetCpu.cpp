@@ -87,6 +87,7 @@ void hclAntiPinchConstraintInstanceData::step(float timeStep)
 
 // @f4 0x141f78660
 namespace ns_hclAntiPinchConstraintSet_createInstanceData {
+class hclSimClothInstance;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;

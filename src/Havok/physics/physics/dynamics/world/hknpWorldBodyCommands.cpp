@@ -4229,38 +4229,38 @@ static float hkSqrt(const float r)
 
 // Sets the quaternion from an orthonormal rotation matrix.
 // src: Havok 2014.1.0 SDK (hkQuaternion_setFromRotationFpu)
-void hkQuaternionf_set(Quat4f* quaternion, const hkRotationf* r)
+void hkQuaternionf_set(Quat4f* quaternion, const hkRotationf& r)
 {
-    const float trace = (*r)(0, 0) + (*r)(1, 1) + (*r)(2, 2);
+    const float trace = (r)(0, 0) + (r)(1, 1) + (r)(2, 2);
     const float half = 0.5f;
 
     __declspec(align(16)) float v[4];
     if (trace > 0.0f) {
         float s = hkSqrt(trace + 1.0f);
         float t = half / s;
-        v[0] = ((*r)(2, 1) - (*r)(1, 2)) * t;
-        v[1] = ((*r)(0, 2) - (*r)(2, 0)) * t;
-        v[2] = ((*r)(1, 0) - (*r)(0, 1)) * t;
+        v[0] = ((r)(2, 1) - (r)(1, 2)) * t;
+        v[1] = ((r)(0, 2) - (r)(2, 0)) * t;
+        v[2] = ((r)(1, 0) - (r)(0, 1)) * t;
         v[3] = half * s;
     } else {
         const int next[] = {1, 2, 0};
         int i = 0;
 
-        if ((*r)(1, 1) > (*r)(0, 0))
+        if ((r)(1, 1) > (r)(0, 0))
             i = 1;
-        if ((*r)(2, 2) > (*r)(i, i))
+        if ((r)(2, 2) > (r)(i, i))
             i = 2;
 
         int j = next[i];
         int k = next[j];
 
-        float s = hkSqrt((*r)(i, i) - ((*r)(j, j) + (*r)(k, k)) + 1.0f);
+        float s = hkSqrt((r)(i, i) - ((r)(j, j) + (r)(k, k)) + 1.0f);
         float t = half / s;
 
         v[i] = half * s;
-        v[3] = ((*r)(k, j) - (*r)(j, k)) * t;
-        v[j] = ((*r)(j, i) + (*r)(i, j)) * t;
-        v[k] = ((*r)(k, i) + (*r)(i, k)) * t;
+        v[3] = ((r)(k, j) - (r)(j, k)) * t;
+        v[j] = ((r)(j, i) + (r)(i, j)) * t;
+        v[k] = ((r)(k, i) + (r)(i, k)) * t;
     }
 
     _mm_store_ps(&quaternion->x, _mm_load_ps(v));

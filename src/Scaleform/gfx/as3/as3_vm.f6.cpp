@@ -10462,7 +10462,7 @@ namespace Scaleform
                 };
 
                 StringManager& GetStringManager() const { return StringManagerRef; }
-                void exec_callmethod(UInt32 method_index, UInt32 arg_count);
+                void exec_callmethod(unsigned long method_index, unsigned long arg_count);
                 Traits& GetValueTraits(const Value& v) const;
                 bool IsException() const { return HandleException; }
                 void ExecuteUnsafe(const Value& func, const Value& _this, unsigned argc, const Value* argv);
@@ -10771,7 +10771,7 @@ namespace Scaleform
             }
 
             // src: PC_PDB_2019 0x1420de180
-            void VM::exec_callmethod(UInt32 method_index, UInt32 arg_count)
+            void VM::exec_callmethod(unsigned long method_index, unsigned long arg_count)
             {
                 ReadArgsObject args(*this, arg_count);
                 if (IsException())
@@ -11251,7 +11251,7 @@ namespace Scaleform
 
                 StringManager& GetStringManager() const { return StringManagerRef; }
                 XMLSupport& GetXMLSupport() const { return *XMLSupport_; }
-                void exec_callobject(UInt32 arg_count);
+                void exec_callobject(unsigned long arg_count);
                 bool IsException() const { return HandleException; }
                 bool CheckObject(const Value& v);
                 void ThrowTypeError(const Error& e) { ThrowErrorInternal(e, Scaleform_GFx_AS3_fl_TypeErrorTI); }
@@ -11480,7 +11480,7 @@ namespace Scaleform
             }
 
             // src: PC_PDB_2019 0x1420de360
-            void VM::exec_callobject(UInt32 arg_count)
+            void VM::exec_callobject(unsigned long arg_count)
             {
                 ReadArgsObject args(*this, arg_count);
                 if (IsException())
@@ -11827,7 +11827,7 @@ namespace Scaleform
 
                 StringManager& GetStringManager() const { return StringManagerRef; }
                 XMLSupport& GetXMLSupport() const { return *XMLSupport_; }
-                void exec_construct(UInt32 arg_count);
+                void exec_construct(unsigned long arg_count);
                 bool IsException() const { return HandleException; }
                 bool CheckObject(const Value& v);
                 void ThrowTypeError(const Error& e) { ThrowErrorInternal(e, Scaleform_GFx_AS3_fl_TypeErrorTI); }
@@ -12061,7 +12061,7 @@ namespace Scaleform
             }
 
             // src: PC_PDB_2019 0x1420e1110
-            void VM::exec_construct(UInt32 arg_count)
+            void VM::exec_construct(unsigned long arg_count)
             {
                 ReadArgsObject args(*this, arg_count);
                 if (IsException())
@@ -12600,7 +12600,7 @@ public:
         Value result = Value::GetUndefined();
         ExecuteInternalUnsafe(func, _this, result, argc, argv, !discard_result);
     }
-    void exec_constructprop(VMFile& file, const Abc::Multiname& mn, UInt32 arg_count);
+    void exec_constructprop(VMFile& file, const Abc::Multiname& mn, unsigned long arg_count);
 
     unsigned char pad8[0xa0];
     bool HandleException;
@@ -12647,7 +12647,7 @@ inline void VM::ThrowReferenceError(const Error& e) { ThrowErrorInternal(e, Scal
 
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-void VM::exec_constructprop(VMFile& file, const Abc::Multiname& mn, UInt32 arg_count)
+void VM::exec_constructprop(VMFile& file, const Abc::Multiname& mn, unsigned long arg_count)
 {
     ReadArgsMnObjectRef args(file, arg_count, mn);
 
@@ -13289,7 +13289,7 @@ namespace Scaleform
                 };
 
                 StringManager& GetStringManager() const { return StringManagerRef; }
-                void exec_constructsuper(const Traits& ot, UInt32 arg_count);
+                void exec_constructsuper(const Traits& ot, unsigned long arg_count);
                 Traits& GetValueTraits(const Value& v) const;
                 bool IsException() const { return HandleException; }
                 void ExecuteUnsafe(const Value& func, const Value& _this, unsigned argc, const Value* argv);
@@ -13598,7 +13598,7 @@ namespace Scaleform
             }
 
             // src: PC_PDB_2019 0x1420e1900
-            void VM::exec_constructsuper(const Traits& ot, UInt32 arg_count)
+            void VM::exec_constructsuper(const Traits& ot, unsigned long arg_count)
             {
                 ReadArgsObject args(*this, arg_count);
                 if (IsException())

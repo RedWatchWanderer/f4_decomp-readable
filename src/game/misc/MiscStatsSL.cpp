@@ -96,21 +96,21 @@ void* MiscStatManager_VisitStats(void*);
 unsigned int MiscStatManager_GetNumberOfStats(void*);
 void* BGSSaveGameBuffer_ExpandBuffer(void*, int);
 
-void MiscStatManager_SaveGame(BGSSaveGameBuffer* apArg1)
+void MiscStatManager_SaveGame(BGSSaveGameBuffer& apArg1)
 {
     Visitor visit;
     Num uiNum;
-    unsigned int result = MiscStatManager_GetNumberOfStats(apArg1);
+    unsigned int result = MiscStatManager_GetNumberOfStats(&apArg1);
     uiNum.value = result;
-    int value2 = apArg1->m14 + 4;
-    if ((unsigned int)value2 > apArg1->m10)
+    int value2 = apArg1.m14 + 4;
+    if ((unsigned int)value2 > apArg1.m10)
     {
-        BGSSaveGameBuffer_ExpandBuffer(apArg1, value2);
+        BGSSaveGameBuffer_ExpandBuffer(&apArg1, value2);
     }
-    auto t1 = apArg1->m14;
-    (*(int*)((uint8_t*)apArg1->m8 + ((unsigned int)t1))) = result;
-    apArg1->m14 = value2;
-    visit.m8 = apArg1;
+    auto t1 = apArg1.m14;
+    (*(int*)((uint8_t*)apArg1.m8 + ((unsigned int)t1))) = result;
+    apArg1.m14 = value2;
+    visit.m8 = &apArg1;
     visit.m0 = MiscStatManager_SaveStatVisitor_vftable;
     MiscStatManager_VisitStats(&visit);
 }

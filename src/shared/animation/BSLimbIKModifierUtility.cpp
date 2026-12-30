@@ -121,17 +121,17 @@ struct BSLimbIKModifierUtilityCastInfo
     uint8_t unk0c[4];
     void* pWorld;
 
-    bool BSLimbIKModifierUtilityCastInfo_SetCastInfo(hkbContext* source);
+    bool BSLimbIKModifierUtilityCastInfo_SetCastInfo(const hkbContext& source);
 };
 
 Description* Actor_GetCollisionFilter(TypedObject* object, void** scratch);
 void* TESObjectCELL_GetbhkWorld(Resource* resource);
 
 // Looks up the typed object reachable from the source and loads its description value and resource handle.
-bool BSLimbIKModifierUtilityCastInfo::BSLimbIKModifierUtilityCastInfo_SetCastInfo(hkbContext* source)
+bool BSLimbIKModifierUtilityCastInfo::BSLimbIKModifierUtilityCastInfo_SetCastInfo(const hkbContext& source)
 {
     bool result = false;
-    hkbBehaviorGraph* holder = source->holder ? source->holder : source->parent->holder;
+    hkbBehaviorGraph* holder = source.holder ? source.holder : source.parent->holder;
     if (holder)
     {
         SceneNode* node = holder->node;

@@ -161,7 +161,7 @@ struct BGSSaveLoadChangesMap {
     uint8_t unk00[8];
     uint8_t inner[0x28];
     uint8_t lock[8];            // 0x30
-    bool GetChanges(uint32_t key, BGSFormChanges* value);
+    bool GetChanges(uint32_t key, BGSFormChanges& value);
 };
 
 void BSReadWriteLock_LockForRead(void* lock);
@@ -174,10 +174,10 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool BGSSaveLoadChangesMap::GetChanges(uint32_t key, BGSFormChanges* value)
+bool BGSSaveLoadChangesMap::GetChanges(uint32_t key, BGSFormChanges& value)
 {
     ReadGuard guard(lock);
-    return BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(inner, &key, value);
+    return BSTScatterTableBase_GetAtImpl_uint_BGSFormChanges(inner, &key, &value);
 }
 }   // namespace ns_BGSSaveLoadChangesMap_GetChanges
 

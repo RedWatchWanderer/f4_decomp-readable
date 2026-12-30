@@ -30,7 +30,7 @@ void BSFixedStringCS_ctor_char(char*, void*);
 extern char ExamineConfirmMenu_InitData_vftable[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ExamineConfirmMenu_InitData_ctor(char* self, void* apConfirmQuestion, void* apButtonLabel, uint8_t aHasCancelButton)
+char* ExamineConfirmMenu_InitData_ctor(char* self, void* apConfirmQuestion, void* apButtonLabel, bool aHasCancelButton)
 {
     *reinterpret_cast<char**>(((self + 0x8) - 0x8)) = ExamineConfirmMenu_InitData_vftable;
     BSFixedString_ctor_char((self + 0x8));
@@ -280,6 +280,7 @@ void ExamineConfirmMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTim
 
 // @f4 0x140b14f30
 namespace ns_ExamineConfirmMenu_Call {
+class ExamineConfirmMenu;
 // The event argument.  src: reasoned name
 struct Params {
     char pad00[0x30];
@@ -306,7 +307,7 @@ extern "C" void UIMessageQueue_AddMessage(BSFixedString* owner, BSFixedString* n
 
 // Opens either the cancel or the confirm menu depending on the event state.
 // src: reasoned name
-void ExamineConfirmMenu_Call(void* unused, Params* event)
+void ExamineConfirmMenu_Call(ExamineConfirmMenu* unused, Params* event)
 {
     switch (event->state)
     {

@@ -159,7 +159,7 @@ struct SimpleAnimationGraphManagerHolder {
     uint32_t unk0c;
 };
 
-extern "C" bool SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(SimpleAnimationGraphManagerHolder* self, SimpleAnimationGraphManagerHolder** other)
+extern "C" bool SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(const SimpleAnimationGraphManagerHolder* self, SimpleAnimationGraphManagerHolder** other)
 {
     SimpleAnimationGraphManagerHolder* incoming = *(SimpleAnimationGraphManagerHolder* *)&((fields::SimpleAnimationGraphManagerHolder *)self)->spAnimationGraphManager_pPtr;
     SimpleAnimationGraphManagerHolder* cur = *other;

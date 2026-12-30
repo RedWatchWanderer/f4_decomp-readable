@@ -299,6 +299,7 @@ RenderPassArray* BSDistantTreeShaderProperty::GetRenderPasses(void* geometry, ui
 
 // @f4 0x1428891c0
 namespace ns_BSDistantTreeShaderProperty_GetRenderDepthPass {
+class BSGeometry;
 extern void* BSDistantTreeShader_pInstance;
 
 extern void* BSRenderPass_operator_new(int size);
@@ -308,7 +309,7 @@ class NiExtraDataContainer;
 class BSRenderPass;
 class BSDistantTreeShaderProperty {
 public:
-    void* GetRenderDepthPass(void* param);
+    void* GetRenderDepthPass(BSGeometry* param);
 
     void* unk00; void* unk08; void* unk10; void* unk18;
     NiExtraDataContainer* pExtra; void* unk28; void* unk30; void* unk38;
@@ -317,7 +318,7 @@ public:
     void* property;
 };
 
-void* BSDistantTreeShaderProperty::GetRenderDepthPass(void* param)
+void* BSDistantTreeShaderProperty::GetRenderDepthPass(BSGeometry* param)
 {
     if (property == nullptr)
     {
@@ -423,6 +424,7 @@ void* BSDistantTreeShaderProperty_scalar_deleting_dtor(BSDistantTreeShaderProper
 
 // @f4 0x142889340
 namespace ns_BSDistantTreeShaderProperty_GetBaseTexture {
+class NiTexture;
 class BSDistantTreeShaderProperty;
 
 void *BSDistantTreeShaderProperty_GetBaseTexture(const BSDistantTreeShaderProperty *property)

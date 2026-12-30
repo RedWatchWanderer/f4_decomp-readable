@@ -129,7 +129,7 @@ struct hknpVehicleDefaultTransmission
     void** vtable;
 };
 
-float hknpVehicleDefaultTransmission_calcMainTransmittedTorque(hknpVehicleDefaultTransmission* object, hknpVehicleInstance* source, TransmissionOutput* holder)
+float hknpVehicleDefaultTransmission_calcMainTransmittedTorque(hknpVehicleDefaultTransmission* object, const hknpVehicleInstance* source, TransmissionOutput* holder)
 {
     if (holder->flag)
         return 0.0f;

@@ -604,13 +604,13 @@ public:
     void* visdata_SegmentDeltas_pTable;
     BSFixedString name;
 
-    NiSkinInstance* NiSkinInstance_ctor_NiCloningProcess(NiSkinInstance* source, NiCloningProcess& process);
+    NiSkinInstance* NiSkinInstance_ctor_NiCloningProcess(NiSkinInstance& source, NiCloningProcess& process);
     void NiSkinInstance_CopyMembers(NiSkinInstance* clone, NiCloningProcess& process);
     void NiSkinInstance_PostCopy(NiSkinInstance* clone, NiCloningProcess& process);
 };
 
 // Builds a clone of source in this memory: base construction, default fields, then the clone copy steps.
-NiSkinInstance* NiSkinInstance::NiSkinInstance_ctor_NiCloningProcess(NiSkinInstance* source, NiCloningProcess& process)
+NiSkinInstance* NiSkinInstance::NiSkinInstance_ctor_NiCloningProcess(NiSkinInstance& source, NiCloningProcess& process)
 {
     NiObject_ctor(this);
     const void* const** vtableSlot = &vtable;
@@ -634,8 +634,8 @@ NiSkinInstance* NiSkinInstance::NiSkinInstance_ctor_NiCloningProcess(NiSkinInsta
     visdata_SegmentDeltas_pTerminator = &BSTScatterTableKernel_deadbeef_uint_BSFixedString;
     visdata_SegmentDeltas_pTable = 0;
     BSFixedString_ctor_2(&name, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
-    source->NiSkinInstance_CopyMembers(this, process);
-    source->NiSkinInstance_PostCopy(this, process);
+    source.NiSkinInstance_CopyMembers(this, process);
+    source.NiSkinInstance_PostCopy(this, process);
     return this;
 }
 }   // namespace ns_NiSkinInstance_ctor_NiCloningProcess
@@ -2000,10 +2000,10 @@ struct NiSkinInstance {
     uint64_t m_spSkinData;
     uint64_t m_spSkinPartition;
     NiAVObject* m_pkRootParent;
-    void* GetRootParent();
+    NiAVObject* GetRootParent();
 };
 
-void* NiSkinInstance::GetRootParent() {
+NiAVObject* NiSkinInstance::GetRootParent() {
     return m_pkRootParent;
 }
 }   // namespace ns_NiSkinInstance_GetRootParent
@@ -2030,10 +2030,10 @@ struct NiSkinInstance {
     uint64_t unk08;
     uint64_t m_spSkinData;
     NiSkinPartition* m_spSkinPartition;
-    void* GetSkinPartition();
+    NiSkinPartition* GetSkinPartition();
 };
 
-void* NiSkinInstance::GetSkinPartition() {
+NiSkinPartition* NiSkinInstance::GetSkinPartition() {
     return m_spSkinPartition;
 }
 }   // namespace ns_NiSkinInstance_GetSkinPartition

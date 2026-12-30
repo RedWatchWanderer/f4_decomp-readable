@@ -569,21 +569,21 @@ void BSPathingStream_Trait_Read_VelocityObstacle(BSPathingStreamRead* stream, vo
 
 // src: RTTI (slot 12 of MovementPlannerAgentNavmeshBounds's vtable); the function's name is not known. Loads what slot
 // 11 saves (a loaded 0 at +0x40 becomes -1).
-void MovementPlannerAgentNavmeshBounds_LoadGame(MovementPlannerAgentNavmeshBounds* agent, BSPathingStreamRead* stream)
+void MovementPlannerAgentNavmeshBounds_LoadGame(MovementPlannerAgentNavmeshBounds* agent, BSPathingStreamRead& stream)
 {
     {
         uint32_t value;
-        stream->ReadUInt32(&value);
+        stream.ReadUInt32(&value);
         agent->eState = value;
     }
-    stream->ReadFloat(&agent->fNormalizedDeceleration);
-    stream->ReadFloat(&agent->fTimeSinceLastRequest);
-    BSPathingStream_Trait_Read_VelocityObstacle(stream, agent->unk058);
-    stream->ReadHandle(agent->unk308);
+    stream.ReadFloat(&agent->fNormalizedDeceleration);
+    stream.ReadFloat(&agent->fTimeSinceLastRequest);
+    BSPathingStream_Trait_Read_VelocityObstacle(&stream, agent->unk058);
+    stream.ReadHandle(agent->unk308);
     if (agent->eState == 0) {
         agent->eState = 0xFFFFFFFF;
     }
-    stream->ReadFloat(&agent->fNormalizedPathSpeed);
+    stream.ReadFloat(&agent->fNormalizedPathSpeed);
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_LoadGame
 

@@ -607,9 +607,11 @@ void GameScript_BindBGSLocationToScript(VirtualMachine*& machine)
 
 // @f4 0x1413ab790
 namespace ns_GameScript_BindBGSLocationToScript_mem_Location_GetKeywordData_Location_GetKeywordData {
+class BGSKeyword;
+class BGSLocation;
 void BGSLocation_GetKeywordData(void*, void*);
 
-void GameScript_BindBGSLocationToScript_mem_Location_GetKeywordData_Location_GetKeywordData(void*, void*, void* object, void* value)
+void GameScript_BindBGSLocationToScript_mem_Location_GetKeywordData_Location_GetKeywordData(void*, void*, BGSLocation* object, BGSKeyword* value)
 {
     BGSLocation_GetKeywordData(object, value);
 }
@@ -695,11 +697,12 @@ bool IsLoaded(BSScript::IVirtualMachine*, unsigned int, BGSLocation* apLocation)
 
 // @f4 0x1413ab810
 namespace ns_GameScript_BindBGSLocationToScript_mem_Location_Reset_Location_Reset {
+class BGSLocation;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void BGSLocation_Reset(void*, void*, void*);
 
-void GameScript_BindBGSLocationToScript_mem_Location_Reset_Location_Reset(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindBGSLocationToScript_mem_Location_Reset_Location_Reset(void* apArg1, void* apArg2, BGSLocation* apArg3)
 {
     BGSLocation_Reset(apArg3, apArg2, apArg3);
 }

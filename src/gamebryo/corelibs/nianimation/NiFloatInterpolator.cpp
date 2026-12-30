@@ -211,17 +211,17 @@ struct NiFloatInterpolator {
     char unknown1[4];
     const NiFloatData* keyframeData;
 
-    void NiFloatInterpolator_SaveBinary(NiStream* stream);
+    void NiFloatInterpolator_SaveBinary(NiStream& stream);
 };
 
 void NiKeyBasedInterpolator_SaveBinary(NiFloatInterpolator* interpolator, NiStream* stream);
 
-void NiFloatInterpolator::NiFloatInterpolator_SaveBinary(NiStream* stream)
+void NiFloatInterpolator::NiFloatInterpolator_SaveBinary(NiStream& stream)
 {
-    NiKeyBasedInterpolator_SaveBinary(this, stream);
-    NiBinaryStream* output = stream->m_pkOstr;
+    NiKeyBasedInterpolator_SaveBinary(this, &stream);
+    NiBinaryStream* output = stream.m_pkOstr;
     output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(value));
-    stream->WriteInterpolatorData(keyframeData);
+    stream.WriteInterpolatorData(keyframeData);
 }
 }   // namespace ns_NiFloatInterpolator_SaveBinary
 

@@ -553,6 +553,7 @@ void hknpSetBodyOrientationCommand::executeCommand(hknpWorld* world) const
 
 // @f4 0x141770cc0
 namespace ns_hknpActivateBodyCommand_printCommand {
+class hknpWorld;
 extern const char str_activateBody_Id[];
 extern const char str_deactivateBody_Id[];
 
@@ -563,10 +564,10 @@ struct hknpActivateBodyCommand {
     uint64_t unk00;
     int m_bodyId;
     uint8_t m_active;
-    void printCommand(void* unusedArg, void* logger) const;
+    void printCommand(hknpWorld* unusedArg, void* logger) const;
 };
 
-void hknpActivateBodyCommand::printCommand(void* unusedArg, void* logger) const
+void hknpActivateBodyCommand::printCommand(hknpWorld* unusedArg, void* logger) const
 {
     int id = m_bodyId;
     void* stream;
@@ -742,6 +743,7 @@ void hknpAttachBodyCommand_printCommand(int64_t self,uint64_t world,uint64_t out
 
 // @f4 0x141770f40
 namespace ns_hknpCreateBodyCommand_printCommand {
+class hknpWorld;
 void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 
@@ -751,10 +753,10 @@ struct hknpCreateBodyCommand
     uint32_t unk04;
     uint32_t m_bodyId;
     uint32_t m_motionId;
-    void printCommand(void* unused, void* stream);
+    void printCommand(hknpWorld* unused, void* stream);
 };
 
-void hknpCreateBodyCommand::printCommand(void* unused, void* stream)
+void hknpCreateBodyCommand::printCommand(hknpWorld* unused, void* stream)
 {
     uint32_t bodyId = m_motionId;
     uint32_t motionId = m_bodyId;
@@ -784,19 +786,20 @@ void hknpDestroyBodyCommand_printCommand(int64_t self,uint64_t world,uint64_t ou
 
 // @f4 0x141770fc0
 namespace ns_hknpDetachBodyCommand_printCommand {
+class hknpWorld;
 struct hknpDetachBodyCommand
 {
     uint64_t unk00;
     uint32_t m_bodyId;
     uint32_t m_updateInertia;
-    void printCommand(void* unused, void* stream);
+    void printCommand(hknpWorld* unused, void* stream);
 };
 
 void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 void hkOstream_operator_shl_int(void* stream, uint32_t value);
 
-void hknpDetachBodyCommand::printCommand(void* unused, void* stream)
+void hknpDetachBodyCommand::printCommand(hknpWorld* unused, void* stream)
 {
     uint32_t bodyId = m_bodyId;
     void* result = hkOstream_operator_shl_char_2(stream, "detachBody Id=");
@@ -845,6 +848,7 @@ void hknpRebuildBodyCollisionCachesCommand_printCommand(int64_t self,uint64_t wo
 
 // @f4 0x1417710a0
 namespace ns_hknpReintegrateBodyCommand_printCommand {
+class hknpWorld;
 extern char str_t[];
 
 void* hkOstream_operator_shl_char_2(void* self, const char* text);
@@ -856,10 +860,10 @@ struct hknpReintegrateBodyCommand
     void* unk00;
     uint32_t m_bodyId;
     float m_t;
-    void* printCommand(void* unused, void* logger);
+    void* printCommand(hknpWorld* unused, void* logger);
 };
 
-void* hknpReintegrateBodyCommand::printCommand(void* unused, void* logger)
+void* hknpReintegrateBodyCommand::printCommand(hknpWorld* unused, void* logger)
 {
     uint32_t id = m_bodyId;
     void* result = hkOstream_operator_shl_char_2(logger, "reintegrateBody Id=");
@@ -1254,19 +1258,20 @@ void hknpSetBodyMotionCommand_printCommand(int64_t self,uint64_t world,uint64_t 
 
 // @f4 0x1417715d0
 namespace ns_hknpSetBodyMotionPropertiesCommand_printCommand {
+class hknpWorld;
 struct hknpSetBodyMotionPropertiesCommand
 {
     uint64_t unk00;
     uint32_t m_bodyId;
     uint16_t m_motionProperties;
-    void printCommand(void* unused, void* stream);
+    void printCommand(hknpWorld* unused, void* stream);
 };
 
 void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 void hkOstream_operator_shl_ushort(void* stream, uint16_t value);
 
-void hknpSetBodyMotionPropertiesCommand::printCommand(void* unused, void* stream)
+void hknpSetBodyMotionPropertiesCommand::printCommand(hknpWorld* unused, void* stream)
 {
     uint16_t propertiesId = m_motionProperties;
     uint32_t bodyId = m_bodyId;

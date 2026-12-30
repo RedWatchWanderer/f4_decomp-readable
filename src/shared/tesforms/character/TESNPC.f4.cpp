@@ -1374,6 +1374,7 @@ bool TESNPC::GetRootBehaviorGraphName(const TESRace &arRace, SEX aeSex,
 
 // @f4 0x1405b3990
 namespace ns_TESNPC_AddRelationship {
+class BGSRelationship;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);

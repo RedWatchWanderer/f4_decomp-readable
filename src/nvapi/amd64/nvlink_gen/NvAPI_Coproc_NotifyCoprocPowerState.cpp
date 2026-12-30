@@ -14,7 +14,7 @@ extern ModuleInvoke nvapi_vtbl_242;
 
 int ValidateModuleHandle(int moduleId);
 
-int NvAPI_Coproc_NotifyCoprocPowerState(int moduleId, void* argument, void* userData)
+int NvAPI_Coproc_NotifyCoprocPowerState(unsigned long moduleId, void* argument, void* userData)
 {
     struct __declspec(align(16)) CallFrame
     {

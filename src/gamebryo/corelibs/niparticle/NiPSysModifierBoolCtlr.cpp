@@ -20,6 +20,7 @@ void NiPSysModifierBoolCtlr_CopyMembers(void)
 
 // @f4 0x141c80820
 namespace ns_NiPSysModifierBoolCtlr_LoadBinary {
+class NiPSysModifierBoolCtlr;
 struct NiStream
 {
     uint8_t streamState[0x200];
@@ -29,11 +30,11 @@ struct NiStream
 void NiPSysModifierCtlr_LoadBinary(void* record, NiStream* stream);
 void NiStream_ReadLinkID(NiStream* stream);
 
-void NiPSysModifierBoolCtlr_LoadBinary(void* record, NiStream* stream)
+void NiPSysModifierBoolCtlr_LoadBinary(NiPSysModifierBoolCtlr* record, NiStream& stream)
 {
-    NiPSysModifierCtlr_LoadBinary(record, stream);
-    if (stream->m_uiNifFileVersion < 0x0a010068)
-        return NiStream_ReadLinkID(stream);
+    NiPSysModifierCtlr_LoadBinary(record, &stream);
+    if (stream.m_uiNifFileVersion < 0x0a010068)
+        return NiStream_ReadLinkID(&stream);
 }
 }   // namespace ns_NiPSysModifierBoolCtlr_LoadBinary
 
@@ -181,6 +182,7 @@ finish:
 
 // @f4 0x141c80ad0
 namespace ns_NiPSysModifierBoolCtlr_CreateBlendInterpolator {
+class NiPSysModifierBoolCtlr;
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -190,7 +192,7 @@ void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void* MemoryManager_Allocate(MemoryManager* pool, int size, int flags, int reserved);
 void NiBlendBoolInterpolator_ctor_bool(void* slot, uint8_t flag, float value, uint8_t extra);
 
-void NiPSysModifierBoolCtlr_CreateBlendInterpolator(void* object, uint32_t index, uint8_t flag, void* context, float value, uint8_t extra)
+void NiPSysModifierBoolCtlr_CreateBlendInterpolator(const NiPSysModifierBoolCtlr* object, uint32_t index, bool flag, void* context, float value, uint8_t extra)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

@@ -3638,7 +3638,7 @@ TriShape* BSGraphics_Renderer_CreateTriShape_IndexBuffer(void* apArg1, VertexBuf
 // @f4 0x141d0bf80
 namespace ns_BSGraphics_Renderer_SetTriShapeStreamDynamicFlags {
 extern __declspec(thread) int BSGraphics_uiStreamingDynamicFlags;
-void BSGraphics_Renderer_SetTriShapeStreamDynamicFlags(void*, int value)
+void BSGraphics_Renderer_SetTriShapeStreamDynamicFlags(void*, unsigned int value)
 {
     BSGraphics_uiStreamingDynamicFlags = value;
 }
@@ -5686,7 +5686,7 @@ extern void* BSGraphics_pImmediateContext;
 void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_CSSetBufferUAV(int, void*);
 
-void BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(void* apArg1, int apArg2, void* apArg3)
+void BSGraphics_Renderer_CSSetBufferUAV_VertexBuffer(void* apArg1, unsigned int apArg2, void* apArg3)
 {
     BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
     BSGraphics_CSSetBufferUAV(apArg2, apArg3);
@@ -5699,7 +5699,7 @@ extern void* BSGraphics_pImmediateContext;
 void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_CSSetBufferSR(int, void*);
 
-void BSGraphics_Renderer_CSSetBufferSR_VertexBuffer(void* apArg1, int apArg2, void* apArg3)
+void BSGraphics_Renderer_CSSetBufferSR_VertexBuffer(void* apArg1, unsigned int apArg2, void* apArg3)
 {
     BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
     BSGraphics_CSSetBufferSR(apArg2, apArg3);
@@ -5712,7 +5712,7 @@ extern void* BSGraphics_pImmediateContext;
 void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_VSSetBufferSR(int, void*);
 
-void BSGraphics_Renderer_VSSetBufferSR_VertexBuffer(void* apArg1, int apArg2, void* apArg3)
+void BSGraphics_Renderer_VSSetBufferSR_VertexBuffer(void* apArg1, unsigned int apArg2, void* apArg3)
 {
     BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
     BSGraphics_VSSetBufferSR(apArg2, apArg3);
@@ -5725,7 +5725,7 @@ extern void* BSGraphics_pImmediateContext;
 void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_VSSetBufferSR(int, void*);
 
-void BSGraphics_Renderer_VSSetBufferSR_IndexBuffer(void* apArg1, int apArg2, void* apArg3)
+void BSGraphics_Renderer_VSSetBufferSR_IndexBuffer(void* apArg1, unsigned int apArg2, void* apArg3)
 {
     BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
     BSGraphics_VSSetBufferSR(apArg2, apArg3);
@@ -5738,7 +5738,7 @@ extern void* BSGraphics_pImmediateContext;
 void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_VSSetBufferSR(int, void*);
 
-void BSGraphics_Renderer_VSSetBufferSR_ByteBuffer(void* apArg1, int apArg2, void* apArg3)
+void BSGraphics_Renderer_VSSetBufferSR_ByteBuffer(void* apArg1, unsigned int apArg2, void* apArg3)
 {
     BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
     BSGraphics_VSSetBufferSR(apArg2, apArg3);
@@ -5945,7 +5945,7 @@ extern void* BSGraphics_pImmediateContext;
 void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_CSSetBufferUAV(int, void*);
 
-void BSGraphics_Renderer_CSSetBufferUAV_IndexBuffer(void* apArg1, int apArg2, void* apArg3)
+void BSGraphics_Renderer_CSSetBufferUAV_IndexBuffer(void* apArg1, unsigned int apArg2, void* apArg3)
 {
     BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
     BSGraphics_CSSetBufferUAV(apArg2, apArg3);
@@ -5958,7 +5958,7 @@ extern void* BSGraphics_pImmediateContext;
 void BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(void*, void*, void*);
 void BSGraphics_CSSetBufferSR(int, void*);
 
-void BSGraphics_Renderer_CSSetBufferSR_IndexBuffer(void* apArg1, int apArg2, void* apArg3)
+void BSGraphics_Renderer_CSSetBufferSR_IndexBuffer(void* apArg1, unsigned int apArg2, void* apArg3)
 {
     BSGraphics_WaitBufferUntilReady_ID3D11DeviceContext(apArg3, BSGraphics_pImmediateContext, apArg3);
     BSGraphics_CSSetBufferSR(apArg2, apArg3);
@@ -7645,15 +7645,16 @@ BSGraphics::Texture* BSGraphics::Renderer::CreateEmptyTexture(unsigned int auiWi
 
 // @f4 0x141d0ec70
 namespace ns_BSGraphics_Renderer_CreateTextureFromStream {
+class BSResourceNiBinaryStream;
 void BSGraphics_CreateLooseDDSTexture(void* target, bool a, bool b);
 
 // Reasoned: an interface method that forwards to a free function; the owner and the third argument are not used.
 struct Renderer
 {
-    void BSGraphics_Renderer_CreateTextureFromStream(void* target, void*, bool a, bool b);
+    void BSGraphics_Renderer_CreateTextureFromStream(BSResourceNiBinaryStream* target, void*, bool a, bool b);
 };
 
-void Renderer::BSGraphics_Renderer_CreateTextureFromStream(void* target, void*, bool a, bool b)
+void Renderer::BSGraphics_Renderer_CreateTextureFromStream(BSResourceNiBinaryStream* target, void*, bool a, bool b)
 {
     BSGraphics_CreateLooseDDSTexture(target, a, b);
 }
@@ -7684,14 +7685,14 @@ struct TextureStreamData
 
 struct Renderer
 {
-    Texture* BSGraphics_Renderer_CreateStreamingTexture(Src* src, void* unused, uint8_t d, void** p, uint8_t e);
+    Texture* BSGraphics_Renderer_CreateStreamingTexture(Src* src, void* unused, bool d, void** p, bool e);
 };
 
 bool BSGraphics_CreateStreamingDDSTexture(Src* src, Texture** out, uint8_t d, void** p, uint8_t e);
 void* BSTextureStreamer_TextureDescHeader_QChunkA(Src* src);
 TextureStreamData* BSGraphics_Renderer_CreateTextureStreamData(Renderer* self, void* a, void* b, uint32_t c, uint32_t d);
 
-Texture* Renderer::BSGraphics_Renderer_CreateStreamingTexture(Src* src, void* unused, uint8_t d, void** p, uint8_t e)
+Texture* Renderer::BSGraphics_Renderer_CreateStreamingTexture(Src* src, void* unused, bool d, void** p, bool e)
 {
     Texture* node = 0;
     if (BSGraphics_CreateStreamingDDSTexture(src, &node, d, p, e))
@@ -8415,7 +8416,7 @@ public:
     virtual void dispatch(void* a, int b, int c, int d, int e, void* f, int g, Node* h) = 0;
 };
 
-void BSGraphics_Renderer_CopyTexture(void* self, Texture* src, Texture* dst, int auiX, int auiY, int auiWidth, int auiHeight)
+void BSGraphics_Renderer_CopyTexture(void* self, Texture* src, Texture* dst, unsigned int auiX, unsigned int auiY, unsigned int auiWidth, unsigned int auiHeight)
 {
     Node node;
     node.minX = auiX;
@@ -12272,6 +12273,7 @@ void BSGraphics_Renderer_RegisterForAlphaTestMergeInstancedZPrePass(uint64_t sel
 
 // @f4 0x141d12980
 namespace ns_BSGraphics_Renderer_DoZPrePass {
+class NiCamera;
 // Direct3D 11 layouts (public API facts: vtable slot order and struct fields).
 struct BufferDesc
 {
@@ -12598,7 +12600,7 @@ static inline ShadowState* GetState()
     return rc ? &rc->state : &BSGraphics_pDefaultContext->state;
 }
 
-void BSGraphics_Renderer_DoZPrePass(void* unused, void* firstTarget, void* secondTarget, float afFPNear, float afFPFar, float afNear, float afFar)
+void BSGraphics_Renderer_DoZPrePass(void* unused, NiCamera* firstTarget, NiCamera* secondTarget, float afFPNear, float afFPFar, float afNear, float afFar)
 {
     uint64_t last1, last2, lastTexture2, last3, last4, lastTexture4;
     BufferDesc desc5, desc6;
@@ -12835,6 +12837,7 @@ void* BSGraphics_Renderer_GetScaleformTextureType(void* unused, Source* const* s
 
 // @f4 0x141d13990
 namespace ns_BSGraphics_Renderer_GetScaleformTextureTypeFromRenderTarget {
+struct ID3D11Texture2D;
 struct RenderTarget {
     void* value;     // 00
     void* unk08[5];
@@ -12855,6 +12858,7 @@ void* Renderer::GetScaleformTextureTypeFromRenderTarget(unsigned int i) const
 
 // @f4 0x141d139b0
 namespace ns_BSGraphics_Renderer_GetScaleformSurfaceType {
+struct ID3D11View;
 struct RenderTarget {
     void* unk00;     // 00
     void* unk08;     // 08
@@ -12877,6 +12881,7 @@ void* Renderer::GetScaleformSurfaceType(unsigned int i) const
 
 // @f4 0x141d139d0
 namespace ns_BSGraphics_Renderer_GetScaleformDepthSurfaceType {
+struct ID3D11View;
 struct Entry {
     void* value;          // 00
     char unk08[0x90];
@@ -15338,11 +15343,11 @@ Object10* BSTLocklessQueue_PtrMultiProdCons_unsigned_int_32_0_Next(void*);
 
 struct Renderer
 {
-    void DestroyDepthStencilTarget(int aTarget);
+    void DestroyDepthStencilTarget(unsigned int aTarget);
 };
 
 // src: PC_PDB_2019 0x141d157a0
-void Renderer::DestroyDepthStencilTarget(int aTarget)
+void Renderer::DestroyDepthStencilTarget(unsigned int aTarget)
 {
     Object* sub = (Object*)((uint8_t*)this + (((unsigned __int64)(unsigned int)aTarget) * 0x98));
     Object2* cur = (Object2*)&sub->m1d80;
@@ -15755,7 +15760,7 @@ struct Renderer
 {
     uint8_t pad0[0x2590];
     unsigned char m2590; // +0x2590
-    void CopyRenderTargetToClipboard(int apArg2);
+    void CopyRenderTargetToClipboard(unsigned int apArg2);
 };
 
 extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
@@ -15772,7 +15777,7 @@ extern "C" __declspec(dllimport) void* __stdcall HeapFree(void*, int, void*);
 extern "C" __declspec(dllimport) void* __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) int __stdcall ReadFile(void*, void*, int, void*, __int64);
 
-void Renderer::CopyRenderTargetToClipboard(int apArg2)
+void Renderer::CopyRenderTargetToClipboard(unsigned int apArg2)
 {
     int tmp;
     void* value = ((void**)this)[(((unsigned __int64)(unsigned int)apArg2) * 3) + (((unsigned __int64)(unsigned int)apArg2) * 3) + 333];
@@ -16227,10 +16232,11 @@ ID3D11Query* AllocateEventQuery()
 
 // @f4 0x141d165c0
 namespace ns_BSGraphics_ReleaseEventQuery {
+struct ID3D11Query;
 extern "C" uint8_t BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_TryAdd(void* self, void* arg);
 extern "C" void* EventQueryPool;
 
-extern "C" void BSGraphics_ReleaseEventQuery(void* self)
+extern "C" void BSGraphics_ReleaseEventQuery(ID3D11Query* self)
 {
     if (BSTLocklessQueue_PtrMultiProdCons_ID3D11Query_256_0_TryAdd(&EventQueryPool, self) == 0) {
         void** vtable = *reinterpret_cast<void***>(self);
@@ -19689,7 +19695,7 @@ extern "C" __declspec(dllimport) void* __stdcall CreateFileA(void*, int, int, in
 void* BSsprintf_char_uint64(void*, int, const char*, void*, int);
 extern "C" __declspec(dllimport) void* __stdcall WriteFile(void*, void*, int, void*, __int64);
 
-void BSGraphics_CreateShaderCache_PixelShader(void* apArg1, int apArg2, void* apArg3, ID3D10Blob* apArg4)
+void BSGraphics_CreateShaderCache_PixelShader(void* apArg1, unsigned int apArg2, void* apArg3, ID3D10Blob* apArg4)
 {
     unsigned char tmp[272];
     unsigned char tmp2[6];
@@ -20479,7 +20485,7 @@ void RenderAlphaTestZPrePass(const BSGraphics::RendererShadowState &rshadowState
 namespace ns_BSGraphics_EnableBypassHeap {
 extern __declspec(thread) uint8_t BSD3DResourceCreator_bCreateBypassHeap;
 
-uint8_t BSGraphics_EnableBypassHeap(uint8_t abEnable)
+uint8_t BSGraphics_EnableBypassHeap(bool abEnable)
 
 {
   uint8_t value1;
@@ -23127,6 +23133,9 @@ void Renderer::ApplyConstantGroupVS(ConstantGroup* apConstantGroup, ConstantGrou
 
 // @f4 0x141d1eaa0
 namespace ns_BSCreateWindow {
+struct HINSTANCE__;
+struct HMENU__;
+struct HWND__;
 extern "C" __declspec(dllimport) void* __stdcall CreateWindowExA(
     uint32_t dwExStyle,
     const char* lpClassName,
@@ -23144,14 +23153,14 @@ extern "C" __declspec(dllimport) void* __stdcall CreateWindowExA(
 extern "C" void* BSCreateWindow(
     const char* lpClassName,
     const char* lpWindowName,
-    uint32_t dwStyle,
+    unsigned long dwStyle,
     int X,
     int Y,
     int nWidth,
     int nHeight,
-    void* hWndParent,
-    void* hMenu,
-    void* hInstance,
+    HWND__* hWndParent,
+    HMENU__* hMenu,
+    HINSTANCE__* hInstance,
     void* lpParam)
 {
     return CreateWindowExA(0, lpClassName, lpWindowName, dwStyle, X, Y, nWidth, nHeight,
@@ -24885,7 +24894,7 @@ void BSGraphics_RendererShadowState_Invalidate(uint64_t self)
 
 // @f4 0x141d200f0
 namespace ns_BSGraphics_RendererShadowState_IsDirty {
-uint32_t BSGraphics_RendererShadowState_IsDirty(uint32_t* object, uint32_t count)
+uint32_t BSGraphics_RendererShadowState_IsDirty(uint32_t* object, int count)
 {
     uint32_t mask = 1u << count;
     return mask & *object;

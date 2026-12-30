@@ -2599,12 +2599,12 @@ struct TextFormat
     uint8_t flags48;
     uint8_t unk49;
     uint16_t flags4a;
-    void SetBold(uint8_t enable);
+    void SetBold(bool enable);
 };
 
 void Scaleform_RefCountImpl_Release(void* object);
 
-void TextFormat::SetBold(uint8_t enable)
+void TextFormat::SetBold(bool enable)
 {
     uint16_t flags = flags4a;
     if (((uint8_t)(flags >> 11) & 1) != 0 && (flags48 & 1) != enable)

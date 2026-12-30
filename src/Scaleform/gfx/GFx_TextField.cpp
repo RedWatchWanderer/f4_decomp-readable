@@ -9514,7 +9514,7 @@ void Scaleform_Render_Text_DocView_SetVScrollOffset(void* buffer, uint32_t count
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(Outer*);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
-bool Scaleform_GFx_TextField_OnMouseWheelEvent(TextField* object, uint32_t amount)
+bool Scaleform_GFx_TextField_OnMouseWheelEvent(TextField* object, int amount)
 {
     if (((uint8_t)(object->flags >> 7) & 1) != 0)
     {
@@ -10200,14 +10200,14 @@ struct DocView {
 struct TextField {
     uint8_t unk000[0xe0];
     DocView* holder;
-    void ResetBlink(uint8_t a, uint8_t b);
+    void ResetBlink(bool a, bool b);
 };
 
 void Scaleform_GFx_Text_EditorKit_ResetBlink(EditorKit* inner, uint8_t a, uint8_t b);
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(LocalOuter*);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
-void TextField::ResetBlink(uint8_t a, uint8_t b)
+void TextField::ResetBlink(bool a, bool b)
 {
     EditorKit* inner = holder->inner;
     if (inner != 0 && !inner->unk10())
@@ -10726,13 +10726,13 @@ struct DocView {
 struct TextField {
     uint8_t unk00[0xe0];
     DocView* inner;
-    void* SetBackgroundColor(uint32_t value);
+    void* SetBackgroundColor(unsigned long value);
 };
 
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(TextField* outer);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void* value);
 
-void* TextField::SetBackgroundColor(uint32_t value)
+void* TextField::SetBackgroundColor(unsigned long value)
 {
     inner->flags = value;
     return Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode(this));
@@ -12010,14 +12010,14 @@ struct TextField
 {
     uint8_t unk00[0xE0];
     DocView *inner;
-    void SetWideCursor(char flag);
+    void SetWideCursor(bool flag);
 };
 
 void Scaleform_GFx_Text_EditorKit_ClearWideCursor(EditorKit *sub);
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(Outer*);
 void* Scaleform_Render_TreeText_NotifyLayoutChanged(void*);
 
-void TextField::SetWideCursor(char flag)
+void TextField::SetWideCursor(bool flag)
 {
     EditorKit *sub = inner->sub;
     if (sub)

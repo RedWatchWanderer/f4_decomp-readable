@@ -274,6 +274,9 @@ bool Cmd_GenerateCoverDebug_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x14052dd40
 namespace ns_Script_SetPathSprinting {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 // The type byte of a form.  src: reasoned name
 struct TESObjectREFR
 {
@@ -442,6 +445,7 @@ bool Script::ToggleMotionDriven(SCRIPT_PARAMETER const* apParameters, char const
 
 // @f4 0x14052df90
 namespace ns_Script_ToggleControlsDriven {
+struct SCRIPT_PARAMETER;
 class Unknown_Script;
 class Unknown_Locals;
 
@@ -491,13 +495,13 @@ extern TESObjectREFR* pPlayer_2;
 
 // Console command ToggleControlsDriven: 0 or 1 sets the actor's movement controls-driven or AI-driven, 2 toggles it.
 // src: strings
-bool Script_ToggleControlsDriven(const void* parameters, const char* data, TESObjectREFR* object, TESObjectREFR* container,
-                   Unknown_Script* script, Unknown_Locals* locals, double* result, uint32_t* offset)
+bool Script_ToggleControlsDriven(const SCRIPT_PARAMETER* parameters, const char* data, TESObjectREFR* object, TESObjectREFR* container,
+                   Unknown_Script* script, Unknown_Locals* locals, double* result, unsigned int& offset)
 {
     uint32_t mode = 2;
     TESObjectREFR* actor = object->cFormType == 0x41 ? object : nullptr;
     if (actor) {
-        if (Script_ParseParameters(parameters, data, offset, object, container, script, locals, &mode)) {
+        if (Script_ParseParameters(parameters, data, &offset, object, container, script, locals, &mode)) {
             if (Actor_QMovementControllerNPC(actor)->unk00) {
                 if (mode <= 2) {
                     if (mode == 1) {
@@ -995,6 +999,10 @@ bool Script_TogglePapyrusGlobalProfiler()
 
 // @f4 0x14052e990
 namespace ns_Script_ReloadPapyrusScript {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct ScriptReloadEntry {
     void* owner;
     void* value;
@@ -1155,10 +1163,10 @@ void TESDataHandler_CloseAllTES(TESDataHandler* handler, bool refresh);
 
 bool Script_HotLoadPlugin(const ConditionParameters* parameters, const uint8_t* script,
     ObjectReference* subject, ConditionSource* source, ConditionState* state,
-    ReferenceList* references, float*, uint32_t* cursor)
+    ReferenceList* references, float*, unsigned int& cursor)
 {
     char pluginName[512];
-    if (Script_ParseParameters(parameters, script, cursor, subject, source, state, references, pluginName))
+    if (Script_ParseParameters(parameters, script, &cursor, subject, source, state, references, pluginName))
     {
         TESDataHandler_HotLoadPlugin(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pluginName);
         TESDataHandler_CloseAllTES(BSTSingletonSDMBase_pinstanceS_TESDataHandler, true);
@@ -1720,6 +1728,10 @@ bool Script_DownloadUGCFunction()
 
 // @f4 0x140530b70
 namespace ns_Script_UpdateFlexSettings {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 template <class T>
 struct FlexSetting {
     void* vtable;
@@ -2246,12 +2258,12 @@ void BSVisit_TraverseScenegraphGeometries_lambda_81119e01(SceneNode* node, const
 
 bool Script_ToggleSegmentVisibility(const ScriptParameter* parameters, const uint8_t* bytecode,
     TESObjectREFR* subject, TESObjectREFR* owner, Script* script,
-    ScriptEventList* events, double* result, uint32_t* opcodeOffset)
+    ScriptEventList* events, double* result, unsigned int& opcodeOffset)
 {
     uint32_t color = 0x00ffff00;
     uint32_t intensity = 0xff;
     if (subject && subject->AsActor() &&
-        Script_ParseParameters(parameters, bytecode, opcodeOffset, subject, owner,
+        Script_ParseParameters(parameters, bytecode, &opcodeOffset, subject, owner,
             script, events, &color, &intensity))
     {
         const TintUpdate update = { &color, &intensity };

@@ -528,6 +528,7 @@ void FirstPersonState_Clear3D(Record* self)
 
 // @f4 0x141243e00
 namespace ns_FirstPersonState_ShouldHandleEvent {
+class FirstPersonState;
 struct InputEvent;
 struct Object2;
 struct Object3;

@@ -1649,7 +1649,7 @@ extern unsigned char Scaleform_Formatter_vftable[];
 extern unsigned char Scaleform_LongFormatter_vftable_Formatter[];
 extern unsigned char Scaleform_LongFormatter_vftable_String[];
 
-LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_ulong(LongFormatter* apArg1, void* apArg2, int apArg3)
+LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_ulong(LongFormatter* apArg1, void* apArg2, unsigned long apArg3)
 {
     apArg1->m8 = apArg2;
     apArg1->m10 = 0;
@@ -4224,11 +4224,11 @@ struct DoubleFormatter {
     uint64_t Value;
     uint64_t Len;
     uint8_t unk48;
-    void AppendSignCharLeft(uint8_t plus, uint8_t minus);
+    void AppendSignCharLeft(bool plus, bool minus);
 };
 char* Scaleform_AppendCharLeft(char*,char*,uint32_t);
 
-void DoubleFormatter::AppendSignCharLeft(uint8_t plus, uint8_t minus)
+void DoubleFormatter::AppendSignCharLeft(bool plus, bool minus)
 {
     Source* source = pParentFmt;
     if (source != 0)
@@ -4300,11 +4300,11 @@ struct LongFormatter {
     char* cursor;
     uint8_t unk30[0x10];
     uint8_t buffer;
-    void AppendSignCharLeft(uint8_t forceSign);
+    void AppendSignCharLeft(bool forceSign);
 };
 char* Scaleform_AppendCharLeft(char*, char*, uint32_t);
 
-void LongFormatter::AppendSignCharLeft(uint8_t forceSign)
+void LongFormatter::AppendSignCharLeft(bool forceSign)
 {
     Inner* inner = this->inner;
     if (inner != 0)
@@ -8041,10 +8041,10 @@ struct NumericBase
 {
     uint32_t unk00;
     uint8_t flags;
-    void SetPrefixChar(uint8_t value);
+    void SetPrefixChar(char value);
 };
 
-void NumericBase::SetPrefixChar(uint8_t value)
+void NumericBase::SetPrefixChar(char value)
 {
     flags &= 0x80;
     flags |= value & 0x7f;
@@ -8100,10 +8100,10 @@ struct NumericBase
     uint8_t unk03;
     uint8_t unk04;
     uint8_t flags;
-    void SetSeparatorChar(uint8_t value);
+    void SetSeparatorChar(char value);
 };
 
-void NumericBase::SetSeparatorChar(uint8_t value)
+void NumericBase::SetSeparatorChar(char value)
 {
     flags &= 0x80;
     flags |= value & 0x7f;
@@ -8121,10 +8121,10 @@ struct NumericBase
     uint8_t unk04;
     uint8_t unk05;
     uint8_t flags06;
-    void SetSharpSign(uint8_t value);
+    void SetSharpSign(bool value);
 };
 
-void NumericBase::SetSharpSign(uint8_t value)
+void NumericBase::SetSharpSign(bool value)
 {
     flags06 &= 0xf7;
     flags06 |= (uint8_t)((value & 1) << 3);
@@ -8141,10 +8141,10 @@ struct NumericBase
     uint8_t unk03;
     uint8_t unk04;
     uint8_t flags;
-    void SetShowSign(uint8_t value);
+    void SetShowSign(bool value);
 };
 
-void NumericBase::SetShowSign(uint8_t value)
+void NumericBase::SetShowSign(bool value)
 {
     flags &= 0x7f;
     flags |= (uint8_t)(value << 7);
@@ -8194,7 +8194,7 @@ class FmtResource
 class NumericBase
 {
 protected:
-    void    ULong2String(char* buff, UInt32 value, bool separator, unsigned base = 10);
+    void    ULong2String(char* buff, unsigned long value, bool separator, unsigned base = 10);
 protected:
     unsigned Precision:5;
     char     PrefixChar:7;
@@ -8205,7 +8205,7 @@ protected:
 };
 }
 namespace Scaleform {
-void NumericBase::ULong2String(char* buff, UInt32 value, bool separator, unsigned base)
+void NumericBase::ULong2String(char* buff, unsigned long value, bool separator, unsigned base)
 {
     typedef UInt32 ValueType;
     const char*   chars;

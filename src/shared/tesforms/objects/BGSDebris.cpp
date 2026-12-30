@@ -101,9 +101,10 @@ void BGSDebrisData::BGSDebrisData_SetFileName( const char* str )
 
 // @f4 0x1402ead10
 namespace ns_BGSDebrisData_Copy {
+struct BGSDebrisData;
 extern "C" void BGSDebrisData_SetFileName(void* self, void* ptr);
 
-extern "C" void BGSDebrisData_Copy(void* self, void* other)
+extern "C" void BGSDebrisData_Copy(BGSDebrisData* self, BGSDebrisData* other)
 {
     if (other == nullptr) {
         return;
@@ -230,10 +231,11 @@ void BGSDebris_TestHavokLayer_char(void* owner)
 
 // @f4 0x1402eb270
 namespace ns_BGSDebris_TestHavokLayer_NiAVObject {
+class NiAVObject;
 void BSVisit_TraverseScenegraphNPCollision_lambda_1ce18dab(void* object, bool** found); // visits the object, setting *found on a hit
 
 // Whether the visit finds anything in the object (false without an object).
-bool BGSDebris_TestHavokLayer_NiAVObject(void* object)
+bool BGSDebris_TestHavokLayer_NiAVObject(NiAVObject* object)
 {
     bool* pointer;
     bool found = false;
@@ -731,11 +733,11 @@ BGSDebrisData* BGSDebrisData_ctor(void* memory) throw();
 class BGSDebris
 {
 public:
-    BGSDebrisData* BGSDebris_AddDebrisData_char(uint8_t flagA, const char* name, uint8_t flagB);
+    BGSDebrisData* BGSDebris_AddDebrisData_char(char flagA, const char* name, char flagB);
     void BGSDebris_AddDebrisData_BGSDebrisData(BGSDebrisData* node) throw();
 };
 
-BGSDebrisData* BGSDebris::BGSDebris_AddDebrisData_char(uint8_t flagA, const char* name, uint8_t flagB)
+BGSDebrisData* BGSDebris::BGSDebris_AddDebrisData_char(char flagA, const char* name, char flagB)
 {
     if (name && flagA) {
         size_t length = strlen(name);

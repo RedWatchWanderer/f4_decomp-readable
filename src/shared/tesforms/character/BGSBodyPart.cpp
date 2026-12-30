@@ -557,9 +557,10 @@ bool BGSBodyPart_IsDamageable(ObjectData* object)
 
 // @f4 0x14055d060
 namespace ns_BGSBodyPart_HideLimb {
+class NiAVObject;
 void BSVisit_TraverseScenegraphGeometries_lambda_692286e6(void* object, uint8_t** valuePtr);
 
-void BGSBodyPart_HideLimb(uint8_t value, void* object)
+void BGSBodyPart_HideLimb(uint8_t value, NiAVObject* object)
 {
     if (object != nullptr)
     {
@@ -571,6 +572,7 @@ void BGSBodyPart_HideLimb(uint8_t value, void* object)
 
 // @f4 0x14055d0a0
 namespace ns_BGSBodyPart_HideOnCrippleGeometry {
+class NiAVObject;
 // The wrapper carrying the value pointer.  src: reasoned name
 struct ValueRef {
     const uint32_t* m_pValue;   // +0x00
@@ -580,7 +582,7 @@ struct ValueRef {
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_85893f47(void* pObject, ValueRef* pRef);
 
 // Runs the operation when the object is present.  src: reasoned name
-void BGSBodyPart_HideOnCrippleGeometry(uint32_t uValue, void* pObject)
+void BGSBodyPart_HideOnCrippleGeometry(uint32_t uValue, NiAVObject* pObject)
 {
     if (pObject == NULL)
         return;
@@ -594,9 +596,10 @@ void BGSBodyPart_HideOnCrippleGeometry(uint32_t uValue, void* pObject)
 
 // @f4 0x14055d0e0
 namespace ns_BGSBodyPart_ShowLimb {
+class NiAVObject;
 void BSVisit_TraverseScenegraphGeometries_lambda_472c18a3(void* object, uint8_t** valuePtr);
 
-void BGSBodyPart_ShowLimb(uint8_t value, void* object)
+void BGSBodyPart_ShowLimb(uint8_t value, NiAVObject* object)
 {
     if (object != nullptr)
     {
@@ -612,7 +615,7 @@ struct NiAVObject { char pad[8]; };
 
 void BSVisit_TraverseScenegraphGeometries_lambda_74dd28ad(NiAVObject* self, void** args);
 
-void BGSBodyPart_HideShowMeatcap(NiAVObject* self, uint32_t a, uint32_t b, uint8_t c, uint64_t d)
+void BGSBodyPart_HideShowMeatcap(NiAVObject* self, uint32_t a, uint32_t b, bool c, uint64_t d)
 {
     if (self) {
         void* args[4] = { &a, &b, &c, &d };

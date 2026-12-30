@@ -1245,7 +1245,7 @@ extern uint32_t TESModelDB_ExistsIn(uint64_t);
 extern uint32_t BGSMod_Attachment_Mod_GetHighResLODModel(uint64_t, uint64_t, uint32_t);
 extern uint32_t BGSMod_Attachment_Mod_GetFirstPersonModel(uint64_t, uint64_t, uint32_t);
 
-char BGSMod_Attachment_Mod_GetHighResOrFirstPersonModelName(uint64_t self,char abFirstPerson,int64_t apOutModelNameBuffer,uint32_t auiOutModelNameBufferSize)
+char BGSMod_Attachment_Mod_GetHighResOrFirstPersonModelName(uint64_t self,bool abFirstPerson,int64_t apOutModelNameBuffer,uint32_t auiOutModelNameBufferSize)
 {
   char value1;
 
@@ -2769,6 +2769,7 @@ uint32_t Mod::Attach3D(LoadData& arData, const char* apSuffix) const
 
 // @f4 0x1402f3570
 namespace ns_BGSMod_Attachment_Mod_Attach3D_NiNode {
+class NiNode;
 extern "C" int BSFixedString_QLength(void* self);
 extern "C" char TESObjectREFR_HasAddonFlags(void* self);
 extern "C" char BSConnectPoint_Connect(void* self);
@@ -2788,7 +2789,7 @@ struct Stack {
     uint8_t unk1c;
 };
 
-extern "C" int BGSMod_Attachment_Mod_Attach3D_NiNode(Mod* self, void* a, void* b, void* c)
+extern "C" int BGSMod_Attachment_Mod_Attach3D_NiNode(Mod* self, NiNode* a, NiNode* b, void* c)
 {
     int result;
     if (BSFixedString_QLength(&self->unk18[0x38]) != 0) {
@@ -6556,10 +6557,10 @@ struct BSQueuedResourceCollectionBase {
     uint64_t unk38;
     uint64_t unk40;
     QueuedFile* spParent;
-    void* QParent();
+    QueuedFile* QParent();
 };
 
-void* BSQueuedResourceCollectionBase::QParent() {
+QueuedFile* BSQueuedResourceCollectionBase::QParent() {
     return spParent;
 }
 }   // namespace ns_BSQueuedResourceCollectionBase_QParent

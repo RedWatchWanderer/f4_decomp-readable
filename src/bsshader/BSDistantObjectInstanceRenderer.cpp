@@ -823,6 +823,7 @@ void BSDistantObjectInstanceRenderer::Render() {
 
 // @f4 0x142830940
 namespace ns_BSDistantObjectInstanceRenderer_CreateTransformBuffer {
+class BSDistantObjectInstanceRenderer;
 extern char BSGraphics_gRenderer[];
 struct BSDistantObjectInstanceDataBlock {
     char pad00[0x10];
@@ -833,7 +834,7 @@ struct BSDistantObjectInstanceDataBlock {
 void BSGraphics_Renderer_CreateStructuredBuffer(void* table, uint32_t kind, uint32_t size, bool a, bool b, void* data, bool c, bool d);
 
 // Registers the item's data (kind 0x20) with the table at 0x1461e0900.
-void BSDistantObjectInstanceRenderer_CreateTransformBuffer(void* self, BSDistantObjectInstanceDataBlock* item)
+void BSDistantObjectInstanceRenderer_CreateTransformBuffer(BSDistantObjectInstanceRenderer* self, BSDistantObjectInstanceDataBlock* item)
 {
     BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, 0x20, item->uiInstanceCount, true, false, item->pData, false, false);
 }

@@ -861,19 +861,19 @@ extern float AITimer_fTimer;
 
 struct CombatGroup
 {
-    bool CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* a_ref, BGSWorldLocation* a_out, float a_maxAge);
+    bool CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* a_ref, BGSWorldLocation& a_out, float a_maxAge);
     KnownPosition* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(const RefHandle& a_handle);
 };
 
-bool CombatGroup::CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* a_ref, BGSWorldLocation* a_out, float a_maxAge)
+bool CombatGroup::CombatGroup_GetTargetLastSeenLocation(TESObjectREFR* a_ref, BGSWorldLocation& a_out, float a_maxAge)
 {
     KnownPosition* known;
     if (a_ref && (known = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(a_ref->Actor_GetActorHandle())) != 0 &&
         AITimer_fTimer - known->timestamp < a_maxAge) {
-        a_out->Point_x = known->x;
-        a_out->Point_y = known->y;
-        a_out->Point_z = known->z;
-        a_out->pSpace = known->cell;
+        a_out.Point_x = known->x;
+        a_out.Point_y = known->y;
+        a_out.Point_z = known->z;
+        a_out.pSpace = known->cell;
     } else {
         known = 0;
     }

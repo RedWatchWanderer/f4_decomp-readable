@@ -187,7 +187,7 @@ struct hclPointContactPlanesShape {
 };
 
 void hclPointContactPlanesShape_getClosestPoint4Virtual(
-    hclPointContactPlanesShape* obj,
+    const hclPointContactPlanesShape* obj,
     const __m128* inMat,
     const __m128* offset,
     const uint16_t* idx,

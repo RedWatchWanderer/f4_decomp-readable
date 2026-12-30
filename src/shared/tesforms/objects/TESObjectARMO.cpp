@@ -675,6 +675,7 @@ void InstanceData::Load(TESFile* stream)
 
 // @f4 0x140331230
 namespace ns_TESObjectARMO_InstanceData_GetKeywordData {
+class BGSKeywordForm;
 struct InstanceData {
     uint64_t unk00;
     uint64_t unk08;
@@ -748,6 +749,7 @@ void TESObjectARMO_InstanceData_DeleteKeywordData(Container* container) {
 
 // @f4 0x1403312e0
 namespace ns_TESObjectARMO_InstanceData_GetBlockBashData {
+class BGSBlockBashData;
 struct InstanceData {
     uint64_t unk00;
     uint64_t unk08;
@@ -1874,6 +1876,7 @@ void TESObjectARMO::InitItemImpl()
 
 // @f4 0x140332ac0
 namespace ns_TESObjectARMO_AddToBiped {
+class TESRace;
 struct Object;
 struct Inner;
 struct Owner;
@@ -1991,7 +1994,7 @@ struct Owner {
     Inner* inner;
 };
 
-void TESObjectARMO_AddToBiped(Owner* owner, void* context, void* extra, uint32_t flags, uint16_t target)
+void TESObjectARMO_AddToBiped(Owner* owner, TESRace* context, void* extra, uint32_t flags, uint16_t target)
 {
     Table* table = &owner->inner->table;
     uint16_t maxCode = 0;
@@ -2149,6 +2152,7 @@ void TESObjectARMO::BuildDefaultModelList(BSSimpleList<const char*>& arList, SEX
 
 // @f4 0x140332db0
 namespace ns_TESObjectARMO_UseArmor {
+class TESRace;
 struct ChildEntry {
     uint64_t unk00;
     void* item;
@@ -2159,12 +2163,12 @@ struct TESObjectARMO {
     ChildEntry* ModelArray_pBuffer;
     uint8_t unk2b0[0x8];
     uint32_t ModelArray_iSize;
-    bool UseArmor(void* arg);
+    bool UseArmor(TESRace* arg);
 };
 
 bool TESObjectARMA_UseModel(void* item, void* arg);
 
-bool TESObjectARMO::UseArmor(void* arg)
+bool TESObjectARMO::UseArmor(TESRace* arg)
 {
     bool found = false;
     for (uint32_t i = 0; i < ModelArray_iSize && !found; ++i) {
@@ -2801,6 +2805,7 @@ void ModBlockBashMaterial(void)
 
 // @f4 0x140333100
 namespace ns_ModfWeight {
+class TESBoundObject;
 extern "C" float BGSMod_Property_Mod_StepValue_float(void* a, float b, float c, uint8_t d);
 
 struct InstanceData {
@@ -5290,7 +5295,7 @@ TESObjectARMO* ConcreteFormFactory<TESObjectARMO, static_cast<ENUM_FORM_ID>(29)>
 // @f4 0x140335570
 namespace ns_TESObjectARMO_GetBaseInstanceData {
 struct TESObjectARMO { char m_pad[1]; };
-TESObjectARMO* TESObjectARMO_GetBaseInstanceData(TESObjectARMO* self) { return (TESObjectARMO*)(self + 0x250); }
+TESObjectARMO* TESObjectARMO_GetBaseInstanceData(const TESObjectARMO* self) { return (TESObjectARMO*)(self + 0x250); }
 }   // namespace ns_TESObjectARMO_GetBaseInstanceData
 
 // @f4 0x140335580

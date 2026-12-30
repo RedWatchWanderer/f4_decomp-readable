@@ -75,7 +75,7 @@ inline NiPSysMeshUpdateModifier* InitializeMeshModifier(NiPSysMeshUpdateModifier
     return modifier;
 }
 
-NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_CreateClone(const NiPSysMeshUpdateModifier* source, NiCloningProcess& process)
+NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_CreateClone(NiPSysMeshUpdateModifier* source, NiCloningProcess& process)
 {
     AllocationContext context;
     context.Enter(0x3e);
@@ -94,6 +94,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_CreateClone(const NiPSysMeshU
 
 // @f4 0x141c654c0
 namespace ns_NiPSysMeshUpdateModifier_LoadBinary {
+class NiStream;
 // NiPSysMeshUpdateModifier::LoadBinary (vtable slot 27): loads the base
 // modifier data, sets the update order, then reads the mesh link array.
 
@@ -107,11 +108,11 @@ struct NiPSysMeshUpdateModifier
 void NiPSysModifier_LoadBinary(NiPSysMeshUpdateModifier* self, NiStream* stream);
 void NiStream_ReadMultipleLinkIDs(NiStream* stream);
 
-void NiPSysMeshUpdateModifier_LoadBinary(NiPSysMeshUpdateModifier* self, NiStream* stream)
+void NiPSysMeshUpdateModifier_LoadBinary(NiPSysMeshUpdateModifier* self, NiStream& stream)
 {
-	NiPSysModifier_LoadBinary(self, stream);
+	NiPSysModifier_LoadBinary(self, &stream);
 	self->order = 0x1964;
-	NiStream_ReadMultipleLinkIDs(stream);
+	NiStream_ReadMultipleLinkIDs(&stream);
 }
 }   // namespace ns_NiPSysMeshUpdateModifier_LoadBinary
 
@@ -668,6 +669,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_scalar_deleting_dtor(NiPSysMe
 
 // @f4 0x141c65eb0
 namespace ns_NiMeshPSysData_FillPool {
+class NiAVObject;
 struct NiMeshPSysData;
 struct Object2;
 struct Object3;
@@ -697,7 +699,7 @@ struct Object3
 Object3* NiObject_Clone(void*);
 void* NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt(Object2*, int, void*);
 
-void NiMeshPSysData_FillPool(NiMeshPSysData* apArg1, int apArg2, void* apArg3)
+void NiMeshPSysData_FillPool(NiMeshPSysData* apArg1, unsigned int apArg2, NiAVObject* apArg3)
 {
     void* tmp;
     if ((unsigned int)apArg2 < (unsigned int)apArg1->m_kPools_m_usSize)

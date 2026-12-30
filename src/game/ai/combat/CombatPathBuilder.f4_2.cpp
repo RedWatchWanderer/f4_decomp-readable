@@ -12,6 +12,7 @@
 
 // @f4 0x1411e3c20
 namespace ns_CombatPathBuilder_FindCloseLocation {
+class CombatPathBuilder;
 // src: reasoned name unknown; kept as the placeholder.
 // Collects candidates into a scrap array (CombatPathBuilder_FindCloseEdges) and, when there are any, lets CombatPathBuilder_FindCloseLocation_BSScrapArray pick from them.
 

@@ -528,6 +528,7 @@ unsigned short BGSKeyword::GetIndexForTypedKeyword(const BGSKeyword* keyword, Ke
 
 // @f4 0x140569070
 namespace ns_BGSKeyword_GetTypedKeywordByIndex {
+class BGSKeyword;
 struct FormTable {
     void** entries;
     uint32_t reserved0;

@@ -510,7 +510,7 @@ struct BSPathBuilder
 {
     uint8_t pad0[0x40];
     BSPathingSolution* spSolution;
-    int UpdatePathMoveToHigh(int apArg2);
+    int UpdatePathMoveToHigh(unsigned int apArg2);
 };
 
 struct BSPathingSolution
@@ -528,7 +528,7 @@ void BSVirtualPathingNode_UpdateNode(void*);
 unsigned char BSPathBuilder_FindLoadedNodeIndices(void*, int, void*, void*);
 unsigned char BSPathBuilder_BuildDetailedPath(void*, int);
 
-int BSPathBuilder::UpdatePathMoveToHigh(int apArg2)
+int BSPathBuilder::UpdatePathMoveToHigh(unsigned int apArg2)
 {
     int tmp;
     int tmp2;
@@ -1075,6 +1075,7 @@ bool BSPathBuilder::GetEndLocation(BSVirtualPathingNode *apCurrentNode,
 
 // @f4 0x142526f00
 namespace ns_BSPathBuilder_TryBuildStraightPath {
+class BSPathingLocation;
 // Vtables of the line of sight filter interface and of the triangle flag adapter.  src: RTTI
 extern const unsigned char BSPathing_CheckLineOfSightFilter_vftable[];
 extern const unsigned char CheckLineOfSightTriangleFlagFiltersAdapter_vftable[];
@@ -1144,7 +1145,7 @@ struct BSPathBuilder {
     BSTSmartPointerValue spRequest;
     BSTSmartPointerValue spSolution;
 
-    bool TryBuildStraightPath(BSPathingLocation* aStartLocation, BSPathingLocation* aGoalLocation);
+    bool TryBuildStraightPath(BSPathingLocation& aStartLocation, BSPathingLocation& aGoalLocation);
 };
 
 // Array count constructor and destructor.  src: BSTArray.h
@@ -1162,7 +1163,7 @@ bool BSPathing_BuildStraightPath(void* apPathing, void* apStart, void* apGoal, v
                    CheckLineOfSightFilter* apFilter, void* apSolution);
 
 // Tries a straight line between the start and the goal, filtered by the request's flags.  src: PDB 1.10.155
-bool BSPathBuilder::TryBuildStraightPath(BSPathingLocation* aStartLocation, BSPathingLocation* aGoalLocation)
+bool BSPathBuilder::TryBuildStraightPath(BSPathingLocation& aStartLocation, BSPathingLocation& aGoalLocation)
 {
     CheckLineOfSightTriangleFlagFiltersAdapter triangleFlagsAdapter;
     BSNavmeshFlagFilters flagFilters;
@@ -1178,7 +1179,7 @@ bool BSPathBuilder::TryBuildStraightPath(BSPathingLocation* aStartLocation, BSPa
     CreateFilters(&this->spRequest, &flagFilters);
     triangleFlagsAdapter.__vftable = (CheckLineOfSightFilter_vtbl*)CheckLineOfSightTriangleFlagFiltersAdapter_vftable;
     triangleFlagsAdapter.rFlagFilters = &flagFilters;
-    result = BSPathing_BuildStraightPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, aStartLocation, aGoalLocation, this->spRequest.pPtr,
+    result = BSPathing_BuildStraightPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, &aStartLocation, &aGoalLocation, this->spRequest.pPtr,
                            &triangleFlagsAdapter, this->spSolution.pPtr);
     triangleFlagsAdapter.__vftable = (CheckLineOfSightFilter_vtbl*)BSPathing_CheckLineOfSightFilter_vftable;
     if (pCore->uiUsingInternalBuffer != 0 || pCore->Buffer.pExternal != nullptr)
@@ -3242,13 +3243,13 @@ struct CheckLineOfSightTriangleFlagFiltersAdapter
 {
     uint8_t unknown000[8];
     BSNavmeshFlagFilters* rFlagFilters;
-    bool CanCrossEdge(BSFastNavmeshEdgeHandle* source, BSFastNavmeshEdgeHandle* target);
+    bool CanCrossEdge(const BSFastNavmeshEdgeHandle& source, const BSFastNavmeshEdgeHandle& target);
 };
 
-bool CheckLineOfSightTriangleFlagFiltersAdapter::CanCrossEdge(BSFastNavmeshEdgeHandle* source, BSFastNavmeshEdgeHandle* target)
+bool CheckLineOfSightTriangleFlagFiltersAdapter::CanCrossEdge(const BSFastNavmeshEdgeHandle& source, const BSFastNavmeshEdgeHandle& target)
 {
-    Element* targetElement = &target->pNavMesh->Triangles_pBuffer[target->usTriangle];
-    Element* sourceElement = &source->pNavMesh->Triangles_pBuffer[source->usTriangle];
+    Element* targetElement = &target.pNavMesh->Triangles_pBuffer[target.usTriangle];
+    Element* sourceElement = &source.pNavMesh->Triangles_pBuffer[source.usTriangle];
     if (sourceElement != NULL && targetElement != NULL)
     {
         BSNavmeshFlagFilters* filter = rFlagFilters;

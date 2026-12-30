@@ -310,17 +310,17 @@ void hknpBSWorld_unmarkForWrite(void* world);
 void hknpBSWorld_unmarkForRead(void* world);
 
 // bhkCharProxyController, virtual function slot 45.  src: RTTI (vtable slot)
-void bhkCharProxyController_CreateInstance(bhkCharProxyController* self, bhkWorld* object)
+void bhkCharProxyController_CreateInstance(bhkCharProxyController* self, bhkWorld& object)
 {
-    bhkNPCollisionObject_CreateInstance(self, object);
+    bhkNPCollisionObject_CreateInstance(self, &object);
 
     // The world lock is only taken when the calling thread does not already
     // hold it; the unlock afterwards follows the same decision.
     int32_t unlockKind = 1;
     bhkWorld* world;
     if (!bhkAutoWorldMark_UseEmptyMarks) {
-        if (object) {
-            world = object->spWorldNP;
+        if (&object) {
+            world = object.spWorldNP;
             if (world) {
                 hknpBSWorld_markForWrite(world);
             }
@@ -674,6 +674,7 @@ void bhkCharProxyController::contactAddedCallback(const hknpCharacterProxy* prox
 
 // @f4 0x141dc4000
 namespace ns_bhkCharProxyController_contactRemovedCallback {
+class hknpCharacterProxy;
 struct UnknownBlock
 {
     uint64_t unk00;
@@ -729,7 +730,7 @@ struct Contact
     Handle handle;
 };
 
-void bhkCharProxyController_contactRemovedCallback(bhkCharProxyController* object, void* unused, Contact* arg)
+void bhkCharProxyController_contactRemovedCallback(bhkCharProxyController* object, const hknpCharacterProxy* unused, Contact* arg)
 {
     Handle handle = arg->handle;
     uint32_t count = object->iNumCollisions;
@@ -1873,7 +1874,7 @@ struct bhkCharProxyController {
     char* m_value;
 };
 
-float bhkCharProxyController_GetKeepDistanceImpl(bhkCharProxyController* self) { return *(float*)(self->m_value + 0xe0); }
+float bhkCharProxyController_GetKeepDistanceImpl(const bhkCharProxyController* self) { return *(float*)(self->m_value + 0xe0); }
 }   // namespace ns_bhkCharProxyController_GetKeepDistanceImpl
 
 // @f4 0x141dc5630
@@ -2350,9 +2351,9 @@ struct bhkCharProxyController {
 
 void bhkWorld_RegisterCharacterForNextUpdate(void *target, void *arg);
 
-void bhkCharProxyController_FinishMoveImpl(bhkCharProxyController *holder, MoveData *context)
+void bhkCharProxyController_FinishMoveImpl(bhkCharProxyController *holder, const MoveData& context)
 {
-    if (context->bDeferMove == 0)
+    if (context.bDeferMove == 0)
         return;
 
     void *inner = holder->unk200();
@@ -2456,7 +2457,7 @@ class bhkCharProxyController;
 
 // src: RTTI (slot 70 of bhkCharProxyController's vtable); the function's name is not known. Returns the flag byte at
 // +0x138 of the controller's proxy (+0x470), or 0 without a proxy.
-uint8_t bhkCharProxyController_HasPhysicsStepSubscriptionsImpl(bhkCharProxyController* object)
+uint8_t bhkCharProxyController_HasPhysicsStepSubscriptionsImpl(const bhkCharProxyController* object)
 {
     const char* proxy = *reinterpret_cast<const char* const*>(reinterpret_cast<const char*>(object) + 0x470);
     if (proxy) {
@@ -4945,10 +4946,11 @@ void hknpCharacterProxyListener_contactRemovedCallback() {
 
 // @f4 0x141dc8d90
 namespace ns_hknpBSCharacterProxy_createConstraintsFromManifold {
+class hknpBSCharacterProxy;
 void* hknpCharacterProxy_getInternals(void* self);
 void hknpCharacterProxyInternals_createConstraintsFromManifold(void* obj, float value, void* arg);
 
-void hknpBSCharacterProxy_createConstraintsFromManifold(void* self, float value, void* arg)
+void hknpBSCharacterProxy_createConstraintsFromManifold(hknpBSCharacterProxy* self, float value, void* arg)
 {
     void* obj = hknpCharacterProxy_getInternals(self);
     hknpCharacterProxyInternals_createConstraintsFromManifold(obj, value, arg);
@@ -5171,6 +5173,7 @@ void hknpBSCharacterProxy::setTransform(const hkTransformf& transform)
 
 // @f4 0x141dc9100
 namespace ns_hknpBSCharacterProxy_setWorld {
+class hknpBSWorld;
 struct hknpBSCharacterProxy;
 
 class hknpWorld;
@@ -5180,7 +5183,7 @@ struct hknpBSCharacterProxy
     void* m_world; // +0x38
     uint8_t pad40[0xf8];
     unsigned char m_subscribedToWorld; // +0x138
-    void setWorld(void* apArg2);
+    void setWorld(hknpBSWorld* apArg2);
 };
 
 static inline void HkAddReference(void* p)
@@ -5217,7 +5220,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpBSCharacterProxy::setWorld(void* apArg2)
+void hknpBSCharacterProxy::setWorld(hknpBSWorld* apArg2)
 {
     if (m_world != apArg2)
     {
@@ -5632,12 +5635,13 @@ void hknpCharacterProxyListener_triggerVolumeInteractionCallback() {
 
 // @f4 0x141dc9280
 namespace ns_hknpBSCharacterProxy_validateManifold {
+class hknpBSCharacterProxy;
 // hknpBSCharacterProxy_validateManifold: passes its argument to hknpCharacterProxy_getInternals and that result on to hknpCharacterProxyInternals_validateManifold.
 // src: reasoned (name unknown)
 void* hknpCharacterProxy_getInternals(void* a_value);
 void hknpCharacterProxyInternals_validateManifold(void* a_value);
 
-void hknpBSCharacterProxy_validateManifold(void* a_value)
+void hknpBSCharacterProxy_validateManifold(hknpBSCharacterProxy* a_value)
 {
     hknpCharacterProxyInternals_validateManifold(hknpCharacterProxy_getInternals(a_value));
 }

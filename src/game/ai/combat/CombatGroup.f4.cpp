@@ -1366,6 +1366,7 @@ bool CombatGroup::CopyTarget(const CombatTarget& arCombatTarget)
 
 // @f4 0x141025f90
 namespace ns_CombatGroup_IsTarget {
+class Actor;
 struct CombatGroup {
     uint8_t unk000[0x120];
     uint8_t lock[8];
@@ -1863,6 +1864,7 @@ bool CombatGroup::AddMember(Actor* apActor)  // src: PC_PDB_2019 0x141026550
 
 // @f4 0x1410267e0
 namespace ns_CombatGroup_IsMember {
+class Actor;
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 void* CombatGroup_GetCombatMemberForActor_2(void* self, void* key);
@@ -1876,10 +1878,10 @@ struct ReadGuard {
 struct CombatGroup {
     uint8_t unk00[0x120];
     uint8_t lock[8];
-    bool IsMember(void* key);
+    bool IsMember(Actor* key);
 };
 
-bool CombatGroup::IsMember(void* key)
+bool CombatGroup::IsMember(Actor* key)
 {
     ReadGuard guard(lock);
     return CombatGroup_GetCombatMemberForActor_2(this, key) != 0;

@@ -102,14 +102,14 @@ void* BSFaceCustomizationShaderMacros_Get(Obj* self, void** dst) { dst[0] = 0; d
 
 // @f4 0x1428df0f0
 // Returns the value it was given unchanged.
-int BSFaceCustomizationShaderMacros_GetVertexShaderID(int value)
+int BSFaceCustomizationShaderMacros_GetVertexShaderID(unsigned int value)
 {
     return value;
 }
 
 // @f4 0x1428df100
 // Returns the value it was given unchanged.
-int BSFaceCustomizationShaderMacros_GetPixelShaderID(int value)
+int BSFaceCustomizationShaderMacros_GetPixelShaderID(unsigned int value)
 {
     return value;
 }

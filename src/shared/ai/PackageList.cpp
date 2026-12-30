@@ -51,6 +51,7 @@ bool PackageList_HasPackage(PackageList* node, uint64_t value)
 
 // @f4 0x140725410
 namespace ns_PackageList_AddPackage {
+class TESPackage;
 extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 struct PackageList{void* item;PackageList* next;PackageList(void* p):item(p),next(0){}static void* operator new(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}void PackageList_AddPackage(void*);};
 void PackageList::PackageList_AddPackage(void* value){if(!value)return;PackageList* last=this;while(last->next)last=last->next;if(last->item)last->next=new PackageList(value);else last->item=value;}
@@ -431,7 +432,7 @@ struct PackageList {
     PackageList* listPackages_m_pkNext;
 };
 
-extern "C" void PackageList_Copy(void* self, PackageList* node)
+extern "C" void PackageList_Copy(PackageList* self, PackageList* node)
 {
     PackageList_FreePackageList(self);
     if (node->listPackages_m_pkNext != nullptr || node->listPackages_m_item != nullptr) {

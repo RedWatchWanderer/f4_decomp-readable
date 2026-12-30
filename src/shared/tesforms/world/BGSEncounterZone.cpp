@@ -1441,10 +1441,10 @@ struct BGSLocation {
     uint64_t pUnreportedCrimeFaction;
     uint64_t pMusicType;
     void* pZone;
-    void SetEncounterZone(void* value);
+    void SetEncounterZone(BGSEncounterZone* value);
 };
 
-void BGSLocation::SetEncounterZone(void* value) {
+void BGSLocation::SetEncounterZone(BGSEncounterZone* value) {
     pZone = value;
 }
 }   // namespace ns_BGSLocation_SetEncounterZone

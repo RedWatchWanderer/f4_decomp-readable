@@ -63,13 +63,13 @@ struct CollisionNode
     {
         return vfn2(p, a2, a3, a4, n, k1, k2);
     }
-    bool NiOBBLeaf_TestCollision(CollisionNode* other, unsigned char* a2, unsigned char* a3, unsigned a4, unsigned count, int k1,
-                      int k2);
+    bool NiOBBLeaf_TestCollision(CollisionNode* other, unsigned char* a2, unsigned char* a3, int a4, int count, unsigned int k1,
+                      unsigned int k2);
 };
 
-bool CollisionNode::NiOBBLeaf_TestCollision(CollisionNode* other, unsigned char* pDataA, unsigned char* pDataB, unsigned pkObj1,
+bool CollisionNode::NiOBBLeaf_TestCollision(CollisionNode* other, unsigned char* pDataA, unsigned char* pDataB, int pkObj1,
 
-                                  unsigned count, int k1, int k2)
+                                  int count, unsigned int k1, unsigned int k2)
 
 {
 
@@ -171,7 +171,7 @@ struct Node {
     virtual void slot0();
     virtual bool isLeaf();
     virtual void slot2();
-    virtual int NiOBBLeaf_FindCollisions(Node* other,void* a1,void* a2,NiAVObject* bodyA,NiAVObject* bodyB,int a5,int depth,int stampA,int stampB,void* a9);
+    virtual int NiOBBLeaf_FindCollisions(Node* other,NiAVObject* a1,NiAVObject* a2,NiAVObject* bodyA,NiAVObject* bodyB,int a5,int depth,unsigned int stampA,unsigned int stampB,void* a9);
     int NiOBBLeaf_FaceFaceCollision(Node*,void*,void*,NiAVObject*,NiAVObject*,void*);
     int NiOBBNode_BoxBoxCollision(Node*,void*,void*,NiAVObject*,NiAVObject*,void*);
     Bounds bounds;
@@ -179,7 +179,7 @@ struct Node {
     Node* childB;
     int stamp;
 };
-int Node::NiOBBLeaf_FindCollisions(Node* other,void* pTestNode,void* pkRoot0,NiAVObject* bodyA,NiAVObject* bodyB,int pkObj1,int depth,int stampA,int stampB,void* uiChangeStamp1)
+int Node::NiOBBLeaf_FindCollisions(Node* other,NiAVObject* pTestNode,NiAVObject* pkRoot0,NiAVObject* bodyA,NiAVObject* bodyB,int pkObj1,int depth,unsigned int stampA,unsigned int stampB,void* uiChangeStamp1)
 {
     if(stampA!=stamp) {bounds.NiOBBox_Transform(*reinterpret_cast<Transform*>(&bodyA->unused));stamp=stampA;}
     if(stampB!=other->stamp) {other->bounds.NiOBBox_Transform(*reinterpret_cast<Transform*>(&bodyB->unused));other->stamp=stampB;}

@@ -159,6 +159,7 @@ struct Object{virtual ~Object();};extern Object* pSaveLoadManager;void BGSSaveLo
 
 // @f4 0x140cecab0
 namespace ns_BGSSaveLoadManager_GetSaveDirectoryPath {
+class BGSSaveLoadManager;
 extern char BSUtilities_pPersonalPath[];
 extern char* sLocalSavePath_uValue_str;
 extern void* imp_CreateDirectoryA;
@@ -166,7 +167,7 @@ extern void* imp_strcat_s;
 extern void* imp_strcpy_s;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void BGSSaveLoadManager_GetSaveDirectoryPath(void* self, void* apDirectoryPath)
+void BGSSaveLoadManager_GetSaveDirectoryPath(BGSSaveLoadManager* self, void* apDirectoryPath)
 {
     reinterpret_cast<void (*)(void*, uint32_t, char*)>(imp_strcpy_s)(apDirectoryPath, 0x104, BSUtilities_pPersonalPath);
     char* value2 = sLocalSavePath_uValue_str;
@@ -383,6 +384,7 @@ void BGSSaveLoadManager::DeleteSaveFile(const char* apFileName, int aiDeviceID, 
 
 // @f4 0x140ced100
 namespace ns_BGSSaveLoadManager_CheckAvailableDiskSpace {
+class BGSSaveLoadManager;
 extern "C" void* BSSaveDataSystemUtility_QInstance();
 
 typedef void (*VFn_vtable_entry)(void* self);
@@ -392,7 +394,7 @@ struct VTable {
     VFn_vtable_entry func_0x90;
 };
 
-extern "C" void BGSSaveLoadManager_CheckAvailableDiskSpace(void* self)
+extern "C" void BGSSaveLoadManager_CheckAvailableDiskSpace(BGSSaveLoadManager* self)
 {
     void* ptr = BSSaveDataSystemUtility_QInstance();
     VTable* vt = *(VTable**)ptr;
@@ -648,10 +650,11 @@ bool BGSSaveLoadManager::BGSSaveLoadManager_SaveGameOnDisk(Item* item)
 
 // @f4 0x140ced6d0
 namespace ns_BGSSaveLoadManager_LoadGame {
+class BGSSaveLoadManager;
 void LoadGameJob_Run(void* first, void* second, void* third, void* fourth, bool fifth, bool sixth);
 
 // Forwards all six arguments unchanged to the shared routine.
-void BGSSaveLoadManager_LoadGame(void* first, void* second, void* third, void* fourth, bool fifth, bool sixth)
+void BGSSaveLoadManager_LoadGame(BGSSaveLoadManager* first, void* second, void* third, void* fourth, bool fifth, bool sixth)
 {
     LoadGameJob_Run(first, second, third, fourth, fifth, sixth);
 }
@@ -796,9 +799,10 @@ void BGSSaveLoadManager_Autosave(uint8_t *self)
 
 // @f4 0x140cee3a0
 namespace ns_BGSSaveLoadManager_ForceSave {
+class BGSSaveLoadManager;
 extern "C" void BGSSaveLoadManager_SaveGame(void* a, int b, int c, int d, bool e);
 
-void BGSSaveLoadManager_ForceSave(void* a) {
+void BGSSaveLoadManager_ForceSave(BGSSaveLoadManager* a) {
     BGSSaveLoadManager_SaveGame(a, 0, -1, 0, true);
 }
 }   // namespace ns_BGSSaveLoadManager_ForceSave
@@ -997,7 +1001,7 @@ struct BGSSaveLoadManager {
     uint32_t SaveOperationDelayCounter;
 };
 
-extern "C" bool BGSSaveLoadManager_IsLoadingAllowed(BGSSaveLoadManager* self)
+extern "C" bool BGSSaveLoadManager_IsLoadingAllowed(const BGSSaveLoadManager* self)
 {
     bool result = true;
     if (!BSInputEnableManager_UserEventEnabled(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, 8)) {
@@ -1455,6 +1459,7 @@ unsigned char BGSSaveLoadManager_IsSaveFileNameQuicksave(unsigned __int64 auiArg
 
 // @f4 0x140cefcc0
 namespace ns_BGSSaveLoadManager_IsSaveFileNameCustom {
+class BGSSaveLoadManager;
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* a, const char* b, size_t n);
 
 extern "C" const char str_Save[];
@@ -1462,7 +1467,7 @@ extern "C" const char str_Autosave[];
 extern "C" const char str_Quicksave[];
 extern "C" const char str_Exitsave[];
 
-extern "C" bool BGSSaveLoadManager_IsSaveFileNameCustom(void* self, const char* name)
+extern "C" bool BGSSaveLoadManager_IsSaveFileNameCustom(const BGSSaveLoadManager* self, const char* name)
 {
     if (name != nullptr) {
         if (_strnicmp(name, str_Save, 4) != 0) {
@@ -1668,6 +1673,7 @@ void BGSSaveLoadManager::GetPlayTimeStringNice(char* apPlayTimeString)
 
 // @f4 0x140ceffc0
 namespace ns_BGSSaveLoadManager_GetCreationTimeStringNice {
+class BGSSaveLoadManager;
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 struct _FILETIME { uint32_t lo; uint32_t hi; };
@@ -1679,7 +1685,7 @@ extern "C" __declspec(dllimport) int __stdcall FileTimeToSystemTime(const _FILET
 
 void BGSSaveLoadHeader_GetFileCreationDate(_FILETIME* out);
 
-void BGSSaveLoadManager_GetCreationTimeStringNice(void* unused, char* buffer)
+void BGSSaveLoadManager_GetCreationTimeStringNice(BGSSaveLoadManager* unused, char* buffer)
 {
     _FILETIME ft;
     SYSTEMTIME_ st;
@@ -1857,7 +1863,7 @@ struct BGSSaveLoadManager {
     char flags[0x2f]; ImageInfo secondary,primary;
     char background[0xc0]; void* event;
     char scheduling[0x20]; SaveQueue queue;
-    bool ExecuteSystemUtilitySave(int type,unsigned char background);
+    bool ExecuteSystemUtilitySave(int type,bool background);
 };
 struct SaveService {
     virtual ~SaveService();
@@ -1898,7 +1904,7 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
 // src: save prefixes for player, auto, quick and exit saves.
-bool BGSSaveLoadManager::ExecuteSystemUtilitySave(int type,unsigned char background) {
+bool BGSSaveLoadManager::ExecuteSystemUtilitySave(int type,bool background) {
     if(Service()->busy) return false;
     if(type==1) background=true;
     else if(!background) BSSystemUtility_SetLostFocus(BSSystemUtility_QInstance(),true);
@@ -2353,9 +2359,10 @@ void BGSSaveLoadManager::BGSSaveLoadManager_ClearPlayerIDNameMap() {
 
 // @f4 0x140cf1980
 namespace ns_BGSSaveLoadManager_SetCurrentPlayerID {
+class BGSSaveLoadManager;
 extern "C" void* BSSaveDataSystemUtility_QInstance(void* self);
 
-extern "C" void BGSSaveLoadManager_SetCurrentPlayerID(void* self, void* value)
+extern "C" void BGSSaveLoadManager_SetCurrentPlayerID(BGSSaveLoadManager* self, void* value)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     if (*reinterpret_cast<void**>(p + 0xD0) != value) {
@@ -3080,6 +3087,7 @@ void BGSSaveLoadManager::StartLoadGame()
 
 // @f4 0x140cf2b00
 namespace ns_BGSSaveLoadManager_SaveGameHeader {
+class BGSSaveLoadFile;
 struct RefCounted {
     char pad[8];
     volatile long count;
@@ -3116,7 +3124,7 @@ extern void BSThreadStagesManager_ResetThreadStages();
 extern void BGSSaveLoadManager_BufferSceneScreenShot(BGSSaveLoadManager*);
 extern void BGSSaveLoadHeader_SaveHeader(void*, RefCounted**);
 
-void BGSSaveLoadManager_SaveGameHeader(BGSSaveLoadManager* owner, void* arg)
+void BGSSaveLoadManager_SaveGameHeader(BGSSaveLoadManager* owner, BGSSaveLoadFile* arg)
 {
     pSaveLoadGame->bits |= 4;
 
@@ -3243,13 +3251,14 @@ bool BGSSaveLoadManager::LoadGameHeader(BGSSaveLoadFile* apFile, bool aPushLevel
 
 // @f4 0x140cf3050
 namespace ns_BGSSaveLoadManager_SendSaveLoadMessageEvent {
+class BGSSaveLoadManager;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_SaveLoadMessageTypeEvent;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_SaveLoadMessageTypeEvent;
 extern "C" void* BSTGlobalEvent_EventSource_SaveLoadMessageTypeEvent_ctor(void* a, void* b);
 extern "C" void BSTEventSource_SaveLoadMessageTypeEvent_Notify(void* self, void* arg);
 
-extern "C" void BGSSaveLoadManager_SendSaveLoadMessageEvent(void* self, uint32_t value)
+extern "C" void BGSSaveLoadManager_SendSaveLoadMessageEvent(BGSSaveLoadManager* self, uint32_t value)
 {
     struct {
         uint32_t value;
@@ -3859,7 +3868,7 @@ struct Args {
     uint8_t b3a;
 };
 
-extern "C" uint8_t LoadGameJob_Run(void* arManager, void* apFileName, uint32_t aDeviceID, uint32_t aOutputStats, uint8_t aCheckForMods, uint8_t abIgnoreMissingContent)
+extern "C" uint8_t LoadGameJob_Run(void* arManager, void* apFileName, int aDeviceID, uint32_t aOutputStats, bool aCheckForMods, bool abIgnoreMissingContent)
 {
     Args args;
     args.p20 = arManager;

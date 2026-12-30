@@ -12,7 +12,7 @@ namespace ns_BGSTerrainUtils_BuildMeshTemporaryFileName {
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 
 int BGSTerrainUtils_BuildMeshTemporaryFileName(char* buffer, uint32_t size, const char* name,
-                  int16_t asCellOriginX, int16_t asCellOriginY, int auiDimension)
+                  int16_t asCellOriginX, int16_t asCellOriginY, unsigned int auiDimension)
 {
     return BSsprintf_char_uint64(buffer, size,
         "Data\\Meshes\\Terrain\\Scratch\\%s.TMP.%u.%i,%i.HEM",

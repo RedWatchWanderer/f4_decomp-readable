@@ -190,6 +190,7 @@ void hknpWorld::queryAabb(const hknpAabbQuery &query,
 
 // @f4 0x14151fd40
 namespace ns_hknpWorld_castShape {
+class hknpCollisionQueryCollector;
 struct Object;
 struct Object2;
 struct hknpWorld;
@@ -221,7 +222,7 @@ struct hknpWorld
     unsigned char m180; // +0x180
     uint8_t pad181[0x50f];
     unsigned char m690; // +0x690
-    void castShape(void* apArg2, void* apArg3, void* apArg4, void* apArg5);
+    void castShape(void* apArg2, void* apArg3, hknpCollisionQueryCollector* apArg4, hknpCollisionQueryCollector* apArg5);
 };
 
 struct hknpBroadPhase
@@ -248,7 +249,7 @@ void* hknpThreadSafetyCheck_acquireReadAccess(void*);
 void* hknpThreadSafetyCheck_releaseReadAccess(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hknpWorld::castShape(void* apArg2, void* apArg3, void* apArg4, void* apArg5)
+void hknpWorld::castShape(void* apArg2, void* apArg3, hknpCollisionQueryCollector* apArg4, hknpCollisionQueryCollector* apArg5)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -273,6 +274,7 @@ void hknpWorld::castShape(void* apArg2, void* apArg3, void* apArg4, void* apArg5
 
 // @f4 0x14151fe40
 namespace ns_hknpWorld_queryPoint {
+class hknpCollisionQueryCollector;
 struct Object;
 struct Object2;
 struct hknpWorld;
@@ -304,7 +306,7 @@ struct hknpWorld
     unsigned char m180; // +0x180
     uint8_t pad181[0x50f];
     unsigned char m690; // +0x690
-    void queryPoint(void* apArg2, void* apArg3);
+    void queryPoint(void* apArg2, hknpCollisionQueryCollector* apArg3);
 };
 
 struct hknpBroadPhase
@@ -332,7 +334,7 @@ void* hknpThreadSafetyCheck_acquireReadAccess(void*);
 void* hknpThreadSafetyCheck_releaseReadAccess(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hknpWorld::queryPoint(void* apArg2, void* apArg3)
+void hknpWorld::queryPoint(void* apArg2, hknpCollisionQueryCollector* apArg3)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -357,6 +359,7 @@ void hknpWorld::queryPoint(void* apArg2, void* apArg3)
 
 // @f4 0x14151ff30
 namespace ns_hknpWorld_getClosestPoints {
+class hknpCollisionQueryCollector;
 struct Object;
 struct Object2;
 struct hknpWorld;
@@ -388,7 +391,7 @@ struct hknpWorld
     unsigned char m180; // +0x180
     uint8_t pad181[0x50f];
     unsigned char m690; // +0x690
-    void getClosestPoints(void* apArg2, void* apArg3, void* apArg4);
+    void getClosestPoints(void* apArg2, void* apArg3, hknpCollisionQueryCollector* apArg4);
 };
 
 struct hknpBroadPhase
@@ -417,7 +420,7 @@ void* hknpThreadSafetyCheck_acquireReadAccess(void*);
 void* hknpThreadSafetyCheck_releaseReadAccess(void*);
 extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
-void hknpWorld::getClosestPoints(void* apArg2, void* apArg3, void* apArg4)
+void hknpWorld::getClosestPoints(void* apArg2, void* apArg3, hknpCollisionQueryCollector* apArg4)
 {
     Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -833,6 +836,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 
 // @f4 0x141520ac0
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_hknpWorldQueries {
+class hknpCollisionQueryCollector;
 struct LocalChildData;
 struct LocalChildShape;
 struct LocalContext;
@@ -902,10 +906,10 @@ struct hknpShapeQueryInfo
 void hknpTriangleShape_setVertices(LocalChildShape*,LocalChildData*,LocalChildData*,LocalChildData*);
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void*,LocalWalker*,LocalQuery*,LocalContext*,const LocalFilter*,void*,void*,void*,bool,void*);
 
-void hknpClosestPointFuncs_externMeshVsShape_hknpWorldQueries(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
+void hknpClosestPointFuncs_externMeshVsShape_hknpWorldQueries(Walker* walker, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& context,
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
-    Shape* shape = (Shape*)query->shape;
+    Shape* shape = (Shape*)query.shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
@@ -916,16 +920,16 @@ void hknpClosestPointFuncs_externMeshVsShape_hknpWorldQueries(Walker* walker, co
         hknpTriangleShape_setVertices((LocalChildShape*)child, (LocalChildData*)&data, (LocalChildData*)&bounds.lower, (LocalChildData*)&bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        hknpShapeQueryInfo childContext(*context);
+        hknpShapeQueryInfo childContext(context);
         childContext.path.Append(i, shape->keyBits);
 
-        hknpClosestPointsQuery childQuery = *query;
+        hknpClosestPointsQuery childQuery = query;
         childQuery.shape = child;
 
         if (walker->listener)
         {
             unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
+            walker->listener->OnChild(childKey, 4, context.unk00, context.unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
         hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, (LocalWalker*)walker, (LocalQuery*)&childQuery, (LocalContext*)&childContext, (const LocalFilter*)filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);

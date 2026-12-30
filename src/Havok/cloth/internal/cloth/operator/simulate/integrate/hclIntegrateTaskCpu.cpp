@@ -3,6 +3,8 @@
 #include <emmintrin.h>
 #include <intrin.h>
 
+class hclClothInstance;
+class hclSimulateOperator;
 // @f4 0x141fb6e70
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
@@ -223,7 +225,7 @@ const __m128* hclSimClothInstance_getSimulationInfo(hclSimClothInstance* instanc
 
 // Advances every particle of a cloth instance by one Verlet step: applies the
 // registered actions to a scratch force array, then integrates positions.
-void hclSimulateOperator_integrateTaskCpu(void* job, void* context, hclSimClothInstance* instance, float timeStep)
+void hclSimulateOperator_integrateTaskCpu(const hclSimulateOperator* job, hclClothInstance* context, hclSimClothInstance* instance, float timeStep)
 {
     if (!HK_flyingcolors_cloth_hclIntegrateTaskCpu) {
         hclCheckKeycode();

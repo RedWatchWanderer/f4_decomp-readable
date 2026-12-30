@@ -110,7 +110,7 @@ namespace Scaleform
             static double POSITIVE_INFINITY() { double v; memcpy(&v, GFxPOSITIVE_INFINITY_Bytes, sizeof(v)); return v; }
             static double NEGATIVE_INFINITY() { double v; memcpy(&v, GFxNEGATIVE_INFINITY_Bytes, sizeof(v)); return v; }
 
-            double StringToDouble(const char* str, UInt32 strLen, UInt32* endIndex)
+            double StringToDouble(const char* str, unsigned long strLen, UInt32* endIndex)
             {
                 UInt32& offset = *endIndex;
                 offset = 0;

@@ -13,7 +13,7 @@
 namespace ns_InventoryUserUIInterfaceEntry_DropItem {
 class InventoryUserUIInterfaceEntry {
 public:
-    void InventoryUserUIInterfaceEntry_DropItem(int32_t value);
+    void InventoryUserUIInterfaceEntry_DropItem(unsigned int value);
 };
 
 // The entry found for a key; its first field is handed on.
@@ -341,7 +341,7 @@ public:
 extern UnknownCopy* pPlayer_2;
 
 // Collects what the key's entry holds into a small array and hands it to the object at pPlayer_2.
-void InventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_DropItem(int32_t value)
+void InventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_DropItem(unsigned int value)
 {
     InventoryUserUIInterfaceEntry* key = this;
     int32_t first;

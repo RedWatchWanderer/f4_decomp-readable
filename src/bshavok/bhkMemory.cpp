@@ -356,12 +356,13 @@ unsigned __int64 bhkMemoryAllocator_bufAlloc(void*, Arg1* apArg1)
 
 // @f4 0x141dd66a0
 namespace ns_bhkMemoryAllocator_blockAllocBatch {
+class bhkMemoryAllocator;
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t alignment, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
-extern "C" void bhkMemoryAllocator_blockAllocBatch(void* self, void** out, uint32_t count, int32_t size)
+extern "C" void bhkMemoryAllocator_blockAllocBatch(bhkMemoryAllocator* self, void** out, int count, int32_t size)
 {
     if (count == 0) {
         return;
@@ -706,16 +707,16 @@ struct bhkMemorySystem {
     virtual void s0();
     virtual void s1();
     virtual void s2();
-    virtual void threadInit(hkMemoryRouter* obj, void* unused, Opts o);
+    virtual void threadInit(hkMemoryRouter& obj, void* unused, Opts o);
     char pad[0x08];
     char f10[0xe0];
     char ff0[1];
 };
 
-void bhkMemorySystem::threadInit(hkMemoryRouter* obj, void* unused, Opts o)
+void bhkMemorySystem::threadInit(hkMemoryRouter& obj, void* unused, Opts o)
 {
     uint32_t flags;
-    void* a = obj->m_userData;
+    void* a = obj.m_userData;
     void* x = f10;
     if (a) {
         hkThreadMemory_setMemory(a, x, 8);
@@ -723,15 +724,15 @@ void bhkMemorySystem::threadInit(hkMemoryRouter* obj, void* unused, Opts o)
     }
     flags = o.v;
     if (flags & 1) {
-        obj->m_heap = x;
-        obj->m_debug = x;
-        obj->m_temp = 0;
-        obj->m_solver = 0;
+        obj.m_heap = x;
+        obj.m_debug = x;
+        obj.m_temp = 0;
+        obj.m_solver = 0;
     }
     if (flags & 2) {
-        hkLifoAllocator_init(obj, &tempAlloc, &tempAlloc, x);
-        obj->m_temp = &tempAlloc;
-        obj->m_solver = ff0;
+        hkLifoAllocator_init(&obj, &tempAlloc, &tempAlloc, x);
+        obj.m_temp = &tempAlloc;
+        obj.m_solver = ff0;
     }
 }
 }   // namespace ns_bhkMemorySystem_threadInit
@@ -859,9 +860,11 @@ void bhkMemorySystem_getMemoryStatistics(bhkMemorySystem* object)
 
 // @f4 0x141dd6b90
 namespace ns_bhkMemorySystem_getUncachedLockedHeapAllocator {
+class hkMemoryAllocator;
+class bhkMemorySystem;
 // lea rax, [rcx + 0x10]. // src: reasoned name
 
-void* bhkMemorySystem_getUncachedLockedHeapAllocator(void* self)
+void* bhkMemorySystem_getUncachedLockedHeapAllocator(bhkMemorySystem* self)
 {
     return (char*)self + 0x10;
 }

@@ -64,16 +64,16 @@ struct NiLightColorController {
     char unknown000[0x50];
     uint16_t m_uFlags;
 
-    void NiLightColorController_LoadBinary(NiStream* file);
+    void NiLightColorController_LoadBinary(NiStream& file);
 };
 
 void NiPoint3InterpController_LoadBinary(NiLightColorController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiLightColorController::NiLightColorController_LoadBinary(NiStream* file)
+void NiLightColorController::NiLightColorController_LoadBinary(NiStream& file)
 {
-    NiPoint3InterpController_LoadBinary(this, file);
-    NiBinaryStream* s = file->m_pkIstr;
+    NiPoint3InterpController_LoadBinary(this, &file);
+    NiBinaryStream* s = file.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_uFlags, 2);
 }
 }   // namespace ns_NiLightColorController_LoadBinary
@@ -121,16 +121,16 @@ struct NiLightColorController {
     char unknown000[0x50];
     uint16_t m_uFlags;
 
-    void NiLightColorController_SaveBinary(NiStream* file);
+    void NiLightColorController_SaveBinary(NiStream& file);
 };
 
 void NiPoint3InterpController_SaveBinary(NiLightColorController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiLightColorController::NiLightColorController_SaveBinary(NiStream* file)
+void NiLightColorController::NiLightColorController_SaveBinary(NiStream& file)
 {
-    NiPoint3InterpController_SaveBinary(this, file);
-    NiBinaryStream* s = file->m_pkOstr;
+    NiPoint3InterpController_SaveBinary(this, &file);
+    NiBinaryStream* s = file.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_uFlags, 2);
 }
 }   // namespace ns_NiLightColorController_SaveBinary

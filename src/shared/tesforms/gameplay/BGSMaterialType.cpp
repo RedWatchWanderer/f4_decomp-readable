@@ -815,10 +815,11 @@ bool BGSMaterialType_GetMaterialName(void* apArg1, void* apArg2)
 
 // @f4 0x1404b36f0
 namespace ns_BGSMaterialType_CalcMaterialID {
+class BGSMaterialType;
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" void BSCRC32_GenerateCRC_char_ForceCaseMode(void* self, void* ptr, uint32_t flag, uint32_t zero);
 
-extern "C" void BGSMaterialType_CalcMaterialID(void* self)
+extern "C" void BGSMaterialType_CalcMaterialID(BGSMaterialType* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     void* result = BSFixedString_QString(p + 0x60);

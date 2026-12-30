@@ -95,6 +95,7 @@ TerrainManager* BGSWaterAudio_ctor(TerrainManager* manager)
 
 // @f4 0x1407d3ef0
 namespace ns_BGSWaterAudio_IsSoundNode {
+class BGSWaterAudio;
 extern "C" void* SoundNodeNameC;
 
 struct NiNode
@@ -105,7 +106,7 @@ struct NiNode
     uint16_t m_kChildren_m_usSize;
 };
 
-extern "C" bool BGSWaterAudio_IsSoundNode(void* unused, NiNode* self)
+extern "C" bool BGSWaterAudio_IsSoundNode(const BGSWaterAudio* unused, NiNode* self)
 {
     if (self != nullptr)
     {
@@ -1868,10 +1869,10 @@ class BGSSoundDescriptorForm;
 struct TESWaterForm {
     char m_pad_0x0[0xa8];
     BGSSoundDescriptorForm* pWaterSound;
-    void* QWaterSound();
+    BGSSoundDescriptorForm* QWaterSound();
 };
 
-void* TESWaterForm::QWaterSound() { return pWaterSound; }
+BGSSoundDescriptorForm* TESWaterForm::QWaterSound() { return pWaterSound; }
 }   // namespace ns_TESWaterForm_QWaterSound
 
 // @f4 0x1407d5eb0

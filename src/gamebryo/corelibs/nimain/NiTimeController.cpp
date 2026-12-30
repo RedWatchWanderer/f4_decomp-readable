@@ -429,9 +429,9 @@ struct NiStream
 void __fastcall NiObject_SaveBinary(NiTimeController* object, NiStream* stream);
 
 // NiTimeController::SaveBinary // src: PDB 1.10.155
-void __fastcall NiTimeController_SaveBinary(NiTimeController* thisObj, NiStream* kStream)
+void __fastcall NiTimeController_SaveBinary(NiTimeController* thisObj, NiStream& kStream)
 {
-    NiObject_SaveBinary(thisObj, kStream);
+    NiObject_SaveBinary(thisObj, &kStream);
 
     NiTimeController* i = thisObj->m_spNext;
     while (i != nullptr)
@@ -440,20 +440,20 @@ void __fastcall NiTimeController_SaveBinary(NiTimeController* thisObj, NiStream*
             break;
         i = i->m_spNext;
     }
-    ((void (*)(NiStream*, void*))((void**)kStream->vtbl)[0x58 / 8])(kStream, i);
+    ((void (*)(NiStream*, void*))((void**)kStream.vtbl)[0x58 / 8])(&kStream, i);
 
-    NiBinaryStream* m_pkOstr = kStream->m_pkOstr;
+    NiBinaryStream* m_pkOstr = kStream.m_pkOstr;
     m_pkOstr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream*, const void*, uint32_t))((void**)m_pkOstr->vtbl)[0x30 / 8])(m_pkOstr, &thisObj->m_uFlags, 2u);
-    m_pkOstr = kStream->m_pkOstr;
+    m_pkOstr = kStream.m_pkOstr;
     m_pkOstr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream*, const void*, uint32_t))((void**)m_pkOstr->vtbl)[0x30 / 8])(m_pkOstr, &thisObj->m_fFrequency, 4u);
-    m_pkOstr = kStream->m_pkOstr;
+    m_pkOstr = kStream.m_pkOstr;
     m_pkOstr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream*, const void*, uint32_t))((void**)m_pkOstr->vtbl)[0x30 / 8])(m_pkOstr, &thisObj->m_fPhase, 4u);
-    m_pkOstr = kStream->m_pkOstr;
+    m_pkOstr = kStream.m_pkOstr;
     m_pkOstr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream*, const void*, uint32_t))((void**)m_pkOstr->vtbl)[0x30 / 8])(m_pkOstr, &thisObj->m_fLoKeyTime, 4u);
-    m_pkOstr = kStream->m_pkOstr;
+    m_pkOstr = kStream.m_pkOstr;
     m_pkOstr->m_uiAbsoluteCurrentPos += ((uint64_t (*)(NiBinaryStream*, const void*, uint32_t))((void**)m_pkOstr->vtbl)[0x30 / 8])(m_pkOstr, &thisObj->m_fHiKeyTime, 4u);
 
-    ((void (*)(NiStream*, void*))((void**)kStream->vtbl)[0x58 / 8])(kStream, thisObj->m_pkTarget);
+    ((void (*)(NiStream*, void*))((void**)kStream.vtbl)[0x58 / 8])(&kStream, thisObj->m_pkTarget);
 }
 }   // namespace ns_NiTimeController_SaveBinary
 

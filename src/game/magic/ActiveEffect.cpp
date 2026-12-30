@@ -505,6 +505,7 @@ void ActiveEffect::AdjustForPerks(Actor *apCaster, MagicTarget *apTarget) {
 
 // @f4 0x140c4eb60
 namespace ns_ActiveEffect_GetVisualsTarget {
+class TESObjectREFR;
 // Hands out a value.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -551,10 +552,10 @@ struct ActiveEffect {
     uint64_t pSpell;  // 48
     EffectItem* pEffect;  // 50
 
-    void* ActiveEffect_QEffectSetting();
+    EffectSetting* ActiveEffect_QEffectSetting();
 };
 
-void* ActiveEffect::ActiveEffect_QEffectSetting()
+EffectSetting* ActiveEffect::ActiveEffect_QEffectSetting()
 {
     return pEffect->value;
 }
@@ -605,7 +606,7 @@ float ActiveEffect::GetMagnitude() const {
 // @f4 0x140c4ed30
 namespace ns_ActiveEffect_SetEnchantmentSource {
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ActiveEffect_SetEnchantmentSource(char* self, char* apSource, uint8_t abWornEnchantment)
+void ActiveEffect_SetEnchantmentSource(char* self, char* apSource, bool abWornEnchantment)
 {
     *reinterpret_cast<char**>((self + 0x60)) = apSource;
     if (abWornEnchantment != 0) {
@@ -1115,6 +1116,7 @@ void ActiveEffect::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const
 
 // @f4 0x140c4fa00
 namespace ns_ActiveEffect_FinishLoadGame {
+class BGSLoadFormBuffer;
 class BSTempEffect;
 
 struct EffectSetting
@@ -1204,7 +1206,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void ActiveEffect_StartSound(ActiveEffect* root, void* arg);
 void ProcessLists_AddTempEffect(void* manager, BSTempEffect* node);
 
-void ActiveEffect_FinishLoadGame(ActiveEffect* root, void* arg)
+void ActiveEffect_FinishLoadGame(ActiveEffect* root, BGSLoadFormBuffer* arg)
 {
     EffectSetting* inner = root->pEffect->pEffectSetting;
     uint32_t flags = inner->data_iFlags;
@@ -1447,6 +1449,8 @@ ActiveEffect* ActiveEffect::LoadActiveEffect(BGSLoadFormBuffer* apLoadGameBuffer
 
 // @f4 0x140c4fcb0
 namespace ns_ActiveEffect_IsCaster {
+class ActiveEffect;
+class Actor;
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* a, void* b);
 
 struct RefCountBase {
@@ -3402,6 +3406,7 @@ unsigned ActiveEffect::FromWornEnchantment() { return (uiFlags >> 8) & 1; }
 
 // @f4 0x140c52090
 namespace ns_MagicItem_GetEffect_int {
+class EffectItem;
 // MagicItem_GetEffect_int: entry a_index of the pointer array at +0x98, or null when a_index is not below the count at +0xA8.
 // src: reasoned (name unknown)
 struct MagicItem {
@@ -3440,6 +3445,7 @@ void* MagicItem::MagicItem_GetEffect_int(uint32_t a_index)
 
 // @f4 0x140c520b0
 namespace ns_MagicItem_GetEffect_uint {
+class EffectItem;
 // MagicItem_GetEffect_uint: entry a_index of the pointer array at +0x98, or null when a_index is not below the count at +0xA8.
 // src: reasoned (name unknown)
 struct MagicItem {

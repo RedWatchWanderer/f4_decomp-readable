@@ -105,6 +105,7 @@ void TrapEntry_Run(int64_t self,uint64_t arWorld,uint64_t abShouldDelete)
 
 // @f4 0x140640900
 namespace ns_TrapTargetEntry_Run {
+class ZoneEntry;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, void** out);
 
 struct TrapTargetEntry {
@@ -112,7 +113,7 @@ struct TrapTargetEntry {
     uint32_t hRef;
 };
 
-extern "C" void TrapTargetEntry_Run(TrapTargetEntry* self, void* a2, void* apTrap, bool* out)
+extern "C" void TrapTargetEntry_Run(TrapTargetEntry* self, void* a2, ZoneEntry* apTrap, bool* out)
 {
     uint32_t handle = self->hRef;
     void* result = nullptr;
@@ -3627,14 +3628,14 @@ struct hknpQueryFilterData
 	char pad02[0x2];
 	unsigned int m_collisionFilterInfo;
 	unsigned __int64 m_userData;
-    void setFromBody(hknpBody* apArg1);
+    void setFromBody(const hknpBody& apArg1);
 };
 
-void hknpQueryFilterData::setFromBody(hknpBody* apArg1)
+void hknpQueryFilterData::setFromBody(const hknpBody& apArg1)
 {
-	m_materialId = (unsigned short)apArg1->m_materialId;
-	m_collisionFilterInfo = apArg1->m_collisionFilterInfo;
-	unsigned __int64 u882 = apArg1->m_userData;
+	m_materialId = (unsigned short)apArg1.m_materialId;
+	m_collisionFilterInfo = apArg1.m_collisionFilterInfo;
+	unsigned __int64 u882 = apArg1.m_userData;
 	m_userData = u882;
 }
 }   // namespace ns_hknpQueryFilterData_setFromBody

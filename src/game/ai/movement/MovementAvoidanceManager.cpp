@@ -713,6 +713,7 @@ bool MovementAvoidanceManager::CanActorDetectActorForAvoidance(unsigned int aiTh
 
 // @f4 0x140f255b0
 namespace ns_MovementAvoidanceManager_GetAvoidancePriorityHelper {
+class MovementAvoidanceManager;
 extern "C" bool Actor_ShouldBeAvoided(void* self);
 extern "C" void* Actor_QMovementControllerNPC(void* self);
 extern "C" bool MovementControllerNPC_GetAIDriven(void* self);
@@ -729,7 +730,7 @@ struct MovementAvoidancePriority {
     uint32_t iTieBreaker;
 };
 
-extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(void* self, void* obj, uint32_t aFormIDC, float aHeightC, float aSpeedC, MovementAvoidancePriority* out)
+extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(const MovementAvoidanceManager* self, void* obj, uint32_t aFormIDC, float aHeightC, float aSpeedC, MovementAvoidancePriority& out)
 {
     void** vtbl = *reinterpret_cast<void***>(obj);
     bool r = reinterpret_cast<bool(*)(void*, uint32_t)>(vtbl[0xc0])(obj, 0);
@@ -744,22 +745,22 @@ extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(void* self, 
                     void** vtbl2 = *reinterpret_cast<void***>(base);
                     bool r3 = reinterpret_cast<bool(*)(uint8_t*)>(vtbl2[4])(base);
                     if (r3 && aSpeedC >= real_40a00000) {
-                        out->iPriority = static_cast<uint32_t>(static_cast<int64_t>(aHeightC));
-                        out->iTieBreaker = aFormIDC;
+                        out.iPriority = static_cast<uint32_t>(static_cast<int64_t>(aHeightC));
+                        out.iTieBreaker = aFormIDC;
                         return;
                     }
-                    out->iPriority = MovementAvoidancePriority_MaxPrioritySC;
-                    out->iTieBreaker = MovementAvoidancePriority_MaxPrioritySC_iTieBreaker;
+                    out.iPriority = MovementAvoidancePriority_MaxPrioritySC;
+                    out.iTieBreaker = MovementAvoidancePriority_MaxPrioritySC_iTieBreaker;
                     return;
                 }
             }
-            out->iPriority = MovementAvoidancePriority_StaticPrioritySC;
-            out->iTieBreaker = MovementAvoidancePriority_StaticPrioritySC_iTieBreaker;
+            out.iPriority = MovementAvoidancePriority_StaticPrioritySC;
+            out.iTieBreaker = MovementAvoidancePriority_StaticPrioritySC_iTieBreaker;
             return;
         }
     }
-    out->iPriority = MovementAvoidancePriority_MinPrioritySC;
-    out->iTieBreaker = MovementAvoidancePriority_MinPrioritySC_iTieBreaker;
+    out.iPriority = MovementAvoidancePriority_MinPrioritySC;
+    out.iTieBreaker = MovementAvoidancePriority_MinPrioritySC_iTieBreaker;
 }
 }   // namespace ns_MovementAvoidanceManager_GetAvoidancePriorityHelper
 

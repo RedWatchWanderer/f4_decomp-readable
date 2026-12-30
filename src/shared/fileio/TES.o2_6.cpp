@@ -22,6 +22,7 @@
 
 // @f4 0x1400fa0a0
 namespace ns_TES_GetLandNormal {
+class TES;
 extern "C" {
 extern float real_3f800000;
 extern float NiPoint3_ZERO;
@@ -75,14 +76,14 @@ static inline float floorFloat_1400fa0a0(float value)
     return whole;
 }
 
-bool TES_GetLandNormal(void* context, Position_1400fa0a0* position, NiPoint3* point, void* tag)
+bool TES_GetLandNormal(TES* context, Position_1400fa0a0* position, NiPoint3& point, void* tag)
 {
     int gridX = (int)floorFloat_1400fa0a0(position->x) >> 12;
     int gridY = (int)floorFloat_1400fa0a0(position->y) >> 12;
 
-    point->x = NiPoint3_ZERO;
-    point->y = NiPoint3_ZERO_y;
-    point->z = 1.0f;
+    point.x = NiPoint3_ZERO;
+    point.y = NiPoint3_ZERO_y;
+    point.z = 1.0f;
 
     TESObjectCELL* cell = TES_GetGridCellCell(context, gridX, gridY, tag);
     if (cell != 0)
@@ -91,7 +92,7 @@ bool TES_GetLandNormal(void* context, Position_1400fa0a0* position, NiPoint3* po
         if (kind >= 3 && kind <= 8)
         {
             void* object = TESObjectCELL_GetLand(cell);
-            return TESObjectLAND_GetLandNormal_TESLand(object, position, point, tag);
+            return TESObjectLAND_GetLandNormal_TESLand(object, position, &point, tag);
         }
     }
     return false;
@@ -831,6 +832,7 @@ void TES::AttachModel(TESObjectREFR* apRef, TESObjectCELL* apCell, QueuedReferen
 
 // @f4 0x1400face0
 namespace ns_TES_CleanTemp3D {
+class TES;
 struct NiAVObject_X;
 class TESObjectREFR;
 
@@ -1054,7 +1056,7 @@ bool TESObjectREFR_GetVisibleDistant(TESObjectREFR* ref);
 void TESObjectREFR_Set3DSimple(TESObjectREFR* ref, int a, bool b);
 void TESObjectREFR_SetHasTemp3D(TESObjectREFR* ref, int a);
 
-void TES_CleanTemp3D(void* self, TESObjectREFR* ref)
+void TES_CleanTemp3D(TES* self, TESObjectREFR* ref)
 {
     if (TESObjectREFR_GetVisibleDistant(ref) && ref->GetLoadedData() && ref->HasTemp3D()) {
         Loaded3D* data = ref->GetLoadedData();

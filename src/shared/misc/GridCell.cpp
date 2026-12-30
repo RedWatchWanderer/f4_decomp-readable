@@ -726,12 +726,12 @@ struct GridCellArray
 {
 	char pad00[0x20];
 	unsigned int CellAttachDetachQueueDisabled;
-    void EnableQueuedCellAttachDetach(unsigned char auiArg1);
+    void EnableQueuedCellAttachDetach(bool auiArg1);
 };
 
 void GridCellArray_PerformQueuedCellAttachDetach(GridCellArray*, unsigned char);
 
-void GridCellArray::EnableQueuedCellAttachDetach(unsigned char auiArg1)
+void GridCellArray::EnableQueuedCellAttachDetach(bool auiArg1)
 {
 	if ((unsigned char)auiArg1)
 	{

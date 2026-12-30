@@ -177,6 +177,7 @@ bool BGSTerrainVisibilityData::QVisible(BGSTerrainNode* node) const {
 
 // @f4 0x1407cb350
 namespace ns_BGSTerrainVisibilityData_SetVisible {
+class BGSTerrainNode;
 struct BSBitField {
     uint64_t unk00;
     union {
@@ -188,11 +189,11 @@ struct BSBitField {
 
 class BGSTerrainVisibilityData {
 public:
-    void BGSTerrainVisibilityData_SetVisible(void* apNode, bool abVisible);
+    void BGSTerrainVisibilityData_SetVisible(BGSTerrainNode* apNode, bool abVisible);
     BSBitField* pVisData;
 };
 
-void BGSTerrainVisibilityData::BGSTerrainVisibilityData_SetVisible(void* apNode, bool abVisible)
+void BGSTerrainVisibilityData::BGSTerrainVisibilityData_SetVisible(BGSTerrainNode* apNode, bool abVisible)
 {
     BSBitField* vis = pVisData;
     if (vis) {
@@ -411,12 +412,13 @@ void BSBitField<BSBitFieldHeapAllocator>::CopyArray(const BSBitField& arOther) {
 
 // @f4 0x1407cb970
 namespace ns_BSBitFieldHeapAllocator_Deallocate {
+class BSBitFieldHeapAllocator;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSBitFieldHeapAllocator_Deallocate(void* apArg1)
+void BSBitFieldHeapAllocator_Deallocate(BSBitFieldHeapAllocator* apArg1)
 {
     void* lValue = *(void**)apArg1;
     if (MemoryManager_Instance_uiinitFence != 2)

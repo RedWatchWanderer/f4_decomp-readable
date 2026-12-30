@@ -226,11 +226,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementAgentPathFollowerVirtual's vtable); the function's name is not known. Keeps the
 // registry at +0x58 and asks it for its two interfaces, stored at +0x28 and +0x30.
-void MovementAgentPathFollowerVirtual_RegisterWithController(MovementAgentPathFollowerVirtual* object, IMovementControllerRegisterInterface* registry)
+void MovementAgentPathFollowerVirtual_RegisterWithController(MovementAgentPathFollowerVirtual* object, IMovementControllerRegisterInterface& registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x58) = registry;
-    registry->Find(&IMovementQueryPathFollowing_TypeString, bytes + 0x28);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x58) = &registry;
+    registry.Find(&IMovementQueryPathFollowing_TypeString, bytes + 0x28);
     (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x58))->Find(&IMovementSetPathFollowing_TypeString, bytes + 0x30);
 }
 }   // namespace ns_MovementAgentPathFollowerVirtual_RegisterWithController

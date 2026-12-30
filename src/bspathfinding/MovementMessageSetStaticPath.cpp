@@ -35,7 +35,7 @@ struct MovementMessageSetStaticPath
 
 extern void* MovementMessageSetStaticPath_vftable[];
 
-MovementMessageSetStaticPath* MovementMessageSetStaticPath_ctor_bool(MovementMessageSetStaticPath* apThis, unsigned char auiArg1)
+MovementMessageSetStaticPath* MovementMessageSetStaticPath_ctor_bool(MovementMessageSetStaticPath* apThis, bool auiArg1)
 {
 	apThis->uiRefCount = 0;
 	apThis->bStaticPath = (unsigned char)auiArg1;
@@ -135,9 +135,9 @@ struct BSPathingStreamRead {
 
 // src: RTTI (slot 4 of MovementMessageSetStaticPath's vtable); the function's name is not known. Hands the message's
 // path (at +0x10) to the receiver it is given (the receiver's eleventh virtual function).
-void MovementMessageSetStaticPath_Read(MovementMessageSetStaticPath* object, BSPathingStreamRead* receiver)
+void MovementMessageSetStaticPath_Read(MovementMessageSetStaticPath* object, BSPathingStreamRead& receiver)
 {
-    receiver->Receive(reinterpret_cast<char*>(object) + 0x10);
+    receiver.Receive(reinterpret_cast<char*>(object) + 0x10);
 }
 }   // namespace ns_MovementMessageSetStaticPath_Read
 

@@ -1525,12 +1525,13 @@ extern "C" void ShaderReferenceEffect_RequestTextures(ShaderReferenceEffect* sel
 
 // @f4 0x140c81a30
 namespace ns_ShaderReferenceEffect_CheckTextures {
+class ShaderReferenceEffect;
 extern bool BSMagicShaderParticles_QReady(void* arg);
 extern void ShaderReferenceEffect_ClearTextureRequests(void* self);
 extern void ShaderReferenceEffect_StartParticleShaders(void* self);
 extern void BSTArray_ConditionalRemove_BSResource(void* arg1, uint32_t** arg2, uint32_t arg3);
 
-bool ShaderReferenceEffect_CheckTextures(void* self)
+bool ShaderReferenceEffect_CheckTextures(ShaderReferenceEffect* self)
 {
     uint32_t flags = ((fields::ShaderReferenceEffect *)self)->uiFlags;
     uint32_t shifted = flags >> 3;

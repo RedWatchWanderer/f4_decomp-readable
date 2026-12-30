@@ -1198,7 +1198,7 @@ typedef std::function<void(EntryKey*, ObjectEntry*)> EntryVisitor;
 void BSTScatterTableBase_ForEachImpl_lambda_49257cc9(EntryTable* entries, EntryVisitor** visitor);
 
 // Visits the registered entries and destroys the consumed callback.
-void BGSStaticCollection_ForEach(const BGSStaticCollection* owner, EntryVisitor* visitor)
+void BGSStaticCollection_ForEach(BGSStaticCollection* owner, EntryVisitor* visitor)
 {
     if (EntryRegistry* registry = owner->Registry())
     {
@@ -1218,7 +1218,7 @@ __int64 BSResource_ID_ctor_char_BSResourceID(__int64, __int64);
 void BSModelDB_NameContext_ctor(__int64, __int64);
 void BSModelDB_NameContext_dtor(__int64);
 
-void BGSStaticCollection_GenerateNIFID(__int64 obj, __int64 obj2, unsigned char flag)
+void BGSStaticCollection_GenerateNIFID(__int64 obj, __int64 obj2, bool flag)
 {
     struct Locals {
         __int64 first;
@@ -3599,6 +3599,7 @@ HandleArray::HandleArray(unsigned int handleCount)
 
 // @f4 0x140301ea0
 namespace ns_QueuedBGSStaticCollection_ctor {
+class QueuedFile;
 struct QueuedBGSStaticCollection;
 
 struct QueuedBGSStaticCollection
@@ -3623,7 +3624,7 @@ extern unsigned char QueuedBGSStaticCollection_vftable_BSResource[];
 void BSTArrayBase_ctor(void*);
 void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(void*, void*, void*, unsigned char);
 
-void* QueuedBGSStaticCollection_ctor(QueuedBGSStaticCollection* apArg1, void* apArg2, void* apArg3)
+void* QueuedBGSStaticCollection_ctor(QueuedBGSStaticCollection* apArg1, void* apArg2, QueuedFile* apArg3)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(apArg1, apArg2, apArg3, 1);
     apArg1->m0 = BSQueuedResourceCollection_vftable_BSModelDB_QueuedFile;

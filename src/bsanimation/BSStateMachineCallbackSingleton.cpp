@@ -88,6 +88,7 @@ extern "C" void BSStateMachineCallbackSingleton_KillSDM()
 
 // @f4 0x141710430
 namespace ns_BSStateMachineCallbackSingleton_OnActivateImpl {
+class BSStateMachineCallbackSingleton;
 void* BShkbAnimationGraphHelpers_GetGraphFromContext(void* object);
 void BShkbAnimationGraph_PushSpeedContour(void* destination, void* source, void* object);
 
@@ -97,7 +98,7 @@ struct hkbStateMachine
     uint8_t unknown030;
 };
 
-void BSStateMachineCallbackSingleton_OnActivateImpl(void* destination, void* source, hkbStateMachine* object)
+void BSStateMachineCallbackSingleton_OnActivateImpl(BSStateMachineCallbackSingleton* destination, void* source, hkbStateMachine* object)
 {
     if ((object->unknown030 & 4) > 0)
     {

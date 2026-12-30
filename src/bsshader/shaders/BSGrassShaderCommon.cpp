@@ -83,13 +83,13 @@ ShaderMacro* BSGrassShaderMacros_Get(unsigned technique, ShaderMacro* defines)
 }
 
 // @f4 0x142825470
-int BSGrassShaderMacros_GetVertexShaderID(int value)
+int BSGrassShaderMacros_GetVertexShaderID(unsigned int value)
 {
     return value;
 }
 
 // @f4 0x142825480
-int BSGrassShaderMacros_GetPixelShaderID(int value)
+int BSGrassShaderMacros_GetPixelShaderID(unsigned int value)
 {
     return value;
 }

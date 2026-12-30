@@ -3306,7 +3306,7 @@ unsigned char Scaleform_GFx_AS3_Instances_fl_net_URLLoader_IsLoadingVariables(vo
 void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetTextString(void*, unsigned __int64);
 void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_SetVariablesDataString(void*, unsigned __int64);
 
-void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* apArg2, void* apArg3, String* apArg4, unsigned __int64 apArg5, unsigned char apArg6)
+void Scaleform_GFx_AS3_MovieRoot_ProcessLoadVarsMT(void* apArg1, Object* apArg2, void* apArg3, String* apArg4, unsigned __int64 apArg5, bool apArg6)
 {
 
     void* tmp2;

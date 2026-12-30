@@ -162,10 +162,11 @@ void AlchemyItem_InitializeData(AlchemyItem* self)
 
 // @f4 0x140069ce0
 namespace ns_AlchemyItem_ClearData {
+class AlchemyItem;
 void MagicItem_RemoveAllEffects(void* object);
 void TESForm_ClearData(void* object);
 
-void AlchemyItem_ClearData(void* object)
+void AlchemyItem_ClearData(AlchemyItem* object)
 {
     MagicItem_RemoveAllEffects(object);
     TESForm_ClearData(object);
@@ -332,6 +333,7 @@ void* AlchemyItem::GetAssociatedSkill() const
 
 // @f4 0x140069e10
 namespace ns_AlchemyItem_InitFromChunk {
+class TESFile;
 extern "C" void TESFile_GetChunkDataStructStream_AlchemyItem_Data(void*, void*);
 
 struct AlchemyItem {
@@ -339,7 +341,7 @@ struct AlchemyItem {
     int data_iCostOverride;
 };
 
-void AlchemyItem_InitFromChunk(AlchemyItem* a, void* b)
+void AlchemyItem_InitFromChunk(AlchemyItem* a, TESFile* b)
 {
     TESFile_GetChunkDataStructStream_AlchemyItem_Data(b, &a->data_iCostOverride);
 }
@@ -1385,7 +1387,7 @@ void* AlchemyItem::AlchemyItem_GetData()
 // @f4 0x14006acb0
 namespace ns_AlchemyItem_GetData_2 {
 struct AlchemyItem { char m_pad[1]; };
-AlchemyItem* AlchemyItem_GetData_2(AlchemyItem* self) { return (AlchemyItem*)(self + 0x1a8); }
+AlchemyItem* AlchemyItem_GetData_2(const AlchemyItem* self) { return (AlchemyItem*)(self + 0x1a8); }
 }   // namespace ns_AlchemyItem_GetData_2
 
 // @f4 0x14006acc0
@@ -1788,6 +1790,7 @@ bool TESForm::GetPlayable(const TBO_InstanceData* data) const
 
 // @f4 0x14006ae80
 namespace ns_TESBoundObject_GetPreviewTransform {
+class BGSPreviewTransform;
 struct TESBoundObject {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -1815,7 +1818,7 @@ struct TESForm {
 };
 
 // src: reasoned - low bit of the byte at 0x12
-bool TESForm_GetRandomAnim(TESForm* self)
+bool TESForm_GetRandomAnim(const TESForm* self)
 {
     if (self->value & 1)
         return true;
@@ -1842,7 +1845,7 @@ struct TESForm {
     uint8_t cFormType;
 };
 
-unsigned int TESForm_GetSavedFormType(TESForm* self) {
+unsigned int TESForm_GetSavedFormType(const TESForm* self) {
     return self->cFormType;
 }
 }   // namespace ns_TESForm_GetSavedFormType
@@ -2289,6 +2292,7 @@ bool TESForm_LoadPartial()
 
 // @f4 0x14006b0f0
 namespace ns_TESForm_LoopingActivate {
+class TESObjectREFR;
 // TESForm_LoopingActivate: 29 bytes, AlchemyItem, virtual function slot 63.
 // Forwards its arguments to virtual slot 64 with the last two arguments set to 0 and 1.
 // AlchemyItem is not in include/ yet, so it is declared here by name only (Q5).
@@ -2297,7 +2301,7 @@ struct AlchemyItem;
 
 typedef void* (*AlchemyItemSlot64)(AlchemyItem* self, void* a, void* b, uint32_t c, uint32_t d);
 
-void* TESForm_LoopingActivate(AlchemyItem* self, void* a, void* b)
+void* TESForm_LoopingActivate(AlchemyItem* self, TESObjectREFR* a, TESObjectREFR* b)
 {
     void** vtable = *reinterpret_cast<void***>(self);
     return reinterpret_cast<AlchemyItemSlot64>(vtable[64])(self, a, b, 0, 1);
@@ -2355,6 +2359,7 @@ bool TESForm_QAvailableInGame()
 
 // @f4 0x14006b1b0
 namespace ns_AlchemyItem_QConsumptionSound {
+class BGSSoundDescriptorForm;
 struct SharedEffectResources;
 
 void* AlchemyItem_QConsumptionSound(const SharedEffectResources* resources)
@@ -2557,22 +2562,23 @@ class SpellItem;
 struct AlchemyItem {
     char m_pad_0x0[0x1b0];
     void* data_pAddictionItem;
-    void SetAddictionItem(void* v);
+    void SetAddictionItem(SpellItem* v);
 };
 
-void AlchemyItem::SetAddictionItem(void* v) { data_pAddictionItem = v; }
+void AlchemyItem::SetAddictionItem(SpellItem* v) { data_pAddictionItem = v; }
 }   // namespace ns_AlchemyItem_SetAddictionItem
 
 // @f4 0x14006b3a0
 namespace ns_AlchemyItem_Data_SetAddictionItem {
+class SpellItem;
 struct Data
 {
     uint64_t unk00;
     void*    pAddictionItem;
-    void SetAddictionItem(void* value);
+    void SetAddictionItem(SpellItem* value);
 };
 
-void Data::SetAddictionItem(void* value)
+void Data::SetAddictionItem(SpellItem* value)
 {
     pAddictionItem = value;
 }
@@ -2611,23 +2617,24 @@ class BGSSoundDescriptorForm;
 struct AlchemyItem {
     char m_pad_0x0[0x1c0];
     void* data_pConsumptionSound;
-    void SetConsumptionSound(void* v);
+    void SetConsumptionSound(BGSSoundDescriptorForm* v);
 };
 
-void AlchemyItem::SetConsumptionSound(void* v) { data_pConsumptionSound = v; }
+void AlchemyItem::SetConsumptionSound(BGSSoundDescriptorForm* v) { data_pConsumptionSound = v; }
 }   // namespace ns_AlchemyItem_SetConsumptionSound
 
 // @f4 0x14006b3e0
 namespace ns_AlchemyItem_Data_SetConsumptionSound {
+class BGSSoundDescriptorForm;
 struct Data {
     uint64_t unk00;
     uint64_t pAddictionItem;
     uint64_t unk10;
     void* pConsumptionSound;
-    void SetConsumptionSound(void* value);
+    void SetConsumptionSound(BGSSoundDescriptorForm* value);
 };
 
-void Data::SetConsumptionSound(void* value) {
+void Data::SetConsumptionSound(BGSSoundDescriptorForm* value) {
     pConsumptionSound = value;
 }
 }   // namespace ns_AlchemyItem_Data_SetConsumptionSound
@@ -2650,7 +2657,7 @@ struct BGSEquipType
     void*    pEquipSlot;
 };
 
-void BGSEquipType_SetEquipSlot(BGSEquipType* self, void* value)
+void BGSEquipType_SetEquipSlot(BGSEquipType* self, BGSEquipSlot* value)
 {
     self->pEquipSlot = value;
 }
@@ -2659,7 +2666,7 @@ void BGSEquipType_SetEquipSlot(BGSEquipType* self, void* value)
 // @f4 0x14006b410
 namespace ns_MagicItem_Data_SetFlags {
 // Stores a 32-bit value in the field after the first one in the object.
-void MagicItem_Data_SetFlags(int* object, int value)
+void MagicItem_Data_SetFlags(int* object, unsigned int value)
 {
     object[1] = value;
 }
@@ -2690,10 +2697,10 @@ struct BGSModelMaterialSwap {
     uint64_t pAddonsA;
     uint64_t unk28;
     void* pSwapForm;
-    void SetMaterialSwapForm(void* value);
+    void SetMaterialSwapForm(BGSMaterialSwap* value);
 };
 
-void BGSModelMaterialSwap::SetMaterialSwapForm(void* value) {
+void BGSModelMaterialSwap::SetMaterialSwapForm(BGSMaterialSwap* value) {
     pSwapForm = value;
 }
 }   // namespace ns_BGSModelMaterialSwap_SetMaterialSwapForm
@@ -2713,10 +2720,10 @@ struct BGSPickupPutdownSounds
 {
     void* unk00;
     void* pPickupSound;
-    void SetPickupSound(void* value);
+    void SetPickupSound(BGSSoundDescriptorForm* value);
 };
 
-void BGSPickupPutdownSounds::SetPickupSound(void* value)
+void BGSPickupPutdownSounds::SetPickupSound(BGSSoundDescriptorForm* value)
 {
     pPickupSound = value;
 }
@@ -2729,10 +2736,10 @@ struct BGSPickupPutdownSounds {
     uint64_t unk00;
     uint64_t pPickupSound;
     void* pPutdownSound;
-    void SetPutdownSound(void* value);
+    void SetPutdownSound(BGSSoundDescriptorForm* value);
 };
 
-void BGSPickupPutdownSounds::SetPutdownSound(void* value) {
+void BGSPickupPutdownSounds::SetPutdownSound(BGSSoundDescriptorForm* value) {
     pPutdownSound = value;
 }
 }   // namespace ns_BGSPickupPutdownSounds_SetPutdownSound

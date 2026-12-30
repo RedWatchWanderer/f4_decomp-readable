@@ -499,7 +499,7 @@ struct DispatchObject
     DispatchVtbl* vtbl;
 };
 
-void* hkContainerTempAllocator_Allocator_bufRealloc(void* self, void* pold, uint32_t oldNumBytes, void* reqNumBytesInOut)
+void* hkContainerTempAllocator_Allocator_bufRealloc(void* self, void* pold, int oldNumBytes, void* reqNumBytesInOut)
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadContext* context = (ThreadContext*)tls;
@@ -647,7 +647,7 @@ struct ForwardObject
     ForwardVtbl* vtbl;
 };
 
-void* hkContainerHeapAllocator_Allocator_bufRealloc(void* unused, void* pold, uint32_t oldNumBytes, void* reqNumBytesInOut)
+void* hkContainerHeapAllocator_Allocator_bufRealloc(void* unused, void* pold, int oldNumBytes, void* reqNumBytesInOut)
 {
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ForwardObject* object = (ForwardObject*)((ThreadData*)tls)->object;

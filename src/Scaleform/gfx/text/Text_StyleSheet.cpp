@@ -1964,7 +1964,7 @@ struct StyleManager {
     virtual void* Get(uint32_t id, String* name);
 };
 
-void* Scaleform_GFx_Text_StyleManager_GetStyle_wchar_t(StyleManager* self, uint32_t id, const char* str, int64_t len)
+void* Scaleform_GFx_Text_StyleManager_GetStyle_wchar_t(StyleManager* self, uint32_t id, const char* str, unsigned __int64 len)
 {
     if (len == -1)
         len = Scaleform_SFwcslen(str);

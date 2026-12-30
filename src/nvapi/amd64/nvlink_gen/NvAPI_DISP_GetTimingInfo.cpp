@@ -14,7 +14,7 @@ extern ModuleInvoke nvapi_vtbl_254;
 
 int ValidateModuleHandle(int moduleId);
 
-int NvAPI_DISP_GetTimingInfo(int moduleId, void* argument, void* userData)
+int NvAPI_DISP_GetTimingInfo(unsigned long moduleId, void* argument, void* userData)
 {
     struct __declspec(align(16)) CallFrame
     {

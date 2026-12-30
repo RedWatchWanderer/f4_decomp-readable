@@ -398,9 +398,9 @@ struct BGSProcessContext {
     Inner* rExecState;
 };
 
-extern "C" void BGSProcedureDialogueActivate_InitActorLocation(BGSProcedureDialogueActivate* self, BGSProcessContext* arg, void* out)
+extern "C" void BGSProcedureDialogueActivate_InitActorLocation(BGSProcedureDialogueActivate* self, BGSProcessContext& arg, void* out)
 {
-    Inner* inner = arg->rExecState;
+    Inner* inner = arg.rExecState;
     if (inner->ptr == nullptr) {
         self->vtable->func48(self);
     }

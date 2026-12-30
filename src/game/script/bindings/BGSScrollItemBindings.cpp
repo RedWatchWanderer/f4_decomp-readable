@@ -166,7 +166,7 @@ struct ScrollCastFunctor
     ScriptState* state;
 
     bool ReadPayload(SaveReader* reader, bool* resolved);
-    bool LoadImpl(SaveReader* reader, LoadContext* context, bool* resolved);
+    bool LoadImpl(SaveReader* reader, LoadContext* context, bool& resolved);
 };
 
 __forceinline bool ScrollCastFunctor::ReadPayload(SaveReader* reader, bool* resolved)
@@ -193,9 +193,9 @@ __forceinline bool ScrollCastFunctor::ReadPayload(SaveReader* reader, bool* reso
         && GameScript_LoadObjectReferenceHandle(reader, &target, resolved);
 }
 
-bool ScrollCastFunctor::LoadImpl(SaveReader* reader, LoadContext*, bool* resolved)
+bool ScrollCastFunctor::LoadImpl(SaveReader* reader, LoadContext*, bool& resolved)
 {
-    const bool loaded = ReadPayload(reader, resolved);
+    const bool loaded = ReadPayload(reader, &resolved);
     ScriptState* replacement = BSTSingletonSDMBase_pinstanceS_GameVM->State();
     ScriptState* previous = state;
     if (replacement != previous)

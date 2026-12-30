@@ -216,11 +216,11 @@ struct NiFloatController {
 
 bool NiTimeController_RegisterStreamables(NiFloatController* controller, NiStream* stream);
 
-bool NiFloatController_RegisterStreamables(NiFloatController* controller, NiStream* stream) {
-    if (!NiTimeController_RegisterStreamables(controller, stream)) {
+bool NiFloatController_RegisterStreamables(NiFloatController* controller, NiStream& stream) {
+    if (!NiTimeController_RegisterStreamables(controller, &stream)) {
         return false;
     }
-    controller->interpolator->RegisterStreamables(stream);
+    controller->interpolator->RegisterStreamables(&stream);
     return true;
 }
 }   // namespace ns_NiFloatController_RegisterStreamables
@@ -300,7 +300,7 @@ struct NiFloatController {
 
 bool NiTimeController_IsEqual(const NiFloatController* controller, const NiFloatController* other);
 
-bool NiFloatController_IsEqual(const NiFloatController* controller, const NiFloatController* other) {
+bool NiFloatController_IsEqual(NiFloatController* controller, const NiFloatController* other) {
     if (!NiTimeController_IsEqual(controller, other)) {
         return false;
     }

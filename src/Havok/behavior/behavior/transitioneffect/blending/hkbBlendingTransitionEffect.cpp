@@ -243,7 +243,7 @@ struct hkbBlendingTransitionEffect
 
 extern uint8_t hkbBlendingTransitionEffect_vftable[];
 void hkbTransitionEffect_ctor_hkbNodeType(void*, unsigned int, uint16_t, int) throw();
-void* hkbBlendingTransitionEffect_ctor_float(hkbBlendingTransitionEffect* __restrict apArg1, float apArg2, short apArg3, int apArg4)
+void* hkbBlendingTransitionEffect_ctor_float(hkbBlendingTransitionEffect* __restrict apArg1, float apArg2, unsigned short apArg3, int apArg4)
 {
     hkbTransitionEffect_ctor_hkbNodeType(apArg1, 0x30, apArg3, apArg4);
     apArg1->m_duration = apArg2;
@@ -474,7 +474,7 @@ struct hkbBlendingTransitionEffect
 };
 
 
-bool hkbBlendingTransitionEffect_canRecycleOutput(hkbBlendingTransitionEffect* apArg1)
+bool hkbBlendingTransitionEffect_canRecycleOutput(const hkbBlendingTransitionEffect* apArg1)
 {
     return (apArg1->m_fromGenerator == apArg1->m_toGenerator);
 }
@@ -567,7 +567,7 @@ struct hkbBlendingTransitionEffect
 };
 
 
-float hkbBlendingTransitionEffect_getTransitionDuration(hkbBlendingTransitionEffect* apArg1)
+float hkbBlendingTransitionEffect_getTransitionDuration(const hkbBlendingTransitionEffect* apArg1)
 {
     return apArg1->m_duration;
 }

@@ -86,12 +86,13 @@ extern "C" void* BGSSkinForm_QFormSkin(void* self)
 
 // @f4 0x140147360
 namespace ns_BGSSkinForm_GetFormSkinEditorID {
+class TESForm;
 extern "C" void* RTDynamicCast(void* obj, void* typeInfo, void* srcTypeInfo, void* targetTypeInfo, int32_t isReference);
 extern "C" void* BGSSkinForm_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 extern "C" uint8_t str_empty;
 
-extern "C" void* BGSSkinForm_GetFormSkinEditorID(void* self)
+extern "C" void* BGSSkinForm_GetFormSkinEditorID(TESForm* self)
 {
     void* result = RTDynamicCast(self, nullptr, &TESForm_RTTI_Type_Descriptor, &BGSSkinForm_RTTI_Type_Descriptor, 0);
     if (result != nullptr) {

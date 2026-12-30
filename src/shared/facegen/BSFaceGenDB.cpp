@@ -1622,7 +1622,7 @@ extern "C" void BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_FlushReleases_bool(vo
 
 // Applies both updates.
 // src: reasoned name
-void BSFaceGenDB_FlushReleases(unsigned char abAllBuckets)
+void BSFaceGenDB_FlushReleases(bool abAllBuckets)
 {
     BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FlushReleases_bool(BSTSingletonSDMBase_pinstanceS_TRI, abAllBuckets);
     BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_FlushReleases_bool(BSTSingletonSDMBase_pinstanceS_BSFaceGenDB_FG, abAllBuckets);

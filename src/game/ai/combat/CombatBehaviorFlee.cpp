@@ -240,6 +240,8 @@ void CombatBehaviorFleeBase::CombatBehaviorFleeBase_Update()
 
 // @f4 0x14113abc0
 namespace ns_CombatBehaviorFleeBase_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorFleeBase;
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* value);
 
 extern "C" void CombatBehaviorFleeBase_SaveGame(void* self, void* out)
@@ -253,6 +255,7 @@ extern "C" void CombatBehaviorFleeBase_SaveGame(void* self, void* out)
 
 // @f4 0x14113ac00
 namespace ns_CombatBehaviorFleeBase_LoadGame {
+class BGSLoadFormBuffer;
 // Points both slots of the holder at the object the callee resolves from the source, keeping each
 // slot's reference count in step with the pointer it holds.
 
@@ -269,7 +272,7 @@ struct CombatBehaviorFleeBase {
 
 RefCountedObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 
-void CombatBehaviorFleeBase_LoadGame(CombatBehaviorFleeBase* holder, void* source)
+void CombatBehaviorFleeBase_LoadGame(CombatBehaviorFleeBase* holder, BGSLoadFormBuffer* source)
 {
     RefCountedObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
     RefCountedObject* previous = holder->spPath;
@@ -330,6 +333,7 @@ void CombatBehaviorFleeToCover::SaveGame(unsigned __int64 auiArg1)
 
 // @f4 0x14113bfa0
 namespace ns_CombatBehaviorFleeToCover_LoadGame {
+class BGSLoadFormBuffer;
 extern "C" void CombatBehaviorFleeBase_LoadGame(void* self);
 extern "C" void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* self);
 
@@ -361,7 +365,7 @@ static inline void AssignRef(void** slot, void* ptr)
     }
 }
 
-extern "C" void CombatBehaviorFleeToCover_LoadGame(CombatBehaviorFleeToCover* self, void* arg)
+extern "C" void CombatBehaviorFleeToCover_LoadGame(CombatBehaviorFleeToCover* self, BGSLoadFormBuffer* arg)
 {
     CombatBehaviorFleeBase_LoadGame(self);
     void* p1 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(arg);
@@ -393,7 +397,7 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatBehaviorFlee_SaveGame(CombatBehaviorFlee* self, BGSSaveFormBuffer* buffer)
+extern "C" void CombatBehaviorFlee_SaveGame(const CombatBehaviorFlee* self, BGSSaveFormBuffer* buffer)
 {
     CombatObjectT_Save_CombatObject(buffer, self->spPath);
     CombatObjectT_Save_CombatObject(buffer, self->spAimController);
@@ -409,10 +413,12 @@ extern "C" void CombatBehaviorFlee_SaveGame(CombatBehaviorFlee* self, BGSSaveFor
 
 // @f4 0x14113c460
 namespace ns_CombatBehaviorFlee_LoadGame {
+class BGSLoadFormBuffer;
+class CombatBehaviorFlee;
 extern "C" void CombatBehaviorFleeBase_LoadGame(void* self);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* dst, void* src, uint32_t size, uint32_t count);
 
-extern "C" void CombatBehaviorFlee_LoadGame(void* self, void* dst)
+extern "C" void CombatBehaviorFlee_LoadGame(CombatBehaviorFlee* self, BGSLoadFormBuffer* dst)
 {
     CombatBehaviorFleeBase_LoadGame(self);
     BGSLoadGameBuffer_LoadDataEndian(dst, reinterpret_cast<uint8_t*>(self) + 0x10, 4, 4);
@@ -421,9 +427,10 @@ extern "C" void CombatBehaviorFlee_LoadGame(void* self, void* dst)
 
 // @f4 0x14113cb90
 namespace ns_CombatBehaviorHide_SaveGame {
+class BGSSaveFormBuffer;
 void AITimer_SaveGame(NiObject* object, void* arg);
 
-void CombatBehaviorHide_SaveGame(NiObject* object, void* arg)
+void CombatBehaviorHide_SaveGame(NiObject* object, BGSSaveFormBuffer* arg)
 {
     AITimer_SaveGame(object, arg);
     AITimer_SaveGame(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object) + 8), arg);
@@ -432,9 +439,10 @@ void CombatBehaviorHide_SaveGame(NiObject* object, void* arg)
 
 // @f4 0x14113cbd0
 namespace ns_CombatBehaviorHide_LoadGame {
+class BGSLoadFormBuffer;
 void AITimer_LoadGame(NiObject* object, void* arg);
 
-void CombatBehaviorHide_LoadGame(NiObject* object, void* arg)
+void CombatBehaviorHide_LoadGame(NiObject* object, BGSLoadFormBuffer* arg)
 {
     AITimer_LoadGame(object, arg);
     AITimer_LoadGame(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object) + 8), arg);
@@ -494,6 +502,7 @@ extern "C" void CombatBehaviorContextHide_SaveGame(CombatBehaviorContextHide* se
 
 // @f4 0x14113cfc0
 namespace ns_CombatBehaviorContextHide_LoadGame {
+class BGSLoadFormBuffer;
 extern "C" void CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlee(void* self);
 extern "C" void BGSWorldLocation_LoadGame(void* self, void* src);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* dst, uint32_t count, uint32_t itemSize);
@@ -503,7 +512,7 @@ struct CombatBehaviorContextHide {
     uint32_t fUnreachableTargetDistance;
 };
 
-extern "C" void CombatBehaviorContextHide_LoadGame(CombatBehaviorContextHide* self, void* arg)
+extern "C" void CombatBehaviorContextHide_LoadGame(CombatBehaviorContextHide* self, BGSLoadFormBuffer* arg)
 {
     CombatStaticBlackboard_LoadGame_CombatBehaviorContextFlee(self);
     void** vtable = *reinterpret_cast<void***>(arg);
@@ -1068,6 +1077,7 @@ bool CombatPathingGoalPolicyFlee::IsGoal(const CombatNavmeshSearchNode& arNode)
 
 // @f4 0x14113edd0
 namespace ns_GetPlayer {
+class TESObjectREFR;
 // Same code as 0x140043c10 (matched). Original name unknown.
 
 extern void* pPlayer_2;
@@ -7666,9 +7676,10 @@ RecordArray* CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextFlee(Re
 
 // @f4 0x141144650
 namespace ns_CombatBehaviorContextFlee_ctor {
+class CombatBehaviorContextFlee;
 void CombatStaticBlackboard_ctor_CombatBehaviorContextFlee(void* apThis);
 
-void* CombatBehaviorContextFlee_ctor(void* apThis)
+void* CombatBehaviorContextFlee_ctor(CombatBehaviorContextFlee* apThis)
 {
 	CombatStaticBlackboard_ctor_CombatBehaviorContextFlee(apThis);
 	return apThis;
@@ -7721,9 +7732,10 @@ CombatBehaviorContextHide::CombatBehaviorContextHide() : fUnreachableTargetDista
 
 // @f4 0x141144790
 namespace ns_CombatBehaviorMoveToReference_ctor_CombatBehaviorFlee {
+class CombatBehaviorMoveToReference;
 void CombatBehaviorFollowPath_ctor_CombatBehaviorMisc(void* apThis);
 
-void* CombatBehaviorMoveToReference_ctor_CombatBehaviorFlee(void* apThis)
+void* CombatBehaviorMoveToReference_ctor_CombatBehaviorFlee(CombatBehaviorMoveToReference* apThis)
 {
 	CombatBehaviorFollowPath_ctor_CombatBehaviorMisc(apThis);
 	return apThis;

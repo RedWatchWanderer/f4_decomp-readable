@@ -219,15 +219,15 @@ struct hkMatrix3f {
     __m128 c0;  // 00
     __m128 c1;  // 10
     __m128 c2;  // 20
-    void setMul(const __m128* scale, const hkMatrix3f* m);
+    void setMul(const __m128* scale, const hkMatrix3f& m);
 };
 
 // src: reasoned; scales each column of the matrix by the vector into the result. Name unknown.
-void hkMatrix3f::setMul(const __m128* scale, const hkMatrix3f* m)
+void hkMatrix3f::setMul(const __m128* scale, const hkMatrix3f& m)
 {
-    c0 = _mm_mul_ps(*scale, m->c0);
-    c1 = _mm_mul_ps(m->c1, *scale);
-    c2 = _mm_mul_ps(m->c2, *scale);
+    c0 = _mm_mul_ps(*scale, m.c0);
+    c1 = _mm_mul_ps(m.c1, *scale);
+    c2 = _mm_mul_ps(m.c2, *scale);
 }
 }   // namespace ns_hkMatrix3f_setMul_hkSimdFloat32
 

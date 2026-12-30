@@ -18,10 +18,11 @@
 
 // @f4 0x141721220
 namespace ns_BSAnimationGraphVariableCacheNS_InitSDM {
+class BSFixedString;
 extern int NumVarIds;
 extern void* AnimationVariableIDNames;
 
-void BSAnimationGraphVariableCacheNS_InitSDM(void* apArg1, int apArg2)
+void BSAnimationGraphVariableCacheNS_InitSDM(void* apArg1, unsigned int apArg2)
 {
     AnimationVariableIDNames = apArg1;
     NumVarIds = apArg2;
@@ -72,7 +73,7 @@ void BSTArrayBase_ctor(void*);
 void BSTArrayBase_InitialReserve(void*, void*, int, int);
 void BSTArrayHeapAllocator_ctor(void*);
 
-void* BSAnimationGraphVariableCache_ctor(BSAnimationGraphVariableCache* apArg1, void* apArg2, int apArg3)
+void* BSAnimationGraphVariableCache_ctor(BSAnimationGraphVariableCache* apArg1, void* apArg2, unsigned int apArg3)
 {
     StackObj20 tmp;
     BSTArrayHeapAllocator_ctor(apArg1);
@@ -558,7 +559,7 @@ struct AnimVariableCacheInfo
 
 void BSFixedString_ctor_2(void*, void*, void*);
 
-void* AnimVariableCacheInfo_ctor(AnimVariableCacheInfo* apArg1, void* apArg2, void* apArg3)
+void* AnimVariableCacheInfo_ctor(AnimVariableCacheInfo* apArg1, void* apArg2, hkbVariableValue* apArg3)
 {
     BSFixedString_ctor_2(apArg1, apArg2, apArg3);
     apArg1->pVariable = apArg3;

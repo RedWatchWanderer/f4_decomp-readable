@@ -22,7 +22,7 @@ extern LocalShellExecuteA pfnShellExecuteA;            // its ShellExecuteA
 
 // src: PC_PDB_2019 0x14296c3c0 (ShellExecuteA after the secure-load checks)
 extern "C" HINSTANCE* __cdecl nvShellExecuteA(HWND* hwnd, const char* lpOperation, const char* lpFile,
-    const char* lpParameters, const char* lpDirectory, int nShowCmd, unsigned long dwSecureFlags)
+    const char* lpParameters, const char* lpDirectory, int nShowCmd, int dwSecureFlags)
 {
     wchar_t* pszWideApplicationName = 0;
     wchar_t* pszWideCommandLine = 0;

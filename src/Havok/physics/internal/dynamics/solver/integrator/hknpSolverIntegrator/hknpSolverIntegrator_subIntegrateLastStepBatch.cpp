@@ -452,9 +452,9 @@ static __forceinline void _updateBodies(const hknpSimulationThreadContext* tl,
 // Locals inside the inlined transform and body updates have our names.
 // Q14: Retain the restricted motions array from the starting declaration.
 // src: PC_PDB_2019 0x14199bb80
-void hknpSolverIntegrator_subIntegrateLastStepBatch(const hknpSolverStep& solverStep, const hknpSolverVelocity* solverVels,
-    const hknpSolverSumVelocity* sumVels, int numSolverVel, hknpMotion* __restrict motions, hknpDeactivationState* deactivationState,
-    const hknpMotionProperties* motionProperties, const hknpSolverStepInfo* solverStepInfo, const hknpSimulationThreadContext* tl,
+void hknpSolverIntegrator_subIntegrateLastStepBatch(const hknpSolverStep& solverStep, hknpSolverVelocity* solverVels,
+    hknpSolverSumVelocity* sumVels, int numSolverVel, hknpMotion* __restrict motions, hknpDeactivationState* deactivationState,
+    const hknpMotionProperties* motionProperties, hknpSolverStepInfo* solverStepInfo, const hknpSimulationThreadContext& tl,
     hknpSpaceSplitterData* spaceSplitterData, hkUint32* solverVelOkToDeactivateBits, int solverVelOkToDeactivateBitOffset,
     int bitCapacity)
 {
@@ -554,7 +554,7 @@ void hknpSolverIntegrator_subIntegrateLastStepBatch(const hknpSolverStep& solver
             hkSimdFloat32 stolenVelocityEps; stolenVelocityEps.setFromFloat(1e-6);
             if (!stolenVelocity.allEqualZero<3>(stolenVelocityEps))
             {
-                execCommand(tl, hknpLinearVelocityClippedCommand(motion.m_firstAttachedBodyId, stolenVelocity));
+                execCommand(&tl, hknpLinearVelocityClippedCommand(motion.m_firstAttachedBodyId, stolenVelocity));
             }
             sumLinVel = clippedSumVel;
         }
@@ -599,7 +599,7 @@ void hknpSolverIntegrator_subIntegrateLastStepBatch(const hknpSolverStep& solver
         int lastCellIndex = solverStepInfo->m_spaceSplitter->getCellIdx(massCenter);
         if (motion.m_cellIndex != lastCellIndex && motion.m_cellIndex != 0xff)
         {
-            execCommand(tl, hknpCellIndexModifiedCommand(motion.m_firstAttachedBodyId, motion.m_cellIndex, hkUint8(lastCellIndex)));
+            execCommand(&tl, hknpCellIndexModifiedCommand(motion.m_firstAttachedBodyId, motion.m_cellIndex, hkUint8(lastCellIndex)));
         }
 
         if (spaceSplitterData)
@@ -628,7 +628,7 @@ void hknpSolverIntegrator_subIntegrateLastStepBatch(const hknpSolverStep& solver
                 {
                     body.m_flags.andWith(~0x3c00);
                 }
-                _updateBodies(tl, body, &shape, motion, quality, *solverStepInfo->m_solverInfo, *solverStepInfo->m_intSpaceUtil);
+                _updateBodies(&tl, body, &shape, motion, quality, *solverStepInfo->m_solverInfo, *solverStepInfo->m_intSpaceUtil);
                 bodyId = int(body.m_nextAttachedBodyId.value());
             } while (bodyId != int(motion.m_firstAttachedBodyId.value()));
         }

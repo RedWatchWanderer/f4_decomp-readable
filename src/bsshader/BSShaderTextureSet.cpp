@@ -419,7 +419,7 @@ public:
 class BSShaderTextureSet
 {
 public:
-    void LoadBinary(NiStream* stream);
+    void LoadBinary(NiStream& stream);
 
     uint8_t                 unk00[0x10];
     BSFixedString textures[1]; // 0x10
@@ -428,15 +428,15 @@ public:
 void NiObject_LoadBinary(BSShaderTextureSet* object, NiStream* stream); // base class load
 
 // Loads the texture paths: a count, then one string per texture.
-void BSShaderTextureSet::LoadBinary(NiStream* stream)
+void BSShaderTextureSet::LoadBinary(NiStream& stream)
 {
-    NiObject_LoadBinary(this, stream);
-    NiBinaryStream* in = stream->input;
+    NiObject_LoadBinary(this, &stream);
+    NiBinaryStream* in = stream.input;
     int32_t count = 0;
     in->m_uiAbsoluteCurrentPos += in->Read(&count, 4);
     for (int32_t i = 0; i < count; ++i)
     {
-        stream->LoadCStringAsFixedString(&textures[i]);
+        stream.LoadCStringAsFixedString(&textures[i]);
     }
 }
 }   // namespace ns_BSShaderTextureSet_LoadBinary

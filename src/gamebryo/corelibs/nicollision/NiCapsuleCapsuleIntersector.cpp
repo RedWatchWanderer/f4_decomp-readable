@@ -33,7 +33,7 @@ struct NiCapsuleCapsuleIntersector
 extern void* NiCapsuleCapsuleIntersector_vftable[];
 void NiIntersector_ctor(NiCapsuleCapsuleIntersector*, float, float, float, unsigned int);
 
-NiCapsuleCapsuleIntersector* NiCapsuleCapsuleIntersector_ctor(NiCapsuleCapsuleIntersector* apThis, NiCapsuleBV* apArg1, Arg2* apArg2, float afArg3, float afArg4, float afArg5, unsigned int auiArg6)
+NiCapsuleCapsuleIntersector* NiCapsuleCapsuleIntersector_ctor(NiCapsuleCapsuleIntersector* apThis, NiCapsuleBV* apArg1, Arg2* apArg2, float afArg3, float afArg4, float afArg5, int auiArg6)
 {
 	NiIntersector_ctor(apThis, afArg3, afArg4, afArg5, (unsigned int)auiArg6);
 	apThis->m_kCapsule0 = apArg1;

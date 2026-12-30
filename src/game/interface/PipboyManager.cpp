@@ -502,10 +502,11 @@ void PipboyManager_PlayPipboyOpenAnim(char* self, char* arMenuToOpen)
 
 // @f4 0x140c1f0c0
 namespace ns_PipboyManager_PlayPipboyOpenTerminalAnim {
+class BGSTerminal;
 // Stand-in for the object that owns the stored slot at offset 0x188.
 struct PipboyManager {
     void* unused;
-    void* PlayPipboyOpenTerminalAnim(void* arg);
+    void* PlayPipboyOpenTerminalAnim(BGSTerminal* arg);
 };
 
 // Helpers bound by address in the shared symbol map.
@@ -513,7 +514,7 @@ void* InterfaceStrings_QTerminalMenu(PipboyManager* owner, void* arg);
 void* PipboyManager_PlayPipboyOpenAnim(PipboyManager* owner, void* value);
 
 // Store the argument in the owner's slot, then chain through the two helpers.
-void* PipboyManager::PlayPipboyOpenTerminalAnim(void* arg) {
+void* PipboyManager::PlayPipboyOpenTerminalAnim(BGSTerminal* arg) {
     *(void* *)&((fields::PipboyManager *)this)->pTerminalToLoad = arg;
     void* value = InterfaceStrings_QTerminalMenu(this, arg);
     return PipboyManager_PlayPipboyOpenAnim(this, value);
@@ -571,7 +572,7 @@ void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 void atexit_PipboyManager_PlayPipboyLoadHolotapeAnim_strholotapeLoaded();
 
-void PipboyManager_PlayPipboyLoadHolotapeAnim(PipboyManager* apArg1, void* apArg2, unsigned char apArg3)
+void PipboyManager_PlayPipboyLoadHolotapeAnim(PipboyManager* apArg1, BGSNote* apArg2, bool apArg3)
 {
     void* result;
     void* result2;
@@ -1891,7 +1892,7 @@ void Interface3D_Renderer_Disable(void*);
 void* Interface3D_Renderer_GetByName(void*);
 void* InterfaceStrings_QPipboyMenu();
 
-void PipboyManager_EnableRenderer(void*, uint8_t value2)
+void PipboyManager_EnableRenderer(void*, bool value2)
 {
     void* result = Interface3D_Renderer_GetByName(InterfaceStrings_QPipboyMenu());
     if (result != 0) {
@@ -2655,7 +2656,7 @@ unsigned char PowerArmor_QActorInPowerArmor(unsigned __int64);
 void MenuCursor_SetCursorConstraintsRaw(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned int);
 void MenuCursor_ClearConstraints(unsigned __int64);
 
-void PipboyManager_UpdateCursorConstraint(void*, unsigned char auiArg1)
+void PipboyManager_UpdateCursorConstraint(void*, bool auiArg1)
 {
 	if ((unsigned char)auiArg1)
 	{

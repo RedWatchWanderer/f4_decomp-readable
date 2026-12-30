@@ -888,7 +888,7 @@ extern "C" __int64 BSFadeNode_FindParentFadeNode(__int64);
 extern "C" bool BSFadeNode_UpdateGeomArray(void*, unsigned int);
 extern "C" void* memset(void*, int, size_t);
 
-void BGSDecalManager_RemoveAllDecals_bool(__int64 self, unsigned char abSkipPermanent)
+void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
 {
     __int64 v1007;
     unsigned int v1008;
@@ -1236,7 +1236,8 @@ extern "C" bool BGSDecalManager_IsValidDecalImpact(TESObjectREFR* self)
 
 // @f4 0x140182560
 namespace ns_BGSDecalManager_GetDecal {
-void* BGSDecalManager_GetDecal(void* owner, void** list)
+class BGSDecalManager;
+void* BGSDecalManager_GetDecal(const BGSDecalManager* owner, void** list)
 {
     return list[7];
 }
@@ -1272,7 +1273,7 @@ static __forceinline void Help_2(Object*& tmp)
     tmp = 0;
 }
 
-void BGSDecalManager_DoRemoveDecal(void* __restrict apArg1, int apArg2, unsigned char apArg3)
+void BGSDecalManager_DoRemoveDecal(void* __restrict apArg1, unsigned int apArg2, bool apArg3)
 {
     union { Object* tmp; unsigned char pad_1[8]; };
     Help_2(tmp);
@@ -2218,7 +2219,7 @@ struct BGSDecalEmitter {
     void* spParticleData;
 };
 
-extern "C" BGSDecalEmitter* BGSDecalEmitter_ctor(BGSDecalEmitter* self, void* src_ptr, void* r8_ptr, uint32_t r9_val)
+extern "C" BGSDecalEmitter* BGSDecalEmitter_ctor(BGSDecalEmitter* self, BSTempEffectParticle* src_ptr, BGSImpactData* r8_ptr, int r9_val)
 {
     self->spParticleData = nullptr;
 
@@ -3684,11 +3685,11 @@ extern void* BSShaderManager_St;
 void BSTempEffect_ctor_TESObjectCELL(void*, void*, float);
 void ShadowSceneNode_AddDecal(void*, void*);
 
-void* BSTempEffectScreenSpaceDecal_ctor_BSDeferredDecal(BSTempEffectScreenSpaceDecal* apThis, BSDFDecal* apDecal, DECAL_CREATION_DATA* arDecalData)
+void* BSTempEffectScreenSpaceDecal_ctor_BSDeferredDecal(BSTempEffectScreenSpaceDecal* apThis, BSDFDecal* apDecal, const DECAL_CREATION_DATA& arDecalData)
 {
-    BSTempEffect_ctor_TESObjectCELL(apThis, arDecalData->pParentCell, arDecalData->fDecalLifetime);
+    BSTempEffect_ctor_TESObjectCELL(apThis, arDecalData.pParentCell, arDecalData.fDecalLifetime);
     apThis->m0 = BSTempEffectScreenSpaceDecal_vftable;
-    apThis->m30 = arDecalData->bPermanent;
+    apThis->m30 = arDecalData.bPermanent;
     (&apThis->m38)[0] = 0;
     ShadowSceneNode_AddDecal(BSShaderManager_St, apDecal);
     if ((void*)apThis->m38 != (void*)apDecal)
@@ -5906,10 +5907,10 @@ struct BSTempEffect {
     uint64_t unk08;
     uint64_t unk10;
     TESObjectCELL* pCell;
-    void* GetCell();
+    TESObjectCELL* GetCell();
 };
 
-void* BSTempEffect::GetCell() {
+TESObjectCELL* BSTempEffect::GetCell() {
     return pCell;
 }
 }   // namespace ns_BSTempEffect_GetCell
@@ -6136,10 +6137,10 @@ struct BGSImpactData {
     uint64_t unk58;
     uint64_t unk60;
     BGSTextureSet* pDecalTextureSet;
-    void* GetDecalTextureSet();
+    BGSTextureSet* GetDecalTextureSet();
 };
 
-void* BGSImpactData::GetDecalTextureSet() {
+BGSTextureSet* BGSImpactData::GetDecalTextureSet() {
     return pDecalTextureSet;
 }
 }   // namespace ns_BGSImpactData_GetDecalTextureSet
@@ -6295,10 +6296,10 @@ struct BSTempEffectParticle {
     uint64_t unk20;
     uint64_t unk28;
     NiAVObject* spParticleObject;
-    void* GetParticleObject();
+    NiAVObject* GetParticleObject();
 };
 
-void* BSTempEffectParticle::GetParticleObject() {
+NiAVObject* BSTempEffectParticle::GetParticleObject() {
     return spParticleObject;
 }
 }   // namespace ns_BSTempEffectParticle_GetParticleObject
@@ -6376,10 +6377,10 @@ struct BGSImpactData {
     uint64_t unk60;
     uint64_t pDecalTextureSet;
     BGSTextureSet* pDecalTextureSet2;
-    void* GetSecondaryDecalTextureSet();
+    BGSTextureSet* GetSecondaryDecalTextureSet();
 };
 
-void* BGSImpactData::GetSecondaryDecalTextureSet() {
+BGSTextureSet* BGSImpactData::GetSecondaryDecalTextureSet() {
     return pDecalTextureSet2;
 }
 }   // namespace ns_BGSImpactData_GetSecondaryDecalTextureSet
@@ -7048,10 +7049,10 @@ struct BSTempEffectGeometryDecal {
     uint64_t pOldIndex;
     uint64_t spParent;
     NiNode* spDecalParent;
-    void* QDecalParent();
+    NiNode* QDecalParent();
 };
 
-void* BSTempEffectGeometryDecal::QDecalParent() {
+NiNode* BSTempEffectGeometryDecal::QDecalParent() {
     return spDecalParent;
 }
 }   // namespace ns_BSTempEffectGeometryDecal_QDecalParent
@@ -7144,10 +7145,10 @@ struct BSShaderProperty {
     uint64_t kRenderPassList;
     uint64_t kDebugRenderPassList;
     BSFadeNode* pFadeNode;
-    void* QFadeNode();
+    const BSFadeNode* QFadeNode();
 };
 
-void* BSShaderProperty::QFadeNode() {
+const BSFadeNode* BSShaderProperty::QFadeNode() {
     return pFadeNode;
 }
 }   // namespace ns_BSShaderProperty_QFadeNode
@@ -7266,10 +7267,10 @@ struct BGSDecalEmitter {
     uint64_t unk00;
     uint64_t pDecalImpactData;
     BSTempEffectParticle* spParticleData;
-    void* QParticleData();
+    const BSTempEffectParticle* QParticleData();
 };
 
-void* BGSDecalEmitter::QParticleData() {
+const BSTempEffectParticle* BGSDecalEmitter::QParticleData() {
     return spParticleData;
 }
 }   // namespace ns_BGSDecalEmitter_QParticleData
@@ -9014,6 +9015,7 @@ __m128 DirectX_XMVectorSplatW(const __m128* value)
 
 // @f4 0x14018a440
 namespace ns_hknpCollisionResult_asRayCast {
+struct hknpCollisionResult;
 // Returns the object itself.
 void* hknpCollisionResult_asRayCast(void* self) { return self; }
 }   // namespace ns_hknpCollisionResult_asRayCast
@@ -9201,6 +9203,7 @@ Handle hknpRayCastQueryResult::hknpRayCastQueryResult_getBodyId()
 
 // @f4 0x14018a5a0
 namespace ns_hknpRayCastQueryResult_getPosition {
+struct hknpRayCastQueryResult;
 // Returns the object itself.
 void* hknpRayCastQueryResult_getPosition(void* self) { return self; }
 }   // namespace ns_hknpRayCastQueryResult_getPosition

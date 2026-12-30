@@ -572,6 +572,8 @@ void ReleaseUnrecoverableSubgraphsForLoadedActor(Actor& arActor)  // src: PC_PDB
 
 // @f4 0x140f916b0
 namespace ns_BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_Role {
+class Actor;
+class IKeywordFormBase;
 
 
 struct BSTSmallArray_SubgraphHandle_2; // src: PDB 1.10.155
@@ -616,9 +618,9 @@ extern "C" bool BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSub
 
 // BGSAnimationSystemUtils::RequestAnimationSubGraph  // src: PC_PDB_2019 0x140f916b0
 bool BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_Role(
-    const Actor* arActorC,
+    const Actor& arActorC,
     const BGSAnimationSubGraphDataSingleton_Role* areRole,
-    const IKeywordFormBase* arTarget,
+    const IKeywordFormBase& arTarget,
     const IO_TASK_PRIORITY* arePriorityC,
     BSTSmallArray_SubgraphHandle_2* arSubGraphHandleA)
 {
@@ -640,10 +642,10 @@ bool BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSi
     IKeywordFormBase const** pSlot =
         reinterpret_cast<IKeywordFormBase const**>(targetA.allocator.pBuffer) + index;
     if (pSlot != nullptr) {
-        *pSlot = arTarget;
+        *pSlot = &arTarget;
     }
 
-    bool result = BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_BSScrapArray(arActorC, areRole, &targetA, arePriorityC, arSubGraphHandleA);
+    bool result = BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_BSScrapArray(&arActorC, areRole, &targetA, arePriorityC, arSubGraphHandleA);
 
     if (targetA.allocator.pBuffer != nullptr) {
         BSScrapArrayAllocator_Deallocate(&targetA.allocator);
@@ -801,10 +803,10 @@ struct Actor {
 };
 
 
-extern "C" bool BGSAnimationSystemUtils_RunActionOnActor_BSFixedString(Actor* self, void* a, void* b)
+extern "C" bool BGSAnimationSystemUtils_RunActionOnActor_BSFixedString(Actor& self, void* a, void* b)
 {
-    void* vtbl = self->vtable;
-    void** slot = &self->vtable;
+    void* vtbl = self.vtable;
+    void** slot = &self.vtable;
     void* result;
     bool ok = false;
     typedef bool (*Fn)(void*, void**);
@@ -3844,7 +3846,7 @@ BSFixedString* BSTTuple_BSFixedString_bool_ctor_BGSAnimationSystemUtils_3(BSFixe
 namespace ns_BSAnimationGraphEvent_ctor_BGSAnimationSystemUtils {
 uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
-uint64_t BSAnimationGraphEvent_ctor(uint64_t self, uint64_t arTagC, uint64_t arPayloadC, uint64_t auiHolderIDC)
+uint64_t BSAnimationGraphEvent_ctor(uint64_t self, uint64_t arTagC, uint64_t arPayloadC, __int64 auiHolderIDC)
 {
     *reinterpret_cast<uint64_t*>(self) = auiHolderIDC;
     BSFixedString_ctor_2((self + 8), arTagC);

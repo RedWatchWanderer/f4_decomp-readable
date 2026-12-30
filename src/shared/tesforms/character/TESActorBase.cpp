@@ -617,7 +617,7 @@ struct TESActorBase {
     uint32_t iFormID;
 };
 
-extern "C" void TESActorBase_RemoveChange(TESActorBase* self, uint32_t flags)
+extern "C" void TESActorBase_RemoveChange(TESActorBase* self, int flags)
 {
     if (TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, self->iFormID)) {
         if (BGSSaveLoadGame_ShouldRemoveChanges(pSaveLoadGame, self)) {
@@ -744,7 +744,7 @@ struct GlobalMobState {
     void* resetHandler;
 };
 
-void TESActorBase_Reset3DForLoadedActors(void* owner, bool reset)
+void TESActorBase_Reset3DForLoadedActors(TESActorBase* owner, bool reset)
 {
     if (!reset)
         return;

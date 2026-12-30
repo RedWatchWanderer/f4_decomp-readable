@@ -86,7 +86,7 @@ extern NiTexture* BSGraphics_gState_pDefaultTexEffectMap_m_pObject;
 extern NiTexture* BSGraphics_gState_pDefaultTextureBlack_m_pObject;
 extern unsigned BlendModeTranslate[], ZTestTranslate[];
 
-void TESEffectShader_ResetEffectShaderData(const TESEffectShader& form, BSEffectShaderData& material, const NiAVObject* context,
+void TESEffectShader_ResetEffectShaderData(const TESEffectShader& form, BSEffectShaderData& material, NiAVObject* context,
                    NiTexture* fillTexture, NiTexture* holesTexture, NiTexture* paletteTexture)
 {
     unsigned fill = form.Data_uiFillColor1;

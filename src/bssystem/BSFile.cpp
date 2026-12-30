@@ -148,7 +148,7 @@ bool BSSystemFileAsyncFunctor_Test(void *);
 unsigned BSSystemFile_DoReadAt(BSSystemFile *, char *, size_t, size_t, ReadState *);
 extern "C" __declspec(dllimport) int memcpy_s(void *, size_t, const void *,
                                               size_t);
-unsigned BSFile_PageCache_ReadAt(PageCache *cache, BSSystemFile *source,
+unsigned BSFile_PageCache_ReadAt(PageCache *cache, BSSystemFile& source,
                        unsigned char stream, void *output, size_t bytes,
                        size_t offset, size_t &transferred) {
   unsigned error = 0;
@@ -175,16 +175,16 @@ unsigned BSFile_PageCache_ReadAt(PageCache *cache, BSSystemFile *source,
     while (reads[i].completed != reads[i].TagValue)
       WaitForSingleObjectEx(cache->event, ~0UL, 0);
     if (!existing) {
-      if (static_cast<unsigned char>(source->uiFlags >> 31) & 1) {
+      if (static_cast<unsigned char>(source.uiFlags >> 31) & 1) {
         unsigned status =
-            BSSystemFile_DoReadAsync(source, buffer, 65536, page << 16, cache->operation);
-        source->setStatus(status);
+            BSSystemFile_DoReadAsync(&source, buffer, 65536, page << 16, cache->operation);
+        source.setStatus(status);
         while (!BSSystemFileAsyncFunctor_Test(cache->operation))
           WaitForSingleObjectEx(cache->event, ~0UL, 1);
         reads[i].transferred = cache->bytesRead;
       } else {
-        error = source->setStatus(
-            BSSystemFile_DoReadAt(source, buffer, 65536, page << 16, &reads[i]));
+        error = source.setStatus(
+            BSSystemFile_DoReadAt(&source, buffer, 65536, page << 16, &reads[i]));
       }
     }
     size_t copy = reads[i].transferred < chunk ? reads[i].transferred : chunk;
@@ -415,14 +415,14 @@ public:
 	char pad1a8[0x1];
 	unsigned char bReadThroughStreamer;
 public:
-    void EnableReadThroughStreamer(unsigned char auiArg1, unsigned int auiArg2);
+    void EnableReadThroughStreamer(bool auiArg1, unsigned int auiArg2);
 };
 
 extern unsigned int NiFile_ms_iSeekSet;
 unsigned char BSSystemFileStreamer_QEnabled();
 void BSSystemFileStreamer_GetIDForPath_char(void*, void*);
 
-void BSFile::EnableReadThroughStreamer(unsigned char auiArg1, unsigned int auiArg2)
+void BSFile::EnableReadThroughStreamer(bool auiArg1, unsigned int auiArg2)
 {
 	uiStreamerPriority = (unsigned int)auiArg2;
 	if ((unsigned char)auiArg1 != bReadThroughStreamer)
@@ -541,6 +541,7 @@ void BSFile::BSFile_Close() {
 
 // @f4 0x141b55290
 namespace ns_BSFile_OpenByFilePointer {
+class BSSystemFile;
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
@@ -569,7 +570,7 @@ public:
     Pending pending;
     bool ready;
 
-    bool OpenByFilePointer(void* argument);
+    bool OpenByFilePointer(BSSystemFile* argument);
 };
 
 static inline void ReleaseBlock(void* block)
@@ -579,7 +580,7 @@ static inline void ReleaseBlock(void* block)
     MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
 }
 
-bool BSFile::OpenByFilePointer(void* argument)
+bool BSFile::OpenByFilePointer(BSSystemFile* argument)
 {
     uint32_t state = pending.flags & 0x3fffffff;
     if (state == 0 || state == 3)
@@ -933,7 +934,7 @@ struct Arg {
     uint16_t unk08;
 };
 
-extern "C" uint64_t BSFile_WriteString(BSFile* self, Arg* arg, uint8_t flag)
+extern "C" uint64_t BSFile_WriteString(BSFile* self, Arg* arg, bool flag)
 {
     uint16_t ax = arg->unk08;
     uint32_t count;

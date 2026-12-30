@@ -520,11 +520,13 @@ bool ArrowProjectile_GetStopMainSoundAfterImpact(const ArrowProjectile*)
 
 // @f4 0x140fa24e0
 namespace ns_ArrowProjectile_SaveGame {
+class ArrowProjectile;
+class BGSSaveFormBuffer;
 extern "C" void MissileProjectile_SaveGame(void* self);
 extern "C" bool TESForm_IsCreated(void* self);
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* a, uint32_t b);
 
-extern "C" void ArrowProjectile_SaveGame(void* self, void* arg)
+extern "C" void ArrowProjectile_SaveGame(ArrowProjectile* self, BGSSaveFormBuffer* arg)
 {
     MissileProjectile_SaveGame(self);
     void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x2C0);

@@ -237,7 +237,7 @@ struct Scope
     ~Scope() throw() { etMemContextS = saved; }
 };
 
-void TESObjectCELL_QueueAttachChild(TESObjectREFR* obj, NiNode* parent, uint8_t flag)
+void TESObjectCELL_QueueAttachChild(TESObjectREFR* obj, NiNode* parent, bool flag)
 {
     Scope scope(0x67);
     if (obj)

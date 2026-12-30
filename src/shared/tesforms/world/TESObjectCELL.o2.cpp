@@ -11630,6 +11630,7 @@ void Table::BSTScatterTableBase_GetAtImpl_BSPointerHandle_BSMultiBoundNode(const
 
 // @f4 0x1403dad90
 namespace ns_BGSCombinedCellGeometryDB_Data_GetClone {
+class BSGeometry;
 // BGSCombinedCellGeometryDB_Data_GetClone: looks a_key up in the map at +0x08 and writes the found value to a_value.
 
 struct HashCode
@@ -11836,10 +11837,10 @@ class TESObjectCELL;
 struct TESWaterSystem {
     char m_pad_0x0[0x110];
     TESObjectCELL* pLastWaterCell;
-    void* GetLastWaterCell();
+    TESObjectCELL* GetLastWaterCell();
 };
 
-void* TESWaterSystem::GetLastWaterCell() { return pLastWaterCell; }
+TESObjectCELL* TESWaterSystem::GetLastWaterCell() { return pLastWaterCell; }
 }   // namespace ns_TESWaterSystem_GetLastWaterCell
 
 // @f4 0x1403dafe0
@@ -11848,10 +11849,10 @@ class LOADED_CELL_DATA;
 struct TESObjectCELL {
     char m_pad_0x0[0xd0];
     LOADED_CELL_DATA* pLoadedData;
-    void* GetLoadedData();
+    LOADED_CELL_DATA* GetLoadedData();
 };
 
-void* TESObjectCELL::GetLoadedData() { return pLoadedData; }
+LOADED_CELL_DATA* TESObjectCELL::GetLoadedData() { return pLoadedData; }
 }   // namespace ns_TESObjectCELL_GetLoadedData
 
 // @f4 0x1403daff0

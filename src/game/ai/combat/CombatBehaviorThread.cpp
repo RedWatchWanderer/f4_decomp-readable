@@ -866,10 +866,10 @@ struct CombatBehaviorThread
 {
     uint8_t unknown000[0x160];
     CombatBehaviorThread* pParentThread;
-    bool CheckParent(CombatBehaviorThread* target);
+    bool CheckParent(const CombatBehaviorThread* target);
 };
 
-bool CombatBehaviorThread::CheckParent(CombatBehaviorThread* target)
+bool CombatBehaviorThread::CheckParent(const CombatBehaviorThread* target)
 {
     CombatBehaviorThread* current = pParentThread;
     if (current != 0)
@@ -1236,6 +1236,7 @@ void CombatBehaviorThread_SetFailed(FlagOwner* owner, bool value) {
 
 // @f4 0x1410c7ff0
 namespace ns_CombatBehaviorThread_ContainsNode {
+class CombatBehaviorTreeNode;
 struct Entry {
     uint64_t unk00;
     uint64_t unk08;
@@ -1281,10 +1282,10 @@ struct CombatBehaviorThread {
     uint64_t unk108;
     uint64_t unk110;
     uint32_t StackFrameArray_iSize;
-    bool ContainsNode(void* value);
+    bool ContainsNode(const CombatBehaviorTreeNode* value);
 };
 
-bool CombatBehaviorThread::ContainsNode(void* value)
+bool CombatBehaviorThread::ContainsNode(const CombatBehaviorTreeNode* value)
 {
     uint32_t count = StackFrameArray_iSize;
     uint32_t index = ~0u;
@@ -1303,6 +1304,7 @@ bool CombatBehaviorThread::ContainsNode(void* value)
 
 // @f4 0x1410c8050
 namespace ns_CombatBehaviorThread_Save {
+class CombatBehaviorThread;
 extern "C" int BGSSaveGameBuffer_StartVariableSizedValue(void* self);
 extern "C" void CombatBehaviorThread_SaveGame(void* self, void* arg);
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue_2(void* self, uint32_t count, int value);
@@ -1312,7 +1314,7 @@ struct BGSSaveFormBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatBehaviorThread_Save(BGSSaveFormBuffer* self, void* arg)
+extern "C" void CombatBehaviorThread_Save(BGSSaveFormBuffer* self, CombatBehaviorThread* arg)
 {
     int value = BGSSaveGameBuffer_StartVariableSizedValue(self);
     uint32_t before = self->iBufferPosition;
@@ -1324,6 +1326,7 @@ extern "C" void CombatBehaviorThread_Save(BGSSaveFormBuffer* self, void* arg)
 
 // @f4 0x1410c80b0
 namespace ns_CombatBehaviorThread_Load {
+class CombatBehaviorThread;
 extern "C" int BGSLoadGameBuffer_LoadVariableSizedValue(void* self);
 extern "C" void CombatBehaviorThread_LoadGame(void* self, void* other);
 
@@ -1332,7 +1335,7 @@ struct BGSLoadFormBuffer {
     uint32_t iBufferPosition;
 };
 
-extern "C" void CombatBehaviorThread_Load(BGSLoadFormBuffer* self, void* other)
+extern "C" void CombatBehaviorThread_Load(BGSLoadFormBuffer* self, CombatBehaviorThread* other)
 {
     int n = BGSLoadGameBuffer_LoadVariableSizedValue(self);
     uint32_t old = self->iBufferPosition;
@@ -2336,6 +2339,7 @@ uint32_t BSTArray_CombatBehaviorThread_BSTSmallArrayHeapAllocator_32_Add(SmallPo
 
 // @f4 0x1410c8f20
 namespace ns_CombatBehaviorThread_AddChildThread {
+class CombatBehaviorThread;
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
 
 struct Functor {
@@ -2355,7 +2359,7 @@ struct SmallArray {
 
 extern uint32_t BSTArrayBase_AddUninitialized(void* a1, Functor* a2, uint32_t a3, uint32_t a4);
 
-void CombatBehaviorThread_AddChildThread(char* self, void* apChildThread) {
+void CombatBehaviorThread_AddChildThread(char* self, CombatBehaviorThread* apChildThread) {
     SmallArray* arr = reinterpret_cast<SmallArray*>(self + 0x168);
     Functor functor;
     functor.m_o00 = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;

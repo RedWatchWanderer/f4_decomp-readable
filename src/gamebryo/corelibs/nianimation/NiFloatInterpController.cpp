@@ -161,6 +161,7 @@ NiInterpolator* NiFloatInterpController_CreatePoseInterpolator(NiFloatInterpCont
 
 // @f4 0x141c56570
 namespace ns_NiFloatInterpController_CreateBlendInterpolator {
+class NiFloatInterpController;
 struct MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -170,7 +171,7 @@ void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void* MemoryManager_Allocate(MemoryManager* pool, int size, int flags, int reserved);
 void NiBlendFloatInterpolator_ctor_bool(void* slot, uint8_t flag, float value, uint8_t extra);
 
-void NiFloatInterpController_CreateBlendInterpolator(void* object, uint32_t index, uint8_t flag, void* context, float value, uint8_t extra)
+void NiFloatInterpController_CreateBlendInterpolator(const NiFloatInterpController* object, uint32_t index, bool flag, void* context, float value, uint8_t extra)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

@@ -26,7 +26,7 @@ public:
 
 extern Type* hkSingleton_hkError_s_instance;
 
-void hkError_messageReport(unsigned int auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
+void hkError_messageReport(int auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, int auiArg3)
 {
 	Type* v0 = hkSingleton_hkError_s_instance;
 	v0->V4(0, (unsigned int)auiArg0, auiArg1, auiArg2, (unsigned int)auiArg3);
@@ -50,7 +50,7 @@ public:
 
 extern Type* hkSingleton_hkError_s_instance;
 
-void hkError_messageWarning(unsigned int auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
+void hkError_messageWarning(int auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, int auiArg3)
 {
 	Type* v0 = hkSingleton_hkError_s_instance;
 	v0->V4(1, (unsigned int)auiArg0, auiArg1, auiArg2, (unsigned int)auiArg3);
@@ -99,7 +99,7 @@ public:
 
 extern Type* hkSingleton_hkError_s_instance;
 
-void hkError_messageError(unsigned int auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
+void hkError_messageError(int auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, int auiArg3)
 {
 	Type* v0 = hkSingleton_hkError_s_instance;
 	v0->V4(3, (unsigned int)auiArg0, auiArg1, auiArg2, (unsigned int)auiArg3);

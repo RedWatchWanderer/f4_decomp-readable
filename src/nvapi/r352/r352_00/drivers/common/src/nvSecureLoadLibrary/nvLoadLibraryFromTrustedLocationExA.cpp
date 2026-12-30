@@ -6,7 +6,7 @@ const wchar_t* CreateUnicodeStringFromAscii(const char* name);
 HMODULE __stdcall nvLoadLibraryFromTrustedLocationExW(const wchar_t* name, uint32_t flags);
 extern void* (__stdcall *imp_LocalFree)(void* hMem);
 
-HMODULE nvLoadLibraryFromTrustedLocationExA(const char* name, uint32_t flags)
+HMODULE nvLoadLibraryFromTrustedLocationExA(const char* name, unsigned long flags)
 {
     HMODULE hResult = 0;
     const wchar_t* unicodeFilePath = CreateUnicodeStringFromAscii(name);

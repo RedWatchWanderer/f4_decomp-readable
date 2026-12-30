@@ -399,11 +399,11 @@ struct BSMultiIndexTriShape {
     char unknown000[0x1c0];
     BSShaderProperty* spAdditionalShaderProperty;
 
-    void BSMultiIndexTriShape_SetFadeNode(void* value);
+    void BSMultiIndexTriShape_SetFadeNode(BSFadeNode* value);
 };
 
 // Sets the part's setting, if there is a part.
-void BSMultiIndexTriShape::BSMultiIndexTriShape_SetFadeNode(void* value)
+void BSMultiIndexTriShape::BSMultiIndexTriShape_SetFadeNode(BSFadeNode* value)
 {
     if (spAdditionalShaderProperty)
         spAdditionalShaderProperty->setting = value;

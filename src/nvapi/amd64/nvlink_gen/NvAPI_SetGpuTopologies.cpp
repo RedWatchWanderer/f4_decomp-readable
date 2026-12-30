@@ -11,7 +11,7 @@ extern "C" void* g_nvapi_callReturn;
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-int NvAPI_SetGpuTopologies(void* pTopology, int flags)
+int NvAPI_SetGpuTopologies(void* pTopology, unsigned long flags)
 {
     void* cast;
     uint64_t callStart;

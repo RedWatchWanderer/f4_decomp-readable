@@ -55410,7 +55410,7 @@ public:
 private:
   void ThrowErrorInternal(const Error& e, const TypeInfo& ti);
 private:
-  void ExecuteVTableIndUnsafe(UInt32 ind, const Traits& tr, Value& _this, unsigned argc, const Value* argv);
+  void ExecuteVTableIndUnsafe(unsigned long ind, const Traits& tr, Value& _this, unsigned argc, const Value* argv);
   void ExecuteThunkUnsafe(const ThunkInfo& thunk, const Value& _this, Value& result, unsigned argc, const Value* argv, bool result_on_stack);
 private:
   class GCGuard { };
@@ -55714,7 +55714,7 @@ Instances::fl::GlobalObjectScript* CallFrame::GetGlobalObject() const {
     return static_cast<Instances::fl::GlobalObjectScript*>(reg0.GetObjectA());
   return 0;
 }
-void VM::ExecuteVTableIndUnsafe(UInt32 ind, const Traits& tr, Value& _this, unsigned argc, const Value* argv) {
+void VM::ExecuteVTableIndUnsafe(unsigned long ind, const Traits& tr, Value& _this, unsigned argc, const Value* argv) {
   const Value& real_func = tr.GetVT().GetRaw(AbsoluteIndex(ind));
   SIMD::IS::PrefetchObj(&real_func);
   if (real_func.GetKind() == Value::kMethodInd) {

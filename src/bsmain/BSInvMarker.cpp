@@ -117,18 +117,18 @@ struct InvMarkerData
     uint16_t usXRot;     // 0x04
     uint16_t usYRot;     // 0x06
     uint16_t usZRot;     // 0x08
-    void LoadBinary(NiStream* context);
+    void LoadBinary(NiStream& context);
 };
 
-void InvMarkerData::LoadBinary(NiStream* context)
+void InvMarkerData::LoadBinary(NiStream& context)
 {
-    NiBinaryStream* s = context->m_pkIstr;
+    NiBinaryStream* s = context.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Write(&usXRot, 2);
-    s = context->m_pkIstr;
+    s = context.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Write(&usYRot, 2);
-    s = context->m_pkIstr;
+    s = context.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Write(&usZRot, 2);
-    s = context->m_pkIstr;
+    s = context.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Write(&fScale, 4);
 }
 }   // namespace ns_InvMarkerData_LoadBinary
@@ -172,12 +172,12 @@ struct InvMarkerData
 };
 
 // Loads the record's fields from the stream (the three shorts first, then the value).
-void InvMarkerData_SaveBinary(InvMarkerData* record, NiStream* stream)
+void InvMarkerData_SaveBinary(InvMarkerData* record, NiStream& stream)
 {
-    stream->LoadBinary(record->usXRot);
-    stream->LoadBinary(record->usYRot);
-    stream->LoadBinary(record->usZRot);
-    stream->LoadBinary(record->fScale);
+    stream.LoadBinary(record->usXRot);
+    stream.LoadBinary(record->usYRot);
+    stream.LoadBinary(record->usZRot);
+    stream.LoadBinary(record->fScale);
 }
 }   // namespace ns_InvMarkerData_SaveBinary
 
@@ -273,14 +273,14 @@ struct Payload {
 
 void NiExtraData_LoadBinary(BSInvMarker* self, NiStream* stream);
 
-void BSInvMarker_LoadBinary(BSInvMarker* self, NiStream* stream)
+void BSInvMarker_LoadBinary(BSInvMarker* self, NiStream& stream)
 {
-    NiExtraData_LoadBinary(self, stream);
+    NiExtraData_LoadBinary(self, &stream);
     Payload payload;
-    ReadBytes(stream, &payload.first, 2);
-    ReadBytes(stream, &payload.second, 2);
-    ReadBytes(stream, &payload.third, 2);
-    ReadBytes(stream, &payload.value, 4);
+    ReadBytes(&stream, &payload.first, 2);
+    ReadBytes(&stream, &payload.second, 2);
+    ReadBytes(&stream, &payload.third, 2);
+    ReadBytes(&stream, &payload.value, 4);
     self->Mark_fScale = payload.value;
     self->Mark_usXRot = payload.first;
     self->Mark_usYRot = payload.second;
@@ -514,15 +514,15 @@ struct BSInvMarker
 	unsigned short Mark_usXRot;
 	unsigned short Mark_usYRot;
 	unsigned short Mark_usZRot;
-    void SetMark(InvMarkerData* apArg1);
+    void SetMark(const InvMarkerData& apArg1);
 };
 
-void BSInvMarker::SetMark(InvMarkerData* apArg1)
+void BSInvMarker::SetMark(const InvMarkerData& apArg1)
 {
-	Mark_usXRot = (unsigned short)apArg1->usXRot;
-	Mark_usYRot = (unsigned short)apArg1->usYRot;
-	Mark_usZRot = (unsigned short)apArg1->usZRot;
-	unsigned int v0 = apArg1->fScale;
+	Mark_usXRot = (unsigned short)apArg1.usXRot;
+	Mark_usYRot = (unsigned short)apArg1.usYRot;
+	Mark_usZRot = (unsigned short)apArg1.usZRot;
+	unsigned int v0 = apArg1.fScale;
 	Mark_fScale = v0;
 }
 }   // namespace ns_BSInvMarker_SetMark

@@ -169,14 +169,14 @@ struct NiFogProperty {
 void NiProperty_LoadBinary(NiFogProperty* self, NiStream* source);
 void NiColor_LoadBinary(void* dst, NiStream* source);
 
-void NiFogProperty_LoadBinary(NiFogProperty* self, NiStream* source)
+void NiFogProperty_LoadBinary(NiFogProperty* self, NiStream& source)
 {
-    NiProperty_LoadBinary(self, source);
-    NiBinaryStream* stream = source->m_pkIstr;
+    NiProperty_LoadBinary(self, &source);
+    NiBinaryStream* stream = source.m_pkIstr;
     stream->m_uiAbsoluteCurrentPos += stream->read(&self->fogMode, 2);
-    stream = source->m_pkIstr;
+    stream = source.m_pkIstr;
     stream->m_uiAbsoluteCurrentPos += stream->read(&self->fogDensity, 4);
-    NiColor_LoadBinary(&self->color, source);
+    NiColor_LoadBinary(&self->color, &source);
 }
 }   // namespace ns_NiFogProperty_LoadBinary
 

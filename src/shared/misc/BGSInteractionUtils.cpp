@@ -163,7 +163,7 @@ struct InteractionCombatData {
     uint8_t unk20;
 };
 
-extern "C" InteractionCombatData* InteractionUtils_InteractionCombatData_ctor(InteractionCombatData* self, const uint64_t* src, const uint64_t* src2, const void* str, uint8_t flag)
+extern "C" InteractionCombatData* InteractionUtils_InteractionCombatData_ctor(InteractionCombatData* self, const uint64_t* src, const uint64_t* src2, const void* str, bool flag)
 {
     self->unk00 = src[0];
     self->unk08 = src[1];
@@ -176,6 +176,7 @@ extern "C" InteractionCombatData* InteractionUtils_InteractionCombatData_ctor(In
 
 // @f4 0x140199dc0
 namespace ns_InteractionUtils_CollectCombatData_IKeywordFormBase {
+class IKeywordFormBase;
 void BSTArrayBase_ctor(BSTArrayBase*) throw();
 void BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t) throw();
 void BSTArrayBase_SetAllocSize(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t, uint32_t) throw();
@@ -459,6 +460,7 @@ bool InteractionUtils_GetAllAvailableExitPoints(void* first, void* second, int v
 
 // @f4 0x14019b3e0
 namespace ns_InteractionUtils_CollectQualifyingSubgraphsForRace {
+class IKeywordFormBase;
 struct TESRace
 {
     unsigned __int64 unk00;
@@ -470,11 +472,11 @@ struct TESRace
 extern unsigned char CollectQualifyingSubgraphsForRaceHelper(unsigned int, unsigned int, unsigned char,
                                   const void*, const void*, const void*);
 
-unsigned char InteractionUtils_CollectQualifyingSubgraphsForRace(const TESRace* record, unsigned int argument,
-                          unsigned char option, const void* data,
+unsigned char InteractionUtils_CollectQualifyingSubgraphsForRace(const TESRace& record, unsigned int argument,
+                          bool option, const IKeywordFormBase* data,
                           const void* context, const void* extra)
 {
-    return CollectQualifyingSubgraphsForRaceHelper(record->iFormID, argument, option, data, context, extra);
+    return CollectQualifyingSubgraphsForRaceHelper(record.iFormID, argument, option, data, context, extra);
 }
 }   // namespace ns_InteractionUtils_CollectQualifyingSubgraphsForRace
 
@@ -3228,18 +3230,18 @@ struct CollectMarkerDataFunctor {
 extern "C" bool TESObjectREFR_IsFurniture(TESObjectREFR* t);
 extern "C" bool TESFurniture_IsFirstOnly(TESObjectREFR* t);
 
-CollectMarkerDataFunctor* CollectMarkerDataFunctor_ctor(CollectMarkerDataFunctor* self, void* a, void* c, uint32_t d, uint8_t f1, uint8_t f2, uint8_t f3, TESObjectREFR* target, void* e)
+CollectMarkerDataFunctor* CollectMarkerDataFunctor_ctor(CollectMarkerDataFunctor* self, void* a, void* c, uint32_t d, bool f1, bool f2, bool f3, TESObjectREFR& target, void* e)
 {
     self->rMarkerDataA = e;
     self->rInteractingRef = a;
     self->bCollideWithPlayer = f3;
-    self->rInteractionRef = target;
+    self->rInteractionRef = &target;
     self->rInteractingRace = c;
     self->InteractingSex = d;
     self->bQueryFirst = 0;
     self->bEntering = f1;
-    void* handle = TESObjectREFR_IsFurniture(target) ? target->data_pObjectReference : 0;
-    if (f2 && handle && TESFurniture_IsFirstOnly(target))
+    void* handle = TESObjectREFR_IsFurniture(&target) ? target.data_pObjectReference : 0;
+    if (f2 && handle && TESFurniture_IsFirstOnly(&target))
     {
         self->bQueryFirst = 1;
         return self;
@@ -3361,10 +3363,10 @@ struct CollectQualifyingSubgraphsHelperData
 
 void BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(CollectQualifyingSubgraphsHelperData*, unsigned __int64);
 
-CollectQualifyingSubgraphsHelperData* CollectQualifyingSubgraphsHelperData_ctor(CollectQualifyingSubgraphsHelperData* apThis, SubgraphIdentifier* apArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
+CollectQualifyingSubgraphsHelperData* CollectQualifyingSubgraphsHelperData_ctor(CollectQualifyingSubgraphsHelperData* apThis, const SubgraphIdentifier& apArg1, unsigned __int64 auiArg2, unsigned int auiArg3)
 {
 	BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(apThis, auiArg2);
-	unsigned __int64 v0 = apArg1->ulIdentifier;
+	unsigned __int64 v0 = apArg1.ulIdentifier;
 	apThis->uiMatchedKeywords = (unsigned int)auiArg3;
 	apThis->Identifier = v0;
 	return apThis;
@@ -5897,7 +5899,7 @@ struct hknpConvexShape {
 
 extern uint8_t hknpConvexShape_convertVertexIdsToVertices_mask[];
 
-void hknpConvexShape_convertVertexIdsToVertices(hknpConvexShape* src, uint8_t* indices, int index, __m128* __restrict out)
+void hknpConvexShape_convertVertexIdsToVertices(const hknpConvexShape* src, const unsigned char* indices, int index, __m128* __restrict out)
 {
     uint16_t* arr = (uint16_t*)((char*)src + 0x30);
     __m128* table = (__m128*)((uintptr_t)arr + arr[1]);

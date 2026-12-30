@@ -453,10 +453,12 @@ void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5_wrap
 
 // @f4 0x140009560
 namespace ns_BGSAIWorldLocationPrimitive_InitLoadGame {
+class BGSAIWorldLocationPrimitive;
+class BGSLoadFormBuffer;
 extern "C" void BGSAIWorldLocationPrimitive_Setup(void* self);
 
 // src: PC_PDB_2019 0x140009560
-void BGSAIWorldLocationPrimitive_InitLoadGame(void* self, void* aBuffer)
+void BGSAIWorldLocationPrimitive_InitLoadGame(BGSAIWorldLocationPrimitive* self, BGSLoadFormBuffer* aBuffer)
 {
     BGSAIWorldLocationPrimitive_Setup(self);
 }

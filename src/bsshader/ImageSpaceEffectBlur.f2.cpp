@@ -132,6 +132,8 @@ bool ImageSpaceEffectFullScreenBlur_IsActive()
 
 // @f4 0x142898d30
 namespace ns_ImageSpaceEffectFullScreenBlur_Render {
+class BSTriShape;
+class ImageSpaceEffectParam;
 struct RenderPassState {
   unsigned dirty;
   char modeData[0xc4];
@@ -186,10 +188,10 @@ struct ImageSpaceEffectFullScreenBlur {
     methods->prepare(this,context);
     effects[index]->methods->render(effects[index],renderer,parameters[index]);
   }
-  void Render(void *renderer, void *context);
+  void Render(BSTriShape* renderer, ImageSpaceEffectParam* context);
 };
 // src: RTTI ImageSpaceEffectFullScreenBlur, render virtual
-void ImageSpaceEffectFullScreenBlur::Render(void *renderer, void *context) {
+void ImageSpaceEffectFullScreenBlur::Render(BSTriShape* renderer, ImageSpaceEffectParam* context) {
   methods->begin(this,context);
   ImageSpaceEffect_AcquireRenderTargets();
   float radius = ImageSpaceManager_pInstance->radius;

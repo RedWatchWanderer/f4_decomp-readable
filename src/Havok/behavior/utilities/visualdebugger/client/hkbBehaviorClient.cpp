@@ -219,13 +219,13 @@ struct hkbBehaviorClient
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
-    void accumulateMotionAll(unsigned char apArg2);
+    void accumulateMotionAll(bool apArg2);
 };
 
 extern unsigned char hkbSimulationControlCommand_vftable[];
 void hkRemoteObjectClientSideListener_sendObject(void*, void*);
 
-void hkbBehaviorClient::accumulateMotionAll(unsigned char apArg2)
+void hkbBehaviorClient::accumulateMotionAll(bool apArg2)
 {
     StackObj20 tmp;
     tmp.m0 = hkbSimulationControlCommand_vftable;
@@ -605,6 +605,7 @@ void hkbBehaviorClient::setNodeProperty(unsigned __int64 characterId, char const
 
 // @f4 0x141f44b10
 namespace ns_hkbBehaviorClient_addListener {
+class hkbBehaviorClientListener;
 struct PtrArray {
     void** data;
     uint32_t size;
@@ -614,14 +615,14 @@ struct PtrArray {
 struct hkbBehaviorClient {
     uint8_t unk00[0x30];
     PtrArray m_listeners;
-    void addListener(void* value);
+    void addListener(hkbBehaviorClientListener* value);
 };
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lockBase, PtrArray* array, uint32_t allocatorTag);
 
-void hkbBehaviorClient::addListener(void* value)
+void hkbBehaviorClient::addListener(hkbBehaviorClientListener* value)
 {
     PtrArray* array = &m_listeners;
 
@@ -670,7 +671,7 @@ struct hkbBehaviorClient {
     int32_t m_characters_m_size;
 };
 
-hkbClientCharacterState* hkbBehaviorClient_getCharacterStateById(hkbBehaviorClient* table, void* key)
+hkbClientCharacterState* hkbBehaviorClient_getCharacterStateById(const hkbBehaviorClient* table, void* key)
 {
     int64_t count = table->m_characters_m_size;
     int32_t index = 0;

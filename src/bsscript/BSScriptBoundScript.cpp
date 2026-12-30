@@ -252,12 +252,12 @@ struct SimpleValue
     unsigned short tag;
     char reserved[6];
     unsigned char flagByte;
-    void FromBool(unsigned char flag);
+    void FromBool(bool flag);
 };
 
 void BSScript_BoundScript_SimpleValue_DestructValue(SimpleValue* object);
 
-void SimpleValue::FromBool(unsigned char flag)
+void SimpleValue::FromBool(bool flag)
 {
     BSScript_BoundScript_SimpleValue_DestructValue(this);
     tag = 5;
@@ -761,7 +761,7 @@ void* BSFixedString_operator_assign(void*, void*, int);
 void* BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(void*, void*);
 void* BSScript_BoundScript_SimpleValue_DestructValue(void*);
 
-void BSScript_BoundScript_RemoveProperty(Object* apArg1, int apArg2)
+void BSScript_BoundScript_RemoveProperty(Object* apArg1, unsigned int apArg2)
 {
     if ((unsigned int)apArg2 < ((unsigned int)((unsigned int)apArg1->m10 >> 3)))
     {
@@ -799,7 +799,7 @@ struct BoundScript
 {
     uint8_t pad0[0x10];
     int m10;
-    unsigned char ReplaceProperty(int auiPropToReplaceIndex, void* asNewPropName, Object3* aNewPropValue);
+    unsigned char ReplaceProperty(unsigned int auiPropToReplaceIndex, void* asNewPropName, Object3* aNewPropValue);
 };
 
 struct Object2
@@ -826,7 +826,7 @@ struct Object3
 void BSFixedString_operator_assign(void*, void*, void*, void*);
 void BSScript_BoundScript_SimpleValue_DestructValue(void*);
 
-unsigned char BoundScript::ReplaceProperty(int auiPropToReplaceIndex, void* asNewPropName, Object3* aNewPropValue)
+unsigned char BoundScript::ReplaceProperty(unsigned int auiPropToReplaceIndex, void* asNewPropName, Object3* aNewPropValue)
 {
     bool value10 = ((unsigned int)auiPropToReplaceIndex < ((unsigned int)((unsigned int)m10 >> 3)));
     if (value10 != 0)

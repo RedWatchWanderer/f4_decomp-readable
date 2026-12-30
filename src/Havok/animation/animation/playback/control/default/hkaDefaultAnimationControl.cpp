@@ -132,7 +132,7 @@ struct hkaDefaultAnimationControlMapperData
 };
 
 
-int hkaDefaultAnimationControl_getNumberOfTransformTracks(hkaDefaultAnimationControl* apArg1)
+int hkaDefaultAnimationControl_getNumberOfTransformTracks(const hkaDefaultAnimationControl* apArg1)
 {
     if (apArg1->m_mapper == 0)
     {
@@ -167,7 +167,7 @@ struct hkaAnimation
 };
 
 
-int hkaDefaultAnimationControl_getNumberOfFloatTracks(hkaDefaultAnimationControl* apArg1)
+int hkaDefaultAnimationControl_getNumberOfFloatTracks(const hkaDefaultAnimationControl* apArg1)
 {
     return apArg1->m_binding->m_animation->m_numberOfFloatTracks;
 }
@@ -200,7 +200,7 @@ struct hkaDefaultAnimationControlMapperData
 };
 
 
-int hkaDefaultAnimationControl_getNumTransformTrackToBoneIndices(hkaDefaultAnimationControl* apArg1)
+int hkaDefaultAnimationControl_getNumTransformTrackToBoneIndices(const hkaDefaultAnimationControl* apArg1)
 {
     if (apArg1->m_mapper == 0)
     {
@@ -237,7 +237,7 @@ struct hkaDefaultAnimationControlMapperData
 };
 
 
-void* hkaDefaultAnimationControl_getTransformTrackToBoneIndices(hkaDefaultAnimationControl* apArg1)
+void* hkaDefaultAnimationControl_getTransformTrackToBoneIndices(const hkaDefaultAnimationControl* apArg1)
 {
     if (apArg1->m_mapper == 0)
     {

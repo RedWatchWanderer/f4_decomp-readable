@@ -255,7 +255,7 @@ struct AITimer
     float fTargetTime;
 };
 
-extern "C" float AITimer_ElapsedTimePercent(AITimer* self)
+extern "C" float AITimer_ElapsedTimePercent(const AITimer* self)
 {
     float threshold = real_ff7fffff;
     float val42 = self->fTargetTime;

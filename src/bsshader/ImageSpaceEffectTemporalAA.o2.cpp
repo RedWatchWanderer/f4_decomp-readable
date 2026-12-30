@@ -298,7 +298,7 @@ struct ImageSpaceEffectTemporalAA {
 };
 
 // True in mode 1 with the object enabled and the second global clear.
-bool ImageSpaceEffectTemporalAA_IsActive(ImageSpaceEffectTemporalAA* object)
+bool ImageSpaceEffectTemporalAA_IsActive(const ImageSpaceEffectTemporalAA* object)
 {
     return BSGraphics_gState_TaaState == 1 && object->bIsActive && BSGraphics_gState_TaaDisableCounter == 0;
 }

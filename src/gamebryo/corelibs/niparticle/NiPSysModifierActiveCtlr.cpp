@@ -18,6 +18,7 @@
 
 // @f4 0x141c74e00
 namespace ns_NiPSysModifierActiveCtlr_CreateClone {
+class NiCloningProcess;
 // NiPSysModifierActiveCtlr::CreateClone (vtable slot 26): makes a new object on the game
 // heap (memory context 0x3E) and copies the base members into it.
 
@@ -46,7 +47,7 @@ struct NiPSysModifierActiveCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysModifierActiveCtlr_CreateClone(NiPSysModifierActiveCtlr* self, NiCloningProcess* cloning)
+NiObject* NiPSysModifierActiveCtlr_CreateClone(NiPSysModifierActiveCtlr* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysModifierActiveCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -59,7 +60,7 @@ NiObject* NiPSysModifierActiveCtlr_CreateClone(NiPSysModifierActiveCtlr* self, N
 		clone->vtbl = &NiPSysModifierActiveCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierBoolCtlr_CopyMembers(self, clone, cloning);
+	NiPSysModifierBoolCtlr_CopyMembers(self, clone, &cloning);
 	save.Restore();
 	return (NiObject*)clone;
 }
@@ -375,13 +376,13 @@ public:
 
 class NiPSysModifierActiveCtlr {
 public:
-    void SetTargetBoolValue(uint8_t value);
+    void SetTargetBoolValue(bool value);
 
     char pad[0x58];
     NiPSysModifier* target;     // 0x58
 };
 
-void NiPSysModifierActiveCtlr::SetTargetBoolValue(uint8_t value)
+void NiPSysModifierActiveCtlr::SetTargetBoolValue(bool value)
 {
     NiPSysModifier* t = target;
     if (t->m_bActive != value) {

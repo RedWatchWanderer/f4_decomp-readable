@@ -20,7 +20,7 @@ struct Vtbl {
     void (__fastcall* fn08)(void* self, float value);
 };
 
-extern "C" void BSPathingSearchAreaRestrictions_Write(BSPathingSearchAreaRestrictions* self, void* obj)
+extern "C" void BSPathingSearchAreaRestrictions_Write(const BSPathingSearchAreaRestrictions* self, void* obj)
 {
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(obj);
     vtbl->fn08(obj, self->Center_x);

@@ -412,14 +412,14 @@ typedef int (*Evaluation)(TESObjectREFR*);
 struct PipboyWorkshopData {
     unsigned char header[0xe0];
     PropertyIndex<Evaluation> evaluators;
-    void UpdateWorkshopRatings(PipboyObject* root, TESObjectREFR* record);
+    void UpdateWorkshopRatings(PipboyObject& root, TESObjectREFR& record);
 };
 extern unsigned PipboyArray_GetSize(PipboyArray* array);
 extern BSFixedString PipboyWorkshopData_WorkshopDataListKeySC, PipboyWorkshopData_TextKeySC, PipboyWorkshopData_RatingKeySC, PipboyWorkshopData_RaiderKeySC;
 extern void* MapMarkerRaider_DO_pForm;
 
-void PipboyWorkshopData::UpdateWorkshopRatings(PipboyObject* root, TESObjectREFR* record) {
-    PipboyArray* list = root->get<PipboyArray>(PipboyWorkshopData_WorkshopDataListKeySC);
+void PipboyWorkshopData::UpdateWorkshopRatings(PipboyObject& root, TESObjectREFR& record) {
+    PipboyArray* list = root.get<PipboyArray>(PipboyWorkshopData_WorkshopDataListKeySC);
     unsigned count = PipboyArray_GetSize(list);
     int status = 0;
     for (unsigned i = 0; i < count; ++i) {
@@ -431,16 +431,16 @@ void PipboyWorkshopData::UpdateWorkshopRatings(PipboyObject* root, TESObjectREFR
         bool found = evaluators.find(key, evaluate);
         BSFixedStringCS_dtor(&key);
         if (found) {
-            int result = evaluate(record);
+            int result = evaluate(&record);
             item->get<PipboyScalar<int> >(PipboyWorkshopData_RatingKeySC)->set(result);
             if (result < 0)
                 status = -1;
         }
     }
     void* keyword = MapMarkerRaider_DO_pForm;
-    PipboyScalar<bool>* flag = root->get<PipboyScalar<bool> >(PipboyWorkshopData_RaiderKeySC);
-    flag->set(record->keywords.test(keyword, 0) != 0);
-    root->get<PipboyScalar<int> >(PipboyWorkshopData_RatingKeySC)->set(status);
+    PipboyScalar<bool>* flag = root.get<PipboyScalar<bool> >(PipboyWorkshopData_RaiderKeySC);
+    flag->set(record.keywords.test(keyword, 0) != 0);
+    root.get<PipboyScalar<int> >(PipboyWorkshopData_RatingKeySC)->set(status);
 }
 }   // namespace ns_PipboyWorkshopData_UpdateWorkshopRatings
 

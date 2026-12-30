@@ -56,6 +56,7 @@ uint64_t * hkcdVertexGeometry_VPolygonCollectionBase_ctor_2(uint64_t *self)
 
 // @f4 0x141fde1a0
 namespace ns_hkcdVertexGeometry_createFromPlanarGeometry {
+class hkcdPlanarGeometry;
 class Allocator {
 public:
     virtual void unk00();

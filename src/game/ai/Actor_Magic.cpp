@@ -273,7 +273,7 @@ struct Actor {
     const float* const* pCurrentProcess;
 };
 
-void Actor_SetRefraction(Actor* self, uint8_t flag, float value)
+void Actor_SetRefraction(Actor* self, bool flag, float value)
 {
     float chosen = value;
     if (flag && !(value > 0.0f) && self->pCurrentProcess != 0)
@@ -835,6 +835,7 @@ void* Actor_GetMagicCasterAt(SlotTableOwner* owner, int32_t slot)
 
 // @f4 0x140e118e0
 namespace ns_Actor_AddCastPower_Actor_Magic {
+class Actor;
 extern "C" float MagicUtilities_GetCooldownTimer(void* self);
 extern "C" void Actor_AddCastPower_float(void* self, void* other, float value);
 extern "C" void* TESObjectREFR_pPlayerRefr;
@@ -843,7 +844,7 @@ struct SpellItem {
     void* vtable;
 };
 
-extern "C" void Actor_AddCastPower_Actor_Magic(void* self, SpellItem* other)
+extern "C" void Actor_AddCastPower_Actor_Magic(Actor* self, SpellItem* other)
 {
     if (other == nullptr) {
         return;
@@ -1334,6 +1335,7 @@ void Actor::EffectAdded(ActiveEffect* effect)
 
 // @f4 0x140e11ce0
 namespace ns_Actor_EffectRemoved {
+class ActiveEffect;
 extern "C" void* ActiveEffect_QEffectSetting(void* self);
 extern "C" int MagicSystem_CheckEffectFlares(void* self);
 extern "C" void AIProcess_SetRefreshFlareFlags(void* self);
@@ -1343,7 +1345,7 @@ struct Actor {
     void* ptr1f0;
 };
 
-extern "C" void Actor_EffectRemoved(Actor* self, void* arg)
+extern "C" void Actor_EffectRemoved(Actor* self, ActiveEffect* arg)
 {
     if (arg == nullptr) {
         return;
@@ -1616,6 +1618,8 @@ void Actor::SaveCastPowers(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x140e11f70
 namespace ns_Actor_LoadCastPowers {
+class Actor;
+class BGSLoadFormBuffer;
 struct Object;
 struct Object2;
 
@@ -1627,7 +1631,7 @@ void Actor_AddCastPower_float(void* target, Object* spell, float magnitude);
 extern void* SpellItem_RTTI_Type_Descriptor;
 extern void* TESForm_RTTI_Type_Descriptor;
 
-void Actor_LoadCastPowers(void* target, void* reader)
+void Actor_LoadCastPowers(Actor* target, BGSLoadFormBuffer* reader)
 {
     uint32_t count;
     BGSLoadGameBuffer_LoadDataEndian(reader, &count, 4, 4);
@@ -2326,6 +2330,7 @@ unsigned int Actor_CanCastAllWornEnchantments(unsigned __int64 auiArg0, unsigned
 
 // @f4 0x140e12740
 namespace ns_Actor_CheckEquipWornEnchantment {
+class ExtraDataList;
 struct TESForm
 {
     uint8_t unk00[0x1a];
@@ -3098,9 +3103,10 @@ void Actor::UnloadPermanentMagic() throw() {
 
 // @f4 0x140e13670
 namespace ns_Actor_InterruptCast {
+class Actor;
 extern "C" void MagicCaster_InterruptCast(void* self, uint8_t flag);
 
-extern "C" void Actor_InterruptCast(void* self, uint8_t flag)
+extern "C" void Actor_InterruptCast(Actor* self, bool flag)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x3C8;
     uint64_t count = 4;
@@ -3357,6 +3363,7 @@ bool Actor::ShouldRestoreActionPoints()
 
 // @f4 0x140e138d0
 namespace ns_Actor_DualCastSpell {
+class TESObjectREFR;
 struct MagicItem {
     void** vtable;
 };
@@ -3505,14 +3512,14 @@ struct Actor {
     void* unk3D8;
     void* unk3E0;
     MagicItem* widget;
-    bool DualCastSpell(void* arg);
+    bool DualCastSpell(TESObjectREFR* arg);
 };
 
 bool Actor_GetCanDualCast(Actor* self);
 void AIProcess_SetDualCasting(Target_AIProcess_SetDualCasting* target, uint8_t value);
 bool MagicCaster_CastSpell(void* a, MagicItem* b, void* c, int d);
 
-bool Actor::DualCastSpell(void* arg)
+bool Actor::DualCastSpell(TESObjectREFR* arg)
 {
     if (Actor_GetCanDualCast(this)) {
         if (pCurrentProcess) {
@@ -3779,6 +3786,7 @@ unsigned char Actor::HasCastableSpell(unsigned int auiArg1)
 
 // @f4 0x140e13c90
 namespace ns_Actor_SetSelectedSpell {
+class MagicItem;
 extern "C" void Actor_SetSelectedPower(void* self, void* a);
 extern "C" void* BGSEquipType_GetFormAsEquipType(void* self);
 extern "C" void Actor_DoSetSelectedSpell(void* self, int a, void* b);
@@ -3788,7 +3796,7 @@ struct Actor {
     void* unk3e8[1];
 };
 
-extern "C" void Actor_SetSelectedSpell(Actor* self, int index, void* ptr)
+extern "C" void Actor_SetSelectedSpell(Actor* self, int index, MagicItem* ptr)
 {
     int idx = index;
     if (idx == 2) {
@@ -3819,6 +3827,7 @@ extern "C" void Actor_SetSelectedSpell(Actor* self, int index, void* ptr)
 
 // @f4 0x140e13d30
 namespace ns_Actor_DeselectSpell {
+class MagicItem;
 // The object whose slots are searched.
 class TESForm;
 struct Actor
@@ -3841,7 +3850,7 @@ extern "C" void MagicCaster_DeselectSpell(void* object);
 extern "C" void MagicItem_Unload(void* item, bool release);
 
 // Removes the item from the active slots and clears the current holder.
-extern "C" void Actor_DeselectSpell(Actor* self, void* item)
+extern "C" void Actor_DeselectSpell(Actor* self, MagicItem* item)
 {
     if (item == 0)
         return;
@@ -4109,6 +4118,7 @@ void Actor::ForEachSpell(ForEachSpellVisitor &arVisitor) {
 
 // @f4 0x140e146b0
 namespace ns_Actor_HasSpell {
+class Actor;
 extern "C" void Actor_ForEachSpell(void* self, void* visitor);
 
 // src: RTTI (class key)
@@ -4124,7 +4134,7 @@ struct HasSpellVisitor
 };
 
 // src: reasoned name
-bool Actor_HasSpell(void* self, void* apSpell)
+bool Actor_HasSpell(Actor* self, SpellItem* apSpell)
 {
     HasSpellVisitor visitor(apSpell);
     Actor_ForEachSpell(self, &visitor);
@@ -4150,7 +4160,7 @@ struct Actor {
     void* unk_3e8;
 };
 
-extern "C" void Actor_HandleCastingAudioVisuals(Actor* self, int index, uint8_t flag1, uint8_t flag2)
+extern "C" void Actor_HandleCastingAudioVisuals(Actor* self, int index, bool flag1, bool flag2)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
     void* r = reinterpret_cast<void*(*)(void*)>(vtbl[0x8c])(self);
@@ -4714,9 +4724,10 @@ MagicTarget* Actor_GetMagicTarget(Actor* thisActor)
 
 // @f4 0x140e14cd0
 namespace ns_Actor_CanAddActiveEffect {
+class Actor;
 extern "C" int32_t Actor_GetProcessLevel(void* self);
 
-extern "C" bool Actor_CanAddActiveEffect(void* self)
+extern "C" bool Actor_CanAddActiveEffect(const Actor* self)
 {
     uintptr_t base = reinterpret_cast<uintptr_t>(self) - 0x110;
     void* obj = reinterpret_cast<void*>(base);
@@ -5114,6 +5125,7 @@ void Actor::InitCommandedActor(Actor* commander, ActiveEffect* commandEffect)
 
 // @f4 0x140e151d0
 namespace ns_Actor_CleanupCommandedActor {
+class ActiveEffect;
 struct SpellItem {
     uint8_t unk00[0x1a];
     uint8_t cFormType;
@@ -5135,7 +5147,7 @@ struct Actor {
     uint32_t m_uFlags;
     uint8_t unk2d4[0x2c];
     AIProcess* pCurrentProcess;
-    void CleanupCommandedActor(void* arg);
+    void CleanupCommandedActor(ActiveEffect* arg);
 };
 
 extern "C" {
@@ -5147,7 +5159,7 @@ ReturnedObject* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 void Actor_RemoveSpell(Actor* obj, SpellItem* field);
 void TESPackage_SetScriptPackage(void* target, int flags);
 
-void Actor::CleanupCommandedActor(void* arg)
+void Actor::CleanupCommandedActor(ActiveEffect* arg)
 {
     AIProcess* first = pCurrentProcess;
     if (first != 0) {
@@ -5803,7 +5815,7 @@ struct EquippedItemVisitor {
     Actor** capturedActor;
 };
 
-bool Actor_SetWeaponMagicDrawn(void* self, bool abDrawn)
+bool Actor_SetWeaponMagicDrawn(Actor* self, bool abDrawn)
 {
     Actor* actor = (Actor*)((char*)self - 0x128);
     bool drawnB;
@@ -13565,10 +13577,10 @@ class SpellItem;
 struct EffectSetting {
     char m_pad_0x0[0x148];
     SpellItem* data_pEquipAbility;
-    void* QEquipAbility();
+    SpellItem* QEquipAbility();
 };
 
-void* EffectSetting::QEquipAbility() { return data_pEquipAbility; }
+SpellItem* EffectSetting::QEquipAbility() { return data_pEquipAbility; }
 }   // namespace ns_EffectSetting_QEquipAbility
 
 // @f4 0x140e1ae60
@@ -13579,10 +13591,10 @@ struct FindEquippedExtraFunctor {
     uint64_t Object_spInstanceData;
     uint64_t unk10;
     ExtraDataList* pExtra;
-    void* QExtra();
+    const ExtraDataList* QExtra();
 };
 
-void* FindEquippedExtraFunctor::QExtra() {
+const ExtraDataList* FindEquippedExtraFunctor::QExtra() {
     return pExtra;
 }
 }   // namespace ns_FindEquippedExtraFunctor_QExtra
@@ -13720,6 +13732,7 @@ uint16_t IngredientItem::IngredientItem_QKnownEffectFlags()
 
 // @f4 0x140e1aed0
 namespace ns_FindEquippedWeaponMagicItemFunctor_QMagicFound {
+class MagicItem;
 struct FindEquippedWeaponMagicItemFunctor {
     uint64_t Object_pObject;
     uint64_t Object_spInstanceData;

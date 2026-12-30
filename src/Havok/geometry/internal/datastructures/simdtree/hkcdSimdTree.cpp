@@ -52,6 +52,8 @@ void* hkcdSimdTree_ctor(hkcdSimdTree* apArg1, int apArg2)
 
 // @f4 0x141838590
 namespace ns_hkcdSimdTree_buildFromAabbs_hkAabb {
+class hkAabb;
+struct hkcdSimdTree;
 struct StackObj20
 {
     void* m0; // +0x0
@@ -61,7 +63,7 @@ struct StackObj20
 extern unsigned char hkcdSimdTreeUtils_Build_RefitT_vftable_GetLeafAabbFromAabbs[];
 void hkcdSimdTreeUtils_Build_build(void*, void*, void*);
 
-void hkcdSimdTree_buildFromAabbs(void* apArg1, void* apArg2, void* apArg3)
+void hkcdSimdTree_buildFromAabbs(hkcdSimdTree* apArg1, void* apArg2, void* apArg3)
 {
     StackObj20 tmp;
     tmp.m8 = apArg3;
@@ -147,6 +149,8 @@ void hkcdSimdTree::buildFromAabbs(BuildContext& buildContext, const hkIntSpaceUt
 
 // @f4 0x141838670
 namespace ns_hkcdSimdTree_buildFromSpheres {
+class hkVector4f;
+struct hkcdSimdTree;
 struct StackObj20
 {
     void* m0; // +0x0
@@ -156,7 +160,7 @@ struct StackObj20
 extern unsigned char hkcdSimdTreeUtils_Build_RefitT_vftable_GetLeafAabbFromSpheres[];
 void hkcdSimdTreeUtils_Build_build(void*, void*, void*);
 
-void hkcdSimdTree_buildFromSpheres(void* apArg1, void* apArg2, void* apArg3)
+void hkcdSimdTree_buildFromSpheres(hkcdSimdTree* apArg1, void* apArg2, void* apArg3)
 {
     StackObj20 tmp;
     tmp.m8 = apArg3;
@@ -167,6 +171,7 @@ void hkcdSimdTree_buildFromSpheres(void* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x1418386b0
 namespace ns_hkcdSimdTree_buildCustom {
+struct hkcdSimdTree;
 struct StackObj20
 {
     void* m0; // +0x0
@@ -176,7 +181,7 @@ struct StackObj20
 extern unsigned char hkcdSimdTreeUtils_Build_RefitT_vftable_GetLeafAabbFromICustomRefit[];
 void hkcdSimdTreeUtils_Build_build(void*, void*, void*);
 
-void hkcdSimdTree_buildCustom(void* apArg1, void* apArg2, void* apArg3)
+void hkcdSimdTree_buildCustom(hkcdSimdTree* apArg1, void* apArg2, void* apArg3)
 {
     StackObj20 tmp;
     tmp.m8 = apArg3;

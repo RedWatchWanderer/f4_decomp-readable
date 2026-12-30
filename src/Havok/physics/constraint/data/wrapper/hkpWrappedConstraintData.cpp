@@ -12,6 +12,7 @@
 
 // @f4 0x1419c8a50
 namespace ns_hkpWrappedConstraintData_ctor_hkpConstraintData {
+class hkpConstraintData;
 struct hkpWrappedConstraintData;
 
 struct hkpWrappedConstraintData
@@ -40,7 +41,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkpWrappedConstraintData_ctor_hkpConstraintData(hkpWrappedConstraintData* apArg1, void* apArg2)
+void* hkpWrappedConstraintData_ctor_hkpConstraintData(hkpWrappedConstraintData* apArg1, hkpConstraintData* apArg2)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m10 = 0;
@@ -70,6 +71,7 @@ ConstructedObject* hkpWrappedConstraintData_ctor_hkFinishLoadedObjectFlag(Constr
 
 // @f4 0x1419c8ae0
 namespace ns_hkpWrappedConstraintData_getWrappedConstraintData {
+class hkpConstraintData;
 // Accessor for the callback object (RTTI: bnet::Callback<bnet_std::void_t,
 // bnet::HttpResponseInfo>, virtual slot 3): returns the pointer held at offset 0x18.
 class hkpWrappedConstraintData {
@@ -88,6 +90,7 @@ void* hkpWrappedConstraintData::hkpWrappedConstraintData_getWrappedConstraintDat
 
 // @f4 0x1419c8af0
 namespace ns_hkpWrappedConstraintData_accessWrappedConstraintData {
+class hkpConstraintData;
 // Accessor for the callback object (RTTI: bnet::Callback<bnet_std::void_t,
 // bnet::HttpResponseInfo>, virtual slot 3): returns the pointer held at offset 0x18.
 class hkpWrappedConstraintData {

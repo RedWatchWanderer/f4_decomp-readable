@@ -1141,6 +1141,8 @@ void PipboyMenu::HandleEvent(const ThumbstickEvent* apEvent)
 
 // @f4 0x140b954e0
 namespace ns_PipboyMenu_HandleEvent_MouseMoveEvent {
+class MouseMoveEvent;
+class PipboyMenu;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 
 struct Vtbl {
@@ -1153,7 +1155,7 @@ struct Vtbl {
     void (*fn30)(void*, void*);
 };
 
-extern "C" void PipboyMenu_HandleEvent(void* self, void* arg)
+extern "C" void PipboyMenu_HandleEvent(PipboyMenu* self, void* arg)
 {
     uint8_t* obj = reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_PipboyManager);
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(obj + 8);
@@ -2301,7 +2303,7 @@ extern "C" void PipboyDataManager_Clear(void* self);
 extern "C" void PipboyDataManager_Populate(void* self, uint8_t flag);
 extern "C" void PipboyInventoryMenu_ClearStoredSelections();
 
-extern "C" void nsPipboyMenu_ResetPipboyState(uint8_t flag)
+extern "C" void nsPipboyMenu_ResetPipboyState(bool flag)
 {
     PipboyDataManager_Clear(BSTSingletonSDMBase_pinstanceS_PipboyDataManager);
     PipboyDataManager_Populate(BSTSingletonSDMBase_pinstanceS_PipboyDataManager, flag);

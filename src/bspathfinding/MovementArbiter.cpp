@@ -168,7 +168,7 @@ void* BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_Mo
 void* atexit_atonexit(void (*)(), void*);
 void atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes();
 
-void MovementArbiter_RegisterSaveType(char apArg1, void* apArg2)
+void MovementArbiter_RegisterSaveType(unsigned char apArg1, void* apArg2)
 {
     if ((S4_MovementArbiter & 0x1) == 0)
     {
@@ -196,7 +196,7 @@ void* BSTScatterTableBase_GetAtImpl_uchar_6(void*, void*, void*) throw();
 void* atexit_atonexit(void (*)(), void*);
 void atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes();
 
-void MovementArbiter_GetTypeFromSaveType(char apArg1, void* apArg2)
+void MovementArbiter_GetTypeFromSaveType(unsigned char apArg1, void* apArg2)
 {
     if ((S4_MovementArbiter & 0x1) == 0)
     {

@@ -42,7 +42,7 @@ struct Record
     unsigned value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDSet(Record* self, void*, unsigned value)
+void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDSet(Record* self, void*, long value)
 {
     self->value = value;
 }

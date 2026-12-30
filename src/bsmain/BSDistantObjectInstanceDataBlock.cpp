@@ -519,13 +519,13 @@ static inline void WriteArray(NiStream* stream, BSDistantObjectInstanceDataBlock
 void NiObject_SaveBinary(BSDistantObjectInstanceDataBlock* record, NiStream* stream);
 
 // src: PC_PDB_2019 0x141d02b70
-void BSDistantObjectInstanceDataBlock_SaveBinary(BSDistantObjectInstanceDataBlock* record, NiStream* stream)
+void BSDistantObjectInstanceDataBlock_SaveBinary(BSDistantObjectInstanceDataBlock* record, NiStream& stream)
 {
-    NiObject_SaveBinary(record, stream);
-    WriteBytes(stream, &record->uiObject, 4);
-    WriteBytes(stream, &record->uiInstanceCount, 4);
-    WriteArray(stream, record, record->pData);
-    WriteArray(stream, record, record->pIDs);
+    NiObject_SaveBinary(record, &stream);
+    WriteBytes(&stream, &record->uiObject, 4);
+    WriteBytes(&stream, &record->uiInstanceCount, 4);
+    WriteArray(&stream, record, record->pData);
+    WriteArray(&stream, record, record->pIDs);
 }
 }   // namespace ns_BSDistantObjectInstanceDataBlock_SaveBinary
 

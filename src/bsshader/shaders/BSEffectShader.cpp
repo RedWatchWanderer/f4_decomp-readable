@@ -11,12 +11,13 @@
 
 // @f4 0x142885410
 namespace ns_BSEffectShader_ctor {
+class BSEffectShader;
 extern "C" void BSShader_ctor(void* self, const char* name);
 extern "C" void* BSEffectShader_vftable_NiRefObject;
 extern "C" void* BSEffectShader_vftable_BSReloadShaderI;
 extern "C" void* BSEffectShader_pInstance;
 
-extern "C" void* BSEffectShader_ctor(void* self)
+extern "C" void* BSEffectShader_ctor(BSEffectShader* self)
 {
     BSShader_ctor(self, "Effect");
     *reinterpret_cast<void**>(self) = &BSEffectShader_vftable_NiRefObject;
@@ -193,7 +194,7 @@ struct BSRenderPass {
     unsigned char eAccumulationHint;
 };
 
-void BSEffectShader_RestoreGeometry(const BSEffectShader* shader, const BSRenderPass* pass)
+void BSEffectShader_RestoreGeometry(BSEffectShader* shader, BSRenderPass* pass)
 {
     const BSShaderProperty* material = pass->pShaderProperty;
     if (((material->ulFlags & (1ULL << 32)) <= 0) && pass->eAccumulationHint != 3) {

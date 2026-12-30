@@ -2407,6 +2407,7 @@ void* BSTScatterTableEntry_QKey_NiGeometry(void* value)
 
 // @f4 0x141bc9660
 namespace ns_NiGeometry_QNiShadeProperty {
+class NiShadeProperty;
 struct NiGeometry {
     char m_pad_0x0[0x128];
     void* m_value;

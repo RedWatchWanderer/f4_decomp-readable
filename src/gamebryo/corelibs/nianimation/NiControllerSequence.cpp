@@ -417,7 +417,7 @@ void* NiStream_dtor(void*);
 unsigned char NiStream_Load_char(void*, void*);
 void* NiControllerSequence_CreateSequenceFromFile_NiStream(void*, int, void*);
 
-void NiControllerSequence_CreateSequenceFromFile_char(void* apArg1, int apArg2, Object* apArg3)
+void NiControllerSequence_CreateSequenceFromFile_char(void* apArg1, unsigned int apArg2, Object* apArg3)
 {
     unsigned char tmp[1792];
     Object3* tmp2;
@@ -4546,7 +4546,7 @@ namespace ns_NiSequence_GetTextKeys {
 class NiTextKeyExtraData;
 class NiSequence {
 public:
-    void* NiSequence_GetTextKeys();
+    NiTextKeyExtraData* NiSequence_GetTextKeys();
 
     void* unk00;
     void* unk08;
@@ -4563,7 +4563,7 @@ public:
 static_assert(offsetof(NiSequence, m_spTextKeys) == 0x48, "field offset");
 
 // Returns the pointer stored at offset 0x48.
-void* NiSequence::NiSequence_GetTextKeys()
+NiTextKeyExtraData* NiSequence::NiSequence_GetTextKeys()
 {
     return m_spTextKeys;
 }
@@ -4660,6 +4660,7 @@ bool NiControllerSequence_IDTag_IsTreadController(IDTag* self)
 
 // @f4 0x141c1a250
 namespace ns_NiControllerManager_NotifySequenceActivate {
+class NiControllerSequence;
 struct PointerList {
     void** data;
     uint32_t capacity;
@@ -4683,7 +4684,7 @@ struct NiControllerManager {
 
 void NiTSet_Realloc_NiTMallocInterface(PointerList* list, uint32_t newCapacity);
 
-void NiControllerManager_NotifySequenceActivate(NiControllerManager* self, void* item)
+void NiControllerManager_NotifySequenceActivate(NiControllerManager* self, NiControllerSequence* item)
 {
     PointerList* list = &self->m_kActiveSequences;
     if (list->Find(item) != 0xFFFFFFFF) {

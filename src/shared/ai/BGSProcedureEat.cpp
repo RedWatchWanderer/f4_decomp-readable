@@ -236,10 +236,10 @@ struct BGSProcedureEatExecState
 	unsigned int u10;
 	unsigned char u14;
 	unsigned char u15;
-    void Init(unsigned char auiArg1);
+    void Init(bool auiArg1);
 };
 
-void BGSProcedureEatExecState::Init(unsigned char auiArg1)
+void BGSProcedureEatExecState::Init(bool auiArg1)
 {
 	u14 = 0;
 	u15 = (unsigned char)auiArg1;
@@ -1378,10 +1378,10 @@ class TESBoundObject;
 struct AIProcess {
     char m_pad_0x0[0xa8];
     TESBoundObject* pItemBeingUsed;
-    void* GetItemBeingUsed();
+    TESBoundObject* GetItemBeingUsed();
 };
 
-void* AIProcess::GetItemBeingUsed() { return pItemBeingUsed; }
+TESBoundObject* AIProcess::GetItemBeingUsed() { return pItemBeingUsed; }
 }   // namespace ns_AIProcess_GetItemBeingUsed
 
 // @f4 0x1406cd250

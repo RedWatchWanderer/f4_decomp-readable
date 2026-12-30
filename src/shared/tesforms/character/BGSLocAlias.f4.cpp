@@ -162,6 +162,7 @@ BGSLocAlias::~BGSLocAlias()
 
 // @f4 0x14056b7c0
 namespace ns_BGSBaseAlias_ctor_TESQuest_uint {
+class TESQuest;
 // Constructor of a small object: vtable, a BSFixedString name at +0x08, then owner, id, flags and state.
 
 class BSFixedString {
@@ -184,7 +185,7 @@ public:
     }
 };
 
-BGSBaseAlias* BGSBaseAlias_ctor_TESQuest(BGSBaseAlias* self, void* o, int i)
+BGSBaseAlias* BGSBaseAlias_ctor_TESQuest(BGSBaseAlias* self, TESQuest* o, unsigned int i)
 {
     __assume(self != 0);
     return new (self) BGSBaseAlias(o, i);

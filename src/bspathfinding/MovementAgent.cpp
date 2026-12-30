@@ -157,7 +157,7 @@ void* BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_Mo
 void* atexit_atonexit(void (*)(), void*);
 void atexit_anonymous_namespace_QRegisteredAgentTypesMap_kRegisteredTypes();
 
-void MovementAgent_RegisterSaveType(char apArg1, void* apArg2)
+void MovementAgent_RegisterSaveType(unsigned char apArg1, void* apArg2)
 {
     if ((S4_MovementAgent & 0x1) == 0)
     {

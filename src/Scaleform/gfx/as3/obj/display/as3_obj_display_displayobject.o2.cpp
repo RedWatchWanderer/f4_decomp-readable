@@ -12734,7 +12734,7 @@ struct DoubleVector {
     unsigned int Size;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_Get(DoubleVector* apThis, unsigned int aiIndex, Value& arResult) {
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_Get(DoubleVector* apThis, unsigned long aiIndex, Value& arResult) {
     if (aiIndex < apThis->Size) {
         arResult.SetNumber(apThis->Data[aiIndex]);
     }
@@ -12785,7 +12785,7 @@ struct VectorU32 {
 };
 
 // src: PC_PDB_2019 0x1422516e0
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_Get(const VectorU32* self, uint32_t ind, Value& v)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_Get(const VectorU32* self, unsigned long ind, Value& v)
 {
     if (ind < self->size) {
         uint32_t val = self->data[ind];
@@ -12840,7 +12840,7 @@ struct VectorU32 {
 };
 
 // src: PC_PDB_2019 0x142251750
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_Get(const VectorU32* self, uint32_t ind, Value& v)
+void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_Get(const VectorU32* self, unsigned long ind, Value& v)
 {
     if (ind < self->size) {
         uint32_t val = self->data[ind];
@@ -13662,7 +13662,7 @@ extern void Scaleform_GFx_AS3_MovieRoot_AddScriptableMovieClip(uint64_t, uint64_
 extern uint64_t Scaleform_GFx_AS3_AvmDisplayObj_GetAS3Root(uint64_t);
 extern void Scaleform_GFx_AS3_Instances_fl_display_Sprite_CreateStageObject(void);
 
-void Scaleform_GFx_AS3_Instances_fl_display_Sprite_InitInstance(int64_t *self,char extCall)
+void Scaleform_GFx_AS3_Instances_fl_display_Sprite_InitInstance(int64_t *self,bool extCall)
 {
   int64_t value1;
   char value2;
@@ -16142,13 +16142,13 @@ struct Object {
 struct Vector_int {
     uint8_t unk00[0x40];
     Object V;
-    void PushBack(uint32_t value);
+    void PushBack(long value);
 };
 
 uint8_t* Scaleform_GFx_AS3_ArrayBase_CheckFixed(Object* vector, uint32_t* scratch);
 void Scaleform_ArrayDataBase_Reserve_long_AS3_Obj_Display_All(uint32_t** data, void* allocator, uint64_t newCapacity);
 
-void Vector_int::PushBack(uint32_t value)
+void Vector_int::PushBack(long value)
 {
     Object* vector = &V;
     uint32_t scratch;
@@ -17678,10 +17678,10 @@ struct FrameLabel
     uint32_t value;
     uint32_t unk44;
     ASStringNode* current;
-    void Set(uint32_t value, ASStringNode** source);
+    void Set(unsigned long value, ASStringNode** source);
 };
 
-void FrameLabel::Set(uint32_t value, ASStringNode** source)
+void FrameLabel::Set(unsigned long value, ASStringNode** source)
 {
     this->value = value;
     ASStringNode* rdi = *source;

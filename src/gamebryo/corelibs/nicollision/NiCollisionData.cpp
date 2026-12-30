@@ -195,18 +195,18 @@ public:
     uint32_t second;
     NiBoundingVolume* child;
 
-    void SaveBinary(NiStream* stream);
+    void SaveBinary(NiStream& stream);
 };
 
-void NiCollisionData::SaveBinary(NiStream* stream)
+void NiCollisionData::SaveBinary(NiStream& stream)
 {
-    NiCollisionObject_SaveBinary(this, stream);
-    WriteBytes(stream, &first, 4);
-    WriteBytes(stream, &second, 4);
+    NiCollisionObject_SaveBinary(this, &stream);
+    WriteBytes(&stream, &first, 4);
+    WriteBytes(&stream, &second, 4);
     if (child) {
-        { uint8_t present = 1; WriteBytes(stream, &present, 1); }
-        child->Save(stream);
-    } else { uint8_t present = 0; WriteBytes(stream, &present, 1); }
+        { uint8_t present = 1; WriteBytes(&stream, &present, 1); }
+        child->Save(&stream);
+    } else { uint8_t present = 0; WriteBytes(&stream, &present, 1); }
 }
 }   // namespace ns_NiCollisionData_SaveBinary
 
@@ -779,6 +779,7 @@ void NiCollisionData::DestroyOBB()
 
 // @f4 0x141be0b90
 namespace ns_NiCollisionData_TestOBBCollisions {
+class NiAVObject;
 struct NiPoint3
 {
     uint32_t x, y, z;
@@ -802,12 +803,12 @@ struct NiCollisionData
     char pad30[0x18];
     NiOBBRoot* shape;           // 0x48
 
-    void NiCollisionData_TestOBBCollisions(float scale, NiCollisionData* other, void* p3, char* xform2, uint32_t a, uint32_t b);
+    void NiCollisionData_TestOBBCollisions(float scale, NiCollisionData* other, NiAVObject* p3, char* xform2, int a, int b);
 };
 
 void NiOBBRoot_Transform(NiOBBRoot* shape, void* xform);
 
-void NiCollisionData::NiCollisionData_TestOBBCollisions(float s, NiCollisionData* other, void* pkTestData, char* xform2, uint32_t a, uint32_t b)
+void NiCollisionData::NiCollisionData_TestOBBCollisions(float s, NiCollisionData* other, NiAVObject* pkTestData, char* xform2, int a, int b)
 {
     NiOBBRoot* shapeA = shape;
     char* worldA = m_pkSceneObject + 0x70;
@@ -857,11 +858,11 @@ struct NiCollisionData {
     float z;
     uint8_t unk30[0x18];
     NiOBBRoot* m_pkOBBRoot;
-    void FindOBBCollisions(float radius, NiCollisionData* second, void* c, void* d, void* e, NiAVObject* body, uint32_t g, uint32_t h, void* i);
+    void FindOBBCollisions(float radius, NiCollisionData* second, NiAVObject* c, NiAVObject* d, NiAVObject* e, NiAVObject* body, int g, int h, void* i);
 };
 
 // Prepares both shapes and runs the collector.
-void NiCollisionData::FindOBBCollisions(float radius, NiCollisionData* second, void* c, void* d, void* e, NiAVObject* body, uint32_t g, uint32_t h, void* i) {
+void NiCollisionData::FindOBBCollisions(float radius, NiCollisionData* second, NiAVObject* c, NiAVObject* d, NiAVObject* e, NiAVObject* body, int g, int h, void* i) {
     NiOBBRoot* shape = m_pkOBBRoot;
     void* transform = m_pkSceneObject->transform;
     shape->m_fDeltaTime = radius;
@@ -1032,6 +1033,7 @@ NiCollisionData* NiCollisionData_ctor(NiCollisionData* pThis)
 
 // @f4 0x141be0f00
 namespace ns_NiCollisionData_FindAncestorWithCollisionData {
+class NiCollisionData;
 class NiCollisionObject;
 struct NiAVObject
 {
@@ -1041,7 +1043,7 @@ struct NiAVObject
     NiCollisionObject* m_spCollisionObject;
 };
 
-NiAVObject* NiCollisionData_FindAncestorWithCollisionData(void* context, NiAVObject* object)
+NiAVObject* NiCollisionData_FindAncestorWithCollisionData(NiCollisionData* context, NiAVObject* object)
 {
     if (object == nullptr)
         return nullptr;

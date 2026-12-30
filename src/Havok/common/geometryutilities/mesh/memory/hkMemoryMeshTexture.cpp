@@ -109,7 +109,7 @@ public:
     uint8_t unknown029[7];
 };
 
-void hkMemoryMeshTexture_getData(hkMemoryMeshTexture* const object, unsigned char*& data, int& size, hkMeshTexture::Format& format)
+void hkMemoryMeshTexture_getData(hkMemoryMeshTexture* object, unsigned char*& data, int& size, hkMeshTexture::Format& format)
 {
     data = object->data;
     size = object->size;
@@ -221,7 +221,7 @@ struct hkMemoryMeshTexture
 };
 
 
-bool hkMemoryMeshTexture_getHasMipMaps(hkMemoryMeshTexture* apArg1)
+bool hkMemoryMeshTexture_getHasMipMaps(const hkMemoryMeshTexture* apArg1)
 {
     return (apArg1->m29 != 0);
 }
@@ -235,7 +235,7 @@ struct hkMemoryMeshTexture
     char m_filterMode;
 };
 
-void hkMemoryMeshTexture_setHasMipMaps(hkMemoryMeshTexture* p, char v)
+void hkMemoryMeshTexture_setHasMipMaps(hkMemoryMeshTexture* p, bool v)
 {
     p->m_filterMode = v;
 }

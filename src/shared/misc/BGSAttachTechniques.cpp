@@ -283,24 +283,24 @@ inline bool Beam(Node* node)
     return (low & 1) != 0;
 }
 
-bool BGSAttachTechniques_DetachItem(RefAttachTechniqueInput* holder)
+bool BGSAttachTechniques_DetachItem(RefAttachTechniqueInput& holder)
 {
     struct Functor { void* vptr; } functor;
     functor.vptr = &BGSAttachTechniquesUtil_DetachTechniquesFunctor_vftable;
-    BGSAttachTechniquesUtil_ProcessAttachTechniques(holder, &functor);
+    BGSAttachTechniquesUtil_ProcessAttachTechniques(&holder, &functor);
 
-    if (holder->spRoot && holder->spAttaching && holder->spAttaching->f28)
-        Call1e8((IObj*)holder->spRoot, holder->spAttaching);
+    if (holder.spRoot && holder.spAttaching && holder.spAttaching->f28)
+        Call1e8((IObj*)holder.spRoot, holder.spAttaching);
 
-    void* fade = (holder->spAttaching && Beam(holder->spAttaching)) ? Call30((IObj*)holder->spAttaching) : 0;
+    void* fade = (holder.spAttaching && Beam(holder.spAttaching)) ? Call30((IObj*)holder.spAttaching) : 0;
 
     void* scene = BSShaderManager_St;
     if (scene && fade)
         ShadowSceneNode_RemoveObject(scene, fade, true, true);
 
-    if (holder->spRoot && Beam(holder->spRoot))
+    if (holder.spRoot && Beam(holder.spRoot))
     {
-        void* node = Call30((IObj*)holder->spRoot);
+        void* node = Call30((IObj*)holder.spRoot);
         if (node)
             BSFadeNode_AtomicUpdateGeomArray(node, false);
     }
@@ -3602,9 +3602,9 @@ void BSTArrayBase_ctor(void* p);
 void BGSMultiTechniqueAttach_PerformMultiAttach(void* obj, void* src);
 void BGSMultiTechniqueAttach_AttachUnmoved(void* obj, void* src);
 
-bool BGSMultiTechniqueAttach_AttachPolicy_Process(void* ctx, void** out, RefAttachTechniqueInput* src)
+bool BGSMultiTechniqueAttach_AttachPolicy_Process(void* ctx, void** out, RefAttachTechniqueInput& src)
 {
-    if (BGSMultiTechniqueAttach_IsValidMultiAttach(src)) {
+    if (BGSMultiTechniqueAttach_IsValidMultiAttach(&src)) {
         void* obj = HeapAllocate(0x18);
         if (obj) {
             BSTArrayHeapAllocator_ctor(obj);
@@ -3613,10 +3613,10 @@ bool BGSMultiTechniqueAttach_AttachPolicy_Process(void* ctx, void** out, RefAtta
             obj = 0;
         }
         *out = obj;
-        BGSMultiTechniqueAttach_PerformMultiAttach(obj, src);
-        BGSMultiTechniqueAttach_AttachUnmoved(*out, src);
+        BGSMultiTechniqueAttach_PerformMultiAttach(obj, &src);
+        BGSMultiTechniqueAttach_AttachUnmoved(*out, &src);
     }
-    OwnerInfo* info = src->owner->GetInfo();
+    OwnerInfo* info = src.owner->GetInfo();
     return *(uint16_t*)((char*)info + 0x134) == 0;
 }
 }   // namespace ns_BGSMultiTechniqueAttach_AttachPolicy_Process
@@ -3726,9 +3726,10 @@ namespace AttachPolicy {
 
 // @f4 0x1401757a0
 namespace ns_BGSParticleArrayAttach_ClearEmitterPolicy_Process {
+class BSPSysArrayEmitter;
 void BSPSysArrayEmitter_ClearAll(void*, void*);
 
-void BGSParticleArrayAttach_ClearEmitterPolicy_Process(void* first, void* second)
+void BGSParticleArrayAttach_ClearEmitterPolicy_Process(void* first, BSPSysArrayEmitter* second)
 {
     BSPSysArrayEmitter_ClearAll(second, second);
 }
@@ -3787,14 +3788,14 @@ namespace BGSHavokGeometryAttach
     {
     public:
         virtual void v0();
-        virtual bool Process(RefAttachTechniqueInput* object);
+        virtual bool Process(RefAttachTechniqueInput& object);
     };
 
-    bool DetachPolicy::Process(RefAttachTechniqueInput* object)
+    bool DetachPolicy::Process(RefAttachTechniqueInput& object)
     {
-        if (object->pHavokWorld)
+        if (object.pHavokWorld)
         {
-            bhkWorld_RemoveObjects(object->spAttaching, true, 0);
+            bhkWorld_RemoveObjects(object.spAttaching, true, 0);
             return true;
         }
         return false;

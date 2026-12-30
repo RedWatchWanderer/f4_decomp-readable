@@ -263,7 +263,7 @@ namespace Scaleform { namespace GFx { namespace ASUtils
 
     // ECMAScript white space and line terminators, plus the Unicode space separators.
     // src: PC_PDB_2019 0x1421ae840
-    bool IsWhiteSpace(UInt32 c)
+    bool IsWhiteSpace(unsigned long c)
     {
         return c == 0x0020
             || (c >= 0x0009 && c <= 0x000D)

@@ -421,6 +421,7 @@ hk_size_t hkTrackerLayoutCalculator::calcTypeSize(const hkTrackerTypeTreeNode* t
 
 // @f4 0x141abd670
 namespace ns_hkTrackerLayoutCalculator_setTypeSize {
+class hkTrackerTypeTreeNode;
 struct hkTrackerLayoutCalculator;
 
 struct hkTrackerLayoutCalculator

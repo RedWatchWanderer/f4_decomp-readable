@@ -291,9 +291,9 @@ struct MovementCorrectionData {
 };
 
 bool MovementCorrection_ComputeCorrectionFixedDelta(const MovementCorrection *sample, IMovementState *actor,
-                   MovementCorrectionData *out) {
+                   MovementCorrectionData& out) {
   MovementTransform transform;
-  out->positionError = sample->position;
+  out.positionError = sample->position;
   IMovementState_GetCCTransform(actor, transform);
   MovementVector angles;
   actor->ops->getAngles(actor, angles);
@@ -309,40 +309,40 @@ bool MovementCorrection_ComputeCorrectionFixedDelta(const MovementCorrection *sa
     const __m128 result =
         (delta + (origin + rotate(sample->localPosition, transform.rotation) *
                                transform.scale)).packed;
-    out->position.x = result.m128_f32[0];
-    out->position.y = result.m128_f32[1];
-    out->position.z = result.m128_f32[2];
+    out.position.x = result.m128_f32[0];
+    out.position.y = result.m128_f32[1];
+    out.position.z = result.m128_f32[2];
   }
-  out->angleError = sample->angles;
+  out.angleError = sample->angles;
   const float upperAngle = 3.14159265358979323846f;
   const float lowerAngle = -upperAngle;
   const float revolution = upperAngle - lowerAngle;
-  if (out->angleError.x > upperAngle)
-    out->angleError.x =
-        fmodf(out->angleError.x - lowerAngle, revolution) + lowerAngle;
-  else if (out->angleError.x < lowerAngle)
-    out->angleError.x =
-        fmodf(out->angleError.x - lowerAngle, revolution) + upperAngle;
-  if (out->angleError.y > upperAngle)
-    out->angleError.y =
-        fmodf(out->angleError.y - lowerAngle, revolution) + lowerAngle;
-  else if (out->angleError.y < lowerAngle)
-    out->angleError.y =
-        fmodf(out->angleError.y - lowerAngle, revolution) + upperAngle;
-  if (out->angleError.z > upperAngle)
-    out->angleError.z =
-        fmodf(out->angleError.z - lowerAngle, revolution) + lowerAngle;
-  else if (out->angleError.z < lowerAngle)
-    out->angleError.z =
-        fmodf(out->angleError.z - lowerAngle, revolution) + upperAngle;
+  if (out.angleError.x > upperAngle)
+    out.angleError.x =
+        fmodf(out.angleError.x - lowerAngle, revolution) + lowerAngle;
+  else if (out.angleError.x < lowerAngle)
+    out.angleError.x =
+        fmodf(out.angleError.x - lowerAngle, revolution) + upperAngle;
+  if (out.angleError.y > upperAngle)
+    out.angleError.y =
+        fmodf(out.angleError.y - lowerAngle, revolution) + lowerAngle;
+  else if (out.angleError.y < lowerAngle)
+    out.angleError.y =
+        fmodf(out.angleError.y - lowerAngle, revolution) + upperAngle;
+  if (out.angleError.z > upperAngle)
+    out.angleError.z =
+        fmodf(out.angleError.z - lowerAngle, revolution) + lowerAngle;
+  else if (out.angleError.z < lowerAngle)
+    out.angleError.z =
+        fmodf(out.angleError.z - lowerAngle, revolution) + upperAngle;
 
-  out->angles = (angles + sample->localAngles) + sample->angles;
+  out.angles = (angles + sample->localAngles) + sample->angles;
   for (unsigned i = 0; i < 5; ++i)
-    out->parameters[i] = sample->parameters[i];
-  out->headingError = NiPoint3_ZERO;
-  out->velocityError = NiPoint3_ZERO;
-  out->rotationRateError = NiPoint3_ZERO;
-  out->desiredRateError = NiPoint3_ZERO;
+    out.parameters[i] = sample->parameters[i];
+  out.headingError = NiPoint3_ZERO;
+  out.velocityError = NiPoint3_ZERO;
+  out.rotationRateError = NiPoint3_ZERO;
+  out.desiredRateError = NiPoint3_ZERO;
   return true;
 }
 }   // namespace ns_MovementCorrection_ComputeCorrectionFixedDelta

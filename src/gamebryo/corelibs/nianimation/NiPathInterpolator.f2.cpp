@@ -119,6 +119,7 @@ bool NiPathInterpolator::IsEqual(NiObject* pkObject)
 
 // @f4 0x141c21ba0
 namespace ns_NiPathInterpolator_Update_NiQuatTransform {
+class NiObjectNET;
 struct NiPoint3 {
   float x, y, z;
   NiPoint3 &operator=(const NiPoint3 &p) {
@@ -171,10 +172,10 @@ struct NiPathInterpolator {
   }
   void GetLoc(float, unsigned &, unsigned &, float &);
   void CalcRefFrame(unsigned, unsigned, float, NiMatrix3 &);
-  bool Update(float time, void *target, NiQuatTransform &out);
+  bool Update(float time, NiObjectNET* target, NiQuatTransform &out);
 };
 // src: NiPathInterpolator RTTI, transform update virtual.
-bool NiPathInterpolator::Update(float sampleTime, void *target,
+bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* target,
                                 NiQuatTransform &out) {
   if (sampleTime == time) {
     if (position == NiInterpolator_INVALID_POINT3) {

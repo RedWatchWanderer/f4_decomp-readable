@@ -99,7 +99,7 @@ struct hkbnpRagdollInterface
 };
 
 
-bool hkbnpRagdollInterface_isInWorld(hkbnpRagdollInterface* apArg1)
+bool hkbnpRagdollInterface_isInWorld(const hkbnpRagdollInterface* apArg1)
 {
     return (apArg1->m58 != 0);
 }
@@ -172,7 +172,7 @@ struct hknpRagdoll
 };
 
 
-void* hkbnpRagdollInterface_getSkeleton(hkbnpRagdollInterface* apArg1)
+const hkaSkeleton* hkbnpRagdollInterface_getSkeleton(const hkbnpRagdollInterface* apArg1)
 {
     return apArg1->m_ragdoll->m_skeleton;
 }
@@ -239,7 +239,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbnpRagdollInterface_setSkeleton(hkbnpRagdollInterface* apArg1, void* apArg2)
+void hkbnpRagdollInterface_setSkeleton(hkbnpRagdollInterface* apArg1, hkaSkeleton* apArg2)
 {
     Object3* value3 = apArg1->m_ragdoll->m_data;
     if (apArg2 != 0)
@@ -367,6 +367,7 @@ uint64_t hkbnpRagdollInterface_getPhysicsInterface(Scaleform_ArrayDataBase_GetCa
 
 // @f4 0x141736e70
 namespace ns_hkbnpRagdollInterface_getRagdollData {
+class hknpRagdollData;
 struct hkbnpRagdollInterface;
 struct hknpRagdoll;
 
@@ -411,6 +412,7 @@ void hkbnpRagdollInterface_setRigidBodyDisabled_hkReferencedObject(void* apArg1,
 
 // @f4 0x141736e90
 namespace ns_hkbnpRagdollInterface_isRigidBodyDisabled_hkReferencedObject {
+class hkbnpRagdollInterface;
 struct Object;
 
 struct Object

@@ -299,6 +299,7 @@ int AiFormulas::GetSoundLevelValue(SOUND_LEVEL aeSoundLevel, float afSoundLevelM
 
 // @f4 0x14065cd20
 namespace ns_AiFormulas_GetSpeechChallangeXP {
+class TESObjectREFR;
 extern float fAVDCharismaXPEasy_uValue_str;
 extern float fAVDCharismaXPMedium_uValue_str;
 extern float fAVDCharismaXPHard_uValue_str;
@@ -328,7 +329,7 @@ public:
 
 void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, Handle_BGSObjectInstance_ctor_TESForm* handle, float* value) throw();
 
-float AiFormulas_GetSpeechChallangeXP(uint32_t kind, void* source)
+float AiFormulas_GetSpeechChallangeXP(uint32_t kind, TESObjectREFR* source)
 {
     float value = 0.0f;
     switch (kind)
@@ -447,6 +448,7 @@ float AiFormulas_GetFollowRadiusWalk(float scalar)
 
 // @f4 0x14065d360
 namespace ns_AiFormulas_ComputePickpocketSuccess {
+class Actor;
 extern float fPickPocketActorSkillBase_uValue_str;
 extern float fPickPocketActorSkillMult_uValue_str;
 extern float fPickPocketTargetSkillBase_uValue_str;
@@ -487,7 +489,7 @@ void BGSEntryPoint_HandleEntryPoint(uint32_t code, void* context, BGSObjectInsta
 
 // src: PC_PDB_2019 0x14065d360
 int AiFormulas_ComputePickpocketSuccess(float first, float second, uint32_t index, float fourth,
-                  void* context, void* source1, void* source2, bool flag)
+                  Actor* context, Actor* source1, TESForm* source2, bool flag)
 {
     BGSObjectInstance ref2;
     BGSObjectInstance ref1;

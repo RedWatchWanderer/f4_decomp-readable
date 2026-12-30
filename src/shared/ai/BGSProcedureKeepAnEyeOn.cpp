@@ -133,6 +133,7 @@ uint32_t BGSProcedureKeepAnEyeOn::GetNumParamsExpected()
 
 // @f4 0x1406e6f90
 namespace ns_BGSProcedureKeepAnEyeOn_Process {
+class BGSProcedureKeepAnEyeOn;
 extern "C" void BGSProcedureBase_AllocateLocation(void* self, void* b, uint32_t idx, void* slot);
 extern "C" void BGSProcedureKeepAnEyeOn_ProcessHigh(void* self, void* b);
 extern "C" void BGSProcessContext_SetNodeFailed(void* b);

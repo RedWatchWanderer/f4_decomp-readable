@@ -92,14 +92,14 @@ struct MovementAgentActorState
 };
 
 // MovementAgentActorState::LoadGame // src: PDB 1.10.155
-void MovementAgentActorState_LoadGame(MovementAgentActorState* thisPtr, BSPathingStreamRead* arStream)
+void MovementAgentActorState_LoadGame(MovementAgentActorState* thisPtr, BSPathingStreamRead& arStream)
 {
-    BSPathingFaceTarget_Read(&thisPtr->CurrentFaceTarget, arStream);
+    BSPathingFaceTarget_Read(&thisPtr->CurrentFaceTarget, &arStream);
 
     MovementParameters* pPtr = thisPtr->spParameters;
-    arStream->DoRead_2(&pPtr->MaxRotationSpeedMult.x);
-    arStream->DoRead_2(&pPtr->MaxRotationSpeedMult.y);
-    arStream->DoRead_2(&pPtr->MaxRotationSpeedMult.z);
+    arStream.DoRead_2(&pPtr->MaxRotationSpeedMult.x);
+    arStream.DoRead_2(&pPtr->MaxRotationSpeedMult.y);
+    arStream.DoRead_2(&pPtr->MaxRotationSpeedMult.z);
 
     pPtr = thisPtr->spParameters;
     float x = pPtr->MaxRotationSpeedMult.x;
@@ -123,12 +123,12 @@ void MovementAgentActorState_LoadGame(MovementAgentActorState* thisPtr, BSPathin
         pPtr->MaxRotationSpeedMult.z = 0.0f;
 
     pPtr = thisPtr->spParameters;
-    arStream->DoRead_2(&pPtr->fAngleAcceleration);
+    arStream.DoRead_2(&pPtr->fAngleAcceleration);
 
     unsigned int uiValue;
-    arStream->DoRead_5(&uiValue);
+    arStream.DoRead_5(&uiValue);
     thisPtr->eState = (MovementAgentActorState::STATE)uiValue;
-    arStream->DoRead_5(&uiValue);
+    arStream.DoRead_5(&uiValue);
     thisPtr->ePriority = (MovementAgentActorState::FACE_TARGET_PRIORITY)uiValue;
 }
 }   // namespace ns_MovementAgentActorState_LoadGame

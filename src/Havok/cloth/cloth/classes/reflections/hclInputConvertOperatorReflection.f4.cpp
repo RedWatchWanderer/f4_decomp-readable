@@ -17,7 +17,7 @@ public:
     virtual ~hclInputConvertOperator();
 };
 
-void finishLoadedObjecthclInputConvertOperator(void* a_object, uint32_t a_flag)
+void finishLoadedObjecthclInputConvertOperator(void* a_object, int a_flag)
 {
     ::new (a_object) hclInputConvertOperator(a_flag);
 }

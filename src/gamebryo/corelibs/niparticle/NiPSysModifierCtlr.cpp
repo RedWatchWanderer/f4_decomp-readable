@@ -102,13 +102,13 @@ void NiSingleInterpController_LoadBinary(NiPSysModifierCtlr* self, NiStream* str
 void NiStream_LoadFixedString(NiStream* stream, BSFixedString* str);
 void NiStream_LoadCStringAsFixedString(NiStream* stream, BSFixedString* str);
 
-void NiPSysModifierCtlr_LoadBinary(NiPSysModifierCtlr* self, NiStream* stream)
+void NiPSysModifierCtlr_LoadBinary(NiPSysModifierCtlr* self, NiStream& stream)
 {
-	NiSingleInterpController_LoadBinary(self, stream);
-	if (stream->fileVersion < 0x14010001)
-		NiStream_LoadCStringAsFixedString(stream, &self->modifierName);
+	NiSingleInterpController_LoadBinary(self, &stream);
+	if (stream.fileVersion < 0x14010001)
+		NiStream_LoadCStringAsFixedString(&stream, &self->modifierName);
 	else
-		NiStream_LoadFixedString(stream, &self->modifierName);
+		NiStream_LoadFixedString(&stream, &self->modifierName);
 }
 }   // namespace ns_NiPSysModifierCtlr_LoadBinary
 

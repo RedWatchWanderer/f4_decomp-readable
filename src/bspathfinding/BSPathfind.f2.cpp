@@ -48,14 +48,14 @@ struct FindTriangleForLocationFilterCheckDeltaZ : FindTriangleForLocationFilter 
     float maxDeltaUp;
     float maxDeltaDown;
 
-    bool IsValidTri(const NiPoint3& location, const BSNavmesh* navmesh, uint16_t triangle, const NiPoint3& point);
+    bool IsValidTri(const NiPoint3& location, const BSNavmesh& navmesh, uint16_t triangle, const NiPoint3& point);
 };
 
 // Accepts the triangle when the height difference to the point is within the allowed range.
-bool FindTriangleForLocationFilterCheckDeltaZ::IsValidTri(const NiPoint3& location, const BSNavmesh* navmesh, uint16_t triangle, const NiPoint3& point)
+bool FindTriangleForLocationFilterCheckDeltaZ::IsValidTri(const NiPoint3& location, const BSNavmesh& navmesh, uint16_t triangle, const NiPoint3& point)
 {
     float deltaZ = location.z - point.z;
-    float height = navmesh->Triangles_pBuffer[triangle].height;
+    float height = navmesh.Triangles_pBuffer[triangle].height;
     float limit = maxDeltaUp > height ? maxDeltaUp : height;
     return (deltaZ >= 0.0f && deltaZ <= limit) || (deltaZ < 0.0f && -deltaZ <= maxDeltaDown);
 }

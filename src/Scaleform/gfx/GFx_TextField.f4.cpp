@@ -3879,7 +3879,7 @@ struct TextField {
     uint64_t unkf0;
     uint32_t unkf8;
     uint32_t flags;
-    void SetTextColor(uint32_t rgb);
+    void SetTextColor(unsigned long rgb);
 };
 
 struct Provider {
@@ -3936,7 +3936,7 @@ static inline void UpdateColor(ColorState* state, uint32_t rgb)
     state->color = (color & 0xff000000) | (rgb & 0xffffff);
 }
 
-void TextField::SetTextColor(uint32_t rgb)
+void TextField::SetTextColor(unsigned long rgb)
 {
     ColorState state((*reinterpret_cast<Provider**>(&Scaleform_Memory_pGlobalHeap))->unk78(this));
 

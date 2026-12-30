@@ -108,17 +108,17 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-extern "C" uint64_t NiPoint3_LoadBinary(Writer* self, NiStream* ctx)
+extern "C" uint64_t NiPoint3_LoadBinary(Writer* self, NiStream& ctx)
 {
-    NiBinaryStream* stream = ctx->m_pkIstr;
+    NiBinaryStream* stream = ctx.m_pkIstr;
     uint64_t n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, void*, uint32_t)>(stream->vtable[5])(stream, self, 4);
     stream->m_uiAbsoluteCurrentPos += n;
 
-    stream = ctx->m_pkIstr;
+    stream = ctx.m_pkIstr;
     n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, void*, uint32_t)>(stream->vtable[5])(stream, reinterpret_cast<uint8_t*>(self) + 4, 4);
     stream->m_uiAbsoluteCurrentPos += n;
 
-    stream = ctx->m_pkIstr;
+    stream = ctx.m_pkIstr;
     n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, void*, uint32_t)>(stream->vtable[5])(stream, reinterpret_cast<uint8_t*>(self) + 8, 4);
     stream->m_uiAbsoluteCurrentPos += n;
     return n;

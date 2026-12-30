@@ -287,7 +287,7 @@ struct Local {
     uint32_t unk08;
 };
 
-extern "C" void BSStaticTriShapeDB_Request_ShapeID(ShapeID* self, void* a, uint32_t b, uint8_t c)
+extern "C" void BSStaticTriShapeDB_Request_ShapeID(ShapeID* self, void* a, uint32_t b, bool c)
 {
     uint32_t ebx = self->unk00;
     uint32_t edx = self->unk04;
@@ -384,7 +384,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
 
 void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_FlushReleases_bool(void*, uint32_t);
 
-void BSStaticTriShapeDB_FlushReleases(uint8_t value)
+void BSStaticTriShapeDB_FlushReleases(bool value)
 {
     BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_FlushReleases_bool(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB, value);
 }
@@ -457,6 +457,7 @@ void BSStaticTriShapeDB_UnregisterPSGRegisteredEvent(void* rcx, void* rdx) {
 
 // @f4 0x141c82490
 namespace ns_BSStaticTriShapeDB_QueuedHandles_ctor {
+class QueuedFile;
 // BSStaticTriShapeDB::QueuedHandles: a BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTriShapeDB::DBTraits>, 2> (primary vtable at +0,
 // BSResource::IEntryDB::PostFlushNotify vtable at +0x60).  src: RTTI
 struct QueuedHandles {
@@ -482,7 +483,7 @@ void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(QueuedHandles* collect
 void BSTArrayBase_ctor(uint32_t* arrayBase);
 
 // src: RTTI: constructor of BSStaticTriShapeDB::QueuedHandles (BSQueuedResourceCollection constructor inlined)
-QueuedHandles* ConstructBSStaticTriShapeDB_QueuedHandles(QueuedHandles* handles, void* aePriority, void* apParent)
+QueuedHandles* ConstructBSStaticTriShapeDB_QueuedHandles(QueuedHandles* handles, void* aePriority, QueuedFile* apParent)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(handles, aePriority, apParent, false);
     handles->vtable = BSQueuedResourceCollection_vftable_BSStaticTriShapeDB_QueuedFile;
@@ -648,7 +649,7 @@ struct Builder {
     uint8_t unk89;
 };
 
-Builder* BSStaticTriShapeDB_Builder_ctor(Builder* self, const Vector3* origin, uint8_t flag)
+Builder* BSStaticTriShapeDB_Builder_ctor(Builder* self, const Vector3* origin, bool flag)
 {
     self->vtable = &BSStaticTriShapeDB_Builder_vftable;
     self->chain.Chain::Chain();
@@ -7531,7 +7532,7 @@ struct CursorWithEntry
 
 void BSBTreeFile_BPTree_CursorInsertAt_BSStaticTriShapeDB(unsigned __int64, CursorWithEntry*, unsigned __int64, void*, unsigned char);
 
-void BSStaticTriShapeDB_Index_CursorInsertAt(unsigned __int64 auiArg0, CursorWithEntry* apArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
+void BSStaticTriShapeDB_Index_CursorInsertAt(unsigned __int64 auiArg0, CursorWithEntry* apArg1, unsigned __int64 auiArg2, bool auiArg3)
 {
 	BSBTreeFile_BPTree_CursorInsertAt_BSStaticTriShapeDB(auiArg0, apArg1, auiArg2, &apArg1->E, (unsigned char)((unsigned char)auiArg3));
 }

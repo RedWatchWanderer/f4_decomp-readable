@@ -746,10 +746,10 @@ struct BGSDialogueBranch {
     uint64_t unk20;
     uint64_t pQuest;
     void* pStartingTopic;
-    void SetStartingTopic(void* value);
+    void SetStartingTopic(TESTopic* value);
 };
 
-void BGSDialogueBranch::SetStartingTopic(void* value) {
+void BGSDialogueBranch::SetStartingTopic(TESTopic* value) {
     pStartingTopic = value;
 }
 }   // namespace ns_BGSDialogueBranch_SetStartingTopic
@@ -1047,10 +1047,10 @@ struct BGSDialogueBranch {
     uint64_t unk18;
     uint64_t unk20;
     TESQuest* pQuest;
-    void* QQuest();
+    TESQuest* QQuest();
 };
 
-void* BGSDialogueBranch::QQuest() {
+TESQuest* BGSDialogueBranch::QQuest() {
     return pQuest;
 }
 }   // namespace ns_BGSDialogueBranch_QQuest

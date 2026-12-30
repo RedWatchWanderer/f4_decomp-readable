@@ -6824,11 +6824,11 @@ class CombatBlackboard;
 struct CombatGroup {
     char unk00[0x78];
     CombatBlackboard* pCombatBlackboard;  // 78
-    void* QCombatBlackboard() const;
+    CombatBlackboard* QCombatBlackboard() const;
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-void* CombatGroup::QCombatBlackboard() const
+CombatBlackboard* CombatGroup::QCombatBlackboard() const
 {
     return pCombatBlackboard;
 }
@@ -6937,11 +6937,11 @@ namespace ns_CombatInventoryItemSlot_QEquipSlot {
 class BGSEquipSlot;
 struct CombatInventoryItemSlot {
     BGSEquipSlot* pEquipSlot;  // 0
-    void* QEquipSlot() const;
+    const BGSEquipSlot* QEquipSlot() const;
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-void* CombatInventoryItemSlot::QEquipSlot() const
+const BGSEquipSlot* CombatInventoryItemSlot::QEquipSlot() const
 {
     return pEquipSlot;
 }
@@ -6996,11 +6996,11 @@ struct CombatAimController
 {
     uint8_t unk00[0x34];
     uint32_t Flags;                 // 0x34
-    bool QFlag(uint32_t mask) const;
+    bool QFlag(int mask) const;
 };
 
 // Reports whether any of the masked flag bits is set.
-bool CombatAimController::QFlag(uint32_t mask) const
+bool CombatAimController::QFlag(int mask) const
 {
     return (Flags & mask) != 0;
 }
@@ -7013,11 +7013,11 @@ struct CombatSuppressiveFireRequest
 {
     uint8_t unk00[0x4c];
     uint32_t Flags;                 // 0x4c
-    bool QFlag(uint32_t mask) const;
+    bool QFlag(int mask) const;
 };
 
 // Reports whether any of the masked flag bits is set.
-bool CombatSuppressiveFireRequest::QFlag(uint32_t mask) const
+bool CombatSuppressiveFireRequest::QFlag(int mask) const
 {
     return (Flags & mask) != 0;
 }

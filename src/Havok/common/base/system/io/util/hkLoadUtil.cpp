@@ -167,6 +167,7 @@ void hkLoadUtil_toArray_hkContainerHeapAllocator(uint64_t self,uint64_t out)
 
 // @f4 0x141a827c0
 namespace ns_hkLoadUtil_toString_hkStringBuf {
+class hkLoadUtil;
 struct hkStringBuf;
 struct hkMemoryAllocator;
 
@@ -198,7 +199,7 @@ inline void hkCharArray::PushBack(const char& arValue) {
     ++iSize;
 }
 
-bool hkLoadUtil_toString(void* apLoader, hkStringBuf& arBuf) {
+bool hkLoadUtil_toString(hkLoadUtil* apLoader, hkStringBuf& arBuf) {
     hkStringBuf_getArray(&arBuf).iSize--;
     bool bOk = hkLoadUtil_toArray_hkContainerTempAllocator(apLoader, &hkStringBuf_getArray(&arBuf));
     char cNull = 0;

@@ -159,6 +159,8 @@ void* BSXAudio2Audio_QXAudio2InstancePtr()
 
 // @f4 0x141af1380
 namespace ns_BSXAudio2Audio_GetCompatableSourceVoice {
+struct IXAudio2VoiceCallback;
+struct tWAVEFORMATEX;
 struct Manager;
 extern Manager* spMainGraph; // default manager
 extern Manager* spProtectedGraph; // alternate manager
@@ -180,12 +182,13 @@ void BSXAudio2Audio::BSXAudio2Audio_GetCompatableSourceVoice(void* a, void* b, v
 
 // @f4 0x141af1420
 namespace ns_BSXAudio2Audio_PatchVoiceToReverbIndex {
+class BSXAudio2Audio;
 extern void* spMainGraph;
 extern void* spProtectedGraph;
 
 void BSXAudio2Graph_PatchVoiceToReverbIndex(void* object, uint64_t source, uint64_t count, uint64_t index, uint8_t value);
 
-void BSXAudio2Audio_PatchVoiceToReverbIndex(void* object, uint64_t source, uint64_t count, uint64_t index, uint8_t value, uint64_t data, uint8_t flag)
+void BSXAudio2Audio_PatchVoiceToReverbIndex(BSXAudio2Audio* object, uint64_t source, uint64_t count, uint64_t index, uint8_t value, uint64_t data, bool flag)
 {
     void** target;
     if (flag != 0 && spProtectedGraph != 0)
@@ -198,12 +201,14 @@ void BSXAudio2Audio_PatchVoiceToReverbIndex(void* object, uint64_t source, uint6
 
 // @f4 0x141af1460
 namespace ns_BSXAudio2Audio_SetReverbSendOnVoice {
+class BSXAudio2Audio;
+struct IXAudio2SourceVoice;
 extern void* spProtectedGraph;
 extern void* spMainGraph;
 
 void BSXAudio2Graph_SetReverbSendOnVoice(void* target, void* a, void* b, void* c, uint8_t flag);
 
-void BSXAudio2Audio_SetReverbSendOnVoice(void* unused, void* a, void* b, void* c, uint8_t flag, bool useOverride)
+void BSXAudio2Audio_SetReverbSendOnVoice(BSXAudio2Audio* unused, IXAudio2SourceVoice* a, void* b, void* c, uint8_t flag, bool useOverride)
 {
     void** slot;
     if (useOverride && spProtectedGraph)
@@ -216,11 +221,13 @@ void BSXAudio2Audio_SetReverbSendOnVoice(void* unused, void* a, void* b, void* c
 
 // @f4 0x141af14a0
 namespace ns_BSXAudio2Audio_SetMonitorSendOnVoice {
+class BSXAudio2Audio;
+struct IXAudio2SourceVoice;
 extern void* spMainGraph;
 extern void* spProtectedGraph;
 void* BSXAudio2Graph_SetMonitorSendOnVoice(void* a, void* b, void* c, void* d);
 
-void* BSXAudio2Audio_SetMonitorSendOnVoice(void* a, void* b, void* c, void* d, void* e, bool flag)
+void* BSXAudio2Audio_SetMonitorSendOnVoice(BSXAudio2Audio* a, IXAudio2SourceVoice* b, void* c, void* d, void* e, bool flag)
 {
     void** slot;
     if (flag && spProtectedGraph != 0)
@@ -1920,13 +1927,13 @@ namespace {
 
 class MonitorAPO {
 public:
-    virtual int CXAPOBase_CalcInputFrames(int value);
+    virtual int CXAPOBase_CalcInputFrames(unsigned int value);
 };
 
 }
 
 // Hands back the value it was given.
-int MonitorAPO::CXAPOBase_CalcInputFrames(int value)
+int MonitorAPO::CXAPOBase_CalcInputFrames(unsigned int value)
 {
     return value;
 }
@@ -2612,6 +2619,7 @@ unsigned int Request::QID() {
 
 // @f4 0x141af4210
 namespace ns_BSXAudio2Graph_QMasteringVoice {
+struct IXAudio2MasteringVoice;
 struct BSXAudio2Graph {
     uint64_t unk00;
     uint64_t pXAudio2;
@@ -2743,6 +2751,7 @@ int QXAudio2InitFlags()
 
 // @f4 0x141af4310
 namespace ns_BSXAudio2Graph_QXAudio2Instance {
+struct IXAudio2;
 struct BSXAudio2Graph {
     uint64_t unk00;
     void* pXAudio2;

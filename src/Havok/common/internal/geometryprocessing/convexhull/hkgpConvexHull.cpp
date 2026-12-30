@@ -433,6 +433,7 @@ int hkgpConvexHull::build(const hkStridedVertices& vertices, const BuildConfig& 
 
 // @f4 0x141811cf0
 namespace ns_hkgpConvexHull_buildPlanar_int {
+class hkVector4f;
 struct BuildConfig
 {
     uint32_t unk00;
@@ -792,7 +793,7 @@ struct hkgpConvexHullImpl
 };
 
 
-int hkgpConvexHull_getDimensions(hkgpConvexHull* apArg1)
+int hkgpConvexHull_getDimensions(const hkgpConvexHull* apArg1)
 {
     return apArg1->m_data->m_dimensions;
 }
@@ -957,7 +958,7 @@ void* hkOstream_operator_shl_uint(void*, uint32_t);
 uint32_t hkError_messageError(uint32_t, void*, const void*, uint32_t);
 void hkErrStream_dtor(void*);
 
-hkVector4f* hkgpConvexHull_getPlane(hkgpConvexHull* outer, int index)
+hkVector4f* hkgpConvexHull_getPlane(const hkgpConvexHull* outer, int index)
 {
     hkgpConvexHullImpl* inner = outer->m_data;
     if (!inner->m_hasIndexing)
@@ -1302,7 +1303,7 @@ extern "C" void hkErrStream_dtor(void*);
 extern "C" void* hkOstream_operator_shl_char_2(void*, const char*);
 extern "C" void* hkOstream_operator_shl_uint(void*, int);
 
-int hkgpConvexHull_getPlaneIndex(hkgpConvexHull* apArg1, Object3* apArg2)
+int hkgpConvexHull_getPlaneIndex(const hkgpConvexHull* apArg1, Object3* apArg2)
 {
     unsigned char tmp[512];
     unsigned char tmp2[32];
@@ -2840,7 +2841,7 @@ struct PositionArray
 };
 
 // src: PC_PDB_2019 0x14181b090
-void hkgpConvexHull_fetchPositions(hkgpConvexHull* hull, int inputs, PositionArray* positions)
+void hkgpConvexHull_fetchPositions(const hkgpConvexHull* hull, int inputs, PositionArray* positions)
 {
     hkgpConvexHullImpl* data = hull->m_data;
     int numUsed = data->m_mesh_m_vertices_m_numUsed;

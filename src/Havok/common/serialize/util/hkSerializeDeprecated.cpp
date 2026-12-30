@@ -84,6 +84,7 @@ unsigned int hkSerializeDeprecated::isLoadable(const hkSerializeUtil::FormatDeta
 
 // @f4 0x1417fadd0
 namespace ns_hkSerializeDeprecated_loadOldPackfile {
+class hkSerializeDeprecated;
 struct ErrorDetails;
 
 struct ErrorDetails
@@ -96,7 +97,7 @@ struct ErrorDetails
 extern unsigned char missingFeatureError[];
 void hkStringPtr_operator_assign_char(void*, void*, void*, ErrorDetails*);
 
-int hkSerializeDeprecated_loadOldPackfile(void* apArg1, void* apArg2, void* apArg3, ErrorDetails* apArg4)
+int hkSerializeDeprecated_loadOldPackfile(hkSerializeDeprecated* apArg1, void* apArg2, void* apArg3, ErrorDetails* apArg4)
 {
     if (apArg4 != 0)
     {
@@ -112,6 +113,7 @@ int hkSerializeDeprecated_loadOldPackfile(void* apArg1, void* apArg2, void* apAr
 
 // @f4 0x1417fae10
 namespace ns_hkSerializeDeprecated_loadOldPackfileOnHeap {
+class hkSerializeDeprecated;
 struct ErrorDetails;
 
 struct ErrorDetails
@@ -124,7 +126,7 @@ struct ErrorDetails
 extern unsigned char missingFeatureError[];
 void hkStringPtr_operator_assign_char(void*, void*, void*, ErrorDetails*);
 
-int hkSerializeDeprecated_loadOldPackfileOnHeap(void* apArg1, void* apArg2, void* apArg3, ErrorDetails* apArg4)
+int hkSerializeDeprecated_loadOldPackfileOnHeap(hkSerializeDeprecated* apArg1, void* apArg2, void* apArg3, ErrorDetails* apArg4)
 {
     if (apArg4 != 0)
     {

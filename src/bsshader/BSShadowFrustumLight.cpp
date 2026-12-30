@@ -74,6 +74,7 @@ uint64_t BSShadowFrustumLight_dtor(uint64_t self)
 
 // @f4 0x1428d95a0
 namespace ns_BSShadowFrustumLight_Accumulate {
+class BSCullingGroup;
 class NiAVObject;
 
 // src: reasoned. The culling accumulator's renderer; vtable slot 45 registers one object.
@@ -291,7 +292,7 @@ void BSShadowLight_AccumulateShadowMap(BSShadowFrustumLight* light, ShadowMapDat
 
 // src: RTTI (slot 9 of BSShadowFrustumLight's vtable) and a reasoned name. With a geometry list, hands every entry not
 // flagged as skipped to the accumulator; without one, runs the base light's pass.
-void AccumulateShadowGeometry(BSShadowFrustumLight* light, void* argument)
+void AccumulateShadowGeometry(BSShadowFrustumLight* light, BSCullingGroup* argument)
 {
     BSFadeNode* geometry = light->geometry;
     if (geometry) {

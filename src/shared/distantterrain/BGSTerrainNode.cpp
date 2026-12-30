@@ -2066,9 +2066,10 @@ void BGSTerrainManager::BGSTerrainManager_AddUpdateNode(ListedObject* object)
 
 // @f4 0x1407c8040
 namespace ns_BGSTerrainNode_GetInRangeSq {
+class BGSTerrainNode;
 float BGSTerrainNode_GetRangeSq(void* a, void* b);
 
-bool BGSTerrainNode_GetInRangeSq(void* a, void* b, float limit)
+bool BGSTerrainNode_GetInRangeSq(BGSTerrainNode* a, void* b, float limit)
 {
     return limit > BGSTerrainNode_GetRangeSq(a, b);
 }

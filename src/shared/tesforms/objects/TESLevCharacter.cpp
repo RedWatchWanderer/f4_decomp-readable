@@ -150,6 +150,7 @@ uint32_t Callback::TESLevCharacter_lambda_8070c6ed_operator_call(void* a_key, It
 
 // @f4 0x14031b8a0
 namespace ns_TESLevCharacter_ctor {
+class TESLevCharacter;
 // The three vtables the object installs.  src: RTTI
 extern "C" char TESLevCharacter_vftable_TESBoundAnimObject[];  // ??_7TESLevCharacter@@6B@
 extern "C" char TESLevCharacter_vftable_TESLeveledList[];  // ??_7TESLevCharacter@@6BTESLeveledList@@@
@@ -163,7 +164,7 @@ void TESForm_InitializeData(void* aSelf);
 void TESForm_SetInitialized(void* aSelf, bool aFlag);
 
 // Builds a leveled-character form.  src: RTTI
-void* TESLevCharacter_ctor(void* self)
+void* TESLevCharacter_ctor(TESLevCharacter* self)
 {
     TESBoundAnimObject_ctor(self);
     TESLeveledList_ctor((char*)self + 0x68);

@@ -505,7 +505,7 @@ struct NiMeshPSysData {
     virtual void LoadBinary();
     virtual void LinkObject();
     virtual void RegisterStreamables();
-    virtual void SaveBinary(NiStream* stream);
+    virtual void SaveBinary(NiStream& stream);
 
     uint8_t base_8[0xa8];
     NiObject* particleMeshes;
@@ -519,20 +519,20 @@ struct NiMeshPSysData {
 };
 
 // src: RTTI (NiMeshPSysData, virtual function slot 30); the method name and field names come from the New Vegas twin
-void NiMeshPSysData::SaveBinary(NiStream* stream)
+void NiMeshPSysData::SaveBinary(NiStream& stream)
 {
-    NiPSysData_SaveBinary(this, stream);
-    stream->WriteBytes(&defaultPoolSize, 4);
-    stream->WriteValue(fillPoolsOnLoad);
-    stream->WriteValue<uint32_t>(poolCount);
+    NiPSysData_SaveBinary(this, &stream);
+    stream.WriteBytes(&defaultPoolSize, 4);
+    stream.WriteValue(fillPoolsOnLoad);
+    stream.WriteValue<uint32_t>(poolCount);
     for (uint32_t i = 0; i < poolCount; ++i) {
         if (pools[i]) {
-            stream->WriteValue<uint32_t>(pools[i]->maxSize);
+            stream.WriteValue<uint32_t>(pools[i]->maxSize);
         } else {
-            stream->WriteValue<uint32_t>(0);
+            stream.WriteValue<uint32_t>(0);
         }
     }
-    stream->SaveLinkID(particleMeshes);
+    stream.SaveLinkID(particleMeshes);
 }
 }   // namespace ns_NiMeshPSysData_SaveBinary
 

@@ -31,6 +31,7 @@ void hknpConstraintAtomSolver_setupConstraints(uint64_t self,int64_t *tl,uint64_
 
 // @f4 0x1417a0e00
 namespace ns_hknpConstraintAtomSolver_solveJacobians {
+class hknpSolverVelocity;
 struct hknpSolverStep;
 
 // src: PC_PDB_2019 0x1417a0e00

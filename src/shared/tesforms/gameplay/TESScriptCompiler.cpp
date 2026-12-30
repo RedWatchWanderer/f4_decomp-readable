@@ -553,6 +553,7 @@ done:
 
 // @f4 0x1404e7d80
 namespace ns_ScriptCompiler_CompileFullScript {
+class ScriptCompiler;
 struct Script {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -585,7 +586,7 @@ void ScriptCompileData_ctor(Context* context);
 bool ScriptCompiler_Compile(void* owner, Script* source, Context* context);
 void ScriptCompileData_dtor(Context* context);
 
-bool ScriptCompiler_CompileFullScript(void* owner, Script* source, uint32_t argument)
+bool ScriptCompiler_CompileFullScript(ScriptCompiler* owner, Script* source, uint32_t argument)
 {
     Context context;
     ScriptCompileData_ctor(&context);
@@ -2941,7 +2942,7 @@ void ScriptCompiler_ScriptError(ScriptCompiler* compiler, const char* format, ..
 // Counts the lines after the given one up to the else/elseif/endif that closes its block, skipping nested
 // if blocks (at most 10 deep) and lines of types 0x12-0x14. Reports an error and returns -1 when the block
 // is never closed, nests too deep or meets a mismatched if/else/endif.
-int ScriptCompiler_CountIfLines(void* unused, ScriptCompiler* compiler, const uint32_t* line)
+int ScriptCompiler_CountIfLines(ScriptCompiler* unused, ScriptCompiler* compiler, const uint32_t* line)
 {
     int count = 0;
     int depth = 0;

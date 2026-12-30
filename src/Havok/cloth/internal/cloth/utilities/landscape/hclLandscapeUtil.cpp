@@ -230,6 +230,7 @@ void hclLandscapeUtil::computeContactPlanesAddTriangles(
 
 // @f4 0x141fb83e0
 namespace ns_hclLandscapeUtil_computeContactPlanesAddConvex {
+class hkVector4f;
 // Collision of cloth particles against one convex; the resulting contact
 // planes are appended. Real name: hclLandscapeUtil::computeContactPlanesAddConvex // src: PDB 1.10.155
 
@@ -297,7 +298,7 @@ extern "C"
     void collideParticlesAndConvex_hclPlaneShape(void* data, void* prev, int num, void* aabbs, const Convex* convex, const SimdFloat* radius, const SimdFloat* tolerance, void* planes);
 }
 
-void hclLandscapeUtil_computeContactPlanesAddConvex(const hclSimClothInstance* instance, const Convex* convex, const ParticleAabbs* particleAabbs, int numActiveParticles, void* contactPlanes)
+void hclLandscapeUtil_computeContactPlanesAddConvex(const hclSimClothInstance* instance, const Convex* convex, const ParticleAabbs* particleAabbs, int numActiveParticles, hkVector4f* contactPlanes)
 {
     if (convex == nullptr)
         return;
@@ -1628,33 +1629,33 @@ static inline __m128 InvSqrt(__m128 r)
     return _mm_mul_ps(he, _mm_sub_ps(hkMath_hkSse_floatThree, ree));
 }
 
-void setupCacheInternal(const hkVector4f* triangle, _TriangleCache* frame)
+void setupCacheInternal(const hkVector4f* triangle, _TriangleCache& frame)
 {
     const __m128 e0 = _mm_sub_ps(triangle->vertices[1], triangle->vertices[0]);
     const __m128 e2 = _mm_sub_ps(triangle->vertices[2], triangle->vertices[1]);
     const __m128 e1 = _mm_sub_ps(triangle->vertices[2], triangle->vertices[0]);
-    frame->edges[0] = e0;
-    frame->edges[1] = e1;
-    frame->edges[2] = e2;
+    frame.edges[0] = e0;
+    frame.edges[1] = e1;
+    frame.edges[2] = e2;
     const __m128 normal = Cross(e0, e2);
-    frame->normal = normal;
+    frame.normal = normal;
 
     const __m128 lengthsSquared = Dot3x4(e0, e1, e2, normal);
     const __m128 inverse = InvSqrt(lengthsSquared);
-    frame->lengths = _mm_mul_ps(inverse, lengthsSquared);
+    frame.lengths = _mm_mul_ps(inverse, lengthsSquared);
 
     const __m128 n0 = _mm_mul_ps(_mm_shuffle_ps(inverse, inverse, _MM_SHUFFLE(0, 0, 0, 0)), e0);
     const __m128 n1 = _mm_mul_ps(_mm_shuffle_ps(inverse, inverse, _MM_SHUFFLE(1, 1, 1, 1)), e1);
     const __m128 n2 = _mm_mul_ps(_mm_shuffle_ps(inverse, inverse, _MM_SHUFFLE(2, 2, 2, 2)), e2);
     const __m128 nn = _mm_mul_ps(_mm_shuffle_ps(inverse, inverse, _MM_SHUFFLE(3, 3, 3, 3)), normal);
-    frame->edges[0] = n0;
-    frame->edges[1] = n1;
-    frame->edges[2] = n2;
-    frame->normal = nn;
+    frame.edges[0] = n0;
+    frame.edges[1] = n1;
+    frame.edges[2] = n2;
+    frame.normal = nn;
 
-    frame->perpendiculars[0] = Cross(n0, nn);
-    frame->perpendiculars[1] = Cross(nn, n1);
-    frame->perpendiculars[2] = Cross(n2, nn);
+    frame.perpendiculars[0] = Cross(n0, nn);
+    frame.perpendiculars[1] = Cross(nn, n1);
+    frame.perpendiculars[2] = Cross(n2, nn);
 }
 }   // namespace ns_setupCacheInternal
 

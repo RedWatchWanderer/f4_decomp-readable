@@ -5253,7 +5253,7 @@ extern char GameScript_WaitFor3DFunctor_vftable;
 
 void TESObjectREFR_GetHandle(void* arg2, void* field, void* arg3);
 
-WaitFor3DFunctor* GameScript_WaitFor3DFunctor_ctor(WaitFor3DFunctor* self, void* arRef, RefCounted* apVM, int value)
+WaitFor3DFunctor* GameScript_WaitFor3DFunctor_ctor(WaitFor3DFunctor* self, void* arRef, RefCounted* apVM, unsigned int value)
 {
     long* refSlot = &self->refCount;
     *refSlot = 0;

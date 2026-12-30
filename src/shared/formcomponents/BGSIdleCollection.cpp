@@ -267,10 +267,10 @@ struct BGSIdleCollection {
     TESIdleForm** pIdleArray;
     float fTimerCheckForIdle;
     char pad1c[4];
-    unsigned int GetIdlesForActor(void* apActor, TESObjectREFR* apTargetRef, ScrapArray* apOutIdleArray);
+    unsigned int GetIdlesForActor(Actor* apActor, TESObjectREFR* apTargetRef, ScrapArray* apOutIdleArray);
 };
 
-unsigned int BGSIdleCollection::GetIdlesForActor(void* apActor,
+unsigned int BGSIdleCollection::GetIdlesForActor(Actor* apActor,
     TESObjectREFR* apTargetRef, ScrapArray* apOutIdleArray)
 {
     unsigned int count = 0;

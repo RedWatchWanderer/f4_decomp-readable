@@ -159,7 +159,7 @@ extern "C" __declspec(dllimport) int __stdcall bind(uintptr_t socket, const sock
 struct BSSocketServer {
     enum { Passive = 1, FamilyInet6 = 23, SocketStream = 1, ProtocolTcp = 6 };
 
-    void BSSocketServer_Bind(int port);
+    void BSSocketServer_Bind(unsigned int port);
 
     uint64_t unk00;
     uint64_t Socket;
@@ -168,7 +168,7 @@ struct BSSocketServer {
 
 // Binds the socket to a port on every local address: looks up the passive TCP address for the port over IPv6
 // and binds to the first answer.
-void BSSocketServer::BSSocketServer_Bind(int port)
+void BSSocketServer::BSSocketServer_Bind(unsigned int port)
 {
     addrinfoW hints;
     memset(&hints, 0, sizeof(hints));

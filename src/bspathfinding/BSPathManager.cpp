@@ -500,13 +500,13 @@ struct BSPathManager;
 struct BSPathManager
 {
 	unsigned __int64 pImpl;
-    void GetRayCastPathToNavMesh(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5);
+    void GetRayCastPathToNavMesh(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, bool auiArg5);
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
 void PathManagerImpl_GetRayCastPathToNavmesh(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
 
-void BSPathManager::GetRayCastPathToNavMesh(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned char auiArg5)
+void BSPathManager::GetRayCastPathToNavMesh(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, bool auiArg5)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x4a;

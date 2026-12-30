@@ -566,6 +566,7 @@ static_assert(sizeof(hknpShapeTagPathEntry)==0x20, "tag stride");
 
 // @f4 0x14165a6c0
 namespace ns_hknpCompoundShape_getMutationSignals {
+class hknpShapeSignals;
 struct hknpCompoundShape;
 
 struct hknpCompoundShape

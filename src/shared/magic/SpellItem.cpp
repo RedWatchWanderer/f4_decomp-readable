@@ -200,9 +200,10 @@ void* SpellItem_InitializeData(SpellItem* self)
 
 // @f4 0x14007d5b0
 namespace ns_SpellItem_ClearData {
+class SpellItem;
 extern "C" void MagicItem_RemoveAllEffects(void* self);
 // src: PC_PDB_2019 0x14007d5b0
-void SpellItem_ClearData(void* self) { MagicItem_RemoveAllEffects(self); }
+void SpellItem_ClearData(SpellItem* self) { MagicItem_RemoveAllEffects(self); }
 }   // namespace ns_SpellItem_ClearData
 
 // @f4 0x14007d5c0
@@ -265,13 +266,14 @@ void SpellItem::InitItemImpl()
 
 // @f4 0x14007d680
 namespace ns_SpellItem_GetMenuDisplayObject {
+class TESBoundObject;
 class TESFileArray;
 struct SpellItem {
     uint64_t unk00;
     TESFileArray* SourceFiles;
 };
 
-void* SpellItem_GetMenuDisplayObject(SpellItem* self) {
+void* SpellItem_GetMenuDisplayObject(const SpellItem* self) {
     return self->SourceFiles;
 }
 }   // namespace ns_SpellItem_GetMenuDisplayObject
@@ -1483,10 +1485,11 @@ bool SpellItem_IsTwoHanded(char* self)
 
 // @f4 0x14007db30
 namespace ns_SpellItem_InitFromChunk {
+class SpellItem;
 extern "C" void TESFile_GetChunkDataStructStream_SpellItem_Data(void* a, void* b);
 struct TESFile { char pad[0x108]; };
 
-void SpellItem_InitFromChunk(void* a, TESFile* b)
+void SpellItem_InitFromChunk(SpellItem* a, TESFile* b)
 {
     TESFile_GetChunkDataStructStream_SpellItem_Data(b, (char*)a + 0x108);
 }
@@ -2203,7 +2206,7 @@ struct SpellItem {
     unsigned int data_eCastingType;
 };
 
-unsigned int SpellItem_GetCastingType(SpellItem* self)
+unsigned int SpellItem_GetCastingType(const SpellItem* self)
 {
     return self->data_eCastingType;
 }
@@ -2323,6 +2326,7 @@ void Data::Initialize()
 
 // @f4 0x14007e890
 namespace ns_SpellItem_Data_QCastingPerk {
+class BGSPerk;
 struct Data {
     uint64_t unk00;
     uint64_t unk08;
@@ -2429,16 +2433,17 @@ int32_t BGSEquipSlot::QUseAllParents() const
 
 // @f4 0x14007e8f0
 namespace ns_SpellItem_Data_SetCastingPerk {
+class BGSPerk;
 struct Data {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
     void* pCastingPerk;
-    void SetCastingPerk(void* value);
+    void SetCastingPerk(BGSPerk* value);
 };
 
-void Data::SetCastingPerk(void* value) {
+void Data::SetCastingPerk(BGSPerk* value) {
     pCastingPerk = value;
 }
 }   // namespace ns_SpellItem_Data_SetCastingPerk

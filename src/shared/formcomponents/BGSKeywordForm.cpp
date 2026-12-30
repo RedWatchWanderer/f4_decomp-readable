@@ -331,6 +331,7 @@ void BGSKeywordForm::BGSKeywordForm_ClearAllKeywords()
 
 // @f4 0x140141840
 namespace ns_BGSKeywordForm_RemoveKeyword {
+class BGSKeyword;
 extern "C" uint32_t KeywordIndex(void* self, void* item);
 
 struct BGSKeywordForm {
@@ -341,7 +342,7 @@ struct BGSKeywordForm {
     uint32_t pad1c;
 };
 
-extern "C" void BGSKeywordForm_RemoveKeyword(BGSKeywordForm* self, void* item)
+extern "C" void BGSKeywordForm_RemoveKeyword(BGSKeywordForm* self, BGSKeyword* item)
 {
     if (item == nullptr) {
         return;
@@ -359,6 +360,7 @@ extern "C" void BGSKeywordForm_RemoveKeyword(BGSKeywordForm* self, void* item)
 
 // @f4 0x140141880
 namespace ns_BGSKeywordForm_ModKeywords {
+class TBO_InstanceData;
 struct TESBoundObject; // src: PDB 1.10.155
 
 
@@ -411,22 +413,22 @@ void BGSKeywordForm_AddKeyword(BGSKeywordForm *form, BGSKeyword *keyword);
 void BGSKeywordForm_RemoveKeyword(BGSKeywordForm *form, BGSKeyword *keyword);
 
 // Adds or removes a keyword on the form's instance data. // src: PDB 1.10.155 (BGSKeywordForm::ModKeywords)
-void BGSKeywordForm_ModKeywords(TBO_InstanceData *arData, const Mod *arMod, const TESBoundObject *apObj, __int64 acRank)
+void BGSKeywordForm_ModKeywords(TBO_InstanceData& arData, const Mod *arMod, const TESBoundObject *apObj, __int64 acRank)
 {
   BGSKeyword *pform = arMod->Data.pform;
   if (pform == nullptr || pform->cFormType != 4)
     return;
 
-  void **getVtable = *(void ***)arData;
-  BGSKeywordForm *keywords = ((GetKeywordDataFn)getVtable[1])(arData, arMod, apObj, acRank);
+  void **getVtable = *(void ***)&arData;
+  BGSKeywordForm *keywords = ((GetKeywordDataFn)getVtable[1])(&arData, arMod, apObj, acRank);
   if (keywords == nullptr)
   {
     if (arMod->eOp == 1)
       return;
-    void **createVtable = *(void ***)arData;
-    ((InstanceFn)createVtable[3])(arData);
-    void **getVtable2 = *(void ***)arData;
-    keywords = ((GetKeywordData1Fn)getVtable2[1])(arData);
+    void **createVtable = *(void ***)&arData;
+    ((InstanceFn)createVtable[3])(&arData);
+    void **getVtable2 = *(void ***)&arData;
+    keywords = ((GetKeywordData1Fn)getVtable2[1])(&arData);
 
     TESForm *source = BGSKeywordForm_GetFormAsKeywordFormConst(apObj);
     if (source != nullptr)
@@ -473,8 +475,8 @@ void BGSKeywordForm_ModKeywords(TBO_InstanceData *arData, const Mod *arMod, cons
 
   if (keywords->uiNumKeywords == 0)
   {
-    void **deleteVtable = *(void ***)arData;
-    ((InstanceFn)deleteVtable[2])(arData);
+    void **deleteVtable = *(void ***)&arData;
+    ((InstanceFn)deleteVtable[2])(&arData);
   }
 }
 }   // namespace ns_BGSKeywordForm_ModKeywords

@@ -74,7 +74,7 @@ struct ContextSave_NiPSysGravityModifier_CreateClone
 	uint32_t old;
 };
 
-NiObject* NiPSysGravityModifier_CreateClone(NiPSysGravityModifier* self, NiCloningProcess* cloning)
+NiObject* NiPSysGravityModifier_CreateClone(NiPSysGravityModifier* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysGravityModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -85,7 +85,7 @@ NiObject* NiPSysGravityModifier_CreateClone(NiPSysGravityModifier* self, NiCloni
 		clone = NiPSysGravityModifier_ctor(memory);
 	else
 		clone = 0;
-	NiPSysModifier_CopyMembers(self, clone, cloning);
+	NiPSysModifier_CopyMembers(self, clone, &cloning);
 	clone->gravityAxis = self->gravityAxis;
 	clone->decay = self->decay;
 	clone->strength = self->strength;
@@ -197,19 +197,19 @@ struct NiPSysGravityModifier
 
 void NiPSysModifier_LoadBinary(NiPSysGravityModifier* self, NiStream* stream);
 
-void NiPSysGravityModifier_LoadBinary(NiPSysGravityModifier* self, NiStream* stream)
+void NiPSysGravityModifier_LoadBinary(NiPSysGravityModifier* self, NiStream& stream)
 {
-	NiPSysModifier_LoadBinary(self, stream);
-	NiStream_ReadLinkID(stream);
-	NiPoint3_LoadBinary(&self->gravityAxis, stream);
-	StreamRead(stream, &self->decay, 4);
-	StreamRead(stream, &self->strength, 4);
-	StreamRead(stream, &self->forceType, 4);
-	if (stream->fileVersion >= 0x0A00010E) {
-		StreamRead(stream, &self->turbulence, 4);
-		StreamRead(stream, &self->turbulenceScale, 4);
+	NiPSysModifier_LoadBinary(self, &stream);
+	NiStream_ReadLinkID(&stream);
+	NiPoint3_LoadBinary(&self->gravityAxis, &stream);
+	StreamRead(&stream, &self->decay, 4);
+	StreamRead(&stream, &self->strength, 4);
+	StreamRead(&stream, &self->forceType, 4);
+	if (stream.fileVersion >= 0x0A00010E) {
+		StreamRead(&stream, &self->turbulence, 4);
+		StreamRead(&stream, &self->turbulenceScale, 4);
 	}
-	StreamRead(stream, &self->worldAligned, 1);
+	StreamRead(&stream, &self->worldAligned, 1);
 }
 }   // namespace ns_NiPSysGravityModifier_LoadBinary
 
@@ -482,15 +482,15 @@ struct NiPSysGravityModifier {
     NiObject* fieldObj; // +0x30
 };
 
-void NiPSysGravityModifier_ProcessClone(NiPSysGravityModifier* self, NiCloningProcess* cloning)
+void NiPSysGravityModifier_ProcessClone(NiPSysGravityModifier* self, NiCloningProcess& cloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, &cloning);
     NiObject* clone = 0;
-    cloning->cloneMap.Lookup((NiObject*)self, clone);
+    cloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysGravityModifier* dest = (NiPSysGravityModifier*)clone;
     if (self->fieldObj) {
         NiObject* fieldClone;
-        bool cloned = cloning->cloneMap.Lookup(self->fieldObj, fieldClone);
+        bool cloned = cloning.cloneMap.Lookup(self->fieldObj, fieldClone);
         dest->fieldObj = cloned ? fieldClone : self->fieldObj;
     }
 }

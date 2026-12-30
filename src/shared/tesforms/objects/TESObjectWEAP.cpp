@@ -948,6 +948,7 @@ void InstanceData::TESObjectWEAP_InstanceData_DeleteKeywordData()
 
 // @f4 0x1403493b0
 namespace ns_TESObjectWEAP_InstanceData_GetBlockBashData {
+class BGSBlockBashData;
 struct InstanceData {
     uint64_t unk00;
     uint64_t unk08;
@@ -1296,6 +1297,7 @@ float TESObjectWEAP_InstanceData_GetColorRemappingIndex(const void* self)
 
 // @f4 0x140349710
 namespace ns_TESObjectWEAP_InstanceData_PostApplyMods {
+class TESBoundObject;
 // src: PC_PDB_2019 0x140349710
 void WeaponUtils_FillInstanceAnimationTimes(void* obj, void* data);
 struct Globals { uint8_t pad[0x10]; volatile uint32_t flags; };
@@ -1311,6 +1313,7 @@ void InstanceData::PostApplyMods(const void* apObj)
 
 // @f4 0x140349740
 namespace ns_TESObjectWEAP_InstanceData_PostAttach3D {
+class TESObjectREFR;
 inline long AtomicDecrement(volatile long* v)
 {
     long count = _InterlockedDecrement(v);
@@ -1364,7 +1367,7 @@ void TBO_InstanceData_PostAttach3D(void* self);
 void BSVisit_TraverseScenegraphNodes_lambda_addf6805(void* node, Visitor* v);
 void BSGraphics_Utility_CombineIntoCombinedTriShapes(NiNode* ref, bool a, int b, int c);
 
-void TESObjectWEAP_InstanceData_PostAttach3D(void* self, NiAVObject* obj, void* unused)
+void TESObjectWEAP_InstanceData_PostAttach3D(void* self, NiAVObject* obj, TESObjectREFR* unused)
 {
 	TBO_InstanceData_PostAttach3D(self);
 	if (obj)
@@ -3025,10 +3028,10 @@ struct TESObjectWEAP
 {
     uint8_t unk00[0x2d0];
     BGSModelMaterialSwap* p1stPersonModel;
-    void Set1stPersonModel(void* arg);
+    void Set1stPersonModel(BGSModelMaterialSwap* arg);
 };
 
-void TESObjectWEAP::Set1stPersonModel(void* arg)
+void TESObjectWEAP::Set1stPersonModel(BGSModelMaterialSwap* arg)
 {
     if (arg != 0 && BSFixedString_QLength((uint8_t*)arg + 8) != 0)
     {
@@ -3055,6 +3058,7 @@ void TESObjectWEAP::Set1stPersonModel(void* arg)
 
 // @f4 0x14034cc80
 namespace ns_TESObjectWEAP_GetDecalTextureSet {
+class TESObjectWEAP;
 extern "C" void* BGSImpactDataSet_GetImpactData_uint(void* self);
 
 extern "C" void* TESObjectWEAP_GetDecalTextureSet(void* self, void* unused_rdx, void* r8)
@@ -3470,7 +3474,7 @@ struct InstanceData {
     volatile unsigned int flags;
 };
 
-int TESObjectWEAP_GetWeaponAttackType(TESObjectWEAP* self, InstanceData* other)
+int TESObjectWEAP_GetWeaponAttackType(const TESObjectWEAP* self, InstanceData* other)
 {
     uint8_t state = self->WeaponData_eType;
     if (state < 10 || state > 11)
@@ -4216,7 +4220,7 @@ extern "C" {
     extern uint32_t weaponToBipedObject[];
 }
 
-extern "C" uint32_t TESObjectWEAP_GetFilledSlotsImpl(TESObjectWEAP* self)
+extern "C" uint32_t TESObjectWEAP_GetFilledSlotsImpl(const TESObjectWEAP* self)
 {
     int32_t type = (int32_t)self->WeaponData_eType;
 
@@ -4231,6 +4235,7 @@ extern "C" uint32_t TESObjectWEAP_GetFilledSlotsImpl(TESObjectWEAP* self)
 
 // @f4 0x14034de00
 namespace ns_TESObjectWEAP_GetDesirability {
+class TBO_InstanceData;
 // GetDesirability: TESObjectWEAP, virtual function slot 73. Builds the weapon instance for
 // a_extra and evaluates the value for a_actor from the instance data, falling back to the
 // base weapon data when the instance has none.
@@ -4274,13 +4279,13 @@ class TESObjectWEAP
 public:
     virtual void Unk_00();
 
-    float GetDesirability(void* a_extra, Actor* a_actor);
+    float GetDesirability(TBO_InstanceData* a_extra, Actor* a_actor);
 
     unsigned char pad008[0x1f8];
     TESAmmo* weaponData;
 };
 
-float TESObjectWEAP::GetDesirability(void* a_extra, Actor* a_actor)
+float TESObjectWEAP::GetDesirability(TBO_InstanceData* a_extra, Actor* a_actor)
 {
     WeaponInstance instance = BGSObjectInstance_ctor_TESForm(this, a_extra);
     void* data = instance.data ? instance.data->weaponData : weaponData;
@@ -9190,6 +9195,7 @@ bool GetWeaponAttackDamageProperty(const TBO_InstanceData* data, BGSModPropertyV
 
 // @f4 0x140350520
 namespace ns_WeaponProperties_ModuiValue {
+class TESBoundObject;
 extern "C" uint32_t BGSMod_Property_Mod_StepValue_int(void* a, uint32_t b, uint32_t c, uint8_t d);
 
 struct InstanceData {
@@ -12431,6 +12437,7 @@ bool GetWeaponAccuracyBonusProperty(const TBO_InstanceData* data, BGSModProperty
 
 // @f4 0x1403522f0
 namespace ns_WeaponProperties_ModfAttackSeconds {
+class TESBoundObject;
 extern "C" float BGSMod_Property_Mod_StepValue_float(void* a, float b, float c, uint8_t d);
 
 struct InstanceData {

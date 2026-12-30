@@ -681,13 +681,13 @@ struct HUDNotificationsModel {
     char unk000[0x230];
     char key[0x10];   // 230
     bool CurrentSyncedXP_hasValue;      // 240
-    bool CanDisplayXPChange(const ExperienceModelData* value);
+    bool CanDisplayXPChange(const ExperienceModelData& value);
 };
 
 // src: reasoned name. True when the value is not required, or the matcher has a key equal to it.
-bool HUDNotificationsModel::CanDisplayXPChange(const ExperienceModelData* value)
+bool HUDNotificationsModel::CanDisplayXPChange(const ExperienceModelData& value)
 {
-    return !value->ChangeData_SyncedXP || (CurrentSyncedXP_hasValue && XPChangeData_operator_eq(key, value));
+    return !value.ChangeData_SyncedXP || (CurrentSyncedXP_hasValue && XPChangeData_operator_eq(key, &value));
 }
 }   // namespace ns_HUDNotificationsModel_CanDisplayXPChange
 
@@ -5895,12 +5895,12 @@ struct HUDNotificationEvent
 void BSFixedString_ctor_2(Entry*,Key*);
 void BSFixedStringCS_ctor_2(uint64_t* dest, uint64_t* src);
 
-HUDNotificationEvent* HUDNotificationEvent_ctor_HUDNotificationsModel(HUDNotificationEvent* dest, const HUDNotificationEvent* src)
+HUDNotificationEvent* HUDNotificationEvent_ctor_HUDNotificationsModel(HUDNotificationEvent* dest, const HUDNotificationEvent& src)
 {
     uint8_t* out = (uint8_t*)dest;
-    const uint8_t* in = (const uint8_t*)src;
+    const uint8_t* in = (const uint8_t*)&src;
 
-    BSFixedString_ctor_2((Entry*)&dest->name, (Key*)&src->name);
+    BSFixedString_ctor_2((Entry*)&dest->name, (Key*)&src.name);
 
     uint64_t* dstTail = (uint64_t*)(out + 8);
     uint64_t* srcTail = (uint64_t*)(in + 8);

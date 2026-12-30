@@ -63,6 +63,7 @@ bool Hazard_lambda_4b841932_operator_call(void* context, ManagedObject* const& o
 
 // @f4 0x140fbaa60
 namespace ns_SpawnData_InheritAndScale {
+class MagicItem;
 struct Info {
     uint8_t unk00[0x14];
     uint32_t flags;
@@ -86,7 +87,7 @@ Info* BGSHazard_GetData(void* entry);
 int MagicItem_GetLongestDuration(void* arg);
 int MagicItem_GetLargestArea(void* arg);
 
-void SpawnData_InheritAndScale(SpawnData* self, void* arg, EffectSetting* mod, bool flag, float multiplier)
+void SpawnData_InheritAndScale(SpawnData* self, MagicItem* arg, EffectSetting* mod, bool flag, float multiplier)
 {
     if (self->pHazard != 0 && arg != 0)
     {
@@ -1815,11 +1816,12 @@ extern "C" void Hazard_DetachLight(Cls* self)
 
 // @f4 0x140fbc060
 namespace ns_Hazard_IsEditorCreated {
+class Hazard;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 bool TESDataHandler_IsFormIDCreated(void* registry, int index);
 
-bool Hazard_IsEditorCreated(void* object)
+bool Hazard_IsEditorCreated(Hazard* object)
 {
     return !TESDataHandler_IsFormIDCreated((void*)BSTSingletonSDMBase_pinstanceS_TESDataHandler, *(int *)&((fields::Hazard *)object)->iFormID);
 }

@@ -87,7 +87,7 @@ struct bhkThreadMemorySource {
     void* pAddressSpaceEnd;
 };
 
-extern "C" void bhkThreadMemorySource_blockFree(bhkThreadMemorySource* self, void* ptr, uint32_t index)
+extern "C" void bhkThreadMemorySource_blockFree(bhkThreadMemorySource* self, void* ptr, int index)
 {
     if (ptr >= self->pAllocBase && ptr < self->pAddressSpaceEnd) {
         bhkThreadMemorySource_BaseFree(self, ptr, static_cast<int64_t>(static_cast<int32_t>(index)));
@@ -115,7 +115,7 @@ struct bhkThreadMemorySource {
     void* pAddressSpaceEnd;
 };
 
-extern "C" void bhkThreadMemorySource_bufFree(bhkThreadMemorySource* self, void* ptr, uint32_t index)
+extern "C" void bhkThreadMemorySource_bufFree(bhkThreadMemorySource* self, void* ptr, int index)
 {
     if (ptr >= self->pAllocBase && ptr < self->pAddressSpaceEnd) {
         bhkThreadMemorySource_BaseFree(self, ptr, static_cast<int64_t>(static_cast<int32_t>(index)));
@@ -144,11 +144,11 @@ struct bhkThreadMemorySource {
     void* pAddressSpaceEnd;
 };
 
-extern "C" void* bhkThreadMemorySource_bufRealloc(bhkThreadMemorySource* self, void* dst, int32_t size, int32_t* srcLen)
+extern "C" void* bhkThreadMemorySource_bufRealloc(bhkThreadMemorySource* self, void* dst, int32_t size, int& srcLen)
 {
     void** vtbl = *reinterpret_cast<void***>(self);
-    void* buf = reinterpret_cast<void*(*)(void*, int32_t*)>(vtbl[3])(self, srcLen);
-    int32_t n = *srcLen;
+    void* buf = reinterpret_cast<void*(*)(void*, int32_t*)>(vtbl[3])(self, &srcLen);
+    int32_t n = srcLen;
     if (size < n) {
         n = size;
     }
@@ -193,7 +193,7 @@ public:
     virtual void blockAllocBatch();
     virtual void blockFreeBatch();
     virtual void getMemoryStatistics();
-    virtual uint32_t getAllocatedSize(void* ptr, uint32_t size);
+    virtual uint32_t getAllocatedSize(void* ptr, int size);
 
     char pad08[0x70];
     char* begin;    // 0x78
@@ -201,7 +201,7 @@ public:
     char* end;      // 0xa0
 };
 
-uint32_t bhkThreadMemorySource::getAllocatedSize(void* ptr, uint32_t size)
+uint32_t bhkThreadMemorySource::getAllocatedSize(void* ptr, int size)
 {
     if (ptr >= begin && (char*)ptr < end)
         return (size + 15) & ~15u;
@@ -1406,9 +1406,9 @@ struct CriticalSectionGuard {
     explicit CriticalSectionGuard(BSCriticalSection* p) : section(p) { EnterCriticalSection(&p->CriticalSection); }
 };
 
-HeapBlock* __fastcall bhkThreadMemorySource_BaseAllocate(bhkThreadMemorySource* thisPtr, unsigned __int64 ainBytes, int* arOutBytes) {
+HeapBlock* __fastcall bhkThreadMemorySource_BaseAllocate(bhkThreadMemorySource* thisPtr, unsigned __int64 ainBytes, int& arOutBytes) {
     CriticalSectionGuard guard(&thisPtr->Lock);
-    HeapBlock* result = bhkThreadMemorySource_BaseBlockAllocate(thisPtr, (ainBytes + 15) & 0xFFFFFFFFFFFFFFF0ULL, arOutBytes);
+    HeapBlock* result = bhkThreadMemorySource_BaseBlockAllocate(thisPtr, (ainBytes + 15) & 0xFFFFFFFFFFFFFFF0ULL, &arOutBytes);
     HeapBlock* v8 = result;
     if (guard.section != nullptr) {
         LeaveCriticalSection(&guard.section->CriticalSection);

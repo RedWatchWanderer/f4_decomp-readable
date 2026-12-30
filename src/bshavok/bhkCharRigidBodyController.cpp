@@ -45,7 +45,7 @@ struct bhkCharRigidBodyControllerCinfo {
 };
 
 // Initialises a bhkCharRigidBodyControllerCinfo.  src: RTTI
-extern "C" void* bhkCharRigidBodyControllerCinfo_ctor(void* self)
+extern "C" void* bhkCharRigidBodyControllerCinfo_ctor(bhkCharRigidBodyControllerCinfo* self)
 {
     __assume(self != nullptr);
     bhkCharRigidBodyControllerCinfo& obj = *static_cast<bhkCharRigidBodyControllerCinfo*>(self);
@@ -2364,20 +2364,20 @@ public:
     virtual void SetWorldImpl();
     virtual void GetWorldImpl();
     virtual void bhkCharRigidBodyController_GetLinearVelocityImpl_slot41(int* result);       // 0x208
-    void GetLinearVelocityImpl(hkVector4f* out);
+    void GetLinearVelocityImpl(hkVector4f& out);
 
     char pad08[0x460 - 8];
     char container[0x10];               // 0x460
 };
 
-void bhkCharRigidBodyController::GetLinearVelocityImpl(hkVector4f* out)
+void bhkCharRigidBodyController::GetLinearVelocityImpl(hkVector4f& out)
 {
     int value;
     bhkCharRigidBodyController_GetLinearVelocityImpl_slot41(&value);
     if (value != 0x7fffffff)
-        out->v = bhkCharacterRigidBody_GethkLinearVelocity(container)->v;
+        out.v = bhkCharacterRigidBody_GethkLinearVelocity(container)->v;
     else
-        out->v = g_vectorfConstants_2_m128_f32_0.v;
+        out.v = g_vectorfConstants_2_m128_f32_0.v;
 }
 }   // namespace ns_bhkCharRigidBodyController_GetLinearVelocityImpl
 
@@ -2988,7 +2988,7 @@ class bhkCharRigidBodyController;
 
 // src: RTTI (slot 70 of bhkCharRigidBodyController's vtable); the function's name is not known. Returns the flag byte at
 // +0xA8 of the controller's rigid body (+0x470), or 0 without one.
-uint8_t bhkCharRigidBodyController_HasPhysicsStepSubscriptionsImpl(bhkCharRigidBodyController* object)
+uint8_t bhkCharRigidBodyController_HasPhysicsStepSubscriptionsImpl(const bhkCharRigidBodyController* object)
 {
     const char* body = *reinterpret_cast<const char* const*>(reinterpret_cast<const char*>(object) + 0x470);
     if (body) {
@@ -4306,7 +4306,7 @@ extern uint8_t g_vectorfConstants_2_m128_f32_0[];
 void hknpThreadSafetyCheck_acquireReadAccess(void*);
 void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
-void* bhkCharacterRigidBody_GethkLinearVelocity(bhkCharacterRigidBody* apArg1)
+void* bhkCharacterRigidBody_GethkLinearVelocity(const bhkCharacterRigidBody* apArg1)
 {
     if ((&apArg1->m10)[0])
     {

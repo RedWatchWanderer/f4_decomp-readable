@@ -419,7 +419,7 @@ struct StateGuard {
     ~StateGuard() { etMemContextS = saved; }
 };
 
-void* BSGeometrySegmentData_CreateClone(void* self, void* arg)
+void* BSGeometrySegmentData_CreateClone(BSGeometrySegmentData* self, void* arg)
 {
     StateGuard guard;
 

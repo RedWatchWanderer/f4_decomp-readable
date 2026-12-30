@@ -53,7 +53,7 @@ extern __m128 g_vectorfConstants_31_m128_f32_0;
 extern unsigned char hkDisplayGeometry_vftable[];
 extern unsigned char hkDisplayCylinder_vftable[];
 
-hkDisplayCylinder* hkDisplayCylinder_ctor(hkDisplayCylinder* apThis, hkVector4f* top, Object3* bottom, float radius, int numSides, int numHeightSegments)
+hkDisplayCylinder* hkDisplayCylinder_ctor(hkDisplayCylinder* apThis, const hkVector4f& top, Object3* bottom, float radius, int numSides, int numHeightSegments)
 {
     apThis->m_memSizeAndRefCount = 0xffff0001;
     apThis->m_geometry = 0;
@@ -66,7 +66,7 @@ hkDisplayCylinder* hkDisplayCylinder_ctor(hkDisplayCylinder* apThis, hkVector4f*
     (&apThis->m0)[0] = hkDisplayCylinder_vftable;
     apThis->m_numSides = numSides;
     apThis->m_numHeightSegments = numHeightSegments;
-    apThis->m70 = (&top->m0)[0];
+    apThis->m70 = (&top.m0)[0];
     __m128 value2 = (&bottom->m0)[0];
     apThis->m_radius = radius;
     apThis->m80 = value2;

@@ -1035,7 +1035,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_BShkbHkxDB;
 
 void BSResource_EntryDB_BShkbHkxDB_DBTraits_FlushReleases_bool(void*, uint32_t);
 
-void BShkbHkxDB_PurgeCache(uint8_t value)
+void BShkbHkxDB_PurgeCache(bool value)
 {
     BSResource_EntryDB_BShkbHkxDB_DBTraits_FlushReleases_bool(BSTSingletonSDMBase_pinstanceS_BShkbHkxDB, value);
 }

@@ -30,7 +30,7 @@ struct Object
 	unsigned int u4c;
 };
 
-Object* hkClass_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned int auiArg3, void*, unsigned int auiArg5, unsigned __int64 auiArg6, unsigned int auiArg7, unsigned __int64 auiArg8, unsigned int auiArg9, unsigned __int64 auiArg10, unsigned __int64 auiArg11, unsigned int auiArg12, unsigned int auiArg13)
+Object* hkClass_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, int auiArg3, void*, int auiArg5, unsigned __int64 auiArg6, int auiArg7, unsigned __int64 auiArg8, int auiArg9, unsigned __int64 auiArg10, unsigned __int64 auiArg11, unsigned int auiArg12, unsigned int auiArg13)
 {
 	apThis->u0 = auiArg1;
 	apThis->u8 = auiArg2;
@@ -76,7 +76,7 @@ struct hkClass {
     hkClass* m_parent;
 };
 
-void* hkClass_getParent(hkClass* self) {
+const hkClass* hkClass_getParent(const hkClass* self) {
     return self->m_parent;
 }
 }   // namespace ns_hkClass_getParent
@@ -86,10 +86,10 @@ namespace ns_hkClass_getParent_2 {
 struct hkClass {
     uint64_t m_name;
     hkClass* m_parent;
-    void* getParent();
+    hkClass* getParent();
 };
 
-void* hkClass::getParent() {
+hkClass* hkClass::getParent() {
     return m_parent;
 }
 }   // namespace ns_hkClass_getParent_2
@@ -102,7 +102,7 @@ struct hkClass
     hkClass* m_parent;   // 0x08
 };
 
-int hkClass_getInheritanceDepth(hkClass* node)
+int hkClass_getInheritanceDepth(const hkClass* node)
 {
     int count = 0;
     while (node)
@@ -276,6 +276,7 @@ hkClassEnum* hkClass_getDeclaredEnum(const hkClass* table, int i)
 
 // @f4 0x1414ff690
 namespace ns_hkClass_getDeclaredEnumByName {
+class hkClass;
 extern "C" int hkClass_getNumDeclaredEnums(void* self);
 extern "C" void* hkClass_getDeclaredEnum(void* self, int index);
 extern "C" int hkString_strCmp(void* a, void* b);
@@ -358,6 +359,7 @@ void hkClass_getMember_2(void)
 
 // @f4 0x1414ff7a0
 namespace ns_hkClass_getMemberByName {
+class hkClass;
 extern "C" int hkClass_getNumMembers(void* self);
 extern "C" void* hkClass_getMember(void* self, int index);
 extern "C" int hkString_strCmp(void* a, void* b);
@@ -484,6 +486,7 @@ hkClassMember* hkClass_getDeclaredMember(const hkClass* table, int i)
 
 // @f4 0x1414ff970
 namespace ns_hkClass_getDeclaredMemberByName {
+class hkClass;
 extern "C" int hkClass_getNumDeclaredMembers(void* self);
 extern "C" void* hkClass_getDeclaredMember(void* self, int index);
 extern "C" int hkString_strCmp(void* a, void* b);
@@ -572,11 +575,11 @@ struct hkClass
 {
     uint8_t unk00[0x10];
     uint32_t m_objectSize; // 0x10
-    void setObjectSize(uint32_t value);
+    void setObjectSize(int value);
 };
 
 // Sets the 32-bit field at offset 0x10.
-void hkClass::setObjectSize(uint32_t value)
+void hkClass::setObjectSize(int value)
 {
     m_objectSize = value;
 }
@@ -609,6 +612,7 @@ extern "C" uint8_t* hkClass_hasVtable(Node* self, uint8_t* out)
 
 // @f4 0x1414ffaf0
 namespace ns_hkClass_hasDefault {
+class hkClass;
 struct Object;
 
 struct Object
@@ -1007,7 +1011,7 @@ struct State {
     uint32_t unk10;
 };
 
-extern "C" uint32_t hkClass_getSignature(hkClass* self, uint32_t flags)
+extern "C" uint32_t hkClass_getSignature(hkClass* self, int flags)
 {
     uint8_t recurse = static_cast<uint8_t>(~flags) & 1;
     State state;
@@ -1290,7 +1294,7 @@ struct hkCustomAttributes {
 
 int hkString_strCmp(uint64_t key, void* context);
 
-Entry* hkCustomAttributes_getAttribute(hkCustomAttributes* array, void* context)
+Entry* hkCustomAttributes_getAttribute(const hkCustomAttributes* array, void* context)
 {
     int index = 0;
     if (array->m_numAttributes > 0)
@@ -1310,6 +1314,7 @@ Entry* hkCustomAttributes_getAttribute(hkCustomAttributes* array, void* context)
 
 // @f4 0x141500680
 namespace ns_hkTypedUnion_setEnum {
+class hkClassEnum;
 // src: reasoned layout: a tagged value (kind 0x18 holds a 32-bit value)
 struct hkTypedUnion {
     unsigned int m_type;   // 00
@@ -1332,6 +1337,7 @@ void hkTypedUnion::setEnum(int value, void* extra)
 
 // @f4 0x141500690
 namespace ns_hkTypedUnion_setObject {
+class hkClass;
 // src: reasoned layout: a tagged value (kind 0x14 holds a 64-bit value)
 struct hkTypedUnion {
     unsigned int m_type;   // 00

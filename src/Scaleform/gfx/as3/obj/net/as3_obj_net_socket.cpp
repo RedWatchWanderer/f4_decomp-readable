@@ -22409,7 +22409,7 @@ void SharedObject::objectEncodingSet(const Value&, UInt32)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_objectEncodingSet {
 struct Record { unsigned char unknown[0x58]; unsigned value : 3; };
 
-void Scaleform_GFx_AS3_Instances_fl_net_Socket_objectEncodingSet(Record* self, void*, unsigned value)
+void Scaleform_GFx_AS3_Instances_fl_net_Socket_objectEncodingSet(Record* self, void*, unsigned long value)
 {
     self->value = value;
 }

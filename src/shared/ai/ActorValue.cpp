@@ -1492,10 +1492,11 @@ void ActorValue::ActorValue_FreeActorValues()
 
 // @f4 0x14069f010
 namespace ns_ActorValue_AddConditionActorValue {
+class ActorValueInfo;
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
 extern "C" void AddUnique_ActorValueInfo_BSTArrayHeapAllocator(void* self, void* out);
 
-extern "C" void ActorValue_AddConditionActorValue(void* self)
+extern "C" void ActorValue_AddConditionActorValue(ActorValueInfo* self)
 {
     if (self == nullptr)
         return;
@@ -2036,18 +2037,19 @@ bool ActorValueInfo::Load(TESFile* file)
 
 // @f4 0x14069fd40
 namespace ns_ActorValueInfo_CallModifiedCallback {
+class Actor;
 struct ActorValueInfo;
 typedef std::function<void(void*, ActorValueInfo&, float, float, void*)> Callback;
 
 struct ActorValueInfo {
-    void ActorValueInfo_CallModifiedCallback(void* a, float b, float c, void* d);
+    void ActorValueInfo_CallModifiedCallback(Actor* a, float b, float c, Actor* d);
 
     uint8_t unk00[0x48];
     Callback callback;
 };
 
 // Invokes the callback when set.
-void ActorValueInfo::ActorValueInfo_CallModifiedCallback(void* a, float b, float c, void* d) {
+void ActorValueInfo::ActorValueInfo_CallModifiedCallback(Actor* a, float b, float c, Actor* d) {
     if (callback) {
         callback(a, *this, b, c, d);
     }

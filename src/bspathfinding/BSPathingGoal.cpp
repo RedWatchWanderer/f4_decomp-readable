@@ -159,18 +159,18 @@ struct BSPathingGoal {
     float fZDelta;
     float fGoalRadius;
     float fNormalizedSpeedAtGoal;
-    void Read(BSPathingStreamRead* s);
+    void Read(BSPathingStreamRead& s);
 };
 
 void BSPathingLocation_Read(void* sub);
 
-void BSPathingGoal::Read(BSPathingStreamRead* s) {
+void BSPathingGoal::Read(BSPathingStreamRead& s) {
     BSPathingLocation_Read(sub);
-    s->Serialize(&fGoalRadius);
-    s->Serialize(&fZDelta);
-    s->Serialize(&TargetPoint_x);
-    s->Serialize(&TargetPoint_y);
-    s->Serialize(&TargetPoint_z);
-    s->Serialize(&fTargetAngleTolerance);
-    s->Serialize(&fNormalizedSpeedAtGoal);
+    s.Serialize(&fGoalRadius);
+    s.Serialize(&fZDelta);
+    s.Serialize(&TargetPoint_x);
+    s.Serialize(&TargetPoint_y);
+    s.Serialize(&TargetPoint_z);
+    s.Serialize(&fTargetAngleTolerance);
+    s.Serialize(&fNormalizedSpeedAtGoal);
 }

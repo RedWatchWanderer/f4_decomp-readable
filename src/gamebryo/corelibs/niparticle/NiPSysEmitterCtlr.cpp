@@ -743,7 +743,7 @@ static bool HasRTTI(NiInterpolator* object, NiInterpolator* target)
     return false;
 }
 
-bool NiPSysEmitterCtlr_InterpolatorIsCorrectType(void* unused, NiInterpolator* object, uint16_t kind)
+bool NiPSysEmitterCtlr_InterpolatorIsCorrectType(const NiPSysEmitterCtlr* unused, NiInterpolator* object, uint16_t kind)
 {
     if (kind == 0) {
         if (object == 0)
@@ -1627,6 +1627,7 @@ void Object::NiPointer_NiPSysEmitterCtlrData_Release(NiPSysEmitterCtlrData* a_ob
 
 // @f4 0x141c5ebf0
 namespace ns_NiBoolInterpolator_ReplaceKeys {
+class NiBoolKey;
 struct NiBoolInterpolator;
 struct Object2;
 struct NiBoolData;
@@ -1636,7 +1637,7 @@ struct NiBoolInterpolator
     uint8_t pad0[0x20];
     NiBoolData* m_spBoolData; // +0x20
     int m_uiLastIdx; // +0x28
-    void ReplaceKeys(void* apArg2, int apArg3, int apArg4);
+    void ReplaceKeys(NiBoolKey* apArg2, int apArg3, unsigned int apArg4);
 };
 
 struct Object2
@@ -1667,7 +1668,7 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiBoolData_ReplaceAnim(void*, void*, int, int);
 
-void NiBoolInterpolator::ReplaceKeys(void* apArg2, int apArg3, int apArg4)
+void NiBoolInterpolator::ReplaceKeys(NiBoolKey* apArg2, int apArg3, unsigned int apArg4)
 {
     if (apArg4 != 0)
     {
@@ -1725,6 +1726,7 @@ void NiBoolInterpolator::ReplaceKeys(void* apArg2, int apArg3, int apArg4)
 
 // @f4 0x141c5ed10
 namespace ns_NiFloatInterpolator_ReplaceKeys {
+class NiFloatKey;
 struct NiFloatInterpolator;
 struct Object2;
 struct NiFloatData;
@@ -1734,7 +1736,7 @@ struct NiFloatInterpolator
     uint8_t pad0[0x20];
     NiFloatData* m_spFloatData; // +0x20
     int m_uiLastIdx; // +0x28
-    void ReplaceKeys(void* apArg2, int apArg3, int apArg4);
+    void ReplaceKeys(NiFloatKey* apArg2, unsigned int apArg3, int apArg4);
 };
 
 struct Object2
@@ -1765,7 +1767,7 @@ void* MemoryManager_UpdateInitState(void*, void*, int, int);
 void* NiObject_ctor(Object2*);
 void* NiFloatData_ReplaceAnim(void*, void*, int, int);
 
-void NiFloatInterpolator::ReplaceKeys(void* apArg2, int apArg3, int apArg4)
+void NiFloatInterpolator::ReplaceKeys(NiFloatKey* apArg2, unsigned int apArg3, int apArg4)
 {
     if (apArg3 != 0)
     {

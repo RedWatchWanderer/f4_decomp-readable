@@ -2732,6 +2732,7 @@ void CombatBehaviorTreeFindValidLocation_Initialize(BehaviorTree* tree)
 
 // @f4 0x1411803c0
 namespace ns_CombatBehaviorTreeReturnToCombatArea_Initialize {
+class CombatBehaviorTreeReturnToCombatArea;
 struct CombatBehaviorTreeNodeObject {
     void* vtable;
 };
@@ -2764,7 +2765,7 @@ void* CombatBehaviorTree_AddNode(LocalArray* array, const char* name, CombatBeha
 void* CombatBehaviorTree_TreeBuilder_GetNode(void* element);
 void CombatBehaviorTree_CreateTree(void* target, void* element);
 
-void CombatBehaviorTreeReturnToCombatArea_Initialize(void* target)
+void CombatBehaviorTreeReturnToCombatArea_Initialize(CombatBehaviorTreeReturnToCombatArea* target)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -7553,9 +7554,9 @@ struct BGSWorldLocation;
 void CombatState_ModifyUnreachableTargetDistance(CombatState* state, Actor* target, const BGSWorldLocation* location,
                   float distance, bool add);
 
-void CombatState_SetUnreachableTarget(CombatState* state, Actor* target, const BGSWorldLocation* location, float distance)
+void CombatState_SetUnreachableTarget(CombatState* state, Actor* target, const BGSWorldLocation& location, float distance)
 {
-    CombatState_ModifyUnreachableTargetDistance(state, target, location, distance, false);
+    CombatState_ModifyUnreachableTargetDistance(state, target, &location, distance, false);
 }
 }   // namespace ns_CombatState_SetUnreachableTarget
 

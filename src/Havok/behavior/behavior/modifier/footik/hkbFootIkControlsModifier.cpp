@@ -15,6 +15,7 @@
 
 // @f4 0x141ed7a00
 namespace ns_hkbFootIkControlsModifier_activate {
+class hkbFootIkControlsModifier;
 struct Source
 {
     uint64_t unk00;
@@ -40,7 +41,7 @@ struct Result
 Result* hkbFootIkDriver_getInternalLegData(void* object);
 void hkbFootIkControlsModifierUtils_setLegOutputProperties(void* dest, void* data, uint32_t count);
 
-void hkbFootIkControlsModifier_activate(void* dest, Source** source)
+void hkbFootIkControlsModifier_activate(hkbFootIkControlsModifier* dest, Source** source)
 {
     void* object = (*source)->unk58;
     if (object)

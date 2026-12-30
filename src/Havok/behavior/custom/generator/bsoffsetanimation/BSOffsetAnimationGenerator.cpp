@@ -476,12 +476,12 @@ extern "C" hkbGeneratorSyncInfo* hkbGeneratorSyncInfo_ctor(void* mem);
 extern "C" void hkString_memCpy(hkbGeneratorSyncInfo* dst, void* src, uint32_t sz);
 extern "C" void hkbGenerator_updateSync(BSOffsetAnimationGenerator* self);
 
-void BSOffsetAnimationGenerator_updateSync(BSOffsetAnimationGenerator* self, hkbContext* arContext) {
+void BSOffsetAnimationGenerator_updateSync(BSOffsetAnimationGenerator* self, const hkbContext& arContext) {
     void* p90 = self->m_pDefaultGenerator;
     if (p90) {
-        void* key = arContext->m_rootBehavior;
+        void* key = arContext.m_rootBehavior;
         if (!key) {
-            key = arContext->m_character->m_behaviorGraph;
+            key = arContext.m_character->m_behaviorGraph;
         }
         void* src = hkbBehaviorGraph_getNodeClone(key, p90)->unk78;
         if (!self->m_syncInfo) {

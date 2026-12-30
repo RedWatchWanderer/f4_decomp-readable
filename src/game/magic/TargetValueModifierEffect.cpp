@@ -415,11 +415,12 @@ bool CheckedThing_Check(CheckedThing* self)
 
 // @f4 0x140c88290
 namespace ns_BanishEffect_Start {
+class BanishEffect;
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void* Actor_CheckSummonedActor(void* self, uint8_t flag);
 extern "C" void TargetValueModifierEffect_Start(void* self);
 
-extern "C" void BanishEffect_Start(void* self)
+extern "C" void BanishEffect_Start(BanishEffect* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     void* obj = *reinterpret_cast<void**>(p + 0x58);

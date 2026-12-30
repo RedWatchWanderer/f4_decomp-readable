@@ -312,7 +312,7 @@ struct TESModel
     }
 };
 
-void TESModel_GetDistantModelName(const TESModel* model, char* path)
+void TESModel_GetDistantModelName(TESModel* model, char* path)
 {
     const size_t pathCapacity = 260;
     strcpy_s(path, pathCapacity, model->ModelPath());

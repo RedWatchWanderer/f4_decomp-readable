@@ -6,7 +6,7 @@ const wchar_t* CreateUnicodeStringFromAscii(const char*);
 HMODULE __stdcall nvLoadSignedLibraryExW(const wchar_t*, uint32_t, int);
 extern "C" __declspec(dllimport) void* __stdcall LocalFree(void*);
 
-HMODULE nvLoadSignedLibraryExA(const char* name, uint32_t flags, int signatureFlags)
+HMODULE nvLoadSignedLibraryExA(const char* name, unsigned long flags, int signatureFlags)
 {
     HMODULE hResult = 0;
     const wchar_t* unicodeFileName = CreateUnicodeStringFromAscii(name);

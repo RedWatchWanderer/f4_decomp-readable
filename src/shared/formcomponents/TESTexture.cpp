@@ -354,6 +354,7 @@ uint64_t TESTexture_GetTextureNameLength_TESForm(uint64_t apObj)
 
 // @f4 0x140169670
 namespace ns_TESTexture_GetTextureName_TESForm {
+class TESObjectREFR;
 // Pooled engine string.
 struct BSFixedString {
     const char* BSFixedString_QString() const;
@@ -372,7 +373,7 @@ public:
 const char* TESBipedModelForm_GetIcon_TESForm(TESForm* form, void* owner);
 
 // Returns the form's texture path when it has a texture component, otherwise its model path or an empty string.
-const char* TESTexture_GetTextureName_TESForm(TESForm* form, void* owner)
+const char* TESTexture_GetTextureName_TESForm(TESForm* form, TESObjectREFR* owner)
 {
     TESTexture* texture = dynamic_cast<TESTexture*>(form);
     if (!texture) {

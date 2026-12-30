@@ -687,6 +687,7 @@ bool FindOverlappingEdgeRange(const EdgeMesh* mesh, uint16_t edge, const NavPoin
 
 // @f4 0x1424fa9e0
 namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge {
+class BSNavmesh;
 void* BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(void* object, uint16_t from, uint16_t to, void* first, void* second);
 
 // Calls BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2 with the same 16-bit id as both its start and end ids.

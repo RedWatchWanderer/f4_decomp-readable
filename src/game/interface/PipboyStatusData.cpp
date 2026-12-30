@@ -2440,6 +2440,7 @@ void PipboyStatusData::UpdateInVatsPlayback()
 
 // @f4 0x140c45e40
 namespace ns_PipboyStatusData_IsObjectPipboy {
+class PipboyStatusData;
 struct Player;
 
 struct VirtualThing {
@@ -2472,7 +2473,7 @@ extern GlobalThing* PipboyDusty_pForm;
 
 uint32_t TESObjectREFR_GetPipboyObject(void* arg);
 
-uint8_t PipboyStatusData_IsObjectPipboy(void* arg, Object* object)
+uint8_t PipboyStatusData_IsObjectPipboy(const PipboyStatusData* arg, Object* object)
 {
     uint32_t kind = TESObjectREFR_GetPipboyObject(pPlayer_2);
 
@@ -2487,6 +2488,7 @@ uint8_t PipboyStatusData_IsObjectPipboy(void* arg, Object* object)
 
 // @f4 0x140c45ea0
 namespace ns_PipboyStatusData_IsObjectPipboy_BIPED_OBJECT {
+class PipboyStatusData;
 struct VirtualInterface
 {
     virtual void unknown000();
@@ -2517,7 +2519,7 @@ struct GlobalData
 
 extern GlobalData* PipboyDusty_pForm;
 
-uint8_t PipboyStatusData_IsObjectPipboy_BIPED_OBJECT(void* context, Object* object, int value)
+uint8_t PipboyStatusData_IsObjectPipboy_BIPED_OBJECT(const PipboyStatusData* context, Object* object, int value)
 {
     if (object->unknown01a != 0x1d)
         return false;

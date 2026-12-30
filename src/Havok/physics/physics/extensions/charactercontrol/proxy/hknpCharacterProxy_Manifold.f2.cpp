@@ -1,6 +1,7 @@
 // Functions of Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy_Manifold in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 
+class hknpCharacterProxyInternals;
 // @f4 0x141a8b890
 struct Contact {
     uint8_t unk00[0x40];

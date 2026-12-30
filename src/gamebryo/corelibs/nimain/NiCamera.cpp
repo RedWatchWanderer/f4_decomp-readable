@@ -53,14 +53,14 @@ struct NiCamera  // src: PDB 1.10.155
     float m_fMaxFarNearRatio;
     NiRectF m_kPort;
     float m_fLODAdjust;
-    void CopyMembers(NiCamera* pkDest, NiCloningProcess* kCloning);
+    void CopyMembers(NiCamera* pkDest, NiCloningProcess& kCloning);
 };
 
 void NiAVObject_CopyMembers(NiCamera* this_, NiCamera* pkDest, NiCloningProcess* kCloning);
 
-void NiCamera::CopyMembers(NiCamera* pkDest, NiCloningProcess* kCloning)
+void NiCamera::CopyMembers(NiCamera* pkDest, NiCloningProcess& kCloning)
 {
-    NiAVObject_CopyMembers(this, pkDest, kCloning);
+    NiAVObject_CopyMembers(this, pkDest, &kCloning);
     memcpy_s(pkDest->m_aafWorldToCam, 0x40, m_aafWorldToCam, 0x40);
     pkDest->m_kWorld.m_Translate = m_kWorld.m_Translate;
     pkDest->m_kViewFrustum = m_kViewFrustum;
@@ -197,6 +197,7 @@ void NiCamera_LoadBinary(int64_t self,int64_t kStream)
 
 // @f4 0x141babf50
 namespace ns_NiCamera_LinkObject {
+class NiCamera;
 struct Object;
 
 struct Object
@@ -211,7 +212,7 @@ void NiAVObject_LinkObject(void*, void*);
 Object* NiStream_GetObjectFromLinkID(void*);
 int NiStream_GetNumberOfLinkIDs(void*);
 
-void NiCamera_LinkObject(void* apArg1, void* apArg2)
+void NiCamera_LinkObject(NiCamera* apArg1, void* apArg2)
 {
     NiAVObject_LinkObject(apArg1, apArg2);
     Object* result2 = NiStream_GetObjectFromLinkID(apArg2);
@@ -504,10 +505,10 @@ struct NiCamera
 	float m_kViewFrustum_m_fRight;
 	float m_kViewFrustum_m_fTop;
 	float m_kViewFrustum_m_fBottom;
-    void AdjustAspectRatio(float afArg1, unsigned char auiArg2);
+    void AdjustAspectRatio(float afArg1, bool auiArg2);
 };
 
-void NiCamera::AdjustAspectRatio(float afArg1, unsigned char auiArg2)
+void NiCamera::AdjustAspectRatio(float afArg1, bool auiArg2)
 {
 	if ((unsigned char)auiArg2)
 	{

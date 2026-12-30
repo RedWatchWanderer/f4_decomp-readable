@@ -7,6 +7,7 @@
 
 // @f4 0x141901b30
 namespace ns_hknpConvexConvexShapeBaseInterface_unpackCacheImpl {
+class hkcdVertex;
 // src: PDB 1.10.155
 // Unpack a packed collision cache for two shape interfaces.
 
@@ -37,9 +38,9 @@ void hknpConvexConvexShapeBaseInterface_unpackCacheImpl(void*,
                    hknpShape* shapeA,
                    hknpShape* shapeB,
                    int* flagsA,
-                   void* extraA,
+                   hkcdVertex* extraA,
                    int* flagsB,
-                   void* extraB)
+                   hkcdVertex* extraB)
 {
     *flagsA = cache->flags >> 6;
     *flagsB = cache->flags & 3;

@@ -14931,7 +14931,7 @@ struct HksObject {
 void* hkbInternal_hks_StructInst_ensureBackTableForArrayInsert(void* object, void* first, uint32_t zero1, uint32_t zero2, uint32_t value);
 void* hkbInternal_hks_HashTable_insertInteger(void* result, void* first, uint32_t value, void* fourth);
 
-void* hkbInternal_hks_obj_rawseti(void* first, HksObject* arg, uint32_t value, void* fourth)
+void* hkbInternal_hks_obj_rawseti(void* first, HksObject* arg, int value, void* fourth)
 {
     if ((arg->type & 0xf) == 5)
         return hkbInternal_hks_HashTable_insertInteger(arg->object, first, value, fourth);
@@ -16206,7 +16206,7 @@ struct BytecodeWriter
     void hkbInternal_hks_BytecodeWriter_dumpString(uint32_t flags);
 };
 
-void hkbInternal_hks_StructProto_dumpPrototypes(lua_State* context, HashTable* source, BytecodeWriter* target, uint32_t enabled)
+void hkbInternal_hks_StructProto_dumpPrototypes(lua_State* context, HashTable* source, BytecodeWriter* target, int enabled)
 {
     target->hkbInternal_hks_BytecodeWriter_dumpInt(1);
 
@@ -18006,7 +18006,7 @@ struct luaL_Buffer {
 
 void hkbInternal_hksi_bufferToStack();
 
-void hkbInternal_hksi_luaL_addchar(luaL_Buffer* writer, uint8_t value)
+void hkbInternal_hksi_luaL_addchar(luaL_Buffer* writer, char value)
 {
     if ((uint64_t)((uint8_t*)writer - writer->cursor + 0x218) < 1)
         hkbInternal_hksi_bufferToStack();
@@ -21073,7 +21073,7 @@ void hkbInternal_hks_BreakpointList_DeleteAll(int64_t self)
 namespace ns_hkbInternal_hks_BreakpointList_Find {
 extern uint64_t hkbInternal_hks_Breakpoint_SameFileAs(uint64_t, uint64_t);
 
-int64_t hkbInternal_hks_BreakpointList_Find(int64_t self,uint64_t file,uint32_t line)
+int64_t hkbInternal_hks_BreakpointList_Find(int64_t self,uint64_t file,int line)
 {
   int64_t value1;
   char value2;
@@ -21107,7 +21107,7 @@ struct BreakpointList
     uint8_t pad0[0x400];
     Debugger* m_parent;
     void* m_first;
-    int ValidateContainedBreakpoints(unsigned char apArg2, void* apArg3);
+    int ValidateContainedBreakpoints(bool apArg2, void* apArg3);
 };
 
 struct Object2
@@ -21141,7 +21141,7 @@ struct Debugger
 
 extern "C" int hkbInternal_hks_Breakpoint_containedInMethod(void*, void*);
 
-int BreakpointList::ValidateContainedBreakpoints(unsigned char apArg2, void* apArg3)
+int BreakpointList::ValidateContainedBreakpoints(bool apArg2, void* apArg3)
 {
     int value6 = 0;
     unsigned char value2 = apArg2;

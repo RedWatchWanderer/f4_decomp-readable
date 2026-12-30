@@ -260,6 +260,7 @@ void DebugText_PrintX_DEBUGTEXT_LOCATION(DebugText_PrintX_DEBUGTEXT_LOCATION_obj
 
 // @f4 0x14211ad10
 namespace ns_DebugText_VAPrintX {
+class NiColorA;
 extern "C" __declspec(dllimport) int __cdecl _vsnprintf(char* buffer, size_t count, const char* format, va_list arguments);
 
 struct DebugText
@@ -314,6 +315,7 @@ void DebugText::DebugText_PrintLine(void* a, void* b, uint64_t c, ...)
 
 // @f4 0x14211adf0
 namespace ns_DebugText_VAPrintLine {
+class NiColorA;
 // src: the C runtime (msvcr110), declared here without the deprecation the CRT header attaches
 extern "C" __declspec(dllimport) int __cdecl _vsnprintf(char* buffer, size_t count, const char* format, va_list args);
 
@@ -819,7 +821,7 @@ struct NiNode
     }
 };
 
-DebugTextExtraData* DebugText_GetFloatingText(const NiNode* parent, const void* searchContext, uint32_t key, uint32_t* value)
+DebugTextExtraData* DebugText_GetFloatingText(NiNode* parent, const void* searchContext, int key, uint32_t* value)
 {
     if (!parent)
         return 0;

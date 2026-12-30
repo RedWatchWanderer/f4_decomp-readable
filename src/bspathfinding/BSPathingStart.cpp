@@ -17,10 +17,10 @@ struct BSPathingStreamWrite {
 
 // Runs BSPathingLocation_Write for the object and the target, then hands the object's float at +0x30 to the target's second
 // virtual function.
-void BSPathingStart_Write(char* object, BSPathingStreamWrite* target)
+void BSPathingStart_Write(char* object, BSPathingStreamWrite& target)
 {
-    BSPathingLocation_Write(object, target);
-    target->Apply(*reinterpret_cast<float*>(object + 0x30));
+    BSPathingLocation_Write(object, &target);
+    target.Apply(*reinterpret_cast<float*>(object + 0x30));
 }
 }   // namespace ns_BSPathingStart_Write
 
@@ -35,9 +35,9 @@ struct BSPathingStreamRead {
 
 // Runs BSPathingLocation_Read for the object and the target, then hands the object's member at +0x30 to the target's second
 // virtual function.
-void BSPathingStart_Read(char* object, BSPathingStreamRead* target)
+void BSPathingStart_Read(char* object, BSPathingStreamRead& target)
 {
-    BSPathingLocation_Read(object, target);
-    target->Apply(object + 0x30);
+    BSPathingLocation_Read(object, &target);
+    target.Apply(object + 0x30);
 }
 }   // namespace ns_BSPathingStart_Read

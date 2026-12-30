@@ -174,6 +174,7 @@ SharedPair* BGSObjectInstance_operator_assign(SharedPair* dest, const SharedPair
 
 // @f4 0x1402f7cf0
 namespace ns_BGSObjectInstance_LoadGame_BSPointerHandle {
+class BGSLoadGameBuffer;
 // BGSObjectInstance_LoadGame_BSPointerHandle: resolves a reference handle and passes the reference (or null) on to the
 // owner, keeping it alive for the call.
 
@@ -224,11 +225,11 @@ void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 
 struct BGSObjectInstance
 {
-    void BGSObjectInstance_LoadGame_BSPointerHandle(void* a_arg, const RefHandle* a_handle);
+    void BGSObjectInstance_LoadGame_BSPointerHandle(BGSLoadGameBuffer* a_arg, const RefHandle* a_handle);
     void BGSObjectInstance_LoadGame_BGSLoadGameBuffer_TESObjectREFR(void* a_arg, TESObjectREFR* a_ref) throw();
 };
 
-void BGSObjectInstance::BGSObjectInstance_LoadGame_BSPointerHandle(void* a_arg, const RefHandle* a_handle)
+void BGSObjectInstance::BGSObjectInstance_LoadGame_BSPointerHandle(BGSLoadGameBuffer* a_arg, const RefHandle* a_handle)
 {
     TESObjectREFR* found = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(a_handle, &found);

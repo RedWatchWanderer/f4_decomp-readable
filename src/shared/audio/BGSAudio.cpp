@@ -465,6 +465,9 @@ void RegisterAllKeywordMappings()
 
 // @f4 0x14082f530
 namespace ns_BGSAudio_PlayOneShot_BGSSoundDescriptorForm {
+class BGSSoundDescriptorForm;
+class NiAVObject;
+class NiPoint3;
 void BSSoundHandle_Play(void*);
 uint8_t BSSoundHandle_SetPosition(void*, void*);
 void BSSoundHandle_SetObjectToFollow(void*, void*);
@@ -472,7 +475,7 @@ void* BSAudioManager_QInstance();
 void* BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 float BSAudioManager_GetListenerDistance(void*, void*);
 
-void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(void* apSound, uint32_t aiOtherFlags, void* apPosition, void* apToFollow)
+void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(const BGSSoundDescriptorForm* apSound, uint32_t aiOtherFlags, void* apPosition, NiAVObject* apToFollow)
 {
     if (apSound == 0) return;
 
@@ -892,7 +895,7 @@ namespace ns_BGSAudio_SetESMDataReady {
 
 extern "C" { extern unsigned char ESMDataReady; }
 
-void BGSAudio_SetESMDataReady(char v)
+void BGSAudio_SetESMDataReady(bool v)
 {
     ESMDataReady = v;
 }
@@ -1049,6 +1052,7 @@ FlaggedObject* BGSAudio_QPlayerVoiceSoundCategory()
 
 // @f4 0x14082fb90
 namespace ns_BGSAudio_QDialogVoiceSoundCategory {
+class BGSSoundCategory;
 // src: reasoned name. The object the getter reads; its pointer at +0x5d0 is returned.
 struct HeldState {
     char unk000[0x5d0];
@@ -1071,6 +1075,7 @@ void* BGSAudio_QDialogVoiceSoundCategory()
 
 // @f4 0x14082fbc0
 namespace ns_BGSAudio_QNonDialogVoiceSoundCategory {
+class BGSSoundCategory;
 // src: reasoned name. The state object the getter reads; its pointer at +0x5d8 is returned.
 struct HeldState5D8 {
     char unk000[0x5d8];
@@ -1093,6 +1098,7 @@ void* BGSAudio_QNonDialogVoiceSoundCategory()
 
 // @f4 0x14082fbf0
 namespace ns_BGSAudio_QFadeFXDuringDialogueSoundCategory {
+class BGSSoundCategory;
 // src: reasoned name. The state object the getter reads; its pointer at +0x5e0 is returned.
 struct HeldState5E0 {
     char unk000[0x5e0];
@@ -1115,6 +1121,7 @@ void* BGSAudio_QFadeFXDuringDialogueSoundCategory()
 
 // @f4 0x14082fc20
 namespace ns_BGSAudio_QMasterSoundCategory {
+class BGSSoundCategory;
 // src: reasoned name. The state object the getter reads; its pointer at +0x618 is returned.
 struct HeldState618 {
     char unk000[0x618];
@@ -1152,6 +1159,7 @@ FlaggedObject* BGSAudio_QHolotapeSoundCategory()
 
 // @f4 0x14082fc70
 namespace ns_BGSAudio_QPauseDuringLoadingMenuCategory {
+class BGSSoundCategory;
 // src: reasoned name. The state object the getter reads; its pointer at +0x5f8 is returned.
 struct HeldState5F8 {
     char unk000[0x5f8];
@@ -1174,6 +1182,7 @@ void* BGSAudio_QPauseDuringLoadingMenuCategory()
 
 // @f4 0x14082fca0
 namespace ns_BGSAudio_QMusicCategory {
+class BGSSoundCategory;
 // src: reasoned name. The state object the getter reads; its pointer at +0x600 is returned.
 struct HeldState600 {
     char unk000[0x600];
@@ -1239,6 +1248,7 @@ FlaggedObject* BGSAudio_QRadioMusicTypeOverride()
 
 // @f4 0x14082fd30
 namespace ns_BGSAudio_QDungeonClearedMusic {
+class BGSMusicType;
 // src: reasoned name. The state object the getter reads; its pointer at +0x70 is returned.
 struct HeldState70 {
     char unk000[0x70];
@@ -1261,6 +1271,7 @@ void* BGSAudio_QDungeonClearedMusic()
 
 // @f4 0x14082fd60
 namespace ns_BGSAudio_QBattleMusic {
+class BGSMusicType;
 // src: reasoned name. The state object the getter reads; its pointer at +0x60 is returned.
 struct HeldState60 {
     char unk000[0x60];
@@ -1283,6 +1294,7 @@ void* BGSAudio_QBattleMusic()
 
 // @f4 0x14082fd90
 namespace ns_BGSAudio_QDeathMusic {
+class BGSMusicType;
 // src: reasoned name. The state object the getter reads; its pointer at +0x68 is returned.
 struct HeldState68 {
     char unk00[0x68];
@@ -1464,6 +1476,7 @@ FlaggedObject* BGSAudio_QPlayer3rdOtherOutputModel()
 
 // @f4 0x14082ff20
 namespace ns_BGSAudio_QUIOutputModel {
+class BGSSoundOutput;
 // src: reasoned name. The state object the getter reads; its pointer at +0x640 is returned.
 struct HeldState640 {
     char unk000[0x640];
@@ -1486,6 +1499,7 @@ void* BGSAudio_QUIOutputModel()
 
 // @f4 0x14082ff50
 namespace ns_BGSAudio_QDefaultReverb {
+class BGSReverbParameters;
 // src: reasoned name. The state object the getter reads; its pointer at +0x648 is returned.
 struct HeldState648 {
     char unk000[0x648];
@@ -3252,6 +3266,7 @@ void BSTArray_KeywordStringSearchNode_BSTArrayHeapAllocator_DestructItems()
 
 // @f4 0x140831d30
 namespace ns_KeywordStringSearchNode_FindChild {
+class BGSKeyword;
 struct Entry
 {
     uint8_t unk00[0x18];
@@ -3261,7 +3276,7 @@ struct Entry
 // A BSTArray of entry pointers.
 struct KeywordStringSearchNode
 {
-    int32_t KeywordStringSearchNode_FindChild(void* key) const;
+    int32_t KeywordStringSearchNode_FindChild(const BGSKeyword* key) const;
 
     Entry** data;     // 0x00
     uint32_t           capacity; // 0x08
@@ -3269,7 +3284,7 @@ struct KeywordStringSearchNode
     uint32_t           size;     // 0x10
 };
 
-int32_t KeywordStringSearchNode::KeywordStringSearchNode_FindChild(void* key) const
+int32_t KeywordStringSearchNode::KeywordStringSearchNode_FindChild(const BGSKeyword* key) const
 {
     int32_t index = -1;
     for (uint32_t i = 0; i < size; ++i)

@@ -1452,7 +1452,7 @@ struct SwfShapeCharacterDef {
 };
 
 // Runs the operation on the object's two payloads.  src: reasoned name
-void Scaleform_GFx_SwfShapeCharacterDef_DefPointTestLocal(SwfShapeCharacterDef* self, void* pArg, uint8_t uMode, void* pExtra)
+void Scaleform_GFx_SwfShapeCharacterDef_DefPointTestLocal(SwfShapeCharacterDef* self, void* pArg, bool uMode, void* pExtra)
 {
     Scaleform_GFx_ShapeDataBase_DefPointTestLocal(self->pShape, self->pShapeMeshProvider, pArg, uMode, pExtra);
 }
@@ -1969,7 +1969,7 @@ unsigned char Scaleform_GFx_ShapeSwfReader_Read(void*, LoadProcess*, unsigned __
 void Scaleform_ArrayDataBase_dtor_StrokeStyleType_259(void*);
 void Scaleform_ArrayDataBase_dtor_FillStyleType_259(void*);
 
-unsigned char Scaleform_GFx_ConstShapeNoStyles_Read(unsigned __int64 auiArg0, LoadProcess* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4)
+unsigned char Scaleform_GFx_ConstShapeNoStyles_Read(unsigned __int64 auiArg0, LoadProcess* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, bool auiArg4)
 {
 	Localm48 kLocalm48;
 	LoadTaskData* p382 = apArg1->p38;

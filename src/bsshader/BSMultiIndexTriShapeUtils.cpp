@@ -111,6 +111,7 @@ void BSMultiIndexTriShapeUtils::ProcessMultiIndexProjection(NiNode* apNode, NiPo
 
 // @f4 0x142841880
 namespace ns_BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty {
+class BSMaterialObject;
 extern "C" void* BSFadeNode_FindParentFadeNode(void* self);
 extern "C" void BSVisit_TraverseScenegraphGeometries_DoProcessShaderProperty(void* self, void* pair);
 
@@ -118,7 +119,7 @@ struct NiNode {
     uint8_t unk00[0x10];
 };
 
-extern "C" void BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty(NiNode* self, void* arg)
+extern "C" void BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty(NiNode* self, BSMaterialObject* arg)
 {
     void* res = BSFadeNode_FindParentFadeNode(self);
     if (res != nullptr) {

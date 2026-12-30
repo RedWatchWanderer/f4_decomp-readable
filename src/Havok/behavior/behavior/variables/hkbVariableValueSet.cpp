@@ -14,6 +14,7 @@
 
 // @f4 0x1418dea30
 namespace ns_hkbVariableValueSet_setObject {
+class hkReferencedObject;
 struct hkbVariableValueSet;
 struct Object2;
 
@@ -25,7 +26,7 @@ struct hkbVariableValueSet
     hkbVariableValue* m_wordVariableValues_m_data; // +0x10
     uint8_t pad18[0x18];
     hkRefVariant* m_variantVariableValues_m_data; // +0x30
-    void setObject(int apArg2, void* apArg3);
+    void setObject(int apArg2, hkReferencedObject* apArg3);
 };
 
 struct Object2
@@ -67,7 +68,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbVariableValueSet::setObject(int apArg2, void* apArg3)
+void hkbVariableValueSet::setObject(int apArg2, hkReferencedObject* apArg3)
 {
     Object2* sub = (Object2*)((uint8_t*)m_variantVariableValues_m_data + (__int64)((int*)m_wordVariableValues_m_data)[(__int64)apArg2] * 8);
     if ((void*)((void**)m_variantVariableValues_m_data)[(__int64)((int*)m_wordVariableValues_m_data)[(__int64)apArg2]] != (void*)apArg3 && (void*)sub->m0 != (void*)apArg3)

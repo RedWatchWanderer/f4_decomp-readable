@@ -1314,6 +1314,9 @@ void TESWaterSystem::ResetWaterDisplacementSimulation()
 
 // @f4 0x1407de550
 namespace ns_TESWaterSystem_AddWaterRecurse {
+class NiAVObject;
+class TESWaterForm;
+class TESWaterSystem;
 extern "C" void BSVisit_TraverseScenegraphAVObjects_DoAddWater(void* a, void* b);
 
 struct Stack {
@@ -1326,7 +1329,7 @@ struct Stack {
     uint8_t unk_field_1[6];
 };
 
-extern "C" void TESWaterSystem_AddWaterRecurse(void* a, void* b, void* c, float d, void* e, uint8_t f, uint8_t g)
+extern "C" void TESWaterSystem_AddWaterRecurse(TESWaterSystem* a, NiAVObject* b, TESWaterForm* c, float d, void* e, bool f, bool g)
 {
     Stack s;
     s.unk00 = c;
@@ -1340,16 +1343,17 @@ extern "C" void TESWaterSystem_AddWaterRecurse(void* a, void* b, void* c, float 
 
 // @f4 0x1407df190
 namespace ns_TESWaterSystem_MoveWater {
+class NiAVObject;
 void DoMoveWater(); // the callback
 void BSVisit_TraverseScenegraphGeometries_BSGeometry(void* object, void (*callback)());
 
 // Reasoned: runs BSVisit_TraverseScenegraphGeometries_BSGeometry on the object with the fixed callback (the owner is not used).
 struct TESWaterSystem
 {
-    void TESWaterSystem_MoveWater(void* object);
+    void TESWaterSystem_MoveWater(NiAVObject* object);
 };
 
-void TESWaterSystem::TESWaterSystem_MoveWater(void* object)
+void TESWaterSystem::TESWaterSystem_MoveWater(NiAVObject* object)
 {
     if (object)
         BSVisit_TraverseScenegraphGeometries_BSGeometry(object, DoMoveWater);
@@ -1358,9 +1362,11 @@ void TESWaterSystem::TESWaterSystem_MoveWater(void* object)
 
 // @f4 0x1407df1b0
 namespace ns_TESWaterSystem_RemoveWaterRecurse {
+class NiAVObject;
+class TESWaterSystem;
 extern "C" void BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(void* param_rcx, void* param_rdx);
 
-void TESWaterSystem_RemoveWaterRecurse(void* self, void* apScene)
+void TESWaterSystem_RemoveWaterRecurse(TESWaterSystem* self, NiAVObject* apScene)
 {
     void* stack_buffer;
     BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(apScene, &stack_buffer);
@@ -1485,10 +1491,10 @@ class NiNode;
 struct TESWaterSystem {
     char m_pad_0x0[0x88];
     NiNode* spWaterRoot;
-    void* GetWaterRoot();
+    NiNode* GetWaterRoot();
 };
 
-void* TESWaterSystem::GetWaterRoot() { return spWaterRoot; }
+NiNode* TESWaterSystem::GetWaterRoot() { return spWaterRoot; }
 }   // namespace ns_TESWaterSystem_GetWaterRoot
 
 // @f4 0x1407df730
@@ -1529,10 +1535,10 @@ class TESWaterForm;
 struct TESWaterSystem {
     char m_pad_0x0[0x90];
     void* pCurrentWaterType;
-    void SetCurrentWaterType(void* v);
+    void SetCurrentWaterType(TESWaterForm* v);
 };
 
-void TESWaterSystem::SetCurrentWaterType(void* v) { pCurrentWaterType = v; }
+void TESWaterSystem::SetCurrentWaterType(TESWaterForm* v) { pCurrentWaterType = v; }
 }   // namespace ns_TESWaterSystem_SetCurrentWaterType
 
 // @f4 0x1407df7b0
@@ -2090,10 +2096,10 @@ struct TESWaterSystem
     TESWaterNormals** WaterNormals_pBuffer;
     uint8_t unknown050[0x8];
     uint32_t WaterNormals_iSize;
-    TESWaterNormals* FindWaterNormals(void* value);
+    TESWaterNormals* FindWaterNormals(const TESWaterForm* value);
 };
 
-TESWaterNormals* TESWaterSystem::FindWaterNormals(void* value)
+TESWaterNormals* TESWaterSystem::FindWaterNormals(const TESWaterForm* value)
 {
     uint32_t count = WaterNormals_iSize;
     for (uint32_t index = 0; index < count; ++index)
@@ -2107,6 +2113,8 @@ TESWaterNormals* TESWaterSystem::FindWaterNormals(void* value)
 
 // @f4 0x1407dfff0
 namespace ns_TESWaterSystem_AddLODWater {
+class NiAVObject;
+class TESWaterSystem;
 struct ExtraData;
 struct Handler;
 struct Queue;
@@ -2236,7 +2244,7 @@ extern Queue* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(Queue* queue, ExtraData* extra);
 void TESWaterSystem_EnableWaterSystem(void* output);
 
-void TESWaterSystem_AddLODWater(void* output, void* context, TESWorldSpace* target, NiNode* map, ExtraData* extra, uint8_t useOverride)
+void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* context, TESWorldSpace* target, NiNode* map, ExtraData* extra, bool useOverride)
 {
     if (!target)
         return;
@@ -2280,6 +2288,8 @@ void TESWaterSystem_AddLODWater(void* output, void* context, TESWorldSpace* targ
 
 // @f4 0x1407e0160
 namespace ns_TESWaterSystem_RemoveLODWater {
+class BSMultiBoundNode;
+class TESWaterSystem;
 extern "C" {
 void TESWaterSystem_RemoveWater(void* a, void* b, void* c, void* d);
 void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(void* global, void* item);
@@ -2364,7 +2374,7 @@ struct NiNode {
     virtual void dispatch(void* item) {}
 };
 
-void TESWaterSystem_RemoveLODWater(void* a, NiAVObject* b, NiNode* c, void* d) {
+void TESWaterSystem_RemoveLODWater(TESWaterSystem* a, NiAVObject* b, NiNode* c, BSMultiBoundNode* d) {
     TESWaterSystem_RemoveWater(a, b, c, d);
     c->dispatch(b->m_pkParent);
     BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, d);
@@ -2554,12 +2564,13 @@ void TESWaterSystem::TESWaterSystem_SetUnderwaterVariables(bool enable, float v)
 
 // @f4 0x1407e0460
 namespace ns_TESWaterSystem_UpdateWaterSystemCallback {
+class BSGeometryListCullingProcess;
 // Same code as 0x1400e33f0 (matched). Original name unknown.
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 void TESWaterSystem_UpdateWaterSystem(void*, void*);
 
-void TESWaterSystem_UpdateWaterSystemCallback(void* apArg1)
+void TESWaterSystem_UpdateWaterSystemCallback(BSGeometryListCullingProcess* apArg1)
 {
     TESWaterSystem_UpdateWaterSystem(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, apArg1);
 }
@@ -3250,6 +3261,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 
 // @f4 0x1407e17e0
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_TESWater {
+class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
@@ -3314,10 +3326,10 @@ void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_TESWater(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
+void hknpClosestPointFuncs_externMeshVsShape_TESWater(Walker* walker, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& context,
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
-    Shape* shape = (Shape*)query->shape;
+    Shape* shape = (Shape*)query.shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
@@ -3328,16 +3340,16 @@ void hknpClosestPointFuncs_externMeshVsShape_TESWater(Walker* walker, const hknp
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        hknpShapeQueryInfo childContext(*context);
+        hknpShapeQueryInfo childContext(context);
         childContext.path.Append(i, shape->keyBits);
 
-        hknpClosestPointsQuery childQuery = *query;
+        hknpClosestPointsQuery childQuery = query;
         childQuery.shape = child;
 
         if (walker->listener)
         {
             unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
+            walker->listener->OnChild(childKey, 4, context.unk00, context.unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
         hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
@@ -3347,6 +3359,7 @@ void hknpClosestPointFuncs_externMeshVsShape_TESWater(Walker* walker, const hknp
 
 // @f4 0x1407e1a20
 namespace ns_hknpClosestPointFuncs_compoundVsShape_TESWater {
+class hknpCollisionQueryCollector;
 // stand-in: hkVector4 (Havok SIMD vector)
 struct hkVector4 {
     hkVector4() {}
@@ -3511,8 +3524,8 @@ struct hknpCollisionQueryContext {
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
 void hknpClosestPointFuncs_compoundVsShape_TESWater(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
-    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
-    void* collector)
+    const hknpShape* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
+    hknpCollisionQueryCollector* collector)
 {
     const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
     for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
@@ -3555,10 +3568,11 @@ void hknpClosestPointFuncs_compoundVsShape_TESWater(hknpCollisionQueryContext* c
 
 // @f4 0x1407e1d60
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_TESWater {
+struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_TESWater(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_TESWater(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_TESWater(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_TESWater(hknpCollisionQueryContext* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, bool mode, uint64_t data)
 {
     if (source->unknown020->unknown012 > context->unknown012)
         hknpClosestPointFuncs_getClosestPointsFlipped_TESWater(object, source, count, context, value, index, flags, mode, data);
@@ -7112,6 +7126,7 @@ void* BSTSingletonSDMBase_QInstance_BGSWaterAudio()
 
 // @f4 0x1407e58b0
 namespace ns_BSPortal_QMultiBoundRoomLeft {
+class BSMultiBoundRoom;
 struct BSPortal {
     char m_pad_0x0[0x130];
     void* m_value;
@@ -7467,10 +7482,10 @@ class BSPortal;
 struct BSPortalSharedNode {
     char m_pad_0x0[0x158];
     BSPortal* pPortal;
-    void* QPortal();
+    BSPortal* QPortal();
 };
 
-void* BSPortalSharedNode::QPortal() { return pPortal; }
+BSPortal* BSPortalSharedNode::QPortal() { return pPortal; }
 }   // namespace ns_BSPortalSharedNode_QPortal
 
 // @f4 0x1407e5940
@@ -7607,16 +7622,17 @@ struct BSWaterShaderMaterial {
     uint64_t unk28;
     uint64_t unk30;
     NiTexture* spStaticReflectionMap;
-    void* QStaticReflectionTexture();
+    NiTexture* QStaticReflectionTexture();
 };
 
-void* BSWaterShaderMaterial::QStaticReflectionTexture() {
+NiTexture* BSWaterShaderMaterial::QStaticReflectionTexture() {
     return spStaticReflectionMap;
 }
 }   // namespace ns_BSWaterShaderMaterial_QStaticReflectionTexture
 
 // @f4 0x1407e5970
 namespace ns_BSPortalGraphEntry_QUnboundCompoundFrustum {
+class BSCompoundFrustum;
 struct BSPortalGraphEntry {
     uint64_t unk00;
     uint64_t unk08;
@@ -7789,14 +7805,15 @@ class BSWaterShaderMaterial;
 struct TESWaterForm {
     char m_pad_0x0[0x1f8];
     BSWaterShaderMaterial* pWaterShaderMaterial;
-    void* QWaterMaterial();
+    BSWaterShaderMaterial* QWaterMaterial();
 };
 
-void* TESWaterForm::QWaterMaterial() { return pWaterShaderMaterial; }
+BSWaterShaderMaterial* TESWaterForm::QWaterMaterial() { return pWaterShaderMaterial; }
 }   // namespace ns_TESWaterForm_QWaterMaterial
 
 // @f4 0x1407e59d0
 namespace ns_BSWaterShaderProperty_QWaterShaderMaterial_TESWater {
+class BSWaterShaderMaterial;
 class BSShaderMaterial;
 struct BSWaterShaderProperty {
     uint64_t unk00;

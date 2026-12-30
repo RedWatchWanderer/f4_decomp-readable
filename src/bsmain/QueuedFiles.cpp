@@ -864,6 +864,7 @@ uint32_t BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void* p
 
 // @f4 0x141ca85d0
 namespace ns_QueuedChildren_Add {
+class QueuedChildren;
 extern "C" void BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void* self);
 
 struct RefCounted {
@@ -872,7 +873,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void QueuedChildren_Add(void* self, RefCounted** slot)
+extern "C" void QueuedChildren_Add(QueuedChildren* self, RefCounted** slot)
 {
     if (*slot != nullptr) {
         BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(reinterpret_cast<uint8_t*>(self) + 8);

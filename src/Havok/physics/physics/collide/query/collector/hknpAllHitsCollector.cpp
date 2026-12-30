@@ -72,7 +72,7 @@ extern Object hkContainerHeapAllocator_s_alloc;
 
 void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
 
-void hknpAllHitsCollector_addHit(hknpAllHitsCollector* owner, const hknpCollisionResult* entry)
+void hknpAllHitsCollector_addHit(hknpAllHitsCollector* owner, const hknpCollisionResult& entry)
 {
     EntryArray* array = &owner->m_hits;
 
@@ -81,7 +81,7 @@ void hknpAllHitsCollector_addHit(hknpAllHitsCollector* owner, const hknpCollisio
 
     hknpCollisionResult* slot = array->data + array->size;
     if (slot != 0)
-        *slot = *entry;
+        *slot = entry;
 
     array->size++;
 }

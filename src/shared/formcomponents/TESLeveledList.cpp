@@ -1009,6 +1009,7 @@ uint64_t TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_
 
 // @f4 0x14015c850
 namespace ns_TESLeveledList_AppendPointerToScriptAddedList {
+struct LEVELED_OBJECT;
 class MemoryManager  // src: RTTI
 {
 public:
@@ -1038,14 +1039,14 @@ struct ListItem
 class TESLeveledList
 {
 public:
-	void TESLeveledList_AppendPointerToScriptAddedList(void* a_item);
+	void TESLeveledList_AppendPointerToScriptAddedList(LEVELED_OBJECT* a_item);
 
 	uint8_t   unk00[0x20];
 	ListItem* pScriptAddedListA;  // 20
 	uint8_t   count;  // 28
 };
 
-void TESLeveledList::TESLeveledList_AppendPointerToScriptAddedList(void* a_item)
+void TESLeveledList::TESLeveledList_AppendPointerToScriptAddedList(LEVELED_OBJECT* a_item)
 {
 	ListItem* old = pScriptAddedListA;
 	ListItem* grown = new ListItem[count + 1];

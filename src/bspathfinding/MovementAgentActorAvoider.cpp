@@ -73,11 +73,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementAgentActorAvoider's vtable); the function's name is not known. Keeps the registry it is given at +0x38 and
 // asks it (its second virtual function) for the interface IMovementQueryActorAvoidance_TypeString, stored at +0x28.
-void MovementAgentActorAvoider_RegisterWithController(MovementAgentActorAvoider* object, IMovementControllerRegisterInterface* registry)
+void MovementAgentActorAvoider_RegisterWithController(MovementAgentActorAvoider* object, IMovementControllerRegisterInterface& registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38) = registry;
-    registry->Find(&IMovementQueryActorAvoidance_TypeString, bytes + 0x28);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x38) = &registry;
+    registry.Find(&IMovementQueryActorAvoidance_TypeString, bytes + 0x28);
 }
 }   // namespace ns_MovementAgentActorAvoider_RegisterWithController
 
@@ -741,19 +741,19 @@ struct MovementAgentActorAvoider
     MovementAvoidancePriority Priority;
     uint32_t eState;
 
-    void MovementAgentActorAvoider_LoadGame(BSPathingStreamRead* input);
+    void MovementAgentActorAvoider_LoadGame(BSPathingStreamRead& input);
 };
 
-void MovementAgentActorAvoider::MovementAgentActorAvoider_LoadGame(BSPathingStreamRead* input)
+void MovementAgentActorAvoider::MovementAgentActorAvoider_LoadGame(BSPathingStreamRead& input)
 {
-    input->dispatch[BSPathingStreamRead::ReadIdentifier](input, &spRequest);
+    input.dispatch[BSPathingStreamRead::ReadIdentifier](&input, &spRequest);
     uint32_t count;
-    input->dispatch[BSPathingStreamRead::ReadCount](input, &count);
+    input.dispatch[BSPathingStreamRead::ReadCount](&input, &count);
     BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(&records, count);
     for (uint32_t index = 0; index < count; ++index)
-        AvoidActorInfo_Read(&records.entries[index], input);
-    MovementAvoidancePriority_Read(&Priority, input);
-    input->dispatch[BSPathingStreamRead::ReadCount](input, &count);
+        AvoidActorInfo_Read(&records.entries[index], &input);
+    MovementAvoidancePriority_Read(&Priority, &input);
+    input.dispatch[BSPathingStreamRead::ReadCount](&input, &count);
     eState = count;
 }
 }   // namespace ns_MovementAgentActorAvoider_LoadGame

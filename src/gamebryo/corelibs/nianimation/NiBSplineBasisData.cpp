@@ -34,16 +34,16 @@ struct NiBSplineBasisData {
     char unknown000[0x10];
     uint32_t m_kBasisDegree3_m_iQuantity;
 
-    void NiBSplineBasisData_LoadBinary(NiStream* file);
+    void NiBSplineBasisData_LoadBinary(NiStream& file);
 };
 
 void NiObject_LoadBinary(NiBSplineBasisData* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiBSplineBasisData::NiBSplineBasisData_LoadBinary(NiStream* file)
+void NiBSplineBasisData::NiBSplineBasisData_LoadBinary(NiStream& file)
 {
-    NiObject_LoadBinary(this, file);
-    NiBinaryStream* s = file->m_pkIstr;
+    NiObject_LoadBinary(this, &file);
+    NiBinaryStream* s = file.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_kBasisDegree3_m_iQuantity, 4);
 }
 }   // namespace ns_NiBSplineBasisData_LoadBinary
@@ -91,16 +91,16 @@ struct NiBSplineBasisData {
     char unknown000[0x10];
     uint32_t m_kBasisDegree3_m_iQuantity;
 
-    void NiBSplineBasisData_SaveBinary(NiStream* file);
+    void NiBSplineBasisData_SaveBinary(NiStream& file);
 };
 
 void NiObject_SaveBinary(NiBSplineBasisData* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiBSplineBasisData::NiBSplineBasisData_SaveBinary(NiStream* file)
+void NiBSplineBasisData::NiBSplineBasisData_SaveBinary(NiStream& file)
 {
-    NiObject_SaveBinary(this, file);
-    NiBinaryStream* s = file->m_pkOstr;
+    NiObject_SaveBinary(this, &file);
+    NiBinaryStream* s = file.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_kBasisDegree3_m_iQuantity, 4);
 }
 }   // namespace ns_NiBSplineBasisData_SaveBinary

@@ -269,6 +269,7 @@ void BSPathing_dtor(BSPathing* apThis)
 
 // @f4 0x14248ca40
 namespace ns_BSPathing_UpdateSolutionMoveToLow {
+class BSPathing;
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct ContextSave {
@@ -296,7 +297,7 @@ struct Scratch_BSPathBuilder_ctor {
     void* f58;
 };
 
-int BSPathing_UpdateSolutionMoveToLow(void* a, void* b, void* c)
+int BSPathing_UpdateSolutionMoveToLow(BSPathing* a, void* b, void* c)
 {
     ContextSave context(0x4a);
     Scratch_BSPathBuilder_ctor scratch(b, c);
@@ -309,6 +310,7 @@ int BSPathing_UpdateSolutionMoveToLow(void* a, void* b, void* c)
 
 // @f4 0x14248cac0
 namespace ns_BSPathing_UpdateSolutionMoveToHigh {
+class BSPathing;
 // Inside the thread's memory context 0x4a: builds a temporary worker from `first` and `second` (BSPathBuilder_ctor),
 // runs it with `value` (BSPathBuilder_UpdatePathMoveToHigh), destroys it (BSPathBuilder_dtor) and returns the result; the previous context is
 // restored afterwards. The first argument isn't used. Real names unknown.
@@ -337,7 +339,7 @@ struct Worker
     char data[0x60];
 };
 
-uint32_t BSPathing_UpdateSolutionMoveToHigh(void* unused, void* first, void* second, uint32_t value)
+uint32_t BSPathing_UpdateSolutionMoveToHigh(BSPathing* unused, void* first, void* second, uint32_t value)
 {
     MemoryContextScope scope(0x4a);
     Worker worker(first, second);
@@ -574,21 +576,25 @@ bool BSPathing::GetNavmeshNormalForLocation(BSPathingLocation& aLocation, NiPoin
 
 // @f4 0x14248f400
 namespace ns_BSPathing_DoAABBsOverlap {
+class BSPathing;
 struct NiPoint3 { float x, y, z; };
 
-uint8_t BSPathing_DoAABBsOverlap(void* unused, const NiPoint3* a, const NiPoint3* b, const NiPoint3* c, const NiPoint3* d)
+uint8_t BSPathing_DoAABBsOverlap(const BSPathing* unused, const NiPoint3& a, const NiPoint3& b, const NiPoint3& c, const NiPoint3& d)
 {
-    if (!(b->x > c->x)) return false;
-    if (a->x >= d->x) return false;
-    if (!(b->y > c->y)) return false;
-    if (a->y >= d->y) return false;
-    if (!(b->z > c->z)) return false;
-    return d->z > a->z;
+    if (!(b.x > c.x)) return false;
+    if (a.x >= d.x) return false;
+    if (!(b.y > c.y)) return false;
+    if (a.y >= d.y) return false;
+    if (!(b.z > c.z)) return false;
+    return d.z > a.z;
 }
 }   // namespace ns_BSPathing_DoAABBsOverlap
 
 // @f4 0x14248f900
 namespace ns_BSPathing_CheckArc_BSTSmartPointer {
+class BSPathing;
+struct BSFastNavmeshEdgeLocation;
+struct BSFastNavmeshTriLocation;
 struct Object;
 struct BSNavmesh;
 
@@ -606,7 +612,7 @@ struct BSNavmesh
 
 unsigned char BSPathing_CheckArc_BSPathfind(void*, void*, void*, void*, void*, void*, void*, void*, void*);
 
-int BSPathing_CheckArc_BSTSmartPointer(void* apArg1, Object* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, void* apArg7, void* apArg8, void* apArg9)
+int BSPathing_CheckArc_BSTSmartPointer(BSPathing* apArg1, Object* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, BSFastNavmeshEdgeLocation* apArg7, BSFastNavmeshTriLocation* apArg8, void* apArg9)
 {
     BSNavmesh* value2 = apArg2->m0;
     if (apArg2->m0 != 0)
@@ -629,6 +635,7 @@ int BSPathing_CheckArc_BSTSmartPointer(void* apArg1, Object* apArg2, void* apArg
 
 // @f4 0x142491100
 namespace ns_BSPathing_CheckSphere {
+class BSPathing;
 struct BSPathingLocation;
 
 struct BSPathingLocation
@@ -652,14 +659,14 @@ extern unsigned char CheckSphereVisitor_vftable[];
 void ForEachEdgeWithinRadius_BSPathingLocation(void (*)(), float, float, void*, void*);
 void GatherOpenEdges_BSNavmesh();
 
-int BSPathing_CheckSphere(void* apThis, BSPathingLocation* arLocation, float afRadius, void* aucActorTraversalFlags)
+int BSPathing_CheckSphere(const BSPathing* apThis, BSPathingLocation& arLocation, float afRadius, void* aucActorTraversalFlags)
 {
     StackObj30 tmp;
-    float value = arLocation->Location_x;
-    float value2 = arLocation->Location_y;
+    float value = arLocation.Location_x;
+    float value2 = arLocation.Location_y;
     tmp.m0 = CheckSphereVisitor_vftable;
     tmp.m8 = value;
-    float value3 = arLocation->Location_z;
+    float value3 = arLocation.Location_z;
     tmp.mc = value2;
     tmp.m18 = 1;
     tmp.m10 = value3;
@@ -3437,10 +3444,10 @@ struct BSPathSmootherRayCastParams
 extern unsigned char PathSmootherRayCastBuildNodesForLargeZDelta_vftable[];
 void PathSmootherAddNodeForLargeZDeltaFunctor_ctor(void*, void*, void*, void*, void*, float, float, unsigned char);
 
-PathSmootherRayCastBuildNodesForLargeZDelta* PathSmootherRayCastBuildNodesForLargeZDelta_ctor(PathSmootherRayCastBuildNodesForLargeZDelta* apArg1, BSPathSmootherRayCastParams* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, void* apArg7, float apArg8, float apArg9, unsigned char apArg10)
+PathSmootherRayCastBuildNodesForLargeZDelta* PathSmootherRayCastBuildNodesForLargeZDelta_ctor(PathSmootherRayCastBuildNodesForLargeZDelta* apArg1, const BSPathSmootherRayCastParams& apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, void* apArg7, float apArg8, float apArg9, bool apArg10)
 {
     apArg1->m0 = PathSmootherRayCastBuildNodesForLargeZDelta_vftable;
-    apArg1->m9 = apArg2->ucTraversalFlags;
+    apArg1->m9 = apArg2.ucTraversalFlags;
     PathSmootherAddNodeForLargeZDeltaFunctor_ctor(&apArg1->m10, apArg4, apArg5, apArg6, apArg7, apArg8, apArg9, apArg10);
     apArg1->m60 = apArg3;
     return apArg1;

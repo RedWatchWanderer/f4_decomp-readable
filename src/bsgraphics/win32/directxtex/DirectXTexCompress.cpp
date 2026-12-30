@@ -64,7 +64,7 @@ static inline bool IsCompressed(DXGI_FORMAT fmt)
     }
 }
 
-HRESULT DirectX_Compress_DirectXTexCompress(const Image& srcImage, DXGI_FORMAT format, uint32_t compress, float alphaRef, ScratchImage& image)
+HRESULT DirectX_Compress_DirectXTexCompress(const Image& srcImage, DXGI_FORMAT format, unsigned long compress, float alphaRef, ScratchImage& image)
 {
     if (IsCompressed(srcImage.format) || !IsCompressed(format) || DirectX_IsTypeless(format))
         return 0x80070057; // E_INVALIDARG
@@ -175,7 +175,7 @@ static inline bool IsCompressed(DXGI_FORMAT fmt)
 }
 
 HRESULT DirectX_Compress_uint64(const Image* srcImages, size_t nimages, const TexMetadata& metadata,
-                      DXGI_FORMAT format, uint32_t compress, float alphaRef, ScratchImage& cImages)
+                      DXGI_FORMAT format, unsigned long compress, float alphaRef, ScratchImage& cImages)
 {
     if (!srcImages || !nimages)
         return 0x80070057; // E_INVALIDARG
@@ -539,7 +539,7 @@ static const HRESULT kResultFail = (HRESULT)0x80004005;
 static const HRESULT kResultPointer = (HRESULT)0x80004003;
 static const HRESULT kResultNotSupported = (HRESULT)0x80070032;
 
-HRESULT DirectX_CompressBC(const Image& image, const Image& result, uint32_t bcflags, float alphaRef, bool degenerate)
+HRESULT DirectX_CompressBC(const Image& image, const Image& result, unsigned long bcflags, float alphaRef, bool degenerate)
 {
     if (!image.pixels || !result.pixels)
         return kResultPointer;

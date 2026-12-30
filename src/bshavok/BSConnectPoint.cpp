@@ -244,13 +244,13 @@ struct NiStream {
     uint32_t m_BSStreamHeader_uiVersion;
 };
 
-extern "C" void BSConnectPoint_Children_LinkObject(Children* self, NiStream* arg)
+extern "C" void BSConnectPoint_Children_LinkObject(Children* self, NiStream& arg)
 {
-    NiExtraData_LinkObject(self, arg);
-    uint32_t v = arg->m_BSStreamHeader_uiVersion - 0x6a;
+    NiExtraData_LinkObject(self, &arg);
+    uint32_t v = arg.m_BSStreamHeader_uiVersion - 0x6a;
     if (v <= 8) {
         for (uint32_t i = 0; i < self->count; ++i) {
-            NiStream_GetObjectFromLinkID(arg);
+            NiStream_GetObjectFromLinkID(&arg);
         }
     }
 }
@@ -751,23 +751,23 @@ struct Part1 { void NiQuaternion_LoadBinary(NiStream*); };
 struct Part2 { void NiPoint3_LoadBinary(NiStream*); };
 struct Parent {
     char pad[8]; void* link1; void* link2; Part1 a; char pad2[0xf]; Part2 b; char pad3[0xb]; unsigned int value;
-    void BSConnectPoint_Parent_LoadBinary(NiStream* s);
+    void BSConnectPoint_Parent_LoadBinary(NiStream& s);
 };
-void Parent::BSConnectPoint_Parent_LoadBinary(NiStream* s) {
-    if (s->version < 0x73) {
-        if (s->version >= 0x6a) s->ReadLinkID();
-        s->LoadCStringAsFixedString(&link2);
-        a.NiQuaternion_LoadBinary(s);
-        b.NiPoint3_LoadBinary(s);
-        BinaryStream* in = s->input;
+void Parent::BSConnectPoint_Parent_LoadBinary(NiStream& s) {
+    if (s.version < 0x73) {
+        if (s.version >= 0x6a) s.ReadLinkID();
+        s.LoadCStringAsFixedString(&link2);
+        a.NiQuaternion_LoadBinary(&s);
+        b.NiPoint3_LoadBinary(&s);
+        BinaryStream* in = s.input;
         in->position += in->Read(&value, 4);
-        s->LoadCStringAsFixedString(&link1);
+        s.LoadCStringAsFixedString(&link1);
     } else {
-        s->LoadCStringAsFixedString(&link1);
-        s->LoadCStringAsFixedString(&link2);
-        a.NiQuaternion_LoadBinary(s);
-        b.NiPoint3_LoadBinary(s);
-        BinaryStream* in = s->input;
+        s.LoadCStringAsFixedString(&link1);
+        s.LoadCStringAsFixedString(&link2);
+        a.NiQuaternion_LoadBinary(&s);
+        b.NiPoint3_LoadBinary(&s);
+        BinaryStream* in = s.input;
         in->position += in->Read(&value, 4);
     }
 }
@@ -945,7 +945,7 @@ struct Parents
 {
     uint8_t pad0[0x18];
     ParentArray pParentA;
-    void BSConnectPoint_Parents_LinkObject(NiStream* apArg2);
+    void BSConnectPoint_Parents_LinkObject(NiStream& apArg2);
 };
 
 struct NiStream
@@ -957,16 +957,16 @@ struct NiStream
 void NiExtraData_LinkObject(void*, void*);
 void NiStream_GetObjectFromLinkID(void*);
 
-void Parents::BSConnectPoint_Parents_LinkObject(NiStream* apArg2)
+void Parents::BSConnectPoint_Parents_LinkObject(NiStream& apArg2)
 {
-    NiExtraData_LinkObject(this, apArg2);
+    NiExtraData_LinkObject(this, &apArg2);
     Parent** current = pParentA.begin();
     Parent** end = pParentA.end();
     while (current != end)
     {
-        if ((unsigned int)(apArg2->m_BSStreamHeader_uiVersion - 0x6a) <= 8)
+        if ((unsigned int)(apArg2.m_BSStreamHeader_uiVersion - 0x6a) <= 8)
         {
-            NiStream_GetObjectFromLinkID(apArg2);
+            NiStream_GetObjectFromLinkID(&apArg2);
         }
         ++current;
     }
@@ -5872,6 +5872,7 @@ Entry* BSTScatterTableKernel_GetOccupied_BSFlattenedBoneRef(Entry* a_begin, Entr
 
 // @f4 0x141d6b7a0
 namespace ns_BSConnectPoint_Children_GetRTTI {
+class NiRTTI;
 extern char BSConnectPoint_Children_ms_RTTI;
 
 class BGSProcedureRangeExecState
@@ -5888,6 +5889,7 @@ const void* BGSProcedureRangeExecState::BSConnectPoint_Children_GetRTTI() const
 
 // @f4 0x141d6b7b0
 namespace ns_BSConnectPoint_Parents_GetRTTI {
+class NiRTTI;
 extern char BSConnectPoint_Parents_ms_RTTI;
 
 class BGSProcedureRangeExecState

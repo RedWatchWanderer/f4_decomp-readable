@@ -1313,13 +1313,13 @@ extern "C" bool BSPathManager_BuildPath(void*, void*, void*, bool);
 void* MovementPathManagerArbiter_ClearPath(void*, unsigned char);
 extern "C" int __cdecl atexit(void (__cdecl*)(void));
 
-void MovementPathManagerArbiter_LoadGame(MovementPathManagerArbiter* apArg1, BSPathingStreamRead* apArg2)
+void MovementPathManagerArbiter_LoadGame(MovementPathManagerArbiter* apArg1, BSPathingStreamRead& apArg2)
 {
     int state;
-    apArg2->vf4(&state);
+    apArg2.vf4(&state);
     (&apArg1->eState)[0] = state;
-    apArg2->DoReadPathingRequest(&apArg1->spRequest);
-    apArg2->DoReadPathingSolution(&apArg1->spPath);
+    apArg2.DoReadPathingRequest(&apArg1->spRequest);
+    apArg2.DoReadPathingSolution(&apArg1->spPath);
 
     if (apArg1->spPath != 0)
     {
@@ -2015,7 +2015,7 @@ struct MovementPathManagerArbiter
 {
 	char pad00[0x40];
 	IMovementControllerRegisterInterface* pRegisterInterface;
-    void SetStaticPathState(unsigned char auiArg1);
+    void SetStaticPathState(bool auiArg1);
 };
 
 class IMovementControllerRegisterInterface
@@ -2064,7 +2064,7 @@ extern char IMovementMessageInterface_TypeString[];
 void MemoryManager_UpdateInitState(void*, void*);
 Result3* MovementMessageSetStaticPath_ctor_bool(unsigned __int64, unsigned int);
 
-void MovementPathManagerArbiter::SetStaticPathState(unsigned char auiArg1)
+void MovementPathManagerArbiter::SetStaticPathState(bool auiArg1)
 {
 	Local8 kLocal8;
 	IMovementControllerRegisterInterface* p402 = (IMovementControllerRegisterInterface*)pRegisterInterface;

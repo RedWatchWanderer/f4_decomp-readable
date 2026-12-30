@@ -668,12 +668,13 @@ bool CombatInventoryItemComposite::IsValid() const
 
 // @f4 0x14104de00
 namespace ns_CombatInventoryItemComposite_SaveGame {
+class BGSSaveFormBuffer;
 // src: RTTI
 class TESForm;
 class CombatInventoryItemComposite
 {
 public:
-    void SaveGame(void* target);
+    void SaveGame(BGSSaveFormBuffer* target);
     void CombatInventoryItem_SaveGame(void* target);
 
     uint8_t unk00[0x38];
@@ -683,7 +684,7 @@ public:
 void BGSSaveGameBuffer_SaveFormID_TESForm(void* target, void* item, int flags);
 
 // Virtual slot 3: updates the composite, then hands its item to the target.
-void CombatInventoryItemComposite::SaveGame(void* target)
+void CombatInventoryItemComposite::SaveGame(BGSSaveFormBuffer* target)
 {
     CombatInventoryItem_SaveGame(target);
     BGSSaveGameBuffer_SaveFormID_TESForm(target, item, 0);
@@ -831,7 +832,7 @@ struct CombatInventoryItemMelee {
 };
 
 // src: reasoned - float accessor at offset 0x38
-float CombatInventoryItemMelee_GetMaxRange(CombatInventoryItemMelee* self)
+float CombatInventoryItemMelee_GetMaxRange(const CombatInventoryItemMelee* self)
 {
     return self->fMaxRange;
 }
@@ -879,7 +880,7 @@ struct CombatInventoryItemMelee {
     float fMaxRange;
 };
 
-float CombatInventoryItemMelee_GetEquipRange(CombatInventoryItemMelee* self) { return fCombatInventoryMeleeEquipRange_uValue_str + self->fMaxRange; }
+float CombatInventoryItemMelee_GetEquipRange(const CombatInventoryItemMelee* self) { return fCombatInventoryMeleeEquipRange_uValue_str + self->fMaxRange; }
 }   // namespace ns_CombatInventoryItemMelee_GetEquipRange
 
 // @f4 0x14104e050
@@ -1507,7 +1508,7 @@ struct StackObj20
     Object2* m8;
 };
 
-int CombatInventoryItemMelee_GetEquipType(CombatInventoryItemMelee* apArg1, int apArg2)
+int CombatInventoryItemMelee_GetEquipType(CombatInventoryItemMelee* apArg1, unsigned int apArg2)
 {
     StackObj20 tmp;
     BGSObjectInstance_ctor(&tmp, &apArg1->m10);
@@ -1640,7 +1641,7 @@ struct CombatInventoryItemRanged {
 };
 
 // src: reasoned - float accessor at offset 0x40
-float CombatInventoryItemRanged_GetMinRange(CombatInventoryItemRanged* self)
+float CombatInventoryItemRanged_GetMinRange(const CombatInventoryItemRanged* self)
 {
     return self->Range_fMinRange;
 }
@@ -1654,7 +1655,7 @@ struct CombatInventoryItemRanged {
 };
 
 // src: reasoned - float accessor at offset 0x44
-float CombatInventoryItemRanged_GetMaxRange(CombatInventoryItemRanged* self)
+float CombatInventoryItemRanged_GetMaxRange(const CombatInventoryItemRanged* self)
 {
     return self->Range_fMaxRange;
 }
@@ -2087,7 +2088,7 @@ struct CombatInventoryItemRanged
 bool CombatUtilities_IsSecondaryItem(const BGSObjectInstance* a_obj);
 void BGSObjectInstance_ctor(BGSObjectInstance* a_dst, const BGSObjectInstance* a_src);
 
-unsigned int CombatInventoryItemRanged_GetCategory(CombatInventoryItemRanged* a_this) // src: PDB 1.10.155
+unsigned int CombatInventoryItemRanged_GetCategory(const CombatInventoryItemRanged* a_this) // src: PDB 1.10.155
 {
     BGSObjectInstance arItem;
     BGSObjectInstance_ctor(&arItem, &a_this->Item);
@@ -2130,7 +2131,7 @@ struct CombatInventoryItemThrown {
     float Range_fMaxRange;
 };
 
-float CombatInventoryItemThrown_GetEquipRange(CombatInventoryItemThrown* self) { return fCombatInventoryThrownEquipRange_uValue_str + self->Range_fMaxRange; }
+float CombatInventoryItemThrown_GetEquipRange(const CombatInventoryItemThrown* self) { return fCombatInventoryThrownEquipRange_uValue_str + self->Range_fMaxRange; }
 }   // namespace ns_CombatInventoryItemThrown_GetEquipRange
 
 // @f4 0x14104ee50
@@ -2385,7 +2386,7 @@ struct CombatInventoryItemShield {
 extern float fCombatInventoryOptimalRangePercent_uValue_str;   // the scale
 
 // src: the function's name is not known. Returns the +0x38 value times fCombatInventoryOptimalRangePercent_uValue_str.
-float CombatInventoryItemShield_GetOptimalRange(CombatInventoryItemShield* owner)
+float CombatInventoryItemShield_GetOptimalRange(const CombatInventoryItemShield* owner)
 {
     return fCombatInventoryOptimalRangePercent_uValue_str * owner->fMaxRange;
 }
@@ -2399,7 +2400,7 @@ struct CombatInventoryItemShield {
     float fMaxRange;
 };
 
-float CombatInventoryItemShield_GetEquipRange(CombatInventoryItemShield* self) { return fCombatInventoryShieldEquipRange_uValue_str + self->fMaxRange; }
+float CombatInventoryItemShield_GetEquipRange(const CombatInventoryItemShield* self) { return fCombatInventoryShieldEquipRange_uValue_str + self->fMaxRange; }
 }   // namespace ns_CombatInventoryItemShield_GetEquipRange
 
 // @f4 0x14104f240
@@ -2875,6 +2876,7 @@ unsigned int CombatInventoryItemShield_GetCategory(const CombatInventoryItemShie
 
 // @f4 0x14104f6a0
 namespace ns_CombatInventoryItemOneHandedBlock_ctor_TESForm {
+class TESForm;
 struct CombatInventoryItemOneHandedBlock;
 struct Object2;
 
@@ -2914,7 +2916,7 @@ extern unsigned char CombatInventoryItemOneHandedBlock_vftable[];
 void BGSObjectInstance_ctor_TESForm(void*, void*, int);
 void BGSObjectInstance_ctor(void*, void*);
 
-void* CombatInventoryItemOneHandedBlock_ctor_TESForm(CombatInventoryItemOneHandedBlock* apArg1, void* apArg2, float apArg3, float apArg4)
+void* CombatInventoryItemOneHandedBlock_ctor_TESForm(CombatInventoryItemOneHandedBlock* apArg1, TESForm* apArg2, float apArg3, float apArg4)
 {
     StackObj20 tmp;
     BGSObjectInstance_ctor_TESForm(&tmp, apArg2, 0);
@@ -2976,7 +2978,7 @@ void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
 void CombatInventoryItem_ctor(CombatInventoryItemOneHandedBlock* item, const void* source);
 
-CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_Clone(const void* source)
+CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_Clone(const CombatInventoryItemOneHandedBlock* source)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -3094,7 +3096,7 @@ struct CombatInventoryItemTorch {
     float fMaxRange;
 };
 
-float CombatInventoryItemTorch_GetMaxRange(CombatInventoryItemTorch* self)
+float CombatInventoryItemTorch_GetMaxRange(const CombatInventoryItemTorch* self)
 {
     return self->fMaxRange;
 }
@@ -3110,7 +3112,7 @@ struct CombatInventoryItemTorch {
 extern float fCombatInventoryOptimalRangePercent_uValue_str;   // the scale
 
 // src: the function's name is not known. Returns the +0x38 value times fCombatInventoryOptimalRangePercent_uValue_str.
-float CombatInventoryItemTorch_GetOptimalRange(CombatInventoryItemTorch* owner)
+float CombatInventoryItemTorch_GetOptimalRange(const CombatInventoryItemTorch* owner)
 {
     return fCombatInventoryOptimalRangePercent_uValue_str * owner->fMaxRange;
 }
@@ -3124,11 +3126,13 @@ struct CombatInventoryItemTorch {
     float fMaxRange;
 };
 
-float CombatInventoryItemTorch_GetEquipRange(CombatInventoryItemTorch* self) { return fCombatInventoryTorchEquipRange_uValue_str + self->fMaxRange; }
+float CombatInventoryItemTorch_GetEquipRange(const CombatInventoryItemTorch* self) { return fCombatInventoryTorchEquipRange_uValue_str + self->fMaxRange; }
 }   // namespace ns_CombatInventoryItemTorch_GetEquipRange
 
 // @f4 0x14104fac0
 namespace ns_CombatInventoryItemTorch_CalculateScore {
+class CombatController;
+class CombatInventoryItemTorch;
 extern "C" void BGSObjectInstance_ctor(void* self, void* src);
 extern "C" float CombatInventoryItemTorch_CalculateScore_TESObjectLIGH(void* self, void* ptr);
 
@@ -3142,7 +3146,7 @@ struct Holder_14104fac0 {
     RefCounted_14104fac0* ref;
 };
 
-extern "C" float CombatInventoryItemTorch_CalculateScore(void* self, void* out)
+extern "C" float CombatInventoryItemTorch_CalculateScore(void* self, CombatController* out)
 {
     Holder_14104fac0 holder;
     BGSObjectInstance_ctor(&holder, reinterpret_cast<uint8_t*>(self) + 0x10);
@@ -3509,7 +3513,7 @@ struct CombatInventoryItemMagic {
 };
 
 // src: reasoned - float accessor at offset 0x4c
-float CombatInventoryItemMagic_GetMinRange(CombatInventoryItemMagic* self)
+float CombatInventoryItemMagic_GetMinRange(const CombatInventoryItemMagic* self)
 {
     return self->Range_fMinRange;
 }
@@ -3523,7 +3527,7 @@ struct CombatInventoryItemMagic {
 };
 
 // src: reasoned - float accessor at offset 0x50
-float CombatInventoryItemMagic_GetMaxRange(CombatInventoryItemMagic* self)
+float CombatInventoryItemMagic_GetMaxRange(const CombatInventoryItemMagic* self)
 {
     return self->Range_fMaxRange;
 }
@@ -3593,6 +3597,7 @@ float CombatInventoryItemMagic::GetEquipRange()
 
 // @f4 0x141050220
 namespace ns_CombatInventoryItemMagic_CalculateScore {
+class CombatController;
 extern "C" void CombatInventoryItemMagic_CalculateScore_float(void* self, void* a, uint32_t b, float c);
 
 struct CombatInventoryItemMagic {
@@ -3601,7 +3606,7 @@ struct CombatInventoryItemMagic {
     int32_t Flags;
 };
 
-extern "C" void CombatInventoryItemMagic_CalculateScore(CombatInventoryItemMagic* self, void* a)
+extern "C" void CombatInventoryItemMagic_CalculateScore(CombatInventoryItemMagic* self, CombatController* a)
 {
     uint32_t edi = static_cast<uint32_t>((self->Flags >> 4) & 0xf);
     float xmm6 = reinterpret_cast<float(__fastcall*)(CombatInventoryItemMagic*)>(
@@ -3951,7 +3956,7 @@ struct RefCountedRef;
 struct LookupResult { void* value; RefCountedRef* keeper; };
 struct RefCountedRef { virtual void DeleteThis(uint32_t flags); int32_t refCount; };
 extern "C" void BGSObjectInstance_ctor(LookupResult* result, void* source);
-void* CombatInventoryItemMagic_GetMagic(CombatInventoryItemMagic* self)
+void* CombatInventoryItemMagic_GetMagic(const CombatInventoryItemMagic* self)
 {
     LookupResult result;
     BGSObjectInstance_ctor(&result, (char*)self + 0x10);
@@ -6022,7 +6027,7 @@ extern unsigned char CombatInventoryItem_vftable[];
 extern unsigned char CombatInventoryItemComposite_vftable[];
 void BGSObjectInstance_ctor(void*, void*, void*);
 
-void* CombatInventoryItemComposite_ctor_BGSObjectInstance(CombatInventoryItemComposite* apArg1, void* apArg2, void* apArg3, float apArg4)
+void* CombatInventoryItemComposite_ctor_BGSObjectInstance(CombatInventoryItemComposite* apArg1, void* apArg2, TESForm* apArg3, float apArg4)
 {
     apArg1->m0 = NiRefObject_vftable;
     apArg1->m_uiRefCount = 0;
@@ -6600,6 +6605,7 @@ CombatInventoryItemShield::CombatInventoryItemShield()
 
 // @f4 0x1410520f0
 namespace ns_CombatInventoryItemThrown_ctor {
+class CombatInventoryItemThrown;
 // The three base-class vtables this constructor re-tags.  src: RTTI
 extern "C" char CombatInventoryItemComposite_vftable[];   // ??_7CombatInventoryItemComposite@@6B@
 extern "C" char CombatInventoryItemRanged_vftable[];   // ??_7CombatInventoryItemRanged@@6B@
@@ -6609,7 +6615,7 @@ extern "C" char CombatInventoryItemThrown_vftable[];   // ??_7CombatInventoryIte
 extern "C" void CombatInventoryItem_ctor(void* self, const void* pSrc);
 
 // Builds a thrown item from another combat inventory item.  src: reasoned name
-void* CombatInventoryItemThrown_ctor(void* self, const void* pSrc)
+void* CombatInventoryItemThrown_ctor(CombatInventoryItemThrown* self, const void* pSrc)
 {
     CombatInventoryItem_ctor(self, pSrc);
 

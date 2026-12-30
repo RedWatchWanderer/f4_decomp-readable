@@ -16,7 +16,7 @@ public:
     virtual ~hclObjectSpaceSkinPNTOperator();
 };
 
-void finishLoadedObjecthclObjectSpaceSkinPNTOperator(void* a_object, uint32_t a_flag)
+void finishLoadedObjecthclObjectSpaceSkinPNTOperator(void* a_object, int a_flag)
 {
     ::new (a_object) hclObjectSpaceSkinPNTOperator(a_flag);
 }

@@ -53,18 +53,18 @@ static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
     r->m_uiAbsoluteCurrentPos += r->Read(buffer, size);
 }
 
-void NiPosData_LoadBinary(NiPosData* self, NiStream* stream)
+void NiPosData_LoadBinary(NiPosData* self, NiStream& stream)
 {
     int type;
     uint32_t count;
 
-    NiObject_LoadBinary(self, stream);
-    ReadBytes(stream, &count, 4);
+    NiObject_LoadBinary(self, &stream);
+    ReadBytes(&stream, &count, 4);
     if (count > 0) {
-        ReadBytes(stream, &type, 4);
+        ReadBytes(&stream, &type, 4);
         self->unk24 = (&NiAnimationKey_ms_keysizes_6)[type];
         MakeFunc make = reinterpret_cast<MakeFunc*>(&NiAnimationKey_ms_loaders_6)[type];
-        void* data = make(stream, count);
+        void* data = make(&stream, count);
         reinterpret_cast<FillFunc*>(&NiAnimationKey_ms_fillderived_6)[type](data, count, self->unk24);
         NiPosData_ReplaceAnim(self, data, count, type);
     }

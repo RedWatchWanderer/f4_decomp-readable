@@ -149,10 +149,10 @@ struct NiParticleMeshesData {
 
 extern void NiParticlesData_SaveBinary(NiParticleMeshesData* particles, NiStream* stream);
 
-void NiParticleMeshesData_SaveBinary(NiParticleMeshesData* particles, NiStream* stream)
+void NiParticleMeshesData_SaveBinary(NiParticleMeshesData* particles, NiStream& stream)
 {
-    NiParticlesData_SaveBinary(particles, stream);
-    stream->WriteMeshesData(particles->m_spParticleMeshes);
+    NiParticlesData_SaveBinary(particles, &stream);
+    stream.WriteMeshesData(particles->m_spParticleMeshes);
 }
 }   // namespace ns_NiParticleMeshesData_SaveBinary
 
@@ -184,7 +184,7 @@ struct NiParticleMeshesData
 
 bool NiParticlesData_IsEqual(const NiParticleMeshesData* object, const NiParticleMeshesData* other);
 
-bool NiParticleMeshesData_IsEqual(const NiParticleMeshesData* object, const NiParticleMeshesData* other)
+bool NiParticleMeshesData_IsEqual(NiParticleMeshesData* object, const NiParticleMeshesData* other)
 {
     if (!NiParticlesData_IsEqual(object, other))
         return false;

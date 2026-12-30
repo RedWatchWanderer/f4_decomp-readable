@@ -17,7 +17,7 @@ namespace ns_MagicSystem_SetShowMagicStats {
 extern "C" char bShowMagicStats;
 
 // src: reasoned - stores a byte into a global
-void MagicSystem_SetShowMagicStats(char value)
+void MagicSystem_SetShowMagicStats(bool value)
 {
     bShowMagicStats = value;
 }

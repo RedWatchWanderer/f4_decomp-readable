@@ -21,7 +21,7 @@ struct __declspec(align(16)) CallFrame
     int nvapiModuleId;
 };
 
-int NvAPI_DISP_GetDirectModeDisplayHandleFromDisplayId(int displayId, void* phNvDisplay)
+int NvAPI_DISP_GetDirectModeDisplayHandleFromDisplayId(unsigned long displayId, void* phNvDisplay)
 {
     CallFrame frame;
     frame.nvapiModuleId = 0;

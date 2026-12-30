@@ -73,10 +73,10 @@ struct SeenData {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t words[1];
-    bool IsSeenBitTrue(int index);
+    bool IsSeenBitTrue(unsigned int index);
 };
 
-bool SeenData::IsSeenBitTrue(int index)
+bool SeenData::IsSeenBitTrue(unsigned int index)
 {
     int wordIndex = (int)((uint32_t)index >> 5);
     int bitIndex = (int)(index - ((uint32_t)wordIndex << 5));
@@ -187,6 +187,7 @@ void SeenData::GetPosForCoord(NiPoint3 const& aCoord, bool abInterior, int& aiOu
 
 // @f4 0x140d570c0
 namespace ns_SeenData_SaveGame {
+class BGSSaveFormBuffer;
 // Appends a fixed block of values to the destination array.
 void BGSSaveGameBuffer_SaveDataEndian(void* array, const void* src, uint32_t byteCount, uint32_t itemSize, uint32_t arg5);
 
@@ -196,7 +197,7 @@ struct SeenData {
     uint32_t values[8]; // +0x08
 };
 
-void SeenData_SaveGame(SeenData* self, void* dest)
+void SeenData_SaveGame(SeenData* self, BGSSaveFormBuffer* dest)
 {
     BGSSaveGameBuffer_SaveDataEndian(dest, self->values, 0x20, 4, 0);
 }
@@ -204,6 +205,7 @@ void SeenData_SaveGame(SeenData* self, void* dest)
 
 // @f4 0x140d570f0
 namespace ns_SeenData_LoadGame {
+class BGSLoadFormBuffer;
 // src: RTTI owner SeenData (virtual function slot 2). The vtable slot carries no
 // method name, and the body only forwards to one helper, so no member name is
 // asserted here and the address placeholder is kept.
@@ -216,7 +218,7 @@ struct SeenData
 
 extern void* BGSLoadGameBuffer_LoadDataEndian(void* source, void* dest, unsigned int size, unsigned int count);
 
-void* SeenData_LoadGame(SeenData* self, void* source)
+void* SeenData_LoadGame(SeenData* self, BGSLoadFormBuffer* source)
 {
     return BGSLoadGameBuffer_LoadDataEndian(source, self->data, 32, 4);
 }

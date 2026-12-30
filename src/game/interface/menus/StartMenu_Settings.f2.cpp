@@ -8,6 +8,7 @@
 
 // @f4 0x140bc1170
 namespace ns_StartMenuBase_SendGameplayOptions {
+class StartMenuBase;
 struct MovieObjectInterface;
 
 struct Value {
@@ -125,7 +126,7 @@ unsigned StartMenuBase_GetMenuDifficultyLevel(void*);
 
 // Populates the gameplay settings shown in the options menu.
 // src: difficulty guide text and autosave interval choices
-void StartMenuBase_SendGameplayOptions(void* menu, const Value* options)
+void StartMenuBase_SendGameplayOptions(StartMenuBase* menu, const Value* options)
 {
     OptionList list;
     list.option.pObjectInterface = nullptr;

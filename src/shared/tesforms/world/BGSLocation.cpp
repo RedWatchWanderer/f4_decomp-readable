@@ -753,6 +753,7 @@ bool LocalBGSLocation::BGSLocation_IsBoss(const TESObjectREFR& arRef)
 
 // @f4 0x14037f360
 namespace ns_BGSLocation_GetBossCount {
+class BGSLocation;
 // Asks the manager in BossLocRefTypeList_pForm, when there is one, to fill in a 32-bit result for the given key through a visitor
 // (BGSListForm_ForEachInList_lambda_6733fb5b walks the manager with a two-word context: the key and where to write the result).
 struct ResultRequest
@@ -897,31 +898,31 @@ struct UnloadedRefData
     unsigned int uiCellKey;
 };
 
-void BGSLocation_FillUnloadedRefDataForRef(TESObjectREFR* a_ref, UnloadedRefData* a_location)
+void BGSLocation_FillUnloadedRefDataForRef(TESObjectREFR* a_ref, UnloadedRefData& a_location)
 {
     if (!a_ref) {
         return;
     }
-    a_location->iRefID = a_ref->formID;
+    a_location.iRefID = a_ref->formID;
     TESWorldSpace* worldSpace = TESObjectREFR_GetWorldSpace(a_ref);
     TESObjectCELL* cell = a_ref->parentCell;
     if (worldSpace) {
-        a_location->iParentSpaceID = worldSpace->formID;
+        a_location.iParentSpaceID = worldSpace->formID;
         if (cell && !cell->IsInterior()) {
             short x;
             short y;
             cell->GetDataXandY(&x, &y);
-            a_location->uiCellKey = (x << 16) | static_cast<unsigned short>(y);
+            a_location.uiCellKey = (x << 16) | static_cast<unsigned short>(y);
             return;
         }
     } else if (cell && cell->IsInterior()) {
-        a_location->iParentSpaceID = cell->formID;
-        a_location->uiCellKey = 0x7fff7fff;
+        a_location.iParentSpaceID = cell->formID;
+        a_location.uiCellKey = 0x7fff7fff;
         return;
     } else {
-        a_location->iParentSpaceID = 0;
+        a_location.iParentSpaceID = 0;
     }
-    a_location->uiCellKey = 0x7fff7fff;
+    a_location.uiCellKey = 0x7fff7fff;
 }
 }   // namespace ns_BGSLocation_FillUnloadedRefDataForRef
 
@@ -1002,6 +1003,7 @@ extern "C" bool BGSLocation_IsRefAtLocation(Cls* self, Cls* obj, bool flag)
 
 // @f4 0x14037fd70
 namespace ns_BGSLocation_GetKeywordData {
+class BGSKeyword;
 void BSReadWriteLock_LockForRead( void* lock ) throw();
 void BSReadWriteLock_UnlockRead( void* lock ) throw();
 
@@ -1059,10 +1061,10 @@ struct BGSLocation  // src: reasoned
 	uint64_t extra[2];
 	uint64_t lockStorage;
 
-	float BGSLocation_GetKeywordData( void* key );  // src: reasoned
+	float BGSLocation_GetKeywordData( BGSKeyword* key );  // src: reasoned
 };
 
-float BGSLocation::BGSLocation_GetKeywordData( void* key )
+float BGSLocation::BGSLocation_GetKeywordData( BGSKeyword* key )
 {
 	ScopedLock guard( &lockStorage );
 	float result = 0.0f;
@@ -1080,6 +1082,8 @@ float BGSLocation::BGSLocation_GetKeywordData( void* key )
 
 // @f4 0x14037ff60
 namespace ns_BGSLocation_GetRefTypeFlagValueCount {
+class BGSLocation;
+class BGSLocationRefType;
 struct Query {
     __forceinline Query(void* owner, void* target, uint32_t flags, bool first, bool second) : owner(owner), result(0), target(target), flags(flags), first(first), second(second), results(0) {}
 
@@ -1102,7 +1106,7 @@ struct Query {
 void BGSLocation_ForEachSpecialRef_RefTypeFlagCheckCounter(void* owner, Query* query);
 
 // Runs a query and returns its value.
-uint32_t BGSLocation_GetRefTypeFlagValueCount(void* owner, void* target, uint32_t flags, bool first, uint32_t* extra, bool second) {
+uint32_t BGSLocation_GetRefTypeFlagValueCount(BGSLocation* owner, BGSLocationRefType* target, uint32_t flags, bool first, uint32_t* extra, bool second) {
     Query query(owner, target, flags, first, second);
     BGSLocation_ForEachSpecialRef_RefTypeFlagCheckCounter(owner, &query);
     if (extra) {
@@ -1656,7 +1660,7 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 void BSReadWriteLock_LockForRead(__int64);
 unsigned char BSReadWriteLock_UnlockRead(__int64, __int64, __int64);
 
-bool BGSLocation_IsRefDestroyed(int auiRefID)
+bool BGSLocation_IsRefDestroyed(unsigned int auiRefID)
 {
     unsigned int v1003;
     __int64 v1004;
@@ -1887,7 +1891,7 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 void BSReadWriteLock_LockForRead(__int64);
 void BSReadWriteLock_UnlockRead(__int64, __int64, __int64);
 
-void BGSLocation_SetRefMetaDataSeenTime(int auiRefID, int auiVal)
+void BGSLocation_SetRefMetaDataSeenTime(unsigned int auiRefID, unsigned int auiVal)
 {
     unsigned int v1006;
     __int64 v1007;
@@ -1984,6 +1988,7 @@ void BGSLocation_SetRefMetaDataSeenTime(int auiRefID, int auiVal)
 
 // @f4 0x140380ee0
 namespace ns_BGSLocation_GetUnreportedCrimeFactionForRef {
+class TESObjectREFR;
 struct ChainNode {
     uint64_t unk00;
     uint64_t unk08;
@@ -2001,7 +2006,7 @@ struct ChainNode {
 
 ChainNode* TESObjectREFR_GetCurrentLocation(void* owner);
 
-void* BGSLocation_GetUnreportedCrimeFactionForRef(void* owner)
+void* BGSLocation_GetUnreportedCrimeFactionForRef(TESObjectREFR* owner)
 {
     void* result = nullptr;
     if (owner != nullptr)
@@ -3344,6 +3349,8 @@ EventSourceState* LocationLinked_QEventSource()
 
 // @f4 0x140382790
 namespace ns_LocationLinked_Notify {
+class BGSKeyword;
+class BGSLocation;
 // Returns the shared dispatch table.  src: reasoned name
 void* LocationLinked_QEventSource();
 
@@ -3359,7 +3366,7 @@ struct CallArguments {
 };
 
 // Packs the arguments and dispatches the call.  src: reasoned name
-void LocationLinked_Notify(void* first, void* second, void* third, uint8_t flag)
+void LocationLinked_Notify(void* first, void* second, void* third, bool flag)
 {
     CallArguments arguments;
     arguments.first = first;

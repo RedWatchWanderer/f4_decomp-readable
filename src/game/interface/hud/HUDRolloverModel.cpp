@@ -288,6 +288,8 @@ void HUDRolloverModel::ProcessInputEventQueue(const InputEvent* apQueueHead)
 
 // @f4 0x140ab8470
 namespace ns_HUDRolloverModel_HandleEvent {
+class ButtonEvent;
+class HUDRolloverModel;
 extern int UserEvents_QSecondaryActivate_local_static_guard;
 extern int UserEvents_QSpecialActivate_local_static_guard;
 extern unsigned char UserEvents_QSecondaryActivate_SecondaryActivateStr[];

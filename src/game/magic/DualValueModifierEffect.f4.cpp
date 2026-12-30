@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
+class Actor;
+class EffectItem;
+class MagicItem;
 // @f4 0x140c5cc80
 // DualValueModifierEffect_Instantiate: 173 bytes.
 // Allocates a 0xb8-byte object through the memory manager, constructs it with
@@ -34,7 +37,7 @@ struct AllocationTagScope
     }
 };
 
-void* DualValueModifierEffect_Instantiate(void* owner, void* value, void* extra)
+void* DualValueModifierEffect_Instantiate(Actor* owner, MagicItem* value, EffectItem* extra)
 {
     AllocationTagScope scope(0x5c);
 

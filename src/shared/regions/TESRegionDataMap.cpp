@@ -186,6 +186,7 @@ unsigned int TESRegionDataMap_GetID(const TESRegionDataMap*)
 
 // @f4 0x14028e7d0
 namespace ns_TESRegionDataMap_Copy {
+class TESRegionDataMap;
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);

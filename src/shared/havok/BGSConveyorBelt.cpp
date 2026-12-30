@@ -436,9 +436,9 @@ struct ReadGuard
     }
 };
 
-bool BGSConveyorBelt_SetReverse(TESObjectREFR* reference, bool enabled)
+bool BGSConveyorBelt_SetReverse(TESObjectREFR& reference, bool enabled)
 {
-    LockedExtraData* extraData = reference->spExtraList;
+    LockedExtraData* extraData = reference.spExtraList;
     ReadGuard guard;
     guard.Enter(extraData->lock);
     ExtraDataRecord* extra = BaseExtraList_GetExtraData(&extraData->list, 0x16);
@@ -1653,11 +1653,11 @@ struct NiAVObject {
     uint8_t unk000[0x100];
     NiCollisionObject* m_spCollisionObject;
 
-    void* NiAVObject_GetCollisionObject();
+    NiCollisionObject* NiAVObject_GetCollisionObject();
 };
 
 // Returns the pointer stored at 0x100.
-void* NiAVObject::NiAVObject_GetCollisionObject()
+NiCollisionObject* NiAVObject::NiAVObject_GetCollisionObject()
 {
     return m_spCollisionObject;
 }
@@ -2148,10 +2148,10 @@ static inline bool HasFlag(TESObjectREFR* target)
     return false;
 }
 
-void BGSConveyorBelt_ConveyorBelt_OnFinishLoadGame(ConveyorBelt* handler, TESObjectREFR* target)
+void BGSConveyorBelt_ConveyorBelt_OnFinishLoadGame(ConveyorBelt* handler, TESObjectREFR& target)
 {
-    if (HasFlag(target)) {
-        handler->Process(target);
+    if (HasFlag(&target)) {
+        handler->Process(&target);
     }
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_OnFinishLoadGame
@@ -2603,7 +2603,7 @@ struct ConveyorBelt
 bool BSFlattenedBoneTree_GetBoneByName(void* object, void* out, SmartPointer* result);
 void BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(RefCountedHandle* handle, ConveyorBelt** arg);
 
-void BGSConveyorBelt_ConveyorBelt_SetOn(ConveyorBelt* target, TESObjectREFR* source, uint8_t value)
+void BGSConveyorBelt_ConveyorBelt_SetOn(ConveyorBelt* target, TESObjectREFR* source, bool value)
 {
     if (target->On == value)
         return;

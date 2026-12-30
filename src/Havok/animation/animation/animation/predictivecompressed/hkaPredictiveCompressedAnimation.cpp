@@ -289,7 +289,7 @@ struct hkaPredictiveCompressedAnimation
 };
 
 
-void* hkaPredictiveCompressedAnimation_getSkeleton(hkaPredictiveCompressedAnimation* apArg1)
+const hkaSkeleton* hkaPredictiveCompressedAnimation_getSkeleton(const hkaPredictiveCompressedAnimation* apArg1)
 {
     return apArg1->m_skeleton;
 }

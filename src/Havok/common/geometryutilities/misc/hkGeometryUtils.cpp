@@ -976,10 +976,10 @@ struct Node {
     uint8_t unk00[8];
     Edge* items;
     int32_t count;
-    Edge* findEdge(int32_t key);
+    Edge* findEdge(unsigned int key);
 };
 
-Edge* Node::findEdge(int32_t key)
+Edge* Node::findEdge(unsigned int key)
 {
     int64_t count = this->count;
     int32_t index = 0;

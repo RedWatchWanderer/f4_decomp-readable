@@ -162,9 +162,10 @@ IngredientItem::IngredientItem()
 
 // @f4 0x140075330
 namespace ns_IngredientItem_InitializeData {
+class IngredientItem;
 extern "C" void MagicItem_InitializeData(void* self);
 
-void IngredientItem_InitializeData(void* self) {
+void IngredientItem_InitializeData(IngredientItem* self) {
     ((fields::IngredientItem *)self)->data_iCostOverride = -1;
     *(int *)&((fields::IngredientItem *)self)->data_iFlags = 0;
     MagicItem_InitializeData(self);
@@ -559,9 +560,9 @@ static __forceinline int SetAtIfNotPresent(Entry* pEntries, uint32_t uiHash, uin
 
 // Records a known failed ingredient pair in the global failure scatter set.
 // src: PC_PDB_2019 0x1400755f0
-void AddKnownFailure(IngredientItem* pA, IngredientItem* pB) {
-    uint32_t idA = pA->iFormID;
-    uint32_t idB = pB->iFormID;
+void AddKnownFailure(const IngredientItem& pA, const IngredientItem& pB) {
+    uint32_t idA = pA.iFormID;
+    uint32_t idB = pB.iFormID;
     if (idA < idB) {
         uint32_t tmp = idA;
         idA = idB;

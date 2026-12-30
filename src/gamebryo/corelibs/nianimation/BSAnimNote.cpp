@@ -276,14 +276,14 @@ static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
     r->m_uiAbsoluteCurrentPos += r->DoRead(buffer, size);
 }
 
-void BSAnimNotes_LoadBinary(BSAnimNotes* self, NiStream* stream)
+void BSAnimNotes_LoadBinary(BSAnimNotes* self, NiStream& stream)
 {
-    NiObject_LoadBinary(self, (Stream*)stream);
-    ReadBytes(stream, &self->usNumNotes, 2);
+    NiObject_LoadBinary(self, (Stream*)&stream);
+    ReadBytes(&stream, &self->usNumNotes, 2);
     if (self->usNumNotes != 0)
         self->NoteA = (void**)new ArrayItem[self->usNumNotes];
     for (int i = 0; i < self->usNumNotes; ++i)
-        NiStream_ReadLinkID(stream);
+        NiStream_ReadLinkID(&stream);
 }
 }   // namespace ns_BSAnimNotes_LoadBinary
 

@@ -1082,7 +1082,7 @@ void MemoryManager_UpdateInitState(__int64, __int64);
 void NiObject_ctor(__int64);
 void NiFloatData_ReplaceAnim(__int64, __int64, int, int);
 
-void NiPathController_ReplacePctData(__int64 self, __int64 pkKeys, int uiNumKeys, int eType)
+void NiPathController_ReplacePctData(__int64 self, __int64 pkKeys, unsigned int uiNumKeys, int eType)
 {
     __int64 v1007;
     unsigned int v1008;
@@ -1850,7 +1850,7 @@ struct Node
 
 extern Node NiAVObject_ms_RTTI;
 
-bool NiPathController_TargetIsRequiredType(NiPathController* object)
+bool NiPathController_TargetIsRequiredType(const NiPathController* object)
 {
     NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)

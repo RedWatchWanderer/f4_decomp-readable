@@ -175,6 +175,7 @@ void UISaveLoadStaticData_LoadGame(char* apLoadGameBuffer)
 
 // @f4 0x1412bdc50
 namespace ns_UISaveLoadStaticData_Revert {
+class BGSLoadGameBuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern void* BSTSingletonSDMBase_pinstanceS_HelpMessageManager;
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
@@ -184,7 +185,7 @@ void PipboyManager_Revert(void*, void*);
 void FavoritesManager_Revert(void*, void*);
 void HelpMessageManager_Revert(void*, void*);
 
-void UISaveLoadStaticData_Revert(void* apArg1)
+void UISaveLoadStaticData_Revert(BGSLoadGameBuffer* apArg1)
 {
     HelpMessageManager_Revert(BSTSingletonSDMBase_pinstanceS_HelpMessageManager, apArg1);
     FavoritesManager_Revert(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apArg1);
@@ -195,12 +196,13 @@ void UISaveLoadStaticData_Revert(void* apArg1)
 
 // @f4 0x1412bdca0
 namespace ns_UISaveLoadStaticData_FinishLoadGame {
+class BGSLoadGameBuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_HelpMessageManager;
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 void FavoritesManager_FinishLoadGame(void*, void*);
 void HelpMessageManager_FinishLoadGame(void*, void*);
 
-void UISaveLoadStaticData_FinishLoadGame(void* apArg1)
+void UISaveLoadStaticData_FinishLoadGame(BGSLoadGameBuffer* apArg1)
 {
     HelpMessageManager_FinishLoadGame(BSTSingletonSDMBase_pinstanceS_HelpMessageManager, apArg1);
     FavoritesManager_FinishLoadGame(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apArg1);

@@ -177,7 +177,7 @@ struct hkpFixedConstraintData
 };
 
 
-float hkpFixedConstraintData_getMaximumLinearImpulse(hkpFixedConstraintData* apArg1)
+float hkpFixedConstraintData_getMaximumLinearImpulse(const hkpFixedConstraintData* apArg1)
 {
     return apArg1->m_atoms_m_setupStabilization_m_maxLinImpulse;
 }
@@ -194,7 +194,7 @@ struct hkpFixedConstraintData
 };
 
 
-float hkpFixedConstraintData_getMaximumAngularImpulse(hkpFixedConstraintData* apArg1)
+float hkpFixedConstraintData_getMaximumAngularImpulse(const hkpFixedConstraintData* apArg1)
 {
     return apArg1->m_atoms_m_setupStabilization_m_maxAngImpulse;
 }
@@ -244,7 +244,7 @@ struct hkpFixedConstraintData
     uint8_t m_atoms_m_ballSocket_m_bodiesToNotify;
 };
 
-uint32_t hkpFixedConstraintData_getNotifiedBodyIndex(hkpFixedConstraintData* obj)
+uint32_t hkpFixedConstraintData_getNotifiedBodyIndex(const hkpFixedConstraintData* obj)
 {
     return obj->m_atoms_m_ballSocket_m_bodiesToNotify >> 1;
 }

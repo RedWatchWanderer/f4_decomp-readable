@@ -428,11 +428,12 @@ void GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_Dispel_ActiveMagi
 
 // @f4 0x141384de0
 namespace ns_GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_GetBaseObject_ActiveMagicEffect_GetBaseObject {
+class ActiveEffect;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void ActiveEffect_QEffectSetting(void*, void*, void*);
 
-void GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_GetBaseObject_ActiveMagicEffect_GetBaseObject(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindActiveEffectToScript_mem_ActiveMagicEffect_GetBaseObject_ActiveMagicEffect_GetBaseObject(void* apArg1, void* apArg2, ActiveEffect* apArg3)
 {
     ActiveEffect_QEffectSetting(apArg3, apArg2, apArg3);
 }

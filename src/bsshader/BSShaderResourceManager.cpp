@@ -50,13 +50,17 @@ void BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2(void*, unsigned in
 
 // @f4 0x1428e07d0
 namespace ns_BSShaderResourceManager_CreateTriShape_uchar {
+class BSTriShape;
+class NiColorA;
+class NiPoint2;
+class NiPoint3;
 class BSShaderResourceManager;
 
 void* BSGraphics_Utility_CreateTriShape(uint32_t a, void* b, uint32_t c, void* p4, void* p5, void* p6, void* p7, void* p8, void* p9, void* p10, void* p11, void* p12, void* p13, void* p14, void* p15, bool p16);  // the renderer's creation call behind this slot
 
 // src: RTTI (slot 1 of BSShaderResourceManager's vtable); the function's name is not known. It forwards all its
 // arguments to BSGraphics_Utility_CreateTriShape unchanged.
-void* BSShaderResourceManager_CreateTriShape_uchar(BSShaderResourceManager* manager, uint32_t a, void* b, uint32_t c, void* apPositions, void* apTexCoords0, void* apTexCoords1, void* apNormals, void* apBinormals, void* apTangents, void* apColors, void* apSkinBoneWeights, void* apSkinBoneIndices, void* apLandscapeData1, void* apLandscapeData2, void* apEyeData, bool aGeneratePositionData)
+void* BSShaderResourceManager_CreateTriShape_uchar(BSShaderResourceManager* manager, uint32_t a, void* b, uint32_t c, NiPoint3* apPositions, NiPoint2* apTexCoords0, NiColorA* apTexCoords1, NiPoint3* apNormals, NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, void* apSkinBoneIndices, NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, void* apEyeData, bool aGeneratePositionData)
 {
     return BSGraphics_Utility_CreateTriShape(a, b, c, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData, aGeneratePositionData);
 }
@@ -158,6 +162,7 @@ void* BSShaderResourceManager_DecRefDynamicTriShape(void) {
 
 // @f4 0x1428e0b70
 namespace ns_BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape {
+class NiDefaultAVObjectPalette;
 struct NiNode;
 struct BSTriShape;
 
@@ -207,7 +212,7 @@ public:
 
 void* BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape(BSTriShape* leaf, void* arg);
 
-void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(BSShaderResourceManager* visitor, NiNode* node, void* arg)
+void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(BSShaderResourceManager* visitor, NiNode* node, NiDefaultAVObjectPalette* arg)
 {
     for (uint32_t i = 0; i < node->m_kChildren_m_usSize; ++i) {
         Object* child = node->m_kChildren_m_pBase[i];
@@ -276,13 +281,17 @@ void BSShaderResourceManager_DecRefParticleShape(BSShaderResourceManager*)
 
 // @f4 0x1428e0ca0
 namespace ns_BSShaderResourceManager_CreateLineShape {
+class BSLines;
+class NiColorA;
+class NiPoint2;
+class NiPoint3;
 class BSShaderResourceManager;
 
 void* BSGraphics_Utility_CreateLineShape(uint32_t a, void* b, uint32_t c, void* p4, void* p5, void* p6, void* p7, void* p8, void* p9, void* p10, void* p11, void* p12, void* p13, void* p14, void* p15);  // the renderer's creation call behind this slot
 
 // src: RTTI (slot 18 of BSShaderResourceManager's vtable); the function's name is not known. It forwards all its
 // arguments to BSGraphics_Utility_CreateLineShape unchanged.
-void* BSShaderResourceManager_CreateLineShape(BSShaderResourceManager* manager, uint32_t a, void* b, uint32_t c, void* apPositions, void* apTexCoords0, void* apTexCoords1, void* apNormals, void* apBinormals, void* apTangents, void* apColors, void* apSkinBoneWeights, void* apSkinBoneIndices, void* apLandscapeData1, void* apLandscapeData2, void* apEyeData)
+void* BSShaderResourceManager_CreateLineShape(BSShaderResourceManager* manager, uint32_t a, void* b, uint32_t c, NiPoint3* apPositions, NiPoint2* apTexCoords0, NiColorA* apTexCoords1, NiPoint3* apNormals, NiPoint3* apBinormals, NiPoint3* apTangents, NiColorA* apColors, NiColorA* apSkinBoneWeights, void* apSkinBoneIndices, NiColorA* apLandscapeData1, NiColorA* apLandscapeData2, void* apEyeData)
 {
     return BSGraphics_Utility_CreateLineShape(a, b, c, apPositions, apTexCoords0, apTexCoords1, apNormals, apBinormals, apTangents, apColors, apSkinBoneWeights, apSkinBoneIndices, apLandscapeData1, apLandscapeData2, apEyeData);
 }
@@ -320,6 +329,10 @@ void* BSShaderResourceManager_CreateDynamicLineShape_NiStream(void) {
 
 // @f4 0x1428e0e60
 namespace ns_BSShaderResourceManager_CreateDynamicLineShape_NiPoint3_NiPoint2 {
+class BSDynamicLines;
+class NiColorA;
+class NiPoint2;
+class NiPoint3;
 class BSShaderResourceManager;
 
 void* BSGraphics_Utility_CreateDynamicLineShape(uint32_t a, uint32_t b, void* c, void* d, void* e, void* f, void* g, void* h, void* i, void* j, void* k,
@@ -327,7 +340,7 @@ void* BSGraphics_Utility_CreateDynamicLineShape(uint32_t a, uint32_t b, void* c,
 
 // src: RTTI (slot 19 of BSShaderResourceManager's vtable); the function's name is not known. It forwards its
 // arguments to BSGraphics_Utility_CreateDynamicLineShape in that call's order, with the parameters this slot does not take left at 0.
-void* BSShaderResourceManager_CreateDynamicLineShape_NiPoint3_NiPoint2(BSShaderResourceManager* manager, uint32_t a, uint32_t b, void* d, void* e, void* f, void* k, void* c)
+void* BSShaderResourceManager_CreateDynamicLineShape_NiPoint3_NiPoint2(BSShaderResourceManager* manager, uint32_t a, uint32_t b, void* d, NiPoint3* e, NiPoint2* f, NiColorA* k, void* c)
 {
     return BSGraphics_Utility_CreateDynamicLineShape(a, b, c, d, e, f, 0, 0, 0, 0, k, 0, 0, 0, 0, 0);
 }
@@ -661,10 +674,10 @@ struct NiTexture
 // Reasoned: looks the item's key up in the shared registry (the owner is not used).
 struct BSShaderResourceManager
 {
-    uint32_t BSShaderResourceManager_GetTextureFormat(const NiTexture* item) const;
+    uint32_t BSShaderResourceManager_GetTextureFormat(NiTexture* item) const;
 };
 
-uint32_t BSShaderResourceManager::BSShaderResourceManager_GetTextureFormat(const NiTexture* item) const
+uint32_t BSShaderResourceManager::BSShaderResourceManager_GetTextureFormat(NiTexture* item) const
 {
     void* key = item->pRendererTexture;
     if (key)
@@ -716,8 +729,8 @@ bool BSGraphics_Renderer_TextureUpgrade(BSSpinLock* lock, Texture* holder, uint3
 void BSGraphics_Renderer_DecRef_Texture(BSSpinLock* lock, Texture* holder);
 Texture* BSGraphics_Renderer_TextureDegrade(BSSpinLock* lock, Texture* holder, uint32_t wanted, bool keep);
 
-bool BSShaderResourceManager_UpdateTextureToDesiredMipLevel(BSShaderResourceManager* self, NiTexture* entry, uint32_t* outLevel) {
-    uint32_t* out = outLevel;
+bool BSShaderResourceManager_UpdateTextureToDesiredMipLevel(BSShaderResourceManager* self, NiTexture* entry, unsigned int& outLevel) {
+    uint32_t* out = &outLevel;
     Texture* holder = entry->pRendererTexture;
     uint8_t wanted = entry->DesiredDegradeLevel;
     uint32_t level = holder->level;
@@ -939,6 +952,7 @@ void* BSShaderResourceManager_DecRefVertexBuffer(void) {
 
 // @f4 0x1428e1580
 namespace ns_BSShaderResourceManager_CreateDefaultEffectShaderProperty {
+class BSShaderResourceManager;
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
 extern "C" void* BSEffectShaderProperty_ctor(void* self);
@@ -947,7 +961,7 @@ extern "C" void BSShaderProperty_SetFlag(void* self, uint32_t flag, uint8_t valu
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-extern "C" void* BSShaderResourceManager_CreateDefaultEffectShaderProperty(void* self, uint8_t a, uint8_t b)
+extern "C" void* BSShaderResourceManager_CreateDefaultEffectShaderProperty(BSShaderResourceManager* self, bool a, bool b)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1201,6 +1215,8 @@ BSMeshLODTriShape* BSShaderResourceManager::CreateMeshLODTriShape(
 
 // @f4 0x1428e1830
 namespace ns_BSShaderResourceManager_CreateTangentSpace {
+class NiPoint2;
+class NiPoint3;
 // BSShaderResourceManager virtual function slot 47: forwards to the renderer's implementation BSGraphics_Utility_CreateTangentSpace.
 // src: RTTI (owner class)
 
@@ -1210,12 +1226,12 @@ void* BSGraphics_Utility_CreateTangentSpace(uint32_t a_first, void* a_second, ui
 class BSShaderResourceManager  // src: RTTI
 {
 public:
-	void* CreateTangentSpace(uint32_t a_first, void* a_second, uint32_t a_third, void* a_fourth, void* a_fifth,
-	                    void* a_sixth, void* a_seventh, void* a_eighth);
+	void* CreateTangentSpace(uint32_t a_first, void* a_second, uint32_t a_third, NiPoint3* a_fourth, NiPoint2* a_fifth,
+	                    NiPoint3* a_sixth, NiPoint3* a_seventh, NiPoint3* a_eighth);
 };
 
-void* BSShaderResourceManager::CreateTangentSpace(uint32_t a_first, void* a_second, uint32_t a_third, void* a_fourth,
-                                             void* a_fifth, void* a_sixth, void* a_seventh, void* a_eighth)
+void* BSShaderResourceManager::CreateTangentSpace(uint32_t a_first, void* a_second, uint32_t a_third, NiPoint3* a_fourth,
+                                             NiPoint2* a_fifth, NiPoint3* a_sixth, NiPoint3* a_seventh, NiPoint3* a_eighth)
 {
 	return BSGraphics_Utility_CreateTangentSpace(a_first, a_second, a_third, a_fourth, a_fifth, a_sixth, a_seventh, a_eighth);
 }

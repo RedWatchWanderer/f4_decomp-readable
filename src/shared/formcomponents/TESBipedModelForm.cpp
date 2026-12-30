@@ -207,7 +207,9 @@ void TESBipedModelForm::TESBipedModelForm_ClearDataComponent()
 
 // @f4 0x14014d720
 namespace ns_TESBipedModelForm_InitComponent {
-extern "C" void TESBipedModelForm_InitComponent(void* self, void* arg)
+class TESBipedModelForm;
+class TESForm;
+extern "C" void TESBipedModelForm_InitComponent(TESBipedModelForm* self, TESForm* arg)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     void** vtable1 = *reinterpret_cast<void***>(p + 8);
@@ -466,9 +468,10 @@ BGSModelMaterialSwap* TESBipedModelForm_GetWorldTESModel_TESForm(TESForm* form, 
 
 // @f4 0x14014db90
 namespace ns_TESBipedModelForm_GetWorldTESModel_SEX {
+class TESBipedModelForm;
 extern "C" int32_t BSFixedString_QLength(void* self);
 
-extern "C" void* TESBipedModelForm_GetWorldTESModel_SEX(void* self, int32_t index)
+extern "C" void* TESBipedModelForm_GetWorldTESModel_SEX(TESBipedModelForm* self, int32_t index)
 {
     int32_t idx = index;
     int32_t ok = BSFixedString_QLength(reinterpret_cast<uint8_t*>(self) + 0x10 + (static_cast<int64_t>(idx) << 6));

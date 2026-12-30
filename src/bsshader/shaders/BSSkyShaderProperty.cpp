@@ -189,18 +189,18 @@ struct BSSkyShaderProperty {
     char unknown1[8];
     uint32_t propertyValue;
 
-    void SaveBinary(NiStream* stream);
+    void SaveBinary(NiStream& stream);
 };
 
 void BSShaderProperty_SaveBinary(BSSkyShaderProperty* property, NiStream* stream);
 const char* BSFixedString_QString(const char* const* name);
 void NiStream_SaveCString(NiStream* stream, const char* name);
 
-void BSSkyShaderProperty::SaveBinary(NiStream* stream)
+void BSSkyShaderProperty::SaveBinary(NiStream& stream)
 {
-    BSShaderProperty_SaveBinary(this, stream);
-    NiStream_SaveCString(stream, BSFixedString_QString(&name));
-    NiBinaryStream* output = stream->m_pkOstr;
+    BSShaderProperty_SaveBinary(this, &stream);
+    NiStream_SaveCString(&stream, BSFixedString_QString(&name));
+    NiBinaryStream* output = stream.m_pkOstr;
     output->m_uiAbsoluteCurrentPos += output->Write(&propertyValue, sizeof(propertyValue));
 }
 }   // namespace ns_BSSkyShaderProperty_SaveBinary
@@ -498,12 +498,13 @@ void* BSSkyShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14287c6f0
 namespace ns_BSSkyShaderProperty_GetBaseTexture {
+class NiTexture;
 struct BSSkyShaderProperty {
     uint8_t pad0[0x80];
     void* field;
 };
 
-void* BSSkyShaderProperty_GetBaseTexture(BSSkyShaderProperty* obj)
+void* BSSkyShaderProperty_GetBaseTexture(const BSSkyShaderProperty* obj)
 {
     return obj->field;
 }

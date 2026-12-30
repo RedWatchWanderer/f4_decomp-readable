@@ -485,6 +485,8 @@ void TaskQueueInterface::QueueScriptFunctionCall(unsigned int aeFunc, TESObjectR
 
 // @f4 0x140d585d0
 namespace ns_TaskQueueInterface_QueueWeaponFire {
+class TESAmmo;
+class TESObjectWEAP;
 // src: PC_PDB_2019 0x140d585d0
 
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
@@ -532,10 +534,10 @@ public:
     BSPackedTaskQueue* pSecondaryQueue;
     BSPackedTaskQueue* pActiveQueue;
 
-    void QueueWeaponFire(void* apWeapon, RefStub* apRefObject, BGSEquipIndex aEquipIndex, void* apAmmo);
+    void QueueWeaponFire(TESObjectWEAP* apWeapon, RefStub* apRefObject, BGSEquipIndex aEquipIndex, TESAmmo* apAmmo);
 };
 
-void TaskQueueInterface::QueueWeaponFire(void* apWeapon, RefStub* apRefObject, BGSEquipIndex aEquipIndex, void* apAmmo) {
+void TaskQueueInterface::QueueWeaponFire(TESObjectWEAP* apWeapon, RefStub* apRefObject, BGSEquipIndex aEquipIndex, TESAmmo* apAmmo) {
     PackedTask task;
     std::memset(&task, 0, sizeof(task));
     task.type = 0x1C;
@@ -605,10 +607,10 @@ struct TaskQueueInterface
     char pad00[0x10];
     BSPackedTaskQueue* handler;
 
-    void TaskQueueInterface_QueueNodeAttach(Object* a, Object* b, uint8_t flagA, uint8_t flagB);
+    void TaskQueueInterface_QueueNodeAttach(Object* a, Object* b, bool flagA, bool flagB);
 };
 
-void TaskQueueInterface::TaskQueueInterface_QueueNodeAttach(Object* a, Object* b, uint8_t flagA, uint8_t flagB)
+void TaskQueueInterface::TaskQueueInterface_QueueNodeAttach(Object* a, Object* b, bool flagA, bool flagB)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -648,6 +650,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueNodeAttach(Object* a, Object* b
 
 // @f4 0x140d58ae0
 namespace ns_TaskQueueInterface_QueueNodeDetach {
+class NiAVObject;
 extern "C" {
 extern unsigned char TaskQueueInterface_bActive;
 extern unsigned TaskQueueInterface_ThreadID;
@@ -667,7 +670,7 @@ struct TaskQueueInterface
     BSPackedTaskQueue* pQueue;
     BSPackedTaskQueue* pSecondaryQueue;
     BSPackedTaskQueue* pActiveQueue;
-    void QueueNodeDetach(void* apObject);
+    void QueueNodeDetach(NiAVObject* apObject);
 };
 
 // BSPackedTask: 0x80 bytes; first TaskData holds an int type code, second holds a pointer.  // src: PDB 1.10.155
@@ -682,7 +685,7 @@ struct BSPackedTask
 };
 
 // TaskQueueInterface::QueueNodeDetach  // src: PDB 1.10.155
-void TaskQueueInterface::QueueNodeDetach(void* apObject)
+void TaskQueueInterface::QueueNodeDetach(NiAVObject* apObject)
 {
     if (apObject != nullptr)
     {
@@ -1019,6 +1022,7 @@ void TaskQueueInterface::QueueMHEInstantiateHitEffects(ActiveEffect* __restrict 
 
 // @f4 0x140d591d0
 namespace ns_TaskQueueInterface_QueueActiveEffectStart {
+class ActiveEffect;
 struct Message;
 
 struct Event
@@ -1035,7 +1039,7 @@ struct TaskQueueInterface
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
     BSPackedTaskQueue* pActiveQueue;
-    void QueueActiveEffectStart(void* payload);
+    void QueueActiveEffectStart(ActiveEffect* payload);
 };
 
 extern uint8_t TaskQueueInterface_bActive;
@@ -1046,7 +1050,7 @@ void memset_2(void* dest, int value, size_t size);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 void TaskQueueInterface_TaskUnpackFunc(Message*);
 
-void TaskQueueInterface::QueueActiveEffectStart(void* payload)
+void TaskQueueInterface::QueueActiveEffectStart(ActiveEffect* payload)
 {
     if (payload == 0)
         return;
@@ -1515,10 +1519,10 @@ struct TaskQueueInterface
     char pad00[0x10];
     BSPackedTaskQueue* handler;
 
-    void TaskQueueInterface_QueueActorStartCombat(void* a, void* b, uint8_t flag);
+    void TaskQueueInterface_QueueActorStartCombat(void* a, void* b, bool flag);
 };
 
-void TaskQueueInterface::TaskQueueInterface_QueueActorStartCombat(void* a, void* b, uint8_t flag)
+void TaskQueueInterface::TaskQueueInterface_QueueActorStartCombat(void* a, void* b, bool flag)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -1604,16 +1608,16 @@ struct TaskQueueInterface {
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
     BSPackedTaskQueue* pActiveQueue;
-    void QueueGetUpFromKnock(Actor* target);
+    void QueueGetUpFromKnock(Actor& target);
 };
 
-void TaskQueueInterface::QueueGetUpFromKnock(Actor* target)
+void TaskQueueInterface::QueueGetUpFromKnock(Actor& target)
 {
     Event event;
     memset(&event, 0, 0x80);
     event.type = 0xd;
-    event.payload = target;
-    _InterlockedIncrement(&target->m_uiRefCount);
+    event.payload = &target;
+    _InterlockedIncrement(&target.m_uiRefCount);
 
     if (TaskQueueInterface_bActive != 0) {
         uint32_t threadId = TaskQueueInterface_ThreadID;
@@ -1714,6 +1718,7 @@ void TaskQueueInterface::QueueHavokInit(TESObjectREFR* apRef)
 
 // @f4 0x140d5a190
 namespace ns_TaskQueueInterface_QueueHavokRemove {
+class NiAVObject;
 struct Message;
 
 struct BSPackedTaskQueue
@@ -1727,7 +1732,7 @@ struct TaskQueueInterface
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
     BSPackedTaskQueue* pActiveQueue;
-    void QueueHavokRemove(void* payload);
+    void QueueHavokRemove(NiAVObject* payload);
 };
 
 struct Event
@@ -1746,7 +1751,7 @@ void memset_2(void* dest, int value, size_t count);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 void TaskQueueInterface_TaskUnpackFunc(Message*);
 
-void TaskQueueInterface::QueueHavokRemove(void* payload)
+void TaskQueueInterface::QueueHavokRemove(NiAVObject* payload)
 {
     if (payload == 0)
         return;
@@ -2594,6 +2599,7 @@ void TaskQueueInterface::QueueAttachWeapon(Actor* source, const EventTarget& tar
 
 // @f4 0x140d5b030
 namespace ns_TaskQueueInterface_QueueRemoveWeapon {
+class TESObjectWEAP;
 // src: PC_PDB_2019 0x140d5b030
 
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
@@ -2636,10 +2642,10 @@ public:
     BSPackedTaskQueue* pSecondaryQueue;
     BSPackedTaskQueue* pActiveQueue;
 
-    void QueueRemoveWeapon(ActorStub* apActor, void* apWeapon, BGSEquipIndex aEquipIndex);
+    void QueueRemoveWeapon(ActorStub* apActor, TESObjectWEAP* apWeapon, BGSEquipIndex aEquipIndex);
 };
 
-void TaskQueueInterface::QueueRemoveWeapon(ActorStub* apActor, void* apWeapon, BGSEquipIndex aEquipIndex) {
+void TaskQueueInterface::QueueRemoveWeapon(ActorStub* apActor, TESObjectWEAP* apWeapon, BGSEquipIndex aEquipIndex) {
     PackedTask task;
     std::memset(&task, 0, sizeof(task));
     task.type = 0x13;
@@ -2666,6 +2672,7 @@ void TaskQueueInterface::QueueRemoveWeapon(ActorStub* apActor, void* apWeapon, B
 
 // @f4 0x140d5b120
 namespace ns_TaskQueueInterface_QueueReparentWeapon {
+class TESObjectWEAP;
 // src: PC_PDB_2019 0x140d5b120
 
 extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
@@ -2710,10 +2717,10 @@ public:
     BSPackedTaskQueue* pSecondaryQueue;
     BSPackedTaskQueue* pActiveQueue;
 
-    void QueueReparentWeapon(ActorStub* apActor, const void* apWeapon, BGSEquipIndex aEquipIndex, bool abDrawn);
+    void QueueReparentWeapon(ActorStub* apActor, const TESObjectWEAP* apWeapon, BGSEquipIndex aEquipIndex, bool abDrawn);
 };
 
-void TaskQueueInterface::QueueReparentWeapon(ActorStub* apActor, const void* apWeapon, BGSEquipIndex aEquipIndex, bool abDrawn) {
+void TaskQueueInterface::QueueReparentWeapon(ActorStub* apActor, const TESObjectWEAP* apWeapon, BGSEquipIndex aEquipIndex, bool abDrawn) {
     if (!apActor || !apWeapon) {
         return;
     }
@@ -2742,6 +2749,7 @@ void TaskQueueInterface::QueueReparentWeapon(ActorStub* apActor, const void* apW
 
 // @f4 0x140d5b220
 namespace ns_TaskQueueInterface_QueueAttachTorch {
+class TESObjectLIGH;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // A four-byte value passed and stored by value.
@@ -2805,13 +2813,13 @@ struct TaskQueueInterface
 	BSPackedTaskQueue* pSecondaryQueue;
 	BSPackedTaskQueue* m_handler;
 
-	void TaskQueueInterface_QueueAttachTorch(EventSource* a_source, void* a_target, BGSEquipIndex a_value);
+	void TaskQueueInterface_QueueAttachTorch(EventSource* a_source, TESObjectLIGH* a_target, BGSEquipIndex a_value);
 };
 
 // Builds an event of kind 0x30 for a source and a target; when events are handled at once and this is not the
 // thread that owns the queue, the handler is offered it under the global lock; otherwise, or when the handler
 // declines it, it is queued.
-void TaskQueueInterface::TaskQueueInterface_QueueAttachTorch(EventSource* a_source, void* a_target, BGSEquipIndex a_value)
+void TaskQueueInterface::TaskQueueInterface_QueueAttachTorch(EventSource* a_source, TESObjectLIGH* a_target, BGSEquipIndex a_value)
 {
 	if (!a_source || !a_target)
 		return;
@@ -2849,6 +2857,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueAttachTorch(EventSource* a_sour
 
 // @f4 0x140d5b320
 namespace ns_TaskQueueInterface_QueueAttachAmmo {
+class TESAmmo;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // A four-byte value passed and stored by value.
@@ -2912,13 +2921,13 @@ struct TaskQueueInterface
 	BSPackedTaskQueue* pSecondaryQueue;
 	BSPackedTaskQueue* m_handler;
 
-	void TaskQueueInterface_QueueAttachAmmo(EventSource* a_source, void* a_target, BGSEquipIndex a_value);
+	void TaskQueueInterface_QueueAttachAmmo(EventSource* a_source, TESAmmo* a_target, BGSEquipIndex a_value);
 };
 
 // Builds an event of kind 0x2f for a source and a target; when events are handled at once and this is not the
 // thread that owns the queue, the handler is offered it under the global lock; otherwise, or when the handler
 // declines it, it is queued.
-void TaskQueueInterface::TaskQueueInterface_QueueAttachAmmo(EventSource* a_source, void* a_target, BGSEquipIndex a_value)
+void TaskQueueInterface::TaskQueueInterface_QueueAttachAmmo(EventSource* a_source, TESAmmo* a_target, BGSEquipIndex a_value)
 {
 	if (!a_source || !a_target)
 		return;
@@ -3141,6 +3150,7 @@ void TaskQueueInterface::QueueCharacterReset3D(Actor* apActor, bool abReloadAll,
 
 // @f4 0x140d5b990
 namespace ns_TaskQueueInterface_QueueActorSetPosition {
+class TESObjectCELL;
 extern "C" void* __cdecl memset(void* dst, int val, unsigned long long size);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -3182,12 +3192,12 @@ struct TaskQueueInterface {
     unsigned char unk0[0x10];
     BSPackedTaskQueue* queue;
 
-    void QueueActorSetPosition(Actor* actor, void* p60, const NiPoint3& pos, float f48, bool b50, bool b58);
+    void QueueActorSetPosition(Actor* actor, TESObjectCELL* p60, const NiPoint3& pos, float f48, bool b50, bool b58);
     static void TaskUnpackFunc(const BSPackedTask& task);
 };
 
 // src: PC_PDB_2019 0x140d5b990
-void TaskQueueInterface::QueueActorSetPosition(Actor* actor, void* apActor, const NiPoint3& pos, float f48, bool b50, bool b58) {
+void TaskQueueInterface::QueueActorSetPosition(Actor* actor, TESObjectCELL* apActor, const NiPoint3& pos, float f48, bool b50, bool b58) {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x1D;
@@ -3259,18 +3269,18 @@ struct TaskQueueInterface
     char pad00[0x10];
     BSPackedTaskQueue* handler;
 
-    void TaskQueueInterface_QueueActorSetRotation(Actor* target, const NiPoint3* position);
+    void TaskQueueInterface_QueueActorSetRotation(Actor* target, const NiPoint3& position);
 };
 
-void TaskQueueInterface::TaskQueueInterface_QueueActorSetRotation(Actor* target, const NiPoint3* position)
+void TaskQueueInterface::TaskQueueInterface_QueueActorSetRotation(Actor* target, const NiPoint3& position)
 {
     Request request;
     memset(&request, 0, sizeof(request));
     request.type = 0x1e;
     request.target = target;
-    request.x = position->x;
-    request.y = position->y;
-    request.z = position->z;
+    request.x = position.x;
+    request.y = position.y;
+    request.z = position.z;
     _InterlockedIncrement(&target->refCount);
     if (TaskQueueInterface_bActive)
     {
@@ -3307,7 +3317,7 @@ struct BSPackedTaskQueue {
 struct TaskQueueInterface {
     uint8_t pad[0x10];
     BSPackedTaskQueue* pActiveQueue;                      // 0x10
-    void QueueActorTriggerPain(Actor* target, uint8_t valueA, uint8_t valueB);
+    void QueueActorTriggerPain(Actor* target, bool valueA, bool valueB);
 };
 
 struct Msg {
@@ -3330,7 +3340,7 @@ extern bool TaskQueueInterface_bActive;
 extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
-void TaskQueueInterface::QueueActorTriggerPain(Actor* target, uint8_t valueA, uint8_t valueB)
+void TaskQueueInterface::QueueActorTriggerPain(Actor* target, bool valueA, bool valueB)
 {
     Msg msg;
     memset(&msg, 0, sizeof(msg));
@@ -3710,6 +3720,7 @@ void TaskQueueInterface::QueueAttachHazardLight(Hazard* apHazard)
 
 // @f4 0x140d5d0c0
 namespace ns_TaskQueueInterface_QueueAddDecalEmitter {
+class BGSDecalEmitter;
 // Game globals and helper routines used by this function.
 extern "C" unsigned char TaskQueueInterface_bActive;
 extern "C" uint32_t TaskQueueInterface_ThreadID;
@@ -3758,7 +3769,7 @@ struct TaskQueueInterface {
 
 // Delivers a message, dispatching it directly when the calling thread already
 // owns the processing lock and through the sink otherwise.
-extern "C" void TaskQueueInterface_QueueAddDecalEmitter(TaskQueueInterface* self, void* source)
+extern "C" void TaskQueueInterface_QueueAddDecalEmitter(TaskQueueInterface* self, BGSDecalEmitter* source)
 {
     ScriptMessage msg;
     memset_2(&msg, 0, sizeof(msg));
@@ -3994,6 +4005,8 @@ void TaskQueueInterface::TaskQueueInterface_QueueDisableReference(TESObjectREFR*
 
 // @f4 0x140d5d7b0
 namespace ns_TaskQueueInterface_QueueMoveRefToNewSpace {
+class TESObjectCELL;
+class TESWorldSpace;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
 extern char TaskQueueInterface_bActive;
@@ -4032,10 +4045,10 @@ struct TaskQueueInterface
     char pad00[0x10];
     BSPackedTaskQueue* handler;
 
-    void TaskQueueInterface_QueueMoveRefToNewSpace(TESObjectREFR* a, void* b, void* c);
+    void TaskQueueInterface_QueueMoveRefToNewSpace(TESObjectREFR* a, TESObjectCELL* b, TESWorldSpace* c);
 };
 
-void TaskQueueInterface::TaskQueueInterface_QueueMoveRefToNewSpace(TESObjectREFR* a, void* b, void* c)
+void TaskQueueInterface::TaskQueueInterface_QueueMoveRefToNewSpace(TESObjectREFR* a, TESObjectCELL* b, TESWorldSpace* c)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -4142,6 +4155,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueTutorialMenu(uint32_t value)
 
 // @f4 0x140d5da50
 namespace ns_TaskQueueInterface_QueueApplyPerk {
+class BGSPerk;
 extern "C" void* __cdecl memset(void* dst, int val, unsigned long long size);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -4182,12 +4196,12 @@ struct TaskQueueInterface {
     unsigned char unk0[0x10];
     BSPackedTaskQueue* queue;
 
-    void QueueApplyPerk(TESObjectREFR* refr, void* perk, bool flag1, bool flag2);
+    void QueueApplyPerk(TESObjectREFR* refr, BGSPerk* perk, unsigned char flag1, unsigned char flag2);
     static void TaskUnpackFunc(const BSPackedTask& task);
 };
 
 // src: PC_PDB_2019 0x140d5da50
-void TaskQueueInterface::QueueApplyPerk(TESObjectREFR* refr, void* perk, bool flag1, bool flag2) {
+void TaskQueueInterface::QueueApplyPerk(TESObjectREFR* refr, BGSPerk* perk, unsigned char flag1, unsigned char flag2) {
     if (!refr || !perk) {
         return;
     }
@@ -4306,10 +4320,10 @@ struct TaskQueueInterface
     char pad00[0x10];
     BSPackedTaskQueue* handler;
 
-    void TaskQueueInterface_QueueUpdateActorInWater(const uint32_t* id, uint8_t flag);
+    void TaskQueueInterface_QueueUpdateActorInWater(const uint32_t* id, bool flag);
 };
 
-void TaskQueueInterface::TaskQueueInterface_QueueUpdateActorInWater(const uint32_t* id, uint8_t flag)
+void TaskQueueInterface::TaskQueueInterface_QueueUpdateActorInWater(const uint32_t* id, bool flag)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -4500,11 +4514,11 @@ struct TaskQueueInterface {
     BSPackedTaskQueue* pSecondaryQueue;
     BSPackedTaskQueue* queue;
 
-    void TaskQueueInterface_QueuePlayerPassTime(uint32_t value, bool flag);
+    void TaskQueueInterface_QueuePlayerPassTime(int value, bool flag);
 };
 
 // Builds a type-100 message; off the main thread it is queued when possible, otherwise it is handled at once.
-void TaskQueueInterface::TaskQueueInterface_QueuePlayerPassTime(uint32_t value, bool flag)
+void TaskQueueInterface::TaskQueueInterface_QueuePlayerPassTime(int value, bool flag)
 {
     TaskMessage message;
     memset(&message, 0, sizeof(message));
@@ -4921,6 +4935,7 @@ void TaskQueueInterface::QueueBreakableParticleFX(uint32_t value, RefCounted* ob
 
 // @f4 0x140d5f120
 namespace ns_TaskQueueInterface_QueueRebuildBendableSpline {
+class TESObjectREFR;
 struct NiRefObject { void* vtbl; long refCount; };
 struct BSPackedTask {
     unsigned int type;
@@ -4941,7 +4956,7 @@ struct TaskQueueInterface {
     BSPackedTaskQueue* pad0;
     BSPackedTaskQueue* pad8;
     BSPackedTaskQueue* queue;
-    void QueueRebuildBendableSpline(TESObjectREFR* ref, bool createPhysics, NiRefObject* child);
+    void QueueRebuildBendableSpline(TESObjectREFR& ref, bool createPhysics, NiRefObject* child);
 };
 
 extern bool TESObjectREFR_IsSpline(TESObjectREFR* r);
@@ -4952,14 +4967,14 @@ extern unsigned int TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-void TaskQueueInterface::QueueRebuildBendableSpline(TESObjectREFR* ref, bool createPhysics, NiRefObject* child)
+void TaskQueueInterface::QueueRebuildBendableSpline(TESObjectREFR& ref, bool createPhysics, NiRefObject* child)
 {
-    if (TESObjectREFR_IsSpline(ref)) {
+    if (TESObjectREFR_IsSpline(&ref)) {
         BSPackedTask task;
         memset(&task, 0, sizeof(task));
         task.type = 0x76;
         unsigned int tmp;
-        task.handle = *TESObjectREFR_GetHandle(ref, &tmp);
+        task.handle = *TESObjectREFR_GetHandle(&ref, &tmp);
         task.flag = createPhysics;
         task.node = child;
         if (child) _InterlockedIncrement(&child->refCount);
@@ -5106,20 +5121,20 @@ struct TaskQueueInterface {
     unsigned char unk0[0x10];
     BSPackedTaskQueue* queue;
 
-    void QueueProcessWorkshopSwitchEvent(TESObjectREFR* a1, TESObjectREFR* a2, bool flag);
+    void QueueProcessWorkshopSwitchEvent(TESObjectREFR& a1, TESObjectREFR& a2, bool flag);
     static void TaskUnpackFunc(const BSPackedTask& task);
 };
 
 // src: PC_PDB_2019 0x140d5f310
-void TaskQueueInterface::QueueProcessWorkshopSwitchEvent(TESObjectREFR* self, TESObjectREFR* arWorkshop, bool flag) {
-    if (!Workshop::IsWorkshopActi(*self) || !Workshop::IsWorkshopItem(*arWorkshop)) {
+void TaskQueueInterface::QueueProcessWorkshopSwitchEvent(TESObjectREFR& self, TESObjectREFR& arWorkshop, bool flag) {
+    if (!Workshop::IsWorkshopActi(self) || !Workshop::IsWorkshopItem(arWorkshop)) {
         return;
     }
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x7F;
-    task.h1 = self->GetHandle();
-    task.h2 = arWorkshop->GetHandle();
+    task.h1 = self.GetHandle();
+    task.h2 = arWorkshop.GetHandle();
     task.flag = flag;
     if (TaskQueueInterface_bActive) {
         unsigned long tid = TaskQueueInterface_ThreadID;
@@ -5138,6 +5153,7 @@ void TaskQueueInterface::QueueProcessWorkshopSwitchEvent(TESObjectREFR* self, TE
 
 // @f4 0x140d5f430
 namespace ns_TaskQueueInterface_QueueProcessWorkshopDestructionEvent {
+class TESObjectREFR;
 struct BSPackedTask {
     unsigned int type;
     unsigned int pad4;
@@ -5158,7 +5174,7 @@ struct TaskQueueInterface {
     BSPackedTaskQueue* pad0;
     BSPackedTaskQueue* pad8;
     BSPackedTaskQueue* queue;
-    void QueueProcessWorkshopDestructionEvent(TESObjectREFR* a, TESObjectREFR* b, bool flagA, bool flagB);
+    void QueueProcessWorkshopDestructionEvent(TESObjectREFR& a, TESObjectREFR& b, bool flagA, bool flagB);
 };
 
 extern bool Workshop_IsWorkshopActi(TESObjectREFR* r);
@@ -5170,16 +5186,16 @@ extern unsigned int TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
-void TaskQueueInterface::QueueProcessWorkshopDestructionEvent(TESObjectREFR* a, TESObjectREFR* b, bool flagA, bool flagB)
+void TaskQueueInterface::QueueProcessWorkshopDestructionEvent(TESObjectREFR& a, TESObjectREFR& b, bool flagA, bool flagB)
 {
-    if (Workshop_IsWorkshopActi(a) && Workshop_IsWorkshopItem(b)) {
+    if (Workshop_IsWorkshopActi(&a) && Workshop_IsWorkshopItem(&b)) {
         BSPackedTask task;
         memset(&task, 0, sizeof(task));
         task.type = 0x80;
         unsigned int tmpA;
         unsigned int tmpB;
-        task.handleA = *TESObjectREFR_GetHandle(a, &tmpB);
-        task.handleB = *TESObjectREFR_GetHandle(b, &tmpA);
+        task.handleA = *TESObjectREFR_GetHandle(&a, &tmpB);
+        task.handleB = *TESObjectREFR_GetHandle(&b, &tmpA);
         task.flagA = flagA;
         task.flagB = flagB;
         if (TaskQueueInterface_bActive) {
@@ -5337,6 +5353,7 @@ void TaskPoster::QueueOrRunTask(uint32_t a, uint32_t b, uint32_t c, uint32_t d) 
 
 // @f4 0x140d5f700
 namespace ns_TaskQueueInterface_QueueAttackedBy {
+class EffectItem;
 extern "C" void* __cdecl memset(void* dst, int val, unsigned long long size);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -5387,17 +5404,17 @@ struct TaskQueueInterface {
     unsigned char unk0[0x10];
     BSPackedTaskQueue* queue;
 
-    void QueueAttackedBy(Actor* a1, Actor* a2, Arg3Obj* a3, void* a4);
+    void QueueAttackedBy(Actor& a1, Actor& a2, Arg3Obj* a3, EffectItem* a4);
     static void TaskUnpackFunc(const BSPackedTask& task);
 };
 
 // src: PC_PDB_2019 0x140d5f700
-void TaskQueueInterface::QueueAttackedBy(Actor* self, Actor* arAttacked, Arg3Obj* arAttacker, void* apWeapon) {
+void TaskQueueInterface::QueueAttackedBy(Actor& self, Actor& arAttacked, Arg3Obj* arAttacker, EffectItem* apWeapon) {
     BSPackedTask task;
     memset(&task, 0, sizeof(task));
     task.type = 0x78;
-    task.h1 = self->GetActorHandle();
-    task.h2 = arAttacked->GetActorHandle();
+    task.h1 = self.GetActorHandle();
+    task.h2 = arAttacked.GetActorHandle();
     task.p1 = arAttacker;
     task.p2 = apWeapon;
     if (arAttacker && arAttacker->inner) {
@@ -5530,10 +5547,10 @@ struct TaskQueueInterface
     char pad00[0x10];
     BSPackedTaskQueue* handler;
 
-    void TaskQueueInterface_QueueStopInteractingQuick(const uint32_t* id, uint8_t flagA, uint8_t flagB);
+    void TaskQueueInterface_QueueStopInteractingQuick(const uint32_t* id, bool flagA, bool flagB);
 };
 
-void TaskQueueInterface::TaskQueueInterface_QueueStopInteractingQuick(const uint32_t* id, uint8_t flagA, uint8_t flagB)
+void TaskQueueInterface::TaskQueueInterface_QueueStopInteractingQuick(const uint32_t* id, bool flagA, bool flagB)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -5651,6 +5668,7 @@ void SendReference(void* holder, RefObject* ref)
 
 // @f4 0x140d5ff50
 namespace ns_TaskQueueInterface_QueueEquipItem {
+class TESBoundObject;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
 extern char TaskQueueInterface_bActive;
@@ -5686,10 +5704,10 @@ struct TaskQueueInterface
     char pad00[0x10];
     BSPackedTaskQueue* handler;
 
-    void TaskQueueInterface_QueueEquipItem(const uint32_t* id, void* target, uint8_t flagA, uint8_t flagB);
+    void TaskQueueInterface_QueueEquipItem(const uint32_t* id, TESBoundObject* target, bool flagA, bool flagB);
 };
 
-void TaskQueueInterface::TaskQueueInterface_QueueEquipItem(const uint32_t* id, void* target, uint8_t flagA, uint8_t flagB)
+void TaskQueueInterface::TaskQueueInterface_QueueEquipItem(const uint32_t* id, TESBoundObject* target, bool flagA, bool flagB)
 {
     Request request;
     memset(&request, 0, sizeof(request));
@@ -5727,6 +5745,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueEquipItem(const uint32_t* id, v
 
 // @f4 0x140d60120
 namespace ns_TaskQueueInterface_QueueInventoryItemStackUpdated {
+class TESBoundObject;
 extern "C" void BSSpinLock_Lock(void* lock, uint32_t spin);
 extern "C" void TaskQueueInterface_TaskUnpackFunc(void* message);
 extern "C" void* memset_2(void* destination, int value, size_t count);
@@ -5766,11 +5785,11 @@ struct TaskQueueInterface
 {
     uint8_t m_auGap00[0x10];
     BSPackedTaskQueue* pActiveQueue;  // 0x10
-    void QueueInventoryItemStackUpdated(const uint32_t* value, void* payload);
+    void QueueInventoryItemStackUpdated(const uint32_t* value, TESBoundObject* payload);
 };
 
 // src: reasoned name — posts the value and payload to the sink, or queues them.
-void TaskQueueInterface::QueueInventoryItemStackUpdated(const uint32_t* value, void* payload)
+void TaskQueueInterface::QueueInventoryItemStackUpdated(const uint32_t* value, TESBoundObject* payload)
 {
     if (!payload)
         return;

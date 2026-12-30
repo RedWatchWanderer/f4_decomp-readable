@@ -1140,7 +1140,7 @@ struct TESRegion {
     TESRegionDataList* pDataList;
 };
 
-extern "C" void* TESRegion_GetWeatherOfType(TESRegion* self, int value)
+extern "C" void* TESRegion_GetWeatherOfType(const TESRegion* self, unsigned int value)
 {
     void* p = self->pDataList;
     if (p != nullptr) {
@@ -1168,7 +1168,7 @@ void* TESWeatherList_GetRandomWeather(void* data);
 
 class TESWeather;
 struct TESRegion {
-    void TESRegion_SetCurrentWeather(void* candidate);
+    void TESRegion_SetCurrentWeather(TESWeather* candidate);
 
     uint8_t unk00[0x20];
     EntryList* pDataList;
@@ -1177,7 +1177,7 @@ struct TESRegion {
 };
 
 // Selects the candidate when the type-3 entry accepts it, else that entry's default.
-void TESRegion::TESRegion_SetCurrentWeather(void* candidate) {
+void TESRegion::TESRegion_SetCurrentWeather(TESWeather* candidate) {
     if (pDataList) {
         ListEntry* entry = TESRegionDataList_Find(pDataList, 3);
         if (entry && TESWeatherList_UsesWeather(entry->data, candidate)) {
@@ -1230,6 +1230,8 @@ void* TESRegion::TESRegion_SelectWeather()
 
 // @f4 0x14028b850
 namespace ns_TESRegion_UsesWeather {
+class TESRegion;
+class TESWeather;
 extern "C" void* TESRegionDataList_Find(void* self, uint32_t type);
 extern "C" bool TESWeatherList_UsesWeather(void* self, void* arg);
 
@@ -1872,10 +1874,10 @@ struct TESRegion {
     uint64_t unk10;
     uint64_t unk18;
     TESRegionDataList* pDataList;
-    void* GetRegionDataList();
+    TESRegionDataList* GetRegionDataList();
 };
 
-void* TESRegion::GetRegionDataList() {
+TESRegionDataList* TESRegion::GetRegionDataList() {
     return pDataList;
 }
 }   // namespace ns_TESRegion_GetRegionDataList
@@ -1935,10 +1937,10 @@ struct TESRegion {
     uint64_t pDataList;
     uint64_t pPointLists;
     TESWorldSpace* pWorldSpace;
-    void* GetWorldSpace();
+    TESWorldSpace* GetWorldSpace();
 };
 
-void* TESRegion::GetWorldSpace() {
+TESWorldSpace* TESRegion::GetWorldSpace() {
     return pWorldSpace;
 }
 }   // namespace ns_TESRegion_GetWorldSpace

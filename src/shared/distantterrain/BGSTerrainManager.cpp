@@ -63,7 +63,7 @@ extern uint64_t BGSTerrainManager_spLODLandRootPerLevel_1_m_pObject;
 extern uint64_t BGSTerrainManager_spLODLandRootPerLevel_2_m_pObject;
 extern uint64_t BGSTerrainManager_spLODLandRootPerLevel_3_m_pObject;
 
-uint64_t BGSTerrainManager_GetLODLandRootForLevel(int size)
+uint64_t BGSTerrainManager_GetLODLandRootForLevel(unsigned int size)
 {
     switch (size)
     {
@@ -347,6 +347,7 @@ void BGSTerrainManager_UpdateTreeLOD_TESObjectREFR(unsigned __int64 auiArg0, TES
 
 // @f4 0x1407c2240
 namespace ns_BGSTerrainManager_UpdateTreeLOD_TESObjectCELL {
+class TESObjectCELL;
 class BGSTerrainNode;
 struct BGSTerrainManager {
     uint8_t unk00[0x10];
@@ -378,7 +379,7 @@ void* BGSTerrainNode_GetNodeForPoint(void* manager, Object2* point, uint32_t fla
 void TESObjectCELL_GetDataXandY(void* source, Local* local, uint32_t* b);
 void BGSTerrainManager_SetNeedsImmediateUpdate(void* obj, Local* local, uint32_t* b);
 
-void BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(BGSTerrainManager* obj, void* source)
+void BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(BGSTerrainManager* obj, TESObjectCELL* source)
 {
     if (!source)
         return;

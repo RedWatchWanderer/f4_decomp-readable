@@ -174,10 +174,11 @@ bool CompanionWarpUtil::CompanionWarpUtil_ProcessPathFailureWarpRequest(Movement
 
 // @f4 0x140837a00
 namespace ns_CompanionWarpUtil_GetDistanceToCurrentGoal {
+class CompanionWarpUtil;
 extern "C" void* Actor_QMovementControllerNPC(void* self);
 extern "C" void* IMovementQueryPathFollowing_TypeString;
 
-extern "C" float CompanionWarpUtil_GetDistanceToCurrentGoal(void* self, void* obj)
+extern "C" float CompanionWarpUtil_GetDistanceToCurrentGoal(CompanionWarpUtil* self, void* obj)
 {
     float result = 0.0f;
     void* p = Actor_QMovementControllerNPC(obj);

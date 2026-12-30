@@ -360,6 +360,8 @@ void hkpRagdollConstraintData::setAsymmetricConeAngle(float cone_min, float cone
 
 // @f4 0x1419301f0
 namespace ns_hkpRagdollConstraintData_setMotor {
+class hkpConstraintMotor;
+class hkpRagdollConstraintData;
 struct Object;
 
 struct Object
@@ -402,7 +404,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkpRagdollConstraintData_setMotor(void* apArg1, int apArg2, void* apArg3)
+void hkpRagdollConstraintData_setMotor(hkpRagdollConstraintData* apArg1, int apArg2, hkpConstraintMotor* apArg3)
 {
     if (apArg3 != 0)
     {
@@ -427,6 +429,7 @@ void hkpRagdollConstraintData_setTwistMotor(void* apArg1, void* apArg2)
 
 // @f4 0x1419302a0
 namespace ns_hkpRagdollConstraintData_getTwistMotor {
+class hkpConstraintMotor;
 struct hkpRagdollConstraintData;
 
 struct hkpRagdollConstraintData
@@ -453,6 +456,7 @@ void hkpRagdollConstraintData_setPlaneMotor(void* apArg1, void* apArg2)
 
 // @f4 0x1419302d0
 namespace ns_hkpRagdollConstraintData_getPlaneMotor {
+class hkpConstraintMotor;
 struct hkpRagdollConstraintData;
 
 struct hkpRagdollConstraintData
@@ -479,6 +483,7 @@ void hkpRagdollConstraintData_setConeMotor(void* apArg1, void* apArg2)
 
 // @f4 0x141930300
 namespace ns_hkpRagdollConstraintData_getConeMotor {
+class hkpConstraintMotor;
 struct hkpRagdollConstraintData;
 
 struct hkpRagdollConstraintData
@@ -667,7 +672,7 @@ struct hkpRagdollConstraintData
 };
 
 
-float hkpRagdollConstraintData_getBreachImpulse(hkpRagdollConstraintData* apArg1)
+float hkpRagdollConstraintData_getBreachImpulse(const hkpRagdollConstraintData* apArg1)
 {
     return apArg1->m_atoms_m_ballSocket_m_breachImpulse;
 }
@@ -751,7 +756,7 @@ struct hkpRagdollConstraintData
     uint8_t m_atoms_m_ballSocket_m_bodiesToNotify;
 };
 
-uint32_t hkpRagdollConstraintData_getNotifiedBodyIndex(hkpRagdollConstraintData* object)
+uint32_t hkpRagdollConstraintData_getNotifiedBodyIndex(const hkpRagdollConstraintData* object)
 {
     return object->m_atoms_m_ballSocket_m_bodiesToNotify >> 1;
 }
@@ -863,6 +868,7 @@ uint32_t* hkpRagdollConstraintData_setInertiaStabilizationFactor(State* state, u
 
 // @f4 0x1419305d0
 namespace ns_hkpRagdollConstraintData_getRuntimeInfo {
+class hkpRagdollConstraintData;
 struct RuntimeInfo;
 
 struct RuntimeInfo
@@ -872,7 +878,7 @@ struct RuntimeInfo
 };
 
 
-void hkpRagdollConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpRagdollConstraintData_getRuntimeInfo(const hkpRagdollConstraintData* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
     apArg3->m_numSolverResults = 0x12;
     apArg3->m_sizeOfExternalRuntime = 0xb0;

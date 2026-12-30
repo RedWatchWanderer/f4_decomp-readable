@@ -211,7 +211,7 @@ struct hkbExtrapolatingTransitionEffect
 };
 
 
-bool hkbExtrapolatingTransitionEffect_canRecycleOutput(hkbExtrapolatingTransitionEffect* apArg1)
+bool hkbExtrapolatingTransitionEffect_canRecycleOutput(const hkbExtrapolatingTransitionEffect* apArg1)
 {
     return (apArg1->m2a4 != 0);
 }
@@ -322,7 +322,7 @@ struct hkbExtrapolatingTransitionEffect
 };
 
 
-float hkbExtrapolatingTransitionEffect_getTransitionDuration(hkbExtrapolatingTransitionEffect* apArg1)
+float hkbExtrapolatingTransitionEffect_getTransitionDuration(const hkbExtrapolatingTransitionEffect* apArg1)
 {
     if (apArg1->m_isFromGeneratorActive != 0)
     {

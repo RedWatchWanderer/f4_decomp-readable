@@ -1579,7 +1579,7 @@ extern char ProcessObjectsLocal_vftable_TextureUpdateStage[];
 extern char ProcessObjectsLocal_vftable_BSShaderProperty[];
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* ProcessObjectsLocal_ctor(char* self, char* apRoot, uint8_t aUndo, uint8_t aWait)
+char* ProcessObjectsLocal_ctor(char* self, char* apRoot, bool aUndo, bool aWait)
 {
     *reinterpret_cast<char**>((self + 0x24)) = reinterpret_cast<char*>(0x1000000);
     *reinterpret_cast<char**>((self + 0x10)) = 0;
@@ -3031,10 +3031,11 @@ void ProcessObjects::ProcessObjects_ResetFrame()
 
 // @f4 0x140d6c540
 namespace ns_ProcessObjects1_Run {
+class ProcessObjects1;
 extern void* Main_pObjectLOD;
 void ProcessObjects_UpdateRec(void*, void*);
 
-void ProcessObjects1_Run(void* apArg1)
+void ProcessObjects1_Run(ProcessObjects1* apArg1)
 {
     ProcessObjects_UpdateRec(apArg1, Main_pObjectLOD);
 }
@@ -3520,13 +3521,14 @@ bool TextureUpdateStage::TestBatch() {
 
 // @f4 0x140d6d110
 namespace ns_TextureUpdateStage_TryAddToBatch {
+class NiTexture;
 extern unsigned char TextureUpdateStage_uiTextureBatchTag[];
 extern void* TextureUpdateStage_pCurTextureBatch;
 extern unsigned char TextureUpdateStage_uiTextureBatchTagValue[];
 
 void BSTextureStreamer_TryAddToBatch(void*, void*, void*, void*, uint32_t);
 
-void TextureUpdateStage_TryAddToBatch(void* object, uint32_t value)
+void TextureUpdateStage_TryAddToBatch(NiTexture* object, uint32_t value)
 {
     BSTextureStreamer_TryAddToBatch(TextureUpdateStage_pCurTextureBatch, object, TextureUpdateStage_uiTextureBatchTag, TextureUpdateStage_uiTextureBatchTagValue, value);
 }

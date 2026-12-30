@@ -216,6 +216,7 @@ bool AnimationClipDataSingleton::AnimationClipData::GetEventTime(const BSFixedSt
 
 // @f4 0x14160e970
 namespace ns_AnimationClipDataSingleton_GetClipInformation {
+class AnimationClipDataSingleton;
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern unsigned char str_empty[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
@@ -238,6 +239,7 @@ void AnimationClipDataSingleton_GetClipInformation(void* apArg1, void* apArg2, v
 
 // @f4 0x14160ee10
 namespace ns_AnimationClipDataSingleton_QueueSubgraphAndOffsetData {
+class AnimationClipDataSingleton;
 // src: symbol map - a 260-character string buffer that may point at an external string instead.
 class FixedStringBuffer260 {
 public:
@@ -259,7 +261,7 @@ void BShkbHkxDB_QueuedHandles_AddRequest(void* output, const char* path, void* r
 extern char SubgraphClipDataDBDataNameSC[];
 
 // src: strings "%llu.txt" and "Meshes\\AnimTextData\\AnimationOffsets" - load the animation offsets file for an id.
-void AnimationClipDataSingleton_QueueSubgraphAndOffsetData(void* unused, const uint64_t* id, void* output)
+void AnimationClipDataSingleton_QueueSubgraphAndOffsetData(AnimationClipDataSingleton* unused, const uint64_t* id, void* output)
 {
     FixedStringBuffer260 fileName;
     FixedStringBuffer260 path;
@@ -617,7 +619,7 @@ class AnimationClipDataSingleton : public BSTEventSink<AnimationDataSetupEvent>,
                                     public BSTSingletonSDM<AnimationClipDataSingleton, BSTSingletonSDMOpStaticBuffer>
 {
 private:
-    void AddAnimationOffsetData(const BSFixedString& arAnimationFilepathC, BoundAnimationData* arBoundData);
+    void AddAnimationOffsetData(const BSFixedString& arAnimationFilepathC, BoundAnimationData& arBoundData);
 
     BSTHashMap<BSFixedString, const LoadedGraphData*, BSTDefaultScatterTable> mClipGeneratorData;   // 0x18
     BSTHashMap<BSFixedString, BoundAnimationData*, BSTDefaultScatterTable> mAnimationOffsetData;        // 0x48
@@ -626,7 +628,7 @@ private:
 };
 
 void AnimationClipDataSingleton::AddAnimationOffsetData(const BSFixedString& arAnimationFilepathC,
-                                                        BoundAnimationData* arBoundData)
+                                                        BoundAnimationData& arBoundData)
 {
     BSWriteLocker locker(&ClipDataSingletonLock);
     OffsetDataKernel* pTable = &mAnimationOffsetData.mTable;
@@ -634,7 +636,7 @@ void AnimationClipDataSingleton::AddAnimationOffsetData(const BSFixedString& arA
     BSCRC32::GenerateCRC(uiCRC, (unsigned __int64&)arAnimationFilepathC, 0);
     const unsigned int uiHash = uiCRC;
     OffsetDataKernel::NoOpPreviousValueFunctor previous;
-    while (!pTable->SetAt(pTable->pEntries, uiHash, arAnimationFilepathC, arBoundData, previous))
+    while (!pTable->SetAt(pTable->pEntries, uiHash, arAnimationFilepathC, &arBoundData, previous))
         pTable->Rehash();
     locker.Release();
 }
@@ -942,7 +944,7 @@ uint64_t AnimationClipDataSingleton_AddAnimationOffsetData(uint64_t, uint64_t, u
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton;
 
-uint64_t BoundAnimationData_ctor(uint64_t self, uint64_t arAnimationFilepathC, float aDurationC, uint64_t arTranslationDataAC, uint64_t arRotationDataAC, uint8_t aEventCount, uint8_t abShouldBoundAnimationsAddToSingletonC)
+uint64_t BoundAnimationData_ctor(uint64_t self, uint64_t arAnimationFilepathC, float aDurationC, uint64_t arTranslationDataAC, uint64_t arRotationDataAC, uint8_t aEventCount, bool abShouldBoundAnimationsAddToSingletonC)
 {
     *reinterpret_cast<uint32_t*>(self) = 0;
     BSTInterpolatorData_NiPoint3_ctor((self + 8), arTranslationDataAC, 1);
@@ -5000,9 +5002,10 @@ AnimBoundDataTemp::AnimBoundDataTemp(const char* apAnimationName, float afDurati
 
 // @f4 0x1416160f0
 namespace ns_ClipGeneratorData_ctor {
+class ClipGeneratorData;
 void BSFixedString_ctor(void* apThis);
 
-void* ClipGeneratorData_ctor(void* apThis)
+void* ClipGeneratorData_ctor(ClipGeneratorData* apThis)
 {
 	BSFixedString_ctor(apThis);
 	return apThis;

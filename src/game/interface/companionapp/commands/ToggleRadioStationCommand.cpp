@@ -123,7 +123,7 @@ void* PipboyRadioData_GetRadioStation(void*, int);
 void* MemoryManager_Allocate(void*, int, int, int);
 void* MemoryManager_UpdateInitState(void*, void*);
 
-void* ToggleRadioStationCommand_DoValidate(ToggleRadioStationCommand* apArg1)
+void* ToggleRadioStationCommand_DoValidate(const ToggleRadioStationCommand* apArg1)
 {
     void* result = PipboyRadioData_GetRadioStation(&BSTSingletonSDMBase_pinstanceS_PipboyDataManager->ma28, apArg1->uiRadioStationId);
     if (MemoryManager_Instance_uiinitFence != 2)

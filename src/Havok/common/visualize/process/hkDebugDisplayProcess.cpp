@@ -1451,6 +1451,7 @@ unsigned char* hkDebugDisplayHandler_doesSupportHashes(const void* context, unsi
 
 // @f4 0x1418ea8e0
 namespace ns_hkProcess_getConsumableCommands {
+class hkProcess;
 struct Object;
 struct Object2;
 
@@ -1465,7 +1466,7 @@ struct Object2
 };
 
 
-int hkProcess_getConsumableCommands(void* apArg1, Object* apArg2, Object2* apArg3)
+int hkProcess_getConsumableCommands(hkProcess* apArg1, Object* apArg2, Object2* apArg3)
 {
     apArg2->m0 = 0;
     apArg3->m0 = 0;

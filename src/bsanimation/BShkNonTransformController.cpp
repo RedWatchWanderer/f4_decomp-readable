@@ -106,6 +106,7 @@ bool BShkNonTransformController_ConstructionInfo_SetString(char* dest, const cha
 
 // @f4 0x1416e6a60
 namespace ns_BShkNonTransformController_Create_hkStringPtr {
+class NiAVObject;
 struct ConstructionInfo
 {
     void* m0;
@@ -135,7 +136,7 @@ Object* BSTFactoryManager_GetFactory_BShkNonTransformController(void*, void*) th
 void* BSFixedString_ctor_char(BSFixedString*, const char*) throw();
 void BSFixedString_dtor(BSFixedString*) throw();
 
-BShkNonTransformController* BShkNonTransformController_Create_hkStringPtr(void* apArg1, int apArg2, void* apArg3)
+BShkNonTransformController* BShkNonTransformController_Create_hkStringPtr(void* apArg1, unsigned int apArg2, NiAVObject* apArg3)
 {
     ConstructionInfo tmp;
     tmp.m0 = apArg1;

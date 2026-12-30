@@ -101,15 +101,15 @@ struct NiPSysBombModifier
 
 void NiPSysModifier_LoadBinary(NiPSysBombModifier* self, NiStream* stream);
 
-void NiPSysBombModifier_LoadBinary(NiPSysBombModifier* self, NiStream* stream)
+void NiPSysBombModifier_LoadBinary(NiPSysBombModifier* self, NiStream& stream)
 {
-	NiPSysModifier_LoadBinary(self, stream);
-	NiStream_ReadLinkID(stream);
-	NiPoint3_LoadBinary(&self->bombAxis, stream);
-	StreamRead(stream, &self->decay, 4);
-	StreamRead(stream, &self->deltaV, 4);
-	StreamRead(stream, &self->decayType, 4);
-	StreamRead(stream, &self->symmetryType, 4);
+	NiPSysModifier_LoadBinary(self, &stream);
+	NiStream_ReadLinkID(&stream);
+	NiPoint3_LoadBinary(&self->bombAxis, &stream);
+	StreamRead(&stream, &self->decay, 4);
+	StreamRead(&stream, &self->deltaV, 4);
+	StreamRead(&stream, &self->decayType, 4);
+	StreamRead(&stream, &self->symmetryType, 4);
 }
 }   // namespace ns_NiPSysBombModifier_LoadBinary
 

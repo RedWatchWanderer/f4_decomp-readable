@@ -295,7 +295,7 @@ struct BSMasterParticleSystem {
     uint16_t usMaxEmitterObj;
 };
 
-void BSMasterParticleSystem_UpdateSelectedDownwardPass(BSMasterParticleSystem* data, float* value, int index)
+void BSMasterParticleSystem_UpdateSelectedDownwardPass(BSMasterParticleSystem* data, float* value, unsigned int index)
 {
     uint64_t scratch;
     void* buffer = (uint8_t*)data + 0x140;
@@ -824,7 +824,7 @@ struct DebugInfo
 };
 
 // Fills result with up to ten entries that carry a node of the wanted type.
-void BSMasterParticleSystem_GetDebugInfo(BSMasterParticleSystem* owner, DebugInfo* result)
+void BSMasterParticleSystem_GetDebugInfo(const BSMasterParticleSystem* owner, DebugInfo* result)
 {
     uint32_t total = 0;
     uint32_t count = owner->ChildParticles_iSize;

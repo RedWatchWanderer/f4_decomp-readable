@@ -446,22 +446,22 @@ struct NiPoint3
     float z;
 };
 
-bool BSNavmeshMath_Get2DBaryCentricCoord_NiPoint2(const NiPoint2* a, const NiPoint2* b, const NiPoint2* c, const NiPoint2* d, NiPoint3* result)
+bool BSNavmeshMath_Get2DBaryCentricCoord_NiPoint2(const NiPoint2& a, const NiPoint2& b, const NiPoint2& c, const NiPoint2& d, NiPoint3& result)
 {
-    float denom = (b->x - a->x) * (c->y - a->y) - (c->x - a->x) * (b->y - a->y);
+    float denom = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);
     if (denom == 0.0f)
         return false;
 
     float inv = 1.0f / denom;
 
-    float t = ((b->x - d->x) * (c->y - d->y) - (c->x - d->x) * (b->y - d->y)) * inv;
-    result->x = t;
+    float t = ((b.x - d.x) * (c.y - d.y) - (c.x - d.x) * (b.y - d.y)) * inv;
+    result.x = t;
 
-    float u = ((c->x - d->x) * (a->y - d->y) - (a->x - d->x) * (c->y - d->y)) * inv;
-    result->y = u;
+    float u = ((c.x - d.x) * (a.y - d.y) - (a.x - d.x) * (c.y - d.y)) * inv;
+    result.y = u;
 
-    float v = ((a->x - d->x) * (b->y - d->y) - (b->x - d->x) * (a->y - d->y)) * inv;
-    result->z = v;
+    float v = ((a.x - d.x) * (b.y - d.y) - (b.x - d.x) * (a.y - d.y)) * inv;
+    result.z = v;
 
     return true;
 }
@@ -1258,10 +1258,10 @@ struct Vector3
     float x, y, z;
 };
 
-float BSNavmeshMath_ComputeTriangleXYArea(const NiPoint3* a, const NiPoint3* b, const NiPoint3* c)
+float BSNavmeshMath_ComputeTriangleXYArea(const NiPoint3& a, const NiPoint3& b, const NiPoint3& c)
 {
-    Vector3 ab(b->x - a->x, b->y - a->y, 0.0f);
-    Vector3 ac(c->x - a->x, c->y - a->y, 0.0f);
+    Vector3 ab(b.x - a.x, b.y - a.y, 0.0f);
+    Vector3 ac(c.x - a.x, c.y - a.y, 0.0f);
     return ab.Cross(ac).Length() * 0.5f;
 }
 }   // namespace ns_BSNavmeshMath_ComputeTriangleXYArea

@@ -117,7 +117,7 @@ static inline bool IsPacked(DXGI_FORMAT fmt)
     return ((fmt == DXGI_FORMAT_R8G8_B8G8_UNORM) || (fmt == DXGI_FORMAT_G8R8_G8B8_UNORM));
 }
 
-void DirectX_ComputePitch(DXGI_FORMAT fmt, size_t width, size_t height, size_t& rowPitch, size_t& slicePitch, uint32_t flags)
+void DirectX_ComputePitch(DXGI_FORMAT fmt, size_t width, size_t height, size_t& rowPitch, size_t& slicePitch, unsigned long flags)
 {
     if (IsCompressed(fmt))
     {

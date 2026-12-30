@@ -76,11 +76,11 @@ struct NiPSysCylinderEmitter
 
 void NiPSysVolumeEmitter_LoadBinary(NiPSysCylinderEmitter* self, NiStream* stream);
 
-void NiPSysCylinderEmitter_LoadBinary(NiPSysCylinderEmitter* self, NiStream* stream)
+void NiPSysCylinderEmitter_LoadBinary(NiPSysCylinderEmitter* self, NiStream& stream)
 {
-	NiPSysVolumeEmitter_LoadBinary(self, stream);
-	StreamRead(stream, &self->radius, 4);
-	StreamRead(stream, &self->height, 4);
+	NiPSysVolumeEmitter_LoadBinary(self, &stream);
+	StreamRead(&stream, &self->radius, 4);
+	StreamRead(&stream, &self->height, 4);
 }
 }   // namespace ns_NiPSysCylinderEmitter_LoadBinary
 

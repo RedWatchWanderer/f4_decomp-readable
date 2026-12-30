@@ -55,14 +55,14 @@ struct hkbLayerGenerator {
     int m_layers_m_size;
 };
 
-void hkbLayerGenerator_collectBindables(hkbLayerGenerator* container, hkbBindableCollector* visitor)
+void hkbLayerGenerator_collectBindables(hkbLayerGenerator* container, hkbBindableCollector& visitor)
 {
-    visitor->collectBindable(container);
+    visitor.collectBindable(container);
 
     int count = container->m_layers_m_size;
     for (int i = 0; i < count; ++i) {
         hkbLayer* item = container->m_layers_m_data[i];
-        item->collectBindables(visitor);
+        item->collectBindables(&visitor);
     }
 }
 }   // namespace ns_hkbLayerGenerator_collectBindables
@@ -217,7 +217,7 @@ struct hkbLayerGenerator {
     int32_t m_layers_m_size;
 };
 
-void hkbLayerGenerator_getActiveEvents(hkbLayerGenerator* container, void* stream)
+void hkbLayerGenerator_getActiveEvents(const hkbLayerGenerator* container, void* stream)
 {
     int count = container->m_layers_m_size;
     for (int i = 0; i < count; ++i) {
@@ -300,7 +300,7 @@ struct hkbLayerGenerator
 };
 
 
-bool hkbLayerGenerator_canRecycleOutput(hkbLayerGenerator* apArg1)
+bool hkbLayerGenerator_canRecycleOutput(const hkbLayerGenerator* apArg1)
 {
     return (apArg1->m_numActiveLayers == 1);
 }

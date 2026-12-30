@@ -237,10 +237,11 @@ bool NiBoolKey_GenInterpDefault(float a_time, NiBoolKey* a_keys, uint32_t a_keyT
 
 // @f4 0x141c4d420
 namespace ns_NiBoolKeyautoloader_ctor {
+struct NiBoolKeyautoloader;
 extern int NiBoolKeyautoloaderresult;
 int NiBoolKey_RegisterLoader(void*);
 
-void* NiBoolKeyautoloader_ctor(void* apArg1)
+void* NiBoolKeyautoloader_ctor(NiBoolKeyautoloader* apArg1)
 {
     NiBoolKeyautoloaderresult = NiBoolKey_RegisterLoader(apArg1);
     return apArg1;

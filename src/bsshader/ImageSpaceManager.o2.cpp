@@ -1551,6 +1551,7 @@ void BSImagespaceShaderMap::PostRender()
 
 // @f4 0x142803ee0
 namespace ns_BSImagespaceShaderNoiseNormalmap_PostRender {
+class BSImagespaceShaderNoiseNormalmap;
 extern unsigned tls_index;                  // thread-local storage index  // src: PDB 1.10.155
 extern __declspec(thread) void* BSGraphics_pContext;  // device context bound to this thread  // src: PDB 1.10.155
 extern __declspec(thread) void* BSGraphics_pCurContext;  // renderer context bound to this thread  // src: PDB 1.10.155
@@ -1586,7 +1587,7 @@ struct BSGraphicsRenderer
 
 // BSImagespaceShaderNoiseNormalmap::PostRender  // src: PDB 1.10.155
 // Restores the RGB write mode when the renderer left the blend state elsewhere.
-void BSImagespaceShaderNoiseNormalmap_PostRender(void* thisPtr)
+void BSImagespaceShaderNoiseNormalmap_PostRender(BSImagespaceShaderNoiseNormalmap* thisPtr)
 {
     BSGraphicsRendererShadowState* shadowState;
     if (BSGraphics_pCurContext != nullptr)
@@ -1656,9 +1657,10 @@ void BSImagespaceShaderAlphaBlend_PreRender(BSImagespaceShaderAlphaBlend*)
 
 // @f4 0x142803fa0
 namespace ns_BSImagespaceShaderCopyScaleBias_PreRender {
+class BSImagespaceShaderCopyScaleBias;
 extern "C" void ImageSpaceTexture_SetClampMode(void* rcx, uint32_t edx);
 
-void BSImagespaceShaderCopyScaleBias_PreRender(void* rcx) {
+void BSImagespaceShaderCopyScaleBias_PreRender(BSImagespaceShaderCopyScaleBias* rcx) {
     void* ptr_160 = *(void* *)&((fields::BSImagespaceShaderCopyScaleBias *)rcx)->pTextures_m_pBase;
     void* ptr_8 = *(void**)((uint8_t*)ptr_160 + 0x8);
     uint32_t edx = 3;

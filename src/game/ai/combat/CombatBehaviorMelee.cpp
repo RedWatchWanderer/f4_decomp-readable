@@ -573,6 +573,7 @@ CombatBehaviorAttack* CombatBehaviorAttack_ctor(CombatBehaviorAttack* object)
 
 // @f4 0x1411675c0
 namespace ns_CombatBehaviorAttack_SaveGame {
+class BGSSaveFormBuffer;
 struct CombatBehaviorAttack;
 struct CombatAttackData;
 struct BGSAttackData;

@@ -7288,7 +7288,7 @@ struct CursorWithEntry
 
 void BSBTreeFile_BPTree_CursorInsertAt_Archive2(unsigned __int64, CursorWithEntry*, unsigned __int64, void*, unsigned char);
 
-void BSResource_Archive2_Index_CursorInsertAt(unsigned __int64 auiArg0, CursorWithEntry* apArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
+void BSResource_Archive2_Index_CursorInsertAt(unsigned __int64 auiArg0, CursorWithEntry* apArg1, unsigned __int64 auiArg2, bool auiArg3)
 {
 	BSBTreeFile_BPTree_CursorInsertAt_Archive2(auiArg0 + 0x1c38, apArg1, auiArg2, &apArg1->E, (unsigned char)((unsigned char)auiArg3));
 }

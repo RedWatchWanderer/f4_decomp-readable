@@ -34,7 +34,7 @@ struct ScrapHeap
     uint64_t pEndAddress;
 };
 
-extern "C" bool ScrapHeap_ContainsBlockImpl(ScrapHeap* self, uint64_t value)
+extern "C" bool ScrapHeap_ContainsBlockImpl(const ScrapHeap* self, uint64_t value)
 {
     if (value >= self->pBaseAddress && value <= self->pEndAddress)
     {
@@ -488,7 +488,7 @@ struct ScrapHeap
     uint64_t pEndAddress;
 };
 
-extern "C" bool ScrapHeap_IsHeapOf(ScrapHeap* self, uint64_t value)
+extern "C" bool ScrapHeap_IsHeapOf(const ScrapHeap* self, uint64_t value)
 {
     if (value >= self->pBaseAddress && value <= self->pEndAddress)
     {
@@ -650,7 +650,7 @@ struct ScrapHeap {
 };
 
 // Returns the block following the one at the given address (header holds the size in its low 62 bits), or null at the end.
-char* ScrapHeap_GetSuccessor(ScrapHeap* pool, char* block) {
+char* ScrapHeap_GetSuccessor(const ScrapHeap* pool, char* block) {
     if (block == pool->pLastBlock)
         return 0;
     return block + 0x10 + (*(uint64_t*)block & 0x3fffffffffffffffULL);

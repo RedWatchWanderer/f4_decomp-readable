@@ -50,7 +50,7 @@ struct NiPSysDragFieldModifier
 	NiPoint3 direction;   // +0x54
 };
 
-NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiCloningProcess* cloning)
+NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysDragFieldModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -67,7 +67,7 @@ NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiC
 		clone->direction.z = NiPoint3_ZERO.z;
 	} else
 		clone = 0;
-	NiPSysFieldModifier_CopyMembers(self, clone, cloning);
+	NiPSysFieldModifier_CopyMembers(self, clone, &cloning);
 	clone->useDirection = self->useDirection;
 	clone->direction = self->direction;
 	save.Restore();
@@ -156,13 +156,13 @@ struct NiPSysDragFieldModifier
 
 void NiPSysFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream* stream);
 
-void NiPSysDragFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream* stream)
+void NiPSysDragFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream& stream)
 {
-	NiPSysFieldModifier_LoadBinary(self, stream);
+	NiPSysFieldModifier_LoadBinary(self, &stream);
 	char value;
-	StreamRead(stream, &value, 1);
+	StreamRead(&stream, &value, 1);
 	self->useDirection = value != 0;
-	NiPoint3_LoadBinary(&self->direction, stream);
+	NiPoint3_LoadBinary(&self->direction, &stream);
 }
 }   // namespace ns_NiPSysDragFieldModifier_LoadBinary
 
@@ -360,15 +360,15 @@ struct NiPSysDragFieldModifier {
     NiObject* fieldObj; // +0x30
 };
 
-void NiPSysDragFieldModifier_ProcessClone(NiPSysDragFieldModifier* self, NiCloningProcess* cloning)
+void NiPSysDragFieldModifier_ProcessClone(NiPSysDragFieldModifier* self, NiCloningProcess& cloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, &cloning);
     NiObject* clone = 0;
-    cloning->cloneMap.Lookup((NiObject*)self, clone);
+    cloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysDragFieldModifier* dest = (NiPSysDragFieldModifier*)clone;
     if (self->fieldObj) {
         NiObject* fieldClone;
-        bool cloned = cloning->cloneMap.Lookup(self->fieldObj, fieldClone);
+        bool cloned = cloning.cloneMap.Lookup(self->fieldObj, fieldClone);
         dest->fieldObj = cloned ? fieldClone : self->fieldObj;
     }
 }

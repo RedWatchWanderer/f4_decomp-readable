@@ -322,6 +322,7 @@ float ComputeWeaponAccuracy(const WeaponInstance *weapon, Actor *actor) {
 
 // @f4 0x14065f920
 namespace ns_CombatFormulas_CalcCombatWeaponDPS {
+class TESAmmo;
 // Per-weapon noise data: multipliers at +0x2C, +0x34 and +0x3C.
 struct TESCombatStyle {
     char unk00[0x2C];        // 00
@@ -540,7 +541,7 @@ inline bool N_F920Bit(uint32_t flags, int bit)
 // src: reasoned name (the noise an item makes; the real name is not known yet).
 // 0 for a silent actor; otherwise the item's noise times the context factor, silenced by the weapon's mods unless the
 // actor has a stance, scaled by the noise data for the stance and raised for a loud actor.
-float CombatFormulas_CalcCombatWeaponDPS(TESForm* item, void* unused1, N_F920Context* context, void* unused2, TESCombatStyle* data)
+float CombatFormulas_CalcCombatWeaponDPS(TESForm* item, TESForm* unused1, N_F920Context* context, const TESAmmo* unused2, TESCombatStyle* data)
 {
     if (context->actor && N_F920Bit(context->actor->flags, 6)) {
         return 0.0f;
@@ -2003,6 +2004,7 @@ int CombatFormulas_GetNumCrippledAttackConditions(void* self)
 
 // @f4 0x140661a00
 namespace ns_CombatFormulas_CalcWeaponRanges {
+class Actor;
 extern "C" void BGSEntryPoint_HandleEntryPoint(int a, void* b, void* c, float* d);
 extern "C" float real_3f800000;
 
@@ -2011,7 +2013,7 @@ struct Cls {
     uint8_t* unk08;
 };
 
-extern "C" void CombatFormulas_CalcWeaponRanges(void* a, Cls* b, float* outX, float* outY)
+extern "C" void CombatFormulas_CalcWeaponRanges(Actor* a, Cls* b, float* outX, float* outY)
 {
     *outY = 0.0f;
     *outX = 0.0f;
@@ -3384,7 +3386,7 @@ struct InstanceData {
     float fFullPowerSeconds;
 };
 
-extern "C" float TESObjectWEAP_GetFullPowerSeconds(TESObjectWEAP* self, InstanceData* sub)
+extern "C" float TESObjectWEAP_GetFullPowerSeconds(const TESObjectWEAP* self, InstanceData* sub)
 {
     if (sub != nullptr) {
         return sub->fFullPowerSeconds;
@@ -3456,7 +3458,7 @@ struct InstanceData {
     float fMinRange;
 };
 
-extern "C" float TESObjectWEAP_GetMinRange(TESObjectWEAP* self, InstanceData* sub)
+extern "C" float TESObjectWEAP_GetMinRange(const TESObjectWEAP* self, InstanceData* sub)
 {
     if (sub != nullptr) {
         return sub->fMinRange;

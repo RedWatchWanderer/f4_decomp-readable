@@ -350,7 +350,7 @@ struct CustomActorPackageData {
     IProcedureTreeExecState* pProcedureExecState;
 };
 
-void* CustomActorPackageData_GetProcedureExecState(CustomActorPackageData* self) {
+IProcedureTreeExecState* CustomActorPackageData_GetProcedureExecState(CustomActorPackageData* self) {
     return self->pProcedureExecState;
 }
 }   // namespace ns_CustomActorPackageData_GetProcedureExecState

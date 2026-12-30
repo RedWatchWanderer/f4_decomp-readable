@@ -492,6 +492,7 @@ bool Actor_SeatAvailableOnMount(Handler* handler, Actor* ref)
 
 // @f4 0x140e0fd50
 namespace ns_Actor_IsSeatOccupied {
+class BGSKeyword;
 extern BSSpinLock ExtraInteraction_Lock;
 
 struct Provider {

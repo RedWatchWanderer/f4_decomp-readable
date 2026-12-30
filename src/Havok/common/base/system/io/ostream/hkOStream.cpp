@@ -50,7 +50,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkOstream_ctor_hkStreamWriter(hkOstream* apThis, void* sw)
+void* hkOstream_ctor_hkStreamWriter(hkOstream* apThis, hkStreamWriter* sw)
 {
     apThis->m_memSizeAndRefCount = 0xffff0001;
     apThis->m0 = hkOstream_vftable;

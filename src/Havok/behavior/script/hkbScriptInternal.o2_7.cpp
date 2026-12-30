@@ -898,7 +898,7 @@ struct HksCharacterBuffer
     uint64_t size;
 };
 
-int hkbInternal_hks_HksCharacterBuffer_push(HksCharacterBuffer* self, uint8_t ch)
+int hkbInternal_hks_HksCharacterBuffer_push(HksCharacterBuffer* self, char ch)
 {
     if (self->size >= self->capacity)
     {

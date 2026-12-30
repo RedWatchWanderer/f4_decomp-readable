@@ -149,7 +149,7 @@ struct BGSSaveLoadFileEntry {
     bool bCorrupt;       // 0x65
 };
 
-void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* loader, BGSSaveLoadFileEntry* record)
+void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* loader, BGSSaveLoadFileEntry& record)
 {
     AllocationContextScope scope;
     scope.Enter(0x58);
@@ -157,31 +157,31 @@ void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* loader, BGSSaveLoadFileEntry* 
     char header[260] = "";
     BGSSaveLoadFile_Read(loader, header, static_cast<uint32_t>(strlen(pSaveGameHeaderString)));
     if (strcmp(header, pSaveGameHeaderString) != 0) {
-        record->bCorrupt = true;
+        record.bCorrupt = true;
     } else {
         RecordReader reader;
         BGSLoadGameBuffer_ctor(&reader);
         BGSLoadGameBuffer_Load(&reader, loader);
         int32_t version;
         reader.Read(version);
-        record->iVersion = version;
+        record.iVersion = version;
         if (version >= 11) {
             int32_t unk34 = 0;
             reader.Read(unk34);
-            record->uiSaveGameNumber = unk34;
-            BGSSaveLoadFileEntry_SetPlayerName(record, BGSLoadGameBuffer_LoadStringA_char(&reader, 0));
+            record.uiSaveGameNumber = unk34;
+            BGSSaveLoadFileEntry_SetPlayerName(&record, BGSLoadGameBuffer_LoadStringA_char(&reader, 0));
             int32_t unk38 = 0;
             reader.Read(unk38);
-            record->iPlayerLevel = unk38;
-            BGSSaveLoadFileEntry_SetLocation(record, BGSLoadGameBuffer_LoadStringA_char(&reader, 0));
-            BGSSaveLoadFileEntry_SetPlayTime(record, BGSLoadGameBuffer_LoadStringA_char(&reader, 0));
+            record.iPlayerLevel = unk38;
+            BGSSaveLoadFileEntry_SetLocation(&record, BGSLoadGameBuffer_LoadStringA_char(&reader, 0));
+            BGSSaveLoadFileEntry_SetPlayTime(&record, BGSLoadGameBuffer_LoadStringA_char(&reader, 0));
             NamedForm* form = static_cast<NamedForm*>(TESForm_GetFormByEditorID_char(BGSLoadGameBuffer_LoadStringA_char(&reader, header)));
             if (form) {
                 const char* name = form->name.GetName();
                 size_t length = strlen(name);
                 char* copy = operator_new_array(length + 1);
                 strcpy_s(copy, length + 1, name);
-                BGSSaveLoadFileEntry_SetRaceName(record, copy);
+                BGSSaveLoadFileEntry_SetRaceName(&record, copy);
             }
             int16_t unused = 0;
             reader.Read(unused);
@@ -189,21 +189,21 @@ void BGSSaveLoadHeader_LoadHeaderData(SaveLoader* loader, BGSSaveLoadFileEntry* 
             float offsetY = 0.0f;
             reader.Read(offsetX);
             reader.Read(offsetY);
-            record->offset.x = offsetX;
-            record->offset.y = offsetY;
+            record.offset.x = offsetX;
+            record.offset.y = offsetY;
             int32_t first;
             reader.Read(first);
             int32_t second;
             reader.Read(second);
-            BGSSaveLoadFileEntry_SetSaveTime(record, first, second);
+            BGSSaveLoadFileEntry_SetSaveTime(&record, first, second);
             StoredPair pair;
             pair.first = BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO.first;
             pair.second = BSTPoint2_unsigned_int_BSTPointDefaultOps_unsigned_int_ZERO.second;
             reader.Read(pair.first);
             reader.Read(pair.second);
-            record->iScreenshotWidth = pair.first;
-            record->iScreenshotHeight = pair.second;
-            record->iScreenshotOffset = BGSSaveLoadFile_GetFilePosition(loader);
+            record.iScreenshotWidth = pair.first;
+            record.iScreenshotHeight = pair.second;
+            record.iScreenshotOffset = BGSSaveLoadFile_GetFilePosition(loader);
         }
         BGSLoadGameBuffer_dtor(&reader);
     }

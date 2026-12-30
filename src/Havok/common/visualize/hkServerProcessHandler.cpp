@@ -79,6 +79,7 @@ hkServerProcessHandler::~hkServerProcessHandler() throw()
 
 // @f4 0x141a77750
 namespace ns_hkServerProcessHandler_getConsumableCommands {
+class hkServerProcessHandler;
 struct Object;
 struct Object2;
 
@@ -94,7 +95,7 @@ struct Object2
 
 extern unsigned char cmds[];
 
-void* hkServerProcessHandler_getConsumableCommands(void* apArg1, Object* apArg2, Object2* apArg3)
+void* hkServerProcessHandler_getConsumableCommands(hkServerProcessHandler* apArg1, Object* apArg2, Object2* apArg3)
 {
     apArg2->m0 = cmds;
     apArg3->m0 = 2;

@@ -293,7 +293,7 @@ struct NiObjectNET
 {
     virtual void Slot0();
 
-    void NiObjectNET_SaveBinary(NiStream* stream);
+    void NiObjectNET_SaveBinary(NiStream& stream);
 
     uint8_t pad08[0x10 - 0x08];
     uint8_t name[0x08];               // 0x10
@@ -303,24 +303,24 @@ struct NiObjectNET
 
 // Saves the base object, the name and the extra data (or an empty count),
 // then links the first controller that is streamable.
-void NiObjectNET::NiObjectNET_SaveBinary(NiStream* stream)
+void NiObjectNET::NiObjectNET_SaveBinary(NiStream& stream)
 {
-    NiObject_SaveBinary(this, stream);
-    NiStream_SaveFixedString(stream, name);
+    NiObject_SaveBinary(this, &stream);
+    NiStream_SaveFixedString(&stream, name);
     if (extraData)
     {
-        NiExtraDataContainer_SaveBinary(extraData, stream);
+        NiExtraDataContainer_SaveBinary(extraData, &stream);
     }
     else
     {
-        NiBinaryStream* writer = stream->writer;
+        NiBinaryStream* writer = stream.writer;
         uint32_t count = 0;
         writer->m_uiAbsoluteCurrentPos += writer->Write(&count, 4);
     }
     NiTimeController* controller = controllers;
     while (controller && !controller->IsStreamable())
         controller = controller->next;
-    stream->SaveLinkID(controller);
+    stream.SaveLinkID(controller);
 }
 }   // namespace ns_NiObjectNET_SaveBinary
 
@@ -983,17 +983,17 @@ struct NiObjectNET {
     void* pExtra;
 };
 
-extern "C" void NiObjectNET_MoveExtraDataFrom(NiObjectNET* self, NiObjectNET* other)
+extern "C" void NiObjectNET_MoveExtraDataFrom(NiObjectNET* self, NiObjectNET& other)
 {
-    void* otherPtr = other->pExtra;
+    void* otherPtr = other.pExtra;
     if (otherPtr != nullptr) {
         void* selfPtr = self->pExtra;
         if (selfPtr != nullptr) {
             NiExtraDataContainer_MoveExtras(selfPtr, otherPtr);
-            NiObjectNET_RemoveAllExtraData(other);
+            NiObjectNET_RemoveAllExtraData(&other);
             return;
         }
-        other->pExtra = nullptr;
+        other.pExtra = nullptr;
         self->pExtra = otherPtr;
     }
 }

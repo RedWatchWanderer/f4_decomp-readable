@@ -115,14 +115,14 @@ void NiStream_ReadLinkID(NiStream* stream);
 // A controller that turns its target toward another object.  src: RTTI
 class NiLookAtController {
 public:
-    void LoadBinary(NiStream* stream);
+    void LoadBinary(NiStream& stream);
 };
 
 // Loads the time controller part, the 16-bit flags, then the link to the look-at target.  src: modding community (NiObject::LoadBinary)
-void NiLookAtController::LoadBinary(NiStream* stream) {
-    NiTimeController_LoadBinary(this, stream);
-    GetInput(stream)->Read(this + 0x48, 2);
-    NiStream_ReadLinkID(stream);
+void NiLookAtController::LoadBinary(NiStream& stream) {
+    NiTimeController_LoadBinary(this, &stream);
+    GetInput(&stream)->Read(this + 0x48, 2);
+    NiStream_ReadLinkID(&stream);
 }
 }   // namespace ns_NiLookAtController_LoadBinary
 
@@ -527,15 +527,15 @@ struct NiLookAtController {
     NiObject* lookAt;   // +0x50
 };
 
-void NiLookAtController_ProcessClone(NiLookAtController* self, NiCloningProcess* cloning)
+void NiLookAtController_ProcessClone(NiLookAtController* self, NiCloningProcess& cloning)
 {
-    NiTimeController_ProcessClone((NiObject*)self, cloning);
+    NiTimeController_ProcessClone((NiObject*)self, &cloning);
     NiObject* clone = 0;
-    cloning->cloneMap.Lookup((NiObject*)self, clone);
+    cloning.cloneMap.Lookup((NiObject*)self, clone);
     NiLookAtController* dest = (NiLookAtController*)clone;
     if (self->lookAt) {
         NiObject* lookAtClone;
-        bool cloned = cloning->cloneMap.Lookup(self->lookAt, lookAtClone);
+        bool cloned = cloning.cloneMap.Lookup(self->lookAt, lookAtClone);
         dest->lookAt = cloned ? lookAtClone : self->lookAt;
     }
 }

@@ -373,6 +373,7 @@ int Consumer::setToStartOfStream(void* apArg2, Stream* apArg3)
 
 // @f4 0x14175e860
 namespace ns_hkBlockStreamBase_Consumer_setToRange {
+class hkThreadLocalBlockStreamAllocator;
 struct Consumer
 {
     uint64_t unk00;
@@ -400,7 +401,7 @@ struct Stream
 
 void hkBlockStreamBase_Reader_setToRange(Consumer* result, Range* source, Stream* target, void* arg4);
 
-void hkBlockStreamBase_Consumer_setToRange(Consumer* result, void* allocator, Stream* target, void* streamPpu, Range* __restrict source)
+void hkBlockStreamBase_Consumer_setToRange(Consumer* result, hkThreadLocalBlockStreamAllocator* allocator, Stream* target, void* streamPpu, Range* __restrict source)
 {
     if (source->m_numElements == 0)
     {

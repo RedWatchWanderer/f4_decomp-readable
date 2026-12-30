@@ -3281,14 +3281,14 @@ struct NavmeshSearchDoorFilter {
     char unk00[0x8];
     uint8_t bCanOpenDoors;
     uint8_t IgnoreLocks;
-    bool CanCrossEdge(NavmeshSearchTraversalData* record, void* arg);
+    bool CanCrossEdge(const NavmeshSearchTraversalData& record, void* arg);
 };
 
-bool NavmeshSearchDoorFilter::CanCrossEdge(NavmeshSearchTraversalData* record, void* arg)
+bool NavmeshSearchDoorFilter::CanCrossEdge(const NavmeshSearchTraversalData& record, void* arg)
 {
-    if (record->pToTriangle->ucTraversalFlags & 8) {
+    if (record.pToTriangle->ucTraversalFlags & 8) {
         if (bCanOpenDoors) {
-            if (BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(((RecordData*)record)->owner, record->hToTri_usTriangle, this, arg)) {
+            if (BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(((RecordData*)&record)->owner, record.hToTri_usTriangle, this, arg)) {
                 return true;
             }
         }

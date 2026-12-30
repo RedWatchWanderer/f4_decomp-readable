@@ -391,7 +391,7 @@ void CombatController_AddTargetSelector(void*, void*, int);
 void CombatPtr_ctor(void*, void*);
 void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard();
 
-void* CombatTargetSelectorStandard_ctor(CombatTargetSelectorStandard* apArg1, void* apArg2, int apArg3)
+void* CombatTargetSelectorStandard_ctor(CombatTargetSelectorStandard* apArg1, CombatController* apArg2, int apArg3)
 {
     StackObj20 tmp;
     apArg1->m0 = NiRefObject_vftable;
@@ -794,7 +794,7 @@ struct CombatTargetSelectorStandard
 	unsigned int hTarget;
 	char pad1c[0x10];
 	unsigned int UpdateTimer_fTargetTime;
-    Result0* ProcessEvent(CombatUnreachableTargetAddedEvent* apArg1);
+    Result0* ProcessEvent(const CombatUnreachableTargetAddedEvent& apArg1);
 };
 
 struct Result0
@@ -804,10 +804,10 @@ struct Result0
 
 Result0* Actor_GetActorHandle(unsigned __int64, void*);
 
-Result0* CombatTargetSelectorStandard::ProcessEvent(CombatUnreachableTargetAddedEvent* apArg1)
+Result0* CombatTargetSelectorStandard::ProcessEvent(const CombatUnreachableTargetAddedEvent& apArg1)
 {
 	Local8 kLocal8;
-	Result0* actorHandle = Actor_GetActorHandle(apArg1->pUnreachableTarget, &kLocal8);
+	Result0* actorHandle = Actor_GetActorHandle(apArg1.pUnreachableTarget, &kLocal8);
 	if (actorHandle->u0 == hTarget)
 	{
 	UpdateTimer_fTargetTime = 0xbf800000;

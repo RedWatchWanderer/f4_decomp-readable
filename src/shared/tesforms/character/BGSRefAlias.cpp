@@ -1024,6 +1024,7 @@ void* BGSRefAlias_GetDeathItem(uint64_t key)
 
 // @f4 0x14057e080
 namespace ns_BGSRefAlias_GetForcedVoiceType {
+class BGSRefAlias;
 struct PointerMapEntry
 {
     const void* key;
@@ -1075,7 +1076,7 @@ struct PointerMap
 extern PointerMap AllForcedVoiceMap;
 
 // Looks up the value stored for a pointer key in the global map.
-void* BGSRefAlias_GetForcedVoiceType(const void* key)
+void* BGSRefAlias_GetForcedVoiceType(const BGSRefAlias* key)
 {
     void* value = 0;
     AllForcedVoiceMap.Get(key, value);
@@ -6601,6 +6602,7 @@ bool BGSRefAlias::QCreateInFlag()
 
 // @f4 0x140585660
 namespace ns_BGSRefAlias_QCreateObject {
+class TESBoundObject;
 struct BGSRefAlias {
     char m_pad_0x0[0x20];
     unsigned short eFillType;
@@ -6686,6 +6688,7 @@ int32_t BGSRefAlias_QForcedFromEvent_Value::BGSRefAlias_QForcedFromEvent() const
 
 // @f4 0x1405856c0
 namespace ns_BGSRefAlias_QForcedRefType {
+class BGSLocationRefType;
 struct BGSRefAlias {
     char m_pad_0x0[0x20];
     unsigned short eFillType;
@@ -6997,6 +7000,7 @@ const BSFixedString& BGSRefAlias_QType(const BGSRefAlias*)
 
 // @f4 0x140585940
 namespace ns_BGSRefAlias_QUniqueActor {
+class TESNPC;
 struct BGSRefAlias {
     char m_pad_0x0[0x20];
     unsigned short eFillType;

@@ -3103,10 +3103,10 @@ public:
         return true;
     }
 
-    bool OnChar(UInt32 wcharCode);
+    bool OnChar(unsigned long wcharCode);
 };
 
-bool EditorKit::OnChar(UInt32 wcharCode)
+bool EditorKit::OnChar(unsigned long wcharCode)
 {
     if (!wcharCode || IsMouseCaptured())
         return false;
@@ -5130,10 +5130,10 @@ struct CompositionString
     char pad2[0x70 - 0x20];
     int64_t offset;
 
-    void Scaleform_GFx_Text_CompositionString_SetCursorPosition(int64_t newOffset);
+    void Scaleform_GFx_Text_CompositionString_SetCursorPosition(unsigned __int64 newOffset);
 };
 
-void CompositionString::Scaleform_GFx_Text_CompositionString_SetCursorPosition(int64_t newOffset)
+void CompositionString::Scaleform_GFx_Text_CompositionString_SetCursorPosition(unsigned __int64 newOffset)
 {
     EditorKit* t = target;
     offset = newOffset;

@@ -3602,10 +3602,10 @@ class TESQuest;
 struct SandBoxRefEvalFilter {
     uint64_t rActor;
     TESQuest* pQuest;
-    void* GetQuest();
+    TESQuest* GetQuest();
 };
 
-void* SandBoxRefEvalFilter::GetQuest() {
+TESQuest* SandBoxRefEvalFilter::GetQuest() {
     return pQuest;
 }
 }   // namespace ns_SandBoxRefEvalFilter_GetQuest
@@ -3632,10 +3632,10 @@ struct SandBoxRefEvalFilter {
     uint64_t rActor;
     uint64_t pQuest;
     BGSProcedureSandboxExecState* pPackData;
-    void* GetSandBoxActorPackageData();
+    BGSProcedureSandboxExecState* GetSandBoxActorPackageData();
 };
 
-void* SandBoxRefEvalFilter::GetSandBoxActorPackageData() {
+BGSProcedureSandboxExecState* SandBoxRefEvalFilter::GetSandBoxActorPackageData() {
     return pPackData;
 }
 }   // namespace ns_SandBoxRefEvalFilter_GetSandBoxActorPackageData

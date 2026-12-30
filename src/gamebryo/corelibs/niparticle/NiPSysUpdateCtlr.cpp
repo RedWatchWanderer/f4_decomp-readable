@@ -169,7 +169,7 @@ struct Node
 
 extern Node NiParticleSystem_ms_RTTI;
 
-bool NiPSysUpdateCtlr_TargetIsRequiredType(NiPSysUpdateCtlr* object)
+bool NiPSysUpdateCtlr_TargetIsRequiredType(const NiPSysUpdateCtlr* object)
 {
     NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)

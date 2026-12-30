@@ -74,7 +74,7 @@ struct DrawableImage : public RefCounted {
 
     // Queues or executes a Threshold drawable image command with source rect, destination point, and threshold parameters.
     // src: PC_PDB_2019 0x1422dc130
-    void Threshold(DrawableImage* src, const Rect& srcRect, const Point& dstPt, uint32_t op, uint32_t threshold, uint32_t color, uint32_t mask, bool copySource);
+    void Threshold(DrawableImage* src, const Rect& srcRect, const Point& dstPt, uint32_t op, unsigned long threshold, unsigned long color, unsigned long mask, bool copySource);
 };
 
 struct Ptr {
@@ -151,6 +151,6 @@ struct DICommand_Threshold : public DICommand_DerivedBase {
 };
 
 void DrawableImage::Threshold(DrawableImage* src, const Rect& srcRect, const Point& dstPt,
-                                  uint32_t op, uint32_t threshold, uint32_t color, uint32_t mask, bool copySource) {
+                                  uint32_t op, unsigned long threshold, unsigned long color, unsigned long mask, bool copySource) {
     addCommand(DICommand_Threshold(this, src, srcRect, dstPt, op, threshold, color, mask, copySource));
 }

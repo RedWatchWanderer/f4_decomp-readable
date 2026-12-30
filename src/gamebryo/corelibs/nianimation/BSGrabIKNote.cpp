@@ -116,14 +116,14 @@ struct BSGrabIKNote {
 void BSAnimNote_SaveBinary(BSGrabIKNote* object, NiStream* stream);
 
 // LoadBinary: reads the base class data, then three 32-bit values.  src: reasoned name
-void BSGrabIKNote_SaveBinary(BSGrabIKNote* object, NiStream* stream)
+void BSGrabIKNote_SaveBinary(BSGrabIKNote* object, NiStream& stream)
 {
-    BSAnimNote_SaveBinary(object, stream);
-    NiBinaryStream* input = stream->m_pkOstr;
+    BSAnimNote_SaveBinary(object, &stream);
+    NiBinaryStream* input = stream.m_pkOstr;
     input->absoluteCurrentPos += input->DoRead(&object->values[0], 4);
-    input = stream->m_pkOstr;
+    input = stream.m_pkOstr;
     input->absoluteCurrentPos += input->DoRead(&object->values[1], 4);
-    input = stream->m_pkOstr;
+    input = stream.m_pkOstr;
     input->absoluteCurrentPos += input->DoRead(&object->values[2], 4);
 }
 }   // namespace ns_BSGrabIKNote_SaveBinary

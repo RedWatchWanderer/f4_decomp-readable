@@ -117,10 +117,10 @@ struct NiCollisionObject
 
 void NiObject_SaveBinary();
 
-void NiCollisionObject_SaveBinary(NiCollisionObject* apThis, NiStream* apArg1)
+void NiCollisionObject_SaveBinary(NiCollisionObject* apThis, NiStream& apArg1)
 {
 	NiObject_SaveBinary();
-	apArg1->SaveLinkID(apThis->m_pkSceneObject);
+	apArg1.SaveLinkID(apThis->m_pkSceneObject);
 }
 }   // namespace ns_NiCollisionObject_SaveBinary
 

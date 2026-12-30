@@ -133,6 +133,7 @@ bool ActorMagicCaster_lambda_4b841932_operator_call(void* context, ManagedObject
 
 // @f4 0x140c52420
 namespace ns_ActorMagicCaster_ctor {
+class Actor;
 struct ActorMagicCaster;
 
 struct ActorMagicCaster
@@ -175,7 +176,7 @@ void SimpleAnimationGraphManagerHolder_ctor(void*);
 void MagicCaster_ctor(void*, void*, int);
 void BSFixedString_ctor(void*);
 
-void* ActorMagicCaster_ctor(ActorMagicCaster* apArg1, void* apArg2, int apArg3)
+void* ActorMagicCaster_ctor(ActorMagicCaster* apArg1, Actor* apArg2, int apArg3)
 {
     MagicCaster_ctor(apArg1, apArg2, apArg3);
     SimpleAnimationGraphManagerHolder_ctor(&apArg1->m48);
@@ -621,12 +622,13 @@ void ActorMagicCaster::FinishCastImpl()
 
 // @f4 0x140c52b60
 namespace ns_ActorMagicCaster_GetCasterAsActor {
+class Actor;
 struct ActorMagicCaster {
     uint8_t pad0[0xb8];
     void* field;
 };
 
-void* ActorMagicCaster_GetCasterAsActor(ActorMagicCaster* obj)
+void* ActorMagicCaster_GetCasterAsActor(const ActorMagicCaster* obj)
 {
     return obj->field;
 }
@@ -1334,7 +1336,7 @@ struct ActorMagicCaster
 	BGSArtObjectCloneTask* pb0;
 	char padb8[0x40];
 	unsigned int uf8;
-    void DetachCastingArt(unsigned char auiArg1);
+    void DetachCastingArt(bool auiArg1);
 };
 
 class BGSArtObjectCloneTask
@@ -1354,7 +1356,7 @@ void IAnimationGraphManagerHolder_ClearAnimationGraphManager(void*);
 void ActorMagicCaster_DetachEnchantmentVisuals(ActorMagicCaster*);
 void IOManager_TryCancelTask(unsigned __int64, BGSArtObjectCloneTask*, unsigned int);
 
-void ActorMagicCaster::DetachCastingArt(unsigned char auiArg1)
+void ActorMagicCaster::DetachCastingArt(bool auiArg1)
 {
 	if (((unsigned char)(uf8 >> 3) & 1))
 	{
@@ -2647,6 +2649,7 @@ void ActorMagicCaster_ReAddLight(char* self, char* arShadowSceneNode)
 
 // @f4 0x140c54420
 namespace ns_ActorMagicCaster_PrepareSound {
+class MagicItem;
 struct Slots
 {
     char pad[0x3e8];
@@ -3123,12 +3126,13 @@ void ActorMagicCaster_AdjustActiveEffect(ActorMagicCaster* pCaster, ActiveEffect
 
 // @f4 0x140c54720
 namespace ns_ActorMagicCaster_GetCasterStatsObject {
+class TESObjectREFR;
 struct ActorMagicCaster {
     uint8_t pad0[0xb8];
     void* field;
 };
 
-void* ActorMagicCaster_GetCasterStatsObject(ActorMagicCaster* obj)
+void* ActorMagicCaster_GetCasterStatsObject(const ActorMagicCaster* obj)
 {
     return obj->field;
 }
@@ -5342,11 +5346,12 @@ bool BSTempEffect::IsKindOf(const NiRTTI* pkRTTI, const BSTempEffect* pkObject)
 
 // @f4 0x140c564c0
 namespace ns_ReticuleController_LoadGame {
+class BGSLoadGameBuffer;
 uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void*);
 bool BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_SetSize(void*, uint32_t);
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
-void ReticuleController_LoadGame(void* pThis, void* stream) {
+void ReticuleController_LoadGame(void* pThis, BGSLoadGameBuffer* stream) {
     char* self = (char*)pThis;
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
     BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_SetSize(self, count);

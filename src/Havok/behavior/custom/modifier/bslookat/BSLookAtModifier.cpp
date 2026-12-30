@@ -247,7 +247,7 @@ struct BSLookAtModifier
 extern char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_insert_uint64(unsigned __int64, void*, unsigned __int64, unsigned int);
 
-void BSLookAtModifier_getActiveEvents(BSLookAtModifier* apThis, unsigned __int64 auiArg1)
+void BSLookAtModifier_getActiveEvents(const BSLookAtModifier* apThis, unsigned __int64 auiArg1)
 {
 	int u2b42 = apThis->m_restoreDefaultRefPosEventId;
 	if ((int)((unsigned int)u2b42) >= 0)
@@ -589,35 +589,35 @@ struct BSLookAtModifierBoneData
 };
 
 // Copies every member of one settings block into another.
-BSLookAtModifierBoneData* BSLookAtModifierBoneData_ctor(BSLookAtModifierBoneData* target, const BSLookAtModifierBoneData* source)
+BSLookAtModifierBoneData* BSLookAtModifierBoneData_ctor(BSLookAtModifierBoneData* target, const BSLookAtModifierBoneData& source)
 {
-    target->m_index = source->m_index;
-    target->m_fwdAxisLS = source->m_fwdAxisLS;
-    target->m_upAxisLS = source->m_upAxisLS;
-    target->m_specifyAxesByColor = source->m_specifyAxesByColor;
-    target->m_forwardAxisColor = source->m_forwardAxisColor;
-    target->m_upAxisColor = source->m_upAxisColor;
-    target->m_limitAngleDegrees = source->m_limitAngleDegrees;
-    target->m_limitAngleDegreesLeft = source->m_limitAngleDegreesLeft;
-    target->m_limitAngleDegreesRight = source->m_limitAngleDegreesRight;
-    target->m_limitAngleDegreesUp = source->m_limitAngleDegreesUp;
-    target->m_limitAngleDegreesDown = source->m_limitAngleDegreesDown;
-    target->m_onGain = source->m_onGain;
-    target->m_offGain = source->m_offGain;
-    target->m_onLeadIn = source->m_onLeadIn;
-    target->m_offLeadIn = source->m_offLeadIn;
-    target->m_rotateAboutAxes = source->m_rotateAboutAxes;
-    target->m_enabled = source->m_enabled;
-    target->m_drawDebugInfo = source->m_drawDebugInfo;
-    target->m_axisFwdLS = source->m_axisFwdLS;
-    target->m_axisUpLS = source->m_axisUpLS;
-    target->m_axisSideLS = source->m_axisSideLS;
-    target->m_currentFwdAxisLS = source->m_currentFwdAxisLS;
-    target->m_currentRotMS = source->m_currentRotMS;
-    target->m_currentGain = source->m_currentGain;
-    target->transforms[0] = source->transforms[0];
-    target->transforms[1] = source->transforms[1];
-    target->transforms[2] = source->transforms[2];
+    target->m_index = source.m_index;
+    target->m_fwdAxisLS = source.m_fwdAxisLS;
+    target->m_upAxisLS = source.m_upAxisLS;
+    target->m_specifyAxesByColor = source.m_specifyAxesByColor;
+    target->m_forwardAxisColor = source.m_forwardAxisColor;
+    target->m_upAxisColor = source.m_upAxisColor;
+    target->m_limitAngleDegrees = source.m_limitAngleDegrees;
+    target->m_limitAngleDegreesLeft = source.m_limitAngleDegreesLeft;
+    target->m_limitAngleDegreesRight = source.m_limitAngleDegreesRight;
+    target->m_limitAngleDegreesUp = source.m_limitAngleDegreesUp;
+    target->m_limitAngleDegreesDown = source.m_limitAngleDegreesDown;
+    target->m_onGain = source.m_onGain;
+    target->m_offGain = source.m_offGain;
+    target->m_onLeadIn = source.m_onLeadIn;
+    target->m_offLeadIn = source.m_offLeadIn;
+    target->m_rotateAboutAxes = source.m_rotateAboutAxes;
+    target->m_enabled = source.m_enabled;
+    target->m_drawDebugInfo = source.m_drawDebugInfo;
+    target->m_axisFwdLS = source.m_axisFwdLS;
+    target->m_axisUpLS = source.m_axisUpLS;
+    target->m_axisSideLS = source.m_axisSideLS;
+    target->m_currentFwdAxisLS = source.m_currentFwdAxisLS;
+    target->m_currentRotMS = source.m_currentRotMS;
+    target->m_currentGain = source.m_currentGain;
+    target->transforms[0] = source.transforms[0];
+    target->transforms[1] = source.transforms[1];
+    target->transforms[2] = source.transforms[2];
     return target;
 }
 }   // namespace ns_BSLookAtModifierBoneData_ctor

@@ -201,6 +201,7 @@ void hkgpIndexedMesh_appendFromMesh(void* __restrict owner, hkgpIndexedMesh* __r
 
 // @f4 0x141978440
 namespace ns_hkgpIndexedMesh_appendFromGeometry {
+class hkgpIndexedMesh;
 void hkgpIndexedMesh_appendTriangle_hkGeometry(void* mesh, const void* triangle, long long index);  // hkgpIndexedMesh::appendTriangle
 
 struct Triangle {
@@ -218,10 +219,10 @@ struct hkGeometry {
 
 // src: PC_PDB_2019 0x141978440 (hkgpIndexedMesh::appendFromGeometry)
 // Appends every triangle of the geometry.
-void hkgpIndexedMesh_appendFromGeometry(void* mesh, const hkGeometry* geometry)
+void hkgpIndexedMesh_appendFromGeometry(hkgpIndexedMesh* mesh, const hkGeometry& geometry)
 {
-    for (int i = 0; i < geometry->m_triangles_m_size; ++i) {
-        hkgpIndexedMesh_appendTriangle_hkGeometry(mesh, &geometry->m_triangles_m_data[i], i);
+    for (int i = 0; i < geometry.m_triangles_m_size; ++i) {
+        hkgpIndexedMesh_appendTriangle_hkGeometry(mesh, &geometry.m_triangles_m_data[i], i);
     }
 }
 }   // namespace ns_hkgpIndexedMesh_appendFromGeometry
@@ -1369,6 +1370,7 @@ void hkgpIndexedMesh::getSetTriangles(int set,
 
 // @f4 0x14197aa70
 namespace ns_hkgpIndexedMesh_deleteSetTriangles {
+class hkgpIndexedMesh;
 class Allocator {
 public:
     virtual void unk00();
@@ -1394,7 +1396,7 @@ static inline Allocator* GlobalAllocator()
     return reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
 }
 
-void hkgpIndexedMesh_deleteSetTriangles(void* object, void* set)
+void hkgpIndexedMesh_deleteSetTriangles(hkgpIndexedMesh* object, void* set)
 {
     ItemList list;
     list.data = 0;

@@ -66,9 +66,10 @@ bool HolderStub::TESWaterForm_lambda_3763db3e_operator_call(void **item)
 
 // @f4 0x140488450
 namespace ns_WaterShaderData_ctor {
+struct WaterShaderData;
 void WaterShaderData_Initialize(void* apThis);
 
-void* WaterShaderData_ctor(void* apThis)
+void* WaterShaderData_ctor(WaterShaderData* apThis)
 {
 	WaterShaderData_Initialize(apThis);
 	return apThis;

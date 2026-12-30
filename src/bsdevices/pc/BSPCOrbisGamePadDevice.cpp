@@ -521,7 +521,7 @@ struct BSPCOrbisGamepadDevice {
 };
 
 // src: reasoned; scePadClose with the count when it is positive. Name unknown.
-void BSPCOrbisGamepadDevice_Shutdown(const BSPCOrbisGamepadDevice* object)
+void BSPCOrbisGamepadDevice_Shutdown(BSPCOrbisGamepadDevice* object)
 {
     int count = object->count;
     if (count > 0) {
@@ -639,7 +639,7 @@ inline float ClampStick(float value, float low, float high)
 
 // src: RTTI (slot 12 of BSPCOrbisGamepadDevice's vtable); the function's name is not known. Turns the raw stick
 // position (0..255 per axis) into [-1, 1] on both axes; the vertical axis is flipped.
-void BSPCOrbisGamepadDevice_NormalizeThumbstickValue(BSPCOrbisGamepadDevice* device, int x, int y, float* outX, float* outY)
+void BSPCOrbisGamepadDevice_NormalizeThumbstickValue(const BSPCOrbisGamepadDevice* device, int x, int y, float* outX, float* outY)
 {
     *outX = ClampStick(BSGamepadDevice_FLerp(-1.0f, 1.0f, 0.0f, 255.0f, (float)x), -1.0f, 1.0f);
     *outY = ClampStick(BSGamepadDevice_FLerp(-1.0f, 1.0f, 255.0f, 0.0f, (float)y), -1.0f, 1.0f);

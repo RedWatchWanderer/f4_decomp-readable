@@ -17,12 +17,12 @@ struct BSPathingStreamWrite {
 };
 
 // Writes the object's common part (BSPathingLocation_Write), then its three floats at +0x30, +0x34 and +0x38 to the stream.
-void MovementAvoidBoxQuery_Write(char* object, BSPathingStreamWrite* stream)
+void MovementAvoidBoxQuery_Write(char* object, BSPathingStreamWrite& stream)
 {
-    BSPathingLocation_Write(object, stream);
-    stream->WriteFloat(*reinterpret_cast<float*>(object + 0x30));
-    stream->WriteFloat(*reinterpret_cast<float*>(object + 0x34));
-    stream->WriteFloat(*reinterpret_cast<float*>(object + 0x38));
+    BSPathingLocation_Write(object, &stream);
+    stream.WriteFloat(*reinterpret_cast<float*>(object + 0x30));
+    stream.WriteFloat(*reinterpret_cast<float*>(object + 0x34));
+    stream.WriteFloat(*reinterpret_cast<float*>(object + 0x38));
 }
 }   // namespace ns_MovementAvoidBoxQuery_Write
 
@@ -37,11 +37,11 @@ struct BSPathingStreamRead {
 
 // Passes the object's common part (BSPathingLocation_Read), then its three 32-bit values at +0x30, +0x34 and +0x38, through
 // the stream.
-void MovementAvoidBoxQuery_Read(char* object, BSPathingStreamRead* stream)
+void MovementAvoidBoxQuery_Read(char* object, BSPathingStreamRead& stream)
 {
-    BSPathingLocation_Read(object, stream);
-    stream->Transfer(object + 0x30);
-    stream->Transfer(object + 0x34);
-    stream->Transfer(object + 0x38);
+    BSPathingLocation_Read(object, &stream);
+    stream.Transfer(object + 0x30);
+    stream.Transfer(object + 0x34);
+    stream.Transfer(object + 0x38);
 }
 }   // namespace ns_MovementAvoidBoxQuery_Read

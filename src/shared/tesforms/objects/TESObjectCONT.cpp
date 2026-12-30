@@ -624,6 +624,8 @@ void TESObjectCONT_InitItemImpl(TESObjectCONT* self)
 
 // @f4 0x140339720
 namespace ns_TESObjectCONT_CanActivate {
+class TESObjectCONT;
+class TESObjectREFR;
 class TESFileArray;
 struct TESForm {
     void* vtable;
@@ -649,7 +651,7 @@ TargetData* TESObjectREFR_GetLock(void* target);
 bool TESObjectREFR_IsAnOwner(void* target, TESForm* actor, bool first, bool second);
 bool Actor_HasObjects(TESForm* actor, void* faction, void* unknown, int count, int mode, uint32_t* result);
 
-bool TESObjectCONT_CanActivate(void* owner, void* target, TESForm* form, bool checkPlayerFaction)
+bool TESObjectCONT_CanActivate(TESObjectCONT* owner, TESObjectREFR* target, TESForm* form, bool checkPlayerFaction)
 {
     if (!form || !form->AsActor()) {
         return false;
@@ -842,10 +844,12 @@ uint64_t TESObjectCONT_HandleCloseStart(uint64_t self, uint64_t apItemActivated,
 
 // @f4 0x14033a050
 namespace ns_TESObjectCONT_HandleOpenFinish {
+class TESObjectCONT;
+class TESObjectREFR;
 extern void* TESObjectREFR_pPlayerRefr;
 void BGSOpenCloseForm_AutoCloseRef(void* object);
 
-void TESObjectCONT_HandleOpenFinish(void* unused, void* first, void* second)
+void TESObjectCONT_HandleOpenFinish(TESObjectCONT* unused, TESObjectREFR* first, TESObjectREFR* second)
 {
     if (first != NULL && second != NULL && second != TESObjectREFR_pPlayerRefr && second == first)
     {
@@ -1509,10 +1513,10 @@ class BGSSoundDescriptorForm;
 struct TESObjectCONT {
     char m_pad_0x0[0x150];
     BGSSoundDescriptorForm* pOpenSound;
-    void* GetOpenSound();
+    BGSSoundDescriptorForm* GetOpenSound();
 };
 
-void* TESObjectCONT::GetOpenSound() { return pOpenSound; }
+BGSSoundDescriptorForm* TESObjectCONT::GetOpenSound() { return pOpenSound; }
 }   // namespace ns_TESObjectCONT_GetOpenSound
 
 // @f4 0x14033ac00
@@ -1536,10 +1540,10 @@ class BGSSoundDescriptorForm;
 struct TESObjectCONT {
     char m_pad_0x0[0x158];
     void* pCloseSound;
-    void SetCloseSound(void* v);
+    void SetCloseSound(BGSSoundDescriptorForm* v);
 };
 
-void TESObjectCONT::SetCloseSound(void* v) { pCloseSound = v; }
+void TESObjectCONT::SetCloseSound(BGSSoundDescriptorForm* v) { pCloseSound = v; }
 }   // namespace ns_TESObjectCONT_SetCloseSound
 
 // @f4 0x14033ac20
@@ -1565,10 +1569,10 @@ class BGSSoundDescriptorForm;
 struct TESObjectCONT {
     char m_pad_0x0[0x160];
     void* pTakeAllSound;
-    void SetTakeAllSound(void* v);
+    void SetTakeAllSound(BGSSoundDescriptorForm* v);
 };
 
-void TESObjectCONT::SetTakeAllSound(void* v) { pTakeAllSound = v; }
+void TESObjectCONT::SetTakeAllSound(BGSSoundDescriptorForm* v) { pTakeAllSound = v; }
 }   // namespace ns_TESObjectCONT_SetTakeAllSound
 
 // @f4 0x1429c5a30

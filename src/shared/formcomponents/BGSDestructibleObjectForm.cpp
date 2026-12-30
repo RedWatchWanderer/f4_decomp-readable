@@ -864,6 +864,8 @@ void* LocalFn(Form* f) {
 
 // @f4 0x14013a4c0
 namespace ns_BGSDestructibleObjectForm_GetModelSwapIndex {
+class TESForm;
+class TESModel;
 // An element of the pointer array: the compared key sits at offset 0x20.
 struct ArrayEntry14013A4C0 {
     uint32_t unk00;
@@ -894,7 +896,7 @@ struct SubObject14013A4C0 {
 
 extern "C" SubObject14013A4C0* BGSDestructibleObjectForm_GetDestructionForm(void* a1);
 
-int BGSDestructibleObjectForm_GetModelSwapIndex(void* apForm, void* apModelSwap)
+int BGSDestructibleObjectForm_GetModelSwapIndex(TESForm* apForm, TESModel* apModelSwap)
 {
     SubObject14013A4C0* sub = BGSDestructibleObjectForm_GetDestructionForm(apForm);
     if (!sub)
@@ -921,6 +923,7 @@ int BGSDestructibleObjectForm_GetModelSwapIndex(void* apForm, void* apModelSwap)
 
 // @f4 0x14013a520
 namespace ns_BGSDestructibleObjectForm_GetModelSwap {
+class TESForm;
 struct ItemEntry {
     uint8_t unk00[0x20];
     void* value;
@@ -940,7 +943,7 @@ struct ItemHolder {
 
 ItemHolder* BGSDestructibleObjectForm_GetDestructionForm(void* owner);
 
-void* BGSDestructibleObjectForm_GetModelSwap(void* owner, int index)
+void* BGSDestructibleObjectForm_GetModelSwap(TESForm* owner, int index)
 {
     ItemHolder* holder = BGSDestructibleObjectForm_GetDestructionForm(owner);
     if (holder == 0 || index == -1)
@@ -1101,6 +1104,8 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* apRef, const ActorVa
 
 // @f4 0x14013b930
 namespace ns_BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes {
+class BGSDestructibleObjectForm;
+class BGSExplosion;
 struct NiType {
   const char *name;
   const NiType *base;
@@ -1163,7 +1168,7 @@ struct ExplosionPlacement {
         target(0), effect(0), scale(1.0f) {}
 };
 extern void Explosion_SpawnExplosion(ExplosionPlacement *);
-unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(void *visitor, NiAVObject *object, void *form,
+unsigned BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(BGSDestructibleObjectForm* visitor, NiAVObject *object, BGSExplosion* form,
                        unsigned stage, TESObjectREFR *reference) {
   if (!object)
     return 0;
@@ -1430,9 +1435,10 @@ extern "C" void BGSDestructibleObjectForm_RemoveDestructibleObject(TESObjectREFR
 
 // @f4 0x14013c6d0
 namespace ns_BGSDestructibleObjectForm_HideSmallDebris {
+class NiAVObject;
 void BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160(void* apThis, bool** appResult);
 
-bool BGSDestructibleObjectForm_HideSmallDebris(void* apThis)
+bool BGSDestructibleObjectForm_HideSmallDebris(NiAVObject* apThis)
 {
 	bool bResult = false;
 	bool* pResult = &bResult;
@@ -1443,6 +1449,7 @@ bool BGSDestructibleObjectForm_HideSmallDebris(void* apThis)
 
 // @f4 0x14013c950
 namespace ns_BGSDestructibleObjectForm_PreloadReplacementModels {
+class TESBoundObject;
 struct BGSDestructibleObjectForm;
 struct DestructibleObjectData;
 struct Object3;
@@ -1452,7 +1459,7 @@ struct BGSDestructibleObjectForm
 {
     uint8_t pad0[0x8];
     DestructibleObjectData* pData; // +0x8
-    void PreloadReplacementModels(void* apObject);
+    void PreloadReplacementModels(TESBoundObject* apObject);
 };
 
 struct DestructibleObjectData
@@ -1488,7 +1495,7 @@ Object3* QueuedFile_ctor(void*, int, int, unsigned char);
 int QueuedFile_GetChildCount(void*);
 extern "C" __declspec(dllimport) void* __stdcall LeaveCriticalSection(void*);
 
-void BGSDestructibleObjectForm::PreloadReplacementModels(void* apObject)
+void BGSDestructibleObjectForm::PreloadReplacementModels(TESBoundObject* apObject)
 {
     if (pData != 0)
     {

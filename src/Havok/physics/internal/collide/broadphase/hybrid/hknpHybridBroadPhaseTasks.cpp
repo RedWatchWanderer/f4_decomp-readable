@@ -325,6 +325,7 @@ void hknpHBPUpdateDirtyBodiesTask_process(hknpHBPUpdateDirtyBodiesTask* apArg1)
 
 // @f4 0x14191b6a0
 namespace ns_hknpHBPUpdateTreeTask_process {
+class hknpHBPUpdateTreeTask;
 struct Object;
 struct Object2;
 
@@ -354,7 +355,7 @@ extern void* (*imp_TlsGetValue)(int);
 void hknpHybridBroadPhase_updateVolatileTree(void*, void*, int64_t);
 void hknpHybridBroadPhase_updateNonVolatileTree(void*, void*, int64_t, int);
 
-void hknpHBPUpdateTreeTask_process(void* apArg1)
+void hknpHBPUpdateTreeTask_process(hknpHBPUpdateTreeTask* apArg1)
 {
     void* tls1 = imp_TlsGetValue(hkThreadNumber);
     Object* result2 = (Object*)imp_TlsGetValue(hkMonitorStream_m_instance);

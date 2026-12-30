@@ -398,10 +398,10 @@ struct BSGeometryListCullingProcess
 	unsigned int uiAlphaGroupIndex;
 	unsigned char bAlphaGroupZPrePass;
 	unsigned char bGroupingAlphas;
-    void StartGroupingAlphas(unsigned __int64 auiArg1, unsigned char auiArg2);
+    void StartGroupingAlphas(unsigned __int64 auiArg1, bool auiArg2);
 };
 
-void BSGeometryListCullingProcess::StartGroupingAlphas(unsigned __int64 auiArg1, unsigned char auiArg2)
+void BSGeometryListCullingProcess::StartGroupingAlphas(unsigned __int64 auiArg1, bool auiArg2)
 {
 	uiAlphaGroupIndex = 0xffffffff;
 	bGroupingAlphas = 1;

@@ -183,7 +183,7 @@ struct BGSVisitProceduresInitActorLocation
 
 void BGSVisitProceduresInitActorLocation_SetInitialLocation(BGSVisitProceduresInitActorLocation *result, IAIWorldLocation *object);
 
-void BGSProcedureLock_InitActorLocation(BGSProcedureLock *self, BGSProcessContext *argument, BGSVisitProceduresInitActorLocation *result)
+void BGSProcedureLock_InitActorLocation(BGSProcedureLock *self, BGSProcessContext *argument, BGSVisitProceduresInitActorLocation& result)
 {
     Holder *holder = argument->rExecState;
     if (holder->object == 0 || !holder->object->vtbl->is_usable(holder->object))
@@ -193,8 +193,8 @@ void BGSProcedureLock_InitActorLocation(BGSProcedureLock *self, BGSProcessContex
 
     if (holder->object != 0 && holder->object->vtbl->is_usable(holder->object))
     {
-        BGSVisitProceduresInitActorLocation_SetInitialLocation(result, holder->object);
-        result->bRandomizeLocationInInterior = true;
+        BGSVisitProceduresInitActorLocation_SetInitialLocation(&result, holder->object);
+        result.bRandomizeLocationInInterior = true;
     }
 }
 }   // namespace ns_BGSProcedureLock_InitActorLocation
@@ -2316,6 +2316,7 @@ uint8_t BGSProcedureTyped_GetParamRequired_kProcedureUnlockParamTypes(const void
 
 // @f4 0x1406e9fc0
 namespace ns_LockUtils_FindActorToWarn_QActorToWarn {
+class Actor;
 struct FindActorToWarn {
     uint64_t pActor;
     void* pActorToWarn;

@@ -63,28 +63,28 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-extern "C" void BSPSysSubTexModifier_LoadBinary(BSPSysSubTexModifier* self, NiStream* ctx)
+extern "C" void BSPSysSubTexModifier_LoadBinary(BSPSysSubTexModifier* self, NiStream& ctx)
 {
     NiPSysModifier_LoadBinary(self);
-    NiBinaryStream* obj = ctx->m_pkIstr;
+    NiBinaryStream* obj = ctx.m_pkIstr;
     void* r = obj->vtable->fn28(obj, &self->fStartFrame, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
-    obj = ctx->m_pkIstr;
+    obj = ctx.m_pkIstr;
     r = obj->vtable->fn28(obj, &self->fStartFrameFudge, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
-    obj = ctx->m_pkIstr;
+    obj = ctx.m_pkIstr;
     r = obj->vtable->fn28(obj, &self->fEndFrame, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
-    obj = ctx->m_pkIstr;
+    obj = ctx.m_pkIstr;
     r = obj->vtable->fn28(obj, &self->fLoopStartFrame, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
-    obj = ctx->m_pkIstr;
+    obj = ctx.m_pkIstr;
     r = obj->vtable->fn28(obj, &self->fLoopStartFrameFudge, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
-    obj = ctx->m_pkIstr;
+    obj = ctx.m_pkIstr;
     r = obj->vtable->fn28(obj, &self->fFrameCount, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
-    obj = ctx->m_pkIstr;
+    obj = ctx.m_pkIstr;
     r = obj->vtable->fn28(obj, &self->fFrameCountFudge, 4);
     obj->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(r);
 }

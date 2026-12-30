@@ -271,6 +271,7 @@ hkThreadMemory* hkThreadMemory_ctor(hkThreadMemory* self)
 
 // @f4 0x141e21270
 namespace ns_hkThreadMemory_ctor_hkMemoryAllocator {
+class hkMemoryAllocator;
 extern const char hkThreadMemory_vftable;
 
 void hkThreadMemory_initLookupTables(void* self);
@@ -289,7 +290,7 @@ struct hkThreadMemory
     } m_free_list[17];
 };
 
-hkThreadMemory* hkThreadMemory_ctor_hkMemoryAllocator(hkThreadMemory* self, void* arg)
+hkThreadMemory* hkThreadMemory_ctor_hkMemoryAllocator(hkThreadMemory* self, hkMemoryAllocator* arg)
 {
     self->vtable = (void*)&hkThreadMemory_vftable;
     hkThreadMemory::FreeList1* bucket = self->m_free_list;
@@ -306,6 +307,7 @@ hkThreadMemory* hkThreadMemory_ctor_hkMemoryAllocator(hkThreadMemory* self, void
 
 // @f4 0x141e212e0
 namespace ns_hkThreadMemory_setMemory {
+class hkMemoryAllocator;
 struct hkThreadMemory;
 
 struct hkThreadMemory
@@ -316,7 +318,7 @@ struct hkThreadMemory
 };
 
 
-void hkThreadMemory_setMemory(hkThreadMemory* apArg1, void* apArg2, int apArg3)
+void hkThreadMemory_setMemory(hkThreadMemory* apArg1, hkMemoryAllocator* apArg2, int apArg3)
 {
     if (apArg2 != 0)
     {

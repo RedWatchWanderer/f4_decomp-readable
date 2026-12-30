@@ -1402,6 +1402,7 @@ void hknpStreamContactSolver_createInjectors(uint64_t unused, int count, uint8_t
 
 // @f4 0x1416b8720
 namespace ns_hknpStreamContactSolver_destroyInjectors {
+class hknpStreamContactSolver;
 // addr: 0x1416b8720
 // src: reasoned; frees contact jacobian injector buffer and clears pointer array
 
@@ -1415,7 +1416,7 @@ struct InjectorAllocator {
 
 extern InjectorAllocator hkContainerHeapAllocator_s_alloc;
 
-void hknpStreamContactSolver_destroyInjectors(void* solver, void** injectors, int numInjectors)
+void hknpStreamContactSolver_destroyInjectors(hknpStreamContactSolver* solver, void** injectors, int numInjectors)
 {
     (void)solver;
     InjectorAllocator* alloc = &hkContainerHeapAllocator_s_alloc;

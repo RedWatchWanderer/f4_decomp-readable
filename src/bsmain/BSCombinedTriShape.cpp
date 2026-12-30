@@ -431,14 +431,14 @@ struct BSCombinedTriShape
 {
     char pad[0x170];
     Bucket* buckets[1];   // 0x170
-    void SetTextureFileName(uint32_t bucket, uint32_t index, const BSFixedString* source);
+    void SetTextureFileName(uint32_t bucket, uint32_t index, const BSFixedString& source);
 };
 
 void BSFixedString_operator_assign(BSFixedString* self, const BSFixedString* source) throw();
 
-void BSCombinedTriShape::SetTextureFileName(uint32_t bucket, uint32_t index, const BSFixedString* source)
+void BSCombinedTriShape::SetTextureFileName(uint32_t bucket, uint32_t index, const BSFixedString& source)
 {
-    BSFixedString_operator_assign(&buckets[bucket]->items[index], source);
+    BSFixedString_operator_assign(&buckets[bucket]->items[index], &source);
 }
 }   // namespace ns_BSCombinedTriShape_SetTextureFileName
 

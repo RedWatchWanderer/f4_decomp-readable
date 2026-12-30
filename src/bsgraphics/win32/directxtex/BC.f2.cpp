@@ -274,7 +274,7 @@ extern const float pD4_BC[];
 extern const HDRColorA g_Luminance;
 
 void DirectX_OptimizeRGB_BC(HDRColorA *pX, HDRColorA *pY,
-                        const HDRColorA *pPoints, size_t cSteps, uint32_t flags)
+                        const HDRColorA *pPoints, size_t cSteps, unsigned long flags)
 {
     static const float fEpsilon = (0.25f / 64.0f) * (0.25f / 64.0f);
 

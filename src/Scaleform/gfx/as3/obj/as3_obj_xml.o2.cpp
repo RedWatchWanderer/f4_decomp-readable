@@ -25877,7 +25877,7 @@ static inline void releaseIfZero(Counted* object)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObj*)object);
 }
 
-void Scaleform_GFx_AS3_Classes_fl_RegExp_Call(RegExp* self, void* unused, Value* context, int value, void* ptr)
+void Scaleform_GFx_AS3_Classes_fl_RegExp_Call(RegExp* self, void* unused, Value* context, unsigned int value, void* ptr)
 {
     self->unk60(context, value, ptr, false);
 

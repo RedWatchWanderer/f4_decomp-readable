@@ -791,6 +791,7 @@ int32_t TESObjectREFR::SetFirstFreeMarkerUsed(void* arActor, bool abIgnoreReserv
 
 // @f4 0x14047c6e0
 namespace ns_TESObjectREFR_SetFirstFreeMarkerReserved {
+class Actor;
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -823,7 +824,7 @@ struct TESObjectREFR {
     virtual void AddChange(uint32_t flag);
     uint8_t unk08[0xf8];
     uint8_t* spExtraList;
-    int32_t SetFirstFreeMarkerReserved(void* apActor, bool abIgnoreReservations);
+    int32_t SetFirstFreeMarkerReserved(Actor* apActor, bool abIgnoreReservations);
 };
 
 extern "C" {
@@ -831,7 +832,7 @@ int32_t TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* self, void* arg2, b
 void TESObjectREFR_SetMarkerReserved(TESObjectREFR* self, int32_t idx, void* arg2, bool arg4, bool arg5);
 }
 
-int32_t TESObjectREFR::SetFirstFreeMarkerReserved(void* apActor, bool abIgnoreReservations) {
+int32_t TESObjectREFR::SetFirstFreeMarkerReserved(Actor* apActor, bool abIgnoreReservations) {
     AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(spExtraList + 0x20));
     AddChange(0x80000000u);
     int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(this, apActor, abIgnoreReservations);

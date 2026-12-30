@@ -63,6 +63,7 @@ void BSiStateTaggingListenerSingleton_dtor(BSiStateTaggingListenerSingleton* apT
 
 // @f4 0x1416fd580
 namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl {
+class BSiStateTaggingListenerSingleton;
 struct BShkbAnimationGraph
 {
     uint8_t unknown000[0x30];
@@ -83,13 +84,13 @@ struct hkbContext
 
 void BShkbAnimationGraph_PushiState(BShkbAnimationGraph* node, uint32_t value, uint32_t index, void* data);
 
-void BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl(void* object, hkbContext* holder, void* data, uint32_t value, uint32_t index)
+void BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl(BSiStateTaggingListenerSingleton* object, const hkbContext& holder, void* data, int value, int index)
 {
-    BShkbAnimationGraph* node = holder->m_rootBehavior;
+    BShkbAnimationGraph* node = holder.m_rootBehavior;
     uint32_t saved = value;
     if (node == 0)
     {
-        node = holder->m_character->m_behaviorGraph;
+        node = holder.m_character->m_behaviorGraph;
         if (node == 0)
             return;
     }
@@ -102,6 +103,7 @@ void BSiStateTaggingListenerSingleton_OnStateListenerEnterImpl(void* object, hkb
 
 // @f4 0x1416fd5c0
 namespace ns_BSiStateTaggingListenerSingleton_OnStateListenerExitImpl {
+class BSiStateTaggingListenerSingleton;
 struct BShkbAnimationGraph
 {
     uint8_t unknown000[0x30];
@@ -122,13 +124,13 @@ struct hkbContext
 
 void BShkbAnimationGraph_PopiState(BShkbAnimationGraph* node, uint32_t value, uint32_t index, void* data);
 
-void BSiStateTaggingListenerSingleton_OnStateListenerExitImpl(void* object, hkbContext* holder, void* data, uint32_t value, uint32_t index)
+void BSiStateTaggingListenerSingleton_OnStateListenerExitImpl(BSiStateTaggingListenerSingleton* object, const hkbContext& holder, void* data, int value, int index)
 {
-    BShkbAnimationGraph* node = holder->m_rootBehavior;
+    BShkbAnimationGraph* node = holder.m_rootBehavior;
     uint32_t saved = value;
     if (node == 0)
     {
-        node = holder->m_character->m_behaviorGraph;
+        node = holder.m_character->m_behaviorGraph;
         if (node == 0)
             return;
     }

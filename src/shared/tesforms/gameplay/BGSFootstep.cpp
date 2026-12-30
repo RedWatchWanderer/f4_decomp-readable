@@ -485,10 +485,10 @@ struct BGSFootstep {
     uint64_t unk18;
     uint64_t TagString;
     void* pImpactSet;
-    void SetImpactSet(void* value);
+    void SetImpactSet(BGSImpactDataSet* value);
 };
 
-void BGSFootstep::SetImpactSet(void* value) {
+void BGSFootstep::SetImpactSet(BGSImpactDataSet* value) {
     pImpactSet = value;
 }
 }   // namespace ns_BGSFootstep_SetImpactSet

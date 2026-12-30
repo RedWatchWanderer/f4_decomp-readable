@@ -230,7 +230,7 @@ struct ImageSpaceEffectBlurCS {
     unsigned char bBrightPass;
 };
 
-void ImageSpaceEffectBlurCS_SetBrightPass(ImageSpaceEffectBlurCS* self, unsigned char v) { self->bBrightPass = v; }
+void ImageSpaceEffectBlurCS_SetBrightPass(ImageSpaceEffectBlurCS* self, bool v) { self->bBrightPass = v; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetBrightPass
 
 // @f4 0x1428d3770
@@ -240,7 +240,7 @@ struct ImageSpaceEffectBlurCS {
     unsigned char bHDRPass;
 };
 
-void ImageSpaceEffectBlurCS_SetHDRPass(ImageSpaceEffectBlurCS* self, unsigned char v) { self->bHDRPass = v; }
+void ImageSpaceEffectBlurCS_SetHDRPass(ImageSpaceEffectBlurCS* self, bool v) { self->bHDRPass = v; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetHDRPass
 
 // @f4 0x1428d3780

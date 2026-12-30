@@ -182,10 +182,10 @@ extern uint8_t IMovementQueryState_TypeString;   // the key bound to +0x20
 
 // src: RTTI (slot 4 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. Keeps the
 // blackboard and binds the agent's four values to their keys.
-void MovementAgentPathFollowerFlight_RegisterWithController(MovementAgentPathFollowerFlight* agent, IMovementControllerRegisterInterface* blackboard)
+void MovementAgentPathFollowerFlight_RegisterWithController(MovementAgentPathFollowerFlight* agent, IMovementControllerRegisterInterface& blackboard)
 {
-    agent->pRegisterInterface = blackboard;
-    blackboard->Bind(&IMovementQueryPathFollowing_TypeString, agent->unk40);
+    agent->pRegisterInterface = &blackboard;
+    blackboard.Bind(&IMovementQueryPathFollowing_TypeString, agent->unk40);
     agent->pRegisterInterface->Bind(&IMovementQueryFlight_TypeString, agent->unk48);
     agent->pRegisterInterface->Bind(&IMovementSetState_TypeString, agent->unk18);
     agent->pRegisterInterface->Bind(&IMovementQueryState_TypeString, agent->unk20);
@@ -786,7 +786,7 @@ class MovementAgentPathFollowerFlight;
 
 // src: RTTI (slot 9 of MovementAgentPathFollowerFlight's vtable); the function's name is not known. In state 1 (+0x10)
 // reports the distance left (+0x28 minus +0x2C and +0x14, at least 0) in *left; answers whether it is in state 1.
-bool MovementAgentPathFollowerFlight_GetDistanceToCurrentGoal(MovementAgentPathFollowerFlight* object, float* left)
+bool MovementAgentPathFollowerFlight_GetDistanceToCurrentGoal(const MovementAgentPathFollowerFlight* object, float* left)
 {
     const char* bytes = reinterpret_cast<const char*>(object);
     bool active = *reinterpret_cast<const uint32_t*>(bytes + 0x10) == 1;

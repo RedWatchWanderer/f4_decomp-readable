@@ -2165,6 +2165,7 @@ void CombatBehaviorCoverRush::SaveGame(unsigned __int64 auiArg1)
 
 // @f4 0x1411bf1e0
 namespace ns_CombatBehaviorCoverRush_LoadGame {
+class BGSLoadFormBuffer;
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
 {
@@ -2188,10 +2189,10 @@ struct CombatBehaviorCoverRush {
     RefObj* spPath;
     RefObj* spSuppressiveFireBehavior;
     char f10[1];
-    void LoadGame(void* src);
+    void LoadGame(BGSLoadFormBuffer* src);
 };
 
-void CombatBehaviorCoverRush::LoadGame(void* src)
+void CombatBehaviorCoverRush::LoadGame(BGSLoadFormBuffer* src)
 {
     RefObj* n = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(src);
     RefObj* old = spPath;
@@ -2374,6 +2375,8 @@ void CombatBehaviorCoverRush::StartPath() {
 
 // @f4 0x1411bf9b0
 namespace ns_CombatBehaviorCoverPairedRush_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorCoverPairedRush;
 void AITimer_SaveGame(void*, void*);
 void CombatObjectT_Save_CombatObject(void*, void*);
 
@@ -2386,6 +2389,7 @@ void CombatBehaviorCoverPairedRush_SaveGame(void* apArg1, void* apArg2)
 
 // @f4 0x1411bf9f0
 namespace ns_CombatBehaviorCoverPairedRush_LoadGame {
+class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -2433,10 +2437,10 @@ struct CombatBehaviorCoverPairedRush
 	NiPointer<NiRefObject> m_pointer;  // 00
 	AITimer               CheckPathTimer;   // 08
 
-	void CombatBehaviorCoverPairedRush_LoadGame(void* a_source);
+	void CombatBehaviorCoverPairedRush_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorCoverPairedRush::CombatBehaviorCoverPairedRush_LoadGame(void* a_source)
+void CombatBehaviorCoverPairedRush::CombatBehaviorCoverPairedRush_LoadGame(BGSLoadFormBuffer* a_source)
 {
 	NiRefObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a_source);
 	NiRefObject* old = m_pointer.m_object;
@@ -2824,6 +2828,7 @@ void CombatBehaviorChangeCoverPosition::SaveGame(BGSSaveFormBuffer* out)
 
 // @f4 0x1411c0a70
 namespace ns_CombatBehaviorChangeCoverPosition_LoadGame {
+class BGSLoadFormBuffer;
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
 {
@@ -2848,10 +2853,10 @@ struct CombatBehaviorChangeCoverPosition {
     RefObj* spCoverLocation;
     uint32_t uiConnectedCoverDirection;
     char f14[4];
-    void CombatBehaviorChangeCoverPosition_LoadGame(void* src);
+    void CombatBehaviorChangeCoverPosition_LoadGame(BGSLoadFormBuffer* src);
 };
 
-void CombatBehaviorChangeCoverPosition::CombatBehaviorChangeCoverPosition_LoadGame(void* src)
+void CombatBehaviorChangeCoverPosition::CombatBehaviorChangeCoverPosition_LoadGame(BGSLoadFormBuffer* src)
 {
     RefObj* n = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(src);
     RefObj* old = spPath;
@@ -2993,6 +2998,8 @@ void CombatBehaviorAttackFromCover::ProcessEvent(CombatSuppressiveFireRequest& a
 
 // @f4 0x1411c15d0
 namespace ns_CombatBehaviorAttackFromCover_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorAttackFromCover;
 extern "C" void AITimer_SaveGame(void* self, void* arg);
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 
@@ -3007,6 +3014,7 @@ extern "C" void CombatBehaviorAttackFromCover_SaveGame(void* self, void* arg)
 
 // @f4 0x1411c1620
 namespace ns_CombatBehaviorAttackFromCover_LoadGame {
+class BGSLoadFormBuffer;
 // Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
 class NiRefObject
 {
@@ -3058,10 +3066,10 @@ struct CombatBehaviorAttackFromCover
 	AITimer              m_second;   // 0C
 	NiPointer<NiRefObject> m_pointer;  // 18
 
-	void CombatBehaviorAttackFromCover_LoadGame(void* a_source);
+	void CombatBehaviorAttackFromCover_LoadGame(BGSLoadFormBuffer* a_source);
 };
 
-void CombatBehaviorAttackFromCover::CombatBehaviorAttackFromCover_LoadGame(void* a_source)
+void CombatBehaviorAttackFromCover::CombatBehaviorAttackFromCover_LoadGame(BGSLoadFormBuffer* a_source)
 {
 	AITimer_LoadGame(&m_first, a_source);
 	AITimer_LoadGame(&m_second, a_source);
@@ -4119,13 +4127,13 @@ struct CombatPathingGoalPolicyFindFlankCover {
 };
 
 // True when the point lies outside the tested object's angular limit.
-bool CombatPathingGoalPolicyFindFlankCover_CheckAngle(CombatPathingGoalPolicyFindFlankCover* self, NiPoint3* point)
+bool CombatPathingGoalPolicyFindFlankCover_CheckAngle(const CombatPathingGoalPolicyFindFlankCover* self, const NiPoint3& point)
 {
     CombatCoverSearch* object = self->spCoverSearch;
 
-    NiPoint3 delta(point->x - object->x,
-                     point->y - object->y,
-                     point->z - object->z);
+    NiPoint3 delta(point.x - object->x,
+                     point.y - object->y,
+                     point.z - object->z);
 
     float direction = NiPoint3_GetZAngleFromVector(&delta.x);
     float difference = GetAngleDelta_BGSProcedureActivate(direction, self->fThreatHeading);

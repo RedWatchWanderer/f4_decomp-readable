@@ -238,6 +238,7 @@ void Actor_ApplyPerksFromBase(char* self)
 
 // @f4 0x140da6850
 namespace ns_Actor_DoRemovePerk {
+class BGSPerk;
 struct Actor;
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -254,7 +255,7 @@ struct Actor
     uint8_t queue;
     uint8_t unk1c9[0x420 - 0x1c9];
     Perks* pPerks;
-    void DoRemovePerk(void* arg, uint8_t flag);
+    void DoRemovePerk(BGSPerk* arg, bool flag);
 };
 
 struct QueueItem
@@ -266,7 +267,7 @@ struct QueueItem
     uint8_t flag;
 };
 
-void Actor::DoRemovePerk(void* arg, uint8_t flag)
+void Actor::DoRemovePerk(BGSPerk* arg, bool flag)
 {
     void* manager = pPerks;
     if (!manager)
@@ -295,6 +296,7 @@ void Actor::DoRemovePerk(void* arg, uint8_t flag)
 
 // @f4 0x140da68e0
 namespace ns_Actor_BlockHit {
+class Actor;
 // Registers a transient action-data record with the process-wide action table.
 // src: RTTI (TESActionData / BGSActionData vtables)
 extern "C" {
@@ -333,7 +335,7 @@ struct ActionData {
     int unk58;
 };
 
-void Actor_BlockHit(void* self)
+void Actor_BlockHit(Actor* self)
 {
     void* p = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(self);
     float fz = 0.0f;
@@ -1008,13 +1010,13 @@ struct Actor
 	char pad134[0x308];
 	unsigned int uiFlags;
 	unsigned int uiMoreFlags;
-    unsigned char GetCanDoFavor(unsigned char auiArg1);
+    unsigned char GetCanDoFavor(bool auiArg1);
 };
 
 extern unsigned __int64 pPlayer_2;
 unsigned char Actor_IsInCombatWithActor(Actor*, unsigned __int64);
 
-unsigned char Actor::GetCanDoFavor(unsigned char auiArg1)
+unsigned char Actor::GetCanDoFavor(bool auiArg1)
 {
 	if (((unsigned char)(uiFlags >> 7) & 1))
 	{
@@ -1043,7 +1045,7 @@ void PlayerCharacter_SetActorDoingPlayerCommand(char*, uint32_t);
 extern char* pPlayer_2;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_SetCanDoFavor(char* self, uint8_t abCanDoFavor)
+void Actor_SetCanDoFavor(char* self, bool abCanDoFavor)
 {
     if (abCanDoFavor != 0) {
         *reinterpret_cast<uint32_t*>((self + 0x43C)) |= 0x80;
@@ -1073,7 +1075,7 @@ struct Actor_IsImmobile_Data {
     uint32_t unk1a0;
 };
 
-extern "C" uint32_t Actor_IsImmobile(Actor* self)
+extern "C" uint32_t Actor_IsImmobile(const Actor* self)
 {
     void* data_ptr = self->pRace;
 
@@ -1247,7 +1249,7 @@ BGSEncounterZone* TESObjectREFR_GetEncounterZone(Actor* actor);
 bool TESObjectREFR_GetRefRespawns(Actor* actor);
 void BGSLocation_SetRefMetaDataSeenTime(uint32_t formId, int32_t updateTime);
 
-void Actor_SetLastSeenTime(Actor* actor, int32_t updateTime)
+void Actor_SetLastSeenTime(Actor* actor, unsigned int updateTime)
 {
     if (updateTime == -1)
     {
@@ -1301,7 +1303,7 @@ struct Cls_inner {
     void* unk2b8;
 };
 
-extern "C" bool Actor_IsInAir(Actor* self)
+extern "C" bool Actor_IsInAir(const Actor* self)
 {
     void* p = self->pCurrentProcess;
     bool result = false;
@@ -2047,7 +2049,7 @@ struct Target_140da99e0 {
 Object_140da99e0* TESForm_GetFormByNumericID(Owner_140da99e0* owner);
 Target_140da99e0* AIProcess_GetPackageThatIsRunning_2(void* linked);
 
-void Actor_SoundFileCallBack(Owner_140da99e0* owner, uint8_t enable)
+void Actor_SoundFileCallBack(Owner_140da99e0* owner, bool enable)
 {
     Object_140da99e0* object = TESForm_GetFormByNumericID(owner);
     if (object == 0)
@@ -2364,7 +2366,7 @@ struct Actor
 
 extern "C" void AIProcess_CreateActorKnowledge(void* rcx, Actor* rdx, void* r8);
 
-extern "C" void Actor_CreateActorKnowledge(Actor* rcx, void* rdx)
+extern "C" void Actor_CreateActorKnowledge(Actor* rcx, Actor* rdx)
 {
     void* target = rcx->pCurrentProcess;
 
@@ -2451,6 +2453,7 @@ DetectionState* Actor::RequestDetectionState(Actor* target, DETECTION_PRIORITY p
 
 // @f4 0x140daa3a0
 namespace ns_Actor_AddDetectionListener {
+class DetectionListener;
 extern "C" void* AIProcess_CreateActorKnowledge(void* self, void* a, void* b);
 extern "C" void ActorKnowledge_AddDetectionListener(void* self, void* a, uint32_t b);
 
@@ -2460,7 +2463,7 @@ struct Actor {
     AIProcess* pCurrentProcess;
 };
 
-extern "C" bool Actor_AddDetectionListener(Actor* self, void* a, void* b, uint32_t c)
+extern "C" bool Actor_AddDetectionListener(Actor* self, Actor* a, DetectionListener* b, uint32_t c)
 {
     void* rax = self->pCurrentProcess;
     void* rbx;
@@ -2507,7 +2510,7 @@ struct AIProcess {
 struct Actor {
     uint8_t pad000[0x300];
     AIProcess* pCurrentProcess;     // 0x300
-    bool RequestLOS(void* source, uint32_t index);
+    bool RequestLOS(Actor* source, uint32_t index);
 };
 
 // The record selected by index; bit 2 of its flags is the answer.
@@ -2522,7 +2525,7 @@ extern "C" LookupRecord* ActorKnowledge_RequestDetectionState(void* table, uint3
 
 // Reports whether the record selected for the given source has bit 2 set.
 // src: reasoned name
-bool Actor::RequestLOS(void* source, uint32_t index)
+bool Actor::RequestLOS(Actor* source, uint32_t index)
 {
     AIProcess* owner;
     LookupRecord* record;
@@ -2552,7 +2555,7 @@ struct Actor
 {
     char pad0[0x300];
     AIState* pCurrentProcess;  // +0x300
-    bool Request360LOS(void* aTarget, int aMode);
+    bool Request360LOS(Actor* aTarget, int aMode);
 };
 
 // The record a state resolves to.  src: reasoned name
@@ -2566,7 +2569,7 @@ void* AIProcess_CreateActorKnowledge(AIState* aState, void* aOwner, void* aTarge
 void* ActorKnowledge_RequestDetectionState(void* aProcess, int aMode);
 
 // True when the actor has a live AI process whose flag is set.  src: reasoned name
-bool Actor::Request360LOS(void* aTarget, int aMode)
+bool Actor::Request360LOS(Actor* aTarget, int aMode)
 {
     if (aTarget)
     {
@@ -3312,19 +3315,19 @@ extern const float real_41c80000;
 class Actor
 {
 public:
-    bool Actor_CalculateLOS_NiPoint3(const NiPoint3* point, float radius);
+    bool Actor_CalculateLOS_NiPoint3(const NiPoint3& point, float radius);
     void* Actor_CalculateLOS_NiPoint3_2(const NiPoint3* point, NiPoint3* found, float radius);
 };
 
-bool Actor::Actor_CalculateLOS_NiPoint3(const NiPoint3* point, float radius)
+bool Actor::Actor_CalculateLOS_NiPoint3(const NiPoint3& point, float radius)
 {
     NiPoint3 found;
     bool result = true;
-    if (Actor_CalculateLOS_NiPoint3_2(point, &found, radius))
+    if (Actor_CalculateLOS_NiPoint3_2(&point, &found, radius))
     {
-        float dx = found.x - point->x;
-        float dy = found.y - point->y;
-        float dz = found.z - point->z;
+        float dx = found.x - point.x;
+        float dy = found.y - point.y;
+        float dz = found.z - point.z;
         result = !(dx * dx + dy * dy + dz * dz >= real_41c80000);
     }
     return result;
@@ -3643,6 +3646,7 @@ extern "C" bool Actor_IsPointInAimCone(float a, float b, float c)
 
 // @f4 0x140dab9c0
 namespace ns_Actor_IsPointInHeadingCone {
+class Actor;
 // Computes the distance of the point from the object.  src: traced callee
 extern "C" float Actor_CalculateHeadingDelta(void* pObject, void* pPoint);
 
@@ -4245,6 +4249,7 @@ void Actor::SetFlying(bool flying)
 
 // @f4 0x140dad340
 namespace ns_Actor_GetFlightLandingRequestType {
+class Actor;
 // The pathing request object: vtable slot 0 deletes it, slot 1 returns the
 // request kind, the refcount sits at +0x08 and the payload id at +0x170.
 // src: reasoned name
@@ -4277,7 +4282,7 @@ inline void ReleasePathObject(PathObject* pObject)
 
 // Returns the fly-land request id when the context resolves to one, else 0.
 // src: reasoned name
-int32_t Actor_GetFlightLandingRequestType(void* pContext)
+int32_t Actor_GetFlightLandingRequestType(Actor* pContext)
 {
     PathObject* pObject = NULL;
     ActorMover_GetCurrentRequest(Actor_GetCurrentActorMover(pContext), &pObject);
@@ -4411,8 +4416,9 @@ void Actor_DestroyMovementController(char* self)
 
 // @f4 0x140dadd70
 namespace ns_Actor_ForceMovementControllerToHigh {
+class Actor;
 extern void Actor_ForceMovementControllerActive(void* context, bool flag);
-void Actor_ForceMovementControllerToHigh(void* context)
+void Actor_ForceMovementControllerToHigh(Actor* context)
 {
     Actor_ForceMovementControllerActive(context, true);
 }
@@ -4420,8 +4426,9 @@ void Actor_ForceMovementControllerToHigh(void* context)
 
 // @f4 0x140dadd80
 namespace ns_Actor_ForceMovementControllerToNotHigh {
+class Actor;
 extern void Actor_ForceMovementControllerActive(void* context, unsigned int value);
-void Actor_ForceMovementControllerToNotHigh(void* context)
+void Actor_ForceMovementControllerToNotHigh(Actor* context)
 {
     Actor_ForceMovementControllerActive(context, 0);
 }
@@ -4468,6 +4475,9 @@ void Actor::Actor_TurnOffHeadtracking()
 
 // @f4 0x140dae3f0
 namespace ns_Actor_SetPathfindingGoal_NiPoint3 {
+class Actor;
+class TESObjectCELL;
+class TESWorldSpace;
 extern "C" void* Actor_GetCurrentActorMover(void* a1, void* a2, void* a3, void* a4);
 extern "C" void ActorMover_SetGoal_NiPoint3(void* handle, void* a2, void* a3, void* a4, float a5, uint64_t a6);
 
@@ -4475,7 +4485,7 @@ extern "C" void ActorMover_SetGoal_NiPoint3(void* handle, void* a2, void* a3, vo
 extern "C" __declspec(thread) int32_t etMemContextS;
 
 // src: reasoned name — runs the operation with the thread flag set.
-void Actor_SetPathfindingGoal_NiPoint3(void* self, void* aGoalLocation, void* apCell, void* apWorldSpace, float afTargetRadius, uint64_t apAvoidNodes)
+void Actor_SetPathfindingGoal_NiPoint3(Actor* self, void* aGoalLocation, TESObjectCELL* apCell, TESWorldSpace* apWorldSpace, float afTargetRadius, uint64_t apAvoidNodes)
 {
     int32_t saved = etMemContextS;
     etMemContextS = 0x4a;
@@ -4488,11 +4498,14 @@ void Actor_SetPathfindingGoal_NiPoint3(void* self, void* aGoalLocation, void* ap
 
 // @f4 0x140dae490
 namespace ns_Actor_SetPathfindingGoal_TESObjectREFR {
+class Actor;
+class BSPathingAvoidNodeArray;
+class TESObjectREFR;
 extern __declspec(thread) int etMemContextS;
 void* Actor_GetCurrentActorMover(void*, void*, float, void*);
 void* ActorMover_SetGoal_TESObjectREFR(void*, void*, float, void*);
 
-void Actor_SetPathfindingGoal_TESObjectREFR(void* apArg1, void* apArg2, float apArg3, void* apArg4)
+void Actor_SetPathfindingGoal_TESObjectREFR(Actor* apArg1, TESObjectREFR* apArg2, float apArg3, BSPathingAvoidNodeArray* apArg4)
 {
     int value = etMemContextS;
     etMemContextS = 0x4a;
@@ -4504,11 +4517,15 @@ void Actor_SetPathfindingGoal_TESObjectREFR(void* apArg1, void* apArg2, float ap
 
 // @f4 0x140dae520
 namespace ns_Actor_SetPathfindingGoalAndAngle_NiPoint3 {
+class Actor;
+class BSPathingAvoidNodeArray;
+class TESObjectCELL;
+class TESWorldSpace;
 extern __declspec(thread) int etMemContextS;
 void* Actor_GetCurrentActorMover(void*, void*, void*, void*);
 void* ActorMover_SetGoalAndAngle_NiPoint3(void*, void*, void*, void*, float, float, float, void*);
 
-void Actor_SetPathfindingGoalAndAngle_NiPoint3(void* apArg1, void* apArg2, void* apArg3, void* apArg4, float apArg5, float apArg6, float apArg7, void* apArg8)
+void Actor_SetPathfindingGoalAndAngle_NiPoint3(Actor* apArg1, void* apArg2, TESObjectCELL* apArg3, TESWorldSpace* apArg4, float apArg5, float apArg6, float apArg7, BSPathingAvoidNodeArray* apArg8)
 {
     int value = etMemContextS;
     etMemContextS = 0x4a;
@@ -4519,11 +4536,14 @@ void Actor_SetPathfindingGoalAndAngle_NiPoint3(void* apArg1, void* apArg2, void*
 
 // @f4 0x140dae5e0
 namespace ns_Actor_SetPathfindingGoalAndAngle_TESObjectREFR {
+class Actor;
+class BSPathingAvoidNodeArray;
+class TESObjectREFR;
 extern __declspec(thread) int etMemContextS;
 void* Actor_GetCurrentActorMover(void*, void*);
 void* ActorMover_SetGoalAndAngle_TESObjectREFR(void*, void*, float, float, void*);
 
-void Actor_SetPathfindingGoalAndAngle_TESObjectREFR(void* apArg1, void* apArg2, float apArg3, float apArg4, void* apArg5)
+void Actor_SetPathfindingGoalAndAngle_TESObjectREFR(Actor* apArg1, TESObjectREFR* apArg2, float apArg3, float apArg4, BSPathingAvoidNodeArray* apArg5)
 {
     int value = etMemContextS;
     etMemContextS = 0x4a;
@@ -4534,10 +4554,11 @@ void Actor_SetPathfindingGoalAndAngle_TESObjectREFR(void* apArg1, void* apArg2, 
 
 // @f4 0x140dae680
 namespace ns_Actor_SetPathfindingFlee {
+class Actor;
 void ActorMover_SetFlee(void*, void*);
 void* Actor_GetCurrentActorMover(void*, void*);
 
-void Actor_SetPathfindingFlee(void* apArg1, void* apArg2)
+void Actor_SetPathfindingFlee(Actor* apArg1, void* apArg2)
 {
     void* result = Actor_GetCurrentActorMover(apArg1, apArg2);
     ActorMover_SetFlee(result, apArg2);
@@ -4546,10 +4567,11 @@ void Actor_SetPathfindingFlee(void* apArg1, void* apArg2)
 
 // @f4 0x140dae6b0
 namespace ns_Actor_SetPathfindingLOSGoal {
+class Actor;
 void ActorMover_SetGoalFromLOSRequest(void*, void*);
 void* Actor_GetCurrentActorMover(void*, void*);
 
-void Actor_SetPathfindingLOSGoal(void* apArg1, void* apArg2)
+void Actor_SetPathfindingLOSGoal(Actor* apArg1, void* apArg2)
 {
     void* result = Actor_GetCurrentActorMover(apArg1, apArg2);
     ActorMover_SetGoalFromLOSRequest(result, apArg2);
@@ -4558,10 +4580,11 @@ void Actor_SetPathfindingLOSGoal(void* apArg1, void* apArg2)
 
 // @f4 0x140dae6e0
 namespace ns_Actor_SetPathfindingHide {
+class Actor;
 void ActorMover_SetHide(void*, void*);
 void* Actor_GetCurrentActorMover(void*, void*);
 
-void Actor_SetPathfindingHide(void* apArg1, void* apArg2)
+void Actor_SetPathfindingHide(Actor* apArg1, void* apArg2)
 {
     void* result = Actor_GetCurrentActorMover(apArg1, apArg2);
     ActorMover_SetHide(result, apArg2);
@@ -4570,10 +4593,11 @@ void Actor_SetPathfindingHide(void* apArg1, void* apArg2)
 
 // @f4 0x140dae710
 namespace ns_Actor_SetPathfindingSafeStraightLine {
+class Actor;
 void ActorMover_SetSafeStraightLine(void*, void*);
 void* Actor_GetCurrentActorMover(void*, void*);
 
-void Actor_SetPathfindingSafeStraightLine(void* apArg1, void* apArg2)
+void Actor_SetPathfindingSafeStraightLine(Actor* apArg1, void* apArg2)
 {
     void* result = Actor_GetCurrentActorMover(apArg1, apArg2);
     ActorMover_SetSafeStraightLine(result, apArg2);
@@ -4582,6 +4606,7 @@ void Actor_SetPathfindingSafeStraightLine(void* apArg1, void* apArg2)
 
 // @f4 0x140dae8e0
 namespace ns_Actor_GetCurrentPathingRequest {
+class Actor;
 void ActorMover_GetCurrentRequest(void*, void*);
 void* Actor_GetCurrentActorMover(void*, void*);
 
@@ -4594,6 +4619,7 @@ void Actor_GetCurrentPathingRequest(void* apArg1, void* apArg2)
 
 // @f4 0x140dae910
 namespace ns_Actor_GetCurrentPathingSolution {
+class Actor;
 void ActorMover_GetCurrentSolution(void*, void*);
 void* Actor_GetCurrentActorMover(void*, void*);
 
@@ -5271,6 +5297,7 @@ void Actor::StopMoving(float afDecelerationMult)
 
 // @f4 0x140daeec0
 namespace ns_Actor_ClearPath {
+class Actor;
 // The thread-local state (TLS offset 0x9c0).  src: reasoned name
 extern "C" __declspec(thread) int32_t etMemContextS;
 
@@ -5282,7 +5309,7 @@ extern "C" void ActorMover_ClearPath(void* a1);
 
 // Runs the operation with the thread-local state set to 0x4a.
 // src: reasoned name
-void Actor_ClearPath(void* self)
+void Actor_ClearPath(Actor* self)
 {
     int32_t old = etMemContextS;
     etMemContextS = 0x4a;
@@ -5388,7 +5415,7 @@ struct TlsMarker
 void Actor_BuildRequest_BSPathingLocation(
     Actor *thisActor,
     BSTSmartPointerReq *aspRequest,
-    BSPathingLocation *aGoalLocation,
+    BSPathingLocation& aGoalLocation,
     float afTargetRadius,
     BSPathingAvoidNodeArray *apAvoidNodes,
     bool abWalkingExitsOnly)
@@ -5401,7 +5428,7 @@ void Actor_BuildRequest_BSPathingLocation(
   ActorMover_BuildRequest_BSPathingLocation(
       spActor.m_pObject,
       aspRequest,
-      aGoalLocation,
+      &aGoalLocation,
       afTargetRadius,
       apAvoidNodes,
       abWalkingExitsOnly);
@@ -6134,6 +6161,7 @@ bool Actor_HasActivePath()
 
 // @f4 0x140dafad0
 namespace ns_Actor_SetLookAtTarget_NiPoint3 {
+class Actor;
 // Builds a description of the supplied values and forwards it to the writer.  src: reasoned name
 void* Actor_GetCurrentActorMover(void* owner, void* arg, float a, float b);
 
@@ -6141,7 +6169,7 @@ void* Actor_GetCurrentActorMover(void* owner, void* arg, float a, float b);
 void* ActorMover_SetLookAtTarget_NiPoint3(void* owner, void* arg, float a, float b, float c);
 
 // Prepares and then writes a description of the owner, threading the third value through unchanged.
-void* Actor_SetLookAtTarget_NiPoint3(void* owner, void* arg, float a, float b, float c)
+void* Actor_SetLookAtTarget_NiPoint3(Actor* owner, void* arg, float a, float b, float c)
 {
     return ActorMover_SetLookAtTarget_NiPoint3(Actor_GetCurrentActorMover(owner, arg, a, b), arg, a, b, c);
 }
@@ -6149,10 +6177,11 @@ void* Actor_SetLookAtTarget_NiPoint3(void* owner, void* arg, float a, float b, f
 
 // @f4 0x140dafb20
 namespace ns_Actor_SetLookAtTarget_NiPoint3_2 {
+class Actor;
 struct Target;
 Target* Actor_GetCurrentActorMover(void* self);
 void ActorMover_SetLookAtTarget_NiPoint3_2(Target* target, void* data, float a, float b, float e, float f);
-void Actor_SetLookAtTarget_NiPoint3_2(void* self, float a, float b, void* data, float e, float f)
+void Actor_SetLookAtTarget_NiPoint3_2(Actor* self, float a, float b, void* data, float e, float f)
 {
     ActorMover_SetLookAtTarget_NiPoint3_2(Actor_GetCurrentActorMover(self), data, a, b, e, f);
 }
@@ -6160,10 +6189,11 @@ void Actor_SetLookAtTarget_NiPoint3_2(void* self, float a, float b, void* data, 
 
 // @f4 0x140dafb70
 namespace ns_Actor_SetLookAtTarget {
+class Actor;
 void* Actor_GetCurrentActorMover(void*);  // Actor::GetCurrentActorMover (src: PDB 1.10.155)
 void ActorMover_SetLookAtTarget(void*, float, float, float, float);  // ActorMover::SetLookAtTarget (src: PDB 1.10.155)
 
-void Actor_SetLookAtTarget(void* object, float amount, float scale, float factor, float weight)
+void Actor_SetLookAtTarget(Actor* object, float amount, float scale, float factor, float weight)
 {
     void* entry;
 
@@ -6262,7 +6292,7 @@ struct NiPoint3
     uint32_t z;
 };
 
-bool Actor_GetLookAtTarget(Actor* self, NiPoint3* out)
+bool Actor_GetLookAtTarget(const Actor* self, NiPoint3& out)
 {
     MovementControllerNPC* component = self->spMovementController;
     bool result = false;
@@ -6275,9 +6305,9 @@ bool Actor_GetLookAtTarget(Actor* self, NiPoint3* out)
             uint32_t type = value->type;
             if ((uint32_t)(type - 2) <= 1)
             {
-                out->x = value->field04;
-                out->y = value->field08;
-                out->z = value->field0c;
+                out.x = value->field04;
+                out.y = value->field08;
+                out.z = value->field0c;
                 result = true;
             }
         }
@@ -6545,6 +6575,7 @@ bool Actor_ShouldPivotToFaceCamera(const Actor*)
 
 // @f4 0x140db02b0
 namespace ns_Actor_ComputeDistanceFromPathAndGoal_BSPathingLocation {
+class Actor;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 
 struct ScopedMemoryContext
@@ -6567,6 +6598,8 @@ void Actor_ComputeDistanceFromPathAndGoal_BSPathingLocation(void* owner, void* a
 
 // @f4 0x140db0320
 namespace ns_Actor_ComputeDistanceFromPathAndGoal_NiPoint3 {
+class TESObjectCELL;
+class TESWorldSpace;
 // Actor::ComputeDistanceFromPathAndGoal  // src: PDB 1.10.155
 
 extern unsigned int tls_index;            // _tls_index  // src: PDB 1.10.155
@@ -6600,16 +6633,16 @@ struct Actor
 {
     bool ComputeDistanceFromPathAndGoal(
         const void* arLocation,
-        void* apCell,
-        void* apWorldSpace,
-        DistanceFromPointToPathInfo* arRetDistanceInfo);
+        TESObjectCELL* apCell,
+        TESWorldSpace* apWorldSpace,
+        DistanceFromPointToPathInfo& arRetDistanceInfo);
 };
 
 bool Actor::ComputeDistanceFromPathAndGoal(
     const void* arLocation,
-    void* apCell,
-    void* apWorldSpace,
-    DistanceFromPointToPathInfo* arRetDistanceInfo)
+    TESObjectCELL* apCell,
+    TESWorldSpace* apWorldSpace,
+    DistanceFromPointToPathInfo& arRetDistanceInfo)
 {
     AllocationTagScope scopeOuter(74);
 
@@ -6620,7 +6653,7 @@ bool Actor::ComputeDistanceFromPathAndGoal(
     {
         AllocationTagScope scopeInner(74);
         void* mover = Actor_GetCurrentActorMover(this);
-        result = ActorMover_ComputeDistanceFromPathAndGoal(mover, &loc, arRetDistanceInfo);
+        result = ActorMover_ComputeDistanceFromPathAndGoal(mover, &loc, &arRetDistanceInfo);
     }
 
     return result;
@@ -6629,10 +6662,11 @@ bool Actor::ComputeDistanceFromPathAndGoal(
 
 // @f4 0x140db03e0
 namespace ns_Actor_GetCurrentPathfindingGoal_NiPoint3 {
+class Actor;
 void ActorMover_GetCurrentGoal_NiPoint3(void*, void*);
 void* Actor_GetCurrentActorMover(void*, void*);
 
-void Actor_GetCurrentPathfindingGoal_NiPoint3(void* apArg1, void* apArg2)
+void Actor_GetCurrentPathfindingGoal_NiPoint3(Actor* apArg1, void* apArg2)
 {
     void* result = Actor_GetCurrentActorMover(apArg1, apArg2);
     ActorMover_GetCurrentGoal_NiPoint3(result, apArg2);
@@ -6641,10 +6675,11 @@ void Actor_GetCurrentPathfindingGoal_NiPoint3(void* apArg1, void* apArg2)
 
 // @f4 0x140db0410
 namespace ns_Actor_GetCurrentPathfindingGoal_BSPathingLocation {
+class Actor;
 void ActorMover_GetCurrentGoal_BSPathingLocation(void*, void*);
 void* Actor_GetCurrentActorMover(void*, void*);
 
-void Actor_GetCurrentPathfindingGoal_BSPathingLocation(void* apArg1, void* apArg2)
+void Actor_GetCurrentPathfindingGoal_BSPathingLocation(Actor* apArg1, void* apArg2)
 {
     void* result = Actor_GetCurrentActorMover(apArg1, apArg2);
     ActorMover_GetCurrentGoal_BSPathingLocation(result, apArg2);
@@ -6970,13 +7005,13 @@ class BGSKeyword;
 struct Actor {
     char pad[0x310];
     void* pSpeakingAnimArchType;
-    void SetSpeakingAnimArchType(void* value);
+    void SetSpeakingAnimArchType(BGSKeyword* value);
 };
 
 // Releases the contents held by the object when the held pointer is cleared.
 void Actor_SetFaceToArchetypeExpression(Actor* obj);
 
-void Actor::SetSpeakingAnimArchType(void* value) {
+void Actor::SetSpeakingAnimArchType(BGSKeyword* value) {
     if (pSpeakingAnimArchType != value) {
         if (!value)
             Actor_SetFaceToArchetypeExpression(this);
@@ -7270,6 +7305,7 @@ float Actor::CalculateCachedForwardLength() const
 
 // @f4 0x140db0e90
 namespace ns_Actor_PrecalculateCachedValues {
+class Actor;
 // Actor_PrecalculateCachedValues: Actor::PrecalculateCachedValues  // src: PDB 1.10.155
 
 void Actor_CalculateCachedRadius(void* actor);
@@ -7288,7 +7324,7 @@ struct CachedValuesVTable
     void (*ownerIsNPC)(void* actor);
 };
 
-void Actor_PrecalculateCachedValues(void* actor)
+void Actor_PrecalculateCachedValues(Actor* actor)
 {
     Actor_CalculateCachedRadius(actor);
     Actor_CalculateCachedWidth(actor);
@@ -7308,9 +7344,10 @@ void Actor_PrecalculateCachedValues(void* actor)
 
 // @f4 0x140db0f00
 namespace ns_Actor_SetAllowWarpOnFailureInDialogue {
+class Actor;
 extern "C" void* IMovementSetWarp_TypeString;
 
-extern "C" void Actor_SetAllowWarpOnFailureInDialogue(void* self, uint8_t flag)
+extern "C" void Actor_SetAllowWarpOnFailureInDialogue(Actor* self, bool flag)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     void* inner = *reinterpret_cast<void**>(p + 0x318);
@@ -7836,6 +7873,7 @@ BSContainer::ForEachResult Actor::OnPathCleared(const MovementMessagePathCleared
 
 // @f4 0x140db2430
 namespace ns_Actor_OnCombatPathMovementMessage {
+class Actor;
 // Reasoned: hands the object to the visitor (virtual at 0x38) and continues.
 class CombatPathMovementMessage
 {
@@ -7849,7 +7887,7 @@ public:
     virtual void GetPathFollowerActionInterface();    virtual void Visit(void* object); // 0x38
 };
 
-int32_t Actor_OnCombatPathMovementMessage(void* object, CombatPathMovementMessage* visitor)
+int32_t Actor_OnCombatPathMovementMessage(Actor* object, CombatPathMovementMessage* visitor)
 {
     visitor->Visit(object);
     return 1;
@@ -7858,10 +7896,11 @@ int32_t Actor_OnCombatPathMovementMessage(void* object, CombatPathMovementMessag
 
 // @f4 0x140db2460
 namespace ns_Actor_ProcessMessage {
+class Actor;
 extern void* BSTSingletonSDMBase_pinstanceS_DefaultMessageMap;
 void ActorMovementMessageMap_16_ProcessMessage(void*, void*, void*);
 
-void Actor_ProcessMessage(void* apArg1, void* apArg2)
+void Actor_ProcessMessage(Actor* apArg1, void* apArg2)
 {
     ActorMovementMessageMap_16_ProcessMessage(BSTSingletonSDMBase_pinstanceS_DefaultMessageMap, apArg1, apArg2);
 }
@@ -8268,7 +8307,7 @@ struct Actor
     virtual Object6* vf162();
     uint8_t pad8[0x2f8];
     AIProcess* pCurrentProcess;
-    void DoReset3D(unsigned char apArg2, int apArg3, int apArg4);
+    void DoReset3D(bool apArg2, unsigned int apArg3, unsigned int apArg4);
 };
 
 struct Object2
@@ -8482,7 +8521,7 @@ void AIProcess_Set3DUpdateFlag(void*, int);
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void Actor::DoReset3D(unsigned char apArg2, int apArg3, int apArg4)
+void Actor::DoReset3D(bool apArg2, unsigned int apArg3, unsigned int apArg4)
 {
     Object3* result2;
     Object3* result4;
@@ -8751,6 +8790,7 @@ bool Actor::QMountCanEnterCombat() {
 
 // @f4 0x140db4f80
 namespace ns_Actor_IsOnFlyingMount {
+class Actor;
 struct RefCountSub {
     virtual void Slot0();
     virtual void Destroy();
@@ -8932,11 +8972,11 @@ unsigned __int64 TESObjectREFR_GetWorldSpace(TESObjectREFR*);
 void Actor_WarpTo(unsigned __int64, void*, float, float, unsigned __int64, unsigned __int64, unsigned char, unsigned char, unsigned char);
 void Actor_InitiateDoNothingPackage(unsigned __int64);
 
-void Actor_MoveMountToMarker(unsigned __int64 auiArg0, TESObjectREFR* apArg1)
+void Actor_MoveMountToMarker(unsigned __int64 auiArg0, TESObjectREFR& apArg1)
 {
-	unsigned __int64 ub82 = apArg1->pParentCell;
-	unsigned __int64 worldSpace = TESObjectREFR_GetWorldSpace(apArg1);
-	Actor_WarpTo(auiArg0, &apArg1->data_Location, apArg1->data_Angle_z, 0.0f, ub82, worldSpace, 1, 0, 0);
+	unsigned __int64 ub82 = apArg1.pParentCell;
+	unsigned __int64 worldSpace = TESObjectREFR_GetWorldSpace(&apArg1);
+	Actor_WarpTo(auiArg0, &apArg1.data_Location, apArg1.data_Angle_z, 0.0f, ub82, worldSpace, 1, 0, 0);
 	Actor_InitiateDoNothingPackage(auiArg0);
 }
 }   // namespace ns_Actor_MoveMountToMarker
@@ -8974,14 +9014,14 @@ struct NiPointer {
 };
 
 struct Actor {
-    bool Actor_PlaceMountAtClosestMountMarker(void* apMount);
+    bool Actor_PlaceMountAtClosestMountMarker(Actor* apMount);
 };
 
 BSLocation* TESObjectREFR_GetCurrentLocation(void* self) throw();
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* h, TESObjectREFR** out) throw();
 void Actor_MoveMountToMarker(void* mount, TESObjectREFR* marker) throw();
 
-bool Actor::Actor_PlaceMountAtClosestMountMarker(void* apMount) {
+bool Actor::Actor_PlaceMountAtClosestMountMarker(Actor* apMount) {
     bool result = false;
     if (apMount) {
         BSLocation* loc = TESObjectREFR_GetCurrentLocation(this);
@@ -10607,9 +10647,10 @@ void Actor::SwitchRace(TESRace* apRace, bool abTemporary, bool abCastPermanentMa
 
 // @f4 0x140db6d20
 namespace ns_Actor_SetHasChargenSkeleton {
+class Actor;
 extern "C" void AIProcess_Set3DUpdateFlag(void* self, int32_t id);
 
-extern "C" void Actor_SetHasChargenSkeleton(void* self, uint8_t enable, uint8_t notify)
+extern "C" void Actor_SetHasChargenSkeleton(Actor* self, bool enable, bool notify)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
     uint32_t flags = *reinterpret_cast<uint32_t*>(base + 0x440);
@@ -11646,11 +11687,12 @@ void Actor::FreezeGraphLocomotionChannel()
 
 // @f4 0x140db7a10
 namespace ns_Actor_GetFreezeGraphLocomotionEvents {
+class Actor;
 extern "C" {
     bool AIProcess_GetFreezeGraphLocomotionEvents(void* param_rcx);
 }
 
-bool Actor_GetFreezeGraphLocomotionEvents(void* self)
+bool Actor_GetFreezeGraphLocomotionEvents(const Actor* self)
 {
 
     void* ptr = *(void* *)&((fields::Actor *)self)->pCurrentProcess;
@@ -11669,6 +11711,7 @@ bool Actor_GetFreezeGraphLocomotionEvents(void* self)
 
 // @f4 0x140db7a60
 namespace ns_Actor_ResetTweenerReferenceFrame {
+class Actor;
 extern "C" void* IMovementSetTweener_TypeString;
 
 struct VTable_140db7a60 {
@@ -11678,7 +11721,7 @@ struct VTable_140db7a60 {
     void* unk18;
 };
 
-extern "C" void Actor_ResetTweenerReferenceFrame(void* self)
+extern "C" void Actor_ResetTweenerReferenceFrame(Actor* self)
 {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x318);
     if (obj == nullptr) {
@@ -12374,7 +12417,7 @@ struct Actor {
     MovementControllerNPC* spMovementController;
 };
 
-extern "C" bool Actor_GetHadTimeToFindPathErrors(Actor* self)
+extern "C" bool Actor_GetHadTimeToFindPathErrors(const Actor* self)
 {
     void* p = self->spMovementController;
     if (p != nullptr) {
@@ -12574,7 +12617,8 @@ void* Actor::Actor_GetLookAtLocation() const
 
 // @f4 0x140db8920
 namespace ns_Actor_GetProcessLevel {
-extern "C" uint32_t Actor_GetProcessLevel(void* rcx)
+class Actor;
+extern "C" uint32_t Actor_GetProcessLevel(const Actor* rcx)
 {
     uint64_t* ptr_ptr = (uint64_t*)((uint8_t*)rcx + 0x300);
     uint64_t rax = *ptr_ptr;
@@ -12593,6 +12637,7 @@ extern "C" uint32_t Actor_GetProcessLevel(void* rcx)
 
 // @f4 0x140db8da0
 namespace ns_Actor_ClearTweenerData {
+class Actor;
 extern "C" void* IMovementSetTweener_TypeString;
 
 struct VTable {
@@ -12602,7 +12647,7 @@ struct VTable {
     void* unk18;
 };
 
-extern "C" void Actor_ClearTweenerData(void* self)
+extern "C" void Actor_ClearTweenerData(Actor* self)
 {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x318);
     if (obj == nullptr) {
@@ -13834,6 +13879,8 @@ void Actor::FindMissedPackages(BSScrapArray<TESPackage *> &arInput,
 
 // @f4 0x140dba8b0
 namespace ns_Actor_HasKeywordHelper {
+class BGSKeyword;
+class TBO_InstanceData;
 extern "C" void* ExtraDataList_GetInstanceData(void* self);
 extern "C" bool TESObjectREFR_HasKeywordHelper(void* self, void* a, void* b);
 
@@ -14439,6 +14486,7 @@ bool Actor::SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph>& anim
 
 // @f4 0x140dbc770
 namespace ns_Actor_ShouldUpdateAnimation {
+class Actor;
 // src: reasoned name (a flag test: bit 8 of the uint32_t at offset 0x3F4; its real name is not known yet).
 uint8_t Actor_ShouldUpdateAnimation(const void* object)
 {
@@ -16974,21 +17022,21 @@ struct ActorMovement
 class Actor
 {
 public:
-    void Actor_DoGetRotationSpeed(NiPoint3* a_angles);
+    void Actor_DoGetRotationSpeed(NiPoint3& a_angles);
 
     unsigned char pad000[0x1d8];
     ActorMovement* movement;
 };
 
-void Actor::Actor_DoGetRotationSpeed(NiPoint3* a_angles)
+void Actor::Actor_DoGetRotationSpeed(NiPoint3& a_angles)
 {
-    a_angles->x = NiPoint3_ZERO.x;
-    a_angles->y = NiPoint3_ZERO.y;
-    a_angles->z = NiPoint3_ZERO.z;
+    a_angles.x = NiPoint3_ZERO.x;
+    a_angles.y = NiPoint3_ZERO.y;
+    a_angles.z = NiPoint3_ZERO.z;
     if (movement) {
-        a_angles->x = movement->AIProcess_GetPitchRotationSpeed();
-        a_angles->y = movement->AIProcess_GetRollRotationSpeed();
-        a_angles->z = movement->AIProcess_GetHeadingRotationSpeed();
+        a_angles.x = movement->AIProcess_GetPitchRotationSpeed();
+        a_angles.y = movement->AIProcess_GetRollRotationSpeed();
+        a_angles.z = movement->AIProcess_GetHeadingRotationSpeed();
     }
 }
 }   // namespace ns_Actor_DoGetRotationSpeed
@@ -17000,9 +17048,9 @@ extern Event FixedStrings_strSyncSightedState;
 struct ActorMain { void IAnimationGraphManagerHolder_SetGraphVariable_int(Event*, unsigned int); };
 struct Actor {
     void ActorState_SetGunState(unsigned int, unsigned char);
-    bool Actor_SetInIronSightsImpl(unsigned char value);
+    bool Actor_SetInIronSightsImpl(bool value);
 };
-bool Actor::Actor_SetInIronSightsImpl(unsigned char value) {
+bool Actor::Actor_SetInIronSightsImpl(bool value) {
     ActorState_SetGunState(6, value);
     ((ActorMain*)((char*)this - 0xe0))->IAnimationGraphManagerHolder_SetGraphVariable_int(&FixedStrings_strSyncSightedState, value != 0);
     return true;
@@ -17083,7 +17131,7 @@ struct ComponentView {
     void* object;
 };
 
-float Actor_DoGetMovementSpeed(Actor* host)
+float Actor_DoGetMovementSpeed(const Actor* host)
 {
     ComponentView* view = (ComponentView*)((char*)host - 0x128);
     if (host->extra != 0 && !Actor_IsOnMount(view)) {
@@ -17483,7 +17531,7 @@ public:
 
 extern "C" float Actor_CalculateCachedRadius(ActorState* state);
 
-float Actor_DoGetMovementRadius(Actor* actor)
+float Actor_DoGetMovementRadius(const Actor* actor)
 {
     ActorState* state = (ActorState*)((uint8_t*)actor - 0x128);
     MagicTarget* target = actor->target;
@@ -17531,7 +17579,7 @@ public:
 
 float Actor_CalculateCachedWidth(ActorState* state);
 
-float Actor_DoGetMovementWidth(Actor* actor)
+float Actor_DoGetMovementWidth(const Actor* actor)
 {
     ActorState* state = (ActorState*)((uint8_t*)actor - 0x128);
     MagicTarget* target = actor->target;
@@ -17576,7 +17624,7 @@ public:
 
 float Actor_CalculateCachedLength(ActorState* state);
 
-float Actor_DoGetMovementLength(Actor* actor)
+float Actor_DoGetMovementLength(const Actor* actor)
 {
     ActorState* state = (ActorState*)((uint8_t*)actor - 0x128);
     MagicTarget* target = actor->target;
@@ -17968,7 +18016,7 @@ extern Actor* pPlayer_2;
 
 uint8_t Actor_IsBeingRiddenBy(Actor*, Actor*);
 
-void Actor_DoGetMaxAngles(Actor* a, float* out)
+void Actor_DoGetMaxAngles(const Actor* a, float* out)
 {
     float* __restrict rbx = out;
     float xmm0 = DEG_90_Actor;
@@ -18085,7 +18133,7 @@ void ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor(char*, void*);
 extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* Actor_FindHorsetoRide(char* self, uint8_t abSteal)
+char* Actor_FindHorsetoRide(char* self, bool abSteal)
 {
     struct Local20 {
         char* f0;
@@ -18208,6 +18256,7 @@ bool Actor::GetGraphVariableImpl(const QueryInput* input, QueryResult* result)
 
 // @f4 0x140dc42e0
 namespace ns_Actor_GetGraphVariableImpl_BSFixedString_float {
+class BSFixedString;
 // src: PDB 1.10.155
 
 class BSAnimationGraphVariableCache;
@@ -18222,16 +18271,16 @@ public:
 	AIProcess* pCurrentProcess; // 0x2B8
 
 	// src: PDB 1.10.155
-	bool GetGraphVariableImpl(const BSFixedString* arVariable, float* arfOut);
+	bool GetGraphVariableImpl(const BSFixedString& arVariable, float& arfOut);
 };
 
-bool Actor::GetGraphVariableImpl(const BSFixedString* arVariable, float* arfOut)
+bool Actor::GetGraphVariableImpl(const BSFixedString& arVariable, float& arfOut)
 {
 	AIProcess* process = pCurrentProcess;
 	if (process != nullptr)
 	{
 		BSAnimationGraphVariableCache* variableCache = AIProcess_GetVariableCache(process);
-		if (variableCache != nullptr && BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_float(variableCache, arVariable, arfOut))
+		if (variableCache != nullptr && BSAnimationGraphVariableCache_GetGraphVariable_BSFixedString_float(variableCache, &arVariable, &arfOut))
 		{
 			return true;
 		}
@@ -18256,7 +18305,7 @@ extern "C" Object* AIProcess_GetVariableCache(Object* manager);
 extern "C" bool BSAnimationGraphVariableCache_GetGraphVariable_uint_float(Object* target, uint32_t value, void* argument);
 
 // Forwards the call through the actor's manager.
-extern "C" bool Actor_GetGraphVariableImpl_float(Actor* self, uint32_t value, void* argument)
+extern "C" bool Actor_GetGraphVariableImpl_float(const Actor* self, uint32_t value, void* argument)
 {
     Object* manager = self->manager;
     Object* target = manager != 0 ? AIProcess_GetVariableCache(manager) : 0;
@@ -18274,7 +18323,7 @@ struct Actor {
     void* ptr2b8;
 };
 
-extern "C" bool Actor_GetGraphVariableImpl_uint_bool(Actor* self, uint32_t a, void* b)
+extern "C" bool Actor_GetGraphVariableImpl_uint_bool(const Actor* self, uint32_t a, void* b)
 {
     void* p = self->ptr2b8;
     if (p != nullptr) {
@@ -18368,6 +18417,7 @@ void Actor_PreUpdateAnimationGraphManager(char* self, char* aspAnimGraphMgrC)
 
 // @f4 0x140dc44b0
 namespace ns_Actor_PreLoadAnimationGraphManager {
+class Actor;
 struct Task;
 struct TaskDispatcher;
 
@@ -18375,7 +18425,7 @@ extern TaskDispatcher* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSinglet
 
 void BSBehaviorGraphSwapSingleton_UpdateForManager(TaskDispatcher* dispatcher, Task* task);
 
-void Actor_PreLoadAnimationGraphManager(void* context, Task* const& task)
+void Actor_PreLoadAnimationGraphManager(Actor* context, Task* const& task)
 {
     if (!task)
         return;
@@ -18661,7 +18711,7 @@ struct Actor
 
 unsigned char AIProcess_GetSubGraphIdleManagerRoots(unsigned __int64, unsigned int, unsigned __int64);
 
-unsigned char Actor_GetBehaviorRootNameOverrides(Actor* apThis, unsigned __int64 auiArg1)
+unsigned char Actor_GetBehaviorRootNameOverrides(const Actor* apThis, unsigned __int64 auiArg1)
 {
 	unsigned __int64 u3002 = apThis->pCurrentProcess;
 	if (u3002)
@@ -18742,7 +18792,7 @@ struct Actor;
 bool TESObjectREFR_GetBehaviorRootData(Actor *actor);
 bool AIProcess_GetSubGraphRootData(void *process, unsigned char action, void *result, bool flag);
 
-bool Actor_GetBehaviorRootData(Actor *actor, unsigned char action, void *result)
+bool Actor_GetBehaviorRootData(Actor *actor, bool action, void *result)
 {
     if (TESObjectREFR_GetBehaviorRootData(actor)) {
         void *process = *reinterpret_cast<void **>(reinterpret_cast<char *>(actor) + 0x300);
@@ -19269,9 +19319,9 @@ struct Type2_58
 	unsigned int u2c;
 };
 
-void CachedUtils_SetCachedRadius(Actor* apThis, float afArg1)
+void CachedUtils_SetCachedRadius(const Actor& apThis, float afArg1)
 {
-	AIProcess* p3002 = (AIProcess*)apThis->pCurrentProcess;
+	AIProcess* p3002 = (AIProcess*)apThis.pCurrentProcess;
 	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
 	if (v1)
 	{
@@ -19308,9 +19358,9 @@ struct Type2_58
 	unsigned int u2c;
 };
 
-void CachedUtils_SetCachedWidth(Actor* apThis, float afArg1)
+void CachedUtils_SetCachedWidth(const Actor& apThis, float afArg1)
 {
-	AIProcess* p3002 = (AIProcess*)apThis->pCurrentProcess;
+	AIProcess* p3002 = (AIProcess*)apThis.pCurrentProcess;
 	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
 	if (v1)
 	{
@@ -19347,9 +19397,9 @@ struct Type2_58
 	unsigned int u2c;
 };
 
-void CachedUtils_SetCachedLength(Actor* apThis, float afArg1)
+void CachedUtils_SetCachedLength(const Actor& apThis, float afArg1)
 {
-	AIProcess* p3002 = (AIProcess*)apThis->pCurrentProcess;
+	AIProcess* p3002 = (AIProcess*)apThis.pCurrentProcess;
 	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
 	if (v1)
 	{
@@ -19386,9 +19436,9 @@ struct Type2_58
 	unsigned int u2c;
 };
 
-void CachedUtils_SetCachedForwardLength(Actor* apThis, float afArg1)
+void CachedUtils_SetCachedForwardLength(const Actor& apThis, float afArg1)
 {
-	AIProcess* p3002 = (AIProcess*)apThis->pCurrentProcess;
+	AIProcess* p3002 = (AIProcess*)apThis.pCurrentProcess;
 	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
 	if (v1)
 	{
@@ -19425,9 +19475,9 @@ struct Type2_58
 	unsigned int u2c;
 };
 
-void CachedUtils_SetCachedEyeLevel(Actor* apThis, float afArg1)
+void CachedUtils_SetCachedEyeLevel(const Actor& apThis, float afArg1)
 {
-	AIProcess* p3002 = (AIProcess*)apThis->pCurrentProcess;
+	AIProcess* p3002 = (AIProcess*)apThis.pCurrentProcess;
 	Type2_58* v1 = p3002 ? (Type2_58*)p3002->p58 : 0;
 	if (v1)
 	{
@@ -19480,7 +19530,7 @@ struct Acc58_uint64_t {
     uint64_t Get() const { return f; }
 };
 
-void CachedUtils_SetCachedOwnerIsUndead(uint8_t* arOwner, uint8_t abVal)
+void CachedUtils_SetCachedOwnerIsUndead(uint8_t* arOwner, bool abVal)
 {
     uint64_t v0;
         v0 = (*(uint64_t*)(arOwner + 0x300) != (uint64_t)0) ? ((const Acc58_uint64_t*)(*(uint64_t*)(arOwner + 0x300)))->Get() : (uint64_t)0;
@@ -19855,7 +19905,7 @@ char* FactionRankChange_QEventSource();
 void BSTEventSource_FactionRankChange_Event_Notify(char*, void*);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void FactionRankChange_NotifyOfFactionRankChange(char* apActor, char* apFaction, uint8_t acNewRank)
+void FactionRankChange_NotifyOfFactionRankChange(char* apActor, char* apFaction, char acNewRank)
 {
     struct Local20 {
         char* f0;

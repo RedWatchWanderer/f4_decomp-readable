@@ -613,7 +613,7 @@ struct hkbClipGenerator
     short m_animationBindingIndex; // +0xbc
     uint8_t padbe[0x12];
     void* m_animationControl; // +0xd0
-    void setAnimationControl(void* apArg2);
+    void setAnimationControl(hkaDefaultAnimationControl* apArg2);
 };
 
 struct HkReferencedObject
@@ -659,7 +659,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkbClipGenerator::setAnimationControl(void* apArg2)
+void hkbClipGenerator::setAnimationControl(hkaDefaultAnimationControl* apArg2)
 {
     if (apArg2)
     {
@@ -2915,17 +2915,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, hkbClipTrigger* apArg2)
+void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, const hkbClipTrigger& apArg2)
 {
-    apArg1->m0 = apArg2->m_localTime;
-    int value = apArg2->m_event_m_id;
+    apArg1->m0 = apArg2.m_localTime;
+    int value = apArg2.m_event_m_id;
     apArg1->m10 = 0;
     apArg1->m8 = value;
-    void* value3 = apArg2->m_event_m_payload;
-    if (apArg2->m_event_m_payload != 0)
+    void* value3 = apArg2.m_event_m_payload;
+    if (apArg2.m_event_m_payload != 0)
     {
-        void* value2 = apArg2->m_event_m_payload;
-        HkAddReference(apArg2->m_event_m_payload);
+        void* value2 = apArg2.m_event_m_payload;
+        HkAddReference(apArg2.m_event_m_payload);
         value3 = value2;
     }
     if (apArg1->m10 != 0)
@@ -2933,9 +2933,9 @@ void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, hkbClipTrigger* apAr
         HkRemoveReference(apArg1->m10);
     }
     apArg1->m10 = value3;
-    apArg1->m18 = apArg2->m_relativeToEndOfClip_m_bool;
-    apArg1->m19 = apArg2->m_acyclic_m_bool;
-    apArg1->m1a = apArg2->m_isAnnotation_m_bool;
+    apArg1->m18 = apArg2.m_relativeToEndOfClip_m_bool;
+    apArg1->m19 = apArg2.m_acyclic_m_bool;
+    apArg1->m1a = apArg2.m_isAnnotation_m_bool;
     return apArg1;
 }
 }   // namespace ns_hkbClipTrigger_ctor_hkbClipGenerator
@@ -2999,17 +2999,17 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-hkbClipTrigger* hkbClipTrigger_ctor_float(hkbClipTrigger* apArg1, float apArg2, hkbEventBase* apArg3, unsigned char apArg4, unsigned char apArg5, unsigned char apArg6)
+hkbClipTrigger* hkbClipTrigger_ctor_float(hkbClipTrigger* apArg1, float apArg2, const hkbEventBase& apArg3, bool apArg4, bool apArg5, bool apArg6)
 {
     apArg1->m_localTime = apArg2;
-    int value = apArg3->m_id;
+    int value = apArg3.m_id;
     apArg1->m_event_m_payload = 0;
     apArg1->m_event_m_id = value;
-    void* value3 = apArg3->m_payload;
-    if (apArg3->m_payload != 0)
+    void* value3 = apArg3.m_payload;
+    if (apArg3.m_payload != 0)
     {
-        void* value2 = apArg3->m_payload;
-        HkAddReference(apArg3->m_payload);
+        void* value2 = apArg3.m_payload;
+        HkAddReference(apArg3.m_payload);
         value3 = value2;
     }
     if (apArg1->m_event_m_payload != 0)

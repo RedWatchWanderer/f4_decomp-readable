@@ -484,7 +484,7 @@ struct BSPathingStreamSimpleBufferWrite {
 
 // src: RTTI (slot 10 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends one byte
 // when the buffer has room for it; answers whether it did.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_bool(BSPathingStreamSimpleBufferWrite* stream, char value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_bool(BSPathingStreamSimpleBufferWrite* stream, bool value)
 {
     bool room = stream->HasRoom();
     if (room) {
@@ -512,7 +512,7 @@ struct BSPathingStreamSimpleBufferWrite {
 
 // src: RTTI (slot 9 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends one
 // unsigned byte when there is room left in the buffer; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_char(BSPathingStreamSimpleBufferWrite* stream, unsigned char value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_char(BSPathingStreamSimpleBufferWrite* stream, char value)
 {
     bool room = stream->HasRoom();
     if (room) {
@@ -540,7 +540,7 @@ struct BSPathingStreamSimpleBufferWrite {
 
 // src: RTTI (slot 8 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a bool
 // as one byte while the buffer has room; answers whether it fit.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_uchar(BSPathingStreamSimpleBufferWrite* stream, bool value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_uchar(BSPathingStreamSimpleBufferWrite* stream, unsigned char value)
 {
     bool room = stream->HasRoom();
     if (room) {
@@ -568,7 +568,7 @@ struct BSPathingStreamSimpleBufferWrite {
 
 // src: RTTI (slot 7 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a uint16_t
 // (two bytes) when the buffer has room for it; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_short(BSPathingStreamSimpleBufferWrite* stream, uint16_t value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_short(BSPathingStreamSimpleBufferWrite* stream, short value)
 {
     bool room = stream->HasRoom(sizeof(uint16_t));
     if (room) {
@@ -596,7 +596,7 @@ struct BSPathingStreamSimpleBufferWrite {
 
 // src: RTTI (slot 6 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a int16_t
 // (two bytes) when the buffer has room for it; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_ushort(BSPathingStreamSimpleBufferWrite* stream, int16_t value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_ushort(BSPathingStreamSimpleBufferWrite* stream, unsigned short value)
 {
     bool room = stream->HasRoom(sizeof(int16_t));
     if (room) {
@@ -624,7 +624,7 @@ struct BSPathingStreamSimpleBufferWrite {
 
 // src: RTTI (slot 5 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a uint32_t
 // (four bytes) when the buffer has room for it; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_int(BSPathingStreamSimpleBufferWrite* stream, uint32_t value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_int(BSPathingStreamSimpleBufferWrite* stream, int value)
 {
     bool room = stream->HasRoom(sizeof(uint32_t));
     if (room) {
@@ -652,7 +652,7 @@ struct BSPathingStreamSimpleBufferWrite {
 
 // src: RTTI (slot 4 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a int32_t
 // (four bytes) when the buffer has room for it; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_uint(BSPathingStreamSimpleBufferWrite* stream, int32_t value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_uint(BSPathingStreamSimpleBufferWrite* stream, unsigned int value)
 {
     bool room = stream->HasRoom(sizeof(int32_t));
     if (room) {
@@ -680,7 +680,7 @@ struct BSPathingStreamSimpleBufferWrite {
 
 // src: RTTI (slot 3 of BSPathingStreamSimpleBufferWrite's vtable); the function's name is not known. Appends a uint64_t
 // (eight bytes) when the buffer has room for it; answers whether it was written.
-bool BSPathingStreamSimpleBufferWrite_DoWrite_int64(BSPathingStreamSimpleBufferWrite* stream, uint64_t value)
+bool BSPathingStreamSimpleBufferWrite_DoWrite_int64(BSPathingStreamSimpleBufferWrite* stream, __int64 value)
 {
     bool room = stream->HasRoom(sizeof(uint64_t));
     if (room) {

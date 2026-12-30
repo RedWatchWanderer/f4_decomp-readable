@@ -1669,10 +1669,11 @@ EventSource* SpellAttack_QEventSource()
 
 // @f4 0x140f45db0
 namespace ns_SpellAttack_NotifyOfSpellAttack {
+class MagicItem;
 void* SpellAttack_QEventSource();
 void BSTEventSource_SpellAttack_Event_Notify(void* apThis, void** apValue);
 
-void SpellAttack_NotifyOfSpellAttack(void* apValue)
+void SpellAttack_NotifyOfSpellAttack(MagicItem* apValue)
 {
 	void* pValue = apValue;
 	BSTEventSource_SpellAttack_Event_Notify(SpellAttack_QEventSource(), &pValue);
@@ -4571,6 +4572,7 @@ extern "C" void ActivateHandler_DisableInput(void* self)
 
 // @f4 0x140f49050
 namespace ns_ActivateHandler_HandleEvent {
+class ButtonEvent;
 // Reference-counted base whose count shares its low 10 bits with handle bookkeeping.
 struct BSHandleRefObject {
     virtual ~BSHandleRefObject();
@@ -5660,7 +5662,7 @@ struct HeldStateHandler
     int unk1c;
     unsigned char bHeldStateActive;
 };
-void HeldStateHandler_SetHeldStateActive(HeldStateHandler* record, unsigned char value)
+void HeldStateHandler_SetHeldStateActive(HeldStateHandler* record, bool value)
 {
     record->bHeldStateActive = value;
 }
@@ -5677,9 +5679,9 @@ struct PlayerInputHandler
     int unk10;
     int unk14;
     unsigned char InQuickContainer;
-    void SetInQuickContainer(unsigned char value);
+    void SetInQuickContainer(bool value);
 };
-void PlayerInputHandler::SetInQuickContainer(unsigned char value)
+void PlayerInputHandler::SetInQuickContainer(bool value)
 {
     InQuickContainer = value;
 }
@@ -5692,9 +5694,9 @@ struct BSInputEventUser
     int unk00;
     int unk04;
     unsigned char InputEventHandlingEnabled;
-    void SetInputEventHandlingEnabled(unsigned char value);
+    void SetInputEventHandlingEnabled(bool value);
 };
-void BSInputEventUser::SetInputEventHandlingEnabled(unsigned char value)
+void BSInputEventUser::SetInputEventHandlingEnabled(bool value)
 {
     InputEventHandlingEnabled = value;
 }
@@ -5721,9 +5723,9 @@ struct HeldStateHandler
     int unk1c;
     unsigned char bHeldStateActive;
     unsigned char bTriggerReleaseEvent;
-    void SetTriggerForceRelease(unsigned char value);
+    void SetTriggerForceRelease(bool value);
 };
-void HeldStateHandler::SetTriggerForceRelease(unsigned char value)
+void HeldStateHandler::SetTriggerForceRelease(bool value)
 {
     bTriggerReleaseEvent = value;
 }
@@ -5851,6 +5853,7 @@ bool AttackBlockHandler::ShouldHandleEvent(const InputEvent* a_event)
 
 // @f4 0x140f4c720
 namespace ns_AutoMoveHandler_ShouldHandleEvent {
+struct AutoMoveHandler;
 extern "C" void BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void atexit_atonexit(void* self);
 
@@ -5865,7 +5868,7 @@ struct InputEvent {
     virtual uint64_t* QUserEvent();
 };
 
-extern "C" bool AutoMoveHandler_ShouldHandleEvent(void* param_rcx, InputEvent* self)
+extern "C" bool AutoMoveHandler_ShouldHandleEvent(AutoMoveHandler* param_rcx, InputEvent* self)
 {
     if ((UserEvents_QAutoMove_local_static_guard & 1) == 0) {
         UserEvents_QAutoMove_local_static_guard |= 1;
@@ -6509,6 +6512,7 @@ bool MeleeThrowHandler::ShouldHandleEvent(const InputEvent* a_event)
 
 // @f4 0x140f4c960
 namespace ns_MovementHandler_ShouldHandleEvent {
+struct MovementHandler;
 struct InputEvent;
 struct Object2;
 struct Object3;
@@ -6554,7 +6558,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QBack_BackStr();
 void atexit_UserEvents_QForward_ForwardStr();
 
-bool MovementHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
+bool MovementHandler_ShouldHandleEvent(MovementHandler* apArg1, InputEvent* apArg2)
 {
     if ((UserEvents_QForward_local_static_guard & 1) == 0)
     {
@@ -6702,6 +6706,7 @@ bool RunHandler::ShouldHandleEvent(const InputEvent* a_event)
 
 // @f4 0x140f4cb30
 namespace ns_SneakHandler_ShouldHandleEvent {
+struct SneakHandler;
 extern const char str_Sneak[];        // "Sneak"
 extern unsigned __int64 UserEvents_QSneak_SneakStr;    // the SneakStr handle
 extern unsigned UserEvents_QSneak_local_static_guard;            // its one-time-initialization guard
@@ -6727,7 +6732,7 @@ struct InputEvent
 };
 
 // SneakHandler::ShouldHandleEvent  // src: PDB 1.10.155
-bool SneakHandler_ShouldHandleEvent(void* self, InputEvent* apEvent)
+bool SneakHandler_ShouldHandleEvent(SneakHandler* self, InputEvent* apEvent)
 {
 	if ((UserEvents_QSneak_local_static_guard & 1) == 0)
 	{
@@ -6742,6 +6747,7 @@ bool SneakHandler_ShouldHandleEvent(void* self, InputEvent* apEvent)
 
 // @f4 0x140f4cc60
 namespace ns_TogglePOVHandler_ShouldHandleEvent {
+class InputEvent;
 struct BSStringPool;
 
 struct BSFixedString

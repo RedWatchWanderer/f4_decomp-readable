@@ -613,7 +613,7 @@ public:
     UPInt FindDisplayIndex(int depth) const;
     bool UnloadDisplayObjectAtIndex(DisplayObjectBase* powner, UPInt index);
     void AddEntryAtIndex(DisplayObjectBase* powner, UPInt index, DisplayObjectBase* ch);
-    void AddDisplayObject(DisplayObjectBase* powner, const CharPosInfo& pos, DisplayObjectBase* ch, UInt32 addFlags);
+    void AddDisplayObject(DisplayObjectBase* powner, const CharPosInfo& pos, DisplayObjectBase* ch, unsigned long addFlags);
 
     DisplayEntry* Data;
     UPInt Size;
@@ -625,7 +625,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1422052a0
-void DisplayList::AddDisplayObject(DisplayObjectBase* powner, const CharPosInfo& pos, DisplayObjectBase* ch, UInt32 addFlags)
+void DisplayList::AddDisplayObject(DisplayObjectBase* powner, const CharPosInfo& pos, DisplayObjectBase* ch, unsigned long addFlags)
 {
     int depth = pos.Depth;
     UPInt size = Size;
@@ -1459,12 +1459,12 @@ struct DisplayList
 {
     Object** entries;
     uint64_t count;
-    uint64_t GetDisplayIndex(uint32_t key);
+    uint64_t GetDisplayIndex(int key);
 };
 
 uint64_t Scaleform_GFx_DisplayList_FindDisplayIndex_int(DisplayList* table);
 
-uint64_t DisplayList::GetDisplayIndex(uint32_t key)
+uint64_t DisplayList::GetDisplayIndex(int key)
 {
     uint64_t index = Scaleform_GFx_DisplayList_FindDisplayIndex_int(this);
     if (index < count)

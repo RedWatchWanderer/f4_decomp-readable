@@ -1681,7 +1681,7 @@ struct PlayerCamera
     uint8_t unk1a4;
 };
 
-extern "C" void PlayerCamera_SetAllowAutoVanityMode(PlayerCamera* self, uint8_t flag)
+extern "C" void PlayerCamera_SetAllowAutoVanityMode(PlayerCamera* self, bool flag)
 {
     if (flag != 0)
     {
@@ -3349,6 +3349,7 @@ extern "C" bool PlayerCamera_GetDialogueCameraTryEventCam(PlayerCamera_GetDialog
 
 // @f4 0x14124c0a0
 namespace ns_PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList {
+class TESObjectREFR;
 extern "C" void DialogueCameraState_PlayEventCamera_BSSimpleList(void* rcx);
 
 struct PlayerCamera
@@ -3357,7 +3358,7 @@ struct PlayerCamera
     void* ptr_140;
 };
 
-extern "C" void PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList(PlayerCamera* self, void* rdx_val, void* r8_val, void* r9_val)
+extern "C" void PlayerCamera_PlayDialogueCameraEventCam_BSSimpleList(PlayerCamera* self, void* rdx_val, TESObjectREFR* r8_val, TESObjectREFR* r9_val)
 {
     if (r8_val != nullptr)
     {
@@ -3721,7 +3722,7 @@ struct PlayerCamera {
     hknpBSWorld* world;
 };
 
-extern "C" hknpBody* PlayerCamera_GetBody(PlayerCamera* self) {
+extern "C" hknpBody* PlayerCamera_GetBody(const PlayerCamera* self) {
     hknpBSWorld* w = self->world;
     if (w) {
         int32_t idx = self->bodyIdx;
@@ -3947,6 +3948,7 @@ float PlayerCamera_GetDefaultFOV(char* self)
 
 // @f4 0x14124d1e0
 namespace ns_PlayerCamera_GetAdjustedWorldFOV {
+class PlayerCamera;
 extern "C" bool ShouldAdjust1stPersonFOVOnly(void* self);
 
 extern "C" float PlayerCamera_GetAdjustedWorldFOV(void* self)
@@ -4020,10 +4022,12 @@ void PlayerCamera::GetCameraTarget()
 
 // @f4 0x14124d2f0
 namespace ns_PlayerCamera_SetCameraTarget {
+class Actor;
+class PlayerCamera;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void* out);
 
-extern "C" void PlayerCamera_SetCameraTarget(void* self, void* arg)
+extern "C" void PlayerCamera_SetCameraTarget(PlayerCamera* self, Actor* arg)
 {
     if (arg == nullptr) {
         return;
@@ -4254,7 +4258,7 @@ struct Node;
 struct PlayerCamera {
     uint8_t unk00[0xe0];
     Node* slots[16];
-    void ProcessWeaponDrawnChange(uint8_t enabled);
+    void ProcessWeaponDrawnChange(bool enabled);
 };
 
 struct Node {
@@ -4278,7 +4282,7 @@ struct Node {
     virtual void unk88(uint8_t enabled);
 };
 
-void PlayerCamera::ProcessWeaponDrawnChange(uint8_t enabled)
+void PlayerCamera::ProcessWeaponDrawnChange(bool enabled)
 {
     uint32_t index = Actor_IsOnMount(pPlayer_2) ? 10 : 8;
     Node* node = slots[index];
@@ -4345,7 +4349,7 @@ struct PlayerCamera
     float m19c; // +0x19c
     uint8_t pad1a0[0x8];
     unsigned char m1a8; // +0x1a8
-    void SetZeroOutPitch(unsigned char apArg2);
+    void SetZeroOutPitch(bool apArg2);
 };
 
 struct Object2
@@ -4365,7 +4369,7 @@ struct Object3
 unsigned char BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void*, void*);
 float Actor_GetLooking(void*);
 
-void PlayerCamera::SetZeroOutPitch(unsigned char apArg2)
+void PlayerCamera::SetZeroOutPitch(bool apArg2)
 {
     void* tmp;
     m1a8 = apArg2;
@@ -4477,9 +4481,9 @@ struct TESObjectREFR {
     void** vtable;
 };
 
-extern "C" void PlayerCamera_RestoreReferenceCollisionGroup(TESObjectREFR* self, uint32_t flags)
+extern "C" void PlayerCamera_RestoreReferenceCollisionGroup(TESObjectREFR& self, uint32_t flags)
 {
-    void* rax = reinterpret_cast<void*(*)(TESObjectREFR*)>(self->vtable[0x8c])(self);
+    void* rax = reinterpret_cast<void*(*)(TESObjectREFR*)>(self.vtable[0x8c])(&self);
     void* rdi = rax;
     uint32_t ebx = 0;
     void* r = bhkUtilFunctions_FindFirstCollisionObject(rax);
@@ -4568,6 +4572,7 @@ extern "C" void PlayerCamera_StopAutoVanityMode(PlayerCamera* self)
 
 // @f4 0x14124e7b0
 namespace ns_PlayerCamera_QCameraState {
+class TESCameraState;
 struct PlayerCamera
 {
     void* PlayerCamera_QCameraState(uint32_t index) const;
@@ -4585,6 +4590,7 @@ void* PlayerCamera::PlayerCamera_QCameraState(uint32_t index) const
 
 // @f4 0x14124e7d0
 namespace ns_PlayerCamera_QCameraState_2 {
+class TESCameraState;
 struct PlayerCamera
 {
     void* PlayerCamera_QCameraState_2(uint32_t index) const;
@@ -4623,6 +4629,7 @@ bool PlayerCamera::PlayerCamera_QCameraEquals(unsigned int a_slot) const
 
 // @f4 0x14124e820
 namespace ns_PlayerCamera_QThirdPersonCameraState {
+class ThirdPersonState;
 struct PlayerCamera
 {
     void* PlayerCamera_QThirdPersonCameraState(uint32_t index) const;
@@ -4640,6 +4647,7 @@ void* PlayerCamera::PlayerCamera_QThirdPersonCameraState(uint32_t index) const
 
 // @f4 0x14124e840
 namespace ns_PlayerCamera_QThirdPersonCameraState_2 {
+class ThirdPersonState;
 struct PlayerCamera
 {
     void* PlayerCamera_QThirdPersonCameraState_2(uint32_t index) const;
@@ -5458,7 +5466,7 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern unsigned char FreeCameraState_vftable[];
 
-FreeCameraState* FreeCameraState_ctor(FreeCameraState* apArg1, void* apArg2, int apArg3)
+FreeCameraState* FreeCameraState_ctor(FreeCameraState* apArg1, void* apArg2, unsigned int apArg3)
 {
     apArg1->uiRefCount = 0;
     (&apArg1->m0)[0] = FreeCameraState_vftable;

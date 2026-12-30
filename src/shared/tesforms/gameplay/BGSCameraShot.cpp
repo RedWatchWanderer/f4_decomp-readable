@@ -231,10 +231,11 @@ void BGSCameraShot_ClearData(BGSCameraShot* apArg1)
 
 // @f4 0x1404a2e40
 namespace ns_BGSCameraShot_InitItemImpl {
+class BGSCameraShot;
 extern "C" void TESCondition_InitItem(void* self, void* obj);
 extern "C" void TESForm_SetInitialized(void* self, uint8_t flag);
 
-extern "C" void BGSCameraShot_InitItemImpl(void* self)
+extern "C" void BGSCameraShot_InitItemImpl(BGSCameraShot* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     uint32_t flags = *reinterpret_cast<uint32_t*>(p + 0x10);
@@ -1050,7 +1051,7 @@ struct Type
 
 extern Type* BGSCameraShot_rContext;
 
-void BGSCameraShot_SetEnableFOVChange(unsigned char auiArg0)
+void BGSCameraShot_SetEnableFOVChange(bool auiArg0)
 {
 	Type* v0 = BGSCameraShot_rContext;
 	BGSCameraShot_rContext->u12c = (unsigned char)auiArg0;

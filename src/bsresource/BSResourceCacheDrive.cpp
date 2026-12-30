@@ -2801,7 +2801,7 @@ struct CacheContext;
 class Task;
 }
 }
-uint8_t * BSResource_CacheDrive_CacheContext_ctor(uint8_t *self,uint8_t *a1,uint32_t *a2, uint8_t *a3, uint32_t a4,uint32_t *a5);
+uint8_t * BSResource_CacheDrive_CacheContext_ctor(uint8_t *self,uint8_t *a1,unsigned int& a2, uint8_t *a3, uint32_t a4,unsigned int& a5);
 namespace BSResource {
 namespace CacheDrive {
 class Task {
@@ -2822,7 +2822,7 @@ extern "C" __declspec(dllimport) uint8_t * __stdcall OpenMutexA(uint32_t, int, c
 extern "C" __declspec(dllimport) uint8_t * __stdcall VirtualAlloc(uint8_t *, uint64_t, uint32_t, uint32_t);
 extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObject(uint8_t *, uint32_t);
 
-uint8_t * BSResource_CacheDrive_CacheContext_ctor(uint8_t *self,uint8_t *arCacheDrive,uint32_t *arPauseFlags, uint8_t *arspTask, uint32_t auiInitialTargetPriority,uint32_t *aruiCurrentPriority)
+uint8_t * BSResource_CacheDrive_CacheContext_ctor(uint8_t *self,uint8_t *arCacheDrive,unsigned int& arPauseFlags, uint8_t *arspTask, uint32_t auiInitialTargetPriority,unsigned int& aruiCurrentPriority)
 {
     int *v1;
     uint32_t v2;
@@ -2839,7 +2839,7 @@ uint8_t * BSResource_CacheDrive_CacheContext_ctor(uint8_t *self,uint8_t *arCache
         _InterlockedIncrement((long *)&*v1);
     }
     *(uint32_t *)(self + 0x28) = auiInitialTargetPriority;
-    *(uint32_t **)(self + 0x30) = aruiCurrentPriority;
+    *(uint32_t **)(self + 0x30) = &aruiCurrentPriority;
     if (BSResource_CachePauseEvent_uiCount == 0) {
         v3 = CreateEventA((uint8_t *)0x0,0,0,"CachePause");
     }
@@ -2856,7 +2856,7 @@ uint8_t * BSResource_CacheDrive_CacheContext_ctor(uint8_t *self,uint8_t *arCache
     }
     *(uint8_t * *)(self + 0x40) = v3;
     BSResource_PauseBlockMutex_uiCount = BSResource_PauseBlockMutex_uiCount + 1;
-    *(uint32_t **)(self + 0x48) = arPauseFlags;
+    *(uint32_t **)(self + 0x48) = &arPauseFlags;
     WaitForSingleObject(*(uint8_t * *)(self + 0x40),0xffffffff);
     ((BSFixedString *)((uint8_t *)&AllocNameC_BSResourceCacheDrive))->QString();
     v4 = VirtualAlloc((uint8_t *)0x0,(uint64_t)*(uint32_t *)(self + 0x18),0x2000,4);
@@ -2949,7 +2949,7 @@ extern "C" __declspec(dllimport) void* __stdcall OpenEventA(int, int, void*);
 extern "C" __declspec(dllimport) void* __stdcall CreateMutexA(void*, int, void*);
 extern "C" __declspec(dllimport) void* __stdcall OpenMutexA(int, int, void*);
 
-void* BSResource_CacheDrive_Impl_ctor(Impl* apArg1, void* apArg2, Object2* apArg3, int apArg4)
+void* BSResource_CacheDrive_Impl_ctor(Impl* apArg1, void* apArg2, Object2* apArg3, unsigned int apArg4)
 {
     apArg1->m50 = 0;
     BSThread_ctor(apArg1, apArg2, apArg3, apArg4);

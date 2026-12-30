@@ -4,6 +4,7 @@
 #include "NiPoint3.h"
 #include <stdint.h>
 
+class NiFrustumPlanes;
 // @f4 0x141bab550
 void* NiFrustumPlanes_Set_NiFrustum(void* a, void* first, void* second);
 
@@ -14,7 +15,7 @@ struct NiCamera {
 };
 
 // src: reasoned; NiFrustumPlanes_Set_NiFrustum with the object +0x160 and +0x70 parts. Name unknown.
-void* NiFrustumPlanes_Set_NiCamera(void* a, NiCamera* object)
+void* NiFrustumPlanes_Set_NiCamera(NiFrustumPlanes* a, NiCamera* object)
 {
     return NiFrustumPlanes_Set_NiFrustum(a, object->first, object->second);
 }

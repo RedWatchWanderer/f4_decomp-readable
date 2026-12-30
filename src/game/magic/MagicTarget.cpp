@@ -316,6 +316,7 @@ void ActiveEffectList::FinishLoad(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x140c6afb0
 namespace ns_ActiveEffectList_Revert {
+class BGSLoadFormBuffer;
 extern "C" void TaskQueueInterface_QueueDeleteActiveEffect(void* self, void* item);
 extern "C" void* TaskQueueInterface_pInstance;
 
@@ -329,7 +330,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
-extern "C" void ActiveEffectList_Revert(ActiveEffectList* self, void* arg)
+extern "C" void ActiveEffectList_Revert(ActiveEffectList* self, BGSLoadFormBuffer* arg)
 {
     if (self->DataA_iSize == 0) {
         return;
@@ -956,6 +957,9 @@ bool MagicTarget::Dispel(const MagicItem* apSpell, ActorHandle ahCaster, ActiveE
 
 // @f4 0x140c6b580
 namespace ns_MagicTarget_Dispel_EffectItem_bool {
+class Actor;
+class EffectItem;
+class MagicItem;
 struct ArgumentRefs {
     void** second;
     void** third;
@@ -1802,6 +1806,7 @@ uint64_t MagicTarget_IsSpellTypeTarget(uint64_t self, uint64_t aeSpellType)
 
 // @f4 0x140c6bab0
 namespace ns_MagicTarget_IsLastEffect {
+class MagicItem;
 // A reference effect; only the reference-setting test is needed here.
 // src: RTTI (EffectItem)
 class EffectItem
@@ -3936,7 +3941,7 @@ public:
 	virtual void CanAddActiveEffect();
 	virtual Result0* GetActiveEffectList();
 public:
-    unsigned __int64 FindEffect(unsigned int auiArg1, unsigned char auiArg2);
+    unsigned __int64 FindEffect(unsigned int auiArg1, bool auiArg2);
 };
 
 struct Result0
@@ -3947,7 +3952,7 @@ struct Result0
 
 void BSTArray_ForEach_lambda_02bc31ec(Result0*, void*);
 
-unsigned __int64 MagicTarget::FindEffect(unsigned int auiArg1, unsigned char auiArg2)
+unsigned __int64 MagicTarget::FindEffect(unsigned int auiArg1, bool auiArg2)
 {
 	Localm28 kLocalm28;
 	Local8 kLocal8;
@@ -4430,6 +4435,7 @@ uint32_t MagicTarget_DispelFromBoundObject_operator_call(uint8_t *self, uint8_t 
 
 // @f4 0x140c6dd50
 namespace ns_MagicTarget_QueueSpellDispel {
+class MagicItem;
 extern __declspec(thread) uint32_t etMemContextS;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -11495,6 +11501,7 @@ EffectGatherFunctor* StartSpellHelpers_EffectGatherFunctor_ctor(EffectGatherFunc
 
 // @f4 0x140c72290
 namespace ns_StartSpellHelpers_SpellEffectGatherFunctor_ctor {
+class MagicItem;
 void BSTArrayHeapAllocator_ctor(void* alloc);
 void BSTArrayBase_ctor(void* base);
 struct SpellEffectGatherFunctor {
@@ -11504,7 +11511,7 @@ struct SpellEffectGatherFunctor {
     void* pSpell;
 };
 // Constructs the array and stores the associated pointer.
-SpellEffectGatherFunctor* StartSpellHelpers_SpellEffectGatherFunctor_ctor(SpellEffectGatherFunctor* self, void* a)
+SpellEffectGatherFunctor* StartSpellHelpers_SpellEffectGatherFunctor_ctor(SpellEffectGatherFunctor* self, MagicItem* a)
 {
     BSTArrayHeapAllocator_ctor(self);
     BSTArrayBase_ctor(&self->base);

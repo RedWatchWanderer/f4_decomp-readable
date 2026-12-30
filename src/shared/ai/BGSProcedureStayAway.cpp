@@ -93,6 +93,7 @@ bool BGSProcedureStayAway_GetMentalOnly()
 
 // @f4 0x1400276c0
 namespace ns_BGSProcedureStayAway_Process {
+class BGSProcedureStayAway;
 extern "C" int Actor_GetProcessLevel(void*);
 extern "C" void BGSProcedureStayAway_UpdateExecState(void*, void*);
 extern "C" void BGSProcedureStayAwayExecState_ProcessHigh(void*, void*);
@@ -376,6 +377,7 @@ void BGSProcedureStayAway::UpdateExecState(BGSProcessContext &arContext) const {
 
 // @f4 0x140027a30
 namespace ns_BGSProcedureStayAway_ProcessHigh {
+class BGSProcedureStayAway;
 extern "C" void BGSProcedureStayAway_UpdateExecState(void*, void*);
 extern "C" void BGSProcedureStayAwayExecState_ProcessHigh(void*, void*);
 struct Actor { char pad[0x300]; void* p300; };

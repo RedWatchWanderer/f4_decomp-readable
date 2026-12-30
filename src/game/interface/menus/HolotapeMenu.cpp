@@ -699,6 +699,8 @@ void HolotapeMenu_ShowHolotapeInTerminal(void* object)
 
 // @f4 0x140b83250
 namespace ns_HolotapeMenu_CanHandleWhenDisabled {
+class ButtonEvent;
+class HolotapeMenu;
 extern "C" void BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void atexit_atonexit(void* self);
 
@@ -706,7 +708,7 @@ extern "C" uint32_t UserEvents_QJump_local_static_guard;
 extern "C" uint64_t UserEvents_QJump_JumpStr;
 extern "C" uint8_t atexit_UserEvents_QJump_JumpStr;
 
-extern "C" bool HolotapeMenu_CanHandleWhenDisabled(void* unused, void* obj)
+extern "C" bool HolotapeMenu_CanHandleWhenDisabled(HolotapeMenu* unused, void* obj)
 {
     if ((UserEvents_QJump_local_static_guard & 1U) == 0) {
         UserEvents_QJump_local_static_guard |= 1U;
@@ -777,6 +779,7 @@ void HolotapeMenu::ClearSounds()
 
 // @f4 0x140b835d0
 namespace ns_HolotapeMenu_GetTextReplaceFormID {
+class HolotapeMenu;
 class TESFile;
 
 class TESForm {
@@ -801,7 +804,7 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objects, Value* val
 TESForm* HolotapeMenu_GetTextReplaceForm(void* a, void* b);
 bool TESFile_GetSmallFile(TESFile* file);
 
-void HolotapeMenu_GetTextReplaceFormID(void* a, void* b, Value* out)
+void HolotapeMenu_GetTextReplaceFormID(HolotapeMenu* a, void* b, Value* out)
 {
     TESForm* form = HolotapeMenu_GetTextReplaceForm(a, b);
     if (form) {

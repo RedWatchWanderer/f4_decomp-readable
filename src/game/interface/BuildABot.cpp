@@ -468,6 +468,7 @@ extern "C" void* BuildABot_ModTreeNode_BuildModTree(const Container* self) {
 
 // @f4 0x1409e83d0
 namespace ns_BuildABot_ModTreeNode_AddNodesFor3DConnectPoints {
+class NiAVObject;
 struct Local
 {
     char base[8];                   // 0x00 (initialised by BSTObjectArenaScrapAllocBase_ctor)
@@ -495,7 +496,7 @@ void BSVisit_TraverseScenegraphGeometries_lambda_50dbdd85(void* source, Wrapper*
 void BSTObjectArena_ForEach_BSConnectPoint(Local* local, Callback* callback);
 void BSTObjectArena_dtor_BSConnectPoint(Local* local);
 
-uint8_t BuildABot_ModTreeNode_AddNodesFor3DConnectPoints(void* owner, void* source)
+uint8_t BuildABot_ModTreeNode_AddNodesFor3DConnectPoints(void* owner, NiAVObject* source)
 {
     uint8_t result = 0;
     Local local;
@@ -2741,20 +2742,20 @@ extern "C" bool BuildABot_InitializeToIdleAnimation(Actor* pOwner, bool bArg);
 
 // Queries the current result, forwards it, and records success.
 // src: reasoned name
-bool BuildABot_InitializeAnimation(Actor* pOwner)
+bool BuildABot_InitializeAnimation(Actor& pOwner)
 {
     LookupContext kContext;
     kContext.m_ucFlag = BuildABot_bEnabled;
-    kContext.m_pSelf = pOwner;
+    kContext.m_pSelf = &pOwner;
 
     ResultObject* pResult = NULL;
     LookupContext* pContext = &kContext;
-    if (pOwner->m_kQuery.GetResult(&pResult))
+    if (pOwner.m_kQuery.GetResult(&pResult))
         BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(pResult, &pContext);
 
     ReleaseResult(pResult);
 
-    bool bResult = BuildABot_InitializeToIdleAnimation(pOwner, false);
+    bool bResult = BuildABot_InitializeToIdleAnimation(&pOwner, false);
     BuildABot_InitializedAnimation = bResult ? 1 : BuildABot_InitializedAnimation;
     return bResult;
 }
@@ -3566,7 +3567,7 @@ extern void* BuildABot_pCurrentModNode;
 void* BuildABot_FindModTreeNode_BGSKeyword(void* item, void* needle, uint8_t flags);
 void BuildABot_ChangeRace(TESObjectREFR* context);
 
-void BuildABot_SwapRace(TESObjectREFR* context)
+void BuildABot_SwapRace(TESObjectREFR& context)
 {
     void* needle = RobotWorkBench_LegsKeyword_pForm;
     if (needle == 0)
@@ -3600,7 +3601,7 @@ void BuildABot_SwapRace(TESObjectREFR* context)
         return;
 
     BuildABot_pCurrentModNode = found;
-    BuildABot_ChangeRace(context->cFormType == 0x41 ? context : 0);
+    BuildABot_ChangeRace(context.cFormType == 0x41 ? &context : 0);
     BuildABot_pCurrentModNode = saved;
 }
 }   // namespace ns_BuildABot_SwapRace

@@ -136,6 +136,7 @@ uint32_t BGSProcedureFlightGrab::GetNumParamsExpected()
 
 // @f4 0x1406d8880
 namespace ns_BGSProcedureFlightGrab_InitActorLocation {
+class BGSProcedureFlightGrab;
 struct BGSVisitProceduresInitActorLocation;
 struct BGSProcessContext;
 struct Object3;
@@ -1775,11 +1776,11 @@ struct BGSVisitProceduresInitActorLocation
 {
     uint8_t unk00[0x20];
     uint8_t bAllowMovingToSafePos; // 0x20
-    void SetAllowMovingToSafePos(uint8_t value);
+    void SetAllowMovingToSafePos(bool value);
 };
 
 // Sets the 8-bit field at offset 0x20.
-void BGSVisitProceduresInitActorLocation::SetAllowMovingToSafePos(uint8_t value)
+void BGSVisitProceduresInitActorLocation::SetAllowMovingToSafePos(bool value)
 {
     bAllowMovingToSafePos = value;
 }
@@ -1790,10 +1791,10 @@ namespace ns_PathingRequestFlyAction_SetDisableCollisionChecks {
 struct PathingRequestFlyAction {
     char m_pad[0x190];
     unsigned char bDisableCollisionChecks;
-    void SetDisableCollisionChecks(unsigned char v);
+    void SetDisableCollisionChecks(bool v);
 };
 
-void PathingRequestFlyAction::SetDisableCollisionChecks(unsigned char v) { bDisableCollisionChecks = v; }
+void PathingRequestFlyAction::SetDisableCollisionChecks(bool v) { bDisableCollisionChecks = v; }
 }   // namespace ns_PathingRequestFlyAction_SetDisableCollisionChecks
 
 // @f4 0x1406da3a0

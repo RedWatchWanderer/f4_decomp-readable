@@ -369,10 +369,11 @@ void NiBezPosKey::FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys
 
 // @f4 0x141c4c4a0
 namespace ns_NiBezPosKeyautoloader_ctor {
+struct NiBezPosKeyautoloader;
 extern int NiBezPosKeyautoloaderresult;
 int NiBezPosKey_RegisterLoader(void*);
 
-void* NiBezPosKeyautoloader_ctor(void* apArg1)
+void* NiBezPosKeyautoloader_ctor(NiBezPosKeyautoloader* apArg1)
 {
     NiBezPosKeyautoloaderresult = NiBezPosKey_RegisterLoader(apArg1);
     return apArg1;

@@ -198,6 +198,7 @@ void TESAmbushPackageData::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x14071fc50
 namespace ns_TESAmbushPackageData_LoadGame {
+class BGSLoadFormBuffer;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* source, void* destination, uint32_t size, uint32_t count);
 extern "C" void* PackageLocation_ctor(void* object);
 extern "C" void PackageLocation_LoadGame(void* object, void* source);
@@ -215,7 +216,7 @@ struct TESAmbushPackageData
 };
 
 // src: reasoned name — creates the element when the source byte is set.
-void TESAmbushPackageData_LoadGame(TESAmbushPackageData* self, void* source)
+void TESAmbushPackageData_LoadGame(TESAmbushPackageData* self, BGSLoadFormBuffer* source)
 {
     uint8_t value = 0;
     BGSLoadGameBuffer_LoadDataEndian(source, &value, 1, 1);

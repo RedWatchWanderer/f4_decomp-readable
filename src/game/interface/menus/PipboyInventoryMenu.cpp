@@ -126,7 +126,7 @@ struct InterfaceOwner {
 
 struct PipboyInventoryMenu {
     uint8_t pad00[0x18];
-    void PipboyInventoryMenu_UpdateItem3D(uint32_t aSelectedIndex);
+    void PipboyInventoryMenu_UpdateItem3D(int aSelectedIndex);
 };
 
 // BGSInventoryInterface::RequestInventoryItem
@@ -143,7 +143,7 @@ extern LocalBGSInventoryInterface* BSTSingletonSDMBase_pinstanceS_BGSInventoryIn
 extern InterfaceOwner* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 extern uint64_t PipboyInventoryData_HandleIDKeySC;
 
-void PipboyInventoryMenu::PipboyInventoryMenu_UpdateItem3D(uint32_t aSelectedIndex)
+void PipboyInventoryMenu::PipboyInventoryMenu_UpdateItem3D(int aSelectedIndex)
 {
     PipboyObject* obj = 0;
     uint32_t index = 0;
@@ -188,13 +188,14 @@ void PipboyInventoryMenu_OnSelectItem()
 
 // @f4 0x140b8e920
 namespace ns_PipboyInventoryMenu_OnNewTab {
+class PipboyInventoryMenu;
 extern uint32_t CurrFilterIndex;
 
 void PipboyInventoryMenu_UpdatePageFilter(void*);
 void PipboyInventoryMenu_UpdateStoredSelections(void*);
 void PipboyInventoryMenu_SetItemSortingForTab(void*);
 
-void PipboyInventoryMenu_OnNewTab(void* object, uint32_t value)
+void PipboyInventoryMenu_OnNewTab(PipboyInventoryMenu* object, uint32_t value)
 {
     CurrFilterIndex = value;
     PipboyInventoryMenu_UpdatePageFilter(object);
@@ -983,6 +984,7 @@ int PipboyInventoryMenu::DoSelectItem(int aiSelectedIndex)
 
 // @f4 0x140b90b60
 namespace ns_PipboyInventoryMenu_PlayHolotape {
+class TESBoundObject;
 struct GlobalState;
 
 extern void* pPlayer_2;
@@ -999,7 +1001,7 @@ struct Manager {
     void* current;
 };
 
-void PipboyInventoryMenu_PlayHolotape(void* object)
+void PipboyInventoryMenu_PlayHolotape(TESBoundObject* object)
 {
     Manager* manager = (Manager*)pPlayer_2;
     void* current = manager->current;
@@ -2382,6 +2384,7 @@ void* ScalarDeletingDestructor(PipboyInventoryMenu* object, unsigned int flags)
 
 // @f4 0x140b92cf0
 namespace ns_PipboySubMenu_UpdateCSStringDataEntry {
+class PipboyObject;
 struct BSFixedStringCS {
     void* pData;
 };

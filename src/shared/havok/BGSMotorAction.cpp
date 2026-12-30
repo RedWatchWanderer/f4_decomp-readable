@@ -197,9 +197,9 @@ struct LockScope
     }
 };
 
-int32_t BGSMotorAction_Remove(TESObjectREFR* owner)
+int32_t BGSMotorAction_Remove(TESObjectREFR& owner)
 {
-    ExtraDataList* target = owner->spExtraList;
+    ExtraDataList* target = owner.spExtraList;
     LockScope scope;
     scope.Enter(target->lock);
     Record* record = BaseExtraList_GetExtraData(&target->ExtraData, 0x16);
@@ -209,8 +209,8 @@ int32_t BGSMotorAction_Remove(TESObjectREFR* owner)
         Handle* handle = ExtraInitActions_Find(record, 1);
         if (handle)
         {
-            int32_t result = BGSMotorAction_FanMotor_Remove(handle, owner);
-            ExtraInitActions_RemoveAction(owner, handle);
+            int32_t result = BGSMotorAction_FanMotor_Remove(handle, &owner);
+            ExtraInitActions_RemoveAction(&owner, handle);
             return result;
         }
     }

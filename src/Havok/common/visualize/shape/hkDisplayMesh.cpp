@@ -252,6 +252,8 @@ void* Unk::hkDisplayMesh_getSeriaizedMeshData()
 
 // @f4 0x141aaaf10
 namespace ns_hkForwardingDisplayGeometryBuilder_buildDisplayGeometries {
+class hkForwardingDisplayGeometryBuilder;
+class hkReferencedObject;
 class Object;
 
 struct PtrArray {
@@ -313,7 +315,7 @@ FlagResult* hkClass_isSuperClass(void* config, void* out, void* result);
 void* hkDisplayMesh_ctor(void* factory, void* key);
 void hkArrayUtil_reserveMore(void*,void*,int);
 
-void hkForwardingDisplayGeometryBuilder_buildDisplayGeometries(void* unused, void* key, PtrArray* array)
+void hkForwardingDisplayGeometryBuilder_buildDisplayGeometries(hkForwardingDisplayGeometryBuilder* unused, void* key, PtrArray* array)
 {
     FlagResult local;
     void* created;

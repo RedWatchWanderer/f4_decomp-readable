@@ -383,6 +383,7 @@ void TintScenegraph(Object* object, Arg* arg)
 
 // @f4 0x1401cedc0
 namespace ns_UnTintScenegraph {
+class NiAVObject;
 // UnTintScenegraph: starts a recursive walk of a scene object's tree (BSVisit_TraverseScenegraphGeometries_lambda_986b3433) with a fresh visitor, and returns
 // the walk's answer. The visitor is a private stand-in: it holds no state (its work is inlined in the walk).
 
@@ -392,7 +393,7 @@ struct WalkVisitor
 
 int BSVisit_TraverseScenegraphGeometries_lambda_986b3433(void* object, const WalkVisitor& visitor);   // the recursive walk
 
-int UnTintScenegraph(void* object)
+int UnTintScenegraph(NiAVObject* object)
 {
     return BSVisit_TraverseScenegraphGeometries_lambda_986b3433(object, WalkVisitor());
 }
@@ -415,6 +416,8 @@ bool GetTintColor(uint64_t apRoot, uint64_t arColor)
 
 // @f4 0x1401cee10
 namespace ns_GetCollisionObjectIndexInSceneGraph {
+class NiAVObject;
+class bhkNPCollisionObject;
 // Runs a type-11 search through bhkWorld_DoObjectRec with GetCollisionObjectIndex as the per-hit callback and returns the index it
 // finds, or -1. The three flags become bits 0-2 of the query. Real name unknown.
 
@@ -437,7 +440,7 @@ struct SearchQuery
 void GetCollisionObjectIndex();
 void bhkWorld_DoObjectRec(void* world, SearchQuery* query, void (*callback)());
 
-int32_t GetCollisionObjectIndexInSceneGraph(void* world, void* target, bool flag0, bool flag1, bool flag2)
+int32_t GetCollisionObjectIndexInSceneGraph(NiAVObject* world, bhkNPCollisionObject* target, bool flag0, bool flag1, bool flag2)
 {
     SearchQuery query;
     query.target = target;
@@ -460,6 +463,7 @@ int32_t GetCollisionObjectIndexInSceneGraph(void* world, void* target, bool flag
 
 // @f4 0x1401cee90
 namespace ns_GetCollisionObjectByIndexInSceneGraph {
+class NiAVObject;
 // A task handed to the dispatcher.
 struct Task
 {
@@ -481,7 +485,7 @@ extern "C" void bhkWorld_DoObjectRec(void* ctx, Task* task, void (*callback)());
 extern "C" void GetCollisionObjectByIndex();
 
 // Builds the task and runs it.
-extern "C" void* GetCollisionObjectByIndexInSceneGraph(void* ctx, int32_t index, bool first, bool second, bool third)
+extern "C" void* GetCollisionObjectByIndexInSceneGraph(NiAVObject* ctx, int32_t index, bool first, bool second, bool third)
 {
     Task task;
     task.value = 0;
@@ -945,6 +949,7 @@ bool BoundInFrustum(NiBound const& aBound, NiCamera* apCamera)
 
 // @f4 0x1401cf680
 namespace ns_PointInFrustum {
+class NiCamera;
 // src: modding community (NiBound: a sphere)
 struct NiBound
 {
@@ -955,7 +960,7 @@ struct NiBound
 bool BoundInFrustum_NiBound_NiCamera(const NiBound* bound, void* object);
 
 // Whether the sphere at the centre with the radius touches the object (false without an object).
-bool PointInFrustum(const NiPoint3* center, void* object, float radius)
+bool PointInFrustum(const NiPoint3* center, NiCamera* object, float radius)
 {
     if (!object)
         return false;
@@ -1070,6 +1075,7 @@ extern "C" void* GetLocationCell(GetLocationCell_Struct* self)
 
 // @f4 0x1401cfb90
 namespace ns_CullChildMarkersOn3D_GlobalFunc {
+class NiAVObject;
 struct Argument {
   unsigned char value;
   void *data;
@@ -1077,7 +1083,7 @@ struct Argument {
 
 void BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc(void *object, Argument *argument);
 
-void CullChildMarkersOn3D_GlobalFunc(void *object, unsigned char value) {
+void CullChildMarkersOn3D_GlobalFunc(NiAVObject* object, bool value) {
   Argument argument;
   argument.value = value;
   argument.data = nullptr;
@@ -2676,7 +2682,7 @@ struct CullChildMarkersFunctor
 	unsigned __int64 pFadeNode;
 };
 
-CullChildMarkersFunctor* CullChildMarkersFunctor_ctor(CullChildMarkersFunctor* apThis, unsigned char auiArg1)
+CullChildMarkersFunctor* CullChildMarkersFunctor_ctor(CullChildMarkersFunctor* apThis, bool auiArg1)
 {
 	apThis->bCull = (unsigned char)auiArg1;
 	apThis->pFadeNode = 0;
@@ -3663,10 +3669,10 @@ struct NiControllerSequence {
     uint64_t m_pkIDTagArray;
     uint64_t unk30;
     NiTextKeyExtraData* m_spTextKeys;
-    void* GetTextKeys();
+    NiTextKeyExtraData* GetTextKeys();
 };
 
-void* NiControllerSequence::GetTextKeys() {
+NiTextKeyExtraData* NiControllerSequence::GetTextKeys() {
     return m_spTextKeys;
 }
 }   // namespace ns_NiControllerSequence_GetTextKeys
@@ -3702,10 +3708,10 @@ struct BSEffectShaderData {
     uint64_t unk00;
     uint64_t pNodeFilterFunction;
     NiTexture* spBaseTexture;
-    void* QBaseTexture();
+    NiTexture* QBaseTexture();
 };
 
-void* BSEffectShaderData::QBaseTexture() {
+NiTexture* BSEffectShaderData::QBaseTexture() {
     return spBaseTexture;
 }
 }   // namespace ns_BSEffectShaderData_QBaseTexture
@@ -3743,10 +3749,10 @@ struct BSShaderProperty {
     uint64_t kDebugRenderPassList;
     uint64_t pFadeNode;
     BSEffectShaderData* pEffectData;
-    void* QEffectShaderData();
+    const BSEffectShaderData* QEffectShaderData();
 };
 
-void* BSShaderProperty::QEffectShaderData() {
+const BSEffectShaderData* BSShaderProperty::QEffectShaderData() {
     return pEffectData;
 }
 }   // namespace ns_BSShaderProperty_QEffectShaderData

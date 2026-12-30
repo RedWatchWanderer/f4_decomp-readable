@@ -10,7 +10,7 @@ extern void (*g_nvapi_callReturn)(int, uint64_t, int);
 
 int ValidateModuleHandle(int);
 
-int NvAPI_SetInfoFrameState(uint64_t hNvDisplay, uint32_t displayId, uint32_t type, uint64_t pState)
+int NvAPI_SetInfoFrameState(uint64_t hNvDisplay, unsigned long displayId, uint32_t type, uint64_t pState)
 {
     int s14 = 0;
     g_module_numApiInUse[s14] = g_module_numApiInUse[s14] + 1;

@@ -418,6 +418,7 @@ const char* LocalFn(const void* tex) {
 
 // @f4 0x141ba54a0
 namespace ns_NiTexture_GetDimensions {
+class NiTexture;
 extern "C" void BSGraphics_Renderer_GetTextureDimensions_BSGraphicsRenderer_2(void* self, void* a, void* b, void* c, void* d);
 extern "C" void* BSGraphics_gRenderer;
 
@@ -515,7 +516,7 @@ namespace ns_NiTexture_SetAllowDegrade {
 extern __declspec(thread) unsigned char NiTextureThreadData_AllowDegrade;
 
 // src: reasoned; stores the thread-local byte. Name unknown.
-void NiTexture_SetAllowDegrade(unsigned char value)
+void NiTexture_SetAllowDegrade(bool value)
 {
     NiTextureThreadData_AllowDegrade = value;
 }
@@ -651,6 +652,7 @@ void NiTexture_AddTextureToList(uint64_t self)
 
 // @f4 0x141ba5790
 namespace ns_NiTexture_GetRTTI {
+class NiRTTI;
 extern char NiTexture_ms_RTTI;
 
 class BGSProcedureRangeExecState
@@ -677,7 +679,7 @@ struct NiTexture {
     uint64_t m_pkNext;
 };
 
-void NiTexture_RemoveTextureFromList(const NiTexture* typed1)
+void NiTexture_RemoveTextureFromList(NiTexture* typed1)
 {
     EnterCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));
     const uint64_t value221 = NiTexture_ms_pkHead;

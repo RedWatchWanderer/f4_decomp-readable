@@ -18,6 +18,7 @@
 
 // @f4 0x141e1d3f0
 namespace ns_hknpBSCharacterRigidBody_setWorld {
+class hknpBSWorld;
 struct hknpBSCharacterRigidBody;
 
 class hknpWorld;
@@ -27,7 +28,7 @@ struct hknpBSCharacterRigidBody
     void* m_world; // +0x20
     uint8_t pad28[0x80];
     unsigned char m_subscribedToWorld; // +0xa8
-    void setWorld(void* apArg2);
+    void setWorld(hknpBSWorld* apArg2);
 };
 
 void* hknpBSCharacterRigidBody_removeWorldSubscriptions(hknpBSCharacterRigidBody*, void*);
@@ -66,7 +67,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hknpBSCharacterRigidBody::setWorld(void* apArg2)
+void hknpBSCharacterRigidBody::setWorld(hknpBSWorld* apArg2)
 {
     if (m_world != (void*)apArg2)
     {

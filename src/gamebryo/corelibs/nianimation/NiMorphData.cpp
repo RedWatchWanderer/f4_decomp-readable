@@ -111,18 +111,18 @@ struct NiMorphData {
 void NiObject_SaveBinary(NiMorphData* self, NiStream* stream);
 void NiStream_SaveFixedString(NiStream* stream, void* data);
 
-void NiMorphData_SaveBinary(NiMorphData* self, NiStream* stream)
+void NiMorphData_SaveBinary(NiMorphData* self, NiStream& stream)
 {
-    NiObject_SaveBinary(self, stream);
-    WriteBytes(stream, &self->count, 4);
-    WriteBytes(stream, &self->valueCount, 4);
-    WriteByte(stream, self->flag);
+    NiObject_SaveBinary(self, &stream);
+    WriteBytes(&stream, &self->count, 4);
+    WriteBytes(&stream, &self->valueCount, 4);
+    WriteByte(&stream, self->flag);
     for (uint32_t i = 0; i < self->count; ++i) {
         MorphTarget* target = &self->targets[i];
         uint32_t n = self->valueCount;
-        NiStream_SaveFixedString(stream, target->m_uiAbsoluteCurrentPos);
+        NiStream_SaveFixedString(&stream, target->m_uiAbsoluteCurrentPos);
         if (n != 0)
-            WriteBytes(stream, target->values, n * 12);
+            WriteBytes(&stream, target->values, n * 12);
     }
 }
 }   // namespace ns_NiMorphData_SaveBinary
@@ -461,14 +461,14 @@ struct MorphTarget
     NiPoint3* m_aTargetVerts; // 0x00
     uint8_t              header[8]; // 0x08
 
-    void NiMorphData_MorphTarget_LoadBinary(NiStream* stream, uint32_t count);
+    void NiMorphData_MorphTarget_LoadBinary(NiStream& stream, uint32_t count);
 };
 
-void MorphTarget::NiMorphData_MorphTarget_LoadBinary(NiStream* stream, uint32_t count)
+void MorphTarget::NiMorphData_MorphTarget_LoadBinary(NiStream& stream, uint32_t count)
 {
-    stream->NiStream_LoadFixedString(header);
+    stream.NiStream_LoadFixedString(header);
     m_aTargetVerts = new NiPoint3[count];
-    stream->ReadBytes(m_aTargetVerts, (count * 3) * sizeof(float));
+    stream.ReadBytes(m_aTargetVerts, (count * 3) * sizeof(float));
 }
 }   // namespace ns_NiMorphData_MorphTarget_LoadBinary
 
@@ -505,18 +505,18 @@ void NiStream_SaveFixedString(NiStream* stream, void* value);
 
 struct MorphTarget
 {
-    void NiMorphData_MorphTarget_SaveBinary(NiStream* stream, uint32_t count);
+    void NiMorphData_MorphTarget_SaveBinary(NiStream& stream, uint32_t count);
 
     NiPoint3* m_aTargetVerts;       // 0x00
     char value08[0x8];      // 0x08
 };
 
 // Loads the 0x08 value, then count points into the buffer.
-void MorphTarget::NiMorphData_MorphTarget_SaveBinary(NiStream* stream, uint32_t count)
+void MorphTarget::NiMorphData_MorphTarget_SaveBinary(NiStream& stream, uint32_t count)
 {
-    NiStream_SaveFixedString(stream, value08);
+    NiStream_SaveFixedString(&stream, value08);
     if (count)
-        stream->ReadArray(m_aTargetVerts, count * sizeof(NiPoint3));
+        stream.ReadArray(m_aTargetVerts, count * sizeof(NiPoint3));
 }
 }   // namespace ns_NiMorphData_MorphTarget_SaveBinary
 

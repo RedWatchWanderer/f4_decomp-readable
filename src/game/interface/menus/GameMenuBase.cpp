@@ -364,7 +364,7 @@ struct GameMenuBase {
     ButtonHintBar* pButtonHintBar_mc;
 };
 
-extern "C" void GameMenuBase_SetIsTopButtonBar(GameMenuBase* self, uint8_t arg)
+extern "C" void GameMenuBase_SetIsTopButtonBar(GameMenuBase* self, bool arg)
 {
     IMenu_UpdateFlag(self, 0x80000U, arg);
     if (self->pButtonHintBar_mc == nullptr) {

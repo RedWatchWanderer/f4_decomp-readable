@@ -854,7 +854,7 @@ struct BSRenderPass {
     unsigned char eAccumulationHint;
 };
 
-void BSUtilityShader_RestoreGeometry(const BSUtilityShader* property, const BSRenderPass* pass)
+void BSUtilityShader_RestoreGeometry(BSUtilityShader* property, BSRenderPass* pass)
 {
     bool special = (property->uiCurrentTechniqueID & (1u << 9)) && (property->uiCurrentTechniqueID & (1u << 12));
     if (pass->pShaderProperty && (pass->pShaderProperty->ulFlags & (1ULL << 36)) > 0) {

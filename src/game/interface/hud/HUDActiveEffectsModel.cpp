@@ -1554,10 +1554,10 @@ struct PlayerActiveEffectIconsEvent {
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in with
 // memcpy_s and marks the optional held; returns it.
-PlayerActiveEffectIconsEvent* PlayerActiveEffectIconsEvent_ctor(PlayerActiveEffectIconsEvent* optional, const PlayerActiveEffectIcons* value)
+PlayerActiveEffectIconsEvent* PlayerActiveEffectIconsEvent_ctor(PlayerActiveEffectIconsEvent* optional, const PlayerActiveEffectIcons& value)
 {
     optional->OptionalValue_hasValue = false;
-    memcpy_s(&optional->OptionalValue, sizeof(PlayerActiveEffectIcons), value, sizeof(PlayerActiveEffectIcons));
+    memcpy_s(&optional->OptionalValue, sizeof(PlayerActiveEffectIcons), &value, sizeof(PlayerActiveEffectIcons));
     optional->OptionalValue_hasValue = true;
     return optional;
 }

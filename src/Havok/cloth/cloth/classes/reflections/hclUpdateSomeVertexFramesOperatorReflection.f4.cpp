@@ -17,7 +17,7 @@ public:
     virtual ~hclUpdateSomeVertexFramesOperator();
 };
 
-void finishLoadedObjecthclUpdateSomeVertexFramesOperator(void* a_object, uint32_t a_flag)
+void finishLoadedObjecthclUpdateSomeVertexFramesOperator(void* a_object, int a_flag)
 {
     ::new (a_object) hclUpdateSomeVertexFramesOperator(a_flag);
 }

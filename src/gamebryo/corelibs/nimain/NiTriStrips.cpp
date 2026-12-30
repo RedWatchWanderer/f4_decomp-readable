@@ -202,6 +202,7 @@ NiTriStrips* NiTriStrips_CreateObject()
 
 // @f4 0x141bd7600
 namespace ns_NiTriStrips_ctor_NiColorA_NiPoint2_DataFlags {
+class NiTriStrips;
 struct Ptr {
     void* p;
 };
@@ -215,7 +216,7 @@ void* Allocate(void*, int, int, int);
 void* NiTriStripsData_ctor_NiColorA_NiPoint2_DataFlags(void*, uint16_t, Ptr, Ptr, Ptr, Ptr, uint32_t, uint16_t, uint16_t, void*, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
-void* NiTriStrips_ctor_NiColorA_DataFlags(void* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, Ptr pkColor, Ptr pkTexture, uint32_t eNBTMethod, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
+void* NiTriStrips_ctor_NiColorA_DataFlags(NiTriStrips* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, Ptr pkColor, Ptr pkTexture, uint32_t eNBTMethod, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -230,6 +231,7 @@ void* NiTriStrips_ctor_NiColorA_DataFlags(void* self, uint16_t usVertices, Ptr p
 
 // @f4 0x141bd7700
 namespace ns_NiTriStrips_ctor_ushort_NiColorA_NiPoint2 {
+class NiTriStrips;
 struct Ptr {
     void* p;
 };
@@ -242,7 +244,7 @@ void MemoryManager_UpdateInitState(void*, void*) throw();
 void* NiTriStripsData_ctor_ushort_NiColorA_NiPoint2(void*, uint16_t, Ptr, Ptr, Ptr, uint16_t, uint16_t, void*, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
-void* NiTriStrips_ctor_NiColorA_NiPoint2(void* self, uint16_t usVertices, Ptr pkVertex, Ptr pkColor, Ptr pkTexture, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
+void* NiTriStrips_ctor_NiColorA_NiPoint2(NiTriStrips* self, uint16_t usVertices, Ptr pkVertex, Ptr pkColor, Ptr pkTexture, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -490,6 +492,7 @@ NiTriStrips::NiTriStrips(unsigned short usVertices, NiGeometryData::TPtrAllocati
 
 // @f4 0x141bd7bf0
 namespace ns_NiTriStrips_ctor_ushort_NiGeometryData {
+class NiTriStrips;
 struct Ptr {
     void* p;
 };
@@ -502,7 +505,7 @@ void MemoryManager_UpdateInitState(void*, void*) throw();
 void* NiTriStripsData_ctor_ushort_NiGeometryData(void*, uint16_t, Ptr, uint16_t, uint16_t, void*, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
-void* NiTriStrips_ctor_ushort_NiGeometryData(void* self, uint16_t usVertices, Ptr pkVertex, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
+void* NiTriStrips_ctor_ushort_NiGeometryData(NiTriStrips* self, uint16_t usVertices, Ptr pkVertex, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {

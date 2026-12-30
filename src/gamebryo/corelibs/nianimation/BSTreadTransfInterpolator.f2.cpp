@@ -7,6 +7,7 @@
 #include "types/NiKeyBasedInterpolator.h"
 #include "types/BSTreadTransfInterpolator.h"
 
+class NiObjectNET;
 // @f4 0x141c4a3b0
 
 
@@ -16,7 +17,7 @@ extern const float real_3f800000;
 float __fastcall NiFloatKey_GenInterp(float afTime, void* pkKeys, int eType, unsigned int numKeys, unsigned int* pLastIdx, unsigned char ucSize); // NiFloatKey::GenInterp  // src: PDB 1.10.155
 
 // BSTreadTransfInterpolator::Update  // src: PC_PDB_2019 0x141c4a3b0
-bool __fastcall BSTreadTransfInterpolator_Update_NiQuatTransform(BSTreadTransfInterpolator* thisPtr, float afTime, void* pTarget, void* pValue)
+bool __fastcall BSTreadTransfInterpolator_Update_NiQuatTransform(BSTreadTransfInterpolator* thisPtr, float afTime, NiObjectNET* pTarget, void* pValue)
 {
     NiFloatData* data = thisPtr->spLerpData;
     unsigned int numKeys = data->m_uiNumKeys;

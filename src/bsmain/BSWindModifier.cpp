@@ -127,16 +127,16 @@ struct BSWindModifier {
     char unknown000[0x30];
     uint32_t fStrength;
 
-    void BSWindModifier_LoadBinary(NiStream* file);
+    void BSWindModifier_LoadBinary(NiStream& file);
 };
 
 void NiPSysModifier_LoadBinary(BSWindModifier* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSWindModifier::BSWindModifier_LoadBinary(NiStream* file)
+void BSWindModifier::BSWindModifier_LoadBinary(NiStream& file)
 {
-    NiPSysModifier_LoadBinary(this, file);
-    NiBinaryStream* s = file->m_pkIstr;
+    NiPSysModifier_LoadBinary(this, &file);
+    NiBinaryStream* s = file.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&fStrength, 4);
 }
 }   // namespace ns_BSWindModifier_LoadBinary
@@ -184,16 +184,16 @@ struct BSWindModifier {
     char unknown000[0x30];
     uint32_t fStrength;
 
-    void BSWindModifier_SaveBinary(NiStream* file);
+    void BSWindModifier_SaveBinary(NiStream& file);
 };
 
 void NiPSysModifier_SaveBinary(BSWindModifier* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSWindModifier::BSWindModifier_SaveBinary(NiStream* file)
+void BSWindModifier::BSWindModifier_SaveBinary(NiStream& file)
 {
-    NiPSysModifier_SaveBinary(this, file);
-    NiBinaryStream* s = file->m_pkOstr;
+    NiPSysModifier_SaveBinary(this, &file);
+    NiBinaryStream* s = file.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&fStrength, 4);
 }
 }   // namespace ns_BSWindModifier_SaveBinary

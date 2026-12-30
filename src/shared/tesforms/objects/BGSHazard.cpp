@@ -202,6 +202,7 @@ void ReadMixedWidthRecord(packed_record::Record* output, packed_record::Reader* 
 
 // @f4 0x1402ee8c0
 namespace ns_BGSHazard_ctor {
+class BGSHazard;
 extern unsigned char TESFullName_vftable[];
 extern unsigned char BGSPreloadable_vftable[];
 extern unsigned char BGSHazard_vftable_TESBoundObject[];
@@ -216,7 +217,7 @@ void TESModel_ctor(void*);
 void BGSLocalizedString_ctor(void*);
 void TESBoundObject_ctor(void*);
 
-void* BGSHazard_ctor(void* rsi)
+void* BGSHazard_ctor(BGSHazard* rsi)
 {
     TESBoundObject_ctor(rsi);
     *(void**)((uint8_t*)rsi + 0x68) = (void*)TESFullName_vftable;
@@ -646,10 +647,11 @@ uint64_t BGSHazard_GetDecalTextureSet(uint64_t self)
 
 // @f4 0x1402eef20
 namespace ns_BGSHazard_TestHavokLayer {
+class BGSHazard;
 extern "C" int BSFixedString_QLength(void* self);
 extern "C" void BGSDebris_TestHavokLayer_char(void* self);
 
-extern "C" void BGSHazard_TestHavokLayer(void* self)
+extern "C" void BGSHazard_TestHavokLayer(BGSHazard* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     if (BSFixedString_QLength(p + 0x80)) {
@@ -1171,10 +1173,10 @@ class BGSImpactDataSet;
 struct BGSHazard {
     char m_pad_0x0[0xe8];
     BGSImpactDataSet* Data_pImpactDataSet;
-    void* QImpactDataSet();
+    BGSImpactDataSet* QImpactDataSet();
 };
 
-void* BGSHazard::QImpactDataSet() { return Data_pImpactDataSet; }
+BGSImpactDataSet* BGSHazard::QImpactDataSet() { return Data_pImpactDataSet; }
 }   // namespace ns_BGSHazard_QImpactDataSet
 
 // @f4 0x1429c1690

@@ -295,7 +295,7 @@ struct hkbClosestLocalFrameCollector
     hkReferencedObject* m_defaultHandle_m_rigidBody; // +0x60
     void* m_defaultHandle_m_character; // +0x68
     uint16_t m_defaultHandle_m_animationBoneIndex; // +0x70
-    void setCharacterAndBone(void* apArg2, unsigned short apArg3);
+    void setCharacterAndBone(hkbCharacter* apArg2, short apArg3);
 };
 
 
@@ -320,7 +320,7 @@ static inline void HkRemoveReference(void* __restrict p)
     }
 }
 
-void hkbClosestLocalFrameCollector::setCharacterAndBone(void* apArg2, unsigned short apArg3)
+void hkbClosestLocalFrameCollector::setCharacterAndBone(hkbCharacter* apArg2, short apArg3)
 {
     m_defaultHandle_m_frame = 0;
     if ((&m_defaultHandle_m_rigidBody)[0] != 0)

@@ -37,7 +37,7 @@ struct Actor
 void CombatAIFormulas_CalcActiveOptimalRanges(Actor* source, void* context, CombatRange* values);
 
 // Maps the source's two values to a range: the upper end is clamped to [0, limit], the lower end to [minimum, upper].
-void CombatAIFormulas_CalcActiveCoverRanges(Actor* source, void* context, CombatRange* range)
+void CombatAIFormulas_CalcActiveCoverRanges(Actor* source, void* context, CombatRange& range)
 {
     if (source->pCombatController) {
         CombatRange values = {0.0f, 0.0f};
@@ -46,11 +46,11 @@ void CombatAIFormulas_CalcActiveCoverRanges(Actor* source, void* context, Combat
         float upper = values.fMaxRange * fCombatCoverActiveRangeMultMax_uValue_str + fCombatCoverActiveRangeOffsetMax_uValue_str;
         upper = upper > 0.0f ? upper : 0.0f;
         upper = upper < limit ? upper : limit;
-        range->fMaxRange = upper;
+        range.fMaxRange = upper;
         float lower = values.fMinRange * fCombatCoverActiveRangeMultMin_uValue_str + fCombatCoverActiveRangeOffsetMin_uValue_str;
         lower = lower > fCombatCoverMinimumActiveRange_uValue_str ? lower : fCombatCoverMinimumActiveRange_uValue_str;
         lower = lower < upper ? lower : upper;
-        range->fMinRange = lower;
+        range.fMinRange = lower;
     }
 }
 

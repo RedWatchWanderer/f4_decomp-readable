@@ -82,15 +82,15 @@ struct BSPathingNode {
     uint32_t Tangent_z;
 };
 
-extern "C" BSPathingNode* BSPathingNode_ctor_BSPathingLocation_NiPoint3(BSPathingNode* self, void* arLocation, NiPoint3* src)
+extern "C" BSPathingNode* BSPathingNode_ctor_BSPathingLocation_NiPoint3(BSPathingNode* self, void* arLocation, const NiPoint3& src)
 {
     BSPathingLocation_ctor_2(self);
-    uint32_t v0 = src->x;
+    uint32_t v0 = src.x;
     self->spActionAtNode = nullptr;
     self->Tangent_x = v0;
-    uint32_t v1 = src->y;
+    uint32_t v1 = src.y;
     self->Tangent_y = v1;
-    uint32_t v2 = src->z;
+    uint32_t v2 = src.z;
     self->Tangent_z = v2;
     self->Location_uiClientData = 0;
     return self;
@@ -137,9 +137,9 @@ BSPathingDoor* MovementMessageActivateDoor_ctor(BSPathingDoor* self, const RefCo
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 
-Message* BSPathingNode_ctor_BSPathingDoor(Message* self, const BSPathingLocation* location, const RefCountedPtr* door, const NiPoint3* position)
+Message* BSPathingNode_ctor_BSPathingDoor(Message* self, const BSPathingLocation& location, const RefCountedPtr* door, const NiPoint3& position)
 {
-    BSPathingLocation_ctor_2(reinterpret_cast<BSPathingLocation*>(self), location);
+    BSPathingLocation_ctor_2(reinterpret_cast<BSPathingLocation*>(self), &location);
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -151,9 +151,9 @@ Message* BSPathingNode_ctor_BSPathingDoor(Message* self, const BSPathingLocation
     if (created)
         _InterlockedIncrement(reinterpret_cast<long*>(&created->uiRefCount));
 
-    self->unk38 = position->x;
-    self->unk3c = position->y;
-    self->unk40 = position->z;
+    self->unk38 = position.x;
+    self->unk3c = position.y;
+    self->unk40 = position.z;
 
     uint8_t* flagSlot = &self->unk2b;
     *flagSlot = 0;

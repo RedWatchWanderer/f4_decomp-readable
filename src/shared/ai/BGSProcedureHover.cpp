@@ -138,6 +138,7 @@ uint32_t BGSProcedureHover::GetNumParamsExpected()
 
 // @f4 0x1406e5180
 namespace ns_BGSProcedureHover_InitExecState {
+class BGSProcedureHover;
 extern "C" void BGSProcedureBase_AllocateLocation(void* self, void* a, uint32_t b, void* c);
 extern "C" void BGSProcessContext_SetNodeFailed(void* self);
 

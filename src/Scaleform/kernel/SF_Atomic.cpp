@@ -21,7 +21,7 @@ typedef void (__stdcall *InitializeCriticalSectionAndSpinCountFn)(void* critical
 
 // src: reasoned name — initialises a critical section with a spin count, using
 // the kernel32 entry point when it is available.
-void* Scaleform_Lock_ctor(void* criticalSection, unsigned long spinCount)
+void* Scaleform_Lock_ctor(void* criticalSection, unsigned int spinCount)
 {
     InitializeCriticalSectionAndSpinCountFn initialize;
 

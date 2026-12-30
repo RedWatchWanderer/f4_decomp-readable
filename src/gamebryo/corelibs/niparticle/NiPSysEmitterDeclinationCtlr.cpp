@@ -7,6 +7,7 @@
 
 // @f4 0x141c70290
 namespace ns_NiPSysEmitterDeclinationCtlr_CreateClone {
+class NiCloningProcess;
 // NiPSysEmitterDeclinationCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
@@ -35,7 +36,7 @@ struct NiPSysEmitterDeclinationCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysEmitterDeclinationCtlr_CreateClone(NiPSysEmitterDeclinationCtlr* self, NiCloningProcess* cloning)
+NiObject* NiPSysEmitterDeclinationCtlr_CreateClone(NiPSysEmitterDeclinationCtlr* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysEmitterDeclinationCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -48,7 +49,7 @@ NiObject* NiPSysEmitterDeclinationCtlr_CreateClone(NiPSysEmitterDeclinationCtlr*
 		clone->vtbl = &NiPSysEmitterDeclinationCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
 	save.Restore();
 	return (NiObject*)clone;
 }

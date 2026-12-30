@@ -21,7 +21,7 @@ struct __declspec(align(16)) CallFrame
     int nvapiModuleId;
 };
 
-int NvAPI_DISP_GetDisplayBlankingState(int displayId, void* pDisplayBlankingState)
+int NvAPI_DISP_GetDisplayBlankingState(unsigned long displayId, void* pDisplayBlankingState)
 {
     CallFrame frame;
     frame.nvapiModuleId = 0;

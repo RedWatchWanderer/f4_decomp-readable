@@ -540,6 +540,8 @@ BSTempEffectParticle* BSTempEffectParticle::Spawn(TESObjectCELL* apCell, float a
 
 // @f4 0x140734cc0
 namespace ns_BSTempEffectParticle_SetDecalImpactData {
+class BGSImpactData;
+class BSTempEffectParticle;
 void BSTempEffectParticle_StartSounds(void *object);
 
 void BSTempEffectParticle_SetDecalImpactData(void *object, void *value) {
@@ -1129,6 +1131,7 @@ bool BSTempEffectParticle::CheckAttachParticleObject()
 
 // @f4 0x140735160
 namespace ns_BSTempEffectParticle_ctor {
+class TESObjectCELL;
 struct BSTempEffectParticle;
 struct Object2;
 struct Object3;
@@ -1227,7 +1230,7 @@ Object3* TESObjectCELL_Get3D(void*);
 void* BSTempEffect_ctor_TESObjectCELL(void*, void*, float);
 void* NiTransform_MakeIdentity(void*);
 
-void* BSTempEffectParticle_ctor(BSTempEffectParticle* apThis, void* apCell, float afLifetime, Object2* arModelHandle, NiAVObject* apFollowObject, const NiMatrix3& arRotation, const NiPoint3& arPosition, float afScale, unsigned int auiFlags)
+void* BSTempEffectParticle_ctor(BSTempEffectParticle* apThis, TESObjectCELL* apCell, float afLifetime, Object2* arModelHandle, NiAVObject* apFollowObject, const NiMatrix3& arRotation, const NiPoint3& arPosition, float afScale, unsigned int auiFlags)
 {
     BSTempEffect_ctor_TESObjectCELL(apThis, apCell, afLifetime);
     apThis->m0 = BSTempEffectParticle_vftable;

@@ -1167,6 +1167,7 @@ void* Interface3D_Renderer_Offscreen_QPipboyEffectControl(MemberOwnerbc* owner)
 
 // @f4 0x140ae6a50
 namespace ns_Interface3D_Renderer_Highlight_SetElement {
+class NiAVObject;
 struct Renderer;
 struct VatsEffectTarget;
 
@@ -1177,7 +1178,7 @@ struct Renderer
     uint8_t pad68[0x48];
     void* pHighlightedElement;
     bool bHighlightOffscreen;
-    void Highlight_SetElement(void* ap3D, bool abOffscreen);
+    void Highlight_SetElement(NiAVObject* ap3D, bool abOffscreen);
 };
 
 struct VatsEffectTarget
@@ -1207,7 +1208,7 @@ static __forceinline void Help_1(VatsEffectTarget*& old)
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, 0);
         }
     }
-void Renderer::Highlight_SetElement(void* ap3D, bool abOffscreen)
+void Renderer::Highlight_SetElement(NiAVObject* ap3D, bool abOffscreen)
 {
     void* highlightedElement = ap3D;
     (&pHighlightedElement)[0] = ap3D;
@@ -2924,12 +2925,13 @@ NiCamera *Renderer::SetupCamera(float afFOV, float afAspect, float aNear, float 
 
 // @f4 0x140ae9cd0
 namespace ns_Interface3D_Renderer_SetupObject {
+class NiAVObject;
 // An empty tag object.
 struct Tag {
 };
 void BSVisit_TraverseScenegraphNodes_lambda_e1396b87(void* b, const Tag& tag);
 
-void Interface3D_Renderer_SetupObject(void* unused, void* b)
+void Interface3D_Renderer_SetupObject(void* unused, NiAVObject* b)
 {
     BSVisit_TraverseScenegraphNodes_lambda_e1396b87(b, Tag());
 }
@@ -5527,14 +5529,14 @@ void Renderer::SetTexture(uint32_t slot, Texture* texture)
 namespace ns_BSGraphics_RendererShadowState_SetTextureStateDirty {
 struct RendererShadowState
 {
-    void BSGraphics_RendererShadowState_SetTextureStateDirty(uint32_t bit);
+    void BSGraphics_RendererShadowState_SetTextureStateDirty(int bit);
 
     uint8_t  unk00[0x18];
     uint32_t uiPSTextureStateDirty; // 0x18
 };
 
 // Sets the flag bit.
-void RendererShadowState::BSGraphics_RendererShadowState_SetTextureStateDirty(uint32_t bit)
+void RendererShadowState::BSGraphics_RendererShadowState_SetTextureStateDirty(int bit)
 {
     uiPSTextureStateDirty |= 1 << bit;
 }
@@ -5601,7 +5603,7 @@ public:
 	virtual void V12(void*);
 };
 
-void Scaleform_GFx_Movie_SetViewport(Movie* apThis, unsigned int auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4, unsigned int auiArg5, unsigned int auiArg6, unsigned int auiArg7)
+void Scaleform_GFx_Movie_SetViewport(Movie* apThis, int auiArg1, int auiArg2, int auiArg3, int auiArg4, int auiArg5, int auiArg6, unsigned int auiArg7)
 {
 	Localm48 kLocalm48;
 	kLocalm48.u0 = (unsigned int)auiArg1;

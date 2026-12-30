@@ -531,7 +531,7 @@ struct hkaSkeleton {
 
 void hkaSampleAndCombineUtils_copyReferencePose_uint(void* a, void* b, void* c, uint32_t d, void* e, uint32_t f);
 
-void hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton(void* a, void* b, hkaSkeleton* source)
+void hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton(hkQsTransformf* a, void* b, const hkaSkeleton* source)
 {
     uint32_t f = source->m_floatSlots_m_size;
     uint32_t d = source->m_bones_m_size;

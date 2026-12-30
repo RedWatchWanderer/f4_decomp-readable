@@ -479,13 +479,13 @@ static inline void RefreshPlayer(ItemMessageData* data)
     }
 }
 
-uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage* message)
+uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage& message)
 {
     uint32_t result = 0;
     uint32_t value; // one scratch number: the menu mode on close, the sender handle on item changes
     ContextSave context(0x42);
 
-    switch (message->eType) {
+    switch (message.eType) {
     case 0:
         if (menu->ContainerIsAnimatingOpen) {
             ReferencePtr container(Lookup(&menu->containerHandle.id));
@@ -510,7 +510,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage* message)
         break;
 
     case 1: {
-        OpenMessageData* data = (OpenMessageData*)message->GetData();
+        OpenMessageData* data = (OpenMessageData*)message.GetData();
         uint32_t handle = data->handle;
         ContainerMenuBase_SetContainerRef(menu, &handle);
         ContainerMenuBase_SetContainerMenuMode(menu, data->mode);
@@ -582,16 +582,16 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage* message)
     }
 
     case 6:
-        if (message->GetData()) {
-            ItemMessageData* data = (ItemMessageData*)message->GetData();
+        if (message.GetData()) {
+            ItemMessageData* data = (ItemMessageData*)message.GetData();
             if (data->item == strTakeAllTheThings)
                 ContainerMenu_TakeAllItems(menu);
         }
         break;
 
     case 7:
-        if (message->GetData()) {
-            ItemMessageData* data = (ItemMessageData*)message->GetData();
+        if (message.GetData()) {
+            ItemMessageData* data = (ItemMessageData*)message.GetData();
             value = data->handle.id;
             if (value == hPlayer_2.id || value == menu->containerHandle.id) {
                 void* item = data->item;

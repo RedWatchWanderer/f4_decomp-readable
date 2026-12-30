@@ -41,6 +41,7 @@
 
 // @f4 0x141c0c090
 namespace ns_NiControllerManager_CreateClone {
+class NiControllerManager;
 // The per-thread scratch flag at TLS offset 0x9c0.  src: reasoned name (TLS family)
 extern "C" __declspec(thread) int32_t etMemContextS;
 
@@ -64,7 +65,7 @@ struct ThreadFlagGuard {
 
 // Creates a controller manager under the thread's busy flag and hands it to the
 // owner.  src: reasoned name
-void* NiControllerManager_CreateClone(void* self, void* arg)
+void* NiControllerManager_CreateClone(NiControllerManager* self, void* arg)
 {
     ThreadFlagGuard guard;
     guard.saved = etMemContextS;
@@ -643,7 +644,7 @@ struct NiControllerManager
 {
 	char pad00[0x70];
 	HashTable0 m_kStringMap;
-    void RemoveSequence(BSFixedString* apArg1, Arg2* apArg2);
+    void RemoveSequence(const BSFixedString& apArg1, Arg2* apArg2);
 };
 #pragma pack(pop)
 
@@ -663,10 +664,10 @@ public:
 
 void NiControllerManager_RemoveSequence_NiPointer(NiControllerManager*, unsigned __int64, Arg2*);
 
-void NiControllerManager::RemoveSequence(BSFixedString* apArg1, Arg2* apArg2)
+void NiControllerManager::RemoveSequence(const BSFixedString& apArg1, Arg2* apArg2)
 {
 	unsigned __int64 hv0;
-	bool r0 = Get(m_kStringMap, apArg1->pData, hv0);
+	bool r0 = Get(m_kStringMap, apArg1.pData, hv0);
 	if (r0)
 	{
 	NiControllerManager_RemoveSequence_NiPointer(this, hv0, apArg2);
@@ -1190,14 +1191,14 @@ struct Entry
 
 struct NiControllerManager
 {
-    bool CrossFade(NiControllerSequence*, Entry*, float, int, bool, float, void*);
+    bool CrossFade(NiControllerSequence*, Entry*, float, int, bool, float, NiControllerSequence*);
 
 };
 
 bool NiControllerSequence_Activate(Entry*, char, bool, float, float, void*, bool);  // NiControllerSequence::Activate (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (function name, parameter names, class names)
-bool NiControllerManager::CrossFade(NiControllerSequence* sourceSequence, Entry* destSequence, float duration, int priority, bool startOver, float weight, void* timeSyncSeq)
+bool NiControllerManager::CrossFade(NiControllerSequence* sourceSequence, Entry* destSequence, float duration, int priority, bool startOver, float weight, NiControllerSequence* timeSyncSeq)
 {
     bool flag;
 
@@ -2806,11 +2807,13 @@ bool NiControllerManager::BlendFromPose(const BSFixedString& kSequenceName, floa
 
 // @f4 0x141c0ec70
 namespace ns_NiControllerManager_BlendFromPose_NiControllerSequence_BSFixedString {
+class NiControllerManager;
+class NiControllerSequence;
 void* BSFixedString_QString(void*);  // BSFixedString::QString (src: PDB 1.10.155)
 void* NiControllerManager_CreateTempBlendSequence(void*, void*, void*);  // NiControllerManager::CreateTempBlendSequence (src: PDB 1.10.155)
 bool NiControllerSequence_StartBlend_char(void*, void*, float, void*, int, float, float, void*);  // NiControllerSequence::StartBlend (src: PDB 1.10.155)
 
-bool NiControllerManager_BlendFromPose_BSFixedString(void* object, void* entry, void* node, float amount, int value, void* item)
+bool NiControllerManager_BlendFromPose_BSFixedString(NiControllerManager* object, NiControllerSequence* entry, void* node, float amount, int value, NiControllerSequence* item)
 {
     bool flag;
     void* record;
@@ -2825,6 +2828,7 @@ bool NiControllerManager_BlendFromPose_BSFixedString(void* object, void* entry, 
 
 // @f4 0x141c0ed00
 namespace ns_NiControllerManager_BlendFromPose_NiControllerSequence {
+class NiControllerManager;
 struct NiControllerSequence;
 
 struct NiControllerSequence
@@ -2836,7 +2840,7 @@ struct NiControllerSequence
 void* NiControllerManager_CreateTempBlendSequence(void*, NiControllerSequence*, void*);  // NiControllerManager::CreateTempBlendSequence (src: PDB 1.10.155)
 bool NiControllerSequence_StartBlend(void*, NiControllerSequence*, float, float, int, float, float, void*);  // NiControllerSequence::StartBlend (src: PDB 1.10.155)
 
-bool NiControllerManager_BlendFromPose(void* object, NiControllerSequence* object2, float amount, float scale, int value, void* entry)
+bool NiControllerManager_BlendFromPose(NiControllerManager* object, NiControllerSequence* object2, float amount, float scale, int value, NiControllerSequence* entry)
 {
     bool flag;
     void* node;
@@ -2993,11 +2997,13 @@ bool NiControllerManager::Sum(const BSFixedString& kSourceSequenceName, const BS
 
 // @f4 0x141c0ef80
 namespace ns_NiControllerManager_Sum_NiControllerSequence {
+class NiControllerManager;
+class NiControllerSequence;
 extern float real_3f800000;
 
 bool NiControllerSequence_Activate(void* object, uint8_t flag, bool second, float weight, float scale, void* other, bool extra);
 
-bool NiControllerManager_Sum(void* unused, void* first, void* second, float weight, uint8_t flag, float scale)
+bool NiControllerManager_Sum(NiControllerManager* unused, NiControllerSequence* first, NiControllerSequence* second, float weight, uint8_t flag, float scale)
 {
     if (NiControllerSequence_Activate(first, flag, false, weight, scale, second, false)
         && NiControllerSequence_Activate(second, flag, true, real_3f800000 - weight, scale, 0, false))
@@ -3251,6 +3257,7 @@ extern "C" void NiControllerManager_PostLinkObject(NiControllerManager* self)
 
 // @f4 0x141c0f660
 namespace ns_NiControllerManager_FindControllerSequence {
+class NiInterpolator;
 struct NiControllerManager {
     uint8_t unk00[0x50];
     void** m_kSequenceArray_m_pBase;
@@ -3271,7 +3278,7 @@ struct Inner {
     uint32_t unk68;
 };
 
-extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager* self, void* target, uint8_t flag)
+extern "C" void* NiControllerManager_FindControllerSequence(NiControllerManager* self, NiInterpolator* target, bool flag)
 {
     uint32_t i = 0;
     if (i < self->m_kSequenceArray_m_usSize) {
@@ -3695,7 +3702,7 @@ struct Node
 
 extern Node NiAVObject_ms_RTTI;
 
-bool NiControllerManager_TargetIsRequiredType(NiControllerManager* object)
+bool NiControllerManager_TargetIsRequiredType(const NiControllerManager* object)
 {
     NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
@@ -5172,13 +5179,13 @@ public:
     void* unk30;
     NiObjectNET* m_pkTarget;
 
-    void* NiTimeController_GetTarget();
+    NiObjectNET* NiTimeController_GetTarget();
 };
 
 static_assert(offsetof(NiTimeController, m_pkTarget) == 0x38, "field offset");
 
 // Returns the pointer stored at offset 0x38.
-void* NiTimeController::NiTimeController_GetTarget()
+NiObjectNET* NiTimeController::NiTimeController_GetTarget()
 {
     return m_pkTarget;
 }

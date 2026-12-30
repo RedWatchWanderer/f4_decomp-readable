@@ -127,6 +127,7 @@ uint64_t BSGeometryConstructor_AddWireSphere(uint64_t self, float afRadius, uint
 
 // @f4 0x141ce2050
 namespace ns_BSGeometryConstructor_AddCylinder {
+class BSGeometryConstructor;
 extern "C" void* BSCylinderConstructor_vftable;
 extern "C" void BSGeometryConstructor_AddShape(void* self, void* desc, void* a, void* b, void* c);
 extern "C" void BSShapeConstructor_dtor(void* self);
@@ -140,7 +141,7 @@ struct BSCylinderConstructor {
     uint8_t b18;
 };
 
-extern "C" void BSGeometryConstructor_AddCylinder(void* self, float radius, float height, void* a, void* b, void* c)
+extern "C" void BSGeometryConstructor_AddCylinder(BSGeometryConstructor* self, float radius, float height, void* a, void* b, void* c)
 {
     BSCylinderConstructor desc;
     desc.vtable = &BSCylinderConstructor_vftable;
@@ -353,6 +354,7 @@ void BSGeometryConstructor_AddBox(void*, Arg1* apArg1, unsigned __int64 auiArg2,
 
 // @f4 0x141ce2940
 namespace ns_BSGeometryConstructor_AddWireBox {
+class BSGeometryConstructor;
 class BSBoxConstructor
 {
 public:
@@ -367,7 +369,7 @@ public:
 extern void BSGeometryConstructor_AddWireShape(void* self, BSBoxConstructor* box, void* a3, void* a4, void* a5);
 extern void BSShapeConstructor_dtor(BSBoxConstructor* box);
 
-void BSGeometryConstructor_AddWireBox(void* self, const float* size, void* arCenter, void* arColor, void* arOrientation)
+void BSGeometryConstructor_AddWireBox(BSGeometryConstructor* self, const float* size, void* arCenter, void* arColor, void* arOrientation)
 {
     BSBoxConstructor box(size[0], size[1], size[2]);
     BSGeometryConstructor_AddWireShape(self, &box, arCenter, arColor, arOrientation);
@@ -412,14 +414,14 @@ extern unsigned char NiPoint3_ZERO[];
 void BSGeometryConstructor_AddShape(float, void*, void*, void*, void*);
 void BSShapeConstructor_dtor(void*);
 
-void BSGeometryConstructor_AddOrientedBox(void* __restrict apArg1, NiPoint3* apArg2, Object2* __restrict apArg3, float apArg4, float apArg5, void* apArg6, void* apArg7)
+void BSGeometryConstructor_AddOrientedBox(void* __restrict apArg1, const NiPoint3& apArg2, Object2* __restrict apArg3, float apArg4, float apArg5, void* apArg6, void* apArg7)
 {
     StackObj30 tmp;
-    float value = apArg2->x;
-    float value2 = apArg2->y;
+    float value = apArg2.x;
+    float value2 = apArg2.y;
     tmp.m0 = BSOrientedBoxConstructor_vftable;
     tmp.m8 = value;
-    float value3 = apArg2->z;
+    float value3 = apArg2.z;
     tmp.mc = value2;
     float value4 = apArg3->m0;
     tmp.m10 = value3;
@@ -454,15 +456,15 @@ public:
 
 struct BSGeometryConstructor {
     uint8_t unk00;
-    void AddArrow(const NiPoint3* from, const NiPoint3* to, float width, void* arColor, void* arOrientation);
+    void AddArrow(const NiPoint3& from, const NiPoint3& to, float width, void* arColor, void* arOrientation);
 };
 
 void BSGeometryConstructor_AddShape(BSGeometryConstructor* self, BSShapeConstructor* shape, const NiPoint3* from, void* arg5, void* arg6) throw();
 
-void BSGeometryConstructor::AddArrow(const NiPoint3* from, const NiPoint3* to, float width, void* arColor, void* arOrientation)
+void BSGeometryConstructor::AddArrow(const NiPoint3& from, const NiPoint3& to, float width, void* arColor, void* arOrientation)
 {
-    BSArrowConstructor arrow(width, NiPoint3(*from, *to));
-    BSGeometryConstructor_AddShape(this, &arrow, from, arColor, arOrientation);
+    BSArrowConstructor arrow(width, NiPoint3(from, to));
+    BSGeometryConstructor_AddShape(this, &arrow, &from, arColor, arOrientation);
 }
 }   // namespace ns_BSGeometryConstructor_AddArrow
 
@@ -586,6 +588,7 @@ uint64_t BSGeometryConstructor_AddQuad_float(uint64_t self, float afLength, floa
 
 // @f4 0x141ce2e70
 namespace ns_BSGeometryConstructor_AddDisk_2 {
+class BSGeometryConstructor;
 // Disk-construction request built on the stack before dispatch.  src: RTTI (??_7BSDiskConstructor@@6B@)
 class BSDiskConstructor {
 public:
@@ -600,7 +603,7 @@ extern "C" void BSGeometryConstructor_AddShape(void* ctx, BSDiskConstructor* obj
 extern "C" void BSShapeConstructor_dtor(BSDiskConstructor* obj);
 
 // src: reasoned name — builds a disk-construction request and hands it to the pipeline.
-void BSGeometryConstructor_AddDisk(void* ctx, float x, float y, float z, uint64_t arCenter, uint64_t arColor, uint64_t arOrientation)
+void BSGeometryConstructor_AddDisk(BSGeometryConstructor* ctx, float x, float y, float z, uint64_t arCenter, uint64_t arColor, uint64_t arOrientation)
 {
     BSDiskConstructor obj;
     obj.x = x;
@@ -698,6 +701,7 @@ void BSGeometryConstructor::AddWireTriangle(const NiPoint3* apVerts, const NiCol
 
 // @f4 0x141ce3390
 namespace ns_BSGeometryConstructor_AddQuad {
+class NiColorA;
 // src: PDB 1.10.155
 
 
@@ -716,7 +720,7 @@ extern "C" void __fastcall BSNiTriShapeConstructor_AddTriangles(BSNiTriShapeCons
                                          const NiColorA *arColor);
 
 // BSGeometryConstructor::AddQuad  // src: PDB 1.10.155
-void BSGeometryConstructor_AddQuad(BSGeometryConstructor *a_this, const NiPoint3 *apVerts, const NiColorA *arColor)
+void BSGeometryConstructor_AddQuad(BSGeometryConstructor *a_this, const NiPoint3 *apVerts, const NiColorA& arColor)
 {
     NiPoint3 triangle1[3];
     NiPoint3 triangle2[3];
@@ -731,7 +735,7 @@ void BSGeometryConstructor_AddQuad(BSGeometryConstructor *a_this, const NiPoint3
     triangle1[2].y = apVerts[2].y;
     triangle1[2].z = apVerts[2].z;
     BSGeometryConstructor_TransformVertices(a_this, triangle1, 3, &NiPoint3_ZERO, &NiMatrix3_IDENTITY);
-    BSNiTriShapeConstructor_AddTriangles(&a_this->TriShapeConstructor, 3, triangle1, arColor);
+    BSNiTriShapeConstructor_AddTriangles(&a_this->TriShapeConstructor, 3, triangle1, &arColor);
 
     triangle2[0].x = apVerts[0].x;
     triangle2[0].y = apVerts[0].y;
@@ -743,7 +747,7 @@ void BSGeometryConstructor_AddQuad(BSGeometryConstructor *a_this, const NiPoint3
     triangle2[2].y = apVerts[3].y;
     triangle2[2].z = apVerts[3].z;
     BSGeometryConstructor_TransformVertices(a_this, triangle2, 3, &NiPoint3_ZERO, &NiMatrix3_IDENTITY);
-    BSNiTriShapeConstructor_AddTriangles(&a_this->TriShapeConstructor, 3, triangle2, arColor);
+    BSNiTriShapeConstructor_AddTriangles(&a_this->TriShapeConstructor, 3, triangle2, &arColor);
 }
 }   // namespace ns_BSGeometryConstructor_AddQuad
 

@@ -959,7 +959,7 @@ struct StackObj20
 void* QSource_TESActiveEffectApplyRemoveEvent(Object*, Object3*, unsigned short, unsigned char);
 void* BSTEventSource_TESActiveEffectApplyRemoveEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent(Object* apArg1, Object3* apArg2, unsigned short apArg3, unsigned char apArg4)
+void TESObjectREFR_Events_SendActiveEffectApplyRemoveEvent(Object* apArg1, Object3* apArg2, unsigned short apArg3, bool apArg4)
 {
     StackObj20 tmp;
     tmp.m0 = (Object7*)apArg1->m0;
@@ -1034,6 +1034,7 @@ void TESObjectREFR_Events_UnregisterForActorLocationChange(Object* object)
 
 // @f4 0x140434c70
 namespace ns_TESObjectREFR_Events_SendActorLocationChange {
+class BGSLocation;
 // addr: 0x140434c70
 // src: reasoned from the disassembly of the location change dispatch
 
@@ -1070,7 +1071,7 @@ struct BSTEventSource<TESActorLocationChangeEvent>
 
 BSTEventSource<TESActorLocationChangeEvent>* QSource_TESActorLocationChangeEvent();
 
-void TESObjectREFR_Events_SendActorLocationChange(Obj** a_ref, void* a_first, void* a_second)
+void TESObjectREFR_Events_SendActorLocationChange(Obj** a_ref, BGSLocation* a_first, BGSLocation* a_second)
 {
 	Event ev;
 	Obj* p = *a_ref;
@@ -1166,7 +1167,7 @@ struct BSTEventSource<TESCellAttachDetachEvent>
 
 BSTEventSource<TESCellAttachDetachEvent>* QSource_TESCellAttachDetachEvent();
 
-void TESObjectREFR_Events_SendCellAttachDetach(Obj** a_ref, uint8_t a_attached)
+void TESObjectREFR_Events_SendCellAttachDetach(Obj** a_ref, bool a_attached)
 {
 	Event ev;
 	Obj* p = *a_ref;
@@ -1411,7 +1412,7 @@ struct RefPairEventSource;
 RefPairEventSource* QSource_TESCommandModeCompleteCommandEvent() throw();
 void BSTEventSource_TESCommandModeCompleteCommandEvent_Notify(RefPairEventSource* source, const RefPairEvent* event) throw();
 
-void TESObjectREFR_Events_SendCommandModeCompleteCommand(const NiPointer<TESObjectREFR>& first, const NiPointer<TESObjectREFR>& second, unsigned int value)
+void TESObjectREFR_Events_SendCommandModeCompleteCommand(const NiPointer<TESObjectREFR>& first, const NiPointer<TESObjectREFR>& second, int value)
 {
     RefPairEvent event(first, second, value);
     BSTEventSource_TESCommandModeCompleteCommandEvent_Notify(QSource_TESCommandModeCompleteCommandEvent(), &event);
@@ -1555,7 +1556,7 @@ struct RefPairEventSource;
 RefPairEventSource* QSource_TESCommandModeGiveCommandEvent() throw();
 void BSTEventSource_TESCommandModeGiveCommandEvent_Notify(RefPairEventSource* source, const RefPairEvent* event) throw();
 
-void TESObjectREFR_Events_SendCommandModeGiveCommand(const NiPointer<TESObjectREFR>& first, const NiPointer<TESObjectREFR>& second, unsigned int value)
+void TESObjectREFR_Events_SendCommandModeGiveCommand(const NiPointer<TESObjectREFR>& first, const NiPointer<TESObjectREFR>& second, int value)
 {
     RefPairEvent event(first, second, value);
     BSTEventSource_TESCommandModeGiveCommandEvent_Notify(QSource_TESCommandModeGiveCommandEvent(), &event);
@@ -1593,7 +1594,7 @@ namespace ns_TESObjectREFR_Events_SendContainerChanged {
 extern "C" void* QSource_TESContainerChangedEvent();
 extern "C" void BSTEventSource_TESContainerChangedEvent_Notify(void* self, void* params);
 
-extern "C" void TESObjectREFR_Events_SendContainerChanged(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint16_t f)
+extern "C" void TESObjectREFR_Events_SendContainerChanged(uint32_t a, uint32_t b, uint32_t c, int d, uint32_t e, uint16_t f)
 {
     struct {
         uint32_t p0;
@@ -1979,7 +1980,7 @@ struct StackObj20
 void* QSource_TESDestructionStageChangedEvent(Object*, int, int);
 void* BSTEventSource_TESDestructionStageChangedEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendDestructionStageChanged(Object* apArg1, int apArg2, int apArg3)
+void TESObjectREFR_Events_SendDestructionStageChanged(Object* apArg1, unsigned int apArg2, unsigned int apArg3)
 {
     StackObj20 tmp;
     tmp.m0 = (Object3*)apArg1->m0;
@@ -2159,7 +2160,7 @@ struct Locals {
     uint8_t a5;
 };
 
-extern "C" void TESObjectREFR_Events_SendEquip(Cls* self, uint32_t auiBaseObjectFormID, uint16_t ausUniqueID, uint32_t auiOriginalRefrFormID, uint8_t abEquipped)
+extern "C" void TESObjectREFR_Events_SendEquip(Cls* self, uint32_t auiBaseObjectFormID, uint16_t ausUniqueID, uint32_t auiOriginalRefrFormID, bool abEquipped)
 {
     void* rax = self->unk00;
     Locals loc;
@@ -2263,7 +2264,7 @@ namespace ns_TESObjectREFR_Events_SendFormDeleteEvent {
 void* QSource_TESFormDeleteEvent();
 void BSTEventSource_TESFormDeleteEvent_Notify(void* apThis, int* apValue);
 
-void TESObjectREFR_Events_SendFormDeleteEvent(int aiValue)
+void TESObjectREFR_Events_SendFormDeleteEvent(unsigned int aiValue)
 {
 	int iValue = aiValue;
 	BSTEventSource_TESFormDeleteEvent_Notify(QSource_TESFormDeleteEvent(), &iValue);
@@ -2515,7 +2516,7 @@ void HitData_dtor(__int64);
 void BSFixedString_ctor_2(__int64, __int64);
 void BSFixedString_dtor(__int64);
 
-void TESObjectREFR_Events_SendHit(__int64 ahTarget, __int64 ahCause, int auiSourceFormID, int auiProjectileFormID, __int64 arMaterial)
+void TESObjectREFR_Events_SendHit(__int64 ahTarget, __int64 ahCause, unsigned int auiSourceFormID, unsigned int auiProjectileFormID, __int64 arMaterial)
 {
     struct { __int64 q[33]; } lframe;
     __int64 v1005;
@@ -2847,6 +2848,8 @@ void TESObjectREFR_Events_UnregisterForWNPCTransfer(Object* object)
 
 // @f4 0x140436520
 namespace ns_TESObjectREFR_Events_SendWNPCTransferEvent {
+class BGSKeyword;
+class BGSLocation;
 // Returns the shared task queue.  src: reasoned name
 void* QSource_WorkshopNPCTransferEvent();
 
@@ -3260,7 +3263,7 @@ static void Release(TESObjectREFR* object)
     }
 }
 
-void TESObjectREFR_Events_SendMagicWardHit(Ref* first, Ref* second, int a, int b)
+void TESObjectREFR_Events_SendMagicWardHit(Ref* first, Ref* second, unsigned int a, unsigned int b)
 {
     TESMagicWardHitEvent request;
     request.spTarget = first->ptr;
@@ -3479,7 +3482,7 @@ struct StackObj20
 void* QSource_TESPackageEvent(int, Object*, int);
 void* BSTEventSource_TESPackageEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendPackage(int apArg1, Object* apArg2, int apArg3)
+void TESObjectREFR_Events_SendPackage(unsigned int apArg1, Object* apArg2, int apArg3)
 {
     StackObj20 tmp;
     tmp.m0 = (Object3*)apArg2->m0;
@@ -3825,7 +3828,7 @@ struct Local20
 unsigned __int64 QSource_TESQuestStartStopEvent();
 void BSTEventSource_TESQuestStartStopEvent_Notify(unsigned __int64, void*);
 
-void TESObjectREFR_Events_SendQuestStartStop(unsigned int auiArg0, unsigned char auiArg1, unsigned char auiArg2)
+void TESObjectREFR_Events_SendQuestStartStop(unsigned int auiArg0, bool auiArg1, bool auiArg2)
 {
 	Local20 kLocal20;
 	kLocal20.u0 = (unsigned int)auiArg0;
@@ -3893,7 +3896,7 @@ namespace ns_TESObjectREFR_Events_SendResolveNPCTemplatesEvent {
 void* QSource_TESResolveNPCTemplatesEvent();
 void BSTEventSource_TESResolveNPCTemplatesEvent_Notify(void* apThis, int* apValue);
 
-void TESObjectREFR_Events_SendResolveNPCTemplatesEvent(int aiValue)
+void TESObjectREFR_Events_SendResolveNPCTemplatesEvent(unsigned int aiValue)
 {
 	int iValue = aiValue;
 	BSTEventSource_TESResolveNPCTemplatesEvent_Notify(QSource_TESResolveNPCTemplatesEvent(), &iValue);
@@ -4351,7 +4354,7 @@ struct StackObj20
 void* QSource_TESSleepStopEvent();
 void* BSTEventSource_TESSleepStopEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendSleepStopEvent(unsigned char apArg1, Object* apArg2)
+void TESObjectREFR_Events_SendSleepStopEvent(bool apArg1, Object* apArg2)
 {
     StackObj20 tmp;
     TESObjectREFR* value2 = apArg2->m0;
@@ -4532,7 +4535,7 @@ extern "C" void BSTEventSource_TESTopicInfoEvent_Notify(void* pTable, TESTopicIn
 
 // src: reasoned name — builds the task payload from the caller's arguments and
 // hands it to the task table.
-void TESObjectREFR_Events_SendTopicInfo(int32_t iFirst, TESObjectREFR** ppAsset, int32_t iSecond, uint16_t usThird,
+void TESObjectREFR_Events_SendTopicInfo(unsigned int iFirst, TESObjectREFR** ppAsset, int32_t iSecond, uint16_t usThird,
                    IEventCallback** ppRef)
 {
     TESTopicInfoEvent params;
@@ -5390,7 +5393,7 @@ struct StackObj20
 void* QSource_TESConsciousnessEvent(unsigned char, Object*);
 void* BSTEventSource_TESConsciousnessEvent_Notify(void*, void*);
 
-void TESObjectREFR_Events_SendConsciousnessEvent(unsigned char apArg1, Object* apArg2)
+void TESObjectREFR_Events_SendConsciousnessEvent(bool apArg1, Object* apArg2)
 {
     StackObj20 tmp;
     tmp.m0 = (Object3*)apArg2->m0;

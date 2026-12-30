@@ -8108,7 +8108,7 @@ public:
         return *GlobalObject;
     }
 
-    void exec_newclass(VMAbcFile& file, UInt32 v);
+    void exec_newclass(VMAbcFile& file, unsigned long v);
 
 private:
     void ThrowErrorInternal(const Error& e, const TypeInfo& ti);
@@ -8355,7 +8355,7 @@ ASString VMFile::GetInternedString(UPInt strIndex)
 }
 
 // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_VM.cpp:3811
-void VM::exec_newclass(VMAbcFile& file, UInt32 v)
+void VM::exec_newclass(VMAbcFile& file, unsigned long v)
 {
     const Abc::ClassInfo& class_info = file.GetClasses().Get(v);
 

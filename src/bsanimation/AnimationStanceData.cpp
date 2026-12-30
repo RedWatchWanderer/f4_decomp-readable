@@ -116,16 +116,16 @@ struct NiPoint3 {
     float z;
 };
 
-extern "C" void AnimationStanceDataUtils_ConvertTransformData_NiPoint3(void* self, NiPoint3* out)
+extern "C" void AnimationStanceDataUtils_ConvertTransformData_NiPoint3(void* self, NiPoint3& out)
 {
     uint8_t buffer[0x20];
     AnimationStanceDataUtils_ConvertTransformData_AnimationBoneTransform(self, buffer);
     float x = *reinterpret_cast<float*>(buffer + 0x10);
     float y = *reinterpret_cast<float*>(buffer + 0x14);
     float z = *reinterpret_cast<float*>(buffer + 0x18);
-    out->x = x;
-    out->y = y;
-    out->z = z;
+    out.x = x;
+    out.y = y;
+    out.z = z;
 }
 }   // namespace ns_AnimationStanceDataUtils_ConvertTransformData_NiPoint3
 

@@ -256,6 +256,7 @@ void hkpRackAndPinionConstraintData_getConstraintInfo(hkpRackAndPinionConstraint
 
 // @f4 0x141f77050
 namespace ns_hkpRackAndPinionConstraintData_getRuntimeInfo {
+class hkpRackAndPinionConstraintData;
 struct RuntimeInfo;
 
 struct RuntimeInfo
@@ -265,7 +266,7 @@ struct RuntimeInfo
 };
 
 
-void hkpRackAndPinionConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpRackAndPinionConstraintData_getRuntimeInfo(const hkpRackAndPinionConstraintData* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
     apArg3->m_numSolverResults = 1;
     apArg3->m_sizeOfExternalRuntime = 0x14;

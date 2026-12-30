@@ -168,7 +168,7 @@ struct hclPlaneShape
     __m128 unknown020;
 };
 
-void hclPlaneShape_getClosestPointVirtual(hclPlaneShape* object, const __m128* point, void* contextA, void* contextB, float* projected, float* normal, float* distance)
+void hclPlaneShape_getClosestPointVirtual(const hclPlaneShape* object, const __m128* point, void* contextA, void* contextB, float* projected, float* normal, float* distance)
 {
     __m128 product = _mm_mul_ps(*point, object->unknown020);
     __m128 unpacked = _mm_unpackhi_ps(product, object->unknown020);

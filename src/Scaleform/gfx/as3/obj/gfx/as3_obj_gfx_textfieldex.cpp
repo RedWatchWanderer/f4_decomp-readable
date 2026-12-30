@@ -13678,7 +13678,7 @@ struct Object
 
 struct GamePadAnalogEvent
 {
-    void AS3Constructor(int argc, Object* argv);
+    void AS3Constructor(unsigned int argc, Object* argv);
     uint8_t pad0[0x60];
     int m60; // +0x60
     int m64; // +0x64
@@ -13691,7 +13691,7 @@ void* Scaleform_GFx_AS3_Value_Convert2UInt32(void*, void*, void*);
 void* Scaleform_GFx_AS3_Instances_fl_events_Event_AS3Constructor(void*, int, void*);
 
 // src: PC_PDB_2019 0x142412470
-void GamePadAnalogEvent::AS3Constructor(int argc, Object* argv)
+void GamePadAnalogEvent::AS3Constructor(unsigned int argc, Object* argv)
 {
     int tmp;
     int tmp2;
@@ -15494,10 +15494,10 @@ struct SystemEx
 {
     uint8_t unknown000[0x28];
     A* unknown028;
-    void actionVerboseSet(uint32_t index, uint8_t value);
+    void actionVerboseSet(uint32_t index, bool value);
 };
 
-void SystemEx::actionVerboseSet(uint32_t index, uint8_t value)
+void SystemEx::actionVerboseSet(uint32_t index, bool value)
 {
     unknown028->unknown080->unknown2d0->unknown010->unknown220(value);
     unknown028->unknown080->unknown020->unknown00c = value;
@@ -15792,7 +15792,7 @@ struct Object5
 };
 
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_alwaysEnableArrowKeysSet(FocusManager* apArg1, void* apArg2, unsigned char apArg3)
+void Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_alwaysEnableArrowKeysSet(FocusManager* apArg1, void* apArg2, bool apArg3)
 {
     if (apArg1->m28->m80->m3c0 != 0)
     {
@@ -16117,7 +16117,7 @@ struct Record
     unsigned value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_codeSet(Record* self, void*, unsigned value)
+void Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_codeSet(Record* self, void*, unsigned long value)
 {
     self->value = value;
 }
@@ -16145,7 +16145,7 @@ struct Record
     unsigned value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_controllerIdxSet(Record* self, void*, unsigned value)
+void Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_controllerIdxSet(Record* self, void*, unsigned long value)
 {
     self->value = value;
 }
@@ -17173,7 +17173,7 @@ struct Arg1
 	unsigned int u0;
 };
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerFocusGroup(FocusManager* apThis, Arg1* apArg1, unsigned int auiArg2)
+void Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerFocusGroup(FocusManager* apThis, Arg1* apArg1, unsigned long auiArg2)
 {
 	Type2_80* p802 = apThis->pTraits->p80;
 	if (p802->u3c0)
@@ -18841,7 +18841,7 @@ struct Object5
 };
 
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_Extensions_noInvisibleAdvanceSet(Extensions* apArg1, void* apArg2, unsigned char apArg3)
+void Scaleform_GFx_AS3_Classes_fl_gfx_Extensions_noInvisibleAdvanceSet(Extensions* apArg1, void* apArg2, bool apArg3)
 {
     if (apArg1->pTraits->pVM->m3c0 != 0)
     {
@@ -19252,10 +19252,10 @@ struct SystemEx
 {
     char pad[0x28];
     Traits* pTraits;
-    void printObjectsReport(uint32_t unused, bool flag, uint32_t value, void*** ptr);
+    void printObjectsReport(uint32_t unused, bool flag, unsigned long value, void*** ptr);
 };
 
-void SystemEx::printObjectsReport(uint32_t unused, bool flag, uint32_t value, void*** ptr)
+void SystemEx::printObjectsReport(uint32_t unused, bool flag, unsigned long value, void*** ptr)
 {
     Target* target = pTraits->next->next->target;
     if (flag)
@@ -19386,7 +19386,7 @@ extern "C" ErrorOut* Scaleform_GFx_AS3_VM_Error_ctor(ErrorOut* out, uint32_t cod
 extern "C" void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* owner, ErrorOut* err);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted* object);
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setBidirectionalTextEnabled(TextFieldEx* self, void* result, TextField* textField, uint8_t en)
+void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setBidirectionalTextEnabled(TextFieldEx* self, void* result, TextField* textField, bool en)
 {
     if (textField == 0) {
         void* owner = self->field28->field80;
@@ -19421,7 +19421,7 @@ struct FocusManager
 {
 	char pad00[0x28];
 	Traits* p28;
-    void setControllerFocusGroup(Arg1* apArg1, unsigned int auiArg2, unsigned int auiArg3);
+    void setControllerFocusGroup(Arg1* apArg1, unsigned long auiArg2, unsigned long auiArg3);
 };
 
 struct Traits
@@ -19512,7 +19512,7 @@ struct Arg1
 	unsigned char u0;
 };
 
-void FocusManager::setControllerFocusGroup(Arg1* apArg1, unsigned int auiArg2, unsigned int auiArg3)
+void FocusManager::setControllerFocusGroup(Arg1* apArg1, unsigned long auiArg2, unsigned long auiArg3)
 {
 	Type2_80* p802 = p28->p80;
 	if (p802->u3c0)
@@ -19538,13 +19538,13 @@ struct Extensions {
     int EDGEAA_ON;
     int EDGEAA_OFF;
     int EDGEAA_DISABLE;
-    void setEdgeAAMode(void* unused, DisplayObject* src, int id);
+    void setEdgeAAMode(void* unused, DisplayObject* src, unsigned long id);
 };
 
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(void* handle);
 void Scaleform_Render_TreeNode_SetEdgeAAMode(void* object, int offset);
 
-void Extensions::setEdgeAAMode(void* unused, DisplayObject* src, int id)
+void Extensions::setEdgeAAMode(void* unused, DisplayObject* src, unsigned long id)
 {
     int offset = 0;
     if (id == EDGEAA_DISABLE)
@@ -20054,7 +20054,7 @@ void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* ctx, Handle* h);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* obj);
 void Scaleform_GFx_Text_EditorKit_InvalidateSelectionColors(Target* t, void* a, TextField* b, int value);
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setInactiveSelectionBkgColor(TextFieldEx* self, void* a, TextField* other, int value)
+void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setInactiveSelectionBkgColor(TextFieldEx* self, void* a, TextField* other, unsigned long value)
 {
 	if (!other) {
 		Ctx* ctx = self->pTraits->ctx;
@@ -20182,7 +20182,7 @@ struct Extensions
 {
     uint8_t pad0[0x28];
     Traits* pTraits; // +0x28
-    void setMouseCursorType(void* apArg2, void* apArg3, int apArg4);
+    void setMouseCursorType(void* apArg2, void* apArg3, unsigned long apArg4);
 };
 
 struct Traits
@@ -20199,7 +20199,7 @@ struct Object3
 
 void Scaleform_GFx_AS3_MovieRoot_SetMouseCursorType(void*, void*, int);
 
-void Extensions::setMouseCursorType(void* apArg2, void* apArg3, int apArg4)
+void Extensions::setMouseCursorType(void* apArg2, void* apArg3, unsigned long apArg4)
 {
     Scaleform_GFx_AS3_MovieRoot_SetMouseCursorType(pTraits->m80->m2d0, apArg3, apArg4);
 }
@@ -20400,14 +20400,14 @@ struct Traits {
 struct TextFieldEx {
     char pad[0x28];
     Traits* services;
-    void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setSelectionBkgColor(void* result, TextField* textField, uint32_t selColor);
+    void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setSelectionBkgColor(void* result, TextField* textField, unsigned long selColor);
 };
 
 Temp* Scaleform_GFx_AS3_VM_Error_ctor(Temp* out, int id, void* arg);
 void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* arg, Temp* text);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Shared* shared);
 
-void TextFieldEx::Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setSelectionBkgColor(void* result, TextField* textField, uint32_t selColor)
+void TextFieldEx::Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setSelectionBkgColor(void* result, TextField* textField, unsigned long selColor)
 {
     if (!textField) {
         LocalVM* vm = services->vm;
@@ -20489,7 +20489,7 @@ void Scaleform_GFx_AS3_VM_ThrowArgumentError(Service* service, void* result);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefObj* obj);
 void Scaleform_GFx_Text_EditorKit_InvalidateSelectionColors(Target* target, void* arg2, TextField* arg3, uint32_t value);
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setSelectionTextColor(TextFieldEx* context, void* arg2, TextField* textField, uint32_t value)
+void Scaleform_GFx_AS3_Classes_fl_gfx_TextFieldEx_setSelectionTextColor(TextFieldEx* context, void* arg2, TextField* textField, unsigned long value)
 {
     if (textField == 0)
     {

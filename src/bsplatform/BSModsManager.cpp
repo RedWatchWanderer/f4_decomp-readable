@@ -13326,7 +13326,7 @@ struct UgcBrowseSelfInfo
 };
 
 void bnet_detail_UgcFilterInfo_ctor(UgcBrowseSelfInfo* self) throw();
-UgcBrowseSelfInfo* bnet_UgcBrowseSelfInfo_ctor(UgcBrowseSelfInfo* self, uint32_t a, uint32_t b, uint32_t c, uint32_t d)
+UgcBrowseSelfInfo* bnet_UgcBrowseSelfInfo_ctor(UgcBrowseSelfInfo* self, uint32_t a, uint32_t b, int c, int d)
 {
     bnet_detail_UgcFilterInfo_ctor(self);
     self->m_sort = a;

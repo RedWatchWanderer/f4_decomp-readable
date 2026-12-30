@@ -353,7 +353,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned int NiBlendAccumTransformInterpolator_ctor_bool(unsigned __int64, unsigned int, float, unsigned int);
 unsigned int NiBlendTransformInterpolator_ctor_bool(unsigned __int64, unsigned int, float, unsigned int);
 
-unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, unsigned char auiArg2, unsigned char auiArg3, float afArg4, unsigned char auiArg5)
+unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, bool auiArg2, bool auiArg3, float afArg4, unsigned char auiArg5)
 {
 	if ((unsigned char)auiArg3)
 	{
@@ -412,10 +412,10 @@ public:
 class NiTransformController
 {
 public:
-    bool InterpTargetIsCorrectType(const NiObjectNET* target) const;
+    bool InterpTargetIsCorrectType(NiObjectNET* target) const;
 };
 
-bool NiTransformController::InterpTargetIsCorrectType(const NiObjectNET* target) const
+bool NiTransformController::InterpTargetIsCorrectType(NiObjectNET* target) const
 {
     if (target)
     {

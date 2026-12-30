@@ -34,7 +34,7 @@ struct CombatState
         const size_t historyOffset = 0x98;
         return *reinterpret_cast<PointHistory*>(reinterpret_cast<char*>(this) + historyOffset);
     }
-    bool IsLocationUnreachable(const BGSWorldLocation* position, float radius);
+    bool IsLocationUnreachable(const BGSWorldLocation& position, float radius);
 };
 
 extern float AITimer_fTimer;
@@ -50,7 +50,7 @@ inline void PointHistory::RemoveUnordered(uint32_t index)
     --count;
 }
 
-bool CombatState::IsLocationUnreachable(const BGSWorldLocation* position, float radius)
+bool CombatState::IsLocationUnreachable(const BGSWorldLocation& position, float radius)
 {
     if (radius == -1.0f)
         radius = 16384.0f;
@@ -65,7 +65,7 @@ bool CombatState::IsLocationUnreachable(const BGSWorldLocation* position, float 
             History().RemoveUnordered(index);
             --index;
         }
-        else if (!(BGSWorldLocation_GetDistanceSquared(&point.position, position) >= radius))
+        else if (!(BGSWorldLocation_GetDistanceSquared(&point.position, &position) >= radius))
             return true;
     }
     return false;

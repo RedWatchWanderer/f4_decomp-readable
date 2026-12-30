@@ -363,7 +363,7 @@ struct NodeObjectArray : BSTArrayHeapAllocator, BSTArrayBase
 // Scene node of a tree, with its branch and leaf objects.
 struct BSTreeNode
 {
-    void SaveBinary(NiStream* stream);
+    void SaveBinary(NiStream& stream);
 
     uint8_t pad000[0x1f0];
     NodeObjectArray branches;  // 0x1f0
@@ -373,21 +373,21 @@ struct BSTreeNode
 void BSLeafAnimNode_SaveBinary(BSTreeNode* node, NiStream* stream);
 
 // Saves the base node, then the count and links of the branch objects and of the leaf objects.
-void BSTreeNode::SaveBinary(NiStream* stream)
+void BSTreeNode::SaveBinary(NiStream& stream)
 {
-    BSLeafAnimNode_SaveBinary(this, stream);
+    BSLeafAnimNode_SaveBinary(this, &stream);
 
     uint32_t count = branches.size;
-    NiBinaryStream* writer = stream->writer;
+    NiBinaryStream* writer = stream.writer;
     writer->m_uiAbsoluteCurrentPos += writer->Write(&count, 4);
     for (uint32_t i = 0; i < branches.size; ++i)
-        stream->SaveLinkID(branches[i]);
+        stream.SaveLinkID(branches[i]);
 
     count = leaves.size;
-    writer = stream->writer;
+    writer = stream.writer;
     writer->m_uiAbsoluteCurrentPos += writer->Write(&count, 4);
     for (uint32_t i = 0; i < leaves.size; ++i)
-        stream->SaveLinkID(leaves[i]);
+        stream.SaveLinkID(leaves[i]);
 }
 }   // namespace ns_BSTreeNode_SaveBinary
 
@@ -722,11 +722,12 @@ void BSTreeNode::ProcessClone(NiCloningProcess& kCloning)
 
 // @f4 0x1427d4710
 namespace ns_BSTreeNode_FindBones {
+class NiAVObject;
 struct BSTreeNode {
     char pad00[0x1f0];
     char first[0x18];   // 1F0
     char second[1];     // 208
-    void* FindBones(void* target);
+    void* FindBones(NiAVObject* target);
 };
 struct Pair {
     void* first;
@@ -735,7 +736,7 @@ struct Pair {
 void* BSVisit_TraverseScenegraphAVObjects_DoFindBones(void* target, Pair* pair);
 
 // Calls BSVisit_TraverseScenegraphAVObjects_DoFindBones for the target with the object's two members at +0x1f0 and +0x208.
-void* BSTreeNode::FindBones(void* target)
+void* BSTreeNode::FindBones(NiAVObject* target)
 {
     Pair pair;
     pair.first = first;

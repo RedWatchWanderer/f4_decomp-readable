@@ -16009,7 +16009,7 @@ struct DisplayObject
     virtual void unk178(double value) = 0;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_InitInstance(TextField* node, uint8_t flag)
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_InitInstance(TextField* node, bool flag)
 {
     if (flag != 0)
         return;
@@ -17112,7 +17112,7 @@ struct TextField
 {
     uint8_t pad0[0x60];
     Object2* m60; // +0x60
-    void* alwaysShowSelectionSet(void* apArg2, unsigned char apArg3);
+    void* alwaysShowSelectionSet(void* apArg2, bool apArg3);
 };
 
 struct Object2
@@ -17122,7 +17122,7 @@ struct Object2
 };
 
 
-void* TextField::alwaysShowSelectionSet(void* apArg2, unsigned char apArg3)
+void* TextField::alwaysShowSelectionSet(void* apArg2, bool apArg3)
 {
     if (apArg3 != 0)
     {

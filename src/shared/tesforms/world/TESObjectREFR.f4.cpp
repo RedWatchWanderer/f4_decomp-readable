@@ -397,7 +397,7 @@ struct ScopeLock
     BSReadWriteLock* ptr;
 };
 
-bool TESObjectREFR_GetEditorLocation(TESObjectREFR* self, NiPoint3* outA, NiPoint3* outB, Object** outHandle, Object* fallback)
+bool TESObjectREFR_GetEditorLocation(TESObjectREFR* self, NiPoint3& outA, NiPoint3& outB, Object** outHandle, Object* fallback)
 {
     Object* found = ExtraDataList_GetStartingWorldOrCell(self->spExtraList);
     *outHandle = found;
@@ -443,21 +443,21 @@ LocalFound:
 
     if (record != 0)
     {
-        outA->x = record->unk18;
-        outA->y = record->unk1c;
-        outA->z = record->unk20;
-        outB->x = record->unk24;
-        outB->y = record->unk28;
-        outB->z = record->unk2c;
+        outA.x = record->unk18;
+        outA.y = record->unk1c;
+        outA.z = record->unk20;
+        outB.x = record->unk24;
+        outB.y = record->unk28;
+        outB.z = record->unk2c;
     }
     else
     {
-        outA->x = self->data_Location_x;
-        outA->y = self->data_Location_y;
-        outA->z = self->data_Location_z;
-        outB->x = self->data_Angle_x;
-        outB->y = self->data_Angle_y;
-        outB->z = self->data_Angle_z;
+        outA.x = self->data_Location_x;
+        outA.y = self->data_Location_y;
+        outA.z = self->data_Location_z;
+        outB.x = self->data_Angle_x;
+        outB.y = self->data_Angle_y;
+        outB.z = self->data_Angle_z;
     }
 
     return true;
@@ -1488,6 +1488,7 @@ const BGSLocalizedString& TESObjectREFR::GetMapNameForLocation() const
 
 // @f4 0x1403f6c70
 namespace ns_TESObjectREFR_GetActorBone {
+class NiAVObject;
 // src: Bethesda's BSFixedString (constructor and destructor are imports)
 class BSFixedString
 {
@@ -1501,11 +1502,11 @@ void* BSUtilities_GetObjectByName(void* node, const BSFixedString& name, bool a,
 
 struct TESObjectREFR
 {
-    void* TESObjectREFR_GetActorBone(void* node, const char* name);
+    void* TESObjectREFR_GetActorBone(NiAVObject* node, const char* name);
 };
 
 // Looks the name up under the node.
-void* TESObjectREFR::TESObjectREFR_GetActorBone(void* node, const char* name)
+void* TESObjectREFR::TESObjectREFR_GetActorBone(NiAVObject* node, const char* name)
 {
     return BSUtilities_GetObjectByName(node, BSFixedString(name), true, true);
 }
@@ -11645,10 +11646,10 @@ public:
     char pad[0x100 - 8];
     Registry* spExtraList;             // 0x100
 
-    uint8_t TESObjectREFR_SetBoneCulled(void* id, uint8_t flag);
+    uint8_t TESObjectREFR_SetBoneCulled(void* id, bool flag);
 };
 
-uint8_t TESObjectREFR::TESObjectREFR_SetBoneCulled(void* id, uint8_t flag)
+uint8_t TESObjectREFR::TESObjectREFR_SetBoneCulled(void* id, bool flag)
 {
     BSFixedString_dtor_ name;
     BSFixedString_ctor(&name);

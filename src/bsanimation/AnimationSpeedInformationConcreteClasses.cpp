@@ -560,17 +560,17 @@ struct CollectionAnimationSpeedContour {
     SpeedContourArray contours;
     uint8_t option;
 
-    void LoadBinaryImpl(NiBinaryStream* stream, uint32_t version);
+    void LoadBinaryImpl(NiBinaryStream& stream, uint32_t version);
 };
 
 void SaveLoadBinaryHelpers_LoadContourArray(NiBinaryStream* stream, uint32_t version,
                    SpeedContourArray* contours);
 
-void CollectionAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream* stream, uint32_t version)
+void CollectionAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& stream, uint32_t version)
 {
-    SaveLoadBinaryHelpers_LoadContourArray(stream, version, &contours);
+    SaveLoadBinaryHelpers_LoadContourArray(&stream, version, &contours);
     if (version >= 2) {
-        stream->m_uiAbsoluteCurrentPos += stream->Read(&option, sizeof(option));
+        stream.m_uiAbsoluteCurrentPos += stream.Read(&option, sizeof(option));
     }
 }
 }   // namespace ns_CollectionAnimationSpeedContour_LoadBinaryImpl

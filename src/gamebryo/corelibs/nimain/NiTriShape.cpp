@@ -158,6 +158,7 @@ void* NiTriShape_CreateObject()
 
 // @f4 0x141bc9e80
 namespace ns_NiTriShape_ctor_NiColorA_NiPoint2_DataFlags {
+class NiTriShape;
 struct Ptr {
     void* p;
 };
@@ -170,7 +171,7 @@ void MemoryManager_UpdateInitState(void*, void*) throw();
 void* NiTriShapeData_ctor_NiColorA_NiPoint2(void*, uint16_t, Ptr, Ptr, Ptr, Ptr, uint32_t, int32_t, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
-void* NiTriShape_ctor_NiColorA_NiPoint2(void* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, Ptr pkColor, Ptr pkTexture, uint32_t eNBTMethod, uint16_t usTriangles, void* pusTriList)
+void* NiTriShape_ctor_NiColorA_NiPoint2(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, Ptr pkColor, Ptr pkTexture, uint32_t eNBTMethod, uint16_t usTriangles, void* pusTriList)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -190,6 +191,7 @@ void* NiTriShape_ctor_NiColorA_NiPoint2(void* self, uint16_t usVertices, Ptr pkV
 
 // @f4 0x141bca000
 namespace ns_NiTriShape_ctor_NiPoint2_DataFlags {
+class NiTriShape;
 struct Ptr {
     void* p;
 };
@@ -202,7 +204,7 @@ void* NiTriShapeData_ctor_NiPoint2_DataFlags(void*, uint16_t, Ptr, Ptr, void*, u
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 void MemoryManager_UpdateInitState(void*, void*) throw();
 
-void* NiTriShape_ctor_NiPoint2_DataFlags(void* self, uint16_t count, Ptr a, Ptr b, void* c, uint32_t d, uint16_t e, void* f)
+void* NiTriShape_ctor_NiPoint2_DataFlags(NiTriShape* self, uint16_t count, Ptr a, Ptr b, void* c, uint32_t d, uint16_t e, void* f)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -221,6 +223,7 @@ void* NiTriShape_ctor_NiPoint2_DataFlags(void* self, uint16_t count, Ptr a, Ptr 
 
 // @f4 0x141bca0c0
 namespace ns_NiTriShape_ctor_ushort_NiPoint2 {
+class NiTriShape;
 struct Ptr {
     void* p;
 };
@@ -233,7 +236,7 @@ void MemoryManager_UpdateInitState(void*, void*) throw();
 void* NiTriShapeData_ctor_ushort_NiPoint2(void*, uint16_t, Ptr, Ptr, uint32_t, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
-void* NiTriShape_ctor_ushort_NiPoint2(void* self, uint16_t usVertices, Ptr pkVertex, Ptr pkTexture, uint16_t usTriangles, void* pusTriList)
+void* NiTriShape_ctor_ushort_NiPoint2(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkTexture, uint16_t usTriangles, void* pusTriList)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -252,6 +255,7 @@ void* NiTriShape_ctor_ushort_NiPoint2(void* self, uint16_t usVertices, Ptr pkVer
 
 // @f4 0x141bca170
 namespace ns_NiTriShape_ctor_NiColorA_DataFlags {
+class NiTriShape;
 struct Ptr {
     void* p;
 };
@@ -264,7 +268,7 @@ void MemoryManager_UpdateInitState(void*, void*) throw();
 void* NiTriShapeData_ctor_NiColorA_DataFlags(void*, uint16_t, Ptr, Ptr, void*, uint32_t, int, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
-void* NiTriShape_ctor_NiColorA_DataFlags(void* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, void* pkColor, uint32_t eNBTMethod, uint16_t usTriangles, void* pusTriList)
+void* NiTriShape_ctor_NiColorA_DataFlags(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, void* pkColor, uint32_t eNBTMethod, uint16_t usTriangles, void* pusTriList)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -283,6 +287,7 @@ void* NiTriShape_ctor_NiColorA_DataFlags(void* self, uint16_t usVertices, Ptr pk
 
 // @f4 0x141bca230
 namespace ns_NiTriShape_ctor_ushort_NiColorA {
+class NiTriShape;
 struct Ptr {
     void* p;
 };
@@ -295,7 +300,7 @@ void MemoryManager_UpdateInitState(void*, void*) throw();
 void* NiTriShapeData_ctor_ushort_NiColorA(void*, uint16_t, Ptr, Ptr, uint32_t, void*);
 void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
 
-void* NiTriShape_ctor_ushort_NiColorA(void* self, uint16_t usVertices, Ptr pkVertex, Ptr pkColor, uint16_t usTriangles, void* pusTriList)
+void* NiTriShape_ctor_ushort_NiColorA(NiTriShape* self, uint16_t usVertices, Ptr pkVertex, Ptr pkColor, uint16_t usTriangles, void* pusTriList)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {

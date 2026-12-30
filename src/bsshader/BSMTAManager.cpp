@@ -15,7 +15,7 @@ namespace ns_BSMTAManager_SetEnabled {
 
 extern "C" { extern unsigned char BSMTAManager_Enabled; }
 
-void BSMTAManager_SetEnabled(char v)
+void BSMTAManager_SetEnabled(bool v)
 {
     BSMTAManager_Enabled = v;
 }
@@ -478,9 +478,9 @@ struct BSGeometry {
 };
 
 // True when the inner object (+0x140) has more than one entry.
-bool BSMTAManager_HasSharedSkinInstance(BSGeometry* object)
+bool BSMTAManager_HasSharedSkinInstance(const BSGeometry& object)
 {
-    Instance* inner = object->spSkinInstance;
+    Instance* inner = object.spSkinInstance;
     if (inner && inner->m_uiRefCount > 1) {
         return true;
     }

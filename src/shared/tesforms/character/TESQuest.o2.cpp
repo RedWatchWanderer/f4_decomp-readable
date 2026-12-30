@@ -152,10 +152,10 @@ struct BGSLocationReferenceIDArray {
 };
 
 // Copy assignment: copies the first member and assigns the counted pointer.
-BGSLocationReferenceIDArray* BGSLocationReferenceIDArray_ctor(BGSLocationReferenceIDArray* self, const BGSLocationReferenceIDArray* rhs)
+BGSLocationReferenceIDArray* BGSLocationReferenceIDArray_ctor(BGSLocationReferenceIDArray* self, const BGSLocationReferenceIDArray& rhs)
 {
-    self->pLocation = rhs->pLocation;
-    BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB(&self->unk08, &rhs->unk08);
+    self->pLocation = rhs.pLocation;
+    BSTArray_unsigned_int_BSTArrayHeapAllocator_ctor_BGSCombinedCellGeometryDB(&self->unk08, &rhs.unk08);
     return self;
 }
 }   // namespace ns_BGSLocationReferenceIDArray_ctor_TESQuest
@@ -293,6 +293,9 @@ void* FindRefConditionalStateData_ctor(FindRefConditionalStateData* self)
 
 // @f4 0x1405ee2e0
 namespace ns_FindUnloadedUniqueNPCRefsForAliasVisitor_ctor {
+class BGSLocation;
+class BGSRefAlias;
+class TESQuest;
 uint8_t* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50And58And60(uint8_t* fields) throw();
 
 struct RefHolder
@@ -331,7 +334,7 @@ struct FindUnloadedUniqueNPCRefsForAliasVisitor
     uint8_t fields[0x40];           // 0x28
 };
 
-FindUnloadedUniqueNPCRefsForAliasVisitor* FindUnloadedUniqueNPCRefsForAliasVisitor_ctor(FindUnloadedUniqueNPCRefsForAliasVisitor* self, void* a, void* b, void* c, void* d)
+FindUnloadedUniqueNPCRefsForAliasVisitor* FindUnloadedUniqueNPCRefsForAliasVisitor_ctor(FindUnloadedUniqueNPCRefsForAliasVisitor* self, void* a, BGSRefAlias* b, BGSLocation* c, void* d)
 {
     TESObjectREFR** h = &self->held;
     self->a = a;
@@ -6386,7 +6389,7 @@ struct TESQuest
     uint16_t cFormEditorID_sLen;
 };
 
-uint64_t TESQuest_GetFormEditorIDLength(TESQuest* object)
+uint64_t TESQuest_GetFormEditorIDLength(const TESQuest* object)
 {
     uint16_t character = object->cFormEditorID_sLen;
     if (character == 0xffff)
@@ -7955,10 +7958,10 @@ struct BGSRefAlias {
     uint64_t FillData_iData2;
     uint64_t FillData_iData3;
     TESCondition* pConditions;
-    void* QAliasConditions();
+    TESCondition* QAliasConditions();
 };
 
-void* BGSRefAlias::QAliasConditions() {
+TESCondition* BGSRefAlias::QAliasConditions() {
     return pConditions;
 }
 }   // namespace ns_BGSRefAlias_QAliasConditions
@@ -8153,10 +8156,10 @@ struct BGSLocAlias {
     uint64_t pForcedFromAliasFilter;
     uint64_t pExternalQuest;
     TESCondition* pConditions;
-    void* QConditions();
+    TESCondition* QConditions();
 };
 
-void* BGSLocAlias::QConditions() {
+TESCondition* BGSLocAlias::QConditions() {
     return pConditions;
 }
 }   // namespace ns_BGSLocAlias_QConditions
@@ -8265,7 +8268,7 @@ struct BGSRefAlias
     uint32_t unk30;
 };
 
-extern "C" int32_t BGSRefAlias_QCreateAtAlias(BGSRefAlias* self)
+extern "C" int32_t BGSRefAlias_QCreateAtAlias(const BGSRefAlias* self)
 {
     if (self->eFillType == 4)
     {
@@ -10198,12 +10201,12 @@ struct CheckRefAgainstConditionsFunc
 	unsigned char bAllowReserved;
 	unsigned char bAllowDestroyed;
 	unsigned char bContinued;
-    void SetEvalData(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned char auiArg4, unsigned char auiArg5, unsigned char auiArg6);
+    void SetEvalData(unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3, bool auiArg4, bool auiArg5, bool auiArg6);
 };
 
 void ConditionCheckParams_InitFromForm(void*, unsigned __int64);
 
-void CheckRefAgainstConditionsFunc::SetEvalData(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned char auiArg4, unsigned char auiArg5, unsigned char auiArg6)
+void CheckRefAgainstConditionsFunc::SetEvalData(unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3, bool auiArg4, bool auiArg5, bool auiArg6)
 {
 	pConditions = auiArg1;
 	bAllowDead = (unsigned char)auiArg3;
@@ -10396,10 +10399,10 @@ class TESQuest;
 struct BGSQuestObjective {
     uint64_t strDisplayText;
     void* pOwnerQuest;
-    void SetOwner(void* value);
+    void SetOwner(TESQuest* value);
 };
 
-void BGSQuestObjective::SetOwner(void* value) {
+void BGSQuestObjective::SetOwner(TESQuest* value) {
     pOwnerQuest = value;
 }
 }   // namespace ns_BGSQuestObjective_SetOwner

@@ -30,16 +30,16 @@ struct NiTriBasedGeomData {
     char unknown000[0x70];
     uint16_t m_usTriangles;
 
-    void NiTriBasedGeomData_LoadBinary(NiStream* file);
+    void NiTriBasedGeomData_LoadBinary(NiStream& file);
 };
 
 void NiGeometryData_LoadBinary(NiTriBasedGeomData* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiTriBasedGeomData::NiTriBasedGeomData_LoadBinary(NiStream* file)
+void NiTriBasedGeomData::NiTriBasedGeomData_LoadBinary(NiStream& file)
 {
-    NiGeometryData_LoadBinary(this, file);
-    NiBinaryStream* s = file->m_pkIstr;
+    NiGeometryData_LoadBinary(this, &file);
+    NiBinaryStream* s = file.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_usTriangles, 2);
 }
 }   // namespace ns_NiTriBasedGeomData_LoadBinary
@@ -87,16 +87,16 @@ struct NiTriBasedGeomData {
     char unknown000[0x70];
     uint16_t m_usTriangles;
 
-    void NiTriBasedGeomData_SaveBinary(NiStream* file);
+    void NiTriBasedGeomData_SaveBinary(NiStream& file);
 };
 
 void NiGeometryData_SaveBinary(NiTriBasedGeomData* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiTriBasedGeomData::NiTriBasedGeomData_SaveBinary(NiStream* file)
+void NiTriBasedGeomData::NiTriBasedGeomData_SaveBinary(NiStream& file)
 {
-    NiGeometryData_SaveBinary(this, file);
-    NiBinaryStream* s = file->m_pkOstr;
+    NiGeometryData_SaveBinary(this, &file);
+    NiBinaryStream* s = file.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_usTriangles, 2);
 }
 }   // namespace ns_NiTriBasedGeomData_SaveBinary

@@ -379,7 +379,7 @@ struct hkGeometry
 };
 
 
-int hknpDefaultExternMeshShapeGeometry_getNumTriangles(hknpDefaultExternMeshShapeGeometry* apArg1)
+int hknpDefaultExternMeshShapeGeometry_getNumTriangles(const hknpDefaultExternMeshShapeGeometry* apArg1)
 {
     return apArg1->m_geometry->m_triangles_m_size;
 }

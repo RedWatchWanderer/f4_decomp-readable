@@ -139,6 +139,7 @@ void* hkMemoryMeshMaterial_createCompatibleVertexFormat(void* apArg1, Object* ap
 
 // @f4 0x141f59ca0
 namespace ns_hkMemoryMeshMaterial_createCompatibleVertexBuffer {
+class hkMemoryMeshMaterial;
 struct hkMeshVertexBuffer
 {
     unsigned __int64 m_data;
@@ -147,7 +148,7 @@ struct hkMeshVertexBuffer
 };
 
 // src: PC_PDB_2019 0x141f59ca0
-hkMeshVertexBuffer* hkMemoryMeshMaterial_createCompatibleVertexBuffer(void* self, hkMeshVertexBuffer* value)
+hkMeshVertexBuffer* hkMemoryMeshMaterial_createCompatibleVertexBuffer(hkMemoryMeshMaterial* self, hkMeshVertexBuffer* value)
 {
     if (value->m_state != 0)
     {
@@ -254,6 +255,7 @@ void hkMemoryMeshMaterial_addTexture(int64_t *self,uint64_t texture)
 
 // @f4 0x141f59ee0
 namespace ns_hkMemoryMeshMaterial_setTexture {
+class hkMeshTexture;
 struct hkMemoryMeshMaterial;
 struct Object2;
 
@@ -302,7 +304,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkMemoryMeshMaterial_setTexture(hkMemoryMeshMaterial* apArg1, int apArg2, void* apArg3)
+void hkMemoryMeshMaterial_setTexture(hkMemoryMeshMaterial* apArg1, int apArg2, hkMeshTexture* apArg3)
 {
     Object2* value3 = (Object2*)((uint8_t*)apArg1->m18 + (__int64)apArg2 * 8);
     if (apArg3 != 0)
@@ -1248,7 +1250,7 @@ struct hkMemoryMeshMaterial {
     float m_displacementAmount;
 };
 
-float hkMemoryMeshMaterial_getDisplacementAmount(hkMemoryMeshMaterial* p) {
+float hkMemoryMeshMaterial_getDisplacementAmount(const hkMemoryMeshMaterial* p) {
     return p->m_displacementAmount;
 }
 }   // namespace ns_hkMemoryMeshMaterial_getDisplacementAmount

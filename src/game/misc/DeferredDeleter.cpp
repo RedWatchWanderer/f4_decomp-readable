@@ -280,10 +280,11 @@ void DeferredDeleter_Add_BSPointerHandle(void* apArg1)
 
 // @f4 0x140d242f0
 namespace ns_DeferredDeleter_Add_TESBoundObject {
+class TESBoundObject;
 extern void* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
 void DDQueueCollection_Add_TESBoundObject(void*, void*);
 
-void DeferredDeleter_Add_TESBoundObject(void* apArg1)
+void DeferredDeleter_Add_TESBoundObject(TESBoundObject* apArg1)
 {
     DDQueueCollection_Add_TESBoundObject(BSTSingletonSDMBase_pinstanceS_DDQueueCollection, apArg1);
 }
@@ -555,7 +556,7 @@ namespace ns_DeferredDeleter_EnableDeferredDeleter {
 extern char* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void DeferredDeleter_EnableDeferredDeleter(uint8_t abFlagSet)
+void DeferredDeleter_EnableDeferredDeleter(bool abFlagSet)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
     *((value1 + 0x88)) = abFlagSet;

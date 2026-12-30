@@ -4,6 +4,7 @@
 #include <cmath>
 #include <math.h>
 
+class NiPoint3;
 // @f4 0x141bd07f0
 // src: RTTI (.?AVNiBSPNode@@); compared fields from this function
 class NiBSPNode {
@@ -123,13 +124,13 @@ struct NiPlane
     float m_fConstant;
 
     // NiPlane::WhichSide  // src: PDB 1.10.155
-    __int64 WhichSide(const NiPoint3* point);
+    __int64 WhichSide(const NiPoint3& point);
 };
 
-__int64 NiPlane::WhichSide(const NiPoint3* point)
+__int64 NiPlane::WhichSide(const NiPoint3& point)
 {
-    float side = (point->y * m_kNormal.y + point->x * m_kNormal.x)
-               + point->z * m_kNormal.z - m_fConstant;
+    float side = (point.y * m_kNormal.y + point.x * m_kNormal.x)
+               + point.z * m_kNormal.z - m_fConstant;
     if (side < 0.0f)
         return 2;
     return side > 0.0f;

@@ -599,18 +599,18 @@ struct BipedAnim
     unsigned char pad[4];
     NiNode* pRoot;  // src: PDB 1.10.155
 
-    void InitRoot(const Actor* apRefr, NiAVObject* apRoot);  // src: PDB 1.10.155
+    void InitRoot(const Actor* apRefr, NiAVObject& apRoot);  // src: PDB 1.10.155
 };
 
 // src: PDB 1.10.155
-void BipedAnim::InitRoot(const Actor* apRefr, NiAVObject* apRoot)
+void BipedAnim::InitRoot(const Actor* apRefr, NiAVObject& apRoot)
 {
     const Actor* actor = (apRefr->cFormType == 65) ? apRefr : nullptr;
     if (actor == nullptr)
         return;
 
     LIMB_ENUM limb = LIMB_BODY;
-    NiAVObject* bodyPart = ActorUtils_GetBodyPart3D_Actor_NiAVObject(actor, apRoot, &limb, false);
+    NiAVObject* bodyPart = ActorUtils_GetBodyPart3D_Actor_NiAVObject(actor, &apRoot, &limb, false);
     if (bodyPart == nullptr)
         return;
 
@@ -761,13 +761,13 @@ class BipedAnim
 {
 public:
     void BipedAnim_RemovePart_BIPOBJECT(void* entry, bool flag);
-    void BipedAnim_RemovePart_TESModel(void* key, bool flag);
+    void BipedAnim_RemovePart_TESModel(TESModel* key, bool flag);
 
     char pad00[0x10];
     BIPOBJECT entries[0x2c];  // 0x10
 };
 
-void BipedAnim::BipedAnim_RemovePart_TESModel(void* target, bool flag)
+void BipedAnim::BipedAnim_RemovePart_TESModel(TESModel* target, bool flag)
 {
     if (!bSkipRemovePart && target)
     {
@@ -925,12 +925,13 @@ uint8_t BipedAnim::GetGearedUpWeaponCount()
 
 // @f4 0x1401c0ce0
 namespace ns_BipedAnim_RemoveBipedAmmo {
+class BipedAnim;
 extern "C" {
     extern uint8_t bSkipRemovePart;
     extern void BipedAnim_RemovePart_BIPOBJECT(void* rcx, void* rdx, uint8_t r8);
 }
 
-extern "C" void BipedAnim_RemoveBipedAmmo(void* rcx)
+extern "C" void BipedAnim_RemoveBipedAmmo(BipedAnim* rcx)
 {
     if (bSkipRemovePart == 0)
     {
@@ -1255,11 +1256,11 @@ struct BipedAnim {
     char pad00[0x10];
     BIPOBJECT slots[1];  // 10
 
-    bool BipedAnim_SetBipObjectGraphVar_int(int32_t index, void* argument, uint32_t flags);
+    bool BipedAnim_SetBipObjectGraphVar_int(int32_t index, void* argument, int flags);
 };
 
 // Forward to slot `index`'s target, or false when it has none.
-bool BipedAnim::BipedAnim_SetBipObjectGraphVar_int(int32_t index, void* argument, uint32_t flags)
+bool BipedAnim::BipedAnim_SetBipObjectGraphVar_int(int32_t index, void* argument, int flags)
 {
     BIPOBJECT* slot = &slots[index];
     if (slot != NULL && slot->spObjectGraphManager != NULL)
@@ -2120,9 +2121,10 @@ uint32_t BipedAnim_GetSkinModelFlags(NiAVObject* object)
 
 // @f4 0x1401c2670
 namespace ns_BipedAnim_FindSkinnedNode {
+class NiAVObject;
 void BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(void* apThis, bool** appResult);
 
-bool BipedAnim_FindSkinnedNode(void* apThis)
+bool BipedAnim_FindSkinnedNode(NiAVObject* apThis)
 {
 	bool bResult = false;
 	bool* pResult = &bResult;
@@ -2144,6 +2146,7 @@ uint64_t BipedAnim_FindParentExtra(void* object)
 
 // @f4 0x1401c2dd0
 namespace ns_BipedAnim_GetBipedObject {
+class TESObjectREFR;
 struct Block64 {  // src: reasoned
     uint64_t u0, u1, u2, u3, u4, u5, u6, u7;
 };
@@ -2185,7 +2188,7 @@ extern int32_t weaponToBipedObject[];
 
 int32_t TESObjectREFR_GetShieldObject(void* ctx, const TESNPC* npc, BGSEquipIndex flag);
 
-int32_t BipedAnim_GetBipedObject(void* ctx, const TESNPC* npc, BGSEquipIndex flag) {  // src: reasoned
+int32_t BipedAnim_GetBipedObject(TESObjectREFR* ctx, const TESNPC* npc, BGSEquipIndex flag) {  // src: reasoned
     if (npc && npc->formType == 0x2b) {
         if (flag.uiIndex != 0) {
             return TESObjectREFR_GetShieldObject(ctx, npc, flag);
@@ -2319,6 +2322,7 @@ void BipedAnim::BuildObjectArray(BSTArray<BGSObjectInstance, BSTArrayHeapAllocat
 
 // @f4 0x1401c3470
 namespace ns_BipedAnim_HideShowBufferedSkin {
+class BipedAnim;
 struct Node;
 
 class NiAVObject
@@ -2347,7 +2351,7 @@ struct Node
 
 void BipedAnim_HideShowSkinParts(void* ctx, void* leaf, uint32_t flags, uint8_t mode);
 
-void BipedAnim_HideShowBufferedSkin(void* ctx, NiAVObject* object, uint32_t flags, uint8_t mode)
+void BipedAnim_HideShowBufferedSkin(BipedAnim* ctx, NiAVObject* object, uint32_t flags, bool mode)
 {
     if (object == 0)
         return;
@@ -2371,12 +2375,14 @@ void BipedAnim_HideShowBufferedSkin(void* ctx, NiAVObject* object, uint32_t flag
 
 // @f4 0x1401c39e0
 namespace ns_BipedAnim_HideHeadTri {
+class BipedAnim;
+class NiAVObject;
 // Consumes the value through the pointer.  src: reasoned name
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_79cae000(void* aObject, int** aValue);
 
 // Forwards the parameter by address to the callee.
 // src: reasoned name
-void BipedAnim_HideHeadTri(void* aUnused, void* aObject, int aCount)
+void BipedAnim_HideHeadTri(BipedAnim* aUnused, NiAVObject* aObject, int aCount)
 {
     int* pCount = &aCount;
     BSVisit_TraverseScenegraphGeometries_lambda_79cae000(aObject, &pCount);
@@ -6379,11 +6385,12 @@ bool ScrapPointerArray::BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Init
 
 // @f4 0x1401c8c10
 namespace ns_BGSTextureSet_QHasMaterial {
+class BGSTextureSet;
 extern "C" {
     int32_t BSFixedString_QLength(void* param_rcx);
 }
 
-extern "C" bool BGSTextureSet_QHasMaterial(void* self)
+extern "C" bool BGSTextureSet_QHasMaterial(const BGSTextureSet* self)
 {
     void* target = (void*)((uintptr_t)self + 0x78);
     int32_t result = BSFixedString_QLength(target);
@@ -6471,6 +6478,7 @@ void NiAVObject::SetLocalTransform(const NiTransform& arTrans)
 
 // @f4 0x1401c8eb0
 namespace ns_BSSkin_Instance_SetRootParent {
+class NiAVObject;
 struct Instance {
     uint64_t unk00;
     uint64_t unk08;

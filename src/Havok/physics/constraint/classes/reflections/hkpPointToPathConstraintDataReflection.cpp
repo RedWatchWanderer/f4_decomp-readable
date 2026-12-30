@@ -29,7 +29,7 @@ struct ConstraintData
 void hkpConstraintData_ctor(ConstructedObject*);
 void hkpBridgeConstraintAtom_init(ConstraintPart* part, void* target);
 
-void finishLoadedObjecthkpPointToPathConstraintData(ConstraintData* constraint, uint32_t flag)
+void finishLoadedObjecthkpPointToPathConstraintData(ConstraintData* constraint, int flag)
 {
     if (constraint == 0)
         return;

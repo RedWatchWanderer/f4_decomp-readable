@@ -732,12 +732,14 @@ void CombatPositionMap::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
 // @f4 0x1408c1a30
 namespace ns_CombatPositionMap_CalculateLOFRadius {
+class Actor;
+class CombatPositionMap;
 extern float real_3f000000;  // the scale
 
 float Actor_GetWidth(void* object);  // the measured value
 
 // src: reasoned name (the first parameter is the unused owner). Returns the object's value scaled by real_3f000000.
-float CombatPositionMap_CalculateLOFRadius(void* owner, void* object)
+float CombatPositionMap_CalculateLOFRadius(const CombatPositionMap* owner, Actor* object)
 {
     return Actor_GetWidth(object) * real_3f000000;
 }
@@ -755,9 +757,10 @@ float CombatPositionMap_CalculatePositionRadius(void*, void* target)
 
 // @f4 0x1408c1cd0
 namespace ns_CombatPositionMap_CheckReservedActorValid {
+class Actor;
 uint8_t Actor_IsInCombatWithActor(void*, void*);
 
-bool CombatPositionMap_CheckReservedActorValid(void*, void* object, void* object2)
+bool CombatPositionMap_CheckReservedActorValid(void*, Actor* object, Actor* object2)
 {
     if (object2 != 0) {
         if (object2 != object) {

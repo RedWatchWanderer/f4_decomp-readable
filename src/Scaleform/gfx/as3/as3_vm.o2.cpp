@@ -2431,7 +2431,7 @@ struct Object
     uint32_t flags;
 };
 
-Target* Scaleform_GFx_AS3_Value_ctor_long(Target* target, Object* source, uint32_t value, uint8_t enable)
+Target* Scaleform_GFx_AS3_Value_ctor_long(Target* target, Object* source, long value, bool enable)
 {
     target->flags = 0x11;
     target->unk08 = 0;
@@ -2489,7 +2489,7 @@ struct DelayedWrite
     ~DelayedWrite() { target->unknown010 = value; }
 };
 
-Value* Scaleform_GFx_AS3_Value_ctor_bool(Value* object, uint8_t value)
+Value* Scaleform_GFx_AS3_Value_ctor_bool(Value* object, bool value)
 {
     object->unknown000 = 1;
     object->unknown008 = 0;

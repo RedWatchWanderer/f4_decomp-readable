@@ -58,7 +58,7 @@ struct NiSequence
     NiTextKeyExtraData* m_spTextKeys;                     // 0x48
     unsigned int m_uiTextKeyReference;      // 0x50
 
-    void LoadBinary(NiStream* kStream);
+    void LoadBinary(NiStream& kStream);
 };
 
 void NiObject_LoadBinary(NiSequence* pThis, NiStream* kStream);                   // NiObject::LoadBinary
@@ -67,20 +67,20 @@ void NiStream_ReadLinkID(NiStream* kStream);                                    
 void NiTArray_char_NiTMallocInterface_char_SetSize(NiTPrimitiveArrayCharPtr* pArray, unsigned int uiCount); // NiTArray::SetSize
 
 // NiSequence::LoadBinary (src: PDB 1.10.155)
-void NiSequence::LoadBinary(NiStream* kStream)
+void NiSequence::LoadBinary(NiStream& kStream)
 {
-    NiObject_LoadBinary(this, kStream);
+    NiObject_LoadBinary(this, &kStream);
 
     m_pcName = nullptr;
-    NiStream_LoadCString(kStream, &m_pcName);
+    NiStream_LoadCString(&kStream, &m_pcName);
 
-    NiBinaryStream* pIstr = kStream->m_pkIstr;
+    NiBinaryStream* pIstr = kStream.m_pkIstr;
     pIstr->m_uiAbsoluteCurrentPos += pIstr->DoRead(&m_uiTextKeyReference, 4);
 
-    NiStream_ReadLinkID(kStream);
+    NiStream_ReadLinkID(&kStream);
 
     unsigned int uiNumKeys;
-    pIstr = kStream->m_pkIstr;
+    pIstr = kStream.m_pkIstr;
     pIstr->m_uiAbsoluteCurrentPos += pIstr->DoRead(&uiNumKeys, 4);
 
     NiTPrimitiveArrayCharPtr* pArray = &m_kObjectName;
@@ -89,7 +89,7 @@ void NiSequence::LoadBinary(NiStream* kStream)
     for (unsigned int i = 0; i < uiNumKeys; ++i)
     {
         char* pcKeyName = nullptr;
-        NiStream_LoadCString(kStream, &pcKeyName);
+        NiStream_LoadCString(&kStream, &pcKeyName);
 
         if (i >= pArray->m_usSize)
         {
@@ -108,7 +108,7 @@ void NiSequence::LoadBinary(NiStream* kStream)
         }
         pArray->m_pBase[i] = pcKeyName;
 
-        NiStream_ReadLinkID(kStream);
+        NiStream_ReadLinkID(&kStream);
     }
 }
 }   // namespace ns_NiSequence_LoadBinary

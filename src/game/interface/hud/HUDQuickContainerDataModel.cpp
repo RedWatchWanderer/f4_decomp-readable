@@ -781,6 +781,7 @@ void HUDQuickContainerDataModel::PopulateItemList(BSTSmallArray<InventoryItemDis
 
 // @f4 0x140a92300
 namespace ns_HUDQuickContainerDataModel_AddTempDroppedItems {
+class HUDQuickContainerDataModel;
 // src: reasoned name. An object with a list at +0x100.
 class ExtraDataList;
 struct TESObjectREFR {
@@ -797,11 +798,11 @@ struct OwnerFindContext {
 void ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(void* list, OwnerFindContext* context);  // the walk
 
 // src: reasoned name (the first parameter is unused). Whether the walk over the owner's list finds a match.
-bool HUDQuickContainerDataModel_AddTempDroppedItems(void* unused, TESObjectREFR* owner)
+bool HUDQuickContainerDataModel_AddTempDroppedItems(const HUDQuickContainerDataModel* unused, TESObjectREFR& owner)
 {
     bool found = false;
-    OwnerFindContext context = {owner, &found};
-    ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(owner->spExtraList, &context);
+    OwnerFindContext context = {&owner, &found};
+    ExtraDataList_ForEachDroppedItem_lambda_bba0e22e(owner.spExtraList, &context);
     return found;
 }
 }   // namespace ns_HUDQuickContainerDataModel_AddTempDroppedItems

@@ -282,7 +282,7 @@ namespace ns_ButtonHintData_SetSecondaryButtonDisabled {
 void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ButtonHintData_SetSecondaryButtonDisabled(char* self, uint8_t abDisabled)
+void ButtonHintData_SetSecondaryButtonDisabled(char* self, bool abDisabled)
 {
     *((self + 0x92)) = abDisabled;
     BSGFxObject_SetMemberBool(self, "SecondaryButtonDisabled", abDisabled);
@@ -294,7 +294,7 @@ namespace ns_ButtonHintData_SetButtonVisible {
 void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ButtonHintData_SetButtonVisible(char* self, uint8_t abVisible)
+void ButtonHintData_SetButtonVisible(char* self, bool abVisible)
 {
     *((self + 0x93)) = abVisible;
     BSGFxObject_SetMemberBool(self, "ButtonVisible", abVisible);
@@ -937,15 +937,15 @@ int IMenu_ProcessMessage(ButtonBarMenu* object, const UIMessage* event);
 
 struct ButtonBarMenu
 {
-    int ButtonBarMenu_ProcessMessage(const UIMessage* event);
+    int ButtonBarMenu_ProcessMessage(UIMessage& event);
 
     uint8_t unk00[0x58];
     uint8_t flags; // 0x58
 };
 
-int ButtonBarMenu::ButtonBarMenu_ProcessMessage(const UIMessage* event)
+int ButtonBarMenu::ButtonBarMenu_ProcessMessage(UIMessage& event)
 {
-    switch (event->eType)
+    switch (event.eType)
     {
     case 1:
     case 3:
@@ -953,11 +953,11 @@ int ButtonBarMenu::ButtonBarMenu_ProcessMessage(const UIMessage* event)
     case 5:
         if ((flags & 4) > 0)
         {
-            IMenu_ProcessMessage(this, event);
+            IMenu_ProcessMessage(this, &event);
         }
         break;
     case 11:
-        return IMenu_ProcessMessage(this, event);
+        return IMenu_ProcessMessage(this, &event);
     }
     return 2;
 }

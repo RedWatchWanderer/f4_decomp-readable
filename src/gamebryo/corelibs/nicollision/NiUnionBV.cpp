@@ -120,6 +120,7 @@ extern "C" void NiUnionBV_dtor(NiUnionBV* self)
 
 // @f4 0x141bf2110
 namespace ns_NiUnionBV_AddBoundingVolume {
+class NiBoundingVolume;
 struct Array_NiUnionBV_AddBoundingVolume {void* vtable;void** data;unsigned short capacity,end,count,grow;void NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(unsigned);void Set(unsigned i,void* const& value){if(i>=end){end=(unsigned short)(i+1);if(value)++count;}else if(value){if(!data[i])++count;}else if(data[i])--count;data[i]=value;}unsigned Add(void* const& value){void* element=value;if(!element)return 0xffffffffu;unsigned short i;for(i=0;i<end;++i){if(!data[i]){data[i]=element;++count;return i;}}unsigned n=end;if(n>=capacity)NiTArray_NiBoundingVolume_NiTMallocInterface_NiBoundingVolume_SetSize(n+grow);Set(n,value);return n;}};
 struct NiUnionBV {void* first;Array_NiUnionBV_AddBoundingVolume array;void NiUnionBV_AddBoundingVolume(void*);};
 void NiUnionBV::NiUnionBV_AddBoundingVolume(void* value){if(!value)return;for(unsigned i=0;i<array.end;++i)if(value==array.data[i])return;array.Add(value);}

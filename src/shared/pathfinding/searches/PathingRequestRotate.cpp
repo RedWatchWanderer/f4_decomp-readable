@@ -38,11 +38,12 @@ PathingRequestRotate* PathingRequestRotate_ctor(PathingRequestRotate* self)
 
 // @f4 0x1407980d0
 namespace ns_PathingRequestRotate_ctor_BSPathingFaceTarget {
+class PathingRequestRotate;
 extern "C" void PathingRequest_ctor(void* self, void* arg);
 extern "C" void BSPathingGoal_SetFaceTarget(void* self, void* arg);
 extern "C" void* PathingRequestRotate_vftable;
 
-extern "C" void* PathingRequestRotate_ctor_BSPathingFaceTarget(void* self, void* arg)
+extern "C" void* PathingRequestRotate_ctor_BSPathingFaceTarget(PathingRequestRotate* self, void* arg)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     PathingRequest_ctor(self, arg);

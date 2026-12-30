@@ -29,7 +29,7 @@ extern LocalCreateProcessAsUserA pfnCreateProcessAsUserA;        // its CreatePr
 extern "C" int __cdecl nvCreateProcessAsUserA(void* hToken, const char* lpApplicationName, char* lpCommandLine,
     SECURITY_ATTRIBUTES* lpProcessAttributes, SECURITY_ATTRIBUTES* lpThreadAttributes,
     int bInheritHandles, unsigned long dwCreationFlags, void* lpEnvironment, const char* lpCurrentDirectory,
-    STARTUPINFOA* lpStartupInfo, unsigned long dwSecureFlags, PROCESS_INFORMATION* lpProcessInformation)
+    STARTUPINFOA* lpStartupInfo, int dwSecureFlags, PROCESS_INFORMATION* lpProcessInformation)
 {
     wchar_t* pszWideApplicationName = 0;
     wchar_t* pszWideCommandLine = 0;

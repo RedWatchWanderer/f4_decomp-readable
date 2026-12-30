@@ -668,10 +668,10 @@ namespace ns_BSPCGamepadDeviceDelegate_SetConnectedState {
 struct BSPCGamepadDeviceDelegate {
     char m_pad[0xac];
     unsigned char bConnected;
-    void SetConnectedState(unsigned char v);
+    void SetConnectedState(bool v);
 };
 
-void BSPCGamepadDeviceDelegate::SetConnectedState(unsigned char v) { bConnected = v; }
+void BSPCGamepadDeviceDelegate::SetConnectedState(bool v) { bConnected = v; }
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetConnectedState
 
 // @f4 0x141b32320
@@ -696,10 +696,10 @@ class BSPCGamepadDeviceHandler;
 struct BSPCGamepadDeviceDelegate {
     char m_pad_0x0[0xb0];
     void* pGamepadDeviceHandler;
-    void SetGamepadDeviceHandler(void* v);
+    void SetGamepadDeviceHandler(BSPCGamepadDeviceHandler* v);
 };
 
-void BSPCGamepadDeviceDelegate::SetGamepadDeviceHandler(void* v) { pGamepadDeviceHandler = v; }
+void BSPCGamepadDeviceDelegate::SetGamepadDeviceHandler(BSPCGamepadDeviceHandler* v) { pGamepadDeviceHandler = v; }
 }   // namespace ns_BSPCGamepadDeviceDelegate_SetGamepadDeviceHandler
 
 // @f4 0x141b32340

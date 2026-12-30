@@ -200,7 +200,7 @@ inline float ClampAngle(float angle, float limit)
     return angle;
 }
 
-void bhkBipedOrientationController_CalculatePitchAndRollImpl(void* cameraController, bhkCharacterController* state)
+void bhkBipedOrientationController_CalculatePitchAndRollImpl(bhkBipedOrientationController* cameraController, bhkCharacterController* state)
 {
     RotationMatrix rotation;
     state->dispatch[0x1b8 / sizeof(bhkCharacterController::GetRotation)](state, &rotation);

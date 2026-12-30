@@ -1213,6 +1213,7 @@ void hkDebugDisplay::displayRay(const hkVector4f& start, const hkVector4f& direc
 
 // @f4 0x1418e8250
 namespace ns_hkDebugDisplay_displayRayModelSpace_hkQsTransformf {
+class hkDebugDisplay;
 struct hkQsTransformf;
 
 struct hkQsTransformf
@@ -1225,7 +1226,7 @@ void hkVector4f_setRotatedDir_hkQuaternionf(void*, void*, void*);
 void hkVector4f_setTransformedPos_hkQsTransformf(void*, void*, void*, void*);
 void hkDebugDisplay_displayRay(void*, void*, void*, int, int, int);
 
-void hkDebugDisplay_displayRayModelSpace(void* apArg1, hkQsTransformf* apArg2, void* apArg3, void* apArg4, int apArg5, int apArg6, int apArg7)
+void hkDebugDisplay_displayRayModelSpace(hkDebugDisplay* apArg1, hkQsTransformf* apArg2, void* apArg3, void* apArg4, unsigned int apArg5, int apArg6, int apArg7)
 {
     unsigned char tmp[16];
     unsigned char tmp2[16];

@@ -18,6 +18,7 @@
 
 // @f4 0x14174a0e0
 namespace ns_hkNativePackfileUtils_load {
+class hkTypeInfoRegistry;
 struct Object;
 struct Object2;
 struct Object3;

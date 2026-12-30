@@ -201,7 +201,7 @@ struct SoundCallbackMgr {
   Entry *sentinel;
   void *allocator;
   Entry *entries;
-    bool SaveGame(BSStorage *output);
+    bool SaveGame(BSStorage& output);
 };
 inline Iterator::Iterator(const SoundCallbackMgr &t, Position position)
     : entry(0), limit(0) {
@@ -246,20 +246,20 @@ inline StorageError flush(BSStorage *output) {
   return error;
 }
 extern bool GameScript_SaveSuspendedScriptArray(BSStorage *, void *const *);
-bool SoundCallbackMgr::SaveGame(BSStorage *output) {
+bool SoundCallbackMgr::SaveGame(BSStorage& output) {
   ScopedLock locker(lock);
-  bool success = output->put(capacity - freeCount) == Written;
+  bool success = output.put(capacity - freeCount) == Written;
   if (success) {
     bool completed = true;
     Iterator current(*this, Iterator::First);
     Iterator end(*this, Iterator::End);
     enum VisitResult { Stop, Continue };
     VisitResult action = Continue;
-    auto reserve = [output](StorageSize count) -> StorageError {
+    auto reserve = [&output](StorageSize count) -> StorageError {
       StorageError error = Written;
-      if (output->buffer->remaining() < count) {
-        error = flush(output);
-        if (error == Written && output->buffer->remaining() < count)
+      if (output.buffer->remaining() < count) {
+        error = flush(&output);
+        if (error == Written && output.buffer->remaining() < count)
           error = NoSpace;
       }
       return error;
@@ -270,17 +270,17 @@ bool SoundCallbackMgr::SaveGame(BSStorage *output) {
       if (completed) {
         unsigned value = current->key;
         StorageError error = Written;
-        if (output->buffered && output->buffer) {
+        if (output.buffered && output.buffer) {
           error = reserve(sizeof(value));
           if (error == Written) {
-            StreamBuffer *active = output->buffer;
+            StreamBuffer *active = output.buffer;
             *reinterpret_cast<unsigned *>(active->cursor) = value;
             active->cursor += sizeof(value);
           }
         } else
-          error = output->write(sizeof(value), &value);
+          error = output.write(sizeof(value), &value);
         entryWritten = error == Written && current->value &&
-                       GameScript_SaveSuspendedScriptArray(output, &current->value->payload);
+                       GameScript_SaveSuspendedScriptArray(&output, &current->value->payload);
       } else
         entryWritten = false;
       completed = entryWritten;

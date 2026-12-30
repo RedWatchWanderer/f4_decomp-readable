@@ -650,7 +650,7 @@ extern "C" unsigned char BSTextureArray_StaticTexture_LoadSliceFromDesc(__int64,
 __int64 BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetSize(__int64, int) throw();
 void* BSGraphics_Renderer_DecRef_Texture(__int64, __int64);
 
-int BSTextureArray_StaticTextureIndexed_StartLoadSlices(__int64 self, __int64 apToLoadA, int auiLoadCount)
+int BSTextureArray_StaticTextureIndexed_StartLoadSlices(__int64 self, __int64 apToLoadA, unsigned int auiLoadCount)
 {
     unsigned int v1007;
     unsigned int v1008;

@@ -382,6 +382,7 @@ void hknpExternMeshShape_queryAabbImpl_hkArray(const hknpExternMeshShape *shape,
 
 // @f4 0x14165e2c0
 namespace ns_hknpExternMeshShape_queryAabbImpl_hknpCollisionQueryCollector {
+class hknpCollisionQueryCollector;
 struct hkcdSimdTree {
   struct Node {
     char bounds[112];
@@ -451,7 +452,7 @@ struct OverlapWrapper {
 
 void hknpExternMeshShape_queryAabbImpl_hknpCollisionQueryCollector(const hknpExternMeshShape *shape, hknpCollisionQueryContext *context, const hknpAabbQuery &query,
                    const void *queryInfo, const void *filter,
-                   const void *targetInfo, void *collector, hkAabb *nearMiss) {
+                   const void *targetInfo, hknpCollisionQueryCollector* collector, hkAabb *nearMiss) {
   hknpExternMeshShapeData *tree = shape->m_boundingVolumeData;
   MeshQuery callback = {shape,      context,        &query, queryInfo,
                         targetInfo, context->m_shapeTagCodec, filter, collector};

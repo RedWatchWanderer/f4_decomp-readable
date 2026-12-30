@@ -1457,6 +1457,7 @@ void CombatController::ClearStance() { eDesiredStance = 0; }
 
 // @f4 0x14089ef30
 namespace ns_CombatController_ProcessEvent {
+class CombatController;
 extern "C" void CombatPathUtilities_StartFollowingPath(void* a, void* b);
 extern "C" void CombatController_UpdateStance(void* self);
 
@@ -1469,10 +1470,10 @@ struct CombatPathStateChangeEvent {
     uint32_t uiNewState;
 };
 
-extern "C" void CombatController_ProcessEvent(void* self, CombatPathStateChangeEvent* param)
+extern "C" void CombatController_ProcessEvent(CombatController* self, const CombatPathStateChangeEvent& param)
 {
-    if (param->uiNewState == 2 && param->uiOldState != 4) {
-        CombatPathUtilities_StartFollowingPath(param->pAttacker, param->pPath);
+    if (param.uiNewState == 2 && param.uiOldState != 4) {
+        CombatPathUtilities_StartFollowingPath(param.pAttacker, param.pPath);
         CombatController_UpdateStance(self);
     }
 }
@@ -2363,11 +2364,11 @@ struct CombatController {
     uint8_t m_pad000[0xc0];
     uint8_t m_subField0c0[0x18];
     CombatViewController* pActiveViewController;   // +0xd8
-    void RemoveViewController(void* arg);
+    void RemoveViewController(CombatViewController* arg);
 };
 
 // Passes the argument by address and resets when it matches.  src: reasoned name
-void CombatController::RemoveViewController(void* arg)
+void CombatController::RemoveViewController(CombatViewController* arg)
 {
     void* saved = arg;
     RemoveFirstEqual_CombatViewController((char*)this + 0xc0, &arg);
@@ -2408,6 +2409,7 @@ bool CombatController_GetViewLocation(Source* source, Vec3* out)
 
 // @f4 0x1408a0b00
 namespace ns_CombatController_CheckCombatArea {
+class Actor;
 struct Local
 {
     uint8_t unk00[0x20];
@@ -2433,13 +2435,13 @@ struct CombatController
 {
     uint8_t unk000[0xf8];
     CombatArea* pActiveCombatArea;
-    bool CheckCombatArea(void* arg);
+    bool CheckCombatArea(Actor* arg);
 };
 
 float Actor_GetRadius(void* arg);
 void* TESObjectREFR_GetWorldLocation(void* arg, Local* local);
 
-bool CombatController::CheckCombatArea(void* arg)
+bool CombatController::CheckCombatArea(Actor* arg)
 {
     CombatArea* component = pActiveCombatArea;
     bool result = true;
@@ -2533,13 +2535,15 @@ void CombatController::ForceUpdateCombatArea()
 
 // @f4 0x1408a0d40
 namespace ns_CombatController_StopHoldPosition {
+class CombatController;
+class TESPackage;
 extern uint32_t CombatAreaHoldPosition_GetClassType_uiclassType;
 extern uint32_t CombatAreaHoldPosition_GetClassType_local_static_guard;
 
 void CombatController_RemoveCombatArea_TESForm(void*, void*, uint32_t);
 uint32_t CombatObjectBase_GenerateClassType(const char*);
 
-void CombatController_StopHoldPosition(void* object, void* object2)
+void CombatController_StopHoldPosition(CombatController* object, TESPackage* object2)
 {
     if ((CombatAreaHoldPosition_GetClassType_local_static_guard & 1) == 0) {
         CombatAreaHoldPosition_GetClassType_local_static_guard |= 1;
@@ -2692,6 +2696,7 @@ void CombatController::AddCombatObject(CombatObject* apObject)
 
 // @f4 0x1408a1090
 namespace ns_CombatController_RemoveCombatObject {
+class CombatObject;
 struct EntryArray
 {
     void** entries;
@@ -2703,12 +2708,12 @@ struct CombatController
 {
     uint8_t unknown000[0x128];
     EntryArray CombatObjectArray;
-    void RemoveCombatObject(void* value);
+    void RemoveCombatObject(CombatObject* value);
 };
 
 void BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_Remove(EntryArray* list, uint32_t index, int flag);
 
-void CombatController::RemoveCombatObject(void* value)
+void CombatController::RemoveCombatObject(CombatObject* value)
 {
     EntryArray* list = &CombatObjectArray;
     uint32_t index = 0;
@@ -4366,6 +4371,7 @@ void RefOwner_AddRef(RefOwner* self, RefCounted* object)
 
 // @f4 0x1408a2eb0
 namespace ns_CombatController_RemoveCombatArea_TESForm {
+class TESForm;
 struct Element {
     void** vtable;
     void* field08;
@@ -4417,7 +4423,7 @@ struct CombatController {
 
 void CombatController_RemoveCombatArea(CombatController* group, int32_t index);
 
-void CombatController_RemoveCombatArea_TESForm(CombatController* self, void* key, int32_t expected)
+void CombatController_RemoveCombatArea_TESForm(CombatController* self, TESForm* key, unsigned int expected)
 {
     int32_t found = -1;
     uint32_t i = 0;

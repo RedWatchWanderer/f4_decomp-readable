@@ -1674,7 +1674,7 @@ void AIProcess_ProcessGreet_DIALOGUE_TYPE(unsigned __int64, Arg1*, unsigned int,
 unsigned char TESObjectACTI_GetCanInteract(Arg1*, unsigned __int64);
 void AIProcess_SetDoingCommand(unsigned __int64, unsigned int);
 
-unsigned int TESObjectACTI_CalculateDoFavor(void*, Arg1* apArg1, unsigned char auiArg2, unsigned __int64 auiArg3, float afArg4)
+unsigned int TESObjectACTI_CalculateDoFavor(void*, Arg1* apArg1, bool auiArg2, unsigned __int64 auiArg3, float afArg4)
 {
 	if ((unsigned char)auiArg2)
 	{

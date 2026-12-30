@@ -4808,7 +4808,7 @@ private:
     void setMeshData(TessBase* tess, VertexOutput* verOut, const UInt32* colors, VertexCountType& verCount);
     bool generateNullVectorMesh(VertexOutput* verOut);
     bool generateRectangle(Renderer2DImpl* ren, VertexOutput* verOut, const Matrix2F& mtx, const float* coord,
-                           UInt32 fillColor, UInt32 borderColor, unsigned meshGenFlags);
+                           unsigned long fillColor, unsigned long borderColor, unsigned meshGenFlags);
 };
 }}
 namespace Scaleform { namespace Render {
@@ -5301,7 +5301,7 @@ struct CornerVertex
 void calcMiter(const CornerVertex v0, const CornerVertex v1, const CornerVertex v2, float width, float* x, float* y);
 bool TextMeshProvider::generateRectangle(Renderer2DImpl* ren, VertexOutput* verOut,
                                          const Matrix2F& mtx, const float* coord,
-                                         UInt32 fillColor, UInt32 borderColor,
+                                         unsigned long fillColor, unsigned long borderColor,
                                          unsigned meshGenFlags)
 {
     UInt32 colors[2] = { fillColor, borderColor };

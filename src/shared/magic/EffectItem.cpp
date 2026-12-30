@@ -928,11 +928,11 @@ struct EffectItem
 
     void EffectItem_RecalculateRawCost();
     void EffectItem_Initialize(EffectSetting* effect, float newMagnitude,
-                       uint32_t newDuration, uint32_t newArea);
+                       int newDuration, int newArea);
 };
 
 void EffectItem::EffectItem_Initialize(EffectSetting* effect, float newMagnitude,
-                                 uint32_t newDuration, uint32_t newArea)
+                                 int newDuration, int newArea)
 {
     pEffectSetting = effect;
     EffectItem_RecalculateRawCost();
@@ -1442,10 +1442,10 @@ class ActorValueInfo;
 struct EffectSetting {
     uint8_t pad0[0xd8];
     ActorValueInfo* data_pPrimaryAV;
-    void* QPrimaryAV();
+    const ActorValueInfo* QPrimaryAV();
 };
 
-void* EffectSetting::QPrimaryAV()
+const ActorValueInfo* EffectSetting::QPrimaryAV()
 {
     return data_pPrimaryAV;
 }

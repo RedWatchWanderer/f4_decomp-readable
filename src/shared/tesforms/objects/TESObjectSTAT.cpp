@@ -602,6 +602,7 @@ bool TESObjectSTAT_QIsSkyObject(const Flags* apThis)
 
 // @f4 0x140346900
 namespace ns_TESObjectSTAT_Clone3D {
+class TESObjectREFR;
 extern "C" void TESBoundObject_Clone3D_TESObject(void* self);
 
 struct TESObjectSTAT {
@@ -610,7 +611,7 @@ struct TESObjectSTAT {
     uint32_t data_fLeafFrequency;
 };
 
-extern "C" void TESObjectSTAT_Clone3D(TESObjectSTAT* self, void* apRequester, void** arsp3d)
+extern "C" void TESObjectSTAT_Clone3D(TESObjectSTAT* self, TESObjectREFR* apRequester, void** arsp3d)
 {
     TESBoundObject_Clone3D_TESObject(self);
     void* p = *arsp3d;

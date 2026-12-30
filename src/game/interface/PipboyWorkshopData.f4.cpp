@@ -615,6 +615,7 @@ void PipboyWorkshopData::PopulateEntry(const TESObjectREFR& arWorkshop, const BG
 
 // @f4 0x140c49320
 namespace ns_PipboyWorkshopData_PopulateEntry_ActorValueInfo {
+class PipboyWorkshopData;
 struct NameSource;
 struct NameTarget;
 
@@ -636,7 +637,7 @@ void PipboyWorkshopData_PopulateEntry_BSFixedStringCS(NameTarget* target, const 
 typedef uint32_t (*ValueGetter)(NameTarget* target);
 
 // Applies the source's name with the getter's value to target.
-void PipboyWorkshopData_PopulateEntry_ActorValueInfo(void* unused, NameTarget* target, NameSource* source, ValueGetter* getter, void* extra) {
+void PipboyWorkshopData_PopulateEntry_ActorValueInfo(PipboyWorkshopData* unused, NameTarget* target, NameSource* source, ValueGetter* getter, void* extra) {
     BSFixedStringCS name(ActorValueInfo_GetActorValueName(source));
     PipboyWorkshopData_PopulateEntry_BSFixedStringCS(target, name, (*getter)(target), 0, extra);
 }

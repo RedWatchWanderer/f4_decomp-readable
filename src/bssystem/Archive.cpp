@@ -32,7 +32,7 @@
 namespace ns_FindTexturePathOffset {
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char* s1, const char* s2, size_t n);
 
-extern "C" int FindTexturePathOffset(const char* path, uint8_t flag)
+extern "C" int FindTexturePathOffset(const char* path, bool flag)
 {
     const char* rbx = path;
     if (path[1] == ':') {
@@ -647,10 +647,11 @@ bool ArchiveManager::GetFileNameForFileEntry(ARCHIVE_TYPE_INDEX aeArchiveTypeInd
 
 // @f4 0x141b5c980
 namespace ns_ArchiveManager_WildCardMatch {
+class BSHash;
 extern "C" void BSHash_ctor(void* self, void* a, uint32_t b);
 extern "C" int BSHash_WildCardCompare(void* self, void* a);
 
-extern "C" bool ArchiveManager_WildCardMatch(void* a, void* b)
+extern "C" bool ArchiveManager_WildCardMatch(void* a, BSHash* b)
 {
     uint8_t local[8];
     BSHash_ctor(local, a, 0);
@@ -2060,7 +2061,7 @@ bool NiFile_Flush(ArchiveFile* file);  // refills the read buffer
 // src: RTTI (slot 7 of ArchiveFile's vtable) and a reasoned name (the file seek). Moves the position to offset from
 // the start (mode 0), the current position (1) or the end (2), clamped to the file, moves the buffer cursor by the
 // same distance and refills the buffer when the cursor leaves it.
-void Seek(ArchiveFile* file, int64_t offset, uint32_t mode)
+void Seek(ArchiveFile* file, int64_t offset, int mode)
 {
     uint64_t oldPosition = file->position;
     switch (mode) {
@@ -2677,7 +2678,7 @@ struct CompressedArchiveFile {
     void* uiUncompressedFileSize;
 };
 
-void* CompressedArchiveFile_GetFileSize(CompressedArchiveFile* self) { return self->uiUncompressedFileSize; }
+void* CompressedArchiveFile_GetFileSize(const CompressedArchiveFile* self) { return self->uiUncompressedFileSize; }
 }   // namespace ns_CompressedArchiveFile_GetFileSize
 
 // @f4 0x141b5f1c0

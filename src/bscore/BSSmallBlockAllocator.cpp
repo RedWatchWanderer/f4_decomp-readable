@@ -665,7 +665,7 @@ struct BSSmallBlockAllocator
     uint64_t pBlockPageCommit;
 };
 
-extern "C" bool BSSmallBlockAllocator_QBlockInStore(BSSmallBlockAllocator* self, uint64_t value)
+extern "C" bool BSSmallBlockAllocator_QBlockInStore(const BSSmallBlockAllocator* self, uint64_t value)
 {
     if (value >= self->pAllocBase && value < self->pBlockPageCommit)
     {
@@ -677,9 +677,10 @@ extern "C" bool BSSmallBlockAllocator_QBlockInStore(BSSmallBlockAllocator* self,
 
 // @f4 0x141b1c3f0
 namespace ns_BSSmallBlockAllocator_AllocateAlignImpl {
+class BSSmallBlockAllocator;
 void BSSmallBlockAllocator_BaseAllocate(void*, void*, void*, unsigned char);
 
-void BSSmallBlockAllocator_AllocateAlignImpl(void* apArg1, void* apArg2, void* apArg3)
+void BSSmallBlockAllocator_AllocateAlignImpl(BSSmallBlockAllocator* apArg1, void* apArg2, void* apArg3)
 {
     BSSmallBlockAllocator_BaseAllocate(apArg1, apArg2, apArg3, 1);
 }
@@ -849,7 +850,7 @@ struct BSSmallBlockAllocator
     uint64_t pBlockPageCommit;
 };
 
-extern "C" bool BSSmallBlockAllocator_ContainsBlockImpl(BSSmallBlockAllocator* self, uint64_t value)
+extern "C" bool BSSmallBlockAllocator_ContainsBlockImpl(const BSSmallBlockAllocator* self, uint64_t value)
 {
     if (value >= self->pAllocBase && value < self->pBlockPageCommit)
     {
@@ -1356,7 +1357,7 @@ struct BSSmallBlockAllocator
 
 void BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(BSSmallBlockAllocator*, unsigned __int64, unsigned __int64, unsigned int);
 
-void BSSmallBlockAllocator_FreeBlockPage(BSSmallBlockAllocator* apThis, unsigned __int64 auiArg1, unsigned char auiArg2)
+void BSSmallBlockAllocator_FreeBlockPage(BSSmallBlockAllocator* apThis, unsigned __int64 auiArg1, bool auiArg2)
 {
 	BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(apThis, auiArg1, ((auiArg1 - apThis->pAllocBase) & 0xffffffffffe00000) + apThis->pAllocBase, (unsigned char)auiArg2);
 }

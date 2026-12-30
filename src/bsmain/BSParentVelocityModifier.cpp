@@ -113,16 +113,16 @@ struct BSParentVelocityModifier {
     char unknown000[0x38];
     uint32_t fDamping;
 
-    void BSParentVelocityModifier_LoadBinary(NiStream* file);
+    void BSParentVelocityModifier_LoadBinary(NiStream& file);
 };
 
 void NiPSysModifier_LoadBinary(BSParentVelocityModifier* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSParentVelocityModifier::BSParentVelocityModifier_LoadBinary(NiStream* file)
+void BSParentVelocityModifier::BSParentVelocityModifier_LoadBinary(NiStream& file)
 {
-    NiPSysModifier_LoadBinary(this, file);
-    NiBinaryStream* s = file->m_pkIstr;
+    NiPSysModifier_LoadBinary(this, &file);
+    NiBinaryStream* s = file.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&fDamping, 4);
 }
 }   // namespace ns_BSParentVelocityModifier_LoadBinary
@@ -170,16 +170,16 @@ struct BSParentVelocityModifier {
     char unknown000[0x38];
     uint32_t fDamping;
 
-    void BSParentVelocityModifier_SaveBinary(NiStream* file);
+    void BSParentVelocityModifier_SaveBinary(NiStream& file);
 };
 
 void NiPSysModifier_SaveBinary(BSParentVelocityModifier* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSParentVelocityModifier::BSParentVelocityModifier_SaveBinary(NiStream* file)
+void BSParentVelocityModifier::BSParentVelocityModifier_SaveBinary(NiStream& file)
 {
-    NiPSysModifier_SaveBinary(this, file);
-    NiBinaryStream* s = file->m_pkOstr;
+    NiPSysModifier_SaveBinary(this, &file);
+    NiBinaryStream* s = file.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&fDamping, 4);
 }
 }   // namespace ns_BSParentVelocityModifier_SaveBinary

@@ -457,7 +457,7 @@ struct hkSimpleLocalFrame
     __int64 m_group;
 };
 
-__int64 hkSimpleLocalFrame_getGroup(hkSimpleLocalFrame* p)
+__int64 hkSimpleLocalFrame_getGroup(const hkSimpleLocalFrame* p)
 {
     return p->m_group;
 }

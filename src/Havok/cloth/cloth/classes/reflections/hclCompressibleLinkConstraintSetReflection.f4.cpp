@@ -16,7 +16,7 @@ public:
     virtual ~hclCompressibleLinkConstraintSet();
 };
 
-void finishLoadedObjecthclCompressibleLinkConstraintSet(void* a_object, uint32_t a_flag)
+void finishLoadedObjecthclCompressibleLinkConstraintSet(void* a_object, int a_flag)
 {
     ::new (a_object) hclCompressibleLinkConstraintSet(a_flag);
 }

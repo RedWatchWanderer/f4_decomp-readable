@@ -872,6 +872,8 @@ namespace TESHavokUtilities
 
 // @f4 0x14063bf40
 namespace ns_TESHavokUtilities_AddExplosionImpulse {
+class HitData;
+class NiAVObject;
 struct Output
 {
     void* result;
@@ -890,7 +892,7 @@ void BSVisit_TraverseScenegraphNPCollision_lambda_4e443c26(void* context, CallAr
 void hknpBSWorld_unmarkForRead(void* result);
 void hknpBSWorld_unmarkForWrite(void* result);
 
-void TESHavokUtilities_AddExplosionImpulse(void* context, void* value2, float value3, void* value4)
+void TESHavokUtilities_AddExplosionImpulse(NiAVObject* context, void* value2, float value3, void* value4)
 {
     CallArgs args;
     Output output;
@@ -931,9 +933,10 @@ void TESHavokUtilities_ClearTelekinesisObject(void* object)
 
 // @f4 0x14063c0b0
 namespace ns_TESHavokUtilities_IsTelekinesisObject {
+class bhkNPCollisionObject;
 uint8_t bhkNPCollisionObject_HasProperty_float(void*, uint32_t);
 
-bool TESHavokUtilities_IsTelekinesisObject(void* object)
+bool TESHavokUtilities_IsTelekinesisObject(bhkNPCollisionObject* object)
 {
     if (object != 0) {
         if (bhkNPCollisionObject_HasProperty_float(object, 0xcb2f) != 0) {
@@ -997,9 +1000,10 @@ void TESHavokUtilities_ClearNonSelfDamagingThrownObject(void* object)
 
 // @f4 0x14063c360
 namespace ns_TESHavokUtilities_IsNonSelfDamagingThrownObject {
+class bhkNPCollisionObject;
 uint8_t bhkNPCollisionObject_HasProperty_unsigned_int(void*, uint32_t);
 
-bool TESHavokUtilities_IsNonSelfDamagingThrownObject(void* object)
+bool TESHavokUtilities_IsNonSelfDamagingThrownObject(bhkNPCollisionObject* object)
 {
     if (object != 0) {
         if (bhkNPCollisionObject_HasProperty_unsigned_int(object, 0xcb31) != 0) {
@@ -1029,10 +1033,11 @@ uint32_t TESHavokUtilities_GetNonSelfDamagingThrownObjectSource(TESHavokUtilitie
 
 // @f4 0x14063c480
 namespace ns_TESHavokUtilities_ClearPlayerGrabThrownObject {
+class bhkNPCollisionObject;
 uint8_t bhkNPCollisionObject_HasProperty_bool(void*, uint32_t);
 void bhkNPCollisionObject_RemoveProperty(void*, uint32_t);
 
-void TESHavokUtilities_ClearPlayerGrabThrownObject(void* object)
+void TESHavokUtilities_ClearPlayerGrabThrownObject(bhkNPCollisionObject* object)
 {
     if (object != 0) {
         if (bhkNPCollisionObject_HasProperty_bool(object, 0xcb32) != 0) {
@@ -1447,6 +1452,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 
 // @f4 0x14063cf90
 namespace ns_hknpClosestPointFuncs_externMeshVsShape_TEShavokUtilities {
+class hknpCollisionQueryCollector;
 // The masks that keep the leading bits of a key, indexed by the bits in use.
 extern unsigned int hknpShapeKeyPath_usedBitsMaskTable[];
 
@@ -1511,10 +1517,10 @@ void hknpTriangleShape_setVertices(ChildShape* child, ChildData* data, ChildData
 void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker* walker, hknpClosestPointsQuery* query, hknpShapeQueryInfo* context,
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
-void hknpClosestPointFuncs_externMeshVsShape_TEShavokUtilities(Walker* walker, const hknpClosestPointsQuery* query, const hknpShapeQueryInfo* context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
+void hknpClosestPointFuncs_externMeshVsShape_TEShavokUtilities(Walker* walker, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& context,
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
-    Shape* shape = (Shape*)query->shape;
+    Shape* shape = (Shape*)query.shape;
     ChildCollection* children = shape->children;
     for (int i = 0; i < children->GetCount(); ++i)
     {
@@ -1525,16 +1531,16 @@ void hknpClosestPointFuncs_externMeshVsShape_TEShavokUtilities(Walker* walker, c
         hknpTriangleShape_setVertices(child, &data, &bounds.lower, &bounds.upper);
         child->filterInfo = filter->filterInfo;
 
-        hknpShapeQueryInfo childContext(*context);
+        hknpShapeQueryInfo childContext(context);
         childContext.path.Append(i, shape->keyBits);
 
-        hknpClosestPointsQuery childQuery = *query;
+        hknpClosestPointsQuery childQuery = query;
         childQuery.shape = child;
 
         if (walker->listener)
         {
             unsigned short childKey = children->GetChildKey(i);
-            walker->listener->OnChild(childKey, 4, context->unk00, context->unk08, shape, childContext.path.key, child,
+            walker->listener->OnChild(childKey, 4, context.unk00, context.unk08, shape, childContext.path.key, child,
                                       &childQuery.unk08);
         }
         hknpCollisionQueryDispatcherBase_getClosestPoints(walker->dispatcher, walker, &childQuery, &childContext, filter, targetShapeFilterData, targetShapeInfo, queryToTarget, queryAndTargetSwapped, collector);
@@ -1544,6 +1550,7 @@ void hknpClosestPointFuncs_externMeshVsShape_TEShavokUtilities(Walker* walker, c
 
 // @f4 0x14063d1d0
 namespace ns_hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities {
+class hknpCollisionQueryCollector;
 // stand-in: hkVector4 (Havok SIMD vector)
 struct hkVector4 {
     hkVector4() {}
@@ -1725,8 +1732,8 @@ struct hknpCollisionQueryContext {
 
 // src: reasoned name (Havok hknp: the shape query of a static compound shape, run against every instance in use)
 void hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& target, const hknpShapeQueryInfo& targetInfo,
-    const void* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
-    void* collector)
+    const hknpShape* query, const void* queryInfo, const void* queryFilterData, const hkTransformf& queryToTarget, bool swapped,
+    hknpCollisionQueryCollector* collector)
 {
     const hknpStaticCompoundShape* shape = (const hknpStaticCompoundShape*)target.m_shape;
     for (hknpStaticCompoundShape::Iterator it(*shape); it.isValid(); it.next()) {
@@ -1769,10 +1776,11 @@ void hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(hknpCollisionQueryC
 
 // @f4 0x14063d510
 namespace ns_hknpClosestPointFuncs_compoundVsCompound_TEShavokUtilities {
+struct hknpCollisionQueryContext;
 void hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 void hknpClosestPointFuncs_compoundVsShape_TEShavokUtilities(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data);
 
-void hknpClosestPointFuncs_compoundVsCompound_TEShavokUtilities(void* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, uint8_t mode, uint64_t data)
+void hknpClosestPointFuncs_compoundVsCompound_TEShavokUtilities(hknpCollisionQueryContext* object, DispatchSource* source, void* count, DispatchField* context, uint64_t value, uint64_t index, uint64_t flags, bool mode, uint64_t data)
 {
     if (source->unknown020->unknown012 > context->unknown012)
         hknpClosestPointFuncs_getClosestPointsFlipped_TEShavokUtilities(object, source, count, context, value, index, flags, mode, data);

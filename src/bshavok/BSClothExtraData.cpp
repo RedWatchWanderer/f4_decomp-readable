@@ -107,6 +107,7 @@ void* AllocWithTag()
 
 // @f4 0x141da6410
 namespace ns_BSClothExtraData_ctor {
+class BSClothExtraData;
 extern unsigned char BSClothExtraData_vftable[];
 extern unsigned char BSTScatterTableKernel_deadbeef_hkRefPtr[];
 extern unsigned char BSClothExtraData_ExtraDataStr[];
@@ -120,7 +121,7 @@ static inline void InitArray(void* array)
     BSTArrayBase_ctor((uint8_t*)array + 0x10);
 }
 
-void* BSClothExtraData_ctor(void* self)
+void* BSClothExtraData_ctor(BSClothExtraData* self)
 {
     uint64_t zero = 0;
     NiExtraData_ctor_BSFixedString(self, &BSClothExtraData_ExtraDataStr);

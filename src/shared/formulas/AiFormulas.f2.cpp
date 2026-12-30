@@ -325,25 +325,25 @@ struct DetectionFormulaData {
     float fVisualDetectionLevel;
 };
 
-float AiFormulas_CalculateDetectionRange(DetectionFormulaData* self, float value)
+float AiFormulas_CalculateDetectionRange(const DetectionFormulaData& self, float value)
 {
     float threshold = fSneakVisualBaseValue_uValue_str;
-    float rangeEnd = self->fVisualDetectionLevel;
+    float rangeEnd = self.fVisualDetectionLevel;
     if (rangeEnd > threshold) {
-        float rangeStart = self->fTargetStealth;
+        float rangeStart = self.fTargetStealth;
         float adjusted = (value - threshold) + rangeStart;
         if (adjusted > 0.0f) {
-            float maxValue = self->fVisualDetectionDistance;
+            float maxValue = self.fVisualDetectionDistance;
             float ratio = adjusted / ((rangeEnd - threshold) + rangeStart);
             float exponent = real_3f800000 / fSneakDistanceAttenuationExponent_uValue_str;
             float scaled = (float)powf(ratio, exponent);
-            float result = maxValue - (scaled * (maxValue - self->fTargetDistance));
+            float result = maxValue - (scaled * (maxValue - self.fTargetDistance));
             if (result < maxValue) {
                 return result;
             }
             return maxValue;
         }
-        return self->fVisualDetectionDistance;
+        return self.fVisualDetectionDistance;
     }
     return real_ff7fffff;
 }

@@ -14,6 +14,7 @@
 
 // @f4 0x141b4ec90
 namespace ns_FileFinder_ctor {
+class FileFinder;
 // The singleton being built: two base subobjects.  src: reasoned name
 struct SingletonObject {
     uint8_t m_pad00[0x10];      // 0x00
@@ -42,7 +43,7 @@ extern "C" char FileFinder_AccessFile[];
 
 // Builds the singleton, registers its teardown and publishes the flag.
 // src: reasoned name
-void* FileFinder_ctor(void* self, void* unused1, void* unused2, bool flag)
+void* FileFinder_ctor(FileFinder* self, void* unused1, void* unused2, bool flag)
 {
     SingletonObject* object = (SingletonObject*)self;
     BSTArrayHeapAllocator_ctor(object);

@@ -87,12 +87,12 @@ struct TESRegionDataObjects {
     uint8_t bGeneratedObjects;
 };
 
-extern "C" TESRegionDataObjects* TESRegionDataObjects_ctor(TESRegionDataObjects* self, TESRegionDataObjects* src)
+extern "C" TESRegionDataObjects* TESRegionDataObjects_ctor(TESRegionDataObjects* self, const TESRegionDataObjects& src)
 {
     TESRegionData_ctor_2(self);
     self->vtable = &TESRegionDataObjects_vftable;
-    self->pObjects = TESRegionObjectList_Copy(src->pObjects, 0);
-    self->bGeneratedObjects = src->bGeneratedObjects;
+    self->pObjects = TESRegionObjectList_Copy(src.pObjects, 0);
+    self->bGeneratedObjects = src.bGeneratedObjects;
     return self;
 }
 }   // namespace ns_TESRegionDataObjects_ctor_2
@@ -387,7 +387,7 @@ struct TESRegionDataObjects
 };
 
 // Returns the 64-bit field at offset 0x10.
-uint64_t TESRegionDataObjects_GetObjectList(const TESRegionDataObjects* object)
+uint64_t TESRegionDataObjects_GetObjectList(TESRegionDataObjects* object)
 {
     return object->pObjects;
 }

@@ -273,6 +273,7 @@ void CombatProblematicTargets_LoadGame(int64_t *self,uint64_t apLoadGameBuffer)
 
 // @f4 0x140846360
 namespace ns_CombatProblematicTargets_Target_SaveGame {
+class BGSSaveFormBuffer;
 class Resource
 {
 public:
@@ -291,7 +292,7 @@ struct Target
 {
     uint32_t handle;
     uint32_t rest;
-    void SaveGame(void* arg);
+    void SaveGame(BGSSaveFormBuffer* arg);
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* key, Object** out);
@@ -313,7 +314,7 @@ static void Process(Target* self, void* arg)
     }
 }
 
-void Target::SaveGame(void* arg)
+void Target::SaveGame(BGSSaveFormBuffer* arg)
 {
     Process(this, arg);
     AITimeStamp_SaveGame(&rest, arg);
@@ -322,10 +323,11 @@ void Target::SaveGame(void* arg)
 
 // @f4 0x1408463f0
 namespace ns_CombatProblematicTargets_Target_LoadGame {
+class BGSLoadFormBuffer;
 extern "C" void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* self, void* src);
 extern "C" void AITimeStamp_LoadGame(void* self, void* src);
 
-extern "C" void CombatProblematicTargets_Target_LoadGame(void* self, void* src)
+extern "C" void CombatProblematicTargets_Target_LoadGame(void* self, BGSLoadFormBuffer* src)
 {
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(src, self);
     AITimeStamp_LoadGame(reinterpret_cast<uint8_t*>(self) + 4, src);
@@ -334,13 +336,14 @@ extern "C" void CombatProblematicTargets_Target_LoadGame(void* self, void* src)
 
 // @f4 0x140846750
 namespace ns_CombatBehaviorContextChargingMovement_Enter {
+class CombatBehaviorContextChargingMovement;
 extern "C" void CombatBehaviorContextCloseMovement_Enter(void* self);
 extern "C" float BSRandom_Float(float a, float b);
 extern "C" float fCombatChargingFlipThrowRechargeMaxTime_uValue_str;
 extern "C" float fCombatChargingFlipThrowRechargeMinTime_uValue_str;
 extern "C" float AITimer_fTimer;
 
-extern "C" void CombatBehaviorContextChargingMovement_Enter(void* self)
+extern "C" void CombatBehaviorContextChargingMovement_Enter(CombatBehaviorContextChargingMovement* self)
 {
     CombatBehaviorContextCloseMovement_Enter(self);
     float t = BSRandom_Float(fCombatChargingFlipThrowRechargeMinTime_uValue_str, fCombatChargingFlipThrowRechargeMaxTime_uValue_str);
@@ -966,12 +969,13 @@ float CombatBehaviorContextChargingMovement::CalcFlipDynamicObjectChance()
 
 // @f4 0x140847470
 namespace ns_CombatBehaviorContextChargingMovement_CalcFlipVeryNearDynamicObjectChance {
+class CombatBehaviorContextChargingMovement;
 extern float real_3f800000;  // the value when the test passes
 
 bool CombatBehaviorContextChargingMovement_CheckShouldFlipThrow(void* object, bool flag);  // the test
 
 // src: reasoned name. real_3f800000 when the object passes 0x1408479b0 (with true), else 0.
-float CombatBehaviorContextChargingMovement_CalcFlipVeryNearDynamicObjectChance(void* object)
+float CombatBehaviorContextChargingMovement_CalcFlipVeryNearDynamicObjectChance(CombatBehaviorContextChargingMovement* object)
 {
     if (CombatBehaviorContextChargingMovement_CheckShouldFlipThrow(object, true)) {
         return real_3f800000;
@@ -1292,14 +1296,14 @@ struct CombatBehaviorContextChargingMovement
 {
     uint8_t unknown000[0x20];
     uint32_t hMoveTarget;
-    void SetMoveTarget(const Actor* source);
+    void SetMoveTarget(Actor* source);
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* result);
 
-void CombatBehaviorContextChargingMovement::SetMoveTarget(const Actor* source)
+void CombatBehaviorContextChargingMovement::SetMoveTarget(Actor* source)
 {
     uint32_t field;
     if (source && (source->m_uiRefCount & 0x3ff) == 0)
@@ -1858,6 +1862,7 @@ void CombatBehaviorSideswipe::CombatBehaviorSideswipe_SaveGame(BGSSaveFormBuffer
 
 // @f4 0x1408492f0
 namespace ns_CombatBehaviorSideswipe_LoadGame {
+class BGSLoadFormBuffer;
 // Refcounted combat object; the first two vtable slots are its destructor and DeleteThis. // src: PDB 1.10.155
 struct CombatObject
 {
@@ -1876,14 +1881,14 @@ struct CombatBehaviorSideswipe
     CombatObject* spTargetLocationSearchResult;// +0x20
     CombatObject* spSearchData;                // +0x28
     unsigned int uiConsecutiveSideswipePathFailures; // +0x30
-    void LoadGame(void* loadGameBuffer);
+    void LoadGame(BGSLoadFormBuffer* loadGameBuffer);
 };
 
 CombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* loadGameBuffer);
 void BGSLoadGameBuffer_LoadDataEndian(void* loadGameBuffer, void* data, unsigned int length, unsigned int count);
 
 // CombatBehaviorSideswipe::LoadGame // src: PDB 1.10.155
-void CombatBehaviorSideswipe::LoadGame(void* loadGameBuffer)
+void CombatBehaviorSideswipe::LoadGame(BGSLoadFormBuffer* loadGameBuffer)
 {
     CombatObject* loaded = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(loadGameBuffer);
     CombatObject* previous = spPath;
@@ -2404,6 +2409,7 @@ void CombatBehaviorWithdraw::CombatBehaviorWithdraw_SaveGame(BGSSaveFormBuffer* 
 
 // @f4 0x140849f90
 namespace ns_CombatBehaviorWithdraw_LoadGame {
+class BGSLoadFormBuffer;
 class RefObject {
 public:
     virtual void Unknown();
@@ -2445,13 +2451,13 @@ struct CombatBehaviorWithdraw {
     RefPointer spAimController;
     RefPointer spDisableActionController;
     uint8_t bRelentMode;
-    void CombatBehaviorWithdraw_LoadGame(void* source);
+    void CombatBehaviorWithdraw_LoadGame(BGSLoadFormBuffer* source);
 };
 
 RefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 void BGSLoadGameBuffer_LoadDataEndian(void* source, void* value, uint32_t size, uint32_t alignment);
 
-void CombatBehaviorWithdraw::CombatBehaviorWithdraw_LoadGame(void* source)
+void CombatBehaviorWithdraw::CombatBehaviorWithdraw_LoadGame(BGSLoadFormBuffer* source)
 {
     spPath = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
     spAimController = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
@@ -4009,6 +4015,7 @@ void CombatBehaviorSprintAway_ProcessEvent(CombatBehaviorSideswipe* self, const 
 
 // @f4 0x14084b460
 namespace ns_CombatBehaviorSprintAway_SaveGame {
+class BGSSaveFormBuffer;
 // Callee at 0x14108bbf0: feeds one tagged value into the object in rcx.
 void CombatObjectT_Save_CombatObject(void* collector, void* value);
 
@@ -4019,11 +4026,11 @@ struct CombatBehaviorSprintAway {
     BSSpinLock lock;
     CombatPath* spPath;
     CombatAimController* spAimController;
-    void SaveGame(void* collector);
+    void SaveGame(BGSSaveFormBuffer* collector);
 };
 
 // Visit both values held by this pair with the given collector.
-void CombatBehaviorSprintAway::SaveGame(void* collector)
+void CombatBehaviorSprintAway::SaveGame(BGSSaveFormBuffer* collector)
 {
     CombatObjectT_Save_CombatObject(collector, spPath);
     CombatObjectT_Save_CombatObject(collector, spAimController);
@@ -4504,6 +4511,7 @@ void CombatBehaviorAnimate::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x14084c4f0
 namespace ns_CombatBehaviorAOEAttack_SaveGame {
+class BGSSaveFormBuffer;
 void CombatObjectT_Save_CombatObject(void* self, void* arg);
 void AITimer_SaveGame(void* self, void* arg);
 
@@ -4513,10 +4521,10 @@ struct CombatBehaviorAOEAttack {
     CombatDisableAimController* spAimController;
     CombatPath* spPath;
     void* fAOEAttackTimer;
-    void SaveGame(void* rhs);
+    void SaveGame(BGSSaveFormBuffer* rhs);
 };
 
-void CombatBehaviorAOEAttack::SaveGame(void* rhs)
+void CombatBehaviorAOEAttack::SaveGame(BGSSaveFormBuffer* rhs)
 {
     CombatObjectT_Save_CombatObject(rhs, spAimController);
     CombatObjectT_Save_CombatObject(rhs, spPath);
@@ -4526,6 +4534,7 @@ void CombatBehaviorAOEAttack::SaveGame(void* rhs)
 
 // @f4 0x14084c540
 namespace ns_CombatBehaviorAOEAttack_LoadGame {
+class BGSLoadFormBuffer;
 
 
 struct Target {
@@ -4538,7 +4547,7 @@ extern NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(
 extern void AITimer_LoadGame(void* dest, void* object);
 
 // src: none; placeholder name.
-void CombatBehaviorAOEAttack_LoadGame(Target* self, void* object)
+void CombatBehaviorAOEAttack_LoadGame(Target* self, BGSLoadFormBuffer* object)
 {
     self->m_first = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(object);
     self->m_second = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(object);
@@ -4876,19 +4885,20 @@ extern "C" void CombatPathingGoalPolicyCharge_Setup(void* self)
 
 // @f4 0x140851d70
 namespace ns_CombatPathingGoalPolicyCharge_SaveGame {
+class BGSSaveGameBuffer;
 // src: reasoned name. The fields this function touches.
 class CombatChargingSearchData;
 struct CombatPathingGoalPolicyCharge {
     char unk0[0x30];
     CombatChargingSearchData* spSearchData;  // 30
-    void SaveGame(void* target);
+    void SaveGame(BGSSaveGameBuffer* target);
 };
 
 void CombatPathingGoalPolicyFindTargetLocation_SaveGame(CombatPathingGoalPolicyCharge* record);  // the first step
 void CombatObjectT_Save_CombatObject(void* target, void* value);  // the call
 
 // src: reasoned name. Runs the first step, then calls 0x14108bbf0 on the target with the value at +0x30.
-void CombatPathingGoalPolicyCharge::SaveGame(void* target)
+void CombatPathingGoalPolicyCharge::SaveGame(BGSSaveGameBuffer* target)
 {
     CombatPathingGoalPolicyFindTargetLocation_SaveGame(this);
     CombatObjectT_Save_CombatObject(target, spSearchData);
@@ -5007,7 +5017,7 @@ struct CombatNavmeshSearchNode
     float Location_y;
 };
 
-uint32_t CombatPathingSearchPolicyCharge_GetNodeKey(CombatPathingSearchPolicyCharge* object, const CombatNavmeshSearchNode* params)
+uint32_t CombatPathingSearchPolicyCharge_GetNodeKey(CombatPathingSearchPolicyCharge* object, const CombatNavmeshSearchNode& params)
 {
     uint32_t flags;
     CombatNavmeshSearch* holder = object->pSearch;
@@ -5020,8 +5030,8 @@ uint32_t CombatPathingSearchPolicyCharge_GetNodeKey(CombatPathingSearchPolicyCha
     {
         flags = object->spSearchData->uiDirection;
     }
-    int32_t lowValue = static_cast<int32_t>(params->Location_y);
-    int32_t highValue = static_cast<int32_t>(params->Location_x);
+    int32_t lowValue = static_cast<int32_t>(params.Location_y);
+    int32_t highValue = static_cast<int32_t>(params.Location_x);
     return (static_cast<uint32_t>((lowValue & 0x3fff) << 4)
           | static_cast<uint32_t>((highValue << 18) & 0xfffc0000))
           | flags;
@@ -5650,18 +5660,19 @@ extern "C" void CombatPathingSearchPolicyWithdraw_SaveGame(CombatPathingSearchPo
 
 // @f4 0x140853770
 namespace ns_CombatPathingSearchPolicyWithdraw_LoadGame {
+class BGSLoadGameBuffer;
 // src: reasoned name. An object with a 4-byte value at +0x18 that is written out.
 struct CombatPathingSearchPolicyWithdraw {
     char unk00[0x18];
     uint32_t fGoalDirection;  // 18
-    void LoadGame(void* stream);
+    void LoadGame(BGSLoadGameBuffer* stream);
 };
 
 void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyWithdraw* object);  // the first step
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t count);  // writes the data
 
 // src: reasoned name (one instance of a save template). Runs the first step, then writes the 4-byte value.
-void CombatPathingSearchPolicyWithdraw::LoadGame(void* stream)
+void CombatPathingSearchPolicyWithdraw::LoadGame(BGSLoadGameBuffer* stream)
 {
     CombatPathingSearchPolicyStandard_LoadGame(this);
     BGSLoadGameBuffer_LoadDataEndian(stream, &fGoalDirection, 4, 4);
@@ -21260,7 +21271,7 @@ struct CombatBehaviorTreeWrapperNode
     void* m_wrapped;                     // 0x28
 };
 
-CombatBehaviorTreeWrapperNode* CombatBehaviorTreeWrapperNode_ctor(CombatBehaviorTreeWrapperNode* self, void* wrapped)
+CombatBehaviorTreeWrapperNode* CombatBehaviorTreeWrapperNode_ctor(CombatBehaviorTreeWrapperNode* self, CombatBehaviorTreeNode* wrapped)
 {
     CombatBehaviorTreeNode_ctor(self);
     self->m_wrapped = wrapped;

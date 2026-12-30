@@ -508,7 +508,7 @@ struct CombatThreat
 	unsigned int ThreatAngle_z;
 };
 
-void CombatThreat_CalculateLocationData(CombatThreat* apThis, TESObjectREFR* apArg1)
+void CombatThreat_CalculateLocationData(CombatThreat* apThis, const TESObjectREFR* apArg1)
 {
 	apThis->ThreatLocation_x = apArg1->data_Location_x;
 	apThis->ThreatLocation_y = apArg1->data_Location_y;
@@ -1366,6 +1366,8 @@ void CombatThreatMap::AddThreat(TESObjectREFR* apRef, float afRadius, float afDa
 
 // @f4 0x1410a84d0
 namespace ns_CombatThreatMap_AddThreat_Actor {
+class Actor;
+class CombatThreatMap;
 // src: PC_PDB_2019 0x1410a84d0
 
 extern float real_3f800000;
@@ -1433,7 +1435,7 @@ float Actor_GetHeight(void* actor);
 uint32_t CombatObjectBase_GenerateClassType(const char* name);
 void CombatThreatMap_AddThreat_CombatThreatData(void* manager, const ThreatInfo* info);
 
-void CombatThreatMap_AddThreat_Actor(void* manager, void* actor, Controller* controller,
+void CombatThreatMap_AddThreat_Actor(CombatThreatMap* manager, Actor* actor, Controller* controller,
                    Context* context)
 {
     float radius = context->unk00->Data_fDamageMult;
@@ -2168,6 +2170,9 @@ float CombatThreatMap::FindThreats(
 
 // @f4 0x1410a8db0
 namespace ns_CombatThreatMap_CalculateThreatScore_NiPoint3_CombatThreat {
+class Actor;
+class CombatThreat;
+class CombatThreatMap;
 // A reference-counted engine object: a vtable, then the count at +0x08.
 // src: reasoned name
 struct NiRefObject
@@ -8196,11 +8201,11 @@ struct CombatThreat {
     uint64_t unk40;
     uint64_t unk48;
     uint32_t Flags;
-    bool QFlag(uint32_t mask);
+    bool QFlag(int mask);
 };
 
 // True when any bit of the mask is set in the word at 0x50.
-bool CombatThreat::QFlag(uint32_t mask)
+bool CombatThreat::QFlag(int mask)
 {
     return (Flags & mask) != 0;
 }

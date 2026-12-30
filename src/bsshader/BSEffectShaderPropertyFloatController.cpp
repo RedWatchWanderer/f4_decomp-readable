@@ -149,16 +149,16 @@ struct BSEffectShaderPropertyFloatController {
     char unknown000[0x50];
     uint32_t uiType;
 
-    void BSEffectShaderPropertyFloatController_LoadBinary(NiStream* file);
+    void BSEffectShaderPropertyFloatController_LoadBinary(NiStream& file);
 };
 
 void NiFloatInterpController_LoadBinary(BSEffectShaderPropertyFloatController* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController_LoadBinary(NiStream* file)
+void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController_LoadBinary(NiStream& file)
 {
-    NiFloatInterpController_LoadBinary(this, file);
-    NiBinaryStream* s = file->m_pkIstr;
+    NiFloatInterpController_LoadBinary(this, &file);
+    NiBinaryStream* s = file.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&uiType, 4);
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_LoadBinary
@@ -171,11 +171,11 @@ struct NiStream;
 extern __declspec(thread) unsigned int etMemContextS;
 void NiFloatInterpController_LinkObject(BSEffectShaderPropertyFloatController* controller, NiStream* stream) throw();
 
-void BSEffectShaderPropertyFloatController_LinkObject(BSEffectShaderPropertyFloatController* controller, NiStream* stream) {
+void BSEffectShaderPropertyFloatController_LinkObject(BSEffectShaderPropertyFloatController* controller, NiStream& stream) {
     const unsigned int kShaderControllerContext = 0x1C;
     const unsigned int previousContext = etMemContextS;
     etMemContextS = kShaderControllerContext;
-    NiFloatInterpController_LinkObject(controller, stream);
+    NiFloatInterpController_LinkObject(controller, &stream);
     etMemContextS = previousContext;
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_LinkObject
@@ -244,7 +244,7 @@ public:
     virtual void LoadBinary();
     virtual void LinkObject();
     virtual void RegisterStreamables();
-    virtual void BSEffectShaderPropertyFloatController_SaveBinary(NiStream* stream);
+    virtual void BSEffectShaderPropertyFloatController_SaveBinary(NiStream& stream);
 
     void NiFloatInterpController_SaveBinary(NiStream* stream);
 
@@ -252,10 +252,10 @@ public:
     float uiType;                    // 0x50
 };
 
-void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController_SaveBinary(NiStream* stream)
+void BSEffectShaderPropertyFloatController::BSEffectShaderPropertyFloatController_SaveBinary(NiStream& stream)
 {
-    NiFloatInterpController_SaveBinary(stream);
-    NiBinaryStream* out = stream->m_pkOstr;
+    NiFloatInterpController_SaveBinary(&stream);
+    NiBinaryStream* out = stream.m_pkOstr;
     out->m_uiAbsoluteCurrentPos += out->Write(&uiType, 4);
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_SaveBinary
@@ -654,10 +654,10 @@ struct BSEffectShaderPropertyFloatController {
     uint64_t m_spNext;
     uint64_t m_spInterpolator;
     int uiType;
-    void SetType(int value);
+    void SetType(unsigned int value);
 };
 
-void BSEffectShaderPropertyFloatController::SetType(int value) {
+void BSEffectShaderPropertyFloatController::SetType(unsigned int value) {
     uiType = value;
 }
 }   // namespace ns_BSEffectShaderPropertyFloatController_SetType

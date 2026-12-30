@@ -745,9 +745,10 @@ float Actor::CombatUtilities_GetAttackerTargetExtents_Actor(Actor* other)
 
 // @f4 0x1410aea60
 namespace ns_CombatUtilities_GetAttackerTargetCollisionExtents {
+class TESObjectREFR;
 extern "C" float CombatUtilities_GetForwardCollisionExtent(void* self);
 
-extern "C" float CombatUtilities_GetAttackerTargetCollisionExtents(void* a, void* b)
+extern "C" float CombatUtilities_GetAttackerTargetCollisionExtents(TESObjectREFR* a, TESObjectREFR* b)
 {
     float xmm7;
     if (a != nullptr) {
@@ -2009,6 +2010,7 @@ bool CombatUtilities_CalculateProjectileTrajectory(const NiPoint3 &start, const 
 
 // @f4 0x1410b04d0
 namespace ns_CombatUtilities_IsTargetWithinStrikeAngle {
+class BGSAttackData;
 struct TESObjectREFR;
 struct Actor;
 
@@ -2027,7 +2029,7 @@ struct Actor
 void* Actor_GetActorRotation(void*, void*, void*);
 void* CombatUtilities_IsTargetWithinStrikeAngle_NiPoint3(void*, void*, void*, void*, void*, void*, float, void*, unsigned char);
 
-void CombatUtilities_IsTargetWithinStrikeAngle(Actor* apArg1, TESObjectREFR* apArg2, void* apArg3, float apArg4, void* apArg5, unsigned char apArg6)
+void CombatUtilities_IsTargetWithinStrikeAngle(Actor* apArg1, TESObjectREFR* apArg2, BGSAttackData* apArg3, float apArg4, void* apArg5, bool apArg6)
 {
     unsigned char tmp[16];
     CombatUtilities_IsTargetWithinStrikeAngle_NiPoint3(apArg1, apArg2, &apArg1->md0, (Actor_GetActorRotation(apArg1, tmp, apArg3)), &apArg2->md0, apArg3, apArg4, apArg5, apArg6);
@@ -2295,9 +2297,10 @@ bool Actor::CombatUtilities_IsActorUsingMelee() {
 
 // @f4 0x1410b2080
 namespace ns_CombatUtilities_IsActorUsingRanged {
+class Actor;
 extern "C" void AIProcess_ForEachEquippedItem_lambda_a35ff238(void* self, uint8_t flag, void* out);
 
-extern "C" uint8_t CombatUtilities_IsActorUsingRanged(void* self)
+extern "C" uint8_t CombatUtilities_IsActorUsingRanged(Actor* self)
 {
     void* obj = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x300);
     uint8_t result = 0;
@@ -2393,7 +2396,7 @@ bool Actor_Request360LOS(Actor* self, void* arg, int mode);
 bool CombatState_CheckTargetEngaged(void* handle);
 extern Actor* TESObjectREFR_pPlayerRefr;
 
-bool CombatUtilities_IsActorEngagingTarget(Actor* self, void* arg)
+bool CombatUtilities_IsActorEngagingTarget(Actor* self, Actor* arg)
 {
     bool result = false;
     if (CombatUtilities_IsActorFightingTarget(self, arg))
@@ -2762,11 +2765,12 @@ bool CombatUtilities::IsActorThreateningTarget(Actor* apActor, Actor* apTarget) 
 
 // @f4 0x1410b2350
 namespace ns_CombatUtilities_CanActorExistInTargetSpace {
+class Actor;
 extern "C" void* TESObjectREFR_GetWorldLocation(void* self, void* out);
 extern "C" bool TESObjectREFR_GetRefPersists(void* self);
 extern "C" bool BGSWorldLocation_IsLocationLoaded(void* self);
 
-extern "C" bool CombatUtilities_CanActorExistInTargetSpace(void* self, void* arg)
+extern "C" bool CombatUtilities_CanActorExistInTargetSpace(Actor* self, Actor* arg)
 {
     uint8_t buf[0x20];
     void* result = TESObjectREFR_GetWorldLocation(arg, buf);
@@ -3163,16 +3167,16 @@ struct NiPoint3
 extern "C" float fCombatPathingHeightOffsetMult_uValue_str;
 
 // Squared distance between two vertical spans.  src: reasoned name
-float CombatUtilities_CalculatePathingDistanceSquared(const NiPoint3* a, const NiPoint3* b, float heightA, float heightB)
+float CombatUtilities_CalculatePathingDistanceSquared(const NiPoint3& a, const NiPoint3& b, float heightA, float heightB)
 {
-    float dx = a->x - b->x;
-    float dy = a->y - b->y;
+    float dx = a.x - b.x;
+    float dy = a.y - b.y;
 
     float dz;
-    if (!(a->z + heightA >= b->z))
-        dz = b->z - a->z - heightA;
-    else if (!(b->z + heightB >= a->z))
-        dz = a->z - b->z - heightB;
+    if (!(a.z + heightA >= b.z))
+        dz = b.z - a.z - heightA;
+    else if (!(b.z + heightB >= a.z))
+        dz = a.z - b.z - heightB;
     else
         dz = 0.0f;
 
@@ -3247,6 +3251,7 @@ float CombatUtilities_CalculateAnticipatedMeleeDistanceSquared(uint8_t* apAttack
 
 // @f4 0x1410b6a90
 namespace ns_CombatUtilities_CalculateDistanceSquared_TESObjectREFR {
+class TESObjectREFR;
 extern "C" void TESObjectREFR_GetWorldLocation(void* self, void* out);
 extern "C" void BGSWorldLocation_GetDistanceSquared(void* a, void* b);
 
@@ -4595,14 +4600,14 @@ struct NiPoint3 {
     float z;
 };
 
-extern "C" NiPoint3* CombatUtilities_CalculateHeadingVector(float angle, NiPoint3* out)
+extern "C" NiPoint3* CombatUtilities_CalculateHeadingVector(float angle, NiPoint3& out)
 {
     float s = sinf_2(angle);
-    out->x = s;
+    out.x = s;
     float c = cosf_2(angle);
-    out->z = 0.0f;
-    out->y = c;
-    return out;
+    out.z = 0.0f;
+    out.y = c;
+    return &out;
 }
 }   // namespace ns_CombatUtilities_CalculateHeadingVector
 
@@ -4618,14 +4623,14 @@ public:
 
 extern void BSUtilities_RotateVector(NiPoint3*, float, int);
 
-NiPoint3* CombatUtilities_CalculateHeadingVector_2(float a, float b, NiPoint3* obj)
+NiPoint3* CombatUtilities_CalculateHeadingVector_2(float a, float b, NiPoint3& obj)
 {
-    obj->y = 1.0f;
-    obj->z = 0.0f;
-    obj->x = 0;
-    BSUtilities_RotateVector(obj, -b, 0);
-    BSUtilities_RotateVector(obj, -a, 2);
-    return obj;
+    obj.y = 1.0f;
+    obj.z = 0.0f;
+    obj.x = 0;
+    BSUtilities_RotateVector(&obj, -b, 0);
+    BSUtilities_RotateVector(&obj, -a, 2);
+    return &obj;
 }
 }   // namespace ns_CombatUtilities_CalculateHeadingVector_2
 
@@ -4642,15 +4647,15 @@ struct NiPoint3
 void BSUtilities_RotateVector(NiPoint3*, float, unsigned int);
 void ActorUtils_ApplyActorRotation(const NiPoint3*, NiPoint3*);
 
-NiPoint3* CombatUtilities_CalculateHeadingVector_3(float afAimHeadingAngle, float afAimLookingAngle, const NiPoint3* actorRotation, NiPoint3* headingVector)
+NiPoint3* CombatUtilities_CalculateHeadingVector_3(float afAimHeadingAngle, float afAimLookingAngle, const NiPoint3& actorRotation, NiPoint3& headingVector)
 {
-    headingVector->x = 0.0f;
-    headingVector->y = 1.0f;
-    headingVector->z = 0.0f;
-    BSUtilities_RotateVector(headingVector, -afAimLookingAngle, 0);
-    BSUtilities_RotateVector(headingVector, -afAimHeadingAngle, 2);
-    ActorUtils_ApplyActorRotation(actorRotation, headingVector);
-    return headingVector;
+    headingVector.x = 0.0f;
+    headingVector.y = 1.0f;
+    headingVector.z = 0.0f;
+    BSUtilities_RotateVector(&headingVector, -afAimLookingAngle, 0);
+    BSUtilities_RotateVector(&headingVector, -afAimHeadingAngle, 2);
+    ActorUtils_ApplyActorRotation(&actorRotation, &headingVector);
+    return &headingVector;
 }
 }   // namespace ns_CombatUtilities_CalculateHeadingVector_3
 
@@ -4695,6 +4700,8 @@ bool Actor::CombatUtilities_CheckEncounterZoneBoundary(BGSEncounterZone* zone)
 
 // @f4 0x1410b7eb0
 namespace ns_CombatUtilities_CalculateItemMaxRange {
+class Actor;
+class TESForm;
 struct CombatUtilities_CalculateItemMaxRange_Pair
 {
     float first;
@@ -4704,7 +4711,7 @@ struct CombatUtilities_CalculateItemMaxRange_Pair
 void CombatUtilities_CalculateItemRanges(void* a, void* b, CombatUtilities_CalculateItemMaxRange_Pair* result, void* c);
 
 // Reasoned: the second value of the computed pair.
-float CombatUtilities_CalculateItemMaxRange(void* a, void* b, void* c)
+float CombatUtilities_CalculateItemMaxRange(Actor* a, void* b, TESForm* c)
 {
     CombatUtilities_CalculateItemMaxRange_Pair result = { 0.0f, 0.0f };
     CombatUtilities_CalculateItemRanges(a, b, &result, c);
@@ -5022,6 +5029,8 @@ uint8_t CombatUtilities_IsSecondaryItem(uint64_t arItem)
 
 // @f4 0x1410b82a0
 namespace ns_CombatUtilities_CalculateAttackRange {
+class Actor;
+class TESObjectREFR;
 // addr: 0x1410b82a0
 // src: reasoned name -- wrapper passing a zeroed byte and a pointer to arg1 to CalculateActorRange_lambda_cfb6b9c1_lambda_5917634f
 
@@ -5029,7 +5038,7 @@ void CalculateActorRange_lambda_cfb6b9c1_lambda_5917634f(void*, void*, void*, vo
 
 struct Flag { char c; };
 
-void CombatUtilities_CalculateAttackRange(void* a, void* b)
+void CombatUtilities_CalculateAttackRange(Actor* a, TESObjectREFR* b)
 {
     Flag flag = {};
     void* ctx = &a;
@@ -5039,6 +5048,7 @@ void CombatUtilities_CalculateAttackRange(void* a, void* b)
 
 // @f4 0x1410b82e0
 namespace ns_CombatUtilities_CalculateAccurateAttackRange {
+class TESObjectREFR;
 struct Value
 {
     void*  m_pSelf;    // 0x00
@@ -5064,6 +5074,8 @@ float CombatUtilities_CalculateAccurateAttackRange(void* self, void* apTarget)
 
 // @f4 0x1410b8320
 namespace ns_CombatUtilities_CalculateMeleeAttackRange {
+class Actor;
+class TESObjectREFR;
 // Runs the visitor over the object with the context.  src: reasoned name
 extern "C" float CalculateActorRange_lambda_5479c1d4_lambda_cb0c6d3a(void* a1, void* a2, unsigned char* aFlag, void** aContext);
 
@@ -5075,7 +5087,7 @@ struct Flag
 
 // Runs the visitor with the parameter as its context.
 // src: reasoned name
-float CombatUtilities_CalculateMeleeAttackRange(void* self, void* apTarget)
+float CombatUtilities_CalculateMeleeAttackRange(void* self, TESObjectREFR* apTarget)
 {
     Flag flag = Flag();
     void** p = &self;
@@ -5085,6 +5097,8 @@ float CombatUtilities_CalculateMeleeAttackRange(void* self, void* apTarget)
 
 // @f4 0x1410b8360
 namespace ns_CombatUtilities_CalculatePhysicalAttackRange {
+class Actor;
+class TESObjectREFR;
 // Runs the visitor over the object with the context.  src: reasoned name
 extern "C" float CalculateActorRange_lambda_563a82c3_lambda_ba5e8452(void* a1, void* a2, unsigned char* aFlag, void** aContext);
 
@@ -5096,7 +5110,7 @@ struct Flag
 
 // Runs the visitor with the parameter as its context.
 // src: reasoned name
-float CombatUtilities_CalculatePhysicalAttackRange(void* self, void* apTarget)
+float CombatUtilities_CalculatePhysicalAttackRange(void* self, TESObjectREFR* apTarget)
 {
     Flag flag = Flag();
     void** p = &self;
@@ -5106,6 +5120,8 @@ float CombatUtilities_CalculatePhysicalAttackRange(void* self, void* apTarget)
 
 // @f4 0x1410b83a0
 namespace ns_CombatUtilities_CalculatePrimaryAttackRange {
+class Actor;
+class TESObjectREFR;
 // Runs the visitor over the object with the context.  src: reasoned name
 extern "C" void CalculateActorRange_lambda_855d791c_lambda_e8bcdb62(void* a1, void* a2, unsigned char* aFlag, void** aContext);
 
@@ -5117,7 +5133,7 @@ struct Flag
 
 // Runs the visitor with the parameter as its context.
 // src: reasoned name
-void CombatUtilities_CalculatePrimaryAttackRange(void* self, void* apTarget)
+void CombatUtilities_CalculatePrimaryAttackRange(void* self, TESObjectREFR* apTarget)
 {
     Flag flag = Flag();
     void** p = &self;
@@ -5458,12 +5474,12 @@ void  ActorUtils_ApplyActorRotationInverse(Space* space, NiPoint3* point); // co
 void* CombatUtilities_GetAimAnglesFromVector(const NiPoint3* point, void* first, void* second);
 
 // Converts a copy of the point into the given space and passes it on.
-void* CombatUtilities_GetAimAnglesFromVector_2(const NiPoint3* point, Space* space, void* first, void* second)
+void* CombatUtilities_GetAimAnglesFromVector_2(const NiPoint3& point, Space* space, void* first, void* second)
 {
     NiPoint3 local;
-    local.x = point->x;
-    local.y = point->y;
-    local.z = point->z;
+    local.x = point.x;
+    local.y = point.y;
+    local.z = point.z;
     ActorUtils_ApplyActorRotationInverse(space, &local);
     return CombatUtilities_GetAimAnglesFromVector(&local, first, second);
 }

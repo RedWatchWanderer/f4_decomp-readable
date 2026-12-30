@@ -273,7 +273,7 @@ void BSResource_EntryQueue_Push_BGSDistantObjectBlock(__int64, __int64);
 void BSResource_REntryCache_ForEach_lambda_3ad60681(__int64, __int64);
 unsigned char BSResource_EntryDBBaseUtil_ReleaseEntryAction(__int64);
 
-void BGSBtoDB_OutputCache(__int64 apStream, int auiMinReferences)
+void BGSBtoDB_OutputCache(__int64 apStream, unsigned int auiMinReferences)
 {
     struct { __int64 q[52]; } lframe;
     __int64 v1004;
@@ -455,7 +455,7 @@ void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObje
 // src: reasoned name (queues a file load; the real name is not known yet).
 // Builds the file's path from the source's name, queues the load for the owner and returns the queue's result; a
 // result of 6 runs the failure hook, and any result other than 0 or 6 resets the owner.
-uint32_t BGSBtoDB_Request(A7490Owner* owner, BGSTerrainNode* source, uint32_t unk3, uint16_t unk1, uint16_t unk2)
+uint32_t BGSBtoDB_Request(A7490Owner* owner, BGSTerrainNode* source, int unk3, short unk1, short unk2)
 {
     char path[0x104];
     BGSTerrainUtils_BuildObjectMeshFileName(path, sizeof(path), source->pManager->pWorld->GetFileName(), unk1, unk2, unk3);
@@ -587,7 +587,7 @@ int BSResource_EntryDBBase_Demand_BGSBtoDB_ID_BGSDistantObjectBlock(void* manage
 void BGSBtoDB_DBTraits_ArgsType_dtor(WorkArea* area);
 void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(void* arg1, int mode);
 
-int BGSBtoDB_Demand(void* arResult, BGSTerrainNode* apNode, uint32_t aiLevel, uint16_t asCellX, uint16_t asCellY)
+int BGSBtoDB_Demand(void* arResult, BGSTerrainNode* apNode, int aiLevel, short asCellX, short asCellY)
 {
     int result = (int)aiLevel;
     if (BSResource_IEntryDB_QCanRequestWait(arResult, apNode, aiLevel, asCellX))

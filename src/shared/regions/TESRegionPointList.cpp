@@ -18,6 +18,7 @@
 
 // @f4 0x140296fa0
 namespace ns_TESRegionPointList_ScaleResult_Matches {
+class TESRegionPoint;
 extern float real_3a83126f;
 extern bool TESRegionPoint_operator_eq(void* a, void* b);
 
@@ -142,11 +143,11 @@ namespace ns_TESRegionPointList_SetDistanceInsideAtMax {
 struct TESRegionPointList {
     uint8_t unknown0[44];
     int value;
-    void SetDistanceInsideAtMax(int value);
+    void SetDistanceInsideAtMax(unsigned int value);
 };
 
 // Stores the incoming value into the object's field.
-void TESRegionPointList::SetDistanceInsideAtMax(int value) { this->value = value; }
+void TESRegionPointList::SetDistanceInsideAtMax(unsigned int value) { this->value = value; }
 }   // namespace ns_TESRegionPointList_SetDistanceInsideAtMax
 
 // @f4 0x140297670

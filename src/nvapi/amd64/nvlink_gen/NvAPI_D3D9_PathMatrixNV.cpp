@@ -12,7 +12,7 @@ extern void (*g_nvapi_callReturn)(unsigned int, unsigned long long, int);
 NvAPI_Status ValidateModuleHandle(NVAPI_MODULE_ID id);
 
 // src: PC_PDB_2019 0x142955440
-NvAPI_Status NvAPI_D3D9_PathMatrixNV(int context, int paramType, void* value)
+NvAPI_Status NvAPI_D3D9_PathMatrixNV(unsigned long context, int paramType, void* value)
 {
     NVAPI_MODULE_ID nvapiModuleId = 0;
     g_module_numApiInUse[nvapiModuleId] += 1;

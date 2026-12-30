@@ -899,7 +899,7 @@ struct TES {
     TESWorldSpace* pWorldSpace;
 };
 
-extern "C" void TES_ClearAllCells(TES* self, uint8_t a, uint8_t b)
+extern "C" void TES_ClearAllCells(TES* self, bool a, bool b)
 {
     if (a == 0) {
         BGSWaterCollisionManager_SetAllEnabled(nullptr);
@@ -1612,6 +1612,7 @@ IO_TASK_PRIORITY TES::GetCellPriority(const TESObjectCELL* apCell, NiPoint3* apP
 
 // @f4 0x1400f8c40
 namespace ns_TES_GetCellForPoint {
+class TESObjectCELL;
 // src: PC_PDB_2019 0x1400f8c40
 
 extern "C" float real_3f800000;
@@ -1849,7 +1850,7 @@ struct TES {
     void* unkc8;
     void* unkd0;
     TESWorldSpace* pWorldSpace;
-    void RunAnimations(RunAnimationsParams* data);
+    void RunAnimations(RunAnimationsParams& data);
 };
 
 void TESObjectCELL_RunAnimations(Target* target, RunAnimationsParams* data);
@@ -1859,22 +1860,22 @@ void* TESWorldSpace_GetSkyCell(void* source);
 extern uint8_t TES_bCollisionDisable;
 extern float fCellAppTime;
 
-void TES::RunAnimations(RunAnimationsParams* data)
+void TES::RunAnimations(RunAnimationsParams& data)
 {
     float t = fCellAppTime;
     if (!TES_bCollisionDisable) {
-        t += data->fDeltaTime;
+        t += data.fDeltaTime;
         fCellAppTime = t;
     }
-    data->fElapsedTime = t;
+    data.fElapsedTime = t;
     if (pInteriorCell)
-        TESObjectCELL_RunAnimations(pInteriorCell, data);
+        TESObjectCELL_RunAnimations(pInteriorCell, &data);
     else
         GridCellArray_RunAnimations(pGridCellA);
     if (pWorldSpace) {
         Target* t2 = (Target*)TESWorldSpace_GetSkyCell(pWorldSpace);
         if (t2)
-            TESObjectCELL_RunAnimations(t2, data);
+            TESObjectCELL_RunAnimations(t2, &data);
     }
 }
 }   // namespace ns_TES_RunAnimations
@@ -1917,7 +1918,7 @@ bool TESWorldSpace_GetNoSky(TESWorldSpace* holder);
 void Sky_SetMode(Sky* process, uint32_t mode);
 
 struct ActorPackage {
-    void TES_SetAtmosphere(const TESObjectCELL* data);
+    void TES_SetAtmosphere(TESObjectCELL* data);
 
     uint8_t unk00[0x98];
     Sky* process;
@@ -1926,7 +1927,7 @@ struct ActorPackage {
 };
 
 // Picks the process mode from the package flags (or the holder's target) and applies it.
-void ActorPackage::TES_SetAtmosphere(const TESObjectCELL* data) {
+void ActorPackage::TES_SetAtmosphere(TESObjectCELL* data) {
     if (!process->eMode) {
         return;
     }
@@ -2190,14 +2191,14 @@ struct TES
     uint8_t gridData[0x48];
     int32_t iCurrentGridX;
     int32_t iCurrentGridY;
-    void LoadGridCell(const TESObjectCELL* cell);
+    void LoadGridCell(TESObjectCELL* cell);
 };
 
 extern int32_t uGridsToLoad_uValue_str;
 void TESObjectCELL_GetDataXandY(const TESObjectCELL* cell, int32_t* x, int32_t* y);
 void TES_LoadGridCell_int(TES* grid, int32_t indexX, int32_t indexY, int32_t cellX, int32_t cellY);
 
-void TES::LoadGridCell(const TESObjectCELL* cell)
+void TES::LoadGridCell(TESObjectCELL* cell)
 {
     if (cell->cellFlags & 1)
     {
@@ -2455,6 +2456,7 @@ uint16_t TES::TES_GetDeadCount(void* key)
 
 // @f4 0x1400f9840
 namespace ns_TES_SaveWorld {
+class TES;
 extern "C" void memset_2(void* dst, int value, size_t count);
 extern "C" void* TESObjectCELL_GetbhkWorld(void* cell);
 extern "C" void bhkWorld_SaveSnapshot(void* world, const char* name);
@@ -2463,7 +2465,7 @@ extern "C" __declspec(dllimport) int __cdecl strcat_s(char* dst, size_t size, co
 extern "C" void* tes_2;
 extern "C" void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 
-extern "C" void TES_SaveWorld(void* self, const char* name)
+extern "C" void TES_SaveWorld(TES* self, const char* name)
 {
     if (name == nullptr) {
         return;
@@ -3360,13 +3362,14 @@ void TES::MoveToEndOfExteriorBuffer(TESObjectCELL* apCell)
 
 // @f4 0x1400fbba0
 namespace ns_TES_RemoveCellFromExteriorBuffer {
+class TESObjectCELL;
 class GridCellArray;
 struct TES {
     char pad_00[0x18];
     GridCellArray* pGridCellA;
     char pad_20[0x48];
     void** pExteriorBuffer;
-    void RemoveCellFromExteriorBuffer(void* item, bool notify);
+    void RemoveCellFromExteriorBuffer(TESObjectCELL* item, bool notify);
 };
 
 extern uint32_t iExteriorBufferSize_uValue_str;
@@ -3377,7 +3380,7 @@ extern BSTArrayBase PreloadedExtCellA_iSize;
 void GridCellArray_ClearItemForCell(void* handler);
 void TESDataHandler_UnloadCell_TESObjectCELL(void* registry, void* item);
 
-void TES::RemoveCellFromExteriorBuffer(void* item, bool notify)
+void TES::RemoveCellFromExteriorBuffer(TESObjectCELL* item, bool notify)
 {
     bool removed = false;
     uint32_t index = 0;
@@ -3982,6 +3985,7 @@ void TES_PreloadInterior(uint64_t self, uint64_t apCell)
 
 // @f4 0x1400fc5f0
 namespace ns_TES_LoadGame {
+class BGSLoadGameBuffer;
 // TES::LoadGame  // src: PDB 1.10.155
 
 extern "C" {
@@ -4013,7 +4017,7 @@ struct TES {
     void* pGridCellA;           // 0x18
     char pad1[0xC0];
     void* DeadCount_pBuffer;            // 0xe0 (BSTArray data pointer)
-    void LoadGame(void* apLoadGameBuffer);
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
 };
 
 class TESObjectCELL;
@@ -4028,7 +4032,7 @@ struct GridCellArray {
     unsigned int iDimension;    // 0x10
 };
 
-void TES::LoadGame(void* apLoadGameBuffer)
+void TES::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     unsigned int deadCount = BGSLoadGameBuffer_LoadVariableSizedValue(apLoadGameBuffer);
     BSTArray_SetSize_TESActorBase(&DeadCount_pBuffer, deadCount);
@@ -4106,10 +4110,11 @@ void TES::LoadGame(void* apLoadGameBuffer)
 
 // @f4 0x1400fcd40
 namespace ns_TES_IsHandleInQueuedRefArray {
+class TES;
 extern uint32_t LoadedQueuedRefArray_iSize;
 extern uint32_t* LoadedQueuedRefArray;
 
-bool TES_IsHandleInQueuedRefArray(void* unused, uint32_t* value)
+bool TES_IsHandleInQueuedRefArray(TES* unused, uint32_t* value)
 {
     uint32_t count = LoadedQueuedRefArray_iSize;
     uint32_t index = ~0u;
@@ -4683,10 +4688,10 @@ namespace ns_TES_SetAllowUnusedPurge {
 struct TES {
     char m_pad[0xca];
     unsigned char bAllowUnusedPurge;
-    void SetAllowUnusedPurge(unsigned char v);
+    void SetAllowUnusedPurge(bool v);
 };
 
-void TES::SetAllowUnusedPurge(unsigned char v) { bAllowUnusedPurge = v; }
+void TES::SetAllowUnusedPurge(bool v) { bAllowUnusedPurge = v; }
 }   // namespace ns_TES_SetAllowUnusedPurge
 
 // @f4 0x1400fde70
@@ -5493,7 +5498,7 @@ struct Req {
     uint32_t unk18;
 };
 
-extern "C" void TES_RangedNodeVisibilityChangedCB(NiNode* self, uint8_t flag)
+extern "C" void TES_RangedNodeVisibilityChangedCB(NiNode* self, bool flag)
 {
     void* rbx = BSFadeNode_FindParentFadeNode(self);
     if (rbx != nullptr) {
@@ -7035,6 +7040,7 @@ bool TES::IsInteriorBuffered(TESObjectCELL* apCell)
 
 // @f4 0x140100500
 namespace ns_TES_AddToBuffer {
+class TES;
 // A game object whose flags decide which dispatcher runs.  src: reasoned name
 struct TESObjectCELL {
     uint8_t pad000[0x40];
@@ -7045,7 +7051,7 @@ extern "C" void TES_AddToInteriorBuffer(void* self, TESObjectCELL* node);
 extern "C" void TES_AddToExteriorBuffer(void* self, TESObjectCELL* node);
 
 // Dispatches the node to the flagged or the plain handler.  src: reasoned name
-void TES_AddToBuffer(void* self, TESObjectCELL* node)
+void TES_AddToBuffer(TES* self, TESObjectCELL* node)
 {
     if (!node)
         return;
@@ -7174,7 +7180,7 @@ struct TES {
     Cell** pInteriorBuffer;
 };
 
-uint32_t TES_FreeInteriorBuffer(TES* manager, uint8_t flag)
+uint32_t TES_FreeInteriorBuffer(TES* manager, bool flag)
 {
     uint32_t removed = 0;
     for (uint32_t i = 0; i < iInteriorBufferSize_uValue_str; ++i) {
@@ -7195,6 +7201,7 @@ uint32_t TES_FreeInteriorBuffer(TES* manager, uint8_t flag)
 
 // @f4 0x140100720
 namespace ns_TES_IsExteriorBuffered {
+class TESObjectCELL;
 extern uint32_t iExteriorBufferSize_uValue_str;
 extern uint32_t PreloadedExtCellA_iSize;
 extern void** PreloadedExtCellA;
@@ -7204,7 +7211,7 @@ struct TES {
     void** pExteriorBuffer;
 };
 
-bool TES_IsExteriorBuffered(TES* object, void* value)
+bool TES_IsExteriorBuffered(TES* object, TESObjectCELL* value)
 {
     uint32_t count = iExteriorBufferSize_uValue_str;
     uint32_t i = 0;

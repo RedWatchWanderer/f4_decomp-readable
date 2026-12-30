@@ -80,7 +80,7 @@ public:
 class Actor
 {
 public:
-    float Actor_CalculateCombatStrength(void* key);
+    float Actor_CalculateCombatStrength(Actor* key);
 
     Item* Actor_CreateActorKnowledge(void* key);
     float Actor_CalculateDamagePerSecond(void* key);
@@ -94,7 +94,7 @@ extern float real_ff7fffff;
 Source* BSTSingletonImplicit_ActorValue_QInstance();
 float ActorKnowledge_CalculateDamagePerSecond(Item* item);
 
-float Actor::Actor_CalculateCombatStrength(void* key)
+float Actor::Actor_CalculateCombatStrength(Actor* key)
 {
     float base;
     if (key)
@@ -122,6 +122,7 @@ float Actor::Actor_CalculateCombatStrength(void* key)
 
 // @f4 0x140e00510
 namespace ns_Actor_CheckInCombat {
+class Actor;
 struct bhkCharacterController
 {
     char pad[0x300];
@@ -134,7 +135,7 @@ bhkCharacterController* Actor_GetCharController(void* self);
 float Actor_GetSpeedMult(void* self);
 bool Actor_IsMovementAnimationDriven(void* self);
 
-void Actor_CheckInCombat(void* self)
+void Actor_CheckInCombat(Actor* self)
 {
     bhkCharacterController* object = Actor_GetCharController(self);
     if (object && !object->IsLocked())

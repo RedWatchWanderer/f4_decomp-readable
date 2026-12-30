@@ -319,6 +319,7 @@ ExtraScriptedAnimDependence::~ExtraScriptedAnimDependence() throw()
 
 // @f4 0x1400c83c0
 namespace ns_ExtraAnimGraphPreload_ctor {
+class TESRace;
 struct ExtraAnimGraphPreload;
 struct Object2;
 struct Object3;
@@ -424,7 +425,7 @@ void* BSTArrayBase_ctor(void*);
 unsigned char BSTArrayBase_InitialReserve(Object3*, void*, int, int);
 void* BSTArrayHeapAllocator_ctor(void*);
 
-void* ExtraAnimGraphPreload_ctor(ExtraAnimGraphPreload* apThis, void* apRace)
+void* ExtraAnimGraphPreload_ctor(ExtraAnimGraphPreload* apThis, TESRace* apRace)
 {
     StackObj20 tmp;
     apThis->cEtype = 0xce;
@@ -1044,9 +1045,10 @@ void ExtraAnimGraphPreload::ReleaseFurnitureSubgraph()
 
 // @f4 0x1400c90a0
 namespace ns_ExtraEssentialProtected_SaveGame {
+class BGSSaveFormBuffer;
 void BGSSaveGameBuffer_SaveDataEndian(void*, void*, uint32_t, uint32_t, uint32_t);
 
-void ExtraEssentialProtected_SaveGame(char* self, void* arg)
+void ExtraEssentialProtected_SaveGame(char* self, BGSSaveFormBuffer* arg)
 {
     BGSSaveGameBuffer_SaveDataEndian(arg, self + 0x18, 1, 1, 0);
     BGSSaveGameBuffer_SaveDataEndian(arg, self + 0x19, 1, 1, 0);
@@ -1055,9 +1057,10 @@ void ExtraEssentialProtected_SaveGame(char* self, void* arg)
 
 // @f4 0x1400c9100
 namespace ns_ExtraEssentialProtected_LoadGame {
+class BGSLoadFormBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
-void ExtraEssentialProtected_LoadGame(char* self, void* arg)
+void ExtraEssentialProtected_LoadGame(char* self, BGSLoadFormBuffer* arg)
 {
     BGSLoadGameBuffer_LoadDataEndian(arg, self + 0x18, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(arg, self + 0x19, 1, 1);
@@ -1091,9 +1094,10 @@ void ExtraInvestedGold_SaveGame(uint32_t* src, BGSSaveFormBuffer* arr)
 
 // @f4 0x1400c91a0
 namespace ns_ExtraInvestedGold_LoadGame {
+class BGSLoadFormBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(void* a1, void* a2, uint32_t a3, uint32_t a4);
 
-void ExtraInvestedGold_LoadGame(char* self, void* apLoadGameBuffer)
+void ExtraInvestedGold_LoadGame(char* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x18, 4, 4);
 }
@@ -1101,6 +1105,7 @@ void ExtraInvestedGold_LoadGame(char* self, void* apLoadGameBuffer)
 
 // @f4 0x1400c9410
 namespace ns_ExtraVoiceType_SaveGame {
+class BGSSaveFormBuffer;
 struct ContainerObject {
     uint64_t unk00;
     uint64_t pObj;
@@ -1110,7 +1115,7 @@ struct ContainerObject {
 
 void BGSSaveGameBuffer_SaveFormID(void* data, int count, int index);
 
-void ExtraVoiceType_SaveGame(ContainerObject* container, void* data) {
+void ExtraVoiceType_SaveGame(ContainerObject* container, BGSSaveFormBuffer* data) {
     BGSSaveGameBuffer_SaveFormID(data, *(int*)((uint8_t*)container->data + 0x14), 0);
 }
 }   // namespace ns_ExtraVoiceType_SaveGame
@@ -8425,11 +8430,11 @@ struct Arg2
 	unsigned int u8;
 };
 
-BSPathingSplineKey* BSPathingSplineKey_ctor(BSPathingSplineKey* apThis, NiPoint3* apArg1, Arg2* apArg2)
+BSPathingSplineKey* BSPathingSplineKey_ctor(BSPathingSplineKey* apThis, const NiPoint3& apArg1, Arg2* apArg2)
 {
-	apThis->u0 = apArg1->u0;
-	apThis->u4 = apArg1->u4;
-	apThis->u8 = apArg1->u8;
+	apThis->u0 = apArg1.u0;
+	apThis->u4 = apArg1.u4;
+	apThis->u8 = apArg1.u8;
 	apThis->Tangent_x = apArg2->u0;
 	apThis->Tangent_y = apArg2->u4;
 	apThis->Tangent_z = apArg2->u8;

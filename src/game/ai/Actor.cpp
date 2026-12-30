@@ -657,6 +657,7 @@ void ActorSounds::PlayWeaponIdleSound(const Actor& arActor, BGSEquipIndex aEquip
 
 // @f4 0x140d6e0c0
 namespace ns_ActorSounds_ReleaseWeaponIdleSound {
+class Actor;
 // addr: 0x140d6e0c0
 // src: PC_PDB_2019 0x140d6e0c0
 // src: public symbols
@@ -685,20 +686,20 @@ struct __declspec(novtable) Actor
     AIProcess* pCurrentProcess;
 };
 
-void ActorSounds_ReleaseWeaponIdleSound(Actor* arActor, BGSEquipIndex aEquipIndex, bool abImmediate)
+void ActorSounds_ReleaseWeaponIdleSound(const Actor& arActor, BGSEquipIndex aEquipIndex, bool abImmediate)
 {
     BSSoundHandle hweapIdle;
     hweapIdle.id = 0xffffffff;
     hweapIdle.flag = 0;
     hweapIdle.flag2 = 0;
-    arActor->pCurrentProcess->GetWeaponIdleSound(aEquipIndex, hweapIdle);
+    arActor.pCurrentProcess->GetWeaponIdleSound(aEquipIndex, hweapIdle);
     if (BSSoundHandle_NullHandle.id != hweapIdle.id) {
         if (hweapIdle.IsPlaying() && !abImmediate) {
             hweapIdle.FadeOutAndRelease(500);
         } else {
             hweapIdle.Release(true);
         }
-        arActor->pCurrentProcess->SetWeaponIdleSound(aEquipIndex, BSSoundHandle_NullHandle);
+        arActor.pCurrentProcess->SetWeaponIdleSound(aEquipIndex, BSSoundHandle_NullHandle);
     }
 }
 }   // namespace ns_ActorSounds_ReleaseWeaponIdleSound
@@ -727,11 +728,11 @@ struct Local8
 
 void AIProcess_ForEachEquippedItem_lambda_fd48fa0c(unsigned __int64, unsigned char, void*);
 
-void ActorSounds_ReleaseAllWeaponIdleSounds(Actor* apThis, unsigned char auiArg1)
+void ActorSounds_ReleaseAllWeaponIdleSounds(const Actor& apThis, bool auiArg1)
 {
 	Local8 kLocal8;
 	Local18 kLocal18;
-	unsigned __int64 u3002 = apThis->pCurrentProcess;
+	unsigned __int64 u3002 = apThis.pCurrentProcess;
 	if (u3002)
 	{
 	kLocal8.p0 = &auiArg1;
@@ -1003,9 +1004,9 @@ struct Actor
 
 // Applies the update to the owned object.
 // src: reasoned name
-void ActorSounds_StopAllLoopingFireSounds(Actor* self)
+void ActorSounds_StopAllLoopingFireSounds(const Actor& self)
 {
-    void* obj = self->pCurrentProcess;
+    void* obj = self.pCurrentProcess;
     if (obj == NULL)
         return;
 
@@ -3289,6 +3290,7 @@ void Actor::CollectAllKeywords(BSScrapArray<const BGSKeyword*>& arOutKeywordA, c
 
 // @f4 0x140d701d0
 namespace ns_Actor_FadeSkins {
+class Actor;
 struct Child
 {
     virtual void unk00();
@@ -3394,7 +3396,7 @@ struct Attach
     virtual void* unk190(float amount);
 };
 
-void Actor_FadeSkins(void* target, NiAVObject* source, float amount)
+void Actor_FadeSkins(Actor* target, NiAVObject* source, float amount)
 {
     Node* node = (Node*)source->IsGeometry();
     if (node != nullptr)
@@ -3422,6 +3424,7 @@ void Actor_FadeSkins(void* target, NiAVObject* source, float amount)
 
 // @f4 0x140d702a0
 namespace ns_Actor_GetActorBase {
+class TESActorBase;
 class TESBoundObject;
 struct Actor {
     char m_pad_0x0[0xe0];
@@ -4432,6 +4435,7 @@ void Actor::PlayPickUpSound(TESForm* form, bool pickUp, bool use)
 
 // @f4 0x140d70ab0
 namespace ns_Actor_GetPickUpSound {
+class BGSSoundDescriptorForm;
 struct Actor
 {
     uint8_t unk00[0x1a];
@@ -4443,7 +4447,7 @@ struct Actor
 void* BGSPickupPutdownSounds_GetPutdownSound(void* actor, uint8_t flag);
 void* BGSPickupPutdownSounds_GetPickupSound(void* actor, uint8_t flag);
 
-void* Actor_GetPickUpSound(void* unused, Actor* actor, uint8_t abPickUp, uint8_t abUse)
+void* Actor_GetPickUpSound(Actor* unused, Actor* actor, bool abPickUp, bool abUse)
 {
     if (actor != 0)
     {
@@ -4889,6 +4893,7 @@ bool Actor::HasBlood() {
 
 // @f4 0x140d715b0
 namespace ns_Actor_GetBloodDecalTexture {
+class BGSImpactDataSet;
 extern "C" void* Actor_GetBloodImpactMaterial(void* self, uint32_t a);
 extern "C" void* BGSImpactDataSet_GetImpactData_BGSMaterialType(void* self, void* b);
 
@@ -4906,7 +4911,7 @@ struct Cls_ret {
     void* unk68;
 };
 
-extern "C" void* Actor_GetBloodDecalTexture(Actor* self, void* pWeaponImpactDataSet, uint32_t aeDamagedLimb)
+extern "C" void* Actor_GetBloodDecalTexture(Actor* self, BGSImpactDataSet* pWeaponImpactDataSet, uint32_t aeDamagedLimb)
 {
     if (pWeaponImpactDataSet != nullptr) {
         void** vtbl = *reinterpret_cast<void***>(self);
@@ -4929,6 +4934,7 @@ extern "C" void* Actor_GetBloodDecalTexture(Actor* self, void* pWeaponImpactData
 
 // @f4 0x140d71640
 namespace ns_Actor_GetBloodSprayModel {
+class BGSImpactDataSet;
 // Flags word of the form record reached through the owner's virtual accessor.
 struct FormFlags {
     char pad[0x1a0];
@@ -5099,14 +5105,14 @@ struct Actor {
     virtual void PopulateGraphProjectsToLoad();
     virtual void GetTESModel();
     virtual FormFlags* GetForm();
-    void* GetBloodSprayModel(void* source, uint32_t index);
+    void* GetBloodSprayModel(BGSImpactDataSet* source, uint32_t index);
 };
 
 Target* BGSImpactDataSet_GetImpactData_BGSMaterialType(void* source, void* key);
 void* Actor_GetBloodImpactMaterial(Actor* owner, uint32_t index);
 
 // Resolves the target for the given index through the owner and returns its component query result.
-void* Actor::GetBloodSprayModel(void* source, uint32_t index)
+void* Actor::GetBloodSprayModel(BGSImpactDataSet* source, uint32_t index)
 {
     if (IsDisabled()) {
         return 0;
@@ -7408,12 +7414,13 @@ uint8_t Actor_GetIntimidatedbyPlayer(uint64_t self)
 
 // @f4 0x140d73660
 namespace ns_Actor_SetIntimidatedbyPlayer {
+class Actor;
 extern "C" int32_t AIProcess_iCurrentGameYear;
 extern "C" int8_t AIProcess_cCurrentGameDay;
 extern "C" int32_t iAINumberDaysToStayIntimidated_uValue_str;
 extern "C" int32_t AIProcess_eCurrentGameMonth;
 
-extern "C" void Actor_SetIntimidatedbyPlayer(void* self, uint8_t flag)
+extern "C" void Actor_SetIntimidatedbyPlayer(Actor* self, bool flag)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     *reinterpret_cast<uint32_t*>(p + 0x43C) &= 0xFFFFFBFFU;
@@ -7469,7 +7476,7 @@ struct Actor {
     uint32_t uiFlags;
 };
 
-extern "C" void Actor_SetBribedbyPlayer(Actor* self, uint8_t flag)
+extern "C" void Actor_SetBribedbyPlayer(Actor* self, bool flag)
 {
     if (flag) {
         self->uiFlags |= 0x400;
@@ -7967,7 +7974,7 @@ struct Actor
 	float fVoiceTimer;
 };
 
-unsigned char Actor_IsTalking(Actor* apThis)
+unsigned char Actor_IsTalking(const Actor* apThis)
 {
 	unsigned int u2d02 = apThis->m_uFlags;
 	unsigned int v1 = u2d02 >> 8;
@@ -10326,7 +10333,7 @@ struct Actor {
     void* pEditorLocation;
 };
 
-void Actor_ForceEditorLocation(Actor* self, void* v) { self->pEditorLocation = v; }
+void Actor_ForceEditorLocation(Actor* self, BGSLocation* v) { self->pEditorLocation = v; }
 }   // namespace ns_Actor_ForceEditorLocation
 
 // @f4 0x140d75470
@@ -10435,13 +10442,15 @@ void Actor_SetEditorLocation(Actor* tracker)
 
 // @f4 0x140d75590
 namespace ns_Actor_SetEditorLocationForm {
+class Actor;
+class TESForm;
 // Callees at 0x1403af4d0 and 0x140496360, declared by their addresses.
 void* TESObjectCELL_GetLocation(void* p);
 void* TESWorldSpace_GetLocationForWorldCoord(void* p, void* slot);
 
 // Stores the argument, then, when it is non-null, resolves it through one of two
 // helpers chosen by the tag byte at offset 0x1a, and keeps the result at offset 0x2f8.
-void* Actor_SetEditorLocationForm(void* self, void* p)
+void* Actor_SetEditorLocationForm(Actor* self, TESForm* p)
 {
     uint8_t* obj = (uint8_t*)self;
     *(void**)(obj + 0x2f0) = p;
@@ -14537,7 +14546,7 @@ void TaskQueueInterface_QueueReparentWeapon(char*, char*, char*, uint32_t, uint8
 extern char* TaskQueueInterface_pInstance;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Actor_ReparentWeapon(char* self, char* apWeapon, uint32_t aEquipIndex, uint8_t abWeaponDrawn)
+void Actor_ReparentWeapon(char* self, char* apWeapon, uint32_t aEquipIndex, bool abWeaponDrawn)
 {
     if (apWeapon != 0) {
         char* value1 = TaskQueueInterface_pInstance;
@@ -14563,7 +14572,7 @@ namespace ns_Actor_ModCrimeGoldValue {
 void TESFaction_ModCrimeGoldValue(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_ModCrimeGoldValue(char* self, char* apFaction, char* arg2, uint32_t aiValue)
+uint32_t Actor_ModCrimeGoldValue(char* self, char* apFaction, char* arg2, int aiValue)
 {
     if (apFaction != 0) {
         char* value1 = *reinterpret_cast<char**>((self + 0xE0));
@@ -16399,7 +16408,7 @@ struct Node;
 class AIProcess;
 struct Actor
 {
-    void InitiateSummonCreatureDefendPackage(void*);
+    void InitiateSummonCreatureDefendPackage(Actor*);
 
     virtual void unknown000();
     virtual void unknownVirtual008();
@@ -16519,7 +16528,7 @@ Node* Actor_InitiateEscortFollowerPackage(Actor*, void*, void*, Node*, float, fl
 Entry* AIProcess_GetActorPackageThatIsRunning(void*);  // AIProcess::GetActorPackageThatIsRunning (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (function name, class names)
-void Actor::InitiateSummonCreatureDefendPackage(void* object)
+void Actor::InitiateSummonCreatureDefendPackage(Actor* object)
 {
     int64_t value;
     Node* node;
@@ -16860,6 +16869,7 @@ void Actor_IsPlayerResistingArrest(void)
 
 // @f4 0x140d85010
 namespace ns_Actor_SetPlayerResistingArrest {
+class TESFaction;
 struct Object;
 struct Actor;
 
@@ -16871,7 +16881,7 @@ struct Object
 
 struct Actor
 {
-    void SetPlayerResistingArrest(bool, void*);
+    void SetPlayerResistingArrest(bool, TESFaction*);
 
 };
 
@@ -16883,7 +16893,7 @@ void AIProcess_SetEndAlarm(void*, bool);  // AIProcess::SetEndAlarm (src: PDB 1.
 void AIProcess_SetArrested(void*, bool);  // AIProcess::SetArrested (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (function name, parameter names, class names)
-void Actor::SetPlayerResistingArrest(bool chase, void* faction)
+void Actor::SetPlayerResistingArrest(bool chase, TESFaction* faction)
 {
     if (faction != NULL)
     {
@@ -16902,15 +16912,17 @@ void Actor::SetPlayerResistingArrest(bool chase, void* faction)
 
 // @f4 0x140d85160
 namespace ns_Actor_WarpActorAndFollowers_NiPoint3 {
+class TESObjectCELL;
+class TESWorldSpace;
 void Actor_WarpTo(void* self, void* a, float f2, float f3, void* p4, void* p5, bool b6, bool b7, bool b8) throw();
 void Actor_WarpFollowers(void* self, void* a, float f2, float f3, void* p4, void* p5, bool b6, bool b7) throw();
 
 struct Actor
 {
-    void Actor_WarpActorAndFollowers_NiPoint3(void* a, float f2, float f3, void* p4, void* p5, bool b6, bool b7, bool b8);
+    void Actor_WarpActorAndFollowers_NiPoint3(void* a, float f2, float f3, TESObjectCELL* p4, TESWorldSpace* p5, bool b6, bool b7, bool b8);
 };
 
-void Actor::Actor_WarpActorAndFollowers_NiPoint3(void* a, float f2, float f3, void* afPitch, void* apCell, bool b6, bool b7, bool b8)
+void Actor::Actor_WarpActorAndFollowers_NiPoint3(void* a, float f2, float f3, TESObjectCELL* afPitch, TESWorldSpace* apCell, bool b6, bool b7, bool b8)
 {
     if (afPitch || apCell)
     {
@@ -16942,7 +16954,7 @@ struct TESObjectREFR
 unsigned __int64 TESObjectREFR_GetWorldSpace(TESObjectREFR*);
 void Actor_WarpActorAndFollowers_NiPoint3(unsigned __int64, void*, float, float, unsigned __int64, unsigned __int64, unsigned char, unsigned char, unsigned char);
 
-void Actor_WarpActorAndFollowers_TESObjectREFR(unsigned __int64 auiArg0, TESObjectREFR* apArg1, unsigned char auiArg2, unsigned char auiArg3, unsigned char auiArg4)
+void Actor_WarpActorAndFollowers_TESObjectREFR(unsigned __int64 auiArg0, TESObjectREFR* apArg1, bool auiArg2, bool auiArg3, bool auiArg4)
 {
 	unsigned __int64 ub82 = apArg1->pParentCell;
 	unsigned __int64 worldSpace = TESObjectREFR_GetWorldSpace(apArg1);
@@ -17963,6 +17975,7 @@ float TESObjectREFR::GetCarryWeight()
 
 // @f4 0x140d87240
 namespace ns_Actor_IsOverEncumbered {
+class Actor;
 // addr: 0x140d87240
 // src: reasoned name
 
@@ -18042,7 +18055,7 @@ struct Actor {
     uint32_t uiFlags;
 };
 
-extern "C" void Actor_SetAngryAtPlayer(Actor* self, uint8_t value)
+extern "C" void Actor_SetAngryAtPlayer(Actor* self, bool value)
 {
     uint32_t bit = (self->uiFlags >> 0xb) & 1;
     if (value != static_cast<uint8_t>(bit)) {
@@ -18466,7 +18479,7 @@ void Actor_InitiateVampireFeedPackage(uint8_t *self,uint8_t *apTarget,uint8_t *a
 // @f4 0x140d88810
 namespace ns_Actor_GetBiped {
 struct Actor { char m_pad[1]; };
-Actor* Actor_GetBiped(Actor* self) { return (Actor*)((char*)self + 0x428); }
+Actor* Actor_GetBiped(const Actor* self) { return (Actor*)((char*)self + 0x428); }
 }   // namespace ns_Actor_GetBiped
 
 // @f4 0x140d88820
@@ -18515,6 +18528,7 @@ void Actor_SetObjectReference(char* self)
 
 // @f4 0x140d888a0
 namespace ns_Actor_GetClass {
+class TESClass;
 // Actor_GetClass: returns the pointer at +0x240 of the object held at +0xE0.
 // src: reasoned (name unknown)
 struct Inner {
@@ -18670,6 +18684,7 @@ void Actor_InitPackageLocations(void* apArg1, void* apArg2)
 
 // @f4 0x140d89200
 namespace ns_Actor_FinalizeInitPackageLocationsFromPathing {
+class TESWorldSpace;
 struct Actor;
 
 class TESObjectCELL;
@@ -18687,7 +18702,7 @@ struct Actor
     ExtraDataList* spExtraList; // +0x100
     uint8_t pad108[0x1f8];
     AIProcess* pCurrentProcess; // +0x300
-    void FinalizeInitPackageLocationsFromPathing(void* apArg2, float apArg3, void* apArg4, void* apArg5);
+    void FinalizeInitPackageLocationsFromPathing(void* apArg2, float apArg3, TESObjectCELL* apArg4, TESWorldSpace* apArg5);
 };
 
 void* ExtraDataList_GetPackageStartLocation(void*);
@@ -18697,7 +18712,7 @@ void* TESObjectREFR_SetPackageStartLocation(void*, void*, void*, void*, float);
 void* Actor_WarpActorAndFollowers_NiPoint3(void*, void*, float, float, void*, void*, unsigned char, unsigned char, unsigned char);
 void* AIProcess_GetPackageThatIsRunning_2(void*);
 
-void Actor::FinalizeInitPackageLocationsFromPathing(void* apArg2, float apArg3, void* apArg4, void* apArg5)
+void Actor::FinalizeInitPackageLocationsFromPathing(void* apArg2, float apArg3, TESObjectCELL* apArg4, TESWorldSpace* apArg5)
 {
     ExtraDataList_AddBadPositionExtra(spExtraList, apArg2, apArg3, apArg4);
     Actor_WarpActorAndFollowers_NiPoint3(this, apArg2, apArg3, 0.0f, apArg4, apArg5, 1, 0, 0);
@@ -19969,7 +19984,7 @@ struct Actor
     uint32_t unk130;
 };
 
-extern "C" bool Actor_IsKnockedOut(Actor* self)
+extern "C" bool Actor_IsKnockedOut(const Actor* self)
 {
     uint32_t val = self->unk130;
     uint32_t extracted = (val >> 0x15) & 0xF;
@@ -20537,7 +20552,7 @@ uint32_t Actor_StopMoving(char*, float);
 extern float real_3f800000;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t Actor_SetRestrained(char* self, uint8_t abFlag)
+uint32_t Actor_SetRestrained(char* self, bool abFlag)
 {
     if (abFlag != 0) {
         char* value4 = *reinterpret_cast<char**>(self);
@@ -20829,11 +20844,11 @@ class AIProcess;
 struct Actor {
     uint8_t m_pad000[0x300];
     AIProcess* pCurrentProcess;  // +0x300
-    void Reset3D(uint8_t abReloadAll, uint32_t auiAdditionalFlags, uint8_t abQueueReset, uint32_t auiExcludeFlags);
+    void Reset3D(bool abReloadAll, uint32_t auiAdditionalFlags, bool abQueueReset, uint32_t auiExcludeFlags);
 };
 
 // src: reasoned name — picks the routing path and forwards the request.
-void Actor::Reset3D(uint8_t abReloadAll, uint32_t auiAdditionalFlags, uint8_t abQueueReset, uint32_t auiExcludeFlags)
+void Actor::Reset3D(bool abReloadAll, uint32_t auiAdditionalFlags, bool abQueueReset, uint32_t auiExcludeFlags)
 {
     uint8_t flag;
 
@@ -21215,11 +21230,12 @@ extern "C" void Actor_ComputenewRangeDistance(Actor* self)
 
 // @f4 0x140d8bd80
 namespace ns_Actor_CalculateBribeSuccess {
+class Actor;
 extern "C" void* pPlayer_2;
 extern "C" uint32_t TESObjectREFR_GetGoldAmount(void* self);
 extern "C" uint32_t Actor_CalculateBribeAmount(void* self);
 
-extern "C" bool Actor_CalculateBribeSuccess(void* self)
+extern "C" bool Actor_CalculateBribeSuccess(Actor* self)
 {
     uint32_t a = TESObjectREFR_GetGoldAmount(pPlayer_2);
     uint32_t b = Actor_CalculateBribeAmount(self);
@@ -21785,6 +21801,8 @@ void Actor_ClearAll3DUpdateFlags(Actor* owner)
 
 // @f4 0x140d8e540
 namespace ns_Actor_GetDesirability {
+class TBO_InstanceData;
+class TESForm;
 extern "C" void* TESObjectREFR_GetInventoryItem(void* self, void* arg);
 extern "C" void ActorUtils_ArmorRatingVisitorBase_ctor(void* out, void* self, uint8_t flag);
 extern "C" void ActorUtils_ArmorRatingVisitorBase_operator_call(void* self, void* arg, int32_t flag);
@@ -22923,6 +22941,7 @@ struct U_lframe { __int64 q[11]; U_lframe() {} }; struct U_v1065 { __int64 v; U_
 
 // @f4 0x140d90410
 namespace ns_Actor_HasObjects {
+class TESBoundObject;
 void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 void BSTArray_ForEach_HasObjectsFunctor(void* table, void* query);
@@ -22941,10 +22960,10 @@ struct PathQuery {
 class Actor {
 public:
     uint64_t unk00;
-    bool Actor_HasObjects(void* object, int first, int second, int unused, int* value);
+    bool Actor_HasObjects(TESBoundObject* object, int first, int second, unsigned int unused, int* value);
 };
 
-bool Actor::Actor_HasObjects(void* object, int first, int second, int unused, int* value) {
+bool Actor::Actor_HasObjects(TESBoundObject* object, int first, int second, unsigned int unused, int* value) {
     (void)unused;
     void* fromSelf = *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(this) + 0x300);
     void* node = *reinterpret_cast<void**>(reinterpret_cast<unsigned char*>(this) + 0xf8);
@@ -25535,6 +25554,7 @@ float Holder::GetFactor()
 
 // @f4 0x140d97160
 namespace ns_Actor_CalcArmorRating_BGSInventoryItem {
+class Actor;
 extern "C" void ActorUtils_ArmorRatingVisitorBase_ctor(void* self, void* src, uint8_t flag);
 extern "C" void ActorUtils_ArmorRatingVisitorBase_operator_call(void* self, void* src, uint32_t value);
 
@@ -28112,7 +28132,7 @@ __int64 Actor_GetBodyPartData(__int64);
 void NiNode_ForEachChild_lambda_b643950f(__int64, __int64);
 void AIProcess_RefreshClothExtraDataCache(__int64, __int64);
 
-void Actor_HideDismemberedLimb(__int64 obj, int value, __int64 value2, __int64 obj2, unsigned char flag)
+void Actor_HideDismemberedLimb(__int64 obj, int value, __int64 value2, __int64 obj2, bool flag)
 {
     struct Locals {
         unsigned char first;
@@ -30198,7 +30218,7 @@ uint64_t ExtraDataList_GetFactionChangesExtra(uint64_t);
 uint64_t ExtraFactionChanges_GetFactionRank(uint64_t, uint64_t, uint64_t);
 uint64_t TESActorBaseData_GetFactionRank(uint64_t, uint64_t, uint64_t);
 
-int Actor_GetFactionRank(int64_t self,uint64_t apFaction,uint8_t abPC)
+int Actor_GetFactionRank(int64_t self,uint64_t apFaction,bool abPC)
 
 {
   char factionRank;
@@ -30288,10 +30308,12 @@ void Actor::AddBackCrime(Crime* crime)
 
 // @f4 0x140da42e0
 namespace ns_Actor_HasFactionThatCaresAboutCrime {
+class Actor;
+class TESFaction;
 extern "C" void* Actor_GetCrimeTrackingFaction(void* self);
 extern "C" bool TESFaction_IsFactionInCrimeGroup(void* a, void* b);
 
-extern "C" bool Actor_HasFactionThatCaresAboutCrime(void* self, void* other)
+extern "C" bool Actor_HasFactionThatCaresAboutCrime(Actor* self, TESFaction* other)
 {
     void* result = Actor_GetCrimeTrackingFaction(self);
     if (result != nullptr) {
@@ -30306,6 +30328,7 @@ extern "C" bool Actor_HasFactionThatCaresAboutCrime(void* self, void* other)
 
 // @f4 0x140da4320
 namespace ns_Actor_GetNPC {
+class TESNPC;
 class TESBoundObject;
 struct Actor {
     char m_pad_0x0[0xe0];
@@ -30673,7 +30696,7 @@ struct Actor
         return *reinterpret_cast<ExtraDataList**>(storage + ExtraListOffset);
     }
 
-    void Actor_AddFaction(InventoryItem* item, uint32_t flags);
+    void Actor_AddFaction(InventoryItem* item, int flags);
 };
 
 bool TESActorBaseData_GetUsesLeveledTemplate(TESActorBaseData* inventory, int32_t index);
@@ -30683,7 +30706,7 @@ void ExtraDataList_AddFactionChangesExtra(ExtraDataList* list);
 void ExtraFactionChanges_AddToFaction(ExtraInventory* inventory, InventoryItem* item, uint32_t flags);
 void Actor_UpdateCachedFactionData(Actor* reference);
 
-void Actor::Actor_AddFaction(InventoryItem* item, uint32_t flags)
+void Actor::Actor_AddFaction(InventoryItem* item, int flags)
 {
     InventoryOwner* owner = GetOwner();
     if (owner->GetInventory()->UsesBaseStorage() &&
@@ -30709,6 +30732,7 @@ void Actor::Actor_AddFaction(InventoryItem* item, uint32_t flags)
 
 // @f4 0x140da46c0
 namespace ns_Actor_IsInFaction {
+class TESFaction;
 struct Actor;
 struct TESBoundObject;
 
@@ -31354,6 +31378,7 @@ void Actor::ProcessDamageImpacts()
 
 // @f4 0x140da6200
 namespace ns_Actor_AddPerk {
+class BGSPerk;
 
 extern int MemoryManager_Instance_uiinitFence;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -31388,14 +31413,14 @@ struct Actor {
     Perks* pPerks;
     uint8_t pad428[0xc];
     BSReadWriteLock lock;
-    void AddPerk(void* p, bool flag);
+    void AddPerk(BGSPerk* p, bool flag);
 };
 
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* out, Actor* self);
 void Perks_AddPerk(Perks* extra, Actor* self, void* p, bool flag);
 void BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify(void* list, Event* e);
 
-void Actor::AddPerk(void* p, bool flag)
+void Actor::AddPerk(BGSPerk* p, bool flag)
 {
     LockGuard guard(&lock);
     if (!pPerks) {
@@ -31518,6 +31543,7 @@ void Target::Fn(void* arg2) {
 
 // @f4 0x140da6510
 namespace ns_Actor_RemoveTemporaryPerk {
+class BGSPerk;
 
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -31577,10 +31603,10 @@ struct Actor {
         return tmp;
     }
 
-    void Actor_RemoveTemporaryPerk(void* arg2);
+    void Actor_RemoveTemporaryPerk(BGSPerk* arg2);
 };
 
-void Actor::Actor_RemoveTemporaryPerk(void* self) {
+void Actor::Actor_RemoveTemporaryPerk(BGSPerk* self) {
     AutoWriteLock guard(&lock);
     Perks* s = pPerks;
     if (s) {

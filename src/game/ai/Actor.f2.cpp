@@ -3974,12 +3974,12 @@ extern float NiPoint3_GetZAngleFromVector(const NiPoint3* direction);
 extern float GetAngleDelta_BGSProcedureActivate(float orientation, float direction);
 
 // src: reasoned name; absolute horizontal heading difference to a position.
-float Actor_CalculateViewDelta(Actor* object, const NiPoint3* target)
+float Actor_CalculateViewDelta(Actor* object, const NiPoint3& target)
 {
     NiPoint3 direction;
-    direction.x = target->x - object->position.x;
-    direction.y = target->y - object->position.y;
-    direction.z = target->z - object->position.z;
+    direction.x = target.x - object->position.x;
+    direction.y = target.y - object->position.y;
+    direction.z = target.z - object->position.z;
     if (direction.x == 0.0f && direction.y == 0.0f)
         return 0.0f;
     float heading = NiPoint3_GetZAngleFromVector(&direction);
@@ -4627,7 +4627,7 @@ public:
     virtual void PlayPickUpSound();
     virtual float GetHeading();
 
-    bool Actor_IsPointInHeadingCone_2(const NiPoint3* target, float minAngle, float maxAngle);
+    bool Actor_IsPointInHeadingCone_2(const NiPoint3& target, float minAngle, float maxAngle);
 
     char pad08[0xd0 - 8];
     float x;                           // 0xd0
@@ -4635,12 +4635,12 @@ public:
     float z;                           // 0xd8
 };
 
-bool Actor::Actor_IsPointInHeadingCone_2(const NiPoint3* target, float minAngle, float maxAngle)
+bool Actor::Actor_IsPointInHeadingCone_2(const NiPoint3& target, float minAngle, float maxAngle)
 {
     NiPoint3 delta;
-    delta.x = target->x - x;
-    delta.y = target->y - y;
-    delta.z = target->z - z;
+    delta.x = target.x - x;
+    delta.y = target.y - y;
+    delta.z = target.z - z;
     float result = 0.0f;
     if (delta.x != 0.0f || delta.y != 0.0f)
     {
@@ -4865,7 +4865,7 @@ public:
     virtual void v198();
     virtual float V199();
 
-    float Actor_CalculateHeadingDelta(const NiPoint3* target);
+    float Actor_CalculateHeadingDelta(const NiPoint3& target);
 
     char pad08[0xd0 - 8];
     float x;                           // 0xd0
@@ -4873,12 +4873,12 @@ public:
     float z;                           // 0xd8
 };
 
-float Actor::Actor_CalculateHeadingDelta(const NiPoint3* target)
+float Actor::Actor_CalculateHeadingDelta(const NiPoint3& target)
 {
     NiPoint3 delta;
-    delta.x = target->x - x;
-    delta.y = target->y - y;
-    delta.z = target->z - z;
+    delta.x = target.x - x;
+    delta.y = target.y - y;
+    delta.z = target.z - z;
     float result = 0.0f;
     if (delta.x != 0.0f || delta.y != 0.0f)
     {
@@ -5504,7 +5504,7 @@ struct Actor
     AIProcess* m300; // +0x300
     uint8_t pad308[0x16c];
     float m474; // +0x474
-    void DoTriggerPain(unsigned char apArg2, unsigned char apArg3);
+    void DoTriggerPain(bool apArg2, bool apArg3);
 };
 
 struct AIProcess
@@ -5540,7 +5540,7 @@ float AIProcess_GetVoiceTimer(void*);
 void* CombatDialogueManager_StartDialogue_Actor_TESObjectREFR(void*, Actor*, int, int, int, unsigned char, float);
 void* Rumble_AddDiscreteRumble(int, float, float);
 
-void Actor::DoTriggerPain(unsigned char apArg2, unsigned char apArg3)
+void Actor::DoTriggerPain(bool apArg2, bool apArg3)
 {
     unsigned char result = vf192(0, apArg3);
     if (result == 0)

@@ -1271,6 +1271,8 @@ void CombatManager_NotifyCombatGroupRemovedTarget(void* apArg1, void* apArg2, vo
 
 // @f4 0x1410855a0
 namespace ns_CombatManager_NotifyCombatGroupAddedMember {
+class Actor;
+class CombatGroup;
 extern void CombatManager_AddLocalActor(void* object, void* value);
 
 struct CombatManager {
@@ -1286,11 +1288,11 @@ struct CombatManager {
     uint64_t field_0x48;
     uint32_t CombatMusicUpdateTimer_fTargetTime;
     uint32_t uiCombatantCount;
-    void NotifyCombatGroupAddedMember(void* context, void* value);
+    void NotifyCombatGroupAddedMember(CombatGroup* context, Actor* value);
 };
 
 // Forwards the value to the dispatch helper, then counts the call on the object.
-void CombatManager::NotifyCombatGroupAddedMember(void* context, void* value)
+void CombatManager::NotifyCombatGroupAddedMember(CombatGroup* context, Actor* value)
 {
     CombatManager_AddLocalActor(this, value);
     ++uiCombatantCount;

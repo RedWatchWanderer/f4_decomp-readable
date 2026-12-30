@@ -210,17 +210,17 @@ struct CombatSuppressiveFireRequest {
     uint32_t Flags;
 };
 
-extern "C" bool CombatTacticalUtilities_CheckSuppressiveFireAvailable(CombatSuppressiveFireRequest* self)
+extern "C" bool CombatTacticalUtilities_CheckSuppressiveFireAvailable(CombatSuppressiveFireRequest& self)
 {
-    self->Flags |= 0x80000000U;
-    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pActor) + 0x328);
-    CombatController_NotifyGroupMembers_CombatSuppressiveFireRequest(p, self, 0);
-    bool result = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10) > 0;
-    if (*reinterpret_cast<void**>(self) != nullptr) {
-        BSTArrayHeapAllocator_Deallocate(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x10) = 0;
+    self.Flags |= 0x80000000U;
+    void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self.pActor) + 0x328);
+    CombatController_NotifyGroupMembers_CombatSuppressiveFireRequest(p, &self, 0);
+    bool result = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(&self) + 0x10) > 0;
+    if (*reinterpret_cast<void**>(&self) != nullptr) {
+        BSTArrayHeapAllocator_Deallocate(reinterpret_cast<BSTArrayHeapAllocator*>(&self));
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(&self) + 0x10) = 0;
     }
-    self->Flags &= 0x7FFFFFFFU;
+    self.Flags &= 0x7FFFFFFFU;
     return result;
 }
 }   // namespace ns_CombatTacticalUtilities_CheckSuppressiveFireAvailable
@@ -474,17 +474,17 @@ bool CombatTacticalUtilities_CheckPartnerMovement(Checker* self, Actor* object);
 bool CombatUtilities_IsActorUsingMelee(Actor* object);
 bool CombatUtilities_IsActorUsingRanged(Actor* object);
 
-bool CombatTacticalUtilities_CheckPartner(Checker* self, Actor* object, Options flags)
+bool CombatTacticalUtilities_CheckPartner(Checker* self, Actor& object, Options flags)
 {
     bool result = true;
     if (result && flags.Has1())
     {
-        if (object->pCombatController->pCombatState->bTarget360LOS != 0)
+        if (object.pCombatController->pCombatState->bTarget360LOS != 0)
             result = false;
     }
-    if ((!flags.Has2() || CombatUtilities_IsActorUsingRanged(object)) && (!flags.Has3() || CombatUtilities_IsActorUsingMelee(object)) && (!flags.Test() || CombatTacticalUtilities_CheckPartnerMovement(self, object)))
+    if ((!flags.Has2() || CombatUtilities_IsActorUsingRanged(&object)) && (!flags.Has3() || CombatUtilities_IsActorUsingMelee(&object)) && (!flags.Test() || CombatTacticalUtilities_CheckPartnerMovement(self, &object)))
     {
-        if (CombatController_IsFleeing(object->pCombatController))
+        if (CombatController_IsFleeing(object.pCombatController))
             result = false;
         return result;
     }

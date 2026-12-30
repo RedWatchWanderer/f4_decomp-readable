@@ -122,6 +122,9 @@ bool TESAudio_lambda_4b841932_operator_call(void* context, ManagedObject* const&
 
 // @f4 0x140c8c190
 namespace ns_TESAudio_CategorizeVoice {
+class BGSScene;
+class BGSSoundOutput;
+class TESTopic;
 // Builds a named entry for a form and adds it to the global entry list.
 
 class TESFileArray;
@@ -533,7 +536,7 @@ extern unsigned char bLockAcousticSpace;
 extern int SpaceLock;
 extern long SpaceLock_uiLockCount;
 
-void TESAudio_LockAcousticSpace(uint8_t value)
+void TESAudio_LockAcousticSpace(bool value)
 {
     BSSpinLock_Lock(&SpaceLock, 0);
     bLockAcousticSpace = value;
@@ -627,6 +630,7 @@ void LocalFn(Obj* self) {
 
 // @f4 0x140c8d3f0
 namespace ns_TESAudio_ClearAcousticSpace {
+class BGSAcousticSpace;
 struct BGSReverbParameters { uint8_t pad00[0x20]; BSIReverbType reverbType; };
 struct UIPanel { uint8_t unk00[0x1e0]; uint32_t itemCount; };
 
@@ -655,7 +659,7 @@ extern "C" void* BGSAudio_QWeatherSoundCategory();
 extern "C" void UpdateAcousticChildMarkers(uint32_t*, bool);
 
 // src: PC_PDB_2019 0x140c8d3f0
-void TESAudio_ClearAcousticSpace(void* apSpace)
+void TESAudio_ClearAcousticSpace(BGSAcousticSpace* apSpace)
 {
     unsigned int zero = 0;
     SpaceLock.Lock();
@@ -800,12 +804,12 @@ void TESObjectREFR_GetHandle(void*, uint32_t*);
 void TESAudio_SetAcousticSpace(void*);
 void UpdateAcousticChildMarkers(uint32_t*, uint8_t);
 
-void TESAudio_EnterAcousticSpaceBound(TESObjectREFR* arSpaceRef) {
+void TESAudio_EnterAcousticSpaceBound(TESObjectREFR& arSpaceRef) {
     SpaceLock.Lock(0);
     uint32_t val;
-    TESObjectREFR_GetHandle(arSpaceRef, &val);
-    if (hCurrentSpaceRef != val && arSpaceRef->data_pObjectReference) {
-        TESAudio_SetAcousticSpace(arSpaceRef->data_pObjectReference);
+    TESObjectREFR_GetHandle(&arSpaceRef, &val);
+    if (hCurrentSpaceRef != val && arSpaceRef.data_pObjectReference) {
+        TESAudio_SetAcousticSpace(arSpaceRef.data_pObjectReference);
         hCurrentSpaceRef = val;
         uint32_t copy = val;
         UpdateAcousticChildMarkers(&copy, 1);
@@ -831,16 +835,16 @@ struct TESObjectREFR
     TESBoundObject* data_pObjectReference;
 };
 
-void TESAudio_ExitAcousticSpaceBound(TESObjectREFR* owner)
+void TESAudio_ExitAcousticSpaceBound(TESObjectREFR& owner)
 {
     uint32_t out;
-    TESObjectREFR_GetHandle(owner, &out);
+    TESObjectREFR_GetHandle(&owner, &out);
 
     SpaceLock.Lock();
 
     if (hCurrentSpaceRef == out)
     {
-        void* target = owner->data_pObjectReference;
+        void* target = owner.data_pObjectReference;
         if (target != 0)
         {
             TESAudio_ClearAcousticSpace(target);
@@ -865,6 +869,7 @@ void TESAudio_ExitAcousticSpaceBound(TESObjectREFR* owner)
 
 // @f4 0x140c8d770
 namespace ns_TESAudio_SetReverbOverride {
+class BGSReverbParameters;
 extern "C" void BSSpinLock_Lock(BSSpinLock* lock, uint32_t flag);
 extern "C" uint16_t BSAudioUtil_ClampFadeTimeSeconds(float value);
 extern "C" void* BSAudioManager_QInstance();
@@ -875,7 +880,7 @@ extern "C" void* pReverbOverride;
 extern "C" volatile long SpaceLock_uiLockCount;
 extern "C" float fReverbTransitionTime_uValue_str;
 
-extern "C" void TESAudio_SetReverbOverride(void* self)
+extern "C" void TESAudio_SetReverbOverride(BGSReverbParameters* self)
 {
     if (self == nullptr) {
         return;
@@ -1641,6 +1646,7 @@ void TESAudio_StopPlayerHeartbeatSound()
 
 // @f4 0x140c8e9d0
 namespace ns_TESAudio_SaveGame {
+class BGSSaveGameBuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_TESAudio;
 extern void* pNoActivationSound;
 
@@ -1651,7 +1657,7 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(void*, void*, int);
 void BGSAcousticSpaceListener_SaveGame(void*);
 void BGSPlayerMusicChanger_SaveGame(void*, void*);
 
-void TESAudio_SaveGame(void* object)
+void TESAudio_SaveGame(BGSSaveGameBuffer* object)
 {
     BGSSaveGameBuffer_SaveFormID_TESForm(object, pNoActivationSound, 0);
     TESAudio_ScriptedMusicState_SaveGame(BSTSingletonSDMBase_pinstanceS_TESAudio, object);
@@ -2123,6 +2129,7 @@ void ScriptedMusicState::Add(BGSMusicType* apToAdd)
 
 // @f4 0x140c8f0d0
 namespace ns_TESAudio_ScriptedMusicState_Remove {
+class BGSMusicType;
 struct InlineArray {
     uint32_t flags;
     uint32_t unk04;
@@ -2556,9 +2563,9 @@ uint16_t BSAudioUtil_ClampFadeTimeSeconds(float value);
 
 extern uint16_t MenuModeHandler_MenuFadeOutMS;
 
-void MenuModeHandler_HandleMenuFadeOutIniChange(Setting* object)
+void MenuModeHandler_HandleMenuFadeOutIniChange(const Setting& object)
 {
-    MenuModeHandler_MenuFadeOutMS = BSAudioUtil_ClampFadeTimeSeconds(object->uValue_i);
+    MenuModeHandler_MenuFadeOutMS = BSAudioUtil_ClampFadeTimeSeconds(object.uValue_i);
 }
 }   // namespace ns_MenuModeHandler_HandleMenuFadeOutIniChange
 
@@ -2574,9 +2581,9 @@ uint16_t BSAudioUtil_ClampFadeTimeSeconds(float value);
 
 extern uint16_t MenuModeHandler_MenuFadeInMS;
 
-void MenuModeHandler_HandleMenuFadeInIniChange(Setting* object)
+void MenuModeHandler_HandleMenuFadeInIniChange(const Setting& object)
 {
-    MenuModeHandler_MenuFadeInMS = BSAudioUtil_ClampFadeTimeSeconds(object->uValue_i);
+    MenuModeHandler_MenuFadeInMS = BSAudioUtil_ClampFadeTimeSeconds(object.uValue_i);
 }
 }   // namespace ns_MenuModeHandler_HandleMenuFadeInIniChange
 
@@ -4160,9 +4167,9 @@ uint16_t BSAudioUtil_ClampFadeTimeSeconds(float value);
 
 extern uint16_t TESAudio_VoiceCategoryMgmt_VoiceCategoryChangeFadeMS;
 
-void TESAudio_VoiceCategoryMgmt_HandleVoiceCatFadeINI(Setting* object)
+void TESAudio_VoiceCategoryMgmt_HandleVoiceCatFadeINI(const Setting& object)
 {
-    TESAudio_VoiceCategoryMgmt_VoiceCategoryChangeFadeMS = BSAudioUtil_ClampFadeTimeSeconds(object->uValue_i);
+    TESAudio_VoiceCategoryMgmt_VoiceCategoryChangeFadeMS = BSAudioUtil_ClampFadeTimeSeconds(object.uValue_i);
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_HandleVoiceCatFadeINI
 
@@ -4180,12 +4187,12 @@ extern unsigned int TESAudio_VoiceCategoryMgmt_DialogueCtrlr_CooldownMS;
 extern unsigned int TESAudio_VoiceCategoryMgmt_DialogueCamCtrlr_CooldownMS;
 unsigned short BSAudioUtil_ClampFadeTimeSeconds(float);
 
-void TESAudio_VoiceCategoryMgmt_HandleDialogueCtrlrINI(Setting* apThis)
+void TESAudio_VoiceCategoryMgmt_HandleDialogueCtrlrINI(const Setting& apThis)
 {
-	unsigned short r0 = BSAudioUtil_ClampFadeTimeSeconds(apThis->uValue_i);
+	unsigned short r0 = BSAudioUtil_ClampFadeTimeSeconds(apThis.uValue_i);
 	TESAudio_VoiceCategoryMgmt_DialogueCtrlr_CooldownMS = (unsigned short)r0;
 	unsigned int v0 = (unsigned short)r0;
-	float v1 = apThis->uValue_i;
+	float v1 = apThis.uValue_i;
 	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v1);
 	unsigned int v2 = (unsigned short)clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_DialogueCamCtrlr_CooldownMS = v2;
@@ -4205,9 +4212,9 @@ struct Setting
 extern unsigned int TESAudio_VoiceCategoryMgmt_InterestingCtrlr_CooldownMS;
 unsigned short BSAudioUtil_ClampFadeTimeSeconds(float);
 
-void TESAudio_VoiceCategoryMgmt_HandleInterestingCtrlrINI(Setting* apThis)
+void TESAudio_VoiceCategoryMgmt_HandleInterestingCtrlrINI(const Setting& apThis)
 {
-	float v0 = apThis->uValue_i;
+	float v0 = apThis.uValue_i;
 	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v0);
 	unsigned int v1 = (unsigned short)clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_InterestingCtrlr_CooldownMS = v1;
@@ -4227,9 +4234,9 @@ struct Setting
 extern unsigned int TESAudio_VoiceCategoryMgmt_HighlightCtrlr_CooldownMS;
 unsigned short BSAudioUtil_ClampFadeTimeSeconds(float);
 
-void TESAudio_VoiceCategoryMgmt_HandleHighlightCtrlrINI(Setting* apThis)
+void TESAudio_VoiceCategoryMgmt_HandleHighlightCtrlrINI(const Setting& apThis)
 {
-	float v0 = apThis->uValue_i;
+	float v0 = apThis.uValue_i;
 	unsigned short clampFadeTimeSeconds = BSAudioUtil_ClampFadeTimeSeconds(v0);
 	unsigned int v1 = (unsigned short)clampFadeTimeSeconds;
 	TESAudio_VoiceCategoryMgmt_HighlightCtrlr_CooldownMS = v1;
@@ -4851,8 +4858,8 @@ struct Setting {
     float uValue_i;        // location of the scale factor
 };
 
-void TESAudio_DuckingMgmt_HandleDuckingFadeOutIniChange(Setting* self) {
-    TESAudio_DuckingMgmt_usDialogDuckingFadeDownMS = BSAudioUtil_ClampFadeTimeSeconds(self->uValue_i);
+void TESAudio_DuckingMgmt_HandleDuckingFadeOutIniChange(const Setting& self) {
+    TESAudio_DuckingMgmt_usDialogDuckingFadeDownMS = BSAudioUtil_ClampFadeTimeSeconds(self.uValue_i);
 }
 }   // namespace ns_TESAudio_DuckingMgmt_HandleDuckingFadeOutIniChange
 
@@ -4868,14 +4875,15 @@ extern uint16_t TESAudio_DuckingMgmt_usDialogDuckingFadeUpMS;
 
 uint16_t BSAudioUtil_ClampFadeTimeSeconds(float value);
 
-void TESAudio_DuckingMgmt_HandleDuckingFadeInIniChange(Setting* setting)
+void TESAudio_DuckingMgmt_HandleDuckingFadeInIniChange(const Setting& setting)
 {
-    TESAudio_DuckingMgmt_usDialogDuckingFadeUpMS = BSAudioUtil_ClampFadeTimeSeconds(setting->value);
+    TESAudio_DuckingMgmt_usDialogDuckingFadeUpMS = BSAudioUtil_ClampFadeTimeSeconds(setting.value);
 }
 }   // namespace ns_TESAudio_DuckingMgmt_HandleDuckingFadeInIniChange
 
 // @f4 0x140c92020
 namespace ns_TESAudio_DuckingMgmt_FadeCategory {
+class BSISoundCategory;
 // A handle to an object, built from its pointer.
 struct Handle {
     void* value;
@@ -4884,7 +4892,7 @@ void BSSoundCategoryHandle_ctor(Handle* handle, void* object);
 void BSSoundCategoryHandle_FadeTo(Handle* handle, uint8_t kind, uint16_t first, uint16_t second);
 
 // Send (kind, first, second) to `object` through a handle, when there is an object.
-void TESAudio_DuckingMgmt_FadeCategory(void* object, uint16_t first, uint16_t second, uint8_t kind)
+void TESAudio_DuckingMgmt_FadeCategory(BSISoundCategory* object, uint16_t first, uint16_t second, bool kind)
 {
     if (object != NULL)
     {
@@ -5414,7 +5422,7 @@ extern unsigned char TESAudio_DuckingMgmt_DuckingLock[];
 void BSReadWriteLock_LockForWrite(void*);
 void BSReadWriteLock_UnlockWrite(void*);
 
-void TESAudio_DuckingMgmt_SetDialogueDuckingQueued(uint8_t value)
+void TESAudio_DuckingMgmt_SetDialogueDuckingQueued(bool value)
 {
     BSReadWriteLock_LockForWrite(TESAudio_DuckingMgmt_DuckingLock);
     TESAudio_DuckingMgmt_DialogueMenuDuckingQueued = value;
@@ -10043,7 +10051,7 @@ struct BSFixedString {
     uint8_t unk_field_8;
 };
 
-BSFixedString* MenuModeCounterChangedEvent_ctor(BSFixedString* self, void* arg_rdx, uint8_t arg_r8b) {
+BSFixedString* MenuModeCounterChangedEvent_ctor(BSFixedString* self, void* arg_rdx, bool arg_r8b) {
     BSFixedString_ctor_2(self);
     self->unk_field_8 = arg_r8b;
     return self;
@@ -14670,10 +14678,10 @@ struct BGSAcousticSpace {
     uint64_t SoundTagComponent;
     uint64_t pLoopingSound;
     TESRegion* pSoundRegion;
-    void* GetRegion();
+    TESRegion* GetRegion();
 };
 
-void* BGSAcousticSpace::GetRegion() {
+TESRegion* BGSAcousticSpace::GetRegion() {
     return pSoundRegion;
 }
 }   // namespace ns_BGSAcousticSpace_GetRegion
@@ -14698,10 +14706,10 @@ struct BGSAcousticSpace {
     uint64_t pLoopingSound;
     uint64_t pSoundRegion;
     BGSReverbParameters* pReverbType;
-    void* GetReverbType();
+    BGSReverbParameters* GetReverbType();
 };
 
-void* BGSAcousticSpace::GetReverbType() {
+BGSReverbParameters* BGSAcousticSpace::GetReverbType() {
     return pReverbType;
 }
 }   // namespace ns_BGSAcousticSpace_GetReverbType

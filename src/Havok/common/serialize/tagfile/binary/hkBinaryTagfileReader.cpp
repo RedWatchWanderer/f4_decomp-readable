@@ -2163,9 +2163,10 @@ void ReadBits17E63B0(BitStream_17E63B0* bs, int32_t numBits, HkArrU8* out) {
 
 // @f4 0x1417e6930
 namespace ns_hkIArchive_readFloat32 {
+class hkIArchive;
 void hkIArchive_readArrayGeneric(void* owner, float* out, int count, int flags);
 
-float hkIArchive_readFloat32(void* owner)
+float hkIArchive_readFloat32(hkIArchive* owner)
 {
     float value;
     hkIArchive_readArrayGeneric(owner, &value, 4, 1);

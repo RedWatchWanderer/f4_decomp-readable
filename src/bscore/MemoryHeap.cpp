@@ -24,7 +24,7 @@ extern void* MemoryHeap_vftable[];
 void AbstractHeap_ctor(MemoryHeap*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
 void AbstractHeap_InitHeap(MemoryHeap*);
 
-MemoryHeap* MemoryHeap_ctor_bool(MemoryHeap* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4, unsigned char auiArg5)
+MemoryHeap* MemoryHeap_ctor_bool(MemoryHeap* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, bool auiArg4, bool auiArg5)
 {
 	AbstractHeap_ctor(apThis, auiArg1, auiArg2, auiArg3, 0x10000, (unsigned char)((unsigned char)auiArg4), (unsigned char)((unsigned char)auiArg5));
 	apThis->bDeletingHeap = 0;
@@ -350,7 +350,7 @@ extern void* UnitTestMemoryHeap_vftable[];
 void AbstractHeap_ctor(UnitTestMemoryHeap*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned char, unsigned char);
 void AbstractHeap_InitHeap(UnitTestMemoryHeap*);
 
-UnitTestMemoryHeap* UnitTestMemoryHeap_ctor(UnitTestMemoryHeap* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4, unsigned char auiArg5)
+UnitTestMemoryHeap* UnitTestMemoryHeap_ctor(UnitTestMemoryHeap* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, bool auiArg4, bool auiArg5)
 {
 	AbstractHeap_ctor(apThis, auiArg1, auiArg2, auiArg3, 0x10000, (unsigned char)((unsigned char)auiArg4), (unsigned char)((unsigned char)auiArg5));
 	apThis->bDeletingHeap = 0;

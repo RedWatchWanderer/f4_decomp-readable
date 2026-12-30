@@ -69,6 +69,7 @@ hknpRagdollData::hknpRagdollData(const hknpPhysicsSystemData*system,const hkaSke
 
 // @f4 0x1418db390
 namespace ns_hknpRagdollData_ctor_hkArrayBase {
+class hknpPhysicsSystemData;
 struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* (*Allocate)(Heap*,int*);void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void* Allocate(int* n){return vtable->Allocate(this,n);}void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;
 extern void* hknpRagdollData_vftable[];
 struct hkaSkeleton{void* vtable;union Count{long raw;struct{unsigned short references,size;} words;}count;void AddReference(){if(count.words.size){long expected,desired;do{expected=count.raw;desired=(expected&~0xffff)|((expected+1)&0xffff);}while(_InterlockedCompareExchange(&count.raw,desired,expected)!=expected);}}};

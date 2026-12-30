@@ -76,6 +76,7 @@ void* hknpManifoldStatusEvent_getStatusAsString(const hknpManifoldStatusEvent* o
 
 // @f4 0x141739aa0
 namespace ns_hknpManifoldStatusEvent_printCommand {
+class hknpWorld;
 extern "C" void* hknpManifoldStatusEvent_getStatusAsString(void* self);
 extern "C" void* hkOstream_operator_shl_char_2(void* self, const char* str);
 extern "C" void* hkOstream_operator_shl_uint(void* self, uint32_t value);
@@ -87,7 +88,7 @@ struct hknpManifoldStatusEvent {
     uint32_t unk0c;
 };
 
-extern "C" void* hknpManifoldStatusEvent_printCommand(hknpManifoldStatusEvent* self, void* world, void* out)
+extern "C" void* hknpManifoldStatusEvent_printCommand(hknpManifoldStatusEvent* self, hknpWorld* world, void* out)
 {
     uint32_t v0c = self->unk0c;
     uint32_t v08 = self->unk08;
@@ -975,6 +976,7 @@ void hknpManifoldProcessedEvent::printCommand(hknpWorld* world, hkOstream& out) 
 
 // @f4 0x141739e80
 namespace ns_hknpTriggerEvent_printCommand {
+class hknpWorld;
 extern char str_empty_14[];
 extern char str_TriggerEvent_bodyIds[];
 extern char str_Status_Entered[];
@@ -987,13 +989,13 @@ struct hknpTriggerEvent
     uint32_t exitId;
     uint8_t m_source;
     uint8_t m_status;
-    void printCommand(void* unused, void* stream);
+    void printCommand(hknpWorld* unused, void* stream);
 };
 
 extern "C" void* hkOstream_operator_shl_char_2(void* stream, const char* text);
 extern "C" void* hkOstream_operator_shl_uint(void* stream, uint32_t value);
 
-void hknpTriggerEvent::printCommand(void* unused, void* stream)
+void hknpTriggerEvent::printCommand(hknpWorld* unused, void* stream)
 {
     uint32_t exitId = this->exitId;
     uint32_t enterId = this->enterId;

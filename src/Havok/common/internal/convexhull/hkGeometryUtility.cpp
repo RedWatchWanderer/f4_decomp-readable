@@ -95,14 +95,14 @@ void hkgpConvexHull_dtor(hkgpConvexHull* hull);
 // Builds a convex hull over a vertex list: constructs the hull and its settings block, runs the build
 // step (result -1 means the build failed and the post-processing and copy are skipped), then copies
 // the hull's result into the caller's output list. The hull object is released on both paths.
-void hkGeometryUtility_createConvexGeometry_hkArray(HullPointList* points, hkGeometry* desc, HullPointList* out) {
+void hkGeometryUtility_createConvexGeometry_hkArray(HullPointList* points, hkGeometry& desc, HullPointList* out) {
     hkgpConvexHull hull;
     HullSettings settings;
     hkgpConvexHull_ctor(&hull);
     hkgpConvexHull_BuildConfig_ctor(&settings);
     settings.flag = 1;
     if (hkgpConvexHull_build_hkStridedVertices(&hull, points, &settings) != -1) {
-        hkgpConvexHull_generateGeometry(&hull, 1, desc, -1, true);
+        hkgpConvexHull_generateGeometry(&hull, 1, &desc, -1, true);
         hkgpConvexHull_buildIndices(&hull, 0.99998999f, false);
         hkgpConvexHull_fetchPlanes(&hull, out);
     }
@@ -161,7 +161,7 @@ extern unsigned char hkContainerHeapAllocator_s_alloc[];
 void hkGeometryUtility_createConvexGeometry(void*, void*);
 void hkPlaneEquationUtil_getConvexVerticesFromPlaneEquations(void*, void*, void*);
 
-void hkGeometryUtility_createGeometryFromPlaneEquations(void* apArg1, hkGeometry* apArg2)
+void hkGeometryUtility_createGeometryFromPlaneEquations(void* apArg1, hkGeometry& apArg2)
 {
     __int64 tmp;
     StackObj20 verts;
@@ -176,12 +176,12 @@ void hkGeometryUtility_createGeometryFromPlaneEquations(void* apArg1, hkGeometry
         stridedVertices.m0 = verts.m0;
         stridedVertices.m8 = count;
         stridedVertices.mc = 0x10;
-        hkGeometryUtility_createConvexGeometry(&stridedVertices, apArg2);
+        hkGeometryUtility_createConvexGeometry(&stridedVertices, &apArg2);
     }
     else
     {
-        apArg2->m_triangles_m_size = 0;
-        apArg2->m_vertices_m_size = 0;
+        apArg2.m_triangles_m_size = 0;
+        apArg2.m_vertices_m_size = 0;
     }
     unsigned int capacity = verts.mc;
     verts.m8 = 0;

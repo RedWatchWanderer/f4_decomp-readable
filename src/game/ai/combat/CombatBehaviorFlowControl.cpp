@@ -263,6 +263,7 @@ int PriorityChildSelector_SelectChild(void* unused, CandidateList* list, unsigne
 
 // @f4 0x1410c3940
 namespace ns_PriorityChildSelector_Validate {
+class CombatBehaviorTreeNode;
 extern "C" void* CombatBehaviorTreeValueNode_unsigned_int_GetClassType(void* param);
 extern "C" void ChildSelectorBase_ValidateChildren(void* param, void* param2);
 
@@ -300,9 +301,11 @@ extern "C" void RandomChanceChildSelector_SaveGame(uint32_t* value, BGSSaveFormB
 
 // @f4 0x1410c3b40
 namespace ns_RandomChanceChildSelector_LoadGame {
+class BGSLoadFormBuffer;
+class RandomChanceChildSelector;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 
-void RandomChanceChildSelector_LoadGame(void* apArg1, void* apArg2)
+void RandomChanceChildSelector_LoadGame(RandomChanceChildSelector* apArg1, BGSLoadFormBuffer* apArg2)
 {
     BGSLoadGameBuffer_LoadDataEndian(apArg2, apArg1, 4, 4);
 }
@@ -310,6 +313,7 @@ void RandomChanceChildSelector_LoadGame(void* apArg1, void* apArg2)
 
 // @f4 0x1410c3b60
 namespace ns_RandomChanceChildSelector_Validate {
+class CombatBehaviorTreeNode;
 extern "C" void* CombatBehaviorTreeValueNode_float_GetClassType(void* param);
 extern "C" void ChildSelectorBase_ValidateChildren(void* param, void* param2);
 
@@ -347,9 +351,11 @@ void WeightedRandomChildSelector_SaveGame(const uint32_t* value, BGSSaveFormBuff
 
 // @f4 0x1410c3dc0
 namespace ns_WeightedRandomChildSelector_LoadGame {
+class BGSLoadFormBuffer;
+class WeightedRandomChildSelector;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 
-void WeightedRandomChildSelector_LoadGame(void* apArg1, void* apArg2)
+void WeightedRandomChildSelector_LoadGame(WeightedRandomChildSelector* apArg1, BGSLoadFormBuffer* apArg2)
 {
     BGSLoadGameBuffer_LoadDataEndian(apArg2, apArg1, 4, 4);
 }
@@ -357,6 +363,7 @@ void WeightedRandomChildSelector_LoadGame(void* apArg1, void* apArg2)
 
 // @f4 0x1410c3de0
 namespace ns_WeightedRandomChildSelector_Validate {
+class CombatBehaviorTreeNode;
 extern "C" void* CombatBehaviorTreeValueNode_float_GetClassType(void* param);
 extern "C" void ChildSelectorBase_ValidateChildren(void* param, void* param2);
 

@@ -183,6 +183,7 @@ void BGSLOSData::SetLOSData(unsigned __int64 auiArg1, unsigned int auiArg2, unsi
 
 // @f4 0x1407fd930
 namespace ns_BGSLOSData_SetQuadGridOffsetArray {
+class BGSLOSData;
 // MemoryManager::Instance globals (src: reasoned)
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -192,7 +193,7 @@ void __fastcall MemoryManager_Deallocate(unsigned char *a1, void *a2, int a3); /
 
 // BGSLOSData::SetQuadGridOffsetArray  // src: PDB 1.10.155
 // Sets the quad grid offset array, deallocating the previous one.
-void __fastcall BGSLOSData_SetQuadGridOffsetArray(void *a_this, unsigned short *apOffsetArray)
+void __fastcall BGSLOSData_SetQuadGridOffsetArray(BGSLOSData* a_this, unsigned short *apOffsetArray)
 {
     unsigned short *pQuadGridOffsetArray = *(unsigned short * *)&((fields::BGSLOSData *)a_this)->pQuadGridOffsetArray;
     if (MemoryManager_Instance_uiinitFence != 2) {

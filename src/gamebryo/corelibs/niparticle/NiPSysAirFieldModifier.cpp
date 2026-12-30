@@ -51,7 +51,7 @@ struct ContextSave_NiPSysAirFieldModifier_CreateClone
 	uint32_t old;
 };
 
-NiObject* NiPSysAirFieldModifier_CreateClone(NiPSysAirFieldModifier* self, NiCloningProcess* cloning)
+NiObject* NiPSysAirFieldModifier_CreateClone(NiPSysAirFieldModifier* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysAirFieldModifier_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -62,7 +62,7 @@ NiObject* NiPSysAirFieldModifier_CreateClone(NiPSysAirFieldModifier* self, NiClo
 		clone = NiPSysAirFieldModifier_ctor(memory);
 	else
 		clone = 0;
-	NiPSysFieldModifier_CopyMembers(self, clone, cloning);
+	NiPSysFieldModifier_CopyMembers(self, clone, &cloning);
 	NiPSysAirFieldModifier_SetDirection(clone, &self->direction);
 	save.Restore();
 	return (NiObject*)clone;
@@ -145,21 +145,21 @@ struct NiPSysAirFieldModifier
 void NiPSysFieldModifier_LoadBinary(NiPSysAirFieldModifier* self, NiStream* stream);
 void NiPSysAirFieldModifier_SetDirection(NiPSysAirFieldModifier* self, const NiPoint3* direction);
 
-void NiPSysAirFieldModifier_LoadBinary(NiPSysAirFieldModifier* self, NiStream* stream)
+void NiPSysAirFieldModifier_LoadBinary(NiPSysAirFieldModifier* self, NiStream& stream)
 {
-	NiPSysFieldModifier_LoadBinary(self, stream);
-	NiPoint3_LoadBinary(&self->direction, stream);
+	NiPSysFieldModifier_LoadBinary(self, &stream);
+	NiPoint3_LoadBinary(&self->direction, &stream);
 	NiPSysAirFieldModifier_SetDirection(self, &self->direction);
-	StreamRead(stream, &self->airFriction, 4);
-	StreamRead(stream, &self->inheritVelocity, 4);
+	StreamRead(&stream, &self->airFriction, 4);
+	StreamRead(&stream, &self->inheritVelocity, 4);
 	char value;
-	StreamRead(stream, &value, 1);
+	StreamRead(&stream, &value, 1);
 	self->inheritRotation = value != 0;
-	StreamRead(stream, &value, 1);
+	StreamRead(&stream, &value, 1);
 	self->componentOnly = value != 0;
-	StreamRead(stream, &value, 1);
+	StreamRead(&stream, &value, 1);
 	self->enableSpread = value != 0;
-	StreamRead(stream, &self->spread, 4);
+	StreamRead(&stream, &self->spread, 4);
 }
 }   // namespace ns_NiPSysAirFieldModifier_LoadBinary
 
@@ -356,15 +356,15 @@ struct NiPSysAirFieldModifier {
     NiObject* fieldObj; // +0x30
 };
 
-void NiPSysAirFieldModifier_ProcessClone(NiPSysAirFieldModifier* self, NiCloningProcess* cloning)
+void NiPSysAirFieldModifier_ProcessClone(NiPSysAirFieldModifier* self, NiCloningProcess& cloning)
 {
-    NiPSysModifier_ProcessClone((NiObject*)self, cloning);
+    NiPSysModifier_ProcessClone((NiObject*)self, &cloning);
     NiObject* clone = 0;
-    cloning->cloneMap.Lookup((NiObject*)self, clone);
+    cloning.cloneMap.Lookup((NiObject*)self, clone);
     NiPSysAirFieldModifier* dest = (NiPSysAirFieldModifier*)clone;
     if (self->fieldObj) {
         NiObject* fieldClone;
-        bool cloned = cloning->cloneMap.Lookup(self->fieldObj, fieldClone);
+        bool cloned = cloning.cloneMap.Lookup(self->fieldObj, fieldClone);
         dest->fieldObj = cloned ? fieldClone : self->fieldObj;
     }
 }

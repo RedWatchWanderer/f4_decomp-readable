@@ -1200,10 +1200,10 @@ struct BSPathingStreamRead {
 
 // src: RTTI (slot 12 of the anonymous-namespace MovementHandlerAgentLargeDeltaLoadScrapper's vtable); the function's
 // name is not known. Reads one value from the source it is given into a local and discards it.
-void MovementHandlerAgentLargeDeltaLoadScrapper_LoadGame(MovementHandlerAgentLargeDeltaLoadScrapper* object, BSPathingStreamRead* source)
+void MovementHandlerAgentLargeDeltaLoadScrapper_LoadGame(MovementHandlerAgentLargeDeltaLoadScrapper* object, BSPathingStreamRead& source)
 {
     uint32_t value;
-    source->Read(&value);
+    source.Read(&value);
 }
 }   // namespace ns_MovementHandlerAgentLargeDeltaLoadScrapper_LoadGame
 
@@ -1227,12 +1227,12 @@ struct BSPathingStreamRead {
 
 // src: RTTI (slot 12 of the anonymous-namespace MovementHandlerAgentTranslationControllerLoadScrapper's vtable); the
 // function's name is not known. Reads a flag and a 32-bit value from the source and discards both.
-void MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame(MovementHandlerAgentTranslationControllerLoadScrapper* object, BSPathingStreamRead* source)
+void MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame(MovementHandlerAgentTranslationControllerLoadScrapper* object, BSPathingStreamRead& source)
 {
     bool flag = false;
-    source->ReadFlag(&flag);
+    source.ReadFlag(&flag);
     uint32_t value;
-    source->ReadValue(&value);
+    source.ReadValue(&value);
 }
 }   // namespace ns_MovementHandlerAgentTranslationControllerLoadScrapper_LoadGame
 

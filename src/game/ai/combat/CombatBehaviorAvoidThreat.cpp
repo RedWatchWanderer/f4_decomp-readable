@@ -945,6 +945,7 @@ void CombatBehaviorDodgeThreat::LoadGame(BGSLoadFormBuffer* loadGameBuffer)
 
 // @f4 0x1410e3870
 namespace ns_CombatBehaviorAvoidThreat_LoadGame {
+class BGSLoadFormBuffer;
 // Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
 inline long AtomicDecrement(volatile long* value)
 {
@@ -971,10 +972,10 @@ struct CombatBehaviorAvoidThreat {
     char f18[8];
     char f20[8];
     char f28[8];
-    void CombatBehaviorAvoidThreat_LoadGame(void* src);
+    void CombatBehaviorAvoidThreat_LoadGame(BGSLoadFormBuffer* src);
 };
 
-void CombatBehaviorAvoidThreat::CombatBehaviorAvoidThreat_LoadGame(void* src)
+void CombatBehaviorAvoidThreat::CombatBehaviorAvoidThreat_LoadGame(BGSLoadFormBuffer* src)
 {
     CombatBehaviorAvoidThreatBase_LoadGame(this);
     CombatAimController* n = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(src);
@@ -1558,7 +1559,7 @@ struct CombatPathingGoalPolicyAvoidThreat {
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);
 
-void CombatPathingGoalPolicyAvoidThreat_SaveGame(CombatPathingGoalPolicyAvoidThreat* source, BGSSaveGameBuffer* buffer)
+void CombatPathingGoalPolicyAvoidThreat_SaveGame(const CombatPathingGoalPolicyAvoidThreat* source, BGSSaveGameBuffer* buffer)
 {
     float x = source->fCurrentThreatScore;
     uint32_t newPosition = buffer->iBufferPosition + 4;
@@ -6540,13 +6541,14 @@ CombatBehaviorContextAvoidThreat* CombatBehaviorContextAvoidThreat_ctor(CombatBe
 
 // @f4 0x1410e88d0
 namespace ns_CombatBehaviorTreeAvoidThreat_ctor {
+class CombatBehaviorTreeAvoidThreat;
 extern const char str_AvoidThreat[];          // "AvoidThreat"
 extern const unsigned char CombatBehaviorTreeAvoidThreat_vftable[]; // CombatBehaviorTreeAvoidThreat vftable  // src: PDB 1.10.155
 
 extern void CombatBehaviorTree_ctor(void *thisPtr, const char *apName); // CombatBehaviorTree::CombatBehaviorTree  // src: PDB 1.10.155
 
 // CombatBehaviorTreeAvoidThreat::CombatBehaviorTreeAvoidThreat  // src: PDB 1.10.155
-void *CombatBehaviorTreeAvoidThreat_ctor(void *thisPtr)
+void *CombatBehaviorTreeAvoidThreat_ctor(CombatBehaviorTreeAvoidThreat* thisPtr)
 {
     CombatBehaviorTree_ctor(thisPtr, str_AvoidThreat);
     *reinterpret_cast<const void **>(thisPtr) = CombatBehaviorTreeAvoidThreat_vftable;

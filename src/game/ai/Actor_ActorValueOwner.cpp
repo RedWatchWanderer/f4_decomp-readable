@@ -904,6 +904,7 @@ void Actor_ModActorValue_Actor_ActorValueOwner(char* self, void* aeModifier, voi
 
 // @f4 0x140df72d0
 namespace ns_Actor_GetModifier {
+class Actor;
 extern "C" void* Actor_GetLocalModifiers(void* self, void* arg);
 extern "C" void* ActorValueStorage_GetModifiers(void* self, void* arg);
 

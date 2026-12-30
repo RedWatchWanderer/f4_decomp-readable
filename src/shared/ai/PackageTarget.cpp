@@ -444,6 +444,7 @@ uint8_t PackageTarget::GetTargType()
 
 // @f4 0x140729530
 namespace ns_PackageTarget_GetTargObject {
+class TESForm;
 struct PackageTarget {
     unsigned char eTargType;
     char m_pad_0x1[0x7];
@@ -535,6 +536,7 @@ uint32_t PackageTarget_GetTargValue(Holder* self)
 
 // @f4 0x1407295e0
 namespace ns_PackageTarget_GetTargLinkedRefKeyword {
+class BGSKeyword;
 struct PackageTarget {
     unsigned char eTargType;
     char m_pad_0x1[0x7];
@@ -547,6 +549,7 @@ void* PackageTarget::GetTargLinkedRefKeyword() { return eTargType == 3 ? pObject
 
 // @f4 0x140729600
 namespace ns_PackageTarget_GetTargKeyword {
+class BGSKeyword;
 struct PackageTarget {
     unsigned char eTargType;
     char m_pad_0x1[0x7];
@@ -713,11 +716,11 @@ struct PackageTarget
 	int unk04;             // 04
 	int iRefHandle;           // 08
 
-	void PackageTarget_SetTargRefAlias(int a_value);
+	void PackageTarget_SetTargRefAlias(unsigned int a_value);
 };
 
 // Stores the value only when the kind is 4.
-void PackageTarget::PackageTarget_SetTargRefAlias(int a_value)
+void PackageTarget::PackageTarget_SetTargRefAlias(unsigned int a_value)
 {
 	if (eTargType == 4)
 		iRefHandle = a_value;

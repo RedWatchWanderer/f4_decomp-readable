@@ -761,7 +761,7 @@ struct StructTypeInfo {
     int unk68;
 };
 
-extern "C" bool BSScript_StructTypeInfo_VariableHasUserFlag(StructTypeInfo* self, void* a, void* b, uint8_t c)
+extern "C" bool BSScript_StructTypeInfo_VariableHasUserFlag(StructTypeInfo* self, void* a, void* b, bool c)
 {
     int ebp = 0;
     if (self->unk68 != 3 && c != 0) {

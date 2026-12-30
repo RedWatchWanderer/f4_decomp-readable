@@ -104,6 +104,7 @@ void* NiStandardAllocator::Allocate(
 
 // @f4 0x141b40a30
 namespace ns_NiStandardAllocator_Deallocate {
+class NiStandardAllocator;
 extern void* NiStandardAllocator_ms_pkSmallAlloc;
 
 void NiSmallObjectAllocator_Deallocate(void* table, uint8_t* data, uint64_t value);
@@ -120,7 +121,7 @@ struct Key {
     uint8_t b7;
 };
 
-void NiStandardAllocator_Deallocate(void* context, uint8_t* data, uint32_t size, uint64_t value)
+void NiStandardAllocator_Deallocate(NiStandardAllocator* context, uint8_t* data, uint32_t size, uint64_t value)
 {
     if (data == 0)
         return;

@@ -4,6 +4,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
+class hkbCharacter;
 // @f4 0x141ede320
 extern "C" {
 const void* hkbVariableBindingSet_findBindingByMemberPath(const void*, const char*);
@@ -24,7 +25,7 @@ struct hkbGetUpModifier {
     int16_t m_anotherBoneIndex;
 };
 
-extern "C" bool hkbGetUpModifier_isValid(const hkbGetUpModifier* self, const void* character, void* errorOut) {
+extern "C" bool hkbGetUpModifier_isValid(const hkbGetUpModifier* self, const hkbCharacter* character, void* errorOut) {
     const void* bs = self->m_variableBindingSet;
     bool hasRoot = (self->m_rootBoneIndex >= 0) || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "rootBoneIndex") != 0);
     bool hasOther = (self->m_otherBoneIndex >= 0) || (bs && hkbVariableBindingSet_findBindingByMemberPath(bs, "otherBoneIndex") != 0);

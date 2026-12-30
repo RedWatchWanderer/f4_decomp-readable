@@ -255,6 +255,8 @@ void BGSSaveLoadGame_Destroy()
 
 // @f4 0x140cdc660
 namespace ns_BGSSaveLoadGame_LoadForm {
+class BGSSaveLoadGame;
+class TESForm;
 extern "C" {
 void BGSLoadGameBuffer_ctor(void* obj);
 void BGSLoadFormData_ctor(void* obj);
@@ -274,7 +276,7 @@ public:
     void* field20;     // +0x20
 };
 
-bool BGSSaveLoadGame_LoadForm(void* self, void* arg)
+bool BGSSaveLoadGame_LoadForm(BGSSaveLoadGame* self, TESForm* arg)
 {
     char storage[0x28];
     BGSLoadGameBuffer_ctor(storage);
@@ -1133,7 +1135,7 @@ struct TESForm {
 };
 
 // Whether the item may be handled now: not while the thread or the owner is busy, and not an excluded item.
-bool BGSSaveLoadGame_ShouldRemoveChanges(BGSSaveLoadGame* owner, TESForm* item)
+bool BGSSaveLoadGame_ShouldRemoveChanges(const BGSSaveLoadGame* owner, TESForm* item)
 {
     if ((static_cast<uint8_t>(~BGSSaveLoadGame_iThreadSpecificFlags) & 1) && (static_cast<uint8_t>(~owner->state) & 1) && !item->IsExcluded()) {
         return true;
@@ -1269,6 +1271,7 @@ void BGSSaveLoadGame_ClearFormID(void* self, int32_t param_edx) {
 
 // @f4 0x140cde0e0
 namespace ns_BGSSaveLoadGame_DeleteForm {
+class BGSSaveLoadGame;
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
 void TESDataHandler_ReleaseForm(void* context);
@@ -1340,7 +1343,7 @@ struct SubObject {
     void* unkB8;
 };
 
-void* BGSSaveLoadGame_DeleteForm(void* unused, TESForm* arg)
+void* BGSSaveLoadGame_DeleteForm(BGSSaveLoadGame* unused, TESForm* arg)
 {
     TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
 
@@ -5367,6 +5370,7 @@ bool BGSLoadFormData::GetSkipForm() const
 
 // @f4 0x140ce3660
 namespace ns_TESFileCollection_GetSmallFile {
+class TESFile;
 // TESFileCollection_GetSmallFile: entry a_index of the pointer array at +0x18, or null when a_index is not below the count at +0x28.
 // src: reasoned (name unknown)
 struct TESFileCollection {

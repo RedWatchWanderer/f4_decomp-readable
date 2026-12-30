@@ -152,10 +152,10 @@ struct NiStream {
 
 void NiFloatInterpController_LoadBinary(void* source, void* container);
 
-void BSLightingShaderPropertyFloatController_LoadBinary(BSLightingShaderPropertyFloatController* source, NiStream* container)
+void BSLightingShaderPropertyFloatController_LoadBinary(BSLightingShaderPropertyFloatController* source, NiStream& container)
 {
-    NiFloatInterpController_LoadBinary(source, container);
-    NiBinaryStream* object = container->m_pkIstr;
+    NiFloatInterpController_LoadBinary(source, &container);
+    NiBinaryStream* object = container.m_pkIstr;
     object->m_uiAbsoluteCurrentPos += object->unknown028(&source->unknown050, 4);
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_LoadBinary
@@ -168,11 +168,11 @@ struct NiStream;
 extern __declspec(thread) unsigned int etMemContextS;
 void NiFloatInterpController_LinkObject(BSLightingShaderPropertyFloatController* controller, NiStream* stream) throw();
 
-void BSLightingShaderPropertyFloatController_LinkObject(BSLightingShaderPropertyFloatController* controller, NiStream* stream) {
+void BSLightingShaderPropertyFloatController_LinkObject(BSLightingShaderPropertyFloatController* controller, NiStream& stream) {
     const unsigned int kShaderControllerContext = 0x1C;
     const unsigned int previousContext = etMemContextS;
     etMemContextS = kShaderControllerContext;
-    NiFloatInterpController_LinkObject(controller, stream);
+    NiFloatInterpController_LinkObject(controller, &stream);
     etMemContextS = previousContext;
 }
 }   // namespace ns_BSLightingShaderPropertyFloatController_LinkObject
@@ -214,10 +214,10 @@ struct NiStream {
 
 void NiFloatInterpController_SaveBinary(BSLightingShaderPropertyFloatController* object, NiStream* holder);
 
-void BSLightingShaderPropertyFloatController_SaveBinary(BSLightingShaderPropertyFloatController* object, NiStream* holder)
+void BSLightingShaderPropertyFloatController_SaveBinary(BSLightingShaderPropertyFloatController* object, NiStream& holder)
 {
-    NiFloatInterpController_SaveBinary(object, holder);
-    NiBinaryStream* accumulator = holder->m_pkOstr;
+    NiFloatInterpController_SaveBinary(object, &holder);
+    NiBinaryStream* accumulator = holder.m_pkOstr;
     void* buffer = &object->unknown050;
     uint64_t amount = accumulator->unknown030(buffer, 4);
     accumulator->m_uiAbsoluteCurrentPos += amount;

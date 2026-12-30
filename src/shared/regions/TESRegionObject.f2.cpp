@@ -250,7 +250,7 @@ struct TESRegionObject {
 
   TESRegionObjectList *children;
   TESRegionObject *parent;
-    TESRegionObject * Copy(unsigned char copyChildren, TESRegionObject *dest);
+    TESRegionObject * Copy(bool copyChildren, TESRegionObject *dest);
 };
 static int clampAngle(short v, short lo, short hi) {
   if (v < lo)
@@ -266,7 +266,7 @@ static void setAngles(TESRegionObject *dest, short x, short y, short z) {
 }
 // src: TESRegionObject constructor and its child list
 TESRegionObject *TESRegionObject::Copy(
-                               unsigned char copyChildren,
+                               bool copyChildren,
                                TESRegionObject *dest) {
   if (!dest) {
     if (MemoryManager_Instance_uiinitFence != 2)

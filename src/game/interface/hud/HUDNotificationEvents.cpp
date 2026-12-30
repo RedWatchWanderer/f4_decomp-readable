@@ -26,7 +26,7 @@ struct ExperienceMeterDisplayData {
 };
 
 // src: reasoned name. Stores the four values and returns the record (a constructor, written out).
-ExperienceMeterDisplayData* ExperienceMeterDisplayData_ctor(ExperienceMeterDisplayData* record, uint32_t id, float weight, uint8_t first, uint8_t second)
+ExperienceMeterDisplayData* ExperienceMeterDisplayData_ctor(ExperienceMeterDisplayData* record, uint32_t id, float weight, bool first, bool second)
 {
     record->ProgressPercent = weight;
     record->XPAmount = id;
@@ -64,12 +64,12 @@ struct ExperienceModelData
 };
 
 float GamePlayFormulas_GetRequiredExperiencePoints(int) throw();
-void* ExperienceModelData_ctor(ExperienceModelData* apThis, XPChangeData* arData)
+void* ExperienceModelData_ctor(ExperienceModelData* apThis, const XPChangeData& arData)
 {
-    apThis->ChangeData_PlayerLevel = arData->PlayerLevel;
-    apThis->ChangeData_InitialExperiencePoints = arData->InitialExperiencePoints;
-    apThis->ChangeData_ExperiencePointsAdded = arData->ExperiencePointsAdded;
-    (&apThis->mc)[0] = arData->mc;
+    apThis->ChangeData_PlayerLevel = arData.PlayerLevel;
+    apThis->ChangeData_InitialExperiencePoints = arData.InitialExperiencePoints;
+    apThis->ChangeData_ExperiencePointsAdded = arData.ExperiencePointsAdded;
+    (&apThis->mc)[0] = arData.mc;
     apThis->FinalExperiencePoints = (*(float*)&apThis->ChangeData_ExperiencePointsAdded) + (*(float*)&apThis->ChangeData_InitialExperiencePoints);
     float result;
     result = GamePlayFormulas_GetRequiredExperiencePoints(apThis->ChangeData_PlayerLevel);
@@ -175,18 +175,18 @@ void BSFixedString_ctor_2(void*, void*);
 void BSFixedStringCS_ctor(void*);
 void** BSFixedStringCS_operator_shl(void*, void*);
 
-void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apThis, void* arMessageType, TESQuest* arQuest)
+void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apThis, void* arMessageType, TESQuest& arQuest)
 {
     StackObj20 tmp;
     BSFixedString_ctor_2(apThis, arMessageType);
     BSFixedStringCS_ctor(&apThis->m8);
     int bSuppress = 0;
-    apThis->pQuest = (Object5*)arQuest;
+    apThis->pQuest = (Object5*)&arQuest;
     apThis->pObjective = 0;
     apThis->pMarkerData = 0;
     (&apThis->XPChange_hasValue)[0] = 0;
     apThis->SuppressNotification = 0;
-    Object3* sub = (Object3*)&arQuest->m28;
+    Object3* sub = (Object3*)&arQuest.m28;
     void* result3 = sub->vf8();
     tmp.m0 = 0;
     tmp.m8 = 0;

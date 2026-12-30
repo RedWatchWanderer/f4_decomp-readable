@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 
+class TESFile;
 // @f4 0x140558150
 struct ScriptVariable
 {
@@ -72,7 +73,7 @@ Dest* ScriptVariable_ctor_TESScriptVariable_2(Dest* dest, const Src* src) {
 uint32_t TESFile_GetTESChunk(void*);
 void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 
-void ScriptVariable_Load(void* object, void* object2)
+void ScriptVariable_Load(ScriptVariable* object, TESFile* object2)
 {
     if (object2 != 0) {
         if (TESFile_GetTESChunk(object2) == 0x44534c53) {

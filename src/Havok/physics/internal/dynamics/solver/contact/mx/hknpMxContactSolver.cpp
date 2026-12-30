@@ -216,6 +216,7 @@ void hkMxVectorUtil_hkMxVectorfUtil_Implementation_rotateInverseDirectionH_hknpM
 
 // @f4 0x1417aad20
 namespace ns_hknpMxContactSolver_createInjectors {
+class hknpMxContactSolver;
 struct AllocatorVtable {
     void* slot0;
     void* slot1;
@@ -229,7 +230,7 @@ struct Object {
 
 extern Object hkContainerHeapAllocator_s_alloc;
 
-void hknpMxContactSolver_createInjectors(void* unused, int count, void** out)
+void hknpMxContactSolver_createInjectors(hknpMxContactSolver* unused, int count, void** out)
 {
     uint32_t size = (uint32_t)count * 0x8e0;
     void* block = hkContainerHeapAllocator_s_alloc.vtable->unk18(&hkContainerHeapAllocator_s_alloc, &size);
@@ -243,6 +244,7 @@ void hknpMxContactSolver_createInjectors(void* unused, int count, void** out)
 
 // @f4 0x1417aad90
 namespace ns_hknpMxContactSolver_destroyInjectors {
+class hknpMxContactSolver;
 struct Object;
 
 struct AllocatorVtable {
@@ -266,7 +268,7 @@ struct LocalObject {
     uint64_t unk18;
 };
 
-void hknpMxContactSolver_destroyInjectors(void* context, LocalObject* buffer, int count)
+void hknpMxContactSolver_destroyInjectors(hknpMxContactSolver* context, LocalObject* buffer, int count)
 {
     (*reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc)).vtable->unk20(reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc), buffer->data, (uint32_t)(count * 0x8e0));
 
@@ -422,6 +424,7 @@ void hknpMxContactSolver::initInjector(hknpCsContactJacInjector* injector, const
 
 // @f4 0x1417ab030
 namespace ns_hknpMxContactSolver_setMergeFriction {
+class hknpMxContactSolver;
 struct Object;
 
 struct Object
@@ -431,7 +434,7 @@ struct Object
 };
 
 
-void hknpMxContactSolver_setMergeFriction(void* apArg1, Object* apArg2, int apArg3)
+void hknpMxContactSolver_setMergeFriction(hknpMxContactSolver* apArg1, Object* apArg2, unsigned int apArg3)
 {
     apArg2->m8a0 = apArg3;
 }
@@ -470,6 +473,7 @@ void hknpMxContactSolver_hintUsingSameBodies(hknpMxContactSolver* object, hknpCs
 
 // @f4 0x1417ac710
 namespace ns_hknpMxContactSolver_resetHintUsingSameBodies {
+class hknpMxContactSolver;
 struct Object;
 
 struct Object
@@ -479,7 +483,7 @@ struct Object
 };
 
 
-void hknpMxContactSolver_resetHintUsingSameBodies(void* apArg1, Object* apArg2)
+void hknpMxContactSolver_resetHintUsingSameBodies(hknpMxContactSolver* apArg1, Object* apArg2)
 {
     apArg2->m800 = 0;
 }
@@ -1781,7 +1785,7 @@ struct hknpMxJacobianSorter {
 
 void* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(hknpCsContactJacWriter* block);
 
-int hknpMxJacobianSorter_getJacobianLocation_hknpMxContactSolver(hknpMxJacobianSorter* owner, int unused, void** out1, void** out2)
+int hknpMxJacobianSorter_getJacobianLocation_hknpMxContactSolver(hknpMxJacobianSorter* owner, unsigned int unused, void** out1, void** out2)
 {
     hknpCsContactJacWriter* block = owner->m_jacWriter;
     int32_t offset = block->m_currentByteLocation;

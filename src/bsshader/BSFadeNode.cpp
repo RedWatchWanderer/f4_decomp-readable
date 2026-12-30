@@ -1126,7 +1126,7 @@ void UnregisterBSFadeNode()
 
 // @f4 0x1427d2a90
 namespace ns_CheckFlag {
-bool CheckFlag(int a, int b) { return (a & b) != 0; }
+bool CheckFlag(unsigned int a, unsigned int b) { return (a & b) != 0; }
 }   // namespace ns_CheckFlag
 
 // @f4 0x1427d2aa0

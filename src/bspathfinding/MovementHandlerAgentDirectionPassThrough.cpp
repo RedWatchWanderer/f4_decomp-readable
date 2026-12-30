@@ -16,6 +16,7 @@
 
 // @f4 0x142548490
 namespace ns_MovementHandlerAgentDirectionPassThrough_ctor {
+class MovementHandlerAgentDirectionPassThrough;
 // src: RTTI (vtable symbol ??_7MovementHandlerAgentDirectionPassThrough@@6B@ at 0x1430349d8)
 // Constructor of MovementHandlerAgentDirectionPassThrough: runs the base constructor, installs the
 // class vtable in the first slot and stores the address of a second static table at offset 0x18.
@@ -25,7 +26,7 @@ void MovementHandlerAgent_ctor(void* self);
 extern char MovementHandlerAgentDirectionPassThrough_vftable_MovementAgent;
 extern char MovementHandlerAgentDirectionPassThrough_vftable_IMovementHandlerAgent;
 
-void* MovementHandlerAgentDirectionPassThrough_ctor(void* self)
+void* MovementHandlerAgentDirectionPassThrough_ctor(MovementHandlerAgentDirectionPassThrough* self)
 {
     MovementHandlerAgent_ctor(self);
     *(void**)self = (void*)&MovementHandlerAgentDirectionPassThrough_vftable_MovementAgent;

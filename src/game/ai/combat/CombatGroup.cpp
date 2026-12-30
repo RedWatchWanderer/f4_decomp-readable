@@ -112,6 +112,7 @@ bool CombatGroup_lambda_4b841932_operator_call(void* context, ManagedObject* con
 
 // @f4 0x141023f80
 namespace ns_CombatActor_ctor {
+class Actor;
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(void* out);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
@@ -1748,7 +1749,7 @@ struct Cls_arg {
     uint32_t* out;
 };
 
-extern "C" void CombatGroup_FillTargetArray(CombatGroup* self, Cls_arg* arg)
+extern "C" void CombatGroup_FillTargetArray(const CombatGroup* self, Cls_arg* arg)
 {
     BSTArray_SetSize_Actor(arg, self->TargetArray_iSize);
     uint32_t i = 0;
@@ -2166,10 +2167,12 @@ bool CombatGroup_IsLoaded(void *object) {
 
 // @f4 0x141026d20
 namespace ns_CombatGroup_IncrementAttackerCount {
+class Actor;
+class CombatGroup;
 extern "C" void* Actor_GetActorHandle(void* self, void* out);
 extern "C" void* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(void* self, void* arg);
 
-extern "C" void CombatGroup_IncrementAttackerCount(void* self, void* arg)
+extern "C" void CombatGroup_IncrementAttackerCount(CombatGroup* self, Actor* arg)
 {
     if (arg == nullptr) {
         return;
@@ -2185,10 +2188,12 @@ extern "C" void CombatGroup_IncrementAttackerCount(void* self, void* arg)
 
 // @f4 0x141026d70
 namespace ns_CombatGroup_DecrementAttackerCount {
+class Actor;
+class CombatGroup;
 extern "C" void* Actor_GetActorHandle(void* self, void* out);
 extern "C" void* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(void* self, void* arg);
 
-extern "C" void CombatGroup_DecrementAttackerCount(void* self, void* arg)
+extern "C" void CombatGroup_DecrementAttackerCount(CombatGroup* self, Actor* arg)
 {
     if (arg == nullptr) {
         return;
@@ -2324,10 +2329,12 @@ bool CombatGroup_CanMergeGroups(CombatGroup* group1, CombatGroup* group2)
 
 // @f4 0x1410283a0
 namespace ns_CombatGroup_GetTargetLost {
+class Actor;
+class CombatGroup;
 extern "C" void* Actor_GetActorHandle(void* self, void* out);
 extern "C" void* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(void* self, void* key);
 
-extern "C" bool CombatGroup_GetTargetLost(void* self, void* arg)
+extern "C" bool CombatGroup_GetTargetLost(void* self, Actor* arg)
 {
     bool result = true;
     if (arg != nullptr) {
@@ -2344,6 +2351,7 @@ extern "C" bool CombatGroup_GetTargetLost(void* self, void* arg)
 
 // @f4 0x1410283f0
 namespace ns_CombatGroup_GetTargetKnown {
+class Actor;
 struct Entry
 {
     uint8_t unk00[0xe];
@@ -2364,10 +2372,10 @@ Entry* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandl
 
 struct CombatGroup
 {
-    bool CombatGroup_GetTargetKnown(void* source);
+    bool CombatGroup_GetTargetKnown(Actor* source);
 };
 
-bool CombatGroup::CombatGroup_GetTargetKnown(void* source)
+bool CombatGroup::CombatGroup_GetTargetKnown(Actor* source)
 {
     if (source)
     {
@@ -2384,6 +2392,7 @@ bool CombatGroup::CombatGroup_GetTargetKnown(void* source)
 
 // @f4 0x141028440
 namespace ns_CombatGroup_GetTargetSuspected {
+class Actor;
 // BSReadWriteLock (write side used here).
 struct BSReadWriteLock
 {
@@ -2420,7 +2429,7 @@ Key* Actor_GetActorHandle(void* source, void* scratch) throw();
 class CombatGroup
 {
 public:
-    bool CombatGroup_GetTargetSuspected(void* source);
+    bool CombatGroup_GetTargetSuspected(Actor* source);
     Entry* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(Key* key) throw();
 
     char pad00[0x120];
@@ -2428,7 +2437,7 @@ public:
 };
 
 // Looks the source up under the write lock; returns bit 20 of the entry's flags.
-bool CombatGroup::CombatGroup_GetTargetSuspected(void* source)
+bool CombatGroup::CombatGroup_GetTargetSuspected(Actor* source)
 {
     BSAutoWriteLock guard(&Lock);
     bool result;
@@ -2785,6 +2794,8 @@ AITimeStamp CombatGroup::GetTargetLastDetectedTimeStamp(Actor* apTarget) const
 
 // @f4 0x1410288b0
 namespace ns_CombatGroup_GetTargetLastDetectedLocation {
+class Actor;
+class CombatGroup;
 extern float AITimer_fTimer;
 
 extern void* Actor_GetActorHandle(void* form, void* out);
@@ -2798,7 +2809,7 @@ struct BGSWorldLocation {
     uint64_t pSpace;
 };
 
-bool CombatGroup_GetTargetLastDetectedLocation(void* list, void* form, BGSWorldLocation* out, float threshold)
+bool CombatGroup_GetTargetLastDetectedLocation(void* list, Actor* form, BGSWorldLocation& out, float threshold)
 {
     void* obj;
     if (form == 0) {
@@ -2815,10 +2826,10 @@ bool CombatGroup_GetTargetLastDetectedLocation(void* list, void* form, BGSWorldL
         if (AITimer_fTimer - *(float*)((char*)obj + 0xAC) >= threshold) {
             goto fail;
         }
-        out->Point_x = *(uint32_t*)((char*)obj + 0x30);
-        out->Point_y = *(uint32_t*)((char*)obj + 0x34);
-        out->Point_z = *(uint32_t*)((char*)obj + 0x38);
-        out->pSpace = *(uint64_t*)((char*)obj + 0x40);
+        out.Point_x = *(uint32_t*)((char*)obj + 0x30);
+        out.Point_y = *(uint32_t*)((char*)obj + 0x34);
+        out.Point_z = *(uint32_t*)((char*)obj + 0x38);
+        out.pSpace = *(uint64_t*)((char*)obj + 0x40);
         goto done;
     }
 fail:
@@ -2947,17 +2958,17 @@ CacheEntry* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointer
 
 struct CombatGroup
 {
-	bool CombatGroup_GetTargetLastVisibleLocation(TESObjectREFR* a_ref, BGSWorldLocation* a_out, float a_maxAge);
+	bool CombatGroup_GetTargetLastVisibleLocation(TESObjectREFR* a_ref, BGSWorldLocation& a_out, float a_maxAge);
 };
 
 // Copies out what is cached for the reference when it is younger than the given age.
-bool CombatGroup::CombatGroup_GetTargetLastVisibleLocation(TESObjectREFR* a_ref, BGSWorldLocation* a_out, float a_maxAge)
+bool CombatGroup::CombatGroup_GetTargetLastVisibleLocation(TESObjectREFR* a_ref, BGSWorldLocation& a_out, float a_maxAge)
 {
 	uint32_t handle;
 	CacheEntry* entry = a_ref ? CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, Actor_GetActorHandle(a_ref, &handle)) : 0;
 	if (entry && !(AITimer_fTimer - entry->m_time >= a_maxAge)) {
-		a_out->m_position = entry->m_position;
-		a_out->pSpace = entry->m_value;
+		a_out.m_position = entry->m_position;
+		a_out.pSpace = entry->m_value;
 	} else {
 		entry = 0;
 	}
@@ -3795,6 +3806,8 @@ Actor* CombatGroup::FindClosestTargetToLocation(const BGSWorldLocation& arWorldL
 
 // @f4 0x14102a360
 namespace ns_CombatGroup_FindMemberFightingActor {
+class Actor;
+class CombatGroup;
 void CombatGroup_ForEachActiveMemberT_lambda_e6dfab52(void* object, void** results, void* context);
 
 uint64_t CombatGroup_FindMemberFightingActor(void* object, uint64_t value, void* context)
@@ -3810,6 +3823,8 @@ uint64_t CombatGroup_FindMemberFightingActor(void* object, uint64_t value, void*
 
 // @f4 0x14102a3a0
 namespace ns_CombatGroup_FindMemberEngagingActor {
+class Actor;
+class CombatGroup;
 void CombatGroup_ForEachActiveMemberT_lambda_4fc54297(void* object, void** results, void* context);
 
 uint64_t CombatGroup_FindMemberEngagingActor(void* object, uint64_t value, void* context)
@@ -4046,6 +4061,7 @@ void CombatGroup::ComputeTargetBoundingBox(NiPoint3* apCorners, bool abAlreadyIn
 
 // @f4 0x14102b240
 namespace ns_CombatGroup_IsPointInMemberAimCone {
+class CombatGroup;
 struct CallArgs
 {
     void* handle;
@@ -4065,6 +4081,7 @@ bool CombatGroup_IsPointInMemberAimCone(void* object, void* handle, float value)
 
 // @f4 0x14102b280
 namespace ns_CombatGroup_IsPointInMemberViewCone {
+class CombatGroup;
 struct CallArgs
 {
     void* handle;
@@ -4084,6 +4101,7 @@ bool CombatGroup_IsPointInMemberViewCone(void* object, void* handle, float value
 
 // @f4 0x14102b2c0
 namespace ns_CombatGroup_IsPointInMemberHeadingCone {
+class CombatGroup;
 struct CallArgs
 {
     void* handle;
@@ -4126,6 +4144,7 @@ extern "C" uint64_t CombatGroup_GetMemberCluster()
 
 // @f4 0x14102b330
 namespace ns_CombatGroup_CheckTargetValid {
+class CombatGroup;
 struct QueryVTable {
     uint64_t unk000;
     uint64_t unk008;
@@ -4596,7 +4615,7 @@ struct CombatGroup
     uint32_t uiNonFleeingMemberCount;
 };
 
-extern "C" bool CombatGroup_IsFleeing(CombatGroup* self)
+extern "C" bool CombatGroup_IsFleeing(const CombatGroup* self)
 {
     if (self->uiNonFleeingMemberCount == 0)
     {
@@ -4612,6 +4631,7 @@ extern "C" bool CombatGroup_IsFleeing(CombatGroup* self)
 
 // @f4 0x14102b690
 namespace ns_CombatGroup_GetCombatTargetForActor {
+class CombatGroup;
 class ResolvedKey;
 class ResolvedValue;
 ResolvedValue* Actor_GetActorHandle(ResolvedKey* key, void** extra);       // resolves the key
@@ -4619,7 +4639,7 @@ void* CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle
 
 // src: the function's name is not known. Returns CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21(owner, the value Actor_GetActorHandle resolves for the key), or null for
 // no key.
-void* CombatGroup_GetCombatTargetForActor(void* owner, ResolvedKey* key)
+void* CombatGroup_GetCombatTargetForActor(CombatGroup* owner, ResolvedKey* key)
 {
     if (key) {
         void* extra;
@@ -4728,6 +4748,7 @@ CombatTarget* CombatGroup::GetCombatTargetForActor(BSPointerHandle<Actor> ahActo
 
 // @f4 0x14102b740
 namespace ns_CombatGroup_GetCombatTargetForActor_2 {
+class CombatGroup;
 class ResolvedKey;
 class ResolvedValue;
 ResolvedValue* Actor_GetActorHandle(ResolvedKey* key, void** extra);       // resolves the key
@@ -5105,6 +5126,7 @@ CombatSearchDoor* CombatGroup_GetCombatSearchDoor(CombatGroup* owner, TESObjectR
 
 // @f4 0x14102deb0
 namespace ns_CombatGroup_AddSearchDoor {
+class TESObjectREFR;
 struct Object;
 struct Object2;
 struct CombatGroup;
@@ -5127,7 +5149,7 @@ struct CombatGroup
 {
     uint8_t pad0[0xf8];
     unsigned char mf8; // +0xf8
-    void AddSearchDoor(void* apArg2);
+    void AddSearchDoor(TESObjectREFR* apArg2);
 };
 
 struct Object4
@@ -5149,7 +5171,7 @@ Object* TESObjectREFR_GetTeleport(void*);
 void* CombatGroup_GetCombatSearchDoor(void*, void*);
 void* BSTArray_Add_CombatSearchDoor(void*, void*, void*);
 
-void CombatGroup::AddSearchDoor(void* apArg2)
+void CombatGroup::AddSearchDoor(TESObjectREFR* apArg2)
 {
     Object2* tmp;
     int tmp2;
@@ -5233,6 +5255,8 @@ void CombatGroup_FailedToInvestigateSearchDoor()
 
 // @f4 0x14102dfa0
 namespace ns_CombatGroup_ReserveSearchDoor {
+class CombatGroup;
+class TESObjectREFR;
 // The object returned by the lookup.  src: reasoned name
 struct LookupResult {
     char pad00[0x0a];
@@ -5242,7 +5266,7 @@ struct LookupResult {
 LookupResult* CombatGroup_GetCombatSearchDoor(void* self, void* arg);
 
 // Marks the looked-up object.  src: reasoned name
-void CombatGroup_ReserveSearchDoor(void* self, void* arg)
+void CombatGroup_ReserveSearchDoor(CombatGroup* self, TESObjectREFR* arg)
 {
     LookupResult* result = CombatGroup_GetCombatSearchDoor(self, arg);
     if (result != NULL)
@@ -5871,7 +5895,7 @@ extern "C" int Actor_GetProcessLevel(Actor* actor);
 extern "C" int Actor_AddDetectionListener(Actor* actor, Actor* target, Actor* listener, int priority);
 
 // CombatGroup::AddDetectionListenerForTarget // src: PDB 1.10.155
-void CombatGroup_AddDetectionListenerForTarget(CombatGroup* group, Actor* target)
+void CombatGroup_AddDetectionListenerForTarget(const CombatGroup* group, Actor* target)
 {
     uint32_t i;
     for (i = 0; i < group->count; ++i)

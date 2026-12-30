@@ -174,7 +174,7 @@ struct ReferenceEffect {
     uint8_t bOwnController;
 };
 
-extern "C" void ReferenceEffect_InitializeTransientHitEffect(ReferenceEffect* self, float value, uint8_t flag)
+extern "C" void ReferenceEffect_InitializeTransientHitEffect(ReferenceEffect* self, float value, bool flag)
 {
     void** vtbl = self->vtable;
     self->fLifetime = value;

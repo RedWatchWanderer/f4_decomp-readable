@@ -140,12 +140,13 @@ void NiLinPosKey_Copy(FourU32* dst, const FourU32* src) {
 
 // @f4 0x141c4f370
 namespace ns_NiLinPosKey_DeleteArray {
+class NiAnimationKey;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void NiLinPosKey_DeleteArray(void* apArg1)
+void NiLinPosKey_DeleteArray(NiAnimationKey* apArg1)
 {
     if (apArg1 != 0)
     {
@@ -239,10 +240,11 @@ void NiLinPosKey::InterpolateD2(float /*fraction*/, const NiAnimationKey* /*star
 
 // @f4 0x141c4f690
 namespace ns_NiLinPosKeyautoloader_ctor {
+struct NiLinPosKeyautoloader;
 extern int NiLinPosKeyautoloaderresult;
 int NiLinPosKey_RegisterLoader(void*);
 
-void* NiLinPosKeyautoloader_ctor(void* apArg1)
+void* NiLinPosKeyautoloader_ctor(NiLinPosKeyautoloader* apArg1)
 {
     NiLinPosKeyautoloaderresult = NiLinPosKey_RegisterLoader(apArg1);
     return apArg1;

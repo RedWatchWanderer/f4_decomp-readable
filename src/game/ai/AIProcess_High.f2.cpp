@@ -68,6 +68,7 @@ void AIProcess_DelayPackAndProcEval(Container* object, float value)
 
 // @f4 0x140e44810
 namespace ns_AIProcess_RespondToSmallBump {
+class Actor;
 extern float AITimer_fTimer;
 extern float real_ff7fffff;
 extern float fBumpReactionSmallDelayTime_uValue_str;
@@ -90,12 +91,12 @@ union FloatBits {
 struct AIProcess {
     char pad0[0x10];
     HighProcessData* pHigh;
-    void RespondToSmallBump(void* a, void* b);
+    void RespondToSmallBump(Actor* a, Actor* b);
 };
 
 void Actor_InitiateBumpReactionPackage(void* a, void* b, uint64_t c, uint64_t d);
 
-void AIProcess::RespondToSmallBump(void* a, void* b)
+void AIProcess::RespondToSmallBump(Actor* a, Actor* b)
 {
     HighProcessData* inner = pHigh;
     if (inner) {
@@ -119,12 +120,14 @@ void AIProcess::RespondToSmallBump(void* a, void* b)
 
 // @f4 0x140e44b80
 namespace ns_AIProcess_FadeOut {
+class Actor;
+class TESObjectREFR;
 // The object that owns the actor.  src: reasoned name
 class HighProcessData;
 struct AIProcess {
     char pad00[0x10];
     void* pHigh;  // +0x10
-    void FadeOut(void* unused, void* target, bool alternate);
+    void FadeOut(Actor* unused, TESObjectREFR* target, bool alternate);
 };
 
 // The part of the actor this routine touches.  src: reasoned name
@@ -137,7 +140,7 @@ struct ActorState {
 
 // Updates the actor's mode and its target, clamping the value.
 // src: reasoned name
-void AIProcess::FadeOut(void* unused, void* target, bool alternate)
+void AIProcess::FadeOut(Actor* unused, TESObjectREFR* target, bool alternate)
 {
     if (pHigh == NULL)
         return;
@@ -158,6 +161,7 @@ void AIProcess::FadeOut(void* unused, void* target, bool alternate)
 
 // @f4 0x140e44bf0
 namespace ns_AIProcess_FadeAndDisable {
+class Actor;
 extern "C" void Actor_StopMoving(void* self, float value);
 extern "C" float real_3f800000;
 
@@ -173,7 +177,7 @@ struct Sub {
     uint64_t field228;
 };
 
-extern "C" void AIProcess_FadeAndDisable(AIProcess* self, void* arg)
+extern "C" void AIProcess_FadeAndDisable(AIProcess* self, Actor* arg)
 {
     uint8_t* p = self->pHigh;
     if (p == nullptr) {
@@ -193,6 +197,7 @@ extern "C" void AIProcess_FadeAndDisable(AIProcess* self, void* arg)
 
 // @f4 0x140e44c50
 namespace ns_AIProcess_FadeAndDelete {
+class Actor;
 extern "C" void Actor_StopMoving(void* self, float value);
 extern "C" float real_3f800000;
 
@@ -209,7 +214,7 @@ struct Obj {
     uint64_t unk228;
 };
 
-extern "C" void AIProcess_FadeAndDelete(AIProcess* self, void* obj)
+extern "C" void AIProcess_FadeAndDelete(AIProcess* self, Actor* obj)
 {
     Obj* p = static_cast<Obj*>(self->pHigh);
     if (p != nullptr) {

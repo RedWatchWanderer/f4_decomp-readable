@@ -18,14 +18,14 @@ struct BSNavmeshVertex {
     float Location_x;
     float Location_y;
     float Location_z;
-    void BSNavmeshVertex_Write(BSPathingStreamWrite* writer) const;
+    void BSNavmeshVertex_Write(BSPathingStreamWrite& writer) const;
 };
 
-void BSNavmeshVertex::BSNavmeshVertex_Write(BSPathingStreamWrite* writer) const
+void BSNavmeshVertex::BSNavmeshVertex_Write(BSPathingStreamWrite& writer) const
 {
-    writer->WriteFloat(Location_x);
-    writer->WriteFloat(Location_y);
-    return writer->WriteFloat(Location_z);
+    writer.WriteFloat(Location_x);
+    writer.WriteFloat(Location_y);
+    return writer.WriteFloat(Location_z);
 }
 
 // @f4 0x14255b010
@@ -35,9 +35,9 @@ struct BSPathingStreamRead {
 };
 
 // Hands each of the record's three 32-bit values to the stream's second virtual function in turn.
-void BSNavmeshVertex_Read(uint32_t* values, BSPathingStreamRead* stream)
+void BSNavmeshVertex_Read(uint32_t* values, BSPathingStreamRead& stream)
 {
-    stream->Transfer(values);
-    stream->Transfer(values + 1);
-    stream->Transfer(values + 2);
+    stream.Transfer(values);
+    stream.Transfer(values + 1);
+    stream.Transfer(values + 2);
 }

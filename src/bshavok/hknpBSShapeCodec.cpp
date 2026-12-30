@@ -3,6 +3,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
+class hknpBSShapeCodec;
 // @f4 0x141dd76e0
 struct hknpShape;
 struct hknpBody;
@@ -52,7 +53,7 @@ struct Object6
 
 Object4* hkRefCountedProperties_accessProperty(void*, int, void*, void*);
 
-void hknpBSShapeCodec_decode(void* apArg1, unsigned short apArg2, void* apArg3, hknpBody* apArg4, void* apArg5, hknpShape* apArg6, void* apArg7, Object6* apArg8, hknpQueryFilterData* apArg9)
+void hknpBSShapeCodec_decode(const hknpBSShapeCodec* apArg1, unsigned short apArg2, void* apArg3, hknpBody* apArg4, const hknpShape* apArg5, hknpShape* apArg6, void* apArg7, Object6* apArg8, hknpQueryFilterData* apArg9)
 {
     Object4* value2;
     if (apArg6->m_properties == 0)

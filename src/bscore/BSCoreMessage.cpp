@@ -118,7 +118,7 @@ namespace ns_BSCoreMessage_SetWarningDisabled {
 extern unsigned char BSCoreMessage_bWarningDisabledA[];
 
 // Stores a_value in slot a_slot of the table.
-void BSCoreMessage_SetWarningDisabled(int a_slot, unsigned char a_value)
+void BSCoreMessage_SetWarningDisabled(int a_slot, bool a_value)
 {
 	BSCoreMessage_bWarningDisabledA[a_slot] = a_value;
 }

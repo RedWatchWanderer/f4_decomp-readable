@@ -183,6 +183,7 @@ namespace BSScript
 
 // @f4 0x1426ef000
 namespace ns_BSScript_Variable_AsStringPointer {
+class BSFixedString;
 int32_t BSScript_TypeInfo_GetRawType(void* value);
 
 // The payload at +8 when the value's type is 2, otherwise null.

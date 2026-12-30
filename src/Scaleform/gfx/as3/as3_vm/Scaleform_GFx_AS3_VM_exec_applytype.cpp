@@ -332,7 +332,7 @@ namespace Scaleform
 
                 StringManager& GetStringManager() const { return StringManagerRef; }
                 XMLSupport& GetXMLSupport() const { return *XMLSupport_; }
-                void exec_applytype(UInt32 arg_count);
+                void exec_applytype(unsigned long arg_count);
                 bool IsException() const { return HandleException; }
                 bool CheckObject(const Value& v);
                 void ThrowTypeError(const Error& e) { ThrowErrorInternal(e, Scaleform_GFx_AS3_fl_TypeErrorTI); }
@@ -585,7 +585,7 @@ namespace Scaleform
             }
 
             // src: PC_PDB_2019 0x1420dcff0
-            void VM::exec_applytype(UInt32 arg_count)
+            void VM::exec_applytype(unsigned long arg_count)
             {
                 ReadArgsObject args(*this, arg_count);
                 if (IsException())

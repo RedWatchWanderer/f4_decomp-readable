@@ -51,10 +51,10 @@ struct BSMeshLODTriShape {
 void BSTriShape_LoadBinary(BSMeshLODTriShape* object, NiStream* source);
 
 // Loads the base (BSTriShape_LoadBinary), then reads the 12-byte header at +0x170 from the source's stream.
-void BSMeshLODTriShape_LoadBinary(BSMeshLODTriShape* object, NiStream* source)
+void BSMeshLODTriShape_LoadBinary(BSMeshLODTriShape* object, NiStream& source)
 {
-    BSTriShape_LoadBinary(object, source);
-    NiBinaryStream* stream = source->m_pkIstr;
+    BSTriShape_LoadBinary(object, &source);
+    NiBinaryStream* stream = source.m_pkIstr;
     stream->m_uiAbsoluteCurrentPos += stream->Read(object->header, 0xC);
 }
 }   // namespace ns_BSMeshLODTriShape_LoadBinary

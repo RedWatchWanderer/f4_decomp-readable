@@ -329,6 +329,7 @@ LogWriteThread::LogWriteThread() : hWriteEvent(CreateEventA(0, FALSE, FALSE, 0))
 
 // @f4 0x141cf45e0
 namespace ns_LogWriteThread_AddLog {
+class BSLog;
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) {
         target->Lock();
@@ -351,7 +352,7 @@ struct LogWriteThread {
     Arr kLogs;
 };
 
-void LogWriteThread_AddLog(LogWriteThread* self, void* item) {
+void LogWriteThread_AddLog(LogWriteThread* self, BSLog* item) {
     LockGuard guard(&self->lock);
     Arr* arr = &self->kLogs;
     uint32_t n = arr->base.size;

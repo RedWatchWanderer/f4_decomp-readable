@@ -971,6 +971,7 @@ void BGSTextureSet_ClearNullTextureSet()
 
 // @f4 0x1404c4120
 namespace ns_BGSTextureSet_GetNullTextureSet {
+class BGSTextureSet;
 extern void* BGSTextureSet_pNullTextureSet;
 
 void* BGSTextureSet_GetNullTextureSet()

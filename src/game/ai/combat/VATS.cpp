@@ -1449,7 +1449,7 @@ struct VATS {
     uint32_t eMode;
 };
 
-extern "C" float VATS_GetPlayerDamageTakenMult(VATS* self)
+extern "C" float VATS_GetPlayerDamageTakenMult(const VATS* self)
 {
     if (self->eMode != 0) {
         return fVATSPlayerDamageMult_uValue_str;
@@ -1555,13 +1555,13 @@ struct ActionArray : public BSTArrayHeapAllocator {
 
 class VATS {
 public:
-    void VATS_QueueAction(VATSCommand* arCommand);
+    void VATS_QueueAction(VATSCommand& arCommand);
 
     char pad0[0x28];
     ActionArray kActions;
 };
 
-void VATS::VATS_QueueAction(VATSCommand* arCommand)
+void VATS::VATS_QueueAction(VATSCommand& arCommand)
 {
     ActionArray* pArray = &kActions;
     uint32_t uiCapacity = pArray->capacity;
@@ -1570,9 +1570,9 @@ void VATS::VATS_QueueAction(VATSCommand* arCommand)
     if (uiIndex != 0xFFFFFFFF) {
         VATSCommand** ppSlot = static_cast<VATSCommand**>(pArray->data) + uiIndex;
         if (ppSlot) {
-            *ppSlot = arCommand;
-            if (arCommand)
-                _InterlockedIncrement(&arCommand->uiRefCount);
+            *ppSlot = &arCommand;
+            if (&arCommand)
+                _InterlockedIncrement(&arCommand.uiRefCount);
         }
     }
 }
@@ -2265,11 +2265,11 @@ struct VATS {
     void* f00; void* f08; void* f10; void* f18; void* f20;
     void* CommandsA_pBuffer; void* f30; void* f38; void* f40;
     VATSCameraContext* rCameraContext;
-    void* GetCurrentCamera();
+    BGSCameraShot* GetCurrentCamera();
 };
 
 // src: reasoned — returns a pointer held by a sub-object
-void* VATS::GetCurrentCamera()
+BGSCameraShot* VATS::GetCurrentCamera()
 {
     return rCameraContext->pCamera;
 }
@@ -4366,11 +4366,11 @@ extern int bVATSCriticalDeathPlayback_uValue_str;
 void TESObjectREFR_Events_RegisterForHit(void*);
 void TESObjectREFR_Events_UnregisterForHit(void*);
 
-void VATSUtils_OnINIChange(Setting* apArg1)
+void VATSUtils_OnINIChange(const Setting& apArg1)
 {
-    if (apArg1->uValue_i == bVATSCriticalDeathPlayback_uValue_str)
+    if (apArg1.uValue_i == bVATSCriticalDeathPlayback_uValue_str)
     {
-        if ((*(unsigned char*)&apArg1->uValue_i) != 0)
+        if ((*(unsigned char*)&apArg1.uValue_i) != 0)
         {
             if (BSTSingletonSDMBase_pinstanceS_VATS != 0)
             {
@@ -6946,9 +6946,10 @@ void ElementArray::BSTArray_Clear_VATSCommand(bool release)
 
 // @f4 0x140febb90
 namespace ns_VATSCameraContext_ClearCamera {
+class VATSCameraContext;
 extern "C" void BGSCameraShot_FreeCamera(void* ptr);
 
-extern "C" void VATSCameraContext_ClearCamera(void* self)
+extern "C" void VATSCameraContext_ClearCamera(VATSCameraContext* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     void* ptr = *reinterpret_cast<void**>(p + 0x18);
@@ -8284,14 +8285,14 @@ extern void* BSTSingletonSDMBase_pinstanceS_VATS;
 
 float VATS_GetPlayerUpdateMult(void* object);
 
-float VATSCameraContext_ScaleByInversePlayerMult(float value, BGSCameraShot* source, bool useGlobal)
+float VATSCameraContext_ScaleByInversePlayerMult(float value, const BGSCameraShot& source, bool useGlobal)
 {
     float divisor;
     if (useGlobal)
         divisor = VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS);
     else
-        divisor = source->Data_fPlayerTimeMult;
-    divisor *= source->Data_fGlobalTimeMult;
+        divisor = source.Data_fPlayerTimeMult;
+    divisor *= source.Data_fGlobalTimeMult;
     if (divisor > 0.0f)
         value /= divisor;
     return value;
@@ -8312,15 +8313,15 @@ struct BGSCameraShot
     float Data_fGlobalTimeMult;
 };
 
-float VATSCameraContext_ScaleByPlayerMult(float value, BGSCameraShot* target, uint8_t useGlobal)
+float VATSCameraContext_ScaleByPlayerMult(float value, const BGSCameraShot& target, bool useGlobal)
 {
     float scale;
     if (useGlobal)
         scale = VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS);
     else
-        scale = target->Data_fPlayerTimeMult;
+        scale = target.Data_fPlayerTimeMult;
 
-    scale *= target->Data_fGlobalTimeMult;
+    scale *= target.Data_fGlobalTimeMult;
 
     if (scale > 0.0f)
         value *= scale;

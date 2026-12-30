@@ -260,13 +260,14 @@ unsigned int TESRegionGrassObject_GetID(const TESRegionGrassObject*)
 
 // @f4 0x140291500
 namespace ns_TESRegionGrassObject_GetObjectA {
+class TESForm;
 class TESGrass;
 struct TESRegionGrassObject {
     uint64_t unk00;
     TESGrass* pObject;
 };
 
-void* TESRegionGrassObject_GetObjectA(TESRegionGrassObject* self) {
+void* TESRegionGrassObject_GetObjectA(const TESRegionGrassObject* self) {
     return self->pObject;
 }
 }   // namespace ns_TESRegionGrassObject_GetObjectA
@@ -280,7 +281,7 @@ struct TESRegionGrassObject {
     TESLandTexture* pParent;
 };
 
-void* TESRegionGrassObject_GetParentTexture(TESRegionGrassObject* self) {
+TESLandTexture* TESRegionGrassObject_GetParentTexture(const TESRegionGrassObject* self) {
     return self->pParent;
 }
 }   // namespace ns_TESRegionGrassObject_GetParentTexture
@@ -294,7 +295,7 @@ struct TESRegionGrassObject {
     void* pParent;
 };
 
-void TESRegionGrassObject_SetParentTexture(TESRegionGrassObject* self, void* value) {
+void TESRegionGrassObject_SetParentTexture(TESRegionGrassObject* self, TESLandTexture* value) {
     self->pParent = value;
 }
 }   // namespace ns_TESRegionGrassObject_SetParentTexture

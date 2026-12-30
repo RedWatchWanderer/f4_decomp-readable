@@ -70,7 +70,7 @@ struct Actor {
     float heading, pitch;
     NiPoint3 data_Location;
 };
-float SummonCreatureEffect_computeDesirability(const Actor* source, const NiPoint3& sample) {
+float SummonCreatureEffect_computeDesirability(Actor* source, const NiPoint3& sample) {
     NiPoint3 delta = {sample.x - source->data_Location.x, sample.y - source->data_Location.y,
                       sample.z - source->data_Location.z};
     float distance = delta.length();

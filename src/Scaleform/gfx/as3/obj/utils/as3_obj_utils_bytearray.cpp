@@ -6607,7 +6607,7 @@ extern "C" void Scaleform_GFx_AS3_Value_Convert2Int32(void*, void*, void*);
 extern "C" void Scaleform_GFx_AS3_Value_Convert2Number(void*, void*, void*);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_utils_Timer_AS3Constructor(Timer* __restrict apArg1, int apArg2, Value* apArg3)
+void Scaleform_GFx_AS3_Instances_fl_utils_Timer_AS3Constructor(Timer* __restrict apArg1, unsigned int apArg2, Value* apArg3)
 {
     StackObj20 tmp;
     int tmp2;
@@ -7736,13 +7736,13 @@ struct ByteArray
     uint32_t count;
     uint32_t unk4c;
     uint8_t* data;
-    uint8_t Get(uint32_t index);
+    uint8_t Get(unsigned long index);
 };
 void* Scaleform_GFx_AS3_VM_Error_ctor(FindResult*,uint32_t,void*);
 void Scaleform_GFx_AS3_VM_ThrowArgumentError(void* obj, void* value);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefObject*);
 
-uint8_t ByteArray::Get(uint32_t index)
+uint8_t ByteArray::Get(unsigned long index)
 {
     if (index < count)
         return data[index];
@@ -9263,12 +9263,12 @@ struct ByteArray {
     uint32_t capacity;
     uint32_t pad4c;
     uint8_t* data;
-    void Set(uint32_t index, uint8_t value);
+    void Set(unsigned long index, uint8_t value);
 };
 
 void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Resize(ByteArray* array, uint32_t newCount);
 
-void ByteArray::Set(uint32_t index, uint8_t value)
+void ByteArray::Set(unsigned long index, uint8_t value)
 {
     if (index >= capacity)
         Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_Resize(this, index + 1);
@@ -10039,7 +10039,7 @@ namespace Instances { namespace fl_utils {
                 Position = Length;
         }
 
-        void Write(const void* src, UInt32 buff_size);
+        void Write(const void* src, unsigned long buff_size);
 
     private:
         EncodingType       Encoding : 3;
@@ -10050,7 +10050,7 @@ namespace Instances { namespace fl_utils {
     };
 
 // src: PC_PDB_2019 0x1422a4e90
-void ByteArray::Write(const void* src, UInt32 buff_size)
+void ByteArray::Write(const void* src, unsigned long buff_size)
 {
     if (Position + buff_size >= Data.GetSize())
         Resize(Position + buff_size);
@@ -10512,7 +10512,7 @@ void* Scaleform_GFx_AS3_VM_Error_ctor(FindResult*,uint32_t,void*);
 void Scaleform_GFx_AS3_VM_ThrowRangeError(void* item, void* result);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefObject*);
 
-void Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_defaultObjectEncodingSet(ByteArray* context, void* unused, uint32_t value)
+void Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_defaultObjectEncodingSet(ByteArray* context, void* unused, unsigned long value)
 {
     if (value == 0 || value == 3) {
         context->mode = value;
@@ -11485,7 +11485,7 @@ struct ByteArray
     Object2* m28;
     uint8_t pad30[0x10];
     int m40;
-    void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_objectEncodingSet(void* apArg2, int apArg3);
+    void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_objectEncodingSet(void* apArg2, unsigned long apArg3);
 };
 
 struct Object2
@@ -11510,7 +11510,7 @@ extern "C" void* Scaleform_GFx_AS3_VM_Error_ctor(void*, int, void*);
 extern "C" void Scaleform_GFx_AS3_VM_ThrowRangeError(void*, void*);
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(void*);
 
-void ByteArray::Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_objectEncodingSet(void* apArg2, int apArg3)
+void ByteArray::Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_objectEncodingSet(void* apArg2, unsigned long apArg3)
 {
     StackObj20 tmp;
     if (apArg3 != 0 && apArg3 != 3)
@@ -11552,7 +11552,7 @@ struct Record
     unsigned value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_positionSet(Record* self, void*, unsigned value)
+void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_positionSet(Record* self, void*, unsigned long value)
 {
     self->value = value;
 }
@@ -11726,7 +11726,7 @@ public:
 namespace fl_utils {
 class ByteArray : public fl::Object {
 public:
-    void readBytes(const Value& result, ByteArray* bytes, UInt32 offset, UInt32 length);
+    void readBytes(const Value& result, ByteArray* bytes, unsigned long offset, unsigned long length);
 
 protected:
     void ThrowEOFError();
@@ -11754,7 +11754,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x1422a5730
-void ByteArray::readBytes(const Value& result, ByteArray* bytes, UInt32 offset, UInt32 length) {
+void ByteArray::readBytes(const Value& result, ByteArray* bytes, unsigned long offset, unsigned long length) {
     const UInt32 available = GetBytesAvailable();
     if (length == 0) {
         length = available;
@@ -12548,7 +12548,7 @@ struct Record
     unsigned value;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_utils_Timer_repeatCountSet(Record* self, void*, unsigned value)
+void Scaleform_GFx_AS3_Instances_fl_utils_Timer_repeatCountSet(Record* self, void*, long value)
 {
     self->value = value;
 }

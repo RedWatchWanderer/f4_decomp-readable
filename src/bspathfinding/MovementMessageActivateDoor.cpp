@@ -56,7 +56,7 @@ struct MovementMessageDoor {
     BSPathingDoor* spDoor;
 };
 
-extern "C" void MovementMessageDoor_Write(MovementMessageDoor* self, void* arg)
+extern "C" void MovementMessageDoor_Write(const MovementMessageDoor* self, void* arg)
 {
     void** vtbl = *reinterpret_cast<void***>(arg);
     bool flag = self->spDoor != nullptr;
@@ -544,7 +544,7 @@ struct PathFollowerStateUpdateData {
 
 extern "C" Task* MovementMessageApproachingDoor_ctor_BSTSmartPointer(void* memory, MovementMessageActivateDoor* owner);
 
-bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, PathFollowerStateUpdateData* context, float* out)
+bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, const PathFollowerStateUpdateData& context, float* out)
 {
     MovementMessageActivateDoor* owner = slot - 1;
     SourceObject* source = owner->source;
@@ -552,7 +552,7 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, Path
     {
         if (source->unk70() > 0.0f)
         {
-            IMovementControllerRegisterInterface* finder = context->pRegisterInterface;
+            IMovementControllerRegisterInterface* finder = context.pRegisterInterface;
             if (finder)
             {
                 FoundObject* found = finder->unk18(&IMovementMessageInterface_TypeString);
@@ -590,8 +590,8 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, Path
             *out = 0.0f;
             return true;
         }
-        float value = context->provider->spDefaultParameters->GetMaxSpeed();
-        *out = IMovementState_DenormalizeSpeed(context->rMovementState, value);
+        float value = context.provider->spDefaultParameters->GetMaxSpeed();
+        *out = IMovementState_DenormalizeSpeed(context.rMovementState, value);
         return true;
     }
     *out = 0.0f;

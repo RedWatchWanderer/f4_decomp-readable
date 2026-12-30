@@ -38,13 +38,14 @@ long long BSPrecisionTimer_GetTimer()
 
 // @f4 0x141b15920
 namespace ns_BSPrecisionTimerInitializer_ctor {
+class BSPrecisionTimerInitializer;
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(long long* freq);
 extern "C" float real_3f800000;
 extern "C" float real_3a83126f;
 extern "C" float BSPrecisionTimer_fFrequencyMS;
 extern "C" float BSPrecisionTimer_fFrequencyMSRecip;
 
-extern "C" void* BSPrecisionTimerInitializer_ctor(void* self)
+extern "C" void* BSPrecisionTimerInitializer_ctor(BSPrecisionTimerInitializer* self)
 {
     long long freq;
     QueryPerformanceFrequency(&freq);

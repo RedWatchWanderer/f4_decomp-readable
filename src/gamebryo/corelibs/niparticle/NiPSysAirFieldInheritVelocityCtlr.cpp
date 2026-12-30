@@ -15,6 +15,7 @@
 
 // @f4 0x141c67e40
 namespace ns_NiPSysAirFieldInheritVelocityCtlr_CreateClone {
+class NiCloningProcess;
 // NiPSysAirFieldInheritVelocityCtlr::CreateClone (vtable slot 26): makes a new controller on the game
 // heap (memory context 0x3E) and copies the float-controller members into it.
 
@@ -43,7 +44,7 @@ struct NiPSysAirFieldInheritVelocityCtlr
 	char pad08[0x60 - 8];
 };
 
-NiObject* NiPSysAirFieldInheritVelocityCtlr_CreateClone(NiPSysAirFieldInheritVelocityCtlr* self, NiCloningProcess* cloning)
+NiObject* NiPSysAirFieldInheritVelocityCtlr_CreateClone(NiPSysAirFieldInheritVelocityCtlr* self, NiCloningProcess& cloning)
 {
 	ContextSave_NiPSysAirFieldInheritVelocityCtlr_CreateClone save(0x3E);
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -56,7 +57,7 @@ NiObject* NiPSysAirFieldInheritVelocityCtlr_CreateClone(NiPSysAirFieldInheritVel
 		clone->vtbl = &NiPSysAirFieldInheritVelocityCtlr_vftable;
 	} else
 		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, cloning);
+	NiPSysModifierFloatCtlr_CopyMembers(self, clone, &cloning);
 	save.Restore();
 	return (NiObject*)clone;
 }

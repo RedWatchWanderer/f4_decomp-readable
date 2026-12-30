@@ -286,10 +286,12 @@ bool BSSoundHandle::IsEnvelopeLoop()
 
 // @f4 0x141ac8310
 namespace ns_BSSoundHandle_SetSoundCategory {
+class BSISoundCategory;
+class BSSoundHandle;
 extern "C" void* BSAudioManager_QInstance(void* self);
 extern "C" void BSAudioManager_SetSoundCategory(void* a, uint32_t b, void* c, uint16_t d);
 
-extern "C" void BSSoundHandle_SetSoundCategory(void* self, void* apCategory, uint16_t ausTransitionOver)
+extern "C" void BSSoundHandle_SetSoundCategory(BSSoundHandle* self, void* apCategory, uint16_t ausTransitionOver)
 {
     uint32_t id = *reinterpret_cast<uint32_t*>(self);
     if (id == 0xFFFFFFFFU || apCategory == nullptr) {
@@ -322,6 +324,7 @@ void BSSoundHandle_SetOutputModel(BSSoundHandle* handle, const BSISoundOutputMod
 
 // @f4 0x141ac83a0
 namespace ns_BSSoundHandle_SetEffectChain {
+class BSIAudioEffectChain;
 void* BSAudioManager_QInstance();  // the audio manager
 
 // src: reasoned; a sound handle (manager id, cached flag, state)
@@ -615,6 +618,7 @@ bool HandleHolder::TryRegister(void* data)
 
 // @f4 0x141ac8720
 namespace ns_BSSoundHandle_SetObjectToFollow {
+class NiAVObject;
 struct Manager;
 
 typedef void (*PrepareCallback)(void* data);
@@ -628,11 +632,11 @@ struct BSSoundHandle
 {
     int32_t iSoundID;
 
-    void BSSoundHandle_SetObjectToFollow(void* data);
+    void BSSoundHandle_SetObjectToFollow(NiAVObject* data);
 };
 
 // For a valid id and data: runs the optional prepare callback, then hands the data to the manager under this id.
-void BSSoundHandle::BSSoundHandle_SetObjectToFollow(void* data)
+void BSSoundHandle::BSSoundHandle_SetObjectToFollow(NiAVObject* data)
 {
     if (iSoundID != -1 && data) {
         if (BSSoundHandle_pfnAddMovingSoundCallback)
@@ -828,13 +832,13 @@ struct BSSoundHandle;
 struct BSSoundHandle
 {
 	unsigned int iSoundID;
-    unsigned char Release(unsigned char auiArg1);
+    unsigned char Release(bool auiArg1);
 };
 
 unsigned __int64 BSAudioManager_QInstance();
 unsigned __int64 BSAudioManager_Release(unsigned __int64, unsigned int, unsigned int);
 
-unsigned char BSSoundHandle::Release(unsigned char auiArg1)
+unsigned char BSSoundHandle::Release(bool auiArg1)
 {
 	unsigned int v0 = iSoundID;
 	if (v0 != 0xffffffff)
@@ -856,13 +860,13 @@ struct BSSoundHandle;
 struct BSSoundHandle
 {
 	unsigned int iSoundID;
-    unsigned char NonForwardingRelease(unsigned char auiArg1);
+    unsigned char NonForwardingRelease(bool auiArg1);
 };
 
 unsigned __int64 BSAudioManager_QInstance();
 unsigned __int64 BSAudioManager_NonForwardingRelease(unsigned __int64, unsigned int, unsigned int);
 
-unsigned char BSSoundHandle::NonForwardingRelease(unsigned char auiArg1)
+unsigned char BSSoundHandle::NonForwardingRelease(bool auiArg1)
 {
 	unsigned int v0 = iSoundID;
 	if (v0 != 0xffffffff)

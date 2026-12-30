@@ -125,10 +125,11 @@ void ExamineMenu_MapCodeObjectFunctions(SWFToCodeFunctionHandler* handler)
 
 // @f4 0x140b199c0
 namespace ns_ExamineMenu_SetItemName {
+class ExamineMenu;
 extern "C" void* memset_2(void* dest, int value, size_t count);
 extern "C" __declspec(dllimport) int __stdcall strcpy_s(char* dest, size_t destSize, const char* src);
 
-extern "C" void ExamineMenu_SetItemName(void* self, const char* src)
+extern "C" void ExamineMenu_SetItemName(ExamineMenu* self, const char* src)
 {
     char* dest = reinterpret_cast<char*>(self) + 0x5F1;
     memset_2(dest, 0, 0x104);
@@ -188,12 +189,13 @@ void ExamineMenu_ModdedItemHasKeyword(char* apKeyword)
 
 // @f4 0x140b19c40
 namespace ns_ExamineMenu_GetInventoryEntryEquipState {
+class ExamineMenu;
 void TESObjectREFR_GetHandle(char*, uint64_t*);
 void InventoryUserUIInterfaceEntry_GetEquipState(void*, uint64_t*, uint32_t);
 extern char* pPlayer_2;
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ExamineMenu_GetInventoryEntryEquipState(void* self, void* arEntry)
+void ExamineMenu_GetInventoryEntryEquipState(const ExamineMenu* self, void* arEntry)
 {
     uint64_t l40;
     char* v1 = pPlayer_2;
@@ -687,10 +689,11 @@ void ExamineMenu_ResetHighlight(void)
 
 // @f4 0x140b1d0c0
 namespace ns_ExamineMenu_StartModifyMode {
+class ExamineMenu;
 extern "C" void ExamineMenu_SetInspectModeState(void* self, int flag);
 extern "C" void UIUtils_PlayMenuSound_char(const char* name);
 
-extern "C" void ExamineMenu_StartModifyMode(void* self)
+extern "C" void ExamineMenu_StartModifyMode(ExamineMenu* self)
 {
     void** vtable = *reinterpret_cast<void***>(self);
     void* result = reinterpret_cast<void* (*)(void*)>(vtable[0x1E])(self);
@@ -1674,14 +1677,14 @@ struct List
 class CookingMenu
 {
 public:
-    bool ExamineMenu_AddLooseModToModChoiceArray(void* item, bool flag);
+    bool ExamineMenu_AddLooseModToModChoiceArray(void* item, unsigned char flag);
 
     uint8_t        unk000[0x2D0];
     List list; // 0x2D0
 };
 
 // Passes the item on to the menu's list; always reports success.
-bool CookingMenu::ExamineMenu_AddLooseModToModChoiceArray(void* item, bool flag)
+bool CookingMenu::ExamineMenu_AddLooseModToModChoiceArray(void* item, unsigned char flag)
 {
     list.BSTArray_Add_WorkbenchMenuBase_ModChoiceData(0, item, flag);
     return true;
@@ -12725,6 +12728,7 @@ char* ExamineMenu_ComponentBuilderFunctor_ctor(char* self)
 
 // @f4 0x140b2ee50
 namespace ns_MiscItemFinder_ctor {
+class TESBoundObject;
 void* BSTArrayBase_ctor(BSTArrayBase* base);
 void Scaleform_RefCountImpl_AddRef(void* object);
 void WorkbenchMenuBase_GenerateBestRecipe(void* a, void* b, void* c, void* d);
@@ -12743,7 +12747,7 @@ struct MiscItemFinder
     uint32_t uiAccountedFor;
 };
 
-MiscItemFinder* MiscItemFinder_ctor(MiscItemFinder* self, void* a, void* b, void* c,
+MiscItemFinder* MiscItemFinder_ctor(MiscItemFinder* self, void* a, TESBoundObject* b, void* c,
                                 void* d, uint32_t e, void* f, void* g)
 {
     self->RequiredItems_pScrapHeap = 0;
@@ -14575,6 +14579,7 @@ void HandleHolder::PipboyManager_RequestItemInspection(RefHandle& newTarget, uin
 
 // @f4 0x140b31490
 namespace ns_ExamineMenu_ComponentBuilderFunctor_ResetItems {
+class TESObjectMISC;
 // The object being reset.  src: reasoned name
 struct ComponentBuilderFunctor
 {
@@ -14582,12 +14587,12 @@ struct ComponentBuilderFunctor
     BSTArrayBase base;            // 0x10
     void* pObject;                  // 0x18
     unsigned int uiIndex;           // 0x20
-    void ResetItems(void* apObject);
+    void ResetItems(TESObjectMISC* apObject);
 };
 
 // Resets the array and stores the new value.
 // src: reasoned name
-void ComponentBuilderFunctor::ResetItems(void* apObject)
+void ComponentBuilderFunctor::ResetItems(TESObjectMISC* apObject)
 {
     pObject = apObject;
     uiIndex = 0;
@@ -15118,7 +15123,7 @@ namespace ns_Scaleform_GFx_Value_VisitElements_uint {
 void Scaleform_GFx_Value_ObjectInterface_VisitElements(char*, char*, void*, uint32_t, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void Scaleform_GFx_Value_VisitElements_uint(char* self, void* visitor, uint32_t idx, uint32_t count)
+void Scaleform_GFx_Value_VisitElements_uint(char* self, void* visitor, uint32_t idx, int count)
 {
     char* v1 = *reinterpret_cast<char**>((self + 0x10));
     char* v2 = *reinterpret_cast<char**>(self);

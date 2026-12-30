@@ -197,6 +197,7 @@ void TESQuestTarget::InitItem(TESForm* apOwner)
 
 // @f4 0x1405faf00
 namespace ns_TESQuestTarget_SetConditions {
+class TESCondition;
 // The temporary constructor.  src: traced callee
 extern "C" void TESCondition_ctor(void* tmp);
 
@@ -214,12 +215,12 @@ struct Tmp {
 // The owner.  src: reasoned name
 struct TESQuestTarget {
     uint8_t m_pad000[8];
-    void SetConditions(void* apCond);
+    void SetConditions(TESCondition* apCond);
 };
 
 // Sets the object, through a temporary when no object is supplied.
 // src: reasoned name
-void TESQuestTarget::SetConditions(void* apCond)
+void TESQuestTarget::SetConditions(TESCondition* apCond)
 {
     if (apCond)
     {

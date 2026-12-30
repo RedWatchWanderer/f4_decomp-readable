@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include "fields/BGSDirectionalAmbientLightingColors.h"
 
+class TESFile;
 // @f4 0x14018b4c0
 uint64_t * BGSDirectionalAmbientLightingColors_ctor(uint64_t *self)
 
@@ -42,16 +43,16 @@ struct BGSDirectionalAmbientLightingColors
     void* second;       // 0x08
     void* third;        // 0x10
     uint32_t value;     // 0x18
-    void Copy(const BGSDirectionalAmbientLightingColors* source);
+    void Copy(const BGSDirectionalAmbientLightingColors& source);
 };
 
 // Copies the record.
-void BGSDirectionalAmbientLightingColors::Copy(const BGSDirectionalAmbientLightingColors* source)
+void BGSDirectionalAmbientLightingColors::Copy(const BGSDirectionalAmbientLightingColors& source)
 {
-    first = source->first;
-    second = source->second;
-    third = source->third;
-    value = source->value;
+    first = source.first;
+    second = source.second;
+    third = source.third;
+    value = source.value;
 }
 
 // @f4 0x14018b540

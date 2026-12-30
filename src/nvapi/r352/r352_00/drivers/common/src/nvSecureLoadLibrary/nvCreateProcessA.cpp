@@ -20,7 +20,7 @@ wchar_t* CreateUnicodeStringFromAscii(const char* pszString);
 extern "C" int __cdecl nvCreateProcessA(const char* lpApplicationName, char* lpCommandLine,
     SECURITY_ATTRIBUTES* lpProcessAttributes, SECURITY_ATTRIBUTES* lpThreadAttributes,
     int bInheritHandles, unsigned long dwCreationFlags, void* lpEnvironment, const char* lpCurrentDirectory,
-    STARTUPINFOA* lpStartupInfo, unsigned long dwSecureFlags, PROCESS_INFORMATION* lpProcessInformation)
+    STARTUPINFOA* lpStartupInfo, int dwSecureFlags, PROCESS_INFORMATION* lpProcessInformation)
 {
     wchar_t* pszWideApplicationName = 0;
     wchar_t* pszWideCommandLine = 0;

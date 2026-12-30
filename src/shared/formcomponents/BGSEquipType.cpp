@@ -232,10 +232,10 @@ struct TBO_InstanceData
 void* BGSEquipType_GetFormAsEquipType(void* owner);
 void* BGSEquipSlot_GetBaseSlot(void* target, uint32_t value);
 
-void* BGSEquipType_GetEquipSlot_uint(BGSObjectInstance* owner, uint32_t value)
+void* BGSEquipType_GetEquipSlot_uint(const BGSObjectInstance& owner, uint32_t value)
 {
-    void* arg = owner->spInstanceData;
-    TBO_InstanceData* node = (TBO_InstanceData*)BGSEquipType_GetFormAsEquipType(owner->pObject);
+    void* arg = owner.spInstanceData;
+    TBO_InstanceData* node = (TBO_InstanceData*)BGSEquipType_GetFormAsEquipType(owner.pObject);
     if (node)
     {
         void* target = node->GetEnchantmentArray(arg);

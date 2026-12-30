@@ -1100,26 +1100,26 @@ struct Instance {
 };
 
 // Writes the base data, the two linked objects, the child objects and the entries.
-void BSSkin_Instance_SaveBinary(Instance* node, NiStream* saver)
+void BSSkin_Instance_SaveBinary(Instance* node, NiStream& saver)
 {
-    NiObject_SaveBinary(node, saver);
-    saver->WriteObject(node->second);
-    saver->WriteObject(node->first);
+    NiObject_SaveBinary(node, &saver);
+    saver.WriteObject(node->second);
+    saver.WriteObject(node->first);
 
     uint32_t count = node->entryCount;
-    NiBinaryStream* stream = saver->m_pkOstr;
+    NiBinaryStream* stream = saver.m_pkOstr;
     stream->m_uiAbsoluteCurrentPos += stream->Write(&count, 4);
 
     for (SaveObject* object : node->children)
-        saver->WriteObject(object);
+        saver.WriteObject(object);
 
     Entry* list = node->entries;
     uint32_t written = list ? count : 0;
-    stream = saver->m_pkOstr;
+    stream = saver.m_pkOstr;
     stream->m_uiAbsoluteCurrentPos += stream->Write(&written, 4);
     if (written) {
         for (uint32_t i = 0; i < written; ++i)
-            NiPoint3_SaveBinary(&list[i], saver);
+            NiPoint3_SaveBinary(&list[i], &saver);
     }
 }
 }   // namespace ns_BSSkin_Instance_SaveBinary
@@ -3155,6 +3155,7 @@ void BSTArray_DestructItems_BSSkin()
 
 // @f4 0x141bb4f90
 namespace ns_BSSkin_BoneData_GetRTTI {
+class NiRTTI;
 extern char BSSkin_BoneData_ms_RTTI;
 
 class BGSProcedureRangeExecState
@@ -3171,6 +3172,7 @@ const void* BGSProcedureRangeExecState::BSSkin_BoneData_GetRTTI() const
 
 // @f4 0x141bb4fa0
 namespace ns_BSSkin_Instance_GetRTTI {
+class NiRTTI;
 extern char BSSkin_Instance_ms_RTTI;
 
 class BGSProcedureRangeExecState

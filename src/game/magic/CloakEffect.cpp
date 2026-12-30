@@ -81,6 +81,9 @@ CloakEffect* CloakEffect_ctor(CloakEffect* apThis)
 
 // @f4 0x140c57160
 namespace ns_CloakEffect_Instantiate {
+class Actor;
+class EffectItem;
+class MagicItem;
 struct MemoryManager {
     void* Allocate(size_t size, uint32_t align, bool aligned) throw();
 };
@@ -98,7 +101,7 @@ struct ContextGuard {
     ~ContextGuard() { etMemContextS = saved; }
 };
 
-void* CloakEffect_Instantiate(void* actor, void* magicItem, void* effectItem)
+void* CloakEffect_Instantiate(Actor* actor, MagicItem* magicItem, EffectItem* effectItem)
 {
     ContextGuard guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2)

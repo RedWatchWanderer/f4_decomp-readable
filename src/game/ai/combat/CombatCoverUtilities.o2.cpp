@@ -1116,8 +1116,9 @@ void* CombatCoverLocation_QAttackLocation(void* self) { return (char*)self + 0x8
 
 // @f4 0x141020660
 namespace ns_CombatCoverLocation_QAttackOffset {
+class CombatCoverLocation;
 // src: reasoned - float at offset 0xb4
-float CombatCoverLocation_QAttackOffset(void* self)
+float CombatCoverLocation_QAttackOffset(const CombatCoverLocation* self)
 {
     return ((fields::CombatCoverLocation *)self)->fAttackOffset;
 }
@@ -1251,9 +1252,10 @@ Record58* RecordArrayOwner::CombatCoverSearch_QCoverEdge(unsigned int a_index)
 
 // @f4 0x1410206d0
 namespace ns_CombatCoverEdge_QCoverEdgeIndex {
+class CombatCoverEdge;
 // CombatCoverEdge_QCoverEdgeIndex: indexed word getter, table at 0x50.
 // src: reasoned â€” unsigned index keeps zero-extend + scaled word load (L37).
-unsigned short CombatCoverEdge_QCoverEdgeIndex(void* self, unsigned int index) {
+unsigned short CombatCoverEdge_QCoverEdgeIndex(const CombatCoverEdge* self, unsigned int index) {
     return *(unsigned short*)((char*)self + 0x50 + (size_t)index * 2);
 }
 }   // namespace ns_CombatCoverEdge_QCoverEdgeIndex
@@ -1519,9 +1521,10 @@ float CombatCoverSearch_QCurrentDistance(void* self)
 
 // @f4 0x141020830
 namespace ns_CombatCoverSearch_QCurrentLocation {
+class CombatCoverSearch;
 // CombatCoverSearch_QCurrentLocation: returns address 0x158 into self.
 // src: reasoned â€” sub-object address via byte arithmetic (Q4).
-void* CombatCoverSearch_QCurrentLocation(void* self) { return (char*)self + 0x158; }
+void* CombatCoverSearch_QCurrentLocation(const CombatCoverSearch* self) { return (char*)self + 0x158; }
 }   // namespace ns_CombatCoverSearch_QCurrentLocation
 
 // @f4 0x141020840
@@ -1864,8 +1867,9 @@ void* BSTSingletonSDMBase_QInstance_CombatCoverMap(void* self) { return BSTSingl
 
 // @f4 0x1410209d0
 namespace ns_CombatCoverEdgeSegment_QLOSOffset {
+class CombatCoverEdgeSegment;
 // src: reasoned - indexed float at 0x10
-float CombatCoverEdgeSegment_QLOSOffset(void* self, unsigned int index)
+float CombatCoverEdgeSegment_QLOSOffset(const CombatCoverEdgeSegment* self, unsigned int index)
 {
     return ((float*)((char*)self + 0x10))[index];
 }
@@ -2067,10 +2071,10 @@ struct CombatNavmeshCoverEdge {
     uint64_t unk08;
     uint64_t unk10;
     BSNavmesh* hEdge_pNavMesh;
-    void* QNavmesh();
+    const BSNavmesh* QNavmesh();
 };
 
-void* CombatNavmeshCoverEdge::QNavmesh() {
+const BSNavmesh* CombatNavmeshCoverEdge::QNavmesh() {
     return hEdge_pNavMesh;
 }
 }   // namespace ns_CombatNavmeshCoverEdge_QNavmesh
@@ -2166,9 +2170,10 @@ bool CombatCoverLocation_QPartialNarrowCover_Object::CombatCoverLocation_QPartia
 
 // @f4 0x141020b30
 namespace ns_CombatCoverSearch_QResultLock {
+class CombatCoverSearch;
 // CombatCoverSearch_QResultLock: returns address 0x16c into self.
 // src: reasoned â€” sub-object address via byte arithmetic (Q4).
-void* CombatCoverSearch_QResultLock(void* self) { return (char*)self + 0x16c; }
+void* CombatCoverSearch_QResultLock(CombatCoverSearch* self) { return (char*)self + 0x16c; }
 }   // namespace ns_CombatCoverSearch_QResultLock
 
 // @f4 0x141020b40

@@ -719,7 +719,7 @@ struct BGSRelationship {
     uint32_t uiPackedData;
 };
 
-extern "C" void BGSRelationship_SetSecret(BGSRelationship* self, uint8_t dl)
+extern "C" void BGSRelationship_SetSecret(BGSRelationship* self, bool dl)
 {
     if (dl != 0)
     {
@@ -775,7 +775,7 @@ struct BGSRelationship {
     BGSAssociationType* pAssocType;
 };
 
-extern "C" int BGSRelationship_GetChildAssociationLabel(BGSRelationship* self)
+extern "C" int BGSRelationship_GetChildAssociationLabel(const BGSRelationship* self)
 {
     if (self->pNPC2 == nullptr || self->pAssocType == nullptr) {
         return 0;
@@ -815,7 +815,7 @@ bool BGSRelationship::BGSRelationship_GetFamilyRelationship() const
 namespace ns_BGSRelationship_NumericValueToRelationship {
 extern uint32_t BGSRelationship_iNumericValueForRelationShip[];
 
-uint32_t BGSRelationship_NumericValueToRelationship(uint32_t value)
+uint32_t BGSRelationship_NumericValueToRelationship(int value)
 {
     bool found = false;
     uint32_t result = 4;
@@ -1163,7 +1163,7 @@ static Entry* Find(uint32_t hash, uint64_t key)
     return result;
 }
 
-void* BGSRelationship_GetRelationship(TESNPC* a, TESNPC* b)
+void* BGSRelationship_GetRelationship(const TESNPC* a, const TESNPC* b)
 {
     void* result = 0;
     if (a && b)

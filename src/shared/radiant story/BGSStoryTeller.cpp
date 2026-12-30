@@ -198,10 +198,11 @@ int BGSStoryTeller_ProcessEvent(Object* object, const TESQuestStageItemDoneEvent
 
 // @f4 0x1407f8de0
 namespace ns_BGSStoryTeller_FindQuestsForEventsAndUpdate {
+class BGSStoryTeller;
 void BGSStoryTeller_FindQuestsForEvents(void*, void*);
 void BGSStoryTeller_UpdateRunningQuests(void*, void*);
 
-void BGSStoryTeller_FindQuestsForEventsAndUpdate(void* apArg1, void* apArg2)
+void BGSStoryTeller_FindQuestsForEventsAndUpdate(BGSStoryTeller* apArg1, void* apArg2)
 {
     BGSStoryTeller_FindQuestsForEvents(apArg1, apArg2);
     BGSStoryTeller_UpdateRunningQuests(apArg1, apArg2);
@@ -403,6 +404,7 @@ void BGSStoryTeller::SaveGame(BGSSaveFormBuffer *output) {
 
 // @f4 0x1407fa5a0
 namespace ns_BGSStoryTeller_Revert {
+class BGSLoadGameBuffer;
 struct OwnedObject;
 struct UnkEventQueue;
 
@@ -472,10 +474,10 @@ struct BGSStoryTeller
     uint32_t QuestStageWaitMap_uiLastFree;
     uint8_t unkF0[0x10];
     Object2* QuestStageWaitMap_pTable;
-    void Revert(void* buffer);
+    void Revert(BGSLoadGameBuffer* buffer);
 };
 
-void BGSStoryTeller::Revert(void* buffer)
+void BGSStoryTeller::Revert(BGSLoadGameBuffer* buffer)
 {
     AllocationContextScope scope;
     scope.Enter(0x6c);
@@ -856,9 +858,9 @@ struct Value2
 	unsigned int u10;
 };
 
-unsigned char BGSStoryTeller_IsQuestWaitingOnStage(BGSStoryTeller* apThis, TESQuest* apArg1)
+unsigned char BGSStoryTeller_IsQuestWaitingOnStage(BGSStoryTeller* apThis, const TESQuest& apArg1)
 {
-	unsigned int u142 = apArg1->iFormID;
+	unsigned int u142 = apArg1.iFormID;
 	Value2* hv0;
 	bool r0 = Get(apThis->QuestStageWaitMap, u142, hv0);
 	if (r0)

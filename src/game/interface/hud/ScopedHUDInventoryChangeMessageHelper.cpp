@@ -13,6 +13,7 @@
 
 // @f4 0x140ae1160
 namespace ns_HUDInventoryChangeMessageEvent_HandlePlayerItemAdded {
+class TESBoundObject;
 // Returns the value the guard is built from.  src: reasoned name
 extern "C" void* BGSInventoryItem_GetDisplayFullName_TESBoundObject(void* aSelf);
 
@@ -63,7 +64,7 @@ struct InsertEntry
     unsigned int m_uiField14; // +0x14
 };
 
-void HUDInventoryChangeMessageEvent_HandlePlayerItemAdded(void* self, void* arExtra, unsigned int aCount)
+void HUDInventoryChangeMessageEvent_HandlePlayerItemAdded(TESBoundObject* self, void* arExtra, unsigned int aCount)
 {
     if (aCount == 0)
         return;

@@ -39,18 +39,18 @@ public:
     virtual void change();
     virtual void enterState();
     virtual void leaveState();
-    virtual void Update(bhkCharacterController* controller);
+    virtual void Update(bhkCharacterController& controller);
 };
 
-void bhkCharacterStateClimbing::Update(bhkCharacterController* controller)
+void bhkCharacterStateClimbing::Update(bhkCharacterController& controller)
 {
-    if (controller->state != 0xb)
+    if (controller.state != 0xb)
     {
-        bhkCharacterController_UpdateState(controller);
+        bhkCharacterController_UpdateState(&controller);
         return;
     }
-    uint32_t* flags = &controller->flags;
+    uint32_t* flags = &controller.flags;
     *flags |= 0x400;
-    controller->velocity = _mm_set_ps(0.0f, controller->verticalSpeed, 0.0f, 0.0f);
+    controller.velocity = _mm_set_ps(0.0f, controller.verticalSpeed, 0.0f, 0.0f);
 }
 }   // namespace ns_bhkCharacterStateClimbing_Update

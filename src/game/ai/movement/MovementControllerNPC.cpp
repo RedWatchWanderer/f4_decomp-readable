@@ -745,7 +745,7 @@ struct MovementControllerNPC
 
 unsigned char BGSAnimationSystemUtils_IsIdleLoading(unsigned __int64, unsigned __int64);
 
-unsigned char MovementControllerNPC_IsWaitingForIdle(MovementControllerNPC* apThis)
+unsigned char MovementControllerNPC_IsWaitingForIdle(const MovementControllerNPC* apThis)
 {
 	unsigned __int64 u582 = apThis->u58;
 	if (u582)
@@ -802,7 +802,7 @@ struct MovementControllerNPC_SetSprinting_Result {
     virtual void Unk08(uint8_t flag);
 };
 
-extern "C" void MovementControllerNPC_SetSprinting(MovementControllerNPC* self, uint8_t flag)
+extern "C" void MovementControllerNPC_SetSprinting(MovementControllerNPC* self, bool flag)
 {
     if ((IMovementSetSprinting_QClassType_local_static_guard & 1) == 0) {
         IMovementSetSprinting_QClassType_local_static_guard |= 1;
@@ -827,7 +827,7 @@ struct MovementControllerNPC
     virtual void RegisterInterface();
     virtual void vf2();
     virtual Object2* vf3(void*);
-    void SetCrippled(unsigned char apArg2);
+    void SetCrippled(bool apArg2);
 };
 
 struct Object2
@@ -844,7 +844,7 @@ void* BSFixedString_ctor_char(void*, const char*);
 void* atexit_atonexit(void (*)());
 void atexit_IMovementSetSprinting_QClassType_typeString();
 
-void MovementControllerNPC::SetCrippled(unsigned char apArg2)
+void MovementControllerNPC::SetCrippled(bool apArg2)
 {
     if ((IMovementSetSprinting_QClassType_local_static_guard & 1) == 0)
     {
@@ -1143,7 +1143,7 @@ struct MovementControllerNPC {
     uint32_t type;
 };
 
-bool MovementControllerNPC_GetMotionDriven(MovementControllerNPC* obj)
+bool MovementControllerNPC_GetMotionDriven(const MovementControllerNPC* obj)
 {
     uint32_t t = obj->type;
     if (t == 1 || t == 2 || t == 3 || t == 7 || t == 8 || t == 10 || t == 11 || t == 12 || t == 15) {
@@ -1186,7 +1186,7 @@ struct MovementControllerNPC
     uint32_t val;
 };
 
-extern "C" uint8_t MovementControllerNPC_GetAllowRotation(MovementControllerNPC* self)
+extern "C" uint8_t MovementControllerNPC_GetAllowRotation(const MovementControllerNPC* self)
 {
     uint32_t edx = self->val;
     if (((edx - 4) & ~0x5) == 0)
@@ -1291,8 +1291,9 @@ bool MovementControllerNPC::MovementControllerNPC_GetAIDriven() const
 
 // @f4 0x140f28da0
 namespace ns_MovementControllerNPC_GetControlsDriven {
+class MovementControllerNPC;
 // src: reasoned - read byte at offset 0x1a1
-unsigned char MovementControllerNPC_GetControlsDriven(void* self)
+unsigned char MovementControllerNPC_GetControlsDriven(const MovementControllerNPC* self)
 {
     return *(unsigned char *)&((fields::MovementControllerNPC *)self)->bControlsDriven;
 }
@@ -2103,7 +2104,7 @@ public:
 class MovementControllerNPC
 {
 public:
-    void MovementControllerNPC_SetStaticPathingState(uint8_t value);
+    void MovementControllerNPC_SetStaticPathingState(bool value);
 
     char pad00[0x128];
     Widget widget;        // 0x128
@@ -2111,7 +2112,7 @@ public:
     uint8_t bStaticPath;                  // 0x1a6
 };
 
-void MovementControllerNPC::MovementControllerNPC_SetStaticPathingState(uint8_t value)
+void MovementControllerNPC::MovementControllerNPC_SetStaticPathingState(bool value)
 {
     if (bStaticPath != value)
     {
@@ -2741,6 +2742,7 @@ void MovementControllerNPC_ResetCurrentMovementType(ControllerOwner* owner)
 
 // @f4 0x140f2ac50
 namespace ns_MovementControllerNPC_GetActionForPathingIdleType {
+class MovementControllerNPC;
 struct Object;
 struct Object2;
 
@@ -2757,7 +2759,7 @@ struct Object2
 
 Object2* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
-void* MovementControllerNPC_GetActionForPathingIdleType(void* apArg1, int apArg2)
+void* MovementControllerNPC_GetActionForPathingIdleType(const MovementControllerNPC* apArg1, int apArg2)
 {
     int value7 = 394;
     if (apArg2 != -0x1)
@@ -2792,12 +2794,13 @@ L_2f: ;
 
 // @f4 0x140f2ace0
 namespace ns_MovementControllerNPC_GetChannelNameForEnum {
+class MovementControllerNPC;
 extern char FixedStrings_strSyncForwardState;
 extern char FixedStrings_strSyncLocomotionState;
 
 void BSFixedString_operator_assign(void* dst, const void* src);
 
-bool MovementControllerNPC_GetChannelNameForEnum(void* self, uint32_t index, void* dst)
+bool MovementControllerNPC_GetChannelNameForEnum(const MovementControllerNPC* self, uint32_t index, void* dst)
 {
     switch (index)
     {
@@ -3657,14 +3660,14 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 unsigned char AIProcess_GetAnimationGraphDelta(unsigned __int64, float, void*);
 
-unsigned char MovementControllerNPC_GetGraphMovementDelta(MovementControllerNPC* apThis, NiPoint3* apArg1)
+unsigned char MovementControllerNPC_GetGraphMovementDelta(const MovementControllerNPC* apThis, NiPoint3& apArg1)
 {
 	Local8 kLocal8;
-	apArg1->x = NiPoint3_ZERO;
+	apArg1.x = NiPoint3_ZERO;
 	float v0 = NiPoint3_ZERO_y;
-	apArg1->y = v0;
+	apArg1.y = v0;
 	float v1 = NiPoint3_ZERO_z;
-	apArg1->z = v1;
+	apArg1.z = v1;
 	unsigned __int64 u3002 = apThis->p48->u300;
 	kLocal8.f0 = 0.0f;
 	unsigned __int64 v3;
@@ -5242,10 +5245,11 @@ uint64_t IdleMovementData_ctor_MovementControllerNPC(uint64_t self, uint64_t arg
 
 // @f4 0x140f2cf60
 namespace ns_IdleResultMovementData_ctor_MovementControllerNPC {
+struct IdleResultMovementData;
 extern "C" void IdleMovementData_ctor_MovementControllerNPC(void* self, void* other);
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
-extern "C" void* IdleResultMovementData_ctor_MovementControllerNPC(void* self, void* other)
+extern "C" void* IdleResultMovementData_ctor_MovementControllerNPC(IdleResultMovementData* self, void* other)
 {
     uint8_t* dst = reinterpret_cast<uint8_t*>(self);
     uint8_t* src = reinterpret_cast<uint8_t*>(other);

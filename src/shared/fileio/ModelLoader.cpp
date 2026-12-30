@@ -1270,7 +1270,7 @@ struct QueuedAnimationObject {
 extern const char str_Queued_animation_object_s[];
 int BSsprintf_char_uint64(char* buffer, size_t capacity, const char* format, ...);
 
-bool QueuedAnimationObject_GetDescription(QueuedAnimationObject* animation, char* buffer, unsigned int capacity) {
+bool QueuedAnimationObject_GetDescription(const QueuedAnimationObject* animation, char* buffer, unsigned int capacity) {
     const char* name = animation->resource->Name();
     BSsprintf_char_uint64(buffer, capacity, str_Queued_animation_object_s, name);
     return true;
@@ -1658,7 +1658,7 @@ extern "C" bool TESObjectREFR_IsMarker(TESObjectREFR* b);
 extern "C" int32_t TES_GetLODMult(A* a);
 
 // Classifies the inputs and stores the result.
-extern "C" BoundObjectInfo* ModelLoader_BoundObjectInfo_ctor(BoundObjectInfo* out, A* a, TESObjectREFR* b, uint8_t c)
+extern "C" BoundObjectInfo* ModelLoader_BoundObjectInfo_ctor(BoundObjectInfo* out, A* a, TESObjectREFR* b, bool c)
 {
     out->pTESModel = GetModelForBoundObject(a, b, c);
 
@@ -1679,9 +1679,11 @@ extern "C" BoundObjectInfo* ModelLoader_BoundObjectInfo_ctor(BoundObjectInfo* ou
 
 // @f4 0x1400e3b60
 namespace ns_ModelLoader_OutputModelMapContents {
+class ModelLoader;
+class NiBinaryStream;
 void BSModelDB_OutputCache(void*, int, int);
 
-void ModelLoader_OutputModelMapContents(void* apArg1, void* apArg2, int apArg3)
+void ModelLoader_OutputModelMapContents(ModelLoader* apArg1, NiBinaryStream* apArg2, unsigned int apArg3)
 {
     BSModelDB_OutputCache(apArg2, apArg3, apArg3);
 }
@@ -2366,9 +2368,10 @@ void* InitializeQueuedTree(void* self, const uint32_t* value)
 
 // @f4 0x1400e5bd0
 namespace ns_QueuedTree_BackgroundClone {
+class QueuedTree;
 extern "C" bool QueuedReference_BackgroundClone(void* self);
 // src: PC_PDB_2019 0x1400e5bd0
-bool QueuedTree_BackgroundClone(void* self) { return QueuedReference_BackgroundClone(self); }
+bool QueuedTree_BackgroundClone(QueuedTree* self) { return QueuedReference_BackgroundClone(self); }
 }   // namespace ns_QueuedTree_BackgroundClone
 
 // @f4 0x1400e5cc0
@@ -6657,6 +6660,7 @@ QueuedHandlesWithCallback* BSTextureDB_QueuedHandlesWithCallback_ctor(QueuedHand
 
 // @f4 0x1400e9d90
 namespace ns_QueuedHead_ctor {
+class QueuedFile;
 // A 32-bit object handle, copied when passed by value.
 struct QueuedHead_Handle
 {
@@ -6688,11 +6692,11 @@ public:
     QueuedHead() { unk88 = 0; unk89 = 0; }
     virtual ~QueuedHead() {}
 
-    QueuedHead* QueuedHead_ctor(const QueuedHead_Handle& handle, bool a, bool b, bool c, uint32_t d, void* e);
+    QueuedHead* QueuedHead_ctor(const QueuedHead_Handle& handle, bool a, bool b, bool c, uint32_t d, QueuedFile* e);
 };
 
 // Constructor: the base, then this class's vtable and the cleared word.
-QueuedHead* QueuedHead::QueuedHead_ctor(const QueuedHead_Handle& handle, bool a, bool b, bool c, uint32_t d, void* e)
+QueuedHead* QueuedHead::QueuedHead_ctor(const QueuedHead_Handle& handle, bool a, bool b, bool c, uint32_t d, QueuedFile* e)
 {
     BSFaceGenPendingHeadData_ctor(this, 0, handle, a, b, c, d, e);
     this->QueuedHead::QueuedHead();
@@ -11598,10 +11602,10 @@ class BGSModelMaterialSwap;
 struct TESObjectWEAP {
     char m_pad_0x0[0x2d0];
     BGSModelMaterialSwap* p1stPersonModel;
-    void* Get1stPersonModel();
+    BGSModelMaterialSwap* Get1stPersonModel();
 };
 
-void* TESObjectWEAP::Get1stPersonModel() { return p1stPersonModel; }
+BGSModelMaterialSwap* TESObjectWEAP::Get1stPersonModel() { return p1stPersonModel; }
 }   // namespace ns_TESObjectWEAP_Get1stPersonModel
 
 // @f4 0x1400eeab0
@@ -12354,8 +12358,10 @@ bool NiObject_IsExactKindOf_ModelLoader(uint64_t self, uint64_t pkRTTI)
 
 // @f4 0x1400ef790
 namespace ns_NiObject_IsExactKindOf_ModelLoader_2 {
+class NiObject;
+class NiRTTI;
 // Compares the object's identifying value with the expected one.
-extern "C" bool NiObject_IsExactKindOf_ModelLoader_2(void* expected, void* object)
+extern "C" bool NiObject_IsExactKindOf_ModelLoader_2(const NiRTTI* expected, void* object)
 {
     if (object == 0)
         return false;
@@ -16605,7 +16611,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Allocate(void*, void*, int, unsigned char);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void ourMemalign(int apArg1, void* apArg2)
+void ourMemalign(unsigned int apArg1, void* apArg2)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {

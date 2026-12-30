@@ -1477,6 +1477,7 @@ void CombatMathUtilities_Load_Shape(BGSLoadGameBuffer* apLoadGameBuffer, Shape& 
 
 // @f4 0x1408c9e60
 namespace ns_CombatMathUtilities_Save_ShapeCollection {
+class BGSSaveGameBuffer;
 // A growable list of 160-byte entries. Two entries are stored inline at 0x08;
 // the high bit of flags marks a heap block instead.  src: reasoned name
 struct Entry {
@@ -1545,7 +1546,7 @@ public:
 extern void BGSSaveGameBuffer_SaveVariableSizedValue(void* writer, uint32_t value);
 extern void CombatMathUtilities_Save_Shape(void* writer, Entry* entry);
 
-void CombatMathUtilities_Save_ShapeCollection(void* writer, ShapeCollection* list) {
+void CombatMathUtilities_Save_ShapeCollection(BGSSaveGameBuffer* writer, ShapeCollection* list) {
     BGSSaveGameBuffer_SaveVariableSizedValue(writer, list->count);
     for (uint32_t index = 0; index < list->count; index++) {
         Entry* entry = list->Get(index);

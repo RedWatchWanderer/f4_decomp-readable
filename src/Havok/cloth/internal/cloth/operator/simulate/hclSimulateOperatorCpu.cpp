@@ -373,7 +373,7 @@ struct hclSimulateOperator
 hclClothData* hclTransformSetUsageTracker_getClothData(void* target);
 void hclTransformSetUsageTracker_flagTransformRead(void* target, int32_t key, int32_t value, int32_t flags);
 
-void hclSimulateOperator_getTransformSetUsage(hclSimulateOperator* self, void* target)
+void hclSimulateOperator_getTransformSetUsage(const hclSimulateOperator* self, void* target)
 {
     int32_t entryIndex = self->m_simClothIndex;
     hclSimClothData* entry = hclTransformSetUsageTracker_getClothData(target)->m_simClothDatas_m_data[entryIndex];
@@ -456,7 +456,7 @@ struct Dims {
 OverridableSimulationInfo* hclSimClothInstance_getSimulationInfo(hclSimClothInstance* node);
 bool hclSimClothInstance_isPinchDetectionRequired(hclSimClothInstance* node);
 
-uint32_t hclSimulateOperator_getOperatorTempMemorySize(hclSimulateOperator* owner, hclClothInstance* container)
+uint32_t hclSimulateOperator_getOperatorTempMemorySize(const hclSimulateOperator* owner, const hclClothInstance* container)
 {
     hclSimClothInstance* node = container->m_simClothInstances_m_data[owner->m_simClothIndex];
     Dims* dims = (Dims*)node->m_simClothData;

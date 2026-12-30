@@ -501,7 +501,7 @@ public:
     virtual void CreateExecState();
     virtual void InitExecState(BGSProcessContext* context);
     virtual void InitActorLocation();
-    virtual void InitActorAnimPose(BGSProcessContext* context);
+    virtual void InitActorAnimPose(BGSProcessContext& context);
 
     uint8_t array[0x20];            // 0x08
 };
@@ -513,14 +513,14 @@ inline bool HasFlag(void* array, void* key)
         return data->IsFlagged();
     return false;
 }
-void BGSProcedureTravel::InitActorAnimPose(BGSProcessContext* context)
+void BGSProcedureTravel::InitActorAnimPose(BGSProcessContext& context)
 {
-    Actor* actor = context->rExecState->actor;
+    Actor* actor = context.rExecState->actor;
     if (!actor || !actor->InitLoadGame())
-        InitExecState(context);
-    if (HasFlag(array, context->rParams->PackageData))
+        InitExecState(&context);
+    if (HasFlag(array, context.rParams->PackageData))
     {
-        Target* target = context->rParams->rProcessingActor;
+        Target* target = context.rParams->rProcessingActor;
         if (Actor_CanUseMount(target))
             Actor_FindHorsetoRideOnLoad(target);
     }
@@ -2544,10 +2544,10 @@ namespace ns_PathingRequestFly_SetUseHeightOffset {
 struct PathingRequestFly {
     char m_pad[0x15c];
     unsigned char bUseHeightOffset;
-    void SetUseHeightOffset(unsigned char v);
+    void SetUseHeightOffset(bool v);
 };
 
-void PathingRequestFly::SetUseHeightOffset(unsigned char v) { bUseHeightOffset = v; }
+void PathingRequestFly::SetUseHeightOffset(bool v) { bUseHeightOffset = v; }
 }   // namespace ns_PathingRequestFly_SetUseHeightOffset
 
 // @f4 0x142a5fe50

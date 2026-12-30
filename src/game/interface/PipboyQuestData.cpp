@@ -351,7 +351,7 @@ extern uint64_t TESForm_GetFormByNumericID(uint32_t);
 extern void PipboyQuestData_AddObjectiveToQuest(uint64_t, uint64_t, uint64_t);
 extern uint64_t QuestMenuUtils_IsValidForJournal(uint64_t);
 
-void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,int aiInstanceId,uint64_t apObjectiveArray)
+void PipboyQuestData_PopulateObjectivesData(uint64_t self,int aiQuestId,unsigned int aiInstanceId,uint64_t apObjectiveArray)
 {
   bool value1;
   char validForJournal;
@@ -744,6 +744,7 @@ bool QueryOwner_GetValue(QueryOwner* self, uint32_t* out)
 
 // @f4 0x140c36990
 namespace ns_PipboyQuestData_UpdateQuestTarget {
+class PipboyQuestData;
 // PipboyQuestData_UpdateQuestTarget: finds the Pipboy entry for a reference, then for every child value either
 // stores a new integer value (when the reference's count is known) or clears it.
 
@@ -844,7 +845,7 @@ inline bool GetCount(BGSInstancedQuestObjective* entry, int32_t& value)
     return false;
 }
 
-void PipboyQuestData_UpdateQuestTarget(void* self, BGSInstancedQuestObjective* entry)
+void PipboyQuestData_UpdateQuestTarget(PipboyQuestData* self, BGSInstancedQuestObjective* entry)
 {
     void* found = PipboyQuestData_GetQuest(self, entry && entry->pObjective->pOwnerQuest && entry->pObjective->pOwnerQuest->data_ucQuestType == 6 ? PipboyQuestData_MiscQuestKeySC : PipboyKey(entry->pObjective->pOwnerQuest, entry->uiInstanceID));
     if (!found)

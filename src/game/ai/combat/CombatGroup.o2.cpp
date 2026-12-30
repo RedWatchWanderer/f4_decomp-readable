@@ -1071,10 +1071,10 @@ struct CombatMember
     uint8_t pad0[0xc];
     uint32_t flags; // +0xc
     CombatCluster* spCluster; // +0x10
-    unsigned char SetCluster(CombatCluster* apCluster, unsigned char abActiveCluster);
+    unsigned char SetCluster(CombatCluster* apCluster, bool abActiveCluster);
 };
 
-unsigned char CombatMember::SetCluster(CombatCluster* apCluster, unsigned char abActiveCluster)
+unsigned char CombatMember::SetCluster(CombatCluster* apCluster, bool abActiveCluster)
 {
     CombatCluster* oldCluster = spCluster;
     if (oldCluster != apCluster)

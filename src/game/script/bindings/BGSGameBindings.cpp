@@ -3811,7 +3811,7 @@ struct Object3
 
 extern Object* pPlayer_2;
 
-Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void* apArg1, void* apArg2, void* apArg3, unsigned char apArg4, unsigned char apArg5, unsigned char apArg6)
+Object2* GameScript_BindGameToScript_st_Game_SetInChargen_Game_SetInChargen(void* apArg1, void* apArg2, void* apArg3, bool apArg4, bool apArg5, bool apArg6)
 {
     Object2* value3;
     if (apArg4 != 0)
@@ -4029,7 +4029,7 @@ namespace ns_GameScript_BindGameToScript_st_Game_StopDialogueCamera_Game_StopDia
 extern void* pPlayer_2;
 void PlayerCharacter_StopDialogueCamera(void*, int, int, unsigned char);
 
-void GameScript_BindGameToScript_st_Game_StopDialogueCamera_Game_StopDialogueCamera(void* apArg1, void* apArg2, void* apArg3, unsigned char apArg4, unsigned char apArg5)
+void GameScript_BindGameToScript_st_Game_StopDialogueCamera_Game_StopDialogueCamera(void* apArg1, void* apArg2, void* apArg3, bool apArg4, bool apArg5)
 {
     PlayerCharacter_StopDialogueCamera(pPlayer_2, apArg4, apArg5, apArg4);
 }

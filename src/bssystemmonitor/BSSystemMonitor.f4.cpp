@@ -153,7 +153,7 @@ public:
 
 struct BSSystemMonitor
 {
-    void BSSystemMonitor_SendClientMessage(const BSSystemMonitorMessage* event);
+    void BSSystemMonitor_SendClientMessage(const BSSystemMonitorMessage& event);
 
     char pad00[0x70];
     BSSocketServer Socket;      // 0x70
@@ -161,11 +161,11 @@ struct BSSystemMonitor
     BSSpinLock lock;                // 0x88
 };
 
-void BSSystemMonitor::BSSystemMonitor_SendClientMessage(const BSSystemMonitorMessage* event)
+void BSSystemMonitor::BSSystemMonitor_SendClientMessage(const BSSystemMonitorMessage& event)
 {
     BSAutoLock guard(&lock);
     Result result;
-    Socket.Handle(&result, event, event->value);
+    Socket.Handle(&result, &event, event.value);
 }
 }   // namespace ns_BSSystemMonitor_SendClientMessage
 

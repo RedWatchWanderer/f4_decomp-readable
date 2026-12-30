@@ -1720,6 +1720,7 @@ void BGSCharacterTint_Template_Entry_InitItem(Entry* apArg1)
 
 // @f4 0x1402a5f70
 namespace ns_BGSCharacterTint_Template_Entry_Clone {
+class TESForm;
 extern "C" void* BGSCharacterTint_Template_Entry_Create(uint32_t a, uint16_t b, void* c);
 
 struct Entry {
@@ -1728,7 +1729,7 @@ struct Entry {
     uint16_t unk1c;
 };
 
-extern "C" void* BGSCharacterTint_Template_Entry_Clone(Entry* self, void* arg)
+extern "C" void* BGSCharacterTint_Template_Entry_Clone(Entry* self, TESForm* arg)
 {
     void* result = BGSCharacterTint_Template_Entry_Create(self->unk18, self->unk1c, arg);
     void** vtable = *reinterpret_cast<void***>(result);

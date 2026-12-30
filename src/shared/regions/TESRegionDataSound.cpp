@@ -111,14 +111,14 @@ struct TESRegionDataSound {
     SoundArray SoundsA;  // +0x18
 };
 
-TESRegionDataSound* TESRegionDataSound_ctor_2(TESRegionDataSound* self, const TESRegionDataSound* src) {
-    TESRegionData_ctor_2(self, src);
+TESRegionDataSound* TESRegionDataSound_ctor_2(TESRegionDataSound* self, const TESRegionDataSound& src) {
+    TESRegionData_ctor_2(self, &src);
     self->vtable = TESRegionDataSound_vftable;
     SoundArray* pSounds = &self->SoundsA;
     BSTArrayHeapAllocator_ctor(&pSounds->alloc);
     BSTArrayBase_ctor(&pSounds->base);
-    if (src->pMusicType != self->pMusicType) {
-        self->pMusicType = src->pMusicType;
+    if (src.pMusicType != self->pMusicType) {
+        self->pMusicType = src.pMusicType;
     }
     return self;
 }

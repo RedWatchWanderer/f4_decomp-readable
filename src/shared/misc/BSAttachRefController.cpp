@@ -325,7 +325,7 @@ struct Node
 
 extern Node NiAVObject_ms_RTTI;
 
-bool BSAttachRefController_TargetIsRequiredType(BSAttachRefController* object)
+bool BSAttachRefController_TargetIsRequiredType(const BSAttachRefController* object)
 {
     NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)

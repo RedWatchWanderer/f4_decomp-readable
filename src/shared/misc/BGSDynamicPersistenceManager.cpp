@@ -158,10 +158,11 @@ void QueuedPromoteReferencesTask::AddReference()
 
 // @f4 0x14018b790
 namespace ns_QueuedPromoteReferencesTask_QueueMe {
+class QueuedPromoteReferencesTask;
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 void BGSDynamicPersistenceManager_QueueTask(void*, void*);
 
-void QueuedPromoteReferencesTask_QueueMe(void* apArg1)
+void QueuedPromoteReferencesTask_QueueMe(QueuedPromoteReferencesTask* apArg1)
 {
     BGSDynamicPersistenceManager_QueueTask(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, apArg1);
 }
@@ -169,10 +170,11 @@ void QueuedPromoteReferencesTask_QueueMe(void* apArg1)
 
 // @f4 0x14018b7b0
 namespace ns_QueuedPromoteReferencesTask_Finish {
+class QueuedPromoteReferencesTask;
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 void BGSDynamicPersistenceManager_RemoveTask(void*, void*);
 
-void QueuedPromoteReferencesTask_Finish(void* apArg1)
+void QueuedPromoteReferencesTask_Finish(QueuedPromoteReferencesTask* apArg1)
 {
     BGSDynamicPersistenceManager_RemoveTask(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, apArg1);
 }
@@ -480,6 +482,7 @@ void BGSDynamicPersistenceManager::QueueTask(QueuedPromoteReferencesTask* apTask
 
 // @f4 0x14018c510
 namespace ns_BGSDynamicPersistenceManager_RemoveTask {
+class QueuedPromoteReferencesTask;
 // BGSDynamicPersistenceManager_RemoveTask: under the array's spin lock, removes the first element equal to the given
 // pointer.
 
@@ -512,7 +515,7 @@ struct ScopedSpinLock
 
 struct BGSDynamicPersistenceManager
 {
-    void BGSDynamicPersistenceManager_RemoveTask(void* a_item);
+    void BGSDynamicPersistenceManager_RemoveTask(QueuedPromoteReferencesTask* a_item);
     void BSTArray_RemoveFast_QueuedPromoteReferencesTask(uint32_t a_index, uint32_t a_count) throw();
 
     BSTArrayHeapAllocator allocator;
@@ -521,7 +524,7 @@ struct BGSDynamicPersistenceManager
     BSSpinLock lock;
 };
 
-void BGSDynamicPersistenceManager::BGSDynamicPersistenceManager_RemoveTask(void* a_item)
+void BGSDynamicPersistenceManager::BGSDynamicPersistenceManager_RemoveTask(QueuedPromoteReferencesTask* a_item)
 {
     ScopedSpinLock guard(&lock);
     int found = -1;

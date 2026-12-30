@@ -155,10 +155,10 @@ struct PathingRequestFlee
 
 void PathingRequest_Write();
 
-void PathingRequestFlee_Write(PathingRequestFlee* apThis, BSPathingStreamWrite* apArg1)
+void PathingRequestFlee_Write(const PathingRequestFlee* apThis, BSPathingStreamWrite& apArg1)
 {
 	PathingRequest_Write();
-	apArg1->V1(apThis->fMinFleeDistance);
+	apArg1.V1(apThis->fMinFleeDistance);
 }
 }   // namespace ns_PathingRequestFlee_Write
 
@@ -188,10 +188,10 @@ struct PathingRequestFlee
 
 void PathingRequest_Read();
 
-void PathingRequestFlee_Read(PathingRequestFlee* apThis, BSPathingStreamRead* apArg1)
+void PathingRequestFlee_Read(PathingRequestFlee* apThis, BSPathingStreamRead& apArg1)
 {
 	PathingRequest_Read();
-	apArg1->V1(&apThis->k140);
+	apArg1.V1(&apThis->k140);
 }
 }   // namespace ns_PathingRequestFlee_Read
 

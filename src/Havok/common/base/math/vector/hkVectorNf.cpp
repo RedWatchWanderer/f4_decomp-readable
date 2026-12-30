@@ -581,7 +581,7 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
-void hkVectorNf_alias(uint64_t *self,uint64_t vecs,uint32_t size)
+void hkVectorNf_alias(uint64_t *self,uint64_t vecs,int size)
 {
   uint64_t value1;
   int64_t value2;

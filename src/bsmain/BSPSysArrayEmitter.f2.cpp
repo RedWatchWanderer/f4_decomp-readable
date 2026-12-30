@@ -46,7 +46,7 @@ extern float BSRandom_Float0To1();
 extern const NiPoint3 NiPoint3_ZERO;
 
 // src: RTTI identifies BSPSysArrayEmitter on the calling path.
-void BSPSysArrayEmitter_GetPointFromObject(const BSPSysArrayEmitter& emitter, const NiAVObject* object,
+void BSPSysArrayEmitter_GetPointFromObject(const BSPSysArrayEmitter& emitter, NiAVObject* object,
                              NiPoint3& position, NiPoint3& direction)
 {
     if (object) {

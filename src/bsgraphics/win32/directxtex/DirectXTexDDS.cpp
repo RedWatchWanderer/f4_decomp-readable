@@ -51,7 +51,7 @@ HRESULT DirectX_DecodeDDSHeader(const void* source, size_t size, uint32_t flags,
 HRESULT DirectX_CopyImage(const void* pixels, size_t size, const TexMetadata& metadata, uint32_t cpFlags,
     uint32_t convFlags, const uint32_t* pal8, const ScratchImage& image); // _CopyImage
 
-HRESULT DirectX_LoadFromDDSMemory(const void* pSource, size_t size, uint32_t flags, TexMetadata* metadata, ScratchImage& image)
+HRESULT DirectX_LoadFromDDSMemory(const void* pSource, size_t size, unsigned long flags, TexMetadata* metadata, ScratchImage& image)
 {
     if (!pSource || size == 0)
         return 0x80070057; // E_INVALIDARG
@@ -727,7 +727,7 @@ struct LegacyDDS
 
 extern const LegacyDDS g_LegacyDDSMap[44]; // g_LegacyDDSMap
 
-int32_t DirectX_GetDXGIFormat(const DDS_PIXELFORMAT& ddpf, uint32_t flags, uint32_t* convFlags)
+int32_t DirectX_GetDXGIFormat(const DDS_PIXELFORMAT& ddpf, unsigned long flags, uint32_t* convFlags)
 {
     const size_t MAP_SIZE = sizeof(g_LegacyDDSMap) / sizeof(LegacyDDS);
     size_t index = 0;
@@ -1189,7 +1189,7 @@ enum CONVERSION_FLAGS
     CONV_FLAGS_A8P8 = 0x800,
 };
 
-TEXP_LEGACY_FORMAT DirectX_FindLegacyFormat(uint32_t flags)
+TEXP_LEGACY_FORMAT DirectX_FindLegacyFormat(unsigned long flags)
 {
     TEXP_LEGACY_FORMAT lformat = TEXP_LEGACY_UNKNOWN;
 
@@ -1240,7 +1240,7 @@ enum
 
 bool _LegacyExpandScanline(void* pDestination, size_t outSize, int outFormat,
                    const void* pSource, size_t inSize, TEXP_LEGACY_FORMAT inFormat,
-                   const uint32_t* pal8, uint32_t flags)
+                   const uint32_t* pal8, unsigned long flags)
 {
     switch (inFormat)
     {

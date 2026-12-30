@@ -1010,7 +1010,7 @@ public:
 	char pad5c[0xa0];
 	float ffc;
 public:
-    void SetPCAnEnemy(unsigned char auiArg1, unsigned char auiArg2);
+    void SetPCAnEnemy(bool auiArg1, bool auiArg2);
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
@@ -1020,7 +1020,7 @@ float Calendar_GetDaysPassedExact(unsigned __int64);
 void ProcessLists_RemoveCrimeFactionCrime(unsigned __int64, TESFaction*);
 void Actor_ClearCachedFactionFightReaction_bool(unsigned __int64, unsigned char);
 
-void TESFaction::SetPCAnEnemy(unsigned char auiArg1, unsigned char auiArg2)
+void TESFaction::SetPCAnEnemy(bool auiArg1, bool auiArg2)
 {
 	if ((unsigned char)auiArg1)
 	{
@@ -1134,10 +1134,10 @@ public:
 	char pad08[0xec];
 	unsigned int iMinorCrime;
 public:
-    void AddMinorCrime(unsigned int auiArg1);
+    void AddMinorCrime(int auiArg1);
 };
 
-void TESFaction::AddMinorCrime(unsigned int auiArg1)
+void TESFaction::AddMinorCrime(int auiArg1)
 {
 	iMinorCrime = iMinorCrime + (unsigned int)auiArg1;
 	AddChange(0x80000000);
@@ -1169,10 +1169,10 @@ public:
 	char pad08[0xec];
 	unsigned int uf4;
 public:
-    void SetMinorCrime(unsigned int auiArg1);
+    void SetMinorCrime(int auiArg1);
 };
 
-void TESFaction::SetMinorCrime(unsigned int auiArg1)
+void TESFaction::SetMinorCrime(int auiArg1)
 {
 	uf4 = (unsigned int)auiArg1;
 	AddChange(0x80000000);
@@ -1204,10 +1204,10 @@ public:
 	char pad08[0xe8];
 	unsigned int iMajorCrime;
 public:
-    void AddMajorCrime(unsigned int auiArg1);
+    void AddMajorCrime(int auiArg1);
 };
 
-void TESFaction::AddMajorCrime(unsigned int auiArg1)
+void TESFaction::AddMajorCrime(int auiArg1)
 {
 	iMajorCrime = iMajorCrime + (unsigned int)auiArg1;
 	AddChange(0x80000000);
@@ -1239,10 +1239,10 @@ public:
 	char pad08[0xe8];
 	unsigned int uf0;
 public:
-    void SetMajorCrime(unsigned int auiArg1);
+    void SetMajorCrime(int auiArg1);
 };
 
-void TESFaction::SetMajorCrime(unsigned int auiArg1)
+void TESFaction::SetMajorCrime(int auiArg1)
 {
 	uf0 = (unsigned int)auiArg1;
 	V13(0x80000000);
@@ -1859,6 +1859,7 @@ void TESFaction::SetCrimeGoldValue(TESNPC* apNPC, uint32_t aiValue)
 
 // @f4 0x1405a5eb0
 namespace ns_TESFaction_ModCrimeGoldValue {
+class TESNPC;
 class MemoryManager;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -1894,7 +1895,7 @@ struct A5EB0Map {
 struct TESFaction {
     char unk00[0x50];          // 00
     A5EB0Map* counts;          // 50
-    void ModCrimeGoldValue(const void* key, int32_t change);
+    void ModCrimeGoldValue(TESNPC* key, int32_t change);
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);   // hashes a key
@@ -1924,7 +1925,7 @@ __forceinline A5EB0Entry* A5EB0Find(A5EB0Map* map, const void* key)
 
 // src: reasoned name (changes a key's count; the real name is not known yet).
 // Makes the count map on first use, then sets the key's count to its current count plus the change (never below 0).
-void TESFaction::ModCrimeGoldValue(const void* key, int32_t change)
+void TESFaction::ModCrimeGoldValue(TESNPC* key, int32_t change)
 {
     if (!key) {
         return;
@@ -2005,14 +2006,14 @@ struct CrimeGoldMap {
 // A faction.  src: RTTI
 class TESFaction {
 public:
-    uint32_t GetCrimeGoldValue(TESNPC* npc) const;
+    uint32_t GetCrimeGoldValue(const TESNPC* npc) const;
 
     uint8_t pad000[0x50];
     CrimeGoldMap* crimeGold;  // src: reasoned (the table pointer at +0x50)
 };
 
 // The crime gold this faction holds against an actor base, or 0.  src: modding community (Buffout 4 PDB)
-uint32_t TESFaction::GetCrimeGoldValue(TESNPC* npc) const
+uint32_t TESFaction::GetCrimeGoldValue(const TESNPC* npc) const
 {
     uint32_t result = 0;
     if (npc) {
@@ -3838,10 +3839,10 @@ class BGSListForm;
 struct TESFaction {
     uint8_t pad0[0x80];
     BGSListForm* CrimeData_pCrimeGroup;
-    void* QCrimeGroup();
+    BGSListForm* QCrimeGroup();
 };
 
-void* TESFaction::QCrimeGroup()
+BGSListForm* TESFaction::QCrimeGroup()
 {
     return CrimeData_pCrimeGroup;
 }

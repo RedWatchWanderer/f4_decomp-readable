@@ -53,7 +53,7 @@ void hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_
 
 extern const char hkcdConvexCellsTree3D_vftable;
 
-hkcdConvexCellsTree3D* hkcdConvexCellsTree3D_ctor_hkcdPlanarGeometry_bool(hkcdConvexCellsTree3D* tree, uint8_t flag, uint8_t flag2)
+hkcdConvexCellsTree3D* hkcdConvexCellsTree3D_ctor_hkcdPlanarGeometry_bool(hkcdConvexCellsTree3D* tree, uint8_t flag, bool flag2)
 {
     hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_3(tree);
     tree->vtable = &hkcdConvexCellsTree3D_vftable;
@@ -67,6 +67,8 @@ hkcdConvexCellsTree3D* hkcdConvexCellsTree3D_ctor_hkcdPlanarGeometry_bool(hkcdCo
 
 // @f4 0x141fd56a0
 namespace ns_hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry {
+class hkcdConvexCellsCollection;
+class hkcdPlanarGeometry;
 struct hkcdConvexCellsTree3D;
 struct Object2;
 
@@ -98,7 +100,7 @@ struct Object2
 extern unsigned char hkcdConvexCellsTree3D_vftable[];
 void hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_2(void*, void*, void*, void*);
 
-void* hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry(hkcdConvexCellsTree3D* apArg1, void* apArg2, void* apArg3, Object2* apArg4)
+void* hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_hkcdPlanarGeometry(hkcdConvexCellsTree3D* apArg1, hkcdConvexCellsCollection* apArg2, hkcdPlanarGeometry* apArg3, Object2* apArg4)
 {
     hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_2(apArg1, apArg2, apArg3, apArg4);
     apArg1->m0 = hkcdConvexCellsTree3D_vftable;

@@ -713,11 +713,13 @@ void MarkIndexedFormListEntry(uint32_t formID, uint32_t index) {
 
 // @f4 0x14059f720
 namespace ns_BGSScenePhase_CheckStartConditions {
+class BGSScene;
+class BGSScenePhase;
 extern "C" void* pPlayer_2;
 extern "C" void ConditionCheckParams_ctor_TESForm(void* self, void* a2, void* a3, void* a4);
 extern "C" void TESCondition_IsTrue_ConditionCheckParams(void* self, void* a2);
 
-extern "C" void BGSScenePhase_CheckStartConditions(void* self, void* obj)
+extern "C" void BGSScenePhase_CheckStartConditions(void* self, BGSScene* obj)
 {
     void* r9;
     if (obj != nullptr) {
@@ -2068,7 +2070,7 @@ public:
 
 class ScenePhaseResultsCallBack : public Base {
 public:
-    bool ScenePhaseResultsCallBack_Save(BSStorage* a_storage);
+    bool ScenePhaseResultsCallBack_Save(BSStorage& a_storage);
 
     uint64_t unk00;   // 00
     uint64_t unk08;   // 08
@@ -2076,14 +2078,14 @@ public:
     uint32_t uiPhaseID;   // 14
 };
 
-bool ScenePhaseResultsCallBack::ScenePhaseResultsCallBack_Save(BSStorage* a_storage)
+bool ScenePhaseResultsCallBack::ScenePhaseResultsCallBack_Save(BSStorage& a_storage)
 {
-    bool saved = REFREventCallbacks_IEventCallback_Save(a_storage);
+    bool saved = REFREventCallbacks_IEventCallback_Save(&a_storage);
     FormIndex index;
     index.BGSNumericIDIndex_SetNumericID(uiSceneFormID);
-    if (saved && a_storage->Write(3, &index) == 0) {
+    if (saved && a_storage.Write(3, &index) == 0) {
         uint32_t v = uiPhaseID;
-        if (a_storage->WriteValue(v) == 0) {
+        if (a_storage.WriteValue(v) == 0) {
             return true;
         }
     }

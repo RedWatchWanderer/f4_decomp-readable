@@ -16,7 +16,7 @@ public:
     virtual ~hclSkinOperator();
 };
 
-void finishLoadedObjecthclSkinOperator(void* a_object, uint32_t a_flag)
+void finishLoadedObjecthclSkinOperator(void* a_object, int a_flag)
 {
     ::new (a_object) hclSkinOperator(a_flag);
 }

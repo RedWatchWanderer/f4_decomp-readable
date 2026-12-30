@@ -1476,6 +1476,7 @@ found:
 
 // @f4 0x142880030
 namespace ns_BSBatchRenderer_RenderPassImpl {
+class BSBatchRenderer;
 struct BSRenderPass {
     uint8_t unk00[0x40];
     BSRenderPass* pPassGroupNext;
@@ -1500,7 +1501,7 @@ extern uint8_t BSGraphics_gRenderer;
 void BSGraphics_Renderer_PopDebugMarker(uint8_t* event);
 
 // Applies the update to the node and its siblings, then finishes the pending task.
-uint32_t BSBatchRenderer_RenderPassImpl(void* unused, BSRenderPass* node, uint32_t mode, bool force) {
+uint32_t BSBatchRenderer_RenderPassImpl(BSBatchRenderer* unused, BSRenderPass* node, uint32_t mode, bool force) {
     if (BSBatchRenderer_RenderPassImmediately(node, mode, force)) {
         for (BSRenderPass* sibling = node->pPassGroupNext; sibling; sibling = sibling->pPassGroupNext) {
             BSBatchRenderer_RenderPassImmediatelySameTechnique(sibling, force);
@@ -1717,9 +1718,9 @@ inline void setCullMode(unsigned value) {
   }
 }
 
-void BSBatchRenderer_RenderPersistentPassListImpl(PersistentPassList *list, unsigned char renderFlags) {
+void BSBatchRenderer_RenderPersistentPassListImpl(PersistentPassList& list, bool renderFlags) {
   EndTechnique();
-  for (BSRenderPass *pass = list->pHead; pass; pass = pass->pPassGroupNext) {
+  for (BSRenderPass *pass = list.pHead; pass; pass = pass->pPassGroupNext) {
     unsigned technique = pass->uiPassEnum;
     if (pass->pGeometry) {
       BSShaderProperty *material = pass->pShaderProperty;
@@ -1740,8 +1741,8 @@ void BSBatchRenderer_RenderPersistentPassListImpl(PersistentPassList *list, unsi
       }
     }
   }
-  list->pHead = 0;
-  list->pTail = 0;
+  list.pHead = 0;
+  list.pTail = 0;
   EndTechnique();
 }
 }   // namespace ns_BSBatchRenderer_RenderPersistentPassListImpl
@@ -2504,13 +2505,15 @@ void BSBatchRenderer_RenderNextAlpha(LayeredDrawPass* pass, const NiPoint3& posi
 
 // @f4 0x1428818e0
 namespace ns_BSBatchRenderer_RegisterPass {
+class BSBatchRenderer;
+class BSRenderPass;
 bool BSMTAManager_QEnabled();
 bool BSMTAManager_QIsExecuting();
 void BSMTAManager_DeferRegisterBatchRendererPass(void* first, void* second);
 void BSBatchRenderer_RegisterPassImpl(void* first, void* second);
 
 // Queues a pair when the dispatcher is enabled and idle; otherwise handles it directly.
-void BSBatchRenderer_RegisterPass(void* first, void* second)
+void BSBatchRenderer_RegisterPass(BSBatchRenderer* first, BSRenderPass* second)
 {
     if (BSMTAManager_QEnabled() && BSMTAManager_QIsExecuting())
         BSMTAManager_DeferRegisterBatchRendererPass(first, second);
@@ -2521,6 +2524,7 @@ void BSBatchRenderer_RegisterPass(void* first, void* second)
 
 // @f4 0x142881940
 namespace ns_BSBatchRenderer_RegisterGeometryGroupPass {
+class BSBatchRenderer;
 struct BSRenderPass
 {
     void* pCommandBuffer;
@@ -2536,7 +2540,7 @@ void BSMTAManager_DeferRegisterGeometryGroupPass(void* a, void* b, int c, void* 
 void BSBatchRenderer_GeometryGroup_RegisterPass(void* a, void* b, unsigned char c, unsigned char d) throw();
 void BSBatchRenderer_UpdateCommandBufferPasses(void* a, int b, int c, void* d, int64_t e) throw();
 
-void BSBatchRenderer_RegisterGeometryGroupPass(void* apThis, BSRenderPass* apRenderPass, int aGroup, void* apGeometryGroup, unsigned char aAddToFront)
+void BSBatchRenderer_RegisterGeometryGroupPass(void* apThis, BSRenderPass* apRenderPass, int aGroup, void* apGeometryGroup, bool aAddToFront)
 {
     if (BSMTAManager_QEnabled(apThis) && BSMTAManager_QIsExecuting())
     {
@@ -2652,13 +2656,13 @@ struct BSBatchRenderer
     char pad000[0x358];
     GeometryGroup* holders[1];   // 0x358
 
-    void BSBatchRenderer_RegisterGeometryGroupPassImpl(BSRenderPass* item, int slot, void* extra, uint8_t flag);
+    void BSBatchRenderer_RegisterGeometryGroupPassImpl(BSRenderPass* item, int slot, void* extra, bool flag);
 };
 
 void BSBatchRenderer_UpdateCommandBufferPasses(void* target, int slot, uint32_t value, void* first, void* unused);
 void BSBatchRenderer_GeometryGroup_RegisterPass(void* extra, BSRenderPass* item, uint8_t flag, bool enable);
 
-void BSBatchRenderer::BSBatchRenderer_RegisterGeometryGroupPassImpl(BSRenderPass* item, int slot, void* extra, uint8_t flag)
+void BSBatchRenderer::BSBatchRenderer_RegisterGeometryGroupPassImpl(BSRenderPass* item, int slot, void* extra, bool flag)
 {
     void* first = item->pCommandBuffer;
     if (first && BSBatchRenderer_bRegisterCommandBuffers) {
@@ -4041,7 +4045,7 @@ struct Node {
     Node* next;
 };
 
-extern "C" void BSBatchRenderer_PassGroup_Clear(Node** self, uint32_t a, uint8_t flag)
+extern "C" void BSBatchRenderer_PassGroup_Clear(Node** self, uint32_t a, bool flag)
 {
     if (flag) {
         Node* node = *self;

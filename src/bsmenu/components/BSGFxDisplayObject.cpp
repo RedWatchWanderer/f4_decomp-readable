@@ -650,7 +650,7 @@ struct BSGFxDisplayObject {
     Holder* mValue;
 };
 
-extern "C" float BSGFxDisplayObject_GetBlendedAlpha(BSGFxDisplayObject* self)
+extern "C" float BSGFxDisplayObject_GetBlendedAlpha(const BSGFxDisplayObject* self)
 {
     float result = real_3f800000;
     Node* node = self->mValue->unk60;
@@ -1048,12 +1048,12 @@ struct Value
 	unsigned __int64 pObjectInterface;
 	char pad08[0x8];
 	unsigned __int64 mValue;
-    void AttachMovie(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5);
+    void AttachMovie(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, long auiArg4, unsigned __int64 auiArg5);
 };
 
 void Scaleform_GFx_Value_ObjectInterface_AttachMovie(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64);
 
-void Value::AttachMovie(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned int auiArg4, unsigned __int64 auiArg5)
+void Value::AttachMovie(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, long auiArg4, unsigned __int64 auiArg5)
 {
 	Scaleform_GFx_Value_ObjectInterface_AttachMovie(pObjectInterface, mValue, auiArg1, auiArg2, auiArg3, (unsigned int)auiArg4, auiArg5);
 }

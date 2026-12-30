@@ -219,7 +219,7 @@ struct hkLifoAllocator
 
 void hkLifoAllocator_slowBlockFree(hkLifoAllocator* allocator, void* ptr, uint32_t size);
 
-void hkLifoAllocator_blockFree(hkLifoAllocator* allocator, void* ptr, uint32_t size)
+void hkLifoAllocator_blockFree(hkLifoAllocator* allocator, void* ptr, int size)
 {
     int32_t alignedSize = (int32_t)((size + 0xF) & 0xFFFFFFF0);
 
@@ -330,7 +330,7 @@ public:
 
 void hkMemUtil_memCpy(void* destination, const void* source, uint32_t size);
 
-void* hkLifoAllocator_bufRealloc(hkLifoAllocator* allocator, void* base, uint32_t offset, uint32_t* used)
+void* hkLifoAllocator_bufRealloc(hkLifoAllocator* allocator, void* base, int offset, uint32_t* used)
 {
     uint32_t alignedOffset = (offset + 0xf) & 0xfffffff0;
     uint32_t alignedUsed = (*used + 0xf) & 0xfffffff0;

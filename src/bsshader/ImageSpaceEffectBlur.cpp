@@ -635,7 +635,7 @@ struct ImageSpaceEffectBlur {
     unsigned char bBrightPass;
 };
 
-void ImageSpaceEffectBlur_SetBrightPass(ImageSpaceEffectBlur* self, unsigned char v) { self->bBrightPass = v; }
+void ImageSpaceEffectBlur_SetBrightPass(ImageSpaceEffectBlur* self, bool v) { self->bBrightPass = v; }
 }   // namespace ns_ImageSpaceEffectBlur_SetBrightPass
 
 // @f4 0x1428995c0
@@ -645,7 +645,7 @@ struct ImageSpaceEffectBlur {
     unsigned char bComputeShader;
 };
 
-void ImageSpaceEffectBlur_SetComputeShader(ImageSpaceEffectBlur* self, unsigned char v) { self->bComputeShader = v; }
+void ImageSpaceEffectBlur_SetComputeShader(ImageSpaceEffectBlur* self, bool v) { self->bComputeShader = v; }
 }   // namespace ns_ImageSpaceEffectBlur_SetComputeShader
 
 // @f4 0x1428995d0
@@ -669,7 +669,7 @@ struct ImageSpaceEffectBlur {
     unsigned char bHDRPass;
 };
 
-void ImageSpaceEffectBlur_SetHDRPass(ImageSpaceEffectBlur* self, unsigned char v) { self->bHDRPass = v; }
+void ImageSpaceEffectBlur_SetHDRPass(ImageSpaceEffectBlur* self, bool v) { self->bHDRPass = v; }
 }   // namespace ns_ImageSpaceEffectBlur_SetHDRPass
 
 // @f4 0x1428995f0

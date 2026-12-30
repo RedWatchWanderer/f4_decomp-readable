@@ -272,13 +272,14 @@ void BSLimbIKModifier_deactivate(BSLimbIKModifier* self) { self->m_timeStep = 0;
 
 // @f4 0x141f6acd0
 namespace ns_BSLimbIKModifier_isValid {
+class hkbCharacter;
 class BSLimbIKModifier;
 
 void hkStringPtr_printf(void* report, const char* message);
 
 // src: RTTI (slot 13 of BSLimbIKModifier's vtable); the function's name is not known. Validates the modifier: reports
 // a start bone (+0x60) or end bone (+0x62) without a valid index and answers false; true when both are set.
-bool BSLimbIKModifier_isValid(BSLimbIKModifier* object, void* unused, void* report)
+bool BSLimbIKModifier_isValid(const BSLimbIKModifier* object, const hkbCharacter* unused, void* report)
 {
     const char* bytes = reinterpret_cast<const char*>(object);
     if (*reinterpret_cast<const int16_t*>(bytes + 0x60) == -1) {

@@ -1084,13 +1084,13 @@ public:
     char unk08[0x34];
     NiPoint3 BackupPosition;  // 3c
 public:
-    void SetEmitterPosition(const NiPoint3* position);
+    void SetEmitterPosition(const NiPoint3& position);
 };
 
 // src: reasoned; stores the position and calls vtable slot 27 to apply it. Name unknown.
-void BSGameSound::SetEmitterPosition(const NiPoint3* position)
+void BSGameSound::SetEmitterPosition(const NiPoint3& position)
 {
-    BackupPosition = *position;
+    BackupPosition = position;
     SetEmitterPositionImpl();
 }
 }   // namespace ns_BSGameSound_SetEmitterPosition

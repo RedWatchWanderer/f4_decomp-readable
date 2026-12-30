@@ -64,13 +64,13 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkcdPlanarCsgOperand_GeomSource_ctor_int(GeomSource* apArg1, hkcdPlanarCsgOperand* apArg2, int apArg3)
+void* hkcdPlanarCsgOperand_GeomSource_ctor_int(GeomSource* apArg1, const hkcdPlanarCsgOperand& apArg2, int apArg3)
 {
-    if (apArg2->m10 != 0)
+    if (apArg2.m10 != 0)
     {
-        HkAddReference(apArg2->m10);
+        HkAddReference(apArg2.m10);
     }
-    apArg1->m0 = apArg2->m10;
+    apArg1->m0 = apArg2.m10;
     (&apArg1->mc)[0] = apArg3;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
@@ -224,6 +224,7 @@ const hkcdPlanarGeometryPlanesCollection* hkcdPlanarCsgOperand::getPlanesCollect
 
 // @f4 0x141efbb50
 namespace ns_hkcdPlanarCsgOperand_setPlanesCollection {
+class hkcdPlanarGeometryPlanesCollection;
 struct hkcdPlanarCsgOperand;
 struct hkcdConvexCellsTree3D;
 
@@ -318,6 +319,7 @@ void hkcdPlanarCsgOperand::shiftPlaneIds(int apArg2)
 
 // @f4 0x141efde50
 namespace ns_hkcdPlanarCsgOperand_createGeometryFromGeometrySource {
+class hkcdPlanarGeometry;
 struct hkcdPlanarCsgOperand;
 struct Object2;
 struct Object3;
@@ -328,7 +330,7 @@ struct hkcdPlanarCsgOperand
 {
     uint8_t pad0[0x28];
     void* m_geomSources_m_data;
-    void createGeometryFromGeometrySource(int geomSourceId, void* geomRes, int maxPlaneIdValue, void* polyIds, Object4* remapTable);
+    void createGeometryFromGeometrySource(int geomSourceId, hkcdPlanarGeometry* geomRes, unsigned int maxPlaneIdValue, void* polyIds, Object4* remapTable);
 };
 
 struct Object2
@@ -373,7 +375,7 @@ void* hkcdPlanarGeometry_appendGeometryPolygons(void*, void*, void*, int, void*,
 void* hkcdPlanarGeometry_appendGeometryPolygons_2(void*, void*, void*, bool, void*, int);
 void* hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets(void*, void*, void*);
 
-void hkcdPlanarCsgOperand::createGeometryFromGeometrySource(int geomSourceId, void* geomRes, int maxPlaneIdValue, void* polyIds, Object4* remapTable)
+void hkcdPlanarCsgOperand::createGeometryFromGeometrySource(int geomSourceId, hkcdPlanarGeometry* geomRes, unsigned int maxPlaneIdValue, void* polyIds, Object4* remapTable)
 {
     StackObj40 tmp;
     tmp.m0 = 0;

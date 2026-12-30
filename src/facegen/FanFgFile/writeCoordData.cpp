@@ -45,7 +45,7 @@ __forceinline bool writeCoords(FutBinaryFileC* file, std::vector<short>& buffer,
 }
 
 // src: PC_PDB_2019 0x142931ba0
-bool writeCoordData(FutBinaryFileC* bfile, unsigned egmKey, unsigned egtKey,
+bool writeCoordData(FutBinaryFileC& bfile, unsigned egmKey, unsigned egtKey,
                     unsigned numResiduals, unsigned detailTexture,
                     const FR2MatrixVTC<float>* coordGs, const FR2MatrixVTC<float>* coordGa,
                     const FR2MatrixVTC<float>* coordTs, const FR2MatrixVTC<float>* coordTa) {
@@ -53,26 +53,26 @@ bool writeCoordData(FutBinaryFileC* bfile, unsigned egmKey, unsigned egtKey,
     unsigned numGa = coordGa->nrows;
     unsigned numTs = coordTs->nrows;
     unsigned numTa = coordTa->nrows;
-    if (!bfile->write(&egmKey, sizeof(egmKey), 1))
+    if (!bfile.write(&egmKey, sizeof(egmKey), 1))
         return false;
-    if (!bfile->write(&egtKey, sizeof(egtKey), 1))
+    if (!bfile.write(&egtKey, sizeof(egtKey), 1))
         return false;
-    if (!bfile->write(&numGs, sizeof(numGs), 1))
+    if (!bfile.write(&numGs, sizeof(numGs), 1))
         return false;
-    if (!bfile->write(&numGa, sizeof(numGa), 1))
+    if (!bfile.write(&numGa, sizeof(numGa), 1))
         return false;
-    if (!bfile->write(&numTs, sizeof(numTs), 1))
+    if (!bfile.write(&numTs, sizeof(numTs), 1))
         return false;
-    if (!bfile->write(&numTa, sizeof(numTa), 1))
+    if (!bfile.write(&numTa, sizeof(numTa), 1))
         return false;
-    if (!bfile->write(&numResiduals, sizeof(numResiduals), 1))
+    if (!bfile.write(&numResiduals, sizeof(numResiduals), 1))
         return false;
-    if (!bfile->write(&detailTexture, sizeof(detailTexture), 1))
+    if (!bfile.write(&detailTexture, sizeof(detailTexture), 1))
         return false;
 
     std::vector<short> tmpVect;
-    return writeCoords(bfile, tmpVect, *coordGs, numGs) &&
-           writeCoords(bfile, tmpVect, *coordGa, numGa) &&
-           writeCoords(bfile, tmpVect, *coordTs, numTs) &&
-           writeCoords(bfile, tmpVect, *coordTa, numTa);
+    return writeCoords(&bfile, tmpVect, *coordGs, numGs) &&
+           writeCoords(&bfile, tmpVect, *coordGa, numGa) &&
+           writeCoords(&bfile, tmpVect, *coordTs, numTs) &&
+           writeCoords(&bfile, tmpVect, *coordTa, numTa);
 }

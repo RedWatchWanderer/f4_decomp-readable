@@ -332,11 +332,11 @@ struct Actor {
     TESRace* pRace;
 };
 
-extern "C" void* PowerArmor_GetInternalHeadCondition(Actor* self)
+extern "C" void* PowerArmor_GetInternalHeadCondition(Actor& self)
 {
-    void* a = TESRace_GetBodyPartData(self->pRace);
+    void* a = TESRace_GetBodyPartData(self.pRace);
     if (a != nullptr) {
-        void* b = TESRace_GetBodyPartData(self->pRace);
+        void* b = TESRace_GetBodyPartData(self.pRace);
         void* c = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(b, 1);
         if (c != nullptr) {
             return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(c) + 0x100);
@@ -539,9 +539,9 @@ struct ExtraDataList
     void* ExtraRWLock;
 };
 
-extern "C" void PowerArmor_HandleAddWornItem(Actor* arWearer, TESObjectARMO* arArmor, ExtraDataList* arExtra)
+extern "C" void PowerArmor_HandleAddWornItem(Actor& arWearer, TESObjectARMO* arArmor, ExtraDataList* arExtra)
 {
-    void* handle = GetPowerArmorConditionProtectedByArmor(arWearer);
+    void* handle = GetPowerArmorConditionProtectedByArmor(&arWearer);
     if (!handle)
         return;
 
@@ -562,12 +562,12 @@ extern "C" void PowerArmor_HandleAddWornItem(Actor* arWearer, TESObjectARMO* arA
         else
             value = real_42c80000;
         value2 = value;
-        arWearer->target.unk48(handle, value2);
+        arWearer.target.unk48(handle, value2);
     }
     else
     {
         value2 = 0.0f;
-        arWearer->target.unk48(handle, value2);
+        arWearer.target.unk48(handle, value2);
     }
 }
 }   // namespace ns_PowerArmor_HandleAddWornItem
@@ -2637,6 +2637,7 @@ void* TESObjectREFR::PowerArmor_GetBatteryObject()
 
 // @f4 0x1409d19a0
 namespace ns_PowerArmor_RestoreBattery {
+class Actor;
 struct ActorValueInfo;
 
 // Field names and order from the game's type information. // src: PDB 1.10.155
@@ -2701,15 +2702,15 @@ void Actor_HandleRestoreActorValue(Actor* arWearer, const ActorValueInfo* arInfo
 bool Actor_UpdateRegenDelay(Actor* arWearer, const ActorValueInfo* arInfo, float afSecondsElapsed);
 
 // PowerArmor::RestoreBattery  // src: PDB 1.10.155
-void PowerArmor_RestoreBattery(Actor* arWearer, float afDelta)
+void PowerArmor_RestoreBattery(Actor& arWearer, float afDelta)
 {
 	ActorValue* values = BSTSingletonImplicit_ActorValue_QInstance();
-	bool updated = Actor_UpdateRegenDelay(arWearer, values->pPOWER_ARMOR_BATTERY, afDelta);
+	bool updated = Actor_UpdateRegenDelay(&arWearer, values->pPOWER_ARMOR_BATTERY, afDelta);
 	values = BSTSingletonImplicit_ActorValue_QInstance();
-	if (Actor_IsActorValueDamaged(arWearer, values->pPOWER_ARMOR_BATTERY) && !updated)
+	if (Actor_IsActorValueDamaged(&arWearer, values->pPOWER_ARMOR_BATTERY) && !updated)
 	{
 		values = BSTSingletonImplicit_ActorValue_QInstance();
-		Actor_HandleRestoreActorValue(arWearer, values->pPOWER_ARMOR_BATTERY, afDelta);
+		Actor_HandleRestoreActorValue(&arWearer, values->pPOWER_ARMOR_BATTERY, afDelta);
 	}
 }
 }   // namespace ns_PowerArmor_RestoreBattery
@@ -14342,6 +14343,8 @@ EntryArray* BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ctor_uint(EntryArray
 
 // @f4 0x1409dc150
 namespace ns_FindPowerArmorUnwearablesConditionFunctor_ctor {
+class Actor;
+class ActorValueInfo;
 void BSTArrayBase_ctor(void* member); // constructor
 
 struct FindPowerArmorUnwearablesConditionFunctor

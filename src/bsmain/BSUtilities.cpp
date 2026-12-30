@@ -512,12 +512,12 @@ struct NiPoint3 {
 
 extern int32_t uiaxisTable[][2];
 
-void BSUtilities_RotateVector_2(const NiPoint3* src, float angle, NiPoint3* dst, unsigned int axis)
+void BSUtilities_RotateVector_2(const NiPoint3& src, float angle, NiPoint3& dst, unsigned int axis)
 {
-    dst->x = src->x;
-    dst->y = src->y;
-    float z = src->z;
-    dst->z = z;
+    dst.x = src.x;
+    dst.y = src.y;
+    float z = src.z;
+    dst.z = z;
 
     float sinAngle = sinf(angle);
     float cosAngle = cosf(angle);
@@ -525,8 +525,8 @@ void BSUtilities_RotateVector_2(const NiPoint3* src, float angle, NiPoint3* dst,
     int i = uiaxisTable[axis][0];
     int j = uiaxisTable[axis][1];
 
-    float values[3] = { dst->x, dst->y, z };
-    float* out = &dst->x;
+    float values[3] = { dst.x, dst.y, z };
+    float* out = &dst.x;
 
     float first = values[i];
     float second = values[j];

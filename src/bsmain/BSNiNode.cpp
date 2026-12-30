@@ -19,6 +19,7 @@
 
 // @f4 0x141cd4660
 namespace ns_BSNiNode_CreateClone {
+class BSNiNode;
 // Engine globals and helpers used by this function.
 extern "C" {
     extern int   MemoryManager_Instance_uiinitFence;
@@ -93,7 +94,7 @@ struct BSNiNodeView {
 
 // BSNiNode virtual slot 26: allocate a node, initialise it and attach it.
 // src: RTTI (BSNiNode vtable slot 26)
-void* BSNiNode_CreateClone(void* self, void* arg) {
+void* BSNiNode_CreateClone(BSNiNode* self, void* arg) {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 

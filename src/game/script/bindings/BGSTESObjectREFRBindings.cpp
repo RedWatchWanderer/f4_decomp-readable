@@ -853,26 +853,26 @@ struct RemoveItemFunctor {
     uint16_t usUniqueID;     // 28
     uint8_t bSilent;      // 2a
 
-    bool GameScript_RemoveItemFunctor_SaveImpl(BSStorage* stream);
+    bool GameScript_RemoveItemFunctor_SaveImpl(BSStorage& stream);
 };
 
-bool RemoveItemFunctor::GameScript_RemoveItemFunctor_SaveImpl(BSStorage* stream)
+bool RemoveItemFunctor::GameScript_RemoveItemFunctor_SaveImpl(BSStorage& stream)
 {
-    if (!GameScript_SaveObjectReferenceHandle(stream, &hContainer) || !GameScript_SaveObjectReferenceHandle(stream, &hDestContainer) || !GameScript_WriteFormIDToSave(stream, uiItemFormID))
+    if (!GameScript_SaveObjectReferenceHandle(&stream, &hContainer) || !GameScript_SaveObjectReferenceHandle(&stream, &hDestContainer) || !GameScript_WriteFormIDToSave(&stream, uiItemFormID))
         return false;
     {
         uint16_t value = usUniqueID;
-        if (stream->WriteValue(value) != 0)
+        if (stream.WriteValue(value) != 0)
             return false;
     }
     {
         uint32_t value = uiCount;
-        if (stream->WriteValue(value) != 0)
+        if (stream.WriteValue(value) != 0)
             return false;
     }
     {
         bool value = bSilent != 0;
-        if (stream->WriteValue(value) != 0)
+        if (stream.WriteValue(value) != 0)
             return false;
     }
     return true;
@@ -1039,43 +1039,43 @@ bool GameScript_SaveObjectReferenceHandle(void* stream, void* value);
 bool GameScript_WriteFormIDToSave(void* stream, uint32_t value);
 int BSStorage_PrepareStreamBuffer(void* stream, int count);
 
-bool GameScript_RemoveComponentFunctor_SaveImpl(RemoveComponentFunctor* source, BSStorage* stream)
+bool GameScript_RemoveComponentFunctor_SaveImpl(RemoveComponentFunctor* source, BSStorage& stream)
 {
-    if (GameScript_SaveObjectReferenceHandle(stream, &source->hContainer)
-        && GameScript_WriteFormIDToSave(stream, source->ComponentFormID))
+    if (GameScript_SaveObjectReferenceHandle(&stream, &source->hContainer)
+        && GameScript_WriteFormIDToSave(&stream, source->ComponentFormID))
     {
         ValueUnion value;
         value.intValue = source->intValue;
 
-        if (stream->UseStreamBuffer && stream->upStreamBuffer != 0)
+        if (stream.UseStreamBuffer && stream.upStreamBuffer != 0)
         {
-            if (BSStorage_PrepareStreamBuffer(stream, 4) != 0)
+            if (BSStorage_PrepareStreamBuffer(&stream, 4) != 0)
                 return false;
 
-            StreamBuffer* buffer = stream->upStreamBuffer;
+            StreamBuffer* buffer = stream.upStreamBuffer;
             *(uint32_t*)buffer->pHead = value.intValue;
             buffer->pHead = (uint8_t*)buffer->pHead + 4;
         }
         else
         {
-            if (stream->Write(4, &value.intValue) != 0)
+            if (stream.Write(4, &value.intValue) != 0)
                 return false;
         }
 
         value.boolValue = (source->boolValue != 0);
 
-        if (stream->UseStreamBuffer && stream->upStreamBuffer != 0)
+        if (stream.UseStreamBuffer && stream.upStreamBuffer != 0)
         {
-            if (BSStorage_PrepareStreamBuffer(stream, 1) != 0)
+            if (BSStorage_PrepareStreamBuffer(&stream, 1) != 0)
                 return false;
 
-            StreamBuffer* buffer = stream->upStreamBuffer;
+            StreamBuffer* buffer = stream.upStreamBuffer;
             *(uint8_t*)buffer->pHead = value.boolValue;
             buffer->pHead = (uint8_t*)buffer->pHead + 1;
         }
         else
         {
-            if (stream->Write(1, &value.boolValue) != 0)
+            if (stream.Write(1, &value.boolValue) != 0)
                 return false;
         }
         return true;
@@ -1772,44 +1772,44 @@ struct MoveToFunctor {
     unsigned target;
     NiPoint3 position, rotation;
     unsigned char matchRotation, useTargetCoordinates;
-    bool SaveImpl(BSStorage* stream) const;
+    bool SaveImpl(BSStorage& stream) const;
 };
 extern bool GameScript_MoveToBaseFunctor_SaveBaseData(const MoveToFunctor*, BSStorage*);
 extern bool GameScript_SaveObjectReferenceHandle(BSStorage*, const unsigned&);
 
-bool MoveToFunctor::SaveImpl(BSStorage* stream) const {
-    if (!GameScript_MoveToBaseFunctor_SaveBaseData(this, stream) || !GameScript_SaveObjectReferenceHandle(stream,target)) return false;
+bool MoveToFunctor::SaveImpl(BSStorage& stream) const {
+    if (!GameScript_MoveToBaseFunctor_SaveBaseData(this, &stream) || !GameScript_SaveObjectReferenceHandle(&stream,target)) return false;
     {
         float value = position.x;
-        if (stream->put(value)) return false;
+        if (stream.put(value)) return false;
     }
     {
         float value = position.y;
-        if (stream->put(value)) return false;
+        if (stream.put(value)) return false;
     }
     {
         float value = position.z;
-        if (stream->put(value)) return false;
+        if (stream.put(value)) return false;
     }
     {
         float value = rotation.x;
-        if (stream->put(value)) return false;
+        if (stream.put(value)) return false;
     }
     {
         float value = rotation.y;
-        if (stream->put(value)) return false;
+        if (stream.put(value)) return false;
     }
     {
         float value = rotation.z;
-        if (stream->put(value)) return false;
+        if (stream.put(value)) return false;
     }
     {
         unsigned char value = matchRotation != 0;
-        if (stream->put(value)) return false;
+        if (stream.put(value)) return false;
     }
     {
         unsigned char value = useTargetCoordinates != 0;
-        if (stream->put(value)) return false;
+        if (stream.put(value)) return false;
     }
     return true;
     return false;
@@ -2325,22 +2325,22 @@ struct EnableFunctor
     ObjectHandle target;
     bool fade;
 
-    bool SaveImpl(BSStorage* writer) const;
+    bool SaveImpl(BSStorage& writer) const;
 };
 
-bool EnableFunctor::SaveImpl(BSStorage* writer) const
+bool EnableFunctor::SaveImpl(BSStorage& writer) const
 {
-    if (GameScript_SaveObjectReferenceHandle(writer, target))
+    if (GameScript_SaveObjectReferenceHandle(&writer, target))
     {
         const uint8_t fadeValue = fade;
-        if (writer->UseStreamBuffer && writer->upStreamBuffer)
+        if (writer.UseStreamBuffer && writer.upStreamBuffer)
         {
-            if (BSStorage_PrepareStreamBuffer(writer, sizeof(fadeValue)) != 0)
+            if (BSStorage_PrepareStreamBuffer(&writer, sizeof(fadeValue)) != 0)
                 return false;
-            StreamBuffer* buffer = writer->upStreamBuffer;
+            StreamBuffer* buffer = writer.upStreamBuffer;
             *buffer->pHead++ = fadeValue;
         }
-        else if (writer->dispatch->write(writer, sizeof(fadeValue), &fadeValue) != 0)
+        else if (writer.dispatch->write(&writer, sizeof(fadeValue), &fadeValue) != 0)
         {
             return false;
         }
@@ -3200,40 +3200,40 @@ struct DropObjectFunctor {
     uint32_t uiItemToDropFormID;
     uint32_t uiCountToDrop;
     uint8_t bIninitiallyDisabled;
-    bool SaveImpl(BSStorage* stream);
+    bool SaveImpl(BSStorage& stream);
 };
 
 int BSStorage_PrepareStreamBuffer(BSStorage* s, uint64_t size);
 bool GameScript_SaveObjectReferenceHandle(BSStorage* s, void* data);
 bool GameScript_WriteFormIDToSave(BSStorage* s, uint32_t value);
 
-bool DropObjectFunctor::SaveImpl(BSStorage* stream)
+bool DropObjectFunctor::SaveImpl(BSStorage& stream)
 {
-    if (GameScript_SaveObjectReferenceHandle(stream, &hkDropper)) {
-        if (GameScript_WriteFormIDToSave(stream, uiItemToDropFormID)) {
+    if (GameScript_SaveObjectReferenceHandle(&stream, &hkDropper)) {
+        if (GameScript_WriteFormIDToSave(&stream, uiItemToDropFormID)) {
             {
                 uint32_t word = uiCountToDrop;
-                if (stream->UseStreamBuffer && stream->upStreamBuffer) {
-                    if (BSStorage_PrepareStreamBuffer(stream, 4))
+                if (stream.UseStreamBuffer && stream.upStreamBuffer) {
+                    if (BSStorage_PrepareStreamBuffer(&stream, 4))
                         return false;
-                    StreamBuffer* b = stream->upStreamBuffer;
+                    StreamBuffer* b = stream.upStreamBuffer;
                     *(uint32_t*)b->cursor = word;
                     b->cursor += 4;
                 } else {
-                    if (stream->Write(4, &word))
+                    if (stream.Write(4, &word))
                         return false;
                 }
             }
             {
                 uint8_t byte = bIninitiallyDisabled;
-                if (stream->UseStreamBuffer && stream->upStreamBuffer) {
-                    if (BSStorage_PrepareStreamBuffer(stream, 1))
+                if (stream.UseStreamBuffer && stream.upStreamBuffer) {
+                    if (BSStorage_PrepareStreamBuffer(&stream, 1))
                         return false;
-                    StreamBuffer* b = stream->upStreamBuffer;
+                    StreamBuffer* b = stream.upStreamBuffer;
                     *b->cursor = byte;
                     b->cursor += 1;
                 } else {
-                    if (stream->Write(1, &byte))
+                    if (stream.Write(1, &byte))
                         return false;
                 }
                 return true;
@@ -3363,7 +3363,7 @@ public:
 // src: RTTI (GameScript::anonymous namespace ForceAddRemoveRagdollFunctor)
 class ForceAddRemoveRagdollFunctor {
 public:
-    bool SaveImpl(BSStorage* request);
+    bool SaveImpl(BSStorage& request);
 
     void* vtable;
     void* field_08;
@@ -3375,20 +3375,20 @@ public:
 extern "C++" int BSStorage_PrepareStreamBuffer(BSStorage* request, int mode);
 bool GameScript_SaveObjectReferenceHandle(BSStorage* request, void* reference);
 
-bool ForceAddRemoveRagdollFunctor::SaveImpl(BSStorage* request)
+bool ForceAddRemoveRagdollFunctor::SaveImpl(BSStorage& request)
 {
-    if (GameScript_SaveObjectReferenceHandle(request, &field_10)) {
+    if (GameScript_SaveObjectReferenceHandle(&request, &field_10)) {
         bool flag = field_20 != 0;
-        if (request->UseStreamBuffer != 0 && request->upStreamBuffer != nullptr) {
-            if (BSStorage_PrepareStreamBuffer(request, 1) == 0) {
-                StreamBuffer* sink = request->upStreamBuffer;
+        if (request.UseStreamBuffer != 0 && request.upStreamBuffer != nullptr) {
+            if (BSStorage_PrepareStreamBuffer(&request, 1) == 0) {
+                StreamBuffer* sink = request.upStreamBuffer;
                 *sink->pHead = flag;
                 sink->pHead++;
                 return true;
             }
             return false;
         }
-        if (request->VirtualSlot5(1, &flag) == 0) {
+        if (request.VirtualSlot5(1, &flag) == 0) {
             return true;
         }
     }
@@ -3954,7 +3954,7 @@ struct ResetFunctor
     unsigned int hkObjectToReset;  // 10
     unsigned int hkTargetObject;   // 14
     SmartVMPointer pVM;            // 18
-    bool LoadImpl(const BSStorage* apStorage, unsigned int aScriptSaveVersion, bool* apDataValid);
+    bool LoadImpl(const BSStorage& apStorage, unsigned int aScriptSaveVersion, bool& apDataValid);
 };
 
 extern "C" GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;  // GameVM::pinstanceS, src: PDB 1.10.155
@@ -3962,10 +3962,10 @@ extern "C" GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;  // GameVM::pinstanceS
 // Reads one object reference handle from the save data.
 extern "C" bool GameScript_LoadObjectReferenceHandle(const BSStorage* apStorage, unsigned int* apHandle, bool* apDataValid);
 
-bool ResetFunctor::LoadImpl(const BSStorage* apStorage, unsigned int aScriptSaveVersion, bool* apDataValid)
+bool ResetFunctor::LoadImpl(const BSStorage& apStorage, unsigned int aScriptSaveVersion, bool& apDataValid)
 {
-    bool valid = GameScript_LoadObjectReferenceHandle(apStorage, &hkObjectToReset, apDataValid) &&
-                 GameScript_LoadObjectReferenceHandle(apStorage, &hkTargetObject, apDataValid);
+    bool valid = GameScript_LoadObjectReferenceHandle(&apStorage, &hkObjectToReset, &apDataValid) &&
+                 GameScript_LoadObjectReferenceHandle(&apStorage, &hkTargetObject, &apDataValid);
 
     GameVM* gameVM = BSTSingletonSDMBase_pinstanceS_GameVM;
     IVirtualMachine* pOldVM = pVM.pPtr;
@@ -4009,7 +4009,7 @@ public:
 // src: RTTI (GameScript::anonymous namespace ForceAddRemoveRagdollFunctor)
 class WaitFor3DFunctor {
 public:
-    bool GameScript_WaitFor3DFunctor_SaveImpl(BSStorage* request);
+    bool GameScript_WaitFor3DFunctor_SaveImpl(BSStorage& request);
 
     void* vtable;
     void* field_08;
@@ -4021,20 +4021,20 @@ public:
 extern "C++" int BSStorage_PrepareStreamBuffer(BSStorage* request, int mode);
 bool GameScript_SaveObjectReferenceHandle(BSStorage* request, void* reference);
 
-bool WaitFor3DFunctor::GameScript_WaitFor3DFunctor_SaveImpl(BSStorage* request)
+bool WaitFor3DFunctor::GameScript_WaitFor3DFunctor_SaveImpl(BSStorage& request)
 {
-    if (GameScript_SaveObjectReferenceHandle(request, &field_10)) {
+    if (GameScript_SaveObjectReferenceHandle(&request, &field_10)) {
         bool flag = bDone != 0;
-        if (request->UseStreamBuffer != 0 && request->upStreamBuffer != nullptr) {
-            if (BSStorage_PrepareStreamBuffer(request, 1) == 0) {
-                StreamBuffer* sink = request->upStreamBuffer;
+        if (request.UseStreamBuffer != 0 && request.upStreamBuffer != nullptr) {
+            if (BSStorage_PrepareStreamBuffer(&request, 1) == 0) {
+                StreamBuffer* sink = request.upStreamBuffer;
                 *sink->cursor = flag;
                 sink->cursor++;
                 return true;
             }
             return false;
         }
-        if (request->VirtualSlot5(1, &flag) == 0) {
+        if (request.VirtualSlot5(1, &flag) == 0) {
             return true;
         }
     }
@@ -4140,7 +4140,7 @@ public:
 // src: RTTI (GameScript::anonymous namespace ForceAddRemoveRagdollFunctor)
 class WaitForResourceRecalcFunctor {
 public:
-    bool GameScript_WaitForResourceRecalcFunctor_SaveImpl(BSStorage* request);
+    bool GameScript_WaitForResourceRecalcFunctor_SaveImpl(BSStorage& request);
 
     void* vtable;
     void* field_08;
@@ -4152,20 +4152,20 @@ public:
 extern "C++" int BSStorage_PrepareStreamBuffer(BSStorage* request, int mode);
 bool GameScript_SaveObjectReferenceHandle(BSStorage* request, void* reference);
 
-bool WaitForResourceRecalcFunctor::GameScript_WaitForResourceRecalcFunctor_SaveImpl(BSStorage* request)
+bool WaitForResourceRecalcFunctor::GameScript_WaitForResourceRecalcFunctor_SaveImpl(BSStorage& request)
 {
-    if (GameScript_SaveObjectReferenceHandle(request, &field_10)) {
+    if (GameScript_SaveObjectReferenceHandle(&request, &field_10)) {
         bool flag = Done != 0;
-        if (request->UseStreamBuffer != 0 && request->upStreamBuffer != nullptr) {
-            if (BSStorage_PrepareStreamBuffer(request, 1) == 0) {
-                StreamBuffer* sink = request->upStreamBuffer;
+        if (request.UseStreamBuffer != 0 && request.upStreamBuffer != nullptr) {
+            if (BSStorage_PrepareStreamBuffer(&request, 1) == 0) {
+                StreamBuffer* sink = request.upStreamBuffer;
                 *sink->cursor = flag;
                 sink->cursor++;
                 return true;
             }
             return false;
         }
-        if (request->VirtualSlot5(1, &flag) == 0) {
+        if (request.VirtualSlot5(1, &flag) == 0) {
             return true;
         }
     }
@@ -4278,7 +4278,7 @@ namespace GameScript
     public:
         virtual ~ClearDestructionFunctor();
 
-        bool LoadImpl(const BSStorage* storage, uint32_t version, void* loadInfo);
+        bool LoadImpl(const BSStorage& storage, uint32_t version, void* loadInfo);
 
         volatile long     refCount;      // 08
         uint32_t          stackID;       // 0C
@@ -4287,9 +4287,9 @@ namespace GameScript
     };
 
     // src: RTTI, virtual slot 6; reasoned name (DelayFunctor load: restores the target, then re-attaches the VM)
-    bool ClearDestructionFunctor::LoadImpl(const BSStorage* storage, uint32_t version, void* loadInfo)
+    bool ClearDestructionFunctor::LoadImpl(const BSStorage& storage, uint32_t version, void* loadInfo)
     {
-        bool result = GameScript_LoadObjectReferenceHandle(storage, &targetHandle, loadInfo);
+        bool result = GameScript_LoadObjectReferenceHandle(&storage, &targetHandle, loadInfo);
         vm = BSTSingletonSDMBase_pinstanceS_GameVM->GetVM();
         return result;
     }
@@ -11536,7 +11536,7 @@ inline bool WriteByte(BSStorage* stream, const uint8_t* value) {
 }
 
 struct SetMotionTypeFunctor {
-    bool GameScript_SetMotionTypeFunctor_SaveImpl(BSStorage* stream);
+    bool GameScript_SetMotionTypeFunctor_SaveImpl(BSStorage& stream);
 
     uint64_t unk00;
     uint64_t unk08;
@@ -11547,12 +11547,12 @@ struct SetMotionTypeFunctor {
 };
 
 // Saves the header, mode byte and enabled flag.
-bool SetMotionTypeFunctor::GameScript_SetMotionTypeFunctor_SaveImpl(BSStorage* stream) {
-    if (GameScript_SaveObjectReferenceHandle(stream, &header)) {
+bool SetMotionTypeFunctor::GameScript_SetMotionTypeFunctor_SaveImpl(BSStorage& stream) {
+    if (GameScript_SaveObjectReferenceHandle(&stream, &header)) {
         uint8_t value = mode;
-        if (WriteByte(stream, &value)) {
+        if (WriteByte(&stream, &value)) {
             value = enabled != 0;
-            if (WriteByte(stream, &value)) {
+            if (WriteByte(&stream, &value)) {
                 return true;
             }
         }
@@ -12670,11 +12670,12 @@ void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetVoiceType_Objec
 
 // @f4 0x141416330
 namespace ns_GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetWorldSpace_ObjectReference_GetWorldSpace {
+class TESObjectREFR;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void TESObjectREFR_GetWorldSpace(void*, void*, void*);
 
-void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetWorldSpace_ObjectReference_GetWorldSpace(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindTESObjectREFRToScript_mem_ObjectReference_GetWorldSpace_ObjectReference_GetWorldSpace(void* apArg1, void* apArg2, TESObjectREFR* apArg3)
 {
     TESObjectREFR_GetWorldSpace(apArg3, apArg2, apArg3);
 }

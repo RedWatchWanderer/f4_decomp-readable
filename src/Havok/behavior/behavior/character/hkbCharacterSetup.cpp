@@ -224,10 +224,10 @@ struct hkbCharacterSetup
 {
     char pad[88];
     hkbSymbolIdMap* m_characterPropertyIdMap;
-    void* hkbCharacterSetup_getCharacterPropertyIdMap();
+    const hkbSymbolIdMap* hkbCharacterSetup_getCharacterPropertyIdMap();
 };
 
-void* hkbCharacterSetup::hkbCharacterSetup_getCharacterPropertyIdMap()
+const hkbSymbolIdMap* hkbCharacterSetup::hkbCharacterSetup_getCharacterPropertyIdMap()
 {
     return m_characterPropertyIdMap;
 }

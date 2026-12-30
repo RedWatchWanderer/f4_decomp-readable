@@ -412,14 +412,14 @@ struct BGSObjectVisibilityManager {
 	char pad1[0x78 - 0x58 - sizeof(Table)];
 	void* ReferenceVisibilityMap_pTable;
 
-	void BGSObjectVisibilityManager_RemoveReference(TESObjectREFR* src);
+	void BGSObjectVisibilityManager_RemoveReference(TESObjectREFR& src);
 };
 
-void BGSObjectVisibilityManager::BGSObjectVisibilityManager_RemoveReference(TESObjectREFR* src)
+void BGSObjectVisibilityManager::BGSObjectVisibilityManager_RemoveReference(TESObjectREFR& src)
 {
-	if (src->data_pObjectReference->IsEnabled()) {
+	if (src.data_pObjectReference->IsEnabled()) {
 		uint32_t tmp1;
-		uint32_t* id = TESObjectREFR_GetHandle(src, &tmp1);
+		uint32_t* id = TESObjectREFR_GetHandle(&src, &tmp1);
 		uint32_t converted;
 		BSCRC32_GenerateCRC_2(&converted, *id, 0);
 		uint8_t tmp2;

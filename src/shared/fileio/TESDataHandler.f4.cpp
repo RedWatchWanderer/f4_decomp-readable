@@ -6724,6 +6724,7 @@ void BSLensFlareRenderData::ClearTextures() {
 
 // @f4 0x1401293d0
 namespace ns_InitJL_Init {
+class TESDataHandler;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer[];
 
@@ -6778,7 +6779,7 @@ struct UniqueInitJobList {
 
 extern "C" UniqueInitJobList InitJL_spInitJL;
 
-void InitJL_Init(void* owner) {
+void InitJL_Init(TESDataHandler* owner) {
     InitJL_spInitJL = new InitJobList(BSFixedString("TESInitJL"), owner);
 }
 }   // namespace ns_InitJL_Init

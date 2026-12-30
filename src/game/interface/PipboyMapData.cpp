@@ -1786,11 +1786,11 @@ static PipboyObject* NewPrimitive(PipboyObject* parent, void* vtbl)
 	return value;
 }
 
-PipboyObject* PipboyMapData_CreateCustomMarker(PipboyObject* parent)
+PipboyObject* PipboyMapData_CreateCustomMarker(PipboyObject& parent)
 {
 	void* memory = HeapAllocate(0x98);
-	PipboyObject* object = memory ? PipboyObject_ctor(memory, parent) : 0;
-	PipboyObject_AddMember(parent, &PipboyMapData_CustomMarkerKeySC, object);
+	PipboyObject* object = memory ? PipboyObject_ctor(memory, &parent) : 0;
+	PipboyObject_AddMember(&parent, &PipboyMapData_CustomMarkerKeySC, object);
 	PipboyObject_AddMember(object, &PipboyMapData_MarkerPositionXKeySC, NewPrimitive<float>(object, &PipboyPrimitiveValue_float_vftable));
 	PipboyObject_AddMember(object, &PipboyMapData_MarkerPositionYKeySC, NewPrimitive<float>(object, &PipboyPrimitiveValue_float_vftable));
 	PipboyObject_AddMember(object, &PipboyMapData_MarkerHeightStateKeySC, NewPrimitive<uint8_t>(object, &PipboyPrimitiveValue_unsigned_char_vftable));
@@ -1858,11 +1858,11 @@ static PipboyObject* NewPrimitive(PipboyObject* parent, void* vtbl)
 	return value;
 }
 
-PipboyObject* PipboyMapData_CreatePowerArmorMarker(PipboyObject* parent)
+PipboyObject* PipboyMapData_CreatePowerArmorMarker(PipboyObject& parent)
 {
 	void* memory = HeapAllocate(0x98);
-	PipboyObject* object = memory ? PipboyObject_ctor(memory, parent) : 0;
-	PipboyObject_AddMember(parent, &PipboyMapData_PowerArmorMarkerKeySC, object);
+	PipboyObject* object = memory ? PipboyObject_ctor(memory, &parent) : 0;
+	PipboyObject_AddMember(&parent, &PipboyMapData_PowerArmorMarkerKeySC, object);
 	PipboyObject_AddMember(object, &PipboyMapData_MarkerPositionXKeySC, NewPrimitive<float>(object, &PipboyPrimitiveValue_float_vftable));
 	PipboyObject_AddMember(object, &PipboyMapData_MarkerPositionYKeySC, NewPrimitive<float>(object, &PipboyPrimitiveValue_float_vftable));
 	PipboyObject_AddMember(object, &PipboyMapData_MarkerHeightStateKeySC, NewPrimitive<uint8_t>(object, &PipboyPrimitiveValue_unsigned_char_vftable));
@@ -2016,11 +2016,11 @@ static PipboyObject* NewPrimitive(PipboyObject* parent, void* vtbl)
 	return value;
 }
 
-PipboyObject* PipboyMapData_CreateMapExtents(PipboyObject* parent)
+PipboyObject* PipboyMapData_CreateMapExtents(PipboyObject& parent)
 {
 	void* memory = HeapAllocate(0x98);
-	PipboyObject* object = memory ? PipboyObject_ctor(memory, parent) : 0;
-	PipboyObject_AddMember(parent, &PipboyMapData_MapExtentsKeySC, object);
+	PipboyObject* object = memory ? PipboyObject_ctor(memory, &parent) : 0;
+	PipboyObject_AddMember(&parent, &PipboyMapData_MapExtentsKeySC, object);
 	PipboyObject_AddMember(object, &PipboyMapData_MapExtentsNorthWestXKeySC, NewPrimitive<float>(object, &PipboyPrimitiveValue_float_vftable));
 	PipboyObject_AddMember(object, &PipboyMapData_MapExtentsNorthWestYKeySC, NewPrimitive<float>(object, &PipboyPrimitiveValue_float_vftable));
 	PipboyObject_AddMember(object, &PipboyMapData_MapExtentsNorthEastXKeySC, NewPrimitive<float>(object, &PipboyPrimitiveValue_float_vftable));

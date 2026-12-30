@@ -4961,6 +4961,7 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BSTTuple_uchar(HashTable* table, Ha
 
 // @f4 0x140872a80
 namespace ns_CombatBehaviorAccessors_GetNode {
+class CombatBehaviorTreeNode;
 struct ThreadState {
     char pad000[0x138];
     void* current;  // 138
@@ -6093,6 +6094,7 @@ void* CombatPathT_GetPathingRequest_CombatPath_CombatPathRequestGeneric_CombatPa
 
 // @f4 0x1408756a0
 namespace ns_GetPtr_CombatPathingRequest {
+class CombatPathingRequest;
 // src: reasoned name. An object with a void* field at +0x0.
 struct FieldHolder_ptr_0 {
     void* field;  // 0

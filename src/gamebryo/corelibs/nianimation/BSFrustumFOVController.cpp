@@ -234,6 +234,7 @@ void BSFrustumFOVController::Update(NiUpdateData& UpdateData)
 
 // @f4 0x141c4aa70
 namespace ns_BSFrustumFOVController_InterpTargetIsCorrectType {
+class BSFrustumFOVController;
 // addr: 0x141c4aa70
 // src: reasoned from disassembly - RTTI base-class chain membership test
 
@@ -250,7 +251,7 @@ struct NiObjectNET {
 
 extern Rtti NiCamera_ms_RTTI;
 
-bool BSFrustumFOVController_InterpTargetIsCorrectType(void* self, NiObjectNET* obj)
+bool BSFrustumFOVController_InterpTargetIsCorrectType(const BSFrustumFOVController* self, NiObjectNET* obj)
 {
     if (!obj)
         return false;

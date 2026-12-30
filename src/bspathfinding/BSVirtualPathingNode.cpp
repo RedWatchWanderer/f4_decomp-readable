@@ -83,6 +83,7 @@ extern "C" void* BSVirtualPathingNode_ctor_BSPathingLocation(void* self)
 
 // @f4 0x1424fb5c0
 namespace ns_BSVirtualPathingNode_ctor_BSNavmeshInfo {
+class BSNavmeshInfo;
 extern "C" void BSPathingLocation_ctor(void* self);
 extern "C" void BSPathingLocation_SetNavMeshInfo(void* self, void* src);
 
@@ -222,7 +223,7 @@ inline void* AllocateDoorMessage()
 }
 
 BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathingNode* request, Door* target,
-                           const NiPoint3* position, const DoorHandle* handle)
+                           const NiPoint3& position, const DoorHandle* handle)
 {
     BSPathingLocation_ctor(request);
     void* storage = AllocateDoorMessage();
@@ -237,7 +238,7 @@ BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathing
         mode = 7;
         BSPathingLocation_SetNavMeshInfo(request, target);
     }
-    request->Location.CopyFrom(*position);
+    request->Location.CopyFrom(position);
     request->Location_uiClientData = mode;
     return request;
 }
@@ -245,6 +246,7 @@ BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathing
 
 // @f4 0x1424fb780
 namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo {
+class BSNavmeshInfo;
 // A position in the world.  src: reasoned name
 struct NiPoint3 {
     int32_t x;  // +0x00
@@ -266,7 +268,7 @@ extern "C" void BSPathingLocation_ctor(BSVirtualPathingNode* self);
 extern "C" void BSPathingLocation_SetNavMeshInfo(BSVirtualPathingNode* self, void* target);
 
 // Builds an entry from a position and an optional link.  src: reasoned name
-BSVirtualPathingNode* BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(BSVirtualPathingNode* self, const NiPoint3* position, void* target)
+BSVirtualPathingNode* BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(BSVirtualPathingNode* self, const NiPoint3& position, void* target)
 {
     BSPathingLocation_ctor(self);
 
@@ -278,9 +280,9 @@ BSVirtualPathingNode* BSVirtualPathingNode_ctor_NiPoint3_BSNavmeshInfo(BSVirtual
         BSPathingLocation_SetNavMeshInfo(self, target);
     }
 
-    self->Location.x = position->x;
-    self->Location.y = position->y;
-    self->Location.z = position->z;
+    self->Location.x = position.x;
+    self->Location.y = position.y;
+    self->Location.z = position.z;
     self->state = state;
 
     return self;

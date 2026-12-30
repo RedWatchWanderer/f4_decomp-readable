@@ -80,6 +80,7 @@ float CombatAIFormulas_CalcDiveBombChance(void* object)
 
 // @f4 0x14123d3b0
 namespace ns_CombatAIFormulas_CalcHoverChance {
+class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatHoverChanceMin_uValue_str;
@@ -87,7 +88,7 @@ extern float fCombatHoverChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xC0 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatHoverChanceMin_uValue_str and fCombatHoverChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcHoverChance(void* object)
+float CombatAIFormulas_CalcHoverChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xC0), fCombatHoverChanceMin_uValue_str, fCombatHoverChanceMax_uValue_str);
 }
@@ -159,6 +160,7 @@ extern "C" float CombatAIFormulas_CalcGroundAttackTime()
 
 // @f4 0x14123d4d0
 namespace ns_CombatAIFormulas_CalcPerchAttackChance {
+class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatPerchAttackChanceMin_uValue_str;
@@ -166,7 +168,7 @@ extern float fCombatPerchAttackChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xD4 of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatPerchAttackChanceMin_uValue_str and fCombatPerchAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcPerchAttackChance(void* object)
+float CombatAIFormulas_CalcPerchAttackChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xD4), fCombatPerchAttackChanceMin_uValue_str, fCombatPerchAttackChanceMax_uValue_str);
 }
@@ -197,6 +199,7 @@ float CombatAIFormulas_CalcPerchAttackTime()
 
 // @f4 0x14123d540
 namespace ns_CombatAIFormulas_CalcFlyingAttackChance {
+class Actor;
 char* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_Interpolate(float value, float low, float high);
 extern float fCombatFlyingAttackChanceMin_uValue_str;
@@ -204,7 +207,7 @@ extern float fCombatFlyingAttackChanceMax_uValue_str;
 
 // src: reasoned name (passes the float at offset 0xDC of the object Actor_GetCombatStyle returns, with the two global limits
 // fCombatFlyingAttackChanceMin_uValue_str and fCombatFlyingAttackChanceMax_uValue_str, on to CombatAIFormulas_Interpolate).
-float CombatAIFormulas_CalcFlyingAttackChance(void* object)
+float CombatAIFormulas_CalcFlyingAttackChance(Actor* object)
 {
     return CombatAIFormulas_Interpolate(*reinterpret_cast<float*>(Actor_GetCombatStyle(object) + 0xDC), fCombatFlyingAttackChanceMin_uValue_str, fCombatFlyingAttackChanceMax_uValue_str);
 }

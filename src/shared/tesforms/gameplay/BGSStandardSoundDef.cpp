@@ -250,7 +250,7 @@ struct BGSStandardSoundDef
     BGSSoundOutput* pOutputModel;
 };
 
-float BGSStandardSoundDef_DoGetMaxAudibleDistance(BGSStandardSoundDef* outer)
+float BGSStandardSoundDef_DoGetMaxAudibleDistance(const BGSStandardSoundDef* outer)
 {
     BGSSoundOutput* inner = outer->pOutputModel;
     float result = real_7f7fffff;
@@ -978,10 +978,10 @@ class BGSSoundCategory;
 struct BGSSoundDescriptor {
     uint64_t unk00;
     BGSSoundCategory* pCategory;
-    void* QCategory();
+    const BGSSoundCategory* QCategory();
 };
 
-void* BGSSoundDescriptor::QCategory() {
+const BGSSoundCategory* BGSSoundDescriptor::QCategory() {
     return pCategory;
 }
 }   // namespace ns_BGSSoundDescriptor_QCategory
@@ -1016,10 +1016,10 @@ struct BGSStandardSoundDef {
     uint64_t unk38;
     uint64_t pConditions;
     BGSSoundOutput* pOutputModel;
-    void* QOutputModel();
+    const BGSSoundOutput* QOutputModel();
 };
 
-void* BGSStandardSoundDef::QOutputModel() {
+const BGSSoundOutput* BGSStandardSoundDef::QOutputModel() {
     return pOutputModel;
 }
 }   // namespace ns_BGSStandardSoundDef_QOutputModel

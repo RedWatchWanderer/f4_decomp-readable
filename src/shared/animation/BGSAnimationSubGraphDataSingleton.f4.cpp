@@ -781,7 +781,7 @@ struct BGSAnimationSubGraphDataSingleton {
     uint32_t RaceSubGraphDataA_iSize;
     uint32_t unk4c;
     uint64_t DataLock;
-    bool GetMatchedSubGraphData(uint32_t key, void* areRole, void* arRefr, void* arTargetA, uint8_t flag, uint64_t value1, uint64_t value2, uint64_t value3);
+    bool GetMatchedSubGraphData(uint32_t key, void* areRole, void* arRefr, void* arTargetA, bool flag, uint64_t value1, uint64_t value2, uint64_t value3);
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -821,7 +821,7 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool BGSAnimationSubGraphDataSingleton::GetMatchedSubGraphData(uint32_t key, void* areRole, void* arRefr, void* arTargetA, uint8_t flag, uint64_t value1, uint64_t value2, uint64_t value3)
+bool BGSAnimationSubGraphDataSingleton::GetMatchedSubGraphData(uint32_t key, void* areRole, void* arRefr, void* arTargetA, bool flag, uint64_t value1, uint64_t value2, uint64_t value3)
 {
     bool result = false;
     ReadGuard guard(&DataLock);

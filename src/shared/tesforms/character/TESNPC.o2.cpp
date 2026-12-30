@@ -2269,6 +2269,7 @@ TESNPC* TESNPC::GetData() { return (TESNPC*)((char*)this + 0x238); }
 
 // @f4 0x1405cfdd0
 namespace ns_TESRace_GetDefaultVoiceType {
+class BGSVoiceType;
 struct TESRace
 {
     void* TESRace_GetDefaultVoiceType(int32_t index) const;
@@ -2312,10 +2313,10 @@ class TESObjectARMO;
 struct TESNPC {
     char m_pad_0x0[0x2a0];
     TESObjectARMO* pFarSkin;
-    void* GetFarSkin();
+    TESObjectARMO* GetFarSkin();
 };
 
-void* TESNPC::GetFarSkin() { return pFarSkin; }
+TESObjectARMO* TESNPC::GetFarSkin() { return pFarSkin; }
 }   // namespace ns_TESNPC_GetFarSkin
 
 // @f4 0x1405cfe00
@@ -2824,10 +2825,10 @@ struct NiAVObject {
     uint64_t m_spControllers;
     uint64_t pExtra;
     NiNode* m_pkParent;
-    void* GetParent();
+    const NiNode* GetParent();
 };
 
-void* NiAVObject::GetParent() {
+const NiNode* NiAVObject::GetParent() {
     return m_pkParent;
 }
 }   // namespace ns_NiAVObject_GetParent_TESNPC
@@ -5635,10 +5636,10 @@ class TESRace;
 struct PlayerCharacter {
     char m_pad_0x0[0xd10];
     void* pCharGenRace;
-    void SetCharGenRace(void* v);
+    void SetCharGenRace(TESRace* v);
 };
 
-void PlayerCharacter::SetCharGenRace(void* v) { pCharGenRace = v; }
+void PlayerCharacter::SetCharGenRace(TESRace* v) { pCharGenRace = v; }
 }   // namespace ns_PlayerCharacter_SetCharGenRace
 
 // @f4 0x1405d3580
@@ -5662,10 +5663,10 @@ class TESFaction;
 struct TESNPC {
     char m_pad_0x0[0x2c8];
     void* pCrimeFaction;
-    void SetCrimeFaction(void* v);
+    void SetCrimeFaction(TESFaction* v);
 };
 
-void TESNPC::SetCrimeFaction(void* v) { pCrimeFaction = v; }
+void TESNPC::SetCrimeFaction(TESFaction* v) { pCrimeFaction = v; }
 }   // namespace ns_TESNPC_SetCrimeFaction
 
 // @f4 0x1405d35a0
@@ -5673,10 +5674,10 @@ namespace ns_TESNPC_SetFaceNPC {
 struct TESNPC {
     char m_pad_0x0[0x270];
     void* pFaceNPC;
-    void SetFaceNPC(void* v);
+    void SetFaceNPC(TESNPC* v);
 };
 
-void TESNPC::SetFaceNPC(void* v) { pFaceNPC = v; }
+void TESNPC::SetFaceNPC(TESNPC* v) { pFaceNPC = v; }
 }   // namespace ns_TESNPC_SetFaceNPC
 
 // @f4 0x1405d35b0
@@ -5755,7 +5756,7 @@ struct TESNPC {
     void* pVoiceType;
 };
 
-void TESNPC_SetObjectVoiceType(TESNPC* self, void* v) { self->pVoiceType = v; }
+void TESNPC_SetObjectVoiceType(TESNPC* self, BGSVoiceType* v) { self->pVoiceType = v; }
 }   // namespace ns_TESNPC_SetObjectVoiceType
 
 // @f4 0x1405d3650
@@ -5859,11 +5860,11 @@ namespace ns_BSGeometrySegmentData_SetSegToZeroMap {
 struct BSGeometrySegmentData {
     uint8_t unknown0[56];
     int uiSegToZeroMap;
-    void SetSegToZeroMap(int value);
+    void SetSegToZeroMap(unsigned int value);
 };
 
 // Stores the incoming value into the object's field.
-void BSGeometrySegmentData::SetSegToZeroMap(int value) { uiSegToZeroMap = value; }
+void BSGeometrySegmentData::SetSegToZeroMap(unsigned int value) { uiSegToZeroMap = value; }
 }   // namespace ns_BSGeometrySegmentData_SetSegToZeroMap
 
 // @f4 0x1405d3700

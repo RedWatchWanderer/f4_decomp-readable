@@ -2390,6 +2390,7 @@ void PipboyInventoryData_UpdateMergeableData(uint8_t* self, uint8_t* apStack, ui
 
 // @f4 0x140c0f460
 namespace ns_PipboyInventoryData_AddItemCardInfoEntry_float {
+class PipboyInventoryData;
 struct Object;
 
 struct Object
@@ -2413,7 +2414,7 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedStringCS_ctor_2(void*, void*, float, void*);
 void* BSFixedStringCS_dtor(void*);
 
-void* PipboyInventoryData_AddItemCardInfoEntry_float(void* apThis, void* apString, float aValue, void* arItemCardSection)
+void* PipboyInventoryData_AddItemCardInfoEntry_float(PipboyInventoryData* apThis, void* apString, float aValue, void* arItemCardSection)
 {
     unsigned char tmp[16];
     void* result = BSFixedStringCS_ctor_2(tmp, apString, aValue, arItemCardSection);
@@ -2461,6 +2462,7 @@ void* PipboyInventoryData_AddItemCardInfoEntry_float(void* apThis, void* apStrin
 
 // @f4 0x140c0f590
 namespace ns_PipboyInventoryData_AddItemCardInfoEntry {
+class PipboyInventoryData;
 // src: reasoned - builds an unsigned primitive value node for a pipboy page.
 
 struct Primitive
@@ -2484,7 +2486,7 @@ extern "C" char PipboyInventoryData_ValueKeySC[];
 extern "C" char PipboyInventoryData_ValueTypeKeySC[];
 extern "C" char PipboyPrimitiveValue_unsigned_int_vftable[];
 
-void* PipboyInventoryData_AddItemCardInfoEntry(void* self, const void* a, const void* b, void* owner)
+void* PipboyInventoryData_AddItemCardInfoEntry(PipboyInventoryData* self, const void* a, const void* b, void* owner)
 {
     __int64 slotA[1];
     void* element = BSFixedStringCS_ctor_2(slotA, a);
@@ -10701,6 +10703,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_ENUM_FORM_ID_Hash(void* self, const ui
 
 // @f4 0x140c1a7e0
 namespace ns_ItemEntrySorter_HealthSorter {
+class BGSInventoryItem;
 extern "C" void* BGSInventoryItem_GetInstanceData(void* self, uint32_t a);
 
 struct Cls {

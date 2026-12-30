@@ -1809,7 +1809,7 @@ public:
     ExtraRank() {}
 };
 
-ExtraRank* ExtraRank_ctor(ExtraRank* self, uint32_t a)
+ExtraRank* ExtraRank_ctor(ExtraRank* self, int a)
 {
     self->type = 0x23;
     self->unk18 = a;
@@ -1845,7 +1845,7 @@ public:
     ExtraCount() {}
 };
 
-ExtraCount* ExtraCount_ctor(ExtraCount* self, uint16_t a)
+ExtraCount* ExtraCount_ctor(ExtraCount* self, short a)
 {
     self->type = 0x24;
     self->unk18 = a;
@@ -1923,7 +1923,7 @@ public:
     ExtraGhost() {}
 };
 
-ExtraGhost* ExtraGhost_ctor_bool(ExtraGhost* self, uint8_t a)
+ExtraGhost* ExtraGhost_ctor_bool(ExtraGhost* self, bool a)
 {
     self->type = 0x1f;
     self->unk18 = a;
@@ -2111,7 +2111,7 @@ struct TaggedB {
 };
 
 // Reports whether the two tags differ.  src: reasoned name
-bool ExtraSoul_CompareImpl(ExtraSoul* pLeft, TaggedB* pRight)
+bool ExtraSoul_CompareImpl(const ExtraSoul* pLeft, TaggedB* pRight)
 {
     return pRight->m_ucTag != pLeft->m_ucTag;
 }
@@ -3306,14 +3306,14 @@ public:
 
 struct NiPoint3 { uint32_t a, b, c; };
 
-ExtraDistantData* ExtraDistantData_ctor_NiPoint3(ExtraDistantData* self, NiPoint3* arg) {
+ExtraDistantData* ExtraDistantData_ctor_NiPoint3(ExtraDistantData* self, const NiPoint3& arg) {
     self->type12 = 0x13;
     self->unk08 = 0;
     self->unk10 = 0;
     self->ExtraDistantData::ExtraDistantData();
-    self->unk18 = arg->a;
-    self->unk1c = arg->b;
-    self->unk20 = arg->c;
+    self->unk18 = arg.a;
+    self->unk1c = arg.b;
+    self->unk20 = arg.c;
     return self;
 }
 }   // namespace ns_ExtraDistantData_ctor_NiPoint3
@@ -4048,10 +4048,11 @@ void ExtraLinkedRef::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
 
 // @f4 0x1400ba410
 namespace ns_ExtraLinkedRef_IsTransientLinkedRefKeyword {
+class BGSKeyword;
 extern void* WorkshopStackedItemParentObject_pForm;
 extern void* WorkshopAcousticSpaceKeyword_DO_pForm;
 
-bool ExtraLinkedRef_IsTransientLinkedRefKeyword(void* p) {
+bool ExtraLinkedRef_IsTransientLinkedRefKeyword(const BGSKeyword* p) {
     void* a = WorkshopStackedItemParentObject_pForm;
     void* b = WorkshopAcousticSpaceKeyword_DO_pForm;
     if ((a && p == a) || (b && p == b))
@@ -4684,6 +4685,7 @@ void ExtraReflectedRefs::ExtraReflectedRefs_RemoveReference(ObjectReference* ref
 
 // @f4 0x1400bb200
 namespace ns_ExtraReflectedRefs_AddReference {
+class TESObjectREFR;
 extern __declspec(thread) int etMemContextS;
 
 int* TESObjectREFR_GetHandle(void* key, void* out) throw();
@@ -4701,10 +4703,10 @@ struct ExtraReflectedRefs {
     uint32_t RefList_iAllocSize;
     uint32_t pad24;
     uint32_t RefList_iSize;
-    void AddReference(void* b);
+    void AddReference(TESObjectREFR* b);
 };
 
-void ExtraReflectedRefs::AddReference(void* b)
+void ExtraReflectedRefs::AddReference(TESObjectREFR* b)
 {
     ContextGuard guard(0x5e);
     if (b) {
@@ -5306,6 +5308,7 @@ void ExtraLitWaterRefs::RemoveReference(uint64_t key)
 
 // @f4 0x1400bc1a0
 namespace ns_ExtraLitWaterRefs_AddReference {
+class TESObjectREFR;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -5339,7 +5342,7 @@ struct ExtraLitWaterRefs
     ListNode RefList;    // 0x18
 };
 
-void ExtraLitWaterRefs_AddReference(ExtraLitWaterRefs* self, void* item)
+void ExtraLitWaterRefs_AddReference(ExtraLitWaterRefs* self, TESObjectREFR* item)
 {
     ScopedMemoryContext scope(0x5e);
     ListNode* head = &self->RefList;
@@ -5578,10 +5581,10 @@ struct ExtraPoison {
     uint64_t unk10;
     uint64_t unk18;
     AlchemyItem* pPoison;
-    void* QPoison();
+    AlchemyItem* QPoison();
 };
 
-void* ExtraPoison::QPoison() {
+AlchemyItem* ExtraPoison::QPoison() {
     return pPoison;
 }
 }   // namespace ns_ExtraPoison_QPoison
@@ -6591,7 +6594,7 @@ public:
     ExtraHasNoRumors() {}
 };
 
-ExtraHasNoRumors* ExtraHasNoRumors_ctor(ExtraHasNoRumors* self, uint8_t a)
+ExtraHasNoRumors* ExtraHasNoRumors_ctor(ExtraHasNoRumors* self, bool a)
 {
     self->type = 0x4d;
     self->unk18 = a;
@@ -6697,18 +6700,19 @@ void SaveFloatAndField(const void* object, SaveBuffer* buffer)
 
 // @f4 0x1400bd210
 namespace ns_ExtraCreatureAwakeSound_LoadGame {
+class BGSLoadFormBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(void* stream, void* data, uint32_t size, uint32_t alignment);
 
 struct ExtraCreatureAwakeSound
 {
-    void ExtraCreatureAwakeSound_LoadGame(void* stream);
+    void ExtraCreatureAwakeSound_LoadGame(BGSLoadFormBuffer* stream);
 
     char pad0[0x24];
     uint32_t Data_fVolume;     // 0x24
     uint32_t Data_eState;    // 0x28
 };
 
-void ExtraCreatureAwakeSound::ExtraCreatureAwakeSound_LoadGame(void* stream)
+void ExtraCreatureAwakeSound::ExtraCreatureAwakeSound_LoadGame(BGSLoadFormBuffer* stream)
 {
     BGSLoadGameBuffer_LoadDataEndian(stream, &Data_fVolume, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(stream, &Data_eState, 4, 4);
@@ -6883,7 +6887,7 @@ public:
     ExtraCanTalkToPlayer() {}
 };
 
-ExtraCanTalkToPlayer* ExtraCanTalkToPlayer_ctor_bool(ExtraCanTalkToPlayer* self, uint8_t a)
+ExtraCanTalkToPlayer* ExtraCanTalkToPlayer_ctor_bool(ExtraCanTalkToPlayer* self, bool a)
 {
     self->type = 0x54;
     self->unk18 = a;
@@ -6991,6 +6995,8 @@ ExtraFactionChanges* ExtraFactionChanges_ctor_ExtraDataObjects_2(ExtraFactionCha
 
 // @f4 0x1400bd4f0
 namespace ns_ExtraFactionChanges_ExpelFromFaction {
+class ExtraFactionChanges;
+class TESFaction;
 extern __declspec(thread) unsigned int etMemContextS;
 void ExtraFactionChanges_AddToFaction(void* heap, void* block, unsigned int flags) throw();
 struct ContextScope {
@@ -6998,7 +7004,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = saved; }
     unsigned int saved;
 };
-void ExtraFactionChanges_ExpelFromFaction(void* heap, void* block)
+void ExtraFactionChanges_ExpelFromFaction(ExtraFactionChanges* heap, TESFaction* block)
 {
     ContextScope scope(0x5e);
     if (block)
@@ -7008,6 +7014,7 @@ void ExtraFactionChanges_ExpelFromFaction(void* heap, void* block)
 
 // @f4 0x1400bd5e0
 namespace ns_ExtraFactionChanges_SetFactionRank {
+class TESFaction;
 struct Entry
 {
     const void* key;
@@ -7023,10 +7030,10 @@ struct ExtraFactionChanges
     uint32_t allocatorFlags;
     uint32_t FactionChangesA_iSize;
 
-    bool ExtraFactionChanges_SetFactionRank(const void* key, bool enabled);
+    bool ExtraFactionChanges_SetFactionRank(TESFaction* key, bool enabled);
 };
 
-bool ExtraFactionChanges::ExtraFactionChanges_SetFactionRank(const void* key, bool enabled)
+bool ExtraFactionChanges::ExtraFactionChanges_SetFactionRank(TESFaction* key, bool enabled)
 {
     uint32_t size = FactionChangesA_iSize;
     Entry* end = 0;
@@ -7141,6 +7148,7 @@ bool ExtraFactionChanges::GetIsExpelled(const TESFaction* apFaction) const
 
 // @f4 0x1400bd6e0
 namespace ns_ExtraFactionChanges_GetFactionRank {
+class TESFaction;
 struct Element {
     void* key;          // +0x00
     int8_t value;       // +0x08
@@ -7155,11 +7163,11 @@ struct ExtraFactionChanges {
 
     Element* begin() const { return FactionChangesA_iSize ? FactionChangesA_pBuffer : nullptr; }
     Element* end() const { return FactionChangesA_iSize ? FactionChangesA_pBuffer + FactionChangesA_iSize : nullptr; }
-    bool GetFactionRank(const void* key, int* out) const;
+    bool GetFactionRank(const TESFaction* key, int* out) const;
 };
 
 // Looks up `key` and stores the element's value, or -1 when there is no such element.
-bool ExtraFactionChanges::GetFactionRank(const void* key, int* out) const {
+bool ExtraFactionChanges::GetFactionRank(const TESFaction* key, int* out) const {
     *out = -1;
     Element* end = nullptr;
     Element* it = nullptr;
@@ -7870,7 +7878,7 @@ struct ExtraOcclusionPlaneRefData {
     const uint32_t* values;
 };
 
-bool ExtraOcclusionPlaneRefData_CompareImpl(ExtraOcclusionPlaneRefData* self, const ExtraOcclusionPlaneRefData* other)
+bool ExtraOcclusionPlaneRefData_CompareImpl(const ExtraOcclusionPlaneRefData* self, const ExtraOcclusionPlaneRefData* other)
 {
     if (!self->values && !other->values)
         return false;
@@ -8250,9 +8258,9 @@ void GuardInfo::SaveGame(BGSSaveFormBuffer* buffer) const
 
 // @f4 0x1400be580
 namespace ns_ExtraGuardedRefData_FindGuardByFormIDFunc {
-bool ExtraGuardedRefData_FindGuardByFormIDFunc(const unsigned int* left, const unsigned int* right)
+bool ExtraGuardedRefData_FindGuardByFormIDFunc(const unsigned int* left, const unsigned int& right)
 {
-    return *left == *right;
+    return *left == right;
 }
 }   // namespace ns_ExtraGuardedRefData_FindGuardByFormIDFunc
 
@@ -8569,10 +8577,10 @@ struct ExtraSayToTopicInfo {
     uint64_t pNext;
     uint64_t unk10;
     void* pTopic;
-    void SetTopic(void* value);
+    void SetTopic(TESTopic* value);
 };
 
-void ExtraSayToTopicInfo::SetTopic(void* value) {
+void ExtraSayToTopicInfo::SetTopic(TESTopic* value) {
     pTopic = value;
 }
 }   // namespace ns_ExtraSayToTopicInfo_SetTopic
@@ -8606,7 +8614,8 @@ ExtraIgnoredBySandbox* ExtraIgnoredBySandbox_ctor(ExtraIgnoredBySandbox* self)
 
 // @f4 0x1400beac0
 namespace ns_ExtraFollowerSwimBreadcrumb_ctor {
-void* ExtraFollowerSwimBreadcrumb_ctor(void* owner)
+struct ExtraFollowerSwimBreadcrumb;
+void* ExtraFollowerSwimBreadcrumb_ctor(ExtraFollowerSwimBreadcrumb* owner)
 {
     return owner;
 }
@@ -8857,10 +8866,10 @@ struct ExtraFollowerSwimBreadcrumbs {
     uint64_t unk20;
     uint64_t unk28;
     ExtraFollowerSwimBreadcrumb* CrumbList_m_item;
-    void* GetFirstCrumb();
+    const ExtraFollowerSwimBreadcrumb* GetFirstCrumb();
 };
 
-void* ExtraFollowerSwimBreadcrumbs::GetFirstCrumb() {
+const ExtraFollowerSwimBreadcrumb* ExtraFollowerSwimBreadcrumbs::GetFirstCrumb() {
     return CrumbList_m_item;
 }
 }   // namespace ns_ExtraFollowerSwimBreadcrumbs_GetFirstCrumb
@@ -9008,6 +9017,7 @@ void ExtraAliasInstanceArray_dtor(ExtraAliasInstanceArray* apThis)
 
 // @f4 0x1400bf2a0
 namespace ns_ExtraAliasInstanceArray_RemoveAlias {
+class BGSRefAlias;
 extern __declspec(thread) uint32_t etMemContextS;
 
 
@@ -9883,16 +9893,17 @@ struct BGSRefAliasInstanceData {
     TESQuest* pQuest;
 };
 
-int ExtraAliasInstanceArray_PrioritySortFunc(BGSRefAliasInstanceData* a, BGSRefAliasInstanceData* b)
+int ExtraAliasInstanceArray_PrioritySortFunc(const BGSRefAliasInstanceData& a, const BGSRefAliasInstanceData& b)
 {
-    uint8_t x = a->pQuest->data_ucPriority;
-    uint8_t y = b->pQuest->data_ucPriority;
+    uint8_t x = a.pQuest->data_ucPriority;
+    uint8_t y = b.pQuest->data_ucPriority;
     return y > x ? 1 : (y < x ? -1 : 0);
 }
 }   // namespace ns_ExtraAliasInstanceArray_PrioritySortFunc
 
 // @f4 0x1400c0590
 namespace ns_ExtraPromotedRef_AddOwner {
+class TESForm;
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 extern BSSpinLock ExtraPromotedRef_Lock;                  // guards the shared table
 
@@ -10045,6 +10056,7 @@ bool ExtraModRank_CompareImpl(char* apA, char* apB)
 
 // @f4 0x1400c0920
 namespace ns_ExtraTextDisplayData_ParseDisplayName {
+class TESQuest;
 // Stand-in for the polymorphic source object reached through the second argument.
 struct SourceFunctor {
     virtual void step0();
@@ -10081,7 +10093,7 @@ void BGSQuestInstanceText_ParseString(void* self, void* data, int flags);
 extern int MemoryManager_Instance_uiinitFence;
 extern int MemoryManager_Instance_cbuffer;
 
-void ExtraTextDisplayData_ParseDisplayName(void* self, BGSMessage* source, const char* name, void* data, int flags)
+void ExtraTextDisplayData_ParseDisplayName(void* self, BGSMessage* source, const char* name, void* data, unsigned int flags)
 {
     const char* text = source->functor.GetText();
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self, text, 0);
@@ -10941,6 +10953,7 @@ void ExtraAttachedArrows3D::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x1400c1a00
 namespace ns_ExtraAttachedArrows3D_LoadGame {
+class BGSLoadFormBuffer;
 // One 0x18-byte serialized element.  src: reasoned name
 struct DataItem {
     char data[0x18];
@@ -10953,7 +10966,7 @@ struct ExtraAttachedArrows3D {
     char pad20[0x10];
     uint16_t usNextStorage;     // +0x30
     uint16_t usOldestStorage;     // +0x32
-    void LoadGame(void* reader);
+    void LoadGame(BGSLoadFormBuffer* reader);
 };
 
 extern "C" int32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* reader);
@@ -10963,7 +10976,7 @@ extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* reader, void* destination
 
 // Reads the element array and the two trailing words from the stream.
 // src: reasoned name
-void ExtraAttachedArrows3D::LoadGame(void* reader)
+void ExtraAttachedArrows3D::LoadGame(BGSLoadFormBuffer* reader)
 {
     uint32_t count = (uint32_t)BGSLoadGameBuffer_LoadVariableSizedValue(reader);
     BSTArray_ExtraAttachedArrows3D_DataItem_BSTArrayHeapAllocator_SetSize(&DataArray_pBuffer, count);
@@ -10984,6 +10997,7 @@ void ExtraAttachedArrows3D::LoadGame(void* reader)
 
 // @f4 0x1400c1ab0
 namespace ns_ExtraAttachedArrows3D_FinishLoadGame {
+class NiAVObject;
 struct DataItem { char pad[0x18]; };
 
 void ExtraAttachedArrows3D_DataItem_FinishLoadGame(DataItem* elem, void* arg);
@@ -10998,10 +11012,10 @@ struct ExtraAttachedArrows3D
     DataItem* begin() const { return DataArray_iSize == 0 ? 0 : DataArray_pBuffer; }
     DataItem* end() const { return DataArray_iSize == 0 ? 0 : DataArray_pBuffer + DataArray_iSize; }
 
-    void ExtraAttachedArrows3D_FinishLoadGame(void* arg);
+    void ExtraAttachedArrows3D_FinishLoadGame(NiAVObject* arg);
 };
 
-void ExtraAttachedArrows3D::ExtraAttachedArrows3D_FinishLoadGame(void* arg)
+void ExtraAttachedArrows3D::ExtraAttachedArrows3D_FinishLoadGame(NiAVObject* arg)
 {
     DataItem* it = begin();
     DataItem* last = end();
@@ -11913,13 +11927,14 @@ bool ExtraUniqueID_CompareImpl(S_2620* a, S_2620* b)
 
 // @f4 0x1400c2650
 namespace ns_ExtraFlags_LoadGame {
+class BGSLoadFormBuffer;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* a, void* b, uint32_t c, uint32_t d);
 
     struct ExtraFlags { char pad[0x18]; uint32_t flags;
-    void LoadGame(void* arg);
+    void LoadGame(BGSLoadFormBuffer* arg);
 };
 
-void ExtraFlags::LoadGame(void* arg)
+void ExtraFlags::LoadGame(BGSLoadFormBuffer* arg)
 {
     BGSLoadGameBuffer_LoadDataEndian(arg, (char*)this + 0x18, 4, 4);
     flags &= 0xfffffffd;
@@ -12003,6 +12018,7 @@ ExtraRefrPath* ExtraRefrPath_ctor(ExtraRefrPath* self)
 
 // @f4 0x1400c3780
 namespace ns_ExtraRefrPath_LoadGame {
+class BGSLoadFormBuffer;
 // BGSLoadGameBuffer::LoadDataEndian
 void BGSLoadGameBuffer_LoadDataEndian(void* apLoadGameBuffer, void* apData, unsigned int auiDataSize, unsigned int auiElementSize);
 
@@ -12026,12 +12042,12 @@ struct ExtraRefrPath  // src: PDB 1.10.155
     float fCurrentParameter;   // src: PDB 1.10.155
     PATH_TYPE eType;           // src: PDB 1.10.155
 
-    void LoadGame(void* apLoadGameBuffer);
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
 };
 
 // ExtraRefrPath::LoadGame  // src: PDB 1.10.155
 // Restores the reference path from a save-game buffer.
-void ExtraRefrPath::LoadGame(void* apLoadGameBuffer)
+void ExtraRefrPath::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ExtraRefrPath* apThis = this;
     unsigned int itype;
@@ -12350,9 +12366,10 @@ void ExtraInteraction_SaveGame(uint64_t self)
 
 // @f4 0x1400c3d50
 namespace ns_ExtraInteraction_LoadGame {
+class BGSLoadFormBuffer;
 extern "C" void RefrInteraction_LoadGame(void* buffer);
 // src: PC_PDB_2019 0x1400c3d50
-void ExtraInteraction_LoadGame(void* buffer) { RefrInteraction_LoadGame(buffer); }
+void ExtraInteraction_LoadGame(BGSLoadFormBuffer* buffer) { RefrInteraction_LoadGame(buffer); }
 }   // namespace ns_ExtraInteraction_LoadGame
 
 // @f4 0x1400c3d60
@@ -12677,11 +12694,11 @@ struct ExtraGroupConstraint
     float fDynamicMassScaleB;
 };
 
-ExtraGroupConstraint* ExtraGroupConstraint_ctor(ExtraGroupConstraint* object, uint32_t value,
+ExtraGroupConstraint* ExtraGroupConstraint_ctor(ExtraGroupConstraint* object, int value,
                                          const uint32_t* sourceValue, const void* nameASource,
                                          const void* nameBSource,
-                                         const NiPoint3* positionA,
-                                         const NiPoint3* positionB,
+                                         const NiPoint3& positionA,
+                                         const NiPoint3& positionB,
                                          uint32_t extra, float factor)
 {
     object->iConstraintType = value;
@@ -12696,12 +12713,12 @@ ExtraGroupConstraint* ExtraGroupConstraint_ctor(ExtraGroupConstraint* object, ui
 
     __m128 factorReg = _mm_load_ss(&factor);
 
-    object->ConstraintOffsetA.x = positionA->x;
-    object->ConstraintOffsetA.y = positionA->y;
-    object->ConstraintOffsetA.z = positionA->z;
-    object->ConstraintOffsetB.x = positionB->x;
-    object->ConstraintOffsetB.y = positionB->y;
-    object->ConstraintOffsetB.z = positionB->z;
+    object->ConstraintOffsetA.x = positionA.x;
+    object->ConstraintOffsetA.y = positionA.y;
+    object->ConstraintOffsetA.z = positionA.z;
+    object->ConstraintOffsetB.x = positionB.x;
+    object->ConstraintOffsetB.y = positionB.y;
+    object->ConstraintOffsetB.z = positionB.z;
     object->uiOriginalCollisionGroupB = extra;
     ExtraGroupConstraint* result = object;
     _mm_store_ss(&object->fDynamicMassScaleB, factorReg);
@@ -13273,7 +13290,7 @@ struct ExtraScriptedAnimDependence
     uint64_t* DependentManagerA_pBuffer;
     char unk20[0x08];
     uint32_t DependentManagerA_iSize;
-    void FinishLoadGame(TESObjectREFR* holder);
+    void FinishLoadGame(TESObjectREFR& holder);
 };
 
 struct ReferenceSlot
@@ -13291,13 +13308,13 @@ static inline void ReleaseManager(BSAnimationGraphManager* manager)
 }
 
 // src: PC_PDB_2019 0x1400c4860
-void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR* holder)
+void ExtraScriptedAnimDependence::FinishLoadGame(TESObjectREFR& holder)
 {
     ReferenceSlot referenceSlot;
     BSAnimationGraphManager* selfManager = 0;
     BSAnimationGraphManager* dependentManager = 0;
 
-    if (holder->provider.unk20(selfManager))
+    if (holder.provider.unk20(selfManager))
     {
         uint32_t index = 0;
         if (index < DependentManagerA_iSize)
@@ -14556,6 +14573,7 @@ void ExtraInputEnableLayer::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x1400c5fb0
 namespace ns_ExtraInputEnableLayer_LoadGame {
+class BGSLoadFormBuffer;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
@@ -14571,10 +14589,10 @@ struct ExtraInputEnableLayer {
     uint64_t pNext;
     uint64_t unk10;
     void* pLayer;
-    void LoadGame(void* source);
+    void LoadGame(BGSLoadFormBuffer* source);
 };
 
-void ExtraInputEnableLayer::LoadGame(void* source)
+void ExtraInputEnableLayer::LoadGame(BGSLoadFormBuffer* source)
 {
     int id = -1;
     BGSLoadGameBuffer_LoadDataEndian(source, &id, 4, 4);
@@ -14858,7 +14876,7 @@ struct TESObjectREFR // src: PDB 1.10.155
     BSHandleRefObject BSHandleRefObject;
 };
 
-void __fastcall ExtraRadioRepeater_FinishLoadGame(ExtraRadioRepeater *a_this, TESObjectREFR *arRef) // src: PDB 1.10.155 ExtraRadioRepeater::FinishLoadGame
+void __fastcall ExtraRadioRepeater_FinishLoadGame(ExtraRadioRepeater *a_this, TESObjectREFR& arRef) // src: PDB 1.10.155 ExtraRadioRepeater::FinishLoadGame
 {
     BSPointerHandleSmartPointer spsourceRef;
     spsourceRef.m_pObject = nullptr;
@@ -14866,7 +14884,7 @@ void __fastcall ExtraRadioRepeater_FinishLoadGame(ExtraRadioRepeater *a_this, TE
     TESObjectREFR *sourceRef = spsourceRef.m_pObject;
     if (sourceRef != nullptr)
     {
-        RadioManager_RegisterRadioTransmitter(arRef, 0, sourceRef);
+        RadioManager_RegisterRadioTransmitter(&arRef, 0, sourceRef);
         BSHandleRefObject *pHandleRef = &sourceRef->BSHandleRefObject;
         long newRefCount = _InterlockedDecrement(&pHandleRef->m_uiRefCount);
         if ((newRefCount & 0x3FF) == 0)
@@ -15842,9 +15860,9 @@ struct NiAVObject {
 
 extern char DestructionNodeNameSC;
 
-bool ExtraObjectBreakable_ContainsBreakableData(NiAVObject* self)
+bool ExtraObjectBreakable_ContainsBreakableData(NiAVObject& self)
 {
-    return self->f46(&DestructionNodeNameSC) != nullptr;
+    return self.f46(&DestructionNodeNameSC) != nullptr;
 }
 }   // namespace ns_ExtraObjectBreakable_ContainsBreakableData
 
@@ -16080,6 +16098,7 @@ void ExtraObjectBreakable::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
 // @f4 0x1400c7260
 namespace ns_ExtraObjectBreakable_FinishLoadGame {
+class ExtraObjectBreakable;
 struct TESObjectREFR {
     virtual void* f0();
     virtual void* f1();
@@ -16225,9 +16244,9 @@ struct TESObjectREFR {
 };
 extern void ExtraObjectBreakable_AttachBodiesBasedOnHealth(void*, void*);
 
-void ExtraObjectBreakable_FinishLoadGame(void* self, TESObjectREFR* p)
+void ExtraObjectBreakable_FinishLoadGame(ExtraObjectBreakable* self, TESObjectREFR& p)
 {
-    void* q = p->f140();
+    void* q = p.f140();
     if (q)
         ExtraObjectBreakable_AttachBodiesBasedOnHealth(self, q);
 }

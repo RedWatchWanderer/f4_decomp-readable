@@ -337,7 +337,7 @@ void GameScript_BindTESWeatherToScript(VirtualMachine*& machine)
 namespace ns_GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather_EnableAmbientParticles {
 extern unsigned char Sky_EffectsEnabled;
 
-void GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather_EnableAmbientParticles(void*, void*, void*, unsigned char value)
+void GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather_EnableAmbientParticles(void*, void*, void*, bool value)
 {
     Sky_EffectsEnabled = value;
 }
@@ -345,6 +345,7 @@ void GameScript_BindTESWeatherToScript_st_Weather_EnableAmbientParticles_Weather
 
 // @f4 0x141450050
 namespace ns_GameScript_BindTESWeatherToScript_st_Weather_FindWeather_Weather_FindWeather {
+class TESWeather;
 void* Sky_GetInstance(void* object);
 void* Sky_FindWeatherOfType(void* object, unsigned int value);
 

@@ -117,7 +117,7 @@ extern uint32_t MiscStatsA_iSize;
 
 void TESObjectREFR_Events_SendTrackedStatsEvent(BSFixedString* key, uint32_t count);
 
-int MiscStatManager_ModVal(BSFixedString* key, uint32_t delta, bool notify)
+int MiscStatManager_ModVal(BSFixedString* key, int delta, bool notify)
 {
     int result = -1;
     if (bMiscStatsInitialized)
@@ -276,7 +276,7 @@ bool MiscStatManager::QueryStat(BSFixedString const& astrID, int& val)
 namespace ns_MiscStatManager_AddStat {
 void AddStatPriv(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
 
-void MiscStatManager_AddStat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4)
+void MiscStatManager_AddStat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, bool auiArg4)
 {
 	AddStatPriv(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned char)((unsigned char)auiArg4), 0);
 }
@@ -286,7 +286,7 @@ void MiscStatManager_AddStat(unsigned __int64 auiArg0, unsigned __int64 auiArg1,
 namespace ns_MiscStatManager_SetStat {
 void AddStatPriv(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
 
-void MiscStatManager_SetStat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4)
+void MiscStatManager_SetStat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, bool auiArg4)
 {
 	AddStatPriv(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned char)((unsigned char)auiArg4), 1);
 }

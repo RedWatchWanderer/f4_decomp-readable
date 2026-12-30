@@ -2376,7 +2376,7 @@ struct LoadTagScope
 };
 
 // TESFile::SetTempIDOwnedByFile  // src: PDB 1.10.155
-void TESFile_SetTempIDOwnedByFile(unsigned int aiID, void* apFile)
+void TESFile_SetTempIDOwnedByFile(unsigned int aiID, TESFile* apFile)
 {
     LoadTagScope scope;
 

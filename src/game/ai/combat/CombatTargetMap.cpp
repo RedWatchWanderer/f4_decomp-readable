@@ -1004,7 +1004,7 @@ struct CombatTargetLocationSearchResult
 
 void CombatObjectT_Save_CombatObject(unsigned __int64, unsigned __int64);
 
-void CombatTargetLocationSearchResult_SaveGame(CombatTargetLocationSearchResult* apThis, unsigned __int64 auiArg1)
+void CombatTargetLocationSearchResult_SaveGame(const CombatTargetLocationSearchResult* apThis, unsigned __int64 auiArg1)
 {
 	CombatObjectT_Save_CombatObject(auiArg1, apThis->spTargetLocationSearch);
 	CombatObjectT_Save_CombatObject(auiArg1, apThis->spTargetLocation);
@@ -1013,6 +1013,7 @@ void CombatTargetLocationSearchResult_SaveGame(CombatTargetLocationSearchResult*
 
 // @f4 0x141093e30
 namespace ns_CombatTargetLocationSearchResult_LoadGame {
+class BGSLoadGameBuffer;
 extern "C" void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* self);
 
 class CombatTargetLocationSearch;
@@ -1046,7 +1047,7 @@ static inline void AssignRef(void** slot, void* obj)
     }
 }
 
-extern "C" void CombatTargetLocationSearchResult_LoadGame(CombatTargetLocationSearchResult* self, void* arg)
+extern "C" void CombatTargetLocationSearchResult_LoadGame(CombatTargetLocationSearchResult* self, BGSLoadGameBuffer* arg)
 {
     void* rbx = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(arg);
     AssignRef(&self->spTargetLocationSearch, rbx);
@@ -9768,18 +9769,18 @@ struct CombatTargetLocationAngle
 {
     float fAngle;
     float fWidth;
-    bool CheckAngle(const CombatTargetLocationAngle* second) const;
+    bool CheckAngle(const CombatTargetLocationAngle& second) const;
 };
 
 extern "C" float GetAngleDelta_BGSProcedureActivate(float a, float b);
 
 
-bool CombatTargetLocationAngle::CheckAngle(const CombatTargetLocationAngle* second) const
+bool CombatTargetLocationAngle::CheckAngle(const CombatTargetLocationAngle& second) const
 {
-    float center = GetAngleDelta_BGSProcedureActivate(fAngle, second->fAngle);
+    float center = GetAngleDelta_BGSProcedureActivate(fAngle, second.fAngle);
     float halfWidth = (center < 0.0f ? -center : center) * 2.0f;
     float edge = fWidth - halfWidth;
-    return edge > second->fWidth;
+    return edge > second.fWidth;
 }
 }   // namespace ns_CombatTargetLocationAngle_CheckAngle_CombatTargetMap
 
@@ -13226,10 +13227,10 @@ struct CombatTargetArc {
     uint64_t unk00;
     uint64_t unk08;
     CombatTargetLocation* pTargetLocation;
-    void* QTargetLocation();
+    CombatTargetLocation* QTargetLocation();
 };
 
-void* CombatTargetArc::QTargetLocation() {
+CombatTargetLocation* CombatTargetArc::QTargetLocation() {
     return pTargetLocation;
 }
 }   // namespace ns_CombatTargetArc_QTargetLocation

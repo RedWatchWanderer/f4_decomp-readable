@@ -422,7 +422,7 @@ struct LooksInputRepeatHandler {
     uint8_t SculptMode;
 };
 
-extern "C" void LooksInputRepeatHandler_SetSculptMode(LooksInputRepeatHandler* self, uint8_t value)
+extern "C" void LooksInputRepeatHandler_SetSculptMode(LooksInputRepeatHandler* self, bool value)
 {
     if (self->SculptMode == value) {
         return;
@@ -448,7 +448,7 @@ extern "C" uint64_t UserEvents_QLTrigger();
 extern "C" uint64_t UserEvents_QRTrigger();
 extern "C" uint64_t BSFixedString_QEmptyString();
 
-extern "C" void LooksInputRepeatHandler_SetFeatureMode(uint8_t* self, uint8_t value)
+extern "C" void LooksInputRepeatHandler_SetFeatureMode(uint8_t* self, bool value)
 {
     if (self[0x44] == value) {
         return;
@@ -2910,6 +2910,7 @@ extern "C" ResultStruct* BSTScatterTableBase_EndImpl_BGSHeadPart(SourceContainer
 
 // @f4 0x140b44d00
 namespace ns_BGSChargenUtils_GetHairColor {
+class BGSColorForm;
 // BGSChargenUtils_GetHairColor: entry a_index of the pointer array at +0x78, or null when a_index is not below the count at +0x88.
 // src: reasoned (name unknown)
 struct BGSChargenUtils {

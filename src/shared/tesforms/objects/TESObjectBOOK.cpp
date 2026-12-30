@@ -1217,6 +1217,7 @@ void* TESObjectBOOK_GetDefaultKeyword()
 
 // @f4 0x140336940
 namespace ns_TESObjectBOOK_SetActorValueToAdvance {
+class ActorValueInfo;
 void OBJ_BOOK_SetFlag(void* self, int index, void* arg);
 
 struct TESObjectBOOK
@@ -1226,10 +1227,10 @@ struct TESObjectBOOK
     char pad2[7];
     void* Data_uTeaches;
 
-    void TESObjectBOOK_SetActorValueToAdvance(void* p);
+    void TESObjectBOOK_SetActorValueToAdvance(ActorValueInfo* p);
 };
 
-void TESObjectBOOK::TESObjectBOOK_SetActorValueToAdvance(void* p)
+void TESObjectBOOK::TESObjectBOOK_SetActorValueToAdvance(ActorValueInfo* p)
 {
     if (p) {
         uint8_t* f = &Data_cFlags;
@@ -1288,6 +1289,7 @@ void TESObjectBOOK::SetTeaches(SpellItem* apSpell) {
 
 // @f4 0x140336a80
 namespace ns_TESObjectBOOK_SetPerkToAdd {
+class BGSPerk;
 void OBJ_BOOK_SetFlag(void*,unsigned int,unsigned int);
 
 struct TESObjectBOOK {
@@ -1295,10 +1297,10 @@ struct TESObjectBOOK {
     uint8_t Data_cFlags;
     uint8_t unk171[0x7];
     void* Data_uTeaches;
-    void SetPerkToAdd(void* target);
+    void SetPerkToAdd(BGSPerk* target);
 };
 
-void TESObjectBOOK::SetPerkToAdd(void* target)
+void TESObjectBOOK::SetPerkToAdd(BGSPerk* target)
 {
     if (target != 0)
     {
@@ -3112,9 +3114,10 @@ void TESObjectBOOK::TESObjectBOOK_SetAddsPerk(bool enable)
 
 // @f4 0x1403387d0
 namespace ns_TESObjectBOOK_SetAdvancesActorValue {
+class TESObjectBOOK;
 extern "C" void OBJ_BOOK_SetFlag(void* self, uint32_t index, uint32_t flag);
 
-extern "C" void TESObjectBOOK_SetAdvancesActorValue(void* self, uint8_t flag)
+extern "C" void TESObjectBOOK_SetAdvancesActorValue(TESObjectBOOK* self, bool flag)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x170;
     if (flag) {
@@ -3157,7 +3160,7 @@ void TESObjectBOOK::TESObjectBOOK_SetDoesNotTeach()
 
 // @f4 0x140338870
 namespace ns_OBJ_BOOK_SetFlag {
-void OBJ_BOOK_SetFlag(uint8_t* flags, int index, uint8_t set)
+void OBJ_BOOK_SetFlag(uint8_t* flags, int index, bool set)
 {
     if (set)
     {
@@ -3180,9 +3183,10 @@ void OBJ_BOOK_SetFlag(uint8_t* flags, int index, uint8_t set)
 
 // @f4 0x140338910
 namespace ns_TESObjectBOOK_SetTeachesSpell {
+class TESObjectBOOK;
 extern "C" void OBJ_BOOK_SetFlag(void* self, int index, int value);
 
-extern "C" void TESObjectBOOK_SetTeachesSpell(void* self, uint8_t flag)
+extern "C" void TESObjectBOOK_SetTeachesSpell(TESObjectBOOK* self, bool flag)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self) + 0x170;
     if (flag) {

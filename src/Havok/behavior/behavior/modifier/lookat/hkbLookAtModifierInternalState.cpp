@@ -45,7 +45,7 @@ struct Dest
     uint8_t unk24;
 };
 
-void hkbLookAtModifier_getInternalState(hkbLookAtModifier* src, Dest* dest)
+void hkbLookAtModifier_getInternalState(const hkbLookAtModifier* src, Dest* dest)
 {
     __m128 v = _mm_load_ps((const float*)&src->unkE0[0]);
     _mm_store_ps((float*)&dest->unk10[0], v);

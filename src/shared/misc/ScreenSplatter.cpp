@@ -169,14 +169,14 @@ extern char BSSplatterExtraData_sTag[];
 extern void* BSSplatterExtraData_vftable[];
 void NiExtraData_ctor_BSFixedString(BSSplatterExtraData*, void*);
 
-BSSplatterExtraData* BSSplatterExtraData_ctor(BSSplatterExtraData* apThis, BSSplatterData* apArg1)
+BSSplatterExtraData* BSSplatterExtraData_ctor(BSSplatterExtraData* apThis, const BSSplatterData& apArg1)
 {
 	NiExtraData_ctor_BSFixedString(apThis, BSSplatterExtraData_sTag);
 	apThis->pVtable = BSSplatterExtraData_vftable;
-	apThis->u18 = apArg1->fAge;
-	apThis->u1c = apArg1->fDuration;
-	apThis->u20 = apArg1->fAlpha;
-	apThis->u24 = apArg1->uiCount;
+	apThis->u18 = apArg1.fAge;
+	apThis->u1c = apArg1.fDuration;
+	apThis->u20 = apArg1.fAlpha;
+	apThis->u24 = apArg1.uiCount;
 	return apThis;
 }
 }   // namespace ns_BSSplatterExtraData_ctor

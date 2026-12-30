@@ -472,10 +472,10 @@ namespace ns_AIProcess_SetActivateReady {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetActivateReady(unsigned char v);
+    void SetActivateReady(bool v);
 };
 
-void AIProcess::SetActivateReady(unsigned char v) { if (pHigh) pHigh[0x57c] = v; }
+void AIProcess::SetActivateReady(bool v) { if (pHigh) pHigh[0x57c] = v; }
 }   // namespace ns_AIProcess_SetActivateReady
 
 // @f4 0x140e35290
@@ -646,10 +646,10 @@ namespace ns_AIProcess_QueueDialogueInterrupt {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void QueueDialogueInterrupt(unsigned char v);
+    void QueueDialogueInterrupt(bool v);
 };
 
-void AIProcess::QueueDialogueInterrupt(unsigned char v) { if (pHigh) pHigh[0x59d] = v; }
+void AIProcess::QueueDialogueInterrupt(bool v) { if (pHigh) pHigh[0x59d] = v; }
 }   // namespace ns_AIProcess_QueueDialogueInterrupt
 
 // @f4 0x140e35e30
@@ -657,10 +657,10 @@ namespace ns_AIProcess_SetSkipVoiceEndIdleStop {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetSkipVoiceEndIdleStop(unsigned char v);
+    void SetSkipVoiceEndIdleStop(bool v);
 };
 
-void AIProcess::SetSkipVoiceEndIdleStop(unsigned char v) { if (pHigh) pHigh[0x572] = v; }
+void AIProcess::SetSkipVoiceEndIdleStop(bool v) { if (pHigh) pHigh[0x572] = v; }
 }   // namespace ns_AIProcess_SetSkipVoiceEndIdleStop
 
 // @f4 0x140e35e50
@@ -730,11 +730,11 @@ struct AIProcess {
     char unknown000[0x10];
     HighProcessData* part;
 
-    void* AIProcess_GetLastCrippledValue() const;
+    const ActorValueInfo* AIProcess_GetLastCrippledValue() const;
 };
 
 // The part's value, or null when there is no part.
-void* AIProcess::AIProcess_GetLastCrippledValue() const
+const ActorValueInfo* AIProcess::AIProcess_GetLastCrippledValue() const
 {
     return part ? part->value : 0;
 }
@@ -945,6 +945,7 @@ float ReadOptionalFloatAt10Offset544(const float* const* pointers) {
 
 // @f4 0x140e35ef0
 namespace ns_AIProcess_UpdateHoldFaceTimer {
+class Actor;
 struct AIProcess;
 
 struct HighProcessData {
@@ -955,14 +956,14 @@ struct HighProcessData {
 struct AIProcess {
     uint8_t unk00[0x10];
     HighProcessData* pHigh;
-    void UpdateHoldFaceTimer(void* target);
+    void UpdateHoldFaceTimer(Actor* target);
 };
 
 extern float appTimer_fDelta;
 
 void Actor_SetFaceToArchetypeExpression(void* target);
 
-void AIProcess::UpdateHoldFaceTimer(void* target)
+void AIProcess::UpdateHoldFaceTimer(Actor* target)
 {
     if (target == 0)
         return;
@@ -1279,14 +1280,15 @@ namespace ns_AIProcess_SetDoingSayTo {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetDoingSayTo(unsigned char v);
+    void SetDoingSayTo(bool v);
 };
 
-void AIProcess::SetDoingSayTo(unsigned char v) { if (pHigh) pHigh[0x584] = v; }
+void AIProcess::SetDoingSayTo(bool v) { if (pHigh) pHigh[0x584] = v; }
 }   // namespace ns_AIProcess_SetDoingSayTo
 
 // @f4 0x140e374c0
 namespace ns_AIProcess_CallVampireFeedAttack {
+class Actor;
 struct AIProcess;
 struct Object2;
 struct Object3;
@@ -1296,7 +1298,7 @@ struct AIProcess
 {
     uint8_t pad0[0xbc];
     unsigned char mbc; // +0xbc
-    void CallVampireFeedAttack(void* apArg2);
+    void CallVampireFeedAttack(Actor* apArg2);
 };
 
 struct Object2
@@ -1324,7 +1326,7 @@ void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitiv
 void* Actor_Kill(void*, void*, float, unsigned char, unsigned char);
 void* SandmanKill_NotifyOfSandmanKill();
 
-void AIProcess::CallVampireFeedAttack(void* apArg2)
+void AIProcess::CallVampireFeedAttack(Actor* apArg2)
 {
     Object2* tmp;
     tmp = 0;
@@ -1807,10 +1809,10 @@ namespace ns_AIProcess_SetDetectAlert {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetDetectAlert(unsigned char v);
+    void SetDetectAlert(bool v);
 };
 
-void AIProcess::SetDetectAlert(unsigned char v) { if (pHigh) pHigh[0x573] = v; }
+void AIProcess::SetDetectAlert(bool v) { if (pHigh) pHigh[0x573] = v; }
 }   // namespace ns_AIProcess_SetDetectAlert
 
 // @f4 0x140e37910
@@ -1818,10 +1820,10 @@ namespace ns_AIProcess_SetFistsDrawn {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetFistsDrawn(unsigned char v);
+    void SetFistsDrawn(bool v);
 };
 
-void AIProcess::SetFistsDrawn(unsigned char v) { if (pHigh) pHigh[0x58b] = v; }
+void AIProcess::SetFistsDrawn(bool v) { if (pHigh) pHigh[0x58b] = v; }
 }   // namespace ns_AIProcess_SetFistsDrawn
 
 // @f4 0x140e37e80
@@ -1864,11 +1866,11 @@ struct AIProcess
     MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;  // 0x10
-    void* GetActorsDetectionEvent() const;
+    DetectionEvent* GetActorsDetectionEvent() const;
 };
 
 // Returns the target of the holder's data, or null when there is no data.
-void* AIProcess::GetActorsDetectionEvent() const
+DetectionEvent* AIProcess::GetActorsDetectionEvent() const
 {
     HighProcessData* data = pHigh;
     return data ? data->pActorsGeneratedDetectionEvent : 0;
@@ -2954,10 +2956,10 @@ namespace ns_AIProcess_SetProcessingForceEquip {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetProcessingForceEquip(unsigned char v);
+    void SetProcessingForceEquip(bool v);
 };
 
-void AIProcess::SetProcessingForceEquip(unsigned char v) { if (pHigh) pHigh[0x599] = v; }
+void AIProcess::SetProcessingForceEquip(bool v) { if (pHigh) pHigh[0x599] = v; }
 }   // namespace ns_AIProcess_SetProcessingForceEquip
 
 // @f4 0x140e39050
@@ -2985,10 +2987,10 @@ namespace ns_AIProcess_SetDoingCommand {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetDoingCommand(unsigned char v);
+    void SetDoingCommand(bool v);
 };
 
-void AIProcess::SetDoingCommand(unsigned char v) { if (pHigh) pHigh[0x595] = v; }
+void AIProcess::SetDoingCommand(bool v) { if (pHigh) pHigh[0x595] = v; }
 }   // namespace ns_AIProcess_SetDoingCommand
 
 // @f4 0x140e390b0
@@ -3024,10 +3026,10 @@ namespace ns_AIProcess_SetPCapLineFired {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetPCapLineFired(unsigned char v);
+    void SetPCapLineFired(bool v);
 };
 
-void AIProcess::SetPCapLineFired(unsigned char v) { if (pHigh) pHigh[0x596] = v; }
+void AIProcess::SetPCapLineFired(bool v) { if (pHigh) pHigh[0x596] = v; }
 }   // namespace ns_AIProcess_SetPCapLineFired
 
 // @f4 0x140e390f0
@@ -3063,10 +3065,10 @@ namespace ns_AIProcess_SetPlayingPCap {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetPlayingPCap(unsigned char v);
+    void SetPlayingPCap(bool v);
 };
 
-void AIProcess::SetPlayingPCap(unsigned char v) { if (pHigh) pHigh[0x59a] = v; }
+void AIProcess::SetPlayingPCap(bool v) { if (pHigh) pHigh[0x59a] = v; }
 }   // namespace ns_AIProcess_SetPlayingPCap
 
 // @f4 0x140e39130
@@ -3102,10 +3104,10 @@ namespace ns_AIProcess_SetPCapLineFailed {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetPCapLineFailed(unsigned char v);
+    void SetPCapLineFailed(bool v);
 };
 
-void AIProcess::SetPCapLineFailed(unsigned char v) { if (pHigh) pHigh[0x59e] = v; }
+void AIProcess::SetPCapLineFailed(bool v) { if (pHigh) pHigh[0x59e] = v; }
 }   // namespace ns_AIProcess_SetPCapLineFailed
 
 // @f4 0x140e39170
@@ -3167,20 +3169,20 @@ struct MiddleHighProcessData {
 class MiddleLowProcessData;
 class AIProcess {
 public:
-    void AIProcess_LoadFurnitureSubGraph(const Actor& arActor, TESObjectREFR* arFurniture, bool abResetFurnitureAnimPlayed);
+    void AIProcess_LoadFurnitureSubGraph(const Actor& arActor, TESObjectREFR& arFurniture, bool abResetFurnitureAnimPlayed);
     MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData* pMiddleHigh; // 0x08
 };
 
 // addr: 0x140e39170
 // src: reasoned from PC_PDB_2019 0x140e39170 (AIProcess::LoadFurnitureSubGraph)
-void AIProcess::AIProcess_LoadFurnitureSubGraph(const Actor& arActor, TESObjectREFR* arFurniture, bool abResetFurnitureAnimPlayed)
+void AIProcess::AIProcess_LoadFurnitureSubGraph(const Actor& arActor, TESObjectREFR& arFurniture, bool abResetFurnitureAnimPlayed)
 {
     if (pMiddleHigh) {
         BGSAnimationSystemUtils_ReleaseSubGraph(arActor, *(SubgraphHandleArray*)pMiddleHigh->pHighData->furnitureSubGraphs, true);
         pMiddleHigh->bFurnitureAnimPlayed = !abResetFurnitureAnimPlayed && pMiddleHigh->bFurnitureAnimPlayed;
         IO_TASK_PRIORITY epriority = tes_2->TES_GetCellPriority(arActor.GetParentCell(), 0);
-        BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_Role(arActor, kRoleFurniture, *(IKeywordFormBase*)arFurniture, epriority, *(SubgraphHandleArray*)pMiddleHigh->pHighData->furnitureSubGraphs);
+        BGSAnimationSystemUtils_RequestAnimationSubGraph_BGSAnimationSubGraphDataSingleton_Role(arActor, kRoleFurniture, *(IKeywordFormBase*)&arFurniture, epriority, *(SubgraphHandleArray*)pMiddleHigh->pHighData->furnitureSubGraphs);
     }
 }
 }   // namespace ns_AIProcess_LoadFurnitureSubGraph
@@ -3819,7 +3821,7 @@ struct AIProcess
 {
     uint8_t pad0[0x10];
     HighProcessData* pHigh;
-    bool ComputeCanInitiateDialogueWithNPC(Actor* apArg2, Object3* apArg3, unsigned char apArg4);
+    bool ComputeCanInitiateDialogueWithNPC(Actor* apArg2, Object3* apArg3, bool apArg4);
 };
 
 struct Actor
@@ -4041,7 +4043,7 @@ unsigned char Actor_IsInActiveCombat(void*);
 unsigned char AIProcess_ComputeCanRespondToDialogueFromNPC(void*, void*, void*);
 unsigned char PlayerCharacter_IsImportantConversationRunning(void*);
 
-bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* apArg2, Object3* apArg3, unsigned char apArg4)
+bool AIProcess::ComputeCanInitiateDialogueWithNPC(Actor* apArg2, Object3* apArg3, bool apArg4)
 {
     bool result = 0;
     if (pHigh != 0 && apArg3 != (Object3*)apArg2 && apArg3 != (Object3*)pPlayer_2)
@@ -4896,7 +4898,7 @@ struct AIProcess {
     uint8_t* pHigh;
 };
 
-extern "C" void* AIProcess_GetSubtitleItem(AIProcess* self)
+extern "C" void* AIProcess_GetSubtitleItem(const AIProcess* self)
 {
     uint8_t* p = self->pHigh;
     if (p != nullptr) {
@@ -5281,6 +5283,7 @@ void AIProcess_CleanUpGreetingInfo(int64_t self)
 
 // @f4 0x140e3a750
 namespace ns_AIProcess_QueueDeathDialogue {
+class Actor;
 extern "C" void* pPlayer_2;
 extern "C" void AIProcess_QueueDialogueToSay(void* self, void* a, uint32_t b, uint32_t c, void* d, void* e);
 
@@ -5289,7 +5292,7 @@ struct AIProcess {
     uint8_t* pHigh;
 };
 
-extern "C" void AIProcess_QueueDeathDialogue(AIProcess* self, void* arg)
+extern "C" void AIProcess_QueueDeathDialogue(AIProcess* self, Actor* arg)
 {
     uint8_t* p = self->pHigh;
     if (p != nullptr && arg != nullptr && p[0x58a] == 0) {
@@ -5607,7 +5610,7 @@ struct AIProcess
     HighProcessData* pHigh;
 };
 
-extern "C" uint8_t AIProcess_GetSkippingRestofGreeting(AIProcess* self)
+extern "C" uint8_t AIProcess_GetSkippingRestofGreeting(const AIProcess* self)
 {
     if (self->pHigh != nullptr)
     {
@@ -5843,6 +5846,7 @@ void AIProcess::ProcessObserveCombat(Actor *apActor) throw() {
 
 // @f4 0x140e3af60
 namespace ns_AIProcess_SetCommandState {
+class Actor;
 struct HighProcessData {
     uint8_t unk0[0x430];
     uint64_t pCommandPackage;
@@ -5858,12 +5862,12 @@ struct HighProcessData {
 struct AIProcess {
     uint64_t unk0[2];
     HighProcessData* pHigh;
-    void SetCommandState(uint8_t dl, uint8_t r8b, void* r9);
+    void SetCommandState(bool dl, bool r8b, Actor* r9);
 };
 
 void Actor_EvaluatePackage(void* r9, bool a2, uint32_t a3);
 
-void AIProcess::SetCommandState(uint8_t dl, uint8_t r8b, void* r9) {
+void AIProcess::SetCommandState(bool dl, bool r8b, Actor* r9) {
     if (!pHigh) {
         return;
     }
@@ -6063,11 +6067,11 @@ struct AIProcess
     uint64_t pMiddleLow;                 // +0x00
     uint64_t pMiddleHigh;                 // +0x08
     HighProcessData* pHigh;                  // +0x10
-    void* GetCommandPackage();
+    TESPackage* GetCommandPackage();
 };
 
 // Returns the state slot of the target, or null when no target is set.
-void* AIProcess::GetCommandPackage()
+TESPackage* AIProcess::GetCommandPackage()
 {
     HighProcessData* target = pHigh;
     return target ? target->pCommandPackage : nullptr;
@@ -6076,13 +6080,14 @@ void* AIProcess::GetCommandPackage()
 
 // @f4 0x140e3b070
 namespace ns_AIProcess_SetCommandPackage {
+class TESPackage;
 class HighProcessData;
 struct AIProcess
 {
     uint64_t pMiddleLow;
     uint64_t pMiddleHigh;
     HighProcessData* pHigh;
-    void SetCommandPackage(void* value);
+    void SetCommandPackage(TESPackage* value);
 };
 
 struct ActorProcess
@@ -6093,7 +6098,7 @@ struct ActorProcess
     bool unk595;
 };
 
-void AIProcess::SetCommandPackage(void* value)
+void AIProcess::SetCommandPackage(TESPackage* value)
 {
     ActorProcess* process = (ActorProcess*)pHigh;
     if (process == NULL)
@@ -6190,11 +6195,11 @@ struct AIProcess {
     char unknown000[0x10];
     HighProcessData* part;
 
-    void* AIProcess_GetCurrentRetrieveTarget() const;
+    TESForm* AIProcess_GetCurrentRetrieveTarget() const;
 };
 
 // The part's value, or null when there is no part.
-void* AIProcess::AIProcess_GetCurrentRetrieveTarget() const
+TESForm* AIProcess::AIProcess_GetCurrentRetrieveTarget() const
 {
     return part ? part->value : 0;
 }
@@ -6458,10 +6463,10 @@ namespace ns_AIProcess_SetTalkingtoPC {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetTalkingtoPC(unsigned char v);
+    void SetTalkingtoPC(bool v);
 };
 
-void AIProcess::SetTalkingtoPC(unsigned char v) { if (pHigh) pHigh[0x574] = v; }
+void AIProcess::SetTalkingtoPC(bool v) { if (pHigh) pHigh[0x574] = v; }
 }   // namespace ns_AIProcess_SetTalkingtoPC
 
 // @f4 0x140e3b2b0
@@ -6657,10 +6662,10 @@ namespace ns_AIProcess_SetGreetingFlag {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetGreetingFlag(unsigned char v);
+    void SetGreetingFlag(bool v);
 };
 
-void AIProcess::SetGreetingFlag(unsigned char v) { if (pHigh) pHigh[0x570] = v; }
+void AIProcess::SetGreetingFlag(bool v) { if (pHigh) pHigh[0x570] = v; }
 }   // namespace ns_AIProcess_SetGreetingFlag
 
 // @f4 0x140e3b340
@@ -7827,6 +7832,7 @@ void AIProcess::FinishDying(Actor* apActor)
 
 // @f4 0x140e3c0d0
 namespace ns_AIProcess_GetWaitingForVoice {
+class AIProcess;
 extern "C" bool BSSoundHandle_IsValid(void* self);
 extern "C" bool BSSoundHandle_IsReady(void* self);
 extern "C" uint8_t BSSoundHandle_NullHandle;
@@ -8278,10 +8284,10 @@ namespace ns_AIProcess_SetPlantedExplosive {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetPlantedExplosive(unsigned char v);
+    void SetPlantedExplosive(bool v);
 };
 
-void AIProcess::SetPlantedExplosive(unsigned char v) { if (pHigh) pHigh[0x57e] = v; }
+void AIProcess::SetPlantedExplosive(bool v) { if (pHigh) pHigh[0x57e] = v; }
 }   // namespace ns_AIProcess_SetPlantedExplosive
 
 // @f4 0x140e3c420
@@ -8327,10 +8333,10 @@ namespace ns_AIProcess_SetAggroRadiusStarted {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetAggroRadiusStarted(unsigned char v);
+    void SetAggroRadiusStarted(bool v);
 };
 
-void AIProcess::SetAggroRadiusStarted(unsigned char v) { if (pHigh) pHigh[0x592] = v; }
+void AIProcess::SetAggroRadiusStarted(bool v) { if (pHigh) pHigh[0x592] = v; }
 }   // namespace ns_AIProcess_SetAggroRadiusStarted
 
 // @f4 0x140e3c480
@@ -8347,11 +8353,11 @@ struct AIProcess {
     char unknown000[0x10];
     HighProcessData* part;
 
-    void* AIProcess_GetSoundOutPutModel() const;
+    BGSSoundOutput* AIProcess_GetSoundOutPutModel() const;
 };
 
 // The part's value, or null when there is no part.
-void* AIProcess::AIProcess_GetSoundOutPutModel() const
+BGSSoundOutput* AIProcess::AIProcess_GetSoundOutPutModel() const
 {
     return part ? part->value : 0;
 }
@@ -8371,11 +8377,11 @@ struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
 
-    void AIProcess_SetSoundOutPutModel(void* value);
+    void AIProcess_SetSoundOutPutModel(BGSSoundOutput* value);
 };
 
 // Sets the part's setting, if there is a part.
-void AIProcess::AIProcess_SetSoundOutPutModel(void* value)
+void AIProcess::AIProcess_SetSoundOutPutModel(BGSSoundOutput* value)
 {
     if (pHigh)
         pHigh->setting = value;
@@ -8397,10 +8403,10 @@ namespace ns_AIProcess_SetDualCasting {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetDualCasting(unsigned char v);
+    void SetDualCasting(bool v);
 };
 
-void AIProcess::SetDualCasting(unsigned char v) { if (pHigh) pHigh[0x57d] = v; }
+void AIProcess::SetDualCasting(bool v) { if (pHigh) pHigh[0x57d] = v; }
 }   // namespace ns_AIProcess_SetDualCasting
 
 // @f4 0x140e3c500
@@ -8425,6 +8431,7 @@ extern "C" void* AIProcess_GetLocationOffsetByWaterLevel(AIProcess* self, void* 
 
 // @f4 0x140e3c550
 namespace ns_AIProcess_SetLookAt {
+class Actor;
 extern "C" bool PendingHeadTrackQueue_CheckPendingAndUpdateTarget(void* self, void* arg);
 extern "C" void PendingHeadTrackQueue_DoLookAt(void* self, void* a, void* b);
 
@@ -8438,7 +8445,7 @@ struct Cls_target {
     uint8_t flag4aa;
 };
 
-extern "C" void AIProcess_SetLookAt(AIProcess* self, void* a, void* b)
+extern "C" void AIProcess_SetLookAt(AIProcess* self, Actor* a, void* b)
 {
     uint8_t* p = self->pMiddleHigh;
     if (p != nullptr) {
@@ -8536,14 +8543,14 @@ struct AIProcess
     MiddleLowProcessData* pMiddleLow;
     MiddleHighProcessData *pMiddleHigh;
 
-    void DisableLookAt(Actor *arActor);  // src: PDB 1.10.155
+    void DisableLookAt(Actor& arActor);  // src: PDB 1.10.155
 };
 
 void PendingHeadTrackQueue_RemovePending(MiddleHighProcessData *apData);
 void Actor_ClearLookAtTarget(Actor *arActor);
 
 // AIProcess::DisableLookAt  src: PDB 1.10.155
-void AIProcess::DisableLookAt(Actor *arActor)
+void AIProcess::DisableLookAt(Actor& arActor)
 {
     if (pMiddleHigh != nullptr)
     {
@@ -8552,9 +8559,9 @@ void AIProcess::DisableLookAt(Actor *arActor)
         if (pMiddleHigh != nullptr)
         {
             if (pMiddleHigh->bUsingPathingFaceTargetWhileTrackingOutOfRange &&
-                !arActor->vtable->IsInCombat(arActor))
+                !arActor.vtable->IsInCombat(&arActor))
             {
-                Actor_ClearLookAtTarget(arActor);
+                Actor_ClearLookAtTarget(&arActor);
             }
             pMiddleHigh->bUsingPathingFaceTargetWhileTrackingOutOfRange = false;
         }
@@ -8597,16 +8604,16 @@ struct Actor {
     void** vtable;
 };
 
-extern "C" void AIProcess_ClearHeadTrackFaceTarget(AIProcess* self, Actor* arg)
+extern "C" void AIProcess_ClearHeadTrackFaceTarget(AIProcess* self, Actor& arg)
 {
     uint8_t* p = self->pMiddleHigh;
     if (p != nullptr) {
         if (p[0x4bb] != 0) {
-            void** vtbl = arg->vtable;
+            void** vtbl = arg.vtable;
             typedef bool (*Fn)(void*);
-            bool r = reinterpret_cast<Fn>(vtbl[0x7f0 / 8])(arg);
+            bool r = reinterpret_cast<Fn>(vtbl[0x7f0 / 8])(&arg);
             if (!r) {
-                Actor_ClearLookAtTarget(arg);
+                Actor_ClearLookAtTarget(&arg);
             }
         }
         self->pMiddleHigh[0x4bb] = 0;
@@ -8639,10 +8646,10 @@ namespace ns_AIProcess_SetAutomaticFireAtLeastOnce {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetAutomaticFireAtLeastOnce(unsigned char v);
+    void SetAutomaticFireAtLeastOnce(bool v);
 };
 
-void AIProcess::SetAutomaticFireAtLeastOnce(unsigned char v) { if (pHigh) pHigh[0x56f] = v; }
+void AIProcess::SetAutomaticFireAtLeastOnce(bool v) { if (pHigh) pHigh[0x56f] = v; }
 }   // namespace ns_AIProcess_SetAutomaticFireAtLeastOnce
 
 // @f4 0x140e3c770
@@ -8902,21 +8909,21 @@ struct NiPoint3 {
     uint32_t z;
 };
 
-extern "C" void AIProcess_SaveWeaponLastPos(AIProcess* self, uint32_t flag, NiPoint3* src)
+extern "C" void AIProcess_SaveWeaponLastPos(AIProcess* self, uint32_t flag, const NiPoint3& src)
 {
     uint8_t* p = self->pHigh;
     if (p == nullptr) {
         return;
     }
-    uint32_t x = src->x;
+    uint32_t x = src.x;
     if (flag != 0) {
         *reinterpret_cast<uint32_t*>(p + 0x3ac) = x;
-        *reinterpret_cast<uint32_t*>(p + 0x3b0) = src->y;
-        *reinterpret_cast<uint32_t*>(p + 0x3b4) = src->z;
+        *reinterpret_cast<uint32_t*>(p + 0x3b0) = src.y;
+        *reinterpret_cast<uint32_t*>(p + 0x3b4) = src.z;
     } else {
         *reinterpret_cast<uint32_t*>(p + 0x3b8) = x;
-        *reinterpret_cast<uint32_t*>(p + 0x3bc) = src->y;
-        *reinterpret_cast<uint32_t*>(p + 0x3c0) = src->z;
+        *reinterpret_cast<uint32_t*>(p + 0x3bc) = src.y;
+        *reinterpret_cast<uint32_t*>(p + 0x3c0) = src.z;
     }
 }
 }   // namespace ns_AIProcess_SaveWeaponLastPos
@@ -9080,6 +9087,7 @@ void AIProcess::StopSoundHandle(int apArg2)
 
 // @f4 0x140e3cc00
 namespace ns_AIProcess_StartTorchSound {
+class Actor;
 extern "C" bool BSSoundHandle_IsValid(void* self);
 extern "C" void AIProcess_ForEachEquippedItem_lambda_c5a9f73b(void* self, uint8_t flag, void* args);
 
@@ -9089,7 +9097,7 @@ struct AIProcess {
     HighProcessData* pHigh;
 };
 
-extern "C" void AIProcess_StartTorchSound(AIProcess* self, void* arg)
+extern "C" void AIProcess_StartTorchSound(AIProcess* self, Actor* arg)
 {
     void* p = self->pHigh;
     if (p != nullptr) {
@@ -9398,11 +9406,11 @@ struct AIProcess {
     char unknown000[0x10];
     HighProcessData* part;
 
-    void* AIProcess_GetLastGreeting() const;
+    TESTopicInfo* AIProcess_GetLastGreeting() const;
 };
 
 // The part's value, or null when there is no part.
-void* AIProcess::AIProcess_GetLastGreeting() const
+TESTopicInfo* AIProcess::AIProcess_GetLastGreeting() const
 {
     return part ? part->value : 0;
 }
@@ -9422,11 +9430,11 @@ struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
 
-    void AIProcess_SetLastGreeting(void* value);
+    void AIProcess_SetLastGreeting(TESTopicInfo* value);
 };
 
 // Sets the part's setting, if there is a part.
-void AIProcess::AIProcess_SetLastGreeting(void* value)
+void AIProcess::AIProcess_SetLastGreeting(TESTopicInfo* value)
 {
     if (pHigh)
         pHigh->setting = value;
@@ -9447,11 +9455,11 @@ struct AIProcess {
     char unknown000[0x10];
     HighProcessData* part;
 
-    void* AIProcess_GetNextGreeting() const;
+    TESTopicInfo* AIProcess_GetNextGreeting() const;
 };
 
 // The part's value, or null when there is no part.
-void* AIProcess::AIProcess_GetNextGreeting() const
+TESTopicInfo* AIProcess::AIProcess_GetNextGreeting() const
 {
     return part ? part->value : 0;
 }
@@ -9471,11 +9479,11 @@ struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
 
-    void AIProcess_SetNextGreeting(void* value);
+    void AIProcess_SetNextGreeting(TESTopicInfo* value);
 };
 
 // Sets the part's setting, if there is a part.
-void AIProcess::AIProcess_SetNextGreeting(void* value)
+void AIProcess::AIProcess_SetNextGreeting(TESTopicInfo* value)
 {
     if (pHigh)
         pHigh->setting = value;
@@ -9816,10 +9824,10 @@ namespace ns_AIProcess_SetContinuingPackage {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetContinuingPackage(unsigned char v);
+    void SetContinuingPackage(bool v);
 };
 
-void AIProcess::SetContinuingPackage(unsigned char v) { if (pHigh) pHigh[0x577] = v; }
+void AIProcess::SetContinuingPackage(bool v) { if (pHigh) pHigh[0x577] = v; }
 }   // namespace ns_AIProcess_SetContinuingPackage
 
 // @f4 0x140e3d0e0
@@ -10070,10 +10078,10 @@ namespace ns_AIProcess_SetStartedConversation {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetStartedConversation(unsigned char v);
+    void SetStartedConversation(bool v);
 };
 
-void AIProcess::SetStartedConversation(unsigned char v) { if (pHigh) pHigh[0x591] = v; }
+void AIProcess::SetStartedConversation(bool v) { if (pHigh) pHigh[0x591] = v; }
 }   // namespace ns_AIProcess_SetStartedConversation
 
 // @f4 0x140e3d1c0
@@ -12594,11 +12602,11 @@ struct AIProcess {
     char unknown000[0x10];
     HighProcessData* pHigh;
 
-    void AIProcess_SetNumberGuardsArresting(uint32_t value);
+    void AIProcess_SetNumberGuardsArresting(int value);
 };
 
 // Sets the part's setting, if there is a part.
-void AIProcess::AIProcess_SetNumberGuardsArresting(uint32_t value)
+void AIProcess::AIProcess_SetNumberGuardsArresting(int value)
 {
     if (pHigh)
         pHigh->setting = value;
@@ -12610,10 +12618,10 @@ namespace ns_AIProcess_SetArrested {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetArrested(unsigned char v);
+    void SetArrested(bool v);
 };
 
-void AIProcess::SetArrested(unsigned char v) { if (pHigh) pHigh[0x581] = v; }
+void AIProcess::SetArrested(bool v) { if (pHigh) pHigh[0x581] = v; }
 }   // namespace ns_AIProcess_SetArrested
 
 // @f4 0x140e447f0
@@ -12665,7 +12673,7 @@ struct DataStruct
     uint32_t unk2c8;
 };
 
-extern "C" uint32_t AIProcess_GetBumped(AIProcess* self)
+extern "C" uint32_t AIProcess_GetBumped(const AIProcess* self)
 {
     void* data_ptr = self->pHigh;
 
@@ -13317,12 +13325,14 @@ void AIProcess_SetScriptHeadTrackTarget(uint64_t self, uint64_t apForActor, uint
 
 // @f4 0x140e45320
 namespace ns_AIProcess_SetCombatHeadTrackTarget {
+class Actor;
+class TESObjectREFR;
 struct Target;
 
 class MiddleHighProcessData;
 struct AIProcess
 {
-    void AIProcess_SetCombatHeadTrackTarget(void* a, void* b);
+    void AIProcess_SetCombatHeadTrackTarget(Actor* a, TESObjectREFR* b);
 
     char pad00[8];
     MiddleHighProcessData* pMiddleHigh;                // 0x08
@@ -13332,7 +13342,7 @@ struct AIProcess
 void* AIProcess_GetFaceAnimationData(AIProcess* owner, void* a);
 void SetHeadTrackTargetUtil(Target* target, void* first, void* a, uint32_t mode, void* b, void* extra);
 
-void AIProcess::AIProcess_SetCombatHeadTrackTarget(void* a, void* b)
+void AIProcess::AIProcess_SetCombatHeadTrackTarget(Actor* a, TESObjectREFR* b)
 {
     if (pHigh)
     {
@@ -13344,11 +13354,13 @@ void AIProcess::AIProcess_SetCombatHeadTrackTarget(void* a, void* b)
 
 // @f4 0x140e45380
 namespace ns_AIProcess_SetDialogHeadTrackTarget {
+class Actor;
+class TESObjectREFR;
 struct AIProcess;
 
 struct AIProcess
 {
-    void SetDialogHeadTrackTarget(void*, void*);
+    void SetDialogHeadTrackTarget(Actor*, TESObjectREFR*);
 
     uint8_t unknown000[0x8];
     uint64_t pMiddleHigh;
@@ -13359,7 +13371,7 @@ void SetHeadTrackTargetUtil(uint64_t, uint64_t, void*, int, void*, void*);
 void* AIProcess_GetFaceAnimationData(AIProcess*, void*);  // AIProcess::GetFaceAnimationData (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (function name, parameter names, class names)
-void AIProcess::SetDialogHeadTrackTarget(void* forActor, void* ref)
+void AIProcess::SetDialogHeadTrackTarget(Actor* forActor, TESObjectREFR* ref)
 {
     void* object;
 
@@ -13373,11 +13385,13 @@ void AIProcess::SetDialogHeadTrackTarget(void* forActor, void* ref)
 
 // @f4 0x140e453e0
 namespace ns_AIProcess_SetProcedureHeadTrackTarget {
+class Actor;
+class TESObjectREFR;
 struct AIProcess;
 
 struct AIProcess
 {
-    void SetProcedureHeadTrackTarget(void*, void*);
+    void SetProcedureHeadTrackTarget(Actor*, TESObjectREFR*);
 
     uint8_t unknown000[0x8];
     uint64_t pMiddleHigh;
@@ -13388,7 +13402,7 @@ void SetHeadTrackTargetUtil(uint64_t, uint64_t, void*, int, void*, void*);
 void* AIProcess_GetFaceAnimationData(AIProcess*, void*);  // AIProcess::GetFaceAnimationData (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (function name, parameter names, class names)
-void AIProcess::SetProcedureHeadTrackTarget(void* forActor, void* ref)
+void AIProcess::SetProcedureHeadTrackTarget(Actor* forActor, TESObjectREFR* ref)
 {
     void* object;
 
@@ -13402,6 +13416,7 @@ void AIProcess::SetProcedureHeadTrackTarget(void* forActor, void* ref)
 
 // @f4 0x140e45440
 namespace ns_AIProcess_ClearDefaultHeadTrackTarget {
+class Actor;
 extern "C" void* AIProcess_GetFaceAnimationData(void* self);
 extern "C" void OnNewHeadTrackTarget(void* a, void* b, void* c, void* d);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -13414,7 +13429,7 @@ struct AIProcess {
     void* pHigh;
 };
 
-extern "C" void AIProcess_ClearDefaultHeadTrackTarget(AIProcess* self, void* arg)
+extern "C" void AIProcess_ClearDefaultHeadTrackTarget(AIProcess* self, Actor* arg)
 {
     if (self->pHigh != nullptr) {
         void* rax = AIProcess_GetFaceAnimationData(self);
@@ -13430,11 +13445,12 @@ extern "C" void AIProcess_ClearDefaultHeadTrackTarget(AIProcess* self, void* arg
 
 // @f4 0x140e454a0
 namespace ns_AIProcess_ClearActionHeadTrackTarget {
+class Actor;
 struct AIProcess;
 
 struct AIProcess
 {
-    void ClearActionHeadTrackTarget(void*, bool);
+    void ClearActionHeadTrackTarget(Actor*, bool);
 
     uint8_t unknown000[0x8];
     uint64_t pMiddleHigh;
@@ -13445,7 +13461,7 @@ void ClearHeadTrackTarget_OptionalDefaultHold(uint64_t, uint64_t, void*, int, bo
 void* AIProcess_GetFaceAnimationData(AIProcess*, void*);  // AIProcess::GetFaceAnimationData (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (function name, parameter names, class names)
-void AIProcess::ClearActionHeadTrackTarget(void* forActor, bool holdDefault)
+void AIProcess::ClearActionHeadTrackTarget(Actor* forActor, bool holdDefault)
 {
     void* object;
 
@@ -13553,6 +13569,7 @@ void AIProcess::ClearDialogHeadTrackTarget(Actor *apForActor, bool abHoldDefault
 
 // @f4 0x140e45650
 namespace ns_AIProcess_ClearProcedureHeadTrackTarget {
+class Actor;
 extern "C" void* AIProcess_GetFaceAnimationData(void* self);
 extern "C" void ClearHeadTrackTarget_OptionalDefaultHold(void* a, void* b, void* c, uint32_t d, uint8_t e, void* f);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
@@ -13566,7 +13583,7 @@ struct AIProcess {
     HighProcessData* pHigh;
 };
 
-extern "C" void AIProcess_ClearProcedureHeadTrackTarget(AIProcess* self, void* apForActor, uint8_t abHoldDefault)
+extern "C" void AIProcess_ClearProcedureHeadTrackTarget(AIProcess* self, Actor* apForActor, bool abHoldDefault)
 {
     if (self->pHigh != nullptr) {
         void* rax = AIProcess_GetFaceAnimationData(self);
@@ -13589,6 +13606,7 @@ extern "C" void AIProcess_ClearProcedureHeadTrackTarget(AIProcess* self, void* a
 
 // @f4 0x140e456f0
 namespace ns_AIProcess_ResetEyeTracking {
+class Actor;
 extern uint32_t EyeTrackingService_uiInvalidEyeHandleC;
 
 struct HighProcessData
@@ -13601,14 +13619,14 @@ struct AIProcess
 {
 	char pad[0x10];
 	HighProcessData* pHigh;   // 0x10
-	void AIProcess_ResetEyeTracking(void* arg);
+	void AIProcess_ResetEyeTracking(Actor* arg);
 };
 
 void EyeTrackingService_RemoveEyeTarget(uint32_t* id, uint32_t value);
 void* AIProcess_GetFaceAnimationData(AIProcess* self, void* arg);
 void SetupEyeTrackingTarget(HighProcessData* target, void* arg, void* b, void* c);
 
-void AIProcess::AIProcess_ResetEyeTracking(void* arg)
+void AIProcess::AIProcess_ResetEyeTracking(Actor* arg)
 {
 	if (pHigh) {
 		uint32_t* id = &pHigh->id;
@@ -13934,7 +13952,7 @@ struct DataStruct
     uint8_t flag;
 };
 
-extern "C" bool AIProcess_CanSetCombatHeadTrackTarget(AIProcess* self)
+extern "C" bool AIProcess_CanSetCombatHeadTrackTarget(const AIProcess* self)
 {
     DataStruct* data = (DataStruct*)self->pHigh;
     if (data != nullptr)
@@ -14368,13 +14386,13 @@ struct AIProcess {
     uint8_t* pHigh;
 };
 
-extern "C" void AIProcess_SetDeathForceDirection(AIProcess* self, NiPoint3* value)
+extern "C" void AIProcess_SetDeathForceDirection(AIProcess* self, const NiPoint3& value)
 {
     uint8_t* target = self->pHigh;
     if (target != nullptr) {
-        *reinterpret_cast<uint32_t*>(target + 0x348) = value->x;
-        *reinterpret_cast<uint32_t*>(target + 0x34C) = value->y;
-        *reinterpret_cast<uint32_t*>(target + 0x350) = value->z;
+        *reinterpret_cast<uint32_t*>(target + 0x348) = value.x;
+        *reinterpret_cast<uint32_t*>(target + 0x34C) = value.y;
+        *reinterpret_cast<uint32_t*>(target + 0x350) = value.z;
         NiPoint3_Unitize(self->pHigh + 0x348);
     }
 }
@@ -14395,7 +14413,7 @@ struct DataStruct
     uint8_t unk580;
 };
 
-extern "C" uint8_t AIProcess_GetAllowDeathForce(AIProcess* self)
+extern "C" uint8_t AIProcess_GetAllowDeathForce(const AIProcess* self)
 {
     void* data_ptr = self->pHigh;
 
@@ -14414,10 +14432,10 @@ namespace ns_AIProcess_SetAllowDeathForce {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetAllowDeathForce(unsigned char v);
+    void SetAllowDeathForce(bool v);
 };
 
-void AIProcess::SetAllowDeathForce(unsigned char v) { if (pHigh) pHigh[0x580] = v; }
+void AIProcess::SetAllowDeathForce(bool v) { if (pHigh) pHigh[0x580] = v; }
 }   // namespace ns_AIProcess_SetAllowDeathForce
 
 // @f4 0x140e46030
@@ -14434,11 +14452,11 @@ struct AIProcess {
     char unknown000[0x10];
     HighProcessData* part;
 
-    void* AIProcess_GetCurrentProcessIdle() const;
+    TESIdleForm* AIProcess_GetCurrentProcessIdle() const;
 };
 
 // The part's value, or null when there is no part.
-void* AIProcess::AIProcess_GetCurrentProcessIdle() const
+TESIdleForm* AIProcess::AIProcess_GetCurrentProcessIdle() const
 {
     return part ? part->value : 0;
 }
@@ -15162,6 +15180,7 @@ void AIProcess::AIProcess_SetCurrentVoiceState(uint32_t value)
 
 // @f4 0x140e46ea0
 namespace ns_AIProcess_GetCurrentShout {
+class TESShout;
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
@@ -15186,7 +15205,7 @@ struct DataStruct
     uint32_t unk50;
 };
 
-extern "C" uint32_t AIProcess_GetCurrentShoutVariation(AIProcess* self)
+extern "C" uint32_t AIProcess_GetCurrentShoutVariation(const AIProcess* self)
 {
     void* data_ptr = self->pHigh;
 
@@ -15321,7 +15340,7 @@ struct ActorValueInfo {
     uint32_t eAVType;
 };
 
-extern "C" float AIProcess_GetRegenDelay(AIProcess* self, ActorValueInfo* arg)
+extern "C" float AIProcess_GetRegenDelay(const AIProcess* self, ActorValueInfo* arg)
 {
     uint8_t* p = self->pHigh;
     if (p == nullptr) {
@@ -15552,10 +15571,10 @@ namespace ns_AIProcess_SetAllowForceReadyWeapon {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetAllowForceReadyWeapon(unsigned char v);
+    void SetAllowForceReadyWeapon(bool v);
 };
 
-void AIProcess::SetAllowForceReadyWeapon(unsigned char v) { if (pHigh) pHigh[0x57b] = v; }
+void AIProcess::SetAllowForceReadyWeapon(bool v) { if (pHigh) pHigh[0x57b] = v; }
 }   // namespace ns_AIProcess_SetAllowForceReadyWeapon
 
 // @f4 0x140e47470
@@ -15573,10 +15592,10 @@ namespace ns_AIProcess_SetProcedureDoesEquip {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetProcedureDoesEquip(unsigned char v);
+    void SetProcedureDoesEquip(bool v);
 };
 
-void AIProcess::SetProcedureDoesEquip(unsigned char v) { if (pHigh) pHigh[0x588] = v; }
+void AIProcess::SetProcedureDoesEquip(bool v) { if (pHigh) pHigh[0x588] = v; }
 }   // namespace ns_AIProcess_SetProcedureDoesEquip
 
 // @f4 0x140e474b0
@@ -15746,10 +15765,10 @@ namespace ns_AIProcess_QueueUpdateMovmentTypeCache {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void QueueUpdateMovmentTypeCache(unsigned char v);
+    void QueueUpdateMovmentTypeCache(bool v);
 };
 
-void AIProcess::QueueUpdateMovmentTypeCache(unsigned char v) { if (pHigh) pHigh[0x597] = v; }
+void AIProcess::QueueUpdateMovmentTypeCache(bool v) { if (pHigh) pHigh[0x597] = v; }
 }   // namespace ns_AIProcess_QueueUpdateMovmentTypeCache
 
 // @f4 0x140e47960
@@ -15773,7 +15792,7 @@ struct AIProcess {
     void* pHigh;
 };
 
-extern "C" bool AIProcess_GetCachedMovementType(AIProcess* self, void* arg)
+extern "C" bool AIProcess_GetCachedMovementType(const AIProcess* self, void* arg)
 {
     void* p = self->pHigh;
     if (p != nullptr) {
@@ -15931,11 +15950,11 @@ struct AIProcess {
     char unknown000[0x10];
     HighProcessData* part;
 
-    void* AIProcess_GetCrimeReaction() const;
+    Crime* AIProcess_GetCrimeReaction() const;
 };
 
 // The part's value, or null when there is no part.
-void* AIProcess::AIProcess_GetCrimeReaction() const
+Crime* AIProcess::AIProcess_GetCrimeReaction() const
 {
     return part ? part->value : 0;
 }
@@ -15956,10 +15975,10 @@ namespace ns_AIProcess_FreezeGraphLocomotionChannel {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void FreezeGraphLocomotionChannel(unsigned char v);
+    void FreezeGraphLocomotionChannel(bool v);
 };
 
-void AIProcess::FreezeGraphLocomotionChannel(unsigned char v) { if (pHigh) pHigh[0x58c] = v; }
+void AIProcess::FreezeGraphLocomotionChannel(bool v) { if (pHigh) pHigh[0x58c] = v; }
 }   // namespace ns_AIProcess_FreezeGraphLocomotionChannel
 
 // @f4 0x140e47af0
@@ -15977,10 +15996,10 @@ namespace ns_AIProcess_FreezeGraphLocomotionEvents {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void FreezeGraphLocomotionEvents(unsigned char v);
+    void FreezeGraphLocomotionEvents(bool v);
 };
 
-void AIProcess::FreezeGraphLocomotionEvents(unsigned char v) { if (pHigh) pHigh[0x58d] = v; }
+void AIProcess::FreezeGraphLocomotionEvents(bool v) { if (pHigh) pHigh[0x58d] = v; }
 }   // namespace ns_AIProcess_FreezeGraphLocomotionEvents
 
 // @f4 0x140e47b30
@@ -16389,11 +16408,11 @@ struct AIProcess {
     char unknown000[0x10];
     HighProcessData* part;
 
-    void* AIProcess_GetReanimateSpell() const;
+    MagicItem* AIProcess_GetReanimateSpell() const;
 };
 
 // The part's value, or null when there is no part.
-void* AIProcess::AIProcess_GetReanimateSpell() const
+MagicItem* AIProcess::AIProcess_GetReanimateSpell() const
 {
     return part ? part->value : 0;
 }
@@ -16412,7 +16431,7 @@ struct HighProcessData {
 struct AIProcess {
     uint8_t unk00[0x10];
     HighProcessData* pHigh;
-    void SetReanimateData(uint32_t* keyValue, void* ptr);
+    void SetReanimateData(uint32_t* keyValue, MagicItem* ptr);
 };
 
 struct SettingsKey {
@@ -16421,7 +16440,7 @@ struct SettingsKey {
 
 SettingsKey* BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(SettingsKey** out, void* source);
 
-void AIProcess::SetReanimateData(uint32_t* keyValue, void* ptr)
+void AIProcess::SetReanimateData(uint32_t* keyValue, MagicItem* ptr)
 {
     if (pHigh != 0) {
         SettingsKey* key;
@@ -16437,10 +16456,10 @@ namespace ns_AIProcess_SetFarGeometry {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetFarGeometry(unsigned char v);
+    void SetFarGeometry(bool v);
 };
 
-void AIProcess::SetFarGeometry(unsigned char v) { if (pHigh) pHigh[0x587] = v; }
+void AIProcess::SetFarGeometry(bool v) { if (pHigh) pHigh[0x587] = v; }
 }   // namespace ns_AIProcess_SetFarGeometry
 
 // @f4 0x140e48330
@@ -17932,10 +17951,10 @@ namespace ns_AIProcess_SetSkippedLastUpdate {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetSkippedLastUpdate(unsigned char v);
+    void SetSkippedLastUpdate(bool v);
 };
 
-void AIProcess::SetSkippedLastUpdate(unsigned char v) { if (pHigh) pHigh[0x56e] = v; }
+void AIProcess::SetSkippedLastUpdate(bool v) { if (pHigh) pHigh[0x56e] = v; }
 }   // namespace ns_AIProcess_SetSkippedLastUpdate
 
 // @f4 0x140e48680
@@ -18121,10 +18140,10 @@ struct AIProcess
     MiddleHighProcessData* pMiddleHigh;
     HighProcessData* pHigh;
 
-    void AIProcess_SetPlayerActivated(uint8_t status);
+    void AIProcess_SetPlayerActivated(bool status);
 };
 
-void AIProcess::AIProcess_SetPlayerActivated(uint8_t status)
+void AIProcess::AIProcess_SetPlayerActivated(bool status)
 {
     HighProcessData* process = pHigh;
     if (process)
@@ -18929,7 +18948,7 @@ struct AIProcess {
     HighProcessData* pHigh;
 };
 
-extern "C" bool AIProcess_QPathingIdleSelectionEnums(AIProcess* self, uint32_t* out)
+extern "C" bool AIProcess_QPathingIdleSelectionEnums(const AIProcess* self, uint32_t* out)
 {
     HighProcessData* sub = self->pHigh;
     bool result = sub != nullptr;
@@ -19016,10 +19035,10 @@ namespace ns_AIProcess_SetApproachingAutoTeleportDoor {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetApproachingAutoTeleportDoor(unsigned char v);
+    void SetApproachingAutoTeleportDoor(bool v);
 };
 
-void AIProcess::SetApproachingAutoTeleportDoor(unsigned char v) { if (pHigh) pHigh[0x57f] = v; }
+void AIProcess::SetApproachingAutoTeleportDoor(bool v) { if (pHigh) pHigh[0x57f] = v; }
 }   // namespace ns_AIProcess_SetApproachingAutoTeleportDoor
 
 // @f4 0x140e49310
@@ -19124,11 +19143,11 @@ struct AIProcess {
     char unknown000[0x10];
     HighProcessData* part;
 
-    void* AIProcess_GetTalkIdle() const;
+    TESIdleForm* AIProcess_GetTalkIdle() const;
 };
 
 // The part's value, or null when there is no part.
-void* AIProcess::AIProcess_GetTalkIdle() const
+TESIdleForm* AIProcess::AIProcess_GetTalkIdle() const
 {
     return part ? part->value : 0;
 }
@@ -19157,6 +19176,7 @@ void AIProcess_SetTalkIdle(uint64_t self, uint64_t apIdle)
 
 // @f4 0x140e49510
 namespace ns_AIProcess_SetEyeTrackingState {
+class Actor;
 extern "C" void* AIProcess_GetFaceAnimationData(void* self, void* a);
 extern "C" void SetupEyeTrackingTarget(void* self, void* a, uint32_t b, void* c);
 extern "C" void EyeTrackingService_RemoveEyeTarget(void* a, void* b);
@@ -19168,7 +19188,7 @@ struct AIProcess {
     uint8_t* pHigh;
 };
 
-extern "C" void AIProcess_SetEyeTrackingState(AIProcess* self, bool flag, void* arg)
+extern "C" void AIProcess_SetEyeTrackingState(AIProcess* self, bool flag, Actor* arg)
 {
     if (flag) {
         if (arg == nullptr) {
@@ -19547,10 +19567,10 @@ namespace ns_AIProcess_SetAnimationActiveFlag {
 struct AIProcess {
     char m_pad_0x0[0x10];
     char* pHigh;
-    void SetAnimationActiveFlag(unsigned char v);
+    void SetAnimationActiveFlag(bool v);
 };
 
-void AIProcess::SetAnimationActiveFlag(unsigned char v) { if (pHigh) pHigh[0x578] = v; }
+void AIProcess::SetAnimationActiveFlag(bool v) { if (pHigh) pHigh[0x578] = v; }
 }   // namespace ns_AIProcess_SetAnimationActiveFlag
 
 // @f4 0x140e4b2b0
@@ -20708,6 +20728,7 @@ bool AIProcess::ProcessEatOneHour_High(Actor* apActor)
 
 // @f4 0x140e5aea0
 namespace ns_AIProcess_ProcessSurfaceOneHour_High {
+class AIProcess;
 // AIProcess::ProcessSurfaceOneHour_High  // src: PDB 1.10.155
 
 extern unsigned char MemoryManager_Instance_cbuffer[];
@@ -20731,7 +20752,7 @@ void __fastcall Actor_BuildRequest_TESObjectCELL(Actor*, PathingRequest**, NiPoi
 void __fastcall Actor_SetPathfindingGoal_BSTSmartPointer(Actor*, PathingRequest**);
 void __fastcall AIProcess_ClearRunOncePackage(void*, Actor*);
 
-void __fastcall AIProcess_ProcessSurfaceOneHour_High(void* this_, Actor* apActor)
+void __fastcall AIProcess_ProcessSurfaceOneHour_High(AIProcess* this_, Actor* apActor)
 {
     if (apActor == nullptr)
         return;

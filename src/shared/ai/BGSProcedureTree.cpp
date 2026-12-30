@@ -318,6 +318,7 @@ void BGSProcedureTreeConditionalItem::Load(TESFile* file)
 
 // @f4 0x140705990
 namespace ns_BGSProcedureTreeConditionalItem_CreateExecState {
+class BGSProcedureTreeConditionalItem;
 extern "C" void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 extern "C" void* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* self, void* arg);
 
@@ -419,6 +420,7 @@ extern "C" void BGSProcedureTreeProcedure_dtor(BGSProcedureTreeProcedure* self)
 
 // @f4 0x140705aa0
 namespace ns_BGSProcedureTreeProcedure_Copy {
+class TESForm;
 class BSFixedString;
 
 class IProcedure
@@ -497,10 +499,10 @@ public:
     TESCondition children;
     IProcedure* item;
 
-    void Copy(const BGSProcedureTreeProcedure* other, void* context);
+    void Copy(const BGSProcedureTreeProcedure* other, TESForm* context);
 };
 
-void BGSProcedureTreeProcedure::Copy(const BGSProcedureTreeProcedure* other, void* context)
+void BGSProcedureTreeProcedure::Copy(const BGSProcedureTreeProcedure* other, TESForm* context)
 {
     TESCondition_Copy(&children, &other->children, context);
     if (other) {
@@ -676,6 +678,7 @@ void BGSProcedureTreeProcedure::Load(TESFile* apFile)
 
 // @f4 0x140705c70
 namespace ns_BGSProcedureTreeProcedure_InitItem {
+class TESForm;
 extern "C" void TESCondition_InitItem(void* self);
 
 class IProcedure;
@@ -685,7 +688,7 @@ struct BGSProcedureTreeProcedure {
     IProcedure* pProcedure;
 };
 
-extern "C" void BGSProcedureTreeProcedure_InitItem(BGSProcedureTreeProcedure* self, void* arg)
+extern "C" void BGSProcedureTreeProcedure_InitItem(BGSProcedureTreeProcedure* self, TESForm* arg)
 {
     TESCondition_InitItem(reinterpret_cast<uint8_t*>(self) + 8);
     void* p = self->pProcedure;
@@ -1551,7 +1554,7 @@ struct BGSProcedureTreeBranch
     uint32_t ChildrenA_iSize;
 };
 
-void BGSProcedureTreeBranch_SetParameterListToPointerMode(BGSProcedureTreeBranch* object, void* value, uint8_t flag)
+void BGSProcedureTreeBranch_SetParameterListToPointerMode(BGSProcedureTreeBranch* object, void* value, bool flag)
 {
     uint32_t count = object->ChildrenA_iSize;
     if (count == 0)
@@ -1594,7 +1597,7 @@ struct BGSProcedureTreeBranch
     uint32_t ChildrenA_iSize;
 };
 
-void BGSProcedureTreeBranch_GetCanSucceed(BGSProcedureTreeBranch* container)
+void BGSProcedureTreeBranch_GetCanSucceed(const BGSProcedureTreeBranch* container)
 {
     uint32_t count = container->ChildrenA_iSize;
     bool done = false;
@@ -2908,7 +2911,7 @@ struct BGSProcedureTreeSimultaneous
     void* pFlagOverrides;
 };
 
-extern "C" void BGSProcedureTreeSimultaneous_SetFlagOverrides(BGSProcedureTreeSimultaneous* self, void* newPtr)
+extern "C" void BGSProcedureTreeSimultaneous_SetFlagOverrides(BGSProcedureTreeSimultaneous* self, BGSPackageFlagOverrides* newPtr)
 {
     void* oldPtr = self->pFlagOverrides;
     if (oldPtr != nullptr) {
@@ -3080,16 +3083,16 @@ struct BGSProcedureTreeSimultaneous  // src: PDB 1.10.155
     char pad1[8];                  // +0x18
     unsigned int childCount;       // +0x20
 
-    bool ValidateExecState(const IProcedureTreeExecState* arState);  // src: PDB 1.10.155
+    bool ValidateExecState(const IProcedureTreeExecState& arState);  // src: PDB 1.10.155
 };
 
-bool BGSProcedureTreeSimultaneous::ValidateExecState(const IProcedureTreeExecState* arState)
+bool BGSProcedureTreeSimultaneous::ValidateExecState(const IProcedureTreeExecState& arState)
 {
-    const BSFixedString* stateType = arState->QType();
+    const BSFixedString* stateType = arState.QType();
     bool valid = QType()->pData == stateType->pData;
     if (valid)
     {
-        unsigned int count = arState->childCount;
+        unsigned int count = arState.childCount;
         unsigned int index = 0;
         if (count != 0)
         {
@@ -3097,7 +3100,7 @@ bool BGSProcedureTreeSimultaneous::ValidateExecState(const IProcedureTreeExecSta
             {
                 if (!valid)
                     break;
-                const ProcedureChildInfo* info = &arState->children[index];
+                const ProcedureChildInfo* info = &arState.children[index];
                 IProcedureTreeExecState* childState = info->pExecState;
                 if (childState != nullptr)
                 {
@@ -3171,6 +3174,7 @@ bool BGSProcedureTreeSimultaneous::GetCanSucceed()
 
 // @f4 0x1407075a0
 namespace ns_BGSProcedureTreeSimultaneousExecState_ChildInfo_SaveGame {
+class CustomActorPackageData;
 extern const char str_empty[];
 
 struct BGSSaveFormBuffer {
@@ -3184,7 +3188,7 @@ struct ChildInfo {
     uint32_t value;
     uint8_t unk04[4];
     void* object;
-    void SaveGame(BGSSaveFormBuffer* buffer, void* arg);
+    void SaveGame(BGSSaveFormBuffer* buffer, CustomActorPackageData* arg);
 };
 
 struct Object {
@@ -3201,7 +3205,7 @@ void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t capacity
 void BGSSaveGameBuffer_SaveString(BGSSaveFormBuffer* buffer, const void* data, uint32_t size);
 void* BSFixedString_QString(void* something);
 
-void ChildInfo::SaveGame(BGSSaveFormBuffer* buffer, void* arg)
+void ChildInfo::SaveGame(BGSSaveFormBuffer* buffer, CustomActorPackageData* arg)
 {
     uint32_t value = this->value;
     uint32_t newSize = buffer->iBufferPosition + 4;
@@ -3316,6 +3320,8 @@ void BGSProcedureTreeSimultaneousExecState_SaveGame(BGSProcedureTreeSimultaneous
 
 // @f4 0x140707870
 namespace ns_BGSProcedureTreeSimultaneousExecState_LoadGame {
+class BGSLoadFormBuffer;
+class CustomActorPackageData;
 struct Entry {
     uint8_t unk00[0x10];
 };
@@ -3329,7 +3335,7 @@ uint32_t BGSLoadGameBuffer_LoadVariableSizedValue(void* stream);
 void BSTArray_SetSize_BGSProcedureTreeSimultaneousExecState(Entry** array, uint32_t count);
 void BGSProcedureTreeSimultaneousExecState_ChildInfo_LoadGame(Entry* entry, void* stream, void* context);
 
-void BGSProcedureTreeSimultaneousExecState_LoadGame(BGSProcedureTreeSimultaneousExecState* owner, void* stream, void* context)
+void BGSProcedureTreeSimultaneousExecState_LoadGame(BGSProcedureTreeSimultaneousExecState* owner, BGSLoadFormBuffer* stream, CustomActorPackageData* context)
 {
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
     BSTArray_SetSize_BGSProcedureTreeSimultaneousExecState(&owner->ChildInfoA_pBuffer, count);

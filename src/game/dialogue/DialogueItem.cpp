@@ -117,7 +117,7 @@ void* ResponseListWrapper_ClearResponseList(void*);
 void* TESTopicInfo_CloneResponseList(void*, void*);
 void* DialogueResponse_ctor_TESTopic(void*, void*, void*, void*, void*, void*);
 
-void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, void* apQuest, void* apTopic, void* apInfo, void* apSpeaker)
+void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, TESQuest* apQuest, TESTopic* apTopic, TESTopicInfo* apInfo, TESObjectREFR* apSpeaker)
 {
     StackObj70 lResponseList;
     StackObj30 functor;
@@ -504,14 +504,15 @@ void DialogueItem_SetCurrentResponse(SearchArray* array, void* target)
 
 // @f4 0x140ca0d90
 namespace ns_DialogueItem_GetDialogueResponseIndex {
+class DialogueResponse;
 struct DialogueItem {
     void** lResponses_pBuffer;
     void* reserved;
     unsigned lResponses_iSize;
-    int GetDialogueResponseIndex(void* target);
+    int GetDialogueResponseIndex(DialogueResponse* target);
 };
 
-int DialogueItem::GetDialogueResponseIndex(void* target) {
+int DialogueItem::GetDialogueResponseIndex(DialogueResponse* target) {
     int found = -1;
     for (unsigned i = 0; i < lResponses_iSize; i++) {
         if (found != -1)

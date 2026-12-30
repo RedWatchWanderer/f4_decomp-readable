@@ -109,7 +109,7 @@ struct Arg8
 extern void* NiPSysRotationModifier_vftable[];
 void NiPSysModifier_ctor_BSFixedString(NiPSysRotationModifier*, const BSFixedString&, unsigned int);
 
-NiPSysRotationModifier* NiPSysRotationModifier_ctor(NiPSysRotationModifier* apThis, const char* apArg1, float afArg2, float afArg3, unsigned char auiArg4, float afArg5, float afArg6, unsigned char auiArg7, Arg8* apArg8)
+NiPSysRotationModifier* NiPSysRotationModifier_ctor(NiPSysRotationModifier* apThis, const char* apArg1, float afArg2, float afArg3, bool auiArg4, float afArg5, float afArg6, bool auiArg7, Arg8* apArg8)
 {
 	NiPSysModifier_ctor_BSFixedString(apThis, BSFixedString(apArg1), 0xbb8);
 	apThis->m_fInitialRotSpeed = afArg2;

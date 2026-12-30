@@ -249,11 +249,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementPostUpdateArbiter's vtable); the function's name is not known. Keeps the registry at +0xA0 and asks it
 // for its two interfaces, stored at +0x18 and +0x20.
-void MovementPostUpdateArbiter_RegisterWithController(MovementPostUpdateArbiter* object, IMovementControllerRegisterInterface* registry)
+void MovementPostUpdateArbiter_RegisterWithController(MovementPostUpdateArbiter* object, IMovementControllerRegisterInterface& registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xA0) = registry;
-    registry->Find(&IMovementQueryDeltas_TypeString, bytes + 0x18);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xA0) = &registry;
+    registry.Find(&IMovementQueryDeltas_TypeString, bytes + 0x18);
     (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0xA0))->Find(&IMovementDeltaStore_TypeString, bytes + 0x20);
 }
 }   // namespace ns_MovementPostUpdateArbiter_RegisterWithController
@@ -356,16 +356,16 @@ struct IMovementState
     virtual void DoGetEulerAngles(void*);
 };
 
-void MovementPostUpdateArbiter_UpdateSmallDelta(MovementPostUpdateArbiter* apArg1, MovementUpdateDataSmallDelta* apArg2)
+void MovementPostUpdateArbiter_UpdateSmallDelta(MovementPostUpdateArbiter* apArg1, MovementUpdateDataSmallDelta& apArg2)
 {
     apArg1->bLastDeltaRequestedStored = 0;
-    _mm_store_ps((float*)&apArg1->m30, _mm_load_ps((const float*)&apArg2->mf0));
-    _mm_store_ps((float*)&apArg1->m40, _mm_load_ps((const float*)&apArg2->m100));
-    apArg1->State_LastOutputData_fMovementSpeed = apArg2->HandlerOutputData_fMovementSpeed;
-    apArg1->State_LastOutputData_fTimeDelta = apArg2->HandlerOutputData_fTimeDelta;
+    _mm_store_ps((float*)&apArg1->m30, _mm_load_ps((const float*)&apArg2.mf0));
+    _mm_store_ps((float*)&apArg1->m40, _mm_load_ps((const float*)&apArg2.m100));
+    apArg1->State_LastOutputData_fMovementSpeed = apArg2.HandlerOutputData_fMovementSpeed;
+    apArg1->State_LastOutputData_fTimeDelta = apArg2.HandlerOutputData_fTimeDelta;
     apArg1->pMovementState->DoGetLocation(&apArg1->m70);
     apArg1->pMovementState->DoGetEulerAngles(&apArg1->m7c);
-    apArg1->State_fLastFrameDelta = apArg2->HandlerOutputData_fTimeDelta;
+    apArg1->State_fLastFrameDelta = apArg2.HandlerOutputData_fTimeDelta;
 }
 }   // namespace ns_MovementPostUpdateArbiter_UpdateSmallDelta
 
@@ -481,30 +481,30 @@ public:
 	virtual unsigned __int64 V10(unsigned int);
 };
 
-void MovementPostUpdateArbiter_SaveGame(MovementPostUpdateArbiter* apThis, BSPathingStreamWrite* apArg1)
+void MovementPostUpdateArbiter_SaveGame(const MovementPostUpdateArbiter* apThis, BSPathingStreamWrite& apArg1)
 {
-	apArg1->V1(apThis->State_LastOutputData_MovementRotation_x);
-	apArg1->V1(apThis->State_LastOutputData_MovementRotation_y);
-	apArg1->V1(apThis->State_LastOutputData_MovementRotation_z);
-	apArg1->V1(apThis->State_LastOutputData_fMovementSpeed);
-	apArg1->V1(apThis->State_LastOutputData_RotationSpeed_x);
-	apArg1->V1(apThis->State_LastOutputData_RotationSpeed_y);
-	apArg1->V1(apThis->State_LastOutputData_RotationSpeed_z);
-	apArg1->V1(apThis->State_LastLocation_x);
-	apArg1->V1(apThis->State_LastLocation_y);
-	apArg1->V1(apThis->State_LastLocation_z);
-	apArg1->V1(apThis->State_LastOrientation_x);
-	apArg1->V1(apThis->State_LastOrientation_y);
-	apArg1->V1(apThis->State_LastOrientation_z);
-	apArg1->V1(apThis->State_fLastFrameDelta);
-	unsigned __int64 u9c2 = apArg1->V10(apThis->bLastDeltaRequestedStored);
+	apArg1.V1(apThis->State_LastOutputData_MovementRotation_x);
+	apArg1.V1(apThis->State_LastOutputData_MovementRotation_y);
+	apArg1.V1(apThis->State_LastOutputData_MovementRotation_z);
+	apArg1.V1(apThis->State_LastOutputData_fMovementSpeed);
+	apArg1.V1(apThis->State_LastOutputData_RotationSpeed_x);
+	apArg1.V1(apThis->State_LastOutputData_RotationSpeed_y);
+	apArg1.V1(apThis->State_LastOutputData_RotationSpeed_z);
+	apArg1.V1(apThis->State_LastLocation_x);
+	apArg1.V1(apThis->State_LastLocation_y);
+	apArg1.V1(apThis->State_LastLocation_z);
+	apArg1.V1(apThis->State_LastOrientation_x);
+	apArg1.V1(apThis->State_LastOrientation_y);
+	apArg1.V1(apThis->State_LastOrientation_z);
+	apArg1.V1(apThis->State_fLastFrameDelta);
+	unsigned __int64 u9c2 = apArg1.V10(apThis->bLastDeltaRequestedStored);
 	unsigned __int64 v0;
 	v0 = u9c2;
 	if (apThis->bLastDeltaRequestedStored)
 	{
-	apArg1->V1(apThis->LastDeltaRequested_x);
-	apArg1->V1(apThis->LastDeltaRequested_y);
-	unsigned __int64 f982 = apArg1->V1(apThis->LastDeltaRequested_z);
+	apArg1.V1(apThis->LastDeltaRequested_x);
+	apArg1.V1(apThis->LastDeltaRequested_y);
+	unsigned __int64 f982 = apArg1.V1(apThis->LastDeltaRequested_z);
 	v0 = f982;
 	}
 }

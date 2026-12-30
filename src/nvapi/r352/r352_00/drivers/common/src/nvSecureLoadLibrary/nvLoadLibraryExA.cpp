@@ -11,7 +11,7 @@ extern "C" HINSTANCE* __cdecl nvLoadLibraryExW(const wchar_t* pszFileName, int b
 wchar_t* CreateUnicodeStringFromAscii(const char* pszString);
 
 // src: PC_PDB_2019 0x14296bbe0 (ANSI form of nvLoadLibraryExW)
-extern "C" HINSTANCE* __cdecl nvLoadLibraryExA(const char* pszFileName, int bReserved, unsigned long dwFlags)
+extern "C" HINSTANCE* __cdecl nvLoadLibraryExA(const char* pszFileName, unsigned long bReserved, int dwFlags)
 {
     HINSTANCE* hResult = 0;
     wchar_t* pszWideFileName = 0;

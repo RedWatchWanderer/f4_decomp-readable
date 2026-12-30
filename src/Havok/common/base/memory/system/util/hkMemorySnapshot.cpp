@@ -146,6 +146,7 @@ hkMemorySnapshot::hkMemorySnapshot(const hkMemorySnapshot& rhs)
 
 // @f4 0x141a7c7c0
 namespace ns_hkMemorySnapshot_setAllocator {
+class hkMemoryAllocator;
 struct hkMemorySnapshot;
 
 struct hkMemorySnapshot
@@ -153,11 +154,11 @@ struct hkMemorySnapshot
     void* m0; // +0x0
     uint8_t pad8[0x48];
     void* m50; // +0x50
-    void setAllocator(void* apArg2);
+    void setAllocator(hkMemoryAllocator* apArg2);
 };
 
 
-void hkMemorySnapshot::setAllocator(void* apArg2)
+void hkMemorySnapshot::setAllocator(hkMemoryAllocator* apArg2)
 {
     m0 = apArg2;
     m50 = apArg2;
@@ -393,7 +394,7 @@ hkMemorySnapshot::ProviderId hkMemorySnapshot::addProvider(const char* name, Pro
 namespace ns_hkMemorySnapshot_addParentProvider {
 extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
 
-void hkMemorySnapshot_addParentProvider(uint64_t *self,int provider,uint32_t parent)
+void hkMemorySnapshot_addParentProvider(uint64_t *self,int provider,int parent)
 {
   int64_t value1;
 

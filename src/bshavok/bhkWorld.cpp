@@ -152,10 +152,11 @@ void hclBSWorld::RemoveClothInstances(const ObjectList& objects)
 
 // @f4 0x141d6c710
 namespace ns_hclBSWorld_GetReadLock {
+class hclBSWorld;
 extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
-extern "C" void hclBSWorld_GetReadLock(void* self, void** other)
+extern "C" void hclBSWorld_GetReadLock(hclBSWorld* self, void** other)
 {
     void* p = reinterpret_cast<uint8_t*>(self) + 0xA0;
     if (p != *other) {
@@ -906,13 +907,14 @@ void hknpBSWorld::setBodyKeyframed(hknpBodyId bodyId, hknpWorld::RebuildCachesMo
 
 // @f4 0x141d6d630
 namespace ns_hknpBSWorld_setBodyMass {
+class hknpBSWorld;
 // hknpBSWorld_setBodyMass: a sort entry point: passes the range and the (empty) comparison object on to hknpWorld_setBodyMass. The
 // comparison object travels by value, which is why the call is not a tail jump.
 // src: reasoned (the shape of a std::sort-style wrapper; name unknown)
 
 void hknpWorld_setBodyMass(void* a_first, void* a_last, Less a_pred);
 
-void hknpBSWorld_setBodyMass(void* a_first, void* a_last, Less a_pred)
+void hknpBSWorld_setBodyMass(hknpBSWorld* a_first, void* a_last, Less a_pred)
 {
     hknpWorld_setBodyMass(a_first, a_last, a_pred);
 }
@@ -1044,6 +1046,8 @@ void hknpBSWorld::setScaledConvexShapeScale(hknpBodyId aBodyId, hknpScaledConvex
 
 // @f4 0x141d6d830
 namespace ns_hknpBSWorld_attachBodies {
+class hknpBSWorld;
+struct hknpBodyId;
 struct Arg5
 {
     uint32_t value;
@@ -1577,6 +1581,7 @@ void BSClothJobs_Clear() {
 
 // @f4 0x141d6e6a0
 namespace ns_bhkWorld_SetOrigin {
+class bhkWorld;
 extern "C" float fBS2HkScaleSC_bhkWorld;
 
 struct Vector4
@@ -1589,7 +1594,7 @@ struct Vector4
 
 extern "C" void bhkWorld_SethkOrigin(void* object, Vector4* value);
 
-void bhkWorld_SetOrigin(void* object, Vector4* source)
+void bhkWorld_SetOrigin(bhkWorld* object, Vector4* source)
 {
     float scale = fBS2HkScaleSC_bhkWorld;
 #ifdef __clang__
@@ -2035,6 +2040,7 @@ bool bhkWorld::RemoveObjects(NiAVObject* apObject, bool abRecurse, bool abForce)
 
 // @f4 0x141d70df0
 namespace ns_bhkWorld_SetCollisionGroup {
+class NiAVObject;
 extern unsigned char bhkWorld_pRecFunctionA_6[];
 uint64_t BSXFlags_Find();
 void* bhkWorld_DoObjectRec(uint64_t, uint64_t, uint64_t);
@@ -2049,7 +2055,7 @@ struct Flags
 
 template<class T> inline T QLoad(const T& v) { return v; }
 
-bool bhkWorld_SetCollisionGroup(void* apObject, unsigned int aiGroup, uint8_t abRecurse, uint8_t abForce)
+bool bhkWorld_SetCollisionGroup(NiAVObject* apObject, unsigned int aiGroup, bool abRecurse, bool abForce)
 {
     struct { __int64 q[8]; } recData;
     bool result = false;
@@ -2220,7 +2226,7 @@ struct Localm48
 extern unsigned __int64 bhkWorld_pRecFunctionA_10;
 void bhkWorld_DoObjectRec(unsigned __int64, void*, unsigned __int64);
 
-unsigned char bhkWorld_SetDismemberedLimb(unsigned __int64 auiArg0, unsigned char auiArg1, unsigned char auiArg2)
+unsigned char bhkWorld_SetDismemberedLimb(unsigned __int64 auiArg0, bool auiArg1, bool auiArg2)
 {
 	Localm48 kLocalm48;
 	if (auiArg0)
@@ -2298,6 +2304,7 @@ bool bhkWorld_Activate(Object* object,bool value,bool recurse,bool force){bool r
 
 // @f4 0x141d71190
 namespace ns_bhkWorld_IsActive {
+class NiAVObject;
 extern unsigned char bhkWorld_pRecFunctionA_7[];
 uint64_t BSXFlags_Find();
 void* bhkWorld_DoObjectRec(uint64_t, uint64_t, uint64_t);
@@ -2312,7 +2319,7 @@ struct Flags
 
 template<class T> inline T QLoad(const T& v) { return v; }
 
-bool bhkWorld_IsActive(void* apObject, uint8_t abRecurse, uint8_t abForce)
+bool bhkWorld_IsActive(NiAVObject* apObject, bool abRecurse, bool abForce)
 {
     struct { __int64 q[8]; } recData;
     bool result = false;
@@ -2980,6 +2987,7 @@ extern "C" void bhkWorld_KillHavokOnObject(bhkNPCollisionObject* self)
 
 // @f4 0x141d71eb0
 namespace ns_bhkWorld_SetMotionOnObject {
+class bhkNPCollisionObject;
 // Argument block read by the forwarder; only the field at 0x10 is used here.
 struct ObjectRecData {
     uint32_t unk00;
@@ -2992,16 +3000,17 @@ struct ObjectRecData {
 void bhkNPCollisionObject_SetMotionType(void* target, uint32_t value);
 
 // Forwards the field at 0x10 of the second argument to the handler.
-void bhkWorld_SetMotionOnObject(void* target, ObjectRecData* param) {
+void bhkWorld_SetMotionOnObject(bhkNPCollisionObject* target, ObjectRecData* param) {
     bhkNPCollisionObject_SetMotionType(target, param->unk10);
 }
 }   // namespace ns_bhkWorld_SetMotionOnObject
 
 // @f4 0x141d71ec0
 namespace ns_bhkWorld_GroupObject {
+class bhkNPCollisionObject;
 extern "C" void bhkNPCollisionObject_GetCollisionFilterInfo(void* self, void* out);
 
-extern "C" void bhkWorld_GroupObject(void* self, void* arg)
+extern "C" void bhkWorld_GroupObject(bhkNPCollisionObject* self, void* arg)
 {
     if (self == nullptr) {
         return;
@@ -3021,6 +3030,7 @@ extern "C" void bhkWorld_GroupObject(void* self, void* arg)
 
 // @f4 0x141d71f10
 namespace ns_bhkWorld_QActiveObject {
+class bhkNPCollisionObject;
 bool bhkNPCollisionObject_IsActive(void* a, void* b);
 
 struct ObjectRecData {
@@ -3031,7 +3041,7 @@ struct ObjectRecData {
 };
 
 // src: reasoned; on bhkNPCollisionObject_IsActive success, counts the state and clears its pending flag. Name unknown.
-void bhkWorld_QActiveObject(void* a, ObjectRecData* state)
+void bhkWorld_QActiveObject(bhkNPCollisionObject* a, ObjectRecData* state)
 {
     if (bhkNPCollisionObject_IsActive(a, state)) {
         ++state->count;
@@ -3576,10 +3586,11 @@ uint64_t bhkWorld_GetRandomWindActionFromPool(uint64_t arg1, uint64_t arg2, uint
 
 // @f4 0x141d729e0
 namespace ns_bhkWorld_SetGlobalWindActivated {
+class bhkWorld;
 extern "C" uint32_t bhkWorld_uiactionPoolSize;
 extern "C" void** bhkWorld_WindActionPoolA;
 
-extern "C" void bhkWorld_SetGlobalWindActivated(void* self, uint8_t value)
+extern "C" void bhkWorld_SetGlobalWindActivated(bhkWorld* self, bool value)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     if (value == p[0x170]) {
@@ -4213,7 +4224,7 @@ struct bhkPickData
     float npResult_m_fraction;
 };
 
-extern "C" __m128 bhkPickData_GetHitFraction_bhkWorld(bhkPickData* object)
+extern "C" __m128 bhkPickData_GetHitFraction_bhkWorld(const bhkPickData* object)
 {
     float scalar = object->npResult_m_fraction;
     __m128 components = object->components;
@@ -4247,9 +4258,9 @@ struct bhkPickData
     __m128 denominator;
 };
 
-__m128 bhkPickData_GetHitFraction_hknpRayCastQueryResult(bhkPickData* object, hknpRayCastQueryResult* source)
+__m128 bhkPickData_GetHitFraction_hknpRayCastQueryResult(const bhkPickData* object, const hknpRayCastQueryResult& source)
 {
-    float numerator = source->m_fraction;
+    float numerator = source.m_fraction;
     __m128 denominator = object->denominator;
     __m128 numeratorVector = _mm_load_ss(&numerator);
     __m128 zero = _mm_setzero_ps();
@@ -14760,6 +14771,7 @@ uint32_t hkArrayBase_hclFullClothJob_getCapacity(Object* obj)
 
 // @f4 0x141d7d860
 namespace ns_hclClothData_getClothState {
+class hclClothState;
 // Reasoned: pointer i of the array at 0x58.
 struct hclClothData
 {

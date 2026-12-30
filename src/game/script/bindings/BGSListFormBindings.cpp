@@ -253,9 +253,11 @@ TESForm* GameScript_BindListFormToScript_mem_FormList_GetAt_FormList_GetAt(void*
 
 // @f4 0x1413d3a60
 namespace ns_GameScript_BindListFormToScript_mem_FormList_HasForm_FormList_HasForm {
+class BGSListForm;
+class TESForm;
 int BGSListForm_GetItemIndex(void* c, void* d);
 
-bool GameScript_BindListFormToScript_mem_FormList_HasForm_FormList_HasForm(void* a, void* b, void* c, void* d)
+bool GameScript_BindListFormToScript_mem_FormList_HasForm_FormList_HasForm(void* a, void* b, BGSListForm* c, TESForm* d)
 {
     return BGSListForm_GetItemIndex(c, d) >= 0;
 }
@@ -277,11 +279,12 @@ void GameScript_BindListFormToScript_mem_FormList_RemoveAddedForm_FormList_Remov
 
 // @f4 0x1413d3aa0
 namespace ns_GameScript_BindListFormToScript_mem_FormList_Revert_FormList_Revert {
+class BGSListForm;
 // Same code as 0x14088d7f0 (matched). Original name unknown.
 
 void BGSListForm_RemoveAllScriptAddedForms(void*, void*, void*);
 
-void GameScript_BindListFormToScript_mem_FormList_Revert_FormList_Revert(void* apArg1, void* apArg2, void* apArg3)
+void GameScript_BindListFormToScript_mem_FormList_Revert_FormList_Revert(void* apArg1, void* apArg2, BGSListForm* apArg3)
 {
     BGSListForm_RemoveAllScriptAddedForms(apArg3, apArg2, apArg3);
 }

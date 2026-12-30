@@ -175,7 +175,7 @@ namespace ns_Scaleform_Alg_Random_SeedRandom {
 extern unsigned char Generator_1[];
 void Scaleform_Alg_Random_Generator_SeedRandom(void*, int);
 
-void Scaleform_Alg_Random_SeedRandom(int apArg1)
+void Scaleform_Alg_Random_SeedRandom(unsigned long apArg1)
 {
     Scaleform_Alg_Random_Generator_SeedRandom(Generator_1, apArg1);
 }

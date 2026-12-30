@@ -1145,7 +1145,7 @@ struct Actor : TESObjectREFR {
 };
 void BSUtilities_RotateVector_2(const NiPoint3 &, float, NiPoint3 &, int);
 bool CombatUtilities_CheckStraightPathNavmeshFast(const TESObjectREFR *, const NiPoint3 &, NiPoint3 &, float);
-void CombatUtilities_CalculateAnticipatedLocationSimple(const TESObjectREFR *ref, float time, NiPoint3 &predicted) {
+void CombatUtilities_CalculateAnticipatedLocationSimple(TESObjectREFR* ref, float time, NiPoint3 &predicted) {
   predicted = ref->position;
   if (time > fCombatAnticipatedLocationMinTime_uValue_str) {
     NiPoint3A displacement(NiPoint3_ZERO);

@@ -2406,16 +2406,16 @@ void BSAnimationGraphManager_VisitActiveGraph_lambda_b74c0df3(CountedObject* tar
 void BGSAnimationSystemUtils_InitializeActorInstant(Actor* actor, bool flag);
 
 // When the actor is not excluded and its current target reports a match, flags the actor.
-void BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary(Actor* actor) {
-    Process* process = actor->process;
+void BGSAnimationSystemUtils_CheckActorAfterLoadAndInitializeIfNecessary(Actor& actor) {
+    Process* process = actor.process;
     NiPointer<CountedObject> target;
-    if (!Actor_ShouldBeRagdolled(actor) && process && !AIProcess_GetQueuedModifyInitialAnimationPose(process) && actor->source.GetTarget(target)) {
+    if (!Actor_ShouldBeRagdolled(&actor) && process && !AIProcess_GetQueuedModifyInitialAnimationPose(process) && actor.source.GetTarget(target)) {
         bool matched = false;
         MatchFlag flag = { &matched };
         MatchVisitor visitor = { &flag };
         BSAnimationGraphManager_VisitActiveGraph_lambda_b74c0df3(target, &visitor);
         if (matched) {
-            BGSAnimationSystemUtils_InitializeActorInstant(actor, true);
+            BGSAnimationSystemUtils_InitializeActorInstant(&actor, true);
         }
     }
 }

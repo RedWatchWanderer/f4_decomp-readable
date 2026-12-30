@@ -678,6 +678,8 @@ void hkVariantDataUtil::deleteArray(hkTypeInfoRegistry const* infoReg, hkClassMe
 
 // @f4 0x141932e40
 namespace ns_hkVariantDataUtil_clearArray {
+class hkClass;
+class hkTypeInfoRegistry;
 struct PendingState {
     uint32_t* data;
     uint32_t count;
@@ -1017,6 +1019,7 @@ void hkVariantDataUtil::setPointer(const hkClass& cls, void* obj, void** dst, hk
 
 // @f4 0x141933680
 namespace ns_hkVariantDataUtil_calcBasicElementSize {
+class hkClass;
 struct Form {
     uint64_t unk00;
     uint64_t unk08;

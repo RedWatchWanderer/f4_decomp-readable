@@ -1716,6 +1716,7 @@ long DirectX_EncodeImage(const DirectX::Image& image, unsigned long flags, IWICB
 
 // @f4 0x141d3e4c0
 namespace ns_DirectX_EncodeSingleFrame {
+struct IStream;
 extern uint64_t GUID_ContainerFormatBmp_2;
 extern uint8_t str_EnableV5Header32bppBGRA;
 
@@ -1788,7 +1789,7 @@ struct ValueBlock
     uint16_t unk16;
 };
 
-int32_t DirectX_EncodeSingleFrame(void* context, uint32_t flags, const uint64_t* guid, void* stream)
+int32_t DirectX_EncodeSingleFrame(void* context, unsigned long flags, const uint64_t* guid, IStream* stream)
 {
     if (!stream)
         return 0x80070057;
@@ -2214,7 +2215,7 @@ enum WICBitmapDitherType
     WICBitmapDitherTypeErrorDiffusion = 8,
 };
 
-WICBitmapDitherType DirectX_GetWICDither(uint32_t flags)
+WICBitmapDitherType DirectX_GetWICDither(unsigned long flags)
 {
     switch (flags & 0xF0000)
     {

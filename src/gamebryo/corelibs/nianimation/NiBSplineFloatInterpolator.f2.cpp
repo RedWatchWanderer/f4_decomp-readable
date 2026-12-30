@@ -8,7 +8,7 @@
 // @f4 0x141c38790
 struct NiBSplineFloatInterpolator { char pad0[0x30]; float m_fValue; int m_nValue; };
 bool NiBSplineInterpolator_IsEqual(const NiBSplineFloatInterpolator* a, const NiBSplineFloatInterpolator* b);
-bool NiBSplineFloatInterpolator_IsEqual(const NiBSplineFloatInterpolator* self, const NiBSplineFloatInterpolator* other)
+bool NiBSplineFloatInterpolator_IsEqual(NiBSplineFloatInterpolator* self, const NiBSplineFloatInterpolator* other)
 {
     if (!NiBSplineInterpolator_IsEqual(self, other))
         return false;

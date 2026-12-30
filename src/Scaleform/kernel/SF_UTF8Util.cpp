@@ -407,11 +407,11 @@ namespace ns_Scaleform_UTF8Util_EncodeChar {
 namespace Scaleform {
 namespace UTF8Util {
 
-void EncodeChar(char* pbuffer, intptr_t* pindex, uint32_t ucsCharacter);
+void EncodeChar(char* pbuffer, intptr_t* pindex, unsigned long ucsCharacter);
 
 // src: reasoned name (the UTF-8 helpers of the Scaleform GFx library, UTF8Util)
 // appends the character as UTF-8 at *pindex and advances it; characters above 0x7FFFFFFF are skipped
-void EncodeChar(char* pbuffer, intptr_t* pindex, uint32_t ucsCharacter)
+void EncodeChar(char* pbuffer, intptr_t* pindex, unsigned long ucsCharacter)
 {
     if (ucsCharacter <= 0x7F) {
         pbuffer[(*pindex)++] = (char)ucsCharacter;

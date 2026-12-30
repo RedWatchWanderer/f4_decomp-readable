@@ -753,11 +753,11 @@ void FR2MatrixVTC_float_dtor(Element* element);                                 
 void eh_vector_copy_constructor_iterator(void* destination, const void* source, uint64_t size, int32_t count,
                    void (*copy)(Element*, const Element*), void (*destroy)(Element*));
 
-FanFgResidualS* FanFgResidualS_ctor_FanFgFile(FanFgResidualS* record, const FanFgResidualS* other)
+FanFgResidualS* FanFgResidualS_ctor_FanFgFile(FanFgResidualS* record, const FanFgResidualS& other)
 {
-    record->resOffset = other->resOffset;
-    record->resScale = other->resScale;
-    eh_vector_copy_constructor_iterator(record->items, other->items, sizeof(Element), 4, FR2MatrixVTC_float_ctor_BSFaceGenUtils, FR2MatrixVTC_float_dtor);
+    record->resOffset = other.resOffset;
+    record->resScale = other.resScale;
+    eh_vector_copy_constructor_iterator(record->items, other.items, sizeof(Element), 4, FR2MatrixVTC_float_ctor_BSFaceGenUtils, FR2MatrixVTC_float_dtor);
     return record;
 }
 }   // namespace ns_FanFgResidualS_ctor_FanFgFile

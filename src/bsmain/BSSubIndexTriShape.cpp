@@ -124,9 +124,9 @@ Object2* BSGeometrySegmentData_ctor(void*);
 void BSGeometrySegmentData_EnableAllSegments(void*);
 void* BSTriShape_LoadBinary(void*, void*);
 
-void BSSubIndexTriShape_LoadBinary(BSSubIndexTriShape* apArg1, NiStream* apArg2)
+void BSSubIndexTriShape_LoadBinary(BSSubIndexTriShape* apArg1, NiStream& apArg2)
 {
-    BSTriShape_LoadBinary(apArg1, apArg2);
+    BSTriShape_LoadBinary(apArg1, &apArg2);
     if (MemoryManager_Instance_uiinitFence != 2)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -157,10 +157,10 @@ void BSSubIndexTriShape_LoadBinary(BSSubIndexTriShape* apArg1, NiStream* apArg2)
             }
         }
     }
-    apArg1->spSegmentData->vf27(apArg2);
+    apArg1->spSegmentData->vf27(&apArg2);
     if (apArg1->spSegmentData->m10 != 0)
     {
-        BSGeometrySegmentSharedData_LoadSSF(apArg1->spSegmentData->m10, &apArg1->m10, &apArg2->m208);
+        BSGeometrySegmentSharedData_LoadSSF(apArg1->spSegmentData->m10, &apArg1->m10, &apArg2.m208);
     }
     BSGeometrySegmentData_EnableAllSegments(apArg1->spSegmentData);
 }
@@ -481,7 +481,7 @@ struct BSSubIndexTriShape
 {
     uint8_t pad0[0x170];
     BSGeometrySegmentData* spSegmentData;
-    void AdjustSegmentData(int apArg2, int apArg3, int apArg4, unsigned char apArg5);
+    void AdjustSegmentData(unsigned int apArg2, unsigned int apArg3, unsigned int apArg4, bool apArg5);
 };
 
 struct Object2
@@ -508,7 +508,7 @@ void* BSGeometrySegmentData_CopyFrom(Object2*, void*);
 void* BSGeometrySegmentData_AdjustSegmentData(Object2*, int, int, int, unsigned char);
 void* NiObjectNET_GetOrCreateExtraData_lambda_015c1785(BSSubIndexTriShape*, void*, void*);
 
-void BSSubIndexTriShape::AdjustSegmentData(int apArg2, int apArg3, int apArg4, unsigned char apArg5)
+void BSSubIndexTriShape::AdjustSegmentData(unsigned int apArg2, unsigned int apArg3, unsigned int apArg4, bool apArg5)
 {
     Object2* value7;
     if (spSegmentData != 0)
@@ -955,7 +955,7 @@ struct BSSubIndexTriShape {
     void* pCustomIndexBuffer;
 };
 
-void* BSSubIndexTriShape_GetCustomIndexBuffer(BSSubIndexTriShape* self) { return self->pCustomIndexBuffer; }
+void* BSSubIndexTriShape_GetCustomIndexBuffer(const BSSubIndexTriShape* self) { return self->pCustomIndexBuffer; }
 }   // namespace ns_BSSubIndexTriShape_GetCustomIndexBuffer
 
 // @f4 0x141cd5870
@@ -1000,7 +1000,7 @@ struct BSSubIndexTriShape {
     BSGeometrySegmentData* spSegmentData;
 };
 
-void* BSSubIndexTriShape_GetSegmentData(BSSubIndexTriShape* self) { return self->spSegmentData; }
+BSGeometrySegmentData* BSSubIndexTriShape_GetSegmentData(const BSSubIndexTriShape* self) { return self->spSegmentData; }
 }   // namespace ns_BSSubIndexTriShape_GetSegmentData
 
 // @f4 0x141cd58a0

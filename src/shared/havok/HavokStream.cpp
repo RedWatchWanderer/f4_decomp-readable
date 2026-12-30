@@ -487,7 +487,7 @@ struct HavokFileStreambufReader {
     BSFile* stream;
 };
 
-int HavokFileStreambufReader_tell(HavokFileStreambufReader* self) {
+int HavokFileStreambufReader_tell(const HavokFileStreambufReader* self) {
     BSFile* stream = self->stream;
     if (stream) {
         int pos = stream->iAuxTrueFilePos;
@@ -2909,7 +2909,7 @@ extern char hkContainerHeapAllocator_s_alloc[];
 void hkMapBase_remove_uint64_hkMapOperations(void*, void*, unsigned __int64);
 void hkMapBase_insert_uint64(void*, void*, unsigned __int64, unsigned int);
 
-void HavokError_setEnabled(HavokError* apThis, unsigned int auiArg1, unsigned char auiArg2)
+void HavokError_setEnabled(HavokError* apThis, int auiArg1, unsigned char auiArg2)
 {
 	Local20 kLocal20;
 	if ((unsigned char)auiArg2)

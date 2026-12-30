@@ -74,6 +74,8 @@ void AITimer::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 
 // @f4 0x140e8f110
 namespace ns_AITimer_LoadGame {
+class AITimer;
+class BGSLoadGameBuffer;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* dst, uint32_t a, uint32_t b);
 extern "C" float real_7f7fffff;
 extern "C" float real_ff7fffff;

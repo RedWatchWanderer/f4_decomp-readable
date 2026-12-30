@@ -228,6 +228,7 @@ void BSInputEnableManager_UnregisterForLayerDestroyed(char* self, void* item)
 
 // @f4 0x141b20a70
 namespace ns_BSInputEnableManager_AllocateNewLayer {
+class BSInputEnableManager;
 struct StackObj20
 {
     void* m0; // +0x0
@@ -238,7 +239,7 @@ extern __declspec(thread) int etMemContextS;
 extern unsigned char BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_vftable[];
 void BSInputEnableManager_AllocateNewLayerImpl(void*, void*, void*);
 
-void BSInputEnableManager_AllocateNewLayer(void* apArg1, void* apArg2, void* apArg3)
+void BSInputEnableManager_AllocateNewLayer(BSInputEnableManager* apArg1, void* apArg2, void* apArg3)
 {
     StackObj20 tmp;
     void* tmp2;
@@ -989,10 +990,10 @@ struct BSInputEnableManager {
     BSFixedString* kDebugNames_pBuffer;
     uint8_t unk168[0x08];
     uint32_t kDebugNames_iSize;
-    void GetLayerDebugName(uint32_t index, BSFixedString* str);
+    void GetLayerDebugName(uint32_t index, BSFixedString& str);
 };
 
-void BSInputEnableManager::GetLayerDebugName(uint32_t index, BSFixedString* str)
+void BSInputEnableManager::GetLayerDebugName(uint32_t index, BSFixedString& str)
 {
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
@@ -1004,13 +1005,13 @@ void BSInputEnableManager::GetLayerDebugName(uint32_t index, BSFixedString* str)
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 
-    BSFixedString_operator_assign(str, &BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&str, &BSFixedString_QEmptyString_empty);
 
     BSSpinLock* lock = &this->lock;
     lock->Lock();
 
     if (index < kDebugNames_iSize)
-        BSFixedString_operator_assign(str, &kDebugNames_pBuffer[index]);
+        BSFixedString_operator_assign(&str, &kDebugNames_pBuffer[index]);
 
     if (lock != 0)
         lock->Unlock();

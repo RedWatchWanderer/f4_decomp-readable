@@ -235,7 +235,7 @@ struct BGSAutoWeaponSoundDef {
     BGSSoundDescriptorForm* pBaseDescriptor;
 };
 
-extern "C" float BGSAutoWeaponSoundDef_DoGetMaxAudibleDistance(BGSAutoWeaponSoundDef* self)
+extern "C" float BGSAutoWeaponSoundDef_DoGetMaxAudibleDistance(const BGSAutoWeaponSoundDef* self)
 {
     void* ptr = self->pBaseDescriptor;
     if (ptr != nullptr)
@@ -258,7 +258,7 @@ struct BGSAutoWeaponSoundDef
 
 unsigned char BGSSoundDescriptorForm_GetIsLoop(unsigned __int64);
 
-unsigned char BGSAutoWeaponSoundDef_DoGetIsLoop(BGSAutoWeaponSoundDef* apThis)
+unsigned char BGSAutoWeaponSoundDef_DoGetIsLoop(const BGSAutoWeaponSoundDef* apThis)
 {
 	unsigned __int64 u182 = apThis->pBaseDescriptor;
 	if (u182)

@@ -153,9 +153,10 @@ bool CombatBehaviorContextBlock::CheckShouldParry() const
 
 // @f4 0x1410f2100
 namespace ns_CombatBehaviorBlockAttack_SaveGame {
+class BGSSaveFormBuffer;
 void AITimer_SaveGame(NiObject* object, void* arg);
 
-void CombatBehaviorBlockAttack_SaveGame(NiObject* object, void* arg)
+void CombatBehaviorBlockAttack_SaveGame(NiObject* object, BGSSaveFormBuffer* arg)
 {
     AITimer_SaveGame(object, arg);
     AITimer_SaveGame(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object) + 8), arg);
@@ -164,9 +165,10 @@ void CombatBehaviorBlockAttack_SaveGame(NiObject* object, void* arg)
 
 // @f4 0x1410f2140
 namespace ns_CombatBehaviorBlockAttack_LoadGame {
+class BGSLoadFormBuffer;
 void AITimer_LoadGame(NiObject* object, void* arg);
 
-void CombatBehaviorBlockAttack_LoadGame(NiObject* object, void* arg)
+void CombatBehaviorBlockAttack_LoadGame(NiObject* object, BGSLoadFormBuffer* arg)
 {
     AITimer_LoadGame(object, arg);
     AITimer_LoadGame(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object) + 8), arg);
@@ -175,9 +177,10 @@ void CombatBehaviorBlockAttack_LoadGame(NiObject* object, void* arg)
 
 // @f4 0x1410f2510
 namespace ns_CombatBehaviorBlockThreat_SaveGame {
+class BGSSaveFormBuffer;
 void AITimer_SaveGame(NiObject* object, void* arg);
 
-void CombatBehaviorBlockThreat_SaveGame(NiObject* object, void* arg)
+void CombatBehaviorBlockThreat_SaveGame(NiObject* object, BGSSaveFormBuffer* arg)
 {
     AITimer_SaveGame(object, arg);
     AITimer_SaveGame(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object) + 8), arg);
@@ -186,9 +189,10 @@ void CombatBehaviorBlockThreat_SaveGame(NiObject* object, void* arg)
 
 // @f4 0x1410f2550
 namespace ns_CombatBehaviorBlockThreat_LoadGame {
+class BGSLoadFormBuffer;
 void AITimer_LoadGame(NiObject* object, void* arg);
 
-void CombatBehaviorBlockThreat_LoadGame(NiObject* object, void* arg)
+void CombatBehaviorBlockThreat_LoadGame(NiObject* object, BGSLoadFormBuffer* arg)
 {
     AITimer_LoadGame(object, arg);
     AITimer_LoadGame(reinterpret_cast<NiObject*>(reinterpret_cast<uintptr_t>(object) + 8), arg);
@@ -197,6 +201,8 @@ void CombatBehaviorBlockThreat_LoadGame(NiObject* object, void* arg)
 
 // @f4 0x1410f2bc0
 namespace ns_CombatBehaviorBlock_SaveGame {
+class BGSSaveFormBuffer;
+class CombatBehaviorBlock;
 extern "C" void AITimer_SaveGame(void* self, void* arg);
 
 extern "C" void CombatBehaviorBlock_SaveGame(void* self, void* arg)
@@ -210,9 +216,11 @@ extern "C" void CombatBehaviorBlock_SaveGame(void* self, void* arg)
 
 // @f4 0x1410f2c00
 namespace ns_CombatBehaviorBlock_LoadGame {
+class BGSLoadFormBuffer;
+class CombatBehaviorBlock;
 extern "C" void AITimer_LoadGame(void* self, void* arg);
 
-extern "C" void CombatBehaviorBlock_LoadGame(void* self, void* arg)
+extern "C" void CombatBehaviorBlock_LoadGame(CombatBehaviorBlock* self, BGSLoadFormBuffer* arg)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     AITimer_LoadGame(p, arg);

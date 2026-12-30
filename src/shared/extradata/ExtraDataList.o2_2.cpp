@@ -6492,11 +6492,11 @@ struct ExtraFlags
     unsigned int unk10;
     unsigned int unk14;
     unsigned int uiFlags;
-    void Copy(const ExtraFlags* source);
+    void Copy(const ExtraFlags& source);
 };
-void ExtraFlags::Copy(const ExtraFlags* source)
+void ExtraFlags::Copy(const ExtraFlags& source)
 {
-    uiFlags = source->uiFlags;
+    uiFlags = source.uiFlags;
 }
 }   // namespace ns_ExtraFlags_Copy
 
@@ -6506,14 +6506,14 @@ struct OWNERSHIP_DATA {
     uint64_t pOwner;  // 0x0
     uint32_t uiRefOwnerID; // 0x8
     uint8_t bNoCrime;   // 0xc
-    void Copy(OWNERSHIP_DATA* src);
+    void Copy(OWNERSHIP_DATA& src);
 };
 
-void OWNERSHIP_DATA::Copy(OWNERSHIP_DATA* src)
+void OWNERSHIP_DATA::Copy(OWNERSHIP_DATA& src)
 {
-    pOwner = src->pOwner;
-    uiRefOwnerID = src->uiRefOwnerID;
-    bNoCrime = src->bNoCrime;
+    pOwner = src.pOwner;
+    uiRefOwnerID = src.uiRefOwnerID;
+    bNoCrime = src.bNoCrime;
 }
 }   // namespace ns_OWNERSHIP_DATA_Copy
 
@@ -6955,8 +6955,9 @@ bool FindValueForKey(const void* table, uint32_t key, uint32_t* value)
 
 // @f4 0x1400b2e00
 namespace ns_ExtraMissingRefIDs_GetAttachRef {
+class ExtraMissingRefIDs;
 extern "C" void* TESForm_GetFormByNumericID(int x);
-void ExtraMissingRefIDs_GetAttachRef(void* self)
+void ExtraMissingRefIDs_GetAttachRef(const ExtraMissingRefIDs* self)
 {
     void* p = TESForm_GetFormByNumericID(*(int *)&((fields::ExtraMissingRefIDs *)self)->uiAttachRefID);
     if (!p) return;
@@ -6967,8 +6968,9 @@ void ExtraMissingRefIDs_GetAttachRef(void* self)
 
 // @f4 0x1400b2e80
 namespace ns_ExtraMissingRefIDs_GetEnableParentRef {
+class ExtraMissingRefIDs;
 extern "C" void* TESForm_GetFormByNumericID(int x);
-void ExtraMissingRefIDs_GetEnableParentRef(void* self)
+void ExtraMissingRefIDs_GetEnableParentRef(const ExtraMissingRefIDs* self)
 {
     void* p = TESForm_GetFormByNumericID(*(int *)&((fields::ExtraMissingRefIDs *)self)->uiEnableParentID);
     if (!p) return;
@@ -7121,7 +7123,7 @@ struct InstanceData {
     unsigned int rest110 : 11;
 };
 
-bool TESObjectWEAP_GetIsPlayable(TESObjectWEAP* s, InstanceData* o) { bool b = o ? o->flag : s->flag; return b == false; }
+bool TESObjectWEAP_GetIsPlayable(const TESObjectWEAP* s, InstanceData* o) { bool b = o ? o->flag : s->flag; return b == false; }
 }   // namespace ns_TESObjectWEAP_GetIsPlayable
 
 // @f4 0x1400b3010
@@ -7286,10 +7288,10 @@ namespace ns_BSExtraData_GetNext {
 struct BSExtraData {
     uint64_t unk00;
     BSExtraData* pNext;
-    void* GetNext();
+    BSExtraData* GetNext();
 };
 
-void* BSExtraData::GetNext() {
+BSExtraData* BSExtraData::GetNext() {
     return pNext;
 }
 }   // namespace ns_BSExtraData_GetNext
@@ -7313,6 +7315,7 @@ int TESPackage::GetPackType() {
 
 // @f4 0x1400b3180
 namespace ns_TESPackage_GetPackageSchedule {
+class PackageSchedule;
 struct TESPackage {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -7380,10 +7383,10 @@ class TESRegionList;
 struct TESDataHandler {
     char m_pad_0x0[0xf50];
     TESRegionList* pRegionList;
-    void* GetRegionList();
+    TESRegionList* GetRegionList();
 };
 
-void* TESDataHandler::GetRegionList() { return pRegionList; }
+TESRegionList* TESDataHandler::GetRegionList() { return pRegionList; }
 }   // namespace ns_TESDataHandler_GetRegionList
 
 // @f4 0x1400b31f0
@@ -7723,9 +7726,10 @@ bool ExtraEnableStateParent::IsInverse()
 
 // @f4 0x1400b3500
 namespace ns_BGSLoadGameBuffer_LoadData_char {
+class BGSLoadGameBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, void*, int);
 
-void BGSLoadGameBuffer_LoadData_char(void* apArg1, void* apArg2, void* apArg3)
+void BGSLoadGameBuffer_LoadData_char(BGSLoadGameBuffer* apArg1, void* apArg2, void* apArg3)
 {
     BGSLoadGameBuffer_LoadDataEndian(apArg1, apArg2, apArg3, 1);
 }
@@ -7733,9 +7737,10 @@ void BGSLoadGameBuffer_LoadData_char(void* apArg1, void* apArg2, void* apArg3)
 
 // @f4 0x1400b3510
 namespace ns_BGSLoadGameBuffer_LoadData_short {
+class BGSLoadGameBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, void*, int);
 
-void BGSLoadGameBuffer_LoadData_short(void* apArg1, void* apArg2, void* apArg3)
+void BGSLoadGameBuffer_LoadData_short(BGSLoadGameBuffer* apArg1, void* apArg2, void* apArg3)
 {
     BGSLoadGameBuffer_LoadDataEndian(apArg1, apArg2, apArg3, 2);
 }
@@ -8274,10 +8279,10 @@ struct ExtraFactionChanges {
     uint64_t unk28;
     uint64_t unk30;
     TESFaction* pCrimeFaction;
-    void* QCrimeFaction();
+    TESFaction* QCrimeFaction();
 };
 
-void* ExtraFactionChanges::QCrimeFaction() {
+TESFaction* ExtraFactionChanges::QCrimeFaction() {
     return pCrimeFaction;
 }
 }   // namespace ns_ExtraFactionChanges_QCrimeFaction
@@ -9847,9 +9852,10 @@ void UpdateCollectionUnderLock(void* owner, void* entry)
 
 // @f4 0x1400b5680
 namespace ns_MagicCaster_RequestCastImpl {
+class MagicCaster;
 extern "C" void MagicCaster_StartCharge(void* self);
 // src: PC_PDB_2019 0x1400b5680
-void MagicCaster_RequestCastImpl(void* self) { MagicCaster_StartCharge(self); }
+void MagicCaster_RequestCastImpl(MagicCaster* self) { MagicCaster_StartCharge(self); }
 }   // namespace ns_MagicCaster_RequestCastImpl
 
 // @f4 0x1400b5690
@@ -9914,6 +9920,7 @@ void* PoolAlloc(Pool* pool)
 
 // @f4 0x1400b5790
 namespace ns_BGSSaveGameBuffer_SaveData_char {
+class BGSSaveGameBuffer;
 extern "C" {
 void BGSSaveGameBuffer_ExpandBuffer(void* buffer, uint32_t capacity);
 void BGSSaveGameBuffer_SaveDataEndian(void* buffer, const uint8_t* source, uint32_t count,

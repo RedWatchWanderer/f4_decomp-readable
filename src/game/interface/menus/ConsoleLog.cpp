@@ -14,10 +14,11 @@
 
 // @f4 0x141262e90
 namespace ns_ConsoleLog_PrintLine {
+class ConsoleLog;
 void ConsoleLog_Print(void* target, const char* format, va_list args);
 
 // src: reasoned name (the variadic front end of ConsoleLog_Print: it packs its arguments into a va_list and forwards them).
-void ConsoleLog_PrintLine(void* target, const char* format, ...)
+void ConsoleLog_PrintLine(ConsoleLog* target, const char* format, ...)
 {
     va_list args;
     va_start(args, format);

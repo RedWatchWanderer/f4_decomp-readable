@@ -7,6 +7,7 @@
 #include <xmmintrin.h>
 #include "NiPoint3.h"
 
+class NiPoint3;
 // @f4 0x141b8f6d0
 extern float real_7f7fffff;
 extern "C" __declspec(dllimport) int __cdecl _isnan(double);
@@ -29,7 +30,7 @@ bool NiPoint3::IsOk() const
 extern float DEG_360_NiPoint3;
 
 
-float NiPoint3_GetZAngleFromVector(NiPoint3* object)
+float NiPoint3_GetZAngleFromVector(const NiPoint3* object)
 {
     float angle = object->GetUnclampedZAngleFromVector();
     if (object->x != 0.0f || object->y != 0.0f) {

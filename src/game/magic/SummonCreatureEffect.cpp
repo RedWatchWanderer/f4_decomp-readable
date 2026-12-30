@@ -587,6 +587,7 @@ void SummonCreatureEffect::Update(float) {
 
 // @f4 0x140c86750
 namespace ns_SummonCreatureEffect_FinishLoadGame {
+class BGSLoadFormBuffer;
 struct SummonCreatureEffect;
 struct SummonPlacementEffect;
 struct Object3;
@@ -705,7 +706,7 @@ void* Actor_InitCommandedActor(void*, Object4*, void*);
 void* AIProcess_SetCommandingActor(void*, void*, void*, void*);
 void* ProcessLists_AddTempEffect(void*, void*);
 
-void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, void* apLoadGameBuffer)
+void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     Object3* tmp;
     int tmp2;
@@ -935,13 +936,13 @@ struct SummonPlacementEffect
         reference = controller->dispatch->getReference(controller);
     }
 
-    SummonPlacementEffect* SummonPlacementEffect_ctor_NiPoint3(const NiPoint3& point, ActiveEffectReferenceEffectController* controller);
+    SummonPlacementEffect* SummonPlacementEffect_ctor_NiPoint3(const NiPoint3& point, ActiveEffectReferenceEffectController& controller);
 };
 
 SummonPlacementEffect* SummonPlacementEffect::SummonPlacementEffect_ctor_NiPoint3(const NiPoint3& point,
-                                                          ActiveEffectReferenceEffectController* controller)
+                                                          ActiveEffectReferenceEffectController& controller)
 {
-    this->SummonPlacementEffect::SummonPlacementEffect(point, controller);
+    this->SummonPlacementEffect::SummonPlacementEffect(point, &controller);
     return this;
 }
 }   // namespace ns_SummonPlacementEffect_ctor_NiPoint3
@@ -2624,10 +2625,10 @@ class NiAVObject;
 struct SummonPlacementEffect {
     uint8_t pad0[0x80];
     NiAVObject* spArtObject3D;
-    void* QObject();
+    NiAVObject* QObject();
 };
 
-void* SummonPlacementEffect::QObject()
+NiAVObject* SummonPlacementEffect::QObject()
 {
     return spArtObject3D;
 }

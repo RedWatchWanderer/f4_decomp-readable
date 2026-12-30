@@ -642,7 +642,7 @@ struct BatchDeallocateOperation
     uint8_t flag;           // 0x50
 };
 
-int CompactingStore_Store_BeginBatchDeallocate(Store* owner, void* target, uint8_t flag, BatchDeallocateOperation* context)
+int CompactingStore_Store_BeginBatchDeallocate(Store* owner, void* target, bool flag, BatchDeallocateOperation* context)
 {
     context->target = target;
     context->owner = owner;

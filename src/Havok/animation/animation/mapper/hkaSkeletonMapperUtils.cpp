@@ -618,9 +618,9 @@ struct hkaSkeletonMapperData {
 int updatePartitionMappingRangesAndGetIndexInternal(int partitionIndex, void* partitionMappingRanges, hkaSkeletonMapperData* aToB, int numMappings);
 
 // src: PC_PDB_2019 0x1419a98c0
-int _updatePartitionMappingRangesAndGetIndex(int16_t boneA, void* partitionMappingRanges, hkaSkeletonMapperData* aToB, int numMappings)
+int _updatePartitionMappingRangesAndGetIndex(int16_t boneA, void* partitionMappingRanges, hkaSkeletonMapperData& aToB, int numMappings)
 {
-    hkaSkeleton* skeletonA = aToB->m_skeletonA;
+    hkaSkeleton* skeletonA = aToB.m_skeletonA;
     int32_t count = skeletonA->m_numPartitions;
     int16_t index = 0;
 
@@ -639,8 +639,8 @@ int _updatePartitionMappingRangesAndGetIndex(int16_t boneA, void* partitionMappi
     index = -1;
 found:
     int partitionIndex = index;
-    if (aToB->m_mappingType != 0 && partitionIndex != -1)
-        return updatePartitionMappingRangesAndGetIndexInternal(partitionIndex, partitionMappingRanges, aToB, numMappings);
+    if (aToB.m_mappingType != 0 && partitionIndex != -1)
+        return updatePartitionMappingRangesAndGetIndexInternal(partitionIndex, partitionMappingRanges, &aToB, numMappings);
     return numMappings;
 }
 }   // namespace ns_updatePartitionMappingRangesAndGetIndex
@@ -739,12 +739,12 @@ public:
 };
 
 // src: PC_PDB_2019 0x1419a9b30
-bool _isBoneWithinRange(int partitionIndex, const hkaSkeleton* skeleton, int mappingType, short boneIndex) {
-    if (!mappingType || !skeleton->partitions.size)
+bool _isBoneWithinRange(int partitionIndex, const hkaSkeleton& skeleton, int mappingType, short boneIndex) {
+    if (!mappingType || !skeleton.partitions.size)
         return true;
 
     const int bone = boneIndex;
-    const hkaSkeleton::Partition& partition = skeleton->partitions.data[partitionIndex];
+    const hkaSkeleton::Partition& partition = skeleton.partitions.data[partitionIndex];
     const int first = partition.startBoneIndex;
     const int end = first + partition.numBones;
     const int beforeEnd = bone < end ? 1 : 0;

@@ -411,13 +411,13 @@ struct CheckParameterReachedFunctor
 	void* m_unk00;  // 00
 	float fParameter;  // 08
 
-	void CheckParameterReachedFunctor_SaveGame(BSPathingStreamWrite* a_sink) const;
+	void CheckParameterReachedFunctor_SaveGame(BSPathingStreamWrite& a_sink) const;
 };
 
 // Hands the float to the sink.
-void CheckParameterReachedFunctor::CheckParameterReachedFunctor_SaveGame(BSPathingStreamWrite* a_sink) const
+void CheckParameterReachedFunctor::CheckParameterReachedFunctor_SaveGame(BSPathingStreamWrite& a_sink) const
 {
-	a_sink->SetValue(fParameter);
+	a_sink.SetValue(fParameter);
 }
 }   // namespace ns_CheckParameterReachedFunctor_SaveGame
 
@@ -432,9 +432,9 @@ struct BSPathingStreamRead {
 
 // src: RTTI (slot 3 of CheckParameterReachedFunctor's vtable); the function's name is not known. Lets the visitor it is
 // given visit the functor's member at +0x8.
-void CheckParameterReachedFunctor_LoadGame(CheckParameterReachedFunctor* object, BSPathingStreamRead* visitor)
+void CheckParameterReachedFunctor_LoadGame(CheckParameterReachedFunctor* object, BSPathingStreamRead& visitor)
 {
-    visitor->Visit(reinterpret_cast<char*>(object) + 0x8);
+    visitor.Visit(reinterpret_cast<char*>(object) + 0x8);
 }
 }   // namespace ns_CheckParameterReachedFunctor_LoadGame
 
@@ -472,13 +472,13 @@ struct CheckGoalReachedFunctor
 	void* m_unk00;  // 00
 	float fPointOnRadiusParameter;  // 08
 
-	void CheckGoalReachedFunctor_SaveGame(BSPathingStreamWrite* a_sink) const;
+	void CheckGoalReachedFunctor_SaveGame(BSPathingStreamWrite& a_sink) const;
 };
 
 // Hands the float to the sink.
-void CheckGoalReachedFunctor::CheckGoalReachedFunctor_SaveGame(BSPathingStreamWrite* a_sink) const
+void CheckGoalReachedFunctor::CheckGoalReachedFunctor_SaveGame(BSPathingStreamWrite& a_sink) const
 {
-	a_sink->SetValue(fPointOnRadiusParameter);
+	a_sink.SetValue(fPointOnRadiusParameter);
 }
 }   // namespace ns_CheckGoalReachedFunctor_SaveGame
 
@@ -493,9 +493,9 @@ struct BSPathingStreamRead {
 
 // src: RTTI (slot 3 of CheckGoalReachedFunctor's vtable); the function's name is not known. Lets the visitor it is
 // given visit the functor's member at +0x8.
-void CheckGoalReachedFunctor_LoadGame(CheckGoalReachedFunctor* object, BSPathingStreamRead* visitor)
+void CheckGoalReachedFunctor_LoadGame(CheckGoalReachedFunctor* object, BSPathingStreamRead& visitor)
 {
-    visitor->Visit(reinterpret_cast<char*>(object) + 0x8);
+    visitor.Visit(reinterpret_cast<char*>(object) + 0x8);
 }
 }   // namespace ns_CheckGoalReachedFunctor_LoadGame
 
@@ -532,7 +532,7 @@ struct Mover {
 
 // src: RTTI (slot 1 of CheckStoppedMovingFunctor's vtable); the function's name is not known. Answers whether the speed
 // the context's mover (+0x30) reports is below the threshold real_40a00000.
-bool CheckStoppedMovingFunctor_IsEndReached(CheckStoppedMovingFunctor* object, char* context)
+bool CheckStoppedMovingFunctor_IsEndReached(const CheckStoppedMovingFunctor* object, char* context)
 {
     return !((*reinterpret_cast<Mover**>(context + 0x30))->GetSpeed() >= real_40a00000);
 }
@@ -1171,11 +1171,11 @@ void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(void* pending);      
 
 // src: RTTI (slot 7 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Reads +0x1F4;
 // in states 2 and 6 refreshes the blackboard value for IMovementSelectIdle_TypeString and drops the pending request at +0x1C0.
-void MovementAgentPathFollowerStandard_Init(MovementAgentPathFollowerStandard* agent, BSPathingStreamRead* stream)
+void MovementAgentPathFollowerStandard_Init(MovementAgentPathFollowerStandard* agent, BSPathingStreamRead& stream)
 {
     {
         uint32_t value;
-        stream->ReadUInt32(&value);
+        stream.ReadUInt32(&value);
         agent->eCannedTurnState = value;
     }
     int32_t state = agent->eState;
@@ -1209,11 +1209,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementAgentPathFollowerStandard's vtable); the function's name is not known. Keeps the
 // registry at +0x198 and asks it for its two interfaces, stored at +0x28 and +0x30.
-void MovementAgentPathFollowerStandard_RegisterWithController(MovementAgentPathFollowerStandard* object, IMovementControllerRegisterInterface* registry)
+void MovementAgentPathFollowerStandard_RegisterWithController(MovementAgentPathFollowerStandard* object, IMovementControllerRegisterInterface& registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x198) = registry;
-    registry->Find(&IMovementQueryPathFollowing_TypeString, bytes + 0x28);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x198) = &registry;
+    registry.Find(&IMovementQueryPathFollowing_TypeString, bytes + 0x28);
     (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x198))->Find(&IMovementSetPathFollowing_TypeString, bytes + 0x30);
 }
 }   // namespace ns_MovementAgentPathFollowerStandard_RegisterWithController
@@ -1326,7 +1326,7 @@ struct MovementAgentPathFollowerStandard
     uint64_t unk20;
 };
 
-void MovementAgentPathFollowerStandard_GetPathManagerAgentType(MovementAgentPathFollowerStandard* self)
+void MovementAgentPathFollowerStandard_GetPathManagerAgentType(const MovementAgentPathFollowerStandard* self)
 {
     MovementAgentPathFollowerStandard* other = (MovementAgentPathFollowerStandard*)((uint8_t*)self - 0x20);
     ((void (**)(MovementAgentPathFollowerStandard*))other->vftable)[1](other);
@@ -1494,6 +1494,7 @@ void MovementAgentPathFollowerStandard_AddRestrictionsForRepath(char* base, char
 
 // @f4 0x1425059c0
 namespace ns_MovementAgentPathFollowerStandard_GetTweenerAgentType {
+class MovementAgentPathFollowerStandard;
 // MovementAgentPathFollowerStandard_GetTweenerAgentType -- virtual slot 1 thunk of MovementAgentPathFollowerStandard.
 // The incoming object pointer sits 0x48 past the subobject that owns the vtable;
 // adjust it back and tail-call that vtable's slot 1.
@@ -1503,7 +1504,7 @@ struct MovementAgentPathFollowerStandard_Base {
     virtual void slot1() = 0;
 };
 
-void MovementAgentPathFollowerStandard_GetTweenerAgentType(void* self) {
+void MovementAgentPathFollowerStandard_GetTweenerAgentType(const MovementAgentPathFollowerStandard* self) {
     MovementAgentPathFollowerStandard_Base* base =
         (MovementAgentPathFollowerStandard_Base*)((unsigned char*)self - 0x48);
     base->slot1();
@@ -3042,12 +3043,12 @@ struct MovementAgentPathFollowerStandard {
     float fNextActionSpeed;
     uint8_t unk1ec[0xc];
     uint8_t bNextActionNormalized;
-    void StartMovingTowardsIdlePoint(void* arg, uint8_t extra);
+    void StartMovingTowardsIdlePoint(void* arg, bool extra);
 };
 
 void PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer(void* target, void* arg, void* source, float scale, uint8_t flag, float value, void* output, uint8_t extra);
 
-void MovementAgentPathFollowerStandard::StartMovingTowardsIdlePoint(void* arg, uint8_t extra)
+void MovementAgentPathFollowerStandard::StartMovingTowardsIdlePoint(void* arg, bool extra)
 {
     ParameterReachedFunctor_fParameter = fNextActionParameter;
     PathFollowerStateFollowPathToParameter_Init_BSTSmartPointer(embedded90, arg, (uint8_t*)this + 0x1c0, fNextActionSpeed, bNextActionNormalized, fNextActionParameter, unk128, extra);
@@ -5489,6 +5490,7 @@ void BSTArray_ICheckEndReachedFunctor_BSScrapArrayAllocator_DestructItems()
 
 // @f4 0x14250c0e0
 namespace ns_CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorFromIndex {
+struct ICheckEndReachedFunctor;
 // CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorFromIndex: entry a_index of the pointer array at +0x10, or null when a_index is not below the count at +0x20.
 // src: reasoned (name unknown)
 struct CheckEndReachedFunctorMapper {
@@ -5510,11 +5512,12 @@ void* CheckEndReachedFunctorMapper::CheckEndReachedFunctorMapper_GetCheckEndReac
 
 // @f4 0x14250c100
 namespace ns_CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorIndex {
+struct ICheckEndReachedFunctor;
 struct CheckEndReachedFunctorMapper;
 
 // src: RTTI (slot 1 of the anonymous-namespace CheckEndReachedFunctorMapper's vtable); the function's name is not
 // known. Returns the index of the key in the mapper's pointer table (+0x10, count at +0x20), or -1.
-int CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorIndex(CheckEndReachedFunctorMapper* object, void* key)
+int CheckEndReachedFunctorMapper_GetCheckEndReachedFunctorIndex(CheckEndReachedFunctorMapper* object, const ICheckEndReachedFunctor* key)
 {
     const char* bytes = reinterpret_cast<const char*>(object);
     uint32_t count = *reinterpret_cast<const uint32_t*>(bytes + 0x20);

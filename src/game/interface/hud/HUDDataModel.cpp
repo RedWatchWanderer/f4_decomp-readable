@@ -5611,15 +5611,15 @@ struct HUDEnemyHealthDisplayEvent {
 
 // src: reasoned name (one instance of an optional constructor template, written out). Copies the value in member by
 // member and marks the optional held; returns it.
-HUDEnemyHealthDisplayEvent* HUDEnemyHealthDisplayEvent_ctor(HUDEnemyHealthDisplayEvent* optional, const HUDEnemyHealthDisplayData* value)
+HUDEnemyHealthDisplayEvent* HUDEnemyHealthDisplayEvent_ctor(HUDEnemyHealthDisplayEvent* optional, const HUDEnemyHealthDisplayData& value)
 {
     optional->OptionalValue_hasValue = false;
-    BSFixedString_ctor_2(&optional->OptionalValue.TargetName, &value->TargetName);
-    optional->OptionalValue.EnemyHealth = value->EnemyHealth;
-    optional->OptionalValue.BackgroundHealth = value->BackgroundHealth;
-    optional->OptionalValue.UseHUDWarningColor = value->UseHUDWarningColor;
-    optional->OptionalValue.ShowLegendaryIcon = value->ShowLegendaryIcon;
-    optional->OptionalValue.ShowSkullIcon = value->ShowSkullIcon;
+    BSFixedString_ctor_2(&optional->OptionalValue.TargetName, &value.TargetName);
+    optional->OptionalValue.EnemyHealth = value.EnemyHealth;
+    optional->OptionalValue.BackgroundHealth = value.BackgroundHealth;
+    optional->OptionalValue.UseHUDWarningColor = value.UseHUDWarningColor;
+    optional->OptionalValue.ShowLegendaryIcon = value.ShowLegendaryIcon;
+    optional->OptionalValue.ShowSkullIcon = value.ShowSkullIcon;
     optional->OptionalValue_hasValue = true;
     return optional;
 }
@@ -5698,10 +5698,10 @@ void BSFixedString_ctor_2(void* string, const void* other);  // copies the secon
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies both strings and
 // returns the copy.
-SaveLoadMessageStringData* SaveLoadMessageStringData_ctor_HUDDataModel(SaveLoadMessageStringData* pair, const SaveLoadMessageStringData* other)
+SaveLoadMessageStringData* SaveLoadMessageStringData_ctor_HUDDataModel(SaveLoadMessageStringData* pair, const SaveLoadMessageStringData& other)
 {
-    BSFixedStringCS_ctor_2(&pair->MessageString, &other->MessageString);
-    BSFixedString_ctor_2(&pair->SoundIDString, &other->SoundIDString);
+    BSFixedStringCS_ctor_2(&pair->MessageString, &other.MessageString);
+    BSFixedString_ctor_2(&pair->SoundIDString, &other.SoundIDString);
     return pair;
 }
 }   // namespace ns_SaveLoadMessageStringData_ctor_HUDDataModel

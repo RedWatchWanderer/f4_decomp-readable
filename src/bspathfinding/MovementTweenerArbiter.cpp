@@ -470,16 +470,16 @@ struct NiTransform {
     uint32_t m_fScale;
 };
 
-extern "C" bool MovementTweenerArbiter_GetTransform(MovementTweenerArbiter* src, NiTransform* dst)
+extern "C" bool MovementTweenerArbiter_GetTransform(MovementTweenerArbiter* src, NiTransform& dst)
 {
-    dst->m_Translate_x = src->uiRefCount;
-    dst->m_Translate_y = src->unk0c;
-    dst->m_Translate_z = src->unk10;
+    dst.m_Translate_x = src->uiRefCount;
+    dst.m_Translate_y = src->unk0c;
+    dst.m_Translate_z = src->unk10;
     float f18 = *reinterpret_cast<float*>(&src->unk18);
     float f14 = *reinterpret_cast<float*>(&src->unk14);
     float f1c = *reinterpret_cast<float*>(&src->unk1c);
-    NiMatrix3_FromEulerAnglesZXY(dst, f1c, f14, f18);
-    dst->m_fScale = 0x3F800000;
+    NiMatrix3_FromEulerAnglesZXY(&dst, f1c, f14, f18);
+    dst.m_fScale = 0x3F800000;
     return true;
 }
 }   // namespace ns_MovementTweenerArbiter_GetTransform
@@ -878,26 +878,26 @@ public:
     virtual void Kill();
     virtual void Deactivate();
     virtual void UnregisterWithController();
-    virtual void SaveGame(BSPathingStreamWrite* stream);   // slot 13
+    virtual void SaveGame(BSPathingStreamWrite& stream);   // slot 13
 
     uint8_t pad08[0x20];
     float v0, v1, v2, v3, v4, v5, v6, v7, v8, v9;
     uint8_t pad50[0x10];
 };
 
-void MovementTweenerArbiter::SaveGame(BSPathingStreamWrite* stream)
+void MovementTweenerArbiter::SaveGame(BSPathingStreamWrite& stream)
 {
-    MovementCorrection_Write(pad50, stream);
-    stream->WriteFloat(v0);
-    stream->WriteFloat(v1);
-    stream->WriteFloat(v2);
-    stream->WriteFloat(v3);
-    stream->WriteFloat(v4);
-    stream->WriteFloat(v5);
-    stream->WriteFloat(v6);
-    stream->WriteFloat(v7);
-    stream->WriteFloat(v8);
-    stream->WriteFloat(v9);
+    MovementCorrection_Write(pad50, &stream);
+    stream.WriteFloat(v0);
+    stream.WriteFloat(v1);
+    stream.WriteFloat(v2);
+    stream.WriteFloat(v3);
+    stream.WriteFloat(v4);
+    stream.WriteFloat(v5);
+    stream.WriteFloat(v6);
+    stream.WriteFloat(v7);
+    stream.WriteFloat(v8);
+    stream.WriteFloat(v9);
 }
 }   // namespace ns_MovementTweenerArbiter_SaveGame
 
@@ -1353,6 +1353,7 @@ void DestroyMovementTweenerAgent(MovementTweenerAgent* agent)
 
 // @f4 0x1424f73b0
 namespace ns_MovementTweenerAgent_GetPipelineStageInterface {
+struct IPipelineStageInterface;
 extern "C" {
     extern const void* IMovementTweenerAgent_StageString;
 }

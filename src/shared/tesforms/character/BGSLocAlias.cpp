@@ -1550,7 +1550,7 @@ struct BGSLocAlias {
     TESQuest* pExternalQuest;
 };
 
-void* BGSLocAlias_QExternalQuest(BGSLocAlias* self) {
+TESQuest* BGSLocAlias_QExternalQuest(const BGSLocAlias* self) {
     return self->pExternalQuest;
 }
 }   // namespace ns_BGSLocAlias_QExternalQuest

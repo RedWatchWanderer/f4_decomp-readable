@@ -1137,10 +1137,10 @@ struct BSDFCompositeShader {
     uint32_t technique;
 
     bool BSShader_BeginTechnique(uint32_t vertexShader, void* vertexDescriptor, void* pixelDescriptor, uint32_t pixelShader);
-    void BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* material, int32_t frame, bool flag);
+    void BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* material, unsigned int frame, bool flag);
 };
 
-void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* material, int32_t frame, bool flag) {
+void BSDFCompositeShader::BSDFCompositeShader_SetupDecalGeometry(BSDFDecal* material, unsigned int frame, bool flag) {
     bool masked = false;
     uint32_t newTechnique = 0x1010;
     StringEntry* overlay = material->overlayTexture.entry;

@@ -2,9 +2,10 @@
 #include "f4_common.h"
 #include <math.h>
 
+class ImageSpaceEffectNoise;
 // @f4 0x1428d6360
 // src: reasoned name — evaluates the transfer curve.
-float ImageSpaceEffectNoise_Gain(void* unused, float x, float value)
+float ImageSpaceEffectNoise_Gain(ImageSpaceEffectNoise* unused, float x, float value)
 {
     if (x < 0.001f)
         return 0.0f;

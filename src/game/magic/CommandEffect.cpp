@@ -272,6 +272,7 @@ void CommandEffect_LoadGame(char* self, void* apLoadGameBuffer)
 
 // @f4 0x140c583e0
 namespace ns_CommandEffect_FinishLoadGame {
+class BGSLoadFormBuffer;
 struct CommandEffect;
 struct Object2;
 struct Object3;
@@ -318,7 +319,7 @@ void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSPro
 void* ActiveEffect_FinishLoadGame(void*, void*);
 void* Actor_InitCommandedActor(void*, void*, void*);
 
-void CommandEffect_FinishLoadGame(CommandEffect* apThis, void* apLoadGameBuffer)
+void CommandEffect_FinishLoadGame(CommandEffect* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     void* tmp;
     void* tmp2;

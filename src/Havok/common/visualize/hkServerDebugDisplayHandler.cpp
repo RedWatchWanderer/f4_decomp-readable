@@ -1541,6 +1541,7 @@ finish:
 
 // @f4 0x141a93980
 namespace ns_hkServerDebugDisplayHandler_getConsumableCommands {
+class hkServerDebugDisplayHandler;
 struct Object;
 struct Object2;
 
@@ -1556,7 +1557,7 @@ struct Object2
 
 extern unsigned char serverDebugDisplayHandler_cmds[];
 
-void* hkServerDebugDisplayHandler_getConsumableCommands(void* apArg1, Object* apArg2, Object2* apArg3)
+void* hkServerDebugDisplayHandler_getConsumableCommands(hkServerDebugDisplayHandler* apArg1, Object* apArg2, Object2* apArg3)
 {
     apArg2->m0 = serverDebugDisplayHandler_cmds;
     apArg3->m0 = 3;

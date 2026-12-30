@@ -1035,15 +1035,15 @@ struct BGSInventoryItem
 {
     void* unknown000;
     Stack* unknown008;
-    void ShareWith(BGSInventoryItem* destination);
+    void ShareWith(BGSInventoryItem& destination);
 };
 
-void BGSInventoryItem::ShareWith(BGSInventoryItem* destination)
+void BGSInventoryItem::ShareWith(BGSInventoryItem& destination)
 {
-    destination->unknown000 = unknown000;
+    destination.unknown000 = unknown000;
 
     Stack* newValue = unknown008;
-    Stack* oldValue = destination->unknown008;
+    Stack* oldValue = destination.unknown008;
 
     if (newValue == oldValue)
         return;
@@ -1051,7 +1051,7 @@ void BGSInventoryItem::ShareWith(BGSInventoryItem* destination)
     if (newValue != NULL)
         _InterlockedIncrement(&newValue->refCount);
 
-    destination->unknown008 = newValue;
+    destination.unknown008 = newValue;
 
     if (oldValue == NULL)
         return;
@@ -1156,6 +1156,7 @@ TBO_InstanceData* BGSInventoryItem::GetInstanceData(unsigned int stackIndex) con
 
 // @f4 0x1401a6230
 namespace ns_BGSInventoryItem_GetInstanceDataStack {
+class TBO_InstanceData;
 // BGSInventoryItem_GetInstanceDataStack: returns the position of the first node whose entry resolves to a_target,
 // or -1 when no node in the list does.
 
@@ -1170,12 +1171,12 @@ struct BGSInventoryItem
 {
     void* unk00;
     Stack* head;
-    int GetInstanceDataStack(void* a_target);
+    int GetInstanceDataStack(const TBO_InstanceData* a_target);
 };
 
 void* ExtraDataList_GetInstanceData(void* a_entry);
 
-int BGSInventoryItem::GetInstanceDataStack(void* a_target)
+int BGSInventoryItem::GetInstanceDataStack(const TBO_InstanceData* a_target)
 {
     int index = 0;
     for (Stack* node = head; node != 0; node = node->spNextStack) {
@@ -1553,10 +1554,10 @@ void* ExtraTextDisplayData_GetDisplayName(BSExtraData* extra, void* name);
 const char* BSFixedStringCS_QString(void* object);
 const char* TESFullName_GetFullName_TESForm(void* name);
 
-const char* BGSInventoryItem_GetDisplayFullName_ExtraDataList(void** namePtr, const ExtraDataList* list)
+const char* BGSInventoryItem_GetDisplayFullName_ExtraDataList(void** namePtr, const ExtraDataList& list)
 {
     void* name = *namePtr;
-    BSExtraData* extra = GetTextDisplayDataExtraData(list);
+    BSExtraData* extra = GetTextDisplayDataExtraData(&list);
     const char* text;
     if (extra)
         text = BSFixedStringCS_QString(ExtraTextDisplayData_GetDisplayName(extra, name));
@@ -2556,7 +2557,7 @@ struct Stack {
 struct BGSInventoryItem {
     __int64 owner;              // +0x00
     Stack* head;                 // +0x08
-    void SetQuickkeyIndex(int id, unsigned char arg);
+    void SetQuickkeyIndex(unsigned int id, char arg);
 };
 
 struct Visitor;
@@ -2589,7 +2590,7 @@ __int64 BGSInventoryItem_MergeStacks(BGSInventoryItem*);
 void BGSInventoryItem_WriteStackData(BGSInventoryItem*, Stack**, Applier*);
 __int64 TaskQueueInterface_QueueInventoryItemStackUpdated(__int64, int*, __int64);
 
-void BGSInventoryItem::SetQuickkeyIndex(int id, unsigned char arg)
+void BGSInventoryItem::SetQuickkeyIndex(unsigned int id, char arg)
 {
     Frame f;
     f.ap.done = false;
@@ -2791,7 +2792,7 @@ static inline bool HasStack(uint64_t p, uint64_t q)
     return p != 0 && q != 0;
 }
 
-int BGSInventoryItem_GetInventoryValue(uint64_t* self, uint8_t abScale)
+int BGSInventoryItem_GetInventoryValue(uint64_t* self, bool abScale)
 {
     uint64_t l2 = self[1];
     uint8_t scale = abScale;
@@ -2948,6 +2949,7 @@ unsigned int BGSInventoryItem::GetStealValue(TESForm* apOwner, unsigned int auiS
 
 // @f4 0x1401a76f0
 namespace ns_BGSInventoryItem_Poison {
+class AlchemyItem;
 // addr: 0x1401a76f0
 // src: reasoned from the PC_PDB_2019 0x1401a76f0 names (BGSInventoryItem::Poison)
 
@@ -2963,7 +2965,7 @@ struct BGSInventoryItem
 {
     TESBoundObject* pObject;                  // 00
     Stack* spStackData;   // 08
-    void Poison(void* apPoison, unsigned int auiUses);
+    void Poison(AlchemyItem* apPoison, unsigned int auiUses);
 };
 
 struct StackPtr
@@ -3013,7 +3015,7 @@ void BGSInventoryItem_WriteStackData(BGSInventoryItem* a_this, StackPtr* a_stack
 void BGSInventoryItem_MergeStacks(BGSInventoryItem* a_this);
 void TaskQueueInterface_QueueInventoryItemStackUpdated(void* a_taskQueue, Handle* a_handle, void* a_object);
 
-void BGSInventoryItem::Poison(void* apPoison, unsigned int auiUses)
+void BGSInventoryItem::Poison(AlchemyItem* apPoison, unsigned int auiUses)
 {
     Stack* pStack = spStackData;
     CompareFunctor useTopStack;
@@ -3885,7 +3887,7 @@ void BGSInventoryItem_ModCountFunctor_WriteDataImpl_Object::BGSInventoryItem_Mod
 // @f4 0x1401a84b0
 namespace ns_BGSInventoryItem_FindAndWriteStackData {
 class BGSInventoryItem;
-bool BGSInventoryItem_FindAndWriteStackData(uint8_t *self,int64_t *a1,uint64_t a2,char a3, uint8_t *a5);
+bool BGSInventoryItem_FindAndWriteStackData(uint8_t *self,int64_t *a1,uint64_t a2,bool a3, uint8_t *a5);
 class BGSInventoryItem {
 public:
     void MergeStacks();
@@ -3907,7 +3909,7 @@ struct RefHandle {
 void BGSInventoryItem_WriteStackData(uint8_t *, RefHandle, uint8_t *);
 void TaskQueueInterface_QueueInventoryItemStackUpdated(uint8_t *, uint8_t *, uint8_t *);
 
-bool BGSInventoryItem_FindAndWriteStackData(uint8_t *self,int64_t *arCompareFunc,uint64_t arWriteFunc,char abManualMerge, uint8_t *ahListOwner)
+bool BGSInventoryItem_FindAndWriteStackData(uint8_t *self,int64_t *arCompareFunc,uint64_t arWriteFunc,bool abManualMerge, uint8_t *ahListOwner)
 {
     char v1;
     bool v2;

@@ -125,7 +125,7 @@ extern uint8_t* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
 uint32_t PipboyInventoryData_QInventoryVersion(void* source);
 void* PipboyCommandResult_ctor(void* object, uint32_t id, bool satisfied, uint32_t flags);
 
-void* ToggleComponentFavoriteCommand_DoValidate(ToggleComponentFavoriteCommand* request)
+void* ToggleComponentFavoriteCommand_DoValidate(const ToggleComponentFavoriteCommand* request)
 {
     bool satisfied = request->uiInventoryVersion == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358);
     if (MemoryManager_Instance_uiinitFence != 2)

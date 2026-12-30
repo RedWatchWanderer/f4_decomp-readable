@@ -1483,10 +1483,10 @@ struct ZoneEntry {
     uint64_t pNext;
     uint64_t unk18;
     TargetEntry* pTargets;
-    void* QTargetEntryList();
+    TargetEntry* QTargetEntryList();
 };
 
-void* ZoneEntry::QTargetEntryList() {
+TargetEntry* ZoneEntry::QTargetEntryList() {
     return pTargets;
 }
 }   // namespace ns_ZoneEntry_QTargetEntryList
@@ -1497,10 +1497,10 @@ class ZoneEntry;
 struct BGSZoneTargetListener {
     uint64_t unk00;
     ZoneEntry* pZones;
-    void* QZoneEntryList();
+    ZoneEntry* QZoneEntryList();
 };
 
-void* BGSZoneTargetListener::QZoneEntryList() {
+ZoneEntry* BGSZoneTargetListener::QZoneEntryList() {
     return pZones;
 }
 }   // namespace ns_BGSZoneTargetListener_QZoneEntryList

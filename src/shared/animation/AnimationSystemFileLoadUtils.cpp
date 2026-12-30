@@ -168,7 +168,7 @@ extern unsigned char AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_B
 void IAnimationGraphManagerHolder_ClearAnimationGraphManager(void*);
 void IAnimationGraphManagerLoadingTask_ctor_uint(void*, void*, int, int);
 
-void* AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(QueuedReferenceAnimationTask* apArg1, Object2* apArg2, void* apArg3, int apArg4, int apArg5)
+void* AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(QueuedReferenceAnimationTask* apArg1, Object2* apArg2, void* apArg3, unsigned int apArg4, int apArg5)
 {
     IAnimationGraphManagerLoadingTask_ctor_uint(apArg1, apArg3, apArg4, apArg5);
     apArg1->m0 = AnimationSystemUtils_QueuedReferenceAnimationTask_vftable_QueuedFile;

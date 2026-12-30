@@ -335,7 +335,7 @@ struct CombatBehaviorSearchLocation
     float SearchLocation_fRadius;
     uint8_t unk58[8];
     uint8_t unk60[0x20];
-    bool CheckSearchLocationSeen(const Actor* source);
+    bool CheckSearchLocationSeen(Actor* source);
 };
 
 extern float fCombatSearchLocationCheckDistance_uValue_str;
@@ -345,7 +345,7 @@ float BGSWorldLocation_GetDistanceSquared(const CombatSearchLocation* left, cons
 void BSPathingLocation_ClearTriangleData(uint8_t* entry);
 bool CombatUtilities_CheckNavmeshLineOfSight(uint8_t* entry, const CombatSearchLocation* bounds);
 
-bool CombatBehaviorSearchLocation::CheckSearchLocationSeen(const Actor* source)
+bool CombatBehaviorSearchLocation::CheckSearchLocationSeen(Actor* source)
 {
     bool changed = false;
     CombatSearchLocation bounds;
@@ -4544,11 +4544,11 @@ struct CombatNavmeshSearchNode
 
 extern "C" __m128 xmm_80000000800000008000000080000000;
 
-float CombatPathingGoalPolicyInvestigateLocation_GetHeuristic(CombatPathingGoalPolicyInvestigateLocation* object, CombatNavmeshSearchNode* source)
+float CombatPathingGoalPolicyInvestigateLocation_GetHeuristic(const CombatPathingGoalPolicyInvestigateLocation* object, const CombatNavmeshSearchNode& source)
 {
-    float dy = source->Location_y - object->GoalLocation_Goal_Location_y;
-    float dz = source->Location_z - object->GoalLocation_Goal_Location_z;
-    float dx = source->Location_x - object->GoalLocation_Goal_Location_x;
+    float dy = source.Location_y - object->GoalLocation_Goal_Location_y;
+    float dz = source.Location_z - object->GoalLocation_Goal_Location_z;
+    float dx = source.Location_x - object->GoalLocation_Goal_Location_x;
     float distSq = dx * dx + dy * dy + dz * dz;
     float limit = object->fLOSDistance;
     float threshold = object->spCoverSearch->SearchData_OptimalRange_fMaxRange;
@@ -4584,13 +4584,13 @@ struct CombatNavmeshSearchNode
     float z;
 };
 
-float CombatPathingGoalPolicySearch_GetHeuristic(CombatPathingGoalPolicySearch* target, CombatNavmeshSearchNode* source)
+float CombatPathingGoalPolicySearch_GetHeuristic(CombatPathingGoalPolicySearch* target, const CombatNavmeshSearchNode& source)
 {
     if (target->x == NiPoint3_ZERO && target->y == NiPoint3_ZERO_y && target->z == NiPoint3_ZERO_z)
         return 0.0f;
-    float deltaX = source->x - target->x;
-    float deltaY = source->y - target->y;
-    float deltaZ = source->z - target->z;
+    float deltaX = source.x - target->x;
+    float deltaY = source.y - target->y;
+    float deltaZ = source.z - target->z;
     return sqrtf(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
 }
 }   // namespace ns_CombatPathingGoalPolicySearch_GetHeuristic

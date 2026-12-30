@@ -156,10 +156,10 @@ void NiSegment_LoadBinary(State* self, NiStream* arg);
 
 // Registers the argument with the two sub-objects of the state, then accumulates the
 // state's field at +0x18 into the object held at arg+0x398.
-void NiCapsule_LoadBinary(State* self, NiStream* arg)
+void NiCapsule_LoadBinary(State* self, NiStream& arg)
 {
-    NiSegment_LoadBinary(self, arg);
-    NiBinaryStream* acc = arg->m_pkIstr;
+    NiSegment_LoadBinary(self, &arg);
+    NiBinaryStream* acc = arg.m_pkIstr;
     acc->m_uiAbsoluteCurrentPos += acc->DoRead(&self->field18, 4);
 }
 

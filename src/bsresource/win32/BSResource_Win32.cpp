@@ -270,7 +270,7 @@ struct LooseFileLocation {
     uint8_t unk1c;
 };
 
-extern "C" LooseFileLocation* BSResource_LooseFileLocation_ctor_uint(LooseFileLocation* self, uint32_t apPrefix, uint32_t auiMinimumAsyncPacketSize, uint8_t abAsyncSupported)
+extern "C" LooseFileLocation* BSResource_LooseFileLocation_ctor_uint(LooseFileLocation* self, uint32_t apPrefix, uint32_t auiMinimumAsyncPacketSize, bool abAsyncSupported)
 {
     self->unk08 = 0;
     self->vtable = &BSResource_LooseFileLocation_vftable;

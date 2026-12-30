@@ -58,7 +58,7 @@ struct RuntimeInfo
     uint32_t m_numSolverResults;
 };
 
-void hkpFixedConstraintData_getRuntimeInfo(hkpFixedConstraintData* object, bool flag, RuntimeInfo* result)
+void hkpFixedConstraintData_getRuntimeInfo(const hkpFixedConstraintData* object, bool flag, RuntimeInfo* result)
 {
     if (!flag && real_7f7fffee == object->m_atoms_m_ballSocket_m_breachImpulse)
     {

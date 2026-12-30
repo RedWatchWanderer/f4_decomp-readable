@@ -26,6 +26,9 @@
 
 // @f4 0x141f064b0
 namespace ns_hkcdPlanarGeometry_ctor_hkcdPlanarGeometryPolygonCollection {
+class hkcdPlanarEntityDebugger;
+class hkcdPlanarGeometryPlanesCollection;
+class hkcdPlanarGeometryPolygonCollection;
 struct hkcdPlanarGeometry
 {
     void* m0;
@@ -55,7 +58,7 @@ static inline void HkAddReference(void* p)
     }
 }
 
-void* hkcdPlanarGeometry_ctor_hkcdPlanarGeometryPolygonCollection(hkcdPlanarGeometry* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void* hkcdPlanarGeometry_ctor_hkcdPlanarGeometryPolygonCollection(hkcdPlanarGeometry* apArg1, hkcdPlanarGeometryPlanesCollection* apArg2, hkcdPlanarGeometryPolygonCollection* apArg3, hkcdPlanarEntityDebugger* apArg4)
 {
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkcdPlanarEntity_vftable;

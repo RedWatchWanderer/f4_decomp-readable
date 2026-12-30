@@ -161,7 +161,7 @@ struct NiPoint3
     float z;
 };
 
-void BSBezierCurve_GetTangentAtDistance(BSBezierCurve* object, float value, NiPoint3* out)
+void BSBezierCurve_GetTangentAtDistance(const BSBezierCurve* object, float value, NiPoint3* out)
 {
     uint32_t count = object->SamplesA_iSize;
     float limit = 0.0f;

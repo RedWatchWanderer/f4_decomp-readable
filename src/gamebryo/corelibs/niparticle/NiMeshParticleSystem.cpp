@@ -176,7 +176,7 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer;
 
 // Constructor: builds the particle data block from the arguments, attaches it and installs the mesh particle system vtable.
-NiMeshParticleSystem* NiMeshParticleSystem_ctor_ushort(NiMeshParticleSystem* system, uint16_t first, uint8_t second, uint8_t third, uint8_t flag, uint32_t fourth, uint32_t fifth, uint8_t sixth)
+NiMeshParticleSystem* NiMeshParticleSystem_ctor_ushort(NiMeshParticleSystem* system, uint16_t first, bool second, bool third, bool flag, uint32_t fourth, uint32_t fifth, bool sixth)
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

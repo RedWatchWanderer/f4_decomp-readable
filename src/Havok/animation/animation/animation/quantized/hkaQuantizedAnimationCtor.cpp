@@ -342,12 +342,12 @@ struct hkaQuantizedAnimationBuilder
 };
 
 
-hkaQuantizedAnimationBuilder* hkaQuantizedAnimationBuilder_ctor(hkaQuantizedAnimationBuilder* apArg1, hkaQuantizedAnimation* apArg2)
+hkaQuantizedAnimationBuilder* hkaQuantizedAnimationBuilder_ctor(hkaQuantizedAnimationBuilder* apArg1, hkaQuantizedAnimation& apArg2)
 {
-    apArg1->m0 = &apArg2->m38;
-    apArg1->m8 = &apArg2->m48;
-    apArg1->m10 = &apArg2->m50;
-    apArg1->m18 = &apArg2->m10;
+    apArg1->m0 = &apArg2.m38;
+    apArg1->m8 = &apArg2.m48;
+    apArg1->m10 = &apArg2.m50;
+    apArg1->m18 = &apArg2.m10;
     return apArg1;
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_ctor
@@ -713,6 +713,7 @@ void hkaQuantizedAnimationBuilder::appendValues(const hkArray<StaticScalar, hkCo
 
 // @f4 0x141faa390
 namespace ns_hkaQuantizedAnimationBuilder_appendValues_StaticRotation {
+class hkaQuantizedAnimationBuilder;
 struct StaticRotation {
     uint64_t unk00;
     uint64_t unk08;
@@ -728,7 +729,7 @@ struct SourceList {
 void hkaQuantizedAnimationBuilder_quantizeQuaternion(void* out, StaticRotation* entry);
 void hkaQuantizedAnimationBuilder_appendData_ushort(void* writer, void* field);
 
-void hkaQuantizedAnimationBuilder_appendValues_StaticRotation(void* writer, SourceList* list)
+void hkaQuantizedAnimationBuilder_appendValues_StaticRotation(hkaQuantizedAnimationBuilder* writer, SourceList* list)
 {
     for (int i = 0; i < list->count; ++i) {
         uint8_t buffer[8];
@@ -872,7 +873,7 @@ struct Writer;
 void hkaQuantizedAnimationBuilder_quantizeQuaternion(void*,SourceEntry*);
 void hkaQuantizedAnimationBuilder_appendData_ushort(void*,void*);
 
-void hkaQuantizedAnimationBuilder_appendValues_DynamicRotation(Writer* writer, IndexList* list, hkQuaternionf* vertices)
+void hkaQuantizedAnimationBuilder_appendValues_DynamicRotation(Writer* writer, IndexList* list, const hkQuaternionf* vertices)
 {
     for (int i = 0; i < list->count; ++i) {
         uint16_t index = list->indices[i].m_trackElement;

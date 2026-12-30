@@ -1832,7 +1832,7 @@ void* hkbInternal_hks_CodeGenerator_ExpDescription_operator_assign(void*, Object
 void* hkbInternal_hks_HksDynamicVector_increment_ExpDescription_4(Object3*);
 void hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(void*);
 
-void hkbInternal_hks_CodeGenerator_onAssignmentStart(void* apArg1, int apArg2)
+void hkbInternal_hks_CodeGenerator_onAssignmentStart(void* apArg1, unsigned int apArg2)
 {
     Object* __restrict value3;
     void* value16;
@@ -3903,7 +3903,7 @@ struct BlockState {
 Target* hkbInternal_hks_CodeGenerator_getTopFun(Target*);
 BlockState* hkbInternal_hks_HksDynamicVector_increment_BlockState(void* array);
 
-void hkbInternal_hks_CodeGenerator_enterBlock(void* owner, uint32_t value)
+void hkbInternal_hks_CodeGenerator_enterBlock(void* owner, int value)
 {
     BlockState* entry = hkbInternal_hks_HksDynamicVector_increment_BlockState((uint8_t*)hkbInternal_hks_CodeGenerator_getTopFun((Target*)owner) + 0x260);
     if (entry)
@@ -4153,12 +4153,12 @@ struct CodeGenerator {
     uint64_t unk10;
     uint64_t unk18;
     CompilerStateInterface* inner;
-    void appendCodeLiteral(int index);
+    void appendCodeLiteral(unsigned int index);
 };
 
 void hkbInternal_hks_CodeGenerator_appendCode(CodeGenerator* self, int index, int value);
 
-void CodeGenerator::appendCodeLiteral(int index)
+void CodeGenerator::appendCodeLiteral(unsigned int index)
 {
     int value = inner->unk28();
     hkbInternal_hks_CodeGenerator_appendCode(this, index, value);
@@ -4197,10 +4197,10 @@ protected:
     unsigned int appendCode(unsigned int code, unsigned int position);
 
 protected:
-    unsigned int appendCodeAsBx(unsigned int a, unsigned int b, unsigned int c);
+    unsigned int appendCodeAsBx(unsigned int a, int b, int c);
 };
 
-unsigned int CodeGenerator::appendCodeAsBx(unsigned int a, unsigned int b, unsigned int c)
+unsigned int CodeGenerator::appendCodeAsBx(unsigned int a, int b, int c)
 {
     return appendCode((static_cast<unsigned long long>(a) << 25) & 0xfe000000
                           | (c + 0xffff) << 8 | (unsigned char)b,
@@ -4370,14 +4370,14 @@ public:
         HksDynamicVector<unsigned int, 256, 2> operands;
     };
 
-    int appendCode(int type, int operand);
+    int appendCode(unsigned int type, unsigned int operand);
 
 protected:
     void dischargeCurrentJumps();
     FunctionGenerationState& getTopFun() const;
 };
 
-int CodeGenerator::appendCode(int type, int operand)
+int CodeGenerator::appendCode(unsigned int type, unsigned int operand)
 {
     dischargeCurrentJumps();
     int index = getTopFun().instructions.count;
@@ -8464,7 +8464,7 @@ struct Object2
 
 Object* hkbInternal_hks_CodeGenerator_getTopFun(void*, int);
 
-void hkbInternal_hks_CodeGenerator_setLastInstructionLine(void* apArg1, int apArg2)
+void hkbInternal_hks_CodeGenerator_setLastInstructionLine(void* apArg1, unsigned int apArg2)
 {
     ((hkbInternal_hks_CodeGenerator_getTopFun(apArg1, apArg2))->mc20)->m0 = apArg2;
 }
@@ -10051,7 +10051,7 @@ namespace hkbInternal
 namespace ns_hkbInternal_hks_CodeGenerator_getJumpTarget {
 extern uint64_t hkbInternal_hks_CodeGenerator_getTopFunInst(void);
 
-int hkbInternal_hks_CodeGenerator_getJumpTarget(uint64_t self,int pc)
+int hkbInternal_hks_CodeGenerator_getJumpTarget(uint64_t self,unsigned int pc)
 {
   uint32_t *topFunInst;
   int value2;
@@ -11604,7 +11604,7 @@ void hkbInternal_hks_Preprocessor_Action_init(uint32_t *self,uint32_t type,int64
 namespace ns_hkbInternal_hks_Preprocessor_Action_initBool {
 typedef uint64_t (*Callback1R)(uint64_t);
 
-void hkbInternal_hks_Preprocessor_Action_initBool(uint32_t *self,uint32_t type,int64_t *stateInterface,uint32_t arg1)
+void hkbInternal_hks_Preprocessor_Action_initBool(uint32_t *self,uint32_t type,int64_t *stateInterface,int arg1)
 {
   uint64_t value1;
   uint32_t value2;

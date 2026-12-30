@@ -436,14 +436,15 @@ void BSShaderProperty_RenderPassArray_ClearAfter(void* owner, BSRenderPass* pass
 
 // @f4 0x1427bbb40
 namespace ns_BSShaderProperty_RenderPassArray_AddHead {
+class BSRenderPass;
 struct RenderPassArray {
     void* head;
-    void AddHead(void* node);
+    void AddHead(BSRenderPass* node);
 };
 void BSRenderPass_SetNext(void* node, void* head);
 
 // Links the node in front of the head and makes it the head.
-void RenderPassArray::AddHead(void* node)
+void RenderPassArray::AddHead(BSRenderPass* node)
 {
     BSRenderPass_SetNext(node, head);
     head = node;
@@ -1596,10 +1597,10 @@ struct BSLightingShaderMaterialBase {
     uint64_t spDiffuseTexture;
     uint64_t spNormalTexture;
     NiTexture* spRimSoftLightingTexture;
-    void* QRimLightingTexture();
+    NiTexture* QRimLightingTexture();
 };
 
-void* BSLightingShaderMaterialBase::QRimLightingTexture() {
+NiTexture* BSLightingShaderMaterialBase::QRimLightingTexture() {
     return spRimSoftLightingTexture;
 }
 }   // namespace ns_BSLightingShaderMaterialBase_QRimLightingTexture
@@ -1630,10 +1631,10 @@ struct BSLightingShaderMaterialBase {
     uint64_t spDiffuseTexture;
     uint64_t spNormalTexture;
     NiTexture* spRimSoftLightingTexture;
-    void* QSoftLightingTexture();
+    NiTexture* QSoftLightingTexture();
 };
 
-void* BSLightingShaderMaterialBase::QSoftLightingTexture() {
+NiTexture* BSLightingShaderMaterialBase::QSoftLightingTexture() {
     return spRimSoftLightingTexture;
 }
 }   // namespace ns_BSLightingShaderMaterialBase_QSoftLightingTexture

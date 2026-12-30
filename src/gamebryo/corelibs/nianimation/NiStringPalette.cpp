@@ -33,7 +33,7 @@ struct NiBinaryStream
 
 struct NiStringPalette
 {
-    void LoadBinary(NiStream*);
+    void LoadBinary(NiStream&);
 
     uint8_t unknown000[0x10];
     void* m_pcBuffer;
@@ -45,25 +45,25 @@ void* NiMalloc_uint64(uint64_t);  // _NiMalloc (src: PDB 1.10.155)
 void NiObject_LoadBinary(NiStringPalette*, NiStream*);  // NiObject::LoadBinary (src: PDB 1.10.155)
 
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
-void NiStringPalette::LoadBinary(NiStream* stream)
+void NiStringPalette::LoadBinary(NiStream& stream)
 {
     NiBinaryStream* entry;
     int64_t value;
     void* object;
 
-    NiObject_LoadBinary(this, stream);
-    entry = stream->m_pkIstr;
+    NiObject_LoadBinary(this, &stream);
+    entry = stream.m_pkIstr;
     value = entry->DoRead(&this->m_uiAllocatedSize, 4);
     entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
     if (this->m_uiAllocatedSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiAllocatedSize);
         this->m_pcBuffer = object;
-        entry = stream->m_pkIstr;
+        entry = stream.m_pkIstr;
         value = entry->DoRead(object, this->m_uiAllocatedSize);
         entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
     }
-    entry = stream->m_pkIstr;
+    entry = stream.m_pkIstr;
     value = entry->DoRead(this->unknown01c, 4);
     entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
 }

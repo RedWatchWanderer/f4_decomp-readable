@@ -122,6 +122,7 @@ void BGSMessageIcon_LoadMessageIcon(BGSMessageIcon* apArg1)
 
 // @f4 0x140142620
 namespace ns_BGSMessageIcon_CopyComponent {
+class BaseFormComponent;
 struct Object;
 struct BGSMessageIcon;
 
@@ -144,7 +145,7 @@ void* BSFixedString_operator_shl(void*, void*);
 void* BSFixedString_QString(void*);
 Object* RTDynamicCast(void*, int, void*, void*, int);
 
-void BGSMessageIcon_CopyComponent(BGSMessageIcon* apArg1, void* apArg2)
+void BGSMessageIcon_CopyComponent(BGSMessageIcon* apArg1, BaseFormComponent* apArg2)
 {
     Object* result = (Object*)(RTDynamicCast(apArg2, 0, BaseFormComponent_RTTI_Type_Descriptor, BGSMessageIcon_RTTI_Type_Descriptor, 0));
     if (result != 0)

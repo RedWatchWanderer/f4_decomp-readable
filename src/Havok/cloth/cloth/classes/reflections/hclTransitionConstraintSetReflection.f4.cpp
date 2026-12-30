@@ -16,7 +16,7 @@ public:
     virtual ~hclTransitionConstraintSet();
 };
 
-void finishLoadedObjecthclTransitionConstraintSet(void* a_object, uint32_t a_flag)
+void finishLoadedObjecthclTransitionConstraintSet(void* a_object, int a_flag)
 {
     ::new (a_object) hclTransitionConstraintSet(a_flag);
 }

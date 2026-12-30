@@ -18,6 +18,7 @@
 #include "types/hkRefCountedProperties.h"
 #include "types/hknpCollisionQuery.h"
 
+class TESObjectREFR;
 // @f4 0x1401f9000
 uint64_t Workshop_GetSelectedWorkshopMenuNode(uint32_t, uint64_t);
 uint64_t BGSListForm_QSizeOfArray(uint64_t);
@@ -66,7 +67,7 @@ void Workshop_SendItemScrappedEvent()
 extern "C" void* BGSNavmeshableObject_GetAsNavmeshableObject(void* self);
 extern "C" void BGSNavmeshableObject_GetEmbeddedNavmesh(void* self, void* arg);
 
-extern "C" void Workshop_GetEmbeddedNavmesh(void* self, void* arg)
+extern "C" void Workshop_GetEmbeddedNavmesh(TESObjectREFR* self, void* arg)
 {
     if (self == nullptr) {
         return;
@@ -648,7 +649,7 @@ void hknpCollisionQueryDispatcherBase_getClosestPoints(void* dispatcher, Walker*
                    const Filter* filter, void* arg5, void* arg6, void* arg7, bool arg8, void* arg9);
 
 void hknpClosestPointFuncs_externMeshVsShape_Workshop(Walker* walker, const Query* query, const Context* context,
-                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, void* collector)
+                   const Filter* filter, void* targetShapeFilterData, void* targetShapeInfo, void* queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     Shape* shape = (Shape*)query->shape;
     ChildCollection* children = shape->children;

@@ -188,18 +188,18 @@ struct ActionInput // src: PDB 1.10.155
     int ePriority;            // +0x20
 
     // Copy one action input into another, sharing the referenced objects. // src: PDB 1.10.155
-    void CopyTo(ActionInput* arDest);
+    void CopyTo(ActionInput& arDest);
 };
 
-void ActionInput::CopyTo(ActionInput* arDest)
+void ActionInput::CopyTo(ActionInput& arDest)
 {
     TESObjectREFR* newRef = this->spRef.object;
-    TESObjectREFR* oldRef = arDest->spRef.object;
+    TESObjectREFR* oldRef = arDest.spRef.object;
     if (oldRef != newRef)
     {
         if (newRef)
             _InterlockedIncrement(&newRef->handleRef.m_uiRefCount);
-        arDest->spRef.object = newRef;
+        arDest.spRef.object = newRef;
         if (oldRef)
         {
             BSHandleRefObject* handle = &oldRef->handleRef;
@@ -209,12 +209,12 @@ void ActionInput::CopyTo(ActionInput* arDest)
     }
 
     TESObjectREFR* newTarget = this->spTargetRef.object;
-    TESObjectREFR* oldTarget = arDest->spTargetRef.object;
+    TESObjectREFR* oldTarget = arDest.spTargetRef.object;
     if (oldTarget != newTarget)
     {
         if (newTarget)
             _InterlockedIncrement(&newTarget->handleRef.m_uiRefCount);
-        arDest->spTargetRef.object = newTarget;
+        arDest.spTargetRef.object = newTarget;
         if (oldTarget)
         {
             BSHandleRefObject* handle = &oldTarget->handleRef;
@@ -223,8 +223,8 @@ void ActionInput::CopyTo(ActionInput* arDest)
         }
     }
 
-    arDest->pAction = this->pAction;
-    arDest->ePriority = this->ePriority;
+    arDest.pAction = this->pAction;
+    arDest.ePriority = this->ePriority;
 }
 }   // namespace ns_ActionInput_CopyTo
 

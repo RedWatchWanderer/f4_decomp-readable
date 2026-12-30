@@ -46,7 +46,7 @@ struct SavedStateMachineData
 void BSFixedString_ctor_char(const char** name, const char* text);
 
 SavedStateMachineData* BShkbUtils_SavedStateMachineData_ctor_char(SavedStateMachineData* region, const char* name, void* const* texture,
-                             uint32_t flags, uint16_t left, uint16_t top,
+                             int flags, uint16_t left, uint16_t top,
                              uint16_t right, uint16_t bottom)
 {
     BSFixedString_ctor_char(&region->name, name);
@@ -132,10 +132,10 @@ extern void BShkbUtils_GraphInspection(GraphInspectionConfiguration* aConfig,
 
 // Restores saved behavior data when the character has a behavior graph.
 // src: PDB 1.10.155 BShkbUtils::RestoreSaveInformation
-void BShkbUtils_RestoreSaveInformation(hkbCharacter* arCharacter, const void* arLoadData,
+void BShkbUtils_RestoreSaveInformation(hkbCharacter& arCharacter, const void* arLoadData,
                    const void* arEventToID, unsigned char aSaveVersionC)
 {
-    if (arCharacter->m_behaviorGraph.m_pntr == nullptr)
+    if (arCharacter.m_behaviorGraph.m_pntr == nullptr)
         return;
 
     GraphInspectionConfiguration config;
@@ -156,7 +156,7 @@ void BShkbUtils_RestoreSaveInformation(hkbCharacter* arCharacter, const void* ar
     setupFunctor.rEventToIDC = arEventToID;
     setupFunctor.SaveVersionC = aSaveVersionC;
 
-    BShkbUtils_GraphInspection(&config, arCharacter, &setupFunctor);
+    BShkbUtils_GraphInspection(&config, &arCharacter, &setupFunctor);
 }
 }   // namespace ns_BShkbUtils_RestoreSaveInformation
 
@@ -2763,7 +2763,7 @@ struct SavedLookAtModifierData
 
 void BSTArray_ctor_BShkbAnimationGraph(Sub* self, void* arg) throw();
 
-SavedLookAtModifierData* BShkbUtils_SavedLookAtModifierData_ctor_bool(SavedLookAtModifierData* self, uint8_t a, uint8_t b, uint8_t c, float f, uint8_t d, void* arBonesArray, void* arEyeBonesArray)
+SavedLookAtModifierData* BShkbUtils_SavedLookAtModifierData_ctor_bool(SavedLookAtModifierData* self, bool a, bool b, bool c, float f, bool d, void* arBonesArray, void* arEyeBonesArray)
 {
     self->bPrevLookAtTarget = a;
     self->bTargetOutsideLimitsPrev = b;

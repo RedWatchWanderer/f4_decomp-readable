@@ -124,7 +124,7 @@ void MenuCursor::CenterCursor()
 namespace ns_MenuCursor_SetCursorBounds {
 struct MenuCursor
 {
-    void MenuCursor_SetCursorBounds(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+    void MenuCursor_SetCursorBounds(int a, int b, int c, int d);
     void MenuCursor_CenterCursor(); // applies the settings
 
     uint8_t  unk00[0x2C];
@@ -135,7 +135,7 @@ struct MenuCursor
 };
 
 // Stores the four settings and applies them.
-void MenuCursor::MenuCursor_SetCursorBounds(uint32_t a, uint32_t b, uint32_t c, uint32_t d)
+void MenuCursor::MenuCursor_SetCursorBounds(int a, int b, int c, int d)
 {
     iMinCursorX = a;
     iMinCursorY = b;

@@ -3462,7 +3462,7 @@ extern "C" void BSPlatform_LogLocalOnlyMessage(void* self);
 extern "C" void BSPlatform_BSBizIntEventManager_HandleAppConstrained(void* self, uint8_t flag);
 extern "C" void* str_BSPlatform_BSBethesdaPlatform_HandleAppC;
 
-extern "C" void BSPlatform_BSBethesdaPlatform_HandleAppConstrained(void* self, uint8_t flag)
+extern "C" void BSPlatform_BSBethesdaPlatform_HandleAppConstrained(void* self, bool flag)
 {
     uint8_t saved = flag;
     BSPlatform_LogLocalOnlyMessage(&str_BSPlatform_BSBethesdaPlatform_HandleAppC);

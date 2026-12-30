@@ -6691,7 +6691,7 @@ void hkbInternal_hks_Parser_parseBlock(void*);
 void hkbInternal_hks_Parser_checkExpectedToken(void*, int);
 void hkbInternal_hks_Parser_checkExectedClosing(void*, int, int, int);
 
-void hkbInternal_hks_Parser_parseWhile(Parser* apArg1, int apArg2)
+void hkbInternal_hks_Parser_parseWhile(Parser* apArg1, unsigned int apArg2)
 {
     apArg1->m_acceptor->vf13(apArg2);
     hkbInternal_hks_CompilerLexer_readToken(apArg1->m18);
@@ -7246,7 +7246,7 @@ void hkbInternal_hks_Parser_parseChunk(void*);
 void hkbInternal_hks_Parser_parseConditional(void*);
 void hkbInternal_hks_Parser_checkExectedClosing(void*, int, int, int);
 
-void hkbInternal_hks_Parser_parseRepeat(Parser* apArg1, int apArg2)
+void hkbInternal_hks_Parser_parseRepeat(Parser* apArg1, unsigned int apArg2)
 {
     apArg1->m20->vf41(apArg2);
     hkbInternal_hks_CompilerLexer_readToken(apArg1->m18);
@@ -7825,7 +7825,7 @@ void hkbInternal_hks_CompilerLexer_readToken(void* obj);
 int hkbInternal_hks_Parser_parseFunctionName(Parser* self);
 void hkbInternal_hks_Parser_parseFunctionBody(Parser* self, int a, int b);
 
-void hkbInternal_hks_Parser_parseFunction(Parser* self, int value)
+void hkbInternal_hks_Parser_parseFunction(Parser* self, unsigned int value)
 {
     CompilerParseAcceptor* sub = self->m_acceptor;
     sub->vtbl->slot178(sub);
@@ -12300,7 +12300,7 @@ struct World
     void* unk1D50;
 };
 
-void hkbInternal_hks_CodeGenerator_onForListIterSourceEnd(void* self, int value)
+void hkbInternal_hks_CodeGenerator_onForListIterSourceEnd(void* self, unsigned int value)
 {
     hkbInternal_hks_CodeGenerator_fixExpressionForAssignment(self, 3, value);
     hkbInternal_hks_CodeGenerator_checkStackGrownBy(self, 3);

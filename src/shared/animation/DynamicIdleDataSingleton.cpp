@@ -379,7 +379,7 @@ extern char DefaultArchetypePathDefaultSC;
 extern char DefaultFlavorArchetypeNameSC;
 extern uint32_t BSFixedString_QLength(void*);
 
-char* DynamicIdleDataSingleton_GetDefaultFlavor(char* str)
+char* DynamicIdleDataSingleton_GetDefaultFlavor(const char* str)
 {
     size_t len = strlen(str);
     uint32_t idx = BSFixedString_QLength(&FlavorArchetypeSymbolSC);

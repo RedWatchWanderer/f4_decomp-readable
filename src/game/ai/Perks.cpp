@@ -225,6 +225,7 @@ void Perks::AddPerk(Actor& owner, BGSPerk* perk, unsigned char rank)
 
 // @f4 0x1409c8b30
 namespace ns_Perks_RemovePerk {
+class BGSPerk;
 extern "C" void* TaskQueueInterface_pInstance;
 extern "C" void TaskQueueInterface_QueueRemovePerk(void* self, void* a2, void* a3, int a4);
 
@@ -240,7 +241,7 @@ struct Perks {
     Node* pTemporaryPerksA;
 };
 
-extern "C" void Perks_RemovePerk(Perks* self, void* arOwner, void* apPerk)
+extern "C" void Perks_RemovePerk(Perks* self, void* arOwner, BGSPerk* apPerk)
 {
     if (apPerk == nullptr) {
         return;
@@ -660,6 +661,7 @@ void Perks::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 
 // @f4 0x1409c9190
 namespace ns_Perks_LoadGame {
+class BGSLoadFormBuffer;
 // Loads three perk lists from a save stream: perks with a rank, plain perks, and perks with a value.
 
 
@@ -680,7 +682,7 @@ struct Perks {
     PerkArray* pPerkRankA;   // 00
     PerkArray* pPermanentPerksA;       // 08
     PerkArray* pTemporaryPerksA;  // 10
-    void LoadGame(void* stream);
+    void LoadGame(BGSLoadFormBuffer* stream);
 };
 
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -738,7 +740,7 @@ static inline PerkRankEntry* NewEntry()
     return entry;
 }
 
-void Perks::LoadGame(void* stream)
+void Perks::LoadGame(BGSLoadFormBuffer* stream)
 {
     uint32_t count = BGSLoadGameBuffer_LoadVariableSizedValue(stream);
     if (count) {

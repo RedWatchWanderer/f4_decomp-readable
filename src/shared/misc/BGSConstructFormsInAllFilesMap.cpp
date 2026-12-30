@@ -521,6 +521,7 @@ BGSConstructFormsInFileMap::~BGSConstructFormsInFileMap()
 
 // @f4 0x140177c30
 namespace ns_BGSConstructFormsInFileMap_AddCellForm_TESObjectCELL {
+class TESForm;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
@@ -591,11 +592,11 @@ public:
     BGSConstructWorldSpacesMap* pWorldSpaces;
     uint32_t iCount;
 
-    void BGSConstructFormsInFileMap_AddCellForm_TESObjectCELL(TESObjectCELL* arg, void* data, uint32_t arg3, uint32_t arg4);
+    void BGSConstructFormsInFileMap_AddCellForm_TESObjectCELL(TESObjectCELL* arg, TESForm* data, uint32_t arg3, uint32_t arg4);
 };
 
 // Hands the entry to the first or the second collector by its flag, creating the collector on first use.
-void BGSConstructFormsInFileMap::BGSConstructFormsInFileMap_AddCellForm_TESObjectCELL(TESObjectCELL* arg, void* data, uint32_t apForm, uint32_t aiFormID)
+void BGSConstructFormsInFileMap::BGSConstructFormsInFileMap_AddCellForm_TESObjectCELL(TESObjectCELL* arg, TESForm* data, uint32_t apForm, uint32_t aiFormID)
 {
     if (arg->flags & 1) {
         if (!pInteriorCells) {
@@ -651,7 +652,7 @@ struct BGSConstructFormsInFileMap
     uint64_t pInteriorCells;
     BGSConstructWorldSpacesMap* index;
     uint32_t count;
-    void AddCellForm(EntrySource* source, uint32_t first, uint32_t last, EntryContext* context, uint32_t flags, uint32_t mode);
+    void AddCellForm(EntrySource* source, int first, int last, EntryContext* context, uint32_t flags, uint32_t mode);
 };
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -668,7 +669,7 @@ inline void* AllocateIndex(size_t size)
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-void BGSConstructFormsInFileMap::AddCellForm(EntrySource* source, uint32_t first, uint32_t last,
+void BGSConstructFormsInFileMap::AddCellForm(EntrySource* source, int first, int last,
     EntryContext* context, uint32_t flags, uint32_t mode)
 {
     if (!index)
@@ -5225,6 +5226,7 @@ uint32_t OffsetDataArrayScrap::Add(const OffsetData& item)
 
 // @f4 0x14017d890
 namespace ns_BGSOffsetDataArray_AddOffset {
+class BGSConstructFormsMap;
 // addr: 0x14017d890
 // src: reasoned name
 
@@ -5242,10 +5244,10 @@ struct BGSOffsetDataArray {
     uint32_t uiAllocSize;
     uint32_t pad014;
     BSTArrayBase base;
-    void AddOffset(uint32_t first, void* second);
+    void AddOffset(uint32_t first, BGSConstructFormsMap* second);
 };
 
-void BGSOffsetDataArray::AddOffset(uint32_t first, void* second)
+void BGSOffsetDataArray::AddOffset(uint32_t first, BGSConstructFormsMap* second)
 {
     Element item;
     item.first = first;

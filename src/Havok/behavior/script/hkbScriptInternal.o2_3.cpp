@@ -353,7 +353,7 @@ struct HksClosure {
 };
 #pragma pack(pop)
 
-extern "C" HksObject* hkbInternal_hks_CallStack_functionReturn(CallStack* state, lua_State* stack, uint32_t maxCount, HksObject* src, bool hasClosure, HksClosure** outClosure, void** outPc) {
+extern "C" HksObject* hkbInternal_hks_CallStack_functionReturn(CallStack* state, lua_State* stack, int maxCount, HksObject* src, bool hasClosure, HksClosure** outClosure, void** outPc) {
     ActivationRecord* ci = state->ci;
     uint32_t nresults = ci->m_numExpectedReturns;
     uint32_t avail = static_cast<uint32_t>(stack->top - src);
@@ -21138,7 +21138,7 @@ struct Preprocessor
 extern "C" void hkbInternal_hks_Preprocessor_Action_initBoolUint(Message* message, uint32_t kind, void* context, uint32_t arg2, uint32_t arg3);
 extern "C" int hkbInternal_hks_Preprocessor_onIncomingAction(Preprocessor* owner, Message message);
 
-void hkbInternal_hks_Preprocessor_onFunctionBodystatStart(Preprocessor* owner, uint32_t arg1, uint32_t arg3)
+void hkbInternal_hks_Preprocessor_onFunctionBodystatStart(Preprocessor* owner, int arg1, uint32_t arg3)
 {
     Message message;
     message.unk10 = 0x400024;

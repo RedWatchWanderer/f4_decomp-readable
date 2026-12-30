@@ -753,10 +753,10 @@ struct Builder
 {
     unsigned char pad[0x60];
     unsigned char Data[1024 + 16];
-    void ChangeColor(unsigned int color);
+    void ChangeColor(unsigned long color);
 };
 
-void Builder::ChangeColor(unsigned int color)
+void Builder::ChangeColor(unsigned long color)
 {
     unsigned int rec[2];
     rec[0] = 1;

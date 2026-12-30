@@ -39,10 +39,10 @@ struct hkbGeneratorOutput
 };
 
 // hkbAttributeModifierUtils::modifyInternal  // src: PDB 1.10.155
-void hkbAttributeModifierUtils_modifyInternal(const hkbAttributeModifier* mod, const int32_t* attributeIdMap,
-                   hkbGeneratorOutput* inOut)
+void hkbAttributeModifierUtils_modifyInternal(const hkbAttributeModifier& mod, const int32_t* attributeIdMap,
+                   hkbGeneratorOutput& inOut)
 {
-    Tracks* tracks = inOut->m_tracks;
+    Tracks* tracks = inOut.m_tracks;
     if (tracks->m_numTracks > 6 && (tracks->m_storage & 0x10) == 0)
     {
         float* data = reinterpret_cast<float*>(reinterpret_cast<char*>(tracks) +
@@ -50,9 +50,9 @@ void hkbAttributeModifierUtils_modifyInternal(const hkbAttributeModifier* mod, c
         int32_t index = 0;
         for (;;)
         {
-            if (index >= mod->m_assignments.m_size)
+            if (index >= mod.m_assignments.m_size)
                 break;
-            const Assignment* assignment = &mod->m_assignments.m_data[index];
+            const Assignment* assignment = &mod.m_assignments.m_data[index];
             const int32_t sourceIndex = assignment->m_attributeIndex;
             if (sourceIndex != -1)
             {

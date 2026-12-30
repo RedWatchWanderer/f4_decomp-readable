@@ -4757,6 +4757,7 @@ GameScript_AnimationEventArguments_ctor_BGSGameScriptAnimCallbackMgr::GameScript
 
 // @f4 0x1412cf970
 namespace ns_GameScript_AnimationEventArguments_ctor_TESObjectREFR {
+class TESObjectREFR;
 // Adds a reference to the object held by the source slot and stores it in the destination slot.
 void BSFixedString_ctor_2(void** destination, void** source);
 
@@ -4943,10 +4944,10 @@ struct CallbackList {  // src: PDB 1.10.155
 #pragma pack(pop)
 
 // GameScript::Internal::CallbackList::CallbackList  // src: PDB 1.10.155
-CallbackList* GameScript_Internal_CallbackList_ctor(CallbackList* self, uint32_t senderFormID, const BSFixedString* eventName) {
+CallbackList* GameScript_Internal_CallbackList_ctor(CallbackList* self, uint32_t senderFormID, const BSFixedString& eventName) {
     self->uiSenderFormID = senderFormID;
     self->uiRefCount = 0;
-    BSFixedString_ctor_2(&self->sEventName, eventName);
+    BSFixedString_ctor_2(&self->sEventName, &eventName);
     self->callbacks.LatentCallbacks::LatentCallbacks();
     self->uiLastFree = 0;
     self->uiFree = 0;

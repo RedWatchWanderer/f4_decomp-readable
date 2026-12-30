@@ -82,10 +82,10 @@ struct PathSmootherRayCastUsePreferredTris
     }
 };
 
-PathSmootherRayCastUsePreferredTris* PathSmootherRayCastUsePreferredTris_ctor(PathSmootherRayCastUsePreferredTris* object, const BSPathSmootherRayCastParams* source)
+PathSmootherRayCastUsePreferredTris* PathSmootherRayCastUsePreferredTris_ctor(PathSmootherRayCastUsePreferredTris* object, const BSPathSmootherRayCastParams& source)
 {
     __assume(object != nullptr);
-    return new (object) PathSmootherRayCastUsePreferredTris(source);
+    return new (object) PathSmootherRayCastUsePreferredTris(&source);
 }
 }   // namespace ns_PathSmootherRayCastUsePreferredTris_ctor
 

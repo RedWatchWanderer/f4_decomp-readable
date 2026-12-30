@@ -205,7 +205,7 @@ uint32_t BSParticleShaderMacros_GetVertexShaderID(uint32_t value)
 
 // @f4 0x14291bdd0
 // Returns argument 1 unchanged.
-int BSParticleShaderMacros_GetPixelShaderID(int value) { return value; }
+int BSParticleShaderMacros_GetPixelShaderID(unsigned int value) { return value; }
 
 // @f4 0x14291bde0
 // mov eax, 7. // src: reasoned name

@@ -190,7 +190,7 @@ extern void hkaBlend_blendAdditive_hkQsTransformf_3(hkQsTransformf *, const hkQs
 // src: PC_PDB_2019 0x141fd0580
 void addInPartitions(const hkQsTransformf *partitionPose, short numBones,
                      const float *partitionSpaceBoneWeights,
-                     unsigned char additiveFlag, int trackOutputOffset,
+                     signed char additiveFlag, int trackOutputOffset,
                      hkQsTransformf *outputPose) {
   const int hint = (additiveFlag & 1) ? 2 : 1;
   const int aligned = (trackOutputOffset + 3) & ~3;
@@ -235,7 +235,7 @@ struct Partition
 
 void hkStringPtr_ctor_char(void*, int, unsigned short);
 
-void* hkaSkeleton_Partition_ctor_short(Partition* apArg1, unsigned short apArg2, unsigned short apArg3)
+void* hkaSkeleton_Partition_ctor_short(Partition* apArg1, short apArg2, short apArg3)
 {
     hkStringPtr_ctor_char(apArg1, 0, apArg3);
     apArg1->m_startBoneIndex = apArg2;

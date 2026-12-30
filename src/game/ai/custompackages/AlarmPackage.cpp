@@ -903,11 +903,13 @@ uint8_t* InitializeAlarmPackage(uint8_t* fields) {
 
 // @f4 0x140f51070
 namespace ns_AlarmPackage_ctor_Crime {
+class AlarmPackage;
+class Crime;
 extern void TESPackage_ctor(void *package);
 extern const void *const AlarmPackage_vftable[];
 
 // src: RTTI AlarmPackage; reasoned initialization of its optional reference.
-void *InitializeAlarmPackage(void *package, void *reference) {
+void *InitializeAlarmPackage(void *package, Crime* reference) {
   TESPackage_ctor(package);
   uint8_t *data = static_cast<uint8_t *>(package);
   *reinterpret_cast<const void *const **>(data) = AlarmPackage_vftable;

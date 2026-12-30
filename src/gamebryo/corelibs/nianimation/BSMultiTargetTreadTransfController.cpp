@@ -266,7 +266,7 @@ struct BSBlendTreadTransfInterpolator
     uint64_t unk08;
 };
 
-BSBlendTreadTransfInterpolator* BSMultiTargetTreadTransfController_GetBlendInterpolator(const BSMultiTargetTreadTransfController* table, uint16_t index)
+BSBlendTreadTransfInterpolator* BSMultiTargetTreadTransfController_GetBlendInterpolator(BSMultiTargetTreadTransfController* table, uint16_t index)
 {
     uint64_t scaled = (uint64_t)index * 5;
     return (BSBlendTreadTransfInterpolator*)((uint8_t*)table->BlendInterpsA + scaled * 16);
@@ -332,6 +332,7 @@ void BSMultiTargetTreadTransfController_SetInterpolatorTarget(uint64_t self, uin
 
 // @f4 0x141c1ab80
 namespace ns_BSMultiTargetTreadTransfController_GetInterpolatorTargetIndex {
+class NiAVObject;
 struct LinkAVObj
 {
     uint8_t m_auGap00[8];
@@ -343,12 +344,12 @@ struct BSMultiTargetTreadTransfController
     uint8_t m_auGap00[0x58];
     LinkAVObj** pLinksA;
     uint16_t usNumLinks;
-    uint16_t GetInterpolatorTargetIndex(void* key);
+    uint16_t GetInterpolatorTargetIndex(NiAVObject* key);
 };
 
 extern "C" uint16_t NiInterpController_INVALID_INDEX;
 
-uint16_t BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(void* key)
+uint16_t BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(NiAVObject* key)
 {
     for (uint16_t i = 0; i < usNumLinks; ++i)
     {
@@ -886,7 +887,7 @@ struct Node
 
 extern Node NiAVObject_ms_RTTI;
 
-bool BSMultiTargetTreadTransfController_TargetIsRequiredType(BSMultiTargetTreadTransfController* object)
+bool BSMultiTargetTreadTransfController_TargetIsRequiredType(const BSMultiTargetTreadTransfController* object)
 {
     NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)

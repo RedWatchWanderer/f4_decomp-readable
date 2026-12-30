@@ -706,10 +706,10 @@ struct TESAIForm {
     uint8_t unk12[2];
     uint32_t noSlowApproach : 1;
 
-    void SetAIData(const AIDATA* data);
+    void SetAIData(AIDATA* data);
 };
 
-void TESAIForm::SetAIData(const AIDATA* data) {
+void TESAIForm::SetAIData(AIDATA* data) {
     if (!data) {
         return;
     }
@@ -816,10 +816,10 @@ struct TESAIForm
 {
 	char pad00[0x14];
 	unsigned int u14;
-    void SetNoSlowApproachAggroRadius(unsigned char auiArg1);
+    void SetNoSlowApproachAggroRadius(bool auiArg1);
 };
 
-void TESAIForm::SetNoSlowApproachAggroRadius(unsigned char auiArg1)
+void TESAIForm::SetNoSlowApproachAggroRadius(bool auiArg1)
 {
 	u14 = u14 & 0xfffffffe;
 	u14 = u14 | ((unsigned char)auiArg1 & 1);

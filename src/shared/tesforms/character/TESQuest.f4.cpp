@@ -2738,7 +2738,7 @@ struct AliasReadLock {
 class TESQuest {
 public:
     // TESQuest::GetRefCollectionCount  // src: PDB 1.10.155
-    unsigned int GetRefCollectionCount(const BGSRefCollectionAlias* arAlias);
+    unsigned int GetRefCollectionCount(const BGSRefCollectionAlias& arAlias);
 
 private:
     char pad0[0xb8];
@@ -2746,10 +2746,10 @@ private:
     BSReadWriteLock AliasAccessLock;      // src: PDB 1.10.155
 };
 
-unsigned int TESQuest::GetRefCollectionCount(const BGSRefCollectionAlias* arAlias)
+unsigned int TESQuest::GetRefCollectionCount(const BGSRefCollectionAlias& arAlias)
 {
     AliasReadLock lock(&this->AliasAccessLock);
-    unsigned int aliasIndex = TESQuest_GetAliasIndex_BGSBaseAlias(this, arAlias);
+    unsigned int aliasIndex = TESQuest_GetAliasIndex_BGSBaseAlias(this, &arAlias);
     unsigned int count;
     if (aliasIndex == -1) {
         count = 0;

@@ -157,7 +157,7 @@ extern Entry* pActionPointsMap[];
 
 void ActionPoints_AdjustActionPoints(int32_t index, float scale, uint32_t a, uint32_t b);
 
-void ActionPoints_GetActionPoints(int32_t index, uint8_t a, uint8_t b)
+void ActionPoints_GetActionPoints(int32_t index, bool a, bool b)
 {
     float scale = 0.0f;
     if ((uint32_t)index <= 0xb)
@@ -200,7 +200,7 @@ extern "C" float fActionPointsAttackUnarmed_uValue_str;
 extern "C" float ActionPoints_AdjustActionPoints(int mode, float value, int vats, int special);
 
 // Returns the action points for the selected weapon action and releases the instance data.  src: PDB 1.10.155
-float GetWeaponAttackActionPoints(Weapon* self, uint8_t vats, uint8_t special)
+float GetWeaponAttackActionPoints(Weapon* self, bool vats, bool special)
 {
     WeaponInstance* object = self->object;
 

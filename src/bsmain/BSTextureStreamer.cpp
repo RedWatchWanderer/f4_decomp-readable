@@ -496,7 +496,7 @@ struct Manager
 
 extern Manager* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 
-void* BSTextureStreamer_DemandLoadForHandle(void* a_first, void* a_second, void* a_third, bool a_flag, int32_t a_value, bool a_option)
+void* BSTextureStreamer_DemandLoadForHandle(void* a_first, void* a_second, void* a_third, bool a_flag, unsigned int a_value, bool a_option)
 {
 	return BSTSingletonSDMBase_pinstanceS_BSTextureStreamer->Demand(a_first, a_second, a_third, a_flag, a_value, a_option);
 }
@@ -507,7 +507,7 @@ namespace ns_BSTextureStreamer_RequestLoadForHandle {
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 void BSTextureStreamer_Manager_Request(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned int, unsigned int, unsigned char);
 
-void BSTextureStreamer_RequestLoadForHandle(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned int auiArg4, unsigned int auiArg5, unsigned char auiArg6)
+void BSTextureStreamer_RequestLoadForHandle(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3, unsigned int auiArg4, unsigned int auiArg5, bool auiArg6)
 {
 	BSTextureStreamer_Manager_Request(BSTSingletonSDMBase_pinstanceS_BSTextureStreamer, auiArg0, auiArg1, auiArg2, (unsigned char)auiArg3, (unsigned int)auiArg4, (unsigned int)auiArg5, (unsigned char)((unsigned char)auiArg6));
 }
@@ -557,12 +557,13 @@ void BSTextureStreamer_BeginBatch(TextureModifyBatch* list)
 
 // @f4 0x141caefa0
 namespace ns_BSTextureStreamer_TryAddToBatch {
+class NiTexture;
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;  // the global manager
 
 bool BSTextureStreamer_Manager_TryAddToBatch(void* manager, void* a, void* b, void* c, int d);
 
 // src: reasoned; asks the global manager through BSTextureStreamer_Manager_TryAddToBatch and adds 1 to *count when it succeeds. Name unknown.
-void BSTextureStreamer_TryAddToBatch(void* a, void* b, void* c, int* count, int d)
+void BSTextureStreamer_TryAddToBatch(void* a, NiTexture* b, void* c, int* count, unsigned int d)
 {
     bool found = BSTextureStreamer_Manager_TryAddToBatch(BSTSingletonSDMBase_pinstanceS_BSTextureStreamer, a, b, c, d);
     *count += found;
@@ -623,7 +624,7 @@ namespace ns_BSTextureStreamer_RequestPrefetch {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureStreamer;
 void BSTextureStreamer_Manager_RequestPrefetch(void*, void*, int, int);
 
-void BSTextureStreamer_RequestPrefetch(void* apArg1, int apArg2, int apArg3)
+void BSTextureStreamer_RequestPrefetch(void* apArg1, unsigned int apArg2, unsigned int apArg3)
 {
     BSTextureStreamer_Manager_RequestPrefetch(BSTSingletonSDMBase_pinstanceS_BSTextureStreamer, apArg1, apArg2, apArg3);
 }
@@ -10917,11 +10918,12 @@ void BSTextureIndex::Index<BSTextureStreamer::Pager, BSGraphics::TextureHeader>:
 
 // @f4 0x141cb8480
 namespace ns_BSTextureStreamer_Manager_PostLoadChunks {
+class NiTexture;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_b91db845(void* a, void* b, void* c, uint32_t d);
 extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_Cancel(void* a, void* b, void* c, uint32_t d);
 
-extern "C" void BSTextureStreamer_Manager_PostLoadChunks(void* rcx, void* rdx, void* r8, uint32_t r9)
+extern "C" void BSTextureStreamer_Manager_PostLoadChunks(void* rcx, void* rdx, NiTexture* r8, uint32_t r9)
 {
     void* p = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
     if (r9 == 0) {
@@ -12126,7 +12128,7 @@ struct zlibStreamDetail
     int unk24;
     int zlibStream_avail_out;
 };
-void BSTextureStreamer_zlibStreamDetail_SetAvailableOut(zlibStreamDetail* record, int value)
+void BSTextureStreamer_zlibStreamDetail_SetAvailableOut(zlibStreamDetail* record, unsigned int value)
 {
     record->zlibStream_avail_out = value;
 }

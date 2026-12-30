@@ -49,10 +49,10 @@ struct BSBNetAccountManager
     void* pParent;
 
     // BSPlatform::BSBNetAccountManager::OnVerifyFingerprint  // src: PDB 1.10.155
-    void BSPlatform_BSBNetAccountManager_OnVerifyFingerprint(__int64 operationId, bool result, BNetError errorCode, const void* httpResponse);
+    void BSPlatform_BSBNetAccountManager_OnVerifyFingerprint(unsigned __int64 operationId, bool result, BNetError errorCode, const void* httpResponse);
 };
 
-void BSBNetAccountManager::BSPlatform_BSBNetAccountManager_OnVerifyFingerprint(__int64 operationId, bool result, BNetError errorCode, const void* httpResponse)
+void BSBNetAccountManager::BSPlatform_BSBNetAccountManager_OnVerifyFingerprint(unsigned __int64 operationId, bool result, BNetError errorCode, const void* httpResponse)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(operationId, errorCode, httpResponse);
 

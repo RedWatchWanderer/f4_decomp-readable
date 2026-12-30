@@ -219,7 +219,7 @@ struct ObjectTypeInfo
 
 void* BSFixedString_QString(void*, void*, unsigned char, int32_t);
 void* BSScript_ObjectTypeInfo_LinearSearch(ObjectTypeInfo*, void*, uint32_t, void*) throw();
-uint32_t BSScript_ObjectTypeInfo_GetUserFlagValue(ObjectTypeInfo* apArg1, void* apArg2, unsigned char apArg3)
+uint32_t BSScript_ObjectTypeInfo_GetUserFlagValue(ObjectTypeInfo* apArg1, void* apArg2, bool apArg3)
 {
     void* result;
     void* result2;
@@ -1164,7 +1164,7 @@ struct ObjectTypeInfo
 {
     uint8_t pad0[0x40];
     int m40; // +0x40
-    bool HasState(BSFixedString* apArg2, unsigned char apArg3);
+    bool HasState(BSFixedString* apArg2, bool apArg3);
 };
 
 struct BSFixedString
@@ -1176,7 +1176,7 @@ extern void* sEmptyStateNameC_BSScriptObjectTypeInfo;
 void* BSFixedString_QString(BSFixedString*, BSFixedString*, unsigned char, int);
 void* BSScript_ObjectTypeInfo_FindLinkedState(ObjectTypeInfo*, void*);
 
-bool ObjectTypeInfo::HasState(BSFixedString* apArg2, unsigned char apArg3)
+bool ObjectTypeInfo::HasState(BSFixedString* apArg2, bool apArg3)
 {
     if ((m40 & 3) != 3)
     {

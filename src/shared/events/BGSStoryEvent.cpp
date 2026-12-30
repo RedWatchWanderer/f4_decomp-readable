@@ -54,14 +54,14 @@ struct BGSStoryEvent : Base {
   uint8_t data[0x30];
 };
 
-BGSStoryEvent *BGSStoryEvent_ctor_2(BGSStoryEvent *output, const BGSStoryEvent *input) {
-  output->first = input->first;
+BGSStoryEvent *BGSStoryEvent_ctor_2(BGSStoryEvent *output, const BGSStoryEvent& input) {
+  output->first = input.first;
   output->second =
-      input->second;
-  output->first = input->first;
-  output->second = input->second;
-  memcpy_s(output->data, sizeof(output->data), input->data,
-           sizeof(input->data));
+      input.second;
+  output->first = input.first;
+  output->second = input.second;
+  memcpy_s(output->data, sizeof(output->data), input.data,
+           sizeof(input.data));
   return output;
 }
 }   // namespace ns_BGSStoryEvent_ctor_2
@@ -87,6 +87,7 @@ uint64_t BGSStoryEvent_QRef(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 
 // @f4 0x1407ec6f0
 namespace ns_BGSStoryEvent_QForm {
+class TESForm;
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
 struct BGSStoryEvent
 {
@@ -103,6 +104,7 @@ void* BGSStoryEvent::QForm(uint32_t index)
 
 // @f4 0x1407ec700
 namespace ns_BGSStoryEvent_QLocation {
+class BGSLocation;
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
 struct BGSStoryEvent
 {
@@ -133,6 +135,7 @@ unsigned int BGSStoryEvent::QValue(unsigned int index) const
 
 // @f4 0x1407ec720
 namespace ns_BGSStoryEvent_QKeyword {
+class BGSKeyword;
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
 struct BGSStoryEvent
 {
@@ -149,6 +152,7 @@ void* BGSStoryEvent::QKeyword(uint32_t index)
 
 // @f4 0x1407ec730
 namespace ns_BGSStoryEvent_QBaseForm {
+class TESForm;
 // src: unknown; returns the entry at an index of a pointer table stored after an 8-byte header.
 struct BGSStoryEvent
 {
@@ -589,7 +593,7 @@ struct Table {
     uint32_t unk14;
 };
 
-extern "C" bool BGSStoryEvent_CheckMemberType(BGSStoryEvent* self, uint32_t index, uint32_t value)
+extern "C" bool BGSStoryEvent_CheckMemberType(BGSStoryEvent* self, uint32_t index, int value)
 {
     void* rax = BSTSingletonImplicit_BGSStoryEventManager_QInstance(self);
     Table* table = static_cast<Table*>(BGSStoryEventManager_GetEventMemberArray(rax, self->uiIndex));

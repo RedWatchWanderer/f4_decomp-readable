@@ -19,7 +19,7 @@ extern LocalShellExecuteW pfnShellExecuteW;            // its ShellExecuteW
 
 // src: PC_PDB_2019 0x14296c510 (ShellExecuteW after the secure-load checks)
 extern "C" HINSTANCE* __cdecl nvShellExecuteW(HWND* hwnd, const wchar_t* lpOperation, const wchar_t* lpFile,
-    const wchar_t* lpParameters, const wchar_t* lpDirectory, int nShowCmd, unsigned long dwSecureFlags)
+    const wchar_t* lpParameters, const wchar_t* lpDirectory, int nShowCmd, int dwSecureFlags)
 {
     SetLastError(0);
 

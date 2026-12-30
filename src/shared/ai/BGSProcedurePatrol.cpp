@@ -774,6 +774,7 @@ void RegisterProcedurePatrolFactory() // src: RTTI
 
 // @f4 0x1406edda0
 namespace ns_BGSProcedurePatrol_BuildAppropriatePathingRequest {
+class BGSProcedurePatrol;
 extern __declspec(thread) int etMemContextS;   // thread-local memory context tag
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -840,14 +841,14 @@ extern void Actor_BuildRequest_TESObjectCELL(Actor* actor, PathingRequestPtr* re
                           void* cell, void* world, float radius, void* avoid, bool flag);  // Actor::BuildRequest  // src: PDB 1.10.155
 extern bool TESObjectREFR_IsMarker(TESObjectREFR* refr);              // TESObjectREFR::IsMarker  // src: PDB 1.10.155
 
-void BGSProcedurePatrol_BuildAppropriatePathingRequest(void* self, BGSProcessContext* context, TESObjectREFR* refr,
+void BGSProcedurePatrol_BuildAppropriatePathingRequest(const BGSProcedurePatrol* self, const BGSProcessContext& context, TESObjectREFR* refr,
                    float patrolRadius, PathingRequestPtr* spRequest)
 {
     struct TagSave { int value; } savedTag;
     savedTag.value = etMemContextS;
     etMemContextS = 0x4a;
     float radius = patrolRadius;
-    Actor* actor = context->rParams->rProcessingActor;
+    Actor* actor = context.rParams->rProcessingActor;
     PathingRequestPtr* sp = spRequest;
 
     unsigned flyState = (actor->nFlyState >> 14) & 7;
@@ -1734,6 +1735,7 @@ void BGSProcedurePatrolExecState_SaveGame(const ProcedureState *state, BGSSaveFo
 
 // @f4 0x1406f0e00
 namespace ns_BGSProcedurePatrolExecState_InitLoadGame {
+class BGSLoadFormBuffer;
 struct Handle { uint32_t value; };
 
 struct ActorPackageLoadFormBuffer {
@@ -1811,7 +1813,7 @@ void BGSProcedureSitSleepExecState_SetExternalTarget(BGSProcedureSitSleepExecSta
 void* BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 void* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* manager, void* key);
 
-void BGSProcedurePatrolExecState_InitLoadGame(BGSProcedurePatrolExecState* task, void* arg)
+void BGSProcedurePatrolExecState_InitLoadGame(BGSProcedurePatrolExecState* task, BGSLoadFormBuffer* arg)
 {
     ActorPackageLoadFormBuffer buffer;
     ActorPackageLoadFormBuffer_ctor_TESPackage(&buffer, arg, false);

@@ -534,10 +534,10 @@ struct hkTransformf {
 extern void hkQuaternionf_set(hkQTransformf* self, const hkTransformf* otherTransform);
 
 // src: PC_PDB_2019 0x1414db550
-void hkQTransformf_set(hkQTransformf* self, const hkTransformf* otherTransform)
+void hkQTransformf_set(hkQTransformf* self, const hkTransformf& otherTransform)
 {
-    hkQuaternionf_set(self, otherTransform);
-    self->m_translation = otherTransform->translation;
+    hkQuaternionf_set(self, &otherTransform);
+    self->m_translation = otherTransform.translation;
 }
 }   // namespace ns_hkQTransformf_set
 
@@ -553,15 +553,15 @@ struct hkVector4f {
 struct hkTransformf {
     uint8_t unk00[0x30];
     hkVector4f m_translation;
-    void set(void* unused, const hkVector4f* value);
+    void set(void* unused, const hkVector4f& value);
 };
 
 void hkRotationf_set(hkTransformf* self);
 
-void hkTransformf::set(void* unused, const hkVector4f* value)
+void hkTransformf::set(void* unused, const hkVector4f& value)
 {
     hkRotationf_set(this);
-    __m128 v = *(__m128*)value;
+    __m128 v = *(__m128*)&value;
     *(__m128*)&m_translation = v;
 }
 }   // namespace ns_hkTransformf_set

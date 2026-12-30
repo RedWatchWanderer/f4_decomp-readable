@@ -203,16 +203,16 @@ struct BSDynamicLines
     uint8_t unk000[0x170];
     uint32_t lineCount;  // 0x170
 
-    void BSDynamicLines_SaveBinary(NiStream* stream);
+    void BSDynamicLines_SaveBinary(NiStream& stream);
 };
 
 void BSGeometry_SaveBinary(BSDynamicLines* object, NiStream* stream);
 
 // Saves the base geometry, then the line count.
-void BSDynamicLines::BSDynamicLines_SaveBinary(NiStream* stream)
+void BSDynamicLines::BSDynamicLines_SaveBinary(NiStream& stream)
 {
-    BSGeometry_SaveBinary(this, stream);
-    stream->m_pkOstr->Write(&lineCount, 4);
+    BSGeometry_SaveBinary(this, &stream);
+    stream.m_pkOstr->Write(&lineCount, 4);
 }
 }   // namespace ns_BSDynamicLines_SaveBinary
 

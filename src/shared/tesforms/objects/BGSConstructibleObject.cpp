@@ -1334,10 +1334,10 @@ struct TESObjectREFR {
     BGSInventoryList* pInventoryList;
 };
 
-extern "C" bool BGSConstructibleObject_RefHasRequiredItems_BSTArray(void* self, TESObjectREFR* obj, void* a, uint8_t b)
+extern "C" bool BGSConstructibleObject_RefHasRequiredItems_BSTArray(void* self, TESObjectREFR& obj, void* a, bool b)
 {
-    if (TESObjectREFR_MakeInventoryChanges(obj)) {
-        if (BGSConstructibleObject_ListHasRequiredItems(self, obj->pInventoryList, a, b)) {
+    if (TESObjectREFR_MakeInventoryChanges(&obj)) {
+        if (BGSConstructibleObject_ListHasRequiredItems(self, obj.pInventoryList, a, b)) {
             return true;
         }
     }
@@ -1490,11 +1490,11 @@ struct TESObjectREFR {
     BGSInventoryList* pInventoryList;
 };
 
-extern "C" bool BGSConstructibleObject_RefHasRequiredItems(BGSConstructibleObject* self, TESObjectREFR* arg, void* r8, uint8_t r9)
+extern "C" bool BGSConstructibleObject_RefHasRequiredItems(const BGSConstructibleObject* self, TESObjectREFR& arg, void* r8, bool r9)
 {
     void* rbp = self->pRequiredItemA;
-    if (TESObjectREFR_MakeInventoryChanges(arg)) {
-        if (BGSConstructibleObject_ListHasRequiredItems(rbp, arg->pInventoryList, r8, r9)) {
+    if (TESObjectREFR_MakeInventoryChanges(&arg)) {
+        if (BGSConstructibleObject_ListHasRequiredItems(rbp, arg.pInventoryList, r8, r9)) {
             return true;
         }
     }
@@ -3359,6 +3359,7 @@ void BSTScatterTableKernel_NoOpFunctor_BGSArtObject()
 
 // @f4 0x1402ea6a0
 namespace ns_RecipeFinder_QFound {
+class BGSConstructibleObject;
 struct RecipeFinder {
     uint64_t pSearch;
     void* pFound;

@@ -9223,7 +9223,7 @@ struct XMLElement {
 
 bool Scaleform_GFx_AS3_Instances_fl_XMLElement_HasSimpleContent(XMLElement* object, void* arg, uint32_t value);
 
-void Scaleform_GFx_AS3_Instances_fl_XMLElement_ToString(XMLElement* object, void* arg, uint32_t value)
+void Scaleform_GFx_AS3_Instances_fl_XMLElement_ToString(XMLElement* object, void* arg, long value)
 {
     if (Scaleform_GFx_AS3_Instances_fl_XMLElement_HasSimpleContent(object, arg, value)) {
         uint64_t count = object->childCount;
@@ -10149,7 +10149,7 @@ struct Object4
 
 void Scaleform_GFx_MovieImpl_ClearIntervalTimer(void*, int);
 
-void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_clearInterval(GlobalObjectCPP* apArg1, void* apArg2, int apArg3)
+void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_clearInterval(GlobalObjectCPP* apArg1, void* apArg2, unsigned long apArg3)
 {
     Scaleform_GFx_MovieImpl_ClearIntervalTimer(apArg1->pTraits->m80->m2d0->m10, apArg3);
 }
@@ -10190,7 +10190,7 @@ struct Object4
 
 void Scaleform_GFx_MovieImpl_ClearIntervalTimer(void*, int);
 
-void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_clearTimeout(GlobalObjectCPP* apArg1, void* apArg2, int apArg3)
+void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_clearTimeout(GlobalObjectCPP* apArg1, void* apArg2, unsigned long apArg3)
 {
     Scaleform_GFx_MovieImpl_ClearIntervalTimer(apArg1->m28->m80->m2d0->m10, apArg3);
 }
@@ -14417,7 +14417,7 @@ class SparseArray { public: void Resize(uint64_t); };
 }}}}
 struct ArrayOwner { unsigned char unknown[0x40]; Scaleform::GFx::AS3::Impl::SparseArray array; };
 
-void Scaleform_GFx_AS3_Instances_fl_Array_lengthSet(ArrayOwner* self, void*, unsigned count)
+void Scaleform_GFx_AS3_Instances_fl_Array_lengthSet(ArrayOwner* self, void*, unsigned long count)
 {
     self->array.Resize(count);
 }

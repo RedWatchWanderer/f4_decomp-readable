@@ -195,18 +195,18 @@ struct Event {
 void* LocalMapPostRendered_QEventSource();
 void BSTEventSource_LocalMapPostRendered_Event_Notify(void* source, Event* data);
 
-void LocalMapPostRendered_Notify(const NiPoint3* a, const NiPoint3* b, const NiPoint3* c)
+void LocalMapPostRendered_Notify(NiPoint3& a, NiPoint3& b, NiPoint3& c)
 {
     Event data;
-    data.TopLeft.x = a->x;
-    data.TopLeft.y = a->y;
-    data.TopLeft.z = a->z;
-    data.TopRight.x = b->x;
-    data.TopRight.y = b->y;
-    data.TopRight.z = b->z;
-    data.BottomLeft.x = c->x;
-    data.BottomLeft.y = c->y;
-    data.BottomLeft.z = c->z;
+    data.TopLeft.x = a.x;
+    data.TopLeft.y = a.y;
+    data.TopLeft.z = a.z;
+    data.TopRight.x = b.x;
+    data.TopRight.y = b.y;
+    data.TopRight.z = b.z;
+    data.BottomLeft.x = c.x;
+    data.BottomLeft.y = c.y;
+    data.BottomLeft.z = c.z;
     BSTEventSource_LocalMapPostRendered_Event_Notify(LocalMapPostRendered_QEventSource(), &data);
 }
 }   // namespace ns_LocalMapPostRendered_Notify
@@ -682,6 +682,7 @@ void PipboyMapMenu::PipboyMapMenu_UpdateMarkers(Value* source, int32_t mode)
 
 // @f4 0x140b86ee0
 namespace ns_PipboyMapMenu_UpdateDoorMarkers {
+class PipboyMapMenu;
 struct Entry {
     uint8_t x;
 };
@@ -717,7 +718,7 @@ struct Ctx {
 int PipboyMapMenu_lambda_8c8900bb_operator_call(Ctx* ctx, Entry* entry);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* target, Result* res, void* extra);
 
-void PipboyMapMenu_UpdateDoorMarkers(void* self, void* arMarkerArray, void* apMovie)
+void PipboyMapMenu_UpdateDoorMarkers(PipboyMapMenu* self, void* arMarkerArray, void* apMovie)
 {
     Result res;
     Ctx ctx;

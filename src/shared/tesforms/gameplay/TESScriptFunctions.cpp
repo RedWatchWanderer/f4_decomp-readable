@@ -344,7 +344,7 @@ bool Script_BuildMessageBoxButtonsFromParameters(const ScriptParameter *, const 
 namespace ns_Script_HandleMessageMenu {
 // Same code as 0x1404e5100 (matched). Original name unknown.
 extern unsigned char Script_m_cButtonValue;
-void Script_HandleMessageMenu(unsigned char value)
+void Script_HandleMessageMenu(char value)
 {
     Script_m_cButtonValue = value;
 }
@@ -457,6 +457,10 @@ void Script_IsWaterObjectFunction(void* owner, void* parent, void* source, void*
 
 // @f4 0x1404ef5d0
 namespace ns_Script_GetDistanceFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -517,6 +521,10 @@ bool Cmd_GetWithinDistance_Execute(const SCRIPT_PARAMETER* paramInfo, const char
 
 // @f4 0x1404ef720
 namespace ns_Script_GetWithinActivateDistanceFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -553,6 +561,9 @@ bool Script_GetWithinActivateDistanceFunction(void* owner, void* key, void* sour
 
 // @f4 0x1404f0050
 namespace ns_Script_DropItemFunction {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 struct BSTSmallArrayHeapAllocatorCore
 {
     uint32_t capacity : 31;
@@ -791,11 +802,11 @@ bool Script_ParseParameters(const SCRIPT_PARAMETER* paramInfo, const void* scrip
 // Console command handler: reports whether flag 2 is set on the reference, then clears flags 1 and 2.
 bool Script_OnActivateFunction(const SCRIPT_PARAMETER* paramInfo, const void* scriptData, TESObjectREFR* thisObj,
                    TESObjectREFR* containingObj, Script* scriptObj, ScriptLocals* locals, float& result,
-                   uint32_t* opcodeOffsetPtr)
+                   unsigned int& opcodeOffsetPtr)
 {
     result = 0.0f;
     TESForm* form = NULL;
-    if (!Script_ParseParameters(paramInfo, scriptData, opcodeOffsetPtr, thisObj, containingObj, scriptObj, locals, &form))
+    if (!Script_ParseParameters(paramInfo, scriptData, &opcodeOffsetPtr, thisObj, containingObj, scriptObj, locals, &form))
         return false;
     if (thisObj)
     {
@@ -1285,6 +1296,10 @@ void Script_HasLoaded3DFunction(void* owner, void* parent, void* source, void* c
 
 // @f4 0x1404f0d10
 namespace ns_Script_GetActorValueFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -1321,6 +1336,10 @@ bool Script_GetActorValueFunction(void* owner, void* key, void* source, void* ap
 
 // @f4 0x1404f0db0
 namespace ns_Script_GetActorValuePercentFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -1357,6 +1376,10 @@ bool Script_GetActorValuePercentFunction(void* owner, void* key, void* source, v
 
 // @f4 0x1404f0e50
 namespace ns_Script_GetPermanentActorValueFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -1393,6 +1416,10 @@ bool Script_GetPermanentActorValueFunction(void* owner, void* key, void* source,
 
 // @f4 0x1404f0ef0
 namespace ns_Script_GetBaseActorValueFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -1441,10 +1468,10 @@ void bhkCharacterController_SetSize(ActorProcess*, float);
 
 bool Script_SetSizeFunction(const ScriptParameter* parameters, const uint8_t* bytecode,
                    TESObjectREFR* subject, TESObjectREFR* parent, Script* script,
-                   ScriptLocals* locals, float*, uint32_t* offset)
+                   ScriptLocals* locals, float*, unsigned int& offset)
 {
     float value = 0.0f;
-    const bool extracted = Script_ParseParameters(parameters, bytecode, offset, subject, parent,
+    const bool extracted = Script_ParseParameters(parameters, bytecode, &offset, subject, parent,
                                         script, locals, &value);
     if (!extracted) {
         return extracted;
@@ -1506,11 +1533,11 @@ bool Script_ParseParameters(const ScriptParameters* parameters, const uint8_t* b
 
 bool Script_ModActorValueFunction(const ScriptParameters* parameters, const uint8_t* bytecode,
                    ObjectReference* subject, ObjectReference* caller, Script* script,
-                   ScriptState* state, double* result, uint32_t* offset)
+                   ScriptState* state, double* result, unsigned int& offset)
 {
     ObjectReference* effect = 0;
     float magnitude = 0.0f;
-    const bool parsed = Script_ParseParameters(parameters, bytecode, offset, subject, caller,
+    const bool parsed = Script_ParseParameters(parameters, bytecode, &offset, subject, caller,
                                     script, state, &effect, &magnitude);
     if (!parsed)
         return parsed;
@@ -2984,16 +3011,16 @@ bool Script_WornCoversBipedSlotConditionFunction(ConditionCheckParams* context, 
 
 bool Script_WornCoversBipedSlotFunction(const ConditionParameters* parameters, const uint8_t* script,
     ObjectReference* subject, ConditionSource* source, ConditionState* state,
-    ObjectReference** references, float* result, uint32_t* cursor)
+    ObjectReference** references, float& result, unsigned int& cursor)
 {
     uint32_t selector = 0;
-    if (!Script_ParseParameters(parameters, script, cursor, subject, source, state, references, &selector))
+    if (!Script_ParseParameters(parameters, script, &cursor, subject, source, state, references, &selector))
         return false;
 
     ConditionCheckParams context;
     ConditionCheckParams_ctor_TESObjectREFR(&context, subject);
     const void* parsedSelector = reinterpret_cast<const void*>(static_cast<uintptr_t>(selector));
-    return Script_WornCoversBipedSlotConditionFunction(&context, parsedSelector, 0, result);
+    return Script_WornCoversBipedSlotConditionFunction(&context, parsedSelector, 0, &result);
 }
 }   // namespace ns_Script_WornCoversBipedSlotFunction
 
@@ -3156,6 +3183,10 @@ bool Cmd_Rotate_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptDat
 
 // @f4 0x1404f3160
 namespace ns_Script_GetPosFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct ConditionCheckParams {
     unsigned char data[0x68];
 };
@@ -3164,7 +3195,7 @@ bool Script_ParseParameters(void* a, void* b, void* h, void* c, void* d, void* e
 unsigned char* InitializeFieldsFromArgumentAt0And8And10And18And20And28And30And64And38And40And48And50And58And60(unsigned char* fields, unsigned long long arg);
 bool Cmd_GetPos_Eval(ConditionCheckParams& params, int axis, void* unused, float& result);
 
-bool Script_GetPosFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, float* afReturnValue, void* auiOffset)
+bool Script_GetPosFunction(void* apParameters, void* apCompiledParams, void* apRefObject, void* apContainer, void* apScript, void* apScriptLocals, float& afReturnValue, void* auiOffset)
 {
     char axis;
     if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &axis))
@@ -3172,7 +3203,7 @@ bool Script_GetPosFunction(void* apParameters, void* apCompiledParams, void* apR
     ConditionCheckParams params;
     InitializeFieldsFromArgumentAt0And8And10And18And20And28And30And64And38And40And48And50And58And60(params.data, (unsigned long long)apRefObject);
     int64_t a = axis;
-    return Cmd_GetPos_Eval(params, (int)a, 0, *afReturnValue);
+    return Cmd_GetPos_Eval(params, (int)a, 0, afReturnValue);
 }
 }   // namespace ns_Script_GetPosFunction
 
@@ -3236,11 +3267,11 @@ void TaskQueueInterface_QueueScriptFunctionCall(ReferenceCommandQueue* queue, ui
 
 bool Script_ModPosFunction(const ScriptParameters* parameters, const uint8_t* bytecode,
     TESObjectREFR* subject, TESObjectREFR* container, Script* script,
-    ScriptLocals* locals, float* result, uint32_t* offset)
+    ScriptLocals* locals, float& result, unsigned int& offset)
 {
     char axis;
     float displacement = 0.0f;
-    const bool parsed = Script_ParseParameters(parameters, bytecode, offset, subject, container,
+    const bool parsed = Script_ParseParameters(parameters, bytecode, &offset, subject, container,
         script, locals, &axis, &displacement);
     if (!parsed)
         return parsed;
@@ -3436,6 +3467,9 @@ bool Cmd_SetAngle_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptD
 
 // @f4 0x1404f3670
 namespace ns_Script_ModAngleFunction {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 // Script command: parses the axis argument and, for a reference, reports the reference's rotation about that axis
 // in degrees.
 
@@ -3483,8 +3517,8 @@ void TaskQueueInterface_QueueScriptFunctionCall(void* a_log, uint32_t a_messageI
 extern void* TaskQueueInterface_pInstance;
 extern const float RAD_TO_DEG_TESScriptFunctions;
 
-bool Script_ModAngleFunction(const void* a_paramInfo, const void* a_scriptData, TESObjectREFR* a_ref, TESObjectREFR* a_container,
-	void* a_script, void* a_locals, double& a_result, uint32_t& a_opcodeOffset)
+bool Script_ModAngleFunction(const SCRIPT_PARAMETER* a_paramInfo, const void* a_scriptData, TESObjectREFR* a_ref, TESObjectREFR* a_container,
+	Script* a_script, ScriptLocals* a_locals, double& a_result, uint32_t& a_opcodeOffset)
 {
 	char axis;
 	float angle = 0.0f;
@@ -5305,6 +5339,10 @@ bool Cmd_SetScale_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptD
 
 // @f4 0x1404f4750
 namespace ns_Script_GetLOSFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -5740,10 +5778,10 @@ void MagicCaster_InterruptCast(AnimationChannel* channel, bool preserveState);
 bool TES_IsCellLoaded(CellManager* manager, Cell* cell, bool requireComplete);
 
 bool Script_CastImmediateOnSelfFunction(const ScriptParameters* parameters, const uint8_t* bytecode, TESObjectREFR* subject,
-    TESObjectREFR* caller, Script* script, ScriptState* state, double* result, uint32_t* offset)
+    TESObjectREFR* caller, Script* script, ScriptState* state, double* result, unsigned int& offset)
 {
     TESObjectREFR* target = 0;
-    if (!Script_ParseParameters(parameters, bytecode, offset, subject, caller, script, state, &target))
+    if (!Script_ParseParameters(parameters, bytecode, &offset, subject, caller, script, state, &target))
         return false;
 
     if (subject && target && target->State() != 4)
@@ -5840,6 +5878,10 @@ uint8_t Script_DispelAllSpellsFunction(uint64_t apParameters, uint64_t apCompile
 
 // @f4 0x1404f4f40
 namespace ns_Script_HasEquippedSpellFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 // A block of working storage that the callees fill in.
 struct WorkBlock {
     uint64_t field_00;
@@ -5876,6 +5918,10 @@ bool Script_HasEquippedSpellFunction(void* context, void* apCompiledParams, void
 
 // @f4 0x1404f4fe0
 namespace ns_Script_GetCurrentCastingTypeFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 // A block of working storage that the callees fill in.
 struct WorkBlock {
     uint64_t field_00;
@@ -5931,15 +5977,15 @@ ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckPara
 bool Script_GetCurrentDeliveryTypeConditionFunction(ConditionCheckParams* context, const void* deliverySlot, const void* conditionData, float* result);
 
 bool Script_GetCurrentDeliveryTypeFunction(const ScriptParameters* parameters, const uint8_t* bytecode, ObjectReference* subject,
-                  ObjectReference* caller, Script* script, ScriptState* state, float* result, uint32_t* offset)
+                  ObjectReference* caller, Script* script, ScriptState* state, float& result, unsigned int& offset)
 {
     uint32_t deliverySlot = UINT32_MAX;
-    if (Script_ParseParameters(parameters, bytecode, offset, subject, caller, script, state, &deliverySlot))
+    if (Script_ParseParameters(parameters, bytecode, &offset, subject, caller, script, state, &deliverySlot))
     {
         ConditionCheckParams context;
         ConditionCheckParams_ctor_TESObjectREFR(&context, subject);
         const void* slot = reinterpret_cast<const void*>(static_cast<uintptr_t>(deliverySlot));
-        return Script_GetCurrentDeliveryTypeConditionFunction(&context, slot, 0, result);
+        return Script_GetCurrentDeliveryTypeConditionFunction(&context, slot, 0, &result);
     }
     return false;
 }
@@ -5998,6 +6044,10 @@ bool Cmd_SpellHasKeyword_Execute(const SCRIPT_PARAMETER* paramInfo, const char* 
 
 // @f4 0x1404f5280
 namespace ns_Script_GetEquippedItemTypeFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 // A block of working storage that the callees fill in.
 struct WorkBlock {
     uint64_t field_00;
@@ -6182,6 +6232,10 @@ bool Cmd_PlaySound3D_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scri
 
 // @f4 0x1404f5530
 namespace ns_Script_RemoveMusicFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 extern void* BSTSingletonSDMBase_pinstanceS_TESAudio;
 
 bool Script_ParseParameters(void* object, void* parent, void* target, void* source, void* entry, void* buffer, void* context, void** result);
@@ -6198,6 +6252,10 @@ bool Script_RemoveMusicFunction(void* object, void* parent, void* source, void* 
 
 // @f4 0x1404f5590
 namespace ns_Script_AddMusicFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 extern void* BSTSingletonSDMBase_pinstanceS_TESAudio;
 
 bool Script_ParseParameters(void* object, void* parent, void* target, void* source, void* entry, void* buffer, void* context, void** result);
@@ -6221,6 +6279,10 @@ bool Script_CalcPathToPointFunction()
 
 // @f4 0x1404f6250
 namespace ns_Script_MenuModeFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct ConditionTarget {
     uint8_t data[0x70];
 };
@@ -6576,15 +6638,15 @@ bool Script_GetIsVoiceTypeConditionFunction(ConditionCheckParams* context, Form*
 
 bool Script_GetIsVoiceTypeFunction(const ConditionParameters* parameters, const uint8_t* script,
     ObjectReference* subject, ConditionSource* source, ConditionState* state,
-    ObjectReference** references, float* result, uint32_t* cursor)
+    ObjectReference** references, float& result, unsigned int& cursor)
 {
     Form* target = 0;
-    if (!Script_ParseParameters(parameters, script, cursor, subject, source, state, references, &target))
+    if (!Script_ParseParameters(parameters, script, &cursor, subject, source, state, references, &target))
         return false;
 
     ConditionCheckParams context;
     ConditionCheckParams_ctor_TESObjectREFR(&context, subject);
-    return Script_GetIsVoiceTypeConditionFunction(&context, target, 0, result);
+    return Script_GetIsVoiceTypeConditionFunction(&context, target, 0, &result);
 }
 }   // namespace ns_Script_GetIsVoiceTypeFunction
 
@@ -6631,7 +6693,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 void Script_PutNumericIDInFloat(const uint32_t* formId, uint32_t* result);
 
 bool Script_PlaceAtMeFunction(const ScriptParameters* parameters, const uint8_t* bytecode, TESObjectREFR* subject,
-    TESObjectREFR* caller, Script* script, ScriptState* state, uint32_t* result, uint32_t* offset)
+    TESObjectREFR* caller, Script* script, ScriptState* state, uint32_t* result, unsigned int& offset)
 {
     *result = 0;
     BoundObject* object = 0;
@@ -6639,7 +6701,7 @@ bool Script_PlaceAtMeFunction(const ScriptParameters* parameters, const uint8_t*
     uint32_t persist = 0;
     uint32_t initiallyDisabled = 0;
     uint32_t preventActivation = 0;
-    if (!Script_ParseParameters(parameters, bytecode, offset, subject, caller, script, state,
+    if (!Script_ParseParameters(parameters, bytecode, &offset, subject, caller, script, state,
         &object, &count, &persist, &initiallyDisabled, &preventActivation))
     {
         return false;
@@ -6703,6 +6765,10 @@ bool Script_ForceSave(void*, uint32_t value2)
 
 // @f4 0x1404f74a0
 namespace ns_Script_CopySaveGames {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 
 extern char str_empty[];
@@ -7042,6 +7108,10 @@ bool Cmd_SexChange_Execute(const SCRIPT_PARAMETER* paramInfo, const char* script
 
 // @f4 0x1404f7790
 namespace ns_Script_SetLastExtDoorActivated {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 // The console command's argument parser.  src: reasoned name
 extern "C" bool Script_ParseParameters(void* a1, void* a2, void* a3, void* a4,
                               void* a5, void* a6, void* a7, void* a8);
@@ -7122,6 +7192,10 @@ void Script_GetClothingValue(void* owner, void* parent, void* source, void* cont
 
 // @f4 0x1404f78b0
 namespace ns_Script_SameFaction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -7180,20 +7254,24 @@ bool Script_SameRaceConditionFunction(ConditionContext* context, ObjectReference
 
 bool Script_SameRace(const ConditionParameters* parameters, const uint8_t* script,
     ObjectReference* subject, ConditionSource* source, ConditionState* state,
-    ObjectReference** references, float* result, uint32_t* cursor)
+    ObjectReference** references, float& result, unsigned int& cursor)
 {
     ObjectReference* target = 0;
-    if (!Script_ParseParameters(parameters, script, cursor, subject, source, state, references, &target))
+    if (!Script_ParseParameters(parameters, script, &cursor, subject, source, state, references, &target))
         return false;
 
     ConditionContext context;
     ConditionCheckParams_ctor_TESObjectREFR(&context, subject);
-    return Script_SameRaceConditionFunction(&context, target, 0, result);
+    return Script_SameRaceConditionFunction(&context, target, 0, &result);
 }
 }   // namespace ns_Script_SameRace
 
 // @f4 0x1404f79f0
 namespace ns_Script_SameSex {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -7278,6 +7356,10 @@ void Script_SameSexAsPC(uint64_t object, uint64_t count, uint64_t value, uint64_
 
 // @f4 0x1404f7b80
 namespace ns_Script_GetDetected {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -7350,6 +7432,10 @@ void Script_GetDying(void* owner, void* parent, void* source, void* context, voi
 
 // @f4 0x1404f7ca0
 namespace ns_Script_GetItemCount {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -7386,6 +7472,8 @@ bool Script_GetItemCount(void* owner, void* key, void* source, void* apContainer
 
 // @f4 0x1404f7d40
 namespace ns_Script_GetComponentCount {
+class Script;
+class ScriptLocals;
 struct ScriptState;
 struct ScriptReference;
 
@@ -7418,7 +7506,7 @@ ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckPara
 bool Script_GetComponentCountConditionFunction(ConditionCheckParams* cursor, ScriptReference* reference, void* container, int32_t* result);
 
 // Reads one reference operand from a script and, when it resolves, applies the operand cursor to it.
-bool Script_GetComponentCount(ScriptState* script, void* data, int32_t* position, void* limit, void* apScript, void* apScriptLocals, int32_t* result, void* auiOffset)
+bool Script_GetComponentCount(ScriptState* script, void* data, int32_t* position, TESObjectREFR* limit, Script* apScript, ScriptLocals* apScriptLocals, int32_t* result, void* auiOffset)
 {
     ScriptReference* reference = 0;
     if (!Script_ParseParameters(script, data, auiOffset, position, limit, apScript, apScriptLocals, &reference))
@@ -7433,6 +7521,10 @@ bool Script_GetComponentCount(ScriptState* script, void* data, int32_t* position
 
 // @f4 0x1404f7de0
 namespace ns_Script_GetKeywordItemCount {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -7469,6 +7561,10 @@ bool Script_GetKeywordItemCount(void* owner, void* key, void* source, void* apCo
 
 // @f4 0x1404f7e80
 namespace ns_Script_WornApparelHasKeywordCountFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -7577,6 +7673,10 @@ void Script_GetSitting(void* owner, void* parent, void* source, void* context, v
 
 // @f4 0x1404f8020
 namespace ns_Script_IsCurrentFurnitureRef {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -7613,6 +7713,10 @@ bool Script_IsCurrentFurnitureRef(void* owner, void* key, void* source, void* ap
 
 // @f4 0x1404f80c0
 namespace ns_Script_IsCurrentFurnitureObj {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 // Request block filled in place by ConditionCheckParams_ctor_TESObjectREFR (source pointer, then cleared state).
 struct RequestBlock
 {
@@ -7650,6 +7754,10 @@ bool Script_IsCurrentFurnitureObj(void* owner, void* key, void* source, void* ap
 
 // @f4 0x1404f8160
 namespace ns_Script_CurrentFurnitureHasKeyword {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -7733,6 +7841,10 @@ bool Cmd_GetTalkedToPCParam_Execute(const SCRIPT_PARAMETER* paramInfo, const cha
 
 // @f4 0x1404f82d0
 namespace ns_Script_GetQuestRunning {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -7769,6 +7881,10 @@ bool Script_GetQuestRunning(void* owner, void* key, void* source, void* apContai
 
 // @f4 0x1404f8370
 namespace ns_Script_GetQuestCompleted {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -7991,6 +8107,10 @@ void Script_IsUnlockedDoorFunction(void* owner, void* parent, void* source, void
 
 // @f4 0x1404f86f0
 namespace ns_Script_GetStage {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -8127,10 +8247,10 @@ void TESQuest_SetEnabled(TESQuest* target, bool needsUpdate);
 
 bool Script_StopQuestFunction(const ScriptParameter* parameters, const char* bytecode,
                    TESQuest* subject, TESQuest* container, Script* script,
-                   ScriptLocals* locals, double*, uint32_t* offset)
+                   ScriptLocals* locals, double*, unsigned int& offset)
 {
     TESQuest* target = 0;
-    if (!Script_ParseParameters(parameters, bytecode, offset, subject, container, script, locals, &target))
+    if (!Script_ParseParameters(parameters, bytecode, &offset, subject, container, script, locals, &target))
         return false;
 
     if (target && target->NeedsUpdate())
@@ -8576,6 +8696,10 @@ void Script_GetWeatherPercentFunction(void* owner, void* parent, void* source, v
 
 // @f4 0x1404f8e90
 namespace ns_Script_GetIsCurrentWeatherFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -8648,6 +8772,10 @@ void Script_GetIsCreature(void* owner, void* parent, void* source, void* context
 
 // @f4 0x1404f8fb0
 namespace ns_Script_GetShouldAttack {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -8684,6 +8812,10 @@ bool Script_GetShouldAttack(void* owner, void* key, void* source, void* apContai
 
 // @f4 0x1404f9050
 namespace ns_Script_GetShouldHelp {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -8720,6 +8852,9 @@ bool Script_GetShouldHelp(void* owner, void* key, void* source, void* apContaine
 
 // @f4 0x1404f90f0
 namespace ns_Script_IsHostileToActorFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
 struct QueryContext;
 struct QueryTarget;
 struct QuerySource;
@@ -8740,8 +8875,8 @@ void ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckParams* request, Quer
 bool Script_IsHostileToActorConditionFunction(ConditionCheckParams* request, QueryResult* result, void* reserved, QueryFilter* filter);
 
 // Resolves the query and, when it succeeds, runs a request for the resolved result.
-bool Script_IsHostileToActorFunction(QueryContext* context, QueryTarget* target, QuerySource* source, void* first, void* second,
-                   void* third, QueryFilter* filter, void* options)
+bool Script_IsHostileToActorFunction(QueryContext* context, QueryTarget* target, QuerySource* source, TESObjectREFR* first, Script* second,
+                   ScriptLocals* third, QueryFilter* filter, void* options)
 {
     QueryResult* result = 0;
     if (!Script_ParseParameters(context, target, options, source, first, second, third, &result))
@@ -8756,6 +8891,10 @@ bool Script_IsHostileToActorFunction(QueryContext* context, QueryTarget* target,
 
 // @f4 0x1404f9190
 namespace ns_Script_GetInCell {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -8792,6 +8931,10 @@ bool Script_GetInCell(void* owner, void* key, void* source, void* apContainer, v
 
 // @f4 0x1404f9230
 namespace ns_Script_GetInCellParam {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 bool Script_ParseParameters(void* a, void* b, void* h, void* c, void* d, void* e, void* f, ...);
 
 struct QueryBuilder {
@@ -8816,6 +8959,10 @@ bool Script_GetInCellParam(void* a, void* b, void* c, void* d, void* e, void* f,
 
 // @f4 0x1404f92d0
 namespace ns_Script_GetInWorldspace {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -8888,6 +9035,10 @@ unsigned char Script_SetCellPublicFunction(unsigned __int64 auiArg0, unsigned __
 
 // @f4 0x1404f93f0
 namespace ns_Script_GetInSameCell {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -8954,25 +9105,29 @@ char Script_GetIsClass(
     TESObjectREFR* apContainer,
     Script* apScript,
     ScriptLocals* apScriptLocals,
-    float* afReturnValue,
-    unsigned int* auiOffset)
+    float& afReturnValue,
+    unsigned int& auiOffset)
 {
     TESClass* pClass = nullptr;
     ConditionCheckParams checkParams;
 
     char result = Script_ParseParameters(
-        apParameters, apCompiledParams, auiOffset,
+        apParameters, apCompiledParams, &auiOffset,
         apRefObject, apContainer, apScript, apScriptLocals, &pClass);
     if (result == 0)
         return result;
 
     ConditionCheckParams_ctor_TESObjectREFR(&checkParams, apRefObject);
-    return Script_GetIsClassConditionFunction(&checkParams, pClass, nullptr, afReturnValue);
+    return Script_GetIsClassConditionFunction(&checkParams, pClass, nullptr, &afReturnValue);
 }
 }   // namespace ns_Script_GetIsClass
 
 // @f4 0x1404f9530
 namespace ns_Script_GetIsRace {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -9071,6 +9226,10 @@ void Script_GetIsPlayableRace(void* owner, void* parent, void* source, void* con
 
 // @f4 0x1404f9730
 namespace ns_Script_GetInFaction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -9129,16 +9288,16 @@ bool Script_GetIsIDConditionFunction(ConditionCheckParams* context, ObjectRefere
 
 bool Script_GetIsID(const ConditionParameters* parameters, const uint8_t* script,
     ObjectReference* subject, ConditionSource* source, ConditionState* state,
-    ObjectReference** references, float* result, uint32_t* cursor)
+    ObjectReference** references, float& result, unsigned int& cursor)
 {
     ObjectReference* target = 0;
-    const bool extracted = Script_ParseParameters(parameters, script, cursor, subject, source, state, references, &target);
+    const bool extracted = Script_ParseParameters(parameters, script, &cursor, subject, source, state, references, &target);
     if (!extracted)
         return extracted;
 
     ConditionCheckParams context;
     ConditionCheckParams_ctor_TESObjectREFR(&context, subject);
-    return Script_GetIsIDConditionFunction(&context, target, 0, result);
+    return Script_GetIsIDConditionFunction(&context, target, 0, &result);
 }
 }   // namespace ns_Script_GetIsID
 
@@ -9162,6 +9321,10 @@ void Script_GetIsChild(void* owner, void* parent, void* source, void* context, v
 
 // @f4 0x1404f98b0
 namespace ns_Script_GetIsUsedItem {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -9220,6 +9383,10 @@ bool Cmd_GetIsUsedItemType_Execute(const SCRIPT_PARAMETER* paramInfo, const char
 
 // @f4 0x1404f99e0
 namespace ns_Script_IsInListFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -9256,6 +9423,10 @@ bool Script_IsInListFunction(void* owner, void* key, void* source, void* apConta
 
 // @f4 0x1404f9a80
 namespace ns_Script_GetIsRef {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -9292,6 +9463,10 @@ bool Script_GetIsRef(void* owner, void* key, void* source, void* apContainer, vo
 
 // @f4 0x1404f9b20
 namespace ns_Script_GetFactionRank {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -9419,6 +9594,10 @@ bool Cmd_GetFactionReaction_Execute(const SCRIPT_PARAMETER* paramInfo, const cha
 
 // @f4 0x1404f9e90
 namespace ns_Script_SetFactionReaction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 // Script_SetFactionReaction: asks Script_ParseParameters (with seven of the eight arguments) for two objects and a 32-bit value; when it
 // answers false, so does this function. Otherwise the result is set to 0 and, when both objects came back,
 // TESFaction_SetFactionReaction gets them with the value; the answer is then true. The objects are private stand-ins in own words.
@@ -9483,6 +9662,10 @@ bool Script_ModFactionReaction(ScriptCommand* command, ScriptContext* context, S
 
 // @f4 0x1404f9fd0
 namespace ns_Script_GetGlobalValue {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -9586,6 +9769,10 @@ void Script_GetDayOfWeekFunction(void* pUnused1, void* pUnused2, void* pUnused3,
 
 // @f4 0x1404fa130
 namespace ns_Script_GetDeadCount {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -9687,6 +9874,9 @@ bool Cmd_AddToMap_Execute(const SCRIPT_PARAMETER* paramInfo, const char* scriptD
 
 // @f4 0x1404fa370
 namespace ns_Script_StartConversation {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 // Starts a dialogue-style interaction between two references once the target query succeeds.
 
 class ActorState {
@@ -11874,6 +12064,10 @@ char CheckRuntimeFlagAsFloat(void* p1, void* p2, __int64 p3, __int64 p4,
 
 // @f4 0x1404fc030
 namespace ns_Script_OnTriggerFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 bool Script_ParseParameters(void* a, void* b, void* h, void* c, void* d, void* e, void* f, void** out);
 bool ScriptLocals_CheckActionFlag(void* a, void* b, uint32_t flags);
 
@@ -11942,10 +12136,10 @@ bool ScriptLocals_CheckActionFlag(ScriptLocals* apScriptLocals, TESObjectREFR* a
 
 bool Script_OnTriggerLeaveFunction(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
                    TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals,
-                   float* afReturnValue, unsigned int* auiOffset)
+                   float* afReturnValue, unsigned int& auiOffset)
 {
     TESObjectREFR* pTriggerRef = nullptr;
-    bool result = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript,
+    bool result = Script_ParseParameters(apParameters, apCompiledParams, &auiOffset, apRefObject, apContainer, apScript,
                                 apScriptLocals, &pTriggerRef);
     if (!result)
         return result;
@@ -12004,10 +12198,10 @@ bool ScriptLocals_CheckActionFlag(ReferenceList* references, ObjectReference* ta
 
 bool Script_ActorOnEquipFunction(const ConditionParameters* parameters, const uint8_t* script,
     ObjectReference* subject, ConditionSource* source, ConditionState* state,
-    ReferenceList* references, float* result, uint32_t* cursor)
+    ReferenceList* references, float* result, unsigned int& cursor)
 {
     ObjectReference* target = 0;
-    if (!Script_ParseParameters(parameters, script, cursor, subject, source, state, references, &target))
+    if (!Script_ParseParameters(parameters, script, &cursor, subject, source, state, references, &target))
         return false;
 
     *result = 0.0f;
@@ -12387,22 +12581,26 @@ bool Script_IsWeaponInListConditionFunction(ConditionCheckParams* context, FormL
 
 bool Script_IsWeaponInListFunction(const ScriptParameter* parameters, const uint8_t* bytecode,
     ObjectReference* subject, ObjectReference* owner, Script* script,
-    ScriptEventList* events, float* result, uint32_t* offset)
+    ScriptEventList* events, float& result, unsigned int& offset)
 {
     FormList* weapons = 0;
-    if (!Script_ParseParameters(parameters, bytecode, offset, subject, owner, script, events, &weapons))
+    if (!Script_ParseParameters(parameters, bytecode, &offset, subject, owner, script, events, &weapons))
     {
         return false;
     }
 
     ConditionCheckParams context;
     ConditionCheckParams_ctor_TESObjectREFR(&context, subject);
-    return Script_IsWeaponInListConditionFunction(&context, weapons, 0, result);
+    return Script_IsWeaponInListConditionFunction(&context, weapons, 0, &result);
 }
 }   // namespace ns_Script_IsWeaponInListFunction
 
 // @f4 0x1404fccd0
 namespace ns_Script_PlayIdleFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 
 // src: RTTI
 class TESIdleForm : public TESForm {
@@ -12770,6 +12968,7 @@ void Script_GetPlayerWalkawayFunction(void* owner, void* parent, void* source, v
 
 // @f4 0x1404fd2b0
 namespace ns_Script_CompleteQuestFunction {
+class ScriptLocals;
 struct ScriptVM;
 struct StackFrame;
 struct ScriptObject;
@@ -12783,7 +12982,7 @@ bool Script_ParseParameters(ScriptVM* vm, StackFrame* frame, CallTarget* target,
 void TESQuest_SetCompleted(CreatedObject* created, bool release);
 
 // Dispatches the call; on success releases the object it created, if any.
-bool Script_CompleteQuestFunction(ScriptVM* vm, StackFrame* frame, ScriptObject* object, CallArgs* args, CallResult* result, void* callback,
+bool Script_CompleteQuestFunction(ScriptVM* vm, StackFrame* frame, ScriptObject* object, CallArgs* args, CallResult* result, ScriptLocals* callback,
                    uint32_t flags, CallTarget* target)
 {
     CreatedObject* created = 0;
@@ -13786,6 +13985,10 @@ bool Script::EquipSpellFunction(const SCRIPT_PARAMETER* apParameters, const char
 
 // @f4 0x1404fe8e0
 namespace ns_Script_GetEquippedFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -13935,6 +14138,10 @@ bool Cmd_GetPCSleepHours_Execute(const SCRIPT_PARAMETER* paramInfo, const char* 
 
 // @f4 0x1404fecc0
 namespace ns_Script_SetPlayerSleepHours {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 extern void* pPlayer_2;
 
 struct ResultData
@@ -14202,11 +14409,11 @@ void TESFaction_SetPCAnEnemy(ObjectReference* reference, bool disabled, bool upd
 
 bool Script_SetPlayerEnemyofFactionFunction(const ScriptParameter* parameters, const uint8_t* bytecode,
                   ObjectReference* reference, ObjectReference* owner,
-                  Script* script, ScriptLocals* locals, double* result, uint32_t* offset)
+                  Script* script, ScriptLocals* locals, double* result, unsigned int& offset)
 {
     ObjectReference* target = 0;
     int32_t disabled = 0;
-    if (!Script_ParseParameters(parameters, bytecode, offset, reference, owner,
+    if (!Script_ParseParameters(parameters, bytecode, &offset, reference, owner,
                        script, locals, &target, &disabled))
     {
         return false;
@@ -14249,16 +14456,16 @@ ConditionCheckParams* ConditionCheckParams_ctor_TESObjectREFR(ConditionCheckPara
 bool Script_GetPCFactionAttackConditionFunction(ConditionCheckParams* context, Form* faction, void* conditionData, float* result);
 
 bool Script_GetPCFactionAttackFunction(const ScriptParameter* parameters, const uint8_t* bytecode, Reference* subject,
-    Reference* parent, Script* script, ScriptLocals* locals, float* result, uint32_t* offset)
+    Reference* parent, Script* script, ScriptLocals* locals, float& result, unsigned int& offset)
 {
     Form* faction = 0;
-    bool extracted = Script_ParseParameters(parameters, bytecode, offset, subject, parent, script, locals, &faction);
+    bool extracted = Script_ParseParameters(parameters, bytecode, &offset, subject, parent, script, locals, &faction);
     if (!extracted)
         return extracted;
 
     ConditionCheckParams context;
     ConditionCheckParams_ctor_TESObjectREFR(&context, subject);
-    Script_GetPCFactionAttackConditionFunction(&context, faction, 0, result);
+    Script_GetPCFactionAttackConditionFunction(&context, faction, 0, &result);
     return true;
 }
 }   // namespace ns_Script_GetPCFactionAttackFunction
@@ -14277,11 +14484,11 @@ void TESFaction_SetFlag(WorldReference* target, uint32_t flags, bool enabled);
 
 bool Script_SetPCFactionAttackFunction(const ScriptParameters* parameters, const char* arguments,
                   WorldReference* reference, WorldReference* callingReference,
-                  Script* script, ScriptEventList* events, double*, uint32_t* offset)
+                  Script* script, ScriptEventList* events, double*, unsigned int& offset)
 {
     WorldReference* target = 0;
     uint32_t enabled = 0;
-    if (!Script_ParseParameters(parameters, arguments, offset, reference, callingReference, script, events, &target, &enabled))
+    if (!Script_ParseParameters(parameters, arguments, &offset, reference, callingReference, script, events, &target, &enabled))
         return false;
 
     if (target)
@@ -14316,6 +14523,9 @@ bool Script_GetDestroyedFunction(void* owner, void* parent, void* source, void* 
 
 // @f4 0x1404ff300
 namespace ns_Script_SetDestroyedFunction {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 // Runs the check Script_ParseParameters and, when it succeeds and a target is given, tells the target whether the check
 // reported a non-zero result.
 
@@ -14415,9 +14625,9 @@ void Script_PutNumericIDInFloat(const uint32_t* formId, uint32_t* result);
 void ConsoleLog_PrintLine(ScriptLog* log, const char* format, ...);
 
 bool Script_GetSelfFunction(const ScriptParameters* parameters, ScriptBytecode* bytecode,
-                   const TESObjectREFR* self, const TESObjectREFR* containingReference,
+                   TESObjectREFR* self, TESObjectREFR* containingReference,
                    ScriptContext* context, ScriptExecutionState* state, uint32_t* result,
-                   uint32_t* instructionOffset)
+                   unsigned int& instructionOffset)
 {
     *result = 0;
     uint32_t formId = 0;
@@ -14927,6 +15137,10 @@ bool Script_AdvanceLevelFunction()
 
 // @f4 0x1404ffd70
 namespace ns_Script_HasMagicEffectFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -14963,6 +15177,10 @@ bool Script_HasMagicEffectFunction(void* owner, void* key, void* source, void* a
 
 // @f4 0x1404ffe10
 namespace ns_Script_IsSpellTargetFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -14999,6 +15217,10 @@ bool Script_IsSpellTargetFunction(void* owner, void* key, void* source, void* ap
 
 // @f4 0x1404ffeb0
 namespace ns_Script_GetSpellUsageNumberFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct RequestBlock
 {
     void*    source;
@@ -15089,6 +15311,10 @@ void Script_GetVATSTargetHeightFunction(void* owner, void* parent, void* source,
 
 // @f4 0x140500010
 namespace ns_Script_GetTargetHeightFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 // src: reasoned
 struct ConditionCheckParams {
     uint64_t unk[14];
@@ -15114,13 +15340,13 @@ extern "C" void Script_GetTargetHeightConditionFunction(ConditionCheckParams* ta
 extern "C" void ConsoleLog_PrintLine(uint64_t logChannel, const char* fmt, ...);
 
 // src: reasoned
-bool Script_GetTargetHeightFunction(const void* paramInfo,
+bool Script_GetTargetHeightFunction(const SCRIPT_PARAMETER* paramInfo,
                    const void* scriptData,
-                   void* thisObj,
-                   void* containingObj,
-                   void* scriptObj,
-                   void* locals,
-                   float* result,
+                   TESObjectREFR* thisObj,
+                   TESObjectREFR* containingObj,
+                   Script* scriptObj,
+                   ScriptLocals* locals,
+                   float& result,
                    void* opcodeOffsetPtr) {
     void* refOut = 0;
     if (!Script_ParseParameters(paramInfo,
@@ -15136,10 +15362,10 @@ bool Script_GetTargetHeightFunction(const void* paramInfo,
 
     ConditionCheckParams target;
     ConditionCheckParams_ctor_TESObjectREFR(&target, thisObj);
-    Script_GetTargetHeightConditionFunction(&target, refOut, 0, result);
+    Script_GetTargetHeightConditionFunction(&target, refOut, 0, &result);
 
     if (Script_m_bSystemOutput) {
-        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Target Height >> %0.2f", *result);
+        ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Target Height >> %0.2f", result);
     }
     return true;
 }
@@ -15333,13 +15559,13 @@ void LooksMenuUtils_ShowLooksMenu(TESObjectREFR* subject, uint32_t mode, TESObje
 
 bool Script_ShowRaceMenu(const ScriptParameter* parameters, const uint8_t* bytecode, TESObjectREFR* subject,
                    TESObjectREFR* containingReference, Script* script, ScriptLocals* locals,
-                   float*, uint32_t* offset)
+                   float*, unsigned int& offset)
 {
     TESObjectREFR* appearanceSubject = nullptr;
     uint32_t mode = 0;
     TESForm* appearancePreset = nullptr;
 
-    if (pPlayer_2 && Script_ParseParameters(parameters, bytecode, offset, subject, containingReference,
+    if (pPlayer_2 && Script_ParseParameters(parameters, bytecode, &offset, subject, containingReference,
                                        script, locals, &appearanceSubject, &mode, &appearancePreset))
     {
         LooksMenuUtils_ShowLooksMenu(appearanceSubject, mode, nullptr, nullptr, appearancePreset);
@@ -15384,10 +15610,10 @@ void BarterMenu_OpenBarterMenu(Actor* actor);
 bool Script_ShowBarterMenu(const ParameterInfo* parameters, const void* scriptData,
                    ObjectReference* subject, ObjectReference* container,
                    Script* script, ScriptEventList* eventList, double*,
-                   uint32_t* opcodeOffset)
+                   unsigned int& opcodeOffset)
 {
     uint32_t argument = 0;
-    Script_ParseParameters(parameters, scriptData, opcodeOffset, subject, container, script, eventList, &argument);
+    Script_ParseParameters(parameters, scriptData, &opcodeOffset, subject, container, script, eventList, &argument);
     if (subject && subject != pPlayer_2)
     {
         Actor* actor = subject->formType == 0x41 ? reinterpret_cast<Actor*>(subject) : 0;
@@ -15558,10 +15784,10 @@ void ConsoleLog_PrintLine(ScriptLogger* logger, const char* format, ...);
 
 bool Script_SetGhostFunction(const ScriptParameter* parameters, const char* bytecode,
                    TESObjectREFR* subject, TESObjectREFR* container, Script* script,
-                   ScriptLocals* locals, float*, uint32_t* offset)
+                   ScriptLocals* locals, float*, unsigned int& offset)
 {
     int32_t ghost = 0;
-    bool parsed = Script_ParseParameters(parameters, bytecode, offset, subject, container, script, locals, &ghost);
+    bool parsed = Script_ParseParameters(parameters, bytecode, &offset, subject, container, script, locals, &ghost);
     if (!parsed)
     {
         return parsed;
@@ -15882,15 +16108,15 @@ bool Script_UnEquipItemSlotFunction(
     TESObjectREFR* apContainer,
     Script* apScript,
     ScriptLocals* apScriptLocals,
-    float* afReturnValue,
-    unsigned int* auiOffset)
+    float& afReturnValue,
+    unsigned int& auiOffset)
 {
     unsigned int islot[4];
 
     if (!Script_ParseParameters(
             apParameters,
             apCompiledParams,
-            auiOffset,
+            &auiOffset,
             apRefObject,
             apContainer,
             apScript,
@@ -15913,6 +16139,7 @@ bool Script_UnEquipItemSlotFunction(
 
 // @f4 0x140500f30
 namespace ns_Script_SetClassFunction {
+struct SCRIPT_PARAMETER;
 // The interpreter that fills the output slot.  src: reasoned name
 extern "C" bool Script_ParseParameters(void* a1, const void* a2, void* a3, void* a4,
                               unsigned long long a5, unsigned long long a6,
@@ -16153,6 +16380,9 @@ uintptr_t Script_GetRestrainedFunction(void*, void*, const void* input, void*, v
 
 // @f4 0x140501290
 namespace ns_Script_ForceFleeFunction {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 // Reference: saved confirmed F03 script command FUN_0052a970; target has pointer arguments and an Actor operation with target-specific defaults.
 class TESFileArray;
 class TESBoundObject;
@@ -16796,6 +17026,10 @@ bool Cmd_DoTrap_Execute(const SCRIPT_PARAMETER* parameters, const char* compiled
 
 // @f4 0x140501680
 namespace ns_Script_UseSkillFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 // The target of the follow-up call (virtual 0x840).
 class Script_UseSkillFunction_Manager
 {
@@ -17205,6 +17439,9 @@ bool Cmd_EnableFastTravel_Execute(const SCRIPT_PARAMETER* parameters, const char
 
 // @f4 0x1405018f0
 namespace ns_Script_GetOwnershipFunction {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 class TESForm;
 class TESObjectREFR;
 
@@ -17440,6 +17677,9 @@ bool Cmd_IsActorRefOwner_Execute(const SCRIPT_PARAMETER* paramInfo, const char* 
 
 // @f4 0x140501b10
 namespace ns_Script_SetActorRefOwnerFunction {
+class Script;
+class ScriptLocals;
+struct SCRIPT_PARAMETER;
 // The context object that receives the result; slot 13 of its vtable takes a state flag.
 class TESObjectREFR
 {
@@ -17645,12 +17885,12 @@ bool Script_GetCellOwnershipConditionFunction(ConditionCheckParams* context, Obj
 
 bool Script_GetCellOwnershipFunction(const ScriptParameter* parameters, const uint8_t* bytecode,
                    ObjectReference* subject, ObjectReference* caller, Script* script,
-                   ScriptLocals* locals, float* result, uint32_t* offset)
+                   ScriptLocals* locals, float* result, unsigned int& offset)
 {
     *result = 0.0f;
     ObjectReference* reference = 0;
     OwnerForm* owner = 0;
-    if (!Script_ParseParameters(parameters, bytecode, offset, subject, caller, script, locals,
+    if (!Script_ParseParameters(parameters, bytecode, &offset, subject, caller, script, locals,
                        &reference, &owner))
         return false;
 
@@ -17666,6 +17906,10 @@ bool Script_GetCellOwnershipFunction(const ScriptParameter* parameters, const ui
 
 // @f4 0x140501f10
 namespace ns_Script_SetCellOwnershipFunction {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 struct ProcessLists {
     uint8_t unk00[0xe0];
     void* defaultTarget;
@@ -18390,6 +18634,10 @@ bool Cmd_PreloadMagicEffect_Execute(const SCRIPT_PARAMETER* parameters, const ch
 
 // @f4 0x140502a70
 namespace ns_Script_SetActorAlpha {
+class Script;
+class ScriptLocals;
+class TESObjectREFR;
+struct SCRIPT_PARAMETER;
 
 class Actor
 {

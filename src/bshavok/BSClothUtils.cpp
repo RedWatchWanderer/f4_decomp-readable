@@ -121,7 +121,7 @@ unsigned __int64 NiStringExtraData_ctor(unsigned __int64, void*);
 void NiExtraData_SetName(unsigned __int64, void*);
 void NiObjectNET_AddExtraData(NiAVObject*, unsigned __int64);
 
-void BSClothUtils_CacheCurrentAVObjectName(NiAVObject* apThis)
+void BSClothUtils_CacheCurrentAVObjectName(NiAVObject& apThis)
 {
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -131,7 +131,7 @@ void BSClothUtils_CacheCurrentAVObjectName(NiAVObject* apThis)
 	unsigned __int64 v0;
 	if (r1)
 	{
-	unsigned __int64 k102 = NiStringExtraData_ctor(r1, &apThis->k10);
+	unsigned __int64 k102 = NiStringExtraData_ctor(r1, &apThis.k10);
 	v0 = k102;
 	}
 	else
@@ -139,7 +139,7 @@ void BSClothUtils_CacheCurrentAVObjectName(NiAVObject* apThis)
 	v0 = 0;
 	}
 	NiExtraData_SetName(v0, CachedNameExtraDataNameSC);
-	NiObjectNET_AddExtraData(apThis, v0);
+	NiObjectNET_AddExtraData(&apThis, v0);
 }
 }   // namespace ns_BSClothUtils_CacheCurrentAVObjectName
 
@@ -158,6 +158,7 @@ bool BSClothUtils_RemoveClothFromWorld(void* apThis)
 
 // @f4 0x141daafc0
 namespace ns_BSClothUtils_Teleport {
+class hkBitField;
 __declspec(align(16)) struct Bounds {
     uint8_t data[0x30];
 };
@@ -759,10 +760,10 @@ struct BSTransformSet {
     float valueA;
     float valueB;
 
-    void BSClothUtils_BSTransformSet_BeginFrame(float a, float b, float c, float d, int32_t newMode);
+    void BSClothUtils_BSTransformSet_BeginFrame(float a, float b, float c, float d, unsigned int newMode);
 };
 
-void BSTransformSet::BSClothUtils_BSTransformSet_BeginFrame(float a, float b, float c, float d, int32_t newMode)
+void BSTransformSet::BSClothUtils_BSTransformSet_BeginFrame(float a, float b, float c, float d, unsigned int newMode)
 {
     valueC = c;
     progress = 0;
@@ -1483,15 +1484,15 @@ extern const __m128 DirectX_g_XMMask3;
 extern const __m128 g_vectorfConstants_32_m128_f32_0;
 extern const float fBS2HkScaleSC_BSClothUtils;
 
-void BSClothUtils_BSTransformSet_getDebugDisplayTransform(BSTransformSet* source, hkQsTransformf* dest)
+void BSClothUtils_BSTransformSet_getDebugDisplayTransform(BSTransformSet* source, hkQsTransformf& dest)
 {
     __m128 value = source->value;
     __m128 broadcast = _mm_set1_ps(fBS2HkScaleSC_BSClothUtils);
     __m128 scaled = _mm_mul_ps(value, vBS2HkScaleSC_BSClothUtils);
-    dest->field00 = _mm_and_ps(scaled, DirectX_g_XMMask3);
+    dest.field00 = _mm_and_ps(scaled, DirectX_g_XMMask3);
     __m128 other = g_vectorfConstants_32_m128_f32_0;
-    dest->field20 = broadcast;
-    dest->field10 = other;
+    dest.field20 = broadcast;
+    dest.field10 = other;
 }
 }   // namespace ns_BSClothUtils_BSTransformSet_getDebugDisplayTransform
 
@@ -4555,8 +4556,9 @@ int hclBuffer_getRuntimeBufferSize(const hclBuffer*)
 
 // @f4 0x141db31f0
 namespace ns_hclBuffer_prepareRuntimeBuffers {
+class hclBuffer;
 // Returns its second argument unchanged.
-void* hclBuffer_prepareRuntimeBuffers(void* object, void* value)
+void* hclBuffer_prepareRuntimeBuffers(hclBuffer* object, void* value)
 {
     return value;
 }
@@ -5266,7 +5268,7 @@ extern const __m128 g_vectorfConstants_3_m128_f32_0;  // a constant vector
 
 // src: RTTI (slot 6 of hclTransformSet's vtable); the function's name is not known. Writes the identity entry (a zero
 // vector, then the constants g_vectorfConstants_32_m128_f32_0 and g_vectorfConstants_3_m128_f32_0) into the output.
-void hclTransformSet_getDebugDisplayTransform(hclTransformSet* object, __m128* out)
+void hclTransformSet_getDebugDisplayTransform(const hclTransformSet* object, __m128* out)
 {
     out[0] = _mm_setzero_ps();
     out[1] = g_vectorfConstants_32_m128_f32_0;

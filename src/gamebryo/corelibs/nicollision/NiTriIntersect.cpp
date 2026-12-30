@@ -52,13 +52,13 @@ inline void ClearTriangle(T (&field)[N]) {
     std::fill_n(reinterpret_cast<unsigned char*>(field), sizeof(field), static_cast<unsigned char>(0));
 }
 NiTriIntersect* NiTriIntersect_ctor(NiTriIntersect* intersection, const NiPoint3* const* firstVertices,
-    const NiPoint3* firstVelocity, const NiPoint3* const* secondVertices, const NiPoint3* secondVelocity)
+    const NiPoint3& firstVelocity, const NiPoint3* const* secondVertices, const NiPoint3& secondVelocity)
 {
-    intersection->first.velocity = firstVelocity;
-    intersection->second.velocity = secondVelocity;
+    intersection->first.velocity = &firstVelocity;
+    intersection->second.velocity = &secondVelocity;
     memcpy_s(intersection->first.vertices, sizeof(intersection->first.vertices), firstVertices, sizeof(intersection->first.vertices));
     memcpy_s(intersection->second.vertices, sizeof(intersection->second.vertices), secondVertices, sizeof(intersection->second.vertices));
-    intersection->relativeVelocity = secondVelocity->Difference(*firstVelocity);
+    intersection->relativeVelocity = secondVelocity.Difference(firstVelocity);
     intersection->firstAxes.directions[0] = intersection->first.vertices[1]->Difference(*intersection->first.vertices[0]);
     intersection->firstAxes.directions[1] = intersection->first.vertices[2]->Difference(*intersection->first.vertices[0]);
     intersection->secondAxes.directions[0] = intersection->second.vertices[1]->Difference(*intersection->second.vertices[0]);

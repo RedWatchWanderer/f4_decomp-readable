@@ -373,18 +373,18 @@ struct hkTransformf
 extern "C" void* hclSphereShape_ctor_hkSphere(hclShapeBufferStorage* buffer, const hkSphere* sphere);
 
 // hclSphereShape_createTransformedShapeVirtual: transforms the sphere by the given transform into the supplied buffer.
-void* hclSphereShape_createTransformedShapeVirtual(const hclSphereShape* shape, const hkTransformf* transform, hclShapeBufferStorage* buffer)
+void* hclSphereShape_createTransformedShapeVirtual(const hclSphereShape* shape, const hkTransformf& transform, hclShapeBufferStorage* buffer)
 {
     const __m128 q = shape->m_sphere.m_quad;
     const __m128 y = _mm_shuffle_ps(q, q, 0x55);
     const __m128 x = _mm_shuffle_ps(q, q, 0x00);
     const __m128 z = _mm_shuffle_ps(q, q, 0xaa);
-    const __m128 ry = _mm_mul_ps(y, transform->m_col1);
-    const __m128 rx = _mm_mul_ps(x, transform->m_col0);
-    const __m128 rz = _mm_mul_ps(z, transform->m_col2);
+    const __m128 ry = _mm_mul_ps(y, transform.m_col1);
+    const __m128 rx = _mm_mul_ps(x, transform.m_col0);
+    const __m128 rz = _mm_mul_ps(z, transform.m_col2);
 
     hkSphere result;
-    result.m_quad = _mm_add_ps(_mm_add_ps(_mm_add_ps(ry, rx), rz), transform->m_translation);
+    result.m_quad = _mm_add_ps(_mm_add_ps(_mm_add_ps(ry, rx), rz), transform.m_translation);
     reinterpret_cast<float*>(&result.m_quad)[3] = reinterpret_cast<const float*>(&shape->m_sphere.m_quad)[3];
 
     if (buffer)

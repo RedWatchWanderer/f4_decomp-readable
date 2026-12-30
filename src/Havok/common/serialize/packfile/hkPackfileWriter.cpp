@@ -520,6 +520,7 @@ void hkPackfileWriter::addPendingWrite(const void* pointer, const hkClass& klass
 
 // @f4 0x1417c70a0
 namespace ns_hkPackfileWriter_notDuplicateMetaData {
+class hkClass;
 extern const char* hkClass_getName(void* object);
 extern int hkString_strCmp(const char* name, const char* kind);
 extern void* hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void* table, const char* name, uint32_t index);
@@ -661,9 +662,9 @@ public:
 };
 
 // src: PDB 1.10.155 getExactClass
-const hkClass* getExactClass(const void* instance, const hkClass* klass, const hkVtableClassRegistry* registry)
+const hkClass* getExactClass(const void* instance, const hkClass& klass, const hkVtableClassRegistry* registry)
 {
-    if (klass->hasVtable())
+    if (klass.hasVtable())
     {
         if (registry)
             return registry->getClassFromVirtualInstance(instance);
@@ -671,7 +672,7 @@ const hkClass* getExactClass(const void* instance, const hkClass* klass, const h
             return 0;
     }
 
-    return klass;
+    return &klass;
 }
 }   // namespace ns_getExactClass
 

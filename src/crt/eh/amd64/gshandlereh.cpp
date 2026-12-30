@@ -36,7 +36,7 @@ extern "C" void __GSHandlerCheckCommon(void* EstablisherFrame, _DISPATCHER_CONTE
 extern "C" EXCEPTION_DISPOSITION_142937714 __CxxFrameHandler3(_EXCEPTION_RECORD* ExceptionRecord, void* EstablisherFrame, void* ContextRecord, _DISPATCHER_CONTEXT* DispatcherContext);
 
 // src: PC_PDB_2019 0x142937714 (the CRT's GS-checking frame handler for functions with C++ exception handling)
-extern "C" EXCEPTION_DISPOSITION_142937714 __GSHandlerCheck_EH(_EXCEPTION_RECORD* ExceptionRecord, void* EstablisherFrame, void* ContextRecord, _DISPATCHER_CONTEXT* DispatcherContext)
+extern "C" EXCEPTION_DISPOSITION_142937714 __GSHandlerCheck_EH(_EXCEPTION_RECORD* ExceptionRecord, void* EstablisherFrame, _CONTEXT* ContextRecord, _DISPATCHER_CONTEXT* DispatcherContext)
 {
     GS_HANDLER_DATA_142937714* GSHandlerData;
     uint32_t GSUnwindInfo;

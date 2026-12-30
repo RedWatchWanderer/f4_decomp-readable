@@ -210,11 +210,11 @@ struct IMovementControllerRegisterInterface {
 
 // src: RTTI (slot 4 of MovementAgentActorState's vtable); the function's name is not known. Keeps the registry at
 // +0x50 and asks it for its two interfaces, stored at +0x20 and +0x28.
-void MovementAgentActorState_RegisterWithController(MovementAgentActorState* object, IMovementControllerRegisterInterface* registry)
+void MovementAgentActorState_RegisterWithController(MovementAgentActorState* object, IMovementControllerRegisterInterface& registry)
 {
     char* bytes = reinterpret_cast<char*>(object);
-    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x50) = registry;
-    registry->Find(&IMovementSetState_TypeString, bytes + 0x20);
+    *reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x50) = &registry;
+    registry.Find(&IMovementSetState_TypeString, bytes + 0x20);
     (*reinterpret_cast<IMovementControllerRegisterInterface**>(bytes + 0x50))->Find(&IMovementQueryState_TypeString, bytes + 0x28);
 }
 }   // namespace ns_MovementAgentActorState_RegisterWithController
@@ -290,13 +290,13 @@ struct BSPathingStreamRead
     virtual void unknown050(uint8_t* flag);
 };
 
-void MovementAgentActorState_Init(MovementAgentActorState* object, BSPathingStreamRead* source)
+void MovementAgentActorState_Init(MovementAgentActorState* object, BSPathingStreamRead& source)
 {
     uint32_t value;
-    source->unknown020(&value);
+    source.unknown020(&value);
     object->ePriority = value;
     uint8_t flag = 1;
-    source->unknown050(&flag);
+    source.unknown050(&flag);
     object->eState = flag ? 1 : 2;
 }
 }   // namespace ns_MovementAgentActorState_Init

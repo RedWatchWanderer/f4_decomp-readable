@@ -307,10 +307,10 @@ struct CombatBehaviorTreeNode {
     uint64_t unk00;
     uint64_t Name;
     void* pParent;
-    void SetParent(void* value);
+    void SetParent(CombatBehaviorTreeNode* value);
 };
 
-void CombatBehaviorTreeNode::SetParent(void* value) {
+void CombatBehaviorTreeNode::SetParent(CombatBehaviorTreeNode* value) {
     pParent = value;
 }
 }   // namespace ns_CombatBehaviorTreeNode_SetParent
@@ -561,6 +561,7 @@ void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Validate()
 
 // @f4 0x1410cbd40
 namespace ns_CombatBehaviorTreeRootNode_Enter {
+class CombatBehaviorTreeRootNode;
 struct CombatBehaviorThread;
 struct Object2;
 
@@ -582,7 +583,7 @@ struct Object2
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread*, unsigned int);
 void CombatBehaviorThread_Descend_uint(CombatBehaviorThread*, unsigned int);
 
-void CombatBehaviorTreeRootNode_Enter(void* apArg1, CombatBehaviorThread* apArg2)
+void CombatBehaviorTreeRootNode_Enter(const CombatBehaviorTreeRootNode* apArg1, CombatBehaviorThread* apArg2)
 {
     int value = apArg2->Stack_uiSize + 8;
     void* __restrict value2 = apArg2->pPreviousNode;
@@ -763,13 +764,13 @@ public:
     virtual void Abort();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual bool Validate(CombatBehaviorTreeNode* argument);   // slot 8
+    virtual bool Validate(const CombatBehaviorTreeNode* argument);   // slot 8
 
     char unk08[0x28 - 0x08];
     char treeName[8];   // 28
 };
 
-bool CombatBehaviorTreeLinkNode::Validate(CombatBehaviorTreeNode* argument)
+bool CombatBehaviorTreeLinkNode::Validate(const CombatBehaviorTreeNode* argument)
 {
     bool valid = true;
     if (argument->uiChildCount != 0)

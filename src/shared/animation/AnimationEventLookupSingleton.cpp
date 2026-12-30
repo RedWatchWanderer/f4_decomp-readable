@@ -30,10 +30,11 @@
 
 // @f4 0x14002acc0
 namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton {
+struct ImportantEventData;
 void BSFixedString_ctor(void*);
 void BSTArrayBase_ctor(void*);
 
-void* ImportantEventData_ctor_AnimationEventLookupSingleton(void* self)
+void* ImportantEventData_ctor_AnimationEventLookupSingleton(ImportantEventData* self)
 {
     BSFixedString_ctor(self);
     *(uint32_t*)((char*)self + 8) = 0x80000000;
@@ -60,10 +61,11 @@ void* ImportantEventData_ctor_char(void* self)
 
 // @f4 0x14002ad40
 namespace ns_ImportantEventData_ctor_AnimationEventLookupSingleton_2 {
+struct ImportantEventData;
 void BSFixedString_ctor_2(void*);
 void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton(void*, void*);
 
-void* ImportantEventData_ctor_AnimationEventLookupSingleton_2(void* dst, void* src)
+void* ImportantEventData_ctor_AnimationEventLookupSingleton_2(ImportantEventData* dst, void* src)
 {
     BSFixedString_ctor_2(dst);
     BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton((char*)dst + 8, (char*)src + 8);

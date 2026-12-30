@@ -2441,6 +2441,8 @@ void BGSScene::BGSScene_CompleteActionforRef(WorldReference* reference)
 
 // @f4 0x14058d890
 namespace ns_BGSScene_EvaluateOutsideActorAction {
+class BGSScene;
+class TESObjectREFR;
 extern "C" int32_t BGSScene_GetReferencesSceneID(void* self, void* pData);
 extern "C" int32_t BGSScene_GetSceneProgressionType(void* self, int32_t iIndex, uint32_t uiFlags);
 extern "C" void    BGSScene_EvaluateProgressionFlag(void* self, int32_t iIndex, bool bFlag, uint32_t uiFlags);
@@ -2463,6 +2465,7 @@ void BGSScene_EvaluateOutsideActorAction(void* self, void* pData, uint32_t uiFla
 
 // @f4 0x14058e450
 namespace ns_BGSScene_SetCurrentActionComplete {
+class TESObjectREFR;
 // The list owner: the pointer block at +0x90 and the count at +0xa0.
 // src: reasoned name
 struct BGSScene {
@@ -2484,7 +2487,7 @@ extern "C" int32_t BGSScene_SetCurrentActionCompleteFunctor_operator_call(VisitC
 
 // Visits the elements until one of them stops the walk.
 // src: reasoned name
-void BGSScene_SetCurrentActionComplete(BGSScene* self, void* pArg, int32_t iArg)
+void BGSScene_SetCurrentActionComplete(BGSScene* self, TESObjectREFR* pArg, int32_t iArg)
 {
     VisitContext context;
     context.m_pOwner = self;
@@ -2785,6 +2788,7 @@ bool BGSScene::BGSScene_IsScenePackageActionActive(TESPackage* apPackage, Actor*
 
 // @f4 0x14058ec40
 namespace ns_BGSScene_Revert {
+class BGSLoadFormBuffer;
 struct BGSScene;
 struct Object2;
 
@@ -2833,7 +2837,7 @@ extern "C" int BSUntypedPointerHandle_21_5_hNull;
 extern "C" void* TESForm_Revert(void*, void*);
 extern "C" void* BGSScenePhase_Revert(void*, void*);
 
-void BGSScene_Revert(BGSScene* apThis, void* apLoadGameBuffer)
+void BGSScene_Revert(BGSScene* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     TESForm_Revert(apThis, apLoadGameBuffer);
     unsigned int i = 0;
@@ -3836,11 +3840,12 @@ extern "C" void BGSScene_SaveGameStaticData(BGSSaveGameBuffer* self)
 
 // @f4 0x14058f8a0
 namespace ns_BGSScene_LoadGameStaticData {
+class BGSLoadGameBuffer;
 extern unsigned char bRandomscenerunning[];
 extern unsigned char fAnotherRandomSceneTimer[];
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 
-void BGSScene_LoadGameStaticData(void* apArg1)
+void BGSScene_LoadGameStaticData(BGSLoadGameBuffer* apArg1)
 {
     BGSLoadGameBuffer_LoadDataEndian(apArg1, bRandomscenerunning, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apArg1, fAnotherRandomSceneTimer, 4, 4);
@@ -9711,10 +9716,10 @@ class TESTopic;
 struct BGSSceneActionConversationBase {
     char m_pad_0x0[0x88];
     TESTopic* pCurrentTopic;
-    void* QCurrentTopic();
+    TESTopic* QCurrentTopic();
 };
 
-void* BGSSceneActionConversationBase::QCurrentTopic() { return pCurrentTopic; }
+TESTopic* BGSSceneActionConversationBase::QCurrentTopic() { return pCurrentTopic; }
 }   // namespace ns_BGSSceneActionConversationBase_QCurrentTopic
 
 // @f4 0x140595c60
@@ -10722,7 +10727,7 @@ struct SceneResultsCallBack
 {
     uint8_t pad0[0x10];
     int uiSceneFormID; // +0x10
-    bool Save(BSStorage* apArg2);
+    bool Save(BSStorage& apArg2);
 };
 
 struct BSStorage
@@ -10745,17 +10750,17 @@ struct StackObj30
 unsigned char REFREventCallbacks_IEventCallback_Save(void*, void*);
 void* BGSNumericIDIndex_SetNumericID(void*, int);
 
-bool SceneResultsCallBack::Save(BSStorage* apArg2)
+bool SceneResultsCallBack::Save(BSStorage& apArg2)
 {
     StackObj30 tmp;
-    unsigned char result = REFREventCallbacks_IEventCallback_Save(this, apArg2);
+    unsigned char result = REFREventCallbacks_IEventCallback_Save(this, &apArg2);
     int value2 = uiSceneFormID;
     tmp.m0 = 0x0; tmp.m0_hi = 0x0;
     tmp.m2 = 0;
     BGSNumericIDIndex_SetNumericID(&tmp, value2);
     if (result != 0)
     {
-        int result3 = apArg2->Write(3, &tmp);
+        int result3 = apArg2.Write(3, &tmp);
         if (result3 == 0)
         {
             return true;

@@ -196,11 +196,11 @@ extern void NiKeyBasedInterpolator_SaveBinary(NiQuaternionInterpolator* interpol
 
 extern void NiQuaternion_SaveBinary(float* rotation, NiStream* stream);
 
-void NiQuaternionInterpolator_SaveBinary(NiQuaternionInterpolator* interpolator, NiStream* stream)
+void NiQuaternionInterpolator_SaveBinary(NiQuaternionInterpolator* interpolator, NiStream& stream)
 {
-    NiKeyBasedInterpolator_SaveBinary(interpolator, stream);
-    NiQuaternion_SaveBinary(interpolator->rotation, stream);
-    stream->WriteInterpolatorData(interpolator->m_spQuaternionData);
+    NiKeyBasedInterpolator_SaveBinary(interpolator, &stream);
+    NiQuaternion_SaveBinary(interpolator->rotation, &stream);
+    stream.WriteInterpolatorData(interpolator->m_spQuaternionData);
 }
 }   // namespace ns_NiQuaternionInterpolator_SaveBinary
 

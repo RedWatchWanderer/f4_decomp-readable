@@ -355,11 +355,12 @@ unsigned int BSPackedCombinedGeomDataExtra::CalculateBestIndexAlignment() const
 
 // @f4 0x142845720
 namespace ns_BSPackedSharedGeometryBuilder_ctor_BSPackedCombinedGeomDataExtra {
+class BSPackedSharedGeometryBuilder;
 extern "C" void BSStaticTriShapeDB_Builder_ctor(void* self, void* a2, uint8_t a3);
 extern "C" void BSSystemFile_ctor_BSSystemFile_Win32_3(void* self, void* a2);
 extern "C" void* BSPackedSharedGeometryBuilder_vftable;
 
-extern "C" void* BSPackedSharedGeometryBuilder_ctor_BSPackedCombinedGeomDataExtra(void* self, void* amOutFile, void* aOutFileID, uint8_t abLockRenderer)
+extern "C" void* BSPackedSharedGeometryBuilder_ctor_BSPackedCombinedGeomDataExtra(BSPackedSharedGeometryBuilder* self, void* amOutFile, void* aOutFileID, bool abLockRenderer)
 {
     BSStaticTriShapeDB_Builder_ctor(self, aOutFileID, abLockRenderer);
     *(void**)self = &BSPackedSharedGeometryBuilder_vftable;
@@ -522,24 +523,24 @@ public:
     char pad00[0xa0];
     bool bAnyFailure;                    // 0xa0
 
-    void BSPackedSharedGeometryBuilder_Build(BSPackedCombinedSharedGeomDataExtra* src);
+    void BSPackedSharedGeometryBuilder_Build(BSPackedCombinedSharedGeomDataExtra& src);
 };
 
 void BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(void* sub, Capture* capture);
 
-void BSPackedSharedGeometryBuilder::BSPackedSharedGeometryBuilder_Build(BSPackedCombinedSharedGeomDataExtra* src)
+void BSPackedSharedGeometryBuilder::BSPackedSharedGeometryBuilder_Build(BSPackedCombinedSharedGeomDataExtra& src)
 {
-    src->pGeomDataIDA = new ShapeID[src->ShapeDataA_iSize];
+    src.pGeomDataIDA = new ShapeID[src.ShapeDataA_iSize];
     int counter = 0;
     uint8_t failed = 0;
     Capture capture;
     capture.failed = &failed;
     capture.counter = &counter;
     capture.owner = this;
-    capture.source2 = src;
-    capture.source = src;
+    capture.source2 = &src;
+    capture.source = &src;
     capture.self = (Capture*)&capture.owner;
-    BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(src->sub50, &capture);
+    BSTScatterTableBase_ForEachImpl_lambda_992ea5f0(src.sub50, &capture);
     bAnyFailure = failed == 0;
 }
 }   // namespace ns_BSPackedSharedGeometryBuilder_Build

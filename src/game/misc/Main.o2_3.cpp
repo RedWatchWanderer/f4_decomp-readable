@@ -1626,7 +1626,7 @@ namespace ns_Main_ForceFileCacheCallback {
 void* BSAudioManager_QInstance();
 void BSAudioManager_KillAll(void*, int, int);
 
-void Main_ForceFileCacheCallback(uint8_t value)
+void Main_ForceFileCacheCallback(bool value)
 {
     if (value != 0) {
         BSAudioManager_KillAll(BSAudioManager_QInstance(), 0, 1000);
@@ -2086,7 +2086,7 @@ void BSTimer_Disable(uint64_t* counter);
 void PlayerControls_ForceReleaseHeldStateHandlers(void* target);
 void PlayerControls_SetupHeldStatesForForceRelease(void* target);
 
-void Main_SetActive(Main* output, uint8_t value)
+void Main_SetActive(Main* output, bool value)
 {
     uint8_t enable = bAlwaysActive_uValue_str != 0 ? 1 : value;
 
@@ -2122,6 +2122,7 @@ void Main_SetActive(Main* output, uint8_t value)
 
 // @f4 0x140d3c6b0
 namespace ns_Main_WorldRootCamera {
+class NiCamera;
 extern "C" void* Main_spWorldRoot;
 struct Obj {
     char m_pad_0[0x140];
@@ -2133,6 +2134,7 @@ void* Main_WorldRootCamera() { return ((Obj*)Main_spWorldRoot)->m_v; }
 
 // @f4 0x140d3c6d0
 namespace ns_Main_MenuRootCamera {
+class NiCamera;
 extern "C" void* Main_spMenuRoot;
 struct Obj {
     char m_pad_0[0x140];
@@ -2144,6 +2146,7 @@ void* Main_MenuRootCamera() { return ((Obj*)Main_spMenuRoot)->m_v; }
 
 // @f4 0x140d3c6f0
 namespace ns_Main_MenuRootCamera3D {
+class NiCamera;
 extern "C" void* Main_sp3DMenuRoot;
 struct Obj {
     char m_pad_0[0x140];
@@ -2589,10 +2592,11 @@ void LocalMain::Main_UpdateComplexCount()
 
 // @f4 0x140d3ca30
 namespace ns_Main_GetCameraRootMultiBound {
+class Main;
 char* DrawWorld_QGeometryListCullingProcess(void*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* Main_GetCameraRootMultiBound(void* self)
+char* Main_GetCameraRootMultiBound(Main* self)
 {
     char* result1 = DrawWorld_QGeometryListCullingProcess(self);
     char* value2 = *reinterpret_cast<char**>((result1 + 0x150));

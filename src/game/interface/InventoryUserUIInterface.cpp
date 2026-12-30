@@ -229,6 +229,7 @@ unsigned int InventoryUserUIInterfaceEntry::InventoryUserUIInterfaceEntry_GetEnt
 
 // @f4 0x140aec8e0
 namespace ns_InventoryUserUIInterfaceEntry_GetIsStolen {
+class InventoryUserUIInterfaceEntry;
 struct LookupHost;
 struct VisitTarget;
 
@@ -431,7 +432,7 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 unsigned __int64 BGSInventoryInterface_RequestInventoryItem(unsigned __int64, unsigned __int64);
 unsigned __int64 BGSInventoryItem_ForEachStack_lambda_5aacbcfe(unsigned __int64, void*);
 
-void InventoryUserUIInterfaceEntry_SetQuickkeyIndex(unsigned __int64 auiArg0, unsigned char auiArg1)
+void InventoryUserUIInterfaceEntry_SetQuickkeyIndex(unsigned __int64 auiArg0, char auiArg1)
 {
 	Localm38 kLocalm38;
 	Localm28 kLocalm28;
@@ -905,6 +906,7 @@ void InventoryUserUIInterface::InventoryUserUIInterface_SetInventoryRef(const ui
 
 // @f4 0x140aed430
 namespace ns_InventoryUserUIInterface_UpdateInventory_Partial {
+class InventoryUserUIInterface;
 struct QueryArray
 {
     BSTArrayHeapAllocator allocator;
@@ -918,7 +920,7 @@ void InventoryUserUIInterface_UpdateInventory_Partial_InventoryUserUIUtils(void*
 void BSTArrayBase_dtor(uint32_t* size);
 void BSTArrayHeapAllocator_dtor(QueryArray* array);
 
-void InventoryUserUIInterface_UpdateInventory_Partial(void* context, void* source)
+void InventoryUserUIInterface_UpdateInventory_Partial(InventoryUserUIInterface* context, void* source)
 {
     QueryArray array;
     InventoryUserUIUtils_ItemChangeComparator_ctor_InventoryUserUIInterface(&array);
@@ -1432,7 +1434,7 @@ struct List {
     uint32_t count;
 };
 
-extern "C" bool InventoryUserUIUtils_ShouldPerformPartialUpdate(TESBoundObject* self, List* list, bool flag8, bool flag9)
+extern "C" bool InventoryUserUIUtils_ShouldPerformPartialUpdate(const TESBoundObject* self, List* list, bool flag8, bool flag9)
 {
     uint32_t idx = 0xFFFFFFFF;
     if (self != nullptr) {

@@ -4442,7 +4442,7 @@ struct BSFixedString {
     uint8_t unk_field_8;
 };
 
-BSFixedString* MenuModeChangeEvent_ctor(BSFixedString* self, void* arg_rdx, uint8_t arg_r8b) {
+BSFixedString* MenuModeChangeEvent_ctor(BSFixedString* self, void* arg_rdx, bool arg_r8b) {
     BSFixedString_ctor_2(self);
     self->unk_field_8 = arg_r8b;
     return self;
@@ -4460,7 +4460,7 @@ struct BSFixedString {
     uint8_t unk_field_8;
 };
 
-BSFixedString* MenuOpenCloseEvent_ctor(BSFixedString* self, void* arg_rdx, uint8_t arg_r8b) {
+BSFixedString* MenuOpenCloseEvent_ctor(BSFixedString* self, void* arg_rdx, bool arg_r8b) {
     BSFixedString_ctor_2(self);
     self->unk_field_8 = arg_r8b;
     return self;
@@ -4479,13 +4479,13 @@ struct UIMenuEntry
     uint64_t pfStaticUpdate;             // 0x10
 };
 
-UIMenuEntry* UIMenuEntry_ctor(UIMenuEntry* self, UIMenuEntry* other)
+UIMenuEntry* UIMenuEntry_ctor(UIMenuEntry* self, const UIMenuEntry& other)
 {
-    if (other->spMenu)
-        Scaleform_RefCountImpl_AddRef(other->spMenu);
-    self->spMenu = other->spMenu;
-    self->pfCreate = other->pfCreate;
-    self->pfStaticUpdate = other->pfStaticUpdate;
+    if (other.spMenu)
+        Scaleform_RefCountImpl_AddRef(other.spMenu);
+    self->spMenu = other.spMenu;
+    self->pfCreate = other.pfCreate;
+    self->pfStaticUpdate = other.pfStaticUpdate;
     return self;
 }
 }   // namespace ns_UIMenuEntry_ctor

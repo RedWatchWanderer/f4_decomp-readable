@@ -52,6 +52,7 @@ BGSRetargetOnDeleteExtraData* NiObject_CreateClone(BGSRetargetOnDeleteExtraData*
 
 // @f4 0x141b949a0
 namespace ns_NiObject_CopyMembers {
+class NiObject;
 struct NiCloningProcess;
 struct Object2;
 
@@ -71,13 +72,13 @@ void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 unsigned char BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValueFunctor(Object2*, void*, unsigned int, void*, void*, void*);
 void BSTScatterTableBase_Rehash_NiObject_BSTScatterTableHeapAllocator_256(Object2*);
 
-void NiObject_CopyMembers(void* apArg1, void* apArg2, NiCloningProcess* apArg3)
+void NiObject_CopyMembers(NiObject* apArg1, NiObject* apArg2, NiCloningProcess& apArg3)
 {
     void* tmp;
     uint32_t tmp2;
     char tmp3;
     tmp = apArg1;
-    Object2* sub = (Object2*)&apArg3->m8;
+    Object2* sub = (Object2*)&apArg3.m8;
     BSCRC32_GenerateCRC_uint64(&tmp2, apArg1, 0);
     int value2 = tmp2;
     if (0 == (BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValueFunctor(sub, sub->m20, tmp2, &tmp, &apArg2, &tmp3)))

@@ -334,7 +334,7 @@ struct BSPSysArrayEmitter
 };
 extern void BSPSysArrayEmitter_SetupArray(BSPSysArrayEmitter* record);
 
-void BSPSysArrayEmitter_SetEmitterObj(BSPSysArrayEmitter* record, void* object)
+void BSPSysArrayEmitter_SetEmitterObj(BSPSysArrayEmitter* record, NiAVObject* object)
 {
     record->m_pkEmitterObj = object;
     BSPSysArrayEmitter_SetupArray(record);
@@ -636,10 +636,11 @@ void BSPSysArrayEmitter_ComputeVolumeInitialPositionAndVelocity(void* apArg1, vo
 
 // @f4 0x141cc1f30
 namespace ns_BSPSysArrayEmitter_PostLinkObject {
+class BSPSysArrayEmitter;
 void NiObject_PostLinkObject(void*, void*);
 void BSPSysArrayEmitter_SetupArray(void*, void*);
 
-void BSPSysArrayEmitter_PostLinkObject(void* apArg1, void* apArg2)
+void BSPSysArrayEmitter_PostLinkObject(BSPSysArrayEmitter* apArg1, void* apArg2)
 {
     BSPSysArrayEmitter_SetupArray(apArg1, apArg2);
     NiObject_PostLinkObject(apArg1, apArg2);

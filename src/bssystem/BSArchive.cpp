@@ -2882,19 +2882,19 @@ namespace ns_BSHash_Create {
 struct BSHash { unsigned char unk00,unk01,unk02,unk03; unsigned int unk04; };
 extern "C" __declspec(dllimport) int __cdecl tolower(int);
 extern char HashFileExtensionStrings[6][10];
-void __cdecl BSHash_Create(const unsigned char* name, const unsigned char* extension, BSHash* out)
+void __cdecl BSHash_Create(const unsigned char* name, const unsigned char* extension, BSHash& out)
 {
     const unsigned char* p;
     unsigned int hash4;
     int c3;
-    out->unk03 = (unsigned char)tolower(name[0]);
-    out->unk04 = 0;
+    out.unk03 = (unsigned char)tolower(name[0]);
+    out.unk04 = 0;
     hash4 = 0;
-    if (!out->unk03)
+    if (!out.unk03)
     {
-        out->unk02 = 0;
-        out->unk01 = 0;
-        out->unk00 = 0;
+        out.unk02 = 0;
+        out.unk01 = 0;
+        out.unk00 = 0;
         return;
     }
     p = name + 1;
@@ -2910,24 +2910,24 @@ void __cdecl BSHash_Create(const unsigned char* name, const unsigned char* exten
             ++p;
             ++aEnd2;
         }
-        out->unk02 = (unsigned char)count4;
-        out->unk04 = hash4;
-        out->unk01 = (unsigned char)tolower(p[0]);
-        out->unk00 = (unsigned char)tolower(p[1]);
+        out.unk02 = (unsigned char)count4;
+        out.unk04 = hash4;
+        out.unk01 = (unsigned char)tolower(p[0]);
+        out.unk00 = (unsigned char)tolower(p[1]);
     }
     else
     {
         if (p[0])
         {
-            out->unk00 = (unsigned char)tolower(p[0]);
-            out->unk02 = 2;
+            out.unk00 = (unsigned char)tolower(p[0]);
+            out.unk02 = 2;
         }
         else
         {
-            out->unk02 = 1;
-            out->unk00 = out->unk03;
+            out.unk02 = 1;
+            out.unk00 = out.unk03;
         }
-        out->unk01 = 0;
+        out.unk01 = 0;
     }
     if (extension)
     {
@@ -2944,16 +2944,16 @@ void __cdecl BSHash_Create(const unsigned char* name, const unsigned char* exten
             ++p;
         }
         *dest6 = 0;
-        out->unk04 += hash4;
+        out.unk04 += hash4;
         unsigned int code7 = *(unsigned int*)ext;
         for (unsigned int i4 = 0; i4 < 6; ++i4)
         {
             unsigned int test3 = *(unsigned int*)HashFileExtensionStrings[i4];
             if (test3 == code7)
             {
-                out->unk03 = out->unk03 + (unsigned char)((i4 << 5) & 0x80);
-                out->unk00 = out->unk00 + (unsigned char)((i4 << 6) & 0x80);
-                out->unk01 = out->unk01 + (unsigned char)((i4 << 7) & 0x80);
+                out.unk03 = out.unk03 + (unsigned char)((i4 << 5) & 0x80);
+                out.unk00 = out.unk00 + (unsigned char)((i4 << 6) & 0x80);
+                out.unk01 = out.unk01 + (unsigned char)((i4 << 7) & 0x80);
                 break;
             }
         }

@@ -285,6 +285,7 @@ extern "C" void ImageSpaceManager_Shutdown(ImageSpaceManager* self)
 
 // @f4 0x1427d9cf0
 namespace ns_ImageSpaceManager_AddEffect {
+class ImageSpaceEffect;
 struct ImageSpaceManager
 {
     uint8_t unknown000[0x18];
@@ -294,7 +295,7 @@ struct ImageSpaceManager
     uint16_t pEffectList_m_usESize;
 };
 
-void ImageSpaceManager_AddEffect(ImageSpaceManager* table, uint32_t index, void* value)
+void ImageSpaceManager_AddEffect(ImageSpaceManager* table, uint32_t index, ImageSpaceEffect* value)
 {
     if (index >= table->pEffectList_m_usSize)
     {
@@ -596,7 +597,7 @@ extern Root* ImageSpaceManager_pInstance;
 
 void BSImagespaceShaderCopy_CopyRenderTarget(uint64_t object, void* context, uint32_t value);
 
-void ImageSpaceManager_Copy(uint32_t value, void* context)
+void ImageSpaceManager_Copy(int value, void* context)
 {
     Root* root = ImageSpaceManager_pInstance;
     Holder* holder = root->unknown018;
@@ -630,7 +631,7 @@ extern __declspec(thread) unsigned int etMemContextS;
 extern Type* ImageSpaceManager_pInstance;
 void ImageSpaceManager_RenderEffect_ImageSpaceEffect(Type*, unsigned __int64, unsigned int, unsigned int, unsigned __int64);
 
-void ImageSpaceManager_Gamma(unsigned int auiArg0, unsigned int auiArg1, unsigned char auiArg2)
+void ImageSpaceManager_Gamma(int auiArg0, int auiArg1, bool auiArg2)
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x1f;
@@ -810,6 +811,7 @@ void ImageSpaceManager::FinishApplyModifiers()
 
 // @f4 0x1427dad70
 namespace ns_ImageSpaceManager_SetLUTData {
+struct ImageSpaceLUTData;
 struct ImageSpaceManager {
     char pad00[0x130];
     char member[1];  // 130
@@ -974,12 +976,13 @@ void* ImageSpaceManager_GetRadialBlurCenterFromWorldBound(void* a, void* b)
 
 // @f4 0x1427db1b0
 namespace ns_ImageSpaceManager_CreatePartialScreenGeometry_uint {
+class ImageSpaceManager;
 extern uint32_t BSGraphics_gRenderTargetManager;
 extern uint32_t BSGraphics_gRenderTargetManager_pRenderTargetDataA_0_uiHeight;
 void ImageSpaceManager_CreatePartialScreenGeometry_float(void* object, float x, float y);
 
 // Runs ImageSpaceManager_CreatePartialScreenGeometry_float with the position scaled by the screen size at 0x14384fd30.
-void ImageSpaceManager_CreatePartialScreenGeometry_uint(void* object, uint32_t x, uint32_t y)
+void ImageSpaceManager_CreatePartialScreenGeometry_uint(ImageSpaceManager* object, uint32_t x, uint32_t y)
 {
     ImageSpaceManager_CreatePartialScreenGeometry_float(object, static_cast<float>(x) / static_cast<float>(BSGraphics_gRenderTargetManager), static_cast<float>(y) / static_cast<float>(BSGraphics_gRenderTargetManager_pRenderTargetDataA_0_uiHeight));
 }
@@ -14253,9 +14256,10 @@ BSImagespaceShaderWaterWadingHeightmap::BSImagespaceShaderWaterWadingHeightmap()
 
 // @f4 0x1427fcbd0
 namespace ns_ImageSpaceData_ctor {
+class ImageSpaceData;
 void ImageSpaceBaseData_ctor(void* apThis);
 
-void* ImageSpaceData_ctor(void* apThis)
+void* ImageSpaceData_ctor(ImageSpaceData* apThis)
 {
 	ImageSpaceBaseData_ctor(apThis);
 	return apThis;
@@ -18570,13 +18574,14 @@ __m128* BSLight_GetDynamicPosition(Object* object, __m128* result)
 
 // @f4 0x142801f20
 namespace ns_BSImagespaceShaderAlphaBlend_GetImagespaceFXMacros {
+class BSImagespaceShaderAlphaBlend;
 struct ShaderMacro {
     void* Name;
     void* Definition;
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-ShaderMacro* BSImagespaceShaderAlphaBlend_GetImagespaceFXMacros(void* self, ShaderMacro* out)
+ShaderMacro* BSImagespaceShaderAlphaBlend_GetImagespaceFXMacros(BSImagespaceShaderAlphaBlend* self, ShaderMacro* out)
 {
     out->Name = 0;
     out->Definition = 0;
@@ -18586,13 +18591,14 @@ ShaderMacro* BSImagespaceShaderAlphaBlend_GetImagespaceFXMacros(void* self, Shad
 
 // @f4 0x142801f30
 namespace ns_BSImagespaceShaderAmbientOcclusion_GetImagespaceFXMacros {
+class BSImagespaceShaderAmbientOcclusion;
 struct ShaderMacro {
     void* Name;
     void* Definition;
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-ShaderMacro* BSImagespaceShaderAmbientOcclusion_GetImagespaceFXMacros(void* self, ShaderMacro* out)
+ShaderMacro* BSImagespaceShaderAmbientOcclusion_GetImagespaceFXMacros(BSImagespaceShaderAmbientOcclusion* self, ShaderMacro* out)
 {
     out->Name = 0;
     out->Definition = 0;
@@ -18602,13 +18608,14 @@ ShaderMacro* BSImagespaceShaderAmbientOcclusion_GetImagespaceFXMacros(void* self
 
 // @f4 0x142801f40
 namespace ns_BSImagespaceShaderAmbientOcclusionBlur_GetImagespaceFXMacros {
+class BSImagespaceShaderAmbientOcclusionBlur;
 struct ShaderMacro {
     void* first;
     void* second;
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-ShaderMacro* BSImagespaceShaderAmbientOcclusionBlur_GetImagespaceFXMacros(void* self, ShaderMacro* out)
+ShaderMacro* BSImagespaceShaderAmbientOcclusionBlur_GetImagespaceFXMacros(BSImagespaceShaderAmbientOcclusionBlur* self, ShaderMacro* out)
 {
     out->first = 0;
     out->second = 0;
@@ -18618,6 +18625,7 @@ ShaderMacro* BSImagespaceShaderAmbientOcclusionBlur_GetImagespaceFXMacros(void* 
 
 // @f4 0x142801f50
 namespace ns_BSImagespaceShaderBlur11_GetImagespaceFXMacros {
+class BSImagespaceShaderBlur11;
 struct Descriptor
 {
     const char* unknown000;
@@ -18628,7 +18636,7 @@ struct Descriptor
 
 extern unsigned char str_11[];
 
-Descriptor* BSImagespaceShaderBlur11_GetImagespaceFXMacros(void* object, Descriptor* descriptor)
+Descriptor* BSImagespaceShaderBlur11_GetImagespaceFXMacros(BSImagespaceShaderBlur11* object, Descriptor* descriptor)
 {
     descriptor->unknown000 = "TEXTAP";
     descriptor->unknown008 = str_11;
@@ -18692,6 +18700,7 @@ Descriptor* BSImagespaceShaderBlur15_GetImagespaceFXMacros(Describer* describer,
 
 // @f4 0x142801fe0
 namespace ns_BSImagespaceShaderBlur3_GetImagespaceFXMacros {
+class BSImagespaceShaderBlur3;
 struct ShaderMacro // src: PDB 1.10.155
 {
     const char *Name;
@@ -18703,7 +18712,7 @@ extern const char str_3[];  // "3"
 
 // BSImagespaceShaderBlur3::GetImagespaceFXMacros  // src: PDB 1.10.155
 ShaderMacro *BSImagespaceShaderBlur3_GetImagespaceFXMacros(
-    void *thisPtr,
+    BSImagespaceShaderBlur3* thisPtr,
     ShaderMacro *apMacros)
 {
     apMacros->Name = str_TEXTAP;
@@ -18768,6 +18777,7 @@ Descriptor* BSImagespaceShaderBlur7_GetImagespaceFXMacros(Describer* describer, 
 
 // @f4 0x142802070
 namespace ns_BSImagespaceShaderBlur9_GetImagespaceFXMacros {
+class BSImagespaceShaderBlur9;
 struct Descriptor
 {
     const char* unknown000;
@@ -18781,7 +18791,7 @@ struct Descriptor
 extern unsigned char str_9[];
 extern unsigned char str_empty[];
 
-Descriptor* BSImagespaceShaderBlur9_GetImagespaceFXMacros(void* object, Descriptor* descriptor)
+Descriptor* BSImagespaceShaderBlur9_GetImagespaceFXMacros(BSImagespaceShaderBlur9* object, Descriptor* descriptor)
 {
     descriptor->unknown000 = "TEXTAP";
     descriptor->unknown008 = str_9;
@@ -19061,6 +19071,7 @@ const char** BuildStringDescriptor(const void*, const char** fields) {
 
 // @f4 0x142802430
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass1_GetImagespaceFXMacros {
+class BSImagespaceShaderBokehDepthOfFieldPass1;
 extern const unsigned char str_empty[];
 extern const char str_COC_GENERATION[];  // "COC_GENERATION"
 
@@ -19071,7 +19082,7 @@ struct ShaderMacro
 };
 
 // BSImagespaceShaderBokehDepthOfFieldPass1::GetImagespaceFXMacros  // src: PDB 1.10.155
-ShaderMacro* BSImagespaceShaderBokehDepthOfFieldPass1_GetImagespaceFXMacros(void* aSelf, ShaderMacro* apMacros)
+ShaderMacro* BSImagespaceShaderBokehDepthOfFieldPass1_GetImagespaceFXMacros(BSImagespaceShaderBokehDepthOfFieldPass1* aSelf, ShaderMacro* apMacros)
 {
     apMacros[0].Name = str_COC_GENERATION;
     apMacros[0].Definition = (const char*)str_empty;
@@ -19336,6 +19347,7 @@ const char** BuildStringDescriptor(const void*, const char** fields) {
 
 // @f4 0x1428026f0
 namespace ns_BSImagespaceShaderBrightPassBlurY11_270CS_GetImagespaceFXMacros {
+class BSImagespaceShaderBrightPassBlurY11_270CS;
 struct Descriptor
 {
     const char* unknown000;
@@ -19352,7 +19364,7 @@ extern unsigned char str_11[];
 extern unsigned char str_270[];
 extern unsigned char str_empty[];
 
-Descriptor* BSImagespaceShaderBrightPassBlurY11_270CS_GetImagespaceFXMacros(void* object, Descriptor* descriptor)
+Descriptor* BSImagespaceShaderBrightPassBlurY11_270CS_GetImagespaceFXMacros(BSImagespaceShaderBrightPassBlurY11_270CS* object, Descriptor* descriptor)
 {
     descriptor->unknown000 = "TEXTAP";
     descriptor->unknown008 = str_11;
@@ -19595,13 +19607,14 @@ ShaderMacroTable BSImagespaceShaderBrightPassHDRBlurY15_270CS::GetImagespaceFXMa
 
 // @f4 0x142802a30
 namespace ns_BSImagespaceShaderCopy_GetImagespaceFXMacros {
+class BSImagespaceShaderCopy;
 struct ShaderMacro {
     void* Name;
     void* Definition;
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-ShaderMacro* BSImagespaceShaderCopy_GetImagespaceFXMacros(void* self, ShaderMacro* out)
+ShaderMacro* BSImagespaceShaderCopy_GetImagespaceFXMacros(BSImagespaceShaderCopy* self, ShaderMacro* out)
 {
     out->Name = 0;
     out->Definition = 0;
@@ -19741,13 +19754,14 @@ Descriptor* BSImagespaceShaderCopyWaterMask_GetImagespaceFXMacros(Describer* des
 
 // @f4 0x142802b30
 namespace ns_BSImagespaceShaderDepthOfField_GetImagespaceFXMacros {
+class BSImagespaceShaderDepthOfField;
 struct ShaderMacro {
     void* first;
     void* second;
 };
 
 // src: reasoned - zero-initialises a two-pointer object and returns it.
-ShaderMacro* BSImagespaceShaderDepthOfField_GetImagespaceFXMacros(void* self, ShaderMacro* out)
+ShaderMacro* BSImagespaceShaderDepthOfField_GetImagespaceFXMacros(BSImagespaceShaderDepthOfField* self, ShaderMacro* out)
 {
     out->first = 0;
     out->second = 0;

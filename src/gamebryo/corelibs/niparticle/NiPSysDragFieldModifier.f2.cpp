@@ -219,7 +219,7 @@ struct NiPSysData {
 };
 
 void NiPSysDragFieldModifier_UpdateNoAttenuationNoDir(const NiPSysDragFieldModifier &modifier, float time, NiPSysData &data,
-                   const NiPoint3 *positions) {
+                   NiPoint3* positions) {
     NiTransform field = modifier.field->world;
     const NiTransform &target = modifier.target->world;
     NiTransform inverse;

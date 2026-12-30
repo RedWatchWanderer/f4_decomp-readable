@@ -361,6 +361,7 @@ void BSPreCulledObjects_RemoveVisibilityCallBackForID(unsigned key)
 
 // @f4 0x142809820
 namespace ns_BSPreCulledObjects_RemoveVisibilityCallBackForObj {
+class NiAVObject;
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destsz, const void* src, size_t count);
 
 struct Entry {
@@ -377,7 +378,7 @@ extern Entry* BSPreCulledObjects_ObjToCallbackMap_pTable;
 
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* out, void* key, uint32_t seed);
 
-void BSPreCulledObjects_RemoveVisibilityCallBackForObj(void* key) {
+void BSPreCulledObjects_RemoveVisibilityCallBackForObj(NiAVObject* key) {
     BSPreCulledObjects_CallbackMapsLock.Lock();
     uint32_t h;
     BSCRC32_GenerateCRC_uint64(&h, key, 0);
@@ -589,7 +590,7 @@ void BSTObjectArena_dtor_BSPreCulledObjects(uint64_t);
 void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 
-void BSPreCulledObjects_ClearPreCulledData(char abFreeMemory)
+void BSPreCulledObjects_ClearPreCulledData(bool abFreeMemory)
 
 {
   int64_t value1;
@@ -913,7 +914,7 @@ extern uint8_t BSPreCulledObjects_bUsePreCulledObjects_uValue_str;
 
 void BSPreCulledObjects_TriggerAllVisibilityCallbacks(void);
 
-void BSPreCulledObjects_SetTempDisabled(uint8_t enable, uint8_t forceUpdate)
+void BSPreCulledObjects_SetTempDisabled(bool enable, bool forceUpdate)
 {
     bool wasEnabled = BSPreCulledObjects_bWantEnabled != 0;
     BSPreCulledObjects_bTempDisabled = enable;
@@ -1342,7 +1343,7 @@ __int64 BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFuncto
 void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(__int64);
 void BSCRC32_GenerateCRC_2(__int64, int, int);
 
-void BSPreCulledObjects_TrackVisibility_uint(int auiID)
+void BSPreCulledObjects_TrackVisibility_uint(unsigned int auiID)
 {
     unsigned int v1002;
     __int64 v1003;

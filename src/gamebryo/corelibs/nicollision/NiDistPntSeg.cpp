@@ -20,9 +20,9 @@ struct Segment
     NiPoint3 dir;        // 0x0c
 };
 
-float NiSqrDistance_Compute_NiPoint3_NiSegment(const NiPoint3* p, const Segment* s, float* t)
+float NiSqrDistance_Compute_NiPoint3_NiSegment(const NiPoint3& p, const Segment* s, float* t)
 {
-    NiPoint3 d = *p - s->start;
+    NiPoint3 d = p - s->start;
     float dot = d.Dot(s->dir);
     *t = dot;
     if (!(dot > 0.0f))

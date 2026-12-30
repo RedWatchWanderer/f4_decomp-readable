@@ -3921,6 +3921,7 @@ void hkbBehaviorGraph::activate(const hkbContext& context)
 
 // @f4 0x14173b980
 namespace ns_hkbBehaviorGraph_handleEvent {
+class hkbBehaviorGraph;
 struct hkbContext {
     uint64_t m_character;
     uint64_t m_rootBehavior;
@@ -3935,7 +3936,7 @@ struct ValueData {
 
 void hkbBehaviorGraph_handleEventInternal(void* context, hkbContext* check, ValueData* data);
 
-void hkbBehaviorGraph_handleEvent(void* context, hkbContext* check, ValueData* source)
+void hkbBehaviorGraph_handleEvent(hkbBehaviorGraph* context, hkbContext* check, ValueData* source)
 {
     if (check->m_behavior != 0)
         return;
@@ -4237,7 +4238,7 @@ struct hkbCharacter
 class hkbGenerator;
 struct hkbBehaviorGraph
 {
-    void updateSync(hkbContext* context);
+    void updateSync(const hkbContext& context);
     uint8_t pad0[0x78];
     hkbGeneratorSyncInfo* m_syncInfo; // +0x78
     uint8_t pad80[0x40];
@@ -4275,12 +4276,12 @@ void* hkbGeneratorSyncInfo_ctor(void*);
 extern "C" __declspec(dllimport) Object5* __stdcall TlsGetValue(int);
 
 // src: PC_PDB_2019 0x14173bc50
-void hkbBehaviorGraph::updateSync(hkbContext* context)
+void hkbBehaviorGraph::updateSync(const hkbContext& context)
 {
-    void* value = context->m_rootBehavior;
-    if (context->m_rootBehavior == 0)
+    void* value = context.m_rootBehavior;
+    if (context.m_rootBehavior == 0)
     {
-        value = context->m_character->m_behaviorGraph;
+        value = context.m_character->m_behaviorGraph;
     }
     Object4* result = (Object4*)(hkbBehaviorGraph_getNodeClone(value, this->m_rootGenerator_m_pntr));
     void* value8 = result->m78;

@@ -69,7 +69,7 @@ struct hknpBridgeConstraintAtom {
     hkpConstraintData* m_constraintData;
 };
 
-void hknpBridgeConstraintAtom_init(hknpBridgeConstraintAtom* holder, hkpConstraintData* target, uint8_t flag)
+void hknpBridgeConstraintAtom_init(hknpBridgeConstraintAtom* holder, hkpConstraintData* target, bool flag)
 {
     holder->m_constraintData = target;
     uint32_t out[2];
@@ -80,6 +80,7 @@ void hknpBridgeConstraintAtom_init(hknpBridgeConstraintAtom* holder, hkpConstrai
 
 // @f4 0x141f933d0
 namespace ns_hknpMalleableConstraintData_ctor_hkpConstraintData {
+class hkpConstraintData;
 struct Holder;
 struct Target;
 
@@ -107,7 +108,7 @@ void hkpWrappedConstraintData_ctor_hkpConstraintData(void* self, void* arg2);
 void hknpBridgeConstraintAtom_ctor(hknpBridgeConstraintAtom* sub);
 void hknpBridgeConstraintAtom_init(Holder*, Target*, uint8_t);
 
-hknpMalleableConstraintData* hknpMalleableConstraintData_ctor_hkpConstraintData(hknpMalleableConstraintData* self, void* constraintData, bool flag)
+hknpMalleableConstraintData* hknpMalleableConstraintData_ctor_hkpConstraintData(hknpMalleableConstraintData* self, hkpConstraintData* constraintData, bool flag)
 {
     bool savedFlag = flag;
     hkpWrappedConstraintData_ctor_hkpConstraintData(self, constraintData);

@@ -759,10 +759,11 @@ void CombatBehaviorBowAttack_SaveGame(char* apThis, void* apArg)
 
 // @f4 0x141189210
 namespace ns_CombatBehaviorBowAttack_LoadGame {
+class BGSLoadFormBuffer;
 void AITimer_LoadGame(void* apThis);
 void AITimeStamp_LoadGame(void* apThis, void* apArg);
 
-void CombatBehaviorBowAttack_LoadGame(char* apThis, void* apArg)
+void CombatBehaviorBowAttack_LoadGame(char* apThis, BGSLoadFormBuffer* apArg)
 {
 	AITimer_LoadGame(apThis);
 	AITimeStamp_LoadGame(apThis + 8, apArg);

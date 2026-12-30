@@ -2555,10 +2555,10 @@ class TESObjectREFR;
 struct WorkbenchMenuBase {
     char m_pad_0x0[0x2f8];
     TESObjectREFR* spWorkbenchRef;
-    void* QWorkbenchRef();
+    TESObjectREFR* QWorkbenchRef();
 };
 
-void* WorkbenchMenuBase::QWorkbenchRef() { return spWorkbenchRef; }
+TESObjectREFR* WorkbenchMenuBase::QWorkbenchRef() { return spWorkbenchRef; }
 }   // namespace ns_WorkbenchMenuBase_QWorkbenchRef
 
 // @f4 0x140b14840

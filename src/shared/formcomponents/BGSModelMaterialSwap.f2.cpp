@@ -3,6 +3,7 @@
 
 // @f4 0x140052fc0
 namespace ns_BGSModelMaterialSwap_SwapMaterials {
+class NiAVObject;
 extern float real_7f7fffff;
 extern void BGSModelMaterialSwap_Apply(void*, void*, float, float, uint64_t);
 
@@ -11,10 +12,10 @@ struct BGSModelMaterialSwap {
     char pad[0x30];
     BGSMaterialSwap* pSwapForm;
     float fColorRemappingIndex;
-    void SwapMaterials(void* p);
+    void SwapMaterials(NiAVObject* p);
 };
 
-void BGSModelMaterialSwap::SwapMaterials(void* p)
+void BGSModelMaterialSwap::SwapMaterials(NiAVObject* p)
 {
     if (!p)
         return;
@@ -27,6 +28,8 @@ void BGSModelMaterialSwap::SwapMaterials(void* p)
 
 // @f4 0x1400531b0
 namespace ns_BGSModelMaterialSwap_Apply {
+class BGSMaterialSwap;
+class NiAVObject;
 struct Caps { float* d; void** b; void** e; void** a; float* c; };
 extern float real_7f7fffff;
 void BSVisit_TraverseScenegraphGeometries_lambda_c3b424f4(void*, const Caps&);

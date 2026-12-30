@@ -379,7 +379,7 @@ struct BSImagespaceShaderLensFlare {
   ImageSpaceTexture LensFlareSampler;
   char flareState[0x348 - 0x300];
   float rotation, visibility;
-    void SetupLensFlareSprite(const BSLensFlareSpriteData &sprite, TextureRef texture, bool tinted, int element, unsigned mode);
+    void SetupLensFlareSprite(const BSLensFlareSpriteData &sprite, TextureRef texture, bool tinted, unsigned int element, unsigned mode);
 };
 struct FlareVector {
   float x, y, z, w;
@@ -398,7 +398,7 @@ extern float InfluencedColor, InfluencedColor_g, InfluencedColor_b, fAlpha_2;
 extern FlareVector VisScales[4][4];
 
 void BSImagespaceShaderLensFlare::SetupLensFlareSprite(const BSLensFlareSpriteData &sprite,
-                   TextureRef texture, bool tinted, int element,
+                   TextureRef texture, bool tinted, unsigned int element,
                    unsigned mode) {
   ImageSpaceTexture_SetTexture(&LensFlareSampler, texture.texture);
   ImageSpaceEffect_SetTexture(&inputs, 1, &LensFlareSampler, 2);

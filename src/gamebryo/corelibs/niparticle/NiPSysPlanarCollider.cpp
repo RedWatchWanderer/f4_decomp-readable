@@ -100,14 +100,14 @@ struct NiPSysPlanarCollider
 
 void NiPSysCollider_LoadBinary(NiPSysPlanarCollider* self, NiStream* stream);
 
-void NiPSysPlanarCollider_LoadBinary(NiPSysPlanarCollider* self, NiStream* stream)
+void NiPSysPlanarCollider_LoadBinary(NiPSysPlanarCollider* self, NiStream& stream)
 {
-	NiPSysCollider_LoadBinary(self, stream);
-	NiStream_ReadLinkID(stream);
-	StreamRead(stream, &self->width, 4);
-	StreamRead(stream, &self->height, 4);
-	NiPoint3_LoadBinary(&self->xAxis, stream);
-	NiPoint3_LoadBinary(&self->yAxis, stream);
+	NiPSysCollider_LoadBinary(self, &stream);
+	NiStream_ReadLinkID(&stream);
+	StreamRead(&stream, &self->width, 4);
+	StreamRead(&stream, &self->height, 4);
+	NiPoint3_LoadBinary(&self->xAxis, &stream);
+	NiPoint3_LoadBinary(&self->yAxis, &stream);
 }
 }   // namespace ns_NiPSysPlanarCollider_LoadBinary
 
@@ -186,6 +186,7 @@ void SaveBinary(NiPSysPlanarColliderStreamView* collider, ColliderStream& stream
 
 // @f4 0x141c75710
 namespace ns_NiPSysPlanarCollider_ctor {
+class NiPSysSpawnModifier;
 struct NiPSysPlanarCollider;
 struct Object2;
 struct Object3;
@@ -249,7 +250,7 @@ void NiTransform_MakeIdentity(void*);
 void NiPlane_ctor_float(void*, void*, float);
 void NiPSysCollider_ctor(void*, void*, void*, void*, void*);
 
-void* NiPSysPlanarCollider_ctor(NiPSysPlanarCollider* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5, void* apArg6, float apArg7, float apArg8, Object2* apArg9, Object3* apArg10)
+void* NiPSysPlanarCollider_ctor(NiPSysPlanarCollider* apArg1, void* apArg2, void* apArg3, void* apArg4, NiPSysSpawnModifier* apArg5, NiAVObject* apArg6, float apArg7, float apArg8, Object2* apArg9, Object3* apArg10)
 {
     NiPSysCollider_ctor(apArg1, apArg2, apArg3, apArg4, apArg5);
     apArg1->m_fWidth = apArg7;

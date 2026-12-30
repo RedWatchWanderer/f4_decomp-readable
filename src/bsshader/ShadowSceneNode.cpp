@@ -72,18 +72,18 @@ struct ShadowSceneNode
 {
 	char pad00[0x224];
 	unsigned char cSceneGraphIndex;
-    void PreOnVisible(BSCullingProcess* apArg1);
+    void PreOnVisible(BSCullingProcess& apArg1);
 };
 
 extern unsigned char BSShaderManager_St_cSceneGraph;
 extern unsigned __int64 BSShaderManager_spCamera;
 void BSCullingProcess_ClearSharedMap(BSCullingProcess*);
 
-void ShadowSceneNode::PreOnVisible(BSCullingProcess* apArg1)
+void ShadowSceneNode::PreOnVisible(BSCullingProcess& apArg1)
 {
-	BSCullingProcess_ClearSharedMap(apArg1);
+	BSCullingProcess_ClearSharedMap(&apArg1);
 	unsigned char u2242 = cSceneGraphIndex;
-	unsigned __int64 u182 = apArg1->m_pkCamera;
+	unsigned __int64 u182 = apArg1.m_pkCamera;
 	BSShaderManager_St_cSceneGraph = (unsigned char)u2242;
 	BSShaderManager_spCamera = u182;
 }
@@ -500,6 +500,7 @@ unsigned int ShadowSceneNode::AddAllLightsFromNode_Recurse(NiNode* apNode, float
 
 // @f4 0x14280fd90
 namespace ns_ShadowSceneNode_RemoveLight_NiLight {
+class NiLight;
 struct Item
 {
     char pad00[0xb8];
@@ -526,7 +527,7 @@ struct ShadowSceneNode
     char pad1a0[0x318 - 0x1a0];
     uint8_t bAllowLightRemoveQueues;            // 0x318
 
-    void ShadowSceneNode_RemoveLight_NiLight(void* key);
+    void ShadowSceneNode_RemoveLight_NiLight(NiLight* key);
 };
 
 void ShadowSceneNode_RemoveLight_NiPointer(ShadowSceneNode* self, Item** it, void* key);
@@ -561,7 +562,7 @@ inline int ForEach(ItemArray& arr, F& visitor)
     return result;
 }
 
-void ShadowSceneNode::ShadowSceneNode_RemoveLight_NiLight(void* key)
+void ShadowSceneNode::ShadowSceneNode_RemoveLight_NiLight(NiLight* key)
 {
     if (!key || !bAllowLightRemoveQueues)
         return;
@@ -830,6 +831,7 @@ void ShadowSceneNode::RemoveQueuedLight(const NiPointer<BSLight>& apSSLight)
 
 // @f4 0x142810180
 namespace ns_ShadowSceneNode_RemoveLightsFromObject {
+class ShadowSceneNode;
 struct BSFadeNode {
     char pad00[8];
     uint32_t m_uiRefCount;      // 08
@@ -840,7 +842,7 @@ uint32_t BSShaderPropertyLightData_GetNumberofLights(void* list);
 void BSShaderPropertyLightData_RemoveFromLights(void* list, BSFadeNode* object);
 
 // True when the object's count exceeds the list's (BSShaderPropertyLightData_GetNumberofLights); then updates the list (BSShaderPropertyLightData_RemoveFromLights).
-bool ShadowSceneNode_RemoveLightsFromObject(void* self, BSFadeNode* object)
+bool ShadowSceneNode_RemoveLightsFromObject(ShadowSceneNode* self, BSFadeNode* object)
 {
     uint32_t count = object->m_uiRefCount;
     bool more = true;
@@ -1235,6 +1237,7 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
 
 // @f4 0x142810ce0
 namespace ns_ShadowSceneNode_UpdateQueuedDynamicLight {
+class ShadowSceneNode;
 // Three single-precision components.  src: reasoned name
 struct NiPoint3A {
     NiPoint3A() {}
@@ -1270,7 +1273,7 @@ extern "C" void BSLight_RemoveAllObjects(BSLight* self);
 extern "C" void ShadowSceneNode_UpdateQueuedLight(void* owner, BSLight* self);
 
 // Refreshes the effect's lighting from its settings.  src: reasoned name
-void ShadowSceneNode_UpdateQueuedDynamicLight(void* owner, BSLight* self)
+void ShadowSceneNode_UpdateQueuedDynamicLight(ShadowSceneNode* owner, BSLight* self)
 {
     if (!self->bPointLight)
         return;
@@ -1582,11 +1585,11 @@ struct ShadowSceneNode  // src: reasoned name for the owner of the light array
     BSTArrayHeapAllocator allocator;
     BSTArrayBase lights;
 
-    BSLight* ShadowSceneNode_GetQueuedLight(const NiLight* light) const;
+    BSLight* ShadowSceneNode_GetQueuedLight(NiLight* light) const;
 };
 
 // src: reasoned as a lookup by the underlying light pointer
-BSLight* ShadowSceneNode::ShadowSceneNode_GetQueuedLight(const NiLight* light) const
+BSLight* ShadowSceneNode::ShadowSceneNode_GetQueuedLight(NiLight* light) const
 {
     BSLight** end = nullptr;
     BSLight** current = nullptr;
@@ -1611,6 +1614,7 @@ BSLight* ShadowSceneNode::ShadowSceneNode_GetQueuedLight(const NiLight* light) c
 
 // @f4 0x1428117e0
 namespace ns_ShadowSceneNode_GetLight_uint {
+class BSLight;
 // ShadowSceneNode_GetLight_uint: returns entry a_index of the pointer array whose data is at +0x158.
 // src: reasoned (name unknown)
 struct ShadowSceneNode {
@@ -1670,6 +1674,7 @@ void* ShadowSceneNode::ShadowSceneNode_GetLight_uint(uint32_t a_index)
 
 // @f4 0x142811800
 namespace ns_ShadowSceneNode_GetShadowLight {
+class BSShadowLight;
 // ShadowSceneNode_GetShadowLight: returns entry a_index of the pointer array whose data is at +0x170.
 // src: reasoned (name unknown)
 struct ShadowSceneNode {
@@ -1732,6 +1737,7 @@ void* ShadowSceneNode::ShadowSceneNode_GetShadowLight(uint32_t a_index)
 
 // @f4 0x142811820
 namespace ns_ShadowSceneNode_GetAmbientLight {
+class BSLight;
 // ShadowSceneNode_GetAmbientLight: returns entry a_index of the pointer array whose data is at +0x188.
 // src: reasoned (name unknown)
 struct ShadowSceneNode {
@@ -1873,6 +1879,7 @@ void ShadowSceneNode::SetShadowAccumFlag(BSShadowLight* item, uint32_t first, ui
 
 // @f4 0x142811cc0
 namespace ns_ShadowSceneNode_GetShadowLightForAccumIndex {
+class BSShadowLight;
 // ShadowSceneNode_GetShadowLightForAccumIndex: returns entry a_index of the pointer array whose data is at +0x240.
 // src: reasoned (name unknown)
 struct ShadowSceneNode {
@@ -4813,15 +4820,16 @@ void Array::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_InitialReserve(uint
 
 // @f4 0x142817880
 namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode {
+class NiRTTI;
 class NiCullingProcess {
 public:
     virtual void* Get();  // slot 0
 public:
-    bool IsExactKindOf(void* expected);
+    bool IsExactKindOf(const NiRTTI* expected);
 };
 
 // True when slot 0 returns the given pointer.
-bool NiCullingProcess::IsExactKindOf(void* expected)
+bool NiCullingProcess::IsExactKindOf(const NiRTTI* expected)
 {
     return Get() == expected;
 }
@@ -4829,6 +4837,7 @@ bool NiCullingProcess::IsExactKindOf(void* expected)
 
 // @f4 0x1428178a0
 namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode_2 {
+class NiRTTI;
 class NiCullingProcess {
 public:
     virtual void* Get();  // slot 0

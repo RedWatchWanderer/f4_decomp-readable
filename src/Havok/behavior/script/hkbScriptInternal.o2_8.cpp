@@ -1035,7 +1035,7 @@ struct BytecodeWriter {
     uint64_t total;
 };
 
-void hkbInternal_hks_BytecodeWriter_dumpBlock(BytecodeWriter* state, void* block, int64_t size)
+void hkbInternal_hks_BytecodeWriter_dumpBlock(BytecodeWriter* state, void* block, unsigned __int64 size)
 {
     if (state->status == 0)
     {

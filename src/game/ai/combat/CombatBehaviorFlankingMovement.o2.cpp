@@ -11901,7 +11901,7 @@ struct CombatPathingSearchPolicyDistract {
     CombatFlankingSearchData* spSearchData;
 };
 
-extern "C" void CombatPathingSearchPolicyDistract_Setup(CombatPathingSearchPolicyDistract* self, void* arg)
+extern "C" void CombatPathingSearchPolicyDistract_Setup(CombatPathingSearchPolicyDistract* self, CombatNavmeshSearch* arg)
 {
     CombatPathingSearchPolicyFlank_Setup(self, arg);
     void* v0 = self->pSearch;

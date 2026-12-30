@@ -232,23 +232,23 @@ struct BGSFootIkRaycastInterfaceDB
         return reinterpret_cast<TargetList*>(reinterpret_cast<char*>(this) + targetsOffset);
     }
 
-    void BGSFootIkRaycastInterfaceDB_RegisterFootIKData(TESObjectREFR* request);
+    void BGSFootIkRaycastInterfaceDB_RegisterFootIKData(TESObjectREFR& request);
 };
 
 extern RecursiveLock CachedCharacterMapLockS;
 void BSSpinLock_Lock(RecursiveLock* lock, uint32_t spinCount) throw();
 void BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(RefCounted* object, VisitContext* const& context) throw();
 
-void BGSFootIkRaycastInterfaceDB::BGSFootIkRaycastInterfaceDB_RegisterFootIKData(TESObjectREFR* request)
+void BGSFootIkRaycastInterfaceDB::BGSFootIkRaycastInterfaceDB_RegisterFootIKData(TESObjectREFR& request)
 {
     BSSpinLock_Lock(&CachedCharacterMapLockS, 0);
-    Provider& provider = request->GetProvider();
+    Provider& provider = request.GetProvider();
     const void* const* operations = provider.operations;
     ObjectPtr resolved;
     if (reinterpret_cast<Provider::GetObject>(operations[4])(&provider, resolved))
     {
         RefCounted* object = resolved.object;
-        VisitContext context = { Targets(), request };
+        VisitContext context = { Targets(), &request };
         VisitContext* visitor = &context;
         BSAnimationGraphManager_ForEachAnimationGraph_RegisterFootIKDataFunctor(object, visitor);
     }
@@ -348,18 +348,18 @@ struct TESObjectREFR {
     void* vtbl;
 };
 
-extern "C" void BGSFootIkRaycastInterfaceDB_ExtractFootIKGraphVar(BGSFootIkRaycastInterfaceDB* self, TESObjectREFR* holder)
+extern "C" void BGSFootIkRaycastInterfaceDB_ExtractFootIKGraphVar(BGSFootIkRaycastInterfaceDB* self, TESObjectREFR& holder)
 {
     BSSpinLock_Lock(&CachedCharacterMapLockS, 0);
 
     void* result = nullptr;
-    void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(holder) + 0x48);
-    bool ok = reinterpret_cast<bool(*)(void*, void**)>(vtbl[4])(reinterpret_cast<uint8_t*>(holder) + 0x48, &result);
+    void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(&holder) + 0x48);
+    bool ok = reinterpret_cast<bool(*)(void*, void**)>(vtbl[4])(reinterpret_cast<uint8_t*>(&holder) + 0x48, &result);
     if (ok) {
         uint8_t* ctx = reinterpret_cast<uint8_t*>(self) + 0x10;
         void* p1 = ctx;
         void* p2 = reinterpret_cast<uint8_t*>(self) + 0x40;
-        void* p3 = holder;
+        void* p3 = &holder;
         void* args[3];
         args[0] = p1;
         args[1] = p2;

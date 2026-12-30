@@ -142,7 +142,7 @@ extern KeyDerivative NiAnimationKey_ms_interpd1s_6[], NiAnimationKey_ms_interpd2
 
 // src: the path interpolator and path controller evaluate the position key's
 // coordinate frame
-void NiPosKey_CoordinateFrame(float time, const NiPosKey *first, const NiPosKey *next,
+void NiPosKey_CoordinateFrame(float time, NiPosKey* first, NiPosKey* next,
                    int type, NiPoint3 &tangent, NiPoint3 &normal,
                    NiPoint3 &binormal, float &curvature) {
   NiPoint3 velocity, acceleration;

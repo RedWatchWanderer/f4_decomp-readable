@@ -2310,10 +2310,10 @@ namespace ns_NiCullingProcess_SetUseCustomCullPlanes {
 struct NiCullingProcess {
     char m_pad[0x11f];
     unsigned char bCustomCullPlanes;
-    void SetUseCustomCullPlanes(unsigned char v);
+    void SetUseCustomCullPlanes(bool v);
 };
 
-void NiCullingProcess::SetUseCustomCullPlanes(unsigned char v) { bCustomCullPlanes = v; }
+void NiCullingProcess::SetUseCustomCullPlanes(bool v) { bCustomCullPlanes = v; }
 }   // namespace ns_NiCullingProcess_SetUseCustomCullPlanes
 
 // @f4 0x14064b940
@@ -2353,6 +2353,7 @@ void ShadowSceneNode::SetWetnessEnvMap(NiTexture** source)
 
 // @f4 0x14064b980
 namespace ns_BSCullingGroup_StartAdding {
+class NiCamera;
 // BSCullingGroup::StartAdding  // src: PDB 1.10.155
 
 struct BSCuller;
@@ -2402,10 +2403,10 @@ struct BSCullingGroup  // src: PDB 1.10.155
     BSCuller* pCurP2;
     char pad158[0x12];
     bool bIgnorePrecull;
-    void StartAdding(const void* apCamera);
+    void StartAdding(const NiCamera* apCamera);
 };
 
-void BSCullingGroup::StartAdding(const void* apCamera)
+void BSCullingGroup::StartAdding(const NiCamera* apCamera)
 {
     BSCuller* culler = BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_Reserve(&kNodeCuller);
     if (culler != nullptr)

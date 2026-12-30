@@ -196,17 +196,17 @@ struct NiPoint3Interpolator {
     char unknown1[4];
     const NiPosData* keyframeData;
 
-    void SaveBinary(NiStream* stream);
+    void SaveBinary(NiStream& stream);
 };
 
 void NiKeyBasedInterpolator_SaveBinary(NiPoint3Interpolator* interpolator, NiStream* stream);
 void NiPoint3_SaveBinary(float* value, NiStream* stream);
 
-void NiPoint3Interpolator::SaveBinary(NiStream* stream)
+void NiPoint3Interpolator::SaveBinary(NiStream& stream)
 {
-    NiKeyBasedInterpolator_SaveBinary(this, stream);
-    NiPoint3_SaveBinary(value, stream);
-    stream->WriteInterpolatorData(keyframeData);
+    NiKeyBasedInterpolator_SaveBinary(this, &stream);
+    NiPoint3_SaveBinary(value, &stream);
+    stream.WriteInterpolatorData(keyframeData);
 }
 }   // namespace ns_NiPoint3Interpolator_SaveBinary
 

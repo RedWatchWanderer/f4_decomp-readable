@@ -39,6 +39,7 @@ void TESRegionObjectList_dtor(TESRegionObjectList* apThis)
 
 // @f4 0x140295ad0
 namespace ns_TESRegionObjectList_Add {
+class TESRegionObject;
 // Appends an item to a singly linked list whose first node is embedded in the owner; the first item fills the
 // embedded node, later ones get a 16-byte node from the engine heap. Counts the items added.
 // src: reasoned name unknown; kept as the placeholder.
@@ -69,10 +70,10 @@ struct TESRegionObjectList {
     ListNode head;
     uint32_t unk18;
     uint32_t iCount;
-    bool Add(void* item);
+    bool Add(TESRegionObject* item);
 };
 
-bool TESRegionObjectList::Add(void* item)
+bool TESRegionObjectList::Add(TESRegionObject* item)
 {
     if (!item)
         return false;
@@ -369,7 +370,7 @@ struct TESRegionObjectList
     RegionObjectNode head;
 };
 
-TESRegionObject* TESRegionObjectList_CheckForZeroRadius(const TESRegionObjectList* objects, const TESRegionObject* parent)
+TESRegionObject* TESRegionObjectList_CheckForZeroRadius(TESRegionObjectList* objects, TESRegionObject* parent)
 {
     const RegionObjectNode* node = objects ? &objects->head : 0;
     while (node)

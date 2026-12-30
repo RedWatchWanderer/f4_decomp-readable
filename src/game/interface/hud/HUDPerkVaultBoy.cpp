@@ -1242,13 +1242,13 @@ void BSFixedString_ctor_2(void* string, const void* other);  // copies the strin
 
 // src: reasoned name (one instance of a copy constructor, written out as a free function). Copies the string with
 // 0x141b41d70 and the plain fields one by one; returns the copy.
-HUDPerkVaultBoyData* HUDPerkVaultBoyData_ctor(HUDPerkVaultBoyData* record, const HUDPerkVaultBoyData* other)
+HUDPerkVaultBoyData* HUDPerkVaultBoyData_ctor(HUDPerkVaultBoyData* record, const HUDPerkVaultBoyData& other)
 {
-    BSFixedString_ctor_2(&record->SwfName, &other->SwfName);
-    record->pSoundForm = other->pSoundForm;
-    record->VATSCritAppliedAnim = other->VATSCritAppliedAnim;
-    record->VATSCritFilledAnim = other->VATSCritFilledAnim;
-    record->DialogueSpeechChallengeAnim = other->DialogueSpeechChallengeAnim;
+    BSFixedString_ctor_2(&record->SwfName, &other.SwfName);
+    record->pSoundForm = other.pSoundForm;
+    record->VATSCritAppliedAnim = other.VATSCritAppliedAnim;
+    record->VATSCritFilledAnim = other.VATSCritFilledAnim;
+    record->DialogueSpeechChallengeAnim = other.DialogueSpeechChallengeAnim;
     return record;
 }
 }   // namespace ns_HUDPerkVaultBoyData_ctor

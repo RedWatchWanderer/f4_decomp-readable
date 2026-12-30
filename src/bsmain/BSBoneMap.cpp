@@ -472,6 +472,7 @@ void BSBoneMap::AddBone(SceneNode* node) {
 
 // @f4 0x141cdd910
 namespace ns_BSBoneMap_RefreshMap {
+class NiAVObject;
 struct TableEntry {
     void* key;
     void* value;
@@ -499,7 +500,7 @@ void BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiAVObject(TableEntry* entr
 void BSFixedString_dtor(TableEntry* entry);
 void BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(void* out, IterState* state);
 
-void BSBoneMap_RefreshMap(BSBoneMap* table, void* out)
+void BSBoneMap_RefreshMap(BSBoneMap* table, NiAVObject* out)
 {
     TableEntry* entry = table->mBoneNames_pTable;
     uint32_t remaining;
@@ -532,6 +533,7 @@ void BSBoneMap_RefreshMap(BSBoneMap* table, void* out)
 
 // @f4 0x141cdd9c0
 namespace ns_BSBoneMap_Create {
+class NiAVObject;
 extern "C" void* NiObjectNET_GetExtraData(void* self, void* name);
 extern "C" void MemoryManager_UpdateInitState(void* owner, void* lock);
 extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t flags, bool a4);
@@ -544,7 +546,7 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name — adds the object to the named table, creating the entry on demand.
-void BSBoneMap_Create(void* self)
+void BSBoneMap_Create(NiAVObject* self)
 {
     if (!self)
         return;
@@ -569,6 +571,8 @@ void BSBoneMap_Create(void* self)
 
 // @f4 0x141cdda60
 namespace ns_BSBoneMap_CreateBoneMap {
+class BSBoneMap;
+class NiAVObject;
 // Registers the sink for the owner.  src: reasoned name
 extern "C" void BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(void* aOwner, void* aSink);
 
@@ -581,7 +585,7 @@ struct SinkRecord
 
 // Registers a sink that points at the owner's sub-object.
 // src: reasoned name
-void BSBoneMap_CreateBoneMap(void* self, void* ap3D)
+void BSBoneMap_CreateBoneMap(BSBoneMap* self, NiAVObject* ap3D)
 {
     SinkRecord record;
     record.m_pOwner = (char*)self + 0x18;

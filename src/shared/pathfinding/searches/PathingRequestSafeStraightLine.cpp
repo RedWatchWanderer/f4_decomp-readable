@@ -30,10 +30,11 @@ PathingRequestSafeStraightLine* PathingRequestSafeStraightLine_ctor(PathingReque
 
 // @f4 0x140798630
 namespace ns_PathingRequestSafeStraightLine_ctor_2 {
+class PathingRequestSafeStraightLine;
 extern "C" void PathingRequestClosePoint_ctor_2(void* self);
 extern "C" void* PathingRequestSafeStraightLine_vftable;
 
-extern "C" void* PathingRequestSafeStraightLine_ctor_2(void* self, void* other)
+extern "C" void* PathingRequestSafeStraightLine_ctor_2(PathingRequestSafeStraightLine* self, void* other)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     uint8_t* q = reinterpret_cast<uint8_t*>(other);
@@ -515,10 +516,10 @@ class TESObjectREFR;
 struct PathingRequestSafeStraightLine {
     char m_pad_0x0[0x188];
     TESObjectREFR* pTarget;
-    void* GetTarget();
+    TESObjectREFR* GetTarget();
 };
 
-void* PathingRequestSafeStraightLine::GetTarget() { return pTarget; }
+TESObjectREFR* PathingRequestSafeStraightLine::GetTarget() { return pTarget; }
 }   // namespace ns_PathingRequestSafeStraightLine_GetTarget
 
 // @f4 0x140798bb0
@@ -527,10 +528,10 @@ class TESObjectREFR;
 struct PathingRequestSafeStraightLine {
     char m_pad_0x0[0x188];
     void* pTarget;
-    void SetTarget(void* v);
+    void SetTarget(TESObjectREFR* v);
 };
 
-void PathingRequestSafeStraightLine::SetTarget(void* v) { pTarget = v; }
+void PathingRequestSafeStraightLine::SetTarget(TESObjectREFR* v) { pTarget = v; }
 }   // namespace ns_PathingRequestSafeStraightLine_SetTarget
 
 // @f4 0x142a665a0

@@ -105,12 +105,12 @@ void TESRegionNoiseFunction_GetValue_float(TESRegionNoiseFunction* object, float
 // Reasoned: point overload of TESRegionNoiseFunction_GetValue_float.
 struct TESRegionNoiseFunction
 {
-    void TESRegionNoiseFunction_GetValue_NiPoint2(const NiPoint2* point, bool a, bool b);
+    void TESRegionNoiseFunction_GetValue_NiPoint2(const NiPoint2& point, bool a, bool b);
 };
 
-void TESRegionNoiseFunction::TESRegionNoiseFunction_GetValue_NiPoint2(const NiPoint2* point, bool a, bool b)
+void TESRegionNoiseFunction::TESRegionNoiseFunction_GetValue_NiPoint2(const NiPoint2& point, bool a, bool b)
 {
-    TESRegionNoiseFunction_GetValue_float(this, point->x, point->y, a, b);
+    TESRegionNoiseFunction_GetValue_float(this, point.x, point.y, a, b);
 }
 }   // namespace ns_TESRegionNoiseFunction_GetValue_NiPoint2
 

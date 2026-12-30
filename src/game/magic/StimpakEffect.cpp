@@ -456,6 +456,9 @@ uint64_t ReadSharedQwordSlotD8() {
 
 // @f4 0x140c84cf0
 namespace ns_StimpakEffect_Instantiate {
+class Actor;
+class EffectItem;
+class MagicItem;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern char MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
@@ -508,7 +511,7 @@ public:
     virtual ~StimpakEffect();
 };
 
-StimpakEffect* StimpakEffect_Instantiate(void* a, void* b, void* c)
+StimpakEffect* StimpakEffect_Instantiate(Actor* a, MagicItem* b, EffectItem* c)
 {
     ScopedMemoryContext memoryContext(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2)

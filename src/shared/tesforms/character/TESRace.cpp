@@ -897,7 +897,7 @@ struct TESRace {
     void* pBodyPartData;
 };
 
-extern "C" void* TESRace_GetBodyPartData(TESRace* self)
+extern "C" void* TESRace_GetBodyPartData(const TESRace* self)
 {
     void* p = self->pBodyPartData;
     void* fallback = BGSBodyPartData_pDefaultBodyPartData;
@@ -913,16 +913,17 @@ extern "C" void* TESRace_GetBodyPartData(TESRace* self)
 
 // @f4 0x140602990
 namespace ns_TESRace_SetBodyPartData {
+class BGSBodyPartData;
 // An object with a pointer-sized member at offset 0x378.
 struct TESRace {
     uint8_t unk000[0x378];
     void* unk378;
 
-    void TESRace_SetBodyPartData(void* value);
+    void TESRace_SetBodyPartData(BGSBodyPartData* value);
 };
 
 // Stores the given pointer in the member at 0x378.
-void TESRace::TESRace_SetBodyPartData(void* value)
+void TESRace::TESRace_SetBodyPartData(BGSBodyPartData* value)
 {
     unk378 = value;
 }
@@ -1065,9 +1066,11 @@ void* TESRace::TESRace_GetBaseMovementType(int32_t index)
 
 // @f4 0x140602ae0
 namespace ns_TESRace_SetDefaultVoiceType {
+class BGSVoiceType;
+class TESRace;
 extern "C" void* BGSVoiceType_QDefaultVoiceType(uint32_t id);
 
-extern "C" void TESRace_SetDefaultVoiceType(void* self, int32_t index, void* value)
+extern "C" void TESRace_SetDefaultVoiceType(TESRace* self, int32_t index, BGSVoiceType* value)
 {
     uint8_t* base = reinterpret_cast<uint8_t*>(self);
     if (value == nullptr) {
@@ -1556,6 +1559,7 @@ void TESRace::SetDefaultHeadPart(int32_t slot, uint32_t index, Unknown_Item* ite
 
 // @f4 0x1406030a0
 namespace ns_TESRace_RemoveDefaultHeadPart {
+class BGSHeadPart;
 // src: reasoned (a list of pointers: data at 0x00, size at 0x10)
 struct PointerList
 {
@@ -1577,14 +1581,14 @@ struct FaceRelatedData
 // src: reasoned
 struct TESRace
 {
-    void TESRace_RemoveDefaultHeadPart(int32_t slot, void* item);
+    void TESRace_RemoveDefaultHeadPart(int32_t slot, BGSHeadPart* item);
 
     uint8_t         unk000[0x698];
     FaceRelatedData* slots[1]; // 0x698
 };
 
 // Removes the item from the slot's list, deleting the list once it is empty.
-void TESRace::TESRace_RemoveDefaultHeadPart(int32_t slot, void* item)
+void TESRace::TESRace_RemoveDefaultHeadPart(int32_t slot, BGSHeadPart* item)
 {
     FaceRelatedData* s = slots[slot];
     if (s && s->list)
@@ -1649,6 +1653,7 @@ bool LocalTarget(TESRace* self, int32_t idx, void* target) {
 
 // @f4 0x1406031c0
 namespace ns_TESRace_AddAvailableHairColor {
+class BGSColorForm;
 class MemoryManager;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
@@ -1683,7 +1688,7 @@ struct FaceRelatedData {
 struct TESRace {
     char unk000[0x698];        // 000
     FaceRelatedData* holders[1];   // 698
-    void AddAvailableHairColor(int32_t kind, void* item);
+    void AddAvailableHairColor(int32_t kind, BGSColorForm* item);
 };
 
 FaceRelatedData* TESRace_FaceRelatedData_ctor(void* memory);  // constructs a holder
@@ -1699,7 +1704,7 @@ __forceinline void* L31C0Allocate(size_t size)
 
 // src: reasoned name (adds an item to a kind's list; the real name is not known yet).
 // Makes the kind's holder and its item list on first use, then appends the item.
-void TESRace::AddAvailableHairColor(int32_t kind, void* item)
+void TESRace::AddAvailableHairColor(int32_t kind, BGSColorForm* item)
 {
     if (!item) {
         return;
@@ -1726,6 +1731,8 @@ void TESRace::AddAvailableHairColor(int32_t kind, void* item)
 
 // @f4 0x1406032f0
 namespace ns_TESRace_AddPresetNPC {
+class TESNPC;
+class TESRace;
 struct Object;
 struct Object2;
 struct Object3;
@@ -1779,7 +1786,7 @@ void BSTArrayBase_ctor(void*);
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 void BSTArrayHeapAllocator_ctor(Object3*);
 
-void TESRace_AddPresetNPC(void* apThis, int aeSex, void* apNPC)
+void TESRace_AddPresetNPC(TESRace* apThis, int aeSex, TESNPC* apNPC)
 {
     StackObj20 tmp;
     if (apNPC != 0)
@@ -1906,6 +1913,7 @@ extern "C" void TESRace_SetDefaultHairColor(TESRace* this_ptr, SEX aeSex, BGSCol
 
 // @f4 0x1406034d0
 namespace ns_TESRace_SetDefaultFaceDetailsTextureSet {
+class BGSTextureSet;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -1925,14 +1933,14 @@ struct FaceRelatedData {
 FaceRelatedData* TESRace_FaceRelatedData_ctor(void* memory);
 
 struct TESRace {
-    void TESRace_SetDefaultFaceDetailsTextureSet(int32_t index, void* target);
+    void TESRace_SetDefaultFaceDetailsTextureSet(int32_t index, BGSTextureSet* target);
 
     uint8_t unk000[0x698];
     FaceRelatedData* slots[1];
 };
 
 // Points slot index at the target, creating the slot on first use.
-void TESRace::TESRace_SetDefaultFaceDetailsTextureSet(int32_t index, void* target) {
+void TESRace::TESRace_SetDefaultFaceDetailsTextureSet(int32_t index, BGSTextureSet* target) {
     if (target && !slots[index]) {
         void* memory = GetMemoryManager()->Allocate(0x68, 0, false);
         slots[index] = memory ? TESRace_FaceRelatedData_ctor(memory) : 0;
@@ -2137,7 +2145,7 @@ struct TESRace {
     void* unk3a8;
 };
 
-extern "C" void* TESRace_GetBloodImpactMaterial(TESRace* self, int32_t id)
+extern "C" void* TESRace_GetBloodImpactMaterial(const TESRace* self, int32_t id)
 {
     void* result = self->unk3a8;
     if (id != -1) {
@@ -2172,7 +2180,7 @@ struct TESRace {
     void* p3b0;
 };
 
-extern "C" void* TESRace_GetDismemberBloodArt(TESRace* self, uint32_t index)
+extern "C" void* TESRace_GetDismemberBloodArt(const TESRace* self, uint32_t index)
 {
     void* result = self->p3b0;
     if (index != 0xFFFFFFFFU) {
@@ -2245,7 +2253,7 @@ struct TESRace {
     void* unk3c0;
 };
 
-extern "C" void* TESRace_GetMeatCollarTextureSet(TESRace* self, int index)
+extern "C" void* TESRace_GetMeatCollarTextureSet(const TESRace* self, int index)
 {
     void* rbx = self->unk3c0;
     if (index != -1) {
@@ -2753,11 +2761,11 @@ struct TESRace {
     uint8_t unk000[0x268];
     BGSExplosion* Data_pSubsegmentExplosion;
 
-    void* TESRace_GetSubsegmentExplosion();
+    BGSExplosion* TESRace_GetSubsegmentExplosion();
 };
 
 // Returns the member at 0x268.
-void* TESRace::TESRace_GetSubsegmentExplosion()
+BGSExplosion* TESRace::TESRace_GetSubsegmentExplosion()
 {
     return Data_pSubsegmentExplosion;
 }
@@ -2866,7 +2874,8 @@ bool TESRace::QCanUseMeleeWeapons()
 
 // @f4 0x140603ff0
 namespace ns_TESRace_SetCanUseEquipType {
-extern "C" void TESRace_SetCanUseEquipType(void* rcx, uint32_t edx, uint8_t r8b)
+class TESRace;
+extern "C" void TESRace_SetCanUseEquipType(TESRace* rcx, uint32_t edx, bool r8b)
 {
     struct TargetStruct {
         uint8_t unk00[0x5f0];
@@ -2892,10 +2901,10 @@ namespace ns_TESRace_QCanUseEquipType {
 struct TESRace {
     uint8_t unk00[0x5f0];
     int uiValidEquipTypes;
-    bool QCanUseEquipType(int bit) const;
+    bool QCanUseEquipType(unsigned int bit) const;
 };
 
-bool TESRace::QCanUseEquipType(int bit) const
+bool TESRace::QCanUseEquipType(unsigned int bit) const
 {
     return (uiValidEquipTypes & (1 << bit)) != 0;
 }
@@ -3063,7 +3072,7 @@ struct SelectionBuffer
 void BSScrapArrayAllocator_Deallocate(SelectionBuffer* output);
 void BSTArray_AppendTo_uint(ObjectData* objectData, SelectionBuffer* output);
 
-void TESRace_GetApplicableMorphSliders(TESRace* collection, int32_t groupIndex, SelectionBuffer* output)
+void TESRace_GetApplicableMorphSliders(const TESRace* collection, int32_t groupIndex, SelectionBuffer* output)
 {
     if (output->allocation)
     {
@@ -3771,7 +3780,7 @@ struct FaceRelatedData {  // src: PDB 1.10.155
 
 extern "C" void BSTArray_ForEach_lambda_a449e39f(void* morphGroups, void* visitor);
 
-extern "C" void* TESRace_GetOwnerMorphGroupForPreset_SEX(void* pThis, int aeSex, unsigned int aPresetID)
+extern "C" void* TESRace_GetOwnerMorphGroupForPreset_SEX(const TESRace* pThis, int aeSex, unsigned int aPresetID)
 {
     void* found = nullptr;
 
@@ -9243,6 +9252,8 @@ VtableObject* BGSTextureModel_ctor(VtableObject* object)
 
 // @f4 0x14060c420
 namespace ns_EquipSlotData_ctor {
+class BGSEquipSlot;
+struct EquipSlotData;
 void BSFixedString_ctor_2(void*, void*);
 
 void* EquipSlotData_ctor(void* apArg1, void* apArg2, void* apArg3)
@@ -12758,6 +12769,7 @@ bool BSTScatterTableBase_GetAtImpl_BONE_MODIFIER_MIN_MAX(HashMap* map, const uin
 
 // @f4 0x14060f5a0
 namespace ns_TESRace_GetFormEditorID {
+class TESRace;
 extern "C" void* BSFixedString_QString(void* self);
 extern "C" uint8_t str_empty;
 
@@ -13293,6 +13305,7 @@ void BSTScatterTableKernel_NoOpFunctor_TransformMinMax()
 
 // @f4 0x14060fc00
 namespace ns_AnimationClipDataSingleton_AnimationClipData_QAnimData {
+class BoundAnimationData;
 struct AnimationClipData {
     uint64_t pClipData;
     void* pAnimData;
@@ -13341,10 +13354,10 @@ class BGSMaterialType;
 struct BGSBodyPart {
     char m_pad_0x0[0x130];
     BGSMaterialType* pBloodImpactMaterial;
-    void* QBloodImpactMaterial();
+    BGSMaterialType* QBloodImpactMaterial();
 };
 
-void* BGSBodyPart::QBloodImpactMaterial() { return pBloodImpactMaterial; }
+BGSMaterialType* BGSBodyPart::QBloodImpactMaterial() { return pBloodImpactMaterial; }
 }   // namespace ns_BGSBodyPart_QBloodImpactMaterial
 
 // @f4 0x14060fc40
@@ -13390,10 +13403,10 @@ class BGSArtObject;
 struct BGSBodyPart {
     char m_pad_0x0[0x128];
     BGSArtObject* pDismemberBlood;
-    void* QDismemberBloodArt();
+    BGSArtObject* QDismemberBloodArt();
 };
 
-void* BGSBodyPart::QDismemberBloodArt() { return pDismemberBlood; }
+BGSArtObject* BGSBodyPart::QDismemberBloodArt() { return pDismemberBlood; }
 }   // namespace ns_BGSBodyPart_QDismemberBloodArt
 
 // @f4 0x14060fc70

@@ -517,59 +517,59 @@ struct BSCullingProcess {
   void BSCullingProcess_ProcessNonRecurse(SceneObject *);
 };
 void BSShaderUtil_AccumulateSceneArray(SceneGroup *group, SceneBatch *batch,
-                   BSCullingProcess *process, bool skipHidden) {
+                   BSCullingProcess& process, bool skipHidden) {
   if (!group)
     return;
   unsigned count = batch->size;
   if (count) {
-    if (process->bRecurseToGeometry) {
+    if (process.bRecurseToGeometry) {
       if (skipHidden) {
         if (!batch->items[0]->hidden())
-          process->methods->begin(process, group, batch->items[0], 0);
+          process.methods->begin(&process, group, batch->items[0], 0);
         unsigned last = count - 1;
         for (unsigned i = 1; i < last; ++i) {
           SceneObject *object = batch->items[i];
           if (!object->hidden())
-            process->methods->add(process, object);
+            process.methods->add(&process, object);
         }
         if (count > 1) {
           if (!batch->items[last]->hidden())
-            process->methods->add(process, batch->items[last]);
+            process.methods->add(&process, batch->items[last]);
         }
       } else {
-        process->methods->begin(process, group, batch->items[0], 0);
+        process.methods->begin(&process, group, batch->items[0], 0);
         unsigned last = count - 1;
         for (unsigned i = 1; i < last; ++i) {
           SceneObject *object = batch->items[i];
-          process->methods->add(process, object);
+          process.methods->add(&process, object);
         }
         if (count > 1) {
-          process->methods->add(process, batch->items[last]);
+          process.methods->add(&process, batch->items[last]);
         }
       }
     } else {
       if (skipHidden) {
         if (!batch->items[0]->hidden())
-          process->BSCullingProcess_ProcessNonRecurse_NiCamera(group, batch->items[0]);
+          process.BSCullingProcess_ProcessNonRecurse_NiCamera(group, batch->items[0]);
         unsigned last = count - 1;
         for (unsigned i = 1; i < last; ++i) {
           SceneObject *object = batch->items[i];
           if (!object->hidden())
-            process->BSCullingProcess_ProcessNonRecurse(object);
+            process.BSCullingProcess_ProcessNonRecurse(object);
         }
         if (count > 1) {
           if (!batch->items[last]->hidden())
-            process->BSCullingProcess_ProcessNonRecurse(batch->items[last]);
+            process.BSCullingProcess_ProcessNonRecurse(batch->items[last]);
         }
       } else {
-        process->BSCullingProcess_ProcessNonRecurse_NiCamera(group, batch->items[0]);
+        process.BSCullingProcess_ProcessNonRecurse_NiCamera(group, batch->items[0]);
         unsigned last = count - 1;
         for (unsigned i = 1; i < last; ++i) {
           SceneObject *object = batch->items[i];
-          process->BSCullingProcess_ProcessNonRecurse(object);
+          process.BSCullingProcess_ProcessNonRecurse(object);
         }
         if (count > 1) {
-          process->BSCullingProcess_ProcessNonRecurse(batch->items[last]);
+          process.BSCullingProcess_ProcessNonRecurse(batch->items[last]);
         }
       }
     }
@@ -579,6 +579,7 @@ void BSShaderUtil_AccumulateSceneArray(SceneGroup *group, SceneBatch *batch,
 
 // @f4 0x14281b340
 namespace ns_BSShaderUtil_RenderScene {
+class NiCamera;
 extern float real_3f800000;
 extern uint8_t BSGraphics_gState;
 extern void* BSShaderManager_spCamera;
@@ -638,7 +639,7 @@ public:
     virtual void* FinishAccumulatingPostResolveDepth();
 };
 
-void* BSShaderUtil_RenderScene(void* config, BSShaderAccumulator* target, void* passThrough)
+void* BSShaderUtil_RenderScene(NiCamera* config, BSShaderAccumulator* target, void* passThrough)
 {
     if (config != 0)
     {
@@ -689,6 +690,7 @@ void BSShaderUtil_RenderScenePreResolveDepth(PreviewObject* object, BSShaderAccu
 
 // @f4 0x14281cc10
 namespace ns_BSShaderUtil_EnableBloodDecalGeometry {
+class NiAVObject;
 struct Message {
     uint32_t id;
     bool flag;
@@ -696,7 +698,7 @@ struct Message {
 void* BSVisit_TraverseScenegraphAVObjects_DoEnableWeaponBlood(void* object, Message* message);
 
 // Sends message 26 with the flag.
-void* BSShaderUtil_EnableBloodDecalGeometry(void* object, bool flag)
+void* BSShaderUtil_EnableBloodDecalGeometry(NiAVObject* object, bool flag)
 {
     Message message;
     message.id = 26;
@@ -718,6 +720,7 @@ void* BSShaderUtil_FindBloodDecalGeometry(void* object)
 
 // @f4 0x14281cc70
 namespace ns_BSShaderUtil_SetWeaponBloodAmount {
+class NiAVObject;
 extern "C" float real_3f800000;
 extern "C" float real_437f0000;
 extern "C" void* GeomTestFuncs_IsDecal;
@@ -729,7 +732,7 @@ struct BSShaderUtil_SetWeaponBloodAmount_Struct {
     uint8_t unk0c;
 };
 
-extern "C" void BSShaderUtil_SetWeaponBloodAmount(void* self, float value)
+extern "C" void BSShaderUtil_SetWeaponBloodAmount(NiAVObject* self, float value)
 {
     BSShaderUtil_SetWeaponBloodAmount_Struct local;
     local.unk00 = &GeomTestFuncs_IsDecal;
@@ -1691,6 +1694,7 @@ void BSShaderUtil::MakePlanesForMinMaxBox(NiFrustumPlanes& planes, NiPoint3 mini
 
 // @f4 0x142820140
 namespace ns_BSShaderUtil_RecursiveSetProjectedData {
+class NiAVObject;
 // src: reasoned; a two-word value passed by value
 struct Pair {
     void* first;
@@ -1701,7 +1705,7 @@ struct Pair {
 void* BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(void* object, const Pair& pair);
 
 // src: reasoned; BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData with the two values packed into a pair. Name unknown.
-void* BSShaderUtil_RecursiveSetProjectedData(void* object, void* first, void* second)
+void* BSShaderUtil_RecursiveSetProjectedData(NiAVObject* object, void* first, void* second)
 {
     return BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVData(object, Pair(first, second));
 }
@@ -1709,10 +1713,11 @@ void* BSShaderUtil_RecursiveSetProjectedData(void* object, void* first, void* se
 
 // @f4 0x142820170
 namespace ns_BSShaderUtil_RecursiveSetProjectedUVParams {
+class NiAVObject;
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(void* owner, void* value);
 
-void BSShaderUtil_RecursiveSetProjectedUVParams(void* owner, void* value)
+void BSShaderUtil_RecursiveSetProjectedUVParams(NiAVObject* owner, void* value)
 {
     void* saved = value;
     BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVParams(owner, &saved);
@@ -1721,10 +1726,11 @@ void BSShaderUtil_RecursiveSetProjectedUVParams(void* owner, void* value)
 
 // @f4 0x142820190
 namespace ns_BSShaderUtil_RecursiveSetProjectedUVColor {
+class NiAVObject;
 // Second argument points at an 8-byte value the callee reads.
 void BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(void* owner, void* value);
 
-void BSShaderUtil_RecursiveSetProjectedUVColor(void* owner, void* value)
+void BSShaderUtil_RecursiveSetProjectedUVColor(NiAVObject* owner, void* value)
 {
     void* saved = value;
     BSVisit_TraverseScenegraphGeometries_DoSetProjectedUVColor(owner, &saved);
@@ -2160,21 +2166,21 @@ struct NiPoint3
 	unsigned int z;
 };
 
-void BSShaderUtil_GetD3DTransposeFromNiNoAdjust_NiMatrix3(XMFLOAT4X4* apThis, NiMatrix3* apArg1, NiPoint3* apArg2, float afArg3)
+void BSShaderUtil_GetD3DTransposeFromNiNoAdjust_NiMatrix3(XMFLOAT4X4* apThis, NiMatrix3* apArg1, const NiPoint3& apArg2, float afArg3)
 {
 	apThis->_11 = afArg3 * apArg1->f0;
 	apThis->_12 = afArg3 * apArg1->f10;
 	apThis->_13 = afArg3 * apArg1->f20;
-	apThis->_14 = apArg2->x;
+	apThis->_14 = apArg2.x;
 	apThis->_21 = afArg3 * apArg1->f4;
 	apThis->_23 = afArg3 * apArg1->f24;
 	apThis->_22 = afArg3 * apArg1->f14;
-	apThis->_24 = apArg2->y;
+	apThis->_24 = apArg2.y;
 	float v0 = afArg3 * apArg1->f8;
 	apThis->_31 = v0;
 	apThis->_32 = afArg3 * apArg1->f18;
 	apThis->_33 = afArg3 * apArg1->f28;
-	unsigned int v1 = apArg2->z;
+	unsigned int v1 = apArg2.z;
 	apThis->_44 = 0x3f800000;
 	apThis->_34 = v1;
 	apThis->u30 = 0;
@@ -2600,9 +2606,9 @@ struct BSGeometry
 };
 
 // Selects the geometry for BSShaderUtil::SetEditorAlphaTestRef: true when bit 15 of the alpha property's flags is set.
-bool GeomTestFuncs_IsEditorModifiable(BSGeometry* geometry)
+bool GeomTestFuncs_IsEditorModifiable(BSGeometry& geometry)
 {
-    if (geometry->alphaProperty && geometry->alphaProperty->HasHighestFlag())
+    if (geometry.alphaProperty && geometry.alphaProperty->HasHighestFlag())
         return true;
     return false;
 }
@@ -2628,9 +2634,9 @@ struct Object2
 };
 
 
-bool GeomTestFuncs_IsDecal(BSGeometry* apArg1)
+bool GeomTestFuncs_IsDecal(BSGeometry& apArg1)
 {
-    if (apArg1->m138 != 0 && (unsigned __int64)(apArg1->m138->m30 & 0x4000000) > 0)
+    if (apArg1.m138 != 0 && (unsigned __int64)(apArg1.m138->m30 & 0x4000000) > 0)
     {
         return true;
     }
@@ -2977,7 +2983,7 @@ struct BSTriShape {
 };
 
 // True when the object exists and its target's kind (slot 54) is 8.
-bool CanObjectMerge(BSTriShape* object)
+bool CanObjectMerge(const BSTriShape* object)
 {
     if (!object) {
         return false;
@@ -5760,6 +5766,7 @@ uint32_t BSBatchRenderer::GetGroupCount(int32_t index)
 
 // @f4 0x142824b90
 namespace ns_BSCombinedTriShape_GetNiTexture {
+class NiTexture;
 struct BSCombinedTriShape {
     char pad00[0x198];
     void* entries[1];  // 198
@@ -5864,10 +5871,10 @@ class NiTexture;
 struct BSLightingShaderMaterialGlowmap {
     char m_pad_0x0[0xc0];
     NiTexture* spGlowTexture;
-    void* QGlowTexture();
+    NiTexture* QGlowTexture();
 };
 
-void* BSLightingShaderMaterialGlowmap::QGlowTexture() { return spGlowTexture; }
+NiTexture* BSLightingShaderMaterialGlowmap::QGlowTexture() { return spGlowTexture; }
 }   // namespace ns_BSLightingShaderMaterialGlowmap_QGlowTexture
 
 // @f4 0x142824cf0
@@ -5888,10 +5895,10 @@ struct BSLightingShaderMaterialBase {
     uint64_t spRimSoftLightingTexture;
     uint64_t spSmoothnessSpecMaskTexture;
     NiTexture* spLookupTexture;
-    void* QLookupTexture();
+    NiTexture* QLookupTexture();
 };
 
-void* BSLightingShaderMaterialBase::QLookupTexture() {
+NiTexture* BSLightingShaderMaterialBase::QLookupTexture() {
     return spLookupTexture;
 }
 }   // namespace ns_BSLightingShaderMaterialBase_QLookupTexture
@@ -6034,10 +6041,10 @@ namespace ns_FindBloodDecalGeometryVisitor_QResult {
 class NiAVObject;
 struct FindBloodDecalGeometryVisitor {
     NiAVObject* pResult;
-    void* QResult();
+    NiAVObject* QResult();
 };
 
-void* FindBloodDecalGeometryVisitor::QResult() {
+NiAVObject* FindBloodDecalGeometryVisitor::QResult() {
     return pResult;
 }
 }   // namespace ns_FindBloodDecalGeometryVisitor_QResult
@@ -6048,10 +6055,10 @@ class BSTriShape;
 struct BSDFCompositeShader {
     char m_pad_0x0[0x120];
     BSTriShape* spScreenTriShape;
-    void* QScreenTriShape();
+    BSTriShape* QScreenTriShape();
 };
 
-void* BSDFCompositeShader::QScreenTriShape() { return spScreenTriShape; }
+BSTriShape* BSDFCompositeShader::QScreenTriShape() { return spScreenTriShape; }
 }   // namespace ns_BSDFCompositeShader_QScreenTriShape
 
 // @f4 0x142824d50
@@ -6179,10 +6186,10 @@ class BSGeometry;
 struct BSDFLightShader {
     char m_pad_0x0[0x128];
     BSGeometry* spSphereShape;
-    void* QSphereShape();
+    BSGeometry* QSphereShape();
 };
 
-void* BSDFLightShader::QSphereShape() { return spSphereShape; }
+BSGeometry* BSDFLightShader::QSphereShape() { return spSphereShape; }
 }   // namespace ns_BSDFLightShader_QSphereShape
 
 // @f4 0x142824d80

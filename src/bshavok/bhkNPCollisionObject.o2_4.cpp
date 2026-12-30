@@ -445,7 +445,7 @@ struct bhkPhysicsSystem
 extern unsigned char bhkNPCollisionObject_vftable[];
 void NiCollisionObject_ctor(void*, int, void*);
 
-void* bhkNPCollisionObject_ctor(bhkNPCollisionObject* apArg1, int apArg2, bhkPhysicsSystem* apArg3)
+void* bhkNPCollisionObject_ctor(bhkNPCollisionObject* apArg1, unsigned int apArg2, bhkPhysicsSystem* apArg3)
 {
     NiCollisionObject_ctor(apArg1, apArg2, apArg3);
     apArg1->m_uFlags = 0;

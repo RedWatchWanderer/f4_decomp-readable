@@ -18,6 +18,7 @@
 
 // @f4 0x140695b50
 namespace ns_BSTreeManager_Update {
+class BSCullingProcess;
 // The updater: two enable flags, a pending task, the scale and the time the last update took.
 struct BSTreeManager {
     bool unk00;               // 00
@@ -50,7 +51,7 @@ void BSTreeManager_UpdateTreeAnimations(BSTreeManager* updater, float frameTime)
 // src: reasoned name (a time-budgeted update; the real name is not known yet).
 // Unless skipped or disabled: gives the update what is left of a 35 ms frame (clamped to the maximum, none when
 // updates get no time), runs it and records how long it took.
-void BSTreeManager_Update(BSTreeManager* updater, void* source, bool skip)
+void BSTreeManager_Update(BSTreeManager* updater, BSCullingProcess* source, bool skip)
 {
     if (skip || !updater->bTreesEnabled || !updater->bTreeAnimationsEnabled) {
         return;

@@ -402,10 +402,10 @@ struct BSPathingStreamWrite {
 void BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamWrite* stream, void* object);
 
 // Writes the object's common part with BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4, then its 32-bit value at +0x18 (the stream's fifth virtual function).
-void MovementActorAvoidanceParameters_Write(char* object, BSPathingStreamWrite* stream)
+void MovementActorAvoidanceParameters_Write(char* object, BSPathingStreamWrite& stream)
 {
-    BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(stream, object);
-    stream->Write(*reinterpret_cast<uint32_t*>(object + 0x18));
+    BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(&stream, object);
+    stream.Write(*reinterpret_cast<uint32_t*>(object + 0x18));
 }
 }   // namespace ns_MovementActorAvoidanceParameters_Write
 
@@ -422,10 +422,10 @@ struct BSPathingStreamRead {
 void BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPathingStreamRead* stream, void* object);
 
 // Writes the object's common part with BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4, then its member at +0x18 (the stream's fifth virtual function).
-void MovementActorAvoidanceParameters_Read(char* object, BSPathingStreamRead* stream)
+void MovementActorAvoidanceParameters_Read(char* object, BSPathingStreamRead& stream)
 {
-    BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(stream, object);
-    stream->Write(object + 0x18);
+    BSPathingStreamRead_ReadNumericIDArray_BSTSmallArrayHeapAllocator_4(&stream, object);
+    stream.Write(object + 0x18);
 }
 }   // namespace ns_MovementActorAvoidanceParameters_Read
 

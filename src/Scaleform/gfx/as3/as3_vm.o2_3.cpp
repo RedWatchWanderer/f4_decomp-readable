@@ -3454,7 +3454,7 @@ void Scaleform_GFx_AS3_Tracer_EmitGetAbsObject2(Tracer*, void*, void*);
 void Scaleform_GFx_AS3_Tracer_EmitPopPrevResult(Tracer*, void*);
 Object5* Scaleform_GFx_AS3_VM_GetValueTraits(void*, void*, void*, unsigned char);
 
-bool Scaleform_GFx_AS3_Tracer_EmitGetAbsObject(Tracer* apArg1, void* apArg2, Value* apArg3, unsigned char apArg4)
+bool Scaleform_GFx_AS3_Tracer_EmitGetAbsObject(Tracer* apArg1, void* apArg2, Value* apArg3, bool apArg4)
 {
     Object5* result = (Object5*)(Scaleform_GFx_AS3_VM_GetValueTraits(apArg1->CF->m28->m28, apArg3, apArg3, apArg4));
     if ((apArg3->m0 & 0x1f) != 0xd)
@@ -4826,7 +4826,7 @@ void Scaleform_GFx_AS3_UserDefinedFunction_ExecuteImpl(void*, void*, Value*, int
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value*);
 void Scaleform_GFx_AS3_Instances_FunctionBase_PushResult(void*, Value&);
 
-void Scaleform_GFx_AS3_UserDefinedFunction_Execute(void* apArg1, void* apArg2, int apArg3, void* apArg4, bool discard_result)
+void Scaleform_GFx_AS3_UserDefinedFunction_Execute(void* apArg1, void* apArg2, unsigned int apArg3, void* apArg4, bool discard_result)
 {
     Value result;
     result.m0 = 0;
@@ -5173,10 +5173,10 @@ struct Sprite
 {
     uint8_t unk00[0x6d];
     uint8_t AvmObjOffset;
-    void ExecuteInitActionFrameTags(int value);
+    void ExecuteInitActionFrameTags(unsigned int value);
 };
 
-void Sprite::ExecuteInitActionFrameTags(int value)
+void Sprite::ExecuteInitActionFrameTags(unsigned int value)
 {
     uint8_t index = AvmObjOffset;
     if (index)
@@ -5213,13 +5213,13 @@ struct VM
 {
     uint8_t pad0[0xa8];
     unsigned char ma8; // +0xa8
-    void Execute_IgnoreExceptionUnsafe(void* apArg2, void* apArg3, void* apArg4, int apArg5, void* apArg6);
+    void Execute_IgnoreExceptionUnsafe(void* apArg2, void* apArg3, void* apArg4, unsigned int apArg5, void* apArg6);
 };
 
 void Scaleform_GFx_AS3_VM_ExecuteInternalUnsafe(void*, void*, void*, void*, int, void*, unsigned char);
 void Scaleform_GFx_AS3_VM_OutputAndIgnoreException(void*);
 
-void VM::Execute_IgnoreExceptionUnsafe(void* apArg2, void* apArg3, void* apArg4, int apArg5, void* apArg6)
+void VM::Execute_IgnoreExceptionUnsafe(void* apArg2, void* apArg3, void* apArg4, unsigned int apArg5, void* apArg6)
 {
     Scaleform_GFx_AS3_VM_ExecuteInternalUnsafe(this, apArg2, apArg3, apArg4, apArg5, apArg6, 0);
     if (ma8 != 0)

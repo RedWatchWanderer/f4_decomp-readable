@@ -767,6 +767,7 @@ void CombatBehaviorTreeManager::ValidateTrees()
 
 // @f4 0x1410ca380
 namespace ns_CombatBehaviorTreeCombat_Initialize {
+class CombatBehaviorTreeCombat;
 struct Object;
 
 struct Object
@@ -798,7 +799,7 @@ void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
-void CombatBehaviorTreeCombat_Initialize(void* apArg1)
+void CombatBehaviorTreeCombat_Initialize(CombatBehaviorTreeCombat* apArg1)
 {
     TreeBuilder actionLink;
     TreeBuilder movementLink;

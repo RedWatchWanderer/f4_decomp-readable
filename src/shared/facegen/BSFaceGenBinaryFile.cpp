@@ -772,22 +772,22 @@ struct NiBinaryStream : ObjectInterface
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
-bool BSFaceGenUtils_Read(NiBinaryStream* object, void* source, uint32_t size, uint32_t count)
+bool BSFaceGenUtils_Read(NiBinaryStream& object, void* source, uint32_t size, uint32_t count)
 {
     uint32_t expected = size * count;
     uint64_t added;
     uint64_t compared;
     if (size == 1 || size == 2 || size == 4)
     {
-        added = object->unknown028(source, expected);
+        added = object.unknown028(source, expected);
         compared = added;
     }
     else
     {
-        added = object->unknown028(source, expected);
+        added = object.unknown028(source, expected);
         compared = (uint32_t)added;
     }
-    object->m_uiAbsoluteCurrentPos += added;
+    object.m_uiAbsoluteCurrentPos += added;
     return expected == (uint32_t)compared;
 }
 }   // namespace ns_BSFaceGenUtils_Read

@@ -680,7 +680,7 @@ extern const float real_7f7fffff;
 float TESRegionPoint_GetDistanceSquared(Point* from, Point* to);
 
 // Returns the listed point closest to target (other than target itself), or null.
-Point* TESRegionPointList_GetNearestPoint(TESRegionPointList* node, Point* target)
+Point* TESRegionPointList_GetNearestPoint(const TESRegionPointList* node, Point* target)
 {
     Point* closest = 0;
     float closestDistance = real_7f7fffff;
@@ -704,6 +704,7 @@ Point* TESRegionPointList_GetNearestPoint(TESRegionPointList* node, Point* targe
 
 // @f4 0x140298890
 namespace ns_TESRegionPointList_CalcDistanceToPoint {
+class TESRegionPoint;
 extern float real_7f7fffff;
 extern float real_40000000;
 

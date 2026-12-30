@@ -13575,7 +13575,7 @@ struct hknpCollisionQueryCollector
 };
 
 
-void hknpFlippedShapeCastQueryCollector_getHits(hknpFlippedShapeCastQueryCollector* apArg1)
+void hknpFlippedShapeCastQueryCollector_getHits(const hknpFlippedShapeCastQueryCollector* apArg1)
 {
     apArg1->m_childCollector->getHits();
 }
@@ -13604,6 +13604,7 @@ hkMonitorStream* hkMonitorStream::getInstancePtr()
 
 // @f4 0x1402542c0
 namespace ns_hknpLodShape_getLodSubShape {
+class hknpShape;
 struct hknpLodShape
 {
     uint8_t unk00[0xa8];
@@ -13650,7 +13651,7 @@ struct hknpCollisionQueryCollector
 };
 
 
-void hknpFlippedShapeCastQueryCollector_getNumHits(hknpFlippedShapeCastQueryCollector* apArg1)
+void hknpFlippedShapeCastQueryCollector_getNumHits(const hknpFlippedShapeCastQueryCollector* apArg1)
 {
     apArg1->m_childCollector->getNumHits();
 }
@@ -13798,7 +13799,7 @@ struct hknpCollisionQueryCollector
 };
 
 
-void hknpFlippedShapeCastQueryCollector_hasHit(hknpFlippedShapeCastQueryCollector* apArg1)
+void hknpFlippedShapeCastQueryCollector_hasHit(const hknpFlippedShapeCastQueryCollector* apArg1)
 {
     apArg1->m_childCollector->hasHit();
 }

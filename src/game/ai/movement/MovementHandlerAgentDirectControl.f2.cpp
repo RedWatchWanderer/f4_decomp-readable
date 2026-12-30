@@ -26,7 +26,7 @@ extern const float real_3c23d70a;
 class MovementHandlerAgentDirectControl
 {
 public:
-    void MovementHandlerAgentDirectControl_RampToRotationSpeed(const NiPoint3* value, float amount);
+    void MovementHandlerAgentDirectControl_RampToRotationSpeed(const NiPoint3& value, float amount);
     void MovementHandlerAgentDirectControl_SetRotationSpeed(const NiPoint3* value) throw();
 
     char pad00[0x44];
@@ -37,18 +37,18 @@ public:
     NiPoint3 stored;      // 0x68
 };
 
-void MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl_RampToRotationSpeed(const NiPoint3* value, float newAmount)
+void MovementHandlerAgentDirectControl::MovementHandlerAgentDirectControl_RampToRotationSpeed(const NiPoint3& value, float newAmount)
 {
     BSAutoWriteLock guard(&lock);
     if (newAmount < real_3c23d70a)
     {
-        MovementHandlerAgentDirectControl_SetRotationSpeed(value);
+        MovementHandlerAgentDirectControl_SetRotationSpeed(&value);
     }
     else
     {
-        stored.x = value->x;
-        stored.y = value->y;
-        stored.z = value->z;
+        stored.x = value.x;
+        stored.y = value.y;
+        stored.z = value.z;
         State_fMovementRotationSpeedMultTimeLeft = newAmount;
     }
 }

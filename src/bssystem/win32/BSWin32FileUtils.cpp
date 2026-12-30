@@ -8,7 +8,7 @@
 #include <stdlib.h>
 
 // @f4 0x141b67c00
-uint32_t BSTranslateFileError_ulong(uint32_t value)
+uint32_t BSTranslateFileError_ulong(unsigned long value)
 {
     switch (value)
     {

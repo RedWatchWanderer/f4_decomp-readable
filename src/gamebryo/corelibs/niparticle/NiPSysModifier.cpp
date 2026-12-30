@@ -107,17 +107,17 @@ void NiObject_LoadBinary(NiPSysModifier* self, NiStream* stream);
 void NiStream_LoadFixedString(NiStream* stream, BSFixedString* str);
 void NiStream_LoadCStringAsFixedString(NiStream* stream, BSFixedString* str);
 
-void NiPSysModifier_LoadBinary(NiPSysModifier* self, NiStream* stream)
+void NiPSysModifier_LoadBinary(NiPSysModifier* self, NiStream& stream)
 {
-	NiObject_LoadBinary(self, stream);
-	if (stream->fileVersion < 0x14010001)
-		NiStream_LoadCStringAsFixedString(stream, &self->name);
+	NiObject_LoadBinary(self, &stream);
+	if (stream.fileVersion < 0x14010001)
+		NiStream_LoadCStringAsFixedString(&stream, &self->name);
 	else
-		NiStream_LoadFixedString(stream, &self->name);
-	StreamRead(stream, &self->order, 4);
-	NiStream_ReadLinkID(stream);
+		NiStream_LoadFixedString(&stream, &self->name);
+	StreamRead(&stream, &self->order, 4);
+	NiStream_ReadLinkID(&stream);
 	char value;
-	StreamRead(stream, &value, 1);
+	StreamRead(&stream, &value, 1);
 	self->active = value != 0;
 }
 }   // namespace ns_NiPSysModifier_LoadBinary
@@ -302,17 +302,17 @@ struct NiPSysModifier
 void NiObject_SaveBinary(NiPSysModifier* record, NiStream* writer);
 void NiStream_SaveFixedString(NiStream* writer, BSFixedString* name);
 
-void NiPSysModifier_SaveBinary(NiPSysModifier* record, NiStream* writer)
+void NiPSysModifier_SaveBinary(NiPSysModifier* record, NiStream& writer)
 {
-    NiObject_SaveBinary(record, writer);
-    NiStream_SaveFixedString(writer, &record->m_kName);
+    NiObject_SaveBinary(record, &writer);
+    NiStream_SaveFixedString(&writer, &record->m_kName);
 
-    BinaryOutput* output = writer->Output();
+    BinaryOutput* output = writer.Output();
     output->bytesWritten += output->Write(&record->m_uiOrder, sizeof(record->m_uiOrder));
-    writer->Link(record->m_pkTarget);
+    writer.Link(record->m_pkTarget);
 
     const bool enabled = record->m_bActive;
-    output = writer->Output();
+    output = writer.Output();
     output->bytesWritten += output->Write(&enabled, sizeof(enabled));
 }
 }   // namespace ns_NiPSysModifier_SaveBinary

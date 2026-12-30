@@ -92,12 +92,12 @@ struct NiPSysBoxEmitter
 
 void NiPSysVolumeEmitter_LoadBinary(NiPSysBoxEmitter* self, NiStream* stream);
 
-void NiPSysBoxEmitter_LoadBinary(NiPSysBoxEmitter* self, NiStream* stream)
+void NiPSysBoxEmitter_LoadBinary(NiPSysBoxEmitter* self, NiStream& stream)
 {
-	NiPSysVolumeEmitter_LoadBinary(self, stream);
-	StreamRead(stream, &self->width, 4);
-	StreamRead(stream, &self->height, 4);
-	StreamRead(stream, &self->depth, 4);
+	NiPSysVolumeEmitter_LoadBinary(self, &stream);
+	StreamRead(&stream, &self->width, 4);
+	StreamRead(&stream, &self->height, 4);
+	StreamRead(&stream, &self->depth, 4);
 }
 }   // namespace ns_NiPSysBoxEmitter_LoadBinary
 

@@ -1554,6 +1554,7 @@ const NiRTTI* bhkNPCollisionObjectBase_GetRTTI(const bhkNPCollisionObjectBase*)
 
 // @f4 0x141d83170
 namespace ns_bhkNPCollisionObjectUnlinked_GetRTTI {
+class NiRTTI;
 extern char bhkNPCollisionObjectUnlinked_ms_RTTI;
 
 class BGSProcedureRangeExecState

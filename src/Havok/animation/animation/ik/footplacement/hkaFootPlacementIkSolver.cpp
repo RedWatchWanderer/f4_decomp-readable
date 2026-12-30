@@ -607,6 +607,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141720310
 namespace ns_hkaFootPlacementIkSolver_castRay {
+class hkaFootPlacementIkSolver;
 // The out-parameter block handed to the virtual method.  src: reasoned name
 struct Local
 {
@@ -634,7 +635,7 @@ struct Input
 };
 
 // Forwards the arguments to one of two interface methods.  src: reasoned name
-bool hkaFootPlacementIkSolver_castRay(void* context, Input* object, uint64_t fromWS, uint64_t toWS,
+bool hkaFootPlacementIkSolver_castRay(const hkaFootPlacementIkSolver* context, Input* object, uint64_t fromWS, uint64_t toWS,
                    uint64_t hitFractionOut, uint64_t normalWSOut)
 {
     Local local;

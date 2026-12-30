@@ -86,10 +86,10 @@ struct BSBNetAccountManager
     uint8_t unknown00c[4];
     void* pointer;
     void (*release)(void*);
-    void Initialize(uint32_t value);
+    void Initialize(int value);
 };
 
-void BSBNetAccountManager::Initialize(uint32_t value)
+void BSBNetAccountManager::Initialize(int value)
 {
     uint32_t* valueField = &this->value;
     *valueField = value;

@@ -198,7 +198,7 @@ struct hkpLimitedHingeConstraintData
 {
     uint8_t pad0[0xd0];
     void* m_atoms_m_angMotor_m_motor; // +0xd0
-    void setMotor(void* apArg2);
+    void setMotor(hkpConstraintMotor* apArg2);
 };
 
 static inline void HkAddReference(void* p)
@@ -235,7 +235,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkpLimitedHingeConstraintData::setMotor(void* apArg2)
+void hkpLimitedHingeConstraintData::setMotor(hkpConstraintMotor* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -471,7 +471,7 @@ struct hkpLimitedHingeConstraintData
 };
 
 
-float hkpLimitedHingeConstraintData_getBreachImpulse(hkpLimitedHingeConstraintData* apArg1)
+float hkpLimitedHingeConstraintData_getBreachImpulse(const hkpLimitedHingeConstraintData* apArg1)
 {
     return apArg1->m_atoms_m_ballSocket_m_breachImpulse;
 }
@@ -501,7 +501,7 @@ struct hkpLimitedHingeConstraintData
     uint8_t m_atoms_m_ballSocket_m_bodiesToNotify;
 };
 
-uint32_t hkpLimitedHingeConstraintData_getNotifiedBodyIndex(hkpLimitedHingeConstraintData* object)
+uint32_t hkpLimitedHingeConstraintData_getNotifiedBodyIndex(const hkpLimitedHingeConstraintData* object)
 {
     return object->m_atoms_m_ballSocket_m_bodiesToNotify >> 1;
 }
@@ -613,6 +613,7 @@ hkResult hkpLimitedHingeConstraintData::setInertiaStabilizationFactor(float iner
 
 // @f4 0x14192af30
 namespace ns_hkpLimitedHingeConstraintData_getRuntimeInfo {
+class hkpLimitedHingeConstraintData;
 struct RuntimeInfo;
 
 struct RuntimeInfo
@@ -622,7 +623,7 @@ struct RuntimeInfo
 };
 
 
-void hkpLimitedHingeConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpLimitedHingeConstraintData_getRuntimeInfo(const hkpLimitedHingeConstraintData* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
     apArg3->m_numSolverResults = 0xa;
     apArg3->m_sizeOfExternalRuntime = 0x60;

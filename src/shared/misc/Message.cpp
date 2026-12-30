@@ -7,12 +7,13 @@
 #include <stdint.h>
 #include "MemoryManager.h"
 
+class Message;
 // @f4 0x1401e10a0
 // Returns the object itself.
-void* Message_GetMessageA(void* self) { return self; }
+void* Message_GetMessageA(Message* self) { return self; }
 
 // @f4 0x1401e10b0
-void* Message_GetMessage2(void* rcx)
+void* Message_GetMessage2(Message* rcx)
 {
     return (void*)((uintptr_t)rcx + 0x200);
 }

@@ -1662,7 +1662,7 @@ extern "C" void AddUnique_BSPointerHandle_TESObjectREFR(void* a, void* b);
 extern "C" void* Workshop_UpdatePositionAndMakeStaticItemsA;
 extern "C" void* Workshop_UpdatePositionItemsA;
 
-extern "C" void Workshop_QueueUpdateItemPosition(void* self, uint8_t flag)
+extern "C" void Workshop_QueueUpdateItemPosition(void* self, bool flag)
 {
     char out;
     if (flag) {
@@ -1956,16 +1956,16 @@ bool Workshop_ItemHasScrapComponents(TESObjectREFR* object);
 bool TESContainer_ContainerCanHoldForm(TESBoundObject* data);
 void Workshop_AddMovingStackedItem(TESObjectREFR* object, void* arg, float value);
 
-void Workshop_PrepareToMoveStackedItem(TESObjectREFR* object, void* arg, float value)
+void Workshop_PrepareToMoveStackedItem(TESObjectREFR& object, void* arg, float value)
 {
     Workshop_StackLocationsValid = 1;
 
-    TESObjectREFR* found = object->cFormType == 0x41 ? object : 0;
+    TESObjectREFR* found = object.cFormType == 0x41 ? &object : 0;
     TESBoundObject* data;
     if (found != 0)
-        data = TESObjectREFR_GetOriginalObjectReference(object);
+        data = TESObjectREFR_GetOriginalObjectReference(&object);
     else
-        data = object->data_pObjectReference;
+        data = object.data_pObjectReference;
     uint32_t index = data->iFormID;
 
     uint32_t local;
@@ -1989,18 +1989,18 @@ void Workshop_PrepareToMoveStackedItem(TESObjectREFR* object, void* arg, float v
         }
     }
 
-    if (Workshop_ItemHasScrapComponents(object))
+    if (Workshop_ItemHasScrapComponents(&object))
         goto foundPath;
 
-    bool isNull = ((void* (*)(TESObjectREFR*))object->vtable[0x5a8 / 8])(object) == 0;
-    if (TESContainer_ContainerCanHoldForm(object->data_pObjectReference) && isNull)
+    bool isNull = ((void* (*)(TESObjectREFR*))object.vtable[0x5a8 / 8])(&object) == 0;
+    if (TESContainer_ContainerCanHoldForm(object.data_pObjectReference) && isNull)
         goto foundPath;
 
-    ((void (*)(TESObjectREFR*))object->vtable[0x580 / 8])(object);
+    ((void (*)(TESObjectREFR*))object.vtable[0x580 / 8])(&object);
     return;
 
 foundPath:
-    Workshop_AddMovingStackedItem(object, arg, value);
+    Workshop_AddMovingStackedItem(&object, arg, value);
 }
 }   // namespace ns_Workshop_PrepareToMoveStackedItem
 
@@ -2429,15 +2429,15 @@ bool ResolveHandle(const uint32_t* handle, SmartPtr& out);
 const uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* ref, uint32_t* handle);
 
 // Workshop_GetWorkshopContainer: points out at the reference's linked reference, or at its own handle for one form type.
-void Workshop_GetWorkshopContainer(TESObjectREFR* self, SmartPtr& out)
+void Workshop_GetWorkshopContainer(TESObjectREFR& self, SmartPtr& out)
 {
-    if (self->baseForm->cFormType == 0x1f) {
+    if (self.baseForm->cFormType == 0x1f) {
         uint32_t handle;
-        const uint32_t* h = TESObjectREFR_GetHandle(self, &handle);
+        const uint32_t* h = TESObjectREFR_GetHandle(&self, &handle);
         ResolveHandle(h, out);
         return;
     }
-    TESObjectREFR* linked = self->GetLinkedRef(Workshop_WorkshopContainerLinkKeyword_pForm);
+    TESObjectREFR* linked = self.GetLinkedRef(Workshop_WorkshopContainerLinkKeyword_pForm);
     TESObjectREFR* old = out.ptr;
     if (old != linked) {
         if (linked) _InterlockedIncrement((long*)&linked->refPart.refCount);

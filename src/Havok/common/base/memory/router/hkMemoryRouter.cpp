@@ -12,11 +12,12 @@
 
 // @f4 0x1414ae8c0
 namespace ns_hkMemoryRouter_replaceInstance {
+class hkMemoryRouter;
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long, void*);
 
-int hkMemoryRouter_replaceInstance(void* object)
+int hkMemoryRouter_replaceInstance(hkMemoryRouter* object)
 {
     return TlsSetValue(hkMemoryRouter_s_memoryRouter, object);
 }
@@ -195,7 +196,7 @@ struct BlockHeader
     int32_t offset;     // 0x0C
 };
 
-void hkMemoryRouter_alignedFree(hkMemoryAllocator* allocator, char* block)
+void hkMemoryRouter_alignedFree(hkMemoryAllocator& allocator, char* block)
 {
     if (block)
     {
@@ -203,7 +204,7 @@ void hkMemoryRouter_alignedFree(hkMemoryAllocator* allocator, char* block)
         uint32_t size = header->size;
         int32_t offset = header->offset;
         header->reserved = 0;
-        allocator->Free(block - offset, size + sizeof(BlockHeader));
+        allocator.Free(block - offset, size + sizeof(BlockHeader));
     }
 }
 }   // namespace ns_hkMemoryRouter_alignedFree
@@ -234,10 +235,10 @@ struct Result0
 	Member10_Result0 k10;
 };
 
-void* hkMemoryRouter_easyAlloc(hkMemoryAllocator* apThis, unsigned int auiArg1)
+void* hkMemoryRouter_easyAlloc(hkMemoryAllocator& apThis, int auiArg1)
 {
-	Result0* r0 = apThis->blockAlloc((unsigned int)auiArg1 + 0x10);
-	r0->p0 = apThis;
+	Result0* r0 = apThis.blockAlloc((unsigned int)auiArg1 + 0x10);
+	r0->p0 = &apThis;
 	r0->u8 = (unsigned int)auiArg1;
 	return &r0->k10;
 }

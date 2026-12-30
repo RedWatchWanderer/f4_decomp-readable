@@ -274,13 +274,13 @@ void GameMenuBase_TransferCachedShaderFXQuadsForRenderer(WorkshopMenu* menu, con
 
 // src: RTTI (slot 17 of WorkshopMenu's vtable); the function's name is not known. Handles events from the menu's own
 // source; for workshop events, fills the current target from the lists at +0x178 and +0x190 under the lock at +0x1A8.
-void WorkshopMenu_TransferCachedShaderFXQuadsForRenderer(WorkshopMenu* menu, const BSFixedString* event)
+void WorkshopMenu_TransferCachedShaderFXQuadsForRenderer(WorkshopMenu* menu, const BSFixedString& event)
 {
-    if (event->source == menu->source) {
-        GameMenuBase_TransferCachedShaderFXQuadsForRenderer(menu, event);
+    if (event.source == menu->source) {
+        GameMenuBase_TransferCachedShaderFXQuadsForRenderer(menu, &event);
         return;
     }
-    if (event->source == strWorkshopMenu3D) {
+    if (event.source == strWorkshopMenu3D) {
         WorkshopEventTarget* target = Interface3D_Renderer_GetByName(&strWorkshopMenu3D);
         if (target) {
             WorkshopAutoLock locker(menu->lock);
@@ -631,6 +631,8 @@ void WorkshopMenu_OnMenuStackChanged(void* object)
 
 // @f4 0x140bf5480
 namespace ns_WorkshopMenu_PlaceAndAttachItem {
+class NiAVObject;
+class TESBoundObject;
 struct NiNode
 {
     virtual void slot00();
@@ -706,10 +708,10 @@ struct WorkshopMenu
     WorkshopMenuGeometry* spDisplayGeometry;       // 0x380
 
     void WorkshopMenu_SetPositionRotationAndStoredItemCount(void* a, void* b, void* c, uint32_t d, float e);
-    void WorkshopMenu_PlaceAndAttachItem(void* a, void* b, void* c, uint32_t d, float e);
+    void WorkshopMenu_PlaceAndAttachItem(TESBoundObject* a, NiAVObject* b, void* c, uint32_t d, float e);
 };
 
-void WorkshopMenu::WorkshopMenu_PlaceAndAttachItem(void* a, void* b, void* c, uint32_t d, float e)
+void WorkshopMenu::WorkshopMenu_PlaceAndAttachItem(TESBoundObject* a, NiAVObject* b, void* c, uint32_t d, float e)
 {
     WorkshopMenu_SetPositionRotationAndStoredItemCount(a, b, c, d, e);
     spDisplayGeometry->target->Notify(b, true);
@@ -822,9 +824,10 @@ TESObjectREFR* WorkshopMenu::GetWorkshopPickRef(void*)
 
 // @f4 0x140bf5ec0
 namespace ns_WorkshopMenu_CanBuildCurrentItem {
+class WorkshopMenu;
 extern "C" bool Workshop_GetAvailableCount(uint32_t* puiOut, uint32_t uiId, uint32_t uiValue);
 
-bool WorkshopMenu_CanBuildCurrentItem(void* pUnused, uint16_t uiId, uint32_t uiValue)
+bool WorkshopMenu_CanBuildCurrentItem(WorkshopMenu* pUnused, uint16_t uiId, uint32_t uiValue)
 {
     uint32_t uiOut;
     bool bFound = Workshop_GetAvailableCount(&uiOut, uiId, uiValue);
@@ -1317,6 +1320,7 @@ bool nsWorkshopMenu_ItemCanBeRepaired(TESObjectREFR* object)
 
 // @f4 0x140bf7cd0
 namespace ns_nsWorkshopMenu_Fade3D {
+class NiAVObject;
 class Object;
 
 struct AlphaProperty {
@@ -1349,7 +1353,7 @@ void* MemoryManager_Allocate(void* allocator, uint32_t size, uint32_t flags, uin
 void NiObjectNET_ctor(void* object);
 int BSVisit_TraverseScenegraphGeometries_lambda_aedd03bc(Object*, void*);
 
-void nsWorkshopMenu_Fade3D(void* target, float alpha)
+void nsWorkshopMenu_Fade3D(NiAVObject* target, float alpha)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1538,8 +1542,8 @@ struct Array {
     uint32_t m_o18;
 };
 
-void nsWorkshopMenu_CollectPerksFromRecipe(BGSConstructibleObject* pThis, Array* pArray) {
-    TESConditionItem* node = pThis->Conditions;
+void nsWorkshopMenu_CollectPerksFromRecipe(const BGSConstructibleObject& pThis, Array* pArray) {
+    TESConditionItem* node = pThis.Conditions;
     while (node) {
         if (static_cast<uint32_t>(node->Data_FunctionData_iFunction) + 0x1000u == 0x11C0u) {
             void* val = node->m_o20;
@@ -6220,28 +6224,28 @@ struct BaseLoadedInventoryModel {
     uint32_t VerticalBoundOffset;
 };
 
-extern "C" BaseLoadedInventoryModel* BaseLoadedInventoryModel_ctor_WorkshopMenu(BaseLoadedInventoryModel* self, BaseLoadedInventoryModel* src)
+extern "C" BaseLoadedInventoryModel* BaseLoadedInventoryModel_ctor_WorkshopMenu(BaseLoadedInventoryModel* self, const BaseLoadedInventoryModel& src)
 {
-    self->spItemBase = src->spItemBase;
-    void* rsi = src->spItemBase;
+    self->spItemBase = src.spItemBase;
+    void* rsi = src.spItemBase;
     if (rsi != nullptr && TESForm_IsCreated(rsi) && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rsi) + 0x1a) == 0x30) {
         BGSCreatedObjectManager_IncrementRef(BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager, rsi);
     }
-    self->pModelObj = src->pModelObj;
-    self->spModel = src->spModel;
-    void* rax = src->spModel;
+    self->pModelObj = src.pModelObj;
+    self->spModel = src.spModel;
+    void* rax = src.spModel;
     if (rax != nullptr) {
         RefCounted* rc = reinterpret_cast<RefCounted*>(rax);
         _InterlockedIncrement(&rc->refCount);
     }
     self->spModel = rax;
-    self->PanMinima = src->PanMinima;
-    self->PanMaxima = src->PanMaxima;
-    self->fInitialDistance = src->fInitialDistance;
-    self->fBoundRadius = src->fBoundRadius;
-    self->HorizontalBound = src->HorizontalBound;
-    self->VerticalBound = src->VerticalBound;
-    self->VerticalBoundOffset = src->VerticalBoundOffset;
+    self->PanMinima = src.PanMinima;
+    self->PanMaxima = src.PanMaxima;
+    self->fInitialDistance = src.fInitialDistance;
+    self->fBoundRadius = src.fBoundRadius;
+    self->HorizontalBound = src.HorizontalBound;
+    self->VerticalBound = src.VerticalBound;
+    self->VerticalBoundOffset = src.VerticalBoundOffset;
     return self;
 }
 }   // namespace ns_BaseLoadedInventoryModel_ctor_WorkshopMenu
@@ -6317,6 +6321,9 @@ char* HappinessBarData_ctor(char* self, char* arWorkshop)
 
 // @f4 0x140bfe820
 namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor {
+class TESBoundObject;
+class TESForm;
+class TESObjectREFR;
 struct NewInventoryMenuItemLoadTask;
 
 struct NewInventoryMenuItemLoadTask
@@ -6349,7 +6356,7 @@ extern unsigned char nsInventory3DManager_NewInventoryMenuItemLoadTask_vftable_B
 void BSTArrayBase_ctor(void*);
 void BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(void*, int, int, unsigned char);
 
-void* nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor(NewInventoryMenuItemLoadTask* apThis, void* apFormToLoad, void* apBound, void* apTempRef, int auiUniqueIndex, float afAlpha, int aCount)
+void* nsInventory3DManager_NewInventoryMenuItemLoadTask_ctor(NewInventoryMenuItemLoadTask* apThis, TESForm* apFormToLoad, TESBoundObject* apBound, TESObjectREFR* apTempRef, unsigned int auiUniqueIndex, float afAlpha, unsigned int aCount)
 {
     BSQueuedResourceCollectionBase_ctor_IO_TASK_PRIORITY(apThis, 0 + 3, 0, 1);
     apThis->m0 = BSQueuedResourceCollection_vftable_BSModelDB_1_QueuedFile;

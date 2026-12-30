@@ -142,7 +142,7 @@ struct hkObjectResource
 
 void hkClass_getName(void*);
 
-void hkObjectResource_getContentsTypeName(hkObjectResource* apArg1)
+void hkObjectResource_getContentsTypeName(const hkObjectResource* apArg1)
 {
     hkClass_getName(apArg1->m_topLevelObject_m_class);
 }

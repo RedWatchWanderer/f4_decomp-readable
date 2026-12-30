@@ -21,7 +21,7 @@ struct __declspec(align(16)) CallFrame
     int nvapiModuleId;
 };
 
-int NvAPI_DISP_GetCurrentVRRSettings(int displayId, void* pVRRSettings)
+int NvAPI_DISP_GetCurrentVRRSettings(unsigned long displayId, void* pVRRSettings)
 {
     CallFrame frame;
     frame.nvapiModuleId = 0;

@@ -2093,7 +2093,7 @@ struct Type5_100
 unsigned char NiCollisionUtils_BoundingVolumeFindIntersect(void*, Arg1*, Arg2*, void*, void*, unsigned char, void*, void*);
 unsigned int NiCollisionData_FindCollisionProcessing(Type5_100*, Arg4*, unsigned int, unsigned int);
 
-unsigned int NiCollisionTraversals_Find_NIBOUNDvsNIBOUND(void*, Arg1* apArg1, Arg2* apArg2, unsigned char auiArg3, Arg4* apArg4, Arg5* apArg5)
+unsigned int NiCollisionTraversals_Find_NIBOUNDvsNIBOUND(void*, Arg1* apArg1, Arg2* apArg2, bool auiArg3, Arg4* apArg4, Arg5* apArg5)
 {
 	Type5_100* p1002 = apArg1->p100;
 	Type4_100* p1003 = apArg2->p100;
@@ -2521,7 +2521,7 @@ struct Type5_100
 unsigned char NiCollisionUtils_BoundingVolumeFindIntersect(void*, Arg1*, Arg2*, void*, void*, unsigned char, void*, void*);
 unsigned int NiCollisionData_FindCollisionProcessing(Type5_100*, Arg4*, unsigned int, unsigned int);
 
-unsigned int NiCollisionTraversals_Find_ABVvsABV(void*, Arg1* apArg1, Arg2* apArg2, unsigned char auiArg3, Arg4* apArg4, Arg5* apArg5)
+unsigned int NiCollisionTraversals_Find_ABVvsABV(void*, Arg1* apArg1, Arg2* apArg2, bool auiArg3, Arg4* apArg4, Arg5* apArg5)
 {
 	Type5_100* p1002 = apArg1->p100;
 	Type4_100* p1003 = apArg2->p100;

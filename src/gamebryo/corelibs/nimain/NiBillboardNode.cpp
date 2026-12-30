@@ -463,13 +463,13 @@ struct NiCullingProcess
 void NiBillboardNode_RotateToCamera(unsigned __int64, unsigned __int64);
 void NiNode_OnVisible(unsigned __int64, NiCullingProcess*);
 
-void NiBillboardNode_OnVisible(unsigned __int64 auiArg0, NiCullingProcess* apArg1)
+void NiBillboardNode_OnVisible(unsigned __int64 auiArg0, NiCullingProcess& apArg1)
 {
-	if (apArg1->m_bCameraRelatedUpdates)
+	if (apArg1.m_bCameraRelatedUpdates)
 	{
-	NiBillboardNode_RotateToCamera(auiArg0, apArg1->m_pkCamera);
+	NiBillboardNode_RotateToCamera(auiArg0, apArg1.m_pkCamera);
 	}
-	NiNode_OnVisible(auiArg0, apArg1);
+	NiNode_OnVisible(auiArg0, &apArg1);
 }
 }   // namespace ns_NiBillboardNode_OnVisible
 

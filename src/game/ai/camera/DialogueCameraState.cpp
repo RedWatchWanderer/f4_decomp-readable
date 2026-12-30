@@ -446,6 +446,7 @@ void DialogueCameraState::End()
 
 // @f4 0x14083a700
 namespace ns_DialogueCameraState_ShouldHandleEvent {
+class DialogueCameraState;
 struct InputEvent;
 struct Object2;
 struct Object3;
@@ -505,7 +506,7 @@ void* atexit_atonexit(void (*)());
 void atexit_UserEvents_QBack_BackStr();
 void atexit_UserEvents_QForward_ForwardStr();
 
-bool DialogueCameraState_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
+bool DialogueCameraState_ShouldHandleEvent(DialogueCameraState* apArg1, InputEvent* apArg2)
 {
     if ((UserEvents_QForward_local_static_guard & 1) == 0)
     {
@@ -1160,6 +1161,7 @@ void DialogueCameraState_ForceBackToLastSpeaker(Target* self, uint32_t key) thro
 
 // @f4 0x14083b3f0
 namespace ns_DialogueCameraState_SaveGame {
+class DialogueCameraState;
 // Forward declarations (not in shared headers yet, flagged Q5)
 struct BGSSaveGameBuffer;
 struct ThirdPersonState;
@@ -1180,7 +1182,7 @@ struct BGSSaveGameBuffer {
 };
 
 // DialogueCameraState::SaveGame  // src: PDB 1.10.155
-void __fastcall DialogueCameraState_SaveGame(void *pDialogueCameraState, BGSSaveGameBuffer *pBuffer)
+void __fastcall DialogueCameraState_SaveGame(DialogueCameraState* pDialogueCameraState, BGSSaveGameBuffer *pBuffer)
 {
     ThirdPersonState_SaveGame((ThirdPersonState *)pDialogueCameraState, pBuffer);
 

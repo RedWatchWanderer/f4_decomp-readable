@@ -73,6 +73,7 @@ bool hknpDisableCollisionFilter_isCollisionEnabled_bool()
 
 // @f4 0x141f92900
 namespace ns_hknpDisableCollisionFilter_getInstancePtr {
+class hknpDisableCollisionFilter;
 extern unsigned char hknpDisableCollisionFilter_g_instance[];
 
 void* hknpDisableCollisionFilter_getInstancePtr()

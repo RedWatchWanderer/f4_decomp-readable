@@ -289,7 +289,7 @@ struct BSShaderMaterial
 };
 
 // src: reasoned name — rebuilds the property's material and sets it up.
-void BSEffectShaderProperty_LinkObject(BSEffectShaderProperty* self, NiStream* state)
+void BSEffectShaderProperty_LinkObject(BSEffectShaderProperty* self, NiStream& state)
 {
     BSShaderProperty_LinkObject(self);
 
@@ -308,7 +308,7 @@ void BSEffectShaderProperty_LinkObject(BSEffectShaderProperty* self, NiStream* s
     BSShaderMaterial* created = self->pMaterial;
     if (created != NULL)
     {
-        bool alternate = (state->m_uiFlags & 1) != 0;
+        bool alternate = (state.m_uiFlags & 1) != 0;
         BSEffectShaderMaterial_LoadTextures(created, (BSFixedString_QLength(&self->m_kName) == 0) & alternate);
     }
 }
@@ -394,30 +394,30 @@ static inline void WriteFloat(NiBinaryStream* writer, float value)
     WriteRaw(writer, &value, 4);
 }
 
-void BSEffectShaderProperty_SaveBinary(BSEffectShaderProperty* self, NiStream* stream)
+void BSEffectShaderProperty_SaveBinary(BSEffectShaderProperty* self, NiStream& stream)
 {
-    BSShaderProperty_SaveBinary(self, stream);
+    BSShaderProperty_SaveBinary(self, &stream);
 
     EffectData* data = self->pMaterial;
-    SaveString(&data->unk88, stream);
+    SaveString(&data->unk88, &stream);
 
     EffectData* packedData = self->pMaterial;
     uint32_t color = ((packedData->unkB5 | uint32_t(packedData->unkB6) << 8) << 8) | packedData->unkB4;
-    WriteRaw(stream->m_pkOstr, &color, 4);
+    WriteRaw(stream.m_pkOstr, &color, 4);
 
-    WriteRaw(stream->m_pkOstr, &self->pMaterial->unk38, 0x10);
+    WriteRaw(stream.m_pkOstr, &self->pMaterial->unk38, 0x10);
 
-    NiColorA_SaveBinary(&self->pMaterial->unk48, stream);
+    NiColorA_SaveBinary(&self->pMaterial->unk48, &stream);
 
-    WriteFloat(stream->m_pkOstr, self->pMaterial->unk84);
-    WriteFloat(stream->m_pkOstr, self->pMaterial->unk80);
+    WriteFloat(stream.m_pkOstr, self->pMaterial->unk84);
+    WriteFloat(stream.m_pkOstr, self->pMaterial->unk80);
 
-    SaveString(&self->pMaterial->unk90, stream);
-    SaveString(&self->pMaterial->unk98, stream);
-    SaveString(&self->pMaterial->unkA8, stream);
-    SaveString(&self->pMaterial->unkA0, stream);
+    SaveString(&self->pMaterial->unk90, &stream);
+    SaveString(&self->pMaterial->unk98, &stream);
+    SaveString(&self->pMaterial->unkA8, &stream);
+    SaveString(&self->pMaterial->unkA0, &stream);
 
-    WriteRaw(stream->m_pkOstr, &self->pMaterial->unkB0, 4);
+    WriteRaw(stream.m_pkOstr, &self->pMaterial->unkB0, 4);
 }
 }   // namespace ns_BSEffectShaderProperty_SaveBinary
 
@@ -893,7 +893,7 @@ struct NiAlphaProperty {
   unsigned short m_uFlags;
 };
 
-unsigned BSEffectShaderProperty_DetermineTechniqueID(BSEffectShaderProperty *property,
+unsigned BSEffectShaderProperty_DetermineTechniqueID(const BSEffectShaderProperty* property,
                        BSGeometry *geometry, NiAlphaProperty *alpha) {
   bool vertexColors = property->has(37);
   bool environment = property->has(7);
@@ -1377,6 +1377,7 @@ void* BSEffectShaderProperty::BSEffectShaderProperty_scalar_deleting_dtor(unsign
 
 // @f4 0x1427cbfe0
 namespace ns_BSEffectShaderProperty_GetBaseTexture {
+class NiTexture;
 struct Inner
 {
     uint8_t unk00[0x58];
@@ -1456,10 +1457,10 @@ class ShadowSceneNode;
 struct BSShaderAccumulator {
     char m_pad_0x0[0x558];
     ShadowSceneNode* pActiveShadowSceneNode;
-    void* GetShadowSceneNode();
+    ShadowSceneNode* GetShadowSceneNode();
 };
 
-void* BSShaderAccumulator::GetShadowSceneNode() { return pActiveShadowSceneNode; }
+ShadowSceneNode* BSShaderAccumulator::GetShadowSceneNode() { return pActiveShadowSceneNode; }
 }   // namespace ns_BSShaderAccumulator_GetShadowSceneNode
 
 // @f4 0x1427cc050
@@ -1537,6 +1538,7 @@ float BSEffectShaderProperty::QBaseColorScale() { return *(float*)(pMaterial + 0
 
 // @f4 0x1427cc0b0
 namespace ns_BSEffectShaderProperty_QBaseTexture {
+class NiTexture;
 struct Inner
 {
     uint8_t unk00[0x58];
@@ -1560,6 +1562,7 @@ void* BSEffectShaderProperty::BSEffectShaderProperty_QBaseTexture() const
 
 // @f4 0x1427cc0c0
 namespace ns_BSEffectShaderProperty_QEnvMap {
+class NiTexture;
 struct Inner
 {
     uint8_t unk00[0x68];
@@ -1583,6 +1586,7 @@ void* BSEffectShaderProperty::BSEffectShaderProperty_QEnvMap() const
 
 // @f4 0x1427cc0d0
 namespace ns_BSEffectShaderProperty_QEnvMapMask {
+class NiTexture;
 struct Inner
 {
     uint8_t unk00[0x70];
@@ -1606,6 +1610,7 @@ void* BSEffectShaderProperty::BSEffectShaderProperty_QEnvMapMask() const
 
 // @f4 0x1427cc0e0
 namespace ns_BSEffectShaderProperty_QGrayscaleTexture {
+class NiTexture;
 struct Inner
 {
     uint8_t unk00[0x60];
@@ -1670,6 +1675,7 @@ float BSEffectShaderProperty::BSEffectShaderProperty_QMaterialAlpha() const
 
 // @f4 0x1427cc110
 namespace ns_BSEffectShaderProperty_QNormalMap {
+class NiTexture;
 struct Inner
 {
     uint8_t unk00[0x78];

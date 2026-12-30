@@ -22910,6 +22910,7 @@ hkLocalArray_hkAabb* hkLocalArray_hkAabb::hkLocalArray_hkAabb_ctor(int capacity)
 
 // @f4 0x140235ba0
 namespace ns_Workshop_CheckBuildRadiusCollector_ctor {
+class TESObjectREFR;
 struct CheckBuildRadiusCollector;
 
 struct CheckBuildRadiusCollector

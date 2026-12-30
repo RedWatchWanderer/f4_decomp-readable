@@ -373,6 +373,7 @@ TESObjectREFR* PackageLocation::GetLocReference() const
 
 // @f4 0x140726790
 namespace ns_PackageLocation_GetLocCell {
+class TESObjectCELL;
 struct PackageLocation {
     char m_pad_0x0[0x8];
     unsigned char eLocType;
@@ -386,6 +387,7 @@ void* PackageLocation::GetLocCell() { return eLocType == 1 ? pObject : 0; }
 
 // @f4 0x1407267b0
 namespace ns_PackageLocation_GetLocObject {
+class TESForm;
 struct PackageLocation {
     char m_pad_0x0[0x8];
     unsigned char eLocType;
@@ -438,6 +440,7 @@ int PackageLocation::GetLocObjectType() { return eLocType == 5 ? eObjType : 0; }
 
 // @f4 0x140726830
 namespace ns_PackageLocation_GetLocLinkedRefKeyword {
+class BGSKeyword;
 struct PackageLocation {
     char m_pad_0x0[0x8];
     unsigned char eLocType;
@@ -549,7 +552,7 @@ namespace ns_PackageLocation_SetRefAlias {
 
 struct PackageLocation
 {
-    void PackageLocation_SetRefAlias(int value);
+    void PackageLocation_SetRefAlias(unsigned int value);
 
     void* unk00;
     uint8_t eLocType;
@@ -560,7 +563,7 @@ struct PackageLocation
 static_assert(offsetof(PackageLocation, eLocType) == 0x08, "");
 static_assert(offsetof(PackageLocation, eObjType) == 0x18, "");
 
-void PackageLocation::PackageLocation_SetRefAlias(int value)
+void PackageLocation::PackageLocation_SetRefAlias(unsigned int value)
 {
     eLocType = 8;
     eObjType = value;
@@ -603,13 +606,13 @@ struct PackageLocation {
     int uiRefCollectionIndex;
     int unk14;
     int eObjType;
-    void SetLocAlias(int v);
+    void SetLocAlias(unsigned int v);
 };
 
 static_assert(offsetof(PackageLocation, eLocType) == 0x08, "");
 static_assert(offsetof(PackageLocation, eObjType) == 0x18, "");
 
-void PackageLocation::SetLocAlias(int v) {
+void PackageLocation::SetLocAlias(unsigned int v) {
     eLocType = 9;
     eObjType = v;
 }
@@ -1751,6 +1754,7 @@ TESObjectREFR* PackageLocation::GetRunningPackageLocReference(Actor* apActor)
 
 // @f4 0x140728300
 namespace ns_PackageLocation_IsRefAtLocationTrigger {
+class TESObjectREFR;
 struct TESForm {
     uint8_t unk00[0x1a];
     uint8_t formType;
@@ -1767,12 +1771,12 @@ void* TESTrapListener_GetListener(Actor* actor);
 bool ActiveTriggers_IsRefInTrigger(uint32_t* first, uint32_t* second);
 
 struct PackageLocation {
-    bool PackageLocation_IsRefAtLocationTrigger(Arg* arg, void* other, bool* result);
+    bool PackageLocation_IsRefAtLocationTrigger(Arg* arg, TESObjectREFR* other, bool* result);
     Actor* PackageLocation_GetRunningPackageLocReference(Arg* arg);
 };
 
 // Evaluates the relation between the resolved actor and other.
-bool PackageLocation::PackageLocation_IsRefAtLocationTrigger(Arg* arg, void* other, bool* result) {
+bool PackageLocation::PackageLocation_IsRefAtLocationTrigger(Arg* arg, TESObjectREFR* other, bool* result) {
     *result = false;
     Actor* actor = PackageLocation_GetRunningPackageLocReference(arg);
     if (!actor) {

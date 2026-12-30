@@ -615,6 +615,7 @@ void hkTaskQueue::activateTask(GraphId graphId, hkTaskGraph::TaskId taskId, hkTa
 
 // @f4 0x141762410
 namespace ns_hkTaskQueue_finishTaskAndGetNext {
+class hkTaskQueue;
 struct hkHandle
 {
     unsigned char value;
@@ -622,7 +623,7 @@ struct hkHandle
 
 int hkTaskQueueEx_finishTaskAndGetNextImpl_0(void* pThis, void* nextTask, int waitingMode, hkHandle handle, const void* finishedTask);
 
-int hkTaskQueue_finishTaskAndGetNext(void* pThis, void* nextTask, int waitingMode, const void* finishedTask)
+int hkTaskQueue_finishTaskAndGetNext(hkTaskQueue* pThis, void* nextTask, int waitingMode, const void* finishedTask)
 {
     hkHandle handle;
     handle.value = 0xFF;

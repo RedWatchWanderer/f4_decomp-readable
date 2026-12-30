@@ -571,7 +571,7 @@ struct NiParticlesData {
     void* m_pkRotations;
 };
 
-extern "C" void NiParticlesData_ReplaceRotations(NiParticlesData* self, void* value)
+extern "C" void NiParticlesData_ReplaceRotations(NiParticlesData* self, NiQuaternion* value)
 {
     void* old = self->m_pkRotations;
     if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -656,10 +656,10 @@ struct NiParticlesData
     void* m_pkSubTextureOffsets;
     uint8_t unknown070[0x8];
     uint32_t m_uiSubTextureOffsetCount;
-    void ReplaceSubTextureOffsets(void* replacement, uint32_t count);
+    void ReplaceSubTextureOffsets(NiColorA* replacement, uint32_t count);
 };
 
-void NiParticlesData::ReplaceSubTextureOffsets(void* replacement, uint32_t count)
+void NiParticlesData::ReplaceSubTextureOffsets(NiColorA* replacement, uint32_t count)
 {
     NiFree(m_pkSubTextureOffsets);
     m_pkSubTextureOffsets = replacement;

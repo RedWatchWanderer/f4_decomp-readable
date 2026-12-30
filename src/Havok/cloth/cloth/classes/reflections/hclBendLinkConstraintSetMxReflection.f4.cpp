@@ -15,7 +15,7 @@ public:
     virtual ~hclBendLinkConstraintSetMx();
 };
 
-void finishLoadedObjecthclBendLinkConstraintSetMx(void* a_object, uint32_t a_flag)
+void finishLoadedObjecthclBendLinkConstraintSetMx(void* a_object, int a_flag)
 {
     ::new (a_object) hclBendLinkConstraintSetMx(a_flag);
 }

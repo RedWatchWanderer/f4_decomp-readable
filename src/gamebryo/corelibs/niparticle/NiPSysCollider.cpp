@@ -144,19 +144,19 @@ struct NiPSysCollider
 
 void NiObject_LoadBinary(NiPSysCollider* self, NiStream* stream);
 
-void NiPSysCollider_LoadBinary(NiPSysCollider* self, NiStream* stream)
+void NiPSysCollider_LoadBinary(NiPSysCollider* self, NiStream& stream)
 {
-	NiObject_LoadBinary(self, stream);
-	StreamRead(stream, &self->bounce, 4);
+	NiObject_LoadBinary(self, &stream);
+	StreamRead(&stream, &self->bounce, 4);
 	char spawn;
-	StreamRead(stream, &spawn, 1);
+	StreamRead(&stream, &spawn, 1);
 	self->spawnOnCollide = spawn != 0;
 	char die;
-	StreamRead(stream, &die, 1);
+	StreamRead(&stream, &die, 1);
 	self->dieOnCollide = die != 0;
-	NiStream_ReadLinkID(stream);
-	NiStream_ReadLinkID(stream);
-	NiStream_ReadLinkID(stream);
+	NiStream_ReadLinkID(&stream);
+	NiStream_ReadLinkID(&stream);
+	NiStream_ReadLinkID(&stream);
 }
 }   // namespace ns_NiPSysCollider_LoadBinary
 
@@ -379,6 +379,7 @@ void* NiPSysCollider_Resolve(Container* container, double first, double second, 
 
 // @f4 0x141c81060
 namespace ns_NiPSysCollider_Update {
+class NiColorA;
 struct NiPoint3 { float x, y, z; };
 
 struct Body { char pad[0x20]; void* shapeKey; };
@@ -488,10 +489,10 @@ struct NiPSysCollider {
     float radius;
     Body* body;
 
-    void Update(void* unused, NiPSysData* handler, uint16_t idx, NiPoint3* out, void* unused2, void* extra);
+    void Update(void* unused, NiPSysData* handler, uint16_t idx, NiPoint3* out, NiPoint3* unused2, NiColorA* extra);
 };
 
-void NiPSysCollider::Update(void* unused, NiPSysData* handler, uint16_t idx, NiPoint3* out, void* unused2, void* extra)
+void NiPSysCollider::Update(void* unused, NiPSysData* handler, uint16_t idx, NiPoint3* out, NiPoint3* unused2, NiColorA* extra)
 {
     out[idx].x = pos[0];
     out[idx].y = pos[1];

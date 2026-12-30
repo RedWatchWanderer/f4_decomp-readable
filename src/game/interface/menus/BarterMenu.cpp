@@ -1185,7 +1185,7 @@ struct BarterMenu
 {
     InventoryQueryInterface* dispatch;
 
-    unsigned int BarterMenu_GetItemValue(unsigned int itemId, bool fromContainer);
+    unsigned int BarterMenu_GetItemValue(int itemId, bool fromContainer);
 };
 
 extern "C" {
@@ -1196,7 +1196,7 @@ void GamePlayFormulas_SetBarterSelling(bool owns);
 unsigned int BGSInventoryItem_GetInventoryValue_uint(void* item, unsigned int index, bool includeCount);
 }
 
-unsigned int BarterMenu::BarterMenu_GetItemValue(unsigned int itemId, bool fromContainer)
+unsigned int BarterMenu::BarterMenu_GetItemValue(int itemId, bool fromContainer)
 {
     // BarterMenu::GetItemValue  // src: PDB 1.10.155
     const InventoryHandle* handle = dispatch->getItemByListIndex(this, fromContainer, itemId);
@@ -1678,7 +1678,7 @@ static bool IsEmptyEntry(const BarterEntry* cur, const BarterEntry* end)
     return cur < end && cur->pNext == nullptr;
 }
 
-unsigned int BarterMenu_GetCapsOwedByPlayer(BarterMenu* self)
+unsigned int BarterMenu_GetCapsOwedByPlayer(const BarterMenu* self)
 {
     unsigned int caps = 0;
     BarterEntry* entry = nullptr;

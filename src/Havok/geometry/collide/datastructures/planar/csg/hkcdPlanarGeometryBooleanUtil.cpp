@@ -167,7 +167,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkcdBspBooleanImpl_finalizeInPlaceMerge(hkcdBspBooleanImpl* apArg1, void* apArg2, unsigned char apArg3)
+void hkcdBspBooleanImpl_finalizeInPlaceMerge(hkcdBspBooleanImpl* apArg1, void* apArg2, bool apArg3)
 {
     void* value5 = apArg1->m20->m20;
     if (apArg3 != 0)
@@ -515,7 +515,7 @@ extern void hkcdPlanarSolid_optimizeStorage(uint64_t);
 extern void hkcdPlanarSolid_collapseUnknownLabels(uint64_t);
 extern void hkcdPlanarCsgOperand_operator_assign(uint64_t, uint64_t);
 
-void hkcdBspBooleanImpl_finalizeInPlaceMerge2d(int64_t self,uint64_t operandInOut,char collapse)
+void hkcdBspBooleanImpl_finalizeInPlaceMerge2d(int64_t self,uint64_t operandInOut,bool collapse)
 {
   uint64_t value1;
   uint64_t *regions2d;

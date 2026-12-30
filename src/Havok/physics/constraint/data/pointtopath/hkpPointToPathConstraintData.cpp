@@ -187,7 +187,7 @@ struct hkpPointToPathConstraintData
 {
     uint8_t pad0[0x40];
     void* m_path; // +0x40
-    void setPath(void* apArg2);
+    void setPath(hkpParametricCurve* apArg2);
 };
 
 static inline void HkAddReference(void* p)
@@ -224,7 +224,7 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkpPointToPathConstraintData::setPath(void* apArg2)
+void hkpPointToPathConstraintData::setPath(hkpParametricCurve* apArg2)
 {
     if (apArg2 != 0)
     {
@@ -315,6 +315,7 @@ void* hkpPointToPathConstraintData_getConstraintInfo(hkpPointToPathConstraintDat
 
 // @f4 0x141931570
 namespace ns_hkpPointToPathConstraintData_getRuntimeInfo {
+class hkpPointToPathConstraintData;
 struct RuntimeInfo;
 
 struct RuntimeInfo
@@ -324,7 +325,7 @@ struct RuntimeInfo
 };
 
 
-void hkpPointToPathConstraintData_getRuntimeInfo(void* apArg1, void* apArg2, RuntimeInfo* apArg3)
+void hkpPointToPathConstraintData_getRuntimeInfo(const hkpPointToPathConstraintData* apArg1, void* apArg2, RuntimeInfo* apArg3)
 {
     apArg3->m_numSolverResults = 8;
     apArg3->m_sizeOfExternalRuntime = 0x44;

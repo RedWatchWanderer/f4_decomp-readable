@@ -9,6 +9,8 @@
 
 // @f4 0x141cd9200
 namespace ns_BSProceduralGeometry_BendableSpline_CreateInstance {
+class BSTextureSet;
+class NiNode;
 extern __declspec(thread) int etMemContextS;
 
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
@@ -53,7 +55,7 @@ struct TlsGuard
     ~TlsGuard() { etMemContextS = old; }
 };
 
-void BSProceduralGeometry_BendableSpline_CreateInstance(void* apParent, const GenerationParams& arParams, void* apTextureSet,
+void BSProceduralGeometry_BendableSpline_CreateInstance(NiNode* apParent, const GenerationParams& arParams, BSTextureSet* apTextureSet,
                    bool aGeneratePositionData, bool aForceAnimatedSpline)
 {
     TlsGuard guard(0x2d);

@@ -934,12 +934,13 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSFormChanges(void*, void* block)
 
 // @f4 0x140cd95c0
 namespace ns_BGSUnloadedFormBuffer_DeleteBuffer {
+class BGSUnloadedFormBuffer;
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
 void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BGSUnloadedFormBuffer_DeleteBuffer(void* apArg1)
+void BGSUnloadedFormBuffer_DeleteBuffer(BGSUnloadedFormBuffer* apArg1)
 {
     void* lValue = *(void**)apArg1;
     if (MemoryManager_Instance_uiinitFence != 2)

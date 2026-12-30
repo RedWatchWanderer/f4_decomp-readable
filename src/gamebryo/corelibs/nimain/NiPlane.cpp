@@ -78,16 +78,16 @@ struct NiPlane {
     char unknown000[0xc];
     uint32_t m_fConstant;
 
-    void NiPlane_LoadBinary(NiStream* file);
+    void NiPlane_LoadBinary(NiStream& file);
 };
 
 void NiPoint3_LoadBinary(NiPlane* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiPlane::NiPlane_LoadBinary(NiStream* file)
+void NiPlane::NiPlane_LoadBinary(NiStream& file)
 {
-    NiPoint3_LoadBinary(this, file);
-    NiBinaryStream* s = file->m_pkIstr;
+    NiPoint3_LoadBinary(this, &file);
+    NiBinaryStream* s = file.m_pkIstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_fConstant, 4);
 }
 }   // namespace ns_NiPlane_LoadBinary
@@ -117,16 +117,16 @@ struct NiPlane {
     char unknown000[0xc];
     uint32_t m_fConstant;
 
-    void NiPlane_SaveBinary(NiStream* file);
+    void NiPlane_SaveBinary(NiStream& file);
 };
 
 void NiPoint3_SaveBinary(NiPlane* record, NiStream* file);
 
 // Reads the field from the file after the shared setup.
-void NiPlane::NiPlane_SaveBinary(NiStream* file)
+void NiPlane::NiPlane_SaveBinary(NiStream& file)
 {
-    NiPoint3_SaveBinary(this, file);
-    NiBinaryStream* s = file->m_pkOstr;
+    NiPoint3_SaveBinary(this, &file);
+    NiBinaryStream* s = file.m_pkOstr;
     s->m_uiAbsoluteCurrentPos += s->Read(&m_fConstant, 4);
 }
 }   // namespace ns_NiPlane_SaveBinary

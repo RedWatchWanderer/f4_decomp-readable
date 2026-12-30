@@ -254,7 +254,7 @@ struct BGSAIWorldLocationPointRadius {
     uint8_t bShouldOrient;
 };
 
-unsigned int BGSAIWorldLocationPointRadius_GetPathingShouldOrientAtEnd(BGSAIWorldLocationPointRadius* self) {
+unsigned int BGSAIWorldLocationPointRadius_GetPathingShouldOrientAtEnd(const BGSAIWorldLocationPointRadius* self) {
     return self->bShouldOrient;
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetPathingShouldOrientAtEnd
@@ -313,7 +313,7 @@ struct BGSAIWorldLocationPointRadius {
     uint8_t bPreferSoftPathing;
 };
 
-unsigned int BGSAIWorldLocationPointRadius_GetPreferSoftPathing(BGSAIWorldLocationPointRadius* self) {
+unsigned int BGSAIWorldLocationPointRadius_GetPreferSoftPathing(const BGSAIWorldLocationPointRadius* self) {
     return self->bPreferSoftPathing;
 }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetPreferSoftPathing
@@ -331,6 +331,7 @@ void BGSAIWorldLocationPointRadius_SetRadius(BGSAIWorldLocationPointRadius* self
 
 // @f4 0x140007ff0
 namespace ns_BGSAIWorldLocationPointRadius_Allocate {
+class TESWorldSpace;
 struct TESObjectREFR {
     bool IsActor() const { return (flags & 1) != 0; }
 
@@ -538,7 +539,7 @@ inline void WriterVector(Writer* writer, float x, float y, float z)
     writer->used = end;
 }
 
-void BGSAIWorldLocationPointRadius_SaveGame(BGSAIWorldLocationPointRadius* location, Writer* writer)
+void BGSAIWorldLocationPointRadius_SaveGame(const BGSAIWorldLocationPointRadius* location, Writer* writer)
 {
     float x = location->Point_x;
     float y = location->Point_y;
@@ -816,7 +817,7 @@ struct BGSAIWorldLocationPointRadius {
     void* f00; void* f08; void* f10; void* f18; void* f20;
     float fRadius;
 };
-float BGSAIWorldLocationPointRadius_GetRadius(BGSAIWorldLocationPointRadius* self) { return self->fRadius; }
+float BGSAIWorldLocationPointRadius_GetRadius(const BGSAIWorldLocationPointRadius* self) { return self->fRadius; }
 }   // namespace ns_BGSAIWorldLocationPointRadius_GetRadius
 
 // @f4 0x140008870
@@ -854,9 +855,10 @@ void* TESObjectCELL_GetWorldSpace(AIWorldLocation* self)
 
 // @f4 0x1400088a0
 namespace ns_BGSLoadGameBuffer_LoadData_float {
+class BGSLoadGameBuffer;
 void BGSLoadGameBuffer_LoadDataEndian(void*, void*, void*, int);
 
-void BGSLoadGameBuffer_LoadData_float(void* apArg1, void* apArg2, void* apArg3)
+void BGSLoadGameBuffer_LoadData_float(BGSLoadGameBuffer* apArg1, void* apArg2, void* apArg3)
 {
     BGSLoadGameBuffer_LoadDataEndian(apArg1, apArg2, apArg3, 4);
 }

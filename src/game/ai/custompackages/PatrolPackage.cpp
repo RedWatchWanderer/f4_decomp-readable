@@ -234,7 +234,7 @@ uint8_t PatrolActorPackageData_SetCurrentReference(PatrolActorPackageData* state
 void PatrolActorPackageData_StartAtNearestPoint(PatrolActorPackageData* state, uint8_t* detail, uint8_t flag1, uint8_t flag3);
 
 uint8_t PatrolActorPackageData_Init(PatrolActorPackageData* state, Actor* reference,
-                      Holder* holder, uint8_t flag1, uint8_t flag2, uint8_t flag3)
+                      Holder* holder, bool flag1, bool flag2, bool flag3)
 {
     uint32_t local;
     uint32_t handle;
