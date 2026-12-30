@@ -1365,11 +1365,11 @@ class hkbContext;
 class hkbNode
 {
 public:
-    virtual void deactivate(const hkbContext& context);
+    virtual void activate(const hkbContext& context);
 };
 
 // src: PC_PDB_2019 0x14171d470
-void hkbNode::deactivate(const hkbContext& context)
+void hkbNode::activate(const hkbContext& context)
 {
 }
 }   // namespace ns_hkbNode_activate
@@ -1469,11 +1469,11 @@ template <class K, class V, class A> class hkPointerMap;
 class hkbNode
 {
 public:
-    virtual void getChildren(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeVariables) const;
+    virtual void getActiveEvents(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeEvents) const;
 };
 
 // src: PC_PDB_2019 0x14171d530
-void hkbNode::getChildren(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeVariables) const
+void hkbNode::getActiveEvents(hkPointerMap<int, bool, hkContainerHeapAllocator>& activeEvents) const
 {
 }
 }   // namespace ns_hkbNode_getActiveEvents
@@ -1508,12 +1508,12 @@ namespace ns_hkbNode_getChildren {
 class hkbNode
 {
 public:
-    struct hkReferencedObject;
-    virtual void getInternalStateUser(int flags, hkReferencedObject& internalState);
+    struct ChildrenInfo;
+    virtual void getChildren(int flags, ChildrenInfo& childrenInfo);
 };
 
 // src: PC_PDB_2019 0x14171d550
-void hkbNode::getInternalStateUser(int flags, hkReferencedObject& internalState)
+void hkbNode::getChildren(int flags, ChildrenInfo& childrenInfo)
 {
 }
 }   // namespace ns_hkbNode_getChildren
@@ -1544,18 +1544,18 @@ void hkbNode::getInternalState(hkReferencedObject& internalState) const
 
 // @f4 0x14171d570
 namespace ns_hkbNode_getInternalStateUser {
-class hkbContext;
+class hkbBehaviorGraph;
 class hkReferencedObject;
 
 // src: PC_PDB_2019 (hkbNode), 80 bytes
 class hkbNode
 {
 public:
-    virtual void deactivate(const hkbContext& context, hkReferencedObject& internalState) const;
+    virtual void getInternalStateUser(const hkbBehaviorGraph& rootBehavior, hkReferencedObject& internalState) const;
 };
 
 // src: PC_PDB_2019 0x14171d570
-void hkbNode::deactivate(const hkbContext& context, hkReferencedObject& internalState) const
+void hkbNode::getInternalStateUser(const hkbBehaviorGraph& rootBehavior, hkReferencedObject& internalState) const
 {
 }
 }   // namespace ns_hkbNode_getInternalStateUser
@@ -1578,20 +1578,15 @@ int Obj::hkbNode_getMaxNumChildren(int flags)
 
 // @f4 0x14171d590
 namespace ns_hkbNode_handleEvent {
-class hkbStateMachine;
-class hkbStateListener;
-
-
-
-// src: PC_PDB_2019 (hkbStateListener), 80 bytes
-class hkbStateListener
+// src: PC_PDB_2019 (hkbNode), 80 bytes
+class hkbNode
 {
 public:
-    virtual void onEnterImplementation(const hkbContext& context, const hkbEvent sm);
+    virtual void handleEvent(const hkbContext& context, const hkbEvent e);
 };
 
 // src: PC_PDB_2019 0x14171d590
-void hkbStateListener::onEnterImplementation(const hkbContext& context, const hkbEvent sm)
+void hkbNode::handleEvent(const hkbContext& context, const hkbEvent e)
 {
 }
 }   // namespace ns_hkbNode_handleEvent
@@ -1622,11 +1617,11 @@ class hkbStateMachine;
 class hkbStateListener
 {
 public:
-    virtual void onUpdateImplementation(const hkbContext& context, hkbStateMachine& sm);
+    virtual void onEnterImplementation(const hkbContext& context, hkbStateMachine& sm);
 };
 
 // src: PC_PDB_2019 0x14171d5b0
-void hkbStateListener::onUpdateImplementation(const hkbContext& context, hkbStateMachine& sm)
+void hkbStateListener::onEnterImplementation(const hkbContext& context, hkbStateMachine& sm)
 {
 }
 }   // namespace ns_hkbStateListener_onEnterImplementation
@@ -1653,15 +1648,15 @@ namespace ns_hkbStateListener_onUpdateImplementation {
 class hkbContext;
 class hkbStateMachine;
 
-// src: PC_PDB_2019 (hkbNode), 16 bytes
-class hkbNode
+// src: PC_PDB_2019 (hkbStateListener), 16 bytes
+class hkbStateListener
 {
 public:
-    virtual void precompute(const hkbContext& context, float timestep, hkbStateMachine& sm);
+    virtual void onUpdateImplementation(const hkbContext& context, float timestep, hkbStateMachine& sm);
 };
 
 // src: PC_PDB_2019 0x14171d5d0
-void hkbNode::precompute(const hkbContext& context, float timestep, hkbStateMachine& sm)
+void hkbStateListener::onUpdateImplementation(const hkbContext& context, float timestep, hkbStateMachine& sm)
 {
 }
 }   // namespace ns_hkbStateListener_onUpdateImplementation
@@ -1690,11 +1685,11 @@ class hkbContext;
 class hkbNode
 {
 public:
-    virtual void setInternalStateUser(const hkbContext& context);
+    virtual void precompute(const hkbContext& context);
 };
 
 // src: PC_PDB_2019 0x14171d5f0
-void hkbNode::setInternalStateUser(const hkbContext& context)
+void hkbNode::precompute(const hkbContext& context)
 {
 }
 }   // namespace ns_hkbNode_precompute
@@ -1800,15 +1795,15 @@ void hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::setSize(int size)
 
 // @f4 0x14171d6b0
 namespace ns_hkbGenerator_startEcho {
-// src: PC_PDB_2019 (hkbNode), 136 bytes
-class hkbNode
+// src: PC_PDB_2019 (hkbGenerator), 136 bytes
+class hkbGenerator
 {
 public:
-    virtual void update(float timestep);
+    virtual void startEcho(float echoDuration);
 };
 
 // src: PC_PDB_2019 0x14171d6b0
-void hkbNode::update(float timestep)
+void hkbGenerator::startEcho(float echoDuration)
 {
 }
 }   // namespace ns_hkbGenerator_startEcho

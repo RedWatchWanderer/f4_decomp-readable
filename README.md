@@ -27,10 +27,10 @@ exception-handling data and counts it apart: 112 functions (`tools/exception_dat
 **It runs.** [f4_decomp_exe](https://github.com/momusdigital/f4_decomp_exe) links all of this source into one image, checks each function again, and builds an
 executable from your own copy of the game that runs these functions in place of the game's code. The game's data stays your own copy's.
 
-**It does not read like the original source yet.** Files, functions and globals carry their original names where the 1.10.155 PDB (moved to
-1.10.163 addresses) has them, but most functions were matched on their own: each sits in a namespace named after it (`ns_<function>`) with its own copy
-of the types it uses, and those copies can disagree. Turning them into shared headers, with real member and parameter names, is the largest piece of
-work left, and a good place to help.
+**It does not read like the original source yet.** Files, globals and most functions carry their original names where the 1.10.155 PDB (moved to
+1.10.163 addresses) has them. Some functions still have a made-up name, often inside a namespace with the original one. Most were matched on their own:
+each sits in a namespace named after it (`ns_<function>`) with its own copy of the types it uses, and those copies can disagree. Turning them into
+shared headers, with real member and parameter names, is the largest piece of work left, and a good place to help.
 
 ## What you need
 

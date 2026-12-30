@@ -1,6 +1,6 @@
-# Handoff: Clang build and Linux support
+# Notes on the Clang build and Linux support
 
-You are picking up a side project of this repository, on a Linux machine. Work on the branch `clang`. **Commit and push to `clang` only, never to `main`.**
+A side project of this repository. Nothing outside `clang/` needs it. `WINDOWS_BUILD.md` says how to build on Windows, `WINDOWS_TESTS.md` what was tried in the game.
 
 ## Goal
 
@@ -12,13 +12,10 @@ The output does **not** have to match the original bytes here. Behaviour has to 
 
 ## Rules
 
-- Commit after each step that works, with numbers in the message, and push: `git push -u origin clang`. No force-push. No pull request to the upstream
-  repository (`momusdigital/f4_decomp`) unless the owner asks.
-- Do not change `src/`, `include/`, `build/units/` or `tools/` in a way that breaks the byte-exact build. `main` stays byte-exact, and this branch has to
-  keep merging from it. Prefer to adapt sources on the fly, as `clang/build.py` does. If a source edit is the better fix, put it behind `#ifdef __clang__`.
+- Do not change `src/`, `include/`, `build/units/` or `tools/` in a way that breaks the byte-exact build with Visual C++. Prefer to adapt sources on the fly, as
+  `clang/build.py` does. If a source edit is the better fix, put it behind `#ifdef __clang__`.
 - Never commit or upload the game's executable, anything taken from it, Microsoft's compilers or headers, or a built executable. Keep them outside
-  the repository or under a git-ignored folder. The branch is public.
-- Commit with the identity the setup script put in this clone (a GitHub no-reply address). Put no names, e-mail addresses or home-folder paths in files.
+  the repository or under a git-ignored folder.
 - Report what you measured. Say what was not tested.
 
 ## What is here
@@ -45,10 +42,10 @@ The output does **not** have to match the original bytes here. Behaviour has to 
 - With something that is not a number, Visual C++ takes `<`, `<=` and `==` to hold where it branches on them under `/fp:fast` and in `_mm_comilt_ss` and the like, and not where it returns
   the result of `<` or `<=`. `fast()` and `compared()` do the same. A reference is no promise to Visual C++ that something is there, so Clang is not told so either (`PROMISE`).
 - `clang/link_check.py FOLDER` reads the objects written with `--out FOLDER` and says what each name they need leads to.
-- The rest is `main`. Read `README.md` first ("Names and files", "What you need").
+- For the rest of the repository read `README.md` first ("Names and files", "What you need").
 
 Needed: Clang 18 or newer, Python 3.10 or newer, 7-Zip, and the Visual C++ 2012 headers. `tools/get_vs2012.py` says at its top what to download from Microsoft and
-unpacks it; set `F4_MSVC_ROOT` to that folder. Running the result needs the owner's own `Fallout4.exe` 1.10.163 with plain code. Ask the owner for it when you get there.
+unpacks it; set `F4_MSVC_ROOT` to that folder. Running the result needs your own `Fallout4.exe` 1.10.163 with plain code.
 
     python3 clang/build.py --sample 300 --report /tmp/s.json          # quick check
     python3 clang/build.py --out /tmp/objs --report /tmp/full.json    # everything
@@ -68,7 +65,7 @@ Full runs, Clang 21.1.8 on Linux, all 15,037 files and 269,826 functions:
 "Compiles" is all that says; what links is below. One check went further: three functions (`setMulQH<4>`, `ReadUInt32fixlen`, `SwapOrder`), 33,188 calls
 with made-up input, linked with `lld-link` and run under Wine for Windows, and run natively on Linux. Both gave the same hash.
 The Windows builds of Python and Clang, run under Wine, compiled a sample of 60 files to the same code and constants as on Linux (59 objects compared).
-Nothing was tried on a real Windows machine since these changes. A sample (`--sample 300`) is kinder than the full run, because it misses folders with their own kind of error; `--only src/bnet` and the like find those.
+A sample (`--sample 300`) is kinder than the full run, because it misses folders with their own kind of error; `--only src/bnet` and the like find those.
 
 **Native Linux.** What stood in the way, and what `build.py` does about it, in the adapted copies only:
 
@@ -145,7 +142,7 @@ the game gets from DLLs: Clang must not put such a function into its callers, si
 A small program that stands in for the game (calls, globals, thread-local variables, imports,
 exceptions, virtual calls, jump tables) runs correctly with its functions replaced this way. 
 **In the game:** the executable without the game's code loads a save in Sanctuary, and its dialogue scene looks as it does in the original. Walking, shooting, jumping, the Pip-Boy, quicksave and
-quickload work. Fights, other places and long sessions have not been tried.
+quickload work. `WINDOWS_TESTS.md` has the later tests on Windows, with fights and Diamond City.
 
 **Comparison without the game.** `tools/compare_run.py` there runs each function in the game's version and in Clang's with the same made-up memory and arguments.
 Of the 269,754 functions 135,896 can be tested so; the others stop early without the running game. About 70 behave differently. Those looked at are effects of the made-up input:
