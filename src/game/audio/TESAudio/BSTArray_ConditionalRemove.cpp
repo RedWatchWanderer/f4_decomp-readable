@@ -192,7 +192,7 @@ private:
         }
     }
 
-    unsigned int GetIndex(BSTArrayIterator<T> aIter) { return static_cast<unsigned int>(&(*aIter) - this->QBuffer()); }
+    unsigned int GetIndex(BSTArrayIterator<T> aIter) { return static_cast<unsigned int>(&(*aIter) - static_cast<T*>(this->QBuffer())); }
 };
 
 // src: PC_PDB_2019 (the shared map's name for the array element type the lambda takes)

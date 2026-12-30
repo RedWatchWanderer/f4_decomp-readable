@@ -522,7 +522,7 @@ public:
     }
 
 private:
-    unsigned int GetIndex(BSTArrayIterator<T> aIter) { return static_cast<unsigned int>(&(*aIter) - this->QBuffer()); }
+    unsigned int GetIndex(BSTArrayIterator<T> aIter) { return static_cast<unsigned int>(&(*aIter) - static_cast<T*>(this->QBuffer())); }
 };
 
 // src: PDB 1.10.155 (enumeration DETECTION_PRIORITY)

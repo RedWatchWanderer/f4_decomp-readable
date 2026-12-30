@@ -4241,7 +4241,7 @@ public:
 
     __forceinline BSTArrayIterator<T> RemoveFastAt(BSTArrayIterator<T> aIter)
     {
-        const uint32_t uiIndex = (uint32_t)(aIter.pItem - Allocator::data);
+        const uint32_t uiIndex = (uint32_t)(aIter.pItem - static_cast<T*>(Allocator::data));
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -4249,7 +4249,7 @@ public:
     // Removes the element and returns an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> aIter)
     {
-        const uint32_t uiIndex = (uint32_t)(aIter.pItem - Allocator::data);
+        const uint32_t uiIndex = (uint32_t)(aIter.pItem - static_cast<T*>(Allocator::data));
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -4836,7 +4836,7 @@ public:
     // Removes the element (the order is kept) and returns an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }

@@ -31,7 +31,7 @@ public:
 
 	iterator RemoveFast(iterator aIter)
 	{
-		uint32_t uiIndex = (uint32_t)(aIter.pItem - this->data);
+		uint32_t uiIndex = (uint32_t)(aIter.pItem - (TElement*)this->data);
 		uint32_t uiMove = this->size - uiIndex - 1;
 		uiMove = uiMove < 1 ? uiMove : 1;
 		MoveItems(this->data, uiIndex, this->size - uiMove, uiMove, sizeof(TElement));

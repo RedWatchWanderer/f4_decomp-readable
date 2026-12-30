@@ -271,7 +271,7 @@ BSTARRAY_PROVEN_ACCESS:
         BSTArrayBase::MoveItems(this->QBuffer(), aiDestIndex, aiSrcIndex, aiCount, sizeof(T));
     }
 
-    uint32_t GetIndex(iterator aWhere) { return static_cast<uint32_t>(&*aWhere - this->QBuffer()); }   // 0x140074b70
+    uint32_t GetIndex(iterator aWhere) { return static_cast<uint32_t>(&*aWhere - static_cast<T*>(this->QBuffer())); }   // 0x140074b70
 
     void DestructItems(uint32_t aiStartIndex, uint32_t aiCount)                                         // 0x1400b2c20
     {

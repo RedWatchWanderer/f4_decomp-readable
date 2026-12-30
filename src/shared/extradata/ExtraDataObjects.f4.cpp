@@ -2494,7 +2494,7 @@ public:
 
     iterator Erase(iterator aIter)
     {
-        uint32_t index = static_cast<uint32_t>(aIter.pPtr - this->data);
+        uint32_t index = static_cast<uint32_t>(aIter.pPtr - static_cast<T*>(this->data));
         Remove(index, 1);
         return iterator(this->size == 0 ? static_cast<T*>(0) : static_cast<T*>(this->data) + index);
     }
@@ -6211,7 +6211,7 @@ public:
     }
 
     iterator EraseFast(const_iterator aIter) {
-        uint32_t index = static_cast<uint32_t>(aIter.pPtr - this->data);
+        uint32_t index = static_cast<uint32_t>(aIter.pPtr - static_cast<T*>(this->data));
         RemoveFast(index, 1);
         if (this->size == 0)
             return iterator(0);
@@ -6219,7 +6219,7 @@ public:
     }
 
     iterator Erase(const_iterator aIter) {
-        uint32_t index = static_cast<uint32_t>(aIter.pPtr - this->data);
+        uint32_t index = static_cast<uint32_t>(aIter.pPtr - static_cast<T*>(this->data));
         Remove(index, 1);
         if (this->size == 0)
             return iterator(0);

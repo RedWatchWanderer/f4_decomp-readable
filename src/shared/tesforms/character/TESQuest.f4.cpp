@@ -5186,12 +5186,12 @@ public:
 
     __forceinline unsigned int GetIndex(BSTArrayIterator<T> aWhere) const
     {
-        return static_cast<unsigned int>(aWhere.pCurrent - this->QBuffer());
+        return static_cast<unsigned int>(aWhere.pCurrent - static_cast<const T*>(this->QBuffer()));
     }
 
     unsigned int GetIndex(BSTArrayConstIterator<T> aWhere) const
     {
-        return static_cast<unsigned int>(aWhere.pCurrent - this->QBuffer());
+        return static_cast<unsigned int>(aWhere.pCurrent - static_cast<const T*>(this->QBuffer()));
     }
 
     void RemoveFast(unsigned int aiIndex, unsigned int aiHowMany)

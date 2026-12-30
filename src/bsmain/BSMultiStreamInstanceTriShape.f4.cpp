@@ -373,7 +373,8 @@ BSMultiStreamInstanceTriShape::~BSMultiStreamInstanceTriShape() {
         if (!group)
             continue;
         IRendererResourceManager_pInstance->DetachInstance(group->attachNode);
-        group->NiRefObject::~NiRefObject();
+        typedef ns_BSMultiStreamInstanceTriShape_dtor::NiRefObject Base;
+        group->Base::~Base();
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(group, false);

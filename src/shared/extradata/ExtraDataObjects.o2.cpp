@@ -3817,7 +3817,7 @@ public:
 
 Iter ElemArray::erase(const Iter& it)
 {
-    uint32_t index = (uint32_t)(it.ptr - data);
+    uint32_t index = (uint32_t)(it.ptr - (Elem*)data);
     uint32_t count = 1;
     uint32_t tail = size - index - count;
     uint32_t moveCount = tail < count ? tail : count;

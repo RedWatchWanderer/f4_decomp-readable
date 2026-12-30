@@ -3649,7 +3649,7 @@ next:
         {
             if (keepOrder)
             {
-                uint32_t index = (uint32_t)(it.entry - list->data);
+                uint32_t index = (uint32_t)(it.entry - static_cast<ColorEntry*>(list->data));
                 uint32_t after = list->size - index - 1;
                 uint32_t count = after < 1 ? after : 1;
                 list->MoveItems(list->data, index, list->size - count, count, sizeof(ColorEntry));
@@ -3658,7 +3658,7 @@ next:
             }
             else
             {
-                uint32_t index = (uint32_t)(it.entry - list->data);
+                uint32_t index = (uint32_t)(it.entry - static_cast<ColorEntry*>(list->data));
                 if (list->size == 1)
                 {
                     if (list->data)
@@ -5483,7 +5483,7 @@ TextureSet* TextureSet::BGSCharacterTint_Template_TextureSet_ctor(unsigned int n
 #ifdef __clang__
     // Empty destructor calls do not install a vptr under Clang.
     extern void* textureSetTable[] __asm__("??_7TextureSet@Template@BGSCharacterTint@ns_BGSCharacterTint_Template_TextureSet_ctor@@6B@");
-    *this = textureSetTable;
+    *reinterpret_cast<void***>(this) = textureSetTable;
 #else
     this->TextureSet::~TextureSet();
 #endif

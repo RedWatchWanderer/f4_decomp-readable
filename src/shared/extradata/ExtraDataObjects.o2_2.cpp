@@ -3577,11 +3577,11 @@ void BSTArray<BreakableFXManager::ActiveFX, BSTArrayHeapAllocator>::ConditionalR
         if (bshouldDelete) {
             uint32_t index;
             if (abRemoveFast) {
-                index = (uint32_t)(it.ptr - data);
+                index = (uint32_t)(it.ptr - static_cast<BreakableFXManager::ActiveFX*>(data));
                 RemoveFast(index, 1);
                 it = iterator(this, index);
             } else {
-                index = (uint32_t)(it.ptr - data);
+                index = (uint32_t)(it.ptr - static_cast<BreakableFXManager::ActiveFX*>(data));
                 RemoveAt(index, 1);
                 it = iterator(this, index);
             }

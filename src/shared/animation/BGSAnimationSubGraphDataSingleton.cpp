@@ -5021,7 +5021,7 @@ public:
         }
     }
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };
@@ -5053,7 +5053,7 @@ ArrayElement** BSTArray_SubGraphData_BSTArrayHeapAllocator_Remove_erase_iterator
                                            ArrayElement* const* position)
 {
     const uint32_t index = static_cast<uint32_t>(
-        *position - array->allocator.data);
+        *position - static_cast<ArrayElement*>(array->allocator.data));
 
     BSTArray_SubGraphData_BSTArrayHeapAllocator_Remove(array, index, 1);
     if (array->base.size == 0) {
@@ -5174,7 +5174,7 @@ extern "C" void BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveFast(BSTArrayH
 uint8_t** InsertArrayElement(BSTArrayHeapAllocator* array, uint8_t** result, uint8_t* const* position)
 {
     const uint32_t index = static_cast<uint32_t>(
-        (*position - array->data) / 0x70);
+        (*position - static_cast<uint8_t*>(array->data)) / 0x70);
     BSTArray_SubGraphData_BSTArrayHeapAllocator_RemoveFast(array, index, 1);
 
     if (reinterpret_cast<const BSTArrayBase*>(array + 1)->size == 0) {

@@ -1522,7 +1522,7 @@ public:
     const T& operator[](uint32_t auiIndex) const { return QData()[auiIndex]; }
 
     __forceinline iterator insert(iterator aPos, const T& arItem) {
-        uint32_t uiIndex = static_cast<uint32_t>(aPos.pItem - data);
+        uint32_t uiIndex = static_cast<uint32_t>(aPos.pItem - static_cast<T*>(data));
         if (InsertUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), data, capacity, uiIndex, sizeof(T))) {
             new (&static_cast<T*>(data)[uiIndex]) T(arItem);
             return static_cast<T*>(data) + uiIndex;
@@ -1542,7 +1542,7 @@ public:
     }
 
     __forceinline iterator erase(iterator aPos) {
-        uint32_t uiIndex = static_cast<uint32_t>(aPos.pItem - data);
+        uint32_t uiIndex = static_cast<uint32_t>(aPos.pItem - static_cast<T*>(data));
         RemoveAt(uiIndex);
         return !size ? 0 : static_cast<T*>(data) + (uiIndex - 1);
     }

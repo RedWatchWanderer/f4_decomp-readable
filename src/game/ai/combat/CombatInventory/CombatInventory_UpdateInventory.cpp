@@ -103,7 +103,7 @@ public:
 
     iterator erase(const iterator& arIter)
     {
-        uint32_t uiIndex = static_cast<uint32_t>(arIter.pCurrent - data);
+        uint32_t uiIndex = static_cast<uint32_t>(arIter.pCurrent - static_cast<T*>(data));
         Remove(uiIndex, 1);
         if (!size)
             return iterator(0);

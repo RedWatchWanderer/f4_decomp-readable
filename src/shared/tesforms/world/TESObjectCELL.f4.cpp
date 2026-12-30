@@ -736,7 +736,7 @@ public:
   }
   iterator Remove(iterator position) {
     unsigned index =
-        static_cast<unsigned>(position.current - this->data);
+        static_cast<unsigned>(position.current - static_cast<T *>(this->data));
     unsigned count = size - index - 1;
     count = count < 1U ? count : 1U;
     MoveItems(this->data, index, size - count, count, sizeof(T));
@@ -11552,7 +11552,7 @@ public:
             bool bshouldDelete = false;
             result = aFunctor(*it, bshouldDelete);
             if (bshouldDelete) {
-                unsigned int index = (unsigned int)(it.pItem - this->data);
+                unsigned int index = (unsigned int)(it.pItem - (T*)this->data);
                 if (abRemoveFast) {
                     RemoveFast(index, 1);
                     it = at(index);

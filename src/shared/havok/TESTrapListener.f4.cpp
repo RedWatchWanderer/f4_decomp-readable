@@ -959,7 +959,7 @@ public:
         return iterator(!size ? 0 : static_cast<T*>(this->data) + size);
     }
     iterator RemoveAt(iterator it) {
-        uint32_t index = static_cast<uint32_t>(it.pEntry - this->data);
+        uint32_t index = static_cast<uint32_t>(it.pEntry - static_cast<T*>(this->data));
         Remove(index, 1);
         if (!size)
             return iterator(0);
@@ -1657,7 +1657,7 @@ void BodyLeftTrigger(const hknpBody& arExitBody, NiPointer<TESObjectREFR>& arspT
                     it->HitBodiesA.RemoveFast(bodyIndex, 1);
                     if (it->HitBodiesA.size == 0 && (!tlsRef || tlsRef->GetHandle() != it->hHitRef))
                     {
-                        const uint32_t trapIndex = static_cast<uint32_t>(it.current - ActiveTriggers_ActiveTriggersA.QBuffer());
+                        const uint32_t trapIndex = static_cast<uint32_t>(it.current - static_cast<TrapTriggerInfo*>(ActiveTriggers_ActiveTriggersA.QBuffer()));
                         ActiveTriggers_ActiveTriggersA.Remove(trapIndex, 1);
                         it = ActiveTriggers_ActiveTriggersA.at(trapIndex);
                         continue;
@@ -1821,7 +1821,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
         Remove(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -1829,7 +1829,7 @@ public:
     // Removes the item at the iterator by moving the last item into its place.
     iterator RemoveFast(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
         RemoveFast(uiIndex, 1);
         return iterator(*this, uiIndex);
     }

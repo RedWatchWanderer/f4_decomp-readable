@@ -192,7 +192,7 @@ void* Umbra_allocTome(size_t size, Allocator* alloc)
     if (!base)
         return base;
     char* aligned = (char*)(((uintptr_t)base + 0x14) & ~(uintptr_t)0xF);
-    *(unsigned int*)(aligned - 4) = (unsigned int)(aligned - base);
+    *(unsigned int*)(aligned - 4) = (unsigned int)(aligned - (char*)base);
     return aligned;
 }
 }   // namespace ns_Umbra_allocTome

@@ -678,7 +678,7 @@ public:
 
     iterator erase(const iterator& arIt)
     {
-        uint32_t uiIndex = static_cast<uint32_t>(arIt.pEntry - this->data);
+        uint32_t uiIndex = static_cast<uint32_t>(arIt.pEntry - static_cast<T*>(this->data));
         if (this->size == 1)
             clear();
         else {

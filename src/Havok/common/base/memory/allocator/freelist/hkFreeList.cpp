@@ -719,7 +719,7 @@ void* hkFreeList::addSpace()
 		}
 		else
 		{
-			hk_size_t numElements = (size - (start - mem)) / m_elementSize;
+			hk_size_t numElements = (size - (start - static_cast<hkUint8*>(mem))) / m_elementSize;
 			block->m_elements = start;
 			block->m_numElements = numElements;
 		}
@@ -739,7 +739,7 @@ void* hkFreeList::addSpace()
 		hkUint8* start = (hkUint8*)( ((hk_size_t(block + 1)) + ((m_align)-1)) & (~((m_align)+(hk_size_t(block + 1))*0-1)) );
 		block->m_elementsAlloc = 0;
 
-		block->m_numElements = (size - (start - mem)) / m_elementSize;
+		block->m_numElements = (size - (start - static_cast<hkUint8*>(mem))) / m_elementSize;
 		block->m_elements = start;
 	}
 

@@ -496,7 +496,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(const iterator& aIter)
     {
-        const unsigned int uiIndex = static_cast<unsigned int>(aIter.pEntry - this->QBuffer());
+        const unsigned int uiIndex = static_cast<unsigned int>(aIter.pEntry - static_cast<T*>(this->QBuffer()));
         Remove(uiIndex, 1);
         return iterator(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + uiIndex);
     }

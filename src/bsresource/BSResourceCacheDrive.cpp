@@ -726,7 +726,7 @@ bool CacheDrive::Task::ValidateSpace(ValidateContext &arCtx) {
     }
     VMessage(">>>>>>>- VALIDATE: NoFreeSpace:  '%s'\r\n", (*it)->Path.QString());
     arCtx.uiTotalSize -= (*it)->uiFileSize;
-    uint32_t uiIndex = (uint32_t)(it - Ops.data);
+    uint32_t uiIndex = (uint32_t)(it - static_cast<OpPtr *>(Ops.data));
     Ops.Remove(uiIndex, 1);
     it = Ops.at(uiIndex);
   }
@@ -4173,7 +4173,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };

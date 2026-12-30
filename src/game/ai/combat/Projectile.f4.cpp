@@ -1219,7 +1219,7 @@ public:
     // Removes the item at the iterator by moving the last item into its place.
     iterator RemoveFast(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
         RemoveFast(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -1251,7 +1251,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
         Remove(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -1681,7 +1681,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
         Remove(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -1689,7 +1689,7 @@ public:
     // Removes the item at the iterator by moving the last item into its place.
     iterator RemoveFast(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
         RemoveFast(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -9393,13 +9393,13 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -9561,7 +9561,7 @@ public:
             bool bshouldDelete = false;
             result = aFunctor(*it, bshouldDelete);
             if (bshouldDelete) {
-                unsigned int index = (unsigned int)(it.pItem - this->data);
+                unsigned int index = (unsigned int)(it.pItem - (T*)this->data);
                 if (abRemoveFast) {
                     RemoveFast(index, 1);
                     it = at(index);
@@ -9719,7 +9719,7 @@ public:
             bool bShouldDelete = false;
             result = aFunctor(*it, bShouldDelete);
             if (bShouldDelete) {
-                unsigned int index = (unsigned int)(it.pItem - this->data);
+                unsigned int index = (unsigned int)(it.pItem - (T*)this->data);
                 if (abRemoveFast) {
                     RemoveFast(index, 1);
                     it = at(index);
@@ -9793,7 +9793,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
         Remove(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -9801,7 +9801,7 @@ public:
     // Removes the item at the iterator by moving the last item into its place.
     iterator RemoveFast(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
         RemoveFast(uiIndex, 1);
         return iterator(*this, uiIndex);
     }

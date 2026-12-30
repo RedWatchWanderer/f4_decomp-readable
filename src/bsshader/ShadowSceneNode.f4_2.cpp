@@ -293,7 +293,7 @@ struct BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
         // AddUninitialized can allocate the first buffer or move an existing one.
         const uint32_t index = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), capacity, sizeof(T));
         if (index != 0xffffffff)
-            data[index] = 0;
+            static_cast<T*>(data)[index] = 0;
 #else
         T* slot = &static_cast<T*>(data)[AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), capacity, sizeof(T))];
         if (slot)

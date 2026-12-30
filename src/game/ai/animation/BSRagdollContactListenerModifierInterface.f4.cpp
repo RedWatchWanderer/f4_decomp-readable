@@ -76,7 +76,7 @@ public:
 
     BSTArrayIterator<T> RemoveFastAt(BSTArrayIterator<T> aIter)
     {
-        const uint32_t uiIndex = (uint32_t)(aIter.pItem - Allocator::QBuffer());
+        const uint32_t uiIndex = (uint32_t)(aIter.pItem - static_cast<T*>(Allocator::QBuffer()));
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::QBuffer()) + uiIndex);
     }
@@ -84,7 +84,7 @@ public:
     // Removes the element and returns an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> aIter)
     {
-        const uint32_t uiIndex = (uint32_t)(aIter.pItem - Allocator::QBuffer());
+        const uint32_t uiIndex = (uint32_t)(aIter.pItem - static_cast<T*>(Allocator::QBuffer()));
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::QBuffer()) + uiIndex);
     }
@@ -304,7 +304,7 @@ public:
 
     unsigned int GetIndex(BSTArrayIterator<T> aWhere)
     {
-        return static_cast<unsigned int>(&*aWhere - this->QBuffer());
+        return static_cast<unsigned int>(&*aWhere - static_cast<T*>(this->QBuffer()));
     }
 
     void Remove(unsigned int aiIndex, unsigned int aiHowMany);  // Remove (src: PDB 1.10.155)
@@ -729,7 +729,7 @@ public:
 
     unsigned int GetIndex(BSTArrayIterator<T> aWhere)
     {
-        return static_cast<unsigned int>(&*aWhere - this->QBuffer());
+        return static_cast<unsigned int>(&*aWhere - static_cast<T*>(this->QBuffer()));
     }
 
     void Remove(unsigned int aiIndex, unsigned int aiHowMany);  // Remove (src: PDB 1.10.155)
@@ -841,7 +841,7 @@ public:
 
     unsigned int GetIndex(BSTArrayIterator<T> aWhere)
     {
-        return static_cast<unsigned int>(&*aWhere - this->QBuffer());
+        return static_cast<unsigned int>(&*aWhere - static_cast<T*>(this->QBuffer()));
     }
 
     void RemoveFast(unsigned int aiIndex, unsigned int aiHowMany);  // RemoveFast (src: PDB 1.10.155)

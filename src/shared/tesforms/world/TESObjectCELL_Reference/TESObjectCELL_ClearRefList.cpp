@@ -89,7 +89,7 @@ public:
     }
     BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> aIter)
     {
-        const unsigned int uiIndex = static_cast<unsigned int>(aIter.pCurrent - this->QBuffer());
+        const unsigned int uiIndex = static_cast<unsigned int>(aIter.pCurrent - static_cast<T*>(this->QBuffer()));
         RemoveFast(uiIndex);
         if (size == 0)
             return BSTArrayIterator<T>(0);

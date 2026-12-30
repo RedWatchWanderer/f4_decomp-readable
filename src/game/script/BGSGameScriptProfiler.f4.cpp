@@ -598,7 +598,7 @@ public:
     void Remove(uint32_t auiIndex, uint32_t auiCount);
 
     iterator RemoveAt(iterator aIter) {
-        uint32_t uiIndex = static_cast<uint32_t>(aIter.pCurrent - this->QBuffer());
+        uint32_t uiIndex = static_cast<uint32_t>(aIter.pCurrent - static_cast<T*>(this->QBuffer()));
         Remove(uiIndex, 1);
         if (size == 0) {
             return iterator(0);
@@ -2162,13 +2162,13 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }

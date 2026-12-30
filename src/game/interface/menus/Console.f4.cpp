@@ -2383,7 +2383,7 @@ public:
         return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
     }
 
-    unsigned int GetIndex(BSTArrayIterator<T> aIt) { return static_cast<unsigned int>(&*aIt - this->QBuffer()); }
+    unsigned int GetIndex(BSTArrayIterator<T> aIt) { return static_cast<unsigned int>(&*aIt - static_cast<T*>(this->QBuffer())); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> aIt)
     {

@@ -149,11 +149,11 @@ public:
             if (bshouldDelete) {
                 uint32_t uiIndex;
                 if (abRemoveFast) {
-                    uiIndex = (uint32_t)(it.pCur - this->data);
+                    uiIndex = (uint32_t)(it.pCur - static_cast<T*>(this->data));
                     RemoveFast(uiIndex, 1);
                     it = iterator(this, uiIndex);
                 } else {
-                    uiIndex = (uint32_t)(it.pCur - this->data);
+                    uiIndex = (uint32_t)(it.pCur - static_cast<T*>(this->data));
                     RemoveAt(uiIndex, 1);
                     it = iterator(this, uiIndex);
                 }

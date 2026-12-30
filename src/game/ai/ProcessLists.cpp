@@ -1702,7 +1702,7 @@ public:
     T *begin() { return !size ? 0 : static_cast<T *>(data); }
     T *end() { return !size ? 0 : static_cast<T *>(data) + size; }
     T *erase(iterator it) {
-        unsigned index = static_cast<unsigned>(it.pCurrent - data);
+        unsigned index = static_cast<unsigned>(it.pCurrent - static_cast<T *>(data));
         if (size == 1) {
             if (data) size = 0;
         } else {
@@ -15083,7 +15083,7 @@ struct EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
 // Removes the element the iterator points at and returns an iterator to the element that took its place.
 EntryIterator EntryArray::BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_RemoveAt(const EntryIterator& a_where)
 {
-	uint32_t index = (uint32_t)(a_where.m_entry - data);
+	uint32_t index = (uint32_t)(a_where.m_entry - (Entry18*)data);
 	BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_Remove(index, 1);
 	if (size == 0)
 		return EntryIterator(0);

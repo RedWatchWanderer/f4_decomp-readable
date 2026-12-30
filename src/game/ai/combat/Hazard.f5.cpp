@@ -233,9 +233,11 @@ public:
     }
 };
 
+class Actor;
+
 // src: PDB 1.10.155 (base NiPointer<Actor>)
 template <class TManager>
-class BSPointerHandleSmartPointer : public NiPointer<class Actor>
+class BSPointerHandleSmartPointer : public NiPointer<Actor>
 {
 public:
     BSPointerHandleSmartPointer() {}
@@ -785,9 +787,11 @@ public:
     }
 };
 
+class Actor;
+
 // src: PDB 1.10.155 (base NiPointer<Actor>)
 template <class TManager>
-class BSPointerHandleSmartPointer : public NiPointer<class Actor>
+class BSPointerHandleSmartPointer : public NiPointer<Actor>
 {
 public:
     BSPointerHandleSmartPointer() {}

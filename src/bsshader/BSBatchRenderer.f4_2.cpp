@@ -112,7 +112,7 @@ BSBatchRenderer::~BSBatchRenderer() throw() {
     // cookie. Clang's delete[] also reads the uninitialized high word.
     if (alphaGroups) {
         static_assert(sizeof(GeometryGroup) == 0x28, "geometry group stride");
-        char* cookie = alphaGroups - 8;
+        char* cookie = reinterpret_cast<char*>(alphaGroups) - 8;
         unsigned count;
         __builtin_memcpy(&count, cookie, sizeof(count));
         while (count)

@@ -1246,7 +1246,7 @@ struct DeadCountBSTArray : BSTArrayHeapAllocator, BSTArrayBase
 
     iterator Erase(iterator it)
     {
-        uint32_t index = static_cast<uint32_t>(it.ptr - data);
+        uint32_t index = static_cast<uint32_t>(it.ptr - static_cast<T*>(data));
         uint32_t moveCount = 1;
         uint32_t remaining = size - index - 1;
         if (remaining < moveCount)
@@ -3208,13 +3208,13 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }

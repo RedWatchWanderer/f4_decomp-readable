@@ -6729,7 +6729,7 @@ public:
 
     unsigned int GetIndex(BSTArrayIterator<T> aWhere)
     {
-        return static_cast<unsigned int>(&*aWhere - this->QBuffer());
+        return static_cast<unsigned int>(&*aWhere - static_cast<T*>(this->QBuffer()));
     }
 
     bool Insert(unsigned int aiIndex, const T& aValue);
