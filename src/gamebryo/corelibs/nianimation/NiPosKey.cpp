@@ -44,7 +44,7 @@ int NiPosKey_RegisterLoader()
         return 0;
     bRegistered_NiPosKey = 1;
     NiAnimationKey_ms_keysizes_6 = 0x10;
-    NiAnimationKey_ms_loaders_6 = (void*)NiPosKey_CreateFromStream;
+    NiAnimationKey_ms_loaders_6 = NiPosKey_CreateFromStream;
     NiAnimationKey_ms_inserts_6 = 0;
     NiAnimationKey_ms_saves_6 = NiPosKey_SaveToStream_address;
     NiAnimationKey_ms_copies_6 = NiPosKey_Copy_address;
@@ -54,7 +54,7 @@ int NiPosKey_RegisterLoader()
     NiAnimationKey_ms_interps_6 = NiPosKey_Interpolate;
     NiAnimationKey_ms_interpd1s_6 = NiPosKey_InterpolateD1;
     NiAnimationKey_ms_interpd2s_6 = NiPosKey_InterpolateD2;
-    NiAnimationKey_ms_equals_6 = (void*)NiPosKey_Equal;
+    NiAnimationKey_ms_equals_6 = NiPosKey_Equal;
     NiAnimationKey_ms_fillderived_6 = NiPosKey_FillDerivedVals_address;
     return 1;
 }
@@ -83,7 +83,7 @@ void NiPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiA
 	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiPosKey_Interpolate;
 	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiPosKey_InterpolateD1;
 	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiPosKey_InterpolateD2;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = (void*)NiPosKey_Equal;
+	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiPosKey_Equal;
 	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiPosKey_FillDerivedVals_address;
 }
 }   // namespace ns_NiPosKey_RegisterSupportedFunctions

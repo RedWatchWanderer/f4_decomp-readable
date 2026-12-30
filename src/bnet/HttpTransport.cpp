@@ -214,15 +214,15 @@ struct Cls_arg {
 
 extern "C" void* bnet_HttpTransport_OnCompleted(Cls* self, Cls_arg** arg)
 {
-    void* obj = *reinterpret_cast<void**>(arg);
+    void* obj = *arg;
     void** vtbl = *reinterpret_cast<void***>(obj);
     void* result = reinterpret_cast<void*(*)(void*)>(vtbl[3])(obj);
     self->unk38 = result;
-    void* obj2 = *reinterpret_cast<void**>(arg);
+    void* obj2 = *arg;
     void** vtbl2 = *reinterpret_cast<void***>(obj2);
     void* result2 = reinterpret_cast<void*(*)(void*)>(vtbl2[3])(obj2);
     if (result2 != nullptr) {
-        void* obj3 = *reinterpret_cast<void**>(arg);
+        void* obj3 = *arg;
         void** vtbl3 = *reinterpret_cast<void***>(obj3);
         void* result3 = reinterpret_cast<void*(*)(void*)>(vtbl3[3])(obj3);
         void** selfVtbl = *reinterpret_cast<void***>(self);
@@ -233,7 +233,7 @@ extern "C" void* bnet_HttpTransport_OnCompleted(Cls* self, Cls_arg** arg)
         void** vtbl4 = *reinterpret_cast<void***>(p);
         return reinterpret_cast<void*(*)(void*, void*)>(vtbl4[3])(p, arg);
     }
-    void* obj4 = *reinterpret_cast<void**>(arg);
+    void* obj4 = *arg;
     void** vtbl5 = *reinterpret_cast<void***>(obj4);
     return reinterpret_cast<void*(*)(void*)>(vtbl5[1])(obj4);
 }

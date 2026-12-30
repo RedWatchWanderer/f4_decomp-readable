@@ -123,7 +123,7 @@ ModuleHandle SecurityContext::LoadSecurityModule()
             MutexLock lock(errorMutex);
             bnet_impl_FixedVector_push_back_BNetErrorResult(errorLog, &error);
         }
-        return ModuleHandle(static_cast<HMODULE*>(0));
+        return ModuleHandle(0);
     }
 
     ModuleHandle handle(new (bnet_impl_Memory_s_allocator(sizeof(HMODULE))) HMODULE(module), ModuleFree(),
@@ -137,7 +137,7 @@ ModuleHandle SecurityContext::LoadSecurityModule()
             MutexLock lock(errorMutex);
             bnet_impl_FixedVector_push_back_BNetErrorResult(errorLog, &error);
         }
-        return ModuleHandle(static_cast<HMODULE*>(0));
+        return ModuleHandle(0);
     }
 
     PSecurityFunctionTableA table = init();
@@ -147,7 +147,7 @@ ModuleHandle SecurityContext::LoadSecurityModule()
             MutexLock lock(errorMutex);
             bnet_impl_FixedVector_push_back_BNetErrorResult(errorLog, &error);
         }
-        return ModuleHandle(static_cast<HMODULE*>(0));
+        return ModuleHandle(0);
     }
 
     functionTable = *table;

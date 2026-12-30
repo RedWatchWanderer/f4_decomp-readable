@@ -1895,7 +1895,7 @@ struct TableRef
                     entries[index].key = -2;
             }
             if (table)
-                ((Manager*)(*reinterpret_cast<void**>(&Scaleform_Memory_pGlobalHeap)))->unk60(table);
+                ((Manager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(table);
             table = 0;
         }
     }
@@ -2391,7 +2391,7 @@ bool Scaleform_GFx_ResourceWeakLib_ResourceNode_operator_eq(Object* node, Object
     if (node->m0 == 0)
     {
         StackObj20 tmp;
-        Object3* r = (Object3*)node->m8->vf1(&tmp);
+        Object3* r = node->m8->vf1(&tmp);
         bool result;
         if (r->m0 != 0 && key->m0 != 0)
             result = r->m0->vf5(r->m8, key);

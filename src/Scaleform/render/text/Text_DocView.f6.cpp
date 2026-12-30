@@ -2950,7 +2950,7 @@ bool ParagraphFormatter::HandleCustomWordWrap()
         }
         pwidths[p] = curW;
         desc.UseHyphenation = false;
-        bool handlerSucceeded = pDocView->pDocumentListener->View_OnLineFormat(*(DocView*)pDocView, desc);
+        bool handlerSucceeded = pDocView->pDocumentListener->View_OnLineFormat(*pDocView, desc);
         if (handlerSucceeded)
         {
             HyphenationRequested = desc.UseHyphenation;

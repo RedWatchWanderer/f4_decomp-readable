@@ -2295,7 +2295,7 @@ void AIProcess_RemoveQueuedItem(Object* apArg1, void* apArg2, int apArg3)
             {
                 break;
             }
-            if ((void*)cur->m8 == apArg2 && apArg3 == cur->m10)
+            if (cur->m8 == apArg2 && apArg3 == cur->m10)
             {
                 Object5* task = cur->m30;
                 found = true;

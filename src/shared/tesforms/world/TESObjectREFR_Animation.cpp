@@ -1269,7 +1269,7 @@ __forceinline static bool Setup(Object* self, SmartPtr* apArg2)
     Graph* graph = apArg2->m0;
     if (graph)
     {
-        void* sink1 = (uint8_t*)self - 0x48;
+        void* sink1 = self - 0x48;
         void* sink2 = 0;
         BSTEventSource_BSActiveGraphIfInactiveEvent_RegisterSink(&graph->m10, sink1 ? (uint8_t*)self - 0x18 : sink2);
         BSTEventSource_BSAnimationGraphEvent_RegisterSink(&apArg2->m0->m68, sink1 ? (uint8_t*)self - 0x10 : sink2);

@@ -36,7 +36,7 @@ struct ElementAllocator
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_ExternalIdAccountInfo(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
-    ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
+    ::new (a_where) Element(std::forward<Element>(a_value));
 }
 }   // namespace ns_std_Alloc_construct_Fn_ExternalIdAccountInfo
 
@@ -475,7 +475,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -735,7 +735,7 @@ struct Element {
 void std_Wrap_alloc_construct_ExternalIdAccountInfo(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_ExternalIdAccountInfo
 
@@ -1271,7 +1271,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -1451,7 +1451,7 @@ struct ElementAllocator
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_Entitlements_Item(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
-    ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
+    ::new (a_where) Element(std::forward<Element>(a_value));
 }
 }   // namespace ns_std_Alloc_construct_Fn_Entitlements_Item
 
@@ -1534,7 +1534,7 @@ struct FixedString64 {
 
 void std_Wrap_alloc_construct_Entitlements_Item(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Entitlements_Item
 
@@ -1551,7 +1551,7 @@ struct Element {
 void std_allocator_traits_construct_Entitlements_Item(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_allocator_traits_construct_Entitlements_Item
 
@@ -1621,7 +1621,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };

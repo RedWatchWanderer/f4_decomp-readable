@@ -147,13 +147,13 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->IncRef();
+        if (apPtr) const_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
         return apPtr;
     }
 
     static void Release(T* apPtr)
     {
-        if (apPtr && const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->DecRef() == 0)
+        if (apPtr && const_cast<BSIntrusiveRefCounted*>(apPtr)->DecRef() == 0)
             delete apPtr;
     }
 };
@@ -1180,7 +1180,7 @@ void ProcessLists::ForHighProcessArray<FindActorsToRespondToCrimeinHighListVisit
         const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& rHandle = HighActorHandleArray[uiIndex];
         NiPointer<Actor> spActor;
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(rHandle, spActor);
-        Actor* pActor = static_cast<Actor*>(spActor);
+        Actor* pActor = spActor;
         if (pActor)
         {
 

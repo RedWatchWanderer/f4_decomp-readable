@@ -167,7 +167,7 @@ __forceinline void hkArrayUtil_construct(T* t, int n)
 {
     for (int i = 0; i < n; ++i)
     {
-        ::new (static_cast<void*>(t + i)) T;
+        ::new ((t + i)) T;
     }
 }
 

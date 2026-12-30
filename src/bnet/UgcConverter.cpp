@@ -35,7 +35,7 @@ public:
     pointer allocate(size_type auiCount) { return static_cast<pointer>(bnet_impl_Memory_s_allocator(auiCount * sizeof(T))); }
     void deallocate(pointer apBlock, size_type) { bnet_impl_detail_ToValue_ctor_helper(apBlock); }
     size_type max_size() const { return size_t(-1) / sizeof(T); }
-    template <class U, class A> void construct(U* apWhere, A&& arValue) { ::new (static_cast<void*>(apWhere)) U(std::forward<A>(arValue)); }
+    template <class U, class A> void construct(U* apWhere, A&& arValue) { ::new (apWhere) U(std::forward<A>(arValue)); }
     template <class U> void destroy(U* apWhere) { apWhere->~U(); }
 };
 
@@ -334,8 +334,8 @@ public:
 
     __forceinline size_t size() const { return m_uiSize; }
     __forceinline bool UsesFixed() const { return m_pFirst == m_pLast; }
-    __forceinline T* Fixed() { return reinterpret_cast<T*>(m_acFixed); }
-    __forceinline const T* Fixed() const { return reinterpret_cast<const T*>(m_acFixed); }
+    __forceinline T* Fixed() { return m_acFixed; }
+    __forceinline const T* Fixed() const { return m_acFixed; }
     __forceinline size_t HeapCapacity() const { return m_pEnd - m_pFirst; }
     __forceinline size_t capacity() const { return !UsesFixed() ? HeapCapacity() : N; }
 
@@ -381,7 +381,7 @@ public:
 
     size_t size() const { return m_uiSize; }
     bool UsesFixed() const { return m_pFirst == m_pLast; }
-    T** Fixed() { return reinterpret_cast<T**>(m_acFixed); }
+    T** Fixed() { return m_acFixed; }
     T* const* Fixed() const { return reinterpret_cast<T* const*>(m_acFixed); }
     size_t HeapCapacity() const { return m_pEnd - m_pFirst; }
     size_t capacity() const { return !UsesFixed() ? HeapCapacity() : N; }
@@ -398,7 +398,7 @@ public:
 
     void Reallocate(size_t auiCount)
     {
-        T** pNew = static_cast<T**>(bnet_impl_Memory_s_allocator(auiCount * sizeof(T*)));
+        T** pNew = (bnet_impl_Memory_s_allocator(auiCount * sizeof(T*)));
         size_t uiUsed = m_pLast - m_pFirst;
         for (size_t i = 0; i < uiUsed; ++i) {
             pNew[i] = m_pFirst[i];
@@ -767,12 +767,12 @@ namespace bnet
 
             void construct(pointer ptr, const T& value)
             {
-                ::new ((void*)ptr) T(value);
+                ::new (ptr) T(value);
             }
 
             void construct(pointer ptr, T&& value)
             {
-                ::new ((void*)ptr) T(std::move(value));
+                ::new (ptr) T(std::move(value));
             }
 
             void destroy(pointer ptr)
@@ -1056,7 +1056,7 @@ namespace bnet
                             unsigned __int64 cap = static_cast<unsigned __int64>(m_dynamic._Myend - m_dynamic._Myfirst);
                             grow_raw(cap + (cap >> 1) + 1);
                         }
-                        ::new ((void*)m_dynamic._Mylast) T(m_dynamic._Myfirst[idx]);
+                        ::new (m_dynamic._Mylast) T(m_dynamic._Myfirst[idx]);
                     }
                     else
                     {
@@ -1065,7 +1065,7 @@ namespace bnet
                             unsigned __int64 cap = static_cast<unsigned __int64>(m_dynamic._Myend - m_dynamic._Myfirst);
                             grow_raw(cap + (cap >> 1) + 1);
                         }
-                        ::new ((void*)m_dynamic._Mylast) T(value);
+                        ::new (m_dynamic._Mylast) T(value);
                     }
                     ++m_dynamic._Mylast;
                     m_size = static_cast<unsigned __int64>(m_dynamic._Mylast - m_dynamic._Myfirst);
@@ -1078,10 +1078,10 @@ namespace bnet
                         grow_raw(required);
                         for (unsigned __int64 i = 0; i < m_size; ++i)
                         {
-                            ::new ((void*)m_dynamic._Mylast) T(static_data()[i]);
+                            ::new (m_dynamic._Mylast) T(static_data()[i]);
                             ++m_dynamic._Mylast;
                         }
-                        ::new ((void*)m_dynamic._Mylast) T(value);
+                        ::new (m_dynamic._Mylast) T(value);
                         ++m_dynamic._Mylast;
                         m_size = static_cast<unsigned __int64>(m_dynamic._Mylast - m_dynamic._Myfirst);
                     }
@@ -1218,7 +1218,7 @@ namespace bnet
 
             static void construct_at(Platform* ptr, const Platform& value)
             {
-                ::new ((void*)ptr) Platform(value);
+                ::new (ptr) Platform(value);
             }
 
             void push_back_dynamic(const Platform& value)
@@ -2609,8 +2609,8 @@ namespace _impl {
 template <class T, int N>
 struct FixedStorage {
     __declspec(align(8)) char acBytes[N * sizeof(T)];
-    T* Get() { return reinterpret_cast<T*>(acBytes); }
-    const T* Get() const { return reinterpret_cast<const T*>(acBytes); }
+    T* Get() { return acBytes; }
+    const T* Get() const { return acBytes; }
 };
 
 template <class T> class StdAllocator;
@@ -2629,8 +2629,8 @@ public:
 
     __forceinline size_t size() const { return m_uiSize; }
     __forceinline bool UsesFixed() const { return m_pFirst == m_pLast; }
-    __forceinline T* Fixed() { return reinterpret_cast<T*>(m_acFixed); }
-    __forceinline const T* Fixed() const { return reinterpret_cast<const T*>(m_acFixed); }
+    __forceinline T* Fixed() { return m_acFixed; }
+    __forceinline const T* Fixed() const { return m_acFixed; }
     __forceinline size_t HeapCapacity() const { return m_pEnd - m_pFirst; }
     __forceinline size_t capacity() const { return !UsesFixed() ? HeapCapacity() : N; }
 
@@ -2676,7 +2676,7 @@ public:
 
     size_t size() const { return m_uiSize; }
     bool UsesFixed() const { return m_pFirst == m_pLast; }
-    T** Fixed() { return reinterpret_cast<T**>(m_acFixed); }
+    T** Fixed() { return m_acFixed; }
     T* const* Fixed() const { return reinterpret_cast<T* const*>(m_acFixed); }
     size_t HeapCapacity() const { return m_pEnd - m_pFirst; }
     size_t capacity() const { return !UsesFixed() ? HeapCapacity() : N; }
@@ -2693,7 +2693,7 @@ public:
 
     void Reallocate(size_t auiCount)
     {
-        T** pNew = static_cast<T**>(bnet_impl_Memory_s_allocator(auiCount * sizeof(T*)));
+        T** pNew = (bnet_impl_Memory_s_allocator(auiCount * sizeof(T*)));
         size_t uiUsed = m_pLast - m_pFirst;
         for (size_t i = 0; i < uiUsed; ++i) {
             pNew[i] = m_pFirst[i];

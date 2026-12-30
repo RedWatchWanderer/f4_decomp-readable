@@ -332,7 +332,7 @@ void hkForwardingDisplayGeometryBuilder_buildDisplayGeometries(void* unused, voi
             created = 0;
 
         if (array->size == (int32_t)(array->sizeAndFlags & 0x3fffffff))
-            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (void*)array, 8);
+            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
 
         array->items[array->size] = created;
         ++array->size;

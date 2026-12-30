@@ -1059,7 +1059,7 @@ public:
         int n = reqNumInOut * SIZE_ELEM;
         void* p = bufAlloc(n);
         reqNumInOut = n / SIZE_ELEM;
-        return static_cast<T*>(p);
+        return p;
     }
 };
 
@@ -1239,7 +1239,7 @@ public:
     static __forceinline void constructWithArray(T* t, int n, const T* tcopy)
     {
         for (int i = 0; i < n; ++i)
-            new (reinterpret_cast<hkPlacementNewArg*>(t + i)) T(tcopy[i]);
+            new ((t + i)) T(tcopy[i]);
     }
 
 protected:

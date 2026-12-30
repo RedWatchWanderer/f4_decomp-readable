@@ -1791,7 +1791,7 @@ bool MagicTarget::CheckAddEffect(const AddTargetData& arData)
     MagicTarget* pTarget = this;
     if (arData.pEffectItem && EffectArchetypes::IsFlagSet(arData.pEffectItem->pEffectSetting->unknown0d0, 0x200)) {
         if (arData.pCaster)
-            pTarget = static_cast<MagicTarget*>(arData.pCaster);
+            pTarget = arData.pCaster;
     }
 
     ActiveEffect* pEffect = ActiveEffectFactory::Activate(arData.pCaster, arData.eCastingSource, arData.pSpell, arData.pEffectItem, arData.pSource, bWorn);

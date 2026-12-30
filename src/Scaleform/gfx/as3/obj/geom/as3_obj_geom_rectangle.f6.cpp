@@ -662,7 +662,7 @@ namespace Scaleform
                     {
                         if (reinterpret_cast<unsigned __int64>(pObject) & 1)
                         {
-                            pObject = reinterpret_cast<T*>(reinterpret_cast<unsigned __int64>(pObject) - 1);
+                            pObject = (reinterpret_cast<unsigned __int64>(pObject) - 1);
                         }
                         else
                         {
@@ -882,7 +882,7 @@ namespace Scaleform
                     {
                         if (reinterpret_cast<unsigned __int64>(pObject) & 1)
                         {
-                            pObject = reinterpret_cast<T*>(reinterpret_cast<unsigned __int64>(pObject) - 1);
+                            pObject = (reinterpret_cast<unsigned __int64>(pObject) - 1);
                         }
                         else
                         {
@@ -1100,7 +1100,7 @@ namespace Scaleform
                     {
                         if (reinterpret_cast<unsigned __int64>(pObject) & 1)
                         {
-                            pObject = reinterpret_cast<T*>(reinterpret_cast<unsigned __int64>(pObject) - 1);
+                            pObject = (reinterpret_cast<unsigned __int64>(pObject) - 1);
                         }
                         else
                         {
@@ -3176,7 +3176,7 @@ public:
         return m;
     }
 
-    T* Data() { return reinterpret_cast<T*>(M); }
+    T* Data() { return M; }
     void Transpose();
 
     void View(const Point3<T>& eyePt, const Point3<T>& zAxis, const Point3<T>& upVec)

@@ -717,7 +717,7 @@ public:
             uint32_t uiIndex = uiHandle & 0x1fffff;
             uint32_t uiAge = uiHandle & 0x3e00000;
             HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            arspObject = static_cast<T*>(rEntry.pObject);
+            arspObject = rEntry.pObject;
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != uiAge
                 || (static_cast<uint32_t>(arspObject->m_uiRefCount) >> 11) != uiIndex)
@@ -1032,7 +1032,7 @@ public:
     ~BSTSmartPointer()
     {
         T* p = pPtr;
-        if (p && _InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)) == 0)
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
             delete p;
     }
     T* operator->() const { return pPtr; }
@@ -1294,7 +1294,7 @@ public:
             uint32_t uiIndex = uiHandle & 0x1fffff;
             uint32_t uiAge = uiHandle & 0x3e00000;
             HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            arspObject = static_cast<T*>(rEntry.pObject);
+            arspObject = rEntry.pObject;
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != uiAge
                 || (static_cast<uint32_t>(arspObject->m_uiRefCount) >> 11) != uiIndex)

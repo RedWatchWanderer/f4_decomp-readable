@@ -3567,7 +3567,7 @@ public:
     SPtr() : pObject(0) {}
     SPtr(const SPtr& o) : pObject(o.pObject) {
         if (pObject) {
-            unsigned int* r = (unsigned int*)((char*)pObject + 0x20);
+            unsigned int* r = (unsigned int*)(pObject + 0x20);
             *r = (*r + 1) & 0x8fbfffff;
         }
     }
@@ -10601,7 +10601,7 @@ public:
     if ((int)k <= 9) return;
     if (IsWeakRef()) { ++*(int*)Bonus; return; }
     switch (k) {
-    case 10: ++*(int*)((char*)value.v[0] + 0x18); break;
+    case 10: ++*(int*)(value.v[0] + 0x18); break;
     case 11: case 12: case 13: case 14: case 15: { int* p=(int*)value.v[0]; if(p) p[8]=(p[8]+1)&0x8fbfffff; break; }
     case 16: case 17: { int* p=(int*)value.v[1]; if(p) p[8]=(p[8]+1)&0x8fbfffff; break; }
     }

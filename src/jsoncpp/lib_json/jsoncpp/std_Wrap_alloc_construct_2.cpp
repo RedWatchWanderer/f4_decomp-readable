@@ -32,6 +32,6 @@ namespace std
     void _Wrap_alloc<allocator<Json::Reader::StructuredError> >::construct<Json::Reader::StructuredError, Json::Reader::StructuredError>(
         Json::Reader::StructuredError* _Ptr, Json::Reader::StructuredError&& _V0)
     {
-        ::new ((void*)_Ptr) Json::Reader::StructuredError(_V0);
+        ::new (_Ptr) Json::Reader::StructuredError(_V0);
     }
 }

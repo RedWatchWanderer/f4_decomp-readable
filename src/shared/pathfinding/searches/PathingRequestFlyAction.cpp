@@ -901,7 +901,7 @@ void* PathingRequestFlyAction_QEntryIdle(Obj* self) { return self->m_value; }
 // @f4 0x140793c90
 namespace ns_PathingRequestFlyAction_QTarget {
 struct Obj { char m_pad[1]; };
-Obj* PathingRequestFlyAction_QTarget(Obj* self) { return (Obj*)((char*)self + 0x164); }
+Obj* PathingRequestFlyAction_QTarget(Obj* self) { return (Obj*)(self + 0x164); }
 }   // namespace ns_PathingRequestFlyAction_QTarget
 
 // @f4 0x142a66250

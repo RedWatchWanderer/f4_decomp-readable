@@ -3587,7 +3587,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 
@@ -12761,7 +12761,7 @@ namespace Scaleform
                     if (pObject)
                     {
                         if (reinterpret_cast<unsigned __int64>(pObject) & 1)
-                            pObject = reinterpret_cast<T*>(reinterpret_cast<unsigned __int64>(pObject) - 1);
+                            pObject = (reinterpret_cast<unsigned __int64>(pObject) - 1);
                         else
                             pObject->Release();
                     }
@@ -18050,7 +18050,7 @@ struct AllocatorDH
     static void* Alloc(void* pheap, UPInt size)
     {
         AllocInfo info(SID);
-        return ((MemoryHeap*)pheap)->Alloc(size, &info);
+        return (pheap)->Alloc(size, &info);
     }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };

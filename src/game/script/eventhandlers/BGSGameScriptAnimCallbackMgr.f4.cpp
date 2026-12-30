@@ -3294,7 +3294,7 @@ struct BSTSmartPointerIntrusiveRefCount
     static void Acquire(T* apPtr)
     {
         if (apPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&apPtr->uiRefCount));
+            _InterlockedIncrement(&apPtr->uiRefCount);
     }
     static void Release(T* apPtr)
     {
@@ -5771,7 +5771,7 @@ public:
     {
         uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
         if (index != 0xFFFFFFFF) {
-            T* slot = &static_cast<T*>(this->data)[index];
+            T* slot = &this->data[index];
             if (slot)
                 new (slot) T(item);
         }

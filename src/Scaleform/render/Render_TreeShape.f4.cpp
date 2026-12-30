@@ -1473,7 +1473,7 @@ public:
     const TreeNode::NodeData* GetShapeNodeData() const
     {
         TreeNode* node = HasParentShapeCache() ? GetParent()->pNode : pNode;
-        return (const TreeNode::NodeData*)node->GetDisplayData();
+        return node->GetDisplayData();
     }
 
     ShapeMeshProvider* GetMeshProvider() const

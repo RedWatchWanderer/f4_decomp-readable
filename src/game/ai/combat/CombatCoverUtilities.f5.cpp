@@ -1027,8 +1027,8 @@ public:
     void Deallocate();
 
     unsigned int QAllocSize() const { return uiAllocSize; }
-    void* QBuffer() { return uiUsingInternalBuffer ? static_cast<void*>(&Buffer.InternalA[0]) : Buffer.pExternal; }
-    const void* QBuffer() const { return uiUsingInternalBuffer ? static_cast<const void*>(&Buffer.InternalA[0]) : Buffer.pExternal; }
+    void* QBuffer() { return uiUsingInternalBuffer ? &Buffer.InternalA[0] : Buffer.pExternal; }
+    const void* QBuffer() const { return uiUsingInternalBuffer ? &Buffer.InternalA[0] : Buffer.pExternal; }
 
     unsigned int uiAllocSize : 31;
     unsigned int uiUsingInternalBuffer : 1;

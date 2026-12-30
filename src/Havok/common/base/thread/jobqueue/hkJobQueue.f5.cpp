@@ -286,7 +286,7 @@ inline void hkQueue<T>::setCapacity( int n )
 		releaseMemory();
 
 		// assign to new buffer and set capacity
-		m_data = (T*)p;
+		m_data = p;
 		m_capacity = n;
 	}
 }

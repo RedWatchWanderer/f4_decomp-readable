@@ -589,7 +589,7 @@ struct __declspec(align(16)) AlignedPoint3A : public NiPoint3A
     AlignedPoint3A operator*(float fScalar) const
     {
         AlignedPoint3A kResult;
-        *reinterpret_cast<__m128*>(&kResult) = _mm_mul_ps(*this, _mm_set1_ps(fScalar));
+        *&kResult = _mm_mul_ps(*this, _mm_set1_ps(fScalar));
         return kResult;
     }
 };

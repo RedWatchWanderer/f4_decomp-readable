@@ -140,7 +140,7 @@ template<int V0> class BSTSmallArrayHeapAllocator;
 template<> class BSTSmallArrayHeapAllocator<1024>
 {
 public:
-    __forceinline void* QBuffer() { return (uiAllocSize & 0x80000000) ? static_cast<void*>(LocalBuffer) : pHeapBuffer; }
+    __forceinline void* QBuffer() { return (uiAllocSize & 0x80000000) ? LocalBuffer : pHeapBuffer; }
 
     unsigned int uiAllocSize;   // 0x0 (high bit: the local buffer is in use)
     union

@@ -16,7 +16,7 @@ namespace BSCRC32
     inline unsigned int CRC(const T& arData, unsigned int auiStart, BSIntToType<4>)
     {
         unsigned int uiCRC;
-        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned int*>(&arData), auiStart);
+        GenerateCRC(uiCRC, *&arData, auiStart);
         return uiCRC;
     }
 

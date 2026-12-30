@@ -130,8 +130,8 @@ __int64 DebugText_GetDebugText(__int64 obj, float x, float afY, int value)
         do {
             ptr2 = *(__int64*)*(__int64*)cursor;
             if (!(x != *(float*)ptr2)) {
-                if (!(afY != *(float*)((char*)ptr2 + 4))) {
-                    if (*(int*)((char*)ptr2 + 8) == (int)(unsigned int)value) goto done;
+                if (!(afY != *(float*)(ptr2 + 4))) {
+                    if (*(int*)(ptr2 + 8) == (int)(unsigned int)value) goto done;
                 }
             }
             ++index2;
@@ -140,9 +140,9 @@ __int64 DebugText_GetDebugText(__int64 obj, float x, float afY, int value)
     }
     cursor2 = (__int64)pDebugTextList_0_fY;
     do {
-        if (!(x != *(float*)((char*)cursor2 - 4))) {
+        if (!(x != *(float*)(cursor2 - 4))) {
             if (!(afY != *(float*)cursor2)) {
-                if (*(int*)((char*)cursor2 + 4) == (int)(unsigned int)value) goto done2;
+                if (*(int*)(cursor2 + 4) == (int)(unsigned int)value) goto done2;
             }
         }
         cursor2 += 72;
@@ -150,7 +150,7 @@ __int64 DebugText_GetDebugText(__int64 obj, float x, float afY, int value)
     } while (cursor2 < (__int64)DebugText_GetDebugText_data);
     return 0;
     done:
-    value3 = *(__int64*)((char*)*(__int64*)*(__int64*)((char*)ptr + (__int64)index2 * 8) + 0x18);
+    value3 = *(__int64*)((char*)*(__int64*)*(__int64*)(ptr + (__int64)index2 * 8) + 0x18);
     return value3 != 0 ? value3 : (__int64)str_empty;
     done2:
     value4 = (int)index;

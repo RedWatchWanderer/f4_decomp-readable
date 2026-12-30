@@ -66,7 +66,7 @@ class BSTArray<T, BSScrapArrayAllocator> : public BSScrapArrayAllocator, public 
 public:
     unsigned int QSize() const { return size; }
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->data[auiIndex]; }
 
     unsigned int Add(const T& arItem);
 };

@@ -13550,7 +13550,7 @@ bool Cmd_AddFormToFormList_Execute(const SCRIPT_PARAMETER* parameters, const cha
             }
         } else if (Script_m_bSystemOutput) {
             ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            console->PrintLine("Form %s is not a form list.", reinterpret_cast<TESFormVirtuals58*>(formList)->GetFormEditorID());
+            console->PrintLine("Form %s is not a form list.", formList->GetFormEditorID());
         }
     }
     return true;
@@ -13665,7 +13665,7 @@ bool Cmd_RevertFormList_Execute(const SCRIPT_PARAMETER* parameters, const char* 
             }
         } else if (Script_m_bSystemOutput) {
             ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            console->PrintLine("Form %s is not a form list.", reinterpret_cast<TESFormVirtuals58*>(form)->GetFormEditorID());
+            console->PrintLine("Form %s is not a form list.", form->GetFormEditorID());
         }
     }
     return true;
@@ -13817,11 +13817,11 @@ bool Cmd_AddFormToLeveledList_Execute(const SCRIPT_PARAMETER* parameters, const 
                 const char* typeName = formEnumString_0_pFormString[reinterpret_cast<const uint8_t*>(form)[0x1A]].name;
                 ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
                 console->PrintLine("Leveled list %s cannot hold forms of type %s.",
-                                       reinterpret_cast<TESFormVirtuals58*>(listForm)->GetFormEditorID(), typeName);
+                                       listForm->GetFormEditorID(), typeName);
             }
         } else if (Script_m_bSystemOutput) {
             ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            console->PrintLine("Form %s is not a leveled list.", reinterpret_cast<TESFormVirtuals58*>(listForm)->GetFormEditorID());
+            console->PrintLine("Form %s is not a leveled list.", listForm->GetFormEditorID());
         }
         return true;
     }
@@ -13939,7 +13939,7 @@ bool Cmd_RevertLeveledList_Execute(const SCRIPT_PARAMETER* parameters, const cha
             }
         } else if (Script_m_bSystemOutput) {
             ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            console->PrintLine("Form %s is not a leveled list.", reinterpret_cast<TESFormVirtuals58*>(form)->GetFormEditorID());
+            console->PrintLine("Form %s is not a leveled list.", form->GetFormEditorID());
         }
     }
     return true;

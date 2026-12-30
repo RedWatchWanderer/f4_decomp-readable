@@ -10126,7 +10126,7 @@ using namespace hkbInternal::hks;
 // Q14: forced inline, as the game inlines it at every step of the secure loop.
 __forceinline bool validInstructionPointer(const HksClosure* closure, const hksInstruction* pc)
 {
-    return pc >= closure->m_method->instructions.data && pc <= closure->m_method->instructions.data + closure->m_method->instructions.size && ((const char*)pc - (const char*)closure->m_method->instructions.data) % sizeof(hksInstruction) == 0;
+    return pc >= closure->m_method->instructions.data && pc <= closure->m_method->instructions.data + closure->m_method->instructions.size && (pc - closure->m_method->instructions.data) % sizeof(hksInstruction) == 0;
 }
 
 // Byte code that is shared between states must not be rewritten; in the secure mode every step is checked as well.

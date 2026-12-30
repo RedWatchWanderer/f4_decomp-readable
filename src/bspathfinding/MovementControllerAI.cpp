@@ -546,7 +546,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
 public:
     void* GetData() {
-        return bLocal ? static_cast<void*>(kData.aLocal) : kData.pHeap;
+        return bLocal ? kData.aLocal : kData.pHeap;
     }
 
     union {
@@ -3519,7 +3519,7 @@ namespace ns_BSTArray_Add_MovementControllerAI_ActiveArbiterSmartPtr {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
-    __forceinline void* GetData() { return (capacityAndFlags & 0x80000000) ? static_cast<void*>(local) : heap; }
+    __forceinline void* GetData() { return (capacityAndFlags & 0x80000000) ? local : heap; }
     __forceinline uint32_t GetCapacity() const { return capacityAndFlags & 0x7fffffff; }
 
     uint32_t capacityAndFlags;

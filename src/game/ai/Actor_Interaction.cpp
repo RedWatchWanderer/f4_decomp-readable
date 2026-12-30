@@ -388,7 +388,7 @@ Actor* Actor::Actor_GetControllingActor_Actor_Interaction() throw()
     BSTSmartPointer spinteraction;
     if (TESObjectREFR_GetInteraction(this, spinteraction) && spinteraction && spinteraction->GetType() != 1)
         RefrInteraction_GetTargetAsActor(spinteraction.m_ptr, spmount);
-    return spmount ? (Actor*)spmount : this;
+    return spmount ? spmount : this;
 }
 }   // namespace ns_Actor_GetControllingActor_Actor_Interaction
 

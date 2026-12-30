@@ -214,7 +214,7 @@ void hkcdPlanarGeometryPlanesCollection_weldPlanes(Object* apArg1, void* apArg2)
         }
         (&value8->m0)[0] = 0;
         (&value8->mc)[0] = 0x80000000;
-        Object4* result4 = (Object4*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object4* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result4->m58->vf2(value8, 0x30);
         (&apArg1->m30)[0] = 0;
     }

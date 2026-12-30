@@ -730,7 +730,7 @@ namespace ns_BSTSmallArray_BSTTuple_int_BShkbAnimationGraph_PushediStateInfo_1_d
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -6152,7 +6152,7 @@ public:
         uint8_t local[SIZE];
     } storage;
     __forceinline uint32_t GetCapacity() const { return capacity & 0x7fffffffu; }
-    __forceinline void* GetData() { return (capacity & 0x80000000u) ? static_cast<void*>(storage.local) : storage.heap; }
+    __forceinline void* GetData() { return (capacity & 0x80000000u) ? storage.local : storage.heap; }
 };
 
 template <class T, class Allocator>
@@ -7420,7 +7420,7 @@ namespace ns_BSTArray_Clear_PushediStateInfo {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -7690,7 +7690,7 @@ void BSTArray_Clear_BSTSmartPointer_BShkbAnimationGraph(RefCountedArray* array, 
             RefCountedObject** entry = static_cast<RefCountedObject**>(array->allocator.data);
             do {
                 RefCountedObject* object = *entry;
-                if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0) {
+                if (object && _InterlockedDecrement(&object->refCount) == 0) {
                     object->DeleteThis(1);
                 }
                 ++entry;
@@ -9448,7 +9448,7 @@ void BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_ClearFront(Object
     }
     Object3* value = apArg1->m8;
     (*(__int64*)&apArg1->m30) += 8;
-    if ((void*)apArg1->m30 >= (void*)&value->m100)
+    if (apArg1->m30 >= (void*)&value->m100)
     {
         BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(apArg1, apArg2);
     }
@@ -10541,7 +10541,7 @@ BSTScatterTableEntry_BSFixedString_SavedPoseMatchingGenData const* BSTScatterTab
 {
     Entry const* result = 0;
     if (apTable) {
-        unsigned int mask = *(unsigned int*)((uint8_t*)this + 4) - 1;
+        unsigned int mask = *(unsigned int*)(this + 4) - 1;
         Entry const* entry = &apTable[mask & aHashValue];
         if (entry && entry->pNext) {
             void const* wanted = aKey.pData;
@@ -10551,7 +10551,7 @@ BSTScatterTableEntry_BSFixedString_SavedPoseMatchingGenData const* BSTScatterTab
                     break;
                 }
                 entry = entry->pNext;
-            } while (entry && entry != *(Entry**)((uint8_t*)this + 0x10));
+            } while (entry && entry != *(Entry**)(this + 0x10));
         }
     }
     return result;
@@ -11758,7 +11758,7 @@ public:
         void* data;
         char local[N];
     };
-    void* Items() { return (capacity & 0x80000000) ? (void*)local : data; }
+    void* Items() { return (capacity & 0x80000000) ? local : data; }
 };
 
 bool BSTArrayBase_InsertUninitialized(BSTArrayBase* apArray, BSTArrayBase::IAllocatorFunctor& arAllocator, void* apItems, uint32_t auiCapacity, uint32_t auiIndex, uint32_t auiItemSize);
@@ -11910,7 +11910,7 @@ public:
 struct BSTTupleIntBShkbAnimationGraph_PushediStateInfoArraySmall24 : BSTSmallArrayHeapAllocator<24>, BSTArrayBase {
     void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
@@ -11957,7 +11957,7 @@ public:
 struct BShkbAnimationGraph_PushedSpeedContourInfoArraySmall24 : BSTSmallArrayHeapAllocator<24>, BSTArrayBase {
     void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 };
 
 // Moves count items from srcIndex to destIndex inside the block.

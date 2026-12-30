@@ -324,7 +324,7 @@ private:
 // src: reasoned name, forwards the rotation keys and time interval to the key adjustment routine.
 void NiRotData::GuaranteeKeysAtStartAndEnd(float startTime, float endTime) {
     if (keyCount > 0) {
-        NiAnimationKey* adjustedKeys = reinterpret_cast<NiAnimationKey*>(keys);
+        NiAnimationKey* adjustedKeys = keys;
         NiAnimationKey_GuaranteeKeyAtStartAndEnd(KeyContent::Rotation, keyType, adjustedKeys, keyCount, startTime, endTime);
         keys = reinterpret_cast<NiRotKey*>(adjustedKeys);
     }
@@ -483,7 +483,7 @@ void* NiRotData_scalar_deleting_dtor(RotData* object, uint32_t flags)
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((void*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState((void*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), object, 0);
     }
 

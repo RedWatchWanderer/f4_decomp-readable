@@ -50,7 +50,7 @@ public:
         if (ptr && _InterlockedDecrement(&ptr->uiRefCount) == 0) {
             ptr->~T();
             if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
         }
     }

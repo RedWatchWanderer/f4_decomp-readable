@@ -1315,7 +1315,7 @@ extern base_dist[code];
     while (n <= 279) static_ltree_2[n++].Len = 7, bl_count[7]++;
     while (n <= 287) static_ltree_2[n++].Len = 8, bl_count[8]++;
 
-    gen_codes((ct_data *)static_ltree_2, L_CODES+1, bl_count);
+    gen_codes(static_ltree_2, L_CODES+1, bl_count);
 
     for (n = 0; n < D_CODES; n++) {
 extern static_dtree[n].Len;
@@ -2858,7 +2858,7 @@ extern base_dist[code];
     while (n <= 279) static_ltree_2[n++].Len = 7, bl_count[7]++;
     while (n <= 287) static_ltree_2[n++].Len = 8, bl_count[8]++;
 
-    gen_codes((ct_data *)static_ltree_2, L_CODES+1, bl_count);
+    gen_codes(static_ltree_2, L_CODES+1, bl_count);
 
     for (n = 0; n < D_CODES; n++) {
 extern static_dtree[n].Len;
@@ -4408,7 +4408,7 @@ extern base_dist[code];
     while (n <= 279) static_ltree_2[n++].Len = 7, bl_count[7]++;
     while (n <= 287) static_ltree_2[n++].Len = 8, bl_count[8]++;
 
-    gen_codes((ct_data *)static_ltree_2, L_CODES+1, bl_count);
+    gen_codes(static_ltree_2, L_CODES+1, bl_count);
 
     for (n = 0; n < D_CODES; n++) {
 extern static_dtree[n].Len;
@@ -6002,7 +6002,7 @@ extern base_dist[code];
     while (n <= 279) static_ltree_2[n++].Len = 7, bl_count[7]++;
     while (n <= 287) static_ltree_2[n++].Len = 8, bl_count[8]++;
 
-    gen_codes((ct_data *)static_ltree_2, L_CODES+1, bl_count);
+    gen_codes(static_ltree_2, L_CODES+1, bl_count);
 
     for (n = 0; n < D_CODES; n++) {
 extern static_dtree[n].Len;
@@ -7532,7 +7532,7 @@ extern base_dist[code];
     while (n <= 279) static_ltree_2[n++].Len = 7, bl_count[7]++;
     while (n <= 287) static_ltree_2[n++].Len = 8, bl_count[8]++;
 
-    gen_codes((ct_data *)static_ltree_2, L_CODES+1, bl_count);
+    gen_codes(static_ltree_2, L_CODES+1, bl_count);
 
     for (n = 0; n < D_CODES; n++) {
 extern static_dtree[n].Len;
@@ -9075,7 +9075,7 @@ extern base_dist[code];
     while (n <= 279) static_ltree_2[n++].Len = 7, bl_count[7]++;
     while (n <= 287) static_ltree_2[n++].Len = 8, bl_count[8]++;
 
-    gen_codes((ct_data *)static_ltree_2, L_CODES+1, bl_count);
+    gen_codes(static_ltree_2, L_CODES+1, bl_count);
 
     for (n = 0; n < D_CODES; n++) {
 extern static_dtree[n].Len;
@@ -10625,7 +10625,7 @@ extern base_dist[code];
     while (n <= 279) static_ltree_2[n++].Len = 7, bl_count[7]++;
     while (n <= 287) static_ltree_2[n++].Len = 8, bl_count[8]++;
 
-    gen_codes((ct_data *)static_ltree_2, L_CODES+1, bl_count);
+    gen_codes(static_ltree_2, L_CODES+1, bl_count);
 
     for (n = 0; n < D_CODES; n++) {
 extern static_dtree[n].Len;
@@ -12193,7 +12193,7 @@ extern base_dist[code];
     while (n <= 279) static_ltree_2[n++].Len = 7, bl_count[7]++;
     while (n <= 287) static_ltree_2[n++].Len = 8, bl_count[8]++;
 
-    gen_codes((ct_data *)static_ltree_2, L_CODES+1, bl_count);
+    gen_codes(static_ltree_2, L_CODES+1, bl_count);
 
     for (n = 0; n < D_CODES; n++) {
 extern static_dtree[n].Len;
@@ -12254,10 +12254,10 @@ void send_all_trees(deflate_state *s, int lcodes, int dcodes, int blcodes)
     }
     Tracev((stderr, "\nbl tree: sent %ld", s->bits_sent));
 
-    send_tree_internal_state_ct_data_s(s, (ct_data *)s->dyn_ltree, lcodes-1);
+    send_tree_internal_state_ct_data_s(s, s->dyn_ltree, lcodes-1);
     Tracev((stderr, "\nlit tree: sent %ld", s->bits_sent));
 
-    send_tree_internal_state_ct_data_s(s, (ct_data *)s->dyn_dtree, dcodes-1);
+    send_tree_internal_state_ct_data_s(s, s->dyn_dtree, dcodes-1);
     Tracev((stderr, "\ndist tree: sent %ld", s->bits_sent));
 }
 
@@ -13747,7 +13747,7 @@ extern base_dist[code];
     while (n <= 279) static_ltree_2[n++].Len = 7, bl_count[7]++;
     while (n <= 287) static_ltree_2[n++].Len = 8, bl_count[8]++;
 
-    gen_codes((ct_data *)static_ltree_2, L_CODES+1, bl_count);
+    gen_codes(static_ltree_2, L_CODES+1, bl_count);
 
     for (n = 0; n < D_CODES; n++) {
 extern static_dtree[n].Len;

@@ -1278,7 +1278,7 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 value)
     unsigned int value3;
     __int64 value4;
     __int64 value5;
-    flag = *(unsigned char*)((char*)obj + 0x31) == 0;
+    flag = *(unsigned char*)(obj + 0x31) == 0;
     if (flag != 0) {
         value2 = value;
         value3 = 1;
@@ -1291,7 +1291,7 @@ int BGSMotorAction_Action_Attach(__int64 obj, __int64 value)
         value3 = (unsigned int)value2 + 2;
         done:
         hknpActionManager_addAction(hknpBSWorld_getActionManager(value), (__int64)&value4, obj);
-        *(unsigned char*)((char*)obj + 0x31) = 1;
+        *(unsigned char*)(obj + 0x31) = 1;
         if (value2 != 0) {
             value5 = value2;
             if (value3 == 0) {

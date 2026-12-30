@@ -178,7 +178,7 @@ class BSTArray : public TArrayAllocator, public BSTArrayBase
 {
 public:
     const TArrayValue& operator[](unsigned int uiIndex) const { return static_cast<const TArrayValue*>(QBuffer())[uiIndex]; }
-    TArrayValue& operator[](unsigned int uiIndex) { return static_cast<TArrayValue*>(QBuffer())[uiIndex]; }
+    TArrayValue& operator[](unsigned int uiIndex) { return QBuffer()[uiIndex]; }
 };
 
 // src: PDB 1.10.155 (the teleport path: its spaces and doors arrays, its endpoints and its world-map-only flag)

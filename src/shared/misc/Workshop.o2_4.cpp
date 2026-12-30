@@ -3543,8 +3543,8 @@ struct Array
     uint32_t size;     // 0x30
 
     bool empty() const { return size == 0; }
-    void** begin() const { return empty() ? 0 : static_cast<void**>(data); }
-    void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
+    void** begin() const { return empty() ? 0 : data; }
+    void** end() const { return empty() ? 0 : data + size; }
 };
 
 struct Object
@@ -4242,7 +4242,7 @@ __forceinline void AppendNodeName(char* apPath, const char* apDelimiter, const W
 {
     if (strlen(apPath) > 0)
         strcat_s(apPath, MAX_PATH_LENGTH, apDelimiter);
-    strcat_s(apPath, MAX_PATH_LENGTH, TESFullName::GetFullName((const TESForm*)apNode->pFilterKeyword));
+    strcat_s(apPath, MAX_PATH_LENGTH, TESFullName::GetFullName(apNode->pFilterKeyword));
 }
 
 // src: PC_PDB_2019 0x1401f8dc0
@@ -4607,7 +4607,7 @@ bool IsValidSnapPoint(Object* apArg1)
         BSFixedString_ctor_char(&parentNameStr, "WorkshopConnectPoints");
         atexit_atonexit(atexit_anonymous_namespace_IsValidSnapPoint_parentNameStr);
     }
-    if (((((((apArg1->m0 != 0 && (void*)apArg1->m0->m10 != (void*)FixedStrings_strOriginPointString) && (void*)apArg1->m0->m10 != (void*)FixedStrings_strRotationPointString) && (void*)apArg1->m0->m10 != (void*)FixedStrings_strSinkMaxPointString) && (void*)apArg1->m0->m10 != (void*)FixedStrings_strForwardCastPointString) && (void*)apArg1->m0->m10 != (void*)FixedStrings_strWorkshopSnapPointString) && (void*)apArg1->m0->m10 != (void*)FixedStrings_strAttachLight) && (void*)apArg1->m0->m8 == (void*)parentNameStr)
+    if (((((((apArg1->m0 != 0 && apArg1->m0->m10 != FixedStrings_strOriginPointString) && apArg1->m0->m10 != FixedStrings_strRotationPointString) && apArg1->m0->m10 != FixedStrings_strSinkMaxPointString) && apArg1->m0->m10 != FixedStrings_strForwardCastPointString) && apArg1->m0->m10 != FixedStrings_strWorkshopSnapPointString) && apArg1->m0->m10 != FixedStrings_strAttachLight) && apArg1->m0->m8 == parentNameStr)
     {
         return true;
     }
@@ -7181,7 +7181,7 @@ ForEachResult CheckConsistencyLambda::Workshop_lambda_191f9eff_operator_call(Gri
     }
 
     if (fn.impl != nullptr)
-        fn.impl->destroy((void*)fn.impl != (void*)&fn);
+        fn.impl->destroy(fn.impl != (void*)&fn);
 
     return *m0 ? Continue : Stop;
 }
@@ -7332,7 +7332,7 @@ int VisitPowerLink::Workshop_lambda_8ba356db_operator_call(void* connector, int 
                     float weight = real_bf800000;
                     GridSaveArray* saveArray = *array;
                     (&scratch.itemArgument)[0] = item;
-                    BSTArray_Add_BSTTuple3((void*)saveArray, (void*)&scratch.itemArgument, weight, 0);
+                    BSTArray_Add_BSTTuple3(saveArray, (void*)&scratch.itemArgument, weight, 0);
 
                     RefObject* ref = (RefObject*)&item->handleRef;
                     long remaining = _InterlockedDecrement(&ref->refs);
@@ -11078,7 +11078,7 @@ bool Workshop_GetAvailableCount(unsigned int* auiTotalAvailable, unsigned int au
     unsigned int BuildCount = Workshop_GetBuildCount(pChild, &storedCount);
     *auiTotalAvailable = BuildCount;
     if (storedCount == 0) {
-        void* pConditions = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(pChild->pRecipe) + 0x58);
+        void* pConditions = (reinterpret_cast<uint8_t*>(pChild->pRecipe) + 0x58);
         if (!TESCondition_IsTrue_TESObjectREFR(pConditions, pPlayer_2, pPlayer_2)) {
             *auiTotalAvailable = 0;
         }
@@ -11169,7 +11169,7 @@ extern "C" void Workshop_SetFurnitureUsed(Cls* self, uint8_t flag)
     }
     TESObjectREFR_FreeUpAllMarkers(self);
     uint32_t i = 0;
-    void* resolved = (self->unk1a == 0x41) ? static_cast<void*>(self) : nullptr;
+    void* resolved = (self->unk1a == 0x41) ? self : nullptr;
     Sub* sub;
     if (resolved != nullptr) {
         sub = static_cast<Sub*>(TESObjectREFR_GetOriginalObjectReference(self));
@@ -11414,7 +11414,7 @@ void Object2::Workshop_CreateSharedWorkshopContainer()
     Object* value5;
     if (result2)
     {
-        value5 = ((Object*)TESObjectREFR_ctor(result2));
+        value5 = (TESObjectREFR_ctor(result2));
     }
     else
     {

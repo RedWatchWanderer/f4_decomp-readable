@@ -1747,7 +1747,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -2096,7 +2096,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -2461,7 +2461,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -3121,7 +3121,7 @@ public:
     }
 
     T& operator[](unsigned index) { return static_cast<T*>(this->data)[index]; }
-    const T& operator[](unsigned index) const { return static_cast<const T*>(this->data)[index]; }
+    const T& operator[](unsigned index) const { return this->data[index]; }
     iterator begin() { return iterator(FirstElement()); }
     iterator end() { return iterator(PastLastElement()); }
     const_iterator begin() const { return const_iterator(FirstElement()); }
@@ -4493,7 +4493,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     if (iBits != 0) {
         uint32_t iIndex = iBits & 0x1fffff;
         HandleTableEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        arOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        arOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) ||
             (rEntry.iHandleEntryBits & 0x3e00000) != (iBits & 0x3e00000) ||
             !arOut.m_pObject ||
@@ -4684,7 +4684,7 @@ __forceinline ExamineConfirmMenu::InitData* MakeBuildData(
     const BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>& rReq = *apGlobal->pRequired;
     const char* pTitle = sBuildBaseBot_uValue_str;
     return reinterpret_cast<ExamineConfirmMenu::InitData*>(
-        new (apMem) ExamineConfirmMenu::InitDataBuild(pTitle, reinterpret_cast<WorkbenchMenuBase*>(apMenu)->GetBuildName(), rReq, arConsumed));
+        new (apMem) ExamineConfirmMenu::InitDataBuild(pTitle, apMenu->GetBuildName(), rReq, arConsumed));
 }
 
 // src: PC_PDB_2019 0x140bade50

@@ -2831,7 +2831,7 @@ bool TextMeshProvider::CreateMeshData(const TextLayout* layout, Renderer2DImpl* 
         else
         {
             layer.M = m;
-            layer.pMesh = *new((Scaleform::MemAddressPtr)((void*)this))
+            layer.pMesh = *new((Scaleform::MemAddressPtr)(this))
                 Mesh(ren, this, viewMatrix, 0, (unsigned)i, meshGenFlags);
         }
     }
@@ -5476,7 +5476,7 @@ void TextMeshProvider::createVectorGlyph(unsigned layerIdx, Renderer2DImpl* ren,
     layer.SizeScale = sizeScale;
     if (!layer.pMeshKey->pMesh)
     {
-        layer.pMeshKey->pMesh = *new((Scaleform::MemAddressPtr)((void*)this))
+        layer.pMeshKey->pMesh = *new((Scaleform::MemAddressPtr)(this))
             Mesh(ren, layer.pMeshKey->GetKeySet(), scaling, 0, 0, meshGenFlags);
     }
     layer.pMesh = (Mesh*)layer.pMeshKey->pMesh.GetPtr();

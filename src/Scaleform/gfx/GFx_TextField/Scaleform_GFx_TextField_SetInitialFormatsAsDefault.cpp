@@ -109,9 +109,9 @@ void Scaleform::GFx::TextField::SetInitialFormatsAsDefault()
         v2 = Scaleform_Render_Text_TextFormat_Merge(sa8,s58,sf8);
         Scaleform_Render_Text_TextFormat_operator_assign(sf8,v2);
         Scaleform_Render_Text_TextFormat_dtor(s58);
-        v3 = Scaleform_Render_Text_ParagraphFormat_Merge((uint8_t *)&m_s120.f0,(uint8_t *)s58,(uint8_t *)&m_s148.f0);
+        v3 = Scaleform_Render_Text_ParagraphFormat_Merge((uint8_t *)&m_s120.f0,s58,(uint8_t *)&m_s148.f0);
         Scaleform_Render_Text_ParagraphFormat_operator_assign((uint8_t *)&m_s148.f0,v3);
-        Scaleform_Render_Text_ParagraphFormat_dtor((uint8_t *)s58);
+        Scaleform_Render_Text_ParagraphFormat_dtor(s58);
         Scaleform_Render_Text_ParagraphFormat_dtor((uint8_t *)&m_s120.f0);
         Scaleform_Render_Text_TextFormat_dtor(sa8);
     }

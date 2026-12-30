@@ -386,7 +386,7 @@ void Main::InitTES(NiNode* pScene)
     TES_InitializeWater(result);
 
     if (BSTSingletonSDMBase_pinstanceS_MainCullingCamera == 0) {
-        BSTSingletonSDMOpStaticBuffer_MainCullingCamera_QBuffer_cBuffer = (void*)MainCullingCamera_vftable;
+        BSTSingletonSDMOpStaticBuffer_MainCullingCamera_QBuffer_cBuffer = MainCullingCamera_vftable;
         BSTSingletonSDMBase_pinstanceS_MainCullingCamera = (uint64_t)&BSTSingletonSDMOpStaticBuffer_MainCullingCamera_QBuffer_cBuffer;
     }
 
@@ -8945,7 +8945,7 @@ void HUDSubtitleDisplayEvent_dtor(char* self)
     if (value1 != 0) {
         BSFixedStringCS_dtor((self + 0x8));
         BSFixedStringCS_dtor(self);
-        *reinterpret_cast<uint8_t*>((self + 0x10)) = 0;
+        *((self + 0x10)) = 0;
     }
 }
 }   // namespace ns_HUDSubtitleDisplayEvent_dtor

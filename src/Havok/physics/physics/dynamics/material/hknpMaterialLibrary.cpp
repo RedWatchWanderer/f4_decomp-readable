@@ -307,7 +307,7 @@ void hkFreeListArray_dtor_hknpMaterial(Object* array)
     for (index = 0; index < array->count; ++index) {
         Element* element = &array->data[index];
         if (!(element->unk1c < 0.0f))
-            hkStringPtr_dtor((void*)element);
+            hkStringPtr_dtor(element);
     }
 
     (&array->count)[0] = 0;
@@ -378,7 +378,7 @@ void hknpMaterialLibrary_dtor(Object* object)
     for (int index = 0; index < object->size; ++index) {
         Item* item = &object->data[index];
         if (!(item->threshold < 0.0f))
-            hkStringPtr_dtor((void*)item);
+            hkStringPtr_dtor(item);
     }
     (&object->size)[0] = 0;
     uint32_t capacity = object->capacity;
@@ -389,7 +389,7 @@ void hknpMaterialLibrary_dtor(Object* object)
     hkSignal_destroy(&object->nested20);
     hkSignal_destroy(&object->nested18);
     hkSignal_destroy(&object->nested10);
-    object->vtable = reinterpret_cast<uint8_t*>(&hkBaseObject_vftable);
+    object->vtable = &hkBaseObject_vftable;
 }
 }   // namespace ns_hknpMaterialLibrary_dtor
 

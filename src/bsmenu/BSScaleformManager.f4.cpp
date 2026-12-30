@@ -455,7 +455,7 @@ void BSScaleformManager::ParseFontConfig()
         Scaleform::Ptr<Scaleform::GFx::FontLib> spfontLib = pLoader->GetFontLib();
         Scaleform::Ptr<Scaleform::GFx::FontMap> spfontMap = pLoader->GetFontMap();
         while (parser.GetToken(token, " \n\r")) {
-            if (*(const char*)token == '[')
+            if (*token == '[')
                 break;
             if (!_stricmp("fontlib", token)) {
                 parser.GetToken(token, "\"");

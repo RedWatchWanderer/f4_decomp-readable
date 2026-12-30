@@ -1280,7 +1280,7 @@ public:
             if (page) {
                 pAvail = page->pNext;
             } else {
-                page = static_cast<Page*>(this->Allocate(sizeof(Page)));
+                page = (this->Allocate(sizeof(Page)));
             }
             if (page) {
                 page->pNext = 0;
@@ -1290,9 +1290,9 @@ public:
                 page = 0;
             }
             pCurr = page;
-            pCurrAddPos = reinterpret_cast<char*>(page);
+            pCurrAddPos = page;
             if (!pCurrHeadPos) {
-                pCurrHeadPos = reinterpret_cast<char*>(page);
+                pCurrHeadPos = page;
             }
         }
         char* pos = pCurrAddPos;
@@ -2617,7 +2617,7 @@ struct BSTSmartPointer {
             for (;;) {
                 const uint32_t oldCount = graph->refCount.value;
                 newCount = (((oldCount - 1) ^ oldCount) & 0xffffu) ^ oldCount;
-                if (_InterlockedCompareExchange(reinterpret_cast<InterlockedLong*>(&graph->refCount.value),
+                if (_InterlockedCompareExchange(&graph->refCount.value,
                                                 static_cast<long>(newCount), static_cast<long>(oldCount))
                     == static_cast<long>(oldCount))
                     break;
@@ -2903,7 +2903,7 @@ public:
             if (page) {
                 pAvail = page->pNext;
             } else {
-                page = static_cast<Page*>(this->Allocate(sizeof(Page)));
+                page = (this->Allocate(sizeof(Page)));
             }
             if (page) {
                 page->pNext = 0;
@@ -2913,9 +2913,9 @@ public:
                 page = 0;
             }
             pCurr = page;
-            pCurrAddPos = reinterpret_cast<char*>(page);
+            pCurrAddPos = page;
             if (!pCurrHeadPos) {
-                pCurrHeadPos = reinterpret_cast<char*>(page);
+                pCurrHeadPos = page;
             }
         }
         char* pos = pCurrAddPos;
@@ -3006,7 +3006,7 @@ void BSTObjectArena_ClearFront_BSTSmartPointerHavokRefCount(Object* apArg1, unsi
     }
     Object3* value = apArg1->m0;
     (*(__int64*)&apArg1->m28) += 8;
-    if ((void*)apArg1->m28 >= (void*)&value->m800)
+    if (apArg1->m28 >= (void*)&value->m800)
     {
         BSTObjectArena_RemoveHeadPage_BSTSmartPointerHavokRefCount(apArg1, apArg2);
     }
@@ -3736,7 +3736,7 @@ void BSTScatterTableKernel_NoOpFunctor_UniqueBehaviorServerHelper()
 // @f4 0x14171ae20
 namespace ns_BSTObjectArena_PageEnd_hkbBehaviorGraph {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_hkbBehaviorGraph(Obj* self) { return (Obj*)((char*)self + 0x800); }
+Obj* BSTObjectArena_PageEnd_hkbBehaviorGraph(Obj* self) { return (Obj*)(self + 0x800); }
 }   // namespace ns_BSTObjectArena_PageEnd_hkbBehaviorGraph
 
 // @f4 0x14171ae30

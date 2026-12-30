@@ -269,7 +269,7 @@ public:
     static void NoOpFunctor(const KeyType&, const ValueType&);
 
     BSTScatterTableKernel()
-        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy))
+        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_Object_BSTSetKeyValuePolicy)
     {
     }
 

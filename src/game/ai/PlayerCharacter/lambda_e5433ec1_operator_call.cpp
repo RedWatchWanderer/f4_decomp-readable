@@ -36,7 +36,7 @@ uint64_t PlayerCharacter_lambda_e5433ec1_operator_call(uint64_t a1,uint8_t *arAc
 LAB:
     if (self != (uint8_t *)0x0) {
         v1 = self + 8;
-        if (_InterlockedDecrement((long *)&*(int *)v1) == 0) {
+        if (_InterlockedDecrement((long *)&*v1) == 0) {
             (*(vfunc_t *)**(uint64_t **)self)(self,1);
         }
     }

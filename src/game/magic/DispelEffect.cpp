@@ -458,7 +458,7 @@ int Ctx::DispelAppropriateEffectsVisitor_operator_call(Holder* holder)
     Obj* obj = holder->obj;
     if (obj && obj != this->obj)
     {
-        Sub* sub = *(Sub**)((uint8_t*)obj + 0x48);
+        Sub* sub = *(Sub**)(obj + 0x48);
         if (sub->v103() == 0 || sub->v103() == 0xd)
         {
             Obj* selfObj = this->obj;

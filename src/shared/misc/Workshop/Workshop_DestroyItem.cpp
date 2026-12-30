@@ -114,7 +114,7 @@ namespace Workshop
     // src: PC_PDB_2019 0x140207b10
     void DestroyItem(const ContextData& arContext, RefrSmartPointer& arspRefr, bool aPreExisting, bool aRemovingAttachedWire, bool aBatch)
     {
-        TESObjectREFR* pRefr = (TESObjectREFR*)arspRefr;
+        TESObjectREFR* pRefr = arspRefr;
         if (!pRefr)
             return;
 
@@ -123,7 +123,7 @@ namespace Workshop
 
         RefrSmartPointer spworkshop;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop_hCurrentWorkshop, spworkshop);
-        bool bSpline = TESObjectREFR_IsSpline((TESObjectREFR*)arspRefr);
+        bool bSpline = TESObjectREFR_IsSpline(arspRefr);
         if (aPreExisting && !bStoreInWorkshop && !bSpline && spworkshop)
         {
             ExtraData* pExtra = (ExtraData*)TESObjectREFR_GetExtraData(spworkshop, 0xbf);
@@ -173,7 +173,7 @@ namespace Workshop
 
         if (IsWorkshopItem(*arspRefr))
         {
-            TESObjectREFR* pItem = (TESObjectREFR*)arspRefr;
+            TESObjectREFR* pItem = arspRefr;
             TESObjectREFR_SetLinkedRef(pItem, 0, Workshop_WorkshopItemKeyword_pForm);
             if (spworkshop && TESObjectREFR_GetBaseLocationRefType(pItem))
                 TESObjectREFR_GetCurrentLocation(spworkshop)->AddNewSpecialRef(pItem, 0);

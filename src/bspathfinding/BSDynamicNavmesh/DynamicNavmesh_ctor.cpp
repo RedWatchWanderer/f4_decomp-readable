@@ -52,7 +52,7 @@ class BSTSingletonSDM
 public:
     BSTSingletonSDM()
     {
-        BSTSingletonSDMBase_pinstanceS_DynamicNavmesh = reinterpret_cast<void*>(this);
+        BSTSingletonSDMBase_pinstanceS_DynamicNavmesh = this;
     }
 
     uint64_t unk00;

@@ -1562,7 +1562,7 @@ DynamicStorage32* DynamicStorage32_ScalarDeletingDestructor(DynamicStorage32* se
     self->mc = 0x80000000;
     if ((flags & 1) != 0)
     {
-        Object3* result2 = (Object3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result2->m58->vf2(self, 0x18);
     }
     return self;

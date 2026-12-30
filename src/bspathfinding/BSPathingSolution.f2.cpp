@@ -386,7 +386,7 @@ bool BSVirtualPathingNode_IsVirtualTeleportDoorNode(Key* key);
 
 struct KeyTrack {
     Key* Get(uint32_t i) { return &((Key*)GetData())[i]; }
-    void* GetData() { return (capacity & 0x80000000) ? (void*)local : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
     void BSPathingSolution_GetPrevAndNextNodeIndex(float time, uint32_t* index, uint32_t* nextIndex);
 
     char pad00[8];

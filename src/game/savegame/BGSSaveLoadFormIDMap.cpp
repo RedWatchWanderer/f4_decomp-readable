@@ -204,8 +204,8 @@ extern "C" void BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingle
 extern "C" void BGSSaveLoadFormIDMap_ClearMaps(void* self, uint8_t flag)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(p + 8, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton), flag);
-    BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(p + 0x38, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton), flag);
+    BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(p + 8, &BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton, flag);
+    BSTScatterTableBase_KillTable_BGSAnimationSubGraphDataSingleton(p + 0x38, &BSTScatterTableKernel_NoOpFunctor_BGSAnimationSubGraphDataSingleton, flag);
 }
 
 // @f4 0x140cdb160

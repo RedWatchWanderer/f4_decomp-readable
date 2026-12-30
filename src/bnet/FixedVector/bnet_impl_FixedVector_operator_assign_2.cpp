@@ -32,7 +32,7 @@ namespace _impl
         pointer allocate(size_type n) { return static_cast<pointer>(bnet_impl_Memory_s_allocator(n * sizeof(T))); }
         void deallocate(pointer p, size_type) { bnet_impl_detail_ToValue_ctor_helper(p); }
         size_type max_size() const { return size_t(-1) / sizeof(T); }
-        template <class U, class A> void construct(U* p, A&& a) { ::new (static_cast<void*>(p)) U(std::forward<A>(a)); }
+        template <class U, class A> void construct(U* p, A&& a) { ::new (p) U(std::forward<A>(a)); }
         template <class U> void destroy(U* p) { p->~U(); }
     };
 

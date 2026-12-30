@@ -412,7 +412,7 @@ public:
     virtual ~NiObject();
 
     NiObject* Clone(NiCloningProcess& arCloning);
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
 
     uint32_t m_uiRefCount;
 };

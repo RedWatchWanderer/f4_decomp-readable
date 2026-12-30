@@ -609,7 +609,7 @@ extern "C" void hkbBehaviorGraph_copySyncInfo_0_1(Cls* self, void* from, Cls* to
     }
     void* dst = to->unk78;
     hkString_memCpy(dst, rdi, 0xa8);
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(dst) + 0x8e) = 0;
+    *(reinterpret_cast<uint8_t*>(dst) + 0x8e) = 0;
 }
 }   // namespace ns_hkbBehaviorGraph_copySyncInfo_0_1
 
@@ -1451,7 +1451,7 @@ void hkbNode_discardNodeInfo(Object* apArg1)
         }
         value->m28 = 0;
         value->m34 = 0x80000000;
-        Object4* result2 = (Object4*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object4* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result2->m58->vf2(value, 0x40);
         apArg1->m48 = 0;
         return;

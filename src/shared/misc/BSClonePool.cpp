@@ -118,7 +118,7 @@ struct BSAutoLockDefaultPolicy<BSNonReentrantSpinLock> {
     static void Lock(BSNonReentrantSpinLock& lock)
     {
         unsigned int attempts = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&lock.uiLock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&lock.uiLock, 1, 0) != 0) {
             if (attempts < 10000) {
                 ++attempts;
                 Sleep(0);
@@ -132,7 +132,7 @@ struct BSAutoLockDefaultPolicy<BSNonReentrantSpinLock> {
     static void Unlock(BSNonReentrantSpinLock& lock)
     {
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&lock.uiLock), 0);
+        _InterlockedExchange(&lock.uiLock, 0);
     }
 };
 
@@ -229,7 +229,7 @@ public:
             BSClonePools::ClonePool* previous = pointer;
             pointer = pool;
             if (pointer) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&pointer->refCount));
+                _InterlockedIncrement(&pointer->refCount);
             }
             BSTSmartPointerIntrusiveRefCount<BSClonePools::ClonePool>::Release(previous);
         }
@@ -883,7 +883,7 @@ struct RefPointer {
     RefPointer(RefCounted* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(&object->refCount);
         }
     }
     RefCounted* object;

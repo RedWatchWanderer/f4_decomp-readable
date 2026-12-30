@@ -1908,7 +1908,7 @@ keyMods = keyboard->GetKeyModifiers();
 unsigned char checkCount = GetAVM()->ExtensionsEnabled ? 16 : 1;
 unsigned changeMask = mouse.GetPrevButtonsState() ^ mouse.GetButtonsState();
 
-InteractiveObject* topSafe = topObj ? topObj.GetPtr() : static_cast<InteractiveObject*>(pStage.GetPtr());
+InteractiveObject* topSafe = topObj ? topObj.GetPtr() : pStage.GetPtr();
 
 if (mouse.GetPrevButtonsState() & GFx::MouseState::MouseButton_Left)
 {
@@ -2125,7 +2125,7 @@ if ((mouse.GetPrevButtonsState() & buttonMask) == 0)
 {
     ButtonEventId evt(EventId::Event_MouseDown, mouseIndex);
     evt.KeysState = keyMods;
-    InteractiveObject* activeSafe = activeObj ? activeObj.GetPtr() : static_cast<InteractiveObject*>(pStage.GetPtr());
+    InteractiveObject* activeSafe = activeObj ? activeObj.GetPtr() : pStage.GetPtr();
     evt.ButtonId = buttonIdx;
     activeSafe->OnMouseEvent(evt);
     mouse.SetMouseButtonDownEntity(buttonIdx, activeSafe);

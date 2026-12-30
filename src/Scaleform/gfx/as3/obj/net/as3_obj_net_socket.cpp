@@ -4190,7 +4190,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_27(const void* formal, VM* vm, con
     UnboxArgV0<unsigned long> args;
 
     args.Vm = vm;
-    char* instance = (char*)obj->value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_27_at_8;
+    char* instance = obj->value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_27_at_8;
     args.Result = result;
     args.r = 0;
     Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_27(instance, &args.r);
@@ -4619,7 +4619,7 @@ extern "C" void Scaleform_MsgFormat_FormatD1_unsigned_int(MsgFormat* self, int* 
             else
             {
                 if (pool->pHeap != nullptr)
-                    buffer = (char*)((MemoryHeapVTable*)pool->pHeap->vtable)->Alloc(pool->pHeap, 0x60, 8, nullptr);
+                    buffer = (char*)(pool->pHeap->vtable)->Alloc(pool->pHeap, 0x60, 8, nullptr);
                 else
                     buffer = (char*)((MemoryHeapVTable*)((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->vtable)->Alloc((MemoryHeap*)Scaleform_Memory_pGlobalHeap, 0x60, 8, nullptr);
             }
@@ -6391,7 +6391,7 @@ struct AllocatorDH
     static void* Alloc(void* pheap, UPInt size)
     {
         AllocInfo info(SID);
-        return ((MemoryHeap*)pheap)->Alloc(size, &info);
+        return (pheap)->Alloc(size, &info);
     }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
@@ -6750,7 +6750,7 @@ struct AllocatorDH
     static void* Alloc(void* pheap, UPInt size)
     {
         AllocInfo info(SID);
-        return ((MemoryHeap*)pheap)->Alloc(size, &info);
+        return (pheap)->Alloc(size, &info);
     }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
@@ -7364,7 +7364,7 @@ struct AllocatorDH
     static void* Alloc(void* pheap, UPInt size)
     {
         AllocInfo info(SID);
-        return ((MemoryHeap*)pheap)->Alloc(size, &info);
+        return (pheap)->Alloc(size, &info);
     }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
@@ -9566,7 +9566,7 @@ struct UnboxArgV2 {
     void* v1;
     ASString v2;
 
-    UnboxArgV2() : v2(static_cast<ASStringNode*>(0)) {}
+    UnboxArgV2() : v2(0) {}
 };
 
 // src: PC_PDB_2019 0x1421c2340
@@ -11753,20 +11753,20 @@ __int64 Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor(__int64 obj)
     __int64 value3;
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits();
     *(__int64*)obj = (__int64)Scaleform_GFx_AS3_Instances_fl_net_URLRequest_vftable;
-    __int64 ptr = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)obj + 0x28) + 0x80) + 0x10) + 0x208) + 64;
-    *(__int64*)((char*)obj + 0x40) = ptr;
-    *(int*)((char*)ptr + 0x18) += 1;
-    *(int*)((char*)obj + 0x48) = 0;
-    *(__int64*)((char*)obj + 0x50) = 0;
-    __int64 value = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)obj + 0x28) + 0x80) + 0x10) + 0x208);
+    __int64 ptr = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80) + 0x10) + 0x208) + 64;
+    *(__int64*)(obj + 0x40) = ptr;
+    *(int*)(ptr + 0x18) += 1;
+    *(int*)(obj + 0x48) = 0;
+    *(__int64*)(obj + 0x50) = 0;
+    __int64 value = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80) + 0x10) + 0x208);
     __int64 ptr2 = Scaleform_GFx_ASStringManager_CreateStringNode_char(value, (__int64)str_GET);
     __int64 value2 = (__int64)&value3;
-    *(__int64*)((char*)obj + 0x68) = ptr2;
-    *(int*)((char*)ptr2 + 0x18) += 1;
-    __int64 ptr3 = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)obj + 0x28) + 0x80) + 0x10) + 0x208) + 64;
-    *(__int64*)((char*)obj + 0x70) = ptr3;
-    *(int*)((char*)ptr3 + 0x18) += 1;
-    __int64 value4 = *(__int64*)((char*)*(__int64*)((char*)obj + 0x28) + 0x80);
+    *(__int64*)(obj + 0x68) = ptr2;
+    *(int*)(ptr2 + 0x18) += 1;
+    __int64 ptr3 = *(__int64*)((char*)*(__int64*)((char*)*(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80) + 0x10) + 0x208) + 64;
+    *(__int64*)(obj + 0x70) = ptr3;
+    *(int*)(ptr3 + 0x18) += 1;
+    __int64 value4 = *(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80);
     *(__int64*)((char*)obj + 0x78) = *(__int64*)Scaleform_GFx_AS3_VM_MakeArray(value4, value2);
     return obj;
 }
@@ -17760,7 +17760,7 @@ extern "C" bool Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_HasEventHa
 extern "C" void Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ExecuteProgressEvent(URLLoader* self, unsigned long bytesLoaded, unsigned long totalBytes)
 {
     ASString evtName;
-    evtName.node = ((Level3*)((Level2*)((Level1*)self->context)->field80)->field2d0)->field2a0;
+    evtName.node = ((Level3*)((Level2*)(self->context)->field80)->field2d0)->field2a0;
     ++evtName.node->refCount;
 
     if (Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_HasEventHandler(self, evtName, false))
@@ -18187,7 +18187,7 @@ public:
     }
 
 private:
-    const Entry& E(unsigned __int64 index) const { return reinterpret_cast<const Entry*>(pTable + 1)[index]; }
+    const Entry& E(unsigned __int64 index) const { return (pTable + 1)[index]; }
 
     template <class K>
     __int64 findIndexAlt(const K& key) const
@@ -19332,7 +19332,7 @@ namespace Scaleform
 
         static void ConstructArray(void* p, UPInt count)
         {
-            T* pdata = static_cast<T*>(p);
+            T* pdata = p;
             for (UPInt i = 0; i < count; ++i)
                 ::new (pdata + i) T;
         }
@@ -22843,36 +22843,36 @@ void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_requestHeadersSet(__int64 obj
     unsigned int value5;
     if (obj2 != 0) {
         index = 0;
-        if ((unsigned __int64)*(__int64*)((char*)obj2 + 0x40) > (unsigned __int64)index) {
+        if ((unsigned __int64)*(__int64*)(obj2 + 0x40) > (unsigned __int64)index) {
             do {
-                ptr = *(__int64*)((char*)obj + 0x28);
+                ptr = *(__int64*)(obj + 0x28);
                 value = index;
-                value2 = *(__int64*)((char*)*(__int64*)((char*)ptr + 0x80) + 0x1a0);
+                value2 = *(__int64*)((char*)*(__int64*)(ptr + 0x80) + 0x1a0);
                 value3 = Scaleform_GFx_AS3_Impl_SparseArray_At(obj2 + 64, value);
-                value4 = *(__int64*)((char*)*(__int64*)((char*)obj + 0x28) + 0x80);
+                value4 = *(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80);
                 if (Scaleform_GFx_AS3_VM_IsOfType(value4, value3, (__int64)str_flash_net_URLRequestHeader, value2) == 0) return;
                 index = index + 1;
-            } while ((unsigned __int64)index < (unsigned __int64)*(__int64*)((char*)obj2 + 0x40));
+            } while ((unsigned __int64)index < (unsigned __int64)*(__int64*)(obj2 + 0x40));
         }
     }
-    if (obj2 != *(__int64*)((char*)obj + 0x78)) {
+    if (obj2 != *(__int64*)(obj + 0x78)) {
         if (obj2 != 0) {
-            *(int*)((char*)obj2 + 0x20) = ((unsigned int)*(int*)((char*)obj2 + 0x20) + 1) & -1883242497;
+            *(int*)(obj2 + 0x20) = ((unsigned int)*(int*)(obj2 + 0x20) + 1) & -1883242497;
         }
-        ptr2 = *(__int64*)((char*)obj + 0x78);
+        ptr2 = *(__int64*)(obj + 0x78);
         if (ptr2 != 0) {
             if (((unsigned char)ptr2 & 1) != 0) {
-                *(__int64*)((char*)obj + 0x78) = ptr2 + -1;
+                *(__int64*)(obj + 0x78) = ptr2 + -1;
                 goto done;
             }
-            value5 = *(int*)((char*)ptr2 + 0x20);
+            value5 = *(int*)(ptr2 + 0x20);
             if ((value5 & 4194303) != 0) {
-                *(int*)((char*)ptr2 + 0x20) = value5 - 1;
+                *(int*)(ptr2 + 0x20) = value5 - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ptr2);
             }
         }
         done:
-        *(__int64*)((char*)obj + 0x78) = obj2;
+        *(__int64*)(obj + 0x78) = obj2;
     }
     return;
 }

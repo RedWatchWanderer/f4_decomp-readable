@@ -3160,7 +3160,7 @@ bool LocalScript::Script_IsCurrentFurnitureRefConditionFunction(ConditionCheckPa
     uint32_t handle;
     afReturnValue = 0.0f;
     LocalActor* actor = (arData.pActionRef ? AsActor(arData.pActionRef) : 0);
-    if (actor && (void*)SmartPtr().Lookup(AIProcess_GetCurrentFurniture(actor->pCurrentProcess, &handle)).ptr == apParam1)
+    if (actor && SmartPtr().Lookup(AIProcess_GetCurrentFurniture(actor->pCurrentProcess, &handle)).ptr == apParam1)
         afReturnValue = 1.0f;
     if (Script_m_bSystemOutput)
         BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("IsCurrentFurnitureRef>> %0.2f", afReturnValue);

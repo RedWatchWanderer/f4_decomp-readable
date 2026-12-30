@@ -1197,12 +1197,12 @@ uint32_t BGSActorBindings_lambda_7c024ea4_operator_call(char* self, char* arStac
     char* value1 = *reinterpret_cast<char**>((arStack + 0x18));
     uint8_t result2 = ExtraDataList_GetQuickkeyIndex(value1);
     char* value3 = *reinterpret_cast<char**>(self);
-    uint8_t value4 = *reinterpret_cast<uint8_t*>(value3);
+    uint8_t value4 = *value3;
     if (result2 == value4) {
-        *reinterpret_cast<uint8_t*>(value3) = 0xFF;
+        *value3 = 0xFF;
     }
     char* value5 = *reinterpret_cast<char**>(self);
-    uint8_t value6 = *reinterpret_cast<uint8_t*>(value5);
+    uint8_t value6 = *value5;
     bool value7 = value6 != 0xFF;
     return value7;
 }
@@ -4321,7 +4321,7 @@ void GameScript_mem_Actor_StopCombat(char* apVM, char* auiStackID, char* apSelf)
 {
     char* value1 = *reinterpret_cast<char**>((apSelf + 0x328));
     if (value1 != 0) {
-        *reinterpret_cast<uint8_t*>((value1 + 0x189)) = 1;
+        *((value1 + 0x189)) = 1;
     } else {
         char* value2 = TESObjectREFR_pPlayerRefr;
         if (apSelf == value2) {
@@ -4640,7 +4640,7 @@ struct ObjectReference
     {
         const size_t parentCellOffset = 0xb8;
         return *reinterpret_cast<Cell* const*>(
-            reinterpret_cast<const char*>(this) + parentCellOffset);
+            this + parentCellOffset);
     }
 };
 
@@ -9522,7 +9522,7 @@ void Holder::Visit(Ctx* ctx)
 {
     for (Actor* actor : actors) {
         if (actor->Check170()) {
-            if (TESObjectREFR_WearingObject(*(void**)ctx->first, actor, 0)) {
+            if (TESObjectREFR_WearingObject(*ctx->first, actor, 0)) {
                 *ctx->flag = 1;
                 break;
             }

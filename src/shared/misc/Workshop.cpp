@@ -6704,7 +6704,7 @@ extern "C" int GridCellArray_ForEachAttachedCell_lambda_d67039b4(Cls* self, void
                 do {
                     void* rax = GridCellArray_Get(self, ebp, ebx);
                     void* rcx = *static_cast<void**>(rax);
-                    if (rcx != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rcx) + 0x44) == 8) {
+                    if (rcx != nullptr && *(reinterpret_cast<uint8_t*>(rcx) + 0x44) == 8) {
                         if (b != nullptr) {
                             if (b != rcx) {
                                 goto next;
@@ -21469,7 +21469,7 @@ BSTArray_TESObjectREFR_BSScrapArrayAllocator* BSTArray_TESObjectREFR_BSScrapArra
     this_->allocator.capacity = 0;
     BSTArrayBase_ctor(&this_->base);
     BSTArrayAllocatorFunctor_BSScrapArrayAllocator arFunctor;
-    arFunctor.__vftable = (const void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    arFunctor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     arFunctor.pAllocator = &this_->allocator;
     BSTArrayBase_InitialReserve(&this_->base, &arFunctor, aiReserveSize, 8);
     return this_;

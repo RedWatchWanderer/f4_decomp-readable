@@ -374,7 +374,7 @@ template <class TElement, class TAllocator> class BSTArray : public TAllocator, 
     {
         unsigned int index;
         {
-            BSTArrayAllocatorFunctor<TAllocator> functor((TAllocator*)this);
+            BSTArrayAllocatorFunctor<TAllocator> functor(this);
             index = this->AddUninitialized(functor, this->capacity, (unsigned int)sizeof(TElement));
         }
         if (index != 0xffffffffu)
@@ -389,12 +389,12 @@ template <class TElement, class TAllocator> class BSTArray : public TAllocator, 
     }
     void SetAllocSize(unsigned int uiNewCapacity)
     {
-        BSTArrayAllocatorFunctor<TAllocator> functor((TAllocator*)this);
+        BSTArrayAllocatorFunctor<TAllocator> functor(this);
         BSTArrayBase::SetAllocSize(functor, this->capacity, uiNewCapacity, (unsigned int)sizeof(TElement));
     }
     void InitialReserve(unsigned int uiCount)
     {
-        BSTArrayAllocatorFunctor<TAllocator> functor((TAllocator*)this);
+        BSTArrayAllocatorFunctor<TAllocator> functor(this);
         BSTArrayBase::InitialReserve(functor, uiCount, (unsigned int)sizeof(TElement));
     }
     TElement& operator[](unsigned int uiIndex)
@@ -420,7 +420,7 @@ class TESFurniture
     const BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>& GetMarkers() const
     {
         return *reinterpret_cast<const BSTArray<BSFurnitureMarker, BSTArrayHeapAllocator>*>(
-            reinterpret_cast<const unsigned char*>(this) + 0x188);
+            this + 0x188);
     }
 };
 

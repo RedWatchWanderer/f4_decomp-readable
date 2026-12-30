@@ -1528,7 +1528,7 @@ void *hkcdVertexGeometry_VPolygonCollection_scalar_deleting_dtor(hkDerivedStub *
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0)
         static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * (int)sizeof(int));
-    ::new (static_cast<void *>(self)) hkBaseObject();
+    ::new (self) hkBaseObject();
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
     if (flags & 1) {
@@ -1562,7 +1562,7 @@ void *hkcdVertexGeometry_VPolygonCollectionBase_scalar_deleting_dtor(hkDerivedSt
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0)
         static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * (int)sizeof(int));
-    ::new (static_cast<void *>(self)) hkBaseObject();
+    ::new (self) hkBaseObject();
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
     if (flags & 1) {
@@ -3578,7 +3578,7 @@ public:
     void pushBackImpl(const T& e) {
         if (this->m_size == this->getCapacity())
             hkArrayUtil::_reserveMore(Allocator::get(), this, sizeof(T));
-        ::new (static_cast<void*>(this->m_data + this->m_size)) T(e);
+        ::new ((this->m_data + this->m_size)) T(e);
         this->m_size++;
     }
     ~hkArray() {

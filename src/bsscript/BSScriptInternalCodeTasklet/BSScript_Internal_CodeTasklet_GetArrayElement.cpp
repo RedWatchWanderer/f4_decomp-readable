@@ -48,7 +48,7 @@ public:
     T* QData() const { return static_cast<T*>(this->data); }
     void RemoveLast()
     {
-        static_cast<T*>(this->data)[this->size - 1].~T();
+        this->data[this->size - 1].~T();
         --this->size;
     }
 };

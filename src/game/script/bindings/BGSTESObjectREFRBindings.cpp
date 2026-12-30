@@ -2246,7 +2246,7 @@ struct BSTSmartPointer {
 };
 
 struct GameVM {
-    BSTSmartPointer<IVirtualMachine>& GetVM() { return *reinterpret_cast<BSTSmartPointer<IVirtualMachine>*>(reinterpret_cast<uint8_t*>(this) + 0xb0); }
+    BSTSmartPointer<IVirtualMachine>& GetVM() { return *reinterpret_cast<BSTSmartPointer<IVirtualMachine>*>(this + 0xb0); }
 };
 
 extern GameVM* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -14017,7 +14017,7 @@ void BGSTESObjectREFRBindings_lambda_3bda610e_operator_call(char* self, char* ar
     char* value2 = *reinterpret_cast<char**>((aStack + 0x18));
     uint8_t result3 = ExtraDataList_HasQuestObjectAlias(value2);
     char* value4 = *reinterpret_cast<char**>(value1);
-    *reinterpret_cast<uint8_t*>(value4) = result3;
+    *value4 = result3;
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_3bda610e_operator_call
 

@@ -8831,7 +8831,7 @@ extern "C" void REFREventCallbacks_IEventCallbackFactory_RegisterFactory(void*);
 TopicCallbackFactory* REFREventCallbacks_ConcreteEventCallbackFactory_TopicResultCallBack_ctor(TopicCallbackFactory* self, const char* source) {
     self->owner = 0;
     self->dispatch = REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TopicResultCallBack;
-    strncpy_s((char*)self->name, sizeof(self->name), source, sizeof(self->name) - 1);
+    strncpy_s(self->name, sizeof(self->name), source, sizeof(self->name) - 1);
     REFREventCallbacks_IEventCallbackFactory_RegisterFactory(self);
     return self;
 }

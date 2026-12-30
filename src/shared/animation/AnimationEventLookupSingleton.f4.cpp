@@ -260,7 +260,7 @@ template <int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-	void* QBuffer() { return bLocal ? static_cast<void*>(Buffer.cLocal) : Buffer.pHeap; }
+	void* QBuffer() { return bLocal ? Buffer.cLocal : Buffer.pHeap; }
 	uint32_t QAllocSize() const { return uiAllocSize; }
 
 	uint32_t uiAllocSize : 31;   // 00
@@ -356,7 +356,7 @@ bool ReadInformationForBehaviorHelper(BSResourceNiBinaryStream& arFileToReadFrom
 		for (int j = 0; iPayloadCount > 0 && j < iPayloadCount; ++j)
 		{
 			arFileToReadFrom.GetLine(indata, 512, '\n');
-			arDataRead.ImportantEventA[uiIndex].PayloadA.Add(static_cast<const char*>(BSStringUtilities::Rstrip(indata)));
+			arDataRead.ImportantEventA[uiIndex].PayloadA.Add(BSStringUtilities::Rstrip(indata));
 		}
 	}
 

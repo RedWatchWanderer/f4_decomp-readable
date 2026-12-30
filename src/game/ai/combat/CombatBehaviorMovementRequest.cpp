@@ -2857,7 +2857,7 @@ void HandledObject::CombatBehaviorContext_CombatBehaviorContextMovementRequest_d
         for (uint32_t index = 0; index < handlers->items.size; ++index)
         {
             FieldHandler* handler = (*handlers)[index];
-            handler->Handle(reinterpret_cast<char*>(this) + handler->offset);
+            handler->Handle(this + handler->offset);
         }
     }
 }

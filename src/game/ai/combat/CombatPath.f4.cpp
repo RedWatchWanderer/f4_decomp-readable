@@ -5405,7 +5405,7 @@ template <int N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* QBuffer() { return (uiAllocSize & 0x80000000) ? static_cast<void*>(Buffer.cLocal) : Buffer.pHeap; }
+    void* QBuffer() { return (uiAllocSize & 0x80000000) ? Buffer.cLocal : Buffer.pHeap; }
 
     union
     {

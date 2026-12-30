@@ -1702,7 +1702,7 @@ public:
     T *begin() { return !size ? 0 : static_cast<T *>(data); }
     T *end() { return !size ? 0 : static_cast<T *>(data) + size; }
     T *erase(iterator it) {
-        unsigned index = static_cast<unsigned>(it.pCurrent - static_cast<T *>(data));
+        unsigned index = static_cast<unsigned>(it.pCurrent - data);
         if (size == 1) {
             if (data) size = 0;
         } else {
@@ -8624,7 +8624,7 @@ template <class T, class TAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase
 {
 public:
-    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
+    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : this->QBuffer()); }
     BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> aIter)
@@ -10024,7 +10024,7 @@ class Unknown_Object {
 public:
     virtual ~Unknown_Object();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
+    void IncRefCount() { _InterlockedIncrement(&refCount); }
 
     uint32_t refCount;
 };
@@ -13050,7 +13050,7 @@ uint32_t BSTArray_Add_SyncQueueObj(CountedArray* array, Counted** value) {
         if (slot) {
             *slot = *value;
             if (*value) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&(*value)->refCount));
+                _InterlockedIncrement((&(*value)->refCount));
             }
         }
     }
@@ -15083,7 +15083,7 @@ struct EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase
 // Removes the element the iterator points at and returns an iterator to the element that took its place.
 EntryIterator EntryArray::BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_RemoveAt(const EntryIterator& a_where)
 {
-	uint32_t index = (uint32_t)(a_where.m_entry - (Entry18*)data);
+	uint32_t index = (uint32_t)(a_where.m_entry - data);
 	BSTArray_PackageLocationsAwaitingPaths_BSTArrayHeapAllocator_Remove(index, 1);
 	if (size == 0)
 		return EntryIterator(0);

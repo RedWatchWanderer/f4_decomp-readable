@@ -1013,7 +1013,7 @@ public:
 private:
     unsigned int GetIndex(iterator aWhere)
     {
-        return static_cast<unsigned int>(aWhere.pCurrent - static_cast<TArrayValue*>(this->QBuffer()));
+        return static_cast<unsigned int>(aWhere.pCurrent - this->QBuffer());
     }
 };
 
@@ -1839,7 +1839,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         Remove(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -1847,7 +1847,7 @@ public:
     // Removes the item at the iterator by moving the last item into its place.
     iterator RemoveFast(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         RemoveFast(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -1964,7 +1964,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         Remove(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -1972,7 +1972,7 @@ public:
     // Removes the item at the iterator by moving the last item into its place.
     iterator RemoveFast(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         RemoveFast(uiIndex, 1);
         return iterator(*this, uiIndex);
     }

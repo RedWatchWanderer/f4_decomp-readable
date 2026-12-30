@@ -8384,7 +8384,7 @@ void CombatBehaviorDynamicSelector_ConditionalChildSelector_Abort(Obj* self)
 {
     Inner* inner = self->inner;
     if (inner->handle == 0) {
-        CombatBehaviorThread_Ascend((Ctx*)CombatBehaviorController_pCurrentThread);
+        CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
         return;
     }
     CombatBehaviorThread_Abort(inner);

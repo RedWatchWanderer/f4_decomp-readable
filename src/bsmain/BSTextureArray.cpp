@@ -945,7 +945,7 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
+    T& operator[](uint32_t index) { return this->data[index]; }
     const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
 };
 
@@ -5308,7 +5308,7 @@ bool BPTree<TFPol, TPolicy, iMaxDepth>::CursorUnderflow(Cursor& arCursor, typena
                                   ? (pright = reinterpret_cast<void*>(apParent->uiPageIndexA[uiParentPos + 1]), true)
                                   : false;
                 if (uiSiblings != 0)
-                    pPage = TPageBasics::Underflow(pleft, pright, static_cast<InteriorNode*>(apNode), uiChildPos,
+                    pPage = TPageBasics::Underflow(pleft, pright, apNode, uiChildPos,
                                                    apParent, uiParentPos, uidirtyMask);
                 --uiLevel;
             } else {
@@ -7067,13 +7067,13 @@ struct PageBasics {
         return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(apNode) + FooterOffset);
     }
     static __forceinline void SetInteriorCount(InteriorNode* apNode, uint32_t auiCount) {
-        *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(apNode) + FooterOffset) = auiCount;
+        *(reinterpret_cast<char*>(apNode) + FooterOffset) = auiCount;
     }
     static __forceinline uint32_t GetLeafCount(const void* apPage) {
         return *reinterpret_cast<const uint32_t*>(static_cast<const char*>(apPage) + FooterOffset) & 0x7fffffffU;
     }
     static __forceinline void SetLeafCount(void* apPage, uint32_t auiCount) {
-        *reinterpret_cast<uint32_t*>(static_cast<char*>(apPage) + FooterOffset) = auiCount | 0x80000000U;
+        *(static_cast<char*>(apPage) + FooterOffset) = auiCount | 0x80000000U;
     }
 
     static void MoveToNode(InteriorNode* __restrict apDest, uint32_t auiDestPos, InteriorNode* __restrict apSrc, uint32_t auiSourcePos, uint32_t auiCount);
@@ -8363,7 +8363,7 @@ struct Arr : public BSTArrayHeapAllocator {
 bool Arr::SetSize(uint32_t auiNewSize) {
     bool bResult = true;
     if (auiNewSize == 0) {
-        if (reinterpret_cast<Elem*>(data)) {
+        if (data) {
             uiSize = 0;
         }
     } else if (auiNewSize == uiSize) {

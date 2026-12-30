@@ -239,7 +239,7 @@ extern "C" void BSIStateManagerModifier_BSIStateManagerStateListener_onEnterImpl
     void* rdx = self->ptr10;
     if (rdx != nullptr && rcx != nullptr) {
         void* rax = hkbBehaviorGraph_getNodeClone(rcx, rdx);
-        if (rax != nullptr && *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(rax) + 0x42) == 2) {
+        if (rax != nullptr && *(static_cast<uint8_t*>(rax) + 0x42) == 2) {
             BSIStateManagerModifier_OnStateEntry(rax, b, d);
         }
     }

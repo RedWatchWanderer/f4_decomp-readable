@@ -1698,7 +1698,7 @@ extern "C" unsigned int TESContainer_ForEachContainerObject_lambda_c66ea436(Item
                 v = next;
             *(unsigned int*)((char*)second + 0x20) = v;
         }
-        void* inv = (void*)out->slot;
+        void* inv = out->slot;
         void* other = out->other;
         if (!BGSInventoryItem_CanBePickedUp(inv))
             continue;

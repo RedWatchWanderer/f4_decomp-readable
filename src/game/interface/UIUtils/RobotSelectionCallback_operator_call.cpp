@@ -50,7 +50,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     if (iBits != 0) {
         uint32_t iIndex = iBits & 0x1fffff;
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        T* pObj = static_cast<T*>(rEntry.pObject);
+        T* pObj = rEntry.pObject;
         if (pObj != 0)
             pObj->IncRefCount();
         T* pOld = arSmartPointer.m_pObject;

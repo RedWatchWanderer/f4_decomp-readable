@@ -225,7 +225,7 @@ void BSFixedString_dtor(uint8_t *);
 
 inline uint32_t decref_16(uint8_t * v1, uint8_t * v3)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v3);
+    uint32_t count = _InterlockedDecrement((long *)&*v3);
     if (count == 0) {
         (*(void (**)(uint8_t *))(*(int64_t *)v1 + 8))(v1);
     }

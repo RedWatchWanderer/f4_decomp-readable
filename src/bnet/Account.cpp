@@ -360,7 +360,7 @@ Handle bnet_Account_AnonymousCreate(void* pCallback)
     Network* pQueue = bnet_g_bnet;
     void* pCompleted = &pNetwork->m_callbackQueue;
     SessionAnonymousCreateFlow* pFlow = new (bnet_impl_Memory_s_allocator(sizeof(SessionAnonymousCreateFlow)))
-        SessionAnonymousCreateFlow(&session, pNetwork ? static_cast<Credentials*>(pNetwork) : nullptr,
+        SessionAnonymousCreateFlow(&session, pNetwork ? pNetwork : nullptr,
             pQueue ? &pQueue->jobs : nullptr, &pCompleted, pCallback);
 
     Network* pJobs = bnet_g_bnet;

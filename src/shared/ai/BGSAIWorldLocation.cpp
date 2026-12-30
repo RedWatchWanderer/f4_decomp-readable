@@ -282,7 +282,7 @@ public:
         unsigned int newPosition = iBufferPosition + sizeof(T);
         if (newPosition > iBufferSize)
             ExpandBuffer(newPosition);
-        *reinterpret_cast<T*>(Buffer.pBuffer + iBufferPosition) = aData;
+        *(Buffer.pBuffer + iBufferPosition) = aData;
         iBufferPosition = newPosition;
     }
 
@@ -3515,7 +3515,7 @@ uint64_t BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(Store* store, u
 
     BSSpinLock* lock = &store->lock;
     uint32_t spins = 0;
-    while (_InterlockedCompareExchange(reinterpret_cast<long*>(&lock->owningThread), 1, 0) != 0)
+    while (_InterlockedCompareExchange(&lock->owningThread, 1, 0) != 0)
     {
         if (spins < 10000)
         {
@@ -3904,7 +3904,7 @@ void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void BSTSmartPointerIntrusiveRefCount_Release_BSPrecomputedVisibility(uint32_t* self)
 {
     if (!self) return;
-    if (_InterlockedDecrement((long*)self) != 0) return;
+    if (_InterlockedDecrement(self) != 0) return;
     BSPrecomputedVisibility_CellVisibilityData_dtor();
     if (MemoryManager_Instance_uiinitFence_address != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);

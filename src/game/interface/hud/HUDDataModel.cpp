@@ -7057,11 +7057,11 @@ void BSFixedStringCS_dtor(void* apThis);
 
 void BSTValueEvent_SaveLoadMessageStringData_dtor(char* apThis)
 {
-	if (*reinterpret_cast<bool*>(apThis + 0x10))
+	if (*(apThis + 0x10))
 	{
 		reinterpret_cast<BSFixedString*>(apThis + 8)->~BSFixedString();
 		BSFixedStringCS_dtor(apThis);
-		*reinterpret_cast<bool*>(apThis + 0x10) = false;
+		*(apThis + 0x10) = false;
 	}
 }
 }   // namespace ns_BSTValueEvent_SaveLoadMessageStringData_dtor
@@ -7937,11 +7937,11 @@ void BSFixedStringCS_dtor(void* apThis);
 
 void SaveLoadMessageStringEvent_dtor(char* apThis)
 {
-	if (*reinterpret_cast<bool*>(apThis + 0x10))
+	if (*(apThis + 0x10))
 	{
 		reinterpret_cast<BSFixedString*>(apThis + 8)->~BSFixedString();
 		BSFixedStringCS_dtor(apThis);
-		*reinterpret_cast<bool*>(apThis + 0x10) = false;
+		*(apThis + 0x10) = false;
 	}
 }
 }   // namespace ns_SaveLoadMessageStringEvent_dtor

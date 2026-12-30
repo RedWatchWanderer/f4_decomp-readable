@@ -5554,7 +5554,7 @@ public:
     __forceinline void Resize(UPInt size)
     {
         Size = size;
-        Array = (T*)pHeap->Alloc(size * size * sizeof(T));
+        Array = pHeap->Alloc(size * size * sizeof(T));
         memset(Array, 0xFF, size * size * sizeof(T));
     }
 

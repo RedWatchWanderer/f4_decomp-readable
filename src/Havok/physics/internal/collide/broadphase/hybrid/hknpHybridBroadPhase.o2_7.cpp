@@ -112,7 +112,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 void hknpHybridBroadPhase_updateNonVolatileTree(void* apArg1, void* apArg2, int apArg3, unsigned char apArg4)
 {
-    Object* result = (Object*)TlsGetValue(hkMonitorStream_m_instance);
+    Object* result = TlsGetValue(hkMonitorStream_m_instance);
     if ((void*)result->m8 < (void*)result->m18)
     {
         Object2* value2 = result->m8;
@@ -124,7 +124,7 @@ void hknpHybridBroadPhase_updateNonVolatileTree(void* apArg1, void* apArg2, int 
     hknpHybridBroadPhaseUtils_update(0, sub, apArg2, 0, (apArg4 == 0), sub->m24);
     ((unsigned char*)apArg1)[(__int64)apArg3 + 88] = 0;
     Object* result3 = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result3->m8 < (void*)result3->m18)
+    if (result3->m8 < (void*)result3->m18)
     {
         Object2* value6 = result3->m8;
         result3->m8->m0 = "Et";

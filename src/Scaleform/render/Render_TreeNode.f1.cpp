@@ -149,7 +149,7 @@ namespace Scaleform
 
         RectF TreeNode::GetScale9Grid() const
         {
-            const Scale9State* state = static_cast<const ContextImpl::EntryData*>(GetReadOnlyDataBase())->States.GetState<Scale9State>();
+            const Scale9State* state = GetReadOnlyDataBase()->States.GetState<Scale9State>();
             return state ? state->GetRect() : RectF(0);
         }
     }
@@ -698,7 +698,7 @@ void TreeNode::NodeData::updateOriginalBoundState(const RectF& bounds)
 {
     if (AproxLocalBounds != bounds)
     {
-        Ptr<RectFRef> orgBoundsRef = *new((Scaleform::MemAddressPtr)((void*)this)) RectFRef();
+        Ptr<RectFRef> orgBoundsRef = *new((Scaleform::MemAddressPtr)(this)) RectFRef();
         *orgBoundsRef = bounds;
         States.SetState(&OrigNodeBoundsState::InterfaceImpl, orgBoundsRef.GetPtr());
     }

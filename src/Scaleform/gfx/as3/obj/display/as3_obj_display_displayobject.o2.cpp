@@ -609,7 +609,7 @@ void Scaleform_GFx_AS3_PtrReleaseProxy_328_dtor(Holder* self)
             if ((count & 0x3fffff) != 0)
             {
                 ref->refCount = count - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)ref);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ref);
             }
         }
     }
@@ -13024,7 +13024,7 @@ Scaleform::GFx::OrientationEvent::OrientationType Scaleform::GFx::MovieImpl::Get
 {
     // The orientation word sits at 0x3120 of the movie object; its layout is
     // not part of this unit.
-    return *(const OrientationEvent::OrientationType*)((const char*)this + 0x3120);
+    return *(const OrientationEvent::OrientationType*)(this + 0x3120);
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_GetDeviceOrientation
 
@@ -14053,7 +14053,7 @@ void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(Object*, void*);
 
 void* Scaleform_GFx_AS3_InstanceTraits_fl_display_FrameLabel_MakeInstance(Object2* __restrict apArg1, void* apArg2)
 {
-    Object* result = (Object*)Scaleform_GFx_AS3_Traits_Alloc(apArg2, apArg2);
+    Object* result = Scaleform_GFx_AS3_Traits_Alloc(apArg2, apArg2);
     if (result != 0)
     {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, apArg2);
@@ -15952,7 +15952,7 @@ namespace Scaleform
 
         static void ConstructArray(void* p, UPInt count)
         {
-            T* pdata = static_cast<T*>(p);
+            T* pdata = p;
             for (UPInt i = 0; i < count; ++i)
                 ::new (pdata + i) T;
         }

@@ -1038,7 +1038,7 @@ struct CombatActorPtr
         {
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
                 arRef.hActor, spActor);
-            *ap = (Actor*)spActor;
+            *ap = spActor;
         }
         else
         {
@@ -1239,7 +1239,7 @@ void CombatBehaviorFlipDynamicObject::Enter()
     NiPointer<TESObjectREFR> sprefToFlip;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRefToFlip,
                                                                                    sprefToFlip);
-    TESObjectREFR* const pRefToFlip = (TESObjectREFR*)sprefToFlip;
+    TESObjectREFR* const pRefToFlip = sprefToFlip;
     if (pattacker == 0 || ptarget == 0 || pRefToFlip == 0)
     {
         FailAndWaitBeforeRetry(false);

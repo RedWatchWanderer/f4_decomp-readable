@@ -2315,7 +2315,7 @@ class BSTSmallArrayHeapAllocator
 public:
     T* QBuffer() const
     {
-        return bLocal ? reinterpret_cast<T*>(const_cast<char*>(aLocal)) : pHeap;
+        return bLocal ? (const_cast<char*>(aLocal)) : pHeap;
     }
 
     unsigned int uiCapacity : 31;

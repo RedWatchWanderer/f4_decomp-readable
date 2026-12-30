@@ -711,15 +711,15 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
-        return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
+        return BSTArrayIterator<T>(size == 0 ? 0 : Allocator::data + uiIndex);
     }
 
     // Removes the elements the functor marks, until the functor stops.
@@ -1192,7 +1192,7 @@ struct StringMap : StringTable<T> {
     {
         unsigned hash = CalculateHash(arKey);
         while (!this->Insert(this->pTable, hash, arKey, aValue))
-            BSTScatterTableBase_Rehash_BoneBaseScales(static_cast<Table*>(this));
+            BSTScatterTableBase_Rehash_BoneBaseScales(this);
     }
     bool Empty() const { return this->uiSize - this->uiFree == 0; }
 };

@@ -594,7 +594,7 @@ namespace Scaleform
 
         static void ConstructArray(void* p, UPInt count)
         {
-            T* pdata = static_cast<T*>(p);
+            T* pdata = p;
             for (UPInt i = 0; i < count; ++i)
                 ::new (pdata + i) T;
         }
@@ -1265,7 +1265,7 @@ struct AllocatorDH
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -1753,7 +1753,7 @@ struct AllocatorDH
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -3597,8 +3597,8 @@ void Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit(__int64
     __int64 value6;
     unsigned char flag;
     unsigned char flag2;
-    value3 = ((VObject*)*(__int64*)((char*)obj + 8))->Unk_04(value);
-    ptr = *(__int64*)((char*)obj + 0x10);
+    value3 = ((VObject*)*(__int64*)(obj + 8))->Unk_04(value);
+    ptr = *(__int64*)(obj + 0x10);
     value4 = Scaleform_HashSetBase_findIndex_uint(ptr, value3 + 16);
     if (value4 >= 0) {
         value5 = value4 + (value4 << 1);
@@ -3623,7 +3623,7 @@ void Scaleform_GFx_MovieBindProcess_FinishBinding_ImagePackVisitor_Visit(__int64
     if (flag == 0) {
         if (flag2 == 0) return;
     }
-    ((VObject2*)*(__int64*)((char*)obj + 8))->Unk_02(value, value2);
+    ((VObject2*)*(__int64*)(obj + 8))->Unk_02(value, value2);
     return;
 }
 
@@ -4266,7 +4266,7 @@ struct AllocatorDH
     static void* Alloc(void* pheap, UPInt size)
     {
         AllocInfo info(SID);
-        return ((MemoryHeap*)pheap)->Alloc(size, &info);
+        return (pheap)->Alloc(size, &info);
     }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };

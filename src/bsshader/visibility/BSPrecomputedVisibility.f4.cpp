@@ -1901,8 +1901,8 @@ void* BackgroundShadowQuery_vector_deleting_dtor(BSPrecomputedVisibility::Backgr
 void* BackgroundShadowQuery_vector_deleting_dtor(BSPrecomputedVisibility::BackgroundShadowQuery* query, unsigned int flags) {
     void* memory = query;
     if (flags & 2) {
-        memory = reinterpret_cast<char*>(query) - 8;
-        for (int i = *static_cast<int*>(memory) - 1; i >= 0; --i) query[i].~BackgroundShadowQuery();
+        memory = query - 8;
+        for (int i = *memory - 1; i >= 0; --i) query[i].~BackgroundShadowQuery();
     } else {
         query->~BackgroundShadowQuery();
     }

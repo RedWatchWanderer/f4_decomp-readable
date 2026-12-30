@@ -77,7 +77,7 @@ public:
 template <int BufSize>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
 public:
-    void* QBuffer() { return uiUsingInternalBuffer ? (void*)Buffer.internal : Buffer.pPtr; }
+    void* QBuffer() { return uiUsingInternalBuffer ? Buffer.internal : Buffer.pPtr; }
 
     union BufferUnion {
         void* pPtr;
@@ -100,7 +100,7 @@ public:
         }
     }
 
-    T& operator[](uint32_t index) { return static_cast<T*>(this->QBuffer())[index]; }
+    T& operator[](uint32_t index) { return this->QBuffer()[index]; }
     const T& operator[](uint32_t index) const { return static_cast<const T*>(this->QBuffer())[index]; }
 };
 

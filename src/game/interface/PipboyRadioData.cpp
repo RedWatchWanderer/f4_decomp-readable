@@ -169,9 +169,9 @@ extern "C" void RadioManager_UnregisterPipboyRadioTuningSink(void* self);
 extern "C" void PipboyRadioData_DoClearSink(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* first = (p != nullptr) ? p + 0x98 : (uint8_t*)nullptr;
+    void* first = (p != nullptr) ? p + 0x98 : nullptr;
     RadioManager_UnregisterPipboyFrequencyDetectionSink(first);
-    void* second = (p != nullptr) ? p + 0xA0 : (uint8_t*)nullptr;
+    void* second = (p != nullptr) ? p + 0xA0 : nullptr;
     RadioManager_UnregisterPipboyRadioTuningSink(second);
 }
 
@@ -757,7 +757,7 @@ Object* PipboyRadioData_scalar_deleting_dtor(Object* object, unsigned int delete
     if (deleteFlags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((uint64_t*)reinterpret_cast<uint8_t*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate((uint64_t*)reinterpret_cast<uint8_t*>(&MemoryManager_Instance_cbuffer), (OwnedObject*)object, false);
     }
     return object;

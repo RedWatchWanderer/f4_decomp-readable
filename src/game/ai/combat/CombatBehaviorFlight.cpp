@@ -2699,7 +2699,7 @@ Arg1 Object::CombatBehaviorStack_Allocate_WeightedRandomChildSelector()
 	unsigned int v1 = this->uc;
 	Arg1 kResult(this, v1);
 	this->uc = (unsigned int)v0;
-	Blob2* v2 = (Blob2*)((char*)this->u0 + (unsigned __int64)v1);
+	Blob2* v2 = (Blob2*)(this->u0 + (unsigned __int64)v1);
 	if (v2)
 	{
 	v2->u4 = 0;
@@ -2844,7 +2844,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];
@@ -3067,7 +3067,7 @@ Arg1 Object::CombatBehaviorStack_Allocate_CombatBehaviorLand_float(Arg2* apArg2)
 	unsigned int v1 = this->uc;
 	Arg1 kResult(this, v1);
 	this->uc = (unsigned int)v0;
-	Blob3* v2 = (Blob3*)((char*)this->u0 + (unsigned __int64)v1);
+	Blob3* v2 = (Blob3*)(this->u0 + (unsigned __int64)v1);
 	if (v2)
 	{
 		float v3 = apArg2->f0;
@@ -3344,7 +3344,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];
@@ -4915,7 +4915,7 @@ class BSTArray : public A
 {
 public:
     BSTArrayBase base;
-    T* begin() { return (T*)this->data; }
+    T* begin() { return this->data; }
     uint32_t size() const { return base.size; }
     void Swap(uint32_t i, uint32_t j)
     {
@@ -8437,7 +8437,7 @@ extern "C" void BSTArray_Actor_BSTSmallArrayHeapAllocator_1024_Clear(BSTArray_TE
 {
     void* ptr;
     if ((self->flags & 0x80000000U) != 0) {
-        ptr = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(self) + 8);
+        ptr = (reinterpret_cast<uint8_t*>(self) + 8);
     } else {
         ptr = self->data;
     }
@@ -8837,7 +8837,7 @@ extern "C" void CombatBehaviorTreeNodeObject1_CombatBehaviorLand_float_Enter(Tar
     CombatBehaviorStack_CheckBuffer(list, newOffset);
     uint32_t oldOffset = list->unk0c;
     list->unk0c = newOffset;
-    Entry_141159a40* entry = (Entry_141159a40*)((uint8_t*)list->unk00 + oldOffset);
+    Entry_141159a40* entry = (Entry_141159a40*)(list->unk00 + oldOffset);
     if (entry != nullptr) {
         float value = self->unk28;
         ++CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
@@ -8882,7 +8882,7 @@ extern "C" void CombatBehaviorTreeNodeObject1_CombatBehaviorLandNearby_float_Ent
     CombatBehaviorStack_CheckBuffer(list, newOffset);
     uint32_t oldOffset = list->unk0c;
     list->unk0c = newOffset;
-    Entry_141159a40* entry = (Entry_141159a40*)((uint8_t*)list->unk00 + oldOffset);
+    Entry_141159a40* entry = (Entry_141159a40*)(list->unk00 + oldOffset);
     if (entry != nullptr) {
         float value = self->unk28;
         ++CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;

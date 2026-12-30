@@ -56,7 +56,7 @@ struct Holder
 
 bool Holder::BGSProcedurePlayIdle_lambda_3763db3e_operator_call(Node* other)
 {
-    void* f = reinterpret_cast<void*>(BSTSmartPointerPrivate_IfHelperDummy);
+    void* f = BSTSmartPointerPrivate_IfHelperDummy;
     void* a = m_node->first == nullptr ? nullptr : f;
     void* b = other->first == nullptr ? nullptr : f;
     if (b == a)
@@ -1926,7 +1926,7 @@ bool BSTArray_unsigned_int_BSScrapArrayAllocator_InitialSetup(UIntScrapArray* th
     base->size = 0;
     ScrapAllocatorFunctor functor;
     functor.pAllocator = &this_->allocator;
-    functor.__vftable = (const void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     bool result = BSTArrayBase_InitialReserve(base, &functor, aiInitialSize, 4);
     if (result && initial != 0)
         base->size = initial;

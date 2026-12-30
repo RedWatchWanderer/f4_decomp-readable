@@ -589,7 +589,7 @@ void BSPackedCombinedSharedGeomDataExtra_SaveBinary(int64_t self, int64_t arStre
 
     NiExtraData_SaveBinary();
     pl1 = *(int64_t**)(arStream + 0x3a0);
-    l2 = (int64_t)((*(vt_t*)(*(int64_t*)pl1 + 0x30))((int64_t)pl1, (void*)(self + 0x90), 8));
+    l2 = (int64_t)((*(vt_t*)(*pl1 + 0x30))((int64_t)pl1, (void*)(self + 0x90), 8));
     pl1[1] = pl1[1] + l2;
     pl1 = *(int64_t**)(0x3a0 + arStream);
     l2 = (int64_t)((*(vt_t*)(*(int64_t*)pl1 + 0x30))((int64_t)pl1, (void*)(self + 0x98), 4));
@@ -2229,7 +2229,7 @@ class BSTArray : protected TAllocator, public BSTArrayBase
 {
 public:
     const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
-    T& operator[](unsigned int aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }
+    T& operator[](unsigned int aiIndex) { return this->QBuffer()[aiIndex]; }
 
     BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
     BSTArrayConstIterator<T> end() const

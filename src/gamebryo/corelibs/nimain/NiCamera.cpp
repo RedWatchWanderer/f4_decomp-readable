@@ -213,7 +213,7 @@ int NiStream_GetNumberOfLinkIDs(void*);
 void NiCamera_LinkObject(void* apArg1, void* apArg2)
 {
     NiAVObject_LinkObject(apArg1, apArg2);
-    Object* result2 = (Object*)NiStream_GetObjectFromLinkID(apArg2);
+    Object* result2 = NiStream_GetObjectFromLinkID(apArg2);
     if (result2 != 0)
     {
         _InterlockedIncrement((long*)&result2->m8);

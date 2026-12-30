@@ -327,7 +327,7 @@ public:
 class BSTSmallArrayHeapAllocatorCore {
 public:
   void Deallocate();
-  void* QBuffer() { return bLocal ? static_cast<void*>(Local) : pHeap; }
+  void* QBuffer() { return bLocal ? Local : pHeap; }
   unsigned uiAllocSize : 31;
   unsigned bLocal : 1;
   union {
@@ -2119,7 +2119,7 @@ public:
 
     unsigned int QSize() const { return BSTArrayBase::size; }
     T* QData() { return static_cast<T*>(Allocator::QBuffer()); }
-    const T* QData() const { return static_cast<const T*>(Allocator::data); }
+    const T* QData() const { return Allocator::data; }
     T& operator[](unsigned int auiIndex) { return QData()[auiIndex]; }
     const T& operator[](unsigned int auiIndex) const { return QData()[auiIndex]; }
 

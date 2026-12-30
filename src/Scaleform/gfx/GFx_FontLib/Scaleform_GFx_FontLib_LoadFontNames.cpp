@@ -316,7 +316,7 @@ public:
         UPInt  operator()(const String& data) const
         {
             UPInt  size = data.GetSize();
-            return String::BernsteinHashFunctionCIS((const char*)data, size);
+            return String::BernsteinHashFunctionCIS(data, size);
         }
     };
 };

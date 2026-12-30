@@ -613,7 +613,7 @@ bool TESRegionPointList::SelfIntersects(bool abClosePolygon) const
         {
             if (third == nullptr)
             {
-                if (abClosePolygon && first != (PointNode*)this)
+                if (abClosePolygon && first != this)
                 {
                     third = (PointNode*)this;
                     wrapped = true;

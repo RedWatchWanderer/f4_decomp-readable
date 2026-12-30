@@ -329,7 +329,7 @@ void Console_InitSDM()
     ReadConsoleFiles(0);
     if (!BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager) {
         cBuffer_8_Console = 0xffffffff;
-        BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer = (void*)ConsoleHotkeyManager_vftable;
+        BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer = ConsoleHotkeyManager_vftable;
         BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager = &BSTSingletonSDMOpStaticBuffer_ConsoleHotkeyManager_QBuffer_cBuffer;
     }
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

@@ -7654,7 +7654,7 @@ Object* TESObjectREFR_FindReferenceFor3D();
 
 void TESObjectREFR_HavokDeactivateCallback()
 {
-    Object* result = (Object*)TESObjectREFR_FindReferenceFor3D();
+    Object* result = TESObjectREFR_FindReferenceFor3D();
     if (result != 0)
     {
         _InterlockedIncrement((long*)&result->m28);
@@ -10443,10 +10443,10 @@ struct KeywordVTable {
 
 bool TESObjectREFR::CanBeMoved()
 {
-    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(*(unsigned int*)((char*)this + 0x14)))
+    if (BSTSingletonSDMBase_pinstanceS_TESDataHandler->IsFormIDCreated(*(unsigned int*)(this + 0x14)))
         return true;
 
-    int ft = *(unsigned char*)((char*)(*(void**)((char*)this + 0xe0)) + 0x1a);
+    int ft = *(unsigned char*)((char*)(*(void**)(this + 0xe0)) + 0x1a);
 
     switch (ft) {
     case 0x25:
@@ -10460,8 +10460,8 @@ bool TESObjectREFR::CanBeMoved()
         return false;
     case 0x2a: {
         void* kw = PowerArmor_GetFurnitureKeyword();
-        KeywordVTable* vt = *(KeywordVTable**)((char*)this + 0x50);
-        if (vt->slot1((char*)this + 0x50, kw, 0))
+        KeywordVTable* vt = *(KeywordVTable**)(this + 0x50);
+        if (vt->slot1(this + 0x50, kw, 0))
             break;
         return false;
     }
@@ -12080,7 +12080,7 @@ void TESObjectREFR_AddInventoryItem(Owner* owner, void* target, ObjectPointer ob
 
 // The owner's layout before +0xE0 is not known yet.
 struct Owner {
-    void* GetData() const { return *(void* const*)((const char*)this + 0xE0); }
+    void* GetData() const { return *(void* const*)(this + 0xE0); }
 };
 
 // Hands the object on only when the owner's data has a 'CCNT' (four-character code, bytes C C N T) entry.
@@ -18442,7 +18442,7 @@ void BSVisit_TraverseScenegraphNodes_lambda_6afb665b(Handle* target, uint8_t** r
 void TESObjectREFR_UpdateReference3DStencilRef(Reference* ref)
 {
     Owner* owner;
-    if ((void*)ref == TESObjectREFR_pBackgroundLoadingRef) {
+    if (ref == TESObjectREFR_pBackgroundLoadingRef) {
         owner = (Owner*)TESObjectREFR_pBackgroundLoading3D;
     } else {
         owner = 0;
@@ -21068,12 +21068,12 @@ void TESObjectREFR_TalkingSequenceStop(TESObjectREFR* apThis)
     void* result2;
     void* result3;
     void* result4;
-    result = (Object2*)ExtraDataList_GetSayToExtra(apThis->spExtraList_pPtr);
+    result = ExtraDataList_GetSayToExtra(apThis->spExtraList_pPtr);
     if (result != 0 && result->m58 != 0)
     {
         result2 = NiControllerSequence_Update(result->m58, 0.0f, 1);
         void* value3;
-        if ((void*)apThis == (void*)TESObjectREFR_pBackgroundLoadingRef)
+        if (apThis == TESObjectREFR_pBackgroundLoadingRef)
         {
             value3 = TESObjectREFR_pBackgroundLoading3D;
         }
@@ -23059,7 +23059,7 @@ bool TESObjectREFR::IsAshPile(const TESForm* arForm)
         return false;
     if (!pKeywords)
         return false;
-    return static_cast<const IKeywordFormBase*>(pKeywords)->HasKeyword(IsAshPile_DO_pForm, 0);
+    return pKeywords->HasKeyword(IsAshPile_DO_pForm, 0);
 }
 }   // namespace ns_TESObjectREFR_IsAshPile
 

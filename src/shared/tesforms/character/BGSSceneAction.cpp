@@ -400,7 +400,7 @@ public:
         unsigned int newPosition = iBufferPosition + sizeof(T);
         if (newPosition > iBufferSize)
             ExpandBuffer(newPosition);
-        *reinterpret_cast<T*>(Buffer.pBuffer + iBufferPosition) = aData;
+        *(Buffer.pBuffer + iBufferPosition) = aData;
         iBufferPosition = newPosition;
     }
 

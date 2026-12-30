@@ -65,7 +65,7 @@ public:
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetData() { return (uiCapacity & 0x80000000u) ? static_cast<void*>(&kData) : kData.pHeapBuffer; }
+    void* GetData() { return (uiCapacity & 0x80000000u) ? &kData : kData.pHeapBuffer; }
 
     uint32_t uiCapacity;
     union Data {
@@ -2231,7 +2231,7 @@ class BGSKeyword;
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
 public:
-    __forceinline void* QBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(local) : pHeap; }
+    __forceinline void* QBuffer() { return (uiCapacity & 0x80000000) ? local : pHeap; }
     __forceinline const void* QBuffer() const
     {
         if (uiCapacity & 0x80000000)
@@ -2271,7 +2271,7 @@ public:
         return AddUninitialized(kFunctor, this->QAllocSize(), sizeof(T));
     }
 
-    __forceinline T* QData() const { if (this->Allocator::data) return static_cast<T*>(this->Allocator::data); return 0; }
+    __forceinline T* QData() const { if (this->Allocator::data) return this->Allocator::data; return 0; }
     __forceinline void Add(const T& arValue)
     {
         unsigned int uiIndex = Grow();
@@ -2369,7 +2369,7 @@ public:
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
 public:
-    __forceinline void* QBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(local) : pHeap; }
+    __forceinline void* QBuffer() { return (uiCapacity & 0x80000000) ? local : pHeap; }
     __forceinline const void* QBuffer() const
     {
         if (uiCapacity & 0x80000000)
@@ -2431,7 +2431,7 @@ namespace ns_BSTArray_AppendTo_BSFixedString_BSTSmallArrayHeapAllocator_8_BSScra
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
 public:
-    __forceinline void* QBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(local) : pHeap; }
+    __forceinline void* QBuffer() { return (uiCapacity & 0x80000000) ? local : pHeap; }
     __forceinline const void* QBuffer() const
     {
         if (uiCapacity & 0x80000000)
@@ -2469,7 +2469,7 @@ public:
         return AddUninitialized(kFunctor, this->capacity, sizeof(T));
     }
 
-    __forceinline T* QData() const { if (this->Allocator::data) return static_cast<T*>(this->Allocator::data); return 0; }
+    __forceinline T* QData() const { if (this->Allocator::data) return this->Allocator::data; return 0; }
     __forceinline void Add(const T& arValue)
     {
         unsigned int uiIndex = Grow();

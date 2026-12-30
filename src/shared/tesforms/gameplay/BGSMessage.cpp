@@ -311,7 +311,7 @@ bool BGSMessage::Load(TESFile* file)
                 TESForm_LoadVMData(this, file);
                 break;
             case 'CSED':
-                TESDescription_LoadDescriptionData(static_cast<MessageDescription*>(this), file);
+                TESDescription_LoadDescriptionData(this, file);
                 break;
             case 'ADTC':
                 if (button)
@@ -321,7 +321,7 @@ bool BGSMessage::Load(TESFile* file)
                 LoadBounds(file);
                 break;
             case 'LLUF':
-                TESFullName_LoadFullNameChunk(static_cast<MessageFullName*>(this), file);
+                TESFullName_LoadFullNameChunk(this, file);
                 break;
             case 'MAND':
                 TESFile_GetChunkData_uint(file, &flags, 4);

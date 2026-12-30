@@ -62,7 +62,7 @@ public:
         if (_Impl)
             _Impl->_Delete_this(!_Local());
     }
-    bool _Local() const { return (const void*)_Impl == (const void*)&_Space; }
+    bool _Local() const { return _Impl == (const void*)&_Space; }
 
     union
     {
@@ -245,7 +245,7 @@ public:
         if (_Impl)
             _Impl->_Delete_this(!_Local());
     }
-    bool _Local() const { return (const void*)_Impl == (const void*)&_Space; }
+    bool _Local() const { return _Impl == (const void*)&_Space; }
     BSContainer::ForEachResult operator()(PowerUtils::GridAdjacencyMapNode& arNode) const
     {
         if (_Impl == 0)
@@ -341,7 +341,7 @@ template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase
 {
 public:
-    T& operator[](uint32_t i) { return ((T*)this->QBuffer())[i]; }
+    T& operator[](uint32_t i) { return (this->QBuffer())[i]; }
     T* begin() { T* p = 0; if (size) p = (T*)this->QBuffer(); return p; }
     T* end() { if (!size) return 0; return (T*)this->QBuffer() + size; }
     void Clear()
@@ -569,7 +569,7 @@ public:
         if (_Impl)
             _Impl->_Delete_this(!_Local());
     }
-    bool _Local() const { return (const void*)_Impl == (const void*)&_Space; }
+    bool _Local() const { return _Impl == (const void*)&_Space; }
     BSContainer::ForEachResult operator()(PowerUtils::GridAdjacencyMapNode& arNode) const
     {
         if (_Impl == 0)
@@ -665,7 +665,7 @@ template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase
 {
 public:
-    T& operator[](uint32_t i) { return ((T*)this->QBuffer())[i]; }
+    T& operator[](uint32_t i) { return (this->QBuffer())[i]; }
     T* begin() { T* p = 0; if (size) p = (T*)this->QBuffer(); return p; }
     T* end() { if (!size) return 0; return (T*)this->QBuffer() + size; }
     void Clear()

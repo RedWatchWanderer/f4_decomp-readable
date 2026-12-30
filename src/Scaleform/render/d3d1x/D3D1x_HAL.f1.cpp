@@ -2789,7 +2789,7 @@ protected:
     {
         // These constructors install the external class tables on the refcount base.
         const RenderBufferVTable* table = &methods;
-        memcpy(static_cast<RefCountImplCore*>(this), &table, sizeof(table));
+        memcpy(this, &table, sizeof(table));
     }
 
     void* operator new(size_t size, const void* owner) throw()

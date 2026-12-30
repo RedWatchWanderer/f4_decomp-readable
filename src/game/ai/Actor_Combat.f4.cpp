@@ -3420,7 +3420,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     unsigned uiAge = uiHandle & 0x3e00000;
     BSHandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
     spSmartPointerOut =
-        rEntry.pPointer ? (T *)((char *)rEntry.pPointer - 0x20) : 0;
+        rEntry.pPointer ? (T *)(rEntry.pPointer - 0x20) : 0;
     unsigned uiEntryData = rEntry.uiEntryData;
     if (!((uiEntryData >> 26) & 1) || (uiEntryData & 0x3e00000) != uiAge ||
         ((unsigned)spSmartPointerOut.m_pObject->handleRef.m_uiRefCount >> 11) !=
@@ -5066,7 +5066,7 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arSmartPointer = static_cast<Actor*>(rEntry.pObject);
         if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3E00000) != uiAge
-            || (static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount >> 11) != uiIndex)
+            || (arSmartPointer.m_pObject->m_uiRefCount >> 11) != uiIndex)
             arSmartPointer = 0;
     } else {
         arSmartPointer = 0;

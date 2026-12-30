@@ -2305,7 +2305,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
   } else {
     spSmartPointerOut = 0;
   }
-  return static_cast<T *>(spSmartPointerOut) != 0;
+  return spSmartPointerOut != 0;
 }
 
 template <class Interface>
@@ -2323,7 +2323,7 @@ typedef BSPointerHandleSmartPointer<RefManager> RefSmartPointer;
 
 template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
   const T &operator[](unsigned auiIndex) const {
-    return static_cast<const T *>(data)[auiIndex];
+    return data[auiIndex];
   }
   unsigned FindHandleBits(int aBits) const {
     unsigned iIndex = 0xffffffff;

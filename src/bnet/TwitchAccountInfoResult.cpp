@@ -173,7 +173,7 @@ void bnet_TwitchAccountInfoResult_dtor(TwitchAccountInfoResult* self)
 // @f4 0x14265e3f0
 uint32_t bnet_TwitchAccountInfoResult_GetTwitchDataIsValid(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x128);
+    return *(static_cast<const unsigned char*>(self) + 0x128);
 }
 
 // @f4 0x14265e400

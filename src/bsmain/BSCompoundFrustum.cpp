@@ -2166,7 +2166,7 @@ extern "C" void init_BSCompoundFrustum_CompoundFrustumCache()
         p += 0xD0;
         --count;
     } while (count >= 0);
-    atexit_atonexit(reinterpret_cast<void*>(&atexit_BSCompoundFrustum_CompoundFrustumCache));
+    atexit_atonexit(&atexit_BSCompoundFrustum_CompoundFrustumCache);
 }
 
 // @f4 0x142af54c0

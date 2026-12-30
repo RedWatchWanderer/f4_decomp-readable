@@ -5352,7 +5352,7 @@ void DICommand_PaletteMap::ExecuteHWCopyAction(DICommandContext& context, Textur
         mvp.AppendScaling(2.0f, -2.0f);
     }
 
-    context.pHAL->DrawablePaletteMap(tex, texgen, mvp, ChannelMask, (const UInt32*)Channels);
+    context.pHAL->DrawablePaletteMap(tex, texgen, mvp, ChannelMask, Channels);
 }
 
 }}

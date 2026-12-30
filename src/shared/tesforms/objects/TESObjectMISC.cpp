@@ -1220,7 +1220,7 @@ unsigned int __fastcall TESObjectMISC_GetComponentsValue(void* thisPtr)
     if (pComponentDataA != nullptr)
     {
         unsigned int iSize = pComponentDataA->size;
-        ComponentTuple* pBuffer = (iSize == 0) ? (ComponentTuple*)nullptr : pComponentDataA->Items();
+        ComponentTuple* pBuffer = (iSize == 0) ? nullptr : pComponentDataA->Items();
         ComponentTuple* pEnd;
         if (iSize == 0)
         {

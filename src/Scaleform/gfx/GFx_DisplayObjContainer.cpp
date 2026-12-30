@@ -1756,7 +1756,7 @@ void* Scaleform_GFx_DisplayObjContainer_GetFontManager(Holder* holder)
 {
     Object* primary = (Object*)holder->primary;
     if (primary != 0)
-        return ((Result*)primary)->unk38;
+        return (primary)->unk38;
 
     void* dispatch = holder->unk38;
     if (dispatch == 0)

@@ -555,7 +555,7 @@ void BGSDistantObjectBlock::Detach()
     {
         --uiTotalBlocksAttached;
         if (spNode)
-            BSPreCulledObjects_RemoveVisibilityCallBackForObj_((NiAVObject*)spNode);
+            BSPreCulledObjects_RemoveVisibilityCallBackForObj_(spNode);
     }
     ScopedMemoryContext scope(0x54);
     if (spNode)

@@ -217,7 +217,7 @@ ObjectHandle FleePackage::GetClosestAvoidedRef(ObjectHandle ahRef) {
                     RefPointer spnew(*static_cast<ObjectHandle *>(AvoidRefsA.data));
                     pLocation->SetLocReference(spnew.m_pObject);
                 } else {
-                    pTarget->SetTargReference(static_cast<TESObjectREFR *>(0));
+                    pTarget->SetTargReference(0);
                     pLocation->SetLocReference(0);
                 }
             }

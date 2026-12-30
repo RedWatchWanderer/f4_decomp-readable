@@ -107,7 +107,7 @@ void MemoryLevelManager_CheckMemoryLevel(char* self)
     }
     uint32_t value3 = cbuffer_1112;
     bool value4 = value3 > 0;
-    *reinterpret_cast<uint8_t*>((self + 0x12)) = value4;
+    *((self + 0x12)) = value4;
     int value5 = MemoryManager_Instance_uiinitFence;
     if (value5 != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

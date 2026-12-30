@@ -100,7 +100,7 @@ hkHardwareInfo::hkHardwareInfo() : m_cpuFeatures(FeatureBASELINE)
     {
         char assertBuf[512];
         hkErrStream ostr(assertBuf, sizeof(assertBuf));
-        ostr << "CPU vendor information's ('" << reinterpret_cast<char*>(vendorString)
+        ostr << "CPU vendor information's ('" << vendorString
              << "') not recognized.";
         hkError_messageWarning(0x4fa4b98c, assertBuf, "System\\Hardware\\hkHardwareInfo.cpp", 154);
     }

@@ -665,7 +665,7 @@ namespace BSBTreeFile
         };
 
         static unsigned int* QFlagsAddr(void* apPage) { return reinterpret_cast<unsigned int*>(static_cast<char*>(apPage) + PageSizeC - 4); }
-        static const unsigned int* QFlagsAddr(const void* apPage) { return reinterpret_cast<const unsigned int*>(static_cast<const char*>(apPage) + PageSizeC - 4); }
+        static const unsigned int* QFlagsAddr(const void* apPage) { return (static_cast<const char*>(apPage) + PageSizeC - 4); }
 
         static unsigned int QActiveCount(const InteriorNode* apNode) { return *QFlagsAddr(apNode); }
         static void SetActiveCount(InteriorNode* apNode, unsigned int auiCount) { *QFlagsAddr(apNode) = auiCount; }

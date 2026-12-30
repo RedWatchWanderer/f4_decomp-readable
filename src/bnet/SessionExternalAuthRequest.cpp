@@ -45,7 +45,7 @@ SessionExternalAuthRequest::SessionExternalAuthRequest(const void* session,const
     if (bnet_BaseHttpRequest_HasBNETKey(this) || *clientId) {
         bnet_BaseHttpRequest_AddBEAMKey(this);
         bnet_BaseHttpRequest_AddPlatform(this);
-        WRef writer={(void*)payload};
+        WRef writer={payload};
         bnet_impl_JsonBuilder_ObjectBegin(writer.p);
         const char* scheme;
         switch(credentials.scheme) {

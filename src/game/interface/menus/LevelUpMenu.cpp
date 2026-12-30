@@ -550,7 +550,7 @@ void LevelUpMenu_SelectPerk(PerkMenu* self, void* unused, int32_t firstRank)
     PlayerCharacter_SelectPerk(pPlayer_2);
 
     void* ui = pPlayer_2;
-    uint8_t count = *reinterpret_cast<uint8_t*>(static_cast<char*>(ui) + 0xcf1);
+    uint8_t count = *(static_cast<char*>(ui) + 0xcf1);
     bool first = (self->field28 & 0x8f) == 0xa;
 
     PerkValue value;
@@ -1689,7 +1689,7 @@ class BGSPerk;
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
-    T& operator[](uint32_t aiIndex) { return static_cast<T*>(Allocator::data)[aiIndex]; }
+    T& operator[](uint32_t aiIndex) { return Allocator::data[aiIndex]; }
     const T& operator[](uint32_t aiIndex) const { return static_cast<const T*>(Allocator::data)[aiIndex]; }
 };
 
@@ -1753,7 +1753,7 @@ class BGSPerk;
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
-    T& operator[](uint32_t aiIndex) { return static_cast<T*>(Allocator::data)[aiIndex]; }
+    T& operator[](uint32_t aiIndex) { return Allocator::data[aiIndex]; }
     const T& operator[](uint32_t aiIndex) const { return static_cast<const T*>(Allocator::data)[aiIndex]; }
 };
 

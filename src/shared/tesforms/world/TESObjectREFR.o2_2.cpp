@@ -171,7 +171,7 @@ namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -1826,7 +1826,7 @@ extern "C" void BGSInventoryItem_ForEachStack_CountInventoryFunctor(void* self, 
 extern "C" int CountInventoryFunctor_operator_call_TESObjectREFR(void* self, void* arg)
 {
     void* node = *reinterpret_cast<void**>(arg);
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(node) + 0x1A) != 0x38) {
+    if (*(reinterpret_cast<uint8_t*>(node) + 0x1A) != 0x38) {
         *reinterpret_cast<void**>(self) = node;
         BGSInventoryItem_ForEachStack_CountInventoryFunctor(arg, self);
         *reinterpret_cast<void**>(self) = nullptr;
@@ -5008,7 +5008,7 @@ namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_Clear {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -11502,7 +11502,7 @@ public:
     // The capacity without the "items are local" flag (the top bit).  src: reasoned
     uint32_t GetCapacity() const { return capacityAndFlag & 0x7FFFFFFF; }
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {

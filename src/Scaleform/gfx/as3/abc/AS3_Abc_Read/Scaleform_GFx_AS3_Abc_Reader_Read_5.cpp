@@ -305,7 +305,7 @@ namespace Scaleform
                     obj.Info.Reserve(count);
                     for (i = 0; result && (i < count); ++i)
                     {
-                        obj.Info.PushBack(new (MemAddressPtr(static_cast<void*>(this))) ClassInfo());
+                        obj.Info.PushBack(new (MemAddressPtr(this)) ClassInfo());
 
                         Instance& inst_info = obj.Info.Back()->GetInstanceInfo();
 

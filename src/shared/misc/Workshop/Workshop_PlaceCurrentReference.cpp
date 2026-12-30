@@ -404,7 +404,7 @@ bool PlaceCurrentReference(const ContextData &arContext) {
                 VatsEffectControl_Disable(true);
                 Workshop_HighlightPowerConnections(spcurrentItem->pParentCell);
                 SoundUtils_PlaySound(PowerUtils_PowerLineCableStartSound_pForm,
-                              *reinterpret_cast<const NiPoint3 *>(&spforegroundConnection->data.Location));
+                              *&spforegroundConnection->data.Location);
                 if (Workshop_IsPowered(*spforegroundConnection))
                     PowerUtils_EnableSparks(true, arContext);
                 bplaced = true;
@@ -468,7 +468,7 @@ bool PlaceCurrentReference(const ContextData &arContext) {
                     SplineUtils_UpdateSpline(&arContext, *spcurrentItem, *spwireConnectEnd, Workshop_FirstPowerConnectionType,
                                   *spwireConnectStart, Workshop_CurrentPowerConnectionType);
                     SoundUtils_PlaySound(PowerUtils_PowerLineCableStopSound_pForm,
-                                  *reinterpret_cast<const NiPoint3 *>(&spwireConnectStart->data.Location));
+                                  *&spwireConnectStart->data.Location);
                     SplineUtils_ConnectSpline(*spwireConnectStart, Workshop_CurrentPowerConnectionType, *spwireConnectEnd, Workshop_FirstPowerConnectionType,
                                   *spcurrentItem);
                     SetWireConnection(BSUntypedPointerHandle_21_5_hNull, 0);

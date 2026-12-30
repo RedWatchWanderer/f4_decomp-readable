@@ -50,7 +50,7 @@ public:
     ~RetainedFurniture()
     {
         if (pFurniture) {
-            static_cast<BSHandleRefObject*>(pFurniture)->DecRefCount();
+            pFurniture->DecRefCount();
         }
     }
 private:

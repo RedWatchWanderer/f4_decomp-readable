@@ -271,7 +271,7 @@ void* hkBsdSocket_connect(Object6* self, Object3* ret, Object* servername, int p
     {
         goto doconnect;
     }
-    cr = (Object7*)hkBsdSocket_createSocket(self, &scratch);
+    cr = hkBsdSocket_createSocket(self, &scratch);
     if (cr->m0 != 0)
     {
         ret->m0 = 1;
@@ -292,7 +292,7 @@ doconnect:
         ret->m0 = 1;
     return ret;
 }
-    (*(decltype(ret->m0)*)((char*)ret + 0x0)) = 0;
+    (*(decltype(ret->m0)*)(ret + 0x0)) = 0;
     return ret;
 }
 }   // namespace ns_hkBsdSocket_connect

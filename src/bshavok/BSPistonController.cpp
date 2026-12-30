@@ -74,7 +74,7 @@ NiObject* BSPistonController::CreateClone(NiCloningProcess& arCloneData)
 
     BSPistonController* pkClone = (BSPistonController*)MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
     if (pkClone)
-        ::new ((void*)pkClone) BSPistonController;
+        ::new (pkClone) BSPistonController;
     else
         pkClone = 0;
 

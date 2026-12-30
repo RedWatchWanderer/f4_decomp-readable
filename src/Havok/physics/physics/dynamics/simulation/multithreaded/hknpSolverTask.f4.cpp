@@ -644,7 +644,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 template <class T>
 HK_FORCE_INLINE T* hkAllocateStack(int n)
 {
-    return static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
+    return (hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
 }
 template <class T>
 HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
@@ -672,7 +672,7 @@ typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpCon
 template <class T>
 HK_FORCE_INLINE void hkDeallocateChunk(T* p, int numElements)
 {
-    hkMemoryRouter::getInstance().heap().blockFree(static_cast<void*>(p), numElements * (int)sizeof(T));
+    hkMemoryRouter::getInstance().heap().blockFree(p, numElements * (int)sizeof(T));
 }
 // A grid of entries, one per cell.  src: PC_PDB_2019 (class name)
 template <class T>

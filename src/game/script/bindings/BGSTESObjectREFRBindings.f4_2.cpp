@@ -454,7 +454,7 @@ template <uint32_t LOCAL_SIZE>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* GetData() { return local ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return local ? localData : heapData; }
 
     union {
         void* heapData;
@@ -1133,7 +1133,7 @@ public:
         bLocal = 1;
     }
     uint32_t GetCapacity() const { return iCapacity; }
-    void* GetBuffer() { return bLocal ? static_cast<void*>(cLocalBuffer) : pHeapBuffer; }
+    void* GetBuffer() { return bLocal ? cLocalBuffer : pHeapBuffer; }
     bool IsAllocated() const { return bLocal || pHeapBuffer; }
 
     union {

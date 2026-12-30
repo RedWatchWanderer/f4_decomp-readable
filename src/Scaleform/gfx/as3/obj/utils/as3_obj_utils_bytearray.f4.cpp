@@ -4200,7 +4200,7 @@ template <class T>
 class FixedSizeHash {
 public:
     __forceinline uint64_t operator()(const T& data) const {
-        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        const uint8_t* p = &data;
         uint64_t h = 5381;
         uint64_t n = sizeof(T);
         while (n > 0) {
@@ -4501,7 +4501,7 @@ template <class T>
 class FixedSizeHash {
 public:
     __forceinline uint64_t operator()(const T& data) const {
-        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        const uint8_t* p = &data;
         uint64_t h = 5381;
         uint64_t n = sizeof(T);
         while (n > 0) {
@@ -15836,7 +15836,7 @@ void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeFile(Self* self, void* 
     if ((uint8_t*)content == tail + 0x68)
     {
         SimpleGuard guard;
-        void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&guard, 0x5e3, (void*)resource);
+        void* result = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&guard, 0x5e3, resource);
         Scaleform_GFx_AS3_VM_ThrowTypeError(resource, result);
     }
     else
@@ -15861,8 +15861,8 @@ void Scaleform_GFx_AS3_Instances_fl_utils_ByteArray_writeFile(Self* self, void* 
         if (!ok || arena.unk10->unk00->unk48(arena.unk10, self->unk50, self->unk48) != self->unk48)
         {
             SimpleGuard guard;
-            void* errorResult = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&guard, 0x5dd, (void*)resource);
-            Scaleform_GFx_AS3_VM_ThrowError((void*)resource, errorResult);
+            void* errorResult = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&guard, 0x5dd, resource);
+            Scaleform_GFx_AS3_VM_ThrowError(resource, errorResult);
         }
     }
 }

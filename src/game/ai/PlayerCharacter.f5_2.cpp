@@ -3718,7 +3718,7 @@ void PlayerCharacter::ShowPipboyLight(bool abShow, bool abSkipEffects)
                             fGreen = 0.0f;
                         plightObj->data_color = (uint32_t)(((unsigned char)(int)fRed | ((unsigned short)(unsigned char)(int)fBlue << 8)) | ((uint32_t)(unsigned char)(int)fGreen << 16));
                     }
-                    spNiPipboyLight = plightObj->GenDynamic(0, spNode ? (NiAVObject*)spNode : pObject3D, true, true, false, &spPipboyLight, fPipboyLightShadowDepthBias_uValue_str, false);
+                    spNiPipboyLight = plightObj->GenDynamic(0, spNode ? spNode : pObject3D, true, true, false, &spPipboyLight, fPipboyLightShadowDepthBias_uValue_str, false);
                     if (spPipboyLight && !Is3rdPersonVisible())
                     {
                         if (spNiPipboyLight && spNiPipboyLight->m_pkParent)

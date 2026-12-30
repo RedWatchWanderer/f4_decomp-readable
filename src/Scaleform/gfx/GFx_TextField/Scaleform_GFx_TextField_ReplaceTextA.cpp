@@ -84,7 +84,7 @@ void Scaleform::GFx::TextField::ReplaceTextA(wchar_t const * ptext, unsigned __i
         v4 = (int64_t *)(**(vfunc_t **)(*(int64_t *)(self + (uint64_t)(uint8_t)TVar1 * 4) + 0x20)) (self + (uint64_t)(uint8_t)TVar1 * 4);
         (*(vfunc_t *)(*(vfunc_t **)(*v4 + 0xc0)))(v4);
     }
-    this_00 = ((uint8_t *)(((::Scaleform::GFx::DisplayObjectBase *)((uint8_t *)self))->GetRenderNode()));
-    ((::Scaleform::Render::TreeText *)((uint8_t *)this_00))->NotifyLayoutChanged();
+    this_00 = ((uint8_t *)(((::Scaleform::GFx::DisplayObjectBase *)(self))->GetRenderNode()));
+    ((::Scaleform::Render::TreeText *)(this_00))->NotifyLayoutChanged();
     return;
 }

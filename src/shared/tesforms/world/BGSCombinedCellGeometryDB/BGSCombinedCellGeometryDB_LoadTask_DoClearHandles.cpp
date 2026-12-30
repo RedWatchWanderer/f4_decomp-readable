@@ -404,18 +404,18 @@ class BSTArray : protected TAllocator, public BSTArrayBase
 public:
     ~BSTArray() { Clear(true); }
 
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
+    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer()); }
     BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
     BSTArrayConstIterator<T> end() const
     {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+        return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer() + size);
     }
     BSTArrayIterator<T> end()
     {
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size);
     }
 
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
 
     void Clear(bool abFreeMemory);
 };

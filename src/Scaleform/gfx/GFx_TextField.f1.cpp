@@ -706,13 +706,13 @@ DisplayObjectBase::TopMostResult TextField::GetTopMostMouseEntity(const Render::
     {
         if (pdescr->TestAll || IsSelectable())
         {
-            pdescr->pResult = (InteractiveObject*)this;
+            pdescr->pResult = this;
             return TopMost_Found;
         }
         else if (!IsSelectable() && IsHtml() &&
             pDocument->MayHaveUrl() && pDocument->IsUrlAtPoint(localPt.x, localPt.y))
         {
-            pdescr->pResult = (InteractiveObject*)this;
+            pdescr->pResult = this;
             return TopMost_Found;
         }
         else
@@ -720,12 +720,12 @@ DisplayObjectBase::TopMostResult TextField::GetTopMostMouseEntity(const Render::
             InteractiveObject* pparent = (InteractiveObject*)GetParent();
             while (pparent && pparent->IsSprite())
             {
-                Sprite* psprite = (Sprite*)pparent->CharToSprite_Unsafe();
+                Sprite* psprite = pparent->CharToSprite_Unsafe();
                 if (pdescr->TestAll || psprite->ActsAsButton())
                 {
-                    if (!pdescr->pIgnoreMC || ((InteractiveObject*)psprite != pdescr->pIgnoreMC))
+                    if (!pdescr->pIgnoreMC || (psprite != pdescr->pIgnoreMC))
                     {
-                        pdescr->pResult = (InteractiveObject*)psprite;
+                        pdescr->pResult = psprite;
                         return TopMost_Found;
                     }
                 }

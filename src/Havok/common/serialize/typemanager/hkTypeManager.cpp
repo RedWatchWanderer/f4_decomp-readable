@@ -307,7 +307,7 @@ struct Object3
 
 Object3* hkTypeManager_Type_equals(Object* apArg1, Object3* apArg2, Object2* apArg3)
 {
-    if (apArg1->m0 == apArg3->m0 && (void*)apArg1->m8 == (void*)apArg3->m8)
+    if (apArg1->m0 == apArg3->m0 && apArg1->m8 == apArg3->m8)
     {
         if (apArg1->m0 != 6)
         {

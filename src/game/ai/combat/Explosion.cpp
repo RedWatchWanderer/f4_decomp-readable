@@ -4543,7 +4543,7 @@ public:
         void* pHeap;
         char cBuffer[N];
     };
-    void* GetData() { return (uiCapacityAndFlag & 0x80000000) ? (void*)cBuffer : pHeap; }
+    void* GetData() { return (uiCapacityAndFlag & 0x80000000) ? cBuffer : pHeap; }
 };
 
 template <class T, class A> class Array : public A
@@ -5709,7 +5709,7 @@ namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -5803,7 +5803,7 @@ namespace ns_BSTSmallArray_BSSoundHandle_4_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -6460,7 +6460,7 @@ namespace ns_BSTArray_BSSoundHandle_BSTSmallArrayHeapAllocator_32_Clear {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00

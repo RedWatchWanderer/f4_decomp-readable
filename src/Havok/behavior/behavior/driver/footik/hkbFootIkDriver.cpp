@@ -906,7 +906,7 @@ extern "C" void hkLocalBuffer_bool_dtor(hkLocalBuffer<bool>* pBuffer) {
     const int iAligned = (iSize + 0x0F) & ~0x0F;
 
     if (iSize <= pAllocator->m_maxSize &&
-        reinterpret_cast<char*>(pData) + iAligned == pAllocator->m_lastFreedBlock &&
+        pData + iAligned == pAllocator->m_lastFreedBlock &&
         pAllocator->m_lastAllocedBlock != pData) {
         pAllocator->m_lastFreedBlock = pData;
     } else {

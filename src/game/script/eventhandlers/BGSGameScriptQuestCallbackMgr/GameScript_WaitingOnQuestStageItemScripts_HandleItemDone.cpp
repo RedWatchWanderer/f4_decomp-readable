@@ -67,7 +67,7 @@ struct BSTSmartPointerIntrusiveRefCount
     static T* Acquire(T* apPtr)
     {
         if (apPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&apPtr->uiRefCount));
+            _InterlockedIncrement(&apPtr->uiRefCount);
         return apPtr;
     }
 

@@ -1527,7 +1527,7 @@ public:
     }
 
     const T& operator[](uint32_t auiIndex) const {
-        return static_cast<const T*>(this->QBuffer())[auiIndex];
+        return this->QBuffer()[auiIndex];
     }
 };
 

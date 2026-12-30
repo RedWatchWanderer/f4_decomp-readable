@@ -402,7 +402,7 @@ struct AllocatorDH
     static void* Alloc(void* pheap, UPInt size)
     {
         AllocInfo info(SID);
-        return ((MemoryHeap*)pheap)->Alloc(size, &info);
+        return (pheap)->Alloc(size, &info);
     }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
@@ -626,14 +626,14 @@ __int64 Scaleform_HashSetBase_findIndexCore_ASStringKey(__int64 obj, __int64 obj
     ptr2 = ((value + 1) << 4) + ptr;
     value2 = value;
     if (*(__int64*)ptr2 != -2) {
-        ptr3 = *(__int64*)((char*)ptr2 + 8);
-        if (((unsigned int)*(int*)((char*)ptr3 + 0x1c) & *(__int64*)((char*)ptr + 8)) == value2) {
+        ptr3 = *(__int64*)(ptr2 + 8);
+        if (((unsigned int)*(int*)(ptr3 + 0x1c) & *(__int64*)(ptr + 8)) == value2) {
             again:
-            ptr4 = *(__int64*)((char*)ptr2 + 8);
-            ptr3 = (unsigned int)*(int*)((char*)ptr4 + 0x1c) & *(__int64*)((char*)ptr + 8);
+            ptr4 = *(__int64*)(ptr2 + 8);
+            ptr3 = (unsigned int)*(int*)(ptr4 + 0x1c) & *(__int64*)(ptr + 8);
             if (ptr3 == value) {
-                value3 = *(__int64*)((char*)obj2 + 0x10);
-                ptr3 = (unsigned int)*(int*)((char*)ptr4 + 0x20);
+                value3 = *(__int64*)(obj2 + 0x10);
+                ptr3 = (unsigned int)*(int*)(ptr4 + 0x20);
                 if (ptr3 == value3) {
                     ptr3 = strncmp_2(*(__int64*)ptr4, *(__int64*)obj2, value3, ptr);
                     if ((unsigned int)ptr3 == 0) goto done;

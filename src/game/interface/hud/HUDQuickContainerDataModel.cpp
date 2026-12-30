@@ -2644,7 +2644,7 @@ extern "C" bool HUDQuickContainerDataModel_lambda_1881dc9e_operator_call(void* s
     } else {
         p = TESObjectREFR_GetLock(b);
     }
-    if (p != nullptr && (*reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(p) + 0x10) & 1) != 0) {
+    if (p != nullptr && (*(static_cast<uint8_t*>(p) + 0x10) & 1) != 0) {
         return true;
     }
     return false;
@@ -4129,7 +4129,7 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
                 unsigned char value12;
                 if (result != 0)
                 {
-                    result2 = (Object6*)BSTCachedCalculation_lambda_511d3e05_operator_call(value8->m8);
+                    result2 = BSTCachedCalculation_lambda_511d3e05_operator_call(value8->m8);
                     result3 = PlayerCharacter_CloseEnoughForPlayerToActivate(pPlayer_2, result2->m0);
                     if (result3 != 0)
                     {
@@ -4192,7 +4192,7 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
                             if (apArg1->m30->m1 == 0)
                             {
                                 value22 = apArg1->m30;
-                                result6 = (Object6*)BSTCachedCalculation_lambda_511d3e05_operator_call(apArg1->m30->m8);
+                                result6 = BSTCachedCalculation_lambda_511d3e05_operator_call(apArg1->m30->m8);
                                 value24 = result6->m0;
                                 value22->m0 = ((unsigned int)result6->m0->m10 >> 0x17) & 1;
                                 if (value22->m1 == 0)
@@ -4210,7 +4210,7 @@ bool HUDQuickContainerDataModel_lambda_5a79f59d_operator_call(Object* apArg1)
                                 if (apArg1->m38->m1 == 0)
                                 {
                                     value27 = apArg1->m38;
-                                    result7 = (Object6*)BSTCachedCalculation_lambda_511d3e05_operator_call(apArg1->m38->m8);
+                                    result7 = BSTCachedCalculation_lambda_511d3e05_operator_call(apArg1->m38->m8);
                                     result8 = ExtraDataList_IsActivateParentOnly(result7->m0->m100);
                                     value27->m0 = result8;
                                     if (value27->m1 == 0)
@@ -4412,7 +4412,7 @@ Object2* BSTCachedCalculation_lambda_511d3e05_operator_call(void*);
 
 bool HUDQuickContainerDataModel_lambda_1da150df_operator_call(Object* apArg1)
 {
-    Object2* result = (Object2*)BSTCachedCalculation_lambda_511d3e05_operator_call(apArg1->m0);
+    Object2* result = BSTCachedCalculation_lambda_511d3e05_operator_call(apArg1->m0);
     if (result->m0 != 0)
     {
         Object3* value5 = apArg1->m8;
@@ -4427,7 +4427,7 @@ bool HUDQuickContainerDataModel_lambda_1da150df_operator_call(Object* apArg1)
             if (apArg1->m10->m1 == 0)
             {
                 Object5* value6 = apArg1->m10;
-                Object2* result2 = (Object2*)BSTCachedCalculation_lambda_511d3e05_operator_call(apArg1->m10->m8);
+                Object2* result2 = BSTCachedCalculation_lambda_511d3e05_operator_call(apArg1->m10->m8);
                 void* result3 = TESObjectREFR_HasContainer(result2->m0);
                 value6->m0 = (result3 != 0);
                 if (value6->m1 == 0)
@@ -5410,12 +5410,12 @@ public:
 
     const void* QBuffer() const
     {
-        return bLocal ? static_cast<const void*>(localBuffer) : pHeapBuffer;
+        return bLocal ? localBuffer : pHeapBuffer;
     }
 
     void* QBuffer()
     {
-        return bLocal ? static_cast<void*>(localBuffer) : pHeapBuffer;
+        return bLocal ? localBuffer : pHeapBuffer;
     }
 
 private:
@@ -5948,7 +5948,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
 public:
     const void* GetData() const {
-        return (uiCapacity & 0x80000000u) ? static_cast<const void*>(&kData) : kData.pHeapBuffer;
+        return (uiCapacity & 0x80000000u) ? &kData : kData.pHeapBuffer;
     }
 
     uint32_t uiCapacity;
@@ -7939,7 +7939,7 @@ struct SmallArrayLayout
 
     const void* GetData() const
     {
-        return (capacityAndFlags & 0x80000000u) ? static_cast<const void*>(data.local) : data.heap;
+        return (capacityAndFlags & 0x80000000u) ? data.local : data.heap;
     }
 };
 
@@ -8030,7 +8030,7 @@ class BSTSmallArrayHeapAllocator
 public:
     const void* GetData() const
     {
-        return (m_uiCapacityAndFlags & 0x80000000u) ? static_cast<const void*>(m_kData.aLocal) : m_kData.pHeap;
+        return (m_uiCapacityAndFlags & 0x80000000u) ? m_kData.aLocal : m_kData.pHeap;
     }
 
     uint32_t m_uiCapacityAndFlags;
@@ -12032,7 +12032,7 @@ extern "C" Cls* BSTCachedCalculation_lambda_1881dc9e_operator_call(Cls* self)
             rax = TESObjectREFR_GetLock(rdi);
         }
         uint8_t al;
-        if (rax != nullptr && (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rax) + 0x10) & 1) != 0) {
+        if (rax != nullptr && (*(reinterpret_cast<uint8_t*>(rax) + 0x10) & 1) != 0) {
             al = 1;
         } else {
             al = 0;
@@ -15162,7 +15162,7 @@ template <uint32_t N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* QBuffer() { return (uiCapacity & 0x80000000) ? (void*)Local : Heap; }
+    void* QBuffer() { return (uiCapacity & 0x80000000) ? Local : Heap; }
 
     union
     {

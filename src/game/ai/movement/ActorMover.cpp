@@ -213,7 +213,7 @@ uint8_t Object::ActorMover_SetGoal_BSTSmartPointer(void* apArg2)
         _InterlockedIncrement((long*)&result->m0->m8);
         if (value2 != 0)
         {
-            Object4* result2 = (Object4*)value2->vf3(IMovementSetGoal_TypeString);
+            Object4* result2 = value2->vf3(IMovementSetGoal_TypeString);
             if (result2 != 0)
             {
                 value8 = result2->vf1(apArg2);
@@ -738,7 +738,7 @@ bool ActorMover::HasLookAtTarget() const
                 v5 = *v4 != 0;
             }
             v3 = v1 + 1;
-            if (_InterlockedDecrement((long *)&*(int *)v3) == 0) {
+            if (_InterlockedDecrement((long *)&*v3) == 0) {
                 (*(vfunc_t *)(*(vfunc_t **)*v1))(v1,1);
             }
         }
@@ -789,7 +789,7 @@ void ActorMover::ClearLookAtTarget()
                 (*(void (**)(int64_t *, uint32_t *))(*v3 + 0x10))(v3,&m_s28.f0);
             }
             v3 = v1 + 1;
-            if (_InterlockedDecrement((long *)&*(int *)v3) == 0) {
+            if (_InterlockedDecrement((long *)&*v3) == 0) {
 
                 (*(vfunc_t *)(*(vfunc_t **)*v1))(v1,1);
                 return;
@@ -847,7 +847,7 @@ Object2* Actor_QMovementControllerNPC(void*);
 uint8_t ActorMover_DidPathingFail(Object* apArg1)
 {
     uint8_t value8 = 0;
-    Object2* result = (Object2*)Actor_QMovementControllerNPC(apArg1->pActor);
+    Object2* result = Actor_QMovementControllerNPC(apArg1->pActor);
     Object3* value9 = result->m0;
     if (result->m0 != 0)
     {
@@ -855,7 +855,7 @@ uint8_t ActorMover_DidPathingFail(Object* apArg1)
         _InterlockedIncrement((long*)&result->m0->m8);
         if (value2 != 0)
         {
-            Object4* result2 = (Object4*)value2->vf3(IMovementQueryPathingState_TypeString);
+            Object4* result2 = value2->vf3(IMovementQueryPathingState_TypeString);
             if (result2 != 0)
             {
                 value8 = result2->vf9();
@@ -918,7 +918,7 @@ extern "C" Object2* Actor_QMovementControllerNPC(void*);
 uint8_t ActorMover_IsPathingComplete(Object* a)
 {
     uint8_t result = 1;
-    Object2* controller = (Object2*)Actor_QMovementControllerNPC(a->pActor);
+    Object2* controller = Actor_QMovementControllerNPC(a->pActor);
     Object3* movement = controller->m0;
     if (controller->m0 != 0)
     {
@@ -926,7 +926,7 @@ uint8_t ActorMover_IsPathingComplete(Object* a)
         _InterlockedIncrement((long*)&controller->m0->m8);
         if (pinned != 0)
         {
-            Object4* path = (Object4*)pinned->vf3(&IMovementQueryPathingState_TypeString[0]);
+            Object4* path = pinned->vf3(&IMovementQueryPathingState_TypeString[0]);
             if (path != 0)
             {
                 result = path->vf10();
@@ -981,7 +981,7 @@ public:
     BSTSmartPointer() : ptr(0) {}
     BSTSmartPointer(const BSTSmartPointer& o) : ptr(o.ptr) {
         if (o.ptr)
-            _InterlockedIncrement(&((RefObj*)o.ptr)->refCount);
+            _InterlockedIncrement(&(o.ptr)->refCount);
     }
 };
 
@@ -1007,7 +1007,7 @@ bool ActorMover::IsRequestCompleteResend(BSTSmartPointer<BSPathingRequest, BSTSm
     bool out = result;
 
     BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount> ctrl = pActor->QMovementControllerNPC();
-    RefObj* manager = (RefObj*)ctrl.ptr;
+    RefObj* manager = ctrl.ptr;
     int index = -1;
 
     if (manager)
@@ -1181,7 +1181,7 @@ unsigned char ActorMover_IsPathing(Object* apArg1)
     Object4* result2;
     unsigned char result3;
     void* result4;
-    result = (Object2*)Actor_QMovementControllerNPC(apArg1->m8);
+    result = Actor_QMovementControllerNPC(apArg1->m8);
     value3 = result->m0;
     if (result->m0 != 0)
     {
@@ -1192,7 +1192,7 @@ unsigned char ActorMover_IsPathing(Object* apArg1)
     unsigned char value6;
     if (value3 != 0)
     {
-        result2 = (Object4*)value3->vf3(IMovementQueryPathingState_TypeString);
+        result2 = value3->vf3(IMovementQueryPathingState_TypeString);
         if (result2 == 0)
         {
             goto L_4c;
@@ -1395,7 +1395,7 @@ Object2* Actor_QMovementControllerNPC(void*);
 unsigned char Object::ActorMover_IsPathValid()
 {
     unsigned char value8 = 0;
-    Object2* result = (Object2*)Actor_QMovementControllerNPC(this->m8);
+    Object2* result = Actor_QMovementControllerNPC(this->m8);
     Object3* value9 = result->m0;
     if (result->m0 != 0)
     {
@@ -1403,7 +1403,7 @@ unsigned char Object::ActorMover_IsPathValid()
         _InterlockedIncrement((long*)&result->m0->m8);
         if (value2 != 0)
         {
-            Object4* result2 = (Object4*)value2->vf3(IMovementQueryPathingState_TypeString);
+            Object4* result2 = value2->vf3(IMovementQueryPathingState_TypeString);
             if (result2 != 0)
             {
                 value8 = result2->vf12();
@@ -1715,10 +1715,10 @@ public:
     BSTSmartPointer& operator=(const BSTSmartPointer& o) throw()
     {
         T* p = o.ptr;
-        if (p) _InterlockedIncrement(&((RefBase*)p)->refCount);
+        if (p) _InterlockedIncrement(&(p)->refCount);
         T* old = ptr;
         ptr = p;
-        if (old && _InterlockedDecrement(&((RefBase*)old)->refCount) == 0) ((void (**)(void*, int))*(void***)old)[0](old, 1);
+        if (old && _InterlockedDecrement(&(old)->refCount) == 0) ((void (**)(void*, int))*old)[0](old, 1);
         return *this;
     }
     ~BSTSmartPointer() throw()

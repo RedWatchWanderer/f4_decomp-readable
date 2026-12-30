@@ -780,7 +780,7 @@ void GrenadeProjectile::AddInitialVelocity()
         NiPointer<TESObjectREFR> spshooterRef;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR>(hShooter), spshooterRef);
         // Form type 0x41: the shooter is an actor.
-        if (spshooterRef && (spshooterRef->cFormType == 0x41 ? static_cast<Actor*>(spshooterRef.m_pObject) : 0))
+        if (spshooterRef && (spshooterRef->cFormType == 0x41 ? spshooterRef.m_pObject : 0))
         {
             float fspeedMult = fSpeedMult;
             TESObjectREFR* pShooter = spshooterRef;

@@ -64,7 +64,7 @@ public:
 
 TESRegionObjectList* TESRegionObjectList::Copy(TESRegionObjectList* apCopyInto)
 {
-    LocalBSSimpleList* pNode = this ? static_cast<LocalBSSimpleList*>(this) : 0;
+    LocalBSSimpleList* pNode = this ? this : 0;
     TESRegionObjectList* pList = apCopyInto;
     if (!pList)
         pList = new TESRegionObjectList(bOwnsTESRegionObjectMemory);

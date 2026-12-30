@@ -1072,7 +1072,7 @@ struct ElementArray : public BSTSmallArrayHeapAllocator<0x140>
 {
     BSTArrayBase base;          // 0x148
 
-    Element* Data() { return (Element*)(isLocal ? (void*)local : heap); }
+    Element* Data() { return (Element*)(isLocal ? local : heap); }
     Element* begin() { return base.size == 0 ? 0 : Data(); }
 
     uint32_t RemoveAllEqual_CombatMathUtilities(const uint16_t& key, const ElementPredicate& predicate);
@@ -1087,13 +1087,13 @@ uint32_t ElementArray::RemoveAllEqual_CombatMathUtilities(const uint16_t& key, c
         if (it == (base.size == 0 ? 0 : (isLocal ? (Element*)local : (Element*)heap) + base.size))
             break;
         if (predicate(it, key)) {
-            uint32_t index = (uint32_t)(it - (isLocal ? (Element*)local : (Element*)heap));
+            uint32_t index = (uint32_t)(it - (isLocal ? local : heap));
             if (base.size == 1) {
-                if ((isLocal ? (Element*)local : (Element*)heap))
+                if ((isLocal ? local : heap))
                     base.size = 0;
             } else {
                 uint32_t count = base.size - index - 1;
-                base.MoveItems((isLocal ? (Element*)local : (Element*)heap), index, index + 1, count, sizeof(Element));
+                base.MoveItems((isLocal ? local : heap), index, index + 1, count, sizeof(Element));
                 --base.size;
             }
             it = base.size == 0 ? 0 : (isLocal ? (Element*)local : (Element*)heap) + index;
@@ -2610,7 +2610,7 @@ namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Add {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetData() { return (capacity & 0x80000000) != 0 ? static_cast<void*>(local) : heap; }
+    void* GetData() { return (capacity & 0x80000000) != 0 ? local : heap; }
 
     uint32_t capacity;
     union {

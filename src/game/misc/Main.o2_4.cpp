@@ -316,7 +316,7 @@ void Main::RunCameraPath() {
             NiCamera *pCamera = FindFirstNiCameraRecurse(spcameraPath);
             if (pCamera) {
                 CameraTransform kcamTransform;
-                kcamTransform = reinterpret_cast<NiAVObject *>(pCamera)->m_kWorld;
+                kcamTransform = pCamera->m_kWorld;
                 // Q14: explicit 3-float construction (kTranslate is our name) creates the float field views of
                 // kcamTransform.m_Translate before rot's inside operator*, matching the game's mulss operand order;
                 // plain copy-initialization gives 85 rows.

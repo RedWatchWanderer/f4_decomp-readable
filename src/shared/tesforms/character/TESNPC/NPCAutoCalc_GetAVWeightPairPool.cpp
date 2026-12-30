@@ -94,7 +94,7 @@ NPCAutoCalc::AVWeightPairPool* NPCAutoCalc::GetAVWeightPairPool()
         }
         while (pHead != pPrevious);
     }
-    AVWeightPairPoolNode * pNode =(AVWeightPairPoolNode *) pthreadLocal;
+    AVWeightPairPoolNode * pNode =pthreadLocal;
     if (pNode)
     {
         pResult = & pNode->pool;

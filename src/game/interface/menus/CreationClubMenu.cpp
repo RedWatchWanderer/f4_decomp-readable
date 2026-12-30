@@ -505,7 +505,7 @@ uint32_t CreationClubMenu_ProcessEvent(char* self, char* arEvent)
         char* value3 = *reinterpret_cast<char**>(result2);
         char* value4 = *reinterpret_cast<char**>(arEvent);
         if (value4 == value3) {
-            uint8_t value5 = *reinterpret_cast<uint8_t*>((arEvent + 0x8));
+            uint8_t value5 = *((arEvent + 0x8));
             if (value5 == 0) {
                 CreationClub_HandleStorePurchasesComplete(value3);
             }

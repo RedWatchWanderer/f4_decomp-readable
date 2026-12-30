@@ -485,7 +485,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -505,9 +505,9 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
         unsigned int uiAge = uiHandle & 0x3E00000;
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        arspPointer = static_cast<T*>(rEntry.pObject);
+        arspPointer = rEntry.pObject;
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -1059,7 +1059,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -3329,7 +3329,7 @@ template <class T>
 class NiPointer
 {
 public:
-    ~NiPointer() { T* p = m_pObject; if (p) static_cast<BSHandleRefObject*>(p)->DecRefCount(); }
+    ~NiPointer() { T* p = m_pObject; if (p) p->DecRefCount(); }
     operator T*() const { return m_pObject; }
     T* operator->() const { return m_pObject; }
     T* m_pObject;
@@ -5132,7 +5132,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -5529,7 +5529,7 @@ struct KnowledgeArray : BSTArrayHeapAllocator, BSTArrayBase {
     if (index != ~0u) {
       Functor functor;
       functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-      functor.allocator = static_cast<BSTArrayHeapAllocator *>(this);
+      functor.allocator = this;
       if (BSTArrayBase_InsertUninitialized(this, &functor, data, capacity, index,
                         sizeof(KnowledgeEntry))) {
         KnowledgeEntry *slot = &at(index);
@@ -8348,7 +8348,7 @@ public:
             unsigned int uiIndex = uiBits & 0x1fffff;
             unsigned int uiAge = uiBits & 0x3e00000;
             HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            arOut = rEntry.pPointer ? static_cast<T*>(rEntry.pPointer) : 0;
+            arOut = rEntry.pPointer ? rEntry.pPointer : 0;
             if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3e00000) != uiAge || (arOut->m_uiRefCount >> 11) != uiIndex)
                 arOut = 0;
         } else {

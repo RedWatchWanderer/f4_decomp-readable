@@ -652,7 +652,7 @@ storeEntityValue(XML_Parser parser,
           result = XML_ERROR_NO_MEMORY;
           goto endEntityValue;
         }
-        entity = (ENTITY *)lookup_2(parser, &dtd->paramEntities, name, 0);
+        entity = lookup_2(parser, &dtd->paramEntities, name, 0);
         poolDiscard(&tempPool);
         if (!entity) {
           /* not a well-formedness error - see XML 1.0: WFC Entity Declared */
@@ -694,7 +694,7 @@ storeEntityValue(XML_Parser parser,
           entity->open = XML_TRUE;
           result = storeEntityValue(parser,
                                     internalEncoding,
-                                    (char *)entity->textPtr,
+                                    entity->textPtr,
                                     (char *)(entity->textPtr
                                              + entity->textLen));
           entity->open = XML_FALSE;
@@ -740,7 +740,7 @@ storeEntityValue(XML_Parser parser,
           result = XML_ERROR_BAD_CHAR_REF;
           goto endEntityValue;
         }
-        n = XmlEncode(n, (ICHAR *)buf);
+        n = XmlEncode(n, buf);
         if (!n) {
           if (enc == encoding)
             eventPtr = entityTextPtr;

@@ -1353,7 +1353,7 @@ public:
     BSTOptional(const BSTOptional& arOther) : bHasValue(false)
     {
         if (arOther.bHasValue) {
-            new (static_cast<void*>(acStorage)) T(arOther.Get());
+            new (acStorage) T(arOther.Get());
             bHasValue = true;
         }
     }

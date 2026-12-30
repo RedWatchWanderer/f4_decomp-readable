@@ -527,13 +527,13 @@ pcre_fullinfo(const pcre *argument_re, const pcre_extra *extra_data, int what,
 {
 real_pcre internal_re;
 pcre_study_data internal_study;
-const real_pcre *re = (const real_pcre *)argument_re;
+const real_pcre *re = argument_re;
 const pcre_study_data *study = NULL;
 
 if (re == NULL || where == NULL) return PCRE_ERROR_NULL;
 
 if (extra_data != NULL && (extra_data->flags & PCRE_EXTRA_STUDY_DATA) != 0)
-  study = (const pcre_study_data *)extra_data->study_data;
+  study = extra_data->study_data;
 
 if (re->magic_number != MAGIC_NUMBER)
   {
@@ -558,7 +558,7 @@ switch (what)
 
   case PCRE_INFO_JITSIZE:
 #ifdef SUPPORT_JIT
-  *((size_t *)where) =
+  *(where) =
       (extra_data != NULL &&
       (extra_data->flags & PCRE_EXTRA_EXECUTABLE_JIT) != 0 &&
       extra_data->executable_jit != NULL)?

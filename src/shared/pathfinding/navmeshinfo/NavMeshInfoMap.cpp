@@ -3237,7 +3237,7 @@ bool BSTArray_InitialSetup_BSNavmeshInfo(BSTArray_NavmeshInfoArray_BSScrapArrayA
     BSTArrayAllocatorFunctor_BSScrapArrayAllocator arFunctor;
     arFunctor.pAllocator = &this_->allocator;
     base->size = 0;
-    arFunctor.__vftable = (const void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    arFunctor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
 
     bool result = BSTArrayBase_InitialReserve(base, &arFunctor, aiInitialSize, 8);
     if (result && initialSize != 0)

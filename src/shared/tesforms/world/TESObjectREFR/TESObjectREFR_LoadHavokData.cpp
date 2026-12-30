@@ -282,8 +282,8 @@ public:
         }
     }
 
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    T& operator[](uint32_t auiIndex) { return this->QBuffer()[auiIndex]; }
+    const T& operator[](uint32_t auiIndex) const { return this->QBuffer()[auiIndex]; }
     struct iterator
     {
         T* p;
@@ -724,7 +724,7 @@ void __cdecl LoadHavokData(TESObjectREFR* apThis, BGSLoadFormBuffer* apLoadGameB
     if (apThis == TESObjectREFR_pBackgroundLoadingRef)
         p3D = TESObjectREFR_pBackgroundLoading3D;
     else if (apThis->pLoadedData)
-        p3D = static_cast<NiAVObject*>(apThis->pLoadedData->m_spData3D);
+        p3D = apThis->pLoadedData->m_spData3D;
 
     if (p3D && Is3DLoaded(apThis))
     {
@@ -1021,7 +1021,7 @@ void __cdecl LoadHavokData(TESObjectREFR* apThis, BGSLoadFormBuffer* apLoadGameB
 
     p3D->Update(UpdateData);
 
-    IAnimationGraphManagerHolder* pHolder = static_cast<IAnimationGraphManagerHolder*>(apThis);
+    IAnimationGraphManagerHolder* pHolder = apThis;
     if (IAnimationGraphManagerHolder_HasAnimationGraphManager(pHolder))
     {
         AnimationSystemUtils::SyncFromTargetFunctor syncTransfFunc;

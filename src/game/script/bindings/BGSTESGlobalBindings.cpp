@@ -66,7 +66,7 @@ void GameScript_mem_GlobalVariable_SetValue(void* pThis, uint32_t uiId, ValueObj
     uint8_t kError[0x18];
     BSScript_ICachedErrorMessage_ctor(kError);
     *(void**)kError = (void*)BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-    *(void**)(kError + 8) = (void*)str_Cannot_set_the_value_of_a_constant_Globa;
+    *(void**)(kError + 8) = str_Cannot_set_the_value_of_a_constant_Globa;
     BSFixedString* pString = (BSFixedString*)(kError + 0x10);
     BSFixedString_ctor(pString);
 

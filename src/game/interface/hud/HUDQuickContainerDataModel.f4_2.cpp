@@ -258,7 +258,7 @@ public:
 
     void* QBuffer()
     {
-        return bLocal ? static_cast<void*>(aLocal) : pHeap;
+        return bLocal ? aLocal : pHeap;
     }
 
     uint32_t QAllocSize() const

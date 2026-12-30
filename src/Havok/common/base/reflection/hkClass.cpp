@@ -954,8 +954,8 @@ hkResult hkClass::getDeclaredDefault(int declaredIndex, hkTypedUnion& value) con
 		hkResult result = HK_SUCCESS;
 		int offset = static_cast<const int*>(m_defaults)[declaredIndex];
 		const void* defaultPtr = offset == hkClassMember::HK_CLASS_ZERO_DEFAULT
-			? static_cast<const void*>(s_defaultClassBuffer)
-			: static_cast<const void*>(static_cast<const char*>(m_defaults) + offset);
+			? s_defaultClassBuffer
+			: (static_cast<const char*>(m_defaults) + offset);
 		const hkClassMember& mem = getDeclaredMember(declaredIndex);
 		if( mem.getType() == hkClassMember::TYPE_POINTER )
 		{

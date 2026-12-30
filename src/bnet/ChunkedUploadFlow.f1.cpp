@@ -177,7 +177,7 @@ template<class T> struct UploadAllocator : std::allocator<T> {
     template<class U> struct rebind { typedef UploadAllocator<U> other; };
     UploadAllocator() {}
     template<class U> UploadAllocator(const UploadAllocator<U>&) {}
-    T* allocate(size_t n) { return static_cast<T*>(bnet_impl_Memory_s_allocator(n * sizeof(T))); }
+    T* allocate(size_t n) { return (bnet_impl_Memory_s_allocator(n * sizeof(T))); }
     void deallocate(T* memory, size_t) { bnet_impl_detail_ToValue_ctor_helper(memory); }
 };
 template<unsigned N> struct UploadString {
@@ -805,7 +805,7 @@ unsigned long long ChunkedUploadFlow::InternalUploadNextChunk() {
                 return 0x2000000000003ULL;
             }
         }
-        uploadHandle.bnet_AsyncOperationProxy_operator_assign(Handle(static_cast<Source *>(job.job)));
+        uploadHandle.bnet_AsyncOperationProxy_operator_assign(Handle(job.job));
         Add(bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport(static_cast<OwnedJob &&>(job)));
         return 0;
     }

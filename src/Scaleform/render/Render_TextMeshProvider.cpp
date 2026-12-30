@@ -2473,7 +2473,7 @@ uint32_t Flags::Scaleform_Render_GlyphParam_IsFauxItalic() const
 // @f4 0x14246c950
 bool Scaleform_Render_TextMeshProvider_IsInList(const void* self)
 {
-    return (*reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x20) & 0x6u) != 0;
+    return (*(static_cast<const unsigned char*>(self) + 0x20) & 0x6u) != 0;
 }
 
 // @f4 0x14246c960

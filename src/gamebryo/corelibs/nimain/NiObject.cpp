@@ -1122,7 +1122,7 @@ void NiTNewInterface_NiPointer_NiObject_Deallocate(RefCounted** items)
         while (--count >= 0) {
             RefCounted* object = *--cursor;
             if (object) {
-                uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&object->field_08));
+                uint32_t newRefCount = _InterlockedDecrement(&object->field_08);
                 if (newRefCount == 0)
                     object->DeleteThis();
             }

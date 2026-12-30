@@ -1141,7 +1141,7 @@ bool FaceEmotionalIdles_InstanceData_IsValid(const int* value)
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x34F0.
 uint8_t BSFaceGenManager_QUseProceduralEyeBlinking(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x34F0);
+    return *(static_cast<char*>(object) + 0x34F0);
 }
 
 // @f4 0x142a51ab0

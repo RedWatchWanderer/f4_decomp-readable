@@ -2749,8 +2749,8 @@ void NiCollisionUtils_TriTriTestIntersect(float, Arg1*, Arg2*, unsigned __int64)
 
 void NiCollisionTraversals_Test_TRIvsTRI(float afArg0, Arg1* apArg1, Arg2* apArg2, unsigned __int64 auiArg3)
 {
-	Type1_100* p1002 = (Type1_100*)apArg1->p100;
-	Type3_100* p1003 = (Type3_100*)apArg2->p100;
+	Type1_100* p1002 = apArg1->p100;
+	Type3_100* p1003 = apArg2->p100;
 	if (!apArg1->p100->u60)
 	{
 	NiCollisionData_CreateWorldVertices(p1002);

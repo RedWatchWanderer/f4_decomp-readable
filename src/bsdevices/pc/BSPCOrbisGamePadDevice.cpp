@@ -1984,7 +1984,7 @@ uint32_t libpadSetLightBar2(void* owner, const uint8_t* color)
             command->red = color[0];
             command->green = color[1];
             command->blue = color[2];
-            result = libpadSendOutputReportAsync(device->handle, command, sizeof(LocalCommand), (void*)libpadSetLightBar2_helper);
+            result = libpadSendOutputReportAsync(device->handle, command, sizeof(LocalCommand), libpadSetLightBar2_helper);
         } else {
             command->flags |= 2;
             command->type = 5;
@@ -4203,7 +4203,7 @@ void std_Tree_Erase_wchar_t(__int64 value, __int64 obj)
             done:
             *(__int64*)((char*)ptr + 0x38) = 7;
             value4 = ptr;
-            *(__int64*)((char*)ptr + 0x30) = 0;
+            *(__int64*)(ptr + 0x30) = 0;
             *(unsigned short*)((char*)ptr + 0x20) = 0;
             if (value2 != 0) {
                 ((Callback)value2)(value4);

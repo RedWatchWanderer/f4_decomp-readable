@@ -44,7 +44,7 @@ struct SmallAllocator16 {
         void *heap;
         unsigned char buffer[16];
     };
-    void *GetData() throw() { return local ? static_cast<void *>(buffer) : heap; }
+    void *GetData() throw() { return local ? buffer : heap; }
 };
 
 class SmallUIntArray : public SmallAllocator16, public BSTArrayBase {
@@ -854,7 +854,7 @@ struct SmallAllocator16 {
         void* heap;
         unsigned char buffer[16];
     };
-    void* GetData() { return local ? static_cast<void*>(buffer) : heap; }
+    void* GetData() { return local ? buffer : heap; }
 };
 
 class SmallUIntArray : public SmallAllocator16, public BSTArrayBase {
@@ -870,7 +870,7 @@ public:
     void Push(const unsigned& item) {
         SmallArrayFunctor functor;
         functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
-        functor.allocator = static_cast<SmallAllocator16*>(this);
+        functor.allocator = this;
         unsigned index = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), capacity, 4);
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {

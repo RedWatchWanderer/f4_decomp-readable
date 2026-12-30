@@ -590,7 +590,7 @@ L_82:
     {
         result5 = ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(value6->m38);
         result6 = ImageSpaceModifierInstanceForm_Trigger(value6->m38, real_3f800000, 0);
-        if ((void*)apThis->spImageSpaceMod_m_pObject != result6)
+        if (apThis->spImageSpaceMod_m_pObject != result6)
         {
             value10 = apThis->spImageSpaceMod_m_pObject;
             if (result6 != 0)

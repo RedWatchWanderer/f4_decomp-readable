@@ -877,9 +877,9 @@ void hkaQuantizedAnimationBuilder_appendValues_DynamicRotation(Writer* writer, I
         uint16_t index = list->indices[i].index;
         uint8_t buffer[8];
         hkaQuantizedAnimationBuilder_quantizeQuaternion(buffer, (SourceEntry*)(&vertices[index]));
-        hkaQuantizedAnimationBuilder_appendData_ushort((void*)writer, buffer);
-        hkaQuantizedAnimationBuilder_appendData_ushort((void*)writer, buffer + 2);
-        hkaQuantizedAnimationBuilder_appendData_ushort((void*)writer, buffer + 4);
+        hkaQuantizedAnimationBuilder_appendData_ushort(writer, buffer);
+        hkaQuantizedAnimationBuilder_appendData_ushort(writer, buffer + 2);
+        hkaQuantizedAnimationBuilder_appendData_ushort(writer, buffer + 4);
     }
 }
 }   // namespace ns_hkaQuantizedAnimationBuilder_appendValues_DynamicRotation

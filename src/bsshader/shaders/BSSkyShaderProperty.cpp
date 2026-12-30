@@ -58,14 +58,14 @@ int BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 obj2)
     __int64 ptr = obj2 - obj;
     do {
         ptr2 = *(__int64*)cursor;
-        ptr3 = *(__int64*)((char*)ptr + cursor);
+        ptr3 = *(__int64*)(ptr + cursor);
         if (ptr2 != ptr3) {
             if (ptr3 != 0) {
-                _InterlockedIncrement((long*)((char*)ptr3 + 8));
+                _InterlockedIncrement((long*)(ptr3 + 8));
             }
             *(__int64*)cursor = ptr3;
             if (ptr2 != 0) {
-                value = _InterlockedDecrement((long*)((char*)ptr2 + 8));
+                value = _InterlockedDecrement((long*)(ptr2 + 8));
                 if (value == 0) {
                     ((VObject*)ptr2)->Unk_01();
                 }

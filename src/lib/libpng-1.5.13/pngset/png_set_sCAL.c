@@ -47,7 +47,7 @@ void png_set_sCAL_s(png_struct* png_ptr, png_info* info_ptr,
 
    ++lengthw;
 
-   info_ptr->scal_s_width = (char*)png_malloc_warn(png_ptr, lengthw);
+   info_ptr->scal_s_width = png_malloc_warn(png_ptr, lengthw);
 
    if (info_ptr->scal_s_width == NULL)
    {
@@ -59,7 +59,7 @@ void png_set_sCAL_s(png_struct* png_ptr, png_info* info_ptr,
 
    ++lengthh;
 
-   info_ptr->scal_s_height = (char*)png_malloc_warn(png_ptr, lengthh);
+   info_ptr->scal_s_height = png_malloc_warn(png_ptr, lengthh);
 
    if (info_ptr->scal_s_height == NULL)
    {

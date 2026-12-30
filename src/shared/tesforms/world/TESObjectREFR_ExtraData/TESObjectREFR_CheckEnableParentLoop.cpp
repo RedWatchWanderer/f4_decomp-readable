@@ -58,7 +58,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
     {
         arOut = nullptr;
     }
-    return static_cast<TESObjectREFR*>(arOut) != nullptr;
+    return arOut != nullptr;
 }
 
 struct ScatterEntry

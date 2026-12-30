@@ -257,7 +257,7 @@ class BSTSmallArrayHeapAllocator {
 public:
     void* GetBuffer() const
     {
-        return (uiCapacity & 0x80000000) ? (void*)kData.cLocalBuffer : kData.pHeapBuffer;
+        return (uiCapacity & 0x80000000) ? kData.cLocalBuffer : kData.pHeapBuffer;
     }
 
     uint32_t uiCapacity;

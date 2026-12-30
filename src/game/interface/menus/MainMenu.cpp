@@ -1216,7 +1216,7 @@ extern "C" uint8_t nsMainMenu_MusicCategoryApplied;
 extern "C" void nsMainMenu_ApplyMainMenuMusicCategory()
 {
     void* p = BGSAudio_QMasterSoundCategory();
-    void* rdx = (p != nullptr) ? reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(p) + 0x30) : nullptr;
+    void* rdx = (p != nullptr) ? (reinterpret_cast<uint8_t*>(p) + 0x30) : nullptr;
     BSSoundHandle_SetSoundCategory(&nsMainMenu_hMainMenuMusicHandle, rdx, 0x3E8);
     nsMainMenu_MusicCategoryApplied = 1;
 }
@@ -3840,7 +3840,7 @@ FuncImpl* CopyFunc(FuncImpl* src, FuncImpl* where)
         if (!where)
             std::_Xbad_alloc();
     }
-    ::new ((void*)where) FuncImpl(*src);
+    ::new (where) FuncImpl(*src);
     return where;
 }
 }   // namespace ns_std_Func_impl_Copy_lambda_6d435926

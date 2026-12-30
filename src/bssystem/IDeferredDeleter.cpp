@@ -7821,7 +7821,7 @@ int ZEXPORT deflateResetKeep(z_streamp strm)
     strm->msg = Z_NULL;
     strm->data_type = Z_UNKNOWN;
 
-    s = (deflate_state *)strm->state;
+    s = strm->state;
     s->pending = 0;
     s->pending_out = s->pending_buf;
 
@@ -11220,7 +11220,7 @@ inline uInt longest_match(deflate_state *s, IPos cur_match)
 #ifdef UNALIGNED_OK
 
     register Bytef *strend = s->window + s->strstart + MAX_MATCH - 1;
-    register ush scan_start = *(ushf*)scan;
+    register ush scan_start = *scan;
     register ush scan_end   = *(ushf*)(scan+best_len-1);
 #else
     register Bytef *strend = s->window + s->strstart + MAX_MATCH;
@@ -11245,7 +11245,7 @@ inline uInt longest_match(deflate_state *s, IPos cur_match)
 #if (defined(UNALIGNED_OK) && MAX_MATCH == 258)
 
         if (*(ushf*)(match+best_len-1) != scan_end ||
-            *(ushf*)match != scan_start) continue;
+            *match != scan_start) continue;
 
         Assert(scan[2] == match[2], "scan[2]?");
         scan++, match++;
@@ -13081,7 +13081,7 @@ inline uInt longest_match(deflate_state *s, IPos cur_match)
 #ifdef UNALIGNED_OK
 
     register Bytef *strend = s->window + s->strstart + MAX_MATCH - 1;
-    register ush scan_start = *(ushf*)scan;
+    register ush scan_start = *scan;
     register ush scan_end   = *(ushf*)(scan+best_len-1);
 #else
     register Bytef *strend = s->window + s->strstart + MAX_MATCH;
@@ -13106,7 +13106,7 @@ inline uInt longest_match(deflate_state *s, IPos cur_match)
 #if (defined(UNALIGNED_OK) && MAX_MATCH == 258)
 
         if (*(ushf*)(match+best_len-1) != scan_end ||
-            *(ushf*)match != scan_start) continue;
+            *match != scan_start) continue;
 
         Assert(scan[2] == match[2], "scan[2]?");
         scan++, match++;
@@ -19792,7 +19792,7 @@ uInt longest_match(deflate_state *s, IPos cur_match)
 #ifdef UNALIGNED_OK
 
     register Bytef *strend = s->window + s->strstart + MAX_MATCH - 1;
-    register ush scan_start = *(ushf*)scan;
+    register ush scan_start = *scan;
     register ush scan_end   = *(ushf*)(scan+best_len-1);
 #else
     register Bytef *strend = s->window + s->strstart + MAX_MATCH;
@@ -19817,7 +19817,7 @@ uInt longest_match(deflate_state *s, IPos cur_match)
 #if (defined(UNALIGNED_OK) && MAX_MATCH == 258)
 
         if (*(ushf*)(match+best_len-1) != scan_end ||
-            *(ushf*)match != scan_start) continue;
+            *match != scan_start) continue;
 
         Assert(scan[2] == match[2], "scan[2]?");
         scan++, match++;

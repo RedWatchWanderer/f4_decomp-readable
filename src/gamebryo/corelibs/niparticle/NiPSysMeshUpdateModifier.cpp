@@ -708,7 +708,7 @@ void NiMeshPSysData_FillPool(Object* apArg1, int apArg2, void* apArg3)
                 Object3* result;
                 do
                 {
-                    result = (Object3*)NiObject_Clone(apArg3);
+                    result = NiObject_Clone(apArg3);
                     tmp = result;
                     if (result != 0)
                     {

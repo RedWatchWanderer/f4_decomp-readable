@@ -640,7 +640,7 @@ void hkAlgorithm::quickSort<const hkTrackerScanSnapshot::Block*, hkAlgorithm::Bl
     const hkTrackerScanSnapshot::Block** array, int n, hkAlgorithm::BlockCompare compare)
 {
     if (n > 1)
-        hkAlgorithm::quickSortRecursive((hkTrackerScanSnapshot::Block**)array, 0, n - 1, compare);
+        hkAlgorithm::quickSortRecursive(array, 0, n - 1, compare);
 }
 }   // namespace ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot
 

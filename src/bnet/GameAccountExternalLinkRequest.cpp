@@ -58,7 +58,7 @@ LocalGameAccountExternalLinkRequest::LocalGameAccountExternalLinkRequest(const v
         bnet_BaseHttpRequest_AddBEAMKey(this);
         bnet_BaseHttpRequest_AddPlatform(this);
         bnet_BaseHttpRequest_AddUserToken_User(this, extra);
-        WRef writer={(void*)payload};
+        WRef writer={payload};
         bnet_impl_JsonBuilder_ObjectBegin(writer.p);
         const char* scheme;
         switch(credentials.scheme) {

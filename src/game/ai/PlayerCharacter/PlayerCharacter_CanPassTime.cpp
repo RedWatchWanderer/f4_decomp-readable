@@ -657,7 +657,7 @@ bool PlayerCharacter::CanPassTime(TESObjectREFR* apBedRef, bool abShowFailureMes
     }
 
     else if (BSTSingletonSDMBase_pinstanceS_ProcessLists->AreHostileActorsNear(0) &&
-        !(apBedRef && static_cast<IKeywordFormBase*>(apBedRef)->HasKeyword(PowerArmor::GetFurnitureKeyword(), 0)))
+        !(apBedRef && apBedRef->HasKeyword(PowerArmor::GetFurnitureKeyword(), 0)))
     {
         if (abShowFailureMessage)
             SendHUDMessage::ShowHUDMessage(apBedRef ? sNoSleepHostileActorsNear_uValue_str : sNoWaitHostileActorsNear_uValue_str, "UIMenuCancel", true, true);

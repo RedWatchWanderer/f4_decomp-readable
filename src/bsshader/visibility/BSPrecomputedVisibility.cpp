@@ -227,7 +227,7 @@ void SetSynchronizedStateFlag(void* state)
 {
     CriticalSectionGuard guard(reinterpret_cast<CRITICAL_SECTION*>(
         static_cast<char*>(state) + 8));
-    *reinterpret_cast<bool*>(static_cast<char*>(state) + 0x104) = true;
+    *(static_cast<char*>(state) + 0x104) = true;
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_Pause
 
@@ -3585,7 +3585,7 @@ void* BSPrecomputedVisibility_BackgroundQuery_vector_deleting_dtor(Object* objec
         if (flags & 1)
         {
             EnsureAllocator();
-            MemoryManager_Deallocate((void*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), header, false);
+            MemoryManager_Deallocate((void*)(&MemoryManager_Instance_cbuffer), header, false);
         }
         return header;
     }

@@ -512,7 +512,7 @@ void Inventory3DManager_dtor(uint8_t *self)
     BSFixedString_dtor((uint8_t *)(self + 0xc0));
     v3 = *(uint8_t * *)&((fields::Inventory3DManager *)self)->spOriginalExtra_pPtr;
     if (v3 != (uint8_t *)0x0) {
-        if (_InterlockedDecrement((long *)&*(int *)v3) == 0) {
+        if (_InterlockedDecrement((long *)&*v3) == 0) {
             ClearEmbeddedList((Record *)(v3));
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
@@ -2335,7 +2335,7 @@ void Inventory3DManager_QueueLoad3D(char* self, char* arItem, uint32_t auiItemEx
         char* value2 = *reinterpret_cast<char**>(arItem);
         *reinterpret_cast<char**>((self + 0xE0)) = value2;
     }
-    *reinterpret_cast<uint8_t*>((self + 0x138)) = 1;
+    *((self + 0x138)) = 1;
 }
 
 // @f4 0x14128c7d0

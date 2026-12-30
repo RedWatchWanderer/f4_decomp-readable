@@ -369,7 +369,7 @@ public:
             if (page) {
                 pAvail = page->pNext;
             } else {
-                page = static_cast<Page*>(this->Allocate(sizeof(Page)));
+                page = (this->Allocate(sizeof(Page)));
             }
             if (page) {
                 page->pNext = 0;
@@ -379,9 +379,9 @@ public:
                 page = 0;
             }
             pCurr = page;
-            pCurrAddPos = reinterpret_cast<char*>(page);
+            pCurrAddPos = page;
             if (!pCurrHeadPos) {
-                pCurrHeadPos = reinterpret_cast<char*>(page);
+                pCurrHeadPos = page;
             }
         }
         char* pos = pCurrAddPos;

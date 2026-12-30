@@ -878,7 +878,7 @@ void Owner::BSPathingRequest_SetActorLockData(const NiPointer<NiRefObject>& obje
 
 // @f4 0x1424c28a0
 struct Obj { char m_pad[1]; };
-Obj* BSPathingRequest_QActorAvoidanceParameters(Obj* self) { return (Obj*)((char*)self + 0xe0); }
+Obj* BSPathingRequest_QActorAvoidanceParameters(Obj* self) { return (Obj*)(self + 0xe0); }
 
 // @f4 0x1424c28b0
 int MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, unsigned int value);

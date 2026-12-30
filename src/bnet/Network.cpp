@@ -853,17 +853,17 @@ SettingValueResult* bnet_Network_GetHttpRequestTimeout(SettingValueSource* sourc
 // @f4 0x14264bd60
 uint32_t bnet_Network_IsSslCertificateIgnored(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x1a6d0);
+    return *(static_cast<const unsigned char*>(self) + 0x1a6d0);
 }
 
 // @f4 0x14267f4d0
 struct Obj { char m_pad[1]; };
-Obj* bnet_Network_GetDelayDistribution(Obj* self) { return (Obj*)((char*)self + 0x1a810); }
+Obj* bnet_Network_GetDelayDistribution(Obj* self) { return (Obj*)(self + 0x1a810); }
 
 // @f4 0x14267f860
 uint32_t bnet_Network_IsSimulatedNetworkFailuresEnabled(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x1a7f8);
+    return *(static_cast<const unsigned char*>(self) + 0x1a7f8);
 }
 
 // @f4 0x1426b6520

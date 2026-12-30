@@ -537,8 +537,8 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(Object3* apArg1, Ob
         BSFixedString_ctor_char(&UserEvents_QChangePart_ChangePartStr, "ChangePart");
         atexit_atonexit(atexit_UserEvents_QChangePart_ChangePartStr);
     }
-    Object2* result3 = (Object2*)apArg2->vf2();
-    if ((void*)result3->m0 == (void*)UserEvents_QChangePart_ChangePartStr)
+    Object2* result3 = apArg2->vf2();
+    if (result3->m0 == UserEvents_QChangePart_ChangePartStr)
     {
         VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1470, apArg2->m38, apArg2->m3c);
         apArg2->m24 = 2;
@@ -550,8 +550,8 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(Object3* apArg1, Ob
         BSFixedString_ctor_char(&UserEvents_QLook_LookStr, "Look");
         atexit_atonexit(atexit_UserEvents_QLook_LookStr);
     }
-    Object2* result7 = (Object2*)apArg2->vf2();
-    if ((void*)result7->m0 == (void*)UserEvents_QLook_LookStr)
+    Object2* result7 = apArg2->vf2();
+    if (result7->m0 == UserEvents_QLook_LookStr)
     {
         VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1480, apArg2->m38, apArg2->m3c);
         apArg1->m151c = (fVATSInputFreeLookDelay_uValue_str <= apArg1->m1488);

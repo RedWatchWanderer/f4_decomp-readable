@@ -135,7 +135,7 @@ public:
     unsigned int QSize() const { return this->size; }
     bool QEmpty() const { return this->size == 0; }
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->data[auiIndex]; }
 };
 
 namespace BSStringUtilities

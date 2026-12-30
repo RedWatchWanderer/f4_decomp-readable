@@ -3798,7 +3798,7 @@ class BSTSmallArrayHeapAllocator
 {
 public:
     unsigned int QAllocSize() const { return uiAllocSize & 0x7fffffff; }
-    void* QBuffer() { return (uiAllocSize & 0x80000000) ? static_cast<void*>(inlineBuffer) : pBuffer; }
+    void* QBuffer() { return (uiAllocSize & 0x80000000) ? inlineBuffer : pBuffer; }
 
     unsigned int uiAllocSize;
     uint32_t unknown004;

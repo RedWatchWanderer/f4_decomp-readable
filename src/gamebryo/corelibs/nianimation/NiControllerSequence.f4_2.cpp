@@ -366,7 +366,7 @@ public:
     {
         // m_kTopObjects is at 0x358 in the PC layout; NiStream has no shared header yet.
         return *reinterpret_cast<const NiTLargeObjectArray<NiPointer<NiObject> >*>(
-            reinterpret_cast<const char*>(this) + 0x358);
+            this + 0x358);
     }
 };
 extern NiRTTI NiControllerSequence_ms_RTTI;
@@ -943,11 +943,11 @@ public:
         }
         void ClearValues()
         {
-            m_kAVObjectName = BSFixedString(static_cast<const char*>(0));
-            m_kPropertyType = BSFixedString(static_cast<const char*>(0));
-            m_kCtlrType = BSFixedString(static_cast<const char*>(0));
-            m_kCtlrID = BSFixedString(static_cast<const char*>(0));
-            m_kInterpolatorID = BSFixedString(static_cast<const char*>(0));
+            m_kAVObjectName = BSFixedString(0);
+            m_kPropertyType = BSFixedString(0);
+            m_kCtlrType = BSFixedString(0);
+            m_kCtlrID = BSFixedString(0);
+            m_kInterpolatorID = BSFixedString(0);
         }
         void SetAVObjectName(const BSFixedString& kAVObjectName) { m_kAVObjectName = kAVObjectName; }
         void SetPropertyType(const BSFixedString& kPropertyType) { m_kPropertyType = kPropertyType; }

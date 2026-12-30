@@ -1886,7 +1886,7 @@ HashSlotCopy* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup_reserve(
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlot*)((LocalHashSlot*)slot), key, (HashTable*)((LocalHashTable*)table), capacity, 0xc);
+        hkArrayUtil_reserve((HashSlot*)(slot), key, (HashTable*)(table), capacity, 0xc);
     }
     else
     {

@@ -1262,7 +1262,7 @@ struct HandleEntry
 class HandleAllocator
 {
 public:
-    void* QBuffer() { return uiUsingInternalBuffer ? static_cast<void*>(Buffer.InternalA) : Buffer.pExternal; }
+    void* QBuffer() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
 
     uint32_t uiAllocSize : 31;
     uint32_t uiUsingInternalBuffer : 1;
@@ -2220,7 +2220,7 @@ namespace BSResource
             long previous;
             do {
                 previous = observed;
-                observed = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), previous + 0x1000, previous);
+                observed = _InterlockedCompareExchange(&uiFlags, previous + 0x1000, previous);
             } while (observed != previous);
         }
 
@@ -2232,7 +2232,7 @@ namespace BSResource
             do {
                 uiOld = uiExpected;
                 uiNew = uiOld - 0x1000;
-                uiExpected = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiNew, uiOld);
+                uiExpected = _InterlockedCompareExchange(&uiFlags, uiNew, uiOld);
             } while (uiExpected != uiOld);
             return uiNew & 0xFFFFF000;
         }
@@ -2540,7 +2540,7 @@ namespace BSResource {
             unsigned int expected;
             do {
                 expected = current;
-                current = _InterlockedCompareExchange(reinterpret_cast<long*>(&flags), expected + 0x1000, expected);
+                current = _InterlockedCompareExchange(&flags, expected + 0x1000, expected);
             } while (current != expected);
         }
 
@@ -3241,7 +3241,7 @@ public:
         uint8_t aLocal[N];
     };
     __forceinline void* GetData() {
-        return bLocal ? static_cast<void*>(aLocal) : pHeap;
+        return bLocal ? aLocal : pHeap;
     }
 };
 template <class DBT, uint32_t N>

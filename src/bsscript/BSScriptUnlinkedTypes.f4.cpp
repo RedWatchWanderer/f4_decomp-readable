@@ -740,7 +740,7 @@ public:
         }
     }
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
+    const T& operator[](uint32_t i) const { return data[i]; }
     void Swap(BSScrapArray& arOther)
     {
         uint32_t uiSize = size;

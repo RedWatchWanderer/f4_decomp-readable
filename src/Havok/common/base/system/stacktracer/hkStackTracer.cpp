@@ -1210,7 +1210,7 @@ void hkStackTracerImpl::ensureInitialized()
     uint8_t * v4;
 
     if (self[0x2a] == (uint8_t)0x0) {
-        EnterCriticalSection((uint8_t *)self);
+        EnterCriticalSection(self);
         if (self[0x2a] == (uint8_t)0x0) {
             v2 = LoadLibraryA((char *)(hkStackTracerDbghelpPath));
             *(uint8_t * *)(self + 0x30) = v2;
@@ -1258,7 +1258,7 @@ void hkStackTracerImpl::ensureInitialized()
             }
         }
 
-        LeaveCriticalSection((uint8_t *)self);
+        LeaveCriticalSection(self);
         return;
     }
     return;

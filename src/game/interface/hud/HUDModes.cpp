@@ -4926,7 +4926,7 @@ void atexit_pDirectionalHitIndicatorsModesA()
     int i = 4;
     do {
         cursor -= 8;
-        BSFixedString_dtor((FixedStringHandle*)((LocalFixedStringHandle*)cursor));
+        BSFixedString_dtor((FixedStringHandle*)(cursor));
         --i;
     } while (i >= 0);
 }
@@ -4946,7 +4946,7 @@ void atexit_pEnemyHealthMeterModesA()
     int i = 9;
     do {
         cursor -= 8;
-        BSFixedString_dtor((FixedStringHandle*)((LocalFixedStringHandle*)cursor));
+        BSFixedString_dtor((FixedStringHandle*)(cursor));
         --i;
     } while (i >= 0);
 }
@@ -5020,7 +5020,7 @@ void atexit_pFQMModesA()
     int i = 9;
     do {
         cursor -= 8;
-        BSFixedString_dtor((FixedStringHandle*)((LocalFixedStringHandle*)cursor));
+        BSFixedString_dtor((FixedStringHandle*)(cursor));
         --i;
     } while (i >= 0);
 }
@@ -5121,7 +5121,7 @@ void atexit_pLocationTextModesA()
     int i = 6;
     do {
         cursor -= 8;
-        BSFixedString_dtor((FixedStringHandle*)((LocalFixedStringHandle*)cursor));
+        BSFixedString_dtor((FixedStringHandle*)(cursor));
         --i;
     } while (i >= 0);
 }
@@ -5161,7 +5161,7 @@ void atexit_pPerkVaultBoyModesA()
     int count = 0x13;
     do {
         cursor -= 8;
-        BSFixedString_dtor((FixedStringHandle*)((LocalFixedStringHandle*)cursor));
+        BSFixedString_dtor((FixedStringHandle*)(cursor));
         --count;
     } while (count >= 0);
 }
@@ -5182,7 +5182,7 @@ void atexit_pPowerArmorGeometryModesA()
     int i = 8;
     do {
         cursor -= 8;
-        BSFixedString_dtor((FixedStringHandle*)((LocalFixedStringHandle*)cursor));
+        BSFixedString_dtor((FixedStringHandle*)(cursor));
         --i;
     } while (i >= 0);
 }
@@ -5222,7 +5222,7 @@ void atexit_pRadiationMeterModesA()
     int i = 9;
     do {
         cursor -= 8;
-        BSFixedString_dtor((FixedStringHandle*)((LocalFixedStringHandle*)cursor));
+        BSFixedString_dtor((FixedStringHandle*)(cursor));
         --i;
     } while (i >= 0);
 }
@@ -5243,7 +5243,7 @@ void atexit_pStealthMeterModesA()
     int i = 4;
     do {
         cursor -= 8;
-        BSFixedString_dtor((FixedStringHandle*)((LocalFixedStringHandle*)cursor));
+        BSFixedString_dtor((FixedStringHandle*)(cursor));
         --i;
     } while (i >= 0);
 }
@@ -5308,7 +5308,7 @@ void atexit_pVaultBoyConditionImageModesA()
     int i = 5;
     do {
         cursor -= 8;
-        BSFixedString_dtor((FixedStringHandle*)((LocalFixedStringHandle*)cursor));
+        BSFixedString_dtor((FixedStringHandle*)(cursor));
         --i;
     } while (i >= 0);
 }

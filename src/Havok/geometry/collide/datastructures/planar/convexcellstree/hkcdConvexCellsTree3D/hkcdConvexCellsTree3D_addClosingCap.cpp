@@ -268,7 +268,7 @@ __forceinline hkcdPlanarGeometryPolygonCollection::PolygonId hkcdPlanarGeometryP
 	Polygon& poly = accessPolygon(polyId);
 	poly.setMaterialId(materialId);
 	poly.setSupportPlaneId(supportPlaneId);
-	hkUint32* planes = reinterpret_cast<hkUint32*>(&poly.m_supportId);
+	hkUint32* planes = &poly.m_supportId;
 	planes[numDataElem] |= END_PAYLOAD_FLAG;
 	return polyId;
 }
@@ -754,7 +754,7 @@ template <class CellType, class CellIdType, class CellStorage>
 class hkcdConvexCellsTree : public hkcdPlanarEntity
 {
 	public:
-		 __forceinline void* __cdecl operator new(hk_size_t nbytes) { ; hkReferencedObject* b = static_cast<hkReferencedObject*>(hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes)));; ; return b; } __forceinline void __cdecl operator delete(void* p, hk_size_t nbytes) { hkReferencedObject* b = static_cast<hkReferencedObject*>(p); ; hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags()); } __forceinline void* __cdecl operator new(hk_size_t, void* p) { return p; } __forceinline void* __cdecl operator new[](hk_size_t, void* p){ __debugbreak();; return p; } __forceinline void __cdecl operator delete(void*, void*) { } __forceinline void __cdecl operator delete[](void*, void*) { __debugbreak();; }  class MustEndWithSemiColon;
+		 __forceinline void* __cdecl operator new(hk_size_t nbytes) { ; hkReferencedObject* b = (hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes)));; ; return b; } __forceinline void __cdecl operator delete(void* p, hk_size_t nbytes) { hkReferencedObject* b = p; ; hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags()); } __forceinline void* __cdecl operator new(hk_size_t, void* p) { return p; } __forceinline void* __cdecl operator new[](hk_size_t, void* p){ __debugbreak();; return p; } __forceinline void __cdecl operator delete(void*, void*) { } __forceinline void __cdecl operator delete[](void*, void*) { __debugbreak();; }  class MustEndWithSemiColon;
 	public:
 		typedef CellType					Cell;
 		typedef CellIdType					CellId;

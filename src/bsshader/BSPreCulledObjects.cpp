@@ -3594,7 +3594,7 @@ void BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTTuple()
 
 // @f4 0x14280d040
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEndT_BSPreCulledObjects(Obj* self) { return (Obj*)((char*)self + 0x2000); }
+Obj* BSTObjectArena_PageEndT_BSPreCulledObjects(Obj* self) { return (Obj*)(self + 0x2000); }
 
 // @f4 0x14280d050
 namespace ns_BSTHashMapBase_QContainsKey_BSTTuple_bool {

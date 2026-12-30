@@ -90,7 +90,7 @@ uint8_t * DialogueCameraState_ctor(uint8_t *self,uint8_t *arCamera,uint32_t auiI
 {
     uint8_t DVar1;
 
-    ThirdPersonState_ctor((uint8_t *)self,arCamera,auiID);
+    ThirdPersonState_ctor(self,arCamera,auiID);
     *(uint8_t ***)self = (uint8_t **)(&DialogueCameraState_vftable);
     *(uint64_t *)(self + 0x138) = 0;
     *(uint64_t *)&((fields::DialogueCameraState *)self)->pCameraList = 0;
@@ -513,8 +513,8 @@ bool DialogueCameraState_ShouldHandleEvent(void* apArg1, Object* apArg2)
         BSFixedString_ctor_char(&UserEvents_QForward_ForwardStr, "Forward");
         atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
     }
-    Object2* result3 = (Object2*)apArg2->vf2();
-    if ((void*)result3->m0 != (void*)UserEvents_QForward_ForwardStr)
+    Object2* result3 = apArg2->vf2();
+    if (result3->m0 != UserEvents_QForward_ForwardStr)
     {
         if ((UserEvents_QBack_local_static_guard & 1) == 0)
         {
@@ -522,32 +522,32 @@ bool DialogueCameraState_ShouldHandleEvent(void* apArg1, Object* apArg2)
             BSFixedString_ctor_char(&UserEvents_QBack_BackStr, "Back");
             atexit_atonexit(atexit_UserEvents_QBack_BackStr);
         }
-        Object2* result6 = (Object2*)apArg2->vf2();
-        if ((void*)result6->m0 != (void*)UserEvents_QBack_BackStr)
+        Object2* result6 = apArg2->vf2();
+        if (result6->m0 != UserEvents_QBack_BackStr)
         {
-            Object3* result7 = (Object3*)UserEvents_QStrafeLeft(UserEvents_QBack_BackStr);
-            Object2* result8 = (Object2*)apArg2->vf2();
+            Object3* result7 = UserEvents_QStrafeLeft(UserEvents_QBack_BackStr);
+            Object2* result8 = apArg2->vf2();
             Object7* value20 = (Object7*)result7;
-            if ((void*)result8->m0 != (void*)result7->m0)
+            if (result8->m0 != result7->m0)
             {
-                Object4* result9 = (Object4*)UserEvents_QStrafeRight(result7->m0);
-                Object2* result10 = (Object2*)apArg2->vf2();
+                Object4* result9 = UserEvents_QStrafeRight(result7->m0);
+                Object2* result10 = apArg2->vf2();
                 Object7* value19 = (Object7*)result9;
-                if ((void*)result10->m0 != (void*)result9->m0)
+                if (result10->m0 != result9->m0)
                 {
-                    Object5* result11 = (Object5*)UserEvents_QMove(result9->m0);
-                    Object2* result12 = (Object2*)apArg2->vf2();
+                    Object5* result11 = UserEvents_QMove(result9->m0);
+                    Object2* result12 = apArg2->vf2();
                     Object7* value18 = (Object7*)result11;
-                    if ((void*)result12->m0 != (void*)result11->m0)
+                    if (result12->m0 != result11->m0)
                     {
-                        Object6* result13 = (Object6*)UserEvents_QLook(result11->m0);
-                        Object2* result14 = (Object2*)apArg2->vf2();
+                        Object6* result13 = UserEvents_QLook(result11->m0);
+                        Object2* result14 = apArg2->vf2();
                         Object7* value17 = (Object7*)result13;
-                        if ((void*)result14->m0 != (void*)result13->m0)
+                        if (result14->m0 != result13->m0)
                         {
-                            Object7* result15 = (Object7*)UserEvents_QTogglePOV(result13->m0);
-                            Object2* result16 = (Object2*)apArg2->vf2();
-                            if ((void*)result16->m0 != (void*)result15->m0)
+                            Object7* result15 = UserEvents_QTogglePOV(result13->m0);
+                            Object2* result16 = apArg2->vf2();
+                            if (result16->m0 != result15->m0)
                             {
                                 return false;
                             }

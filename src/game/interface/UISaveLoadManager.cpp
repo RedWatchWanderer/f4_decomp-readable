@@ -324,7 +324,7 @@ unsigned char UISaveLoadManager_IsSaveValid(void*, unsigned __int64 auiArg1)
 {
 	if ((int)((unsigned int)auiArg1) >= 0)
 	{
-	Type* v0 = (Type*)pSaveLoadManager;
+	Type* v0 = pSaveLoadManager;
 	unsigned int u182 = v0->u18;
 	if ((int)((unsigned int)auiArg1) < (int)u182)
 	{

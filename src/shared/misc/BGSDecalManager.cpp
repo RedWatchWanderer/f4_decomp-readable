@@ -1594,7 +1594,7 @@ void BGSDecalManager_QueueSkinnedDecal(__int64 obj, __int64 obj2, __int64 obj3)
     locals.first = ptr;
     locals.second = ptr;
     if (obj2 != 0) {
-        ptr8 = (__int64)(int*)((char*)obj2 + 8);
+        ptr8 = (__int64)(int*)(obj2 + 8);
         _InterlockedIncrement((long*)ptr8);
         ptr = locals.second;
         locals.first = obj2;
@@ -6952,7 +6952,7 @@ void* BSResource_Entry_QData_NiPointer(UnkObject* self) {
 // @f4 0x140188170
 namespace ns_BGSDecalNode_QDecalA {
 struct Obj { char m_pad[1]; };
-Obj* BGSDecalNode_QDecalA(Obj* self) { return (Obj*)((char*)self + 0x140); }
+Obj* BGSDecalNode_QDecalA(Obj* self) { return (Obj*)(self + 0x140); }
 }   // namespace ns_BGSDecalNode_QDecalA
 
 // @f4 0x140188180

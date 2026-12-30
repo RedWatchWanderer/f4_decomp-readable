@@ -75,7 +75,7 @@ public:
         }
     }
     T& operator[](uint32_t i) { return ((T*)this->data)[i]; }
-    const T& operator[](uint32_t i) const { return ((const T*)this->data)[i]; }
+    const T& operator[](uint32_t i) const { return (this->data)[i]; }
 };
 
 extern int32_t bnet_CountryStringToEnum(const char* s);
@@ -3965,7 +3965,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
+        return UniquePtr<To>(UniquePtr<To>(ptr.Release(), newDeleter));
     }
 
 private:
@@ -4080,7 +4080,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
+        return UniquePtr<To>(UniquePtr<To>(ptr.Release(), newDeleter));
     }
 
 private:
@@ -4188,7 +4188,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
+        return UniquePtr<To>(UniquePtr<To>(ptr.Release(), newDeleter));
     }
 
 private:
@@ -4286,7 +4286,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
+        return UniquePtr<To>(UniquePtr<To>(ptr.Release(), newDeleter));
     }
 
 private:
@@ -4383,7 +4383,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
+        return UniquePtr<To>(UniquePtr<To>(ptr.Release(), newDeleter));
     }
 
 private:
@@ -4487,7 +4487,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
+        return UniquePtr<To>(UniquePtr<To>(ptr.Release(), newDeleter));
     }
 
 private:
@@ -5324,7 +5324,7 @@ template<class T> struct StdAllocator {
     template<class U> StdAllocator(const StdAllocator<U>&) {}
     T* allocate(unsigned __int64 n) { return (T*)::operator new(n * sizeof(T)); }
     void deallocate(T* p, unsigned __int64) { ::operator delete(p); }
-    template<class U, class V> void construct(U* p, V&& v) { ::new((void*)p) U((V&&)v); }
+    template<class U, class V> void construct(U* p, V&& v) { ::new(p) U((V&&)v); }
     template<class U> void destroy(U* p) { p->~U(); }
 };
 }
@@ -6826,7 +6826,7 @@ public:
     pointer allocate(size_type n);
     void deallocate(pointer p, size_type n);
     size_type max_size() const { return size_t(-1) / sizeof(T); }
-    void construct(pointer p, const T& v) { ::new (static_cast<void*>(p)) T(v); }
+    void construct(pointer p, const T& v) { ::new (p) T(v); }
     void destroy(pointer p) { p->~T(); }
 };
 template <class T, class U> bool operator==(const StdAllocator<T>&, const StdAllocator<U>&) { return true; }

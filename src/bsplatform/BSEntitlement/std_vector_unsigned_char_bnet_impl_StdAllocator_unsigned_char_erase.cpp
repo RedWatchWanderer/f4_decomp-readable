@@ -23,7 +23,7 @@ public:
 
     pointer allocate(size_type n);
     void deallocate(pointer p, size_type n);
-    void construct(pointer p, const T& v) { ::new ((void*)p) T(v); }
+    void construct(pointer p, const T& v) { ::new (p) T(v); }
     template <class U> void destroy(U* p) { p->~U(); }
     size_type max_size() const { return (size_t)-1 / sizeof(T); }
 };

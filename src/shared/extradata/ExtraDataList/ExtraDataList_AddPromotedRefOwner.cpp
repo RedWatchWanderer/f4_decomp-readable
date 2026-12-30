@@ -54,6 +54,6 @@ void ExtraDataList::AddPromotedRefOwner(::TESForm * apOwner)
         }
         ((::ExtraDataList *)(self))->AddExtra((::BSExtraData *)(this_00));
     }
-    ((::ExtraPromotedRef *)((uint8_t *)this_00))->AddOwner((::TESForm *)(a1));
+    ((::ExtraPromotedRef *)(this_00))->AddOwner((::TESForm *)(a1));
     return;
 }

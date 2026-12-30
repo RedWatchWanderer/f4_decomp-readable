@@ -2951,9 +2951,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t Add(const T& item);
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
+    const T& operator[](uint32_t i) const { return data[i]; }
     T& Back() { return static_cast<T*>(data)[size - 1]; }
-    const T& Back() const { return static_cast<const T*>(data)[size - 1]; }
+    const T& Back() const { return data[size - 1]; }
     void Clear()
     {
         if (data) {
@@ -3207,9 +3207,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t Add(const T& item);
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
+    const T& operator[](uint32_t i) const { return data[i]; }
     T& Back() { return static_cast<T*>(data)[size - 1]; }
-    const T& Back() const { return static_cast<const T*>(data)[size - 1]; }
+    const T& Back() const { return data[size - 1]; }
     void Clear()
     {
         if (data) {

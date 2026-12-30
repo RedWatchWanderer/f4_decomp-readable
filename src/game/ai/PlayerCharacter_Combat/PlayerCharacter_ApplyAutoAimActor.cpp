@@ -83,7 +83,7 @@ public:
             typename Manager::Entry& rEntry = Manager::HandleEntries[uiIndex];
             if ((rEntry.uiFlags & (1u << 26)) && (rEntry.uiFlags & 0x3e00000u) == uiAge && rEntry.pObject) {
                 arOut = static_cast<T*>(rEntry.pObject);
-                if (arOut && ((static_cast<BSHandleRefObject*>(static_cast<T*>(arOut))->m_uiRefCount >> 11) != uiIndex))
+                if (arOut && (((static_cast<T*>(arOut))->m_uiRefCount >> 11) != uiIndex))
                     arOut = 0;
             } else {
                 arOut = 0;
@@ -92,7 +92,7 @@ public:
         } else {
             arOut = 0;
         }
-        return static_cast<T*>(arOut) != 0;
+        return arOut != 0;
     }
     static bool GetSmartPointer(HandleType& arHandle, NiPointer<T>& arOut) {
         const unsigned int uiHandle = arHandle.iBits;
@@ -103,7 +103,7 @@ public:
             typename Manager::Entry& rEntry = Manager::HandleEntries[uiIndex];
             if ((rEntry.uiFlags & (1u << 26)) && (rEntry.uiFlags & 0x3e00000u) == uiAge && rEntry.pObject) {
                 arOut = static_cast<T*>(rEntry.pObject);
-                if (arOut && ((static_cast<BSHandleRefObject*>(static_cast<T*>(arOut))->m_uiRefCount >> 11) != uiIndex)) {
+                if (arOut && (((static_cast<T*>(arOut))->m_uiRefCount >> 11) != uiIndex)) {
                     arHandle.iBits = BSUntypedPointerHandle_21_5_hNull;
                     arOut = 0;
                 }
@@ -115,7 +115,7 @@ public:
         } else {
             arOut = 0;
         }
-        return static_cast<T*>(arOut) != 0;
+        return arOut != 0;
     }
 };
 
@@ -632,7 +632,7 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* apProjectile, NiAVObject* ap
                                 false);
                             TESObjectREFR* phitRef = 0;
                             if (!CombatUtilities::CalculateProjectileLOS(pPlayer, apProjectile->GetProjectileBase(), fSpeed, startPos, targetedPoint, 0, &phitRef, 0) ||
-                                phitRef == static_cast<TESObjectREFR*>(spvatsTargetRef)) {
+                                phitRef == spvatsTargetRef) {
                                 fSpeedMult = fSpeed / apProjectile->GetSpeed();
                             }
                         }

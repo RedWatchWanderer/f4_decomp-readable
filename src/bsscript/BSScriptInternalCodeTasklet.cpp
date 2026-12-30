@@ -121,7 +121,7 @@ public:
             error = BSStorage_PrepareStreamBuffer(this, sizeof(T));
             if (error == 0) {
                 StreamBuffer* b = buffer;
-                *(T*)b->cursor = value;
+                *b->cursor = value;
                 b->cursor += sizeof(T);
             }
         } else {
@@ -171,7 +171,7 @@ public:
     BSStorageDefs::ErrorCode Read(T& value) const
     {
         T buffer;
-        BSStorageDefs::ErrorCode result = Read(sizeof(T), reinterpret_cast<unsigned char*>(&buffer));
+        BSStorageDefs::ErrorCode result = Read(sizeof(T), &buffer);
         if (result == BSStorageDefs::kSuccess)
             value = buffer;
         return result;
@@ -2636,7 +2636,7 @@ void* BSScript_Array_dtor(void*);
 
 void BSScriptInternalCodeTasklet_lambda_c295031e_operator_call(void* apArg1, void* apArg2)
 {
-    Object* result = (Object*)BSScript_Variable_AsArrayReference(apArg2);
+    Object* result = BSScript_Variable_AsArrayReference(apArg2);
     void* value6 = result->m0;
     if (result->m0 != 0)
     {
@@ -3503,7 +3503,7 @@ void* BSScript_Struct_dtor(void*);
 
 void BSScriptInternalCodeTasklet_lambda_76127435_operator_call(void* apArg1, void* apArg2)
 {
-    Object* result = (Object*)BSScript_Variable_AsStructReference(apArg2);
+    Object* result = BSScript_Variable_AsStructReference(apArg2);
     void* value6 = result->m0;
     if (result->m0 != 0)
     {
@@ -12944,7 +12944,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
+    void* GetBuffer() const { return bLocal ? Local : pHeap; }
 
     union
     {
@@ -12984,7 +12984,7 @@ public:
     {
         if (GetArrayBuffer(*this)) {
             unsigned int count = this->size;
-            T* items = (T*)GetArrayBuffer(*this);
+            T* items = GetArrayBuffer(*this);
             for (unsigned int i = 0; i < count; ++i)
                 items[i].~T();
             this->Deallocate();

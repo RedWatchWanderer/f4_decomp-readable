@@ -524,7 +524,7 @@ struct FlexExtForceField {
 template <class T, class Allocator>
 class Unknown_Array {
 public:
-    T& operator[](uint32_t index) { return static_cast<T*>(allocator.pBuffer)[index]; }
+    T& operator[](uint32_t index) { return allocator.pBuffer[index]; }
 
     void Clear()
     {

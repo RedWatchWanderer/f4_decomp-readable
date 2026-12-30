@@ -1628,13 +1628,13 @@ void CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextRangedMove
 	v3 = (Elem2_0*)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
-	Elem2_0* data2 = (Elem2_0*)((Elem2_0*)apThis->k0.data);
+	Elem2_0* data2 = (Elem2_0*)(apThis->k0.data);
 	Elem2_0* v2 = (Elem2_0*)&data2[(unsigned __int64)((unsigned int)r0)];
 	if (v2)
 	{
 	v2->p0 = apArg1;
 	}
-	v3 = (Elem2_0*)data2;
+	v3 = data2;
 	}
 	apThis->u18 = apThis->u18 + ((((v0 + 3) & 0xfffffffc) - v0) + 8);
 }
@@ -3441,7 +3441,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -4290,7 +4290,7 @@ namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSTSmallArrayHeapAllocator_80_dtor
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -4402,7 +4402,7 @@ namespace ns_BSTSmallArray_NiPoint3_8_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -5722,7 +5722,7 @@ template <uint32_t N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* GetData() { return (capacity & 0x80000000) ? (void*)local : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
 
     uint32_t capacity;          // 0x00: high bit set = stored inline
     union
@@ -5760,7 +5760,7 @@ namespace ns_BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_96_Clear {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -5979,16 +5979,16 @@ void CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCheckRangedTarget(__int64
     *(int *)&((fields::CombatBehaviorThread *)obj2)->Stack_uiSize = value;
     __int64 ptr = value2 + *(__int64*)obj2;
     if (ptr != 0) {
-        CombatBehaviorIdle_ctor(ptr, ((Callback)*(__int64*)((char*)obj + 0x28))(CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(obj + 48)));
-        *(int*)((char*)ptr + 8) = -8388609;
-        *(int*)((char*)ptr + 0xc) = -8388609;
+        CombatBehaviorIdle_ctor(ptr, ((Callback)*(__int64*)(obj + 0x28))(CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(obj + 48)));
+        *(int*)(ptr + 8) = -8388609;
+        *(int*)(ptr + 0xc) = -8388609;
     }
     __int64 ptr2 = (unsigned int)*(int *)&((fields::CombatBehaviorThread *)obj2)->uiStackPosition + *(__int64*)obj2;
     CombatBehaviorMovementIdle_Enter(ptr2);
-    if (*(int*)((char*)CombatBehaviorController_pCurrentThread + 0x14c) == 1) {
+    if (*(int*)(CombatBehaviorController_pCurrentThread + 0x14c) == 1) {
         f = fCombatCheckRangedTargetInitialUpdateTime_uValue_str;
-        *(float*)((char*)ptr2 + 8) = AITimer_fTimer;
-        *(float*)((char*)ptr2 + 0xc) = f;
+        *(float*)(ptr2 + 8) = AITimer_fTimer;
+        *(float*)(ptr2 + 0xc) = f;
     }
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_Enter_CombatBehaviorCheckRangedTarget

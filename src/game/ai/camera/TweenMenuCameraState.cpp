@@ -69,7 +69,7 @@ extern float fTweenCamZoomFOVMod_uValue_str;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 float TweenMenuCameraState_Begin(char* self)
 {
-    *reinterpret_cast<uint8_t*>((self + 0x54)) = 0;
+    *((self + 0x54)) = 0;
     char* value1 = *reinterpret_cast<char**>((self + 0x18));
     float result2 = PlayerCamera_GetDefaultFOV(value1);
     *reinterpret_cast<uint32_t*>((self + 0x4C)) = 0;

@@ -878,22 +878,22 @@ Type3_0* BSDismember_CalculateValidDismembermentLocations_BSGeometry(unsigned __
 	v4 = (Type3_0*)r0;
 	if (r0)
 	{
-	Type5_10* p102 = (Type5_10*)r0->p10;
+	Type5_10* p102 = r0->p10;
 	Type3_0* v3;
 	v3 = (Type3_0*)p102;
 	if (!p102 || !p102->u60)
 	{
 	unsigned __int64 bodyPartData = Actor_GetBodyPartData(auiArg0);
 	BGSBodyPartData_ForEachPart_lambda_fd9da5dd(bodyPartData, &kLocalm38.p18);
-	Type3_0* v1 = (Type3_0*)kLocal18.p0;
-	Type6_10* p103 = (Type6_10*)v1->p10;
+	Type3_0* v1 = kLocal18.p0;
+	Type6_10* p103 = v1->p10;
 	if (p103)
 	{
 	p103->u60 = 1;
 	}
-	v3 = (Type3_0*)v1;
+	v3 = v1;
 	}
-	v4 = (Type3_0*)v3;
+	v4 = v3;
 	}
 	return v4;
 }
@@ -4689,7 +4689,7 @@ void BSDismember_ConnectedTRI_dtor(TargetObject* self) {
         sub_obj->field_18 = 0;
     }
 
-    BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
+    BSTArrayBase_dtor((reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
 }
 }   // namespace ns_BSDismember_ConnectedTRI_dtor
 
@@ -6049,7 +6049,7 @@ __m128 NiMatrix3ApplyToV4(LocalM3* m, V4a* v)
 // @f4 0x1402a1850
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj* self) { return (Obj*)((char*)self + 0x80); }
+Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj* self) { return (Obj*)(self + 0x80); }
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd
 
 // @f4 0x1402a1860
@@ -6061,13 +6061,13 @@ void* BSTObjectArena_PageEnd_BSSubIndexTriShape(void* rcx)
 // @f4 0x1402a1870
 namespace ns_BSTObjectArena_PageEnd_BSDismember {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_BSDismember(Obj* self) { return (Obj*)((char*)self + 0x347170); }
+Obj* BSTObjectArena_PageEnd_BSDismember(Obj* self) { return (Obj*)(self + 0x347170); }
 }   // namespace ns_BSTObjectArena_PageEnd_BSDismember
 
 // @f4 0x1402a1880
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT(Obj* self) { return (Obj*)((char*)self + 0x80); }
+Obj* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT(Obj* self) { return (Obj*)(self + 0x80); }
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_PageEndT
 
 // @f4 0x1402a1890

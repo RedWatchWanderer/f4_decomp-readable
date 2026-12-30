@@ -103,7 +103,7 @@ hkResult hknpActionManager::addAction(hknpAction* action) {
         if (numBodyIds > 0) {
             LocalArray<hknpBodyId> sortedIds(numBodyIds);
             sortedIds.append(bodyIds, numBodyIds);
-            hkAlgorithm::quickSort((hkUint32*)sortedIds.begin(), numBodyIds);
+            hkAlgorithm::quickSort(sortedIds.begin(), numBodyIds);
             hkUint32 maxId = sortedIds[numBodyIds - 1].m_serialAndIndex;
             if (maxId >= (hkUint32)m_bodyFlags.m_storage.m_numBits) {
                 m_bodyFlags.setSizeAndFill(0, (int)maxId + 1, 0);

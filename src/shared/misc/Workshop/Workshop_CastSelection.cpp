@@ -1135,7 +1135,7 @@ public:
     ~PlacementReference()
     {
         if (value)
-            static_cast<BSHandleRefObject*>(value)->DecRefCount();
+            value->DecRefCount();
     }
 
     TESObjectREFR* value;

@@ -2970,8 +2970,8 @@ public:
 
 template <class T>
 struct SceneArray : BSTArrayHeapAllocator, BSTArrayBase {
-    T* begin() { return size ? static_cast<T*>(data) : 0; }
-    T* end() { return size ? static_cast<T*>(data) + size : 0; }
+    T* begin() { return size ? data : 0; }
+    T* end() { return size ? data + size : 0; }
 };
 
 class BGSScene
@@ -9615,7 +9615,7 @@ void BSTScatterTableKernel_NoOpFunctor_BGSScene_SCENE_QUESTSTAGEDATA()
 // @f4 0x140595c00
 namespace ns_BGSScene_QActions {
 struct Obj { char m_pad[1]; };
-Obj* BGSScene_QActions(Obj* self) { return (Obj*)((char*)self + 0x90); }
+Obj* BGSScene_QActions(Obj* self) { return (Obj*)(self + 0x90); }
 }   // namespace ns_BGSScene_QActions
 
 // @f4 0x140595c10
@@ -9635,7 +9635,7 @@ unsigned int BGSScenePhase_QActive(UnkObject* self) {
 // @f4 0x140595c20
 namespace ns_Actor_QAddingToOrRemovingFromScene {
 struct Obj { char m_pad[1]; };
-Obj* Actor_QAddingToOrRemovingFromScene(Obj* self) { return (Obj*)((char*)self + 0x430); }
+Obj* Actor_QAddingToOrRemovingFromScene(Obj* self) { return (Obj*)(self + 0x430); }
 }   // namespace ns_Actor_QAddingToOrRemovingFromScene
 
 // @f4 0x140595c30

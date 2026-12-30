@@ -672,7 +672,7 @@ class BSTArray : protected TAllocator, public BSTArrayBase
 {
 public:
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 
     template <class TFirst, class TSecond, class TThird>
     unsigned int Add(TFirst aP0, TSecond aP1, TThird aP2);

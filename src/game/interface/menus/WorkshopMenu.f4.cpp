@@ -4769,7 +4769,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -4969,7 +4969,7 @@ BSContainer::ForEachResult lambda_2aeb1de86f17743bd64d1ff2035c6686::operator()(B
         pFirstRank = apPerk;
 
     if (pFirstRank) {
-        perkInfo.SetString(static_cast<TESFullName*>(pFirstRank)->GetFullName());
+        perkInfo.SetString(pFirstRank->GetFullName());
         tmpVal.SetMember("perkName", perkInfo);
         tmpVal.SetMember("perkLocked", Scaleform::GFx::Value(pPlayer_2->GetPerkRank(apPerk) == 0));
         tmpVal.SetMember("perkID", Scaleform::GFx::Value(static_cast<int>(pFirstRank->iFormID)));

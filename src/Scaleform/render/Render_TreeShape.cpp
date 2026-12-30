@@ -1916,11 +1916,11 @@ template<class T, class B = T> class List
 {
 public:
     ListNode<B> Root;
-    const T* GetFirst() const { return (const T*)Root.pNext; }
-    T* GetFirst() { return (T*)Root.pNext; }
+    const T* GetFirst() const { return Root.pNext; }
+    T* GetFirst() { return Root.pNext; }
     bool IsEmpty() const { return Root.pVoidNext == (const T*)(const B*)&Root; }
     bool IsNull(const T* p) const { return p == (const T*)(const B*)&Root; }
-    inline static T* GetNext(T* p) { return (T*)p->pNext; }
+    inline static T* GetNext(T* p) { return p->pNext; }
 };
 
 struct EntryData
@@ -2055,7 +2055,7 @@ void TreeCacheShape::UpdateChildSubtree(const NodeData* pdata, UInt16 depth)
 {
     TreeCacheNode::UpdateChildSubtree(pdata, depth);
 
-    ShapeMeshProvider* meshProvider = static_cast<const NodeData*>(pdata)->pMeshProvider;
+    ShapeMeshProvider* meshProvider = pdata->pMeshProvider;
     unsigned layerCount = meshProvider->GetLayerCount();
     unsigned drawLayer  = 0;
 

@@ -149,11 +149,11 @@ public:
             if (bshouldDelete) {
                 uint32_t uiIndex;
                 if (abRemoveFast) {
-                    uiIndex = (uint32_t)(it.pCur - static_cast<T*>(this->data));
+                    uiIndex = (uint32_t)(it.pCur - this->data);
                     RemoveFast(uiIndex, 1);
                     it = iterator(this, uiIndex);
                 } else {
-                    uiIndex = (uint32_t)(it.pCur - static_cast<T*>(this->data));
+                    uiIndex = (uint32_t)(it.pCur - this->data);
                     RemoveAt(uiIndex, 1);
                     it = iterator(this, uiIndex);
                 }
@@ -173,7 +173,7 @@ class BSTSmallArrayHeapAllocator
 public:
     void Deallocate();
 
-    void* GetData() { return bLocal ? (void*)cLocalBuffer : pHeapBuffer; }
+    void* GetData() { return bLocal ? cLocalBuffer : pHeapBuffer; }
 
     uint32_t uiCapacity : 31;
     uint32_t bLocal : 1;

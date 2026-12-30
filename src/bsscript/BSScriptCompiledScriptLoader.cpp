@@ -8561,7 +8561,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_0ea3f818_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if ((void*)apArg1->m10 == (void*)BSFixedString_QEmptyString_empty)
+        if (apArg1->m10 == BSFixedString_QEmptyString_empty)
         {
             BSsprintf_char_uint64(tmp, 0x400, "Version number is too new. Expected %u.%u or lower, found %u.%u", 3, 9, apArg1->m8->m0->m30, apArg1->m8->m0->m31);
             BSFixedString_operator_shl(&apArg1->m10, tmp);
@@ -8983,7 +8983,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_8e0f4ac9_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if ((void*)apArg1->m10 == (void*)BSFixedString_QEmptyString_empty)
+        if (apArg1->m10 == BSFixedString_QEmptyString_empty)
         {
             BSsprintf_char_uint64(tmp, 0x400, "Version number is too old. Expected 3.0 or higher, found %u.%u", apArg1->m8->m0->m30, apArg1->m8->m0->m31);
             BSFixedString_operator_shl(&apArg1->m10, tmp);
@@ -9065,7 +9065,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b541d196_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if ((void*)apArg1->m10 == (void*)BSFixedString_QEmptyString_empty)
+        if (apArg1->m10 == BSFixedString_QEmptyString_empty)
         {
             void* result3 = BSFixedString_QString(&apArg1->m8->m0->mc0);
             BSsprintf_char_uint64(tmp, 0x400, "Duplicate empty state in object \"%s\"", result3);
@@ -9119,7 +9119,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_c5582e3d_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if ((void*)apArg1->m10 == (void*)BSFixedString_QEmptyString_empty)
+        if (apArg1->m10 == BSFixedString_QEmptyString_empty)
         {
             BSsprintf_char_uint64(tmp, 0x400, "Game ID number doesn't match. Expected 0x%Xh found 0x%Xh", 2, apArg1->m8->m0->m0);
             BSFixedString_operator_shl(&apArg1->m10, tmp);

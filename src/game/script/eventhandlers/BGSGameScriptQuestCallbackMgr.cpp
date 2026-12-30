@@ -4513,7 +4513,7 @@ unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGa
 	v2->u4 = apArg1->u4;
 	v2->u8 = apArg1->u8;
 	v2->p10 = apArg1->p10;
-	Type3_10* p102 = (Type3_10*)apArg1->p10;
+	Type3_10* p102 = apArg1->p10;
 	if (p102)
 	{
 	_InterlockedIncrement(&p102->u8);
@@ -4577,7 +4577,7 @@ unsigned int BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_Add_BGSGa
 	v2->u4 = apArg1->u4;
 	v2->u8 = apArg1->u8;
 	v2->p10 = apArg1->p10;
-	Type3_10* p102 = (Type3_10*)apArg1->p10;
+	Type3_10* p102 = apArg1->p10;
 	if (p102)
 	{
 	_InterlockedIncrement(&p102->u8);
@@ -4631,7 +4631,7 @@ unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGa
 	{
 	v1->u0 = apArg1->u0;
 	v1->p8 = apArg1->p8;
-	Type3_8* v2 = (Type3_8*)apArg1->p8;
+	Type3_8* v2 = apArg1->p8;
 	if (v2)
 	{
 	_InterlockedIncrement(&v2->u8);

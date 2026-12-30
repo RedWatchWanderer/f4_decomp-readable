@@ -422,7 +422,7 @@ public:
     BSTArray()
     {
         BSTArrayConstructAllocator(this);
-        BSTArrayBase_ctor(reinterpret_cast<BSTArrayBase*>(&size));
+        BSTArrayBase_ctor(&size);
     }
 
     ~BSTArray()
@@ -436,14 +436,14 @@ public:
     // BSTArray<NVFlex::DebrisTemplate*>::BSTArray(const BSTArray&) at 0x140260820).
     BSTArray(const BSTArray& aRhs);
 
-    T& operator[](uint32_t aIndex) const { return static_cast<T*>(this->data)[aIndex]; }
+    T& operator[](uint32_t aIndex) const { return this->data[aIndex]; }
 
     // push_back: grow by one through the allocator's functor, then copy-construct in place unless the grow failed.
     uint32_t Add(const T& aValue)
     {
         uint32_t index = AddUninitialized();
         if (index != 0xFFFFFFFF) {
-            new (&static_cast<T*>(this->data)[index]) T(aValue);
+            new (&this->data[index]) T(aValue);
         }
         return index;
     }
@@ -488,7 +488,7 @@ private:
     // Exactly this loop: a count-down, an end pointer or a do/while each give a different size (measured, 0x14005f400).
     void DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
     {
-        T* item = static_cast<T*>(this->data) + aiStartIndex;
+        T* item = this->data + aiStartIndex;
         for (uint32_t i = 0; i < aiCount; ++i) {
             item[i].~T();
         }

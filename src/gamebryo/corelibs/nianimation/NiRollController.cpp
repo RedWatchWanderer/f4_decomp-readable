@@ -204,7 +204,7 @@ void* NiRollController_CreateObject()
     {
         NiTimeController_ctor(obj);
         obj->m_spFloatData_m_pObject = 0;
-        (&obj->vtable)[0] = (void*)NiRollController_vftable;
+        (&obj->vtable)[0] = NiRollController_vftable;
         (&obj->m_uiLastIdx)[0] = 0;
         return obj;
     }

@@ -546,7 +546,7 @@ void BSTArray_NiPointer_Actor_BSScrapArrayAllocator_Clear(ItemContainer* contain
                 ContainedItem* contained = *item;
                 if (contained != nullptr) {
                     RefCountedObject* ref = &contained->ref;
-                    uint32_t remainingReferences = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&ref->refCount), -1)) - 1;
+                    uint32_t remainingReferences = static_cast<uint32_t>(_InterlockedExchangeAdd(&ref->refCount, -1)) - 1;
                     if ((remainingReferences & 0x3ff) == 0) {
                         ref->vslot_1();
                     }

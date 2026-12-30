@@ -362,7 +362,7 @@ extern __m128 hkIntVector_setConvertF32toS32_two31;
 
 __int64 hkMeshVertexBufferUtil_setElementVectorArray_Buffer(__int64 obj, __int64 obj2, __int64 obj3, int value)
 {
-    unsigned int value2 = *(unsigned char*)((char*)obj2 + 0xc);
+    unsigned int value2 = *(unsigned char*)(obj2 + 0xc);
     __int64 cursor = obj3;
     if (value2 != 8) {
         if (value2 != 10) {

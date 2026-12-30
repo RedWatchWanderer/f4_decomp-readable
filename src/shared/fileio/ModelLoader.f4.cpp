@@ -215,7 +215,7 @@ struct SmartPtr
     {
         if (m_pObject)
         {
-            static_cast<BSHandleRefObject*>(m_pObject)->DecRefCount();
+            m_pObject->DecRefCount();
         }
     }
 
@@ -225,13 +225,13 @@ struct SmartPtr
         {
             if (apObject)
             {
-                static_cast<BSHandleRefObject*>(apObject)->IncRefCount();
+                apObject->IncRefCount();
             }
             TESObjectREFR* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
             {
-                static_cast<BSHandleRefObject*>(pOld)->DecRefCount();
+                pOld->DecRefCount();
             }
         }
         return *this;
@@ -259,7 +259,7 @@ inline bool ResolveHandle(const unsigned int* apHandle, SmartPtr& arSmartPointer
         uint32_t uiEntryMeta = pEntry->m_uiNextFreeEntry;
         if (((uiEntryMeta >> 26) & 1) == 0 ||
             (uiEntryMeta & 0x3e00000) != uiAge ||
-            (static_cast<uint32_t>(static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<uint32_t>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) != uiIndex)
         {
             arSmartPointer = 0;
         }
@@ -1025,7 +1025,7 @@ class BSTSmallArrayHeapAllocator
 public:
     const void* GetData() const
     {
-        return (uiCapacity & 0x80000000u) ? static_cast<const void*>(&kData) : kData.pHeapBuffer;
+        return (uiCapacity & 0x80000000u) ? &kData : kData.pHeapBuffer;
     }
 
     uint32_t uiCapacity;
@@ -4220,7 +4220,7 @@ void QueuedTree::QueueModels()
             eLOD = 6;
         }
 
-        QueueModel(static_cast<TESModel*>(pTree), ArgsType(eLOD));
+        QueueModel(pTree, ArgsType(eLOD));
     }
 }
 }   // namespace ns_QueuedTree_QueueModels
@@ -6225,7 +6225,7 @@ public:
         uint8_t aLocal[N];
     };
     __forceinline void* GetData() {
-        return bLocal ? static_cast<void*>(aLocal) : pHeap;
+        return bLocal ? aLocal : pHeap;
     }
 };
 template <class DBT, uint32_t N>

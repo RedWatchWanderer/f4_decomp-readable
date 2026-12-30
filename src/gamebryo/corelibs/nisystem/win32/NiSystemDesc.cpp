@@ -22,8 +22,8 @@ void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int fla
 
 void NiSystemDesc_InitSystemDesc()
 {
-    if ((*reinterpret_cast<int*>(&MemoryManager_Instance_uiinitFence)) != 2)
-        MemoryManager_UpdateInitState(reinterpret_cast<uint64_t*>(MemoryManager_Instance_cbuffer), reinterpret_cast<int*>(&MemoryManager_Instance_uiinitFence));
+    if ((*&MemoryManager_Instance_uiinitFence) != 2)
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     TimingInfo* info = (TimingInfo*)MemoryManager_Allocate(reinterpret_cast<uint64_t*>(MemoryManager_Instance_cbuffer), 8, 0, 0);
     if (info)

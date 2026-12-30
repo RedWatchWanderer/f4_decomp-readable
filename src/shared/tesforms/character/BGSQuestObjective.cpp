@@ -381,7 +381,7 @@ void BGSQuestObjective_ClearTargetList(BGSQuestObjective* apThis)
         {
             do
             {
-                void* target = ((void**)apThis->pTargetsA)[i];
+                void* target = (apThis->pTargetsA)[i];
                 if (target != 0)
                 {
                     TESQuestTarget_dtor(target);

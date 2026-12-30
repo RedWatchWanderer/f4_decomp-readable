@@ -199,7 +199,7 @@ extern "C" void NiShadeProperty_SDMInit()
     RefCounted* obj = static_cast<RefCounted*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, false, false));
     if (obj != nullptr) {
         NiObjectNET_ctor(obj);
-        obj->vtbl = reinterpret_cast<void**>(&NiShadeProperty_vftable);
+        obj->vtbl = &NiShadeProperty_vftable;
     } else {
         obj = nullptr;
     }

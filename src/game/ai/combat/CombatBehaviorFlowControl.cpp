@@ -1445,7 +1445,7 @@ void CombatBehaviorDynamicConditionalNode_SaveGame(void* self, void* apSaveGameB
 
     AITimer_SaveGame((uint8_t*)self + 0x8);
 
-    void* arg_rdx = *(void**)((uint8_t*)param_rbx);
+    void* arg_rdx = *(void**)(param_rbx);
     CombatBehaviorThread_Save(param_rdi, arg_rdx);
 }
 

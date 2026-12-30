@@ -1162,7 +1162,7 @@ extern "C" void Scaleform_MsgFormat_FormatD1_int(MsgFormat* self, int* value)
             else
             {
                 if (pool->pHeap != nullptr)
-                    buffer = (char*)((MemoryHeapVTable*)pool->pHeap->vtable)->Alloc(pool->pHeap, 0x60, 8, nullptr);
+                    buffer = (char*)(pool->pHeap->vtable)->Alloc(pool->pHeap, 0x60, 8, nullptr);
                 else
                     buffer = (char*)((MemoryHeapVTable*)((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->vtable)->Alloc((MemoryHeap*)Scaleform_Memory_pGlobalHeap, 0x60, 8, nullptr);
             }
@@ -18953,7 +18953,7 @@ void Scaleform_GFx_AS3_StackReader_Read(__int64, __int64);
 
 __int64 Scaleform_GFx_AS3_ReadValueMnObject_ctor(__int64 obj, __int64 obj2, __int64 value)
 {
-    __int64 ptr = *(__int64*)((char*)obj2 + 0x28);
+    __int64 ptr = *(__int64*)(obj2 + 0x28);
     *(__int64*)obj = ptr;
     __int64 ptr2 = ptr + 64;
     __int64 ptr3 = obj + 48;

@@ -81,7 +81,7 @@ template<class T, class B = T> class List
 {
 public:
     typedef T ValueType;
-          ValueType* GetFirst()       { return (ValueType*)Root.pNext; }
+          ValueType* GetFirst()       { return Root.pNext; }
     bool IsEmpty()                   const { return Root.pVoidNext == (const T*)(const B*)&Root; }
     bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
     void PushBack(ValueType* p)

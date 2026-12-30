@@ -561,14 +561,14 @@ void bhkCharRigidBodyController_BetweenPhysicsCollideAndSolve(Object3* apArg1, v
 {
     StackObj30 tmp;
     Object* result = (Object*)imp_TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    if (result->m8 < (void*)result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = (const char*)str_TtbhkCharRigidBodyController_BetweenPhys;
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    Object4* result2 = (Object4*)apArg1->vf64();
+    Object4* result2 = apArg1->vf64();
     if (result2 != 0)
     {
         void* value9 = result2->m60;
@@ -590,7 +590,7 @@ void bhkCharRigidBodyController_BetweenPhysicsCollideAndSolve(Object3* apArg1, v
             value9 = value4;
         }
     }
-    if ((void*)result->m8 < (void*)result->m18)
+    if ((void*)result->m8 < result->m18)
     {
         Object2* value10 = result->m8;
         result->m8->m0 = (const char*)str_Et;
@@ -730,7 +730,7 @@ void bhkCharRigidBodyController_AddDynamicBodyContact(Object* object, Record* re
         return;
     Object2* array = &object->data.container->array;
     if (array->count == (array->capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc), (void*)array, 0x40);
+        hkArrayUtil_reserveMore(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc), array, 0x40);
     Record* dest = array->items + array->count;
     if (dest) {
         dest->unk00 = record->unk00;

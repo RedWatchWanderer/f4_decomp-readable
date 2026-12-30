@@ -2000,7 +2000,7 @@ public:
     T* _bufAlloc(int& numInOut)
     {
         int numBytes = numInOut * int(sizeof(T));
-        T* p = static_cast<T*>(bufAlloc(numBytes));
+        T* p = bufAlloc(numBytes);
         numInOut = numBytes / int(sizeof(T));
         return p;
     }
@@ -4743,7 +4743,7 @@ void hkArray_unsigned_char_hkContainerHeapAllocator_optimizeCapacity(GrowableArr
     }
 
     if ((int32_t)newCapacity < (int32_t)(array->capacityBits & 0x3fffffff)) {
-        hkArrayUtil_reduce(reinterpret_cast<void**>(&hkContainerHeapAllocator_s_alloc), array, 1, 0, newCapacity);
+        hkArrayUtil_reduce(&hkContainerHeapAllocator_s_alloc, array, 1, 0, newCapacity);
     }
 }
 }   // namespace ns_hkArray_unsigned_char_hkContainerHeapAllocator_optimizeCapacity

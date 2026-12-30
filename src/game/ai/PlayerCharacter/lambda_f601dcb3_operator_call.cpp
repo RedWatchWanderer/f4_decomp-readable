@@ -229,8 +229,8 @@ template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase
 {
 public:
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
 };
 
 // src: PDB 1.10.155 (base; the size, 0x20)

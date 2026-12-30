@@ -366,7 +366,7 @@ bool ActorUtils::PlayerCanCommandHealTarget(Actor const & arActor)
     if ((v1) && ((*(uint32_t *)(a1 + 0x130) >> 0x11 & 0xf) - 7 <= 1)) {
         v1 = ((Actor *)(a1))->GetCanDoFavor(true);
         if ((v1) || (bit_26(*(uint32_t *)(a1 + 0x2d0)))) {
-            v1 = ((PlayerCharacter *)(pPlayer_2))->CloseEnoughForPlayerToActivate((TESObjectREFR const *)((uint8_t *)a1));
+            v1 = ((PlayerCharacter *)(pPlayer_2))->CloseEnoughForPlayerToActivate((TESObjectREFR const *)(a1));
             if (v1) {
                 CVar2 = ((uint32_t)(((AIProcess *)(acc_0x300_1((uint8_t *)(pPlayer_2))))->QCommandType()));
                 if (CVar2 == 0) {

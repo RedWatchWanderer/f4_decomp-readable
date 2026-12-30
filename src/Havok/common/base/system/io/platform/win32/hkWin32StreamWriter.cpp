@@ -78,7 +78,7 @@ void* hkWin32StreamWriter::open(void* fname, int dwCreationDisposition)
     }
     if ((unsigned __int64)result2 != -1)
     {
-        Object3* result4 = (Object3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object3* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* result5 = result4->m58->vf1(0x18);
         void* value7 = 0;
         if (result5 != 0)

@@ -1154,7 +1154,7 @@ void std_Uninit_def_fill_n_UniquePtr(UniquePtr* apItems, size_t auiCount) {
     UniquePtr* pFirst = apItems;
     try {
         for (; auiCount; --auiCount) {
-            ::new (static_cast<void*>(apItems)) UniquePtr();
+            ::new (apItems) UniquePtr();
             ++apItems;
         }
     } catch (...) {
@@ -1727,7 +1727,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -2257,7 +2257,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };

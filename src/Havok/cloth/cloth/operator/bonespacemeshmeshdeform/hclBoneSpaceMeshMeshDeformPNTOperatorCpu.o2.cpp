@@ -224,7 +224,7 @@ void hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNT
 void Object4::hclBoneSpaceMeshMeshDeformPNTOperator_executeCpu(void* apArg2, Object3* apArg3)
 {
     Object* __restrict result = TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = "TtBone-Space Mesh Mesh Deform (PNT)";
@@ -253,7 +253,7 @@ void Object4::hclBoneSpaceMeshMeshDeformPNTOperator_executeCpu(void* apArg2, Obj
         default: hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(this, value12, apArg2, apArg3); break;
         }
     }
-    if ((void*)result->m8 < (void*)result->m18)
+    if (result->m8 < result->m18)
     {
         result->m8->m0 = (const char*)str_Et;
         Object2* value16 = result->m8;

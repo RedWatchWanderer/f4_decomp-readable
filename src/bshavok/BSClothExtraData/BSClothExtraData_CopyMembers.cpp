@@ -26,7 +26,7 @@ void BSClothExtraData::CopyMembers(::BSClothExtraData * apDest, ::NiCloningProce
     uint8_t * a1 = (uint8_t *)apDest;
     uint8_t * a2 = (uint8_t *)&arCloning;
     MemoryContextScope ctx0(0x32);
-    ((::NiExtraData *)((uint8_t *)self))->CopyMembers((::NiExtraData *)((uint8_t *)a1), *(::NiCloningProcess *)(a2));
+    ((::NiExtraData *)(self))->CopyMembers((::NiExtraData *)(a1), *(::NiCloningProcess *)(a2));
     BSTArray_CopyTo_hkRefPtr ((uint8_t *)(self + 0x18), (uint8_t *)(a1 + 0x18));
     BSTSetBase_CopyTo_hkRefPtr ((uint8_t *)(self + 0x30), (uint8_t *)(a1 + 0x30));
     return;

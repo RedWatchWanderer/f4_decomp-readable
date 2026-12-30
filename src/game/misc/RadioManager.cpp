@@ -380,7 +380,7 @@ extern "C" bool RadioManager_QPlayerRadioEnabled()
     BSReadWriteLock_LockForRead(&RadioStateLock);
     void* p = pPipboyReceiver;
     bool result;
-    if (p != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(p) + 0x5c) != 0) {
+    if (p != nullptr && *(reinterpret_cast<uint8_t*>(p) + 0x5c) != 0) {
         result = true;
     } else {
         result = false;
@@ -11069,7 +11069,7 @@ void StaticObjectCache_RangeInfo_256_dtor(StaticObjectCache<RangeInfo, 256>* cac
         {
             RangeInfoArray* ranges = &object->ranges;
             void* items = (ranges->allocator.status & 0x80000000) != 0
-                              ? (void*)ranges->allocator.buffer
+                              ? ranges->allocator.buffer
                               : ranges->allocator.data;
             if (items != nullptr)
             {

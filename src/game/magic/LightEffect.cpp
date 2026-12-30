@@ -116,7 +116,7 @@ LightEffect* LightEffect_Instantiate(void* apActor, void* apMagicItem, void* apE
     if (obj)
     {
         ActiveEffect_ctor(obj, apActor, apMagicItem, apEffectItem);
-        obj->vtable = (void*)LightEffect_vftable;
+        obj->vtable = LightEffect_vftable;
         obj->m98 = 0;
         return obj;
     }
@@ -219,8 +219,8 @@ public:
 
 void ActiveEffect::LightEffect_SwitchAttachedRoot(void* unused, void* arg3)
 {
-    void* p58 = *(void**)((uint8_t*)this + 0x58);
-    if (p58 && MagicTarget_GetTargetAsActor(p58) && *(void**)((uint8_t*)this + 0x98)) {
+    void* p58 = *(void**)(this + 0x58);
+    if (p58 && MagicTarget_GetTargetAsActor(p58) && *(void**)(this + 0x98)) {
         HitEffect* result = nullptr;
         {
             AttachLightHitEffectVisitor visitor(arg3);
@@ -232,7 +232,7 @@ void ActiveEffect::LightEffect_SwitchAttachedRoot(void* unused, void* arg3)
         if (result) {
             TargetNode* node = result->GetNode();
             if (node) {
-                node->Attach(*(void**)((uint8_t*)this + 0x98), true);
+                node->Attach(*(void**)(this + 0x98), true);
             }
         }
     }

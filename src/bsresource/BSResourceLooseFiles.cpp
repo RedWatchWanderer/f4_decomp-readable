@@ -1177,7 +1177,7 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
                 v1058 = *(unsigned char*)((char*)&lframe + 333);
                 if (v1057 == str_empty_2[0] && v1058 == pcReplaceWith_part[0]) goto LCopy;
                 if (v1057 == str_empty_31[0] && v1058 == op_part[0]) {
-                    if (memcmp((const char*)&lframe + 334, (const char*)op_part_2, 1) == 0) goto LCopy;
+                    if (memcmp((const char*)&lframe + 334, op_part_2, 1) == 0) goto LCopy;
                 }
                 v1061 = strlen((const char*)((char*)&lframe + 332));
                 ++v1061;
@@ -1207,7 +1207,7 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
                 strcpy_s((char*)v1117, (size_t)v1119, (const char*)v1116);
                 v1133 = *(unsigned __int64*)(v1008);
                 v1135 = v1053;
-                ((void (*)(__int64, __int64, __int64))(*(unsigned __int64*)((char*)v1133 + 8)))(v1008, apBarePath, v1135);
+                ((void (*)(__int64, __int64, __int64))(*(unsigned __int64*)(v1133 + 8)))(v1008, apBarePath, v1135);
             }
             LType:;
             v1150 = (__int64)&lframe;
@@ -1340,7 +1340,7 @@ public:
         do
         {
             uiExpected = uiOld;
-            uiOld = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiExpected + 0x1000, uiExpected);
+            uiOld = _InterlockedCompareExchange(&uiFlags, uiExpected + 0x1000, uiExpected);
         } while (uiOld != uiExpected);
     }
 
@@ -2440,12 +2440,12 @@ __int64 BSResource_LooseFileLocation_CreateAsyncStreamFromNames(__int64, __int64
 __int64 BSResource_LooseFileStream_DoCreateAsync(__int64 obj, __int64 value)
 {
     __int64 value6;
-    unsigned int value2 = *(int*)((char*)obj + 0xc);
+    unsigned int value2 = *(int*)(obj + 0xc);
     __int64 string = BSFixedString_QString(obj + 32);
     __int64 string2 = BSFixedString_QString(obj + 24);
     __int64 value5 = (__int64)&value6;
     unsigned char flag = (unsigned char)((unsigned char)value2 & 1);
-    __int64 value7 = *(__int64*)((char*)obj + 0x48);
+    __int64 value7 = *(__int64*)(obj + 0x48);
     return BSResource_LooseFileLocation_CreateAsyncStreamFromNames(value7, string2, string, value, value5, flag);
 }
 
@@ -2537,8 +2537,8 @@ extern "C" int (*imp_strcat_s)(char* dest, size_t size, const char* src);
 
 bool BSResource_LooseFileStream_DoGetName(Source* source, Object* result)
 {
-    if (reinterpret_cast<const char*>(BSFixedString_QString(reinterpret_cast<OwnerState*>(&source->first))) == 0 ||
-        reinterpret_cast<const char*>(BSFixedString_QString(reinterpret_cast<OwnerState*>(&source->second))) == 0)
+    if ((BSFixedString_QString(reinterpret_cast<OwnerState*>(&source->first))) == 0 ||
+        (BSFixedString_QString(reinterpret_cast<OwnerState*>(&source->second))) == 0)
         return false;
 
     char buffer[0x104];

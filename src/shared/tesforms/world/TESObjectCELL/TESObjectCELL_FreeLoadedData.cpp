@@ -230,7 +230,7 @@ namespace BSCRC32
     unsigned int CRC(const T& aData, unsigned int aInitialValue, BSIntToType<4>)
     {
         unsigned int uiCRC;
-        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned int*>(&aData), aInitialValue);
+        GenerateCRC(uiCRC, *&aData, aInitialValue);
         return uiCRC;
     }
 
@@ -667,8 +667,8 @@ public:
     BSTArrayConstIterator<T> end() const { const T* last; if (!size) last = 0; else last = static_cast<const T*>(this->QBuffer()) + size; return BSTArrayConstIterator<T>(last); }
 
     unsigned int QSize() const { return size; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 };
 
 // src: PC_PDB_2019 0x1403d5980 (the destructor)

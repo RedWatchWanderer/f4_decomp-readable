@@ -1104,7 +1104,7 @@ bool Highlighter::HasUnderlineHighlight() const
 // @f4 0x1423e8210
 bool Scaleform_Render_Text_HighlightInfo_HasUnderlineStyle(const void* self)
 {
-    return (*reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0xc) & 0x7u) != 0;
+    return (*(static_cast<const unsigned char*>(self) + 0xc) & 0x7u) != 0;
 }
 
 // @f4 0x1423e8220
@@ -2005,7 +2005,7 @@ struct ConstructorMov
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }
@@ -2034,7 +2034,7 @@ struct AllocatorDH : ConstructorMov<T>
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -2046,13 +2046,13 @@ struct AllocatorDH_POD
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
     static bool IsMovable() { return true; }
     static void Construct(void* p) {}
-    static void Construct(void* p, const T& source) { *(T*)p = source; }
+    static void Construct(void* p, const T& source) { *p = source; }
     static void ConstructArray(void*, UPInt) {}
     static void Destruct(T*) {}
     static void DestructArray(T*, UPInt) {}
@@ -2483,7 +2483,7 @@ struct AllocatorDH
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -2694,7 +2694,7 @@ struct AllocatorDH : ConstructorMov<T>
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -2706,13 +2706,13 @@ struct AllocatorDH_POD
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
     static bool IsMovable() { return true; }
     static void Construct(void* p) {}
-    static void Construct(void* p, const T& source) { *(T*)p = source; }
+    static void Construct(void* p, const T& source) { *p = source; }
     static void ConstructArray(void*, UPInt) {}
     static void Destruct(T*) {}
     static void DestructArray(T*, UPInt) {}

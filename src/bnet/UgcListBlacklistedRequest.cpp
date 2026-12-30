@@ -103,7 +103,7 @@ public:
 
     size_t size() const { return m_uiSize; }
     bool UsesFixed() const { return m_pFirst == m_pLast; }
-    T* Fixed() { return reinterpret_cast<T*>(m_acFixed); }
+    T* Fixed() { return m_acFixed; }
     const T* Fixed() const { return reinterpret_cast<const T*>(m_acFixed); }
     const T* begin() const { return !UsesFixed() ? m_pFirst : Fixed(); }
     const T* end() const { return !UsesFixed() ? m_pFirst + m_uiSize : Fixed() + m_uiSize; }

@@ -290,7 +290,7 @@ static __forceinline void ClearB(Pool_AnimationFileLookupSingletonHelper_Process
             do {
                 n = n - 1;
                 if (*v1 != 0) {
-                    if ((uint8_t *)v1[-1] != 0) {
+                    if (v1[-1] != 0) {
                         BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_deleting_dtor((uint8_t *)v1[-1], 1);
                     }
                     *v1 = 0;

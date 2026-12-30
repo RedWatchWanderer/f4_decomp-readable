@@ -186,7 +186,7 @@ namespace GFx {
 class Value {
 public:
     // Made in place by a function that returns a Value. A copy would be released with the temporary.
-    Value(Value (*make)(const Value&, const char*), const Value& from, const char* path) { new (static_cast<void*>(this)) Value(make(from, path)); }
+    Value(Value (*make)(const Value&, const char*), const Value& from, const char* path) { new (this) Value(make(from, path)); }
     ~Value();
 
 private:

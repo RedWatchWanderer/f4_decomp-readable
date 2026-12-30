@@ -385,7 +385,7 @@ bool BGSNote::Load(TESFile* apFile)
             }
             break;
         case 0x4c4c5546:
-            TESFullName_LoadFullNameChunk(static_cast<NoteFullName*>(this), apFile);
+            TESFullName_LoadFullNameChunk(this, apFile);
             break;
         case 0x4d414e53:
             switch (type) {
@@ -416,7 +416,7 @@ bool BGSNote::Load(TESFile* apFile)
             }
             break;
         case 0x4e4f4349:
-            TESTexture_LoadTextureChunk(static_cast<NoteIcon*>(this), apFile);
+            TESTexture_LoadTextureChunk(this, apFile);
             break;
         case 0x4e525450:
             LoadPattern(apFile);
@@ -426,7 +426,7 @@ bool BGSNote::Load(TESFile* apFile)
             break;
         case 0x4c444f4d:
         case 0x54444f4d:
-            TESModel_LoadModelChunk(static_cast<NoteModel*>(this), apFile);
+            TESModel_LoadModelChunk(this, apFile);
             break;
         case 0x4554424f:
         case 0x4c4d424f:

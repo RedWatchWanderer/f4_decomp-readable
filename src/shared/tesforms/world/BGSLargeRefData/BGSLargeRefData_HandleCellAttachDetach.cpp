@@ -263,7 +263,7 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
+    const T& operator[](uint32_t auiIndex) const { return data[auiIndex]; }
 };
 
 template <class Key, class Value>

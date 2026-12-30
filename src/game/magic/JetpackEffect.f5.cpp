@@ -179,7 +179,7 @@ void JetpackEffect::JetpackStart()
     if (JetpackUtils::GetJetpackThrustSound()) {
         bool has3D = target->methods->Get3D(target, false) != 0;
         float distance = has3D ? BSAudioManager_QInstance().GetListenerDistance(target->data.Location) : 0.0f;
-        BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), JetpackThrustSound, *static_cast<BSISoundDescriptor*>(JetpackUtils::GetJetpackThrustSound()), distance, 16, 0);
+        BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), JetpackThrustSound, *JetpackUtils::GetJetpackThrustSound(), distance, 16, 0);
         if (has3D) BSSoundHandle_SetObjectToFollow(&JetpackThrustSound, target->methods->GetCurrent3D(target));
         BSSoundHandle_Play(&JetpackThrustSound);
     }

@@ -639,7 +639,7 @@ hclCollidable::hclCollidable(const hclShape* shape):m_shape(shape) {
     m_transform.setIdentity();
     m_linearVelocity.setZero();
     m_angularVelocity.setZero();
-    m_name=static_cast<const char*>(0);
+    m_name=0;
     m_pinchDetectionEnabled=false;
     m_pinchDetectionPriority=0;
     m_pinchDetectionRadius=0.01f;

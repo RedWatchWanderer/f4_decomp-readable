@@ -1056,7 +1056,7 @@ public:
     ~BSTArray() { Clear(true); }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 
     unsigned int Add(T&& arItem)
     {
@@ -1089,7 +1089,7 @@ private:
 
     void ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount)
     {
-        T* item = static_cast<T*>(this->QBuffer()) + aiStartIndex;
+        T* item = this->QBuffer() + aiStartIndex;
         for (unsigned int i = 0; i < aiCount; ++i)
         {
             new (item) T;
@@ -2024,13 +2024,13 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) static_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
+        if (apPtr) apPtr->IncRef();
         return apPtr;
     }
 
     static void Release(T* apPtr)
     {
-        if (apPtr && static_cast<BSIntrusiveRefCounted*>(apPtr)->DecRef() == 0)
+        if (apPtr && apPtr->DecRef() == 0)
             delete apPtr;
     }
 };
@@ -2273,7 +2273,7 @@ template <class T, unsigned int N>
 class LocalBSTSmallArray
 {
 public:
-    T* GetData() { return bLocal ? reinterpret_cast<T*>(kLocal) : pHeap; }
+    T* GetData() { return bLocal ? kLocal : pHeap; }
     const T* GetData() const { return bLocal ? reinterpret_cast<const T*>(kLocal) : pHeap; }
     const T& operator[](unsigned int auiIndex) const { return GetData()[auiIndex]; }
     unsigned int size() const { return uiSize; }
@@ -2432,7 +2432,7 @@ inline const BSScript::Variable& NoneVar()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;

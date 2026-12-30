@@ -224,7 +224,7 @@ void PackageData::PathingRequestFlyLand_Write(SaveStream* stream) {
     }
     stream->WriteFormID(formID);
     if (held) {
-        static_cast<BSHandleRefObject*>(held)->DecRefCount();
+        held->DecRefCount();
     }
 }
 

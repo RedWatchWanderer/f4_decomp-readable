@@ -400,8 +400,8 @@ namespace hkMemUtil
     template <unsigned int ELEMENTSIZE, unsigned int ALIGNMENT>
     inline void memCpyOneAligned(void* dst, const void* src)
     {
-        const unsigned __int64* s = static_cast<const unsigned __int64*>(src);
-        unsigned __int64* d = static_cast<unsigned __int64*>(dst);
+        const unsigned __int64* s = src;
+        unsigned __int64* d = dst;
         int i = 0;
         do {
             d[i] = s[i];

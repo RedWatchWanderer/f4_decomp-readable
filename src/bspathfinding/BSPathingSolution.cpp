@@ -2174,7 +2174,7 @@ struct SmallArr {
     };
     uint32_t size;
 
-    void* Data() { return local ? (void*)inlineBuf : buf; }
+    void* Data() { return local ? inlineBuf : buf; }
     void Clear();
 };
 
@@ -3235,7 +3235,7 @@ extern "C" void BSVirtualPathingNode_dtor(void* p);
 class SmallAlloc {
 public:
     void* GetData() {
-        return local ? static_cast<void*>(localBuf) : heapData;
+        return local ? localBuf : heapData;
     }
     uint32_t GetCapacity() const {
         return capacity;

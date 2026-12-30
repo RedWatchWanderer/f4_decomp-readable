@@ -3167,7 +3167,7 @@ extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorBlock_Enter(CombatBeh
         p[5] = 0xff7fffff;
     }
     uint32_t offset = apThread->unk120;
-    void* target = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(apThread->unk00) + offset);
+    void* target = (reinterpret_cast<uint8_t*>(apThread->unk00) + offset);
     CombatBehaviorBlock_Enter(target);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorBlock_Enter

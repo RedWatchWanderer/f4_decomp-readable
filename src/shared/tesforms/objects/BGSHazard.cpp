@@ -324,7 +324,7 @@ BGSHazard::~BGSHazard() throw()
 // @f4 0x1402eea60
 namespace ns_BGSHazard_GetData {
 struct Obj { char m_pad[1]; };
-Obj* BGSHazard_GetData(Obj* self) { return (Obj*)((char*)self + 0xc0); }
+Obj* BGSHazard_GetData(Obj* self) { return (Obj*)(self + 0xc0); }
 }   // namespace ns_BGSHazard_GetData
 
 // @f4 0x1402eea70

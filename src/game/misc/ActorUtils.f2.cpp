@@ -484,9 +484,9 @@ BSContainer::ForEachResult lambda_3150f22aff2b49731c07ebebfc7ea952::operator()(T
     const ActorValueInfo* pInfo = apForm ? static_cast<BGSDamageType*>(apForm)->QResistance() : 0;
     if (!pInfo) return BSContainer::Continue;
 
-    float fTotalValue = (pactorRace ? static_cast<BGSPropertySheet*>(pactorRace)->GetPropertyValue(*pInfo) : 0)
-        + (pactorClass ? static_cast<BGSPropertySheet*>(pactorClass)->GetPropertyValue(*pInfo) : 0)
-        + (pactorBase ? static_cast<BGSPropertySheet*>(pactorBase)->GetPropertyValue(*pInfo) : 0);
+    float fTotalValue = (pactorRace ? pactorRace->GetPropertyValue(*pInfo) : 0)
+        + (pactorClass ? pactorClass->GetPropertyValue(*pInfo) : 0)
+        + (pactorBase ? pactorBase->GetPropertyValue(*pInfo) : 0);
 
     if (fTotalValue != 0)
     {

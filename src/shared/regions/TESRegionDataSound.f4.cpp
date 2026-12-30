@@ -123,7 +123,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
+    void* GetBuffer() const { return bLocal ? Local : pHeap; }
 
     union
     {

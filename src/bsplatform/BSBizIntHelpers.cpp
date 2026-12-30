@@ -777,7 +777,7 @@ void GetPersistentUuid(void* obj)
         SettingHandlerMap_SettingUpdated(&uPersistentUuidData2);
         uPersistentUuidData3_uValue_str = 0;
         SettingHandlerMap_SettingUpdated(&uPersistentUuidData3);
-        return BSStringT_char_40_FixedLengthMemoryManagementPol_Set(obj, reinterpret_cast<const char*>(str_empty), 0);
+        return BSStringT_char_40_FixedLengthMemoryManagementPol_Set(obj, str_empty, 0);
     }
 
     uint32_t formattedId = uPersistentUuidData0_uValue_str;

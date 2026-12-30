@@ -2260,7 +2260,7 @@ uint32_t BSTArray_Add_AnimationSpeedContour(CountedArray* array, Counted** value
         if (slot) {
             *slot = *value;
             if (*value) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&(*value)->refCount));
+                _InterlockedIncrement((&(*value)->refCount));
             }
         }
     }

@@ -757,7 +757,7 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->data[auiIndex]; }
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
 };
 

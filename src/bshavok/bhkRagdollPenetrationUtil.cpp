@@ -392,15 +392,15 @@ int bhkRagdollPenetrationUtil_lambda_b0ca7cc4_operator_call(__int64 obj, int val
     idx = *(short*)((char*)*(__int64*)((char*)*(__int64*)*(__int64*)obj + 0x18) + (__int64)value * 2);
     if (idx != -1) {
         i = idx;
-        ptr = hkaPose_accessUnsyncedPoseModelSpace(*(__int64*)((char*)obj + 8));
+        ptr = hkaPose_accessUnsyncedPoseModelSpace(*(__int64*)(obj + 8));
         ptr2 = ((i + (i << 1)) << 4) + *(__int64*)ptr;
-        ptr3 = hkaPose_accessUnsyncedPoseModelSpace(*(__int64*)((char*)obj + 8));
+        ptr3 = hkaPose_accessUnsyncedPoseModelSpace(*(__int64*)(obj + 8));
         value6 = (__int64)value + ((__int64)value << 1);
         v = *(__m128*)ptr2;
         ptr4 = (value6 << 4) + *(__int64*)ptr3;
         *(__m128*)ptr4 = v;
-        *(__m128*)((char*)ptr4 + 0x10) = *(__m128*)((char*)ptr2 + 0x10);
-        *(__m128*)((char*)ptr4 + 0x20) = *(__m128*)((char*)ptr2 + 0x20);
+        *(__m128*)(ptr4 + 0x10) = *(__m128*)(ptr2 + 0x10);
+        *(__m128*)(ptr4 + 0x20) = *(__m128*)(ptr2 + 0x20);
     }
     return 1;
 }
@@ -2001,7 +2001,7 @@ public:
     BSTArray()
     {
         BSTArrayConstructAllocator(this);
-        BSTArrayBase_ctor(reinterpret_cast<BSTArrayBase*>(&size));
+        BSTArrayBase_ctor(&size);
     }
 
     ~BSTArray()
@@ -2015,7 +2015,7 @@ public:
     // BSTArray<NVFlex::DebrisTemplate*>::BSTArray(const BSTArray&) at 0x140260820).
     BSTArray(const BSTArray& aRhs);
 
-    T& operator[](uint32_t aIndex) const { return static_cast<T*>(this->data)[aIndex]; }
+    T& operator[](uint32_t aIndex) const { return this->data[aIndex]; }
 
     // push_back: grow by one through the allocator's functor, then copy-construct in place unless the grow failed.
     uint32_t Add(const T& aValue)
@@ -2032,7 +2032,7 @@ public:
     uint32_t Add(T&& aValue)
     {
         uint32_t index = AddUninitialized();
-        new (&static_cast<T*>(this->data)[index]) T(aValue);
+        new (&this->data[index]) T(aValue);
         return index;
     }
 
@@ -2067,7 +2067,7 @@ private:
     // Exactly this loop: a count-down, an end pointer or a do/while each give a different size (measured, 0x14005f400).
     void DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
     {
-        T* item = static_cast<T*>(this->data) + aiStartIndex;
+        T* item = this->data + aiStartIndex;
         for (uint32_t i = 0; i < aiCount; ++i) {
             item[i].~T();
         }
@@ -2735,7 +2735,7 @@ void* BSTObjectArena_Reserve_bhkRagdollPenetrationUtil(Object* apArg1)
     Object7* value8;
     if (apArg1->m18 != 0)
     {
-        if ((void*)apArg1->m28 != (void*)&apArg1->m18->m100)
+        if (apArg1->m28 != (void*)&apArg1->m18->m100)
         {
             goto L_72;
         }
@@ -2843,7 +2843,7 @@ void* BSTObjectArena_bhkRagdollSystem_BSTObjectArenaScrapAlloc_32_Reserve(Object
     Object7* value8;
     if (apArg1->m18 != 0)
     {
-        if ((void*)apArg1->m28 != (void*)&apArg1->m18->m100)
+        if (apArg1->m28 != (void*)&apArg1->m18->m100)
         {
             goto L_72;
         }

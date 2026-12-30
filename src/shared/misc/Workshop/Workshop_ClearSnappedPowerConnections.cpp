@@ -57,7 +57,7 @@ inline bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPr
         if (pOld)
             pOld->DecRefCount();
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (static_cast<BSHandleRefObject*>(pObject)->m_uiRefCount >> 11) != iIndex)
+            || (pObject->m_uiRefCount >> 11) != iIndex)
         {
             arHandle.iBits = 0;
             pOld = arSmartPointerOut.m_pObject;

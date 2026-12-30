@@ -827,7 +827,7 @@ namespace Scaleform
                 __forceinline KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
 
                 Object* GetObjectA() const { return value.VS._1.VObj; }
-                const Instances::fl::Namespace& AsNamespace() const { return *static_cast<const Instances::fl::Namespace*>(value); }
+                const Instances::fl::Namespace& AsNamespace() const { return *value; }
                 long GetVTableInd() const { return value; }
 
                 // Can throw exceptions: false when a script method of the object threw
@@ -5486,7 +5486,7 @@ void AvmTextField::ProceedImageSubstitution(VM& vm, int idx, const Value& ve)
     if (ve.IsObject())
     {
         TextField* ptextField = GetTextField();
-        Object* peobj = static_cast<Object*>(ve.GetObject());
+        Object* peobj = ve.GetObject();
         Value val;
         Text::DocView::ImageSubstitutor* pimgSubst = ptextField->CreateImageSubstitutor();
         if (!pimgSubst)
@@ -10231,7 +10231,7 @@ namespace Scaleform
     SF_INLINE void ConstructArray(void* p, UPInt count)
     {
         UPInt i;
-        T* pdata = (T*)p;
+        T* pdata = p;
         for (i = 0; i < count; ++i, ++pdata)
             Construct<T>(pdata);
     }
@@ -11003,7 +11003,7 @@ namespace Scaleform
     SF_INLINE void ConstructArray(void* p, UPInt count)
     {
         UPInt i;
-        T* pdata = (T*)p;
+        T* pdata = p;
         for (i = 0; i < count; ++i, ++pdata)
             Construct<T>(pdata);
     }
@@ -11577,7 +11577,7 @@ namespace Scaleform
     SF_INLINE void ConstructArray(void* p, UPInt count)
     {
         UPInt i;
-        T* pdata = (T*)p;
+        T* pdata = p;
         for (i = 0; i < count; ++i, ++pdata)
             Construct<T>(pdata);
     }
@@ -12742,7 +12742,7 @@ struct ConstructorMov {
     static void Construct(void* p, const T& source);
     static void ConstructArray(void* p, UPInt count)
     {
-        T* pdata = static_cast<T*>(p);
+        T* pdata = p;
         for (UPInt i = 0; i < count; ++i, ++pdata)
             ::new (pdata) T();
     }
@@ -13034,7 +13034,7 @@ namespace Scaleform
     SF_INLINE void ConstructArray(void* p, UPInt count)
     {
         UPInt i;
-        T* pdata = (T*)p;
+        T* pdata = p;
         for (i = 0; i < count; ++i, ++pdata)
             Construct<T>(pdata);
     }

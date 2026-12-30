@@ -824,7 +824,7 @@ public:
     unsigned int QSize() const { return size; }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 
     __forceinline void Remove(unsigned int aiIndex, unsigned int aiHowMany)
     {
@@ -835,7 +835,7 @@ public:
         }
         else
         {
-            this->MoveItems(static_cast<T*>(this->QBuffer()), aiIndex, aiIndex + aiHowMany,
+            this->MoveItems(this->QBuffer(), aiIndex, aiIndex + aiHowMany,
                             size - aiIndex - aiHowMany, sizeof(T));
             size -= aiHowMany;
         }

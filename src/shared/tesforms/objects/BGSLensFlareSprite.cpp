@@ -244,7 +244,7 @@ struct BGSLensFlareSprite {
 // src: RTTI (slot 0 of BGSLensFlareSprite's vtable, its scalar deleting destructor)
 void* BGSLensFlareSprite::DeletingDestructor(uint32_t flags)
 {
-    TESTexture_dtor((char*)this + 0x50);
+    TESTexture_dtor(this + 0x50);
     BSLensFlareSpriteRenderData_dtor(this);
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2) {

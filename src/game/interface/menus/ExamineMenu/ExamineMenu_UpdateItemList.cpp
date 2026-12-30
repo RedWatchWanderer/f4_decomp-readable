@@ -98,12 +98,12 @@ public:
                 (static_cast<BSHandleRefObject*>(spSmartPointerOut.m_pObject)->GetRefCount() >> 11) != iIndex)
             {
                 aHandle.iBits = 0;
-                spSmartPointerOut = static_cast<T*>(0);
+                spSmartPointerOut = 0;
             }
         }
         else
         {
-            spSmartPointerOut = static_cast<T*>(0);
+            spSmartPointerOut = 0;
         }
         return spSmartPointerOut.m_pObject != 0;
     }

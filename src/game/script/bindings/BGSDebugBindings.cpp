@@ -1026,7 +1026,7 @@ void GameScript_st_Debug_StopStackRootProfiling(Object* apArg1, int apArg2, void
             GameScript_Profiler_UnregisterStackRootForProfile(result, apArg4, result2);
             return;
         }
-        Object2* result4 = (Object2*)apArg1->vf51();
+        Object2* result4 = apArg1->vf51();
         void* result5 = result4->vf6();
         GameScript_Profiler_UnregisterStackRootForProfile(result, apArg4, result5);
     }
@@ -4274,7 +4274,7 @@ uint32_t BSScript_NativeFunction2_MarshallAndDispatch_BGSDebugBindings(Context* 
     int32_t value;
     if (record->count > 1) {
         Item* item = (Item*)BSScript_Stack_GetStackFrameVariable(record->manager, record, 1, index);
-        if (BSScript_TypeInfo_GetRawType((void*)item) == 3) {
+        if (BSScript_TypeInfo_GetRawType(item) == 3) {
             int32_t raw = item->value;
             value = raw < 0 ? 0 : raw;
         } else {
@@ -4563,7 +4563,7 @@ TypeInfo* BSScript_TypeTraits_BSScript_Object_QTypeInfo(TypeInfo* out, VirtualMa
 		value = &constant;
 	}
 
-	*reinterpret_cast<uint64_t*>(out) = *reinterpret_cast<uint64_t*>(value);
+	*out = *value;
 
 	RefCountedEntry* held = pobjType.ptr;
 	if (held != nullptr && _InterlockedDecrement(&held->refCount) == 0)

@@ -281,7 +281,7 @@ struct MaterialNode
     {
         const size_t childrenOffset = 0x78;
         return *reinterpret_cast<const MaterialChildArray*>(
-            reinterpret_cast<const uint8_t*>(this) + childrenOffset);
+            this + childrenOffset);
     }
 
     const FixedString& TargetName() const

@@ -1640,7 +1640,7 @@ bool CollectHighActorsAvoidanceData::operator()(ActorHandle& ahActor)
         (&data.Location.z)[0] = actor->data.Location.z;
         data.ActorRadius = radius;
         data.MovementSpeed = speed;
-        IMovementState_GetDirectionVector(static_cast<ActorState*>(actor), &data.MovementDirection, true);
+        IMovementState_GetDirectionVector(actor, &data.MovementDirection, true);
         MovementAvoidancePriority* priority = &data.Priority;
         AvoidanceManagerVirtuals* manager = BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
         manager->GetAvoidancePriority(actorID, height, speed, priority);

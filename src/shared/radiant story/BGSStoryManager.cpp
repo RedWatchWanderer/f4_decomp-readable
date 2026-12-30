@@ -165,7 +165,7 @@ template <class T> class BSTArray {
 public:
   BSTArrayHeapAllocator allocator;
   BSTArrayBase count;
-  T &operator[](unsigned i) { return ((T *)allocator.data)[i]; }
+  T &operator[](unsigned i) { return (allocator.data)[i]; }
 };
 
 class BGSStoryManagerTreeVisitor {
@@ -2067,7 +2067,7 @@ void MemoryManager_UpdateInitState(uint64_t*, int*);
 
 Visitor* BGSStoryManagerTreeVisitor_scalar_deleting_dtor(Visitor* visitor, int flags)
 {
-    visitor->vtable = reinterpret_cast<void**>(&BGSStoryManagerTreeVisitor_vftable);
+    visitor->vtable = &BGSStoryManagerTreeVisitor_vftable;
     visitor->items.Destroy();
 
     if ((flags & 1) != 0) {

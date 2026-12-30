@@ -445,12 +445,12 @@ namespace hkBlockStreamBase
 		__forceinline const void* consumeAndAccessNext(int thisElemSize)
 		{
 			int numElementsToReadInThisBlock = m_numElementsToReadInThisBlock - 1;
-			const char* nextLocation = hkAddByteOffsetConst((const char*)m_currentByteLocation, thisElemSize);
+			const char* nextLocation = hkAddByteOffsetConst(m_currentByteLocation, thisElemSize);
 			m_numElementsToReadInThisBlock = numElementsToReadInThisBlock;
 			if (numElementsToReadInThisBlock > 0)
 			{
 				m_currentByteLocation = nextLocation;
-				return (const void*)nextLocation;
+				return nextLocation;
 			}
 			else
 			{

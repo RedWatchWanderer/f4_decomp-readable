@@ -537,7 +537,7 @@ Image*  PrimitiveFillManager::createGradientImage(GradientData* data, float morp
     }
     else
     {
-        found = new((Scaleform::MemAddressPtr)((void*)this)) GradientImage(this, data, morphRatio);
+        found = new((Scaleform::MemAddressPtr)(this)) GradientImage(this, data, morphRatio);
         Gradients.Add(found);
     }
     return found;

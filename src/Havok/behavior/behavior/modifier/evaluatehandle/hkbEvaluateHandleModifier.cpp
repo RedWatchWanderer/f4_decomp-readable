@@ -190,7 +190,7 @@ class hkbHandle : public hkReferencedObject {
 public:
   __forceinline void clear() {
     m_frame = 0;
-    m_rigidBody = static_cast<hkReferencedObject *>(0);
+    m_rigidBody = 0;
     m_character = 0;
     m_animationBoneIndex = -1;
   }

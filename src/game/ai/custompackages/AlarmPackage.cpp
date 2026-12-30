@@ -1017,7 +1017,7 @@ void AlarmPackage::Copy(TESForm * apCopy)
     uint64_t *v4;
     uint64_t *v5;
 
-    ((TESForm *)((uint8_t *)self))->TESForm::Copy((TESForm *)(a1));
+    ((TESForm *)(self))->TESForm::Copy((TESForm *)(a1));
     v3 = *(int64_t *)(self + 0xd0);
     while (v3 != 0) {
         v3 = *(int64_t *)(*(int64_t *)(self + 0xd0) + 8);

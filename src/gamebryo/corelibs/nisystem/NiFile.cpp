@@ -91,7 +91,7 @@ void NiFile_SetCreateDirectoryFunc(void* obj)
 
     if (obj == nullptr)
     {
-        result = (void*)NiFile_DefaultCreateDirectoryFunc;
+        result = NiFile_DefaultCreateDirectoryFunc;
     }
 
     NiFile_ms_pfnCreateDirFunc = result;
@@ -110,7 +110,7 @@ void NiFile_SetDirectoryExistsFunc(void* obj)
 
     if (obj == nullptr)
     {
-        result = (void*)NiFile_DefaultDirectoryExistsFunc;
+        result = NiFile_DefaultDirectoryExistsFunc;
     }
 
     NiFile_ms_pfnDirExistsFunc = result;

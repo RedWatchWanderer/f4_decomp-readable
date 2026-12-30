@@ -202,7 +202,7 @@ static inline void HkRemoveReference(void* p)
 // src: PC_PDB_2019 0x1418df100
 void hkRefVariant::operator=(void* o)
 {
-    if ((void*)this->m_pntr != (void*)o)
+    if (this->m_pntr != o)
     {
         if (o != 0)
         {

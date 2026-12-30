@@ -756,7 +756,7 @@ public:
             for (uint32_t i = 0; i < handlers->size; ++i)
             {
                 MemberHandler* handler = handlers->data[i];
-                handler->Destroy(reinterpret_cast<char*>(this) + handler->offset);
+                handler->Destroy(this + handler->offset);
             }
         }
     }

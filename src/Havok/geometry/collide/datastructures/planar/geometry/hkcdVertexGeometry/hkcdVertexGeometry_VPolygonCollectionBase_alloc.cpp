@@ -78,7 +78,7 @@ hkcdVertexGeometry::VPolygonCollectionBase::VPolygonId hkcdVertexGeometry::VPoly
 	poly.setUserData(userData);
 
 	// Get edges and mark the last one
-	hkUint32* edges = reinterpret_cast<hkUint32*>(&poly.m_userData);
+	hkUint32* edges = &poly.m_userData;
 	edges[numEdges] |= END_PAYLOAD_FLAG;
 
 	return polyId;

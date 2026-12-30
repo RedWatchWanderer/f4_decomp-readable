@@ -167,7 +167,7 @@ dtdDestroy(DTD *p, XML_Bool isDocEntity, const XML_Memory_Handling_Suite *ms)
   HASH_TABLE_ITER iter;
   hashTableIterInit(&iter, &(p->elementTypes));
   for (;;) {
-    ELEMENT_TYPE *e = (ELEMENT_TYPE *)hashTableIterNext(&iter);
+    ELEMENT_TYPE *e = hashTableIterNext(&iter);
     if (!e)
       break;
     if (e->allocDefaultAtts != 0)

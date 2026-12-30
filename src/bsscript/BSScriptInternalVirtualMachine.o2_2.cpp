@@ -957,7 +957,7 @@ bool BSScript_Internal_VirtualMachine_GetParentNativeType(VirtualMachine* machin
 {
     AllocationContextScope scope;
     scope.Enter(0x12);
-    out = static_cast<TypeInfo*>(0);
+    out = 0;
 
     SmartPtr<TypeInfo> foundType;
     bool found = false;
@@ -2478,7 +2478,7 @@ void BSScript_Internal_VirtualMachine_SetSaveHandleForArray()
 // @f4 0x14273cab0
 namespace ns_BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine {
 struct Obj { char m_pad[1]; };
-Obj* BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine(Obj* self) { return (Obj*)((char*)self + 0xbfe0); }
+Obj* BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine(Obj* self) { return (Obj*)(self + 0xbfe0); }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVirtualMachine
 
 // @f4 0x14273cac0
@@ -2495,25 +2495,25 @@ void* BSScript_Internal_VirtualMachine_GetWritableStringTable_BSScriptInternalVi
 // @f4 0x14273cad0
 namespace ns_BSScript_Internal_VirtualMachine_GetReadableStringTable {
 struct Obj { char m_pad[1]; };
-Obj* BSScript_Internal_VirtualMachine_GetReadableStringTable(Obj* self) { return (Obj*)((char*)self + 0xbff8); }
+Obj* BSScript_Internal_VirtualMachine_GetReadableStringTable(Obj* self) { return (Obj*)(self + 0xbff8); }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetReadableStringTable
 
 // @f4 0x14273cae0
 namespace ns_BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine {
 struct Obj { char m_pad[1]; };
-Obj* BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine(Obj* self) { return (Obj*)((char*)self + 0xc010); }
+Obj* BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine(Obj* self) { return (Obj*)(self + 0xc010); }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine
 
 // @f4 0x14273caf0
 namespace ns_BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine_2 {
 struct Obj { char m_pad[1]; };
-Obj* BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine_2(Obj* self) { return (Obj*)((char*)self + 0xc010); }
+Obj* BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine_2(Obj* self) { return (Obj*)(self + 0xc010); }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetWritableTypeTable_BSScriptInternalVirtualMachine_2
 
 // @f4 0x14273cb00
 namespace ns_BSScript_Internal_VirtualMachine_GetReadableTypeTable {
 struct Obj { char m_pad[1]; };
-Obj* BSScript_Internal_VirtualMachine_GetReadableTypeTable(Obj* self) { return (Obj*)((char*)self + 0xc020); }
+Obj* BSScript_Internal_VirtualMachine_GetReadableTypeTable(Obj* self) { return (Obj*)(self + 0xc020); }
 }   // namespace ns_BSScript_Internal_VirtualMachine_GetReadableTypeTable
 
 // @f4 0x14273cc00
@@ -2630,7 +2630,7 @@ public:
     Iterator end() const {
         if (this->size == 0)
             return Iterator(0);
-        return Iterator(static_cast<T*>(this->data) + this->size);
+        return Iterator(this->data + this->size);
     }
 };
 
@@ -5114,7 +5114,7 @@ int BSScriptInternalVirtualMachine_lambda_c6b68e8a_operator_call(Object4* apArg1
             _InterlockedIncrement((long*)&apArg3->m0->m18->m8);
             value2 = (Object6*)value;
         }
-        if ((void*)value2->m10 == (void*)apArg1->m0->m0)
+        if (value2->m10 == apArg1->m0->m0)
         {
             void* result = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(apArg1->m8, apArg2, apArg3);
             if (result != 0)
@@ -5888,7 +5888,7 @@ void BSScriptInternalVirtualMachine_lambda_3176f3e9_operator_call(uint64_t *self
     char s408 [1024];
 
     v1 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)self[2] + 0x10)))->QString()));
-    v2 = ((char *)(((BSFixedString *)((uint8_t *)self[1]))->QString()));
+    v2 = ((char *)(((BSFixedString *)(self[1]))->QString()));
     v3 = "setter";
     BSsprintf(s808, 0x400, (char const *)("Property %s for property %s not found on %s. Aborting call and returning None"), (*(int *)*self == 2 ? "getter" : v3), v2, v1);
     BSScript_FormatError_Stack(*(uint8_t **)self[3],s808,2,s408,0x400);
@@ -6977,7 +6977,7 @@ void BSTBTreePolicy_ClearNode_BSScript(__int64 obj, __int64 obj2, __int64 value,
     __int64 ptr2 = obj2;
     __int64 ptr3 = ptr;
     if (ptr != 0) {
-        value2 = *(int*)((char*)ptr + 0x68);
+        value2 = *(int*)(ptr + 0x68);
         if (value2 != 0) {
             index = ptr + 48;
             ptr4 = ptr - index;
@@ -6985,7 +6985,7 @@ void BSTBTreePolicy_ClearNode_BSScript(__int64 obj, __int64 obj2, __int64 value,
             ptr5 = ptr4;
             do {
                 BSTBTreePolicy_ClearNode_BSScript(obj, index, value, flag);
-                value3 = *(__int64*)((char*)ptr4 + index);
+                value3 = *(__int64*)(ptr4 + index);
                 if (value3 != 0) {
                     if ((unsigned int)BSScript_Object_DecRef((void*)value3) == 0) {
                         BSScript_Object_dtor((void*)value3);
@@ -7004,13 +7004,13 @@ void BSTBTreePolicy_ClearNode_BSScript(__int64 obj, __int64 obj2, __int64 value,
         }
         if (flag) {
             BSTObjectArenaScrapAlloc_Deallocate((void*)obj, (void*)ptr);
-            *(int*)((char*)obj + 0xc) += -6;
+            *(int*)(obj + 0xc) += -6;
             *(__int64*)ptr2 = 0;
             return;
         }
-        *(__int64*)((char*)ptr + 0x30) = *(__int64*)((char*)obj + 0x18);
-        *(int*)((char*)ptr + 0x68) = 0;
-        *(__int64*)((char*)obj + 0x18) = ptr;
+        *(__int64*)(ptr + 0x30) = *(__int64*)(obj + 0x18);
+        *(int*)(ptr + 0x68) = 0;
+        *(__int64*)(obj + 0x18) = ptr;
         *(__int64*)ptr2 = 0;
         return;
     }
@@ -10838,7 +10838,7 @@ void BSTScatterTableBase_ForEachImpl_AttachedScript_PreSaveFunctor(Container* se
     while (p != limit)
     {
         unsigned int count = p->m_count;
-        void** items = count > 1 ? (void**)p->m_pItems : (void**)&p->m_pItems;
+        void** items = count > 1 ? p->m_pItems : (void**)&p->m_pItems;
         unsigned int i = 0;
 
         if (count != 0)

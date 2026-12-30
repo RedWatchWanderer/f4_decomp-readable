@@ -201,7 +201,7 @@ float FindTimeForNoteKey(NiAVObject* pObject, const char* pcSequenceName, const 
 {
     if (!pObject)
         return 0.0f;
-    NiControllerManager* manager = NiControllerManager::GetNiControllerManager((NiObjectNET*)pObject);
+    NiControllerManager* manager = NiControllerManager::GetNiControllerManager(pObject);
     if (manager) {
         NiControllerSequence* sequence = manager->GetSequenceByName(BSFixedString(pcSequenceName));
         if (sequence) {

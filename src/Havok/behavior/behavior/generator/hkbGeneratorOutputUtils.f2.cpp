@@ -158,7 +158,7 @@ void hkbGeneratorOutputUtils::normalizeTracks(hkReal *trackWeightSums, hkReal *s
               }
             }
           } else if (track.m_header->m_type == hkbGeneratorOutput::TRACK_TYPE_REAL) {
-            float *data = reinterpret_cast<float *>(track.m_data);
+            float *data = track.m_data;
             const int elems = track.m_header->m_elementSizeBytes >> 2;
             for (int j = 0; j < numData; ++j) {
               const float w = sparseTrackWeights[j];

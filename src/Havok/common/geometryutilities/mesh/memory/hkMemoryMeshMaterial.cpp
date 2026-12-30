@@ -390,7 +390,7 @@ public:
     {
         for (int i = 0; i < n; ++i)
         {
-            new (reinterpret_cast<hkPlacementNewArg*>(t + i)) T(tcopy[i]);
+            new ((t + i)) T(tcopy[i]);
         }
     }
 };
@@ -418,7 +418,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkMeshTexture(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 
@@ -1384,7 +1384,7 @@ struct hkArrayUtil
     {
         for (int i = 0; i < numElements; ++i)
         {
-            ::new (static_cast<void*>(t + i)) T();
+            ::new ((t + i)) T();
         }
     }
 

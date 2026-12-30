@@ -686,7 +686,7 @@ public:
     HK_FORCE_INLINE T* _bufAlloc(int& reqNumInOut)
     {
         int n = reqNumInOut * (int)sizeof(T);
-        T* p = static_cast<T*>(bufAlloc(n));
+        T* p = bufAlloc(n);
         reqNumInOut = n / (int)sizeof(T);
         return p;
     }
@@ -699,7 +699,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 template <class T>
 HK_FORCE_INLINE T* hkAllocateStack(int n)
 {
-    return static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
+    return (hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
 }
 template <class T>
 HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
@@ -742,7 +742,7 @@ HK_FORCE_INLINE T* hkAllocateChunk(int numElements)
 template <class T>
 HK_FORCE_INLINE void hkDeallocateChunk(T* p, int numElements)
 {
-    hkMemoryRouter::getInstance().heap().blockFree(static_cast<void*>(p), numElements * (int)sizeof(T));
+    hkMemoryRouter::getInstance().heap().blockFree(p, numElements * (int)sizeof(T));
 }
 // An array whose size is fixed when it is made; the owner keeps the size.  src: modding community (Buffout 4
 // PDB); fields src: reasoned
@@ -825,7 +825,7 @@ public:
     HK_FORCE_INLINE T* _bufAlloc(int& reqNumInOut)
     {
         int n = reqNumInOut * (int)sizeof(T);
-        T* p = static_cast<T*>(bufAlloc(n));
+        T* p = bufAlloc(n);
         reqNumInOut = n / (int)sizeof(T);
         return p;
     }
@@ -838,7 +838,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 template <class T>
 HK_FORCE_INLINE T* hkAllocateStack(int n)
 {
-    return static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
+    return (hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
 }
 template <class T>
 HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
@@ -875,13 +875,13 @@ typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpCon
 template <class T>
 HK_FORCE_INLINE T* hkAllocateChunk(int numElements)
 {
-    return static_cast<T*>(hkMemoryRouter::getInstance().heap().blockAlloc(numElements * (int)sizeof(T)));
+    return (hkMemoryRouter::getInstance().heap().blockAlloc(numElements * (int)sizeof(T)));
 }
 // Gives back a block to the thread's heap.  src: modding community (Havok headers)
 template <class T>
 HK_FORCE_INLINE void hkDeallocateChunk(T* p, int numElements)
 {
-    hkMemoryRouter::getInstance().heap().blockFree(static_cast<void*>(p), numElements * (int)sizeof(T));
+    hkMemoryRouter::getInstance().heap().blockFree(p, numElements * (int)sizeof(T));
 }
 // An array whose size is fixed when it is made; the owner keeps the size.  src: modding community (Buffout 4
 // PDB); fields src: reasoned

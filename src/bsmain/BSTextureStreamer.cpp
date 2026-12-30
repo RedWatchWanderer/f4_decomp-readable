@@ -1427,7 +1427,7 @@ bool BSTextureStreamer::ReadState::BeginMipIteration(BSTextureStreamer::Stream& 
     if ((pStream->unk0c & 1) == 0)
         pStream->DoBeginRead(pBuffers[0], uiToFetch, uiOffset, uiPriority, uiTags, uiTagVals, arStream.pEventFlag);
 
-    static_cast<BSStreamDetail*>(arStream.pStreamDetail)->FUN_03(0);
+    arStream.pStreamDetail->FUN_03(0);
 
     uiRemainFetch -= uiToFetch;
     uiPos += uiToFetch;
@@ -2414,7 +2414,7 @@ namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_DemandUserCreate_lambda_629
 
 struct NiTextureStub : NiRefObject {
     void ReleaseVia(NiTextureStub*& slot) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
             slot->DeleteThis();
     }
 };
@@ -5105,7 +5105,7 @@ public:
         {
             uiExpected = uiCurrent;
             uiNew = uiExpected - 0x1000;
-            uiCurrent = (unsigned int)_InterlockedCompareExchange(reinterpret_cast<long*>(&m_uiFlags), (long)uiNew, (long)uiExpected);
+            uiCurrent = (unsigned int)_InterlockedCompareExchange(&m_uiFlags, (long)uiNew, (long)uiExpected);
         } while (uiCurrent != uiExpected);
         return uiNew & 0xFFFFF000;
     }
@@ -8368,7 +8368,7 @@ bool BPTree<TFPol, TPolicy, iMaxDepth>::CursorUnderflow(Cursor& arCursor, typena
                                   ? (pright = reinterpret_cast<void*>(apParent->uiPageIndexA[uiParentPos + 1]), true)
                                   : false;
                 if (uiSiblings != 0)
-                    pPage = TPageBasics::Underflow(pleft, pright, static_cast<InteriorNode*>(apNode), uiChildPos,
+                    pPage = TPageBasics::Underflow(pleft, pright, apNode, uiChildPos,
                                                    apParent, uiParentPos, uidirtyMask);
                 --uiLevel;
             } else {
@@ -9100,7 +9100,7 @@ namespace BSResource
             {
                 uiOldFlags = uiSeenFlags;
                 uiNewFlags = uiOldFlags + 0x1000;
-                uiSeenFlags = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiNewFlags, uiOldFlags);
+                uiSeenFlags = _InterlockedCompareExchange(&uiFlags, uiNewFlags, uiOldFlags);
             } while (uiSeenFlags != uiOldFlags);
             return uiNewFlags & 0xFFFFF000;
         }
@@ -9114,7 +9114,7 @@ namespace BSResource
             {
                 uiOldFlags = uiSeenFlags;
                 uiNewFlags = uiOldFlags - 0x1000;
-                uiSeenFlags = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiNewFlags, uiOldFlags);
+                uiSeenFlags = _InterlockedCompareExchange(&uiFlags, uiNewFlags, uiOldFlags);
             } while (uiSeenFlags != uiOldFlags);
             return uiNewFlags & 0xFFFFF000;
         }

@@ -587,7 +587,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
 public:
     const void* GetData() const {
-        return (uiCapacity & 0x80000000u) ? static_cast<const void*>(&kData) : kData.pHeapBuffer;
+        return (uiCapacity & 0x80000000u) ? &kData : kData.pHeapBuffer;
     }
 
     uint32_t uiCapacity;
@@ -1185,7 +1185,7 @@ template <uint32_t N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* GetData() { return (capacity & 0x80000000) ? (void*)local : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
     uint32_t GetCapacity() const { return capacity & ~0x80000000; }
 
     uint32_t capacity;          // 0x00: high bit set = stored inline

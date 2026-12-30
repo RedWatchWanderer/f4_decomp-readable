@@ -402,7 +402,7 @@ public:
   NiPointer() : ptr(0) {}
   NiPointer(const NiPointer &rhs) : ptr(rhs.ptr) {
     if (ptr)
-      _InterlockedIncrement(reinterpret_cast<long*>(&ptr->m_uiRefCount));
+      _InterlockedIncrement(&ptr->m_uiRefCount);
   }
   ~NiPointer() {
     if (ptr)

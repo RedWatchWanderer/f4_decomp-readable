@@ -144,7 +144,7 @@ struct Allocator
 
 void Allocator::bnet_impl_StdAllocator_construct_HttpHeader(Value* p, const Value& value)
 {
-    ::new ((void*)p) Value(value);
+    ::new (p) Value(value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_construct_HttpHeader
 
@@ -355,7 +355,7 @@ struct FixedString64 {
 
 void bnet_impl_StdAllocator_construct_FixedString_32(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_construct_FixedString_32
 
@@ -371,7 +371,7 @@ struct FixedString64 {
 
 void bnet_impl_StdAllocator_construct_FixedString_128(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_construct_FixedString_128
 
@@ -410,7 +410,7 @@ struct Element {
 void bnet_impl_StdAllocator_construct_FixedString_10(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_construct_FixedString_10
 
@@ -440,7 +440,7 @@ public:
 
 void bnet_impl_StdAllocator_bnet_NetworkLoop_Connection_construct(void* unused, Object* dest, const Object& source)
 {
-    ::new ((void*)dest) Object(source);
+    ::new (dest) Object(source);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_NetworkLoop_Connection_construct
 
@@ -482,7 +482,7 @@ struct FixedString64 {
 
 void bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_construct(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_ExternalIdAccountInfo_construct
 
@@ -557,7 +557,7 @@ struct Element {
 void bnet_impl_StdAllocator_construct_32_0(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_construct_32_0
 
@@ -706,7 +706,7 @@ struct Element {
 void bnet_impl_StdAllocator_construct_VCCS_Catalog_LocalizationData(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_construct_VCCS_Catalog_LocalizationData
 
@@ -723,7 +723,7 @@ struct Element {
 void bnet_impl_StdAllocator_bnet_VCCS_Catalog_Item_construct(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_VCCS_Catalog_Item_construct
 
@@ -739,7 +739,7 @@ struct FixedString64 {
 
 void bnet_impl_StdAllocator_bnet_VCCS_Fulfillment_Item_construct(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_VCCS_Fulfillment_Item_construct
 
@@ -755,7 +755,7 @@ struct FixedString64 {
 
 void bnet_impl_StdAllocator_bnet_VCCS_Price_construct(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_VCCS_Price_construct
 
@@ -771,7 +771,7 @@ struct FixedString64 {
 
 void bnet_impl_StdAllocator_bnet_CMS_Message_construct(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_CMS_Message_construct
 
@@ -802,7 +802,7 @@ typedef bnet::Status::ExtServerStatusResult::StatusEntry StatusEntry;
 // bnet::_impl::StdAllocator<StatusEntry>::construct (placement copy)
 template <>
 void bnet::_impl::StdAllocator<StatusEntry>::construct(StatusEntry* p, const StatusEntry& val) {
-    ::new (static_cast<void*>(p)) StatusEntry(val);
+    ::new (p) StatusEntry(val);
 }
 }   // namespace ns_bnet_impl_StdAllocator_construct_Status
 
@@ -939,7 +939,7 @@ struct Allocator
 
 void Allocator::bnet_impl_StdAllocator_bnet_MediaImage_construct(Pair* apWhere, Pair&& arValue)
 {
-    ::new ((void*)apWhere) Pair(std::move(arValue));
+    ::new (apWhere) Pair(std::move(arValue));
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_MediaImage_construct
 
@@ -956,7 +956,7 @@ struct Element {
 void bnet_impl_StdAllocator_bnet_MediaImageFile_construct(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_MediaImageFile_construct
 
@@ -972,7 +972,7 @@ struct FixedString64 {
 
 void bnet_impl_StdAllocator_bnet_MediaImageFile_construct_2(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_MediaImageFile_construct_2
 
@@ -1012,7 +1012,7 @@ struct Allocator
 
 void Allocator::bnet_impl_StdAllocator_bnet_MediaLink_construct(Value* p, const Value& value)
 {
-    ::new ((void*)p) Value(value);
+    ::new (p) Value(value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_MediaLink_construct
 
@@ -1028,7 +1028,7 @@ struct FixedString64 {
 
 void bnet_impl_StdAllocator_bnet_VCCS_Price_construct_2(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_VCCS_Price_construct_2
 
@@ -1045,7 +1045,7 @@ struct Element {
 void bnet_impl_StdAllocator_bnet_UgcAuthor_construct(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_UgcAuthor_construct
 
@@ -1061,7 +1061,7 @@ struct FixedString64 {
 
 void bnet_impl_StdAllocator_bnet_UgcComment_construct(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_UgcComment_construct
 
@@ -1078,7 +1078,7 @@ struct Element {
 void bnet_impl_StdAllocator_bnet_UgcContent_construct(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_UgcContent_construct
 
@@ -1094,7 +1094,7 @@ struct FixedString64 {
 
 void bnet_impl_StdAllocator_bnet_UgcNotification_construct(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_UgcNotification_construct
 
@@ -1166,7 +1166,7 @@ struct FixedString64 {
 
 void bnet_impl_StdAllocator_construct_VCCS_Catalog_LocalizationData_2(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_construct_VCCS_Catalog_LocalizationData_2
 
@@ -1182,7 +1182,7 @@ struct FixedString64 {
 
 void bnet_impl_StdAllocator_bnet_VCCS_Fulfillment_Item_construct_2(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_bnet_VCCS_Fulfillment_Item_construct_2
 

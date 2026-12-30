@@ -89,10 +89,10 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
     if (!(entry.iHandleEntryBits & 0x4000000) || (entry.iHandleEntryBits & 0x3e00000) != age ||
         (spSmartPointerOut->m_uiRefCount >> 11) != index) {
       aHandle.iBits = 0;
-      spSmartPointerOut = static_cast<TESObjectREFR *>(nullptr);
+      spSmartPointerOut = nullptr;
     }
   } else {
-    spSmartPointerOut = static_cast<TESObjectREFR *>(nullptr);
+    spSmartPointerOut = nullptr;
   }
   return spSmartPointerOut != nullptr;
 }
@@ -107,10 +107,10 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
     spSmartPointerOut = static_cast<TESObjectREFR *>(static_cast<BSHandleRefObject *>(entry.spPointer));
     if (!(entry.iHandleEntryBits & 0x4000000) || (entry.iHandleEntryBits & 0x3e00000) != age ||
         (spSmartPointerOut->m_uiRefCount >> 11) != index) {
-      spSmartPointerOut = static_cast<TESObjectREFR *>(nullptr);
+      spSmartPointerOut = nullptr;
     }
   } else {
-    spSmartPointerOut = static_cast<TESObjectREFR *>(nullptr);
+    spSmartPointerOut = nullptr;
   }
   return spSmartPointerOut != nullptr;
 }

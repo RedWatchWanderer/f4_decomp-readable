@@ -98,7 +98,7 @@ uint64_t * hkcdConvexCellsTree_ctor_hkcdPlanarGeometryPolygonCollection(uint64_t
   }
   pl2 = (int64_t *)self[3];
   if (((pl2 != (int64_t *)0x0) && (pl2 != pl5))) {
-    HkRemoveReference((void *)pl2);
+    HkRemoveReference(pl2);
   }
   self[3] = (uint64_t)(pl5);
   return self;

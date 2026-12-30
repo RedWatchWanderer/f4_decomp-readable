@@ -742,7 +742,7 @@ public:
         unsigned int uiNewPosition = iBufferPosition + sizeof(auiValue);
         if (uiNewPosition > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(this, uiNewPosition);
-        *(unsigned int*)((char*)Buffer.pBuffer + iBufferPosition) = auiValue;
+        *(unsigned int*)(Buffer.pBuffer + iBufferPosition) = auiValue;
         iBufferPosition = uiNewPosition;
     }
 

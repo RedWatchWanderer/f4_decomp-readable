@@ -143,7 +143,7 @@ extern "C" bool UIMessageQueue_lambda_87a3a50d_operator_call(uint8_t** self, voi
     key.ptr = arg;
     key.value = *src;
     key.flag = 0;
-    BSTArray_ForEach_UIMessage(reinterpret_cast<uint8_t*>(self[3]) + 8, &key);
+    BSTArray_ForEach_UIMessage(self[3] + 8, &key);
     *self[0] = key.flag;
     return *self[0] == 0;
 }
@@ -156,7 +156,7 @@ template <uint32_t N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* GetData() { return (capacity & 0x80000000) ? (void*)local : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
     uint32_t GetCapacity() const { return capacity & ~0x80000000; }
 
     uint32_t capacity;          // 0x00: high bit set = stored inline

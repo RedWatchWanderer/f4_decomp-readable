@@ -1369,7 +1369,7 @@ void TESObjectWEAP_InstanceData_PostAttach3D(void* self, Obj* obj, void* unused)
 	TBO_InstanceData_PostAttach3D(self);
 	if (obj)
 	{
-		Node* node = (Node*)obj->Get();
+		Node* node = obj->Get();
 		if (node && TESObjectWEAP_AutomaticWeaponCombinationS)
 		{
 			if (node->Get())
@@ -6205,7 +6205,7 @@ struct WeaponInstance
     {
         const size_t zoomFormOffset = 0x90;
         return *reinterpret_cast<const ZoomForm* const*>(
-            reinterpret_cast<const char*>(this) + zoomFormOffset);
+            this + zoomFormOffset);
     }
 };
 
@@ -15132,7 +15132,7 @@ int BSTArray_ForEach_lambda_ea9bc667(Object* apArg1, Object2* apArg2)
         value2 = (uint8_t*)apArg1->m8 + ((unsigned __int64)(unsigned int)apArg1->m18) * 8;
     }
     void* value7 = value;
-    if ((void*)value != (void*)value2)
+    if (value != value2)
     {
         void* cur = value;
         void* value6;
@@ -15150,7 +15150,7 @@ int BSTArray_ForEach_lambda_ea9bc667(Object* apArg1, Object2* apArg2)
             value6 = apArg2->m0;
             apArg2->m0->m0 = value5;
             cur = (uint8_t*)cur + 0x8;
-        } while (((void*)(cur)) != (void*)value2);
+        } while (((void*)(cur)) != value2);
         value7 = cur;
     }
     return 1;

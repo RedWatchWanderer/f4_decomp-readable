@@ -367,12 +367,12 @@ int hkgpJobQueue_threadStart(void* apArg1)
     unsigned char tmp[128];
     int tmp2;
     hkMemoryRouter_ctor(tmp);
-    Object* result2 = (Object*)hkMemorySystem_getInstance();
+    Object* result2 = hkMemorySystem_getInstance();
     result2->vf3(tmp, "hkgpJobsQueue", 3);
     hkBaseSystem_initThread(&tmp2, tmp);
     hkgpJobQueue_threadMain(apArg1);
     hkBaseSystem_quitThread(&tmp2);
-    Object* result7 = (Object*)hkMemorySystem_getInstance();
+    Object* result7 = hkMemorySystem_getInstance();
     result7->vf4(tmp, 3);
     hkMemoryAllocator_dtor(tmp);
     return 0;

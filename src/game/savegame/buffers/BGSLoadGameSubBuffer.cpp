@@ -553,17 +553,17 @@ BGSSaveLoadQueuedSubBufferMap::BGSSaveLoadQueuedSubBufferMap()
     QueuedSubBuffers.unk0C = 0;
     QueuedSubBuffers.unk10 = 0;
     QueuedSubBuffers.unk14 = 0;
-    QueuedSubBuffers.unk18 = (void*)BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
+    QueuedSubBuffers.unk18 = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
     QueuedSubBuffers.unk28 = 0;
     QueuedSubBuffers.unk3C = 0;
     QueuedSubBuffers.unk40 = 0;
     (&QueuedSubBuffers.unk44)[0] = 0;
-    QueuedSubBuffers.unk48 = (void*)BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
+    QueuedSubBuffers.unk48 = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
     QueuedSubBuffers.unk58 = 0;
     QueuedSubBuffers.unk6C = 0;
     QueuedSubBuffers.unk70 = 0;
     QueuedSubBuffers.unk74 = 0;
-    (&QueuedSubBuffers.unk78)[0] = (void*)BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
+    (&QueuedSubBuffers.unk78)[0] = BSTScatterTableKernel_deadbeef_BGSLoadGameSubBuffer;
     QueuedSubBuffers.unk88 = 0;
 }
 }   // namespace ns_BGSSaveLoadQueuedSubBufferMap_ctor
@@ -1473,7 +1473,7 @@ void QueuedSubBufferLoadFunctor::operator()(TESForm* apForm, BGSLoadGameSubBuffe
         goto loadBuffer;
 
     bool has3D = TESObjectREFR_Get3D(reference) != nullptr;
-    void* form65 = (reference->cFormType == 65) ? (void*)reference : nullptr;
+    void* form65 = (reference->cFormType == 65) ? reference : nullptr;
     if (has3D)
         goto loadBuffer;
 

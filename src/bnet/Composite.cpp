@@ -229,13 +229,13 @@ namespace bnet
 // @f4 0x1425fade0
 namespace ns_bnet_Composite_bnet_ta_ThreadSafe_GetUnconsumed {
 struct Obj { char m_pad[1]; };
-Obj* bnet_Composite_bnet_ta_ThreadSafe_GetUnconsumed(Obj* self) { return (Obj*)((char*)self + 0xe8); }
+Obj* bnet_Composite_bnet_ta_ThreadSafe_GetUnconsumed(Obj* self) { return (Obj*)(self + 0xe8); }
 }   // namespace ns_bnet_Composite_bnet_ta_ThreadSafe_GetUnconsumed
 
 // @f4 0x1425fadf0
 namespace ns_bnet_Composite_bnet_ta_ThreadSafe_GetUnconsumed_2 {
 struct Obj { char m_pad[1]; };
-Obj* bnet_Composite_bnet_ta_ThreadSafe_GetUnconsumed_2(Obj* self) { return (Obj*)((char*)self + 0xe8); }
+Obj* bnet_Composite_bnet_ta_ThreadSafe_GetUnconsumed_2(Obj* self) { return (Obj*)(self + 0xe8); }
 }   // namespace ns_bnet_Composite_bnet_ta_ThreadSafe_GetUnconsumed_2
 
 // @f4 0x1425fbc10
@@ -377,11 +377,11 @@ void bnet_Composite_bnet_ta_NonThreadSafe_dtor(bnet::QueuedJob* apThis)
 // @f4 0x1425fcac0
 namespace ns_bnet_Composite_bnet_ta_NonThreadSafe_GetUnconsumed {
 struct Obj { char m_pad[1]; };
-Obj* bnet_Composite_bnet_ta_NonThreadSafe_GetUnconsumed(Obj* self) { return (Obj*)((char*)self + 0xe0); }
+Obj* bnet_Composite_bnet_ta_NonThreadSafe_GetUnconsumed(Obj* self) { return (Obj*)(self + 0xe0); }
 }   // namespace ns_bnet_Composite_bnet_ta_NonThreadSafe_GetUnconsumed
 
 // @f4 0x1425fcad0
 namespace ns_bnet_Composite_bnet_ta_NonThreadSafe_GetUnconsumed_2 {
 struct Obj { char m_pad[1]; };
-Obj* bnet_Composite_bnet_ta_NonThreadSafe_GetUnconsumed_2(Obj* self) { return (Obj*)((char*)self + 0xe0); }
+Obj* bnet_Composite_bnet_ta_NonThreadSafe_GetUnconsumed_2(Obj* self) { return (Obj*)(self + 0xe0); }
 }   // namespace ns_bnet_Composite_bnet_ta_NonThreadSafe_GetUnconsumed_2

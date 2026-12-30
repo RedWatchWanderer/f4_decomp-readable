@@ -66,7 +66,7 @@ struct hkbGeneratorOutput {
                        : 0;
         }
         hkQsTransformf* data(int track) {
-            return reinterpret_cast<hkQsTransformf*>(reinterpret_cast<char*>(this) +
+            return reinterpret_cast<hkQsTransformf*>(this +
                                                      m_trackHeaders[track].m_dataOffset);
         }
     };

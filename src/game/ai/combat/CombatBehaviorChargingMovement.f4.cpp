@@ -147,13 +147,13 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -2609,7 +2609,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const unsigned int iIndex = iBits & 0x1fffff;
     const unsigned int iAge = iBits & 0x3e00000;
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut.Set(static_cast<T *>(rEntry.object));
+    spSmartPointerOut.Set(rEntry.object);
     if (!(rEntry.state & 0x4000000) || (rEntry.state & 0x3e00000) != iAge ||
         (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) != iIndex) {
       aHandle.value = 0;
@@ -4212,7 +4212,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];
@@ -4295,7 +4295,7 @@ public:
     public:
         // The object, or none when the pointer has no stack.  src: reasoned
         template <class T>
-        T* Get() const { return stack ? reinterpret_cast<T*>(stack->buffer + offset) : 0; }
+        T* Get() const { return stack ? (stack->buffer + offset) : 0; }
 
         CombatBehaviorStack* stack;
         uint32_t offset;
@@ -4310,7 +4310,7 @@ public:
     {
         uint32_t newSize = size + sizeof(T);
         CombatBehaviorStack_CheckBuffer(newSize);
-        T* slot = reinterpret_cast<T*>(buffer + size);
+        T* slot = (buffer + size);
         size = newSize;
         *slot = value;
     }
@@ -4434,7 +4434,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];
@@ -4702,7 +4702,7 @@ public:
 
     BSTArrayIterator<T> RemoveFastAt(BSTArrayIterator<T> aIter)
     {
-        const uint32_t uiIndex = (uint32_t)(aIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(aIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -4710,7 +4710,7 @@ public:
     // Removes the element and returns an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> aIter)
     {
-        const uint32_t uiIndex = (uint32_t)(aIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(aIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -7127,7 +7127,7 @@ public:
     uint32_t objectOffset;
 
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 };
 
 // class key unknown (no RTTI)

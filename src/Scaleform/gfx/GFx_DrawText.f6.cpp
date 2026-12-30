@@ -319,7 +319,7 @@ void Scaleform_GFx_DrawTextImpl_ProcessImageTags(DocView* ptextDocView, const Dr
     Ptr<ImageCreator> pimageCreator;
 
     if (pmgr->pImpl->pMovieDef)
-        pmdImpl = (MovieDefImpl*)pmgr->pImpl->pMovieDef.GetPtr();
+        pmdImpl = pmgr->pImpl->pMovieDef.GetPtr();
 
     if (pmgr->GetImageCreator())
         pimageCreator = pmgr->GetImageCreator();
@@ -360,7 +360,7 @@ void Scaleform_GFx_DrawTextImpl_ProcessImageTags(DocView* ptextDocView, const Dr
                     continue;
                 }
                 if (pimgRes->GetImage()->GetImageType() != Image::Type_ImageBase)
-                    img = static_cast<Image*>(pimgRes->GetImage());
+                    img = pimgRes->GetImage();
                 else
                 {
                     if (!pimageCreator)

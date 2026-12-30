@@ -1024,7 +1024,7 @@ extern "C" Cls* FindRoadMarkersFunctor_ctor(Cls* self, void* arg)
     void* rax = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     uint8_t* p = static_cast<uint8_t*>(rax);
     void* rcx = *reinterpret_cast<void**>(p + 0x8a0);
-    if (rcx != nullptr && *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(rcx) + 0x1a) == 0x24) {
+    if (rcx != nullptr && *(static_cast<uint8_t*>(rcx) + 0x1a) == 0x24) {
         self->unk08 = rcx;
     } else {
         self->unk08 = nullptr;

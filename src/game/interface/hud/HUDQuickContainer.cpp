@@ -2009,7 +2009,7 @@ extern "C" void BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_dtor(Contain
 {
     void* data;
     if ((self->flags & 0x80000000U) != 0) {
-        data = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(self) + 8);
+        data = (reinterpret_cast<uint8_t*>(self) + 8);
     } else {
         data = self->data;
     }
@@ -2046,7 +2046,7 @@ struct SmallArr {
     };
     uint32_t size;
 
-    void* Data() { return local ? (void*)inlineBuf : buf; }
+    void* Data() { return local ? inlineBuf : buf; }
     void Clear();
 };
 
@@ -3287,7 +3287,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* Buffer() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(storage.local) : storage.heap; }
+    void* Buffer() { return (capacityAndFlag & 0x80000000) ? storage.local : storage.heap; }
     void BSTSmallArrayHeapAllocatorCore_Deallocate();
 
     uint32_t capacityAndFlag;
@@ -3696,7 +3696,7 @@ void BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_DestructItems(__int64 o
     if ((*(int*)obj & (-2147483647 - 1)) != 0) {
         value3 = obj + 8;
     } else {
-        value3 = *(__int64*)((char*)obj + 8);
+        value3 = *(__int64*)(obj + 8);
     }
     __int64 cursor = (__int64)(unsigned int)value * 56 + value3;
     if (value2 != (unsigned int)0) {
@@ -3705,7 +3705,7 @@ void BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_DestructItems(__int64 o
         do {
             cursor3 = *(__int64*)cursor2;
             if (cursor3 != 0) {
-                value4 = *(int*)((char*)cursor2 + 0x10);
+                value4 = *(int*)(cursor2 + 0x10);
                 if (value4 != 0) {
                     count2 = value4;
                     do {
@@ -3718,15 +3718,15 @@ void BSTArray_BSGFxObject_BSTSmallArrayHeapAllocator_280_DestructItems(__int64 o
                     } while (count2 != 0);
                 }
                 BSTArrayHeapAllocator_Deallocate(cursor2);
-                *(int*)((char*)cursor2 + 0x10) = (unsigned int)(__int64)(unsigned int)0;
+                *(int*)(cursor2 + 0x10) = (unsigned int)(__int64)(unsigned int)0;
             }
             BSTArrayBase_dtor(cursor2 + 16);
             BSTArrayHeapAllocator_dtor(cursor2);
-            if (((unsigned char)((unsigned int)*(int*)((char*)cursor2 - 0x18) >> 6) & 1) != 0) {
+            if (((unsigned char)((unsigned int)*(int*)(cursor2 - 0x18) >> 6) & 1) != 0) {
                 Scaleform_GFx_Value_ObjectInterface_ObjectRelease(*(__int64*)cursor, cursor, *(__int64*)((char*)cursor2 - 0x10));
                 *(__int64*)cursor = 0;
             }
-            *(int*)((char*)cursor2 - 0x18) = (unsigned int)(__int64)(unsigned int)0;
+            *(int*)(cursor2 - 0x18) = (unsigned int)(__int64)(unsigned int)0;
             cursor2 += 56;
             cursor += 56;
             --count;

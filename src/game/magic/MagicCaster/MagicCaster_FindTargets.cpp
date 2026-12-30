@@ -1359,7 +1359,7 @@ bool MagicCaster::FindTargets(float afEffectivenessMult, unsigned int& aruiTarge
       {
         Actor* pdesiredActor = spdesiredTarget ? ((spdesiredTarget->cFormType == 0x41) ? static_cast<Actor*>(static_cast<TESObjectREFR*>(spdesiredTarget)) : 0) : 0;
         ptarget = pdesiredActor ? pdesiredActor : pcasterActor;
-        TESObjectREFR* psourceRef = static_cast<TESObjectREFR*>(spdesiredTarget);
+        TESObjectREFR* psourceRef = spdesiredTarget;
         if (pcasterActor)
           psourceRef = pcasterRef;
         if (dc.pExplosionEffect && dc.pExplosionEffect->pEffectSetting->pExplosion && psourceRef)

@@ -2216,7 +2216,7 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr) throw()
     {
-        if (apPtr) static_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
+        if (apPtr) apPtr->IncRef();
         return apPtr;
     }
 
@@ -4241,7 +4241,7 @@ void BSScriptUtilities_lambda_35d81f77_operator_call(uint64_t *self,uint8_t *ars
     char *v4;
     char s408 [1024];
 
-    v1 = ((char *)(((BSFixedString *)((uint8_t *)self[3]))->QString()));
+    v1 = ((char *)(((BSFixedString *)(self[3]))->QString()));
     w_v2.v = ((char *)(((BSFixedString *)((uint8_t *)self[2]))->QString()));
     v3 = ((char *)(((BSFixedString *)((uint8_t *)*self))->QString()));
     v4 = "script";

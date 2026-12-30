@@ -423,7 +423,7 @@ HttpRequestTimeout* bnet_BNetOption_GetHttpRequestTimeout(BNetOption* option, Ht
 // @f4 0x1425f45a0
 namespace ns_bnet_BNetOption_GetPlatformOptions {
 struct Obj { char m_pad[1]; };
-Obj* bnet_BNetOption_GetPlatformOptions(Obj* self) { return (Obj*)((char*)self + 0x1cc); }
+Obj* bnet_BNetOption_GetPlatformOptions(Obj* self) { return (Obj*)(self + 0x1cc); }
 }   // namespace ns_bnet_BNetOption_GetPlatformOptions
 
 // @f4 0x1425f4650

@@ -144,7 +144,7 @@ public:
         void* pHeap;
         char Local[N];
     };
-    void* GetBuffer() { return bLocal ? static_cast<void*>(Local) : pHeap; }
+    void* GetBuffer() { return bLocal ? Local : pHeap; }
 };
 
 template <class T, unsigned int N> class BSTSmallArray : public BSTSmallArrayHeapAllocator<N * sizeof(T)>, public BSTArrayBase {

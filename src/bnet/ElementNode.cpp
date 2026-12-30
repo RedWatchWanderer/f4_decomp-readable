@@ -694,13 +694,13 @@ public:
             if (m_pLast == m_pEnd) {
                 std_vector_Reserve_ElementNode(1);
             }
-            ::new (static_cast<void*>(m_pLast)) T(m_pFirst[uiIndex]);
+            ::new (m_pLast) T(m_pFirst[uiIndex]);
             ++m_pLast;
         } else {
             if (m_pLast == m_pEnd) {
                 std_vector_Reserve_ElementNode(1);
             }
-            ::new (static_cast<void*>(m_pLast)) T(arValue);
+            ::new (m_pLast) T(arValue);
             ++m_pLast;
         }
     }

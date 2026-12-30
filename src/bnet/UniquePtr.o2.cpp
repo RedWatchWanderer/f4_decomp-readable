@@ -54,7 +54,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_ExternalAccountInfo_
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_ExternalAccountInfo_BaseCallback
 
@@ -130,7 +130,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_CdpAuthenticationRes
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_CdpAuthenticationResult_BaseCallback
 
@@ -177,7 +177,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_FixedString_40(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_FixedString_40
 

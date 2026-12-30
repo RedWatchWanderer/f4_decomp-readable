@@ -538,13 +538,13 @@ copyEntityTable(XML_Parser oldParser,
   for (;;) {
     ENTITY *newE;
     const XML_Char *name;
-    const ENTITY *oldE = (ENTITY *)hashTableIterNext(&iter);
+    const ENTITY *oldE = hashTableIterNext(&iter);
     if (!oldE)
       break;
     name = poolCopyString(newPool, oldE->name);
     if (!name)
       return 0;
-    newE = (ENTITY *)lookup_2(oldParser, newTable, name, sizeof(ENTITY));
+    newE = lookup_2(oldParser, newTable, name, sizeof(ENTITY));
     if (!newE)
       return 0;
     if (oldE->systemId) {

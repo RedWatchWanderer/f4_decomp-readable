@@ -2021,7 +2021,7 @@ uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, HeapAllocatorFunctor*
 uint32_t BSTArray_BSTEventSink_HUDModeEvent_BSTArrayHeapAllocator_Add(SinkArray* array, BSTEventSink** value)
 {
     HeapAllocatorFunctor functor;
-    functor.vftable = (const void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = array;
     uint32_t index = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
     if (index != 0xFFFFFFFFu)
@@ -2274,7 +2274,7 @@ void BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent(__int
     unsigned int value6;
     ptr = obj + 40;
     BSSpinLock_Lock(ptr, 0);
-    if (*(unsigned char*)((char*)obj + 0x20) != 0) {
+    if (*(unsigned char*)(obj + 0x20) != 0) {
         value = obj + 8;
         value2 = (__int64)&locals;
         locals.fifth = (unsigned char)0;
@@ -2312,14 +2312,14 @@ void BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent(__int
     BSTArrayHeapAllocator_dtor(value4);
     done:
     if (ptr != 0) {
-        value6 = *(int*)((char*)ptr + 4);
+        value6 = *(int*)(ptr + 4);
         if (value6 + -1 == 0) {
             *(int*)ptr = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((long*)((char*)ptr + 4), (long)0, (long)(int)value6);
+            _InterlockedCompareExchange((long*)(ptr + 4), (long)0, (long)(int)value6);
             return;
         }
-        _InterlockedDecrement((long*)((char*)ptr + 4));
+        _InterlockedDecrement((long*)(ptr + 4));
     }
 }
 }   // namespace ns_BSTValueEventSource_DirectionalHitIndicatorResultEvent_BroadcastEvent

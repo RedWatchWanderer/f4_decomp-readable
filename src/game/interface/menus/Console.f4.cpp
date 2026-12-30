@@ -262,7 +262,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         uint32_t currentCapacity = capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
-        new (&static_cast<T*>(data)[index]) T(item);
+        new (&data[index]) T(item);
     }
     // Adds an item when there is room.  src: reasoned
     uint32_t Add(T item)
@@ -271,7 +271,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
         if (index != uint32_t(-1)) {
-            new (&static_cast<T*>(data)[index]) T(item);
+            new (&data[index]) T(item);
         }
         return index;
     }
@@ -1048,7 +1048,7 @@ public:
     {
         enum { ActorForm = 0x41 };
         // Q14: Select the form address before converting it to the actor type.
-        const void* actor = ref->cFormType == ActorForm ? static_cast<const void*>(ref) : 0;
+        const void* actor = ref->cFormType == ActorForm ? ref : 0;
         return static_cast<const Actor*>(actor);
     }
 
@@ -2383,18 +2383,18 @@ public:
         return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
     }
 
-    unsigned int GetIndex(BSTArrayIterator<T> aIt) { return static_cast<unsigned int>(&*aIt - static_cast<T*>(this->QBuffer())); }
+    unsigned int GetIndex(BSTArrayIterator<T> aIt) { return static_cast<unsigned int>(&*aIt - this->QBuffer()); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> aIt)
     {
         unsigned int uiIndex = GetIndex(aIt);
         if (size == 1)
         {
-            if (static_cast<T*>(this->QBuffer())) size = 0;
+            if (this->QBuffer()) size = 0;
         }
         else
         {
-            BSTArrayBase::MoveItems(static_cast<T*>(this->QBuffer()), uiIndex, uiIndex + 1, size - uiIndex - 1, sizeof(T));
+            BSTArrayBase::MoveItems(this->QBuffer(), uiIndex, uiIndex + 1, size - uiIndex - 1, sizeof(T));
             --size;
         }
         if (size == 0) return begin();

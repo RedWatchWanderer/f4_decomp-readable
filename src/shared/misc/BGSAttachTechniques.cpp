@@ -2452,7 +2452,7 @@ struct ExtraDataStub
 // Builds the object and its two parts; mode bit 0 also registers it with the pool.
 ExtraDataStub::ExtraDataStub(unsigned int mode)
 {
-    BSTScatterTableBase_dtor_NiAVObject_BSTArray((char *)this + 0x10);
+    BSTScatterTableBase_dtor_NiAVObject_BSTArray(this + 0x10);
     BSAttachTechniques_BSAttachTechnique_dtor(this);
 
     if (mode & 1) {

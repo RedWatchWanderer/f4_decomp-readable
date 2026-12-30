@@ -291,7 +291,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;
 template<typename T>
 __forceinline T* hkAllocateStack(int n)
 {
-    return static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc(n * int(sizeof(T))));
+    return (hkMemoryRouter::getInstance().stack().fastBlockAlloc(n * int(sizeof(T))));
 }
 
 template<typename T>

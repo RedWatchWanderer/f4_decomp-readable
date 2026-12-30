@@ -4098,7 +4098,7 @@ struct hkcdStaticMeshTreeBase
 				static __declspec(align(16)) const hkUint32 maskX[4] = { 0x7ff, 0, 0, 0 };
 				static __declspec(align(16)) const hkUint32 maskY[4] = { 0, 0x7ff, 0, 0 };
 				static __declspec(align(16)) const hkUint32 maskZ[4] = { 0, 0, 0x3ff, 0 };
-				hkIntVector value; value.load<1>(reinterpret_cast<const hkUint32*>(&vertex));
+				hkIntVector value; value.load<1>(&vertex);
 				hkIntVector z; z.setShiftRight32<22>(value); z.setBroadcast<0>(z); z.setAnd(z, reinterpret_cast<const hkIntVector&>(maskZ));
 				hkIntVector y; y.setShiftRight32<11>(value); y.setBroadcast<0>(y); y.setAnd(y, reinterpret_cast<const hkIntVector&>(maskY));
 				hkIntVector x; x.setAnd(value, reinterpret_cast<const hkIntVector&>(maskX));
@@ -4109,7 +4109,7 @@ struct hkcdStaticMeshTreeBase
 				static __declspec(align(16)) const hkUint32 maskX[4] = { 0x1fffff, 0, 0, 0 };
 				static __declspec(align(16)) const hkUint32 maskY[4] = { 0, 0x1fffff, 0, 0 };
 				static __declspec(align(16)) const hkUint32 maskZ[4] = { 0, 0, 0x3fffff, 0 };
-				hkIntVector value; value.load<2>(reinterpret_cast<const hkUint32*>(&vertex));
+				hkIntVector value; value.load<2>(&vertex);
 				hkIntVector z; z.setShiftRight32<10>(value); z.setBroadcast<1>(z); z.setAnd(z, reinterpret_cast<const hkIntVector&>(maskZ));
 				hkIntVector y; y.setShiftRight128<2>(value); y.setShiftRight32<5>(y); y.setAnd(y, reinterpret_cast<const hkIntVector&>(maskY));
 				hkIntVector x; x.setAnd(value, reinterpret_cast<const hkIntVector&>(maskX));
@@ -13259,7 +13259,7 @@ namespace hknpCompressedMeshShapeInternals
 
 				hknpQueryFilterData targetShapeFilterData = *m_targetShapeFilterData;
 				hknpShapeQueryInfo targetShapeInfo(*m_targetShapeInfo);
-				targetShapeInfo.m_parentShape = static_cast<const hknpShape*>(m_shape);
+				targetShapeInfo.m_parentShape = m_shape;
 				targetShapeInfo.m_shapeKeyPath.appendSubKey(key, m_mesh->getBitsPerKey());
 				targetShapeInfo.m_shapeConvexRadius = shape->m_convexRadius;
 

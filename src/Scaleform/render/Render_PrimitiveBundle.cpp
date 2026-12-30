@@ -1172,10 +1172,10 @@ void memset_2(__int64, int, int);
 // Scaleform::Render::ViewMatrix3DPrimitive::ViewMatrix3DPrimitive  // src: PDB 1.10.155
 ViewMatrix3DPrimitive* Scaleform_Render_ViewMatrix3DPrimitive_ctor(ViewMatrix3DPrimitive* this_)
 {
-    this_->coreVftable = (const void*)Scaleform_RefCountImplCore_vftable;
+    this_->coreVftable = Scaleform_RefCountImplCore_vftable;
     this_->RefCount = 1;
-    this_->coreVftable = (const void*)Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase;
-    this_->interfaceVftable = (const void*)Scaleform_Render_ViewMatrix3DPrimitive_vftable_RenderQueueItem;
+    this_->coreVftable = Scaleform_Render_ViewMatrix3DPrimitive_vftable_RefCountBase;
+    this_->interfaceVftable = Scaleform_Render_ViewMatrix3DPrimitive_vftable_RenderQueueItem;
     memset_2((__int64)this_->ViewMatrix, 0, 0x30);
     this_->ViewMatrix[0][0] = 1.0f;
     this_->ViewMatrix[1][1] = 1.0f;
@@ -6036,7 +6036,7 @@ void Scaleform::Render::BundleEntry::SetBundle(Scaleform::Render::Bundle * b, un
         w_v1.v = *(uint8_t **)(self + 0x28);
         ((Scaleform::Render::Bundle *)(w_v1.v))->RemoveEntry((Scaleform::Render::BundleEntry *)(self));
         if (w_v1.v != (uint8_t *)0x0) {
-            ((Scaleform::RefCountNTSImpl *)((uint8_t *)w_v1.v))->Release();
+            ((Scaleform::RefCountNTSImpl *)(w_v1.v))->Release();
         }
     }
     if (a1 != (uint8_t *)0x0) {

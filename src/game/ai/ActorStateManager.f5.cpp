@@ -253,7 +253,7 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) static_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
+        if (apPtr) apPtr->IncRef();
         return apPtr;
     }
 
@@ -261,7 +261,7 @@ struct BSTSmartPointerIntrusiveRefCount
     {
         if (apPtr)
         {
-            unsigned int uiCount = static_cast<BSIntrusiveRefCounted*>(apPtr)->DecRef();
+            unsigned int uiCount = apPtr->DecRef();
             if (uiCount == 0)
                 delete apPtr;
         }

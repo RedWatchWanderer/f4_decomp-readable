@@ -1402,9 +1402,9 @@ Object* NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_Create()
     if (previous != created)
     {
         if (created)
-            _InterlockedIncrement(reinterpret_cast<long*>(&created->refCount));
+            _InterlockedIncrement(&created->refCount);
         NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance = created;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0)
+        if (previous && _InterlockedDecrement(&previous->refCount) == 0)
             previous->unk08();
     }
 

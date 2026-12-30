@@ -3447,7 +3447,7 @@ bool VATS::CalculateProbableKillShot(Actor* apTarget)
 {
     bool bResult = false;
     if (apTarget && !apTarget->GetEssential(false)) {
-        uint32_t uiLifeState = (*(const uint32_t*)((const char*)apTarget + 0x130) >> 17) & 0xf;
+        uint32_t uiLifeState = (*(const uint32_t*)(apTarget + 0x130) >> 17) & 0xf;
         if (uiLifeState == 0 || uiLifeState == 3 || uiLifeState == 8) {
             KillShotCalculator calculator = { apTarget, apTarget->GetHandle(), 0.0f };
             for (BSTSmartPointer<VATSCommand>& spCommand : CommandsA) {
@@ -3541,24 +3541,24 @@ void VATS_ExecuteCommandAction(__int64 obj, __int64 obj2, __int64 obj3, __int64 
     unsigned char flag;
     __int64 ptr;
     __int64 value;
-    if (*(__int64*)((char*)obj4 + 0x18) != 0) {
-        *(int*)((char*)obj4 + 0x58) = 2;
-        *(unsigned char*)((char*)obj3 + 0x121) &= (unsigned char)247;
+    if (*(__int64*)(obj4 + 0x18) != 0) {
+        *(int*)(obj4 + 0x58) = 2;
+        *(unsigned char*)(obj3 + 0x121) &= (unsigned char)247;
         flag = ((Callback)*(__int64*)((char*)*(__int64*)obj4 + 0x28))(obj4);
-        *(unsigned char*)((char*)obj3 + 0x121) &= (unsigned char)239;
-        *(unsigned char*)((char*)obj3 + 0x121) |= (unsigned char)((unsigned char)(flag & 1) << 4);
-        if ((*(unsigned char*)((char*)obj3 + 0x121) & 16) != 0) {
+        *(unsigned char*)(obj3 + 0x121) &= (unsigned char)239;
+        *(unsigned char*)(obj3 + 0x121) |= (unsigned char)((unsigned char)(flag & 1) << 4);
+        if ((*(unsigned char*)(obj3 + 0x121) & 16) != 0) {
             if (*(unsigned char *)&((fields::VATS *)obj)->bFirstAttackExecuted == 0) {
-                if (ActionPoints_IsAttackAction((unsigned int)*(int*)((char*)obj3 + 4)) != 0) {
+                if (ActionPoints_IsAttackAction((unsigned int)*(int*)(obj3 + 4)) != 0) {
                     *(unsigned char *)&((fields::VATS *)obj)->bFirstAttackExecuted = 1;
                     if (*(__int64 *)&((fields::VATS *)obj)->spVATSTarget_m_pObject != 0) {
-                        if (ActionPoints_IsMeleeAttackAction((unsigned int)*(int*)((char*)obj3 + 4)) != 0) {
+                        if (ActionPoints_IsMeleeAttackAction((unsigned int)*(int*)(obj3 + 4)) != 0) {
                             if (Actor_IsSneaking(obj2) != 0) {
                                 ptr = *(__int64 *)&((fields::VATS *)obj)->spVATSTarget_m_pObject;
-                                value = *(unsigned char*)((char*)ptr + 0x1a) == 65 ? ptr : 0;
+                                value = *(unsigned char*)(ptr + 0x1a) == 65 ? ptr : 0;
                                 if (value != 0) {
                                     if ((int)(unsigned int)Actor_RequestDetectionLevel(value, obj2, 3) <= 0) {
-                                        *(unsigned char*)((char*)obj3 + 0x122) |= (unsigned char)32;
+                                        *(unsigned char*)(obj3 + 0x122) |= (unsigned char)32;
                                     }
                                 }
                             }
@@ -3566,7 +3566,7 @@ void VATS_ExecuteCommandAction(__int64 obj, __int64 obj2, __int64 obj3, __int64 
                     }
                 }
             }
-            ((Callback2)*(__int64*)((char*)*(__int64*)((char*)obj2 + 0x58) + 0x30))(obj2 + 88, 2, Actor_GetActionCostActorValue(obj2), -*(float*)((char*)obj3 + 0x108));
+            ((Callback2)*(__int64*)((char*)*(__int64*)(obj2 + 0x58) + 0x30))(obj2 + 88, 2, Actor_GetActionCostActorValue(obj2), -*(float*)(obj3 + 0x108));
             BSTEventSource_VATSCommand_Notify(QVATSCommandSource(), obj3);
         }
     }
@@ -4413,7 +4413,7 @@ void* BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void*, void*);
 
 bool VATS_lambda_bbf9dfaf_operator_call(Object3* apArg1, Object* apArg2)
 {
-    if (((apArg2->m0->m4 != 0xb && apArg2->m0->m4 != 5) && (apArg2->m0->m122 & 1) == 0) && (void*)apArg2->m0 != (void*)apArg1->m0->m0)
+    if (((apArg2->m0->m4 != 0xb && apArg2->m0->m4 != 5) && (apArg2->m0->m122 & 1) == 0) && apArg2->m0 != apArg1->m0->m0)
     {
         void* value4 = apArg2->m0;
         Object4* value5 = apArg1->m0;
@@ -8037,7 +8037,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };

@@ -1333,7 +1333,7 @@ public:
   unsigned char ucType;
   unsigned char Flags;
   Shape(unsigned char aucType, unsigned char aucFlags) : usID(0), ucType(aucType), Flags(aucFlags) {}
-  Shape(const Shape &arShape) { *reinterpret_cast<unsigned int *>(this) = *reinterpret_cast<const unsigned int *>(&arShape); }
+  Shape(const Shape &arShape) { *this = *&arShape; }
 };
 
 class Sphere : public Shape {

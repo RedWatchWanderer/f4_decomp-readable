@@ -1806,7 +1806,7 @@ namespace hkcdDynamicTree
 		hkResult reserveNodes(int numNodes);
 		void releaseNode(Handle idx)
 		{
-			*reinterpret_cast<Handle*>(&m_nodes[(int)idx]) = m_firstFree;
+			*&m_nodes[(int)idx] = m_firstFree;
 			m_firstFree = idx;
 		}
 		__forceinline Handle getNextFreeNode(Handle node) const

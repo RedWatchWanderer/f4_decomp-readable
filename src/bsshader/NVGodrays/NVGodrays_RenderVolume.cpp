@@ -138,7 +138,7 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
     T& operator[](unsigned int idx) { return reinterpret_cast<T*>(data)[idx]; }
-    const T& operator[](unsigned int idx) const { return reinterpret_cast<const T*>(data)[idx]; }
+    const T& operator[](unsigned int idx) const { return data[idx]; }
 };
 
 class BSLight : public NiRefObject

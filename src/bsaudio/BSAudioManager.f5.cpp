@@ -75,7 +75,7 @@ public:
         bLocal = 1;
     }
 
-    void* QBuffer() { return bLocal ? static_cast<void*>(cLocal) : pHeap; }
+    void* QBuffer() { return bLocal ? cLocal : pHeap; }
 
     union
     {

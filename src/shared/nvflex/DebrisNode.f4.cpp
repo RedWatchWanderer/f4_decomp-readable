@@ -51,13 +51,13 @@ Object* NVFlex_DebrisNode_ctor(Object* apThis)
 {
 	BSNiNode_ctor();
 	apThis->pVtable = NVFlex_DebrisNode_vftable;
-	Type* v0 = (Type*)BSTSingletonSDMBase_pinstanceS_NVFlex;
+	Type* v0 = BSTSingletonSDMBase_pinstanceS_NVFlex;
 	apThis->p140 = v0;
 	if (v0)
 	{
 	_InterlockedIncrement(&v0->u8);
 	}
-	NiObjectNET_SetName_2(apThis, BSFixedString((const char*)str_FLEX));
+	NiObjectNET_SetName_2(apThis, BSFixedString(str_FLEX));
 	return apThis;
 }
 }   // namespace ns_NVFlex_DebrisNode_ctor

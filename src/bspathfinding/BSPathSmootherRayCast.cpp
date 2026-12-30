@@ -346,7 +346,7 @@ void PathSmootherRayCastUseTrianglePath_CheckSegmentAgainstNavMesh(ElementOwner*
                    void* last)
 {
     ElementRecord record;
-    record.first = reinterpret_cast<void*>(&self->first);
+    record.first = &self->first;
     record.second = self->second;
     record.index = 0xFFFFFFFF;
 

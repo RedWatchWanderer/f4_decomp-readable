@@ -61,7 +61,7 @@ template<class T0> struct BSTSmartPointerIntrusiveRefCount
     static void Acquire(T0* apPtr)
     {
         if (apPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&apPtr->uiRefCount));
+            _InterlockedIncrement(&apPtr->uiRefCount);
     }
     static void Release(T0* apPtr)
     {
@@ -74,7 +74,7 @@ template<class T0, template<class> class T1> class BSTSmartPointer
 {
 public:
     BSTSmartPointer() : pPtr(0) {}
-    BSTSmartPointer(const BSTSmartPointer& aspOther) : pPtr(aspOther.pPtr) { if (pPtr) _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount)); }
+    BSTSmartPointer(const BSTSmartPointer& aspOther) : pPtr(aspOther.pPtr) { if (pPtr) _InterlockedIncrement(&pPtr->uiRefCount); }
     template<class U> BSTSmartPointer(const BSTSmartPointer<U, T1>& aspOther) : pPtr(aspOther.pPtr) { if (pPtr) _InterlockedIncrement(reinterpret_cast<long*>(&pPtr->uiRefCount)); }
     ~BSTSmartPointer() { if (pPtr && pPtr->DecRef() == 0) delete pPtr; }
     T0* operator->() const { return pPtr; }
@@ -247,7 +247,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     {
         aspSmartPointerOut = 0;
     }
-    return static_cast<T*>(aspSmartPointerOut) != 0;
+    return aspSmartPointerOut != 0;
 }
 
 namespace MovementUtils
@@ -697,7 +697,7 @@ void PathBuilderFlight::CollectActionInfo(DEFAULT_OBJECT aeAction, NiPointer<TES
         if (apTarget)
             InteractionUtils::CollectInteractionData(*pRace, eSex, false, BGSAnimationSubGraphDataSingleton::ROLE_NONE, aeAction, pRef, *apTarget, 0, interactionsA);
         else
-            InteractionUtils::CollectInteractionData(*pRace, eSex, false, BGSAnimationSubGraphDataSingleton::ROLE_NONE, aeAction, pRef, static_cast<const IKeywordFormBase*>(0), 0, interactionsA);
+            InteractionUtils::CollectInteractionData(*pRace, eSex, false, BGSAnimationSubGraphDataSingleton::ROLE_NONE, aeAction, pRef, 0, 0, interactionsA);
     }
     for (uint32_t i = 0; i < interactionsA.QSize(); ++i)
     {

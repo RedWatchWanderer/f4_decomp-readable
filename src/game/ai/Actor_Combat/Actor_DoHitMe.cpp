@@ -839,7 +839,7 @@ void Actor::DoHitMe(const HitData& arData)
             if (!pcritical && arData.Weapon.GetObject() && BSRandom::Float(0.0f, 100.0f) <= fCritEffectOnDeathPercent_uValue_str)
                 pcritical = arData.Weapon.instanceData ? arData.Weapon.instanceData->criticalEffect : arData.Weapon.GetObject()->criticalEffect;
             if (pcritical && !bDisableAllGore_uValue_str)
-                (spaggressor ? static_cast<Actor*>(spaggressor) : this)->QuickRelease(pcritical, this, arData.Weapon.GetObject());
+                (spaggressor ? spaggressor : this)->QuickRelease(pcritical, this, arData.Weapon.GetObject());
 
             if (spaggressor) {
                 const BGSEquipIndex equipIndex = arData.EquipIndex;

@@ -190,7 +190,7 @@ public:
 template <class TObject>
 struct BSTSmartPointerIntrusiveRefCount
 {
-    static void Acquire(TObject* apObject) { _InterlockedIncrement(reinterpret_cast<long*>(&apObject->uiRefCount)); }
+    static void Acquire(TObject* apObject) { _InterlockedIncrement(&apObject->uiRefCount); }
     static void Release(TObject* apObject)
     {
         if (_InterlockedDecrement(reinterpret_cast<long*>(&apObject->uiRefCount)) == 0)

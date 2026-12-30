@@ -326,7 +326,7 @@ HRESULT LoadFromTGAMemory(const void* pSource, size_t size, TexMetadata* metadat
   if (offset > size)
     return E_FAIL;
 
-  const void* pPixels = reinterpret_cast<const void*>(reinterpret_cast<const uint8_t*>(pSource) + offset);
+  const void* pPixels = (reinterpret_cast<const uint8_t*>(pSource) + offset);
 
   size_t remaining = size - offset;
   if (remaining == 0)

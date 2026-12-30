@@ -51,7 +51,7 @@ char* PipboyRadioMenu_ctor(char* self)
 {
     PipboySubMenu_ctor(self);
     *reinterpret_cast<char**>(self) = PipboyRadioMenu_vftable;
-    *reinterpret_cast<uint8_t*>((self + 0x18)) = 0x0;
+    *((self + 0x18)) = 0x0;
     return self;
 }
 

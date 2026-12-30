@@ -585,13 +585,13 @@ unsigned int SpellItem_GetChunkID(const ScrollItem*)
 // @f4 0x14007d120
 namespace ns_SpellItem_GetData_ScrollItem {
 struct Obj { char m_pad[1]; };
-Obj* SpellItem_GetData_ScrollItem(Obj* self) { return (Obj*)((char*)self + 0x108); }
+Obj* SpellItem_GetData_ScrollItem(Obj* self) { return (Obj*)(self + 0x108); }
 }   // namespace ns_SpellItem_GetData_ScrollItem
 
 // @f4 0x14007d130
 namespace ns_SpellItem_GetData_ScrollItem_2 {
 struct Obj { char m_pad[1]; };
-Obj* SpellItem_GetData_ScrollItem_2(Obj* self) { return (Obj*)((char*)self + 0x108); }
+Obj* SpellItem_GetData_ScrollItem_2(Obj* self) { return (Obj*)(self + 0x108); }
 }   // namespace ns_SpellItem_GetData_ScrollItem_2
 
 // @f4 0x14007d140

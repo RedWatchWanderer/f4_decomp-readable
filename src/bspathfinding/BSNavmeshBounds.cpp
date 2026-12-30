@@ -538,7 +538,7 @@ void MemoryManager_UpdateInitState(uint64_t*, int*);
 
 static inline void* AllocateArray(uint64_t size)
 {
-    if ((*reinterpret_cast<uint32_t*>(&MemoryManager_Instance_uiinitFence)) != 2)
+    if ((*&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_UpdateInitState(reinterpret_cast<uint64_t*>(reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)), reinterpret_cast<int*>(reinterpret_cast<uint32_t*>(&MemoryManager_Instance_uiinitFence)));
     return (*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Allocate(size, 0, false);
 }

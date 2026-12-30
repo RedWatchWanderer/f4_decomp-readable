@@ -1371,7 +1371,7 @@ Ptr<Render::TreeNode> DisplayObjectBase::SetIndirectTransform(Render::TreeNode* 
     }
     GetMovieImpl()->AddIndirectTransformPair(parent, oldParentNode, this);
     if (!pIndXFormData)
-        pIndXFormData = new((Scaleform::MemAddressPtr)((void*)this)) IndirectTransformDataType;
+        pIndXFormData = new((Scaleform::MemAddressPtr)(this)) IndirectTransformDataType;
     pIndXFormData->OrigTransformMatrix = renderNode->M3D();
     pIndXFormData->IsOrig3D            = renderNode->Is3D();
     Flags |= Mask_IndirectTransform;

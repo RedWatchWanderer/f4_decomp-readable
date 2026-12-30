@@ -29,13 +29,13 @@ __int64 BSRotAccumTransfInterpolator_LinkObject(__int64 obj)
     __int64 result = NiTransformInterpolator_LinkObject();
     __int64 ptr = *(__int64 *)&((fields::BSRotAccumTransfInterpolator *)obj)->m_spData_m_pObject;
     if (ptr != 0) {
-        result = (unsigned int)*(unsigned short*)((char*)ptr + 0x10);
-        ptr2 = *(__int64*)((char*)ptr + 0x28);
+        result = (unsigned int)*(unsigned short*)(ptr + 0x10);
+        ptr2 = *(__int64*)(ptr + 0x28);
         if ((unsigned int)result != 0) {
             *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fW = (unsigned int)*(int*)((char*)ptr2 + 4);
             *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fX = (unsigned int)*(int*)((char*)ptr2 + 8);
             *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fY = (unsigned int)*(int*)((char*)ptr2 + 0xc);
-            result = (unsigned int)*(int*)((char*)ptr2 + 0x10);
+            result = (unsigned int)*(int*)(ptr2 + 0x10);
             *(int *)&((fields::BSRotAccumTransfInterpolator *)obj)->PrevKeyRot_m_fZ = (unsigned int)result;
         }
     }

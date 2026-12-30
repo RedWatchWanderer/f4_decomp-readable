@@ -285,7 +285,7 @@ void TESObjectREFR::LoadObjectArray(const BSTSmartPointer<BipedAnim, BSTSmartPoi
     TESObjectARMO* pSkin = pNPC->GetSkin();
     for (unsigned int i = 0; i < arObjectArray.size; ++i)
     {
-        if (reinterpret_cast<TESForm*>(pSkin) != arObjectArray[i].pObject)
+        if (pSkin != arObjectArray[i].pObject)
             pNPC->InitWornObject(aspBipedAnim, arObjectArray[i]);
     }
     FixDisplayedHeadParts(0, false, true);

@@ -1218,7 +1218,7 @@ public:
         {
             if (m_currentByteLocation + numBytes <= BLOCK_DATA_SIZE)
             {
-                return reinterpret_cast<hkUint8*>(m_currentBlock) + BLOCK_HEADER_SIZE + m_currentByteLocation;
+                return m_currentBlock + BLOCK_HEADER_SIZE + m_currentByteLocation;
             }
             return allocateAndAccessNewBlock();
         }

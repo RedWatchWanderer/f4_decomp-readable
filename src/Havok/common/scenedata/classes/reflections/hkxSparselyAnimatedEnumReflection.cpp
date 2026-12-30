@@ -484,7 +484,7 @@ Object* hkxSparselyAnimatedEnum_scalar_deleting_dtor(Object* apArg1, int apArg2)
         {
             value = apArg1->ma;
         }
-        Object2* result = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result->m58->vf2(apArg1, value);
     }
     return apArg1;

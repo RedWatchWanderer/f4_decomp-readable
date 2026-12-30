@@ -652,11 +652,11 @@ doCdataSection(XML_Parser parser,
         if (charDataHandler) {
           if (MUST_CONVERT(enc, s)) {
             for (;;) {
-              ICHAR *dataPtr = (ICHAR *)dataBuf;
-              XmlConvert(enc, &s, next, &dataPtr, (ICHAR *)dataBufEnd);
+              ICHAR *dataPtr = dataBuf;
+              XmlConvert(enc, &s, next, &dataPtr, dataBufEnd);
               *eventEndPP = next;
               charDataHandler(handlerArg, dataBuf,
-                              (int)(dataPtr - (ICHAR *)dataBuf));
+                              (int)(dataPtr - dataBuf));
               if (s == next)
                 break;
               *eventPP = s;
@@ -664,8 +664,8 @@ doCdataSection(XML_Parser parser,
           }
           else
             charDataHandler(handlerArg,
-                            (XML_Char *)s,
-                            (int)((XML_Char *)next - (XML_Char *)s));
+                            s,
+                            (int)(next - s));
         }
         else if (defaultHandler)
           reportDefault(parser, enc, s, next);

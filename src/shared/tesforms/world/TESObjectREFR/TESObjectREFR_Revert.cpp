@@ -692,7 +692,7 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
         } else {
             ResetInventory(false);
         }
-        if (p3D && static_cast<IKeywordFormBase*>(this)->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
+        if (p3D && this->HasKeyword(PowerArmor_GetFurnitureKeyword(), 0))
             PowerArmor::SyncFurnitureVisualsToInventory(*this, false, 0, false);
     }
     if (!IsActor()) {

@@ -1120,7 +1120,7 @@ void BGSProcedureFollowExecState_CleanUp(Object4_6db2b0* apArg1, Object_6db2b0* 
     Object5_6db2b0* value = apArg2->m0;
     tmp.m0 = 0;
     Actor_GetMount(value, &tmp);
-    Object2_6db2b0* result2 = (Object2_6db2b0*)Actor_QMovementControllerNPC(value);
+    Object2_6db2b0* result2 = Actor_QMovementControllerNPC(value);
     Object3_6db2b0* value6 = result2->m0;
     if (result2->m0 != 0)
     {
@@ -1134,7 +1134,7 @@ void BGSProcedureFollowExecState_CleanUp(Object4_6db2b0* apArg1, Object_6db2b0* 
     }
     if (tmp.m0 != 0)
     {
-        Object2_6db2b0* result4 = (Object2_6db2b0*)Actor_QMovementControllerNPC(tmp.m0);
+        Object2_6db2b0* result4 = Actor_QMovementControllerNPC(tmp.m0);
         void* value11 = result4->m0;
         if (result4->m0 != 0)
         {
@@ -1314,7 +1314,7 @@ void AIProcess_SetLastTimeProcessed(unsigned __int64, float, unsigned char);
 void BGSProcedureFollowExecState_Process(Object* apThis, Arg1* apArg1, unsigned char auiArg2)
 {
 	Local10 kLocal10;
-	Type2_0* v0 = (Type2_0*)apArg1->p0->p0;
+	Type2_0* v0 = apArg1->p0->p0;
 	unsigned __int64 u3002 = apArg1->p0->p0->u300;
 	if (u3002)
 	{
@@ -3460,7 +3460,7 @@ void* BGSPackageDataTypeCheck_GetDefaultTypeName_BGSPackageDataRef()
 // @f4 0x1406e08b0
 bool BSPathingRequest_GetFaceTargetAtGoal(const void* self)
 {
-    return (*reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x83) & 0xcu) != 0;
+    return (*(static_cast<const unsigned char*>(self) + 0x83) & 0xcu) != 0;
 }
 
 // @f4 0x1406e08c0

@@ -122,17 +122,17 @@ public:
 
 inline SysAllocBase* HeapRoot::GetSysAlloc(UPInt arena)
 {
-    Locker lock((char*)this + 0x888);
+    Locker lock(this + 0x888);
     if (arena)
     {
-        return ((SysAllocBase**)*(void**)((char*)this + 0x8b0))[arena - 1];
+        return ((SysAllocBase**)*(void**)(this + 0x8b0))[arena - 1];
     }
     return (SysAllocBase*)this;
 }
 
 bool HeapRoot::ArenaIsEmpty(UPInt arena)
 {
-    Locker lock((char*)this + 0x888);
+    Locker lock(this + 0x888);
     return GetSysAlloc(arena)->GetUsedSpace() == 0;
 }
 

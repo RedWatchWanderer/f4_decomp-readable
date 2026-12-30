@@ -316,7 +316,7 @@ void hkbModifierGenerator::generate(const hkbContext& context, const hkbGenerato
         owner1->current = (TraceEntry*)&entry1->next;
     }
 
-    if (static_cast<const hkbGeneratorOutput*>(&output) != *outputs)
+    if (&output != *outputs)
     {
         TraceOwner* owner2 = (TraceOwner*)TlsGetValue(static_cast<unsigned long>(hkMonitorStream_m_instance));
         TraceEntry* entry2 = owner2->current;

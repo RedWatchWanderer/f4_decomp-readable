@@ -114,7 +114,7 @@ void hknpDynamicSpaceSplitter_getCellIdxImpl(const hknpDynamicSpaceSplitter *sel
   pair.setPermutation<hkVectorPermutation::YZWX>(cells);
   keep = best.less(other);
   cells.setSelect(keep, cells, pair);
-  cells.store<1>(reinterpret_cast<hkUint32 *>(cellOut));
+  cells.store<1>(cellOut);
 }
 
 extern const hkVector4f g_vectorfConstants_14_m128_f32_0, g_vectorfConstants_15_m128_f32_0, g_vectorfConstants_35_m128_f32_0;

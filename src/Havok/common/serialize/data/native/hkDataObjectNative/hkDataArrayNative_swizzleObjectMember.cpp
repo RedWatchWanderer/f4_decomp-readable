@@ -68,7 +68,7 @@ public:
         : m_world(world), m_address(address), m_arraySize(arraySize), m_elementStride(elementStride),
           m_nativeType(type), m_nativeSubType(subType), m_class(klass), m_tupleCount(tupleCount), m_arrayObject(0)
     {
-        m_dataType = (hkTypeManager_Type*)world->getTypeFromMemberType(type, subType, klass, tupleCount);
+        m_dataType = world->getTypeFromMemberType(type, subType, klass, tupleCount);
     }
     virtual hkDataArrayImpl* swizzleObjectMember(const char* name) const;
 

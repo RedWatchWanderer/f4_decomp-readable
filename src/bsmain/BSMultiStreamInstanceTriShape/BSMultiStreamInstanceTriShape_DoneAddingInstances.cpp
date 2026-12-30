@@ -66,7 +66,7 @@ public:
     unsigned int QAllocSize() const { return TAllocator::QAllocSize(); }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 
     unsigned int AddUninitialized()
     {
@@ -87,7 +87,7 @@ public:
 
     void Clear(bool abFreeMemory)
     {
-        T* pElement = static_cast<T*>(this->QBuffer());
+        T* pElement = this->QBuffer();
         if (pElement)
         {
             const unsigned int uiCount = size;

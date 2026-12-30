@@ -515,7 +515,7 @@ png_text_compress(png_structp png_ptr,
    png_ptr->zstream.avail_in = (uInt)text_len;
 
    /* NOTE: assume zlib doesn't overwrite the input */
-   png_ptr->zstream.next_in = (Bytef *)text;
+   png_ptr->zstream.next_in = text;
    png_ptr->zstream.avail_out = png_ptr->zbuf_size;
    png_ptr->zstream.next_out = png_ptr->zbuf;
 

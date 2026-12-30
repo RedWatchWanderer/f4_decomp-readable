@@ -203,9 +203,9 @@ int BSScript_Array_SaveArray(__int64 obj, __int64 value, __int64 value2, __int64
     flag = 1;
     locals.first = value3;
     again:
-    if (value3 < (unsigned int)*(int*)((char*)obj + 0x28)) {
+    if (value3 < (unsigned int)*(int*)(obj + 0x28)) {
         if (flag != 0) {
-            if (BSScript_Variable_WriteVariable(((__int64)value3 << 4) + *(__int64*)((char*)obj + 0x18), value, value2) != 0) {
+            if (BSScript_Variable_WriteVariable(((__int64)value3 << 4) + *(__int64*)(obj + 0x18), value, value2) != 0) {
                 flag = 1;
                 goto done;
             }
@@ -1213,7 +1213,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_GetErrorMsg(Object
     void* value8 = apArg1;
     {
         unsigned char tmp[1024];
-        if ((void*)sub->m0 == (void*)BSFixedString_QEmptyString_empty)
+        if (sub->m0 == BSFixedString_QEmptyString_empty)
         {
             Object3* value4 = apArg1->m8;
             void* result3 = apArg1->m8->m0->vf15(apArg1->m8->m8->m0);
@@ -1300,7 +1300,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_GetErrorMsg(Object
     void* value8 = apArg1;
     {
         unsigned char tmp[1024];
-        if ((void*)sub->m0 == (void*)BSFixedString_QEmptyString_empty)
+        if (sub->m0 == BSFixedString_QEmptyString_empty)
         {
             Object3* value4 = apArg1->m8;
             void* result3 = apArg1->m8->m0->vf15(apArg1->m8->m8);

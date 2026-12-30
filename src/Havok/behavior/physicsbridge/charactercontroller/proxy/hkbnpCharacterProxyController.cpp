@@ -81,7 +81,7 @@ void* hkbnpCharacterProxyController_ctor(Object* apArg1, void* apArg2, Object2* 
     apArg1->m0 = hkbnpCharacterProxyController_vftable;
     apArg1->m50 = 0;
     apArg3->ma1 = 1;
-    Object3* result2 = (Object3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result3 = result2->m58->vf1(0x130);
     void* value5 = 0;
     if (result3 != 0)
@@ -89,7 +89,7 @@ void* hkbnpCharacterProxyController_ctor(Object* apArg1, void* apArg2, Object2* 
         void* result4 = hknpCharacterProxy_ctor(result3, apArg3);
         value5 = result4;
     }
-    if (apArg1->m50 != 0 && (void*)apArg1->m50 != (void*)value5)
+    if (apArg1->m50 != 0 && apArg1->m50 != value5)
     {
         HkRemoveReference(apArg1->m50);
     }

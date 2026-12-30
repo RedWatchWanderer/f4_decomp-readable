@@ -357,7 +357,7 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
     __int64 info = *(__int64 *)&((fields::hkbNode *)nodeClone)->m_nodeInfo;
     __int64 clones = nodeClones;
     __int64 node = nodeClone;
-    __int64 count = (__int64)*(int*)((char*)info + 48);
+    __int64 count = (__int64)*(int*)(info + 48);
     __int64 activeContext = context;
     __int64 savedCount = count;
 
@@ -368,28 +368,28 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
         do
         {
             unsigned char parentActive =
-                (unsigned char)(*(unsigned char*)((char*)info + 60) & (unsigned char)1);
-            __int64 children = *(__int64*)((char*)info + 40);
-            __int64 child = *(__int64*)((char*)children + offset + 8);
-            __int64 childInfo = *(__int64*)((char*)child + 72);
+                (unsigned char)(*(unsigned char*)(info + 60) & (unsigned char)1);
+            __int64 children = *(__int64*)(info + 40);
+            __int64 child = *(__int64*)(children + offset + 8);
+            __int64 childInfo = *(__int64*)(child + 72);
 
             if (parentActive == (unsigned char)0)
             {
-                if (*(unsigned char*)((char*)children + offset + 16) == (unsigned char)0)
+                if (*(unsigned char*)(children + offset + 16) == (unsigned char)0)
                 {
-                    *(unsigned char*)((char*)childInfo + 60) &= (unsigned char)254;
+                    *(unsigned char*)(childInfo + 60) &= (unsigned char)254;
                     goto CollectChild;
                 }
             }
 
             {
-                unsigned int flags = (unsigned int)*(signed char*)((char*)childInfo + 60);
+                unsigned int flags = (unsigned int)*(signed char*)(childInfo + 60);
                 unsigned int shifted = flags >> (unsigned char)5;
                 unsigned char collected = (unsigned char)((unsigned char)shifted & (unsigned char)1);
                 if (collected == (unsigned char)0)
                 {
                     unsigned char updated = (unsigned char)((unsigned char)flags | (unsigned char)1);
-                    *(unsigned char*)((char*)childInfo + 60) = updated;
+                    *(unsigned char*)(childInfo + 60) = updated;
                 }
             }
 
@@ -398,22 +398,22 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
             __int64 childContext = activeContext;
             hkbUtils_collectActiveNodesInternal(childContext, child, childClones);
 
-            unsigned int parentFlags = (unsigned int)*(signed char*)((char*)info + 60);
+            unsigned int parentFlags = (unsigned int)*(signed char*)(info + 60);
             unsigned int parentShifted = parentFlags >> (unsigned char)5;
             unsigned char parentCollected =
                 (unsigned char)((unsigned char)parentShifted & (unsigned char)1);
             if (parentCollected == (unsigned char)0)
             {
-                unsigned int flags = (unsigned int)*(signed char*)((char*)childInfo + 60);
+                unsigned int flags = (unsigned int)*(signed char*)(childInfo + 60);
                 unsigned int copiedFlags = flags;
-                *(unsigned char*)((char*)childInfo + 58) += (unsigned char)1;
+                *(unsigned char*)(childInfo + 58) += (unsigned char)1;
                 unsigned int shifted = copiedFlags >> (unsigned char)3;
                 unsigned char enabled = (unsigned char)((unsigned char)shifted & (unsigned char)1);
                 unsigned char keepBit;
 
                 if (enabled != (unsigned char)0)
                 {
-                    if (*(unsigned char*)((char*)children + offset + 19) != (unsigned char)0)
+                    if (*(unsigned char*)(children + offset + 19) != (unsigned char)0)
                     {
                         keepBit = (unsigned char)1;
                         goto UpdateChildFlags;
@@ -427,7 +427,7 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
                 unsigned char changed = (unsigned char)(mask ^ (unsigned char)flags);
                 unsigned char selected = (unsigned char)(changed & (unsigned char)8);
                 unsigned char updated = (unsigned char)(selected ^ (unsigned char)flags);
-                *(unsigned char*)((char*)childInfo + 60) = updated;
+                *(unsigned char*)(childInfo + 60) = updated;
             }
 
             clones = nodeClones;
@@ -440,7 +440,7 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
         count = savedCount;
     }
 
-    unsigned int flags = (unsigned int)*(signed char*)((char*)info + 60);
+    unsigned int flags = (unsigned int)*(signed char*)(info + 60);
     unsigned int shifted = flags >> (unsigned char)5;
     unsigned char collected = (unsigned char)((unsigned char)shifted & (unsigned char)1);
     if (collected == (unsigned char)0)
@@ -450,19 +450,19 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
             __int64 offset = (unsigned int)0;
             do
             {
-                __int64 children = *(__int64*)((char*)info + 40);
-                __int64 child = *(__int64*)((char*)children + offset + 8);
-                __int64 childInfo = *(__int64*)((char*)child + 72);
+                __int64 children = *(__int64*)(info + 40);
+                __int64 child = *(__int64*)(children + offset + 8);
+                __int64 childInfo = *(__int64*)(child + 72);
 
-                if (*(unsigned char*)((char*)children + offset + 18) != (unsigned char)0)
+                if (*(unsigned char*)(children + offset + 18) != (unsigned char)0)
                 {
-                    ParentSlot* slot = (ParentSlot*)((char*)childInfo + 32);
+                    ParentSlot* slot = (ParentSlot*)(childInfo + 32);
                     (&slot->parent)[0] = node;
-                    *(unsigned char*)((char*)childInfo + 60) |= (unsigned char)4;
+                    *(unsigned char*)(childInfo + 60) |= (unsigned char)4;
                 }
-                if (*(__int64*)((char*)childInfo + 32) == (__int64)0)
+                if (*(__int64*)(childInfo + 32) == (__int64)0)
                 {
-                    *(__int64*)((char*)childInfo + 32) = node;
+                    *(__int64*)(childInfo + 32) = node;
                 }
 
                 offset = offset + (__int64)24;
@@ -470,30 +470,30 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
             } while (count != (__int64)0);
         }
 
-        *(unsigned char*)((char*)info + 60) &= (unsigned char)83;
+        *(unsigned char*)(info + 60) &= (unsigned char)83;
         {
             __int64& currentInfo = info;
-            *(unsigned char*)((char*)currentInfo + 60) |= (unsigned char)40;
-            *(unsigned char*)((char*)currentInfo + 58) = (unsigned char)0;
+            *(unsigned char*)(currentInfo + 60) |= (unsigned char)40;
+            *(unsigned char*)(currentInfo + 58) = (unsigned char)0;
         }
-        *(__int64*)((char*)info + 32) = (__int64)0;
-        unsigned int index = (unsigned int)*(unsigned short*)((char*)clones + 8);
-        *(unsigned short*)((char*)info + 56) = (unsigned short)index;
+        *(__int64*)(info + 32) = (__int64)0;
+        unsigned int index = (unsigned int)*(unsigned short*)(clones + 8);
+        *(unsigned short*)(info + 56) = (unsigned short)index;
 
-        unsigned int capacityAndFlags = (unsigned int)*(int*)((char*)clones + 12);
+        unsigned int capacityAndFlags = (unsigned int)*(int*)(clones + 12);
         unsigned int capacity = capacityAndFlags & (unsigned int)1073741823;
-        if (*(int*)((char*)clones + 8) == (int)capacity)
+        if (*(int*)(clones + 8) == (int)capacity)
         {
             hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, (Object*)clones, 8);
             clones = nodeClones;
         }
 
-        __int64 size = (__int64)*(int*)((char*)clones + 8);
-        __int64 data = *(__int64*)((char*)clones);
-        *(__int64*)((char*)data + size * 8) = info;
-        *(int*)((char*)clones + 8) += (int)1;
+        __int64 size = (__int64)*(int*)(clones + 8);
+        __int64 data = *(__int64*)(clones);
+        *(__int64*)(data + size * 8) = info;
+        *(int*)(clones + 8) += (int)1;
 
-        unsigned int appendedFlags = (unsigned int)*(signed char*)((char*)info + 60);
+        unsigned int appendedFlags = (unsigned int)*(signed char*)(info + 60);
         unsigned int appendedShifted = appendedFlags >> (int)1;
         unsigned char visit = (unsigned char)((unsigned char)appendedShifted & (unsigned char)1);
         if (visit != (unsigned char)0)
@@ -502,33 +502,33 @@ extern "C" void hkbUtils_collectActiveNodesInternal(__int64 context, __int64 nod
             hkStringPtr_ctor(errorString);
 
             __int64 savedContext = context;
-            __int64 behavior = *(__int64*)((char*)savedContext + 8);
+            __int64 behavior = *(__int64*)(savedContext + 8);
             if (behavior == (__int64)0)
             {
-                __int64 character = *(__int64*)((char*)savedContext);
-                behavior = *(__int64*)((char*)character + 128);
+                __int64 character = *(__int64*)(savedContext);
+                behavior = *(__int64*)(character + 128);
             }
 
-            if (*(unsigned char*)((char*)behavior + 430) != (unsigned char)0)
+            if (*(unsigned char*)(behavior + 430) != (unsigned char)0)
             {
-                __int64 table = *(__int64*)((char*)node);
-                __int64 character = *(__int64*)((char*)savedContext);
+                __int64 table = *(__int64*)(node);
+                __int64 character = *(__int64*)(savedContext);
                 __int64 error = (__int64)errorString;
                 __int64 currentNode = node;
                 unsigned char valid =
                     ((unsigned char (*)(__int64, __int64, __int64))
-                        (*(__int64*)((char*)table + 104)))(currentNode, character, error);
+                        (*(__int64*)(table + 104)))(currentNode, character, error);
                 if (valid == (unsigned char)0)
                     goto DestroyErrorString;
             }
 
             {
-                __int64 table = *(__int64*)((char*)node);
+                __int64 table = *(__int64*)(node);
                 __int64 children = info + (__int64)40;
                 __int64 visitContext = savedContext;
                 __int64 currentNode = node;
                 ((void (*)(__int64, __int64, __int64))
-                    (*(__int64*)((char*)table + 232)))(currentNode, children, visitContext);
+                    (*(__int64*)(table + 232)))(currentNode, children, visitContext);
             }
 
         DestroyErrorString:

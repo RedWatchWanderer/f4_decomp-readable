@@ -744,7 +744,7 @@ void* PathingRequestFly_QIdle(Obj* self) { return self->m_value; }
 // @f4 0x140792fa0
 namespace ns_PathingRequestFly_QRef {
 struct Obj { char m_pad[1]; };
-Obj* PathingRequestFly_QRef(Obj* self) { return (Obj*)((char*)self + 0x140); }
+Obj* PathingRequestFly_QRef(Obj* self) { return (Obj*)(self + 0x140); }
 }   // namespace ns_PathingRequestFly_QRef
 
 // @f4 0x140792fb0

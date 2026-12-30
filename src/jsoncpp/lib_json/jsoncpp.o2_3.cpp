@@ -934,7 +934,7 @@ static inline void decodePrefixedString(bool isPrefixed, char const* prefixed, u
         *length = static_cast<unsigned>(strlen(prefixed));
         *value = prefixed;
     } else {
-        *length = *reinterpret_cast<unsigned const*>(prefixed);
+        *length = *prefixed;
         *value = prefixed + sizeof(unsigned);
     }
 }

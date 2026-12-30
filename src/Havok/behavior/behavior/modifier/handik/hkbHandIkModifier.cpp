@@ -1206,7 +1206,7 @@ Object* hkbHandIkModifier_InternalHandData_scalar_deleting_dtor(Object* apArg1, 
     apArg1->m30 = hkBaseObject_vftable;
     if ((apArg2 & 1) != 0)
     {
-        Object2* result = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result->m58->vf2(apArg1, 0x80);
     }
     return apArg1;

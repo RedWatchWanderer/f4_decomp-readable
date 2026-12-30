@@ -200,7 +200,7 @@ class TESQuest;
 // What every quest alias has.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BGSBaseAlias {
 public:
-    BGSBaseAlias(TESQuest* quest, uint32_t aliasID) : name(static_cast<const char*>(0)), owningQuest(quest),
+    BGSBaseAlias(TESQuest* quest, uint32_t aliasID) : name(0), owningQuest(quest),
         aliasID(aliasID), flags(0), fillType(0) {}
     BGSBaseAlias(TESQuest* quest, uint32_t aliasID, BSFixedString& name) : name(name), owningQuest(quest),
         aliasID(aliasID), flags(0), fillType(0) {}
@@ -261,7 +261,7 @@ class TESQuest;
 // What every quest alias has.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 class BGSBaseAlias {
 public:
-    BGSBaseAlias(TESQuest* quest, uint32_t aliasID) : name(static_cast<const char*>(0)), owningQuest(quest),
+    BGSBaseAlias(TESQuest* quest, uint32_t aliasID) : name(0), owningQuest(quest),
         aliasID(aliasID), flags(0), fillType(0) {}
     BGSBaseAlias(TESQuest* quest, uint32_t aliasID, BSFixedString& name) : name(name), owningQuest(quest),
         aliasID(aliasID), flags(0), fillType(0) {}

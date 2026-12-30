@@ -136,7 +136,7 @@ void *hkcdPlanarGeometryPolygonCollection_scalar_deleting_dtor(hkDerivedStub *se
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0)
         static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * (int)sizeof(int));
-    ::new (static_cast<void *>(self)) hkBaseObject();
+    ::new (self) hkBaseObject();
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
     if (flags & 1) {

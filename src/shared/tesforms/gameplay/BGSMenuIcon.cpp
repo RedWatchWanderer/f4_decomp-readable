@@ -256,7 +256,7 @@ bool BGSMenuIcon::Load(TESFile* file)
             TESForm_LoadVMData(file);
             break;
         case CHUNK_ICON:
-            TESTexture::LoadTextureChunk(static_cast<TESIcon*>(this), file);
+            TESTexture::LoadTextureChunk(this, file);
             break;
         case CHUNK_OBTE:
         case CHUNK_OBLT:

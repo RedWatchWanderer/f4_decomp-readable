@@ -162,7 +162,7 @@ uint32_t BGSUnloadedFormBuffer_GetDataSize(char* self)
     if (value1 == 0) {
         return 0;
     }
-    uint8_t value2 = *reinterpret_cast<uint8_t*>(value1);
+    uint8_t value2 = *value1;
     uint32_t value3 = value2 >> 6;
     out1 = 0x0;
     LoadGameSizeFromBuffer_char_uint((value1 + 0x2), &out1, value3);
@@ -242,7 +242,7 @@ void BGSSaveFormBuffer_GetFormType(Object* apArg1)
 uint32_t BGSUnloadedFormBuffer_GetSizeType(char* self)
 {
     char* value1 = *reinterpret_cast<char**>(self);
-    uint8_t value2 = *reinterpret_cast<uint8_t*>(value1);
+    uint8_t value2 = *value1;
     uint32_t value3 = value2 >> 6;
     return value3;
 }

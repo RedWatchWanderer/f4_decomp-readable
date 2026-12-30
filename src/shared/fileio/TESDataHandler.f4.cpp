@@ -4417,8 +4417,8 @@ public:
 
 class BSIntrusiveRefCounted {
 public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    long DecRefCount() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    long DecRefCount() { return _InterlockedDecrement(&uiRefCount); }
 
     uint32_t uiRefCount;
 };
@@ -4971,7 +4971,7 @@ public:
     {
         unsigned int uiSpinCount = 0;
 
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&uiLock), 1, 0) != 0)
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
         {
             if (uiSpinCount < 10000)
             {
@@ -4990,7 +4990,7 @@ public:
     void Unlock()
     {
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&uiLock), 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 
     unsigned int uiLock;   // 0x0
@@ -5056,7 +5056,7 @@ namespace BSResource
             {
                 uiOldFlags = uiSeenFlags;
                 uiNewFlags = uiOldFlags + 0x1000;
-                uiSeenFlags = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiNewFlags, uiOldFlags);
+                uiSeenFlags = _InterlockedCompareExchange(&uiFlags, uiNewFlags, uiOldFlags);
             } while (uiSeenFlags != uiOldFlags);
             return uiNewFlags & 0xFFFFF000;
         }
@@ -5070,7 +5070,7 @@ namespace BSResource
             {
                 uiOldFlags = uiSeenFlags;
                 uiNewFlags = uiOldFlags - 0x1000;
-                uiSeenFlags = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiNewFlags, uiOldFlags);
+                uiSeenFlags = _InterlockedCompareExchange(&uiFlags, uiNewFlags, uiOldFlags);
             } while (uiSeenFlags != uiOldFlags);
             return uiNewFlags & 0xFFFFF000;
         }
@@ -5083,7 +5083,7 @@ namespace BSResource
             do
             {
                 uiOldFlags = uiFlags;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiOldFlags | auiMask, uiOldFlags) != uiOldFlags);
+            } while (_InterlockedCompareExchange(&uiFlags, uiOldFlags | auiMask, uiOldFlags) != uiOldFlags);
         }
 
         void AndUserFlags(unsigned int auiMask)
@@ -5092,7 +5092,7 @@ namespace BSResource
             do
             {
                 uiOldFlags = uiFlags;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&uiFlags), uiOldFlags & auiMask, uiOldFlags) != uiOldFlags);
+            } while (_InterlockedCompareExchange(&uiFlags, uiOldFlags & auiMask, uiOldFlags) != uiOldFlags);
         }
 
         void Close()
@@ -6538,7 +6538,7 @@ public:
         {
             uiExpected = uiCurrent;
             uiNew = uiExpected - 0x1000;
-            uiCurrent = (unsigned int)_InterlockedCompareExchange(reinterpret_cast<long*>(&m_uiFlags), (long)uiNew, (long)uiExpected);
+            uiCurrent = (unsigned int)_InterlockedCompareExchange(&m_uiFlags, (long)uiNew, (long)uiExpected);
         } while (uiCurrent != uiExpected);
         return uiNew & 0xFFFFF000;
     }

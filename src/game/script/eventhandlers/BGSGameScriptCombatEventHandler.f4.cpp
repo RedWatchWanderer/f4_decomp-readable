@@ -1785,13 +1785,13 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -1900,7 +1900,7 @@ public:
     }
 
     iterator erase(iterator aIter) {
-        uint32_t uiIndex = static_cast<uint32_t>(aIter.pCurrent - static_cast<T*>(data));
+        uint32_t uiIndex = static_cast<uint32_t>(aIter.pCurrent - data);
         uint32_t uiTail = size - uiIndex - 1;
         uint32_t uiMoveCount = uiTail < 1 ? uiTail : 1;
         MoveItems(data, uiIndex, size - uiMoveCount, uiMoveCount, sizeof(T));
@@ -2101,7 +2101,7 @@ public:
     }
 
 private:
-    unsigned int GetIndex(BSTArrayIterator<T> aIter) { return static_cast<unsigned int>(&(*aIter) - static_cast<T*>(this->QBuffer())); }
+    unsigned int GetIndex(BSTArrayIterator<T> aIter) { return static_cast<unsigned int>(&(*aIter) - this->QBuffer()); }
 };
 
 namespace GameScript
@@ -3974,7 +3974,7 @@ public:
     };
     typedef typename Traits::entry_type entry_type;
 
-    BSTScatterTableKernel() : uiSize(0), uiFree(0), uiGood(0), pSentinel(reinterpret_cast<const entry_type*>(&BSTScatterTableKernel_deadbeef_MagicEffectApplyFilterSet)) {}
+    BSTScatterTableKernel() : uiSize(0), uiFree(0), uiGood(0), pSentinel(&BSTScatterTableKernel_deadbeef_MagicEffectApplyFilterSet) {}
 
     template <class Functor>
     bool SetAt(entry_type* apEntries, uint32_t auiHash, const typename Traits::key_type& arKey,
@@ -4583,7 +4583,7 @@ public:
 
     iterator RemoveFast(iterator aIter)
     {
-        uint32_t uiIndex = (uint32_t)(aIter.pItem - (T*)this->data);
+        uint32_t uiIndex = (uint32_t)(aIter.pItem - this->data);
         uint32_t uiMove = size - uiIndex - 1;
         uiMove = uiMove < 1 ? uiMove : 1;
         MoveItems(this->data, uiIndex, size - uiMove, uiMove, sizeof(T));
@@ -4593,7 +4593,7 @@ public:
 
     iterator RemoveAt(iterator aIter)
     {
-        uint32_t uiIndex = (uint32_t)(aIter.pItem - (T*)this->data);
+        uint32_t uiIndex = (uint32_t)(aIter.pItem - this->data);
         if (size == 1)
         {
             if (this->data)
@@ -4664,7 +4664,7 @@ public:
 
     iterator RemoveFast(iterator aIter)
     {
-        uint32_t uiIndex = (uint32_t)(aIter.pItem - (T*)this->data);
+        uint32_t uiIndex = (uint32_t)(aIter.pItem - this->data);
         uint32_t uiMove = size - uiIndex - 1;
         uiMove = uiMove < 1 ? uiMove : 1;
         MoveItems(this->data, uiIndex, size - uiMove, uiMove, sizeof(T));
@@ -4674,7 +4674,7 @@ public:
 
     iterator RemoveAt(iterator aIter)
     {
-        uint32_t uiIndex = (uint32_t)(aIter.pItem - (T*)this->data);
+        uint32_t uiIndex = (uint32_t)(aIter.pItem - this->data);
         if (size == 1)
         {
             if (this->data)
@@ -4825,13 +4825,13 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -4977,13 +4977,13 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -5115,13 +5115,13 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -5263,7 +5263,7 @@ public:
 
     iterator RemoveFast(iterator aIt)
     {
-        uint32_t uiIndex = static_cast<uint32_t>(aIt.pCur - static_cast<T*>(QBuffer()));
+        uint32_t uiIndex = static_cast<uint32_t>(aIt.pCur - QBuffer());
         uint32_t uiMove = 1;
         uint32_t uiTail = size - uiIndex - 1;
         if (uiTail < uiMove)
@@ -5277,7 +5277,7 @@ public:
 
     iterator Remove(iterator aIt)
     {
-        uint32_t uiIndex = static_cast<uint32_t>(aIt.pCur - static_cast<T*>(QBuffer()));
+        uint32_t uiIndex = static_cast<uint32_t>(aIt.pCur - QBuffer());
         if (size == 1)
         {
             if (QBuffer())
@@ -5857,7 +5857,7 @@ public:
 private:
   static T *Acquire(T *apObject) {
     if (apObject)
-      _InterlockedIncrement(reinterpret_cast<long *>(&apObject->uiRefCount));
+      _InterlockedIncrement(&apObject->uiRefCount);
     return apObject;
   }
   static __forceinline void Release(T *apObject) {
@@ -6137,7 +6137,7 @@ public:
 private:
   static T *Acquire(T *apObject) {
     if (apObject)
-      _InterlockedIncrement(reinterpret_cast<long *>(&apObject->uiRefCount));
+      _InterlockedIncrement(&apObject->uiRefCount);
     return apObject;
   }
   static __forceinline void Release(T *apObject) {
@@ -6547,7 +6547,7 @@ public:
 private:
   static T *Acquire(T *apObject) {
     if (apObject)
-      _InterlockedIncrement(reinterpret_cast<long *>(&apObject->uiRefCount));
+      _InterlockedIncrement(&apObject->uiRefCount);
     return apObject;
   }
   static __forceinline void Release(T *apObject) {
@@ -8141,10 +8141,10 @@ public:
         if (pPtr != apPtr) {
             T* pOld = pPtr;
             if (apPtr)
-                _InterlockedIncrement(reinterpret_cast<long*>(&apPtr->uiRefCount));
+                _InterlockedIncrement(&apPtr->uiRefCount);
             pPtr = apPtr;
             if (pOld) {
-                if (_InterlockedDecrement(reinterpret_cast<long*>(&pOld->uiRefCount)) == 0)
+                if (_InterlockedDecrement(&pOld->uiRefCount) == 0)
                     delete pOld;
             }
         }
@@ -8209,7 +8209,7 @@ public:
     };
     typedef typename Traits::entry_type entry_type;
 
-    BSTScatterTableKernel() : uiSize(0), uiFree(0), uiGood(0), pSentinel(reinterpret_cast<const entry_type*>(&BSTScatterTableKernel_deadbeef_HitFilterSet)) {}
+    BSTScatterTableKernel() : uiSize(0), uiFree(0), uiGood(0), pSentinel(&BSTScatterTableKernel_deadbeef_HitFilterSet) {}
 
     template <class Functor>
     bool SetAt(entry_type* apEntries, uint32_t auiHash, const typename Traits::key_type& arKey,
@@ -8544,10 +8544,10 @@ public:
         if (pPtr != apPtr) {
             T* pOld = pPtr;
             if (apPtr)
-                _InterlockedIncrement(reinterpret_cast<long*>(&apPtr->uiRefCount));
+                _InterlockedIncrement(&apPtr->uiRefCount);
             pPtr = apPtr;
             if (pOld) {
-                if (_InterlockedDecrement(reinterpret_cast<long*>(&pOld->uiRefCount)) == 0)
+                if (_InterlockedDecrement(&pOld->uiRefCount) == 0)
                     delete pOld;
             }
         }
@@ -8612,7 +8612,7 @@ public:
     };
     typedef typename Traits::entry_type entry_type;
 
-    BSTScatterTableKernel() : uiSize(0), uiFree(0), uiGood(0), pSentinel(reinterpret_cast<const entry_type*>(&BSTScatterTableKernel_deadbeef_MagicEffectApplyFilterSet)) {}
+    BSTScatterTableKernel() : uiSize(0), uiFree(0), uiGood(0), pSentinel(&BSTScatterTableKernel_deadbeef_MagicEffectApplyFilterSet) {}
 
     template <class Functor>
     bool SetAt(entry_type* apEntries, uint32_t auiHash, const typename Traits::key_type& arKey,

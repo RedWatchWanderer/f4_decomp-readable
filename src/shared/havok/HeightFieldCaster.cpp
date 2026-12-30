@@ -2587,7 +2587,7 @@ struct NiPtr {
             }
             ptr = p;
             if (old) {
-                BSHandleRefObj* refObj = static_cast<BSHandleRefObj*>(old);
+                BSHandleRefObj* refObj = old;
                 if (((_InterlockedExchangeAdd(&refObj->refCount, -1) - 1) & 0x3FF) == 0) {
                     refObj->DeleteThis();
                 }
@@ -6403,7 +6403,7 @@ struct hknpShapeInstance
 
 hknpShape::ScaleMode hknpShapeInstance::getScaleMode() const
 {
-	unsigned int uiFlags = *(unsigned int*)((char*)this + 0xc);
+	unsigned int uiFlags = *(unsigned int*)(this + 0xc);
 	return (hknpShape::ScaleMode)((~(uiFlags >> 5)) & 1);
 }
 }   // namespace ns_hknpShapeInstance_getScaleMode

@@ -125,13 +125,13 @@ Object* bnet_UserProvider_ctor_InternalUser(Object* apThis, unsigned __int64 aui
 	Result0* r0 = std_enable_shared_from_this_bnet_InternalUser_shared_from_this(auiArg1, &kLocalm18);
 	apThis->u0 = 0;
 	apThis->p8 = 0;
-	Type4_8* v0 = (Type4_8*)r0->p8;
+	Type4_8* v0 = r0->p8;
 	unsigned __int64 v1 = r0->u0;
 	if (v0)
 	{
 	_InterlockedIncrement(&v0->uc);
 	}
-	Type2_8* v2 = (Type2_8*)apThis->p8;
+	Type2_8* v2 = apThis->p8;
 	if (v2)
 	{
 	if (!_InterlockedDecrement(&v2->uc))
@@ -140,7 +140,7 @@ Object* bnet_UserProvider_ctor_InternalUser(Object* apThis, unsigned __int64 aui
 	}
 	}
 	apThis->p8 = (Type2_8*)v0;
-	Type5_8* v3 = (Type5_8*)kLocalm18.p8;
+	Type5_8* v3 = kLocalm18.p8;
 	apThis->u0 = v1;
 	if (v3)
 	{

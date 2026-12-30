@@ -112,7 +112,7 @@ void Actor_dtor(uint8_t *self)
     }
     this_00 = *(uint8_t * *)&((fields::Actor *)self)->spBiped_pPtr;
     if (this_00 != (uint8_t *)0x0) {
-        if (_InterlockedDecrement((long *)&*(int *)this_00) == 0) {
+        if (_InterlockedDecrement((long *)&*this_00) == 0) {
             BipedAnim_dtor(this_00);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
@@ -143,6 +143,6 @@ void Actor_dtor(uint8_t *self)
     *(uint8_t ***)(self + 0x128) = (uint8_t **)(&IMovementState_vftable);
     IMovementInterface_dtor(self + 0x128);
     MagicTarget_dtor((uint8_t *)(self + 0x110));
-    TESObjectREFR_dtor((uint8_t *)self);
+    TESObjectREFR_dtor(self);
     return;
 }

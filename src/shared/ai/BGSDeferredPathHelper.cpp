@@ -185,7 +185,7 @@ bool BGSDeferredPathHelper_CheckAndSetDeferredPath(Own* owner, void* target)
             BSPathingSolution_dtor(req);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState((void*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, (void*)(reinterpret_cast<OwnedObject*>(req)), 0);
+            MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, (void*)(req), 0);
         }
 
         ReleaseRef(res.unk08);
@@ -269,7 +269,7 @@ bool BGSDeferredPathHelper_CheckAndReturnDeferredPath(Holder* holder, void* argu
                 BSPathingSolution_dtor(request);
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState((void*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, (void*)(reinterpret_cast<OwnedObject*>(request)), 0);
+                MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, (void*)(request), 0);
             }
         }
 
@@ -899,7 +899,7 @@ void BSTArray_DestructItems_BSActorPathingMessage_cleanup(ArrayStorage* self);
 void BSTArray_DestructItems_BSActorPathingMessage_cleanup(ArrayStorage* self)
 {
     if ((self->capacityAndFlags & 0x80000000u)
-            ? static_cast<void*>(self->inlineData)
+            ? self->inlineData
             : self->heapData) {
         BSTArray_DestructItems_BSActorPathingMessage(self, 0, self->base.size);
         BSTSmallArrayHeapAllocatorCore_Deallocate(self);
@@ -1352,7 +1352,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* GetBuffer() { return (uiCapacityAndLocalFlag & 0x80000000) ? static_cast<void*>(acLocal) : pHeap; }
+    void* GetBuffer() { return (uiCapacityAndLocalFlag & 0x80000000) ? acLocal : pHeap; }
 
     union
     {

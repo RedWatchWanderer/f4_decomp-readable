@@ -267,7 +267,7 @@ public:
     void set(unsigned short usSize, const void* pPtr)
     {
         m_size = usSize;
-        m_offset = (unsigned short)((const char*)pPtr - (const char*)this);
+        m_offset = (unsigned short)(pPtr - this);
     }
 
     T& operator[](int index)

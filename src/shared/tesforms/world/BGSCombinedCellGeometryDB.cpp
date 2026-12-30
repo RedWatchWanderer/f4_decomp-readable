@@ -308,7 +308,7 @@ extern "C" void BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor(Contain
     {
         if (_InterlockedDecrement(&obj->refCount) == 0)
         {
-            void** vtable = (void**)obj->vtable;
+            void** vtable = obj->vtable;
             BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor_Destructor dtor = (BGSCombinedCellGeometryDB_ModelDB_DBTraits_ArgsType_dtor_Destructor)vtable[0];
             dtor(obj, 1);
         }
@@ -5933,7 +5933,7 @@ template<class Traits>class __declspec(align(128)) REntryCache {
 public:
  // bsresource/bsresourceentrycache.h:64 PC_PDB_2019 measured Ctrl type.
  BSTAtomicValue<volatile unsigned int> Ctrl;typename Traits::EntryType** ppTable;unsigned int TableSize,TombstoneCount,Active,MaxActive,Misses;
- REntryCache():Ctrl(0){ppTable=static_cast<typename Traits::EntryType**>(DAP::Allocate(64*sizeof(void*)));TableSize=64;TombstoneCount=0;Active=0;MaxActive=16;Misses=0;std::memset(ppTable,0,64*sizeof(void*));}
+ REntryCache():Ctrl(0){ppTable=(DAP::Allocate(64*sizeof(void*)));TableSize=64;TombstoneCount=0;Active=0;MaxActive=16;Misses=0;std::memset(ppTable,0,64*sizeof(void*));}
 };
 template<class Handle,unsigned int N>struct StreamerTraits;
 template<class T,class Args,class DB,unsigned int N>struct StreamerTraits<RHandleType<Entry<T,Args>,DB>,N> {

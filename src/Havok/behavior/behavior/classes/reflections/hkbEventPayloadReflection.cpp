@@ -972,7 +972,7 @@ void* hkbNamedIntEventPayload_VectorDeletingDestructor(hkbNamedIntEventPayload* 
         {
             value2 = self->m_memSize;
         }
-        hkMemoryRouter* result2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result2->m_heap->blockFree(self, value2);
         value5 = value2;
     }
@@ -1025,7 +1025,7 @@ void* hkbNamedRealEventPayload_scalar_deleting_dtor(Object* apArg1, int apArg2)
         {
             value2 = apArg1->ma;
         }
-        Object2* result2 = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result2->m58->vf2(apArg1, value2);
         value5 = value2;
     }

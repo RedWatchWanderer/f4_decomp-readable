@@ -65,7 +65,7 @@ hkResult* hkMultiMap_resizeTable_uint(hkMultiMapU32* self, hkResult* ret, int ne
 namespace hkAtomic {
 template <typename T>
 inline bool compareAndSwap(T* address, const T& oldValue, const T& newValue) {
-    return _InterlockedCompareExchange(reinterpret_cast<long*>(address), static_cast<long>(newValue),
+    return _InterlockedCompareExchange(address, static_cast<long>(newValue),
                                        static_cast<long>(oldValue)) == static_cast<long>(oldValue);
 }
 }

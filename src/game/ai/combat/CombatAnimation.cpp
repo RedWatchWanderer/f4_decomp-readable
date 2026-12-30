@@ -1105,7 +1105,7 @@ public:
     };
 
     __forceinline CombatAnimation(Actor* apActor, TESObjectREFR* apTarget, ANIM aeAnim, ActionInput::Data aActionData) :
-        ActionData(ActionInput::ACTIONPRIORITY_TRY_NOW, (TESObjectREFR*)apActor, 0, apTarget, aActionData),
+        ActionData(ActionInput::ACTIONPRIORITY_TRY_NOW, apActor, 0, apTarget, aActionData),
         eState(STATE_NONE)
     {
         const int iDefaultObject = pCombatAnimationActionArray[aeAnim];

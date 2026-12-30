@@ -489,7 +489,7 @@ BSMergeInstancedTriShape* BSMergeInstancedTriShape_IsBSMergeInstancedTriShape(BS
 // @f4 0x141cd8400
 bool BSFadeNode_IsMeshLODFading(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x11d) != 0x2u;
+    return *(static_cast<const unsigned char*>(self) + 0x11d) != 0x2u;
 }
 
 // @f4 0x141cd8410

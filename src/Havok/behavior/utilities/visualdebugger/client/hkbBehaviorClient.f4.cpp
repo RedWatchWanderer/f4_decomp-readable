@@ -1587,7 +1587,7 @@ struct hkArrayUtil
     static void constructWithArray(T* t, int n, const T* a)
     {
         for (int i = 0; i < n; ++i)
-            ::new (static_cast<void*>(t + i)) T(a[i]);
+            ::new ((t + i)) T(a[i]);
     }
 };
 

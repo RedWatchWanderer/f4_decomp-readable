@@ -2145,7 +2145,7 @@ namespace Scaleform
             }
 
             if (pimage)
-                return ResourceData(static_cast<ResourceData::DataInterface*>(&inst_GFx_LoadProcess_2), pimage);
+                return ResourceData(&inst_GFx_LoadProcess_2, pimage);
             else
                 return ResourceData();
         }

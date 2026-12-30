@@ -637,7 +637,7 @@ namespace fl_vec {
 class Vector_int : public fl::Object {
 public:
     Vector_int(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = reinterpret_cast<const void* const*>(Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_vftable), t.GetVM().GetMemoryHeap()), t.GetVM()) {}
+        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
 
     void Append(const Vector_int& other) { V.Append(other.V); }
     void PushBack(long v);
@@ -648,7 +648,7 @@ public:
 class Vector_uint : public fl::Object {
 public:
     Vector_uint(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = reinterpret_cast<const void* const*>(Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_vftable), t.GetVM().GetMemoryHeap()), t.GetVM()) {}
+        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
 
     void Append(const Vector_uint& other) { V.Append(other.V); }
     void PushBack(unsigned long v);
@@ -659,7 +659,7 @@ public:
 class Vector_double : public fl::Object {
 public:
     Vector_double(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = reinterpret_cast<const void* const*>(Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_vftable), t.GetVM().GetMemoryHeap()), t.GetVM()) {}
+        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
 
     void Append(const Vector_double& other) { V.Append(other.V); }
     void PushBack(double v);
@@ -670,7 +670,7 @@ public:
 class Vector_String : public fl::Object {
 public:
     Vector_String(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = reinterpret_cast<const void* const*>(Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_vftable), t.GetVM().GetMemoryHeap()), t.GetVM()) {}
+        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
 
     void Append(const Vector_String& other) { V.Append(other.V); }
     void PushBack(ASStringNode* v);
@@ -681,7 +681,7 @@ public:
 class Vector_object : public fl::Object {
 public:
     Vector_object(InstanceTraits::Traits& t)
-        : fl::Object(t), V((vftable = reinterpret_cast<const void* const*>(Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_vftable), t.GetVM().GetMemoryHeap()), t.GetVM()) {}
+        : fl::Object(t), V((vftable = Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_vftable, t.GetVM().GetMemoryHeap()), t.GetVM()) {}
 
     void Append(const Vector_object& other) { V.Append(other.V); }
     void PushBack(const Value& v) { V.PushBack(v); }

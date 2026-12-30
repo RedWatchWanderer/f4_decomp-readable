@@ -446,7 +446,7 @@ BSFaceGenNiNode::~BSFaceGenNiNode() {
 
     DoClearMorphingData kClear;
 
-    BSVisit::TraverseScenegraphGeometries<DoClearMorphingData>((NiAVObject*)this, kClear);
+    BSVisit::TraverseScenegraphGeometries<DoClearMorphingData>(this, kClear);
 
 }
 }   // namespace ns_BSFaceGenNiNode_dtor

@@ -608,7 +608,7 @@ void Item48SmallArray::FillItems(uint32_t index, uint32_t count, Item48 value)
 {
     Item48* item = GetData() + index;
     for (uint32_t i = 0; i < count; ++i) {
-        ::new ((void*)item) Item48(value);
+        ::new (item) Item48(value);
         ++item;
     }
 }

@@ -356,7 +356,7 @@ uint8_t CombatBehaviorIdle_ctor(uint8_t *, float);
 
 inline uint32_t decref_22(int64_t * v1, int64_t * v2)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v2);
+    uint32_t count = _InterlockedDecrement((long *)&*v2);
     if (count == 0) {
         (*(void (**)(int64_t *))(*v1 + 8))(v1);
     }
@@ -2720,7 +2720,7 @@ static inline const void* PointsOrNull(const PathSource* source)
 
 static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 {
-    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)((Reference*)reference), PointsOrNull(self->params->source));
+    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)(reference), PointsOrNull(self->params->source));
     float radius = self->params->radius;
     return distance > radius * radius;
 }
@@ -17996,7 +17996,7 @@ public:
     uint32_t objectOffset;
 
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 };
 
 // class key unknown (no RTTI)

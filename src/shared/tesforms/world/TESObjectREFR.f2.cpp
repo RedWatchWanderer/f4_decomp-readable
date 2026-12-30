@@ -883,7 +883,7 @@ bool TESObjectREFR::UpdateInDialogue(DialogueResponse *apResponse,
       float dist = BSAudioManager_GetListenerDistance(&BSAudioManager_QInstance(), location);
       BSSoundHandle phan;
       BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), phan,
-                    *static_cast<BSISoundDescriptor *>(apResponse->pVoiceSound),
+                    *apResponse->pVoiceSound,
                     dist, 16, 0);
       if (object)
         BSSoundHandle_SetObjectToFollow(&phan, object);

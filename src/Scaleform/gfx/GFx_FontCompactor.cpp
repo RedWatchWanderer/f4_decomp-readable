@@ -128,7 +128,7 @@ template <class T>
 class FixedSizeHash {
 public:
     __forceinline uint64_t operator()(const T& data) const {
-        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        const uint8_t* p = &data;
         uint64_t h = 5381;
         uint64_t n = sizeof(T);
         while (n > 0) {
@@ -4640,7 +4640,7 @@ void Scaleform_ArrayPagedBase_allocatePage_VertexType(PageArray* array, size_t p
         array->pages = newPages;
     }
     category = 261;
-    array->pages[pageIndex] = static_cast<void*>(((ScaleformHeap*)Scaleform_Memory_pGlobalHeap)->Alloc(256, &category));
+    array->pages[pageIndex] = (((ScaleformHeap*)Scaleform_Memory_pGlobalHeap)->Alloc(256, &category));
     ++array->numPages;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_allocatePage_VertexType

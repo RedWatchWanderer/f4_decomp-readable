@@ -6941,7 +6941,7 @@ void hkbInternal_hks_StringTable_real_intern_inplace(void*,void*,void*,void*,voi
 void hkbInternal_hks_StringTable_const_intern_inplace(void* self, void* s, Arg* new_str, void* length)
 {
     uint32_t value = new_str->unk10;
-    hkbInternal_hks_StringTable_real_intern_inplace(self, s, (void*)new_str, (void*)&new_str->unk14, length, value);
+    hkbInternal_hks_StringTable_real_intern_inplace(self, s, new_str, (void*)&new_str->unk14, length, value);
 }
 }   // namespace ns_hkbInternal_hks_StringTable_const_intern_inplace
 
@@ -17153,7 +17153,7 @@ extern "C" int hkbInternal_hks_StructUtil_throwTypeError_hkbScriptInternal(__int
 
 __forceinline void Help_1(__int64 slot, __int64& proto1, __int64 state)
 {
-    uint32_t arg = *(uint16_t*)((char*)slot + 8);
+    uint32_t arg = *(uint16_t*)(slot + 8);
     proto1 = hkbInternal_hks_StructUtil_findProto_uint(state, arg);
 }
 

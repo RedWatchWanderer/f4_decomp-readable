@@ -3057,13 +3057,13 @@ void BSResource_EntryBucketQueue_Process_lambda_102c47dd(SlotRing* ring, Owner* 
     uint32_t index;
     do {
         index = ring->cursor;
-    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->cursor), (index + 1) & 0x7f, index) != static_cast<long>(index));
+    } while (_InterlockedCompareExchange(&ring->cursor, (index + 1) & 0x7f, index) != static_cast<long>(index));
 
     QueueSlot* slot = &ring->slots[index];
     QueueNode* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&slot->lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -3077,7 +3077,7 @@ void BSResource_EntryBucketQueue_Process_lambda_102c47dd(SlotRing* ring, Owner* 
             slot->tail = &slot->head;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->lock), 0);
+        _InterlockedExchange(&slot->lock, 0);
         if (!found) {
             return;
         }
@@ -4704,7 +4704,7 @@ unsigned int BGSBtoDB_EnableBlockVisibilityFunctor_operator_call(void* apArg1, v
             {
                 Object5* sub = (Object5*)(((void**)cur2->m8->m128)[cur]);
                 Object6* result = sub->vf4(cur2, cur2->m8);
-                value9 = (Object9*)result->m128->m0->vf13();
+                value9 = result->m128->m0->vf13();
             }
             else
             {
@@ -5834,7 +5834,7 @@ int BSResource_EntryDBBase_DemandEntry_BGSBtoDB(void* first, const char* name, C
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&owned->refCount), desired, seen));
+            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->refCount, desired, seen));
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;

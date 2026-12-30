@@ -1325,15 +1325,15 @@ void BSTArrayHeapAllocator_ctor(void*);
 
 void* BSTSingletonSDMOpStaticBuffer_Explosion_Manager_Create(void)
 {
-    uint8_t* buffer = (uint8_t*)BSTSingletonSDMOpStaticBuffer_Explosion_Manager_QBuffer_cBuffer;
+    uint8_t* buffer = BSTSingletonSDMOpStaticBuffer_Explosion_Manager_QBuffer_cBuffer;
     cBuffer_4_Main.parts[0] = 0;
     BSTSingletonSDMBase_pinstanceS_Explosion = buffer;
     cBuffer_8_Main_2 = 0;
     (void)cBuffer_4_Main.whole;
-    BSTArrayHeapAllocator_ctor((void*)cBuffer_16_Main);
-    BSTArrayBase_ctor((void*)cBuffer_32_Main);
-    BSTArrayHeapAllocator_ctor((void*)cBuffer_40_Main);
-    BSTArrayBase_ctor((void*)cBuffer_56_Main);
+    BSTArrayHeapAllocator_ctor(cBuffer_16_Main);
+    BSTArrayBase_ctor(cBuffer_32_Main);
+    BSTArrayHeapAllocator_ctor(cBuffer_40_Main);
+    BSTArrayBase_ctor(cBuffer_56_Main);
     return buffer;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Explosion_Manager_Create
@@ -2091,7 +2091,7 @@ void* ScreenSplatter_GetCamera()
 // @f4 0x140d4d190
 namespace ns_BSPathingRequest_GetCenter {
 struct Obj { char m_pad[1]; };
-Obj* BSPathingRequest_GetCenter(Obj* self) { return (Obj*)((char*)self + 0xa0); }
+Obj* BSPathingRequest_GetCenter(Obj* self) { return (Obj*)(self + 0xa0); }
 }   // namespace ns_BSPathingRequest_GetCenter
 
 // @f4 0x140d4d1a0
@@ -2199,8 +2199,8 @@ namespace ns_MenuCursor_GetShouldForceOSCursor {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t MenuCursor_GetShouldForceOSCursor(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x54));
-    *reinterpret_cast<uint8_t*>((self + 0x54)) = 0x0;
+    uint8_t value1 = *((self + 0x54));
+    *((self + 0x54)) = 0x0;
     return value1;
 }
 }   // namespace ns_MenuCursor_GetShouldForceOSCursor
@@ -4478,7 +4478,7 @@ void BSTSingletonSDM_ActorEquipManager_BSTSingletonSDMOpStaticBuffer_KillSDM()
 
     if (val != 0)
     {
-        BSTEventSource_ActorEquipManagerEvent_Event_dtor((void*)((uint8_t*)val + 8));
+        BSTEventSource_ActorEquipManagerEvent_Event_dtor((void*)(val + 8));
         BSTSingletonSDMBase_pinstanceS_ActorEquipManager = 0;
     }
 }
@@ -5228,7 +5228,7 @@ void BSTSingletonSDM_KillSDM_LooksMenuEventHelper()
 
     if (val != 0)
     {
-        BSTEventSource_LooksMenuEvent_dtor((void*)((uint8_t*)val + 8));
+        BSTEventSource_LooksMenuEvent_dtor((void*)(val + 8));
         BSTSingletonSDMBase_pinstanceS_LooksMenuEventHelper = 0;
     }
 }
@@ -5838,7 +5838,7 @@ void BSTSingletonSDMBase_KillSDM_ActorEquipManager()
 
     if (val != 0)
     {
-        BSTEventSource_ActorEquipManagerEvent_Event_dtor((void*)((uint8_t*)val + 8));
+        BSTEventSource_ActorEquipManagerEvent_Event_dtor((void*)(val + 8));
         BSTSingletonSDMBase_pinstanceS_ActorEquipManager = 0;
     }
 }
@@ -8400,7 +8400,7 @@ typedef BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> BSAutoWriteLock;
 // A plain lock word spun on through a bool try (BSTCommonMessageQueue<T>'s lock at +8). The named bool is what
 // keeps the game's `sete cl; test cl,cl`: `return CAS(...) == 0;` folds into a jne and moves the base register.
 inline bool TryLockWord(uint32_t& word) {
-    bool got = _InterlockedCompareExchange(reinterpret_cast<long*>(&word), 1, 0) == 0;
+    bool got = _InterlockedCompareExchange(&word, 1, 0) == 0;
     return got;
 }
 inline void LockWord(uint32_t& word) {
@@ -8410,7 +8410,7 @@ inline void LockWord(uint32_t& word) {
 }
 inline void UnlockWord(uint32_t& word) {
     _mm_mfence();
-    _InterlockedCompareExchange(reinterpret_cast<long*>(&word), 0, 1);
+    _InterlockedCompareExchange(&word, 0, 1);
 }
 
 #endif

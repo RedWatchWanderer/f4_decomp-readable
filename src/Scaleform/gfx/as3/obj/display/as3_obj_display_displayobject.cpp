@@ -781,7 +781,7 @@ void ThunkFunc0<Instances::fl_display::DisplayObject, 6, bool>::Func(const Thunk
     UnboxArgV0<bool> callArgs;
 
     callArgs.Vm = &vm;
-    char* instance = (char*)obj.value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_6_at_8;
+    char* instance = obj.value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_6_at_8;
     callArgs.Result = &result;
     callArgs.r = false;
     Scaleform_GFx_AS3_ThunkFunc0_Method_DisplayObject_6(instance, &callArgs.r);
@@ -11340,7 +11340,7 @@ public:
 	template <class T>
 	void Pick(Pickable<T> v)
 	{
-		Pick(static_cast<Object*>(v.m_ptr));
+		Pick(v.m_ptr);
 	}
 
 	void Pick(Object* p);
@@ -15976,7 +15976,7 @@ struct UnboxArgV2 {
     void* v1;
     ASString v2;
 
-    UnboxArgV2() : v2(static_cast<ASStringNode*>(0)) {}
+    UnboxArgV2() : v2(0) {}
 };
 
 // src: PC_PDB_2019 0x142244610

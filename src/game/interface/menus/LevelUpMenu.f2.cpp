@@ -98,7 +98,7 @@ zoomKey:
                 goto heldBranch;
             firstZoomDirection = UserEvents_QZoomOut();
             step = (userEvent(apEvent)->pData == firstZoomDirection->pData) ? real_bf800000 : real_3f800000;
-            LevelUpMenu_ZoomGrid((char*)this - 16, step);
+            LevelUpMenu_ZoomGrid(this - 16, step);
             source = userEvent(apEvent);
             goto assignSource;
         }
@@ -109,7 +109,7 @@ heldBranch:
                  strCurrZoomDirection.pData == BSFixedString_QEmptyString()->pData)) {
                 secondZoomDirection = UserEvents_QZoomOut();
                 step = (userEvent(apEvent)->pData == secondZoomDirection->pData) ? real_bf800000 : real_3f800000;
-                LevelUpMenu_ZoomGrid((char*)this - 16, step);
+                LevelUpMenu_ZoomGrid(this - 16, step);
                 goto setHandled;
             }
             if (apEvent->fValue != 0.0f)
@@ -120,7 +120,7 @@ heldBranch:
         !(strCurrZoomDirection.pData == userEvent(apEvent)->pData ||
           strCurrZoomDirection.pData == BSFixedString_QEmptyString()->pData))
         goto setHandled;
-    LevelUpMenu_ZoomGrid((char*)this - 16, 0.0);
+    LevelUpMenu_ZoomGrid(this - 16, 0.0);
     BSFixedString_operator_assign(&strCurrZoomDirection, BSFixedString_QEmptyString());
     goto setHandled;
 assignSource:

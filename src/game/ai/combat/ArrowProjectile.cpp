@@ -189,10 +189,10 @@ ArrowProjectile::ArrowProjectile(const ProjectileLaunchData& arLaunchData)
             TESBoundObject* obj = Projectile_HandleAmmoRefLaunch(this, arLaunchData);
             pPoison = (obj && obj->formType == 0x30) ? (AlchemyItem*)obj : nullptr;
         } else {
-            pPoison = (AlchemyItem*)arLaunchData.pPoison;
+            pPoison = arLaunchData.pPoison;
         }
     } else {
-        pPoison = (AlchemyItem*)arLaunchData.pPoison;
+        pPoison = arLaunchData.pPoison;
     }
 
     if (pPoison && TESForm_IsCreated(pPoison)) {

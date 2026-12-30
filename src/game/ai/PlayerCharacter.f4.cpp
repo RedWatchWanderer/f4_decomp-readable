@@ -1699,7 +1699,7 @@ public:
             const unsigned int uiEntryIndex = aHandle.iBits & 0x1fffff;
             const unsigned int uiEntryAge = aHandle.iBits & 0x3e00000;
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
-            spSmartPointerOut = static_cast<TObject*>(rentry.spPointer.getPtr());
+            spSmartPointerOut = rentry.spPointer.getPtr();
             if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
                 spSmartPointerOut = 0;
         }
@@ -1751,7 +1751,7 @@ namespace BSCRC32
     unsigned int CRC(const TCRCData& aData, unsigned int aInitialValue, BSIntToType<8>)
     {
         unsigned int uiCRC;
-        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned __int64*>(&aData), aInitialValue);
+        GenerateCRC(uiCRC, *&aData, aInitialValue);
         return uiCRC;
     }
     template <class TCRCData>
@@ -3867,7 +3867,7 @@ struct SmallAllocator16 {
     void *heap;
     unsigned char buffer[16];
   };
-  void *GetData() { return local ? static_cast<void *>(buffer) : heap; }
+  void *GetData() { return local ? buffer : heap; }
 };
 
 class SmallUIntArray : public SmallAllocator16, public BSTArrayBase {
@@ -6821,7 +6821,7 @@ public:
     bool IsEqualValue(const T& arValue) const;
     void SetValue(const T& arValue);
     bool SetValueIfDifferent(const T& arValue);
-    T& QValue() { return *static_cast<T*>(QBuffer()); }
+    T& QValue() { return *QBuffer(); }
     const T& QValue() const { return *static_cast<const T*>(QBuffer()); }
     bool QHasValue() const { return hasValue; }
 
@@ -7875,7 +7875,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -8819,7 +8819,7 @@ public:
             const unsigned int uiAge = uiBits & 0x3e00000;
             const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             arSmartPointer = static_cast<T*>(rEntry.pObject);
-            if (!rEntry.IsInUse() || rEntry.QAge() != uiAge || (static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount >> 11) != uiIndex)
+            if (!rEntry.IsInUse() || rEntry.QAge() != uiAge || (arSmartPointer.m_pObject->m_uiRefCount >> 11) != uiIndex)
             {
                 arHandle.iBits = 0;
                 arSmartPointer = 0;
@@ -10781,7 +10781,7 @@ struct SmallAllocator16 {
         void* heap;
         unsigned char buffer[16];
     };
-    void* GetData() throw() { return local ? static_cast<void*>(buffer) : heap; }
+    void* GetData() throw() { return local ? buffer : heap; }
 };
 
 class SmallUIntArray : public SmallAllocator16, public BSTArrayBase {
@@ -12535,7 +12535,7 @@ template <uint32_t N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* GetData() { return (capacity & 0x80000000) ? (void*)local : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
     uint32_t GetCapacity() const { return capacity & ~0x80000000; }
 
     uint32_t capacity;
@@ -12704,7 +12704,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -13006,11 +13006,11 @@ public:
     }
 
     iterator begin() {
-        return iterator(this->size == 0 ? static_cast<T*>(0) : Data());
+        return iterator(this->size == 0 ? 0 : Data());
     }
 
     iterator end() {
-        return iterator(this->size == 0 ? static_cast<T*>(0) : Data() + this->size);
+        return iterator(this->size == 0 ? 0 : Data() + this->size);
     }
 
     iterator EraseFast(iterator aPos) {

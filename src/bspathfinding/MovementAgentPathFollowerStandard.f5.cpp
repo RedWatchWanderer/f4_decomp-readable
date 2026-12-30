@@ -139,17 +139,17 @@ template <class T, class Allocator> class BSTArray : public Allocator, public BS
   public:
     unsigned int QSize() const { return size; }
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 };
 
 // src: PC_PDB_2019 BSTSmallArrayHeapAllocatorCore
 class BSTSmallArrayHeapAllocatorCore
 {
   public:
-    void* QBuffer() { return uiUsingInternalBuffer ? static_cast<void*>(Buffer.InternalA) : Buffer.pExternal; }
+    void* QBuffer() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
     const void* QBuffer() const
     {
-        return uiUsingInternalBuffer ? static_cast<const void*>(Buffer.InternalA) : Buffer.pExternal;
+        return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal;
     }
 
     unsigned int uiAllocSize : 31;
@@ -1215,7 +1215,7 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
         GetState().GetMaxSpeeds(idleSelectionData.Speeds);
 
         const IMovementParameters *pParams =
-            spRequest->spDefaultParameters ? static_cast<const IMovementParameters *>(spRequest->spDefaultParameters)
+            spRequest->spDefaultParameters ? spRequest->spDefaultParameters
                                            : GetState().GetDefaultParameters();
         float fCurrentSpeed = MovementUtils::DenormalizeSpeed(pParams->GetSpeed(), idleSelectionData.Speeds,
                                                               GetState().IsSprinting());
@@ -1223,7 +1223,7 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
         float fSpeedAtGoal = MovementUtils::DenormalizeSpeed(spRequest.pPtr->Goal.fNormalizedSpeedAtGoal,
                                                              idleSelectionData.Speeds, GetState().IsSprinting());
         const IMovementParameters *pAccelParams =
-            spRequest->spDefaultParameters ? static_cast<const IMovementParameters *>(spRequest->spDefaultParameters)
+            spRequest->spDefaultParameters ? spRequest->spDefaultParameters
                                            : GetState().GetDefaultParameters();
         float fDeceleration =
             MovementUtils::DenormalizeAcceleration(pAccelParams->GetAcceleration(), idleSelectionData.Speeds);

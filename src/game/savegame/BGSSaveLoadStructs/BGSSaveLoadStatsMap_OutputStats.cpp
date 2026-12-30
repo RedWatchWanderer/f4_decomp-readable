@@ -286,7 +286,7 @@ public:
     ~BSTArray() { Clear(true); }
 
     TElement& operator[](unsigned int auiIndex) { return static_cast<TElement*>(this->QBuffer())[auiIndex]; }
-    const TElement& operator[](unsigned int auiIndex) const { return static_cast<const TElement*>(this->QBuffer())[auiIndex]; }
+    const TElement& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
     const TElement& GetAt(unsigned int auiIndex) const { return static_cast<const TElement*>(this->QBuffer())[auiIndex]; }
 
     void Swap(unsigned int auiIndex1, unsigned int auiIndex2)

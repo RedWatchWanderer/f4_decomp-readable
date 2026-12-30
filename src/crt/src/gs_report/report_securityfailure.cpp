@@ -53,7 +53,7 @@ void __cdecl __report_securityfailure(unsigned long FailureCode)
     GS_ContextRecord.Rip = (unsigned __int64)_ReturnAddress();
     GS_ContextRecord.Rsp = (unsigned __int64)_AddressOfReturnAddress() + 8;
 
-    GS_ExceptionRecord.ExceptionAddress = (void*)GS_ContextRecord.Rip;
+    GS_ExceptionRecord.ExceptionAddress = GS_ContextRecord.Rip;
     GS_ExceptionRecord.ExceptionCode = 0xC0000409;   // STATUS_STACK_BUFFER_OVERRUN
     GS_ExceptionRecord.ExceptionFlags = 1;           // EXCEPTION_NONCONTINUABLE
     GS_ExceptionRecord.NumberParameters = 1;

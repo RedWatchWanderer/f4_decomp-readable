@@ -86,7 +86,7 @@ public:
     BSPointerHandleSmartPointer(const ObjectRefHandle& aHandle) { Manager::GetSmartPointer(aHandle, *this); }
     BSPointerHandleSmartPointer(ObjectRefHandle& aHandle) { Manager::GetSmartPointer(aHandle, *this); }
     // Q14: Our Get/IsValid helpers align the inline layer count for the tail-loop base/index tie (L0475).
-    TESObjectREFR* Get() const { return static_cast<TESObjectREFR*>(*this); }
+    TESObjectREFR* Get() const { return (*this); }
     bool IsValid() const { return Get() != 0; }
 };
 typedef BSPointerHandleSmartPointer<RefManager> RefHandleSmartPointer;

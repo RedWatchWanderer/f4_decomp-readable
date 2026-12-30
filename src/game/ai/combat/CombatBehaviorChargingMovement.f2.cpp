@@ -995,7 +995,7 @@ float CombatPathingSearchPolicyWithdraw::CalculateCost(CombatNavmeshSearchNode c
     float v3;
     struct { float f0; float f1; float f2; } m_s38;
 
-    v1 = ((CombatPathingSearchPolicyStandard *)((uint8_t *)self))->CalculateCost(*(CombatNavmeshSearchNode const *)(a1), *(CombatNavmeshSearchNode const *)(a2), *(BSFastNavmeshEdgeHandle const *)(a3), afDistance);
+    v1 = ((CombatPathingSearchPolicyStandard *)(self))->CalculateCost(*(CombatNavmeshSearchNode const *)(a1), *(CombatNavmeshSearchNode const *)(a2), *(BSFastNavmeshEdgeHandle const *)(a3), afDistance);
     v3 = DEG_TO_RAD_CombatBehaviorChargingMovement * fCombatChargingWithdrawTurnTolerance_uValue_str;
     m_s38.f0 = *(float *)(a2 + 0x10) - *(float *)(a1 + 0x10);
     m_s38.f1 = *(float *)(a2 + 0x14) - *(float *)(a1 + 0x14);
@@ -5269,9 +5269,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t Add(const T& item);
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
+    const T& operator[](uint32_t i) const { return data[i]; }
     T& Back() { return static_cast<T*>(data)[size - 1]; }
-    const T& Back() const { return static_cast<const T*>(data)[size - 1]; }
+    const T& Back() const { return data[size - 1]; }
     void Clear()
     {
         if (data) {
@@ -5531,9 +5531,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t Add(const T& item);
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
+    const T& operator[](uint32_t i) const { return data[i]; }
     T& Back() { return static_cast<T*>(data)[size - 1]; }
-    const T& Back() const { return static_cast<const T*>(data)[size - 1]; }
+    const T& Back() const { return data[size - 1]; }
     void Clear()
     {
         if (data) {

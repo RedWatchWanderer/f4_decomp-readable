@@ -349,7 +349,7 @@ bool HUDTargetHealthModel_lambda_e1ca7b0c_operator_call(Object* apArg1)
         if (apArg1->m8->m1 == 0)
         {
             value = apArg1->m8;
-            result = (Object4*)BSTCachedCalculation_lambda_b43d9181_operator_call(apArg1->m8->m8);
+            result = BSTCachedCalculation_lambda_b43d9181_operator_call(apArg1->m8->m8);
             value->m0 = result->m8;
             if (value->m1 == 0)
             {
@@ -365,11 +365,11 @@ bool HUDTargetHealthModel_lambda_e1ca7b0c_operator_call(Object* apArg1)
             if (apArg1->m10->m1 == 0)
             {
                 value5 = apArg1->m10;
-                result2 = (Object4*)BSTCachedCalculation_lambda_b43d9181_operator_call(apArg1->m10->m8);
+                result2 = BSTCachedCalculation_lambda_b43d9181_operator_call(apArg1->m10->m8);
                 unsigned char value9;
                 if (result2->m4 != 0)
                 {
-                    result3 = (Object4*)BSTCachedCalculation_lambda_b43d9181_operator_call(value5->m8);
+                    result3 = BSTCachedCalculation_lambda_b43d9181_operator_call(value5->m8);
                     if (result3->m0 == BSUntypedPointerHandle_21_5_hNull)
                     {
                         goto L_71;
@@ -486,7 +486,7 @@ bool HUDTargetHealthModel_lambda_165293f3_operator_call(Object* apArg1)
         {
             sub = (Object5*)&apArg1->m8->m8->m80;
             unsigned char value2;
-            if (sub->m10 != 0 && (void*)appTimer_uiLastTime >= (void*)sub->m8)
+            if (sub->m10 != 0 && appTimer_uiLastTime >= sub->m8)
             {
                 value2 = 1;
             }
@@ -774,7 +774,7 @@ struct HUDTargetHealthModel_lambda_26f1cecd_operator_call_Struct {
 extern "C" bool HUDTargetHealthModel_lambda_26f1cecd_operator_call(HUDTargetHealthModel_lambda_26f1cecd_operator_call_Struct* self)
 {
     void* a = BSTCachedCalculation_lambda_ab606b13_operator_call(self->unk00);
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(a) + 4) != 0) {
+    if (*(reinterpret_cast<uint8_t*>(a) + 4) != 0) {
         void* b = BSTCachedCalculation_lambda_b6076428_operator_call(self->unk08);
         if (*reinterpret_cast<void**>(b) != nullptr) {
             return true;
@@ -797,7 +797,7 @@ struct HUDTargetHealthModel_lambda_26f1cecd_operator_call_Struct {
 extern "C" bool HUDTargetHealthModel_lambda_3d5bff63_operator_call(HUDTargetHealthModel_lambda_26f1cecd_operator_call_Struct* self)
 {
     void* a = BSTCachedCalculation_lambda_b43d9181_operator_call(self->unk00);
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(a) + 4) != 0) {
+    if (*(reinterpret_cast<uint8_t*>(a) + 4) != 0) {
         void* b = BSTCachedCalculation_lambda_773cb59d_operator_call(self->unk08);
         if (*reinterpret_cast<void**>(b) != nullptr) {
             return true;
@@ -2765,7 +2765,7 @@ class BSTOptional
 public:
     bool QHasValue() const { return hasValue; }
     T& QValue() { return *reinterpret_cast<T*>(&AlignedBuffer); }
-    const T& QValue() const { return *reinterpret_cast<const T*>(&AlignedBuffer); }
+    const T& QValue() const { return *&AlignedBuffer; }
 
     void SetValue(const T& arValue)
     {
@@ -4711,7 +4711,7 @@ extern "C" Cls* BSTCachedCalculation_lambda_399cb6fa_operator_call(Cls* self)
     if (self->flag1 == 0) {
         void* p = BSTCachedCalculation_lambda_b43d9181_operator_call(self->ptr08);
         uint8_t result;
-        if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(p) + 4) != 0
+        if (*(reinterpret_cast<uint8_t*>(p) + 4) != 0
             && *reinterpret_cast<uint32_t*>(BSTCachedCalculation_lambda_b43d9181_operator_call(self->ptr08)) != BSUntypedPointerHandle_21_5_hNull) {
             result = 1;
         } else {
@@ -5683,7 +5683,7 @@ Object* BSTCachedCalculation_lambda_773cb59d_operator_call(Object* apArg1)
         if (apArg1->m10->m4 == 0)
         {
             value = apArg1->m10;
-            result = (Object3*)BSTCachedCalculation_lambda_b43d9181_operator_call(apArg1->m10->m8);
+            result = BSTCachedCalculation_lambda_b43d9181_operator_call(apArg1->m10->m8);
             if (value->m4 != 0)
             {
                 value->m0 = result->m0;
@@ -6026,7 +6026,7 @@ Object* BSTCachedCalculation_lambda_b6076428_operator_call(Object* apArg1)
         if (apArg1->m10->m4 == 0)
         {
             value = apArg1->m10;
-            result = (Object3*)BSTCachedCalculation_lambda_ab606b13_operator_call(apArg1->m10->m8);
+            result = BSTCachedCalculation_lambda_ab606b13_operator_call(apArg1->m10->m8);
             if (value->m4 != 0)
             {
                 value->m0 = result->m0;
@@ -6212,7 +6212,7 @@ Object* BSTCachedCalculation_lambda_ba986178_operator_call(Object* apArg1)
         if (apArg1->m10->m4 == 0)
         {
             value = apArg1->m10;
-            result = (Object3*)BSTCachedCalculation_lambda_c5b5acc7_operator_call(apArg1->m10->m8);
+            result = BSTCachedCalculation_lambda_c5b5acc7_operator_call(apArg1->m10->m8);
             if (value->m4 != 0)
             {
                 value->m0 = result->m0;

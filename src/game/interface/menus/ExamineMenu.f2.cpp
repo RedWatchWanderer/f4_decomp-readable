@@ -38,7 +38,7 @@ public:
 // src: PC_PDB_2019 0x140b1a6f0
 void ExamineMenu::RewardExperienceForBuildingConstructibleObject(const BGSConstructibleObject* apObject, float afBase, float afMult, float afMax)
 {
-    unsigned int value = (unsigned int)TESValueForm::GetFormValue((const TESForm*)apObject, 0);
+    unsigned int value = (unsigned int)TESValueForm::GetFormValue(apObject, 0);
     if (value)
     {
         float xp = floorf((float)value * afMult + afBase);

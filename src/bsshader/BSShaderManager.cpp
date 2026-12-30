@@ -1346,7 +1346,7 @@ extern const NiColor NiColor_WHITE;
 BSShaderManager::BSShaderManager() {
     BSShaderManager_pTimerFunction=0;
     BSShaderManager_bInitialized=false;
-    for(int i=0;i<13;++i)BSShaderManager_pspShader[i]=static_cast<NiTexture*>(0);
+    for(int i=0;i<13;++i)BSShaderManager_pspShader[i]=0;
     BSShaderManager_St_cSceneGraph=false;
     BSShaderManager_bImageSpaceEffects=true;
     BSShaderManager_iSelfIllumCount=0;

@@ -240,8 +240,8 @@ extern "C" void BGSProcedureFind_InitActorAnimPose(Cls* self, void* arg)
     void (*fn48)(Cls*, void*) = reinterpret_cast<void (*)(Cls*, void*)>(vtbl[9]);
     fn48(self, arg);
     void** argVtbl = *reinterpret_cast<void***>(arg);
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(argVtbl) + 0x30) == 0) {
-        *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rsi) + 0x14) = 1;
+    if (*(reinterpret_cast<uint8_t*>(argVtbl) + 0x30) == 0) {
+        *(reinterpret_cast<uint8_t*>(rsi) + 0x14) = 1;
         void** vtbl2 = *reinterpret_cast<void***>(self);
         void (*fn60)(Cls*, void*) = reinterpret_cast<void (*)(Cls*, void*)>(vtbl2[12]);
         fn60(self, arg);

@@ -906,7 +906,7 @@ namespace BSCRC32
     unsigned int CRC(const T& aData, unsigned int aInitialValue, BSIntToType<4>)
     {
         unsigned int uiCRC;
-        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned int*>(&aData), aInitialValue);
+        GenerateCRC(uiCRC, *&aData, aInitialValue);
         return uiCRC;
     }
 

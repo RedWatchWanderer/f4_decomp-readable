@@ -613,7 +613,7 @@ template <class T, class BlockAllocator>
 class BSTArray : protected BlockAllocator, public BSTArrayBase
 {
 public:
-    T& operator[](unsigned int aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }
+    T& operator[](unsigned int aiIndex) { return this->QBuffer()[aiIndex]; }
     const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
 };
 
@@ -1404,7 +1404,7 @@ public:
     }
 
     T& operator[](unsigned int aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }
-    const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
+    const T& operator[](unsigned int aiIndex) const { return this->QBuffer()[aiIndex]; }
 
     // Q14: stand-in for the array's add of a pair: grow by one, then build the pair in place from by-value halves
     template <class First, class Second>
@@ -1412,7 +1412,7 @@ public:
     {
         unsigned int uiIndex;
         {
-            BSTArrayAllocatorFunctor<Allocator> functor(static_cast<Allocator*>(this));
+            BSTArrayAllocatorFunctor<Allocator> functor(this);
             uiIndex = AddUninitialized(functor, this->QAllocSize(), sizeof(T));
         }
         if (uiIndex != static_cast<unsigned int>(-1)) {

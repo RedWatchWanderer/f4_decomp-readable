@@ -1226,7 +1226,7 @@ extern "C" void* GetTurretWeapon(void* self, void* obj)
 {
     void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0xE0);
     void* target = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(inner) + 0x180);
-    if (target == nullptr || *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(target) + 0x1A) != 0x2B) {
+    if (target == nullptr || *(reinterpret_cast<uint8_t*>(target) + 0x1A) != 0x2B) {
         target = nullptr;
     }
     BGSObjectInstance_ctor_TESForm(self, target, 0);
@@ -1909,7 +1909,7 @@ void BSTArray_ConstructItems_CombatBehaviorFindObject(Owner* owner, uint32_t ind
 
 static inline void ReleaseOwner(RefCounted* owner)
 {
-    if (owner && _InterlockedDecrement(reinterpret_cast<long*>(&owner->refCount)) == 0)
+    if (owner && _InterlockedDecrement(&owner->refCount) == 0)
         owner->unk00(1);
 }
 
@@ -2153,7 +2153,7 @@ Arg1 Object::CombatBehaviorStack_Allocate_CombatBehaviorAcquireResource(unsigned
 	unsigned int v1 = this->uc;
 	Arg1 kResult(this, v1);
 	this->uc = (unsigned int)v0;
-	Blob3* v2 = (Blob3*)((char*)this->u0 + (unsigned __int64)v1);
+	Blob3* v2 = (Blob3*)(this->u0 + (unsigned __int64)v1);
 	if (v2)
 	{
 	CombatBehaviorAcquireResource_ctor_BSFixedString(v2, auiArg2, apArg3->u0, apArg4->u0);
@@ -2272,7 +2272,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];
@@ -8665,14 +8665,14 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_LoadGame(void*, A
 	CombatBehaviorStack_CheckBuffer(apArg1, v0);
 	unsigned int v1 = apArg1->uc;
 	apArg1->uc = v0;
-	Blob1* v2 = (Blob1*)((char*)apArg1->u0 + (unsigned __int64)v1);
+	Blob1* v2 = (Blob1*)(apArg1->u0 + (unsigned __int64)v1);
 	if (v2)
 	{
 	BSTArrayHeapAllocator_ctor(v2);
 	BSTArrayBase_ctor(&v2->k10);
 	v2->u18 = 0;
 	}
-	CombatBehaviorFindObject_LoadGame((Blob2*)((char*)apArg1->u0 + (unsigned __int64)apArg1->u120), auiArg2);
+	CombatBehaviorFindObject_LoadGame((Blob2*)(apArg1->u0 + (unsigned __int64)apArg1->u120), auiArg2);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_LoadGame
 

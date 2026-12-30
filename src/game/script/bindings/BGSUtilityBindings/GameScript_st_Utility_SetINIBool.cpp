@@ -33,11 +33,11 @@ void GameScript_st_Utility_SetINIBool(int64_t *apVM,uint32_t auiStackID,uint64_t
 
     v2 = ((char *)(((::BSFixedString *)(arg1))->QString()));
     SettingT_INISettingCollection_InitCollection();
-    ptr = SettingCollectionList_Setting_GetPtr((uint8_t *)SettingT_INISettingCollection_pCollection,v2);
+    ptr = SettingCollectionList_Setting_GetPtr(SettingT_INISettingCollection_pCollection,v2);
     if (ptr == (uint8_t *)0x0) {
         v2 = ((char *)(((::BSFixedString *)(arg1))->QString()));
         SettingT_INIPrefSettingCollection_InitCollection();
-        ptr = SettingCollectionList_Setting_GetPtr((uint8_t *)SettingT_INIPrefSettingCollection_pCollection,v2);
+        ptr = SettingCollectionList_Setting_GetPtr(SettingT_INIPrefSettingCollection_pCollection,v2);
         if (ptr == (uint8_t *)0x0) {
             v2 = ((char *)(((::BSFixedString *)(arg1))->QString()));
             v4 = "INI setting \"%s\" does not exist";

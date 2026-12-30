@@ -1033,7 +1033,7 @@ public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
 
     void DecRefCount()
     {

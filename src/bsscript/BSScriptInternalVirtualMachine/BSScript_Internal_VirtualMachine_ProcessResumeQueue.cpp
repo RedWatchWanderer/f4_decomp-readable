@@ -238,11 +238,11 @@ void VirtualMachine::ProcessResumeQueue(float afTimeBudget, unsigned int &aruiSu
       if (spPrevious) {
         BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spNext(spCurrent->kNextStack);
         spPrevious->kNextStack = spNext;
-        spCurrent->kNextStack = static_cast<Stack *>(0);
+        spCurrent->kNextStack = 0;
         spCurrent = spNext;
       } else {
         kFrozenStacksListHead = spCurrent->kNextStack;
-        spCurrent->kNextStack = static_cast<Stack *>(0);
+        spCurrent->kNextStack = 0;
         spCurrent = kFrozenStacksListHead.pPtr;
       }
       --uiFrozenStackCount;
@@ -287,23 +287,23 @@ void VirtualMachine::ProcessResumeQueue(float afTimeBudget, unsigned int &aruiSu
     bool bFound;
     {
       BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> spRunning;
-      bFound = static_cast<IVMSaveLoadInterface *>(this)->GetRunningStack(psuspendedStack->uiStackID, spRunning);
+      bFound = this->GetRunningStack(psuspendedStack->uiStackID, spRunning);
     }
     if (bFound) {
       switch (psuspendedStack->eState) {
       case Stack::kWaitingOnMemory:
       case Stack::kWaitingInOtherStackForCall:
       case Stack::kRetryCall:
-        psuspendedStack->SetState(Stack::kRunning, *static_cast<IVMObjectBindInterface *>(this));
+        psuspendedStack->SetState(Stack::kRunning, *this);
         AttemptFunctionCall(psuspendedStack.pPtr, kSuspendedStack.pFuncCallQuery, false);
         break;
       case Stack::kWaitingInOtherStackForReturn:
-        psuspendedStack->SetState(Stack::kRunning, *static_cast<IVMObjectBindInterface *>(this));
+        psuspendedStack->SetState(Stack::kRunning, *this);
         AttemptFunctionReturn(psuspendedStack.pPtr, true, false);
         break;
       case Stack::kWaitingInOtherStackForReturnNoPop:
       case Stack::kRetryReturnNoPop:
-        psuspendedStack->SetState(Stack::kRunning, *static_cast<IVMObjectBindInterface *>(this));
+        psuspendedStack->SetState(Stack::kRunning, *this);
         AttemptFunctionReturn(psuspendedStack.pPtr, false, false);
         break;
       default:

@@ -2834,7 +2834,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -3503,7 +3503,7 @@ AutoRegisterCombatPathingRequest* AutoRegisterCombatPathingRequestGeneric_ctor_C
 
     apThis->pvftableSmartPtr = (void*)AutoRegisterCombatPathingRequestGeneric_vftable_27;
     apThis->pvftableFactory = (void*)AutoRegisterCombatPathingRequestGeneric_vftable_28;
-    apThis->pvftablePath = (void*)AutoRegisterCombatPathingRequestGeneric_vftable_29;
+    apThis->pvftablePath = AutoRegisterCombatPathingRequestGeneric_vftable_29;
     apThis->pvftableCoveredPath = (void*)AutoRegisterCombatPathingRequestGeneric_vftable_30;
     apThis->pvftableSharedPath = (void*)AutoRegisterCombatPathingRequestGeneric_vftable_31;
     apThis->pvftableSharedCoveredPath = (void*)AutoRegisterCombatPathingRequestGeneric_vftable_32;
@@ -9174,7 +9174,7 @@ public:
             for (unsigned int i = 0; i < pArray->size; ++i)
             {
                 CombatStaticBlackboardMemberBase* pMember = pArray->GetAt(i);
-                pMember->Destruct(reinterpret_cast<char*>(this) + pMember->uiOffset);
+                pMember->Destruct(this + pMember->uiOffset);
             }
         }
     }
@@ -14684,7 +14684,7 @@ public:
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
     const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
     T& Back() { return static_cast<T*>(data)[size - 1]; }
-    const T& Back() const { return static_cast<const T*>(data)[size - 1]; }
+    const T& Back() const { return data[size - 1]; }
     void Clear()
     {
         if (data) {

@@ -58,7 +58,7 @@ public:
             BSHandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             aspPointer = rEntry.pObject ? static_cast<T*>(rEntry.pObject) : nullptr;
             if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3E00000) != uiAge
-                || (static_cast<BSHandleRefObject*>(static_cast<T*>(aspPointer))->m_uiRefCount >> 11) != uiIndex)
+                || ((static_cast<T*>(aspPointer))->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.iBits = 0;
                 aspPointer = nullptr;

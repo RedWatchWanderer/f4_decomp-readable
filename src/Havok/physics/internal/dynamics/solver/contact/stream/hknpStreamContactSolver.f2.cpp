@@ -331,8 +331,8 @@ __forceinline int sizeOfSolveState(int numPoints) { return sizeof(SolveStateHdr)
 // src: PC_PDB_2019 (StreamContactSolver::WriterHelperBasic): writing at a plain pointer
 struct WriterHelperBasic
 {
-    template<class T> static __forceinline T* reserve(void* current, int size) { return reinterpret_cast<T*>(current); }
-    template<class T> static __forceinline T* reserveBatch(void* current, int n, T*) { return reinterpret_cast<T*>(current); }
+    template<class T> static __forceinline T* reserve(void* current, int size) { return current; }
+    template<class T> static __forceinline T* reserveBatch(void* current, int n, T*) { return current; }
     template<class T> static __forceinline void advance(void*& current, int size) { current = hkAddByteOffset(current, size); }
     template<class T> static __forceinline void advanceBatch(void*& current, int n, T*) { current = hkAddByteOffset(current, n * sizeof(T)); }
 };

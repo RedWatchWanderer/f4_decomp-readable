@@ -3426,7 +3426,7 @@ void BSTScatterTableBase_KillTable_BSFlattenedBoneRef(Table* self, void (&functo
                 if (p->next)
                 {
                     functor(p->key, p->value);
-                    NiAVObject* v = (NiAVObject*)p->value.m_pObject;
+                    NiAVObject* v = p->value.m_pObject;
                     p->next = 0;
                     if (v) { long r = _InterlockedDecrement(&v->m_uiRefCount); if (!r) v->decRef(); }
                     NiAVObject* k = p->key;

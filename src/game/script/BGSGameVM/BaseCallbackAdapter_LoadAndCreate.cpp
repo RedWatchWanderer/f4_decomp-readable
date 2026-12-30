@@ -229,7 +229,7 @@ bool BaseCallbackAdapter::LoadAndCreate(const BSStorage& aStorage, BSTSmartPoint
     unsigned char eCallbackType;
     BaseCallbackAdapter* pCallback = 0;
 
-    if (aStorage.Read(1, reinterpret_cast<unsigned char*>(&eCallbackType)) == BSStorageDefs::NONE && eCallbackType < MAX_CALLBACK)
+    if (aStorage.Read(1, &eCallbackType) == BSStorageDefs::NONE && eCallbackType < MAX_CALLBACK)
     {
         bResult = true;
         switch (eCallbackType)

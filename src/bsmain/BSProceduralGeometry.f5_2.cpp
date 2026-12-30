@@ -378,7 +378,7 @@ extern unsigned int* NiPoint3_ms_pSqrtTable;   // Q14: table of square root mant
 // Q14: the engine's table-driven reciprocal square root, zero for zero
 inline float NiFastInvSqrt(float fValue)
 {
-    unsigned int uiValue = *reinterpret_cast<unsigned int*>(&fValue);
+    unsigned int uiValue = *&fValue;
     if (uiValue == 0)
         return 0.0f;
     short sExponent = static_cast<short>((uiValue >> 23) - 127);
@@ -387,7 +387,7 @@ inline float NiFastInvSqrt(float fValue)
         uiValue |= 0x800000;
     sExponent >>= 1;
     uiValue = NiPoint3_ms_pSqrtTable[uiValue >> 16] | ((sExponent + 127) << 23);
-    return 1.0f / *reinterpret_cast<float*>(&uiValue);
+    return 1.0f / *&uiValue;
 }
 
 // Appends one ring of the tube: its vertices around the segment's middle, the triangles that join it to the ring

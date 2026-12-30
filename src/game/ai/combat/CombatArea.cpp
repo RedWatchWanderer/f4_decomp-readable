@@ -145,7 +145,7 @@ inline void CombatAreaBaseWrite(CombatAreaBaseSaveBuffer* buffer, T value)
     if (size > buffer->capacity) {
         BGSSaveGameBuffer_ExpandBuffer(buffer, size);
     }
-    *reinterpret_cast<T*>(buffer->data + buffer->size) = value;
+    *(buffer->data + buffer->size) = value;
     buffer->size = size;
 }
 

@@ -1518,9 +1518,9 @@ uint32_t UIUtils_lambda_a7279062_operator_call(char* self, char* aKeyword)
     char* value3 = *reinterpret_cast<char**>((value2 + 0x8));
     uint8_t result4 = UIUtils_ShouldShowModSlot(aKeyword, value2, value3, value1);
     char* value5 = *reinterpret_cast<char**>(self);
-    *reinterpret_cast<uint8_t*>(value5) = result4;
+    *value5 = result4;
     char* value6 = *reinterpret_cast<char**>(self);
-    uint8_t value7 = *reinterpret_cast<uint8_t*>(value6);
+    uint8_t value7 = *value6;
     bool value8 = value7 == 0;
     return value8;
 }
@@ -2022,7 +2022,7 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apAr
             {
                 Object2* value = apArg2->m60;
                 void* result = BGSKeyword_GetTypedKeywordByIndex(0 + 2, apArg2->m60->mc0);
-                if ((void*)result == (void*)apArg1->m8->m0)
+                if (result == apArg1->m8->m0)
                 {
                     Object6* sub = (Object6*)&apArg2->m58;
                     unsigned char trueForAllButFunction = 1;
@@ -2038,7 +2038,7 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apAr
                     }
                     void* hoist0 = apArg1->m10->m0->m8->m18;
                     unsigned char result5 = BGSMod_Attachment_Mod_CanBeUsedOnForm(value, apArg1->m10->m0->m0, hoist0);
-                    Object10* result6 = (Object10*)BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+                    Object10* result6 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
                     unsigned char result7 = BGSTypedKeywordValueArray_4_HasKeyword(&value->mb0, result6->mb18);
                     if ((trueForAllButFunction != 0 && result5 != 0) && result7 == 0)
                     {
@@ -2259,10 +2259,10 @@ int UIUtils_lambda_e4d29559_operator_call(Object* apArg1, Object6* apArg2)
     result = BGSMod_Attachment_Mod_CanBeUsedOnForm(apArg2, hoist1, hoist0);
     result2 = BGSMod_Attachment_Mod_GetLooseMod(apArg2);
     int value6;
-    if ((void*)result2 == (void*)apArg1->m10->m0)
+    if (result2 == apArg1->m10->m0)
     {
         result3 = BGSKeyword_GetTypedKeywordByIndex(2, apArg2->mc0);
-        if ((void*)result3 != (void*)apArg1->m18->m0)
+        if (result3 != apArg1->m18->m0)
         {
             value5 = apArg1->m18;
             goto L_63;
@@ -2910,9 +2910,9 @@ void MagicTarget_ForEachActiveEffect_UpdateHPGainFunctor(char* self, char* arFun
     char* value1 = *reinterpret_cast<char**>(self);
     char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
     if (result2 != 0) {
-        *reinterpret_cast<uint8_t*>((result2 + 0x18)) += 1;
+        *((result2 + 0x18)) += 1;
         BSTArray_ForEach_UpdateHPGainFunctor(result2, arFunc);
-        *reinterpret_cast<uint8_t*>((result2 + 0x18)) -= 1;
+        *((result2 + 0x18)) -= 1;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_UpdateHPGainFunctor
@@ -3494,8 +3494,8 @@ void BSFixedStringCS_ctor_2(char*);
 char* BSTScatterTableDefaultKVStorage_BSFixedStringCS_char_ctor(char* self, void* aKey, char* aValue)
 {
     BSFixedStringCS_ctor_2(self);
-    uint8_t v2 = *reinterpret_cast<uint8_t*>(aValue);
-    *reinterpret_cast<uint8_t*>((self + 0x8)) = v2;
+    uint8_t v2 = *aValue;
+    *((self + 0x8)) = v2;
     return self;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_char_ctor

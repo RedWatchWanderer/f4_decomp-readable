@@ -5237,7 +5237,7 @@ void* hkDataObjectDict_scalar_deleting_dtor(Object* apArg1, int apArg2)
         {
             value4 = apArg1->ma;
         }
-        Object3* result3 = (Object3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object3* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result3->m58->vf2(apArg1, value4);
     }
     return apArg1;
@@ -11480,8 +11480,8 @@ void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(__in
 void hkDataWorldDict_ObjectTracker_findTrackedClasses(__int64 self, __int64 classesOut)
 {
     unsigned char valid;
-    unsigned int cap = *(unsigned int*)((char*)classesOut + 12) & (unsigned int)0x3fffffff;
-    unsigned int rsrv = *(unsigned int*)((char*)self + 16);
+    unsigned int cap = *(unsigned int*)(classesOut + 12) & (unsigned int)0x3fffffff;
+    unsigned int rsrv = *(unsigned int*)(self + 16);
     if ((int)cap < (int)rsrv) {
         unsigned int doubled = cap + cap;
         if ((int)rsrv < (int)doubled) {
@@ -11496,9 +11496,9 @@ void hkDataWorldDict_ObjectTracker_findTrackedClasses(__int64 self, __int64 clas
         do {
             __int64 value = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getValue(map, iter);
             __int64* data = *(__int64**)classesOut;
-            int index = *(int*)((char*)classesOut + 8);
+            int index = *(int*)(classesOut + 8);
             data[index] = value;
-            ++*(int*)((char*)classesOut + 8);
+            ++*(int*)(classesOut + 8);
             iter = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext(map, iter);
             hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(map, (__int64)&valid, iter);
         } while (valid != 0);

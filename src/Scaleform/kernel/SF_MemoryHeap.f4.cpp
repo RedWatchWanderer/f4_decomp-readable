@@ -162,8 +162,8 @@ class List
 {
 public:
     ListNode<B> Root;
-    T* GetFirst() const { return (T*)Root.pNext; }
-    T* GetNext(const T* p) const { return (T*)p->pNext; }
+    T* GetFirst() const { return Root.pNext; }
+    T* GetNext(const T* p) const { return p->pNext; }
     bool IsNull(const T* p) const { return (p == (const T*)&Root); }
 };
 

@@ -677,8 +677,8 @@ void BSTValueEventSource_HUDMessageDisplayDataEvent_BroadcastEvent(Owner* self)
 
     if (self->enabled) {
         LocalMessage message;
-        new (reinterpret_cast<BSFixedString*>(&message.first)) BSFixedString(self->first);
-        new (reinterpret_cast<BSFixedString*>(&message.second)) BSFixedString(self->second);
+        new (&message.first) BSFixedString(self->first);
+        new (&message.second) BSFixedString(self->second);
         message.flag0 = self->flag0;
         message.valid = true;
         message.flag1 = self->flag1;
@@ -834,7 +834,7 @@ struct BSTOptional {
     }
 
     T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
+    const T& GetValue() const { return *storage; }
 
     // The value's storage (a T only while hasValue is set).  src: reasoned
     union {

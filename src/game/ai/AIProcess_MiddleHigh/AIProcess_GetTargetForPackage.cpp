@@ -73,17 +73,17 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         aspObject = static_cast<T*>(static_cast<BSHandleRefObject*>(rEntry.spPointer));
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (static_cast<T*>(aspObject)->m_uiRefCount >> 11) != iIndex)
+            || (aspObject->m_uiRefCount >> 11) != iIndex)
         {
             arHandle.iBits = 0;
-            aspObject = static_cast<T*>(0);
+            aspObject = 0;
         }
     }
     else
     {
-        aspObject = static_cast<T*>(0);
+        aspObject = 0;
     }
-    return static_cast<T*>(aspObject) != 0;
+    return aspObject != 0;
 }
 
 template <class T, class Manager>
@@ -97,16 +97,16 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         aspObject = static_cast<T*>(static_cast<BSHandleRefObject*>(rEntry.spPointer));
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (static_cast<T*>(aspObject)->m_uiRefCount >> 11) != iIndex)
+            || (aspObject->m_uiRefCount >> 11) != iIndex)
         {
-            aspObject = static_cast<T*>(0);
+            aspObject = 0;
         }
     }
     else
     {
-        aspObject = static_cast<T*>(0);
+        aspObject = 0;
     }
-    return static_cast<T*>(aspObject) != 0;
+    return aspObject != 0;
 }
 
 // src: PDB 1.10.155 (the smart pointer over a handle manager interface)
@@ -391,7 +391,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
             bool bSame = false;
             {
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(apPackage->pPackTarg->GetTargReference());
-                bSame = (static_cast<TESObjectREFR*>(spref) == apActor);
+                bSame = (spref == apActor);
             }
             if (!bSame)
                 aspTarget = SetTargetData(apActor, apPackage, apPackage->pPackTarg);
@@ -402,7 +402,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
         case 28:
         {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > sptargetactor(static_cast<DialoguePackage*>(apPackage)->GetTargetOfConversation());
-            aspTarget = static_cast<Actor*>(sptargetactor);
+            aspTarget = sptargetactor;
             break;
         }
         case 1:
@@ -422,7 +422,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
             }
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarget;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
-            if (!static_cast<TESObjectREFR*>(sptarget))
+            if (!sptarget)
             {
                 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > htarget = PatrolActorPackageData::GetInitialReferenceForSetup(apActor, apPackage);
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref;
@@ -450,15 +450,15 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
         if (pTarg->GetTargType() == 0)
         {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > sptarg(pTarg->GetTargReference());
-            if (!static_cast<TESObjectREFR*>(sptarg))
+            if (!sptarg)
             {
-                aspTarget = static_cast<TESObjectREFR*>(0);
+                aspTarget = 0;
                 return;
             }
-            if (static_cast<TESObjectREFR*>(sptarg)->unknown600(true))
+            if (sptarg->unknown600(true))
             {
-                apPackage->SetNeverRun(static_cast<TESObjectREFR*>(sptarg), true);
-                aspTarget = static_cast<TESObjectREFR*>(0);
+                apPackage->SetNeverRun(sptarg, true);
+                aspTarget = 0;
                 return;
             }
 
@@ -477,7 +477,7 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
                 if (CurrentPackage.pData)
                 {
                     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(static_cast<PatrolActorPackageData*>(CurrentPackage.pData)->GetCurrentReference());
-                    if (static_cast<TESObjectREFR*>(spref))
+                    if (spref)
                         sprt = spref;
                 }
                 if (hTarget.iBits == 0)
@@ -491,9 +491,9 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
                 break;
             }
 
-            if (static_cast<TESObjectREFR*>(sprt) && TestFormFlag(static_cast<TESObjectREFR*>(sprt), 5) && !AsActor(static_cast<TESObjectREFR*>(sprt)))
+            if (sprt && TestFormFlag(sprt, 5) && !AsActor(sprt))
             {
-                BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(static_cast<TESObjectREFR*>(sprt)->spExtraList.pPtr->GetContainerReferenceHandle());
+                BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(sprt->spExtraList.pPtr->GetContainerReferenceHandle());
                 sprt = spref;
             }
         }
@@ -521,13 +521,13 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
                     if (bIsCurrentPackage && CurrentPackage.pData)
                     {
                         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(static_cast<PatrolActorPackageData*>(CurrentPackage.pData)->GetCurrentReference());
-                        if (static_cast<TESObjectREFR*>(spref))
+                        if (spref)
                             sprt = spref;
                     }
-                    if (!static_cast<TESObjectREFR*>(sprt))
+                    if (!sprt)
                     {
                         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(PatrolActorPackageData::GetInitialReferenceForSetup(apActor, apPackage));
-                        if (static_cast<TESObjectREFR*>(spref))
+                        if (spref)
                             sprt = spref;
                     }
                     break;
@@ -615,17 +615,17 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
 
                 if (pAcquireObject->eType == 3)
                 {
-                    if (static_cast<TESObjectREFR*>(spref) && AsActor(static_cast<TESObjectREFR*>(spref)))
+                    if (spref && AsActor(spref))
                     {
                         sprt = spref;
                     }
-                    else if (static_cast<TESObjectREFR*>(spref))
+                    else if (spref)
                     {
-                        TESNPC* pNpc = dynamic_cast<TESNPC*>(static_cast<TESObjectREFR*>(spref)->GetOwner());   // Q14: the owner as an NPC, kept for the bytes (the PDB lists no such local)
+                        TESNPC* pNpc = dynamic_cast<TESNPC*>(spref->GetOwner());   // Q14: the owner as an NPC, kept for the bytes (the PDB lists no such local)
                         if (pNpc)
                         {
                             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > sprtActor(BSTSingletonSDMBase_pinstanceS_ProcessLists->GetActorRefInHigh(pNpc, false));   // Q14: the owner's actor reference, kept for the bytes (the PDB lists no such local)
-                            sprt = static_cast<Actor*>(sprtActor);
+                            sprt = sprtActor;
                         }
                     }
                 }
@@ -639,10 +639,10 @@ void AIProcess::GetTargetForPackage(Actor* apActor, TESPackage* apPackage, NiPoi
         }
     }
 
-    if (static_cast<TESObjectREFR*>(sprt) && TestFormFlag(static_cast<TESObjectREFR*>(sprt), 5))
+    if (sprt && TestFormFlag(sprt, 5))
     {
-        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(static_cast<TESObjectREFR*>(sprt)->spExtraList.pPtr->GetContainerReferenceHandle());
-        if (static_cast<TESObjectREFR*>(spref))
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(sprt->spExtraList.pPtr->GetContainerReferenceHandle());
+        if (spref)
             sprt = spref;
     }
 

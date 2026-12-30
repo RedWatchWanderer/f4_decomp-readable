@@ -607,7 +607,7 @@ struct LOADED_REF_DATA;
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator> layout)
 template <class T>
 struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
+    T& operator[](uint32_t index) { return data[index]; }
 };
 
 // An intrusive smart pointer.  src: PC_PDB_2019 BSTSmartPointer<T,BSTSmartPointerIntrusiveRefCount>
@@ -745,7 +745,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -959,7 +959,7 @@ public:
         return iterator(!size ? 0 : static_cast<T*>(this->data) + size);
     }
     iterator RemoveAt(iterator it) {
-        uint32_t index = static_cast<uint32_t>(it.pEntry - static_cast<T*>(this->data));
+        uint32_t index = static_cast<uint32_t>(it.pEntry - this->data);
         Remove(index, 1);
         if (!size)
             return iterator(0);
@@ -1343,8 +1343,8 @@ public:
         uiAllocSize = 0;
         uiUsingInternalBuffer = 1;
     }
-    void* QBuffer() { return uiUsingInternalBuffer ? static_cast<void*>(Buffer.InternalA) : Buffer.pExternal; }
-    const void* QBuffer() const { return uiUsingInternalBuffer ? static_cast<const void*>(Buffer.InternalA) : Buffer.pExternal; }
+    void* QBuffer() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
+    const void* QBuffer() const { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
 };
 
 template <class TIteratorItem>
@@ -1657,7 +1657,7 @@ void BodyLeftTrigger(const hknpBody& arExitBody, NiPointer<TESObjectREFR>& arspT
                     it->HitBodiesA.RemoveFast(bodyIndex, 1);
                     if (it->HitBodiesA.size == 0 && (!tlsRef || tlsRef->GetHandle() != it->hHitRef))
                     {
-                        const uint32_t trapIndex = static_cast<uint32_t>(it.current - static_cast<TrapTriggerInfo*>(ActiveTriggers_ActiveTriggersA.QBuffer()));
+                        const uint32_t trapIndex = static_cast<uint32_t>(it.current - ActiveTriggers_ActiveTriggersA.QBuffer());
                         ActiveTriggers_ActiveTriggersA.Remove(trapIndex, 1);
                         it = ActiveTriggers_ActiveTriggersA.at(trapIndex);
                         continue;
@@ -1742,7 +1742,7 @@ template <int N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* QBuffer() { return uiLocal ? static_cast<void*>(cLocalBuffer) : pHeapBuffer; }
+    void* QBuffer() { return uiLocal ? cLocalBuffer : pHeapBuffer; }
 
     union
     {
@@ -1821,7 +1821,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         Remove(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -1829,7 +1829,7 @@ public:
     // Removes the item at the iterator by moving the last item into its place.
     iterator RemoveFast(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         RemoveFast(uiIndex, 1);
         return iterator(*this, uiIndex);
     }

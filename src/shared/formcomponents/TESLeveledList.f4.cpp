@@ -313,7 +313,7 @@ public:
 
     uint32_t QSize() const { return size; }
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(Allocator::QBuffer())[auiIndex]; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(Allocator::QBuffer())[auiIndex]; }
+    const T& operator[](uint32_t auiIndex) const { return Allocator::QBuffer()[auiIndex]; }
 
     template <class T2, class A2>
     bool CopyTo(BSTArray<T2, A2>& arDest) const;

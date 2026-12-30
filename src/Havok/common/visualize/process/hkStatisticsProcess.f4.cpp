@@ -92,7 +92,7 @@ hkStatisticsProcess::hkStatisticsProcess(
     const hkArray<hkProcessContext *> &contexts)
     : hkProcess(true) {
   hkMonitorStreamFrameInfo info;
-  info.m_heading = static_cast<const char *>(0);
+  info.m_heading = 0;
   info.m_indexOfTimer1 = 1;
   info.m_absoluteTimeCounter = 0;
   info.m_indexOfTimer0 = 0;
@@ -137,7 +137,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 template <class T>
 HK_FORCE_INLINE T* hkAllocateStack(int n)
 {
-    return static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
+    return (hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
 }
 template <class T>
 HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)

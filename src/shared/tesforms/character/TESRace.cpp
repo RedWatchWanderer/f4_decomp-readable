@@ -931,7 +931,7 @@ void Object::TESRace_SetBodyPartData(void* value)
 // @f4 0x1406029a0
 namespace ns_TESRace_GetSoundTagComponent {
 struct Obj { char m_pad[1]; };
-Obj* TESRace_GetSoundTagComponent(Obj* self) { return (Obj*)((char*)self + 0x380); }
+Obj* TESRace_GetSoundTagComponent(Obj* self) { return (Obj*)(self + 0x380); }
 }   // namespace ns_TESRace_GetSoundTagComponent
 
 // @f4 0x1406029b0
@@ -1531,7 +1531,7 @@ void TESRace_SetDefaultHeadPart(Unknown* owner, int32_t slot, uint32_t index, Un
             Unknown_Array* array = static_cast<Unknown_Array*>(Unknown_Allocate(sizeof(Unknown_Array)));
             if (array) {
                 BSTArrayHeapAllocator_ctor(array);
-                BSTArrayBase_ctor(static_cast<BSTArrayBase*>(array));
+                BSTArrayBase_ctor(array);
             } else {
                 array = nullptr;
             }
@@ -2789,7 +2789,7 @@ public:
         return index;
     }
 
-    T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
+    T& operator[](uint32_t index) { return this->data[index]; }
     uint32_t GetSize() const { return this->size; }
 };
 
@@ -8918,7 +8918,7 @@ BSTArray_BGSKeyword_BSScrapArrayAllocator* BSTArray_BGSKeyword_BSScrapArrayAlloc
     this_->allocator.capacity = 0;
     BSTArrayBase_ctor(&this_->base);
     BSTArrayAllocatorFunctor_BSScrapArrayAllocator arFunctor;
-    arFunctor.__vftable = (const void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    arFunctor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     arFunctor.pAllocator = &this_->allocator;
     BSTArrayBase_InitialReserve(&this_->base, &arFunctor, aiReserveSize, 8);
     return this_;
@@ -11420,7 +11420,7 @@ int BSTArrayBase_AddUninitialized(BSTArrayBase* array, ScrapAllocatorFunctor* fu
 uint32_t BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_TESRace(KeywordScrapArray* self, BGSKeyword** amValue)
 {
     ScrapAllocatorFunctor functor;
-    functor.__vftable = (const void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.pAllocator = &self->allocator;
     uint32_t uiAllocSize = self->allocator.uiAllocSize;
     uint32_t result = BSTArrayBase_AddUninitialized(&self->base, &functor, uiAllocSize, 8);
@@ -13062,7 +13062,7 @@ namespace ns_BGSBodyPart_GetOnCrippleGenericDebrisCount {
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x11B.
 uint8_t BGSBodyPart_GetOnCrippleGenericDebrisCount(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x11B);
+    return *(static_cast<char*>(object) + 0x11B);
 }
 }   // namespace ns_BGSBodyPart_GetOnCrippleGenericDebrisCount
 

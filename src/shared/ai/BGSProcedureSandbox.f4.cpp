@@ -164,7 +164,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -986,7 +986,7 @@ struct SmallArray {
     SmallArray() : capacity(0x80000000) { BSTArrayBase_ctor(&base); }
     ~SmallArray()
     {
-        if ((capacity & 0x80000000) ? static_cast<void*>(local) : heap) {
+        if ((capacity & 0x80000000) ? local : heap) {
             DestructItems(0, *reinterpret_cast<uint32_t*>(&base));
             Deallocate();
             *reinterpret_cast<uint32_t*>(&base) = 0;
@@ -2937,9 +2937,9 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
         unsigned int uiAge = uiHandle & 0x3E00000;
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        arspPointer = static_cast<T*>(rEntry.pObject);
+        arspPointer = rEntry.pObject;
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -2961,7 +2961,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -2997,7 +2997,7 @@ private:
     void ReleaseReservations();
 
     // The reserved marker's reference (offset 0xb8) and marker index (offset 0xbc) are not in the shared headers yet.
-    BSPointerHandle<TESObjectREFR>& QReservedRef() { return *reinterpret_cast<BSPointerHandle<TESObjectREFR>*>(reinterpret_cast<char*>(this) + 0xb8); }
+    BSPointerHandle<TESObjectREFR>& QReservedRef() { return *reinterpret_cast<BSPointerHandle<TESObjectREFR>*>(this + 0xb8); }
     unsigned char& QMarkerIndex() { return *(reinterpret_cast<unsigned char*>(this) + 0xbc); }
 };
 

@@ -208,7 +208,7 @@ public:
     {
         int nextFree = m_firstFree;
         T* entry = &m_entries[id.value()];
-        ::new (reinterpret_cast<hkPlacementNewArg*>(entry)) T(Id::DEFAULT);
+        ::new (entry) T(Id::DEFAULT);
         Operations::setEmpty(*entry, nextFree);
         m_firstFree = id.value();
     }

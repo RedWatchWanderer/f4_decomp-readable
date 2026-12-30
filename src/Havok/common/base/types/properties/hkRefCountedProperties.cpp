@@ -263,7 +263,7 @@ void hkRefCountedProperties_replaceProperty(int64_t *self,short propertyKey,int6
         }
         pl3 = *(int64_t **)(l2 + l7);
         if ((pl3 != (int64_t *)0x0)) {
-          HkRemoveReference((void *)pl3);
+          HkRemoveReference(pl3);
         }
         *(int64_t *)(l2 + l7) = newPropertyObject;
       }
@@ -699,7 +699,7 @@ struct hkArrayUtil
     static __forceinline void destruct(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 

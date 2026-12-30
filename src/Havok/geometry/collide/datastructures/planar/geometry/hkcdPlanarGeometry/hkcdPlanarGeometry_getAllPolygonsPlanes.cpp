@@ -90,7 +90,7 @@ void hkcdPlanarGeometry::getAllPolygonsPlanes(const hkArray<PolygonId>& polygonI
     }
 
     const int numPlanes = planesOut.getSize();
-    hkAlgorithm::quickSort(reinterpret_cast<hkUint32*>(planesOut.begin()), numPlanes, hkAlgorithm::less<hkUint32>());
+    hkAlgorithm::quickSort(planesOut.begin(), numPlanes, hkAlgorithm::less<hkUint32>());
 
     PlaneId* planes = planesOut.begin();
     int numUnique = 0;

@@ -538,7 +538,7 @@ void MovementTweenerAgentTargetPosAndVel_SetCorrection(LocalAgent* self, Params*
 
 struct Tweener
 {
-    LocalAgent* Agent() { return (LocalAgent*)((char*)this - 0x20); }
+    LocalAgent* Agent() { return (LocalAgent*)(this - 0x20); }
     void MovementTweenerAgentTargetPosAndVel_SetCorrectionData(Params* p);
 };
 

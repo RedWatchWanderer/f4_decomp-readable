@@ -745,7 +745,7 @@ template <class T>
 class FixedSizeHash {
 public:
     __forceinline uint64_t operator()(const T& data) const {
-        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        const uint8_t* p = &data;
         uint64_t h = 5381;
         uint64_t n = sizeof(T);
         while (n > 0) {
@@ -2750,7 +2750,7 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager(int64_t psearchInfo,uint64_t st
     Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str5), (uint64_t)(0xffffffffffffffff));
     fontFlagsToString = Scaleform_GFx_FontFlagsToString((uint64_t)(flags));
     Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(fontFlagsToString), (uint64_t)(0xffffffffffffffff));
-    value2 = (uint8_t *)str_empty;
+    value2 = str_empty;
     if (buffer38[0] != (uint8_t *)0x0) {
       value2 = buffer38[0];
     }
@@ -2778,7 +2778,7 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager_2(int64_t psearchInfo,uint64_t 
     Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str1), (uint64_t)(0xffffffffffffffff));
     Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str2), (uint64_t)(0xffffffffffffffff));
     Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str3), (uint64_t)(0xffffffffffffffff));
-    value1 = (uint8_t *)str_empty;
+    value1 = str_empty;
     if (buffer38[0] != (uint8_t *)0x0) {
       value1 = buffer38[0];
     }
@@ -2815,7 +2815,7 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager_3(int64_t psearchInfo,uint64_t 
     Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str6), (uint64_t)(0xffffffffffffffff));
     fontFlagsToString = Scaleform_GFx_FontFlagsToString((uint64_t)(flags2));
     Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(fontFlagsToString), (uint64_t)(0xffffffffffffffff));
-    value2 = (uint8_t *)str_empty;
+    value2 = str_empty;
     if (buffer38[0] != (uint8_t *)0x0) {
       value2 = buffer38[0];
     }
@@ -2848,7 +2848,7 @@ void Scaleform_GFx_AddSearchInfo_GFx_FontManager_4(int64_t psearchInfo,uint64_t 
     fontFlagsToString = Scaleform_GFx_FontFlagsToString((uint64_t)(flags));
     Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(fontFlagsToString), (uint64_t)(0xffffffffffffffff));
     Scaleform_StringBuffer_AppendString_char((uint64_t)(buffer38), (uint64_t)(str4), (uint64_t)(0xffffffffffffffff));
-    value2 = (uint8_t *)str_empty;
+    value2 = str_empty;
     if (buffer38[0] != (uint8_t *)0x0) {
       value2 = buffer38[0];
     }

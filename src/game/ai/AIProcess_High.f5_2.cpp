@@ -117,7 +117,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     } else {
         spSmartPointerOut = nullptr;
     }
-    return static_cast<T*>(spSmartPointerOut) != nullptr;
+    return spSmartPointerOut != nullptr;
 }
 
 class TESTopicInfo {

@@ -54,7 +54,7 @@ void Scaleform::GFx::GFx_PlaceObjectLoader(::Scaleform::GFx::LoadProcess * p, ::
     if (self == (uint8_t *)0x0) {
         self = a1 + 0x50;
     }
-    _Var2 = ::Scaleform::GFx::PlaceObjectTag::ComputeDataSize((::Scaleform::GFx::Stream *)((uint8_t *)self));
+    _Var2 = ::Scaleform::GFx::PlaceObjectTag::ComputeDataSize((::Scaleform::GFx::Stream *)(self));
     v1 = *(int64_t *)(a1 + 0x38);
     v4 = _Var2 + 0x16 & 0xfffffffffffffff8;
     if (!(v4 > *(uint64_t *)(v1 + 0x18))) {
@@ -71,8 +71,8 @@ void Scaleform::GFx::GFx_PlaceObjectLoader(::Scaleform::GFx::LoadProcess * p, ::
     else {
         v3 = (uint8_t *)0x0;
     }
-    ((::Scaleform::GFx::Stream *)((uint8_t *)self))->ReadToBuffer((uint8_t *)(v3 + 9), (uint32_t)_Var2);
+    ((::Scaleform::GFx::Stream *)(self))->ReadToBuffer((uint8_t *)(v3 + 9), (uint32_t)_Var2);
     ((::Scaleform::GFx::PlaceObjectTag *)(v3))->CheckForCxForm(_Var2);
-    ((::Scaleform::GFx::LoadProcess *)(a1))->AddExecuteTag((::Scaleform::GFx::ExecuteTag *)((uint8_t *)v3));
+    ((::Scaleform::GFx::LoadProcess *)(a1))->AddExecuteTag((::Scaleform::GFx::ExecuteTag *)(v3));
     return;
 }

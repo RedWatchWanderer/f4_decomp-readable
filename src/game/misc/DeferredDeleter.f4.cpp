@@ -612,7 +612,7 @@ public:
 template <class T, template <class> class OP>
 struct BSTSingletonSDM
 {
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_BaseObjectQueuePolicy = static_cast<T*>(this); }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_BaseObjectQueuePolicy = this; }
     ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_BaseObjectQueuePolicy = 0; }
 };
 
@@ -799,7 +799,7 @@ public:
 template <class T, template <class> class OP>
 struct BSTSingletonSDM
 {
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy = static_cast<T*>(this); }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy = this; }
     ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_MovieResourceQueuePolicy = 0; }
 };
 
@@ -992,7 +992,7 @@ public:
 template <class T, template <class> class OP>
 struct BSTSingletonSDM
 {
-    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy = static_cast<T*>(this); }
+    BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy = this; }
     ~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy = 0; }
 };
 
@@ -4215,7 +4215,7 @@ void CleanupQueue_PostCleanup_MovieResourceQueuePolicy(int64_t self)
             }
             else
             {
-                BSSpinLock* lock = (BSSpinLock*)((uint8_t*)self + 0x600);
+                BSSpinLock* lock = (BSSpinLock*)(self + 0x600);
                 uint32_t threadId = GetCurrentThreadId();
 
                 if (lock->owningThread == threadId)
@@ -4337,7 +4337,7 @@ void ReferenceCleanupQueue::PostCleanup()
             }
             else
             {
-                BSSpinLock* lock = (BSSpinLock*)((uint8_t*)a0 + 0xD80);
+                BSSpinLock* lock = (BSSpinLock*)(a0 + 0xD80);
                 uint32_t threadId = GetCurrentThreadId();
 
                 if (lock->owningThread == threadId)
@@ -5190,10 +5190,10 @@ void S_140d33950::QueueWithOverflow_MuzzleFlash_32_Push(uint64_t* self) {
     uint64_t* item = (uint64_t*)BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next((char*)this + 0x500);
     if (item) {
         *item = *self;
-        BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add((char*)this + 0x100, item);
+        BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add(this + 0x100, item);
         return;
     }
-    LockGuard_140d33950 lock((BSSpinLock*)((char*)this + 0x900));
+    LockGuard_140d33950 lock((BSSpinLock*)(this + 0x900));
     item = (uint64_t*)BSTObjectArena_MuzzleFlash_BSTObjectArenaHeapAlloc_256_Reserve((char*)this + 0x908);
     if (item) {
         *item = *self;

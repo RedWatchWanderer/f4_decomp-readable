@@ -50,7 +50,7 @@ struct NiColorA {
 template <class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:
   BSTArray() {
-    BSTArrayHeapAllocator_ctor(static_cast<A *>(this));
+    BSTArrayHeapAllocator_ctor(this);
     BSTArrayBase_ctor(&this->size);
   }
 };

@@ -482,7 +482,7 @@ template <class T, unsigned N> struct BSTSmallArray {
     BSTArrayBase_ctor(&b);
   }
   ~BSTSmallArray() throw() {
-    if (a.local ? static_cast<void *>(a.buffer) : a.heap) {
+    if (a.local ? a.buffer : a.heap) {
       BSTSmallArrayHeapAllocatorCore_Deallocate(&a);
       b.size = 0;
     }

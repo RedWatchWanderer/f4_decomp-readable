@@ -740,28 +740,28 @@ public:
     __forceinline hkRelArray() {}
     __forceinline hkRelArray(unsigned short size, const void* ptr) : m_size(size)
     {
-        m_offset = static_cast<unsigned short>(reinterpret_cast<const char*>(ptr) - reinterpret_cast<const char*>(this));
+        m_offset = static_cast<unsigned short>(ptr - this);
     }
     __forceinline void set(unsigned short size, const void* ptr)
     {
         m_size = size;
-        m_offset = static_cast<unsigned short>(reinterpret_cast<const char*>(ptr) - reinterpret_cast<const char*>(this));
+        m_offset = static_cast<unsigned short>(ptr - this);
     }
     __forceinline T& operator[](int index) const
     {
-        const T* ptr = reinterpret_cast<const T*>(reinterpret_cast<const char*>(this) + m_offset);
+        const T* ptr = (reinterpret_cast<const char*>(this) + m_offset);
         return const_cast<T&>(ptr[index]);
     }
     __forceinline T& operator[](int index)
     {
-        T* ptr = reinterpret_cast<T*>(reinterpret_cast<char*>(this) + m_offset);
+        T* ptr = (reinterpret_cast<char*>(this) + m_offset);
         return ptr[index];
     }
     __forceinline unsigned short getSize() const { return m_size; }
     __forceinline unsigned short getOffset() const { return m_offset; }
     __forceinline const T* begin() const
     {
-        return reinterpret_cast<const T*>(reinterpret_cast<const char*>(this) + m_offset);
+        return (reinterpret_cast<const char*>(this) + m_offset);
     }
     __forceinline T* begin()
     {
@@ -2167,7 +2167,7 @@ extern "C" int32_t bhkUtilFunctions_lambda_93666d3a_operator_call(bhkUtilFunctio
     value ^= mixed;
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef void (*VFunc)(void*, uint32_t);
-    VFunc func = reinterpret_cast<VFunc>(reinterpret_cast<uint8_t*>(vtable[0x180 / 8]));
+    VFunc func = reinterpret_cast<VFunc>(vtable[0x180 / 8]);
     func(obj, value);
     return 0;
 }
@@ -2556,7 +2556,7 @@ int bhkUtilFunctions_lambda_78fd6051_operator_call(Object* apArg1, Object3* apAr
         ptr = bhkNPCollisionObject_ctor(ptr, (unsigned int)apArg1->m0->m0, apArg1->m8);
     }
     Object4* owner = apArg2->m10;
-    if ((void*)owner->m100 != ptr)
+    if (owner->m100 != ptr)
     {
         Object5* old = owner->m100;
         if (ptr != 0)
@@ -6026,7 +6026,7 @@ public:
     BSTArray()
     {
         BSTArrayConstructAllocator(this);
-        BSTArrayBase_ctor(reinterpret_cast<BSTArrayBase*>(&size));
+        BSTArrayBase_ctor(&size);
     }
 
     ~BSTArray()
@@ -6040,7 +6040,7 @@ public:
     // BSTArray<NVFlex::DebrisTemplate*>::BSTArray(const BSTArray&) at 0x140260820).
     BSTArray(const BSTArray& aRhs);
 
-    T& operator[](uint32_t aIndex) const { return static_cast<T*>(this->data)[aIndex]; }
+    T& operator[](uint32_t aIndex) const { return this->data[aIndex]; }
 
     // push_back: grow by one through the allocator's functor, then copy-construct in place unless the grow failed.
     uint32_t Add(const T& aValue)
@@ -6057,7 +6057,7 @@ public:
     uint32_t Add(T&& aValue)
     {
         uint32_t index = AddUninitialized();
-        new (&static_cast<T*>(this->data)[index]) T(aValue);
+        new (&this->data[index]) T(aValue);
         return index;
     }
 
@@ -6092,7 +6092,7 @@ private:
     // Exactly this loop: a count-down, an end pointer or a do/while each give a different size (measured, 0x14005f400).
     void DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
     {
-        T* item = static_cast<T*>(this->data) + aiStartIndex;
+        T* item = this->data + aiStartIndex;
         for (uint32_t i = 0; i < aiCount; ++i) {
             item[i].~T();
         }

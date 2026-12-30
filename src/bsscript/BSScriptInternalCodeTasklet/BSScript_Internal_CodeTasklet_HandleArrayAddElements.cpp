@@ -47,10 +47,10 @@ class BSTArray : public TAllocator, public BSTArrayBase
 public:
     unsigned int AddN(const T& arItem, unsigned int auiCount);
 
-    T* QData() const { return static_cast<T*>(this->data); }
+    T* QData() const { return this->data; }
     void RemoveLast()
     {
-        static_cast<T*>(this->data)[this->size - 1].~T();
+        this->data[this->size - 1].~T();
         --this->size;
     }
 };

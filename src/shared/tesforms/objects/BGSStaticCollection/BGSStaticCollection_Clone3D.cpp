@@ -186,7 +186,7 @@ extern const char BGSStaticCollection_RootFacade_ms_RTTI[];
 void BGSStaticCollection::Clone3D(TESObjectREFR *apRequester,
                                   NiPointer<NiAVObject> &arsp3d,
                                   bool aDeepCopy) {
-  arsp3d = static_cast<NiAVObject *>(0);
+  arsp3d = 0;
   ModelHandle hmodel;
   float scale = TESObjectREFR_GetScale(apRequester);
   if ((!bUsePreCreatedSCOL_uValue_str ||

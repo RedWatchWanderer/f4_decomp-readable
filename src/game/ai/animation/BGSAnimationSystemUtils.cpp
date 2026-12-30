@@ -1758,7 +1758,7 @@ public:
     };  // 0x08
 
     uint32_t Capacity() const { return capacityAndFlags & 0x7fffffff; }
-    void* Data() { return (capacityAndFlags & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* Data() { return (capacityAndFlags & 0x80000000) ? localData : heapData; }
 };
 
 namespace BSContainer
@@ -4544,7 +4544,7 @@ public:
 template <unsigned int N> class BSTSmallArrayHeapAllocator
 {
 public:
-    void* GetData() { return (uiCapacityAndFlag & 0x80000000) ? (void*)cBuffer : pHeap; }
+    void* GetData() { return (uiCapacityAndFlag & 0x80000000) ? cBuffer : pHeap; }
     unsigned int uiCapacityAndFlag;
     unsigned int pad04;
     union { void* pHeap; char cBuffer[N]; };

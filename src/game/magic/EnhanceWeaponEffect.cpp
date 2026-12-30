@@ -186,7 +186,7 @@ struct EnhanceWeaponEffect_lambda_83504d80_operator_call_Self {
 extern "C" uint32_t EnhanceWeaponEffect_lambda_83504d80_operator_call(EnhanceWeaponEffect_lambda_83504d80_operator_call_Self* self, EnhanceWeaponEffect_lambda_83504d80_operator_call_Arg* arg)
 {
     uint64_t result = Actor_GetCurrentWeaponEnchantment(self->unk00[0], arg->unk18);
-    uint64_t* ptr = reinterpret_cast<uint64_t*>(self->unk08);
+    uint64_t* ptr = self->unk08;
     if (result == *ptr) {
         Actor_SetCurrentWeaponEnchantment(self->unk00[0], 0, arg->unk18);
         uint32_t value = Actor_GetMagicCastingSource_BGSEquipIndex(self->unk00[0], arg->unk18);
@@ -1612,13 +1612,13 @@ void Object3::EnhanceWeaponEffect_ClearWeaponEnchantment()
     void* tmp;
     StackObj20 tmp3;
     void* value5 = 0;
-    if (((Object*)ActiveEffect_QEffectSetting(this))->m78 != 0)
+    if ((ActiveEffect_QEffectSetting(this))->m78 != 0)
     {
         void* value4 = 0;
-        if (((Object*)ActiveEffect_QEffectSetting(this))->m78->m1a == 0x18)
+        if ((ActiveEffect_QEffectSetting(this))->m78->m1a == 0x18)
         {
             Object* result3;
-            result3 = (Object*)ActiveEffect_QEffectSetting(this);
+            result3 = ActiveEffect_QEffectSetting(this);
             value4 = result3->m78;
             value5 = value4;
         }
@@ -1628,7 +1628,7 @@ void Object3::EnhanceWeaponEffect_ClearWeaponEnchantment()
     tmp = value5;
     if (value6 && value5 != 0)
     {
-        Object4* result4 = (Object4*)MagicTarget_GetTargetAsActor(value6);
+        Object4* result4 = MagicTarget_GetTargetAsActor(value6);
         tmp2 = result4;
         if (result4 != 0)
         {
@@ -2101,14 +2101,14 @@ uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(Object3* apArg1)
     void* tmp4;
     StackObj20 tmp5;
     void* value5 = 0;
-    Object* result = (Object*)ActiveEffect_QEffectSetting(apArg1);
+    Object* result = ActiveEffect_QEffectSetting(apArg1);
     if ((&result->m78)[0] != 0)
     {
-        Object* result2 = (Object*)ActiveEffect_QEffectSetting(apArg1);
+        Object* result2 = ActiveEffect_QEffectSetting(apArg1);
         void* value4 = 0;
         if (result2->m78->m1a == 0x18)
         {
-            Object* result3 = (Object*)ActiveEffect_QEffectSetting(apArg1);
+            Object* result3 = ActiveEffect_QEffectSetting(apArg1);
             value4 = result3->m78;
             value5 = value4;
         }
@@ -2117,7 +2117,7 @@ uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(Object3* apArg1)
     tmp = value5;
     if (value6 != 0 && value5)
     {
-        Object4* result4 = (Object4*)MagicTarget_GetTargetAsActor(value6);
+        Object4* result4 = MagicTarget_GetTargetAsActor(value6);
         tmp2 = result4;
         if (result4 != 0)
         {
@@ -2131,7 +2131,7 @@ uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(Object3* apArg1)
             {
                 if ((tmp3 & 1) == 0)
                 {
-                    Object5* result6 = (Object5*)BSTSingletonImplicit_ActorValue_QInstance();
+                    Object5* result6 = BSTSingletonImplicit_ActorValue_QInstance();
                     void* value10 = (&result6->m130)[0];
                     (&apArg1->mc0)[0] = 0;
                     apArg1->m98 = value10;
@@ -2140,15 +2140,15 @@ uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(Object3* apArg1)
             }
             if (1 == tmp3)
             {
-                Object5* result7 = (Object5*)BSTSingletonImplicit_ActorValue_QInstance();
+                Object5* result7 = BSTSingletonImplicit_ActorValue_QInstance();
                 void* value12 = result7->m290;
                 apArg1->mc0 = 0;
                 apArg1->m98 = value12;
                 return true;
             }
-            Object5* result8 = (Object5*)BSTSingletonImplicit_ActorValue_QInstance();
+            Object5* result8 = BSTSingletonImplicit_ActorValue_QInstance();
             void* value14 = (&result8->m130)[0];
-            Object5* result9 = (Object5*)BSTSingletonImplicit_ActorValue_QInstance();
+            Object5* result9 = BSTSingletonImplicit_ActorValue_QInstance();
             void* value16 = result9->m290;
             apArg1->mc0 = value14;
             (&apArg1->m98)[0] = value16;

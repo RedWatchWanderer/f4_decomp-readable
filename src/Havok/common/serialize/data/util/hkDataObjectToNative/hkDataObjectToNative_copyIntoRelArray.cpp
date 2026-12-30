@@ -1082,7 +1082,7 @@ hkResult hkDataObjectToNative::fillNativeSimpleMember
 			if( structClass ) //const hkClass* klass = getMemberClassAndCheck(member, srcValue.asObject(), classReg)
 			{
 				hkDataObject o = value.asObject();
-				copyInfoOut.addPointer( o, static_cast<void**>(address), owningReference);
+				copyInfoOut.addPointer( o, address, owningReference);
 			}
 			break;
 		}

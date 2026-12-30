@@ -718,7 +718,7 @@ void FontDataCompactedSwf::Read(LoadProcess* p, const TagInfo& tagInfo)
                 compactor.StartGlyph();
                 ConstShapeNoStyles s;
 
-                s.Read((LoadProcess*)p, fontGlyphShapeTag, (unsigned)shapeDataLen, false);
+                s.Read(p, fontGlyphShapeTag, (unsigned)shapeDataLen, false);
 
                 Render::ShapePosInfo pos(s.GetStartingPos());
                 Render::ShapePathType pathType;

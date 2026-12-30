@@ -272,7 +272,7 @@ extern "C" void BGSArtObjectCloneTask_DoOnCollectionFinished(BGSArtObjectCloneTa
         return;
     void** slot;
     if ((self->unk88 & 0x80000000U) != 0)
-        slot = reinterpret_cast<void**>(&self->unk90);
+        slot = &self->unk90;
     else
         slot = reinterpret_cast<void**>(self->unk90);
     if (*slot == nullptr)

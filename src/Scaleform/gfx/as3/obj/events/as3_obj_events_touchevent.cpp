@@ -7149,12 +7149,12 @@ public:
         hashValue &= ptable->SizeMask;
         __int64 index = findIndexCore(key, hashValue);
         if (index >= 0)
-            return &reinterpret_cast<const Entry*>(ptable + 1)[index].Value;
+            return &(ptable + 1)[index].Value;
         return 0;
     }
 
 private:
-    const Entry& E(unsigned __int64 index) const { return reinterpret_cast<const Entry*>(pTable + 1)[index]; }
+    const Entry& E(unsigned __int64 index) const { return (pTable + 1)[index]; }
 
     template <class K>
     __int64 findIndexAlt(const K& key) const
@@ -7488,7 +7488,7 @@ public:
 	template <class T>
 	void Pick(Pickable<T> v)
 	{
-		Pick(static_cast<Object*>(v.m_ptr));
+		Pick(v.m_ptr);
 	}
 
 	void Pick(Object* p);
@@ -7762,7 +7762,7 @@ public:
 	template <class T>
 	void Pick(Pickable<T> v)
 	{
-		Pick(static_cast<Object*>(v.m_ptr));
+		Pick(v.m_ptr);
 	}
 
 	void Pick(Object* p);
@@ -8211,7 +8211,7 @@ public:
 	template <class T>
 	void Pick(Pickable<T> v)
 	{
-		Pick(static_cast<Object*>(v.m_ptr));
+		Pick(v.m_ptr);
 	}
 
 	void Pick(Object* p);
@@ -8270,7 +8270,7 @@ public:
 	template <class T>
 	void Pick(Pickable<T> v)
 	{
-		Pick(static_cast<Object*>(v.m_ptr));
+		Pick(v.m_ptr);
 	}
 
 	void Pick(Object* p);
@@ -8329,7 +8329,7 @@ public:
 	template <class T>
 	void Pick(Pickable<T> v)
 	{
-		Pick(static_cast<Object*>(v.m_ptr));
+		Pick(v.m_ptr);
 	}
 
 	void Pick(Object* p);

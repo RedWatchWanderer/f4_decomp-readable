@@ -171,7 +171,7 @@ extern "C" void NiAVObject_Update(Object4*, void*);
 void HUDScreenModel_InitModel(HUDScreenModel* apThis)
 {
     StackObj20 data;
-    Object4* result = (Object4*)apThis->hModel_pEntry->m20->vf4();
+    Object4* result = apThis->hModel_pEntry->m20->vf4();
     if (result != 0)
     {
         _InterlockedIncrement((long*)&result->m8);

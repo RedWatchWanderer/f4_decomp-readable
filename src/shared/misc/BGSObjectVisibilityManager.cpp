@@ -469,7 +469,7 @@ uint32_t SegmentIndex::BGSObjectVisibilityManager_CalculateVisibilityCount(const
     uint32_t result = 0;
     const SegmentVisitor visitor = { &query, &result, &filter };
     const size_t segmentTableOffset = 0x58;
-    SegmentTable* table = reinterpret_cast<SegmentTable*>(reinterpret_cast<uint8_t*>(this)
+    SegmentTable* table = reinterpret_cast<SegmentTable*>(this
                                                          + segmentTableOffset);
     BSTScatterTableBase_ForEachImpl_CombatMathUtilities(table, visitor);
     return result;

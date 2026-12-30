@@ -1280,7 +1280,7 @@ static inline const void* PointsOrNull(const PathSource* source)
 
 static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 {
-    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)((Reference*)reference), PointsOrNull(self->params->source));
+    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)(reference), PointsOrNull(self->params->source));
     float radius = self->params->radius;
     return distance > radius * radius;
 }
@@ -1807,7 +1807,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];
@@ -4254,7 +4254,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -4353,7 +4353,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -7568,7 +7568,7 @@ struct Req { void* vptr; char pad[0x160]; uint64_t f168; float f[3]; uint32_t f1
 Req* CombatPathingRequestGeneric_ctor_CombatBehaviorCloseMovement_2(Req* self)
 {
     CombatPathingRequest_ctor(self);
-    self->vptr = (void*)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFlee;
+    self->vptr = CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFlee;
     uint64_t z = 0;
     self->f168 = z;
     self->f[0] = NiPoint3_ZERO;
@@ -11021,7 +11021,7 @@ public:
             for (unsigned int i = 0; i < pArray->size; ++i)
             {
                 CombatStaticBlackboardMemberBase* pMember = pArray->GetAt(i);
-                pMember->Destruct(reinterpret_cast<char*>(this) + pMember->uiOffset);
+                pMember->Destruct(this + pMember->uiOffset);
             }
         }
     }
@@ -11088,7 +11088,7 @@ public:
             for (unsigned int i = 0; i < pArray->size; ++i)
             {
                 CombatStaticBlackboardMemberBase* pMember = pArray->GetAt(i);
-                pMember->Destruct(reinterpret_cast<char*>(this) + pMember->uiOffset);
+                pMember->Destruct(this + pMember->uiOffset);
             }
         }
     }
@@ -13297,14 +13297,14 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorFlee_float_Enter(Object* apThis
 	CombatBehaviorStack_CheckBuffer(apArg1, v0);
 	unsigned int v1 = apArg1->uc;
 	apArg1->uc = v0;
-	Blob2* v2 = (Blob2*)((char*)apArg1->u0 + (unsigned __int64)v1);
+	Blob2* v2 = (Blob2*)(apArg1->u0 + (unsigned __int64)v1);
 	if (v2)
 	{
 	v2->u0 = 0;
 	v2->u8 = 0;
 	v2->u10 = apThis->u28;
 	}
-	CombatBehaviorFlee_Enter((Blob3*)((char*)apArg1->u0 + (unsigned __int64)apArg1->u120), v2);
+	CombatBehaviorFlee_Enter((Blob3*)(apArg1->u0 + (unsigned __int64)apArg1->u120), v2);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorFlee_float_Enter
 

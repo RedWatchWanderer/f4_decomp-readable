@@ -471,7 +471,7 @@ public:
     unsigned int Add(const T& item);
 
     T& operator[](uint32_t index) {
-        void* buffer = ((count & 0x80000000u) != 0) ? static_cast<void*>(inlineData) : data;
+        void* buffer = ((count & 0x80000000u) != 0) ? inlineData : data;
         return reinterpret_cast<T*>(buffer)[index];
     }
 };
@@ -962,7 +962,7 @@ public:
     BSTSmartPointer(const BSTSmartPointer& rOther) : pPtr(rOther.pPtr) { Attach(); }
 
     template <class Y>
-    BSTSmartPointer(const BSTSmartPointer<Y>& rOther) : pPtr(static_cast<T*>(rOther.pPtr)) { Attach(); }
+    BSTSmartPointer(const BSTSmartPointer<Y>& rOther) : pPtr(rOther.pPtr) { Attach(); }
 
     ~BSTSmartPointer() { RefManager::Release(pPtr); }
 
@@ -1145,7 +1145,7 @@ public:
     BSTSmartPointer(const BSTSmartPointer& rOther) : pPtr(rOther.pPtr) { Attach(); }
 
     template <class Y>
-    BSTSmartPointer(const BSTSmartPointer<Y>& rOther) : pPtr(static_cast<T*>(rOther.pPtr)) { Attach(); }
+    BSTSmartPointer(const BSTSmartPointer<Y>& rOther) : pPtr(rOther.pPtr) { Attach(); }
 
     ~BSTSmartPointer() { RefManager::Release(pPtr); }
 

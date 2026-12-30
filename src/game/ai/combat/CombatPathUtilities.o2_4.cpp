@@ -55,7 +55,7 @@ Destination* CombatPathT<Path, Request, Destination>::GetPathDestination( uint32
     }
     if ( CombatPathDestinationRefs_GetClassType_uiclassType == typeId )
     {
-        return static_cast<Destination*>( this );
+        return this;
     }
     return nullptr;
 }

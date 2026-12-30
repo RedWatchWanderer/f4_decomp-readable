@@ -937,7 +937,7 @@ public:
 // src: PC_PDB_2019 0x14232a330
 Scaleform::Render::CacheablePrimitive::CacheablePrimitive(bool masksPresent)
 {
-    RefCountImplCore* core = (RefCountImplCore*)this;
+    RefCountImplCore* core = this;
     core->vftable = (void**)Scaleform_RefCountImplCore_vftable;
     core->RefCount = 1;
     core->vftable = (void**)Scaleform_Render_CacheablePrimitive_vftable_RefCountBase;
@@ -6822,7 +6822,7 @@ struct AllocatorDH
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }

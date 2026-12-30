@@ -4112,7 +4112,7 @@ void Script_SetRigidBodyMassBase(Effect* self, float value)
     params.m_ucField38 = 1;
 
     void* result = self->m_pVTable->GetResult(self, value);
-    bhkWorld_DoObjects(result, &params, (void*)SetRBMass);
+    bhkWorld_DoObjects(result, &params, SetRBMass);
 }
 
 // @f4 0x1404f3f10
@@ -4256,7 +4256,7 @@ bool Script::PlayGroupFunction(const SCRIPT_PARAMETER *apParameters,
       NiAVObject *p3D = apRefObject->Get3D();
       if (p3D) {
         NiControllerManager *pManager = NiControllerManager::GetNiControllerManager(
-            reinterpret_cast<NiObjectNET *>(p3D));
+            p3D);
         if (pManager) {
           NiControllerSequence *pSequence =
               NiControllerManager_GetSequenceByName(pManager, BSFixedString(animGroupInfo[eAnimGroup]));
@@ -8075,7 +8075,7 @@ unsigned char Script_StartQuestFunction(unsigned __int64 auiArg0, unsigned __int
 	{
 	return (unsigned char)parseParameters;
 	}
-	Type1_0* v0 = (Type1_0*)kLocalm10.p0;
+	Type1_0* v0 = kLocalm10.p0;
 	unsigned __int64 v2;
 	v2 = parseParameters;
 	if (v0)
@@ -8267,7 +8267,7 @@ public:
         }
         _Impl = _Ptr;
     }
-    bool _Local() const { return (const void*)_Impl == (const void*)&_Space; }
+    bool _Local() const { return _Impl == (const void*)&_Space; }
 
     union
     {
@@ -15824,7 +15824,7 @@ bool Cmd_UnequipItem_Execute(const SCRIPT_PARAMETER* parameters, const char* com
                 instance.BGSObjectInstance_ctor_TESForm(object, NULL);
                 ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, actor, &instance, 1, slot, 0xFFFFFFFF, true, preventEquip, true, false, NULL);
                 UnequipItemRelease(instance.instanceData);
-                if (reinterpret_cast<TESObjectREFR*>(actor) == TESObjectREFR_pPlayerRefr && !silent) {
+                if (actor == TESObjectREFR_pPlayerRefr && !silent) {
                     text.data = NULL;
                     text.sizes = 0;
                     BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&text, "%s %s.", TESFullName_GetFullName_TESForm(item), sUnequipItemOnPlayer_uValue_str);

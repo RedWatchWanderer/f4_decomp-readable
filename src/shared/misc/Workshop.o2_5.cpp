@@ -758,7 +758,7 @@ class TESWorldSpace;
 class TESObjectCELL {
 public:
     TESWorldSpace* GetWorldSpace() const {
-        const uint16_t flags = *reinterpret_cast<const uint16_t*>(reinterpret_cast<const char*>(this) + 0x40);
+        const uint16_t flags = *(reinterpret_cast<const char*>(this) + 0x40);
         return flags & 1 ? 0 : *reinterpret_cast<TESWorldSpace* const*>(reinterpret_cast<const char*>(this) + 0xc8);
     }
     bool InSameSpace(const TESObjectCELL* other) const {
@@ -2143,7 +2143,7 @@ void Workshop::PrepareMovingStackedWires()
         SplineUtils_ForEachAttachedSpline_lambda_1f28c847(spref.m_pObject, arFunc);
         if (m_pObject != nullptr)
         {
-            BSHandleRefObject* handleRef = static_cast<BSHandleRefObject*>(m_pObject);
+            BSHandleRefObject* handleRef = m_pObject;
             if ((_InterlockedDecrement(reinterpret_cast<long*>(&handleRef->m_uiRefCount)) & 0x3FF) == 0)
                 handleRef->DeleteThis();
         }
@@ -2292,7 +2292,7 @@ bool Workshop_lambda_251a9a04_operator_call(LambdaClosure* self, TESFormLike* aF
         case 4:
         {
             FormFunctor* container = (FormFunctor*)self->container;
-            if (aForm != (TESFormLike*)container->pElements)
+            if (aForm != container->pElements)
             {
                 RetValFunctor functor;
                 functor.retVal = reinterpret_cast<unsigned char*>(&aForm);

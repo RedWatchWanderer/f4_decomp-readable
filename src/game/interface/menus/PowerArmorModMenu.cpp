@@ -101,7 +101,7 @@ char* PowerArmorModMenu_ctor(char* self)
     *reinterpret_cast<char**>(self) = PowerArmorModMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>((self + 0x10)) = PowerArmorModMenu_vftable_BSInputEventUser;
     WorkbenchMenuBase_ModChoiceData_ctor_TESBoundObject((self + 0x810), 0, 0, 0);
-    *reinterpret_cast<uint8_t*>((self + 0x848)) = 0x0;
+    *((self + 0x848)) = 0x0;
     return self;
 }
 }   // namespace ns_PowerArmorModMenu_ctor

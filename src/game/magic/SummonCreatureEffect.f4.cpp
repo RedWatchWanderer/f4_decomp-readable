@@ -879,7 +879,7 @@ public:
             unsigned int uiNewPosition = iBufferPosition + auiSize;
             if (uiNewPosition > iBufferSize)
                 ExpandBuffer(uiNewPosition);
-            *reinterpret_cast<bool*>(Buffer.pBuffer + iBufferPosition) = bValue;
+            *(Buffer.pBuffer + iBufferPosition) = bValue;
             iBufferPosition = uiNewPosition;
         }
         else
@@ -1124,15 +1124,15 @@ void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *apLoadGameBuffer)
     char home_8;
 
     MemoryContextScope ctx0(0x5c);
-    ((ActiveEffect *)((uint8_t *)self))->ActiveEffect::LoadGame((BGSLoadFormBuffer *)(apLoadGameBuffer));
-    ((BGSLoadGameBuffer *)((uint8_t *)apLoadGameBuffer))->LoadDataEndian((void *)(self + 0xc0), 1, 1);
-    ((BGSLoadGameBuffer *)((uint8_t *)apLoadGameBuffer))->LoadDataEndian((void *)(self + 0xc1), 1, 1);
-    ((BGSLoadGameBuffer *)((uint8_t *)apLoadGameBuffer))->LoadDataEndian((void *)(self + 0xc2), 1, 1);
-    ((BGSLoadGameBuffer *)((uint8_t *)apLoadGameBuffer))->LoadDataEndian((void *)(self + 0x98), 0xc, 4);
-    ((BGSLoadGameBuffer *)((uint8_t *)apLoadGameBuffer))->LoadDataEndian((void *)(self + 0xa4), 0xc, 4);
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5 ((uint8_t *)apLoadGameBuffer, (uint8_t *)(self + 0xb0));
+    ((ActiveEffect *)(self))->ActiveEffect::LoadGame((BGSLoadFormBuffer *)(apLoadGameBuffer));
+    ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)(self + 0xc0), 1, 1);
+    ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)(self + 0xc1), 1, 1);
+    ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)(self + 0xc2), 1, 1);
+    ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)(self + 0x98), 0xc, 4);
+    ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)(self + 0xa4), 0xc, 4);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5 (apLoadGameBuffer, (uint8_t *)(self + 0xb0));
     home_8 = '\0';
-    ((BGSLoadGameBuffer *)((uint8_t *)apLoadGameBuffer))->LoadDataEndian((void *)((uint8_t *)&home_8), 1, 1);
+    ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)((uint8_t *)&home_8), 1, 1);
     if (home_8 != '\0') {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);

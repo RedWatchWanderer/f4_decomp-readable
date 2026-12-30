@@ -128,7 +128,7 @@ public:
     const_iterator begin() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(this->data)); }
     const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(this->data) + size); }
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
+    const T& operator[](uint32_t auiIndex) const { return this->data[auiIndex]; }
 
     void Insert(uint32_t auiIndex, const T& arItem) {
         BSTArrayAllocatorFunctor<Allocator> functor(this);
@@ -567,7 +567,7 @@ void Entries::LoadGame(const Template::Groups* apTemplate, BGSLoadFormBuffer* ap
         apLoadGameBuffer->LoadDataEndian(&usidLink, 2, 2);
         Template::Entry* pTemplateEntry = 0;
         if (apTemplate) {
-            pTemplateEntry = reinterpret_cast<Template::Entry*>(apTemplate->GetEntryByID(usidLink));
+            pTemplateEntry = apTemplate->GetEntryByID(usidLink);
         }
         if (pTemplateEntry) {
             Entry* pEntry = static_cast<Entry*>(BGSCharacterTint_Entry_Create(pTemplateEntry));
@@ -1208,7 +1208,7 @@ void MemoryManager_UpdateInitState(void*, int*);
 
 static inline void ensureAllocator_1402a5750()
 {
-    if ((*reinterpret_cast<uint32_t*>(&MemoryManager_Instance_uiinitFence)) != 2)
+    if ((*&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_UpdateInitState(reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer), reinterpret_cast<int*>(reinterpret_cast<uint32_t*>(&MemoryManager_Instance_uiinitFence)));
 }
 
@@ -2087,7 +2087,7 @@ struct StateController
     {
         const size_t stateTableOffset = 0x28;
         return *reinterpret_cast<const StateTable*>(
-            reinterpret_cast<const char*>(this) + stateTableOffset);
+            this + stateTableOffset);
     }
 };
 
@@ -3649,7 +3649,7 @@ next:
         {
             if (keepOrder)
             {
-                uint32_t index = (uint32_t)(it.entry - static_cast<ColorEntry*>(list->data));
+                uint32_t index = (uint32_t)(it.entry - list->data);
                 uint32_t after = list->size - index - 1;
                 uint32_t count = after < 1 ? after : 1;
                 list->MoveItems(list->data, index, list->size - count, count, sizeof(ColorEntry));
@@ -3658,7 +3658,7 @@ next:
             }
             else
             {
-                uint32_t index = (uint32_t)(it.entry - static_cast<ColorEntry*>(list->data));
+                uint32_t index = (uint32_t)(it.entry - list->data);
                 if (list->size == 1)
                 {
                     if (list->data)
@@ -5483,7 +5483,7 @@ TextureSet* TextureSet::BGSCharacterTint_Template_TextureSet_ctor(unsigned int n
 #ifdef __clang__
     // Empty destructor calls do not install a vptr under Clang.
     extern void* textureSetTable[] __asm__("??_7TextureSet@Template@BGSCharacterTint@ns_BGSCharacterTint_Template_TextureSet_ctor@@6B@");
-    *reinterpret_cast<void***>(this) = textureSetTable;
+    *this = textureSetTable;
 #else
     this->TextureSet::~TextureSet();
 #endif
@@ -5714,7 +5714,7 @@ struct TintEntry {
     PaletteStringCS kName;
     PaletteCondition kCondition;
     void* pPad;
-    ~TintEntry() { pVtbl = (void*)BGSCharacterTint_Template_Entry_vftable; }
+    ~TintEntry() { pVtbl = BGSCharacterTint_Template_Entry_vftable; }
 };
 struct Palette : TintEntry {
     PaletteString cMaskTextureName;

@@ -117,7 +117,7 @@ void hkpLinearParametricCurve_dtor(hkbBlenderGeneratorInternalState_x* self)
 {
     hkArrayClear(self->weights, 4);
     hkArrayClear(self->children, 16);
-    new ((void*)self) hkBaseObject();
+    new (self) hkBaseObject();
 }
 }   // namespace ns_hkpLinearParametricCurve_dtor
 

@@ -490,7 +490,7 @@ Registry* ActiveSetForMotionDrivenActorDescription_ctor(Registry* registry)
     BSTArrayBase_ctor(&registry->properties);
     registry->bindingCapacity = 0x80000000u;
     BSTArrayBase_ctor(&registry->bindings);
-    RegistryDefaults* defaults = static_cast<RegistryDefaults*>(registry);
+    RegistryDefaults* defaults = registry;
     BSTSingletonExplicit_pInstanceS_ActiveSetForMotionDrivenActorDescription = static_cast<Registry*>(defaults);
 
     NameArray names;
@@ -663,7 +663,7 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescr
     BSTArrayBase_ctor(&registry->properties);
     registry->bindingCapacity = 0x80000000u;
     BSTArrayBase_ctor(&registry->bindings);
-    RegistryDefaults* defaults = static_cast<RegistryDefaults*>(registry);
+    RegistryDefaults* defaults = registry;
     BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenTargetPosAndVelTweenerActorDescription = static_cast<Registry*>(defaults);
 
     NameArray names;
@@ -830,7 +830,7 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription_ct
     BSTArrayBase_ctor(&registry->properties);
     registry->bindingCapacity = 0x80000000u;
     BSTArrayBase_ctor(&registry->bindings);
-    RegistryDefaults* defaults = static_cast<RegistryDefaults*>(registry);
+    RegistryDefaults* defaults = registry;
     BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenUpdateToFaceTargetDescription = static_cast<Registry*>(defaults);
 
     NameArray names;
@@ -997,7 +997,7 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenFixedDeltaTweenerActorDescriptio
     BSTArrayBase_ctor(&registry->properties);
     registry->bindingCapacity = 0x80000000u;
     BSTArrayBase_ctor(&registry->bindings);
-    RegistryDefaults* defaults = static_cast<RegistryDefaults*>(registry);
+    RegistryDefaults* defaults = registry;
     BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenFixedDeltaTweenerActorDescription = static_cast<Registry*>(defaults);
 
     NameArray names;
@@ -1159,7 +1159,7 @@ Registry* ActiveSetForPlannerDirectControlActorDescription_ctor(Registry* regist
     BSTArrayBase_ctor(&registry->properties);
     registry->bindingCapacity = 0x80000000u;
     BSTArrayBase_ctor(&registry->bindings);
-    RegistryDefaults* defaults = static_cast<RegistryDefaults*>(registry);
+    RegistryDefaults* defaults = registry;
     BSTSingletonExplicit_pInstanceS_ActiveSetForPlannerDirectControlActorDescription = static_cast<Registry*>(defaults);
 
     NameArray names;
@@ -1316,7 +1316,7 @@ Registry* ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription_ctor(R
     BSTArrayBase_ctor(&registry->properties);
     registry->bindingCapacity = 0x80000000u;
     BSTArrayBase_ctor(&registry->bindings);
-    RegistryDefaults* defaults = static_cast<RegistryDefaults*>(registry);
+    RegistryDefaults* defaults = registry;
     BSTSingletonExplicit_pInstanceS_ActiveSetForAnimationDrivenAllowPlannerRotationActorDescription = static_cast<Registry*>(defaults);
 
     NameArray names;
@@ -1487,7 +1487,7 @@ Registry* ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescrip
     BSTArrayBase_ctor(&registry->properties);
     registry->bindingCapacity = 0x80000000u;
     BSTArrayBase_ctor(&registry->bindings);
-    RegistryDefaults* defaults = static_cast<RegistryDefaults*>(registry);
+    RegistryDefaults* defaults = registry;
     BSTSingletonExplicit_pInstanceS_ActiveSetForGraphDrivenAnimationDrivenAllowPlannerRotationActorDescription = static_cast<Registry*>(defaults);
 
     NameArray names;
@@ -2169,7 +2169,7 @@ struct SmallArr {
     };
     uint32_t size;
 
-    void* Data() { return local ? (void*)inlineBuf : buf; }
+    void* Data() { return local ? inlineBuf : buf; }
     void Clear();
 };
 

@@ -60,7 +60,7 @@ public:
 };
 
 BSScaleformImageLoader::BSScaleformImageLoader(Scaleform::Render::TextureManager* apTextureManager)
-    : Scaleform::GFx::ImageCreator(apTextureManager), TextureDataMap((void*)BSTScatterTableKernel_deadbeef_BSScaleformImageLoader)
+    : Scaleform::GFx::ImageCreator(apTextureManager), TextureDataMap(BSTScatterTableKernel_deadbeef_BSScaleformImageLoader)
 {
 }
 }   // namespace ns_BSScaleformImageLoader_ctor

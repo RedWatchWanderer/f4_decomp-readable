@@ -314,7 +314,7 @@ void ActorEquipManager_ToggleEquipSpell(unsigned __int64 auiArg0, Arg1* apArg1, 
 	{
 	BGSObjectInstance_ctor_TESForm(&kLocalm18, auiArg2, 0);
 	unsigned __int64 desiredEquipSlot = ActorEquipManager_GetDesiredEquipSlot(auiArg0, apArg1, &kLocalm18);
-	Type2_8* v0 = (Type2_8*)kLocalm18.p8;
+	Type2_8* v0 = kLocalm18.p8;
 	if (v0)
 	{
 	if (!_InterlockedDecrement(&v0->u8))

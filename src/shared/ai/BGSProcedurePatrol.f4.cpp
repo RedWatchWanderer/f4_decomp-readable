@@ -716,7 +716,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -2197,7 +2197,7 @@ class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
 public:
     BSTSmallArrayHeapAllocator() { uiCapacity = 0x80000000; }
 
-    void* QBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(cLocalBuffer) : pHeapBuffer; }
+    void* QBuffer() { return (uiCapacity & 0x80000000) ? cLocalBuffer : pHeapBuffer; }
 
     union {
         void* pHeapBuffer;

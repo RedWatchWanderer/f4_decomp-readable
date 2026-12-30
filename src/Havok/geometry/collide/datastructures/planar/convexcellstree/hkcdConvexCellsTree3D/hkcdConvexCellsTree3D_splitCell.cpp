@@ -134,7 +134,7 @@ public:
 		poly.setMaterialId(materialId);
 		poly.setSupportPlaneId(supportPlaneId);
 
-		hkUint32* planes = reinterpret_cast<hkUint32*>(&poly.m_supportId);
+		hkUint32* planes = &poly.m_supportId;
 		planes[numDataElem] |= END_PAYLOAD_FLAG;
 
 		return polyId;
@@ -207,7 +207,7 @@ public:
 		Cell& cell = accessCell(cellId);
 		cell.m_flags = 0;
 
-		hkUint32* polys = reinterpret_cast<hkUint32*>(&cell.m_flags);
+		hkUint32* polys = &cell.m_flags;
 		polys[numBoundaryPolys] |= END_PAYLOAD_FLAG;
 
 		return cellId;

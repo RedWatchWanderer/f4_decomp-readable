@@ -375,7 +375,7 @@ void LOSEventHandler::RegisterForDirectLOSEventsImpl(const ObjectSmartPointer* a
             LOSDirectEventData* pNew = (LOSDirectEventData*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, false);
             LOSEventData* pEvent =
                 pNew != nullptr
-                    ? (LOSEventData*)GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer(pNew, apObject, aViewer, aTarget, aeType, asSourceNode, asTargetNode)
+                    ? GameScript_Internal_LOSDirectEventData_ctor_BSTSmartPointer(pNew, apObject, aViewer, aTarget, aeType, asSourceNode, asTargetNode)
                     : nullptr;
 
             if (pEvent != nullptr)
@@ -4068,7 +4068,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_4713f507_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if ((void*)apArg1->m10 == (void*)BSFixedString_QEmptyString_empty)
+        if (apArg1->m10 == (void*)BSFixedString_QEmptyString_empty)
         {
             BSsprintf_char_uint64(tmp, 0x400, "Unknown LOS event type %u", apArg1->m8->m0->m0);
             BSFixedString_operator_shl(&apArg1->m10, tmp);
@@ -4365,7 +4365,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };

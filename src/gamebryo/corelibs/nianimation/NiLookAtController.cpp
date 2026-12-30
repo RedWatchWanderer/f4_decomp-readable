@@ -121,7 +121,7 @@ public:
 // Loads the time controller part, the 16-bit flags, then the link to the look-at target.  src: modding community (NiObject::LoadBinary)
 void NiLookAtController::LoadBinary(NiStream* stream) {
     NiTimeController_LoadBinary(this, stream);
-    GetInput(stream)->Read(reinterpret_cast<char*>(this) + 0x48, 2);
+    GetInput(stream)->Read(this + 0x48, 2);
     NiStream_ReadLinkID(stream);
 }
 }   // namespace ns_NiLookAtController_LoadBinary

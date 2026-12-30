@@ -2009,7 +2009,7 @@ void BSFaceGenUtils_AddHeadPartOnActor(BSFaceGenUtils* apThis, Actor* apActor)
     if (apThis != 0)
     {
         void* result = apThis->vf139(0);
-        Object2* result2 = (Object2*)apThis->vf129();
+        Object2* result2 = apThis->vf129();
         void* result3 = Actor_GetNPC(apThis);
         BSFaceGenUtils* value16 = (BSFaceGenUtils*)apThis;
         if (result3 != 0)

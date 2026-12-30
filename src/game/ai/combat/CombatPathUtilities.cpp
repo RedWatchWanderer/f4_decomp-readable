@@ -1355,7 +1355,7 @@ Object* CombatPathUtilities_BuildStraightPath_BSPathingLocation(void* apArg1, vo
     Object* value5;
     if (result2 != 0)
     {
-        Object* result3 = (Object*)BSPathingSolution_ctor(result2);
+        Object* result3 = BSPathingSolution_ctor(result2);
         value5 = result3;
     }
     else
@@ -1840,7 +1840,7 @@ extern "C" void MemoryManager_Deallocate(uint64_t* heap, Request* object, int mo
 
 static inline void ReleaseRequest(Request* request)
 {
-    if (request && _InterlockedDecrement(reinterpret_cast<long*>(&request->refCount)) == 0) {
+    if (request && _InterlockedDecrement(&request->refCount) == 0) {
         BSPathingSolution_dtor(request);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(reinterpret_cast<MemoryManager*>(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), reinterpret_cast<int32_t*>(&MemoryManager_Instance_uiinitFence));
@@ -1895,12 +1895,12 @@ bool CombatPathUtilities_GetCurrentPath(void* provider, Dest* dest)
         StoredValue stored;
         stored.request = request;
         if (stored.request)
-            _InterlockedIncrement(reinterpret_cast<long*>(&stored.request->refCount));
+            _InterlockedIncrement(&stored.request->refCount);
         Request* held = stored.request;
         stored.value = value;
         BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper(dest, &stored);
         dest->value = value;
-        if (held && _InterlockedDecrement(reinterpret_cast<long*>(&held->refCount)) == 0) {
+        if (held && _InterlockedDecrement(&held->refCount) == 0) {
             Request* toRelease = stored.request;
             BSPathingSolution_dtor(toRelease);
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -2982,7 +2982,7 @@ void CombatPathingTweener::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hc, sp);
         struct ActorRef { Actor* p; };
         ActorRef ar = { sp };
-        apSaveGameBuffer->SaveFormID((const TESForm*)ar.p, 0);
+        apSaveGameBuffer->SaveFormID(ar.p, 0);
         if (ar.p)
             releaseRefr(ar.p);
     }
@@ -3393,7 +3393,7 @@ static inline const void* PointsOrNull(const PathSource* source)
 
 static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 {
-    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)((Reference*)reference), PointsOrNull(self->params->source));
+    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)(reference), PointsOrNull(self->params->source));
     float radius = self->params->radius;
     return distance > radius * radius;
 }
@@ -6729,7 +6729,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -6828,7 +6828,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -6928,11 +6928,11 @@ public:
     ~BSTArray() { Clear(true); }
 
     ElementType& operator[](unsigned int aiIndex) { return static_cast<ElementType*>(this->QBuffer())[aiIndex]; }
-    const ElementType& operator[](unsigned int aiIndex) const { return static_cast<const ElementType*>(this->QBuffer())[aiIndex]; }
+    const ElementType& operator[](unsigned int aiIndex) const { return this->QBuffer()[aiIndex]; }
 
     void Clear(bool abFreeMemory)
     {
-        ElementType* item = static_cast<ElementType*>(this->QBuffer());
+        ElementType* item = this->QBuffer();
         if (item)
         {
             unsigned int count = size;
@@ -7044,7 +7044,7 @@ BSContainer::ForEachResult CombatPathingSolution::ForEachPathSegment(const Locat
         for (unsigned int i = startIndex; i < spPath->CurrentPathingNodes.size - 1 && result == BSContainer::Continue; ++i)
         {
             float startFraction = (i == startIndex) ? fPosition - static_cast<float>(startIndex) : 0.0f; // Q14: the first segment's fraction, kept for the bytes (420 B with it, 426 B without; the PDB lists no such local)
-            const NiPoint3* startLocation = (i == startIndex) ? static_cast<const NiPoint3*>(&currentPathLocation) : &spPath->CurrentPathingNodes[i].Location; // Q14: the segment's start point, kept for the bytes (420 B with it, 419 B without; the PDB lists no such local)
+            const NiPoint3* startLocation = (i == startIndex) ? &currentPathLocation : &spPath->CurrentPathingNodes[i].Location; // Q14: the segment's start point, kept for the bytes (420 B with it, 419 B without; the PDB lists no such local)
             const NiPoint3* endLocation = &spPath->CurrentPathingNodes[i + 1].Location; // Q14: the segment's end point, kept for the bytes (420 B either way, but without it the instruction scheduling differs; the PDB lists no such local)
             result = arFunctor.CombatPathUtilities_lambda_3d75c1ac_operator_call(Segment(
                 *startLocation,
@@ -17060,7 +17060,7 @@ LocalAutoRegisterFactory* __fastcall AutoRegisterFactory_ctor_CombatPathRequestF
     LocalAutoRegisterFactory* pThis,
     unsigned int* aIdentifier) // src: PDB 1.10.155
 {
-    pThis->__vftable = (const void*)AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_55;
+    pThis->__vftable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_55;
     LocalAutoRegisterFactory* thisa = pThis;
     BSTFactoryManager* pManager = BSTSingletonImplicit_QInstance_CombatObjectBase();
     BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&pManager->Factories, aIdentifier, (void**)&thisa);
@@ -18457,7 +18457,7 @@ LocalAutoRegisterFactory* __fastcall AutoRegisterFactory_ctor_CombatPath_CombatP
     LocalAutoRegisterFactory* pThis,
     unsigned int* aIdentifier) // src: PDB 1.10.155
 {
-    pThis->__vftable = (const void*)AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_35;
+    pThis->__vftable = AutoRegisterFactory_vftable_BSTDerivedCreator_CombatPathT_CombatSharedPathT_35;
     LocalAutoRegisterFactory* thisa = pThis;
     BSTFactoryManager* pManager = BSTSingletonImplicit_QInstance_CombatObjectBase();
     BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&pManager->Factories, aIdentifier, (void**)&thisa);
@@ -20566,7 +20566,7 @@ LocalAutoRegisterFactory* __fastcall AutoRegisterFactory_ctor_CombatPathingGoalP
     LocalAutoRegisterFactory* pThis,
     unsigned int* aIdentifier) // src: PDB 1.10.155
 {
-    pThis->__vftable = (const void*)AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat;
+    pThis->__vftable = AutoRegisterFactory_vftable_CombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat;
     LocalAutoRegisterFactory* thisa = pThis;
     BSTFactoryManager* pManager = BSTSingletonImplicit_QInstance_BSPathingRequest();
     BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_IBSTCreator_QuestPathingRequest_2(&pManager->Factories, aIdentifier, (void**)&thisa);
@@ -21556,7 +21556,7 @@ void CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(SharedSubRecord* tar
 SharedRecord* CombatPathRequestGeneric_ctor_CombatPathUtilities(SharedRecord* target, SharedRecord* source) {
     target->object = source->object;
     if (source->object) {
-        _InterlockedIncrement(reinterpret_cast<long*>(&source->object->refCount));
+        _InterlockedIncrement(&source->object->refCount);
     }
     CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(&target->sub, &source->sub);
     target->field70 = source->field70;

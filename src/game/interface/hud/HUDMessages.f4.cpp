@@ -201,7 +201,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         uint32_t currentCapacity = capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
-        new (&static_cast<T*>(data)[index]) T(item);
+        new (&data[index]) T(item);
     }
 };
 
@@ -676,7 +676,7 @@ struct BSTOptional {
     BSTOptional() : hasValue(false) {}
     BSTOptional(const BSTOptional& other) : hasValue(false) {
         if (other.hasValue) {
-            new (static_cast<void*>(buffer)) T(other.Get());
+            new (buffer) T(other.Get());
             hasValue = true;
         }
     }
@@ -872,7 +872,7 @@ OptionalEntry* OptionalEntry::BSTOptional_ShowHUDMessageEvent_ctor_HUDMessages(c
 {
     hasValue = false;
     if (other.hasValue) {
-        ::new (static_cast<void*>(&value)) Entry(other.value);
+        ::new (&value) Entry(other.value);
         hasValue = true;
     }
     return this;

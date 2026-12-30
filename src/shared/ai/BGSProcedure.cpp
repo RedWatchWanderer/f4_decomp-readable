@@ -651,7 +651,7 @@ void* PackageDataArray_GetAt(void* self, uint32_t index, void* arg)
 {
     void** items = *static_cast<void***>(self);
     void** element = &items[index];
-    if (*reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0x18) != 0) {
+    if (*(static_cast<char*>(self) + 0x18) != 0) {
         return *element;
     }
     return BGSPackageDataList_GetByUID(arg, *reinterpret_cast<uint8_t*>(element));
@@ -670,7 +670,7 @@ void* PackageDataArray_GetAt(void* self, uint32_t index, void* arg)
 {
     void** items = *static_cast<void***>(self);
     void** element = &items[index];
-    if (*reinterpret_cast<uint8_t*>(static_cast<char*>(self) + 0x18) != 0) {
+    if (*(static_cast<char*>(self) + 0x18) != 0) {
         return *element;
     }
     return BGSPackageDataList_GetByUID(arg, *reinterpret_cast<uint8_t*>(element));

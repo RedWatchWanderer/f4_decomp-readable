@@ -2997,7 +2997,7 @@ namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_dtor
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -3053,7 +3053,7 @@ namespace ns_BSTSmallArray_bhkCharProxyController_20_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -3851,7 +3851,7 @@ namespace ns_BSTArray_bhkCharProxyController_BSTSmallArrayHeapAllocator_160_Clea
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -3959,7 +3959,7 @@ const NiRTTI* bhkCharacterProxy::GetRTTI() const
 // @f4 0x141dc7af0
 namespace ns_bhkCharacterController_GetUp {
 struct Obj { char m_pad[1]; };
-Obj* bhkCharacterController_GetUp(Obj* self) { return (Obj*)((char*)self + 0x1d0); }
+Obj* bhkCharacterController_GetUp(Obj* self) { return (Obj*)(self + 0x1d0); }
 }   // namespace ns_bhkCharacterController_GetUp
 
 // @f4 0x141dc7b00
@@ -4105,7 +4105,7 @@ public:
 struct BhkCharProxyControllerPtrArraySmall160 : BSTSmallArrayHeapAllocator<160>, BSTArrayBase {
     void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
@@ -4509,7 +4509,7 @@ void SmallArray::BSTArray_RemoveFast_bhkCharProxyController(uint32_t index, uint
     uint32_t tail = base.size - index - removeCount;
     if (tail < count) count = tail;
     uint32_t newEnd = base.size - count;
-    void* data = (flags & 0x80000000) ? (void*)inlineData : heapData;
+    void* data = (flags & 0x80000000) ? inlineData : heapData;
     base.MoveItems(data, index, newEnd, count, 8);
     base.size -= removeCount;
 }
@@ -5207,7 +5207,7 @@ static inline void HkRemoveReference(void* p)
 
 void hknpBSCharacterProxy_setWorld(Object* apArg1, void* apArg2)
 {
-    if ((void*)apArg1->m38 != (void*)apArg2)
+    if (apArg1->m38 != apArg2)
     {
         if (apArg1->m38 != 0)
         {

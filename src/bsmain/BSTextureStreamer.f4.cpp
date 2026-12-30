@@ -34,7 +34,7 @@ public:
 };
 inline uint32_t decref_15(int64_t * v1, int64_t * v3)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *))(*v3 + 8))(v3);
     }
@@ -79,7 +79,7 @@ public:
 };
 inline uint32_t decref_16(int64_t * v1, int64_t * v3, int64_t * v4)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *, int64_t *))(*v3 + 8))(v3,v4);
     }
@@ -125,7 +125,7 @@ public:
 };
 inline uint32_t decref_16(int64_t * v1, int64_t * v3, int64_t * v4)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *, int64_t *))(*v3 + 8))(v3,v4);
     }

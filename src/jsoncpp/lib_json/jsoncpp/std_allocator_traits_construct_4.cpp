@@ -30,6 +30,6 @@ namespace std
     void allocator_traits<allocator<Json::PathArgument>>::construct<Json::PathArgument, Json::PathArgument const&>(
         allocator<Json::PathArgument>& _Al, Json::PathArgument* _Ptr, Json::PathArgument const& _V0)
     {
-        ::new (static_cast<void*>(_Ptr)) Json::PathArgument(_V0);
+        ::new (_Ptr) Json::PathArgument(_V0);
     }
 }

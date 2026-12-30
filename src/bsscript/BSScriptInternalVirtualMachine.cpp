@@ -7747,7 +7747,7 @@ unsigned int BSTArray_BSScript_Internal_FunctionMessage_BSTArrayHeapAllocator_Ad
 	{
 	v2->u0 = apArg1->u0;
 	v2->p8 = apArg1->p8;
-	Type3_8* v3 = (Type3_8*)apArg1->p8;
+	Type3_8* v3 = apArg1->p8;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u0);
@@ -7980,7 +7980,7 @@ unsigned int BSTArray_BSScript_Internal_SuspendedStack_BSTArrayHeapAllocator_Add
 	if (v1)
 	{
 	v1->p0 = apArg1->p0;
-	Type3_0* v3 = (Type3_0*)apArg1->p0;
+	Type3_0* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u0);
@@ -12681,7 +12681,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_616ebea3_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if ((void*)apArg1->m10 == (void*)BSFixedString_QEmptyString_empty)
+        if (apArg1->m10 == (void*)BSFixedString_QEmptyString_empty)
         {
             BSScript_FormatError_Stack(apArg1->m8->m0->m0, apArg1->m8->m8, 1, tmp, 0x400);
             BSFixedString_operator_shl(&apArg1->m10, tmp);
@@ -13071,7 +13071,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_86ddea8a_GetErrorMsg(Object
     if (!((*reinterpret_cast<int*>(&BSFixedString_QEmptyString_local_static_guard)) & 1))
     {
         (*reinterpret_cast<int*>(&BSFixedString_QEmptyString_local_static_guard)) |= 1;
-        BSFixedString_ctor_char((LocalObject*)(reinterpret_cast<uint64_t*>(&BSFixedString_QEmptyString_empty)), text);
+        BSFixedString_ctor_char((LocalObject*)(&BSFixedString_QEmptyString_empty), text);
         atexit_atonexit(reinterpret_cast<uint64_t*>(&atexit_BSFixedString_QEmptyString_empty_address));
     }
 

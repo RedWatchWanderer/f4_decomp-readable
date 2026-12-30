@@ -142,7 +142,7 @@ Elem* Iter::Next()
         remaining = 0;
         remaining = p ? next.cnt.n : 0;
         cur = (Elem*)p;
-        _mm_prefetch((const char*)p, _MM_HINT_T0);
+        _mm_prefetch(p, _MM_HINT_T0);
         next = Block();
     }
     Elem* r = cur;

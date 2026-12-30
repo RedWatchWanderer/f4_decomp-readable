@@ -644,9 +644,9 @@ XML_ParserFree(XML_Parser parser)
   if (_dtd)
 #endif /* XML_DTD */
     dtdDestroy(_dtd, (XML_Bool)!parentParser, &parser->m_mem);
-  FREE((void *)atts);
+  FREE(atts);
 #ifdef XML_ATTR_INFO
-  FREE((void *)attInfo);
+  FREE(attInfo);
 #endif
   FREE(groupConnector);
   FREE(buffer);

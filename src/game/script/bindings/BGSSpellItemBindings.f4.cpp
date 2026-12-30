@@ -225,7 +225,7 @@ BSScript::Variable GameScript::CastFunctor::operator()()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -337,7 +337,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(static_cast<TESObjectREFR*>(rEntry.spPointer.m_pObject));
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (static_cast<BSHandleRefObject*>(spSmartPointerOut.m_pObject)->uiRefCount >> 11) != iIndex)
+            (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
         {
             spSmartPointerOut = 0;
         }

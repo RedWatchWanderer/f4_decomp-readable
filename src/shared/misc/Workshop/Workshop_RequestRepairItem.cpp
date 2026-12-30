@@ -182,11 +182,11 @@ inline BSTArrayIterator<const T> end(const BSTArray<T, A>& arArray) {
 }
 template <class T, class A>
 inline BSTArrayIterator<T> begin(BSTArray<T, A>& arArray) {
-    return BSTArrayIterator<T>(arArray.size == 0 ? 0 : static_cast<T*>(arArray.data));
+    return BSTArrayIterator<T>(arArray.size == 0 ? 0 : arArray.data);
 }
 template <class T, class A>
 inline BSTArrayIterator<T> end(BSTArray<T, A>& arArray) {
-    return BSTArrayIterator<T>(arArray.size == 0 ? 0 : static_cast<T*>(arArray.data) + arArray.size);
+    return BSTArrayIterator<T>(arArray.size == 0 ? 0 : arArray.data + arArray.size);
 }
 
 typedef BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> RequiredItemArray;

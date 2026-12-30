@@ -364,7 +364,7 @@ class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
 public:
     __forceinline BSTArrayIterator<T> begin()
     {
-        T* first = static_cast<T*>(data);
+        T* first = data;
         if (size == 0)
             first = nullptr;
         return BSTArrayIterator<T>(first);
@@ -374,7 +374,7 @@ public:
     {
         if (size == 0)
             return BSTArrayIterator<T>(nullptr);
-        return BSTArrayIterator<T>(static_cast<T*>(data) + size);
+        return BSTArrayIterator<T>(data + size);
     }
 
     ~BSScrapArray() throw() {}

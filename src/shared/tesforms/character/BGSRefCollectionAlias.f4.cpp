@@ -38,7 +38,7 @@ public:
     }
 
     bool empty() const { return size == 0; }
-    T* GetData() const { return static_cast<T*>(data); }
+    T* GetData() const { return data; }
     iterator begin() { return iterator(!size ? 0 : static_cast<T*>(data)); }
 
     iterator end() { return iterator(!size ? 0 : static_cast<T*>(data) + size); }

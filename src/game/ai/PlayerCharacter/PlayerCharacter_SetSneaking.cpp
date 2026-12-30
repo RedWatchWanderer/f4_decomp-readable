@@ -120,7 +120,7 @@ public:
             const unsigned int uiEntryIndex = aHandle.iBits & 0x1fffff;
             const unsigned int uiEntryAge = aHandle.iBits & 0x3e00000;
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
-            spSmartPointerOut = static_cast<T*>(static_cast<BSHandleRefObject*>(rentry.spPointer));
+            spSmartPointerOut = (static_cast<BSHandleRefObject*>(rentry.spPointer));
             if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
                 spSmartPointerOut = 0;
         }
@@ -183,10 +183,10 @@ public:
 
     BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
     BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size); }
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
+    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer()); }
     BSTArrayConstIterator<T> end() const
     {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+        return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer() + size);
     }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
@@ -315,8 +315,8 @@ public:
     }
 
     bool QHasValue() const { return hasValue; }
-    T& QValue() { return *reinterpret_cast<T*>(&AlignedBuffer); }
-    const T& QValue() const { return *reinterpret_cast<const T*>(&AlignedBuffer); }
+    T& QValue() { return *&AlignedBuffer; }
+    const T& QValue() const { return *&AlignedBuffer; }
 
     std::_Align_type<char, sizeof(T)> AlignedBuffer; // 00
     bool hasValue;                                 // 01 for bool

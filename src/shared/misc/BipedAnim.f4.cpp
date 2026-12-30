@@ -1176,7 +1176,7 @@ template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance
 {
 public:
-    BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance((TESForm*)apObject, apInstanceData) {}
+    BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
 };
 
 class TBO_InstanceData : public BSIntrusiveRefCounted
@@ -2548,7 +2548,7 @@ public:
         {
             arspSmartPointerOut = 0;
         }
-        return static_cast<T*>(arspSmartPointerOut) != 0;
+        return arspSmartPointerOut != 0;
     }
 };
 
@@ -3100,7 +3100,7 @@ void BipedAnim::QueueBipedParts(IO_TASK_PRIORITY aePriority,
     TESObjectARMA::BGSArtObject *art =
         slot.armorAddon ? slot.armorAddon->artObject : 0;
     if (art)
-      queued->AddRequest(static_cast<TESModel *>(art), args);
+      queued->AddRequest(art, args);
     TESBipedModelForm *biped = TESBipedModelForm_GetFormAsBipedModel(slot.parent.object);
     if (biped) {
       const char *path = biped->GetConstraint();
@@ -4753,7 +4753,7 @@ public:
             const unsigned int uiEntryIndex = aHandle.QIndex();
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
-            spSmartPointerOut = static_cast<TESObjectREFR*>(rentry.spPointer.getPtr());
+            spSmartPointerOut = rentry.spPointer.getPtr();
             if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
             {
                 aHandle = 0;

@@ -974,12 +974,12 @@ void BSShaderProperty_ToggleMotionBlurRecurse(__int64 obj)
             ptr = ((Callback2)*(__int64*)((char*)*(__int64*)obj + 0x20))(obj);
             ptr2 = ptr;
             if (ptr != 0) {
-                value = *(unsigned short*)((char*)ptr + 0x132);
+                value = *(unsigned short*)(ptr + 0x132);
                 if (value != 0) {
                     cursor = 0;
                     count = value;
                     do {
-                        value2 = *(__int64*)((char*)cursor + *(__int64*)((char*)ptr2 + 0x128));
+                        value2 = *(__int64*)(cursor + *(__int64*)(ptr2 + 0x128));
                         if (value2 != 0) {
                             BSShaderProperty_ToggleMotionBlurRecurse(value2);
                         }
@@ -1512,12 +1512,12 @@ void BSShaderProperty_PrecacheTextures(BSShaderProperty*)
 // @f4 0x1427bccb0
 uint32_t BSLight_QAffectLand(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x175);
+    return *(static_cast<const unsigned char*>(self) + 0x175);
 }
 
 // @f4 0x1427bccc0
 struct Obj { char m_pad[1]; };
-Obj* BSFadeNode_QLightData(Obj* self) { return (Obj*)((char*)self + 0x140); }
+Obj* BSFadeNode_QLightData(Obj* self) { return (Obj*)(self + 0x140); }
 
 // @f4 0x1427bccd0
 // src: reasoned name

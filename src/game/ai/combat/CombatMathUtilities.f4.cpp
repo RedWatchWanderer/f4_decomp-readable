@@ -729,7 +729,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -832,7 +832,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -1112,7 +1112,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -1215,7 +1215,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -1318,7 +1318,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -1421,7 +1421,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -1524,7 +1524,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -1627,7 +1627,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -1925,7 +1925,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -2028,7 +2028,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -2915,7 +2915,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -3018,7 +3018,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -3121,7 +3121,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -3224,7 +3224,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -3327,7 +3327,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -3430,7 +3430,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -3533,7 +3533,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -4563,7 +4563,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -4666,7 +4666,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -4769,7 +4769,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -4872,7 +4872,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -4975,7 +4975,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -5078,7 +5078,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -6135,7 +6135,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -6238,7 +6238,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -6341,7 +6341,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -6444,7 +6444,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -6547,7 +6547,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -6650,7 +6650,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -7687,7 +7687,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -7790,7 +7790,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -7893,7 +7893,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -7996,7 +7996,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -8099,7 +8099,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -8202,7 +8202,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -9250,7 +9250,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -9353,7 +9353,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -9456,7 +9456,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -9559,7 +9559,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;
@@ -9662,7 +9662,7 @@ class BSTSmallArrayHeapAllocator
 public:
 	BSTSmallArrayHeapAllocator() { uiCapacity = 0; bLocal = 1; }
 	void BSTSmallArrayHeapAllocatorCore_Deallocate();
-	void* GetData() { return bLocal ? (void*)cBuffer : pHeap; }
+	void* GetData() { return bLocal ? cBuffer : pHeap; }
 
 	unsigned int uiCapacity : 31;
 	unsigned int bLocal : 1;

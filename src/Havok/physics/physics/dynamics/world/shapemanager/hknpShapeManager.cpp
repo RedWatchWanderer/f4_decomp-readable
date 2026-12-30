@@ -1544,7 +1544,7 @@ void hknpShapeManager_MutableShapeInfo_init(Object* apArg1, Object2* apArg2)
 {
     apArg1->m8 = apArg2;
     apArg1->m20 = 0;
-    Object3* result = (Object3*)apArg2->vf7(apArg2);
+    Object3* result = apArg2->vf7(apArg2);
     hkSignal1_subscribe_uchar(result, apArg1, hknpShapeManager_MutableShapeInfo_onShapeMutated, "hknpShapeManager");
     hkSignal0_subscribe(&result->m8, apArg1, hknpShapeManager_MutableShapeInfo_onShapeDestroyed, "hknpShapeManager");
 }

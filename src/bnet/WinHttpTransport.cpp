@@ -199,7 +199,7 @@ extern "C" void bnet_WinHttpTransport_DoAbort(Cls* self)
 // @f4 0x1426b7580
 uint32_t bnet_WinHttpTransport_DoIsCompleted(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x84);
+    return *(static_cast<const unsigned char*>(self) + 0x84);
 }
 
 // @f4 0x1426b7900

@@ -23,8 +23,8 @@ namespace _impl {
 template <class T, int N>
 struct FixedStorage {
     __declspec(align(8)) char acBytes[N * sizeof(T)];
-    T* Get() { return reinterpret_cast<T*>(acBytes); }
-    const T* Get() const { return reinterpret_cast<const T*>(acBytes); }
+    T* Get() { return acBytes; }
+    const T* Get() const { return acBytes; }
 };
 
 template <class T> class StdAllocator;
@@ -43,8 +43,8 @@ public:
 
     __forceinline size_t size() const { return m_uiSize; }
     __forceinline bool UsesFixed() const { return m_pFirst == m_pLast; }
-    __forceinline T* Fixed() { return reinterpret_cast<T*>(m_acFixed); }
-    __forceinline const T* Fixed() const { return reinterpret_cast<const T*>(m_acFixed); }
+    __forceinline T* Fixed() { return m_acFixed; }
+    __forceinline const T* Fixed() const { return m_acFixed; }
     __forceinline size_t HeapCapacity() const { return m_pEnd - m_pFirst; }
     __forceinline size_t capacity() const { return !UsesFixed() ? HeapCapacity() : N; }
 
@@ -90,7 +90,7 @@ public:
 
     size_t size() const { return m_uiSize; }
     bool UsesFixed() const { return m_pFirst == m_pLast; }
-    T** Fixed() { return reinterpret_cast<T**>(m_acFixed); }
+    T** Fixed() { return m_acFixed; }
     T* const* Fixed() const { return reinterpret_cast<T* const*>(m_acFixed); }
     size_t HeapCapacity() const { return m_pEnd - m_pFirst; }
     size_t capacity() const { return !UsesFixed() ? HeapCapacity() : N; }
@@ -107,7 +107,7 @@ public:
 
     void Reallocate(size_t auiCount)
     {
-        T** pNew = static_cast<T**>(bnet_impl_Memory_s_allocator(auiCount * sizeof(T*)));
+        T** pNew = (bnet_impl_Memory_s_allocator(auiCount * sizeof(T*)));
         size_t uiUsed = m_pLast - m_pFirst;
         for (size_t i = 0; i < uiUsed; ++i) {
             pNew[i] = m_pFirst[i];
@@ -353,14 +353,14 @@ namespace bnet
                     uint64_t uiIndex = &arValue - this->_Myfirst;
                     if (this->_Mylast == this->_Myend)
                         this->_Reserve(1);
-                    ::new ((void*)this->_Mylast) T(this->_Myfirst[uiIndex]);
+                    ::new (this->_Mylast) T(this->_Myfirst[uiIndex]);
                     ++this->_Mylast;
                 }
                 else
                 {
                     if (this->_Mylast == this->_Myend)
                         this->_Reserve(1);
-                    ::new ((void*)this->_Mylast) T(arValue);
+                    ::new (this->_Mylast) T(arValue);
                     ++this->_Mylast;
                 }
             }
@@ -385,7 +385,7 @@ namespace bnet
                     }
                     else
                     {
-                        ::new ((void*)((T*)aStorage + uiNewSize - 1)) T(arValue);
+                        ::new ((void*)(aStorage + uiNewSize - 1)) T(arValue);
                         ++uiSize;
                     }
                 }
@@ -584,14 +584,14 @@ namespace bnet
                     uint64_t uiIndex = &arValue - pFirst;
                     if (pLast == pEnd)
                         GrowBy(1);
-                    ::new ((void*)pLast) T(pFirst[uiIndex]);
+                    ::new (pLast) T(pFirst[uiIndex]);
                     ++pLast;
                 }
                 else
                 {
                     if (pLast == pEnd)
                         GrowBy(1);
-                    ::new ((void*)pLast) T(arValue);
+                    ::new (pLast) T(arValue);
                     ++pLast;
                 }
             }
@@ -614,7 +614,7 @@ namespace bnet
                     }
                     else
                     {
-                        ::new ((void*)((T*)aStorage + uiNewSize - 1)) T(arValue);
+                        ::new ((void*)(aStorage + uiNewSize - 1)) T(arValue);
                         ++uiSize;
                     }
                 }
@@ -934,14 +934,14 @@ namespace bnet
                     uint64_t uiIndex = &arValue - pFirst;
                     if (pLast == pEnd)
                         GrowBy(1);
-                    ::new ((void*)pLast) T(pFirst[uiIndex]);
+                    ::new (pLast) T(pFirst[uiIndex]);
                     ++pLast;
                 }
                 else
                 {
                     if (pLast == pEnd)
                         GrowBy(1);
-                    ::new ((void*)pLast) T(arValue);
+                    ::new (pLast) T(arValue);
                     ++pLast;
                 }
             }
@@ -964,7 +964,7 @@ namespace bnet
                     }
                     else
                     {
-                        ::new ((void*)((T*)aStorage + uiNewSize - 1)) T(arValue);
+                        ::new ((void*)(aStorage + uiNewSize - 1)) T(arValue);
                         ++uiSize;
                     }
                 }
@@ -1175,14 +1175,14 @@ namespace bnet
                     uint64_t uiIndex = &arValue - pFirst;
                     if (pLast == pEnd)
                         GrowBy(1);
-                    ::new ((void*)pLast) T(pFirst[uiIndex]);
+                    ::new (pLast) T(pFirst[uiIndex]);
                     ++pLast;
                 }
                 else
                 {
                     if (pLast == pEnd)
                         GrowBy(1);
-                    ::new ((void*)pLast) T(arValue);
+                    ::new (pLast) T(arValue);
                     ++pLast;
                 }
             }
@@ -1205,7 +1205,7 @@ namespace bnet
                     }
                     else
                     {
-                        ::new ((void*)((T*)aStorage + uiNewSize - 1)) T(arValue);
+                        ::new ((void*)(aStorage + uiNewSize - 1)) T(arValue);
                         ++uiSize;
                     }
                 }

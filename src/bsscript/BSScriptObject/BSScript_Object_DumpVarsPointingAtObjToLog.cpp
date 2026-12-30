@@ -99,7 +99,7 @@ public:
             _Impl = 0;
         }
     }
-    bool _Local() const { return (const void*)_Impl == (const void*)&_Space; }
+    bool _Local() const { return _Impl == (const void*)&_Space; }
 
     union
     {

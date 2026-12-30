@@ -407,7 +407,7 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
-    const T* GetData() const { return static_cast<const T*>(this->data); }
+    const T* GetData() const { return this->data; }
     const T& operator[](unsigned int i) const { return GetData()[i]; }
 };
 

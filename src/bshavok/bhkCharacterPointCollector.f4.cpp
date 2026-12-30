@@ -155,7 +155,7 @@ public:
     }
 
     iterator RemoveAt(iterator it) {
-        uint32_t uiIndex = static_cast<uint32_t>(it.pCurrent - static_cast<T*>(pBuffer));
+        uint32_t uiIndex = static_cast<uint32_t>(it.pCurrent - pBuffer);
         BSTArray_Remove_bhkCharacterPointCollector(this, uiIndex, 1);
         if (size == 0) {
             return iterator();

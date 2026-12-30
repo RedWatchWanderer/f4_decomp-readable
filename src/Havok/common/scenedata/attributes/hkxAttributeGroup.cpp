@@ -62,7 +62,7 @@ int* hkxAttributeGroup_getBoolValue(AttributeGroup* group, int* status, const ch
         text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(text, " not found in "));
         text = reinterpret_cast<char*>(hkOstream_operator_shl_hkStringPtr(reinterpret_cast<MessageBuilder*>(text), group));
         text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(text, " attribute group"));
-        hkError_messageWarning(0xabbaab81, reinterpret_cast<const char*>(textBuffer), "Attributes\\hkxAttributeGroup.cpp", 47);
+        hkError_messageWarning(0xabbaab81, textBuffer, "Attributes\\hkxAttributeGroup.cpp", 47);
         hkErrStream_dtor(reinterpret_cast<MessageBuilder*>(message));
     }
 

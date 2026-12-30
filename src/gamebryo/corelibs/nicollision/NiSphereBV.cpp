@@ -210,7 +210,7 @@ NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & k
     uint8_t s28[16];
     uint8_t s18[16];
 
-    ((NiPoint3 *)((uint8_t *)m_s38))->LoadBinary(*(NiStream *)(a1));
+    ((NiPoint3 *)(m_s38))->LoadBinary(*(NiStream *)(a1));
     ((NiPoint3 *)(s28))->LoadBinary(*(NiStream *)(a1));
     ((NiPoint3 *)(s18))->LoadBinary(*(NiStream *)(a1));
     v1 = *(int64_t **)(a1 + 0x398);

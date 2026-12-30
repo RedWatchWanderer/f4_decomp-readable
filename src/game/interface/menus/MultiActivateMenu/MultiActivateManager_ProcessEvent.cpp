@@ -134,8 +134,8 @@ class BSTSmallArrayHeapAllocatorCore
 public:
     uint32_t QAllocSize() const { return uiAllocSize; }
     void Deallocate();   // 0x141b11be0
-    void* QBuffer() { return uiUsingInternalBuffer ? static_cast<void*>(Buffer.InternalA) : Buffer.pExternal; }
-    const void* QBuffer() const { return uiUsingInternalBuffer ? static_cast<const void*>(Buffer.InternalA) : Buffer.pExternal; }
+    void* QBuffer() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
+    const void* QBuffer() const { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
     uint32_t uiAllocSize : 31;
     uint32_t uiUsingInternalBuffer : 1;
     union

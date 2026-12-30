@@ -1217,8 +1217,8 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 void hkbWorld_updateCharacter(float apArg1, void* apArg2, Object3* apArg3, void* apArg4)
 {
-    Object* result = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    Object* result = TlsGetValue(hkMonitorStream_m_instance);
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = "TthkbWorld::updateCharacter";
@@ -1246,8 +1246,8 @@ void hkbWorld_updateCharacter(float apArg1, void* apArg2, Object3* apArg3, void*
     {
         hkbRagdollDriver_preGenerate(apArg3->m40, apArg2, 0.0f);
     }
-    Object* result8 = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result8->m8 < (void*)result8->m18)
+    Object* result8 = TlsGetValue(hkMonitorStream_m_instance);
+    if (result8->m8 < result8->m18)
     {
         Object2* value14 = result8->m8;
         result8->m8->m0 = "Et";
@@ -1277,7 +1277,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkbSceneModifier(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 
@@ -1451,7 +1451,7 @@ public:
     void* allocate(int numBytes) {
         char* cur = static_cast<char*>(m_cur);
         char* next = cur + numBytes;
-        if (numBytes <= m_slabSize && next <= static_cast<char*>(m_end)) {
+        if (numBytes <= m_slabSize && next <= m_end) {
             m_cur = next;
             return cur;
         }
@@ -2485,7 +2485,7 @@ void hkbSceneCharacters_dtor(Object* buffer)
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
-    hkMapBase_clearAndDeallocate_uint64(buffer, reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc));
+    hkMapBase_clearAndDeallocate_uint64(buffer, &hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(buffer);
 }
 }   // namespace ns_hkbSceneCharacters_dtor

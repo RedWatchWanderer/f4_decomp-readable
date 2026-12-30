@@ -5037,7 +5037,7 @@ struct BSAutoMemContext {
 };
 
 void GameScript::FragmentSystem::GetOrCreateQuestFragments(uint32_t auiQuestFormID, BSTSmartPointer<QuestFragments>& arspFragments) {
-    BSTScatterTableBase<QuestMapTraits>* pMap = reinterpret_cast<BSTScatterTableBase<QuestMapTraits>*>(reinterpret_cast<char*>(this) + 8);
+    BSTScatterTableBase<QuestMapTraits>* pMap = reinterpret_cast<BSTScatterTableBase<QuestMapTraits>*>(this + 8);
     if (!pMap->GetAt(auiQuestFormID, arspFragments) || !arspFragments.pObject) {
         BSAutoMemContext memCtx(0x16);
         arspFragments = new QuestFragments();
@@ -5178,7 +5178,7 @@ struct BSAutoMemContext {
 };
 
 void GameScript::FragmentSystem::GetOrCreatePerkFragments(uint32_t auiFormID, BSTSmartPointer<PerkFragments>& arspFragments) {
-    BSTScatterTableBase<OuterMapTraits>* pMap = reinterpret_cast<BSTScatterTableBase<OuterMapTraits>*>(reinterpret_cast<char*>(this) + 0xe8);
+    BSTScatterTableBase<OuterMapTraits>* pMap = reinterpret_cast<BSTScatterTableBase<OuterMapTraits>*>(this + 0xe8);
     if (!pMap->GetAt(auiFormID, arspFragments) || !arspFragments.pObject) {
         BSAutoMemContext memCtx(0x16);
         arspFragments = new PerkFragments();
@@ -5319,7 +5319,7 @@ struct BSAutoMemContext {
 };
 
 void GameScript::FragmentSystem::GetOrCreateTerminalFragments(uint32_t auiFormID, BSTSmartPointer<TerminalFragments>& arspFragments) {
-    BSTScatterTableBase<OuterMapTraits>* pMap = reinterpret_cast<BSTScatterTableBase<OuterMapTraits>*>(reinterpret_cast<char*>(this) + 0x120);
+    BSTScatterTableBase<OuterMapTraits>* pMap = reinterpret_cast<BSTScatterTableBase<OuterMapTraits>*>(this + 0x120);
     if (!pMap->GetAt(auiFormID, arspFragments) || !arspFragments.pObject) {
         BSAutoMemContext memCtx(0x16);
         arspFragments = new TerminalFragments();

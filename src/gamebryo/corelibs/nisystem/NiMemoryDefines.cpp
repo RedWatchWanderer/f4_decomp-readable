@@ -1721,7 +1721,7 @@ void StartAddress_helper_18(__int64 obj, unsigned char unused)
     __int64 cursor;
     ptr = StartAddress_helper_11(obj + 41, 6);
     if (ptr != 0) {
-        value = *(__int64*)((char*)ptr + 8);
+        value = *(__int64*)(ptr + 8);
         value2 = ((Callback)imp_CreateFileW)(value, (int)(unsigned int)-1073741824, (int)((unsigned int)0 + 3), 0, 3, 0, 0);
         value3 = value2;
         if (value2 != -1) {
@@ -1730,7 +1730,7 @@ void StartAddress_helper_18(__int64 obj, unsigned char unused)
             if (ptr2 == 0) return;
             if (StartAddress_data != 0) {
                 value4 = ((Callback2)imp_beginthread)((__int64)StartAddress_helper_9, 0, ptr2);
-                *(__int64*)((char*)ptr3 + 0x18) = value4;
+                *(__int64*)(ptr3 + 0x18) = value4;
                 if (value4 != -1) {
                     cursor = (__int64)libpadDisconnect_data_2;
                     again:
@@ -1747,8 +1747,8 @@ void StartAddress_helper_18(__int64 obj, unsigned char unused)
             return;
         }
     }
-    if (*(unsigned char*)((char*)obj + 0x28) != 0) {
-        libpadDeleteDevice((unsigned int)*(int*)((char*)obj + 8));
+    if (*(unsigned char*)(obj + 0x28) != 0) {
+        libpadDeleteDevice((unsigned int)*(int*)(obj + 8));
     }
     StartAddress_helper_8(obj);
     return;

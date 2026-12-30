@@ -33,14 +33,14 @@ void png_set_sCAL_s(png_struct *png_ptr, png_info *info_ptr, int unit, const cha
         png_error(png_ptr, "Invalid sCAL height");
     info_ptr->scal_unit = (unsigned char)unit;
     ++lengthw;
-    info_ptr->scal_s_width = (char *)png_malloc_warn(png_ptr, lengthw);
+    info_ptr->scal_s_width = png_malloc_warn(png_ptr, lengthw);
     if (info_ptr->scal_s_width == 0) {
         png_warning(png_ptr, "Memory allocation failed while processing sCAL");
         return;
     }
     memcpy(info_ptr->scal_s_width, swidth, lengthw);
     ++lengthh;
-    info_ptr->scal_s_height = (char *)png_malloc_warn(png_ptr, lengthh);
+    info_ptr->scal_s_height = png_malloc_warn(png_ptr, lengthh);
     if (info_ptr->scal_s_height == 0) {
         png_free(png_ptr, info_ptr->scal_s_width);
         info_ptr->scal_s_width = 0;

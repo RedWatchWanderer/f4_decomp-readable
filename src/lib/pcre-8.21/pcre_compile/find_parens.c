@@ -554,7 +554,7 @@ int
 find_parens(compile_data *cd, const uschar *name, int lorn, BOOL xmode,
   BOOL utf8)
 {
-uschar *ptr = (uschar *)cd->start_pattern;
+uschar *ptr = cd->start_pattern;
 int count = 0;
 int rc;
 

@@ -51,7 +51,7 @@ public:
         *(uint64_t *)(self + 200) = 0;
         *(uint8_t ***)(self + 0xc0) = (uint8_t **)(&NiTPrimitiveArray_NiTObjectArray_NiPointer_NiAVObject_vftable);
         *(uint32_t *)(self + 0xd4) = 0x10000;
-        return (::NiObject *)((uint8_t *)self);
+        return (::NiObject *)(self);
     }
     return (::NiObject *)((uint8_t *)0x0);
 }

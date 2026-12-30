@@ -4978,7 +4978,7 @@ void Scaleform_GFx_MovieImpl_AddStickyVariableNode(__int64 obj, __int64 obj2, __
         if (value >= 0) {
             ptr4 = ptr3 + ((value + (value << 1) + 3) << 3);
             if (ptr4 != 0) {
-                ptr5 = *(__int64*)((char*)ptr4 + 8);
+                ptr5 = *(__int64*)(ptr4 + 8);
                 if (ptr5 != 0) {
                     value2 = *(__int64*)((char*)ptr2 + 8);
                     ptr6 = ptr5;
@@ -16037,7 +16037,7 @@ void Scaleform_GFx_MovieImpl_RemoveTopmostLevelCharacter(__int64 obj, __int64 va
             Scaleform_RefCountNTSImpl_Release(value3);
         }
         value4 = *(__int64*)ptr;
-        value5 = *(__int64*)((char*)ptr + 8);
+        value5 = *(__int64*)(ptr + 8);
         value6 = value4 + (index << 3);
         memmove_2(value6, value6 + 8, ((value5 - index) << 3) + -8);
         *(__int64*)((char*)ptr + 8) -= (__int64)1;

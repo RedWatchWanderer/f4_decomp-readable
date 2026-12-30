@@ -874,7 +874,7 @@ Elem* hkAllocateStack_char_hkSerializeUtil(int numElems) {
     uint8_t* next = cur + bytes;
     if (bytes <= r->m_stack.m_maxAllocSize && next <= r->m_stack.m_end) {
         r->m_stack.m_cur = next;
-        return (Elem*)cur;
+        return cur;
     }
     return (Elem*)hkLifoAllocator_allocateFromNewSlab(&r->m_stack, bytes);
 }
@@ -1348,7 +1348,7 @@ inline T* hkAllocateStackInline(int numElements)
 {
     hkLifoAllocator& allocator = hkStackAllocator();
     int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
-    return static_cast<T*>(allocator.blockAlloc(numBytes));
+    return allocator.blockAlloc(numBytes);
 }
 
 // Frees numElements Ts taken from the thread's Havok stack allocator.  src: modding community (Buffout 4 PDB)

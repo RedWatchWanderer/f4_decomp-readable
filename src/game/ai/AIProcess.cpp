@@ -545,7 +545,7 @@ unsigned int AIProcess_GetRunOnceProcedureIndex(Object*);
 
 unsigned char AIProcess_IsWandering(Object* apThis)
 {
-	Type1_20* p202 = (Type1_20*)apThis->p20;
+	Type1_20* p202 = apThis->p20;
 	Elem3_0* v4;
 	v4 = (Elem3_0*)p202;
 	if (p202)
@@ -567,7 +567,7 @@ unsigned char AIProcess_IsWandering(Object* apThis)
 	{
 	return 1;
 	}
-	v4 = (Elem3_0*)v3;
+	v4 = v3;
 	}
 	return 0;
 }
@@ -1986,7 +1986,7 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
         if (*(int *)((&Procedure_Action)[v2] + (int64_t)v3 * 4) == 0x37) {
             v1 = ((TESPackage *)(this_00))->IsScriptPackage();
             if (v1) {
-                ((TESObjectREFR *)((uint8_t *)a1))->SetCurrentSceneActionComplete((SCENE_ACTION_TYPE)(1));
+                ((TESObjectREFR *)(a1))->SetCurrentSceneActionComplete((SCENE_ACTION_TYPE)(1));
             }
             v5 = ((uint8_t *)(((AIProcess *)(self))->GetCommandPackage()));
             if (this_00 != v5) {
@@ -5582,7 +5582,7 @@ extern "C" int AIProcess_lambda_0eda5ac6_operator_call(void* self, Cls* arg)
 {
     void* p = *reinterpret_cast<void**>(arg);
     void* rdi = *reinterpret_cast<void**>(self);
-    if (*reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(p) + 0x1a) == 0x2b) {
+    if (*(static_cast<uint8_t*>(p) + 0x1a) == 0x2b) {
         EquippedWeaponData_ReleaseSounds(arg->unk20, 0);
         uint32_t v = arg->unk18;
         struct {

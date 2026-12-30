@@ -272,7 +272,7 @@ struct Identified {void* field0;void* field8;unsigned field10;int id;};
 struct Object {virtual void slot0();virtual void slot1();virtual Identified* First();virtual Identified* Second();};
 struct Node {Object* object;Node* next;Object*& Get(){return object;}Node* Next(){return next;}};
 struct List {void* field0;Node head;Object* TESRegionGrassObjectList_Find(int,int);};
-Object* List::TESRegionGrassObjectList_Find(int required,int optional){Node* it=(char*)this!=0?&head:0;Object* result=0;while(it!=0 && it->Get()!=0){Object* object=it->Get();if(object->First()->id==required && ((optional>=0 && object->Second()!=0 && object->Second()->id==optional)||(optional<0 && object->Second()==0))){result=object;break;}it=it->Next();}return result;}
+Object* List::TESRegionGrassObjectList_Find(int required,int optional){Node* it=this!=0?&head:0;Object* result=0;while(it!=0 && it->Get()!=0){Object* object=it->Get();if(object->First()->id==required && ((optional>=0 && object->Second()!=0 && object->Second()->id==optional)||(optional<0 && object->Second()==0))){result=object;break;}it=it->Next();}return result;}
 }   // namespace ns_TESRegionGrassObjectList_Find
 
 // @f4 0x140291a40

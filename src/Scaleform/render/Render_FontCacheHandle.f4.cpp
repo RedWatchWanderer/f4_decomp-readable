@@ -190,14 +190,14 @@ public:
         Root.pNext = Root.pPrev = (ValueType*)&Root;
     }
 
-    const ValueType* GetFirst() const { return (const ValueType*)Root.pNext; }
-          ValueType* GetFirst()       { return (ValueType*)Root.pNext; }
+    const ValueType* GetFirst() const { return Root.pNext; }
+          ValueType* GetFirst()       { return Root.pNext; }
 
     bool IsEmpty()                   const { return Root.pVoidNext == (const T*)(const B*)&Root; }
     bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
 
-    static const ValueType* GetNext(const ValueType* p) { return (const ValueType*)p->pNext; }
-    static       ValueType* GetNext(      ValueType* p) { return (ValueType*)p->pNext; }
+    static const ValueType* GetNext(const ValueType* p) { return p->pNext; }
+    static       ValueType* GetNext(      ValueType* p) { return p->pNext; }
 
 private:
     ListNode<B> Root;

@@ -297127,6 +297127,7 @@
 "??Rlambda_86cde3556b99907f66e79f12c3ac3a61@ns_HitData_CollectDamage@@QEBAHPEAVTESForm@@I@Z":"0x140fc2110",
 "??_R0?AVTESEnchantableForm@ns_HitData_PredictBaseDamage@@@8":"0x1436d61f8",
 "??_R0?AVTESForm@ns_HitData_PredictBaseDamage@@@8":"0x1436cb140",
+"??_R0?AVTESObjectWEAP@ns_HitData_PredictBaseDamage@@@8":"0x1436cb140",
 "?AITimer_fTimer@ns_HitData_AdjustAttackDamage@@3MA":"0x145ac7a08",
 "?Actor_InKillMove@ns_HitData_AdjustAttackDamage@@YA_NPEBVActor@1@@Z":"0x140e03e20",
 "?Actor_IsImmune@ns_HitData_lambda_86cde355_operator_call@@YA_NPEAVActor@1@AEBVBGSDamageType@1@@Z":"0x140e13fa0",

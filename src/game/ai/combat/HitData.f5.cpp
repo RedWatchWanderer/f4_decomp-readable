@@ -504,7 +504,7 @@ void HitData::InitializeHitData(Actor* apAggressor, Actor* apTarget, const BGSOb
 
         const float fDamageMult = spAttackData.m_pObject != nullptr ? spAttackData.m_pObject->Data.fDamageMult : 1.0f;
         const BGSObjectInstance* pBashWeapon = shield.pObject != nullptr
-            ? static_cast<const BGSObjectInstance*>(&shield)
+            ? &shield
             : static_cast<const BGSObjectInstance*>(&arWeapon);
 
         ActorValueOwner* pOwner = nullptr;

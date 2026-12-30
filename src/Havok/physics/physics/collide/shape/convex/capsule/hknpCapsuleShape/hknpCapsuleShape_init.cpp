@@ -16,7 +16,7 @@ public:
 	hkUint16 m_offset;
 
 	__forceinline T* begin() { return hkAddByteOffset(reinterpret_cast<T*>(this), m_offset); }
-	__forceinline const T* begin() const { return hkAddByteOffsetConst(reinterpret_cast<const T*>(this), m_offset); }
+	__forceinline const T* begin() const { return hkAddByteOffsetConst(this, m_offset); }
 	__forceinline T& operator[](int i) { return begin()[i]; }
 	__forceinline const T& operator[](int i) const { return begin()[i]; }
 };

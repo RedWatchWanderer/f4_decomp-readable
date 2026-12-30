@@ -622,7 +622,7 @@ public:
     }
     iterator begin() { return iterator(size == 0 ? nullptr : QItems()); }
     iterator end() { return iterator(size == 0 ? nullptr : QItems() + size); }
-    unsigned GetIndex(iterator aWhere) const { return static_cast<unsigned>(aWhere.pItem - static_cast<const T*>(this->data)); }
+    unsigned GetIndex(iterator aWhere) const { return static_cast<unsigned>(aWhere.pItem - this->data); }
     void Remove(unsigned auiIndex, unsigned auiCount)
     {
         if (auiCount == size) {

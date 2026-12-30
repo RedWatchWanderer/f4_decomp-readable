@@ -1199,7 +1199,7 @@ extern "C" bool VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(Node* node, bool
 // byte it wrote ended up clear.
 int VATSMenu_lambda_518534b9_operator_call(bool** out, Node* node)
 {
-    *reinterpret_cast<char*>(*out) =
+    *(*out) =
         (node->m_flag1c && VATSMenuPrivate_IsValidVATSTarget_TESObjectREFR(node, true)) ? 1 : 0;
     int result = *reinterpret_cast<char*>(*out) == 0;
     return result;
@@ -7150,7 +7150,7 @@ public:
         char local[N];
     };
 
-    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
 };
 
 struct KeyedEntry {
@@ -10087,7 +10087,7 @@ struct Obj
 void* HUDActionPointData_scalar_deleting_dtor(Obj* p, unsigned int flags)
 {
     SmallAlloc* a = &p->SegmentWidths;
-    void* data = (a->m_uiCapacity & 0x80000000u) ? (void*)a->m_pInline : a->m_pHeap;
+    void* data = (a->m_uiCapacity & 0x80000000u) ? a->m_pInline : a->m_pHeap;
     if (data != 0) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(a);
         a->m_uiCount = 0;

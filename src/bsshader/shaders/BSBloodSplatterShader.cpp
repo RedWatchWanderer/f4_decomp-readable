@@ -410,7 +410,7 @@ DirectX::XMMATRIX BSShaderUtil::GetXMFromNi(const NiTransform& kNi)
 
 // @f4 0x1428339f0
 struct Obj { char m_pad[1]; };
-Obj* ShadowSceneNode_QAverageLightPos(Obj* self) { return (Obj*)((char*)self + 0x218); }
+Obj* ShadowSceneNode_QAverageLightPos(Obj* self) { return (Obj*)(self + 0x218); }
 
 // @f4 0x142833a00
 // An object with a pointer at +0x38.

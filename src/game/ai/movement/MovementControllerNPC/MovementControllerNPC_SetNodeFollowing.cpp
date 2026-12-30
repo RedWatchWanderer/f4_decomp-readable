@@ -30,7 +30,7 @@ void MovementControllerNPC::SetNodeFollowing()
 
     MemoryContextScope ctx0(0x4c);
     v2 = BSTSingletonExplicit_pInstanceS_ActiveSetForNodeFollowingActorDescription;
-    v3 = ((::MovementControllerAI *)((uint8_t *)self))->ActivateSet(*(::MovementControllerActiveSetDescription const *)(v2));
+    v3 = ((::MovementControllerAI *)(self))->ActivateSet(*(::MovementControllerActiveSetDescription const *)(v2));
     if (v3) {
         *(uint32_t *)(self + 0x198) = 6;
     }

@@ -55,7 +55,7 @@ template <class T>
 class FixedSizeHash {
 public:
     __forceinline uint64_t operator()(const T& data) const {
-        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        const uint8_t* p = &data;
         uint64_t h = 5381;
         uint64_t n = sizeof(T);
         while (n > 0) {
@@ -349,7 +349,7 @@ template <class T>
 class FixedSizeHash {
 public:
     __forceinline uint64_t operator()(const T& data) const {
-        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        const uint8_t* p = &data;
         uint64_t h = 5381;
         uint64_t n = sizeof(T);
         while (n > 0) {
@@ -936,7 +936,7 @@ public:
         UPInt  operator()(const NoCaseKey& data) const
         {
             UPInt  size = data.pStr->GetSize();
-            return String::BernsteinHashFunctionCIS((const char*)data.pStr->ToCStr(), size);
+            return String::BernsteinHashFunctionCIS(data.pStr->ToCStr(), size);
         }
     };
 };

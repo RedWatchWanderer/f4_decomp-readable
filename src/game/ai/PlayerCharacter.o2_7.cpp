@@ -580,7 +580,7 @@ int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __
         value5 = ptr3;
         ptr2 = Actor_IsFollowing_2(value5, value4);
         if ((unsigned char)ptr2 != 0) {
-            ptr2 = *(__int64*)((char*)obj + 8);
+            ptr2 = *(__int64*)(obj + 8);
             *(int*)ptr2 += 1;
             goto done;
         }
@@ -589,7 +589,7 @@ int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __
     done:
     if (ptr3 != 0) {
         ptr4 = ptr3 + 32;
-        ptr5 = (__int64)(int*)((char*)ptr4 + 8);
+        ptr5 = (__int64)(int*)(ptr4 + 8);
         interlockedDecrement = (int)_InterlockedDecrement((long*)ptr5);
         value7 = interlockedDecrement & 1023;
         if (value7 == 0) {

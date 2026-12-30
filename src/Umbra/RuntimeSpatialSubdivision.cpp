@@ -38,7 +38,7 @@ template <class T> class Array
     ~Array()
     {
         if (m_data)
-            m_allocator->deallocate((char*)m_data - 16);
+            m_allocator->deallocate(m_data - 16);
     }
 
  private:
@@ -515,7 +515,7 @@ bool Umbra_Array_int_pushBack(Array<int> *cells, const int &value) {
         }
         if (cells->data)
           cells->allocator->deallocate(
-              reinterpret_cast<AllocationHeader *>(cells->data) - 1);
+              cells->data - 1);
       }
       cells->data = data;
     }

@@ -141,7 +141,7 @@ public:
     }
 
     bool IsEmpty() const { return Root.pVoidNext == (const T*)(const B*)&Root; }
-    ValueType* GetFirst() { return (ValueType*)Root.pNext; }
+    ValueType* GetFirst() { return Root.pNext; }
 
 private:
     ListNode<B> Root;

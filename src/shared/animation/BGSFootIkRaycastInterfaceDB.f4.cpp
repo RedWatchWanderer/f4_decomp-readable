@@ -84,7 +84,7 @@ public:
 class TESObjectREFR
 {
 public:
-    IAnimationGraphManagerHolder* GetAnimationGraphManagerHolder() { return (IAnimationGraphManagerHolder*)((char*)this + 0x48); }
+    IAnimationGraphManagerHolder* GetAnimationGraphManagerHolder() { return (IAnimationGraphManagerHolder*)(this + 0x48); }
 };
 
 // src: PC_PDB_2019 (BGSFootIkRaycastInterfaceDB)

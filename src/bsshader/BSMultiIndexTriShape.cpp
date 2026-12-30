@@ -290,7 +290,7 @@ void BSMultiIndexTriShape_CloneAdditionalShaderProperty(Object3* apArg1, Object*
         void* value16 = apArg2;
         if (result == BSLightingShaderProperty_ms_RTTI)
         {
-            Object2* result2 = (Object2*)NiObject_Clone(apArg2);
+            Object2* result2 = NiObject_Clone(apArg2);
             BSShaderProperty_SetMaterial(result2, result2->m58, 1);
             void* value12 = apArg2;
             if (apArg1->m138 != 0)

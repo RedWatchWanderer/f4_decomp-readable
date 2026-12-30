@@ -746,7 +746,7 @@ namespace BSCRC32
     unsigned int CRC(const T& aData, unsigned int aInitialValue, BSIntToType<8>)
     {
         unsigned int uiCRC;
-        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned __int64*>(&aData), aInitialValue);
+        GenerateCRC(uiCRC, *&aData, aInitialValue);
         return uiCRC;
     }
 
@@ -2823,8 +2823,8 @@ public:
 template<class T,class A=BSTArrayHeapAllocator>class BSTArray:public A,public BSTArrayBase {
 public:BSTArrayIterator<T> begin(){return BSTArrayIterator<T>(size==0?0:static_cast<T*>(this->data));}
  T* end(){if(size==0)return 0;return static_cast<T*>(this->data)+size;}
- BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}
- const T* end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}
+ BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(this->data);}
+ const T* end()const{if(size==0)return 0;return this->data+size;}
  template<class F>BSContainer::ForEachResult ForEach(F&);
 };
 namespace GameScript {namespace {

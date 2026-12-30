@@ -109,7 +109,7 @@ public:
             for (uint32_t i = 0; i < members.uiSize; ++i)
             {
                 CombatBehaviorStaticBlackboardMember* member = members.pData[i];
-                member->Destroy(reinterpret_cast<char*>(this) + member->uiOffset);
+                member->Destroy(this + member->uiOffset);
             }
         }
     }

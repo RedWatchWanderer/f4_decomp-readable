@@ -459,7 +459,7 @@ template <unsigned int Size>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* QBuffer() { return (uiFlags & 0x80000000) ? static_cast<void*>(cLocal) : pHeap; }
+    void* QBuffer() { return (uiFlags & 0x80000000) ? cLocal : pHeap; }
 
     unsigned int uiFlags;    // 0x00
     unsigned int uiPad04;

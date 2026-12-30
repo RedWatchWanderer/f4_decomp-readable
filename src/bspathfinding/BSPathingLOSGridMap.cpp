@@ -3166,7 +3166,7 @@ bool LocalWrite(Writer* w, const Map& m) {
             }
         }
     }
-    while (cur != (m.entries ? m.entries + m.capacity : static_cast<Entry*>(0))) {
+    while (cur != (m.entries ? m.entries + m.capacity : 0)) {
         uint32_t k = 0;
         Obj* v = 0;
         if (cur) {

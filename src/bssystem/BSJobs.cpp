@@ -1732,56 +1732,56 @@ void BSJobs_JobListLocal_dtor(__int64 obj, int value)
     unsigned int value2;
     unsigned int value3;
     __int64 ptr;
-    value2 = (unsigned int)*(int*)((char*)obj + 0xc8) >> 1;
+    value2 = (unsigned int)*(int*)(obj + 0xc8) >> 1;
     if (((unsigned char)~(unsigned char)(unsigned int)(unsigned char)value2 & 1) != 0) {
-        if ((unsigned int)*(int*)((char*)obj + 0x10) > 0) {
+        if ((unsigned int)*(int*)(obj + 0x10) > 0) {
             if (((unsigned char)value2 & 1) != 0) goto done;
-            if (*(int*)((char*)obj + 0x28) == 0) goto done;
+            if (*(int*)(obj + 0x28) == 0) goto done;
             again:
-            value3 = *(int*)((char*)obj + 0x28);
+            value3 = *(int*)(obj + 0x28);
             if (value3 == 0) {
                 ptr = 0;
             } else {
-                ptr = *(__int64*)((char*)obj + 0x18) + ((__int64)(value3 + -1) << 3);
+                ptr = *(__int64*)(obj + 0x18) + ((__int64)(value3 + -1) << 3);
             }
             if (*(__int64*)ptr > 0) {
                 ((Callback)imp_SwitchToThread)();
                 goto again;
             }
-            _InterlockedIncrement64((__int64*)((char*)obj + 0xa0));
-            if (*(__int64*)((char*)obj + 0x98) > 0) {
+            _InterlockedIncrement64((__int64*)(obj + 0xa0));
+            if (*(__int64*)(obj + 0x98) > 0) {
                 do {
-                    ((Callback2)imp_WaitForSingleObjectEx)(*(__int64*)((char*)obj + 0x68), (int)(value | (unsigned int)-1), 0);
-                } while (*(__int64*)((char*)obj + 0x98) > 0);
+                    ((Callback2)imp_WaitForSingleObjectEx)(*(__int64*)(obj + 0x68), (int)(value | (unsigned int)-1), 0);
+                } while (*(__int64*)(obj + 0x98) > 0);
             }
             BSJobs_JobListLocal_Reset(obj);
         }
-        *(int*)((char*)obj + 0xc8) |= 2;
+        *(int*)(obj + 0xc8) |= 2;
     }
     done:
-    ((Callback3)imp_CloseHandle)(*(__int64*)((char*)obj + 0x68));
+    ((Callback3)imp_CloseHandle)(*(__int64*)(obj + 0x68));
     BSFixedString_dtor(obj + 96);
-    if (*(__int64*)((char*)obj + 0x48) != 0) {
+    if (*(__int64*)(obj + 0x48) != 0) {
         BSTArrayHeapAllocator_Deallocate(obj + 72);
-        *(int*)((char*)obj + 0x58) = 0;
+        *(int*)(obj + 0x58) = 0;
     }
     BSTArrayBase_dtor(obj + 88);
     BSTArrayHeapAllocator_dtor(obj + 72);
-    if (*(__int64*)((char*)obj + 0x30) != 0) {
+    if (*(__int64*)(obj + 0x30) != 0) {
         BSTArrayHeapAllocator_Deallocate(obj + 48);
-        *(int*)((char*)obj + 0x40) = 0;
+        *(int*)(obj + 0x40) = 0;
     }
     BSTArrayBase_dtor(obj + 64);
     BSTArrayHeapAllocator_dtor(obj + 48);
-    if (*(__int64*)((char*)obj + 0x18) != 0) {
+    if (*(__int64*)(obj + 0x18) != 0) {
         BSTArrayHeapAllocator_Deallocate(obj + 24);
-        *(int*)((char*)obj + 0x28) = 0;
+        *(int*)(obj + 0x28) = 0;
     }
     BSTArrayBase_dtor(obj + 40);
     BSTArrayHeapAllocator_dtor(obj + 24);
     if (*(__int64*)obj != 0) {
         BSTArrayHeapAllocator_Deallocate(obj);
-        *(int*)((char*)obj + 0x10) = 0;
+        *(int*)(obj + 0x10) = 0;
     }
     BSTArrayBase_dtor(obj + 16);
     BSTArrayHeapAllocator_dtor(obj);

@@ -514,7 +514,7 @@ lookup_2(XML_Parser parser, HASH_TABLE *table, KEY name, size_t createSize)
     table->power = 6;
     table->size = (size_t)1 << 6;
     tsize = table->size * sizeof(NAMED *);
-    table->v = (NAMED **)table->mem->malloc_fcn(tsize);
+    table->v = table->mem->malloc_fcn(tsize);
     if (!table->v) {
       table->size = 0;
       return NULL;
@@ -541,7 +541,7 @@ lookup_2(XML_Parser parser, HASH_TABLE *table, KEY name, size_t createSize)
       size_t newSize = (size_t)1 << newPower;
       unsigned long newMask = (unsigned long)newSize - 1;
       size_t tsize = newSize * sizeof(NAMED *);
-      NAMED **newV = (NAMED **)table->mem->malloc_fcn(tsize);
+      NAMED **newV = table->mem->malloc_fcn(tsize);
       if (!newV)
         return NULL;
       memset(newV, 0, tsize);
@@ -570,7 +570,7 @@ lookup_2(XML_Parser parser, HASH_TABLE *table, KEY name, size_t createSize)
       }
     }
   }
-  table->v[i] = (NAMED *)table->mem->malloc_fcn(createSize);
+  table->v[i] = table->mem->malloc_fcn(createSize);
   if (!table->v[i])
     return NULL;
   memset(table->v[i], 0, createSize);

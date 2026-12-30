@@ -242,7 +242,7 @@ struct Cls {
 extern "C" int HighActorCuller_lambda_524687b9_operator_call(Cls* self, void* obj)
 {
     void* target = nullptr;
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x1a) == 0x41) {
+    if (*(reinterpret_cast<uint8_t*>(obj) + 0x1a) == 0x41) {
         target = obj;
     }
     if (TESObjectREFR_GetEditorDead(target)) {

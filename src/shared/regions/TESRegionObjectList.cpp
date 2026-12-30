@@ -579,8 +579,8 @@ bool TESRegionObject_IsFormBoundObject(FormHolder* a_self)
     TESForm* form = a_self->form;
     bool found = false;
     if (form) {
-        found = RTDynamicCast(form, 0, (const void*)TESForm_RTTI_Type_Descriptor,
-                             (const void*)TESBoundObject_RTTI_Type_Descriptor, 0) != nullptr;
+        found = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor,
+                             TESBoundObject_RTTI_Type_Descriptor, 0) != nullptr;
     }
     return found;
 }
@@ -610,8 +610,8 @@ bool TESRegionObject_IsFormLandTexture(FormHolder* a_self)
     TESForm* form = a_self->form;
     bool found = false;
     if (form) {
-        found = RTDynamicCast(form, 0, (const void*)TESForm_RTTI_Type_Descriptor,
-                             (const void*)TESLandTexture_RTTI_Type_Descriptor, 0) != nullptr;
+        found = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor,
+                             TESLandTexture_RTTI_Type_Descriptor, 0) != nullptr;
     }
     return found;
 }

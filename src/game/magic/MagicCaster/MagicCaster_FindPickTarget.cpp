@@ -134,7 +134,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     } else {
         spSmartPointerOut = 0;
     }
-    return static_cast<T*>(spSmartPointerOut) != 0;
+    return spSmartPointerOut != 0;
 }
 
 // src: PDB 1.10.155 (the class template, from its instances over TESObjectREFR and Actor: the constructors, the size, 0x8)

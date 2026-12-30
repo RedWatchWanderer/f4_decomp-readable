@@ -214,7 +214,7 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->IncRef();
+        if (apPtr) const_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
         return apPtr;
     }
 
@@ -257,7 +257,7 @@ class BSTArray : protected TAllocator, public BSTArrayBase
 public:
     ~BSTArray();
 
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
     unsigned int QSize() const { return size; }
 };
 
@@ -494,9 +494,9 @@ public:
     NiPoint3A() {}
     NiPoint3A(const NiPoint3A& arRhs) { x = arRhs.x; y = arRhs.y; z = arRhs.z; }
     NiPoint3A(const NiPoint3& arRhs) { x = arRhs.x; y = arRhs.y; z = arRhs.z; }
-    NiPoint3A(const __m128& aRhs) { *reinterpret_cast<__m128*>(this) = aRhs; }
+    NiPoint3A(const __m128& aRhs) { *this = aRhs; }
 
-    operator __m128() const { return *reinterpret_cast<const __m128*>(this); }
+    operator __m128() const { return *this; }
     NiPoint3A operator-(const NiPoint3A& pt) const { return NiPoint3A(_mm_sub_ps(*this, pt)); }
     float SqrLength() const
     {

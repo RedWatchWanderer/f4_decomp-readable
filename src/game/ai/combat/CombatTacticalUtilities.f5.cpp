@@ -317,7 +317,7 @@ template <class TElement, class TArrayAllocator>
 class BSTArray : public TArrayAllocator, public BSTArrayBase
 {
 public:
-    TElement& operator[](unsigned int auiIndex) { return static_cast<TElement*>(TArrayAllocator::data)[auiIndex]; }
+    TElement& operator[](unsigned int auiIndex) { return TArrayAllocator::data[auiIndex]; }
     const TElement& operator[](unsigned int auiIndex) const { return static_cast<const TElement*>(TArrayAllocator::data)[auiIndex]; }
 
     bool InsertUninitialized(unsigned int auiIndex)

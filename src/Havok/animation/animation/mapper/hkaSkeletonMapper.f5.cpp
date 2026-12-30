@@ -205,7 +205,7 @@ void hkaSkeletonMapper::mapPose(const hkQsTransformf* poseAModelSpace, const hkQ
         hkMonitorStreamHolder& mStream = *(hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance);
         if (mStream.m_cursor < mStream.m_end)
         {
-            hkTimerEntry* h = reinterpret_cast<hkTimerEntry*>(mStream.m_cursor);
+            hkTimerEntry* h = mStream.m_cursor;
             h->m_label = "StsimpleMappings";
             h->m_ticks = (unsigned int)__rdtsc();
             mStream.m_cursor = h + 1;
@@ -228,7 +228,7 @@ void hkaSkeletonMapper::mapPose(const hkQsTransformf* poseAModelSpace, const hkQ
         hkMonitorStreamHolder& mStream = *(hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance);
         if (mStream.m_cursor < mStream.m_end)
         {
-            hkTimerEntry* h = reinterpret_cast<hkTimerEntry*>(mStream.m_cursor);
+            hkTimerEntry* h = mStream.m_cursor;
             h->m_label = "StchainMappings";
             h->m_ticks = (unsigned int)__rdtsc();
             mStream.m_cursor = h + 1;
@@ -301,7 +301,7 @@ void hkaSkeletonMapper::mapPose(const hkQsTransformf* poseAModelSpace, const hkQ
         hkMonitorStreamHolder& mStream = *(hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance);
         if (mStream.m_cursor < mStream.m_end)
         {
-            hkTimerEntry* h = reinterpret_cast<hkTimerEntry*>(mStream.m_cursor);
+            hkTimerEntry* h = mStream.m_cursor;
             h->m_label = "StunmappedBones";
             h->m_ticks = (unsigned int)__rdtsc();
             mStream.m_cursor = h + 1;
@@ -334,7 +334,7 @@ void hkaSkeletonMapper::mapPose(const hkQsTransformf* poseAModelSpace, const hkQ
         hkMonitorStreamHolder& mStream = *(hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance);
         if (mStream.m_cursor < mStream.m_end)
         {
-            hkTimerEntry* h = reinterpret_cast<hkTimerEntry*>(mStream.m_cursor);
+            hkTimerEntry* h = mStream.m_cursor;
             h->m_label = "StenforceConstraints";
             h->m_ticks = (unsigned int)__rdtsc();
             mStream.m_cursor = h + 1;
@@ -356,7 +356,7 @@ void hkaSkeletonMapper::mapPose(const hkQsTransformf* poseAModelSpace, const hkQ
         hkMonitorStreamHolder& mStream = *(hkMonitorStreamHolder*)TlsGetValue(hkMonitorStream_m_instance);
         if (mStream.m_cursor < mStream.m_end)
         {
-            hkTimerEntry* h = reinterpret_cast<hkTimerEntry*>(mStream.m_cursor);
+            hkTimerEntry* h = mStream.m_cursor;
             h->m_label = str_lt;
             h->m_ticks = (unsigned int)__rdtsc();
             mStream.m_cursor = h + 1;

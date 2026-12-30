@@ -1246,7 +1246,7 @@ void InventoryUserUIUtils_PopulateItemCardInfo(__int64 obj, __int64 obj2, __int6
     } locals;
     __int64 value;
     __int64 ptr3;
-    if ((*(int*)((char*)obj2 + 8) & 143) == 9) {
+    if ((*(int*)(obj2 + 8) & 143) == 9) {
         Scaleform_GFx_Value_ObjectInterface_RemoveElements(*(__int64*)obj2, *(__int64*)((char*)obj2 + 0x10), 0, (unsigned int)-1);
     }
     __int64 ptr = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, obj);
@@ -1259,10 +1259,10 @@ void InventoryUserUIUtils_PopulateItemCardInfo(__int64 obj, __int64 obj2, __int6
             locals.third = (unsigned int)0;
             BSTArrayBase_ctor(value);
             GetComparisonItems(*(__int64*)ptr2, (__int64)&locals);
-            if ((*(int*)((char*)obj + 8) & (-2147483647 - 1)) != 0) {
+            if ((*(int*)(obj + 8) & (-2147483647 - 1)) != 0) {
                 ptr3 = obj + 16;
             } else {
-                ptr3 = *(__int64*)((char*)obj + 0x10);
+                ptr3 = *(__int64*)(obj + 0x10);
             }
             InventoryUserUIUtils_PopulateItemCardInfo_Helper(obj2, ptr2, (unsigned int)*(unsigned short*)ptr3, (__int64)&locals, 0);
             if (locals.second != 0) {
@@ -3786,7 +3786,7 @@ int InventoryUserUIInterface_lambda_f530f1fc_operator_call(Object4* apArg1, Obje
                         void* value14 = apArg2;
                         if (magnitude > 0.0f)
                         {
-                            Object3* result4 = (Object3*)ActorValueInfo_QAbbreviation(value3);
+                            Object3* result4 = ActorValueInfo_QAbbreviation(value3);
                             void* value13 = apArg2;
                             if (result4 != 0 && result4->m0 != 0)
                             {
@@ -3800,7 +3800,7 @@ int InventoryUserUIInterface_lambda_f530f1fc_operator_call(Object4* apArg1, Obje
                                 }
                                 value8->m8 = 5;
                                 (*(double*)&value8->m10) = (double)magnitude;
-                                Object3* result6 = (Object3*)ActorValueInfo_QAbbreviation(value3);
+                                Object3* result6 = ActorValueInfo_QAbbreviation(value3);
                                 void* result7 = BSFixedStringCS_ctor_char(&tmp, result6);
                                 IUUIIUtils_AddItemCardInfoEntry(apArg1->m8, apArg1->m10, result7, apArg1->m0, 0.0f, real_7f7fffff, real_7f7fffff);
                                 BSFixedStringCS_dtor(&tmp);
@@ -4702,10 +4702,10 @@ extern "C" int InventoryUserUIInterface_lambda_3e9f394c_operator_call(void* self
     if (BGSInventoryItem_IsEquipped_uint(arg, 0)) {
         void* p = *reinterpret_cast<void**>(arg);
         void** obj = *reinterpret_cast<void***>(self);
-        if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(p) + 0x1a) == 0x2b) {
+        if (*(reinterpret_cast<uint8_t*>(p) + 0x1a) == 0x2b) {
             int idx = BGSInventoryItem_GetEquippedStackID(arg);
             void* r = BGSInventoryItem_GetStackAt(arg, idx);
-            void* r8 = *reinterpret_cast<void**>(obj);
+            void* r8 = *obj;
             PipboyInventoryUtils_FillDamageTypeInfo(arg, r, r8);
         }
     }
@@ -7969,7 +7969,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };
@@ -8010,7 +8010,7 @@ public:
     // src: PC_PDB_2019
     void RemoveFast(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> it);
 };

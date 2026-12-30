@@ -629,7 +629,7 @@ public:
     static EntryDB* QInstance() { return BSTSingletonSDMBase_pinstanceS_TRI; }
 
     // EntryDBBase (at +0x100) holds the release queue at its +0x11600; the cache and streamer before it are not modelled.
-    EntryBucketQueue<TRIEntry, 32>& QReleaseQueue() { return *reinterpret_cast<EntryBucketQueue<TRIEntry, 32>*>(reinterpret_cast<char*>(this) + 0x11700); }
+    EntryBucketQueue<TRIEntry, 32>& QReleaseQueue() { return *reinterpret_cast<EntryBucketQueue<TRIEntry, 32>*>(this + 0x11700); }
 
     void ReleaseEntry(TRIEntry* apEntry) { QReleaseQueue().Push(apEntry); }
 };

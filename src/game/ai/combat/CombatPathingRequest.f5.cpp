@@ -53,7 +53,7 @@ class BSTArray : public TAllocator, public BSTArrayBase {
 public:
     bool SetSize(unsigned int auiSize);
     T* Buffer() { return static_cast<T*>(this->data); }
-    const T* Buffer() const { return static_cast<const T*>(this->data); }
+    const T* Buffer() const { return this->data; }
     T& operator[](unsigned int auiIndex) { return Buffer()[auiIndex]; }
     const T& operator[](unsigned int auiIndex) const { return Buffer()[auiIndex]; }
 };

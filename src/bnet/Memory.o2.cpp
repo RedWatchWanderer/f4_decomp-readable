@@ -4082,13 +4082,13 @@ uint64_t bnet_impl_Memory_New_bnet_VCCS_Wallet_Balance()
     uint64_t r0;
     r0 = ((uint64_t (*)(uint32_t))bnet_impl_Memory_s_allocator)(0x80);
     if (r0) {
-        *(uint64_t*)((uint8_t*)r0 + 0x8) = 0;
-        ((uint64_t*)((uint8_t*)r0 + 0x10))[0] = 0;
-        *(uint64_t*)((uint8_t*)r0 + 0x18) = 0;
-        *(uint64_t*)((uint8_t*)r0 + 0x20) = 0;
-        ((uint8_t*)((uint8_t*)r0 + 0x28))[0] = 0;
-        *(uint64_t*)((uint8_t*)r0 + 0x10) = *(uint64_t*)((uint8_t*)r0 + 0x8);
-        *(uint32_t*)((uint8_t*)r0 + 0x78) = 0;
+        *(uint64_t*)(r0 + 0x8) = 0;
+        ((uint64_t*)(r0 + 0x10))[0] = 0;
+        *(uint64_t*)(r0 + 0x18) = 0;
+        *(uint64_t*)(r0 + 0x20) = 0;
+        ((uint8_t*)(r0 + 0x28))[0] = 0;
+        *(uint64_t*)(r0 + 0x10) = *(uint64_t*)(r0 + 0x8);
+        *(uint32_t*)(r0 + 0x78) = 0;
     } else {
         r0 = 0;
     }
@@ -6160,7 +6160,7 @@ Object* Object2::bnet_impl_Memory_New_40_AuthenticationFlow()
 
     Object* ret_p2;
     {
-      Object* result = (Object*)bnet_impl_Memory_s_allocator(0x4a8);
+      Object* result = bnet_impl_Memory_s_allocator(0x4a8);
       if (0 != result)
       {
           result->m0 = bnet_Callback_vftable_FixedString_40;
@@ -6922,7 +6922,7 @@ static inline void Help_1(Object*& ret_p2, Object*& result)
 Object* bnet_impl_Memory_New_bnet_BeamUserData()
 {
     Object* ret_p2;
-    Object* result = (Object*)bnet_impl_Memory_s_allocator(0x520);
+    Object* result = bnet_impl_Memory_s_allocator(0x520);
     if (result != 0)
     {
         result->m0 = 0;

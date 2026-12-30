@@ -164,7 +164,7 @@ struct ThrottleCompare {
             pImpl = arOther.pImpl->Copy(0);
     }
     ~ThrottleCompare() { Tidy(); }
-    bool Local() const { return (void *)pImpl == (void *)&Space; }
+    bool Local() const { return pImpl == (void *)&Space; }
     void Tidy() {
         if (pImpl != 0) {
             pImpl->DeleteThis(!Local());
@@ -1374,7 +1374,7 @@ public:
         const unsigned int uiIndex = AddUninitialized(kFunctor, capacity, sizeof(T));
         if (uiIndex != (unsigned int)-1)
         {
-            T* pItem = static_cast<T*>(data) + uiIndex;
+            T* pItem = data + uiIndex;
             if (pItem)
             {
                 pItem->first = aFirst;

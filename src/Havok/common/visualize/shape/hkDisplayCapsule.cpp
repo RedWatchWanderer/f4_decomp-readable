@@ -132,7 +132,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void hkDisplayCapsule_buildGeometry(Object4* apArg1)
 {
     Object3* __restrict value3;
-    Object3* __restrict result2 = (Object3*)((Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->m58->vf1(0x30);
+    Object3* __restrict result2 = (Object3*)(TlsGetValue(hkMemoryRouter_s_memoryRouter))->m58->vf1(0x30);
     if (0 != result2) {
         result2->m8 = 0xffff0001;
         result2->m0 = hkGeometry_vftable;

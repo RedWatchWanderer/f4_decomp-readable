@@ -42,8 +42,8 @@ extern uint8_t * BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     if (v1 != 0) {
         do {
             if (v3 != 0xffffffff) goto LAB;
-            v2 = ((uint8_t *)(((::NiFormArray *)((uint8_t *)a2))->GetFormAt(index)));
-            if (v2 == (uint8_t *)a1) {
+            v2 = ((uint8_t *)(((::NiFormArray *)(a2))->GetFormAt(index)));
+            if (v2 == a1) {
                 v3 = index;
             }
             index = index + 1;
@@ -51,7 +51,7 @@ extern uint8_t * BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         if (v3 != 0xffffffff) {
 LAB:
             v2 = ((uint8_t *)(((::TESDataHandler *)(BSTSingletonSDMBase_pinstanceS_TESDataHandler))->GetFormOfTypeAtIndex('\x06', v3)));
-            return (::BGSAction const *)((uint8_t *)v2);
+            return (::BGSAction const *)(v2);
         }
     }
     return (::BGSAction const *)((uint8_t *)0x0);

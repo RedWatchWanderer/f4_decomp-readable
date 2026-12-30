@@ -4223,7 +4223,7 @@ public:
     {
         const uint32_t uiIndex = AddUninitialized();
         if (uiIndex != 0xffffffff)
-            new (static_cast<T*>(Allocator::data) + uiIndex) T(arItem);
+            new (Allocator::data + uiIndex) T(arItem);
         return uiIndex;
     }
 
@@ -4241,7 +4241,7 @@ public:
 
     __forceinline BSTArrayIterator<T> RemoveFastAt(BSTArrayIterator<T> aIter)
     {
-        const uint32_t uiIndex = (uint32_t)(aIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(aIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -4249,7 +4249,7 @@ public:
     // Removes the element and returns an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> aIter)
     {
-        const uint32_t uiIndex = (uint32_t)(aIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(aIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -4270,7 +4270,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* QBuffer() { return bLocal ? static_cast<void*>(cLocal) : pHeap; }
+    void* QBuffer() { return bLocal ? cLocal : pHeap; }
 
     unsigned int uiPad04;
     union
@@ -4627,7 +4627,7 @@ public:
 
     void* QBuffer()
     {
-        return bLocal ? static_cast<void*>(aLocal) : pHeap;
+        return bLocal ? aLocal : pHeap;
     }
 
     uint32_t QAllocSize() const
@@ -4836,7 +4836,7 @@ public:
     // Removes the element (the order is kept) and returns an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }

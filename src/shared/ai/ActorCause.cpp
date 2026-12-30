@@ -252,7 +252,7 @@ Result* ActorCause_ctor_Actor(Result* output, Source* source)
     output->count = zero;
 
     uint32_t spins = zero;
-    while (_InterlockedCompareExchange(reinterpret_cast<long*>(&kCauseLock), 1, 0) != 0) {
+    while (_InterlockedCompareExchange(&kCauseLock, 1, 0) != 0) {
         if (spins < 10000) {
             ++spins;
             Sleep(0);
@@ -278,7 +278,7 @@ Result* ActorCause_ctor_Actor(Result* output, Source* source)
     }
 
     _mm_mfence();
-    _InterlockedExchange(reinterpret_cast<long*>(&kCauseLock), zero);
+    _InterlockedExchange(&kCauseLock, zero);
     return output;
 }
 }   // namespace ns_ActorCause_ctor_Actor
@@ -820,7 +820,7 @@ void ActorCause::LoadActorCausesList(void* apLoadGameBuffer)
             Object* value8;
             if (result4 != 0)
             {
-                Object* result5 = (Object*)ActorCause_ctor(result4);
+                Object* result5 = ActorCause_ctor(result4);
                 value8 = result5;
             }
             else

@@ -207,7 +207,7 @@ public:
         if (!(BSFixedString_QEmptyString_local_static_guard & 1))
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            ::new (static_cast<void*>(&BSFixedString_QEmptyString_empty)) BSFixedString("");
+            ::new (&BSFixedString_QEmptyString_empty) BSFixedString("");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
         return BSFixedString_QEmptyString_empty;

@@ -351,19 +351,19 @@ void* bnet_UgcReleaseNote_GetRefId(void* object)
 // @f4 0x1426b0880
 namespace ns_bnet_UgcReleaseNote_GetRefPlatform {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcReleaseNote_GetRefPlatform(Obj* self) { return (Obj*)((char*)self + 0x298); }
+Obj* bnet_UgcReleaseNote_GetRefPlatform(Obj* self) { return (Obj*)(self + 0x298); }
 }   // namespace ns_bnet_UgcReleaseNote_GetRefPlatform
 
 // @f4 0x1426b08d0
 namespace ns_bnet_UgcReleaseNote_GetRefPublished {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcReleaseNote_GetRefPublished(Obj* self) { return (Obj*)((char*)self + 0x2a0); }
+Obj* bnet_UgcReleaseNote_GetRefPublished(Obj* self) { return (Obj*)(self + 0x2a0); }
 }   // namespace ns_bnet_UgcReleaseNote_GetRefPublished
 
 // @f4 0x1426b0950
 namespace ns_bnet_UgcReleaseNote_GetRefUpdated {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcReleaseNote_GetRefUpdated(Obj* self) { return (Obj*)((char*)self + 0x2e8); }
+Obj* bnet_UgcReleaseNote_GetRefUpdated(Obj* self) { return (Obj*)(self + 0x2e8); }
 }   // namespace ns_bnet_UgcReleaseNote_GetRefUpdated
 
 // @f4 0x1426b09b0

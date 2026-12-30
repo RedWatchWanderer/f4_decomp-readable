@@ -5831,7 +5831,7 @@ void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_InitialSetup(uint64_t se
 // @f4 0x142824cc0
 namespace ns_NiCullingProcess_QCustomCullPlanes_BSShaderUtil {
 struct Obj { char m_pad[1]; };
-Obj* NiCullingProcess_QCustomCullPlanes_BSShaderUtil(Obj* self) { return (Obj*)((char*)self + 0xac); }
+Obj* NiCullingProcess_QCustomCullPlanes_BSShaderUtil(Obj* self) { return (Obj*)(self + 0xac); }
 }   // namespace ns_NiCullingProcess_QCustomCullPlanes_BSShaderUtil
 
 // @f4 0x142824cd0

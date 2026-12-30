@@ -130,7 +130,7 @@ public:
 
     void DestructItems(unsigned int auiStartIndex, unsigned int auiCount)
     {
-        TElement* pItems = static_cast<TElement*>(QBuffer()) + auiStartIndex;
+        TElement* pItems = QBuffer() + auiStartIndex;
         for (unsigned int i = 0; i < auiCount; ++i)
             pItems[i].~TElement();
     }
@@ -146,7 +146,7 @@ public:
         }
     }
 
-    TElement& operator[](unsigned int auiIndex) { return static_cast<TElement*>(QBuffer())[auiIndex]; }
+    TElement& operator[](unsigned int auiIndex) { return QBuffer()[auiIndex]; }
 };
 
 template <class TElement> class BSScrapArray : public BSTArray<TElement, BSScrapArrayAllocator>
@@ -253,13 +253,13 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->IncRef();
+        if (apPtr) const_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
         return apPtr;
     }
 
     static void Release(T* apPtr)
     {
-        if (apPtr && const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->DecRef() == 0)
+        if (apPtr && const_cast<BSIntrusiveRefCounted*>(apPtr)->DecRef() == 0)
             delete apPtr;
     }
 };

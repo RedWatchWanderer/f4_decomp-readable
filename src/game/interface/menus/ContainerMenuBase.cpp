@@ -193,9 +193,9 @@ void atexit_atonexit(__int64);
 void ContainerMenuBase_dtor(__int64 obj)
 {
     *(__int64*)obj = (__int64)ContainerMenuBase_vftable_SWFToCodeFunctionHandler;
-    *(__int64*)((char*)obj + 0x10) = (__int64)ContainerMenuBase_vftable_BSInputEventUser;
-    *(__int64*)((char*)obj + 0xe0) = (__int64)ContainerMenuBase_vftable_InvInterfaceStateChangeEvent;
-    *(__int64*)((char*)obj + 0xe8) = (__int64)ContainerMenuBase_vftable_MenuOpenCloseEvent;
+    *(__int64*)(obj + 0x10) = (__int64)ContainerMenuBase_vftable_BSInputEventUser;
+    *(__int64*)(obj + 0xe0) = (__int64)ContainerMenuBase_vftable_InvInterfaceStateChangeEvent;
+    *(__int64*)(obj + 0xe8) = (__int64)ContainerMenuBase_vftable_MenuOpenCloseEvent;
     __int64 value = BSTSingletonSDMBase_pinstanceS_ControlMap;
     ControlMap_PopInputContext(value, 3);
     __int64 value2 = obj + 416;
@@ -279,8 +279,8 @@ void ContainerMenuBase_dtor(__int64 obj)
         *(__int64*)ptr7;
         ((VObject7*)ptr7)->Unk_00(1);
     }
-    *(__int64*)((char*)obj + 0xe8) = (__int64)BSTEventSink_MenuOpenCloseEvent_vftable;
-    *(__int64*)((char*)obj + 0xe0) = (__int64)BSTEventSink_InvInterfaceStateChangeEvent_vftable;
+    *(__int64*)(obj + 0xe8) = (__int64)BSTEventSink_MenuOpenCloseEvent_vftable;
+    *(__int64*)(obj + 0xe0) = (__int64)BSTEventSink_InvInterfaceStateChangeEvent_vftable;
     GameMenuBase_dtor(obj);
 }
 }   // namespace ns_ContainerMenuBase_dtor
@@ -2747,7 +2747,7 @@ void InventoryUserUIInterface_UpdateInventory_Full_ContainerMenuBase(char* self,
 {
     InventoryUserUIInterface_ClearEntries(self);
     InventoryUserUIInterface_AddEntries_ContainerMenuBase(self, arValidationFunc, arSortingFunc);
-    *reinterpret_cast<uint8_t*>((self + 0x78)) = 0x0;
+    *((self + 0x78)) = 0x0;
 }
 }   // namespace ns_InventoryUserUIInterface_UpdateInventory_Full_ContainerMenuBase
 

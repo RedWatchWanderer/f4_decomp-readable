@@ -43,7 +43,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* GetData() { return (uiCapacity & 0x80000000u) ? static_cast<void*>(&kData) : kData.pHeapBuffer; }
+    void* GetData() { return (uiCapacity & 0x80000000u) ? &kData : kData.pHeapBuffer; }
 
     uint32_t uiCapacity;
     union Data {

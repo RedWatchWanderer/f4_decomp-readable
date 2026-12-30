@@ -3274,7 +3274,7 @@ public:
 // a lead earlier, when its window is not longer than its duration.
 void TimedEvent::Workshop_GroundInfo_CorrectZLocation(const void* source, float* time)
 {
-    EventTiming* timing = (EventTiming*)((char*)this + 0x38);
+    EventTiming* timing = (EventTiming*)(this + 0x38);
     const SourceClock* clock = (const SourceClock*)((const char*)source + 0x80);
     if (clock->paused)
         return;

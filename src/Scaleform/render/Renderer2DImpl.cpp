@@ -448,7 +448,7 @@ Object* Scaleform_Render_TreeCacheRoot_ctor(Object* object, void* prenderer2D, v
 
     object->vtable = &Scaleform_Render_TreeCacheContainer_vftable;
     Sub* sub = &object->sub;
-    void* anchor = sub ? static_cast<void*>(reinterpret_cast<char*>(sub) - 8) : 0;
+    void* anchor = sub ? (reinterpret_cast<char*>(sub) - 8) : 0;
     sub->unk00 = anchor;
     sub->unk08 = anchor;
     object->unk80 = 0;

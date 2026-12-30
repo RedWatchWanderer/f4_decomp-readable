@@ -208,8 +208,8 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 void hkbGenerateUtils_generateMultiThreadedWithSceneModifiers(void* apArg1, void* apArg2, void* apArg3, void* apArg4, int apArg5, float apArg6)
 {
-    Object* result = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    Object* result = TlsGetValue(hkMonitorStream_m_instance);
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = "LtgenerateMultiThreadedWithSceneModifiers ";
@@ -218,8 +218,8 @@ void hkbGenerateUtils_generateMultiThreadedWithSceneModifiers(void* apArg1, void
         result->m8 = (Object2*)&value2->m18;
     }
     hkbGenerateUtils_generateMultiThreaded(apArg1, apArg2, apArg3, 0);
-    Object* result3 = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result3->m8 < (void*)result3->m18)
+    Object* result3 = TlsGetValue(hkMonitorStream_m_instance);
+    if (result3->m8 < result3->m18)
     {
         Object2* value5 = result3->m8;
         result3->m8->m0 = "StapplySceneModifiers";
@@ -227,8 +227,8 @@ void hkbGenerateUtils_generateMultiThreadedWithSceneModifiers(void* apArg1, void
         result3->m8 = (Object2*)&value5->m10;
     }
     hkbSceneModifierUtils_applySceneModifiers(apArg1, apArg4, apArg5, apArg6);
-    Object* result5 = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result5->m8 < (void*)result5->m18)
+    Object* result5 = TlsGetValue(hkMonitorStream_m_instance);
+    if (result5->m8 < result5->m18)
     {
         Object2* value8 = result5->m8;
         result5->m8->m0 = "lt";
@@ -284,7 +284,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 void hkDeallocateStack_hkbBehaviorGraph_GenerateWorkingData(hkbGeneratorOutput* ptr, int n) {
     int bytes = (n * 96 + 127) & ~127;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    stack->fastBlockFree((char*)ptr, bytes);
+    stack->fastBlockFree(ptr, bytes);
 }
 
 // @f4 0x1419b7e20

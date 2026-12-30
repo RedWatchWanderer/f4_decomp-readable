@@ -538,7 +538,7 @@ void NVFlex::convertCompressedMeshShape(NVFlex::CollisionGeometryCache *cache, c
                         {
                             if (i >= 3 && !triangleShape->IsQuad())
                                 continue;
-                            hkv = *reinterpret_cast<hkVector4f *>(&triangleShape->vertices.Data()[i]);
+                            hkv = *&triangleShape->vertices.Data()[i];
                             NiPoint3 hashVert(hkv.getComponent<0>(), hkv.getComponent<1>(), hkv.getComponent<2>());
                             // The game does separate existence and index lookups for welded vertices.
                             bool missing = true;

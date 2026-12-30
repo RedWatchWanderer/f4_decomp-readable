@@ -125,7 +125,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         uint32_t currentCapacity = capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
-        new (&static_cast<T*>(data)[index]) T(item);
+        new (&data[index]) T(item);
     }
     // Adds an item when there is room.  src: reasoned
     uint32_t Add(T item)
@@ -1379,7 +1379,7 @@ public:
     void *heapStorage;
     unsigned char localStorage[N];
   };
-  void *QBuffer() { return local ? (void *)localStorage : heapStorage; }
+  void *QBuffer() { return local ? localStorage : heapStorage; }
 };
 
 template <class T> inline T *ArrayData(BSTArray<T, BSTArrayHeapAllocator> &array) {
@@ -2447,7 +2447,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
         if (index != (uint32_t)-1) {
-            new (&static_cast<T*>(data)[index]) T(item);
+            new (&data[index]) T(item);
         }
         return index;
     }
@@ -2456,7 +2456,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         uint32_t currentCapacity = capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
-        new (&static_cast<T*>(data)[index]) T(static_cast<T&&>(item));
+        new (&data[index]) T(static_cast<T&&>(item));
         return index;
     }
 };
@@ -2734,7 +2734,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
         if (index != (uint32_t)-1) {
-            new (&static_cast<T*>(data)[index]) T(item);
+            new (&data[index]) T(item);
         }
         return index;
     }
@@ -2874,7 +2874,7 @@ public:
         uint8_t localBuf[0x40];
     };
     __forceinline void* GetData() {
-        return (capacityAndFlags & 0x80000000) ? static_cast<void*>(localBuf) : heapPtr;
+        return (capacityAndFlags & 0x80000000) ? localBuf : heapPtr;
     }
 };
 

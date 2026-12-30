@@ -333,7 +333,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
     IAnimationGraphManagerHolder& holder = *self;
     if (!self->data.Angle.IsOk())
         TESObjectREFR_SetAngleOnReference(self, NiPoint3::ZERO);
-    bool bImmobile = self->pRace ? reinterpret_cast<TESRace*>(self->pRace)->GetImmobile() : false;
+    bool bImmobile = self->pRace ? self->pRace->GetImmobile() : false;
     bool bPlayer = self == TESObjectREFR_pPlayerRefr;
     int eSitState = reinterpret_cast<ActorStateVirt*>(&state)->GetSitSleepState();
     Actor_ProcessDamageImpacts(self);
@@ -341,7 +341,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
     BSTEventSource<bhkCharacterMoveFinishEvent>* pSource = 0;
     if (!bImmobile && reinterpret_cast<HolderVirt*>(&holder)->Unk14() &&
         self != TESObjectREFR_pPlayerRefr && !ActorState_DoGetMoveModeBits(&state, 0x400) &&
-        !(self->pParentCell && reinterpret_cast<TESObjectCELL*>(self->pParentCell)->GetBit13()) && eSitState == 0) {
+        !(self->pParentCell && self->pParentCell->GetBit13()) && eSitState == 0) {
         Actor* pTarget = 0;
         if (BSTSingletonSDMBase_pinstanceS_VATS->eMode == 1) {
             VATSCommandPtr spcommand;
@@ -455,7 +455,7 @@ bhkCharacterController* Move(Actor* self, float afDeltaTime, const NiPoint3& arD
                     bool bhit = false;
                     BGSFootIkRaycastInterfaceDB_GetCastResults(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB, *self, bhit);
                     if (!tes_2->pUnk58 && !pController->GetBit8() && !bhit && self->pParentCell &&
-                        TESObjectCELL_GetHideLand_NiPoint3A(reinterpret_cast<TESObjectCELL*>(self->pParentCell), pos) < 2) {
+                        TESObjectCELL_GetHideLand_NiPoint3A(self->pParentCell, pos) < 2) {
                         float fheight = 0.0f;
                         TES_GetLandHeight(tes_2, pos, fheight);
                         if (fheight - pos.z > 4096.0f) {

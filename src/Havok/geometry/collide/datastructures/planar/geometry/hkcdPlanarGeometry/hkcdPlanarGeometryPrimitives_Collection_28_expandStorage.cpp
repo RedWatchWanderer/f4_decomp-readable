@@ -394,7 +394,7 @@ template <int LogMaxN>
 __forceinline const typename hkcdPlanarGeometryPrimitives::Collection<LogMaxN>::Block*
 	hkcdPlanarGeometryPrimitives::Collection<LogMaxN>::getFreeBlock(hkUint32 polyId) const
 {
-	return reinterpret_cast<const Block*>(&m_storage[polyId]);
+	return &m_storage[polyId];
 }
 
 template <int LogMaxN>

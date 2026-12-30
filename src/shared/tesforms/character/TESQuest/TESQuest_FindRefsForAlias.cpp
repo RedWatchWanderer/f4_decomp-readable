@@ -147,8 +147,8 @@ public:
 template <int iBytes> class BSTSmallArrayHeapAllocator
 {
 public:
-    void* QBuffer() { return bLocal ? static_cast<void*>(cBuffer) : pBuffer; }
-    const void* QBuffer() const { return bLocal ? static_cast<const void*>(cBuffer) : pBuffer; }
+    void* QBuffer() { return bLocal ? cBuffer : pBuffer; }
+    const void* QBuffer() const { return bLocal ? cBuffer : pBuffer; }
 
     unsigned int uiAllocSize : 31;
     unsigned int bLocal : 1;

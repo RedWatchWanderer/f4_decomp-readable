@@ -306,7 +306,7 @@ void hkSkinBinding_dtor(Object* object)
         do {
             current = refObject->refCount;
             updated = (current & 0xffff0000u) | ((current - 1) & 0xffffu);
-        } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&refObject->refCount), (long)updated, (long)current) != (long)current);
+        } while (_InterlockedCompareExchange(&refObject->refCount, (long)updated, (long)current) != (long)current);
         if ((uint16_t)updated == 0)
             refObject->unk18();
     }

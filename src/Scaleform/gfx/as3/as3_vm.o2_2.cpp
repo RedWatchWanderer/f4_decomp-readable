@@ -1571,7 +1571,7 @@ Object* Scaleform_GFx_ASMovieRootBase_scalar_deleting_dtor(Object* object, int f
 
     if ((unsigned char)flags & 1)
     {
-        Deleter* deleter = (Deleter*)(*reinterpret_cast<void**>(&Scaleform_Memory_pGlobalHeap));
+        Deleter* deleter = (Deleter*)(*&Scaleform_Memory_pGlobalHeap);
         deleter->Free(object);
     }
 
@@ -7474,7 +7474,7 @@ void Scaleform_GFx_AS3_InstanceTraits_CTraits_AddInterfaceSlots2This(State* stat
             Scaleform_GFx_AS3_VM_ThrowErrorInternal(failedManager, message, &Scaleform_GFx_AS3_fl_VerifyErrorTI);
             Counter* counter = info.counter;
             if (--counter->refCount == 0)
-                Scaleform_GFx_ASStringNode_ReleaseNode((void*)counter);
+                Scaleform_GFx_ASStringNode_ReleaseNode(counter);
             break;
         }
     }
@@ -10348,7 +10348,7 @@ struct AllocatorDH
     static void* Alloc(void* pheap, UPInt size)
     {
         AllocInfo info(SID);
-        return ((MemoryHeap*)pheap)->Alloc(size, &info);
+        return (pheap)->Alloc(size, &info);
     }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };

@@ -472,7 +472,7 @@ if (dest > src)
   dest += n;
   src += n;
   for (i = 0; i < n; ++i) *(--dest) = *(--src);
-  return (void *)dest;
+  return dest;
   }
 else
   {
@@ -554,9 +554,9 @@ if (cd->workspace_size >= COMPILE_WORK_SIZE_MAX ||
 newspace = (uschar *)(pcre_malloc)(newsize);
 if (newspace == NULL) return ERR21;
 memcpy(newspace, cd->start_workspace, cd->workspace_size);
-cd->hwm = (uschar *)newspace + (cd->hwm - cd->start_workspace);
+cd->hwm = newspace + (cd->hwm - cd->start_workspace);
 if (cd->workspace_size > COMPILE_WORK_SIZE)
-  (pcre_free)((void *)cd->start_workspace);
+  (pcre_free)(cd->start_workspace);
 cd->start_workspace = newspace;
 cd->workspace_size = newsize;
 return 0;
@@ -861,7 +861,7 @@ if (ptr[0] == CHAR_LEFT_PARENTHESIS)
       thisname = ptr;
       while (*ptr != term) ptr++;
       if (name != NULL && lorn == ptr - thisname &&
-          strncmp((const char *)name, (const char *)thisname, lorn) == 0)
+          strncmp(name, thisname, lorn) == 0)
         return *count;
       term++;
       }
@@ -889,7 +889,7 @@ for (; ptr < cd->end_pattern; ptr++)
         {
         if (ptr[2] == CHAR_E)
           ptr+= 2;
-        else if (strncmp((const char *)ptr+2,
+        else if (strncmp(ptr+2,
                  STR_Q STR_BACKSLASH STR_E, 3) == 0)
           ptr += 4;
         else
@@ -959,7 +959,7 @@ static int
 find_parens(compile_data *cd, const uschar *name, int lorn, BOOL xmode,
   BOOL utf8)
 {
-uschar *ptr = (uschar *)cd->start_pattern;
+uschar *ptr = cd->start_pattern;
 int count = 0;
 int rc;
 for (;;)
@@ -1036,7 +1036,7 @@ for (;;)
     break;
     case OP_RECURSE:
     if (!atend) return -3;
-    cs = ce = (uschar *)cd->start_code + GET(cc, 1);  
+    cs = ce = cd->start_code + GET(cc, 1);  
     do ce += GET(ce, 1); while (*ce == OP_ALT);       
     if (cc > cs && cc < ce) return -1;                
     d = find_fixedlength(cs + 2, utf8, atend, cd);
@@ -1540,7 +1540,7 @@ register int yield = 0;
 while (posix_name_lengths[yield] != 0)
   {
   if (len == posix_name_lengths[yield] &&
-    strncmp((const char *)ptr, pn, len) == 0) return yield;
+    strncmp(ptr, pn, len) == 0) return yield;
   pn += posix_name_lengths[yield] + 1;
   yield++;
   }
@@ -1551,7 +1551,7 @@ adjust_recurse(uschar *group, int adjust, BOOL utf8, compile_data *cd,
   uschar *save_hwm)
 {
 uschar *ptr = group;
-while ((ptr = (uschar *)find_recurse(ptr, utf8)) != NULL)
+while ((ptr = find_recurse(ptr, utf8)) != NULL)
   {
   int offset;
   uschar *hc;
@@ -1643,7 +1643,7 @@ if ((options & PCRE_EXTENDED) != 0)
     }
   }
 if (*ptr == CHAR_ASTERISK || *ptr == CHAR_QUESTION_MARK ||
-  strncmp((char *)ptr, STR_LEFT_CURLY_BRACKET STR_0 STR_COMMA, 3) == 0)
+  strncmp(ptr, STR_LEFT_CURLY_BRACKET STR_0 STR_COMMA, 3) == 0)
     return FALSE;
 if (next >= 0) switch(op_code)
   {
@@ -2044,7 +2044,7 @@ for (;; ptr++)
         {
         if (ptr[1] == CHAR_E)
           ptr++;
-        else if (strncmp((const char *)ptr+1,
+        else if (strncmp(ptr+1,
                           STR_Q STR_BACKSLASH STR_E, 3) == 0)
           ptr += 3;
         else
@@ -2761,8 +2761,8 @@ for (;; ptr++)
                 int this_offset = (int)(this_hwm - cd->start_workspace);
                 *errorcodeptr = expand_workspace(cd);
                 if (*errorcodeptr != 0) goto FAILED;
-                save_hwm = (uschar *)cd->start_workspace + save_offset;
-                this_hwm = (uschar *)cd->start_workspace + this_offset;
+                save_hwm = cd->start_workspace + save_offset;
+                this_hwm = cd->start_workspace + this_offset;
                 }
               for (hc = save_hwm; hc < this_hwm; hc += LINK_SIZE)
                 {
@@ -2813,8 +2813,8 @@ for (;; ptr++)
             int this_offset = (int)(this_hwm - cd->start_workspace);
             *errorcodeptr = expand_workspace(cd);
             if (*errorcodeptr != 0) goto FAILED;
-            save_hwm = (uschar *)cd->start_workspace + save_offset;
-            this_hwm = (uschar *)cd->start_workspace + this_offset;
+            save_hwm = cd->start_workspace + save_offset;
+            this_hwm = cd->start_workspace + this_offset;
             }
           for (hc = save_hwm; hc < this_hwm; hc += LINK_SIZE)
             {
@@ -2976,7 +2976,7 @@ for (;; ptr++)
       for (i = 0; i < verbcount; i++)
         {
         if (namelen == verbs[i].len &&
-            strncmp((char *)name, vn, namelen) == 0)
+            strncmp(name, vn, namelen) == 0)
           {
           if (verbs[i].op == OP_ACCEPT)
             {
@@ -3123,7 +3123,7 @@ for (;; ptr++)
         slot = cd->name_table;
         for (i = 0; i < cd->names_found; i++)
           {
-          if (strncmp((char *)name, (char *)&slot[2], namelen) == 0) break;
+          if (strncmp(name, (char *)&slot[2], namelen) == 0) break;
           slot += cd->name_entry_size;
           }
         if (i < cd->names_found)
@@ -3159,7 +3159,7 @@ for (;; ptr++)
           code[1+LINK_SIZE] = OP_RREF;      
           PUT2(code, 2+LINK_SIZE, recno);
           }
-        else if (namelen == 6 && strncmp((char *)name, STRING_DEFINE, 6) == 0)
+        else if (namelen == 6 && strncmp(name, STRING_DEFINE, 6) == 0)
           {
           code[1+LINK_SIZE] = OP_DEF;
           skipbytes = 1;
@@ -3373,7 +3373,7 @@ for (;; ptr++)
           slot = cd->name_table;
           for (i = 0; i < cd->names_found; i++)
             {
-            if (strncmp((char *)name, (char *)&slot[2], namelen) == 0 &&
+            if (strncmp(name, (char *)&slot[2], namelen) == 0 &&
                 slot[2+namelen] == 0)
               break;
             slot += cd->name_entry_size;

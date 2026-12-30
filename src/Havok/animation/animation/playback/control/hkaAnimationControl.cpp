@@ -205,7 +205,7 @@ public:
 
 bool hkaAnimationControl::hasExtractedMotion() const
 {
-    void* binding = *(void**)((char*)this + 0x38);
+    void* binding = *(void**)(this + 0x38);
     return binding != 0 &&
         *(void**)((char*)(*(void**)((char*)binding + 0x18)) + 0x20) != 0;
 }

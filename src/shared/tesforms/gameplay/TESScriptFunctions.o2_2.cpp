@@ -2620,7 +2620,7 @@ extern "C" void BSTArray_TESFaction_BSTSmallArrayHeapAllocator_1024_Clear(BSTArr
 {
     void* ptr;
     if ((self->flags & 0x80000000U) != 0) {
-        ptr = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(self) + 8);
+        ptr = (reinterpret_cast<uint8_t*>(self) + 8);
     } else {
         ptr = self->data;
     }
@@ -2956,23 +2956,23 @@ int GraphVarTypeQuery_Visit(__int64 obj, __int64 obj2)
     __int64 index;
     __int64 cursor2;
     if (obj2 != 0) {
-        ptr = *(__int64*)((char*)obj2 + 0xc8);
+        ptr = *(__int64*)(obj2 + 0xc8);
         if (ptr != 0) {
-            ptr2 = *(__int64*)((char*)ptr + 0x68);
+            ptr2 = *(__int64*)(ptr + 0x68);
             if (ptr2 != 0) {
                 cursor = 0;
-                if (*(int*)((char*)ptr2 + 0x38) > (int)cursor) {
+                if (*(int*)(ptr2 + 0x38) > (int)cursor) {
                     index = cursor;
                     cursor2 = cursor;
                     again:
-                    if (*(int*)((char*)obj + 0x18) == -1) {
-                        if ((unsigned int)((Callback)imp_stricmp)(*(__int64*)((char*)cursor2 + *(__int64*)((char*)ptr2 + 0x30)) & -2, *(__int64*)((char*)obj + 0x20)) == 0) {
-                            *(int*)((char*)obj + 0x18) = (unsigned int)*((char*)*(__int64*)((char*)*(__int64*)((char*)obj2 + 0xc8) + 0x20) + index + 4);
+                    if (*(int*)(obj + 0x18) == -1) {
+                        if ((unsigned int)((Callback)imp_stricmp)(*(__int64*)(cursor2 + *(__int64*)(ptr2 + 0x30)) & -2, *(__int64*)(obj + 0x20)) == 0) {
+                            *(int*)(obj + 0x18) = (unsigned int)*((char*)*(__int64*)((char*)*(__int64*)(obj2 + 0xc8) + 0x20) + index + 4);
                         }
                         ++cursor;
                         cursor2 += 8;
                         index += 6;
-                        if ((int)cursor < *(int*)((char*)ptr2 + 0x38)) goto again;
+                        if ((int)cursor < *(int*)(ptr2 + 0x38)) goto again;
                     }
                     return 1;
                 }

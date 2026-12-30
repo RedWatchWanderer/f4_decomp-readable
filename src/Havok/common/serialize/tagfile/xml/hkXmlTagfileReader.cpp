@@ -1217,7 +1217,7 @@ int* Reader_parseIntArray(Context* self, int* result, void* tag, Target** target
 
     for (int index = 0; index < count; ++index)
     {
-        Reader_skipWhiteSpace((void*)self);
+        Reader_skipWhiteSpace(self);
         if (self->mode == 1)
         {
             Reader_parseInt(self, &status, tag, &out);
@@ -1230,7 +1230,7 @@ int* Reader_parseIntArray(Context* self, int* result, void* tag, Target** target
         }
         else if (self->mode == 4)
         {
-            hkXmlStreamParser_getLexeme((void*)self, (uint64_t*)&tmp);
+            hkXmlStreamParser_getLexeme(self, (uint64_t*)&tmp);
             hkXmlStreamParser_parseInt(&status2, &tmp, &out2);
             if (status2 != 0)
             {
@@ -1238,7 +1238,7 @@ int* Reader_parseIntArray(Context* self, int* result, void* tag, Target** target
                 return result;
             }
             (*target)->unka0(index, out2);
-            hkXmlStreamParser_advance((void*)self);
+            hkXmlStreamParser_advance(self);
         }
         else
         {
@@ -1402,7 +1402,7 @@ struct Reader
 // src: PC_PDB_2019 0x1417ef420
 A0xfc38c227__ReferenceInfo* Reader::_requireReferenceInfo(const char* key)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator* map = (hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator*)((uint8_t*)this + 0x110);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator* map = (hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator*)(this + 0x110);
     uint64_t hashedKey = (uint64_t)key;
     A0xfc38c227__ReferenceInfo* info = (A0xfc38c227__ReferenceInfo*)hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(map, hashedKey, 0);
     if (info != 0)
@@ -1456,7 +1456,7 @@ public:
     Token _skipWhiteSpace();
     hkSubString getBlockName() const;
     hkSubString getLexeme() const;
-    Token getToken() const { return *(const Token*)((const char*)this + 0xb0); }
+    Token getToken() const { return *(const Token*)(this + 0xb0); }
 };
 
 
@@ -1488,7 +1488,7 @@ public:
     hkResult _popBlock();
     const char* _getString(const hkSubString& str);
     ReferenceInfo& Reader_requireReferenceInfo(const char* id);
-    const char* GetNullId() const { return *(const char* const*)((const char*)this + 0x138); }
+    const char* GetNullId() const { return *(const char* const*)(this + 0x138); }
 
     hkXmlStreamParser m_parser;
 };
@@ -1561,7 +1561,7 @@ public:
     Token _skipWhiteSpace();
     hkSubString getBlockName() const;
     hkSubString getLexeme() const;
-    Token getToken() const { return *(const Token*)((const char*)this + 0xb0); }
+    Token getToken() const { return *(const Token*)(this + 0xb0); }
 };
 
 class hkDataArrayImpl
@@ -1615,7 +1615,7 @@ public:
     hkResult _popBlock();
     const char* _getString(const hkSubString& str);
     ReferenceInfo& Reader_requireReferenceInfo(const char* id);
-    const char* GetNullId() const { return *(const char* const*)((const char*)this + 0x138); }
+    const char* GetNullId() const { return *(const char* const*)(this + 0x138); }
 
     hkXmlStreamParser m_parser;
 };

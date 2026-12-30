@@ -144,7 +144,7 @@ void ArchiveManager_Init(bool abUseArchives, const char* masterFilePath, const c
     if (masterFilePath != 0)
         imp_strcpy_s(&ArchiveManager_sMasterFilePath, 0x104, masterFilePath);
     else
-        imp_strcpy_s(&ArchiveManager_sMasterFilePath, 0x104, reinterpret_cast<const char*>(&str_empty));
+        imp_strcpy_s(&ArchiveManager_sMasterFilePath, 0x104, &str_empty);
     ArchiveManager_uiArchiveFileBufferSizeS = size;
 }
 }   // namespace ns_ArchiveManager_Init
@@ -272,7 +272,7 @@ Archive * ArchiveManager::OpenArchive(char const * apArchiveName, unsigned short
                 if (self != (uint8_t *)0x0) {
                     BSTArrayHeapAllocator_ctor(self);
                     BSTArrayBase_ctor((uint8_t *)(self + 0x10));
-                    ArchiveManager_pArchiveList = (uint8_t *)self;
+                    ArchiveManager_pArchiveList = self;
                 }
                 else {
                     ArchiveManager_pArchiveList = (uint8_t *)0x0;
@@ -3619,7 +3619,7 @@ public:
 
 	void DecRefCount()
 	{
-		uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
+		uint32_t uiNewRefCount = _InterlockedDecrement(&m_uiRefCount);
 		if (uiNewRefCount == 0) {
 			DeleteThis();
 		}

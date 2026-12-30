@@ -1976,7 +1976,7 @@ public:
       unsigned index = handle.value & 0x1fffff;
       unsigned age = handle.value & 0x3e00000;
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      out.Set(static_cast<T *>(entry.object));
+      out.Set(entry.object);
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
           (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
         handle.value = 0;

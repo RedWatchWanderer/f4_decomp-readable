@@ -39,6 +39,6 @@ namespace std
     void _Wrap_alloc<allocator<_Tree_node<pair<const Json::Value::CZString, Json::Value>, void*> > >::construct<pair<const Json::Value::CZString, Json::Value>, pair<Json::Value::CZString, Json::Value> >(
         pair<const Json::Value::CZString, Json::Value>* _Ptr, pair<Json::Value::CZString, Json::Value>&& _V0)
     {
-        ::new ((void*)_Ptr) pair<const Json::Value::CZString, Json::Value>(_V0);
+        ::new (_Ptr) pair<const Json::Value::CZString, Json::Value>(_V0);
     }
 }

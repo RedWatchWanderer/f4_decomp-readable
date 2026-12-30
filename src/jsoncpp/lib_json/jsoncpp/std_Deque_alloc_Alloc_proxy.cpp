@@ -38,7 +38,7 @@ struct LocalAllocator
 
 	void construct(T* p, T&& value)
 	{
-		::new ((void*)p) T(std::forward<T>(value));
+		::new (p) T(std::forward<T>(value));
 	}
 };
 

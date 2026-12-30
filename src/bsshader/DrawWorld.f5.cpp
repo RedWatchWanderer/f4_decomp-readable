@@ -1067,7 +1067,7 @@ void DeferredLightsImpl() {
         SetDepth(kDepthDefault);
         SetStencil(kStencilOff);
         SetBlend(kBlendOff);
-        static_cast<BSDFLightShader*>(BSShaderManager::GetShader(5))->RestoreGeometry(nullptr);
+        BSShaderManager::GetShader(5)->RestoreGeometry(nullptr);
     }
 
     // Recheck queued shadow lights against the current camera and portal visibility.
@@ -1184,7 +1184,7 @@ void DeferredLightsImpl() {
             if (light->lensFlare)
                 BSImagespaceShaderLensFlare::QueueLight(light);
         }
-        static_cast<BSDFLightShader*>(BSShaderManager::GetShader(5))->RestoreGeometry(nullptr);
+        BSShaderManager::GetShader(5)->RestoreGeometry(nullptr);
     }
 
     SetBlend(kBlendOff);

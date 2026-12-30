@@ -68,7 +68,7 @@ struct TargetObject {
 TargetObject* BSModelDB_NameContext_ctor(TargetObject* self, void* apNameText) {
     const char* mesh_path = "meshes\\";
     void* result = BSResource_PrepareName(self, 0x104, (const char*)apNameText, mesh_path);
-    ((TargetObject*)self)->unk_field_33 = result;
+    (self)->unk_field_33 = result;
     return self;
 }
 }   // namespace ns_BSModelDB_NameContext_ctor
@@ -748,7 +748,7 @@ uint8_t * BSResource_REntryCache_AcquireFresh_NiNode(uint8_t *, uint8_t *);
 
 inline uint32_t decref_21(int64_t * v1, int64_t * v2, int64_t * v3)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *, int64_t *))(*v2 + 8))(v2,v3);
     }
@@ -781,7 +781,7 @@ void BSModelDB_AddModel(char *apNameText,uint8_t *arModel, uint8_t *arResult)
                 decref_21(v1, v2, v3);
             }
         }
-        BSResource::EntryDBBaseUtil::PostDemandEntryAction((BSResource::EntryBase *)((uint8_t *)niNode));
+        BSResource::EntryDBBaseUtil::PostDemandEntryAction((BSResource::EntryBase *)(niNode));
     }
     return;
 }
@@ -1023,7 +1023,7 @@ extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 extern "C" bool BSModelDB_lambda_cd7f0ba8_operator_call(void** self, void** node)
 {
     void* a = *self;
-    void* fn = reinterpret_cast<void*>(&BSTSmartPointerPrivate_IfHelperDummy);
+    void* fn = &BSTSmartPointerPrivate_IfHelperDummy;
     void* r8 = (*reinterpret_cast<void**>(a) == nullptr) ? nullptr : fn;
     void* r9 = (*node == nullptr) ? nullptr : fn;
     if (r9 == r8) {

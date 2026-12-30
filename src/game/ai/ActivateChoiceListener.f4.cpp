@@ -108,7 +108,7 @@ class BSTSmallArrayHeapAllocatorCore {
 public:
     void Deallocate();
 
-    void* GetData() { return (uiCapacityAndLocal & 0x80000000) != 0 ? static_cast<void*>(&pLocalOrHeap) : pLocalOrHeap; }
+    void* GetData() { return (uiCapacityAndLocal & 0x80000000) != 0 ? &pLocalOrHeap : pLocalOrHeap; }
 
     uint32_t uiCapacityAndLocal;
     void* pLocalOrHeap;

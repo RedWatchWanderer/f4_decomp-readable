@@ -230,7 +230,7 @@ template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
     void* GetData() {
-        return (capacity & 0x80000000) ? static_cast<void*>(localBuffer) : data;
+        return (capacity & 0x80000000) ? localBuffer : data;
     }
 
     void Deallocate() {

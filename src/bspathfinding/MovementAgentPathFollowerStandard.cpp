@@ -2618,7 +2618,7 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 obj2)
     if (value != 0) {
         PathIdleData_Write(value, obj2);
     }
-    ((Callback2)*(__int64*)((char*)*(__int64*)((char*)obj + 0x128) + 0x10))(obj + 296, obj2);
+    ((Callback2)*(__int64*)((char*)*(__int64*)(obj + 0x128) + 0x10))(obj + 296, obj2);
     ((Callback2)*(__int64*)((char*)*(__int64*)((char*)obj + 0x138) + 0x10))(obj + 312, obj2);
     ((Callback2)*(__int64*)((char*)*(__int64*)((char*)obj + 0x148) + 0x10))(obj + 328, obj2);
     CheckEndReachedFunctorMapper_ctor((__int64)&locals, obj + 296, obj + 312, obj + 328);
@@ -2627,7 +2627,7 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 obj2)
     __int64 value2 = (__int64)&locals;
     *(__int64*)ptr3;
     ((VObject2*)ptr3)->Unk_02(obj2, value2);
-    ((Callback5)*(__int64*)((char*)*(__int64*)((char*)obj + 0x68) + 0x10))(obj + 104, obj2, (__int64)&locals);
+    ((Callback5)*(__int64*)((char*)*(__int64*)(obj + 0x68) + 0x10))(obj + 104, obj2, (__int64)&locals);
     __int64 ptr4 = obj + 208;
     __int64 value3 = (__int64)&locals;
     *(__int64*)ptr4;

@@ -791,7 +791,7 @@ extern BSFixedString BSXFlags_TagS;
 extern "C" void NiNode_ForEachChild_lambda_0693e0c7(NiNode*, const ChildVisitor&);
 // Q14: element construction step of the array's Add below: a const reference in, one new reference taken.
 static inline void ConstructNode(NiPointer<NiNode>* slot, const NiPointer<NiNode>& item) {
-    new (slot) NiPointer<NiNode>(static_cast<NiNode*>(item));
+    new (slot) NiPointer<NiNode>(item);
 }
 // BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::Add<NiPointer<BSFadeNode> >, a template member of this unit.
 // @f4-second-body 0x1403cd3c0

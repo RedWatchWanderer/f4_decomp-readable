@@ -1602,7 +1602,7 @@ struct hkArrayUtil
     {
         for (int i = 0; i < numElements; ++i)
         {
-            ::new (static_cast<void*>(t + i)) T();
+            ::new ((t + i)) T();
         }
     }
 

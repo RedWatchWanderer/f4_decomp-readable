@@ -730,7 +730,7 @@ public:
 bool Target::BGSAIWorldLocationRefRadius_GetWorldLocation(Result& out)
 {
     Obj* raw = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((uint8_t*)this + 8, &raw);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(this + 8, &raw);
     Ptr h(raw);
     Result tmp;
     Result tmp2;

@@ -77,16 +77,16 @@ hkResult init(hkMemoryRouter* memoryRouter, void (*errorReportFunction)(const ch
     {
         hkBaseSystem_initThread(&tmp, memoryRouter, errorReportFunction, errorReportObject);
         hkReferencedObject_initializeLock();
-        Object* result3 = (Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Object3* result4 = (Object3*)result3->m58->vf1(0x10);
+        Object* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object3* result4 = result3->m58->vf1(0x10);
         if (result4 != 0)
         {
             result4->m8 = 0xffff0001;
             result4->m0 = hkWin32FileSystem_vftable;
         }
         hkSingleton_hkFileSystem_replaceInstance(result4);
-        Object* result6 = (Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Object3* result7 = (Object3*)result6->m58->vf1(0x48);
+        Object* result6 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object3* result7 = result6->m58->vf1(0x48);
         void* value9 = result7;
         if (result7 != 0)
         {

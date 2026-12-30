@@ -252,7 +252,7 @@ void* hknpBSMouseSpringAction_ScalarDeletingDestructor(hknpBSMouseSpringAction* 
         {
             value = self->m_memSize;
         }
-        hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result->m_heap->blockFree(self, value);
     }
     return self;

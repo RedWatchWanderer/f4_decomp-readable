@@ -2675,7 +2675,7 @@ int SaveGlobalsFunctor_operator_call(Functor* self, Object* apForm)
         if (newpos > buffer->capacity)
             BGSSaveGameBuffer_ExpandBuffer(buffer, (int)newpos);
         uint32_t pos = buffer->pos;
-        *(float*)((uint8_t*)pos + (uintptr_t)buffer->data) = fvalue;
+        *(float*)(pos + (uintptr_t)buffer->data) = fvalue;
         buffer->pos = newpos;
         ++self->count;
     }

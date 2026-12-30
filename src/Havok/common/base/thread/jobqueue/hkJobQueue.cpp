@@ -818,7 +818,7 @@ public:
             {
                 oldValue = m_memSizeAndRefCount;
                 newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount,
                                                  static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
         }
     }
@@ -833,7 +833,7 @@ public:
             {
                 oldValue = m_memSizeAndRefCount;
                 newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount,
                                                  static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
             if ((newValue & 0xffff) == 0)
             {

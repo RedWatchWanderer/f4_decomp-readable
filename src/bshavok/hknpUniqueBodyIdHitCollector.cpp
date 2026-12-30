@@ -564,7 +564,7 @@ void* hknpClosestUniqueBodyIdHitCollector_scalar_deleting_dtor(void* apArg1, int
     hknpUniqueBodyIdHitCollector_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0 && apArg1 != 0)
     {
-        Object* result2 = (Object*)((Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        Object* result2 = (Object*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         result2->m58->unk10(apArg1, 0x410);
     }
     return apArg1;

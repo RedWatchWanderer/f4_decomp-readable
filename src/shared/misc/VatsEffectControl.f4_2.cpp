@@ -69,7 +69,7 @@ public:
         data = 0;
         capacity = 0;
         BSTArrayBase_ctor(this);
-        ArrayFunctor functor = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, static_cast<BSScrapArrayAllocator*>(this)};
+        ArrayFunctor functor = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, this};
         BSTArrayBase_InitialReserve(this, &functor, auiReserve, sizeof(T));
     }
     ~BSScrapArray() {
@@ -113,7 +113,7 @@ public:
         }
     }
     void SetAllocSize(unsigned int auiNewAllocSize) {
-        ArrayFunctor functor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, static_cast<BSTArrayHeapAllocator*>(this)};
+        ArrayFunctor functor = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this};
         BSTArrayBase_SetAllocSize(this, &functor, capacity, auiNewAllocSize, sizeof(T));
     }
 };

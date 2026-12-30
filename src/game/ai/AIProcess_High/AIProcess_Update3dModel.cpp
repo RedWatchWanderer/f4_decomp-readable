@@ -49,7 +49,7 @@ void AIProcess::Update3dModel(::Actor * apActor, bool abQueueUpdate)
             return;
         }
     }
-    v2 = ((::ModelLoader *)(BSTSingletonSDMBase_pinstanceS_ModelLoader))->IsReferenceQueued((::TESObjectREFR const *)((uint8_t *)a1));
+    v2 = ((::ModelLoader *)(BSTSingletonSDMBase_pinstanceS_ModelLoader))->IsReferenceQueued((::TESObjectREFR const *)(a1));
     if ((v2) && (*(char *)(appMain + 0x1d0) == '\0')) {
         return;
     }

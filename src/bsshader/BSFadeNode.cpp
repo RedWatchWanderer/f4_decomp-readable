@@ -1535,7 +1535,7 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 	v2->uc = apArg1->uc;
 	v2->uc = apArg1->uc;
 	v2->p10 = apArg1->p10;
-	Type3_10* p102 = (Type3_10*)apArg1->p10;
+	Type3_10* p102 = apArg1->p10;
 	if (p102)
 	{
 	_InterlockedIncrement(&p102->u8);
@@ -1712,7 +1712,7 @@ const NiRTTI* BSFadeNode::GetRTTI() const
 // @f4 0x1427d32a0
 uint32_t ShadowSceneNode_QAlwaysUpdateLights(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x228);
+    return *(static_cast<const unsigned char*>(self) + 0x228);
 }
 
 // @f4 0x1427d32b0

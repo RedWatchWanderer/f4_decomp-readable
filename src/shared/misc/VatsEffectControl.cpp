@@ -4655,7 +4655,7 @@ public:
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
 public:
-    void* GetData() { return IsLocal() ? (void*)local : heap; }
+    void* GetData() { return IsLocal() ? local : heap; }
 
     union {
         void* heap;
@@ -5037,7 +5037,7 @@ unsigned int BSTSmallArrayHeapAllocator_32_QAllocSize(const unsigned int* value)
 // @f4 0x1401ed410
 namespace ns_BSShaderAccumulator_QBatchRenderer {
 struct Obj { char m_pad[1]; };
-Obj* BSShaderAccumulator_QBatchRenderer(Obj* self) { return (Obj*)((char*)self + 0xc8); }
+Obj* BSShaderAccumulator_QBatchRenderer(Obj* self) { return (Obj*)(self + 0xc8); }
 }   // namespace ns_BSShaderAccumulator_QBatchRenderer
 
 // @f4 0x1401ed420

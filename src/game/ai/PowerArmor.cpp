@@ -2109,7 +2109,7 @@ int PowerArmor_lambda_e1854635_operator_call(__int64 self, __int64 item)
 
     obj = *(__int64*)item;
     if (obj != 0) {
-        if (*(unsigned char*)((char*)obj + 26) == 29) {
+        if (*(unsigned char*)(obj + 26) == 29) {
             parmorObj = obj;
             ok1 = ((SubObj*)((char*)parmorObj + 528))->vf1(PowerArmor_GetArmorKeyword(), false);
             if (ok1 != 0) {

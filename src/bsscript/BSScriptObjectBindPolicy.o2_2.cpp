@@ -162,7 +162,7 @@ struct BSFixedStringTarget {
 void BSTScatterTableKernel_DestructEntry_MergedBoundScript(BSFixedStringTarget* self) {
     self->unk_field_18 = 0;
 
-    void* arg_rcx = static_cast<void*>(reinterpret_cast<uint8_t*>(self) + 0x8);
+    void* arg_rcx = (reinterpret_cast<uint8_t*>(self) + 0x8);
     BSScript_MergedBoundScript_dtor(arg_rcx);
 
     BSFixedString_dtor(self);

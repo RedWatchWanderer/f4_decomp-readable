@@ -57,7 +57,7 @@ struct Mgr
 
 Mgr* AnimationFileManagerSingleton_ctor(Mgr* self)
 {
-    self->vptr = (void*)IAnimationClipLoaderSingleton_vftable;
+    self->vptr = IAnimationClipLoaderSingleton_vftable;
     char* p = (char*)self + 8;
     if (p)
         BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton = p - 8;

@@ -199,7 +199,7 @@ void mem_ObjectReference_TranslateTo(BSScript::IVirtualMachine* apVM, unsigned i
             const size_t extraRefrPathSize = 0x70; // src: reasoned from the path allocation.
             void* storage = MemoryManager::Instance().Allocate(extraRefrPathSize, 0, false);
             path = storage ? ExtraRefrPath_ctor(storage) : nullptr;
-            apSelf->spExtraList.pPtr->AddExtra(reinterpret_cast<BSExtraData*>(path));
+            apSelf->spExtraList.pPtr->AddExtra(path);
             const int refrPathChange = INT32_MIN; // src: reasoned from the change flag.
             apSelf->AddChange(refrPathChange);
         }

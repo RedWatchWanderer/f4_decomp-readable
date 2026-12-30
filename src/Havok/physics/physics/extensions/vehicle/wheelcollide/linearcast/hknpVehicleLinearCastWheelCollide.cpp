@@ -788,7 +788,7 @@ struct hknpClosestHitCollector
 
 	hknpClosestHitCollector()
 	{
-		m_vtable = (const void*)hknpClosestHitCollector_vftable;
+		m_vtable = hknpClosestHitCollector_vftable;
 		m_hints = 0;
 		reset();
 	}

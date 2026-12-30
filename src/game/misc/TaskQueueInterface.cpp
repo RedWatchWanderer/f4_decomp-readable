@@ -1234,7 +1234,7 @@ extern "C" void TaskQueueInterface_QueuePickedUpObjectRemoval(MessageOwner* self
             if (next == 0) {
                 ActiveQueueLock = next;
                 _mm_mfence();
-                _InterlockedCompareExchange(reinterpret_cast<LockCounter*>(&ActiveQueueLock_uiLockCount),
+                _InterlockedCompareExchange(&ActiveQueueLock_uiLockCount,
                                             static_cast<long>(next), static_cast<long>(count));
             } else {
                 _InterlockedDecrement(reinterpret_cast<LockCounter*>(&ActiveQueueLock_uiLockCount));

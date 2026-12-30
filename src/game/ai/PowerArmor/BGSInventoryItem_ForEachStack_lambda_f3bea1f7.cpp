@@ -212,7 +212,7 @@ unsigned int BGSInventoryItem_ForEachStack_lambda_f3bea1f7(BGSInventoryItem* apI
             float fDamage = CalculateLimbArmorDamage(arFunctor->arHitActor, arFunctor->arHitData, *arFunctor->parmorObj,
                                           ExtraDataList_GetInstanceData(pStack->pExtra));
             float fMultiplier;
-            if (arFunctor->arHitActor == (Actor*)TESObjectREFR_pPlayerRefr)
+            if (arFunctor->arHitActor == TESObjectREFR_pPlayerRefr)
                 fMultiplier = PowerArmor_fPowerArmorPCArmorDamageMultiplier_uValue_str;
             else
                 fMultiplier = PowerArmor_fPowerArmorNPCArmorDamageMultiplier_uValue_str;
@@ -260,10 +260,10 @@ unsigned int BGSInventoryItem_ForEachStack_lambda_f3bea1f7(BGSInventoryItem* apI
                     TESObjectREFR_Events_SendLimbCrippleEvent(arFunctor->arExternalBodyPart->Data.pActorValue, true, rspActor, false);
                 }
 
-                if (arFunctor->arHitActor == (Actor*)TESObjectREFR_pPlayerRefr)
+                if (arFunctor->arHitActor == TESObjectREFR_pPlayerRefr)
                     UIUtils_PlayMenuSound_char(str_UIPowerArmorPartStatusDestroyed);
             }
-            else if (arFunctor->arHitActor == (Actor*)TESObjectREFR_pPlayerRefr
+            else if (arFunctor->arHitActor == TESObjectREFR_pPlayerRefr
                      && fHealthPercent * fHealth > fPowerArmorCriticalDamagePercent_uValue_str * fFractionOfPercent
                      && fNewHealth < fPowerArmorCriticalDamagePercent_uValue_str * fFractionOfPercent)
             {

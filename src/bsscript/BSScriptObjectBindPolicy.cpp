@@ -1293,7 +1293,7 @@ struct StringAllocator
 // a_where, moved from a_value (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_FixedString_32_0(std::_Wrap_int, StringAllocator&, FixedString* a_where, FixedString&& a_value)
 {
-    ::new (static_cast<void*>(a_where)) FixedString(std::forward<FixedString>(a_value));
+    ::new (a_where) FixedString(std::forward<FixedString>(a_value));
 }
 }   // namespace ns_std_Alloc_construct_Fn_FixedString_32_0
 
@@ -1757,7 +1757,7 @@ void std_Wrap_alloc_destroy_32_0(StringRangeAllocator* allocator, FixedString* v
 
 inline void ConstructMovedString(FixedString* where, FixedString&& value)
 {
-    ::new (static_cast<void*>(where)) FixedString(static_cast<FixedString&&>(value));
+    ::new (where) FixedString(static_cast<FixedString&&>(value));
 }
 
 // Move-constructs a range, rolling back the constructed prefix if a move throws.
@@ -1891,7 +1891,7 @@ struct Allocator
 // src: REASONED 0x142687e10
 void Allocator::construct(DynFixedString* ptr, const char* const& str)
 {
-    ::new ((void*)ptr) DynFixedString(str);
+    ::new (ptr) DynFixedString(str);
 }
 
 void std_Wrap_alloc_construct_bnet_FixedString_32(Allocator* alloc, DynFixedString* ptr, const char* const& str)
@@ -1932,7 +1932,7 @@ public:
 
 void Allocator::std_allocator_traits_construct_bnet_FixedString_32(LocalFixedString* p, const char* const& s)
 {
-    ::new ((void*)p) LocalFixedString(s);
+    ::new (p) LocalFixedString(s);
 }
 }   // namespace ns_std_allocator_traits_construct_bnet_FixedString_32
 
@@ -1949,7 +1949,7 @@ struct Element {
 void std_Wrap_alloc_construct_bnet_FixedString_32_2(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_bnet_FixedString_32_2
 
@@ -1966,7 +1966,7 @@ struct Element {
 void std_allocator_traits_construct_bnet_FixedString_32_2(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_allocator_traits_construct_bnet_FixedString_32_2
 
@@ -3164,7 +3164,7 @@ struct StringMember
         length = 0;
         buffer[0] = 0;
         size = data;
-        bnet_impl_detail_FixedString_Append_40_uint64(this, rhs.limit == rhs.data ? (const void*)rhs.buffer : rhs.data, rhs.length);
+        bnet_impl_detail_FixedString_Append_40_uint64(this, rhs.limit == rhs.data ? rhs.buffer : rhs.data, rhs.length);
         return *this;
     }
 };
@@ -3363,7 +3363,7 @@ public:
     pointer allocate(size_type auiCount) { return static_cast<pointer>(bnet_impl_Memory_s_allocator(auiCount * sizeof(T))); }
     void deallocate(pointer apBlock, size_type) { bnet_impl_detail_ToValue_ctor_helper(apBlock); }
     size_type max_size() const { return size_t(-1) / sizeof(T); }
-    template <class U, class A> void construct(U* apWhere, A&& arValue) { ::new (static_cast<void*>(apWhere)) U(std::forward<A>(arValue)); }
+    template <class U, class A> void construct(U* apWhere, A&& arValue) { ::new (apWhere) U(std::forward<A>(arValue)); }
     template <class U> void destroy(U* apWhere) { apWhere->~U(); }
 };
 
@@ -3571,7 +3571,7 @@ struct ElementAllocator
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_Catalog_Item(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
-    ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
+    ::new (a_where) Element(std::forward<Element>(a_value));
 }
 }   // namespace ns_std_Alloc_construct_Fn_Catalog_Item
 
@@ -3598,7 +3598,7 @@ struct ElementAllocator
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_bnet_VCCS_Fulfillment(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
-    ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
+    ::new (a_where) Element(std::forward<Element>(a_value));
 }
 }   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Fulfillment
 
@@ -3625,7 +3625,7 @@ struct ElementAllocator
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_bnet_VCCS_Price(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
-    ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
+    ::new (a_where) Element(std::forward<Element>(a_value));
 }
 }   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Price
 
@@ -3935,7 +3935,7 @@ bnet_VCCS_Catalog_Item_ctor_2::Elem* std_Uninit_move_Catalog_Item(
     bnet_VCCS_Catalog_Item_ctor_2::Elem* next = dest;
     try {
         for (; first != last; ++dest, ++first) {
-            ::new (static_cast<void*>(dest)) bnet_VCCS_Catalog_Item_ctor_2::Elem(*first);
+            ::new (dest) bnet_VCCS_Catalog_Item_ctor_2::Elem(*first);
         }
     } catch (...) {
         for (; next != dest; ++next) {
@@ -4068,7 +4068,7 @@ struct Element {
 void std_Wrap_alloc_construct_bnet_VCCS_Catalog(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Catalog
 
@@ -4085,7 +4085,7 @@ struct Element {
 void std_allocator_traits_construct_bnet_VCCS_Catalog(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_allocator_traits_construct_bnet_VCCS_Catalog
 
@@ -4102,7 +4102,7 @@ struct Element {
 void std_Wrap_alloc_construct_Catalog_Item(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Catalog_Item
 
@@ -4119,7 +4119,7 @@ struct Element {
 void std_allocator_traits_construct_Catalog_Item(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_allocator_traits_construct_Catalog_Item
 
@@ -4140,7 +4140,7 @@ public:
 
 void Allocator::std_Wrap_alloc_construct_bnet_VCCS_Fulfillment(Element_bnet_VCCS_Fulfillment_Item_ctor* ptr, const Element_bnet_VCCS_Fulfillment_Item_ctor& value)
 {
-    ::new ((void*)ptr) Element_bnet_VCCS_Fulfillment_Item_ctor(value);
+    ::new (ptr) Element_bnet_VCCS_Fulfillment_Item_ctor(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Fulfillment
 
@@ -4157,7 +4157,7 @@ struct Element {
 void std_allocator_traits_construct_bnet_VCCS_Fulfillment(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_allocator_traits_construct_bnet_VCCS_Fulfillment
 
@@ -4174,7 +4174,7 @@ struct Element {
 void std_Wrap_alloc_construct_bnet_VCCS_Price(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_bnet_VCCS_Price
 
@@ -4191,7 +4191,7 @@ public:
 
 void std_allocator_traits_construct_bnet_VCCS_Price(void* unused, Elem_bnet_VCCS_Price_ctor* dest, const Elem_bnet_VCCS_Price_ctor& src)
 {
-    new ((void*)dest) Elem_bnet_VCCS_Price_ctor(src);
+    new (dest) Elem_bnet_VCCS_Price_ctor(src);
 }
 }   // namespace ns_std_allocator_traits_construct_bnet_VCCS_Price
 
@@ -5128,7 +5128,7 @@ struct ElementAllocator
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_CMS_Message_int(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
-    ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
+    ::new (a_where) Element(std::forward<Element>(a_value));
 }
 }   // namespace ns_std_Alloc_construct_Fn_CMS_Message_int
 
@@ -5211,7 +5211,7 @@ struct FixedString64 {
 
 void std_Wrap_alloc_construct_CMS(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_CMS
 
@@ -5228,7 +5228,7 @@ struct Element {
 void std_allocator_traits_construct_CMS(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_allocator_traits_construct_CMS
 
@@ -5856,7 +5856,7 @@ struct StatusEntryAllocator
 // memory at a_where (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_Status(std::_Wrap_int, StatusEntryAllocator&, bnet::Status::ExtServerStatusResult::StatusEntry* a_where, const bnet::Status::ExtServerStatusResult::StatusEntry& a_value)
 {
-    ::new (static_cast<void*>(a_where)) bnet::Status::ExtServerStatusResult::StatusEntry(a_value);
+    ::new (a_where) bnet::Status::ExtServerStatusResult::StatusEntry(a_value);
 }
 }   // namespace ns_std_Alloc_construct_Fn_Status
 
@@ -5961,7 +5961,7 @@ struct StatusEntryAllocator {
 // Copy-constructs a_value into the memory at a_where (nothing when a_where is null).
 void StatusEntryAllocator::std_Wrap_alloc_construct_Status(bnet::Status::ExtServerStatusResult::StatusEntry* a_where, const bnet::Status::ExtServerStatusResult::StatusEntry& a_value)
 {
-    ::new (static_cast<void*>(a_where)) bnet::Status::ExtServerStatusResult::StatusEntry(a_value);
+    ::new (a_where) bnet::Status::ExtServerStatusResult::StatusEntry(a_value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Status
 
@@ -5977,7 +5977,7 @@ struct FixedString64 {
 
 void std_allocator_traits_construct_Status(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_allocator_traits_construct_Status
 
@@ -6611,7 +6611,7 @@ struct Wrapper
 
 void std_Alloc_construct_Fn_CdpChunk(void* unused1, void* unused2, Wrapper* destination, Wrapper* source)
 {
-    ::new ((void*)destination) Wrapper(static_cast<Wrapper&&>(*source));
+    ::new (destination) Wrapper(static_cast<Wrapper&&>(*source));
 }
 }   // namespace ns_std_Alloc_construct_Fn_CdpChunk
 
@@ -6665,7 +6665,7 @@ public:
     pointer allocate(size_type auiCount) { return static_cast<pointer>(bnet_impl_Memory_s_allocator(auiCount * sizeof(T))); }
     void deallocate(pointer apBlock, size_type) { bnet_impl_detail_ToValue_ctor_helper(apBlock); }
     size_type max_size() const { return size_t(-1) / sizeof(T); }
-    template <class U, class A> void construct(U* apWhere, A&& arValue) { ::new (static_cast<void*>(apWhere)) U(std::forward<A>(arValue)); }
+    template <class U, class A> void construct(U* apWhere, A&& arValue) { ::new (apWhere) U(std::forward<A>(arValue)); }
     template <class U> void destroy(U* apWhere) { if (apWhere)
             apWhere->~U(); }
 };
@@ -6766,7 +6766,7 @@ public:
     template <class U>
     void construct(U* apItem)
     {
-        ::new (static_cast<void*>(apItem)) U();
+        ::new (apItem) U();
     }
     void destroy(T* apItem)
     {
@@ -7589,7 +7589,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -7676,13 +7676,13 @@ __int64 std_Find_if_bnet_ElementNode_bnet_KeyIs(__int64 first, __int64 last, __i
         cursor = first + 16;
         do {
             if (*(uint64_t*)cursor == *(uint64_t*)((char*)key + 8)) {
-                uint64_t keyValue = *(uint64_t*)((char*)key + 8);
+                uint64_t keyValue = *(uint64_t*)(key + 8);
                 uint64_t nodekey = *(uint64_t*)cursor;
-                auto t1 = *(__int64*)((char*)cursor - 8);
+                auto t1 = *(__int64*)(cursor - 8);
                 r = bnet_impl_StringUtil_Compare_char_uint64(t1, *(__int64*)key, min_id(nodekey, keyValue));
                 if ((uint64_t)r <= 0) {
                     nodekey2 = *(__int64*)cursor;
-                    keyValue2 = *(__int64*)((char*)key + 8);
+                    keyValue2 = *(__int64*)(key + 8);
                     if (nodekey2 != keyValue2) {
                         r = (unsigned __int64)nodekey2 > (unsigned __int64)keyValue2 ? 1 : -1;
                     }
@@ -8173,7 +8173,7 @@ struct Allocator
 
 void Allocator::std_Alloc_construct_Fn_MediaImage(void* apUnused, Pair* apWhere, Pair&& arValue)
 {
-    ::new ((void*)apWhere) Pair(std::move(arValue));
+    ::new (apWhere) Pair(std::move(arValue));
 }
 }   // namespace ns_std_Alloc_construct_Fn_MediaImage
 
@@ -8200,7 +8200,7 @@ struct ElementAllocator
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_bnet_MediaImageFile_int(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
-    ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
+    ::new (a_where) Element(std::forward<Element>(a_value));
 }
 }   // namespace ns_std_Alloc_construct_Fn_bnet_MediaImageFile_int
 
@@ -8227,7 +8227,7 @@ struct ElementAllocator
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_bnet_MediaImageFile_int_2(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
-    ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
+    ::new (a_where) Element(std::forward<Element>(a_value));
 }
 }   // namespace ns_std_Alloc_construct_Fn_bnet_MediaImageFile_int_2
 
@@ -8269,7 +8269,7 @@ struct Allocator
 
 void Allocator::std_Alloc_construct_Fn_MediaLink(void* unused, Elem* where, const Elem& src)
 {
-    new ((void*)where) Elem(src);
+    new (where) Elem(src);
 }
 }   // namespace ns_std_Alloc_construct_Fn_MediaLink
 
@@ -8314,7 +8314,7 @@ struct StringAllocator
 // a_where, moved from a_value (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_UgcAuthor(std::_Wrap_int, StringAllocator&, FixedString* a_where, FixedString&& a_value)
 {
-    ::new (static_cast<void*>(a_where)) FixedString(std::forward<FixedString>(a_value));
+    ::new (a_where) FixedString(std::forward<FixedString>(a_value));
 }
 }   // namespace ns_std_Alloc_construct_Fn_UgcAuthor
 
@@ -8341,7 +8341,7 @@ struct ElementAllocator
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_UgcComment(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
-    ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
+    ::new (a_where) Element(std::forward<Element>(a_value));
 }
 }   // namespace ns_std_Alloc_construct_Fn_UgcComment
 
@@ -8368,7 +8368,7 @@ struct ElementAllocator
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_UgcContent(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
-    ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
+    ::new (a_where) Element(std::forward<Element>(a_value));
 }
 }   // namespace ns_std_Alloc_construct_Fn_UgcContent
 
@@ -8384,7 +8384,7 @@ struct Element {
 
 void std_Alloc_construct_Fn_UgcNotification(void *allocator, void *unused, Element *ptr, Element *value)
 {
-	::new (static_cast<void *>(ptr)) Element(*value);
+	::new (ptr) Element(*value);
 }
 }   // namespace ns_std_Alloc_construct_Fn_UgcNotification
 
@@ -8400,7 +8400,7 @@ struct Element {
 
 void std_Alloc_construct_Fn_UgcReleaseNote(void *allocator, void *unused, Element *ptr, Element *value)
 {
-	::new (static_cast<void *>(ptr)) Element(*value);
+	::new (ptr) Element(*value);
 }
 }   // namespace ns_std_Alloc_construct_Fn_UgcReleaseNote
 
@@ -9267,7 +9267,7 @@ public:
     pointer allocate(size_type auiCount) { return static_cast<pointer>(bnet_impl_Memory_s_allocator(auiCount * sizeof(T))); }
     void deallocate(pointer apBlock, size_type) { bnet_impl_detail_ToValue_ctor_helper(apBlock); }
     size_type max_size() const { return size_t(-1) / sizeof(T); }
-    template <class U, class A> void construct(U* apWhere, A&& arValue) { ::new (static_cast<void*>(apWhere)) U(std::forward<A>(arValue)); }
+    template <class U, class A> void construct(U* apWhere, A&& arValue) { ::new (apWhere) U(std::forward<A>(arValue)); }
     template <class U> void destroy(U* apWhere) { if (apWhere)
             apWhere->~U(); }
 };
@@ -9381,7 +9381,7 @@ public:
     pointer allocate(size_type auiCount) { return static_cast<pointer>(bnet_impl_Memory_s_allocator(auiCount * sizeof(T))); }
     void deallocate(pointer apBlock, size_type) { bnet_impl_detail_ToValue_ctor_helper(apBlock); }
     size_type max_size() const { return size_t(-1) / sizeof(T); }
-    template <class U, class A> void construct(U* apWhere, A&& arValue) { ::new (static_cast<void*>(apWhere)) U(std::forward<A>(arValue)); }
+    template <class U, class A> void construct(U* apWhere, A&& arValue) { ::new (apWhere) U(std::forward<A>(arValue)); }
     template <class U> void destroy(U* apWhere) { apWhere->~U(); }
 };
 
@@ -9532,7 +9532,7 @@ public:
     pointer allocate(size_type auiCount) { return static_cast<pointer>(bnet_impl_Memory_s_allocator(auiCount * sizeof(T))); }
     void deallocate(pointer apBlock, size_type) { bnet_impl_detail_ToValue_ctor_helper(apBlock); }
     size_type max_size() const { return size_t(-1) / sizeof(T); }
-    template <class U, class A> void construct(U* apWhere, A&& arValue) { ::new (static_cast<void*>(apWhere)) U(std::forward<A>(arValue)); }
+    template <class U, class A> void construct(U* apWhere, A&& arValue) { ::new (apWhere) U(std::forward<A>(arValue)); }
     template <class U> void destroy(U* apWhere) { apWhere->~U(); }
 };
 
@@ -10590,7 +10590,7 @@ Elem* UninitMove(Elem* first, Elem* last, Elem* dest, Alloc& alloc)
     {
         for (; first != last; ++dest, ++first)
         {
-            new (static_cast<void*>(dest)) Elem(*first);
+            new (dest) Elem(*first);
         }
     }
     catch (...)
@@ -10623,7 +10623,7 @@ public:
     template <typename U>
     void construct(U* ptr, U&& val)
     {
-        new (static_cast<void*>(ptr)) U(static_cast<U&&>(val));
+        new (ptr) U(static_cast<U&&>(val));
     }
     void destroy(T* ptr) { std_Wrap_alloc_destroy_FixedString_10(this, ptr); }
 };
@@ -11312,7 +11312,7 @@ RequestRecord* std_Uninit_copy_move_iterator_VCCS_Price(
     {
         for (; first != last; ++dest, ++first)
         {
-            ::new (static_cast<void*>(dest)) RequestRecord(*first);
+            ::new (dest) RequestRecord(*first);
         }
     }
     catch (...)
@@ -11386,7 +11386,7 @@ struct UIntIterator
 };
 struct UIntAllocator
 {
-    void construct(uint32_t* p, const uint32_t& v) { ::new ((void*)p) uint32_t(v); }
+    void construct(uint32_t* p, const uint32_t& v) { ::new (p) uint32_t(v); }
     void destroy(uint32_t*) {}
 };
 
@@ -11437,7 +11437,7 @@ struct Entry {
 };
 extern void bnet_MediaImage_dtor(Entry* p);
 struct Alloc { void destroy(Entry* p) { if (p) bnet_MediaImage_dtor(p); } };
-inline void construct(Entry* where, Entry&& v) { new ((void*)where) Entry(static_cast<Entry&&>(v)); }
+inline void construct(Entry* where, Entry&& v) { new (where) Entry(static_cast<Entry&&>(v)); }
 
 Entry* std_Uninit_move_MediaImage(Entry* first, Entry* last, Entry* dest, Alloc& al)
 {
@@ -11541,7 +11541,7 @@ struct Entry {
 };
 extern void std_Wrap_alloc_destroy_MediaLink(void* alloc, Entry* p);
 struct Alloc { void destroy(Entry* p) { std_Wrap_alloc_destroy_MediaLink(this, p); } };
-inline void construct(Entry* where, Entry&& v) { new ((void*)where) Entry(static_cast<Entry&&>(v)); }
+inline void construct(Entry* where, Entry&& v) { new (where) Entry(static_cast<Entry&&>(v)); }
 
 Entry* std_Uninit_move_MediaLink(Entry* first, Entry* last, Entry* dest, Alloc& al)
 {
@@ -11577,7 +11577,7 @@ RequestRecord* std_Uninit_move_Price(RequestRecord* first, RequestRecord* last, 
     try
     {
         for (; first != last; ++dest, ++first)
-            ::new ((void*)dest) RequestRecord(*first);
+            ::new (dest) RequestRecord(*first);
     }
     catch (...)
     {
@@ -11602,7 +11602,7 @@ struct FixedString {
 };
 typedef FixedString Str;
 void std_Wrap_alloc_destroy_UgcAuthor(void* al, Str* p);
-inline void construct(Str* where, Str&& v) { ::new ((void*)where) Str(static_cast<Str&&>(v)); }
+inline void construct(Str* where, Str&& v) { ::new (where) Str(static_cast<Str&&>(v)); }
 
 Str* std_Uninit_move_UgcAuthor(Str* first, Str* last, Str* dest, void* al)
 {
@@ -11650,7 +11650,7 @@ Elem* UninitMove(Elem* first, Elem* last, Elem* dest, Alloc& alloc)
     {
         for (; first != last; ++dest, ++first)
         {
-            new (static_cast<void*>(dest)) Elem(*first);
+            new (dest) Elem(*first);
         }
     }
     catch (...)
@@ -11770,7 +11770,7 @@ Output _Uninit_move(Input first, Input last, Output dest, _Wrap_alloc<Alloc>&,
     Output next = dest;
     try {
         for (; first != last; ++dest, ++first)
-            ::new (static_cast<void*>(dest)) Value(static_cast<Value&&>(*first));
+            ::new (dest) Value(static_cast<Value&&>(*first));
     } catch (...) {
         for (; next != dest; ++next) {
             if (next)
@@ -12505,7 +12505,7 @@ struct Allocator
 
 void Allocator::std_Wrap_alloc_construct_MediaImage(Pair* apWhere, Pair&& arValue)
 {
-    ::new ((void*)apWhere) Pair(std::move(arValue));
+    ::new (apWhere) Pair(std::move(arValue));
 }
 }   // namespace ns_std_Wrap_alloc_construct_MediaImage
 
@@ -12553,7 +12553,7 @@ struct Allocator
 
 void Allocator::std_allocator_traits_construct_MediaImage(Pair* apWhere, Pair&& arValue)
 {
-    ::new ((void*)apWhere) Pair(std::move(arValue));
+    ::new (apWhere) Pair(std::move(arValue));
 }
 }   // namespace ns_std_allocator_traits_construct_MediaImage
 
@@ -12570,7 +12570,7 @@ struct Element {
 void std_Wrap_alloc_construct_bnet_MediaImageFile(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_bnet_MediaImageFile
 
@@ -12623,7 +12623,7 @@ struct Element {
 void std_allocator_traits_construct_bnet_MediaImageFile_2(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_allocator_traits_construct_bnet_MediaImageFile_2
 
@@ -12663,7 +12663,7 @@ struct Allocator
 
 void Allocator::std_Wrap_alloc_construct_MediaLink(Value* p, const Value& value)
 {
-    ::new ((void*)p) Value(value);
+    ::new (p) Value(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_MediaLink
 
@@ -12703,7 +12703,7 @@ struct Allocator
 
 void Allocator::std_allocator_traits_construct_MediaLink(Value* p, const Value& value)
 {
-    ::new ((void*)p) Value(value);
+    ::new (p) Value(value);
 }
 }   // namespace ns_std_allocator_traits_construct_MediaLink
 
@@ -12741,7 +12741,7 @@ struct FixedString64 {
 
 void std_allocator_traits_construct_bnet_VCCS_Price_2(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_allocator_traits_construct_bnet_VCCS_Price_2
 
@@ -12758,7 +12758,7 @@ struct Element {
 void std_Wrap_alloc_construct_UgcAuthor(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_UgcAuthor
 
@@ -12785,7 +12785,7 @@ struct ConfigEntryAllocator
 
 void ConfigEntryAllocator::std_allocator_traits_construct_UgcAuthor(ConfigEntry* where, ConfigEntry&& value)
 {
-    ::new (static_cast<void*>(where)) ConfigEntry(std::move(value));
+    ::new (where) ConfigEntry(std::move(value));
 }
 }   // namespace ns_std_allocator_traits_construct_UgcAuthor
 
@@ -12801,7 +12801,7 @@ struct FixedString64 {
 
 void std_Wrap_alloc_construct_UgcComment(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_UgcComment
 
@@ -12817,7 +12817,7 @@ struct FixedString64 {
 
 void std_allocator_traits_construct_UgcComment(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_allocator_traits_construct_UgcComment
 
@@ -12834,7 +12834,7 @@ struct Element {
 void std_Wrap_alloc_construct_UgcContent(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_UgcContent
 
@@ -12850,7 +12850,7 @@ struct FixedString64 {
 
 void std_allocator_traits_construct_UgcContent(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_allocator_traits_construct_UgcContent
 
@@ -12867,7 +12867,7 @@ struct Element {
 void std_Wrap_alloc_construct_UgcNotification(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_UgcNotification
 
@@ -12883,7 +12883,7 @@ struct FixedString64 {
 
 void std_allocator_traits_construct_UgcNotification(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_allocator_traits_construct_UgcNotification
 
@@ -12899,7 +12899,7 @@ struct FixedString64 {
 
 void std_Wrap_alloc_construct_UgcReleaseNote(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_UgcReleaseNote
 
@@ -12915,7 +12915,7 @@ struct FixedString64 {
 
 void std_allocator_traits_construct_UgcReleaseNote(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_allocator_traits_construct_UgcReleaseNote
 

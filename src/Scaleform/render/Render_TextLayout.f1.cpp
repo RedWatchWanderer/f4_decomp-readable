@@ -74,15 +74,15 @@ void Scaleform_Render_TextLayout_Builder_AddSelection(uint8_t* self, uint8_t* r,
     float t3;
     t0 = *(float*)(r);
     t1 = *(float*)(r + 0x4);
-    ((uint32_t*)((uint8_t*)l28))[0] = 5;
-    ((uint32_t*)((uint8_t*)l28 + 0x4))[0] = color;
-    ((float*)((uint8_t*)l28 + 0x8))[0] = t0;
+    ((uint32_t*)(l28))[0] = 5;
+    ((uint32_t*)(l28 + 0x4))[0] = color;
+    ((float*)(l28 + 0x8))[0] = t0;
     t2 = *(float*)(r + 0x8);
-    ((float*)((uint8_t*)l28 + 0xc))[0] = t1;
+    ((float*)(l28 + 0xc))[0] = t1;
     t3 = *(float*)(r + 0xc);
-    ((float*)((uint8_t*)l28 + 0x10))[0] = t2;
-    ((float*)((uint8_t*)l28 + 0x14))[0] = t3;
-    v0 = ((uint8_t*)l28);
+    ((float*)(l28 + 0x10))[0] = t2;
+    ((float*)(l28 + 0x14))[0] = t3;
+    v0 = (l28);
     v1 = 0x18;
     do {
         Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_PushBack((self + 0x60), v0);

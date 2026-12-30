@@ -66,7 +66,7 @@ public:
         template <class Arg>
         void construct(Json::PathArgument* _Ptr, Arg&& _Arg)
         {
-            ::new (static_cast<void*>(_Ptr)) Json::PathArgument(std::forward<Arg>(_Arg));
+            ::new (_Ptr) Json::PathArgument(std::forward<Arg>(_Arg));
         }
     };
     struct WrapAlloc {

@@ -522,7 +522,7 @@ void BSShaderData_ApplyWetnessMaterialData(Object* apThis, Arg1* apArg1)
 	}
 	if (apThis->u54 == 1)
 	{
-	Type2_58* p582 = (Type2_58*)apArg1->p58;
+	Type2_58* p582 = apArg1->p58;
 	apArg1->p58->ud5 = 1;
 	}
 }

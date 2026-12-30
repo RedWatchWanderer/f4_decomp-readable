@@ -118,7 +118,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const unsigned iIndex = iBits & 0x1fffff;
     const unsigned iAge = iBits & 0x3e00000;
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.pObject);
+    spSmartPointerOut = rEntry.pObject;
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
         ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
@@ -509,7 +509,7 @@ struct BSTSmallArrayHeapAllocatorCore {
     void *pHeap;
     unsigned aLocal[4];
   };
-  void *GetData() { return bLocal ? static_cast<void *>(aLocal) : pHeap; }
+  void *GetData() { return bLocal ? aLocal : pHeap; }
 };
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore *self) throw();
 struct StackIndexArray : BSTSmallArrayHeapAllocatorCore, BSTArrayBase {

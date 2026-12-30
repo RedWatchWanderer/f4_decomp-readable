@@ -933,10 +933,10 @@ public:
     }
     uint32_t QAllocSize() const { return uiAllocSize; }
     void Deallocate();
-    void* QBuffer() { return uiUsingInternalBuffer ? static_cast<void*>(Buffer.InternalA) : Buffer.pExternal; }
+    void* QBuffer() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
     const void* QBuffer() const
     {
-        return uiUsingInternalBuffer ? static_cast<const void*>(Buffer.InternalA) : Buffer.pExternal;
+        return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal;
     }
 
     uint32_t uiAllocSize : 31;
@@ -972,7 +972,7 @@ public:
     ~BSTArray() { Clear(true); }
 
     ElementType& operator[](uint32_t aiIndex) { return static_cast<ElementType*>(ArrayAllocator::QBuffer())[aiIndex]; }
-    const ElementType& operator[](uint32_t aiIndex) const { return static_cast<const ElementType*>(ArrayAllocator::QBuffer())[aiIndex]; }
+    const ElementType& operator[](uint32_t aiIndex) const { return ArrayAllocator::QBuffer()[aiIndex]; }
     uint32_t GetSize() const { return size; }
 
     void DestructItems(uint32_t aiStartIndex, uint32_t aiCount)

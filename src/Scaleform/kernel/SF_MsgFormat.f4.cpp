@@ -66,7 +66,7 @@ namespace Scaleform
     public:
         void Free(void* p)
         {
-            if ((char*)p < Buff || (char*)p >= Buff + N)
+            if (p < Buff || p >= Buff + N)
                 Base::Free(p);
         }
 
@@ -377,7 +377,7 @@ private:
         const ValueType& operator [] (UPInt index) const
         {
             if (index < SS)
-                return * reinterpret_cast<const ValueType*>(StaticArray + index * sizeof(T));
+                return * (StaticArray + index * sizeof(T));
             return DynamicArray[index - SS];
         }
     private:

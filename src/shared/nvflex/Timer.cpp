@@ -2793,7 +2793,7 @@ namespace std {
 
         void construct(T** a_where, T* const& a_value)
         {
-            ::new (static_cast<void*>(a_where)) T*(a_value);
+            ::new (a_where) T*(a_value);
         }
     };
 }

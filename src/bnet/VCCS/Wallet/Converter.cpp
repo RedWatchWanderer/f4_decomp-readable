@@ -80,8 +80,8 @@ namespace _impl {
 template <class T, int N>
 struct FixedStorage {
     __declspec(align(8)) char acBytes[N * sizeof(T)];
-    T* Get() { return reinterpret_cast<T*>(acBytes); }
-    const T* Get() const { return reinterpret_cast<const T*>(acBytes); }
+    T* Get() { return acBytes; }
+    const T* Get() const { return acBytes; }
 };
 
 template <class T> class StdAllocator;
@@ -100,8 +100,8 @@ public:
 
     __forceinline size_t size() const { return m_uiSize; }
     __forceinline bool UsesFixed() const { return m_pFirst == m_pLast; }
-    __forceinline T* Fixed() { return reinterpret_cast<T*>(m_acFixed); }
-    __forceinline const T* Fixed() const { return reinterpret_cast<const T*>(m_acFixed); }
+    __forceinline T* Fixed() { return m_acFixed; }
+    __forceinline const T* Fixed() const { return m_acFixed; }
     __forceinline size_t HeapCapacity() const { return m_pEnd - m_pFirst; }
     __forceinline size_t capacity() const { return !UsesFixed() ? HeapCapacity() : N; }
 
@@ -138,8 +138,8 @@ public:
 
     size_t size() const { return m_uiSize; }
     bool UsesFixed() const { return m_pFirst == m_pLast; }
-    T** Fixed() { return reinterpret_cast<T**>(m_acFixed); }
-    T* const* Fixed() const { return reinterpret_cast<T* const*>(m_acFixed); }
+    T** Fixed() { return m_acFixed; }
+    T* const* Fixed() const { return m_acFixed; }
     size_t HeapCapacity() const { return m_pEnd - m_pFirst; }
     size_t capacity() const { return !UsesFixed() ? HeapCapacity() : N; }
     T* const* begin() const { return UsesFixed() ? Fixed() : m_pFirst; }
@@ -156,7 +156,7 @@ public:
 
     void Reallocate(size_t auiCount)
     {
-        T** pNew = static_cast<T**>(bnet_impl_Memory_s_allocator(auiCount * sizeof(T*)));
+        T** pNew = (bnet_impl_Memory_s_allocator(auiCount * sizeof(T*)));
         size_t uiUsed = m_pLast - m_pFirst;
         for (size_t i = 0; i < uiUsed; ++i) {
             pNew[i] = m_pFirst[i];

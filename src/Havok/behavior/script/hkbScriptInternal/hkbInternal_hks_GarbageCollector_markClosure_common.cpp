@@ -38,7 +38,7 @@ void hkbInternal::hks::GarbageCollector::markClosure_common(::hkbInternal::hks::
     if (v3 == 0xfffffffe) {
         *(uint32_t *)(a2 + 0x18) = 0xffffffff;
         if (*(uint8_t **)(a1 + 0x18) != (uint8_t *)0x0) {
-            ((::hkbInternal::hks::GarbageCollector *)(self))->markTable_extend((::hkbInternal::hks::HashTable *)(*(uint8_t **)(a1 + 0x18)), (::hkbInternal::hks::VisitData_Header *)((uint8_t *)a2), depthCount - 1) ;
+            ((::hkbInternal::hks::GarbageCollector *)(self))->markTable_extend((::hkbInternal::hks::HashTable *)(*(uint8_t **)(a1 + 0x18)), (::hkbInternal::hks::VisitData_Header *)(a2), depthCount - 1) ;
         }
     }
     else if (v3 != 0xffffffff) goto LAB;
@@ -55,7 +55,7 @@ LAB:
             if (v1 != (uint64_t *)0x0) {
                 *v1 = *v1 | 1;
                 *(int *)(self + 4) = *(int *)(self + 4) - *(int *)(self + 0x20);
-                ((::hkbInternal::hks::GarbageCollector *)(self))->markTObject((::hkbInternal::HksObject *)((uint8_t *)v1[4]), (::hkbInternal::hks::VisitData_Header *)((uint8_t *)a2), depthCount - 2);
+                ((::hkbInternal::hks::GarbageCollector *)(self))->markTObject((::hkbInternal::HksObject *)(v1[4]), (::hkbInternal::hks::VisitData_Header *)(a2), depthCount - 2);
             }
         } while (v3 != 0);
     }

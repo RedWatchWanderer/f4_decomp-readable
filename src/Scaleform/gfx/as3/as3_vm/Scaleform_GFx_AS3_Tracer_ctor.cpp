@@ -116,7 +116,7 @@ public:
     static void ConstructArray(void* p, size_t count)
     {
         for (size_t i = 0; i < count; ++i)
-            Construct(static_cast<ElemT*>(p) + i);
+            Construct(p + i);
     }
     static void Destruct(ElemT* p) { p->~ElemT(); }
     static void DestructArray(ElemT* p, size_t count)

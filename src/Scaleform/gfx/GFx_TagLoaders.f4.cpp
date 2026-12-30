@@ -3968,7 +3968,7 @@ public:
     // MovieDataDef::LoadTaskData::FileAttributes, FileAttr_DoAbc = 8
     unsigned int GetFileAttributes() const
     {
-        return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(pLoadData) + 0xd0);
+        return *(reinterpret_cast<const char*>(pLoadData) + 0xd0);
     }
 
     template<class T>

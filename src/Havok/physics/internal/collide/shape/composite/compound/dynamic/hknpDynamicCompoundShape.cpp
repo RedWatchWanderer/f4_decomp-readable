@@ -23973,7 +23973,7 @@ Object* hknpDynamicCompoundShapeData_scalar_deleting_dtor(Object* apArg1, int ap
         {
             value3 = apArg1->ma;
         }
-        Object3* result2 = (Object3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result2->m58->vf2(apArg1, value3);
         value6 = value3;
     }
@@ -24059,7 +24059,7 @@ public:
             {
                 oldValue = m_memSizeAndRefCount;
                 newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount,
                                                  static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
             if ((newValue & 0xffff) == 0)
             {

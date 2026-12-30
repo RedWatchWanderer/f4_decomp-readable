@@ -1243,10 +1243,10 @@ class BSTArray : protected TAllocator, public BSTArrayBase
 public:
     BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
     BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size); }
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
-    BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size); }
+    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer()); }
+    BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer() + size); }
 
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
 };
 
 // src: PDB 1.10.155 (class BSTSmallArrayHeapAllocatorCore: the two counts' bit fields, the buffer union, Initialize, QAllocSize and QBuffer)
@@ -2426,11 +2426,11 @@ template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase
 {
 public:
-    T* begin() { return size == 0 ? 0 : static_cast<T*>(QBuffer()); }
-    T* end() { return size == 0 ? 0 : static_cast<T*>(QBuffer()) + size; }
-    const T* begin() const { return size == 0 ? 0 : static_cast<const T*>(QBuffer()); }
-    const T* end() const { return size == 0 ? 0 : static_cast<const T*>(QBuffer()) + size; }
-    T* QBuffer() { return static_cast<T*>(TAllocator::QBuffer()); }
+    T* begin() { return size == 0 ? 0 : QBuffer(); }
+    T* end() { return size == 0 ? 0 : QBuffer() + size; }
+    const T* begin() const { return size == 0 ? 0 : QBuffer(); }
+    const T* end() const { return size == 0 ? 0 : QBuffer() + size; }
+    T* QBuffer() { return TAllocator::QBuffer(); }
     const T* QBuffer() const { return static_cast<const T*>(TAllocator::QBuffer()); }
 };
 

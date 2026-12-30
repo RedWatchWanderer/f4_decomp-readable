@@ -639,7 +639,7 @@ bool TESFaction::Load(TESFile* file)
             }
             break;
         case 'LLUF':
-            TESFullName_LoadFullNameChunk(static_cast<FactionFullName*>(this), file);
+            TESFullName_LoadFullNameChunk(this, file);
             break;
         case 'LOTS':
             {

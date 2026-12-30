@@ -787,7 +787,7 @@ extern "C" Node ImageScanlineConvertTable;
 extern "C" void* Scaleform_Render_GetImageConvertFunc(uint32_t a, uint32_t b)
 {
     if (a == b) {
-        return reinterpret_cast<void*>(&Scaleform_Render_ImageBase_CopyScanlineDefault);
+        return &Scaleform_Render_ImageBase_CopyScanlineDefault;
     }
     Node* node = &ImageScanlineConvertTable;
     while (node->key != 0) {

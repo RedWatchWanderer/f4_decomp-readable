@@ -132,7 +132,7 @@ public:
 
     void Cleanup()
     {
-        reinterpret_cast<Variable*>(this)->Cleanup();
+        this->Cleanup();
     }
 
     TypeInfo VarType;

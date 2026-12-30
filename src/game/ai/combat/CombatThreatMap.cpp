@@ -1192,7 +1192,7 @@ void BSTScatterTableKernel_NoOpFunctor_CombatThreat(uint32_t *, uint8_t *);
 
 inline uint32_t decref_17(int64_t * v1, int64_t * v2)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *))(*v2 + 8))(v2);
     }
@@ -2397,7 +2397,7 @@ struct LocalBSScrapArray : BSScrapArrayAllocator, BSTArrayBase {
         pScrapHeap = 0;
         pData = 0;
         uiCapacity = 0;
-        BSTArrayBase_ctor(static_cast<BSTArrayBase*>(this));
+        BSTArrayBase_ctor(this);
     }
     ~LocalBSScrapArray() {
         NiPointer<CombatThreat>* p = pData;
@@ -2410,10 +2410,10 @@ struct LocalBSScrapArray : BSScrapArrayAllocator, BSTArrayBase {
                     ++p;
                 } while (--count);
             }
-            BSScrapArrayAllocator_Deallocate(static_cast<BSScrapArrayAllocator*>(this));
+            BSScrapArrayAllocator_Deallocate(this);
             size = 0;
         }
-        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
+        BSTArrayBase_dtor(this);
     }
 };
 
@@ -8114,7 +8114,7 @@ bool BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::Insert(
     void* pBuffer = this->data;
     ScrapArrayAllocatorFunctor arFunctor;
     arFunctor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    arFunctor.allocator = static_cast<BSScrapArrayAllocator*>(this);
+    arFunctor.allocator = this;
 
     bool result = BSTArrayBase_InsertUninitialized(static_cast<BSTArrayBase*>(this),
                                 reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&arFunctor),

@@ -5418,7 +5418,7 @@ CombatPathDestination* CombatPath::CombatPathT_GetPathRequest_CombatBehaviorFlan
 {
     CombatPath* path = this;
     if (CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFlankDistant(path) == type)
-        return static_cast<CombatPathDestination*>(path);
+        return path;
     return 0;
 }
 }   // namespace ns_CombatPathT_GetPathRequest_CombatBehaviorFlankingMovement
@@ -10872,7 +10872,7 @@ public:
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
     const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
     T& Back() { return static_cast<T*>(data)[size - 1]; }
-    const T& Back() const { return static_cast<const T*>(data)[size - 1]; }
+    const T& Back() const { return data[size - 1]; }
     void Clear()
     {
         if (data) {

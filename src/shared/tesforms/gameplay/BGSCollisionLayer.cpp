@@ -401,7 +401,7 @@ bool BGSCollisionLayer::Load(TESFile* file)
             LoadVMData(file);
             break;
         case CHUNK_DESC:
-            TESDescription::LoadDescriptionData(static_cast<TESDescription*>(this), file);
+            TESDescription::LoadDescriptionData(this, file);
             break;
         case CHUNK_BNAM:
             file->GetChunkData(&m_collisionIndex, sizeof(m_collisionIndex));

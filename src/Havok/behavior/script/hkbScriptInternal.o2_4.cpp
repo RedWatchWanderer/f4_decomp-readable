@@ -2683,8 +2683,8 @@ void MemoryAllocationsByType::pre(GreyStack& stack)
     unsigned __int64 delta = stack.m_field10 << 4;
     if (delta == 0)
         return;
-    *(__int64*)((char*)this + 0x40) += delta;
-    ++*(unsigned __int64*)((char*)this + 0xf8);
+    *(__int64*)(this + 0x40) += delta;
+    ++*(unsigned __int64*)(this + 0xf8);
 }
 
 } } }
@@ -5020,7 +5020,7 @@ struct HashTable
 
 void HashTable::setNextNodeInChain(const Node* node, Node* next)
 {
-    char* base = *(char**)((char*)this + 0x20);
+    char* base = *(char**)(this + 0x20);
     __int64 index = ((__int64)(const char*)node - (__int64)base) >> 5;
     char* slot = base - (index * 8 + 8);
     *(Node**)slot = next;
@@ -6017,7 +6017,7 @@ struct Object2
 
 bool hkbInternal_hks_stateIsMain(Object* apArg1)
 {
-    return ((void*)apArg1->m10->m200 == (void*)apArg1);
+    return (apArg1->m10->m200 == apArg1);
 }
 }   // namespace ns_hkbInternal_hks_stateIsMain
 

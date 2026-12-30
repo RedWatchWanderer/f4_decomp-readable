@@ -27,5 +27,5 @@ void std::allocator_traits<std::allocator<Json::PathArgument>>::construct<Json::
     Json::PathArgument* _Ptr,
     Json::PathArgument&& _V0)
 {
-    ::new (static_cast<void*>(_Ptr)) Json::PathArgument(_V0);
+    ::new (_Ptr) Json::PathArgument(_V0);
 }

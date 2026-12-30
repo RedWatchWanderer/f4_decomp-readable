@@ -767,7 +767,7 @@ for (;;)
 
   else if (c == OP_REVERSE)
     {
-    if (number < 0) return (uschar *)code;
+    if (number < 0) return code;
     code += _pcre_OP_lengths[c];
     }
 
@@ -777,7 +777,7 @@ for (;;)
            c == OP_CBRAPOS || c == OP_SCBRAPOS)
     {
     int n = GET2(code, 1+LINK_SIZE);
-    if (n == number) return (uschar *)code;
+    if (n == number) return code;
     code += _pcre_OP_lengths[c];
     }
 

@@ -40,7 +40,7 @@ public:
     HK_FORCE_INLINE T* _bufAlloc(int& reqNumInOut)
     {
         int n = reqNumInOut * (int)sizeof(T);
-        T* p = static_cast<T*>(bufAlloc(n));
+        T* p = bufAlloc(n);
         reqNumInOut = n / (int)sizeof(T);
         return p;
     }
@@ -53,7 +53,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 template <class T>
 HK_FORCE_INLINE T* hkAllocateStack(int n)
 {
-    return static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
+    return (hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
 }
 template <class T>
 HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
@@ -425,7 +425,7 @@ void hknpDynamicSpaceSplitter::getCellIdxImpl(const hkVector4f& pos, int* cellOu
 		hkVector4fComparison closer = minDist.less(d);
 		minIndex.setSelect(closer, minIndex, j);
 	}
-	minIndex.store<1>((hkUint32*)cellOut);
+	minIndex.store<1>(cellOut);
 }
 }   // namespace ns_hknpDynamicSpaceSplitter_getCellIdxImpl
 
@@ -1133,7 +1133,7 @@ void* hknpGridSpaceSplitter_scalar_deleting_dtor(Object* apArg1, int apArg2)
     apArg1->m0 = hkBaseObject_vftable;
     if ((apArg2 & 1) != 0)
     {
-        Object3* result2 = (Object3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result2->m58->vf2(apArg1, 0x90);
     }
     return apArg1;

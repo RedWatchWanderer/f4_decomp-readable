@@ -6156,7 +6156,7 @@ uint8_t TESTopic_GetShowConversationStats()
 // @f4 0x14054f200
 namespace ns_NiLight_GetSpecularColor {
 struct Obj { char m_pad[1]; };
-Obj* NiLight_GetSpecularColor(Obj* self) { return (Obj*)((char*)self + 0x138); }
+Obj* NiLight_GetSpecularColor(Obj* self) { return (Obj*)(self + 0x138); }
 }   // namespace ns_NiLight_GetSpecularColor
 
 // @f4 0x14054f210
@@ -7265,7 +7265,7 @@ uint8_t BSGraphics_RenderTargetManager_QOnlyIncreaseWhenMoving(void* object)
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x227.
 uint8_t ShadowSceneNode_QOpaqueWireframe(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x227);
+    return *(static_cast<char*>(object) + 0x227);
 }
 
 // @f4 0x14054fef0

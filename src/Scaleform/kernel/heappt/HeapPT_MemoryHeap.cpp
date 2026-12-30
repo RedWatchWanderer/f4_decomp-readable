@@ -610,8 +610,8 @@ extern "C" void Scaleform_HeapPT_AllocEngine_VisitSegments(void* engine, Scalefo
 
 void Scaleform::MemoryHeapPT::VisitHeapSegments(Heap::SegVisitor* visitor) const
 {
-    Locker locker((void*)((const char*)this + 0x98));
-    Scaleform_HeapPT_AllocEngine_VisitSegments(*(void**)((const char*)this + 0xc8), visitor);
+    Locker locker((void*)(this + 0x98));
+    Scaleform_HeapPT_AllocEngine_VisitSegments(*(void**)(this + 0xc8), visitor);
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_VisitHeapSegments
 

@@ -728,7 +728,7 @@ class Reader
 public:
     const void* access()
     {
-        return (const void*)m_currentByteLocation;
+        return m_currentByteLocation;
     }
 protected:
     const void* advanceAndAccessNext(int thisElemSize)
@@ -738,7 +738,7 @@ protected:
         {
             const char* nextLocation = m_currentByteLocation + thisElemSize;
             m_currentByteLocation = nextLocation;
-            return (const void*)nextLocation;
+            return nextLocation;
         }
         else
         {

@@ -589,13 +589,13 @@ reportDefault(XML_Parser parser, const ENCODING *enc,
       eventEndPP = &(openInternalEntities->internalEventEndPtr);
     }
     do {
-      ICHAR *dataPtr = (ICHAR *)dataBuf;
-      XmlConvert(enc, &s, end, &dataPtr, (ICHAR *)dataBufEnd);
+      ICHAR *dataPtr = dataBuf;
+      XmlConvert(enc, &s, end, &dataPtr, dataBufEnd);
       *eventEndPP = s;
-      defaultHandler(handlerArg, dataBuf, (int)(dataPtr - (ICHAR *)dataBuf));
+      defaultHandler(handlerArg, dataBuf, (int)(dataPtr - dataBuf));
       *eventPP = s;
     } while (s != end);
   }
   else
-    defaultHandler(handlerArg, (XML_Char *)s, (int)((XML_Char *)end - (XML_Char *)s));
+    defaultHandler(handlerArg, s, (int)(end - s));
 }

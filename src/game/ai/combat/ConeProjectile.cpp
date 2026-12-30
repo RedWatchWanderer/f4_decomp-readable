@@ -712,12 +712,12 @@ unsigned int ConeProjectile_AddImpact(__int64 self, __int64 arCData)
     {
         v1028 = (unsigned int)Projectile_AddImpact((void*)v1006, (Object*)v1004);
         if (v1028 == (unsigned int)-1) goto LocalL;
-        if (*(int*)((char*)v1006 + 288) == 0) goto LocalL;
-        flags1 = (FlagsA*)((char*)v1006 + 608);
-        flags2 = (Flags16*)((char*)v1006 + 608);
+        if (*(int*)(v1006 + 288) == 0) goto LocalL;
+        flags1 = (FlagsA*)(v1006 + 608);
+        flags2 = (Flags16*)(v1006 + 608);
         if ((flags1->value & 1) == 0) goto LocalL;
         if (((unsigned char)(flags2->value >> 1) & 1) != 0) goto LocalL;
-        *(int*)((char*)v1006 + 624) = 0;
+        *(int*)(v1006 + 624) = 0;
         return v1028;
     }
     v1028 = (unsigned int)-1;

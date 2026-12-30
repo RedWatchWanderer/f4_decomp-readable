@@ -115,7 +115,7 @@ private:
 	}
 	bool Local() const
 	{
-		return (void*)pImpl == (void*)&kSpace;
+		return pImpl == (void*)&kSpace;
 	}
 
 	union Space

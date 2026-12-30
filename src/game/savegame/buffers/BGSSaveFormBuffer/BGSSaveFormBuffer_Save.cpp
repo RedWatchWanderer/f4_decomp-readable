@@ -131,7 +131,7 @@ void BGSSaveFormBuffer::Save(BGSSaveLoadFile* apFile, bool aCompress)
         SaveGameSizeToFile(apFile, uiWriteSize, eSizeType);
         SaveGameSizeToFile(apFile, uiCompressedSize ? uiSize : 0, eSizeType);
         if (uiSize) {
-            apFile->Write(uiCompressedSize ? static_cast<char*>(compressedBuffer) : kBuffer.pBuffer, uiWriteSize);
+            apFile->Write(uiCompressedSize ? compressedBuffer : kBuffer.pBuffer, uiWriteSize);
         }
     } else {
         SaveGameSizeToFile(apFile, uiSize, eSizeType);

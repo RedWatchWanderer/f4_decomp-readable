@@ -536,7 +536,7 @@ public:
         UPInt  operator()(const NoCaseKey& data) const
         {
             UPInt  size = data.pStr->GetSize();
-            return String::BernsteinHashFunctionCIS((const char*)data.pStr->ToCStr(), size);
+            return String::BernsteinHashFunctionCIS(data.pStr->ToCStr(), size);
         }
     };
 };

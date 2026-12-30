@@ -9241,7 +9241,7 @@ void BSQueuedResourceCollection_OnErrorImpl_BSStaticTriShapeDB()
 // @f4 0x141c8b500
 namespace ns_BSTObjectArena_PageEnd_Builder {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_Builder(Obj* self) { return (Obj*)((char*)self + 0x2000); }
+Obj* BSTObjectArena_PageEnd_Builder(Obj* self) { return (Obj*)(self + 0x2000); }
 }   // namespace ns_BSTObjectArena_PageEnd_Builder
 
 // @f4 0x141c8b510

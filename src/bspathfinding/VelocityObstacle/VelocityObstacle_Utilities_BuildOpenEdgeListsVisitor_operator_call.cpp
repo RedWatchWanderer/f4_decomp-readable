@@ -49,7 +49,7 @@ public:
     uint32_t Add(A1 aArg1, A2 aArg2) {   // parameter names src: reasoned
         uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), Allocator::QAllocSize(), sizeof(T));   // src: reasoned
         if (index != (uint32_t)-1) {
-            T* item = static_cast<T*>(Allocator::QBuffer()) + index;
+            T* item = Allocator::QBuffer() + index;
             new (item) T(aArg1, aArg2);
         }
         return index;

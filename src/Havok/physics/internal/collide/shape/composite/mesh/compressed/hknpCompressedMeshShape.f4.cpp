@@ -6895,7 +6895,7 @@ struct MeshCinfoDispatch {void* field00;void* field08;void* field10;void* field1
 class hknpCompressedMeshShapeCinfo {public:MeshCinfoDispatch* vtable;};
 namespace hknpCompressedMeshShapeInternals {struct GeometryProvider {struct PrimitiveCache;hknpCompressedMeshShapeCinfo const& m_cInfo;hkArray<PrimitiveCache*,hkContainerHeapAllocator> m_primitiveCaches;GeometryProvider(hknpCompressedMeshShapeCinfo const&);};
 // src: PC_PDB_2019 0x1415d6290
-GeometryProvider::GeometryProvider(hknpCompressedMeshShapeCinfo const& cinfo):m_cInfo(cinfo){m_primitiveCaches.setSize(m_cInfo.vtable->GetNumPrimitives(&m_cInfo),static_cast<PrimitiveCache*>(0));}
+GeometryProvider::GeometryProvider(hknpCompressedMeshShapeCinfo const& cinfo):m_cInfo(cinfo){m_primitiveCaches.setSize(m_cInfo.vtable->GetNumPrimitives(&m_cInfo),0);}
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_ctor
 
@@ -6923,7 +6923,7 @@ public:
     HK_FORCE_INLINE T* _bufAlloc(int& reqNumInOut)
     {
         int n = reqNumInOut * (int)sizeof(T);
-        T* p = static_cast<T*>(bufAlloc(n));
+        T* p = bufAlloc(n);
         reqNumInOut = n / (int)sizeof(T);
         return p;
     }
@@ -6936,7 +6936,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 template <class T>
 HK_FORCE_INLINE T* hkAllocateStack(int n)
 {
-    return static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
+    return (hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
 }
 template <class T>
 HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)

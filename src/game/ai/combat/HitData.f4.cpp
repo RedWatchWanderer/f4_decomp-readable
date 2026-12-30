@@ -475,7 +475,7 @@ float HitData::PredictBaseDamage(Actor *apAggressor, Actor *apTarget,
   if (!data)
     data = arWeapon.pObject ? arWeapon.pObject->instance() : 0;
   TESEnchantableForm *enchantable = dynamic_cast<TESEnchantableForm *>(
-      static_cast<TESForm *>(arWeapon.pObject));
+      arWeapon.pObject);
   if (enchantable) {
     Enchantments *list = data ? data->methods->enchantments(data) : 0;
     if (list) {

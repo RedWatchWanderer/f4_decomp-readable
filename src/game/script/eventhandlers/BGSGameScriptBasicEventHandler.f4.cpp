@@ -2514,7 +2514,7 @@ struct Unknown_ObjectPtr {
     ~Unknown_ObjectPtr()
     {
         if (unk00) {
-            static_cast<Unknown_Counted*>(unk00)->Release();
+            unk00->Release();
         }
     }
 
@@ -4356,7 +4356,7 @@ inline const BSScript::Variable& GetNoneVar()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -4532,7 +4532,7 @@ bool EventArgsLambda::BGSGameScriptBasicEventHandler_lambda_0bc91e0e_operator_ca
         if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
         {
             BSScript_Variable_QNoneValue_local_static_guard |= 1;
-            ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+            ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
             atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
         }
         arArgs[0] = BSScript_Variable_QNoneValue_noneVar;
@@ -4549,7 +4549,7 @@ bool EventArgsLambda::BGSGameScriptBasicEventHandler_lambda_0bc91e0e_operator_ca
         if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
         {
             BSScript_Variable_QNoneValue_local_static_guard |= 1;
-            ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+            ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
             atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
         }
         arArgs[1] = BSScript_Variable_QNoneValue_noneVar;

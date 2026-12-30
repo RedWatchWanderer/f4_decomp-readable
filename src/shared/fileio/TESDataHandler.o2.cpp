@@ -402,7 +402,7 @@ uint16_t NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_GetEffectiveSiz
 // @f4 0x140128ba0
 namespace ns_TESFile_GetFileData {
 struct Obj { char m_pad[1]; };
-Obj* TESFile_GetFileData(Obj* self) { return (Obj*)((char*)self + 0x308); }
+Obj* TESFile_GetFileData(Obj* self) { return (Obj*)(self + 0x308); }
 }   // namespace ns_TESFile_GetFileData
 
 // @f4 0x140128bb0

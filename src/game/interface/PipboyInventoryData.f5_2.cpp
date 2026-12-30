@@ -369,7 +369,7 @@ void FillDamageTypeInfo(const BGSInventoryItem &arItem,
     PipboyInventoryData_lambda_ecc0a0cc_operator_call(forEachEnchantment, enchantment);
   }
   const BGSProjectile *projectile = weapon->GetOverrideProjectile(data); // the override projectile
-  TESForm *explosion = projectile ? static_cast<TESForm *>(projectile->GetExplosion()) : 0; // the projectile explosion type
+  TESForm *explosion = projectile ? projectile->GetExplosion() : 0; // the projectile explosion type
   if (explosion) {
     form = dynamic_cast<TESEnchantableForm *>(explosion);
     if (form)

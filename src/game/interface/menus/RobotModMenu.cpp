@@ -542,7 +542,7 @@ void RobotModMenu_ShowCurrent3D(char* self)
     char* value1 = *reinterpret_cast<char**>(self);
     char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[44](self);
     UIUtils_SetText((self + 0x4A8), result2, 0, 0);
-    *reinterpret_cast<uint8_t*>((self + 0x558)) = 1;
+    *((self + 0x558)) = 1;
 }
 }   // namespace ns_RobotModMenu_ShowCurrent3D
 

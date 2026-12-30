@@ -194,7 +194,7 @@ BSNavmesh::BSNavmesh()
 // @f4 0x1424acde0
 namespace ns_BSNavmesh_QParentCell {
 struct Obj { char m_pad[1]; };
-Obj* BSNavmesh_QParentCell(Obj* self) { return (Obj*)((char*)self + 0x1e0); }
+Obj* BSNavmesh_QParentCell(Obj* self) { return (Obj*)(self + 0x1e0); }
 }   // namespace ns_BSNavmesh_QParentCell
 
 // @f4 0x1424acdf0

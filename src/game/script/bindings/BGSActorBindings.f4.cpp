@@ -699,7 +699,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -1192,7 +1192,7 @@ public:
 class SpellItem
 {
 public:
-    const TESFullName& GetFullNameComponent() const { return *(const TESFullName*)((const char*)this + 0x68); }
+    const TESFullName& GetFullNameComponent() const { return *(const TESFullName*)(this + 0x68); }
 };
 
 // src: PC_PDB_2019 (Actor)
@@ -4179,7 +4179,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
@@ -4525,7 +4525,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 apVM->ReturnFromLatent(auiStackID, BSScript_Variable_QNoneValue_noneVar);
@@ -5965,7 +5965,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -11653,7 +11653,7 @@ public:
 uint8_t * BSScript_NativeFunction0_Actor_BSScript_ArrayWrapper_Actor_ctor(uint8_t *self,char *asName, char *asObjName, vfunc_t *apStub, uint8_t *apVM)
 {
 
-    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2((uint8_t *)self,asName,asObjName,false,0);
+    BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(self,asName,asObjName,false,0);
     *(vfunc_t **)(self + 0x50) = apStub;
     *(uint8_t ***)self = (uint8_t **)(&BSScript_NativeFunction0_Actor_BSScript_ArrayWrapper_Actor_vftable);
     MemoryContextScope ctx0(0x12);

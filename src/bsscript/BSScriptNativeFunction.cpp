@@ -309,7 +309,7 @@ namespace ns_BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets {
 
 void BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets(void* self, char value)
 {
-    *reinterpret_cast<char*>(static_cast<char*>(self) + 0x41) = value;
+    *(static_cast<char*>(self) + 0x41) = value;
 }
 }   // namespace ns_BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets
 

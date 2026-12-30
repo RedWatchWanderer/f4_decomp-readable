@@ -871,7 +871,7 @@ template <class T, class AllocatorT = BSTArrayHeapAllocator>
 class BSTArray : public AllocatorT, public BSTArrayBase
 {
 public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(data)[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return data[auiIndex]; }
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
     unsigned int QSize() const { return size; }
 };

@@ -289,12 +289,12 @@ public:
                 !smartPointer.m_pObject ||
                 (static_cast<BSHandleRefObject*>(smartPointer.m_pObject)->GetRefCount() >> 11) != iIndex)
             {
-                smartPointer = static_cast<T*>(0);
+                smartPointer = 0;
             }
         }
         else
         {
-            smartPointer = static_cast<T*>(0);
+            smartPointer = 0;
         }
         return smartPointer.m_pObject != 0;
     }

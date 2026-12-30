@@ -1024,7 +1024,7 @@ public:
   template <class T> void SaveSimpleData(T value) {
     unsigned end = uiPosition + sizeof(T);
     EnsureCapacity(end);
-    *reinterpret_cast<T *>(pBuffer + uiPosition) = value;
+    *(pBuffer + uiPosition) = value;
     uiPosition = end;
   }
   void SaveData(const unsigned char *data, unsigned count,

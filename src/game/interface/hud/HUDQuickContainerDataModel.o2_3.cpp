@@ -386,7 +386,7 @@ class BSTOptional
 public:
     bool QHasValue() const { return hasValue; }
     T& QValue() { return *reinterpret_cast<T*>(&AlignedBuffer); }
-    const T& QValue() const { return *reinterpret_cast<const T*>(&AlignedBuffer); }
+    const T& QValue() const { return *&AlignedBuffer; }
 
     void SetValue(const T& arValue)
     {

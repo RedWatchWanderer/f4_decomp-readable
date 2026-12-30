@@ -101,7 +101,7 @@ class CombatBehaviorFunc2
     template <class T>
     operator T() const
     {
-        return pFunc(reinterpret_cast<const TESObjectREFR*>(static_cast<Actor*>(kArg1)), reinterpret_cast<const TESObjectREFR*>(static_cast<Actor*>(kArg2)));
+        return pFunc((static_cast<Actor*>(kArg1)), (static_cast<Actor*>(kArg2)));
     }
 };
 
@@ -211,7 +211,7 @@ struct LowCombatExpression
     float fValue;                                       // 0x18
 
     bool EvaluateNot() const { return !(CombatBehaviorController_GetCurrentCombatState()->*pStateTest)(); }
-    float EvaluateFunc() const { return pFunc((Actor*)Attacker, (Actor*)Target); }
+    float EvaluateFunc() const { return pFunc(Attacker, Target); }
     bool EvaluateLess() const { return EvaluateFunc() < fValue; }
     bool Evaluate() const { return EvaluateNot() && EvaluateLess(); }
 

@@ -1003,11 +1003,11 @@ LooksMenu::~LooksMenu() {
         IAnimationGraphManagerHolder_SetGraphVariable_float(LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->pActor->QAnimGraphHolder(), strLookAtGainC, fLookAtOnGain);
     if (spLookTarget) {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(spLookTarget->GetHandle());
-        spLookTarget = static_cast<TESObjectREFR *>(0);
+        spLookTarget = 0;
     }
     if (spMirrorTarget) {
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESDataHandler(spMirrorTarget->GetHandle());
-        spMirrorTarget = static_cast<TESObjectREFR *>(0);
+        spMirrorTarget = 0;
     }
     SendHUDMessage_PopHudMode(HUDMode_QLooksMenu());
     if (LooksMenuUtils_EditMode == 0) {

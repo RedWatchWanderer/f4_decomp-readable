@@ -305,7 +305,7 @@ void BSSteamSystemUtility::DoAuthenticateUser()
             SteamAPI_UnregisterCallResult(result, result->apiCall);
         result->apiCall = apiCall;
         result->owner = this;
-        result->handler = (void*)BSSteamSystemUtility_OnUserAuthenticated;
+        result->handler = BSSteamSystemUtility_OnUserAuthenticated;
         if (apiCall)
             SteamAPI_RegisterCallResult(result, apiCall);
     } else if (notifyCallback) {

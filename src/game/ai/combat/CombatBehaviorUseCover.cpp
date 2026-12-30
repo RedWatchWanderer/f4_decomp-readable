@@ -2652,7 +2652,7 @@ struct BSTTuple {
 template <unsigned int SIZE>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(cLocal) : pHeap; }
+    void* GetBuffer() { return (uiCapacity & 0x80000000) ? cLocal : pHeap; }
 
     uint32_t uiCapacity;    // +0x00
     union {
@@ -4619,7 +4619,7 @@ static inline const void* PointsOrNull(const PathSource* source)
 
 static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 {
-    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)((Reference*)reference), PointsOrNull(self->params->source));
+    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)(reference), PointsOrNull(self->params->source));
     float radius = self->params->radius;
     return distance > radius * radius;
 }
@@ -5205,7 +5205,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];
@@ -5573,7 +5573,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];
@@ -5893,7 +5893,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];
@@ -8108,7 +8108,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -8339,7 +8339,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -8662,7 +8662,7 @@ int CombatGroup_ForEachActiveMemberT_lambda_8843e561(Object* arFunctor, Actor* a
                 if (result2 != 0)
                 {
                     unsigned char result3 = spmember->vf192(0);
-                    if (result3 == 0 && (void*)spmember != (void*)apArg1)
+                    if (result3 == 0 && spmember != apArg1)
                     {
                         void* hoist0 = apIgnoreMember->m0[1];
                         unsigned char result4 = Actor_IsPointInAimCone(hoist0, &spmember->md0, DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimCone_uValue_str);
@@ -10344,7 +10344,7 @@ LocalAutoRegisterFactory* __fastcall AutoRegisterFactory_ctor_CombatFindCoverPat
     LocalAutoRegisterFactory* pThis,
     unsigned int* aIdentifier) // src: PDB 1.10.155
 {
-    pThis->__vftable = (const void*)AutoRegisterFactory_vftable_CombatFindCoverPathSpeedController;
+    pThis->__vftable = AutoRegisterFactory_vftable_CombatFindCoverPathSpeedController;
     LocalAutoRegisterFactory* thisa = pThis;
     BSTFactoryManager* pManager = BSTSingletonImplicit_QInstance_CombatObjectBase();
     BSTScatterTableBase_SetAtImpl_CombatObjectBase_512(&pManager->Factories, aIdentifier, (void**)&thisa);
@@ -11758,7 +11758,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindFlank
     policy->bCanFloat = false;
 
     CombatPathingRequest* pPtr = (CombatPathingRequest*)this_->spRequestPtr;
-    this_->vftable = (const void*)CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard;
+    this_->vftable = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard;
     if (!pPtr->vtable->SetupSearch(pPtr, this_))
         this_->eState = 2;
 
@@ -12482,7 +12482,7 @@ namespace ns_BSTArray_dtor_CombatConnectedCoverLocation {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -12550,7 +12550,7 @@ namespace ns_BSTSmallArray_CombatConnectedCoverLocation_16_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -17587,7 +17587,7 @@ namespace ns_BSTArray_Clear_CombatConnectedCoverLocation {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00

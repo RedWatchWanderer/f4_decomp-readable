@@ -428,8 +428,8 @@ bool StartMenuBase_ShouldHandleEvent(void* apArg1, Object* apArg2)
             BSFixedString_ctor_char(&UserEvents_QRightStick_RightStickStr, "RightStick");
             atexit_atonexit(atexit_UserEvents_QRightStick_RightStickStr);
         }
-        Object2* result4 = (Object2*)apArg2->vf2();
-        if ((void*)result4->m0 != (void*)UserEvents_QRightStick_RightStickStr)
+        Object2* result4 = apArg2->vf2();
+        if (result4->m0 != UserEvents_QRightStick_RightStickStr)
         {
             return false;
         }

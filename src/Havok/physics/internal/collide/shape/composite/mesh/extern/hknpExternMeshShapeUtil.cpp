@@ -1617,13 +1617,13 @@ namespace hkcdDynamicTree
 
 		__forceinline void releaseNode(Handle idx)
 		{
-			*reinterpret_cast<Handle*>(&m_nodes[(int)idx]) = m_firstFree;
+			*&m_nodes[(int)idx] = m_firstFree;
 			m_firstFree = idx;
 		}
 
 		__forceinline Handle getNextFreeNode(Handle node) const
 		{
-			return *reinterpret_cast<const Handle*>(&m_nodes[(int)node]);
+			return *&m_nodes[(int)node];
 		}
 
 		__forceinline Handle allocateNode()

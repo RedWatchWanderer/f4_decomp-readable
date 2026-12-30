@@ -1372,7 +1372,7 @@ struct List
     void PushFront(T* node)
     {
         node->pNext = pNext;
-        node->pPrev = reinterpret_cast<T*>(this);
+        node->pPrev = this;
         pNext->pPrev = node;
         pNext = node;
     }
@@ -1478,7 +1478,7 @@ struct ListAllocLH_POD
 
     void Free(T* element)
     {
-        *reinterpret_cast<T**>(element) = pFirstEmptySlot;
+        *element = pFirstEmptySlot;
         pFirstEmptySlot = element;
     }
 
@@ -1731,11 +1731,11 @@ extern Type* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_ClearAndRelease_GlyphSlot(Object* apThis)
 {
-	Type1_0* v0 = (Type1_0*)apThis->p0;
+	Type1_0* v0 = apThis->p0;
 	if (v0)
 	{
 	Type1_0* v1;
-	v1 = (Type1_0*)v0;
+	v1 = v0;
 	do
 	{
 	unsigned __int64 u33982 = v1->u3398;
@@ -3238,7 +3238,7 @@ namespace Scaleform
         {
             Heap::Destruct(element);
             // a freed element becomes the head of the free list
-            NodeType* node = (NodeType*)element;
+            NodeType* node = element;
             node->pNext = FirstEmptySlot;
             FirstEmptySlot = node;
         }
@@ -3590,10 +3590,10 @@ template<class T, class B = T> class List
 {
 public:
     typedef T ValueType;
-          ValueType* GetFirst()       { return (ValueType*)Root.pNext; }
+          ValueType* GetFirst()       { return Root.pNext; }
     bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
-    inline static       ValueType* GetPrev(      ValueType* p) { return (ValueType*)p->pPrev; }
-    inline static       ValueType* GetNext(      ValueType* p) { return (ValueType*)p->pNext; }
+    inline static       ValueType* GetPrev(      ValueType* p) { return p->pPrev; }
+    inline static       ValueType* GetNext(      ValueType* p) { return p->pNext; }
 private:
     ListNode<B> Root;
 };

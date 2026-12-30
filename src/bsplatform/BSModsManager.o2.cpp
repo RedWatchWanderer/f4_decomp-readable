@@ -7896,8 +7896,8 @@ extern void (*bnet_impl_detail_ToValue_ctor_helper)(char* block);
 namespace bnet { namespace _impl {
     template <class T> class StdAllocator {
     public:
-        T* allocate(unsigned __int64 count) { return (T*)bnet_impl_Memory_s_allocator(count); }
-        void deallocate(T* block, unsigned __int64) { bnet_impl_detail_ToValue_ctor_helper((char*)block); }
+        T* allocate(unsigned __int64 count) { return bnet_impl_Memory_s_allocator(count); }
+        void deallocate(T* block, unsigned __int64) { bnet_impl_detail_ToValue_ctor_helper(block); }
     };
 }}
 
@@ -9246,7 +9246,7 @@ struct FixedString64 {
 
 void bnet_impl_StdAllocator_construct_FixedString_64(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_bnet_impl_StdAllocator_construct_FixedString_64
 
@@ -9655,7 +9655,7 @@ namespace bnet {
             template <class U, class Arg>
             void construct(U* p, Arg&& a_arg)
             {
-                ::new (static_cast<void*>(p)) U(std::forward<Arg>(a_arg));
+                ::new (p) U(std::forward<Arg>(a_arg));
             }
         };
 
@@ -10183,7 +10183,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };

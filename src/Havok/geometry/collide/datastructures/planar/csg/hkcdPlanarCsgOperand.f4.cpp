@@ -465,10 +465,10 @@ void hkcdPlanarCsgOperand::buildDanglingGeometry(bool split, bool negPart, hkcdP
             cutoutSolid->classifyPolygons(geometry, cutoutSolid->m_rootNodeId, all, inside, boundary, outside, manager);
         }
         if (negPart) {
-            hkAlgorithm::quickSort(reinterpret_cast<unsigned*>(outside.begin()), outside.getSize());
+            hkAlgorithm::quickSort(outside.begin(), outside.getSize());
             m_geometry->keepPolygons(outside);
         } else {
-            hkAlgorithm::quickSort(reinterpret_cast<unsigned*>(inside.begin()), inside.getSize());
+            hkAlgorithm::quickSort(inside.begin(), inside.getSize());
             m_geometry->keepPolygons(inside);
         }
     }

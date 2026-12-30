@@ -223,7 +223,7 @@ public:
     ~BSScopedHandleRef()
     {
         if (this->m_pObject)
-            static_cast<BSHandleRefObject*>(this->m_pObject)->DecRefCount();
+            this->m_pObject->DecRefCount();
     }
 
 private:
@@ -682,7 +682,7 @@ public:
     ~BSScopedHandleRef()
     {
         if (this->m_pObject)
-            static_cast<BSHandleRefObject*>(this->m_pObject)->DecRefCount();
+            this->m_pObject->DecRefCount();
     }
 
 private:

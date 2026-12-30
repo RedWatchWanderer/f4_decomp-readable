@@ -610,7 +610,7 @@ public:
             BSPointerHandleManagerEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             arSmartPointer = static_cast<T*>(static_cast<TESObjectREFR*>(entry.pObject));
             if (!(entry.uiHandle & 0x4000000) || (entry.uiHandle & 0x3e00000) != uiAge ||
-                (static_cast<TESObjectREFR*>(arSmartPointer.m_pObject)->m_uiRefCount >> 11) != uiIndex) {
+                (arSmartPointer.m_pObject->m_uiRefCount >> 11) != uiIndex) {
                 arSmartPointer = 0;
             }
         } else {

@@ -4096,7 +4096,7 @@ void* hkgpAbstractMesh_scalar_deleting_dtor_hkgpIndexedMeshDefinitions(Object* a
         {
             value5 = apArg1->ma;
         }
-        Object2* result5 = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object2* result5 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result5->m58->vf2(apArg1, value5);
     }
     return apArg1;
@@ -5987,7 +5987,7 @@ void hkArrayUtil_reserveMore(void* lockBase, QwordArray* array, uint32_t itemSiz
 uint64_t* hkArray_expandOne_hkGeometryProcessing(QwordArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(reinterpret_cast<uint32_t*>(hkContainerHeapAllocator_s_alloc), array, 8);
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, 8);
 
     uint64_t* slot = &array->data[array->size];
     array->size++;
@@ -7550,13 +7550,13 @@ namespace hkcdDynamicTree
 
 		__forceinline void releaseNode(Handle idx)
 		{
-			*reinterpret_cast<Handle*>(&m_nodes[(int)idx]) = m_firstFree;
+			*&m_nodes[(int)idx] = m_firstFree;
 			m_firstFree = idx;
 		}
 
 		__forceinline Handle getNextFreeNode(Handle node) const
 		{
-			return *reinterpret_cast<const Handle*>(&m_nodes[(int)node]);
+			return *&m_nodes[(int)node];
 		}
 
 		__forceinline Handle allocateNode()

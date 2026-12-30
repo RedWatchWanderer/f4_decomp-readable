@@ -1397,7 +1397,7 @@ void PathingStreamSaveGame_dtor(PathingStreamSaveGameData* stream);
 
 class CombatPathingRequestAdapter {
 public:
-    void* GetRequestData() { return reinterpret_cast<uint8_t*>(this) + 0x168; }
+    void* GetRequestData() { return this + 0x168; }
     void CombatPathingRequest_SaveGame(BGSSaveGameBuffer* buffer);
     void SaveGame(BGSSaveGameBuffer* buffer);
 };
@@ -2663,7 +2663,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -7197,7 +7197,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t Add(const T& item);
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
+    const T& operator[](uint32_t i) const { return data[i]; }
     T& Back() { return static_cast<T*>(data)[size - 1]; }
     const T& Back() const { return static_cast<const T*>(data)[size - 1]; }
     void Clear()

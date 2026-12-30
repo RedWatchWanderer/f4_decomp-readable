@@ -220,7 +220,7 @@ extern "C" uint8_t TESObjectREFR_AllMarkerUsersInteracting(Cls* self)
     void* rcx = self->unk_e0;
     uint8_t dil = 0;
     if (rcx != nullptr) {
-        uint8_t al = *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(rcx) + 0x1a);
+        uint8_t al = *(static_cast<uint8_t*>(rcx) + 0x1a);
         if (al == 0x2a || al == 0x37) {
             Arg arg;
             arg.ptr = self;
@@ -3884,7 +3884,7 @@ void* TESObjectREFR_GetMultiBound(Object2* ahRef)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &tmp);
     void* value9 = 0;
     Object4* value10 = (Object4*)tmp;
-    if ((void*)tmp->me0 == (void*)pBoundMarker || (void*)tmp->me0 == (void*)pRoomMarker)
+    if (tmp->me0 == pBoundMarker || tmp->me0 == pRoomMarker)
     {
         void* value7 = 0;
         void* value8 = tmp;

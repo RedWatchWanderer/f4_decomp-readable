@@ -63,7 +63,7 @@ public:
                 hkgpTopology_Edge_e_hkgpTriangulatorType.m_guard = guard | 1;
                 hkgpTopology_Edge_e_hkgpTriangulatorType.m_triangle = 0;
             }
-            return *reinterpret_cast<const EDGE*>(&hkgpTopology_Edge_e_hkgpTriangulatorType);
+            return *&hkgpTopology_Edge_e_hkgpTriangulatorType;
         }
 
         __forceinline Edge() {}

@@ -1008,10 +1008,10 @@ uint32_t Workshop_CaravanMenu_lambda_2a8c18b8_operator_call(char* self, char* ap
     uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), apForm, 0);
     if (result4 != 0) {
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
-        *reinterpret_cast<uint8_t*>(value5) = 1;
+        *value5 = 1;
     }
     char* value7 = *reinterpret_cast<char**>((self + 0x8));
-    uint8_t value8 = *reinterpret_cast<uint8_t*>(value7);
+    uint8_t value8 = *value7;
     bool value9 = value8 == 0;
     return value9;
 }
@@ -1026,10 +1026,10 @@ uint32_t Workshop_CaravanMenu_lambda_e850dae1_operator_call(char* self, char* ap
     uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), apForm, 0);
     if (result4 != 0) {
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
-        *reinterpret_cast<uint8_t*>(value5) = 1;
+        *value5 = 1;
     }
     char* value7 = *reinterpret_cast<char**>((self + 0x8));
-    uint8_t value8 = *reinterpret_cast<uint8_t*>(value7);
+    uint8_t value8 = *value7;
     bool value9 = value8 == 0;
     return value9;
 }
@@ -1044,10 +1044,10 @@ uint32_t Workshop_CaravanMenu_lambda_e7c2bb6b_operator_call(char* self, char* ap
     uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), apForm, 0);
     if (result4 != 0) {
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
-        *reinterpret_cast<uint8_t*>(value5) = 1;
+        *value5 = 1;
     }
     char* value7 = *reinterpret_cast<char**>((self + 0x8));
-    uint8_t value8 = *reinterpret_cast<uint8_t*>(value7);
+    uint8_t value8 = *value7;
     bool value9 = value8 == 0;
     return value9;
 }
@@ -1062,10 +1062,10 @@ uint32_t Workshop_CaravanMenu_lambda_b032e544_operator_call(char* self, char* ap
     uint8_t result4 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value2 + 0x50)))[1]((value2 + 0x50), apForm, 0);
     if (result4 != 0) {
         char* value5 = *reinterpret_cast<char**>((self + 0x8));
-        *reinterpret_cast<uint8_t*>(value5) = 1;
+        *value5 = 1;
     }
     char* value7 = *reinterpret_cast<char**>((self + 0x8));
-    uint8_t value8 = *reinterpret_cast<uint8_t*>(value7);
+    uint8_t value8 = *value7;
     bool value9 = value8 == 0;
     return value9;
 }

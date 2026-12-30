@@ -387,7 +387,7 @@ extern void ProcessLists_RemoveTempEffect(ProcessLists* apLists, ModelReferenceE
 // src: PC_PDB_2019 0x1401bdf50
 static inline NiNode* GetParentNode(const NiAVObject* apObject)
 {
-    return static_cast<NiNode*>(apObject->m_pkParent);
+    return apObject->m_pkParent;
 }
 
 void BipedAnim::RemovePart(BIPOBJECT* apObj, bool abQueue3DTasks)
@@ -499,7 +499,7 @@ void BipedAnim::RemovePart(BIPOBJECT* apObj, bool abQueue3DTasks)
 
             if (apObj->spObjectGraphManager.pPtr && spactorRef.m_pObject)
             {
-                apObj->spObjectGraphManager->RemoveFromParent(static_cast<IAnimationGraphManagerHolder*>(spactorRef.m_pObject));
+                apObj->spObjectGraphManager->RemoveFromParent(spactorRef.m_pObject);
                 BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spdeleting;
                 if (apObj->spObjectGraphManager->GetAnimationGraphManagerImpl(spdeleting))
                     DeferredDeleter_Add_BSAnimationGraphManager(&spdeleting);

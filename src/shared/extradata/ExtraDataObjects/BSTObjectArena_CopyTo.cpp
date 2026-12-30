@@ -17,7 +17,7 @@ template <int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* QBuffer() { return (uiAllocSize & 0x80000000) ? static_cast<void*>(cLocalBuffer) : pHeapBuffer; }
+    void* QBuffer() { return (uiAllocSize & 0x80000000) ? cLocalBuffer : pHeapBuffer; }
     uint32_t QAllocSize() const { return uiAllocSize & 0x7FFFFFFF; }
 
     uint32_t uiAllocSize;

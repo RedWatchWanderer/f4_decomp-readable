@@ -107,7 +107,7 @@ Object* hkIstream_ctor_int(Object* apArg1, void* apArg2, int apArg3)
     apArg1->m8 = 0xffff0001;
     (&apArg1->m0)[0] = hkIstream_vftable;
     apArg1->m10 = 0;
-    Object2* result = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m58->vf1(0 + 0x28);
     void* value4 = 0;
     if (result2 != 0)
@@ -115,7 +115,7 @@ Object* hkIstream_ctor_int(Object* apArg1, void* apArg2, int apArg3)
         void* result3 = hkMemoryStreamReader_ctor(result2, apArg2, apArg3, 0 + 2);
         value4 = result3;
     }
-    if (apArg1->m10 != 0 && (void*)apArg1->m10 != (void*)value4)
+    if (apArg1->m10 != 0 && apArg1->m10 != value4)
     {
         HkRemoveReference(apArg1->m10);
     }
@@ -179,7 +179,7 @@ Object* hkIstream_ctor_hkMemoryTrack(Object* apArg1, void* apArg2)
     apArg1->m8 = 0xffff0001;
     (&apArg1->m0)[0] = hkIstream_vftable;
     apArg1->m10 = 0;
-    Object2* result = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m58->vf1(0x28);
     void* value4 = 0;
     if (result2 != 0)
@@ -187,7 +187,7 @@ Object* hkIstream_ctor_hkMemoryTrack(Object* apArg1, void* apArg2)
         void* result3 = hkMemoryTrackStreamReader_ctor(result2, apArg2, 2, 0);
         value4 = result3;
     }
-    if (apArg1->m10 != 0 && (void*)apArg1->m10 != (void*)value4)
+    if (apArg1->m10 != 0 && apArg1->m10 != value4)
     {
         HkRemoveReference(apArg1->m10);
     }

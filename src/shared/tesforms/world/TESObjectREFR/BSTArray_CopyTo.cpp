@@ -7,7 +7,7 @@ class BSTSmallArrayHeapAllocator
 {
 public:
     uint32_t QCapacity() const { return uiFlags & 0x7fffffff; }
-    void* QBuffer() { return (uiFlags & 0x80000000) ? static_cast<void*>(LocalBuffer) : pHeapBuffer; }
+    void* QBuffer() { return (uiFlags & 0x80000000) ? LocalBuffer : pHeapBuffer; }
 
     uint32_t uiFlags;                  // +00, capacity in bits 0-30, bit 31: the local buffer is in use
     union

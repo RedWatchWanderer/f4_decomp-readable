@@ -232,7 +232,7 @@ public:
     Track getTrack(int trackId)
     {
         TrackHeader* header = &m_tracks->headers()[trackId];
-        Track track = {header, reinterpret_cast<char*>(m_tracks) + header->m_dataOffset};
+        Track track = {header, m_tracks + header->m_dataOffset};
         return track;
     }
 
@@ -295,7 +295,7 @@ extern char hkbGeneratorOutputUtils_m_defaultTrackInfos[];   // src: reasoned
 
 void hkbGeneratorOutputUtils_initTrackInfos(int numBones, int numRagdollBones, int numAttributes, int numHands, int numFloatSlots, int numTracks, TrackInfo* trackInfos, const hkBitField_x& enabledTracks)
 {
-    hkString::memCpy(trackInfos, (const void*)hkbGeneratorOutputUtils_m_defaultTrackInfos, numTracks * 6);
+    hkString::memCpy(trackInfos, hkbGeneratorOutputUtils_m_defaultTrackInfos, numTracks * 6);
     if (numTracks > 2) trackInfos[2].m_capacity = (short)numBones;
     if (numTracks > 5) trackInfos[5].m_capacity = (short)numFloatSlots;
     if (numTracks > 13) trackInfos[13].m_capacity = (short)numRagdollBones;
@@ -1318,7 +1318,7 @@ extern "C" void hkLocalBuffer_signed_char_dtor(hkLocalBuffer<signed char>* pBuff
     const int iAligned = (iSize + 0x0F) & ~0x0F;
 
     if (iSize <= pAllocator->m_maxSize &&
-        reinterpret_cast<char*>(pData) + iAligned == pAllocator->m_lastFreedBlock &&
+        pData + iAligned == pAllocator->m_lastFreedBlock &&
         pAllocator->m_lastAllocedBlock != pData) {
         pAllocator->m_lastFreedBlock = pData;
     } else {

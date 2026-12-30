@@ -951,7 +951,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const unsigned int iAge = iBits & 0x3e00000;
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry =
         BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
+    spSmartPointerOut = rEntry.spPointer.m_pObject;
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
         (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
@@ -2745,7 +2745,7 @@ int TESObjectDOOR_lambda_967a3103_operator_call(Capture* cap, RefObj* ref)
     CallbackObj* cb = *cap->field20;
     cb->vtbl->callback(cb, ref, true);
     struct EmptyFunctor { char unused; } functor = {};
-    BSVisit_TraverseScenegraphGeometries_lambda_fe9cd563(*(CallbackObj**)cap->field20, &functor);
+    BSVisit_TraverseScenegraphGeometries_lambda_fe9cd563(*cap->field20, &functor);
     NiAVObject_Update(ref, cap->field28);
     void* world = *cap->field30;
     bhkWorld_AddObjects(world, ref, true, true, 0, true, nullptr);

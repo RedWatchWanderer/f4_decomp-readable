@@ -59097,6 +59097,7 @@
 "symbols":{
 "??$quickSortRecursive@PEAUBlock@hkTrackerScanSnapshot@ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot@@P6A?AVhkBool@3@PEBU123@0@Z@hkAlgorithm@ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot@@YAXPEAPEAUBlock@hkTrackerScanSnapshot@1@HHP6A?AVhkBool@1@PEBU231@1@Z@Z":"0x141ababd0",
 "??$quickSortRecursive@PEAUBlock@hkTrackerScanSnapshot@ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot@@P6A?AVhkBool@@PEBU123@0@Z@hkAlgorithm@ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot@@YAXPEAPEAUBlock@hkTrackerScanSnapshot@1@HHP6A?AVhkBool@@PEBU231@1@Z@Z":"0x141ababd0",
+"??$quickSortRecursive@PEBUBlock@hkTrackerScanSnapshot@ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot@@P6A?AVhkBool@@PEBU123@0@Z@hkAlgorithm@ns_hkAlgorithm_quickSort_hkTrackerScanSnapshot_Block_hkBool_hkTrackerScanSnapshot@@YAXPEAPEBUBlock@hkTrackerScanSnapshot@1@HHP6A?AVhkBool@@PEBU231@1@Z@Z":"0x141ababd0",
 "??$quickSortRecursive@UClassAlloc@hkDefaultMemoryTracker@ns_hkAlgorithm_quickSortRecursive_hkDefaultMemoryTracker@@P6AIAEBU123@0@Z@hkAlgorithm@ns_hkAlgorithm_quickSortRecursive_hkDefaultMemoryTracker@@YAXPEAUClassAlloc@hkDefaultMemoryTracker@1@HHP6AIAEBU231@1@Z@Z":"0x141abbf50",
 "??0hkMemorySnapshot@ns_hkTrackerSnapshot_ctor_2@@QEAA@AEBV01@@Z":"0x141a7c670",
 "??0hkMemorySnapshot@ns_hkTrackerSnapshot_ctor_hkMemoryAllocator@@QEAA@PEAVhkMemoryAllocator@1@@Z":"0x141a7c620",
@@ -67524,6 +67525,7 @@
 "??0hkErrStream@@QEAA@PEAXH@Z":"0x1416de070",
 "??1hkErrStream@@UEAA@XZ":"0x1416de130",
 "??6hkOstream@@QEAAAEAV0@PEBD@Z":"0x14174d030",
+"??6hkOstream@@QEAAAEAV0@PEBX@Z":"0x14174d030",
 "??_7hkHardwareInfo@@6B@":"0x142dcd198",
 "??_7hkHardwareInfo@ns_hkHardwareInfo_ctor@@6B@":"0x142dcd198",
 "??_C@_0BD@IIEFCAB@?8?$CJ?5not?5recognized?4?$AA@":"0x142dcd208",

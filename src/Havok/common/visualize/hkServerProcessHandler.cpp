@@ -370,7 +370,7 @@ namespace hkMemUtil {
     template <unsigned int SIZE, unsigned int ALIGN>
     HK_FORCE_INLINE void memCpyOneAligned(void* dst, const void* src) {
         for (unsigned int i = 0; i < SIZE / sizeof(hkUint64); ++i) {
-            static_cast<hkUint64*>(dst)[i] = static_cast<const hkUint64*>(src)[i];
+            dst[i] = src[i];
         }
     }
 }

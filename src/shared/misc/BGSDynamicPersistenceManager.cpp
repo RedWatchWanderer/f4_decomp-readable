@@ -2451,7 +2451,7 @@ static QueuePosition AtBlockEnd(ChunkedQueueState* cursor)
 
     if (cursor->unk18) {
         char* blockEnd = (char*)cursor->unk18 + 0x100;
-        if (value >= (void*)blockEnd) {
+        if (value >= blockEnd) {
             void* link = *(void**)blockEnd;
             if (link)
                 value = link;

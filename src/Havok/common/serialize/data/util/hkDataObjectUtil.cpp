@@ -1326,7 +1326,7 @@ public:
     void _pushBack(hkMemoryAllocator& alloc, const T& t) {
         if (m_size == getCapacity())
             hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        ::new (static_cast<void*>(m_data + m_size)) T(t);
+        ::new ((m_data + m_size)) T(t);
         m_size++;
     }
     void pushBack(const T& t) {

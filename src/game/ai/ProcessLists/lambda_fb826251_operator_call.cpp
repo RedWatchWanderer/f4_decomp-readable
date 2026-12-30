@@ -165,7 +165,7 @@ public:
             HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
             arSmartPointerOut = static_cast<T*>(static_cast<BSHandleRefObject*>(rEntry.spPointer));
             if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-                || (static_cast<BSHandleRefObject*>(static_cast<T*>(arSmartPointerOut))->m_uiRefCount >> 11) != iIndex)
+                || ((static_cast<T*>(arSmartPointerOut))->m_uiRefCount >> 11) != iIndex)
             {
                 arSmartPointerOut = 0;
             }
@@ -174,7 +174,7 @@ public:
         {
             arSmartPointerOut = 0;
         }
-        return static_cast<T*>(arSmartPointerOut) != 0;
+        return arSmartPointerOut != 0;
     }
 };
 

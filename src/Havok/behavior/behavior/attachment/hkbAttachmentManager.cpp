@@ -694,7 +694,7 @@ class hkbAttachmentManager {
 // src: PC_PDB_2019 0x1418c8180
 void hkbAttachmentManager::addConstraint(hkbAttachmentInstance *attachment) {
   hkbAttachmentSetup *setup = attachment->m_setup;
-  attachment->m_constraint = static_cast<hkReferencedObject *>(0);
+  attachment->m_constraint = 0;
   switch (setup->m_attachmentType) {
   case 1:
     if (m_physicsInterface) {
@@ -1171,7 +1171,7 @@ Object* hkbAttachmentInstance_scalar_deleting_dtor(Object* apArg1, int apArg2)
     hkbAttachmentTargets_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        Object2* result2 = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result2->m58->vf2(apArg1, 0x78);
     }
     return apArg1;

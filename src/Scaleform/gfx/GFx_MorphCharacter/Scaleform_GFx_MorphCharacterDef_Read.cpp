@@ -1657,14 +1657,14 @@ void    MorphCharacterDef::Read(LoadProcess* p, const TagInfo& tagInfo, bool wit
     if (endShapeAbsOffset >= beginShapeAbsOffset)
     {
         in->LogParseShape("MorphCharacterDef, first shape:\n");
-        pShape1 = *new((Scaleform::MemAddressPtr)((void*)this)) ConstShapeWithStyles();
+        pShape1 = *new((Scaleform::MemAddressPtr)(this)) ConstShapeWithStyles();
         pShape1->Read(p, tagInfo.TagType, endShapeAbsOffset - beginShapeAbsOffset, false);
         pShape1->SetStyles(fillStyleCount, shape1FillStyles.GetDataPtr(), lineStyleCount, shape1LineStyles.GetDataPtr());
         if (needResolve)
             pShape1->SetNeedsResolving();
         in->LogParseShape("MorphCharacterDef, second shape:\n");
         in->SetPosition(endShapeAbsOffset);
-        pShape2 = *new((Scaleform::MemAddressPtr)((void*)this)) ConstShapeWithStyles();
+        pShape2 = *new((Scaleform::MemAddressPtr)(this)) ConstShapeWithStyles();
         pShape2->Read(p, tagInfo.TagType, tagInfo.TagDataOffset + tagInfo.TagLength - endShapeAbsOffset, false);
         pShape2->SetStyles(fillStyleCount, shape2FillStyles.GetDataPtr(), lineStyleCount, shape2LineStyles.GetDataPtr());
         if (needResolve)
@@ -1672,9 +1672,9 @@ void    MorphCharacterDef::Read(LoadProcess* p, const TagInfo& tagInfo, bool wit
     }
     else
     {
-        pShape1 = *new((Scaleform::MemAddressPtr)((void*)this)) ConstShapeWithStyles(ConstShapeWithStyles::Empty_Shape);
-        pShape2 = *new((Scaleform::MemAddressPtr)((void*)this)) ConstShapeWithStyles(ConstShapeWithStyles::Empty_Shape);
+        pShape1 = *new((Scaleform::MemAddressPtr)(this)) ConstShapeWithStyles(ConstShapeWithStyles::Empty_Shape);
+        pShape2 = *new((Scaleform::MemAddressPtr)(this)) ConstShapeWithStyles(ConstShapeWithStyles::Empty_Shape);
     }
-    pShapeMeshProvider = *new((Scaleform::MemAddressPtr)((void*)this)) ShapeMeshProvider(pShape1, pShape2);
+    pShapeMeshProvider = *new((Scaleform::MemAddressPtr)(this)) ShapeMeshProvider(pShape1, pShape2);
 }
 }}

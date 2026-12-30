@@ -495,7 +495,7 @@ struct BSTOptional {
     }
 
     T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
+    const T& GetValue() const { return *storage; }
 
     // The value's storage (a T only while hasValue is set).  src: reasoned
     union {
@@ -588,8 +588,8 @@ public:
             this->Deallocate();
             this->size = 0;
         }
-        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
-        BSTArrayHeapAllocator_dtor(static_cast<Allocator*>(this));
+        BSTArrayBase_dtor(this);
+        BSTArrayHeapAllocator_dtor(this);
     }
 };
 typedef BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator> HUDDirectionalHitIndicatorDataArray;

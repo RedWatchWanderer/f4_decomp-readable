@@ -458,8 +458,8 @@ struct Array
     uint32_t size;     // 0x30
 
     bool empty() const { return size == 0; }
-    void** begin() const { return empty() ? 0 : static_cast<void**>(data); }
-    void** end() const { return empty() ? 0 : static_cast<void**>(data) + size; }
+    void** begin() const { return empty() ? 0 : data; }
+    void** end() const { return empty() ? 0 : data + size; }
 };
 
 struct Object

@@ -6,7 +6,7 @@ public:
     template <class T>
     T get() const
     {
-        return *reinterpret_cast<const T*>(&m_value);
+        return *&m_value;
     }
 
     int m_value;

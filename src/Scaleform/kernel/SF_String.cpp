@@ -592,7 +592,7 @@ public:
 
 
 Scaleform::StringBuffer::StringBuffer(Scaleform::MemoryHeap* pheap)
-    : pData(0), Size(0), BufferSize(0), GrowSize((unsigned __int64)0x200), LengthIsSize(false), pHeap((void*)pheap)
+    : pData(0), Size(0), BufferSize(0), GrowSize((unsigned __int64)0x200), LengthIsSize(false), pHeap(pheap)
 {
 }
 }   // namespace ns_Scaleform_StringBuffer_ctor_SF_String_2
@@ -681,7 +681,7 @@ uint64_t * Scaleform_StringBuffer_ctor_wchar_t(uint64_t *self,uint8_t *data,uint
   self[1] = 0;
   self[2] = 0;
   *(uint8_t *)(self + 4) = 0;
-  value2 = (uint8_t *)str_empty_69;
+  value2 = str_empty_69;
   if (data != (uint8_t *)0x0) {
     value2 = data;
   }
@@ -1932,7 +1932,7 @@ void Scaleform_StringBuffer_operator_assign_SF_String(uint64_t *argument1,uint64
   argument1[5] = argument2[5];
   argument1[3] = argument2[3];
   Scaleform_StringBuffer_Resize((uint64_t)(argument1), (uint64_t)(argument2[1]));
-  value1 = (uint8_t *)str_empty;
+  value1 = str_empty;
   if ((uint8_t *)*argument2 != (uint8_t *)0x0) {
     value1 = (uint8_t *)*argument2;
   }
@@ -1982,7 +1982,7 @@ void Scaleform_StringBuffer_operator_assign_wchar_t(uint64_t *argument1,uint8_t 
   uint64_t encodeStringSize;
   uint8_t *value2;
 
-  value2 = (uint8_t *)str_empty_69;
+  value2 = str_empty_69;
   if (argument2 != (uint8_t *)0x0) {
     value2 = argument2;
   }
@@ -2013,7 +2013,7 @@ uint64_t Scaleform_String_operator_add_char(uint64_t argument1,uint64_t argument
   uint8_t *value1;
 
   Scaleform_String_ctor_SF_String((uint64_t)(argument2), (uint64_t)(argument1));
-  value1 = (uint8_t *)str_empty;
+  value1 = str_empty;
   if (argument3 != (uint8_t *)0x0) {
     value1 = argument3;
   }

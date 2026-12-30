@@ -248,8 +248,8 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 void hknpWorld_castShape(Object3* apArg1, void* apArg2, void* apArg3, void* apArg4, void* apArg5)
 {
-    Object* result = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    Object* result = TlsGetValue(hkMonitorStream_m_instance);
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = "TtWorldCastShape";
@@ -259,7 +259,7 @@ void hknpWorld_castShape(Object3* apArg1, void* apArg2, void* apArg3, void* apAr
     hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m690);
     apArg1->m178->vf13(apArg2, apArg3, apArg1->m20, apArg1, &apArg1->m180, apArg4, apArg5);
     hknpThreadSafetyCheck_releaseReadAccess(&apArg1->m690);
-    if ((void*)result->m8 < (void*)result->m18)
+    if (result->m8 < result->m18)
     {
         Object2* value6 = result->m8;
         result->m8->m0 = "Et";
@@ -330,8 +330,8 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 void hknpWorld_queryPoint(Object3* apArg1, void* apArg2, void* apArg3)
 {
-    Object* result = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    Object* result = TlsGetValue(hkMonitorStream_m_instance);
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = "TtWorldPointQuery";
@@ -341,7 +341,7 @@ void hknpWorld_queryPoint(Object3* apArg1, void* apArg2, void* apArg3)
     hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m690);
     apArg1->m178->vf14(apArg2, apArg1->m20, apArg1, &apArg1->m180, apArg3);
     hknpThreadSafetyCheck_releaseReadAccess(&apArg1->m690);
-    if ((void*)result->m8 < (void*)result->m18)
+    if (result->m8 < result->m18)
     {
         Object2* value6 = result->m8;
         result->m8->m0 = "Et";
@@ -413,8 +413,8 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 void hknpWorld_getClosestPoints(Object3* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
-    Object* result = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    Object* result = TlsGetValue(hkMonitorStream_m_instance);
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = "TtWorldGetClosestPoints";
@@ -424,7 +424,7 @@ void hknpWorld_getClosestPoints(Object3* apArg1, void* apArg2, void* apArg3, voi
     hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m690);
     apArg1->m178->vf15(apArg2, apArg3, apArg1->m20, apArg1, &apArg1->m180, apArg4);
     hknpThreadSafetyCheck_releaseReadAccess(&apArg1->m690);
-    if ((void*)result->m8 < (void*)result->m18)
+    if (result->m8 < result->m18)
     {
         Object2* value6 = result->m8;
         result->m8->m0 = "Et";

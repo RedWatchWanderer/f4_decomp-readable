@@ -726,7 +726,7 @@ bool CacheDrive::Task::ValidateSpace(ValidateContext &arCtx) {
     }
     VMessage(">>>>>>>- VALIDATE: NoFreeSpace:  '%s'\r\n", (*it)->Path.QString());
     arCtx.uiTotalSize -= (*it)->uiFileSize;
-    uint32_t uiIndex = (uint32_t)(it - static_cast<OpPtr *>(Ops.data));
+    uint32_t uiIndex = (uint32_t)(it - Ops.data);
     Ops.Remove(uiIndex, 1);
     it = Ops.at(uiIndex);
   }
@@ -3625,7 +3625,7 @@ void BSTArray_Clear_CacheDrive(RefCountedArray* array, bool freeMemory)
             RefCountedObject** entry = static_cast<RefCountedObject**>(array->allocator.data);
             do {
                 RefCountedObject* object = *entry;
-                if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0) {
+                if (object && _InterlockedDecrement(&object->refCount) == 0) {
                     object->DeleteThis(1);
                 }
                 ++entry;
@@ -4107,7 +4107,7 @@ struct RefArray {
 
 static inline void Release(RefCounted* object)
 {
-    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+    if (object && _InterlockedDecrement(&object->refCount) == 0)
         object->Destroy(1);
 }
 
@@ -4173,7 +4173,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };

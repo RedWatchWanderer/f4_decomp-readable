@@ -917,7 +917,7 @@ float MagicTargetBase::Actor_CheckResistance(const MagicItem* apSpell, EffectIte
         if (apSpell->GetType() == 6)
         {
             EffectSetting* es = apEffect->pEffectSetting;
-            if (es && es->data_eCastingType == 0 && es->data_eDelivery == 0 && apSource && ((const TESObjectREFR*)((const char*)this - 0x110))->WearingObject(apSource, 0))
+            if (es && es->data_eCastingType == 0 && es->data_eDelivery == 0 && apSource && ((const TESObjectREFR*)(this - 0x110))->WearingObject(apSource, 0))
                 return real_3f800000;
         }
         if (apSpell->GetType() != 8 || !apSpell->IsFoodOrPoison())
@@ -1703,7 +1703,7 @@ public:
   void Push(const unsigned &item) {
     SmallArrayFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
-    functor.allocator = static_cast<SmallAllocator16 *>(this);
+    functor.allocator = this;
     unsigned index = AddUninitialized(
         reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor), capacity,
         4);
@@ -5648,7 +5648,7 @@ void Actor_PostReanimate(Object* apArg1)
         {
             Actor_SetReanimated(apArg1, 1);
             (&apArg1->m134)[0] &= 0xfffffffe;
-            Object2* result3 = (Object2*)apArg1->vf162();
+            Object2* result3 = apArg1->vf162();
             Object3* value6 = result3->m0;
             if (result3->m0 != 0)
             {
@@ -10857,7 +10857,7 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     bool empty() const { return size == 0; }
-    T* begin() { return empty() ? 0 : static_cast<T*>(this->data); }
+    T* begin() { return empty() ? 0 : this->data; }
     T* end() { return empty() ? 0 : static_cast<T*>(this->data) + size; }
 
     // Calls the functor on each item until it says to stop.  src: modding community (Buffout 4 PDB)

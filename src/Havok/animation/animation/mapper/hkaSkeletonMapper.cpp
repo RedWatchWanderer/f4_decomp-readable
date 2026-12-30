@@ -193,18 +193,18 @@ void hkaSkeletonMapper_mapPose_hkaPose(Object* apArg1, void* apArg2, void* apArg
     {
         Object2* result = (Object2*)(hkaPose_getSyncedPoseModelSpace(apArg2, apArg2, apArg3, apArg4));
         void* value2 = result->m0;
-        Object3* result2 = (Object3*)hkaPose_getSyncedPoseLocalSpace(apArg3);
+        Object3* result2 = hkaPose_getSyncedPoseLocalSpace(apArg3);
         void* value4 = result2->m0;
-        Object4* result3 = (Object4*)hkaPose_accessSyncedPoseModelSpace(apArg3);
+        Object4* result3 = hkaPose_accessSyncedPoseModelSpace(apArg3);
         hkaSkeletonMapper_mapPose_hkQsTransformf(apArg1, value2, value4, result3->m0, apArg4);
     }
     else
     {
         if (apArg1->mb4 == 1)
         {
-            Object3* result5 = (Object3*)hkaPose_getSyncedPoseLocalSpace(apArg2);
+            Object3* result5 = hkaPose_getSyncedPoseLocalSpace(apArg2);
             void* value8 = result5->m0;
-            Object5* result6 = (Object5*)hkaPose_accessSyncedPoseLocalSpace(apArg3);
+            Object5* result6 = hkaPose_accessSyncedPoseLocalSpace(apArg3);
             hkaSkeletonMapper_mapPoseLocalSpace(apArg1, value8, result6->m0, 0);
         }
     }
@@ -1345,7 +1345,7 @@ public:
     T* _bufAlloc(int& numInOut)
     {
         int numBytes = numInOut * int(sizeof(T));
-        T* p = static_cast<T*>(bufAlloc(numBytes));
+        T* p = bufAlloc(numBytes);
         numInOut = numBytes / int(sizeof(T));
         return p;
     }

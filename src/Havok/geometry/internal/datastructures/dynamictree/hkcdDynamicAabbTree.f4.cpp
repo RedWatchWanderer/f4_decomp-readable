@@ -154,7 +154,7 @@ class TreeQueryStack : public hkArray<T, hkContainerHeapAllocator>
 public:
 	__forceinline TreeQueryStack() : m_initialCapacity(SIZE)
 	{
-		T* memory = static_cast<T*>(hkAllocateStack<T>(SIZE));
+		T* memory = (hkAllocateStack<T>(SIZE));
 		m_data = memory;
 		m_localMemory = memory;
 		m_capacityAndFlags = SIZE | hkArrayBase<T>::DONT_DEALLOCATE_FLAG;

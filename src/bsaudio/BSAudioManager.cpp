@@ -242,7 +242,7 @@ template <class T>
 void SwapFourByteItems(T* apFirst, T* apSecond)
 {
     // Q14: typed pointer locals reproduce the r8/ecx register assignment in the swap
-    uint32_t* pFirst = (uint32_t*)apFirst;
+    uint32_t* pFirst = apFirst;
     uint32_t* pSecond = (uint32_t*)apSecond;
     uint32_t uiTemp = *pFirst;
     *pFirst = *pSecond;
@@ -590,7 +590,7 @@ void BSAudioManager::SyncedPlaybackManager::Remove(BSGameSound& sound)
                 }
                 const auto* items = (family->capacity & 0x80000000u)
                                         ? family->storage.inlineItems
-                                        : static_cast<const unsigned char*>(family->storage.heapItems);
+                                        : family->storage.heapItems;
                 if (reinterpret_cast<const uint32_t*>(items)[i] == soundID) {
                     memberIndex = static_cast<uint32_t>(i);
                 }
@@ -5077,7 +5077,7 @@ namespace BSCRC32
     unsigned int CRC(const T& aData, unsigned int aInitialValue, BSIntToType<8>)
     {
         unsigned int uiCRC;
-        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned __int64*>(&aData), aInitialValue);
+        GenerateCRC(uiCRC, *&aData, aInitialValue);
         return uiCRC;
     }
 
@@ -7770,7 +7770,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* QBuffer() { return bLocal ? static_cast<void*>(cLocal) : pHeap; }
+    void* QBuffer() { return bLocal ? cLocal : pHeap; }
 
     unsigned int uiAllocSize : 31;
     unsigned int bLocal : 1;
@@ -10050,7 +10050,7 @@ class BSGameSound
 public:
 	void SetVolume(float afVolume);
 
-	float VolumeAt0xA4() const { return *(const float*)((const char*)this + 0xa4); }
+	float VolumeAt0xA4() const { return *(const float*)(this + 0xa4); }
 };
 
 class BSTObjectArenaScrapAlloc;
@@ -13405,7 +13405,7 @@ namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -14978,7 +14978,7 @@ struct SmallArrayAllocator
         char local[0x18];
     } storage;
 
-    void* Data() { return (capacity & 0x80000000) ? (void*)storage.local : storage.heap; }
+    void* Data() { return (capacity & 0x80000000) ? storage.local : storage.heap; }
 };
 
 struct SmallArray
@@ -17959,7 +17959,7 @@ namespace ns_BSTArray_BSGameSound_BSTSmallArrayHeapAllocator_32_Clear {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00

@@ -384,12 +384,12 @@ inline void SmallVecHolder::PushBackVec(const SmallVecItem& arVal)
         int64_t iIdx = &arVal - pBegin;
         if (pEnd == pCapEnd)
             std_vector_Reserve_JsonBuilder(this, 1);
-        ::new (static_cast<void*>(pEnd)) SmallVecItem(pBegin[iIdx]);
+        ::new (pEnd) SmallVecItem(pBegin[iIdx]);
         ++pEnd;
     } else {
         if (pEnd == pCapEnd)
             std_vector_Reserve_JsonBuilder(this, 1);
-        ::new (static_cast<void*>(pEnd)) SmallVecItem(arVal);
+        ::new (pEnd) SmallVecItem(arVal);
         ++pEnd;
     }
 }
@@ -412,7 +412,7 @@ void bnet_impl_JsonBuilder_ArrayBegin(SmallVecOwner* apOwner)
                 std_vector_push_back_JsonBuilder(pHolder, kItem);
                 pHolder->uiCount = static_cast<uint64_t>(pHolder->pEnd - pHolder->pBegin);
             } else {
-                ::new (static_cast<void*>(&pHolder->aInline[uiNewCount])) SmallVecItem(kItem);
+                ::new (&pHolder->aInline[uiNewCount]) SmallVecItem(kItem);
                 ++pHolder->uiCount;
             }
         }
@@ -655,14 +655,14 @@ struct Holder
             uint64_t uiIndex = &arValue - pFirst;
             if (pLast == pEnd)
                 std_vector_Reserve_JsonBuilder(this, 1);
-            ::new ((void*)pLast) JsonScope(pFirst[uiIndex]);
+            ::new (pLast) JsonScope(pFirst[uiIndex]);
             ++pLast;
         }
         else
         {
             if (pLast == pEnd)
                 std_vector_Reserve_JsonBuilder(this, 1);
-            ::new ((void*)pLast) JsonScope(arValue);
+            ::new (pLast) JsonScope(arValue);
             ++pLast;
         }
     }
@@ -820,14 +820,14 @@ struct Holder
             uint64_t uiIndex = &arValue - pFirst;
             if (pLast == pEnd)
                 std_vector_Reserve_JsonBuilder(this, 1);
-            ::new ((void*)pLast) JsonScope(pFirst[uiIndex]);
+            ::new (pLast) JsonScope(pFirst[uiIndex]);
             ++pLast;
         }
         else
         {
             if (pLast == pEnd)
                 std_vector_Reserve_JsonBuilder(this, 1);
-            ::new ((void*)pLast) JsonScope(arValue);
+            ::new (pLast) JsonScope(arValue);
             ++pLast;
         }
     }
@@ -931,14 +931,14 @@ struct Holder
             uint64_t uiIndex = &arValue - pFirst;
             if (pLast == pEnd)
                 std_vector_Reserve_JsonBuilder(this, 1);
-            ::new ((void*)pLast) JsonScope(pFirst[uiIndex]);
+            ::new (pLast) JsonScope(pFirst[uiIndex]);
             ++pLast;
         }
         else
         {
             if (pLast == pEnd)
                 std_vector_Reserve_JsonBuilder(this, 1);
-            ::new ((void*)pLast) JsonScope(arValue);
+            ::new (pLast) JsonScope(arValue);
             ++pLast;
         }
     }

@@ -721,7 +721,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkSkinnedMeshShape_BoneSection(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 
@@ -1305,7 +1305,7 @@ struct hkArrayUtil
     static __forceinline void destruct(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 

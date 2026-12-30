@@ -52,5 +52,5 @@ NiObject * NiBlendPoint3Interpolator::CreateObject()
         *(float *)(self + 0x50) = NiInterpolator_INVALID_POINT3_z;
         self[0x54] = (uint8_t)0x0;
     }
-    return (NiObject *)((uint8_t *)self);
+    return (NiObject *)(self);
 }

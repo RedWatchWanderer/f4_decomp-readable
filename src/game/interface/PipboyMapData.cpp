@@ -1369,7 +1369,7 @@ struct ThrottleCompare
     FuncImplBase* pImpl;
 
     ThrottleCompare() { Reset(); }
-    bool Local() const { return (void*)pImpl == (void*)&Space; }
+    bool Local() const { return pImpl == (void*)&Space; }
     void Set(FuncImplBase* pPtr) { pImpl = pPtr; }
     void Reset() { Set(0); }
     void Tidy()
@@ -1664,7 +1664,7 @@ struct PipboyObject : PipboyValue {
     Entry *entry = 0;
     members.lookup(key, entry);
     if (entry)
-      value = static_cast<PipboyObject *>(entry->value);
+      value = entry->value;
     return value;
   }
 };
@@ -2964,7 +2964,7 @@ PipboyPrimitiveValue_BGSLocalizedString* PipboyObject_CreateMember_BGSLocalizedS
 
     if (v6 != nullptr)
     {
-        BSFixedStringCS_ctor_2(aRhs, (const void*)aValue);
+        BSFixedStringCS_ctor_2(aRhs, aValue);
         PipboyValue_ctor(v6, thisPtr);
         *(__int64*)v6 = (__int64)PipboyPrimitiveValue_BGSLocalizedString_vftable;
         BSFixedStringCS_ctor_2((void*)((char*)v6 + 0x18), aRhs);
@@ -3347,7 +3347,7 @@ extern "C" int GridCellArray_ForEachAttachedCell_PipboyMapData_AddDoorFunctor(Cl
                 do {
                     void* rax = GridCellArray_Get(self, ebp, ebx);
                     void* rcx = *static_cast<void**>(rax);
-                    if (rcx != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rcx) + 0x44) == 8) {
+                    if (rcx != nullptr && *(reinterpret_cast<uint8_t*>(rcx) + 0x44) == 8) {
                         if (b != nullptr) {
                             if (b != rcx) {
                                 goto next;
@@ -4877,7 +4877,7 @@ extern char PipboyPrimitiveValue_unsigned_char_vftable[];
 char* PipboyPrimitiveValue_unsigned_char_ctor(char* self, uint8_t aValue, void* apParent)
 {
     PipboyValue_ctor(self, apParent);
-    *reinterpret_cast<uint8_t*>((self + 0x18)) = aValue;
+    *((self + 0x18)) = aValue;
     *reinterpret_cast<char**>(self) = PipboyPrimitiveValue_unsigned_char_vftable;
     return self;
 }
@@ -5670,10 +5670,10 @@ void CallbackSet::PipboyMapData_UpdateQuestTargetFunctor_dtor()
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* PipboyPrimitiveValue_unsigned_char_operator_assign(char* self, uint8_t aValue)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x18));
+    uint8_t value1 = *((self + 0x18));
     if (value1 != aValue) {
         char* value2 = *reinterpret_cast<char**>(self);
-        *reinterpret_cast<uint8_t*>((self + 0x18)) = aValue;
+        *((self + 0x18)) = aValue;
         (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
     return self;
@@ -8143,7 +8143,7 @@ void PipboyPrimitiveValue_SerializeChanges(int64_t self,uint64_t arSerializer)
   else {
     value1 = (uint64_t)*(uint16_t *)(self + 0x20);
   }
-  value2 = (uint8_t *)str_empty;
+  value2 = str_empty;
   if (*(uint8_t **)(self + 0x18) != (uint8_t *)0x0) {
     value2 = *(uint8_t **)(self + 0x18);
   }
@@ -9000,8 +9000,8 @@ void Lambdaed11d247FuncImpl::_Delete_this(bool deallocate)
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool std_Func_impl_Do_call_lambda_203712f3(char* self, char* _V0, char* _V1)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>(_V1);
-    uint8_t value2 = *reinterpret_cast<uint8_t*>(_V0);
+    uint8_t value1 = *_V1;
+    uint8_t value2 = *_V0;
     bool value3 = value2 != value1;
     return value3;
 }

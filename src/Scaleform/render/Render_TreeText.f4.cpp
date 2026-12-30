@@ -75,7 +75,7 @@ Scaleform::Render::ContextImpl::Entry* Scaleform_Render_TreeText_NodeData_CloneC
     Scaleform::Render::TreeText::NodeData* clone =
         static_cast<Scaleform::Render::TreeText::NodeData*>(memory);
     if (clone) {
-        ::new (static_cast<void*>(clone))
+        ::new (clone)
             Scaleform::Render::TreeText::NodeData(arg);
     }
     return context->createEntryHelper(

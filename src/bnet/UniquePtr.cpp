@@ -2295,7 +2295,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_lambda_52f20290(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_lambda_52f20290
 
@@ -2384,7 +2384,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_bnet_std_ChunkedUplo
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_bnet_std_ChunkedUploadFlow
 
@@ -2431,7 +2431,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_uint64_ChunkedUpload
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_uint64_ChunkedUploadFlow
 
@@ -2478,7 +2478,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_UgcChunkUploadResult
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcChunkUploadResult_BaseCallback
 
@@ -2682,7 +2682,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_bnet_std_DownloadFlo
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_bnet_std_DownloadFlow
 
@@ -2790,7 +2790,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_CdpKeyResult_Downloa
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_CdpKeyResult_DownloadFlow
 
@@ -2837,7 +2837,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_FileChunk_DownloadFl
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_FileChunk_DownloadFlow
 
@@ -2884,7 +2884,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_FileChunk_BaseCallba
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_FileChunk_BaseCallback
 
@@ -3324,7 +3324,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_UgcPagedContentListR
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcPagedContentListResult_BaseCallback
 
@@ -3371,7 +3371,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_Count(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_Count
 
@@ -3533,7 +3533,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_UgcType(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcType
 
@@ -3628,7 +3628,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_UgcContent_BaseCallb
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcContent_BaseCallback
 
@@ -3681,7 +3681,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_UgcUploadDetails(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcUploadDetails
 
@@ -3843,7 +3843,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_UgcCreationResult_Ba
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcCreationResult_BaseCallback
 
@@ -3890,7 +3890,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_FixedVector_UgcConte
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_FixedVector_UgcContent_25
 
@@ -3943,7 +3943,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_UgcListCategoriesRes
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcListCategoriesResult_BaseCallback
 
@@ -3990,7 +3990,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_32_16(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_32_16
 
@@ -4150,7 +4150,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_Platform(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_Platform
 
@@ -4326,7 +4326,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_128_8(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_128_8
 
@@ -4488,7 +4488,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_UgcAuthor(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcAuthor
 
@@ -4650,7 +4650,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_UgcNotification(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcNotification
 
@@ -4812,7 +4812,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_Callback(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_Callback
 
@@ -4901,7 +4901,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_UgcReleaseNote(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_UgcReleaseNote
 
@@ -5037,7 +5037,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_lambda_588386b9(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_lambda_588386b9
 
@@ -5126,7 +5126,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_bool_BaseCallback(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_bool_BaseCallback
 
@@ -5187,7 +5187,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_bnet_std_ListLegalDo
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_bnet_std_ListLegalDocumentsFlow
 
@@ -5348,7 +5348,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_FileDownloader(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_FileDownloader
 
@@ -5521,7 +5521,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_AccountLinkingResult
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_AccountLinkingResult_BaseCallback
 
@@ -5568,7 +5568,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_LegalDocument_Accoun
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_LegalDocument_AccountQuickCreateFlow
 
@@ -5615,7 +5615,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_BeamUserData_Account
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_BeamUserData_AccountQuickCreateFlow
 
@@ -5938,7 +5938,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_AnonymousAuthenticat
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_AnonymousAuthenticationFlow
 
@@ -6027,7 +6027,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_SessionAnonymousCrea
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_SessionAnonymousCreateFlow
 
@@ -6116,7 +6116,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_SessionQuickCreateFl
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_SessionQuickCreateFlow
 
@@ -6233,7 +6233,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_BeamAuthResult_UserC
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_BeamAuthResult_UserCredentialsAuthenticationFlow
 
@@ -6280,7 +6280,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_SessionAuthResult_Us
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_SessionAuthResult_UserCredentialsAuthenticationFlow
 
@@ -6484,7 +6484,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_bnet_std_ExternalAut
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_bnet_std_ExternalAuthenticationFlow
 
@@ -6531,7 +6531,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_BeamAuthResult_Exter
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_BeamAuthResult_ExternalAuthenticationFlow
 
@@ -6768,7 +6768,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_GameCodeAuthenticati
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_GameCodeAuthenticationFlow
 
@@ -6857,7 +6857,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_bnet_std_UnlinkAccou
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_bnet_std_UnlinkAccountFlow
 
@@ -6904,7 +6904,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_UpgradeTokenResult_U
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_UpgradeTokenResult_UnlinkAccountFlow
 
@@ -7175,7 +7175,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_TwitchAccountInfoRes
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_TwitchAccountInfoResult
 
@@ -7351,7 +7351,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_SessionValidateResul
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_SessionValidateResult
 
@@ -7527,7 +7527,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_AccountInfoResult(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_AccountInfoResult
 
@@ -7703,7 +7703,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_RetrieveExternalAcco
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_RetrieveExternalAccountJob
 
@@ -7949,7 +7949,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_ExternalIdAccountInf
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_ExternalIdAccountInfo
 
@@ -8140,7 +8140,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_FixedString_2000(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_FixedString_2000
 
@@ -8229,7 +8229,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_GameAccountLinkFlow(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_GameAccountLinkFlow
 
@@ -8318,7 +8318,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_GameAccountLinkConfl
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_GameAccountLinkConflictResolveFlow
 
@@ -8407,7 +8407,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_GameAccountExternalL
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_GameAccountExternalLinkConflictResolveFlow
 
@@ -8496,7 +8496,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_BeamAuthResult_GameA
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_BeamAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
@@ -8543,7 +8543,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_SessionAuthResult_Ga
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_SessionAuthResult_GameAccountUserCredentialsAuthenticationFlow
 
@@ -8699,7 +8699,7 @@ namespace bnet {
     ResponseCallbackPtr UniquePtr<BoundCallback>::StaticCast(UniquePtr&& source,
                                                             ResponseCallbackPtr::Deleter deleter) {
         UniquePtr owner(static_cast<UniquePtr&&>(source));
-        return ResponseCallbackPtr(static_cast<ResponseCallback*>(owner.Release()), deleter);
+        return ResponseCallbackPtr(owner.Release(), deleter);
     }
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_bnet_std_GameAccountExternalAuthenticationFlow
@@ -8747,7 +8747,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_SessionAuthResult_Ga
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_SessionAuthResult_GameAccountExternalAuthenticationFlow
 
@@ -8878,7 +8878,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_GameAccountExternalL
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_GameAccountExternalLinkFlow
 
@@ -8967,7 +8967,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_GameAccountGameCodeA
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_GameAccountGameCodeAuthenticationFlow
 
@@ -9056,7 +9056,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_SessionResumeFlow(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_SessionResumeFlow
 
@@ -9145,7 +9145,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_NewGameSessionFlow(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_NewGameSessionFlow
 
@@ -9234,7 +9234,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_Vector_Entitlements_
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_Vector_Entitlements_Item_BaseCallback
 
@@ -9281,7 +9281,7 @@ bnet::UniquePtr<bnet::BaseTarget_142672570> bnet_UniquePtr_StaticCast_ConsumeRes
     void (*newDeleter)(bnet::BaseTarget_142672570*))
 {
     bnet::UniquePtr<bnet::DerivedSource_142672570> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource_142672570>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget_142672570>(static_cast<bnet::BaseTarget_142672570*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget_142672570>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_ConsumeResponse
 
@@ -9380,7 +9380,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_VCCS_Wallet_Balance_
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_VCCS_Wallet_Balance_BaseCallback
 
@@ -9441,7 +9441,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_VCCS_Wallet_Purchase
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_VCCS_Wallet_PurchaseResult_BaseCallback
 
@@ -9558,7 +9558,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_bnet_std_UgcMtxPurch
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_bnet_std_UgcMtxPurchaseFlow
 
@@ -9749,7 +9749,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_VCCS_Catalog_Item_Ba
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_VCCS_Catalog_Item_BaseCallback
 
@@ -9796,7 +9796,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_ListItemsResult(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_ListItemsResult
 
@@ -9951,7 +9951,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_CMS_Message_5(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_CMS_Message_5
 
@@ -9998,7 +9998,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_Status_ExtServerStat
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_Status_ExtServerStatusResult_BaseCallback
 
@@ -10045,7 +10045,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_uint64_BaseCallback(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_uint64_BaseCallback
 
@@ -10106,7 +10106,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_CdpFileInfoResult_Ba
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_CdpFileInfoResult_BaseCallback
 
@@ -10153,7 +10153,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_CdpKeyResult_BaseCal
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_CdpKeyResult_BaseCallback
 
@@ -10287,7 +10287,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_FileChunk_LegalDocum
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_FileChunk_LegalDocument
 
@@ -10438,7 +10438,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_lambda_bfa368bf(
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_lambda_bfa368bf
 
@@ -10485,7 +10485,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_40_AuthenticationFlo
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_40_AuthenticationFlow
 
@@ -10532,7 +10532,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_LegalDocument_Authen
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_LegalDocument_AuthenticationFlow
 
@@ -10579,7 +10579,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_CdpAuthenticationRes
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_CdpAuthenticationResult_AuthenticationFlow
 
@@ -10630,7 +10630,7 @@ UniquePtr<BaseCallback> UniquePtr<AccountCallback>::StaticCast<BaseCallback, Acc
     UniquePtr<AccountCallback>&& src, void (*deleter)(BaseCallback*))
 {
     UniquePtr<AccountCallback> owner(static_cast<UniquePtr<AccountCallback>&&>(src));
-    return UniquePtr<BaseCallback>(static_cast<BaseCallback*>(owner.Release()), deleter);
+    return UniquePtr<BaseCallback>(owner.Release(), deleter);
 }
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_AccountResult_AccountAuthenticationStatus_BaseCallback
@@ -11101,7 +11101,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_BeamAuthResult_BaseC
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_BeamAuthResult_BaseCallback
 
@@ -11162,7 +11162,7 @@ bnet::UniquePtr<bnet::BaseTarget> bnet_UniquePtr_StaticCast_UpgradeTokenResult_B
     void (*newDeleter)(bnet::BaseTarget*))
 {
     bnet::UniquePtr<bnet::DerivedSource> tmp(static_cast<bnet::UniquePtr<bnet::DerivedSource>&&>(ptr));
-    return bnet::UniquePtr<bnet::BaseTarget>(static_cast<bnet::BaseTarget*>(tmp.Release()), newDeleter);
+    return bnet::UniquePtr<bnet::BaseTarget>(tmp.Release(), newDeleter);
 }
 }   // namespace ns_bnet_UniquePtr_StaticCast_UpgradeTokenResult_BaseCallback
 

@@ -135,7 +135,7 @@ struct MovementInterfaceName;
 extern MovementInterfaceName IMovementMessageInterface_TypeString;
 class IMovementControllerRegisterInterface {
 public:
-  template <class T> T *QueryInterface() { return static_cast<T *>(GetInterface(IMovementMessageInterface_TypeString)); }
+  template <class T> T *QueryInterface() { return GetInterface(IMovementMessageInterface_TypeString); }
   virtual ~IMovementControllerRegisterInterface();
   virtual void RegisterInterface();
   virtual void vf2();

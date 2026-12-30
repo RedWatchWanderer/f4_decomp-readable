@@ -558,7 +558,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
 void DeferredDeleter_EnableDeferredDeleter(uint8_t abFlagSet)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_DDQueueCollection;
-    *reinterpret_cast<uint8_t*>((value1 + 0x88)) = abFlagSet;
+    *((value1 + 0x88)) = abFlagSet;
 }
 }   // namespace ns_DeferredDeleter_EnableDeferredDeleter
 
@@ -8869,7 +8869,7 @@ public:
 // pool is exhausted.
 bool PooledQueue::BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESBoundObject(void* const* value)
 {
-    void** slot = BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Next((SlotPool*)((char*)this + 0x800));
+    void** slot = BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Next((SlotPool*)(this + 0x800));
     if (!slot)
         return false;
     *slot = *value;

@@ -8516,7 +8516,7 @@ extern "C" void ModManager_DeleteLibraryMod_ConfirmCallback_operator_call(void* 
 {
     if (dl == 1)
     {
-        void* next_rcx = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(rcx) + 0x10);
+        void* next_rcx = (reinterpret_cast<uint8_t*>(rcx) + 0x10);
         ModManager_DoDeleteModFromLibrary(next_rcx);
     }
 }
@@ -8531,7 +8531,7 @@ extern "C" void ModManager_DeleteMod_ConfirmCallback_operator_call(void* rcx, ui
 {
     if (dl == 1)
     {
-        void* next_rcx = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(rcx) + 0x10);
+        void* next_rcx = (reinterpret_cast<uint8_t*>(rcx) + 0x10);
         ModManager_DoDeleteMod(next_rcx);
     }
 }

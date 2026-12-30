@@ -74,11 +74,11 @@ public:
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
 
     void IncRefCount() throw() { // Q14:
-        _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount));
+        _InterlockedIncrement(&m_uiRefCount);
     }
 
     unsigned int DecRefCount() throw() { // Q14:
-        unsigned int uiCount = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
+        unsigned int uiCount = _InterlockedDecrement(&m_uiRefCount);
         if (!uiCount) {
             DeleteThis();
         }

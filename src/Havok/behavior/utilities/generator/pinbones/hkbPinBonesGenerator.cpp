@@ -319,7 +319,7 @@ void hkbPinBonesGenerator::updateSync(Object* context)
     }
     if (this->m_syncInfo == 0)
     {
-        Object4* result = (Object4*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object4* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* result2 = result->m58->vf1(0xa8);
         void* value5 = result2;
         if (result2 != 0)

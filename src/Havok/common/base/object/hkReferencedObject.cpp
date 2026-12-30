@@ -244,7 +244,7 @@ public:
 // src: PC_PDB_2019 0x1414ba240
 void hkReferencedObject::initializeLock()
 {
-    hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryRouter* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m_heap->blockAlloc(0x50);
     void* value5;
     if (result2 != 0)

@@ -317,10 +317,10 @@ public:
 
 struct BSTSmartPointerIntrusiveRefCount {
     static void Acquire(BSIntrusiveRefCounted* apObj) {
-        _InterlockedIncrement(reinterpret_cast<long*>(&apObj->uiRefCount));
+        _InterlockedIncrement(&apObj->uiRefCount);
     }
     static bool Release(BSIntrusiveRefCounted* apObj) {
-        return _InterlockedDecrement(reinterpret_cast<long*>(&apObj->uiRefCount)) == 0;
+        return _InterlockedDecrement(&apObj->uiRefCount) == 0;
     }
 };
 

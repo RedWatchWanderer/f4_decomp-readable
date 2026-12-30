@@ -143,7 +143,7 @@ extern char NiPoint3_UNIT_Z;      // empty default
 // The holder's payload, or the shared empty default when it has no data.
 void* BSAudio_GetListenerTop(Holder* holder)
 {
-    return holder->data ? (void*)holder->data->payload : (void*)&NiPoint3_UNIT_Z;
+    return holder->data ? holder->data->payload : (void*)&NiPoint3_UNIT_Z;
 }
 
 // @f4 0x141aee470

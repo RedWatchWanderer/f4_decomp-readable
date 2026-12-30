@@ -878,7 +878,7 @@ public:
     {
         if (this->data)
         {
-            T* p = (T*)this->data;
+            T* p = this->data;
             const uint32_t uiCount = size;
             for (uint32_t i = 0; i < uiCount; ++i, ++p)
                 p->~T();

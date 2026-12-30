@@ -872,7 +872,7 @@ SyncQueueObj::SYNC_STATUS PassengerInteraction_SyncWithMount(PassengerInteractio
         if (pKw)
             self->pSeatKeyword = pKw;
     }
-    NiAVObject* pAttach = reinterpret_cast<NiAVObject*>(PassengerInteraction_SyncWithMount_gan(pMount3D, self->pSeatKeyword));
+    NiAVObject* pAttach = PassengerInteraction_SyncWithMount_gan(pMount3D, self->pSeatKeyword);
     if (!pAttach)
         pAttach = pMount3D;
     if (PassengerInteraction_SyncWithMount_add(arspActor.m_pObject, arspMount.m_pObject, pAttach, NiTransform_IDENTITY, false))

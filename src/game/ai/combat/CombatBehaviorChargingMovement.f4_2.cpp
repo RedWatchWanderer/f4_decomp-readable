@@ -2111,7 +2111,7 @@ public:
 template <unsigned int SIZE>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
 public:
-    const void* QBuffer() const { return bLocal ? (const void*)LocalBuffer : pHeapBuffer; }
+    const void* QBuffer() const { return bLocal ? LocalBuffer : pHeapBuffer; }
 
     unsigned int uiCapacity : 31;
     unsigned int bLocal : 1;

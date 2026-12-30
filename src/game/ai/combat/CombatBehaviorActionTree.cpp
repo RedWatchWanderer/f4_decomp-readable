@@ -4281,7 +4281,7 @@ public:
     uint32_t objectOffset;
 
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 };
 
 // class key unknown (no RTTI)
@@ -5207,7 +5207,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpawnParallel_LoadGame(void*
 	CombatBehaviorStack_CheckBuffer(apArg1, v0);
 	unsigned int v1 = apArg1->uc;
 	apArg1->uc = v0;
-	Blob1* v2 = (Blob1*)((char*)apArg1->u0 + (unsigned __int64)v1);
+	Blob1* v2 = (Blob1*)(apArg1->u0 + (unsigned __int64)v1);
 	if (v2)
 	{
 	BSTArrayHeapAllocator_ctor(v2);
@@ -5215,7 +5215,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpawnParallel_LoadGame(void*
 	v2->u18 = 0;
 	v2->u20 = 2;
 	}
-	CombatBehaviorSpawnParallel_LoadGame((Blob2*)((char*)apArg1->u0 + (unsigned __int64)apArg1->u120), auiArg2);
+	CombatBehaviorSpawnParallel_LoadGame((Blob2*)(apArg1->u0 + (unsigned __int64)apArg1->u120), auiArg2);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpawnParallel_LoadGame
 

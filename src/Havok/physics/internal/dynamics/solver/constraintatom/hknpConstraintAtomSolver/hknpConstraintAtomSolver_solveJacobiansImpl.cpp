@@ -41,7 +41,7 @@ namespace hkBlockStreamBase
 	class Reader
 	{
 	protected:
-		__forceinline const void* access() const { return (const void*)m_currentByteLocation; }
+		__forceinline const void* access() const { return m_currentByteLocation; }
 		__forceinline const void* advanceAndAccessNext(int thisElemSize)
 		{
 			m_numElementsToReadInThisBlock = m_numElementsToReadInThisBlock - 1;
@@ -49,7 +49,7 @@ namespace hkBlockStreamBase
 			{
 				const char* nextLocation = hkAddByteOffsetConst(m_currentByteLocation, thisElemSize);
 				m_currentByteLocation = nextLocation;
-				return (const void*)nextLocation;
+				return nextLocation;
 			}
 			return advanceToNewBlock();
 		}
@@ -97,7 +97,7 @@ public:
 		{
 			return (const TAccessed*)hkBlockStreamBase::Reader::advanceAndAccessNext(thisElemSize);
 		}
-		__forceinline const T* access() const { return (const T*)hkBlockStreamBase::Reader::access(); }
+		__forceinline const T* access() const { return hkBlockStreamBase::Reader::access(); }
 		template <typename TAccessed>
 		__forceinline const TAccessed* access() const { return (const TAccessed*)hkBlockStreamBase::Reader::access(); }
 	};
@@ -110,7 +110,7 @@ public:
 		{
 			return (TAccessed*)hkBlockStreamBase::Modifier::advanceAndAccessNext(thisElemSize);
 		}
-		__forceinline T* access() { return (T*)hkBlockStreamBase::Modifier::access(); }
+		__forceinline T* access() { return hkBlockStreamBase::Modifier::access(); }
 		template <typename TAccessed>
 		__forceinline TAccessed* access() { return (TAccessed*)hkBlockStreamBase::Modifier::access(); }
 	};

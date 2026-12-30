@@ -585,7 +585,7 @@ namespace BSCRC32
     unsigned int CRC(const TCrcData& arData, unsigned int auiInitialValue, BSIntToType<8>)
     {
         unsigned int uiCRC;
-        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned __int64*>(&arData), auiInitialValue);
+        GenerateCRC(uiCRC, *&arData, auiInitialValue);
         return uiCRC;
     }
 
@@ -3733,7 +3733,7 @@ class BSUntypedPointerHandle
 public:
     BSUntypedPointerHandle()
     {
-        iBits = *reinterpret_cast<const unsigned int *>(BSUntypedPointerHandle_21_5_hNull);
+        iBits = *BSUntypedPointerHandle_21_5_hNull;
     }
 
     BSUntypedPointerHandle(const BSUntypedPointerHandle &a_rhs) : iBits(a_rhs.iBits) {}
@@ -4718,7 +4718,7 @@ class BSUntypedPointerHandle
 public:
     BSUntypedPointerHandle()
     {
-        iBits = *reinterpret_cast<const unsigned int *>(BSUntypedPointerHandle_21_5_hNull);
+        iBits = *BSUntypedPointerHandle_21_5_hNull;
     }
 
     BSUntypedPointerHandle(const BSUntypedPointerHandle &a_rhs) : iBits(a_rhs.iBits) {}

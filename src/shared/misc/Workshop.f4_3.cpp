@@ -943,7 +943,7 @@ namespace PowerUtils
             if (_Impl)
                 _Impl->_Delete_this(!_Local());
         }
-        bool _Local() const { return (const void*)_Impl == (const void*)&_Space; }
+        bool _Local() const { return _Impl == (const void*)&_Space; }
 
         union
         {

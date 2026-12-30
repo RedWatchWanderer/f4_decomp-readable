@@ -1078,7 +1078,7 @@ void Scaleform_Render_TreeCacheRoot_Draw(__int64 obj)
     __int64 ptr5;
     __int64 value7;
     __int64 ptr6;
-    value = *(unsigned short*)((char*)obj + 0x4a);
+    value = *(unsigned short*)(obj + 0x4a);
     if (((unsigned char)(unsigned int)(unsigned char)value & 3) != 1) {
         if (((unsigned char)value & 64) == 0) return;
     }

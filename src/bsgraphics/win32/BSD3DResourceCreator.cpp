@@ -294,7 +294,7 @@ public:
 template <class T>
 struct BSTAtomicValue {
     explicit BSTAtomicValue(T initial) : value(initial) {}
-    T operator++() { return static_cast<T>(_InterlockedIncrement(reinterpret_cast<long*>(&value))); }
+    T operator++() { return static_cast<T>(_InterlockedIncrement(&value)); }
 
     T value;
 };
@@ -910,7 +910,7 @@ struct Object3
 void BSD3DResourceCreator_AddUAVToCreate_Buffer(Object* apArg1, Object3* apArg2)
 {
     imp_WaitForSingleObject(apArg1->m99148, -1);
-    Object2* result2 = (Object2*)BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apArg1->m48300);
+    Object2* result2 = BSTLocklessQueue_PtrMultiProdCons_Next_Request(&apArg1->m48300);
     result2->m0 = 6;
     result2->m18 = apArg2;
     uint64_t ticket = (uint64_t)_InterlockedExchangeAdd64(&apArg1->m99158, 1);
@@ -2096,7 +2096,7 @@ public:
     void Lock()
     {
         BSSafeSleep sleeper;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&uiLock), 1, 0) != 0)
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
         {
             sleeper.Sleep();
         }
@@ -2106,7 +2106,7 @@ public:
     void Unlock()
     {
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&uiLock), 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 
     unsigned int uiLock;
@@ -2301,7 +2301,7 @@ void BSD3DResourceCreator::CreateBufferRequested(BufferCreationRequest& arReques
 
         if (pBuffer->pData)
         {
-            _InterlockedIncrement(reinterpret_cast<long*>(&pBuffer->uiRefCount));
+            _InterlockedIncrement(&pBuffer->uiRefCount);
             {
                 BSAutoLock<BSNonReentrantSpinLock> autoLock(IssueCopyLock);
                 *ppIssueCopyTail = pBuffer;
@@ -2570,8 +2570,8 @@ void BSD3DResourceCreator::CreateImmutableConstantBufferRequested(BufferCreation
     }
 
     MemoryManager::GetSingleton().Deallocate(pBuffer->pSrcData, false);
-    _InterlockedDecrement(reinterpret_cast<long*>(&pBuffer->PendingRequests.value));
-    if (_InterlockedDecrement(reinterpret_cast<long*>(&pBuffer->RefCount)) == 0)
+    _InterlockedDecrement(&pBuffer->PendingRequests.value);
+    if (_InterlockedDecrement(&pBuffer->RefCount) == 0)
     {
         pBuffer->pSrcData = NULL;
         ID3D11Buffer* pD3DBuffer = pBuffer->pBuffer;
@@ -3707,7 +3707,7 @@ void BSD3DResourceCreator::FlushCommands(BSGraphics::Buffer* apHead, ID3D11Devic
             box.right = start;
             apContext->CopySubresourceRegion(copy->pBuffer, 0, copy->DataOffset, 0, 0, pCopyBuffer, 0, &box);
             copy->PendingCopy = false;
-            if (InterlockedDecrement(reinterpret_cast<LONG*>(&copy->uiRefCount)) == 0) {
+            if (InterlockedDecrement(&copy->uiRefCount) == 0) {
                 if (GetCurrentThreadId() != threadId) {
                     WaitForSingleObject(RequestAvailable, INFINITE);
                     Request* request = freeRequests.Next();
@@ -8117,7 +8117,7 @@ void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_AddrAccess_Insert(__
         *(__int64*)apInsertNode = 0;
         *(__int64*)(apInsertNode + 8) = 0;
         *(__int64*)(apInsertNode + 0x18) = pparent & ~1;
-        (&(*(unsigned long long**)((char*)apInsertNode + 0x10)))[0] = (unsigned __int64 *)(arpTreeRoot);
+        (&(*(unsigned long long**)(apInsertNode + 0x10)))[0] = (unsigned __int64 *)(arpTreeRoot);
 
         if (uKey < *(unsigned int*)(pparent + 0x50))
             *(__int64*)pparent = apInsertNode;

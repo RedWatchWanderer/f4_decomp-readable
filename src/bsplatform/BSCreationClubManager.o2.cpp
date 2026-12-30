@@ -1574,7 +1574,7 @@ struct FunctionBase {
     }
     bool Local() const
     {
-        return (void*)impl == (void*)&space;
+        return impl == (void*)&space;
     }
     void Reset(const FunctionBase& right)
     {

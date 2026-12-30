@@ -107,8 +107,8 @@ void JobListManager::ServingThread::DisplayLoadingScreen()
         ((::BSInputEventQueue *)(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue))->StartInputProcessing(*(::BSInputEventReceiver *)(BSTSingletonSDMBase_pinstanceS_MenuCursor));
         ((::BSInputEventQueue *)(BSTSingletonSDMBase_pinstanceS_BSInputEventQueue))->StartInputProcessing(*(::BSInputEventReceiver *)(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer));
         ((::PipboyInventoryData *)((uint8_t *)(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358)))->RepopulateItemCards(true);
-        ((::UI *)((uint8_t *)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer))->ProcessMessages();
-        ((::UI *)((uint8_t *)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer))->AdvanceMenus();
+        ((::UI *)(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer))->ProcessMessages();
+        ((::UI *)(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer))->AdvanceMenus();
         BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
         ((::BSGraphics::Renderer *)((uint8_t *)&BSGraphics_gRenderer))->Begin(0);
         ((::BSGraphics::Renderer *)((uint8_t *)&BSGraphics_gRenderer))->SetContext((::BSGraphics::Context *)((uint8_t *)0x0));

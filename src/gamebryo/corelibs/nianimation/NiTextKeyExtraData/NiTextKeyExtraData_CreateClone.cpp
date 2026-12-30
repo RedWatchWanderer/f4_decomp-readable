@@ -53,6 +53,6 @@ public:
     else {
         this_00 = (uint8_t *)0x0;
     }
-    ((::NiTextKeyExtraData *)(self))->CopyMembers((::NiTextKeyExtraData *)((uint8_t *)this_00), *(::NiCloningProcess *)(a1));
-    return (::NiObject *)((uint8_t *)this_00);
+    ((::NiTextKeyExtraData *)(self))->CopyMembers((::NiTextKeyExtraData *)(this_00), *(::NiCloningProcess *)(a1));
+    return (::NiObject *)(this_00);
 }

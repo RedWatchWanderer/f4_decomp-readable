@@ -787,7 +787,7 @@ void Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(void* resul
 
 bool Scaleform_Render_DICommandQueue_AddCommand_DICommand_PaletteMap(Object* obj, void* arg)
 {
-    void* result = Scaleform_Render_DICommandQueue_allocCommandFromPage((void*)obj, 0x40, &obj->unk70);
+    void* result = Scaleform_Render_DICommandQueue_allocCommandFromPage(obj, 0x40, &obj->unk70);
     if (result != 0)
     {
         Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(result, arg);
@@ -1654,7 +1654,7 @@ void Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(void* resul
 
 bool Scaleform_Render_DICommandQueue_AddCommand_NTS_DICommand_PaletteMap(Object* obj, void* arg)
 {
-    void* result = Scaleform_Render_DICommandQueue_allocCommandFromPage((void*)obj, 0x40, &obj->unk70);
+    void* result = Scaleform_Render_DICommandQueue_allocCommandFromPage(obj, 0x40, &obj->unk70);
     if (result != 0)
     {
         Scaleform_Render_DICommand_PaletteMap_ctor_DICommand_PaletteMap(result, arg);
@@ -6157,30 +6157,30 @@ extern unsigned char Scaleform_Render_DICommand_ColorTransform_vftable[];
 __int64 Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage(__int64 obj, __int64 obj2, __int64 obj3, __int64 obj4)
 {
     unsigned int value = *(int*)obj3;
-    unsigned int value2 = *(int*)((char*)obj3 + 4);
+    unsigned int value2 = *(int*)(obj3 + 4);
     *(__int64*)obj = (__int64)Scaleform_Render_DICommand_vftable;
     if (obj2 != 0) {
         ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2);
     }
-    *(__int64*)((char*)obj + 8) = obj2;
+    *(__int64*)(obj + 8) = obj2;
     *(__int64*)obj = (__int64)Scaleform_Render_DICommand_SourceRect_vftable;
     if (obj2 != 0) {
         ((Callback)*(__int64*)((char*)*(__int64*)obj2 + 8))(obj2);
     }
-    *(__int64*)((char*)obj + 0x10) = obj2;
+    *(__int64*)(obj + 0x10) = obj2;
     unsigned int value3 = *(int*)obj3;
-    unsigned int value4 = *(int*)((char*)obj3 + 0xc);
-    unsigned int value5 = *(int*)((char*)obj3 + 8);
-    unsigned int value6 = *(int*)((char*)obj3 + 4);
-    *(int*)((char*)obj + 0x18) = value3;
-    *(int*)((char*)obj + 0x1c) = value6;
-    *(int*)((char*)obj + 0x20) = value5;
-    *(int*)((char*)obj + 0x24) = value4;
-    *(int*)((char*)obj + 0x28) = value;
-    *(int*)((char*)obj + 0x2c) = value2;
+    unsigned int value4 = *(int*)(obj3 + 0xc);
+    unsigned int value5 = *(int*)(obj3 + 8);
+    unsigned int value6 = *(int*)(obj3 + 4);
+    *(int*)(obj + 0x18) = value3;
+    *(int*)(obj + 0x1c) = value6;
+    *(int*)(obj + 0x20) = value5;
+    *(int*)(obj + 0x24) = value4;
+    *(int*)(obj + 0x28) = value;
+    *(int*)(obj + 0x2c) = value2;
     *(__int64*)obj = (__int64)Scaleform_Render_DICommand_ColorTransform_vftable;
     _mm_storeu_ps((float*)((char*)obj + 0x30), *(__m128*)obj4);
-    _mm_storeu_ps((float*)((char*)obj + 0x40), *(__m128*)((char*)obj4 + 0x10));
+    _mm_storeu_ps((float*)(obj + 0x40), *(__m128*)(obj4 + 0x10));
     return obj;
 }
 }   // namespace ns_Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage
@@ -13031,7 +13031,7 @@ void Scaleform_Render_DrawableImage_Noise(MainObj* obj, uint32_t randomSeed, uin
         }
         uint8_t flags = context.header->unk18(&context);
         if ((flags & 0x10) != 0)
-            Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait((void*)obj->allocator);
+            Scaleform_Render_DICommandQueue_ExecuteCommandsAndWait(obj->allocator);
     }
 
     MainObj* toRelease = context.obj;
@@ -13210,7 +13210,7 @@ namespace Scaleform
 
         static void ConstructArray(void* p, UPInt count)
         {
-            T* pdata = static_cast<T*>(p);
+            T* pdata = p;
             for (UPInt i = 0; i < count; ++i)
                 ::new (pdata + i) T;
         }

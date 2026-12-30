@@ -93,7 +93,7 @@ enum { EXTRA_MAGIC_TARGET = 0x32 };
 MagicTarget* TESObjectREFR::GetMagicTarget()
 {
     NonActorMagicTarget* pTarget = 0;
-    if (dynamic_cast<TESMagicTargetForm*>(static_cast<TESForm*>(data.pObjectReference))) {
+    if (dynamic_cast<TESMagicTargetForm*>(data.pObjectReference)) {
         BSAutoWriteLock kLock(&spExtraList.pPtr->kExtraRWLock);
         pTarget = dynamic_cast<NonActorMagicTarget*>(spExtraList.pPtr->GetByType(EXTRA_MAGIC_TARGET));
         if (!pTarget) {

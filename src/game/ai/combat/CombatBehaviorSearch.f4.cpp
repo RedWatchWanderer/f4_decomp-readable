@@ -2058,7 +2058,7 @@ public:
     unsigned uiEnd = uiBufferPosition + sizeof(T);
     if (uiEnd > uiBufferSize)
       ExpandBuffer(uiEnd);
-    *reinterpret_cast<T *>(pBuffer + uiBufferPosition) = aValue;
+    *(pBuffer + uiBufferPosition) = aValue;
     uiBufferPosition = uiEnd;
   }
 

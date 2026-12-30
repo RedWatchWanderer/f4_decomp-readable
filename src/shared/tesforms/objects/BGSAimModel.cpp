@@ -153,7 +153,7 @@ struct BGSAimModel : TESForm
 BGSAimModel::BGSAimModel(const BGSAimModel* arCopy)
 {
     TESForm_ctor(this);
-    __vftable = (void*)BGSAimModel_vftable;
+    __vftable = BGSAimModel_vftable;
     AimModelData = arCopy->AimModelData;
     cFormType = 0x92;
 }

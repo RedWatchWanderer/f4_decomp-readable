@@ -30,7 +30,7 @@ template <> struct allocator_traits<MyAlloc>
 
 	template <class T> static void construct(MyAlloc&, T* p)
 	{
-		::new ((void*)p) T();
+		::new (p) T();
 	}
 };
 }

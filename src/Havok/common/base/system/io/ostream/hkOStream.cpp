@@ -211,7 +211,7 @@ Object* hkOstream_ctor_hkArray(Object* apArg1, void* apArg2)
         void* result3 = hkArrayStreamWriter_ctor(result2, apArg2, 0 + 1);
         value4 = result3;
     }
-    if (apArg1->m10 != 0 && (void*)apArg1->m10 != (void*)value4)
+    if (apArg1->m10 != 0 && apArg1->m10 != value4)
     {
         HkRemoveReference(apArg1->m10);
     }
@@ -471,7 +471,7 @@ ParserContext* hkOstream_operator_shl_int(ParserContext* context, uint32_t value
 {
     char buffer[0x2728];
     hkString_snprintf((void*)buffer, sizeof(buffer), str_i, (void*)value);
-    writeString_hkOStream(context->destination, (void*)buffer);
+    writeString_hkOStream(context->destination, buffer);
     return context;
 }
 }   // namespace ns_hkOstream_operator_shl_int
@@ -493,7 +493,7 @@ ParserContext* hkOstream_operator_shl_uint(ParserContext* context, uint32_t valu
 {
     char buffer[0x2728];
     hkString_snprintf((void*)buffer, sizeof(buffer), str_u, (void*)value);
-    writeString_hkOStream(context->destination, (void*)buffer);
+    writeString_hkOStream(context->destination, buffer);
     return context;
 }
 }   // namespace ns_hkOstream_operator_shl_uint
@@ -1029,7 +1029,7 @@ hkArrayStreamWriter::hkArrayStreamWriter(hkArray<char, hkContainerHeapAllocator>
 {
     m_flags = 0xffff0001;
     m_arr = arr;
-    m_vtable = (void**)hkArrayStreamWriter_vftable;
+    m_vtable = hkArrayStreamWriter_vftable;
     m_allocator = &hkContainerHeapAllocator_s_alloc;
     int size = arr->m_size;
     m_ownerShip = o;

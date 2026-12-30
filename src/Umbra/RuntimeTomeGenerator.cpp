@@ -175,7 +175,7 @@ public:
 
   static void freeArray(Allocator *allocator, T *array) {
     char *base = reinterpret_cast<char *>(array) - 16;
-    int count = *reinterpret_cast<int *>(base);
+    int count = *base;
     while (count)
       array[--count].~T();
     allocator->deallocate(base);
@@ -266,7 +266,7 @@ inline void deleteArray(T* p, Allocator* a)
         unsigned char* block = (unsigned char*)p - 16;
         // The array's element count is stored at the start of its 16-byte header.
         // Q14: the loop is empty for the element types used here
-        int count = *(int*)block;
+        int count = *block;
         for (int i = 0; i < count; i++)
             p[i].~T();
         a->deallocate(block);
@@ -3515,7 +3515,7 @@ inline void* allocateAligned(Allocator* a, size_t size)
     if (!block)
         return 0;
     Uint8* aligned = (Uint8*)(((size_t)block + 19) & ~(size_t)15);
-    ((Uint32*)aligned)[-1] = (Uint32)(aligned - block);
+    (aligned)[-1] = (Uint32)(aligned - block);
     return aligned;
 }
 
@@ -4891,7 +4891,7 @@ struct CellData
 // Same-unit cell boundary face test; defined earlier so the caller sees its register usage
 static int Umbra_RuntimeTomeGenerator_outputExternalPortals_helper(const CellData* data, int cell)
 {
-    CellBounds b = ((const CellBounds*)((const uint8_t*)data + data->cellsOfs))[cell];
+    CellBounds b = ((const CellBounds*)(data + data->cellsOfs))[cell];
     uint32_t lo = b.lo;
     uint32_t mid = b.mid;
     uint32_t hi = b.hi;

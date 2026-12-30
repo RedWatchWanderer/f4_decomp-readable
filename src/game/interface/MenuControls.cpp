@@ -159,9 +159,9 @@ bool MenuControls_IsScreenshotQueued(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x58));
     if (value1 != 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0x10));
+        uint8_t value2 = *((value1 + 0x10));
         if (value2 != 0) {
-            *reinterpret_cast<uint8_t*>((value1 + 0x10)) = 0;
+            *((value1 + 0x10)) = 0;
             return true;
         }
         return false;
@@ -177,9 +177,9 @@ bool MenuControls_IsMultiScreenshotQueued(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x58));
     if (value1 != 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0x11));
+        uint8_t value2 = *((value1 + 0x11));
         if (value2 != 0) {
-            *reinterpret_cast<uint8_t*>((value1 + 0x11)) = 0;
+            *((value1 + 0x11)) = 0;
             return true;
         }
         return false;
@@ -3472,8 +3472,8 @@ bool CameraZoomHandler_ShouldHandleEvent(void* apArg1, Object* apArg2)
         BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
         atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
     }
-    Object2* result3 = (Object2*)apArg2->vf2();
-    if ((void*)result3->m0 != (void*)UserEvents_QZoomIn_ZoomInStr)
+    Object2* result3 = apArg2->vf2();
+    if (result3->m0 != UserEvents_QZoomIn_ZoomInStr)
     {
         if ((UserEvents_QZoomOut_local_static_guard & 1) == 0)
         {
@@ -3481,8 +3481,8 @@ bool CameraZoomHandler_ShouldHandleEvent(void* apArg1, Object* apArg2)
             BSFixedString_ctor_char(&UserEvents_QZoomOut_ZoomOutStr, "ZoomOut");
             atexit_atonexit(atexit_UserEvents_QZoomOut_ZoomOutStr);
         }
-        Object2* result6 = (Object2*)apArg2->vf2();
-        if ((void*)result6->m0 != (void*)UserEvents_QZoomOut_ZoomOutStr)
+        Object2* result6 = apArg2->vf2();
+        if (result6->m0 != UserEvents_QZoomOut_ZoomOutStr)
         {
             return false;
         }
@@ -3627,8 +3627,8 @@ bool MenuOpenHandler_ShouldHandleEvent(void* apArg1, Object* apArg2)
         BSFixedString_ctor_char(&UserEvents_QCameraPath_CameraPathStr, "CameraPath");
         atexit_atonexit(atexit_UserEvents_QCameraPath_CameraPathStr);
     }
-    Object2* result3 = (Object2*)apArg2->vf2();
-    if ((void*)result3->m0 != (void*)UserEvents_QCameraPath_CameraPathStr)
+    Object2* result3 = apArg2->vf2();
+    if (result3->m0 != UserEvents_QCameraPath_CameraPathStr)
     {
         if ((UserEvents_QPause_local_static_guard & 1) == 0)
         {
@@ -3636,22 +3636,22 @@ bool MenuOpenHandler_ShouldHandleEvent(void* apArg1, Object* apArg2)
             BSFixedString_ctor_char(&UserEvents_QPause_PauseStr, "Pause");
             atexit_atonexit(atexit_UserEvents_QPause_PauseStr);
         }
-        Object2* result6 = (Object2*)apArg2->vf2();
-        if ((void*)result6->m0 != (void*)UserEvents_QPause_PauseStr)
+        Object2* result6 = apArg2->vf2();
+        if (result6->m0 != UserEvents_QPause_PauseStr)
         {
-            Object3* result7 = (Object3*)UserEvents_QConsole(UserEvents_QPause_PauseStr);
-            Object2* result8 = (Object2*)apArg2->vf2();
+            Object3* result7 = UserEvents_QConsole(UserEvents_QPause_PauseStr);
+            Object2* result8 = apArg2->vf2();
             Object5* value14 = (Object5*)result7;
-            if ((void*)result8->m0 != (void*)result7->m0)
+            if (result8->m0 != result7->m0)
             {
-                Object4* result9 = (Object4*)UserEvents_QConsoleToggles(result7->m0);
-                Object2* result10 = (Object2*)apArg2->vf2();
+                Object4* result9 = UserEvents_QConsoleToggles(result7->m0);
+                Object2* result10 = apArg2->vf2();
                 Object5* value13 = (Object5*)result9;
-                if ((void*)result10->m0 != (void*)result9->m0)
+                if (result10->m0 != result9->m0)
                 {
-                    Object5* result11 = (Object5*)UserEvents_QVATS(result9->m0);
-                    Object2* result12 = (Object2*)apArg2->vf2();
-                    if ((void*)result12->m0 != (void*)result11->m0)
+                    Object5* result11 = UserEvents_QVATS(result9->m0);
+                    Object2* result12 = apArg2->vf2();
+                    if (result12->m0 != result11->m0)
                     {
                         return false;
                     }
@@ -3838,12 +3838,12 @@ bool QuickSaveLoadHandler_ShouldHandleEvent(void* apArg1, Object2* apArg2)
             BSFixedString_ctor_char(&UserEvents_QQuicksave_QuicksaveStr, "Quicksave");
             atexit_atonexit(atexit_UserEvents_QQuicksave_QuicksaveStr);
         }
-        Object3* result3 = (Object3*)apArg2->vf2();
-        if ((void*)result3->m0 != (void*)UserEvents_QQuicksave_QuicksaveStr)
+        Object3* result3 = apArg2->vf2();
+        if (result3->m0 != UserEvents_QQuicksave_QuicksaveStr)
         {
-            Object4* result4 = (Object4*)UserEvents_QQuickload(UserEvents_QQuicksave_QuicksaveStr);
-            Object3* result5 = (Object3*)apArg2->vf2();
-            if ((void*)result5->m0 != (void*)result4->m0)
+            Object4* result4 = UserEvents_QQuickload(UserEvents_QQuicksave_QuicksaveStr);
+            Object3* result5 = apArg2->vf2();
+            if (result5->m0 != result4->m0)
             {
                 return false;
             }
@@ -3897,10 +3897,10 @@ bool ScreenshotHandler_ShouldHandleEvent(void* apArg1, Object* apArg2)
         BSFixedString_ctor_char(&UserEvents_QScreenshot_ScreenshotStr, "Screenshot");
         atexit_atonexit(atexit_UserEvents_QScreenshot_ScreenshotStr);
     }
-    Object2* result3 = (Object2*)apArg2->vf2();
-    if ((void*)result3->m0 == (void*)UserEvents_QScreenshot_ScreenshotStr)
+    Object2* result3 = apArg2->vf2();
+    if (result3->m0 == UserEvents_QScreenshot_ScreenshotStr)
     {
-        Object3* result4 = (Object3*)BSGameStreamUtility_QInstance(UserEvents_QScreenshot_ScreenshotStr);
+        Object3* result4 = BSGameStreamUtility_QInstance(UserEvents_QScreenshot_ScreenshotStr);
         unsigned char result5 = result4->vf5();
         if (result5 != 0)
         {

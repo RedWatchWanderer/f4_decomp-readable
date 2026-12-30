@@ -11,7 +11,7 @@ wchar_t* CreateUnicodeStringFromAscii(const char* pszString)
 
     if (pszString)
     {
-        pszWideString = (wchar_t*)LocalAlloc(0x40, (strlen(pszString) + 1) * sizeof(wchar_t));
+        pszWideString = LocalAlloc(0x40, (strlen(pszString) + 1) * sizeof(wchar_t));
         if (pszWideString)
         {
             for (i = 0; i < strlen(pszString); i++)

@@ -237,7 +237,7 @@ void hkbBlenderGeneratorInternalState_dtor(hkbBlenderGeneratorInternalState_x* s
 {
     hkArrayClear(self->weights, 2);
     hkArrayClear(self->children, 2);
-    new ((void*)self) hkBaseObject();
+    new (self) hkBaseObject();
 }
 }   // namespace ns_hkbBlenderGeneratorInternalState_dtor
 

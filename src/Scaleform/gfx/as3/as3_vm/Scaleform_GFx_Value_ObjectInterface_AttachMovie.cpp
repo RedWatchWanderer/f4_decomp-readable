@@ -393,7 +393,7 @@ private:
   // the address rounded up to the alignment (a power of two)
   static char* AlignMem(char* ptr)
   {
-    return reinterpret_cast<char*>(Align + ((reinterpret_cast<size_t>(ptr) - 1) & ~(Align - 1)));
+    return (Align + ((reinterpret_cast<size_t>(ptr) - 1) & ~(Align - 1)));
   }
   char Buff[Cap];
   char* BuffPtr;
@@ -1636,7 +1636,7 @@ public:
 }
 bool Value::ObjectInterface::AttachMovie(void* pdata, Value* pmc, const char* symbolName, const char* instanceName, long depth, const MemberValueSet* initArgs)
 {
-  AS3::MovieRoot* root = static_cast<AS3::MovieRoot*>(pMovieRoot->pASMovieRoot);
+  AS3::MovieRoot* root = pMovieRoot->pASMovieRoot;
   AS3::Object* parentObj = static_cast<AS3::Object*>(pdata);
   if (!AS3::AreDisplayObjectContainerTraits(parentObj))
     return false;

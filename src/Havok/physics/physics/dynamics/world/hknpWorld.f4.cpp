@@ -1476,9 +1476,9 @@ hknpWorld::hknpWorld(const hknpWorldCinfo &cinfo)
         m_materialLibrary.setAndDontIncrementRefCount(new hknpMaterialLibrary(16));
     else
         m_materialLibrary = cinfo.m_materialLibrary;
-    m_materialLibrary->m_materialAdded.subscribe(static_cast<hknpWorldEx *>(this),
+    m_materialLibrary->m_materialAdded.subscribe(this,
                                                  &hknpWorldEx::onMaterialAddedSignal, "hknpWorldEx");
-    m_materialLibrary->m_materialModified.subscribe(static_cast<hknpWorldEx *>(this),
+    m_materialLibrary->m_materialModified.subscribe(this,
                                                     &hknpWorldEx::onMaterialModifiedSignal, "hknpWorldEx");
     m_dirtyMaterials.setSizeAndFill(0, m_materialLibrary->m_materials.m_elements.getSize(), 0);
 
@@ -1506,7 +1506,7 @@ hknpWorld::hknpWorld(const hknpWorldCinfo &cinfo)
     }
     else
         m_qualityLibrary = cinfo.m_qualityLibrary;
-    m_qualityLibrary->m_qualityModified.subscribe(static_cast<hknpWorldEx *>(this),
+    m_qualityLibrary->m_qualityModified.subscribe(this,
                                                   &hknpWorldEx::onQualityModifiedSignal, "hknpWorldEx");
     m_dirtyQualities.setSizeAndFill(0, 32, 0);
 
@@ -1580,11 +1580,11 @@ hknpWorld::hknpWorld(const hknpWorldCinfo &cinfo)
     m_leavingBroadPhaseBehavior = cinfo.m_leavingBroadPhaseBehavior;
     if (cinfo.m_leavingBroadPhaseBehavior == hknpWorldCinfo::ON_LEAVING_BROAD_PHASE_FREEZE_BODY)
         getEventSignal(hknpEventType::BODY_EXITED_BROAD_PHASE)
-            .subscribe(static_cast<hknpWorldEx *>(this), &hknpWorldEx::freezeBodiesWhichLeftTheBroadPhase,
+            .subscribe(this, &hknpWorldEx::freezeBodiesWhichLeftTheBroadPhase,
                        "hknpWorld::freezeBodiesWhichLeftTheBroadPhase");
     else if (cinfo.m_leavingBroadPhaseBehavior == hknpWorldCinfo::ON_LEAVING_BROAD_PHASE_REMOVE_BODY)
         getEventSignal(hknpEventType::BODY_EXITED_BROAD_PHASE)
-            .subscribe(static_cast<hknpWorldEx *>(this), &hknpWorldEx::removeBodiesWhichLeftTheBroadPhase,
+            .subscribe(this, &hknpWorldEx::removeBodiesWhichLeftTheBroadPhase,
                        "hknpWorld::removeBodiesWhichLeftTheBroadPhase");
     m_enableSolverDynamicScheduling = cinfo.m_enableSolverDynamicScheduling;
     if (cinfo.m_simulationType == hknpWorldCinfo::SIMULATION_TYPE_SINGLE_THREADED)
@@ -2085,7 +2085,7 @@ template <class T> static __forceinline void resetReference(T *&pointer)
 }
 template <class T> static __forceinline void resetReference(hkRefPtr<T> &pointer)
 {
-    pointer = static_cast<T *>(0);
+    pointer = 0;
 }
 
 class hknpWorld;
@@ -2813,9 +2813,9 @@ hknpWorld::~hknpWorld()
     getEventDispatcher()
         ->getSignal(static_cast<hknpEventType::Enum>(12))
         .hkSignal2_unsubscribe_hknpWorldEx(reinterpret_cast<hknpWorldEx *>(this), &hknpWorldEx::hknpWorldEx_removeBodiesWhichLeftTheBroadPhase);
-    m_materialLibrary->m_materialModified.unsubscribe(reinterpret_cast<hknpWorldEx *>(this),
+    m_materialLibrary->m_materialModified.unsubscribe(this,
                                                       &hknpWorldEx::onMaterialModifiedSignal);
-    m_materialLibrary->m_materialAdded.unsubscribe(reinterpret_cast<hknpWorldEx *>(this),
+    m_materialLibrary->m_materialAdded.unsubscribe(this,
                                                    &hknpWorldEx::onMaterialAddedSignal);
     m_qualityLibrary->m_qualityModified.hkSignal1_unsubscribe_hknpBodyQualityId(reinterpret_cast<hknpWorldEx *>(this),
                                                       &hknpWorldEx::onQualityModifiedSignal);
@@ -6596,7 +6596,7 @@ namespace hkBlockStreamBase
 		{
 			if (m_numElements == 0)
 			{
-				*((T*)this) = *range;
+				*(this) = *range;
 				return;
 			}
 			range->m_next = m_next;

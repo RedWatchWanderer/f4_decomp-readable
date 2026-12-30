@@ -468,7 +468,7 @@ bool Simplifier::buildSimplifyingSolidForBoundedGroup(hkcdPlanarSolid& solid, co
     boundaryPlanes.setSize(0);
     extractBoundaryPlanes(supportPlane, boundaryEdges, boundaryPlanes);
     const int numPlanes = boundaryPlanes.getSize();
-    hkAlgorithm::quickSort(reinterpret_cast<hkUint32*>(boundaryPlanes.begin()), numPlanes);
+    hkAlgorithm::quickSort(boundaryPlanes.begin(), numPlanes);
     const int uniquePlanes = hkAlgorithm::removeDuplicatesFromSortedList(boundaryPlanes.begin(), numPlanes);
     boundaryPlanes.setSize(uniquePlanes);
 

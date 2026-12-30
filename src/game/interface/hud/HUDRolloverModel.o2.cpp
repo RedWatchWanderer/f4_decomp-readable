@@ -191,7 +191,7 @@ Object* BSTCachedCalculation_lambda_983ee647_operator_call(Object* apThis)
 {
 	if (!apThis->u8)
 	{
-	Type1_10* p102 = (Type1_10*)apThis->p10;
+	Type1_10* p102 = apThis->p10;
 	if (!p102->u8)
 	{
 	Result0* u102 = BSTCachedCalculation_lambda_074410dc_operator_call(p102->u10);
@@ -201,9 +201,9 @@ Object* BSTCachedCalculation_lambda_983ee647_operator_call(Object* apThis)
 	p102->u8 = 1;
 	}
 	}
-	Type4_0* v1 = (Type4_0*)p102->p0;
+	Type4_0* v1 = p102->p0;
 	Type4_0* v2;
-	v2 = (Type4_0*)v1;
+	v2 = v1;
 	if (!v1 || v1->u1a != 0x29)
 	{
 	v2 = 0;
@@ -1380,7 +1380,7 @@ Object* BSTCachedCalculation_lambda_ce70b206_operator_call(Object* apArg1)
         if (apArg1->m10->m4 == 0)
         {
             value = apArg1->m10;
-            result = (Object3*)BSTCachedCalculation_lambda_e27444fe_operator_call(apArg1->m10->m8);
+            result = BSTCachedCalculation_lambda_e27444fe_operator_call(apArg1->m10->m8);
             if (value->m4 != 0)
             {
                 value->m0 = result->mc;
@@ -1679,7 +1679,7 @@ Object* BSTCachedCalculation_lambda_de2e7829_operator_call(Object* apArg1)
     unsigned char result4;
     if (apArg1->m1 == 0)
     {
-        result = (Object2*)BSTCachedCalculation_lambda_f1836b7b_operator_call(apArg1->m8);
+        result = BSTCachedCalculation_lambda_f1836b7b_operator_call(apArg1->m8);
         unsigned char value7;
         if (result->m0 != 0)
         {
@@ -1687,7 +1687,7 @@ Object* BSTCachedCalculation_lambda_de2e7829_operator_call(Object* apArg1)
             if (apArg1->m10->m8 == 0)
             {
                 value2 = apArg1->m10;
-                result2 = (Object4*)BSTCachedCalculation_lambda_074410dc_operator_call(apArg1->m10->m10);
+                result2 = BSTCachedCalculation_lambda_074410dc_operator_call(apArg1->m10->m10);
                 result3 = GetAsActor_TESForm(result2->m0);
                 value2->m0 = result3;
                 if (value2->m8 == 0)

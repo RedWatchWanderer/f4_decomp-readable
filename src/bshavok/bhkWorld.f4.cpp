@@ -1914,7 +1914,7 @@ bool bhkWorld::AddObjectsAndMoveController(NiAVObject* apObject, NiAVObject* apR
     BSMemoryContextScope context(0x36);
     if (apObject && apRoot)
     {
-        BSXFlags* pFlags = BSXFlags::Find(reinterpret_cast<NiObjectNET*>(apRoot));
+        BSXFlags* pFlags = BSXFlags::Find(apRoot);
         const int iAdd = pFlags ? pFlags->iFlags & 2 : 0;
         if (iAdd)
         {

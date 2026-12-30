@@ -293,7 +293,7 @@ class BSTInterpolatorData {
 public:
     const T& BSTInterpolatorData_NiPoint3_GetZeroItem() const;
 
-    bool IsCompact() const { return (*reinterpret_cast<const uint8_t*>(&uiData) & 1) != 0; }
+    bool IsCompact() const { return (*&uiData & 1) != 0; }
     const T* GetData() const { return reinterpret_cast<const T*>(uiData & ~static_cast<uint64_t>(1)); }
     const T& GetLastValue() const
     {

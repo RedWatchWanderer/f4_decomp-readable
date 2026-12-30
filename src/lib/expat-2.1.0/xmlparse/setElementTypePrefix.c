@@ -71,7 +71,7 @@ int setElementTypePrefix(XML_Parser parser, ELEMENT_TYPE *elementType)
          }
          *dtd->pool.ptr++ = 0;
 
-         prefix = (PREFIX *)lookup_2(parser, &dtd->prefixes,
+         prefix = lookup_2(parser, &dtd->prefixes,
              dtd->pool.start, sizeof(PREFIX));
          if (!prefix)
             return 0;

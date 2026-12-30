@@ -2415,7 +2415,7 @@ public:
 
     void DecRefCount() throw()
     {
-        long uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
+        long uiNewRefCount = _InterlockedDecrement(&refCount);
         if ((uiNewRefCount & 0x3FF) == 0)
             DeleteThis();
     }

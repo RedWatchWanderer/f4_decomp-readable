@@ -333,7 +333,7 @@ struct AnimSoundTable {
     unsigned char unknown018[8];
     void* entries;
 
-    ~AnimSoundTable() { BSTScatterTableBase_KillTable_AnimSoundEntry(this, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry), true); }
+    ~AnimSoundTable() { BSTScatterTableBase_KillTable_AnimSoundEntry(this, &BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry, true); }
     __forceinline bool RemoveAt(const BSFixedString& key, BSTSmartPointer<AnimSoundEntry, BSTSmartPointerIntrusiveRefCount>& value)
     {
         unsigned int soundHash;
@@ -478,14 +478,14 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleEntry* entry = &BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         T* object = entry->object ? static_cast<T*>(entry->object) : static_cast<T*>(0);
         smartPointer = object;
-        if (((entry->flags & 0x4000000) == 0) || ((entry->flags & 0x3e00000) != age) || ((static_cast<T*>(smartPointer)->GetRefCount() >> 11) != index))
-            smartPointer = static_cast<T*>(0);
+        if (((entry->flags & 0x4000000) == 0) || ((entry->flags & 0x3e00000) != age) || ((smartPointer->GetRefCount() >> 11) != index))
+            smartPointer = 0;
     }
     else
     {
-        smartPointer = static_cast<T*>(0);
+        smartPointer = 0;
     }
-    return static_cast<T*>(smartPointer) != 0;
+    return smartPointer != 0;
 }
 
 namespace BGSAnimSoundStateManager {
@@ -726,7 +726,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;

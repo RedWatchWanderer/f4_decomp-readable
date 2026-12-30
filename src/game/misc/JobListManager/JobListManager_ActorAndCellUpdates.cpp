@@ -127,7 +127,7 @@ void JobListManager_ActorAndCellUpdates(uint8_t *a1)
         BSJobs_JobList_AddJob(JobListManager_pPlayerClothJobList,JobListManager_FinishClothStep,(uint8_t *)0x0,(char *)0x0);
         ((::BSJobs::JobList *)(JobListManager_pPlayerClothJobList))->Submit((::BSJobs::JobList *)((uint8_t *)0x0), false);
     }
-    if (((bLaunchVisibilityQueriesInPlayerUpdate_uValue_str == '\x01') && (v1 = ((::BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData))->GetQueryLaunched(), !v1)) && (v1 = ((::PlayerCharacter *)((uint8_t *)pPlayer_2))->HasRequestedPositionPlayer(), !v1)) {
+    if (((bLaunchVisibilityQueriesInPlayerUpdate_uValue_str == '\x01') && (v1 = ((::BSPrecomputedVisibility::MultiCellVisibilityData *)(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData))->GetQueryLaunched(), !v1)) && (v1 = ((::PlayerCharacter *)(pPlayer_2))->HasRequestedPositionPlayer(), !v1)) {
         ((::Main *)(appMain))->LaunchVisibilityQueries();
     }
     return;

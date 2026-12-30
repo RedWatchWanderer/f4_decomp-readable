@@ -71,7 +71,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkaAnimation(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 
@@ -98,7 +98,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkaAnimationBinding(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 
@@ -125,7 +125,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkaBoneAttachment(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 
@@ -152,7 +152,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkaMeshBinding(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 
@@ -179,7 +179,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkaSkeleton(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 

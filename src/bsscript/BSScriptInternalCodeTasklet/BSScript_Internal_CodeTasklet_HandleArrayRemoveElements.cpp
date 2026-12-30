@@ -49,7 +49,7 @@ class BSTArray : public TAllocator, public BSTArrayBase
 public:
     void Remove(unsigned int auiIndex, unsigned int auiCount);
 
-    T* QData() const { return static_cast<T*>(this->data); }
+    T* QData() const { return this->data; }
     void RemoveLast()
     {
         static_cast<T*>(this->data)[this->size - 1].~T();

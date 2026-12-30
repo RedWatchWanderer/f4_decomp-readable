@@ -983,7 +983,7 @@ public:
             vertices = vertexBuffer;
         }
 
-        decoder.getCustomPrimitiveVertices(primitiveIndex, aabb, (hkVector4f*)vertices, numVertices);
+        decoder.getCustomPrimitiveVertices(primitiveIndex, aabb, vertices, numVertices);
 
         int numVerticesToTag = numVertices;
         int numPadded = numVerticesPadded;
@@ -1106,7 +1106,7 @@ int hknpCompressedMeshShape::getLeafShapes(const unsigned int* keys, int numKeys
             {
                 const int numCustomVerts = hkMath::min2(decoder.getCustomPrimitiveNumVertices(primitiveIndex), numVertices);
                 const hkUint16 firstShared = decoder.m_sharedVerticesIndex[decoder.getPrimitive(primitiveIndex)->m_indices[0] + 1];
-                hkVector4f* verticesOutBase = (hkVector4f*)vertices;
+                hkVector4f* verticesOutBase = vertices;
                 switch (decoder.getCustomPrimitiveCompressionMode(primitiveIndex))
                 {
                 case hkcdStaticMeshTreeBase::CM_GLOBAL:

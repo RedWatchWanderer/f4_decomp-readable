@@ -1302,20 +1302,20 @@ void std_basic_filebuf_char_std_char_traits_char_close(__int64);
 void std_basic_ofstream_char_std_char_traits_char_dtor(__int64 obj)
 {
     __int64 value2;
-    __int64 ptr = *(__int64*)((char*)obj - 0xa8);
+    __int64 ptr = *(__int64*)(obj - 0xa8);
     __int64 ptr2 = obj + -160;
-    *(__int64*)((char*)(__int64)*(int*)((char*)ptr + 4) + obj - 168) = (__int64)std_basic_ofstream_char_std_char_traits_char_vftable;
-    __int64 ptr3 = *(int*)((char*)*(__int64*)((char*)obj - 0xa8) + 4);
+    *(__int64*)((char*)(__int64)*(int*)(ptr + 4) + obj - 168) = (__int64)std_basic_ofstream_char_std_char_traits_char_vftable;
+    __int64 ptr3 = *(int*)((char*)*(__int64*)(obj - 0xa8) + 4);
     unsigned int value = (unsigned int)ptr3 + -168;
-    *(int*)((char*)ptr3 + obj - 172) = value;
+    *(int*)(ptr3 + obj - 172) = value;
     *(__int64*)ptr2 = (__int64)std_basic_filebuf_char_std_char_traits_char_vftable;
-    if (*(__int64*)((char*)ptr2 + 0x90) != 0) {
+    if (*(__int64*)(ptr2 + 0x90) != 0) {
         if (((Callback)imp_eback_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ)(ptr2, ptr3, (int)value) == ptr2 + 128) {
-            value2 = *(__int64*)((char*)ptr2 + 0x70);
-            ((Callback2)imp_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z)(ptr2, *(__int64*)((char*)ptr2 + 0x68), value2, value2);
+            value2 = *(__int64*)(ptr2 + 0x70);
+            ((Callback2)imp_setg_basic_streambuf_DU_char_traits_D_std_std_IEAAXPEAD00_Z)(ptr2, *(__int64*)(ptr2 + 0x68), value2, value2);
         }
     }
-    if (*(unsigned char*)((char*)ptr2 + 0x88) != 0) {
+    if (*(unsigned char*)(ptr2 + 0x88) != 0) {
         std_basic_filebuf_char_std_char_traits_char_close(ptr2);
     }
     ((Callback3)imp_1_basic_streambuf_DU_char_traits_D_std_std_UEAA_XZ)(ptr2);
@@ -2418,9 +2418,9 @@ struct FBX : mysb_t {
 void std_basic_filebuf_char_std_char_traits_char_Initcvt(FBX* pthis, const cvt_t* pcvt)
 {
     if (pcvt->always_noconv())
-        *(const cvt_t**)((char*)pthis + 0x78) = 0;
+        *(const cvt_t**)(pthis + 0x78) = 0;
     else {
-        *(const cvt_t**)((char*)pthis + 0x78) = pcvt;
+        *(const cvt_t**)(pthis + 0x78) = pcvt;
         pthis->DoInit();
     }
 }

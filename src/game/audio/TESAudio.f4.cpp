@@ -1220,7 +1220,7 @@ namespace
         {
             unsigned short ausFadeTime = aEvt.Incrementing ? MenuModeHandler_MenuFadeOutMS : MenuModeHandler_MenuFadeInMS;
             BGSSoundCategory* pCategory = BGSAudio::QPauseDuringLoadingMenuCategory();
-            BSISoundCategory* pSoundCategory = pCategory ? static_cast<BSISoundCategory*>(pCategory) : 0;
+            BSISoundCategory* pSoundCategory = pCategory ? pCategory : 0;
             // Q14: the event's incrementing flag, read before the category's null test, kept for the bytes (the PDB lists no such local)
             bool bIncrementing = aEvt.Incrementing;
             if (pSoundCategory)
@@ -1261,7 +1261,7 @@ namespace
             if (bWasPlayerPaused != bIsPlayerPaused)
             {
                 BGSSoundCategory* pCategory = BGSAudio::QPlayerVoiceSoundCategory();
-                PauseUnpauseCategory(bIsPlayerPaused, pCategory ? static_cast<BSISoundCategory*>(pCategory) : 0, true, 0);
+                PauseUnpauseCategory(bIsPlayerPaused, pCategory ? pCategory : 0, true, 0);
             }
         }
 
@@ -1544,10 +1544,10 @@ public:
 
     BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
     BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size); }
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
+    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer()); }
     BSTArrayConstIterator<T> end() const
     {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+        return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer() + size);
     }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
@@ -2704,7 +2704,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;

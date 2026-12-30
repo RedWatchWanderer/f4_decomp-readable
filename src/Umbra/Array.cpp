@@ -3299,7 +3299,7 @@ template <class T> bool Array<T>::update(int newSize, bool keepContents, bool al
     if (newSize == 0 && allowShrink)
     {
         if (m_data)
-            m_allocator->deallocate((char*)m_data - 16);
+            m_allocator->deallocate(m_data - 16);
         m_data = 0;
         m_capacity = 0;
         m_size = 0;
@@ -3326,7 +3326,7 @@ template <class T> bool Array<T>::update(int newSize, bool keepContents, bool al
                         data[i] = source[i];
                 }
                 if (m_data)
-                    m_allocator->deallocate((char*)m_data - 16);
+                    m_allocator->deallocate(m_data - 16);
             }
             m_data = data;
         }
@@ -3415,7 +3415,7 @@ template <class T> bool Array<T>::update(int newSize, bool keepContents, bool al
     if (newSize == 0 && allowShrink)
     {
         if (m_data)
-            m_allocator->deallocate((char*)m_data - 16);
+            m_allocator->deallocate(m_data - 16);
         m_data = 0;
         m_capacity = 0;
         m_size = 0;
@@ -3442,7 +3442,7 @@ template <class T> bool Array<T>::update(int newSize, bool keepContents, bool al
                         data[i] = source[i];
                 }
                 if (m_data)
-                    m_allocator->deallocate((char*)m_data - 16);
+                    m_allocator->deallocate(m_data - 16);
             }
             m_data = data;
         }

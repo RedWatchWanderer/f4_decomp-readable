@@ -918,7 +918,7 @@ inline void BSTObjectArena<T, Allocator, N>::ClearFront(bool freePages)
     ++front;
     Page* page = head;
     Page** link = &page->next;
-    if (front >= reinterpret_cast<T*>(link)) {
+    if (front >= link) {
         Page* next = *link;
         if (page == last) {
             back = 0;
@@ -3296,7 +3296,7 @@ extern "C" {
 
 void BSTArray_BGSHeadPart_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    void* param_rax = (void*)self;
+    void* param_rax = self;
     void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
 
     uint32_t stack_28 = 8;

@@ -244,7 +244,7 @@ void Actor_GetBestDefaultHeadTrackTarget(Actor* self, NiPointer<TESObjectREFR>& 
                 float weight = Actor_ComputeTargetDesirability(self, resolved);
                 if (weight > fcurrentHighestTrackingScore) {
                     fcurrentHighestTrackingScore = weight;
-                    spbest = static_cast<Actor*>(spactor);
+                    spbest = spactor;
                 }
             }
         }
@@ -526,7 +526,7 @@ void ProcessTracking(Actor* self, float afDelta, NiAVObject* ap3d) {
                                     BSPathingFaceTarget* pFaceTarget =
                                         (*reinterpret_cast<const MovementInterfaceVirtuals* const*>(pInterface))
                                             ->GetFaceTarget(pInterface);
-                                    boutOfRange = !BSPathingFaceTarget_IsWithinTolerance(pFaceTarget, *static_cast<IMovementState*>(self));
+                                    boutOfRange = !BSPathingFaceTarget_IsWithinTolerance(pFaceTarget, *self);
                                 }
                             }
                             if (!boutOfRange) {

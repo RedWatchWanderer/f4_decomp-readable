@@ -97,7 +97,7 @@ Object* hkOArchive_ctor_hkArray(Object* apArg1, void* apArg2, unsigned char apAr
         void* result3 = hkArrayStreamWriter_ctor(result2, apArg2, 0 + 1);
         value4 = result3;
     }
-    if (apArg1->m10 != 0 && (void*)apArg1->m10 != (void*)value4)
+    if (apArg1->m10 != 0 && apArg1->m10 != value4)
     {
         HkRemoveReference(apArg1->m10);
     }

@@ -90,7 +90,7 @@ extern "C" void WorldCameraMode_ReturnAllToNormal()
         }
         BGSTerrainManager_bLockedUpdates = 0;
         void* obj = Main_GetCameraPortalGraphEntry(appMain);
-        *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x139) = 1;
+        *(reinterpret_cast<uint8_t*>(obj) + 0x139) = 1;
         WorldCameraMode_bInMapMode = 0;
     }
 }
@@ -258,7 +258,7 @@ extern "C" void WorldCameraMode_UndoImmediateTransition()
     void* self = appMain;
     BGSTerrainManager_bLockedUpdates = 0;
     void* obj = Main_GetCameraPortalGraphEntry(self);
-    *reinterpret_cast<char*>(reinterpret_cast<uint8_t*>(obj) + 0x139) = 1;
+    *(reinterpret_cast<uint8_t*>(obj) + 0x139) = 1;
     WorldCameraMode_bInMapMode = 0;
 }
 }   // namespace ns_WorldCameraMode_UndoImmediateTransition

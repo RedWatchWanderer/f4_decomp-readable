@@ -706,10 +706,10 @@ char* WorkbenchMenuBase_ModChoiceData_operator_assign(char* arg0, char* arg1)
         *reinterpret_cast<char**>(((arg0 + 0x10) - 0x10)) = value1;
         char* value2 = *reinterpret_cast<char**>((arg1 + 0x8));
         *reinterpret_cast<char**>(((arg0 + 0x10) - 0x8)) = value2;
-        uint8_t value3 = *reinterpret_cast<uint8_t*>((arg1 + 0x30));
-        *reinterpret_cast<uint8_t*>(((arg0 + 0x10) + 0x20)) = value3;
-        uint8_t value4 = *reinterpret_cast<uint8_t*>((arg1 + 0x31));
-        *reinterpret_cast<uint8_t*>(((arg0 + 0x10) + 0x21)) = value4;
+        uint8_t value3 = *((arg1 + 0x30));
+        *(((arg0 + 0x10) + 0x20)) = value3;
+        uint8_t value4 = *((arg1 + 0x31));
+        *(((arg0 + 0x10) + 0x21)) = value4;
         char* value5 = *reinterpret_cast<char**>((arg1 + 0x10));
         BGSTypedFormValuePair_Copy((arg0 + 0x10), value5);
         BSTArray_CopyTo_BGSPerk((arg1 + 0x18), (arg0 + 0x18));

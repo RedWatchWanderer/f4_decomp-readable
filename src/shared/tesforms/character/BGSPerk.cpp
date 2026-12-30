@@ -372,9 +372,9 @@ void BGSQuestPerkEntry_InitItem(Holder* a_self, TESForm* a_form)
         unsigned int id = a_self->ref.id;
         TESFile* file = a_form->GetFile(-1);
         TESForm::AddCompileIndex(id, file);
-        a_self->ref.item = (void*)RTDynamicCast(TESForm_GetFormByNumericID(id), 0,
-                                               (const void*)TESForm_RTTI_Type_Descriptor,
-                                               (const void*)TESQuest_RTTI_Type_Descriptor, 0);
+        a_self->ref.item = RTDynamicCast(TESForm_GetFormByNumericID(id), 0,
+                                               TESForm_RTTI_Type_Descriptor,
+                                               TESQuest_RTTI_Type_Descriptor, 0);
         if (a_self->ref.item == nullptr) {
             a_form->vt1c8();
         }
@@ -630,9 +630,9 @@ void BGSAbilityPerkEntry_InitItem(Holder* a_self, TESForm* a_form)
         unsigned int id = a_self->ref.id;
         TESFile* file = a_form->GetFile(-1);
         TESForm::AddCompileIndex(id, file);
-        a_self->ref.item = (void*)RTDynamicCast(TESForm_GetFormByNumericID(id), 0,
-                                               (const void*)TESForm_RTTI_Type_Descriptor,
-                                               (const void*)SpellItem_RTTI_Type_Descriptor, 0);
+        a_self->ref.item = RTDynamicCast(TESForm_GetFormByNumericID(id), 0,
+                                               TESForm_RTTI_Type_Descriptor,
+                                               SpellItem_RTTI_Type_Descriptor, 0);
         if (a_self->ref.item == nullptr) {
             a_form->vt1c8();
         }
@@ -1844,7 +1844,7 @@ bool EntryForm::BGSPerk_Load(TESFile* file)
             TESForm_LoadVMData(this, file);
             break;
         case 0x43534544:
-            TESDescription_LoadDescriptionData(static_cast<AVDescription*>(this), file);
+            TESDescription_LoadDescriptionData(this, file);
             break;
         case 0x41544144:
             {
@@ -1922,10 +1922,10 @@ bool EntryForm::BGSPerk_Load(TESFile* file)
             }
             break;
         case 0x4c4c5546:
-            TESFullName_LoadFullNameChunk(static_cast<AVFullName*>(this), file);
+            TESFullName_LoadFullNameChunk(this, file);
             break;
         case 0x4e4f4349:
-            TESTexture_LoadTextureChunk(static_cast<AVIcon*>(this), file);
+            TESTexture_LoadTextureChunk(this, file);
             break;
         case 0x4d414e46:
             {

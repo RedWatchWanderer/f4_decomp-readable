@@ -276,7 +276,7 @@ void* ReadGuardedPointer::CompactingStore_Accessor_BeginStoreBlockAccess()
     bool acquired = false;
     while (!acquired)
     {
-        uint32_t current = _InterlockedCompareExchange(reinterpret_cast<long*>(&lockState), expected + 1, expected);
+        uint32_t current = _InterlockedCompareExchange(&lockState, expected + 1, expected);
         if (current == expected)
         {
             acquired = true;

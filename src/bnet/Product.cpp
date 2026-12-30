@@ -16,13 +16,13 @@
 // @f4 0x1425df8c0
 namespace ns_bnet_Product_GetEventLoggingSecretKey {
 struct Obj { char m_pad[1]; };
-Obj* bnet_Product_GetEventLoggingSecretKey(Obj* self) { return (Obj*)((char*)self + 0x5a8); }
+Obj* bnet_Product_GetEventLoggingSecretKey(Obj* self) { return (Obj*)(self + 0x5a8); }
 }   // namespace ns_bnet_Product_GetEventLoggingSecretKey
 
 // @f4 0x1425dfa90
 uint32_t bnet_Product_IsAutomaticMetricsLoggingEnabled(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x634);
+    return *(static_cast<const unsigned char*>(self) + 0x634);
 }
 
 // @f4 0x1425f9ac0
@@ -219,7 +219,7 @@ void* bnet_Product_GetName(void* value)
 // @f4 0x14264bb00
 namespace ns_bnet_Product_GetBnetKey {
 struct Obj { char m_pad[1]; };
-Obj* bnet_Product_GetBnetKey(Obj* self) { return (Obj*)((char*)self + 0x488); }
+Obj* bnet_Product_GetBnetKey(Obj* self) { return (Obj*)(self + 0x488); }
 }   // namespace ns_bnet_Product_GetBnetKey
 
 // @f4 0x14264bd10

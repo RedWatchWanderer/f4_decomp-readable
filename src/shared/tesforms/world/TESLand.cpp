@@ -3025,7 +3025,7 @@ public:
 
 void TESObjectLAND::RunGeometryEnum(const NiBound& affectbound, GeometryEnumFunc EnumFunc, void* param)
 {
-    if ((*(uint8_t*)((uint8_t*)this + 0x28) & 8) != 0)
+    if ((*(uint8_t*)(this + 0x28) & 8) != 0)
     {
         int blockIndex = 0;
         do

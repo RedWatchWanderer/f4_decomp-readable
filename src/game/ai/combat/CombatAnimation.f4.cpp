@@ -175,7 +175,7 @@ public:
 
 // src: PC_PDB_2019 0x140ff96c0
 CombatAnimation::CombatAnimation(Actor* apActor, BGSAction* apAction, ActionInput::Data aActionData)
-    : ActionData(static_cast<ActionInput::ACTIONPRIORITY>(2), reinterpret_cast<TESObjectREFR*>(apActor), apAction, 0, aActionData),
+    : ActionData(static_cast<ActionInput::ACTIONPRIORITY>(2), apActor, apAction, 0, aActionData),
       eState(STATE_NONE)
 {
 }
@@ -368,7 +368,7 @@ public:
 };
 
 CombatAnimation::CombatAnimation(Actor* apActor, TESObjectREFR* apTarget, BGSAction* apAction, ActionInput::Data aActionData) :
-    ActionData(ActionInput::ACTIONPRIORITY(2), (TESObjectREFR*)apActor, apAction, apTarget, aActionData),
+    ActionData(ActionInput::ACTIONPRIORITY(2), apActor, apAction, apTarget, aActionData),
     eState(STATE(0))
 {
 }

@@ -33,8 +33,8 @@ template<class T, class B = T>
 class List
 {
 public:
-    const T* GetFirst() const { return (const T*)Root.pNext; }
-          T* GetFirst()       { return (T*)Root.pNext; }
+    const T* GetFirst() const { return Root.pNext; }
+          T* GetFirst()       { return Root.pNext; }
     bool IsNull(const T* p) const { return p == (const T*)(const B*)&Root; }
 
 private:

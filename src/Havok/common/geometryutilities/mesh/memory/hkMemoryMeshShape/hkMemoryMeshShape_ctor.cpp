@@ -51,7 +51,7 @@ public:
 };
 // src: PC_PDB_2019 0x141f5bc30
 hkMemoryMeshShape::hkMemoryMeshShape(const hkMeshSectionCinfo *sections,int numSections) {
-    m_name=static_cast<const char *>(0);
+    m_name=0;
     int count16=0,count32=0;
     for(int i=0;i<numSections;++i) {
         const hkMeshSectionCinfo &s=sections[i];

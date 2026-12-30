@@ -3642,7 +3642,7 @@ int Interface3DRenderer_lambda_e1396b87_operator_call(void* apArg1, Object* apAr
     unsigned __int64 mask = apArg2->m108 >> 0xe;
     if (((uint8_t)mask & 1) != 0)
     {
-        Object2* result = (Object2*)apArg2->vf6(apArg2);
+        Object2* result = apArg2->vf6(apArg2);
         if (result != 0)
         {
             result->m1a0 = 0x3f800000;
@@ -5081,14 +5081,14 @@ unsigned int BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 	v2->uc = apArg1->uc;
 	v2->u10 = apArg1->u10;
 	v2->p18 = apArg1->p18;
-	Type3_18* p182 = (Type3_18*)apArg1->p18;
+	Type3_18* p182 = apArg1->p18;
 	if (p182)
 	{
 	_InterlockedIncrement(&p182->u8);
 	}
 	v2->p18 = p182;
 	v2->p20 = apArg1->p20;
-	Type4_20* p202 = (Type4_20*)apArg1->p20;
+	Type4_20* p202 = apArg1->p20;
 	if (p202)
 	{
 	_InterlockedIncrement(&p202->u8);

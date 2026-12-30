@@ -236,7 +236,7 @@ public:
 		unsigned __int64 operator()(const String& data) const
 		{
 			unsigned __int64 size = data.GetSize();
-			return String::BernsteinHashFunctionCIS((const char*)data, size);
+			return String::BernsteinHashFunctionCIS(data, size);
 		}
 	};
 

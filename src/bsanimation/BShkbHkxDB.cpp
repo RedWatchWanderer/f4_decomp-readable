@@ -790,7 +790,7 @@ void BShkbHkxDB_KillSDM()
     BSResource_UnregisterDBExtension(HktID_uiExt, &value);
 
     uint64_t count = 0x20;
-    ptr = (char*)(*reinterpret_cast<Manager**>(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB)) + 0x100;
+    ptr = (char*)(*&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) + 0x100;
     void* object = ptr + 0x22600;
 
     for (; count != 0; --count)
@@ -800,7 +800,7 @@ void BShkbHkxDB_KillSDM()
     if (manager != 0)
     {
         manager->unk00(0);
-        (*reinterpret_cast<Manager**>(&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB)) = 0;
+        (*&BSTSingletonSDMBase_pinstanceS_BShkbHkxDB) = 0;
     }
     AnimationSystemUtils_BSAnimationKillSDM();
 }
@@ -4866,7 +4866,7 @@ BSResource::ErrorCode BSResource::EntryDBBase<BSResource::EntryDBTraits<BShkbHkx
                 pcurr = streamName.QString();
         }
         BShkbHkxDB_DBTraits_Create(&spStream, (void*)pcurr, (void*)&args, (void*)&entry->data, (void*)&entry->flags);
-        BSResource_EntryDBBaseUtil_PostDemandEntryAction((void*)entry);
+        BSResource_EntryDBBaseUtil_PostDemandEntryAction(entry);
     }
     return e;
 }

@@ -516,11 +516,11 @@ struct OptFixedStr128 {
     OptFixedStr128() : active(0) {}
     ~OptFixedStr128() {
         if (active) {
-            if (*reinterpret_cast<void**>(storage)) {
+            if (*storage) {
                 bnet_impl_detail_ToValue_ctor_helper(*reinterpret_cast<void**>(storage));
-                *reinterpret_cast<void**>(storage) = 0;
-                reinterpret_cast<void**>(storage)[1] = 0;
-                reinterpret_cast<void**>(storage)[2] = 0;
+                *storage = 0;
+                storage[1] = 0;
+                storage[2] = 0;
             }
             active = 0;
         }

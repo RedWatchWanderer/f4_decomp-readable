@@ -340,8 +340,8 @@ struct hknpCollisionQueryContext
     {
         if (!m_externallyAllocatedTriangles)
         {
-            reinterpret_cast<const hkReferencedObject*>(m_queryTriangle)->removeReference();
-            reinterpret_cast<const hkReferencedObject*>(m_targetTriangle)->removeReference();
+            m_queryTriangle->removeReference();
+            m_targetTriangle->removeReference();
         }
     }
 };

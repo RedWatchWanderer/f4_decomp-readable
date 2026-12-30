@@ -136,7 +136,7 @@ int externalSubset1(void** handler, int code, void* a, void* b, Extra c);
 // Installs the default handler, answers code 12 directly and forwards everything else to it.
 int externalSubset0(void** handler, int code, void* a, void* b, Extra c)
 {
-    *handler = (void*)externalSubset1;
+    *handler = externalSubset1;
     if (code == 12)
     {
         return 0x39;

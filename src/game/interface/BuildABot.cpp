@@ -3588,7 +3588,7 @@ void BuildABot_SwapRace(Context* context)
             do {
                 if (found)
                     break;
-                void* item = ((void**)container->items)[index];
+                void* item = (container->items)[index];
                 if (item)
                     found = BuildABot_FindModTreeNode_BGSKeyword(item, needle, 0xff);
                 ++index;
@@ -3769,9 +3769,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     bool empty() const { return size == 0; }
     T* begin() { return empty() ? nullptr : (T*)data; }
-    const T* begin() const { return empty() ? nullptr : (const T*)data; }
+    const T* begin() const { return empty() ? nullptr : data; }
     T* end() { return empty() ? nullptr : (T*)data + size; }
-    const T* end() const { return empty() ? nullptr : (const T*)data + size; }
+    const T* end() const { return empty() ? nullptr : data + size; }
 };
 
 typedef BSTArray<ModTuple, BSScrapArrayAllocator> ModScrapArray;
@@ -7885,7 +7885,7 @@ struct Unknown_Array {
         bool inserted = BSTArrayBase_InsertUninitialized(base, functor, allocator.data, allocator.capacity, 0, sizeof(Unknown_Object*));
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         if (inserted) {
-            new (static_cast<Unknown_Object**>(allocator.data)) Unknown_Object*(item);
+            new (allocator.data) Unknown_Object*(item);
         }
     }
 
@@ -8587,7 +8587,7 @@ extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_375966a2(Cls* 
         void* p = BGSKeyword_GetTypedKeywordByIndex(2, self->data[i]);
         if (p != nullptr) {
             void* owner = *static_cast<void**>(arg);
-            BuildABot_ModTreeNode_AddChild(owner, p, *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(owner) + 0x4c), true);
+            BuildABot_ModTreeNode_AddChild(owner, p, *(static_cast<uint8_t*>(owner) + 0x4c), true);
         }
     }
 }
@@ -12875,7 +12875,7 @@ BSTScatterTableKernel<BSTScatterTableTraits<BGSMod::Attachment::Mod const*, BGSM
     Entry const* result = nullptr;
     BSTScatterTableKernel const* table = this;
     if (apTable) {
-        uint64_t index = (uint64_t)(*(uint32_t*)((uint8_t*)table + 4) - 1) & (uint64_t)aHashValue;
+        uint64_t index = (uint64_t)(*(uint32_t*)(table + 4) - 1) & (uint64_t)aHashValue;
         Entry const* entry = apTable + index;
         if (entry && entry->next) {
             BGSMod::Attachment::Mod const* key = aKey;
@@ -12885,7 +12885,7 @@ BSTScatterTableKernel<BSTScatterTableTraits<BGSMod::Attachment::Mod const*, BGSM
                     break;
                 }
                 entry = entry->next;
-            } while (entry && entry != *(Entry const**)((uint8_t*)table + 0x10));
+            } while (entry && entry != *(Entry const**)(table + 0x10));
         }
     }
     return result;
@@ -13441,7 +13441,7 @@ bool BSTArray_Insert_BGSMod(ModAttachmentTupleArray* pArray, uint32_t uiIndex, c
     uint32_t uiAllocSize = pArray->allocator.capacity;
     void* pBuffer = pArray->allocator.data;
     ScrapArrayAllocatorFunctor functor;
-    functor.__vftable = (const void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.pAllocator = &pArray->allocator;
     bool result = BSTArrayBase_InsertUninitialized(&pArray->base, &functor, pBuffer, uiAllocSize, uiIndex, 0x10u);
     if (result)
@@ -13919,7 +13919,7 @@ public:
 
     unsigned int GetIndex(BSTArrayIterator<T> aWhere)
     {
-        return static_cast<unsigned int>(&*aWhere - static_cast<T*>(this->QBuffer()));
+        return static_cast<unsigned int>(&*aWhere - this->QBuffer());
     }
 
     void Remove(unsigned int aiIndex, unsigned int aiHowMany)

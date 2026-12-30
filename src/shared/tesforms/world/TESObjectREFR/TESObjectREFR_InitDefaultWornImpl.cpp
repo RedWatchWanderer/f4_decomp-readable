@@ -183,8 +183,8 @@ class BSTArray : protected TAllocator, public BSTArrayBase
 public:
     BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(this->size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
     BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(this->size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + this->size); }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 };
 
 // src: PDB 1.10.155 (class, the base, the size, 0x10)

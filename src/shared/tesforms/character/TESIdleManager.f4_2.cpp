@@ -510,10 +510,10 @@ struct IdleAnimRootArray : BSScrapArrayAllocator, BSTArrayBase
         pScrapHeap = nullptr;
         pBuffer = nullptr;
         uiAllocSize = 0;
-        BSTArrayBase_ctor(static_cast<BSTArrayBase*>(this));
+        BSTArrayBase_ctor(this);
 
         ScrapAllocatorFunctor functor(this);
-        BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(this), &functor, auiReserve, sizeof(IDLE_ANIM_ROOT*));
+        BSTArrayBase_InitialReserve(this, &functor, auiReserve, sizeof(IDLE_ANIM_ROOT*));
     }
 
     ~IdleAnimRootArray()
@@ -523,7 +523,7 @@ struct IdleAnimRootArray : BSScrapArrayAllocator, BSTArrayBase
             BSScrapArrayAllocator_Deallocate(this);
             size = 0;
         }
-        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
+        BSTArrayBase_dtor(this);
     }
 
     IDLE_ANIM_ROOT*& operator[](uint32_t auiIndex)

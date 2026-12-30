@@ -578,8 +578,8 @@ void ReceiverData::UpdateStaticHandle(float afStaticLevel)
                 BSAudioManager::QInstance().GetSoundHandle(hStatic, static_cast<const BSISoundDescriptor&>(*pDescriptor), 0.0f, 0x10, 0);
                 if (this != pPipboyReceiver)
                     SetSoundPositionFromReceiver(hStatic, hRcvrRef);
-                hStatic.SetSoundCategory(pCategory ? static_cast<const BSISoundCategory*>(pCategory) : 0, 0);
-                hStatic.SetOutputModel(pOutputModel ? static_cast<const BSISoundOutputModel*>(pOutputModel) : 0);
+                hStatic.SetSoundCategory(pCategory ? pCategory : 0, 0);
+                hStatic.SetOutputModel(pOutputModel ? pOutputModel : 0);
             }
         }
 

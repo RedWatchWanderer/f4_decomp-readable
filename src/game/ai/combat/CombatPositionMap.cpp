@@ -1866,7 +1866,7 @@ struct TargetObject {
 
 TargetObject* CombatDelegate_void_cdecl_CombatMovementEvent_ctor(TargetObject* self, void* unk_arg1, void* unk_arg2) {
     CombatPtr_ctor(self);
-    ((TargetObject*)self)->unk_field_2 = unk_arg2;
+    (self)->unk_field_2 = unk_arg2;
     return self;
 }
 
@@ -2590,15 +2590,15 @@ unsigned char BSTScatterTableKernel_QContainsKey_CombatPositionMap(__int64 obj, 
     unsigned int value4;
     value3 = 0;
     if (value != 0) {
-        ptr = (((__int64)((unsigned int)*(int*)((char*)obj + 4) - 1) & (unsigned int)value2) << 5) + value;
+        ptr = (((__int64)((unsigned int)*(int*)(obj + 4) - 1) & (unsigned int)value2) << 5) + value;
         if (ptr != 0) {
             if (*(__int64*)((char*)ptr + 0x18) != value3) {
                 value4 = *(int*)obj2;
                 again:
                 if (*(int*)ptr == (int)value4) {
-                    if (*(int*)((char*)ptr + 4) == (int)(unsigned int)*(int*)((char*)obj2 + 4)) goto done;
+                    if (*(int*)(ptr + 4) == (int)(unsigned int)*(int*)((char*)obj2 + 4)) goto done;
                 }
-                ptr = *(__int64*)((char*)ptr + 0x18);
+                ptr = *(__int64*)(ptr + 0x18);
                 if (ptr == 0) goto done2;
                 if (ptr == *(__int64*)((char*)obj + 0x10)) goto done2;
                 goto again;

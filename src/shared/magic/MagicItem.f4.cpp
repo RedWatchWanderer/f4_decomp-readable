@@ -927,7 +927,7 @@ public:
         uint8_t aLocal[N];
     };
     __forceinline void* GetData() {
-        return bLocal ? static_cast<void*>(aLocal) : pHeap;
+        return bLocal ? aLocal : pHeap;
     }
 };
 template <class DBT, uint32_t N>

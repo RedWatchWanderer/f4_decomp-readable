@@ -394,7 +394,7 @@ public:
     bool SetSize(unsigned int aiNewSize);
 
     T& operator[](unsigned int index) { return static_cast<T*>(this->QBuffer())[index]; }
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(this->QBuffer())[index]; }
+    const T& operator[](unsigned int index) const { return this->QBuffer()[index]; }
 
     void Clear(bool abFreeMemory)
     {

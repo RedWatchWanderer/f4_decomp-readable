@@ -495,7 +495,7 @@ bool EffectSetting::Load(TESFile* file)
             BGSLocalizedString_LoadChunk(description, file);
             break;
         case 'LLUF':
-            TESFullName_LoadFullNameChunk(static_cast<TESFullName*>(this), file);
+            TESFullName_LoadFullNameChunk(this, file);
             break;
         case 'NRTP':
             LoadPattern(file);

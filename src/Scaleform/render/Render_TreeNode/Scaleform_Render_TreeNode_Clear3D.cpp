@@ -49,7 +49,7 @@ void Scaleform::Render::TreeNode::Clear3D()
     if (((uint8_t)((uint16_t)*(uint16_t *)(*(int64_t *)(*(int64_t *)(((uint64_t)self & 0xfffffffffffff000) + 0x20) + 0x28 + ((int64_t)(self + (-0x38 - ((uint64_t)self & 0xfffffffffffff000))) / 0x38 & 0xffffffffU) * 8) + 10) >> 9) & 1) != 0) {
         v2 = 0x2001;
     }
-    v1 = ((uint8_t *)(((::Scaleform::Render::ContextImpl::Entry *)((uint8_t *)self))->getWritableData(v2)));
+    v1 = ((uint8_t *)(((::Scaleform::Render::ContextImpl::Entry *)(self))->getWritableData(v2)));
     *(uint32_t *)(v1 + 0x10) = Scaleform_Render_Matrix3x4_float_Identity;
     *(uint32_t *)(v1 + 0x14) = Scaleform_Render_Matrix3x4_float_Identity_M_0_1;
     *(uint32_t *)(v1 + 0x18) = Scaleform_Render_Matrix3x4_float_Identity_M_0_2;

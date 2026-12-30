@@ -2682,7 +2682,7 @@ void ResponseWarn(const char* apTypeText, TESForm* apOwner, unsigned int auiID)
     char formstring[272];
 
     TESTopicInfo* pInfo = (TESTopicInfo*)RTDynamicCast(apOwner, 0, TESForm_RTTI_Type_Descriptor, TESTopicInfo_RTTI_Type_Descriptor, 0);
-    TESTopic* pParentTopic = (TESTopic*)pInfo->pParentTopic;
+    TESTopic* pParentTopic = pInfo->pParentTopic;
     TESForm* pOwnerQuest = (TESForm*)pParentTopic->pOwnerQuest;
 
     BSString infotext;

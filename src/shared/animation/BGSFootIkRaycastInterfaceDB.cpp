@@ -2906,7 +2906,7 @@ int ReleaseFootIKDataFunctor_operator_call(FootIKState* self, AudioGraph* graph)
     FootIKManager* manager = self->manager;
     uint64_t key = (uint64_t)&graph->hashKey;
     uint32_t crc;
-    BSCRC32_GenerateCRC_uint64(reinterpret_cast<uint32_t*>(&(crc)), key, 0);
+    BSCRC32_GenerateCRC_uint64((&(crc)), key, 0);
 
     FootIKNode* buckets = manager->buckets;
     if (buckets == 0)

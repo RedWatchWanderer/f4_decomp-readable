@@ -1142,7 +1142,7 @@ BSLightingShaderProperty* BSLightingShaderProperty::FindPerPixelLighting_Recurse
 // @f4 0x1427cd3e0
 namespace ns_BSLightingShaderProperty_GetRootName {
 struct Obj { char m_pad[1]; };
-Obj* BSLightingShaderProperty_GetRootName(Obj* self) { return (Obj*)((char*)self + 0xc0); }
+Obj* BSLightingShaderProperty_GetRootName(Obj* self) { return (Obj*)(self + 0xc0); }
 }   // namespace ns_BSLightingShaderProperty_GetRootName
 
 // @f4 0x1427cd3f0

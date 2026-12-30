@@ -170,7 +170,7 @@ void* hkMemoryRouter_alignedAlloc(Allocator* allocator, uint64_t count, int alig
 
     header->allocator = allocator;
     header->totalSize = totalSize;
-    header->offset = (uint32_t)(data - (uint8_t*)base);
+    header->offset = (uint32_t)(data - base);
 
     return data;
 }

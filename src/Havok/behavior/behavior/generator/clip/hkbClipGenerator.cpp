@@ -1684,7 +1684,7 @@ void hkbClipGenerator::processAcyclicTriggers(float beginTime, float endTime, hk
                 if (!(getEventInfo(data, eventId).m_flags & 1) && !(beginTime > trigger.m_localTime) && trigger.m_localTime < endTime)
                 {
                     hkbSymbolIdMap* idMap = context.m_behavior->m_eventIdMap;
-                    hkbBehaviorGraph* root = context.m_rootBehavior ? context.m_rootBehavior : static_cast<hkbBehaviorGraph*>(context.m_character->m_behaviorGraph);
+                    hkbBehaviorGraph* root = context.m_rootBehavior ? context.m_rootBehavior : context.m_character->m_behaviorGraph;
                     hkbNode* sender = root->getNodeTemplate(this);
                     hkbEvent event;
                     event.m_id = trigger.m_event.m_id;

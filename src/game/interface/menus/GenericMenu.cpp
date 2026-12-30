@@ -102,9 +102,9 @@ void GenericMenu_PreDisplay(char* self)
 {
     uint8_t value1 = GenericMenu_bRendersOnGeometry;
     if (value1 != 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((self + 0xE8));
+        uint8_t value2 = *((self + 0xE8));
         if (value2 == 0) {
-            *reinterpret_cast<uint8_t*>((self + 0xE8)) = 1;
+            *((self + 0xE8)) = 1;
         }
     }
 }

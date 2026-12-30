@@ -1378,7 +1378,7 @@ unsigned char Pathing_GetNavMeshZForLocation(unsigned __int64 auiArg0, unsigned 
 	kLocalm48.p0 = 0;
 	Pathing_GetPathingCell_NiPoint3_TESObjectCELL(auiArg0, auiArg1, auiArg2, auiArg3, &kLocalm48);
 	BSPathingLocation_ctor_BSTSmartPointer(&kLocalm48.k8, auiArg1, &kLocalm48);
-	Type1_0* v0 = (Type1_0*)kLocalm48.p0;
+	Type1_0* v0 = kLocalm48.p0;
 	if (v0)
 	{
 	if (!_InterlockedDecrement(&v0->u8))
@@ -1797,7 +1797,7 @@ bool Pathing_CheckNavmeshesConnected(void* aThis, const BSNavmeshInfo* apNavmesh
     BSTArrayBase_ctor(&visited.base);
 
     ScrapAllocatorFunctor functor;
-    functor.__vftable = (const void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.pAllocator = &visited.allocator;
     BSTArrayBase_InitialReserve(&visited.base, &functor, 0x20u, 8u);
 
@@ -2195,9 +2195,9 @@ void Pathing_MakePathingSpace(void* unused, uint32_t formId, RefCountedPtr* targ
     if (created != previous)
     {
         if (created)
-            _InterlockedIncrement(reinterpret_cast<long*>(&created->refCount));
+            _InterlockedIncrement(&created->refCount);
         target->object = created;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0)
+        if (previous && _InterlockedDecrement(&previous->refCount) == 0)
             previous->Release(1);
     }
 }
@@ -6273,7 +6273,7 @@ void BSTArray_dtor_PathingCell(RefCountedArray* array)
             RefCountedEntry* entry = static_cast<RefCountedEntry*>(array->allocator.data);
             do {
                 RefCountedObject* object = entry->value;
-                if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0) {
+                if (object && _InterlockedDecrement(&object->refCount) == 0) {
                     object->DeleteThis(1);
                 }
                 ++entry;
@@ -7423,7 +7423,7 @@ uint32_t BSTArray_Add_Pathfind(CountedArray* array, Counted** value) {
         if (slot) {
             *slot = *value;
             if (*value) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&(*value)->refCount));
+                _InterlockedIncrement((&(*value)->refCount));
             }
         }
     }

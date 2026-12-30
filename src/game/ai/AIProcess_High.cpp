@@ -1325,7 +1325,7 @@ void AIProcess_CallVampireFeedAttack(Object* apArg1, void* apArg2)
             void* value2 = (tmp->m1a == 0x41 ? tmp : 0);
             void* value3 = tmp;
             Actor_Kill((tmp->m1a == 0x41 ? tmp : 0), apArg2, 0.0f, 1, 0);
-            if ((void*)apArg2 == (void*)pPlayer_2)
+            if (apArg2 == (void*)pPlayer_2)
             {
                 SandmanKill_NotifyOfSandmanKill();
             }

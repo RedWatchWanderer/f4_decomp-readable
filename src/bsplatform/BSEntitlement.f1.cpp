@@ -306,7 +306,7 @@ public:
 
     pointer allocate(size_type n);
     void deallocate(pointer p, size_type) { bnet_impl_detail_ToValue_ctor_helper(p); }
-    void construct(pointer p, const T& v) { ::new ((void*)p) T(v); }
+    void construct(pointer p, const T& v) { ::new (p) T(v); }
     template <class U> void destroy(U* p) { p->~U(); }
     size_type max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -641,7 +641,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -763,7 +763,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -1507,7 +1507,7 @@ public:
     pointer allocate(size_type auiCount) { return static_cast<pointer>(bnet_impl_Memory_s_allocator(auiCount * sizeof(T))); }
     void deallocate(pointer apBlock, size_type) { bnet_impl_detail_ToValue_ctor_helper(apBlock); }
     size_type max_size() const { return size_t(-1) / sizeof(T); }
-    template <class U, class A> void construct(U* apWhere, A&& arValue) { ::new (static_cast<void*>(apWhere)) U(std::forward<A>(arValue)); }
+    template <class U, class A> void construct(U* apWhere, A&& arValue) { ::new (apWhere) U(std::forward<A>(arValue)); }
     template <class U> void destroy(U* apWhere) { apWhere->~U(); }
 };
 

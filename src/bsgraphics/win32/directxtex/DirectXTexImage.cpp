@@ -553,11 +553,11 @@ HRESULT DirectX_ScratchImage_InitializeFromImage(ScratchImage* self, const Image
     if (hr < 0)
         return hr;
 
-    const uint8_t* sptr = reinterpret_cast<const uint8_t*>(srcImage.pixels);
+    const uint8_t* sptr = srcImage.pixels;
     if (!sptr)
         return 0x80004003; // E_POINTER
 
-    uint8_t* dptr = reinterpret_cast<uint8_t*>(self->image[0].pixels);
+    uint8_t* dptr = self->image[0].pixels;
     if (!dptr)
         return 0x80004003;
 
@@ -667,11 +667,11 @@ HRESULT DirectX_ScratchImage_InitializeArrayFromImages(ScratchImage* self, const
 
     for (size_t index = 0; index < nImages; ++index)
     {
-        const uint8_t* sptr = reinterpret_cast<const uint8_t*>(images[index].pixels);
+        const uint8_t* sptr = images[index].pixels;
         if (!sptr)
             return 0x80004003;
 
-        uint8_t* dptr = reinterpret_cast<uint8_t*>(self->image[index].pixels);
+        uint8_t* dptr = self->image[index].pixels;
         if (!dptr)
             return 0x80004003;
 
@@ -822,11 +822,11 @@ HRESULT DirectX_ScratchImage_Initialize3DFromImages(ScratchImage* self, const Im
 
     for (size_t slice = 0; slice < depth; ++slice)
     {
-        const uint8_t* sptr = reinterpret_cast<const uint8_t*>(images[slice].pixels);
+        const uint8_t* sptr = images[slice].pixels;
         if (!sptr)
             return 0x80004003;
 
-        uint8_t* dptr = reinterpret_cast<uint8_t*>(self->image[slice].pixels);
+        uint8_t* dptr = self->image[slice].pixels;
         if (!dptr)
             return 0x80004003;
 

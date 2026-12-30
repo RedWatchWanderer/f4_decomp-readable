@@ -450,7 +450,7 @@ static __forceinline bool Cond_1(uint8_t* p)
 
 unsigned int BGSQuestInstanceText_GetFullNameFormIDForRef(__int64 arRef)
 {
-    uint8_t* p = *(uint8_t**)((uint8_t*)arRef + 0xe0);
+    uint8_t* p = *(uint8_t**)(arRef + 0xe0);
     if (p[0x1a] != 0x2d)
         return *(uint32_t*)(p + 0x14);
     if ((uint8_t)TESObjectREFR_IsLeveledCreature() != 0)

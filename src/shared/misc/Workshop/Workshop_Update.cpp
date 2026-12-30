@@ -58,7 +58,7 @@ public:
 template <class T, class TAlloc> inline bool BSTArrEmpty(const BSTArray<T, TAlloc>& a) { return a.size == 0; }
 template <class T, class TAlloc> inline uint32_t BSTArrSize(const BSTArray<T, TAlloc>& a) { return a.size; }
 template <class T, class TAlloc> inline T* BSTArrBuf(BSTArray<T, TAlloc>& a) { return static_cast<T*>(a.QBuffer()); }
-template <class T, class TAlloc> inline const T* BSTArrBuf(const BSTArray<T, TAlloc>& a) { return static_cast<const T*>(a.QBuffer()); }
+template <class T, class TAlloc> inline const T* BSTArrBuf(const BSTArray<T, TAlloc>& a) { return a.QBuffer(); }
 template <class T, class TAlloc> inline void BSTArrClear(BSTArray<T, TAlloc>& a) { if (a.QBuffer()) { a.Deallocate(); a.size = 0; } }
 template <class T, class TAlloc> inline BSTArrayIterator<T> begin(BSTArray<T, TAlloc>& a) { return BSTArrayIterator<T>(a.size == 0 ? nullptr : BSTArrBuf(a)); }
 template <class T, class TAlloc> inline BSTArrayIterator<T> end(BSTArray<T, TAlloc>& a) { return BSTArrayIterator<T>(a.size == 0 ? nullptr : BSTArrBuf(a) + a.size); }
@@ -2459,7 +2459,7 @@ void Workshop::Update(const ContextData& arContext)
     if (Workshop_MultiSelect && Workshop_CurrentPlacementItemData.IsSetFlag()) {
       NiPointer<TESObjectREFR> spgroundItem;
       RefHandleInterface::GetSmartPointer(Workshop_CurrentPlacementItemData.hPlacementItem, spgroundItem);
-      if (static_cast<TESObjectREFR*>(spgroundItem) != static_cast<TESObjectREFR*>(spworkshopItem)) {
+      if (spgroundItem != spworkshopItem) {
         expandedOffset = spworkshopItem->GetLocation() - spgroundItem->GetLocation();
       }
     }
@@ -2601,7 +2601,7 @@ void Workshop::Update(const ContextData& arContext)
 
           typedef BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> SnapPtr;
           for (auto& snapRaw : Workshop_CurrentPlacementItemData.SnapPointsA) {
-            SnapPtr& snap = *reinterpret_cast<SnapPtr*>(&snapRaw);
+            SnapPtr& snap = *&snapRaw;
             NiPoint3 pt = itemTransform * snap.pPtr->vPosition;
             if (PointInFrustum(pt, Main_WorldRootCamera(), Workshop_fPointInFrustumRadius.Float())) {
               NiTransform magPointTransf;
@@ -2675,11 +2675,11 @@ void Workshop::Update(const ContextData& arContext)
               GetGroundInfo(tempGroundInfo, Workshop_CurrentPlacementItemData, spworkshopItem, itemTransfNew, spsnappedRef, false);
 
               if (tempGroundInfo.pSettledRef && itemTransfNew.m_Translate.z != tempGroundInfo.pSettledRef->GetLocation().z)
-                AddUniqueToArena(ignoreIntersectRefsA, static_cast<TESObjectREFR*>(tempGroundInfo.pSettledRef));
+                AddUniqueToArena(ignoreIntersectRefsA, tempGroundInfo.pSettledRef);
 
               for (TESObjectREFR* pitem : tempGroundInfo.SupportingRefsA) {
                 if (pitem && itemTransfNew.m_Translate.z != pitem->GetLocation().z)
-                  AddUniqueToArena(ignoreIntersectRefsA, static_cast<TESObjectREFR*>(pitem));
+                  AddUniqueToArena(ignoreIntersectRefsA, pitem);
               }
 
               BSSimpleList<ObjectRefHandle>* pChildren = spworkshopItem->GetExtraList()->GetAttachRefChildren();
@@ -2945,12 +2945,12 @@ void Workshop::Update(const ContextData& arContext)
           if (groundInfo.pSettledRef) {
             NiAVObjectView* pSettled3D = reinterpret_cast<NiAVObjectView*>(groundInfo.pSettledRef->Get3D());
             if (workshopItemLoc.z >= (pSettled3D->world * groundInfo.pSettledRef->GetBoundMax()).z)
-              AddUniqueToArena(ignoreIntersectRefsA, static_cast<TESObjectREFR*>(groundInfo.pSettledRef));
+              AddUniqueToArena(ignoreIntersectRefsA, groundInfo.pSettledRef);
           }
 
           for (TESObjectREFR* psupportingRef : groundInfo.SupportingRefsA) {
             if (psupportingRef)
-              AddUniqueToArena(ignoreIntersectRefsA, static_cast<TESObjectREFR*>(psupportingRef));
+              AddUniqueToArena(ignoreIntersectRefsA, psupportingRef);
           }
 
           BSSimpleList<ObjectRefHandle>* pChildren = spworkshopItem->GetExtraList()->GetAttachRefChildren();

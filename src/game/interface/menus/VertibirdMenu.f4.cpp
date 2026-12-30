@@ -95,7 +95,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
         if (index != uint32_t(-1)) {
-            new (&static_cast<T*>(data)[index]) T(item);
+            new (&data[index]) T(item);
         }
         return index;
     }
@@ -233,7 +233,7 @@ void VertibirdMenu_Call(__int64 self, __int64 params)
     unsigned int v1007;
     unsigned char mount, v1026, v1041, t13;
 
-    if (*(int*)((char*)params + 48) == 0) {
+    if (*(int*)(params + 48) == 0) {
         MountPtr spmount;
         v1005 = (__int64)pPlayer_2;
         v1006 = (__int64)&spmount;

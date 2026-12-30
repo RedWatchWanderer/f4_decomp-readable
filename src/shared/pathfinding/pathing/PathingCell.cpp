@@ -251,7 +251,7 @@ extern "C" void* PathingCell_GetParentSpace(PathingCell_GetParentSpace_Struct* s
     }
     void* result = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, id);
     if (result != nullptr) {
-        uint8_t type = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 0x1A);
+        uint8_t type = *(reinterpret_cast<uint8_t*>(result) + 0x1A);
         if (type != 0x3F && type != 0x4A) {
             result = nullptr;
         }

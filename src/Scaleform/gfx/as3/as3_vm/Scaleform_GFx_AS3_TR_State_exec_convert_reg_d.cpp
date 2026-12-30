@@ -92,7 +92,7 @@ namespace Scaleform
     SF_INLINE void ConstructArray(void* p, UPInt count)
     {
         UPInt i;
-        T* pdata = (T*)p;
+        T* pdata = p;
         for (i = 0; i < count; ++i, ++pdata)
             Construct<T>(pdata);
     }

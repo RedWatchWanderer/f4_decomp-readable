@@ -144,7 +144,7 @@ public:
 class BSHandleRefObject : public NiRefObject {
 public:
   void release() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff))
+    if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
       DeleteThis();
   }
 };
@@ -1982,7 +1982,7 @@ void CombatBehaviorTreeCreateContextNode1_Enter_CombatBehaviorContextBow(Source*
     CombatBehaviorStack_Allocate_CombatBehaviorContextBow_NiPointer(context, &local, &source->unk28);
 
     uint32_t newOffset = context->offset + 0x10;
-    CombatBehaviorStack_CheckBuffer((void*)context, newOffset);
+    CombatBehaviorStack_CheckBuffer(context, newOffset);
     uint32_t oldOffset = (&context->offset)[0];
     context->offset = newOffset;
 

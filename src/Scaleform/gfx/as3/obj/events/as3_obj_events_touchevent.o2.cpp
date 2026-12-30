@@ -4947,7 +4947,7 @@ private:
     void Release() {
         if (pObject) {
             if (reinterpret_cast<uintptr_t>(pObject) & 1)
-                pObject = reinterpret_cast<T*>(reinterpret_cast<char*>(pObject) - 1);
+                pObject = (reinterpret_cast<char*>(pObject) - 1);
             else
                 pObject->Release();
         }
@@ -10306,7 +10306,7 @@ struct ConstructorMov
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }
@@ -10335,7 +10335,7 @@ struct AllocatorDH : ConstructorMov<T>
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -10347,13 +10347,13 @@ struct AllocatorDH_POD
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
     static bool IsMovable() { return true; }
     static void Construct(void* p) {}
-    static void Construct(void* p, const T& source) { *(T*)p = source; }
+    static void Construct(void* p, const T& source) { *p = source; }
     static void ConstructArray(void*, UPInt) {}
     static void Destruct(T*) {}
     static void DestructArray(T*, UPInt) {}
@@ -12694,7 +12694,7 @@ Object* Scaleform_GFx_AS3_Instances_fl_events_AppLifecycleEvent_clone_AS3_Obj_Ev
 {
     Object4* tmp;
     apArg2->m0 = 0;
-    Object3* result = (Object3*)apArg1->vf22(&tmp);
+    Object3* result = apArg1->vf22(&tmp);
     Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(apArg2, result->m0);
     Object4* value = tmp;
     if (value != 0 && (((unsigned __int64)value) & 1) == 0 && (value->m20 & 0x3fffff) != 0)
@@ -12735,23 +12735,23 @@ __int64 Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_clone_SPtr(__int6
 {
     __int64 ptr;
     Scaleform_GFx_AS3_Instances_fl_events_Event_Clone(obj, (__int64)&ptr);
-    __int64 value2 = *(__int64*)((char*)obj + 0x60);
+    __int64 value2 = *(__int64*)(obj + 0x60);
     __int64 ptr2 = ptr;
-    *(__int64*)((char*)ptr2 + 0x60) = value2;
-    *(__int64*)((char*)ptr2 + 0x68) = *(__int64*)((char*)obj + 0x68);
-    *(__int64*)((char*)ptr2 + 0x70) = *(__int64*)((char*)obj + 0x70);
-    *(__int64*)((char*)ptr2 + 0x78) = *(__int64*)((char*)obj + 0x78);
-    *(__int64*)((char*)ptr2 + 0x80) = *(__int64*)((char*)obj + 0x80);
-    *(__int64*)((char*)ptr2 + 0x88) = *(__int64*)((char*)obj + 0x88);
-    *(__int64*)((char*)ptr2 + 0x90) = *(__int64*)((char*)obj + 0x90);
-    *(__int64*)((char*)ptr2 + 0x98) = *(__int64*)((char*)obj + 0x98);
+    *(__int64*)(ptr2 + 0x60) = value2;
+    *(__int64*)(ptr2 + 0x68) = *(__int64*)(obj + 0x68);
+    *(__int64*)(ptr2 + 0x70) = *(__int64*)(obj + 0x70);
+    *(__int64*)(ptr2 + 0x78) = *(__int64*)(obj + 0x78);
+    *(__int64*)(ptr2 + 0x80) = *(__int64*)(obj + 0x80);
+    *(__int64*)(ptr2 + 0x88) = *(__int64*)(obj + 0x88);
+    *(__int64*)(ptr2 + 0x90) = *(__int64*)(obj + 0x90);
+    *(__int64*)(ptr2 + 0x98) = *(__int64*)(obj + 0x98);
     __int64 result = Scaleform_GFx_AS3_SPtr_SetPtr_fl_events(value, ptr, ptr2);
     __int64 ptr3 = ptr;
     if (ptr3 != 0) {
         if (((unsigned char)ptr3 & 1) == 0) {
-            result = (unsigned int)*(int*)((char*)ptr3 + 0x20);
+            result = (unsigned int)*(int*)(ptr3 + 0x20);
             if (((unsigned int)result & 4194303) != 0) {
-                *(int*)((char*)ptr3 + 0x20) = (unsigned int)result - 1;
+                *(int*)(ptr3 + 0x20) = (unsigned int)result - 1;
                 result = Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ptr3);
             }
         }
@@ -15420,7 +15420,7 @@ public:
 
 void TouchEvent::pressureGet(double& result)
 {
-	double* pPressure = (double*)((char*)this + 0xa0);
+	double* pPressure = (double*)(this + 0xa0);
 	result = *pPressure;
 }
 }

@@ -252,7 +252,7 @@ public:
 
     bool Insert(unsigned int aiIndex, const T& arItem) throw()
     {
-        bool bInserted = InsertUninitialized(BSTArrayAllocatorFunctor<TAllocator>(static_cast<TAllocator*>(this)), TAllocator::QBuffer(), TAllocator::QAllocSize(), aiIndex, sizeof(T));
+        bool bInserted = InsertUninitialized(BSTArrayAllocatorFunctor<TAllocator>(this), TAllocator::QBuffer(), TAllocator::QAllocSize(), aiIndex, sizeof(T));
         if (bInserted)
         {
             struct Inserted { T* value; } item = { static_cast<T*>(TAllocator::QBuffer()) + aiIndex };
@@ -284,7 +284,7 @@ public:
     BSTSmallArrayHeapAllocatorCore(const BSTSmallArrayHeapAllocatorCore& arOther) throw() : uiAllocSize(0), uiUsingInternalBuffer(1) {}
 
     void Deallocate() throw();
-    void* QBuffer() throw() { return uiUsingInternalBuffer ? static_cast<void*>(Buffer.InternalA) : Buffer.pExternal; }
+    void* QBuffer() throw() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
     const void* QBuffer() const throw() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
 
     unsigned int uiAllocSize : 31;
@@ -601,7 +601,7 @@ public:
 
     bool Insert(unsigned int aiIndex, const T& arItem) throw()
     {
-        bool bInserted = InsertUninitialized(BSTArrayAllocatorFunctor<TAllocator>(static_cast<TAllocator*>(this)), TAllocator::QBuffer(), TAllocator::QAllocSize(), aiIndex, sizeof(T));
+        bool bInserted = InsertUninitialized(BSTArrayAllocatorFunctor<TAllocator>(this), TAllocator::QBuffer(), TAllocator::QAllocSize(), aiIndex, sizeof(T));
         if (bInserted)
         {
             struct Inserted { T* value; } item = { static_cast<T*>(TAllocator::QBuffer()) + aiIndex };
@@ -633,7 +633,7 @@ public:
     BSTSmallArrayHeapAllocatorCore(const BSTSmallArrayHeapAllocatorCore& arOther) throw() : uiAllocSize(0), uiUsingInternalBuffer(1) {}
 
     void Deallocate() throw();
-    void* QBuffer() throw() { return uiUsingInternalBuffer ? static_cast<void*>(Buffer.InternalA) : Buffer.pExternal; }
+    void* QBuffer() throw() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
     const void* QBuffer() const throw() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
 
     unsigned int uiAllocSize : 31;

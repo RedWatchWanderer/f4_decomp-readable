@@ -403,7 +403,7 @@ public:
 
 void hkbHandIkDriver::reset()
 {
-    *reinterpret_cast<unsigned char*>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x20) = 0;
+    *(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x20) = 0;
 }
 }   // namespace ns_hkbHandIkDriver_reset
 

@@ -3675,7 +3675,7 @@ bool Script::PickClosestActorFunction(
         locals.actorSmartPointer = nullptr;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&locals.href, &locals.actorSmartPointer);
 
-        Actor* actor = static_cast<Actor*>(locals.actorSmartPointer);
+        Actor* actor = locals.actorSmartPointer;
         if (actor)
         {
             float distance = TESObjectREFR_GetDistanceSqFromReference(
@@ -3705,7 +3705,7 @@ bool Script::PickClosestActorFunction(
                 }
             }
 
-            static_cast<BSHandleRefObject*>(actor)->DecRefCount();
+            actor->DecRefCount();
         }
     }
 
@@ -3761,7 +3761,7 @@ bool Script::PickClosestActorFunction(
 
         locals.selectedSmartPointer = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&locals.aHandle, &locals.selectedSmartPointer);
-        TESObjectREFR* selectedReference = static_cast<TESObjectREFR*>(locals.selectedSmartPointer);
+        TESObjectREFR* selectedReference = locals.selectedSmartPointer;
 
         unsigned int formId;
         char const* editorId;
@@ -3793,7 +3793,7 @@ bool Script::PickClosestActorFunction(
         Script_PutNumericIDInFloat(reinterpret_cast<float*>(&locals.irefID), &afReturnValue);
 
         if (selectedReference)
-            static_cast<BSHandleRefObject*>(selectedReference)->DecRefCount();
+            selectedReference->DecRefCount();
     }
 
     if (locals.sortedActorArray.data)
@@ -7926,7 +7926,7 @@ void PlayerCamera_Force3rdPerson(PlayerCamera* camera);  // shows the first pers
 // Whether a scene object is culled (bit 0 of its flags at +0x108).
 inline bool IsCulled(const NiAVObjectVirtuals45* object)
 {
-    return (*reinterpret_cast<const uint8_t*>(reinterpret_cast<const char*>(object) + 0x108) & 1) != 0;
+    return (*(reinterpret_cast<const char*>(object) + 0x108) & 1) != 0;
 }
 
 // The player as its virtuals class.
@@ -11039,7 +11039,7 @@ bool Cmd_SetRace_Execute(const SCRIPT_PARAMETER* parameters, const char* compile
             }
             TESRace* race = form ? AsRace(form) : NULL;
             if (currentRace != race) {
-                Actor_SwitchRace(actor, race, reinterpret_cast<TESObjectREFR*>(actor) == TESObjectREFR_pPlayerRefr, true);
+                Actor_SwitchRace(actor, race, actor == TESObjectREFR_pPlayerRefr, true);
                 Actor_Reset3D(actor, NULL, false, true, 0);
                 return true;
             }
@@ -12226,7 +12226,7 @@ struct TreeManager
     TreeTuningRange& TuningRange()
     {
         return *reinterpret_cast<TreeTuningRange*>(
-            reinterpret_cast<unsigned char*>(this) + 0x70);
+            this + 0x70);
     }
 };
 
@@ -17090,8 +17090,8 @@ bool Cmd_SendDialogueEvent_Execute(const SCRIPT_PARAMETER* parameters, const cha
                                     : "NONE";
             ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             console->ConsoleLog_PrintLine("DialogueEvent in '%s' for '%s' and '%s'", where,
-                                   reinterpret_cast<TESFormVirtuals58*>(refObject)->GetFormEditorID(),
-                                   reinterpret_cast<TESFormVirtuals58*>(target)->GetFormEditorID());
+                                   refObject->GetFormEditorID(),
+                                   target->GetFormEditorID());
         }
     }
     return true;

@@ -242,7 +242,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_applicationDomainGet_SPtr
                 slot->object = (RefCounted*)((uintptr_t)previous - 1);
             } else if ((previous->flags & 0x3fffff) != 0) {
                 --previous->flags;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)previous);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(previous);
             }
         }
         slot->object = replacement;
@@ -3064,7 +3064,7 @@ void MovieClip::currentLabelGet(ASString& result)
     }
     else
     {
-        ASStringNode* pempty = (ASStringNode*)((uint8_t*)result.pNode->pBase + 0x68);
+        ASStringNode* pempty = (ASStringNode*)(result.pNode->pBase + 0x68);
         pempty->refCount++;
 
         ASStringNode* pold = result.pNode;

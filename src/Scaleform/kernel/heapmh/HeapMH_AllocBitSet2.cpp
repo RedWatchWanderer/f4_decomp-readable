@@ -1040,7 +1040,7 @@ void* AllocBitSet2MH::ReallocInPlace(PageMH* page, void* oldPtr, UPInt newSize,
     UPInt  newBytes = newSize;
     UByte* base     = headers->AlignedStart;
     UByte* end      = headers->AlignedEnd;
-    if ((UByte*)oldPtr < headers->Bound)
+    if (oldPtr < headers->Bound)
     {
         end = headers->Bound - sizeof(MagicHeader);
         if ((UByte*)headers->BitSet < headers->Bound)

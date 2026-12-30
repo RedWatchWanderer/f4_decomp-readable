@@ -35,7 +35,7 @@ public:
 };
 
 static inline Actor* GetAsActor(TESObjectREFR* ref) {
-    return At<uint8_t>(ref, 0x1a) == 0x41 ? (Actor*)ref : 0;
+    return At<uint8_t>(ref, 0x1a) == 0x41 ? ref : 0;
 }
 static inline bool Bit(uint32_t value, int bit) { return (bool)((value >> bit) & 1); }
 
@@ -57,7 +57,7 @@ public:
         char buffer[N];
     };
     BSTSmallArrayHeapAllocator() : capacity(0), local(1) {}
-    void* GetData() { return local ? (void*)buffer : heap; }
+    void* GetData() { return local ? buffer : heap; }
 };
 
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -287,13 +287,13 @@ public:
         uint32_t age = bits & 0x3e00000;
         HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[idx];
         RefHandleObject* hobj = entry.pObj;
-        T* ptr = hobj ? (T*)((uint8_t*)hobj - 0x20) : 0;
+        T* ptr = hobj ? (T*)(hobj - 0x20) : 0;
         arOut = ptr;
         if (!(entry.uiFlags & 0x4000000) || (entry.uiFlags & 0x3e00000) != age ||
             ((uint32_t)At<RefHandleObject>(arOut, 0x20).uiRefCount >> 11) != idx) {
             arOut = 0;
         }
-        return (T*)arOut != 0;
+        return arOut != 0;
     }
 };
 
@@ -398,7 +398,7 @@ static inline NiPointer<TESObjectREFR> ResolveHandle(const ObjectRefHandle& h) {
 }
 
 static inline bool IsPlayerTarget(Actor* target) {
-    uint32_t id = At<uint32_t>((PlayerCharacter*)pPlayer, 0xd78);
+    uint32_t id = At<uint32_t>(pPlayer, 0xd78);
     return target->Actor_GetActorHandle().iBits == id;
 }
 
@@ -408,7 +408,7 @@ static inline bool UsesFurniture(void* p) {
 }
 
 static inline PlayerCharacter* GetPlayerSingleton() {
-    return (PlayerCharacter*)pPlayer;
+    return pPlayer;
 }
 
 static inline float ActorGetTimer(Actor* a) {
@@ -446,7 +446,7 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
         AIProcess_SetDefaultHeadTrackTarget(At<void*>(activator, 0x300), activator, target);
         AIProcess_SetPlayerActivated(process, true);
     }
-    if (target == pPlayer && (At<uint8_t>((PlayerCharacter*)pPlayer, 0xdfc) & 8)) {
+    if (target == pPlayer && (At<uint8_t>(pPlayer, 0xdfc) & 8)) {
         if (Bit(At<uint32_t>(target, 0x2d0), 30) && Actor_IsAlarmed(target)) {
             AIProcess_SetLastTimeProcessed(process, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar) - real_3f800000, true);
         }
@@ -629,10 +629,10 @@ bool TESNPC::Activate(TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef
                 Actor_ForceDetect(target, pPlayer, 0, real_bf800000);
                 Actor_StartGreetingPlayer(target, fromPlayer, true);
             } else {
-                At<uint8_t>((PlayerCharacter*)pPlayer, 0xe00) |= 0x40;
-                At<uint32_t>((PlayerCharacter*)pPlayer, 0xd78) = target->Actor_GetActorHandle().iBits;
+                At<uint8_t>(pPlayer, 0xe00) |= 0x40;
+                At<uint32_t>(pPlayer, 0xd78) = target->Actor_GetActorHandle().iBits;
             }
-            AIProcess_SetGreetingTimer(At<void*>((PlayerCharacter*)pPlayer, 0x300), fPlayerGreetingSameActorTimer_uValue_str);
+            AIProcess_SetGreetingTimer(At<void*>(pPlayer, 0x300), fPlayerGreetingSameActorTimer_uValue_str);
             At<uint8_t>(BSTSingletonSDMBase_pinstanceS_MenuTopicManager, 0x56) = 1;
         }
     }

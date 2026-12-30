@@ -8473,7 +8473,7 @@ void CombatPathingSolution::Clear()
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, path, false);
-            *reinterpret_cast<int*>(&self->fPosition) = zero;
+            *&self->fPosition = zero;
         }
     }
     *reinterpret_cast<int*>(&self->fPosition) = zero;

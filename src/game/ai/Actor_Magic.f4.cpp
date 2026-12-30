@@ -2336,7 +2336,7 @@ void DrinkPotionSuccessCallback(MagicItem& arSpell, TESObjectREFR* apTarget, uns
     if (pTarget)
     {
         PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(pTarget == TESObjectREFR_pPlayerRefr, false);
-        TESObjectREFR::RemoveItemData data(static_cast<TESBoundObject*>(pSpell), 1, IRR_NONE, aPayload, 0, 0, 0);
+        TESObjectREFR::RemoveItemData data(pSpell, 1, IRR_NONE, aPayload, 0, 0, 0);
         pTarget->RemoveItem(data);
     }
     if (pTarget && pSpell->TESForm_IsCreated())

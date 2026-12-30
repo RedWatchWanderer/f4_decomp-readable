@@ -73,7 +73,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 template <class T>
 HK_FORCE_INLINE T* hkAllocateStack(int n)
 {
-    return static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
+    return (hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
 }
 template <class T>
 HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
@@ -144,7 +144,7 @@ public:
   Node *appendChild(Node *parent, const T &v) {
     void *memory =
         hkMemoryRouter::getInstance().heap().blockAlloc(sizeof(Node));
-    Node *child = new (reinterpret_cast<hkPlacementNewArg *>(memory)) Node(v);
+    Node *child = new (memory) Node(v);
     child->parent = parent;
     if (parent) {
       if (parent->firstChild) {

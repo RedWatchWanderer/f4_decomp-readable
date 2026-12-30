@@ -62,7 +62,7 @@ adjust_recurse(uschar *group, int adjust, BOOL utf8, compile_data *cd,
 {
 uschar *ptr = group;
 
-while ((ptr = (uschar *)find_recurse(ptr, utf8)) != NULL)
+while ((ptr = find_recurse(ptr, utf8)) != NULL)
   {
   int offset;
   uschar *hc;

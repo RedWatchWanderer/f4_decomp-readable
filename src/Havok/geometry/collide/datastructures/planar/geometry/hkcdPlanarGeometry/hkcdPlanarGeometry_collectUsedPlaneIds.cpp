@@ -73,7 +73,7 @@ namespace hkcdPlanarGeometryPrimitives
 				__forceinline void setAllocated()
 				{
 					m_prevBlockAddr &= ~FREE_BLOCK_FLAG;
-					reinterpret_cast<int*>(this)[m_size - 1] &= ~FREE_BLOCK_FLAG;
+					this[m_size - 1] &= ~FREE_BLOCK_FLAG;
 				}
 
 				__forceinline int isFree() const		{ return (m_prevBlockAddr & FREE_BLOCK_FLAG); }
@@ -82,8 +82,8 @@ namespace hkcdPlanarGeometryPrimitives
 				__forceinline void setSize(int size)
 				{
 					m_size = size;
-					reinterpret_cast<int*>(this)[size - 2] = size;
-					reinterpret_cast<int*>(this)[size - 1] |= END_BLOCK_FLAG;
+					this[size - 2] = size;
+					this[size - 1] |= END_BLOCK_FLAG;
 				}
 
 				__forceinline hkUint32 getSize() const	{ return m_size; }

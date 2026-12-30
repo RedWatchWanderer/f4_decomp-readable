@@ -508,12 +508,12 @@ void ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator(StartSceneActionArray
 {
     unsigned int iSize = arArray->size;
 
-    STARTSCENEACTIONDATA** pBuffer = (iSize == 0) ? (STARTSCENEACTIONDATA**)nullptr : arArray->Items();
+    STARTSCENEACTIONDATA** pBuffer = (iSize == 0) ? nullptr : arArray->Items();
 
     STARTSCENEACTIONDATA** pEnd;
     if (iSize == 0)
     {
-        pEnd = (STARTSCENEACTIONDATA**)nullptr;
+        pEnd = nullptr;
     }
     else
     {

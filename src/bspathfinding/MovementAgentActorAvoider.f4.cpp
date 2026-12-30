@@ -456,7 +456,7 @@ namespace ns_MovementAgentActorAvoider_GetSphereObstacles {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
-    T& operator[](uint32_t i) { return ((T*)this->QBuffer())[i]; }
+    T& operator[](uint32_t i) { return (this->QBuffer())[i]; }
     const T& operator[](uint32_t i) const { return ((const T*)this->QBuffer())[i]; }
     uint32_t GetSize() const { return this->size; }
 };

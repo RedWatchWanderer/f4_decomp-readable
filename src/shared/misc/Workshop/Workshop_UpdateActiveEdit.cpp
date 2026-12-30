@@ -2265,7 +2265,7 @@ void UpdateActiveEdit(const ContextData& arContext, bool aMultiSelect)
           (pBhkWorld = workshopGetParentCell(spref)->GetbhkWorld(), pBhkWorld != (bhkWorld *)0x0)) &&
          (pWorld = (pBhkWorld->spWorldNP).m_pntr, pWorld != (hknpBSWorld *)0x0)) {
         bhkAutoWorldMark writeMark(pWorld, bhkAutoWorldMark::Write);
-        hknpWorld_activateBodiesInAabb_hkAabb((hknpWorld*)((hknpWorld *)pWorld), &Workshop_EditItemAABB);
+        hknpWorld_activateBodiesInAabb_hkAabb((hknpWorld*)(pWorld), &Workshop_EditItemAABB);
       }
       Workshop_EditItemAABB.setEmpty();
       Workshop_EditItemAABBSet = false;

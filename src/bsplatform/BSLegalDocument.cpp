@@ -425,7 +425,7 @@ void* BSPlatform_BSLegalDocument_operator_assign(Object2* rhs, Object* apArg1)
             void* value20 = sub->m0;
             sub->m0 = 0;
             Object4* sub2 = (Object4*)&rhs->m38;
-            if ((void*)value20 != (void*)sub2->m0)
+            if (value20 != sub2->m0)
             {
                 operator_delete_array(sub2->m0, sub, value);
                 sub2->m0 = value20;

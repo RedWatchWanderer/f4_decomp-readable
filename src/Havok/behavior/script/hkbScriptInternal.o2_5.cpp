@@ -110,7 +110,7 @@ void hkbInternal_hks_Debugger_UnRegister(Owner* owner, Target* target)
             void* slot = *(void**)((uint8_t*)inner + 0x10);
             *(uint64_t*)((uint8_t*)slot + 0x498) = 0;
             hkbInternal_hks_DebugInstance_dtor(node);
-            hkbInternal_hks_Debugger_Allocate((void*)owner, (void*)node, (void*)0x508, 0);
+            hkbInternal_hks_Debugger_Allocate(owner, node, (void*)0x508, 0);
             return;
         }
         link = &node->next;
@@ -3831,23 +3831,23 @@ int hkbInternal_hks_BytecodeReader_Reader_readString(__int64 obj, __int64 obj2)
             return result;
         }
     }
-    value5 = *(__int64*)((char*)obj + 0x48);
+    value5 = *(__int64*)(obj + 0x48);
     if ((unsigned __int64)value2 > (unsigned __int64)value5) {
-        value6 = *(__int64*)((char*)obj + 0x40);
+        value6 = *(__int64*)(obj + 0x40);
         if (value6 != 0) {
-            hkbInternal_hks_MemoryManager_release(*(__int64*)((char*)*(__int64*)((char*)obj + 8) + 0x10), value6, value5, 12);
+            hkbInternal_hks_MemoryManager_release(*(__int64*)((char*)*(__int64*)(obj + 8) + 0x10), value6, value5, 12);
         }
-        value7 = *(__int64*)((char*)obj + 8);
+        value7 = *(__int64*)(obj + 8);
         value8 = value2 + 16;
-        *(__int64*)((char*)obj + 0x48) = value8;
-        *(__int64*)((char*)obj + 0x40) = hkbInternal_hks_getMemoryNoHeader(value7, value8, 12);
+        *(__int64*)(obj + 0x48) = value8;
+        *(__int64*)(obj + 0x40) = hkbInternal_hks_getMemoryNoHeader(value7, value8, 12);
     }
     if (value4 != 0) {
-        if ((unsigned int)hkbInternal_hks_BytecodeReader_Reader_readBytes_1(obj, *(__int64*)((char*)obj + 0x40), value2) != 0) {
-            ptr = *(__int64*)((char*)obj + 8);
-            value9 = *(__int64*)((char*)obj + 0x40);
+        if ((unsigned int)hkbInternal_hks_BytecodeReader_Reader_readBytes_1(obj, *(__int64*)(obj + 0x40), value2) != 0) {
+            ptr = *(__int64*)(obj + 8);
+            value9 = *(__int64*)(obj + 0x40);
             value10 = value2 + -1;
-            value11 = *(__int64*)((char*)ptr + 0x10);
+            value11 = *(__int64*)(ptr + 0x10);
             value4 = 1;
             *(__int64*)obj2 = hkbInternal_hks_StringTable_internPinned(value11 + 424, ptr, value9, value10);
             goto done;
@@ -4201,7 +4201,7 @@ void hkbInternal_hks_getTableMemory(__int64 obj, __int64 value, __int64 value2, 
     __int64 value13;
     __int64 value14;
     __int64 value15;
-    value4 = *(__int64*)((char*)obj + 0x10);
+    value4 = *(__int64*)(obj + 0x10);
     value5 = value + value2 + value3;
     value6 = value4 + 88;
     value7 = value5;
@@ -4215,12 +4215,12 @@ void hkbInternal_hks_getTableMemory(__int64 obj, __int64 value, __int64 value2, 
     value10 = (unsigned int)(unsigned char)(allocate != 0) & 1;
     if (value2 != 0) {
         allocateNoHeader = hkbInternal_hks_MemoryManager_allocateNoHeader(value4, value2, 1);
-        *(__int64*)((char*)obj2 + 8) = allocateNoHeader;
+        *(__int64*)(obj2 + 8) = allocateNoHeader;
         value10 &= (unsigned char)(allocateNoHeader != 0);
     }
     if (value3 != 0) {
         allocateNoHeader2 = hkbInternal_hks_MemoryManager_allocateNoHeader(value4, value3, 2);
-        *(__int64*)((char*)obj2 + 0x10) = allocateNoHeader2;
+        *(__int64*)(obj2 + 0x10) = allocateNoHeader2;
         value10 &= (unsigned char)(allocateNoHeader2 != 0);
     }
     if (value10 == 0) {
@@ -4233,17 +4233,17 @@ void hkbInternal_hks_getTableMemory(__int64 obj, __int64 value, __int64 value2, 
         } else {
             value8 = 0;
         }
-        value14 = *(__int64*)((char*)obj2 + 8);
+        value14 = *(__int64*)(obj2 + 8);
         if (value14 != 0) {
-            hkbInternal_hks_MemoryManager_release(*(__int64*)((char*)obj + 0x10), value14, value2, 1);
-            *(__int64*)((char*)obj2 + 8) = value8;
+            hkbInternal_hks_MemoryManager_release(*(__int64*)(obj + 0x10), value14, value2, 1);
+            *(__int64*)(obj2 + 8) = value8;
         }
-        value15 = *(__int64*)((char*)obj2 + 0x10);
+        value15 = *(__int64*)(obj2 + 0x10);
         if (value15 != 0) {
-            hkbInternal_hks_MemoryManager_release(*(__int64*)((char*)obj + 0x10), value15, value3, 2);
-            *(__int64*)((char*)obj2 + 0x10) = value8;
+            hkbInternal_hks_MemoryManager_release(*(__int64*)(obj + 0x10), value15, value3, 2);
+            *(__int64*)(obj2 + 0x10) = value8;
         }
-        hkbInternal_hks_GarbageCollector_stepNonIncremental(*(__int64*)((char*)obj + 0x10) + 88, obj, 2);
+        hkbInternal_hks_GarbageCollector_stepNonIncremental(*(__int64*)(obj + 0x10) + 88, obj, 2);
         ++index;
         if ((int)index < 3) goto again2;
         hkbInternal_hks_OutOfMemoryError(obj, value7);
@@ -8617,7 +8617,7 @@ void hkbInternal_hks_Parser_checkExectedClosing(void*, int, int, int);
 
 void hkbInternal_hks_Parser_parsePrefixExpression(Object* apArg1)
 {
-    Object2* result = (Object2*)hkbInternal_hks_CompilerLexer_getCurrentToken(apArg1->m18);
+    Object2* result = hkbInternal_hks_CompilerLexer_getCurrentToken(apArg1->m18);
     if (result->m0 != 0x28)
     {
         if (result->m0 != 0x400022)
@@ -9931,7 +9931,7 @@ void hkbInternal_hks_Parser_parseRecordField(Context* context)
         hkbInternal_hks_Parser_parseIndex(context);
     }
 
-    hkbInternal_hks_Parser_checkExpectedToken((void*)context, 0x3d);
+    hkbInternal_hks_Parser_checkExpectedToken(context, 0x3d);
     context->interface->unk308();
     hkbInternal_hks_Parser_parseExpression(context);
     context->interface->unk300();
@@ -10932,34 +10932,34 @@ void hkbInternal_hks_CodeGenerator_markMethods(__int64 obj, __int64 value)
     __int64 ptr2;
     __int64 ptr3;
     __int64 cursor2;
-    value2 = *(__int64*)((char*)obj + 0x7df0);
+    value2 = *(__int64*)(obj + 0x7df0);
     if (value2 != 0) {
-        ((Callback)value)(*(__int64*)((char*)obj + 0x10), value2);
+        ((Callback)value)(*(__int64*)(obj + 0x10), value2);
         return;
     }
-    if (*(__int64*)((char*)obj + 0x7dd0) != 0) {
-        ptr = *(__int64*)((char*)obj + 0x7dc0);
-        cursor = *(__int64*)((char*)ptr + 0x7840);
+    if (*(__int64*)(obj + 0x7dd0) != 0) {
+        ptr = *(__int64*)(obj + 0x7dc0);
+        cursor = *(__int64*)(ptr + 0x7840);
         if (cursor != 0) {
             again:
-            value3 = *(__int64*)((char*)cursor + 8);
+            value3 = *(__int64*)(cursor + 8);
             if (value3 != 0) {
-                ((Callback)value)(*(__int64*)((char*)obj + 0x10), value3);
+                ((Callback)value)(*(__int64*)(obj + 0x10), value3);
             }
-            ptr2 = *(__int64*)((char*)cursor + 8);
+            ptr2 = *(__int64*)(cursor + 8);
             if (ptr2 != 0) {
-                if (*(__int64*)((char*)ptr2 + 0x40) != 0) goto done2;
+                if (*(__int64*)(ptr2 + 0x40) != 0) goto done2;
             }
-            if (*(__int64*)((char*)cursor + 0xcc0) != 0) {
-                ptr3 = *(__int64*)((char*)cursor + 0xcb0);
-                cursor2 = *(__int64*)((char*)ptr3 + 0x40);
+            if (*(__int64*)(cursor + 0xcc0) != 0) {
+                ptr3 = *(__int64*)(cursor + 0xcb0);
+                cursor2 = *(__int64*)(ptr3 + 0x40);
                 if (cursor2 != 0) {
                     again2:
                     ((Callback)value)(*(__int64*)((char*)obj + 0x10), *(__int64*)cursor2);
-                    if (cursor2 == *(__int64*)((char*)ptr3 + 0x40) + 56) {
-                        ptr3 = *(__int64*)((char*)ptr3 + 0x48);
+                    if (cursor2 == *(__int64*)(ptr3 + 0x40) + 56) {
+                        ptr3 = *(__int64*)(ptr3 + 0x48);
                         if (ptr3 != 0) {
-                            cursor2 = *(__int64*)((char*)ptr3 + 0x40);
+                            cursor2 = *(__int64*)(ptr3 + 0x40);
                             goto done;
                         }
                         cursor2 = 0;
@@ -10968,16 +10968,16 @@ void hkbInternal_hks_CodeGenerator_markMethods(__int64 obj, __int64 value)
                     }
                     cursor2 += 8;
                     done:
-                    if (cursor2 != *(__int64*)((char*)cursor + 0xcc8)) {
+                    if (cursor2 != *(__int64*)(cursor + 0xcc8)) {
                         if (cursor2 != 0) goto again2;
                     }
                 }
             }
             done2:
-            if (cursor == *(__int64*)((char*)ptr + 0x7840) + 23088) {
-                ptr = *(__int64*)((char*)ptr + 0x7848);
+            if (cursor == *(__int64*)(ptr + 0x7840) + 23088) {
+                ptr = *(__int64*)(ptr + 0x7848);
                 if (ptr != 0) {
-                    cursor = *(__int64*)((char*)ptr + 0x7840);
+                    cursor = *(__int64*)(ptr + 0x7840);
                     goto done3;
                 }
                 cursor = 0;
@@ -10986,7 +10986,7 @@ void hkbInternal_hks_CodeGenerator_markMethods(__int64 obj, __int64 value)
             }
             cursor += 7696;
             done3:
-            if (cursor != *(__int64*)((char*)obj + 0x7dd8)) {
+            if (cursor != *(__int64*)(obj + 0x7dd8)) {
                 if (cursor != 0) goto again;
             }
         }
@@ -11043,9 +11043,9 @@ void hkbInternal_hks_CodeGenerator_onParseStart(Object* apArg1)
     {
         hkbInternal_hks_CodeGenerator_FunctionGenerationState_ctor(result2, apArg1->m10, apArg1, result);
     }
-    Object4* result4 = (Object4*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object4* result4 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     result4->mf58 = 2;
-    Object4* result5 = (Object4*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object4* result5 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_CodeGenerator_FunctionGenerationState_pushConstantsHash(result5);
     if (apArg1->m3c != 0)
     {
@@ -11349,13 +11349,13 @@ void hkbInternal_hks_HksDynamicVector_decrement_LoopState(void*);
 
 void hkbInternal_hks_CodeGenerator_onIfEnd(void* apArg1)
 {
-    Object* result = (Object*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     Object2* value2 = result->m1798;
-    Object* result2 = (Object*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object* result2 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_CodeGenerator_concatJumpLists(apArg1, &result2->m1798->m4, value2->m8);
-    Object* result4 = (Object*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object* result4 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_CodeGenerator_patchJumpsToHere(apArg1, result4->m1798->m4);
-    Object* result6 = (Object*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object* result6 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_HksDynamicVector_decrement_LoopState(&result6->m1708);
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_onIfEnd
@@ -13263,17 +13263,17 @@ void hkbInternal_hks_HksDynamicVector_reset(void*);
 
 void hkbInternal_hks_CodeGenerator_onLocalDefEnd(Object* apArg1)
 {
-    Object2* result = (Object2*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object2* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_CodeGenerator_fixExpressionForAssignment(apArg1, result->m17b0, apArg1->m7dec);
-    Object2* result3 = (Object2*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object2* result3 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_CodeGenerator_updateBlockVars(apArg1, result3->m17b0);
     void* result5 = hkbInternal_hks_CodeGenerator_getExpStack(apArg1);
     hkbInternal_hks_HksDynamicVector_decrement_ExpDescription(result5);
-    Object2* result7 = (Object2*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object2* result7 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     hkbInternal_hks_HksDynamicVector_reset(&result7->m1d68);
     if (apArg1->m7dec != 0)
     {
-        Object2* result9 = (Object2*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+        Object2* result9 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
         void* value10 = result9->m1d50;
         hkbInternal_hks_HksDynamicVector_decrement_ExpListEntry(&result9->m17c0);
         hkbInternal_hks_CodeGenerator_FunctionGenerationState_ExpListEntry_dtor(value10);

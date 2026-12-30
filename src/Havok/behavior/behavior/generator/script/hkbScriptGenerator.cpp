@@ -225,7 +225,7 @@ void hkbScriptGenerator_updateSync(Object3* apArg1, Object* apArg2)
     if (apArg1->m78 == 0)
     {
         void* value3 = result->m78;
-        Object5* result2 = (Object5*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object5* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* result3 = result2->m58->vf1(0xa8);
         void* value7 = result3;
         if (result3 != 0)

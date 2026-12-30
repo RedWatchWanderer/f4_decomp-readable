@@ -523,7 +523,7 @@ void BGSStoryTeller_Revert(StoryTeller* storyTeller, void* buffer)
     ClearArray(&storyTeller->array7);
     ClearArray(&storyTeller->array8);
 
-    BGSStoryManager_Revert((*reinterpret_cast<void**>(&BSTSingletonSDMBase_pinstanceS_BGSStoryManager)));
+    BGSStoryManager_Revert((*&BSTSingletonSDMBase_pinstanceS_BGSStoryManager));
     scope.Leave();
 }
 }   // namespace ns_BGSStoryTeller_Revert
@@ -1299,19 +1299,19 @@ int Lambda::BGSStoryTeller_lambda_c8d321f0_operator_call(FormId* formId, ItemLis
             ItemData* source = itemList->items;
             uint8_t* values = source->values;
             SaveBuffer* buffer = this->holder->buffer;
-            uint32_t first = *(uint32_t*)((uint8_t*)values + offset);
+            uint32_t first = *(uint32_t*)(values + offset);
             uint32_t newPosition = buffer->position + 4;
             if (newPosition > buffer->capacity)
                 BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
-            *(uint32_t*)((uint8_t*)buffer->data + buffer->position) = first;
+            *(uint32_t*)(buffer->data + buffer->position) = first;
             buffer->position = newPosition;
             secondBuffer = this->holder->buffer;
-            uint32_t second = *(uint32_t*)((uint8_t*)values + offset + 4);
+            uint32_t second = *(uint32_t*)(values + offset + 4);
             uint32_t newPosition2 = secondBuffer->position + 4;
             if (newPosition2 > secondBuffer->capacity)
                 BGSSaveGameBuffer_ExpandBuffer(secondBuffer, newPosition2);
             offset += 8;
-            *(uint32_t*)((uint8_t*)secondBuffer->data + secondBuffer->position) = second;
+            *(uint32_t*)(secondBuffer->data + secondBuffer->position) = second;
             secondBuffer->position = newPosition2;
             --remaining;
         } while (remaining != 0);
@@ -1711,7 +1711,7 @@ void BSTArray_ConditionalRemove_lambda_a33c8ffa(QuestArray* apArray, const void*
 
     erase:
         {
-            unsigned int index = (unsigned int)(pCursor - (TESQuest**)apArray->allocator.data);
+            unsigned int index = (unsigned int)(pCursor - apArray->allocator.data);
             bool bSetCursor;
             if (abRemoveFast)
             {

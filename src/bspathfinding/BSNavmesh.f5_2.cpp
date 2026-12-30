@@ -81,7 +81,7 @@ public:
     ~BSTArray() { Clear(true); }
 
     T& operator[](unsigned int aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }
-    const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
+    const T& operator[](unsigned int aiIndex) const { return this->QBuffer()[aiIndex]; }
 
     unsigned int AddUninitialized()
     {
@@ -105,7 +105,7 @@ public:
 
     void Clear(bool abFreeMemory)
     {
-        T* pItem = static_cast<T*>(this->QBuffer());
+        T* pItem = this->QBuffer();
         if (pItem)
         {
             const unsigned int uiCount = size;

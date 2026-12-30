@@ -360,7 +360,7 @@ bool Reader::Read(MethodTable& obj)
     obj.Info.Reserve(count);
     for (int i = 0; result && (i < count); ++i)
     {
-        obj.Info.PushBack(new((Scaleform::MemAddressPtr)((void*)this)) MethodInfo());
+        obj.Info.PushBack(new((Scaleform::MemAddressPtr)(this)) MethodInfo());
         result = result && Read(*obj.Info.Back());
         if (!result)
         {

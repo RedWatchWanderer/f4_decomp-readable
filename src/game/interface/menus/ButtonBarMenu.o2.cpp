@@ -358,11 +358,11 @@ void BSFixedStringCS_dtor(void* apThis);
 
 void BSTValueEventSink_BSTEventValueData_dtor_SaveLoadMessageStringEvent(char* apThis)
 {
-	if (*reinterpret_cast<bool*>(apThis + 0x10))
+	if (*(apThis + 0x10))
 	{
 		reinterpret_cast<BSFixedString*>(apThis + 8)->~BSFixedString();
 		BSFixedStringCS_dtor(apThis);
-		*reinterpret_cast<bool*>(apThis + 0x10) = false;
+		*(apThis + 0x10) = false;
 	}
 }
 }   // namespace ns_BSTValueEventSink_BSTEventValueData_dtor_SaveLoadMessageStringEvent
@@ -456,9 +456,9 @@ void BSFixedString_operator_assign(char*, char*);
 char* BSTOptional_SaveLoadMessageStringData_operator_assign(char* self, char* arRHS)
 {
     if (arRHS != self) {
-        uint8_t value1 = *reinterpret_cast<uint8_t*>((arRHS + 0x10));
+        uint8_t value1 = *((arRHS + 0x10));
         if (value1 != 0) {
-            uint8_t value5 = *reinterpret_cast<uint8_t*>((self + 0x10));
+            uint8_t value5 = *((self + 0x10));
             if (value5 != 0) {
                 BSFixedStringCS_operator_assign();
                 BSFixedString_operator_assign((self + 0x8), (arRHS + 0x8));
@@ -466,14 +466,14 @@ char* BSTOptional_SaveLoadMessageStringData_operator_assign(char* self, char* ar
             }
             BSFixedStringCS_ctor_2();
             BSFixedString_ctor_2((self + 0x8), (arRHS + 0x8));
-            *reinterpret_cast<uint8_t*>((self + 0x10)) = 1;
+            *((self + 0x10)) = 1;
             return self;
         }
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((self + 0x10));
+        uint8_t value2 = *((self + 0x10));
         if (value2 != 0) {
             BSFixedString_dtor((self + 0x8));
             BSFixedStringCS_dtor(self);
-            *reinterpret_cast<uint8_t*>((self + 0x10)) = 0;
+            *((self + 0x10)) = 0;
         }
         return self;
     }

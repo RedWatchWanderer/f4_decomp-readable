@@ -396,8 +396,8 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 void* hknpMultithreadedSimulation_collideStage3(Object4* apArg1, Object3* apArg2, void* apArg3)
 {
-    Object* result = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    Object* result = TlsGetValue(hkMonitorStream_m_instance);
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = "LtPostCollide";
@@ -436,7 +436,7 @@ void* hknpMultithreadedSimulation_collideStage3(Object4* apArg1, Object3* apArg2
     apArg1->m138 = 0;
     apArg1->m144 = 0x80000000;
     apArg1->m8 = 3;
-    if ((void*)result->m8 < (void*)result->m18)
+    if (result->m8 < result->m18)
     {
         Object2* value18 = result->m8;
         result->m8->m0 = "lt";
@@ -512,15 +512,15 @@ static inline void HkRemoveReference(void* p)
 
 void hknpMultithreadedSimulation_solveStage1(Object4* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
-    Object* result = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    Object* result = TlsGetValue(hkMonitorStream_m_instance);
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = "TtPreSolve";
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    Object* result2 = (Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result3 = result2->m58->vf1(0xc0);
     void* value7;
     if (result3 != 0)
@@ -532,13 +532,13 @@ void hknpMultithreadedSimulation_solveStage1(Object4* apArg1, void* apArg2, void
     {
         value7 = 0;
     }
-    if (apArg1->m190 != 0 && (void*)apArg1->m190 != (void*)value7)
+    if (apArg1->m190 != 0 && apArg1->m190 != value7)
     {
         HkRemoveReference(apArg1->m190);
     }
     apArg1->m190 = value7;
     apArg1->m8 = 4;
-    if ((void*)result->m8 < (void*)result->m18)
+    if (result->m8 < result->m18)
     {
         Object2* value8 = result->m8;
         result->m8->m0 = "Et";

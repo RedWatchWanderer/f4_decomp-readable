@@ -56,7 +56,7 @@ public:
 
         if (index != 0xFFFFFFFF) {
 
-            new (static_cast<T*>(this->data) + index) T(item);
+            new (this->data + index) T(item);
 
         }
 

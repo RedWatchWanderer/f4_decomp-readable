@@ -761,7 +761,7 @@ template <class TElement, class TAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase
 {
 public:
-    TElement& operator[](unsigned int auiIndex) { return static_cast<TElement*>(this->data)[auiIndex]; }
+    TElement& operator[](unsigned int auiIndex) { return this->data[auiIndex]; }
     const TElement& operator[](unsigned int auiIndex) const { return static_cast<const TElement*>(this->data)[auiIndex]; }
 };
 
@@ -3628,7 +3628,7 @@ public:
     // Removes the element and returns an iterator to the element now in its place.
     iterator RemoveAt(const iterator& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return iterator(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }

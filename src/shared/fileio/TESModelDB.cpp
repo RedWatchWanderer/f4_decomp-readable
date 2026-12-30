@@ -937,7 +937,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, Object5* arArgs, void* apN
     result = RemoveEditorMarkers(arNode->m0, arArgs, apNameText, arNode);
     if (bRenameModel != 0)
     {
-        result2 = (Object2*)NiControllerManager_GetNiControllerManager(arNode->m0);
+        result2 = NiControllerManager_GetNiControllerManager(arNode->m0);
         value6 = result2->mc0;
         if (result2 != 0 && result2->mc0 != 0)
         {

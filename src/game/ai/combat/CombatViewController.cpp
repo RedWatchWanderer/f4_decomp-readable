@@ -619,7 +619,7 @@ void* CombatViewControllerPath_ctor(CombatViewControllerPath* apThis, void* apCo
     apThis->Timer_fStartTime = 0xff7fffff;
     apThis->Timer_fTargetTime = 0xff7fffff;
     CombatPtr_ctor(&tmp, apThis);
-    tmp.m10 = (void*)CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath;
+    tmp.m10 = CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath;
     CombatEventSource_Register(apCombatController, CombatEventT_CombatPathStateChangeEvent_uiEventID, &tmp);
     apThis->Flags_Flags |= 2;
     return apThis;

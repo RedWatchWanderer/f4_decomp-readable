@@ -933,7 +933,7 @@ void ModelReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     ReferenceEffect::SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveFormID((const TESForm*)pArtObject, 0);
-    NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager((const NiObjectNET*)spArtObject3D.m_pObject);
+    NiControllerManager* pmanager = NiControllerManager::GetNiControllerManager(spArtObject3D.m_pObject);
     if (apSaveGameBuffer) {
         __declspec(align(8)) char saveStreamStorage[sizeof(AnimationStreamSaveGame)];
         AnimationStreamSaveGame* saveStream = new (saveStreamStorage) AnimationStreamSaveGame(apSaveGameBuffer);

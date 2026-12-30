@@ -8126,7 +8126,7 @@ class RegExp : public Object {
 template <class T>
 void Scaleform::GFx::AS3::Value::Pick(Scaleform::Pickable<T> v)
 {
-    Pick(static_cast<Object*>(v.pV));
+    Pick(v.pV);
 }
 
 template void Scaleform::GFx::AS3::Value::Pick<Scaleform::GFx::AS3::Instances::fl::RegExp>(

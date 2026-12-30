@@ -530,7 +530,7 @@ bool BGSProcedureFind::EvaluateReferenceforFind(TESObjectREFR* apCandidateRef, _
     case 7:
         {
             BGSKeyword* pKeyword = PackageTarget_GetTargKeyword(pPackTarget);
-            if (pKeyword && static_cast<IKeywordFormBase*>(apCandidateRef)->HasKeyword(pKeyword, 0))
+            if (pKeyword && apCandidateRef->HasKeyword(pKeyword, 0))
                 bMatched = true;
             else
                 bMatched = false;

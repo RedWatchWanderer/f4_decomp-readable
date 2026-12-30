@@ -148,7 +148,7 @@ class BSTSmallArrayHeapAllocatorCore
 {
 public:
     void Deallocate();
-    const void* QBuffer() const { return bLocal ? (const void*)aBuffer : pHeap; }
+    const void* QBuffer() const { return bLocal ? aBuffer : pHeap; }
 
     uint32_t uiAllocSize : 31;
     uint32_t bLocal : 1;
@@ -185,7 +185,7 @@ public:
         BSTArrayBase_dtor(this);
     }
     uint32_t Add(const T& arItem);
-    T& operator[](uint32_t auiIndex) { return ((T*)Allocator::data)[auiIndex]; }
+    T& operator[](uint32_t auiIndex) { return (Allocator::data)[auiIndex]; }
 };
 
 template <class T, class Allocator>

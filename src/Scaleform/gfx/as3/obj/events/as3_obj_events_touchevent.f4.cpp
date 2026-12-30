@@ -18871,7 +18871,7 @@ private:
 
 inline bool IsException(const VM& vm)
 {
-    return *reinterpret_cast<const bool*>(reinterpret_cast<const char*>(&vm) + 0xa8);
+    return *(reinterpret_cast<const char*>(&vm) + 0xa8);
 }
 
 template <typename R>
@@ -18909,7 +18909,7 @@ void ThunkFunc0<T, N, R>::Func(const ThunkInfo& ti, VM& vm, const Value& obj, Va
 {
     T* pthis = static_cast<T*>(obj.GetObject());
     UnboxArgV0<R> args(vm, result);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_2(reinterpret_cast<char*>(pthis) + Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_2_at_8, &args.r);
+    Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_2(pthis + Scaleform_GFx_AS3_ThunkFunc0_Method_ProgressEvent_2_at_8, &args.r);
 }
 
 template struct ThunkFunc0<Instances::fl_events::ProgressEvent, 2, double>;

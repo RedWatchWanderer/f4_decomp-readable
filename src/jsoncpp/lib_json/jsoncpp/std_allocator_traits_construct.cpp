@@ -22,5 +22,5 @@ template <>
 void std::allocator_traits<std::allocator<Json::Reader::StructuredError> >::construct<Json::Reader::StructuredError, const Json::Reader::StructuredError&>(
     std::allocator<Json::Reader::StructuredError>& _Al, Json::Reader::StructuredError* _Ptr, const Json::Reader::StructuredError& _V0)
 {
-    ::new ((void*)_Ptr) Json::Reader::StructuredError(_V0);
+    ::new (_Ptr) Json::Reader::StructuredError(_V0);
 }

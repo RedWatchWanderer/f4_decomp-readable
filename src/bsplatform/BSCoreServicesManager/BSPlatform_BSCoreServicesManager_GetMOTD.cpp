@@ -111,7 +111,7 @@ class MOTDFuncClass
 public:
     ~MOTDFuncClass() { _Tidy(); }
 
-    bool _Local() const { return (const void*)_Impl == (const void*)&_Space; }
+    bool _Local() const { return _Impl == (const void*)&_Space; }
     void _Tidy()
     {
         if (_Impl != 0)

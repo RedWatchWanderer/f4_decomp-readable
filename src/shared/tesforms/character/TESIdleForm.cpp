@@ -1957,7 +1957,7 @@ public:
 		m_uiESize = 0;
 		m_pBase = 0;
 		m_uiGrowBy = 1;
-		__vftable = reinterpret_cast<void**>(&NiFormArray_vftable);
+		__vftable = &NiFormArray_vftable;
 	}
 };
 

@@ -2445,7 +2445,7 @@ extern "C" bool PlayerCharacter_GetCannibal(PlayerCharacter_GetCannibal_Struct* 
     if ((flags & 1) != 0 || (self->unkdfd & 0x80) != 0 || (flags & 2) != 0) {
         void* p = self->unk300;
         void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x20);
-        if (q != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(q) + 0x24) == 0x26) {
+        if (q != nullptr && *(reinterpret_cast<uint8_t*>(q) + 0x24) == 0x26) {
             return true;
         }
     }
@@ -10285,7 +10285,7 @@ LAB:
                             if (m_s268.f1 != (char *)0x0) {
                                 v6 = m_s268.f1;
                             }
-                            FilePathUtilities_Join(v6,v3,(uint8_t *)m_s4a8.f0);
+                            FilePathUtilities_Join(v6,v3,m_s4a8.f0);
                             v3 = "";
                             if (m_s4a8.f1 != (char *)0x0) {
                                 v3 = m_s4a8.f1;

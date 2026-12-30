@@ -307,7 +307,7 @@ struct SmallAllocator16 {
         void* heap;
         unsigned char buffer[16];
     };
-    void* GetData() { return local ? static_cast<void*>(buffer) : heap; }
+    void* GetData() { return local ? buffer : heap; }
 };
 
 class SmallUIntArray : public SmallAllocator16, public BSTArrayBase {

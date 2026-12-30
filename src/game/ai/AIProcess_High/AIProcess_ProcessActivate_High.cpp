@@ -52,10 +52,10 @@ template <class T> class NiPointer
         {
             T *previous = ptr;
             if (other.ptr)
-                static_cast<BSHandleRefObject *>(other.ptr)->IncRefCount();
+                other.ptr->IncRefCount();
             ptr = other.ptr;
             if (previous)
-                static_cast<BSHandleRefObject *>(previous)->DecRefCount();
+                previous->DecRefCount();
         }
         return *this;
     }
@@ -65,17 +65,17 @@ template <class T> class NiPointer
         if (previous != incoming)
         {
             if (incoming)
-                static_cast<BSHandleRefObject *>(incoming)->IncRefCount();
+                incoming->IncRefCount();
             ptr = incoming;
             if (previous)
-                static_cast<BSHandleRefObject *>(previous)->DecRefCount();
+                previous->DecRefCount();
         }
         return *this;
     }
     ~NiPointer()
     {
         if (ptr)
-            static_cast<BSHandleRefObject *>(ptr)->DecRefCount();
+            ptr->DecRefCount();
     }
 
   private:
@@ -534,7 +534,7 @@ bool AIProcess_ProcessActivate_High(AIProcess *process, Actor *actor, bool itera
     {
         if (target == pPlayer_2 && process->pHigh != nullptr && process->pHigh->b574 != 0)
         {
-            if (TESObjectREFR_GetDistanceSqFromReference(pPlayer_2, reinterpret_cast<TESObjectREFR *>(actor), false, false, true) >
+            if (TESObjectREFR_GetDistanceSqFromReference(pPlayer_2, actor, false, false, true) >
                     real_491c4000 &&
                 Actor_IsPathingComplete(pPlayer_2) && packageExtra != nullptr)
             {

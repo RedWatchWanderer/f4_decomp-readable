@@ -677,7 +677,7 @@ struct NonReentrantLockPolicy
         BSSafeSleep sleeper;
         for (;;)
         {
-            long previous = _InterlockedCompareExchange(reinterpret_cast<long*>(&lock.uiLock), 1, 0);
+            long previous = _InterlockedCompareExchange(&lock.uiLock, 1, 0);
             if (!previous)
                 break;
             sleeper.Wait();
@@ -688,7 +688,7 @@ struct NonReentrantLockPolicy
     static void Unlock(T& lock)
     {
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&lock.uiLock), 0);
+        _InterlockedExchange(&lock.uiLock, 0);
     }
 };
 
@@ -743,17 +743,17 @@ bool BSPointerHandleManagerInterface<T, U>::GetSmartPointer(
         uint32_t uiEntryFlags = rEntry.uiFlags;
         if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
         {
-            T* p = static_cast<T*>(spSmartPointerOut);
-            if (p && (static_cast<uint32_t>(static_cast<BSHandleRefObject*>(p)->m_uiRefCount) >> 11) == uiIndex)
+            T* p = spSmartPointerOut;
+            if (p && (static_cast<uint32_t>(p->m_uiRefCount) >> 11) == uiIndex)
             {
-                return static_cast<T*>(spSmartPointerOut) != 0;
+                return spSmartPointerOut != 0;
             }
         }
         spSmartPointerOut = 0;
-        return static_cast<T*>(spSmartPointerOut) != 0;
+        return spSmartPointerOut != 0;
     }
     spSmartPointerOut = 0;
-    return static_cast<T*>(spSmartPointerOut) != 0;
+    return spSmartPointerOut != 0;
 }
 
 // src: PDB 1.10.155, intrusive ownership policy and storage
@@ -874,7 +874,7 @@ public:
     void Lock() {
         uint32_t uiSpinCount = 0;
         while (_InterlockedCompareExchange(
-                   reinterpret_cast<long*>(&uiLock), 1, 0) != 0) {
+                   &uiLock, 1, 0) != 0) {
             if (uiSpinCount < 10000) {
                 ++uiSpinCount;
                 Sleep(0);
@@ -887,7 +887,7 @@ public:
 
     void Unlock() {
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&uiLock), 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 
     uint32_t uiLock;
@@ -1024,7 +1024,7 @@ public:
     virtual ~AnimationObject();
 
     void ReleaseRef() {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) == 0) {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
             delete this;
         }
     }

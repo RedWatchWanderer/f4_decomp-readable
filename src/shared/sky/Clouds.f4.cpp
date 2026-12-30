@@ -186,7 +186,7 @@ public:
 class NiTexture : public NiRefObject {};
 class BSSkyShaderProperty {
 public:
-    NiPointer<NiTexture>& CloudTexture() { return *reinterpret_cast<NiPointer<NiTexture>*>(reinterpret_cast<char*>(this) + 0x80); }
+    NiPointer<NiTexture>& CloudTexture() { return *reinterpret_cast<NiPointer<NiTexture>*>(this + 0x80); }
     BSFixedString& TextureName() { return *reinterpret_cast<BSFixedString*>(reinterpret_cast<char*>(this) + 0x98); }
 };
 class BSGeometry {

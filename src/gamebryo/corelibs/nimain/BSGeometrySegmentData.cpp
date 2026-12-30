@@ -4657,9 +4657,9 @@ Handle* BSTSmartPointer_operator_assign_BSGeometrySegmentData(Handle* handle, Ha
     Counted* previous = handle->pointer;
     if (incoming != previous) {
         if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->refCount));
+            _InterlockedIncrement(&incoming->refCount);
         handle->pointer = incoming;
-        if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount)) == 0) {
+        if (previous && _InterlockedDecrement(&previous->refCount) == 0) {
             BSGeometrySegmentSharedData_dtor(previous);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

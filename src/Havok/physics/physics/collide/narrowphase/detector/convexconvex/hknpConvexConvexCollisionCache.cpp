@@ -448,7 +448,7 @@ void *hknpManifoldCollisionCache::allocateProperty(PropertyKey key, unsigned siz
   m_propertyOffsets = (m_propertyOffsets & ~15u) | (end >> 2);
   if (propertySize == 64)
     m_propertyKeysUsed |= 1;
-  return hkAddByteOffset(reinterpret_cast<hkUint8 *>(this), unsigned(propertyAreaOffset()) + start);
+  return hkAddByteOffset(this, unsigned(propertyAreaOffset()) + start);
 }
 }   // namespace ns_hknpManifoldCollisionCache_allocateProperty
 

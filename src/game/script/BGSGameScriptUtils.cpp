@@ -8095,7 +8095,7 @@ struct UIntStoryEventArgConverter {
 struct FormStoryEventArgConverter {
     void ConvertVariable(const BGSStoryEvent& event, BSScript::IVirtualMachine& vm, BSScript::Variable& out) const {
         BSScript::Variable var = BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptUtils(
-            reinterpret_cast<TESForm*>(event.QKeyword(index)), vm);
+            event.QKeyword(index), vm);
         SwapWords(var.type.raw, out.type.raw);
         SwapWords(out.value, var.value);
     }
@@ -10825,7 +10825,7 @@ unsigned int BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_Add_BGSGa
 	{
 	v1->u0 = apArg1->u0;
 	v1->p8 = apArg1->p8;
-	Type3_8* v2 = (Type3_8*)apArg1->p8;
+	Type3_8* v2 = apArg1->p8;
 	if (v2)
 	{
 	_InterlockedIncrement(&v2->u8);

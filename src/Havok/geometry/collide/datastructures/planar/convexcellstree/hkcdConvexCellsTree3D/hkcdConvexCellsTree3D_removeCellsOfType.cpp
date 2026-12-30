@@ -349,9 +349,9 @@ void hkcdConvexCellsTree3D::removeCellsOfType(CellLabel cellLabel)
 
 	// Sort and remove duplicates
 	const int numKeep = polysToKeep.getSize();
-	hkAlgorithm::quickSort(reinterpret_cast<hkUint32*>(polysToKeep.begin()), numKeep);
+	hkAlgorithm::quickSort(polysToKeep.begin(), numKeep);
 	const int numRemove = polysToRemove.getSize();
-	hkAlgorithm::quickSort(reinterpret_cast<hkUint32*>(polysToRemove.begin()), numRemove);
+	hkAlgorithm::quickSort(polysToRemove.begin(), numRemove);
 	const int numUniqueKeep = hkAlgorithm::removeDuplicatesFromSortedList(polysToKeep.begin(), numKeep);
 	polysToKeep.setSize(numUniqueKeep);
 	const int numUniqueRemove = hkAlgorithm::removeDuplicatesFromSortedList(polysToRemove.begin(), numRemove);

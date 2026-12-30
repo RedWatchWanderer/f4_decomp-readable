@@ -509,11 +509,11 @@ void BSTArray_BSCullingGroup_BSScrapArrayAllocator_Clear(CullingArray* self, boo
             unsigned __int64 count = n;
             do {
                 elem->Cleanup(true, true);
-                ((BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>*)((char*)elem + 0x118))->~BSTObjectArena();
-                ((BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>*)((char*)elem + 0xd8))->~BSTObjectArena();
-                ((BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>*)((char*)elem + 0x98))->~BSTObjectArena();
-                ((BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>*)((char*)elem + 0x60))->~BSTObjectArena();
-                elem = (BSCullingGroup*)((char*)elem + 0x170);
+                ((BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>*)(elem + 0x118))->~BSTObjectArena();
+                ((BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>*)(elem + 0xd8))->~BSTObjectArena();
+                ((BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>*)(elem + 0x98))->~BSTObjectArena();
+                ((BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>*)(elem + 0x60))->~BSTObjectArena();
+                elem = (BSCullingGroup*)(elem + 0x170);
             } while (--count);
         }
         if (release)
