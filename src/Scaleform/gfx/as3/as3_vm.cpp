@@ -1309,7 +1309,7 @@ extern "C" void Scaleform_MsgFormat_FormatD1_unsigned_long(MsgFormat* self, int*
             else
             {
                 if (pool->pHeap != nullptr)
-                    buffer = (char*)(pool->pHeap->vtable)->Alloc(pool->pHeap, 0x60, 8, nullptr);
+                    buffer = (char*)((MemoryHeapVTable*)pool->pHeap->vtable)->Alloc(pool->pHeap, 0x60, 8, nullptr);
                 else
                     buffer = (char*)((MemoryHeapVTable*)((MemoryHeap*)Scaleform_Memory_pGlobalHeap)->vtable)->Alloc((MemoryHeap*)Scaleform_Memory_pGlobalHeap, 0x60, 8, nullptr);
             }
@@ -3608,7 +3608,7 @@ struct ObjectPtr
         RefCountedObject* current = object;
         if (current) {
             if ((unsigned long long)current & 1) {
-                object = (RefCountedObject*)(current - 1);
+                object = (RefCountedObject*)((char*)current - 1);
             } else {
                 unsigned int count = current->refCount;
                 if (count & 0x3FFFFF) {
@@ -13853,10 +13853,10 @@ public:
 };
 }
 Scaleform::AmpMovieObjectDesc::AmpMovieObjectDesc() {
-    Scaleform::storeVt1(Scaleform_RefCountImplCore_vftable, (uintptr_t)this + 0x10);
+    Scaleform::storeVt1((void*)Scaleform_RefCountImplCore_vftable, (uintptr_t)this + 0x10);
     uintptr_t p = (uintptr_t)this + 0x10;
     *(uint32_t*)(p - 8) = 1;
-    *(Scaleform::VolatilePtr*)(p - 0x10) = Scaleform_AmpMovieObjectDesc_vftable;
+    *(Scaleform::VolatilePtr*)(p - 0x10) = (void*)Scaleform_AmpMovieObjectDesc_vftable;
     Scaleform_StringLH_ctor_SF_String((void*)p);
     children.data = 0; children.count = 0; children.capacity = 0;
 }
@@ -15483,7 +15483,7 @@ void* Scaleform_GFx_AS3_Class_ctor(Class* apThis, Traits* t)
     }
     apThis->m48 = 0;
     void* value17 = t->mc8;
-    if ((void*)apThis != t->mc8->m88)
+    if ((void*)apThis != (void*)t->mc8->m88)
     {
         Object7* value16 = t->mc8;
         if (t->mc8->m88 != 0)
@@ -18908,23 +18908,23 @@ __int64 Scaleform_GFx_AS3_ReadValueMnObject_ctor(__int64 obj, __int64 obj2, __in
     *(__int64*)obj = ptr;
     __int64 ptr2 = ptr + 64;
     __int64 ptr3 = obj + 48;
-    *(__int64*)(ptr3 - 0x28) = ptr2;
-    *(int*)(ptr3 - 0x20) = (unsigned int)*(int*)*(__int64*)ptr2;
+    *(__int64*)((char*)ptr3 - 0x28) = ptr2;
+    *(int*)((char*)ptr3 - 0x20) = (unsigned int)*(int*)*(__int64*)ptr2;
     __int64 value2 = *(__int64*)((char*)*(__int64*)ptr2 + 8);
-    *(__int64*)(ptr3 - 0x18) = value2;
+    *(__int64*)((char*)ptr3 - 0x18) = value2;
     __int64 ptr4 = *(__int64*)ptr2;
-    *(__int64*)(ptr3 - 0x10) = *(__int64*)(ptr4 + 0x10);
-    *(__int64*)(ptr3 - 8) = *(__int64*)(ptr4 + 0x18);
+    *(__int64*)((char*)ptr3 - 0x10) = *(__int64*)((char*)ptr4 + 0x10);
+    *(__int64*)((char*)ptr3 - 8) = *(__int64*)((char*)ptr4 + 0x18);
     *(__int64*)ptr2 += (__int64)-32;
     Scaleform_GFx_AS3_Multiname_ctor_VMFile(ptr3, obj2, value, value2);
     Scaleform_GFx_AS3_StackReader_Read(obj, obj + 48);
-    __int64 ptr5 = *(__int64*)(obj + 8);
+    __int64 ptr5 = *(__int64*)((char*)obj + 8);
     __int64 ptr6 = obj + 96;
     *(int*)ptr6 = (unsigned int)*(int*)*(__int64*)ptr5;
-    *(__int64*)(ptr6 + 8) = *(__int64*)((char*)*(__int64*)ptr5 + 8);
+    *(__int64*)((char*)ptr6 + 8) = *(__int64*)((char*)*(__int64*)ptr5 + 8);
     __int64 ptr7 = *(__int64*)ptr5;
-    *(__int64*)(ptr6 + 0x10) = *(__int64*)(ptr7 + 0x10);
-    *(__int64*)(ptr6 + 0x18) = *(__int64*)(ptr7 + 0x18);
+    *(__int64*)((char*)ptr6 + 0x10) = *(__int64*)((char*)ptr7 + 0x10);
+    *(__int64*)((char*)ptr6 + 0x18) = *(__int64*)((char*)ptr7 + 0x18);
     *(__int64*)ptr5 += (__int64)-32;
     Scaleform_GFx_AS3_StackReader_CheckObject(obj, ptr6, ptr5);
     return obj;
@@ -19135,9 +19135,9 @@ uint8_t * Scaleform_GFx_AS3_ShapeObject_ctor(uint8_t *self,uint8_t *pdef,uint64_
     Scaleform_GFx_DisplayObject_ctor(self, (uint8_t *)pasRoot, (uint8_t *)pparent, &id);
 #else
     (*(uint32_t *)((uint8_t *)&a5 + 0)) = *a5;
-    Scaleform_GFx_DisplayObject_ctor(self,(uint8_t *)(pasRoot),(uint8_t *)(pparent),(uint8_t)(&a5));
+    Scaleform_GFx_DisplayObject_ctor((uint8_t *)self,(uint8_t *)(pasRoot),(uint8_t *)(pparent),(uint8_t)(&a5));
 #endif
-    Scaleform_GFx_AS3_AvmDisplayObj_ctor((uint8_t *)(self + 0x90),self);
+    Scaleform_GFx_AS3_AvmDisplayObj_ctor((uint8_t *)(self + 0x90),(uint8_t *)self);
     *(uint8_t ***)self = &Scaleform_GFx_AS3_ShapeObject_vftable_RefCountBaseWeakSupport;
     *(uint8_t ***)(self + 0x18) = &Scaleform_GFx_AS3_ShapeObject_vftable_LogBase;
     *(uint8_t ***)(self + 0x90) = &Scaleform_GFx_AS3_ShapeObject_vftable;

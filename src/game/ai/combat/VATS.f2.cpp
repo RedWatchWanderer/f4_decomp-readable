@@ -610,7 +610,7 @@ VATS::ProcessEvent(const TESDeathEvent &arEvent,
         BGSObjectInstanceT<TESObjectWEAP> weapon =
             player->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
         if (!weapon.pObject)
-          weapon = player->GetUnarmedWeapon();
+          static_cast<BGSObjectInstance &>(weapon) = player->GetUnarmedWeapon();
         HandleEntryPoint(107, pPlayer_2, &weapon, &pPlayer_2,
                          &fawardAPChance);
         const float chance = fawardAPChance;

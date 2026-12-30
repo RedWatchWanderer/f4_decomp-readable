@@ -13198,7 +13198,6 @@
 ],
 "symbols":{
 "??$ReadU30@E@Abc@AS3@GFx@Scaleform@@YAHAEAPEBE@Z":"0x1421a8890",
-"?Read@Reader@Abc@AS3@GFx@Scaleform@@AEAA_NAEAVTraitTable@2345@AEAVHasCode@2345@@Z":"0x1421b4060",
 "?Read@Reader@Abc@AS3@GFx@Scaleform@@QEAA_NAEAVTraitTable@2345@AEAVInstance@2345@@Z":"0x1421b33b0",
 "?ReadTraits@Reader@Abc@AS3@GFx@Scaleform@@QEAA_NAEAVTraitTable@2345@AEAV?$ArrayLH_POD@J$0BFC@UArrayDefaultPolicy@Scaleform@@@5@@Z":"0x1421b4060",
 "?Reserve@?$ArrayDataBase@PEAVClassInfo@Abc@AS3@GFx@Scaleform@@U?$AllocatorLH_POD@PEAVClassInfo@Abc@AS3@GFx@Scaleform@@$0BFC@@5@UArrayDefaultPolicy@5@@Scaleform@@QEAAXPEBX_K@Z":"0x1421a9ca0",
@@ -13250,7 +13249,6 @@
 ],
 "symbols":{
 "??$ReadU30@E@Abc@AS3@GFx@Scaleform@@YAHAEAPEBE@Z":"0x1421a8890",
-"?Read@Reader@Abc@AS3@GFx@Scaleform@@AEAA_NAEAVTraitTable@2345@AEAVHasCode@2345@@Z":"0x1421b4060",
 "?ReadTraits@Reader@Abc@AS3@GFx@Scaleform@@QEAA_NAEAVTraitTable@2345@AEAV?$ArrayLH_POD@J$0BFC@UArrayDefaultPolicy@Scaleform@@@5@@Z":"0x1421b4060",
 "?Reserve@?$ArrayDataBase@PEAVScriptInfo@Abc@AS3@GFx@Scaleform@@U?$AllocatorLH_POD@PEAVScriptInfo@Abc@AS3@GFx@Scaleform@@$0BFC@@5@UArrayDefaultPolicy@5@@Scaleform@@QEAAXPEBX_K@Z":"0x1421a9f20",
 "?Scaleform_Memory_pGlobalHeap@Scaleform@@3PEAVMemoryHeap@1@EA":"0x146577eb0"

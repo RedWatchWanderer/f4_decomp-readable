@@ -466,21 +466,21 @@ SecurityModulePtr SecurityModuleLoader::bnet_Network_GetSecurityFunctions_helper
 {
     SecurityModulePtr kModule = m_pSelf->m_kSecurityModule.std_weak_ptr_HINSTANCE_lock();
     if (kModule.get())
-        return kModule;
+        return static_cast<SecurityModulePtr&&>(kModule);
     CriticalSectionLock kLock(&m_pSelf->m_kSecurityModuleMutex);
     if (!m_pSelf->m_kSecurityModule.expired())
     {
         kModule = m_pSelf->m_kSecurityModule.std_weak_ptr_HINSTANCE_lock();
-        return kModule;
+        return static_cast<SecurityModulePtr&&>(kModule);
     }
     kModule = m_pSelf->bnet_Network_LoadSecurity();
     if (!kModule.get())
     {
         kModule = SecurityModulePtr(nullptr, _impl::MemoryDeleter<HMODULE>(), _impl::StdAllocator<void>());
-        return kModule;
+        return static_cast<SecurityModulePtr&&>(kModule);
     }
     m_pSelf->m_kSecurityModule = kModule;
-    return kModule;
+    return static_cast<SecurityModulePtr&&>(kModule);
 }
 
 // src: reasoned name (bnet::Network from RTTI; returns aliasing shared_ptr<const SecurityFunctionTableA> kept alive by

@@ -135,7 +135,7 @@ struct SuspendSteps
     {
         stepId = other.stepId;
         firstText = static_cast<FixedString&&>(other.firstText);
-        secondText = other.secondText;
+        secondText = static_cast<FixedString&&>(other.secondText);
         return *this;
     }
 

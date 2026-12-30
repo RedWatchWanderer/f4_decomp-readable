@@ -19,6 +19,7 @@ class NiNode;
 class BSPortalGraph : public NiRefObject
 {
 public:
+    BSPortalGraph();
     virtual ~BSPortalGraph();
     void AddOccluder(BSOcclusionShape *);
     void RemoveAllOccluders();

@@ -49,7 +49,7 @@ public:
 struct __declspec(align(16)) MovementData {
   MovementData() : fMovementSpeed(0.0f) {
     static_cast<NiPoint3 &>(MovementRotation) = NiPoint3::ZERO;
-    RotationSpeed = NiPoint3::ZERO;
+    static_cast<NiPoint3 &>(RotationSpeed) = NiPoint3::ZERO;
   }
   __declspec(align(16)) NiPoint3A MovementRotation;
   __declspec(align(16)) NiPoint3A RotationSpeed;

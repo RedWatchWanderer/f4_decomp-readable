@@ -2038,7 +2038,7 @@ void std_Func_class_dtor_BSContainer_ForEachResult(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }
@@ -4338,7 +4338,7 @@ void BSScript_ObjectTypeInfo_QParent(Source* self, ObjectTypeInfo** apParent) {
 }
 
 float GetValue(Source* self) {
-    return *(float*)(self + 0xc0);
+    return *(float*)((char*)self + 0xc0);
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_QParent
 
@@ -4507,7 +4507,7 @@ unsigned char Actor::QProtected() const
     struct PipboyManager { char m_pad[1];
     PipboyManager* QRadioController();
 };
-PipboyManager* PipboyManager::QRadioController() { return (PipboyManager*)(this + 0x1ac); }
+PipboyManager* PipboyManager::QRadioController() { return (PipboyManager*)((char*)this + 0x1ac); }
 
 // @f4 0x1404dea60  game/interface/PipboyRadioController.h:26
 
@@ -5163,7 +5163,7 @@ struct ObjectWithPointer18 {
 };
 
 bool std_Func_class_Local_BSContainer_ForEachResult(ObjectWithPointer18 *object) {
-  return object->pointer18 == object;
+  return object->pointer18 == static_cast<void *>(object);
 }
 
 // @f4 0x1404dedc0  VC/functional:239
@@ -5263,7 +5263,7 @@ void std_Func_class_Tidy_BSContainer_ForEachResult(OwnerBlock239D* self)
     OwnedBlock239D* block = self->owned;
 
     if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
+        block->releaseOwner(static_cast<const void*>(block) != static_cast<const void*>(self));
         self->owned = NULL;
     }
 }

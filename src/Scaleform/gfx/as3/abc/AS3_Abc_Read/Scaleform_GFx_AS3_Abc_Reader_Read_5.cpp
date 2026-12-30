@@ -274,7 +274,7 @@ namespace Scaleform
 
                         result = result
                             && Read(obj.method_info_ind)
-                            && Read(t, obj);
+                            && Read(t, static_cast<HasTraits&>(obj));
 
                         result = result && (obj.method_info_ind >= 0);
 

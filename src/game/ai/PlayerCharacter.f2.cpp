@@ -1752,7 +1752,7 @@ private:
 class PlayerControls
 {
 public:
-    bool IsTogglingPOV() const { return *(reinterpret_cast<const char*>(this) + 0x8A); }
+    bool IsTogglingPOV() const { return *reinterpret_cast<const bool*>(reinterpret_cast<const char*>(this) + 0x8A); }
 };
 
 class TESWorldRoot

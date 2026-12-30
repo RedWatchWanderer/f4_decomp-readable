@@ -4736,10 +4736,10 @@ public:
 	{
 		m_flags.setAll(IS_CONVEX_SHAPE | IS_TRIANGLE_OR_QUAD_SHAPE | IS_SPHERE_SHAPE);
 		hkcdVertex* vertices = getVertices();
-		vertices[0] = center;
-		vertices[1] = center;
-		vertices[2] = center;
-		vertices[3] = center;
+		vertices[0] = static_cast<const hkcdVertex&>(center);
+		vertices[1] = static_cast<const hkcdVertex&>(center);
+		vertices[2] = static_cast<const hkcdVertex&>(center);
+		vertices[3] = static_cast<const hkcdVertex&>(center);
 		vertices[0].setInt24W(0);
 		vertices[1].setInt24W(0);
 		vertices[2].setInt24W(0);
@@ -4814,10 +4814,10 @@ public:
 		const hkSimdFloat32 invLength = plane.lengthInverse<3>();
 		plane.setXYZ_W(plane, -plane.dot<3>(a));
 		plane.mul(invLength);
-		vertices[0] = a;
-		vertices[1] = b;
-		vertices[2] = c;
-		vertices[3] = d;
+		vertices[0] = static_cast<const hkcdVertex&>(a);
+		vertices[1] = static_cast<const hkcdVertex&>(b);
+		vertices[2] = static_cast<const hkcdVertex&>(c);
+		vertices[3] = static_cast<const hkcdVertex&>(d);
 		vertices[0].setInt24W(0);
 		vertices[1].setInt24W(1);
 		vertices[2].setInt24W(2);
@@ -4837,10 +4837,10 @@ public:
 		const hkSimdFloat32 invLength = plane.lengthInverse<3>();
 		plane.setXYZ_W(plane, -plane.dot<3>(a));
 		plane.mul(invLength);
-		vertices[0] = a;
-		vertices[1] = b;
-		vertices[2] = c;
-		vertices[3] = a;
+		vertices[0] = static_cast<const hkcdVertex&>(a);
+		vertices[1] = static_cast<const hkcdVertex&>(b);
+		vertices[2] = static_cast<const hkcdVertex&>(c);
+		vertices[3] = static_cast<const hkcdVertex&>(a);
 		vertices[0].setInt24W(0);
 		vertices[1].setInt24W(1);
 		vertices[2].setInt24W(2);

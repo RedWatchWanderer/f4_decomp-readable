@@ -323,7 +323,7 @@ bool BGSAttachTechniquesUtil::ProcessAttachTechniques(RefAttachTechniqueInput& a
                 char* amp = strchr(ctechniqueNameA, '&');
                 if (amp && strlen(amp) > 1) {
                     // Copy the suffix and release its temporary before splitting the name.
-                    arData.TechniqueSuffix = BSFixedString(amp + 1);
+                    arData.TechniqueSuffix = static_cast<const BSFixedString&>(BSFixedString(amp + 1));
                     *amp = 0;
                 }
             }
@@ -500,7 +500,7 @@ struct Unknown_Array {
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         BSFixedString* slot = static_cast<BSFixedString*>(allocator.data) + index;
         if (slot) {
-            new (slot) BSFixedString(item);
+            new (slot) BSFixedString(static_cast<BSFixedString&&>(item));
         }
     }
 
@@ -779,7 +779,7 @@ struct Unknown_Array {
         functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
         BSFixedString* slot = static_cast<BSFixedString*>(allocator.data) + index;
         if (slot) {
-            new (slot) BSFixedString(item);
+            new (slot) BSFixedString(static_cast<BSFixedString&&>(item));
         }
     }
 

@@ -593,7 +593,7 @@ public:
         (*reinterpret_cast<SetAppCulledFunc**>(this))[45](this, abCulled);
     }
 
-    bool GetAppCulled() const { return (*(reinterpret_cast<const char*>(this) + 0x108) & 1) != 0; }
+    bool GetAppCulled() const { return (*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 0x108) & 1) != 0; }
 };
 
 class NiNode : public NiAVObject

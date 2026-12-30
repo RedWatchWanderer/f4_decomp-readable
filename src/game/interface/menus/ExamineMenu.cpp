@@ -702,7 +702,7 @@ extern "C" void ExamineMenu_StartModifyMode(ExamineMenu* self)
     void** vtable = *reinterpret_cast<void***>(self);
     void* result = reinterpret_cast<void* (*)(void*)>(vtable[0x1E])(self);
     if (result != nullptr) {
-        uint8_t value = *(reinterpret_cast<uint8_t*>(result) + 0x1A);
+        uint8_t value = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 0x1A);
         if (value == 0x2B || value == 0x1D) {
             ExamineMenu_SetInspectModeState(self, 1);
         }
@@ -1422,7 +1422,7 @@ public:
     enum { kArmor = 0x1d };
 
     uint8_t GetFormType() const {
-        return *(reinterpret_cast<const char*>(this) + 0x1a);
+        return *reinterpret_cast<const uint8_t*>(reinterpret_cast<const char*>(this) + 0x1a);
     }
 };
 class TESBoundObject : public TESForm {};
@@ -1457,7 +1457,7 @@ extern "C" BGSKeyword* PowerArmor_GetArmorKeyword();
 
 class ExamineMenu {
     bool IsInspectMode() const {
-        return *(reinterpret_cast<const char*>(this) + 0x5ed);
+        return *reinterpret_cast<const bool*>(reinterpret_cast<const char*>(this) + 0x5ed);
     }
 
 protected:
@@ -3039,11 +3039,11 @@ int ExamineKeywordFunctor::operator()(BGSKeyword* apObj)
     Scaleform::GFx::Value arg(apObj->GetDisplayName());
     tmpObj.pInterface->SetMember(tmpObj.pObject, "text", arg, (tmpObj.Flags & 0x8f) == 0xa);
     if (((uint8_t)(arg.Flags >> 6) & 1) != 0)
-        (arg.pInterface)->ObjectRelease(&arg, arg.pObject);
+        ((Scaleform::GFx::Value::ObjectInterface*)arg.pInterface)->ObjectRelease(&arg, arg.pObject);
 
     pArray->pInterface->PushBack(pArray->pObject, tmpObj);
     if (((uint8_t)(tmpObj.Flags >> 6) & 1) != 0)
-        (tmpObj.pInterface)->ObjectRelease(&tmpObj, tmpObj.pObject);
+        ((Scaleform::GFx::Value::ObjectInterface*)tmpObj.pInterface)->ObjectRelease(&tmpObj, tmpObj.pObject);
 
     }
     return 1;
@@ -14325,7 +14325,7 @@ void Unknown::BSTEventSource_ShowingFeaturedItemVaultBoyEvent_Notify(const Unkno
 void ExitCallback_OnAccept(char* self)
 {
     char* v1 = *reinterpret_cast<char**>((self + 0x8));
-    *((v1 + 0x2F1)) = 0x1;
+    *reinterpret_cast<uint8_t*>((v1 + 0x2F1)) = 0x1;
 }
 
 // @f4 0x140b30ef0  game/interface/menus/ExamineMenu.cpp:403
@@ -14750,10 +14750,10 @@ bool InspectModeRepeatHandler_ShouldHandleEvent(void* apArg1, InputEvent* apEven
             BSFixedString_ctor_char(&UserEvents_QLTrigger_LTriggerStr, "LTrigger");
             atexit_atonexit(atexit_UserEvents_QLTrigger_LTriggerStr);
         }
-        if (result->m0 != UserEvents_QLTrigger_LTriggerStr)
+        if ((void*)result->m0 != (void*)UserEvents_QLTrigger_LTriggerStr)
         {
-            Object3* result4 = UserEvents_QRTrigger();
-            if (result->m0 != result4->m0)
+            Object3* result4 = (Object3*)UserEvents_QRTrigger();
+            if (result->m0 != (void*)result4->m0)
             {
                 return false;
             }

@@ -177,10 +177,10 @@ struct HandleEntry {
   unsigned NextBusy;
   HandleEntry(Handle &&h, BSFixedString &&n)
       : handle(static_cast<Handle &&>(h)),
-        name(n), NextBusy(~0u) {}
+        name(static_cast<BSFixedString &&>(n)), NextBusy(~0u) {}
   HandleEntry(HandleEntry &&other)
       : handle(static_cast<Handle &&>(other.handle)),
-        name(other.name),
+        name(static_cast<BSFixedString &&>(other.name)),
         NextBusy(other.NextBusy) {
     other.NextBusy = ~0u;
   }

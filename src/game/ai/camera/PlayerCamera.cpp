@@ -1434,7 +1434,7 @@ void PlayerCamera_ToggleAnimatorMode(char* self)
     char* value1 = *reinterpret_cast<char**>((self + 0x120));
     uint8_t value2 = *((value1 + 0x12C));
     bool value3 = value2 == 0;
-    *((value1 + 0x12C)) = value3;
+    *reinterpret_cast<uint8_t*>((value1 + 0x12C)) = value3;
 }
 
 // @f4 0x14124a7c0  game/ai/camera/PlayerCamera.cpp:604
@@ -2479,7 +2479,7 @@ void PlayerCamera::ToggleFreeCameraMode(bool abFreezeTime)
 {
     unsigned char currCameraRot[16];
     StackObj20 currCameraPos;
-    if (spCurrentState_pPtr != 0 && spCurrentState_pPtr == mf8)
+    if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == (void*)mf8)
     {
         void* result = PlayerCamera_PopState(this);
         TESCamera_SetState(this, result);
@@ -2490,7 +2490,7 @@ void PlayerCamera::ToggleFreeCameraMode(bool abFreezeTime)
         PlayerCamera_GetCameraPosition(this, &currCameraPos, true);
         Object3* value11;
         void* value5 = mf8;
-        if (spCurrentState_pPtr != 0 && spCurrentState_pPtr == m110)
+        if (spCurrentState_pPtr != 0 && (void*)spCurrentState_pPtr == (void*)m110)
         {
             BSTArray_Add_PlayerCamera(&m68, value5);
             value11 = (Object3*)value5;
@@ -4048,7 +4048,7 @@ private:
         TESCameraState* const* states = reinterpret_cast<TESCameraState* const*>(reinterpret_cast<const char*>(this) + 0xE0);
         return current && current == states[index];
     }
-    bool IsEnabled() const { return *(reinterpret_cast<const char*>(this) + 0x30); }
+    bool IsEnabled() const { return *reinterpret_cast<const bool*>(reinterpret_cast<const char*>(this) + 0x30); }
 };
 
 // src: PC_PDB_2019 0x14124d340
