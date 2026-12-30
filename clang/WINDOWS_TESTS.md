@@ -390,3 +390,24 @@ Two intermittent problems still need separate checks. A damaged
 ScrapHeap free-list pointer contained 0x58 in byte five on two loads.
 Scaleform AS3 Collect also spun while releasing a menu. Check the
 save worker and menu threads separately when a load appears frozen.
+
+## Fights
+
+A build can load, walk, save and pass every check above while nobody
+fights. TESAIForm::GetAggression returns 0 to 3. The source of
+TESActorBase::GetActorValue declares it bool and makes a float of the
+result. Visual C++ converts the byte; Clang converted 0 or 1, so raiders
+with an aggression of 2 left everybody alone who was not their enemy.
+clang/bools.py now keeps the byte in a conversion to float and in what
+?: gives, and test_build.py checks both.
+
+Compare numbers with the original game. Load the same save, spawn the
+same enemies, and count with breakpoints for the same time:
+
+| Function | Address | Original, 9 runs | Bug | Fixed, 8 runs |
+| --- | --- | --- | --- | --- |
+| StartCombat | 0x140dfed60 | 28 to 38 | 15 to 17 | 29 to 36 |
+| Actor::KillImpl | 0x140db27b0 | 6 to 8 | 2 | 6 to 7 |
+
+Do not compare the hits (Actor::DoHitMe, 0x140e01630). One flamethrower
+makes 20 to 100 of them, and the original gave 32 to 146.
