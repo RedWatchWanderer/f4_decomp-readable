@@ -1,6 +1,7 @@
 // TESRegion: class
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
+#include "types/TESRegionPointList.h"
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
@@ -33,4 +34,12 @@ public:
     NiColor EmittanceColor;   // 0x40
     float LODDistanceModifier;   // 0x4c
     float OcclusionAccuracy;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    TESRegionDataList *GetRegionDataList();
+    BSSimpleList<TESRegionPointList *> *GetRegionPointLists() const;
+    TESWorldSpace *GetWorldSpace() const;
+    TESWeather *GetWeatherOfType(unsigned int) const;
+    bool UsesWeather(TESWeather *) const;
 };   // 0x58

@@ -11,6 +11,7 @@ struct hkGeometry;
 class hkSimdFloat32;
 class hkVector4f;
 
+class hkClass;
 class hclConvexPlanesShape : public hclShape
 {
 public:
@@ -24,4 +25,8 @@ public:
     hkTransformf m_worldFromLocal;   // 0x70
     hkAabb m_objAabb;   // 0xb0
     hkVector4f m_geomCentroid;   // 0xd0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0xe0

@@ -7,9 +7,14 @@
 class CombatBehaviorContextBase;
 class CombatBehaviorThread;
 
+class BSFixedString;
 class CombatBehaviorTreeCreateContextNodeBase : public CombatBehaviorTreeNode
 {
 public:
     virtual ~CombatBehaviorTreeCreateContextNodeBase();
     virtual void UpdateContext(CombatBehaviorThread *, CombatBehaviorContextBase *) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &GetClassType();
 };   // 0x28

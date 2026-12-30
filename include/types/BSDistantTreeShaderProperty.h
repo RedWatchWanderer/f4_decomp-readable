@@ -24,4 +24,8 @@ public:
     unsigned int uiInstanceCount;   // 0x70
     NiPointer<NiTexture> spTexture[1];   // 0x78
     BSRenderPass *pDepthRenderPass;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiTexture *GetTexture(unsigned int) const;
 };   // 0x88

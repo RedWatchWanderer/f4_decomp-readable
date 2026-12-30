@@ -32,4 +32,26 @@ public:
 
     __declspec(align(8)) uint8_t Data[0x40];   // BGSCameraShot::CAMERA_SHOT_DATA, 0x60
     TESCondition Conditions;   // 0xa0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float GetPlayerTimeMult() const;
+    float GetTargetTimeMult() const;
+    int GetTargetObject() const;
+    bool GetPosFollowsTarget() const;
+    bool GetRotFollowsTarget() const;
+    bool GetNoTracer() const;
+    bool GetStartAtTimeZero() const;
+    bool GetKeepLocationSpring() const;
+    bool GetKeepTargetSpring() const;
+    float GetTargetPercentBetweenActors() const;
+    static const NiPoint3 &QCurrentCameraPos();
+    static float QCurrentLocationSpring();
+    static float QCurrentLocationPitchSpring();
+    static float QCurrentTargetSpring();
+    static const NiPoint3 &QLocationRadiusAdjustment();
+    static const NiPoint3 &QRotationOffset();
+    static void ResetContext();
+    static void ResetPath();
+    static void SetEnableFOVChange(bool);
 };   // 0xa8

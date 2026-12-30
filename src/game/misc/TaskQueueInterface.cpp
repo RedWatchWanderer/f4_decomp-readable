@@ -1417,6 +1417,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueActorMeleeAttack(Actor* apActor
 
 // @f4 0x140d598b0
 namespace ns_TaskQueueInterface_QueueActorKnockExplosion {
+struct BSPackedTask;
 extern "C" unsigned char TaskQueueInterface_bActive;
 extern "C" uint32_t TaskQueueInterface_ThreadID;
 extern "C" BSSpinLock ActiveQueueLock;

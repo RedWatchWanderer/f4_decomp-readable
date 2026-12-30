@@ -37,4 +37,9 @@ public:
     unsigned int uiDispatchX;   // 0x80
     unsigned int uiDispatchY;   // 0x84
     unsigned int uiSlice;   // 0x88
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ClearConstantGroup();
+    void SetDispatchValues(unsigned int, unsigned int);
 };   // 0x90

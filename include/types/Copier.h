@@ -31,4 +31,9 @@ public:
     __declspec(align(8)) uint8_t m_trackedData[0x8];   // hkRefPtr<hkPackfileData>, 0x70
     unsigned int m_allocatedOnHeap;   // 0x78
     unsigned int m_destroyOnCopy;   // 0x7c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void postFinishObjects();
+    hkVariant abortDeepCopy();
 };   // 0x80

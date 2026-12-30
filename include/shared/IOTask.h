@@ -22,4 +22,8 @@ public:
     void DecRefCount();
     unsigned char GetPriority() const;
     void SetPriority(unsigned char);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetTaskFinished() const;
 };

@@ -8,6 +8,7 @@
 class BGSImpactDataSet;
 class TESFile;
 
+class BSFixedString;
 class BGSFootstep : public TESForm
 {
 public:
@@ -17,4 +18,9 @@ public:
 
     BSFixedString TagString;   // 0x20
     BGSImpactDataSet *pImpactSet;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetTag(const BSFixedString &);
+    void SetImpactSet(BGSImpactDataSet *);
 };   // 0x30

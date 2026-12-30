@@ -11,6 +11,8 @@ class NiQuatTransform;
 class NiQuaternion;
 class NiRTTI;
 
+class NiCloningProcess;
+class NiObject;
 class NiBlendTransformInterpolator : public NiBlendInterpolator
 {
 public:
@@ -24,4 +26,9 @@ public:
     virtual bool Update(float, NiObjectNET *, NiQuatTransform &);
     bool StoreSingleValue(float, NiObjectNET *, NiQuatTransform &);
     bool BlendValues(float, NiObjectNET *, NiQuatTransform &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
+    void CreateCloneInPlace(NiBlendTransformInterpolator *, NiCloningProcess &);
 };   // 0x48

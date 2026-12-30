@@ -37,4 +37,17 @@ public:
     float m_fLifeSpan;   // 0x64
     float m_fLifeSpanVar;   // 0x68
     float m_fScale;   // 0x6c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float GetSpeed() const;
+    void SetSpeed(float);
+    void SetDeclination(float);
+    void SetDeclinationVar(float);
+    void SetPlanarAngle(float);
+    void SetPlanarAngleVar(float);
+    void SetInitialRadius(float);
+    void SetLifeSpan(float);
+    float GetScale() const;
+    void SetScale(float);
 };   // 0x70

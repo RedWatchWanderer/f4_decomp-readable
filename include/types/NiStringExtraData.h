@@ -20,4 +20,8 @@ public:
     const BSFixedString &GetValue() const;
 
     BSFixedString m_kString;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiStringExtraData *, NiCloningProcess &);
 };   // 0x20

@@ -14,4 +14,8 @@ public:
     CombatPath *pPath;   // 0x8
     unsigned int uiOldState;   // 0x10
     unsigned int uiNewState;   // 0x14
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    Actor *QAttacker() const;
 };   // 0x18

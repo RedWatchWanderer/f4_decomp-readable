@@ -30,4 +30,8 @@ public:
     static bool SphereTriFindIntersect(float, const NiBoundingVolume &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, float &, NiPoint3 &, bool, NiPoint3 &, NiPoint3 &);
 
     NiSphere m_kSphere;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool SphereSphereFindIntersect(float, const NiBoundingVolume &, const NiPoint3 &, const NiBoundingVolume &, const NiPoint3 &, float &, NiPoint3 &, bool, NiPoint3 &, NiPoint3 &);
 };   // 0x18

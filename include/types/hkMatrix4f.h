@@ -10,6 +10,7 @@ class hkSimdFloat32;
 class hkTransformf;
 class hkVector4f;
 
+struct hkResult;
 class hkMatrix4f
 {
 public:
@@ -38,4 +39,14 @@ public:
     hkVector4f m_col1;   // 0x10
     hkVector4f m_col2;   // 0x20
     hkVector4f m_col3;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkMatrix4f &getIdentity();
+    void set4x4RowMajor(const double *);
+    void set4x4RowMajor(const float *);
+    hkResult setInverse(const hkMatrix4f &, const hkSimdFloat32 &);
+    void setMulAffine(const hkMatrix4f &, const hkMatrix4f &);
+    bool isOk() const;
+    unsigned int isAffineTransformation() const;
 };   // 0x40

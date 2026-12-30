@@ -1,6 +1,7 @@
 // BSPortalGraphEntry: class
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
+#include "types/BSMultiBoundRoom.h"
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -40,4 +41,13 @@ public:
     bool bEnableAccumulation;   // 0x139
     int kRootVisibilityType;   // 0x13c
     unsigned int uiWorldID;   // 0x140
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const BSTArray<NiPointer<BSMultiBoundRoom>,BSTArrayHeapAllocator> &QRoomAccumList();
+    BSCompoundFrustum *QUnboundCompoundFrustum();
+    bool QVisibleUnboundSpace() const;
+    unsigned int QWorldID() const;
+    void SetWorldID(unsigned int);
+    void RemoveVisibilityFromMap(void *);
 };   // 0x148

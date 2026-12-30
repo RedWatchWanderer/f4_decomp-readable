@@ -8,4 +8,8 @@ class BSImagespaceShaderCopy : public BSImagespaceShader
 {
 public:
     virtual ~BSImagespaceShaderCopy();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyRenderTarget(int, int);
 };   // 0x240

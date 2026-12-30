@@ -19,4 +19,8 @@ public:
 
     __declspec(align(8)) uint8_t DataA[0x18];   // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAlloca, 0x0
     unsigned char ucIterating;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsInList(ActiveEffect *) const;
 };   // 0x20

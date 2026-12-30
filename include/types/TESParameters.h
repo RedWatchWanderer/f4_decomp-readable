@@ -19,4 +19,11 @@ public:
     static bool GetParamIsString(const FUNCTION_DATA &, unsigned int);
     static void *GetParameter(const FUNCTION_DATA &, unsigned int);
     static void SetParameter(FUNCTION_DATA &, unsigned int, void *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool GetParamIsScriptVariable(const FUNCTION_DATA &, unsigned int);
+    static bool GetParamIsVMScriptVariable(const FUNCTION_DATA &, unsigned int);
+    static bool GetParamIsVMRefOrAliasScript(const FUNCTION_DATA &, unsigned int);
+    static void SplitParameter(void *, unsigned short &, unsigned short &);
 };   // 0x1

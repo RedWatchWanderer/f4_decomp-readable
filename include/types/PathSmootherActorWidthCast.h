@@ -18,4 +18,9 @@ public:
     BSPathSmootherRayCastParams SmoothingParams;   // 0x0
     __declspec(align(8)) uint8_t rCostComputingRaycast[0x8];   // IPathSmootherRayCast &, 0x18
     float fRadius;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool CheckArcAgainstNavMesh(const BSFastNavmeshEdgeLocation &, const Sphere &, const AngleSinCosArc &, BSFastNavmeshEdgeLocation &) const;
+    bool CheckSegmentAgainstNavMesh(const BSFastNavmeshEdgeLocation &, const NiPoint3 &, BSFastNavmeshEdgeLocation &) const;
 };   // 0x28

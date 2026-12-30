@@ -25,4 +25,8 @@ public:
 
     unsigned int uiCurrentDecl;   // 0x118
     unsigned int uiCurrentTechniqueID;   // 0x11c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetTechniqueCount();
 };   // 0x120

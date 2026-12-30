@@ -8,6 +8,7 @@
 class hclClothInstance;
 class hkBool;
 
+class hclBuffer;
 class hclUpdateSomeVertexFramesOperator : public hclOperator
 {
 public:
@@ -28,4 +29,8 @@ public:
     hkBool m_updateNormals;   // 0xb8
     hkBool m_updateTangents;   // 0xb9
     hkBool m_updateBiTangents;   // 0xba
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void executeCpu(hclBuffer &) const;
 };   // 0xc0

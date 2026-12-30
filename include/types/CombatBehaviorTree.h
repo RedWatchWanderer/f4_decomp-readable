@@ -15,4 +15,8 @@ public:
 
     BSFixedString Name;   // 0x8
     CombatBehaviorTreeNode *pRoot;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static CombatBehaviorTreeNode *CreateLink(const char *);
 };   // 0x18

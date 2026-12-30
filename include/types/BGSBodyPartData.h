@@ -23,4 +23,11 @@ public:
 
     BGSBodyPart *pPartArray[26];   // 0x58
     __declspec(align(8)) uint8_t DefaultHitReactionData[0x28];   // BGSBodyPartDefs::HitReactionData, 0x128
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ClearParts();
+    void AddBodyPart(BGSBodyPart *);
+    void TestHavokLayer();
+    static void GenerateDefaultBodyPartData();
 };   // 0x150

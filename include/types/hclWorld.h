@@ -9,6 +9,9 @@
 class hclClothInstance;
 class hkJobQueue;
 
+class hclAction;
+class hclCollidable;
+class hclWorldListener;
 class hclWorld : public hkReferencedObject
 {
 public:
@@ -36,4 +39,17 @@ public:
     hkCriticalSection m_buffersCriticalSection;   // 0x70
     hkBool m_useLockedCache;   // 0x98
     hkBool m_onTheFlyNotifications;   // 0x99
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void registerWorldCollidable(const hclCollidable *);
+    void unregisterWorldCollidable(const hclCollidable *);
+    void addClothJobs(hkJobQueue *, int, float, void *, void *);
+    void addValidClothJobs(hkJobQueue *, int, float, void *);
+    void startStepMultiThreaded(hkJobQueue *, int, float, void *, void *);
+    void finishStepMultiThreaded(float);
+    void addWorldListener(hclWorldListener *);
+    void addAction(const hclAction *);
+    void firePostSimulateCallback(float);
+    void _fullClothInitStep(hkJobQueue *, float, bool, void *, void *);
 };   // 0xa0

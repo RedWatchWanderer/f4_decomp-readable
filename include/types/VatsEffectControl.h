@@ -1,6 +1,8 @@
 // VatsEffectControl: class
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
+#include "BSTArray_inst.h"
+#include "BSTArray.h"
 #include "f4_common.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
@@ -25,4 +27,9 @@ public:
     static unsigned int SetupVatsFlags(VatsEffectTarget &, bool);
     static unsigned int EnableVatsSegments(VatsEffectTarget &, NiAVObject &);
     static unsigned int RestoreOriginalSegments(VatsEffectTarget &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void KillSDM();
+    static void FindAvailableParts(BSTArray<unsigned int,BSTArrayHeapAllocator> &, NiAVObject *);
 };   // 0x1

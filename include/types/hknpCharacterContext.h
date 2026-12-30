@@ -28,4 +28,9 @@ public:
     float m_gain;   // 0x34
     hkVector4f m_previousSurfaceVelocity;   // 0x40
     int m_numUpdatesInCurrentState;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setState(int);
+    void setState(int, const hknpCharacterInput &, hknpCharacterOutput &);
 };   // 0x60

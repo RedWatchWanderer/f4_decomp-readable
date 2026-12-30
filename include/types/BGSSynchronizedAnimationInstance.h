@@ -16,6 +16,7 @@ struct CharacterData;
 class IDebugText;
 class NiTransform;
 
+class hkbCharacter;
 class BGSSynchronizedAnimationInstance : public BSIntrusiveRefCounted, public BSTEventSink<BSTransformDeltaEvent>
 {
 public:
@@ -52,4 +53,9 @@ public:
     unsigned int uiCharacterUpdated;   // 0xa4
     unsigned __int64 uiStartTime;   // 0xa8
     unsigned int uiProcessEventsLockCount;   // 0xb0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void PrepareActorForSyncAnim(Actor &);
+    void characterFailedSceneImpl(const hkbCharacter *) const;
 };   // 0xc0

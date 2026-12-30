@@ -6,10 +6,15 @@
 
 class NiRTTI;
 
+class NiObject;
 class NiPSysAirFieldAirFrictionCtlr : public NiPSysModifierFloatCtlr
 {
 public:
     virtual ~NiPSysAirFieldAirFrictionCtlr();
     virtual const NiRTTI *GetRTTI() const;
     virtual void GetTargetFloatValue(float &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
 };   // 0x60

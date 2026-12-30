@@ -50,4 +50,11 @@ public:
     BGSDecalEmitter *pDecalEmitter;   // 0xe8
     BSSoundHandle Sound1;   // 0xf0
     BSSoundHandle Sound2;   // 0xf8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiAVObject *GetParticleObject();
+    NiAVObject *GetFollowObject();
+    void StartSounds();
+    void StopSounds();
 };   // 0x100

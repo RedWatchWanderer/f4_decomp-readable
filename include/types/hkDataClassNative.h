@@ -7,6 +7,8 @@
 class hkClass;
 class hkDataWorldNative;
 
+class hkClassMember;
+struct hkDataClass_MemberInfo;
 class hkDataClassNative : public hkDataClassImpl
 {
 public:
@@ -14,4 +16,8 @@ public:
 
     const hkClass *m_class;   // 0x10
     hkDataWorldNative *m_world;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void fillMemberInfo(const hkClassMember &, hkDataClass_MemberInfo &) const;
 };   // 0x20

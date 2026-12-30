@@ -28,4 +28,8 @@ public:
 
     unsigned int m_uiPreviousIdx;   // 0x30
     bool m_bPreviousValue;   // 0x34
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
 };   // 0x38

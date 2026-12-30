@@ -9,4 +9,9 @@ class BGSGamebryoSequenceGeneratorHolderSingleton : public BSTSingletonSDM<BGSGa
 {
 public:
     virtual ~BGSGamebryoSequenceGeneratorHolderSingleton();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitSDM();
+    static void KillSDM();
 };   // 0x10

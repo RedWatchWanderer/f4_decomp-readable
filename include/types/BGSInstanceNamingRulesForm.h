@@ -14,4 +14,8 @@ public:
     virtual void CopyComponent(BaseFormComponent *);
 
     BGSInstanceNamingRules *pInstanceNamingRules;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const BGSInstanceNamingRules *QInstanceNamingRules() const;
 };   // 0x10

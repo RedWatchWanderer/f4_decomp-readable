@@ -12,6 +12,7 @@ class NiObjectNET;
 class NiRTTI;
 class NiStream;
 
+class BSFixedString;
 class NiExtraDataController : public NiSingleInterpController
 {
 public:
@@ -25,4 +26,10 @@ public:
 
     BSFixedString m_kExtraDataName;   // 0x50
     NiPointer<NiExtraData> m_spExtraData;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiExtraDataController *, NiCloningProcess &);
+    void GetExtraDataPointerFromName();
+    void SetExtraDataName(const BSFixedString &);
 };   // 0x60

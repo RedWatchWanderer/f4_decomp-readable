@@ -30,4 +30,9 @@ public:
     int iForceGamepadID;   // 0xa8
     bool bConnected;   // 0xac
     bool bListeningForInput;   // 0xad
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float NormalizeTriggerValue(const int, const float) const;
+    static float FLerp01(float, float, float);
 };   // 0xb0

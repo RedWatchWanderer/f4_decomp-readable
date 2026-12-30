@@ -16,6 +16,9 @@ class NiObject;
 class NiRTTI;
 class NiStream;
 
+class BSFixedString;
+class NiColorA;
+class NiTexture;
 class BSEffectShaderProperty : public BSShaderProperty
 {
 public:
@@ -39,4 +42,32 @@ public:
     BSParticleShaderCubeEmitter *pEnvCubeEmitter;   // 0x70
     const NiColor *pExternalEmitColor;   // 0x78
     unsigned int uiBaseTextureIndex;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSEffectShaderProperty *, NiCloningProcess &);
+    NiTexture *QBaseTexture() const;
+    NiTexture *QEnvMap() const;
+    NiTexture *QEnvMapMask() const;
+    void SetEnvmapTextureFilename(const BSFixedString &);
+    void SetEnvmapMaskTextureFilename(const BSFixedString &);
+    void SetNormalTextureFilename(const BSFixedString &);
+    NiTexture *QNormalMap();
+    void SetBaseTextureFilename(const BSFixedString &);
+    NiTexture *QGrayscaleTexture() const;
+    void SetGrayscaleTextureFilename(const BSFixedString &);
+    void SetClampMode(int);
+    void SetFalloffData(const NiColorA &);
+    float QBaseColorScale() const;
+    void SetEnvMapScale(const float);
+    void SetBaseColor(const NiColor &);
+    void SetBaseColor(const NiColorA &);
+    void SetBaseColorScale(float);
+    float QSoftFalloffDepth() const;
+    void SetSoftFalloffDepth(float);
+    void SetLightingInfluence(float);
+    static void SetBaseColorRecurse(NiAVObject *, const NiColorA &);
+    void SetExternalEmitColor(const NiColor *);
+    void SetEnvCubeEmitter(BSParticleShaderCubeEmitter *);
+    BSParticleShaderCubeEmitter *QEnvCubeEmitter() const;
 };   // 0x88

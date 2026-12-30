@@ -42,4 +42,10 @@ public:
     __declspec(align(8)) uint8_t m_annotationNameMap[0x18];   // hkStringMap<char const *,hkContainerHeapAllocator>, 0x40
     void *m_partitions;   // const hkaSkeleton::Partition *, 0x58
     short m_numPartitions;   // 0x60
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setBonePair(short, short);
+    void setAnnotationPair(void *, void *);
+    void setAnnotationNamePair(const char *, const char *);
 };   // 0x68

@@ -7,6 +7,7 @@
 
 class CombatPath;
 
+class BGSLoadFormBuffer;
 class CombatBehaviorPursueTarget : public CombatBehaviorAction
 {
 public:
@@ -14,4 +15,8 @@ public:
     void Update();
 
     NiPointer<CombatPath> spPath;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadGame(BGSLoadFormBuffer *);
 };   // 0x8

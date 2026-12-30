@@ -27,4 +27,8 @@ public:
     bool StartPlayerDialogue(TESObjectREFR *, int, TESTopicInfo *) const;
 
     BSReadWriteLock Lock;   // 0x4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool CheckCanSpeak(Actor *, bool) const;
 };   // 0xc

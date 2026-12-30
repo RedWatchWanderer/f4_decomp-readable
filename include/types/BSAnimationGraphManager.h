@@ -41,4 +41,8 @@ public:
     BSSpinLock slDependentManagerLock;   // 0xd0
     unsigned int uiActiveGraph;   // 0xd8
     unsigned int uiGenerateDepth;   // 0xdc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int QNumGraphs() const;
 };   // 0xe0

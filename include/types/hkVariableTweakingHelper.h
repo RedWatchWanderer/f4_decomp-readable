@@ -5,6 +5,7 @@
 
 class hkbBehaviorGraph;
 
+class hkClass;
 class hkVariableTweakingHelper
 {
 public:
@@ -19,4 +20,13 @@ public:
     __declspec(align(8)) uint8_t m_intIndices[0x10];   // hkArray<int,hkContainerHeapAllocator>, 0x58
     __declspec(align(8)) uint8_t m_realIndices[0x10];   // hkArray<int,hkContainerHeapAllocator>, 0x68
     __declspec(align(8)) uint8_t m_vector4Indices[0x10];   // hkArray<int,hkContainerHeapAllocator>, 0x78
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
+    int getBoolVariableIndex(const char *);
+    int getIntVariableIndex(const char *);
+    int getRealVariableIndex(const char *);
+    int getVector4VariableIndex(const char *);
+    void setTweakOn(const char *, bool);
 };   // 0x88

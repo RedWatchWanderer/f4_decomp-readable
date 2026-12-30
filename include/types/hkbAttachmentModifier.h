@@ -10,6 +10,10 @@ class hkbAttachmentSetup;
 class hkbContext;
 class hkbHandle;
 
+class hkClass;
+class hkbCharacter;
+class hkbEventProperty;
+class hkbSymbolIdMap;
 class hkbAttachmentModifier : public hkbModifier
 {
 public:
@@ -32,4 +36,9 @@ public:
     uint8_t m_oldMotionType[0x1];   // hkEnum<enum hkbRigidBodySetup::Type,unsigned char>, 0xc0
     int m_oldFilterInfo;   // 0xc4
     hkbAttachmentInstance *m_attachment;   // 0xc8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
+    void sendEventToCharacter(const hkbContext &, const hkbEventProperty &, hkbSymbolIdMap *, hkbCharacter *);
 };   // 0xd0

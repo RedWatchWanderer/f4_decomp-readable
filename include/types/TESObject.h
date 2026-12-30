@@ -32,4 +32,11 @@ public:
     void GetLODFlatFileName(TESObjectREFR *, char *);
     void GetDirectionalMaterialFilename(TESObjectREFR *, char *, bool);
     void GetScaledDirectionalMaterialFilename(TESObjectREFR *, char *, bool);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetModelCount();
+    void ClearRequesterHandle(TESObjectREFR *);
+    static NiAVObject *FindGeometryByName(NiAVObject *, const char *);
+    void GetScaledModelFileName(TESObjectREFR *, char *);
 };   // 0x20

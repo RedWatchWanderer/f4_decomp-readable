@@ -10,6 +10,7 @@ class hkbAnimationBindingWithTriggers;
 class hkbClipGenerator;
 class hkbContext;
 
+class BSAnimationGraphManager;
 class AnimationFileManagerSingleton : public IAnimationClipLoaderSingleton, public BSTSingletonSDM<AnimationFileManagerSingleton,BSTSingletonSDMOpStaticBuffer>
 {
 public:
@@ -18,4 +19,9 @@ public:
     bool LoadSavedIdle(const BSFixedString &, unsigned __int64) const;
     void Update();
     virtual hkbAnimationBindingWithTriggers *GetBindingForDynamicClipImpl(const hkbContext &, hkbClipGenerator &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitSDM();
+    bool ClearAllLoadedIdlesForGraphManager(const BSAnimationGraphManager &);
 };   // 0x10

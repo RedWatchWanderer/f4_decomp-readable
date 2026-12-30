@@ -33,4 +33,8 @@ public:
     __declspec(align(8)) uint8_t ConditionBoy[0x20];   // BSTValueEventSource<ConditionBoyEvent>, 0x1320
     CalculateCompassMarkersFunctor CompassMarkerFunctor;   // 0x1340
     BSSpinLock CompassMarkerArrayLock;   // 0x1398
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void UpdateHUDModels();
 };   // 0x13a0

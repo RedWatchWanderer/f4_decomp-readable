@@ -7,6 +7,7 @@
 class NiRTTI;
 class NiStream;
 
+class NiObject;
 class NiPSysModifierActiveCtlr : public NiPSysModifierBoolCtlr
 {
 public:
@@ -15,4 +16,8 @@ public:
     virtual void SaveBinary(NiStream &);
     virtual void GetTargetBoolValue(bool &);
     virtual void SetTargetBoolValue(bool);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
 };   // 0x60

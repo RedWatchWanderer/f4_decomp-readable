@@ -22,6 +22,7 @@ class TESForm;
 class TESObjectREFR;
 class bhkPickData;
 
+class BGSEncounterZone;
 class CombatUtilities
 {
 public:
@@ -130,4 +131,22 @@ public:
     static void GetAimAnglesFromVector(const NiPoint3 &, const NiPoint3 &, float &, float &);
     static void GetAimAnglesFromVector(const NiPoint3 &, float &, float &);
     static bool CheckFiringArc(const NiPoint3 &, const NiPoint3 &, float, float);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static float GetForwardExtent(const TESObjectREFR &);
+    static float GetForwardCollisionExtent(const TESObjectREFR &);
+    static bool CalculateObstacleLOS(const NiPoint3 &, const NiPoint3 &, NiPoint3 *, TESObjectREFR **, float *);
+    static bool IsActorUsingRanged(Actor *);
+    static bool CanActorExistInTargetSpace(Actor *, Actor *);
+    static float CalculateAnticipatedDistance(TESObjectREFR *, TESObjectREFR *, float);
+    static float CalculateAnticipatedMeleeDistanceSquared(Actor *, Actor *, float);
+    static bool CheckEncounterZoneBoundary(BGSEncounterZone *, BGSEncounterZone *);
+    static bool CheckEncounterZoneBoundary(Actor *, BGSEncounterZone *);
+    static bool IsSecondaryItem(const BGSObjectInstance &);
+    static float CalculateAttackRange(Actor *, TESObjectREFR *);
+    static float CalculateMeleeAttackRange(Actor *, TESObjectREFR *);
+    static float CalculatePrimaryAttackRange(Actor *, TESObjectREFR *);
+    static float CalculateItemAttackRange(Actor *, TESObjectREFR *);
+    static bool CheckLocationBetween(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &);
 };   // 0x1

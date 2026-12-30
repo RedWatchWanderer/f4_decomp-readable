@@ -28,6 +28,7 @@ namespace LipSynchAnimDB {
 typedef BSResource::RHandleType<BSResource::Entry<LipSynchAnim*, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits> >::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits> > LipResourceHandle;
 
 // shared/bsfacegen/bsfacegenanimationdata.h  (size 0x2e8)
+class BSFixedString;
 class BSFaceGenAnimationData
 {
 public:
@@ -79,4 +80,15 @@ protected:
     bool UpdateMorphsFromLip(float afDeltaTime);   // 0x140667e50
     void ReleaseLipHandleIfFinished();   // 0x140668040
     void BlinkEyes(float afAmount);   // 0x1406683c0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void UpdateBlinking(float);
+    static const BSFixedString &Tag();
+    static float GetSpeechDelay();
+    float GetMorphValue(unsigned int) const;
+    void ResetCurrentMorphsForDeath(float);
+    bool TransitionToExpression(const BSFixedString &);
+    const BSFixedString &GetEmotionalExpression() const;
+    const char *GetBlinkStateString();
 };

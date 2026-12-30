@@ -11,6 +11,7 @@ class hknpRefWorldCinfo;
 class hknpShape;
 class hknpWorld;
 
+class hknpPhysicsSystemData;
 class hknpPhysicsSceneData : public hkReferencedObject
 {
 public:
@@ -23,4 +24,9 @@ public:
 
     __declspec(align(8)) uint8_t m_systemDatas[0x10];   // hkArray<hkRefPtr<hknpPhysicsSystemData>,hkContainerHeapAllocator>, 0x10
     hknpRefWorldCinfo *m_worldCinfo;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hknpPhysicsSystemData *getSystemByName(const char *);
+    const hknpPhysicsSystemData *getBodySystem(hknpBodyId &) const;
 };   // 0x28

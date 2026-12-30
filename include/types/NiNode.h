@@ -65,4 +65,8 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;   // 0x120
     BSTAtomicValue<unsigned int> DirtyState;   // 0x138
     float fMeshLODFadeAmount;   // 0x13c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool SameTopology(NiAVObject *, NiAVObject *);
 };   // 0x140

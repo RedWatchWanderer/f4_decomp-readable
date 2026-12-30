@@ -9,6 +9,7 @@
 class BGSLoadFormBuffer;
 class CombatBehaviorThread;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorParallel : public CombatBehaviorNode
 {
 public:
@@ -19,4 +20,8 @@ public:
 
     BSTArray<CombatBehaviorThread *,BSTArrayHeapAllocator> ChildThreadArray;   // 0x0
     __declspec(align(4)) uint8_t Flags[0x4];   // CombatFlagsT<int>, 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x20

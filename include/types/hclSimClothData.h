@@ -46,4 +46,8 @@ public:
     unsigned int m_numLandscapeCollidableParticles;   // 0x148
     hkBool m_doNormals;   // 0x14c
     __declspec(align(8)) uint8_t m_transferMotionData[0x30];   // hclSimClothData::TransferMotionData, 0x150
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void disableTransferMotion();
 };   // 0x180

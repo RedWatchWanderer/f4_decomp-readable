@@ -24,4 +24,10 @@ public:
     float m_thetaMax;   // 0xa4
     float m_radius;   // 0xa8
     int m_numSegments;   // 0xac
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkVector4f getPerp();
+    float getThetaMin();
+    float getRadius();
 };   // 0xb0

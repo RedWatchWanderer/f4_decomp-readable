@@ -9,4 +9,8 @@ public:
     bool HasIcons() const;
 
     unsigned __int64 pEffectIconA[4];   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned __int64 GetMergedField() const;
 };   // 0x20

@@ -7,6 +7,7 @@
 
 class BSPathingStreamRead;
 
+class BSPathingStreamWrite;
 struct OptWarpToMessage
 {
 public:
@@ -15,4 +16,8 @@ public:
     BSPathingLocation Location;   // 0x0
     NiPoint3 Angle;   // 0x30
     unsigned int uiMessageCount;   // 0x3c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Write(BSPathingStreamWrite &) const;
 };   // 0x40

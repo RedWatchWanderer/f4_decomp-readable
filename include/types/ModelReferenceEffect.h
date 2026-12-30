@@ -43,4 +43,9 @@ public:
     NiPointer<BGSArtObjectCloneTask> spCloneTask;   // 0xc0
     NiPointer<NiAVObject> spArtObject3D;   // 0xc8
     unsigned int uiFlags;   // 0xd0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void DetachHitEffectArt();
+    void RestoreLoadedAnimationData();
 };   // 0xd8

@@ -11,4 +11,8 @@ public:
     bool Check() const;
     float RemainingTime() const;
     void Clear();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float ElapsedTime() const;
 };

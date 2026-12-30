@@ -61,4 +61,10 @@ public:
     unsigned short m_usLastRotIdx;   // 0x42
     unsigned short m_usLastScaleIdx;   // 0x44
     bool bPose;   // 0x46
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetPoseTranslate(NiPoint3);
+    void SetPoseRotate(NiQuaternion);
+    void SetPoseScale(float);
 };   // 0x48

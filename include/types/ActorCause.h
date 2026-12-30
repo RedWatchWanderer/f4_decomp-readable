@@ -26,4 +26,11 @@ public:
     NiPoint3 kOrigin;   // 0x4
     int iActorCauseID;   // 0x10
     int iRefCount;   // 0x14
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Invalidate();
+    int GetRefCount();
+    void LoadGame(BGSLoadGameBuffer *);
+    static void RevertActorCausesList(BGSLoadGameBuffer *);
 };   // 0x18

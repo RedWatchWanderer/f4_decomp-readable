@@ -35,4 +35,26 @@ public:
     static float AVDeriveFatigueAPMax(const ActorValueOwner *, const ActorValueInfo &);
     static void ModEarnedExperience(float, float &);
     static int GetIntelligenceLevel(unsigned int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static float RandomHour(float, float);
+    static float GetSpeechChallangeXP(int, TESObjectREFR *);
+    static float GetWaterKnockdownMult(int);
+    static float GetFollowRadiusStop(float);
+    static float GetFollowRadiusSlow(float);
+    static float GetFollowRadiusStartMoving(float);
+    static float GetFollowRadiusMatchSpeed(float);
+    static float GetFollowRadiusWalk(float);
+    static float ComputeTimeTillNextIdle(int);
+    static float AVDeriveUnarmedDamage(const ActorValueOwner *, const ActorValueInfo &);
+    static float AVDeriveMeleeDamage(const ActorValueOwner *, const ActorValueInfo &);
+    static float AVDeriveRegenRate(const ActorValueOwner *, const ActorValueInfo &);
+    static float AVDeriveVoiceRate(const ActorValueOwner *, const ActorValueInfo &);
+    static float AVDeriveBowSpeedBonus(const ActorValueOwner *, const ActorValueInfo &);
+    static const ActorValueInfo *DetermineStimpakTarget(const Actor &);
+    static float AVDeriveActionPoints(const ActorValueOwner *, const ActorValueInfo &);
+    static float AVDeriveCarryWeight(const ActorValueOwner *, const ActorValueInfo &);
+    static float AVDeriveHealth(const ActorValueOwner *, const ActorValueInfo &);
+    static float AVDeriveRadHealthMax(const ActorValueOwner *, const ActorValueInfo &);
 };   // 0x1

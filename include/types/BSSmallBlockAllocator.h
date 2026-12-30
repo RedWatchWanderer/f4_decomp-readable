@@ -37,4 +37,9 @@ public:
     void *pMegaBlockCurrAlloc;   // BSSmallBlockAllocator::MegaBlockPage *, 0x1258
     unsigned int TotalFreeBlockPages;   // 0x1260
     bool bAllowDecommits;   // 0x1264
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int QTotalPools() const;
+    void RequestDecommit();
 };   // 0x1268

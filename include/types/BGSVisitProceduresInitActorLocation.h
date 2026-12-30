@@ -22,4 +22,11 @@ public:
     bool bLookingForSafePos;   // 0x1f
     bool bAllowMovingToSafePos;   // 0x20
     bool bLocationFound;   // 0x21
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const bool QLookingForSafePos() const;
+    void SetRandomizeLocation(bool);
+    void SetRandomizeLocationAtPerimeter(bool);
+    void SetAllowMovingToSafePos(bool);
 };   // 0x28

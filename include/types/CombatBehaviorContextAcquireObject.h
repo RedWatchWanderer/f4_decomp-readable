@@ -10,6 +10,7 @@ class BGSLoadFormBuffer;
 class CombatAcquireObject;
 class CombatPath;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorContextAcquireObject : public CombatBehaviorContext<CombatBehaviorContextAcquireObject>
 {
 public:
@@ -25,4 +26,13 @@ public:
     CombatAcquireObject Object;   // 0x0
     CombatAcquireObject SecondaryObject;   // 0x30
     NiPointer<CombatPath> spPath;   // 0x60
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const CombatAcquireObject &QObject() const;
+    const CombatAcquireObject &QSecondaryObject() const;
+    bool QHasSecondaryObject() const;
+    void SetObject(const CombatAcquireObject &);
+    void SetSecondaryObject(const CombatAcquireObject &);
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x68

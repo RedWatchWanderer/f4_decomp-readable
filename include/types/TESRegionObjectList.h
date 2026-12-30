@@ -16,4 +16,11 @@ public:
 
     bool bOwnsTESRegionObjectMemory;   // 0x18
     unsigned int iCount;   // 0x1c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool RemoveTOL(TESRegionObject *);
+    bool IsInListTOL(TESRegionObject *, bool, bool);
+    TESRegionObject *FindByFormID(unsigned int);
+    TESRegionObject *CheckForZeroRadius(TESRegionObject *);
 };   // 0x20

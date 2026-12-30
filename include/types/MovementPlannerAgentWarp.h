@@ -13,6 +13,7 @@ class IMovementControllerRegisterInterface;
 class MovementPlannerAgentReturnDataSmallDelta;
 struct MovementPlannerUpdateDataSmallDelta;
 
+class BSFixedString;
 class MovementPlannerAgentWarp : public MovementPlannerAgent, public IMovementSetWarp
 {
 public:
@@ -33,4 +34,9 @@ public:
     BSSpinLock Lock;   // 0xb8
     bool ForceWarpBehavior;   // 0xc0
     bool DisableWarping;   // 0xc1
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassAgentType();
+    static unsigned char QClassAgentSaveType();
 };   // 0xc8

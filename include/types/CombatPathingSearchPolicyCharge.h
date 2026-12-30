@@ -25,4 +25,8 @@ public:
     NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;   // 0x18
     NiPointer<CombatChargingSearchData> spSearchData;   // 0x20
     __declspec(align(8)) uint8_t NodeMap[0x30];   // BSTHashMap<unsigned int,BSTTuple<unsigned char,bool>,BSTDefaultScatterTable>, 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
 };   // 0x58

@@ -16,4 +16,11 @@ public:
     TESObjectREFR *pClosestLandMarker;   // 0x10
     float fClosestCrashMarkerDistanceSquared;   // 0x18
     TESObjectREFR *pClosestCrashMarker;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    TESObjectREFR *QClosestLandMarker() const;
+    TESObjectREFR *QClosestCrashMarker() const;
+    float QClosestLandMarkerDistanceSquared() const;
+    float QClosestCrashMarkerDistanceSquared() const;
 };   // 0x28

@@ -8,6 +8,8 @@ class BGSPackageDataList;
 class IProcedureTreeExecState;
 class TESQuest;
 
+class ActorPackage;
+class IVisitProcedures;
 class BGSProcessContext
 {
 public:
@@ -25,4 +27,17 @@ public:
     bool bNodeDone;   // 0x10
     bool bNodeSucceeded;   // 0x11
     bool bSuccessCompletesPackage;   // 0x12
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QIsNodeDone() const;
+    bool QNodeSucceeded() const;
+    bool QNodeFailed() const;
+    ActorPackage &QActorPackage();
+    const ActorPackage &QActorPackage() const;
+    IVisitProcedures &QVisitor() const;
+    bool QLoadIntoFurniture() const;
+    void SetPackageDone(bool);
+    void SetContinueProcessing(bool);
+    void SetProcedureControlsSpeedAtPathEnd();
 };   // 0x18

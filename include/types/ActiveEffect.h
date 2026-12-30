@@ -1,6 +1,8 @@
 // ActiveEffect: class
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
+#include "shared/DynamicMemoryManagementPol.h"
+#include "shared/BSStringT.h"
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSSimpleList.h"
@@ -22,6 +24,7 @@ class ReferenceEffect;
 class TESBoundObject;
 class TESObjectREFR;
 
+class ActiveEffectReferenceEffectController;
 class ActiveEffect : public BSIntrusiveRefCounted
 {
 public:
@@ -98,4 +101,16 @@ public:
     int eConditionStatus;   // 0x88
     unsigned short usUniqueID;   // 0x8c
     int eCastingSource;   // 0x90
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void StopHitEffects();
+    void SetEnchantmentSource(TESBoundObject *, bool);
+    void RemoveHitEffect(ReferenceEffect *);
+    bool FromWornEnchantment() const;
+    void SetLoadCasting(bool);
+    unsigned short QUniqueID() const;
+    void GetDescription(BSStringT<char,-1,DynamicMemoryManagementPol> &, const char *, const char *);
+    void StartHitEffects();
+    ActiveEffectReferenceEffectController &QHitEffectController();
 };   // 0x98

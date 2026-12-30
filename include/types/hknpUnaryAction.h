@@ -7,6 +7,7 @@
 
 struct hknpBodyId;
 
+class hkClass;
 class hknpUnaryAction : public hknpAction
 {
 public:
@@ -15,4 +16,8 @@ public:
     virtual void removeBody(hknpBodyId);
 
     hknpBodyId m_bodyId;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x20

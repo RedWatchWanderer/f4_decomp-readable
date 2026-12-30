@@ -8,6 +8,7 @@ class BSTaskletData;
 class BSTaskletGroupData;
 class BSTaskletManagerCallback;
 
+class BSTaskletGroup;
 class BSTaskletManager
 {
 public:
@@ -29,4 +30,11 @@ public:
     bool bAvailable;   // 0x8
     bool bSignaled;   // 0x9
     BSCountedSemaphore InstanceSema;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool CreateTaskGroup(BSTaskletGroup &);
+    void DestroyTaskGroup(BSTaskletGroup &, bool);
+    void OnStartup();
+    void OnExit();
 };   // 0x20

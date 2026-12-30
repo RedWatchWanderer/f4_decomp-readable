@@ -26,6 +26,7 @@ class bhkPickData;
 class bhkWorld;
 struct hknpCollisionResult;
 
+class BSSoundHandle;
 class MagicCaster
 {
 public:
@@ -102,4 +103,16 @@ public:
     float fMagnitudeOverride;   // 0x3c
     float fNextTargetUpdate;   // 0x40
     float fProjectileTimer;   // 0x44
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int QMagicCasterState() const;
+    unsigned int GetMagicCasterFormID();
+    static MagicCaster *GetMagicCasterByNumericID(unsigned int);
+    bool GetIsReRelease() const;
+    bool QIsCasting() const;
+    BSSoundHandle &GetSoundHandle(int);
+    void StopCastingSounds();
+    void ReleaseSound(int);
+    void StartCharge();
 };   // 0x48

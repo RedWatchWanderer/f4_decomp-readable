@@ -12,6 +12,7 @@ class BGSSaveGameBuffer;
 class CombatNavmeshSearch;
 class CombatNavmeshSearchNode;
 
+class NiPoint3;
 class CombatPathingGoalPolicySearch : public CombatPathingGoalPolicy
 {
 public:
@@ -26,4 +27,9 @@ public:
     NiPoint3 SearchLocation;   // 0x30
     NiPoint3 GoalLocation;   // 0x3c
     __declspec(align(8)) uint8_t spLOSMap[0x8];   // BSTSmartPointer<BSPathingLOSMap,BSTSmartPointerIntrusiveRefCount>, 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int IsGoal(const CombatNavmeshSearchNode &);
+    bool GetGoalLocation(NiPoint3 &);
 };   // 0x50

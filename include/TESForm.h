@@ -37,6 +37,7 @@ class Actor;
 class BGSLoadGameBuffer;
 class BSFixedStringCS;
 class BaseFormComponent;
+class BGSSaveGameBuffer;
 class TESForm : public BaseFormComponent
 {
 public:
@@ -183,4 +184,49 @@ public:
     const BaseFormComponent *GetFormComponent(unsigned int) const;
     static void InitializeFormDataStructures();
     void FreeFormBuffer();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const char *GetFormTypeName() const;
+    static const char *GetFormTypeName(unsigned char);
+    static BaseFormComponent *GetFormComponentFromForm(TESForm *, unsigned int, unsigned int);
+    unsigned int GetDataSizeAdded();
+    static bool IsUnloadedFormID(unsigned int);
+    static void SaveGameUnloadedFormData(BGSSaveGameBuffer *);
+    static void RevertUnloadedFormData(BGSLoadGameBuffer *);
+    static TESForm *GetFormByString(const char *, char);
+    TESFile *GetOwnerMaster() const;
+    bool IsInFile(TESFile *);
+    ENUM_FORM_ID GetFormType() const;
+    void SetFormType(ENUM_FORM_ID);
+    static ENUM_FORM_ID GetFormTypeFromString(const char *);
+    bool GetUnlocked() const;
+    bool QUsedAsMovingPlatform() const;
+    bool GetNonOccluder() const;
+    bool GetNoAIAcquire() const;
+    bool GetReflectedByAutoWater() const;
+    bool GetChildCanUse() const;
+    bool GetInPlaceableWater();
+    bool GetHiResFirstPerson() const;
+    static bool CanBeOnLocalMap(ENUM_FORM_ID);
+    bool GetMustBeVisibleDistant() const;
+    bool GetResetDestruct() const;
+    bool GetVATSTargetOverride() const;
+    void SetIgnore(bool);
+    void SetUnlockedFlag(bool);
+    void SetTreatAsPowerFlag(bool);
+    void SetRandomAnim(bool);
+    void SetIgnoreFriendlyHits(bool);
+    void SetObstacle(bool);
+    void SetNoAIAcquire(bool);
+    void SetReflectedByAutoWater(bool);
+    void SetLockMultiBound(bool);
+    void SetChildCanUse(bool);
+    void SetPersistentFlag(bool);
+    void SetEmpty(bool);
+    void SetResetDestruct(bool);
+    void SetVATSTargetOverride(bool);
+    void SetHasResults(bool);
+    void InitAllComponents();
+    bool FormIDMatchesWithoutIndex(unsigned int) const;
 };

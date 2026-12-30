@@ -13,4 +13,8 @@ public:
 
     ManualCountdownTimer LocationTextDisplayTimer;   // 0xf8
     BSFixedString MostRecentLocationText;   // 0x108
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ShowLocationText(const char *);
 };   // 0x110

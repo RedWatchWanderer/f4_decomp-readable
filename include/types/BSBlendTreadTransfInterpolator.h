@@ -21,4 +21,9 @@ public:
     bool BlendValues(float, NiObjectNET *, NiQuatTransform &);
 
     float fCurrLerp;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSBlendTreadTransfInterpolator *, NiCloningProcess &);
+    float QCurrLerp();
 };   // 0x50

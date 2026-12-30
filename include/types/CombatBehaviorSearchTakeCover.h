@@ -13,6 +13,7 @@ class CombatCoverSearch;
 class CombatCoverSearchResult;
 class CombatPath;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorSearchTakeCover : public CombatBehaviorAction
 {
 public:
@@ -26,4 +27,8 @@ public:
     NiPointer<CombatCoverLocation> spCoverLocation;   // 0x18
     NiPointer<CombatAimController> spAimController;   // 0x20
     AITimer WaitTimer;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x30

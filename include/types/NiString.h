@@ -62,4 +62,13 @@ public:
     char *vformat(const char *, char *);
 
     char *m_kHandle;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsEmpty() const;
+    void Empty();
+    static NiString FromBool(bool);
+    static NiString FromPoint3(NiPoint3 &);
+    static NiString FromRGB(NiColor &);
+    void SetBuffer(char *&);
 };   // 0x8

@@ -9,6 +9,7 @@
 class BGSLoadFormBuffer;
 class CombatPath;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorFallback : public CombatBehaviorAction
 {
 public:
@@ -19,4 +20,8 @@ public:
     NiPointer<CombatPath> spPath;   // 0x0
     AITimer CheckPathTimer;   // 0x8
     AITimer WaitTimer;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x18

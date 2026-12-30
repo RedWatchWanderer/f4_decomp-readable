@@ -18,4 +18,12 @@ public:
     bool RemoveBone(const BSFixedString &);
 
     __declspec(align(8)) uint8_t mBoneNames[0x30];   // BSTHashMap<BSFixedString,NiAVObject *,BSTDefaultScatterTable>, 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AddBone(NiAVObject *);
+    void RefreshMap(NiAVObject *);
+    static void Create(NiAVObject *);
+    static const BSFixedString &QTag();
+    void CreateBoneMap(NiAVObject *);
 };   // 0x48

@@ -10,6 +10,7 @@ class TESForm;
 class TESQuest;
 class TESQuestStageItem;
 
+class TESFile;
 class TESQuestStage
 {
 public:
@@ -20,4 +21,12 @@ public:
 
     BSTArray<TESQuestStageItem *,BSTArrayHeapAllocator> ListStageItemsA;   // 0x0
     QUEST_STAGE_DATA m_Data;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AddStageItem(TESQuestStageItem *);
+    TESQuestStageItem *GetStageItemAt(unsigned int) const;
+    void Load(TESFile *);
+    void RemoveStageItem(TESQuestStageItem *);
+    bool GetKeepInstance() const;
 };   // 0x20

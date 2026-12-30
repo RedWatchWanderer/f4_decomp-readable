@@ -27,4 +27,14 @@ public:
     TESForm *pDeathObject;   // 0x38
     int eCauseofDeath;   // 0x40
     int eLastHitLimb;   // 0x44
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetCauseofDeath(int);
+    int GetCauseofDeath() const;
+    void SetDeathObject(TESForm *);
+    void SetLastHitLimb(int);
+    int GetLastHitLimb() const;
+    void SetEaten(bool);
+    bool CheckDismemberedLimbsIdentical(ExtraDismemberedLimbs *);
 };   // 0x48

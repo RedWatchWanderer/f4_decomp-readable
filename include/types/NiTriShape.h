@@ -18,4 +18,9 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &);
     virtual void LoadBinary(NiStream &);
     virtual void SaveBinary(NiStream &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiTriShape *, NiCloningProcess &);
+    static NiObject *CreateObject();
 };   // 0x150

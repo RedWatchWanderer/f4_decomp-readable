@@ -25,6 +25,8 @@ class TESObjectCELL;
 class TESWorldSpace;
 struct hknpBSMaterialProperties;
 
+struct CHAR_NORM;
+struct tagRECT;
 class TESObjectLAND : public TESForm, public TESChildCell
 {
 public:
@@ -106,4 +108,24 @@ public:
     TESObjectCELL *pParentCell;   // 0x30
     NiPointer<QueuedFile> spQueuedTextures;   // 0x38
     void *pLoadedData;   // TESObjectLAND::LoadedLandData *, 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AssignTexture(const COORD_DATA &, TESLandTexture *);
+    void AssignTexture(const NiPoint3 &, TESLandTexture *);
+    static TESLandTexture *GetDefaultTexture();
+    TESLandTexture *GetDefaultTexture(unsigned char);
+    void GetWorldCellXY(float &, float &) const;
+    bool VertexInRect(tagRECT *, const NiPoint3 &);
+    bool HasVertices() const;
+    static unsigned short *GetDefTriListBLOCK();
+    static void InitializeStatics();
+    static void KillStatics();
+    void InitDistantTextureBlending();
+    void SetVertex(int, int, const NiPoint3 &);
+    void SetNormal(int, int, const NiPoint3 &);
+    void SetNormal(int, int, const CHAR_NORM &);
+    static void UpdateGPUShaderBuffers();
+    static void ClearLandShaderBuffers();
+    static void DebugOutputLandShaderData();
 };   // 0x48

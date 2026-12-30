@@ -6,6 +6,7 @@
 #include "types/hkBool.h"
 #include "types/hkbModifier.h"
 
+class hkbContext;
 class BSEventEveryNEventsModifier : public hkbModifier
 {
 public:
@@ -18,4 +19,8 @@ public:
     hkBool m_randomizeNumberOfEvents;   // 0x7a
     int m_numberOfEventsSeen;   // 0x7c
     signed char m_calculatedNumberOfEventsBeforeSend;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ChooseNewRandomNumber(const hkbContext &);
 };   // 0x88

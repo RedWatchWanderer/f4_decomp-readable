@@ -9,6 +9,7 @@
 class BGSLoadFormBuffer;
 class CombatInventoryItem;
 
+class BGSSaveFormBuffer;
 class CombatEquipment
 {
 public:
@@ -26,4 +27,11 @@ public:
     float fEquipmentOptimalRange;   // 0x20
     float fEquipmentMinimumRange;   // 0x24
     unsigned short usUsedSlots;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float QEquipmentScore() const;
+    float QEquipmentMaxRange() const;
+    float QEquipmentOptimalRange() const;
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x30

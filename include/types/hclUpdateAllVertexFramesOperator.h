@@ -5,6 +5,7 @@
 #include "shared/hclOperator.h"
 #include "types/hkBool.h"
 
+class hclBuffer;
 class hclUpdateAllVertexFramesOperator : public hclOperator
 {
 public:
@@ -21,4 +22,8 @@ public:
     hkBool m_updateNormals;   // 0x88
     hkBool m_updateTangents;   // 0x89
     hkBool m_updateBiTangents;   // 0x8a
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void executeCpu(hclBuffer &) const;
 };   // 0x90

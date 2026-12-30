@@ -28,4 +28,8 @@ public:
     bool QData() const;
     virtual void SaveGame(BGSSaveFormBuffer *) const;
     virtual void InitLoadGame(BGSLoadFormBuffer *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QTypeS();
 };   // 0x10

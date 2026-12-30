@@ -17,4 +17,8 @@ public:
     void SetMarkerUsed(unsigned int, Actor &, bool);
 
     BSTArray<MarkerUsedData,BSTArrayHeapAllocator> UsedMarkerArray;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool HasUsedMarker() const;
 };   // 0x30

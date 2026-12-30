@@ -27,4 +27,9 @@ public:
     unsigned short FailThreshold;   // 0x6
     unsigned short FramesToSkip;   // 0x8
     unsigned short FramesToWaitAfterWarp;   // 0xa
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ClearFailCount();
+    float GetDistanceToCurrentGoal(const Actor &);
 };   // 0xc

@@ -12,6 +12,7 @@ class BGSSaveFormBuffer;
 struct PerkRankData;
 struct ReferenceCountedPerk;
 
+class PerkRankVisitor;
 class Perks
 {
 public:
@@ -27,4 +28,10 @@ public:
     BSTArray<PerkRankData *,BSTArrayHeapAllocator> *pPerkRankA;   // 0x0
     BSTArray<BGSPerk *,BSTArrayHeapAllocator> *pPermanentPerksA;   // 0x8
     BSTArray<ReferenceCountedPerk,BSTArrayHeapAllocator> *pTemporaryPerksA;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void RemovePerk(Actor &, BGSPerk *);
+    void RemoveTemporaryPerk(Actor &, BGSPerk *);
+    void ForEachPerk(PerkRankVisitor &);
 };   // 0x18

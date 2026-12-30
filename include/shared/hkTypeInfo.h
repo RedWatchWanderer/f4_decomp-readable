@@ -14,4 +14,9 @@ struct hkTypeInfo
 public:
     // src: PC_PDB_2019 (the methods that the source calls)
     void finishLoadedObjectWithoutTracker(void *, int) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const char *getTypeName() const;
+    const void *getVtable() const;
 };

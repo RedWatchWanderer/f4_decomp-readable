@@ -33,4 +33,9 @@ public:
     unsigned int iHeadTargetValue;   // 0x80
     float fHeadTrackChangeTimer;   // 0x84
     TESTopic *pCurrentTopic;   // 0x88
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BGSSoundOutput *QSoundOutputModel() const;
+    TESTopic *QCurrentTopic() const;
 };   // 0x90

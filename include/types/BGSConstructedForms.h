@@ -7,10 +7,18 @@
 
 struct ConstructFormData;
 
+class TESForm;
 class BGSConstructedForms
 {
 public:
     void SetAllocSize(unsigned int);
 
     BSTArray<ConstructFormData,BSTArrayHeapAllocator> FormsArray[3];   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Clear();
+    void AddFormData(ConstructFormData &);
+    bool FindForm(unsigned int) const;
+    bool FindForm(TESForm *) const;
 };   // 0x48

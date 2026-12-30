@@ -6,6 +6,7 @@
 
 class NiPoint3;
 
+class BSFixedString;
 class IMovementPlannerDirectControl : public IMovementInterface
 {
 public:
@@ -15,4 +16,8 @@ public:
     virtual void SetTargetSpeed(float);
     virtual void SetTargetAngle(const NiPoint3 &);
     virtual void ClearPlannerDirectControl();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassType();
 };   // 0x8

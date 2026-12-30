@@ -48,4 +48,10 @@ public:
     BGSFootstepSet *pFootstepSet;   // 0x208
     BGSArtObject *pArtObject;   // 0x210
     void *pScaleModifiers[2];   // BSTHashMap<BSFixedString,NiPoint3,BSTDefaultScatterTable> *, 0x218
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    TESModel *GetBipedTESModel1stPerson(SEX);
+    void SetBipedModel(SEX, const char *);
+    void UpdateRangeValues();
 };   // 0x228

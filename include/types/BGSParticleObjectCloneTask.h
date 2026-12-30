@@ -17,4 +17,8 @@ public:
     unsigned int uiFlags;   // 0x48
     NiPointer<NiAVObject> spClone;   // 0x50
     unsigned int uiAdded;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void MarkAsAddedToBackgroundProcess();
 };   // 0x60

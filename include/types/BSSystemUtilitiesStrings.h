@@ -12,4 +12,8 @@ public:
     static BSSystemUtilitiesStrings &QInstance();
 
     char *pcStrings[16];   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetString(int, const char *);
 };   // 0x88

@@ -13,4 +13,8 @@ public:
     void Unlock();
 
     _RTL_CRITICAL_SECTION CriticalSection;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool TryLock();
 };   // 0x28

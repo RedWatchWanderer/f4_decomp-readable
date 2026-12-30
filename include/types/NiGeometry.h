@@ -15,6 +15,9 @@ class NiRTTI;
 class NiSkinInstance;
 class NiStream;
 
+class NiAlphaProperty;
+class NiShadeProperty;
+class NiUpdateData;
 class NiGeometry : public NiAVObject
 {
 public:
@@ -37,4 +40,16 @@ public:
     NiPointer<NiGeometryData> m_spModelData;   // 0x130
     NiPointer<NiSkinInstance> m_spSkinInstance;   // 0x138
     void *pRendererData;   // 0x140
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiGeometry *, NiCloningProcess &);
+    unsigned short GetVertexCount() const;
+    NiSkinInstance *GetSkinInstance() const;
+    void UpdatePropertyControllers(NiUpdateData &);
+    NiShadeProperty *QNiShadeProperty() const;
+    NiAlphaProperty *QAlphaProperty() const;
+    void AttachProperty(NiShadeProperty *);
+    NiPoint3 *CreateWorldVertices();
+    NiPoint3 *CreateWorldNormals();
 };   // 0x150

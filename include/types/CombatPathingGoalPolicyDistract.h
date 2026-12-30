@@ -16,4 +16,8 @@ public:
     void LoadGame(BGSLoadGameBuffer *);
 
     NiPointer<CombatFlankingSearchData> spSearchData;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
 };   // 0x30

@@ -6,6 +6,8 @@
 
 class NiRTTI;
 
+class NiCloningProcess;
+class NiObject;
 class NiIntegerExtraData : public NiExtraData
 {
 public:
@@ -14,4 +16,9 @@ public:
     int GetValue() const;
 
     int m_iValue;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiIntegerExtraData *, NiCloningProcess &);
+    static NiObject *CreateObject();
 };   // 0x20

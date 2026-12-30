@@ -18,4 +18,9 @@ public:
     float fStartScale;   // 0x48
     float fEndScale;   // 0x4c
     float fEndTime;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetEndScale(float);
+    void SetEndTime(float);
 };   // 0x58

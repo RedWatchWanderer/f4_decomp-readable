@@ -15,4 +15,8 @@ public:
     static BGSMenuDisplayObject *GetFormAsMenuDisplayObject(TESForm *);
 
     TESBoundObject *pMenuDispObject;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static TESBoundObject *GetMenuDisplayObjectForForm(TESForm *);
 };   // 0x10

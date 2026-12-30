@@ -15,6 +15,8 @@ class TESObjectREFR;
 class TESPackage;
 class TESPackageData;
 
+class BGSPackageDataList;
+class IPackageData;
 class TESCustomPackageData : public TESPackageData
 {
 public:
@@ -39,4 +41,14 @@ public:
     TESPackage *pTemplateParent;   // 0x30
     unsigned short iVersion;   // 0x38
     bool bAlwaysRecheckConditions;   // 0x3a
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const BGSPackageDataList &QData() const;
+    const TESPackage *QTemplateParent() const;
+    const char *GetName(const IPackageData *) const;
+    void SetName(const IPackageData *, const char *);
+    bool IsVersionCurrent(unsigned int) const;
+    unsigned int QVersion() const;
+    void BuildFleeProcedureTree();
 };   // 0x40

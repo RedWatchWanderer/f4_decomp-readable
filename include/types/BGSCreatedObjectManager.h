@@ -1,6 +1,7 @@
 // BGSCreatedObjectManager: class
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
+#include "types/EffectItem.h"
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -13,6 +14,7 @@ class BGSSaveGameBuffer;
 class EffectItem;
 class MagicItem;
 
+class EnchantmentItem;
 class BGSCreatedObjectManager : public BSTSingletonSDM<BGSCreatedObjectManager,BSTSingletonSDMOpStaticBuffer>
 {
 public:
@@ -31,4 +33,12 @@ public:
     __declspec(align(8)) uint8_t Poisons[0x30];   // BSTHashMap<unsigned int,BGSCreatedObjectManager::CreatedMagicItemData,BSTDefaultScatterTab, 0x68
     __declspec(align(8)) uint8_t QueuedDeleteMagicItems[0x30];   // BSTSet<MagicItem *,BSTScatterTableDefaultHashPolicy>, 0x98
     BSSpinLock DataLock;   // 0xc8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void PerformQueuedDeletes();
+    EnchantmentItem *AddWeaponEnchantment(const BSTArray<EffectItem,BSTArrayHeapAllocator> &);
+    EnchantmentItem *AddArmorEnchantment(const BSTArray<EffectItem,BSTArrayHeapAllocator> &);
+    void DestroyEnchantment(EnchantmentItem *, bool);
+    static void InitEnchantment(EnchantmentItem &, const BSTArray<EffectItem,BSTArrayHeapAllocator> &, bool);
 };   // 0xd0

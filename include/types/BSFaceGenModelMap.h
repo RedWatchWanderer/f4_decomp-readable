@@ -7,6 +7,7 @@
 
 class BSFaceGenModel;
 
+class BSFixedString;
 class BSFaceGenModelMap
 {
 public:
@@ -18,4 +19,8 @@ public:
     __declspec(align(8)) uint8_t Map[0x30];   // BSTHashMap<BSFixedString,NiPointer<BSFaceGenModelMap::Entry>,BSTDefaultScatterTable>, 0x0
     BSReadWriteLock Lock;   // 0x30
     bool bHasFaceGenData;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool Remove(const BSFixedString &);
 };   // 0x40

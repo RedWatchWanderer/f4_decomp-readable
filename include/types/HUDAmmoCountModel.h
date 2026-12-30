@@ -11,4 +11,8 @@ public:
     __declspec(align(8)) uint8_t NextAmmoCount[0x20];   // BSTValueEventSource<PlayerAmmoCountEvent>, 0x0
     unsigned int ExplosiveCount;   // 0x20
     int ExplosiveType;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void UpdateHUDModel();
 };   // 0x28

@@ -9,6 +9,7 @@ class BSFaceGenMorphData;
 class BSTriShape;
 class NiNode;
 
+struct FffTriFileDataS;
 class BSFaceGenModelMeshData : public BSIntrusiveRefCounted
 {
 public:
@@ -16,4 +17,9 @@ public:
     NiPointer<BSTriShape> spModel;   // 0x10
     __declspec(align(8)) uint8_t hTri[0x8];   // BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSma, 0x18
     NiPointer<BSFaceGenMorphData> spCharGenMorphs;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BSFaceGenMorphData *QMorphData() const;
+    const FffTriFileDataS &QTriData() const;
 };   // 0x28

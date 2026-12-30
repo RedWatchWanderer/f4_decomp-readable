@@ -7,6 +7,9 @@
 class TESObjectCELL;
 class TESWorldSpace;
 
+struct CreatedReferenceInitialData;
+struct MovedReferenceInitialData;
+struct ReferenceLocationInitialData;
 struct ReferenceInitialData
 {
 public:
@@ -21,4 +24,10 @@ public:
     NiPoint3 Location;   // 0x14
     NiPoint3 Angle;   // 0x20
     unsigned char cCreatedReferenceFlags;   // 0x2c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Initialize(MovedReferenceInitialData *);
+    void Initialize(CreatedReferenceInitialData *);
+    void Initialize(ReferenceLocationInitialData *);
 };   // 0x30

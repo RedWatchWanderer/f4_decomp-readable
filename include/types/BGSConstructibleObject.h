@@ -14,6 +14,7 @@ class TESFile;
 class TESForm;
 class TESObjectREFR;
 
+class TESFurniture;
 class BGSConstructibleObject : public TESForm, public BGSPickupPutdownSounds, public TESDescription
 {
 public:
@@ -37,4 +38,9 @@ public:
     BGSKeyword *pBenchKeyword;   // 0x68
     __declspec(align(4)) uint8_t Data[0x4];   // BGSConstructibleObject::ConstructibleObjectData, 0x70
     __declspec(align(8)) uint8_t FilterKeywordA[0x10];   // BGSTypedKeywordValueArray<9>, 0x78
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool CanBeCreatedOnWorkbench(TESFurniture *, bool) const;
+    bool PlayerPassesConditions() const;
 };   // 0x88

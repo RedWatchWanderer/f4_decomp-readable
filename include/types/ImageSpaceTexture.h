@@ -29,4 +29,17 @@ public:
     int iFilterMode;   // 0x1c
     int iClampMode;   // 0x20
     bool AcquiredTarget;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetTextureStencilBuffer(int);
+    void SetTexture(NiTexture *);
+    NiTexture *GetTexture() const;
+    int GetRenderTarget() const;
+    int GetDepthBuffer() const;
+    void SetFilterMode(int);
+    bool QIsTexture() const;
+    bool QIsRenderTarget() const;
+    bool QIsDepthBuffer() const;
+    bool QIsStencilBuffer() const;
 };   // 0x28

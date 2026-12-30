@@ -15,6 +15,7 @@ class NiTexture;
 class TESFile;
 class TESTexture;
 
+class BGSSoundDescriptorForm;
 class TESEffectShader : public TESForm, public TESModel
 {
 public:
@@ -38,4 +39,13 @@ public:
     TESTexture BlockOutTexture;   // 0x108
     TESTexture PaletteTexture;   // 0x118
     NiPointer<BSGeometry> spShareableGeometry;   // 0x128
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int GetTextureBlendModeSource() const;
+    int GetTextureBlendModeDest() const;
+    int GetTextureZTestFunction() const;
+    BGSSoundDescriptorForm *QAmbientSound() const;
+    float AnimateEdgeEffectAlpha(float, float, float, bool);
+    bool IsFlagSet(int) const;
 };   // 0x130

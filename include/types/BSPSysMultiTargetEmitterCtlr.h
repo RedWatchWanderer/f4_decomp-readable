@@ -22,4 +22,9 @@ public:
 
     BSMasterParticleSystem *pMasterParticleSystem;   // 0x80
     unsigned short usMaxFullEmitters;   // 0x88
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSPSysMultiTargetEmitterCtlr *, NiCloningProcess &);
+    unsigned int QMaxEmitters() const;
 };   // 0x90

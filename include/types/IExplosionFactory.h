@@ -12,4 +12,9 @@ public:
     virtual ~IExplosionFactory();
     virtual Explosion *Create(SpawnExplosionData &);
     static void UnregisterFactory(unsigned char);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static IExplosionFactory *GetFactory(unsigned char);
+    static void RegisterFactory(unsigned char, IExplosionFactory *);
 };   // 0x8

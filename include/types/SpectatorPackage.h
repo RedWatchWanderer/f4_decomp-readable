@@ -17,6 +17,7 @@ class NiPoint3;
 class SpectatorThreatInfo;
 class TESForm;
 
+class TESObjectREFR;
 class SpectatorPackage : public TESPackage
 {
 public:
@@ -44,4 +45,8 @@ public:
     NiPoint3 EventCenter;   // 0xe0
     BSTArray<SpectatorThreatInfo,BSTArrayHeapAllocator> ThreatInfoList;   // 0xf0
     NiPointer<NiAVObject> spDebugGeometry;   // 0x108
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AddThreatFromObject(TESObjectREFR &);
 };   // 0x110

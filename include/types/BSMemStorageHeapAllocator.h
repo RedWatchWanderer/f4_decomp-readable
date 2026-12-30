@@ -6,4 +6,9 @@
 class BSMemStorageHeapAllocator
 {
 public:
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned char *Allocate(unsigned __int64);
+    static void Destroy(unsigned char *);
 };   // 0x1

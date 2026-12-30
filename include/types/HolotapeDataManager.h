@@ -21,4 +21,8 @@ public:
     void LoadGame(BGSLoadGameBuffer *);
 
     BSTArray<HolotapeSaveData,BSTArrayHeapAllocator> HolotapesDataA;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Revert();
 };   // 0x28

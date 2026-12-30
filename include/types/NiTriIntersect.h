@@ -133,4 +133,9 @@ public:
     float m_fTime;   // 0x24c
     float m_fIntrTime;   // 0x250
     NiPoint3 m_kIntrPt;   // 0x254
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void PEdgeQFaceIntersect(const NiPoint3 &, const NiPoint3 &);
+    void PFaceQEdgeIntersect(const NiPoint3 &, const NiPoint3 &);
 };   // 0x260

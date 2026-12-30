@@ -15,6 +15,7 @@ class hkQuaternionf;
 class hkVector4f;
 class hknpCharacterStateManager;
 
+class NiQuaternion;
 class bhkCharacterControllerCinfo
 {
 public:
@@ -63,4 +64,18 @@ public:
     bool bCalculateRotationCenter;   // 0x97
     bool bImmobile;   // 0x98
     bool ScaleCustomShape;   // 0x99
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetOrientation(const NiQuaternion &);
+    void SetAcrobatics(float);
+    float QAcrobatics() const;
+    void SetWorld(bhkWorld *);
+    void SetKeepScaledCharacterStep(bool);
+    const NiAVObject *QAVObject() const;
+    void MarkFlag(unsigned int);
+    float QCenter() const;
+    float QActorHeight() const;
+    bool QCalculateRotationCenter() const;
+    void SetImmobile(bool);
 };   // 0xa0

@@ -238,6 +238,7 @@ void HelpMessageManager::UpdateHelpMessages(BSTOptional<BSFixedString>& arOutMes
 
 // @f4 0x141276e30
 namespace ns_HelpMessageManager_SaveGame {
+struct BGSSaveGameBuffer;
 // The save-game buffer written by the serializers below.
 void BGSSaveGameBuffer_ExpandBuffer(struct BGSSaveGameBuffer* buffer, uint32_t size) throw();
 

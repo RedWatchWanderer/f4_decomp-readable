@@ -26,4 +26,8 @@ public:
     static void setMulWithScaling(int, hkQsTransformf &, const hkQsTransformf &, const hkQsTransformf &);
 
     hkaSkeletonMapperData m_mapping;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void checkMapping(const hkaSkeletonMapperData &);
 };   // 0xc0

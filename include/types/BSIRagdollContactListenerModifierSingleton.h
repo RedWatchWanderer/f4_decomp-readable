@@ -12,4 +12,9 @@ public:
     virtual ~BSIRagdollContactListenerModifierSingleton();
     virtual void ModifyListenerAttachmentImpl(const hkbContext &, BSRagdollContactListenerModifier &, bool);
     virtual bool ShouldBodiesCollideImpl(unsigned int, unsigned int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void ModifyListenerAttachment(const hkbContext &, BSRagdollContactListenerModifier &, bool);
+    static bool ShouldBodiesCollide(unsigned int, unsigned int);
 };   // 0x8

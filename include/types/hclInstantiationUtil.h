@@ -26,4 +26,11 @@ public:
 
     hclInstantiationInput *m_input;   // 0x10
     hclInstantiationOutput *m_output;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void instantiateBuffers();
+    void addScratchBuffer(unsigned int, hclBuffer *);
+    void addShadowBuffer(unsigned int, hclBuffer *);
+    void addStaticShadowBuffer(unsigned int, hclBuffer *);
 };   // 0x20

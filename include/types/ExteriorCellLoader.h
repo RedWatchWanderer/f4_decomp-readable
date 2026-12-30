@@ -32,4 +32,10 @@ public:
 
     BSReadWriteLock MapLock;   // 0x0
     __declspec(align(8)) uint8_t QueuedCellMap[0x30];   // BSTHashMap<unsigned int,NiPointer<CellLoaderTask>,BSTDefaultScatterTable>, 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void Release();
+    void CancelAllCellLoads();
+    void FinishLoadingAllQueuedCells();
 };   // 0x38

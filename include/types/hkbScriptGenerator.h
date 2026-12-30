@@ -31,4 +31,8 @@ public:
     int m_refOnHandleEvent;   // 0xc4
     int m_refOnDeactivate;   // 0xc8
     float m_timeStep;   // 0xcc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float hasGenerateScript();
 };   // 0xd0

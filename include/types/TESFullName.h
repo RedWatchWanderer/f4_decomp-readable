@@ -26,4 +26,9 @@ public:
     static void SetSparseFullName(TESForm *, const BGSLocalizedString &);
 
     BGSLocalizedString strFullName;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool CompareComponent(BaseFormComponent *);
+    static void ClearSparseFullNames();
 };   // 0x10

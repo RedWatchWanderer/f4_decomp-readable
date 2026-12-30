@@ -20,4 +20,8 @@ public:
     char *m_pcBuffer;   // 0x10
     unsigned int m_uiAllocatedSize;   // 0x18
     unsigned int m_uiEndOfBuffer;   // 0x1c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
 };   // 0x20

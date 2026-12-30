@@ -15,6 +15,9 @@ class CombatCoverData;
 class CombatCoverEdgeSegment;
 class NiPoint3;
 
+class Actor;
+class BGSEquipIndex;
+class BGSLoadGameBuffer;
 class CombatCoverSearchData
 {
 public:
@@ -56,4 +59,21 @@ public:
     NiPoint3 ThreatAimLocation;   // 0x48
     BSTArray<NiPoint3,BSTArrayHeapAllocator> SecondaryThreatArray;   // 0x58
     NiPointer<CombatAimController> spAimController;   // 0x70
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float QActorSpeed() const;
+    const NiPoint3 &QThreatLocation() const;
+    const NiPoint3 &QThreatAimLocation() const;
+    const BSTArray<NiPoint3,BSTArrayHeapAllocator> &QSecondaryThreatArray() const;
+    bool QCanCrouch() const;
+    unsigned char QMinCoverHeight() const;
+    unsigned char QVeryLowCoverHeight() const;
+    unsigned char QLowCoverHeight() const;
+    unsigned char QLowNarrowCoverHeight() const;
+    unsigned char QMidCoverHeight() const;
+    unsigned char QHighCoverHeight() const;
+    unsigned char QCrouchCoverHeight() const;
+    float GetAttackOffset(const Actor &, int, const BGSEquipIndex &) const;
+    void LoadGame(BGSLoadGameBuffer *);
 };   // 0x78

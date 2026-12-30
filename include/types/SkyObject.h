@@ -16,4 +16,8 @@ public:
     void InitSkyObj(NiNode *);
 
     NiPointer<NiNode> spRoot;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetDisplayObject(bool);
 };   // 0x10

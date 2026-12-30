@@ -9,6 +9,7 @@
 class BGSFootstep;
 class TESFile;
 
+class BSFixedString;
 class BGSFootstepSet : public TESForm
 {
 public:
@@ -17,4 +18,8 @@ public:
     virtual void InitItemImpl();
 
     BSTArray<BGSFootstep *,BSTArrayHeapAllocator> EntriesA[5];   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BGSFootstep *FindFootstep(unsigned int, const BSFixedString &) const;
 };   // 0x98

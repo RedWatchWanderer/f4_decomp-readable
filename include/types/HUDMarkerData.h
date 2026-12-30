@@ -33,4 +33,11 @@ public:
     int eMapMarkerType;   // 0x30
     bool bShowFloatingQuestMarker;   // 0x34
     bool bHostile;   // 0x35
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float QQuestMarkerDisplayDistance() const;
+    bool QIsHostile() const;
+    bool IsTargetTypeValid() const;
+    bool DisplaysMarkerDistance() const;
 };   // 0x38

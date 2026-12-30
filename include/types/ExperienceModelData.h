@@ -14,4 +14,8 @@ public:
     float PointsInThisLevel;   // 0x1c
     float InitialLevelProgress;   // 0x20
     float FinalLevelProgress;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float ConvertProgressToExperience(float) const;
 };   // 0x28

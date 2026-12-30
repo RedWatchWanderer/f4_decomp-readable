@@ -5,6 +5,7 @@
 
 class BGSSaveFormBuffer;
 
+class BGSLoadFormBuffer;
 class SandBoxTarget
 {
 public:
@@ -16,4 +17,9 @@ public:
     int iBaseScore;   // 0x8
     unsigned int iFurnitureIndex;   // 0xc
     int iCachedScore;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int GetSandboxProcedure() const;
+    void LoadGame(BGSLoadFormBuffer *);
 };   // 0x14

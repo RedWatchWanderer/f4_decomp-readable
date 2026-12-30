@@ -32,4 +32,8 @@ public:
     ENUM_FORM_ID eType;   // 0x20
     __declspec(align(8)) uint8_t pRuleSetA[0xf0];   // BGSInstanceNamingRules::RuleSet[240], 0x28
     BSTArray<BGSInstanceNamingRules const *,BSTArrayHeapAllocator> MergeSourceA;   // 0x118
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void MergeWith(const BGSInstanceNamingRules &);
 };   // 0x130

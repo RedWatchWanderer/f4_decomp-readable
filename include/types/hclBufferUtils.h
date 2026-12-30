@@ -7,6 +7,7 @@ struct hclTriangleBuffer;
 struct hclVectorBuffer;
 class hkVector4f;
 
+class hclBuffer;
 class hclBufferUtils
 {
 public:
@@ -21,4 +22,8 @@ public:
     static void setVector(const hclVectorBuffer &, void *, const hkVector4f &);
     static void setVector(const hclVectorBuffer &, unsigned short, const hkVector4f &);
     static void setVector(const hclVectorBuffer &, unsigned int, const hkVector4f &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void clampBuffer(const hclBuffer &, unsigned int, unsigned int, hclBuffer &);
 };   // 0x1

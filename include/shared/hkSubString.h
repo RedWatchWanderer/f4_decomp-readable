@@ -9,4 +9,8 @@ public:
     // src: PC_PDB_2019 (the methods that the source calls)
     int getInt() const;
     int length() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void empty();
 };

@@ -36,4 +36,8 @@ public:
     float fDiffLerp;   // 0x28
     unsigned int uiLastLerpIdx;   // 0x2c
     NiPointer<NiFloatData> spLerpData;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float QDiffLerp();
 };   // 0x38

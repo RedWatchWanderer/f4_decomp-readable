@@ -7,6 +7,8 @@ class Actor;
 class BGSPackageDataList;
 class TESQuest;
 
+class ActorPackage;
+class IVisitProcedures;
 class BGSProcessParams
 {
 public:
@@ -27,4 +29,14 @@ public:
     bool bContinueProcessing;   // 0x32
     bool bProcedureControlsSpeedAtPathEnd;   // 0x33
     bool bLoadIntoFurniture;   // 0x34
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    ActorPackage &QActorPackage();
+    const ActorPackage &QActorPackage() const;
+    IVisitProcedures &QVisitor() const;
+    bool QLoadIntoFurniture() const;
+    void SetPackageDone(bool);
+    void SetContinueProcessing(bool);
+    void SetProcedureControlsSpeedAtPathEnd();
 };   // 0x38

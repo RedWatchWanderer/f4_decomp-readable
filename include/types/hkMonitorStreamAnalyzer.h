@@ -26,4 +26,8 @@ public:
     int m_numThreads;   // 0x20
     int m_numSpus;   // 0x24
     const char *m_nodeIdForFrameOverview;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkBool captureFrameDetails(const char *, const char *, hkMonitorStreamFrameInfo &);
 };   // 0x30

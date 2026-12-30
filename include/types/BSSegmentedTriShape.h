@@ -10,6 +10,7 @@ class NiCullingProcess;
 class NiObject;
 class NiRTTI;
 
+class BSGeometrySegmentData;
 class BSSegmentedTriShape : public NiTriShape
 {
 public:
@@ -19,4 +20,10 @@ public:
     virtual void OnVisible(NiCullingProcess &);
 
     BSGeometrySegmentData SegmentData;   // 0x150
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSSegmentedTriShape *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    BSGeometrySegmentData &GetSegmentData();
 };   // 0x190

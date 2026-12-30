@@ -8,6 +8,7 @@
 class hclBuffer;
 struct hkResult;
 
+class hkClass;
 class hclCopyVerticesOperator : public hclOperator
 {
 public:
@@ -24,4 +25,8 @@ public:
     unsigned int m_startVertexIn;   // 0x2c
     unsigned int m_startVertexOut;   // 0x30
     hkBool m_copyNormals;   // 0x34
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x38

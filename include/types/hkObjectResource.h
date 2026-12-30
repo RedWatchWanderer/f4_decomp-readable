@@ -7,6 +7,7 @@
 
 class hkTypeInfoRegistry;
 
+class hkClassNameRegistry;
 class hkObjectResource : public hkResource
 {
 public:
@@ -19,4 +20,9 @@ public:
     hkVariant m_topLevelObject;   // 0x10
     __declspec(align(8)) uint8_t m_classRegistry[0x8];   // hkRefPtr<hkClassNameRegistry const >, 0x20
     __declspec(align(8)) uint8_t m_typeRegistry[0x8];   // hkRefPtr<hkTypeInfoRegistry const >, 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setClassNameRegistry(const hkClassNameRegistry *);
+    void setTypeInfoRegistry(const hkTypeInfoRegistry *);
 };   // 0x30

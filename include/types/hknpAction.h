@@ -9,6 +9,7 @@ class hknpActionManager;
 struct hknpBodyId;
 class hknpWorld;
 
+class hkClass;
 class hknpAction : public hkReferencedObject
 {
 public:
@@ -21,4 +22,8 @@ public:
     virtual void onWorldShifted(const hkVector4f &);
 
     unsigned __int64 m_userData;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x18

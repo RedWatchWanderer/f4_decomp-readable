@@ -31,6 +31,7 @@ class TESObjectLIGH;
 class TESObjectREFR;
 class TESRace;
 
+class BSLightingShaderProperty;
 class BipedAnim : public BSIntrusiveRefCounted
 {
 public:
@@ -83,4 +84,12 @@ public:
     BIPOBJECT object[44];   // 0x10
     BIPOBJECT bufferedObjects[44];   // 0xf30
     __declspec(align(4)) uint8_t hActorRef[0x4];   // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >, 0x1e50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void RemoveClothingAndArmor();
+    BIPOBJECT *GetBodyObject();
+    static BSLightingShaderProperty *GetLightingProperty(NiAVObject *);
+    static BSLightingShaderProperty *GetSkinBipedObject(NiAVObject *);
+    static unsigned int GetSkinModelFlags(NiAVObject *);
 };   // 0x1e58

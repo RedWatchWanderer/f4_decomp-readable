@@ -35,4 +35,11 @@ public:
     unsigned int uiOwnerInstance;   // 0x30
     void *pTextPairA;   // BSTArray<BSTTuple<BSFixedString,TESForm *>,BSTArrayHeapAllocator> *, 0x38
     unsigned short usCustomNameLength;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetCustomName(ExtraTextDisplayData &);
+    void SetCustomName(const char *);
+    bool QCanHaveCustomName() const;
+    void BuildDisplayName(BSStringT<char,-1,DynamicMemoryManagementPol> &, TESBoundObject *) const;
 };   // 0x48

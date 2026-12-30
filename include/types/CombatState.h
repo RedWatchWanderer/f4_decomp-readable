@@ -22,6 +22,9 @@ class TESBoundObject;
 class TESObjectREFR;
 class UnreachableLocation;
 
+class AITimeStamp;
+class BGSSaveFormBuffer;
+class TESObjectWEAP;
 class CombatState
 {
 public:
@@ -92,4 +95,35 @@ public:
     BSTArray<UnreachableLocation,BSTArrayHeapAllocator> UnreachableLocations;   // 0x98
     AITimer ThreatRatioUpdateTimer;   // 0xb0
     AITimer ThreatUpdateTimer;   // 0xb8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ChangeProcessLevel(int, int);
+    void ReloadingWeapon(TESObjectWEAP *, bool);
+    void PerformedMeleeAttack(Actor *);
+    void PreActivateReference(TESObjectREFR *);
+    bool QTargetDetected() const;
+    bool QTargetSuspected() const;
+    bool QTargetInvestigated() const;
+    bool QTargetUnknown() const;
+    int QTargetLOSLocation() const;
+    const NiPoint3 &QTargetLastSeenLocation() const;
+    const NiPoint3 &QTargetLastVisibleLocation() const;
+    AITimeStamp GetLastAttackTimeStamp();
+    const BSTArray<NiPointer<CombatThreat>,BSTArrayHeapAllocator> *QAnticipatedThreatArray() const;
+    void AddUnreachableLocation(const BGSWorldLocation &);
+    bool IsLocationUnreachable(const BGSWorldLocation &, float);
+    bool BoostConfidence();
+    float GetContinuousDamageTaken() const;
+    bool QFleeing() const;
+    bool IsHiding() const;
+    bool IsTargetUnreachable(Actor *) const;
+    const BGSWorldLocation &GetUnreachableTargetLocation(Actor *) const;
+    float GetUnreachableTargetTime(Actor *) const;
+    const CombatUnreachableTarget &QUnreachableTarget(unsigned int) const;
+    void RemoveUnreachableTarget(unsigned int);
+    void AddUnreachableTarget(Actor *, const BGSWorldLocation &, float);
+    void AddUnreachableTarget(const BGSWorldLocation &, float);
+    void SetUnreachableTarget(Actor *, const BGSWorldLocation &, float);
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0xc0

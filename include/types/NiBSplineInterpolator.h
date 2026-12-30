@@ -37,4 +37,8 @@ public:
     float m_fEndTime;   // 0x1c
     NiPointer<NiBSplineData> m_spData;   // 0x20
     NiPointer<NiBSplineBasisData> m_spBasisData;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiBSplineData *GetData() const;
 };   // 0x30

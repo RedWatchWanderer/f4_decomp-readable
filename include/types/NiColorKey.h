@@ -24,4 +24,14 @@ public:
     static NiColorA GenInterpDefault(float, NiColorKey *, int, unsigned int, unsigned char);
 
     NiColorA m_Color;   // 0x4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static int RegisterLoader();
+    static void RegisterSupportedFunctions(int, int);
+    static NiAnimationKey *CreateFromStream(NiStream &, unsigned int);
+    void LoadBinary(NiStream &);
+    static void SaveBinary(NiStream &, NiAnimationKey *);
+    static void Copy(NiAnimationKey *, const NiAnimationKey *);
+    static void DeleteArray(NiAnimationKey *);
 };   // 0x14

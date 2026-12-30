@@ -33,4 +33,8 @@ public:
     __declspec(align(8)) uint8_t m_leavesLocations[0x10];   // hkArray<hkcdDynamicSimdTree::Location,hkContainerHeapAllocator>, 0x248
     hkCriticalSection m_allocationLock;   // 0x258
     int m_numAllocations;   // 0x280
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void reserveLeaves(int, bool);
 };   // 0x288

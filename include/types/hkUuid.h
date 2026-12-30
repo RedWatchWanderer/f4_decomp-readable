@@ -16,4 +16,9 @@ public:
     const char *toString(hkStringBuf &) const;
 
     unsigned int m_data[4];   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkUuid &getNil();
+    static bool isValidUuidString(const char *);
 };   // 0x10

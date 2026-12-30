@@ -10,6 +10,7 @@ class BGSLoadFormBuffer;
 class CombatAimController;
 class CombatPath;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorAcquireFurniture : public CombatBehaviorAction
 {
 public:
@@ -20,4 +21,8 @@ public:
     NiPointer<CombatPath> spPath;   // 0x0
     NiPointer<CombatAimController> spAimController;   // 0x8
     CombatAcquireObject Furniture;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x40

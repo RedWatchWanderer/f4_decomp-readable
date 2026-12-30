@@ -44,4 +44,10 @@ public:
     void *m_pvPrevBoneMatrices;   // 0x50
     void *m_pvSkinToWorldWorldToSkinMatrix;   // 0x58
     BSGeometrySegmentFlagData visdata;   // 0x60
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiAVObject *GetRootParent() const;
+    NiSkinPartition *GetSkinPartition() const;
+    void BuildBoneWorldTranformArray();
 };   // 0x98

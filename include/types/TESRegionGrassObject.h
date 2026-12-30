@@ -21,4 +21,8 @@ public:
 
     TESGrass *pObject;   // 0x8
     TESLandTexture *pParent;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static int ValidObject(TESGrass *);
 };   // 0x18

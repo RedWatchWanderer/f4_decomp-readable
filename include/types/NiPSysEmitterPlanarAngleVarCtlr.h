@@ -6,9 +6,14 @@
 
 class NiRTTI;
 
+class NiObject;
 class NiPSysEmitterPlanarAngleVarCtlr : public NiPSysModifierFloatCtlr
 {
 public:
     virtual ~NiPSysEmitterPlanarAngleVarCtlr();
     virtual const NiRTTI *GetRTTI() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
 };   // 0x60

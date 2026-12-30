@@ -49,4 +49,10 @@ public:
     void *pDeleteCompleteCallback;   // function *, 0x268
     void *pfnTranslateFileIDToPlayerIDFunc;   // function *, 0x270
     void *pfnTranslatePlayerIDToPlayerNameSuffixFunc;   // function *, 0x278
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetCanSave() const;
+    bool QActive() const;
+    unsigned __int64 GetFreeSpaceSize() const;
 };   // 0x280

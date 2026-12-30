@@ -36,4 +36,11 @@ public:
     bool ComputeDistanceFromPathAndGoal(const BSPathingLocation &, DistanceFromPointToPathInfo &) const;
 
     Actor *pActor;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool SetGoalAndAngle(TESObjectREFR *, float, float, BSPathingAvoidNodeArray *);
+    bool SetGoalAndAngle(const NiPoint3 &, TESObjectCELL *, TESWorldSpace *, float, float, float, BSPathingAvoidNodeArray *);
+    bool IsWaitingOnPath() const;
+    bool IsPathValid() const;
 };   // 0x10

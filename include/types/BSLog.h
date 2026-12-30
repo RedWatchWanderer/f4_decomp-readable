@@ -31,4 +31,8 @@ public:
     bool bFolderExists;   // 0x40
     bool bFileOpen;   // 0x41
     BSSystemFile kLog;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool FlushBuffer(unsigned int, bool);
 };   // 0x58

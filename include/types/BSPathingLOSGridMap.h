@@ -33,4 +33,8 @@ public:
     float fSightRadius;   // 0x74
     BSReadWriteLock Lock;   // 0x78
     unsigned int iRefCount;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float GetSeenPercent() const;
 };   // 0x88

@@ -32,4 +32,9 @@ public:
 
     NiTFlags<unsigned short,NiLookAtController> m_uFlags;   // 0x48
     NiAVObject *m_pkLookAt;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetField(unsigned short, unsigned short, unsigned short);
+    void SetLookAt(NiAVObject *);
 };   // 0x58

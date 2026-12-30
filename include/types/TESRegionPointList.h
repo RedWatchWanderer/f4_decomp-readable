@@ -37,4 +37,14 @@ public:
     NiPoint2 Maximums;   // 0x24
     unsigned int iDistanceInsideAtMax;   // 0x2c
     unsigned int iCount;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetDistanceInsideAtMax() const;
+    void SetDistanceInsideAtMax(unsigned int);
+    void Clear();
+    void RecalculateExtents();
+    TESRegionPointList *Copy(TESRegionPointList *);
+    TESRegionPoint *GetNearestPoint(const TESRegionPoint *) const;
+    float CalcDistanceToPoint(const TESRegionPoint *) const;
 };   // 0x38

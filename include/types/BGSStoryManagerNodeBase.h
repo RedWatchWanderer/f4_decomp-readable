@@ -25,4 +25,8 @@ public:
     unsigned int iMaxQuests;   // 0x38
     unsigned int iFlags;   // 0x3c
     TESCondition Conditions;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BGSStoryManagerBranchNode *QParent() const;
 };   // 0x48

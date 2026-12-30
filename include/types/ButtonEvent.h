@@ -17,4 +17,8 @@ public:
 
     float fValue;   // 0x38
     float fHeldDownSecs;   // 0x3c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int GetBSButtonCode() const;
 };   // 0x40

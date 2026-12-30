@@ -19,4 +19,8 @@ public:
     TESBoundObject *pCurrentObj;   // 0x18
     bool bFavorites;   // 0x20
     bool bOK;   // 0x21
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetShouldAttemptVisitFavorite(TESBoundObject *) const;
 };   // 0x28

@@ -9,6 +9,7 @@
 
 class NiFile;
 
+struct _FILETIME;
 class FileFinder
 {
 public:
@@ -30,4 +31,14 @@ public:
     static bool PlatformFindSingleFile(const char *);
 
     BSTArray<char const *,BSTArrayHeapAllocator> PathA;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static int Locate(const char *, char *, unsigned int, unsigned int);
+    static void Close();
+    static BSSimpleList<char const *> *BuildFileList(const char *, const char *, unsigned int, BSSimpleList<char const *> *);
+    static BSSimpleList<char const *> *BuildFileList(const char *, const char *);
+    static bool GetFileTime(const char *, _FILETIME &, unsigned int);
+    static bool GetFileTime(const char *, _FILETIME &);
+    static bool PlatformGetFileTime(const char *, _FILETIME &);
 };   // 0x18

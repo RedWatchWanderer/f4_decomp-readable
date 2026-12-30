@@ -47,4 +47,21 @@ public:
     int iFirstOp;   // 0xc8
     bool bSkipViewFrustum;   // 0xcc
     bool bPrethreaded;   // 0xcd
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void Free(BSCompoundFrustum *);
+    void CopyMembers(BSCompoundFrustum *);
+    void Reset();
+    bool ProcessOcclusionShape(BSOcclusionShape *);
+    void SetCamera(const NiCamera *);
+    void StartGroupUnion();
+    void EndGroup();
+    void AddOcclusionShapeIfVisible(BSOcclusionShape *, BSCompoundFrustum *);
+    void MakeIntoIntersection();
+    bool QEmpty();
+    int QOpCount();
+    void RemoveEmptyGroups();
+    void VerifyGroups();
+    bool QSkipViewFrustum() const;
 };   // 0xd0

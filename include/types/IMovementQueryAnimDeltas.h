@@ -6,6 +6,7 @@
 
 class NiPoint3;
 
+class BSFixedString;
 class IMovementQueryAnimDeltas : public IMovementInterface
 {
 public:
@@ -14,4 +15,8 @@ public:
     virtual bool GetRemainingDeltas(float, NiPoint3 &, NiPoint3 &) const;
     virtual bool GetGraphMovementDelta(NiPoint3 &) const;
     virtual bool GetGraphRotationDelta(NiPoint3 &) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassType();
 };   // 0x8

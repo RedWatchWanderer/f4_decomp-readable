@@ -8,4 +8,8 @@ struct QUEST_STAGE_DATA
 public:
     unsigned short usIndex;   // 0x0
     unsigned char ucFlags;   // 0x2
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetFlag(int, bool);
 };   // 0x4

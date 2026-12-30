@@ -7,6 +7,7 @@
 
 struct hkpConstraintAtom;
 
+struct hkpConstraintInfo;
 struct hkpCogWheelConstraintAtom : public hkpConstraintAtom
 {
 public:
@@ -19,4 +20,8 @@ public:
     signed char m_memOffsetToInitialAngleOffset;   // 0xd
     signed char m_memOffsetToPrevAngle;   // 0xe
     signed char m_memOffsetToRevolutionCounter;   // 0xf
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void addToConstraintInfo(hkpConstraintInfo &) const;
 };   // 0x10

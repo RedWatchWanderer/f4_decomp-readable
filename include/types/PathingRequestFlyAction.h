@@ -24,4 +24,14 @@ public:
     const TESIdleForm *pFormActionFailed;   // 0x188
     bool bDisableCollisionChecks;   // 0x190
     unsigned int uiTargetCollisionGroup;   // 0x194
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
+    void SetActionType(int);
+    const TESIdleForm *QEntryIdle() const;
+    const TESIdleForm *QActionIdle() const;
+    const TESIdleForm *QActionFailedIdle() const;
+    void SetDisableCollisionChecks(bool);
+    unsigned int QTargetCollisionGroup() const;
 };   // 0x198

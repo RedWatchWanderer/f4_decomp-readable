@@ -46,4 +46,8 @@ public:
     NiRotKey *m_pkRotKeys;   // 0x28
     NiPosKey *m_pkPosKeys;   // 0x30
     NiFloatKey *m_pkScaleKeys;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CleanRotAnim(NiRotKey *, unsigned int, int);
 };   // 0x40

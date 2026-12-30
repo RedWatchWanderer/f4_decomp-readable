@@ -30,4 +30,12 @@ public:
     bool bLoadingSaves;   // 0x59
     bool bPlayWithoutSaving;   // 0x5a
     bool bSaveLoadEntryListInitialized;   // 0x5b
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsSaveValid(int);
+    int CanSaveOnCurrentDevice();
+    void SaveNewGame();
+    void OverwriteSave(unsigned int);
+    void LoadSavedGame(unsigned int);
 };   // 0x60

@@ -7,6 +7,8 @@
 
 class CombatAimController;
 
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
 class CombatBehaviorFaceAngle : public CombatBehaviorAction
 {
 public:
@@ -14,4 +16,9 @@ public:
 
     NiPointer<CombatAimController> spAimController;   // 0x0
     float fAngle;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
+    void LoadGame(BGSLoadFormBuffer *);
 };   // 0x10

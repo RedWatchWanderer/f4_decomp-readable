@@ -23,4 +23,8 @@ public:
     void *m_pkPartitions;   // NiSkinPartition::Partition *, 0x18
     void *pPositions;   // 0x20
     unsigned int uiVertexCount;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ReplacePartitions(void *, unsigned int);
 };   // 0x30

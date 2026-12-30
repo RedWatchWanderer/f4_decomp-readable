@@ -15,4 +15,10 @@ public:
     void SetFallbackStartAndEnd(BSPathingLocation &, BSPathingLocation &);
 
     TeleportPath TelPath;   // 0x140
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
+    bool GetStraightLinePath();
+    void AddOptionalStart(const BSPathingLocation &, bool, float, const bool);
 };   // 0x190

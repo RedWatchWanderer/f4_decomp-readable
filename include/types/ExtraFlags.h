@@ -17,4 +17,9 @@ public:
     void SaveGame(BGSSaveFormBuffer *);
 
     unsigned int uiFlags;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QAnyFlagsSet() const;
+    void Copy(const ExtraFlags &);
 };   // 0x20

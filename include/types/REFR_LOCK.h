@@ -20,4 +20,10 @@ public:
     TESKey *pKey;   // 0x8
     char cFlags;   // 0x10
     unsigned int uiNumTries;   // 0x14
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool IsInaccessible(int);
+    bool QLeveled() const;
+    static unsigned char EnumToNumericValue(int);
 };   // 0x18

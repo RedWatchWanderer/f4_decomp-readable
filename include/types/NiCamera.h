@@ -54,4 +54,8 @@ public:
     float m_fMaxFarNearRatio;   // 0x180
     NiRect<float> m_kPort;   // 0x184
     float m_fLODAdjust;   // 0x194
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AdjustAspectRatio(float, bool);
 };   // 0x1a0

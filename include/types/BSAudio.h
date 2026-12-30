@@ -32,4 +32,10 @@ public:
     BSAudioListener *pListener;   // 0x8
     unsigned int uiOutputChannels;   // 0x10
     bool bInitialized;   // 0x14
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const NiPoint3 &GetListenerFront() const;
+    const NiPoint3 &GetListenerTop() const;
+    unsigned int QOutputChannels();
 };   // 0x18

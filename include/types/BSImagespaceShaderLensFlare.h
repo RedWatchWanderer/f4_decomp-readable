@@ -12,6 +12,7 @@ class BSLight;
 class NiCamera;
 class NiTexture;
 
+class BSLensFlareRenderData;
 class BSImagespaceShaderLensFlare : public BSImagespaceShader
 {
 public:
@@ -31,4 +32,10 @@ public:
     ImageSpaceTexture DepthSampler;   // 0x320
     float fAngle;   // 0x348
     float fLensFlareAlignment;   // 0x34c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void ShutdownLensFlare();
+    static void SetSolarLensFlareDO(BSLensFlareRenderData *);
+    void SetupStaticParameters();
 };   // 0x350

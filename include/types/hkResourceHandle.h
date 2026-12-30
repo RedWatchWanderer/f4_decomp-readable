@@ -21,4 +21,8 @@ public:
     virtual void clearExternalLinks();
     virtual void tryToResolveLinks(hkResourceMap &);
     virtual int getType() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x10

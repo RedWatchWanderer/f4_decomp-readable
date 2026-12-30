@@ -9,6 +9,7 @@ class CombatController;
 class CombatInventory;
 class CombatState;
 
+class CombatBehaviorTreeNode;
 class CombatBehaviorAccessors
 {
 public:
@@ -19,4 +20,12 @@ public:
     static CombatBlackboard *GetCombatBlackboard();
     static void SetFailed(bool);
     static void Fail();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const CombatBehaviorTreeNode *GetNode();
+    static void Finish(bool);
+    static void Finish();
+    static bool GetFailed();
+    static bool GetAborted();
 };   // 0x1

@@ -12,6 +12,7 @@
 class BGSLoadFormBuffer;
 class CombatProjectileAimController;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorContextGun : public CombatBehaviorContext<CombatBehaviorContextGun>
 {
 public:
@@ -42,4 +43,9 @@ public:
     CombatProjectileAimController *pCurrentAimController;   // 0x20
     BGSObjectInstanceT<TESObjectWEAP> Weapon;   // 0x28
     BGSEquipIndex EquipIndex;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void StopSuppression();
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x40

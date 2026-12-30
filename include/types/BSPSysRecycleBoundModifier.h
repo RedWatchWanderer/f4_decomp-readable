@@ -26,4 +26,9 @@ public:
     NiPoint3 BoundOffset;   // 0x30
     NiPoint3 BoundExtents;   // 0x3c
     NiPointer<NiAVObject> spBound;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSPSysRecycleBoundModifier *, NiCloningProcess &);
+    static NiObject *CreateObject();
 };   // 0x50

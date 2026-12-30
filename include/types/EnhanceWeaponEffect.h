@@ -13,6 +13,8 @@ class BGSLoadFormBuffer;
 class EffectItem;
 class MagicItem;
 
+class EnchantmentItem;
+class MagicCaster;
 class EnhanceWeaponEffect : public DualValueModifierEffect, public BSTEventSink<ActorInventoryEvent>
 {
 public:
@@ -23,4 +25,13 @@ public:
     virtual void Revert(BGSLoadFormBuffer *);
 
     const ActorValueInfo *pSecondaryActorValue;   // 0xc0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool CheckCast(MagicCaster *, MagicItem *, EffectItem *, unsigned int &);
+    static const char *GetNoWeaponString();
+    static const char *GetWeaponEnchantedString();
+    EnchantmentItem *GetAssociatedEnchantment();
+    bool SetWeaponEnchantment();
+    void ClearWeaponEnchantment();
 };   // 0xc8

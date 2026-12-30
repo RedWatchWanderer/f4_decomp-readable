@@ -24,4 +24,11 @@ public:
 
     unsigned int uiBoundFrameCount;   // 0x10
     NiPointer<BSMultiBoundShape> spShape;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSMultiBound *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    unsigned int QBoundFrameCount();
+    int QCullResult();
 };   // 0x20

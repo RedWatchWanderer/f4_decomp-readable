@@ -4,7 +4,10 @@
 #include "f4_common.h"
 
 class BSSmallBlockAllocator;
+struct HeapStats;
 class IMemoryHeap;
+class IMemoryManagerFile;
+struct MemoryStats;
 class ScrapHeap;
 
 class MemoryManager
@@ -16,17 +19,39 @@ public:
     void *AllocateCompactablePinned(unsigned __int64, unsigned __int64);
     void *Reallocate(void *, unsigned __int64, unsigned int, bool);
     void *Reallocate(void *, unsigned __int64);
+    void *ReallocateAligned(void *, unsigned __int64, unsigned int);
     void Deallocate(void *, bool);
     void Deallocate(void *);
+    void SetExternalHavokAllocator(IMemoryHeap *);
+    void GetExternalHavokAllocatorStats(MemoryStats *) const;
+    IMemoryHeap *QExternalHavokAllocator() const;
+    void CleanPools();
+    void CleanCompactingStore(bool);
+    void CompactCompactingStore();
+    void StepCompactingStoreMerge();
     ScrapHeap *GetThreadScrapHeap();
+    bool GetHeapStats(unsigned int, bool, HeapStats *) const;
+    bool GetPhysicalHeapStats(unsigned int, bool, HeapStats *) const;
+    bool GetDefaultHeapStats(unsigned int, bool, HeapStats *) const;
+    bool GetCompactingStoreHeapStats(bool, HeapStats *) const;
+    bool GetCompactingStoreMemoryStats(MemoryStats *) const;
+    bool GetPoolContextInfo(unsigned int, unsigned int *) const;
     unsigned __int64 Size(const void *) const;
+    int OutputDebugInfo(IMemoryManagerFile *, bool);
+    unsigned int GetMemoryInThreadStacks();
+    static void SetReallocOnCrossPageBoundary(bool, unsigned int);
     static bool EnableFailedAlloc(bool);
+    IMemoryHeap *GetHeapByIndex(unsigned int) const;
     IMemoryHeap *GetHeapForPointer(const void *) const;
+    IMemoryHeap *GetHeapForPhysicalPointer(const void *) const;
     unsigned int ProcessMemoryProblem(IMemoryHeap *, int, bool *, unsigned __int64);
+    void CreatePoolStore(unsigned int, unsigned int);
+    void CreateCompactingStore(unsigned int, unsigned int);
     void Initialize();
     void RegisterMemoryManager();
     void SpecifyMemoryLayout();
     void SpecifyPools();
+    unsigned int ProcessMemoryProblemImpl(IMemoryHeap *, int, bool *);
     static void UpdateInitState(char *, unsigned int *);
 
     bool bInitialized;   // 0x0

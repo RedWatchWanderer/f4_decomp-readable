@@ -28,4 +28,10 @@ public:
     bool IsStarted() const;
     void SaveGame(BGSSaveGameBuffer *) const;
     void LoadGame(BGSLoadGameBuffer *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float ElapsedTimePercent() const;
+    float QEndTime() const;
+    static float QTimer();
 };

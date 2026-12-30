@@ -4,6 +4,7 @@
 // src: RTTI (CombatPathingGoalPolicyRetreat)
 class BGSLoadGameBuffer;
 class CombatNavmeshSearchNode;
+class BGSSaveGameBuffer;
 class CombatPathingGoalPolicyRetreat {
 public:
     void* owner;
@@ -19,4 +20,9 @@ public:
     bool IsGoal(const CombatNavmeshSearchNode &);
     float GetHeuristic(const CombatNavmeshSearchNode &);
     void LoadGame(BGSLoadGameBuffer *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
+    void SaveGame(BGSSaveGameBuffer *) const;
 };

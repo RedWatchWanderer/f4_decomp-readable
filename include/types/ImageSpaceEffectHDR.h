@@ -13,4 +13,8 @@ public:
     virtual ~ImageSpaceEffectHDR();
     virtual void Render(BSTriShape *, ImageSpaceEffectParam *);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void ClearAdaptedLight();
 };   // 0xb0

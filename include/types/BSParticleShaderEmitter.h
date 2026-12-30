@@ -26,4 +26,8 @@ public:
     float fMaxParticleRatio;   // 0x24
     void *pTextureAnims;   // BSParticleShaderEmitter::TextureAnimInfo *, 0x28
     __declspec(align(8)) uint8_t InstanceDataA[0xea0];   // BSParticleShaderEmitter::ParticleData[3744], 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int QType() const;
 };   // 0xed0

@@ -28,4 +28,11 @@ public:
     void QueueMe();
     void CheckFinished();
     void AddChild(QueuedFile *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void BeginQueuing();
+    void SetParent(QueuedFile *);
+    void NotifyChildFinished();
+    unsigned int GetChildCountFinished() const;
 };

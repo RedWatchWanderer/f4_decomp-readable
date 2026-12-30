@@ -14,6 +14,7 @@ template<class T0, class T1> struct BSTTuple;
 // game/ai/actorvaluestorage.h:50  (size 0x38)
 class ActorValueInfo;
 class BGSSaveFormBuffer;
+class BGSLoadFormBuffer;
 class ActorValueStorage
 {
 public:
@@ -34,4 +35,8 @@ public:
     void SaveGame(BGSSaveFormBuffer *);
     void Revert();
     bool Compare(const ActorValueStorage &) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadGame(BGSLoadFormBuffer *);
 };

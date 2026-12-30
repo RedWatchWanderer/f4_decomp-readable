@@ -35,4 +35,13 @@ public:
     int DoWriteAsync(const void *, unsigned __int64, unsigned __int64, BSSystemFileAsyncFunctor &) const;
     int DoTruncate(unsigned __int64) const;
     void DoClose();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int SetEndOfFile() const;
+    int Truncate(unsigned __int64) const;
+    static int GetSizeOfFile(const char *, unsigned __int64 &);
+    static int CopyFileA(const char *, const char *, bool);
+    static void SetErrorCallback(void *);
+    void Invalidate();
 };

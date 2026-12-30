@@ -32,4 +32,12 @@ public:
     CombatBehaviorTreeNode *pParent;   // 0x10
     CombatBehaviorTreeNode **pChildArray;   // 0x18
     unsigned int uiChildCount;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const char *GetDisplayName() const;
+    void SetName(const char *);
+    unsigned int QChildCount() const;
+    unsigned int FindChildIndex(const BSFixedString &) const;
+    void SetParent(CombatBehaviorTreeNode *);
 };   // 0x28

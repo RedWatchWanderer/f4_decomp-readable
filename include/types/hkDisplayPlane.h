@@ -18,4 +18,10 @@ public:
     hkVector4f m_center;   // 0x80
     hkVector4f m_perpToNormal;   // 0x90
     hkVector4f m_extent;   // 0xa0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkVector4f &getNormal();
+    hkVector4f &getPerpToNormal();
+    hkVector4f &getExtents();
 };   // 0xb0

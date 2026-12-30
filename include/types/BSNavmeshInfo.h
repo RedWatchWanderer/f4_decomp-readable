@@ -12,6 +12,7 @@ class BSNavmeshBounds;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
 
+class BSPathingNumericIDVisitor;
 class BSNavmeshInfo
 {
 public:
@@ -43,4 +44,12 @@ public:
     __declspec(align(8)) uint8_t spCell[0x8];   // BSTSmartPointer<BSPathingCell,BSTSmartPointerIntrusiveRefCount>, 0x50
     unsigned short usPreferredStartIndex;   // 0x58
     unsigned char uiFlags;   // 0x5a
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void FixupNumericIDs(BSPathingNumericIDVisitor &);
+    bool IsAttached() const;
+    bool HasPrefferedConnections() const;
+    bool QHasPrecomputedPaths() const;
+    void AddAdjacentDynamicMesh(const unsigned int);
 };   // 0x60

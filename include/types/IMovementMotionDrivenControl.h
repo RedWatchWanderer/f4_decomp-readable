@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "IMovementInterface.h"
 
+class BSFixedString;
 class IMovementMotionDrivenControl : public IMovementInterface
 {
 public:
@@ -17,4 +18,8 @@ public:
     virtual bool GetGraphDriven() const;
     virtual void SetAnimationDrivenMotionFeedbackAllowed(bool);
     virtual bool GetAnimationDrivenMotionFeedbackAllowed() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassType();
 };   // 0x8

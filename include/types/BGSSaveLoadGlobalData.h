@@ -25,4 +25,15 @@ public:
     static void RevertGlobals();
     static void SaveEffects(BGSSaveGameBuffer *);
     static void RevertEffects();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitInitialGlobalData();
+    static void InitStandardGlobalData();
+    static bool InitGlobalData(unsigned int, BGSLoadGameBuffer *);
+    static bool FinishLoadGlobalData(unsigned int, BGSLoadGameBuffer *);
+    static void RevertGlobalDataRange(unsigned int, unsigned int, bool);
+    static void LoadLocationData(BGSLoadGameBuffer *);
+    static void SaveGlobals(BGSSaveGameBuffer *);
+    static void LoadEffects(BGSLoadGameBuffer *);
 };   // 0x1

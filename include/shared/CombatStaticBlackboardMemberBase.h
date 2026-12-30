@@ -13,4 +13,8 @@ public:
 
     void* pName;
     unsigned int uiOffset;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetOffset(unsigned int);
 };

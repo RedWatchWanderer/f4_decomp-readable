@@ -65,4 +65,11 @@ public:
     void Write(BSPathingStreamWrite &) const;
     void SetupData(const BSPathingLocation &, FindTriangleForLocationFilter &);
     bool AreAllMeshesReachable() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QUnused() const;
+    bool QValid() const;
+    bool IsAttached() const;
+    bool IsTraversable(const unsigned char);
 };

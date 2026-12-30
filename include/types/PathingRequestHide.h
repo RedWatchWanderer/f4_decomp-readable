@@ -5,6 +5,7 @@
 #include "BSPathingLocation.h"
 #include "types/PathingRequest.h"
 
+class BSPathingLocation;
 class PathingRequestHide : public PathingRequest
 {
 public:
@@ -12,4 +13,10 @@ public:
 
     BSPathingLocation ThreatLocation;   // 0x140
     float fMinHideDistance;   // 0x170
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BSPathingLocation &GetThreatLocation();
+    const BSPathingLocation &GetThreatLocation() const;
+    static unsigned int GetClassType();
 };   // 0x178

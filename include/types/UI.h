@@ -73,4 +73,15 @@ public:
     bool bMenuSystemVisible;   // 0x248
     bool bClosingAllMenus;   // 0x249
     bool bFreezeFrameScreenshotReady;   // 0x24a
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool UseFreezeFrameDuringGamePause() const;
+    bool GetSavingAllowed() const;
+    bool CustomRendererHasQuads(const BSFixedString &);
+    bool CustomRenderHasMenus(const BSFixedString &);
+    bool CopyQuadsToCustomRenderer(const BSFixedString &);
+    bool ImageSpace_RenderMenus(const BSFixedString &, bool);
+    void ToggleMenuSystemVisible();
+    bool QMenuSystemVisible();
 };   // 0x250

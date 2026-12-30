@@ -7,6 +7,7 @@
 struct IXAudio2MasteringVoice;
 struct IXAudio2SourceVoice;
 
+struct IXAudio2;
 class BSXAudio2Audio : public BSAudio
 {
 public:
@@ -23,4 +24,9 @@ public:
     static void InitSDM();
 
     unsigned char X3DInstance[20];   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    IXAudio2 *QXAudio2InstancePtr() const;
+    static void KillSDM();
 };   // 0x30

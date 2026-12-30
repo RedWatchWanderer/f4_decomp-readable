@@ -32,4 +32,8 @@ public:
     __declspec(align(8)) uint8_t mAnimationOffsetData[0x30];   // BSTHashMap<BSFixedString,BoundAnimationData *,BSTDefaultScatterTable>, 0x48
     __declspec(align(8)) uint8_t mSubgraphData[0x30];   // BSTHashMap<SubgraphIdentifier,SubgraphClipData *,BSTDefaultScatterTable>, 0x78
     BSReadWriteLock ClipDataSingletonLock;   // 0xa8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool ReadSubgraphAndOffsetData(BSResourceNiBinaryStream &, const SubgraphIdentifier &, const bool);
 };   // 0xb0

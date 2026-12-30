@@ -24,4 +24,8 @@ public:
     BSGeometry **m_ppkItems;   // 0x38
     float *m_pfDepths;   // 0x40
     int m_iCurrItem;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiBackToFrontAccumulator *, NiCloningProcess &);
 };   // 0x50

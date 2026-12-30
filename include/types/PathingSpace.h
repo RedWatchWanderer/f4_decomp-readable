@@ -18,4 +18,8 @@ public:
         TESObjectCELL *pInteriorCell;   // 0x10
     };
     int eType;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
 };   // 0x20

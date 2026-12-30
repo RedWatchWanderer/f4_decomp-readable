@@ -18,4 +18,9 @@ public:
     unsigned int m_isCollapsed;   // 0xc
     int m_numRoots;   // 0x10
     __declspec(align(4)) uint8_t m_isAddingEdges[0x4];   // hkDebugOnlyMember<unsigned int>, 0x14
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void unionRoots(int, int);
+    void merge(const hkUnionFind &);
 };   // 0x18

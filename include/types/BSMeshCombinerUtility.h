@@ -11,4 +11,8 @@ public:
     static void *TryScrapAlloc(unsigned int);
     static void TryScrapFree(void *);
     static BSPackedSharedGeometryBuilder *GetSharedExtraBuilder();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool QComputeShaderEnabledS();
 };   // 0x1

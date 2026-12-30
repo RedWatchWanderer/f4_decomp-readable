@@ -23,6 +23,7 @@ class NiPoint3A;
 class SoundMessageList;
 class SoundMessageStack;
 
+class BSIAudioEffectChain;
 class BSAudioManager
 {
 public:
@@ -124,4 +125,45 @@ public:
     unsigned char ucAsyncPriorityThreshold;   // 0x214
     float fInvSpeedInUnitsPerMS;   // 0x218
     BSAudioCallbacks AudioCallbacks;   // 0x220
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool QInitialized();
+    bool IsAudioRunningDisabled() const;
+    unsigned int GetAudioThreadSleepTime() const;
+    bool GetOPMFrequencyOverride(const BSISoundOutputModel *, float &);
+    void Play(unsigned int);
+    void PlayAfter(unsigned int, unsigned __int64);
+    void Pause(unsigned int);
+    void UnPause(unsigned int);
+    void Stop(unsigned int);
+    unsigned int GetSoundType(unsigned int) const;
+    void SetSoundCategory(unsigned int, const BSISoundCategory *, unsigned short);
+    void SetSoundOutputModel(unsigned int, const BSISoundOutputModel *);
+    void SetEffectChain(unsigned int, const BSIAudioEffectChain *);
+    float GetVolume(unsigned int) const;
+    void SetVolume(unsigned int, float);
+    void SetFrequencyVariance(unsigned int, unsigned char);
+    unsigned __int64 GetDuration(unsigned int) const;
+    void SetPosition(unsigned int, const NiPoint3 &);
+    void SetBeamEnd(unsigned int, const NiPoint3 &);
+    void SetStaticAttenuation(unsigned int, unsigned short);
+    bool IsValid(unsigned int) const;
+    void NonForwardingRelease(unsigned int, bool);
+    void SetCompletionCallback(unsigned int, void *, void *);
+    void SetObjectToFollow(unsigned int, NiAVObject *);
+    void ClearFollowedObject(unsigned int);
+    void FollowedObjectSwap(NiAVObject *, NiAVObject *);
+    void Seek(unsigned int, unsigned __int64);
+    unsigned int GetPlaybackPosition(unsigned int) const;
+    void SetAtListener(unsigned int, bool);
+    void InvalidateAudioSourceID(unsigned int);
+    void SetPriority(unsigned int, unsigned char);
+    void SetReverbIndex(unsigned int, unsigned char);
+    const NiPoint3 &GetListenerFront() const;
+    const NiPoint3 &GetListenerTop() const;
+    void MasterVolumeChangedSinkRegistrar(bool, void *);
+    void SetAudioCacheSize(unsigned int);
+    void ComposeMessage(int, unsigned int, __int64, void *, NiAVObject *, const NiPoint3 &);
+    static unsigned int OutstandingIOTasks();
 };   // 0x238

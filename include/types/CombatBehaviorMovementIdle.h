@@ -7,4 +7,8 @@
 class CombatBehaviorMovementIdle : public CombatBehaviorIdle
 {
 public:
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Enter();
 };   // 0x8

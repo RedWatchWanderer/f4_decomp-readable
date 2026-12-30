@@ -14,4 +14,8 @@ public:
     virtual const hkClass *getClassType() const;
 
     hkStringPtr m_data;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x18

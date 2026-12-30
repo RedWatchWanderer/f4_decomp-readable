@@ -29,4 +29,9 @@ public:
     float LastModificationTime;   // 0x98
     bool bNeedsBuild;   // 0x9c
     bool bWaitingForPathManager;   // 0x9d
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Shutdown();
+    void RemoveNavmeshesForCreatedObjects();
 };   // 0xa0

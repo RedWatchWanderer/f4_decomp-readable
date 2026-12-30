@@ -3,6 +3,7 @@
 #pragma once
 #include "f4_common.h"
 
+class BGSSaveFormBuffer;
 class SandboxFurnitureInfo
 {
 public:
@@ -12,4 +13,9 @@ public:
     unsigned int uiCurrentPathToMarkerID;   // 0x40
     unsigned int uiCurrentProcedureTargetIndex;   // 0x44
     bool bHasWalkingEnter;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool HasWalkingEnter();
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x50

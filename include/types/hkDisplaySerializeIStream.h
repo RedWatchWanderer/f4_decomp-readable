@@ -9,6 +9,7 @@ struct hkGeometry;
 class hkTransformf;
 class hkVector4f;
 
+class hkAabb;
 class hkDisplaySerializeIStream : public hkIArchive
 {
 public:
@@ -17,4 +18,9 @@ public:
     void readTransform(hkTransformf &);
     void readGeometry(hkGeometry &);
     void readDisplayGeometry(hkDisplayGeometry *&);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void readHash(unsigned __int64 &);
+    void readAabb(hkAabb &);
 };   // 0x20

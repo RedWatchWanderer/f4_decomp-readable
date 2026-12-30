@@ -7,6 +7,7 @@
 class BGSLoadGameBuffer;
 class CombatPath;
 
+class BGSSaveGameBuffer;
 class CombatPathDestinationRefs : public CombatPathDestinationRef
 {
 public:
@@ -15,4 +16,9 @@ public:
     void LoadGame(BGSLoadGameBuffer *);
 
     __declspec(align(8)) uint8_t ReferenceArray[0x18];   // BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>,BSTA, 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
+    void SaveGame(BGSSaveGameBuffer *) const;
 };   // 0x50

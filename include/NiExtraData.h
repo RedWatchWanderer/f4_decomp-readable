@@ -41,4 +41,8 @@ public:
     static NiObject *CreateObject();
     const BSFixedString &GetName() const;
     void SetName(const BSFixedString &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ClearName();
 };

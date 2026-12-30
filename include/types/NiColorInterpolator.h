@@ -38,4 +38,8 @@ public:
     NiColorA m_kColorValue;   // 0x18
     NiPointer<NiColorData> m_spColorData;   // 0x28
     unsigned int m_uiLastIdx;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetPoseValue(NiColorA);
 };   // 0x38

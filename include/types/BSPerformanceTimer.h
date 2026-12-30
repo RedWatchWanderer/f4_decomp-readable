@@ -6,4 +6,9 @@
 class BSPerformanceTimer
 {
 public:
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Start();
+    void Stop();
 };   // 0x1

@@ -7,10 +7,17 @@
 
 class CombatAimController;
 
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
 class CombatBehaviorSearchInvestigateFromCover : public CombatBehaviorIdle
 {
 public:
     void Enter();
 
     NiPointer<CombatAimController> spAimController;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
+    void LoadGame(BGSLoadFormBuffer *);
 };   // 0x10

@@ -31,4 +31,12 @@ public:
     BSTArray<SETTING_VALUE,BSTArrayHeapAllocator> Data;   // 0x20
     TESTexture rParticleTexture;   // 0x38
     BSFixedString MaterialName;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetData(int, unsigned int);
+    void SetData(int, float);
+    static bool IsFloatData(int);
+    static bool IsUIntData(int);
+    static unsigned int QDefaultBoxSize();
 };   // 0x50

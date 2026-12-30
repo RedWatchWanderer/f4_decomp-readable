@@ -17,4 +17,9 @@ public:
     void unsubscribeAll(void *);
     hkBool unsubscribeInternal(void *, const void *, int);
     void reset();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkSlot *find(void *, const void *, int);
+    void printReport() const;
 };

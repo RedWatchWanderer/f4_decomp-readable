@@ -15,4 +15,9 @@ class BSDirectAtModifierInterface : public BSIDirectAtModifierSingleton, public 
 public:
     virtual ~BSDirectAtModifierInterface();
     virtual void GetTargetInfoImpl(const hkbContext &, int, hkBool &, hkVector4f &, hkQsTransformf &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitSDM();
+    static void KillSDM();
 };   // 0x10

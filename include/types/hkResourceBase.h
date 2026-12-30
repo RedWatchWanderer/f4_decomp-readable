@@ -6,10 +6,15 @@
 
 class hkStringBuf;
 
+class hkClass;
 class hkResourceBase : public hkReferencedObject
 {
 public:
     virtual ~hkResourceBase();
     virtual int getType() const;
     virtual const char *getName(hkStringBuf &) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x10

@@ -16,6 +16,7 @@ class NiMatrix3;
 class NiPoint3;
 class NiTransform;
 
+class NiTexture;
 class BSLightingShader : public BSShader
 {
 public:
@@ -48,4 +49,11 @@ public:
     unsigned int uiCurrentTechniqueID;   // 0x11c
     __declspec(align(8)) uint8_t PixelShaderPackageMap[0x30];   // BSTHashMap<unsigned int,unsigned int,BSTDefaultScatterTable>, 0x120
     unsigned int uiFrameID;   // 0x150
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int FindLoadedTechniqueID(unsigned int);
+    void IncrementFrameID();
+    static void MaterialSetupTexture(unsigned int, NiTexture *, const BSLightingShaderMaterialBase *, bool);
+    static void MaterialSetupTextureFilterAniso(unsigned int);
 };   // 0x158

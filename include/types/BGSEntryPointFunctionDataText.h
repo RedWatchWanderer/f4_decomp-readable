@@ -12,4 +12,8 @@ public:
     virtual int GetType() const;
 
     BGSLocalizedString cText;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const char *QText();
 };   // 0x20

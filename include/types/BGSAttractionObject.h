@@ -12,4 +12,8 @@ public:
     __declspec(align(4)) uint8_t hObject[0x4];   // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >, 0x4
     BGSLocation *pLocation;   // 0x8
     unsigned int iCommanded;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void CreateMembers();
 };   // 0x18

@@ -10,6 +10,7 @@ class hkTransformf;
 class hkVector4f;
 class hknpShape;
 
+class hkClass;
 struct hknpShapeInstance
 {
 public:
@@ -39,4 +40,8 @@ public:
     unsigned short m_shapeTag;   // 0x58
     unsigned short m_destructionTag;   // 0x5a
     unsigned char m_padding[30];   // 0x5c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x80

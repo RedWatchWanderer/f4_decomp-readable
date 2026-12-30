@@ -36,4 +36,9 @@ public:
     unsigned short usStateFlags;   // 0x70
     unsigned short usStaticMult;   // 0x72
     unsigned short usDefaultMenuValue;   // 0x74
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QMuteWhenSubmerged() const;
+    void SetMinFrequencyMult(float);
 };   // 0x78

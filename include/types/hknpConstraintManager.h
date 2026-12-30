@@ -26,4 +26,8 @@ public:
     unsigned int m_numAllocatedConstraints;   // 0x20
     unsigned int m_numDestroyedConstraints;   // 0x24
     __declspec(align(4)) uint8_t m_peakConstraintId[0x4];   // hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>, 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool isFull() const;
 };   // 0x30

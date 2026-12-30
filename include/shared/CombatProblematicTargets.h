@@ -2,6 +2,7 @@
 #include "f4_common.h"
 
 class BGSSaveFormBuffer;
+class BGSLoadFormBuffer;
 class CombatProblematicTargets
 {
 public:
@@ -13,4 +14,8 @@ public:
     // src: PC_PDB_2019 (the methods that the source calls)
     void Update();
     void SaveGame(BGSSaveFormBuffer *) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadGame(BGSLoadFormBuffer *);
 };

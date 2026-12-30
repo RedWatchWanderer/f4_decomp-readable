@@ -21,4 +21,10 @@ public:
     unsigned int GetNumPrimitivesAtLodMode(unsigned int) const;
 
     unsigned int uiNumPrimitivesA[3];   // 0x150
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSLODTriShape *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    unsigned int GetStartIndex(unsigned int) const;
 };   // 0x160

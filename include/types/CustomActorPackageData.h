@@ -7,6 +7,7 @@
 
 class IProcedureTreeExecState;
 
+class BGSPackageDataList;
 class CustomActorPackageData : public ActorPackageData
 {
 public:
@@ -14,4 +15,8 @@ public:
 
     BGSPackageDataList PackageData;   // 0x8
     IProcedureTreeExecState *pProcedureExecState;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BGSPackageDataList &QPackageData();
 };   // 0x28

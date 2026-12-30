@@ -5,10 +5,15 @@
 #include "BSFixedString.h"
 #include "types/IDEvent.h"
 
+class BSFixedString;
 class KinectEvent : public IDEvent
 {
 public:
     virtual ~KinectEvent();
 
     BSFixedString strHeard;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Init(const BSFixedString &, const BSFixedString &);
 };   // 0x40

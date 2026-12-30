@@ -24,4 +24,10 @@ public:
 
     __declspec(align(8)) uint8_t CharacterCastM[0x30];   // BSTHashMap<hkbCharacter const *,BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHan, 0x10
     BSTArray<CachedRaycastData,BSTArrayHeapAllocator> CachedRaycastA;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void RegisterFootIKData(TESObjectREFR &);
+    static void KillSDM();
+    void ExtractFootIKGraphVar(TESObjectREFR &);
 };   // 0x58

@@ -42,4 +42,8 @@ public:
     __declspec(align(8)) uint8_t m_solid[0x8];   // hkRefPtr<hkcdPlanarSolid>, 0x20
     __declspec(align(8)) uint8_t m_geomSources[0x10];   // hkArray<hkcdPlanarCsgOperand::GeomSource,hkContainerHeapAllocator>, 0x28
     __declspec(align(8)) uint8_t m_regions[0x8];   // hkRefPtr<hkcdConvexCellsTree3D>, 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void shiftPlaneIds(int);
 };   // 0x40

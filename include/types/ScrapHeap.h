@@ -38,4 +38,12 @@ public:
     unsigned int FreeSmallBlocks;   // 0x80
     unsigned int TotalAllocatedBlocks;   // 0x84
     unsigned int PMPBarrier;   // 0x88
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsHeapOf(const void *) const;
+    void SetKeepPages();
+    void Clean();
+    static unsigned int GetSmallBlockIndex(unsigned __int64);
+    void *GetSuccessor(void *) const;
 };   // 0x90

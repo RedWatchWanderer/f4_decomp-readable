@@ -24,4 +24,11 @@ public:
     bool bRemoveCrimeFaction;   // 0x18
     BSTArray<FACTION_RANK,BSTArrayHeapAllocator> FactionChangesA;   // 0x20
     TESFaction *pCrimeFaction;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetIsInFaction(const TESFaction *) const;
+    bool GetFactionRank(const TESFaction *, int &) const;
+    int GetFactionRank(const TESFaction *) const;
+    TESFaction *QCrimeFaction() const;
 };   // 0x40

@@ -62,4 +62,8 @@ public:
     bool RequiresDirectPathFromLeader;   // 0xf2
     bool IsVisible;   // 0xf3
     NiPointer<TESObjectREFR> spLeaderRef;   // 0xf8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool SelectBestWaypointForActor(const Actor *, BSNavmeshWaypoint &);
 };   // 0x100

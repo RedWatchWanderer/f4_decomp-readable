@@ -45,4 +45,10 @@ public:
     NiPointer<BSMultiBound> spMultiBound;   // 0x140
     int CullingMode;   // 0x148
     float fLastAccumTime;   // 0x14c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
+    int QCullingMode();
+    int QCullResult();
 };   // 0x150

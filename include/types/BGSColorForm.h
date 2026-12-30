@@ -8,6 +8,7 @@
 
 class TESFile;
 
+class TESCondition;
 class BGSColorForm : public TESForm, public TESFullName
 {
 public:
@@ -22,4 +23,9 @@ public:
     };
     TESCondition Conditions;   // 0x38
     unsigned int uiFlags;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int QColor() const;
+    const TESCondition &QConditions() const;
 };   // 0x48

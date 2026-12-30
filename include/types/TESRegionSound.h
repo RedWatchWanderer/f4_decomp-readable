@@ -11,4 +11,8 @@ public:
     BGSSoundDescriptorForm *pSound;   // 0x0
     unsigned int uiFlags;   // 0x8
     float fChance;   // 0xc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int QWeatherFlags() const;
 };   // 0x10

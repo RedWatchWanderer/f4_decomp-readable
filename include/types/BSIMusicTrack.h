@@ -24,4 +24,13 @@ public:
     int GetStatus() const;
 
     int eTrackStatus;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Pause();
+    unsigned int GetTrackType() const;
+    bool IsPlaying() const;
+    bool IsPaused() const;
+    bool IsFinishing() const;
+    bool IsFinished() const;
 };   // 0x10

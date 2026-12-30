@@ -29,4 +29,8 @@ public:
     bool bTransformSet;   // 0x37c
     bool bQueueUncull;   // 0x37d
     bool bDealtDamage;   // 0x37e
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetCastResultValid() const;
 };   // 0x380

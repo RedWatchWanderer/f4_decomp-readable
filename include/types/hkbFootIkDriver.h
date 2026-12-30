@@ -51,4 +51,10 @@ public:
     hkBool m_isDisabled;   // 0x72
     float m_timeStep;   // 0x74
     float m_worldFromModelFeedbackGainGain;   // 0x78
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setTimestep(float);
+    float getTimestep();
+    void disableFootIk();
 };   // 0x80

@@ -49,4 +49,10 @@ public:
     BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator> kDetachAlwaysRenderQueue;   // 0x90
     BSTArray<NiPointer<NiNode>,BSTArrayHeapAllocator> kUnboundNodes;   // 0xa8
     unsigned int uiWorldID;   // 0xc0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void RemoveOccluder(BSOcclusionShape *);
+    void RemoveRoom(BSMultiBoundRoom *);
+    void AddUnboundNode(NiNode *);
 };   // 0xc8

@@ -14,6 +14,7 @@ struct MovementHandlerOutputDataSmallDelta;
 struct MovementTweenerAgentOutputData;
 class NiPoint3A;
 
+class NiPoint3;
 class MovementTweenerAgentTargetPosAndVel : public MovementTweenerAgent, public IMovementSetCorrectionData, public IMovementQueryTweenerState
 {
 public:
@@ -38,4 +39,9 @@ public:
     float fClipTime;   // 0x90
     bool UpdateToFaceTarget;   // 0x94
     IMovementControllerRegisterInterface *pRegisterInterface;   // 0x98
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned char QClassAgentSaveType();
+    void SetCorrection(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, float, float, float, float, float);
 };   // 0xa0

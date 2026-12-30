@@ -6,6 +6,7 @@
 
 class BSPathingStreamWrite;
 
+class BSPathingStreamRead;
 class BSNavmeshCoverEdge : public BSNavmeshCoverEdgeBase
 {
 public:
@@ -29,4 +30,11 @@ public:
 
     unsigned short usVertexArray[2];   // 0x0
     unsigned int uiData;   // 0x4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned short QVertexIndex(unsigned int) const;
+    unsigned int QConnectedHeight(unsigned int) const;
+    void Read(BSPathingStreamRead &);
+    void SetVertexPosition(unsigned int, float);
 };   // 0x8

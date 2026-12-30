@@ -14,4 +14,8 @@ public:
     void RegisterWaterAudioEmitter(NiNode *, const BGSSoundDescriptorForm *);
     void UnRegisterWaterAudioEmitter(NiNode *);
     void SetUnderWater(bool);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsSoundNode(NiNode *) const;
 };   // 0x1

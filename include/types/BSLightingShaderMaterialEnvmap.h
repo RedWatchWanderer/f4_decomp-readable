@@ -24,4 +24,8 @@ public:
     float fEnvmapScale;   // 0xd0
     bool bUseScreenSpaceReflections;   // 0xd4
     bool bWetnessControl_UseScreenSpaceReflections;   // 0xd5
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiTexture *QEnvTexture() const;
 };   // 0xd8

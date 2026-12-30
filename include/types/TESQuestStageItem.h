@@ -9,6 +9,8 @@ class TESForm;
 class TESQuest;
 class TESQuestStage;
 
+class TESCondition;
+class TESFile;
 class TESQuestStageItem
 {
 public:
@@ -25,4 +27,15 @@ public:
     bool m_bHasLogEntry;   // 0x16
     TESQuest *m_pOwner;   // 0x18
     TESQuestStage *pOwningStage;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool Load(TESFile *);
+    void LoadLogEntry(TESFile &);
+    void SetConditions(TESCondition *);
+    bool GetFailQuest() const;
+    void SetHasLogEntry(bool);
+    TESQuest *GetOwner() const;
+    void SetIndex(unsigned char);
+    unsigned char GetIndex() const;
 };   // 0x28

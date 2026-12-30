@@ -13,4 +13,9 @@ public:
     virtual void CopyTo(BSPathingRequest *) const;
 
     float fMinFleeDistance;   // 0x140
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetMinFleeDistance(float);
+    static unsigned int GetClassType();
 };   // 0x148

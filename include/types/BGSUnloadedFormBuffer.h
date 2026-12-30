@@ -27,4 +27,10 @@ public:
     unsigned int GetOverhead() const;
 
     BGSSaveLoadBuffer Buffer;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int GetSizeType() const;
+    void DeleteBuffer();
+    unsigned int QBufferOffset() const;
 };   // 0x8

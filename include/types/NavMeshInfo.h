@@ -18,4 +18,8 @@ public:
     const PathingCell *QCell() const;
     PathingCell *QCell();
     bool RemoveDuplicateConnections();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QHasMesh() const;
 };   // 0x60

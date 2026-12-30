@@ -9,6 +9,7 @@ class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class CombatNavmeshSearch;
 class CombatNavmeshSearchNode;
+class CombatPathBuilder;
 class CombatPathingGoalPolicyFindCover {
 public:
     void* owner;
@@ -22,4 +23,8 @@ public:
     float GetHeuristic(const CombatNavmeshSearchNode &) const;
     void SaveGame(BGSSaveGameBuffer *) const;
     void LoadGame(BGSLoadGameBuffer *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void FinishPath(CombatPathBuilder *);
 };

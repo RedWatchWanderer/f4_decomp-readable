@@ -23,4 +23,8 @@ public:
     BGSSoundDescriptorForm *pHarvestSound;   // 0x8
     TESBoundObject *pProduceItem;   // 0x10
     unsigned char iProduceChance[4];   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetHarvestSound(BGSSoundDescriptorForm *);
 };   // 0x20

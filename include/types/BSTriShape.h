@@ -22,4 +22,8 @@ public:
 
     unsigned int TriangleCount;   // 0x160
     unsigned short VertexCount;   // 0x164
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int QTriangleCount() const;
 };   // 0x170

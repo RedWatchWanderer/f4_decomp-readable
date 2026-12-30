@@ -44,4 +44,10 @@ public:
     bool bUpdateConstants;   // 0x160
     bool bUseDefaultReflectionTexture;   // 0x161
     bool bUseSSR;   // 0x162
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void CreateDefault();
+    static void DestroyDefault();
+    NiTexture *QNormalTexture01() const;
 };   // 0x168

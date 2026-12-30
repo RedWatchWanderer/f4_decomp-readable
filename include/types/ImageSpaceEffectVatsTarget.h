@@ -21,4 +21,8 @@ public:
 
     NiPointer<NiTexture> spEffectsTexture;   // 0xb0
     NiPointer<NiTexture> spVScanTexture;   // 0xb8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void ClearOverrideColor();
 };   // 0xc0

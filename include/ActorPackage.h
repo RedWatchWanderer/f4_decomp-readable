@@ -17,6 +17,8 @@ class Actor;
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class IProcedureTreeExecState;
+class BGSPackageFlagOverrides;
+class BGSProcedureCleanUpContext;
 class ActorPackage
 {
 public:
@@ -47,4 +49,40 @@ public:
     void SetUseMaxSpeed(bool);
     void ResetFlagsFromBasePackage();
     bool GetFlag(int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void StealInstanceData();
+    void ClearProcedureExecState();
+    void LoadGame(BGSLoadFormBuffer *);
+    void InitLoadGame(BGSLoadFormBuffer *);
+    unsigned char QPreferredSpeed() const;
+    bool GetUsePrefSpeed() const;
+    bool GetAlwaysSneak() const;
+    bool GetAllowsSwim() const;
+    bool GetServicesEnabled() const;
+    bool GetForceUnequipWeapon() const;
+    bool GetFOEnableHellosToPlayer() const;
+    bool GetFOEnableRandomConversations() const;
+    bool GetFOEnableObserveCombatBehavior() const;
+    bool GetFOEnableGreetCorpseBehavior() const;
+    bool GetFOEnableReactionToPlayerActions() const;
+    bool GetFOEnableFriendlyFireComments() const;
+    bool GetFOEnableAggroRadiusBehavior() const;
+    bool GetFOEnableIdleChatterBehavior() const;
+    bool GetFOEnableAvoidRadiationBehavior() const;
+    bool GetFOEnableWorldInteractions() const;
+    bool GetFOEnableIdleChatterOffforScene() const;
+    void SetFOEnableHellosToPlayer(bool);
+    void SetFOEnableObserveCombatBehavior(bool);
+    void SetFOEnableGreetCorpseBehavior(bool);
+    void SetFOEnableReactionToPlayerActions(bool);
+    void SetFOEnableFriendlyFireComments(bool);
+    void SetFOEnableAggroRadiusBehavior(bool);
+    void SetFOEnableAvoidRadiationBehavior(bool);
+    void SetFOEnableWorldInteractions(bool);
+    void ApplyFlagOverrides(const BGSPackageFlagOverrides *);
+    void SetPackage(IProcedureTreeExecState *, BGSProcedureCleanUpContext &, TESPackage &);
+    void ClearPackage(IProcedureTreeExecState *, BGSProcedureCleanUpContext &);
+    void SetPackageData(ActorPackageData *);
 };

@@ -29,4 +29,8 @@ public:
     TESRegionData *GetDerivedData(int, const NiPoint2 &, const TESWorldSpace *);
 
     bool bOwnsRegionMemory;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool HasData(int, bool);
 };   // 0x20

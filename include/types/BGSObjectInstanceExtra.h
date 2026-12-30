@@ -42,4 +42,8 @@ public:
 
     const BSTDataBuffer<1,BSDataBufferHeapAllocator> *pValues;   // 0x18
     unsigned short usItemIndex;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int TryQueue(const QueueData &);
 };   // 0x28

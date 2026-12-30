@@ -17,4 +17,8 @@ public:
     static NiObject *CreateObject();
 
     float m_afCompScalars[2];   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiBSplineCompColorInterpolator *, NiCloningProcess &);
 };   // 0x50

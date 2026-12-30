@@ -11,6 +11,7 @@ class ObjectListIterInterface;
 class TESBoundObject;
 class TESObjectREFR;
 
+class BSFixedString;
 class IAITarget : public IPackageDataAIWorldLocationHandle
 {
 public:
@@ -24,4 +25,8 @@ public:
     virtual int GetCount() const;
     virtual ObjectListIterInterface *GetIterInterface();
     virtual const IAIWorldLocation *AllocateLocation(AIWorldLocationContext &) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QTypeS();
 };   // 0x10

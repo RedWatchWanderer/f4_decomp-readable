@@ -13,4 +13,13 @@ public:
     static TESWorldSpace *DetermineMapWorld();
     static void SwitchWorldToLOD();
     static void ReturnWorldToNormal();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void ReturnAllToNormal();
+    static void DoImmediateTransition();
+    static void UndoImmediateTransition();
+    static void DoCameraMoveTransition();
+    static void KillSDM();
+    static void SetCloudsVisible(const bool);
 };   // 0x1

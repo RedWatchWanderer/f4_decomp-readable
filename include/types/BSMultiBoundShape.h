@@ -40,4 +40,8 @@ public:
     bool VisibleAgainstActiveOccluders(const NiPoint3 &, NiCullingProcess &, BSOcclusionShape *);
 
     int kCullResult;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSMultiBoundShape *, NiCloningProcess &);
 };   // 0x18

@@ -22,4 +22,8 @@ public:
 
     float m_fTime;   // 0x1a0
     bool m_bUpdateControllers;   // 0x1a4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiMeshParticleSystem *, NiCloningProcess &);
 };   // 0x1b0

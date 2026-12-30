@@ -7,5 +7,7 @@
 class hkSimdDouble64
 {
 public:
+    double getReal() const;
+
     __m128d m_real;   // 0x0
 };   // 0x10

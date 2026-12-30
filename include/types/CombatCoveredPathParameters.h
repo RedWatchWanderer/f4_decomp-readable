@@ -16,4 +16,8 @@ public:
     float fStopDistance;   // 0x4
     float fActorHeading;   // 0x8
     unsigned int uiCoverKey;   // 0xc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float QStopDistance() const;
 };   // 0x10

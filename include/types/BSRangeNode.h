@@ -24,4 +24,13 @@ public:
     unsigned char cCurrent;   // 0x141
     unsigned char cMin;   // 0x142
     unsigned char cMax;   // 0x143
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSRangeNode *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    unsigned char QCurrent();
+    void SetMin(unsigned char);
+    void SetMax(unsigned char);
+    static void SetVisibilityChangedCB(void *);
 };   // 0x150

@@ -21,4 +21,10 @@ public:
     unsigned int m_uiNumVertsPerTarget;   // 0x14
     void *m_aMorphTargets;   // NiMorphData::MorphTarget *, 0x18
     bool m_bRelativeTargets;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void *GetTarget(unsigned int) const;
+    void ReplaceTargets(void *, unsigned int, unsigned int);
+    void SetRelativeTargets(bool);
 };   // 0x28

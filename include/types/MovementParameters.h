@@ -26,4 +26,8 @@ public:
     float fAcceleration;   // 0x20
     float fDeceleration;   // 0x24
     float fAngleAcceleration;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetParameters(const float, const float, const float, const NiPoint3 &, const float);
 };   // 0x30

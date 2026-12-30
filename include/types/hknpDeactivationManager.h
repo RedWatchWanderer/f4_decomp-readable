@@ -46,4 +46,9 @@ public:
     __declspec(align(8)) uint8_t m_newActivatedBodyIds[0x10];   // hkArray<hknpBodyId,hkContainerHeapAllocator>, 0x98
     __declspec(align(8)) uint8_t m_activatedBodyPairsWithoutCache[0x10];   // hkArray<hknpBodyIdPair,hkContainerHeapAllocator>, 0xa8
     __declspec(align(8)) uint8_t m_newActivatedCacheRanges[0x10];   // hkArray<hknpCollisionCacheRange,hkContainerHeapAllocator>, 0xb8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void initDeactivationManager(hknpWorld *);
+    void reserveNumMotions(int);
 };   // 0xc8

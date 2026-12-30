@@ -6,6 +6,7 @@
 
 class NiPoint3;
 
+class NiStream;
 class NiTrigon
 {
 public:
@@ -15,4 +16,9 @@ public:
     NiPoint3 m_kOrigin;   // 0x0
     NiPoint3 m_kEdge0;   // 0xc
     NiPoint3 m_kEdge1;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadBinary(NiStream &);
+    void SaveBinary(NiStream &);
 };   // 0x24

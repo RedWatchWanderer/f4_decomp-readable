@@ -22,4 +22,9 @@ public:
     NiPoint3 *pVertices;   // 0x20
     unsigned short uiNumTriangles;   // 0x28
     unsigned short uiNumVertices;   // 0x2a
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Clear();
+    void CopyTo(BSNavmeshBounds *) const;
 };   // 0x30

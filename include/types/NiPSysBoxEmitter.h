@@ -22,4 +22,8 @@ public:
     float m_fEmitterWidth;   // 0x78
     float m_fEmitterHeight;   // 0x7c
     float m_fEmitterDepth;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysBoxEmitter *, NiCloningProcess &);
 };   // 0x88

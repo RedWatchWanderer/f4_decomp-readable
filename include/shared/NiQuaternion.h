@@ -3,6 +3,7 @@
 
 class NiMatrix3;
 class NiStream;
+class NiPoint3;
 struct NiQuaternion {
   float w, x, y, z;
 
@@ -28,4 +29,14 @@ public:
     void LoadBinary(NiStream &);
     void Normalize();
     void FastNormalize();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void FromAngleAxis(float, const NiPoint3 &);
+    void Squad(float, const NiQuaternion &, const NiQuaternion &, const NiQuaternion &, const NiQuaternion &);
+    void ToAngleAxis(float &, NiPoint3 &) const;
+    void FromAngleAxisX(float);
+    void Snap();
+    static void SaveBinary(NiStream &, NiQuaternion *, unsigned int);
+    void SaveBinary(NiStream &);
 };

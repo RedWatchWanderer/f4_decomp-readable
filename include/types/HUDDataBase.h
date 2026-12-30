@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "types/IUIMessageData.h"
 
+class BSFixedString;
 class HUDDataBase : public IUIMessageData
 {
 public:
@@ -12,4 +13,8 @@ public:
 
     BSFixedString MessageType;   // 0x18
     int eClassType;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsType(const BSFixedString &) const;
 };   // 0x28

@@ -33,4 +33,9 @@ public:
     bool bDoneLoading;   // 0x28
     bool bAttached;   // 0x29
     bool bPrepared;   // 0x2a
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void DisableBlockVisibility();
+    static void EnableBlockVisibility();
 };   // 0x30

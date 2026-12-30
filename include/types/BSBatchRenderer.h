@@ -64,4 +64,20 @@ public:
     void *pBufferPassesHead;   // BSBatchRenderer::CommandBufferPassesData *, 0x468
     void **ppBufferPassesTail;   // 0x470
     unsigned int BufferPassesCurrAllocFrame;   // 0x478
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void RenderPassInstanceGroup(BSRenderPass *, unsigned int);
+    static void InitSDM();
+    bool QHasActivePasses(unsigned int) const;
+    void ResetGroupingAlphaGroups();
+    void *GetNextGroupingAlphasGroup();
+    bool IsGroupingAlphas();
+    bool IsAlphaGroupZPrePass();
+    bool QAutoClearPasses() const;
+    void RenderGeometryGroup(int, bool);
+    void SortAlphaPasses(const NiCamera *, bool);
+    int GetGroupCount(int) const;
+    static void ShaderSetup(BSRenderPass *, BSShader *);
+    static void ShaderSetup(BSRenderPass *, BSShader *, bool);
 };   // 0x480

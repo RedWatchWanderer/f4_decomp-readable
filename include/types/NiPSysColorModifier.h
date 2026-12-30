@@ -25,4 +25,8 @@ public:
     NiPointer<NiColorData> m_spColorData;   // 0x30
     float m_fLoKeyTime;   // 0x38
     float m_fHiKeyTime;   // 0x3c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetColorData(NiColorData *);
 };   // 0x40

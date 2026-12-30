@@ -35,4 +35,9 @@ public:
     virtual void setHeapScrubValues(unsigned int, unsigned int);
     virtual unsigned int isOk() const;
     static hkMemorySystem &getInstance();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void replaceInstance(hkMemorySystem *);
+    static hkMemorySystem *getInstancePtr();
 };   // 0x8

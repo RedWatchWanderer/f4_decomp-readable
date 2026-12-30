@@ -17,4 +17,8 @@ public:
     const char *m_predicateName;   // 0x8
     void *m_predicate;   // function *, 0x10
     hkContentPredicate *m_next;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void mergePredicateList(hkContentPredicate *);
 };   // 0x20

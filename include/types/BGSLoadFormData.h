@@ -10,6 +10,7 @@ class BGSSaveLoadFile;
 class TESForm;
 class TESObjectREFR;
 
+class BGSChangeFlags;
 class BGSLoadFormData
 {
 public:
@@ -32,4 +33,15 @@ public:
     unsigned short usFlags;   // 0x20
     BGSSaveLoadFormInfo FormInfo;   // 0x22
     unsigned char cVersion;   // 0x23
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BGSChangeFlags GetChangeFlags();
+    BGSChangeFlags GetOldChangeFlags();
+    void SetOldChangeFlags(BGSChangeFlags);
+    bool GetSkipForm();
+    void SetReconstructedForm(bool);
+    bool GetReconstructedForm();
+    void SetLoadingPackageFromExtraData(bool);
+    bool GetLoadingPackageFromExtraData();
 };   // 0x28

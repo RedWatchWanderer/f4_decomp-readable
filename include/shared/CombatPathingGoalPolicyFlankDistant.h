@@ -6,6 +6,7 @@ class BGSLoadGameBuffer;
 class CombatNavmeshSearch;
 class CombatNavmeshSearchNode;
 class NiPoint3;
+class BGSSaveGameBuffer;
 class CombatPathingGoalPolicyFlankDistant {
 public:
     void* owner;
@@ -26,4 +27,9 @@ public:
     bool GetGoalLocation(NiPoint3 &);
     void Setup(CombatNavmeshSearch *);
     void LoadGame(BGSLoadGameBuffer *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveGameBuffer *) const;
+    static unsigned int GetClassType();
 };

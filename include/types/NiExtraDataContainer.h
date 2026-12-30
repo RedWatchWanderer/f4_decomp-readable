@@ -29,4 +29,11 @@ public:
 
     BSTArray<NiPointer<NiExtraData>,BSTArrayHeapAllocator> ExtraA;   // 0x0
     BSReadWriteLock Lock;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ProcessClone(NiCloningProcess &);
+    bool Remove(unsigned int);
+    void Add(NiExtraData *);
+    void RegisterStreamables(NiStream &);
 };   // 0x20

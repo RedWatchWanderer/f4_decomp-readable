@@ -18,6 +18,7 @@ class hkbGeneratorSyncInfo;
 class hkbNode;
 class hkbTransitionEffect;
 
+class hkClass;
 class hkbStateMachine : public hkbGenerator
 {
 public:
@@ -95,4 +96,12 @@ public:
     hkBool m_echoNextUpdate;   // 0x141
     hkBool m_hasEventlessWildcardTransitions;   // 0x142
     unsigned short m_sCurrentStateIndexAndEntered;   // 0x144
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
+    int getNumStates() const;
+    bool isInTransition() const;
+    int getUnusedStateId() const;
+    void updateTransitionIntervalsForEvent(int);
 };   // 0x148

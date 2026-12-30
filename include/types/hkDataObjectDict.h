@@ -12,6 +12,7 @@ class hkDataObject_Value;
 class hkHalf;
 class hkMemoryAllocator;
 
+class hkDataWorldDict;
 class hkDataObjectDict : public hkDataObjectImpl
 {
 public:
@@ -39,4 +40,8 @@ public:
     __declspec(align(8)) uint8_t m_class[0x8];   // hkRefPtr<hkDataClassDict const >, 0x10
     __declspec(align(8)) uint8_t m_memberData[0x10];   // hkArrayBase<hkDataObjectDict::MemberData>, 0x18
     unsigned int m_createdDuringPatching;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkDataWorldDict *getInnerWorld() const;
 };   // 0x30

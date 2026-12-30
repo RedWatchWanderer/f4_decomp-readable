@@ -45,4 +45,9 @@ public:
     float TimeSinceRun;   // 0x88
     bool WaitingForAnimation;   // 0x8c
     bool LargeDeltaAnimFailed;   // 0x8d
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned char QClassAgentSaveType();
+    void SetInputType(int);
 };   // 0x90

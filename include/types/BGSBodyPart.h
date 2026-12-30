@@ -15,6 +15,9 @@ class BGSTextureSet;
 class NiAVObject;
 class TESFile;
 
+class BSFixedString;
+class TESForm;
+class TESModel;
 class BGSBodyPart
 {
 public:
@@ -39,4 +42,30 @@ public:
     BGSMaterialType *pOnCrippleBloodImpactMaterial;   // 0x138
     BGSTextureSet *pMeatCapTextureSet;   // 0x140
     BGSTextureSet *pMeatCollarTextureSet;   // 0x148
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void InitializeData();
+    void ClearData();
+    void InitItem(TESForm *);
+    bool IsSeverablePart() const;
+    bool IsHitReactionEnabled() const;
+    bool IsHitReactionDefault() const;
+    bool IsMeatCapSeverPart() const;
+    bool IsDamageable() const;
+    unsigned char GetHealthPercent() const;
+    unsigned char GetToHitChance() const;
+    const BSFixedString &QGoreObjectName() const;
+    unsigned char GetExplosionChance() const;
+    TESModel *GetExplosionSpecialDebris();
+    float GetExplosionSpecialDebrisScale() const;
+    unsigned char GetOnCrippleGenericDebrisCount() const;
+    float GetOnCrippleGenericDebrisScale() const;
+    unsigned char GetOnCrippleDecalCount() const;
+    float QTessellationFactor() const;
+    BGSArtObject *QDismemberBloodArt() const;
+    BGSMaterialType *QBloodImpactMaterial() const;
+    static void HideLimb(unsigned char, NiAVObject *);
+    static void HideOnCrippleGeometry(unsigned int, NiAVObject *);
+    void TestHavokLayer();
 };   // 0x150

@@ -11,4 +11,8 @@ public:
 
     unsigned char cFlags;   // 0x18
     __declspec(align(4)) uint8_t hParent[0x4];   // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >, 0x1c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsInverse();
 };   // 0x20

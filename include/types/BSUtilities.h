@@ -17,6 +17,9 @@ class NiTransform;
 class ScrapHeap;
 struct _D3DMATRIX;
 
+class NiCamera;
+class NiPlane;
+class NiTexture;
 class BSUtilities
 {
 public:
@@ -35,4 +38,16 @@ public:
     static BSFlattenedBoneTree *GetFlattenedBoneTree(NiAVObject *);
     static void NonUniformScaleAVObject(NiMatrix3 &, float, float, float);
     static void ApplyTransformToVerticesAndNormals(const NiTransform &, unsigned int, NiPoint3 *, NiPoint3 *, NiPoint3 *, NiPoint3 *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void SetAlwaysDraw(NiAVObject *);
+    static const char *GetTextureName(NiTexture *);
+    static void SetSequenceFileName(NiControllerSequence *, const char *);
+    static void ReflectCameraAboutArbitraryPlane(NiCamera *, NiPlane *, NiCamera *);
+    static unsigned short ConvertFloatToHalf(float);
+    static float ConvertHalfToFloat(unsigned short);
+    static const char *GetPersonalPath();
+    static void SetLocalAppDataPath(const char *);
+    static void SetPersonalPath(const char *);
 };   // 0x1

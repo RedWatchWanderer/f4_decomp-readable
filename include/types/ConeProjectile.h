@@ -37,4 +37,8 @@ public:
     NiPoint3 Origin;   // 0x280
     __declspec(align(8)) uint8_t spCollisionShape[0x8];   // hkRefPtr<hknpSphereShape>, 0x290
     BSTArray<hknpBodyId,BSTArrayHeapAllocator> Collisions;   // 0x298
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void InitializeCollisionRadiusData();
 };   // 0x2b0

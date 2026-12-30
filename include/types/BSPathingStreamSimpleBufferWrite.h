@@ -25,4 +25,8 @@ public:
     char *pBuffer;   // 0x8
     char *pPointer;   // 0x10
     unsigned int uiBufferSize;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
 };   // 0x20

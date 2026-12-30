@@ -18,4 +18,11 @@ public:
     virtual bool IsEqual(NiObject *);
 
     float fStrength;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
+    void SetStrength(float);
+    float QStrength();
+    static void SetWind(float, float);
 };   // 0x38

@@ -13,6 +13,7 @@ class BSISoundOutputModel;
 class BSSoundMessage;
 class NiPoint3;
 
+class BSFixedString;
 class BSGameSound
 {
 public:
@@ -114,4 +115,37 @@ public:
     unsigned char ucPriority;   // 0xbe
     unsigned char ucMaxDistCoeff;   // 0xbf
     unsigned char ucReverbIndex;   // 0xc0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float CalcEffectiveVolumeAmplitude() const;
+    float UpdateFrequencyModifier();
+    const BSFixedString &QDebugIdentifier() const;
+    const char *QDebugIDCString() const;
+    bool HasBeenOpened() const;
+    bool IsPlayable() const;
+    bool IsValid() const;
+    bool IsInDecay() const;
+    bool QFreqDirty() const;
+    float GetVolume() const;
+    bool IsSoundFinished() const;
+    bool HasPlayed() const;
+    unsigned int GetSize() const;
+    bool IsEnvelopeLoop() const;
+    bool IsEnvelopeLoopFast() const;
+    bool IsOneShot() const;
+    void MakeOneShot();
+    unsigned int GetSoundType() const;
+    unsigned short GetStaticAttenuation() const;
+    unsigned __int64 QLastPositionSetTime() const;
+    unsigned short GetSystemAttenuation() const;
+    const NiPoint3 &GetBeamEnd() const;
+    bool IsValidBeam() const;
+    bool IsFinishedOneShot() const;
+    void Play();
+    const NiPoint3 &QBackupPosition() const;
+    void RecalcAttenuationCurve();
+    bool MatchesSoundHash(unsigned __int64) const;
+    bool MatchesSoundHash(BSGameSound *) const;
+    unsigned __int64 GetSoundHash() const;
 };   // 0xc8

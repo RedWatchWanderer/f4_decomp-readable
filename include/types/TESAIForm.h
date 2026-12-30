@@ -12,6 +12,7 @@ class BaseFormComponent;
 class PackageList;
 class TESForm;
 
+class TESPackage;
 class TESAIForm : public BaseFormComponent
 {
 public:
@@ -39,4 +40,21 @@ public:
 
     __declspec(align(8)) uint8_t AIData[0x10];   // AIDATA_GAME, 0x8
     PackageList AIPackList;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned char GetAggression() const;
+    unsigned char GetAssistance() const;
+    unsigned char GetConfidence() const;
+    unsigned char GetEnergy() const;
+    void SetHasAggroRadius(bool);
+    bool GetNoSlowApproachAggroRadius() const;
+    void SetNoSlowApproachAggroRadius(bool);
+    void SetAggroRadius(unsigned int, unsigned int);
+    bool HasPackage(TESPackage *);
+    void AddPackage(TESPackage *);
+    bool MovePackage(TESPackage *, bool);
+    void InsertPackageAt(TESPackage *, TESPackage *, bool);
+    void DeletePackage(TESPackage *);
+    void AddFormChange(int);
 };   // 0x28

@@ -12,6 +12,7 @@ class hkTrackerTypeLayout;
 class hkTrackerTypeTreeCache;
 class hkTrackerTypeTreeNode;
 
+class hkBool;
 class hkTrackerLayoutCalculator : public hkReferencedObject
 {
 public:
@@ -36,4 +37,8 @@ public:
     __declspec(align(8)) uint8_t m_typeCache[0x8];   // hkRefPtr<hkTrackerTypeTreeCache>, 0x30
     __declspec(align(8)) uint8_t m_handlers[0x18];   // hkStorageStringMap<hkTrackerLayoutHandler *,hkContainerHeapAllocator>, 0x38
     __declspec(align(8)) uint8_t m_sizeMap[0x10];   // hkPointerMap<hkTrackerTypeTreeNode const *,unsigned __int64,hkContainerHeapAllocator>, 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkBool isDerived(const hkSubString &, const hkSubString &) const;
 };   // 0x60

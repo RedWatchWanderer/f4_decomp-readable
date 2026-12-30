@@ -18,6 +18,7 @@ struct hknpMotionCinfo;
 class hknpPhysicsSystem;
 class hknpPhysicsSystemData;
 
+class hknpMaterial;
 class bhkPhysicsSystem : public NiObject
 {
 public:
@@ -52,4 +53,12 @@ public:
     __declspec(align(8)) uint8_t spSystemData[0x8];   // hkRefPtr<hknpPhysicsSystemData>, 0x10
     __declspec(align(8)) uint8_t spSystemInstance[0x8];   // hkRefPtr<hknpPhysicsSystem>, 0x18
     bool ActivateOnAdd;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
+    bool HasInstanceInWorld(bhkWorld &) const;
+    void SetActivateOnAdd(bool);
+    const hknpMaterial &GetMaterialCinfo(unsigned int) const;
+    unsigned int GetNumBodies() const;
 };   // 0x28

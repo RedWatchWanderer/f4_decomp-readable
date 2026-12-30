@@ -27,4 +27,17 @@ public:
     bool bHideCover;   // 0x161
     NiPoint3 DistanceProjectionVector;   // 0x164
     NiPoint3 ActorLocation;   // 0x170
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetCrouchHeight(float);
+    void SetMaxCoverDistance(float);
+    void SetMaxHeightChange(float);
+    void SetMaxResults(unsigned int);
+    static unsigned int GetClassType();
+    void SetFindBothSides(bool);
+    void SetFindBehindTarget(bool);
+    void SetSortFarthestFirst(bool);
+    void SetSortDistanceFromTarget(bool);
+    void SetHideCover(bool);
 };   // 0x180

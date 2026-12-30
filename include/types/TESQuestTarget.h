@@ -10,6 +10,8 @@ class TESForm;
 class TESObjectREFR;
 class TESQuest;
 
+class TESCondition;
+class TESFile;
 class TESQuestTarget
 {
 public:
@@ -22,4 +24,10 @@ public:
     unsigned int uiTargetAlias;   // 0x10
     BGSKeyword *pKeyword;   // 0x18
     __declspec(align(8)) uint8_t TargetA[0x18];   // BSTArray<TESQuestTarget::REF_DATA *,BSTArrayHeapAllocator>, 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Load(TESFile *);
+    void SetConditions(TESCondition *);
+    void *GetRefData(unsigned int) const;
 };   // 0x38

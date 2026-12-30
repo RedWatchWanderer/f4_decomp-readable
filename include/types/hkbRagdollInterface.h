@@ -10,6 +10,7 @@ struct hkResult;
 class hkaSkeleton;
 class hkbPhysicsInterface;
 
+class hkClass;
 class hkbRagdollInterface : public hkReferencedObject
 {
 public:
@@ -37,4 +38,8 @@ public:
     int getBoneIndexOfRigidBody(hkReferencedObject *) const;
     void getPoseModelSpace(hkQsTransformf *, const hkQsTransformf &) const;
     void setPoseModelSpace(hkQsTransformf *, const hkQsTransformf &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x10

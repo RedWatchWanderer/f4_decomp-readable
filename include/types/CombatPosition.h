@@ -7,6 +7,7 @@
 class BGSSaveGameBuffer;
 class NiPoint3;
 
+class BGSLoadGameBuffer;
 class CombatPosition
 {
 public:
@@ -17,4 +18,8 @@ public:
 
     NiPoint3 Location;   // 0x0
     float fRadius;   // 0xc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadGame(BGSLoadGameBuffer *);
 };   // 0x10

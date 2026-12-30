@@ -54,4 +54,10 @@ public:
     float fTimeNearTargetWithoutHitting;   // 0x50
     bool bKeepTryingToFlipThrow;   // 0x54
     CombatProblematicTargets ProblematicFlipThrowTargets;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetTimeUntilChargeRoarAllowed(float);
+    bool QCanStartSideswipe() const;
+    void ResetTooLongWithoutHittingTimer();
 };   // 0x70

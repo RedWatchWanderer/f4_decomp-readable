@@ -7,6 +7,7 @@
 class BSPathingLocation;
 class BSPathingStreamWrite;
 
+class BSPathingStreamRead;
 class BSPathingStart
 {
 public:
@@ -18,4 +19,10 @@ public:
 
     BSPathingLocation Location;   // 0x0
     float Tangent;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Read(BSPathingStreamRead &);
+    float QTangent() const;
+    int QTangentType() const;
 };   // 0x38

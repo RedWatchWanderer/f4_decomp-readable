@@ -12,6 +12,7 @@ class NiPoint3;
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
 class NiPSysGravityFieldModifier : public NiPSysFieldModifier
 {
 public:
@@ -25,4 +26,8 @@ public:
 
     NiPoint3 m_kDirection;   // 0x50
     NiPoint3 m_kUnitDirection;   // 0x5c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysGravityFieldModifier *, NiCloningProcess &);
 };   // 0x68

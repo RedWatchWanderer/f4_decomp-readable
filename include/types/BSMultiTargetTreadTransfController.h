@@ -28,4 +28,9 @@ public:
     unsigned short usNumInterps;   // 0x50
     void **pLinksA;   // 0x58
     unsigned short usNumLinks;   // 0x60
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BSBlendTreadTransfInterpolator *GetBlendInterpolator(unsigned short);
+    NiAVObject *GetInterpolatorTarget(unsigned short);
 };   // 0x68

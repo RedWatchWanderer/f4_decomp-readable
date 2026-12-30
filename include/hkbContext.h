@@ -25,6 +25,8 @@ struct hkbSyncVariableSetup;
 class hkVector4f;
 class hkbEvent;
 class hkbSymbolIdMap;
+class hkClass;
+class hkbRagdollInterface;
 class hkbContext
 {
 public:
@@ -54,4 +56,11 @@ public:
     void sendEventToCharacter(hkbEvent, hkbCharacter *, hkbSymbolIdMap *) const;
     void unmarkPhysicsForWrite() const;
     void assertNotMultithreading() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
+    hkbRagdollInterface *getRagdollInterface() const;
+    void setPhysicsInterface(hkbPhysicsInterface *);
+    void markPhysicsForWrite() const;
 };

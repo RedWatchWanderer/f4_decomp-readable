@@ -42,6 +42,8 @@ class TESWeather;
 class bhkNPCollisionObject;
 class bhkWorld;
 
+class BSFaceGenPendingHeadData;
+class TESWorldSpace;
 class TaskQueueInterface
 {
 public:
@@ -159,4 +161,18 @@ public:
     BSPackedTaskQueue *pQueue;   // 0x0
     BSPackedTaskQueue *pSecondaryQueue;   // 0x8
     BSPackedTaskQueue *pActiveQueue;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void QueueActiveEffectStart(ActiveEffect *);
+    void QueueActorKillAll();
+    void QueueActorStartCombat(Actor &, Actor &, bool);
+    void QueueGetUpFromKnock(Actor &);
+    void QueueMenuTextureDegrade(unsigned int, unsigned int);
+    void QueueMoveRefToNewSpace(TESObjectREFR *, TESObjectCELL *, TESWorldSpace *);
+    void QueueSendRaceSwitchComplete(Actor *);
+    void QueuePlayerPassTime(int, bool);
+    void QueueClosePipboy();
+    void QueueActorHeadPostLoad(BSFaceGenPendingHeadData *);
+    void QueueIfActive(const BSPackedTask &);
 };   // 0x18

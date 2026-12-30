@@ -7,6 +7,7 @@
 #include "types/hkVector4f.h"
 #include "types/hkbModifier.h"
 
+class hkClass;
 class hkbSetWorldFromModelModifier : public hkbModifier
 {
 public:
@@ -16,4 +17,8 @@ public:
     hkQuaternionf m_rotation;   // 0x70
     hkBool m_setTranslation;   // 0x80
     hkBool m_setRotation;   // 0x81
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x90

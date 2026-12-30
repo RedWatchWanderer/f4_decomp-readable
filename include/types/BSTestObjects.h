@@ -15,4 +15,8 @@ public:
     static NiAVObject *CreateBox(const NiPoint3 &, const NiColorA *);
     static NiAVObject *CreateSphere(float, unsigned short, unsigned short, const NiColorA *);
     static NiAVObject *CreateCappedCylinder(float, float, float, unsigned short, unsigned short, const NiColorA *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiAVObject *CreateTexturedBox(const NiPoint3 &, const NiPoint3 &, float, float, float, float, const NiColorA *, const NiColorA *);
 };   // 0x1

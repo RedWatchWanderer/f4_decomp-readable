@@ -7,6 +7,9 @@ class hkStringPtr
 {
 public:
     const char *cString() const;
+    int getLength() const;
+    void printf(const char *, ...);
+    void set(const char *, int);
     void setPointerAligned(const char *);
     int compareTo(const char *) const;
 

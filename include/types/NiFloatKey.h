@@ -26,4 +26,15 @@ public:
     static float GenInterpDefault(float, NiFloatKey *, int, unsigned int, unsigned char);
 
     float m_fValue;   // 0x4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static int RegisterLoader();
+    static void RegisterSupportedFunctions(int, int);
+    static void SaveToStream(NiStream &, NiAnimationKey *, unsigned int);
+    static void SaveBinary(NiStream &, NiAnimationKey *);
+    static void Copy(NiAnimationKey *, const NiAnimationKey *);
+    static NiAnimationKey *CreateArray(unsigned int);
+    static void DeleteArray(NiAnimationKey *);
+    static void Interpolate(float, const NiAnimationKey *, const NiAnimationKey *, void *);
 };   // 0x8

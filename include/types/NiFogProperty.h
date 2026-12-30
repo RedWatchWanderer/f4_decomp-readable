@@ -9,6 +9,7 @@
 class NiObject;
 class NiRTTI;
 
+class NiCloningProcess;
 class NiFogProperty : public NiProperty
 {
 public:
@@ -20,4 +21,11 @@ public:
     float m_fDepth;   // 0x2c
     NiColor m_kNearColor;   // 0x30
     NiColor m_kFarColor;   // 0x3c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiFogProperty *, NiCloningProcess &);
+    void SetField(unsigned short, unsigned short, unsigned short);
+    void SetFogFunction(int);
+    void SetDepth(float);
 };   // 0x48

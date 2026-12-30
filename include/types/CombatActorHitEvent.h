@@ -11,4 +11,8 @@ class CombatActorHitEvent : public CombatEventT<CombatActorHitEvent>
 public:
     Actor *pAttacker;   // 0x0
     Actor *pTarget;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    Actor *QAttacker() const;
 };   // 0x10

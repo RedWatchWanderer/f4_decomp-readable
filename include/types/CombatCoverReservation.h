@@ -11,6 +11,7 @@ class CombatCoverLocation;
 class CombatCoverSearch;
 class CombatCoverSegment;
 
+class CombatCoverEdge;
 class CombatCoverReservation
 {
 public:
@@ -26,4 +27,8 @@ public:
 
     CombatCoverEdge CoverEdge;   // 0x0
     BSTArray<CombatCoverSegment,BSTArrayHeapAllocator> SegmentArray;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const CombatCoverEdge &QCoverEdge() const;
 };   // 0x70

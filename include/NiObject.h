@@ -105,4 +105,9 @@ public:
     NiObject *Clone();
     NiObject *CreateSharedClone(NiCloningProcess &);
     void CreateDeepCopy(NiPointer<NiObject> &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsFinalKindOf(const NiRTTI *) const;
+    static bool IsFinalKindOf(const NiRTTI *, const NiObject *);
 };

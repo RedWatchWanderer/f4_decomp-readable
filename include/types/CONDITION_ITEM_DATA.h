@@ -24,4 +24,8 @@ public:
     FUNCTION_DATA FunctionData;   // 0x10
     char iFlags;   // 0x28
     unsigned char eObject;   // 0x29
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Copy(const CONDITION_ITEM_DATA &);
 };   // 0x30

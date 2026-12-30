@@ -15,6 +15,7 @@ class Script;
 class TESFile;
 class TESForm;
 
+class BGSLoadGameBuffer;
 class EffectItem
 {
 public:
@@ -40,4 +41,13 @@ public:
     EffectSetting *pEffectSetting;   // 0x10
     float fRawCost;   // 0x18
     TESCondition Conditions;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadGame(BGSLoadGameBuffer *);
+    bool SetMagnitude(float);
+    bool SetArea(int);
+    bool SetDuration(int);
+    float QRawCost() const;
+    void Initialize(EffectSetting *, float, int, int);
 };   // 0x28

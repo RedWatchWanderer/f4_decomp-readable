@@ -24,4 +24,8 @@ public:
     int iRenderTarget;   // 0x2a0
     int iRenderMode;   // 0x2a4
     NiPointer<NiNode> spFogOfWarOverlay;   // 0x2a8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool QFogOfWarEnabled();
 };   // 0x2b0

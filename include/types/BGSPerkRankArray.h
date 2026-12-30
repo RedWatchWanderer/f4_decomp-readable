@@ -9,6 +9,7 @@ struct PerkRankData;
 class TESFile;
 class TESForm;
 
+class PerkRankVisitor;
 class BGSPerkRankArray : public BaseFormComponent
 {
 public:
@@ -23,4 +24,8 @@ public:
 
     PerkRankData *pPerksA;   // 0x8
     unsigned int uiPerkCount;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ForEachPerk(PerkRankVisitor &);
 };   // 0x18

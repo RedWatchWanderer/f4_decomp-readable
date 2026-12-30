@@ -9,6 +9,7 @@ class hkResourceHandle;
 class hkResourceMap;
 struct hkResult;
 
+class hkStringBuf;
 class hkResourceContainer : public hkResourceBase
 {
 public:
@@ -25,4 +26,9 @@ public:
     virtual hkResult parentTo(hkResourceContainer *);
     virtual void tryToResolveLinks(hkResourceMap &);
     virtual int getType() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
+    void getPath(hkStringBuf &);
 };   // 0x10

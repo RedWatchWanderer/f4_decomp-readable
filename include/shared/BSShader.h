@@ -20,4 +20,8 @@ public:
     bool BeginTechnique(unsigned int, unsigned int, unsigned int, unsigned int);
     bool BeginTechniqueCS(unsigned int);
     void EndTechnique() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InvalidateSkinInstance();
 };

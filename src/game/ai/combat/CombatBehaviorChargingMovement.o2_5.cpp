@@ -13,6 +13,7 @@
 
 // @f4 0x14084e230
 namespace ns_CombatBehaviorFlipDynamicObject_LoadGame {
+class NiPoint3A;
 // An untyped handle to a reference.  src: PC_PDB_2019 BSUntypedPointerHandle
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {

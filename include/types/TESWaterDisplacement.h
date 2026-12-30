@@ -8,6 +8,7 @@
 
 class TESWaterForm;
 
+class NiPoint3;
 class TESWaterDisplacement : public NiRefObject
 {
 public:
@@ -20,4 +21,8 @@ public:
     unsigned int uiStencilBit;   // 0x24
     unsigned char ucFlags;   // 0x28
     NiPointer<NiAVObject> spDisplacementGeometry;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetPosition(const NiPoint3 &);
 };   // 0x38

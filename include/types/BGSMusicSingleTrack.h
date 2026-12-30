@@ -29,4 +29,8 @@ public:
     void *pLoopData;   // BGSMusicSingleTrack::LoopData *, 0x58
     BSSoundHandle hTrackHandle;   // 0x60
     BSSoundHandle hFinaleHandle;   // 0x68
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetTrackTypeS();
 };   // 0x70

@@ -31,6 +31,8 @@ class TESObjectWEAP;
 class VATSCommand;
 class WeaponFiredEvent;
 
+class BGSLoadGameBuffer;
+class BGSSaveGameBuffer;
 class VATS : public BSTSingletonSDM<VATS,BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<WeaponFiredEvent>, public BSTEventSink<ProjectileBeginUpdateEvent>, public BSTEventSink<TESHitEvent>, public BSTEventSink<TESDeathEvent>
 {
 public:
@@ -108,4 +110,18 @@ public:
     bool bReadyForShutdown;   // 0xcc
     bool bWantsStranger;   // 0xcd
     BSSpinLock kSpinLock;   // 0xd0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float QPlaybackTimer() const;
+    void RemoveLastCommand();
+    float GetCurrentCameraTimer() const;
+    float GetCurrentCameraMinTimer() const;
+    void IncrementKillCount();
+    bool ApplyCritical();
+    void CreateVATSLight();
+    void SaveGame(BGSSaveGameBuffer *);
+    void LoadGame(BGSLoadGameBuffer *);
+    bool CanPlayerStartVATS() const;
+    void ExecuteCommandAction(Actor &, VATSCommand &, TESActionData &);
 };   // 0xd8

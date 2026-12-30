@@ -6,6 +6,7 @@
 
 class NiPoint3;
 
+class NiStream;
 class NiParticleInfo
 {
 public:
@@ -20,4 +21,17 @@ public:
     unsigned short m_usCode;   // 0x1a
     short sSubTexFrame;   // 0x1c
     unsigned short sSubTexFrameCount;   // 0x1e
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadBinary(NiStream &);
+    void SaveBinary(NiStream &);
+    bool IsEqual(const NiParticleInfo &);
+    NiPoint3 &QVelocityRef();
+    float QAge() const;
+    void SetAge(float);
+    float QLifeSpan() const;
+    void SetLifeSpan(float);
+    float QLastUpdate() const;
+    void SetLastUpdate(float);
 };   // 0x20

@@ -118,4 +118,14 @@ public:
     NiPointer<BSAnimNote> *spAnimNotesA;   // 0xa8
     unsigned short usNumNotes;   // 0xb0
     bool bRemovableObjects;   // 0xb2
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiTextKeyExtraData *GetTextKeys() const;
+    float GetKeyTimeAtDivFreq(const BSFixedString &) const;
+    float GetLength();
+    float GetLastWeightedTime() const;
+    void GetObjectNameAt(unsigned int, char *) const;
+    bool CanSyncTo(NiControllerSequence *);
+    void DetachInterpolators();
 };   // 0xb8

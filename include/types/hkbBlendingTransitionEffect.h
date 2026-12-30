@@ -14,6 +14,7 @@ class hkbGenerator;
 class hkbGeneratorOutput;
 class hkbGeneratorSyncInfo;
 
+class hkClass;
 class hkbBlendingTransitionEffect : public hkbTransitionEffect
 {
 public:
@@ -54,4 +55,8 @@ public:
     hkBool m_initializeCharacterPose;   // 0x139
     hkBool m_alignThisFrame;   // 0x13a
     hkBool m_alignmentFinished;   // 0x13b
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x140

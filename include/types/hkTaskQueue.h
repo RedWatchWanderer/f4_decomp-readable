@@ -28,4 +28,9 @@ public:
     hkBool m_isWaitingSpu;   // 0xd8
     hkBool m_isQueueOpen;   // 0xd9
     hkBool m_signalWhenNoTasksRemaining;   // 0xda
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool open();
+    int finishTaskAndGetNext(void *, int, void *);
 };   // 0xe0

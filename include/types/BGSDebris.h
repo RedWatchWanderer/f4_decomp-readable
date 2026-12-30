@@ -26,4 +26,8 @@ public:
     BGSDebrisData *AddDebrisData(char, const char *, char);
 
     BSSimpleList<BGSDebrisData *> DataList;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void RemoveDebrisData(BGSDebrisData *);
 };   // 0x38

@@ -28,4 +28,9 @@ public:
     unsigned __int64 uiDisabledFirstTime;   // 0x30
     unsigned int uiDisableCounter;   // 0x38
     bool bUseGlobalTimeMultiplierTarget;   // 0x3c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetHighPrecisionTickCount() const;
+    unsigned __int64 GetHighPrecisionTickCountMicroseconds() const;
 };   // 0x40

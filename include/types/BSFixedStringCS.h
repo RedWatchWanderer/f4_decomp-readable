@@ -11,4 +11,8 @@ public:
     static const BSFixedStringCS &QEmptyString();
 
     void *pData;   // BSStringPool::Entry *, 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QEmpty() const;
 };   // 0x8

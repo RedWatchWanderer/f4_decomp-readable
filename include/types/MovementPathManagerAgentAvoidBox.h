@@ -10,6 +10,7 @@
 class IMovementControllerRegisterInterface;
 struct MovementPathManagerUpdateData;
 
+class BSFixedString;
 class MovementPathManagerAgentAvoidBox : public MovementPathManagerAgent
 {
 public:
@@ -30,4 +31,9 @@ public:
     __declspec(align(8)) uint8_t spLockData[0x8];   // BSTSmartPointer<BSPathingLockData,BSTSmartPointerIntrusiveRefCount>, 0xa0
     __declspec(align(8)) uint8_t spPathingSolution[0x8];   // BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>, 0xa8
     bool bCanOpenDoors;   // 0xb0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassAgentType();
+    static unsigned char QClassAgentSaveType();
 };   // 0xb8

@@ -41,4 +41,8 @@ public:
     virtual void Update(NiUpdateData &);
     void SetManagerControlled(bool);
     static void GuaranteeTimeRange(NiAVObject *, float, float);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetManagerControlled() const;
 };   // 0x48

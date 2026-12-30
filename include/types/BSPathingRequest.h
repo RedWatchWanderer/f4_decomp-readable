@@ -1,6 +1,7 @@
 // BSPathingRequest: class
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
+#include "NiPointer.h"
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
@@ -25,6 +26,8 @@ class IPathBuilderTracker;
 class MovementActorAvoidanceParameters;
 class NiPoint3;
 
+class BSPathingAvoidNodeArray;
+struct BSPathingFaceTarget;
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
@@ -82,4 +85,34 @@ public:
     bool bShouldMotionCorrectStartIdle;   // 0x138
     bool bRequiresPathStartIdle;   // 0x139
     bool bDisablePathEndIdle;   // 0x13a
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitSDM();
+    static void KillSDM();
+    void SetProcessSynchronously(bool);
+    void SetMustQueue(bool);
+    void SetNoDestination();
+    BSPathingLocation &GetDestination();
+    const BSPathingLocation &GetDestination() const;
+    void SetActorRadius(float);
+    void SetActorHeight(float);
+    void SetActorFloatHeight(float);
+    float GetGoalZDelta() const;
+    void SetTargetRadius(float);
+    const NiPoint3 &GetCenter() const;
+    bool GetFaceTargetAtGoal() const;
+    float GetGoalAngleToFace(float) const;
+    void SetAvoidNodeArray(const NiPointer<BSPathingAvoidNodeArray> &);
+    void SetUsePreferredPath(bool);
+    bool GetSoftGoalRadius() const;
+    void SetGoalHeightFixed(bool);
+    void SetCantOpenDoors(bool);
+    bool GetWaitIfPlayerWaits() const;
+    void SetIgnoreSmoothingIfFails(bool);
+    bool GetIgnoreLocks() const;
+    unsigned short GetRetryCount() const;
+    void SetFaceTarget(const BSPathingFaceTarget &);
+    bool QAllowWarpOnConsecutiveFailure() const;
+    void SetPathAsLargeCreature(bool);
 };   // 0x140

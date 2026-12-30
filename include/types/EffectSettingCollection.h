@@ -19,4 +19,11 @@ public:
     static void ClearKnownEffects();
     static void Reset();
     static EffectSetting *CreateDefaultEffect(unsigned int, const char *, const char *, ActorValueInfo *, float, ActorValueInfo *, ActorValueInfo *, float, unsigned int, ActorValueInfo *, int, int, int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool IsEffectDisabled(const char *);
+    static void DisableEffect(const char *);
+    static void EnableEffect(const char *);
+    static void CreateDefaultEffects();
 };   // 0x10

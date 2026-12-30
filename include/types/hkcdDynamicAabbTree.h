@@ -9,6 +9,7 @@ class hkAabb;
 struct hkResult;
 class hkVector4f;
 
+class hkSimdFloat32;
 class hkcdDynamicAabbTree : public hkReferencedObject
 {
 public:
@@ -22,4 +23,13 @@ public:
 
     hkBool m_shouldDeleteTree;   // 0x10
     void *m_treePtr;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkResult reserveLeaves(int);
+    hkResult rebuild();
+    void clear();
+    void queryAabb(const hkAabb &, void *) const;
+    unsigned int getClosestPoint(const hkVector4f &, const hkSimdFloat32 &, hkVector4f &) const;
+    unsigned int getClosestPoint(const hkVector4f &, const hkSimdFloat32 &, void *, hkVector4f &) const;
 };   // 0x20

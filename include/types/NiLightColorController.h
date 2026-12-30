@@ -22,4 +22,9 @@ public:
     virtual void GetTargetPoint3Value(NiPoint3 &);
 
     NiTFlags<unsigned short,NiLightColorController> m_uFlags;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiLightColorController *, NiCloningProcess &);
+    void SetAmbient(bool);
 };   // 0x58

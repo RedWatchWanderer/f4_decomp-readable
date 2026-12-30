@@ -37,4 +37,12 @@ public:
     bool bFleeSucceeded;   // 0xfa
     bool bknowstarget;   // 0xfb
     bool busehorse;   // 0xfc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiPoint3 CalculateFleePointExterior(Actor *, TESObjectREFR *, bool);
+    void ModFleeTimer(float);
+    void SetFleeSucceeded(bool);
+    void SetCombatMode(bool);
+    void SetKnowsTarget(bool);
 };   // 0x100

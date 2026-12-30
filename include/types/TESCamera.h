@@ -25,4 +25,8 @@ public:
     NiPointer<NiNode> spCameraRoot;   // 0x20
     __declspec(align(8)) uint8_t spCurrentState[0x8];   // BSTSmartPointer<TESCameraState,BSTSmartPointerIntrusiveRefCount>, 0x28
     bool bEnabled;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QEnabled() const;
 };   // 0x38

@@ -28,4 +28,9 @@ public:
     NiPoint2 kTexCoordScale[2];   // 0x1c
     unsigned int uiHashKey;   // 0x2c
     unsigned int uiUniqueCode;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void CreateDefault();
+    static void DestroyDefault();
 };   // 0x38

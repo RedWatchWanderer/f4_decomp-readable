@@ -50,4 +50,10 @@ public:
     __declspec(align(4)) uint8_t hAimAtTarget[0x4];   // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >, 0x3c
     bool bFinished;   // 0x40
     bool bOwnController;   // 0x41
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ClearController();
+    void SetOwnController(bool);
+    bool QOwnController() const;
 };   // 0x48

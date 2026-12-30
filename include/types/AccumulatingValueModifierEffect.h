@@ -6,6 +6,9 @@
 
 class Actor;
 
+class ActiveEffect;
+class EffectItem;
+class MagicItem;
 class AccumulatingValueModifierEffect : public ValueModifierEffect
 {
 public:
@@ -21,4 +24,8 @@ public:
     float fAccumulatedMagnitude;   // 0xa8
     float fMaximumMagnitude;   // 0xac
     float fHoldTimer;   // 0xb0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static ActiveEffect *Instantiate(Actor *, MagicItem *, EffectItem *);
 };   // 0xb8

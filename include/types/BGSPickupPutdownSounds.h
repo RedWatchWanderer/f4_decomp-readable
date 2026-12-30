@@ -22,4 +22,9 @@ public:
 
     BGSSoundDescriptorForm *pPickupSound;   // 0x8
     BGSSoundDescriptorForm *pPutdownSound;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetPickupSound(BGSSoundDescriptorForm *);
+    void SetPutdownSound(BGSSoundDescriptorForm *);
 };   // 0x18

@@ -18,6 +18,11 @@ struct PositionPlayerEvent;
 class ProcessObjectsCheck;
 class TESPageCache;
 
+class BGSLoadGameBuffer;
+class BGSSaveGameBuffer;
+class NiCamera;
+class SceneGraph;
+class TESObjectREFR;
 class Main : public BSTEventSink<PositionPlayerEvent>
 {
 public:
@@ -95,4 +100,52 @@ public:
     bool bSignOutPending;   // 0x1d3
     BSSaveDataSystemUtilityImage pSaveDataBackgroundImages[3];   // 0x1d8
     BSSaveDataSystemUtilityImage pSaveDataIconImages[3];   // 0x220
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool StartUp();
+    void InitSceneGraph();
+    void PostSwapProcess();
+    void OnIdle_UpdateIOManager();
+    void OnIdle_GeneralUpdate();
+    void OnIdle_AI();
+    void OnIdle_ScaleLOD();
+    void OnIdle_UpdateMessageBox();
+    void OnIdle_UpdateTimer();
+    void OnIdle_UpdateAudio();
+    void OnIdle_UpdateProcessLists();
+    void OnIdle_UpdateCurrentGridCell();
+    void OnIdle_UpdateAnimationsAndEffects();
+    void OnIdle_PostThreadsProcess();
+    static void EnableTextureUpdate();
+    static void ShutdownTextureUpdate();
+    void UpdateNonRenderSafeAITasks();
+    void QuitGame();
+    static void OnSettingsLoaded();
+    static void OnInitAllFormsStart();
+    static void ForceFileCacheCallback(bool);
+    static void StartLoadGameData();
+    static SceneGraph *GetWorldSceneGraph();
+    static NiCamera *WorldRootCamera();
+    static NiCamera *MenuRootCamera();
+    static NiCamera *MenuRootCamera3D();
+    static void FreeMenuRootNode();
+    static void FreeMenuRootNode3D();
+    static void CreateMenuRootNode();
+    static void CreateMenuRootNode3D();
+    static bool GetSceneIsComplex();
+    static void AddLoadedComplexSceneObject(TESObjectREFR *);
+    static void UpdateComplexCount();
+    static unsigned int QFrameCount();
+    bool GetFreezeNextFrame();
+    static float QFrameAnimTime();
+    void SaveGame(BGSSaveGameBuffer *);
+    void LoadGame(BGSLoadGameBuffer *);
+    void Revert(BGSLoadGameBuffer *);
+    static void SendUptimeEvent(const char *);
+    static void Init_StreamingInstall();
+    void SetCameraFOV(float);
+    void BeginScaleformRender();
+    void EndScaleformRender();
+    static void RenderUIFunc();
 };   // 0x268

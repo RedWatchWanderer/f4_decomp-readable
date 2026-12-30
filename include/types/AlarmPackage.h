@@ -22,4 +22,8 @@ public:
 
     BSSimpleList<Crime *> Crimes;   // 0xc8
     bool bForceGreet;   // 0xd8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AddCrime(Crime *);
 };   // 0xe0

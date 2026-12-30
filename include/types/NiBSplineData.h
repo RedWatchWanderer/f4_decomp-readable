@@ -23,4 +23,10 @@ public:
     short *m_pasCompactControlPoints;   // 0x18
     unsigned int m_uiControlPointCount;   // 0x20
     unsigned int m_uiCompactControlPointCount;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int InsertControlPoints(const float *, unsigned int, unsigned int);
+    unsigned int InsertAndCompactControlPoints(const float *, unsigned int, unsigned int, float &, float &);
+    void GetValueDegree3(float, float *, unsigned int, NiBSplineBasisData *, unsigned int) const;
 };   // 0x28

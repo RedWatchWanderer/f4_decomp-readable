@@ -8,6 +8,7 @@ class NiObject;
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
 class NiBinaryExtraData : public NiExtraData
 {
 public:
@@ -18,4 +19,9 @@ public:
 
     char *m_pcBinaryData;   // 0x18
     unsigned int m_uiSize;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiBinaryExtraData *, NiCloningProcess &);
+    void SetValue(const unsigned int, char *);
 };   // 0x28

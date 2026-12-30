@@ -23,4 +23,9 @@ public:
     __declspec(align(8)) uint8_t pInputEnableLayer[0x8];   // BSTSmartPointer<BSInputEnableLayer,BSTSmartPointerIntrusiveRefCount>, 0x20
     unsigned int iInputLayerID;   // 0x28
     BSNonReentrantSpinLock ObjectALock;   // 0x2c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void FinishLoadGame();
+    void Update();
 };   // 0x30

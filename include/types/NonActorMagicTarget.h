@@ -15,4 +15,8 @@ public:
 
     TESObjectREFR *pTargetObject;   // 0x30
     ActiveEffectList lActiveEffectList;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetTargetStatsObject(TESObjectREFR *);
 };   // 0x58

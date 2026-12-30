@@ -5,6 +5,7 @@
 
 class NiNode;
 
+class NiCamera;
 class ScreenSplatter
 {
 public:
@@ -15,4 +16,8 @@ public:
     static void Shutdown();
     static NiNode *CreateGeometry(unsigned short);
     static NiNode *GetCurrentRoot();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiCamera *GetCamera();
 };   // 0x1

@@ -3,6 +3,7 @@
 
 // The parameters of a search.  src: PC_PDB_2019 BSPathingSearchParameters
 class BSPathingStreamWrite;
+class BSPathingStreamRead;
 struct BSPathingSearchParameters {
     float fPreferredCostFactor;
     float fTangentSmoothingFactor;
@@ -16,4 +17,8 @@ public:
     void SetFlag(int);
     void ClearFlag(int);
     void Write(BSPathingStreamWrite &) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Read(BSPathingStreamRead &);
 };

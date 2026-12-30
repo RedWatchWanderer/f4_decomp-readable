@@ -6,6 +6,7 @@
 class hkClass;
 struct hkSubString;
 
+class hkBool;
 class hkMemoryTracker
 {
 public:
@@ -25,4 +26,8 @@ public:
     void *findClassDefinition(const char *);
     void *findClassDefinition(const hkSubString &);
     static hkMemoryTracker &getInstance();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkBool isBasicType(const hkSubString &);
 };   // 0x8

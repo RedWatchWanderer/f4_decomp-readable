@@ -32,4 +32,8 @@ public:
     int FramesWaitedForSuccess;   // 0x18
     __declspec(align(8)) uint8_t spPathRequest[0x8];   // BSTSmartPointer<PathingRequest,BSTSmartPointerIntrusiveRefCount>, 0x20
     bool bPreferredOnly;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ProcessLow(BGSProcessContext &, bool);
 };   // 0x30

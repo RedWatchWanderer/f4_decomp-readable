@@ -5,6 +5,7 @@
 
 class hkPseudoRandomGenerator;
 
+class hkClass;
 class hkColor
 {
 public:
@@ -15,4 +16,8 @@ public:
     static unsigned int getRandomColor();
     static unsigned int getSpectrumColor(float);
     static unsigned int darken(unsigned int, int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x1

@@ -8,6 +8,7 @@
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 
+class CombatBlackboardFlag;
 class CombatBlackboard
 {
 public:
@@ -19,4 +20,8 @@ public:
     CombatBehaviorStack Stack;   // 0x30
     BSReadWriteLock Lock;   // 0x40
     unsigned int uiFlags;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool CheckFlag(const CombatBlackboardFlag *) const;
 };   // 0x50

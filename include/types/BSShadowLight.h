@@ -48,4 +48,13 @@ public:
     float fGodrayNearClipDistance;   // 0x1e4
     unsigned int uiGodrayGridResolution;   // 0x1e8
     NiRect<unsigned int> kProjectedBoundingBox;   // 0x1ec
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int QMapCount() const;
+    int QShadowMap(unsigned int) const;
+    void SetGodrayIntensity(float);
+    float QGodrayNearClipDistance() const;
+    void SetGodrayGridResolution(unsigned int);
+    unsigned int QGodrayGridResolution() const;
 };   // 0x200

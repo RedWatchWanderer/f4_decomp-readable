@@ -10,4 +10,9 @@ class CombatTargetArc : public CombatTargetLocationAngle
 {
 public:
     CombatTargetLocation *pTargetLocation;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    CombatTargetLocation *QTargetLocation() const;
+    bool QFree() const;
 };   // 0x18

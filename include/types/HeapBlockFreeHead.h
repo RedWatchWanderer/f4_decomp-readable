@@ -17,4 +17,9 @@ public:
     HeapBlockFreeHead *pLeftChild;   // 0x28
     HeapBlockFreeHead *pRightChild;   // 0x30
     HeapBlockFreeHead **ppRoot;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static HeapBlockFreeHead *GetPredecessor(HeapBlockFreeHead *);
+    static HeapBlockFreeHead *GetSuccessor(HeapBlockFreeHead *);
 };   // 0x40

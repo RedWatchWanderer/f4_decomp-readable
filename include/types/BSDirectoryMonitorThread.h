@@ -17,4 +17,9 @@ public:
     const char *pDirectoryPath;   // 0x68
     bool bExit;   // 0x70
     bool bSuspended;   // 0x71
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool Init();
+    void Suspend();
 };   // 0x78

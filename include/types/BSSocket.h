@@ -15,4 +15,11 @@ public:
     void Close();
 
     unsigned __int64 Socket;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitSDM();
+    static void KillSDM();
+    static void Disconnect(unsigned __int64);
+    void Disconnect();
 };   // 0x10

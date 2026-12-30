@@ -14,4 +14,13 @@ public:
     static NiAnimationKey *CreateArray(unsigned int);
     static bool Insert(float, NiAnimationKey *&, unsigned int &);
     static void Interpolate(float, const NiAnimationKey *, const NiAnimationKey *, void *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static int RegisterLoader();
+    static void RegisterSupportedFunctions(int, int);
+    static NiAnimationKey *CreateFromStream(NiStream &, unsigned int);
+    static void Copy(NiAnimationKey *, const NiAnimationKey *);
+    static void DeleteArray(NiAnimationKey *);
+    static bool Equal(const NiAnimationKey &, const NiAnimationKey &);
 };   // 0x14

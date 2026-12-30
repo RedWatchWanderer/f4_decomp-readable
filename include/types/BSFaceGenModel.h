@@ -1,6 +1,7 @@
 // BSFaceGenModel: class
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
+#include "types/BSTriShape.h"
 #include "f4_common.h"
 #include "BSNonReentrantSpinLock.h"
 #include "NiPointer.h"
@@ -24,4 +25,8 @@ public:
 
     __declspec(align(8)) uint8_t spMeshData[0x8];   // BSTSmartPointer<BSFaceGenModelMeshData,BSTSmartPointerIntrusiveRefCount>, 0x10
     BSNonReentrantSpinLock MeshProtect;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool CreateNewMesh(NiPointer<BSTriShape> &);
 };   // 0x20

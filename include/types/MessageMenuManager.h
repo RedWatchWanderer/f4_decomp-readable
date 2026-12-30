@@ -24,4 +24,9 @@ public:
     BSTArray<MessageBoxData *,BSTArrayHeapAllocator> MessagesA;   // 0x10
     int CurrentWarningContext;   // 0x28
     bool DisabledWarningsA[34];   // 0x2c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool CanShowMessage(int);
+    void DisableCurrentWarningContext();
 };   // 0x50

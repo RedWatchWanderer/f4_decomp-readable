@@ -40,4 +40,8 @@ public:
     hkXmlLexAnalyzer m_lex;   // 0x48
     __declspec(align(8)) uint8_t m_lexemes[0x10];   // hkArray<hkXmlStreamParser::SubString,hkContainerHeapAllocator>, 0xa0
     int m_token;   // 0xb0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkResult getRealAttribute(const char *, float &) const;
 };   // 0xb8

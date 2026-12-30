@@ -14,6 +14,7 @@ class BGSSaveGameBuffer;
 class CombatNavmeshSearch;
 class CombatNavmeshSearchNode;
 
+class CombatPathingRequest;
 class CombatPathingGoalPolicyFollow : public CombatPathingGoalPolicyStandard
 {
 public:
@@ -30,4 +31,8 @@ public:
     unsigned int uiDesiredGoalIndex;   // 0x50
     unsigned int uiCurrentGoalIndex;   // 0x54
     CombatPathingSolution TargetPath;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Update(CombatPathingRequest *);
 };   // 0x68

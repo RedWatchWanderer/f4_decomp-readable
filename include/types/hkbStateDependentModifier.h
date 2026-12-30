@@ -23,4 +23,8 @@ public:
     __declspec(align(8)) uint8_t m_modifier[0x8];   // hkRefPtr<hkbModifier>, 0x70
     hkBool m_isActive;   // 0x78
     hkbStateMachine *m_stateMachine;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void addStateId(int);
 };   // 0x88

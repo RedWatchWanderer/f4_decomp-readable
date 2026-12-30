@@ -17,4 +17,8 @@ public:
     float fCastLen;   // 0x40
     float fRadius;   // 0x44
     float fMaxHeight;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float QCastLen() const;
 };   // 0x50

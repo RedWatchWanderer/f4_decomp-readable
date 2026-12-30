@@ -45,4 +45,12 @@ public:
     BSCompoundFrustum *pCompoundFrustum;   // 0x188
     NiPointer<NiAccumulator> spAccumulator;   // 0x190
     bool bRecurseToGeometry;   // 0x198
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void PushCullMode(int);
+    void PopCullMode();
+    BSCompoundFrustum *QCompoundFrustum() const;
+    void SetRecurseToGeometry(bool);
+    bool QRecurseToGeometry() const;
 };   // 0x1a0

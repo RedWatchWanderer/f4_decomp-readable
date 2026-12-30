@@ -25,4 +25,12 @@ public:
     static bool CheckLocationNearPath(const CombatPathingSolution &, BSPathingLocation &, float);
     static bool CheckLocationNearPath(const CombatPathingSolution &, const BSPathingLocation &, float, NiPoint3 &);
     static bool CheckLocationNearPath(const CombatPathingSolution &, const BSPathingLocation &, float);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void StartFollowingPath(Actor *, CombatPath *);
+    static unsigned int GetStartIndex(const CombatPath *);
+    static int GetCurrentSpeed(Actor *);
+    static int GetDesiredSpeed(Actor *);
+    static int GetSpeed(float);
 };   // 0x1

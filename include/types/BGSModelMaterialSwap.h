@@ -30,4 +30,9 @@ public:
 
     BGSMaterialSwap *pSwapForm;   // 0x30
     float fColorRemappingIndex;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetMaterialSwapForm(BGSMaterialSwap *);
+    void SetColorRemappingIndex(float);
 };   // 0x40

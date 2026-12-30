@@ -9,6 +9,7 @@ class NiAVObject;
 class NiNode;
 class TESObjectLIGH;
 
+class TESObjectREFR;
 class MagicLight
 {
 public:
@@ -21,4 +22,9 @@ public:
     float fFadeTimer;   // 0x28
     float fFadeTargetTime;   // 0x2c
     bool bFadeIn;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Transfer(NiAVObject *);
+    void Transfer(TESObjectREFR *);
 };   // 0x38

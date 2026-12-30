@@ -29,4 +29,8 @@ public:
 
     __declspec(align(8)) uint8_t m_streamReader[0x8];   // hkRefPtr<hkStreamReader>, 0x10
     hkBool m_byteSwap;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int read32u();
 };   // 0x20

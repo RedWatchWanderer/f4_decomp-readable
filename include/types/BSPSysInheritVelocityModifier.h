@@ -31,4 +31,8 @@ public:
     float fChanceToInherit;   // 0x54
     float fVelocityMultiplier;   // 0x58
     float fVelocityVariation;   // 0x5c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSPSysInheritVelocityModifier *, NiCloningProcess &);
 };   // 0x60

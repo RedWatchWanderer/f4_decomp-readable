@@ -9,6 +9,7 @@ struct IMovementState;
 class NiPoint3;
 class NiPoint3A;
 
+class BSPathingStreamWrite;
 struct BSPathingFaceTarget
 {
 public:
@@ -23,4 +24,8 @@ public:
     float fAngle;   // 0x10
     float fAngleToleranceCCW;   // 0x14
     float fAngleToleranceCW;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Write(BSPathingStreamWrite &) const;
 };   // 0x1c

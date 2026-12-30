@@ -28,6 +28,8 @@ class NiNode;
 class NiPoint3;
 class NiTexture;
 
+class NiMatrix3;
+class NiPoint3A;
 class BSLight : public NiRefObject
 {
 public:
@@ -110,4 +112,18 @@ public:
     bool bTemporary;   // 0x17e
     int kShape;   // 0x180
     BSLensFlareRenderData *pLensFlare;   // 0x188
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AddFadeNodeLocked(BSFadeNode *);
+    void RemoveObject(NiAVObject *);
+    static void InitSDM();
+    static void KillSDM();
+    NiPoint3A GetDynamicPosition() const;
+    bool QAffectLand();
+    void SetOccluded(bool);
+    float QFalloffPower() const;
+    float QCosSpotlightAngle() const;
+    void SetShapeCenterAndScale(float, float, float, float, float, float);
+    const NiMatrix3 &QShapeRotation() const;
 };   // 0x190

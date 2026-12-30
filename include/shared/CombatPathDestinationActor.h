@@ -6,6 +6,8 @@
 class Actor;
 class BGSLoadGameBuffer;
 class BGSWorldLocation;
+class BGSSaveGameBuffer;
+class CombatPath;
 class CombatPathDestinationActor : public CombatPathDestinationRef {
 public:
     virtual ~CombatPathDestinationActor();
@@ -15,4 +17,10 @@ public:
     // src: PC_PDB_2019 (the methods that the source calls)
     void LoadGame(BGSLoadGameBuffer *);
     void CalculateActorLocation(Actor &, BGSWorldLocation &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetupRequest(CombatPath *);
+    static unsigned int GetClassType();
+    void SaveGame(BGSSaveGameBuffer *) const;
 };

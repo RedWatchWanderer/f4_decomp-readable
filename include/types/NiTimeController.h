@@ -68,4 +68,15 @@ public:
     float m_fScaledTime;   // 0x30
     NiObjectNET *m_pkTarget;   // 0x38
     NiPointer<NiTimeController> m_spNext;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetAnimType(int);
+    void SetPlayBackwards(bool);
+    void SetMandatoryUpdate(bool);
+    bool QMandatoryUpdate() const;
+    static void StopAnimations(NiObjectNET *);
+    unsigned int ItemsInList() const;
+    float GetStartTime() const;
+    bool GetManagerControlledBit() const;
 };   // 0x48

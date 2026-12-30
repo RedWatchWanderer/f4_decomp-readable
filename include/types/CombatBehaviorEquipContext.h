@@ -8,6 +8,7 @@
 class BGSLoadFormBuffer;
 class CombatInventoryItem;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorEquipContext : public CombatBehaviorContext<CombatBehaviorEquipContext>
 {
 public:
@@ -21,4 +22,8 @@ public:
     unsigned int uiSlot;   // 0x0
     NiPointer<CombatInventoryItem> spItem;   // 0x8
     bool bEquipped;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x18

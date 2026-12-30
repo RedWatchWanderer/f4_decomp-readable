@@ -18,4 +18,9 @@ public:
     virtual bool CompareImpl(const BSExtraData &) const;
 
     BSSimpleList<TESObjectREFR *> RefList;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Copy(BSExtraData *);
+    void RemoveReference(TESObjectREFR *);
 };   // 0x28

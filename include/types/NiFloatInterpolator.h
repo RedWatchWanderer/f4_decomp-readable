@@ -38,4 +38,10 @@ public:
     float m_fFloatValue;   // 0x18
     NiPointer<NiFloatData> m_spFloatData;   // 0x20
     unsigned int m_uiLastIdx;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
+    void SetFloatData(NiFloatData *);
+    void ReplaceKeys(NiFloatKey *, unsigned int, int);
 };   // 0x30

@@ -24,4 +24,8 @@ public:
 
     unsigned int m_uiLastIdx;   // 0x48
     NiPointer<NiFloatData> m_spFloatData;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiFloatController *, NiCloningProcess &);
 };   // 0x58

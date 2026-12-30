@@ -9,4 +9,8 @@ public:
     void Allocate(unsigned int);
 
     unsigned int *pBuffer;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Deallocate();
 };   // 0x8

@@ -9,4 +9,8 @@ class SynchronizedAnimationSingleton : public ISynchronizedAnimationSingleton, p
 {
 public:
     virtual ~SynchronizedAnimationSingleton();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void KillSDM();
 };   // 0x10

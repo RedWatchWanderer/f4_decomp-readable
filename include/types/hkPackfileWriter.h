@@ -42,4 +42,8 @@ public:
     __declspec(align(8)) uint8_t m_sectionOverrideByType[0x18];   // hkStringMap<unsigned int,hkContainerHeapAllocator>, 0xd0
     __declspec(align(8)) uint8_t m_pwIndexesFromReferencedPointer[0x28];   // hkSerializeMultiMap<void const *,int,hkPointerMap<void const *,int,hkContainerHeapAllocato, 0xe8
     __declspec(align(8)) uint8_t m_startOptions[0x28];   // hkPackfileWriter::Options, 0x110
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void getCurrentVersion(char *, int);
 };   // 0x138

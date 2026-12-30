@@ -10,4 +10,9 @@ struct hknpEvent : public hkCommand
 {
 public:
     const hknpManifoldProcessedEvent &asManifoldProcessedEvent() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool isUnaryEvent() const;
+    bool isBinaryEvent() const;
 };   // 0x6

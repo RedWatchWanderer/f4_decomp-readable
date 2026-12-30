@@ -30,4 +30,8 @@ public:
 
     BGSKeyword **pKeywordsA;   // 0x10
     unsigned int uiNumKeywords;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void RemoveKeyword(BGSKeyword *);
 };   // 0x20

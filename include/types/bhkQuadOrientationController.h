@@ -27,4 +27,8 @@ public:
     hkVector4f SupportQueryPosA_BS[4];   // 0x50
     hkVector4f SupportHeight[4];   // 0x90
     unsigned int SupportHeightCount[4];   // 0xd0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetCachedSupportPointAvg(unsigned int, hkVector4f &) const;
 };   // 0xe0

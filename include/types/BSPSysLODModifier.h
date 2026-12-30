@@ -20,4 +20,8 @@ public:
     float fEndLODDist;   // 0x34
     float fEndEmitScale;   // 0x38
     float fEndSizeScale;   // 0x3c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSPSysLODModifier *, NiCloningProcess &);
 };   // 0x40

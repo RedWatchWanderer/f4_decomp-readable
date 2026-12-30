@@ -30,4 +30,11 @@ public:
     unsigned char cIdleCount;   // 0x9
     TESIdleForm **pIdleArray;   // 0x10
     float fTimerCheckForIdle;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetPickType(int);
+    bool GetDoOnce() const;
+    bool GetNoSandboxAllowed() const;
+    float QTimerCheckForIdle() const;
 };   // 0x20

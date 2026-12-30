@@ -8,6 +8,7 @@
 class NiAVObject;
 class hkbGeneratorOutput;
 
+class BSFaceGenNiNode;
 class BGShkPhonemeController : public BShkFloatController
 {
 public:
@@ -18,4 +19,8 @@ public:
     BSFixedString TargetName;   // 0x18
     unsigned short nTarget;   // 0x20
     short iTargetState;   // 0x22
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BSFaceGenNiNode *QFaceGenNiNodeTarget() const;
 };   // 0x28

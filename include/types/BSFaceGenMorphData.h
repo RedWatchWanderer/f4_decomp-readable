@@ -58,4 +58,9 @@ public:
     virtual bhkNPCollisionObject *IsbhkNPCollisionObject();
 
     __declspec(align(8)) uint8_t rTri[0x8];   // const FffTriFileDataS &, 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsExactKindOf(const NiRTTI *) const;
+    static bool IsExactKindOf(const NiRTTI *, const BSFaceGenMorphData *);
 };   // 0x18

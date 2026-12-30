@@ -30,4 +30,8 @@ public:
     bool m_bReturnNormal;   // 0x49
     bool m_bReturnSmoothNormal;   // 0x4a
     bool m_bReturnColor;   // 0x4b
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiAVObject *GetTarget();
 };   // 0x50

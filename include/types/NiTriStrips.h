@@ -16,4 +16,8 @@ public:
     virtual const NiRTTI *GetRTTI() const;
     virtual NiObject *CreateClone(NiCloningProcess &);
     virtual void LoadBinary(NiStream &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
 };   // 0x150

@@ -88,4 +88,53 @@ public:
     static float Interpolate(float, float, float, float, float);
     static float Interpolate(float, float, float);
     static float Approach(float, float, float);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static float CalcOffensiveMult(Actor *);
+    static float CalcDefensiveMult(Actor *);
+    static float CalcOffensiveMultOffset(Actor *);
+    static float CalcModifiedOffensiveMultOffset(Actor *);
+    static float CalcModifiedDefensiveMultOffset(Actor *);
+    static float CalcBackoffChance();
+    static float CalcCircleDistantChance(Actor *);
+    static float CalcStalkTime(Actor *);
+    static float CalcChargeDistance(Actor *, Actor *);
+    static float CalcFlipThrowProbability(Actor *);
+    static float CalcSprintChargeProbability(Actor *);
+    static float CalcSideswipeProbability(Actor *);
+    static float CalcDisengageProbability(Actor *);
+    static float CalcRangedMovementWaitTime(Actor *);
+    static float CalcStrafeDistance(Actor *);
+    static float CalcStrafeChance(Actor *, Actor *);
+    static float CalcStrafeDelayTime(Actor *);
+    static float CalcAdjustRangeChance(Actor *);
+    static float CalcAdjustRangeDelayTime(Actor *);
+    static float CalcCrouchChance(Actor *);
+    static void CalcActiveCoverRanges(Actor *, const NiPoint3 &, CombatRange &);
+    static float CalcCoverChangeStanceChance();
+    static float CalcCoverChangePositionChance();
+    static float CalcCoverAdvanceChance(Actor *);
+    static float CalcCoverFlankChance(Actor *);
+    static float CalcDiveBombChance(Actor *);
+    static float CalcHoverChance(Actor *);
+    static float CalcHoverTime(Actor *);
+    static float CalcHoverStrafeTime(Actor *);
+    static float CalcGroundAttackChance(Actor *);
+    static float CalcPerchAttackChance(Actor *);
+    static float CalcFlyingAttackChance(Actor *);
+    static float CalcSpecialAttackChance(Actor *);
+    static float CalcBlockThreatChance(Actor *);
+    static float CalcBashChance(Actor *, Actor *);
+    static float CalcOffensiveBashChance(Actor *, Actor *);
+    static float CalcBashChanceMult(Actor *, Actor *);
+    static float CalcParryChance(Actor *);
+    static float CalcRangedBowAttackChance(Actor *);
+    static float CalcRangedGunAttackChance(Actor *);
+    static float CalcRangedGunReloadBehindCoverChance(Actor *);
+    static float CalcRangedThrowChance(Actor *);
+    static float CalcRangedGrenadeThrowChance(Actor *);
+    static float CalcAvoidThreatChance(Actor *);
+    static float CalcDodgeChance(Actor *);
+    static float CalcSearchStartWaitTime(Actor *, Actor *);
 };   // 0x1

@@ -35,4 +35,8 @@ public:
     BGSKeyword *pNPCResponseSubtypeKeywordsA[4];   // 0xb8
     TESTopic *pTopic;   // 0xd8
     int ePlayerInput;   // 0xe0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    TESTopic *GetCurrentTopic(BGSScene *, TESObjectREFR *) const;
 };   // 0xe8

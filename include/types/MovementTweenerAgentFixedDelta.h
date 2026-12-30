@@ -35,4 +35,8 @@ public:
     float fEndRotateTime;   // 0x8c
     float fClipTime;   // 0x90
     IMovementControllerRegisterInterface *pRegisterInterface;   // 0x98
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned char QClassAgentSaveType();
 };   // 0xa0

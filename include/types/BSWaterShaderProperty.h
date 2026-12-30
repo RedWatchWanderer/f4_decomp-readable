@@ -34,4 +34,10 @@ public:
     __declspec(align(8)) uint8_t kSimpleRenderPassArray[0x8];   // BSShaderProperty::RenderPassArray, 0x88
     __declspec(align(8)) uint8_t kRainOcclusionMapRenderPassList[0x8];   // BSShaderProperty::RenderPassArray, 0x90
     BSShaderPropertyLightData kLightData;   // 0x98
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSWaterShaderProperty *, NiCloningProcess &);
+    void *GetSimpleRenderPassArray(BSGeometry *);
+    bool QSSREnabled() const;
 };   // 0xc0

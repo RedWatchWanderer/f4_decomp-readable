@@ -64,4 +64,8 @@ public:
     NiPoint3 WindPoint;   // 0x164
     float fWindSpeed;   // 0x170
     BSParticleShaderCubeEmitter *pCubeEmitter;   // 0x178
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetWorldSpace() const;
 };   // 0x180

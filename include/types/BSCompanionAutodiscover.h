@@ -19,4 +19,14 @@ public:
     BSCompanionThread Thread;   // 0x18
     bool bShouldRun;   // 0x78
     bool bIsBusy;   // 0x79
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitSDM();
+    static void KillSDM();
+    static void SetIsBusy(bool);
+    void Initialize();
+    void Shutdown();
+    void WaitForRequest();
+    static unsigned int sRun(void *);
 };   // 0x80

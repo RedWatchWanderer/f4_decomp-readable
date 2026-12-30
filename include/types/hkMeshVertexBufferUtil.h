@@ -18,4 +18,12 @@ public:
     static hkResult transform(hkMeshVertexBuffer *, const hkMatrix4f &, int);
     static hkMeshVertexBuffer *concatVertexBuffers(hkMeshSystem *, hkMeshVertexBuffer **, int);
     static void mergeVertexFormat(hkVertexFormat &, const hkVertexFormat &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void partitionVertexFormat(const hkVertexFormat &, hkVertexFormat &, hkVertexFormat &);
+    static bool bufferIsSkinnable(hkMeshVertexBuffer *);
+    static bool bufferHasWeights(hkMeshVertexBuffer *);
+    static void computeMostFittingVertexFormat(hkVertexFormat &, const hkVertexFormat *, int);
+    static hkMeshVertexBuffer *cloneBuffer(hkMeshSystem *, hkMeshVertexBuffer *);
 };   // 0x1

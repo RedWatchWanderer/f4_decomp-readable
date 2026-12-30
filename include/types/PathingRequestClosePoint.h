@@ -21,4 +21,15 @@ public:
     bool NonPreferredTrisOnly;   // 0x181
     bool bStochastic;   // 0x182
     bool bSucceeded;   // 0x183
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetMinDistance(float);
+    void SetMaxDistance(float);
+    void SetPreferredTrisOnly(bool);
+    void SetNonPreferredTrisOnly(bool);
+    void SetMinDistanceLocation(const BSPathingLocation &);
+    void SetStochasticGoalSearch(bool);
+    bool QSucceeded() const;
+    static unsigned int GetClassType();
 };   // 0x188

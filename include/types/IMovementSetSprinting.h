@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "IMovementInterface.h"
 
+class BSFixedString;
 class IMovementSetSprinting : public IMovementInterface
 {
 public:
@@ -12,4 +13,8 @@ public:
     virtual bool GetWantSprinting() const;
     virtual void SetCrippled(bool);
     virtual bool CanSprint() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassType();
 };   // 0x8

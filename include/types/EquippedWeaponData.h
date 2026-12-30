@@ -55,4 +55,10 @@ public:
     BSSoundHandle hPrevReverb;   // 0x90
     const BGSSoundKeywordMapping *pAttackSoundData;   // 0x98
     bool bReverbSoundIsTail;   // 0xa0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetFireNode(NiAVObject *);
+    void ClearFireLocationData();
+    static unsigned int GetClassType();
 };   // 0xa8

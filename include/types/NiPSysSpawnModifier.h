@@ -27,4 +27,9 @@ public:
     float m_fSpawnDirChaos;   // 0x40
     float m_fLifeSpan;   // 0x44
     float m_fLifeSpanVar;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysSpawnModifier *, NiCloningProcess &);
+    static NiObject *CreateObject();
 };   // 0x50

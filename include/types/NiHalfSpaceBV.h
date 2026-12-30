@@ -35,4 +35,10 @@ public:
 
     NiPlane m_kPlane;   // 0x8
     NiPoint3 m_kCenter;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiBoundingVolume *CreateFromStream(NiStream &);
+    static bool HalfSpaceHalfSpaceTestIntersect(float, const NiBoundingVolume &, const NiPoint3 &, const NiBoundingVolume &, const NiPoint3 &);
+    static bool HalfSpaceBoxFindIntersect(float, const NiBoundingVolume &, const NiPoint3 &, const NiBoundingVolume &, const NiPoint3 &, float &, NiPoint3 &, bool, NiPoint3 &, NiPoint3 &);
 };   // 0x28

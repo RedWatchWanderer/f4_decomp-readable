@@ -48,4 +48,8 @@ public:
     // src: PC_PDB_2019 (the methods that the source calls)
     void setTauAndDamping(float, float);
     void setStepInfo(const hkVector4f &, float, float, int, int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setMaxTimDistance(float);
 };

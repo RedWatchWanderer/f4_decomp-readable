@@ -14,4 +14,9 @@ public:
     // src: PC_PDB_2019 (the methods that the source calls)
     void LockDataGroup();
     void UnlockDataGroup();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Clear();
+    void DispatchChanges();
 };

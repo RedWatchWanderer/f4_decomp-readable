@@ -15,4 +15,8 @@ public:
     static void SaveHeader(BGSSaveLoadFile *, NiPointer<NiTexture>);
     static void LoadHeaderData(BGSSaveLoadFile *, BGSSaveLoadFileEntry &);
     static void GetFileCreationDate(_FILETIME &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void LoadScreenshot(NiPointer<NiTexture> &, BGSSaveLoadFile *, unsigned int, unsigned int, unsigned int, int, int);
 };   // 0x1

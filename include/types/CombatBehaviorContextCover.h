@@ -13,6 +13,7 @@ class CombatSuppressiveFireBehavior;
 class CombatSuppressiveFireRequest;
 class NiPoint3;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorContextCover : public CombatBehaviorContext<CombatBehaviorContextCover>
 {
 public:
@@ -53,4 +54,10 @@ public:
     unsigned char ucAttackFromCoverFailedCount;   // 0x20
     bool bAttackLocationThreatened;   // 0x21
     bool bAttackLocationInvalid;   // 0x22
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LeaveCoverLocation();
+    void StopSuppressiveFireBehavior();
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x28

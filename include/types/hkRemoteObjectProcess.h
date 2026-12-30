@@ -8,6 +8,7 @@
 class hkDisplaySerializeOStream;
 class hkReferencedObject;
 
+class hkRemoteObjectServerSideListener;
 class hkRemoteObjectProcess : public hkReferencedObject, public hkProcess
 {
 public:
@@ -17,4 +18,9 @@ public:
     virtual int getProcessTag();
 
     __declspec(align(8)) uint8_t m_listeners[0x10];   // hkArray<hkRemoteObjectServerSideListener *,hkContainerHeapAllocator>, 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void addListener(hkRemoteObjectServerSideListener *);
+    static void registerProcess();
 };   // 0x50

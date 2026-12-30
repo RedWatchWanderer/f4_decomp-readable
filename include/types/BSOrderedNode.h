@@ -25,4 +25,8 @@ public:
 
     NiBound StaticBound;   // 0x140
     bool bHasStaticBound;   // 0x150
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSOrderedNode *, NiCloningProcess &);
 };   // 0x160

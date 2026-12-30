@@ -65,4 +65,11 @@ public:
     float fBackLightPower;   // 0xb4
     float fLookupScale;   // 0xb8
     BSNonReentrantSpinLock LoadTextureSetLock;   // 0xbc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiTexture *QRimLightingTexture() const;
+    NiTexture *QSoftLightingTexture() const;
+    void PrefetchBaseTextures(void *, const BSTextureSet *) const;
+    bool IsBaseCopy(const BSLightingShaderMaterialBase *) const;
 };   // 0xc0

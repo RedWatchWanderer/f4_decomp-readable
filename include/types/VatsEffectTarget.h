@@ -7,6 +7,7 @@
 #include "NiPointer.h"
 #include "types/BSGeometrySegmentFlagData.h"
 
+class BSGeometrySegmentFlagData;
 class VatsEffectTarget : public BSIntrusiveRefCounted
 {
 public:
@@ -21,4 +22,13 @@ public:
     void *OcclusionQueries[2];   // BSGraphics::OcclusionQuery *, 0x88
     unsigned int QueryResults[2];   // 0x98
     bool bPartiallyLit;   // 0xa0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void UnhighlightAll();
+    bool QPartLit(unsigned int) const;
+    const BSGeometrySegmentFlagData &QEnabledParts() const;
+    bool QHasOcclusionQueries() const;
+    void *QOcclusionQuery(int) const;
+    void RetrieveOcclusionResults();
 };   // 0xa8

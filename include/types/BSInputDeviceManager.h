@@ -8,6 +8,9 @@ class BSFixedStringCS;
 class BSInputDevice;
 class BSVirtualKeyboardDevice;
 
+class BSGamepadDevice;
+class BSKeyboardDevice;
+class BSMouseDevice;
 class BSInputDeviceManager : public BSTSingletonSDM<BSInputDeviceManager,BSTSingletonSDMOpStaticBuffer>
 {
 public:
@@ -26,4 +29,15 @@ public:
     bool bQueuedGamepadEnableValue;   // 0x33
     bool bValueQueued;   // 0x34
     bool bPollingEnabled;   // 0x35
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsDebugGamepadConnected() const;
+    BSGamepadDevice *QGamepad();
+    BSGamepadDevice *QDebugGamepad();
+    BSKeyboardDevice *QKeyboard();
+    BSMouseDevice *QMouse();
+    void ClearInputState();
+    void CreateInputDevices();
+    void DestroyInputDevices();
 };   // 0x38

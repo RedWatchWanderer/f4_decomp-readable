@@ -28,4 +28,8 @@ public:
     unsigned char ucID;   // 0x1a2
     bool bFinishedLoading;   // 0x1a3
     bool bFoundSubgraphFilenames;   // 0x1a4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CancelSingletonDataTask();
 };   // 0x1a8

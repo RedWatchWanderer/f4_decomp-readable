@@ -9,4 +9,9 @@ class BSStateMachineCallbackSingleton : public IStateMachineCallbackSingleton, p
 {
 public:
     virtual ~BSStateMachineCallbackSingleton();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitSDM();
+    static void KillSDM();
 };   // 0x10

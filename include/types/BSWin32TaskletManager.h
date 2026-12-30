@@ -35,4 +35,9 @@ public:
     BSWin32TaskletData **ppQueueTail[64];   // 0x2a8
     BSSemaphore StartSemaphore;   // 0x4a8
     char cThreadNames[1536];   // 0x4b0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static BSWin32TaskletManager &QWin32Instance();
+    void ResumeTaskletThreads();
 };   // 0xab0

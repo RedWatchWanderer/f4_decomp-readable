@@ -5,6 +5,7 @@
 
 class BSFixedStringCS;
 
+class NiBinaryStream;
 class BSInputDevice
 {
 public:
@@ -26,4 +27,9 @@ public:
     int _DeviceID;   // 0xc
     __declspec(align(8)) uint8_t DeviceButtons[0x30];   // BSTHashMap<unsigned int,BSInputDevice::InputButton *,BSTDefaultScatterTable>, 0x10
     __declspec(align(8)) uint8_t ButtonNameIDMap[0x30];   // BSTHashMap<BSFixedStringCS,unsigned int,BSTDefaultScatterTable>, 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool LoadButtonInfoFromStream(NiBinaryStream &);
+    bool LoadButtonInfoFromFile(const char *);
 };   // 0x70

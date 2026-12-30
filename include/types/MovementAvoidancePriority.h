@@ -5,6 +5,7 @@
 
 class BSPathingStreamRead;
 
+class BSPathingStreamWrite;
 class MovementAvoidancePriority
 {
 public:
@@ -12,4 +13,8 @@ public:
 
     unsigned int iPriority;   // 0x0
     unsigned int iTieBreaker;   // 0x4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Write(BSPathingStreamWrite &) const;
 };   // 0x8

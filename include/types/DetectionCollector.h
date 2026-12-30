@@ -19,4 +19,9 @@ public:
     BSTArray<NiPointer<ActorKnowledge>,BSTArrayHeapAllocator> KnowledgeArray;   // 0x10
     unsigned int uiCount;   // 0x28
     unsigned int uiFlags;   // 0x2c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Start();
+    bool QFlag(int) const;
 };   // 0x30

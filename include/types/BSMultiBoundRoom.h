@@ -10,6 +10,8 @@ class BSLight;
 class NiPoint3;
 class NiRTTI;
 
+class BSMultiBound;
+class BSOcclusionShape;
 class BSMultiBoundRoom : public BSMultiBoundNode
 {
 public:
@@ -22,4 +24,10 @@ public:
     __declspec(align(8)) uint8_t lOccluderList[0x18];   // NiTPointerList<BSOcclusionShape *>, 0x168
     __declspec(align(8)) uint8_t kJoinedMultiBoundList[0x18];   // NiTPointerList<NiPointer<BSMultiBound> >, 0x180
     BSTArray<BSLight *,BSTArrayHeapAllocator> kLights;   // 0x198
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AddOccluder(BSOcclusionShape *);
+    void RemoveOccluder(BSOcclusionShape *);
+    void AddJoinedMultiBound(BSMultiBound *);
 };   // 0x1b0

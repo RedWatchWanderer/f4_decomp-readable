@@ -20,6 +20,9 @@ class TESNPC;
 class TESPackage;
 class TESQuest;
 
+class BGSMessage;
+class BGSOverridePackCollection;
+class SpellItem;
 class BGSRefAlias : public BGSBaseAlias
 {
 public:
@@ -54,4 +57,20 @@ public:
 
     __declspec(align(8)) uint8_t FillData[0x18];   // BGSRefAlias::GenericFillData, 0x28
     TESCondition *pConditions;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void KillSDM();
+    unsigned int QCreateAtAliasRaw() const;
+    unsigned int QCreateAtAlias() const;
+    bool QCreateInFlag() const;
+    unsigned int QCreateLevelMod() const;
+    unsigned int QClosestToAlias() const;
+    TESCondition *QAliasConditions() const;
+    const BSTArray<SpellItem *,BSTArrayHeapAllocator> *QAliasSpellArray() const;
+    BGSMessage *QDisplayName() const;
+    const BGSOverridePackCollection *QAliasOverridePackageData() const;
+    void *QLinkedAliasArray() const;
+    TESLevItem *GetDeathItem() const;
+    BGSVoiceType *GetForcedVoiceType() const;
 };   // 0x48

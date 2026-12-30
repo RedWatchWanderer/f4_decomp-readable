@@ -20,4 +20,12 @@ public:
 
     hkVector4f m_min;   // 0x0
     hkVector4f m_max;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int overlapsUpdateSmallestNonExtraHitAabb(const hkAabb &, hkAabb &) const;
+    bool isValid() const;
+    bool isEmpty() const;
+    unsigned int equals(const hkAabb &) const;
+    void setIntersection(const hkAabb &, const hkAabb &);
 };   // 0x20

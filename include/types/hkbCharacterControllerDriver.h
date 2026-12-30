@@ -32,4 +32,9 @@ public:
     hkVector4f m_storedPosition;   // 0x60
     hkVector4f m_storedLinearVelocity;   // 0x70
     hkBool m_isEnabled;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool isIntegratedWithPhysics() const;
+    bool isSupported() const;
 };   // 0x90

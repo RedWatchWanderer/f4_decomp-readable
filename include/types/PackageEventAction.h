@@ -8,6 +8,8 @@ class TESFile;
 class TESForm;
 class TESIdleForm;
 
+class TESObjectREFR;
+class TESTopicInfo;
 class PackageEventAction
 {
 public:
@@ -17,4 +19,11 @@ public:
     TESIdleForm *pIdle;   // 0x0
     int eType;   // 0x8
     BGSTopicSubtypeUnion TopicSubtypeUnion;   // 0xc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    TESTopicInfo *GetTopicInfo(TESObjectREFR *) const;
+    void SetType(int);
+    bool Compare(PackageEventAction *);
+    void Copy(PackageEventAction *);
 };   // 0x18

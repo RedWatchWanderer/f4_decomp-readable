@@ -11,6 +11,7 @@ class QueuedFile;
 class TESFile;
 class TESForm;
 
+class BSFixedString;
 class TESModel : public BaseFormComponent
 {
 public:
@@ -42,4 +43,10 @@ public:
     unsigned char uiNumAddons;   // 0x2a
     unsigned char NumMaterials;   // 0x2b
     unsigned char cFlags;   // 0x2c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const BSFixedString &QModelAsFixedString() const;
+    static void GetDistantModelName(char *, TESForm *);
+    void GetDistantModelName(char *);
 };   // 0x30

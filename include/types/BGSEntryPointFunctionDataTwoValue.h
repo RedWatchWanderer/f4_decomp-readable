@@ -15,4 +15,9 @@ public:
 
     float fValue1;   // 0x18
     float fValue2;   // 0x1c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float GetValue1();
+    float GetValue2();
 };   // 0x20

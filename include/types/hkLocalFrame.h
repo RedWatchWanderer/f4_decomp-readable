@@ -9,6 +9,7 @@ class hkLocalFrameGroup;
 class hkTransformf;
 class hkVector4f;
 
+class hkClass;
 class hkLocalFrame : public hkReferencedObject
 {
 public:
@@ -27,4 +28,8 @@ public:
     virtual void getDescendants();
     void getTransformToRoot(hkTransformf &) const;
     void getPositionInRoot(hkVector4f &) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x10

@@ -42,4 +42,11 @@ public:
     unsigned int uiAliasID;   // 0x18
     unsigned int uiFlags;   // 0x1c
     unsigned short eFillType;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetName(const BSFixedString &);
+    bool QUsesNames() const;
+    bool QFindClosestToPlayer() const;
+    bool QExternallyLinked() const;
 };   // 0x28

@@ -12,4 +12,8 @@ public:
     static void *setOperatorsForInPlaceMerge(hkcdPlanarCsgOperand *, hkcdPlanarGeometry &);
     static void mergeInPlace(void *, const hkcdPlanarCsgOperand *, int, bool);
     static void compute(const hkcdPlanarCsgOperand *, int, const hkcdPlanarCsgOperand *, void *, void *, bool, bool, void *, void *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void finalizeInPlaceMerge(void *, hkcdPlanarCsgOperand *, bool);
 };   // 0x1

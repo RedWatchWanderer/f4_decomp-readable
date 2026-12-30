@@ -10,6 +10,7 @@
 
 class NiRTTI;
 
+class NiAVObject;
 class BSDismembermentExtraData : public NiExtraData
 {
 public:
@@ -18,4 +19,9 @@ public:
     bool AnySeveredLimbObjectsForBodyPart(int);
 
     BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator> LimbObjectsA[16];   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AddObjectForBodyPart(int, NiAVObject *);
+    void ClearAndDetachAllObjectsForBodyPart(int);
 };   // 0x198

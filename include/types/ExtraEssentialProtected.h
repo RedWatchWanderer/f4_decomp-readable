@@ -16,4 +16,9 @@ public:
 
     char Essential;   // 0x18
     char Protected;   // 0x19
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetEssential(char);
+    void SetProtected(char);
 };   // 0x20

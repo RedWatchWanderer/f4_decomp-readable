@@ -28,4 +28,10 @@ public:
     __declspec(align(8)) uint8_t RaceToSubGraphDataIndexMap[0x30];   // BSTHashMap<unsigned int,unsigned int,BSTDefaultScatterTable>, 0x8
     BSTArray<RaceSubGraphData,BSTArrayHeapAllocator> RaceSubGraphDataA;   // 0x38
     BSReadWriteLock DataLock;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void InitializeSubGraphData();
+    void RemoveRaceSubGraphDataUse(unsigned int, unsigned int);
+    const SubGraphData *RetrieveSubGraphDataHelper(unsigned int, const SubgraphIdentifier &) const;
 };   // 0x58

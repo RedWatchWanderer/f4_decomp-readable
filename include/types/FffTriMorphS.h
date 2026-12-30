@@ -4,9 +4,14 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 
+class BSFixedString;
 struct FffTriMorphS
 {
 public:
     BSFixedString label;   // 0x0
     unsigned char cType;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const BSFixedString &QName() const;
 };   // 0x10

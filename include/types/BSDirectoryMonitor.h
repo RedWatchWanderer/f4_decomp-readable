@@ -9,4 +9,8 @@ class BSDirectoryMonitor
 {
 public:
     BSThread *pThread;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void StopMonitoring();
 };   // 0x8

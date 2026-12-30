@@ -16,4 +16,8 @@ public:
     virtual void Write(BSPathingStreamWrite &) const;
 
     BSTArray<MovementMessageWarpToLocation,BSTArrayHeapAllocator> LocationsA;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
 };   // 0x28

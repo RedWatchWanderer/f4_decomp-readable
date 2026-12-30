@@ -33,4 +33,20 @@ public:
     static int GetArchiveTypeFromFileExtension(const char *);
     static const char *TrimFileName(const char *);
     static void CleanupArchiveStringsAfterStartup();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void Init(bool, const char *, const char *, unsigned __int64);
+    static void SetInvalidation(bool, const char *);
+    static void Shutdown();
+    static bool CloseArchive(Archive *);
+    static bool CloseArchive(const char *);
+    static BSFileEntry *GetFileEntryForFile(int, BSHash &, BSHash &, const char *);
+    static bool WildCardMatch(const char *, BSHash *);
+    static bool OutputProfileStats(char *);
+    static void SetStartupFinished();
+    static int QRetainDirectoryStringTable();
+    static int QRetainFilenameStringTable();
+    static int QRetainFilenameOffsetTable();
+    static char *QMasterFilePath();
 };   // 0x1

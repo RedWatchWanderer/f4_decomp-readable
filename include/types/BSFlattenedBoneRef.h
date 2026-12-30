@@ -37,4 +37,8 @@ public:
 
     NiPointer<NiAVObject> spBaseObj;   // 0x0
     int iBone;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiAVObject *DemandBoneNode() const;
 };   // 0x10

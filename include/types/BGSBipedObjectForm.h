@@ -7,6 +7,7 @@
 
 class BaseFormComponent;
 
+class TESForm;
 class BGSBipedObjectForm : public BaseFormComponent
 {
 public:
@@ -16,4 +17,10 @@ public:
     bool FillsMatchingBipedSlots(BGSBipedObjectForm *);
 
     BIPED_MODEL bipedModelData;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetFillsBipedSlot(int, bool);
+    static const BGSBipedObjectForm *GetFormAsBipedObject(const TESForm *);
+    static BGSBipedObjectForm *GetFormAsBipedObject(TESForm *);
 };   // 0x10

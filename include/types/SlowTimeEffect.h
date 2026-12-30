@@ -10,6 +10,10 @@
 class BGSSaveFormBuffer;
 class MenuOpenCloseEvent;
 
+class ActiveEffect;
+class Actor;
+class EffectItem;
+class MagicItem;
 class SlowTimeEffect : public ScriptEffect, public BSTEventSink<MenuOpenCloseEvent>
 {
 public:
@@ -20,4 +24,9 @@ public:
     BSSoundHandle ActiveSound;   // 0xb0
     BSTAtomicValue<unsigned int> CurrUpdateStatus;   // 0xb8
     bool ShouldBlockEffect;   // 0xbc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static ActiveEffect *Instantiate(Actor *, MagicItem *, EffectItem *);
+    static const char *GetNoRecastString();
 };   // 0xc0

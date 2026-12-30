@@ -35,6 +35,8 @@ class TESObjectARMO;
 class TESObjectLIGH;
 class TESObjectWEAP;
 
+class BGSSaveFormBuffer;
+class CombatInventoryItemSlot;
 class CombatInventory
 {
 public:
@@ -119,4 +121,22 @@ public:
     unsigned short usDefaultEquipmentSlots;   // 0x1e6
     uint8_t Flags[0x2];   // CombatFlagsT<short>, 0x1e8
     BSReadWriteLock Lock;   // 0x1ec
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    CombatController *QCombatController() const;
+    float QRawMaxRange() const;
+    float QAdjustedOptimalMaxRange() const;
+    float QActorExtents() const;
+    float QEffectiveDistanceMin() const;
+    const BGSEquipSlot *GetEquipSlot(unsigned int) const;
+    float CalculateCurrentMaximumRange(int) const;
+    void CalculateCurrentMaximumRanges(int, float &, float &) const;
+    bool CreateSlot(const BGSEquipSlot *, CombatInventoryItemSlot &) const;
+    void SaveGame(BGSSaveFormBuffer *) const;
+    bool AddInventoryItem(const BGSObjectInstance &, const BGSInventoryItem &);
+    bool CanUseInventoryItem(const BGSInventoryItem &) const;
+    float CalculateMaximumOptimalRange(int) const;
+    float CalculateOptimalRange(float) const;
+    float CalculateOptimalRange(const CombatInventoryItem *) const;
 };   // 0x1f8

@@ -13,6 +13,7 @@ struct MovementPathManagerAgentReturnData;
 struct MovementPathManagerUpdateData;
 class NiPoint3;
 
+class BSFixedString;
 class MovementPlannerAgentNavmeshBounds : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent
 {
 public:
@@ -31,4 +32,9 @@ public:
     __declspec(align(8)) uint8_t CurrentObstacles[0x2b0];   // BSTSmallArray<VelocityObstacle::ObstaclePolygon,4>, 0x58
     __declspec(align(8)) uint8_t spPath[0x8];   // BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>, 0x308
     float fNormalizedPathSpeed;   // 0x310
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassAgentType();
+    static unsigned char QClassAgentSaveType();
 };   // 0x318

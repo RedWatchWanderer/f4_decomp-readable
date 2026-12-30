@@ -24,4 +24,11 @@ public:
     BSExtraData *pHead;   // 0x0
     BSExtraData **ppTail;   // 0x8
     unsigned char *pFlags;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void SetLastExtra(const BaseExtraList *, BSExtraData *);
+    static void ClearLastExtraAll(BaseExtraList *);
+    bool IsExtraListEmpty() const;
+    unsigned int ItemsInList() const;
 };   // 0x18

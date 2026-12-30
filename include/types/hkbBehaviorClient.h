@@ -21,6 +21,12 @@ class hkbGenerator;
 class hkbLinkedSymbolInfo;
 class hkbVariableValue;
 
+class hkReferencedObject;
+class hkbBehaviorClientListener;
+class hkbCharacterSelectedInfo;
+class hkbCharacterSkinInfo;
+class hkbEvent;
+class hkbSimulationStateInfo;
 class hkbBehaviorClient : public hkReferencedObject, public hkRemoteObjectClientSideListener
 {
 public:
@@ -53,4 +59,26 @@ public:
     __declspec(align(8)) uint8_t m_variableNameToIdMap[0x18];   // hkStringMap<int,hkContainerHeapAllocator>, 0x60
     uint8_t m_simulationState[0x1];   // hkEnum<enum hkbWorldEnums::SimulationState,unsigned char>, 0x78
     unsigned __int64 m_selectedCharacterId;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void playAll();
+    void pauseAll();
+    void stopAll();
+    void accumulateMotionAll(bool);
+    void enqueueEvent(unsigned __int64, hkbEvent);
+    void enqueueEventForAll(hkbEvent);
+    void setVariableValueWordForAll(const char *, const hkbVariableValue &, int);
+    void setVariableValueQuad(unsigned __int64, const char *, const hkVector4f &, int);
+    void setLocalTimeOfClipGenerator(unsigned __int64, unsigned short, float);
+    void addListener(hkbBehaviorClientListener *);
+    hkbClientCharacterState *getCharacterStateByIndex(int) const;
+    void showCharacter(unsigned __int64);
+    void hideCharacter(unsigned __int64);
+    void selectCharacter(unsigned __int64);
+    void rebuildScriptsAll();
+    hkReferencedObject *getNodeInternalState(unsigned __int64, unsigned short);
+    void handleCharacterSkinInfo(const hkbCharacterSkinInfo &);
+    void handleSimulationStateInfo(const hkbSimulationStateInfo &);
+    void handleCharacterSelectedInfo(const hkbCharacterSelectedInfo &);
 };   // 0x88

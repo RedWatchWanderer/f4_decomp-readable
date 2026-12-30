@@ -16,4 +16,9 @@ public:
     void Load(TESFile *);
 
     __declspec(align(8)) uint8_t NameMap[0x18];   // BSTArray<BGSPackageDataNameMap::NameMapData,BSTArrayHeapAllocator>, 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool Remove(unsigned char);
+    void SetName(unsigned char, const char *);
 };   // 0x20

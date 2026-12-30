@@ -46,4 +46,13 @@ public:
     int iFlags;   // 0x48
     AITimeStamp fDetectionQueuedTimeStamp;   // 0x4c
     BSSpinLock Lock;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool CheckUpdateDetectionState() const;
+    void SetFlag(int, bool);
+    void LoadGame(BGSLoadFormBuffer *);
+    void QueueDetectionRequest(AITimeStamp);
+    void QueueDetectionRequest(int);
+    static void QueueDetectionListenerUpdate(ActorKnowledge *);
 };   // 0x58

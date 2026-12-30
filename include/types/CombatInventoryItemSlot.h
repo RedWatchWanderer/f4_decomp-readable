@@ -6,6 +6,7 @@
 class BGSEquipSlot;
 class BGSSaveFormBuffer;
 
+class BGSLoadFormBuffer;
 class CombatInventoryItemSlot
 {
 public:
@@ -14,4 +15,11 @@ public:
 
     const BGSEquipSlot *pEquipSlot;   // 0x0
     __declspec(align(4)) uint8_t Slot[0x4];   // CombatInventoryItemSlot::Slots, 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const BGSEquipSlot *QEquipSlot() const;
+    bool CheckRequiredSlots(unsigned short) const;
+    unsigned int GetSlotIndex(const BGSEquipSlot *) const;
+    void LoadGame(BGSLoadFormBuffer *);
 };   // 0x10

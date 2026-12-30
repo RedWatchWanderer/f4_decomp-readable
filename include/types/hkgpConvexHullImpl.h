@@ -64,4 +64,9 @@ public:
     bool m_hasMassProperties;   // 0x1ec
     bool m_degeneratedMassProperties;   // 0x1ed
     bool m_hasIndexing;   // 0x1ee
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void mustHaveMassProperties() const;
+    void getSupportingVertex(const hkVector4f &, hkVector4f &) const;
 };   // 0x1f0

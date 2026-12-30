@@ -17,4 +17,11 @@ public:
     unsigned char EventCount;   // 0x10
     bool Mirrored;   // 0x11
     bool Dynamic;   // 0x12
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const BSFixedString &QBoundAnimation() const;
+    float QSpeed() const;
+    float QCropStartTime() const;
+    bool QMirrored() const;
 };   // 0x18

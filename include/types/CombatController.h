@@ -41,6 +41,8 @@ class TESCombatStyle;
 class TESObjectREFR;
 class TESPackage;
 
+class AITimeStamp;
+class TESForm;
 class CombatController : public CombatEventSource
 {
 public:
@@ -154,4 +156,30 @@ public:
     bool bStoppingCombat;   // 0x18a
     bool bPaused;   // 0x18b
     bool bInactive;   // 0x18c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void TargetChanged();
+    static bool ToggleCombatAI();
+    bool IsFighting() const;
+    CombatInventory *QCombatInventory() const;
+    CombatBlackboard *QCombatBlackboard() const;
+    CombatBehaviorController *QCombatBehaviorController() const;
+    void RemoveTargetSelector(CombatTargetSelector *);
+    int QStance() const;
+    bool ChangeStance(int);
+    void FinishLoadGame(BGSLoadFormBuffer *);
+    void PauseCombat();
+    bool QInactive() const;
+    AITimeStamp QCombatStartTimeStamp() const;
+    void RemoveAimController(CombatAimController *);
+    CombatAimController *QActiveAimController() const;
+    void RemoveViewController(CombatViewController *);
+    bool GetViewLocation(NiPoint3 &) const;
+    void ForceUpdateCombatArea();
+    void StopHoldPosition(TESPackage *);
+    void RemoveCombatObject(CombatObject *);
+    float QLowMovementDelta() const;
+    void RemoveCombatArea(unsigned int);
+    void RemoveCombatArea(TESForm *, unsigned int);
 };   // 0x190

@@ -79,4 +79,10 @@ public:
     unsigned __int64 uiVertexDesc;   // 0x150
     unsigned char ucType;   // 0x158
     bool Registered;   // 0x159
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetNeedsCustomRender(bool);
+    void *QSkinInstance() const;
+    NiShadeProperty *QNiShadeProperty() const;
 };   // 0x160

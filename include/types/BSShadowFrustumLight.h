@@ -20,4 +20,8 @@ public:
     float fNearClip;   // 0x200
     float fFarClip;   // 0x204
     BSFadeNode *pFocusObject;   // 0x208
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void QNearAndFarClip(float &, float &) const;
 };   // 0x210

@@ -19,4 +19,8 @@ public:
     unsigned char cLength;   // 0x2
     unsigned char cFirst;   // 0x3
     unsigned int iCRC;   // 0x4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void MakeHashString(char *);
 };   // 0x8

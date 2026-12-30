@@ -26,4 +26,8 @@ public:
     float fFadeOutTime;   // 0x70
     unsigned __int64 uiPlayTime;   // 0x78
     unsigned __int64 uiPauseTime;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetTrackTypeS();
 };   // 0x88

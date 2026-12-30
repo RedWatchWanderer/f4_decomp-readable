@@ -30,4 +30,13 @@ public:
     static int GetNextWord(ScriptCompileData *, SCRIPT_WORD *, const char *, unsigned int &, bool, bool);
     static void SkipWhiteSpace(const char *, unsigned int &);
     static bool CheckParentheses(const char *, const unsigned int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool CompileFullScript(Script *, int);
+    static bool MessageCompile(const unsigned short, const SCRIPT_PARAMETER *, SCRIPT_LINE *, ScriptCompileData *);
+    static bool OldMessageCompile(const unsigned short, const SCRIPT_PARAMETER *, SCRIPT_LINE *, ScriptCompileData *);
+    bool Compile(Script *, ScriptCompileData *);
+    static bool GetFunction(SCRIPT_WORD *);
+    static bool CheckQuotes(const char *, const unsigned int);
 };   // 0x1

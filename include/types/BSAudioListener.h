@@ -19,4 +19,8 @@ public:
     NiPoint3 vVelocity;   // 0x2c
     unsigned __int64 uiTimeLastUpdated;   // 0x38
     float fVelocity;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const NiPoint3 &GetTopOrientation() const;
 };   // 0x48

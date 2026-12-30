@@ -19,6 +19,10 @@ class TESGlobal;
 class TESObjectREFR;
 class TESTopic;
 
+class BGSSaveGameBuffer;
+class BSFixedString;
+class BSFixedStringCS;
+class TESCondition;
 class TESTopicInfo : public TESForm
 {
 public:
@@ -74,4 +78,24 @@ public:
     bool bSaidOnce;   // 0x43
     TOPIC_INFO_DATA m_Data;   // 0x44
     ResponseListWrapper m_ListResponses;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int GetTopicType();
+    unsigned short GetInfoIndex() const;
+    TESCondition *GetInfoConditions();
+    bool QDoAllBeforeRepeating() const;
+    bool QHasTimeUntilReset() const;
+    bool QHasSaidOnceBeforeRepeat() const;
+    void SetHasPlayerHeardAlready(bool);
+    int QSubtitlePriority() const;
+    void SetOverrideFilename(const char *);
+    bool IsRepeatableSpeechChallenge() const;
+    void SetPrompt(const char *);
+    TESTopicInfo *QDataInfo() const;
+    void SetQuestStages(unsigned short, unsigned short);
+    void CloneResponseList(ResponseListWrapper &);
+    void ResetSaidOnceFlags();
+    static void SaveGameStaticData(BGSSaveGameBuffer *);
+    static bool GetPlayerAddressDataForName(const BSFixedString &, BSFixedStringCS &, BSFixedString &);
 };   // 0x50

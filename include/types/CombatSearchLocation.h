@@ -9,6 +9,7 @@ class AITimeStamp;
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 
+class BGSWorldLocation;
 class CombatSearchLocation
 {
 public:
@@ -26,4 +27,8 @@ public:
     AITimeStamp fTimeStamp;   // 0x20
     float fRadius;   // 0x24
     __declspec(align(4)) uint8_t Flags[0x4];   // CombatFlagsT<int>, 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float GetModifiedScore(const BGSWorldLocation &) const;
 };   // 0x30

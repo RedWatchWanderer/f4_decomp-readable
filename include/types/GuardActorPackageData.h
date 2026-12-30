@@ -29,4 +29,8 @@ public:
     const IAIWorldLocation *pWarnFromLoc;   // 0x38
     bool bInterruptMode;   // 0x40
     bool bWaitingForWarnAnimToFinish;   // 0x41
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetInterruptMode(bool);
 };   // 0x48

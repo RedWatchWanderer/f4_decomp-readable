@@ -22,4 +22,10 @@ public:
     float Duration;   // 0x30
     unsigned char EventCount;   // 0x34
     bool bBindingsAddedToSingleton;   // 0x35
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float QDuration() const;
+    const BSFixedString &QAnimationFilepath() const;
+    void AttachToSingleton();
 };   // 0x38

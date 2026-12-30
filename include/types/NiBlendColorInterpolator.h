@@ -10,6 +10,8 @@ class NiObjectNET;
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
+class NiObject;
 class NiBlendColorInterpolator : public NiBlendInterpolator
 {
 public:
@@ -21,4 +23,9 @@ public:
 
     NiColorA m_kColorValue;   // 0x48
     bool m_bValidValue;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiBlendColorInterpolator *, NiCloningProcess &);
+    static NiObject *CreateObject();
 };   // 0x60

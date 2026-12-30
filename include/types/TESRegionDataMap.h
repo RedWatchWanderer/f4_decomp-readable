@@ -7,6 +7,7 @@
 
 class TESRegionData;
 
+class TESFile;
 class TESRegionDataMap : public TESRegionData
 {
 public:
@@ -14,4 +15,8 @@ public:
     virtual void BlendInto(const TESRegionData *, unsigned int);
 
     BGSLocalizedString MapName;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool LoadRegionDataMap(TESFile *);
 };   // 0x18

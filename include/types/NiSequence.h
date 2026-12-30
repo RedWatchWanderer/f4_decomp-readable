@@ -12,6 +12,7 @@ class NiStream;
 class NiTextKeyExtraData;
 class NiTransformController;
 
+class NiObject;
 class NiSequence : public NiObject
 {
 public:
@@ -31,4 +32,9 @@ public:
     NiTObjectArray<NiPointer<NiTransformController> > m_kCtrl;   // 0x30
     NiPointer<NiTextKeyExtraData> m_spTextKeys;   // 0x48
     unsigned int m_uiTextKeyReference;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
+    unsigned int AddNameControllerPair(const char *, NiTransformController *);
 };   // 0x58

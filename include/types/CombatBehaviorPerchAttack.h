@@ -12,6 +12,7 @@ class CombatDisableActionController;
 class CombatPath;
 class TESObjectREFR;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorPerchAttack : public CombatBehaviorAction
 {
 public:
@@ -25,4 +26,8 @@ public:
     NiPointer<CombatDisableActionController> spDisableActionController;   // 0x8
     AITimer WaitTimer;   // 0x10
     AITimer CheckTargetTimer;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x20

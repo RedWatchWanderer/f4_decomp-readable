@@ -32,4 +32,9 @@ public:
     static void convertInertiaTensorToPrincipleAxis(hkMatrix3f &, hkRotationf &);
     static void shiftInertiaToCom(const hkVector4f &, const hkSimdFloat32 &, hkMatrix3f &);
     static void shiftInertiaFromCom(const hkVector4f &, const hkSimdFloat32 &, hkMatrix3f &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static hkResult computeConvexHullMassProperties(const hkStridedVertices &, float, hkMassProperties &);
+    static hkResult computeVertexHullVolumeMassProperties(const float *, int, int, float, hkMassProperties &);
 };   // 0x1

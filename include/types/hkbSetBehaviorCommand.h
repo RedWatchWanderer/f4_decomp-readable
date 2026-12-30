@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include "types/hkBool.h"
 
+class hkClass;
 class hkbSetBehaviorCommand : public hkReferencedObject
 {
 public:
@@ -17,4 +18,8 @@ public:
     int m_startStateIndex;   // 0x38
     hkBool m_randomizeSimulation;   // 0x3c
     int m_padding;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x48

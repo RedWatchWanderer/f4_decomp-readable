@@ -7,6 +7,7 @@ class hkBool;
 class hkVector4f;
 class hkVectorNf;
 
+struct hkResult;
 class hkMatrixfNm
 {
 public:
@@ -29,4 +30,12 @@ public:
     __declspec(align(8)) uint8_t m_elements[0x10];   // hkArray<hkVector4f,hkContainerHeapAllocator>, 0x0
     int m_numRows;   // 0x10
     int m_numCols;   // 0x14
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkBool isOk() const;
+    void setAdd(const hkMatrixfNm &, const hkMatrixfNm &);
+    void setSub(const hkMatrixfNm &, const hkMatrixfNm &);
+    hkResult invert();
+    void setFpuMul(const hkMatrixfNm &, const hkMatrixfNm &);
 };   // 0x18

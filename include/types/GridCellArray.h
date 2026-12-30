@@ -42,4 +42,9 @@ public:
     __declspec(align(8)) uint8_t QueuedDetachA[0x18];   // BSTArray<GridCellArray::QueuedDetach,BSTArrayHeapAllocator>, 0x40
     NiPoint3 WorldCenter;   // 0x58
     bool bLandAttached;   // 0x64
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Init(bool);
+    void UpdateManagedNodes(float, void *);
 };   // 0x68

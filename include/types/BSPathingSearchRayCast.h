@@ -15,6 +15,7 @@ class NiPoint3;
 class bhkPickData;
 class bhkWorld;
 
+struct BSFastNavmeshEdgeLocation;
 class BSPathingSearchRayCast
 {
 public:
@@ -39,4 +40,13 @@ public:
     float fMaxDrop;   // 0xb8
     float fMaxStep;   // 0xbc
     float fMaxJump;   // 0xc0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool UnderWaterRayCast(const NiPoint3 &, const NiPoint3 &);
+    void RemoveDebugGeometry();
+    void CreateDebugGeometryRoot();
+    void UpdateAndAttachDebugGeometry();
+    void DrawEdge(const BSFastNavmeshEdgeLocation &);
+    bool CheckUpdateTime() const;
 };   // 0xc8

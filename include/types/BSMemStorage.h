@@ -15,4 +15,9 @@ public:
     unsigned __int64 uiBufferSize;   // 0x20
     unsigned __int64 uiCurrentPos;   // 0x28
     unsigned char *pBuffer;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned char *QBuffer();
+    const unsigned char *QBuffer() const;
 };   // 0x38

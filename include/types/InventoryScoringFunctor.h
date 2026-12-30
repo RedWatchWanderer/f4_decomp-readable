@@ -18,4 +18,8 @@ public:
     BGSObjectInstance BestCandidate;   // 0x10
     unsigned int uiBestCandidateCount;   // 0x20
     float fBestScore;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BGSObjectInstance QBestCandidate() const;
 };   // 0x28

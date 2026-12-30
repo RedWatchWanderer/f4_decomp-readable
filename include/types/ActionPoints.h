@@ -12,4 +12,9 @@ public:
     static float GetWeaponAttackActionPoints(BGSObjectInstanceT<TESObjectWEAP>, bool, bool);
     static float AdjustActionPoints(int, float, bool, bool);
     static bool IsAttackAction(int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static float GetBaseActionPoints(int);
+    static bool IsMeleeAttackAction(int);
 };   // 0x1

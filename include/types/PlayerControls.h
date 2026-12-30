@@ -38,6 +38,7 @@ struct TogglePOVHandler;
 struct ToggleRunHandler;
 class UserEventEnabledEvent;
 
+class BGSLoadGameBuffer;
 class PlayerControls : public BSInputEventReceiver, public BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<MenuModeChangeEvent>, public BSTSingletonSDM<PlayerControls,BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<TESFurnitureEvent>, public BSTEventSink<UserEventEnabledEvent>, public IMovementPlayerControls, public BSTEventSink<QuickContainerStateEvent>
 {
 public:
@@ -94,4 +95,16 @@ public:
     bool bBlockPlayerInput;   // 0x251
     float CameraAutoRotationX;   // 0x254
     float CameraAutoRotationY;   // 0x258
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const NiPoint2 &QMoveInputVec() const;
+    bool QIsRunning() const;
+    void ClearTogglePOV();
+    void ResetRightAttackHeldSeconds();
+    float GetRightAttackHeldSeconds() const;
+    float GetRightAttackLastHeldSeconds() const;
+    void LoadGame(BGSLoadGameBuffer *);
+    void FinishLoadGame(BGSLoadGameBuffer *);
+    void Revert(BGSLoadGameBuffer *);
 };   // 0x260

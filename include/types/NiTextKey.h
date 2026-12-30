@@ -18,4 +18,10 @@ public:
 
     float m_fTime;   // 0x0
     BSFixedString m_kText;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetTime(float);
+    void SaveBinary(NiStream &);
+    void RegisterStreamables(NiStream &);
 };   // 0x10

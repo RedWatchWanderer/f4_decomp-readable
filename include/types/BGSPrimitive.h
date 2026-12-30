@@ -15,6 +15,7 @@ class NiColorA;
 class NiPoint2;
 class NiPoint3;
 
+class BGSPrimitiveEllipsoid;
 class BGSPrimitive
 {
 public:
@@ -34,4 +35,11 @@ public:
     int eType;   // 0x8
     NiPoint3 Radii;   // 0xc
     NiPointer<BSFadeNode> spNode;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static BGSPrimitive *Copy(const BGSPrimitive *);
+    static BGSPrimitiveEllipsoid *CreateEllipsoid(const NiPoint3 &, const NiColorA &);
+    bool Compare(BGSPrimitive *) const;
+    const NiPoint3 &QRadii() const;
 };   // 0x20

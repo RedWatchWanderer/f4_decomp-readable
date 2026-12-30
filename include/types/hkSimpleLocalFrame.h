@@ -12,6 +12,7 @@ class hkLocalFrameGroup;
 class hkTransformf;
 class hkVector4f;
 
+class hkClass;
 class hkSimpleLocalFrame : public hkLocalFrame
 {
 public:
@@ -28,4 +29,8 @@ public:
     const hkLocalFrame *m_parentFrame;   // 0x60
     const hkLocalFrameGroup *m_group;   // 0x68
     hkStringPtr m_name;   // 0x70
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x80

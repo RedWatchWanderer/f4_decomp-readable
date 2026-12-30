@@ -19,4 +19,8 @@ public:
     float fDeceleration;   // 0x24
     float fAngleAcceleration;   // 0x28
     __declspec(align(4)) uint8_t hActor[0x4];   // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >, 0x2c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
 };   // 0x30

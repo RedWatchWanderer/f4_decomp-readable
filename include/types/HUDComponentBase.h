@@ -36,4 +36,8 @@ public:
     bool bFlashElementsRegistered;   // 0xf0
     bool bWidgetDisplayEnabled;   // 0xf1
     bool DisplayWarningColor;   // 0xf2
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void OnRegisterFlashElements();
 };   // 0xf8

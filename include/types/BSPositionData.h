@@ -8,6 +8,7 @@ class BSGeometry;
 class NiRTTI;
 class NiStream;
 
+class NiObject;
 class BSPositionData : public NiExtraData
 {
 public:
@@ -22,4 +23,12 @@ public:
     unsigned int uiSize;   // 0x28
     unsigned int uiSkinningDataSize;   // 0x2c
     unsigned int uiUsers;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
+    const unsigned short *QData() const;
+    unsigned short *QDataForWrite();
+    const void *QSkinningData() const;
+    void *QSkinningDataForWrite();
 };   // 0x38

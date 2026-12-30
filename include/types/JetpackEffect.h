@@ -11,6 +11,10 @@ class ButtonEvent;
 class InputEvent;
 class MenuModeChangeEvent;
 
+class ActiveEffect;
+class Actor;
+class EffectItem;
+class MagicItem;
 class JetpackEffect : public ValueModifierEffect, public BSInputEventSingleUser, public BSTEventSink<MenuModeChangeEvent>
 {
 public:
@@ -25,4 +29,10 @@ public:
     float fJetpackActiveTime;   // 0xd4
     bool bJetpackThrustActive;   // 0xd8
     BSSoundHandle JetpackThrustSound;   // 0xdc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static ActiveEffect *Instantiate(Actor *, MagicItem *, EffectItem *);
+    void RegisterHandlers();
+    void UnregisterHandlers();
 };   // 0xe8

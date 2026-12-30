@@ -43,4 +43,12 @@ public:
     hkMemoryAllocator *m_blockAllocator;   // 0x58
     unsigned __int64 m_totalNumElements;   // 0x60
     unsigned __int64 m_numFreeElements;   // 0x68
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void freeAll();
+    hkBool incrementalFindGarbage(int, int &);
+    void garbageCollect();
+    int freeAllFreeBlocks();
+    static int calcNumBlocks(void *);
 };   // 0x70

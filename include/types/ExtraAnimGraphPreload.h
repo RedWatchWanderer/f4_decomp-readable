@@ -33,4 +33,8 @@ public:
     TESRace *pRace;   // 0x158
     __declspec(align(4)) uint8_t hActor[0x4];   // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >, 0x160
     bool bTaskCompleted;   // 0x164
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ReleaseInitialSubgraphs();
 };   // 0x168

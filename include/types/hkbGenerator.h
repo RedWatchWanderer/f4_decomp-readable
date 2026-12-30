@@ -31,4 +31,8 @@ public:
     hkbGeneratorPartitionInfo m_partitionInfo;   // 0x50
     hkbGeneratorSyncInfo *m_syncInfo;   // 0x78
     signed char m_pad[4];   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void discardSyncInfo();
 };   // 0x88

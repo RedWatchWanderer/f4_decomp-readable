@@ -43,4 +43,13 @@ public:
     BGSPerk *pNextPerk;   // 0x80
     BGSSoundDescriptorForm *pSound;   // 0x88
     BSFixedStringCS SWFFile;   // 0x90
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void Init();
+    static void Kill();
+    unsigned char GetNumRanks() const;
+    char GetLevel() const;
+    void SetNextPerk(BGSPerk *);
+    static int PerkEntryPrioritySortFunction(BGSPerkEntry *, BGSPerkEntry *);
 };   // 0x98

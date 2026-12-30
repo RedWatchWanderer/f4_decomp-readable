@@ -23,4 +23,8 @@ public:
     hkbnpRagdollInterface *CreateRagdollInterface() const;
     const hkaSkeleton *GetSkeleton() const;
     bool GetPoseWorldSpace(hkaPose &) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
 };   // 0x28

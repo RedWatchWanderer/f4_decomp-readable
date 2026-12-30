@@ -19,4 +19,9 @@ public:
     static void ReleaseDoor(TESObjectREFR *);
 
     bool bFirst;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSDoorHavokController *, NiCloningProcess &);
+    static void AttachController(TESObjectREFR *);
 };   // 0x50

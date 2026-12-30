@@ -41,4 +41,10 @@ public:
     __declspec(align(8)) uint8_t spSolution[0x8];   // BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>, 0x40
     ScrapHeap *pScrapHeap;   // 0x48
     bool bPathUpdate;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int UpdatePathMoveToLow();
+    int UpdatePathMoveToHigh(unsigned int);
+    bool BuildStraightPathForVirtualNodes(unsigned int, unsigned int);
 };   // 0x58

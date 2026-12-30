@@ -13,6 +13,7 @@ class NiBound;
 class NiCamera;
 class NiFrustumPlanes;
 
+class NiNode;
 class BSCullingGroup
 {
 public:
@@ -44,4 +45,12 @@ public:
     bool bUseExistingVis;   // 0x168
     bool bCallFadeNodeOnVisible;   // 0x169
     bool bIgnorePrecull;   // 0x16a
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QCallFadeNodeOnVisible() const;
+    const NiCamera *QCamera() const;
+    static void InitSDM();
+    static void KillSDM();
+    void AddP1Node(NiNode *, void *);
 };   // 0x170

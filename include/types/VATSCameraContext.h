@@ -55,4 +55,12 @@ public:
     float fDollyTime;   // 0x84
     bool bDollyToNewPos;   // 0x88
     bool bPlayCameraZoomSounds;   // 0x89
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ClearCamera();
+    void StartPlayback();
+    void EndPlayback();
+    static float ScaleByInversePlayerMult(float, const BGSCameraShot &, bool);
+    BGSCameraShot *GetNextCamera(BGSCameraShot *);
 };   // 0x90

@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "havok_base.h"
 
+class hkClass;
 class hkxIndexBuffer : public hkReferencedObject
 {
 public:
@@ -16,4 +17,8 @@ public:
     __declspec(align(8)) uint8_t m_indices32[0x10];   // hkArray<unsigned int,hkContainerHeapAllocator>, 0x28
     unsigned int m_vertexBaseOffset;   // 0x38
     unsigned int m_length;   // 0x3c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x40

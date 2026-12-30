@@ -12,4 +12,20 @@ public:
     void Copy(PackageSchedule *);
 
     PACK_SCHED_DATA PSData;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetStartMonth(int);
+    int GetStartDayOfWeek();
+    void SetStartDayOfWeek(int);
+    char GetStartDate();
+    void SetStartDate(char);
+    char QStartHour();
+    void SetStartHour(char);
+    char QStartMins();
+    void SetStartMins(char);
+    void SetDuration(int);
+    bool Compare(PackageSchedule *);
+    const char *GetDayOfWeekName();
+    const char *GetMonthName();
 };   // 0xc

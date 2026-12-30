@@ -22,4 +22,9 @@ public:
     void SetFormRace(TESRace *);
 
     TESRace *pFormRace;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const char *GetFormRaceEditorID(TESForm *);
+    const char *GetFormRaceEditorID();
 };   // 0x10

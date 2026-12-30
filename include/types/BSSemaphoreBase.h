@@ -11,4 +11,8 @@ public:
     int Wait(int);
 
     void *hSemaphore;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool Test();
 };   // 0x8

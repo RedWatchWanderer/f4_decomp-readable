@@ -32,4 +32,8 @@ public:
     __declspec(align(8)) uint8_t spParametersArbitrationScheme[0x8];   // BSTSmartPointer<MovementArbitrationScheme<BSTSmartPointer<IMovementParameters,BSTSmartPoin, 0x58
     IMovementControllerRegisterInterface *pRegisterInterface;   // 0x60
     void *pDataTracker;   // IMovementAgentDataTracker<IMovementPlannerAgent,MovementPlannerAgentReturnDataSmallDelta> *, 0x68
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned char QClassArbiterSaveType();
 };   // 0x70

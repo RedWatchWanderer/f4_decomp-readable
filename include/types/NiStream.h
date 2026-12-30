@@ -15,6 +15,7 @@ class NiObject;
 class NiObjectGroup;
 class NiSearchPath;
 
+class NiTexture;
 class NiStream
 {
 public:
@@ -101,4 +102,24 @@ public:
     unsigned int m_uiLastError;   // 0x4e8
     char m_acLastErrorMessage[260];   // 0x4ec
     char m_acFilePath[260];   // 0x5f0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsFlagSet(unsigned int) const;
+    static unsigned int GetVersionFromString(const char *);
+    unsigned int GetFileVersion() const;
+    void SetLastError(unsigned int);
+    unsigned int ReadMultipleLinkIDs();
+    NiObjectGroup *GetGroupFromID(unsigned int) const;
+    void SetTexture(NiTexture *);
+    void GetTexture(const char *, NiPointer<NiTexture> &) const;
+    void SetSearchPath(NiSearchPath *);
+    static void UnregisterLoader(const char *);
+    static void RegisterPostProcessFunction(void *);
+    static NiObject *CreateObjectByRTTI(const char *);
+    void SetFilePath(const char *);
+    bool GetNextSearchPath(char *, unsigned int);
+    void FreeLoadData();
+    void SetSelectiveUpdateFlagsForOldVersions();
+    void SaveObjectGroups();
 };   // 0x6f8

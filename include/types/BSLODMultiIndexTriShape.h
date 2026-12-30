@@ -18,4 +18,9 @@ public:
     unsigned int GetNumPrimitivesAtLodMode(unsigned int, unsigned int) const;
 
     unsigned int uiNumPrimitivesA[3][2];   // 0x1f0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetRenderable(unsigned int, unsigned int, unsigned int, bool);
+    unsigned int GetStartIndex(unsigned int, unsigned int) const;
 };   // 0x210

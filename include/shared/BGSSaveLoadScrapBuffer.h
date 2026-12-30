@@ -17,4 +17,8 @@ public:
     void AllocateBuffer(unsigned int);
     void DeleteBuffer();
     unsigned int QSize() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyBuffer(const char *, unsigned int);
 };

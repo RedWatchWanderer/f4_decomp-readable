@@ -13,4 +13,8 @@ public:
     virtual ~BSLightingShaderMaterialGlowmap();
 
     NiPointer<NiTexture> spGlowTexture;   // 0xc0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiTexture *QGlowTexture() const;
 };   // 0xc8

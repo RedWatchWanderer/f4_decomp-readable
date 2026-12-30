@@ -25,4 +25,11 @@ public:
     bool bDoneLoading;   // 0x80
     bool bAttached;   // 0x81
     bool bAllVisible;   // 0x82
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void OnLoadFinished();
+    void Detach();
+    void UpdateShaderProperties();
+    void UpdateTreeVisibility();
 };   // 0x88

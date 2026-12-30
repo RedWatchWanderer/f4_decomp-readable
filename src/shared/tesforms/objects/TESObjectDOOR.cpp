@@ -1607,7 +1607,7 @@ bool TESObjectDOOR::RandomlyTeleportsTo(TESForm* apSpace)
     bool bResult = false;
     if (apSpace)
     {
-        switch (GetFormType(apSpace))
+        switch (ns_TESObjectDOOR_RandomlyTeleportsTo::GetFormType(apSpace))
         {
         case 0x3F:   // FORM_TYPE_CELL
             if (!static_cast<TESObjectCELL*>(apSpace)->IsInterior())

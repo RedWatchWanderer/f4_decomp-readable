@@ -8,6 +8,10 @@ class BGSSaveFormBuffer;
 class Script;
 class ScriptLocals;
 
+class ActiveEffect;
+class Actor;
+class EffectItem;
+class MagicItem;
 class ScriptEffect : public ActiveEffect
 {
 public:
@@ -17,4 +21,8 @@ public:
 
     Script *pScript;   // 0x98
     ScriptLocals *pEffectLocals;   // 0xa0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static ActiveEffect *Instantiate(Actor *, MagicItem *, EffectItem *);
 };   // 0xa8

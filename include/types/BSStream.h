@@ -33,4 +33,9 @@ public:
 
     void *pObjectRefMap;   // BSTHashMap<char const *,NiObjectNET *,BSStreamObjectRefMap::MPol> *, 0x6f8
     NiPointer<BSNodeReferences> spNodeReferences;   // 0x700
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void RegisterLoadersINI(const char *);
+    void LoadShaderTextures(char *);
 };   // 0x708

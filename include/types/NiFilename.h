@@ -14,4 +14,8 @@ public:
     char m_acExt[256];   // 0x103
     char m_acFname[256];   // 0x203
     char m_acSubDir[256];   // 0x303
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Splitpath(const char *);
 };   // 0x403

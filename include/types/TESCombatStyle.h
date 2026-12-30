@@ -13,6 +13,14 @@
 
 class TESFile;
 
+struct CombatStyleCloseRangeData;
+struct CombatStyleCoverData;
+struct CombatStyleFlightData;
+struct CombatStyleGeneralData;
+struct CombatStyleLongRangeData;
+struct CombatStyleMeleeData;
+struct CombatStyleRangedData;
+class IDebugText;
 class TESCombatStyle : public TESForm
 {
 public:
@@ -28,4 +36,58 @@ public:
     CombatStyleCoverData CoverData;   // 0xbc
     CombatStyleFlightData FlightData;   // 0xc0
     unsigned int uiFlags;   // 0xe0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const CombatStyleGeneralData *QGeneralData();
+    const CombatStyleMeleeData *QMeleeData();
+    const CombatStyleRangedData *QRangedData();
+    const CombatStyleCloseRangeData *QCloseRangeData();
+    const CombatStyleLongRangeData *QLongRangeData();
+    const CombatStyleCoverData *QCoverData();
+    const CombatStyleFlightData *QFlightData();
+    float QOffensiveMult() const;
+    float QDefensiveMult() const;
+    float QGroupOffensiveMult() const;
+    float QAvoidThreatChance() const;
+    float QDodgeThreatChance() const;
+    float QEvadeThreatChance() const;
+    float QMeleeScoreMult() const;
+    float QRangedScoreMult() const;
+    float QMagicScoreMult() const;
+    float QShoutScoreMult() const;
+    float QUnarmedScoreMult() const;
+    float QStaffScoreMult() const;
+    float QAttackIncapacitatedMult() const;
+    float QAttackWhenIncapacitatedMult() const;
+    float QPowerAttackIncapacitatedMult() const;
+    float QPowerAttackBlockingMult() const;
+    float QBashMult() const;
+    float QBashRecoiledMult() const;
+    float QBashAttackMult() const;
+    float QBashPowerAttackMult() const;
+    float QBlockWhenIncapacitatedMult() const;
+    float QSpecialAttackMult() const;
+    float QAccuracyMult() const;
+    float QCircleMult() const;
+    float QFallbackMult() const;
+    float QFlankDistanceMult() const;
+    float QFlankVarianceMult() const;
+    float QStalkTimeMult() const;
+    float QStrafeMult() const;
+    float QAdjustRangeMult() const;
+    float QCrouchMult() const;
+    float QWaitMult() const;
+    float QRangeMult() const;
+    float QCoverSearchDistanceMult() const;
+    float QHoverChance() const;
+    float QDiveBombChance() const;
+    float QGroundAttackChance() const;
+    float QHoverTimeMult() const;
+    float QGroundAttackTimeMult() const;
+    float QPerchAttackChance() const;
+    float QPerchAttackTimeMult() const;
+    float QFlyingAttackChance() const;
+    unsigned int QFlags() const;
+    void DisplayDebugText(IDebugText *);
 };   // 0xe8

@@ -9,6 +9,7 @@
 class hkReferencedObject;
 class hkbContext;
 
+class hkClass;
 class hkbComputeDirectionModifier : public hkbModifier
 {
 public:
@@ -27,4 +28,8 @@ public:
     hkBool m_normalizePoint;   // 0x8f
     hkBool m_computeOnlyOnce;   // 0x90
     hkBool m_computedOutput;   // 0x91
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0xa0

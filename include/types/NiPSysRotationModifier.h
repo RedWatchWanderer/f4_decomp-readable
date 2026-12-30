@@ -29,4 +29,13 @@ public:
     NiPoint3 m_kInitialAxis;   // 0x40
     bool m_bRandomInitialAxis;   // 0x4c
     bool m_bRandomRotSpeedSign;   // 0x4d
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysRotationModifier *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    void SetInitialRotSpeed(float);
+    void SetInitialRotSpeedVar(float);
+    void SetInitialRotAngle(float);
+    void SetInitialRotAngleVar(float);
 };   // 0x50

@@ -22,4 +22,8 @@ public:
     static void GetPosForCoord(const NiPoint3 &, bool, int &, int &);
 
     unsigned int pSeenBits[8];   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int *GetBits();
 };   // 0x28

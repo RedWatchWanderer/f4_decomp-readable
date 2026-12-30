@@ -39,4 +39,8 @@ public:
 
     NiPoint3 Center;   // 0x18
     float Radius;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSMultiBoundSphere *, NiCloningProcess &);
 };   // 0x28

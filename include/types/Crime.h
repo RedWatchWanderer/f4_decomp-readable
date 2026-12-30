@@ -11,6 +11,7 @@ class TESBoundObject;
 class TESFaction;
 class TESForm;
 
+class AITimeStamp;
 class Crime
 {
 public:
@@ -44,4 +45,13 @@ public:
     bool bProcessed;   // 0x74
     unsigned int iCrimeDay;   // 0x78
     BSReadWriteLock Lock;   // 0x7c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetReportedflag() const;
+    void SetCrimeGoldAdded(unsigned int);
+    void SetCrimeFaction(TESFaction *);
+    void SetGuardResponding(bool);
+    AITimeStamp GetCrimeStamp();
+    bool IsCrimeViolent();
 };   // 0x88

@@ -35,4 +35,11 @@ public:
     int iCurrentMessageGroup;   // 0x3c
     BSSpinLock HelpMessageArrayLock;   // 0x40
     bool QueueRefreshDescriptions;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void DeactivateHelpMessage(const BGSMessage *);
+    void ClearHelpMessages();
+    void LoadGame(BGSLoadGameBuffer *);
+    void Revert(BGSLoadGameBuffer *);
 };   // 0x50

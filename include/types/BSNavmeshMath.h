@@ -63,4 +63,12 @@ public:
     static float SqrLengthFromVerticalSegment(const NiPoint3 &, const NiPoint3 &, float);
     static bool DoNavmeshTrianglesIntersect(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const float, const float);
     static float CalculateTriangleNormalAndArea(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, NiPoint3 &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool LineSegment2DIntersection(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &);
+    static bool LineSegment2DIntersection(const NiPoint2 &, const NiPoint2 &, const NiPoint2 &, const NiPoint2 &);
+    static float ComputeTriangleXYArea(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &);
+    static bool AngleWithinRange(float, float, float, bool);
+    static bool DoTrianglesOverlap2D(const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &);
 };   // 0x1

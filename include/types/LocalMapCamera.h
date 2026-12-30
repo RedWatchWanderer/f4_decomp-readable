@@ -24,4 +24,9 @@ public:
     __declspec(align(8)) uint8_t spDefaultState[0x8];   // BSTSmartPointer<LocalMapCamera::DefaultState,BSTSmartPointerIntrusiveRefCount>, 0x50
     NiPointer<NiCamera> spCamera;   // 0x58
     float fZRotation;   // 0x60
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void FocusOnPosition(const NiPoint3);
+    void SetZoom(float);
 };   // 0x68

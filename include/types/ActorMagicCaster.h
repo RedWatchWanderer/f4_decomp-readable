@@ -22,6 +22,9 @@ class NiNode;
 class NiPoint3;
 class WeaponEnchantmentController;
 
+class BGSLoadGameBuffer;
+class BGSSaveGameBuffer;
+class ShadowSceneNode;
 class ActorMagicCaster : public MagicCaster, public SimpleAnimationGraphManagerHolder, public BSTEventSink<BSAnimationGraphEvent>
 {
 public:
@@ -64,4 +67,19 @@ public:
     float fCostCharged;   // 0xf0
     int eCastingSource;   // 0xf4
     unsigned int uiFlags;   // 0xf8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void FailCast(int);
+    void AttachCastingArt();
+    void AttachCastingArt(BGSArtObject *);
+    static void SaveReticuleController(BGSSaveGameBuffer *);
+    static void LoadReticuleController(BGSLoadGameBuffer *);
+    void ReAddLight(ShadowSceneNode &);
+    bool IsFlagSet(unsigned int) const;
+    void SetFlag(int, bool);
+    void InterruptCastingAnimation();
+    bool StartCastingAnimations();
+    void AttachLight();
+    void DetachLight();
 };   // 0x100

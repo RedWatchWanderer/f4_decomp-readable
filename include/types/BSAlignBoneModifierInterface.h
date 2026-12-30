@@ -14,4 +14,9 @@ class BSAlignBoneModifierInterface : public BSIAlignBoneModifierSingleton, publi
 public:
     virtual ~BSAlignBoneModifierInterface();
     virtual void GetTargetInfoImpl(const hkbContext &, int, const char *, hkBool, const hkQsTransformf &, hkQsTransformf &, const hkQsTransformf &, hkBool &, hkQsTransformf &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitSDM();
+    static void KillSDM();
 };   // 0x10

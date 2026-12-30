@@ -9,6 +9,7 @@
 class hkSimdFloat32;
 class hkVector4f;
 
+class hkClass;
 class hclConvexHeightFieldShape : public hclShape
 {
 public:
@@ -26,4 +27,8 @@ public:
     int m_faces[6];   // 0x40
     hkTransformf m_localToMapTransform;   // 0x60
     hkVector4f m_localToMapScale;   // 0xa0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0xb0

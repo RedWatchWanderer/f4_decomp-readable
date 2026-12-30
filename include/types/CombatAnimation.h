@@ -35,4 +35,8 @@ public:
     TESActionData ActionData;   // 0x0
     __declspec(align(8)) uint8_t ClipData[0x20];   // BSScrapArray<AnimationSystemUtils::UtilsClipData>, 0x60
     int eState;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetEvent(const BSFixedString &);
 };   // 0x88

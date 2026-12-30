@@ -31,4 +31,8 @@ public:
     __declspec(align(8)) uint8_t ValueDataA[0x18];   // BSTArray<BGSQuestInstanceText::GlobalValueData,BSTArrayHeapAllocator>, 0x20
     unsigned short usJournalStage;   // 0x38
     unsigned char ucJournalStageItem;   // 0x3a
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void GetJournalText(const TESQuest *, BSStringT<char,-1,DynamicMemoryManagementPol> &) const;
 };   // 0x40

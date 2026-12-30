@@ -12,4 +12,8 @@ public:
     void Update();
 
     __declspec(align(8)) uint8_t ValueMap[0x30];   // BSTHashMap<unsigned int,IPipboyThrottledValue *,BSTDefaultScatterTable>, 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Unregister(IPipboyThrottledValue *, unsigned int);
 };   // 0x30

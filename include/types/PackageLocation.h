@@ -64,4 +64,15 @@ public:
         int eInterruptLoc;   // 0x18
         unsigned char uiPackDataUID;   // 0x18
     };
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned char GetPackageTargetUID() const;
+    unsigned int QRefCollectionIndex() const;
+    void SetRefAlias(unsigned int);
+    void SetRefCollectionAlias(unsigned int, unsigned int);
+    void SetLocAlias(unsigned int);
+    void SetInterruptLoc(int);
+    void SetPackageTargetUID(unsigned char);
+    bool IsRadiusNonZero() const;
 };   // 0x20

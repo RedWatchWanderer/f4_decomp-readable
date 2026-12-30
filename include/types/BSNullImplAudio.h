@@ -6,6 +6,7 @@
 
 class BSGameSound;
 
+class BSFixedString;
 class BSNullImplAudio : public BSAudio
 {
 public:
@@ -13,4 +14,8 @@ public:
     virtual bool Init();
     virtual void Shutdown();
     virtual void ReleaseGameSound(BSGameSound *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &GetNullImplSystemName();
 };   // 0x18

@@ -6,6 +6,7 @@
 class ContainerItemExtra;
 class TESBoundObject;
 
+class TESForm;
 class ContainerObject
 {
 public:
@@ -14,4 +15,9 @@ public:
     int i_count;   // 0x0
     TESBoundObject *pObj;   // 0x8
     ContainerItemExtra *pItemExtra;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void InitItem(TESForm *);
+    bool Compare(ContainerObject *);
 };   // 0x18

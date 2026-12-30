@@ -6,6 +6,7 @@
 
 struct hkMeshBoneIndexMapping;
 
+class hkClass;
 class hkSkinnedMeshShape : public hkReferencedObject
 {
 public:
@@ -24,4 +25,8 @@ public:
     virtual void sortParts();
     virtual void addBoneSet();
     void computeBoneSectionMapping(int, hkMeshBoneIndexMapping &) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x10

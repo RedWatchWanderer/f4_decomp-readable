@@ -52,4 +52,15 @@ public:
     bool m_bResetSystem;   // 0x19c
     bool m_bDynamicBounds;   // 0x19d
     bool m_bWorldSpace;   // 0x19e
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetWorldSpace() const;
+    void SetDynamicBounds(bool);
+    void SetLODEmitScale(float);
+    void SetLODSizeScale(float);
+    float QLODEmitScale() const;
+    float QLODLastEmitScale() const;
+    float QLODSizeScale() const;
+    float QEmitScale() const;
 };   // 0x1a0

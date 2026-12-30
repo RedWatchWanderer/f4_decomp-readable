@@ -36,6 +36,8 @@ class TESRegion;
 class TESWeather;
 struct WindUpdateData;
 
+class BGSArtObject;
+class BSFixedString;
 class Sky
 {
 public:
@@ -167,4 +169,35 @@ public:
     BSTArray<NiPointer<NiTexture>,BSTArrayHeapAllocator> StoredCloudTexturesA;   // 0x438
     BSTArray<NiPointer<NiTexture>,BSTArrayHeapAllocator> StoredWorldMapCloudTexturesA;   // 0x450
     __declspec(align(8)) uint8_t SkyStaticRefDataA[0x18];   // BSTArray<Sky::SkyStaticRefData,BSTArrayHeapAllocator>, 0x468
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void DeleteInstance();
+    void SetWetnessEnvMap(const BSFixedString &) const;
+    Stars *GetStars() const;
+    Sun *GetSun() const;
+    Clouds *GetClouds() const;
+    const NiColor &GetSkyStaticColor() const;
+    float GetWindSpeed() const;
+    float GetWindAngle() const;
+    bool GetHideSky() const;
+    void SkipWeatherTransition();
+    void InvalidateCachedValues();
+    void SetWeatherExternal(TESWeather *, bool, bool);
+    void ForceWeather(TESWeather *, bool);
+    void ReleaseWeatherOverride();
+    TESWeather *DetermineDefaultWeather(bool);
+    void UpdateFogFromTemplate();
+    TESWeather *FindWeatherOfType(unsigned int) const;
+    void GetDirectionalAmbientColorsFromTemplate(BGSLightingTemplate *, BGSLightingTemplate *, float, void *, NiColor &, float &);
+    static TESRegion *GetRegionForWeather();
+    void UnloadAllTextures();
+    void StopPlayingAllWeatherSounds();
+    void FinishLoadGame(BGSLoadGameBuffer *);
+    void Revert(BGSLoadGameBuffer *);
+    static void RemoveReferenceEffect(ReferenceEffect *);
+    static BGSArtObject *GetCurrentEffectArt();
+    static bool ReferenceEffectRotatesWithCamera();
+    void PreloadWorldMapSkyTextures();
+    float GetCurrentWeatherTimeElapsed() const;
 };   // 0x480

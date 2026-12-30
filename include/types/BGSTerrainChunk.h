@@ -10,6 +10,8 @@ class BSGeometry;
 class BSMultiBoundNode;
 class NiTexture;
 
+class BSCullingProcess;
+class NiCamera;
 class BGSTerrainChunk
 {
 public:
@@ -33,4 +35,11 @@ public:
     bool bAttached;   // 0x21
     bool bWaterAttached;   // 0x22
     bool bPrepared;   // 0x23
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void OnLoadFinished();
+    NiTexture *GetTexture(const int);
+    static void UpdateMultiBoundVisibility(const NiCamera *, BSCullingProcess &);
+    static void AllocateStaticData();
 };   // 0x28

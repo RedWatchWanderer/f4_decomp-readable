@@ -5,6 +5,7 @@
 
 class BSPathingStreamWrite;
 
+class BSPathingStreamRead;
 struct BSNavmeshTriangle
 {
 public:
@@ -34,4 +35,9 @@ public:
     float fHeight;   // 0xc
     unsigned int TriangleFlags;   // 0x10
     unsigned char ucTraversalFlags;   // 0x14
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Read(BSPathingStreamRead &);
+    unsigned int GetTriangleFlags() const;
 };   // 0x18

@@ -8,6 +8,7 @@
 
 struct hkpConstraintAtom;
 
+struct hkpConstraintInfo;
 struct hkpBallSocketConstraintAtom : public hkpConstraintAtom
 {
 public:
@@ -20,4 +21,8 @@ public:
     hkBool m_enableLinearImpulseLimit;   // 0x5
     float m_breachImpulse;   // 0x8
     float m_inertiaStabilizationFactor;   // 0xc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void addToConstraintInfo(hkpConstraintInfo &) const;
 };   // 0x10

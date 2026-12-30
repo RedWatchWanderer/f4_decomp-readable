@@ -6,6 +6,7 @@ class BGSSaveFormBuffer;
 class IPackageData;
 class TESFile;
 class TESForm;
+class BGSLoadFormBuffer;
 class BGSPackageDataList
 {
 public:
@@ -26,4 +27,11 @@ public:
     void SaveGame(BGSSaveFormBuffer *, const BGSPackageDataList *);
     void SaveGameAllData(BGSSaveFormBuffer *);
     unsigned char GetNextUID();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Remove(const IPackageData *);
+    bool SetByUID(unsigned char, IPackageData *);
+    bool MoveTowardEnd(const IPackageData *);
+    void LoadGame(BGSLoadFormBuffer *);
 };

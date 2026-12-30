@@ -36,4 +36,13 @@ public:
     unsigned char *pSendMessageHeader;   // 0x40
     BSByteBuffer ReceiveBuffer;   // 0x48
     __declspec(align(8)) uint8_t ReceiveCoreFunc[0x20];   // std::function<void __cdecl(unsigned char *,unsigned __int64,unsigned __int64 &)>, 0x78
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void End();
+    void QueueMessageNoCopy(const unsigned char *, unsigned __int64, unsigned char);
+    void SyncSendMessage(const unsigned char *, unsigned __int64, unsigned char);
+    void PrepareHeader(unsigned char, unsigned __int64, unsigned char *);
+    void ParseHeader(const unsigned char *, unsigned __int64 &, unsigned char &) const;
+    void QueueReceivedMessage(const unsigned char *, const unsigned char *);
 };   // 0x98

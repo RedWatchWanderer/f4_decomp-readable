@@ -7,6 +7,7 @@
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
 class NiTriBasedGeom : public NiGeometry
 {
 public:
@@ -14,4 +15,8 @@ public:
     virtual const NiRTTI *GetRTTI() const;
     virtual void LoadBinary(NiStream &);
     virtual void SaveBinary(NiStream &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiTriBasedGeom *, NiCloningProcess &);
 };   // 0x150

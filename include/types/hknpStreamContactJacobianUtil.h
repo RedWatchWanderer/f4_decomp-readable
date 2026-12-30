@@ -11,6 +11,7 @@ class hknpMotion;
 struct hknpSolverInfo;
 struct hknpStreamContactJacobian;
 
+class hknpWorld;
 struct hknpStreamContactJacobianUtil
 {
 public:
@@ -27,4 +28,15 @@ public:
     static void calcDistances(const hknpStreamContactJacobian *, const hknpSolverInfo &, float *);
     static void setDistances(const hknpSolverInfo &, const float *, hknpStreamContactJacobian *);
     static int getTotalSize(const hknpStreamContactJacobian *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static float *getPointEffMass(hknpStreamContactJacobian *, int);
+    static int getPointEffMassStride();
+    static float *getPointRhs(hknpStreamContactJacobian *, int);
+    static void scaleFriction(hknpStreamContactJacobian *, float, float);
+    static void disableContact(hknpStreamContactJacobian *);
+    static void scalePenetrations(hknpStreamContactJacobian *, float);
+    static unsigned char getCellIndexA(const hknpWorld *, const hknpStreamContactJacobian *);
+    static unsigned char getCellIndexB(const hknpWorld *, const hknpStreamContactJacobian *);
 };   // 0x1

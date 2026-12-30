@@ -10,4 +10,8 @@ public:
     unsigned int QLength() const;
 
     void *pData;   // BSStringPool::Entry *, 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedStringWCS &QEmptyString();
 };   // 0x8

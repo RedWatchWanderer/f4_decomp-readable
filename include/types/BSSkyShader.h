@@ -17,4 +17,9 @@ public:
     static void ResetCloudTexcoordOffsets();
 
     unsigned int uiCurrentTechnique;   // 0x118
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetTechniqueID(unsigned int);
+    static unsigned int GetTechniqueCount();
 };   // 0x120

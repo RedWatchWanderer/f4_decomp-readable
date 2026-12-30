@@ -12,6 +12,7 @@ class NiPoint3;
 class NiSegment;
 class NiTransform;
 
+class NiStream;
 class NiCapsuleBV : public NiBoundingVolume
 {
 public:
@@ -35,4 +36,9 @@ public:
     NiPoint3 m_kAxis;   // 0x14
     float m_fExtent;   // 0x20
     NiCapsule m_kCapsule;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiBoundingVolume *CreateFromStream(NiStream &);
+    static bool CapsuleSphereTestIntersect(float, const NiBoundingVolume &, const NiPoint3 &, const NiBoundingVolume &, const NiPoint3 &);
 };   // 0x40

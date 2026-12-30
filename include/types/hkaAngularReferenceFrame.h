@@ -7,6 +7,7 @@
 class hkVector4f;
 class hkaDefaultAnimatedReferenceFrame;
 
+class hkClass;
 class hkaAngularReferenceFrame : public hkaParameterizedReferenceFrame
 {
 public:
@@ -17,4 +18,8 @@ public:
 
     float m_topAngle;   // 0x60
     float m_radius;   // 0x64
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x70

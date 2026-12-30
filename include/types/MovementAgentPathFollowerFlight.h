@@ -47,4 +47,8 @@ public:
     IMovementControllerRegisterInterface *pRegisterInterface;   // 0xb0
     BSReadWriteLock Lock;   // 0xb8
     BSPathingFaceTarget CurrentFaceTarget;   // 0xc0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned char QClassAgentSaveType();
 };   // 0xe0

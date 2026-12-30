@@ -22,4 +22,9 @@ public:
     BSTArray<char,BSTArrayHeapAllocator> SeenTriangleList;   // 0x10
     BSNavmeshInfo *pNavMeshInfo;   // 0x28
     unsigned int iNavMeshGridCellIndex;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyTo(BSPathingLOSGridCell &) const;
+    bool IsLocationSeen(const BSPathingLocation &) const;
 };   // 0x38

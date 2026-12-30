@@ -15,4 +15,8 @@ public:
     virtual const BSFixedString &GetName() const;
     virtual void ResetState();
     virtual void DoApplyParams(const BSIAudioEffectParameters &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ApplyParams(const BSIAudioEffectParameters &);
 };   // 0x30

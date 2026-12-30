@@ -13,4 +13,8 @@ public:
     static const BSFixedString &QClassAgentType();
 
     __declspec(align(4)) uint8_t MyHandle[0x4];   // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >, 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned char QClassAgentSaveType();
 };   // 0x28

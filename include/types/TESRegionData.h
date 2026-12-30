@@ -22,4 +22,10 @@ public:
     bool bOverride;   // 0x8
     bool bIgnore;   // 0x9
     unsigned char cPriority;   // 0xa
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetOverride() const;
+    void SetOverride(const bool);
+    unsigned char GetPriority() const;
 };   // 0x10

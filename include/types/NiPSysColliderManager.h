@@ -22,4 +22,9 @@ public:
     virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
 
     NiPointer<NiPSysCollider> m_spColliders;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysColliderManager *, NiCloningProcess &);
+    static NiObject *CreateObject();
 };   // 0x38

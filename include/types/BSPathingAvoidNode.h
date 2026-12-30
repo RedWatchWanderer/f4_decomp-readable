@@ -7,6 +7,7 @@
 class BSPathingStreamRead;
 class NiPoint3;
 
+class BSPathingStreamWrite;
 class BSPathingAvoidNode
 {
 public:
@@ -18,4 +19,10 @@ public:
     float fRadius;   // 0x18
     float fCost;   // 0x1c
     int eType;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const NiPoint3 &GetPoint1() const;
+    float GetRadius() const;
+    void Write(BSPathingStreamWrite &) const;
 };   // 0x24

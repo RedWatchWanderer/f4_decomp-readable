@@ -27,4 +27,8 @@ public:
     NiPoint3 ConstraintOffsetB;   // 0x3c
     unsigned int uiOriginalCollisionGroupB;   // 0x48
     float fDynamicMassScaleB;   // 0x4c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ConfigureConstraint(TESObjectREFR *, bool);
 };   // 0x50

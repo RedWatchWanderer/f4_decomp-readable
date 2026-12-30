@@ -144,6 +144,28 @@ public:
     void SetBit(bool, unsigned __int64);
     bool GetBit(unsigned __int64) const;
     bool HasTransformController() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void UpdateObjectControllers(NiUpdateData &);
+    float GetWorldBoundRadius();
+    bool GetSelectiveUpdateTransformsOverride() const;
+    bool QAlwaysDraw() const;
+    bool GetTransIsIdentity() const;
+    bool GetNoDecals() const;
+    bool QIsMeshLOD() const;
+    bool QPreProcessedNode() const;
+    bool QInInstanceGroup() const;
+    void SetAccumulated(bool);
+    void SetHasPropController(bool);
+    bool QNoAnimSyncX() const;
+    bool QNoAnimSyncY() const;
+    bool QNoAnimSyncZ() const;
+    bool QNoAnimSyncS() const;
+    void SetNoOcclusion(bool);
+    void SetWorldScale(float);
+    int IsVisualObjectI() const;
+    const NiTransform &GetLocalTransform() const;
 };
 
 // Layout verification (14 PC_PDB_2019 sizeof/offsetof static_asserts; offsetof comes from f4_common.h)

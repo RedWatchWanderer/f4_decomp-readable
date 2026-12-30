@@ -21,4 +21,8 @@ public:
     hknpBridgeConstraintAtom m_atom;   // 0x20
     hkBool m_wantsRuntime;   // 0x38
     float m_strength;   // 0x3c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setStrength(float);
 };   // 0x40

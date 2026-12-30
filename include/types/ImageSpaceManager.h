@@ -20,6 +20,8 @@ class NiBound;
 class NiPoint2;
 class NiTexture;
 
+struct ImageSpaceModData;
+class NiPoint3;
 class ImageSpaceManager
 {
 public:
@@ -71,4 +73,31 @@ public:
     bool bIsReady;   // 0x1b4
     bool bSaveTarget;   // 0x1b5
     bool UseBokehDepthOfField;   // 0x1b6
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Shutdown();
+    void AddEffect(int, ImageSpaceEffect *);
+    bool IsEffectActive(int) const;
+    void SetupEffects();
+    void ReloadShaders();
+    void RenderEndOfFrameEffects(int, int);
+    void SetUnderwaterBaseData(const ImageSpaceBaseData *);
+    void PushEOFData();
+    void RestoreEOFData();
+    void ApplyModifier(const ImageSpaceBaseData &, const ImageSpaceBaseData &, const ImageSpaceModData &, float);
+    void ApplyModData(const ImageSpaceModData &);
+    void ApplyModDataLimited(const ImageSpaceModData &);
+    void FinishApplyModifiers();
+    const ImageSpaceLUTData *GetLUTData() const;
+    void SetOverrideLUTData(const ImageSpaceLUTData *);
+    static void GetDepthOfFieldParamsFromPoint(const NiPoint3 &, NiPoint2 &);
+    static void GetDepthOfFieldParamsFromWorldBound(const NiBound &, NiPoint2 &);
+    const ImageSpaceBaseData &QInitBaseData();
+    BSTriShape *QScreenTriShape() const;
+    BSTriShape *QPartialScreenTriShape() const;
+    void InitEffects();
+    void ShutdownGeometry();
+    void PrepareEndOfFrameEffects();
+    void PrepareEffectRange(int, int);
 };   // 0x1b8

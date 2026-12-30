@@ -41,4 +41,8 @@ public:
     float fTerrainTexOffsetX;   // 0x180
     float fTerrainTexOffsetY;   // 0x184
     float fTerrainTexFade;   // 0x188
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitINISettings();
 };   // 0x190

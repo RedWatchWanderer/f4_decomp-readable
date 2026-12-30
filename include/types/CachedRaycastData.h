@@ -24,4 +24,8 @@ public:
     bool bGraphSynced;   // 0x1e
     bool bGraphCastResults;   // 0x1f
     bool bGraphFootIKEnable;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QFree() const;
 };   // 0x28

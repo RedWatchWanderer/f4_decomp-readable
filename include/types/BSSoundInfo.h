@@ -15,4 +15,11 @@ public:
     unsigned int uiPlaybackPositionMS;   // 0x20
     bool bIsPlaying;   // 0x24
     bool bIsPaused;   // 0x25
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float GetVolume() const;
+    unsigned int GetType() const;
+    bool IsPlaying() const;
+    bool IsPaused() const;
 };   // 0x28

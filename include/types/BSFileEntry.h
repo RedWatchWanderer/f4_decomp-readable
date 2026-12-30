@@ -12,4 +12,8 @@ public:
 
     unsigned int iSize;   // 0x8
     unsigned int iOffset;   // 0xc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetOffset(unsigned int);
 };   // 0x10

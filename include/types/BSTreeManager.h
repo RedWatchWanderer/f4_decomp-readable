@@ -15,6 +15,8 @@ class BSTreeNode;
 class NiAVObject;
 class TESObjectTREE;
 
+struct BaseTreeData;
+class NiPoint2;
 class BSTreeManager : public BSTSingletonSDM<BSTreeManager,BSTSingletonSDMOpStaticBuffer>
 {
 public:
@@ -42,4 +44,13 @@ public:
     float fWindStrength;   // 0x78
     float fLastUpdateTime;   // 0x7c
     float fLodDistSqr;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetCullingCamera(void *);
+    bool QTreesEnabled();
+    void SetTreesEnabled(bool);
+    void UpdateBranchAnimations(BSTreeNode *, TESObjectTREE *, BaseTreeData *) const;
+    void SetWindDirection(const NiPoint2 &);
+    void SetWindMagnitude(float);
 };   // 0x88

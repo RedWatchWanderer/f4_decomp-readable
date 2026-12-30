@@ -19,4 +19,9 @@ public:
 
     NiPointer<NiAVObject> spWeapon;   // 0x30
     float fBloodAmount;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetBlood(float, bool);
+    void AddBlood(float);
 };   // 0x40

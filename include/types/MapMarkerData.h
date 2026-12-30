@@ -24,4 +24,12 @@ public:
     unsigned char cFlags;   // 0x10
     unsigned char cOriginalFlags;   // 0x11
     unsigned short sType;   // 0x12
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Copy(MapMarkerData *);
+    bool Compare(MapMarkerData *);
+    bool GetUseLocName() const;
+    void SetMarkerType(int);
+    void SetFlags(unsigned char);
 };   // 0x18

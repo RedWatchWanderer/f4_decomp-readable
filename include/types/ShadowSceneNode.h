@@ -124,4 +124,25 @@ public:
     bool bAllowLightRemoveQueues;   // 0x318
     NiPointer<NiTexture> spWetnessEnvMap;   // 0x320
     float fWindMagnitude;   // 0x328
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void RemoveDecal(void *);
+    bool RemoveLightsFromObject(BSFadeNode *);
+    void UpdateQueuedDynamicLight(BSLight *);
+    void SetLocalSunLight(NiDirectionalLight *);
+    BSLight *GetQueuedLight(NiLight *);
+    BSShadowLight *GetShadowLight(unsigned int) const;
+    void SetWetnessEnvMap(const NiPointer<NiTexture> &);
+    void SetShadowAccumFlag(BSShadowLight *, unsigned int, unsigned int);
+    BSShadowLight *GetShadowLightForAccumIndex(unsigned int);
+    bool QAlwaysUpdateLights();
+    void ClearVisibilityData();
+    bool QWireframe() const;
+    void SetWireframe(bool);
+    bool QOpaqueWireframe() const;
+    void ToggleWireframe();
+    const NiPoint3 &QAverageLightPos() const;
+    const NiPoint3 &QEyePosition();
+    void SetWetnessLevel(float);
 };   // 0x330

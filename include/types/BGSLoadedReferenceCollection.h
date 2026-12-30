@@ -33,4 +33,11 @@ public:
     LoadedReferenceMap HeadtrackTargetsMap;   // 0x230
     LoadedReferenceMap PoweredItemsMap;   // 0x268
     LoadedReferenceMap DestructibleObjectsMap;   // 0x2a0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void Destroy();
+    LoadedReferenceMap *GetFurnitureMap();
+    void EnumIdleMarkersCloseToPoint(const NiPoint3 &, float, void *, __int64) const;
+    void EnumFurnitureCloseToPoint(const NiPoint3 &, float, void *, __int64) const;
 };   // 0x2d8

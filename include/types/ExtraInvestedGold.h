@@ -15,4 +15,8 @@ public:
     void LoadGame(BGSLoadFormBuffer *);
 
     unsigned int Amount;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int QAmount() const;
 };   // 0x20

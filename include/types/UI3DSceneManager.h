@@ -1,6 +1,7 @@
 // UI3DSceneManager: class
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
+#include "types/ImageSpaceModifierInstance.h"
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -22,6 +23,7 @@ class NiNode;
 class NiPoint3;
 class ShadowSceneNode;
 
+class NiPoint2;
 class UI3DSceneManager : public BSTSingletonSDM<UI3DSceneManager,BSTSingletonSDMOpStaticBuffer>
 {
 public:
@@ -50,4 +52,15 @@ public:
     NiPoint3 kLastCameraTranslate;   // 0xc0
     NiMatrix3 kLastCameraRotate;   // 0xd0
     NiFrustum kLastCameraFrustum;   // 0x100
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void DetachChild(NiAVObject *, int);
+    void DetachChild(NiAVObject *);
+    void RestoreCamera();
+    void SetCameraPosition(const NiPoint3 &);
+    void GetRayFromScreenPoint(NiPoint3 &, NiPoint3 &, NiPoint2 &);
+    void GetScreenPointFromWorldPoint(NiPoint3 &, NiPoint3 &);
+    void AddImageSpaceMod(NiPointer<ImageSpaceModifierInstance> &);
+    void RefreshSchemeLights(int);
 };   // 0x120

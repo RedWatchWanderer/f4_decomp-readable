@@ -16,4 +16,19 @@ public:
     static float CalcDualCastCost(ActorValueOwner *, float);
     static int GetActorSoulLevel(unsigned int, bool);
     static unsigned int CalcMaxPlayerRunes();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static float AdjustMagicSpellCost(ActorValueOwner *, float, int);
+    static float GetEnchantmentCharge(float);
+    static float CheckExplosionStrength(int, int, float, int, int);
+    static float CalcMagickaReturn(int, int, float);
+    static float GetWortcraftChance(int, int, int);
+    static float GetWortcraftEffectStrength(float);
+    static int CalcWortcraftDuration(float);
+    static float CalcConstantEffectEnchantmentDrain(float);
+    static float CalcConstantEffectMagnitude(float, float, int);
+    static float CalcDiseaseTransferChance(int);
+    static float CalcDualCastingTime(ActorValueOwner *, float);
+    static float CalcDualCastingEffectivenessMult(ActorValueOwner *, float);
 };   // 0x1

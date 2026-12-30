@@ -21,4 +21,17 @@ public:
     static void unpackSignedQuaternion128(const unsigned char *, hkQuaternionf *);
     static float getApproximateAccuracySignedQuaternion24();
     static float getApproximateAccuracySignedQuaternion40();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void packSignedQuaternion128(const hkQuaternionf *, unsigned char *);
+    static void handleEndianSignedQuaternion24(unsigned char *);
+    static void handleEndianSignedQuaternion16(unsigned char *);
+    static void handleEndianSignedQuaternion32(unsigned char *);
+    static void handleEndianSignedQuaternion40(unsigned char *);
+    static void handleEndianSignedQuaternion48(unsigned char *);
+    static float getApproximateAccuracySignedQuaternion16();
+    static float getApproximateAccuracySignedQuaternion32();
+    static float getApproximateAccuracySignedQuaternion48();
+    static float getApproximateAccuracySignedQuaternion128();
 };   // 0x1

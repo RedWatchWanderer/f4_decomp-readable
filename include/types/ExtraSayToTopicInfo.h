@@ -31,4 +31,9 @@ public:
     unsigned int SoundID;   // 0x54
     NiControllerSequence *pTalkingSequence;   // 0x58
     __declspec(align(8)) uint8_t hLipFile[0x8];   // BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync, 0x60
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetVoiceDone(bool);
+    void SetSoundID(unsigned int);
 };   // 0x68

@@ -18,6 +18,7 @@ class NiRTTI;
 class NiStream;
 class NiUpdateData;
 
+class NiInterpolator;
 class NiControllerManager : public NiTimeController
 {
 public:
@@ -75,4 +76,18 @@ public:
     bool m_bCumulative;   // 0xa8
     __declspec(align(8)) uint8_t m_kTempBlendSeqs[0x10];   // NiTObjectSet<NiPointer<NiControllerSequence> >, 0xb0
     NiPointer<NiAVObjectPalette> m_spObjectPalette;   // 0xc0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiControllerManager *, NiCloningProcess &);
+    bool GetCumulativeAnimations() const;
+    void SetAccumulatedTransform(const NiQuatTransform &);
+    bool StopBlendFromPose(NiControllerSequence *);
+    bool StopBlendFromPose(const BSFixedString &);
+    bool SetSumWeight(NiControllerSequence *, NiControllerSequence *, float);
+    bool SetSumWeight(const BSFixedString &, const BSFixedString &, float);
+    NiControllerSequence *FindControllerSequence(NiInterpolator *, bool);
+    bool StopTransSourceSequence(float);
+    void RemoveTempBlendSequences();
+    NiControllerSequence *CreateTempBlendSequence(NiControllerSequence *, NiControllerSequence *);
 };   // 0xc8

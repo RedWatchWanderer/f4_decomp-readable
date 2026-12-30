@@ -12,6 +12,7 @@ class NiAVObject;
 class NiObject;
 class NiRTTI;
 
+class NiCloningProcess;
 class NiSwitchNode : public NiNode
 {
 public:
@@ -29,4 +30,11 @@ public:
     float m_fSavedTime;   // 0x148
     unsigned int m_uiRevID;   // 0x14c
     NiTPrimitiveArray<unsigned int> m_kChildRevID;   // 0x150
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiSwitchNode *, NiCloningProcess &);
+    void UpdateOnlyActiveChild(bool);
+    void SetUpdateControllers(bool);
+    bool GetUpdateControllers() const;
 };   // 0x170

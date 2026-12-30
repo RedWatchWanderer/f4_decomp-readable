@@ -7,6 +7,7 @@
 class hkQsTransformf;
 class hkVector4f;
 
+class hkQuaternionf;
 class hkaSplineCompressedAnimation : public hkaAnimation
 {
 public:
@@ -49,4 +50,14 @@ public:
     __declspec(align(8)) uint8_t m_floatOffsets[0x10];   // hkArray<unsigned int,hkContainerHeapAllocator>, 0x88
     __declspec(align(8)) uint8_t m_data[0x10];   // hkArray<unsigned char,hkContainerHeapAllocator>, 0x98
     int m_endian;   // 0xa8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void packQuaternion(int, const hkQuaternionf *, unsigned char *);
+    static void handleEndianQuaternion(int, unsigned char *);
+    void handleEndian();
+    static void handleEndianScalar(unsigned char, int, unsigned char *&);
+    static void handleEndianRotation(unsigned char, int, unsigned char *&);
+    static int handleEndianKnots(unsigned char, unsigned char *&);
+    static void handleEndianRotationControlPoints(unsigned char, int, int, unsigned char *&);
 };   // 0xb0

@@ -10,6 +10,7 @@ struct hknpEvent;
 struct hknpEventHandlerInput;
 class hknpWorld;
 
+class hknpGunProjectile;
 class hknpProjectileGun : public hknpFirstPersonGun
 {
 public:
@@ -28,4 +29,9 @@ public:
     float m_reload;   // 0x48
     __declspec(align(8)) uint8_t m_projectiles[0x10];   // hkArray<hknpGunProjectile *,hkContainerHeapAllocator>, 0x50
     hknpWorld *m_npWorld;   // 0x60
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hknpGunProjectile *getFirstActiveProjectile() const;
+    void addProjectile(hknpWorld *, hknpGunProjectile *);
 };   // 0x68

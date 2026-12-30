@@ -6,6 +6,7 @@
 
 struct hkpConstraintAtom;
 
+struct hkpConstraintInfo;
 struct hkpTwistLimitConstraintAtom : public hkpConstraintAtom
 {
 public:
@@ -19,4 +20,8 @@ public:
     float m_maxAngle;   // 0xc
     float m_angularLimitsTauFactor;   // 0x10
     unsigned char m_padding[12];   // 0x14
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void addToConstraintInfo(hkpConstraintInfo &) const;
 };   // 0x20

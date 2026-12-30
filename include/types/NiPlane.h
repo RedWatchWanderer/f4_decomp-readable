@@ -6,6 +6,7 @@
 
 class NiPoint3;
 
+class NiStream;
 class NiPlane
 {
 public:
@@ -17,4 +18,10 @@ public:
 
     NiPoint3 m_kNormal;   // 0x0
     float m_fConstant;   // 0xc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static int WhichSideDistance(float);
+    void LoadBinary(NiStream &);
+    void SaveBinary(NiStream &);
 };   // 0x10

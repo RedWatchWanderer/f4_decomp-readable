@@ -25,4 +25,11 @@ public:
     float fHeightOffsetMin;   // 0x154
     float fHeightOffsetMax;   // 0x158
     bool bUseHeightOffset;   // 0x15c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const TESIdleForm *QIdle() const;
+    void SetUseHeightOffset(bool);
+    void SetHeightOffsetMin(float);
+    void SetHeightOffsetMax(float);
 };   // 0x160

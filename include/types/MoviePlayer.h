@@ -54,4 +54,17 @@ public:
     BSSemaphore OpenBinkSema;   // 0x48
     bool bBinkOpenSignaled;   // 0x50
     bool StreamingInstallComplete;   // 0x51
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Shutdown();
+    void ClearPreloaded();
+    void Pause();
+    bool GetPlayingSequence();
+    static unsigned long PlaySequenceThread(void *);
+    void StopSequence();
+    void WaitForSequenceToBegin();
+    void WaitForSequenceToEnd();
+    void SetThreadLoadedMovie(Movie *);
+    void SignalBinkOpen();
 };   // 0x58

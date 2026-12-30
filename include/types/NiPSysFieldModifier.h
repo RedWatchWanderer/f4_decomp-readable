@@ -24,4 +24,10 @@ public:
     bool m_bUseMaxDistance;   // 0x40
     float m_fMaxDistance;   // 0x44
     float m_fMaxDistanceSqr;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetMagnitude(float);
+    void SetAttenuation(float);
+    void SetMaxDistance(float);
 };   // 0x50

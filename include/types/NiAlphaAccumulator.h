@@ -20,4 +20,10 @@ public:
     bool m_bObserveNoSortHint;   // 0x50
     bool m_bSortByClosestPoint;   // 0x51
     bool m_bInterfaceSort;   // 0x52
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiAlphaAccumulator *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    bool GetSortByClosestPoint() const;
 };   // 0x58

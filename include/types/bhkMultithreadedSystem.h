@@ -21,4 +21,10 @@ public:
     hkThreadPool *pJobThreadPool;   // 0x30
     BSEventFlag JobsComplete;   // 0x38
     void *pJobList;   // BSJobs::JobList *, 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AcquireMTResources(bool);
+    void WaitJobsComplete();
+    unsigned int QMaxNumHavokJobThreads() const;
 };   // 0x48

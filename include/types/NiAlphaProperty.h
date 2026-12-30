@@ -35,4 +35,13 @@ public:
 
     NiTFlags<unsigned short,NiProperty> m_uFlags;   // 0x28
     unsigned char m_ucAlphaTestRef;   // 0x2a
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiAlphaProperty *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    void SetUnique();
+    void SetEnableEditorAlphaRef(bool);
+    bool GetEnableEditorAlphaRef() const;
+    static NiAlphaProperty *GetDefault();
 };   // 0x30

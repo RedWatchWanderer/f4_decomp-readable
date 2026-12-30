@@ -10,6 +10,8 @@ class NiPoint3;
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
+class NiObject;
 class NiPSysTurbulenceFieldModifier : public NiPSysFieldModifier
 {
 public:
@@ -23,4 +25,10 @@ public:
     float m_fFrequency;   // 0x50
     float m_fFrequencyUpdateTime;   // 0x54
     float m_fLastUpdateTime;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysTurbulenceFieldModifier *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    void SetFrequency(float);
 };   // 0x60

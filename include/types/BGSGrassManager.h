@@ -43,4 +43,8 @@ public:
     unsigned int uiEvalChunkRadius;   // 0x70
     unsigned short *pInstanceData;   // 0x78
     bool bEnabled;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ShowCellGrass(TESObjectCELL &, bool);
 };   // 0x88

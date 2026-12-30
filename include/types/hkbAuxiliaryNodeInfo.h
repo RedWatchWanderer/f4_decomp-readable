@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include "types/hkStringPtr.h"
 
+class hkClass;
 class hkbAuxiliaryNodeInfo : public hkReferencedObject
 {
 public:
@@ -14,4 +15,8 @@ public:
     unsigned char m_depth;   // 0x12
     hkStringPtr m_referenceBehaviorName;   // 0x18
     __declspec(align(8)) uint8_t m_selfTransitionNames[0x10];   // hkArray<hkStringPtr,hkContainerHeapAllocator>, 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x30

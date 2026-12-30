@@ -54,4 +54,23 @@ public:
     static void TintGeometry(BSGeometry *, const NiColorA &, bool);
     static void UndoTintGeometry(BSGeometry *);
     static void AddNoLightingPropertyRecurse(NiAVObject *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void RecursiveSetPropertyWireframe(NiAVObject *, bool);
+    static void KillSDM();
+    static void RenderScenePreResolveDepth(NiCamera *, BSShaderAccumulator *, bool);
+    static void EnableBloodDecalGeometry(NiAVObject *, bool);
+    static NiAVObject *FindBloodDecalGeometry(NiAVObject *);
+    static void SetWeaponBloodAmount(NiAVObject *, float);
+    static void SetEditorAlphaTestRef(NiAVObject *, unsigned short);
+    static short GetEditorAlphaTestRef(NiAVObject *);
+    static bool IsCulled(NiAVObject *);
+    static BSGeometry *GenerateHemisphere(float, NiColorA);
+    static void RecursiveSetProjectedUVParams(NiAVObject *, const NiColorA &);
+    static void RecursiveSetProjectedUVColor(NiAVObject *, const NiColorA &);
+    static void InvalidateRenderPasses(NiAVObject *);
+    static __m128 SetW(const __m128 &, const __m128 &);
+    static void CombineObjectsTint(BSTriShape **, unsigned int, bool);
+    static void PrepareObjectWithNoLightingRecurse(NiAVObject *);
 };   // 0x1

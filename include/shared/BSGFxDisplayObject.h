@@ -13,4 +13,11 @@ public:
     void *GetDisplayObject() const;
     float GetAlphaNormalized() const;
     float GetBlendedAlpha() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GotoAndPlay(const char *);
+    bool GotoAndPlayI(unsigned int);
+    bool GotoAndStopI(unsigned int);
+    bool SetTextHTML(const char *);
 };

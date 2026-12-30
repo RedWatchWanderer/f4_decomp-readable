@@ -5,6 +5,7 @@
 #include "types/hkBool.h"
 #include "types/hkbBindable.h"
 
+class hkClass;
 class hkbJigglerGroup : public hkbBindable
 {
 public:
@@ -20,4 +21,8 @@ public:
     hkBool m_affectSiblings;   // 0x4d
     hkBool m_rotateBonesForSkinning;   // 0x4e
     hkBool m_pad[5];   // 0x4f
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x58

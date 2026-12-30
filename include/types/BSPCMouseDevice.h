@@ -22,4 +22,8 @@ public:
     long lAccumMouseMoveY;   // 0x78
     int uiCurrCursorPosX;   // 0x7c
     int uiCurrCursorPosY;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void PerFrameReset();
 };   // 0x88

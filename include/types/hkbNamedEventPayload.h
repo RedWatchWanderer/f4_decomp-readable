@@ -5,10 +5,15 @@
 #include "types/hkStringPtr.h"
 #include "types/hkbEventPayload.h"
 
+class hkClass;
 class hkbNamedEventPayload : public hkbEventPayload
 {
 public:
     virtual ~hkbNamedEventPayload();
 
     hkStringPtr m_name;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x18

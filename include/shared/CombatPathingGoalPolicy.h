@@ -7,6 +7,8 @@ class BGSSaveGameBuffer;
 class CombatNavmeshSearch;
 class CombatNavmeshSearchNode;
 class NiPoint3;
+class CombatPathBuilder;
+class CombatPathingRequest;
 class CombatPathingGoalPolicy
 {
 public:
@@ -21,4 +23,10 @@ public:
     void Setup(CombatNavmeshSearch *);
     void SaveGame(BGSSaveGameBuffer *) const;
     void LoadGame(BGSLoadGameBuffer *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Update(CombatPathingRequest *);
+    CombatPathBuilder &QBuilder() const;
+    static unsigned int GenerateClassType(const char *);
 };

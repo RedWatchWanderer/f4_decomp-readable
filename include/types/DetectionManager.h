@@ -28,4 +28,9 @@ public:
     BSSpinLock DetectionQueueLock;   // 0x18
     BSTArray<NiPointer<DetectionState>,BSTArrayHeapAllocator> UpdatedDetectionStates;   // 0x20
     BSTArray<NiPointer<DetectionState>,BSTArrayHeapAllocator> DetectionStateCache;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void Create();
+    static void Destroy();
 };   // 0x50

@@ -6,6 +6,7 @@
 
 class BGSKeyword;
 
+class NiStream;
 class BSFurnitureMarker
 {
 public:
@@ -13,4 +14,10 @@ public:
     BGSKeyword *pActorMustHaveKeyword;   // 0x10
     float Heading;   // 0x18
     unsigned int AllowedAnimations;   // 0x1c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BGSKeyword *QActorMustHaveKeyword() const;
+    void LoadBinary(NiStream &);
+    void SaveBinary(NiStream &);
 };   // 0x20

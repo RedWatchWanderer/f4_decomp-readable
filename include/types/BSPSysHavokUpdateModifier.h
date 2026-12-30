@@ -13,6 +13,7 @@ class NiPoint3;
 class NiRTTI;
 class NiStream;
 
+class NiPSysMeshUpdateModifier;
 class BSPSysHavokUpdateModifier : public NiPSysMeshUpdateModifier
 {
 public:
@@ -27,4 +28,9 @@ public:
 
     void *pCollisionObjectHandler;   // BSPSysHavokUpdateModifier::ICollisionObjectHandler *, 0x48
     NiPointer<NiPSysRotationModifier> spRotationModifier;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSPSysHavokUpdateModifier *, NiCloningProcess &);
+    void CopyUpdateModifier(NiPSysMeshUpdateModifier &);
 };   // 0x58

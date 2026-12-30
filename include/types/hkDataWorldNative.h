@@ -18,6 +18,7 @@ class hkDataObject;
 class hkDataObjectImpl;
 class hkTypeManager;
 
+class hkVtableClassRegistry;
 class hkDataWorldNative : public hkDataWorld
 {
 public:
@@ -40,4 +41,8 @@ public:
     hkBool m_accessSerializeIgnored;   // 0x50
     hkTypeManager m_typeManager;   // 0x58
     __declspec(align(8)) uint8_t m_buffer[0x10];   // hkArray<unsigned char,hkContainerHeapAllocator>, 0x158
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setVtableRegistry(const hkVtableClassRegistry *);
 };   // 0x168

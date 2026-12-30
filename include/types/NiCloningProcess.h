@@ -17,4 +17,8 @@ public:
     int m_eCopyType;   // 0x60
     char m_cAppendChar;   // 0x64
     NiPoint3 Scale;   // 0x68
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float QScaleU();
 };   // 0x78

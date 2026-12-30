@@ -19,4 +19,10 @@ public:
 
     unsigned int m_uiSize;   // 0x18
     float *m_pfValue;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
+    bool SetValue(const unsigned int, float);
+    float GetValue(const unsigned int) const;
 };   // 0x28

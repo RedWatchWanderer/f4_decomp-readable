@@ -5,9 +5,16 @@
 #include "AITimeStamp.h"
 #include "types/BGSWorldLocation.h"
 
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
 class UnreachableLocation
 {
 public:
     BGSWorldLocation Location;   // 0x0
     AITimeStamp fTimeStamp;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
+    void LoadGame(BGSLoadFormBuffer *);
 };   // 0x20

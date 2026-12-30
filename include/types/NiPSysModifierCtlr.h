@@ -12,6 +12,7 @@ class NiPSysModifier;
 class NiRTTI;
 class NiStream;
 
+class BSFixedString;
 class NiPSysModifierCtlr : public NiSingleInterpController
 {
 public:
@@ -31,4 +32,8 @@ public:
 
     BSFixedString m_kModifierName;   // 0x50
     NiPSysModifier *m_pkModifier;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetModifierName(const BSFixedString &);
 };   // 0x60

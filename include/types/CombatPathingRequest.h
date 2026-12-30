@@ -1,6 +1,9 @@
 // CombatPathingRequest: class
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
+#include "types/BSPathingStart.h"
+#include "BSTArray_inst.h"
+#include "BSTArray.h"
 #include "f4_common.h"
 #include "NiPointer.h"
 #include "types/BSPathingRequest.h"
@@ -55,4 +58,11 @@ public:
     float fSearchDistance;   // 0x150
     NiPointer<CombatPathingSearchArea> spSearchArea;   // 0x158
     __declspec(align(8)) uint8_t spUpdatingPath[0x8];   // BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>, 0x160
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetFlag(int, bool);
+    static unsigned int GenerateClassType(const char *);
+    bool CheckLocation(const NiPoint3 &) const;
+    void AddAlternatePathStarts(const BSTArray<BSPathingStart,BSTArrayHeapAllocator> &);
 };   // 0x168

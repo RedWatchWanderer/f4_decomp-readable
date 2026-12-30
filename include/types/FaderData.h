@@ -19,4 +19,8 @@ public:
     bool bRemainVisible;   // 0x2f
     bool bFreezeFrame;   // 0x30
     bool bBlockPlayerInput;   // 0x31
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Init();
 };   // 0x38

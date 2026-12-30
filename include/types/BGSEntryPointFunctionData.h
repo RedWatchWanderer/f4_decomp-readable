@@ -24,4 +24,8 @@ public:
 
     BGSPerk *pParent;   // 0x8
     unsigned short ID;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BGSPerk *GetParentPerk() const;
 };   // 0x18

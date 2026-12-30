@@ -233,4 +233,31 @@ public:
     bool bUseBumper;   // 0x440
     bool bHasBumper;   // 0x441
     bool bInAirPreMove;   // 0x442
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetCollisionGroup() const;
+    void SetOrientationController(bhkICharOrientationController &);
+    const hkVector4f &QOutVelocity() const;
+    void SetSize(float);
+    bool QIsFlying() const;
+    bool QIsSwimming() const;
+    void SetShapeType(int);
+    void *GetBSReference(unsigned int) const;
+    const hkVector4f &GetUp() const;
+    bool HasPhysicsStepSubscriptions() const;
+    float QActorHeight() const;
+    float QSwimFloatHeight() const;
+    float QVelocityTime() const;
+    int QShapeType() const;
+    int QSupportCount() const;
+    float QBumpedForce() const;
+    void SetBumpedCharacterController(bhkNPCollisionObject *);
+    static void SetMoveLimitMass(float);
+    static void SetMultipleStepSpeed(float);
+    static float GetMinHurtfulMass();
+    static void SetMinHurtfulMass(float);
+    static void SetGravFrictDampSpeed(float);
+    static bool GetUseCharRB();
+    static unsigned int QBumperMaterial();
 };   // 0x450

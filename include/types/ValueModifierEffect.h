@@ -33,4 +33,8 @@ public:
 
     const ActorValueInfo *pWhichActorValue;   // 0x98
     float fLastAVDelta;   // 0xa0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsZeroDurationException() const;
 };   // 0xa8

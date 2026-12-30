@@ -15,4 +15,8 @@ public:
     virtual bool CompareImpl(const BSExtraData &) const;
 
     PatrolRefData *pPatrolData;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetPatrolRefData(PatrolRefData *);
 };   // 0x20

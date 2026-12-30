@@ -10,6 +10,7 @@ class NiOBBRoot;
 class NiPick;
 class NiPoint3;
 
+class NiTransform;
 class NiOBBNode
 {
 public:
@@ -27,4 +28,9 @@ public:
     NiOBBNode *m_pLeft;   // 0x88
     NiOBBNode *m_pRight;   // 0x90
     unsigned int m_uiChangeStamp;   // 0x98
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void TransformBox(const NiTransform &);
+    void SetChangeStamp(unsigned int);
 };   // 0xa0

@@ -30,4 +30,37 @@ public:
     BGSHazard *pHazard;   // 0x90
     DecalData DData;   // 0x98
     float MaxFootstepParticleDist;   // 0xbc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetUseTextureSetDecalData() const;
+    float GetDecalMinWidth() const;
+    float GetDecalMaxWidth() const;
+    float GetDecalMinHeight() const;
+    float GetDecalMaxHeight() const;
+    float GetDecalDepth() const;
+    float GetDecalShininess() const;
+    float GetDecalAngleThreshold() const;
+    float GetPlacementRadius() const;
+    bool HasParallaxShadows() const;
+    bool GetAlphaBlending() const;
+    bool GetMultiplicativeBlending() const;
+    bool GetAlphaTesting() const;
+    float GetDecalParallaxScale() const;
+    unsigned char GetDecalParallaxPasses() const;
+    float GetEffectDuration() const;
+    int GetImpactOrientation() const;
+    unsigned int GetDecalColor() const;
+    bool QDecalDoNotSubdivide() const;
+    BGSTextureSet *GetDecalTextureSet() const;
+    void SetDecalTextureSet(BGSTextureSet *);
+    BGSTextureSet *GetSecondaryDecalTextureSet() const;
+    void SetSecondaryDecalTextureSet(BGSTextureSet *);
+    BGSSoundDescriptorForm *GetSound1() const;
+    void SetSound1(BGSSoundDescriptorForm *);
+    BGSSoundDescriptorForm *GetSound2() const;
+    void SetSound2(BGSSoundDescriptorForm *);
+    int GetSoundLevelValue() const;
+    void SetExplosion(BGSExplosion *);
+    void SetHazard(BGSHazard *);
 };   // 0xc0

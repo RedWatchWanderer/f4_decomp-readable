@@ -9,6 +9,7 @@ class BaseFormComponent;
 class TESFile;
 class TESForm;
 
+class TESQuest;
 class BGSOverridePackCollection : public BaseFormComponent
 {
 public:
@@ -26,4 +27,8 @@ public:
     BGSListForm *pEnterCombatOverRidePackList;   // 0x20
     BGSListForm *pFollowerCommandPackList;   // 0x28
     BGSListForm *pElevatorOverRidePackList;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ValidateDataForQuest(TESQuest *);
 };   // 0x38

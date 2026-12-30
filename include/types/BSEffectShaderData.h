@@ -8,6 +8,7 @@
 
 class NiTexture;
 
+class NiColorA;
 class BSEffectShaderData : public BSIntrusiveRefCounted
 {
 public:
@@ -38,4 +39,50 @@ public:
     bool bIgnoreBaseGeomTexAlpha;   // 0x81
     bool bLighting;   // 0x82
     bool bAlpha;   // 0x83
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiTexture *QBaseTexture() const;
+    void SetBaseTexture(NiTexture *);
+    NiTexture *QPaletteTexture() const;
+    void SetPaletteTexture(NiTexture *);
+    NiTexture *QBlockOutTexture() const;
+    void SetBlockOutTexture(NiTexture *);
+    const NiColorA &QFillColor() const;
+    void SetBaseFillScale(float);
+    void SetFillAlpha(float);
+    float QBaseFillAlpha() const;
+    void SetBaseFillAlpha(float);
+    void SetRimAlpha(float);
+    float QBaseRimAlpha() const;
+    void SetBaseRimAlpha(float);
+    float QUOffset() const;
+    void SetUOffset(float);
+    float QVOffset() const;
+    void SetVOffset(float);
+    void SetUScale(float);
+    void SetVScale(float);
+    void SetEdgeExponent(float);
+    void SetBoundDiameter(float);
+    void SetAlphaSrcBlend(unsigned int);
+    int QAlphaDestBlend() const;
+    void SetAlphaDestBlend(unsigned int);
+    void SetZTestFunc(int);
+    void SetAlphaTestRef(unsigned int);
+    void SetGrayscaleToColor(bool);
+    bool QGrayscaleToColor() const;
+    void SetGrayscaleToAlpha(bool);
+    bool QGrayscaleToAlpha() const;
+    void SetIgnoreTextureAlpha(bool);
+    bool QIgnoreTextureAlpha() const;
+    void SetBaseTextureProjectedUVs(bool);
+    bool QBaseTextureProjectedUVs() const;
+    void SetIgnoreBaseGeometryTextureAlpha(bool);
+    bool QIgnoreBaseGeometryTextureAlpha() const;
+    void SetLighting(bool);
+    bool QLighting() const;
+    void SetAlpha(bool);
+    bool QAlpha() const;
+    void SetNodeFilterFunction(void *);
+    void *QNodeFilterFunction() const;
 };   // 0x88

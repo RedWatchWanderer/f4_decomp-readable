@@ -12,6 +12,7 @@ class NiQuatTransform;
 class NiRTTI;
 class NiStream;
 
+class NiQuaternion;
 class NiBSplineTransformInterpolator : public NiBSplineInterpolator
 {
 public:
@@ -34,4 +35,9 @@ public:
     unsigned int m_kTransCPHandle;   // 0x50
     unsigned int m_kRotCPHandle;   // 0x54
     unsigned int m_kScaleCPHandle;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetPoseRotate(NiQuaternion);
+    void SetPoseScale(float);
 };   // 0x60

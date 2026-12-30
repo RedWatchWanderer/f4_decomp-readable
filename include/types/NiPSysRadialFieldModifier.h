@@ -22,4 +22,8 @@ public:
     void UpdateNoAttenuationNoDirNoDist(float, NiPSysData *, NiPoint3 *);
 
     float m_fRadialType;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetRadialType(float);
 };   // 0x58

@@ -9,6 +9,7 @@
 class BGSLoadFormBuffer;
 class CombatPath;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorFindHoldPositionAttackLocation : public CombatBehaviorAction
 {
 public:
@@ -17,4 +18,9 @@ public:
 
     NiPointer<CombatPath> spPath;   // 0x0
     AITimer CheckLOSTimer;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Update();
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x10

@@ -6,6 +6,7 @@
 
 class BSPathingStreamRead;
 
+class BSPathingStreamWrite;
 struct BSPathingSearchAreaRestrictions
 {
 public:
@@ -13,4 +14,8 @@ public:
 
     NiPoint3 Center;   // 0x0
     float fRadius;   // 0xc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Write(BSPathingStreamWrite &) const;
 };   // 0x10

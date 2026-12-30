@@ -1,6 +1,8 @@
 // TESRace: class
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
+#include "types/EquipSlotData.h"
+#include "types/BGSColorForm.h"
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -48,6 +50,7 @@ class TESNPC;
 class TESObjectWEAP;
 class TESQuest;
 
+class TESModel;
 class TESRace : public TESForm, public TESFullName, public TESDescription, public TESSpellList, public BGSSkinForm, public BGSBipedObjectForm, public BGSKeywordForm, public BGSAttackDataForm, public BGSPropertySheet, public BGSPreloadable
 {
 public:
@@ -173,4 +176,41 @@ public:
     void *pBodyMorphData[2];   // TESRace::BodyMorphData *, 0x6a8
     TESTexture HairColorLookupTexture;   // 0x6b8
     TESTexture HairColorLookupTextureExt;   // 0x6c8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const TESModel *GetTESModel(SEX, bool) const;
+    TESModel *GetTESModel(SEX, bool);
+    const NiPoint3 &GetWeight(SEX) const;
+    float GetHeight(SEX) const;
+    bool GetChildRace() const;
+    BGSVoiceType *GetDefaultVoiceType(SEX) const;
+    bool GoesOverWater() const;
+    bool QFootIKUseWorldRaycasts() const;
+    bool QUsesLargeActorPathing() const;
+    bool QUseSubsegmentDamage() const;
+    bool QUseOptimalSpeeds() const;
+    bool QUseLowPriorityPushable() const;
+    float QAngleTolerance() const;
+    float QAimAngleTolerance() const;
+    void SetBodyPartData(BGSBodyPartData *);
+    BGSSoundDescriptorForm *GetSoundForTag(const BSFixedString &) const;
+    bool UseBipedObjectFor1stPerson(int);
+    bool AddDefaultHeadPart(SEX, BGSHeadPart *);
+    void SetDefaultHeadPart(SEX, unsigned int, BGSHeadPart *);
+    void RemoveDefaultHeadPart(SEX, BGSHeadPart *);
+    BSTArray<BGSColorForm *,BSTArrayHeapAllocator> *QAvailableHairColors(SEX) const;
+    BSTArray<TESNPC *,BSTArrayHeapAllocator> *QAvailableHeadPresets(SEX) const;
+    BGSArtObject *GetDismemberBloodArt(int) const;
+    const BGSTextureSet *GetMeatCapTextureSet(int) const;
+    const BGSTextureSet *GetMeatCollarTextureSet(int) const;
+    const BSTArray<EquipSlotData,BSTArrayHeapAllocator> &QEquipSlotArray() const;
+    void SetCanUseEquipType(unsigned int, bool);
+    bool QCanUseEquipType(unsigned int) const;
+    static float GetSexFaceOffset(SEX);
+    const char *GetWrinkleMapPath(SEX) const;
+    unsigned int GetBipedObjectCount();
+    BSTArray<BGSTextureSet *,BSTArrayHeapAllocator> *QFaceDetailsTextureSets(SEX) const;
+    void SetFaceDetailsTextureSet(SEX, unsigned int, BGSTextureSet *);
+    bool GetIsVampire() const;
 };   // 0x6d8

@@ -20,4 +20,8 @@ public:
     const void *QBuffer() const;
     void *QBuffer();
     unsigned int QAllocSize() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool Allocate(unsigned char, unsigned int, unsigned int);
 };

@@ -9,6 +9,7 @@ class NiCloningProcess;
 class NiObject;
 class NiTransform;
 
+class NiTexture;
 class BSCombinedTriShape : public BSTriShape
 {
 public:
@@ -32,4 +33,10 @@ public:
     unsigned int uiNumObjects;   // 0x1f8
     unsigned int uiMaterialSize;   // 0x1fc
     __declspec(align(8)) uint8_t EnvMapArray[0x18];   // BSTArray<BSGraphics::Texture *,BSTArrayHeapAllocator>, 0x200
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
+    const NiTexture *GetNiTexture(unsigned int) const;
+    NiTexture *GetNiTexture(unsigned int);
 };   // 0x220

@@ -14,4 +14,8 @@ public:
     SpellItem *pPower;   // 0x0
     float fTimeRemaining;   // 0x8
     CastPowerItem *pNext;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetCount() const;
 };   // 0x18

@@ -17,4 +17,8 @@ public:
 
     __declspec(align(4)) uint8_t hInvHandle[0x4];   // InventoryInterface::Handle, 0x0
     __declspec(align(8)) uint8_t usStackIndexA[0x18];   // BSTSmallArray<unsigned short,4>, 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void DropItem(unsigned int);
 };   // 0x20

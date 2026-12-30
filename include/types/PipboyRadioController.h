@@ -10,4 +10,8 @@ public:
     void UpdateStationChase();
 
     float fChaseStation;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float QRadioTargetFreq();
 };   // 0x4

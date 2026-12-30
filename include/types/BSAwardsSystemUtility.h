@@ -14,4 +14,8 @@ public:
     virtual void DoUnlockAward(int);
     virtual bool DoGetUltimateAwardEarned() const;
     void Initialize();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static BSAwardsSystemUtility &QInstance();
 };   // 0x8

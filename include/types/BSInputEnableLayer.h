@@ -13,4 +13,9 @@ public:
 
     unsigned int uiLayerID;   // 0x0
     unsigned int uiRefCount;   // 0x4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void EnableOtherEvent(unsigned int, bool, int);
+    void Reset() const;
 };   // 0x8

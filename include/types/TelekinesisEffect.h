@@ -9,6 +9,7 @@ class Actor;
 class EffectItem;
 class MagicItem;
 
+class MagicCaster;
 class TelekinesisEffect : public ActiveEffect
 {
 public:
@@ -24,4 +25,10 @@ public:
     int eState;   // 0xa4
     bool bThrow;   // 0xa8
     bool bFirstUpdate;   // 0xa9
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool CheckCastFunction(MagicCaster *, MagicItem *, EffectItem *, unsigned int &);
+    void RemoveSpring();
+    static const char *GetNoRecastString();
 };   // 0xb0

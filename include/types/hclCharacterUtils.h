@@ -26,4 +26,9 @@ public:
     static void _calculateWorldDelta(const hkQsTransformf &, const hkQsTransformf &, hkQsTransformf &);
     static void _calculateWorldDelta(hkQsTransformf &, hkQsTransformf &, float, float, hkQsTransformf &);
     static void _teleport(hclSimClothInstance *, hkQsTransformf &, hkBool);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void transferMotion(hclSimClothInstance *, hkQsTransformf &, hkQsTransformf &, float, float);
+    static void transferMotion(hclClothInstance *, hkQsTransformf &, hkQsTransformf &, float, float);
 };   // 0x1

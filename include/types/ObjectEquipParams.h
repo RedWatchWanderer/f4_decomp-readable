@@ -6,6 +6,7 @@
 class BGSEquipSlot;
 class BGSLoadFormBuffer;
 
+class BGSSaveFormBuffer;
 struct ObjectEquipParams
 {
 public:
@@ -21,4 +22,8 @@ public:
     bool bApplyNow;   // 0x1b
     bool bLocked;   // 0x1c
     bool bExtraWasDeleted;   // 0x1d
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *);
 };   // 0x20

@@ -22,4 +22,9 @@ public:
     float fCheckDistance[2];   // 0x48
     float fLastDistance;   // 0x50
     void *pfnCallback;   // function *, 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void *GetCallback();
+    void SetCallback(void *);
 };   // 0x60

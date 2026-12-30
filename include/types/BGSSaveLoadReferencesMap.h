@@ -25,4 +25,8 @@ public:
     __declspec(align(8)) uint8_t InteriorReferencesMap[0x30];   // BGSCellNumericIDArrayMap, 0x30
     __declspec(align(8)) uint8_t WorldspaceReferencesMap[0x30];   // BSTHashMap<unsigned int,BGSCellNumericIDArrayMap *,BSTDefaultScatterTable>, 0x60
     BSSpinLock Lock;   // 0x90
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetMovedReference(unsigned int) const;
 };   // 0x98

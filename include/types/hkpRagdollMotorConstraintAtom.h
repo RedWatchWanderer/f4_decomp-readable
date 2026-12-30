@@ -9,6 +9,7 @@
 struct hkpConstraintAtom;
 class hkpConstraintMotor;
 
+struct hkpConstraintInfo;
 struct hkpRagdollMotorConstraintAtom : public hkpConstraintAtom
 {
 public:
@@ -20,4 +21,8 @@ public:
     short m_previousTargetAnglesOffset;   // 0x6
     hkMatrix3f m_target_bRca;   // 0x10
     hkpConstraintMotor *m_motors[3];   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void addToConstraintInfo(hkpConstraintInfo &) const;
 };   // 0x60

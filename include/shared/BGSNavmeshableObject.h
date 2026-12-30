@@ -13,4 +13,8 @@ public:
     // src: PC_PDB_2019 (the methods that the source calls)
     static BGSNavmeshableObject *GetAsNavmeshableObject(TESBoundObject *);
     void LoadEmbeddedNavmesh(TESFile *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool HasEmbeddedNavmesh() const;
 };

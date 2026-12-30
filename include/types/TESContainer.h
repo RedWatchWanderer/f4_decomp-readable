@@ -38,4 +38,9 @@ public:
 
     ContainerObject **pContainerObjectsA;   // 0x8
     unsigned int uiNumContainerObjects;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    char Compare(ContainerObject *, ContainerObject *);
+    ContainerObject **QContainerObjectsA(unsigned int &);
 };   // 0x18

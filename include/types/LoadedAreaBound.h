@@ -16,6 +16,7 @@ struct hknpBodyId;
 struct hknpEvent;
 struct hknpEventHandlerInput;
 
+class Actor;
 class LoadedAreaBound : public NiRefObject
 {
 public:
@@ -37,4 +38,9 @@ public:
     TESObjectCELL *pCurrentCell;   // 0x30
     hknpBSWorld *pWorld;   // 0x38
     bool bRecomputeBounds;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitSDM();
+    void WarpActor(Actor *, const hkAabb &);
 };   // 0x50

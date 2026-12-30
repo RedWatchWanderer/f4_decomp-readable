@@ -166,4 +166,32 @@ public:
     unsigned int uiNonFleeingMemberCount;   // 0x118
     char cCombatMusicState;   // 0x11c
     BSReadWriteLock Lock;   // 0x120
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void FillTargetArray(void *) const;
+    bool IsLoaded() const;
+    CombatBlackboard *QCombatBlackboard() const;
+    void IncrementAttackerCount(Actor *);
+    bool GetTargetIdentified(Actor *) const;
+    bool GetTargetLastSeenLocation(unsigned int, BGSWorldLocation &, float) const;
+    bool GetTargetLastSeenLocation(Actor *, BGSWorldLocation &, float) const;
+    Actor *FindMemberFightingActor(Actor *, Actor *) const;
+    Actor *FindMemberEngagingActor(Actor *, Actor *) const;
+    float ComputeMemberBoundingSphere(NiPoint3 &) const;
+    float ComputeTargetBoundingSphere(NiPoint3 &) const;
+    bool IsPointInMemberViewCone(const NiPoint3 &, float) const;
+    bool IsPointInMemberHeadingCone(const NiPoint3 &, float) const;
+    bool IsActorInCombatWithGroup(Actor &);
+    void ChangeGuardCombatToAlarm() const;
+    CombatSearchDoor *GetCombatSearchDoor(TESObjectREFR *);
+    void InvestigatedSearchDoor(TESObjectREFR *);
+    void FailedToInvestigateSearchDoor(TESObjectREFR *);
+    void ReserveSearchDoor(TESObjectREFR *);
+    void UnreserveSearchDoor(TESObjectREFR *);
+    bool GetCombatGroupIsAggressor() const;
+    float GetMemberCombatStrength();
+    float GetTargetCombatStrength();
+    void ChangeMemberProcessLevel(Actor *, int, int) const;
+    void AddDetectionListenerForTarget(Actor *) const;
 };   // 0x128

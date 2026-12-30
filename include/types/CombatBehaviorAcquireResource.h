@@ -9,6 +9,7 @@ class BGSLoadFormBuffer;
 class CombatBehaviorResource;
 class CombatBehaviorThread;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorAcquireResource : public CombatBehaviorBranch
 {
 public:
@@ -20,4 +21,9 @@ public:
     unsigned int uiPriority;   // 0x8
     __declspec(align(4)) uint8_t Flags[0x4];   // CombatFlagsT<int>, 0xc
     CombatBehaviorThread *pChildThread;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Abort();
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x18

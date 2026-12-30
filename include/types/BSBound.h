@@ -9,6 +9,9 @@ class NiObjectNET;
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
+class NiObject;
+class NiPoint3;
 class BSBound : public NiExtraData
 {
 public:
@@ -19,4 +22,10 @@ public:
 
     NiPoint3 Center;   // 0x18
     NiPoint3 Extents;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSBound *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    void SetCenter(const NiPoint3 &);
 };   // 0x30

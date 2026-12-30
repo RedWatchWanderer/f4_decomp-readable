@@ -48,6 +48,7 @@ struct hknpBodyId;
 struct hknpCollisionResult;
 class hknpShape;
 
+class BGSEquipIndex;
 class Projectile : public TESObjectREFR
 {
 public:
@@ -211,4 +212,25 @@ public:
     unsigned __int64 uiFlags;   // 0x260
     bool bArtRequested;   // 0x268
     bool bAnimationsLoaded;   // 0x269
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Reset();
+    TESAmmo *QAmmoSource() const;
+    BGSEquipIndex QEquipIndex() const;
+    void SetCollisionController(bhkNPCollisionObject *);
+    bhkNPCollisionObject *QCollisionController() const;
+    void DetachLight();
+    bool IsEditorCreated() const;
+    MagicItem *QSpell() const;
+    void GetPosition(NiPoint3A &);
+    void HandleNew3D(NiAVObject *);
+    bool ShouldBeRemoved() const;
+    void SetClonePoolKey(NiAVObject *);
+    void CombatHit(Actor *);
+    void SetMovementDelta(const NiPoint3 &, bool);
+    void SpawnMuzzleFlash();
+    bool HasMuzzleFlash() const;
+    bool GetMuzzleFlashReady();
+    static void AnimationsLoadedCallback(void *);
 };   // 0x270

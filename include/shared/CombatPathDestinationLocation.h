@@ -13,4 +13,8 @@ public:
     void SetupRequest(CombatPath *) const;
     void SaveGame(BGSSaveGameBuffer *) const;
     void LoadGame(BGSLoadGameBuffer *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
 };

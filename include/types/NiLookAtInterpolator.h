@@ -52,4 +52,10 @@ public:
     BSFixedString m_kLookAtName;   // 0x28
     NiQuatTransform m_kTransformValue;   // 0x30
     NiPointer<NiInterpolator> m_aspInterpolators[3];   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiInterpolator *GetTranslateInterpolator();
+    NiInterpolator *GetRollInterpolator();
+    NiInterpolator *GetScaleInterpolator();
 };   // 0x68

@@ -33,4 +33,10 @@ public:
     BSTArray<TESForm *,BSTArrayHeapAllocator> ArrayOfForms;   // 0x20
     BSTArray<unsigned int,BSTArrayHeapAllocator> *pScriptAddedTempFormA;   // 0x38
     unsigned int iScriptAddedFormCount;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool ContainsItem(const TESForm *) const;
+    unsigned int QScriptAddedTempFormCount() const;
+    TESForm *FindItemAtIndex(unsigned int) const;
 };   // 0x48

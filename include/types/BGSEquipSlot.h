@@ -28,4 +28,14 @@ public:
     BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator> ParentSlotA;   // 0x20
     unsigned int uiFlags;   // 0x38
     ActorValueInfo *pConditionActorValue;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QUseAllParents() const;
+    bool QParentsOptional() const;
+    const ActorValueInfo *QConditionActorValue() const;
+    unsigned int GetBaseSlotIndex(const BGSEquipSlot *) const;
+    unsigned int GetSlotIndex(const BGSEquipSlot *) const;
+    unsigned int QParentCount() const;
+    BGSEquipSlot *QParent(unsigned int) const;
 };   // 0x48

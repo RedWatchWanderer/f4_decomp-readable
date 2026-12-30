@@ -14,4 +14,8 @@ public:
     virtual ~BSIDirectAtModifierSingleton();
     virtual void GetTargetInfoImpl(const hkbContext &, int, hkBool &, hkVector4f &, hkQsTransformf &);
     virtual void TransformTargetLocationToCharacterWorldSpaceImpl(const hkbContext &, hkVector4f &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void GetTargetInfo(const hkbContext &, int, hkBool &, hkVector4f &, hkQsTransformf &);
 };   // 0x8

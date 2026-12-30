@@ -38,4 +38,9 @@ public:
     unsigned int m_uiOrder;   // 0x18
     NiParticleSystem *m_pkTarget;   // 0x20
     bool m_bActive;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetName(const BSFixedString &);
+    NiParticleSystem *GetSystemPointer() const;
 };   // 0x30

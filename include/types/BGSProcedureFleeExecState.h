@@ -48,4 +48,13 @@ public:
     bool bForgetDeadThreats;   // 0x62
     bool bQuiet;   // 0x63
     bool bFaceFleeTarget;   // 0x64
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiPoint3 CalculateFleePointExterior(Actor *, TESObjectREFR *, bool);
+    bool GetFleeSucceeded();
+    void SetFleeSucceeded(bool);
+    void UpdateAvoidedRefList(Actor &);
+    void SetRefFleeTo(TESObjectREFR *);
+    void SetTeleportDoor(TESObjectREFR *);
 };   // 0x68

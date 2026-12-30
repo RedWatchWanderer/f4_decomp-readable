@@ -20,4 +20,8 @@ public:
     virtual void CopyComponent(BaseFormComponent *, TESForm *);
 
     BGSLocationRefType *pForcedType;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BGSLocationRefType *QForcedType() const;
 };   // 0x10

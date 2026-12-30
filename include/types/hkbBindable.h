@@ -27,4 +27,8 @@ public:
     __declspec(align(8)) uint8_t m_cachedBindables[0x10];   // hkArray<hkbBindable *,hkContainerHeapAllocator>, 0x18
     hkBool m_areBindablesCached;   // 0x28
     hkBool m_hasEnableChanged;   // 0x29
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void copyVariableToEnableInternal(hkbBindable *, hkbSyncVariableSetup &, hkbVariableBindingSet &, hkbBehaviorGraph &);
 };   // 0x30

@@ -19,4 +19,12 @@ public:
     EnchantmentItem *pFormEnchanting;   // 0x8
     unsigned short eCastingType;   // 0x10
     unsigned short iAmountofEnchantment;   // 0x12
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetCastingType(int);
+    EnchantmentItem *QBaseEnchanting() const;
+    void SetBaseEnchanting(EnchantmentItem *);
+    unsigned short QBaseCharge() const;
+    void SetBaseCharge(unsigned short);
 };   // 0x18

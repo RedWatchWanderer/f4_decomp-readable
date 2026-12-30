@@ -22,4 +22,13 @@ public:
 
     NiTPrimitiveArray<NiBoundingVolume *> m_kBoundingVolume;   // 0x8
     unsigned int m_uiWhichObjectIntersect;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AddBoundingVolume(NiBoundingVolume *);
+    void RemoveAllBoundingVolumes();
+    static bool UnionOtherTestIntersect(float, const NiBoundingVolume &, const NiPoint3 &, const NiBoundingVolume &, const NiPoint3 &);
+    static bool UnionUnionTestIntersect(float, const NiBoundingVolume &, const NiPoint3 &, const NiBoundingVolume &, const NiPoint3 &);
+    static bool UnionTriTestIntersect(float, const NiBoundingVolume &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &);
+    static bool UnionTriFindIntersect(float, const NiBoundingVolume &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &, float &, NiPoint3 &, bool, NiPoint3 &, NiPoint3 &);
 };   // 0x28

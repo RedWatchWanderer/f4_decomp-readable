@@ -23,4 +23,8 @@ public:
     float m_maximumDrag;   // 0x2c
     hkVector4f m_airVelocity;   // 0x30
     float m_currentTime;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const hkVector4f &getCurrentAirVelocity();
 };   // 0x50

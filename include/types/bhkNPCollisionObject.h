@@ -91,4 +91,13 @@ public:
 
     NiPointer<bhkPhysicsSystem> spSystem;   // 0x20
     unsigned int uiSystemBodyIdx;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
+    void hktoNiTransform();
+    void NitohkTransform();
+    void ClearVelocities();
+    bhkPhysicsSystem *QPhysicsSystem() const;
+    bool RemoveProperty(unsigned short) const;
 };   // 0x30

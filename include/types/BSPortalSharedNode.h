@@ -23,4 +23,8 @@ public:
 
     BSTArray<BSLight *,BSTArrayHeapAllocator> kLights;   // 0x140
     BSPortal *pPortal;   // 0x158
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BSPortal *QPortal();
 };   // 0x160

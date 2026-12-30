@@ -10,6 +10,8 @@ class hkVector4f;
 class hkVector4fComparison;
 class hkcdVertex;
 
+class hkClass;
+class hkTransformf;
 class hkFourTransposedPointsf
 {
 public:
@@ -43,4 +45,9 @@ public:
     static void getOriginalVertices(const hkFourTransposedPointsf *, int, hkcdVertex *);
 
     hkVector4f m_vertices[3];   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
+    void setTransformedInversePos(const hkTransformf &, const hkFourTransposedPointsf &);
 };   // 0x30

@@ -27,4 +27,9 @@ public:
     unsigned int m_uiActivePlanes;   // 0x60
     unsigned int m_uiBasePlaneStates;   // 0x64
     unsigned int m_Pad[2];   // 0x68
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsAnyPlaneActive() const;
+    unsigned int GetActivePlaneState() const;
 };   // 0x70

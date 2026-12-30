@@ -14,6 +14,7 @@ class NiTexture;
 class ShadowSceneNode;
 struct tagRECT;
 
+class NiNode;
 class BSShaderManager
 {
 public:
@@ -36,4 +37,37 @@ public:
     static void SetFOV(float);
     static bool StartMapForInstancing();
     static void FinishInstancing();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void Free(bool);
+    static void Reinitialize();
+    static void RegisterStreamables();
+    static void *GetShaderErrorCallback();
+    static bool QGarbageCollectorCallbackSet();
+    static float GetTimer(int);
+    static float GetTimer(bool);
+    static bool GetInterior();
+    static void SetEmittanceRecurse(NiAVObject *, const NiColor &);
+    static void SetExternalEmittanceRecurse(NiAVObject *, NiColor *);
+    static bool GetLiteBrite();
+    static unsigned int QTextureTransformFlipMode();
+    static void SetCurrentSceneGraph(unsigned char);
+    static void SetShadowSceneNode(int, ShadowSceneNode *);
+    static bool ReloadTexture(const char *);
+    static bool IsDepthRenderMode(unsigned int);
+    static bool IsSilhouetteRenderMode(unsigned int);
+    static int GetDebugMode();
+    static void SetDirectionalAmbientColors(void *, const NiColor &, float);
+    static void GetDirectionalAmbientColors(void *, bool);
+    static void SetLocalDirectionalAmbientColors(void *);
+    static void GetLocalDirectionalAmbientColors(void *, bool);
+    static void UpdateSLIMode();
+    static void ReloadShaders(const char *);
+    static void ReloadShaders(bool);
+    static void UnregisterShaderLoader(const char *);
+    static void ClearAllRenderPasses();
+    static void SetCurrentAccumulator(BSShaderAccumulator *);
+    static void RecursiveSetForcedDarkness(NiAVObject *, float);
+    static void AddToMapForInstancing(NiNode *);
 };   // 0x1

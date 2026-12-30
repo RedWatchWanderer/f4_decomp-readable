@@ -11,4 +11,9 @@ class BSLightingShaderMaterial : public BSLightingShaderMaterialBase
 public:
     virtual ~BSLightingShaderMaterial();
     virtual BSShaderMaterial *Create() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void CreateDefault();
+    static void DestroyDefault();
 };   // 0xc0

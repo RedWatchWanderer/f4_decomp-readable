@@ -6,10 +6,16 @@
 
 class BGSLoadGameBuffer;
 
+class BGSSaveGameBuffer;
 class CombatPathDestinationFollowActor : public CombatPathDestinationActor
 {
 public:
     void LoadGame(BGSLoadGameBuffer *);
 
     float fAimHeading;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
+    void SaveGame(BGSSaveGameBuffer *) const;
 };   // 0x48

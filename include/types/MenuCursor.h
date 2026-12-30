@@ -36,4 +36,12 @@ public:
     unsigned int uiRegisteredCursors;   // 0x50
     bool bForceOSCursorPos;   // 0x54
     bool _AllowGamepadCursorOverride;   // 0x55
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetCursorBounds(int, int, int, int);
+    void ForceCursorPos(int, int);
+    void SetCursorConstraints(float, float, float, float);
+    bool GetShouldForceOSCursor();
+    void RestoreDefaultGamepadCursorSpeed();
 };   // 0x58

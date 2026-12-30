@@ -23,4 +23,8 @@ public:
     hkBool m_running_flag;   // 0x20
     int m_num_timings;   // 0x24
     const char *m_name;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned __int64 getTickCounter();
 };   // 0x30

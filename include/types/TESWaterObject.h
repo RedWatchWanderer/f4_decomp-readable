@@ -15,6 +15,7 @@ class TESWaterForm;
 class TESWaterNormals;
 class TESWaterReflections;
 
+class NiPoint3;
 class TESWaterObject : public NiRefObject
 {
 public:
@@ -29,4 +30,8 @@ public:
     NiPointer<TESWaterDisplacement> spWaterDisplacement;   // 0x48
     BSTArray<NiPointer<BSMultiBoundAABB>,BSTArrayHeapAllocator> MultiBoundShapeA;   // 0x50
     unsigned char ucFlags;   // 0x68
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetPosition(const NiPoint3 &);
 };   // 0x70

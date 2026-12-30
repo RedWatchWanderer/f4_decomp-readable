@@ -27,4 +27,8 @@ public:
     // src: PC_PDB_2019 (the methods that the source calls)
     void InitFromForm(const TESForm *);
     void ClearExtraForms();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AddExtraForm(const TESForm *);
 };

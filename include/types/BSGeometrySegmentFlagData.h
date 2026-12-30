@@ -18,4 +18,9 @@ public:
 
     __declspec(align(8)) uint8_t SegmentDeltas[0x30];   // BSTHashMap<unsigned int,BSFixedString,BSTDefaultScatterTable>, 0x0
     BSFixedString BaseBoneName;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void EnableAll();
+    bool GetEnabled(const unsigned int) const;
 };   // 0x38

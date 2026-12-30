@@ -17,4 +17,8 @@ public:
     float fHeldTime;   // 0x14
     bool bRepeat;   // 0x18
     bool bDebounce;   // 0x19
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetRepeatRates(float, float);
 };   // 0x1c

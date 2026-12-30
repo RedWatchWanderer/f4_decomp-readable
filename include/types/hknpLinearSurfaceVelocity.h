@@ -8,6 +8,7 @@
 class hkTransformf;
 class hkVector4f;
 
+class hkClass;
 class hknpLinearSurfaceVelocity : public hknpSurfaceVelocity
 {
 public:
@@ -19,4 +20,8 @@ public:
     float m_maxVelocityScale;   // 0x14
     hkVector4f m_velocityMeasurePlane;   // 0x20
     hkVector4f m_velocity;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x40

@@ -8,6 +8,7 @@
 class BGSLoadFormBuffer;
 class CombatThreat;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorContextAvoidThreat : public CombatBehaviorContext<CombatBehaviorContextAvoidThreat>
 {
 public:
@@ -19,4 +20,8 @@ public:
     void LoadGame(BGSLoadFormBuffer *);
 
     NiPointer<CombatThreat> spThreat;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x8

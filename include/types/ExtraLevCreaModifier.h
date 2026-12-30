@@ -12,4 +12,8 @@ public:
     static float GetMultiplier(int);
 
     int eModifier;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int GetAllBelowForce() const;
 };   // 0x20

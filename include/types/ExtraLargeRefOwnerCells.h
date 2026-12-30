@@ -16,4 +16,9 @@ public:
     void RemoveOwner(TESForm *);
 
     BSTArray<TESForm *,BSTArrayHeapAllocator> OwnerCellsA;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AddOwner(TESForm *);
+    bool IsEmpty() const;
 };   // 0x30

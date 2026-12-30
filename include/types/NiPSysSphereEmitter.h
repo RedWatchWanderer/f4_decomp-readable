@@ -17,4 +17,8 @@ public:
     static NiObject *CreateObject();
 
     float m_fEmitterRadius;   // 0x78
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysSphereEmitter *, NiCloningProcess &);
 };   // 0x80

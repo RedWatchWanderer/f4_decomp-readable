@@ -10,4 +10,8 @@ public:
     virtual ~hkImage();
     virtual void getDescriptor();
     virtual void *accessData();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static int getSizeOf(int);
 };   // 0x10

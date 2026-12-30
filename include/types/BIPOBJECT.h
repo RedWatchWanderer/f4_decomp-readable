@@ -27,4 +27,8 @@ public:
     __declspec(align(8)) uint8_t spObjectGraphManager[0x8];   // BSTSmartPointer<WeaponAnimationGraphManagerHolder,BSTSmartPointerIntrusiveRefCount>, 0x40
     NiPointer<ModelReferenceEffect> spHitEffect;   // 0x48
     bool bSkinned;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetModExtra(const BGSObjectInstanceExtra *);
 };   // 0x58

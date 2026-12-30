@@ -11,6 +11,7 @@ class CombatMagicCaster;
 class CombatProjectileAimController;
 class MagicItem;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorContextMagic : public CombatBehaviorContext<CombatBehaviorContextMagic>
 {
 public:
@@ -31,4 +32,9 @@ public:
     MagicItem *pMagic;   // 0x8
     NiPointer<CombatMagicCaster> spCaster;   // 0x10
     NiPointer<CombatProjectileAimController> spAimController;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void StopCast() const;
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x20

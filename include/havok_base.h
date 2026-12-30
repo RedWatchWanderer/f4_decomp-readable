@@ -92,6 +92,12 @@ public:
     void fastBlockFree(void *, int);
     void *allocateFromNewSlab(int);
     void slowBlockFree(void *, int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void init(hkMemoryAllocator *, hkMemoryAllocator *, hkMemoryAllocator *);
+    void popNonLifoFrees();
+    void insertNonLifoFree(void *, int);
 };
 
 class hkMemoryRouter
@@ -124,6 +130,19 @@ public:
     static void alignedFree(hkMemoryAllocator &, void *);
     static void *easyAlloc(hkMemoryAllocator &, int);
     static void easyFree(hkMemoryAllocator &, void *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void replaceInstance(hkMemoryRouter *);
+    void resetPeakMemoryStatistics();
+    void setTemp(hkMemoryAllocator *);
+    void setHeap(hkMemoryAllocator *);
+    void setDebug(hkMemoryAllocator *);
+    void setSolver(hkMemoryAllocator *);
+    void *getUserData() const;
+    void setUserData(void *);
+    static unsigned __int64 getEasyAllocSize(hkMemoryAllocator &, const void *);
+    static const void *getEasyAllocStartAddress(hkMemoryAllocator &, const void *);
 };
 
 // The container heap allocator. Its static instance (s_alloc in the SDK) is not in the symbol map; units declare it by
@@ -213,6 +232,14 @@ public:
     static const hkClass &staticClass();
     void setMemorySizeAndFlags(int);
     static void removeReferences(const hkReferencedObject **, int, int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void setLockMode(int);
+    static int getLockMode();
+    static void lockAll();
+    static void unlockAll();
+    static void lockInit(int);
 };
 
 // Atomically increments the reference count (objects with a memory size of 0 are not reference counted).

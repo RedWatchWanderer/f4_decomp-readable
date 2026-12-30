@@ -6,9 +6,14 @@
 
 struct PlayerControlsMovementData;
 
+class BSFixedString;
 struct IMovementPlayerControls : public IMovementInterface
 {
 public:
     virtual ~IMovementPlayerControls();
     virtual void GetControllerOutput(const unsigned int, PlayerControlsMovementData &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassType();
 };   // 0x8

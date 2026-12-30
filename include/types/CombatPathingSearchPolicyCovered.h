@@ -8,6 +8,7 @@
 struct BSFastNavmeshEdgeHandle;
 class CombatNavmeshSearchNode;
 
+class NiPoint3;
 class CombatPathingSearchPolicyCovered : public CombatPathingSearchPolicyStandard
 {
 public:
@@ -15,4 +16,9 @@ public:
 
     NiPoint3 Start;   // 0x18
     float fDirection;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetData(const NiPoint3 &, const NiPoint3 &);
+    static unsigned int GetClassType();
 };   // 0x28

@@ -29,4 +29,9 @@ public:
 
     BGSDecalGroup *pDecalGroup;   // 0x270
     bool bCollisionGroupReset;   // 0x278
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void HitBackToShooter();
+    void KillDecalGroup();
 };   // 0x280

@@ -36,4 +36,9 @@ public:
     virtual void OnSubBehaviorActivateImpl(const hkbContext &, hkbBehaviorGraph &);
     virtual void OnSubBehaviorDeactivateImpl(const hkbContext &, hkbBehaviorGraph &);
     hkbSymbolIdMap *GetEventSymbolMapHelper(const hkbBehaviorGraph &, hkbBehaviorGraph &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void KillSDM();
+    void ReleaseAllSubGraphs(BShkbAnimationGraph &);
 };   // 0x18

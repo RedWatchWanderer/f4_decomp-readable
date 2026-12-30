@@ -64,4 +64,23 @@ public:
     TESImageSpace *pImageSpace;   // 0x208
     NiPoint3 kLinearVelocity;   // 0x210
     NiPoint3 kAngularVelocity;   // 0x21c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void InitSpellItem(SpellItem **);
+    unsigned int GetNoiseTextureNameLength(unsigned int);
+    const char *GetNoiseTextureName(unsigned int);
+    float QUnderwaterFogAmount() const;
+    float QUnderwaterFogDistNear() const;
+    float QUnderwaterFogDistFar() const;
+    float QNoiseWindDirection0() const;
+    float QNoiseWindDirection1() const;
+    float QNoiseWindDirection2() const;
+    float QNoiseWindSpeed0() const;
+    float QNoiseWindSpeed1() const;
+    float QNoiseWindSpeed2() const;
+    BGSSoundDescriptorForm *QWaterSound() const;
+    bool QResetNoiseTextures() const;
+    void TryReleaseWaterMaterial();
+    BSWaterShaderMaterial *QWaterMaterial();
 };   // 0x228

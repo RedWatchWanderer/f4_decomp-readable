@@ -4,6 +4,8 @@
 class Actor;
 struct BSFastNavmeshTriLocation;
 class CombatNavmeshSearch;
+class BSSpinLock;
+class NiPoint3;
 struct CombatTargetLocationSearch {
     uint64_t aPrefix[13];
     uint32_t eState;
@@ -17,4 +19,13 @@ public:
     bool ReserveGoalLocation(unsigned int);
     static float CalculateActorWidth(Actor *, float);
     static float CalculateActorWidth(float, float);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const NiPoint3 &QCenter() const;
+    unsigned int QTargetID() const;
+    void ClearSearchResult();
+    BSSpinLock &QResultLock();
+    static float CalculateActorSize(Actor *);
+    static unsigned int GetClassType();
 };

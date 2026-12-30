@@ -20,4 +20,9 @@ public:
     static BGSSceneAction *CreateAction(int);
     bool GetInPhaseRange(unsigned int);
     void SetActive(bool);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int QEndPhase() const;
+    void SetActionComplete(bool);
 };

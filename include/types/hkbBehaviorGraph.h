@@ -133,4 +133,17 @@ public:
     hkBool m_updateActiveNodesForEnable;   // 0x1ad
     hkBool m_checkNodeValidity;   // 0x1ae
     hkBool m_stateOrTransitionChanged;   // 0x1af
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setToCloneStateDefault();
+    hkbGenerator *getRootGenerator() const;
+    int getNumAttributes() const;
+    int getNumVariables() const;
+    hkbSymbolIdMap *getVariableIdMap() const;
+    int getExternalEventId(int) const;
+    bool isLinked() const;
+    hkbBehaviorGraph *getBehaviorTemplateFromStateMachineTemplate(hkbStateMachine *) const;
+    void relinquishUniqueIdForTransitionEffect(unsigned short);
+    void publicUpdateActiveNodes(const hkbContext &);
 };   // 0x1b0

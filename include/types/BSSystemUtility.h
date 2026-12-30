@@ -59,4 +59,18 @@ public:
     int iRequireMinimumProcessor;   // 0xe0
     bool UserEngaged;   // 0xe4
     bool DLCNewlyInstalled;   // 0xe5
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void GetUserNameA(char *, unsigned __int64) const;
+    bool QUserDisengaged() const;
+    void DisplaySelectUserDialogAsync(void *);
+    void DisplayMarketplaceDialog(unsigned int);
+    bool GetAdditionalContentIsOwned(unsigned int) const;
+    bool GetAdditionalContentIsAvailable(unsigned int) const;
+    bool GetAdditionalContentIsDownloaded(unsigned int) const;
+    bool DeleteAdditionalContent(unsigned int);
+    const char *GetAdditionalContentDataPrefix(unsigned int) const;
+    bool SetUserFromController(BSInputDevice *);
+    void ResumeDeferredSignOut();
 };   // 0xe8

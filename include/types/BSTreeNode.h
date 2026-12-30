@@ -12,6 +12,8 @@ class NiCloningProcess;
 class NiRTTI;
 class NiStream;
 
+class NiAVObject;
+class NiObject;
 class BSTreeNode : public BSLeafAnimNode
 {
 public:
@@ -28,4 +30,11 @@ public:
     unsigned int uiNumBranchesToAnimate;   // 0x1e8
     BSTArray<NiAVObject *,BSTArrayHeapAllocator> kTrunkBones;   // 0x1f0
     BSTArray<NiAVObject *,BSTArrayHeapAllocator> kBranchBones;   // 0x208
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSTreeNode *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    void KillSkinnedTreeData();
+    void FindBones(NiAVObject *);
 };   // 0x220

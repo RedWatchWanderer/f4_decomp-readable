@@ -13,4 +13,11 @@ public:
     void SetOptions() const;
 
     unsigned __int64 Socket;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BSSocketError Send(const char *, int, sockaddr_in) const;
+    void Initialize();
+    void Create();
+    void Bind() const;
 };   // 0x8

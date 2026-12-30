@@ -10,6 +10,7 @@ class hkTransformf;
 class hkVector4f;
 class hkpParametricCurve;
 
+class hkClass;
 class hkpLinearParametricCurve : public hkpParametricCurve
 {
 public:
@@ -29,4 +30,8 @@ public:
     hkVector4f m_dirNotParallelToTangentAlongWholePath;   // 0x20
     __declspec(align(8)) uint8_t m_points[0x10];   // hkArray<hkVector4f,hkContainerHeapAllocator>, 0x30
     __declspec(align(8)) uint8_t m_distance[0x10];   // hkArray<float,hkContainerHeapAllocator>, 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x50

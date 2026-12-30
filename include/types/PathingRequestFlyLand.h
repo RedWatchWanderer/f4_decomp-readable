@@ -26,4 +26,8 @@ public:
     float SphereRadius;   // 0x178
     unsigned short MaxSearchAttempts;   // 0x17c
     bool bSearchOverrideGoalAngle;   // 0x17e
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetLandingType(int);
 };   // 0x180

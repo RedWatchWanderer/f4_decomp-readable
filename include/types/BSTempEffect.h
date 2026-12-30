@@ -82,4 +82,15 @@ public:
     float fAge;   // 0x20
     bool bInitialized;   // 0x24
     unsigned int uiEffectID;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsExactKindOf(const NiRTTI *) const;
+    static bool IsExactKindOf(const NiRTTI *, const BSTempEffect *);
+    bool IsKindOf(const NiRTTI *) const;
+    static bool IsKindOf(const NiRTTI *, const BSTempEffect *);
+    float GetAge() const;
+    TESObjectCELL *GetCell() const;
+    unsigned int QEffectID() const;
+    void HandleDeferredDelete();
 };   // 0x30

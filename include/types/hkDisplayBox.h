@@ -5,6 +5,8 @@
 #include "types/hkDisplayGeometry.h"
 #include "types/hkVector4f.h"
 
+class hkTransformf;
+class hkVector4f;
 class hkDisplayBox : public hkDisplayGeometry
 {
 public:
@@ -12,4 +14,8 @@ public:
     virtual void buildGeometry();
 
     hkVector4f m_halfExtents;   // 0x70
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setParameters(const hkVector4f &, const hkTransformf &);
 };   // 0x80

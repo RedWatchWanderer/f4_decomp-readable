@@ -10,6 +10,7 @@ class TESCondition;
 class TESForm;
 class TESQuest;
 
+class BGSBaseAlias;
 class BGSLocAlias : public BGSBaseAlias
 {
 public:
@@ -26,4 +27,11 @@ public:
     unsigned int uiForcedEventData;   // 0x50
     unsigned int uiExternalAlias;   // 0x54
     unsigned int uiClosestToAlias;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BGSLocAlias *IsLocAlias(const BGSBaseAlias *);
+    static BGSLocAlias *IsLocAlias(BGSBaseAlias *);
+    TESCondition *QConditions() const;
+    unsigned int QClosestToAlias() const;
 };   // 0x60

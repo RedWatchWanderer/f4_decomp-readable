@@ -8,6 +8,7 @@
 class BGSLoadFormBuffer;
 class CombatTrackTargetAimController;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorContextRangedMovement : public CombatBehaviorContext<CombatBehaviorContextRangedMovement>
 {
 public:
@@ -17,4 +18,8 @@ public:
     void LoadGame(BGSLoadFormBuffer *);
 
     NiPointer<CombatTrackTargetAimController> spAimController;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x8

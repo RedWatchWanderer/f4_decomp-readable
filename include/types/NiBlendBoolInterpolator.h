@@ -29,4 +29,9 @@ public:
     bool BlendValues(float, NiObjectNET *, bool &);
 
     unsigned char m_bBoolValue;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiBlendBoolInterpolator *, NiCloningProcess &);
+    bool StoreSingleValue(float, NiObjectNET *, bool &);
 };   // 0x50

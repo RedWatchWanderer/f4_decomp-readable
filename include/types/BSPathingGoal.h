@@ -10,6 +10,7 @@ class BSPathingLocation;
 class BSPathingStreamWrite;
 class NiPoint3;
 
+class BSPathingStreamRead;
 class BSPathingGoal
 {
 public:
@@ -35,4 +36,11 @@ public:
     float fZDelta;   // 0x40
     float fGoalRadius;   // 0x44
     float fNormalizedSpeedAtGoal;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetHeightType(int);
+    float GetGoalAngleToFace(float) const;
+    void SetLocationUnused();
+    void Read(BSPathingStreamRead &);
 };   // 0x50

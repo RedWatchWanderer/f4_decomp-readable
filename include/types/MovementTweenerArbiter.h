@@ -35,4 +35,8 @@ public:
     BSTArray<IMovementTweenerAgent *,BSTArrayHeapAllocator> pAgentsA;   // 0xe8
     IMovementControllerRegisterInterface *pRegisterInterface;   // 0x100
     void *pDataTracker;   // IMovementAgentDataTracker<IMovementTweenerAgent,MovementTweenerAgentOutputData> *, 0x108
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned char QClassArbiterSaveType();
 };   // 0x110

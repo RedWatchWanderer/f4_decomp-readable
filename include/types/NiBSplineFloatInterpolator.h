@@ -30,4 +30,8 @@ public:
 
     float m_fFloatValue;   // 0x30
     unsigned int m_kFloatCPHandle;   // 0x34
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetPoseValue(float);
 };   // 0x38

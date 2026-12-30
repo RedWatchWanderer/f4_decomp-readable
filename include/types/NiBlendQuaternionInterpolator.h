@@ -11,6 +11,7 @@ class NiQuaternion;
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
 class NiBlendQuaternionInterpolator : public NiBlendInterpolator
 {
 public:
@@ -21,4 +22,9 @@ public:
     bool BlendValues(float, NiObjectNET *, NiQuaternion &);
 
     NiQuaternion m_kQuaternionValue;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiBlendQuaternionInterpolator *, NiCloningProcess &);
+    bool StoreSingleValue(float, NiObjectNET *, NiQuaternion &);
 };   // 0x58

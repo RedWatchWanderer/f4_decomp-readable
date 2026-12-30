@@ -34,4 +34,8 @@ public:
     NiBound kCameraBound;   // 0x1c0
     unsigned int uiAppendState;   // 0x1d0
     NiPointer<NiCamera> spOwnedCamera;   // 0x1d8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void DoParabolicCulling(NiAVObject *);
 };   // 0x1e0

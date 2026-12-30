@@ -27,4 +27,14 @@ public:
     NiPoint3 m_OutTan;   // 0x1c
     NiPoint3 m_A;   // 0x28
     NiPoint3 m_B;   // 0x34
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static int RegisterLoader();
+    static void RegisterSupportedFunctions(int, int);
+    void LoadBinary(NiStream &);
+    static void SaveBinary(NiStream &, NiAnimationKey *);
+    static void Copy(NiAnimationKey *, const NiAnimationKey *);
+    static void DeleteArray(NiAnimationKey *);
+    static bool Equal(const NiAnimationKey &, const NiAnimationKey &);
 };   // 0x40

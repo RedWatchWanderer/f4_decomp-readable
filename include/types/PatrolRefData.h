@@ -6,6 +6,8 @@
 
 class TESForm;
 
+class TESObjectREFR;
+class TESTopicInfo;
 class PatrolRefData
 {
 public:
@@ -13,4 +15,11 @@ public:
 
     float fTimeAtRef;   // 0x0
     PackageEventAction OnPatrol;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Copy(PatrolRefData *);
+    bool Compare(PatrolRefData *);
+    float GetTimeAtRef() const;
+    TESTopicInfo *GetOnPatrolTopicInfo(TESObjectREFR *) const;
 };   // 0x20

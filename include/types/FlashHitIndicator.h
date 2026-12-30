@@ -11,4 +11,8 @@ class FlashHitIndicator : public HUDComponentBase
 public:
     virtual ~FlashHitIndicator();
     virtual bool ProcessHUDMessage(const HUDDataBase &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ShowHitIndicator();
 };   // 0xf8

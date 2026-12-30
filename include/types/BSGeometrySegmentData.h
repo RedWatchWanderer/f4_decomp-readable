@@ -9,6 +9,8 @@ class BSGeometrySegmentFlagData;
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
+class NiObject;
 class BSGeometrySegmentData : public NiObject
 {
 public:
@@ -60,4 +62,15 @@ public:
     unsigned int uiSegToZeroMap;   // 0x38
     bool bSegmentsChanged;   // 0x3c
     bool bIgnoreSegments;   // 0x3d
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSGeometrySegmentData *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    unsigned int QTotalNumPrimitives() const;
+    bool QProcessedCutOffsets() const;
+    float GetValidCutOffset(const unsigned int, const unsigned int, const unsigned int) const;
+    void ClearDrawData();
+    void AddSegmentToDrawDataIfEnabled(const unsigned int);
+    unsigned int QNumDraws() const;
 };   // 0x40

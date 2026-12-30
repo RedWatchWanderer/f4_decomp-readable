@@ -11,6 +11,8 @@ class BSShaderProperty;
 class NiBound;
 class ShadowSceneNode;
 
+class NiLight;
+class NiPoint3;
 class BSShaderPropertyLightData
 {
 public:
@@ -26,4 +28,16 @@ public:
     unsigned int uiShadowAccumFlags;   // 0x4
     unsigned int uiLightListChanged;   // 0x8
     BSTArray<BSLight *,BSTArrayHeapAllocator> lLightList;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int QLightListChanged() const;
+    void SetLightListChanged(unsigned int);
+    unsigned int QShadowAccumFlags() const;
+    bool IsAttachedToLight(BSLight *, NiBound *, unsigned int &) const;
+    bool AreLightsSorted(NiBound *);
+    float GetTotaledLuminanceAtPoint(const NiPoint3 &, NiLight *, unsigned int) const;
+    unsigned int GetNumberofActiveLights() const;
+    void FenceAllLights();
+    bool QAnyShadowAccumFlag() const;
 };   // 0x28

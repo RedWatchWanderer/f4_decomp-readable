@@ -33,4 +33,11 @@ public:
     __declspec(align(8)) uint8_t PerQuestHoursUntilReset[0x30];   // BSTHashMap<TESQuest *,float,BSTDefaultScatterTable>, 0x90
     unsigned int uiNumQuestsToStart;   // 0xc0
     BSTArray<float,BSTArrayHeapAllocator> ChildrenLastRunA;   // 0xc8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AddChild(TESQuest *, int);
+    void RemoveChild(TESQuest *);
+    float GetQuestDaysUntilReset(TESQuest *) const;
+    bool ShouldRunQuest(unsigned int, unsigned int, bool) const;
 };   // 0xe0

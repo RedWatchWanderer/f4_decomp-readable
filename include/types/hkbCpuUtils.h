@@ -7,10 +7,15 @@ class hkaSkeleton;
 class hkbBehaviorGraph;
 class hkbGenerator;
 
+class hkbModifier;
 class hkbCpuUtils
 {
 public:
     static bool canGenerateOnSpu(hkbGenerator *, int, hkbBehaviorGraph &);
     static int computeSpuBytesForBehavior(const hkbBehaviorGraph &);
     static int computeSpuBytesForMirroredSkeleton(const hkaSkeleton &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool canModifyOnSpu(hkbModifier *, hkbBehaviorGraph &);
 };   // 0x1

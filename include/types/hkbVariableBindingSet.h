@@ -28,4 +28,9 @@ public:
     int m_indexOfBindingToEnable;   // 0x20
     hkBool m_hasOutputBinding;   // 0x24
     hkBool m_initializedOffsets;   // 0x25
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void removeAllBindings();
+    void *findBindingByMemberPath(const char *) const;
 };   // 0x28

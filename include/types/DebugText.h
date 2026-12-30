@@ -10,6 +10,7 @@ class NiAVObject;
 class NiColorA;
 class NiNode;
 
+class DebugTextExtraData;
 class DebugText : public IDebugText
 {
 public:
@@ -37,4 +38,11 @@ public:
     int iFontHeight;   // 0x40
     int iHeight[3];   // 0x44
     int iXLocation[3];   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void Free();
+    static bool AddFloatingText(NiNode *, const char *, int, float);
+    static bool AddFloatingText(NiAVObject *, const char *, int, float);
+    static DebugTextExtraData *GetFloatingText(NiNode *, const char *, int, int &);
 };   // 0x60

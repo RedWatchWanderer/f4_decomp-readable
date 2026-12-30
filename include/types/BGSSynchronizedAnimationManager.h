@@ -38,4 +38,8 @@ public:
     BSReadWriteLock SynchAnimALock;   // 0x30
     int AtomicSyncLock;   // 0x38
     BSSpinLock InternalsLock;   // 0x3c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ClearAllSyncAnimData();
 };   // 0x48

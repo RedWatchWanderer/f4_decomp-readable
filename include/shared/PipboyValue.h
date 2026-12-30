@@ -11,4 +11,8 @@ public:
     void ClearDirtyToCompanion();
     void SetDirty();
     void SetDirtyToGame();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetDirtyToCompanion();
 };

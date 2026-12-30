@@ -35,4 +35,8 @@ public:
     BSTArray<unsigned int,BSTArrayHeapAllocator> TrackHistoryA;   // 0x18
     BSTArray<BSIMusicTrack *,BSTArrayHeapAllocator> TracksA;   // 0x30
     int eTypeStatus;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QPlaysOnce() const;
 };   // 0x50

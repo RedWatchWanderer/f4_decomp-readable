@@ -20,4 +20,9 @@ public:
     virtual int ProcessEvent(const TESWaitStartEvent &, BSTEventSource<TESWaitStartEvent> *);
     virtual int ProcessEvent(const TESSleepStopEvent &, BSTEventSource<TESSleepStopEvent> *);
     virtual int ProcessEvent(const TESSleepStartEvent &, BSTEventSource<TESSleepStartEvent> *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SwitchToLoadedSet();
+    void SwitchToUnloadedSet();
 };   // 0x28

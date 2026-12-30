@@ -17,4 +17,8 @@ public:
     bool RequestObjectExistence(BGSTerrainNode *);
 
     BSTArray<BGSQueuedTerrainUpdate *,BSTArrayHeapAllocator> PendingUpdates;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool CheckForRedundantUpdates(BGSTerrainNode *, const int &);
 };   // 0x18

@@ -7,10 +7,16 @@
 
 class CombatPath;
 
+class BGSLoadFormBuffer;
 class CombatBehaviorFindValidLocation : public CombatBehaviorAction
 {
 public:
     void Enter();
 
     NiPointer<CombatPath> spPath;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Update();
+    void LoadGame(BGSLoadFormBuffer *);
 };   // 0x8

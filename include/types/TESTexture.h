@@ -10,6 +10,8 @@
 class BaseFormComponent;
 class TESFile;
 
+class TESForm;
+class TESObjectREFR;
 class TESTexture : public BaseFormComponent
 {
 public:
@@ -26,4 +28,14 @@ public:
     static void LoadTextureChunk(TESTexture *, TESFile *);
 
     BSFixedString TextureName;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool CompareComponent(BaseFormComponent *);
+    static unsigned int GetTextureNameLength(TESForm *);
+    unsigned int GetTextureNameLength() const;
+    static const char *GetTextureName(TESForm *, TESObjectREFR *);
+    const char *GetTextureName() const;
+    static const char *NormalFileToRegularFile(BSStringT<char,-1,DynamicMemoryManagementPol> &, const char *);
+    static const char *GetMessageIconName(TESForm *, TESObjectREFR *);
 };   // 0x10

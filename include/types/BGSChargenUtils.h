@@ -131,4 +131,21 @@ public:
     bool bPlayableOnly;   // 0x519
     __declspec(align(8)) uint8_t CharacterCustomizationTextureArraysHandles[0x20];   // BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B, 0x520
     __declspec(align(8)) uint8_t spCustomizationData[0x8];   // BSTSmartPointer<BSFaceGenUtils::FaceGenData,BSTSmartPointerIntrusiveRefCount>, 0x540
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void RandomizeAll();
+    void ResetAll();
+    void CopyToNPC(TESNPC &);
+    float GetBodyMorphRegionValue(unsigned int) const;
+    void SetBodyMorphRegionValue(unsigned int, float);
+    void ResetBodyMorphRegions();
+    void RandomizeBodyMorphRegions();
+    unsigned int QComplexionCount() const;
+    void RandomizeHead();
+    void ResetFacialBoneRegion(unsigned int);
+    void ResetFacialMorphSliders();
+    int GetFacePartCustomizationEntrySlot(unsigned int, unsigned int) const;
+    void ForceFullUpdate();
+    void ClearSaveData();
 };   // 0x548

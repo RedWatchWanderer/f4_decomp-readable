@@ -23,6 +23,7 @@ struct hkbRagdollControllerInstanceSetup;
 struct hkbRagdollControllerSetup;
 class hkbRagdollInterface;
 
+class hkClass;
 class hkbPhysicsInterface : public hkReferencedObject, public hkbSpatialQueryInterface
 {
 public:
@@ -64,4 +65,8 @@ public:
     hkSimplePropertyValue getRigidBodyProperty(hkReferencedObject *, unsigned short) const;
     void setRigidBodyProperty(hkReferencedObject *, unsigned short, hkSimplePropertyValue) const;
     void removeConstraint(hkReferencedObject *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x18

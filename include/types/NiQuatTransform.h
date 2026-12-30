@@ -9,6 +9,7 @@ class NiMatrix3;
 class NiPoint3;
 class NiQuaternion;
 
+class NiStream;
 class NiQuatTransform
 {
 public:
@@ -34,4 +35,9 @@ public:
     NiPoint3 m_kTranslate;   // 0x0
     NiQuaternion m_kRotate;   // 0xc
     float m_fScale;   // 0x1c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadBinary(NiStream &);
+    void SaveBinary(NiStream &);
 };   // 0x20

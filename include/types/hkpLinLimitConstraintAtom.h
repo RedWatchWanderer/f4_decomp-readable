@@ -6,6 +6,7 @@
 
 struct hkpConstraintAtom;
 
+struct hkpConstraintInfo;
 struct hkpLinLimitConstraintAtom : public hkpConstraintAtom
 {
 public:
@@ -16,4 +17,8 @@ public:
     float m_min;   // 0x4
     float m_max;   // 0x8
     unsigned char m_padding[4];   // 0xc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void addToConstraintInfo(hkpConstraintInfo &) const;
 };   // 0x10

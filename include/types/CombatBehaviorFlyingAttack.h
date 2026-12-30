@@ -11,6 +11,8 @@ class CombatDisableActionController;
 class CombatPath;
 class CombatTargetSelectorFixed;
 
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
 class CombatBehaviorFlyingAttack : public CombatBehaviorAction
 {
 public:
@@ -22,4 +24,9 @@ public:
     NiPointer<CombatDisableActionController> spDisableActionController;   // 0x10
     NiPoint3 TargetLocation;   // 0x18
     AITimer CheckTargetTimer;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
+    void LoadGame(BGSLoadFormBuffer *);
 };   // 0x30

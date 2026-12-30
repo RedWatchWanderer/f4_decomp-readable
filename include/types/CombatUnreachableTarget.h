@@ -8,6 +8,7 @@
 class BGSSaveFormBuffer;
 class BGSWorldLocation;
 
+class BGSLoadFormBuffer;
 class CombatUnreachableTarget
 {
 public:
@@ -19,4 +20,8 @@ public:
     BGSWorldLocation TargetLocation;   // 0x8
     float fDistance;   // 0x20
     AITimeStamp fTimeStamp;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadGame(BGSLoadFormBuffer *);
 };   // 0x28

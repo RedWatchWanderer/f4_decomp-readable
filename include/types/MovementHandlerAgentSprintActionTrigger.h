@@ -8,6 +8,7 @@
 class IMovementControllerRegisterInterface;
 struct MovementHandlerAgentUpdateDataSmallDelta;
 
+class BSFixedString;
 class MovementHandlerAgentSprintActionTrigger : public MovementHandlerAgent, public IMovementSetSprinting
 {
 public:
@@ -21,4 +22,11 @@ public:
     int eState;   // 0x38
     bool bWantSprinting;   // 0x3c
     bool bCrippled;   // 0x3d
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassAgentType();
+    static unsigned char QClassAgentSaveType();
+    bool GetIsSprinting() const;
+    bool GetWantSprintingInternal() const;
 };   // 0x40

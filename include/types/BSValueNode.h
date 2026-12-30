@@ -27,4 +27,11 @@ public:
     NiTFlags<unsigned char,BSValueNode> m_uFlags;   // 0x140
     int iValue;   // 0x144
     NiPointer<NiObject> spReservedObject;   // 0x148
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
+    void SetValue(int);
+    void SetUsePlayerAdjust(bool);
+    bool GetUsePlayerAdjust();
 };   // 0x150

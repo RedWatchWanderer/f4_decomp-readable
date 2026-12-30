@@ -34,4 +34,10 @@ public:
     unsigned char m_ucSizes[3];   // 0x2c
     NiFloatKey *m_apkKeys[3];   // 0x30
     unsigned int m_uiLastIdx[3];   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void RegisterSupportedFunctions(int, int);
+    static bool Insert(float, NiAnimationKey *&, unsigned int &);
+    static void FillDerivedVals(NiAnimationKey *, unsigned int, unsigned char);
 };   // 0x58

@@ -43,4 +43,9 @@ public:
     unsigned char m_ucVOffsetSize;   // 0x65
     unsigned char m_ucUTilingSize;   // 0x66
     unsigned char m_ucVTilingSize;   // 0x67
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ReplaceVTilingAnim(NiFloatKey *, unsigned int, int);
+    void GuaranteeKeysAtStartAndEnd(float, float);
 };   // 0x68

@@ -12,4 +12,9 @@ public:
     virtual ~IiStateTaggingListenerSingleton();
     virtual void OnStateListenerEnterImpl(const hkbContext &, const hkbStateMachine &, int, int);
     virtual void OnStateListenerExitImpl(const hkbContext &, const hkbStateMachine &, int, int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void OnStateListenerEnter(const hkbContext &, const hkbStateMachine &, int, int);
+    static void OnStateListenerExit(const hkbContext &, const hkbStateMachine &, int, int);
 };   // 0x8

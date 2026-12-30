@@ -6,6 +6,7 @@
 
 struct hkpConstraintAtom;
 
+struct hkpConstraintInfo;
 struct hkpLinFrictionConstraintAtom : public hkpConstraintAtom
 {
 public:
@@ -16,4 +17,8 @@ public:
     unsigned char m_frictionAxis;   // 0x3
     float m_maxFrictionForce;   // 0x4
     unsigned char m_padding[8];   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void addToConstraintInfo(hkpConstraintInfo &) const;
 };   // 0x10

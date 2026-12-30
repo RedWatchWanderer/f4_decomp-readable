@@ -10,6 +10,7 @@ class NiCamera;
 class NiRTTI;
 class NiVisibleArray;
 
+class NiCloningProcess;
 class NiAccumulator : public NiObject
 {
 public:
@@ -23,4 +24,9 @@ public:
     virtual const NiRTTI *GetRTTI() const;
 
     const NiCamera *m_pkCamera;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiAccumulator *, NiCloningProcess &);
+    bool IsAccumulating() const;
 };   // 0x18

@@ -16,6 +16,8 @@ struct DistanceFromPointToPathInfo;
 class NiPoint3;
 class NiPoint3A;
 
+class BSPathingSpline;
+class BSPathingStreamWrite;
 class BSPathingSolution : public BSIntrusiveRefCounted
 {
 public:
@@ -80,4 +82,15 @@ public:
     float fGoalRadius;   // 0xa8
     bool bIncompletePath;   // 0xac
     bool bRequestGoalUnused;   // 0xad
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Write(BSPathingStreamWrite &) const;
+    unsigned int GetType() const;
+    static unsigned int GetClassType();
+    float ComputeDistanceToNode(unsigned int) const;
+    void PresizeVirtualPathingNodes(unsigned int);
+    unsigned int InsertPathingNode(const unsigned int, const BSPathingNode &);
+    void MakeSplineForNodes(unsigned int, BSPathingSpline &) const;
+    unsigned int GetVirtualPathingNodeIndex(const BSVirtualPathingNode *) const;
 };   // 0xb0

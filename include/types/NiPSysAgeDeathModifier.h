@@ -10,6 +10,8 @@ class NiPSysSpawnModifier;
 class NiPoint3;
 class NiRTTI;
 
+class NiCloningProcess;
+class NiObject;
 class NiPSysAgeDeathModifier : public NiPSysModifier
 {
 public:
@@ -19,4 +21,9 @@ public:
 
     bool m_bSpawnOnDeath;   // 0x30
     NiPSysSpawnModifier *m_pkSpawnModifier;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysAgeDeathModifier *, NiCloningProcess &);
+    static NiObject *CreateObject();
 };   // 0x40

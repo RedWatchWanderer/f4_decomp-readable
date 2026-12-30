@@ -8,6 +8,7 @@
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
 
+class NiPoint3;
 class PathingCoverLocation : public BSPathingLocation
 {
 public:
@@ -28,4 +29,9 @@ public:
     bool bRightEdgeOpen;   // 0x60
     unsigned char cEdge;   // 0x61
     unsigned char cState;   // 0x62
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsLeftSideClosest(const NiPoint3 &) const;
+    unsigned int GetKey();
 };   // 0x68

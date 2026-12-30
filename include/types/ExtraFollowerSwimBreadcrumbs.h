@@ -20,4 +20,8 @@ public:
     NiPoint3 LeaderLocation;   // 0x1c
     unsigned int LeaderNavMeshID;   // 0x28
     BSSimpleList<ExtraFollowerSwimBreadcrumb *> CrumbList;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const ExtraFollowerSwimBreadcrumb *GetFirstCrumb();
 };   // 0x40

@@ -26,4 +26,8 @@ public:
     __declspec(align(4)) uint8_t hActor[0x4];   // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >, 0x34
     NiPointer<NiAVObject> spNodeToFollow;   // 0x38
     BSReadWriteLock Lock;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned char QClassAgentSaveType();
 };   // 0x48

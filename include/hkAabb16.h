@@ -8,6 +8,7 @@
 #include "f4_common.h"
 
 class hkVector4f;
+class hkClass;
 struct hkAabb16
 {
     unsigned short m_min[3];   // 0x0
@@ -41,4 +42,8 @@ public:
     void getCenter2(hkVector4f &) const;
     void getCenter2(unsigned int *) const;
     static unsigned int yzDisjoint(const hkAabb16 &, const hkAabb16 &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };

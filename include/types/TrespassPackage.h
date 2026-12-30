@@ -19,4 +19,10 @@ public:
     int iCrimeNumber;   // 0xd8
     int iwarninglevel;   // 0xdc
     int iNumberActors;   // 0xe0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    TESForm *GetTrespassOwner();
+    void SetCrimeNumber(int);
+    void ModNumberActors(int);
 };   // 0xe8

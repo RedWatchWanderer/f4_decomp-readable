@@ -16,4 +16,8 @@ public:
     virtual hkbAnimationBindingWithTriggers *GetBindingForDynamicClipImpl(const hkbContext &, hkbClipGenerator &);
     virtual void DeactivateDynamicClipImpl(const hkbContext &, hkbClipGenerator &);
     virtual hkBool CheckLoadingClipImpl(const hkbContext &, hkbClipGenerator &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static hkBool CheckLoadingClip(const hkbContext &, hkbClipGenerator &);
 };   // 0x8

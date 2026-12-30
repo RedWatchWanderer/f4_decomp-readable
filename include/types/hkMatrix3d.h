@@ -8,6 +8,8 @@ class hkQuaterniond;
 class hkSimdDouble64;
 class hkVector4d;
 
+struct hkResult;
+class hkRotationd;
 class hkMatrix3d
 {
 public:
@@ -25,4 +27,24 @@ public:
     hkVector4d m_col0;   // 0x0
     hkVector4d m_col1;   // 0x20
     hkVector4d m_col2;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const hkVector4d &getColumn(int) const;
+    hkVector4d &getColumn(int);
+    bool isSymmetric(double) const;
+    hkResult invert(double);
+    void setInverse(const hkMatrix3d &);
+    void setInverseSymmetric(const hkMatrix3d &);
+    void invertSymmetric();
+    void transpose();
+    void setTranspose(const hkMatrix3d &);
+    void _setTranspose(const hkMatrix3d &);
+    void setMulInverse(const hkMatrix3d &, const hkRotationd &);
+    void setMulInverseMul(const hkRotationd &, const hkMatrix3d &);
+    void setTransposeMul(const hkMatrix3d &, const hkMatrix3d &);
+    void changeBasis(const hkRotationd &);
+    hkResult diagonalizeSymmetric(hkRotationd &, hkVector4d &, int, double) const;
+    hkResult diagonalizeSymmetricWarmStart(hkMatrix3d &, hkVector4d &, int, double) const;
+    void diagonalizeSymmetricApproximation(hkRotationd &, hkVector4d &, int) const;
 };   // 0x60

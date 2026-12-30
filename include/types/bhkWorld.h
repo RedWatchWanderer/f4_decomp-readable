@@ -28,6 +28,9 @@ class hknpRagdoll;
 class hknpRagdollData;
 struct hknpWorldCinfo;
 
+class hclBSClothParameterizedWindAction;
+class hknpPhysicsSystemData;
+class hknpWorld;
 class bhkWorld : public NiObject
 {
 public:
@@ -96,4 +99,20 @@ public:
     bool bGlobalWindActivated;   // 0x170
     bool bAdded;   // 0x171
     bool bEnabled;   // 0x172
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const hkVector4f &GethkOrigin() const;
+    void FinishClothStep();
+    static bhkWorld *Getbhk(const hknpWorld *);
+    static bhkWorld *Getbhk(const hknpBSWorld *);
+    static void SetRecFunction(int, void *);
+    static void *GetRecFunction(int);
+    bool SaveSnapshot(const char *);
+    static void SetMaxPickTimeNormal(float);
+    static void SetMaxPickTimeVATS(float);
+    hknpPhysicsSystem *CreatePhysicsSystemInstance(hknpPhysicsSystemData &, const hkTransformf &);
+    static unsigned int QNumClothUpdateSteps();
+    static float QStepTime();
+    static hclBSClothParameterizedWindAction *GetRandomWindActionFromPool();
 };   // 0x180

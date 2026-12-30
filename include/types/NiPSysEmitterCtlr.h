@@ -42,4 +42,8 @@ public:
     float m_fLastScaledTime;   // 0x70
     float fFracParticle;   // 0x74
     bool m_bLastActive;   // 0x78
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned short QLimitParticles();
 };   // 0x80

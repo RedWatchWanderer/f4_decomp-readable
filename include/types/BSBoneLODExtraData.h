@@ -9,6 +9,7 @@
 class BSBoneLODTuple;
 class BSFixedString;
 
+class NiObject;
 class BSBoneLODExtraData : public NiExtraData
 {
 public:
@@ -17,4 +18,11 @@ public:
     void AddBoneLODData(const BSBoneLODTuple &);
 
     BSTArray<BSBoneLODTuple,BSTArrayHeapAllocator> BoneLODA;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
+    static const BSFixedString &QTag();
+    const unsigned int QNumBoneLOD() const;
+    const BSBoneLODTuple &QBoneLOD(unsigned int) const;
 };   // 0x30

@@ -10,6 +10,7 @@ class NiObject;
 class NiRTTI;
 class NiTexture;
 
+class NiAVObject;
 class BSBloodSplatterShaderProperty : public BSShaderProperty
 {
 public:
@@ -21,4 +22,11 @@ public:
     NiPointer<NiTexture> spTexture[3];   // 0x70
     int eTextureClampMode;   // 0x88
     float *pfFadeAlpha;   // 0x90
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadTexture(unsigned int, const char *);
+    NiTexture *QTexture(unsigned int) const;
+    void SetAlphaSource(float *);
+    static void SetFadeSourceRecurse(NiAVObject *, float *);
 };   // 0x98

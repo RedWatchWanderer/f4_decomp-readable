@@ -12,6 +12,8 @@ struct LEVELED_OBJECT;
 class TESForm;
 class TESGlobal;
 
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
 class TESLeveledList : public BaseFormComponent
 {
 public:
@@ -51,4 +53,13 @@ public:
     unsigned char cChanceNone;   // 0x2a
     unsigned char cLLFlags;   // 0x2b
     unsigned char cMaxUseAllCount;   // 0x2c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned char QLeveledListSize() const;
+    unsigned char QScriptAddedListSize() const;
+    void *QKeywordChanceData() const;
+    void SaveGame(BGSSaveFormBuffer *);
+    void LoadGame(BGSLoadFormBuffer *);
+    void Revert(BGSLoadFormBuffer *);
 };   // 0x30

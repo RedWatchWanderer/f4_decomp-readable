@@ -9,6 +9,7 @@
 class BSFixedString;
 class NiStream;
 
+class BSGeometrySegmentFlagData;
 class BSGeometrySegmentSharedData : public BSIntrusiveRefCounted
 {
 public:
@@ -23,4 +24,9 @@ public:
     void *pPerSegmentSharedData;   // BSGeometrySegmentSharedData::PerSegmentSharedData *, 0x20
     BSGeometrySegmentFlagData SegmentsEnabledData;   // 0x28
     bool bProcessedCutOffsets;   // 0x60
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ClearValidCutOffsets();
+    BSGeometrySegmentFlagData &QSegmentsEnabledData();
 };   // 0x68

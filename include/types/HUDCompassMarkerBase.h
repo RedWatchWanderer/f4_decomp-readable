@@ -15,4 +15,8 @@ public:
     void UpdateCompassMarkerDisplay(float, float, float);
 
     bool bShowHUDWarningColor;   // 0xb0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetCompassMarkerColor();
 };   // 0xb8

@@ -24,4 +24,8 @@ public:
     NiColorKey *m_pkKeys;   // 0x18
     int m_eType;   // 0x20
     unsigned char m_ucKeySize;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void GuaranteeKeysAtStartAndEnd(float, float);
 };   // 0x28

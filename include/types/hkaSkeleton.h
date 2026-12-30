@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include "types/hkStringPtr.h"
 
+class hkClass;
 class hkaSkeleton : public hkReferencedObject
 {
 public:
@@ -20,4 +21,8 @@ public:
     __declspec(align(8)) uint8_t m_floatSlots[0x10];   // hkArray<hkStringPtr,hkContainerHeapAllocator>, 0x58
     __declspec(align(8)) uint8_t m_localFrames[0x10];   // hkArray<hkaSkeleton::LocalFrameOnBone,hkContainerHeapAllocator>, 0x68
     __declspec(align(8)) uint8_t m_partitions[0x10];   // hkArray<hkaSkeleton::Partition,hkContainerHeapAllocator>, 0x78
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x88

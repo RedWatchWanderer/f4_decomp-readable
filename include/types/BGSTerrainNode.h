@@ -58,4 +58,14 @@ public:
     short sBaseCellX;   // 0x48
     short sBaseCellY;   // 0x4a
     float fFade;   // 0x4c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    short GetX() const;
+    short GetY() const;
+    BGSTerrainNode *GetNodeForPoint(const NiPoint3 &, const unsigned int);
+    static float DistToSquareSq(const NiPoint2 &, const float, const NiPoint2 &);
+    bool ShouldLoadBlock(const NiPoint3 &);
+    bool ShouldLoadTrees(const NiPoint3 &);
+    bool GetInRangeSq(const NiPoint3 &, float);
 };   // 0x50

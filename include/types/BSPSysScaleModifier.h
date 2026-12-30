@@ -18,4 +18,9 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &);
 
     NiPointer<BSTableCurve> spTableCurve;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSPSysScaleModifier *, NiCloningProcess &);
+    static NiObject *CreateObject();
 };   // 0x38

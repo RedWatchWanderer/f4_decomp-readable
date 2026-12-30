@@ -35,4 +35,9 @@ public:
     void SetEffectInputs(int, int, int, int, int);
     void SetEffectInputs(int, int, int);
     void SetTexture(int, ImageSpaceTexture *, int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool UseDynamicResolution();
+    void SetVSTexture(int, ImageSpaceTexture *, int);
 };

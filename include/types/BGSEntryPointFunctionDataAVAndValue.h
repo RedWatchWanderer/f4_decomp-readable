@@ -14,4 +14,11 @@ public:
 
     ActorValueInfo *pActorValue;   // 0x18
     float fValue;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const ActorValueInfo *QActorValue() const;
+    float QValue();
+    void SetActorValue(ActorValueInfo *);
+    void SetValue(float);
 };   // 0x28

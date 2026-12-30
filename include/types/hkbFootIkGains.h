@@ -3,6 +3,7 @@
 #pragma once
 #include "f4_common.h"
 
+class hkClass;
 struct hkbFootIkGains
 {
 public:
@@ -18,4 +19,8 @@ public:
     float m_hipOrientationGain;   // 0x24
     float m_maxKneeAngleDifference;   // 0x28
     float m_ankleOrientationGain;   // 0x2c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x30

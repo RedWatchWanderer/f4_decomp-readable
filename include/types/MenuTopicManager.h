@@ -65,4 +65,19 @@ public:
     bool bSpeechChallengeAlwaysFail;   // 0x58
     bool overSceneActor;   // 0x59
     bool bForceCameraRotationonStart;   // 0x5a
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetDialogueMenuOpen(bool);
+    void SetDialogueMenuSlow(bool);
+    void ResetLookTimer();
+    bool StopRotation();
+    void StartCamera();
+    void StopCamera();
+    void LoadGame(BGSLoadGameBuffer *);
+    void Revert(BGSLoadGameBuffer *);
+    bool QLeaveOpen();
+    bool QReady3rdPersonCamera();
+    void SetReady3rdPersonCamera(bool);
+    void SetForceCameraRotation(bool);
 };   // 0x60

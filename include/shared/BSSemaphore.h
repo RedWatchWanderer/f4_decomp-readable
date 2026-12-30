@@ -11,4 +11,8 @@ public:
     int Signal(int);
     int Signal();
     int Wait(int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool Test();
 };

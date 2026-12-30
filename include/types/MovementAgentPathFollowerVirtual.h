@@ -12,6 +12,7 @@
 class IMovementControllerRegisterInterface;
 struct MovementPlannerUpdateDataLargeDelta;
 
+class BSFixedString;
 class MovementAgentPathFollowerVirtual : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementQueryPathFollowing, public IMovementSetPathFollowing
 {
 public:
@@ -26,4 +27,9 @@ public:
     __declspec(align(8)) uint8_t spRequest[0x8];   // BSTSmartPointer<BSPathingRequest,BSTSmartPointerIntrusiveRefCount>, 0x48
     __declspec(align(8)) uint8_t spPath[0x8];   // BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>, 0x50
     IMovementControllerRegisterInterface *pRegisterInterface;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassAgentType();
+    static unsigned char QClassAgentSaveType();
 };   // 0x60

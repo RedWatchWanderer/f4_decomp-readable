@@ -15,4 +15,10 @@ public:
     unsigned char uiNumTexturesSRGB;   // 0x50
     char cPercentage;   // 0x51
     char cFlags;   // 0x52
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetFileName(const char *);
+    void Copy(BGSDebrisData *);
+    bool GetHasCollisionData();
 };   // 0x58

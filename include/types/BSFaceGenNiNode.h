@@ -17,6 +17,7 @@ class NiObject;
 class NiRTTI;
 class NiUpdateData;
 
+class NiMatrix3;
 class BSFaceGenNiNode : public NiNode
 {
 public:
@@ -45,4 +46,11 @@ public:
     float fLastTime;   // 0x178
     unsigned short usFlags;   // 0x17c
     __declspec(align(8)) uint8_t SourceModel[0x8];   // BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo, 0x180
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetBaseRotation(const NiMatrix3 &);
+    bool QMorphLoaded(unsigned char) const;
+    void ResetFaceBaseMorphData();
+    void ClearMorphingDataFromChildren();
 };   // 0x190

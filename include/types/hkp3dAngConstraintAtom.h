@@ -6,6 +6,7 @@
 
 struct hkpConstraintAtom;
 
+struct hkpConstraintInfo;
 struct hkp3dAngConstraintAtom : public hkpConstraintAtom
 {
 public:
@@ -13,4 +14,8 @@ public:
     int numSolverResults() const;
 
     unsigned char m_padding[14];   // 0x2
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void addToConstraintInfo(hkpConstraintInfo &) const;
 };   // 0x10

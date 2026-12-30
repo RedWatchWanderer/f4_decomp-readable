@@ -24,4 +24,9 @@ public:
     void Remove(TESFile *);
     void RemoveLast();
     void RemoveNonMasters();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void KillAll();
+    TESFile *GetMaster(bool) const;
 };

@@ -32,4 +32,9 @@ public:
     BSRenderPass *pDepthRenderPass;   // 0x100
     BSShaderPropertyLightData kLightData;   // 0x108
     __declspec(align(8)) uint8_t kDepthRenderPassList[0x8];   // BSShaderProperty::RenderPassArray, 0x130
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSGrassShaderProperty *, NiCloningProcess &);
+    void SetWavePeriod(float);
 };   // 0x138

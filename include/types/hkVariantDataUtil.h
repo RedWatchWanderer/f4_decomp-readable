@@ -50,4 +50,14 @@ public:
     static void convertTypeToTypeArray(int, const void *, int, void *, int);
     static void stridedCopy(const void *, int, void *, int, int, int);
     static void convertArray(const hkStridedBasicArray &, const hkStridedBasicArray &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static float getReal(int, const void *);
+    static const char *getString(int, const void *);
+    static void deleteInstance(const hkTypeInfoRegistry *, const hkClass &, void *);
+    static void finishObjectWithoutTracker(const hkTypeInfoRegistry *, const hkClass &, void *);
+    static void clearArray(const hkTypeInfoRegistry *, void *, int, const hkClass *);
+    static int getArraySize(void *);
+    static void *reserveArray(void *, int, const hkClass *, int);
 };   // 0x1

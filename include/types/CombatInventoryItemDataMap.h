@@ -6,6 +6,7 @@
 class BGSLoadFormBuffer;
 class BGSObjectInstance;
 
+class BGSSaveFormBuffer;
 class CombatInventoryItemDataMap
 {
 public:
@@ -16,4 +17,8 @@ public:
     void LoadGame(BGSLoadFormBuffer *);
 
     __declspec(align(8)) uint8_t Map[0x30];   // BSTHashMap<BGSObjectInstance,unsigned int,BSTDefaultScatterTable>, 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x30

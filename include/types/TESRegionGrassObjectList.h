@@ -20,4 +20,8 @@ public:
 
     bool bOwnsTESRegionGrassObjectMemory;   // 0x18
     unsigned int iCount;   // 0x1c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool Add(TESRegionGrassObject *);
 };   // 0x20

@@ -15,4 +15,8 @@ public:
     virtual const char *GetFormEditorID() const;
 
     const BGSRegisteredStoryEvent *pEvent;   // 0x60
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const BGSRegisteredStoryEvent *QEvent() const;
 };   // 0x68

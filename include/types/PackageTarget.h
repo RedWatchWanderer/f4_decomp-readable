@@ -44,4 +44,14 @@ public:
         int eInterruptTarg;   // 0x8
     };
     int iValue;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetTargRefAlias() const;
+    unsigned int GetTargRefCollectionAlias() const;
+    void SetTargRefAlias(unsigned int);
+    void SetTargRefCollectionAlias(unsigned int, int);
+    void SetTargInterruptData(int);
+    void SetTargLinkedRefKeyword(BGSKeyword *);
+    void SetTargKeyword(BGSKeyword *);
 };   // 0x18

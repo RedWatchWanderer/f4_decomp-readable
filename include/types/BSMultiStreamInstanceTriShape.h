@@ -42,4 +42,10 @@ public:
     unsigned int uiCurrentGroupInstanceCount;   // 0x1a0
     unsigned int uiCurrentGroupFloatsPerInstance;   // 0x1a4
     unsigned int uiActiveGroupCount;   // 0x1a8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSMultiStreamInstanceTriShape *, NiCloningProcess &);
+    void SetMaxFar(float);
+    void ShowGroup(unsigned int, bool) const;
 };   // 0x1b0

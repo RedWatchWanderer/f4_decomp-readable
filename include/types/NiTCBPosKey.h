@@ -8,6 +8,7 @@
 class NiAnimationKey;
 class NiStream;
 
+class NiPoint3;
 class NiTCBPosKey : public NiPosKey
 {
 public:
@@ -26,4 +27,16 @@ public:
     NiPoint3 m_DD;   // 0x28
     NiPoint3 m_A;   // 0x34
     NiPoint3 m_B;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static int RegisterLoader();
+    static void RegisterSupportedFunctions(int, int);
+    static void SaveToStream(NiStream &, NiAnimationKey *, unsigned int);
+    static void SaveBinary(NiStream &, NiAnimationKey *);
+    static void Copy(NiAnimationKey *, const NiAnimationKey *);
+    static void DeleteArray(NiAnimationKey *);
+    static float ComputeMaxCurvature(NiAnimationKey *, unsigned int);
+    static bool Equal(const NiAnimationKey &, const NiAnimationKey &);
+    void CalculateDVals(const NiPoint3 &, const NiPoint3 &, float, float);
 };   // 0x4c

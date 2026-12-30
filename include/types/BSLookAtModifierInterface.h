@@ -9,4 +9,9 @@ class BSLookAtModifierInterface : public BSILookAtModifierSingleton, public BSTS
 {
 public:
     virtual ~BSLookAtModifierInterface();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitSDM();
+    static void KillSDM();
 };   // 0x10

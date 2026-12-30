@@ -1,6 +1,7 @@
 // PipboyDataManager: class
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
+#include "BSTEventSink.h"
 #include "f4_common.h"
 #include "BSTSingletonSDM.h"
 #include "types/PipboyLogData.h"
@@ -10,6 +11,7 @@ class BSBinarySerializer;
 class PipboyDataGroup;
 class PipboyMapData;
 
+struct PipboyValueChangedEvent;
 class PipboyDataManager : public BSTSingletonSDM<PipboyDataManager,BSTSingletonSDMOpStaticBuffer>
 {
 public:
@@ -31,4 +33,15 @@ public:
     __declspec(align(8)) uint8_t StatusData[0xe0];   // PipboyStatusData, 0xbe0
     PipboyDataGroup *DataGroups[11];   // 0xcc0
     PipboyThrottleManager ThrottleManager;   // 0xd18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Update();
+    void Populate(bool);
+    bool IsDataAvailable() const;
+    bool IsReadOnly() const;
+    void RegisterSink(BSTEventSink<PipboyValueChangedEvent> &, int);
+    void UnregisterSink(BSTEventSink<PipboyValueChangedEvent> &, int);
+    void LockData();
+    void UnlockData();
 };   // 0xd48

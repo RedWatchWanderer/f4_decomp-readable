@@ -13,4 +13,8 @@ public:
     void Load(TESFile *);
 
     void *pVisData;   // BSBitField<BSBitFieldHeapAllocator> *, 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetVisible(BGSTerrainNode *, const bool);
 };   // 0x8

@@ -31,4 +31,11 @@ public:
     unsigned short sFarFadeEnd;   // 0x16a
     unsigned short sNearFadeBegin;   // 0x16c
     unsigned short sNearFadeEnd;   // 0x16e
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetActiveVertexCount() const;
+    unsigned int GetSubTextureOffsetCount();
+    NiParticlesData *QModelData();
+    bool ShouldSort();
 };   // 0x170

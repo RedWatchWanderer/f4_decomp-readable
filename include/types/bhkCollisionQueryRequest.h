@@ -25,4 +25,8 @@ public:
     unsigned int uiFilter;   // 0x40
     unsigned int uiFlags;   // 0x44
     unsigned int uiResultIdx;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Cancel();
 };   // 0x50

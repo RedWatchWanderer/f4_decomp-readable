@@ -8,6 +8,7 @@
 class IMovementControllerRegisterInterface;
 class NiPoint3;
 
+class BSFixedString;
 class MovementStateFollowPath : public MovementAgent, public MovementStateTransformOverride
 {
 public:
@@ -19,4 +20,9 @@ public:
     virtual void DoGetMovementRotation(NiPoint3 &) const;
 
     IMovementControllerRegisterInterface *pRegisterInterface;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassAgentType();
+    static unsigned char QClassAgentSaveType();
 };   // 0x28

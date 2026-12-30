@@ -15,6 +15,7 @@ class NiPoint3;
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
 class NiPSysBoundUpdateModifier : public NiPSysModifier
 {
 public:
@@ -31,4 +32,8 @@ public:
     short m_sUpdateSkip;   // 0x30
     unsigned short m_usUpdateCount;   // 0x32
     NiBound *m_pkSkipBounds;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysBoundUpdateModifier *, NiCloningProcess &);
 };   // 0x40

@@ -9,6 +9,7 @@
 class BGSSaveGameBuffer;
 class CombatPath;
 
+class BGSLoadGameBuffer;
 class CombatPathRequestWeightedMultiGoal : public CombatPathRequestMultiGoal
 {
 public:
@@ -16,4 +17,9 @@ public:
     void SaveGame(BGSSaveGameBuffer *) const;
 
     BSTArray<float,BSTArrayHeapAllocator> CostArray;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
+    void LoadGame(BGSLoadGameBuffer *);
 };   // 0x20

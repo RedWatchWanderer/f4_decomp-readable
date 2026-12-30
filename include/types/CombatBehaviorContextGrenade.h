@@ -14,6 +14,8 @@ class BGSLoadFormBuffer;
 class CombatProjectileAimController;
 class CombatSuppressiveFireRequest;
 
+class BGSEquipIndex;
+class BGSSaveFormBuffer;
 class CombatBehaviorContextGrenade : public CombatBehaviorContext<CombatBehaviorContextGrenade>, public CombatBehaviorEventSink<CombatBehaviorContextGrenade,CombatSuppressiveFireRequest>
 {
 public:
@@ -29,4 +31,11 @@ public:
     BGSEquipIndex EquipIndex;   // 0x20
     float fExplosionRadius;   // 0x24
     AITimeStamp fLastThrowTimeStamp;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BGSEquipIndex QEquipIndex() const;
+    const NiPointer<CombatProjectileAimController> &QAimController() const;
+    float QExplosionRadius() const;
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x30

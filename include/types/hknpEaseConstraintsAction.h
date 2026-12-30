@@ -20,4 +20,8 @@ public:
     float m_timePassed;   // 0x2c
     __declspec(align(8)) uint8_t m_constraintIds[0x10];   // hkArray<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>,hkContainerHeapAllo, 0x30
     __declspec(align(8)) uint8_t m_originalLimits[0x10];   // hkArray<float,hkContainerHeapAllocator>, 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float getDuration() const;
 };   // 0x50

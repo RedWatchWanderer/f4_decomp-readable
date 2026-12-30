@@ -37,4 +37,9 @@ public:
     BSReadWriteLock Lock;   // 0x68
     unsigned int MyID;   // 0x70
     IMovementPathManagerDataTracker *pDataTracker;   // 0x78
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned char QClassArbiterSaveType();
+    void ProcessAgentResult(int, bool &);
 };   // 0x80

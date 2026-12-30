@@ -65,4 +65,17 @@ public:
     static float GetWeaponDisplayRange(const BGSObjectInstanceT<TESObjectWEAP> &);
     static float GetWeaponDisplayRateOfFire(const TESObjectWEAP &, void *);
     static float GetWeaponDisplayAccuracy(const BGSObjectInstanceT<TESObjectWEAP> &, Actor *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static float CalcWeaponDamagePerSecond(TESForm *, TESForm *, const BGSObjectInstanceT<TESObjectWEAP> &, const TESAmmo *);
+    static float CalcArmorSkillFactor(const ActorValueOwner *, float);
+    static float GetArrowGravity(float, float, int);
+    static float CalcArrowPower(float, float);
+    static float GetArrowPowerSpeedMult(float);
+    static float GetInitialTargetValue(float, float, float, float, float);
+    static float GetBaseChanceToHitFromSize(float);
+    static float CalculateActorAccuracyMult(const Actor &);
+    static unsigned int GetNumCrippledForCondition(const Actor &, const ActorValueInfo &);
+    static void CalcWeaponRanges(Actor *, const BGSObjectInstanceT<TESObjectWEAP> &, float &, float &);
 };   // 0x1

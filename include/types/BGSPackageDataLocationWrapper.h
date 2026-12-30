@@ -11,6 +11,7 @@ class IPackageData;
 class TESFile;
 class TESForm;
 
+class BSFixedString;
 class BGSPackageDataLocationWrapper : public IPackageDataAIWorldLocationHandle
 {
 public:
@@ -22,4 +23,8 @@ public:
     virtual void InitLoadGame(BGSLoadFormBuffer *);
 
     const IAIWorldLocation *pLocation;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QTypeS();
 };   // 0x18

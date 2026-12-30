@@ -28,4 +28,10 @@ public:
     float fTexRatio0[4];   // 0x350
     float fTexRatio1[4];   // 0x360
     bool bIsLoaded;   // 0x370
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsLoaded();
+    float Bias(const float, const float);
+    float Gain(const float, const float);
 };   // 0x378

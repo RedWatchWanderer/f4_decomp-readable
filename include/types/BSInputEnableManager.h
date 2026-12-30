@@ -48,4 +48,14 @@ public:
     __declspec(align(8)) uint8_t kLayerWrappers[0x18];   // BSTArray<BSTSmartPointer<BSInputEnableLayer,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeap, 0x148
     BSTArray<BSFixedString,BSTArrayHeapAllocator> kDebugNames;   // 0x160
     bool IsCurrentlyInSaveLoad;   // 0x178
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void RegisterForLayerDestroyed(BSTEventSink<InputEnableLayerDestroyedEvent> *);
+    void UnregisterForLayerDestroyed(BSTEventSink<InputEnableLayerDestroyedEvent> *);
+    void ForceUserEventEnabled(unsigned int, bool);
+    void ForceOtherEventEnabled(unsigned int, bool);
+    void ClearForcedState();
+    void StartSaveLoad();
+    void ResetLayer(unsigned int);
 };   // 0x180

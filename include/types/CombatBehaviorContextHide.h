@@ -5,6 +5,8 @@
 #include "types/BGSWorldLocation.h"
 #include "types/CombatBehaviorContextFlee.h"
 
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
 class CombatBehaviorContextHide : public CombatBehaviorContextFlee
 {
 public:
@@ -13,4 +15,9 @@ public:
 
     BGSWorldLocation UnreachableTargetWorldLoc;   // 0x0
     float fUnreachableTargetDistance;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
+    void LoadGame(BGSLoadFormBuffer *);
 };   // 0x20

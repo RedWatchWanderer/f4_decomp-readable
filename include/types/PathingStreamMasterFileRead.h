@@ -27,4 +27,8 @@ public:
 
     char *pPointer;   // 0x8
     TESFile *pFile;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
 };   // 0x18

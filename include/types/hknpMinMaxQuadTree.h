@@ -7,6 +7,7 @@
 class hkSimdFloat32;
 class hkVector4f;
 
+class hkClass;
 struct hknpMinMaxQuadTree
 {
 public:
@@ -20,4 +21,8 @@ public:
     hkVector4f m_offset;   // 0x10
     float m_multiplier;   // 0x20
     float m_invMultiplier;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x30

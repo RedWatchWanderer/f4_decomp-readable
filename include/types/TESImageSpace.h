@@ -23,4 +23,9 @@ public:
     ImageSpaceBaseData Data;   // 0x20
     TESTexture LutTexture;   // 0x78
     NiPointer<NiTexture> spLutTexture;   // 0x88
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void MakeDefaultInterior();
+    void MakeDefaultExterior();
 };   // 0x90

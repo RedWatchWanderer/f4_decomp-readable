@@ -10,6 +10,7 @@ class NiPSysData;
 class NiPoint3;
 class NiRTTI;
 
+class NiCloningProcess;
 class BSParentVelocityModifier : public NiPSysModifier
 {
 public:
@@ -24,4 +25,10 @@ public:
     float fDamping;   // 0x38
     NiPoint3 pntLast;   // 0x3c
     NiPoint3 velLast;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSParentVelocityModifier *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    void SetPercentage(float);
 };   // 0x58

@@ -9,6 +9,8 @@ struct ConditionCheckParams;
 class TESFile;
 class TESObjectREFR;
 
+class TESForm;
+class TESGlobal;
 class TESConditionItem
 {
 public:
@@ -21,4 +23,16 @@ public:
 
     TESConditionItem *pNext;   // 0x0
     CONDITION_ITEM_DATA Data;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void InitItem(TESForm *);
+    bool Compare(const TESConditionItem *) const;
+    void SetHasAliasParams(bool);
+    void SetHasPackDataParams(bool);
+    void SetValueIsGlobal(bool);
+    TESGlobal *GetComparisonValueGlobal() const;
+    void SetComparisonValueFloat(float);
+    void SetComparisonValueGlobal(TESGlobal *);
+    void SetComparisonCondition(int);
 };   // 0x38

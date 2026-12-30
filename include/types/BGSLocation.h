@@ -94,4 +94,18 @@ public:
     bool bCleared;   // 0x134
     bool bEverCleared;   // 0x135
     BSReadWriteLock kLocker;   // 0x138
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetEncounterZone(BGSEncounterZone *);
+    bool QLocationCleared() const;
+    bool QLocationEverCleared() const;
+    unsigned int GetBossCount() const;
+    bool QLoaded() const;
+    float GetKeywordData(BGSKeyword *) const;
+    void OutputSpecialRefData() const;
+    void AddNewUnloadedRef(TESObjectREFR *);
+    static bool IsRefDead(unsigned int);
+    static bool IsRefDestroyed(unsigned int);
+    static void RevertStaticData(BGSLoadGameBuffer *);
 };   // 0x140

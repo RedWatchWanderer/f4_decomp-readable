@@ -31,4 +31,9 @@ public:
     NiAnimationKey *GetKeyAt(unsigned int, unsigned short) const;
     NiAnimationKey *GetAnim(unsigned int &, int &, unsigned char &, unsigned short) const;
     virtual void GetActiveTimeRangeImpl(float &, float &) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void FillDerivedValues(unsigned short);
+    void GetChannelTimeRange(unsigned short, float &, float &) const;
 };   // 0x18

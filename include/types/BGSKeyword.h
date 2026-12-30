@@ -25,4 +25,9 @@ public:
     virtual const char *GetFormEditorID() const;
 
     BSFixedString cFormEditorID;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void KillSDM();
+    static void ClearTypedKeywordArrays();
 };   // 0x28

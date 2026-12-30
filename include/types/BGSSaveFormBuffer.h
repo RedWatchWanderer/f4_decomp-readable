@@ -29,4 +29,8 @@ public:
 
     BGSSaveLoadFormHeader Header;   // 0x18
     TESForm *pForm;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    ENUM_FORM_ID GetFormType();
 };   // 0x30

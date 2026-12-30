@@ -23,4 +23,8 @@ public:
     float fMaxDeceleration;   // 0xcc
     NiPoint3 MaxRotationSpeed;   // 0xd0
     float fAngleAcceleration;   // 0xdc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetDataForActionOrGoal(float &, float &) const;
 };   // 0xe0

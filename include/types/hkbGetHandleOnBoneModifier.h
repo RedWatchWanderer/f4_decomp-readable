@@ -7,6 +7,7 @@
 
 class hkbContext;
 
+class hkClass;
 class hkbGetHandleOnBoneModifier : public hkbModifier
 {
 public:
@@ -17,4 +18,8 @@ public:
     hkStringPtr m_localFrameName;   // 0x60
     short m_ragdollBoneIndex;   // 0x68
     short m_animationBoneIndex;   // 0x6a
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x70

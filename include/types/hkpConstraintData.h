@@ -11,6 +11,7 @@ class hkpConstraintQueryOut;
 struct hkpConstraintRuntime;
 class hkpSolverResults;
 
+class hkClass;
 class hkpConstraintData : public hkReferencedObject
 {
 public:
@@ -37,4 +38,8 @@ public:
     virtual void buildJacobianCallback(const hkpConstraintQueryIn &, const hkpConstraintQueryOut &);
 
     unsigned __int64 m_userData;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x18

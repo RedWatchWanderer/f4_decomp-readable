@@ -13,6 +13,7 @@ class NiNode;
 class NiObject;
 class NiRTTI;
 
+class NiPoint3;
 class BSPSysArrayEmitter : public NiPSysVolumeEmitter
 {
 public:
@@ -27,4 +28,11 @@ public:
 
     int eType;   // 0x78
     NiTPrimitiveArray<NiPointer<NiAVObject> > aObjects;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ClearAll();
+    void SetObjectPointers(NiAVObject *);
+    void GetAPoint(NiPoint3 &, NiPoint3 &);
+    void GetPointFromObject(NiAVObject *, NiPoint3 &, NiPoint3 &);
 };   // 0x98

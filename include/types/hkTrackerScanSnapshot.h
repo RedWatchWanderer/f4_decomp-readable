@@ -35,4 +35,10 @@ public:
     __declspec(align(8)) uint8_t m_traceText[0x10];   // hkArray<char,hkContainerHeapAllocator>, 0x128
     __declspec(align(8)) uint8_t m_typeText[0x10];   // hkArray<char,hkContainerHeapAllocator>, 0x138
     __declspec(align(8)) uint8_t m_memSysStatistics[0x10];   // hkArray<char,hkContainerHeapAllocator>, 0x148
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void *findBlock(const void *) const;
+    void clear();
+    const char *getTraceText(unsigned __int64) const;
 };   // 0x158

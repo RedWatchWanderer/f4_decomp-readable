@@ -21,4 +21,8 @@ public:
     BSFixedString TextureName;   // 0x38
     __declspec(align(8)) uint8_t hTexture[0x8];   // BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B, 0x40
     NiPointer<NiTexture> spLoadedTexture;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ClearTexture();
 };   // 0x50

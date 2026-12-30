@@ -11,4 +11,8 @@ class BSDirectoryEntry : public BSHash
 public:
     unsigned int uiFiles;   // 0x8
     BSFileEntry *pFiles;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsFileEntryInDirectory(BSFileEntry *) const;
 };   // 0x18

@@ -13,4 +13,8 @@ public:
     BGSObjectInstance Object;   // 0x0
     BGSInventoryEquipSlotIndex SlotIndex;   // 0x10
     const ExtraDataList *pExtra;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const ExtraDataList *QExtra() const;
 };   // 0x20

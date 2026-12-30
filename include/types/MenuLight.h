@@ -24,4 +24,8 @@ public:
     MenuLight *pNext;   // 0x28
     NiNode *pNode;   // 0x30
     bool bAttachedToNode;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetLast(MenuLight *);
 };   // 0x40

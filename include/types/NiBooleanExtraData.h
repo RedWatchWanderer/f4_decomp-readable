@@ -17,4 +17,8 @@ public:
     static NiObject *CreateObject();
 
     bool m_bValue;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiBooleanExtraData *, NiCloningProcess &);
 };   // 0x20

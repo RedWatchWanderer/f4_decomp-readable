@@ -37,4 +37,10 @@ public:
     unsigned char ucLODMode;   // 0x4e
     bool bFirstPerson;   // 0x4f
     unsigned char ucNumLights;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitSDM();
+    static void KillSDM();
+    static void EnableBatchAllocMode(bool);
 };   // 0x58

@@ -19,6 +19,8 @@ class NiTexture;
 class TESBoundObject;
 class TESEffectShader;
 
+struct BSPackedTask;
+class TESTexture;
 class ShaderReferenceEffect : public ReferenceEffect
 {
 public:
@@ -57,4 +59,10 @@ public:
     float fEffectShaderAge;   // 0x114
     unsigned int uiFlags;   // 0x118
     unsigned int uiPushCount;   // 0x11c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void QueuedClear(const BSPackedTask &);
+    bool IsFlagSet(int) const;
+    void RequestTexture(TESTexture *, NiPointer<NiTexture> *, bool);
 };   // 0x120

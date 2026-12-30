@@ -20,4 +20,8 @@ public:
     __declspec(align(8)) uint8_t m_vertexAnimations[0x10];   // hkArray<hkRefPtr<hkxVertexAnimation>,hkContainerHeapAllocator>, 0x40
     __declspec(align(8)) uint8_t m_linearKeyFrameHints[0x10];   // hkArray<float,hkContainerHeapAllocator>, 0x50
     __declspec(align(8)) uint8_t m_boneMatrixMap[0x10];   // hkArray<hkMeshBoneIndexMapping,hkContainerHeapAllocator>, 0x60
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int getNumTriangles() const;
 };   // 0x70

@@ -21,4 +21,10 @@ public:
 
     const hclClothData *m_clothData;   // 0x0
     __declspec(align(8)) uint8_t m_transformSetTransformUsage[0x10];   // hkArray<hclTransformSetUsageTracker::ComponentTransformTrackers,hkContainerHeapAllocator>, 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void flagAllTransformsWritten(unsigned int, int);
+    const hclClothData *getClothData() const;
+    hkBool isFullyWritten(unsigned int, int) const;
 };   // 0x18

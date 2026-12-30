@@ -30,4 +30,8 @@ public:
     NiBlendTransformInterpolator *m_pkBlendInterps;   // 0x48
     NiAVObject **m_ppkTargets;   // 0x50
     unsigned short m_usNumInterps;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ReAllocateStorage(unsigned short);
 };   // 0x60

@@ -13,4 +13,8 @@ public:
     virtual ~BSShadowParabolicLight();
     virtual bool UpdateCamerasI(const NiCamera *);
     virtual void Accumulate(BSCullingGroup *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetIsOmniLight() const;
 };   // 0x200

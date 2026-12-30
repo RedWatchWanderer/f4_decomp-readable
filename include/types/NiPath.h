@@ -15,4 +15,11 @@ public:
     static bool Standardize(char *);
     static char *StripAbsoluteBase(char *);
     static const char *StripAbsoluteBase(const char *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool IsUniqueAbsolute(const char *);
+    static unsigned __int64 ConvertToRelative(char *, unsigned __int64, const char *, const char *);
+    static bool GetCurrentWorkingDirectory(char *, unsigned __int64);
+    static void ReplaceInvalidFilenameCharacters(char *, char);
 };   // 0x1

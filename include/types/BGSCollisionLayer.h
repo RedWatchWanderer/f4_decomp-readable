@@ -25,4 +25,8 @@ public:
     unsigned int uiFlags;   // 0x40
     BSFixedString Name;   // 0x48
     BSTArray<BGSCollisionLayer *,BSTArrayHeapAllocator> CollidesWithA;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int QCollisionIdx() const;
 };   // 0x68

@@ -6,10 +6,15 @@
 
 class NiRTTI;
 
+class NiObject;
 class NiPSysFieldMaxDistanceCtlr : public NiPSysModifierFloatCtlr
 {
 public:
     virtual ~NiPSysFieldMaxDistanceCtlr();
     virtual const NiRTTI *GetRTTI() const;
     virtual void SetTargetFloatValue(float);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
 };   // 0x60

@@ -14,4 +14,9 @@ public:
 
     ProcessObjectsLocal *pProcess;   // 0x0
     bool bRunning;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Run();
+    bool QReady() const;
 };   // 0x10

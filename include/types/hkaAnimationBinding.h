@@ -17,4 +17,10 @@ public:
     __declspec(align(8)) uint8_t m_floatTrackToFloatSlotIndices[0x10];   // hkArray<short,hkContainerHeapAllocator>, 0x30
     __declspec(align(8)) uint8_t m_partitionIndices[0x10];   // hkArray<short,hkContainerHeapAllocator>, 0x40
     uint8_t m_blendHint[0x1];   // hkEnum<enum hkaAnimationBinding::BlendHint,signed char>, 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static short findTrackIndexFromBoneIndex(short, int, const short *);
+    short findTrackIndexFromBoneIndex(short) const;
+    void setIdentity();
 };   // 0x58

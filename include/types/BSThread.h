@@ -21,4 +21,9 @@ public:
     unsigned int m_ThreadID;   // 0x40
     unsigned int m_ParentID;   // 0x44
     bool bThreadIsActive;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Exit(unsigned __int64);
+    unsigned int CallThreadProc();
 };   // 0x50

@@ -13,6 +13,9 @@ class BSFixedString;
 class NiPoint3;
 class SummonPlacementEffect;
 
+class ActiveEffect;
+class EffectItem;
+class MagicItem;
 class SummonCreatureEffect : public ActiveEffect
 {
 public:
@@ -36,4 +39,9 @@ public:
     bool bPlacement;   // 0xc0
     bool bSummonStarted;   // 0xc1
     bool bSummonVisualPlaced;   // 0xc2
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static ActiveEffect *Instantiate(Actor *, MagicItem *, EffectItem *);
+    static float computeDesirability(Actor *, const NiPoint3 &);
 };   // 0xc8

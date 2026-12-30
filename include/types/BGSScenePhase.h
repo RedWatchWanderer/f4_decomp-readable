@@ -9,6 +9,7 @@ class BGSSaveFormBuffer;
 class BGSScene;
 class TESFile;
 
+class TESCondition;
 class BGSScenePhase
 {
 public:
@@ -32,4 +33,12 @@ public:
     bool bActive;   // 0x12
     bool bScriptEndRun;   // 0x13
     bool bRunEnd;   // 0x14
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const TESCondition &QStartConditions() const;
+    const TESCondition &QCompletionConditions() const;
+    bool QInheritPhase() const;
+    bool QActive() const;
+    bool HasScriptRun() const;
 };   // 0x18

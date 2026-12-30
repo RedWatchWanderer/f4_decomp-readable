@@ -9,6 +9,7 @@ struct hkpConstraintAtom;
 class hkpConstraintData;
 struct hkpConstraintRuntime;
 
+class hkClass;
 class hknpConstraint
 {
 public:
@@ -33,4 +34,8 @@ public:
     unsigned short m_runtimeSize;   // 0x26
     hkpConstraintRuntime *m_runtime;   // 0x28
     unsigned __int64 m_userData;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x38

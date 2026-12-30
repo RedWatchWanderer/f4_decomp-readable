@@ -7,6 +7,7 @@
 
 class BSPathingStreamRead;
 
+class BSPathingStreamWrite;
 struct AvoidActorInfo
 {
 public:
@@ -21,4 +22,8 @@ public:
     float fTimeSinceLastCheck;   // 0x34
     float fMovementSpeed;   // 0x38
     bool bTriggerRepath;   // 0x3c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Write(BSPathingStreamWrite &) const;
 };   // 0x40

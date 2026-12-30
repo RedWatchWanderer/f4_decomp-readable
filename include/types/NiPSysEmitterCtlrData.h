@@ -28,4 +28,8 @@ public:
     NiBoolKey *m_pkEmitterActiveKeys;   // 0x30
     int m_eEmitterActiveKeyType;   // 0x38
     unsigned char m_ucEmitterActiveSize;   // 0x3c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void GuaranteeKeysAtStartAndEnd(float, float);
 };   // 0x40

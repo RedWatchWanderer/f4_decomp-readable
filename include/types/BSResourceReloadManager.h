@@ -20,4 +20,9 @@ public:
     BSDirectoryMonitor TextureDirectoryMonitor;   // 0x18
     BSDirectoryMonitor MaterialDirectoryMonitor;   // 0x20
     BSSpinLock ListLock;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Shutdown();
+    void Update(NiAVObject *);
 };   // 0x30

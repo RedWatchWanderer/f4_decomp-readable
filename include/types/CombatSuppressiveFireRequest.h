@@ -27,4 +27,9 @@ public:
     NiPointer<CombatSuppressiveFireBehavior> spBehavior;   // 0x40
     int eType;   // 0x48
     __declspec(align(4)) uint8_t Flags[0x4];   // CombatFlagsT<int>, 0x4c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const NiPoint3 &QThreatLocation() const;
+    const NiPointer<CombatSuppressiveFireBehavior> &QSuppressiveFireBehavior() const;
 };   // 0x50

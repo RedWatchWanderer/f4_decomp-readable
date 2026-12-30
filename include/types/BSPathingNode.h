@@ -9,6 +9,7 @@ class BSPathingLocation;
 class BSPathingStreamRead;
 class NiPoint3;
 
+class BSPathingStreamWrite;
 class BSPathingNode
 {
 public:
@@ -21,4 +22,10 @@ public:
     BSPathingLocation Location;   // 0x0
     __declspec(align(8)) uint8_t spActionAtNode[0x8];   // BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount>, 0x30
     NiPoint3 Tangent;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Write(BSPathingStreamWrite &) const;
+    bool HasActionAtNode() const;
+    bool IsWaypointNode() const;
 };   // 0x48

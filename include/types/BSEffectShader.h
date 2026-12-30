@@ -17,4 +17,9 @@ public:
 
     unsigned int uiCurrentTechniqueID;   // 0x118
     unsigned int uiCurrentDecl;   // 0x11c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void SetBloodParams(float, float);
+    void Shutdown();
 };   // 0x120

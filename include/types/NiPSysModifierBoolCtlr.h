@@ -7,6 +7,7 @@
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
 class NiPSysModifierBoolCtlr : public NiPSysModifierCtlr
 {
 public:
@@ -15,4 +16,8 @@ public:
     virtual void SetTargetBoolValue(bool);
     virtual const NiRTTI *GetRTTI() const;
     virtual void SaveBinary(NiStream &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysModifierBoolCtlr *, NiCloningProcess &);
 };   // 0x60

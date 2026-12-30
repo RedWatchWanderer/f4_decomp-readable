@@ -6,6 +6,7 @@
 
 class hkTypeInfoRegistry;
 
+class hkClassNameRegistry;
 class hkPackfileData : public hkResource
 {
 public:
@@ -31,4 +32,11 @@ public:
     __declspec(align(8)) uint8_t m_exports[0x10];   // hkArray<hkResource::Export,hkContainerHeapAllocator>, 0x78
     __declspec(align(8)) uint8_t m_imports[0x10];   // hkArray<hkResource::Import,hkContainerHeapAllocator>, 0x88
     __declspec(align(8)) uint8_t m_postFinishObjects[0x10];   // hkArray<hkVariant,hkContainerHeapAllocator>, 0x98
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setName(const char *);
+    void addExport(const char *, void *);
+    void addImport(const char *, void **);
+    void setPackfileClassNameRegistry(const hkClassNameRegistry *);
 };   // 0xa8

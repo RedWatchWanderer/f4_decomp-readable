@@ -28,4 +28,9 @@ public:
     char cActivePacketIndex;   // 0x95
     bool bResetQueued;   // 0x96
     bool bStopped;   // 0x97
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned char QLoopState() const;
+    void RegisterForStreamEvents(BSTEventSink<BSXAudio2StreamEvent> *);
 };   // 0x98

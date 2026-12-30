@@ -31,4 +31,16 @@ public:
     static NiPoint3 GenInterpDefault(float, NiPosKey *, int, unsigned int, unsigned char);
 
     NiPoint3 m_Pos;   // 0x4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static int RegisterLoader();
+    static void RegisterSupportedFunctions(int, int);
+    static void SaveToStream(NiStream &, NiAnimationKey *, unsigned int);
+    static void SaveBinary(NiStream &, NiAnimationKey *);
+    static void Copy(NiAnimationKey *, const NiAnimationKey *);
+    static NiAnimationKey *CreateArray(unsigned int);
+    static void DeleteArray(NiAnimationKey *);
+    static float ComputeMaxCurvature(NiAnimationKey *, unsigned int);
+    static void *GetSaveFunction(int);
 };   // 0x10

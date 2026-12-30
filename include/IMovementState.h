@@ -89,4 +89,11 @@ public:
     float DenormalizeSpeed(float) const;
     float DenormalizeAcceleration(float) const;
     float DenormalizeAngleAcceleration(float) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void GetFaceTargetSource(NiPoint3 &, NiPoint3 &) const;
+    bool GetCurrentWalkRunPercent(float &, float &) const;
+    void DenormalizeMaxRotationSpeed(const float, NiPoint3 &) const;
+    float NormalizeAngleAcceleration(float) const;
 };

@@ -6,6 +6,7 @@
 
 class NiPoint3;
 
+class BSFixedString;
 class IMovementDirectControl : public IMovementInterface
 {
 public:
@@ -18,4 +19,8 @@ public:
     virtual void RampToMovementSpeed(float, float);
     virtual void RampToRotationSpeed(const NiPoint3 &, float);
     virtual void ClearDirectControl();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassType();
 };   // 0x8

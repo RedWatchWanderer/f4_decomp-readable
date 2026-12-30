@@ -26,6 +26,8 @@ class TESWaterObject;
 class TESWaterReflections;
 class TESWorldSpace;
 
+class BSGeometryListCullingProcess;
+class TESObjectREFR;
 class TESWaterSystem : public BSTSingletonSDM<TESWaterSystem,BSTSingletonSDMOpStaticBuffer>
 {
 public:
@@ -90,4 +92,17 @@ public:
     TESObjectCELL *pLastWaterCell;   // 0x110
     BSSpinLock WaterLock;   // 0x118
     NiPointer<NiAVObject> spDefaultDisplacementWaterObject;   // 0x120
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ResetWaterDisplacementSimulation();
+    void MoveWater(NiAVObject *);
+    void ClearWaterRoot();
+    NiAVObject *GetWaterGeometry(TESObjectREFR *);
+    bool IsWaterVisible();
+    void AddLODWater(NiAVObject *, TESWorldSpace *, NiNode *, BSMultiBoundNode *, bool);
+    static void UpdateWaterSystemCallback(BSGeometryListCullingProcess *);
+    bool GetWaterEnabled() const;
+    TESObjectCELL *GetLastWaterCell();
+    void AddRipple(const NiPoint3 &, float);
 };   // 0x128

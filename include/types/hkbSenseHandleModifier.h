@@ -50,4 +50,9 @@ public:
     hkBool m_foundHandleOut;   // 0xe7
     float m_timeSinceLastModify;   // 0xe8
     int m_rangeIndexForEventToSendNextUpdate;   // 0xec
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void computeSensorPosWS(const hkbContext &, hkbGeneratorOutput &, hkVector4f &);
+    void senseInSkeletons(const hkVector4f &, float, float, const hkbContext &);
 };   // 0xf0

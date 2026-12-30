@@ -8,6 +8,7 @@
 class BGSLoadFormBuffer;
 class CombatBehaviorResource;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorChangeResourcePriority : public CombatBehaviorBranch
 {
 public:
@@ -17,4 +18,9 @@ public:
     NiPointer<CombatBehaviorResource> spResource;   // 0x0
     unsigned int uiPriority;   // 0x8
     unsigned int uiPreviousPriority;   // 0xc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Enter();
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x10

@@ -32,4 +32,8 @@ public:
     bool bYielding;   // 0x6b
     bool bAttachFailed;   // 0x6c
     bool bFirstOfJobBatch;   // 0x6d
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QAttachFailed() const;
 };   // 0x70

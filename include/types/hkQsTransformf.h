@@ -5,10 +5,33 @@
 #include "types/hkQuaternionf.h"
 #include "types/hkVector4f.h"
 
+class hkMatrix4f;
+class hkQTransformf;
+class hkQuaternionf;
+class hkSimdFloat32;
+class hkTransformf;
+class hkVector4f;
+
 class hkQsTransformf
 {
 public:
+    bool set(const hkMatrix4f &);
+    void set(const hkVector4f &, const hkQuaternionf &);
+    void set(const hkVector4f &, const hkQuaternionf &, const hkVector4f &);
     void setIdentity();
+    void setInterpolate4(const hkQsTransformf &, const hkQsTransformf &, const hkSimdFloat32 &);
+    void setFromTransformNoScale(const hkTransformf &);
+    void copyToTransformNoScale(hkTransformf &) const;
+    void setFromTransform(const hkQTransformf &);
+    void setFromTransform(const hkTransformf &);
+    void copyToTransform(hkTransformf &) const;
+    void setInverse(const hkQsTransformf &);
+    void setMul(const hkQsTransformf &, const hkQsTransformf &);
+    void setMulInverseMul(const hkQsTransformf &, const hkQsTransformf &);
+    void setMulMulInverse(const hkQsTransformf &, const hkQsTransformf &);
+    void setMulEq(const hkQsTransformf &);
+    void get4x4ColumnMajor(float *) const;
+    bool set4x4ColumnMajor(const float *);
     bool isOk(const float) const;
     bool isApproximatelyEqual(const hkQsTransformf &, float) const;
     void setZero();

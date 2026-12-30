@@ -18,4 +18,11 @@ public:
     virtual void InitComponent(TESForm *);
 
     TESObjectARMO *pFormSkin;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static TESObjectARMO *QFormSkin(TESForm *);
+    TESObjectARMO *QFormSkin() const;
+    static const char *GetFormSkinEditorID(TESForm *);
+    const char *GetFormSkinEditorID();
 };   // 0x10

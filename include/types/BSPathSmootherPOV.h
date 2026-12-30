@@ -13,4 +13,17 @@ public:
     BSFastNavmeshEdgeHandle EdgeHandle;   // 0x18
     float fCostFactor;   // 0x30
     BSPathSmootherPOV *pAvoidNode;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QStart() const;
+    bool QGoal() const;
+    bool QLeftVert() const;
+    bool QRightVert() const;
+    bool QVert() const;
+    bool QStartEdgeHelper() const;
+    bool QGoalEdgeHelper() const;
+    bool QAvoidActor() const;
+    bool QStartAvoidHelper() const;
+    bool QGoalAvoidHelper() const;
 };   // 0x40

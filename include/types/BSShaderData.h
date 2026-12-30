@@ -26,6 +26,8 @@ class BSWaterShaderProperty;
 class NiAVObject;
 class NiAlphaProperty;
 
+class BSGrassShaderProperty;
+class BSSkyShaderProperty;
 class BSShaderData : public BSIntrusiveRefCounted
 {
 public:
@@ -158,4 +160,11 @@ public:
     NiColor HairTintColor;   // 0x1c0
     NiPointer<BSShaderTextureSet> spTextureSet;   // 0x1d0
     int eClampMode;   // 0x1d8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetupTexturesTallGrassShader(BSGrassShaderProperty *);
+    void SetupTexturesSkyShader(BSSkyShaderProperty *);
+    static void ApplyMaterials(NiAVObject *);
+    static void LoadAndApplyMaterialData(BSGeometry *);
 };   // 0x1e0

@@ -30,4 +30,10 @@ public:
     int m_row_to_size_lut[17];   // 0x128
     char m_small_size_to_row_lut[41];   // 0x16c
     int m_large_size_to_row_lut[8];   // 0x198
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void setMemory(hkMemoryAllocator *, int);
+    int getRow(int) const;
+    int rowToSize(int) const;
 };   // 0x1b8

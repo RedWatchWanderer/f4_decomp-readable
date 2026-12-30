@@ -84,4 +84,9 @@ public:
     bool bReservationWasStolen;   // 0xe9
     bool bUseOwnedOnly;   // 0xea
     bool bSceneFiller;   // 0xeb
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int GetSandboxProcedure() const;
+    bool QUseOwnedOnly() const;
 };   // 0xf0

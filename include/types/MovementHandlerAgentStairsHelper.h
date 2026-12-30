@@ -18,4 +18,8 @@ public:
 
     Actor *pActor;   // 0x20
     IMovementControllerRegisterInterface *pRegisterInterface;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned char QClassAgentSaveType();
 };   // 0x30

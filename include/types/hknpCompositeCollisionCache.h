@@ -15,4 +15,9 @@ public:
     unsigned char m_padding6[7];   // 0x19
     __declspec(align(8)) uint8_t m_childCacheRange[0x10];   // hknpCollisionCacheRange, 0x20
     __declspec(align(8)) uint8_t m_nmpBuffer[0x20];   // hknpCompositeCollisionCache::NmpBuffer, 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void resetCollisionCacheImpl();
+    void resetNmpState();
 };   // 0x50

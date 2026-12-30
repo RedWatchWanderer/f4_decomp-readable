@@ -14,6 +14,7 @@ class MovementPlannerAgentReturnDataSmallDelta;
 struct MovementPlannerUpdateDataSmallDelta;
 class NiPoint3A;
 
+class BSFixedString;
 class MovementAgentActorState : public MovementPlannerAgent, public IMovementSetState, public IMovementQueryState
 {
 public:
@@ -31,4 +32,9 @@ public:
     __declspec(align(8)) uint8_t spParameters[0x8];   // BSTSmartPointer<MovementParameters,BSTSmartPointerIntrusiveRefCount>, 0x60
     BSReadWriteLock Lock;   // 0x68
     int ePriority;   // 0x70
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassAgentType();
+    static unsigned char QClassAgentSaveType();
 };   // 0x78

@@ -60,4 +60,13 @@ public:
     float fVisibilityMult;   // 0xfb4
     BGSShaderParticleGeometryData *pPrecipitationData;   // 0xfb8
     BGSReferenceEffect *pReferenceEffect;   // 0xfc0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float GetFogData(int) const;
+    BGSGodRays *GetGodRays(unsigned int) const;
+    unsigned int GetColor(int, int) const;
+    void SetCloudColor(unsigned int, int, unsigned int);
+    bool QAurora() const;
+    void MakeDefault();
 };   // 0xfc8

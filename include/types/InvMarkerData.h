@@ -3,6 +3,7 @@
 #pragma once
 #include "f4_common.h"
 
+class NiStream;
 class InvMarkerData
 {
 public:
@@ -14,4 +15,11 @@ public:
     unsigned short usXRot;   // 0x4
     unsigned short usYRot;   // 0x6
     unsigned short usZRot;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetXRot(float);
+    void SetScale(float);
+    void LoadBinary(NiStream &);
+    void SaveBinary(NiStream &);
 };   // 0xc

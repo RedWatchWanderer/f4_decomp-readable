@@ -42,4 +42,12 @@ public:
     TESGlobal *pTimeScale;   // 0x30
     unsigned int iMidnightsPassed;   // 0x38
     float fRawDaysPassed;   // 0x3c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int GetSeason() const;
+    const char *GetDayOfWeekString() const;
+    static unsigned int UnpackDay(unsigned int);
+    static bool CheckTimeSpan(int, float);
+    const char *GetOrdinalSuffix(char) const;
 };   // 0x40

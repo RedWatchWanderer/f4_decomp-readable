@@ -11,4 +11,8 @@ public:
 
     float fRadius;   // 0x160
     int eDirection;   // 0x164
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
 };   // 0x168

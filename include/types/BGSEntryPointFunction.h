@@ -14,4 +14,18 @@ public:
     static void AddLeveledListToTargetFunction(TESObjectREFR *, int, unsigned char, void **, void *);
     static void AddActivateChoiceFunction(TESObjectREFR *, int, unsigned char, void **, void *);
     static void SetBooleanGraphVariableFunction(TESObjectREFR *, int, unsigned char, void **, void *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void ExecuteFunction(int, TESObjectREFR *, int, unsigned char, void **, void *);
+    static bool CheckFunctionArguments(int, unsigned char, TESObjectREFR *, int, unsigned char, void **, void *);
+    static void SetValueFunction(TESObjectREFR *, int, unsigned char, void **, void *);
+    static void AddValueFunction(TESObjectREFR *, int, unsigned char, void **, void *);
+    static void MultiplyValueFunction(TESObjectREFR *, int, unsigned char, void **, void *);
+    static void AddRangeToValueFunction(TESObjectREFR *, int, unsigned char, void **, void *);
+    static void SetToActorValueMultFunction(TESObjectREFR *, int, unsigned char, void **, void *);
+    static void AbsoluteValueFunction(TESObjectREFR *, int, unsigned char, void **, void *);
+    static void NegativeAbsoluteValueFunction(TESObjectREFR *, int, unsigned char, void **, void *);
+    static void SelectSpellFunction(TESObjectREFR *, int, unsigned char, void **, void *);
+    static void SetTextFunction(TESObjectREFR *, int, unsigned char, void **, void *);
 };   // 0x1

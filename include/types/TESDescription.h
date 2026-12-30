@@ -25,4 +25,8 @@ public:
     unsigned int uiFileOffset;   // 0x8
     unsigned int uiChunkOffset;   // 0xc
     BGSLocalizedStringDL DescriptionText;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void GetDescriptionFormatted(BSStringT<char,-1,DynamicMemoryManagementPol> &, const char *, const char *, const TESForm *) const;
 };   // 0x18

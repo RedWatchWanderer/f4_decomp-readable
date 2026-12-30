@@ -24,4 +24,12 @@ public:
 
     NiPoint3 Point;   // 0x0
     TESForm *pSpace;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    TESForm *GetSpace() const;
+    TESObjectCELL *GetCell() const;
+    bool IsLocationLoaded() const;
+    bool IsLocationAttached() const;
+    float GetDistance(const BGSWorldLocation &) const;
 };   // 0x18

@@ -44,4 +44,13 @@ public:
     TESResponse *pNext;   // 0x8
     __declspec(align(4)) uint8_t Data[0x4];   // TESResponse::RespData, 0x10
     BGSTypedKeywordValue<15> FaceArchetype;   // 0x14
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadResponseText(TESFile &);
+    static void GetAudioQuestTopicCombined(const TESTopic *, char *, unsigned int);
+    void GetAudioFilename(char *, const TESTopic *, const TESTopicInfo *, bool) const;
+    void SetAnimFaceArchType(BGSKeyword *);
+    TESResponse *QNext() const;
+    void KillSDM();
 };   // 0x18

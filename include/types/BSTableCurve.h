@@ -15,4 +15,8 @@ public:
 
     float *pfTableA;   // 0x10
     unsigned int uiTableSize;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadBinary(NiStream &);
 };   // 0x20

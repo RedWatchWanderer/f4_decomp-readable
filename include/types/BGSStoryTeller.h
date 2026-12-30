@@ -18,6 +18,7 @@ struct TESQuestStageItemDoneEvent;
 class TESTopic;
 class TESTopicInfo;
 
+class BGSSaveGameBuffer;
 class BGSStoryTeller : public BSTSingletonSDM<BGSStoryTeller,BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<TESQuestStageItemDoneEvent>
 {
 public:
@@ -51,4 +52,10 @@ public:
     BSTArray<TESQuest *,BSTArrayHeapAllocator> GreetingTopicQuestsA;   // 0xb8
     bool bStartUpQuestsInitted;   // 0xd0
     __declspec(align(8)) uint8_t QuestStageWaitMap[0x30];   // BSTHashMap<unsigned int,BSTArray<BSTTuple<unsigned int,unsigned int>,BSTArrayHeapAllocator, 0xd8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void FindQuestsForEventsAndUpdate(void *);
+    void SaveGame(BGSSaveGameBuffer *) const;
+    void Revert(BGSLoadGameBuffer *);
 };   // 0x108

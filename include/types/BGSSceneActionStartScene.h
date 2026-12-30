@@ -25,4 +25,8 @@ public:
     BGSScene *pScene;   // 0x38
     unsigned short usSceneStartPhase;   // 0x40
     bool bEndSceneSayGreeting;   // 0x42
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QRunEndEarly() const;
 };   // 0x48

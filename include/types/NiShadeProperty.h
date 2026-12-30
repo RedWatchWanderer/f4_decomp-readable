@@ -25,4 +25,8 @@ public:
     virtual bool IsEqual(NiObject *);
     virtual int Type() const;
     static int GetType();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
 };   // 0x28

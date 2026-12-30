@@ -41,4 +41,10 @@ public:
     unsigned char m_bBoolValue;   // 0x18
     NiPointer<NiBoolData> m_spBoolData;   // 0x20
     unsigned int m_uiLastIdx;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetBoolData(NiBoolData *);
+    void SetPoseValue(bool);
+    void ReplaceKeys(NiBoolKey *, int, unsigned int);
 };   // 0x30

@@ -16,4 +16,8 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &);
 
     float m_fLastScaledTime;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
 };   // 0x50

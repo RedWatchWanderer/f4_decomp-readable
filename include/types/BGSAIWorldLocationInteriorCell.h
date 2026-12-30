@@ -22,4 +22,8 @@ public:
 
     TESObjectCELL *pCell;   // 0x8
     NiPoint3 Point;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static BGSAIWorldLocationInteriorCell *Allocate(TESObjectCELL *);
 };   // 0x20

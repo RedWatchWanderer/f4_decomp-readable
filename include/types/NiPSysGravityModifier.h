@@ -13,6 +13,7 @@ class NiPoint3;
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
 class NiPSysGravityModifier : public NiPSysModifier
 {
 public:
@@ -30,4 +31,12 @@ public:
     float m_fTurbulence;   // 0x50
     float m_fScale;   // 0x54
     bool m_bWorldAligned;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysGravityModifier *, NiCloningProcess &);
+    NiAVObject *GetGravityObj() const;
+    float GetStrength() const;
+    void SetStrength(float);
+    bool GetWorldAligned();
 };   // 0x60

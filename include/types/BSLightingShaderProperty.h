@@ -21,6 +21,9 @@ class NiRTTI;
 class NiStream;
 class NiTexture;
 
+class BSFixedString;
+class BSLightingShaderMaterialBase;
+class NiAVObject;
 class BSLightingShaderProperty : public BSShaderProperty
 {
 public:
@@ -68,4 +71,32 @@ public:
     unsigned int ClearCommandBufferCount;   // 0xdc
     unsigned short usDebugTintIndex;   // 0xe0
     unsigned short uiStencilRef;   // 0xe2
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitINISettings();
+    void SetNormalTexture(NiTexture *);
+    void SetTextureSet(BSTextureSet *);
+    float QSmoothness() const;
+    void SetSmoothness(float);
+    void SetFresnelPower(float);
+    void SetWetnessControl_SpecScale(float);
+    void SetWetnessControl_SpecPowerScale(float);
+    void SetWetnessControl_SpecMin(float);
+    void SetWetnessControl_EnvMapScale(float);
+    void SetWetnessControl_FresnelPower(float);
+    void SetWetnessControl_Metalness(float);
+    void SetWetnessControl_ScreenSpaceReflection(bool);
+    void SetSpecularColor(const NiColor &);
+    void SetSpecularColorScale(float);
+    void SetEmitColorScale(float);
+    void SetRefractionPower(float);
+    void SetRootName(const BSFixedString &);
+    void SetSubSurfaceLightRolloff(float);
+    void SetRimLightPower(float);
+    void SetBackLightPower(float);
+    void SetEmitColor(const NiColor &);
+    static void SetRefractionRecurse(NiAVObject *, bool, float, bool);
+    void SetStencilRef(unsigned short);
+    BSLightingShaderMaterialBase *QWritableLightingShaderMaterial();
 };   // 0xe8

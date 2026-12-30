@@ -7,6 +7,7 @@
 
 class NiRTTI;
 
+struct BSSplatterData;
 class BSSplatterExtraData : public NiExtraData
 {
 public:
@@ -16,4 +17,8 @@ public:
     static void KillSDM();
 
     BSSplatterData SplatterData;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BSSplatterData &GetValue();
 };   // 0x28

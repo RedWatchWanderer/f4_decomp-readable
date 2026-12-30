@@ -17,4 +17,8 @@ public:
     static void UpdateLoopingSounds();
 
     BSSoundHandle SoundHandle;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void RevertLoopingSounds();
 };   // 0x20

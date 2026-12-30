@@ -9,6 +9,7 @@ class BGSSaveFormBuffer;
 class BSExtraData;
 class NiAVObject;
 
+class BGSProjectile;
 class ExtraAttachedArrows3D : public BSExtraData
 {
 public:
@@ -21,4 +22,9 @@ public:
     __declspec(align(8)) uint8_t DataArray[0x18];   // BSTArray<ExtraAttachedArrows3D::DataItem,BSTArrayHeapAllocator>, 0x18
     unsigned short usNextStorage;   // 0x30
     unsigned short usOldestStorage;   // 0x32
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Add(NiAVObject *, BGSProjectile *);
+    void Update(bool);
 };   // 0x38

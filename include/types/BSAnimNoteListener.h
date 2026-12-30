@@ -14,4 +14,8 @@ public:
     void Update(BSAnimNote *);
 
     __declspec(align(8)) uint8_t ReceiverA[0x18];   // NiTPrimitiveArray<BSAnimNoteListener::BSAnimReceiverType *>, 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool UnregisterAll();
 };   // 0x18

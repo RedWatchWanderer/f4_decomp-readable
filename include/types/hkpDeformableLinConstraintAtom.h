@@ -9,6 +9,7 @@ class hkSimdFloat32;
 class hkVector4f;
 struct hkpConstraintAtom;
 
+struct hkpConstraintInfo;
 struct hkpDeformableLinConstraintAtom : public hkpConstraintAtom
 {
 public:
@@ -26,4 +27,8 @@ public:
     hkVector4f m_yieldStrengthOffDiag;   // 0x30
     hkVector4f m_ultimateStrengthDiag;   // 0x40
     hkVector4f m_ultimateStrengthOffDiag;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void addToConstraintInfo(hkpConstraintInfo &) const;
 };   // 0x60

@@ -11,6 +11,7 @@ class IMovementControllerRegisterInterface;
 struct MovementPathManagerAgentReturnData;
 struct MovementPathManagerUpdateData;
 
+class BSFixedString;
 class MovementPathManagerAgentStaticAvoider : public MovementPathManagerAgent, public IMovementQueryStaticAvoider, public IMovementSetStaticAvoider
 {
 public:
@@ -26,4 +27,9 @@ public:
     float fErrorDistanceThreshold;   // 0xb8
     float fErrorTimeThreshold;   // 0xbc
     int eState;   // 0xc0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassAgentType();
+    static unsigned char QClassAgentSaveType();
 };   // 0xc8

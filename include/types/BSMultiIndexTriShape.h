@@ -1,6 +1,7 @@
 // BSMultiIndexTriShape: class
 // src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
 #pragma once
+#include "types/BSShaderProperty.h"
 #include "f4_common.h"
 #include "NiPointer.h"
 #include "shared/NiColorA.h"
@@ -10,6 +11,7 @@ class BSShaderProperty;
 class NiCloningProcess;
 class NiObject;
 
+class BSFadeNode;
 class BSMultiIndexTriShape : public BSTriShape
 {
 public:
@@ -25,4 +27,13 @@ public:
     NiColorA fMaterialParams;   // 0x1cc
     float fMaterialScale;   // 0x1dc
     float fNormalDampener;   // 0x1e0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AddAdditionalTriList(unsigned int, void *);
+    void RemoveAdditionalTriList();
+    void CloneAdditionalShaderProperty(BSShaderProperty *);
+    const NiPointer<BSShaderProperty> &QAdditionalShaderProperty() const;
+    void SetAdditionalShaderProperty(BSShaderProperty *);
+    void SetFadeNode(BSFadeNode *);
 };   // 0x1f0

@@ -7,10 +7,15 @@
 class NiRTTI;
 class NiStream;
 
+class NiObject;
 class NiPSysFieldAttenuationCtlr : public NiPSysModifierFloatCtlr
 {
 public:
     virtual ~NiPSysFieldAttenuationCtlr();
     virtual const NiRTTI *GetRTTI() const;
     virtual bool RegisterStreamables(NiStream &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
 };   // 0x60

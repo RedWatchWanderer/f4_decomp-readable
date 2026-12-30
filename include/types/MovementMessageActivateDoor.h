@@ -12,4 +12,8 @@ class MovementMessageActivateDoor : public MovementMessageDoor, public IPathFoll
 public:
     virtual ~MovementMessageActivateDoor();
     virtual bool Init(const PathFollowerStateUpdateData &, float, float &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
 };   // 0x20

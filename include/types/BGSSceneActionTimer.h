@@ -26,4 +26,10 @@ public:
     bool bScriptEndRun;   // 0x2c
     bool bRunEnd;   // 0x2d
     float fCurrentSeconds;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void ScriptCallback(unsigned int, unsigned int);
+    void ComputeSeconds();
+    float QSeconds() const;
 };   // 0x38

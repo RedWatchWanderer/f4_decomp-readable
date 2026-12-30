@@ -47,4 +47,17 @@ public:
     BSNiTriShapeConstructor TriShapeConstructor;   // 0x0
     BSNiLinesConstructor LinesConstructor;   // 0x28
     NiPointer<NiNode> spParentNode;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AddWireSphere(float, const NiPoint3 &, const NiColorA &, const NiMatrix3 &, const unsigned int);
+    void AddTube(float, float, const NiPoint3 &, const NiColorA &, const NiMatrix3 &);
+    void AddBox(const NiPoint3 &, const NiPoint3 &, const NiColorA &, const NiMatrix3 &);
+    void AddWireBox(const NiPoint3 &, const NiPoint3 &, const NiColorA &, const NiMatrix3 &);
+    void AddOrientedBox(const NiPoint3 &, const NiPoint3 &, float, float, const NiColorA &, const NiMatrix3 &);
+    void AddArrow(float, const NiPoint3 &, const NiPoint3 &, const NiColorA &, const NiMatrix3 &);
+    void AddArrow(const NiPoint3 &, const NiPoint3 &, float, const NiColorA &, const NiMatrix3 &);
+    void AddRing(float, float, const NiPoint3 &, const NiColorA &, const NiMatrix3 &);
+    void SetParentNode(NiNode *);
+    void FillColorArray(NiColorA *, unsigned int, const NiColorA &);
 };   // 0x58

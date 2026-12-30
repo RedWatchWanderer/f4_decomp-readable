@@ -9,6 +9,7 @@ class TESFile;
 class TESRegion;
 class TESRegionData;
 
+class TESWeather;
 class TESRegionDataWeather : public TESRegionData
 {
 public:
@@ -17,4 +18,9 @@ public:
     virtual void BlendInto(const TESRegionData *, unsigned int);
 
     TESWeatherList weatherList;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    TESWeather *GetRandomWeather();
+    TESWeather *GetWeatherOfType(unsigned int) const;
 };   // 0x20

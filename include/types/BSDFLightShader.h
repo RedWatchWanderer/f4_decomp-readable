@@ -31,4 +31,12 @@ public:
     NiPointer<BSGeometry> spSphereShape;   // 0x128
     NiPointer<BSGeometry> spHemisphereShape;   // 0x130
     NiPointer<BSGeometry> spBoxShape;   // 0x138
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetShaderDeclFromID(unsigned int);
+    BSGeometry *QSphereShape() const;
+    BSGeometry *QHemisphereShape() const;
+    BSGeometry *QBoxShape() const;
+    static unsigned int QNonOrthoFilter();
 };   // 0x140

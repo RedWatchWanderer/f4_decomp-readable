@@ -35,4 +35,9 @@ public:
     static void compileExpressions(hkbBehaviorGraph *, bool);
     static void precomputeNodeTemplates(hkbContext &, hkbBehaviorGraph *);
     static void linkSubBehavior(hkbBehaviorGraph &, hkbBehaviorGraph &, hkbSymbolLinker *, hkbSymbolLinker *, hkbSymbolLinker *, hkbSymbolLinker *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void removeAnnotationTriggers(hkbBehaviorGraph &);
+    static void copyIdMappersAndAnimationBindings(hkbBehaviorGraph *, hkbBehaviorGraph *);
 };   // 0x1

@@ -14,4 +14,11 @@ public:
     bool IsFileEntryInArchive(BSFileEntry *) const;
 
     BSDirectoryEntry *pDirectories;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QRetainDirectoryNames() const;
+    bool QRetainFileNames() const;
+    bool QRetainFileNameOffsets() const;
+    bool QRetainStringsDuringStartup() const;
 };   // 0x30

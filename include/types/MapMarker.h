@@ -12,4 +12,8 @@ class MapMarker
 public:
     static bool GetPlayerMapPosition(NiPoint3 &, TESWorldSpace *, NiAVObject *);
     static void CreatePlayerMarker();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void DeletePlayerMarker();
 };   // 0x1

@@ -21,4 +21,8 @@ public:
     unsigned char m_flipped;   // 0x19
     hknpManifoldCollisionCache *m_manifoldCache;   // 0x20
     hkcdManifold4 m_manifold;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int involvesTriggerMaterial() const;
 };   // 0xb0

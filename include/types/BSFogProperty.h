@@ -23,4 +23,9 @@ public:
     NiColor kWaterColor;   // 0x70
     float fPower;   // 0x7c
     float fClamp;   // 0x80
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetDepth(float);
+    bool GetFog() const;
 };   // 0x88

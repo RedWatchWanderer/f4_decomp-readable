@@ -17,4 +17,10 @@ public:
     static BGSMovementType *GetDefaultMovementType(int);
 
     __declspec(align(8)) uint8_t MovementTypeData[0x80];   // Movement::TypeData, 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const BSFixedString &QTypeName() const;
+    float QFloatHeight() const;
+    float QFlightAngleGain() const;
 };   // 0xa0

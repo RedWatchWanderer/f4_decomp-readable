@@ -83,4 +83,15 @@ public:
     bool bUpdateAccumulateFlag;   // 0x11d
     bool bIgnorePreprocess;   // 0x11e
     bool bCustomCullPlanes;   // 0x11f
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsExactKindOf(const NiRTTI *) const;
+    static bool IsExactKindOf(const NiRTTI *, const NiCullingProcess *);
+    void SetAccumulated(NiAVObject &, bool);
+    void SetIgnorePreprocess(bool);
+    void SetCameraRelatedUpdates(bool);
+    bool QUseCustomCullPlanes() const;
+    const NiFrustumPlanes &QCustomCullPlanes() const;
+    NiFrustumPlanes &QCustomCullPlanes();
 };   // 0x120

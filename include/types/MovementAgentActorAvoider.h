@@ -16,6 +16,7 @@ class IMovementControllerRegisterInterface;
 struct MovementPathManagerAgentReturnData;
 struct MovementPathManagerUpdateData;
 
+class BSFixedString;
 class MovementAgentActorAvoider : public MovementAgent, public IMovementPlannerAgent, public IMovementPathManagerAgent, public IMovementQueryActorAvoidance
 {
 public:
@@ -31,4 +32,9 @@ public:
     BSTArray<AvoidActorInfo,BSTArrayHeapAllocator> AvoidActorsA;   // 0x48
     MovementAvoidancePriority Priority;   // 0x60
     int eState;   // 0x68
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassAgentType();
+    static unsigned char QClassAgentSaveType();
 };   // 0x70

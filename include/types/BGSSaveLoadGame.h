@@ -22,6 +22,9 @@ class BGSSaveLoadFormIDMap;
 class BGSSaveLoadHistory;
 class TESForm;
 
+class IDebugText;
+class TESObjectCELL;
+class TESObjectREFR;
 class BGSSaveLoadGame
 {
 public:
@@ -82,4 +85,24 @@ public:
     unsigned int iGlobalFlags;   // 0x360
     unsigned char cCurrentMinorVersion;   // 0x364
     BSFixedString SavedGameVersion;   // 0x368
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void Destroy();
+    void LoadCreatedReference(unsigned int);
+    void LoadCell(TESObjectCELL *, BGSLoadFormBuffer &);
+    bool GetOldChange(TESForm *, BGSChangeFlags) const;
+    BGSChangeFlags GetChangeFlags(TESForm *) const;
+    bool ShouldRemoveChanges(TESForm *) const;
+    bool IsFormIDInUse(unsigned int) const;
+    void SaveGameWarningFunction(const char *, char *);
+    void DisplayReferenceDebugText(TESObjectREFR *, IDebugText *);
+    void DisplayCellDebugText(TESObjectREFR *, IDebugText *);
+    unsigned int GetConvertedFormID(unsigned int) const;
+    unsigned char GetCurrentMinorVersion();
+    bool GetSaveGameSaving() const;
+    bool GetReconstructingForms() const;
+    bool GetLoadingSaveData() const;
+    void QueueMoveToEditorLocation(TESObjectREFR &);
+    void CancelInitPackageLocations(Actor *);
 };   // 0x370

@@ -13,4 +13,8 @@ public:
     void Clear();
 
     OcclusionPlaneLinkedRefData *pData;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetOcclusionPlaneLinkedRefData(OcclusionPlaneLinkedRefData *);
 };   // 0x20

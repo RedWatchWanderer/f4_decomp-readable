@@ -11,6 +11,7 @@ class BSMeshLODTriShape;
 class BSTriShape;
 class NiNode;
 
+class NiAVObject;
 class BSMeshCombiner
 {
 public:
@@ -22,4 +23,10 @@ public:
     __declspec(align(8)) uint8_t entries[0x18];   // BSTArray<BSMeshCombiner::DescEntry,BSTArrayHeapAllocator>, 0x0
     BSTArray<NiPointer<BSTriShape>,BSTArrayHeapAllocator> markers;   // 0x18
     bool bGenerateExtra;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int AddAllMeshes(NiAVObject *, bool);
+    static bool CanCombine(BSLeafAnimNode *, float, float);
+    static bool CanCombine(BSTriShape *, BSTriShape *);
 };   // 0x38

@@ -8,6 +8,7 @@
 class hkStringPtr;
 class hkaSkeleton;
 
+class hkClass;
 class hkbFootIkDriverInfo : public hkReferencedObject
 {
 public:
@@ -27,4 +28,8 @@ public:
     hkBool m_useCharacterUpVector;   // 0x41
     hkBool m_isQuadrupedNarrow;   // 0x42
     hkBool m_keepSourceFootEndAboveGround;   // 0x43
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x48

@@ -11,6 +11,7 @@ class BSFixedString;
 struct CREATURE_SOUND;
 class TESFile;
 
+class TESNPC;
 class CreatureSounds
 {
 public:
@@ -20,4 +21,10 @@ public:
 
     BSTArray<CREATURE_SOUND,BSTArrayHeapAllocator> ConsciousLoopsA;   // 0x0
     bool StopLoopWhenUnconscious;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void InitCreatureSounds(TESNPC *);
+    bool QStopLoopWhenUnconscious() const;
+    static const BSFixedString &QAwakeTag();
 };   // 0x20

@@ -38,4 +38,9 @@ public:
     BSTArray<BSGFxShaderFXTarget *,BSTArrayHeapAllocator> ShaderFXObjectsA;   // 0x90
     int eHUDColorType;   // 0xa8
     int eBackgroundColorType;   // 0xac
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void GetFlashObjectShadedBackgroundSettings();
+    NiColor GetColorMultipliersFromType();
 };   // 0xb0

@@ -55,4 +55,18 @@ public:
     bool bLoaded;   // 0x64
     bool bCorrupt;   // 0x65
     bool NeedsSync;   // 0x66
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void DeleteGame();
+    unsigned int GetSaveGameNumber();
+    const char *GetPlayerTitle();
+    unsigned int GetScreenshotWidth();
+    void SetPlayerName(char *);
+    void SetLocation(char *);
+    void SetPlayTime(char *);
+    void SetRaceName(char *);
+    void SetSaveTime(unsigned int, unsigned int);
+    void SetSaveTime(const _FILETIME &);
+    bool IsExitsave();
 };   // 0x68

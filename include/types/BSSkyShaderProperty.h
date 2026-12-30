@@ -14,6 +14,7 @@ class NiRTTI;
 class NiStream;
 class NiTexture;
 
+class NiCloningProcess;
 class BSSkyShaderProperty : public BSShaderProperty
 {
 public:
@@ -32,4 +33,10 @@ public:
     unsigned short usCloudLayer;   // 0xa4
     bool bFadeSecondTexture;   // 0xa6
     int SkyObjectType;   // 0xa8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSSkyShaderProperty *, NiCloningProcess &);
+    void SetSkyObjectType(int);
+    bool GetVCOnly() const;
 };   // 0xb0

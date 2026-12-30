@@ -6,6 +6,7 @@
 
 class BSIStream;
 
+class BSOStream;
 class LipSynchAnim
 {
 public:
@@ -25,4 +26,11 @@ public:
     bool bHasGestures;   // 0x28
     unsigned int uiVersionNumber;   // 0x2c
     __declspec(align(8)) uint8_t VoiceData[0x18];   // BSExternalAudioIO::ExternalLoad, 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static LipSynchAnim *LoadFromFile(const char *);
+    bool SaveToFile(BSOStream *, bool, unsigned int, bool) const;
+    bool SaveToFile(const char *, unsigned int, bool, bool) const;
+    bool Gather(char *, unsigned int, bool) const;
 };   // 0x48

@@ -21,4 +21,11 @@ public:
     void LoadGame(BGSLoadFormBuffer *);
 
     __declspec(align(8)) uint8_t upHead[0x8];   // std::unique_ptr<InitActionI,std::default_delete<InitActionI> >, 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QEmpty() const;
+    void OnInit(TESObjectREFR &);
+    void OnDetach(TESObjectREFR &);
+    void FinishLoadGame(TESObjectREFR &);
 };   // 0x20

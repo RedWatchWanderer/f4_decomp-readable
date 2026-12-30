@@ -13,4 +13,8 @@ public:
     virtual ~MovementHandlerAgentAngleGain();
     static const BSFixedString &QClassAgentType();
     virtual void UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned char QClassAgentSaveType();
 };   // 0x20

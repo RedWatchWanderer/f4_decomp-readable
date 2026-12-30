@@ -18,4 +18,10 @@ public:
     bool bFirstFile;   // 0x250
     int eLastError;   // 0x254
     unsigned __int64 uiEntryPos;   // 0x258
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static char QSeparator();
+    int DoOpen(const char *);
+    int DoClose();
 };   // 0x260

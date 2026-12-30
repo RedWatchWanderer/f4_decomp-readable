@@ -18,4 +18,8 @@ public:
     bool AddParentRef(BSStream &, NiObject *);
 
     NiTPrimitiveArray<NiAVObject *> RefNodeA;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
 };   // 0x28

@@ -7,6 +7,7 @@
 
 class CombatBehaviorTreeNode;
 
+class BSFixedString;
 class CombatBehaviorTreeLinkNode : public CombatBehaviorTreeNode
 {
 public:
@@ -14,4 +15,8 @@ public:
     virtual bool Validate(const CombatBehaviorTreeNode *) const;
 
     BSFixedString LinkName;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &GetClassType();
 };   // 0x30

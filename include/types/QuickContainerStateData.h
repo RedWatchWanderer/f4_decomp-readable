@@ -27,4 +27,10 @@ public:
     bool ButtonXEnabled;   // 0xb5
     bool RefreshContainerSize;   // 0xb6
     bool ContainerActivated;   // 0xb7
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool HasPerkButton() const;
+    bool CanNavigateList() const;
+    bool IsBasicContainer() const;
 };   // 0xb8

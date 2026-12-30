@@ -18,4 +18,12 @@ public:
     static bool GetIsValidPackage(TESPackage *, BSStringT<char,-1,DynamicMemoryManagementPol> &, TESForm *);
 
     BSSimpleList<TESPackage *> listPackages;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool HasPackage(TESPackage *);
+    void AddPackage(TESPackage *);
+    void RemovePackage(TESPackage *);
+    void FreePackageList();
+    void Copy(PackageList *);
 };   // 0x10

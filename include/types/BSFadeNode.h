@@ -13,6 +13,8 @@ class NiCullingProcess;
 class NiRTTI;
 class NiUpdateData;
 
+class BSShaderPropertyLightData;
+class NiCloningProcess;
 class BSFadeNode : public NiNode
 {
 public:
@@ -55,4 +57,38 @@ public:
     float fPreviousMaxA;   // 0x1b4
     float fCurrentShaderLODLevel;   // 0x1b8
     float fPreviousShaderLODLevel;   // 0x1bc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSFadeNode *, NiCloningProcess &);
+    void GetMeshLODFadeDistances(float &, float &);
+    static void SetDrawFadingEnabled(bool);
+    static void SetFadeEnabled(bool);
+    static bool GetFadeEnabled();
+    static int QMinNearDistance();
+    static float QFadeOutMultiplier(int);
+    static void AddMovingSoundCallback(NiAVObject *);
+    static void KillSDM();
+    static void IncFadeCounter();
+    void SetPreviousMaxAlpha(float);
+    static void SetMeshLODLevel1Fade(float, int);
+    static void SetMeshLODLevel2Fade(float, int);
+    static float QMeshLODLevel1Fade(int);
+    static float QMeshLODLevel2Fade(int);
+    static void SetMeshLODFadeTime(float);
+    bool QNeedsLightingUpdate() const;
+    bool QForceNoLightingUpdate() const;
+    void SetMeshLODUseBoundScale(bool);
+    bool QMeshLODUseBoundScale() const;
+    void SetMandatoryUpdate(bool);
+    float QCurrentDecalFade() const;
+    bool QFading() const;
+    float QPreviousShaderLODLevel() const;
+    unsigned int QCurrentMeshLODLevel() const;
+    bool IsMeshLODLevelChanged() const;
+    unsigned int QCurrentMeshLODFadingLevel() const;
+    bool IsMeshLODFading() const;
+    BSShaderPropertyLightData *QLightData();
+    void SetMergedGeomBoundArrayAllocSize(unsigned int);
+    void ClearGeomArray();
 };   // 0x1c0

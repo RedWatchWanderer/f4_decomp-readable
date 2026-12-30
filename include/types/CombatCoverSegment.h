@@ -13,4 +13,15 @@ public:
     CombatCoverLocation *pCoverLocation;   // 0x0
     float fStart;   // 0x8
     float fEnd;   // 0xc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool CheckOffset(float, float) const;
+    bool CheckOffset(float) const;
+    bool CheckOverlap(const CombatCoverSegment &) const;
+    float CalculateDistance(float) const;
+    CombatCoverLocation *QCoverLocation() const;
+    bool QFree() const;
+    float QStart() const;
+    float QEnd() const;
 };   // 0x10

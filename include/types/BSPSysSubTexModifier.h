@@ -22,4 +22,8 @@ public:
     float fLoopStartFrameFudge;   // 0x40
     float fFrameCount;   // 0x44
     float fFrameCountFudge;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSPSysSubTexModifier *, NiCloningProcess &);
 };   // 0x50

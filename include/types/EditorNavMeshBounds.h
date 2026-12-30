@@ -24,4 +24,9 @@ public:
 
     __declspec(align(8)) uint8_t Vertices[0x20];   // BSScrapArray<EditorNavMeshBoundsVertex *>, 0x0
     __declspec(align(8)) uint8_t Triangles[0x20];   // BSScrapArray<EditorNavMeshBoundsTriangle *>, 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool CheckEdgeAgainstTriangle(const EditorNavMeshBoundsVertex *, const EditorNavMeshBoundsVertex *, const EditorNavMeshBoundsTriangle *) const;
+    void RemoveVertex(EditorNavMeshBoundsVertex *);
 };   // 0x40

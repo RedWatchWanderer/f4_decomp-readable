@@ -22,4 +22,9 @@ public:
     unsigned int iDebrisCount;   // 0x18
     BGSModelMaterialSwap *pReplacementModel;   // 0x20
     BSFixedString cSequenceName;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Copy(DestructibleObjectStage *);
+    void CheckReplacementModel();
 };   // 0x30

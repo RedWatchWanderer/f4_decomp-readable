@@ -47,4 +47,12 @@ public:
     void *DLCLocations[7];   // BSResource::LooseFileLocation *, 0x678
     BSTArray<BSFixedString,BSTArrayHeapAllocator> DLCArchives;   // 0x6b0
     BSTArray<BSFixedString,BSTArrayHeapAllocator> DLCMasterFilesAndPlugins;   // 0x6c8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Initialize();
+    void CheckSpace(int);
+    void DataInit(int);
+    static bool ShouldRegisterArchive(const char *);
+    static const char *GetDLCTitleForDLCMasterFile(const char *);
 };   // 0x6e0

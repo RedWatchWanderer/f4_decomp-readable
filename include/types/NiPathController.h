@@ -68,4 +68,13 @@ public:
     short m_sFollowAxis;   // 0x7c
     float m_fMaxCurvature;   // 0x80
     int m_eBankDir;   // 0x84
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ReplacePctData(NiFloatKey *, unsigned int, int);
+    void SetBank(bool);
+    void SetBankDir(int);
+    void GetPercentLoc(float, unsigned int &, unsigned int &, float &);
+    void SetConstantVelocityData();
+    void SetCVDataNeedsUpdate(bool);
 };   // 0x88

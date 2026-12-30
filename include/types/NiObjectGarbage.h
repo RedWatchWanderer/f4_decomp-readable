@@ -11,4 +11,9 @@ public:
     static bool Add(const NiPointer<NiRefObject> &);
     static void Update();
     static void ClearAll(bool);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool IsEmpty();
+    static unsigned int GetCount();
 };   // 0x1

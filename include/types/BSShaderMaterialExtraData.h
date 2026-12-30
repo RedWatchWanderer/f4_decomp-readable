@@ -7,6 +7,7 @@
 class BSShaderMaterial;
 class NiRTTI;
 
+class BSFixedString;
 class BSShaderMaterialExtraData : public NiExtraData
 {
 public:
@@ -14,4 +15,8 @@ public:
     virtual const NiRTTI *GetRTTI() const;
 
     BSShaderMaterial *pSecondaryMaterial;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &Tag();
 };   // 0x20

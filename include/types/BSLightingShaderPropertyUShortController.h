@@ -14,4 +14,13 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &);
 
     unsigned int uiType;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSLightingShaderPropertyUShortController *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    unsigned int QType() const;
+    void SetType(unsigned int);
+    static void InitSDM();
+    unsigned short *QTarget() const;
 };   // 0x58

@@ -17,4 +17,10 @@ public:
     virtual void SetVibration(float, float);
 
     BSPCGamepadDeviceHandler *pGamepadDeviceHandler;   // 0xb0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetDeviceID(unsigned int);
+    void SetConnectedState(bool);
+    void SetGamepadDeviceHandler(BSPCGamepadDeviceHandler *);
 };   // 0xb8

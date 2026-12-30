@@ -23,4 +23,8 @@ public:
     NiPoint3 *pBaseVerts;   // 0x18
     unsigned int iVertsCount;   // 0x20
     unsigned int iVertsModelCount;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void FreeBaseVerts();
 };   // 0x28

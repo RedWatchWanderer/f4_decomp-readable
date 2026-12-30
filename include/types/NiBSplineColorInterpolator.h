@@ -9,6 +9,7 @@ class NiCloningProcess;
 class NiObject;
 class NiRTTI;
 
+class NiColorA;
 class NiBSplineColorInterpolator : public NiBSplineInterpolator
 {
 public:
@@ -25,4 +26,8 @@ public:
     NiColorA m_kColorAValue;   // 0x30
     unsigned int m_kColorACPHandle;   // 0x40
     unsigned int m_kBasisHandle;   // 0x44
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetPoseValue(NiColorA &);
 };   // 0x48

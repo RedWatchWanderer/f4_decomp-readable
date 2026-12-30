@@ -18,4 +18,9 @@ public:
 
     NiPointer<NiNode> spStars;   // 0x10
     float fAlpha;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void UnloadGeometry();
+    float GetVisibility();
 };   // 0x20

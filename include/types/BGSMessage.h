@@ -33,4 +33,11 @@ public:
     BGSLocalizedString ShortName;   // 0x70
     unsigned int Flags;   // 0x78
     unsigned int DisplayTime;   // 0x7c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    TESQuest *QOwnerQuest() const;
+    void ClearButtonList();
+    void AddButton(MESSAGEBOX_BUTTON *);
+    void RemoveButton(MESSAGEBOX_BUTTON *);
 };   // 0x80

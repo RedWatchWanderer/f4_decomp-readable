@@ -20,4 +20,11 @@ public:
     BSFile *pFile;   // 0x108
     unsigned int iSimulatedFileSize;   // 0x110
     unsigned int iSimulatedFilePosition;   // 0x114
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetFileSize();
+    void SeekSet(int);
+    void SeekCurrent(int);
+    const char *GetFileName();
 };   // 0x118

@@ -53,4 +53,14 @@ public:
     CombatBehaviorController *pController;   // 0x158
     CombatBehaviorThread *pParentThread;   // 0x160
     __declspec(align(8)) uint8_t ChildThreadArray[0x30];   // BSTSmallArray<CombatBehaviorThread *,4>, 0x168
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const CombatBehaviorTreeNode *QPreviousNode() const;
+    bool QCompleted() const;
+    bool QAborted() const;
+    unsigned int QThreadID() const;
+    void Pause();
+    unsigned int QChildThreadCount() const;
+    CombatBehaviorThread *QChildThread(unsigned int) const;
 };   // 0x198

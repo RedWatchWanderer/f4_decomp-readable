@@ -17,4 +17,8 @@ public:
     void SetMessageIconTextureName(const char *);
 
     TESIcon Icon;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetMessageIconTextureNameLength() const;
 };   // 0x18

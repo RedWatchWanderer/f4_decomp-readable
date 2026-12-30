@@ -11,6 +11,8 @@ class BGSSaveGameBuffer;
 class BGSSoundDescriptorForm;
 class TESIdleForm;
 
+class BSFixedString;
+class BSFixedStringCS;
 class DialogueResponse
 {
 public:
@@ -27,4 +29,13 @@ public:
     bool bUseEmotion;   // 0x38
     bool bSoundLip;   // 0x39
     bool bEndonSceneEnd;   // 0x3a
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const BSFixedStringCS &GetText() const;
+    BGSKeyword *GetAnimArchTypeKeyword() const;
+    const BSFixedString &GetVoice() const;
+    BGSSoundDescriptorForm *GetVoiceSound() const;
+    bool GetUseEmotion() const;
+    unsigned short GetInterruptPercent() const;
 };   // 0x40

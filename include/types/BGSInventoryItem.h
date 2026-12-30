@@ -12,6 +12,7 @@ class TBO_InstanceData;
 class TESBoundObject;
 class TESForm;
 
+class AlchemyItem;
 class BGSInventoryItem
 {
 public:
@@ -58,4 +59,12 @@ public:
 
     TESBoundObject *pObject;   // 0x0
     __declspec(align(8)) uint8_t spStackData[0x8];   // BSTSmartPointer<BGSInventoryItem::Stack,BSTSmartPointerIntrusiveRefCount>, 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ShareWith(BGSInventoryItem &) const;
+    int GetTotalValue() const;
+    void SetQuickkeyIndex(unsigned int, char);
+    void Poison(AlchemyItem *, unsigned int);
+    bool HasMultipleStacks() const;
 };   // 0x10

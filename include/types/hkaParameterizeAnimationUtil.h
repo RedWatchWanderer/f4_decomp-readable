@@ -8,6 +8,7 @@ struct hkResult;
 class hkVector4f;
 class hkaAnimatedReferenceFrame;
 
+class hkQsTransformf;
 class hkaParameterizeAnimationUtil
 {
 public:
@@ -18,4 +19,8 @@ public:
     static void computeTurnSpeed(float, float, float, float &, float &);
     static hkResult fitCircle(const hkVector4f *, int, const hkVector4f &, const hkVector4f &, hkVector4f &, float &);
     static void projectPointOntoCircle(const hkVector4f &, const hkVector4f &, const float, hkVector4f &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static hkQsTransformf sampleReferenceFrame(float, const hkQsTransformf *, int, float);
 };   // 0x1

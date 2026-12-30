@@ -9,6 +9,7 @@ class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class TESForm;
 
+class BGSSaveFormBuffer;
 class BGSLoadGameSubBuffer
 {
 public:
@@ -21,4 +22,10 @@ public:
     void CreateLoadFormData(BGSLoadFormBuffer &, TESForm *);
 
     BGSSaveLoadBuffer Buffer;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadAnimation(TESForm *);
+    void LoadHavokData(TESForm *);
+    void CopyBuffer(BGSSaveFormBuffer *);
 };   // 0x8

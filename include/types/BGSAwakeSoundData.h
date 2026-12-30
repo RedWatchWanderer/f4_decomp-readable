@@ -13,4 +13,8 @@ public:
     unsigned int uiSoundFormID;   // 0x8
     float fVolume;   // 0xc
     int eState;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsDefault() const;
 };   // 0x14

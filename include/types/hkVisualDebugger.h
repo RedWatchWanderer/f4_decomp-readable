@@ -55,4 +55,9 @@ public:
     hkBool m_amTimingFrame;   // 0x98
     hkStopwatch m_frameTimer;   // 0xa0
     hkBool m_overrideFrameTimeIfZero;   // 0xd0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void endCapture();
+    void addRequiredProcess(const char *);
 };   // 0xd8

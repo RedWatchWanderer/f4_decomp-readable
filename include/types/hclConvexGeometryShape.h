@@ -11,6 +11,7 @@ struct hkGeometry;
 class hkSimdFloat32;
 class hkVector4f;
 
+struct hkStridedVertices;
 class hclConvexGeometryShape : public hclShape
 {
 public:
@@ -28,4 +29,8 @@ public:
     hkVector4f m_geomCentroid;   // 0xf0
     hkVector4f m_invCellSize;   // 0x100
     unsigned short m_gridRes;   // 0x110
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void createConvexGeometry(const hkStridedVertices &, hkGeometry &, bool);
 };   // 0x120

@@ -65,4 +65,12 @@ public:
     BGSSaveLoadScrapBuffer Buffer;   // 0x8
     unsigned int iBufferSize;   // 0x20
     unsigned int iBufferPosition;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void DeleteBuffer();
+    char *QBufferPtr();
+    void AdvanceBuffer(unsigned int, unsigned int);
+    void AdvanceBuffer(unsigned int);
+    void LoadDataFromBuffer(void *, unsigned int);
 };   // 0x28

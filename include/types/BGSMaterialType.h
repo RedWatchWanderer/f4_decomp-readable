@@ -11,6 +11,7 @@ class BGSImpactDataSet;
 class BSFixedString;
 class TESFile;
 
+class NiColor;
 class BGSMaterialType : public TESForm
 {
 public:
@@ -31,4 +32,12 @@ public:
     NiColor MaterialColor;   // 0x6c
     float fBuoyancy;   // 0x78
     unsigned int uiFlags;   // 0x7c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const NiColor &QMaterialColor() const;
+    bool QIsStairs() const;
+    static const NiColor &GetColorByMaterial(unsigned int);
+    static bool GetMaterialName(unsigned int, BSFixedString &);
+    void CalcMaterialID();
 };   // 0x80

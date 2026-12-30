@@ -7,6 +7,8 @@ class TESFile;
 class TESForm;
 class TESGlobal;
 
+class TESFaction;
+class TESNPC;
 class ContainerItemExtra
 {
 public:
@@ -25,4 +27,18 @@ public:
         void *pUnion;   // 0x8
     };
     float fHealthMult;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsEmpty() const;
+    TESForm *GetOwnerForm();
+    TESNPC *GetOwnerNPC();
+    void SetOwnerNPC(TESNPC *);
+    TESGlobal *GetOwnerGlobal();
+    void SetOwnerGlobal(TESGlobal *);
+    TESFaction *GetOwnerFaction();
+    void SetOwnerFaction(TESFaction *);
+    int GetOwnerFactionRank();
+    void SetOwnerFactionRank(int);
+    static bool CanFormHaveHealthData(TESForm *);
 };   // 0x18

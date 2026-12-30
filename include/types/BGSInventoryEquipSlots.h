@@ -12,4 +12,8 @@ public:
     bool QSlot(BGSInventoryEquipSlotIndex) const;
 
     unsigned int uiSlots;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetSlotCount() const;
 };   // 0x4

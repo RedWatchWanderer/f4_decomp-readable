@@ -7,6 +7,8 @@
 class NiObjectNET;
 class NiRTTI;
 
+class NiCloningProcess;
+class NiObject;
 class BSXFlags : public NiIntegerExtraData
 {
 public:
@@ -18,4 +20,11 @@ public:
     bool QSearchedBreakable() const;
     bool QSearchedConveyor() const;
     static BSXFlags *Find(NiObjectNET *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSXFlags *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    bool QEditorMarker() const;
+    void Init();
 };   // 0x20

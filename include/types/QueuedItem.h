@@ -21,4 +21,8 @@ public:
     ObjectEquipParams EquipParams;   // 0x10
     NiPointer<QueuedFile> spQueuedFiles;   // 0x30
     bool bEquip;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void InitLoadGame(BGSLoadFormBuffer *);
 };   // 0x40

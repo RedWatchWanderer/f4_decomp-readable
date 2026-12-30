@@ -16,4 +16,9 @@ public:
     static void KillSDM();
     static bool ReleaseRagdoll(NiAVObject *);
     virtual void ModifyListenerAttachmentImpl(const hkbContext &, BSRagdollContactListenerModifier &, bool);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void InitSDM();
+    void ProcessQueue();
 };   // 0x10

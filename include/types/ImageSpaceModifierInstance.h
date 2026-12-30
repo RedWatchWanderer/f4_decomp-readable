@@ -29,4 +29,11 @@ public:
     NiPointer<NiAVObject> spTarget;   // 0x18
     float fAge;   // 0x20
     unsigned int uiFlags;   // 0x24
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float QStrength() const;
+    float QAge() const;
+    bool QPermanent();
+    unsigned int QFlags() const;
 };   // 0x28

@@ -10,6 +10,7 @@ class hkbContext;
 class hkbEvent;
 class hkbSymbolIdMap;
 
+class hkClass;
 class hkbSequence : public hkbModifier
 {
 public:
@@ -37,4 +38,8 @@ public:
     __declspec(align(8)) uint8_t m_nextSampleInts[0x10];   // hkArray<int,hkContainerHeapAllocator>, 0xe8
     float m_time;   // 0xf8
     hkBool m_isEnabled;   // 0xfc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x100

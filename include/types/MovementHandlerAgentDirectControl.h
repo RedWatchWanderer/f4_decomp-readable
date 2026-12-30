@@ -10,6 +10,7 @@ class BSFixedString;
 class IMovementControllerRegisterInterface;
 struct MovementHandlerAgentUpdateDataSmallDelta;
 
+class NiPoint3;
 class MovementHandlerAgentDirectControl : public MovementHandlerAgent
 {
 public:
@@ -23,4 +24,15 @@ public:
     NiPoint3 TargetMovementDirectionEuler;   // 0x58
     float fTargetMovementSpeedMult;   // 0x64
     NiPoint3 TargetMovementRotationSpeedMult;   // 0x68
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned char QClassAgentSaveType();
+    const NiPoint3 &GetMovementDirectionEuler() const;
+    float GetMovementSpeed() const;
+    const NiPoint3 &GetMovementRotationSpeed() const;
+    void SetMovementDirection(const NiPoint3 &);
+    void SetRotationSpeed(const NiPoint3 &);
+    void RampToRotationSpeed(const NiPoint3 &, float);
+    void ClearForcedMovement();
 };   // 0x78

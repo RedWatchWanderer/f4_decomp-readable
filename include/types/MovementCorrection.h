@@ -10,6 +10,7 @@ struct IdleResultMovementData;
 struct MovementCorrectionData;
 class NiPoint3;
 
+class BSPathingStreamWrite;
 class MovementCorrection
 {
 public:
@@ -27,4 +28,11 @@ public:
     float fCorrectionStartRotateTime;   // 0x84
     float fCorrectionEndRotateTime;   // 0x88
     float fTotalTime;   // 0x8c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ClearCorrection();
+    bool ComputeCorrection(const IMovementState &, MovementCorrectionData &) const;
+    void Write(BSPathingStreamWrite &) const;
+    bool ComputeCorrectionFixedDelta(const IMovementState &, MovementCorrectionData &) const;
 };   // 0x90

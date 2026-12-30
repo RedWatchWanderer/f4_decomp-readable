@@ -57,4 +57,10 @@ public:
     uint8_t m_managementMode[0x1];   // hkEnum<enum hkbProjectAssetManager::AssetManagementMode,signed char>, 0x88
     __declspec(align(8)) uint8_t m_projectDependencies[0x18];   // hkStorageStringMap<hkbProjectAssetManager::ProjectDependencies *,hkContainerHeapAllocator>, 0x90
     __declspec(align(8)) uint8_t m_scriptLoader[0x8];   // hkRefPtr<hkbScriptAssetLoader>, 0xa8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void linkCharacter(const char *, hkbWorld *);
+    void linkBehavior(const char *, hkbWorld *);
+    hkbBehaviorGraph *findBehavior(const char *) const;
 };   // 0xb0

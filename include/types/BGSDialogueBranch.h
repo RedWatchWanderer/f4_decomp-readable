@@ -23,4 +23,12 @@ public:
     TESQuest *pQuest;   // 0x28
     TESTopic *pStartingTopic;   // 0x30
     int eType;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int QType() const;
+    TESQuest *QQuest() const;
+    void SetQuest(TESQuest *);
+    void SetStartingTopic(TESTopic *);
+    bool QFlagIsSet(int) const;
 };   // 0x40

@@ -26,4 +26,10 @@ public:
     bool bIsBSPackedAGD;   // 0x17
     void *m_pkDataStreamEntries;   // NiAdditionalGeometryData::NiAGDDataStream *, 0x18
     __declspec(align(8)) uint8_t DataBlock[0x18];   // NiAdditionalGeometryData::NiAGDDataBlock, 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetVBReady() const;
+    bool SetDataBlock(unsigned char *, unsigned int, bool);
+    void IncRevisionID();
 };   // 0x38

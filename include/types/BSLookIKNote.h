@@ -23,4 +23,8 @@ public:
 
     float fGain;   // 0x18
     int eState;   // 0x1c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSLookIKNote *, NiCloningProcess &);
 };   // 0x20

@@ -17,4 +17,8 @@ public:
 
     ScriptRunner *m_pScriptRunner;   // 0x0
     ScriptRunner *pCurrentRunner;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Endian(Script *);
 };   // 0x10

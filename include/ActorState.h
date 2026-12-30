@@ -101,4 +101,19 @@ public:
     void SaveGame(BGSSaveFormBuffer *);
     void LoadGame(BGSLoadFormBuffer *);
     void Revert(BGSLoadFormBuffer *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetTalkingToPlayer() const;
+    bool GetHeadTracking() const;
+    bool IsDrawingWeapon() const;
+    bool GetAllowedToFly() const;
+    bool SetSprinting(bool);
+    bool GetRunning() const;
+    bool IsCrouching() const;
+    bool IsInCover() const;
+    bool IsInEdgeCover() const;
+    void SetReloading(bool);
+    bool QGunLowered() const;
+    void SetInteractingState(int);
 };

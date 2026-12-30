@@ -20,6 +20,7 @@ class hkbGeneratorOutput;
 class hkbPhysicsInterface;
 class hkbSharedEventQueue;
 
+class hkbWorldListener;
 class hkbWorld : public hkReferencedObject
 {
 public:
@@ -69,4 +70,16 @@ public:
     float m_previousTimestep;   // 0x12c
     uint8_t m_simulationState[0x1];   // hkEnum<enum hkbWorldEnums::SimulationState,unsigned char>, 0x130
     uint8_t m_accumulateMotionState[0x1];   // hkEnum<enum hkbWorldEnums::AccumulateMotionState,unsigned char>, 0x131
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void activateAllCharacters() const;
+    void deactivateAllCharacters() const;
+    void addListener(hkbWorldListener *);
+    void stepMultithreaded(float, hkJobQueue &, hkThreadPool &);
+    void beginStepMultithreaded(float);
+    void unlink(hkbCharacter *);
+    const char *getEventName(int) const;
+    const char *getVariableName(int) const;
+    static void updateCharacter(float, const hkbContext &, hkbCharacter &, hkbWorld *);
 };   // 0x140

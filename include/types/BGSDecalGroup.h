@@ -7,6 +7,8 @@
 
 class DECAL_CREATION_DATA;
 
+class BGSLoadGameBuffer;
+class BGSSaveGameBuffer;
 class BGSDecalGroup
 {
 public:
@@ -17,4 +19,9 @@ public:
     bool bManualSaveLoad;   // 0x1
     BSTArray<unsigned int,BSTArrayHeapAllocator> kDecalGroupA;   // 0x8
     BSTArray<DECAL_CREATION_DATA *,BSTArrayHeapAllocator> PendingDecalsA;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveDecalGroup(BGSSaveGameBuffer *);
+    void LoadDecalGroup(BGSLoadGameBuffer *);
 };   // 0x38

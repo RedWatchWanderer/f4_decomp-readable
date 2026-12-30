@@ -11,4 +11,8 @@ public:
 
     int iMouseInputX;   // 0x38
     int iMouseInputY;   // 0x3c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Init(int, int, int);
 };   // 0x40

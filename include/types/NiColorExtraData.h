@@ -22,4 +22,8 @@ public:
     void SetValue(const NiColorA);
 
     NiColorA m_kColorA;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiColorExtraData *, NiCloningProcess &);
 };   // 0x28

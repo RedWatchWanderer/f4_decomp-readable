@@ -18,4 +18,10 @@ public:
 
     unsigned int m_uiSize;   // 0x18
     char **m_ppcValue;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiStringsExtraData *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    bool SetValue(const unsigned int, char *);
 };   // 0x28

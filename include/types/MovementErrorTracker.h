@@ -8,6 +8,8 @@
 struct MovementErrorFrame;
 class NiPoint3;
 
+class BSPathingStreamRead;
+class BSPathingStreamWrite;
 class MovementErrorTracker
 {
 public:
@@ -26,4 +28,14 @@ public:
     unsigned short ErrorBufferSize;   // 0x30
     unsigned short ErrorFrameCurrentIndex;   // 0x32
     bool Buffering;   // 0x34
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float QError() const;
+    float QPredictedDisplacement() const;
+    bool QBuffering() const;
+    void Write(BSPathingStreamWrite &) const;
+    void Read(BSPathingStreamRead &);
+    void IncrementCurrentIndex();
+    void WriteFrameBuffer(BSPathingStreamWrite &) const;
 };   // 0x38

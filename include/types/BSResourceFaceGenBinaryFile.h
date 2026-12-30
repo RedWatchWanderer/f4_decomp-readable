@@ -15,4 +15,8 @@ public:
     virtual void close();
 
     BSResourceNiBinaryStream *pStream;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetFileSize();
 };   // 0x58

@@ -23,6 +23,8 @@ class TESFile;
 class TESForm;
 class TESObjectREFR;
 
+class BGSImpactData;
+class SpellItem;
 class EffectSetting : public TESForm, public TESFullName, public BGSMenuDisplayObject, public BGSKeywordForm
 {
 public:
@@ -63,4 +65,33 @@ public:
     int iEffectLoadedCount;   // 0x1a0
     int iAssociatedItemLoadedCount;   // 0x1a4
     TESCondition Conditions;   // 0x1a8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsAssociatedActorValueUsed() const;
+    bool IsSecondaryActorValueUsed() const;
+    bool IsKeywordUsed() const;
+    bool IsSummonCreatureEffect() const;
+    void SetEffectName(const char *);
+    void SetCounterEffects(const BSSimpleList<EffectSetting *> &);
+    static EffectSetting *CreateFilter();
+    bool FilterCompare(EffectSetting *, bool, unsigned int);
+    BGSArtObject *QCastingArt() const;
+    BGSImpactData *GetImpactData(bool, unsigned int);
+    BGSKeyword *GetAssociatedKeyword() const;
+    SpellItem *QEquipAbility() const;
+    bool IsHitEffectArtScaleOverridden() const;
+    bool IsProjectileScaleOverridden() const;
+    const char *QMagicItemDescription() const;
+    bool HasConditions() const;
+    bool IsAssociatedItemLoaded();
+    bool IsAssociatedItemQueued();
+    int DecAssociatedItemLoadedCount();
+    int QueueAssociatedItem();
+    int QueueAssociatedItemFinished();
+    bool IsEffectLoaded();
+    bool IsEffectQueued();
+    int DecEffectLoadedCount();
+    int QueueEffect();
+    int QueueEffectFinished();
 };   // 0x1b0

@@ -11,6 +11,7 @@ class NiPSysData;
 class NiPoint3;
 class NiRTTI;
 
+class NiCloningProcess;
 class NiPSysVortexFieldModifier : public NiPSysFieldModifier
 {
 public:
@@ -23,4 +24,8 @@ public:
     void UpdateNoAttenuationNoDist(float, NiPSysData *, const NiPoint3 *);
 
     NiPoint3 m_kDirection;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysVortexFieldModifier *, NiCloningProcess &);
 };   // 0x60

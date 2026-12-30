@@ -13,6 +13,8 @@ class CombatNavmeshSearch;
 class CombatNavmeshSearchNode;
 class NiPoint3;
 
+class BGSLoadGameBuffer;
+class BGSSaveGameBuffer;
 class CombatPathingGoalPolicyFindAttackLocation : public CombatPathingGoalPolicyLocation
 {
 public:
@@ -29,4 +31,9 @@ public:
     NiPoint3 LOSLocationOffset;   // 0x50
     NiPoint3 GoalLocation;   // 0x5c
     __declspec(align(8)) uint8_t NodeMap[0x30];   // BSTHashMap<unsigned int,CombatNavmeshSearchNode,BSTDefaultScatterTable>, 0x68
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveGameBuffer *) const;
+    void LoadGame(BGSLoadGameBuffer *);
 };   // 0x98

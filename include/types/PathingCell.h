@@ -20,4 +20,9 @@ public:
     TESObjectCELL *GetCell() const;
 
     PathingCellInfo Info;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
+    TESObjectCELL *GetExteriorCell() const;
 };   // 0x18

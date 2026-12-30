@@ -42,4 +42,15 @@ public:
     NiPointer<NiLight> spLight;   // 0x138
     BSSoundHandle hSound;   // 0x140
     unsigned int uiFlags;   // 0x148
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void UpdateLight(float);
+    void DetachLight();
+    bool IsEditorCreated();
+    bool IsPermanent();
+    void HandleExpiredReference();
+    void HandleInitializeHazard3D();
+    void StartSounds();
+    void FindTargets();
 };   // 0x150

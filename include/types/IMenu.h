@@ -63,4 +63,10 @@ public:
     bool bHasDoneFirstAdvanceMovie;   // 0x63
     unsigned char ucDepthPriority;   // 0x64
     int eInputContext;   // 0x68
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ReleaseMenuCodeObject();
+    bool CheckFlags(unsigned int) const;
+    bool QPassesTopMenuTest() const;
 };   // 0x70

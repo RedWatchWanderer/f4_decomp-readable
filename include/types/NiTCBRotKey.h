@@ -23,4 +23,14 @@ public:
     float m_fBias;   // 0x1c
     NiQuaternion m_A;   // 0x20
     NiQuaternion m_B;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static int RegisterLoader();
+    void LoadBinary(NiStream &);
+    static void SaveToStream(NiStream &, NiAnimationKey *, unsigned int);
+    static void SaveBinary(NiStream &, NiAnimationKey *);
+    static void Copy(NiAnimationKey *, const NiAnimationKey *);
+    static void DeleteArray(NiAnimationKey *);
+    static void Interpolate(float, const NiAnimationKey *, const NiAnimationKey *, void *);
 };   // 0x40

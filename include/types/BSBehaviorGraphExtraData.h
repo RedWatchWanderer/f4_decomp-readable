@@ -9,6 +9,7 @@ class BSFixedString;
 class NiObject;
 class NiRTTI;
 
+class NiCloningProcess;
 class BSBehaviorGraphExtraData : public NiExtraData
 {
 public:
@@ -20,4 +21,9 @@ public:
 
     BSFixedString GraphPath;   // 0x18
     bool bCtrlBaseSkel;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSBehaviorGraphExtraData *, NiCloningProcess &);
+    static NiObject *CreateObject();
 };   // 0x28

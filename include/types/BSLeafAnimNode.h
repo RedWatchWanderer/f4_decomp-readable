@@ -7,6 +7,8 @@
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
+class NiObject;
 class BSLeafAnimNode : public BSFadeNode
 {
 public:
@@ -22,4 +24,13 @@ public:
     float fLeafFrequency;   // 0x1c8
     float fRunningTime;   // 0x1cc
     float fPreviousTimer;   // 0x1d0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSLeafAnimNode *, NiCloningProcess &);
+    static NiObject *CreateObject();
+    float QReferenceAmplitude() const;
+    void SetReferenceAmplitude(float);
+    void SetFrequency(float);
+    float QFrequency() const;
 };   // 0x1e0

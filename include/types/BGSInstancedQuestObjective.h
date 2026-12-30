@@ -30,4 +30,8 @@ public:
     BGSQuestObjective *pObjective;   // 0x0
     unsigned int uiInstanceID;   // 0x8
     int eInstanceState;   // 0xc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetInstanceID(unsigned int);
 };   // 0x10

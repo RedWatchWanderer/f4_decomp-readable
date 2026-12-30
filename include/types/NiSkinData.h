@@ -10,6 +10,7 @@ class NiPoint3;
 class NiRTTI;
 class NiStream;
 
+class NiTransform;
 class NiSkinData : public NiObject
 {
 public:
@@ -27,4 +28,9 @@ public:
     NiTransform m_kRootParentToSkin;   // 0x10
     void *m_pkBoneData;   // NiSkinData::BoneData *, 0x50
     unsigned int m_uiBones;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const NiTransform &GetRootParentToSkin() const;
+    void FreeBoneVertData();
 };   // 0x60

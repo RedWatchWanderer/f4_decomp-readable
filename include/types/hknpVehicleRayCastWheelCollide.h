@@ -8,6 +8,7 @@ class hkAabb;
 class hknpVehicleInstance;
 class hknpWorld;
 
+class hkClass;
 class hknpVehicleRayCastWheelCollide : public hknpVehicleWheelCollide
 {
 public:
@@ -22,4 +23,8 @@ public:
     virtual void removeFromWorld();
     virtual void setCollisionFilterInfo(unsigned int);
     virtual void collideWheels(const float, const hknpVehicleInstance *, void *, hknpWorld *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x18

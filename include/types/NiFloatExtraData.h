@@ -20,4 +20,10 @@ public:
     static NiObject *CreateObject();
 
     float m_fValue;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiFloatExtraData *, NiCloningProcess &);
+    void SetValue(const float);
+    float GetValue() const;
 };   // 0x20

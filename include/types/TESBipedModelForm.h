@@ -33,4 +33,9 @@ public:
     TESIcon inventoryIcon[2];   // 0x88
     BGSMessageIcon messageIcon[2];   // 0xa8
     TESModelRDT ConstraintTemplate;   // 0xd8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const char *GetIcon(SEX);
+    static const char *GetIcon(TESForm *, TESObjectREFR *);
 };   // 0x108

@@ -7,6 +7,7 @@
 class AlchemyItem;
 class BGSLoadFormBuffer;
 
+class BGSSaveFormBuffer;
 class CombatBehaviorContextUsePotion : public CombatBehaviorContextMagic
 {
 public:
@@ -15,4 +16,8 @@ public:
     void LoadGame(BGSLoadFormBuffer *);
 
     AlchemyItem *pPotion;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
 };   // 0x28

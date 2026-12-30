@@ -8,6 +8,8 @@
 
 class TESForm;
 
+class BSExtraData;
+class TESObjectREFR;
 class ExtraLitWaterRefs : public BSExtraData
 {
 public:
@@ -16,4 +18,10 @@ public:
     void ClearReferenceData();
 
     BSSimpleList<TESObjectREFR *> RefList;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Copy(BSExtraData *);
+    void RemoveReference(TESObjectREFR *);
+    void AddReference(TESObjectREFR *);
 };   // 0x28

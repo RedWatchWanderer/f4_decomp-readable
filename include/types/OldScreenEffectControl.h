@@ -37,4 +37,10 @@ public:
     float fVHoldRate;   // 0x64
     float fTime;   // 0x68
     bool bFlickering;   // 0x6c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const float QBurstAmount();
+    const float QBrightness();
+    void Update();
 };   // 0x70

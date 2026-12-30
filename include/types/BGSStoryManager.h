@@ -28,4 +28,8 @@ public:
     BGSStoryManagerQuestFinder *pVisitor;   // 0x48
     unsigned int iNextQueryID;   // 0x50
     BSLog *pLog;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ClearData();
 };   // 0x60

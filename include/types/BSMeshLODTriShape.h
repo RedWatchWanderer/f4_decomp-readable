@@ -20,4 +20,9 @@ public:
     virtual void OnVisible(NiCullingProcess &);
 
     unsigned int uiNumPrimitivesA[3];   // 0x170
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSMeshLODTriShape *, NiCloningProcess &);
+    unsigned int QNumPrimitivesAtLevel(unsigned int) const;
 };   // 0x180

@@ -12,6 +12,7 @@ class NiPSysData;
 class NiPoint3;
 class NiRTTI;
 
+class NiCloningProcess;
 class NiPSysDragModifier : public NiPSysModifier
 {
 public:
@@ -25,4 +26,8 @@ public:
     float m_fPercentage;   // 0x44
     float m_fRange;   // 0x48
     float m_fFalloff;   // 0x4c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysDragModifier *, NiCloningProcess &);
 };   // 0x50

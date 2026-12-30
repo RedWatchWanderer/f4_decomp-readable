@@ -22,4 +22,9 @@ public:
 
     BSTArray<BSPathingLOSGridCell *,BSTArrayHeapAllocator> LOSGridCells;   // 0x8
     BSNavmeshInfo *pNavMeshInfo;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyTo(BSPathingLOSGrid &) const;
+    bool IsLocationSeen(const BSPathingLocation &) const;
 };   // 0x28

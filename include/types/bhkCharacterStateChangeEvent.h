@@ -8,4 +8,8 @@ class bhkCharacterStateChangeEvent
 public:
     int eFromState;   // 0x0
     int eToState;   // 0x4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int QTo() const;
 };   // 0x8

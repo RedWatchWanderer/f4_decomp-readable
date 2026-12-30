@@ -24,4 +24,10 @@ public:
     NiPointer<BSGeometrySegmentData> spSegmentData;   // 0x170
     void *pCustomIndexBuffer;   // BSGraphics::IndexBuffer *, 0x178
     unsigned int uiNumCustomIndices;   // 0x180
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSSubIndexTriShape *, NiCloningProcess &);
+    void KillCustomIndexBuffer();
+    unsigned int QNumCustomIndices() const;
 };   // 0x190

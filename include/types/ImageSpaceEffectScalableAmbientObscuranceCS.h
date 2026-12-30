@@ -28,4 +28,11 @@ public:
     float previousDynamicHeightRatio;   // 0x11c
     bool DepthBufferRendering;   // 0x120
     bool AOEnabled;   // 0x121
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ActivateEditorMode();
+    static void Init();
+    static void SetUseAsync(bool);
+    static bool QUseAsync();
 };   // 0x128

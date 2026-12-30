@@ -90,4 +90,9 @@ public:
     hkBool m_atEnd;   // 0x150
     hkBool m_ignoreStartTime;   // 0x151
     hkBool m_pingPongBackward;   // 0x152
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void resetInternalStateAfterLoad();
+    float getEndOfClipLocalTime() const;
 };   // 0x160

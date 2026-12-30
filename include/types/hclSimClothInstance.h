@@ -14,6 +14,8 @@ class hclSimClothData;
 class hkReferencedObject;
 class hkVector4f;
 
+class hclAction;
+class hclBuffer;
 class hclSimClothInstance : public hkReferencedObject
 {
 public:
@@ -58,4 +60,12 @@ public:
     float m_slowMotionFactor;   // 0x1d0
     float m_worldSteppingFactor;   // 0x1d4
     void *m_overriddenSimulationInfo;   // hclSimClothData::OverridableSimulationInfo *, 0x1d8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hclBuffer *createCurrentPositionsPlug();
+    hclBuffer *createPreviousPositionsPlug();
+    void addAction(const hclAction *);
+    void resetSimulationInfo();
+    void removeLandscapeCollision();
 };   // 0x1e0

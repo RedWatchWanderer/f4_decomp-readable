@@ -7,6 +7,7 @@
 
 class TESRegionData;
 
+class TESRegion;
 class TESRegionDataList : public BSSimpleList<TESRegionData *>
 {
 public:
@@ -17,4 +18,10 @@ public:
     bool Validate();
 
     bool bOwnsDataMemory;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool Add(TESRegionData *);
+    TESRegionDataList *Copy(TESRegionDataList *);
+    void Initialize(TESRegion *);
 };   // 0x18

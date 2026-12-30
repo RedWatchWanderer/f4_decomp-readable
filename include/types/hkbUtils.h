@@ -9,6 +9,7 @@ class hkQuaternionf;
 class hkVector4f;
 class hkbEventQueue;
 
+class hkbSymbolIdMap;
 class hkbUtils
 {
 public:
@@ -16,4 +17,8 @@ public:
     static void *findMemberByPath(void *, const char *, int &, const hkClass *&, const hkClassMember *&, void *&);
     static void removeDuplicateEvents(hkbEventQueue &);
     static float calcTimeDeltaAdjustedGain(float, float, float);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static int convertInternalIdToInternalId(const hkbSymbolIdMap *, const hkbSymbolIdMap *, const int);
 };   // 0x1

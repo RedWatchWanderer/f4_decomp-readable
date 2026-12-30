@@ -24,4 +24,8 @@ public:
     BSTValueEventSink<ShowingDialogueSpeechChallengeAnim> ShowingSpeechChallenge;   // 0xa0
     CountdownTimer CooldownTimer;   // 0xb8
     BSSpinLock DataLock;   // 0xd0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void UpdateHUDModel();
 };   // 0xd8

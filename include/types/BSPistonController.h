@@ -24,4 +24,11 @@ public:
     float fShaftLength;   // 0x28
     float fPistonLength;   // 0x2c
     bool bEnabled;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QEnabled() const;
+    void SetEnabled(bool);
+    float QShaftLength() const;
+    float QPistonLength() const;
 };   // 0x38

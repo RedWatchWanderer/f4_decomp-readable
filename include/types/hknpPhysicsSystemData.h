@@ -13,6 +13,7 @@ struct hknpMotionId;
 struct hknpMotionPropertiesId;
 class hknpWorld;
 
+class hkClass;
 class hknpPhysicsSystemData : public hkReferencedObject
 {
 public:
@@ -36,4 +37,9 @@ public:
     __declspec(align(8)) uint8_t m_constraintCinfos[0x10];   // hkArray<hknpConstraintCinfo,hkContainerHeapAllocator>, 0x50
     __declspec(align(8)) uint8_t m_referencedObjects[0x10];   // hkArray<hkRefPtr<hkReferencedObject const >,hkContainerHeapAllocator>, 0x60
     hkStringPtr m_name;   // 0x70
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
+    void disableCollisionsBetweenConstraintBodies(int);
 };   // 0x78

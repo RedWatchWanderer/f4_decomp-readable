@@ -18,4 +18,10 @@ public:
     BGSLocalizedString ActivateChoiceLabel;   // 0x18
     SpellItem *pSpell;   // 0x20
     unsigned short usFlags;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetRunImmediately() const;
+    bool GetReplaceDefault() const;
+    SpellItem *QSpell() const;
 };   // 0x30

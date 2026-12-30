@@ -11,6 +11,8 @@ class NiObject;
 class NiStream;
 class NiUpdateData;
 
+class NiPoint3;
+class NiQuaternion;
 class BSLagBoneController : public NiTimeController
 {
 public:
@@ -28,4 +30,14 @@ public:
     float fLinVelocity;   // 0x64
     float fRotVelocity;   // 0x68
     float fMaxDistance;   // 0x6c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetLinVelocity(float);
+    void SetMaxDistance(float);
+    float QLinVelocity() const;
+    float QRotVelocity() const;
+    const NiPoint3 &QLocalPosition() const;
+    const NiQuaternion &QLocalRotation() const;
+    float QMaxDistance() const;
 };   // 0x70

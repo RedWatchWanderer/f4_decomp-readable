@@ -8,6 +8,7 @@ class hkQsTransformf;
 class hkaAnimationBinding;
 class hkaSkeletonMapper;
 
+class hkaAnimationControlListener;
 class hkaAnimationControl : public hkReferencedObject
 {
 public:
@@ -41,4 +42,8 @@ public:
     __declspec(align(8)) uint8_t m_binding[0x8];   // hkRefPtr<hkaAnimationBinding const >, 0x38
     __declspec(align(8)) uint8_t m_listeners[0x10];   // hkArray<hkaAnimationControlListener *,hkContainerHeapAllocator>, 0x40
     float m_motionTrackWeight;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void addAnimationControlListener(hkaAnimationControlListener *);
 };   // 0x58

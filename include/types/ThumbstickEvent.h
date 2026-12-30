@@ -13,4 +13,8 @@ public:
     float fYValue;   // 0x3c
     int ePrevDir;   // 0x40
     int eCurrDir;   // 0x44
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Init(int, int, float, float, int, int);
 };   // 0x48

@@ -10,6 +10,7 @@ class NiObject;
 class NiPoint3;
 class NiStream;
 
+class NiColorA;
 class BSDynamicLines : public BSLines
 {
 public:
@@ -26,4 +27,8 @@ public:
     unsigned int uiDynamicDataSize;   // 0x170
     BSSpinLock DynamicDataAccessSpinLock;   // 0x174
     void *pDynamicData;   // 0x180
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void UpdateDynamicColors(NiColorA *);
 };   // 0x190

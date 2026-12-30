@@ -16,4 +16,10 @@ public:
     bool bExit;   // 0x60
     bool bSuspended;   // 0x61
     unsigned int iSleepTime;   // 0x64
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsSuspended() const;
+    void Resume();
+    unsigned int GetSleepTime() const;
 };   // 0x68

@@ -9,6 +9,7 @@ class NiObject;
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
 class NiFloatInterpController : public NiSingleInterpController
 {
 public:
@@ -19,4 +20,8 @@ public:
     virtual void LinkObject(NiStream &);
     virtual bool IsEqual(NiObject *);
     virtual void SynchronizePoseInterpolator(NiInterpolator *, unsigned short);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiFloatInterpController *, NiCloningProcess &);
 };   // 0x50

@@ -18,4 +18,8 @@ public:
     unsigned __int64 m_uiAllocSize;   // 0x28
     bool m_bUserMemory;   // 0x30
     bool m_bFreeze;   // 0x31
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Freeze(bool);
 };   // 0x38

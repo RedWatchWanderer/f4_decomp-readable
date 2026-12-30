@@ -13,4 +13,8 @@ public:
 public:
     // src: PC_PDB_2019 (the methods that the source calls)
     void SetDimension(unsigned int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Init();
 };

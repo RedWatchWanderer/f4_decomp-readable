@@ -33,4 +33,9 @@ public:
     float m_fCollisionTime;   // 0x2c
     NiPSysColliderManager *m_pkManager;   // 0x30
     NiPointer<NiPSysCollider> m_spNext;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetNext(NiPSysCollider *);
+    void SetManager(NiPSysColliderManager *);
 };   // 0x40

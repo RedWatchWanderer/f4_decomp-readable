@@ -40,4 +40,12 @@ public:
 
     __declspec(align(8)) uint8_t IdleArrayMap[0x28];   // BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT *>, 0x8
     BSTArray<TESIdleForm *,BSTArrayHeapAllocator> LoadedIdleArray;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void RemoveLoadedIdle(TESIdleForm *);
+    bool IsRootIdle(TESIdleForm *, IDLE_ANIM_ROOT *) const;
+    void RemoveAsActionRoot(TESIdleForm *);
+    static const BGSActionData *QCurrentActionData();
+    static void GetBehaviorGraphNameForForm(TESForm *, BSFixedString &, const NiAVObject *);
 };   // 0x48

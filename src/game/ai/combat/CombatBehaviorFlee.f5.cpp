@@ -23,6 +23,7 @@
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 #pragma push_macro("NIREFOBJECT_CTOR_SPECIAL_MEMBERS")
 namespace ns_CombatBehaviorFlee_Enter {
+class CombatPath;
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIREFOBJECT_CTOR_SPECIAL_MEMBERS
 

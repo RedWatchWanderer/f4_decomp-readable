@@ -24,4 +24,9 @@ public:
     unsigned char iBoneCount;   // 0x0
     RagDollBone *pBoneArray;   // 0x8
     NiPoint3 Bip01Rot;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool Compare(RagDollData *);
+    static unsigned char CountRagDollBones(NiNode *);
 };   // 0x20

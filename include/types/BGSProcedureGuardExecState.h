@@ -12,6 +12,7 @@ class CustomActorPackageData;
 class IAIWorldLocation;
 class PackageTarget;
 
+class BGSListForm;
 class BGSProcedureGuardExecState : public BGSTypedItem<BGSProcedureGuardExecState,IProcedureTreeExecState>
 {
 public:
@@ -25,4 +26,11 @@ public:
     const IAIWorldLocation *pAttackImmediatelyArea;   // 0x18
     const IAIWorldLocation *pWarnFromLoc;   // 0x20
     PackageTarget *pSuspiciousOf;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const IAIWorldLocation *QWarnOnlyArea() const;
+    const IAIWorldLocation *QWarnAndAttackArea() const;
+    const IAIWorldLocation *QAttackImmediatelyArea() const;
+    bool CheckGuardWarnTargets(BGSProcessContext &, BGSListForm &) const;
 };   // 0x30

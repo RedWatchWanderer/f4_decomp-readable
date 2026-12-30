@@ -21,4 +21,8 @@ public:
 
     float m_fEmitterRadius;   // 0x78
     float m_fEmitterHeight;   // 0x7c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysCylinderEmitter *, NiCloningProcess &);
 };   // 0x80

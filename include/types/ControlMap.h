@@ -38,4 +38,11 @@ public:
     bool bIgnoreKeyboardMouse;   // 0x141
     bool bIgnoreActivateDisabledEvents;   // 0x142
     int pcGamePadMapType;   // 0x144
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool RemapButton(const BSFixedString &, int, int);
+    void ClearRemappings();
+    void SetInputContext(int, bool);
+    void DoPS3AcceptButtonSwap(int &) const;
 };   // 0x148

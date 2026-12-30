@@ -18,6 +18,7 @@ struct PipboyHandler;
 struct QuickSaveLoadHandler;
 struct ScreenshotHandler;
 
+class BSInputEventUser;
 class MenuControls : public BSInputEventReceiver, public BSTSingletonSDM<MenuControls,BSTSingletonSDMOpStaticBuffer>
 {
 public:
@@ -36,4 +37,12 @@ public:
     ScreenshotHandler *pScreenshotHandler;   // 0x58
     CameraZoomHandler *pCameraZoomHandler;   // 0x60
     PipboyHandler *pPipboyHandler;   // 0x68
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsScreenshotQueued();
+    bool IsMultiScreenshotQueued();
+    bool QueueScreenshot();
+    void RegisterHandler(BSInputEventUser *);
+    void UnregisterHandler(BSInputEventUser *);
 };   // 0x70

@@ -62,4 +62,16 @@ public:
     AITimer CombatMusicUpdateTimer;   // 0x4c
     unsigned int uiCombatantCount;   // 0x54
     unsigned int uiNextGroupID;   // 0x58
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Update(bool);
+    unsigned int CountCombatants(Actor *) const;
+    void AddSpectatorForCombatGroup(Actor *, Actor *);
+    void NotifyCombatGroupAddedTarget(CombatGroup *, Actor *);
+    void NotifyCombatGroupRemovedTarget(CombatGroup *, Actor *);
+    void NotifyCombatGroupAddedMember(CombatGroup *, Actor *);
+    bool QCombatMusicStarted() const;
+    unsigned int GetCombatGroupCount();
+    CombatGroup *GetCombatGroupByIndex(unsigned int);
 };   // 0x60

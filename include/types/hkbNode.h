@@ -47,4 +47,9 @@ public:
     uint8_t m_cloneState[0x1];   // hkEnum<enum hkbNode::CloneState,signed char>, 0x42
     uint8_t m_type[0x1];   // hkEnum<enum hkbNodeType,unsigned char>, 0x43
     hkbNodeInfo *m_nodeInfo;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool hasNodeInfo() const;
+    void discardNodeInfo();
 };   // 0x50

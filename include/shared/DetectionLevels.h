@@ -12,4 +12,10 @@ public:
     bool Merge(DetectionLevels);
     void SaveGame(BGSSaveGameBuffer *) const;
     void LoadGame(BGSLoadGameBuffer *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int QVisualDetectionLevel() const;
+    int QSoundDetectionLevel() const;
+    void SetDetectionLevels(int, int);
 };

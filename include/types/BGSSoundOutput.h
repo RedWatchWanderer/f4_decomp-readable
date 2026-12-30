@@ -23,4 +23,15 @@ public:
     unsigned int uiFlags;   // 0x40
     int eMode;   // 0x44
     unsigned short uiStaticAttenuation;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QUsesHRTF() const;
+    bool QHasSpeakerBias() const;
+    bool QCanRumble() const;
+    bool QUseDoppler() const;
+    bool QUseSoSDelay() const;
+    const bool QPlayThroughController() const;
+    unsigned char QReverbSendLevel() const;
+    float GetMaxAudibleDistance() const;
 };   // 0x50

@@ -30,4 +30,10 @@ public:
 
     unsigned char cRank;   // 0x8
     unsigned char cPriority;   // 0x9
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static BGSPerkEntry *CreatePerkEntryOfType(int, BGSPerk *);
+    unsigned char GetRank();
+    unsigned char GetPriority();
 };   // 0x10

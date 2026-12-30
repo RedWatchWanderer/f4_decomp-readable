@@ -20,4 +20,8 @@ public:
 
     int eSpellType;   // 0x98
     int eArchetypeID;   // 0x9c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static ActiveEffect *InstantiateCureAddiction(Actor *, MagicItem *, EffectItem *);
 };   // 0xa0

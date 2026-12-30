@@ -29,4 +29,11 @@ public:
     BSNonReentrantSpinLock kListProtect;   // 0x48
     BSNonReentrantSpinLock kAddProtect;   // 0x4c
     bool bSharedSlots;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Shutdown();
+    void YieldTask(void *);
+    void Reset();
+    void SubmitCurrentJobListAndSwap();
 };   // 0x58

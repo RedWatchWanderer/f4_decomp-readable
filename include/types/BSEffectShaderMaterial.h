@@ -33,4 +33,10 @@ public:
     unsigned char ucTextureClampMode;   // 0xb4
     unsigned char ucLightingInfluence;   // 0xb5
     unsigned char ucEnvmapMinLOD;   // 0xb6
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float GetLightingInfluence() const;
+    static void CreateDefault();
+    static void DestroyDefault();
 };   // 0xb8

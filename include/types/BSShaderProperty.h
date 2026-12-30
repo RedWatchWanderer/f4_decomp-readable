@@ -88,4 +88,15 @@ public:
     unsigned int uiLastAccumTime;   // 0x60
     float fLODFade;   // 0x64
     BSNonReentrantSpinLock ClearRenderPassesLock;   // 0x68
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void *GetSilhouetteRenderPass(BSGeometry *);
+    void SetFlags(unsigned __int64);
+    float GetFadeAlpha() const;
+    const BSEffectShaderData *QEffectShaderData() const;
+    void SetPreRegisteredMaterial(BSShaderMaterial *);
+    BSShaderMaterial *GetWritableMaterial();
+    static void ToggleMotionBlurRecurse(NiAVObject *);
+    void SetLastAccumTime(unsigned int);
 };   // 0x70

@@ -9,6 +9,7 @@ class hkDataClassImpl;
 class hkDataObjectImpl;
 class hkDataWorldDict;
 
+class hkMemoryAllocator;
 struct StructArrayImplementation : public hkDataArrayImpl
 {
 public:
@@ -24,4 +25,9 @@ public:
     void *m_type;   // hkTypeManager::Type *, 0x28
     int m_size;   // 0x30
     hkDataWorldDict *m_world;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    hkMemoryAllocator &getAllocator();
+    int addMember(const _hkDataObject_MemberHandle *);
 };   // 0x40

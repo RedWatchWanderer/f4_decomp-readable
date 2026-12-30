@@ -7,6 +7,7 @@
 
 class hkbProjectStringData;
 
+class hkClass;
 class hkbProjectData : public hkReferencedObject
 {
 public:
@@ -16,4 +17,8 @@ public:
     hkVector4f m_worldUpWS;   // 0x10
     __declspec(align(8)) uint8_t m_stringData[0x8];   // hkRefPtr<hkbProjectStringData>, 0x20
     uint8_t m_defaultEventMode[0x1];   // hkEnum<enum hkbTransitionEffect::EventMode,signed char>, 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x30

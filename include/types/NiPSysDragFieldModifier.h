@@ -11,6 +11,8 @@ class NiPoint3;
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
+class NiObject;
 class NiPSysDragFieldModifier : public NiPSysFieldModifier
 {
 public:
@@ -23,4 +25,9 @@ public:
 
     bool m_bUseDirection;   // 0x50
     NiPoint3 m_kDirection;   // 0x54
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysDragFieldModifier *, NiCloningProcess &);
+    static NiObject *CreateObject();
 };   // 0x60

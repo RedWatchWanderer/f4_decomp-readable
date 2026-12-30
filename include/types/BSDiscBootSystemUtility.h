@@ -17,4 +17,8 @@ public:
     bool bAllowDiscEjectChange;   // 0x90
     void *pNotificationCallback;   // function *, 0x98
     bool bDiscBooted;   // 0xa0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static BSDiscBootSystemUtility &QInstance();
 };   // 0xa8

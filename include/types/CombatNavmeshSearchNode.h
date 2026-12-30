@@ -11,4 +11,9 @@ public:
     unsigned short usUserData;   // 0x24
     unsigned char ucGoalIndex;   // 0x26
     uint8_t Flags[0x1];   // CombatFlagsT<char>, 0x27
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned short QUserData() const;
+    void SetUserData(unsigned short);
 };   // 0x28

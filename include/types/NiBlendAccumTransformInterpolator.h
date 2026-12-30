@@ -44,4 +44,8 @@ public:
     NiQuatTransform m_kAccumulatedTransformValue;   // 0x48
     void *m_pkAccumArray;   // NiBlendAccumTransformInterpolator::AccumArrayItem *, 0x68
     bool m_bReset;   // 0x70
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetAccumulatedTransform(const NiQuatTransform &);
 };   // 0x78

@@ -5,6 +5,9 @@
 #include "havok_base.h"
 #include "types/hkStringPtr.h"
 
+class hclAction;
+class hclClothState;
+class hkClass;
 class hclClothData : public hkReferencedObject
 {
 public:
@@ -18,4 +21,12 @@ public:
     __declspec(align(8)) uint8_t m_clothStateDatas[0x10];   // hkArray<hclClothState const *,hkContainerHeapAllocator>, 0x58
     __declspec(align(8)) uint8_t m_actions[0x10];   // hkArray<hclAction const *,hkContainerHeapAllocator>, 0x68
     __declspec(align(4)) uint8_t m_targetPlatform[0x4];   // hkEnum<enum hclClothData::Platform,unsigned int>, 0x78
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
+    const hclClothState *getClothState(unsigned int) const;
+    int findMeshBufferIndex(const char *, int, int) const;
+    int findClothState(const char *) const;
+    void addAction(const hclAction *);
 };   // 0x80

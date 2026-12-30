@@ -28,6 +28,12 @@ class TESTopicInfo;
 class TESUseWeaponPackageData;
 class TESWorldSpace;
 
+class GuardPackageData;
+class PackageSchedule;
+class TESCondition;
+class TESEscortPackageData;
+class TESFollowPackageData;
+class TESPatrolPackageData;
 class TESPackage : public TESForm
 {
 public:
@@ -127,4 +133,79 @@ public:
     PackageEventAction OnChange;   // 0xa8
     int ePROCEDURE_TYPE;   // 0xc0
     unsigned int uiRefCount;   // 0xc4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetAlwaysSneak(bool);
+    void SetAllowsSwim(bool);
+    void SetCombatAlert(bool);
+    void SetDrawWeaponFlag(bool);
+    void SetForceUnequipWeapon(bool);
+    void SetWearSleepOutfit(bool);
+    bool GetMustReachLocation() const;
+    bool GetMustComplete() const;
+    void SetDefensive(bool);
+    bool GetWaiting() const;
+    void SetAllowFalls(bool);
+    void SetContinueDuringCombat(bool);
+    void SetGuardWarnBehavior(bool);
+    bool GetDialogueWait() const;
+    bool QIgnoreCombat() const;
+    void SetIgnoreCombat(bool);
+    void SetFOEnableHellosToPlayer(bool);
+    void SetFOEnableRandomConversations(bool);
+    void SetFOEnableObserveCombatBehavior(bool);
+    void SetFOEnableGreetCorpseBehavior(bool);
+    void SetFOEnableReactionToPlayerActions(bool);
+    void SetFOEnableFriendlyFireComments(bool);
+    void SetFOEnableAggroRadiusBehavior(bool);
+    void SetFOEnableIdleChatterBehavior(bool);
+    void SetFOEnableAvoidRadiationBehavior(bool);
+    void SetFOEnableWorldInteractions(bool);
+    void SetFOEnableIdleChatterOffforScene(bool);
+    bool GetUnlockDoorsAtStart();
+    void SetUnlockDoorsAtStart(bool);
+    void SetUnlockDoorsAtEnd(bool);
+    void SetOncePerDay(bool);
+    void SetLoadIntoFurniture(bool);
+    bool GuardGetTargetIsLinkedRef();
+    bool SandboxGetLocationIsLinkedRef() const;
+    void SandboxSetLocationIsLinkedRef(bool);
+    void SandboxSetAllowEating(bool);
+    void SandboxSetAllowSleeping(bool);
+    void SandboxSetAllowConversation(bool);
+    void SandboxSetAllowIdleMarkers(bool);
+    void SandboxSetAllowFurniture(bool);
+    void SandboxSetAllowWandering(bool);
+    bool FlyGetUseHeightOffset();
+    void SetFlyProceduralCrashLand(bool);
+    void SetScriptPackage(bool);
+    PackageSchedule *GetPackageSchedule();
+    TESCondition *GetPackageConditions();
+    const TESCondition &QPackageConditionsConst() const;
+    float GetDialogueFOV();
+    void SetPackageSchedule(PackageSchedule *);
+    void SetPackageConditions(TESCondition *);
+    void SetPackageIdles(BGSIdleCollection *);
+    void SetDialogueDoNotControlTarget(bool);
+    void SetDialogueSayToFlag(bool);
+    TESTopicInfo *GetOnBeginTopicInfo(TESObjectREFR *) const;
+    TESTopicInfo *GetOnEndTopicInfo(TESObjectREFR *) const;
+    void SetCombatStyle(TESCombatStyle *);
+    void SetOwnerQuest(TESQuest *);
+    void SetInterruptOverrideType(int);
+    int QMaxSpeed() const;
+    bool IsReadyToRun(Actor *) const;
+    TESPatrolPackageData *GetOrCreatePatrolPackageData();
+    TESEscortPackageData *GetOrCreateEscortPackageData();
+    unsigned int GetLocationBoundingRadius(Actor *);
+    const TESUseWeaponPackageData *GetUseWeaponPackageData() const;
+    const TESPatrolPackageData *GetPatrolPackageData() const;
+    const TESFollowPackageData *GetFollowPackageData() const;
+    const GuardPackageData *GetGuardPackageData() const;
+    const TESEscortPackageData *GetEscortPackageData() const;
+    static int ComparePackageSchedules(TESPackage *, TESPackage *);
+    float GetPackageRadiusTargetToLocation(Actor *, bool);
+    bool GetUsePrefSpeed() const;
+    bool GetWearSleepOutfit() const;
 };   // 0xc8

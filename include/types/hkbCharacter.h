@@ -96,4 +96,16 @@ public:
     hkbProjectAssetManager *m_assetManager;   // 0xc8
     int m_capabilities;   // 0xd0
     int m_effectiveCapabilities;   // 0xd4
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int getCapabilities() const;
+    bool isCapableOf(int) const;
+    void *getLuaState() const;
+    void rebuildLuaScripts();
+    bool connectLuaDebugger();
+    void disconnectLuaDebugger();
+    bool isLuaDebuggerConnected() const;
+    hkStringPtr getFilenameFromFunction(const hkStringPtr &) const;
+    int getLineNumberFromFunction(const hkStringPtr &) const;
 };   // 0xd8

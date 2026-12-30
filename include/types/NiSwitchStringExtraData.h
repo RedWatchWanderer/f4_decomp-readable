@@ -20,4 +20,8 @@ public:
     unsigned int m_uiSize;   // 0x18
     char **m_ppcValue;   // 0x20
     int m_iIndex;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
 };   // 0x30

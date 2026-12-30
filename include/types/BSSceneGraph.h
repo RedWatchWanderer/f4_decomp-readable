@@ -25,4 +25,9 @@ public:
     BSCullingProcess *pCuller;   // 0x150
     bool bMenuSceneGraph;   // 0x158
     float fCurrentFOV;   // 0x15c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QMenuSceneGraph() const;
+    BSCullingProcess *GetCullingProcess();
 };   // 0x160

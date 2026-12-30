@@ -14,4 +14,9 @@ public:
     void RemoveZoneEntry(ZoneEntry *);
 
     ZoneEntry *pZones;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    ZoneEntry *QZoneEntryList();
+    void EmptyList();
 };   // 0x10

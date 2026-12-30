@@ -21,4 +21,8 @@ public:
     unsigned __int64 uiLastInputTime;   // 0x78
     unsigned char byDisableCount;   // 0x80
     bool bIsInputIdle;   // 0x81
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool ShouldCheckForIdleness() const;
 };   // 0x88

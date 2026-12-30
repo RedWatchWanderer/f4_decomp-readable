@@ -10,6 +10,7 @@ class NiPSysData;
 class NiPoint3;
 class NiRTTI;
 
+class NiCloningProcess;
 class NiPSysAirFieldModifier : public NiPSysFieldModifier
 {
 public:
@@ -30,4 +31,11 @@ public:
     bool m_bComponentOnly;   // 0x81
     bool m_bEnableSpread;   // 0x82
     float m_fSpread;   // 0x84
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysAirFieldModifier *, NiCloningProcess &);
+    void SetAirFriction(float);
+    void SetInheritVelocity(float);
+    float GetSpread() const;
 };   // 0x88

@@ -23,4 +23,10 @@ public:
     bool bStopped;   // 0x12
     bool bUseSizeAdjustments;   // 0x13
     void *pFilter;   // function *, 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QReady() const;
+    void Update3D(NiNode &);
+    NiNode *QParticleRoot() const;
 };   // 0x20

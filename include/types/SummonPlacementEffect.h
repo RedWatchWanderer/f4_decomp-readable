@@ -18,6 +18,7 @@ class BGSSaveGameBuffer;
 struct BSAnimationGraphEvent;
 class NiRTTI;
 
+class NiAVObject;
 class SummonPlacementEffect : public ReferenceEffect, public SimpleAnimationGraphManagerHolder, public BSTEventSink<BSAnimationGraphEvent>
 {
 public:
@@ -34,4 +35,9 @@ public:
     BGSLoadGameSubBuffer LoadedDataSubBuffer;   // 0x88
     NiPointer<BGSArtObjectCloneTask> spCloneTask;   // 0x90
     bool bAnimationComplete;   // 0x98
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    NiAVObject *QObject();
+    bool QAnimationComplete() const;
 };   // 0xa0

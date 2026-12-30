@@ -52,4 +52,8 @@ public:
     static bool CheckThreatLOS(BSPathingLocation &, const BSTArray<NiPoint3,BSTArrayHeapAllocator> &);
     static bool CheckThreatLOS(BSPathingLocation &, const NiPoint3 &);
     static AITimeStamp GetDynamicCoverUpdateTimeStamp(const BSNavmesh *, unsigned short);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void SetCoverOffsetData(float &, unsigned int, bool);
 };   // 0x1

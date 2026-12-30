@@ -68,4 +68,8 @@ public:
     hkBool m_ragdollPoseWasUsed;   // 0xba
     hkBool m_allBonesKeyframed;   // 0xbb
     hkBool m_lastDriveHadPoweredRagdoll;   // 0xbc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void preGenerate(const hkbContext &, float);
 };   // 0xc0

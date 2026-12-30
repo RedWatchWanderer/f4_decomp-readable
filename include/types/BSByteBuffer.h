@@ -18,4 +18,8 @@ public:
     unsigned char *pData;   // 0x18
     unsigned __int64 Capacity;   // 0x20
     unsigned __int64 Offset;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyDataTo(unsigned char *, unsigned __int64) const;
 };   // 0x30

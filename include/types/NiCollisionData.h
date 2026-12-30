@@ -14,6 +14,7 @@ class NiPoint3;
 class NiRTTI;
 class NiStream;
 
+class NiNode;
 class NiCollisionData : public NiCollisionObject
 {
 public:
@@ -55,4 +56,20 @@ public:
     unsigned short m_usNumVertices;   // 0x72
     unsigned short m_usNumTriangles;   // 0x74
     bool m_bAuxCallbacks;   // 0x76
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiCollisionData *, NiCloningProcess &);
+    void DestroyWorldVertices();
+    void MarkVerticesAsChanged();
+    void CreateWorldNormals();
+    void UpdateWorldNormals();
+    void DestroyWorldNormals();
+    void MarkNormalsAsChanged();
+    void SetPropagationMode(int);
+    void SetCollisionMode(int);
+    int TestCollisionProcessing(int, int);
+    void DestroyOBB();
+    NiNode *FindAncestorWithCollisionData(NiAVObject *);
+    static void SetPrecacheAttributes(NiAVObject *, int);
 };   // 0x78

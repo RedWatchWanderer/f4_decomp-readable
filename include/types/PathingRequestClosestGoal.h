@@ -22,4 +22,8 @@ public:
 
     BSTArray<BSPathingLocation,BSTArrayHeapAllocator> Goals;   // 0x140
     unsigned int uiClosestGoal;   // 0x158
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
 };   // 0x160

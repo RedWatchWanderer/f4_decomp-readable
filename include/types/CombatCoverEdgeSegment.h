@@ -6,6 +6,7 @@
 
 class BGSSaveGameBuffer;
 
+class BGSLoadGameBuffer;
 class CombatCoverEdgeSegment : public CombatCoverData
 {
 public:
@@ -17,4 +18,8 @@ public:
 
     float fOffsetArray[2];   // 0x8
     float fLOSOffsetArray[2];   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadGame(BGSLoadGameBuffer *);
 };   // 0x18

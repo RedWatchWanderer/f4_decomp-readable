@@ -10,6 +10,7 @@ class NiObject;
 class NiRTTI;
 class NiStream;
 
+class NiCloningProcess;
 class NiAVObjectPalette : public NiObject
 {
 public:
@@ -22,4 +23,8 @@ public:
     virtual void LinkObject(NiStream &);
     virtual void SaveBinary(NiStream &);
     virtual bool IsEqual(NiObject *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiAVObjectPalette *, NiCloningProcess &);
 };   // 0x10

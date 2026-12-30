@@ -18,4 +18,9 @@ public:
     unsigned int Flags;   // 0x10
     unsigned int RenderObjects;   // 0x14
     unsigned int FadeNodeDepth;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int QRenderObjects() const;
+    unsigned int QFadeNodeDepth() const;
 };   // 0x20

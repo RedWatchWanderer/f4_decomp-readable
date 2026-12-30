@@ -8,6 +8,7 @@
 
 // src: RTTI (CombatPathRequestCovered)
 class BGSSaveGameBuffer;
+class BGSLoadGameBuffer;
 class CombatPathRequestCovered {
 public:
     CombatPathSmartPointer request;
@@ -21,4 +22,9 @@ public:
 public:
     // src: PC_PDB_2019 (the methods that the source calls)
     void SaveGame(BGSSaveGameBuffer *) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void LoadGame(BGSLoadGameBuffer *);
+    static unsigned int GetClassType();
 };

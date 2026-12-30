@@ -13,6 +13,7 @@ class hkTransformf;
 class hkVector4f;
 class hkgpConvexHullImpl;
 
+class hkMatrix3f;
 class hkgpConvexHull : public hkReferencedObject
 {
 public:
@@ -74,4 +75,13 @@ public:
     hkgpConvexHullImpl *m_data;   // 0x10
     void *m_userData;   // 0x18
     void *m_userObject;   // hkgpConvexHull::IUserObject *, 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void reset();
+    void deleteUserObject();
+    void getOrientedBoundingBox(hkVector4f &, hkTransformf &) const;
+    void *getNeighbour(void *, int) const;
+    hkSimdFloat32 getEdgeLengths() const;
+    const hkMatrix3f &getWorldInertia() const;
 };   // 0x28

@@ -11,4 +11,8 @@ public:
 
     __declspec(align(8)) uint8_t spIdleData[0x8];   // BSTSmartPointer<PathIdleData,BSTSmartPointerIntrusiveRefCount>, 0x8
     int eState;   // 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void OnPlayIdleResult(const unsigned int, bool);
 };   // 0x18

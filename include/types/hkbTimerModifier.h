@@ -7,6 +7,7 @@
 
 class hkbContext;
 
+class hkClass;
 class hkbTimerModifier : public hkbModifier
 {
 public:
@@ -16,4 +17,8 @@ public:
     float m_alarmTimeSeconds;   // 0x58
     hkbEventProperty m_alarmEvent;   // 0x60
     float m_secondsElapsed;   // 0x70
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x78

@@ -6,6 +6,7 @@
 
 struct hkpConstraintAtom;
 
+struct hkpConstraintInfo;
 struct hkpStiffSpringConstraintAtom : public hkpConstraintAtom
 {
 public:
@@ -14,4 +15,8 @@ public:
 
     float m_length;   // 0x4
     float m_maxLength;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void addToConstraintInfo(hkpConstraintInfo &) const;
 };   // 0xc

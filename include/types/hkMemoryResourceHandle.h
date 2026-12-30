@@ -21,4 +21,8 @@ public:
     __declspec(align(8)) uint8_t m_variant[0x8];   // hkRefVariant, 0x10
     hkStringPtr m_name;   // 0x18
     __declspec(align(8)) uint8_t m_references[0x10];   // hkArray<hkMemoryResourceHandle::ExternalLink,hkContainerHeapAllocator>, 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x30

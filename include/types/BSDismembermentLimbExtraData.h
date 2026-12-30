@@ -16,4 +16,8 @@ public:
 
     int iValue;   // 0x18
     int eGeometryType;   // 0x1c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int GetValue() const;
 };   // 0x20

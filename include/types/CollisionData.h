@@ -7,4 +7,8 @@ class CollisionData
 {
 public:
     int eLayer;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetLayer(int);
 };   // 0x4

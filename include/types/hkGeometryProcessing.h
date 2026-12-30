@@ -8,6 +8,7 @@ struct hkGeometry;
 class hkSimdFloat32;
 class hkVector4f;
 
+class hkBool;
 struct hkGeometryProcessing
 {
 public:
@@ -31,4 +32,11 @@ public:
     static void fixTJunctions(hkGeometry &, float);
     static void subdivideGeometry(hkGeometry &);
     static void laplacianSmoothing(hkGeometry &, int, float);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static hkSimdFloat32 nearestDistanceBetweenLines(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, hkSimdFloat32 &, hkSimdFloat32 &);
+    static hkVector4f sampleAabb(const hkAabb &, const hkVector4f &);
+    static void weldVertices(hkGeometry &);
+    static hkBool isGeometryClosed(const hkGeometry &);
 };   // 0x1

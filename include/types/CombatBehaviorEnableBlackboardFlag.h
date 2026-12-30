@@ -7,6 +7,7 @@
 class BGSSaveFormBuffer;
 class CombatBlackboardFlag;
 
+class BGSLoadFormBuffer;
 class CombatBehaviorEnableBlackboardFlag : public CombatBehaviorBranch
 {
 public:
@@ -14,4 +15,9 @@ public:
     void SaveGame(BGSSaveFormBuffer *) const;
 
     const CombatBlackboardFlag *pFlag;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Exit();
+    void LoadGame(BGSLoadFormBuffer *);
 };   // 0x8

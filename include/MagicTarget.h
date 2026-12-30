@@ -23,6 +23,7 @@ class ActorValueInfo;
 class AlchemyItem;
 class BGSKeyword;
 class EffectSetting;
+class ExtraDataList;
 class MagicTarget
 {
 public:
@@ -92,4 +93,13 @@ public:
     void QueueRemoveEffect(ActiveEffect &);
     void QueueTransferEffect(ActiveEffect &, MagicTarget &);
     void DispelQueuedSpells();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsEffectTarget(int, bool);
+    bool IsEnchantmentTarget(TESBoundObject *, ExtraDataList *);
+    unsigned int GetMagicTargetFormID();
+    static MagicTarget *GetMagicTargetByNumericID(unsigned int);
+    void QueueAddEffect(ActiveEffect &);
+    void RemoveEffect(ActiveEffect *, bool);
 };

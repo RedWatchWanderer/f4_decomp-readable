@@ -36,4 +36,14 @@ public:
     bool bEndResponse;   // 0x3c
     bool bCanSkip;   // 0x3d
     bool bSubtitle;   // 0x3e
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    TESQuest *GetQuest() const;
+    short GetDialogueResponseIndex(DialogueResponse *) const;
+    bool QSpeakingFirstResponse() const;
+    void InsertResponse(DialogueResponse *);
+    void SetCanSkip();
+    bool QSubtitleShown() const;
+    void LogDialogueItem();
 };   // 0x40

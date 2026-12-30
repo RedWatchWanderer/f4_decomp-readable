@@ -8,6 +8,8 @@
 
 class CombatPath;
 
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
 class CombatBehaviorSearchInvestigateDoor : public CombatBehaviorAction
 {
 public:
@@ -18,4 +20,9 @@ public:
     NiPointer<CombatPath> spPath;   // 0x0
     __declspec(align(4)) uint8_t hSearchDoor[0x4];   // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >, 0x8
     AITimer FadeTimer;   // 0xc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveFormBuffer *) const;
+    void LoadGame(BGSLoadFormBuffer *);
 };   // 0x18

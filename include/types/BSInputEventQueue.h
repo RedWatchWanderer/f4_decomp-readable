@@ -15,6 +15,7 @@
 class BSInputEventReceiver;
 class InputEvent;
 
+class BSFixedString;
 class BSInputEventQueue : public BSTSingletonSDM<BSInputEventQueue,BSTSingletonSDMOpStaticBuffer>
 {
 public:
@@ -36,4 +37,12 @@ public:
     InputEvent *pQueueHead;   // 0xee0
     InputEvent *pQueueTail;   // 0xee8
     unsigned int uiEventTimeCounter;   // 0xef0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void AddCharEvent(unsigned int);
+    void AddThumbstickEvent(int, int, float, float, int, int);
+    void AddKinectEvent(const BSFixedString &, const BSFixedString &);
+    InputEvent *GetQueueHead(unsigned int &);
+    void PushOntoInputQueue(InputEvent *);
 };   // 0xef8

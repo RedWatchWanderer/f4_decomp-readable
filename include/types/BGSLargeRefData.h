@@ -23,4 +23,8 @@ public:
 
     __declspec(align(8)) uint8_t CellOverlappingRefMap[0x30];   // BSTHashMap<unsigned int,BSTArray<BGSLargeRefData::REF_CELL_DATA,BSTArrayHeapAllocator> *,B, 0x0
     __declspec(align(8)) uint8_t CellPromoteTaskMap[0x30];   // BSTHashMap<unsigned int,NiPointer<QueuedPromoteLargeReferencesTask>,BSTDefaultScatterTable, 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ClearAllOverlapData();
 };   // 0x60

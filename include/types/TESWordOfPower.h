@@ -15,4 +15,9 @@ public:
     virtual bool Load(TESFile *);
 
     BGSLocalizedString Translation;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const char *GetTranslation() const;
+    unsigned int GetTranslationLength() const;
 };   // 0x38

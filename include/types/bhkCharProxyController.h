@@ -43,4 +43,8 @@ public:
     unsigned int NoSupportShapeKey;   // 0x8b0
     bool bNoStairFixup;   // 0x8b4
     void *pDeferredCommands;   // bhkCharProxyManager::ThreadLocalCharRBDeferredCmds *, 0x8b8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void BeforeWholePhysicsUpdate_Finish(void *);
 };   // 0x8c0

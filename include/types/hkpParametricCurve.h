@@ -8,6 +8,7 @@ class hkBool;
 class hkTransformf;
 class hkVector4f;
 
+class hkClass;
 class hkpParametricCurve : public hkReferencedObject
 {
 public:
@@ -23,4 +24,8 @@ public:
     virtual void getPointsToDraw();
     virtual void transformPoints(const hkTransformf &);
     virtual hkpParametricCurve *clone();
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x10

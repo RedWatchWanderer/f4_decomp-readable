@@ -11,6 +11,8 @@ class NiCloningProcess;
 class NiObject;
 class NiRTTI;
 
+class BSFixedString;
+class NiObjectNET;
 class BSFurnitureMarkerNode : public NiExtraData
 {
 public:
@@ -20,4 +22,10 @@ public:
     static NiObject *CreateObject();
 
     BSTArray<BSFurnitureMarker,BSTArrayHeapAllocator> MarkersA;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int QNumMarkers() const;
+    static BSFurnitureMarkerNode *FindBSFurnitureMarkerNode(NiObjectNET *);
+    static const BSFixedString &GetTag();
 };   // 0x30

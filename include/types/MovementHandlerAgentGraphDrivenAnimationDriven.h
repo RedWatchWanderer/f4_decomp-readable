@@ -21,4 +21,8 @@ public:
     __declspec(align(4)) uint8_t State[0x4];   // MovementHandlerAgentGraphDrivenAnimationDriven::StateData, 0x20
     IMovementControllerRegisterInterface *pRegisterInterface;   // 0x28
     __declspec(align(4)) uint8_t hRefr[0x4];   // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >, 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned char QClassAgentSaveType();
 };   // 0x38

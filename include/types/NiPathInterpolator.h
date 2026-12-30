@@ -22,6 +22,7 @@ class NiQuatTransform;
 class NiQuaternion;
 class NiRTTI;
 
+class NiFloatKey;
 class NiPathInterpolator : public NiKeyBasedInterpolator
 {
 public:
@@ -80,4 +81,10 @@ public:
     NiQuaternion m_kRotation;   // 0x58
     NiPoint3 m_kPosition;   // 0x68
     float m_fLastTime;   // 0x74
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
+    void ReplacePctKeys(NiFloatKey *, unsigned int, int);
+    float GetSmoothing() const;
 };   // 0x78

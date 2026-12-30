@@ -9,4 +9,9 @@ public:
     int iNewOtherEventFlag;   // 0x0
     int iOldOtherEventFlag;   // 0x4
     int eSenderID;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int QOtherEventFlag() const;
+    int QOldOtherEventFlag() const;
 };   // 0xc

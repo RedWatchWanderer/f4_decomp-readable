@@ -11,6 +11,7 @@ class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class TESEffectShader;
 
+class TESObjectREFR;
 class ActiveEffectReferenceEffectController : public ReferenceEffectController
 {
 public:
@@ -27,4 +28,8 @@ public:
     ActiveEffect *pEffect;   // 0x8
     NiPoint3 WindPoint;   // 0x10
     __declspec(align(4)) uint8_t hTarget[0x4];   // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >, 0x1c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetTarget(TESObjectREFR *);
 };   // 0x20

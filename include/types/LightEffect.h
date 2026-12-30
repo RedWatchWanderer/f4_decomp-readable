@@ -8,6 +8,10 @@
 class BGSLoadFormBuffer;
 class NiLight;
 
+class ActiveEffect;
+class Actor;
+class EffectItem;
+class MagicItem;
 class LightEffect : public ActiveEffect
 {
 public:
@@ -16,4 +20,9 @@ public:
     virtual void FinishLoadGame(BGSLoadFormBuffer *);
 
     NiPointer<NiLight> spPointLight;   // 0x98
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static ActiveEffect *Instantiate(Actor *, MagicItem *, EffectItem *);
+    void DetachLight();
 };   // 0xa0

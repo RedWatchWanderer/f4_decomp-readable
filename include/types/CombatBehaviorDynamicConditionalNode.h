@@ -7,6 +7,8 @@
 
 class CombatBehaviorThread;
 
+class BGSLoadFormBuffer;
+class BGSSaveFormBuffer;
 class CombatBehaviorDynamicConditionalNode : public CombatBehaviorBranch
 {
 public:
@@ -15,4 +17,10 @@ public:
 
     CombatBehaviorThread *pChildThread;   // 0x0
     AITimer UpdateTimer;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Enter();
+    void SaveGame(BGSSaveFormBuffer *) const;
+    void LoadGame(BGSLoadFormBuffer *);
 };   // 0x10

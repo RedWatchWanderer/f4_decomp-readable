@@ -23,4 +23,9 @@ public:
     unsigned int uiCurrentTechniqueID;   // 0x118
     unsigned int uiCurrentDecl;   // 0x11c
     NiPointer<BSTriShape> spScreenTriShape;   // 0x120
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int GetShaderDeclFromID(unsigned int);
+    static unsigned int GetTechniqueCount();
 };   // 0x128

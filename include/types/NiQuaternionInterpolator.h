@@ -38,4 +38,8 @@ public:
     NiQuaternion m_kQuaternionValue;   // 0x18
     NiPointer<NiRotData> m_spQuaternionData;   // 0x28
     unsigned int m_uiLastIdx;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetPoseValue(NiQuaternion);
 };   // 0x38

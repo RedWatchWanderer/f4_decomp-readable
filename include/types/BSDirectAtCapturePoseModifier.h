@@ -8,6 +8,7 @@
 class hkbContext;
 class hkbGeneratorOutput;
 
+class hkClass;
 class BSDirectAtCapturePoseModifier : public hkbModifier
 {
 public:
@@ -18,4 +19,8 @@ public:
     int m_capturePoseEventId;   // 0x58
     hkBool m_capturePoseOnActivate;   // 0x5c
     hkBool m_capturePose;   // 0x5d
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0x60

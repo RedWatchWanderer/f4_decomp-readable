@@ -23,4 +23,8 @@ public:
 
     NiPoint3 m_kPoint3Value;   // 0x48
     bool m_bValidValue;   // 0x54
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiBlendPoint3Interpolator *, NiCloningProcess &);
 };   // 0x58

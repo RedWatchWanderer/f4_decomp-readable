@@ -12,4 +12,10 @@ public:
     virtual ~PathingRequestSafeStraightLine();
 
     TESObjectREFR *pTarget;   // 0x188
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetTarget(TESObjectREFR *);
+    TESObjectREFR *GetTarget() const;
+    static unsigned int GetClassType();
 };   // 0x190

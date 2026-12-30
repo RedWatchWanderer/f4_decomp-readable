@@ -5,6 +5,7 @@
 #include "havok_base.h"
 #include "types/hkStringPtr.h"
 
+class hkClass;
 class hkbCharacterStringData : public hkReferencedObject
 {
 public:
@@ -26,4 +27,8 @@ public:
     hkStringPtr m_luaScriptOnCharacterActivated;   // 0xc0
     hkStringPtr m_luaScriptOnCharacterDeactivated;   // 0xc8
     __declspec(align(8)) uint8_t m_luaFiles[0x10];   // hkArray<hkStringPtr,hkContainerHeapAllocator>, 0xd0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0xe0

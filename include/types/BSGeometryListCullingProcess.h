@@ -32,4 +32,8 @@ public:
     int uiAlphaGroupIndex;   // 0x220
     bool bAlphaGroupZPrePass;   // 0x224
     bool bGroupingAlphas;   // 0x225
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void StartGroupingAlphas(const NiBound &, bool);
 };   // 0x228

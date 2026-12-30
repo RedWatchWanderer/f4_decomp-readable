@@ -73,4 +73,26 @@ public:
     TESGlobal *pLegendChance;   // 0x40
     TESForm *pLegendTemplate;   // 0x48
     BSTArray<FACTION_RANK,BSTArrayHeapAllocator> FactionsA;   // 0x50
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QCalcForAllTemplates() const;
+    void SetTemplateUseFlag(int, bool);
+    TESForm *QBaseTemplateForm() const;
+    void SetBaseTemplateForm(TESForm *);
+    bool IsTemplateLeveled(unsigned int) const;
+    static bool HasCircularTemplateHierarchy(TESActorBase *);
+    static bool IsActorBaseInTemplateHierarchy(TESActorBase *, TESActorBase *);
+    bool GetFlagBit(int) const;
+    bool GetProtected();
+    void SetProtected(bool);
+    bool QUnique() const;
+    bool GetRespawn() const;
+    bool GetIsBleedoutOverridden() const;
+    unsigned short GetLevelExact() const;
+    short QXPValueOffset() const;
+    void AddFormChange(int);
+    void RemoveFormChange(int);
+    void RemoveChangeFlags(int);
+    void ClearFactions();
 };   // 0x68

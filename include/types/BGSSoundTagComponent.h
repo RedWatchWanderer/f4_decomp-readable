@@ -8,6 +8,9 @@ class BaseFormComponent;
 class TESFile;
 class TESForm;
 
+class BGSSoundDescriptorForm;
+class BGSSoundTagSet;
+class BSFixedString;
 class BGSSoundTagComponent : public BaseFormComponent
 {
 public:
@@ -16,4 +19,10 @@ public:
     virtual void InitComponent(TESForm *);
     virtual void CopyComponent(BaseFormComponent *, TESForm *);
     virtual void CopyComponent(BaseFormComponent *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BGSSoundDescriptorForm *LookupTag(const BSFixedString &) const;
+    BGSSoundTagSet *GetTagSet() const;
+    void SetTagSet(BGSSoundTagSet *);
 };   // 0x8

@@ -6,6 +6,7 @@
 
 class MovementErrorTracker;
 
+class BSFixedString;
 class IMovementQueryStaticAvoider : public IMovementInterface
 {
 public:
@@ -13,4 +14,8 @@ public:
     virtual const MovementErrorTracker &GetErrorTracker() const;
     virtual bool GetIsBlocked() const;
     virtual bool GetHadTimeToFindErrors() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const BSFixedString &QClassType();
 };   // 0x8

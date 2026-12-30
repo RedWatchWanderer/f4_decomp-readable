@@ -26,4 +26,8 @@ public:
     __declspec(align(4)) uint8_t hTargetActor[0x4];   // BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >, 0x10
     BGSTopicSubtypeUnion TopicSelection;   // 0x14
     bool bCompleted;   // 0x1c
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Process(BGSProcessContext &);
 };   // 0x20

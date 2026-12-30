@@ -27,4 +27,8 @@ public:
     __declspec(align(8)) uint8_t m_textMap[0x18];   // hkStorageStringMap<int,hkContainerHeapAllocator>, 0x128
     __declspec(align(8)) uint8_t m_namedTypeMap[0x18];   // hkStringMap<hkTrackerTypeTreeNode const *,hkContainerHeapAllocator>, 0x140
     __declspec(align(8)) uint8_t m_expressionTypeMap[0x18];   // hkStringMap<hkTrackerTypeTreeNode const *,hkContainerHeapAllocator>, 0x158
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void clear();
 };   // 0x170

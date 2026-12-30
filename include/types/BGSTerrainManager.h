@@ -13,6 +13,12 @@ class NiPoint3;
 class TESObjectCELL;
 class TESWorldSpace;
 
+class BGSDistantTreeBlock;
+class BGSTerrainChunk;
+class NiCamera;
+class NiNode;
+class NiTexture;
+class TESObjectREFR;
 class BGSTerrainManager
 {
 public:
@@ -68,4 +74,28 @@ public:
     unsigned int LoadedRectUpdateDelay;   // 0xd4
     NiPoint3 InteriorAdjustedOffset;   // 0xd8
     BSTArray<BGSTerrainNode *,BSTArrayHeapAllocator> FadeNodeA;   // 0xe8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void DeallocateStaticNodes();
+    static NiNode *GetLODLandRoot();
+    static NiNode *GetLODLandRootForLevel(const unsigned int);
+    static NiNode *GetLODObjectRootForLevel(const unsigned int);
+    static NiNode *GetWaterNode();
+    void SetNeedsImmediateUpdate(const int &, const int &);
+    NiTexture *GetDiffuseTextureForPoint(const NiPoint3 &);
+    NiTexture *GetNormalTextureForPoint(const NiPoint3 &);
+    BGSTerrainChunk *GetChunkForPoint(const NiPoint3 &, const bool);
+    BGSTerrainNode *GetNodeForPoint(const NiPoint3 &, const unsigned int &);
+    BGSDistantTreeBlock *GetTreeBlockForPoint(const NiPoint3 &);
+    void UpdateTreeLOD(TESObjectCELL *);
+    void UpdateTreeLOD(TESObjectREFR *);
+    void UpdateMultiBoundVisibility(const NiCamera *);
+    static bool GetCurrentWorldHasLOD();
+    void LoadMap();
+    void AddUpdateNode(BGSTerrainNode *);
+    void RecomputeQuickCullData(const NiCamera *);
+    void RestoreCullState();
+    bool QNodeIsFromBuffer(const BGSTerrainNode *);
+    void RunUpdate_CellGridShift(BGSTerrainNode *, const NiPoint3 &, TESObjectCELL *);
 };   // 0x100

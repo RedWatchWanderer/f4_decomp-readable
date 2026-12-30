@@ -12,6 +12,7 @@ class BSISoundCategory;
 class BSISoundOutputModel;
 class NiAVObject;
 class NiPoint3;
+class BSIAudioEffectChain;
 class BSSoundHandle {
 public:
 #if defined(BSSOUNDHANDLE_SPECIAL_MEMBERS)
@@ -51,4 +52,18 @@ public:
     bool FadeOutAndRelease(unsigned short);
     void SetPriority(unsigned char);
     void CloneState(unsigned int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool PlayAfter(unsigned __int64);
+    int GetLoopType() const;
+    bool IsEnvelopeLoop() const;
+    void SetEffectChain(const BSIAudioEffectChain *);
+    void SetReverbIndex(unsigned char);
+    float GetVolume() const;
+    bool SetFrequency(float);
+    bool SetFrequencyVariance(unsigned char);
+    void ClearFollowedObject();
+    void SetFollowsListener(bool);
+    bool FadeTo(unsigned short, unsigned short);
 };

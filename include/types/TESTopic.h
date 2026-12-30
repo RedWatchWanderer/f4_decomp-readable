@@ -20,6 +20,7 @@ class TESObjectREFR;
 class TESQuest;
 class TESTopicInfo;
 
+class BGSScene;
 class TESTopic : public TESForm, public TESFullName
 {
 public:
@@ -61,4 +62,25 @@ public:
     unsigned int uiTopicInfoAllocSize;   // 0x64
     unsigned int uiFirstFileOffset;   // 0x68
     BSFixedString cFormEditorID;   // 0x70
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    int QDialogueType() const;
+    static int GetDialogueSubtypeFrom4CC(unsigned int);
+    bool QDoAllBeforeRepeating() const;
+    bool IsNonMenuTopic();
+    TESTopicInfo *GetValidInfoByIndex(unsigned int) const;
+    void ResetInfoIndexes();
+    bool InsertInfo(TESTopicInfo *, unsigned int);
+    void RemoveTopicInfo(TESTopicInfo *);
+    static bool IsFormTypeDialogueChild(unsigned char);
+    BGSScene *GetSceneforTopic() const;
+    void SetSceneforTopic(BGSScene *);
+    int GetTopicChallangeSuccess();
+    void ResetChallengeInfos();
+    void ResetTopics();
+    static bool GetShowConversationStats();
+    bool GetHasSameOwnerQuest(TESTopic *) const;
+    static void KillSDM();
+    void InsertTopicInfoAt(unsigned int, TESTopicInfo *);
 };   // 0x78

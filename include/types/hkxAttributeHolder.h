@@ -8,6 +8,7 @@ class hkClass;
 class hkRefVariant;
 class hkReferencedObject;
 
+struct hkxAttributeGroup;
 class hkxAttributeHolder : public hkReferencedObject
 {
 public:
@@ -16,4 +17,8 @@ public:
     hkRefVariant findAttributeVariantByName(const char *) const;
 
     __declspec(align(8)) uint8_t m_attributeGroups[0x10];   // hkArray<hkxAttributeGroup,hkContainerHeapAllocator>, 0x10
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    const hkxAttributeGroup *findAttributeGroupByName(const char *) const;
 };   // 0x20

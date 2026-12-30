@@ -16,4 +16,8 @@ public:
     __declspec(align(8)) uint8_t rPackTarget[0x8];   // PackageTarget &, 0x10
     __declspec(align(8)) uint8_t rObjectList[0x8];   // BGSPackageDataObjectList &, 0x18
     bool bStopAfterFirstFind;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetStopAfterFirstFind(bool);
 };   // 0x28

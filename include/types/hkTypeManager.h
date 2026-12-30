@@ -7,6 +7,7 @@
 
 class hkBool;
 
+class hkOstream;
 class hkTypeManager : public hkReferencedObject
 {
 public:
@@ -35,4 +36,10 @@ public:
     __declspec(align(8)) uint8_t m_classMap[0x18];   // hkStorageStringMap<hkTypeManager::Type *,hkContainerHeapAllocator>, 0x68
     __declspec(align(8)) uint8_t m_typeMultiMap[0x10];   // hkPointerMultiMap<unsigned int,hkTypeManager::Type *>, 0x80
     hkFreeList m_typeFreeList;   // 0x90
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void renameClass(const char *, const char *);
+    static void appendTypeExpression(void *, hkOstream &);
+    static int getTerminalLegacyType(void *, const char **);
 };   // 0x100

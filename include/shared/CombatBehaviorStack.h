@@ -8,4 +8,8 @@ struct CombatBehaviorStack {
 public:
     // src: PC_PDB_2019 (the methods that the source calls)
     void CheckBuffer(unsigned int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Clear();
 };

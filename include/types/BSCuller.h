@@ -6,6 +6,8 @@
 class BSCompoundFrustum;
 class NiAVObject;
 
+class NiBound;
+class NiFrustumPlanes;
 class BSCuller
 {
 public:
@@ -23,4 +25,17 @@ public:
     bool bEndGroupingAlphas;   // 0x3a6d
     bool bNoSortGroupedAlphas;   // 0x3a6e
     bool bIgnorePrecull;   // 0x3a6f
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SetClipPlanes(void *);
+    void SetClipPlanes(const NiFrustumPlanes &);
+    void *QPlanes() const;
+    int Add(NiAVObject *, const NiBound &, int);
+    void Process(bool);
+    bool QVis(unsigned int) const;
+    bool QBeginGroupingAlphas(unsigned int) const;
+    bool QEndGroupingAlphas(unsigned int) const;
+    NiAVObject *QObj(unsigned int) const;
+    unsigned int QSize() const;
 };   // 0x3a70

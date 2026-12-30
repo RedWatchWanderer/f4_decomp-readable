@@ -10,6 +10,7 @@ class NiRTTI;
 class NiStream;
 class NiUpdateData;
 
+class NiCloningProcess;
 class NiPSysModifierFloatCtlr : public NiPSysModifierCtlr
 {
 public:
@@ -22,4 +23,8 @@ public:
     virtual void Update(NiUpdateData &);
     virtual NiInterpolator *CreatePoseInterpolator(unsigned short);
     virtual void SynchronizePoseInterpolator(NiInterpolator *, unsigned short);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiPSysModifierFloatCtlr *, NiCloningProcess &);
 };   // 0x60

@@ -27,4 +27,8 @@ public:
     float fTotalFadeTime;   // 0x40
     float fFadeTime;   // 0x44
     bool bFadeIn;   // 0x48
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void FadeOutSPG(BGSShaderParticleGeometryData *, float);
 };   // 0x50

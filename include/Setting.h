@@ -56,6 +56,10 @@ public:
 public:
     // src: PC_PDB_2019 (the methods that the source calls)
     const char *String() const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    unsigned int &UIntR();
 };
 
 template <class T>

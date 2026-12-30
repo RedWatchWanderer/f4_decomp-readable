@@ -19,4 +19,9 @@ public:
     void LoadBinary(NiStream &);
     static void SaveBinary(NiStream &, NiColor *, unsigned int);
     void SaveBinary(NiStream &);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Scale();
+    const float *QFloatPtr() const;
 };

@@ -35,4 +35,14 @@ public:
     TESNPC *pNPC2;   // 0x28
     BGSAssociationType *pAssocType;   // 0x30
     unsigned int uiPackedData;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool GetSecret() const;
+    void SetSecret(bool);
+    const BGSAssociationType *QAssociationType() const;
+    static int GetFavorPointsValue(int);
+    static unsigned __int64 GetRelationshipKey(unsigned int, unsigned int);
+    static unsigned __int64 GetRelationshipKey(const TESNPC *, const TESNPC *);
+    static void ClearRelationshipMap();
 };   // 0x40

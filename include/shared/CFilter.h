@@ -16,4 +16,8 @@ public:
     int GetBipedPart() const;
     unsigned int GetGroup() const;
     void SetGroup(unsigned int);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool QLinkedGroup() const;
 };

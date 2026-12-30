@@ -21,6 +21,7 @@ class Projectile;
 class TESForm;
 class TESObjectREFR;
 
+class BGSSaveGameBuffer;
 class CombatThreatMap : public BSTSingletonSDM<CombatThreatMap,BSTSingletonSDMOpStaticBuffer>
 {
 public:
@@ -41,4 +42,8 @@ public:
     __declspec(align(8)) uint8_t ThreatMap[0x30];   // BSTHashMap<unsigned int,NiPointer<CombatThreat>,BSTDefaultScatterTable>, 0x8
     BSReadWriteLock Lock;   // 0x38
     AITimeStamp fLastThreatAddedTimeStamp;   // 0x40
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void SaveGame(BGSSaveGameBuffer *) const;
 };   // 0x48

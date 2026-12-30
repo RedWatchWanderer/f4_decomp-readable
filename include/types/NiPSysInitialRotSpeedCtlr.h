@@ -13,4 +13,8 @@ public:
     virtual ~NiPSysInitialRotSpeedCtlr();
     virtual const NiRTTI *GetRTTI() const;
     virtual bool IsEqual(NiObject *);
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static NiObject *CreateObject();
 };   // 0x60

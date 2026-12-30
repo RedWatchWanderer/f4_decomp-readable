@@ -13,4 +13,8 @@ public:
     virtual int GetType() const;
 
     TESLevItem *pLeveledList;   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    TESLevItem *GetLeveledList();
 };   // 0x20

@@ -27,4 +27,8 @@ public:
     float m_currentFraction;   // 0xa8
     hkBool m_hasSetLocalTime;   // 0xac
     signed char m_pad[4];   // 0xad
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void chooseBestPair();
 };   // 0xb8

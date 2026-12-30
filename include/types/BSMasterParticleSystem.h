@@ -15,6 +15,7 @@ class NiParticles;
 class NiRTTI;
 class NiUpdateData;
 
+class NiPSysVolumeEmitter;
 class BSMasterParticleSystem : public NiNode
 {
 public:
@@ -37,4 +38,14 @@ public:
     unsigned short usMaxEmitterObj;   // 0x17a
     unsigned short usMaxParticlesPerFrame;   // 0x17c
     bool bDestroyWhenNotInUse;   // 0x17e
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(BSMasterParticleSystem *, NiCloningProcess &);
+    void SetMaxEmitterObj(unsigned short);
+    void ClearAllEmitterObj();
+    void ClearAllParticles();
+    void EmitParticles(NiPSysVolumeEmitter *, float, unsigned int, const float *, unsigned int);
+    unsigned int GetChildParticleCount() const;
+    void ClearUnreferencedEmitters();
 };   // 0x180

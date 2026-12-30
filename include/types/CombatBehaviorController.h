@@ -15,6 +15,12 @@ class CombatBehaviorThread;
 class CombatBehaviorTreeNode;
 class CombatController;
 
+class AIProcess;
+class CombatBlackboard;
+class CombatGroup;
+class CombatInventory;
+class CombatState;
+class TESCombatStyle;
 class CombatBehaviorController
 {
 public:
@@ -42,4 +48,17 @@ public:
     CombatBehaviorThread *pDefaultThread;   // 0x60
     CombatController *pCombatController;   // 0x68
     unsigned int uiNextThreadID;   // 0x70
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Start(const CombatBehaviorTreeNode *);
+    void UpdateThread(CombatBehaviorThread *);
+    void RemoveResource(CombatBehaviorResource *);
+    bool QUpdating() const;
+    static CombatState *GetCurrentCombatState();
+    static CombatInventory *GetCurrentCombatInventory();
+    static CombatGroup *GetCurrentCombatGroup();
+    static TESCombatStyle *GetCurrentCombatStyle();
+    static CombatBlackboard *GetCurrentCombatBlackboard();
+    static AIProcess *GetCurrentAttackerProcess();
 };   // 0x78

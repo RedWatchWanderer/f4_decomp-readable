@@ -22,4 +22,11 @@ public:
     NiPointer<NiNode> spSkyQuadNode;   // 0x20
     NiPointer<BSTriShape> spSkyQuad;   // 0x28
     bool bUpdateFogDistance;   // 0x30
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    BSFogProperty *GetFog() const;
+    BSTriShape *GetAthmosphereGeo() const;
+    BSTriShape *GetSkyQuadGeo() const;
+    void UpdateFogDistance(bool);
 };   // 0x38

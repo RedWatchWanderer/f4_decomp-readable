@@ -9,6 +9,7 @@
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 
+class TESObjectCELL;
 class BGSEncounterZone : public TESForm
 {
 public:
@@ -26,4 +27,17 @@ public:
 
     ENCOUNTER_ZONE_DATA Data;   // 0x20
     ENCOUNTER_ZONE_GAME_DATA GameData;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    char QOwnerFactionRank() const;
+    unsigned char QMinLevel() const;
+    unsigned char QMaxLevel() const;
+    bool QNeverReset() const;
+    unsigned int QDetachTime() const;
+    bool ShouldCellRecalc(TESObjectCELL *);
+    unsigned short QZoneLevel();
+    void SetZoneLevel(unsigned short);
+    bool ShouldReset();
+    static BGSEncounterZone *GetNoZone();
 };   // 0x48

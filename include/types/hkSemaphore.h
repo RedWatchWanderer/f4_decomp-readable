@@ -10,4 +10,9 @@ public:
     void release(int);
 
     void *m_semaphore;   // 0x0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static void acquire(hkSemaphore *);
+    void acquire();
 };   // 0x8

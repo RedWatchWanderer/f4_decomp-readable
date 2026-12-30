@@ -18,4 +18,8 @@ public:
     void SetupGoal(CombatPathingRequest *);
 
     BSFastNavmeshTriLocation Goal;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static unsigned int GetClassType();
 };   // 0x28

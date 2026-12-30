@@ -8,6 +8,7 @@ class QuestTargetArray;
 class TESQuest;
 class TESQuestTarget;
 
+class TESFile;
 class BGSQuestObjective
 {
 public:
@@ -26,4 +27,12 @@ public:
     bool bInitialized;   // 0x1e
     char cState;   // 0x1f
     unsigned int uiFlags;   // 0x20
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void InitializeData();
+    void Load(TESFile *);
+    void RemoveTarget(TESQuestTarget *);
+    void ClearTargetList();
+    void SetOwner(TESQuest *);
 };   // 0x28

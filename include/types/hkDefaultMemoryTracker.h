@@ -34,4 +34,10 @@ public:
     __declspec(align(8)) uint8_t m_nameTypeMap[0x18];   // hkStringMap<hkMemoryTracker::TypeDefinition const *,hkDefaultMemoryTrackerAllocator>, 0xb0
     void *m_assertOnRemove;   // const hkDefaultMemoryTracker::ClassAlloc *, 0xc8
     hkCriticalSection m_criticalSection;   // 0xd0
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void *findClassAlloc(void *) const;
+    void setAssertRemoveAlloc(void *);
+    void clearTrackingHistory();
 };   // 0xf8

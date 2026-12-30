@@ -7,6 +7,7 @@
 #include "types/hkVector4f.h"
 #include "types/hkbModifier.h"
 
+class hkClass;
 class hkbCombineTransformsModifier : public hkbModifier
 {
 public:
@@ -21,4 +22,8 @@ public:
     hkBool m_invertLeftTransform;   // 0xc0
     hkBool m_invertRightTransform;   // 0xc1
     hkBool m_invertResult;   // 0xc2
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static const hkClass &staticClass();
 };   // 0xd0

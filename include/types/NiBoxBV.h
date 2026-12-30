@@ -39,4 +39,8 @@ public:
     static void RefinePoint(float, const NiBoxBV *, const NiPoint3 *, const NiBoxBV *, const NiPoint3 *, float &, NiPoint3 &);
 
     NiBox m_kBox;   // 0x8
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    static bool BoxCapsuleTestIntersect(float, const NiBoundingVolume &, const NiPoint3 &, const NiBoundingVolume &, const NiPoint3 &);
 };   // 0x48

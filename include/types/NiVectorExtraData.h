@@ -17,4 +17,8 @@ public:
     static NiObject *CreateObject();
 
     float m_afVector[4];   // 0x18
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void CopyMembers(NiVectorExtraData *, NiCloningProcess &);
 };   // 0x28

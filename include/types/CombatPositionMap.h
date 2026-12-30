@@ -27,4 +27,11 @@ public:
 
     __declspec(align(8)) uint8_t Map[0x30];   // BSTHashMap<CombatPositionMap::Key,CombatPosition,BSTDefaultScatterTable>, 0x8
     BSReadWriteLock Lock;   // 0x38
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    float CalculateLOFRadius(Actor *) const;
+    float CalculatePositionRadius(float) const;
+    float CalculatePositionRadius(Actor *) const;
+    bool CheckReservedActorValid(Actor *, Actor *) const;
 };   // 0x40

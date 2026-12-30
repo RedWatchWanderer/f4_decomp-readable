@@ -15,4 +15,9 @@ public:
 
     int eLanguage;   // 0x8
     unsigned int uiGamepadButtonAssignment[16];   // 0xc
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void Initialize();
+    void Destroy();
 };   // 0x50

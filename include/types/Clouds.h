@@ -30,4 +30,9 @@ public:
     float fAlpha[32];   // 0x490
     unsigned short usNumLayers;   // 0x510
     bool bForceUpdate;   // 0x512
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void ZeroGeo();
+    BSGeometry *GetCloudsGeo(int) const;
 };   // 0x518

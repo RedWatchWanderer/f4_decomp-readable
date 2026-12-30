@@ -10,4 +10,8 @@ public:
     void dumpStackTrace(const unsigned __int64 *, int, void *, void *) const;
     int getStackTrace(unsigned __int64 *, int, int);
     void getModuleInfo(void *, void *) const;
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void refreshSymbols();
 };   // 0x8

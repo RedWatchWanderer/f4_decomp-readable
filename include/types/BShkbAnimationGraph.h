@@ -38,6 +38,8 @@ class hkbGeneratorOutput;
 class hkbStateMachine;
 class hkbVariableValue;
 
+class NiTransform;
+struct SubgraphIdentifier;
 class BShkbAnimationGraph : public BSIntrusiveRefCounted, public BSIRagdollDriver, public BSTEventSource<BSActiveGraphIfInactiveEvent>, public BSTEventSource<BSAnimationGraphEvent>, public BSTEventSource<BSMovementDataChangedEvent>, public BSTEventSource<BSSubGraphActivationUpdate>, public BSTEventSource<BSTransformDeltaEvent>
 {
 public:
@@ -125,4 +127,25 @@ public:
     bool bControlsGamebryoAnimation;   // 0x3c8
     bool bFootIKEnabled;   // 0x3c9
     bool bQueuedRelinkGlobalTransitions;   // 0x3ca
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    void PushiState(int, int, const hkbStateMachine &);
+    void PopSpeedContour(const hkbContext &, const hkbStateMachine &);
+    bool GetCurrentSpeedContourData(SubgraphIdentifier &, BSFixedString &) const;
+    void BeforeWholePhysicsUpdate(void *);
+    bool QFootIKEnabled() const;
+    void GenerateHavokBones();
+    void PostGenerate(const hkbContext *);
+    unsigned short OutputToGamebryo(unsigned short, const hkQsTransformf *);
+    void RescanNonTransTargets();
+    bool GetStateImpl(BSFixedString &) const;
+    bool GetRootTransformImpl(NiTransform &) const;
+    bool GetVariableImpl(const BSFixedString &, hkQuaternionf &) const;
+    bool GetVariableImpl(const BSFixedString &, hkVector4f &) const;
+    bool GetVariableImpl(const BSFixedString &, NiQuaternion &) const;
+    bool GetVariableImpl(const BSFixedString &, NiPoint3 &) const;
+    bool GetVariableImpl(const BSFixedString &, int &) const;
+    bool GetVariableImpl(const BSFixedString &, float &) const;
+    bool GetVariableImpl(const BSFixedString &, bool &) const;
 };   // 0x3d0

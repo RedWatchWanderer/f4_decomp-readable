@@ -35,4 +35,12 @@ public:
     NiPoint3 GridBoundsMin;   // 0xc
     NiPoint3 GridBoundsMax;   // 0x18
     BSTArray<unsigned short,BSTArrayHeapAllocator> *GridData;   // 0x28
+
+public:
+    // src: PC_PDB_2019 (the methods that the source calls)
+    bool IsValid() const;
+    void GetTriangleDataForAABB(const NiPoint3 &, const NiPoint3 &, BSTArray<unsigned short,BSTArrayHeapAllocator> &) const;
+    void GetMeshBounds(NiPoint3 &, NiPoint3 &) const;
+    unsigned int GetGridSize() const;
+    void CopyTo(BSNavmeshGrid *) const;
 };   // 0x30
