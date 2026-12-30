@@ -23,10 +23,10 @@ struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknownVirtual008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual int64_t unknown028(void*, int);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual int64_t DoRead(void*, int);
 
     int64_t m_uiAbsoluteCurrentPos;
 };
@@ -53,18 +53,18 @@ void NiStringPalette::LoadBinary(NiStream* stream)
 
     NiObject_LoadBinary(this, stream);
     entry = stream->m_pkIstr;
-    value = entry->unknown028(&this->m_uiAllocatedSize, 4);
+    value = entry->DoRead(&this->m_uiAllocatedSize, 4);
     entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
     if (this->m_uiAllocatedSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiAllocatedSize);
         this->m_pcBuffer = object;
         entry = stream->m_pkIstr;
-        value = entry->unknown028(object, this->m_uiAllocatedSize);
+        value = entry->DoRead(object, this->m_uiAllocatedSize);
         entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
     }
     entry = stream->m_pkIstr;
-    value = entry->unknown028(this->unknown01c, 4);
+    value = entry->DoRead(this->unknown01c, 4);
     entry->m_uiAbsoluteCurrentPos = entry->m_uiAbsoluteCurrentPos + value;
 }
 }   // namespace ns_NiStringPalette_LoadBinary

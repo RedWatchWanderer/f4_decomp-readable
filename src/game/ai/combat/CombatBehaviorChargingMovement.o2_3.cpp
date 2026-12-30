@@ -2603,14 +2603,14 @@ class OrCheckOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
     virtual bool Check(OrCheckOwner* owner);  // 09 (reasoned name)
 };
 
@@ -2642,14 +2642,14 @@ class OrCheckOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
     virtual bool Check(OrCheckOwner* owner);  // 09 (reasoned name)
 };
 
@@ -2681,14 +2681,14 @@ class OrCheckOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
     virtual bool Check(OrCheckOwner* owner);  // 09 (reasoned name)
 };
 
@@ -2720,14 +2720,14 @@ class OrCheckOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
     virtual bool Check(OrCheckOwner* owner);  // 09 (reasoned name)
 };
 

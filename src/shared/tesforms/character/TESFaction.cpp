@@ -1118,19 +1118,19 @@ class TESFaction
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13(unsigned int);
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange(unsigned int);
 	char pad08[0xec];
 	unsigned int iMinorCrime;
 public:
@@ -1140,7 +1140,7 @@ public:
 void TESFaction::AddMinorCrime(unsigned int auiArg1)
 {
 	iMinorCrime = iMinorCrime + (unsigned int)auiArg1;
-	V13(0x80000000);
+	AddChange(0x80000000);
 }
 }   // namespace ns_TESFaction_AddMinorCrime
 
@@ -1153,19 +1153,19 @@ class TESFaction
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13(unsigned int);
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange(unsigned int);
 	char pad08[0xec];
 	unsigned int uf4;
 public:
@@ -1175,7 +1175,7 @@ public:
 void TESFaction::SetMinorCrime(unsigned int auiArg1)
 {
 	uf4 = (unsigned int)auiArg1;
-	V13(0x80000000);
+	AddChange(0x80000000);
 }
 }   // namespace ns_TESFaction_SetMinorCrime
 
@@ -1188,19 +1188,19 @@ class TESFaction
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13(unsigned int);
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange(unsigned int);
 	char pad08[0xe8];
 	unsigned int iMajorCrime;
 public:
@@ -1210,7 +1210,7 @@ public:
 void TESFaction::AddMajorCrime(unsigned int auiArg1)
 {
 	iMajorCrime = iMajorCrime + (unsigned int)auiArg1;
-	V13(0x80000000);
+	AddChange(0x80000000);
 }
 }   // namespace ns_TESFaction_AddMajorCrime
 

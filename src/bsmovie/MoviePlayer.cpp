@@ -754,24 +754,24 @@ namespace ns_MoviePlayer_CalculateScale {
 struct MoviePlayer
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual uint32_t unknown048();
-    virtual uint32_t unknown050();
+    virtual void MuteAudio();
+    virtual void UnmuteAudio();
+    virtual void PauseMusic();
+    virtual void UnPauseMusic();
+    virtual void SuspendAudioThread();
+    virtual void ResumeAudioThread();
+    virtual void LockRenderer();
+    virtual void UnlockRenderer();
+    virtual uint32_t GetScreenWidth();
+    virtual uint32_t GetScreenHeight();
     float CalculateScale(uint32_t firstCount, uint32_t secondCount, bool useFirst);
 };
 
 float MoviePlayer::CalculateScale(uint32_t firstCount, uint32_t secondCount, bool useFirst)
 {
     if (useFirst)
-        return (float)unknown048() / (float)firstCount;
-    return (float)unknown050() / (float)secondCount;
+        return (float)GetScreenWidth() / (float)firstCount;
+    return (float)GetScreenHeight() / (float)secondCount;
 }
 }   // namespace ns_MoviePlayer_CalculateScale
 
@@ -784,15 +784,15 @@ class MoviePlayer
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual unsigned int V9();
+	virtual void MuteAudio();
+	virtual void UnmuteAudio();
+	virtual void PauseMusic();
+	virtual void UnPauseMusic();
+	virtual void SuspendAudioThread();
+	virtual void ResumeAudioThread();
+	virtual void LockRenderer();
+	virtual void UnlockRenderer();
+	virtual unsigned int GetScreenWidth();
 public:
     float CalculateXOffset(float afArg1, unsigned int auiArg2, unsigned char auiArg3);
 };
@@ -803,7 +803,7 @@ float MoviePlayer::CalculateXOffset(float afArg1, unsigned int auiArg2, unsigned
 	{
 	return 0.0f;
 	}
-	unsigned int r0 = V9();
+	unsigned int r0 = GetScreenWidth();
 	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)auiArg2))) * afArg1)) * 0.5f;
 }
 }   // namespace ns_MoviePlayer_CalculateXOffset
@@ -817,16 +817,16 @@ class MoviePlayer
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual unsigned int V10();
+	virtual void MuteAudio();
+	virtual void UnmuteAudio();
+	virtual void PauseMusic();
+	virtual void UnPauseMusic();
+	virtual void SuspendAudioThread();
+	virtual void ResumeAudioThread();
+	virtual void LockRenderer();
+	virtual void UnlockRenderer();
+	virtual void GetScreenWidth();
+	virtual unsigned int GetScreenHeight();
 public:
     float CalculateYOffset(float afArg1, unsigned int auiArg2, unsigned char auiArg3);
 };
@@ -837,7 +837,7 @@ float MoviePlayer::CalculateYOffset(float afArg1, unsigned int auiArg2, unsigned
 	{
 	return 0.0f;
 	}
-	unsigned int r0 = V10();
+	unsigned int r0 = GetScreenHeight();
 	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)auiArg2))) * afArg1)) * 0.5f;
 }
 }   // namespace ns_MoviePlayer_CalculateYOffset

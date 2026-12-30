@@ -275,13 +275,13 @@ struct KeywordList {
 
 struct BaseForm {
     void* vtable;
-    uint8_t unk08[0x12];
+    uint8_t pCamera[0x12];
     uint8_t formType;
 };
 
 struct Reference {
     void* vtable;
-    uint8_t unk08[0x12];
+    uint8_t pCamera[0x12];
     uint8_t formType;
     uint8_t unk1B[5];
     HandleCount handleCount;
@@ -339,7 +339,7 @@ struct OpenMessageData {
 
 struct PlayerObject {
     void* vtable;
-    uint8_t unk08[0x2f8];
+    uint8_t pCamera[0x2f8];
     void* unk300;
 };
 
@@ -355,7 +355,7 @@ struct ItemSet {
 
 struct ContainerMenu {
     void* vtable;
-    uint8_t unk08[0x18];
+    uint8_t pCamera[0x18];
     Value menuObject;
     uint8_t unk40[0x18];
     uint32_t flags;
@@ -377,7 +377,7 @@ struct ContainerMenu {
 
 struct NiUpdateData {
     float fTime;
-    uint64_t unk08;
+    uint64_t pCamera;
     uint64_t unk10;
     uint32_t FadeNodeDepth;
 };
@@ -498,7 +498,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage* message)
             void* target = (*(void* (**)(PlayerObject*, bool))(*(uint8_t**)pPlayer_2 + 0x458))(pPlayer_2, true);
             if (target) {
                 NiUpdateData params;
-                params.unk08 = 0;
+                params.pCamera = 0;
                 params.unk10 = 0x200;
                 params.FadeNodeDepth = 0;
                 params.fTime = 0.0f;
@@ -541,7 +541,7 @@ uint32_t ContainerMenu_ProcessMessage(ContainerMenu* menu, UIMessage* message)
             if (container.ref) {
                 Reference* actor = container.ref->formType == 0x41 ? container.ref : 0;
                 if (actor && PowerArmor_QActorInPowerArmor(actor) && !TESObjectREFR_WornHasKeyword(container.ref, PowerArmor_GetPreventCoreStealingKeyword())) {
-                    if (!(Actor_GetCurrentPackage(actor) && Actor_GetCurrentPackage(actor)->unk08[0x1c] == 0x2c)) {
+                    if (!(Actor_GetCurrentPackage(actor) && Actor_GetCurrentPackage(actor)->pCamera[0x1c] == 0x2c)) {
                         if (ExtraDataList_GetPowerArmorState(actor->unk100) == 2)
                             ContainerMenu_AddTempFusionCore(menu);
                     }

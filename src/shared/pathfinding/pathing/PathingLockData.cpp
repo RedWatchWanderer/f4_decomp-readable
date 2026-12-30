@@ -249,7 +249,7 @@ class PathingLockData
 {
 public:
     virtual void Unk000();
-    virtual void Unk001();
+    virtual void GetType();
     virtual void Unk002();    virtual void Apply(void* arg, float* value); // 0x18
 
     void PathingLockData_CanTraverse(void* arg);
@@ -269,7 +269,7 @@ class PathingLockData
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void GetType();
     virtual void* Query(void* a, void* b, bool* found); // 0x10
 
     void* PathingLockData_CanTraverse_float(void* a, void* b);

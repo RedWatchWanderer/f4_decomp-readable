@@ -282,7 +282,7 @@ struct hkbBoneWeightArray;
 
 struct hkbBindableCollector
 {
-    virtual void vf0(void*);
+    virtual void collectBindable(void*);
 };
 
 struct hkbCustomTestGenerator
@@ -296,31 +296,31 @@ struct hkbBoneIndexArray
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(hkbBindableCollector*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables(hkbBindableCollector*);
 };
 
 struct hkbBoneWeightArray
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(hkbBindableCollector*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables(hkbBindableCollector*);
 };
 
 
 void hkbCustomTestGenerator_collectBindables(hkbCustomTestGenerator* apArg1, hkbBindableCollector* apArg2)
 {
-    apArg2->vf0(apArg1);
+    apArg2->collectBindable(apArg1);
     if (apArg1->m_boneIndexArray != 0)
     {
-        apArg1->m_boneIndexArray->vf4(apArg2);
+        apArg1->m_boneIndexArray->collectBindables(apArg2);
     }
     if (apArg1->m_boneWeightArray != 0)
     {
-        apArg1->m_boneWeightArray->vf4(apArg2);
+        apArg1->m_boneWeightArray->collectBindables(apArg2);
     }
 }
 }   // namespace ns_hkbCustomTestGenerator_collectBindables
@@ -350,8 +350,8 @@ void hkbCustomTestGenerator_cloneNode(uint64_t self)
 namespace ns_hkMemoryAllocator_bufAlloc_hkbBindable {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* allocate(uint32_t* size);
 };
 
@@ -368,8 +368,8 @@ void* hkMemoryAllocator_bufAlloc_hkbBindable(hkMemoryAllocator* allocator, uint3
 namespace ns_hkMemoryAllocator_bufAlloc_hkbCustomIdSelector {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* allocate(uint32_t* size);
 };
 

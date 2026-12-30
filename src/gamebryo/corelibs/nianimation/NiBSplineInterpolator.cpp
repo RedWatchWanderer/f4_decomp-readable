@@ -28,9 +28,9 @@ struct NiBSplineBasisData;
 struct NiBSplineInterpolator
 {
     uint8_t pad0[0x18];
-    int m18; // +0x18
-    int m1c; // +0x1c
-    NiBSplineData* m20; // +0x20
+    int m_fStartTime; // +0x18
+    int m_fEndTime; // +0x1c
+    NiBSplineData* m_spData_m_pObject; // +0x20
     void* m_spBasisData; // +0x28
     void CopyMembers(Object2* apArg2, void* apArg3);
 };
@@ -47,7 +47,7 @@ struct Object2
 struct NiBSplineData
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct Object4
@@ -66,8 +66,8 @@ struct Object5
 struct NiBSplineBasisData
 {
     virtual void vf0();
-    virtual void* vf1();
-    int m8; // +0x8
+    virtual void* DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -77,17 +77,17 @@ void* NiInterpolator_CopyMembers(void*, void*, void*);
 void NiBSplineInterpolator::CopyMembers(Object2* apArg2, void* apArg3)
 {
     NiInterpolator_CopyMembers(this, apArg2, apArg3);
-    apArg2->m1c = m1c;
-    (&apArg2->m18)[0] = m18;
-    if ((void*)apArg2->m20 != (void*)m20)
+    apArg2->m1c = m_fEndTime;
+    (&apArg2->m18)[0] = m_fStartTime;
+    if ((void*)apArg2->m20 != (void*)m_spData_m_pObject)
     {
-        void* value4 = m20;
+        void* value4 = m_spData_m_pObject;
         Object4* value5 = apArg2->m20;
-        if (m20 != 0)
+        if (m_spData_m_pObject != 0)
         {
-            void* value2 = m20;
+            void* value2 = m_spData_m_pObject;
             void* value3 = apArg2->m20;
-            _InterlockedIncrement((long*)&m20->m8);
+            _InterlockedIncrement((long*)&m_spData_m_pObject->m_uiRefCount);
             value4 = value2;
             value5 = (Object4*)value3;
         }
@@ -116,9 +116,9 @@ void NiBSplineInterpolator::CopyMembers(Object2* apArg2, void* apArg3)
             apArg2->m28 = (NiBSplineBasisData*)result3;
             if (value9 != 0)
             {
-                if (_InterlockedDecrement((long*)&value9->m8) == 0)
+                if (_InterlockedDecrement((long*)&value9->m_uiRefCount) == 0)
                 {
-                    value9->vf1();
+                    value9->DeleteThis();
                 }
             }
         }
@@ -220,35 +220,35 @@ class NiBSplineData
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29(unsigned __int64);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables(unsigned __int64);
 };
 
 class NiBSplineBasisData
@@ -256,35 +256,35 @@ class NiBSplineBasisData
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29(unsigned __int64);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables(unsigned __int64);
 };
 
 unsigned char NiInterpolator_RegisterStreamables();
@@ -299,12 +299,12 @@ unsigned char NiBSplineInterpolator_RegisterStreamables(NiBSplineInterpolator* a
 	NiBSplineData* p202 = apThis->m_spData;
 	if (p202)
 	{
-	p202->V29(auiArg1);
+	p202->RegisterStreamables(auiArg1);
 	}
 	NiBSplineBasisData* p282 = apThis->m_spBasisData;
 	if (p282)
 	{
-	p282->V29(auiArg1);
+	p282->RegisterStreamables(auiArg1);
 	}
 	return 1;
 }
@@ -789,14 +789,14 @@ struct NiBSplineInterpolator
 struct NiBSplineBasisData
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
 struct NiBSplineData
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -817,7 +817,7 @@ void* NiBSplineInterpolator_scalar_deleting_dtor(NiBSplineInterpolator* apArg1, 
         long count0 = _InterlockedDecrement((long*)&apArg1->m_spBasisData->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     if (apArg1->m_spData != 0)
@@ -825,7 +825,7 @@ void* NiBSplineInterpolator_scalar_deleting_dtor(NiBSplineInterpolator* apArg1, 
         NiBSplineData* value3 = apArg1->m_spData;
         if (_InterlockedDecrement((long*)&apArg1->m_spData->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     NiInterpolator_dtor(apArg1);
@@ -865,7 +865,7 @@ namespace ns_NiPointer_NiBSplineBasisData_Release {
 class NiBSplineBasisData {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -879,7 +879,7 @@ struct Object {
 void Object::NiPointer_NiBSplineBasisData_Release(NiBSplineBasisData* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+        a_object->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiBSplineBasisData_Release

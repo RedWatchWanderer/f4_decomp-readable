@@ -193,7 +193,7 @@ struct CombatController {
     uint64_t unk38;
     uint64_t pCombatGroup;
     uint64_t pCombatState;
-    CombatInventory* unk50;
+    CombatInventory* pCombatInventory;
 };
 
 inline float Unknown_Max(float a, float b)
@@ -212,8 +212,8 @@ public:
 
     float GetLimit() const
     {
-        if (unk328) {
-            CombatInventory* data = unk328->unk50;
+        if (pCombatController) {
+            CombatInventory* data = pCombatController->pCombatInventory;
             return Unknown_Min(data->fMaxRange, data->fDetectionRange);
         }
         return FLT_MAX;
@@ -323,14 +323,14 @@ public:
     uint64_t pSpeakingAnimArchType;
     uint64_t spMovementController;
     uint64_t pInitialPackage;
-    CombatController* unk328;
+    CombatController* pCombatController;
 };
 
 // Works out the height range from the holder's data and the point's height, then clamps it to the limit.
 void Actor::CombatAIFormulas_CalcActiveOptimalRanges(const NiPoint3* point, CombatRange* range)
 {
-    if (unk328) {
-        CombatInventory* data = unk328->unk50;
+    if (pCombatController) {
+        CombatInventory* data = pCombatController->pCombatInventory;
         float low = CombatAIFormulas_Interpolate_3(CombatAIFormulas_CalcOffensiveMultOffset(), fCombatOptimalActiveMinimumRangeMin_uValue_str, fCombatOptimalActiveMinimumRangeMid_uValue_str, fCombatOptimalActiveMinimumRangeMax_uValue_str);
         low = Unknown_Max(low, Unknown_Max(fCombatOptimalActiveRangeActorOffset_uValue_str + data->fActorExtents, data->fActorCollisionExtents));
         float top = Unknown_Max(data->fMaxRange - fCombatActiveOptimalRangeMaxRangeOffset_uValue_str, data->fActorCollisionExtents);

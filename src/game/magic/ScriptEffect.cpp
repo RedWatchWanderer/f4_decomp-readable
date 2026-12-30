@@ -192,8 +192,8 @@ class MagicTarget
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual unsigned __int64 V2();
+	virtual void AddTarget();
+	virtual unsigned __int64 GetTargetStatsObject();
 };
 
 void Script_RunScriptEffectUpdate(unsigned __int64, unsigned __int64, unsigned __int64, float);
@@ -205,7 +205,7 @@ void ScriptEffect_Update(ScriptEffect* apThis, float afArg1)
 	MagicTarget* p582 = apThis->pTarget;
 	if (p582)
 	{
-	unsigned __int64 r0 = p582->V2();
+	unsigned __int64 r0 = p582->GetTargetStatsObject();
 	Script_RunScriptEffectUpdate(apThis->pScript, r0, apThis->pEffectLocals, afArg1);
 	}
 	}

@@ -3861,7 +3861,7 @@ void BSD3DResourceCreator::ProcessDeferredTextureCopies(ID3D11DeviceContext *con
 namespace ns_BSD3DResourceCreator_ReleaseSRVRequested_Buffer {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t ms);
 
-struct ID3D11ShaderResourceView { virtual void V0(); virtual void V1(); virtual uint32_t Release(); };   // vtable +0x10
+struct ID3D11ShaderResourceView { virtual void QueryInterface(); virtual void AddRef(); virtual uint32_t Release(); };   // vtable +0x10
 struct Buffer {
     char pad[0x18];
     ID3D11ShaderResourceView* pShaderResource;
@@ -3892,8 +3892,8 @@ extern volatile int BSGraphics_PresentBarrier;   // set while another thread is 
 class ID3D11UnorderedAccessView
 {
 public:
-    virtual void v00();
-    virtual void v01();
+    virtual void QueryInterface();
+    virtual void AddRef();
     virtual void Release();
 };
 
@@ -3952,8 +3952,8 @@ extern volatile int32_t BSGraphics_PresentBarrier; // busy flag
 
 struct ID3D11UnorderedAccessView
 {
-    virtual void unk00();
-    virtual void unk01();
+    virtual void QueryInterface();
+    virtual void AddRef();
     virtual void Release(); // slot 2
 };
 
@@ -3961,7 +3961,7 @@ struct Texture
 {
     void BSD3DResourceCreator_ReleaseUAVRequested_Texture();
 
-    uint8_t        unk00[0x10];
+    uint8_t        QueryInterface[0x10];
     ID3D11UnorderedAccessView* job; // 0x10
 };
 

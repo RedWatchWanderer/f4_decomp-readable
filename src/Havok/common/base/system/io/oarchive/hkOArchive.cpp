@@ -421,16 +421,16 @@ struct hkStreamWriter
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
+    virtual void write();
 };
 
 
 void hkOArchive::writeRaw()
 {
-    m10->vf5();
+    m10->write();
 }
 }   // namespace ns_hkOArchive_writeRaw
 

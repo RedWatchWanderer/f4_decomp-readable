@@ -130,7 +130,7 @@ struct Object2;
 struct hkcdBspBooleanImpl
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* m_regions; // +0x8
     uint8_t pad10[0x10];
     Object2* m20; // +0x20
 };
@@ -177,11 +177,11 @@ void hkcdBspBooleanImpl_finalizeInPlaceMerge(hkcdBspBooleanImpl* apArg1, void* a
         hkcdPlanarSolid_optimizeStorage(value);
         value5 = value;
     }
-    if (apArg1->m8 != 0)
+    if (apArg1->m_regions != 0)
     {
-        hkcdConvexCellsTree3D_removeCellsOfType(apArg1->m8, 0);
-        HkRemoveReference(apArg1->m8);
-        apArg1->m8 = 0;
+        hkcdConvexCellsTree3D_removeCellsOfType(apArg1->m_regions, 0);
+        HkRemoveReference(apArg1->m_regions);
+        apArg1->m_regions = 0;
     }
     hkcdPlanarCsgOperand_operator_assign(apArg2, apArg1->m20);
 }

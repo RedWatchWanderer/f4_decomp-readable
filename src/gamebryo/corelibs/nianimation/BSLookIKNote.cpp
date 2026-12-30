@@ -15,9 +15,9 @@ class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
@@ -92,9 +92,9 @@ class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
@@ -390,16 +390,16 @@ struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual uint64_t unknown028(uint64_t value, uint64_t count);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_BSLookIKNote_LOOKIK_STATE(NiBinaryStream* object, uint64_t value, uint32_t count)
 {
-    object->m_uiAbsoluteCurrentPos += object->unknown028(value, (uint64_t)count << 2);
+    object->m_uiAbsoluteCurrentPos += object->DoRead(value, (uint64_t)count << 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_BSLookIKNote_LOOKIK_STATE
 

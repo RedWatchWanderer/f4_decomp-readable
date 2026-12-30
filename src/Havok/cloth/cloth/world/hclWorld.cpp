@@ -290,7 +290,7 @@ namespace ns_hclWorld_unregisterWorldCollidable {
 struct hclCollidable {
     virtual ~hclCollidable();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void DeleteThis();  // 18
 
     union RefWord {
@@ -570,11 +570,11 @@ struct hclWorld;
 struct hclWorldListener
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28(hclWorld* world, float value);
+    virtual void clothAddedCallback();
+    virtual void clothRemovedCallback();
+    virtual void collidableAddedCallback();
+    virtual void collidableRemovedCallback();
+    virtual void preSimulationCallback(hclWorld* world, float value);
 };
 
 struct hclWorld
@@ -595,7 +595,7 @@ void hclWorld::addValidClothJobs(void* queue, int32_t count, float value, void* 
     AddTrace(str_TtPre_Simulation_Callbacks);
 
     for (int32_t i = 0; i < jobCount; ++i)
-        jobs[i]->unk28(this, value);
+        jobs[i]->preSimulationCallback(this, value);
 
     const char* repeatedName = str_Et;
     AddTraceMid(repeatedName);
@@ -1081,12 +1081,12 @@ void hclWorld::triggerPostStepNotifications() const
 namespace ns_hclWorld_firePostSimulateCallback {
 struct hclWorldListener {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30(void* sender, float value);
+    virtual void clothAddedCallback();
+    virtual void clothRemovedCallback();
+    virtual void collidableAddedCallback();
+    virtual void collidableRemovedCallback();
+    virtual void preSimulationCallback();
+    virtual void postSimulationCallback(void* sender, float value);
 };
 
 struct hclWorld {
@@ -1106,7 +1106,7 @@ void hclWorld_firePostSimulateCallback(hclWorld* dispatcher, float value)
 {
     for (int32_t i = 0; i < dispatcher->listenerCount; ++i) {
         hclWorldListener* listener = dispatcher->listeners[i];
-        listener->unk30(dispatcher, value);
+        listener->postSimulationCallback(dispatcher, value);
     }
 }
 }   // namespace ns_hclWorld_firePostSimulateCallback
@@ -1487,9 +1487,9 @@ struct hclBuffer
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual uint32_t unk20();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual uint32_t _getRuntimeBufferSize();
 };
 
 struct hclClothInstance
@@ -1520,23 +1520,23 @@ struct hclOperator
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual uint32_t unk48(const hclWorld* world, hclClothInstance* element);
-    virtual void unk50();
-    virtual uint32_t unk58(hclClothInstance* element);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void spuSupported();
+    virtual void spuElfsSupported();
+    virtual void notifyPreExecution();
+    virtual void getBufferUsage();
+    virtual void getTransformSetUsage();
+    virtual uint32_t _getStepTempMemorySize(const hclWorld* world, hclClothInstance* element);
+    virtual void _prepareStepTempMemory();
+    virtual uint32_t _getOperatorTempMemorySize(hclClothInstance* element);
 };
 
 struct hclClothData
 {
     uint8_t unk00[0x48];
     hclOperator** m_operators_m_data;
-    uint8_t unk50[0x8];
+    uint8_t _prepareStepTempMemory[0x8];
     hclClothState** m_clothStateDatas_m_data;
 };
 
@@ -1562,17 +1562,17 @@ void hclWorld_calcBufferStrategy(const hclWorld* world, int factor, bool& overfl
         for (int32_t j = 0; j < group->m_operators_m_size; ++j)
         {
             hclOperator* item = element->m_clothData->m_operators_m_data[group->m_operators_m_data[j]];
-            uint32_t value = item->unk58(element);
+            uint32_t value = item->_getOperatorTempMemorySize(element);
             if (value > maxItem)
                 maxItem = value;
-            sum += item->unk48(world, element);
+            sum += item->_getStepTempMemorySize(world, element);
         }
         sum += maxItem;
         for (int32_t k = 0; k < group->m_usedBuffers_m_size; ++k)
         {
             hclBuffer* item2 = element->m_buffers_m_data[group->m_usedBuffers_m_data[k].m_bufferIndex];
             if (item2)
-                sum += item2->unk20();
+                sum += item2->_getRuntimeBufferSize();
         }
         *totalPtr += sum;
         if (sum > maxValue)
@@ -1791,9 +1791,9 @@ namespace ns_hkArrayBase_hclClothInstance_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -1850,9 +1850,9 @@ typedef void* Element;
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array
@@ -1878,9 +1878,9 @@ namespace ns_hkArrayBase_hclCollidable_clearAndDeallocate_hclWorld {
 typedef void* Element;
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {

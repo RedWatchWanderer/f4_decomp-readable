@@ -2950,64 +2950,64 @@ class NiNode
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unknown018();
     virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void unknown168();
-    virtual void unknown170();
-    virtual void unknown178();
-    virtual void unknown180();
-    virtual void unknown188();
-    virtual void unknown190();
-    virtual void unknown198();
-    virtual void unknown1a0();
-    virtual void unknown1a8();
-    virtual void unknown1b0();
-    virtual void unknown1b8();
-    virtual void unknown1c0();
-    virtual void unknown1c8();
-    virtual void unknown1d0(Element* element, bool flag);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void AttachChild(Element* element, bool flag);
 };
 
 struct RefAttachTechniqueInput
@@ -3020,7 +3020,7 @@ struct RefAttachTechniqueInput
 struct ElementArray
 {
     Element** items;
-    uint8_t unknown008[0x8];
+    uint8_t DeleteThis[0x8];
     uint32_t count;
 };
 
@@ -3035,7 +3035,7 @@ void BGSMultiTechniqueAttach_AttachUnmoved(ElementArray* object, RefAttachTechni
         {
             if (element->unknown028 == context->spAttaching)
             {
-                context->spRoot->unknown1d0(element, true);
+                context->spRoot->AttachChild(element, true);
             }
         }
     }

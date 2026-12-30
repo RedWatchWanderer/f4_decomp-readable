@@ -1295,9 +1295,9 @@ struct LambdaErrorMessage : public LambdaErrorHead {
 class BSStorage {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual int Read(uint32_t size, void* out);
 };
 

@@ -147,8 +147,8 @@ void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 struct TESModel {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
     virtual void Shutdown();
 };
 
@@ -212,8 +212,8 @@ struct ScrapBuffer
 
 struct TESModel
 {
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
+    virtual void V00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void V05(); virtual void V06(); virtual void GetModel();
     virtual void SetModel(void* model);      // +0x40
     uint64_t unk08[5];
 };

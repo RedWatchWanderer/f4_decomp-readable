@@ -2565,7 +2565,7 @@ namespace ns_BSGameSound_GetSize {
 class BSAudioDataSrcBase {
 public:
     virtual void Slot00();
-    virtual void* Slot01();
+    virtual void* GetStorageSize();
     unsigned int uiRefCount;  // 08
     unsigned int uiFlags;  // 0c
 };
@@ -2581,7 +2581,7 @@ void* BSGameSound::GetSize() const
 {
     BSAudioDataSrcBase* voice = this->voice;
     if (voice && (voice->uiFlags & 0x3000000)) {
-        return voice->Slot01();
+        return voice->GetStorageSize();
     }
     return 0;
 }

@@ -49,7 +49,7 @@ class BSPathingLockData
 {
 public:
     virtual ~BSPathingLockData();
-    virtual void Unk08();
+    virtual void GetType();
     virtual void Unk10();
     virtual void Unk18();
     virtual bool CheckDoor(const BSTSmartPointer<PathingDoor>& aspDoor);

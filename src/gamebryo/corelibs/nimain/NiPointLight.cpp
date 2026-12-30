@@ -37,9 +37,9 @@ struct NiBinaryStream
 {
     virtual void Slot00() = 0;
     virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
-    virtual void Slot03() = 0;
-    virtual void Slot04() = 0;
+    virtual void Seek() = 0;
+    virtual void GetPosition() = 0;
+    virtual void GetBufferInfo() = 0;
     virtual uint64_t Add(const void* value, uint32_t byteSize) = 0;
 
     uint64_t m_uiAbsoluteCurrentPos;                                  // +0x08

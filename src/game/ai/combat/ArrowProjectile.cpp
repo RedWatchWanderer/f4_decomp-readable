@@ -431,7 +431,7 @@ struct ArrowProjectile {
 // src: reasoned layout from this function: the object hit (slot 4 gives the value passed on)
 class NiAVObject {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03();
     virtual void* v04();
 };
 

@@ -334,9 +334,9 @@ class BSResourceNiBinaryStream
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
 #ifdef __clang__
     // The virtual caller consumes the byte count in RAX. Keep the unit's
     // original decorated name, which encodes the reconstructed void return.

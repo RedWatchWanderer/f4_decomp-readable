@@ -131,20 +131,20 @@ struct StrHead {
 // Stand-in for the string owner (Q5 flagged until include/ has the class).
 class NiString {
 public:
-    char* f00;            // +0x00
+    char* m_kHandle;            // +0x00
 
     NiString* NiString_ctor_BSFixedString(void* a2);
 };
 
 NiString* NiString::NiString_ctor_BSFixedString(void* self)
 {
-    f00 = NiString_AllocateAndCopy(BSFixedString_QString(self));
-    if (f00) {
+    m_kHandle = NiString_AllocateAndCopy(BSFixedString_QString(self));
+    if (m_kHandle) {
         size_t n = (size_t)-1;
         do {
             n++;
-        } while (f00[n] != 0);
-        ((StrHead*)f00)[-1].len = n;
+        } while (m_kHandle[n] != 0);
+        ((StrHead*)m_kHandle)[-1].len = n;
     }
     return this;
 }

@@ -203,10 +203,10 @@ void CombatBehaviorThread_Ascend(CombatContext* context);
 class CombatPath {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Update();
 
     char unknown008[0xc];
@@ -2872,19 +2872,19 @@ struct Object5;
 struct CombatPathingGoalPolicyFindCover
 {
     void* pSearch; // +0x0
-    CombatCoverSearch* m8; // +0x8
+    CombatCoverSearch* spCoverSearch_m_pObject; // +0x8
 };
 
 struct CombatCoverSearch
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPathingSearchPolicyStandard
 {
     void* pSearch; // +0x0
-    void* m8; // +0x8
+    void* pRequest; // +0x8
     void* m10; // +0x10
 };
 
@@ -2920,16 +2920,16 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFindCover_Com
     void* value = apArg2->pSearch;
     tmp.m0 = 0;
     tmp.m8 = value;
-    void* value3 = apArg2->m8;
-    if (apArg2->m8 != 0)
+    void* value3 = apArg2->spCoverSearch_m_pObject;
+    if (apArg2->spCoverSearch_m_pObject != 0)
     {
-        void* value2 = apArg2->m8;
-        _InterlockedIncrement((long*)&apArg2->m8->m8);
+        void* value2 = apArg2->spCoverSearch_m_pObject;
+        _InterlockedIncrement((long*)&apArg2->spCoverSearch_m_pObject->m_uiRefCount);
         value3 = value2;
     }
     tmp.m10 = (Object4*)value3;
     tmp.m18 = apArg3->pSearch;
-    tmp.m20 = apArg3->m8;
+    tmp.m20 = apArg3->pRequest;
     tmp.m28 = apArg3->m10;
     void* result = CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindCover(apArg1, &tmp, apArg4, apArg5);
     if (tmp.m10 != 0)
@@ -3043,13 +3043,13 @@ struct SmartPtr {
 
 struct CombatPathingGoalPolicyFlee {
     uint64_t u00;
-    float f08;
-    float f0c;
-    float f10;
-    float f14;
+    float Location_x;
+    float Location_y;
+    float Location_z;
+    float fMinDistance;
 
     CombatPathingGoalPolicyFlee(const CombatPathingGoalPolicyFlee& o)
-        : u00(o.u00), f08(o.f08), f0c(o.f0c), f10(o.f10), f14(o.f14) {}
+        : u00(o.u00), Location_x(o.Location_x), Location_y(o.Location_y), Location_z(o.Location_z), fMinDistance(o.fMinDistance) {}
 };
 
 struct CombatPathingSearchPolicyStandard {
@@ -6811,14 +6811,14 @@ struct Object2
 struct CombatPathingRequest
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual unsigned char vf8(void*);
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual unsigned char SetupSearch(void*);
 };
 
 struct Object4
@@ -6857,7 +6857,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlee_CombatPathingSearchP
 
     CombatPathingRequest* goalPolicy = apArg1->m170;
     apArg1->m0 = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyFlee;
-    unsigned char result2 = goalPolicy->vf8(apArg1);
+    unsigned char result2 = goalPolicy->SetupSearch(apArg1);
     if (result2 == 0)
         apArg1->m1c8 = 2;
 
@@ -11146,22 +11146,22 @@ struct CombatPath;
 
 struct CombatBehaviorFlee
 {
-    CombatPath* m0; // +0x0
-    CombatAimController* m8; // +0x8
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatAimController* spAimController_m_pObject; // +0x8
 };
 
 struct CombatAimController
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -11172,21 +11172,21 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorFlee_scalar_deleting_dtor(CombatBehaviorFlee* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spAimController_m_pObject != 0)
     {
-        CombatAimController* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        CombatAimController* value = apArg1->spAimController_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spAimController_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value2 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -11209,22 +11209,22 @@ struct CombatPath;
 
 struct CombatBehaviorFleeThroughDoor
 {
-    CombatPath* m0; // +0x0
-    CombatAimController* m8; // +0x8
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatAimController* spAimController_m_pObject; // +0x8
 };
 
 struct CombatAimController
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -11235,21 +11235,21 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorFleeThroughDoor_scalar_deleting_dtor(CombatBehaviorFleeThroughDoor* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spAimController_m_pObject != 0)
     {
-        CombatAimController* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        CombatAimController* value = apArg1->spAimController_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spAimController_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value2 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -11272,22 +11272,22 @@ struct CombatPath;
 
 struct CombatBehaviorFleeToAlly
 {
-    CombatPath* m0; // +0x0
-    CombatAimController* m8; // +0x8
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatAimController* spAimController_m_pObject; // +0x8
 };
 
 struct CombatAimController
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -11298,21 +11298,21 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorFleeToAlly_scalar_deleting_dtor(CombatBehaviorFleeToAlly* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spAimController_m_pObject != 0)
     {
-        CombatAimController* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        CombatAimController* value = apArg1->spAimController_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spAimController_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value2 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -14608,15 +14608,15 @@ namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFlee_Comba
 struct CombatPathingRequest
 {
     virtual bool unk00();
-    virtual bool unk08();
-    virtual bool unk10();
-    virtual bool unk18();
-    virtual bool unk20();
-    virtual bool unk28();
-    virtual bool unk30();
-    virtual bool unk38();
-    virtual bool unk40();
-    virtual bool unk48();
+    virtual bool GetType();
+    virtual bool CopyTo();
+    virtual bool Write();
+    virtual bool Read();
+    virtual bool CheckValid();
+    virtual bool PrintDebugText();
+    virtual bool UpdateRequest();
+    virtual bool SetupSearch();
+    virtual bool StartSearch();
     virtual bool Check(void* owner);
 };
 

@@ -3318,15 +3318,15 @@ struct StaticTextSnapshotData
 struct MemoryHeap
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
+    virtual void Size() = 0;
+    virtual void GetMemoryStats() = 0;
+    virtual void ContainsBlockImpl() = 0;
+    virtual void AllocateAlignImpl() = 0;
+    virtual void DeallocateAlignImpl() = 0;
+    virtual void TryAllocateImpl() = 0;
+    virtual void GetName() = 0;
+    virtual void Allocate() = 0;
+    virtual void Deallocate() = 0;
     virtual void* find(uint32_t code, uint32_t flags) = 0;
 };
 

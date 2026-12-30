@@ -2032,10 +2032,10 @@ struct StreamBuffer {
 class BSStorage {
 public:
     virtual void    Unk00();
-    virtual void    Unk01();
-    virtual void    Unk02();
-    virtual void    Unk03();
-    virtual void    Unk04();
+    virtual void    GetSize();
+    virtual void    GetPosition();
+    virtual void    Seek();
+    virtual void    Read();
     virtual int32_t Write(uint32_t a_size, const void* a_data);  // 28
 
     int32_t BSStorage_PrepareStreamBuffer(uint32_t a_size);  // makes room for a_size bytes in the buffer

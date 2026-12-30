@@ -197,7 +197,7 @@ namespace ns_MovementAgentPathFollowerFlight_UnregisterWithController {
 // src: reasoned layout from this function: the blackboard the agent's values are bound to (slot 4 unbinds a key)
 class IMovementControllerRegisterInterface {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v00(); virtual void RegisterInterface(); virtual void v02(); virtual void v03();
     virtual void Unbind(const void* key);
 };
 
@@ -523,12 +523,12 @@ namespace ns_MovementAgentPathFollowerFlight_GetHandlerAgentType {
 struct MovementAgentPathFollowerFlight
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void GetAgentType();
 };
 
 void MovementAgentPathFollowerFlight_GetHandlerAgentType(MovementAgentPathFollowerFlight* object)
 {
-    object[-7].unknown008();
+    object[-7].GetAgentType();
 }
 }   // namespace ns_MovementAgentPathFollowerFlight_GetHandlerAgentType
 
@@ -814,7 +814,7 @@ public:
     virtual void v03();
     virtual void WriteUInt32(uint32_t value);
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11();
+    virtual void v10(); virtual void DoWriteNumericID();
     virtual void WriteHandle(const void* handle);
     virtual void WriteFormHandle(const void* handle);
 };

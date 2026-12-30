@@ -7161,20 +7161,20 @@ struct BGSLoadFormBuffer {
 
 struct TESObjectCELL {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14(uint32_t) throw();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange(uint32_t) throw();
 
     uint8_t pad[0x3a];
     uint16_t flags;
@@ -7193,12 +7193,12 @@ void TESObjectCELL::TESObjectCELL_Revert(BGSLoadFormBuffer* arg)
     {
         ExtraDataList_SetSeenData(this->spExtraList, 0);
         this->flags &= 0xfffe;
-        this->v14(0x80000000);
+        this->RemoveChange(0x80000000);
     }
     if (arg->GetBit30())
     {
         ExtraDataList_SetDetachTime(this->spExtraList, 0);
-        this->v14(0x70000000);
+        this->RemoveChange(0x70000000);
     }
 }
 }   // namespace ns_TESObjectCELL_Revert

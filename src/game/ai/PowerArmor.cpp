@@ -12769,13 +12769,13 @@ void BGSKeywordForm::ForEachKeyword<FindFrameArmorFunctor>(const FindFrameArmorF
 namespace ns_BGSKeywordForm_ForEachKeyword_lambda_310473cb {
 struct BGSKeywordForm {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk28();
     virtual void unk30();
-    virtual void* unk38();
+    virtual void* GetDefaultKeyword();
     void* field08;
     void** pKeywordsA;
     uint32_t uiNumKeywords;
@@ -12803,7 +12803,7 @@ void BGSKeywordForm_ForEachKeyword_lambda_310473cb(BGSKeywordForm* container, Co
             i = container->uiNumKeywords;
     }
 
-    void* current = container->unk38();
+    void* current = container->GetDefaultKeyword();
     if (current != 0 && current != PowerArmor_GetFrameKeyword() && TESObjectREFR_WornHasKeyword(context->outPtr, current)) {
         *context->srcPtr = *context->flagPtr;
         *context->flag = 1;

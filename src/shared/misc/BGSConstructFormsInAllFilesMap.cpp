@@ -549,17 +549,17 @@ struct BGSConstructWorldSpacesMap {
         return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
     }
 
-    BGSConstructWorldSpacesMap() : unk0C(0), unk10(0), unk14(0), unk18(&BSTScatterTableKernel_deadbeef_BGSConstructCellBlocksMap), unk28(0) {}
-    explicit BGSConstructWorldSpacesMap(uint32_t* table) : unk0C(0), unk10(0), unk14(0), unk28(0) { unk18 = table; }
+    BGSConstructWorldSpacesMap() : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_BGSConstructCellBlocksMap), pTable(0) {}
+    explicit BGSConstructWorldSpacesMap(uint32_t* table) : uiSize(0), uiFree(0), uiLastFree(0), pTable(0) { pTerminator = table; }
 
     uint64_t unk00;
     uint32_t unk08;
-    uint32_t unk0C;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint32_t* unk18;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    uint32_t* pTerminator;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pTable;
 };
 
 // The extra state of the first collector.
@@ -645,10 +645,10 @@ struct BGSConstructFormsInFileMap
     uint64_t unknown00;
     uint64_t unknown08;
     uint64_t unknown10;
-    uint64_t unknown18;
+    uint64_t pTerminator;
     uint64_t unknown20;
-    uint64_t unknown28;
-    uint64_t unknown30;
+    uint64_t pTable;
+    uint64_t pInteriorCells;
     BGSConstructWorldSpacesMap* index;
     uint32_t count;
     void AddCellForm(EntrySource* source, uint32_t first, uint32_t last, EntryContext* context, uint32_t flags, uint32_t mode);

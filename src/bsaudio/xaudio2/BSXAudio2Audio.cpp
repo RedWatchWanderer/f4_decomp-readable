@@ -1729,37 +1729,37 @@ struct BSXAudio2Graph
 
 struct IXAudio2MasteringVoice
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void* vf18(int);
+    virtual void GetVoiceDetails();
+    virtual void SetOutputVoices();
+    virtual void SetEffectChain();
+    virtual void EnableEffect();
+    virtual void DisableEffect();
+    virtual void GetEffectState();
+    virtual void SetEffectParameters();
+    virtual void GetEffectParameters();
+    virtual void SetFilterParameters();
+    virtual void GetFilterParameters();
+    virtual void SetOutputFilterParameters();
+    virtual void GetOutputFilterParameters();
+    virtual void SetVolume();
+    virtual void GetVolume();
+    virtual void SetChannelVolumes();
+    virtual void GetChannelVolumes();
+    virtual void SetOutputMatrix();
+    virtual void GetOutputMatrix();
+    virtual void* DestroyVoice(int);
 };
 
 struct IXAudio2
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void* vf7(void*);
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void* Release();
+    virtual void GetDeviceCount();
+    virtual void GetDeviceDetails();
+    virtual void Initialize();
+    virtual void RegisterForCallbacks();
+    virtual void* UnregisterForCallbacks(void*);
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -1773,16 +1773,16 @@ void* BSXAudio2Graph_scalar_deleting_dtor(BSXAudio2Graph* apArg1, int apArg2)
     apArg1->m0 = BSXAudio2Graph_vftable;
     if (apArg1->m10 != 0)
     {
-        apArg1->m10->vf18(apArg2);
+        apArg1->m10->DestroyVoice(apArg2);
         apArg1->m10 = 0;
     }
     if (apArg1->m8 != 0)
     {
         if (apArg1->m130 != 0)
         {
-            apArg1->m8->vf7(apArg1);
+            apArg1->m8->UnregisterForCallbacks(apArg1);
         }
-        apArg1->m8->vf2();
+        apArg1->m8->Release();
         apArg1->m8 = 0;
     }
     if ((apArg2 & 1) != 0)
@@ -2164,11 +2164,11 @@ struct DeviceInfo
 
 struct IXAudio2
 {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18(uint32_t* count) = 0;
-    virtual void unk20(uint32_t index, DeviceInfo* info) = 0;
+    virtual void QueryInterface() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
+    virtual void GetDeviceCount(uint32_t* count) = 0;
+    virtual void GetDeviceDetails(uint32_t index, DeviceInfo* info) = 0;
 };
 
 struct BSXAudio2Graph
@@ -2185,7 +2185,7 @@ void BSXAudio2Graph_GetDeviceInfo(BSXAudio2Graph* context, void* output)
     char buffer[0x400];
     int selected = -1;
     uint32_t count = 0;
-    context->devices->unk18(&count);
+    context->devices->GetDeviceCount(&count);
 
     for (uint32_t index = 0; index < count; ++index)
     {
@@ -2193,7 +2193,7 @@ void BSXAudio2Graph_GetDeviceInfo(BSXAudio2Graph* context, void* output)
         memset(info.unk02, 0, sizeof(info.unk02));
         memset(&info.data, 0, sizeof(info.data));
 
-        context->devices->unk20(index, &info);
+        context->devices->GetDeviceDetails(index, &info);
 
         if (selected == -1 && (info.data.flagBits & 8))
             selected = (int)index;
@@ -3063,23 +3063,23 @@ struct Object_141af4ad0
 
 struct IXAudio2SourceVoice
 {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual void unk78() = 0;
-    virtual void unk80(void* object, uint32_t type, uint32_t count, const Object_141af4ad0& value, uint32_t flags) = 0;
+    virtual void GetVoiceDetails() = 0;
+    virtual void SetOutputVoices() = 0;
+    virtual void SetEffectChain() = 0;
+    virtual void EnableEffect() = 0;
+    virtual void DisableEffect() = 0;
+    virtual void GetEffectState() = 0;
+    virtual void SetEffectParameters() = 0;
+    virtual void GetEffectParameters() = 0;
+    virtual void SetFilterParameters() = 0;
+    virtual void GetFilterParameters() = 0;
+    virtual void SetOutputFilterParameters() = 0;
+    virtual void GetOutputFilterParameters() = 0;
+    virtual void SetVolume() = 0;
+    virtual void GetVolume() = 0;
+    virtual void SetChannelVolumes() = 0;
+    virtual void GetChannelVolumes() = 0;
+    virtual void SetOutputMatrix(void* object, uint32_t type, uint32_t count, const Object_141af4ad0& value, uint32_t flags) = 0;
 };
 
 void BSXAudio2Graph_SetReverbSendOnVoice(BSXAudio2Graph* table, IXAudio2SourceVoice* receiver,
@@ -3095,7 +3095,7 @@ void BSXAudio2Graph_SetReverbSendOnVoice(BSXAudio2Graph* table, IXAudio2SourceVo
         vec.y = value;
         vec.z = value;
         vec.w = value;
-        receiver->unk80(object, type, 2, vec, 0);
+        receiver->SetOutputMatrix(object, type, 2, vec, 0);
     }
 }
 }   // namespace ns_BSXAudio2Graph_SetReverbSendOnVoice

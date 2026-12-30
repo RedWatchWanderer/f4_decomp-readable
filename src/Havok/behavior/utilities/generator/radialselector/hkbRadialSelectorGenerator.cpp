@@ -26,14 +26,14 @@ struct hkbRadialSelectorGenerator
     uint8_t pad8[0x48];
     unsigned char m50; // +0x50
     uint8_t pad51[0x27];
-    void* m78; // +0x78
+    void* m_syncInfo; // +0x78
     uint8_t pad80[0x8];
-    void* m88; // +0x88
-    int m90; // +0x90
-    unsigned int m94; // +0x94
+    void* m_generatorPairs_m_data; // +0x88
+    int m_generatorPairs_m_size; // +0x90
+    unsigned int m_generatorPairs_m_capacityAndFlags; // +0x94
     void* m98; // +0x98
     __int64 ma0; // +0xa0
-    int ma8; // +0xa8
+    int m_currentFraction; // +0xa8
     unsigned char m_hasSetLocalTime; // +0xac
 };
 
@@ -47,14 +47,14 @@ void* hkbRadialSelectorGenerator_ctor(hkbRadialSelectorGenerator* apArg1)
     hkbNode_ctor_hkbNodeType(apArg1, 0xe);
     apArg1->m0 = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&apArg1->m50);
-    (&apArg1->m78)[0] = 0;
+    (&apArg1->m_syncInfo)[0] = 0;
     apArg1->m0 = hkbRadialSelectorGenerator_vftable;
-    (&apArg1->m88)[0] = 0;
-    apArg1->m90 = 0;
-    apArg1->m94 = 0x80000000;
+    (&apArg1->m_generatorPairs_m_data)[0] = 0;
+    apArg1->m_generatorPairs_m_size = 0;
+    apArg1->m_generatorPairs_m_capacityAndFlags = 0x80000000;
     apArg1->m98 = 0;
     apArg1->ma0 = -1;
-    apArg1->ma8 = 0;
+    apArg1->m_currentFraction = 0;
     (&apArg1->m_hasSetLocalTime)[0] = 0;
     return apArg1;
 }
@@ -67,14 +67,14 @@ struct hkbRadialSelectorGenerator;
 struct hkbRadialSelectorGenerator
 {
     uint8_t pad0[0xac];
-    unsigned char mac; // +0xac
+    unsigned char m_hasSetLocalTime_m_bool; // +0xac
 };
 
 void hkbRadialSelectorGenerator_chooseBestPair(hkbRadialSelectorGenerator*);
 
 void hkbRadialSelectorGenerator_activate(hkbRadialSelectorGenerator* apArg1)
 {
-    apArg1->mac = 0;
+    apArg1->m_hasSetLocalTime_m_bool = 0;
     hkbRadialSelectorGenerator_chooseBestPair(apArg1);
 }
 }   // namespace ns_hkbRadialSelectorGenerator_activate
@@ -884,10 +884,10 @@ namespace ns_hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_clearAndDeallo
 class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 struct Buffer {
@@ -903,7 +903,7 @@ void hkArrayBase_hkbRadialSelectorGenerator_GeneratorPair_clearAndDeallocate(Buf
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 40;
-        allocator->unk20(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     int32_t* countSlot = &buffer->count;
     void** dataSlot = &buffer->data;

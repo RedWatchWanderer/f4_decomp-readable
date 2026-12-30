@@ -36,15 +36,15 @@ struct hkaAnimation
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(float, void*, void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void sampleTracks(float, void*, void*);
 };
 
 
 void hkaAnimationControl_sampleTracks(hkaAnimationControl* apArg1, void* apArg2, void* apArg3)
 {
-    apArg1->m_binding->m_animation->vf4(apArg1->m_localTime, apArg2, apArg3);
+    apArg1->m_binding->m_animation->sampleTracks(apArg1->m_localTime, apArg2, apArg3);
 }
 }   // namespace ns_hkaAnimationControl_sampleTracks
 
@@ -57,10 +57,10 @@ struct hkQsTransformf;
 struct hkaAnimation {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028(float reference, unsigned int trackCount, hkQsTransformf* transforms, unsigned int count, float* weights);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void sampleTracks();
+    virtual void samplePartialTracks(float reference, unsigned int trackCount, hkQsTransformf* transforms, unsigned int count, float* weights);
 };
 
 struct hkaAnimationBinding {
@@ -78,7 +78,7 @@ struct hkaDefaultAnimationControl {
 void hkaAnimationControl_samplePartialTracks(const hkaDefaultAnimationControl* object, unsigned int trackCount, hkQsTransformf* transforms, unsigned int count, float* weights)
 {
     hkaAnimation* dispatcher = object->m_binding_m_pntr->m_animation;
-    dispatcher->unknown028(object->m_localTime, trackCount, transforms, count, weights);
+    dispatcher->samplePartialTracks(object->m_localTime, trackCount, transforms, count, weights);
 }
 }   // namespace ns_hkaAnimationControl_samplePartialTracks
 
@@ -246,7 +246,7 @@ struct hkaAnimation;
 struct hkaAnimationControl
 {
     uint8_t pad0[0x38];
-    hkaAnimationBinding* m38; // +0x38
+    hkaAnimationBinding* m_binding_m_pntr; // +0x38
 };
 
 struct hkaAnimationBinding
@@ -264,7 +264,7 @@ struct hkaAnimation
 
 int hkaAnimationControl_getNumberOfTransformTracks(hkaAnimationControl* apArg1)
 {
-    return apArg1->m38->m_animation->m_numberOfTransformTracks;
+    return apArg1->m_binding_m_pntr->m_animation->m_numberOfTransformTracks;
 }
 }   // namespace ns_hkaAnimationControl_getNumberOfTransformTracks
 
@@ -355,19 +355,19 @@ struct hkaAnimationBinding;
 struct hkaAnimationControl
 {
     uint8_t pad0[0x38];
-    hkaAnimationBinding* m38; // +0x38
+    hkaAnimationBinding* m_binding_m_pntr; // +0x38
 };
 
 struct hkaAnimationBinding
 {
     uint8_t pad0[0x38];
-    int m38; // +0x38
+    int m_floatTrackToFloatSlotIndices_m_size; // +0x38
 };
 
 
 int hkaAnimationControl_getNumFloatTrackToFloatSlotIndices(hkaAnimationControl* apArg1)
 {
-    return apArg1->m38->m38;
+    return apArg1->m_binding_m_pntr->m_floatTrackToFloatSlotIndices_m_size;
 }
 }   // namespace ns_hkaAnimationControl_getNumFloatTrackToFloatSlotIndices
 

@@ -365,9 +365,9 @@ class NiBinaryStream
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Write(const void* data, uint64_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;      // 0x08
@@ -390,16 +390,16 @@ struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual uint64_t unknown028(uint64_t value, uint64_t count);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE(NiBinaryStream* object, uint64_t value, uint32_t count)
 {
-    object->m_uiAbsoluteCurrentPos += object->unknown028(value, (uint64_t)count << 2);
+    object->m_uiAbsoluteCurrentPos += object->DoRead(value, (uint64_t)count << 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE
 

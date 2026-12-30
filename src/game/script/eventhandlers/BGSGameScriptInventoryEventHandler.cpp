@@ -1093,11 +1093,11 @@ class BSStorage
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual int unknown028(int count, int* value);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
+    virtual int Write(int count, int* value);
 
     uint8_t unknown008Bytes[0x8];
     StreamBuffer* upStreamBuffer;
@@ -1110,7 +1110,7 @@ bool GameScript_Internal_InventoryFilter_SaveEmpty(BSStorage* object)
 {
     int value = 0;
     if (object->UseStreamBuffer == 0 || object->upStreamBuffer == 0)
-        return object->unknown028(4, &value) == 0;
+        return object->Write(4, &value) == 0;
 
     int result = BSStorage_PrepareStreamBuffer(object, 4);
     if (result == 0)

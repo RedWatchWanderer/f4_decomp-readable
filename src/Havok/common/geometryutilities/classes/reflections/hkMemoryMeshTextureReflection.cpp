@@ -90,14 +90,14 @@ struct hkMemoryMeshTexture {
     uint64_t unk08;
     hkStringPtr m_filename;
     void* data;
-    uint32_t unk20;
+    uint32_t m_data_m_size;
     int32_t m_data_m_capacityAndFlags;
 };
 
 void hkMemoryMeshTexture_dtor(hkMemoryMeshTexture* object)
 {
     int32_t count = object->m_data_m_capacityAndFlags;
-    object->unk20 = 0;
+    object->m_data_m_size = 0;
     if (count >= 0)
     {
         uint32_t size = static_cast<uint32_t>(count) & 0x3fffffffu;

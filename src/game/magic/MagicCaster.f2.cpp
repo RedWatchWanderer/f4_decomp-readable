@@ -729,15 +729,15 @@ struct NiNode {
 
 struct ActiveEffect {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus();
+    virtual void IsCausingHealthDamage();
+    virtual void IsCausingRadDamage();
     virtual void SetTarget(void* target);
     uint8_t unknown_08[0x38];
     NiNode* spSourceNode;

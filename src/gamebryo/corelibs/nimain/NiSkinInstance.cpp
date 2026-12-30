@@ -2044,7 +2044,7 @@ namespace ns_NiPointer_NiSkinData_Release {
 class NiSkinData {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -2058,7 +2058,7 @@ struct Object {
 void Object::NiPointer_NiSkinData_Release(NiSkinData* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+        a_object->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiSkinData_Release
@@ -2071,7 +2071,7 @@ namespace ns_NiPointer_NiSkinPartition_Release {
 class NiSkinPartition {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -2085,7 +2085,7 @@ struct Object {
 void Object::NiPointer_NiSkinPartition_Release(NiSkinPartition* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+        a_object->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiSkinPartition_Release

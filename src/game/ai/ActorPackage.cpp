@@ -87,9 +87,9 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 
 struct ActorPackageData {
     virtual ~ActorPackageData();
-    virtual void Slot1();
+    virtual void GetPackageType();
     virtual void* Acquire();
-    virtual void Slot3();
+    virtual void SetProcedureExecState();
     virtual void Finish();
 };
 
@@ -258,7 +258,7 @@ namespace ns_ActorPackage_GetProcedureExecState {
 // Hands out a value.  src: reasoned name
 struct ActorPackageData {
     virtual void Unknown00();
-    virtual void Unknown01();
+    virtual void GetPackageType();
     virtual void* Get() = 0;  // vtable +0x10
 };
 
@@ -283,8 +283,8 @@ struct Arg;
 // Takes the forwarded argument.  src: reasoned name
 struct ActorPackageData {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
+    virtual void GetPackageType();
+    virtual void GetProcedureExecState();
     virtual void Handle(Arg* arg) = 0;  // vtable +0x18
 };
 
@@ -310,9 +310,9 @@ struct Arg;
 // Takes the forwarded argument.  src: reasoned name
 struct ActorPackageData {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void GetPackageType();
+    virtual void GetProcedureExecState();
+    virtual void SetProcedureExecState();
     virtual void Handle(Arg* arg) = 0;  // vtable +0x20
 };
 
@@ -338,7 +338,7 @@ struct BGSLoadFormBuffer {bool BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSL
 struct TESPackage;struct LoadContext{void* a;void* b;};
 void ActorPackageLoadFormBuffer_ctor_TESPackage(LoadContext*,BGSLoadFormBuffer*,TESPackage*);
 struct Payload{virtual void Delete(unsigned);virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void Load(LoadContext*);};
-struct TESPackage{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void Load(BGSLoadFormBuffer*);unsigned p8,pc,flags,id;unsigned short s18;unsigned char type;char fields1b[0xa9];long refs;void TESPackage_SetPackType(int);Payload* ActorPackageData_CreateActorPackageData();};
+struct TESPackage{virtual void v0();virtual void GetFormComponentType();virtual void InitializeDataComponent();virtual void ClearDataComponent();virtual void InitComponent();virtual void v5();virtual void v6();virtual void InitializeData();virtual void ClearData();virtual void v9();virtual void LoadPartial();virtual void LoadEdit();virtual void CreateDuplicateForm();virtual void AddChange();virtual void RemoveChange();virtual void FindInFileFast();virtual void CheckSaveGame();virtual void SaveGame();virtual void Load(BGSLoadFormBuffer*);unsigned p8,pc,flags,id;unsigned short s18;unsigned char type;char fields1b[0xa9];long refs;void TESPackage_SetPackType(int);Payload* ActorPackageData_CreateActorPackageData();};
 struct Manager{bool TESDataHandler_IsFormIDCreated(unsigned);};extern Manager* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 struct Registry{void BGSSaveLoadGame_AddChangedFormID(unsigned,unsigned);};extern Registry* pSaveLoadGame;
 TESPackage* TESPackage_CreatePackage(int);TESPackage* TESForm_GetFormByNumericID(unsigned);Payload* ActorPackageData_CreateActorPackageDataFromType(int);

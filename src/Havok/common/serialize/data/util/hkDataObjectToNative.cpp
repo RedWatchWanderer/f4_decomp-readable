@@ -185,8 +185,8 @@ signed char* hkMemoryAllocator_bufAlloc_signed_char(hkMemoryAllocator* object, i
 namespace ns_hkMemoryAllocator_bufAlloc_char_hkDataObjectToNative {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* allocate(uint32_t* size);
 };
 
@@ -203,8 +203,8 @@ void* hkMemoryAllocator_bufAlloc_char_hkDataObjectToNative(hkMemoryAllocator* al
 namespace ns_hkMemoryAllocator_bufAlloc_void {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* allocate(uint32_t* size);
 };
 
@@ -346,8 +346,8 @@ hkMatrix3f* hkMemoryAllocator_bufAlloc_hkRotationf(hkMemoryAllocator* object, in
 namespace ns_hkMemoryAllocator_bufAlloc_hkStringPtr {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* allocate(uint32_t* size);
 };
 
@@ -384,8 +384,8 @@ hkaSkeletonMapperData::SimpleMapping* hkMemoryAllocator_bufAlloc_hkTransformf(hk
 namespace ns_hkMemoryAllocator_bufAlloc_int64 {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* allocate(uint32_t* size);
 };
 
@@ -1575,21 +1575,21 @@ struct hkDataObject_Value
 struct hkDataObjectImpl
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
+    virtual void getHandle();
+    virtual void getClass();
+    virtual void accessByName();
+    virtual void hasMember();
+    virtual void getMemberIterator();
+    virtual void isValid();
+    virtual void getNextMember();
+    virtual void getMemberName();
+    virtual void getMemberValue();
+    virtual void asArray();
+    virtual void asString();
+    virtual void asInt();
+    virtual void asObject();
+    virtual void asVec();
+    virtual void asReal();
     virtual void vf16();
     virtual void vf17();
     virtual void vf18();
@@ -1599,8 +1599,8 @@ struct hkDataObjectImpl
     virtual void vf22();
     virtual void vf23();
     virtual void vf24();
-    virtual void vf25();
-    virtual int vf26(void*);
+    virtual void getMemberInfo();
+    virtual int isSet(void*);
 };
 
 
@@ -1608,7 +1608,7 @@ int hkDataObject_Value::isSet()
 {
     if (m_impl != 0)
     {
-        if (m_impl->vf26(m_handle) != 0)
+        if (m_impl->isSet(m_handle) != 0)
         {
             return 1;
         }

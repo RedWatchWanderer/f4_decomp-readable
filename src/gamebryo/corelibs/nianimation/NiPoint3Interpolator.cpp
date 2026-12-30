@@ -122,35 +122,35 @@ class NiPosData
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29(unsigned __int64);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables(unsigned __int64);
 };
 
 unsigned char NiKeyBasedInterpolator_RegisterStreamables();
@@ -165,7 +165,7 @@ unsigned char NiPoint3Interpolator_RegisterStreamables(NiPoint3Interpolator* apT
 	NiPosData* p282 = apThis->m_spPoint3Data;
 	if (p282)
 	{
-	p282->V29(auiArg1);
+	p282->RegisterStreamables(auiArg1);
 	}
 	return 1;
 }
@@ -182,10 +182,10 @@ public:
     virtual void Slot4();
     virtual void Slot5();
     virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
+    virtual void RegisterFixedString();
+    virtual void RegisterSaveObject();
+    virtual void ChangeObject();
+    virtual void GetLinkIDFromObject();
     virtual void WriteInterpolatorData(const void* data);
 };
 

@@ -118,17 +118,17 @@ class IProcedure
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState();
+    virtual void InitActorLocation();
+    virtual void InitActorAnimPose();
     virtual void Visit(BGSProcessContext* item);   // slot 12
 };
 
@@ -195,15 +195,15 @@ struct BGSVisitProceduresInitActorLocation;
 
 struct IProcedure {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState();
     virtual void Process(Ctx** ctx, BGSVisitProceduresInitActorLocation* visitor);
 };
 
@@ -385,27 +385,27 @@ struct BGSVisitProceduresCheckGuardWarnTarget
 struct IProcedure
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual uint8_t unknown078(void* context, void* value);
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState();
+    virtual void InitActorLocation();
+    virtual void InitActorAnimPose();
+    virtual void Process();
+    virtual void GetFollowTarget();
+    virtual void GetEscortTargets();
+    virtual uint8_t CheckGuardWarnTargets(void* context, void* value);
 };
 
 void BGSVisitProceduresCheckGuardWarnTarget_Visit(BGSVisitProceduresCheckGuardWarnTarget* object, IProcedure* index, void* context)
 {
     if (object->bResult == 0)
-        object->bResult = index->unknown078(context, object->rFormList);
+        object->bResult = index->CheckGuardWarnTargets(context, object->rFormList);
 }
 }   // namespace ns_BGSVisitProceduresCheckGuardWarnTarget_Visit
 

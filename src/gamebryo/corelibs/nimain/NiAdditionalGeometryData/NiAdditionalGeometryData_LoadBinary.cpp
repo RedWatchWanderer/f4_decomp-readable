@@ -12,9 +12,9 @@ class NiBinaryStream {
 public:
     virtual void slot0();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual size_t Read(void*, unsigned);
     size_t m_uiAbsoluteCurrentPos;
 };

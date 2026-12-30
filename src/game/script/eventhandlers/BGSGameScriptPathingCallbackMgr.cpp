@@ -151,10 +151,10 @@ struct LatentPathingCallback
 struct BSStorage
 {
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual int v04(int mode, int* out);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual int Read(int mode, int* out);
 };
 
 // Assigns the global's counted object into self, then asks arg2 for a value.
@@ -173,7 +173,7 @@ bool GameScript_Internal_LatentPathingCallback_Load(LatentPathingCallback* self,
     }
 
     int out;
-    int r = akStorage->v04(4, &out);
+    int r = akStorage->Read(4, &out);
     if (r == 0)
         self->uiStackID = out;
     return r == 0;

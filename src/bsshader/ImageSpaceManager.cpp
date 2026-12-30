@@ -2066,14 +2066,14 @@ class ImageSpaceEffect
 {
 public:
     virtual bool unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual bool unknown040();
+    virtual void Render();
+    virtual void Dispatch();
+    virtual void Setup();
+    virtual void Shutdown();
+    virtual void BorrowTextures();
+    virtual void ReturnTextures();
+    virtual void UpdateComputeShaderParam();
+    virtual bool IsActive();
 };
 
 struct ImageSpaceManager
@@ -2093,7 +2093,7 @@ void ImageSpaceManager::PrepareEffectRange(int32_t first, int32_t last)
         do
         {
             ImageSpaceEffect* entry = pEffectList_m_pBase[(uint32_t)index];
-            if (entry != NULL && entry->unknown040())
+            if (entry != NULL && entry->IsActive())
             {
                 ++ImageSpaceManager_iActiveEffectsCount;
                 ImageSpaceManager_iLastEffect = index;

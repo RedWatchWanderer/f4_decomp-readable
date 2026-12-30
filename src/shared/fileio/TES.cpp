@@ -1268,7 +1268,7 @@ namespace ns_TES_DetachAllCells {
 // A reference-counted object with a vtable.  src: reasoned name
 struct GridCellArray {
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void DetachAll();
     uint8_t pad008[0x18];
     uint32_t CellAttachDetachQueueDisabled;   // +0x20
 };
@@ -1297,7 +1297,7 @@ void TES::DetachAllCells()
     {
         GridCellArray* object = pGridCellA;
         GridCellArray_EnableQueuedCellAttachDetach(object, false);
-        pGridCellA->Slot1();
+        pGridCellA->DetachAll();
         TESObjectLAND_ClearLandShaderBuffers();
         GridCellArray_EnableQueuedCellAttachDetach(object, true);
     }
@@ -4817,71 +4817,71 @@ struct CollisionFilter { uint8_t data[0x10]; uint32_t layer; };
 struct CollisionData { uint8_t data[0x18]; CollisionFilter* filter; };
 
 struct BSMultiBoundRoom : RefObject {
-    virtual void V002();
+    virtual void GetRTTI();
     virtual void V003();
     virtual void V004();
-    virtual void V005();
-    virtual void V006();
-    virtual void V007();
-    virtual void V008();
-    virtual void V009();
-    virtual void V00a();
-    virtual void V00b();
-    virtual void V00c();
-    virtual void V00d();
-    virtual void V00e();
-    virtual void V00f();
-    virtual void V010();
-    virtual void V011();
-    virtual void V012();
-    virtual void V013();
-    virtual void V014();
-    virtual void V015();
-    virtual void V016();
-    virtual void V017();
-    virtual void V018();
-    virtual void V019();
-    virtual void V01a();
-    virtual void V01b();
-    virtual void V01c();
-    virtual void V01d();
-    virtual void V01e();
-    virtual void V01f();
-    virtual void V020();
-    virtual void V021();
-    virtual void V022();
-    virtual void V023();
-    virtual void V024();
-    virtual void V025();
-    virtual void V026();
-    virtual void V027();
-    virtual void V028();
-    virtual void V029();
-    virtual void V02a();
-    virtual void V02b();
-    virtual void V02c();
-    virtual void V02d();
-    virtual void V02e();
-    virtual void V02f();
-    virtual void V030();
-    virtual void V031();
-    virtual void V032();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
     virtual void Reset();
-    virtual void V034();
-    virtual void V035();
-    virtual void V036();
-    virtual void V037();
-    virtual void V038();
-    virtual void V039();
-    virtual void V03a();
-    virtual void V03b();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
+    virtual void AttachChild();
+    virtual void InsertChildAt();
     virtual void V03c();
     virtual void V03d();
     virtual void V03e();
     virtual void V03f();
     virtual void V040();
     virtual void V041();
-    virtual void V042();
+    virtual void UpdateUpwardPass();
     virtual void* GetController();
     virtual bool Contains(Point3* point);
     uint8_t data10[0x130];
@@ -7912,7 +7912,7 @@ struct Cell;
 
 struct GridCellArray {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void DetachAll() = 0;
 };
 
 struct TES {
@@ -7956,7 +7956,7 @@ void TES_lambda_089a2d41_operator_call(Context* context)
         {
             GridCellArray* sub = object->pGridCellA;
             GridCellArray_EnableQueuedCellAttachDetach(sub, false);
-            object->pGridCellA->unk08();
+            object->pGridCellA->DetachAll();
             TESObjectLAND_ClearLandShaderBuffers();
             GridCellArray_EnableQueuedCellAttachDetach(sub, true);
         }

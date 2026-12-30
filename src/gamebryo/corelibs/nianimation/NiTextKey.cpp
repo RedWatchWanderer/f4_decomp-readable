@@ -118,10 +118,10 @@ class NiBinaryStream
 public:
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual uint64_t unknown028(Object* object, uint32_t count);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual uint64_t DoRead(Object* object, uint32_t count);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -142,14 +142,14 @@ public:
 
     uint8_t unknown000[0x8];
     BSFixedString string008;
-    uint8_t unknown010[0x388];
+    uint8_t Seek[0x388];
     NiBinaryStream* interface398;
 };
 
 void Object::NiTextKey_LoadBinary(NiStream* stream)
 {
     NiBinaryStream* reader = stream->interface398;
-    uint64_t result = reader->unknown028(this, 4);
+    uint64_t result = reader->DoRead(this, 4);
     reader->m_uiAbsoluteCurrentPos += result;
     stream->LoadFixedString(string008);
 }
@@ -167,11 +167,11 @@ struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(NiTextKey* result, int count);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual uint64_t DoWrite(NiTextKey* result, int count);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -187,7 +187,7 @@ void NiStream_SaveFixedString(NiStream* source, uint8_t* data);
 void NiTextKey_SaveBinary(NiTextKey* result, NiStream* source)
 {
     NiBinaryStream* accumulator = source->m_pkOstr;
-    uint64_t added = accumulator->unknown030(result, 4);
+    uint64_t added = accumulator->DoWrite(result, 4);
     accumulator->m_uiAbsoluteCurrentPos += added;
     NiStream_SaveFixedString(source, &result->unknown008);
 }
@@ -205,7 +205,7 @@ public:
     virtual void unknown020();
     virtual void unknown028();
     virtual void unknown030();
-    virtual void unknown038(uint8_t* value);
+    virtual void RegisterFixedString(uint8_t* value);
 };
 
 struct NiTextKey
@@ -217,6 +217,6 @@ struct NiTextKey
 
 void NiTextKey::RegisterStreamables(NiStream* object)
 {
-    object->unknown038(&unknown008);
+    object->RegisterFixedString(&unknown008);
 }
 }   // namespace ns_NiTextKey_RegisterStreamables

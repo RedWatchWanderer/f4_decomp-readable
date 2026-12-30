@@ -389,7 +389,7 @@ struct BSTempEffectWeaponBlood
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -408,7 +408,7 @@ void BSTempEffectWeaponBlood_dtor(BSTempEffectWeaponBlood* apArg1)
         apArg1->spWeapon = 0;
         if (_InterlockedDecrement((long*)&value2->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (apArg1->spWeapon != 0)
@@ -417,7 +417,7 @@ void BSTempEffectWeaponBlood_dtor(BSTempEffectWeaponBlood* apArg1)
         long count1 = _InterlockedDecrement((long*)&apArg1->spWeapon->m_uiRefCount);
         if (count1 == 0)
         {
-            value4->vf1();
+            value4->DeleteThis();
         }
     }
     BSTempEffect_dtor(apArg1);

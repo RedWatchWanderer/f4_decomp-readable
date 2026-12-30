@@ -120,10 +120,10 @@ namespace ns_hkStackTracer_CallTree_quit {
 class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 struct CallTree {
@@ -144,7 +144,7 @@ void hkStackTracer_CallTree_quit(CallTree* buffer)
         if (count >= 0)
         {
             uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 24;
-            allocator->unk20(buffer->data, bytes);
+            allocator->bufFree(buffer->data, bytes);
         }
         buffer->data = 0;
         buffer->count = static_cast<int32_t>(0x80000000u);

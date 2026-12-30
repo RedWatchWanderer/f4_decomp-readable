@@ -598,13 +598,13 @@ struct TBO_InstanceData
     virtual void GetEnchantmentArray();
     virtual void DeleteEnchantmentArray();
     virtual void CreateEnchantmentArray();
-    virtual void vf010();
-    virtual void vf011();
-    virtual void vf012();
-    virtual void vf013();
-    virtual void vf014();
-    virtual void vf015();
-    virtual void vf016();
+    virtual void GetMaterialSwapArray();
+    virtual void DeleteMaterialSwapArray();
+    virtual void CreateMaterialSwapArray();
+    virtual void GetWeight();
+    virtual void GetValue();
+    virtual void GetHealth();
+    virtual void GetColorRemappingIndex();
     virtual void AttachObjectData(BSFadeNode *apNode, TESObjectREFR *apRef);
 
     unsigned int m_uiRefCount;

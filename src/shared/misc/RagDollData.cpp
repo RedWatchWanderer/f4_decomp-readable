@@ -1020,10 +1020,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(Result* a_
 class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Result** a_result);  // 20
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
 
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunctor(void* a_arg);
 };
@@ -1031,7 +1031,7 @@ public:
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_InitRagdollFunctor(void* a_arg)
 {
     Result* result = 0;
-    if (Unk04(&result)) {
+    if (GetAnimationGraphManagerImpl(&result)) {
         BSAnimationGraphManager_ForEachAnimationGraph_InitRagdollFunctor(result, a_arg);
     }
     Result* held = result;
@@ -1059,10 +1059,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(Result*
 class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Result** a_result);  // 20
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
 
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFunctor(void* a_arg);
 };
@@ -1070,7 +1070,7 @@ public:
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_SyncFromTargetFunctor(void* a_arg)
 {
     Result* result = 0;
-    if (Unk04(&result)) {
+    if (GetAnimationGraphManagerImpl(&result)) {
         BSAnimationGraphManager_ForEachAnimationGraph_SyncFromTargetFunctor(result, a_arg);
     }
     Result* held = result;

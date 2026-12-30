@@ -140,14 +140,14 @@ public:
 class CombatState
 {
 public:
-	uint8_t unknown000[0x22];
+	uint8_t pSearch[0x22];
 	bool bTargetKnown;
 };
 
 class CombatInventory
 {
 public:
-	uint8_t unknown000[0x1b4];
+	uint8_t pSearch[0x1b4];
 	float fOptimalMinRange;
 };
 
@@ -166,7 +166,7 @@ public:
 		return CombatHandlePtrProxy<Actor>(pCachedTarget, pCachedTarget ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
 	}
 
-	uint8_t unknown000[0x48];
+	uint8_t pSearch[0x48];
 	CombatState* pCombatState;
 	CombatInventory* pCombatInventory;
 	uint8_t unknown058[0x68 - 0x58];
@@ -180,7 +180,7 @@ public:
 class CombatBehaviorController
 {
 public:
-	uint8_t unknown000[0x68];
+	uint8_t pSearch[0x68];
 	CombatController* pCombatController;
 };
 
@@ -190,7 +190,7 @@ public:
 	void SetFailed(bool abFailed);
 	void Ascend();
 
-	uint8_t unknown000[0x158];
+	uint8_t pSearch[0x158];
 	CombatBehaviorController* pController;
 };
 
@@ -243,7 +243,7 @@ class CombatPathDestinationActor
 public:
 	CombatPathDestinationActor(Actor* apActor, float afHeight);
 
-	uint8_t unknown000[0x38];
+	uint8_t pSearch[0x38];
 	float fHeight;
 	uint32_t unknown03c;
 };
@@ -509,7 +509,7 @@ protected:
 	friend class BSTHashMap;
 
 public:
-	uint32_t unknown000;
+	uint32_t pSearch;
 	uint32_t unknown004;
 	uint32_t unknown008;
 	uint32_t unknown00c;
@@ -522,7 +522,7 @@ template <class MapKey, class MapValue, class MapTable>
 class BSTHashMap
 {
 public:
-	uint64_t unknown000;
+	uint64_t pSearch;
 	BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTTuple<unsigned char, bool>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTTuple<unsigned char, bool>, BSTScatterTableDefaultKVStorage> >, 8> > ScatterTable;
 };
 
@@ -536,11 +536,11 @@ class CombatPathingGoalPolicyFindTargetLocation
 {
 public:
 	CombatPathingGoalPolicyFindTargetLocation(CombatTargetLocationSearch* apSearch)
-		: unknown000(0), spTargetLocationSearch(apSearch)
+		: pSearch(0), spTargetLocationSearch(apSearch)
 	{
 	}
 
-	uint64_t unknown000;
+	uint64_t pSearch;
 	BSFastNavmeshTriLocation unknown008;
 	NiPoint3 TargetLocation;
 	NiPointer<CombatTargetLocationSearch> spTargetLocationSearch;

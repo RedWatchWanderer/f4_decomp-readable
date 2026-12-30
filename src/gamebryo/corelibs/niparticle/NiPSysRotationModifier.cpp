@@ -180,11 +180,11 @@ class NiBinaryStream {
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual uint64_t unk30(const void* buffer, uint32_t size);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual uint64_t DoWrite(const void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -226,7 +226,7 @@ public:
 static inline void WriteBytes(NiStream* stream, const void* buffer, uint32_t size)
 {
     NiBinaryStream* writer = stream->m_pkOstr;
-    writer->m_uiAbsoluteCurrentPos += writer->unk30(buffer, size);
+    writer->m_uiAbsoluteCurrentPos += writer->DoWrite(buffer, size);
 }
 
 static inline void WriteByte(NiStream* stream, uint8_t value)

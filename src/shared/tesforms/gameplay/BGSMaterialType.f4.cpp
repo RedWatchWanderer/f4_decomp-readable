@@ -138,7 +138,7 @@ extern const NiPoint3 NiColor_WHITE;
 class TESModel {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void GetFormComponentType();
     virtual void Reset();
 };
 

@@ -438,18 +438,18 @@ bool TESDataHandler_IsFormIDCreated(FormRegistry* registry, uint32_t formId);
 struct TESPackage
 {
     virtual void Unknown0();
-    virtual void Unknown1();
-    virtual void Unknown2();
-    virtual void Unknown3();
-    virtual void Unknown4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unknown5();
     virtual void Unknown6();
-    virtual void Unknown7();
-    virtual void Unknown8();
-    virtual void Unknown9();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual void MarkChanged(uint32_t changeMask);
     virtual void ClearChanged(uint32_t changeMask);
 
@@ -1320,7 +1320,7 @@ void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool a
 struct PackageLocation
 {
     virtual void unk00(int flags);
-    virtual void unk08();
+    virtual void AllocateLocation();
 };
 
 struct TESPackage
@@ -1689,10 +1689,10 @@ void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool a
 struct BGSIdleCollection
 {
     virtual void unk00(int flags);
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk28();
     virtual void unk30(void* value);
 };

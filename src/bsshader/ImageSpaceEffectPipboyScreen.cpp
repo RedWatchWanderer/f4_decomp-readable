@@ -72,7 +72,7 @@ struct Object4
 struct NiTexture
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -141,7 +141,7 @@ void ImageSpaceEffectPipboyScreen_dtor(ImageSpaceEffectPipboyScreen* apArg1)
         long count0 = _InterlockedDecrement((long*)&apArg1->spVScanTexture->m_uiRefCount);
         if (count0 == 0)
         {
-            value13->vf1();
+            value13->DeleteThis();
         }
     }
     if (apArg1->spScanlineTexture != 0)

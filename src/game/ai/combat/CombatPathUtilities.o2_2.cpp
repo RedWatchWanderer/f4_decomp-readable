@@ -7225,14 +7225,14 @@ struct CombatFollowTargetPathController
 struct CombatAimController
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
 struct CombatPathController
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -7251,7 +7251,7 @@ void* CombatFollowTargetPathController_scalar_deleting_dtor(CombatFollowTargetPa
         long count0 = _InterlockedDecrement((long*)&apArg1->spAimController->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     if (apArg1->spNextController != 0)
@@ -7259,7 +7259,7 @@ void* CombatFollowTargetPathController_scalar_deleting_dtor(CombatFollowTargetPa
         CombatPathController* value3 = apArg1->spNextController;
         if (_InterlockedDecrement((long*)&apArg1->spNextController->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     CombatObjectBase_dtor(apArg1);

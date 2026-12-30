@@ -50,15 +50,15 @@ struct Traits {
 
 struct MemoryHeap {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl();
+    virtual void DeallocateAlignImpl();
+    virtual void TryAllocateImpl();
+    virtual void GetName();
     virtual void Slot8();
-    virtual void Slot9();
+    virtual void Deallocate();
     virtual Traits* Allocate(uint32_t size, uint32_t alignment);
 };
 

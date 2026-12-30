@@ -46,9 +46,9 @@ extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();
 
 class BSSocket {
 public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void Send();
+    virtual void Receive();
+    virtual void DoDisconnect();
     unsigned long long socket;  // 08
 public:
     void Disconnect();
@@ -59,7 +59,7 @@ void BSSocket::Disconnect()
 {
     shutdown(socket, 2);
     WSAGetLastError();
-    Slot02();
+    DoDisconnect();
 }
 }   // namespace ns_BSSocket_Disconnect
 
@@ -69,10 +69,10 @@ extern "C" __declspec(dllimport) int __stdcall closesocket(unsigned long long so
 
 class BSSocket {
 public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
+    virtual void Send();
+    virtual void Receive();
+    virtual void DoDisconnect();
+    virtual void DoClose();
     unsigned long long socket;  // 08
 public:
     void Close();
@@ -83,7 +83,7 @@ void BSSocket::Close()
 {
     closesocket(socket);
     socket = (unsigned long long)-1;
-    Slot03();
+    DoClose();
 }
 }   // namespace ns_BSSocket_Close
 

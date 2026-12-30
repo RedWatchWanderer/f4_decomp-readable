@@ -252,17 +252,17 @@ struct ImageSpaceManager
 struct BSTriShape
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void* vf11();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void* IsDynamicTriShape();
 };
 
 struct Object3
@@ -290,7 +290,7 @@ struct TLSGuard {
 void ImageSpaceManager::UpdateDynamicGeometry()
 {
     TLSGuard guard(0x1f);
-    void* result = spDynamicScreenTriShape->vf11();
+    void* result = spDynamicScreenTriShape->IsDynamicTriShape();
     Object3* result2 = BSDynamicTriShape_LockDynamicData(result);
     result2->m0 = 0;
     result2->m4 = 0;

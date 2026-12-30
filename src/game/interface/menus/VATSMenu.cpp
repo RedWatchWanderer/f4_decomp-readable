@@ -365,7 +365,7 @@ struct GlobalState
 struct Movie
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void ProcessEvent() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
@@ -2678,8 +2678,8 @@ struct Object3;
 struct InputEvent
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual Object2* vf2();
+    virtual void HasIDCode();
+    virtual Object2* QUserEvent();
     uint8_t pad8[0x8];
     int eEventType; // +0x10
 };
@@ -2712,7 +2712,7 @@ bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, InputEvent* apA
         BSFixedString_ctor_char(&UserEvents_QLook_LookStr, "Look");
         atexit_atonexit(atexit_UserEvents_QLook_LookStr);
     }
-    Object2* result3 = (Object2*)apArg2->vf2();
+    Object2* result3 = (Object2*)apArg2->QUserEvent();
     if ((void*)result3->m0 != (void*)UserEvents_QLook_LookStr)
     {
         if ((UserEvents_QChangePart_local_static_guard & 1) == 0)
@@ -2721,11 +2721,11 @@ bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, InputEvent* apA
             BSFixedString_ctor_char(&UserEvents_QChangePart_ChangePartStr, "ChangePart");
             atexit_atonexit(atexit_UserEvents_QChangePart_ChangePartStr);
         }
-        Object2* result6 = (Object2*)apArg2->vf2();
+        Object2* result6 = (Object2*)apArg2->QUserEvent();
         if ((void*)result6->m0 != (void*)UserEvents_QChangePart_ChangePartStr)
         {
             Object3* result7 = (Object3*)UserEvents_QCursor(UserEvents_QChangePart_ChangePartStr);
-            Object2* result8 = (Object2*)apArg2->vf2();
+            Object2* result8 = (Object2*)apArg2->QUserEvent();
             if ((void*)result8->m0 != (void*)result7->m0 && apArg2->eEventType != 0)
             {
                 return false;
@@ -9210,7 +9210,7 @@ struct ActionInfo
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -9235,7 +9235,7 @@ void VATSMenuPrivate_ActionInfo_dtor(ActionInfo* apArg1)
         long count0 = _InterlockedDecrement((long*)&apArg1->m10->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     int value4 = -1;
@@ -9908,7 +9908,7 @@ struct ActionInfo
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -9939,7 +9939,7 @@ void* VATSMenuPrivate_ActionInfo_scalar_deleting_dtor(ActionInfo* apArg1, int ap
         long count0 = _InterlockedDecrement((long*)&apArg1->m10->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     int value4 = -1;

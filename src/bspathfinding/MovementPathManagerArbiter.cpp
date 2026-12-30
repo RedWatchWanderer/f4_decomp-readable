@@ -614,8 +614,8 @@ struct Listener {
 
 struct MovementAgent {
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
     virtual Listener* Create(void* arg);
 };
 
@@ -1258,8 +1258,8 @@ struct BSPathingStreamRead
     virtual void vf12();
     virtual void vf11();
 
-    virtual void vf13(void*);
-    virtual void vf14(void*);
+    virtual void DoReadPathingRequest(void*);
+    virtual void DoReadPathingSolution(void*);
 };
 
 struct BSActorPathingMessageQueue
@@ -1315,8 +1315,8 @@ void MovementPathManagerArbiter_LoadGame(MovementPathManagerArbiter* apArg1, BSP
     int state;
     apArg2->vf4(&state);
     (&apArg1->eState)[0] = state;
-    apArg2->vf13(&apArg1->spRequest);
-    apArg2->vf14(&apArg1->spPath);
+    apArg2->DoReadPathingRequest(&apArg1->spRequest);
+    apArg2->DoReadPathingSolution(&apArg1->spPath);
 
     if (apArg1->spPath != 0)
     {
@@ -1878,7 +1878,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void RegisterInterface();
     virtual void v02();
     virtual Movie* Find(const void* key);    // 0x18
 };
@@ -1894,13 +1894,13 @@ struct BSPathingRequest
 class IMovementState
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24();
+    virtual void v00(); virtual void DoGetNumericID(); virtual void DoGetPathingLocation(); virtual void DoGetLocation();
+    virtual void DoGetEulerAngles(); virtual void DoGetMovementSpeed(); virtual void DoGetAnimationSpeed(); virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed(); virtual void DoGetMovementRotation(); virtual void DoGetCurrentMaxSpeeds(); virtual void DoGetMovementRadius();
+    virtual void DoGetMovementWidth(); virtual void DoGetMovementLength(); virtual void DoGetMovementHeight(); virtual void DoGetMovementPitch();
+    virtual void DoGetLookingHeight(); virtual void DoGetPathingRadius(); virtual void DoMakeDefaultMovementParameters(); virtual void DoGetDefaultMovementParameters();
+    virtual void DoGetFlightAngleGain(); virtual void DoGetCharacterState(); virtual void DoGetUseVelocityObstacles(); virtual void DoGetCollisionFilter();
+    virtual void DoCanRotate();
     virtual bool Load(BSPathingRequest** target);  // 0xc8
 };
 
@@ -2020,7 +2020,7 @@ class IMovementControllerRegisterInterface
 
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void RegisterInterface();
 	virtual void V2();
 	virtual Result0* V3(void*);
 };

@@ -2887,10 +2887,10 @@ class CombatAimController
 {
 public:
 	virtual void vf00();
-	virtual void vf01();
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
+	virtual void DeleteThis();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void vf05();
 	virtual void vf06();
 	virtual bool vf07(const ActorStance& arStance, const NiPoint3& arLocation);   // +0x38
@@ -4540,8 +4540,8 @@ struct DestNone {
 struct CombatPathingGoalPolicyFindFlankCover {
     uint64_t u00;
     SmartPtr2 sp08;
-    float f10;
-    CombatPathingGoalPolicyFindFlankCover(const CombatPathingGoalPolicyFindFlankCover& o) : u00(o.u00), sp08(o.sp08), f10(o.f10) {}
+    float fThreatHeading;
+    CombatPathingGoalPolicyFindFlankCover(const CombatPathingGoalPolicyFindFlankCover& o) : u00(o.u00), sp08(o.sp08), fThreatHeading(o.fThreatHeading) {}
 };
 struct Req {
     SmartPtr sp;

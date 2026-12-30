@@ -122,8 +122,8 @@ class BSBoneSwitchGeneratorBoneData {
 public:
     virtual ~BSBoneSwitchGeneratorBoneData();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void Accept(NodeVisitor& visitor);
 };
 
@@ -574,9 +574,9 @@ typedef void* Element;
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array

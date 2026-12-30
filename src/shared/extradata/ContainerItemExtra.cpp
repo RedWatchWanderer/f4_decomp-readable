@@ -186,7 +186,7 @@ struct TESForm {
     unsigned char type;
 };
 struct ContainerItemExtra {
-    TESForm* unk00;
+    TESForm* pOwnerForm;
     void* pOwnerGlobal;
     float fHealthMult;
     void* GetOwnerGlobal();
@@ -197,7 +197,7 @@ struct ObjInt {
 };
 void* ContainerItemExtra::GetOwnerGlobal()
 {
-    if (unk00 && unk00->type == 0x2d)
+    if (pOwnerForm && pOwnerForm->type == 0x2d)
         return pOwnerGlobal;
     return nullptr;
 }
@@ -216,7 +216,7 @@ struct TESForm {
     unsigned char type;
 };
 struct ContainerItemExtra {
-    TESForm* unk00;
+    TESForm* pOwnerForm;
     void* pOwnerGlobal;
     float fHealthMult;
     void SetOwnerGlobal(void* value);
@@ -227,7 +227,7 @@ struct ObjInt {
 };
 void ContainerItemExtra::SetOwnerGlobal(void* value)
 {
-    if (unk00 && unk00->type == 0x2d)
+    if (pOwnerForm && pOwnerForm->type == 0x2d)
         pOwnerGlobal = value;
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerGlobal
@@ -334,13 +334,13 @@ struct Obj {
     float unk10;
 };
 struct ContainerItemExtra {
-    TESForm* unk00;
+    TESForm* pOwnerForm;
     int iOwnerRank;
     void SetOwnerFactionRank(int value);
 };
 void ContainerItemExtra::SetOwnerFactionRank(int value)
 {
-    if (unk00 && unk00->type == 0xe)
+    if (pOwnerForm && pOwnerForm->type == 0xe)
         iOwnerRank = value;
 }
 }   // namespace ns_ContainerItemExtra_SetOwnerFactionRank

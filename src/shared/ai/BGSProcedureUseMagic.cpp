@@ -144,24 +144,24 @@ class BGSProcedureUseMagic;
 class IAIWorldLocation {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
     virtual bool IsUsable();  // 19
 };
 
@@ -253,25 +253,25 @@ class IAIWorldLocation
 {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual bool unk98();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
+    virtual bool IsValid();
 };
 
 struct Holder
@@ -293,15 +293,15 @@ class BGSProcedureUseMagic
 {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48(void* arg);
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState(void* arg);
 };
 
 void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* context, IAIWorldLocation* target);
@@ -309,10 +309,10 @@ void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* context, IAIWo
 void BGSProcedureUseMagic_InitActorLocation(BGSProcedureUseMagic* source, BGSProcessContext* arContext, void* context)
 {
     Holder* holder = arContext->rExecState;
-    if (holder->target == 0 || !holder->target->unk98())
+    if (holder->target == 0 || !holder->target->IsValid())
     {
-        source->unk48(arContext);
-        if (holder->target == 0 || !holder->target->unk98())
+        source->InitExecState(arContext);
+        if (holder->target == 0 || !holder->target->IsValid())
             return;
     }
     BGSVisitProceduresInitActorLocation_SetInitialLocation(context, holder->target);
@@ -758,30 +758,30 @@ struct ActorStuff;
 
 struct MagicCaster {
 	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5();
-	virtual void v6();
-	virtual void v7();
-	virtual void v8();
-	virtual void v9();
-	virtual void v10();
-	virtual void v11();
-	virtual void v12();
-	virtual void v13();
-	virtual void v14();
-	virtual void v15();
-	virtual void v16();
-	virtual void v17();
-	virtual void v18();
-	virtual void v19();
-	virtual void v20();
-	virtual void v21();
-	virtual void v22();
-	virtual void v23();
-	virtual void v24(void* p);
+	virtual void Update();
+	virtual void CastSpellImmediate();
+	virtual void FindTouchTarget();
+	virtual void RequestCastImpl();
+	virtual void StartChargeImpl();
+	virtual void StartReadyImpl();
+	virtual void StartCastImpl();
+	virtual void FinishCastImpl();
+	virtual void InterruptCastImpl();
+	virtual void SpellCast();
+	virtual void CheckCast();
+	virtual void GetCasterStatsObject();
+	virtual void GetCasterAsActor();
+	virtual void GetCasterObjectReference();
+	virtual void GetMagicNode();
+	virtual void ClearMagicNode();
+	virtual void SetCurrentSpellImpl();
+	virtual void SelectSpellImpl();
+	virtual void DeselectSpellImpl();
+	virtual void SetSkipCheckCast();
+	virtual void SetCastingTimerForCharge();
+	virtual void GetCastingSource();
+	virtual void GetIsDualCasting();
+	virtual void SetDualCasting(void* p);
 };
 
 struct Process {
@@ -825,7 +825,7 @@ void BGSProcedureUseMagicExecState::BGSProcedureUseMagicExecState_CleanUp(Actor*
 		MagicCaster* r = Actor_GetMagicCasterAt(actor, eCastingSource);
 		if (r) {
 			MagicCaster_InterruptCast(r, 0);
-			r->v24(0);
+			r->SetDualCasting(0);
 		}
 	}
 	void* h = actor->pCurrentProcess;

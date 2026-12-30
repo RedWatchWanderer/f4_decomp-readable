@@ -1083,14 +1083,14 @@ struct REFRSyncController
 struct bhkNPCollisionObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -1107,7 +1107,7 @@ void TESObjectREFRSync_REFRSyncController_dtor(REFRSyncController* apArg1)
         long count0 = _InterlockedDecrement((long*)&apArg1->spSource->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     if (apArg1->spSourceObject != 0)
@@ -1115,7 +1115,7 @@ void TESObjectREFRSync_REFRSyncController_dtor(REFRSyncController* apArg1)
         NiAVObject* value3 = apArg1->spSourceObject;
         if (_InterlockedDecrement((long*)&apArg1->spSourceObject->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);
@@ -1139,14 +1139,14 @@ struct REFRSyncController
 struct bhkNPCollisionObject
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -1167,7 +1167,7 @@ void* TESObjectREFRSync_REFRSyncController_scalar_deleting_dtor(REFRSyncControll
         long count0 = _InterlockedDecrement((long*)&apArg1->spSource->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     if (apArg1->spSourceObject != 0)
@@ -1175,7 +1175,7 @@ void* TESObjectREFRSync_REFRSyncController_scalar_deleting_dtor(REFRSyncControll
         NiAVObject* value3 = apArg1->spSourceObject;
         if (_InterlockedDecrement((long*)&apArg1->spSourceObject->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);

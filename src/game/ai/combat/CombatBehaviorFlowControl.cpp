@@ -164,14 +164,14 @@ class CombatBehaviorTreeNode
 {
 public:
     virtual void* v00();
-    virtual void* v01();
-    virtual void* v02();
-    virtual void* v03();
-    virtual void* v04();
-    virtual void* v05();
-    virtual void* v06();
-    virtual void* v07();
-    virtual void* v08();
+    virtual void* GetName();
+    virtual void* Enter();
+    virtual void* Exit();
+    virtual void* Update();
+    virtual void* Abort();
+    virtual void* SaveGame();
+    virtual void* LoadGame();
+    virtual void* Validate();
     virtual const uint64_t* GetKey();      // 0x48
 };
 
@@ -526,15 +526,15 @@ namespace ns_IndexChildSelector_SelectChild {
 class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Validate();
+    virtual void GetType();
     virtual void Unk0A();  // 50
 };
 
@@ -560,15 +560,15 @@ struct Value
 struct CombatBehaviorTreeNode
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual Value* unknown048();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Validate();
+    virtual Value* GetType();
 };
 
 Value* CombatBehaviorTreeValueNode_unsigned_int_GetClassType(CombatBehaviorTreeNode* object);
@@ -577,7 +577,7 @@ bool IndexChildSelector_Validate(CombatBehaviorTreeNode* object)
 {
     bool result = true;
     Value* expected = CombatBehaviorTreeValueNode_unsigned_int_GetClassType(object);
-    Value* actual = object->unknown048();
+    Value* actual = object->GetType();
     if (actual->unknown000 != expected->unknown000)
         result = false;
     return result;
@@ -1320,15 +1320,15 @@ class CombatBehaviorTreeNode
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Validate();
+    virtual void GetType();
     virtual int Evaluate();
 };
 
@@ -1505,10 +1505,10 @@ void CombatBehaviorDynamicConditionalNode::LoadGame(unsigned __int64 auiArg1)
 // @f4 0x1410c4d80
 namespace ns_CombatBehaviorDynamicConditionalNode_Validate {
 struct CombatBehaviorTreeNode {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8();
-    virtual void** v48();
+    virtual void v0(); virtual void GetName(); virtual void Enter(); virtual void Exit();
+    virtual void Update(); virtual void Abort(); virtual void SaveGame(); virtual void LoadGame();
+    virtual void Validate();
+    virtual void** GetType();
 };
 
 extern bool CombatBehaviorBranch_Validate(CombatBehaviorTreeNode* self);
@@ -1518,7 +1518,7 @@ bool check_v48(CombatBehaviorTreeNode* self) {
     bool ok = CombatBehaviorBranch_Validate(self);
     if (ok) {
         void** p = CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
-        if (*self->v48() != *p) {
+        if (*self->GetType() != *p) {
             ok = false;
         }
     }
@@ -1641,21 +1641,21 @@ extern "C" void* CombatBehaviorTreeValueNode_unsigned_int_GetClassType(void* sel
 struct CombatBehaviorTreeNode
 {
     virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
-    virtual void V5();
-    virtual void V6();
-    virtual void V7();
-    virtual void V8();
-    virtual void* V9();
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Validate();
+    virtual void* GetType();
 };
 
 bool CombatBehaviorWaitForCondition_Validate(CombatBehaviorTreeNode* self)
 {
     void** p = (void**)CombatBehaviorTreeValueNode_unsigned_int_GetClassType(self);
-    void** r = (void**)self->V9();
+    void** r = (void**)self->GetType();
     return *r == *p;
 }
 }   // namespace ns_CombatBehaviorWaitForCondition_Validate

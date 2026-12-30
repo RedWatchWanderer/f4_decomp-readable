@@ -925,19 +925,19 @@ class TESNPC
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13(unsigned int);
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange(unsigned int);
 };
 
 void TESNPC_SetBodyMorphRegionValue(TESNPC*, unsigned int, float);
@@ -949,7 +949,7 @@ void BGSChargenUtils::ResetBodyMorphRegions()
 	do
 	{
 	TESNPC_SetBodyMorphRegionValue(pTargetNPC, index, 0.0f);
-	pTargetNPC->V13(0x4000);
+	pTargetNPC->AddChange(0x4000);
 	bNeedsBodyUpdate = 1;
 	index = index + 1;
 	} while ((index) < 5);
@@ -1705,19 +1705,19 @@ struct BGSChargenUtils
 struct TESNPC
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void* vf13(int);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void* AddChange(int);
 };
 
 struct Object3
@@ -1753,7 +1753,7 @@ void BGSChargenUtils_RandomizeHead(BGSChargenUtils* apArg1)
     if ((unsigned int)value2 < apArg1->HairColorsA_iSize && (((void**)apArg1->HairColorsA_pBuffer)[(unsigned int)value2]) != 0)
     {
         TESNPC_SetHairColor(apArg1->pTargetNPC, ((void**)apArg1->HairColorsA_pBuffer)[(unsigned int)value2]);
-        apArg1->pTargetNPC->vf13(0x800);
+        apArg1->pTargetNPC->AddChange(0x800);
         apArg1->bNeedsFullUpdate = 1;
     }
     int value6;
@@ -1769,7 +1769,7 @@ void BGSChargenUtils_RandomizeHead(BGSChargenUtils* apArg1)
     if ((unsigned int)value6 < apArg1->pComplexionsA->m10 && (((void**)apArg1->pComplexionsA->m0)[(unsigned int)value6]) != 0)
     {
         TESNPC_SetFaceDetails(apArg1->pTargetNPC, ((void**)apArg1->pComplexionsA->m0)[(unsigned int)value6]);
-        apArg1->pTargetNPC->vf13(0x800);
+        apArg1->pTargetNPC->AddChange(0x800);
         apArg1->bNeedsFaceUpdate = 1;
     }
     int cur = 0;
@@ -1794,7 +1794,7 @@ void BGSChargenUtils_RandomizeHead(BGSChargenUtils* apArg1)
         cur = cur + 1;
         cur2 = (Object4*)((uint8_t*)cur2 + 0x18);
     } while (((unsigned int)(cur)) < 0xa);
-    apArg1->pTargetNPC->vf13(0x800);
+    apArg1->pTargetNPC->AddChange(0x800);
 }
 }   // namespace ns_BGSChargenUtils_RandomizeHead
 
@@ -5940,19 +5940,19 @@ struct Object3
 struct TESNPC
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf5();
     virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13(int);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange(int);
 };
 
 extern void* pPlayer_2;
@@ -5973,7 +5973,7 @@ void BGSChargenUtils::RemoveTemporaryFaceExtra(int apArg2)
             {
                 PlayerCharacter_SetTintingData(pPlayer_2, sub2->m1c, 0.0f, -1);
             }
-            pTargetNPC->vf13(0x800);
+            pTargetNPC->AddChange(0x800);
             bNeedsCustomizationUpdate = 1;
             uiTempFaceExtra = 0xffffffff;
             return;

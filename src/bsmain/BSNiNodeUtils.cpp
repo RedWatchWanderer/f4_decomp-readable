@@ -26,14 +26,14 @@ struct Leaf_141cf9ad0;
 class NiAVObject {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual Node_141cf9ad0* unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual Leaf_141cf9ad0* unk40();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual Leaf_141cf9ad0* IsGeometry();
 };
 
 struct Leaf_141cf9ad0 {
@@ -52,7 +52,7 @@ int BSVisit_TraverseScenegraphAVObjects_BSNiNodeUtils(NiAVObject* object, void**
 {
     int result = 0;
     if (object) {
-        if (Leaf_141cf9ad0* leaf = object->unk40()) {
+        if (Leaf_141cf9ad0* leaf = object->IsGeometry()) {
             if (leaf->target)
                 *(void**)((uint8_t*)leaf->target + 0x48) = *visitor;
         }

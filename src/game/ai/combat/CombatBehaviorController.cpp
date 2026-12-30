@@ -3736,13 +3736,13 @@ struct CombatBehaviorThread {
     long long unk178;
     long long unk180;
     long long unk188;
-    unsigned int unk190;
+    unsigned int ChildThreadArray_iSize;
     unsigned int QChildThreadCount();
 };
 
 unsigned int CombatBehaviorThread::QChildThreadCount()
 {
-    return unk190;
+    return ChildThreadArray_iSize;
 }
 }   // namespace ns_CombatBehaviorThread_QChildThreadCount
 

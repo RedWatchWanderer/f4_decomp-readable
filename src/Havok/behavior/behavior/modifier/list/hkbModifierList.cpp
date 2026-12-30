@@ -345,7 +345,7 @@ struct hkbCharacter
     uint64_t m_characterControllerDriver;
     uint64_t m_footIkDriver;
     uint64_t m_handIkDriver;
-    uint64_t unk68;
+    uint64_t m_dockingDriver_m_pntr;
     uint64_t m_aiControlDriver;
     uint64_t m_setup;
     hkbBehaviorGraph* m_behaviorGraph;
@@ -542,8 +542,8 @@ hkbModifierList::hkbModifierList(hkFinishLoadedObjectFlag flag)
 namespace ns_hkMemoryAllocator_bufAlloc_hkbModifier {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* allocate(uint32_t* size);
 };
 

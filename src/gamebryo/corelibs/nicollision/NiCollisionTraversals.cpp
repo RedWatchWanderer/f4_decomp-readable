@@ -3651,7 +3651,7 @@ struct Object4
 struct NiNode
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount;
 };
 
@@ -3725,7 +3725,7 @@ Record* Results::NiPick_Results_AddNew(NiAVObject* apArg2)
             ++m_uiValidResults;
             return sub;
         }
-        value7->vf1();
+        value7->DeleteThis();
         result3 = sub;
     }
     else

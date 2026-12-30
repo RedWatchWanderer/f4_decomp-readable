@@ -45,7 +45,7 @@ struct BSShaderProperty {
     uint8_t unk20[8];
     uint32_t fAlpha;
     uint8_t unk2c[4];
-    uint64_t unk30;
+    uint64_t ulFlags;
     uint8_t unk38[0x20];
     void* pMaterial;
 };
@@ -62,7 +62,7 @@ struct Cls_dst {
 extern "C" void BSShaderProperty_CopyMembers(BSShaderProperty* self, Cls_dst* dst)
 {
     NiShadeProperty_CopyMembers(self, dst);
-    dst->unk30 = self->unk30;
+    dst->unk30 = self->ulFlags;
     void* rdx = self->pMaterial;
     if (rdx != nullptr) {
         if (self->m_spControllers == 0 && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rdx) + 0x30) == 0) {

@@ -2841,14 +2841,14 @@ struct hknpShapeKeyMask
 {
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
-    virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
-    virtual bool unknown020(uint32_t value) = 0;
+    virtual void setShapeKeyEnabled() = 0;
+    virtual void commitChanges() = 0;
+    virtual bool isShapeKeyEnabled(uint32_t value) = 0;
 };
 
 bool hknpCompressedMeshShapeInternals_BaseUnaryQuery_filterPrimitiveKey(BaseUnaryQuery* object, hknpShapeKeyMask* target, uint32_t value)
 {
-    return target == NULL || target->unknown020(value << object->unknown090);
+    return target == NULL || target->isShapeKeyEnabled(value << object->unknown090);
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_BaseUnaryQuery_filterPrimitiveKey
 
@@ -2857,9 +2857,9 @@ namespace ns_hknpCompressedMeshShapeInternals_BaseBinaryQuery_filterPrimitiveKey
 struct hknpShapeKeyMask {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual bool unk20(uint32_t value) = 0;
+    virtual void setShapeKeyEnabled() = 0;
+    virtual void commitChanges() = 0;
+    virtual bool isShapeKeyEnabled(uint32_t value) = 0;
 };
 
 struct BaseBinaryQuery {
@@ -2905,7 +2905,7 @@ struct BaseBinaryQuery {
 
 bool BaseBinaryQuery::filterPrimitiveKeyInA(hknpShapeKeyMask* checker, uint32_t value) const
 {
-    if (checker == 0 || checker->unk20(value << shift))
+    if (checker == 0 || checker->isShapeKeyEnabled(value << shift))
         return true;
     return false;
 }
@@ -3370,13 +3370,13 @@ struct GeometryProvider
 struct hknpCompressedMeshShapeCinfo
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void getNumVertices();
 };
 
 
 void hkcdStaticMeshTree_BuildGeometryProvider_getNumVertices(Object* apArg1)
 {
-    apArg1->m8->m_cInfo->vf1();
+    apArg1->m8->m_cInfo->getNumVertices();
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getNumVertices
 
@@ -3394,13 +3394,13 @@ struct GeometryProvider
 struct hknpCompressedMeshShapeCinfo
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void getNumVertices();
 };
 
 
 void GeometryProvider::getNumVertices()
 {
-    m_cInfo->vf1();
+    m_cInfo->getNumVertices();
 }
 }   // namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getNumVertices
 
@@ -3598,15 +3598,15 @@ struct GeometryProvider
 struct hknpCompressedMeshShapeCinfo
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void getNumVertices();
+    virtual void getNumTriangles();
+    virtual void getVertex();
 };
 
 
 void hkcdStaticMeshTree_BuildGeometryProvider_getVertex(Object* apArg1)
 {
-    apArg1->m8->m_cInfo->vf3();
+    apArg1->m8->m_cInfo->getVertex();
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getVertex
 
@@ -3615,8 +3615,8 @@ namespace ns_hknpCompressedMeshShapeInternals_GeometryProvider_getVertex {
 struct hknpCompressedMeshShapeCinfo
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
+    virtual void getNumVertices();
+    virtual void getNumTriangles();
     virtual void Call(); // slot 3
 };
 

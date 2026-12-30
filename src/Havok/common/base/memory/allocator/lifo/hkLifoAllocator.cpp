@@ -36,7 +36,7 @@ namespace ns_hkLifoAllocator_init {
 struct hkMemoryAllocator
 {
     virtual void* unk00();
-    virtual void* unk08(uint32_t size);
+    virtual void* blockAlloc(uint32_t size);
 };
 
 struct Range
@@ -75,7 +75,7 @@ struct hkLifoAllocator
 
 void hkLifoAllocator::init(uint64_t a, uint64_t b, hkMemoryAllocator* allocator)
 {
-    Implementation* buffer = (Implementation*)allocator->unk08(0x28);
+    Implementation* buffer = (Implementation*)allocator->blockAlloc(0x28);
 
     if (buffer != 0)
     {
@@ -319,8 +319,8 @@ namespace ns_hkLifoAllocator_bufRealloc {
 class hkLifoAllocator {
 public:
     virtual void unk00();
-    virtual void* unk08(uint32_t size);
-    virtual void unk10(void* base, uint32_t size);
+    virtual void* blockAlloc(uint32_t size);
+    virtual void blockFree(void* base, uint32_t size);
 
     uint64_t m_impl;
     uint64_t field10;
@@ -345,12 +345,12 @@ void* hkLifoAllocator_bufRealloc(hkLifoAllocator* allocator, void* base, uint32_
         return base;
     }
 
-    void* block = allocator->unk08(alignedUsed);
+    void* block = allocator->blockAlloc(alignedUsed);
     uint32_t copySize = *used;
     if ((int)alignedOffset < (int)copySize)
         copySize = alignedOffset;
     hkMemUtil_memCpy(block, base, copySize);
-    allocator->unk10(base, alignedOffset);
+    allocator->blockFree(base, alignedOffset);
     return block;
 }
 }   // namespace ns_hkLifoAllocator_bufRealloc

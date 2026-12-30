@@ -93,10 +93,10 @@ struct MovementAgentPathFollowerVirtual
 struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void RegisterInterface();
     virtual void vf2();
     virtual void vf3();
-    virtual void* vf4(void*);
+    virtual void* UnregisterInterface(void*);
 };
 
 struct BSPathingSolution
@@ -138,8 +138,8 @@ void MovementAgentPathFollowerVirtual_dtor(MovementAgentPathFollowerVirtual* apA
     apArg1->m30 = MovementAgentPathFollowerVirtual_vftable_IMovementSetPathFollowing;
     if (apArg1->pRegisterInterface != 0)
     {
-        apArg1->pRegisterInterface->vf4(IMovementQueryPathFollowing_TypeString);
-        apArg1->pRegisterInterface->vf4(IMovementSetPathFollowing_TypeString);
+        apArg1->pRegisterInterface->UnregisterInterface(IMovementQueryPathFollowing_TypeString);
+        apArg1->pRegisterInterface->UnregisterInterface(IMovementSetPathFollowing_TypeString);
         apArg1->pRegisterInterface = 0;
     }
     void* value7 = apArg1->spPath;

@@ -327,12 +327,12 @@ static inline void PushProfile(ProfileBuffer* buffer, const void* name)
 
 struct hkbCharacterSetup {
     uint8_t unk00[0x20];
-    void* unk20;
+    void* m_animationSkeleton_m_pntr;
 };
 
 struct hkbCharacter {
     uint8_t unk00[0x78];
-    hkbCharacterSetup* unk78;
+    hkbCharacterSetup* m_setup_m_pntr;
 };
 
 struct hkbContext {
@@ -344,7 +344,7 @@ void hkbLookAtModifier_modify(void* first, hkbContext* second, void* third)
     ProfileBuffer* buffer = (ProfileBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     PushProfile(buffer, "TtLookAtModifier");
 
-    hkbLookAtModifierUtils_modifyInternal(first, second->m_character->unk78->unk20, third, 0.0f);
+    hkbLookAtModifierUtils_modifyInternal(first, second->m_character->m_setup_m_pntr->m_animationSkeleton_m_pntr, third, 0.0f);
 
     buffer = (ProfileBuffer*)TlsGetValue(hkMonitorStream_m_instance);
     PushProfile(buffer, &str_Et);
@@ -383,13 +383,13 @@ struct hkbContext
 struct hkbCharacter
 {
     uint8_t pad0[0x78];
-    hkbCharacterSetup* m78; // +0x78
+    hkbCharacterSetup* m_setup_m_pntr; // +0x78
 };
 
 struct hkbCharacterSetup
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    void* m_animationSkeleton_m_pntr; // +0x20
 };
 
 
@@ -407,7 +407,7 @@ void hkbLookAtModifier_predictiveModify(void* apArg1, hkbContext* apArg2, void* 
         value2->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    hkbLookAtModifierUtils_modifyInternal(apArg1, apArg2->m_character->m78->m20, apArg3, apArg4);
+    hkbLookAtModifierUtils_modifyInternal(apArg1, apArg2->m_character->m_setup_m_pntr->m_animationSkeleton_m_pntr, apArg3, apArg4);
     Object* result3 = TlsGetValue(hkMonitorStream_m_instance);
     if (result3->m8 < result3->m18)
     {

@@ -305,8 +305,8 @@ struct Node;
 struct NiObjectNET
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
+    virtual void DeleteThis();
+    virtual Node* GetRTTI();
 };
 
 struct BSAttachRefController
@@ -328,7 +328,7 @@ bool BSAttachRefController_TargetIsRequiredType(BSAttachRefController* object)
     NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
-    Node* node = child->unknown010();
+    Node* node = child->GetRTTI();
     if (node == nullptr)
         return false;
     do
@@ -572,7 +572,7 @@ struct BSAttachRefController
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -604,7 +604,7 @@ void* BSAttachRefController_scalar_deleting_dtor(BSAttachRefController* apArg1, 
         long count0 = _InterlockedDecrement((long*)&apArg1->spParentNode->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     int value6 = -1;

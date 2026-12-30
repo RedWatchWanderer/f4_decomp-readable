@@ -576,20 +576,20 @@ class hkbModifier
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual unsigned __int64 V15(unsigned __int64);
+	virtual void getClassType();
+	virtual void deleteThisReferencedObject();
+	virtual void collectBindables();
+	virtual void copyVariablesToMembers();
+	virtual void copyVariableToEnable();
+	virtual void activate();
+	virtual void update();
+	virtual void handleEvent();
+	virtual void deactivate();
+	virtual void getMaxNumChildren();
+	virtual void getChildren();
+	virtual void isValid();
+	virtual void precompute();
+	virtual unsigned __int64 cloneNode(unsigned __int64);
 };
 
 class Type3_70
@@ -628,7 +628,7 @@ BSModifyOnceModifier* BSModifyOnceModifier_ctor_hkbBehaviorGraph(BSModifyOnceMod
 	unsigned __int64 v1;
 	if (p602)
 	{
-	unsigned __int64 r1 = p602->V15(auiArg2);
+	unsigned __int64 r1 = p602->cloneNode(auiArg2);
 	v1 = r1;
 	}
 	else

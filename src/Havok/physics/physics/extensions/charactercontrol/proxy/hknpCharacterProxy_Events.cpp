@@ -103,15 +103,15 @@ class hknpCharacterProxyListener
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50(hknpCharacterProxy* parent);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void processConstraintsCallback();
+    virtual void contactAddedCallback();
+    virtual void contactRemovedCallback();
+    virtual void characterInteractionCallback();
+    virtual void objectInteractionCallback();
+    virtual void shapeChangedCallback();
+    virtual void characterCallback(hknpCharacterProxy* parent);
 };
 
 void hknpCharacterProxy::onPostSolveSignal()
@@ -124,7 +124,7 @@ void hknpCharacterProxy::onPostSolveSignal()
     for (; index >= 0; --index)
     {
         hknpCharacterProxyListener* child = m_listeners_m_data[index];
-        child->unk50(this);
+        child->characterCallback(this);
     }
 }
 }   // namespace ns_hknpCharacterProxy_onPostSolveSignal
@@ -136,10 +136,10 @@ class hknpCharacterProxyListener
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28(void* owner, void* arg);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void processConstraintsCallback();
+    virtual void contactAddedCallback(void* owner, void* arg);
 };
 
 struct hknpCharacterProxyInternals
@@ -159,7 +159,7 @@ void hknpCharacterProxyInternals::fireContactAdded(void* arg)
     for (int i = (int)(count - 1); i >= 0; --i)
     {
         hknpCharacterProxyListener* listener = m_listeners_m_data[i];
-        listener->unk28(this, arg);
+        listener->contactAddedCallback(this, arg);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireContactAdded
@@ -201,9 +201,9 @@ struct hknpCharacterProxyListener
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* owner, void* arg1, void* arg2);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void processConstraintsCallback(void* owner, void* arg1, void* arg2);
 };
 
 struct hknpCharacterProxyInternals
@@ -224,7 +224,7 @@ void hknpCharacterProxyInternals::fireConstraintsProcessed(void* manifold, void*
     for (; index >= 0; --index)
     {
         hknpCharacterProxyListener* listener = m_listeners_m_data[index];
-        listener->unk20(this, manifold, input);
+        listener->processConstraintsCallback(this, manifold, input);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireConstraintsProcessed
@@ -235,12 +235,12 @@ struct hknpCharacterProxyListener
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38(void* owner, void* arg1, void* arg2);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void processConstraintsCallback();
+    virtual void contactAddedCallback();
+    virtual void contactRemovedCallback();
+    virtual void characterInteractionCallback(void* owner, void* arg1, void* arg2);
 };
 
 struct hknpCharacterProxyInternals
@@ -261,7 +261,7 @@ void hknpCharacterProxyInternals::fireCharacterInteraction(void* otherProxy, voi
     for (; index >= 0; --index)
     {
         hknpCharacterProxyListener* listener = m_listeners_m_data[index];
-        listener->unk38(this, otherProxy, contact);
+        listener->characterInteractionCallback(this, otherProxy, contact);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireCharacterInteraction
@@ -271,13 +271,13 @@ namespace ns_hknpCharacterProxyInternals_fireObjectInteraction {
 struct hknpCharacterProxyListener {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40(void* owner, void* arg1, void* arg2);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void processConstraintsCallback();
+    virtual void contactAddedCallback();
+    virtual void contactRemovedCallback();
+    virtual void characterInteractionCallback();
+    virtual void objectInteractionCallback(void* owner, void* arg1, void* arg2);
 };
 
 struct hknpCharacterProxyInternals {
@@ -296,7 +296,7 @@ void hknpCharacterProxyInternals::fireObjectInteraction(void* input, void* outpu
     int index = (int)(count - 1);
     for (; index >= 0; --index) {
         hknpCharacterProxyListener* listener = m_listeners_m_data[index];
-        listener->unk40(this, input, output);
+        listener->objectInteractionCallback(this, input, output);
     }
 }
 }   // namespace ns_hknpCharacterProxyInternals_fireObjectInteraction
@@ -318,14 +318,14 @@ class hknpCharacterProxyListener
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48(hknpCharacterProxyInternals* parent);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void processConstraintsCallback();
+    virtual void contactAddedCallback();
+    virtual void contactRemovedCallback();
+    virtual void characterInteractionCallback();
+    virtual void objectInteractionCallback();
+    virtual void shapeChangedCallback(hknpCharacterProxyInternals* parent);
 };
 
 void hknpCharacterProxyInternals::fireShapeChanged()
@@ -341,7 +341,7 @@ void hknpCharacterProxyInternals::fireShapeChanged()
     do
     {
         hknpCharacterProxyListener* child = m_listeners_m_data[index];
-        child->unk48(this);
+        child->shapeChangedCallback(this);
         --index;
     } while (index >= 0);
 }
@@ -373,16 +373,16 @@ struct hknpCharacterProxyListener
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058(const hknpCharacterProxyInternals* object, hknpBodyId bodyId, uint32_t index, hknpTriggerEvent::Status status);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void processConstraintsCallback();
+    virtual void contactAddedCallback();
+    virtual void contactRemovedCallback();
+    virtual void characterInteractionCallback();
+    virtual void objectInteractionCallback();
+    virtual void shapeChangedCallback();
+    virtual void characterCallback();
+    virtual void triggerVolumeInteractionCallback(const hknpCharacterProxyInternals* object, hknpBodyId bodyId, uint32_t index, hknpTriggerEvent::Status status);
 };
 
 void hknpCharacterProxyInternals::fireTriggerVolumeInteraction(hknpBodyId bodyId, uint32_t index, hknpTriggerEvent::Status status) const
@@ -392,7 +392,7 @@ void hknpCharacterProxyInternals::fireTriggerVolumeInteraction(hknpBodyId bodyId
     {
         for (int i = count - 1; i >= 0; --i)
         {
-            entries[i]->unknown058(this, bodyId, index, status);
+            entries[i]->triggerVolumeInteractionCallback(this, bodyId, index, status);
         }
     }
 }

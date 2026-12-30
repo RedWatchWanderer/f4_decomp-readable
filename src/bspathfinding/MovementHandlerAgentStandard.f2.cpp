@@ -65,7 +65,7 @@ class IMovementParameters
 {
 public:
     virtual void Unk00();
-    virtual void Unk08();
+    virtual void GetMaxSpeed();
     virtual float GetAcceleration();
 };
 
@@ -324,13 +324,13 @@ class IMovementState
 {
 public:
     virtual ~IMovementState();
-    virtual void Slot08();  virtual void Slot10();  virtual void Slot18();  virtual void Slot20();
-    virtual void Slot28();  virtual void Slot30();  virtual void Slot38();  virtual void Slot40();
-    virtual void Slot48();  virtual void Slot50();  virtual void Slot58();  virtual void Slot60();
-    virtual void Slot68();  virtual void Slot70();  virtual void Slot78();  virtual void Slot80();
-    virtual void Slot88();  virtual void Slot90();  virtual void Slot98();  virtual void SlotA0();
-    virtual void SlotA8();  virtual void SlotB0();  virtual void SlotB8();
-    virtual bool SlotC0();
+    virtual void DoGetNumericID();  virtual void DoGetPathingLocation();  virtual void DoGetLocation();  virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();  virtual void DoGetAnimationSpeed();  virtual void DoGetCurrentSpeed();  virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();  virtual void DoGetCurrentMaxSpeeds();  virtual void DoGetMovementRadius();  virtual void DoGetMovementWidth();
+    virtual void DoGetMovementLength();  virtual void DoGetMovementHeight();  virtual void DoGetMovementPitch();  virtual void DoGetLookingHeight();
+    virtual void DoGetPathingRadius();  virtual void DoMakeDefaultMovementParameters();  virtual void DoGetDefaultMovementParameters();  virtual void DoGetFlightAngleGain();
+    virtual void DoGetCharacterState();  virtual void DoGetUseVelocityObstacles();  virtual void DoGetCollisionFilter();
+    virtual bool DoCanRotate();
 };
 
 class RegisteredInterfaceStandIn
@@ -462,7 +462,7 @@ void MovementHandlerAgentStandard::PerformVectorDampening(bool abCanStrafeSidewa
     bool bUpdateOrientation = true;
     bool bDampenMovement = true;
     RegisteredInterfaceStandIn* pInterface = pRegisterInterface ? pRegisterInterface->Slot18(IMovementQueryState_TypeString) : 0;
-    const bool bInterfaceControlled = pInterface && (!pInterface->Slot10() || !pController->SlotC0());
+    const bool bInterfaceControlled = pInterface && (!pInterface->Slot10() || !pController->DoCanRotate());
 
     // Q14: the branch without the interface is written first
     if (!bInterfaceControlled)

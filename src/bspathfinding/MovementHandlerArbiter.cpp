@@ -93,7 +93,7 @@ struct MovementHandlerArbiter
 struct NiNode
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -117,7 +117,7 @@ void MovementHandlerArbiter_dtor(MovementHandlerArbiter* apArg1)
         long count0 = _InterlockedDecrement((long*)&apArg1->spDebugGeometry->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     if (apArg1->pAgentsA_pBuffer != 0)

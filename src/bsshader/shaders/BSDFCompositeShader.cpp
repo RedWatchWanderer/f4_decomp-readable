@@ -1482,7 +1482,7 @@ struct BSDFCompositeShader
 struct BSTriShape
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -1506,7 +1506,7 @@ void* BSDFCompositeShader_scalar_deleting_dtor(BSDFCompositeShader* apArg1, int 
         BSTriShape* value = apArg1->spScreenTriShape;
         if (_InterlockedDecrement((long*)&apArg1->spScreenTriShape->m_uiRefCount) == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     BSShader_dtor(apArg1);

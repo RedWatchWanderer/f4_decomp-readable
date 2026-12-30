@@ -15,9 +15,9 @@ class NiBinaryStream {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;

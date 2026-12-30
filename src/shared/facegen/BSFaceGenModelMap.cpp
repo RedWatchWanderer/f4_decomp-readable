@@ -898,7 +898,7 @@ struct Entry
 struct BSFaceGenModel
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -917,7 +917,7 @@ void* BSFaceGenModelMap_Entry_scalar_deleting_dtor(Entry* apArg1, int apArg2)
         BSFaceGenModel* value = apArg1->spModel;
         if (_InterlockedDecrement((long*)&apArg1->spModel->m_uiRefCount) == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     apArg1->m0 = NiRefObject_vftable;

@@ -82,39 +82,39 @@ virtual void slot25();
 virtual Child* CreateClone(Clone*);};
 struct Array {void* vtable;Child** data;unsigned short capacity,size,occupied,growth;void NiTArray_SetSize_NiAVObject_NiTNewInterface(unsigned);};
 struct NiNode:Child {
-virtual void slot27();
-virtual void slot28();
-virtual void slot29();
-virtual void slot30();
-virtual void slot31();
-virtual void slot32();
-virtual void slot33();
-virtual void slot34();
-virtual void slot35();
-virtual void slot36();
-virtual void slot37();
-virtual void slot38();
-virtual void slot39();
-virtual void slot40();
-virtual void slot41();
-virtual void slot42();
-virtual void slot43();
-virtual void slot44();
-virtual void slot45();
-virtual void slot46();
-virtual void slot47();
-virtual void slot48();
-virtual void slot49();
-virtual void slot50();
-virtual void slot51();
-virtual void slot52();
-virtual void slot53();
-virtual void slot54();
-virtual void slot55();
-virtual void slot56();
-virtual void slot57();
-virtual void slot58();
-virtual void slot59();
+virtual void LoadBinary();
+virtual void LinkObject();
+virtual void RegisterStreamables();
+virtual void SaveBinary();
+virtual void IsEqual();
+virtual void ProcessClone();
+virtual void PostLinkObject();
+virtual void StreamCanSkip();
+virtual void GetStreamableRTTI();
+virtual void GetBlockAllocationSize();
+virtual void GetGroup();
+virtual void SetGroup();
+virtual void IsNiControllerManager();
+virtual void UpdateControllers();
+virtual void PerformOp();
+virtual void AttachProperty();
+virtual void SetMaterialNeedsUpdate();
+virtual void SetDefaultMaterialNeedsUpdateFlag();
+virtual void SetAppCulled();
+virtual void GetObjectByName();
+virtual void SetSelectiveUpdateFlags();
+virtual void UpdateDownwardPass();
+virtual void UpdateSelectedDownwardPass();
+virtual void UpdateRigidDownwardPass();
+virtual void UpdateWorldBound();
+virtual void UpdateWorldData();
+virtual void UpdateTransformAndBounds();
+virtual void UpdateTransforms();
+virtual void PreAttachUpdate();
+virtual void PostAttachUpdate();
+virtual void OnVisible();
+virtual void AttachChild();
+virtual void InsertChildAt();
 virtual void slot60();
 virtual void slot61();
 virtual void slot62();
@@ -710,7 +710,7 @@ uint64_t NiNode_DetachChild(uint64_t self, uint64_t pkChild)
 namespace ns_NiNode_DetachChild_NiPointer {
 struct NiAVObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -785,7 +785,7 @@ void DetachChild_141b98ba0(NiNode* self, NiAVObject* target, NiAVObject** out)
             NiPointerConv_141b98ba0 removed;
             NiTArray_RemoveAt_NiAVObject_NiTNewInterface(&self->unk120, &removed.m_pObject, index);
             if (removed && _InterlockedDecrement(&removed->m_uiRefCount) == 0)
-                removed->unk08();
+                removed->DeleteThis();
 
             NiAVObject* previous = *out;
             if (previous != child)
@@ -793,19 +793,19 @@ void DetachChild_141b98ba0(NiNode* self, NiAVObject* target, NiAVObject** out)
                 _InterlockedIncrement(&child->m_uiRefCount);
                 *out = child;
                 if (previous != nullptr && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-                    previous->unk08();
+                    previous->DeleteThis();
             }
 
             NiAVObject_SetScenegraphChange(self);
             long count0 = _InterlockedDecrement(&child->m_uiRefCount);
             if (count0 != 0)
                 return;
-            child->unk08();
+            child->DeleteThis();
             return;
         }
 
         if (_InterlockedDecrement(&child->m_uiRefCount) == 0)
-            child->unk08();
+            child->DeleteThis();
     }
 
     NiAVObject* old = *out;
@@ -813,7 +813,7 @@ void DetachChild_141b98ba0(NiNode* self, NiAVObject* target, NiAVObject** out)
     {
         *out = nullptr;
         if (_InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->unk08();
+            old->DeleteThis();
     }
 }
 }   // namespace ns_NiNode_DetachChild_NiPointer
@@ -1261,17 +1261,17 @@ struct NiUpdateData
 
 struct NiTimeController
 {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
-    virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29();
+    virtual void v00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03();
+    virtual void v04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
+    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void Start(); virtual void Stop();
     virtual void Accept(NiUpdateData* v);
     char pad08[0x38];
     NiTimeController* m_spNext;        // 0x40

@@ -142,8 +142,8 @@ class BSISoundCategory
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
+    virtual void Matches();
+    virtual void GetCategoryVolume();
     virtual void Detach();      // 0x18
 };
 

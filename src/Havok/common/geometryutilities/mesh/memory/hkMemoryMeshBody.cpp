@@ -686,19 +686,19 @@ struct hkIndexedTransformSet;
 struct hkMemoryMeshBody
 {
     uint8_t pad0[0x50];
-    hkIndexedTransformSet* m50; // +0x50
+    hkIndexedTransformSet* m_transformSet_m_pntr; // +0x50
 };
 
 struct hkIndexedTransformSet
 {
     uint8_t pad0[0x50];
-    void* m50; // +0x50
+    void* m_indexMappings_m_data; // +0x50
 };
 
 
 void* hkMemoryMeshBody_getIndexMappings(hkMemoryMeshBody* apArg1)
 {
-    return apArg1->m50->m50;
+    return apArg1->m_transformSet_m_pntr->m_indexMappings_m_data;
 }
 }   // namespace ns_hkMemoryMeshBody_getIndexMappings
 

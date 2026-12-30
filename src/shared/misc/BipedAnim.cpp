@@ -2320,16 +2320,16 @@ class NiAVObject
 {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual Node* unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void* unk50();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void* IsTriShape();
 };
 
 struct Node
@@ -2358,7 +2358,7 @@ void BipedAnim_HideShowBufferedSkin(void* ctx, NiAVObject* object, uint32_t flag
     }
     else
     {
-        void* leaf = object->unk50();
+        void* leaf = object->IsTriShape();
         BipedAnim_HideShowSkinParts(ctx, leaf, flags, mode);
     }
 }
@@ -2998,53 +2998,53 @@ namespace ns_BipedAnim_lambda_1de7ca08_operator_call {
 
 struct bhkNPCollisionObject {
     virtual void unk000();
-    virtual void unk008();
-    virtual void unk010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk018();
     virtual void unk020();
-    virtual void unk028();
-    virtual void unk030();
-    virtual void unk038();
-    virtual void unk040();
-    virtual void unk048();
-    virtual void unk050();
-    virtual void unk058();
-    virtual void unk060();
-    virtual void unk068();
-    virtual void unk070();
-    virtual void unk078();
-    virtual void unk080();
-    virtual void unk088();
-    virtual void unk090();
-    virtual void unk098();
-    virtual void unk0a0();
-    virtual void unk0a8();
-    virtual void unk0b0();
-    virtual void unk0b8();
-    virtual void unk0c0();
-    virtual void unk0c8();
-    virtual void unk0d0();
-    virtual void unk0d8();
-    virtual void unk0e0();
-    virtual void unk0e8();
-    virtual void unk0f0();
-    virtual void unk0f8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject();
+    virtual void UpdateWorldData();
+    virtual void Initialize();
+    virtual void Convert();
+    virtual void LockMotionImpl();
     virtual void WritePointer(void* value);   // +0x168
-    virtual void unk170();
-    virtual void unk178();
+    virtual void AddToWorld();
+    virtual void RemoveFromWorld();
     virtual void WriteUInt(uint32_t value);   // +0x180
 };
 
@@ -4330,26 +4330,26 @@ extern unsigned char FixedStrings_strPrn[];
 
 struct NiAVObject {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual void* v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
 
     int BSVisit_TraverseScenegraphAVObjects_lambda_170789d2(void*** arg);
 };
@@ -4425,8 +4425,8 @@ struct Visitor {
 class NiAVObject {
 public:
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void* vf4();
 };
@@ -4513,14 +4513,14 @@ struct Geometry
 struct NiAVObject
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual Object3* unk20();  // +0x20
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual Geometry* unk40();  // +0x40
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual Geometry* IsGeometry();  // +0x40
 };
 
 struct Object3 : NiAVObject
@@ -4546,7 +4546,7 @@ struct Visitor
 
     BSVisitControl operator()(NiAVObject* obj) const
     {
-        Geometry* geom = obj->unk40();
+        Geometry* geom = obj->IsGeometry();
         if (geom)
             *found = geom->skinInstance != 0;
         return *found ? kStop : kContinue;
@@ -4643,13 +4643,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -4759,13 +4759,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -4808,14 +4808,14 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual Node* unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual Leaf* unk40();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual Leaf* IsGeometry();
 };
 
 struct Node {
@@ -4833,7 +4833,7 @@ int BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor(NiAVObject* object,
 {
     int result = 0;
     if (object) {
-        if (Leaf* leaf = object->unk40()) {
+        if (Leaf* leaf = object->IsGeometry()) {
             BGSDecalManager_RemoveAllDecalsFrom3D(BSTSingletonSDMBase_pinstanceS_BGSDecalManager, leaf);
         } else if (Node* node = object->unk20()) {
             uint32_t count = node->count;
@@ -6294,7 +6294,7 @@ struct NiRTTI
 struct NiObject
 {
     virtual void slot0();
-    virtual void slot1();
+    virtual void DeleteThis();
     virtual const NiRTTI* GetType() const;
     NiObject* NiObject_DynamicCast_BipedAnim(const NiRTTI* wanted);
 

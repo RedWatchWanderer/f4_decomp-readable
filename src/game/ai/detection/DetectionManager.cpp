@@ -1626,7 +1626,7 @@ struct Object4
 struct ActorKnowledge
 {
     virtual void vf0();
-    virtual void vf1(void*, void*);
+    virtual void DeleteThis(void*, void*);
     int m_uiRefCount;
 };
 
@@ -1655,7 +1655,7 @@ bool BSTPriorityQueue_Peek_NiPointer(Object* arElement, Object2* apArg1)
             long result = _InterlockedExchangeAdd((long*)&value5->m_uiRefCount, -1);
             if ((result - 1) == 0)
             {
-                value5->vf1(value4, apArg1);
+                value5->DeleteThis(value4, apArg1);
             }
         }
     }
@@ -1698,7 +1698,7 @@ struct Object4
 struct ActorKnowledge
 {
     virtual void vf0();
-    virtual void vf1(void*, void*);
+    virtual void DeleteThis(void*, void*);
     int m_uiRefCount;
 };
 
@@ -1728,7 +1728,7 @@ bool BSTBinaryHeap_PeekImpl_NiPointer(Object* arElement, Object2* apArg1)
             long result = _InterlockedExchangeAdd((long*)&value5->m_uiRefCount, -1);
             if ((result - 1) == 0)
             {
-                value5->vf1(value4, apArg1);
+                value5->DeleteThis(value4, apArg1);
             }
         }
     }

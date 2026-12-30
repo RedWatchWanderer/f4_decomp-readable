@@ -198,12 +198,12 @@ class InitActionI
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual uint32_t V6();
+    virtual void OnInit();
+    virtual void OnDetach();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void OnFinishLoadGame();
+    virtual uint32_t GetType();
 
     NodePtr upNext;             // 0x08
 };
@@ -222,7 +222,7 @@ InitActionI* ExtraInitActions::ExtraInitActions_Find(uint32_t id)
     InitActionI* result = 0;
     for (InitActionI* node = upHead; node; node = node->upNext)
     {
-        if (node->V6() == id)
+        if (node->GetType() == id)
         {
             result = node;
             break;
@@ -898,12 +898,12 @@ bool ExtraInitActions_lambda_17289d9e_helper_func_cdecl(void* const& item)
 namespace ns_InitActionI_ForEach_lambda_363e0d7d {
 struct InitActionI {
     virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual uint32_t f6();
+    virtual void OnInit();
+    virtual void OnDetach();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void OnFinishLoadGame();
+    virtual uint32_t GetType();
     InitActionI* upNext;
 };
 struct H { void* keyholder; InitActionI** out; };
@@ -911,7 +911,7 @@ struct H { void* keyholder; InitActionI** out; };
 void InitActionI_ForEach_lambda_363e0d7d(InitActionI* self, H* arg)
 {
     while (self) {
-        uint32_t v = self->f6();
+        uint32_t v = self->GetType();
         uint32_t key = *(uint32_t*)arg->keyholder;
         if (v == key)
             *arg->out = self;
@@ -934,8 +934,8 @@ struct EventPayload
 struct InitActionI
 {
 	virtual void Unk00();
-	virtual void Unk08();
-	virtual void Unk10();
+	virtual void OnInit();
+	virtual void OnDetach();
 	virtual void Notify(void* a_data);
 
 	InitActionI* upNext;  // 08

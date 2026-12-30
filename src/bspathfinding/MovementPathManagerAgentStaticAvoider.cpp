@@ -595,7 +595,7 @@ public:
     virtual void v03();
     virtual void WriteUInt32(uint32_t value);
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11();
+    virtual void v10(); virtual void DoWriteNumericID();
     virtual void WriteHandle(const void* handle);
 };
 

@@ -2281,16 +2281,16 @@ struct MoveData {
 struct bhkCharProxyController {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void processConstraintsCallback();
+    virtual void contactAddedCallback();
+    virtual void contactRemovedCallback();
+    virtual void characterInteractionCallback();
+    virtual void objectInteractionCallback();
+    virtual void shapeChangedCallback();
+    virtual void characterCallback();
+    virtual void triggerVolumeInteractionCallback();
     virtual void unk60();
     virtual void unk68();
     virtual void unk70();

@@ -5402,7 +5402,7 @@ void* GraphPhysicsStepListener_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x14163b9c0
 namespace ns_hkaSkeleton_LocalFrameOnBone_scalar_deleting_dtor {
 struct hkLocalFrame {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void Destroy();
+    virtual void v0(); virtual void v1(); virtual void getClassType(); virtual void Destroy();
     union { volatile long refs; struct { unsigned short count; unsigned short flags; } parts; };
 };
 struct Heap { virtual void v0(); virtual void v1(); virtual void Free(void*, unsigned __int64); };

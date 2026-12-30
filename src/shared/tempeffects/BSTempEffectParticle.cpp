@@ -560,7 +560,7 @@ struct BSTempEffectParticle {
     uint8_t unk00[0x30];
     NiAVObject* inner;
     uint8_t unk38[0xa8];
-    void* unkE0;
+    void* pDecalImpactData;
     uint8_t unkE8[8];
     uint8_t unkF0[8];
     uint8_t unkF8[8];
@@ -589,10 +589,10 @@ void BSTempEffectParticle_StartSounds(BSTempEffectParticle* owner)
     uint32_t result;
     BSTempEffectParticle_StopSounds(owner);
     NiAVObject* inner = owner->inner;
-    if (inner && owner->unkE0)
+    if (inner && owner->pDecalImpactData)
     {
         ImpactSoundData request;
-        request.unkE0 = owner->unkE0;
+        request.unkE0 = owner->pDecalImpactData;
         request.innerData = inner->unkA0;
         request.inner = inner;
         request.pSoundHandle1 = owner->unkF0;

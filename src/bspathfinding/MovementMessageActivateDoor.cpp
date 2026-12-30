@@ -117,10 +117,10 @@ struct Arg;
 // Takes the forwarded argument.  src: reasoned name
 struct BSPathingDoor {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void GetType();
+    virtual void GetNumericID();
+    virtual void Write();
+    virtual void Read();
     virtual void Handle(Arg* arg) = 0;  // vtable +0x28
 };
 
@@ -407,19 +407,19 @@ class BSPathingDoor
 {
 public:
 	virtual void Unk_00();
-	virtual void Unk_08();
-	virtual void Unk_10();
-	virtual void Unk_18();
-	virtual void Unk_20();
-	virtual void Unk_28();
-	virtual void Unk_30();
-	virtual void Unk_38();
-	virtual void Unk_40();
-	virtual void Unk_48();
-	virtual void Unk_50();
-	virtual void Unk_58();
-	virtual void Unk_60();
-	virtual void Unk_68();
+	virtual void GetType();
+	virtual void GetNumericID();
+	virtual void Write();
+	virtual void Read();
+	virtual void FixupNumericID();
+	virtual void IsOpen();
+	virtual void IsClosed();
+	virtual void IsOpening();
+	virtual void IsClosing();
+	virtual void GetThisSideDoorLoc();
+	virtual void GetOtherSideDoorLoc();
+	virtual void GetThisSideHeading();
+	virtual void GetOtherSideHeading();
 	virtual float GetSpeed();
 };
 
@@ -518,14 +518,14 @@ struct FoundObject {
 
 struct IMovementControllerRegisterInterface {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void RegisterInterface() = 0;
     virtual void unk10() = 0;
     virtual FoundObject* unk18(void* filter) = 0;
 };
 
 struct IMovementParameters {
     virtual void unk00() = 0;
-    virtual float unk08() = 0;
+    virtual float GetMaxSpeed() = 0;
 };
 
 struct BSPathingRequest {
@@ -589,7 +589,7 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, Path
             *out = 0.0f;
             return true;
         }
-        float value = context->provider->spDefaultParameters->unk08();
+        float value = context->provider->spDefaultParameters->GetMaxSpeed();
         *out = IMovementState_DenormalizeSpeed(context->rMovementState, value);
         return true;
     }

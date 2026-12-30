@@ -136,10 +136,10 @@ struct hkBlockStreamAllocator
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5(void*, int);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void blockAllocBatch();
+    virtual void blockFreeBatch(void*, int);
 };
 
 
@@ -147,7 +147,7 @@ void hkThreadLocalBlockStreamAllocator::clear()
 {
     if (m_numFreeBlocks != 0)
     {
-        m_blockStreamAllocator->vf5(&m18, m_numFreeBlocks);
+        m_blockStreamAllocator->blockFreeBatch(&m18, m_numFreeBlocks);
         m_numFreeBlocks = 0;
     }
 }

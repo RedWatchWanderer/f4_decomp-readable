@@ -6648,58 +6648,58 @@ struct Node;
 class NiAVObject {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual Node* unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual void unk198();
-    virtual void unk1a0(int flag);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData(int flag);
 };
 
 struct Node {
@@ -6713,7 +6713,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_d2bf2f59(NiAVObject* object, void
 {
     int result = 0;
     if (object) {
-        object->unk1a0(0);
+        object->UpdateWorldData(0);
         Node* node = object->unk20();
         if (node) {
             uint32_t count = node->count;
@@ -12528,14 +12528,14 @@ struct ExtraLight
 struct BSLight
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
 struct NiLight
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -12556,7 +12556,7 @@ void* ExtraLight_scalar_deleting_dtor(ExtraLight* apArg1, int apArg2)
         long count0 = _InterlockedDecrement((long*)&apArg1->LightData_spBSLight->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     if (apArg1->LightData_spLight != 0)
@@ -12564,7 +12564,7 @@ void* ExtraLight_scalar_deleting_dtor(ExtraLight* apArg1, int apArg2)
         NiLight* value3 = apArg1->LightData_spLight;
         if (_InterlockedDecrement((long*)&apArg1->LightData_spLight->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     apArg1->m0 = BSExtraData_vftable;

@@ -1808,11 +1808,11 @@ struct hknpCharacterRigidBodyListener
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6(void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void filterContactPoint();
+    virtual void onPostCollide();
+    virtual void onPostSolve(void*);
 };
 
 
@@ -1820,7 +1820,7 @@ void hknpCharacterRigidBody::onPostSolveSignal()
 {
     if (m_listener != 0)
     {
-        m_listener->vf6(this);
+        m_listener->onPostSolve(this);
         return;
     }
 }
@@ -3237,9 +3237,9 @@ struct ContactPointInfo { __m128 normal, velocity; float friction, upFriction, d
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array

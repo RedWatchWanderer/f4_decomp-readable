@@ -716,7 +716,7 @@ struct NiPSysModifierCtlr
 struct NiInterpolator
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -738,7 +738,7 @@ void* NiPSysModifierCtlr_scalar_deleting_dtor(NiPSysModifierCtlr* apArg1, int ap
         NiInterpolator* value2 = apArg1->m_spInterpolator;
         if (_InterlockedDecrement((long*)&apArg1->m_spInterpolator->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);

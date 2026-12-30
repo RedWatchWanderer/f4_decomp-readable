@@ -6891,14 +6891,14 @@ struct CombatMagicCasterReanimate
 struct CombatProjectileAimController
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
 struct CombatInventoryItemMagic
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -6920,7 +6920,7 @@ void* CombatMagicCasterReanimate_scalar_deleting_dtor(CombatMagicCasterReanimate
         long count0 = _InterlockedDecrement((long*)&apArg1->spAimController->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     CombatInventoryItemMagic* value3 = apArg1->spMagicItem;
@@ -6929,7 +6929,7 @@ void* CombatMagicCasterReanimate_scalar_deleting_dtor(CombatMagicCasterReanimate
     {
         if (_InterlockedDecrement((long*)&value3->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     CombatObjectBase_dtor(apArg1);

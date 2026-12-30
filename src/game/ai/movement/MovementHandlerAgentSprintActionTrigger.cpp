@@ -264,10 +264,10 @@ struct MovementHandlerAgentSprintActionTrigger
 struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void RegisterInterface();
     virtual void vf2();
     virtual void vf3();
-    virtual void* vf4(void*);
+    virtual void* UnregisterInterface(void*);
 };
 
 extern int IMovementSetSprinting_QClassType_local_static_guard;
@@ -286,7 +286,7 @@ void MovementHandlerAgentSprintActionTrigger_UnregisterWithController(MovementHa
             BSFixedString_ctor_char(IMovementSetSprinting_QClassType_typeString, "IMovementSetSprinting");
             atexit_atonexit(atexit_IMovementSetSprinting_QClassType_typeString);
         }
-        apArg1->pRegisterInterface->vf4(IMovementSetSprinting_QClassType_typeString);
+        apArg1->pRegisterInterface->UnregisterInterface(IMovementSetSprinting_QClassType_typeString);
         apArg1->pRegisterInterface = 0;
     }
 }
@@ -337,7 +337,7 @@ class IMovementState
 
 public:
 	virtual void V0();
-	virtual unsigned int V1();
+	virtual unsigned int DoGetNumericID();
 };
 
 struct Result1
@@ -362,7 +362,7 @@ Result2* Actor_GetActorHandle(Result1*, void*);
 void MovementHandlerAgentSprintActionTrigger_Activate(MovementHandlerAgentSprintActionTrigger* apThis)
 {
 	Local8 kLocal8;
-	unsigned int r0 = apThis->pMovementState->V1();
+	unsigned int r0 = apThis->pMovementState->DoGetNumericID();
 	unsigned int v0 = (unsigned int)r0;
 	apThis->MyID = (unsigned int)r0;
 	Result1* formByNumericID = TESForm_GetFormByNumericID(v0);
@@ -433,37 +433,37 @@ namespace ns_MovementHandlerAgentSprintActionTrigger_GetIsSprinting {
 class IMovementState {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();  // F8
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
+    virtual void DoGetMovementRadius();
+    virtual void DoGetMovementWidth();
+    virtual void DoGetMovementLength();
+    virtual void DoGetMovementHeight();
+    virtual void DoGetMovementPitch();
+    virtual void DoGetLookingHeight();
+    virtual void DoGetPathingRadius();
+    virtual void DoMakeDefaultMovementParameters();
+    virtual void DoGetDefaultMovementParameters();
+    virtual void DoGetFlightAngleGain();
+    virtual void DoGetCharacterState();
+    virtual void DoGetUseVelocityObstacles();
+    virtual void DoGetCollisionFilter();
+    virtual void DoCanRotate();
+    virtual void DoUpdatePathingRequest();
+    virtual void DoGetFaceTargetSource();
+    virtual void DoGetFaceTargetAllowRoll();
+    virtual void DoShouldDecelerateToStop();
+    virtual void DoGetMaxAngles();
+    virtual void DoGetLookingLocation();
+    virtual void DoGetSprinting();  // F8
 };
 
 struct MovementHandlerAgentSprintActionTrigger {
@@ -476,7 +476,7 @@ struct MovementHandlerAgentSprintActionTrigger {
 
 void MovementHandlerAgentSprintActionTrigger::MovementHandlerAgentSprintActionTrigger_GetIsSprinting()
 {
-    inner->Unk1F();
+    inner->DoGetSprinting();
 }
 }   // namespace ns_MovementHandlerAgentSprintActionTrigger_GetIsSprinting
 

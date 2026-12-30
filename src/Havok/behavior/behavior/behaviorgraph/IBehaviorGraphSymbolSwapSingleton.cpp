@@ -22,8 +22,8 @@ struct hkbSymbolIdMap
 {
     virtual void unk00();
     virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual uint32_t Adjust(uint32_t value); // slot 4
 };
 

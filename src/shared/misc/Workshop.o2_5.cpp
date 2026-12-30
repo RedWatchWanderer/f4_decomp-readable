@@ -468,18 +468,18 @@ unsigned int AddUnique(LocalBSTArray<T, U>& aArray, const T& aValue);
 class TESObjectREFR {
 public:
     virtual void vf0() = 0;
-    virtual void vf1() = 0;
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4() = 0;
+    virtual void GetFormComponentType() = 0;
+    virtual void InitializeDataComponent() = 0;
+    virtual void ClearDataComponent() = 0;
+    virtual void InitComponent() = 0;
     virtual void vf5() = 0;
     virtual void vf6() = 0;
-    virtual void vf7() = 0;
-    virtual void vf8() = 0;
-    virtual void vf9() = 0;
-    virtual void vf10() = 0;
-    virtual void vf11() = 0;
-    virtual void vf12() = 0;
+    virtual void InitializeData() = 0;
+    virtual void ClearData() = 0;
+    virtual void Load() = 0;
+    virtual void LoadPartial() = 0;
+    virtual void LoadEdit() = 0;
+    virtual void CreateDuplicateForm() = 0;
     virtual void updateRefs(unsigned int) = 0;
 
     char pad0[0x100 - 8];

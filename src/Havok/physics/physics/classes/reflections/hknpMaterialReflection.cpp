@@ -141,7 +141,7 @@ struct hknpMaterialDescriptor;
 struct hknpMaterialDescriptor
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* m_material_m_pntr; // +0x8
 };
 
 void hkStringPtr_dtor(void*);
@@ -167,11 +167,11 @@ static inline void HkRemoveReference(void* p)
 
 void hknpMaterialDescriptor_dtor(hknpMaterialDescriptor* apArg1)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->m_material_m_pntr != 0)
     {
-        HkRemoveReference(apArg1->m8);
+        HkRemoveReference(apArg1->m_material_m_pntr);
     }
-    apArg1->m8 = 0;
+    apArg1->m_material_m_pntr = 0;
     hkStringPtr_dtor(apArg1);
 }
 }   // namespace ns_hknpMaterialDescriptor_dtor
@@ -204,7 +204,7 @@ struct Object3;
 struct hknpMaterialDescriptor
 {
     uint8_t pad0[0x8];
-    void* m8; // +0x8
+    void* m_material_m_pntr; // +0x8
 };
 
 struct Object2
@@ -245,11 +245,11 @@ static inline void HkRemoveReference(void* p)
 
 hknpMaterialDescriptor* hknpMaterialDescriptor_scalar_deleting_dtor(hknpMaterialDescriptor* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->m_material_m_pntr != 0)
     {
-        HkRemoveReference(apArg1->m8);
+        HkRemoveReference(apArg1->m_material_m_pntr);
     }
-    apArg1->m8 = 0;
+    apArg1->m_material_m_pntr = 0;
     hkStringPtr_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {

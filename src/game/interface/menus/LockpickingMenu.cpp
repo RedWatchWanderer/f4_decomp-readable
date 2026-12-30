@@ -366,8 +366,8 @@ class LockpickingMenu;
 class ThumbstickEvent {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual const BSFixedString* v02();
+    virtual void HasIDCode();
+    virtual const BSFixedString* QUserEvent();
 
     uint8_t unk08[0x1c];
     uint32_t eHandled;   // 24
@@ -397,13 +397,13 @@ void LockpickingMenu_RotateLockInputHelper(LockpickingMenu* menu, float value); 
 void LockpickingMenu_HandleEvent_ThumbstickEvent(LockpickingInputHandler* handler, ThumbstickEvent* event)
 {
     if (!reinterpret_cast<LockpickingInputHandlerView*>(handler)->unk1A2 &&
-        *reinterpret_cast<const void* const*>(event->v02()) == strRotatePick) {
+        *reinterpret_cast<const void* const*>(event->QUserEvent()) == strRotatePick) {
         float value = event->fXValue;
         LockpickingMenu_RotateLockpick(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), value * value * value * fPickRotationSpeed_uValue_str * appTimer_fRealTimeDelta);
         event->eHandled = 2;
         return;
     }
-    if (*reinterpret_cast<const void* const*>(event->v02()) == strRotateLock) {
+    if (*reinterpret_cast<const void* const*>(event->QUserEvent()) == strRotateLock) {
         LockpickingMenu_RotateLockInputHelper(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), event->fXValue);
     }
     event->eHandled = 2;
@@ -468,8 +468,8 @@ class LockpickingMenu;
 class ButtonEvent {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual const BSFixedString* v02();
+    virtual void HasIDCode();
+    virtual const BSFixedString* QUserEvent();
 
     uint8_t unk08[0x1c];
     uint32_t eHandled;   // 24
@@ -489,7 +489,7 @@ void IMenu_HandleEvent(LockpickingInputHandler* handler, ButtonEvent* event);   
 // For its control, turns the pick by the event's value and marks the event handled; other events go to the base.
 void LockpickingMenu_HandleEvent_ButtonEvent(LockpickingInputHandler* handler, ButtonEvent* event)
 {
-    if (*reinterpret_cast<const void* const*>(event->v02()) == strRotateLock) {
+    if (*reinterpret_cast<const void* const*>(event->QUserEvent()) == strRotateLock) {
         LockpickingMenu_RotateLockInputHelper(reinterpret_cast<LockpickingMenu*>(reinterpret_cast<char*>(handler) - 0x10), event->fValue);
         event->eHandled = 2;
         return;

@@ -185,10 +185,10 @@ public:
     virtual void Unknown20();
     virtual void Unknown28();
     virtual void Unknown30();
-    virtual void Unknown38();
-    virtual void Unknown40();
-    virtual void Unknown48();
-    virtual void Unknown50();
+    virtual void RegisterFixedString();
+    virtual void RegisterSaveObject();
+    virtual void ChangeObject();
+    virtual void GetLinkIDFromObject();
     virtual bool Process(void* object);   // 0x58
 };
 
@@ -649,7 +649,7 @@ extern "C" long _InterlockedDecrement(long* value);
 struct NiInterpolator
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -665,7 +665,7 @@ void NiSingleInterpController_dtor(NiSingleInterpController* object)
 {
     NiInterpolator* refCounted = object->m_spInterpolator;
     if (refCounted != NULL && _InterlockedDecrement(&refCounted->m_uiRefCount) == 0)
-        refCounted->unknown008();
+        refCounted->DeleteThis();
     NiTimeController_dtor(object);
 }
 }   // namespace ns_NiSingleInterpController_dtor

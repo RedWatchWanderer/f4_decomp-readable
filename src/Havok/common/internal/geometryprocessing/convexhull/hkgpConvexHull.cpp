@@ -3364,15 +3364,15 @@ void insertUniqueFaceEdge_2(
 namespace ns_hkMemoryAllocator_bufAlloc_EdgeCollapseData {
 struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* value);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* value);
 };
 
 void* hkMemoryAllocator_bufAlloc_EdgeCollapseData(hkMemoryAllocator* object, uint32_t& value)
 {
     int scaled = value << 5;
-    void* result = object->unknown018(&scaled);
+    void* result = object->bufAlloc(&scaled);
     value = scaled / 32;
     return result;
 }
@@ -8181,9 +8181,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkVector4f {
 class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 

@@ -765,7 +765,7 @@ void BSTScatterTableBase_SetAtImpl_NiPoint3_uint_BSTScatterTableKernel(A* self, 
 // @f4 0x14027da50
 namespace ns_hkMemoryAllocator_bufAlloc_unsigned_char {
 struct hkMemoryAllocator {
- virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void* allocate(int&);
+ virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void* allocate(int&);
  unsigned char* hkMemoryAllocator_bufAlloc_unsigned_char(int& count);
 };
 // Returns byte storage and the actual allocated capacity.
@@ -781,8 +781,8 @@ typedef __m128 Element;
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* AllocateBufferWithSize(int& bytes);
     Element* hkMemoryAllocator_bufAlloc_hkVector4f(int& count);
 };

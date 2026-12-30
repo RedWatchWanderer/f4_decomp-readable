@@ -8,18 +8,18 @@ int __cdecl NiBoolKey_GenInterp(float fValue, void* uiArg1, unsigned int uiArg2,
 struct NiBoolData
 {
     unsigned char prefix[0x10];
-    unsigned int unk08;
-    void* unk0c;
-    unsigned int unk10;
-    unsigned char unk14;
+    unsigned int m_uiNumKeys;
+    void* m_pkKeys;
+    unsigned int m_eType;
+    unsigned char m_ucKeySize;
 };
 struct NiBoolInterpolator
 {
     unsigned char prefix[0x10];
-    float unk08;
+    float m_fLastTime;
     unsigned int reserved;
-    unsigned char unk0c;
-    NiBoolData* unk10;
+    unsigned char m_bBoolValue;
+    NiBoolData* m_spBoolData_m_pObject;
     unsigned char unk14;
     bool __thiscall NiBoolInterpolator_Update_bool(float fValue, int iValue, unsigned char* pOut);
 };
@@ -27,11 +27,11 @@ bool __thiscall NiBoolInterpolator::NiBoolInterpolator_Update_bool(float fValue,
 
 {
 
-    if (unk08 == fValue)
+    if (m_fLastTime == fValue)
 
     {
 
-        if (unk0c == NiInterpolator_INVALID_BOOL)
+        if (m_bBoolValue == NiInterpolator_INVALID_BOOL)
 
         {
 
@@ -41,37 +41,37 @@ bool __thiscall NiBoolInterpolator::NiBoolInterpolator_Update_bool(float fValue,
 
         }
 
-        *pucOut = (unk0c != 0);
+        *pucOut = (m_bBoolValue != 0);
 
         return true;
 
     }
 
-    NiBoolData* pData = unk10;
+    NiBoolData* pData = m_spBoolData_m_pObject;
 
     if (pData != 0)
 
     {
 
-        unsigned int uiOther = pData->unk10;
+        unsigned int uiOther = pData->m_eType;
 
-        unsigned int ItemUpdateArray = pData->unk08;
+        unsigned int ItemUpdateArray = pData->m_uiNumKeys;
 
-        unsigned char ucFlag = pData->unk14;
+        unsigned char ucFlag = pData->m_ucKeySize;
 
-        void* uiKey = pData->unk0c;
+        void* uiKey = pData->m_pkKeys;
 
         if (ItemUpdateArray > 0)
 
         {
 
-            unk0c = ((unsigned char)NiBoolKey_GenInterp(fValue, uiKey, uiOther, ItemUpdateArray, &unk14, ucFlag) != 0);
+            m_bBoolValue = ((unsigned char)NiBoolKey_GenInterp(fValue, uiKey, uiOther, ItemUpdateArray, &unk14, ucFlag) != 0);
 
         }
 
     }
 
-    if (unk0c == NiInterpolator_INVALID_BOOL)
+    if (m_bBoolValue == NiInterpolator_INVALID_BOOL)
 
     {
 
@@ -81,9 +81,9 @@ bool __thiscall NiBoolInterpolator::NiBoolInterpolator_Update_bool(float fValue,
 
     }
 
-    *pucOut = (unk0c != 0);
+    *pucOut = (m_bBoolValue != 0);
 
-    unk08 = fValue;
+    m_fLastTime = fValue;
 
     return true;
 

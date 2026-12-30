@@ -1945,7 +1945,7 @@ struct FilterItem {
 class IKeywordFormBase {
 public:
     virtual ~IKeywordFormBase();
-    virtual void v08();
+    virtual void HasKeyword();
     virtual void GetItems(void* apOutArray, bool aFlag);
 };
 

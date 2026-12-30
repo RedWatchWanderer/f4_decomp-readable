@@ -214,12 +214,12 @@ class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
+    virtual void SaveGame();
     virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
 };
 

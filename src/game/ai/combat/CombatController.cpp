@@ -2153,10 +2153,10 @@ struct Object2
 struct CombatAimController
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void vf5();
     virtual unsigned char vf6(void*, void*, void*);
     uint8_t pad8[0x2c];
@@ -4419,18 +4419,18 @@ namespace ns_CombatController_RemoveCombatArea {
 class CombatArea {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Unk05();
     virtual void Unk06();
     virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
+    virtual void CheckStraightLine();
+    virtual void GetWorldLocation();
+    virtual void SetupPathingRequest();
+    virtual void CalculateDistance();
+    virtual void Update();
     virtual void OnRemoved();  // slot 0xd
 };
 

@@ -6,19 +6,19 @@ namespace ns_TESFaction_GetPCAnEnemy {
 // Object whose refresh request is stored as a single bit in its flag word.
 struct TESFaction {
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v05();
     virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13(int mode);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange(int mode);
 
     char pad0[0x50];
     uint32_t unusedBits : 3;
@@ -55,7 +55,7 @@ bool TESFaction_GetPCAnEnemy(TESFaction* self)
         }
 
         self->pending = 0;
-        self->v13(2);
+        self->AddChange(2);
         ProcessLists_RemoveCrimeFactionCrime(BSTSingletonSDMBase_pinstanceS_ProcessLists, self);
         Actor_ClearCachedFactionFightReaction_bool(pPlayer_2, true);
         return false;

@@ -650,7 +650,7 @@ namespace ns_TESWeather_ClearData {
 class TESModel {
 public:
     virtual ~TESModel();
-    virtual void Slot1();
+    virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
 };

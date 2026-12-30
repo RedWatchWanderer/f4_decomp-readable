@@ -274,7 +274,7 @@ public:
 	virtual void Unk08();
 	virtual void Unk09();
 	virtual void Unk0A();
-	virtual void Unk0B();
+	virtual void DoWriteNumericID();
 	virtual void Serialize12(void* a_value);
 	virtual void Serialize13(void* a_value);
 };
@@ -319,10 +319,10 @@ struct BSPathingStreamRead {
     virtual void Slot12();
     virtual void ReadFloat(float* value);       // 13
     virtual void ReadValue(void* value);        // 14
-    virtual void Slot15();
+    virtual void DoReadPlayIdleResult();
     virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
+    virtual void GetType();
+    virtual void GetStaticDataVersionNumber();
     virtual uint32_t GetVersion();              // 19
 };
 

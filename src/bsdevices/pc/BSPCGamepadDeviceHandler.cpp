@@ -81,21 +81,21 @@ void BSPCGamepadDeviceHandler_dtor(BSPCGamepadDeviceHandler* self)
 namespace ns_BSPCGamepadDeviceHandler_Initialize {
 class BSPCGamepadDeviceHandler {
 public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
+    virtual void Initialize();
+    virtual void Poll();
+    virtual void Shutdown();
+    virtual void IsConnected();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
+    virtual void ClearInputState();
+    virtual void SetVibration();
+    virtual void SetDirectionRepeatRates();
+    virtual void RestoreDirectionRepeatRates();
+    virtual void SetDeviceLight();
+    virtual void ResetDeviceLight();
+    virtual void IsRemoteController();
+    virtual void NormalizeThumbstickValue();
+    virtual void DoEnableListeningMode();
+    virtual void FindConnectedGamepadID();
 };
 
 void scePadInit(BSPCGamepadDeviceHandler* object);
@@ -104,7 +104,7 @@ void scePadInit(BSPCGamepadDeviceHandler* object);
 void BSPCGamepadDeviceHandler_Initialize(BSPCGamepadDeviceHandler* object)
 {
     scePadInit(object);
-    object->Slot14();
+    object->FindConnectedGamepadID();
 }
 }   // namespace ns_BSPCGamepadDeviceHandler_Initialize
 
@@ -174,8 +174,8 @@ namespace ns_BSPCGamepadDeviceHandler_Shutdown {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
 struct BSPCGamepadDeviceDelegate {
-    virtual void Unknown00();
-    virtual void Unknown01();
+    virtual void Initialize();
+    virtual void Poll();
     virtual void Handle(Arg* arg) = 0;  // vtable +0x10
 };
 
@@ -201,10 +201,10 @@ namespace ns_BSPCGamepadDeviceHandler_ClearInputState {
 // The forwarded object's slot at vtable +0x28 is modelled as onDeviceChange.
 class BSPCGamepadDeviceDelegate {
 public:
-    virtual void slot0() {}
-    virtual void slot1() {}
-    virtual void slot2() {}
-    virtual void slot3() {}
+    virtual void Initialize() {}
+    virtual void Poll() {}
+    virtual void Shutdown() {}
+    virtual void IsConnected() {}
     virtual void slot4() {}
     virtual void onDeviceChange() {}
 };
@@ -229,12 +229,12 @@ namespace ns_BSPCGamepadDeviceHandler_SetVibration {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
 struct BSPCGamepadDeviceDelegate {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void Initialize();
+    virtual void Poll();
+    virtual void Shutdown();
+    virtual void IsConnected();
     virtual void Unknown04();
-    virtual void Unknown05();
+    virtual void ClearInputState();
     virtual void Handle(Arg* arg) = 0;  // vtable +0x30
 };
 
@@ -259,13 +259,13 @@ namespace ns_BSPCGamepadDeviceHandler_SetDirectionRepeatRates {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
 struct BSPCGamepadDeviceDelegate {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void Initialize();
+    virtual void Poll();
+    virtual void Shutdown();
+    virtual void IsConnected();
     virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void ClearInputState();
+    virtual void SetVibration();
     virtual void Handle(Arg* arg) = 0;  // vtable +0x38
 };
 
@@ -290,14 +290,14 @@ namespace ns_BSPCGamepadDeviceHandler_RestoreDirectionRepeatRates {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
 struct BSPCGamepadDeviceDelegate {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void Initialize();
+    virtual void Poll();
+    virtual void Shutdown();
+    virtual void IsConnected();
     virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
+    virtual void ClearInputState();
+    virtual void SetVibration();
+    virtual void SetDirectionRepeatRates();
     virtual void Handle(Arg* arg) = 0;  // vtable +0x40
 };
 
@@ -322,15 +322,15 @@ namespace ns_BSPCGamepadDeviceHandler_SetDeviceLight {
 struct Arg;
 // Takes the forwarded argument.  src: reasoned name
 struct BSPCGamepadDeviceDelegate {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void Initialize();
+    virtual void Poll();
+    virtual void Shutdown();
+    virtual void IsConnected();
     virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void ClearInputState();
+    virtual void SetVibration();
+    virtual void SetDirectionRepeatRates();
+    virtual void RestoreDirectionRepeatRates();
     virtual void Handle(Arg* arg) = 0;  // vtable +0x48
 };
 

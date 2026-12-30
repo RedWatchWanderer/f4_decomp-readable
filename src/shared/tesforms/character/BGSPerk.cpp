@@ -1782,8 +1782,8 @@ struct PerkData
 class BGSPerkEntry
 {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06();
+    virtual void CheckConditionFilters(); virtual void GetFunction(); virtual void GetFunctionData(); virtual void V03();
+    virtual void GetType(); virtual void ClearData(); virtual void InitItem();
     virtual bool Load(TESFile* file);    // +0x38
 
     uint8_t cRank;                // +0x08

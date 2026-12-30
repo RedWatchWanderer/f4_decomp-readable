@@ -880,8 +880,8 @@ public:
 	{
 		Block* m_next;       // 00
 		char* m_start;       // 08
-		uint64_t unk10;      // 10
-		uint64_t unk18;      // 18
+		uint64_t m_lastIncrementalBlock;      // 10
+		uint64_t m_activeBlocks;      // 18
 	};
 
 	size_t _calculateBlockAllocatedSize(Block* cur) const;

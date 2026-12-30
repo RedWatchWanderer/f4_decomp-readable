@@ -37,34 +37,34 @@ namespace ns_NiCollisionObject_RegisterStreamables {
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
     virtual void Notify(void* value);  // slot 29
 };
 struct NiCollisionObject {
@@ -102,11 +102,11 @@ public:
 	virtual void V4();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11(unsigned __int64);
+	virtual void RegisterFixedString();
+	virtual void RegisterSaveObject();
+	virtual void ChangeObject();
+	virtual void GetLinkIDFromObject();
+	virtual void SaveLinkID(unsigned __int64);
 };
 
 struct NiCollisionObject
@@ -120,7 +120,7 @@ void NiObject_SaveBinary();
 void NiCollisionObject_SaveBinary(NiCollisionObject* apThis, NiStream* apArg1)
 {
 	NiObject_SaveBinary();
-	apArg1->V11(apThis->m_pkSceneObject);
+	apArg1->SaveLinkID(apThis->m_pkSceneObject);
 }
 }   // namespace ns_NiCollisionObject_SaveBinary
 

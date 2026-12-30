@@ -770,16 +770,16 @@ struct MovementAgentPathFollowerStandard
 struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void RegisterInterface();
     virtual void vf2();
     virtual void vf3();
-    virtual void* vf4(void*);
+    virtual void* UnregisterInterface(void*);
 };
 
 struct NiNode
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -870,8 +870,8 @@ void MovementAgentPathFollowerStandard_dtor(MovementAgentPathFollowerStandard* a
     apArg1->m48 = MovementAgentPathFollowerStandard_vftable_IMovementTweenerAgent;
     if (apArg1->pRegisterInterface != 0)
     {
-        apArg1->pRegisterInterface->vf4(IMovementQueryPathFollowing_TypeString);
-        apArg1->pRegisterInterface->vf4(IMovementSetPathFollowing_TypeString);
+        apArg1->pRegisterInterface->UnregisterInterface(IMovementQueryPathFollowing_TypeString);
+        apArg1->pRegisterInterface->UnregisterInterface(IMovementSetPathFollowing_TypeString);
         apArg1->pRegisterInterface = 0;
     }
     if (apArg1->spCurrentStateDebugGeometry != 0)
@@ -880,7 +880,7 @@ void MovementAgentPathFollowerStandard_dtor(MovementAgentPathFollowerStandard* a
         long count0 = _InterlockedDecrement((long*)&apArg1->spCurrentStateDebugGeometry->m_uiRefCount);
         if (count0 == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if (apArg1->spPathDebugGeometry != 0)
@@ -1149,7 +1149,7 @@ public:
 // src: reasoned layout from this function: the blackboard (slot 3 finds a key's value)
 class IMovementControllerRegisterInterface {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02();
+    virtual void v00(); virtual void RegisterInterface(); virtual void v02();
     virtual FollowerBlackboardValue* v03(const void* key);
 };
 
@@ -2682,7 +2682,7 @@ struct IdleResult
 struct IMovementControllerRegisterInterface
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void RegisterInterface() = 0;
     virtual void unk10() = 0;
     virtual IdleResult* getInterface(void* type) = 0;
 };
@@ -3154,7 +3154,7 @@ namespace ns_MovementAgentPathFollowerStandard_StartPlayStartIdleState {
 struct IMovementPlayIdleResult
 {
     virtual ~IMovementPlayIdleResult();
-    virtual void Unk01();
+    virtual void OnPlayIdleResult();
     virtual void AddRef();
     virtual int Release();
 };
@@ -3317,37 +3317,37 @@ struct InterfaceD {
 
 struct IMovementControllerRegisterInterface {
     virtual void unk00();
-    virtual void unk08();
+    virtual void RegisterInterface();
     virtual void unk10();
     virtual InterfaceD* unk18(void* arg);
 };
 
 struct IMovementState {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual bool unkc0();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
+    virtual void DoGetMovementRadius();
+    virtual void DoGetMovementWidth();
+    virtual void DoGetMovementLength();
+    virtual void DoGetMovementHeight();
+    virtual void DoGetMovementPitch();
+    virtual void DoGetLookingHeight();
+    virtual void DoGetPathingRadius();
+    virtual void DoMakeDefaultMovementParameters();
+    virtual void DoGetDefaultMovementParameters();
+    virtual void DoGetFlightAngleGain();
+    virtual void DoGetCharacterState();
+    virtual void DoGetUseVelocityObstacles();
+    virtual void DoGetCollisionFilter();
+    virtual bool DoCanRotate();
 };
 
 struct SubObjectB {
@@ -3381,7 +3381,7 @@ bool BSPathingFaceTarget_HasFaceTarget(void* arg);
 
 bool MovementAgentPathFollowerStandard::ShouldRotateAtGoal()
 {
-    if (pMovementState->unkc0()) {
+    if (pMovementState->DoCanRotate()) {
         IMovementControllerRegisterInterface* holder = pRegisterInterface;
         InterfaceD* item = 0;
         bool flag = holder != 0 && (item = holder->unk18(&IMovementQueryState_TypeString)) != 0 &&

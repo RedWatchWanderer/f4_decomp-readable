@@ -625,14 +625,14 @@ struct NiPathController
 struct NiPosData
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
 struct NiFloatData
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -651,7 +651,7 @@ void NiPathController_dtor(NiPathController* apArg1)
         long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     if (apArg1->m_spPctData != 0)
@@ -660,7 +660,7 @@ void NiPathController_dtor(NiPathController* apArg1)
         apArg1->m_spPctData = 0;
         if (_InterlockedDecrement((long*)&value3->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     NiFree_NiMemoryDefines(apArg1->m_pfPartialLength);
@@ -669,7 +669,7 @@ void NiPathController_dtor(NiPathController* apArg1)
         NiFloatData* value6 = apArg1->m_spPctData;
         if (_InterlockedDecrement((long*)&apArg1->m_spPctData->m_uiRefCount) == 0)
         {
-            value6->vf1();
+            value6->DeleteThis();
         }
     }
     if (apArg1->m_spPathData != 0)
@@ -677,7 +677,7 @@ void NiPathController_dtor(NiPathController* apArg1)
         NiPosData* value8 = apArg1->m_spPathData;
         if (_InterlockedDecrement((long*)&apArg1->m_spPathData->m_uiRefCount) == 0)
         {
-            value8->vf1();
+            value8->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);
@@ -1448,9 +1448,9 @@ struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
@@ -1467,9 +1467,9 @@ struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
@@ -1556,10 +1556,10 @@ struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual uint64_t unknown028(uint64_t value, uint64_t count);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -1572,7 +1572,7 @@ struct NiStream
 void NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathController(NiStream* object, uint64_t value)
 {
     NiBinaryStream* subObject = object->m_pkIstr;
-    uint64_t result = subObject->unknown028(value, 2);
+    uint64_t result = subObject->DoRead(value, 2);
     subObject->m_uiAbsoluteCurrentPos += result;
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathController
@@ -1832,8 +1832,8 @@ struct Node;
 struct NiObjectNET
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
+    virtual void DeleteThis();
+    virtual Node* GetRTTI();
 };
 
 struct NiPathController
@@ -1855,7 +1855,7 @@ bool NiPathController_TargetIsRequiredType(NiPathController* object)
     NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
-    Node* node = child->unknown010();
+    Node* node = child->GetRTTI();
     if (node == nullptr)
         return false;
     do

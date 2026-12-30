@@ -250,8 +250,8 @@ struct Node;
 struct NiObjectNET
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
+    virtual void DeleteThis();
+    virtual Node* GetRTTI();
 };
 
 struct BSPlayerDistanceCheckController
@@ -273,7 +273,7 @@ bool BSPlayerDistanceCheckController_TargetIsRequiredType(BSPlayerDistanceCheckC
     NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
-    Node* node = child->unknown010();
+    Node* node = child->GetRTTI();
     if (node == nullptr)
         return false;
     do

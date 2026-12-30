@@ -3175,13 +3175,13 @@ class CombatNavmeshSearch
 {
 public:
     virtual ~CombatNavmeshSearch();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
+    virtual void AddStartNode();
+    virtual void AddStartNodes();
+    virtual void AddNode();
+    virtual void AddGoalNode();
+    virtual void Search();
     virtual void ReceiveTypeId(uint32_t id);
 };
 
@@ -9236,22 +9236,22 @@ struct CombatPath;
 
 struct CombatBehaviorFindAttackLocation
 {
-    CombatPath* m0; // +0x0
-    CombatAimController* m8; // +0x8
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatAimController* spAimController_m_pObject; // +0x8
 };
 
 struct CombatAimController
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -9262,21 +9262,21 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorFindAttackLocation_scalar_deleting_dtor(CombatBehaviorFindAttackLocation* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spAimController_m_pObject != 0)
     {
-        CombatAimController* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        CombatAimController* value = apArg1->spAimController_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spAimController_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value2 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -9328,22 +9328,22 @@ struct CombatPath;
 
 struct CombatBehaviorFindLateralAttackLocation
 {
-    CombatPath* m0; // +0x0
-    CombatAimController* m8; // +0x8
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatAimController* spAimController_m_pObject; // +0x8
 };
 
 struct CombatAimController
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -9354,21 +9354,21 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorFindLateralAttackLocation_scalar_deleting_dtor(CombatBehaviorFindLateralAttackLocation* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spAimController_m_pObject != 0)
     {
-        CombatAimController* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        CombatAimController* value = apArg1->spAimController_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spAimController_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value2 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -11190,15 +11190,15 @@ namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindAttack
 struct CombatPathingRequest
 {
     virtual bool unk00();
-    virtual bool unk08();
-    virtual bool unk10();
-    virtual bool unk18();
-    virtual bool unk20();
-    virtual bool unk28();
-    virtual bool unk30();
-    virtual bool unk38();
-    virtual bool unk40();
-    virtual bool unk48();
+    virtual bool GetType();
+    virtual bool CopyTo();
+    virtual bool Write();
+    virtual bool Read();
+    virtual bool CheckValid();
+    virtual bool PrintDebugText();
+    virtual bool UpdateRequest();
+    virtual bool SetupSearch();
+    virtual bool StartSearch();
     virtual bool Check(void* owner);
 };
 

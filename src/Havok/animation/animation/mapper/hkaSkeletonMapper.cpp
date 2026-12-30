@@ -673,8 +673,8 @@ ChainMapping* hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_ChainMapping(hkMe
 namespace ns_hkMemoryAllocator_bufAlloc_hkaSkeletonMapperData_PartitionMappingRange {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* allocate(uint32_t* size);
 };
 

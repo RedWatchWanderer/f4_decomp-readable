@@ -491,8 +491,8 @@ public:
 
 struct BSCompanionConnection {
     virtual ~BSCompanionConnection();
-    virtual bool VF1();
-    virtual void VF2();
+    virtual bool IsConnected();
+    virtual void Disconnect();
 };
 
 struct BSCompanionIListener {
@@ -526,8 +526,8 @@ void Target::Shutdown() {
     m_unkA8 = false;
     {
         LockGuard guard(&m_lock);
-        if (m_unk18 && m_unk18->VF1()) {
-            m_unk18->VF2();
+        if (m_unk18 && m_unk18->IsConnected()) {
+            m_unk18->Disconnect();
         }
     }
     ReleaseSemaphore(m_sem110, 1, 0);

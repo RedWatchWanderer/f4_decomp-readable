@@ -1742,13 +1742,13 @@ struct ActorPackageLoadFormBuffer {
 
 struct PatrolActorPackageData {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38(ActorPackageLoadFormBuffer* buffer);
+    virtual void GetPackageType();
+    virtual void GetProcedureExecState();
+    virtual void SetProcedureExecState();
+    virtual void ClearProcedureExecState();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame(ActorPackageLoadFormBuffer* buffer);
     struct Handle* PatrolActorPackageData_GetCurrentReference(struct Handle* out);
 };
 
@@ -1773,11 +1773,11 @@ struct NiPointer {
 
 struct BGSProcedureSitSleepExecState {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void* unk28();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void* QType();
 };
 
 struct Match {
@@ -1794,7 +1794,7 @@ struct BGSProcedurePatrolExecState {
     BGSProcedureSitSleepExecState* pSitSleepExecState;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t unk38;
+    uint64_t FurnTarget_NameAndFlags;
     void* FurnTarget_Pointer;
 };
 
@@ -1813,7 +1813,7 @@ void BGSProcedurePatrolExecState_InitLoadGame(BGSProcedurePatrolExecState* task,
 {
     ActorPackageLoadFormBuffer buffer;
     ActorPackageLoadFormBuffer_ctor_TESPackage(&buffer, arg, false);
-    task->handler->unk38(&buffer);
+    task->handler->InitLoadGame(&buffer);
 
     if (task->pSitSleepExecState != 0)
     {
@@ -1837,7 +1837,7 @@ void BGSProcedurePatrolExecState_InitLoadGame(BGSProcedurePatrolExecState* task,
             BGSProcedureSitSleepExecState* link = task->pSitSleepExecState;
             if (link != 0)
             {
-                void* key = link->unk28();
+                void* key = link->QType();
                 void* manager = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
                 void* match = BSTFactoryManager_GetFactory_IProcedureTreeExecState(manager, key);
                 if (match != 0)

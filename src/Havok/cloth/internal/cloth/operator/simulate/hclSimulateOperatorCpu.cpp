@@ -95,10 +95,10 @@ static inline bool isOverLimit(const Info* info)
 struct hclConstraintSet {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual BoolResult unk28(const hclSimClothInstance* item);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void createInstanceData();
+    virtual BoolResult spuSupported(const hclSimClothInstance* item);
 };
 
 struct hclSimClothData {
@@ -110,7 +110,7 @@ struct hclSimClothData {
 struct hclSimClothInstance {
     uint8_t unk00[0x10];
     hclSimClothData* m_simClothData;
-    uint8_t unk18[8];
+    uint8_t deleteThisReferencedObject[8];
     int32_t m_particlePositions_m_size;
     uint8_t unk24[0xac];
     hclCollidable** m_instanceCollidables_m_data;
@@ -181,7 +181,7 @@ BoolResult hclSimulateOperator::hclSimulateOperator_spuSupported(const hclClothI
             if (index < 0)
                 continue;
             hclConstraintSet* element = item->m_simClothData->m_staticConstraintSets_m_data[index];
-            if (element->unk28(item).value == 0)
+            if (element->spuSupported(item).value == 0)
             {
                 result.value = 0;
                 return result;
@@ -193,7 +193,7 @@ BoolResult hclSimulateOperator::hclSimulateOperator_spuSupported(const hclClothI
         for (int32_t i = 0; i < item->m_simClothData->m_staticConstraintSets_m_size; ++i)
         {
             hclConstraintSet* element = item->m_simClothData->m_staticConstraintSets_m_data[i];
-            if (element->unk28(item).value == 0)
+            if (element->spuSupported(item).value == 0)
             {
                 result.value = 0;
                 return result;
@@ -320,7 +320,7 @@ struct hclSimClothData
     uint32_t unk84;
     int32_t* m_collidableTransformMap_m_transformIndices_m_data;
     int32_t m_collidableTransformMap_m_transformIndices_m_size;
-    uint32_t unk94;
+    uint32_t m_collidableTransformMap_m_transformIndices_m_capacityAndFlags;
     uint64_t m_collidableTransformMap_m_offsets_m_data;
     uint64_t unkA0;
     uint64_t m_perInstanceCollidables_m_data;

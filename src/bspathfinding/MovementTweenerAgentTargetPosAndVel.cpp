@@ -267,7 +267,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void RegisterInterface();
     virtual void Unk_02();
     virtual void Unk_03();
     virtual void UnregisterInterface(InterfaceID* a_id);
@@ -649,10 +649,10 @@ struct Object5
 struct IMovementState
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(void*, Object3*, Object4*);
-    virtual void vf4(void*);
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation(void*, Object3*, Object4*);
+    virtual void DoGetEulerAngles(void*);
 };
 
 void MovementTweenerAgentTargetPosAndVel_SetCorrection(MovementTweenerAgentTargetPosAndVel* apArg1, NiPoint3* apArg2, Object3* apArg3, Object4* apArg4, Object5* apArg5, float apArg6, float apArg7, float apArg8, float apArg9, float apArg10)
@@ -675,8 +675,8 @@ void MovementTweenerAgentTargetPosAndVel_SetCorrection(MovementTweenerAgentTarge
     apArg1->fStartTimeRotate = apArg8;
     apArg1->fEndTimeRotate = apArg9;
     apArg1->fClipTime = apArg10;
-    value2->vf3(&apArg1->m30, apArg3, apArg4);
-    apArg1->pMovementState->vf4(&apArg1->m3c);
+    value2->DoGetLocation(&apArg1->m30, apArg3, apArg4);
+    apArg1->pMovementState->DoGetEulerAngles(&apArg1->m3c);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_SetCorrection
 
@@ -720,8 +720,8 @@ public:
 class IMovementState {
 public:
     virtual ~IMovementState() {}
-    virtual void vf1() = 0;
-    virtual void vf2() = 0;
+    virtual void DoGetNumericID() = 0;
+    virtual void DoGetPathingLocation() = 0;
     virtual void GetCurrentLocation(NiPoint3A& out) = 0;  // +0x18
     virtual void GetCurrentEuler(NiPoint3A& out) = 0;     // +0x20
 };

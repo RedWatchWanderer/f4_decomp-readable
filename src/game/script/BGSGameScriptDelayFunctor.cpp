@@ -44,10 +44,10 @@ struct StreamBuffer
 struct BSStorage
 {
     virtual void     unk00();
-    virtual void     unk01();
-    virtual void     unk02();
-    virtual void     unk03();
-    virtual void     unk04();
+    virtual void     GetSize();
+    virtual void     GetPosition();
+    virtual void     Seek();
+    virtual void     Read();
     virtual uint32_t WriteBytes(uint32_t size, const void* data); // slot 5
 
     uint32_t BSStorage_PrepareStreamBuffer(uint32_t size); // reserves room; nonzero on failure

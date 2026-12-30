@@ -408,7 +408,7 @@ struct TESWaterForm
 struct NiTexture
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -455,7 +455,7 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
         long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     if (apThis->spNoiseTexture1_m_pObject != 0)
@@ -508,7 +508,7 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
         NiTexture* value14 = apThis->spNoiseTexture0_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spNoiseTexture0_m_pObject->m_uiRefCount) == 0)
         {
-            value14->vf1();
+            value14->DeleteThis();
         }
     }
     TESTexture_dtor(&apThis->m88);

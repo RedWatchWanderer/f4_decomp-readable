@@ -745,16 +745,16 @@ struct Object8;
 
 struct NiPoint3
 {
-    int m0;
-    int m4;
-    int m8;
+    int x;
+    int y;
+    int z;
 };
 
 struct BSPathingLocation
 {
-    int m0;
-    int m4;
-    int m8;
+    int Location_x;
+    int Location_y;
+    int Location_z;
     uint8_t padc[0x4];
     void* pNavMesh;
     void* pNavMeshes;
@@ -772,7 +772,7 @@ struct Object3
 struct BSPathingCell
 {
     uint8_t pad0[0x8];
-    int m8;
+    int uiRefCount;
 };
 
 struct Object5
@@ -803,9 +803,9 @@ extern Object6* BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
 void* BSPathingLocation::SetLocationAndCell(NiPoint3* apArg2, Object3* apArg3)
 {
-    m0 = apArg2->m0;
-    m4 = apArg2->m4;
-    (&m8)[0] = apArg2->m8;
+    Location_x = apArg2->x;
+    Location_y = apArg2->y;
+    (&Location_z)[0] = apArg2->z;
     uiFlags = 0;
     usTriangle = 0xffff;
     if ((void*)apArg3->m0 != (void*)spCell)
@@ -816,7 +816,7 @@ void* BSPathingLocation::SetLocationAndCell(NiPoint3* apArg2, Object3* apArg3)
         {
             void* value = apArg3->m0;
             void* value2 = spCell;
-            _InterlockedIncrement((long*)&apArg3->m0->m8);
+            _InterlockedIncrement((long*)&apArg3->m0->uiRefCount);
             value3 = value;
             value4 = (Object5*)value2;
         }

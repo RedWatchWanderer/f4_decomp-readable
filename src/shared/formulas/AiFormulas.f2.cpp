@@ -442,8 +442,8 @@ struct TESClass {
 
 struct ActorValueOwner {
     virtual void unk00();
-    virtual float unk08();
-    virtual float unk10(void* arg);
+    virtual float GetActorValue();
+    virtual float GetPermanentActorValue(void* arg);
 };
 
 extern float fBleedoutDefault_uValue_str;
@@ -460,7 +460,7 @@ float AiFormulas_CalcBleedoutHealth(ActorValueOwner* object, TESActorBase* sourc
         scale = override->data_fBleedoutDefault;
 
     void* data = BSTSingletonImplicit_ActorValue_QInstance(object);
-    float value = object->unk10(*(void**)((uint8_t*)data + 0xd8));
+    float value = object->GetPermanentActorValue(*(void**)((uint8_t*)data + 0xd8));
     return value * scale;
 }
 }   // namespace ns_AiFormulas_CalcBleedoutHealth

@@ -3736,14 +3736,14 @@ class CombatPathingRequest
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
     virtual bool Check(void* owner);  // 0x48
 };
 
@@ -3811,14 +3811,14 @@ class CombatPathingRequest
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
     virtual bool Check(void* owner);  // 0x48
 };
 
@@ -4097,7 +4097,7 @@ struct BSPathingStreamWrite {
     virtual void vf40();
     virtual void vf48();
     virtual void vf50();
-    virtual void vf58(uint32_t value);
+    virtual void DoWriteNumericID(uint32_t value);
 };
 
 struct BSNavmeshTriHandle {
@@ -4112,7 +4112,7 @@ extern "C" bool BSPathingStream_Trait_BSNavmeshTriHandle_Write(BSPathingStreamWr
     if (p != nullptr) {
         value = *p;
     }
-    self->vf58(value);
+    self->DoWriteNumericID(value);
     self->vf30(param->usTriangle);
     return true;
 }

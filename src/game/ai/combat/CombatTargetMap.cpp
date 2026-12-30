@@ -10841,15 +10841,15 @@ namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindTarget
 struct CombatPathingRequest
 {
     virtual bool unk00();
-    virtual bool unk08();
-    virtual bool unk10();
-    virtual bool unk18();
-    virtual bool unk20();
-    virtual bool unk28();
-    virtual bool unk30();
-    virtual bool unk38();
-    virtual bool unk40();
-    virtual bool unk48();
+    virtual bool GetType();
+    virtual bool CopyTo();
+    virtual bool Write();
+    virtual bool Read();
+    virtual bool CheckValid();
+    virtual bool PrintDebugText();
+    virtual bool UpdateRequest();
+    virtual bool SetupSearch();
+    virtual bool StartSearch();
     virtual bool Check(void* owner);
 };
 

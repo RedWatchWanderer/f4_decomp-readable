@@ -646,7 +646,7 @@ struct hkbContext
 struct hkbCharacter
 {
     uint8_t pad0[0x80];
-    void* m80; // +0x80
+    void* m_behaviorGraph_m_pntr; // +0x80
 };
 
 struct hkbBehaviorGraph
@@ -692,7 +692,7 @@ void hkbModifierGenerator_computePartitionInfo(hkbModifierGenerator* apArg1, Obj
             value5 = apArg3->m_rootBehavior;
             if (apArg3->m_rootBehavior == 0)
             {
-                value5 = (hkbBehaviorGraph*)apArg3->m_character->m80;
+                value5 = (hkbBehaviorGraph*)apArg3->m_character->m_behaviorGraph_m_pntr;
             }
             if (value5->m_checkNodeValidity != 0)
             {

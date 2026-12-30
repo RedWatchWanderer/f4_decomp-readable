@@ -2833,53 +2833,53 @@ namespace ns_bhkWorld_RemoveObject {
 class bhkNPCollisionObject {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
-    virtual void Slot47();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject();
+    virtual void UpdateWorldData();
+    virtual void Initialize();
+    virtual void Convert();
+    virtual void LockMotionImpl();
+    virtual void CreateInstance();
+    virtual void AddToWorld();
+    virtual void RemoveFromWorld();
     void* unk08;
     void* m_pkSceneObject;
     unsigned short m_uFlags;  // 18
@@ -2890,7 +2890,7 @@ void bhkWorld_RemoveObject(bhkNPCollisionObject* node)
 {
     if (node) {
         node->m_uFlags |= 0x80;
-        node->Slot47();
+        node->RemoveFromWorld();
     }
 }
 }   // namespace ns_bhkWorld_RemoveObject
@@ -3814,7 +3814,7 @@ struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
-    virtual int vf2(int);
+    virtual int reset(int);
 };
 
 void bhkPickData::Reset()
@@ -3835,7 +3835,7 @@ void bhkPickData::Reset()
     npResult_m_hitBodyInfo_m_shapeUserData = 0;
     if (pnpCollector != 0)
     {
-        pnpCollector->vf2(0); return;
+        pnpCollector->reset(0); return;
     }
 }
 }   // namespace ns_bhkPickData_Reset
@@ -4010,10 +4010,10 @@ class hknpCollisionQueryCollector {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void* Slot05();
+    virtual void reset();
+    virtual void addHit();
+    virtual void hasHit();
+    virtual void* getNumHits();
 };
 
 struct bhkPickData {
@@ -4027,7 +4027,7 @@ struct bhkPickData {
 void* bhkPickData::GetAllCollectorRayHitSize() const
 {
     if (eCollectorType == 0) {
-        return pnpCollector->Slot05();
+        return pnpCollector->getNumHits();
     }
     return 0;
 }
@@ -4124,8 +4124,8 @@ class hknpCollisionQueryCollector {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
+    virtual void reset();
+    virtual void addHit();
 };
 
 struct bhkPickData {
@@ -4141,7 +4141,7 @@ void bhkPickData::AddAllCollectorRayHit() const
     if (eCollectorType == 0) {
         hknpCollisionQueryCollector* target = pnpCollector;
         if (target) {
-            target->Slot03();
+            target->addHit();
         }
     }
 }
@@ -4630,46 +4630,46 @@ struct NiAVObject;
 
 struct NiCollisionObject {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
-    virtual void Unk90();
-    virtual void Unk98();
-    virtual void UnkA0();
-    virtual void UnkA8();
-    virtual void UnkB0();
-    virtual void UnkB8();
-    virtual void UnkC0();
-    virtual void UnkC8();
-    virtual void UnkD0();
-    virtual void UnkD8();
-    virtual void UnkE0();
-    virtual void UnkE8();
-    virtual void UnkF0();
-    virtual void UnkF8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140(NiAVObject* obj);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject(NiAVObject* obj);
 
     volatile long refCount;
     uint32_t unk0c;
@@ -4687,12 +4687,12 @@ extern "C" uint32_t bhkWorld_lambda_d08994a9_helper_func_cdecl(NiAVObject* self)
     if (p != nullptr) {
         self->m_spCollisionObject = nullptr;
         if (_InterlockedDecrement(&p->refCount) == 0) {
-            p->Unk08();
+            p->DeleteThis();
         }
     }
     NiCollisionObject* q = self->m_spCollisionObject;
     if (q != nullptr && q->m_pkSceneObject != self) {
-        q->Unk140(self);
+        q->SetSceneGraphObject(self);
     }
     return 0;
 }
@@ -6406,44 +6406,44 @@ struct RefCountedObject
 // The object attached to a scene object at 0x100; it points back at its owner.
 struct NiCollisionObject : RefCountedObject
 {
-    virtual void Slot10();
+    virtual void GetRTTI();
     virtual void Slot18();
     virtual void Slot20();
-    virtual void Slot28();
-    virtual void Slot30();
-    virtual void Slot38();
-    virtual void Slot40();
-    virtual void Slot48();
-    virtual void Slot50();
-    virtual void Slot58();
-    virtual void Slot60();
-    virtual void Slot68();
-    virtual void Slot70();
-    virtual void Slot78();
-    virtual void Slot80();
-    virtual void Slot88();
-    virtual void Slot90();
-    virtual void Slot98();
-    virtual void SlotA0();
-    virtual void SlotA8();
-    virtual void SlotB0();
-    virtual void SlotB8();
-    virtual void SlotC0();
-    virtual void SlotC8();
-    virtual void SlotD0();
-    virtual void SlotD8();
-    virtual void SlotE0();
-    virtual void SlotE8();
-    virtual void SlotF0();
-    virtual void SlotF8();
-    virtual void Slot100();
-    virtual void Slot108();
-    virtual void Slot110();
-    virtual void Slot118();
-    virtual void Slot120();
-    virtual void Slot128();
-    virtual void Slot130();
-    virtual void Slot138();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual void SetOwner(NiAVObject* owner);
 
     NiAVObject* m_pkSceneObject;
@@ -6451,7 +6451,7 @@ struct NiCollisionObject : RefCountedObject
 
 struct NiAVObject : RefCountedObject
 {
-    virtual void Slot10();
+    virtual void GetRTTI();
     virtual void Slot18();
     virtual SceneNode* AsNode();
 
@@ -13668,8 +13668,8 @@ struct hkTask
 {
     virtual ~hkTask();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void Run();
 };
 
@@ -14269,9 +14269,9 @@ struct ObjectInteraction { unsigned int values[12]; };
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array
@@ -14300,9 +14300,9 @@ struct hclFullClothJob { __m128 normal, velocity; float friction, upFriction, do
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array
@@ -15126,11 +15126,11 @@ namespace ns_bhkTrapListener_onBodyAddedSignal {
 // An interface with a function in its fifth virtual slot.
 struct bhkTrapListener
 {
-	virtual void Unk00();
-	virtual void Unk08();
-	virtual void Unk10();
-	virtual void Unk18();
-	virtual void Unk20();  // 20
+	virtual void Update();
+	virtual void contactPointAddedCallback();
+	virtual void contactPointRemovedCallback();
+	virtual void onBodyRemovedSignalImpl();
+	virtual void onBodyAddedSignalImpl();  // 20
 };
 
 // A handle passed by value whose destructor does nothing in this build; the callee owns its copy.
@@ -15144,7 +15144,7 @@ struct Handle
 // Calls the object's fifth virtual function; the handle argument is unused.
 void bhkTrapListener_onBodyAddedSignal(bhkTrapListener* a_object, Handle a_handle)
 {
-	a_object->Unk20();
+	a_object->onBodyAddedSignalImpl();
 }
 }   // namespace ns_bhkTrapListener_onBodyAddedSignal
 
@@ -15153,11 +15153,11 @@ namespace ns_bhkTrapListener_onBodyRemovedSignal {
 // An interface with a function in its fifth virtual slot.
 struct bhkTrapListener
 {
-	virtual void Unk00();
-	virtual void Unk08();
-	virtual void Unk10();
-	virtual void Unk18();
-	virtual void Unk20();  // 20
+	virtual void Update();
+	virtual void contactPointAddedCallback();
+	virtual void contactPointRemovedCallback();
+	virtual void onBodyRemovedSignalImpl();
+	virtual void onBodyAddedSignalImpl();  // 20
 };
 
 // A handle passed by value whose destructor does nothing in this build; the callee owns its copy.
@@ -15171,7 +15171,7 @@ struct Handle
 // Calls the object's fourth virtual function; the handle argument is unused.
 void bhkTrapListener_onBodyRemovedSignal(bhkTrapListener* a_object, Handle a_handle)
 {
-	a_object->Unk18();
+	a_object->onBodyRemovedSignalImpl();
 }
 }   // namespace ns_bhkTrapListener_onBodyRemovedSignal
 

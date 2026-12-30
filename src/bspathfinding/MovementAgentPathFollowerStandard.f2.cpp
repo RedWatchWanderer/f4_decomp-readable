@@ -1744,15 +1744,15 @@ struct MovementAgentPathFollowerStandard
 struct IMovementState
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void* vf4(void*);
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void* vf9(void*, float);
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void* DoGetEulerAngles(void*);
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void* DoGetMovementRotation(void*, float);
 };
 
 struct StackObj30
@@ -1786,8 +1786,8 @@ void MovementAgentPathFollowerStandard::ResetLastMovementEuler()
     tmp2.m0 = NiPoint3_ZERO;
     tmp2.m4 = NiPoint3_ZERO_y;
     tmp2.m8 = NiPoint3_ZERO_z;
-    value->vf9(&tmp, NiPoint3_ZERO);
-    pMovementState->vf4(&tmp2);
+    value->DoGetMovementRotation(&tmp, NiPoint3_ZERO);
+    pMovementState->DoGetEulerAngles(&tmp2);
     unsigned char result3 = IMovementState_RequestedMoving(pMovementState);
     float value5;
     if (result3 != 0)

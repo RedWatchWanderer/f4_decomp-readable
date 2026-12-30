@@ -2041,7 +2041,7 @@ class hknpAction
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
+    virtual void getClassType();
     virtual void DeleteThis();  // slot 3
 
     uint16_t refCount;  // 0x08

@@ -4728,10 +4728,10 @@ struct StreamBuffer
 struct BSStorage
 {
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
+	virtual void GetSize();
+	virtual void GetPosition();
+	virtual void Seek();
+	virtual void Read();
 	virtual int WriteRaw(uint32_t a_size, const void* a_data);
 
 	void* unk08;

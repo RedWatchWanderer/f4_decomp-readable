@@ -1811,10 +1811,10 @@ class PowerArmorGeometry
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual unsigned char V4(void*);
+	virtual void NotifyAnimationGraphImpl();
+	virtual void EventSuccessfullyProcessed();
+	virtual void ModifyInitialAnimationStateImpl();
+	virtual unsigned char GetAnimationGraphManagerImpl(void*);
 	char pad08[0xd8];
 	unsigned __int64 pPAPipboyEffect;
 	char pade8[0x8];
@@ -1828,51 +1828,51 @@ class NiNode
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45(unsigned char);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void UpdateControllers();
+	virtual void PerformOp();
+	virtual void AttachProperty();
+	virtual void SetMaterialNeedsUpdate();
+	virtual void SetDefaultMaterialNeedsUpdateFlag();
+	virtual void SetAppCulled(unsigned char);
 };
 
 class Member48_Type
@@ -1928,7 +1928,7 @@ void PowerArmorGeometry::HidePipboyPAGeometry()
 	NiNode* pf02 = (NiNode*)spPipboyPAGlass;
 	if (pf02)
 	{
-	pf02->V45(1);
+	pf02->SetAppCulled(1);
 	}
 	ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(pPAPipboyEffect);
 	kLocal10.p0 = 0;
@@ -1936,7 +1936,7 @@ void PowerArmorGeometry::HidePipboyPAGeometry()
 	unsigned char r2 = pPlayer_2->k48.V4(&kLocal10);
 	if ((unsigned char)r2)
 	{
-	unsigned char r3 = V4(&kLocal8);
+	unsigned char r3 = GetAnimationGraphManagerImpl(&kLocal8);
 	if ((unsigned char)r3)
 	{
 	BSAnimationGraphManager_RemoveDependentManager(kLocal10.p0, &kLocal8);

@@ -308,19 +308,19 @@ template <class T> struct SmartPtr {
 
 class BSXAudio2GameSound {
 public:
-    virtual void vf0();
+    virtual void OutputModelChangedImpl();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
+    virtual void HandleExternalOpen();
+    virtual void Prepare();
+    virtual void Copy();
+    virtual void UpdateEmitterPosition();
 
     uint8_t pad08[0x60];
     SmartPtr<AudioData> spAudioData;
@@ -377,8 +377,8 @@ void BSXAudio2GameSound::BSXAudio2GameSound_Copy(BSXAudio2GameSound* apToCopy, b
         usPacketsInQueue = 0;
         if (abPlayable) {
             BSTSmartPointer_operator_assign_BSXAudio2GameSound(&spStreamState, &apToCopy->spStreamState);
-            vf10();
-            vf12();
+            Prepare();
+            UpdateEmitterPosition();
             SetFlag(0x400, !abPlayable);
             SetFlag(0x800, !abPlayable);
             uiStateFlags &= ~0x100u;
@@ -636,53 +636,53 @@ void BSXAudio2GameSound::SeekInSamples(uint32_t sample) {
 namespace ns_BSXAudio2GameSound_WaitForSyncedSeek {
 class IXAudio2SourceVoice {
 public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
+    virtual void GetVoiceDetails();
+    virtual void SetOutputVoices();
+    virtual void SetEffectChain();
+    virtual void EnableEffect();
+    virtual void DisableEffect();
+    virtual void GetEffectState();
+    virtual void SetEffectParameters();
+    virtual void GetEffectParameters();
+    virtual void SetFilterParameters();
+    virtual void GetFilterParameters();
+    virtual void SetOutputFilterParameters();
+    virtual void GetOutputFilterParameters();
+    virtual void SetVolume();
+    virtual void GetVolume();
+    virtual void SetChannelVolumes();
+    virtual void GetChannelVolumes();
+    virtual void SetOutputMatrix();
+    virtual void GetOutputMatrix();
+    virtual void DestroyVoice();
+    virtual void Start();
+    virtual void Stop();
+    virtual void SubmitSourceBuffer();
+    virtual void FlushSourceBuffers();
 };
 
 class BSXAudio2GameSound {
 public:
-    virtual void Slot00();
+    virtual void OutputModelChangedImpl();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
+    virtual void HandleExternalOpen();
+    virtual void Prepare();
+    virtual void Copy();
+    virtual void UpdateEmitterPosition();
+    virtual void Update();
+    virtual void DoApplyFrequency();
+    virtual void Seek();
+    virtual void WaitForSyncedSeek();
+    virtual void SeekForClone();
+    virtual void PlayImpl();
+    virtual void PauseImpl();
     char unk008[0x218];
     IXAudio2SourceVoice* pSourceVoice;  // 220
 };
@@ -690,10 +690,10 @@ public:
 // src: reasoned; vtable slot 19, then slot 22 of the source when there is one. Name unknown.
 void BSXAudio2GameSound_WaitForSyncedSeek(BSXAudio2GameSound* voice)
 {
-    voice->Slot19();
+    voice->PauseImpl();
     IXAudio2SourceVoice* source = voice->pSourceVoice;
     if (source) {
-        source->Slot22();
+        source->FlushSourceBuffers();
     }
 }
 }   // namespace ns_BSXAudio2GameSound_WaitForSyncedSeek
@@ -1672,18 +1672,18 @@ float BSGameSound_CalcEffectiveVolumeAmplitude();
 
 struct IXAudio2SourceVoice
 {
-    virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
-    virtual void unk09();
-    virtual void unk0A();
-    virtual void unk0B();
+    virtual void GetVoiceDetails();
+    virtual void SetOutputVoices();
+    virtual void SetEffectChain();
+    virtual void EnableEffect();
+    virtual void DisableEffect();
+    virtual void GetEffectState();
+    virtual void SetEffectParameters();
+    virtual void GetEffectParameters();
+    virtual void SetFilterParameters();
+    virtual void GetFilterParameters();
+    virtual void SetOutputFilterParameters();
+    virtual void GetOutputFilterParameters();
     virtual void SetVolume(float volume, void* extra); // slot 12
 };
 
@@ -1717,22 +1717,22 @@ struct WordContainer {
 
 struct BSISoundOutputModel {
     virtual void unk000();
-    virtual void unk008();
-    virtual void unk010();
-    virtual void unk018();
-    virtual void unk020();
-    virtual void unk028();
-    virtual void unk030();
-    virtual void unk038();
-    virtual void unk040();
-    virtual void unk048();
-    virtual float unk50();
+    virtual void DoGetUsesHRTF();
+    virtual void DoGetHasSpeakerBias();
+    virtual void DoGetSpeakerBias();
+    virtual void DoGetAttenuatesWithDistance();
+    virtual void DoGetUseDoppler();
+    virtual void DoGetUseSoSDelay();
+    virtual void DoGetAudibility();
+    virtual void DoGetSupportedInputChannels();
+    virtual void DoGetAttenuation();
+    virtual float DoGetReverbSendLevel();
 };
 
 struct BSXAudio2GameSound {
     uint64_t unk00;
     SubObject MonitorsA;
-    uint8_t unk010[0x58];
+    uint8_t DoGetHasSpeakerBias[0x58];
     WordContainer* spSource;
     uint8_t unk070[8];
     BSISoundOutputModel* pOutputModel;
@@ -1757,7 +1757,7 @@ void BSXAudio2GameSound_DoApplyReverbIndex(BSXAudio2GameSound* obj)
     if (obj->pSourceVoice == 0)
         return;
 
-    float multiplier = obj->pOutputModel ? obj->pOutputModel->unk50() : 0.0f;
+    float multiplier = obj->pOutputModel ? obj->pOutputModel->DoGetReverbSendLevel() : 0.0f;
     float base = BSGameSound_Is3DSound(obj) ? obj->DSPSettings_ReverbLevel : real_3f800000;
     float amount = base * multiplier;
 

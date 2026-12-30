@@ -566,7 +566,7 @@ struct BSPathingStreamWrite
     virtual void unk40() = 0;
     virtual void unk48() = 0;
     virtual void unk50() = 0;
-    virtual void unk58(uint32_t value) = 0;
+    virtual void DoWriteNumericID(uint32_t value) = 0;
 };
 
 struct ValueArray
@@ -588,7 +588,7 @@ bool BSPathingStreamWrite_WriteNumericIDArray_BSTSmallArrayHeapAllocator_4(BSPat
     for (uint32_t i = 0; i < count; ++i)
     {
         uint32_t* data = (array->flags & 0x80000000u) ? array->inlineValues : array->values;
-        writer->unk58(data[i]);
+        writer->DoWriteNumericID(data[i]);
     }
     return true;
 }

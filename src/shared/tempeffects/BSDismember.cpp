@@ -1376,20 +1376,20 @@ struct RefBase
 
 struct TESObjectREFR
 {
-    virtual void v000() = 0; virtual void v001() = 0; virtual void v002() = 0; virtual void v003() = 0; virtual void v004() = 0; virtual void v005() = 0; virtual void v006() = 0; virtual void v007() = 0; virtual void v008() = 0; virtual void v009() = 0;
-    virtual void v010() = 0; virtual void v011() = 0; virtual void v012() = 0; virtual void v013() = 0; virtual void v014() = 0; virtual void v015() = 0; virtual void v016() = 0; virtual void v017() = 0; virtual void v018() = 0; virtual void v019() = 0;
-    virtual void v020() = 0; virtual void v021() = 0; virtual void v022() = 0; virtual void v023() = 0; virtual void v024() = 0; virtual void v025() = 0; virtual void v026() = 0; virtual void v027() = 0; virtual void v028() = 0; virtual void v029() = 0;
-    virtual void v030() = 0; virtual void v031() = 0; virtual void v032() = 0; virtual void v033() = 0; virtual void v034() = 0; virtual void v035() = 0; virtual void v036() = 0; virtual void v037() = 0; virtual void v038() = 0; virtual void v039() = 0;
-    virtual void v040() = 0; virtual void v041() = 0; virtual void v042() = 0; virtual void v043() = 0; virtual void v044() = 0; virtual void v045() = 0; virtual void v046() = 0; virtual void v047() = 0; virtual void v048() = 0; virtual void v049() = 0;
-    virtual void v050() = 0; virtual void v051() = 0; virtual void v052() = 0; virtual void v053() = 0; virtual void v054() = 0; virtual void v055() = 0; virtual void v056() = 0; virtual void v057() = 0; virtual void v058() = 0; virtual void v059() = 0;
-    virtual void v060() = 0; virtual void v061() = 0; virtual void v062() = 0; virtual void v063() = 0; virtual void v064() = 0; virtual void v065() = 0; virtual void v066() = 0; virtual void v067() = 0; virtual void v068() = 0; virtual void v069() = 0;
-    virtual void v070() = 0; virtual void v071() = 0; virtual void v072() = 0; virtual void v073() = 0; virtual void v074() = 0; virtual void v075() = 0; virtual void v076() = 0; virtual void v077() = 0; virtual void v078() = 0; virtual void v079() = 0;
-    virtual void v080() = 0; virtual void v081() = 0; virtual void v082() = 0; virtual void v083() = 0; virtual void v084() = 0; virtual void v085() = 0; virtual void v086() = 0; virtual void v087() = 0; virtual void v088() = 0; virtual void v089() = 0;
-    virtual void v090() = 0; virtual void v091() = 0; virtual void v092() = 0; virtual void v093() = 0; virtual void v094() = 0; virtual void v095() = 0; virtual void v096() = 0; virtual void v097() = 0; virtual void v098() = 0; virtual void v099() = 0;
-    virtual void v100() = 0; virtual void v101() = 0; virtual void v102() = 0; virtual void v103() = 0; virtual void v104() = 0; virtual void v105() = 0; virtual void v106() = 0; virtual void v107() = 0; virtual void v108() = 0; virtual void v109() = 0;
-    virtual void v110() = 0; virtual void v111() = 0; virtual void v112() = 0; virtual void v113() = 0; virtual void v114() = 0; virtual void v115() = 0; virtual void v116() = 0; virtual void v117() = 0; virtual void v118() = 0; virtual void v119() = 0;
-    virtual void v120() = 0; virtual void v121() = 0; virtual void v122() = 0; virtual void v123() = 0; virtual void v124() = 0; virtual void v125() = 0; virtual void v126() = 0; virtual void v127() = 0; virtual void v128() = 0; virtual void v129() = 0;
-    virtual void v130() = 0; virtual void v131() = 0; virtual void v132() = 0; virtual void v133() = 0; virtual void v134() = 0; virtual void v135() = 0; virtual void v136() = 0; virtual void v137() = 0; virtual void v138() = 0;
+    virtual void v000() = 0; virtual void GetFormComponentType() = 0; virtual void InitializeDataComponent() = 0; virtual void ClearDataComponent() = 0; virtual void InitComponent() = 0; virtual void v005() = 0; virtual void v006() = 0; virtual void InitializeData() = 0; virtual void ClearData() = 0; virtual void Load() = 0;
+    virtual void LoadPartial() = 0; virtual void LoadEdit() = 0; virtual void CreateDuplicateForm() = 0; virtual void AddChange() = 0; virtual void RemoveChange() = 0; virtual void FindInFileFast() = 0; virtual void CheckSaveGame() = 0; virtual void SaveGame() = 0; virtual void LoadGame() = 0; virtual void InitLoadGame() = 0;
+    virtual void FinishLoadGame() = 0; virtual void Revert() = 0; virtual void InitItemImpl() = 0; virtual void GetRevertFile() = 0; virtual void GetDescriptionOwnerFile() = 0; virtual void GetSavedFormType() = 0; virtual void GetFormDetailedString() = 0; virtual void GetKnown() = 0; virtual void GetRandomAnim() = 0; virtual void GetPlayable() = 0;
+    virtual void IsHeadingMarker() = 0; virtual void IsHeadtrackMarker() = 0; virtual void GetDangerous() = 0; virtual void QHasCurrents() = 0; virtual void GetObstacle() = 0; virtual void QIsLODLandObject() = 0; virtual void GetOnLocalMap() = 0; virtual void GetMustUpdate() = 0; virtual void SetOnLocalMap() = 0; virtual void GetIgnoredBySandbox() = 0;
+    virtual void SetDelete() = 0; virtual void SetAltered() = 0; virtual void SaveObjectBound() = 0; virtual void LoadObjectBound() = 0; virtual void SavePreviewTransform() = 0; virtual void LoadPreviewTransform() = 0; virtual void IsBoundObject() = 0; virtual void IsObject() = 0; virtual void IsMagicItem() = 0; virtual void IsWater() = 0;
+    virtual void v050() = 0; virtual void v051() = 0; virtual void GetRefCount() = 0; virtual void GetTextForParsedSubTag() = 0; virtual void Copy() = 0; virtual void BelongsInGroup() = 0; virtual void CreateGroupData() = 0; virtual void GetFormEditorIDLength() = 0; virtual void GetFormEditorID() = 0; virtual void SetFormEditorID() = 0;
+    virtual void IsParentForm() = 0; virtual void IsParentFormTree() = 0; virtual void IsFormTypeChild() = 0; virtual void LoopingActivate() = 0; virtual void Activate() = 0; virtual void SetFormID() = 0; virtual void GetObjectTypeName() = 0; virtual void QAvailableInGame() = 0; virtual void GetObjectTemplate() = 0; virtual void GetPreviewTransform() = 0;
+    virtual void GetSoundTagComponent() = 0; virtual void GetFilledSlots() = 0; virtual void GetFilledSlotsImpl() = 0; virtual void GetDesirability() = 0; virtual void Predestroy() = 0; virtual void PreModelLoaderQueueing() = 0; virtual void v076() = 0; virtual void v077() = 0; virtual void IsTalking() = 0; virtual void ForceEditorLocation() = 0;
+    virtual void Update3DPosition() = 0; virtual void UpdateSoundCallBack() = 0; virtual void SetDialoguewithPlayer() = 0; virtual void AddDynamicIdleCRC() = 0; virtual void GetPreviousDynamicIdleCRCS() = 0; virtual void GetFullLODRef() = 0; virtual void SetFullLODRef() = 0; virtual void GetSequencer() = 0; virtual void QCanUpdateSync() = 0; virtual void GetAllowPromoteToPersistent() = 0;
+    virtual void DoesFloat() = 0; virtual void CheckForCurrentAliasPackage() = 0; virtual void GetCurrentScene() = 0; virtual void SetCurrentScene() = 0; virtual void UpdateInDialogue() = 0; virtual void GetExclusiveBranch() = 0; virtual void SetExclusiveBranch() = 0; virtual void StopCurrentDialogue() = 0; virtual void FadeCurrentDialogue() = 0; virtual void PauseCurrentDialogue() = 0;
+    virtual void ResumeCurrentDialogue() = 0; virtual void SetActorCause() = 0; virtual void GetActorCause() = 0; virtual void GetActorWidthOrRefDiameter() = 0; virtual void GetActorHeightOrRefBound() = 0; virtual void GetStartingAngle() = 0; virtual void GetStartingLocation() = 0; virtual void SetStartingPosition() = 0; virtual void UpdateRefLight() = 0; virtual void RemoveItem() = 0;
+    virtual void AddWornOutfitImpl() = 0; virtual void AddWornItem() = 0; virtual void v112() = 0; virtual void v113() = 0; virtual void SetEquipStateLocked() = 0; virtual void SendContainerChangedEvent() = 0; virtual void UnequipArmorFromSlot() = 0; virtual void RemoveAllObjectsWorn() = 0; virtual void PostRemoveWornObject() = 0; virtual void Set3DUpdateFlag() = 0;
+    virtual void ClearAll3DUpdateFlags() = 0; virtual void AdjustItemWeight() = 0; virtual void AddObjecttoContainer() = 0; virtual void GetLookingAtLocation() = 0; virtual void GetMagicCaster() = 0; virtual void GetMagicTarget() = 0; virtual void IsChild() = 0; virtual void GetTemplateActorBase() = 0; virtual void SetTemplateActorBase() = 0; virtual void GetFaceNodeSkinned() = 0;
+    virtual void GetFaceNode() = 0; virtual void ClampToGround() = 0; virtual void DetachHavok() = 0; virtual void InitHavok() = 0; virtual void Load3D() = 0; virtual void Release3DRelatedData() = 0; virtual void Set3D() = 0; virtual void ShouldBackgroundClone() = 0; virtual void IsReadyForAttach() = 0;
     virtual BSFadeNode* getRoot(void* arg) = 0;
 
     uint8_t unk08[0x12];
@@ -1401,8 +1401,8 @@ struct TESObjectREFR
 struct BSFadeNode
 {
     virtual void LocalUnk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetRTTI() = 0;
     virtual void unk18() = 0;
     virtual BSFadeNode* getChild() = 0;
 
@@ -1421,7 +1421,7 @@ struct NodePointer
         {
             long remaining = _InterlockedDecrement(&held->m_uiRefCount);
             if (remaining == 0)
-                held->unk08();
+                held->DeleteThis();
         }
     }
     void assign(BSFadeNode* next)
@@ -1436,7 +1436,7 @@ struct NodePointer
             {
                 long remaining = _InterlockedDecrement(&previous->m_uiRefCount);
                 if (remaining == 0)
-                    previous->unk08();
+                    previous->DeleteThis();
             }
         }
     }
@@ -3499,56 +3499,56 @@ class NiAVObject
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45(unsigned int);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void UpdateControllers();
+	virtual void PerformOp();
+	virtual void AttachProperty();
+	virtual void SetMaterialNeedsUpdate();
+	virtual void SetDefaultMaterialNeedsUpdateFlag();
+	virtual void SetAppCulled(unsigned int);
 };
 
 unsigned int BSDismember_lambda_ba99fd58_helper_func_cdecl(NiAVObject* apThis)
 {
-	apThis->V45(0);
+	apThis->SetAppCulled(0);
 	return 1;
 }
 }   // namespace ns_BSDismember_lambda_ba99fd58_helper_func_cdecl
@@ -5290,13 +5290,13 @@ class NiAVObject
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk_03();
     virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Loaded3D* Get3D();
 
     unsigned int BSDismember_lambda_ff083842_helper_func_cdecl();
@@ -8477,13 +8477,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -8527,13 +8527,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -8576,14 +8576,14 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual Node* unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual Leaf* unk40();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual Leaf* IsGeometry();
 };
 
 struct Leaf {
@@ -8602,7 +8602,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_aac01282(NiAVObject* object, voi
 {
     int result = 0;
     if (object) {
-        if (Leaf* leaf = object->unk40()) {
+        if (Leaf* leaf = object->IsGeometry()) {
             leaf->flags |= 0x100000;
         } else if (Node* node = object->unk20()) {
             uint32_t count = node->count;
@@ -8627,13 +8627,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -8677,13 +8677,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -8727,13 +8727,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -8777,13 +8777,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -8969,13 +8969,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 

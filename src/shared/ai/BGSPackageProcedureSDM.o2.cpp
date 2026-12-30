@@ -426,8 +426,8 @@ namespace ns_BGSProcedureTreeOneChildExecState_GetDialogueTopicSelection {
 // Hands out a value.  src: reasoned name
 struct IProcedureTreeExecState {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
     virtual void* Get() = 0;  // vtable +0x18
 };
 
@@ -585,9 +585,9 @@ namespace ns_BGSProcedureTreeOneChildExecState_GetHoldPositionLocation {
 // Hands out a value.  src: reasoned name
 struct IProcedureTreeExecState {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
     virtual void* Get() = 0;  // vtable +0x20
 };
 

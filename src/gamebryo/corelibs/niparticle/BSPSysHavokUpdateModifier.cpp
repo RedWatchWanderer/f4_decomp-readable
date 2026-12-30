@@ -160,34 +160,34 @@ struct Event;
 struct NiPSysRotationModifier
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk03();
     virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
-    virtual void unk09();
-    virtual void unk0A();
-    virtual void unk0B();
-    virtual void unk0C();
-    virtual void unk0D();
-    virtual void unk0E();
-    virtual void unk0F();
-    virtual void unk10();
-    virtual void unk11();
-    virtual void unk12();
-    virtual void unk13();
-    virtual void unk14();
-    virtual void unk15();
-    virtual void unk16();
-    virtual void unk17();
-    virtual void unk18();
-    virtual void unk19();
-    virtual void unk1A();
-    virtual void unk1B();
-    virtual void unk1C();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
     virtual void Handle(Event* event); // slot 29
 };
 
@@ -833,17 +833,17 @@ struct Target;
 
 struct NiPSysRotationModifier
 {
-    virtual void unk00(); virtual void unk01(); virtual void unk02(); virtual void unk03();
-    virtual void unk04(); virtual void unk05(); virtual void unk06(); virtual void unk07();
-    virtual void unk08(); virtual void unk09(); virtual void unk0A(); virtual void unk0B();
-    virtual void unk0C(); virtual void unk0D(); virtual void unk0E(); virtual void unk0F();
-    virtual void unk10(); virtual void unk11(); virtual void unk12(); virtual void unk13();
-    virtual void unk14(); virtual void unk15(); virtual void unk16(); virtual void unk17();
-    virtual void unk18(); virtual void unk19(); virtual void unk1A(); virtual void unk1B();
-    virtual void unk1C(); virtual void unk1D(); virtual void unk1E(); virtual void unk1F();
-    virtual void unk20(); virtual void unk21(); virtual void unk22(); virtual void unk23();
-    virtual void unk24(); virtual void unk25(); virtual void unk26(); virtual void unk27();
-    virtual void unk28(); virtual void unk29(); virtual void unk2A(); virtual void unk2B();
+    virtual void unk00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void unk03();
+    virtual void unk04(); virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
+    virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape(); virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
+    virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject(); virtual void CreateClone(); virtual void LoadBinary();
+    virtual void LinkObject(); virtual void RegisterStreamables(); virtual void SaveBinary(); virtual void IsEqual();
+    virtual void ProcessClone(); virtual void PostLinkObject(); virtual void StreamCanSkip(); virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize(); virtual void GetGroup(); virtual void SetGroup(); virtual void IsNiControllerManager();
+    virtual void Update(); virtual void Initialize(); virtual void HandleReset(); virtual void SetActive();
     virtual void Notify(Target* target); // slot 44
 };
 
@@ -854,7 +854,7 @@ struct BSPSysHavokUpdateModifier
 
     uint8_t             unk00[0x20];
     Target*   target;   // 0x20
-    uint8_t             unk28[0x28];
+    uint8_t             Update[0x28];
     NiPSysRotationModifier* listener; // 0x50
 };
 
@@ -1291,7 +1291,7 @@ namespace ns_NiPointer_NiPSysRotationModifier_Release {
 class NiPSysRotationModifier {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -1305,7 +1305,7 @@ struct Object {
 void Object::NiPointer_NiPSysRotationModifier_Release(NiPSysRotationModifier* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+        a_object->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiPSysRotationModifier_Release

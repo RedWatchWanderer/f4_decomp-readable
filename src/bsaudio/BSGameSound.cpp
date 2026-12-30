@@ -659,32 +659,32 @@ struct BSGameSound;
 
 struct BSGameSound
 {
-    virtual void vf0();
+    virtual void OutputModelChangedImpl();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
+    virtual void HandleExternalOpen();
+    virtual void Prepare();
+    virtual void Copy();
+    virtual void UpdateEmitterPosition();
+    virtual void Update();
+    virtual void DoApplyFrequency();
+    virtual void Seek();
+    virtual void WaitForSyncedSeek();
+    virtual void SeekForClone();
+    virtual void PlayImpl();
     void Play();
 };
 
 
 void BSGameSound::Play()
 {
-    vf18();
+    PlayImpl();
 }
 }   // namespace ns_BSGameSound_Play
 
@@ -812,27 +812,27 @@ void BSGameSound_UnPause(uint64_t self, uint64_t abFromCategory)
 namespace ns_BSGameSound_Stop {
 class BSGameSound {
 public:
-    virtual void Slot00();
+    virtual void OutputModelChangedImpl();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
+    virtual void HandleExternalOpen();
+    virtual void Prepare();
+    virtual void Copy();
+    virtual void UpdateEmitterPosition();
+    virtual void Update();
+    virtual void DoApplyFrequency();
+    virtual void Seek();
+    virtual void WaitForSyncedSeek();
+    virtual void SeekForClone();
+    virtual void PlayImpl();
+    virtual void PauseImpl();
+    virtual void StopImpl();
     char unk08[0x90];
     unsigned int uiStateFlags;  // 98
 public:
@@ -843,7 +843,7 @@ public:
 void BSGameSound::Stop()
 {
     uiStateFlags &= ~0x2000u;
-    Slot20();
+    StopImpl();
 }
 }   // namespace ns_BSGameSound_Stop
 
@@ -853,35 +853,35 @@ struct BSGameSound;
 
 struct BSGameSound
 {
-    virtual void vf0();
+    virtual void OutputModelChangedImpl();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
+    virtual void HandleExternalOpen();
+    virtual void Prepare();
+    virtual void Copy();
+    virtual void UpdateEmitterPosition();
+    virtual void Update();
+    virtual void DoApplyFrequency();
+    virtual void Seek();
+    virtual void WaitForSyncedSeek();
+    virtual void SeekForClone();
+    virtual void PlayImpl();
+    virtual void PauseImpl();
+    virtual void StopImpl();
+    virtual void StartSyncedPlaybackImpl();
     void StartSyncedPlayback();
 };
 
 
 void BSGameSound::StartSyncedPlayback()
 {
-    vf21();
+    StartSyncedPlaybackImpl();
 }
 }   // namespace ns_BSGameSound_StartSyncedPlayback
 
@@ -891,36 +891,36 @@ struct BSGameSound;
 
 struct BSGameSound
 {
-    virtual void vf0();
+    virtual void OutputModelChangedImpl();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
+    virtual void HandleExternalOpen();
+    virtual void Prepare();
+    virtual void Copy();
+    virtual void UpdateEmitterPosition();
+    virtual void Update();
+    virtual void DoApplyFrequency();
+    virtual void Seek();
+    virtual void WaitForSyncedSeek();
+    virtual void SeekForClone();
+    virtual void PlayImpl();
+    virtual void PauseImpl();
+    virtual void StopImpl();
+    virtual void StartSyncedPlaybackImpl();
+    virtual void StopSyncedPlaybackImpl();
     void StopSyncedPlayback();
 };
 
 
 void BSGameSound::StopSyncedPlayback()
 {
-    vf22();
+    StopSyncedPlaybackImpl();
 }
 }   // namespace ns_BSGameSound_StopSyncedPlayback
 
@@ -937,40 +937,40 @@ struct ValueSource
 struct BSISoundOutputModel
 {
     virtual void unk00();
-    virtual bool unk08();
-    virtual bool unk10();
-    virtual void unk18();
-    virtual bool unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual ValueSource* unk48();
+    virtual bool DoGetUsesHRTF();
+    virtual bool DoGetHasSpeakerBias();
+    virtual void DoGetSpeakerBias();
+    virtual bool DoGetAttenuatesWithDistance();
+    virtual void DoGetUseDoppler();
+    virtual void DoGetUseSoSDelay();
+    virtual void DoGetAudibility();
+    virtual void DoGetSupportedInputChannels();
+    virtual ValueSource* DoGetAttenuation();
 };
 
 struct BSGameSound
 {
-    virtual void unk00();
+    virtual void OutputModelChangedImpl();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0(bool flag);
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
+    virtual void HandleExternalOpen();
+    virtual void Prepare();
+    virtual void Copy();
+    virtual void UpdateEmitterPosition();
+    virtual void Update();
+    virtual void DoApplyFrequency();
+    virtual void Seek();
+    virtual void WaitForSyncedSeek();
+    virtual void SeekForClone();
+    virtual void PlayImpl();
+    virtual void PauseImpl();
+    virtual void StopImpl(bool flag);
 
     uint8_t unk08Bytes[0x70];
     BSISoundOutputModel* pOutputModel;
@@ -985,23 +985,23 @@ bool BSGameSound_Update(BSGameSound* state)
 {
     if ((uint8_t)(state->uiStateFlags >> 15) & 1)
     {
-        state->unk70();
+        state->DoApplyFrequency();
         state->uiStateFlags &= 0xffff7fff;
     }
 
     float value = real_7f7fffff;
-    if (state->pOutputModel && state->pOutputModel->unk20())
-        value = state->pOutputModel->unk48()->unk08();
+    if (state->pOutputModel && state->pOutputModel->DoGetAttenuatesWithDistance())
+        value = state->pOutputModel->DoGetAttenuation()->unk08();
 
     bool alt = (state->uiSoundTypeFlags & 1) != 0;
     if (state->pOutputModel)
-        alt = state->pOutputModel->unk20() && state->pOutputModel->unk08();
+        alt = state->pOutputModel->DoGetAttenuatesWithDistance() && state->pOutputModel->DoGetUsesHRTF();
     if (alt)
         goto altBlock;
 
     alt = ((uint8_t)(state->uiSoundTypeFlags >> 2) & 1) != 0;
     if (state->pOutputModel)
-        alt = state->pOutputModel->unk20() && state->pOutputModel->unk10();
+        alt = state->pOutputModel->DoGetAttenuatesWithDistance() && state->pOutputModel->DoGetHasSpeakerBias();
     if (alt)
         goto altBlock;
 
@@ -1012,7 +1012,7 @@ normalBlock:
             value > state->fDistanceToListener)
         {
             state->uiStateFlags &= ~(1u << 13);
-            state->unk90();
+            state->PlayImpl();
         }
         return true;
     }
@@ -1032,7 +1032,7 @@ altBlock:
         if (value >= state->fDistanceToListener)
             goto normalBlock;
         state->uiStateFlags = flagsB & ~(1u << 13);
-        state->unka0(true);
+        state->StopImpl(true);
         state->uiStateFlags |= (1u << 13);
         return true;
     }
@@ -1050,34 +1050,34 @@ struct NiPoint3 {
 
 class BSGameSound {
 public:
-    virtual void Slot00();
+    virtual void OutputModelChangedImpl();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
+    virtual void HandleExternalOpen();
+    virtual void Prepare();
+    virtual void Copy();
+    virtual void UpdateEmitterPosition();
+    virtual void Update();
+    virtual void DoApplyFrequency();
+    virtual void Seek();
+    virtual void WaitForSyncedSeek();
+    virtual void SeekForClone();
+    virtual void PlayImpl();
+    virtual void PauseImpl();
+    virtual void StopImpl();
+    virtual void StartSyncedPlaybackImpl();
+    virtual void StopSyncedPlaybackImpl();
+    virtual void SetVolumeImpl();
+    virtual void RecalcAttenuationCurveImpl();
+    virtual void DoApplyEffectChain();
+    virtual void DoApplyReverbIndex();
+    virtual void SetEmitterPositionImpl();
     char unk08[0x34];
     NiPoint3 BackupPosition;  // 3c
 public:
@@ -1088,7 +1088,7 @@ public:
 void BSGameSound::SetEmitterPosition(const NiPoint3* position)
 {
     BackupPosition = *position;
-    Slot27();
+    SetEmitterPositionImpl();
 }
 }   // namespace ns_BSGameSound_SetEmitterPosition
 
@@ -1098,42 +1098,42 @@ struct BSGameSound;
 
 struct BSGameSound
 {
-    virtual void vf0();
+    virtual void OutputModelChangedImpl();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
+    virtual void HandleExternalOpen();
+    virtual void Prepare();
+    virtual void Copy();
+    virtual void UpdateEmitterPosition();
+    virtual void Update();
+    virtual void DoApplyFrequency();
+    virtual void Seek();
+    virtual void WaitForSyncedSeek();
+    virtual void SeekForClone();
+    virtual void PlayImpl();
+    virtual void PauseImpl();
+    virtual void StopImpl();
+    virtual void StartSyncedPlaybackImpl();
+    virtual void StopSyncedPlaybackImpl();
+    virtual void SetVolumeImpl();
+    virtual void RecalcAttenuationCurveImpl();
+    virtual void DoApplyEffectChain();
+    virtual void DoApplyReverbIndex();
+    virtual void SetEmitterPositionImpl();
+    virtual void GetEmitterPositionImpl();
     void GetEmitterPosition();
 };
 
 
 void BSGameSound::GetEmitterPosition()
 {
-    vf28();
+    GetEmitterPositionImpl();
 }
 }   // namespace ns_BSGameSound_GetEmitterPosition
 
@@ -1148,15 +1148,15 @@ struct Result
 struct BSISoundOutputModel
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual bool unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual Result* unknown048();
+    virtual void DoGetUsesHRTF();
+    virtual void DoGetHasSpeakerBias();
+    virtual void DoGetSpeakerBias();
+    virtual bool DoGetAttenuatesWithDistance();
+    virtual void DoGetUseDoppler();
+    virtual void DoGetUseSoSDelay();
+    virtual void DoGetAudibility();
+    virtual void DoGetSupportedInputChannels();
+    virtual Result* DoGetAttenuation();
 };
 
 struct BSGameSound
@@ -1170,8 +1170,8 @@ extern float real_7f7fffff;
 
 float BSGameSound::GetMaxDistance()
 {
-    if (pOutputModel != NULL && pOutputModel->unknown020())
-        return pOutputModel->unknown048()->unknown008();
+    if (pOutputModel != NULL && pOutputModel->DoGetAttenuatesWithDistance())
+        return pOutputModel->DoGetAttenuation()->unknown008();
     return real_7f7fffff;
 }
 }   // namespace ns_BSGameSound_GetMaxDistance
@@ -1831,38 +1831,38 @@ struct BSGameSound;
 
 struct BSGameSound
 {
-    virtual void vf0();
+    virtual void OutputModelChangedImpl();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
+    virtual void HandleExternalOpen();
+    virtual void Prepare();
+    virtual void Copy();
+    virtual void UpdateEmitterPosition();
+    virtual void Update();
+    virtual void DoApplyFrequency();
+    virtual void Seek();
+    virtual void WaitForSyncedSeek();
+    virtual void SeekForClone();
+    virtual void PlayImpl();
+    virtual void PauseImpl();
+    virtual void StopImpl();
+    virtual void StartSyncedPlaybackImpl();
+    virtual void StopSyncedPlaybackImpl();
+    virtual void SetVolumeImpl();
+    virtual void RecalcAttenuationCurveImpl();
     void RecalcAttenuationCurve();
 };
 
 
 void BSGameSound::RecalcAttenuationCurve()
 {
-    vf24();
+    RecalcAttenuationCurveImpl();
 }
 }   // namespace ns_BSGameSound_RecalcAttenuationCurve
 

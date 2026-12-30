@@ -2634,7 +2634,7 @@ namespace ns_IOManager_FinishTask {
 class IOTask {
 public:
     virtual void Unk00();
-    virtual void Unk08();
+    virtual void GetDescription();
     virtual void Unk10();
     virtual void Run();
     uint64_t iKey;

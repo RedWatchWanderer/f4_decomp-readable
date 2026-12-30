@@ -98,8 +98,8 @@ namespace ns_NiBSplineCompTransformInterpolator_SaveBinary {
 class NiBinaryStream
 {
 public:
-    virtual void Unk_00(); virtual void Unk_01(); virtual void Unk_02(); virtual void Unk_03();
-    virtual void Unk_04(); virtual void Unk_05();
+    virtual void Unk_00(); virtual void Unk_01(); virtual void Seek(); virtual void GetPosition();
+    virtual void GetBufferInfo(); virtual void DoRead();
     virtual uint64_t Write(const void* a_data, uint32_t a_size);
 
     uint64_t m_uiAbsoluteCurrentPos;

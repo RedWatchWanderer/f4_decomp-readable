@@ -1580,32 +1580,32 @@ class IAIWorldLocation
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
+	virtual void Clone();
+	virtual void RecycleChildren();
+	virtual void IsInSameSpaceAs();
+	virtual void GetRefDistanceSqFrom();
+	virtual void IsRefAt();
+	virtual void GetOrientation();
+	virtual void GetLocationCoord();
+	virtual void GetParentCell();
+	virtual void GetWorldSpace();
+	virtual void GetOuterBoundRadius();
+	virtual void GetRadius();
+	virtual void IsMobile();
+	virtual void GetPathingShouldOrientAtEnd();
+	virtual void GetPreferSoftPathing();
+	virtual void GetPathingOrientAtEndTolerance();
+	virtual void GetWorldLocation();
+	virtual void IsSpherical();
+	virtual void GetAsRef();
+	virtual void IsValid();
+	virtual void IsAirborne();
+	virtual void GetHeight();
+	virtual void SetRadius();
+	virtual void QType();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void InitLoadGame();
 };
 
 class Type2_18
@@ -1646,7 +1646,7 @@ void BGSProcedureUseWeaponExecState_InitLoadGame(BGSProcedureUseWeaponExecState*
 	IAIWorldLocation* p102 = apThis->pLocation;
 	if (p102)
 	{
-	p102->V26();
+	p102->InitLoadGame();
 	}
 	Type2_18* p182 = apThis->pTargetLocation;
 	if (p182)

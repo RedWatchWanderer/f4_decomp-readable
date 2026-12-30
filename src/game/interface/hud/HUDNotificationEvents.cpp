@@ -469,12 +469,12 @@ namespace ns_HUDNotificationEvents_lambda_9382cc72_helper_func_cdecl {
 class BGSBaseAlias {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Slot06();  // slot 6
+    virtual void Load();
+    virtual void InitItem();
+    virtual void QType();
+    virtual void QExternalQuest();
+    virtual void ClearExternalQuest();
+    virtual void UpdateFromExternalAlias();  // slot 6
 };
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
@@ -482,7 +482,7 @@ public:
 uint32_t HUDNotificationEvents_lambda_9382cc72_helper_func_cdecl(BGSBaseAlias* object)
 {
     if (object) {
-        object->Slot06();
+        object->UpdateFromExternalAlias();
     }
     return 1;
 }

@@ -313,7 +313,7 @@ namespace ns_CombatBehaviorTrackTarget_LoadGame {
 // src: reasoned — BSAutoQueuedResource-style shared-pointer assignment (lock inc/dec + virtual release slot 1)
 struct BGSLoadFormBuffer {
     virtual void slot0() {}
-    virtual void slot1() {}
+    virtual void GetVersion() {}
     volatile long ref;   // +0x08
 };
 
@@ -333,7 +333,7 @@ void CombatBehaviorTrackTarget::LoadGame(BGSLoadFormBuffer* p)
     spAimController = np;
     if (old) {
         if (_InterlockedDecrement(&old->ref) == 0)
-            old->slot1();
+            old->GetVersion();
     }
 }
 }   // namespace ns_CombatBehaviorTrackTarget_LoadGame
@@ -652,7 +652,7 @@ extern "C" long _InterlockedDecrement(long* addend);
 struct CombatDisableAimController
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -676,7 +676,7 @@ void CombatBehaviorDisableAim::LoadGame(void* source)
     if (oldObject != NULL)
     {
         if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
-            oldObject->unknown008();
+            oldObject->DeleteThis();
     }
 }
 }   // namespace ns_CombatBehaviorDisableAim_LoadGame
@@ -1594,12 +1594,12 @@ namespace ns_CombatBehaviorFollowPath_Enter {
 struct CombatPath
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
+    virtual void Queue();
     virtual void Call(); // slot 7
 };
 
@@ -1630,10 +1630,10 @@ void CombatBehaviorThread_Ascend(CombatContext* context);
 class CombatPath {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Update();
 
     char unknown008[0xc];
@@ -1690,7 +1690,7 @@ extern "C" long _InterlockedDecrement(long* addend);
 struct CombatPath
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -1714,7 +1714,7 @@ void CombatBehaviorFollowPath::LoadGame(void* source)
     if (oldObject != NULL)
     {
         if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
-            oldObject->unknown008();
+            oldObject->DeleteThis();
     }
 }
 }   // namespace ns_CombatBehaviorFollowPath_LoadGame
@@ -1884,10 +1884,10 @@ void CombatBehaviorThread_Ascend(CombatContext* context);
 class CombatPath {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Update();
 
     char unknown008[0xc];
@@ -1927,7 +1927,7 @@ extern "C" long _InterlockedDecrement(long* addend);
 struct CombatPath
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -1951,7 +1951,7 @@ void CombatBehaviorFindValidLocation::LoadGame(void* source)
     if (oldObject != NULL)
     {
         if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
-            oldObject->unknown008();
+            oldObject->DeleteThis();
     }
 }
 }   // namespace ns_CombatBehaviorFindValidLocation_LoadGame
@@ -7673,14 +7673,14 @@ struct CombatNavmeshSearch;
 
 struct CombatPathingRequest {
     virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual void f6();
-    virtual void f7();
-    virtual bool f8(CombatNavmeshSearch*);
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual bool SetupSearch(CombatNavmeshSearch*);
 };
 
 struct CombatNavmeshSearch {
@@ -7740,7 +7740,7 @@ CombatNavmeshSearchT::CombatNavmeshSearchT(void* apBuilder, const void* arspRequ
     , SearchPolicy()
 {
     ((void**)this)[0] = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyStandard;
-    if (!goal->f8(this))
+    if (!goal->SetupSearch(this))
     {
         status = 2;
     }
@@ -15091,22 +15091,22 @@ struct CombatPath;
 
 struct CombatBehaviorReturnToCombatArea
 {
-    CombatPath* m0; // +0x0
-    CombatArea* m8; // +0x8
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatArea* spCombatArea_m_pObject; // +0x8
 };
 
 struct CombatArea
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -15117,21 +15117,21 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorReturnToCombatArea_scalar_deleting_dtor(CombatBehaviorReturnToCombatArea* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spCombatArea_m_pObject != 0)
     {
-        CombatArea* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        CombatArea* value = apArg1->spCombatArea_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spCombatArea_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value2 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

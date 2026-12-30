@@ -68,7 +68,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual void unknown000();
-    virtual void unknown008(const unsigned char* global, uint8_t* field);
+    virtual void RegisterInterface(const unsigned char* global, uint8_t* field);
 };
 
 extern unsigned char IMovementQueryState_TypeString[];
@@ -76,7 +76,7 @@ extern unsigned char IMovementQueryState_TypeString[];
 void MovementPlannerAgentDirectControl_RegisterWithController(MovementPlannerAgentDirectControl* holder, IMovementControllerRegisterInterface* listener)
 {
     holder->pRegisterInterface = listener;
-    listener->unknown008(IMovementQueryState_TypeString, &holder->unknown020);
+    listener->RegisterInterface(IMovementQueryState_TypeString, &holder->unknown020);
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_RegisterWithController
 
@@ -86,10 +86,10 @@ namespace ns_MovementPlannerAgentDirectControl_UnregisterWithController {
 class IMovementControllerRegisterInterface {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void RegisterInterface();
     virtual void v02();
     virtual void v03();
-    virtual void v04(const void* key);
+    virtual void UnregisterInterface(const void* key);
 };
 
 // src: reasoned layout from this function: the owner (the held object at +0x28)
@@ -104,7 +104,7 @@ extern uint8_t IMovementQueryState_TypeString;   // the key
 void MovementPlannerAgentDirectControl_UnregisterWithController(MovementPlannerAgentDirectControl* owner)
 {
     if (owner->pRegisterInterface) {
-        owner->pRegisterInterface->v04(&IMovementQueryState_TypeString);
+        owner->pRegisterInterface->UnregisterInterface(&IMovementQueryState_TypeString);
         owner->pRegisterInterface = 0;
     }
 }

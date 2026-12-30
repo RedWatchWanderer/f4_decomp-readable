@@ -980,7 +980,7 @@ struct BSShaderData
 struct BSShaderTextureSet
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -998,7 +998,7 @@ void BSShaderData_dtor(BSShaderData* apThis)
         long count0 = _InterlockedDecrement((long*)&apThis->spTextureSet_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     if (apThis->pEffectColorControllerA_pBuffer != 0)

@@ -695,7 +695,7 @@ struct NodeStorage;
 struct hkcdPlanarSolid
 {
     uint8_t pad0[0x18];
-    NodeStorage* m18; // +0x18
+    NodeStorage* m_nodes_m_pntr; // +0x18
     uint8_t pad20[0x8];
     unsigned int m_rootNodeId; // +0x28
     void* clear();
@@ -712,8 +712,8 @@ struct NodeStorage
 
 void* hkcdPlanarSolid::clear()
 {
-    NodeStorage* value = m18;
-    m18->m18 = 0;
+    NodeStorage* value = m_nodes_m_pntr;
+    m_nodes_m_pntr->m18 = 0;
     value->m20 = 0xffffffff;
     m_rootNodeId = 0xffffffff;
     return value;

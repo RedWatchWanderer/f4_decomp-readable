@@ -89,17 +89,17 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
 };
 
 
 void hknpDecoratorShape_calcAabb(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->vf6();
+    apArg1->m_coreShape->calcAabb();
 }
 }   // namespace ns_hknpDecoratorShape_calcAabb
 
@@ -118,18 +118,18 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
 };
 
 
 void hknpDecoratorShape_getMutationSignals(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->vf7();
+    apArg1->m_coreShape->getMutationSignals();
 }
 }   // namespace ns_hknpDecoratorShape_getMutationSignals
 
@@ -148,19 +148,19 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
 };
 
 
 void hknpDecoratorShape_getNumberOfSupportVertices(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->vf8();
+    apArg1->m_coreShape->getNumberOfSupportVertices();
 }
 }   // namespace ns_hknpDecoratorShape_getNumberOfSupportVertices
 
@@ -179,20 +179,20 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
 };
 
 
 void hknpDecoratorShape_getSupportVertices(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->vf9();
+    apArg1->m_coreShape->getSupportVertices();
 }
 }   // namespace ns_hknpDecoratorShape_getSupportVertices
 
@@ -211,21 +211,21 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
 };
 
 
 void hknpDecoratorShape_getSupportingVertex(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->vf10();
+    apArg1->m_coreShape->getSupportingVertex();
 }
 }   // namespace ns_hknpDecoratorShape_getSupportingVertex
 
@@ -244,22 +244,22 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
 };
 
 
 void hknpDecoratorShape_convertVertexIdsToVertices(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->vf11();
+    apArg1->m_coreShape->convertVertexIdsToVertices();
 }
 }   // namespace ns_hknpDecoratorShape_convertVertexIdsToVertices
 
@@ -278,23 +278,23 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
 };
 
 
 void hknpDecoratorShape_getNumberOfFaces(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->vf12();
+    apArg1->m_coreShape->getNumberOfFaces();
 }
 }   // namespace ns_hknpDecoratorShape_getNumberOfFaces
 
@@ -313,24 +313,24 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
 };
 
 
 void hknpDecoratorShape_getFaceInfo(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->vf13();
+    apArg1->m_coreShape->getFaceInfo();
 }
 }   // namespace ns_hknpDecoratorShape_getFaceInfo
 
@@ -349,25 +349,25 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
 };
 
 
 void hknpDecoratorShape_getFaceVertices(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->vf14();
+    apArg1->m_coreShape->getFaceVertices();
 }
 }   // namespace ns_hknpDecoratorShape_getFaceVertices
 
@@ -387,20 +387,20 @@ class hknpShape
 public:
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual int unknown078(const hkVector4f& direction, const hkVector4f& direction2, const hkcdGsk::Cache* cache, bool enabled, unsigned int count, hkVector4f& result, int& index);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual int getSupportingFace(const hkVector4f& direction, const hkVector4f& direction2, const hkcdGsk::Cache* cache, bool enabled, unsigned int count, hkVector4f& result, int& index);
 };
 
 class hknpDecoratorShape
@@ -413,7 +413,7 @@ public:
 int hknpDecoratorShape_getSupportingFace(const hknpDecoratorShape* object, const hkVector4f& direction, const hkVector4f& direction2, const hkcdGsk::Cache* cache, bool enabled, unsigned int count, hkVector4f& result, int& index)
 {
     hknpShape* shape = object->decorated;
-    return shape->unknown078(direction, direction2, cache, enabled, count, result, index);
+    return shape->getSupportingFace(direction, direction2, cache, enabled, count, result, index);
 }
 }   // namespace ns_hknpDecoratorShape_getSupportingFace
 
@@ -432,27 +432,27 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
 };
 
 
 void hknpDecoratorShape_calcMinAngleBetweenFaces(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->vf16();
+    apArg1->m_coreShape->calcMinAngleBetweenFaces();
 }
 }   // namespace ns_hknpDecoratorShape_calcMinAngleBetweenFaces
 
@@ -471,28 +471,28 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
 };
 
 
 void hknpDecoratorShape_getSignedDistances(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->vf17();
+    apArg1->m_coreShape->getSignedDistances();
 }
 }   // namespace ns_hknpDecoratorShape_getSignedDistances
 
@@ -657,32 +657,32 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
+    virtual void getShapeKeys();
+    virtual void getLeafShapes();
 };
 
 
 void hknpDecoratorShape_getLeafShapes(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->vf21();
+    apArg1->m_coreShape->getLeafShapes();
 }
 }   // namespace ns_hknpDecoratorShape_getLeafShapes
 
@@ -701,37 +701,37 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
+    virtual void getShapeKeys();
+    virtual void getLeafShapes();
+    virtual void castRayImpl();
+    virtual void queryPointImpl();
     virtual void vf24();
     virtual void vf25();
-    virtual void vf26();
+    virtual void selectLevelOfDetail();
 };
 
 
 void hknpDecoratorShape_selectLevelOfDetail(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->vf26();
+    apArg1->m_coreShape->selectLevelOfDetail();
 }
 }   // namespace ns_hknpDecoratorShape_selectLevelOfDetail
 
@@ -1008,38 +1008,38 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
+    virtual void getShapeKeys();
+    virtual void getLeafShapes();
+    virtual void castRayImpl();
+    virtual void queryPointImpl();
     virtual void vf24();
     virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
+    virtual void selectLevelOfDetail();
+    virtual void buildMassProperties();
 };
 
 
 void hknpDecoratorShape_buildMassProperties(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->vf27();
+    apArg1->m_coreShape->buildMassProperties();
 }
 }   // namespace ns_hknpDecoratorShape_buildMassProperties
 

@@ -397,10 +397,10 @@ public:
 	virtual void V0();
 	virtual void V1();
 	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
+	virtual void DoRead();
+	virtual void DoWrite();
 	virtual void V7(unsigned __int64, unsigned int);
 	char pad08[0x20];
 	unsigned __int64 m_uiCurrentFilePos;

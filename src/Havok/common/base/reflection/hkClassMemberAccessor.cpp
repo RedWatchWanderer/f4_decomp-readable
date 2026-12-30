@@ -562,21 +562,21 @@ struct hkClassAccessor;
 
 struct hkVariant
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* m_object; // +0x0
+    void* m_class; // +0x8
 };
 
 struct hkClassAccessor
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
+    void* m_variant_m_object; // +0x0
+    void* m_variant_m_class; // +0x8
 };
 
 
 hkClassAccessor* hkClassAccessor_ctor_hkVariant(hkClassAccessor* apArg1, hkVariant* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
+    apArg1->m_variant_m_object = apArg2->m_object;
+    apArg1->m_variant_m_class = apArg2->m_class;
     return apArg1;
 }
 }   // namespace ns_hkClassAccessor_ctor_hkVariant

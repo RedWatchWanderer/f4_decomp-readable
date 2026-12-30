@@ -87,7 +87,7 @@ public:
 class IMovementControllerRegisterInterface {
 public:
   virtual void vf0();
-  virtual void vf1();
+  virtual void RegisterInterface();
   virtual void vf2();
   virtual IMovementPlayIdle *QueryInterface(const void *apType);
 };

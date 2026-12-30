@@ -50,7 +50,7 @@ namespace ns_NiCollisionData_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, the count so far at +8)
 class NiBinaryStream {
 public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();
+    virtual void Slot00(); virtual void Slot01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
     virtual size_t Read(void* buffer, size_t bytes);   // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
@@ -73,8 +73,8 @@ inline void CollisionLoadBinary(NiStream& stream, T& value)
 // src: Gamebryo (NiBoundingVolume: slot 6 gives its type)
 class NiBoundingVolume {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void* v06();
+    virtual void LoadBinary(); virtual void SaveBinary(); virtual void v02(); virtual void Type(); virtual void WhichObjectIntersect(); virtual void UpdateWorldData();
+    virtual void* Create();
 };
 
 // src: RTTI (.?AVNiCollisionData@@); the fields this function loads
@@ -100,7 +100,7 @@ void LoadBinary(NiCollisionData* data, NiStream& stream)
     CollisionLoadBinary(stream, hasBound);
     if (hasBound) {
         data->m_pkModelABV = NiBoundingVolume_CreateFromStream(stream);
-        data->m_pkWorldABV = data->m_pkModelABV->v06();
+        data->m_pkWorldABV = data->m_pkModelABV->Create();
     }
 }
 }   // namespace ns_NiCollisionData_LoadBinary
@@ -130,10 +130,10 @@ class NiBinaryStream {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Write(const void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
@@ -181,7 +181,7 @@ static inline void WriteBytes(NiStream* stream, const void* buffer, uint32_t siz
 
 class NiBoundingVolume {
 public:
-    virtual void Unk_00();
+    virtual void LoadBinary();
     virtual void Save(NiStream* stream);
 };
 
@@ -1074,9 +1074,9 @@ struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
@@ -1094,9 +1094,9 @@ struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;

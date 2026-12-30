@@ -303,17 +303,17 @@ struct CombatTrackTargetAimController
 {
     virtual void Unknown0();
     virtual void DeleteThis();
-    virtual void Unknown2();
-    virtual void Unknown3();
-    virtual void Unknown4();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Unknown5();
     virtual void Unknown6();
     virtual void Unknown7();
     virtual void Unknown8();
     virtual void Unknown9();
     virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
+    virtual void CheckExactAim();
+    virtual void GetTargetLocation();
     virtual void Advance();
 
     long m_uiRefCount;
@@ -785,11 +785,11 @@ class CombatPath
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
 
     uint32_t m_uiRefCount;
     uint32_t unk0C;
@@ -808,7 +808,7 @@ bool CombatBehavior_CheckTargetChanged(CombatBehaviorSurround* holder);
 
 void CombatBehaviorSurround::Update()
 {
-    spPath->Unk05();
+    spPath->Update();
     if (spPath->eState == 6)
     {
         ScrapStack* stack = CombatBehaviorController_pCurrentThread;
@@ -848,7 +848,7 @@ extern "C" long _InterlockedDecrement(long* addend);
 struct CombatPath
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -872,7 +872,7 @@ void CombatBehaviorSurround::LoadGame(void* source)
     if (oldObject != NULL)
     {
         if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
-            oldObject->unknown008();
+            oldObject->DeleteThis();
     }
 }
 }   // namespace ns_CombatBehaviorSurround_LoadGame
@@ -1719,7 +1719,7 @@ namespace ns_CombatBehaviorCircleDistant_LoadGame {
 // src: reasoned — BSAutoQueuedResource-style shared-pointer assignment (lock inc/dec + virtual release)
 struct BGSLoadFormBuffer {
     virtual void slot0() {}
-    virtual void slot1() {}
+    virtual void GetVersion() {}
     volatile long ref;   // +0x08
 };
 
@@ -1739,7 +1739,7 @@ void CombatBehaviorCircleDistant::LoadGame(BGSLoadFormBuffer* p)
     spPath = np;
     if (old) {
         if (_InterlockedDecrement(&old->ref) == 0)
-            old->slot1();
+            old->GetVersion();
     }
 }
 }   // namespace ns_CombatBehaviorCircleDistant_LoadGame
@@ -5864,7 +5864,7 @@ extern "C" long _InterlockedDecrement(long* value);
 struct CombatPathController
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -5880,7 +5880,7 @@ void CombatApproachTargetPathController_dtor(CombatApproachTargetPathController*
 {
     CombatPathController* refCounted = object->spNextController;
     if (refCounted != NULL && _InterlockedDecrement(&refCounted->m_uiRefCount) == 0)
-        refCounted->unknown008();
+        refCounted->DeleteThis();
     CombatObjectBase_dtor(object);
 }
 }   // namespace ns_CombatApproachTargetPathController_dtor
@@ -7931,15 +7931,15 @@ namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyRetreat_Co
 struct CombatPathingRequest
 {
     virtual bool unk00();
-    virtual bool unk08();
-    virtual bool unk10();
-    virtual bool unk18();
-    virtual bool unk20();
-    virtual bool unk28();
-    virtual bool unk30();
-    virtual bool unk38();
-    virtual bool unk40();
-    virtual bool unk48();
+    virtual bool GetType();
+    virtual bool CopyTo();
+    virtual bool Write();
+    virtual bool Read();
+    virtual bool CheckValid();
+    virtual bool PrintDebugText();
+    virtual bool UpdateRequest();
+    virtual bool SetupSearch();
+    virtual bool StartSearch();
     virtual bool Check(void* owner);
 };
 

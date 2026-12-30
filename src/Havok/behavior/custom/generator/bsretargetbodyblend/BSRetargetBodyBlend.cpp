@@ -150,16 +150,16 @@ struct ChildrenInfo {
 struct BSRetargetBodyBlend {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual int unk58();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual int getMaxNumChildren();
     uint64_t unk08_;
     uint64_t m_variableBindingSet;
     uint64_t m_cachedBindables_m_data;
@@ -187,7 +187,7 @@ void* AddChildInfo(ChildrenInfo* container, void* value);
 
 void* BSRetargetBodyBlend_getChildren(BSRetargetBodyBlend* state, void* unused, ChildrenInfo* container)
 {
-    int capacity = state->unk58();
+    int capacity = state->getMaxNumChildren();
     HashTable* table = container->m_childInfos;
     int count = table->count & 0x3FFFFFFF;
     if (count < capacity)

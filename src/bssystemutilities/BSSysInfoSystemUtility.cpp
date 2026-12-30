@@ -41,7 +41,7 @@ namespace ns_BSSysInfoSystemUtility_Destroy {
 class BSSysInfoSystemUtility {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void DoInitialize();
     virtual void Notify();  // slot 2
     uint32_t eLanguage;  // 08
 public:

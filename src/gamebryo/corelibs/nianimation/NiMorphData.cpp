@@ -69,13 +69,13 @@ class NiBinaryStream {
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual uint64_t unk30(const void* buffer, uint64_t size);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual uint64_t DoWrite(const void* buffer, uint64_t size);
 
-    uint64_t field08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 class NiStream {
@@ -87,7 +87,7 @@ public:
 static inline void WriteBytes(NiStream* stream, const void* buffer, uint64_t size)
 {
     NiBinaryStream* w = stream->m_pkOstr;
-    w->field08 += w->unk30(buffer, size);
+    w->m_uiAbsoluteCurrentPos += w->DoWrite(buffer, size);
 }
 
 static inline void WriteByte(NiStream* stream, uint8_t value)
@@ -97,7 +97,7 @@ static inline void WriteByte(NiStream* stream, uint8_t value)
 
 struct MorphTarget {
     void* values;
-    uint8_t field08[0x18];
+    uint8_t m_uiAbsoluteCurrentPos[0x18];
 };
 
 struct NiMorphData {
@@ -120,7 +120,7 @@ void NiMorphData_SaveBinary(NiMorphData* self, NiStream* stream)
     for (uint32_t i = 0; i < self->count; ++i) {
         MorphTarget* target = &self->targets[i];
         uint32_t n = self->valueCount;
-        NiStream_SaveFixedString(stream, target->field08);
+        NiStream_SaveFixedString(stream, target->m_uiAbsoluteCurrentPos);
         if (n != 0)
             WriteBytes(stream, target->values, n * 12);
     }
@@ -433,9 +433,9 @@ class NiBinaryStream
 public:
     virtual void     Unk00();
     virtual void     Unk01();
-    virtual void     Unk02();
-    virtual void     Unk03();
-    virtual void     Unk04();
+    virtual void     Seek();
+    virtual void     GetPosition();
+    virtual void     GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint64_t size); // 0x28
 
     uint64_t m_uiAbsoluteCurrentPos; // 0x08
@@ -480,10 +480,10 @@ class NiBinaryStream
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual size_t Read(void* buffer, size_t size);   // 0x30
 
     uint64_t m_uiAbsoluteCurrentPos;                                // 0x08

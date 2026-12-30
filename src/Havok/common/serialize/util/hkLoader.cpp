@@ -21,8 +21,8 @@ struct hkLoader
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
@@ -55,8 +55,8 @@ struct hkLoader
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
@@ -81,8 +81,8 @@ struct hkLoader
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void vf4();
     virtual void vf5(void*, void*, void*);
 };
@@ -103,8 +103,8 @@ struct hkLoader
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void vf4(void*, void*, void*);
 };
 
@@ -200,8 +200,8 @@ struct hkLoader
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual void* vf4(void*, void*, void*);
 };
 

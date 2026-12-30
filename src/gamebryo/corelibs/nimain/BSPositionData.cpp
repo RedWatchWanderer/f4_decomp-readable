@@ -74,10 +74,10 @@ namespace ns_BSPositionData_SaveBinary {
 struct NiBinaryStream {
     virtual ~NiBinaryStream();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual size_t DoWrite(const void* data, size_t size) = 0;
     size_t m_uiAbsoluteCurrentPos;
 
@@ -268,10 +268,10 @@ class NiBinaryStream
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual unsigned __int64 V5(void*, unsigned int);
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
+	virtual unsigned __int64 DoRead(void*, unsigned int);
 	unsigned __int64 m_uiAbsoluteCurrentPos;
 };
 
@@ -299,7 +299,7 @@ BSPositionData* BSPositionData_CreateFromEarlyVersion(unsigned __int64 auiArg0, 
 	Local10 kLocal10;
 	NiBinaryStream* p3982 = apArg1->m_pkIstr;
 	kLocal10.u0 = 0;
-	unsigned __int64 r0 = p3982->V5(&kLocal10, 4);
+	unsigned __int64 r0 = p3982->DoRead(&kLocal10, 4);
 	p3982->m_uiAbsoluteCurrentPos = p3982->m_uiAbsoluteCurrentPos + r0;
 	BSPositionData* v2;
 	if (kLocal10.u0)

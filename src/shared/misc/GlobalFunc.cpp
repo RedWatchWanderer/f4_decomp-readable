@@ -1736,16 +1736,16 @@ struct Collection;
 struct NiAVObject
 {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Collection* Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void* Unk50();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void* IsTriShape();
 
     uint8_t unk08[8];
     void* m_kName;
@@ -1771,7 +1771,7 @@ bool RecurseAndGetGeometryIndexInSceneGraph(NiAVObject* apRoot, NiAVObject* apOb
     if (!apRoot)
         return false;
 
-    if (apRoot->Unk50())
+    if (apRoot->IsTriShape())
     {
         if (!abIgnoreDecals || (BSFixedString_QString(&apRoot->m_kName) && strncmp(BSFixedString_QString(&apRoot->m_kName), "Decal", 5) != 0))
         {
@@ -1909,15 +1909,15 @@ struct SceneNodeChildren {
 
 struct NiAVObject {
     virtual void slot_00();
-    virtual void slot_08();
-    virtual void slot_10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void slot_18();
     virtual SceneNodeChildren* GetChildren();
-    virtual void slot_28();
-    virtual void slot_30();
-    virtual void slot_38();
-    virtual void slot_40();
-    virtual void slot_48();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
     virtual void* GetShape();
 
     void* field_08;
@@ -2211,13 +2211,13 @@ struct SceneGeometry;
 struct NiAVObject
 {
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void Unk03();
 	virtual SceneNode* AsNode();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
 	virtual SceneGeometry* AsGeometry();
 };
 
@@ -2310,13 +2310,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -2360,13 +2360,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -2410,13 +2410,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -2690,7 +2690,7 @@ extern uint8_t NiControllerManager_ms_RTTI;
 
 struct NiAVObject {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
 };
 
@@ -2745,7 +2745,7 @@ EditorMarkerRemover* EditorMarkerRemover_ctor(EditorMarkerRemover* target, NiAVO
                 _InterlockedIncrement(&value->m_uiRefCount);
             target->spPalette = value;
             if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-                previous->unk08();
+                previous->DeleteThis();
         }
     }
     return target;
@@ -3448,7 +3448,7 @@ struct BSEffectShaderData
 struct NiTexture
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -3480,7 +3480,7 @@ void* BSEffectShaderData_scalar_deleting_dtor(BSEffectShaderData* apArg1, int ap
         long count0 = _InterlockedDecrement((long*)&apArg1->spBlockOutTexture->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     if (apArg1->spPaletteTexture != 0)

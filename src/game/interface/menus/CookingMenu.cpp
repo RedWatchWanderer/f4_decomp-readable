@@ -189,30 +189,30 @@ struct Stack {
 class CookingMenu {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    virtual void CanAdvanceMovie();
+    virtual void CanHandleWhenDisabled();
+    virtual void OnButtonEventRelease();
+    virtual void CacheShaderFXQuadsForRenderer_Impl();
+    virtual void TransferCachedShaderFXQuadsForRenderer();
+    virtual void SetViewportRect();
+    virtual void AppendShaderFXInfos();
+    virtual void OnHideMenu();
+    virtual void UpdateMenu();
+    virtual void BuildCanceled();
+    virtual void BuildConfirmed();
+    virtual void GetWorkbenchHasInventory();
     virtual CraftingEntry* CurrentEntry();
 
     char viewData[0x450];
@@ -282,52 +282,52 @@ void Inventory3DManager_UnloadInventoryItem(void* list);                    // c
 class CookingMenu {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46(int unk);  // slot 46
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void PostDisplay();
+    virtual void PassesRenderConditionText();
+    virtual void SetIsTopButtonBar();
+    virtual void OnMenuStackChanged();
+    virtual void OnMenuDisplayStateChanged();
+    virtual void OnAddedToMenuStack();
+    virtual void OnRemovedFromMenuStack();
+    virtual void CanAdvanceMovie();
+    virtual void CanHandleWhenDisabled();
+    virtual void OnButtonEventRelease();
+    virtual void CacheShaderFXQuadsForRenderer_Impl();
+    virtual void TransferCachedShaderFXQuadsForRenderer();
+    virtual void SetViewportRect();
+    virtual void AppendShaderFXInfos();
+    virtual void OnHideMenu();
+    virtual void UpdateMenu();
+    virtual void BuildCanceled();
+    virtual void BuildConfirmed();
+    virtual void GetWorkbenchHasInventory();
+    virtual void QCurrentModChoiceData();
+    virtual void ShowBuildFailureMessage();
+    virtual void TryCreate();
+    virtual void GetInventoryEntryEquipState();
+    virtual void ShowCurrent3D();
+    virtual void GetCurrentObj();
+    virtual void FindWeaponMods();
+    virtual void BuildPossibleModList();
+    virtual void SwitchMod();
+    virtual void NextItemPart();
+    virtual void PreviousItemPart();
+    virtual void AttachModToPreview();
+    virtual void GetInitialObjectInstanceExtra();
+    virtual void GetObjectInstanceExtra();
+    virtual void GetItemExtraDataList();
+    virtual void HighlightWeaponPart();
+    virtual void ResetHighlight();
+    virtual void CreateModdedInventoryItem();
+    virtual void RevertToInventoryItem();
+    virtual void GetCurrentName();
+    virtual void RenameCurrent();
+    virtual void UpdateItemCard(int unk);  // slot 46
 
     uint8_t unk008[0x110 - 0x8];
     uint8_t itemList[0x348];       // 110
@@ -356,7 +356,7 @@ void CookingMenu_RevertToInventoryItem(CookingMenu* menu)
     menu->bSelectedValidRecipe = false;
     Inventory3DManager_UnloadInventoryItem(menu->itemList);
     ExamineMenu_UpdateRequiredPartsList(menu);
-    menu->Slot46(0);
+    menu->UpdateItemCard(0);
 }
 }   // namespace ns_CookingMenu_RevertToInventoryItem
 
@@ -1868,13 +1868,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 

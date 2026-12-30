@@ -109,7 +109,7 @@ struct ScopedMemoryContext
 
 struct BSGameSound
 {
-    virtual void v0();
+    virtual void OutputModelChangedImpl();
     virtual void* Delete(uint32_t flags);
 };
 

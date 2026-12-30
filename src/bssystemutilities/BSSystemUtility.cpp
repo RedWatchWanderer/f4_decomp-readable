@@ -141,24 +141,24 @@ class BSSystemUtility
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void GetAuthenticationInfo();
+    virtual void QHardwareDipSwitch();
+    virtual void DoInitialize();
     virtual void Clear();       // 0x20
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
+    virtual void DoUpdate();
+    virtual void DoGetUserSignedIn();
+    virtual void DoGetUserName();
+    virtual void DoGetUserIcon();
+    virtual void DoDisplaySelectUserDialog();
+    virtual void DoDisplayNoUserWarningDialog();
+    virtual void DoDisplaySelectUserDialogAsync();
+    virtual void DoDisplayMarketplaceDialog();
+    virtual void DoGetAdditionalContentIsOwned();
+    virtual void DoGetAdditionalContentIsInstalled();
+    virtual void DoGetAdditionalContentIsAvailable();
+    virtual void DoGetAdditionalContentIsDownloaded();
+    virtual void DoDeleteAdditionalContent();
+    virtual void DoGetAdditionalContentDataPrefix();
     virtual void Finish(uint32_t flag);     // 0x98
 
     void BSSystemUtility_Destroy();
@@ -288,35 +288,35 @@ struct BSSystemUtility;
 struct BSSystemUtility
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
+    virtual void GetAuthenticationInfo();
+    virtual void QHardwareDipSwitch();
+    virtual void DoInitialize();
+    virtual void DoDestroy();
+    virtual void DoUpdate();
+    virtual void DoGetUserSignedIn();
+    virtual void DoGetUserName();
+    virtual void DoGetUserIcon();
+    virtual void DoDisplaySelectUserDialog();
+    virtual void DoDisplayNoUserWarningDialog();
+    virtual void DoDisplaySelectUserDialogAsync();
+    virtual void DoDisplayMarketplaceDialog();
+    virtual void DoGetAdditionalContentIsOwned();
+    virtual void DoGetAdditionalContentIsInstalled();
+    virtual void DoGetAdditionalContentIsAvailable();
+    virtual void DoGetAdditionalContentIsDownloaded();
+    virtual void DoDeleteAdditionalContent();
+    virtual void DoGetAdditionalContentDataPrefix();
+    virtual void DoRequireMinimumProcessorResources();
+    virtual void DoSetUserFromController();
+    virtual void DoResumeDeferredSignOut();
+    virtual void DoAuthenticateUser();
     void AuthenticateUser();
 };
 
 
 void BSSystemUtility::AuthenticateUser()
 {
-    vf22();
+    DoAuthenticateUser();
 }
 }   // namespace ns_BSSystemUtility_AuthenticateUser
 
@@ -527,29 +527,29 @@ struct BSSystemUtility;
 struct BSSystemUtility
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
+    virtual void GetAuthenticationInfo();
+    virtual void QHardwareDipSwitch();
+    virtual void DoInitialize();
+    virtual void DoDestroy();
+    virtual void DoUpdate();
+    virtual void DoGetUserSignedIn();
+    virtual void DoGetUserName();
+    virtual void DoGetUserIcon();
+    virtual void DoDisplaySelectUserDialog();
+    virtual void DoDisplayNoUserWarningDialog();
+    virtual void DoDisplaySelectUserDialogAsync();
+    virtual void DoDisplayMarketplaceDialog();
+    virtual void DoGetAdditionalContentIsOwned();
+    virtual void DoGetAdditionalContentIsInstalled();
+    virtual void DoGetAdditionalContentIsAvailable();
+    virtual void DoGetAdditionalContentIsDownloaded();
     void GetAdditionalContentIsDownloaded();
 };
 
 
 void BSSystemUtility::GetAdditionalContentIsDownloaded()
 {
-    vf16();
+    DoGetAdditionalContentIsDownloaded();
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentIsDownloaded
 
@@ -560,30 +560,30 @@ struct BSSystemUtility;
 struct BSSystemUtility
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
+    virtual void GetAuthenticationInfo();
+    virtual void QHardwareDipSwitch();
+    virtual void DoInitialize();
+    virtual void DoDestroy();
+    virtual void DoUpdate();
+    virtual void DoGetUserSignedIn();
+    virtual void DoGetUserName();
+    virtual void DoGetUserIcon();
+    virtual void DoDisplaySelectUserDialog();
+    virtual void DoDisplayNoUserWarningDialog();
+    virtual void DoDisplaySelectUserDialogAsync();
+    virtual void DoDisplayMarketplaceDialog();
+    virtual void DoGetAdditionalContentIsOwned();
+    virtual void DoGetAdditionalContentIsInstalled();
+    virtual void DoGetAdditionalContentIsAvailable();
+    virtual void DoGetAdditionalContentIsDownloaded();
+    virtual void DoDeleteAdditionalContent();
     void DeleteAdditionalContent();
 };
 
 
 void BSSystemUtility::DeleteAdditionalContent()
 {
-    vf17();
+    DoDeleteAdditionalContent();
 }
 }   // namespace ns_BSSystemUtility_DeleteAdditionalContent
 
@@ -594,31 +594,31 @@ struct BSSystemUtility;
 struct BSSystemUtility
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
+    virtual void GetAuthenticationInfo();
+    virtual void QHardwareDipSwitch();
+    virtual void DoInitialize();
+    virtual void DoDestroy();
+    virtual void DoUpdate();
+    virtual void DoGetUserSignedIn();
+    virtual void DoGetUserName();
+    virtual void DoGetUserIcon();
+    virtual void DoDisplaySelectUserDialog();
+    virtual void DoDisplayNoUserWarningDialog();
+    virtual void DoDisplaySelectUserDialogAsync();
+    virtual void DoDisplayMarketplaceDialog();
+    virtual void DoGetAdditionalContentIsOwned();
+    virtual void DoGetAdditionalContentIsInstalled();
+    virtual void DoGetAdditionalContentIsAvailable();
+    virtual void DoGetAdditionalContentIsDownloaded();
+    virtual void DoDeleteAdditionalContent();
+    virtual void DoGetAdditionalContentDataPrefix();
     void GetAdditionalContentDataPrefix();
 };
 
 
 void BSSystemUtility::GetAdditionalContentDataPrefix()
 {
-    vf18();
+    DoGetAdditionalContentDataPrefix();
 }
 }   // namespace ns_BSSystemUtility_GetAdditionalContentDataPrefix
 
@@ -629,33 +629,33 @@ struct BSSystemUtility;
 struct BSSystemUtility
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
+    virtual void GetAuthenticationInfo();
+    virtual void QHardwareDipSwitch();
+    virtual void DoInitialize();
+    virtual void DoDestroy();
+    virtual void DoUpdate();
+    virtual void DoGetUserSignedIn();
+    virtual void DoGetUserName();
+    virtual void DoGetUserIcon();
+    virtual void DoDisplaySelectUserDialog();
+    virtual void DoDisplayNoUserWarningDialog();
+    virtual void DoDisplaySelectUserDialogAsync();
+    virtual void DoDisplayMarketplaceDialog();
+    virtual void DoGetAdditionalContentIsOwned();
+    virtual void DoGetAdditionalContentIsInstalled();
+    virtual void DoGetAdditionalContentIsAvailable();
+    virtual void DoGetAdditionalContentIsDownloaded();
+    virtual void DoDeleteAdditionalContent();
+    virtual void DoGetAdditionalContentDataPrefix();
+    virtual void DoRequireMinimumProcessorResources();
+    virtual void DoSetUserFromController();
     void SetUserFromController();
 };
 
 
 void BSSystemUtility::SetUserFromController()
 {
-    vf20();
+    DoSetUserFromController();
 }
 }   // namespace ns_BSSystemUtility_SetUserFromController
 
@@ -666,34 +666,34 @@ struct BSSystemUtility;
 struct BSSystemUtility
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
+    virtual void GetAuthenticationInfo();
+    virtual void QHardwareDipSwitch();
+    virtual void DoInitialize();
+    virtual void DoDestroy();
+    virtual void DoUpdate();
+    virtual void DoGetUserSignedIn();
+    virtual void DoGetUserName();
+    virtual void DoGetUserIcon();
+    virtual void DoDisplaySelectUserDialog();
+    virtual void DoDisplayNoUserWarningDialog();
+    virtual void DoDisplaySelectUserDialogAsync();
+    virtual void DoDisplayMarketplaceDialog();
+    virtual void DoGetAdditionalContentIsOwned();
+    virtual void DoGetAdditionalContentIsInstalled();
+    virtual void DoGetAdditionalContentIsAvailable();
+    virtual void DoGetAdditionalContentIsDownloaded();
+    virtual void DoDeleteAdditionalContent();
+    virtual void DoGetAdditionalContentDataPrefix();
+    virtual void DoRequireMinimumProcessorResources();
+    virtual void DoSetUserFromController();
+    virtual void DoResumeDeferredSignOut();
     void ResumeDeferredSignOut();
 };
 
 
 void BSSystemUtility::ResumeDeferredSignOut()
 {
-    vf21();
+    DoResumeDeferredSignOut();
 }
 }   // namespace ns_BSSystemUtility_ResumeDeferredSignOut
 
@@ -721,24 +721,24 @@ namespace ns_BSSystemUtility_RequireMinimumProcessorResources {
 class BSSystemUtility {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
+    virtual void GetAuthenticationInfo();
+    virtual void QHardwareDipSwitch();
+    virtual void DoInitialize();
+    virtual void DoDestroy();
+    virtual void DoUpdate();
+    virtual void DoGetUserSignedIn();
+    virtual void DoGetUserName();
+    virtual void DoGetUserIcon();
+    virtual void DoDisplaySelectUserDialog();
+    virtual void DoDisplayNoUserWarningDialog();
+    virtual void DoDisplaySelectUserDialogAsync();
+    virtual void DoDisplayMarketplaceDialog();
+    virtual void DoGetAdditionalContentIsOwned();
+    virtual void DoGetAdditionalContentIsInstalled();
+    virtual void DoGetAdditionalContentIsAvailable();
+    virtual void DoGetAdditionalContentIsDownloaded();
+    virtual void DoDeleteAdditionalContent();
+    virtual void DoGetAdditionalContentDataPrefix();
     virtual void SetActive(bool active);  // slot 19
     char pad08[0xd8];
     int32_t iRequireMinimumProcessor;  // E0

@@ -23,32 +23,32 @@ struct hkTransformf {
 struct hkLocalFrame {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(hkTransformf* out);
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual hkLocalFrame* unk48();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getLocalTransform(hkTransformf* out);
+    virtual void setLocalTransform();
+    virtual void getLocalPosition();
+    virtual void getNearbyFrames();
+    virtual void getName();
+    virtual hkLocalFrame* getParentFrame();
 };
 
 void hkTransformf_setMul(void* dest, hkTransformf* a, hkTransformf* b);
 
 void hkLocalFrame_getTransformToRoot(hkLocalFrame* object, void* dest)
 {
-    if (object->unk48() != 0)
+    if (object->getParentFrame() != 0)
     {
         __declspec(align(16)) hkTransformf local60;
         __declspec(align(16)) hkTransformf local20;
-        hkLocalFrame* node = object->unk48();
+        hkLocalFrame* node = object->getParentFrame();
         hkLocalFrame_getTransformToRoot(node, &local60);
-        object->unk20(&local20);
+        object->getLocalTransform(&local20);
         hkTransformf_setMul(dest, &local60, &local20);
     }
     else
     {
-        object->unk20((hkTransformf*)dest);
+        object->getLocalTransform((hkTransformf*)dest);
     }
 }
 }   // namespace ns_hkLocalFrame_getTransformToRoot

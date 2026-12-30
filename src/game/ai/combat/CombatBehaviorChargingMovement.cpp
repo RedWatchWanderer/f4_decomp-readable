@@ -1285,7 +1285,7 @@ namespace ns_CombatBehaviorContextChargingMovement_SetMoveTarget {
 struct Actor
 {
     uint8_t unknown000[0x28];
-    uint32_t unknown028;
+    uint32_t m_uiRefCount;
 };
 
 struct CombatBehaviorContextChargingMovement
@@ -1302,7 +1302,7 @@ void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* 
 void CombatBehaviorContextChargingMovement::SetMoveTarget(const Actor* source)
 {
     uint32_t field;
-    if (source && (source->unknown028 & 0x3ff) == 0)
+    if (source && (source->m_uiRefCount & 0x3ff) == 0)
         field = BSUntypedPointerHandle_21_5_hNull;
     else
         BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&field);
@@ -12064,13 +12064,13 @@ extern uint32_t CombatPathingGoalPolicyCharge_GetClassType_uiclassType;  // the 
 class CombatNavmeshSearch {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
+    virtual void AddStartNode();
+    virtual void AddStartNodes();
+    virtual void AddNode();
+    virtual void AddGoalNode();
+    virtual void Search();
     virtual void SetTypeId(uint32_t id);  // 08 (reasoned name)
 };
 
@@ -12100,13 +12100,13 @@ extern uint32_t CombatPathingGoalPolicyWithdraw_GetClassType_uiclassType;  // th
 class CombatNavmeshSearch {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
+    virtual void AddStartNode();
+    virtual void AddStartNodes();
+    virtual void AddNode();
+    virtual void AddGoalNode();
+    virtual void Search();
     virtual void SetTypeId(uint32_t id);  // 08 (reasoned name)
 };
 
@@ -12511,14 +12511,14 @@ extern uint32_t CombatPathingSearchPolicyCharge_GetClassType_uiclassType;  // th
 class CombatNavmeshSearch {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
+    virtual void AddStartNode();
+    virtual void AddStartNodes();
+    virtual void AddNode();
+    virtual void AddGoalNode();
+    virtual void Search();
+    virtual void GetGoalPolicy();
     virtual void SetTypeId(uint32_t id);  // 09 (reasoned name)
 };
 
@@ -12548,14 +12548,14 @@ extern uint32_t CombatPathingSearchPolicyWithdraw_GetClassType_uiclassType;  // 
 class CombatNavmeshSearch {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
+    virtual void AddStartNode();
+    virtual void AddStartNodes();
+    virtual void AddNode();
+    virtual void AddGoalNode();
+    virtual void Search();
+    virtual void GetGoalPolicy();
     virtual void SetTypeId(uint32_t id);  // 09 (reasoned name)
 };
 
@@ -17994,14 +17994,14 @@ struct Object2
 struct CombatPathingRequest
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual unsigned char vf8(void*);
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual unsigned char SetupSearch(void*);
     uint8_t pad8[0x8];
     int Start_Location_Location_x;
     int Start_Location_Location_y;
@@ -18021,7 +18021,7 @@ struct CombatPathBuilder
 struct BSPathingSolution
 {
     char pad0[0xad];
-    unsigned char mad;
+    unsigned char bRequestGoalUnused;
 };
 
 struct Object6
@@ -18049,7 +18049,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSea
     tunnel->m10 = 0x10000;
     CombatPathingRequest* request = apBuilder->m170;
     apBuilder->m0 = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyWithdraw;
-    if (!request->vf8((apBuilder)))
+    if (!request->SetupSearch((apBuilder)))
     {
         apBuilder->m1c8 = 2;
     }
@@ -18062,7 +18062,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyWithdraw_CombatPathingSea
     apBuilder->m1e4 = request2->Goal_Location_Location_x;
     apBuilder->m1e8 = request2->Goal_Location_Location_y;
     apBuilder->m1ec = request2->Goal_Location_Location_z;
-    apBuilder->m168->spSolution->mad = 1;
+    apBuilder->m168->spSolution->bRequestGoalUnused = 1;
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(tunnel, self2);
     auto t1 = tunnel->m0->m170;
     float tunnelCost = CombatTunnelPathController_CalculateTunnelCost(t1);

@@ -1091,7 +1091,7 @@ struct BSPathingStreamWrite
     virtual void unk40();
     virtual void unk48(uint8_t value);
     virtual void unk50(uint8_t value);
-    virtual void unk58(uint32_t value);
+    virtual void DoWriteNumericID(uint32_t value);
 };
 
 struct BSPathingLOSGridCell
@@ -1120,7 +1120,7 @@ void BSPathingLOSGridCell_Write(BSPathingLOSGridCell* source, BSPathingStreamWri
     uint32_t extra = 0;
     if (source->pNavMeshInfo != 0)
         extra = *source->pNavMeshInfo;
-    writer->unk58(extra);
+    writer->DoWriteNumericID(extra);
 
     writer->unk20(source->iNavMeshGridCellIndex);
 }
@@ -3129,7 +3129,7 @@ struct BSPathingStreamWrite {
 
 struct BSPathingLOSGrid {
     virtual void v0() = 0;
-    virtual void v1() = 0;
+    virtual void Read() = 0;
     virtual void Write(BSPathingStreamWrite* w) = 0;
 };
 

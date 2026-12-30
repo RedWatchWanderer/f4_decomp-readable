@@ -108,7 +108,7 @@ struct Object2
 struct NiTexture
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
     uint8_t padc[0x2c];
     void* pRendererTexture; // +0x38
@@ -151,7 +151,7 @@ void ScreenShot_BufferScreenShot(Object* apArg1, int apArg2, int apArg3, int apA
                 long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    value7->vf1();
+                    value7->DeleteThis();
                 }
             }
         }

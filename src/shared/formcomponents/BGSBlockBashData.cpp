@@ -217,7 +217,7 @@ public:
 class TBO_InstanceData
 {
 public:
-    virtual void Unk_00(); virtual void Unk_01(); virtual void Unk_02(); virtual void Unk_03();
+    virtual void Unk_00(); virtual void GetKeywordData(); virtual void DeleteKeywordData(); virtual void CreateKeywordData();
     virtual AttachedData* GetData();
     virtual void RemoveData();
     virtual void CreateData();
@@ -415,9 +415,9 @@ struct Mod {
 class TBO_InstanceData {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetKeywordData();
+    virtual void DeleteKeywordData();
+    virtual void CreateKeywordData();
     virtual AttachedData* GetData();
     virtual void DestroyData();
     virtual void CreateData();

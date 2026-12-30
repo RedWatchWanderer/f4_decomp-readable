@@ -66,10 +66,10 @@ struct MovementStateFollowPath
 struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void RegisterInterface();
     virtual void vf2();
     virtual void vf3();
-    virtual void* vf4(void*);
+    virtual void* UnregisterInterface(void*);
 };
 
 extern int S4_MovementStateFollowPath;
@@ -95,7 +95,7 @@ void MovementStateFollowPath_dtor(MovementStateFollowPath* apArg1)
             BSFixedString_ctor_char(typeString_MovementStateFollowPath, "Path Following Movement State");
             atexit_atonexit(atexit_MovementStateFollowPath_QClassAgentType_typeString);
         }
-        apArg1->pRegisterInterface->vf4(typeString_MovementStateFollowPath);
+        apArg1->pRegisterInterface->UnregisterInterface(typeString_MovementStateFollowPath);
         apArg1->pRegisterInterface = 0;
     }
     apArg1->m18 = IMovementState_vftable;
@@ -179,7 +179,7 @@ struct Object
 struct IMovementControllerRegisterInterface
 {
     virtual void unk00();
-    virtual void unk08(Object* name, void* outParam);
+    virtual void RegisterInterface(Object* name, void* outParam);
 };
 
 struct MovementStateFollowPath
@@ -210,7 +210,7 @@ void MovementStateFollowPath_RegisterWithController(MovementStateFollowPath* __r
         BSFixedString_ctor_char(&typeString_MovementStateFollowPath, str_Path_Following_Movement_State);
         atexit_atonexit(&atexit_MovementStateFollowPath_QClassAgentType_typeString_address);
     }
-    state->unk08(&typeString_MovementStateFollowPath, outParam);
+    state->RegisterInterface(&typeString_MovementStateFollowPath, outParam);
 }
 }   // namespace ns_MovementStateFollowPath_RegisterWithController
 
@@ -228,10 +228,10 @@ struct MovementStateFollowPath
 struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void RegisterInterface();
     virtual void vf2();
     virtual void vf3();
-    virtual void* vf4(void*);
+    virtual void* UnregisterInterface(void*);
 };
 
 extern int S4_MovementStateFollowPath;
@@ -250,7 +250,7 @@ void MovementStateFollowPath_UnregisterWithController(MovementStateFollowPath* a
             BSFixedString_ctor_char(typeString_MovementStateFollowPath, "Path Following Movement State");
             atexit_atonexit(atexit_MovementStateFollowPath_QClassAgentType_typeString);
         }
-        apArg1->pRegisterInterface->vf4(typeString_MovementStateFollowPath);
+        apArg1->pRegisterInterface->UnregisterInterface(typeString_MovementStateFollowPath);
         apArg1->pRegisterInterface = 0;
     }
 }
@@ -367,9 +367,9 @@ extern BSFixedString IMovementQueryTweener_TypeString;
 // and without the NiPoint3& it takes).
 struct IMovementState {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
     virtual void GetEulerAngles(NiPoint3& arEulerAngles) const = 0;
 };
 

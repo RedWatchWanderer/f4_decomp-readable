@@ -797,25 +797,25 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf6();
-    virtual void vf5();
-    virtual void vf7();
-    virtual void vf8() throw();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18() throw();
-    virtual void vf19();
-    virtual unsigned int vf20(Object4*, uint32_t, int, Object3*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices() throw();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts() throw();
+    virtual void createShapeKeyMask();
+    virtual unsigned int getShapeKeys(Object4*, uint32_t, int, Object3*);
 };
 
 
@@ -829,7 +829,7 @@ Object* hknpShapeKeyIterator_256_ctor(Object* apArg1, void* apArg2, GetShapeKeys
     Object4* sub2 = (Object4*)&apArg1->m20;
     sub->m10 = (&apArg3->m10)[0];
     (&sub2->m0)[0] = 0xffffffff;
-    int result = apArg1->m0->vf20(sub2, 0x100, -1, sub);
+    int result = apArg1->m0->getShapeKeys(sub2, 0x100, -1, sub);
     apArg1->m424 = 0;
     apArg1->m420 = result;
     return apArg1;

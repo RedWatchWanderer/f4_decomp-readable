@@ -130,11 +130,11 @@ class NiBinaryStream {
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual uint64_t unk30(void* destination, uint32_t size);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual uint64_t DoWrite(void* destination, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -159,9 +159,9 @@ void NiBezFloatKey_SaveToStream(NiStream* loader, Record* records, uint32_t coun
         Record* record = &records[i];
         NiFloatKey_SaveBinary(loader, record);
         NiBinaryStream* stream = loader->m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->unk30(&record->first, 4);
+        stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->first, 4);
         stream = loader->m_pkOstr;
-        stream->m_uiAbsoluteCurrentPos += stream->unk30(&record->second, 4);
+        stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->second, 4);
     }
 }
 }   // namespace ns_NiBezFloatKey_SaveToStream

@@ -236,7 +236,7 @@ class CombatCoverLocation
 {
 public:
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     int32_t m_uiRefCount;
 };
@@ -261,7 +261,7 @@ void CombatBehaviorContextCover::LeaveCoverLocation()
         {
             spCoverLocation = 0;
             if (_InterlockedDecrement((long*)&object->m_uiRefCount) == 0)
-                object->unk08();
+                object->DeleteThis();
         }
     }
     float defaultValue = real_ff7fffff;
@@ -275,14 +275,14 @@ namespace ns_CombatBehaviorContextCover_EnteredCoverLocation {
 struct CombatCoverLocation
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
 struct CombatBehaviorContextCover
 {
     CombatCoverLocation* spCoverLocation;
-    uint8_t unknown008[0x10];
+    uint8_t DeleteThis[0x10];
     uint32_t fEnteredCoverTimeStamp;
     uint32_t fAttackedFromCoverTimeStamp;
     uint8_t ucAttackFromCoverFailedCount;
@@ -303,7 +303,7 @@ void CombatBehaviorContextCover::EnteredCoverLocation(CombatCoverLocation* sourc
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
-                previous->unknown008();
+                previous->DeleteThis();
         }
     }
     float value = real_ff7fffff;
@@ -6656,20 +6656,20 @@ struct Object5;
 struct CombatPathingGoalPolicyFindFlankCover
 {
     void* pSearch; // +0x0
-    CombatCoverSearch* m8; // +0x8
+    CombatCoverSearch* spCoverSearch_m_pObject; // +0x8
     float fThreatHeading; // +0x10
 };
 
 struct CombatCoverSearch
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPathingSearchPolicyStandard
 {
     void* pSearch; // +0x0
-    void* m8; // +0x8
+    void* pRequest; // +0x8
     void* m10; // +0x10
 };
 
@@ -6707,11 +6707,11 @@ void* CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_2(void* apArg
     void* value = apArg2->pSearch;
     tmp.m0 = 0;
     tmp.m8 = value;
-    void* value3 = apArg2->m8;
-    if (apArg2->m8 != 0)
+    void* value3 = apArg2->spCoverSearch_m_pObject;
+    if (apArg2->spCoverSearch_m_pObject != 0)
     {
-        void* value2 = apArg2->m8;
-        _InterlockedIncrement((long*)&apArg2->m8->m8);
+        void* value2 = apArg2->spCoverSearch_m_pObject;
+        _InterlockedIncrement((long*)&apArg2->spCoverSearch_m_pObject->m_uiRefCount);
         value3 = value2;
     }
     float value4 = apArg2->fThreatHeading;
@@ -6719,7 +6719,7 @@ void* CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_2(void* apArg
     void* value5 = apArg3->pSearch;
     tmp.m18 = value4;
     tmp.m20 = value5;
-    tmp.m28 = apArg3->m8;
+    tmp.m28 = apArg3->pRequest;
     tmp.m30 = apArg3->m10;
     void* result = CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyFindFlankCover(value4, &tmp, apArg4, apArg5);
     if (tmp.m10 != 0)
@@ -13655,7 +13655,7 @@ extern "C" long _InterlockedDecrement(long* value);
 struct CombatPathController
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -13671,7 +13671,7 @@ void CombatChangePositionPathController_dtor(CombatChangePositionPathController*
 {
     CombatPathController* refCounted = object->spNextController;
     if (refCounted != NULL && _InterlockedDecrement(&refCounted->m_uiRefCount) == 0)
-        refCounted->unknown008();
+        refCounted->DeleteThis();
     CombatObjectBase_dtor(object);
 }
 }   // namespace ns_CombatChangePositionPathController_dtor
@@ -13683,7 +13683,7 @@ extern "C" long _InterlockedDecrement(long* value);
 struct CombatPathController
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -13699,7 +13699,7 @@ void CombatFindCoverPathSpeedController_dtor(CombatFindCoverPathSpeedController*
 {
     CombatPathController* refCounted = object->spNextController;
     if (refCounted != NULL && _InterlockedDecrement(&refCounted->m_uiRefCount) == 0)
-        refCounted->unknown008();
+        refCounted->DeleteThis();
     CombatObjectBase_dtor(object);
 }
 }   // namespace ns_CombatFindCoverPathSpeedController_dtor
@@ -16173,22 +16173,22 @@ struct CombatPath;
 
 struct CombatBehaviorChangeCoverPosition
 {
-    CombatPath* m0; // +0x0
-    CombatCoverLocation* m8; // +0x8
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatCoverLocation* spCoverLocation_m_pObject; // +0x8
 };
 
 struct CombatCoverLocation
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -16199,21 +16199,21 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorChangeCoverPosition_scalar_deleting_dtor(CombatBehaviorChangeCoverPosition* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spCoverLocation_m_pObject != 0)
     {
-        CombatCoverLocation* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        CombatCoverLocation* value = apArg1->spCoverLocation_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spCoverLocation_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value2 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -16343,22 +16343,22 @@ struct CombatPath;
 
 struct CombatBehaviorCoverRush
 {
-    CombatPath* m0; // +0x0
-    CombatSuppressiveFireBehavior* m8; // +0x8
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatSuppressiveFireBehavior* spSuppressiveFireBehavior_m_pObject; // +0x8
 };
 
 struct CombatSuppressiveFireBehavior
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -16369,21 +16369,21 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorCoverRush_scalar_deleting_dtor(CombatBehaviorCoverRush* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spSuppressiveFireBehavior_m_pObject != 0)
     {
-        CombatSuppressiveFireBehavior* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        CombatSuppressiveFireBehavior* value = apArg1->spSuppressiveFireBehavior_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spSuppressiveFireBehavior_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value2 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

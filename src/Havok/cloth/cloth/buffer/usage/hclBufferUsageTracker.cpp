@@ -27,12 +27,12 @@ struct hclOperator
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38(hclBufferUsageTracker* context);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void spuSupported();
+    virtual void spuElfsSupported();
+    virtual void notifyPreExecution();
+    virtual void getBufferUsage(hclBufferUsageTracker* context);
 };
 
 struct BufferAccess
@@ -83,7 +83,7 @@ void hclBufferUsageTracker_trackClothDataBufferUsage(hclClothData* root)
         {
             int32_t objectIndex = item->m_operators_m_data[i];
             hclOperator* object = root->m_operators_m_data[objectIndex];
-            object->unk38(&context);
+            object->getBufferUsage(&context);
         }
 
         for (int32_t i = 0; i < item->m_usedBuffers_m_size; ++i)

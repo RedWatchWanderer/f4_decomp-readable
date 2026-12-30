@@ -18,15 +18,15 @@ extern "C" void MovementUtils_ComputeDirectionVector(void* a, void* b, void* c, 
 
 struct IMovementState {
     virtual void vf00();
-    virtual void vf08();
-    virtual void vf10();
-    virtual void vf18();
-    virtual void vf20(void* out);
-    virtual void vf28();
-    virtual void vf30();
-    virtual void vf38();
-    virtual void vf40();
-    virtual void vf48(void* out);
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles(void* out);
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation(void* out);
 };
 
 extern "C" void IMovementState_GetDirectionVector(IMovementState* self, void* arg, uint8_t flag)
@@ -38,7 +38,7 @@ extern "C" void IMovementState_GetDirectionVector(IMovementState* self, void* ar
     out1[0] = a;
     out1[1] = b;
     out1[2] = c;
-    self->vf20(out1);
+    self->DoGetEulerAngles(out1);
 
     float a2 = NiPoint3_ZERO;
     float b2 = NiPoint3_ZERO_y;
@@ -47,7 +47,7 @@ extern "C" void IMovementState_GetDirectionVector(IMovementState* self, void* ar
     out2[0] = a2;
     out2[1] = b2;
     out2[2] = c2;
-    self->vf48(out2);
+    self->DoGetMovementRotation(out2);
 
     MovementUtils_ComputeDirectionVector(out1, out2, arg, flag);
 }
@@ -174,15 +174,15 @@ struct Vec3 {
 
 struct IMovementState {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4(Vec3*);
-    virtual float v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9(Vec3*);
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles(Vec3*);
+    virtual float DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation(Vec3*);
     float GetMovementHeading();
 };
 
@@ -191,11 +191,11 @@ float IMovementState::GetMovementHeading() {
     a.x = NiPoint3_ZERO;
     a.y = NiPoint3_ZERO_y;
     a.z = NiPoint3_ZERO_z;
-    if (v5() >= 5.0f) {
-        v9(&a);
+    if (DoGetMovementSpeed() >= 5.0f) {
+        DoGetMovementRotation(&a);
     }
     Vec3 b;
-    v4(&b);
+    DoGetEulerAngles(&b);
     return b.z + a.z;
 }
 }   // namespace ns_IMovementState_GetMovementHeading
@@ -234,8 +234,8 @@ namespace ns_IMovementState_GetTransform {
 class IMovementState {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
     virtual void FillPosition(float* vector);
     virtual void FillDirection(float* vector);
 };
@@ -677,16 +677,16 @@ struct MaxSpeeds {
 
 struct IMovementState {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual bool unk50(MaxSpeeds* result);
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual bool DoGetCurrentMaxSpeeds(MaxSpeeds* result);
     float NormalizeSpeed(float value);
 };
 
@@ -698,7 +698,7 @@ float IMovementState::NormalizeSpeed(float value)
     for (uint32_t i = 0; i < 0x1c; ++i)
         result.unk00[i] = 0;
 
-    if (unk50(&result))
+    if (DoGetCurrentMaxSpeeds(&result))
         return MovementUtils_NormalizeSpeed(value, &result);
     return 0.0f;
 }
@@ -814,16 +814,16 @@ struct MaxSpeeds {
 
 struct IMovementState {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual bool unk50(MaxSpeeds* result);
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual bool DoGetCurrentMaxSpeeds(MaxSpeeds* result);
     float DenormalizeAcceleration(float value);
 };
 
@@ -835,7 +835,7 @@ float IMovementState::DenormalizeAcceleration(float value)
     for (uint32_t i = 0; i < 0x1c; ++i)
         result.unk00[i] = 0;
 
-    if (unk50(&result))
+    if (DoGetCurrentMaxSpeeds(&result))
         return MovementUtils_DenormalizeAcceleration(value, &result);
     return 0.0f;
 }
@@ -856,15 +856,15 @@ class IMovementState
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
     virtual float GetTarget();      // slot 5 (+0x28)
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
     virtual bool Fill(MaxSpeeds* data);    // slot 10 (+0x50)
 
     float IMovementState_NormalizeAngleAcceleration(float value);
@@ -1821,46 +1821,46 @@ struct Result {
 
 struct MovementStateTransformOverride {
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void* V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual Result* V33();
+	virtual void DoGetNumericID();
+	virtual void DoGetPathingLocation();
+	virtual void DoGetLocation();
+	virtual void DoGetEulerAngles();
+	virtual void DoGetMovementSpeed();
+	virtual void DoGetAnimationSpeed();
+	virtual void DoGetCurrentSpeed();
+	virtual void DoGetRotationSpeed();
+	virtual void DoGetMovementRotation();
+	virtual void DoGetCurrentMaxSpeeds();
+	virtual void DoGetMovementRadius();
+	virtual void DoGetMovementWidth();
+	virtual void DoGetMovementLength();
+	virtual void DoGetMovementHeight();
+	virtual void DoGetMovementPitch();
+	virtual void DoGetLookingHeight();
+	virtual void* DoGetPathingRadius();
+	virtual void DoMakeDefaultMovementParameters();
+	virtual void DoGetDefaultMovementParameters();
+	virtual void DoGetFlightAngleGain();
+	virtual void DoGetCharacterState();
+	virtual void DoGetUseVelocityObstacles();
+	virtual void DoGetCollisionFilter();
+	virtual void DoCanRotate();
+	virtual void DoUpdatePathingRequest();
+	virtual void DoGetFaceTargetSource();
+	virtual void DoGetFaceTargetAllowRoll();
+	virtual void DoShouldDecelerateToStop();
+	virtual void DoGetMaxAngles();
+	virtual void DoGetLookingLocation();
+	virtual void DoGetSprinting();
+	virtual void DoIsHovering();
+	virtual Result* GetBaseMovementState();
 
 	void* MovementStateTransformOverride_DoGetPathingRadius();
 };
 
 void* MovementStateTransformOverride::MovementStateTransformOverride_DoGetPathingRadius()
 {
-	Result* r = V33();
+	Result* r = GetBaseMovementState();
 	return r->Forward();
 }
 }   // namespace ns_MovementStateTransformOverride_DoGetPathingRadius

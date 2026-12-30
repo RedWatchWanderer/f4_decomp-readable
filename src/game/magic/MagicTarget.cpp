@@ -973,12 +973,12 @@ void BSTArray_ForEach_lambda_592734d0(ScopedTarget* target, ArgumentRefs* argume
 class MagicTarget {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ScopedTarget* GetTarget();
 
     void MagicTarget_Dispel_EffectItem(void* first, void* second, void* third, void* fourth);
@@ -1246,13 +1246,13 @@ class MagicTarget
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual Result0* V7();
+	virtual void AddTarget();
+	virtual void GetTargetStatsObject();
+	virtual void MagicTargetIsActor();
+	virtual void IsInvulnerable();
+	virtual void InvalidateCommandedActorEffect();
+	virtual void CanAddActiveEffect();
+	virtual Result0* GetActiveEffectList();
 public:
     unsigned __int64 Dispel(unsigned __int64 auiArg1, unsigned __int64 auiArg2);
 };
@@ -1279,7 +1279,7 @@ unsigned __int64 MagicTarget::Dispel(unsigned __int64 auiArg1, unsigned __int64 
 	kLocalm28.p10 = this;
 	kLocalm28.p0 = &auiArg2;
 	kLocalm28.p8 = &auiArg1;
-	Result0* r0 = V7();
+	Result0* r0 = GetActiveEffectList();
 	unsigned __int64 v0;
 	v0 = (unsigned __int64)r0;
 	if (r0)
@@ -1396,13 +1396,13 @@ class MagicTarget
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual Result0* V7();
+	virtual void AddTarget();
+	virtual void GetTargetStatsObject();
+	virtual void MagicTargetIsActor();
+	virtual void IsInvulnerable();
+	virtual void InvalidateCommandedActorEffect();
+	virtual void CanAddActiveEffect();
+	virtual Result0* GetActiveEffectList();
 public:
     unsigned __int64 Dispel(unsigned int auiArg1, unsigned __int64 auiArg2);
 };
@@ -1429,7 +1429,7 @@ unsigned __int64 MagicTarget::Dispel(unsigned int auiArg1, unsigned __int64 auiA
 	kLocalm28.p10 = this;
 	kLocalm28.p0 = &auiArg2;
 	kLocalm28.p8 = &auiArg1;
-	Result0* r0 = V7();
+	Result0* r0 = GetActiveEffectList();
 	unsigned __int64 v0;
 	v0 = (unsigned __int64)r0;
 	if (r0)
@@ -1826,12 +1826,12 @@ struct RefObject
 struct MagicTarget
 {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual RefObject* GetHitManager();
 
     uint8_t m_auGap08[0x20];  // 0x08
@@ -2405,12 +2405,12 @@ public:
 class MagicTarget {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ActiveEffectList* GetActiveEffectList();
     bool MagicTarget_IsSpellTarget(MagicItem* apSpell);
     float MagicTarget_GetUsageMonitorEffectMagnitude(MagicItem* apSpell);
@@ -2467,14 +2467,14 @@ struct ActiveEffectPtr {
 
 struct MagicTarget {
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual LocalActiveEffectList* GetActiveEffectList();
-    virtual void V08();
+    virtual void CheckResistance();
     virtual void OnEffectAdded(ActiveEffect* apEffect);
     void HandleAddActiveEffect(ActiveEffectPtr& arspEffect);
 };
@@ -3605,7 +3605,7 @@ public:
     virtual void Entry04();
     virtual void Entry05();
     virtual void Entry06();
-    virtual EntryList* Slot7();
+    virtual EntryList* GetActiveEffectList();
 public:
     void EvaluateSpellConditions();
 };
@@ -3613,7 +3613,7 @@ public:
 // Calls a virtual slot with 0.0f and true on every entry of the provider's list while marking the list as updating.
 void MagicTarget::EvaluateSpellConditions()
 {
-    EntryList* list = Slot7();
+    EntryList* list = GetActiveEffectList();
     if (!list)
         return;
 
@@ -3928,13 +3928,13 @@ class MagicTarget
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual Result0* V7();
+	virtual void AddTarget();
+	virtual void GetTargetStatsObject();
+	virtual void MagicTargetIsActor();
+	virtual void IsInvulnerable();
+	virtual void InvalidateCommandedActorEffect();
+	virtual void CanAddActiveEffect();
+	virtual Result0* GetActiveEffectList();
 public:
     unsigned __int64 FindEffect(unsigned int auiArg1, unsigned char auiArg2);
 };
@@ -3955,7 +3955,7 @@ unsigned __int64 MagicTarget::FindEffect(unsigned int auiArg1, unsigned char aui
 	kLocalm28.p0 = &auiArg1;
 	kLocalm28.p8 = &auiArg2;
 	kLocalm28.p10 = &kLocal8;
-	Result0* r0 = V7();
+	Result0* r0 = GetActiveEffectList();
 	if (r0)
 	{
 	++r0->u18;
@@ -4345,16 +4345,16 @@ namespace ns_MagicTarget_RemoveEffect {
 struct MagicTarget
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void* unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50(void* arg);
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
+    virtual void* GetActiveEffectList();
+    virtual void CheckResistance();
+    virtual void EffectAdded();
+    virtual void EffectRemoved(void* arg);
 };
 
 struct Source
@@ -4380,10 +4380,10 @@ void MagicTarget_RemoveEffect(MagicTarget* target, ActiveEffect* item, bool flag
 
     if (flag)
     {
-        void* result = target->unk38();
+        void* result = target->GetActiveEffectList();
         if (result != 0)
         {
-            target->unk50(item);
+            target->EffectRemoved(item);
             ((Source*)item)->unk18();
             ActiveEffectList_Remove(result, item);
         }
@@ -6172,13 +6172,13 @@ class ActiveEffect
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7(float, unsigned char);
+	virtual void AdjustForPerks();
+	virtual void OnAdd();
+	virtual void OnRemove();
+	virtual void GetVisualsTarget();
+	virtual void Update();
+	virtual void EvaluateConditions();
+	virtual void EvaluateActiveStatus(float, unsigned char);
 };
 
 unsigned int MagicTarget_lambda_7d23c849_helper_func_cdecl(Object* apThis)
@@ -6186,7 +6186,7 @@ unsigned int MagicTarget_lambda_7d23c849_helper_func_cdecl(Object* apThis)
 	ActiveEffect* v0 = apThis->p0;
 	if (v0)
 	{
-	v0->V7(0.0f, 1);
+	v0->EvaluateActiveStatus(0.0f, 1);
 	}
 	return 1;
 }
@@ -6308,13 +6308,13 @@ namespace ns_MagicTarget_lambda_4204faf8_operator_call {
 class MagicTarget {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
+    virtual void GetActiveEffectList();
     virtual float Evaluate(void* a, void* b, void* c);
 };
 
@@ -9958,12 +9958,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -9993,12 +9993,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10028,12 +10028,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10063,12 +10063,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10098,12 +10098,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10133,12 +10133,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10168,12 +10168,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10203,12 +10203,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10238,12 +10238,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10273,12 +10273,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10308,12 +10308,12 @@ class MagicTarget
 {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
-    virtual void Unknown28();
-    virtual void Unknown30();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Target* GetTarget();   // 0x38
 public:
     void ForEachActiveEffect(void* argument);
@@ -10351,12 +10351,12 @@ void BSTArray_ForEach_lambda_52cab948(GuardRecord* record, void* arg);
 // lookup.  src: vtable slot from the indirect call
 struct MagicTarget {
     virtual void* slot0() = 0;
-    virtual void* slot1() = 0;
-    virtual void* slot2() = 0;
-    virtual void* slot3() = 0;
-    virtual void* slot4() = 0;
-    virtual void* slot5() = 0;
-    virtual void* slot6() = 0;
+    virtual void* AddTarget() = 0;
+    virtual void* GetTargetStatsObject() = 0;
+    virtual void* MagicTargetIsActor() = 0;
+    virtual void* IsInvulnerable() = 0;
+    virtual void* InvalidateCommandedActorEffect() = 0;
+    virtual void* CanAddActiveEffect() = 0;
     virtual GuardRecord* findRecord(void* arg) = 0;  // +0x38
     void ForEachActiveEffect(void* arg);
 };
@@ -10384,12 +10384,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10455,12 +10455,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10556,12 +10556,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10586,12 +10586,12 @@ struct ResolvedTarget;
 struct MagicTarget
 {
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual ResolvedTarget* GetTarget();
     void ForEachActiveEffect(void* arg);
 };
@@ -10619,12 +10619,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10654,12 +10654,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10689,12 +10689,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10724,12 +10724,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10759,12 +10759,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10794,12 +10794,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10829,12 +10829,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10864,12 +10864,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10899,12 +10899,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10934,12 +10934,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -10969,12 +10969,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -11004,12 +11004,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -11039,12 +11039,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -11122,12 +11122,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -11157,12 +11157,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -11192,12 +11192,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -11219,12 +11219,12 @@ void MagicTarget::ForEachActiveEffect(Arg* arg)
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_8cf0d581 {
 struct TBO_InstanceData {
     virtual void* slot_00();
-    virtual void* slot_01();
-    virtual void* slot_02();
-    virtual void* slot_03();
-    virtual void* slot_04();
-    virtual void* slot_05();
-    virtual void* slot_06();
+    virtual void* GetKeywordData();
+    virtual void* DeleteKeywordData();
+    virtual void* CreateKeywordData();
+    virtual void* GetBlockBashData();
+    virtual void* DeleteBlockBashData();
+    virtual void* CreateBlockBashData();
     virtual void* GetTarget();
 };
 

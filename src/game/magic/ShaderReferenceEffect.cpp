@@ -1042,71 +1042,71 @@ class ShaderReferenceEffect
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
-	virtual void V50();
-	virtual void V51();
-	virtual void V52();
-	virtual void V53();
-	virtual void V54();
-	virtual void V55();
-	virtual void V56();
-	virtual void V57();
-	virtual void V58();
-	virtual void V59();
-	virtual void V60();
-	virtual void V61();
-	virtual void V62();
-	virtual void V63();
-	virtual void V64();
-	virtual unsigned __int64 V65();
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
+	virtual void Initialize();
+	virtual void Attach();
+	virtual void Detach();
+	virtual void Update();
+	virtual void Get3D();
+	virtual void GetManagerHandlesSaveLoad();
+	virtual void GetClearWhenCellIsUnloaded();
+	virtual void GetType();
+	virtual void SaveGame();
+	virtual void LoadGame();
+	virtual void FinishLoadGame();
+	virtual void IsInterfaceEffect();
+	virtual void SetInterfaceEffect();
+	virtual void GetStackable();
+	virtual void GetStackableMatch();
+	virtual void Push();
+	virtual void Pop();
+	virtual void HandleDeferredDeleteImpl();
+	virtual void Init();
+	virtual void Suspend();
+	virtual void Resume();
+	virtual void Update3D();
+	virtual void ClearTarget();
+	virtual void UpdateParentCell();
+	virtual void UpdatePosition();
+	virtual unsigned __int64 GetAttachRoot();
 	char pad08[0xc8];
 	unsigned __int64 spTextureShaderTexture;
 	unsigned __int64 spTextureBlockOutTexture;
@@ -1133,7 +1133,7 @@ void ShaderReferenceEffect_Pop(ShaderReferenceEffect* apThis)
 	{
 	if (apThis->pEffectShaderData)
 	{
-	unsigned __int64 r0 = apThis->V65();
+	unsigned __int64 r0 = apThis->GetAttachRoot();
 	if (r0)
 	{
 	if (!((unsigned char)(apThis->uiFlags >> 5) & 1))
@@ -1142,9 +1142,9 @@ void ShaderReferenceEffect_Pop(ShaderReferenceEffect* apThis)
 	unsigned __int64 ue02 = apThis->spTexturePaletteTexture;
 	unsigned __int64 ud82 = apThis->spTextureBlockOutTexture;
 	apThis->fEffectShaderAge = 0;
-	unsigned __int64 r1 = apThis->V65();
+	unsigned __int64 r1 = apThis->GetAttachRoot();
 	TESEffectShader_ResetEffectShaderData(apThis->pEffectData, apThis->pEffectShaderData, r1, ud02, ud82, ue02);
-	unsigned __int64 r3 = apThis->V65();
+	unsigned __int64 r3 = apThis->GetAttachRoot();
 	TESEffectShader_StartEffectShader(apThis->pEffectData, r3, apThis->pEffectShaderData, 0);
 	}
 	}
@@ -1619,13 +1619,13 @@ struct RootNode {
 };
 
 struct ReferenceEffectController {
-    virtual void unk00(); virtual void unk08(); virtual void unk10(); virtual void unk18();
-    virtual void unk20(); virtual void unk28(); virtual void unk30(); virtual void unk38();
-    virtual void unk40(); virtual void unk48(); virtual void unk50(); virtual void unk58();
-    virtual void unk60(); virtual void unk68(); virtual void unk70(); virtual void unk78();
-    virtual void unk80(); virtual void unk88(); virtual void unk90(); virtual void unk98();
-    virtual void unkA0();
-    virtual bool unkA8();
+    virtual void unk00(); virtual void HandleEvent(); virtual void GetElapsedTime(); virtual void GetScale();
+    virtual void SwitchAttachedRoot(); virtual void GetSourcePosition(); virtual void GetUseSourcePosition(); virtual void GetNoInitialFlare();
+    virtual void GetEffectPersists(); virtual void GetGoryVisuals(); virtual void RemoveHitEffect(); virtual void GetTargetReference();
+    virtual void GetHitEffectArt(); virtual void GetHitEffectShader(); virtual void GetManagerHandlesSaveLoad(); virtual void GetAttachRoot();
+    virtual void GetParticleAttachExtent(); virtual void GetUseParticleAttachExtent(); virtual void GetDoParticles(); virtual void GetParticlesUseLocalSpace();
+    virtual void GetUseRootWorldRotate();
+    virtual bool GetIsRootActor();
 };
 
 struct GlobalState {
@@ -1749,7 +1749,7 @@ void ShaderReferenceEffect::StartParticleShaders()
             TESObjectCELL_AttachReference3D(target->pParentCell, target, false, true);
     }
 
-    bool flag = targetObj ? targetObj->unkA8() : false;
+    bool flag = targetObj ? targetObj->GetIsRootActor() : false;
 
     if (target)
         matched = (target->cFormType == 0x41) ? target : 0;

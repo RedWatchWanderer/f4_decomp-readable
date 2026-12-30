@@ -1420,7 +1420,7 @@ public:
 class CombatInventoryItemMelee : public CombatInventoryItem
 {
 public:
-    virtual void Slot4(BGSLoadFormBuffer* stream);
+    virtual void GetMinRange(BGSLoadFormBuffer* stream);
     void LoadGame(BGSLoadFormBuffer* stream);
 
     uint32_t fScore;               // 0x20

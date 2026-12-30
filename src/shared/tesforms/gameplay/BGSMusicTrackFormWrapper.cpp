@@ -441,11 +441,11 @@ class BGSMusicTrack
 {
 public:
     virtual ~BGSMusicTrack();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void DoUpdate();
+    virtual void DoPlay();
+    virtual void DoPause();
+    virtual void DoFinish();
+    virtual void GetDurationImpl();
     virtual uint32_t GetID();
 };
 

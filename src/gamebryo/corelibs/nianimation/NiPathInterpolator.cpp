@@ -975,7 +975,7 @@ struct Object2
 struct NiFloatData
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -1027,7 +1027,7 @@ void NiPathInterpolator::ReplacePctKeys(void* apArg2, int apArg3, int apArg4)
                 long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    value7->vf1();
+                    value7->DeleteThis();
                 }
             }
         }
@@ -1614,9 +1614,9 @@ struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
@@ -1633,9 +1633,9 @@ struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
@@ -1652,9 +1652,9 @@ struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
@@ -1805,10 +1805,10 @@ struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual uint64_t unknown028(uint64_t value, uint64_t count);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -1821,7 +1821,7 @@ struct NiStream
 void NiStreamLoadBinary_short(NiStream* object, uint64_t value)
 {
     NiBinaryStream* subObject = object->m_pkIstr;
-    uint64_t result = subObject->unknown028(value, 2);
+    uint64_t result = subObject->DoRead(value, 2);
     subObject->m_uiAbsoluteCurrentPos += result;
 }
 }   // namespace ns_NiStreamLoadBinary_short_NiPathInterpolator
@@ -1832,10 +1832,10 @@ struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual uint64_t unknown028(uint64_t value, uint64_t count);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -1848,7 +1848,7 @@ struct NiStream
 void NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathInterpolator(NiStream* object, uint64_t value)
 {
     NiBinaryStream* subObject = object->m_pkIstr;
-    uint64_t result = subObject->unknown028(value, 2);
+    uint64_t result = subObject->DoRead(value, 2);
     subObject->m_uiAbsoluteCurrentPos += result;
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiPathInterpolator

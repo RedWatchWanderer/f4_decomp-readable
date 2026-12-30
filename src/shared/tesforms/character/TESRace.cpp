@@ -1970,10 +1970,10 @@ struct BSFixedString {
 class BGSBehaviorGraphModel {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
     virtual const char* GetModelPath();  // 7
@@ -7542,8 +7542,8 @@ class TESForm
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(TESForm* other);
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent(TESForm* other);
 };
 
 class Group
@@ -7565,7 +7565,7 @@ uint32_t Group::BGSCharacterTint_Template_Group_ForEachEntry_lambda_dd857c46(Sou
     {
         TESForm* element = *item;
         TESForm** target = source->unknown000;
-        element->unknown010(*target);
+        element->InitializeDataComponent(*target);
     }
     return 1;
 }

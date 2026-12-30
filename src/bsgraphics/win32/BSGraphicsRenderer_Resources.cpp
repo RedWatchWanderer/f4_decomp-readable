@@ -641,8 +641,8 @@ struct BSResourceNiBinaryStream
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void Seek();
+    virtual void GetPosition();
     virtual void GetInfo(StreamInfo* info);
     virtual uint64_t ReadBytes(void* buffer, uint64_t size);
 

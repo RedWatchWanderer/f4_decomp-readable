@@ -112,10 +112,10 @@ class hknpShapeTagCodec {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04(int type, const hknpBody* body, const hknpShape* shape, ShapeTagContext* context);
-    virtual void Unk05(uint16_t shapeTag, int type, const hknpBody* body, const hknpShape* shape, const hknpShape* leafShape, uint32_t shapeKey, void* unused, ShapeTagContext* context);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void overrideInitialFilterData(int type, const hknpBody* body, const hknpShape* shape, ShapeTagContext* context);
+    virtual void decode(uint16_t shapeTag, int type, const hknpBody* body, const hknpShape* shape, const hknpShape* leafShape, uint32_t shapeKey, void* unused, ShapeTagContext* context);
 };
 
 // src: PC_PDB_2019 (class name)
@@ -173,8 +173,8 @@ void hknpCachedVertexReader::consumeRemaining(const hknpSimulationThreadContext&
             context.materialId = body->m_materialId;
             context.collisionFilterInfo = body->m_collisionFilterInfo;
             context.userData = body->m_userData;
-            tl.m_shapeTagCodec->Unk04(5, body, leafShape, &context);
-            tl.m_shapeTagCodec->Unk05(shapeTag, 5, cdBodyB->m_body, cdBodyB->m_leafShape, leafShape, cdBodyB->m_shapeKey, 0, &context);
+            tl.m_shapeTagCodec->overrideInitialFilterData(5, body, leafShape, &context);
+            tl.m_shapeTagCodec->decode(shapeTag, 5, cdBodyB->m_body, cdBodyB->m_leafShape, leafShape, cdBodyB->m_shapeKey, 0, &context);
             cdBodyB->m_material = &tl.m_materials[context.materialId];
             m_cache->fireManifoldDestroyed(tl, sharedData, *cdBodyA, *cdBodyB, hknpCollisionCacheDestructReason::REASON_CONSUMED);
         }

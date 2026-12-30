@@ -1469,20 +1469,20 @@ struct hkDataArray
 struct hkDataArrayImpl
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8(void*);
+    virtual void getType();
+    virtual void clear();
+    virtual void reserve();
+    virtual void setSize();
+    virtual void getSize();
+    virtual void getClass();
+    virtual void getWorld();
+    virtual void asStridedBasicArray(void*);
 };
 
 
 void* hkDataArray::asStridedBasicArray(void* apArg2)
 {
-    m_impl->vf8(apArg2);
+    m_impl->asStridedBasicArray(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkDataArray_asStridedBasicArray

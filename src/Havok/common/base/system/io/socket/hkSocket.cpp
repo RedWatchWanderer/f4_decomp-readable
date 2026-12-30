@@ -26,11 +26,11 @@ namespace ns_hkSocket_ReaderAdapter_read {
 struct hkSocket {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual int unk30(void* buffer, int count);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
+    virtual void close();
+    virtual int read(void* buffer, int count);
 };
 
 struct ReaderAdapter {
@@ -44,7 +44,7 @@ int hkSocket_ReaderAdapter_read(ReaderAdapter* stream, void* buffer, int count)
     int written = 0;
     if (count > 0) {
         do {
-            int result = stream->m_socket->unk30((char*)buffer + written, count - written);
+            int result = stream->m_socket->read((char*)buffer + written, count - written);
             written += result;
             if (result == 0)
                 return written;
@@ -87,10 +87,10 @@ namespace ns_hkSocket_WriterAdapter_write {
 struct hkSocket {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
+    virtual void close();
     virtual void unk30();
     virtual int read(void* buffer, int count);
 };

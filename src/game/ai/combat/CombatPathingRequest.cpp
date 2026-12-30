@@ -286,7 +286,7 @@ struct BSPathingSolution
 struct CombatPathingSearchArea
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -321,7 +321,7 @@ void CombatPathingRequest_dtor(CombatPathingRequest* apArg1)
         CombatPathingSearchArea* value5 = apArg1->spSearchArea;
         if (_InterlockedDecrement((long*)&apArg1->spSearchArea->m_uiRefCount) == 0)
         {
-            value5->vf1();
+            value5->DeleteThis();
         }
     }
     BSPathingRequest_dtor(apArg1);
@@ -972,22 +972,22 @@ class CombatPathingRequest
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16(unsigned __int64);
+	virtual void GetType();
+	virtual void CopyTo();
+	virtual void Write();
+	virtual void Read();
+	virtual void CheckValid();
+	virtual void PrintDebugText();
+	virtual void UpdateRequest();
+	virtual void SetupSearch();
+	virtual void StartSearch();
+	virtual void FinishSearch();
+	virtual void FinishedPath();
+	virtual void FinishedSearch();
+	virtual void FinishedBuilding();
+	virtual void GetBuilderType();
+	virtual void CreateBuilder();
+	virtual void SaveGame(unsigned __int64);
 };
 
 unsigned int PathingStreamSaveGame_GetClassType();
@@ -1000,7 +1000,7 @@ void CombatPathingRequest_Write(CombatPathingRequest* apThis, Arg1* apArg1)
 	unsigned int classType = PathingStreamSaveGame_GetClassType();
 	if (v0 == (unsigned int)classType)
 	{
-	apThis->V16(apArg1->u8);
+	apThis->SaveGame(apArg1->u8);
 	return;
 	}
 	BSPathingRequest_Write(apThis, apArg1);
@@ -1042,23 +1042,23 @@ class CombatPathingRequest
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17(unsigned __int64);
+	virtual void GetType();
+	virtual void CopyTo();
+	virtual void Write();
+	virtual void Read();
+	virtual void CheckValid();
+	virtual void PrintDebugText();
+	virtual void UpdateRequest();
+	virtual void SetupSearch();
+	virtual void StartSearch();
+	virtual void FinishSearch();
+	virtual void FinishedPath();
+	virtual void FinishedSearch();
+	virtual void FinishedBuilding();
+	virtual void GetBuilderType();
+	virtual void CreateBuilder();
+	virtual void SaveGame();
+	virtual void LoadGame(unsigned __int64);
 };
 
 unsigned int PathingStreamLoadGame_GetClassType();
@@ -1071,7 +1071,7 @@ void CombatPathingRequest_Read(CombatPathingRequest* apThis, Arg1* apArg1)
 	unsigned int classType = PathingStreamLoadGame_GetClassType();
 	if (v0 == (unsigned int)classType)
 	{
-	apThis->V17(apArg1->u8);
+	apThis->LoadGame(apArg1->u8);
 	return;
 	}
 	BSPathingRequest_Read(apThis, apArg1);
@@ -4079,14 +4079,14 @@ struct Object2
 struct CombatPathingRequest
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual unsigned char vf8(void*);
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual unsigned char SetupSearch(void*);
     uint8_t pad8[0x8];
     float Start_Location_Location_x; // +0x10
     float Start_Location_Location_y; // +0x14
@@ -4119,7 +4119,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSe
     sub->m1c = 0;
     CombatPathingRequest* value3 = apArg1->m170;
     apArg1->m0 = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyMultiGoal;
-    unsigned char result2 = value3->vf8(apArg1);
+    unsigned char result2 = value3->SetupSearch(apArg1);
     if (result2 == 0)
     {
         apArg1->m1c8 = 2;
@@ -6714,15 +6714,15 @@ namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyMultiGoal_
 struct CombatPathingRequest
 {
     virtual bool unk00();
-    virtual bool unk08();
-    virtual bool unk10();
-    virtual bool unk18();
-    virtual bool unk20();
-    virtual bool unk28();
-    virtual bool unk30();
-    virtual bool unk38();
-    virtual bool unk40();
-    virtual bool unk48();
+    virtual bool GetType();
+    virtual bool CopyTo();
+    virtual bool Write();
+    virtual bool Read();
+    virtual bool CheckValid();
+    virtual bool PrintDebugText();
+    virtual bool UpdateRequest();
+    virtual bool SetupSearch();
+    virtual bool StartSearch();
     virtual bool Check(void* owner);
 };
 

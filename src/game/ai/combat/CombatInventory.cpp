@@ -1665,14 +1665,14 @@ struct CombatInventory
 struct CombatInventoryItem
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual float unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual float unk40();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual float GetMinRange();
+    virtual void GetMaxRange();
+    virtual void GetOptimalRange();
+    virtual float GetEquipRange();
 
     uint64_t pad08;
     uint64_t Item_pObject;
@@ -1702,7 +1702,7 @@ float CombatInventory_CalculateCurrentEquipmentScore(CombatInventory* target, Co
 
     bool sil = (target->EquippedItemArray_iSize == 0) || CombatInventory_IsItemEquipped_CombatInventoryItem((ObjectA*)target, (ObjectB*)source);
 
-    float v = source->unk40();
+    float v = source->GetEquipRange();
     float sum = v + target->fActorExtents;
 
     float limit = (sil ? fCombatInventoryMaxRangeEquippedBonus_uValue_str : 0.0f) + sum;
@@ -1712,7 +1712,7 @@ float CombatInventory_CalculateCurrentEquipmentScore(CombatInventory* target, Co
     }
     else
     {
-        float v2 = source->unk28();
+        float v2 = source->GetMinRange();
         if (v2 > 0.0f)
         {
             float t = (sil ? 0.0f : fCombatInventoryMinRangeUnequippedBonus_uValue_str) + target->fActorExtents + v2;

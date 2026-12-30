@@ -5187,11 +5187,11 @@ class InitActionI
 {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28(void* value);
+    virtual void OnInit();
+    virtual void OnDetach();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void OnFinishLoadGame(void* value);
 
     InitActionI* upNext;
 };
@@ -5201,7 +5201,7 @@ void InitActionI_ForEach_lambda_6300ceb8(InitActionI* node, void** value)
 {
     while (node)
     {
-        node->Unk28(*value);
+        node->OnFinishLoadGame(*value);
         node = node->upNext;
     }
 }

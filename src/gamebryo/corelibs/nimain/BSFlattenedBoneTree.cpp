@@ -2009,7 +2009,7 @@ struct FlattenedBone
 struct NiNode
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -2028,7 +2028,7 @@ void* BSFlattenedBoneTree_FlattenedBone_scalar_deleting_dtor(FlattenedBone* apAr
         NiNode* value2 = apArg1->spGBNode;
         if (_InterlockedDecrement((long*)&apArg1->spGBNode->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -2244,13 +2244,13 @@ bool IsCollapsibleNodeType(TargetOwner* self)
 
 // @f4 0x141ba3510
 namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree {
-struct TypeInfo; struct NiObject { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType(); bool NiObject_IsFinalKindOf_BSFlattenedBoneTree(const TypeInfo* type); };
+struct TypeInfo; struct NiObject { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetType(); bool NiObject_IsFinalKindOf_BSFlattenedBoneTree(const TypeInfo* type); };
 bool NiObject::NiObject_IsFinalKindOf_BSFlattenedBoneTree(const TypeInfo* type) { return GetType()==type; }
 }   // namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree
 
 // @f4 0x141ba3530
 namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree_2 {
-struct TypeInfo; struct NiObject { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType() const; };
+struct TypeInfo; struct NiObject { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetType() const; };
 bool NiObject_IsFinalKindOf_BSFlattenedBoneTree_2(const TypeInfo* type,const NiObject* object) { if(!object) return false; return object->GetType()==type; }
 }   // namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree_2
 

@@ -201,7 +201,7 @@ extern "C" void hkMonitorStream_quit()
 
 // @f4 0x141699350
 namespace ns_hkMemoryAllocator_bufAlloc_char_hkMonitorStream {
-struct hkMemoryAllocator { virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void* Allocate(int& bytes); char* hkMemoryAllocator_bufAlloc_char_hkMonitorStream(int& count); };
+struct hkMemoryAllocator { virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void* Allocate(int& bytes); char* hkMemoryAllocator_bufAlloc_char_hkMonitorStream(int& count); };
 char* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_char_hkMonitorStream(int& count) { int bytes=count; void* p=Allocate(bytes); count=bytes; return static_cast<char*>(p); }
 }   // namespace ns_hkMemoryAllocator_bufAlloc_char_hkMonitorStream
 

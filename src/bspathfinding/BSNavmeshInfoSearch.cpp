@@ -2611,14 +2611,14 @@ namespace ns_BSNavmeshInfo_IsAttached {
 // Answers a yes/no question.  src: reasoned name
 struct BSPathingCell {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void GetType();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
+    virtual void IsEqual();
+    virtual void GetSpace();
+    virtual void GetBhkWorld();
+    virtual void QValid();
     virtual bool Check() = 0;  // vtable +0x48
 };
 
@@ -2642,14 +2642,14 @@ namespace ns_BSPathingLocation_IsAttached {
 // Answers a yes/no question.  src: reasoned name
 struct BSPathingCell {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void GetType();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
+    virtual void IsEqual();
+    virtual void GetSpace();
+    virtual void GetBhkWorld();
+    virtual void QValid();
     virtual bool Check() = 0;  // vtable +0x48
 };
 

@@ -458,7 +458,7 @@ void* DeletehclBoneSpaceMeshMeshDeformPNOperator(void* object, uint32_t flags) {
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_FourBlendEntryBlock_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
 struct hkMemoryAllocator {
- virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
+ virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
  virtual void returnStorage(void*, int);
 };
 struct Buffer {
@@ -540,9 +540,9 @@ namespace ns_hkArrayBase_hclBoneSpaceDeformer_OneBlendEntryBlock_clearAndDealloc
 struct OneBlendEntryBlock { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -567,9 +567,9 @@ struct ThreeBlendEntryBlock { unsigned int values[12]; };
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array
@@ -595,7 +595,7 @@ void Array::hkArrayBase_hclBoneSpaceDeformer_ThreeBlendEntryBlock_clearAndDeallo
 namespace ns_hkArrayBase_hclBoneSpaceDeformer_TwoBlendEntryBlock_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
 struct hkMemoryAllocator {
- virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
+ virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
  virtual void returnStorage(void*, int);
 };
 struct Buffer {

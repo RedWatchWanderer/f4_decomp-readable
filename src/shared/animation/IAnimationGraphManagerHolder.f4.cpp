@@ -436,11 +436,11 @@ struct Target
 class IAnimationGraphManagerHolder
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v00(); virtual void NotifyAnimationGraphImpl(); virtual void EventSuccessfullyProcessed(); virtual void ModifyInitialAnimationStateImpl();
     virtual void Get(ObjectRef* out);                                  // 0x20
     virtual bool Check(Target* target);                                // 0x28
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v0a(); virtual void v0b(); virtual void v0c();
+    virtual void PopulateGraphNodesToTarget(); virtual void ConstructAnimationGraph(); virtual void InitializeAnimationGraphVariables(); virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph(); virtual void CreateAnimationChannels(); virtual void PostCreateAnimationGraphManager();
     virtual void Apply(Target* target, ObjectRef* ref);     // 0x68
 
     bool IAnimationGraphManagerHolder_SetAndReinitializeGraphManager(Target* target);
@@ -1227,9 +1227,9 @@ void BSAnimationGraphManager_ForEachAnimationGraph_float(NiRefObject* graph, Var
 class IAnimationGraphManagerHolder {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetGraph(GraphPointer& out);
 
     bool IAnimationGraphManagerHolder_SetGraphVariableHelper_float(const BSFixedString& name, const float& value);

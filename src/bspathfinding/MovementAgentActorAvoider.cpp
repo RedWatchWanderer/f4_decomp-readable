@@ -2317,7 +2317,7 @@ public:
 	virtual void V8();
 	virtual void V9();
 	virtual void V10(unsigned int);
-	virtual void V11(unsigned int);
+	virtual void DoWriteNumericID(unsigned int);
 };
 
 struct MovementAvoidancePriority
@@ -2348,7 +2348,7 @@ void MovementAvoidancePriority_Write(void*, BSPathingStreamWrite*);
 
 void AvoidActorInfo_Write(AvoidActorInfo* apThis, BSPathingStreamWrite* apArg1)
 {
-	apArg1->V11(apThis->iActorID);
+	apArg1->DoWriteNumericID(apThis->iActorID);
 	apArg1->V1(apThis->CurrentLocation_x);
 	apArg1->V1(apThis->CurrentLocation_y);
 	apArg1->V1(apThis->CurrentLocation_z);

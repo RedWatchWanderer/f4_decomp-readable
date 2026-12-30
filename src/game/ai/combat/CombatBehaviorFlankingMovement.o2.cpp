@@ -3336,16 +3336,16 @@ class CombatPathingRequest
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual bool unknown050(OuterObject* object);
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
+    virtual void StartSearch();
+    virtual bool FinishSearch(OuterObject* object);
 };
 
 struct StateObject
@@ -3377,7 +3377,7 @@ public:
 
 void OuterObject::CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyTunnel()
 {
-    if (!unknown170->unknown050(this))
+    if (!unknown170->FinishSearch(this))
         unknown1c8 = 2;
     StateObject* state = unknown208->spRequest;
     state->unknown03b &= 0xfc;
@@ -3393,16 +3393,16 @@ class CombatPathingRequest
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual bool unknown050(OuterObject* object);
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
+    virtual void StartSearch();
+    virtual bool FinishSearch(OuterObject* object);
 };
 
 struct StateObject
@@ -3434,7 +3434,7 @@ public:
 
 void OuterObject::CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyFlank()
 {
-    if (!unknown170->unknown050(this))
+    if (!unknown170->FinishSearch(this))
         unknown1c8 = 2;
     StateObject* state = unknown208->spRequest;
     state->unknown03b &= 0xfc;
@@ -3506,15 +3506,15 @@ namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFlankDista
 struct CombatPathingRequest
 {
     virtual bool unk00();
-    virtual bool unk08();
-    virtual bool unk10();
-    virtual bool unk18();
-    virtual bool unk20();
-    virtual bool unk28();
-    virtual bool unk30();
-    virtual bool unk38();
-    virtual bool unk40();
-    virtual bool unk48();
+    virtual bool GetType();
+    virtual bool CopyTo();
+    virtual bool Write();
+    virtual bool Read();
+    virtual bool CheckValid();
+    virtual bool PrintDebugText();
+    virtual bool UpdateRequest();
+    virtual bool SetupSearch();
+    virtual bool StartSearch();
     virtual bool Check(void* owner);
 };
 
@@ -12507,14 +12507,14 @@ struct Path;
 class CombatPathingRequest {
 public:
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
     virtual bool IsComplete(Path* path);
 };
 

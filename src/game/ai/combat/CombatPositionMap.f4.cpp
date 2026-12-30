@@ -1667,18 +1667,18 @@ struct Key
 
 struct CombatPosition
 {
-    float v0;
-    float v1;
-    float v2;
-    float v3;
+    float Location_x;
+    float Location_y;
+    float Location_z;
+    float fRadius;
 
-    CombatPosition(const CombatPosition& o) : v0(o.v0), v1(o.v1), v2(o.v2), v3(o.v3) {}
+    CombatPosition(const CombatPosition& o) : Location_x(o.Location_x), Location_y(o.Location_y), Location_z(o.Location_z), fRadius(o.fRadius) {}
     CombatPosition& operator=(const CombatPosition& o)
     {
-        v0 = o.v0;
-        v1 = o.v1;
-        v2 = o.v2;
-        v3 = o.v3;
+        Location_x = o.Location_x;
+        Location_y = o.Location_y;
+        Location_z = o.Location_z;
+        fRadius = o.fRadius;
         return *this;
     }
 };

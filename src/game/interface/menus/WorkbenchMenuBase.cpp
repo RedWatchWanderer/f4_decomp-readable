@@ -148,7 +148,7 @@ struct Object5
 struct NiNode
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -289,7 +289,7 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
         NiNode* value28 = apThis->spdbItem3DGeometry_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spdbItem3DGeometry_m_pObject->m_uiRefCount) == 0)
         {
-            value28->vf1();
+            value28->DeleteThis();
         }
     }
     void* value34 = apThis->spRecipeExtraDataList_pPtr;

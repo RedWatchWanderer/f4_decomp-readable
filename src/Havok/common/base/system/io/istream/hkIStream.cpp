@@ -17,7 +17,7 @@ struct hkIstream;
 struct hkIstream
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     void* m_streamReader; // +0x10
 };
@@ -41,7 +41,7 @@ static inline void HkAddReference(void* p)
 
 void* hkIstream_ctor_hkStreamReader(hkIstream* apArg1, void* apArg2)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkIstream_vftable;
     if (apArg2 != 0)
     {
@@ -61,7 +61,7 @@ struct Object3;
 struct hkIstream
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     void* m_streamReader; // +0x10
 };
@@ -104,7 +104,7 @@ static inline void HkRemoveReference(void* p)
 
 hkIstream* hkIstream_ctor_int(hkIstream* apArg1, void* apArg2, int apArg3)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     (&apArg1->m0)[0] = hkIstream_vftable;
     apArg1->m_streamReader = 0;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -589,16 +589,16 @@ struct hkStreamReader
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
+    virtual void read();
 };
 
 
 void hkIstream::read()
 {
-    m_streamReader->vf5();
+    m_streamReader->read();
 }
 }   // namespace ns_hkIstream_read
 

@@ -84,11 +84,11 @@ public:
 	virtual void V4();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11(unsigned __int64);
+	virtual void RegisterFixedString();
+	virtual void RegisterSaveObject();
+	virtual void ChangeObject();
+	virtual void GetLinkIDFromObject();
+	virtual void SaveLinkID(unsigned __int64);
 };
 
 struct NiPSysVolumeEmitter
@@ -102,7 +102,7 @@ void NiPSysEmitter_SaveBinary();
 void NiPSysVolumeEmitter_SaveBinary(NiPSysVolumeEmitter* apThis, NiStream* apArg1)
 {
 	NiPSysEmitter_SaveBinary();
-	apArg1->V11(apThis->m_pkEmitterObj);
+	apArg1->SaveLinkID(apThis->m_pkEmitterObj);
 }
 }   // namespace ns_NiPSysVolumeEmitter_SaveBinary
 

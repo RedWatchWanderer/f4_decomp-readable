@@ -11182,8 +11182,8 @@ namespace ns_BSGraphics_Renderer_DestroyShader_DomainShader {
 struct ID3D11DomainShader
 {
     virtual ~ID3D11DomainShader();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct DomainShader
@@ -11195,7 +11195,7 @@ struct DomainShader
 void BSGraphics_Renderer_DestroyShader_DomainShader(void* context, DomainShader* holder)
 {
     if (holder->object)
-        holder->object->Unk02();
+        holder->object->Release();
 }
 }   // namespace ns_BSGraphics_Renderer_DestroyShader_DomainShader
 
@@ -18087,53 +18087,53 @@ class ID3D11DeviceContext
 {
 
 public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
-	virtual void V40();
-	virtual void V41();
-	virtual void V42();
-	virtual void V43();
-	virtual void V44();
-	virtual void V45();
-	virtual void V46(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned int, unsigned __int64, unsigned int, void*);
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+	virtual void GetDevice();
+	virtual void GetPrivateData();
+	virtual void SetPrivateData();
+	virtual void SetPrivateDataInterface();
+	virtual void VSSetConstantBuffers();
+	virtual void PSSetShaderResources();
+	virtual void PSSetShader();
+	virtual void PSSetSamplers();
+	virtual void VSSetShader();
+	virtual void DrawIndexed();
+	virtual void Draw();
+	virtual void Map();
+	virtual void Unmap();
+	virtual void PSSetConstantBuffers();
+	virtual void IASetInputLayout();
+	virtual void IASetVertexBuffers();
+	virtual void IASetIndexBuffer();
+	virtual void DrawIndexedInstanced();
+	virtual void DrawInstanced();
+	virtual void GSSetConstantBuffers();
+	virtual void GSSetShader();
+	virtual void IASetPrimitiveTopology();
+	virtual void VSSetShaderResources();
+	virtual void VSSetSamplers();
+	virtual void Begin();
+	virtual void End();
+	virtual void GetData();
+	virtual void SetPredication();
+	virtual void GSSetShaderResources();
+	virtual void GSSetSamplers();
+	virtual void OMSetRenderTargets();
+	virtual void OMSetRenderTargetsAndUnorderedAccessViews();
+	virtual void OMSetBlendState();
+	virtual void OMSetDepthStencilState();
+	virtual void SOSetTargets();
+	virtual void DrawAuto();
+	virtual void DrawIndexedInstancedIndirect();
+	virtual void DrawInstancedIndirect();
+	virtual void Dispatch();
+	virtual void DispatchIndirect();
+	virtual void RSSetState();
+	virtual void RSSetViewports();
+	virtual void RSSetScissorRects();
+	virtual void CopySubresourceRegion(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned int, unsigned __int64, unsigned int, void*);
 };
 
 void BSGraphics_CopyBuffer(ID3D11DeviceContext* apThis, Buffer* apArg1, unsigned int auiArg2, Arg3* apArg3, unsigned int auiArg4, unsigned int auiArg5)
@@ -18145,7 +18145,7 @@ void BSGraphics_CopyBuffer(ID3D11DeviceContext* apThis, Buffer* apArg1, unsigned
 	kLocalm28.u4 = 0;
 	kLocalm28.u10 = 1;
 	kLocalm28.u14 = 1;
-	apThis->V46(v0, 0, (unsigned int)auiArg2, 0, 0, apArg3->u0, 0, &kLocalm28);
+	apThis->CopySubresourceRegion(v0, 0, (unsigned int)auiArg2, 0, 0, apArg3->u0, 0, &kLocalm28);
 }
 }   // namespace ns_BSGraphics_CopyBuffer
 
@@ -19676,11 +19676,11 @@ struct ID3D10Blob;
 
 struct ID3D10Blob
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void* vf3();
-    virtual int vf4();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void* GetBufferPointer();
+    virtual int GetBufferSize();
 };
 
 extern unsigned char BSGraphics_bShaderCache_uValue_str;
@@ -19701,10 +19701,10 @@ void BSGraphics_CreateShaderCache_PixelShader(void* apArg1, int apArg2, void* ap
         if ((unsigned __int64)result2 != -1)
         {
             WriteFile(result2, apArg3, 0 + 0x78, tmp2, 0);
-            int result4 = apArg4->vf4();
+            int result4 = apArg4->GetBufferSize();
             tmp3 = result4;
             WriteFile(result2, &tmp3, 0 + 4, tmp2, 0);
-            void* result6 = apArg4->vf3();
+            void* result6 = apArg4->GetBufferPointer();
             WriteFile(result2, result6, tmp3, tmp2, 0);
             CloseHandle(result2);
         }
@@ -20701,9 +20701,9 @@ struct OwnedObject;
 // An object released through its own virtual slot.
 struct ID3D11InputLayout
 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 // One chained hash-table slot.
@@ -20744,7 +20744,7 @@ void BSTScatterTableBase_KillTable_uint64_ID3D11InputLayout_BSContainer(Table* t
             --remaining;
             if (slot->next != 0)
             {
-                slot->value->unk10();
+                slot->value->Release();
                 slot->next = 0;
             }
             ++slot;

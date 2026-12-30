@@ -1313,10 +1313,10 @@ struct Object
 
 struct hknpConstraintCinfo
 {
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
-    unsigned char m10; // +0x10
+    void* m_constraintData_m_pntr; // +0x0
+    int m_bodyA_m_value; // +0x8
+    int m_bodyB_m_value; // +0xc
+    unsigned char m_flags_m_storage; // +0x10
 };
 
 struct Object3
@@ -1354,16 +1354,16 @@ void hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_pushBack(Object* apArg
     if (((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24) != 0)
     {
         Object3* value6 = (Object3*)((uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24);
-        if (apArg2->m0 != 0)
+        if (apArg2->m_constraintData_m_pntr != 0)
         {
             void* value4 = (uint8_t*)apArg1->m0 + (__int64)apArg1->m8 * 24;
-            HkAddReference(apArg2->m0);
+            HkAddReference(apArg2->m_constraintData_m_pntr);
             value6 = (Object3*)value4;
         }
-        value6->m0 = apArg2->m0;
-        value6->m8 = apArg2->m8;
-        value6->mc = apArg2->mc;
-        value6->m10 = apArg2->m10;
+        value6->m0 = apArg2->m_constraintData_m_pntr;
+        value6->m8 = apArg2->m_bodyA_m_value;
+        value6->mc = apArg2->m_bodyB_m_value;
+        value6->m10 = apArg2->m_flags_m_storage;
     }
     ++apArg1->m8;
 }

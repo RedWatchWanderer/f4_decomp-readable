@@ -44,23 +44,23 @@ namespace ns_hknpBridgeConstraintAtom_init {
 struct hkpConstraintData {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90(uint8_t flag, void* out);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void getConstraintInfo();
+    virtual void isValid();
+    virtual void setMaximumLinearImpulse();
+    virtual void setMaximumAngularImpulse();
+    virtual void setBreachImpulse();
+    virtual void getMaximumLinearImpulse();
+    virtual void getMaximumAngularImpulse();
+    virtual void getBreachImpulse();
+    virtual void setBodyToNotify();
+    virtual void getNotifiedBodyIndex();
+    virtual void setSolvingMethod();
+    virtual void setInertiaStabilizationFactor();
+    virtual void getInertiaStabilizationFactor();
+    virtual void getRuntimeInfo(uint8_t flag, void* out);
 };
 
 struct hknpBridgeConstraintAtom {
@@ -73,7 +73,7 @@ void hknpBridgeConstraintAtom_init(hknpBridgeConstraintAtom* holder, hkpConstrai
 {
     holder->m_constraintData = target;
     uint32_t out[2];
-    target->unk90(flag, out);
+    target->getRuntimeInfo(flag, out);
     holder->m_numSolverResults = out[1];
 }
 }   // namespace ns_hknpBridgeConstraintAtom_init
@@ -224,10 +224,10 @@ struct hkpConstraintData
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5(void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void getConstraintInfo(void*);
 };
 
 struct ConstraintInfo
@@ -240,7 +240,7 @@ struct ConstraintInfo
 
 void* hknpMalleableConstraintData_getConstraintInfo(hknpMalleableConstraintData* apArg1, ConstraintInfo* apArg2)
 {
-    apArg1->m18->vf5(apArg2);
+    apArg1->m18->getConstraintInfo(apArg2);
     apArg2->m10 = &apArg1->m20;
     apArg2->m18 = 0x18;
     return &apArg1->m20;

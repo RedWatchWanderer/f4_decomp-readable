@@ -748,7 +748,7 @@ struct hkbEventProperty;
 
 struct hkbEventProperty
 {
-    int m0; // +0x0
+    int m_id; // +0x0
     uint8_t pad4[0x4];
     void* m_payload; // +0x8
 };
@@ -766,10 +766,10 @@ void hkbContext_sendEventToCharacter(void*, void*, void*, void*);
 void hkbAttachmentModifier_sendEventToCharacter(void* apArg1, void* apArg2, hkbEventProperty* apArg3, void* apArg4, void* apArg5)
 {
     StackObj20 tmp;
-    if (apArg3->m0 != -1 && apArg5 != 0)
+    if (apArg3->m_id != -1 && apArg5 != 0)
     {
         void* value = apArg3->m_payload;
-        tmp.m0 = apArg3->m0;
+        tmp.m0 = apArg3->m_id;
         tmp.m10 = 0;
         tmp.m8 = value;
         hkbContext_sendEventToCharacter(apArg2, &tmp, apArg5, apArg4);

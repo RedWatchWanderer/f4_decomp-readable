@@ -646,7 +646,7 @@ struct Object4;
 struct NiTimeController
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
     uint8_t padc[0x2c];
     NiObjectNET* m_pkTarget; // +0x38
@@ -704,7 +704,7 @@ void NiTimeController_SetTarget(NiTimeController* apArg1, Object3* apArg2)
         long count0 = _InterlockedDecrement((long*)&apArg1->m_uiRefCount);
         if (count0 == 0)
         {
-            apArg1->vf1();
+            apArg1->DeleteThis();
         }
     }
 }
@@ -967,9 +967,9 @@ struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };

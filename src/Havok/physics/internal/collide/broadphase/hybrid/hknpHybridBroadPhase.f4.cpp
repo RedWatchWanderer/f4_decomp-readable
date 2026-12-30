@@ -596,10 +596,10 @@ class hknpBroadPhaseConfig {
 public:
     virtual ~hknpBroadPhaseConfig();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getNumLayers();
+    virtual void getLayer();
     virtual void getLayers(const hknpBodyId*, int, hknpBody*, unsigned char*);
 };
 extern void hknpHybridBroadPhaseUtils_addBody(Tree*, hknpBodyId, hknpBody*);

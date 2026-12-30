@@ -373,13 +373,13 @@ namespace ns_TESModelDB_TESQueuedHandles_AddRequest {
 class TESModel {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot5();
     virtual void Slot6();
-    virtual void* Slot7();
+    virtual void* GetModel();
 };
 
 struct ArgsType {
@@ -392,7 +392,7 @@ extern void* BSModelDB_QueuedHandles_AddRequest(void*, void*, void*);
 
 void* TESModelDB_TESQueuedHandles_AddRequest(void* self, TESModel* apTESModel, ArgsType* arArgs)
 {
-    void* v = apTESModel->Slot7();
+    void* v = apTESModel->GetModel();
     TESModelDB_QueueTextureSet(apTESModel, self, arArgs->uiLoadLevel);
     return BSModelDB_QueuedHandles_AddRequest(self, v, arArgs);
 }
@@ -811,12 +811,12 @@ struct Object2
 struct NiNode
 {
     virtual void vf0();
-    virtual void* vf1();
-    virtual void vf2();
+    virtual void* DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void* vf6();
+    virtual void IsSwitchNode();
+    virtual void* IsFadeNode();
     int m_uiRefCount; // +0x8
     uint8_t padc[0x4];
     unsigned char m10; // +0x10
@@ -955,7 +955,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
     {
         aruiFlags->m0 = 2;
     }
-    result6 = arNode->m0->vf6();
+    result6 = arNode->m0->IsFadeNode();
     value17 = (Object7*)result6;
     if ((arArgs->m8 & 0x10) != 0)
     {
@@ -994,7 +994,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
                 long count0 = _InterlockedDecrement((long*)&value15->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    result10 = value15->vf1();
+                    result10 = value15->DeleteThis();
                 }
             }
         }

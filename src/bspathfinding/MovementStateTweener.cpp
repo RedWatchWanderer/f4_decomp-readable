@@ -64,10 +64,10 @@ struct MovementStateTweener
 struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void RegisterInterface();
     virtual void vf2();
     virtual void vf3();
-    virtual void* vf4(void*);
+    virtual void* UnregisterInterface(void*);
 };
 
 extern int S4_MovementStateTweener;
@@ -93,7 +93,7 @@ void MovementStateTweener_dtor(MovementStateTweener* apArg1)
             BSFixedString_ctor_char(typeString_MovementStateTweener, "Untweened Movement State");
             atexit_atonexit(atexit_MovementStateTweener_QClassAgentType_typeString);
         }
-        apArg1->pRegisterInterface->vf4(typeString_MovementStateTweener);
+        apArg1->pRegisterInterface->UnregisterInterface(typeString_MovementStateTweener);
         apArg1->pRegisterInterface = 0;
     }
     apArg1->m18 = IMovementState_vftable;
@@ -179,7 +179,7 @@ struct Object
 struct IMovementControllerRegisterInterface
 {
     virtual void unk00();
-    virtual void unk08(Object* name, void* outParam);
+    virtual void RegisterInterface(Object* name, void* outParam);
 };
 
 struct MovementStateTweener
@@ -210,7 +210,7 @@ void MovementStateFollowPath_RegisterWithController(MovementStateTweener* __rest
         BSFixedString_ctor_char(&typeString_MovementStateTweener, str_Untweened_Movement_State);
         atexit_atonexit(&atexit_MovementStateTweener_QClassAgentType_typeString_address);
     }
-    state->unk08(&typeString_MovementStateTweener, outParam);
+    state->RegisterInterface(&typeString_MovementStateTweener, outParam);
 }
 }   // namespace ns_MovementStateTweener_RegisterWithController
 
@@ -228,10 +228,10 @@ struct MovementStateTweener
 struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void RegisterInterface();
     virtual void vf2();
     virtual void vf3();
-    virtual void* vf4(void*);
+    virtual void* UnregisterInterface(void*);
 };
 
 extern int S4_MovementStateTweener;
@@ -250,7 +250,7 @@ void MovementStateTweener_UnregisterWithController(MovementStateTweener* apArg1)
             BSFixedString_ctor_char(typeString_MovementStateTweener, "Untweened Movement State");
             atexit_atonexit(atexit_MovementStateTweener_QClassAgentType_typeString);
         }
-        apArg1->pRegisterInterface->vf4(typeString_MovementStateTweener);
+        apArg1->pRegisterInterface->UnregisterInterface(typeString_MovementStateTweener);
         apArg1->pRegisterInterface = 0;
     }
 }

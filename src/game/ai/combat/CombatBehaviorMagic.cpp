@@ -157,15 +157,15 @@ struct CombatBehaviorContextMagic
 struct CombatProjectileAimController
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 struct CombatMagicCaster
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8;
+    virtual void DeleteThis();
+    int m_uiRefCount;
 };
 
 struct Object4
@@ -193,18 +193,18 @@ void CombatBehaviorContextMagic_dtor(CombatBehaviorContextMagic* apArg1)
     if (apArg1->spAimController != 0)
     {
         CombatProjectileAimController* value = apArg1->spAimController;
-        long count0 = _InterlockedDecrement((long*)&apArg1->spAimController->m8);
+        long count0 = _InterlockedDecrement((long*)&apArg1->spAimController->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     if (apArg1->spCaster != 0)
     {
         CombatMagicCaster* value3 = apArg1->spCaster;
-        if (_InterlockedDecrement((long*)&apArg1->spCaster->m8) == 0)
+        if (_InterlockedDecrement((long*)&apArg1->spCaster->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     Object4* result3 = BSTSingletonImplicit_QInstance_CombatBehaviorContextMagic();
@@ -810,27 +810,27 @@ class ActorMagicCaster
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
+    virtual void Update();
+    virtual void CastSpellImmediate();
+    virtual void FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual void StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl();
+    virtual void SpellCast();
+    virtual void CheckCast();
+    virtual void GetCasterStatsObject();
+    virtual void GetCasterAsActor();
+    virtual void GetCasterObjectReference();
+    virtual void GetMagicNode();
+    virtual void ClearMagicNode();
+    virtual void SetCurrentSpellImpl();
+    virtual void SelectSpellImpl();
+    virtual void DeselectSpellImpl();
+    virtual void SetSkipCheckCast();
+    virtual void SetCastingTimerForCharge();
     virtual uint32_t GetID();
 };
 

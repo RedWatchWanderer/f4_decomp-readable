@@ -50,8 +50,8 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
 struct TESRegionData
 {
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
+    virtual void LoadRegionData();
+    virtual void Initialize();
     virtual uint32_t GetKey();
 };
 
@@ -103,9 +103,9 @@ namespace ns_TESRegionDataList_RemoveRDL_TESRegionData {
 struct TESRegionData
 {
     virtual void unk00(uint32_t flags) = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual uint32_t unk18() = 0;
+    virtual void LoadRegionData() = 0;
+    virtual void Initialize() = 0;
+    virtual uint32_t GetID() = 0;
 };
 
 struct Node
@@ -146,7 +146,7 @@ bool TESRegionDataList::RemoveRDL(TESRegionData* object)
             it = it->next;
         } while (it != 0);
     }
-    target = TESRegionDataList_Find(this, object->unk18());
+    target = TESRegionDataList_Find(this, object->GetID());
 found:
     if (target == 0)
         return false;
@@ -365,10 +365,10 @@ struct Object3
 struct TESRegionData
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual Object5* vf4();
+    virtual void LoadRegionData();
+    virtual void Initialize();
+    virtual void GetID();
+    virtual Object5* Copy();
 };
 
 struct Object5
@@ -422,7 +422,7 @@ void* TESRegionDataList::Copy(void* apCopyIntoList)
         unsigned char value12;
         if (value6->m10 != 0)
         {
-            result3 = cur->m_item->vf4();
+            result3 = cur->m_item->Copy();
             result4 = TESRegionDataList_Add(value6, result3);
             if (!(result4 == 0 && result3 != 0))
             {
@@ -448,9 +448,9 @@ namespace ns_TESRegionDataList_Find {
 struct TESRegionData
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual uint32_t unknown010();
-    virtual uint32_t unknown018();
+    virtual void LoadRegionData();
+    virtual uint32_t Initialize();
+    virtual uint32_t GetID();
     TESRegionData* next;
 };
 
@@ -468,7 +468,7 @@ TESRegionData* TESRegionDataList_Find(TESRegionDataList* object, uint32_t count)
         TESRegionData* node = current->m_item;
         if (node != nullptr)
         {
-            if (node->unknown018() == count)
+            if (node->GetID() == count)
                 return node;
         }
         current = current->m_pkNext;
@@ -483,13 +483,13 @@ class TESRegionData
 {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual bool unk38();
+    virtual void LoadRegionData();
+    virtual void Initialize();
+    virtual void GetID();
+    virtual void Copy();
+    virtual void Blend();
+    virtual void BlendInto();
+    virtual bool Validate();
 };
 
 struct TESRegionDataList
@@ -508,7 +508,7 @@ bool TESRegionDataList::Validate()
     {
         if (m_item == 0)
             return true;
-        again = m_item->unk38();
+        again = m_item->Validate();
     } while (again);
 
     return false;

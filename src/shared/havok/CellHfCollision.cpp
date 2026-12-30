@@ -527,58 +527,58 @@ int CellHfCollision_lambda_c751aa84_operator_call(void* a, I* p)
 namespace ns_CellHfCollision_lambda_c751aa84_helper_func_cdecl {
 struct bhkNPCollisionObject {
     virtual void f0();
-    virtual void f1();
-    virtual void f2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void f3();
     virtual void f4();
-    virtual void f5();
-    virtual void f6();
-    virtual void f7();
-    virtual void f8();
-    virtual void f9();
-    virtual void f10();
-    virtual void f11();
-    virtual void f12();
-    virtual void f13();
-    virtual void f14();
-    virtual void f15();
-    virtual void f16();
-    virtual void f17();
-    virtual void f18();
-    virtual void f19();
-    virtual void f20();
-    virtual void f21();
-    virtual void f22();
-    virtual void f23();
-    virtual void f24();
-    virtual void f25();
-    virtual void f26();
-    virtual void f27();
-    virtual void f28();
-    virtual void f29();
-    virtual void f30();
-    virtual void f31();
-    virtual void f32();
-    virtual void f33();
-    virtual void f34();
-    virtual void f35();
-    virtual void f36();
-    virtual void f37();
-    virtual void f38();
-    virtual void f39();
-    virtual void f40();
-    virtual void f41();
-    virtual void f42();
-    virtual void f43();
-    virtual void f44();
-    virtual void f45();
-    virtual void f46();
-    virtual void f47();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject();
+    virtual void UpdateWorldData();
+    virtual void Initialize();
+    virtual void Convert();
+    virtual void LockMotionImpl();
+    virtual void CreateInstance();
+    virtual void AddToWorld();
+    virtual void RemoveFromWorld();
 };
 
 int CellHfCollision_lambda_c751aa84_helper_func_cdecl(bhkNPCollisionObject* p)
 {
-    p->f47();
+    p->RemoveFromWorld();
     return 1;
 }
 }   // namespace ns_CellHfCollision_lambda_c751aa84_helper_func_cdecl
@@ -1797,7 +1797,7 @@ struct hkReferencedObject
 {
     virtual void unk00();
     virtual void unk01();
-    virtual void unk02();
+    virtual void getClassType();
     virtual void Destroy(); // slot 3
 
     void RemoveReference()
@@ -4352,7 +4352,7 @@ class hkpConstraintData
 public:
 	virtual void Unknown00();
 	virtual void Unknown01();
-	virtual void Unknown02();
+	virtual void getClassType();
 	virtual void DeleteThis() const;
 
 	union

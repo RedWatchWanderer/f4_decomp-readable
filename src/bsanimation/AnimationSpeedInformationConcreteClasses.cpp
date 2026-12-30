@@ -542,9 +542,9 @@ namespace ns_CollectionAnimationSpeedContour_LoadBinaryImpl {
 struct NiBinaryStream {
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual size_t Read(void* data, uint32_t size);
 
     size_t m_uiAbsoluteCurrentPos;

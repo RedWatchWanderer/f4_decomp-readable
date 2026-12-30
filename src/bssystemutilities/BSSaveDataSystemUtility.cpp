@@ -63,32 +63,32 @@ struct BSSaveDataSystemUtility;
 struct BSSaveDataSystemUtility
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
+    virtual void Initialize();
+    virtual void Destroy();
+    virtual void FillPlayerIDNameMap();
+    virtual void CreateUtilFile();
+    virtual void GetSaveDataEntries();
+    virtual void GetMostRecentSaveDataEntry();
+    virtual void FormatSaveDataName();
+    virtual void SaveData();
+    virtual void LoadData();
+    virtual void DeleteData();
+    virtual void AutoSaveData();
+    virtual void AutoLoadData();
+    virtual void QuickSaveData();
+    virtual void QuickLoadData();
+    virtual void SaveUserData();
+    virtual void LoadUserData();
+    virtual void CallPlatformSpecificUI();
+    virtual void WarnMinimumDiskSpaceNotMet();
+    virtual void DoGetCanSave();
     void GetCanSave();
 };
 
 
 void BSSaveDataSystemUtility::GetCanSave()
 {
-    vf19();
+    DoGetCanSave();
 }
 }   // namespace ns_BSSaveDataSystemUtility_GetCanSave
 
@@ -99,33 +99,33 @@ struct BSSaveDataSystemUtility;
 struct BSSaveDataSystemUtility
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
+    virtual void Initialize();
+    virtual void Destroy();
+    virtual void FillPlayerIDNameMap();
+    virtual void CreateUtilFile();
+    virtual void GetSaveDataEntries();
+    virtual void GetMostRecentSaveDataEntry();
+    virtual void FormatSaveDataName();
+    virtual void SaveData();
+    virtual void LoadData();
+    virtual void DeleteData();
+    virtual void AutoSaveData();
+    virtual void AutoLoadData();
+    virtual void QuickSaveData();
+    virtual void QuickLoadData();
+    virtual void SaveUserData();
+    virtual void LoadUserData();
+    virtual void CallPlatformSpecificUI();
+    virtual void WarnMinimumDiskSpaceNotMet();
+    virtual void DoGetCanSave();
+    virtual void DoValidateUser();
     void ValidateUser();
 };
 
 
 void BSSaveDataSystemUtility::ValidateUser()
 {
-    vf20();
+    DoValidateUser();
 }
 }   // namespace ns_BSSaveDataSystemUtility_ValidateUser
 
@@ -136,34 +136,34 @@ struct BSSaveDataSystemUtility;
 struct BSSaveDataSystemUtility
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
+    virtual void Initialize();
+    virtual void Destroy();
+    virtual void FillPlayerIDNameMap();
+    virtual void CreateUtilFile();
+    virtual void GetSaveDataEntries();
+    virtual void GetMostRecentSaveDataEntry();
+    virtual void FormatSaveDataName();
+    virtual void SaveData();
+    virtual void LoadData();
+    virtual void DeleteData();
+    virtual void AutoSaveData();
+    virtual void AutoLoadData();
+    virtual void QuickSaveData();
+    virtual void QuickLoadData();
+    virtual void SaveUserData();
+    virtual void LoadUserData();
+    virtual void CallPlatformSpecificUI();
+    virtual void WarnMinimumDiskSpaceNotMet();
+    virtual void DoGetCanSave();
+    virtual void DoValidateUser();
+    virtual void DoValidateUserAsync();
     void ValidateUserAsync();
 };
 
 
 void BSSaveDataSystemUtility::ValidateUserAsync()
 {
-    vf21();
+    DoValidateUserAsync();
 }
 }   // namespace ns_BSSaveDataSystemUtility_ValidateUserAsync
 
@@ -174,35 +174,35 @@ struct BSSaveDataSystemUtility;
 struct BSSaveDataSystemUtility
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
+    virtual void Initialize();
+    virtual void Destroy();
+    virtual void FillPlayerIDNameMap();
+    virtual void CreateUtilFile();
+    virtual void GetSaveDataEntries();
+    virtual void GetMostRecentSaveDataEntry();
+    virtual void FormatSaveDataName();
+    virtual void SaveData();
+    virtual void LoadData();
+    virtual void DeleteData();
+    virtual void AutoSaveData();
+    virtual void AutoLoadData();
+    virtual void QuickSaveData();
+    virtual void QuickLoadData();
+    virtual void SaveUserData();
+    virtual void LoadUserData();
+    virtual void CallPlatformSpecificUI();
+    virtual void WarnMinimumDiskSpaceNotMet();
+    virtual void DoGetCanSave();
+    virtual void DoValidateUser();
+    virtual void DoValidateUserAsync();
+    virtual void DoGetFreeSpaceSize();
     void GetFreeSpaceSize();
 };
 
 
 void BSSaveDataSystemUtility::GetFreeSpaceSize()
 {
-    vf22();
+    DoGetFreeSpaceSize();
 }
 }   // namespace ns_BSSaveDataSystemUtility_GetFreeSpaceSize
 

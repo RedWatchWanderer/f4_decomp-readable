@@ -61,11 +61,11 @@ struct BSPathingStreamRead {
     virtual void v50();
     virtual void v58();
     virtual void v60();
-    virtual void v68();
-    virtual void v70();
-    virtual void v78();
+    virtual void DoReadPathingRequest();
+    virtual void DoReadPathingSolution();
+    virtual void DoReadPlayIdleResult();
     virtual void v80();
-    virtual void v88();
+    virtual void GetType();
     virtual uint32_t GetVersion();
 };
 

@@ -193,12 +193,12 @@ class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
+    virtual void SaveGame();
     virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
 };
 
@@ -287,18 +287,18 @@ struct Result
 struct IProcedureTreeExecState
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual Result* unknown028();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual Result* QType();
 };
 
 extern void* BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 
 bool BGSProcedureSit_ValidateExecState(void* context, IProcedureTreeExecState* object)
 {
-    Result* result = object->unknown028();
+    Result* result = object->QType();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 }
 }   // namespace ns_BGSProcedureSit_ValidateExecState
@@ -657,12 +657,12 @@ class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
+    virtual void SaveGame();
     virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
 };
 
@@ -751,18 +751,18 @@ struct Result
 struct IProcedureTreeExecState
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual Result* unknown028();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual Result* QType();
 };
 
 extern void* BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 
 bool BGSProcedureSleep_ValidateExecState(void* context, IProcedureTreeExecState* object)
 {
-    Result* result = object->unknown028();
+    Result* result = object->QType();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 }
 }   // namespace ns_BGSProcedureSleep_ValidateExecState
@@ -1029,11 +1029,11 @@ struct BGSProcedureSitSleepExecState
 struct BGSProcedureActivateExecState
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void* vf5(void*);
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void* QType(void*);
 };
 
 struct Object3
@@ -1059,7 +1059,7 @@ void BGSProcedureSitSleepExecState::InitSit(void* apArg2)
     if (m10 != 0)
     {
         void* value = m10;
-        void* result = m10->vf5(apArg2);
+        void* result = m10->QType(apArg2);
         void* result2 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
         Object3* result3 = (Object3*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result2, result));
         if (result3 != 0)
@@ -1095,10 +1095,10 @@ class BGSProcedureActivateExecState
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
     virtual const uint64_t& GetKey();  // slot 5
 };
 

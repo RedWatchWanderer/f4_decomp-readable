@@ -3222,7 +3222,7 @@ class hkbAnimationBindingWithTriggers
 public:
     virtual ~hkbAnimationBindingWithTriggers();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union

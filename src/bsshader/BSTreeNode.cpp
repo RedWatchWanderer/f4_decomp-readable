@@ -118,9 +118,9 @@ class NiBinaryStream
 public:
     virtual void V0() = 0;
     virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void V4() = 0;
+    virtual void Seek() = 0;
+    virtual void GetPosition() = 0;
+    virtual void GetBufferInfo() = 0;
     virtual uint64_t Read(void* dst, uint32_t size) = 0;
 
     uint64_t m_uiAbsoluteCurrentPos; // +0x08
@@ -321,10 +321,10 @@ struct NiBinaryStream
 {
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Write(const void* data, uint32_t size);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 0x08
@@ -1020,7 +1020,7 @@ public:
 class NiAVObject
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v00(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v03();
     virtual void* GetObject();      // 0x20
 
     char pad08[8];

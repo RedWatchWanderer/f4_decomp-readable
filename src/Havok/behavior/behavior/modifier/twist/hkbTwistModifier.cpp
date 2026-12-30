@@ -132,7 +132,7 @@ struct Object2;
 struct hkbTwistModifier
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    unsigned char m_enable_m_bool; // +0x50
     uint8_t pad51[0xf];
     unsigned char m60; // +0x60
 };
@@ -164,7 +164,7 @@ void* hkbTwistModifier_ctor(Object2* apArg1, hkbTwistModifier* apArg2)
 {
     hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = apArg2->m50;
+    apArg1->m50 = apArg2->m_enable_m_bool;
     apArg1->m0 = hkbTwistModifier_vftable;
     (&apArg1->m8c)[0] = 0x80000000;
     apArg1->m80 = 0;
@@ -322,34 +322,34 @@ struct hkbTwistModifier
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate();
+    virtual void getMaxNumChildren();
+    virtual void getChildren();
+    virtual void isValid();
+    virtual void precompute();
+    virtual void cloneNode();
+    virtual void createInternalState();
+    virtual void getInternalState();
+    virtual void getInternalStateUser();
+    virtual void setInternalState();
+    virtual void setInternalStateUser();
+    virtual void getActiveEvents();
+    virtual void getActiveVariablesSpecial();
+    virtual void modify();
 };
 
 
 void hkbTwistModifier_predictiveModify(hkbTwistModifier* apArg1)
 {
-    apArg1->vf23();
+    apArg1->modify();
 }
 }   // namespace ns_hkbTwistModifier_predictiveModify
 

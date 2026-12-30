@@ -137,27 +137,27 @@ class IMovementState
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual float V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8(void*);
-	virtual void V9(void*);
+	virtual void DoGetNumericID();
+	virtual void DoGetPathingLocation();
+	virtual void DoGetLocation();
+	virtual void DoGetEulerAngles();
+	virtual float DoGetMovementSpeed();
+	virtual void DoGetAnimationSpeed();
+	virtual void DoGetCurrentSpeed();
+	virtual void DoGetRotationSpeed(void*);
+	virtual void DoGetMovementRotation(void*);
 };
 
 float IMovementState_NormalizeSpeed(IMovementState*, float);
 
 void MovementHandlerAgentDirectControl_Init(MovementHandlerAgentDirectControl* apThis)
 {
-	apThis->pMovementState->V9(&apThis->State);
-	float r1 = apThis->pMovementState->V5();
+	apThis->pMovementState->DoGetMovementRotation(&apThis->State);
+	float r1 = apThis->pMovementState->DoGetMovementSpeed();
 	float normalizeSpeed = IMovementState_NormalizeSpeed(apThis->pMovementState, r1);
 	IMovementState* p102 = apThis->pMovementState;
 	apThis->State_fMovementSpeedMult = normalizeSpeed;
-	p102->V8(&apThis->State_MovementRotationSpeedMult);
+	p102->DoGetRotationSpeed(&apThis->State_MovementRotationSpeedMult);
 }
 }   // namespace ns_MovementHandlerAgentDirectControl_Init
 

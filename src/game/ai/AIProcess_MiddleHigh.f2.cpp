@@ -61,7 +61,7 @@ public:
 class IAnimationStanceData {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
+    virtual void AddNodeLocationData();
     virtual void Unk_02();
     virtual void Unk_03();
     virtual void GetStanceData(void* apGraph, AnimationStanceDataArray& arStanceData);

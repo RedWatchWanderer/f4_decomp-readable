@@ -522,7 +522,7 @@ struct Object5
 struct ImageSpaceModifierInstance
 {
     virtual void vf0(int);
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount;
 };
 
@@ -605,7 +605,7 @@ L_82:
                 long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    result7 = value10->vf1();
+                    result7 = value10->DeleteThis();
                 }
             }
         }

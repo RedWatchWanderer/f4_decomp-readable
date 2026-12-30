@@ -35,15 +35,15 @@ struct hkMeshShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getNumSections();
 };
 
 
 void hkSkinBinding_getNumSections(hkSkinBinding* apArg1)
 {
-    apArg1->m_skin->vf4();
+    apArg1->m_skin->getNumSections();
 }
 }   // namespace ns_hkSkinBinding_getNumSections
 
@@ -62,16 +62,16 @@ struct hkMeshShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getNumSections();
+    virtual void lockSection();
 };
 
 
 void hkSkinBinding_lockSection(hkSkinBinding* apArg1)
 {
-    apArg1->m_skin->vf5();
+    apArg1->m_skin->lockSection();
 }
 }   // namespace ns_hkSkinBinding_lockSection
 
@@ -90,17 +90,17 @@ struct hkMeshShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getNumSections();
+    virtual void lockSection();
+    virtual void unlockSection();
 };
 
 
 void hkSkinBinding_unlockSection(hkSkinBinding* apArg1)
 {
-    apArg1->m_skin->vf6();
+    apArg1->m_skin->unlockSection();
 }
 }   // namespace ns_hkSkinBinding_unlockSection
 
@@ -119,18 +119,18 @@ struct hkMeshShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getNumSections();
+    virtual void lockSection();
+    virtual void unlockSection();
+    virtual void getName();
 };
 
 
 void hkSkinBinding_getName(hkSkinBinding* apArg1)
 {
-    apArg1->m_skin->vf7();
+    apArg1->m_skin->getName();
 }
 }   // namespace ns_hkSkinBinding_getName
 
@@ -149,19 +149,19 @@ struct hkMeshShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getNumSections();
+    virtual void lockSection();
+    virtual void unlockSection();
+    virtual void getName();
+    virtual void setName();
 };
 
 
 void hkSkinBinding_setName(hkSkinBinding* apArg1)
 {
-    apArg1->m10->vf8();
+    apArg1->m10->setName();
 }
 }   // namespace ns_hkSkinBinding_setName
 
@@ -248,8 +248,8 @@ struct BigArray {
 struct hkMeshShape {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
 
     union {
         uint32_t m_memSizeAndRefCount;
@@ -308,7 +308,7 @@ void hkSkinBinding_dtor(hkSkinBinding* object)
             updated = (current & 0xffff0000u) | ((current - 1) & 0xffffu);
         } while (_InterlockedCompareExchange(&refObject->m_memSizeAndRefCount, (long)updated, (long)current) != (long)current);
         if ((uint16_t)updated == 0)
-            refObject->unk18();
+            refObject->deleteThisReferencedObject();
     }
     object->m_skin = 0;
 

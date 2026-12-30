@@ -3288,13 +3288,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -3338,13 +3338,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -4160,7 +4160,7 @@ struct GeometrySegmentState
 struct BSGeometrySegmentData
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -4181,7 +4181,7 @@ void* VatsEffectTarget_GeometrySegmentState_scalar_deleting_dtor(GeometrySegment
         BSGeometrySegmentData* value3 = apArg1->m0;
         if (_InterlockedDecrement((long*)&apArg1->m0->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

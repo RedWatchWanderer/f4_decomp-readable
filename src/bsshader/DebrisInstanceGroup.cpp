@@ -3228,14 +3228,14 @@ namespace NVFlex
 class BSCullingProcess
 {
 public:
-    virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03();
-    virtual void Unk04(); virtual void Unk05(); virtual void Unk06(); virtual void Unk07();
-    virtual void Unk08(); virtual void Unk09(); virtual void Unk0A(); virtual void Unk0B();
-    virtual void Unk0C(); virtual void Unk0D(); virtual void Unk0E(); virtual void Unk0F();
-    virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13();
-    virtual void Unk14(); virtual void Unk15(); virtual void Unk16(); virtual void Unk17();
-    virtual void Unk18(); virtual void Unk19(); virtual void Unk1A(); virtual void Unk1B();
-    virtual void Unk1C(); virtual void Unk1D(); virtual void Unk1E();
+    virtual void GetRTTI(); virtual void Unk01(); virtual void Unk02(); virtual void IsSwitchNode();
+    virtual void IsFadeNode(); virtual void IsMultiBoundNode(); virtual void IsGeometry(); virtual void IsTriStrips();
+    virtual void IsTriShape(); virtual void IsDynamicTriShape(); virtual void IsSegmentedTriShape(); virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom(); virtual void IsNiTriShape(); virtual void IsParticlesGeom();
+    virtual void IsParticleSystem(); virtual void IsLinesGeom(); virtual void IsLight(); virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody(); virtual void IsBhkLimitedHingeConstraint(); virtual void IsbhkNPCollisionObject();
+    virtual void Unk18(); virtual void Unk19(); virtual void Unk1A(); virtual void AppendVirtual();
+    virtual void AppendNonAccum(); virtual void Unk1D(); virtual void Unk1E();
     virtual bool Visit(void* key);  // F8
 };
 

@@ -144,7 +144,7 @@ struct BSEffectShaderMaterial
 struct NiTexture
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -191,7 +191,7 @@ void BSEffectShaderMaterial_dtor(BSEffectShaderMaterial* apArg1)
         long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     if (apArg1->spGrayscaleTexture != 0)
@@ -263,7 +263,7 @@ void BSEffectShaderMaterial_dtor(BSEffectShaderMaterial* apArg1)
         NiTexture* value22 = apArg1->spBaseTexture;
         if (_InterlockedDecrement((long*)&apArg1->spBaseTexture->m_uiRefCount) == 0)
         {
-            value22->vf1();
+            value22->DeleteThis();
         }
     }
     BSShaderMaterial_dtor(apArg1);

@@ -97,7 +97,7 @@ public:
 
 class IMovementControllerRegisterInterface {
 public:
-    virtual void V0(); virtual void V1(); virtual void V2();
+    virtual void V0(); virtual void RegisterInterface(); virtual void V2();
     virtual SubObj* Find(void* key);
 };
 
@@ -159,7 +159,7 @@ public:
 class IMovementControllerRegisterInterface {
 public:
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void RegisterInterface();
     virtual void Slot2();
     virtual MovementAnimationControl* FindControl(const AnimationEventName* name);
 };

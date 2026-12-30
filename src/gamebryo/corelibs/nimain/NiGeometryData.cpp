@@ -248,34 +248,34 @@ struct NiStream;
 
 struct NiAdditionalGeometryData {
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot3();
     virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
     virtual bool RegisterStreamables(NiStream* stream);
 };
 
@@ -419,7 +419,7 @@ struct NiGeometryData
 struct NiAdditionalGeometryData
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -442,7 +442,7 @@ void* NiGeometryData_dtor(NiGeometryData* apArg1)
         long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     void* value5 = apArg1->VertexA;
@@ -486,7 +486,7 @@ void* NiGeometryData_dtor(NiGeometryData* apArg1)
         NiAdditionalGeometryData* value19 = apArg1->m_spAdditionalGeomData;
         if (_InterlockedDecrement((long*)&apArg1->m_spAdditionalGeomData->m_uiRefCount) == 0)
         {
-            value19->vf1();
+            value19->DeleteThis();
         }
     }
     apArg1->m0 = NiRefObject_vftable;
@@ -2031,10 +2031,10 @@ struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual uint64_t unknown028(uint64_t context, uint64_t byteCount);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual uint64_t DoRead(uint64_t context, uint64_t byteCount);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -2048,7 +2048,7 @@ struct NiStream
 void NiPoint3_LoadBinary_uint(NiStream* object, uint64_t context, uint32_t count)
 {
     NiBinaryStream* child = object->m_pkIstr;
-    child->m_uiAbsoluteCurrentPos += child->unknown028(context, (uint64_t)(count * 3) * 4);
+    child->m_uiAbsoluteCurrentPos += child->DoRead(context, (uint64_t)(count * 3) * 4);
 }
 }   // namespace ns_NiPoint3_LoadBinary_uint
 

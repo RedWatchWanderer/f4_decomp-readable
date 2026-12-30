@@ -8,9 +8,9 @@ struct hkBlockStreamCommandWriter
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* command);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void exec(void* command);
 };
 
 struct Object
@@ -151,5 +151,5 @@ void hknpConstraintForceEventCreator_postConstraintExport(void* unused, hknpSimu
     command.unk04 = 0x0015;
     command.type = 0x10;
     command.value = *valuePtr;
-    target->unk20(&command);
+    target->exec(&command);
 }

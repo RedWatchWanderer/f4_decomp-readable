@@ -611,56 +611,56 @@ struct SummonCreatureEffect
 struct SummonPlacementEffect
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36();
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void* vf50(void*);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Initialize();
+    virtual void Attach();
+    virtual void Detach();
+    virtual void Update();
+    virtual void Get3D();
+    virtual void GetManagerHandlesSaveLoad();
+    virtual void GetClearWhenCellIsUnloaded();
+    virtual void GetType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void* FinishLoadGame(void*);
 };
 
 struct Object3
@@ -743,7 +743,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, void* apL
     void* value17;
     if (apThis->spSummonVisual_m_pObject != 0)
     {
-        result4 = apThis->spSummonVisual_m_pObject->vf50(apLoadGameBuffer);
+        result4 = apThis->spSummonVisual_m_pObject->FinishLoadGame(apLoadGameBuffer);
         result5 = ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apThis->spSummonVisual_m_pObject);
         if (value4 != 0)
         {
@@ -976,7 +976,7 @@ struct Object2
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
     uint8_t padc[0x1c];
     void* m_pkParent; // +0x28
@@ -1022,7 +1022,7 @@ void SummonPlacementEffect_dtor(SummonPlacementEffect* apThis)
             long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
             if (count0 == 0)
             {
-                value4->vf1();
+                value4->DeleteThis();
             }
         }
     }
@@ -1052,7 +1052,7 @@ void SummonPlacementEffect_dtor(SummonPlacementEffect* apThis)
         NiAVObject* value11 = apThis->spArtObject3D_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spArtObject3D_m_pObject->m_uiRefCount) == 0)
         {
-            value11->vf1();
+            value11->DeleteThis();
         }
     }
     apThis->m60 = BSTEventSink_BSAnimationGraphEvent_vftable;
@@ -1495,17 +1495,17 @@ public:
 class ReferenceEffectController {
 public:
     virtual void v0() throw() {}
-    virtual void v1() throw() {}
-    virtual void v2() throw() {}
-    virtual void v3() throw() {}
-    virtual void v4() throw() {}
-    virtual void v5() throw() {}
-    virtual void v6() throw() {}
-    virtual void v7() throw() {}
-    virtual void v8() throw() {}
-    virtual void v9() throw() {}
-    virtual void v10() throw() {}
-    virtual void v11() throw() {}
+    virtual void HandleEvent() throw() {}
+    virtual void GetElapsedTime() throw() {}
+    virtual void GetScale() throw() {}
+    virtual void SwitchAttachedRoot() throw() {}
+    virtual void GetSourcePosition() throw() {}
+    virtual void GetUseSourcePosition() throw() {}
+    virtual void GetNoInitialFlare() throw() {}
+    virtual void GetEffectPersists() throw() {}
+    virtual void GetGoryVisuals() throw() {}
+    virtual void RemoveHitEffect() throw() {}
+    virtual void GetTargetReference() throw() {}
     virtual BaseObject* GetBaseObject() throw();
 };
 
@@ -2682,7 +2682,7 @@ namespace ns_NiPointer_SummonPlacementEffect_Release {
 class SummonPlacementEffect {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -2696,7 +2696,7 @@ struct Object {
 void Object::NiPointer_SummonPlacementEffect_Release(SummonPlacementEffect* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+        a_object->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_SummonPlacementEffect_Release

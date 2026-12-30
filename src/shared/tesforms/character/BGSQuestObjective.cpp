@@ -414,19 +414,19 @@ class TESQuest
 {
 public:
     virtual ~TESQuest();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void V5();
     virtual void V6();
-    virtual void V7();
-    virtual void V8();
-    virtual void V9();
-    virtual void V10();
-    virtual void V11();
-    virtual void V12();
-    virtual void V13(uint32_t flags);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange(uint32_t flags);
 
     uint32_t GetID() const { return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(this) + 0x50); }
     uint16_t GetFlags() const { return *reinterpret_cast<const uint16_t*>(reinterpret_cast<const uint8_t*>(this) + 0xF4); }
@@ -480,7 +480,7 @@ void BGSQuestObjective::BGSQuestObjective_SetState(uint32_t newState)
     TESQuest* current = pOwnerQuest;
     if (current && (current->IsFlag0() || current->IsFlag7()))
     {
-        current->V13(0x20000000);
+        current->AddChange(0x20000000);
         if (newState != 1)
         {
             if (newState - 2 <= 3)

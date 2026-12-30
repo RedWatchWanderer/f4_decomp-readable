@@ -7510,18 +7510,18 @@ extern float AITimer_fTimer;  // the current game time, in seconds
 class CombatAimController {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void V05();
     virtual void V06();
     virtual void V07();
     virtual void V08();
     virtual void V09();
     virtual void V10();
-    virtual void V11();
-    virtual void V12();
+    virtual void CheckExactAim();
+    virtual void GetTargetLocation();
     virtual void Act();  // 68
 
     bool IsRunning() const { return !((Flags >> 1) & 1); }

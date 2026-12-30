@@ -73,10 +73,10 @@ int BSStorage_Write_unsigned_int(BSStorage* stream, uint32_t value);
 class BSStorage {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int WriteBytes(uint32_t size, const void* data);
 
     bool CanBuffer() const { return UseStreamBuffer && buffer; }

@@ -655,16 +655,16 @@ struct PathSpaceRef;
 class BSPathingCell {
 public:
     virtual ~BSPathingCell();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
+    virtual void GetType();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
+    virtual void IsEqual();
+    virtual void GetSpace();
+    virtual void GetBhkWorld();
+    virtual void QValid();
+    virtual void QAttached();
+    virtual void QLoaded();
     virtual bool IsCompatible(const PathSpaceRef& other) const;
 };
 

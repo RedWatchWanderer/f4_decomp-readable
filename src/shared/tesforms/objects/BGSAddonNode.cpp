@@ -3062,7 +3062,7 @@ class NiAVObject
 
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void DeleteThis();
 	volatile long u8;
 };
 
@@ -3081,7 +3081,7 @@ void BSTSmartPointerIntrusiveRefCount_AddonLoopingSoundEntry_Release(AddonLoopin
 	{
 	if (!_InterlockedDecrement(&v0->u8))
 	{
-	v0->V1();
+	v0->DeleteThis();
 	}
 	}
 	if (MemoryManager_Instance_uiinitFence != 2)

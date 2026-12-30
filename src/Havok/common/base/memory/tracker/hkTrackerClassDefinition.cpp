@@ -14,12 +14,12 @@ extern ListNode* hkTrackerTypeInit_s_initLinkedList;
 
 // A visitor; slot 6 is called for every item.
 struct hkMemoryTracker {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
+    virtual void onNewReferencedObject();
+    virtual void onDeleteReferencedObject();
+    virtual void onNewObject();
+    virtual void onDeleteObject();
+    virtual void onNewRaw();
+    virtual void onDeleteRaw();
     virtual void Visit(void* item);
 };
 

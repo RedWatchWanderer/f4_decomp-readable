@@ -2416,18 +2416,18 @@ struct TESObjectREFR_RemoveOwner_Counter {
 class TESObjectREFR {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Slot05();
     virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual void SetState(int state);
 
     void TESObjectREFR_RemoveOwner();
@@ -2591,19 +2591,19 @@ class TESObjectREFR
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13(unsigned int);
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange(unsigned int);
 	char pad08[0xf8];
 	unsigned __int64 spExtraList;
 public:
@@ -2615,7 +2615,7 @@ void ExtraDataList_SetEncounterZone(unsigned __int64);
 void TESObjectREFR::SetEncounterZone()
 {
 	ExtraDataList_SetEncounterZone(spExtraList);
-	V13(0x20000000);
+	AddChange(0x20000000);
 }
 }   // namespace ns_TESObjectREFR_SetEncounterZone
 
@@ -2943,19 +2943,19 @@ class TESObjectREFR
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13(unsigned int);
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange(unsigned int);
 	char pad08[0xf8];
 	unsigned __int64 spExtraList;
 public:
@@ -2992,7 +2992,7 @@ unsigned __int64 TESObjectREFR::AddTeleport()
 	v0 = 0;
 	}
 	ExtraDataList_SetTeleportPtr(spExtraList, v0);
-	V13(0x20000);
+	AddChange(0x20000);
 	v1 = v0;
 	}
 	return v1;
@@ -3017,19 +3017,19 @@ void NavMesh_DeleteDoorPortalFromTriangle_TESObjectREFR(void* target, TESObjectR
 class TESObjectREFR {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
     virtual void Notify(uint32_t flags);
     char pad[0x100 - 8];
     ExtraDataList* spExtraList;
@@ -3587,10 +3587,10 @@ struct Other;
 class TESObjectREFR
 {
 public:
-    virtual void v0();  virtual void v1();  virtual void v2();  virtual void v3();
-    virtual void v4();  virtual void v5();  virtual void v6();  virtual void v7();
-    virtual void v8();  virtual void v9();  virtual void v10(); virtual void v11();
-    virtual void v12();
+    virtual void v0();  virtual void GetFormComponentType();  virtual void InitializeDataComponent();  virtual void ClearDataComponent();
+    virtual void InitComponent();  virtual void v5();  virtual void v6();  virtual void InitializeData();
+    virtual void ClearData();  virtual void Load();  virtual void LoadPartial(); virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
     virtual void SetFlags(uint32_t flags);
     void TESObjectREFR_CalcLooseModRank();
 
@@ -4898,20 +4898,20 @@ struct CountedObject
 struct TESObjectREFR
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
+    virtual void GetFormComponentType() = 0;
+    virtual void InitializeDataComponent() = 0;
+    virtual void ClearDataComponent() = 0;
+    virtual void InitComponent() = 0;
     virtual void unk28() = 0;
     virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70(uint32_t flags) = 0;
+    virtual void InitializeData() = 0;
+    virtual void ClearData() = 0;
+    virtual void Load() = 0;
+    virtual void LoadPartial() = 0;
+    virtual void LoadEdit() = 0;
+    virtual void CreateDuplicateForm() = 0;
+    virtual void AddChange() = 0;
+    virtual void RemoveChange(uint32_t flags) = 0;
 
     uint8_t pad08[0x18];
     CountedObject counted;
@@ -4961,7 +4961,7 @@ bool TESObjectREFR::UpdateChildActivates()
 
     if (!changed)
     {
-        unk70(0x4000000);
+        RemoveChange(0x4000000);
         upper = 0.0f;
     }
     spExtraList->ExtraDataList_SetActivateChildrenTimer(upper);
@@ -7876,30 +7876,30 @@ namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_bd2b512d {
 
 struct NiCollisionObject {
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v03();
     virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v0a();
-    virtual void v0b();
-    virtual void v0c();
-    virtual void v0d();
-    virtual void v0e();
-    virtual void v0f();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
     virtual void* GetBody();
 };
 

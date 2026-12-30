@@ -5349,11 +5349,11 @@ extern "C" __declspec(thread) char Script_m_bSystemOutput;
 
 struct TESObjectREFR {
     char pad00[0x10];   // +0x00
-    uint32_t f10;       // +0x10
+    uint32_t iFormFlags;       // +0x10
     char pad14[0xcc];   // +0x14 .. +0xdf
-    void* f_e0;         // +0xe0
+    void* data_pObjectReference;         // +0xe0
     char pade8[0x18];   // +0xe8 .. +0xff
-    void* f100;         // +0x100
+    void* spExtraList_pPtr;         // +0x100
 };
 
 class ObjW50 {
@@ -5429,11 +5429,11 @@ bool ConditionCheckParams::Script_GetIsIDConditionFunction(ObjW50* arData, int a
     }
     if (pActionRef != 0 && sel != 0) {
         void* x;
-        bool bit = (((pActionRef->f10 >> 14) & 1) != 0);
+        bool bit = (((pActionRef->iFormFlags >> 14) & 1) != 0);
         if (bit || pActionRef != pOPTidref) {
-            x = ExtraDataList_GetLevCreaOriginalBase(pActionRef->f100);
+            x = ExtraDataList_GetLevCreaOriginalBase(pActionRef->spExtraList_pPtr);
             if (x == 0) {
-                x = pActionRef->f_e0;
+                x = pActionRef->data_pObjectReference;
             }
             TESObjectREFR* n = pActionRef;
             pOPTidobj = x;

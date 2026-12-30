@@ -83,21 +83,21 @@ struct BSNavmeshObstacleData
 struct BSDynamicTriShape
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
 struct BSNavmeshObstacleCoverData
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
 struct bhkNPCollisionObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -118,7 +118,7 @@ void* BSNavmeshObstacleData_dtor(BSNavmeshObstacleData* apArg1)
         long count0 = _InterlockedDecrement((long*)&apArg1->sp3DNode->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     if (apArg1->Navmeshes_pBuffer != 0)
@@ -133,7 +133,7 @@ void* BSNavmeshObstacleData_dtor(BSNavmeshObstacleData* apArg1)
         BSNavmeshObstacleCoverData* value6 = apArg1->spCoverData;
         if (_InterlockedDecrement((long*)&apArg1->spCoverData->m_uiRefCount) == 0)
         {
-            value6->vf1();
+            value6->DeleteThis();
         }
     }
     if (apArg1->pColObj != 0)
@@ -141,7 +141,7 @@ void* BSNavmeshObstacleData_dtor(BSNavmeshObstacleData* apArg1)
         bhkNPCollisionObject* value8 = apArg1->pColObj;
         if (_InterlockedDecrement((long*)&apArg1->pColObj->m_uiRefCount) == 0)
         {
-            value8->vf1();
+            value8->DeleteThis();
         }
     }
     apArg1->m0 = NiRefObject_vftable;

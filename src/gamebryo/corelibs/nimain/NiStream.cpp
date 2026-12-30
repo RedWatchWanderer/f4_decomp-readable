@@ -653,10 +653,10 @@ class NiBinaryStream
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual unsigned __int64 V5(void*, unsigned int);
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
+	virtual unsigned __int64 DoRead(void*, unsigned int);
 	unsigned __int64 m_uiAbsoluteCurrentPos;
 };
 
@@ -683,7 +683,7 @@ void NiStream_ReadLinkID(NiStream* apThis)
 {
 	Local8 kLocal8;
 	NiBinaryStream* p3982 = apThis->m_pkIstr;
-	unsigned __int64 r0 = p3982->V5(&kLocal8, 4);
+	unsigned __int64 r0 = p3982->DoRead(&kLocal8, 4);
 	p3982->m_uiAbsoluteCurrentPos = p3982->m_uiAbsoluteCurrentPos + r0;
 	Type* v1 = (Type*)pLinkIDAS;
 	unsigned int capacity2 = v1->k0.capacity;
@@ -1735,8 +1735,8 @@ struct Record {
 struct NiBinaryStream {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual uint64_t unk18();
+    virtual void Seek();
+    virtual uint64_t GetPosition();
 };
 
 struct ObjectSizes {
@@ -1755,21 +1755,21 @@ struct NiStream {
     virtual void unk20();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual uint64_t unka0();
-    virtual void unka8(uint64_t value);
+    virtual void RegisterFixedString();
+    virtual void RegisterSaveObject();
+    virtual void ChangeObject();
+    virtual void GetLinkIDFromObject();
+    virtual void SaveLinkID();
+    virtual void LoadHeader();
+    virtual void SaveHeader();
+    virtual void LoadStream();
+    virtual void SaveStream();
+    virtual void RegisterObjects();
+    virtual void LoadTopLevelObjects();
+    virtual void SaveTopLevelObjects();
+    virtual void LoadObject();
+    virtual uint64_t PreSaveObjectSizeTable();
+    virtual void SaveObjectSizeTable(uint64_t value);
 
     uint8_t unk08Data[0x318];
     Record** m_kObjects_m_pBase;
@@ -1794,15 +1794,15 @@ void NiTMapBase_RemoveAll_NiObject_uint(void* chains);
 // src: PC_PDB_2019 0x141bbb0e0
 bool NiStream_SaveStream(NiStream* stream)
 {
-    stream->unk80();
+    stream->RegisterObjects();
 
     ObjectSizes* sizes = &stream->m_kObjectSizes;
     NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(sizes, stream->m_kObjects_m_uiSize);
 
-    stream->unk68();
+    stream->SaveHeader();
     NiStream_SaveRTTI(stream);
 
-    uint64_t link = stream->unka0();
+    uint64_t link = stream->PreSaveObjectSizeTable();
     NiStream_SaveFixedStringTable(stream);
     NiStream_UpdateObjectGroups(stream);
     NiStream_SaveObjectGroups(stream);
@@ -1811,9 +1811,9 @@ bool NiStream_SaveStream(NiStream* stream)
     while (i < stream->m_kObjects_m_uiSize)
     {
         Record* object = stream->m_kObjects_m_pBase[i];
-        uint64_t before = stream->m_pkOstr->unk18();
+        uint64_t before = stream->m_pkOstr->GetPosition();
         object->unkf0(stream);
-        uint64_t after = stream->m_pkOstr->unk18();
+        uint64_t after = stream->m_pkOstr->GetPosition();
         uint32_t delta = (uint32_t)(after - before);
 
         if (i >= sizes->count)
@@ -1840,8 +1840,8 @@ bool NiStream_SaveStream(NiStream* stream)
         ++i;
     }
 
-    stream->unk90();
-    stream->unka8(link);
+    stream->SaveTopLevelObjects();
+    stream->SaveObjectSizeTable(link);
 
     uint32_t j = 0;
     while (j < stream->m_kObjects_m_uiSize)

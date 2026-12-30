@@ -182,11 +182,11 @@ public:
 	virtual void V4();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11(unsigned __int64);
+	virtual void RegisterFixedString();
+	virtual void RegisterSaveObject();
+	virtual void ChangeObject();
+	virtual void GetLinkIDFromObject();
+	virtual void SaveLinkID(unsigned __int64);
 };
 
 void NiPSysModifier_SaveBinary();
@@ -197,7 +197,7 @@ void BSPSysRecycleBoundModifier_SaveBinary(BSPSysRecycleBoundModifier* apThis, N
 	NiPSysModifier_SaveBinary();
 	NiPoint3_SaveBinary(&apThis->BoundOffset, apArg1);
 	NiPoint3_SaveBinary(&apThis->BoundExtents, apArg1);
-	apArg1->V11(apThis->spBound);
+	apArg1->SaveLinkID(apThis->spBound);
 }
 }   // namespace ns_BSPSysRecycleBoundModifier_SaveBinary
 

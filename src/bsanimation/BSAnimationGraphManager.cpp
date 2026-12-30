@@ -270,12 +270,12 @@ struct IPostAnimationChannelUpdateFunctor {
 
 struct BSAnimationUpdateData {
     uint8_t unk00[0x10];
-    IPostAnimationChannelUpdateFunctor* unk10;
+    IPostAnimationChannelUpdateFunctor* pUpdateFunctor;
 };
 
 struct BSAnimationGraphManager {
     uint8_t unk00[0x10];
-    uint8_t unk10[0x30];
+    uint8_t pUpdateFunctor[0x30];
     uint32_t capacity;
     uint32_t unk44;
     void* items[1];
@@ -292,7 +292,7 @@ struct BSAnimationGraphManager {
 };
 
 extern "C" void __fastcall BSAnimationGraphManager_UpdateChannels(BSAnimationGraphManager* self);
-extern "C" void __fastcall BShkbAnimationGraph_ReceiveChannelsImpl(void* item, void* unk10);
+extern "C" void __fastcall BShkbAnimationGraph_ReceiveChannelsImpl(void* item, void* pUpdateFunctor);
 extern "C" void __fastcall BShkbAnimationGraph_UpdateImpl(void* item, BSAnimationUpdateData* arg);
 extern "C" void __fastcall BSAnimationGraphManager_Generate(BSAnimationGraphManager* self);
 
@@ -300,10 +300,10 @@ void __fastcall LocalTarget(BSAnimationGraphManager* self, BSAnimationUpdateData
     {
         LockGuard guard(&self->lock);
         BSAnimationGraphManager_UpdateChannels(self);
-        BShkbAnimationGraph_ReceiveChannelsImpl(self->at(self->idx), self->unk10);
+        BShkbAnimationGraph_ReceiveChannelsImpl(self->at(self->idx), self->pUpdateFunctor);
     }
-    if (arg->unk10) {
-        arg->unk10->v8();
+    if (arg->pUpdateFunctor) {
+        arg->pUpdateFunctor->v8();
     }
     {
         LockGuard guard(&self->lock);

@@ -490,7 +490,7 @@ extern "C" long _InterlockedDecrement(long* addend);
 struct CombatPath
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -514,7 +514,7 @@ void CombatBehaviorStrafe::LoadGame(void* source)
     if (oldObject != NULL)
     {
         if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
-            oldObject->unknown008();
+            oldObject->DeleteThis();
     }
 }
 }   // namespace ns_CombatBehaviorStrafe_LoadGame
@@ -865,10 +865,10 @@ class CombatPath
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
+	virtual void DeleteThis();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void Notify();  // slot 5
 
 	uint64_t unk08;   // 08
@@ -1088,7 +1088,7 @@ extern "C" long _InterlockedDecrement(long* addend);
 struct CombatPath
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -1112,7 +1112,7 @@ void CombatBehaviorAdjustRange::LoadGame(void* source)
     if (oldObject != NULL)
     {
         if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
-            oldObject->unknown008();
+            oldObject->DeleteThis();
     }
 }
 }   // namespace ns_CombatBehaviorAdjustRange_LoadGame
@@ -8458,10 +8458,10 @@ void CombatBehaviorThread_Ascend(CombatBehaviorThread* thread);
 class CombatPath {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Update();
 
     uint64_t unk08;

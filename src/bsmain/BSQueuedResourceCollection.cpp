@@ -120,22 +120,22 @@ extern "C" void* pIOManager_2;
 
 struct BSQueuedResourceCollectionBase {
     virtual void vfunc00();
-    virtual void vfunc08();
-    virtual void vfunc10();
-    virtual void vfunc18();
-    virtual void vfunc20();
-    virtual void vfunc28();
-    virtual void vfunc30();
-    virtual void vfunc38();
-    virtual void vfunc40();
-    virtual void vfunc48();
-    virtual void vfunc50();
-    virtual void vfunc58();
-    virtual void vfunc60();
-    virtual void vfunc68();
-    virtual void vfunc70();
-    virtual void vfunc78();
-    virtual void vfunc80();
+    virtual void GetDescription();
+    virtual void Run();
+    virtual void Finish();
+    virtual void Cancel();
+    virtual void Process();
+    virtual void PostProcess();
+    virtual void Requeue();
+    virtual void GenerateKey();
+    virtual void TryCompleteTask();
+    virtual void DoOnQueueMe();
+    virtual void DoOnChildrenFinished();
+    virtual void DoOnTaskFinished();
+    virtual void DoOnCanceled();
+    virtual void DoOnCollectionFinished();
+    virtual void DoRequestHandles();
+    virtual void DoRegisterPostFlush();
     uint64_t iKey;
     uint64_t pLeft;
     uint64_t pRight;
@@ -156,11 +156,11 @@ struct BSQueuedResourceCollectionBase {
 
 extern "C" void BSQueuedResourceCollectionBase_DoOnQueueMe(BSQueuedResourceCollectionBase* self)
 {
-    self->vfunc78();
+    self->DoRequestHandles();
     if (self->uiBusyCount != 0) {
         _InterlockedIncrement(&self->unk30);
         IOManager_AddTask(pIOManager_2, self);
-        self->vfunc80();
+        self->DoRegisterPostFlush();
     } else {
         self->eState = 5;
     }

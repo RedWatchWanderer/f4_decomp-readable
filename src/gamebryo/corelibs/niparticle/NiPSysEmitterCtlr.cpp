@@ -66,35 +66,35 @@ class NiInterpolator
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29(unsigned __int64);
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables(unsigned __int64);
 };
 
 unsigned char NiPSysModifierCtlr_RegisterStreamables();
@@ -109,7 +109,7 @@ unsigned char NiPSysEmitterCtlr_RegisterStreamables(NiPSysEmitterCtlr* apThis, u
 	NiInterpolator* p602 = apThis->m_spEmitterActiveInterpolator;
 	if (p602)
 	{
-	p602->V29(auiArg1);
+	p602->RegisterStreamables(auiArg1);
 	}
 	return 1;
 }
@@ -335,59 +335,59 @@ class NiInterpolator
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14();
-	virtual void V15();
-	virtual void V16();
-	virtual void V17();
-	virtual void V18();
-	virtual void V19();
-	virtual void V20();
-	virtual void V21();
-	virtual void V22();
-	virtual void V23();
-	virtual void V24();
-	virtual void V25();
-	virtual void V26();
-	virtual void V27();
-	virtual void V28();
-	virtual void V29();
-	virtual void V30();
-	virtual void V31();
-	virtual void V32();
-	virtual void V33();
-	virtual void V34();
-	virtual void V35();
-	virtual void V36();
-	virtual void V37();
-	virtual void V38();
-	virtual void V39();
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
+	virtual void IsbhkNPCollisionObject();
+	virtual void CreateClone();
+	virtual void LoadBinary();
+	virtual void LinkObject();
+	virtual void RegisterStreamables();
+	virtual void SaveBinary();
+	virtual void IsEqual();
+	virtual void ProcessClone();
+	virtual void PostLinkObject();
+	virtual void StreamCanSkip();
+	virtual void GetStreamableRTTI();
+	virtual void GetBlockAllocationSize();
+	virtual void GetGroup();
+	virtual void SetGroup();
+	virtual void IsNiControllerManager();
 	virtual void V40();
 	virtual void V41();
 	virtual void V42();
 	virtual void V43();
 	virtual void V44();
 	virtual void V45();
-	virtual void V46();
-	virtual void V47();
-	virtual void V48();
-	virtual void V49();
-	virtual void V50();
-	virtual void V51();
-	virtual void V52();
-	virtual void V53(float, float);
+	virtual void IsBoolValueSupported();
+	virtual void IsFloatValueSupported();
+	virtual void IsQuaternionValueSupported();
+	virtual void IsPoint3ValueSupported();
+	virtual void IsColorAValueSupported();
+	virtual void IsTransformValueSupported();
+	virtual void Collapse();
+	virtual void GuaranteeTimeRange(float, float);
 };
 
 void NiSingleInterpController_GuaranteeTimeRange();
@@ -398,7 +398,7 @@ void NiPSysEmitterCtlr_GuaranteeTimeRange(NiPSysEmitterCtlr* apThis, float afArg
 	NiInterpolator* p602 = apThis->m_spEmitterActiveInterpolator;
 	if (p602)
 	{
-	p602->V53(afArg1, afArg2);
+	p602->GuaranteeTimeRange(afArg1, afArg2);
 	}
 }
 }   // namespace ns_NiPSysEmitterCtlr_GuaranteeTimeRange
@@ -722,8 +722,8 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr_ctor(NiPSysEmitterCtlr* apThis)
 namespace ns_NiPSysEmitterCtlr_InterpolatorIsCorrectType {
 struct NiInterpolator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void* unk10();
+    virtual void DeleteThis();
+    virtual void* GetRTTI();
     NiInterpolator* unk08_next;
 };
 
@@ -734,7 +734,7 @@ extern NiInterpolator NiBlendBoolInterpolator_ms_RTTI;
 
 static bool HasRTTI(NiInterpolator* object, NiInterpolator* target)
 {
-    NiInterpolator* rtti = (NiInterpolator*)object->unk10();
+    NiInterpolator* rtti = (NiInterpolator*)object->GetRTTI();
     while (rtti != 0) {
         if (rtti == target)
             return true;
@@ -1064,7 +1064,7 @@ namespace ns_NiPSysEmitterCtlr_scalar_deleting_dtor {
 class NiInterpolator {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void DeleteThis();
     volatile long refCount;   // +0x08
 };
 
@@ -1089,7 +1089,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::NiPSysEmitterCtlr_scalar_deleting_dtor(uns
     NiInterpolator* entry = m_spEmitterActiveInterpolator;
     if (entry != nullptr) {
         if (_InterlockedDecrement(&entry->refCount) == 0) {
-            entry->v01();
+            entry->DeleteThis();
         }
     }
     NiPSysModifierCtlr_dtor(this);
@@ -1230,63 +1230,63 @@ extern "C" unsigned char NiBlendInterpolator_INVALID_INDEX;
 struct NiInterpolator
 {
     virtual void Slot00();
-    virtual void Slot01();
+    virtual void DeleteThis();
     virtual TypeNode* GetType();  // slot 2
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0a();
-    virtual void Slot0b();
-    virtual void Slot0c();
-    virtual void Slot0d();
-    virtual void Slot0e();
-    virtual void Slot0f();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1a();
-    virtual void Slot1b();
-    virtual void Slot1c();
-    virtual void Slot1d();
-    virtual void Slot1e();
-    virtual void Slot1f();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual void Slot28();
     virtual void Slot29();
     virtual void Slot2a();
     virtual void Slot2b();
     virtual void Slot2c();
     virtual void Slot2d();
-    virtual void Slot2e();
-    virtual void Slot2f();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
+    virtual void IsBoolValueSupported();
+    virtual void IsFloatValueSupported();
+    virtual void IsQuaternionValueSupported();
+    virtual void IsPoint3ValueSupported();
+    virtual void IsColorAValueSupported();
+    virtual void IsTransformValueSupported();
+    virtual void Collapse();
+    virtual void GuaranteeTimeRange();
+    virtual void GetSequenceInterpolator();
+    virtual void ResolveDependencies();
+    virtual void SetUpDependencies();
+    virtual void AlwaysUpdate();
     virtual void* Lookup();  // slot 58
 };
 
@@ -1606,7 +1606,7 @@ namespace ns_NiPointer_NiPSysEmitterCtlrData_Release {
 class NiPSysEmitterCtlrData {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -1620,7 +1620,7 @@ struct Object {
 void Object::NiPointer_NiPSysEmitterCtlrData_Release(NiPSysEmitterCtlrData* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+        a_object->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiPSysEmitterCtlrData_Release
@@ -1654,7 +1654,7 @@ struct Object2
 struct NiBoolData
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -1707,7 +1707,7 @@ void NiBoolInterpolator::ReplaceKeys(void* apArg2, int apArg3, int apArg4)
                 {
                     if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
                     {
-                        value7->vf1();
+                        value7->DeleteThis();
                     }
                 }
             }
@@ -1752,7 +1752,7 @@ struct Object2
 struct NiFloatData
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -1806,7 +1806,7 @@ void NiFloatInterpolator::ReplaceKeys(void* apArg2, int apArg3, int apArg4)
                     long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value7->vf1();
+                        value7->DeleteThis();
                     }
                 }
             }

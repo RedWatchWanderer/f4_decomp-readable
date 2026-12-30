@@ -1764,15 +1764,15 @@ struct Object3;
 struct DeferredHideLimb
 {
     uint8_t pad0[0x8];
-    Object3* m8; // +0x8
-    NiNode* m10; // +0x10
+    Object3* spDismemberedLimbRoot_m_pObject; // +0x8
+    NiNode* spReplacementLimb_m_pObject; // +0x10
 };
 
 struct NiNode
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct Object3
@@ -1790,19 +1790,19 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* DeferredHideLimb_scalar_deleting_dtor(DeferredHideLimb* apArg1, int apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->spReplacementLimb_m_pObject != 0)
     {
-        NiNode* value = apArg1->m10;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m10->m8);
+        NiNode* value = apArg1->spReplacementLimb_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spReplacementLimb_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m8 != 0)
+    if (apArg1->spDismemberedLimbRoot_m_pObject != 0)
     {
-        Object3* value2 = apArg1->m8;
-        if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
+        Object3* value2 = apArg1->spDismemberedLimbRoot_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spDismemberedLimbRoot_m_pObject->m8) == 0)
         {
             value2->vf1();
         }
@@ -1927,14 +1927,14 @@ struct QueuedFile;
 struct QueuedItem
 {
     uint8_t pad0[0x30];
-    QueuedFile* m30; // +0x30
+    QueuedFile* spQueuedFiles_m_pObject; // +0x30
 };
 
 struct QueuedFile
 {
     virtual void vf0(int);
     uint8_t pad8[0x28];
-    int m30; // +0x30
+    int iRefCount; // +0x30
 };
 
 
@@ -1945,10 +1945,10 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* QueuedItem_scalar_deleting_dtor(QueuedItem* apArg1, int apArg2)
 {
-    if (apArg1->m30 != 0)
+    if (apArg1->spQueuedFiles_m_pObject != 0)
     {
-        QueuedFile* value = apArg1->m30;
-        if (_InterlockedDecrement((long*)&apArg1->m30->m30) == 0)
+        QueuedFile* value = apArg1->spQueuedFiles_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spQueuedFiles_m_pObject->iRefCount) == 0)
         {
             value->vf0(1);
         }

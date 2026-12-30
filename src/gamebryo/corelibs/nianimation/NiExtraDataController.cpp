@@ -745,14 +745,14 @@ struct NiExtraDataController
 struct NiExtraData
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
 struct NiInterpolator
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -774,7 +774,7 @@ void* NiExtraDataController_scalar_deleting_dtor(NiExtraDataController* apArg1, 
         long count0 = _InterlockedDecrement((long*)&apArg1->m_spExtraData->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     BSFixedString_dtor(&apArg1->m50);
@@ -783,7 +783,7 @@ void* NiExtraDataController_scalar_deleting_dtor(NiExtraDataController* apArg1, 
         NiInterpolator* value4 = apArg1->m_spInterpolator;
         if (_InterlockedDecrement((long*)&apArg1->m_spInterpolator->m_uiRefCount) == 0)
         {
-            value4->vf1();
+            value4->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);
@@ -807,7 +807,7 @@ void* NiObjectNET_GetExtraData(void* owner, void* key);
 
 struct NiExtraData {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -833,7 +833,7 @@ void NiExtraDataController::GetExtraDataPointerFromName()
         m_spExtraData = found;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->unk08();
+            previous->DeleteThis();
     }
 }
 }   // namespace ns_NiExtraDataController_GetExtraDataPointerFromName

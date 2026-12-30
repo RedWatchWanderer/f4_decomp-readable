@@ -100,18 +100,18 @@ struct hkbBehaviorGraph
 struct hkbCharacter
 {
     uint8_t pad0[0x80];
-    void* m80;
+    void* m_behaviorGraph_m_pntr;
     uint8_t pad88[0x30];
-    void* mb8;
+    void* m_eventQueue;
 };
 
 struct hkbSymbolIdMap
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual int vf4(int, void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual int getExternal(int, void*);
 };
 
 struct StackObj20
@@ -141,12 +141,12 @@ void hkbSenseHandleModifier_update(hkbSenseHandleModifier* apArg1, hkbContext* a
             void* value2 = apArg2->m_rootBehavior;
             if (value2 == 0)
             {
-                value2 = apArg2->m_character->m80;
+                value2 = apArg2->m_character->m_behaviorGraph_m_pntr;
             }
             void* value4 = apArg2->m_eventQueue;
             if (value4 == 0)
             {
-                value4 = apArg2->m_character->mb8;
+                value4 = apArg2->m_character->m_eventQueue;
             }
             hkbSenseHandleModifier* result = hkbBehaviorGraph_getNodeTemplate((hkbSenseHandleModifier*)value2, apArg1);
             int eventId = (*(int*)((uint8_t*)ranges + byteOffset));
@@ -156,7 +156,7 @@ void hkbSenseHandleModifier_update(hkbSenseHandleModifier* apArg1, hkbContext* a
             tmp.m10 = result;
             if (value5 != 0)
             {
-                tmp.m0 = value5->vf4(eventId, eventData);
+                tmp.m0 = value5->getExternal(eventId, eventData);
             }
             hkQueue_hkbEvent_enqueue(value4, &tmp);
         }
@@ -246,14 +246,14 @@ struct hkbGeneratorOutput {
 struct hkbRagdollInterface {
   virtual void v00();
   virtual void v08();
-  virtual void v10();
-  virtual void v18();
-  virtual void v20();
-  virtual void v28();
-  virtual void v30();
+  virtual void getClassType();
+  virtual void deleteThisReferencedObject();
+  virtual void isInWorld();
+  virtual void clone();
+  virtual void scaleBy();
   virtual void *getRigidBodyOfBone(int boneIndex);
-  virtual void v40();
-  virtual void v48();
+  virtual void getConstraintOfBone();
+  virtual void updateConstraints();
   virtual hkaSkeleton *getSkeleton();
 };
 
@@ -1168,21 +1168,21 @@ struct Arg6;
 struct hkbPhysicsInterface {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70(void* arg, hkQsTransformf* out);
-    virtual void unk78();
-    virtual Result* unk80(void* arg);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void createRagdollInterface();
+    virtual void createCharacterController();
+    virtual void createRagdollController();
+    virtual void isRigidBodyInWorld();
+    virtual void isCollisionEnabled();
+    virtual void getGravity();
+    virtual void step();
+    virtual void endFrame();
+    virtual void getRigidBodyCenterOfMassImpl();
+    virtual void setRigidBodyTransformImpl();
+    virtual void getRigidBodyTransformImpl(void* arg, hkQsTransformf* out);
+    virtual void getRigidBodyFutureTransformImpl();
+    virtual Result* getRigidBodyLocalFrameImpl(void* arg);
 };
 
 struct Result {
@@ -1204,8 +1204,8 @@ void hkbSenseHandleModifier_senseInRigidBody(void* self, hkbPhysicsInterface* ph
     hkVector4f local20;
     hkQsTransformf local30;
     if (rb != 0) {
-        physicsInterface->unk70(rb, &local30);
-        Result* result = physicsInterface->unk80(rb);
+        physicsInterface->getRigidBodyTransformImpl(rb, &local30);
+        Result* result = physicsInterface->getRigidBodyLocalFrameImpl(rb);
         hkVector4f_setTransformedInversePos_hkQsTransformf(&local20, &local30, sensorPosWS);
         if (result != 0) {
             hkbClosestLocalFrameCollector_setRigidBody(collector, rb);

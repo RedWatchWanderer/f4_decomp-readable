@@ -89,8 +89,8 @@ class hclInstantiationUtil {
 public:
     virtual ~hclInstantiationUtil();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     virtual RefObject* FindBufferA(BufferDef* def);              // +0x20
     virtual RefObject* FindBufferB(BufferDef* def);              // +0x28
     virtual void SetBufferA(int i, RefObject* buffer);           // +0x30

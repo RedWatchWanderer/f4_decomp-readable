@@ -145,15 +145,15 @@ struct MovementMaxSpeeds {
 class IMovementState {
 public:
     virtual ~IMovementState();
-    virtual void V01(); virtual void V02();
+    virtual void DoGetNumericID(); virtual void DoGetPathingLocation();
     virtual void GetPosition(NiPoint3A& arPosition) const;                 // 0x18
     virtual void GetAngle(NiPoint3A& arAngle) const;                        // 0x20
-    virtual void V05(); virtual void V06(); virtual void V07();
+    virtual void DoGetMovementSpeed(); virtual void DoGetAnimationSpeed(); virtual void DoGetCurrentSpeed();
     virtual void GetRotationSpeed(NiPoint3& arSpeed) const;                // 0x40
-    virtual void V09();
+    virtual void DoGetMovementRotation();
     virtual bool GetMaxSpeeds(MovementMaxSpeeds& arSpeeds) const;          // 0x50
-    virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16();
+    virtual void DoGetMovementRadius(); virtual void DoGetMovementWidth(); virtual void DoGetMovementLength(); virtual void DoGetMovementHeight(); virtual void DoGetMovementPitch();
+    virtual void DoGetLookingHeight();
     virtual float GetWidth() const;                                        // 0x88
 };
 

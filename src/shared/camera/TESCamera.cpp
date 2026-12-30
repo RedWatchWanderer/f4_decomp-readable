@@ -291,7 +291,7 @@ struct TESCameraState
 struct NiNode
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -319,7 +319,7 @@ void* TESCamera_scalar_deleting_dtor(TESCamera* apArg1, int apArg2)
         NiNode* value3 = apArg1->spCameraRoot;
         if (_InterlockedDecrement((long*)&apArg1->spCameraRoot->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

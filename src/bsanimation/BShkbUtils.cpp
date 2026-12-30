@@ -5141,7 +5141,7 @@ struct hkbEventProperty
 {
     int m_id; // +0x0
     uint8_t pad4[0x4];
-    void* m8; // +0x8
+    void* m_payload; // +0x8
 };
 
 static inline void HkAddReference(void* p)
@@ -5181,16 +5181,16 @@ static inline void HkRemoveReference(void* p)
 void* hkbEventProperty_ctor_int(hkbEventProperty* apArg1, int apArg2, void* apArg3)
 {
     apArg1->m_id = apArg2;
-    apArg1->m8 = 0;
+    apArg1->m_payload = 0;
     if (apArg3 != 0)
     {
         HkAddReference(apArg3);
     }
-    if (apArg1->m8 != 0)
+    if (apArg1->m_payload != 0)
     {
-        HkRemoveReference(apArg1->m8);
+        HkRemoveReference(apArg1->m_payload);
     }
-    apArg1->m8 = apArg3;
+    apArg1->m_payload = apArg3;
     return apArg1;
 }
 }   // namespace ns_hkbEventProperty_ctor_int
@@ -9234,9 +9234,9 @@ struct ProspectiveTransitionInfo { void* agent; void* collidable; };
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array
@@ -9580,7 +9580,7 @@ class hkbStringEventPayload
 public:
     virtual ~hkbStringEventPayload();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -9623,7 +9623,7 @@ class hkbCharacterSetup {
 public:
     virtual void Unknown00();   // +0x00
     virtual void Unknown08();   // +0x08
-    virtual void Unknown10();   // +0x10
+    virtual void getClassType();   // +0x10
     virtual void Destroy();     // +0x18 releases an object whose last reference goes
 
     union RefCountWord {

@@ -731,7 +731,7 @@ struct Backoff {
 
 struct ProcessObjectsLocal {
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void Run();
     uint8_t pad[0x28];
     void* pRoot;
 };
@@ -761,7 +761,7 @@ bool ProcessObjectsCheck::Main_UpgradeTexturesAndCheck(ProcessObjectsCheck& arPr
             _mm_mfence();
         }
         arProcess.bDone = true;
-        arProcess.pTarget->Slot1();
+        arProcess.pTarget->Run();
         long count = kLock.lockCount;
         long remaining = count - 1;
         if (remaining == 0) {

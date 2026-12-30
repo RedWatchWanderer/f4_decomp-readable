@@ -291,8 +291,8 @@ namespace ns_MovementPostUpdateArbiter_Init {
 // Polymorphic helper held by the arbiter; the two calls below are virtual slots 3 and 4.
 struct IMovementState {
     virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
+    virtual void DoGetNumericID() = 0;
+    virtual void DoGetPathingLocation() = 0;
     virtual void collect(void* out) = 0;
     virtual void finish(void* out) = 0;
 };
@@ -350,10 +350,10 @@ struct MovementUpdateDataSmallDelta
 struct IMovementState
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(void*);
-    virtual void vf4(void*);
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation(void*);
+    virtual void DoGetEulerAngles(void*);
 };
 
 void MovementPostUpdateArbiter_UpdateSmallDelta(MovementPostUpdateArbiter* apArg1, MovementUpdateDataSmallDelta* apArg2)
@@ -363,8 +363,8 @@ void MovementPostUpdateArbiter_UpdateSmallDelta(MovementPostUpdateArbiter* apArg
     _mm_store_ps((float*)&apArg1->m40, _mm_load_ps((const float*)&apArg2->m100));
     apArg1->State_LastOutputData_fMovementSpeed = apArg2->HandlerOutputData_fMovementSpeed;
     apArg1->State_LastOutputData_fTimeDelta = apArg2->HandlerOutputData_fTimeDelta;
-    apArg1->pMovementState->vf3(&apArg1->m70);
-    apArg1->pMovementState->vf4(&apArg1->m7c);
+    apArg1->pMovementState->DoGetLocation(&apArg1->m70);
+    apArg1->pMovementState->DoGetEulerAngles(&apArg1->m7c);
     apArg1->State_fLastFrameDelta = apArg2->HandlerOutputData_fTimeDelta;
 }
 }   // namespace ns_MovementPostUpdateArbiter_UpdateSmallDelta

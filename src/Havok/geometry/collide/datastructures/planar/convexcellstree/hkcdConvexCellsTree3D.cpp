@@ -435,15 +435,15 @@ void hkcdConvexCellsTree3D::collectSolidCells(hkArray<CellId, hkContainerHeapAll
 namespace ns_hkMemoryAllocator_bufAlloc_hkcdConvexCellsCollection {
 struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* value);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* value);
 };
 
 void* hkMemoryAllocator_bufAlloc_hkcdConvexCellsCollection(hkMemoryAllocator* object, int& value)
 {
     int scaled = value * 4;
-    void* result = object->unknown018(&scaled);
+    void* result = object->bufAlloc(&scaled);
     value = scaled / 4;
     return result;
 }
@@ -778,7 +778,7 @@ struct Object5;
 struct hkcdPlanarGeometry
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_debugger_m_pntr; // +0x10
 };
 
 struct Object2
@@ -856,7 +856,7 @@ static inline void HkRemoveReference(void* p)
 
 void* hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D_3(Object2* apArg1, hkcdPlanarGeometry* apArg2)
 {
-    void* value = apArg2->m10;
+    void* value = apArg2->m_debugger_m_pntr;
     apArg1->m8 = 0xffff0001;
     apArg1->m0 = hkcdPlanarEntity_vftable;
     if (value != 0)

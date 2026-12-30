@@ -966,7 +966,7 @@ namespace ns_BGSPackageDataLocation_GetAsPackageLocation {
 // Hands out a value.  src: reasoned name
 struct PackageLocation {
     virtual void Unknown00();
-    virtual void Unknown01();
+    virtual void AllocateLocation();
     virtual void* Get() = 0;  // vtable +0x10
 };
 
@@ -1000,7 +1000,7 @@ class PackageLocation
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void AllocateLocation();
     virtual Inner* GetInner();
 };
 
@@ -1506,7 +1506,7 @@ namespace ns_BGSPackageDataLocationWrapper_AllocateLocation {
 class IAIWorldLocation {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void Clone();  // 08
 };
 
 struct BGSPackageDataLocationWrapper {
@@ -1519,7 +1519,7 @@ struct BGSPackageDataLocationWrapper {
 
 void BGSPackageDataLocationWrapper::BGSPackageDataLocationWrapper_AllocateLocation()
 {
-    inner->Unk01();
+    inner->Clone();
 }
 }   // namespace ns_BGSPackageDataLocationWrapper_AllocateLocation
 

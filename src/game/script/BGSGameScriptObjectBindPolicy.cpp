@@ -1119,9 +1119,9 @@ namespace ns_GameScript_ObjectBindPolicy_ReadAliases {
 class BSStorage {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual int32_t Read(uint32_t size, void* buffer);
 
     // Reads a 16-bit count; a failed read counts as nothing.

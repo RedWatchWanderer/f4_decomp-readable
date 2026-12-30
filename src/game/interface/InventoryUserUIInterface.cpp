@@ -5888,12 +5888,12 @@ uint32_t TESContainer_ForEachContainerObject_lambda_8a561355(TESContainer* list,
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_e5574e48 {
 struct TBO_InstanceData {
     virtual void* slot_00();
-    virtual void* slot_01();
-    virtual void* slot_02();
-    virtual void* slot_03();
-    virtual void* slot_04();
-    virtual void* slot_05();
-    virtual void* slot_06();
+    virtual void* GetKeywordData();
+    virtual void* DeleteKeywordData();
+    virtual void* CreateKeywordData();
+    virtual void* GetBlockBashData();
+    virtual void* DeleteBlockBashData();
+    virtual void* CreateBlockBashData();
     virtual void* GetTarget();
 };
 

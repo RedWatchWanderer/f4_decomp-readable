@@ -1575,9 +1575,9 @@ class ReferenceEffectController
 {
 public:
     virtual ~ReferenceEffectController();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void HandleEvent();
+    virtual void GetElapsedTime();
+    virtual void GetScale();
     virtual void Notify(void* data, TargetItem* item);
 };
 

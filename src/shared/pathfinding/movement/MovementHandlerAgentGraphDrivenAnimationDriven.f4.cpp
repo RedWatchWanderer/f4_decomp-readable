@@ -86,13 +86,13 @@ public:
 class IMovementState {
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void DoGetNumericID();
+	virtual void DoGetPathingLocation();
+	virtual void DoGetLocation();
+	virtual void DoGetEulerAngles();
 	virtual float GetCurrentSpeed();
-	virtual void V6();
-	virtual void V7();
+	virtual void DoGetAnimationSpeed();
+	virtual void DoGetCurrentSpeed();
 	virtual void ApplyTranslation(float* apTranslation);
 	virtual void WriteOutput(MovementHandlerOutputDataSmallDelta& arOutput);
 };

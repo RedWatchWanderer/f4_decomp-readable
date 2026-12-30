@@ -13566,17 +13566,17 @@ struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    virtual void reset();
+    virtual void addHit();
+    virtual void hasHit();
+    virtual void getNumHits();
+    virtual void getHits();
 };
 
 
 void hknpFlippedShapeCastQueryCollector_getHits(hknpFlippedShapeCastQueryCollector* apArg1)
 {
-    apArg1->m_childCollector->vf6();
+    apArg1->m_childCollector->getHits();
 }
 }   // namespace ns_hknpFlippedShapeCastQueryCollector_getHits
 
@@ -13642,16 +13642,16 @@ struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void reset();
+    virtual void addHit();
+    virtual void hasHit();
+    virtual void getNumHits();
 };
 
 
 void hknpFlippedShapeCastQueryCollector_getNumHits(hknpFlippedShapeCastQueryCollector* apArg1)
 {
-    apArg1->m_childCollector->vf5();
+    apArg1->m_childCollector->getNumHits();
 }
 }   // namespace ns_hknpFlippedShapeCastQueryCollector_getNumHits
 
@@ -13791,15 +13791,15 @@ struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void reset();
+    virtual void addHit();
+    virtual void hasHit();
 };
 
 
 void hknpFlippedShapeCastQueryCollector_hasHit(hknpFlippedShapeCastQueryCollector* apArg1)
 {
-    apArg1->m_childCollector->vf4();
+    apArg1->m_childCollector->hasHit();
 }
 }   // namespace ns_hknpFlippedShapeCastQueryCollector_hasHit
 
@@ -14168,13 +14168,13 @@ struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void reset();
 };
 
 
 void hknpFlippedShapeCastQueryCollector_reset(hknpFlippedShapeCastQueryCollector* apArg1)
 {
-    apArg1->m_childCollector->vf2();
+    apArg1->m_childCollector->reset();
 }
 }   // namespace ns_hknpFlippedShapeCastQueryCollector_reset
 
@@ -14310,7 +14310,7 @@ class hknpPhysicsSystemData
 public:
     virtual ~hknpPhysicsSystemData();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -14352,7 +14352,7 @@ class hknpTriangleShape
 public:
     virtual ~hknpTriangleShape();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union

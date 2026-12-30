@@ -74,16 +74,16 @@ class hkMemoryAllocator
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
+	virtual void blockAlloc();
+	virtual void blockFree();
+	virtual void bufAlloc();
+	virtual void bufFree();
+	virtual void bufRealloc();
+	virtual void blockAllocBatch();
+	virtual void blockFreeBatch();
+	virtual void getMemoryStatistics();
+	virtual void getAllocatedSize();
+	virtual void resetPeakMemoryStatistics();
 };
 
 class Type2_58
@@ -139,7 +139,7 @@ public:
 
 void hkMemoryRouter::resetPeakMemoryStatistics()
 {
-	m_debug->V10();
+	m_debug->resetPeakMemoryStatistics();
 	m_heap->V10();
 	m_solver->V10();
 	m_temp->V10();
@@ -151,7 +151,7 @@ namespace ns_hkMemoryRouter_alignedAlloc {
 struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void* unk08(uint32_t size);
+    virtual void* blockAlloc(uint32_t size);
 };
 
 struct BlockHeader
@@ -164,7 +164,7 @@ struct BlockHeader
 void* hkMemoryRouter_alignedAlloc(hkMemoryAllocator* allocator, uint64_t count, int alignment)
 {
     uint32_t totalSize = (uint32_t)(count + alignment);
-    void* base = allocator->unk08(totalSize + 16);
+    void* base = allocator->blockAlloc(totalSize + 16);
 
     uint8_t* data = (uint8_t*)(((uint64_t)base + 16 + (uint64_t)(alignment - 1)) & ~(uint64_t)((int64_t)alignment - 1));
     BlockHeader* header = ((BlockHeader*)data) - 1;
@@ -183,7 +183,7 @@ class hkMemoryAllocator
 {
 public:
     virtual void v0();
-    virtual void v1();
+    virtual void blockAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -218,7 +218,7 @@ class hkMemoryAllocator
 
 public:
 	virtual void V0();
-	virtual Result0* V1(unsigned int);
+	virtual Result0* blockAlloc(unsigned int);
 };
 
 struct Member10_Result0
@@ -236,7 +236,7 @@ struct Result0
 
 void* hkMemoryRouter_easyAlloc(hkMemoryAllocator* apThis, unsigned int auiArg1)
 {
-	Result0* r0 = apThis->V1((unsigned int)auiArg1 + 0x10);
+	Result0* r0 = apThis->blockAlloc((unsigned int)auiArg1 + 0x10);
 	r0->p0 = apThis;
 	r0->u8 = (unsigned int)auiArg1;
 	return &r0->k10;

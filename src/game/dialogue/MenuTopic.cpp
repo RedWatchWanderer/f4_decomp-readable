@@ -360,7 +360,7 @@ struct MenuTopicManager
     uint32_t unk08;  // 0x08
     uint32_t unk0c;  // 0x0c
     uint32_t unk10;  // 0x10
-    uint32_t unk14;  // 0x14
+    uint32_t hSpeaker_iBits;  // 0x14
 };
 
 // Menu singletons: their first word is the class vtable the comparisons test.
@@ -380,7 +380,7 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
     MenuTopicTarget* temp = nullptr;
     bool isTarget;
 
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&manager->unk14, &temp);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&manager->hSpeaker_iBits, &temp);
     if (temp != nullptr && temp->unk1a == 0x41)
         found = temp;
     isTarget = found != nullptr;

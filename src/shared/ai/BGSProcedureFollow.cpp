@@ -187,12 +187,12 @@ class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
+    virtual void SaveGame();
     virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
 };
 
@@ -281,18 +281,18 @@ struct Result
 struct IProcedureTreeExecState
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual Result* unknown028();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual Result* QType();
 };
 
 extern void* BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 
 bool BGSProcedureFollow_ValidateExecState(void* context, IProcedureTreeExecState* object)
 {
-    Result* result = object->unknown028();
+    Result* result = object->QType();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 }
 }   // namespace ns_BGSProcedureFollow_ValidateExecState
@@ -622,12 +622,12 @@ class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
+    virtual void SaveGame();
     virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
 };
 
@@ -716,18 +716,18 @@ struct Result
 struct IProcedureTreeExecState
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual Result* unknown028();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual Result* QType();
 };
 
 extern void* BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 
 bool BGSProcedureFollowTo_ValidateExecState(void* context, IProcedureTreeExecState* object)
 {
-    Result* result = object->unknown028();
+    Result* result = object->QType();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureFollowExecState;
 }
 }   // namespace ns_BGSProcedureFollowTo_ValidateExecState
@@ -1187,28 +1187,28 @@ namespace ns_BGSProcedureFollowExecState_RecycleChildren {
 class IAIWorldLocation {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
+    virtual void IsValid();
+    virtual void IsAirborne();
+    virtual void GetHeight();
+    virtual void SetRadius();
     virtual void* GetHandlerKey();  // 23
 };
 

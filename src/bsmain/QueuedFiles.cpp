@@ -76,10 +76,10 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
 // src: PC_PDB_2019 0x141ca7d50 (QueuedFile, fields read only)
 struct QueuedFile {
-    virtual void Slot0();  virtual void Slot1();  virtual void Slot2();  virtual void Slot3();
-    virtual void Slot4();  virtual void Slot5();  virtual void Slot6();  virtual void Slot7();
-    virtual void Slot8();  virtual void Slot9();
-    virtual void Slot10();  // src: reasoned
+    virtual void Slot0();  virtual void GetDescription();  virtual void Run();  virtual void Finish();
+    virtual void Cancel();  virtual void Process();  virtual void PostProcess();  virtual void Requeue();
+    virtual void GenerateKey();  virtual void TryCompleteTask();
+    virtual void DoOnQueueMe();  // src: reasoned
     uint8_t pad[0x58 - 8];             // src: reasoned
     volatile long uiState;             // src: PC_PDB_2019 0x141ca7d50
     void QueuedFile_QueueMe();
@@ -108,7 +108,7 @@ void QueuedFile::QueuedFile_QueueMe() {
         }
         current = previous;
     }
-    Slot10();
+    DoOnQueueMe();
     uiState = 3;
     QueuedFile_CheckFinished(this);
 }

@@ -499,11 +499,11 @@ class CombatPath
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
 
     uint32_t m_uiRefCount;
     uint32_t unk0C;
@@ -522,7 +522,7 @@ bool CombatBehavior_CheckTargetChanged(CombatBehaviorFlankDistant* holder);
 
 void CombatBehaviorFlankDistant::Update()
 {
-    spPath->Unk05();
+    spPath->Update();
     if (spPath->eState == 6)
     {
         ScrapStack* stack = CombatBehaviorController_pCurrentThread;
@@ -3168,9 +3168,9 @@ struct NiPoint3 {
 struct CombatPathingGoalPolicyFlankDistant {
     uint64_t u00;
     NiPoint3 v08;
-    float f14;
+    float GoalLocation_x;
     NiPoint3 v18;
-    CombatPathingGoalPolicyFlankDistant(const CombatPathingGoalPolicyFlankDistant& o) : u00(o.u00), v08(o.v08), f14(o.f14), v18(o.v18) {}
+    CombatPathingGoalPolicyFlankDistant(const CombatPathingGoalPolicyFlankDistant& o) : u00(o.u00), v08(o.v08), GoalLocation_x(o.GoalLocation_x), v18(o.v18) {}
 };
 struct Req {
     SmartPtr sp;
@@ -7978,14 +7978,14 @@ struct Object2
 struct CombatPathingRequest
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf4();
-    virtual void vf6();
-    virtual void vf3();
-    virtual void vf5();
-    virtual void vf7();
-    virtual bool vf8(void*);
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual bool SetupSearch(void*);
 };
 
 struct CombatNavmeshSearch
@@ -8028,7 +8028,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyDistract_CombatPathingSea
     sub->m58 = 0;
     sub->m5c = 0;
     apArg1->vftable = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyTunnel;
-    if (!((apArg1->m170)->vf8(apArg1)))
+    if (!((apArg1->m170)->SetupSearch(apArg1)))
     {
         apArg1->m1c8 = 2;
     }
@@ -8084,14 +8084,14 @@ struct Object2
 struct CombatPathingRequest
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf6();
-    virtual void vf5();
-    virtual void vf7();
-    virtual unsigned char vf8(void*);
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual unsigned char SetupSearch(void*);
 };
 
 struct Object4
@@ -8144,7 +8144,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyDistract_CombatPathingSea
     sub->m40 = BSTScatterTableKernel_deadbeef_BSTTuple_uchar;
     sub->m50 = 0;
     apArg1->m0 = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyDistract_CombatPathingSearchPolicyDistract;
-    unsigned char result2 = ((apArg1->m170))->vf8(apArg1);
+    unsigned char result2 = ((apArg1->m170))->SetupSearch(apArg1);
     if (result2 == 0)
     {
         (&apArg1->m1c8)[0] = 2;
@@ -8305,14 +8305,14 @@ namespace ns_CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlank_CombatPathin
 struct CombatPathingRequest
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual bool unk40(void* object) = 0;
+    virtual void GetType() = 0;
+    virtual void CopyTo() = 0;
+    virtual void Write() = 0;
+    virtual void Read() = 0;
+    virtual void CheckValid() = 0;
+    virtual void PrintDebugText() = 0;
+    virtual void UpdateRequest() = 0;
+    virtual bool SetupSearch(void* object) = 0;
 };
 
 struct Part
@@ -8323,7 +8323,7 @@ struct Part
     uint8_t unk14;
     uint64_t unk18;
     uint64_t unk20;
-    uint8_t unk28[0xc];
+    uint8_t CheckValid[0xc];
     uint32_t unk34;
     uint32_t unk38;
     uint32_t unk3c;
@@ -8378,7 +8378,7 @@ Object* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFlank_CombatPathingSear
     CombatPathingRequest* policy = object->policy;
     object->vtable = &CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyFlank;
 
-    if (!policy->unk40(object))
+    if (!policy->SetupSearch(object))
         object->status = 2;
 
     CombatPathingGoalPolicyFindTargetLocation_Setup(&object->unk1d0, object);
@@ -20353,30 +20353,30 @@ struct CombatPath;
 
 struct CombatBehaviorDistract
 {
-    CombatPath* m0; // +0x0
-    CombatDisableAimController* m8; // +0x8
-    CombatFlankingSearchData* m10; // +0x10
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatDisableAimController* spAimController_m_pObject; // +0x8
+    CombatFlankingSearchData* spSearchData_m_pObject; // +0x10
 };
 
 struct CombatFlankingSearchData
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatDisableAimController
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -20387,29 +20387,29 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorDistract_scalar_deleting_dtor(CombatBehaviorDistract* apArg1, int apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->spSearchData_m_pObject != 0)
     {
-        CombatFlankingSearchData* value = apArg1->m10;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m10->m8);
+        CombatFlankingSearchData* value = apArg1->spSearchData_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spSearchData_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m8 != 0)
+    if (apArg1->spAimController_m_pObject != 0)
     {
-        CombatDisableAimController* value2 = apArg1->m8;
-        if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
+        CombatDisableAimController* value2 = apArg1->spAimController_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spAimController_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value3 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value3 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -20455,22 +20455,22 @@ struct CombatPath;
 
 struct CombatBehaviorFlankDistant
 {
-    CombatPath* m0; // +0x0
-    CombatDisableAimController* m8; // +0x8
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatDisableAimController* spAimController_m_pObject; // +0x8
 };
 
 struct CombatDisableAimController
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -20481,21 +20481,21 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorFlankDistant_scalar_deleting_dtor(CombatBehaviorFlankDistant* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spAimController_m_pObject != 0)
     {
-        CombatDisableAimController* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        CombatDisableAimController* value = apArg1->spAimController_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spAimController_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value2 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -20526,14 +20526,14 @@ struct CombatBehaviorStalk
 struct CombatTrackTargetAimController
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -20551,7 +20551,7 @@ void* CombatBehaviorStalk_scalar_deleting_dtor(CombatBehaviorStalk* apArg1, int 
         long count0 = _InterlockedDecrement((long*)&apArg1->spAimController->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     if (apArg1->spPath != 0)
@@ -20559,7 +20559,7 @@ void* CombatBehaviorStalk_scalar_deleting_dtor(CombatBehaviorStalk* apArg1, int 
         CombatPath* value2 = apArg1->spPath;
         if (_InterlockedDecrement((long*)&apArg1->spPath->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

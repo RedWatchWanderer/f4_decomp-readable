@@ -27,7 +27,7 @@ extern "C" void BSLODTriShape_CopyMembers(Obj* self, Obj* other)
 // @f4 0x141bd8940
 namespace ns_BSLODTriShape_LoadBinary {
 struct NiBinaryStream {
-    virtual void Slot00(); virtual void Slot08(); virtual void Slot10(); virtual void Slot18(); virtual void Slot20();
+    virtual void Slot00(); virtual void Slot08(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
     virtual unsigned __int64 Transfer(void*, unsigned int);
     unsigned __int64 m_uiAbsoluteCurrentPos;
 };
@@ -224,8 +224,8 @@ void BSLODTriShape_RegisterStreamables(void)
 // @f4 0x141bd89b0
 namespace ns_BSLODTriShape_SaveBinary {
 struct NiBinaryStream {
-    virtual void Slot00(); virtual void Slot08(); virtual void Slot10(); virtual void Slot18(); virtual void Slot20();
-    virtual void Slot28();
+    virtual void Slot00(); virtual void Slot08(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual unsigned __int64 Transfer(void*, unsigned int);
     unsigned __int64 m_uiAbsoluteCurrentPos;
 };

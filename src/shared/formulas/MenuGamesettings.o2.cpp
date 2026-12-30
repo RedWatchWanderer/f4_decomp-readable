@@ -72,7 +72,7 @@ extern "C" void* StimpakObject_pForm;
 struct TESForm
 {
     uint8_t unk00[0x14];
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
 struct CompareStruct
@@ -86,7 +86,7 @@ extern "C" bool MenuGameSettings_IsStimpak(TESForm* self, void* unused)
     CompareStruct* comp = (CompareStruct*)StimpakObject_pForm;
     if (comp != nullptr)
     {
-        if (comp->unk14 == self->unk14)
+        if (comp->unk14 == self->iFormID)
         {
             return true;
         }

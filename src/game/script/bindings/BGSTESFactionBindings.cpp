@@ -224,11 +224,11 @@ struct StreamBuffer
 struct BSStorage
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual int unk28(int arg, uint8_t* out) = 0;
+    virtual void GetSize() = 0;
+    virtual void GetPosition() = 0;
+    virtual void Seek() = 0;
+    virtual void Read() = 0;
+    virtual int Write(int arg, uint8_t* out) = 0;
 
     uint64_t unk08Data;
     StreamBuffer* upStreamBuffer;
@@ -262,7 +262,7 @@ bool SendPlayerToJailFunctor::SaveImpl(BSStorage* target)
         }
         else
         {
-            if (target->unk28(1, &value) != 0)
+            if (target->Write(1, &value) != 0)
                 return false;
         }
         return true;

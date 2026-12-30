@@ -3449,8 +3449,8 @@ struct Object2;
 struct InputEvent
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual Object2* vf2();
+    virtual void HasIDCode();
+    virtual Object2* QUserEvent();
 };
 
 struct Object2
@@ -3475,7 +3475,7 @@ bool CameraZoomHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
         BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
         atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
     }
-    Object2* result3 = apArg2->vf2();
+    Object2* result3 = apArg2->QUserEvent();
     if (result3->m0 != UserEvents_QZoomIn_ZoomInStr)
     {
         if ((UserEvents_QZoomOut_local_static_guard & 1) == 0)
@@ -3484,7 +3484,7 @@ bool CameraZoomHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
             BSFixedString_ctor_char(&UserEvents_QZoomOut_ZoomOutStr, "ZoomOut");
             atexit_atonexit(atexit_UserEvents_QZoomOut_ZoomOutStr);
         }
-        Object2* result6 = apArg2->vf2();
+        Object2* result6 = apArg2->QUserEvent();
         if (result6->m0 != UserEvents_QZoomOut_ZoomOutStr)
         {
             return false;
@@ -3586,8 +3586,8 @@ struct Object5;
 struct InputEvent
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual Object2* vf2();
+    virtual void HasIDCode();
+    virtual Object2* QUserEvent();
 };
 
 struct Object2
@@ -3630,7 +3630,7 @@ bool MenuOpenHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
         BSFixedString_ctor_char(&UserEvents_QCameraPath_CameraPathStr, "CameraPath");
         atexit_atonexit(atexit_UserEvents_QCameraPath_CameraPathStr);
     }
-    Object2* result3 = apArg2->vf2();
+    Object2* result3 = apArg2->QUserEvent();
     if (result3->m0 != UserEvents_QCameraPath_CameraPathStr)
     {
         if ((UserEvents_QPause_local_static_guard & 1) == 0)
@@ -3639,21 +3639,21 @@ bool MenuOpenHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
             BSFixedString_ctor_char(&UserEvents_QPause_PauseStr, "Pause");
             atexit_atonexit(atexit_UserEvents_QPause_PauseStr);
         }
-        Object2* result6 = apArg2->vf2();
+        Object2* result6 = apArg2->QUserEvent();
         if (result6->m0 != UserEvents_QPause_PauseStr)
         {
             Object3* result7 = UserEvents_QConsole(UserEvents_QPause_PauseStr);
-            Object2* result8 = apArg2->vf2();
+            Object2* result8 = apArg2->QUserEvent();
             Object5* value14 = (Object5*)result7;
             if (result8->m0 != result7->m0)
             {
                 Object4* result9 = UserEvents_QConsoleToggles(result7->m0);
-                Object2* result10 = apArg2->vf2();
+                Object2* result10 = apArg2->QUserEvent();
                 Object5* value13 = (Object5*)result9;
                 if (result10->m0 != result9->m0)
                 {
                     Object5* result11 = UserEvents_QVATS(result9->m0);
-                    Object2* result12 = apArg2->vf2();
+                    Object2* result12 = apArg2->QUserEvent();
                     if (result12->m0 != result11->m0)
                     {
                         return false;
@@ -3809,8 +3809,8 @@ struct Object
 struct InputEvent
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual Object3* vf2();
+    virtual void HasIDCode();
+    virtual Object3* QUserEvent();
 };
 
 struct Object3
@@ -3841,11 +3841,11 @@ bool QuickSaveLoadHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
             BSFixedString_ctor_char(&UserEvents_QQuicksave_QuicksaveStr, "Quicksave");
             atexit_atonexit(atexit_UserEvents_QQuicksave_QuicksaveStr);
         }
-        Object3* result3 = apArg2->vf2();
+        Object3* result3 = apArg2->QUserEvent();
         if (result3->m0 != UserEvents_QQuicksave_QuicksaveStr)
         {
             Object4* result4 = UserEvents_QQuickload(UserEvents_QQuicksave_QuicksaveStr);
-            Object3* result5 = apArg2->vf2();
+            Object3* result5 = apArg2->QUserEvent();
             if (result5->m0 != result4->m0)
             {
                 return false;
@@ -3866,8 +3866,8 @@ struct Object3;
 struct InputEvent
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual Object2* vf2();
+    virtual void HasIDCode();
+    virtual Object2* QUserEvent();
 };
 
 struct Object2
@@ -3900,7 +3900,7 @@ bool ScreenshotHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
         BSFixedString_ctor_char(&UserEvents_QScreenshot_ScreenshotStr, "Screenshot");
         atexit_atonexit(atexit_UserEvents_QScreenshot_ScreenshotStr);
     }
-    Object2* result3 = apArg2->vf2();
+    Object2* result3 = apArg2->QUserEvent();
     if (result3->m0 == UserEvents_QScreenshot_ScreenshotStr)
     {
         Object3* result4 = BSGameStreamUtility_QInstance(UserEvents_QScreenshot_ScreenshotStr);

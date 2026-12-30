@@ -4676,10 +4676,10 @@ struct StreamBuffer {
 class BSStorage {
 public:
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int Write(size_t size, const void* data);
 
     int BSStorage_PrepareStreamBuffer(size_t size);
@@ -4773,9 +4773,9 @@ struct LatentCallback
 struct BSStorage
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
+    virtual void GetSize() = 0;
+    virtual void GetPosition() = 0;
+    virtual void Seek() = 0;
     virtual uint32_t getValue(uint32_t kind, void* out) = 0;
 };
 
@@ -6479,12 +6479,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };

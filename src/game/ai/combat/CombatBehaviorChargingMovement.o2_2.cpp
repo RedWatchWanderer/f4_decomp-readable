@@ -2652,15 +2652,15 @@ class StateCheckOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
+    virtual void StartSearch();
     virtual bool Check(StateCheckOwner* owner);  // 0A (reasoned name)
 };
 
@@ -2690,15 +2690,15 @@ class StateCheckOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
+    virtual void StartSearch();
     virtual bool Check(StateCheckOwner* owner);  // 0A (reasoned name)
 };
 
@@ -2728,15 +2728,15 @@ class StateCheckOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
+    virtual void StartSearch();
     virtual bool Check(StateCheckOwner* owner);  // 0A (reasoned name)
 };
 
@@ -7465,17 +7465,17 @@ struct Object
 
 struct CombatNavmeshSearchNode
 {
-    void* m0; // +0x0
-    unsigned short m8; // +0x8
+    void* pNavMesh; // +0x0
+    unsigned short usTriangle; // +0x8
     uint8_t pada[0x6];
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
+    int Location_x; // +0x10
+    int Location_y; // +0x14
+    int Location_z; // +0x18
     uint8_t pad1c[0x4];
-    int m20; // +0x20
-    unsigned short m24; // +0x24
-    unsigned char m26; // +0x26
-    unsigned char m27; // +0x27
+    int fDistance; // +0x20
+    unsigned short usUserData; // +0x24
+    unsigned char ucGoalIndex; // +0x26
+    unsigned char Flags_Flags; // +0x27
 };
 
 struct Object3
@@ -7513,15 +7513,15 @@ int BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert(Object* apArg1
     if (result != 0 && ((uint8_t*)apArg1->m0 + (((unsigned __int64)(unsigned int)apArg2) * 5) * 8) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m0 + (((unsigned __int64)(unsigned int)apArg2) * 5) * 8);
-        sub->m0 = apArg3->m0;
-        sub->m8 = apArg3->m8;
-        sub->m10 = apArg3->m10;
-        sub->m14 = apArg3->m14;
-        sub->m18 = apArg3->m18;
-        sub->m20 = apArg3->m20;
-        sub->m24 = apArg3->m24;
-        sub->m26 = apArg3->m26;
-        sub->m27 = apArg3->m27;
+        sub->m0 = apArg3->pNavMesh;
+        sub->m8 = apArg3->usTriangle;
+        sub->m10 = apArg3->Location_x;
+        sub->m14 = apArg3->Location_y;
+        sub->m18 = apArg3->Location_z;
+        sub->m20 = apArg3->fDistance;
+        sub->m24 = apArg3->usUserData;
+        sub->m26 = apArg3->ucGoalIndex;
+        sub->m27 = apArg3->Flags_Flags;
     }
     return result;
 }

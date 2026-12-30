@@ -10,10 +10,10 @@ class NiBinaryStream {
 public:
     virtual void v00();
     virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual __int64 v05(void* data, unsigned int size);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual __int64 DoRead(void* data, unsigned int size);
     __int64 m_uiAbsoluteCurrentPos;   // 0x08
 };
 
@@ -158,7 +158,7 @@ void NiCapsule_LoadBinary(State* self, NiStream* arg)
 {
     NiSegment_LoadBinary(self, arg);
     NiBinaryStream* acc = arg->m_pkIstr;
-    acc->m_uiAbsoluteCurrentPos += acc->v05(&self->field18, 4);
+    acc->m_uiAbsoluteCurrentPos += acc->DoRead(&self->field18, 4);
 }
 
 // @f4 0x141bfe400

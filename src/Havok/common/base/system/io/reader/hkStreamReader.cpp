@@ -8,10 +8,10 @@ class hkStreamReader
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual int unk28(void* buffer, int count);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
+    virtual int read(void* buffer, int count);
 };
 
 int hkStreamReader_skip(hkStreamReader* stream, int total)
@@ -25,7 +25,7 @@ int hkStreamReader_skip(hkStreamReader* stream, int total)
             int chunk = remaining;
             if (chunk > 0x200)
                 chunk = 0x200;
-            int read = stream->unk28(buffer, chunk);
+            int read = stream->read(buffer, chunk);
             if (read == 0)
                 break;
             remaining -= read;

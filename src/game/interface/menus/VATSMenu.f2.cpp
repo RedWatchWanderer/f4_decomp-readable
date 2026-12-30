@@ -492,8 +492,8 @@ struct VatsMenuObj;
 struct ThumbstickEvent
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual Object2* vf2();
+    virtual void HasIDCode();
+    virtual Object2* QUserEvent();
     uint8_t pad8[0x1c];
     int eHandled; // +0x24
     uint8_t pad28[0x10];
@@ -537,7 +537,7 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1
         BSFixedString_ctor_char(&UserEvents_QChangePart_ChangePartStr, "ChangePart");
         atexit_atonexit(atexit_UserEvents_QChangePart_ChangePartStr);
     }
-    Object2* result3 = apArg2->vf2();
+    Object2* result3 = apArg2->QUserEvent();
     if (result3->m0 == UserEvents_QChangePart_ChangePartStr)
     {
         VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1470, apArg2->fXValue, apArg2->fYValue);
@@ -550,7 +550,7 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1
         BSFixedString_ctor_char(&UserEvents_QLook_LookStr, "Look");
         atexit_atonexit(atexit_UserEvents_QLook_LookStr);
     }
-    Object2* result7 = apArg2->vf2();
+    Object2* result7 = apArg2->QUserEvent();
     if (result7->m0 == UserEvents_QLook_LookStr)
     {
         VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1480, apArg2->fXValue, apArg2->fYValue);

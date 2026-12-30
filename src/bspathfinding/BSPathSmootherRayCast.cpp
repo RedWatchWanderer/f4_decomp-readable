@@ -50,14 +50,14 @@ namespace ns_PathSmootherRayCastUsePreferredTris_ctor {
 struct BSPathingLockData
 {
     uint8_t unknown000[8];
-    long unknown008;
+    long uiRefCount;
 };
 
 struct BSPathSmootherRayCastParams
 {
     uint32_t fPreferredCostMultiplier;
     uint8_t unknown004[4];
-    BSPathingLockData* unknown008;
+    BSPathingLockData* spActorLockData_pPtr;
     uint8_t ucTraversalFlags;
     uint8_t IgnoreLocks;
 };
@@ -74,9 +74,9 @@ struct PathSmootherRayCastUsePreferredTris
     PathSmootherRayCastUsePreferredTris(const BSPathSmootherRayCastParams* source)
     {
         Params_fPreferredCostMultiplier = source->fPreferredCostMultiplier;
-        Params_spActorLockData_pPtr = source->unknown008;
-        if (source->unknown008 != nullptr)
-            _InterlockedIncrement(&source->unknown008->unknown008);
+        Params_spActorLockData_pPtr = source->spActorLockData_pPtr;
+        if (source->spActorLockData_pPtr != nullptr)
+            _InterlockedIncrement(&source->spActorLockData_pPtr->uiRefCount);
         Params_ucTraversalFlags = source->ucTraversalFlags;
         Params_IgnoreLocks = source->IgnoreLocks;
     }

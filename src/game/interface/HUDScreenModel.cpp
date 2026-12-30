@@ -119,8 +119,8 @@ struct Object2
 struct NiNode
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void vf3();
     virtual Object4* vf4();
 };

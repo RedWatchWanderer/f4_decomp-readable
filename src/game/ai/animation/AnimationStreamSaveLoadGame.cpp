@@ -38,7 +38,7 @@ namespace ns_AnimationStreamLoadGame_DoGetVersion {
 class BGSLoadGameBuffer {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetVersion();  // 08
 };
 
 struct AnimationStreamLoadGame {
@@ -50,7 +50,7 @@ struct AnimationStreamLoadGame {
 
 void AnimationStreamLoadGame::AnimationStreamLoadGame_DoGetVersion()
 {
-    inner->Unk01();
+    inner->GetVersion();
 }
 }   // namespace ns_AnimationStreamLoadGame_DoGetVersion
 
@@ -294,7 +294,7 @@ struct SubgraphIdentifier {
 class AnimationStreamLoadGame {
 public:
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void DoGetVersion();
     virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4();

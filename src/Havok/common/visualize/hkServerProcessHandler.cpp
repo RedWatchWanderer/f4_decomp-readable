@@ -671,7 +671,7 @@ hkResult hkServerProcessHandler::registerAllAvailableProcesss()
 namespace ns_hkServerProcessHandler_findProcessByTag {
 struct hkProcess {
     virtual int unk00();
-    virtual int unk08();
+    virtual int getProcessTag();
 };
 
 struct hkServerProcessHandler {
@@ -688,7 +688,7 @@ int hkServerProcessHandler_findProcessByTag(hkServerProcessHandler* list, int id
     if (count > 0) {
         do {
             hkProcess* item = list->items[i];
-            if (item->unk08() == id)
+            if (item->getProcessTag() == id)
                 return index;
             ++i;
             ++index;

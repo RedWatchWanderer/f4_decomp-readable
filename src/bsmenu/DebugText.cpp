@@ -294,12 +294,12 @@ class DebugText
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void Reset();
+    virtual void SkipLine();
     virtual void v3();
     virtual void v4();
-    virtual void v5();
-    virtual void v6();
+    virtual void VAPrintX();
+    virtual void PrintLine();
     virtual void Dispatch(void* a, void* b, uint64_t c, uint64_t* args, uint64_t extra);
     void DebugText_PrintLine(void* a, void* b, uint64_t c, ...);
 };

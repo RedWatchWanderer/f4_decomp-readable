@@ -1270,15 +1270,15 @@ __m128* determinant3x3(__m128* output, const Object* factor, const Object* a, co
 namespace ns_hkMemoryAllocator_bufAlloc_hk1AxisSweep_AabbInt {
 struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* value);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* value);
 };
 
 void* hkMemoryAllocator_bufAlloc_hk1AxisSweep_AabbInt(hkMemoryAllocator* object, uint32_t& value)
 {
     int scaled = value << 5;
-    void* result = object->unknown018(&scaled);
+    void* result = object->bufAlloc(&scaled);
     value = scaled / 32;
     return result;
 }
@@ -1288,8 +1288,8 @@ void* hkMemoryAllocator_bufAlloc_hk1AxisSweep_AabbInt(hkMemoryAllocator* object,
 namespace ns_hkMemoryAllocator_bufAlloc_hkRadixSort_SortData32 {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* allocate(uint32_t* size);
 };
 
@@ -1306,15 +1306,15 @@ void* hkMemoryAllocator_bufAlloc_hkRadixSort_SortData32(hkMemoryAllocator* alloc
 namespace ns_hkMemoryAllocator_bufAlloc_weldVerticesVirtualNs_VertexRef {
 struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* value);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* value);
 };
 
 void* hkMemoryAllocator_bufAlloc_weldVerticesVirtualNs_VertexRef(hkMemoryAllocator* object, uint32_t& value)
 {
     int scaled = value << 5;
-    void* result = object->unknown018(&scaled);
+    void* result = object->bufAlloc(&scaled);
     value = scaled / 32;
     return result;
 }

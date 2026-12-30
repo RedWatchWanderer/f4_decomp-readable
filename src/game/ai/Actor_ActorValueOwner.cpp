@@ -4133,12 +4133,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };
@@ -4671,10 +4671,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2498440(Result* a_res
 class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Result** a_result);  // 20
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
 
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_c2498440(void* a_arg);
 };
@@ -4682,7 +4682,7 @@ public:
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_lambda_c2498440(void* a_arg)
 {
     Result* result = 0;
-    if (Unk04(&result)) {
+    if (GetAnimationGraphManagerImpl(&result)) {
         BSAnimationGraphManager_ForEachAnimationGraph_lambda_c2498440(result, a_arg);
     }
     Result* held = result;

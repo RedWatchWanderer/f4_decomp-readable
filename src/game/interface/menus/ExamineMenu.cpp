@@ -1279,73 +1279,73 @@ class ExamineMenu
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Unk0C();
-	virtual void Unk0D();
-	virtual void Unk0E();
-	virtual void Unk0F();
-	virtual void Unk10();
-	virtual void Unk11();
-	virtual void Unk12();
-	virtual void Unk13();
-	virtual void Unk14();
-	virtual void Unk15();
-	virtual void Unk16();
-	virtual void Unk17();
-	virtual void Unk18();
-	virtual void Unk19();
-	virtual void Unk1A();
-	virtual void Unk1B();
-	virtual void Unk1C();
-	virtual void Unk1D();
-	virtual void Unk1E();
-	virtual void Unk1F();
-	virtual void Unk20();
-	virtual void Unk21();
-	virtual void Unk22();
-	virtual void Unk23();
-	virtual void Unk24();
-	virtual void Unk25();
-	virtual void Unk26();
-	virtual void Unk27();
-	virtual void Unk28();
-	virtual void Unk29();
-	virtual void Unk2A();
-	virtual void Unk2B();
-	virtual void Unk2C();
-	virtual void Unk2D();
-	virtual void Unk2E();
-	virtual void Unk2F();
-	virtual void Unk30();
-	virtual void Unk31();
-	virtual void Unk32();
-	virtual void Unk33();
-	virtual void Unk34();
-	virtual void Unk35();
-	virtual void Unk36();
-	virtual void Unk37();
-	virtual void Unk38();
-	virtual void Unk39();
-	virtual void Unk3A();
-	virtual void Unk3B();
-	virtual void Unk3C();
-	virtual void Unk3D();
-	virtual void Unk3E();
-	virtual void Unk3F();
-	virtual void Unk40();
-	virtual void Unk41();
-	virtual void Unk42();
-	virtual void Unk218();  // slot 0x43
+	virtual void Call();
+	virtual void MapCodeObjectFunctions();
+	virtual void ProcessMessage();
+	virtual void AdvanceMovie();
+	virtual void PreDisplay();
+	virtual void PostDisplay();
+	virtual void PassesRenderConditionText();
+	virtual void SetIsTopButtonBar();
+	virtual void OnMenuStackChanged();
+	virtual void OnMenuDisplayStateChanged();
+	virtual void OnAddedToMenuStack();
+	virtual void OnRemovedFromMenuStack();
+	virtual void CanAdvanceMovie();
+	virtual void CanHandleWhenDisabled();
+	virtual void OnButtonEventRelease();
+	virtual void CacheShaderFXQuadsForRenderer_Impl();
+	virtual void TransferCachedShaderFXQuadsForRenderer();
+	virtual void SetViewportRect();
+	virtual void AppendShaderFXInfos();
+	virtual void OnHideMenu();
+	virtual void UpdateMenu();
+	virtual void BuildCanceled();
+	virtual void BuildConfirmed();
+	virtual void GetWorkbenchHasInventory();
+	virtual void QCurrentModChoiceData();
+	virtual void ShowBuildFailureMessage();
+	virtual void TryCreate();
+	virtual void GetInventoryEntryEquipState();
+	virtual void ShowCurrent3D();
+	virtual void GetCurrentObj();
+	virtual void FindWeaponMods();
+	virtual void BuildPossibleModList();
+	virtual void SwitchMod();
+	virtual void NextItemPart();
+	virtual void PreviousItemPart();
+	virtual void AttachModToPreview();
+	virtual void GetInitialObjectInstanceExtra();
+	virtual void GetObjectInstanceExtra();
+	virtual void GetItemExtraDataList();
+	virtual void HighlightWeaponPart();
+	virtual void ResetHighlight();
+	virtual void CreateModdedInventoryItem();
+	virtual void RevertToInventoryItem();
+	virtual void GetCurrentName();
+	virtual void RenameCurrent();
+	virtual void UpdateItemCard();
+	virtual void UpdateItemList();
+	virtual void GetBuildConfirmButtonLabel();
+	virtual void GetBuildConfirmQuestion();
+	virtual void GetCanRepairSelectedItem();
+	virtual void GetCurrent3D();
+	virtual void GetCurrent3DLoaded();
+	virtual void GetIsValidInventoryItem();
+	virtual void GetMenuName();
+	virtual void OnSwitchBaseItem();
+	virtual void PopulateInventoryItemObj();
+	virtual void RegisterMenuComponents();
+	virtual void RepairSelectedItem();
+	virtual void SetFilter();
+	virtual void SetMouseRotation();
+	virtual void ToggleItemEquipped();
+	virtual void UpdateModSlotList();
+	virtual void UpdateModChoiceList();
+	virtual void GetRankSuffix();
+	virtual void QIgnoreRank();
+	virtual void ShouldInitToFirstMod();
+	virtual void SetDataForConditionCheck();  // slot 0x43
 
 	bool ExamineMenu_CheckRequirements(ModChoiceData* a_event);
 };
@@ -1353,7 +1353,7 @@ public:
 bool ExamineMenu::ExamineMenu_CheckRequirements(ModChoiceData* a_event)
 {
 	if (a_event->pMod) {
-		Unk218();
+		SetDataForConditionCheck();
 		TESCondition* member = &a_event->pMod->Conditions;
 		if (!member->pHead || member->TESCondition_IsTrue_TESObjectREFR(pPlayer_2, pPlayer_2)) {
 			nsUIUtils_pModdedObject = 0;
@@ -14693,8 +14693,8 @@ struct Object3;
 struct InputEvent
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual Object2* vf2();
+    virtual void HasIDCode();
+    virtual Object2* QUserEvent();
     uint8_t pad8[0x8];
     int eEventType; // +0x10
     uint8_t pad14[0x10];
@@ -14722,7 +14722,7 @@ bool InspectModeRepeatHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2
 {
     if (apArg2->eHandled != 2 && apArg2->eEventType == 0)
     {
-        Object2* result = (Object2*)apArg2->vf2();
+        Object2* result = (Object2*)apArg2->QUserEvent();
         if ((UserEvents_QLTrigger_local_static_guard & 1) == 0)
         {
             UserEvents_QLTrigger_local_static_guard = UserEvents_QLTrigger_local_static_guard | 1;

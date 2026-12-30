@@ -1472,14 +1472,14 @@ struct Object
 struct BSStreamParserData
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void Begin();
 };
 
 
 void BSStreamParser_char_BeginParse(Object* apArg1)
 {
     apArg1->m100 = apArg1;
-    apArg1->m108->vf1();
+    apArg1->m108->Begin();
 }
 }   // namespace ns_BSStreamParser_char_BeginParse
 
@@ -1487,9 +1487,9 @@ void BSStreamParser_char_BeginParse(Object* apArg1)
 namespace ns_BSStreamParser_char_BufferStream {
 struct BSStreamParserData {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void* unk18();
+    virtual void Begin();
+    virtual void End();
+    virtual void* GetStream();
 };
 
 struct Sink {
@@ -1514,7 +1514,7 @@ bool BSStreamParser_char_BufferStream(Owner* owner)
     BSStreamParserData* source = owner->source;
     void* result = 0;
 
-    void* data = source->unk18();
+    void* data = source->GetStream();
     Sink* sink = (Sink*)data;
     if (sink != 0)
     {
@@ -1660,14 +1660,14 @@ struct Object
 struct BSStreamParserData
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void Begin();
+    virtual void End();
 };
 
 
 void BSStreamParser_char_EndParse(Object* apArg1)
 {
-    apArg1->m108->vf2();
+    apArg1->m108->End();
     apArg1->m100 = 0;
 }
 }   // namespace ns_BSStreamParser_char_EndParse

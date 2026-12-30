@@ -605,14 +605,14 @@ struct Record
 struct NiNode
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -630,7 +630,7 @@ void* NiPick_Record_scalar_deleting_dtor(Record* apArg1, int apArg2)
         long count0 = _InterlockedDecrement((long*)&apArg1->m_spProxyParent->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     if (apArg1->m_spObject != 0)
@@ -638,7 +638,7 @@ void* NiPick_Record_scalar_deleting_dtor(Record* apArg1, int apArg2)
         NiAVObject* value2 = apArg1->m_spObject;
         if (_InterlockedDecrement((long*)&apArg1->m_spObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

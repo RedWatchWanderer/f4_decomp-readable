@@ -300,10 +300,10 @@ class CombatAimController
 {
 public:
 	virtual void vf00();
-	virtual void vf01();
-	virtual void vf02();
-	virtual void vf03();
-	virtual void vf04();
+	virtual void DeleteThis();
+	virtual void GetObjectType();
+	virtual void SaveGame();
+	virtual void LoadGame();
 	virtual void vf05();
 	virtual void vf06();
 	virtual bool vf07(const ActorStance& arStance, const NiPoint3& arLocation);   // +0x38

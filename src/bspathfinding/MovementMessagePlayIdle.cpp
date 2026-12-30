@@ -60,7 +60,7 @@ class IMovementPlayIdleResult
 {
 public:
     virtual void v0();
-    virtual void v1();
+    virtual void OnPlayIdleResult();
     virtual void AddRef();
 };
 
@@ -188,8 +188,8 @@ public:
     virtual void Unk10();
     virtual void Unk11();
     virtual void ReadUInt32(uint32_t* value); // slot 12
-    virtual void Unk13();
-    virtual void Unk14();
+    virtual void DoReadPathingRequest();
+    virtual void DoReadPathingSolution();
     virtual void ReadFloat(float* value);     // slot 15
 };
 
@@ -533,9 +533,9 @@ struct MovementMessagePlayIdle
 struct IMovementPlayIdleResult
 {
     virtual void* vf0(int);
-    virtual void vf1();
-    virtual void vf2();
-    virtual int vf3(int);
+    virtual void OnPlayIdleResult();
+    virtual void SelectIdleResultIncRef();
+    virtual int SelectIdleResultDecRef(int);
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -553,7 +553,7 @@ MovementMessagePlayIdle* MovementMessagePlayIdle_scalar_deleting_dtor(MovementMe
     apArg1->m0 = MovementMessagePlayIdle_vftable;
     if (value != 0)
     {
-        int result = value->vf3(apArg2);
+        int result = value->SelectIdleResultDecRef(apArg2);
         if (result == 0)
         {
             value->vf0(1);

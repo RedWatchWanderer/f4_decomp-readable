@@ -438,14 +438,14 @@ public:
 class TESForm {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk28();
     virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
+    virtual void InitializeData();
+    virtual void ClearData();
 
     void CopyAllComponents(TESForm* apCopy);
 
@@ -469,7 +469,7 @@ public:
 // src: PC_PDB_2019 0x1402d2bd0
 void BGSInstanceNamingRules::Copy(TESForm* apCopy)
 {
-    Unk40();
+    ClearData();
     CopyAllComponents(apCopy);
     if (apCopy && apCopy->formType == 0x93) {
         BGSInstanceNamingRules* source = static_cast<BGSInstanceNamingRules*>(apCopy);

@@ -436,10 +436,10 @@ class BSISoundOutputModel
 {
 public:
     virtual ~BSISoundOutputModel();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual void DoGetUsesHRTF();
+    virtual void DoGetHasSpeakerBias();
+    virtual void DoGetSpeakerBias();
+    virtual void DoGetAttenuatesWithDistance();
     virtual bool IsActive();
 };
 

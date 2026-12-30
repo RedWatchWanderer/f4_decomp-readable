@@ -2559,9 +2559,9 @@ namespace ns_BSStorage_Read_int64 {
 class BSStorage {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual int Read(uint32_t size, void* out);  // slot 4
 };
 

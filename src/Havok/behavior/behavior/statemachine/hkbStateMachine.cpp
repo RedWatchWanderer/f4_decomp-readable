@@ -1126,7 +1126,7 @@ namespace ns_hkbStateMachine_ActiveTransitionInfo_dtor {
 struct hkbNodeInternalStateInfo {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union {
@@ -1422,10 +1422,10 @@ namespace ns_hkbStateMachine_StateInfo_onUpdate {
 struct hkbStateListener {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28(void* arg2, float value, void* arg4);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void onEnterImplementation();
+    virtual void onUpdateImplementation(void* arg2, float value, void* arg4);
 };
 
 struct StateInfo {
@@ -1444,7 +1444,7 @@ void StateInfo::onUpdate(void* context, float value, void* sm)
 {
     for (int32_t i = 0; i < listenerCount; ++i) {
         hkbStateListener* listener = listeners[i];
-        listener->unk28(context, value, sm);
+        listener->onUpdateImplementation(context, value, sm);
     }
 }
 }   // namespace ns_hkbStateMachine_StateInfo_onUpdate
@@ -5546,8 +5546,8 @@ void hkbStateMachine_setCurrentStateID(int64_t self,uint32_t aiStateIDToSet)
 namespace ns_hkMemoryAllocator_bufAlloc_hkbStateListener {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* allocate(uint32_t* size);
 };
 
@@ -7084,9 +7084,9 @@ namespace ns_hkArrayBase_hkbStateMachine_StateInfo_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -7110,9 +7110,9 @@ namespace ns_hkArrayBase_hkbBindable_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {

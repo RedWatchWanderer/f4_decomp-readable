@@ -588,53 +588,53 @@ void BSShaderManager_SetCurrentAccumulator(void* target);
 class BSShaderAccumulator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void* unk140(void* config);
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void* unk178();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void* StartAccumulating(void* config);
+    virtual void FinishAccumulating();
+    virtual void RegisterObjectArray();
+    virtual void StartGroupingAlphas();
+    virtual void StopGroupingAlphas();
+    virtual void RegisterObject();
+    virtual void FinishAccumulatingPreResolveDepth();
+    virtual void* FinishAccumulatingPostResolveDepth();
 };
 
 void* BSShaderUtil_RenderScene(void* config, BSShaderAccumulator* target, void* passThrough)
@@ -644,10 +644,10 @@ void* BSShaderUtil_RenderScene(void* config, BSShaderAccumulator* target, void* 
         BSGraphics_State_SetCameraData(&BSGraphics_gState, config, passThrough, 0.0f, real_3f800000);
         BSShaderManager_spCamera = config;
         BSShaderManager_SetCurrentAccumulator(target);
-        target->unk140(config);
-        target->unk170();
+        target->StartAccumulating(config);
+        target->FinishAccumulatingPreResolveDepth();
     }
-    return target->unk178();
+    return target->FinishAccumulatingPostResolveDepth();
 }
 }   // namespace ns_BSShaderUtil_RenderScene
 
@@ -1026,12 +1026,12 @@ union Flags
 struct NiAVObject
 {
     virtual void* unk00();
-    virtual void* unk08();
-    virtual void* unk10();
+    virtual void* DeleteThis();
+    virtual void* GetRTTI();
     virtual void* unk18();
     virtual void* unk20();
-    virtual void* unk28();
-    virtual void* unk30();
+    virtual void* IsSwitchNode();
+    virtual void* IsFadeNode();
 
     uint64_t data08;
     uint64_t m_kName;
@@ -1077,11 +1077,11 @@ bool BSShaderUtil_IsCulled(NiAVObject* object)
     NiAVObject* parent = object->m_pkParent;
 
     if (parent != 0) {
-        if (((uint8_t)(object->m_uFlags.value >> 14) & 1) != 0 && object->unk30() != 0)
+        if (((uint8_t)(object->m_uFlags.value >> 14) & 1) != 0 && object->IsFadeNode() != 0)
             return flag;
         if (flag)
             return flag;
-        if (parent->unk10() == &NiSwitchNode_ms_RTTI) {
+        if (parent->GetRTTI() == &NiSwitchNode_ms_RTTI) {
             if (NiSwitchNode_GetActiveChild(parent) != object)
                 return true;
         }
@@ -3859,14 +3859,14 @@ struct Node;
 class NiAVObject {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual Node* unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual Leaf* unk40();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual Leaf* IsGeometry();
 };
 
 struct Flags {
@@ -3900,7 +3900,7 @@ int BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(NiAVObject* object, Do
 {
     int result = 0;
     if (object) {
-        if (Leaf* leaf = object->unk40()) {
+        if (Leaf* leaf = object->IsGeometry()) {
             if (Flags* flags = leaf->flags) {
                 if (visitor->callback(leaf)) {
                     if (visitor->BlendedGeomOnly == 0 || (flags->flags & 1)) {
@@ -4059,13 +4059,13 @@ struct SceneGeometry;
 struct NiAVObject
 {
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void Unk03();
 	virtual SceneNode* AsNode();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
 	virtual SceneGeometry* AsGeometry();
 };
 
@@ -4158,13 +4158,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -4462,13 +4462,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -4512,13 +4512,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -4562,13 +4562,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -4611,14 +4611,14 @@ struct Geometry;
 class NiAVObject {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual Node* unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual Geometry* unk40();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual Geometry* IsGeometry();
 };
 
 struct FlagsHolder {
@@ -4654,7 +4654,7 @@ int BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(NiAVObject* o
     int result = 0;
 
     if (object) {
-        if (Geometry* geometry = object->unk40()) {
+        if (Geometry* geometry = object->IsGeometry()) {
             uint64_t flags = geometry->holder->flags;
             if (!((flags & 0x4000000) > 0 || (flags & 0x8000000) > 0)) {
                 visitor->bShadowCasterFound |= (flags & 0x200) > 0;

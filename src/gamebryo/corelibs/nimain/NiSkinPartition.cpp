@@ -265,7 +265,7 @@ struct Partition
 struct BSGeometrySegmentData
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -294,7 +294,7 @@ void NiSkinPartition_Partition_dtor(Partition* apArg1)
         long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     NiFree_NiMemoryDefines(apArg1->m18);
@@ -313,7 +313,7 @@ void NiSkinPartition_Partition_dtor(Partition* apArg1)
         BSGeometrySegmentData* value10 = apArg1->m10;
         if (_InterlockedDecrement((long*)&apArg1->m10->m_uiRefCount) == 0)
         {
-            value10->vf1();
+            value10->DeleteThis();
         }
     }
 }

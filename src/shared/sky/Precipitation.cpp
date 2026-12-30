@@ -409,7 +409,7 @@ void Precipitation::SetWetnessEnvMap(BSFixedString* apArg2)
 namespace ns_Precipitation_UpdateWetnessEnvMap {
 struct NiTexture {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -456,7 +456,7 @@ void Precipitation::UpdateWetnessEnvMap()
             _InterlockedIncrement(&incoming->m_uiRefCount);
         (&globals->current)[0] = incoming;
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->unk08();
+            previous->DeleteThis();
     }
 
     return BSResource_RHandleType_operator_assign_TESDataHandler(field, 0);
@@ -515,7 +515,7 @@ struct Object2
 struct NiCamera
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -528,7 +528,7 @@ struct Object4
 struct BSShaderAccumulator
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
     uint8_t padc[0x554];
     int eRenderMode; // +0x560
@@ -593,7 +593,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
             long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
             if (count0 == 0)
             {
-                value10->vf1();
+                value10->DeleteThis();
             }
         }
     }
@@ -622,7 +622,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
         {
             if (_InterlockedDecrement((long*)&value17->m_uiRefCount) == 0)
             {
-                value17->vf1();
+                value17->DeleteThis();
             }
         }
     }
@@ -640,30 +640,30 @@ struct RefTarget {
 };
 
 struct BSCullingProcess {
-    virtual void unk00() = 0;
+    virtual void GetRTTI() = 0;
     virtual void unk01() = 0;
     virtual void unk02() = 0;
-    virtual void unk03() = 0;
-    virtual void unk04() = 0;
-    virtual void unk05() = 0;
-    virtual void unk06() = 0;
-    virtual void unk07() = 0;
-    virtual void unk08() = 0;
-    virtual void unk09() = 0;
-    virtual void unk0a() = 0;
-    virtual void unk0b() = 0;
-    virtual void unk0c() = 0;
-    virtual void unk0d() = 0;
-    virtual void unk0e() = 0;
-    virtual void unk0f() = 0;
-    virtual void unk10() = 0;
-    virtual void unk11() = 0;
-    virtual void unk12() = 0;
-    virtual void unk13() = 0;
-    virtual void unk14() = 0;
-    virtual void unk15() = 0;
-    virtual void unk16() = 0;
-    virtual void unk17() = 0;
+    virtual void IsSwitchNode() = 0;
+    virtual void IsFadeNode() = 0;
+    virtual void IsMultiBoundNode() = 0;
+    virtual void IsGeometry() = 0;
+    virtual void IsTriStrips() = 0;
+    virtual void IsTriShape() = 0;
+    virtual void IsDynamicTriShape() = 0;
+    virtual void IsSegmentedTriShape() = 0;
+    virtual void IsSubIndexTriShape() = 0;
+    virtual void IsNiGeometry() = 0;
+    virtual void IsNiTriBasedGeom() = 0;
+    virtual void IsNiTriShape() = 0;
+    virtual void IsParticlesGeom() = 0;
+    virtual void IsParticleSystem() = 0;
+    virtual void IsLinesGeom() = 0;
+    virtual void IsLight() = 0;
+    virtual void IsBhkNiCollisionObject() = 0;
+    virtual void IsBhkBlendCollisionObject() = 0;
+    virtual void IsBhkRigidBody() = 0;
+    virtual void IsBhkLimitedHingeConstraint() = 0;
+    virtual void IsbhkNPCollisionObject() = 0;
     virtual void unkc0(int flags) = 0;
 };
 

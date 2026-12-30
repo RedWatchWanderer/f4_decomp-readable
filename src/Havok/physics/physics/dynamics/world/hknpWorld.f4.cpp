@@ -5993,16 +5993,16 @@ struct Query {
 
 struct hknpBroadPhase {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50(const Query& query, BodyIdArray& bodyIds) throw();   // box query
+    virtual void addBodies();
+    virtual void removeBodies();
+    virtual void markBodiesDirty();
+    virtual void update();
+    virtual void optimize();
+    virtual void buildTaskGraph();
+    virtual void getExtents();
+    virtual void findAllPairs();
+    virtual void findNewPairs();
+    virtual void queryAabb(const Query& query, BodyIdArray& bodyIds) throw();   // box query
 };
 
 struct hknpModifierManager {
@@ -6061,7 +6061,7 @@ void hknpWorld::activateBodiesInAabb(const hkAabb16& aabb, uint32_t collisionFil
     query.bodies = bodies;
     query.filter = filter;
     query.filterInfo = collisionFilterInfo;
-    m_broadPhase->unk50(query, bodyIds);
+    m_broadPhase->queryAabb(query, bodyIds);
     hknpWorld_activateBodies(this, bodyIds, broadphaseLayer);
 }
 }   // namespace ns_hknpWorld_activateBodiesInAabb_uint

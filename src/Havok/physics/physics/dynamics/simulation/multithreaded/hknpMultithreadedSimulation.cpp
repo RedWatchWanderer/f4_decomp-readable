@@ -348,14 +348,14 @@ struct hknpMultithreadedSimulation
     int m_reactivatedConstraintGroups_m_size; // +0x140
     int m_reactivatedConstraintGroups_m_capacityAndFlags; // +0x144
     uint8_t pad148[0x8];
-    void* m150; // +0x150
+    void* m_solverData; // +0x150
     void* collideStage3(hknpSimulationThreadContext* apArg2, void* apArg3);
 };
 
 struct hknpWorld
 {
     uint8_t pad0[0x1f0];
-    hknpCollisionCacheManager* m1f0; // +0x1f0
+    hknpCollisionCacheManager* m_collisionCacheManager; // +0x1f0
     uint8_t pad1f8[0x498];
     unsigned char m690; // +0x690
 };
@@ -407,9 +407,9 @@ void* hknpMultithreadedSimulation::collideStage3(hknpSimulationThreadContext* ap
         result->m8 = (Object2*)&value2->m18;
     }
     hknpWorld* value3 = apArg2->m_world;
-    hknpCollisionCacheManager* value4 = apArg2->m_world->m1f0;
-    hknpMultithreadedSimulation_processNarrowPhaseResults(this, apArg3, apArg2->m_world->m1f0, m150);
-    hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults(this, apArg3, value4, m150);
+    hknpCollisionCacheManager* value4 = apArg2->m_world->m_collisionCacheManager;
+    hknpMultithreadedSimulation_processNarrowPhaseResults(this, apArg3, apArg2->m_world->m_collisionCacheManager, m_solverData);
+    hknpMultithreadedSimulation_process2ndRoundNarrowPhaseResults(this, apArg3, value4, m_solverData);
     hknpThreadSafetyCheck_acquireReadAccess(&value3->m690);
     hknpThreadSafetyCheck_releaseReadAccess(&value3->m690);
     if (value4->m_crossGridCacheStream_m_numTotalElements != 0)
@@ -444,7 +444,7 @@ void* hknpMultithreadedSimulation::collideStage3(hknpSimulationThreadContext* ap
         value18->m8 = (int)__rdtsc();
         result->m8 = (Object2*)&value18->m10;
     }
-    return m150;
+    return m_solverData;
 }
 }   // namespace ns_hknpMultithreadedSimulation_collideStage3
 

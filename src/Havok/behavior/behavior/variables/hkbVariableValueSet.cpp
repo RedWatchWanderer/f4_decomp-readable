@@ -87,15 +87,15 @@ void hkbVariableValueSet::setObject(int apArg2, void* apArg3)
 namespace ns_hkMemoryAllocator_bufAlloc_hkbVariableValue {
 struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* value);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* value);
 };
 
 void* hkMemoryAllocator_bufAlloc_hkbVariableValue(hkMemoryAllocator* object, int& value)
 {
     int scaled = value * 4;
-    void* result = object->unknown018(&scaled);
+    void* result = object->bufAlloc(&scaled);
     value = scaled / 4;
     return result;
 }

@@ -473,31 +473,31 @@ namespace ns_CombatCoveredPath_Queue {
 class CombatCoveredPath {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void Unk08();
     virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void Unk0D();
     virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
+    virtual void SetAccelerationDecelerationMult();
+    virtual void GetPathRequest();
+    virtual void GetRequest();
+    virtual void GetPathingRequest();
+    virtual void GetPathType();
+    virtual void GetRequestType();
+    virtual void BuildRequest();
+    virtual void UpdateDestination();
+    virtual void SetupDestination();
+    virtual void SetupRequest();
+    virtual void StartRequest();
     virtual void Cancel();  // 1A (reasoned name)
 
     char unk08[0xc];        // 08
@@ -606,18 +606,18 @@ namespace ns_CombatCoveredPath_SetSpeed_CombatPath {
 class CombatPath {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void Unk08();
     virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void SetValue(float value);    // 0D (reasoned name)
     virtual void SetState(uint32_t state);  // 0E (reasoned name)
 };
@@ -646,18 +646,18 @@ namespace ns_CombatCoveredPath_SetSpeed_float {
 class CombatPath {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
     virtual void Unk08();
     virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
+    virtual void GetPathDistance();
+    virtual void CheckFinalPathSegment();
+    virtual void CalculatePathLocation();
     virtual void SetValue(float value);    // 0D (reasoned name)
     virtual void SetState(uint32_t state);  // 0E (reasoned name)
 };
@@ -4890,13 +4890,13 @@ extern uint32_t CombatPathingGoalPolicyCovered_GetClassType_uiclassType;  // the
 class CombatNavmeshSearch {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
+    virtual void AddStartNode();
+    virtual void AddStartNodes();
+    virtual void AddNode();
+    virtual void AddGoalNode();
+    virtual void Search();
     virtual void SetTypeId(uint32_t id);  // 08 (reasoned name)
 };
 
@@ -7063,7 +7063,7 @@ extern "C" long _InterlockedDecrement(long* value);
 struct CombatCoverSearch
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -7079,7 +7079,7 @@ void CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyCovered_CombatPathingSearc
 {
     CombatCoverSearch* refCounted = object->refCounted;
     if (refCounted != NULL && _InterlockedDecrement(&refCounted->m_uiRefCount) == 0)
-        refCounted->unknown008();
+        refCounted->DeleteThis();
     CombatNavmeshSearch_dtor(object);
 }
 }   // namespace ns_CombatNavmeshSearchT_dtor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel
@@ -11205,15 +11205,15 @@ namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyCovered_Co
 struct CombatPathingRequest
 {
     virtual bool unk00();
-    virtual bool unk08();
-    virtual bool unk10();
-    virtual bool unk18();
-    virtual bool unk20();
-    virtual bool unk28();
-    virtual bool unk30();
-    virtual bool unk38();
-    virtual bool unk40();
-    virtual bool unk48();
+    virtual bool GetType();
+    virtual bool CopyTo();
+    virtual bool Write();
+    virtual bool Read();
+    virtual bool CheckValid();
+    virtual bool PrintDebugText();
+    virtual bool UpdateRequest();
+    virtual bool SetupSearch();
+    virtual bool StartSearch();
     virtual bool Check(void* owner);
 };
 
@@ -11240,15 +11240,15 @@ class StateCheckOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
+    virtual void StartSearch();
     virtual bool Check(StateCheckOwner* owner);  // 0A (reasoned name)
 };
 
@@ -11278,15 +11278,15 @@ class StateCheckOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
+    virtual void StartSearch();
     virtual bool Check(StateCheckOwner* owner);  // 0A (reasoned name)
 };
 
@@ -11316,15 +11316,15 @@ class StateCheckOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
+    virtual void StartSearch();
     virtual bool Check(StateCheckOwner* owner);  // 0A (reasoned name)
 };
 
@@ -11354,15 +11354,15 @@ class StateCheckOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
+    virtual void StartSearch();
     virtual bool Check(StateCheckOwner* owner);  // 0A (reasoned name)
 };
 
@@ -15681,14 +15681,14 @@ class AttachOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
     virtual bool Accepts(AttachOwner* owner);  // 09 (reasoned name)
 };
 
@@ -15731,14 +15731,14 @@ class AttachOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
     virtual bool Accepts(AttachOwner* owner);  // 09 (reasoned name)
 };
 
@@ -15781,14 +15781,14 @@ class AttachOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
     virtual bool Accepts(AttachOwner* owner);  // 09 (reasoned name)
 };
 
@@ -15831,14 +15831,14 @@ class OrCheckOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
     virtual bool Check(OrCheckOwner* owner);  // 09 (reasoned name)
 };
 
@@ -15870,14 +15870,14 @@ class OrCheckOwner;
 class CombatPathingRequest {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual void SetupSearch();
     virtual bool Check(OrCheckOwner* owner);  // 09 (reasoned name)
 };
 

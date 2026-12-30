@@ -443,10 +443,10 @@ void CombatBehaviorThread_Ascend(CombatContext* context);
 class CombatPath {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Update();
 
     char unknown008[0xc];
@@ -580,10 +580,10 @@ void CombatBehaviorThread_Ascend(CombatContext* context);
 class CombatPath {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Update();
 
     char unknown008[0xc];
@@ -622,7 +622,7 @@ extern "C" long _InterlockedDecrement(long* addend);
 struct CombatPath
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -646,7 +646,7 @@ void CombatBehaviorSearchCenter::LoadGame(void* source)
     if (oldObject != NULL)
     {
         if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
-            oldObject->unknown008();
+            oldObject->DeleteThis();
     }
 }
 }   // namespace ns_CombatBehaviorSearchCenter_LoadGame
@@ -4394,7 +4394,7 @@ struct CombatPathingGoalPolicyInvestigateLocation
     char pad22[6];
     float f28, f2c, f30;            // 0x28
     float pad34;
-    float f38;                      // 0x38
+    float fLOSDistance;                      // 0x38
 };
 
 struct CombatPathingSearchPolicyStandard
@@ -4436,7 +4436,7 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyInvestigateLo
     c.f28 = s->f28;
     c.f2c = s->f2c;
     c.f30 = s->f30;
-    c.f38 = s->f38;
+    c.f38 = s->fLOSDistance;
     c.t = *t;
     void* result = CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyInvestigateLocation(self, &c, a, b);
     if (c.ref && _InterlockedDecrement(&c.ref->refCount) == 0)
@@ -6063,13 +6063,13 @@ class CombatNavmeshSearch
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
+    virtual void AddStartNode();
+    virtual void AddStartNodes();
+    virtual void AddNode();
+    virtual void AddGoalNode();
+    virtual void Search();
     virtual void WriteTypeId(TypeId a_id);
 
     void CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyInvestigateLocation();
@@ -6244,13 +6244,13 @@ struct CombatPathDestinationLocation;
 // src: PDB 1.10.155 CombatPath
 struct CombatPath {
   virtual void vf0() = 0;
-  virtual void vf1() = 0;
-  virtual void vf2() = 0;
-  virtual void vf3() = 0;
-  virtual void vf4() = 0;
-  virtual void vf5() = 0;
-  virtual void vf6() = 0;
-  virtual void vf7() = 0;
+  virtual void DeleteThis() = 0;
+  virtual void GetObjectType() = 0;
+  virtual void SaveGame() = 0;
+  virtual void LoadGame() = 0;
+  virtual void Update() = 0;
+  virtual void Queue() = 0;
+  virtual void Start() = 0;
   virtual CombatPathDestinationLocation* GetPathDestination(unsigned classType) = 0;
 };
 
@@ -9780,14 +9780,14 @@ struct Object2
 struct CombatPathingRequest
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual unsigned char vf8(void*);
+    virtual void GetType();
+    virtual void CopyTo();
+    virtual void Write();
+    virtual void Read();
+    virtual void CheckValid();
+    virtual void PrintDebugText();
+    virtual void UpdateRequest();
+    virtual unsigned char SetupSearch(void*);
 };
 
 struct CombatNavmeshSearch
@@ -9824,7 +9824,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyInvestigateLocation_Comba
     sub->m10 = 0x10000;
     CombatPathingRequest* value3 = apArg1->m170;
     apArg1->m0 = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyInvestigateLocation;
-    unsigned char result2 = value3->vf8(apArg1);
+    unsigned char result2 = value3->SetupSearch(apArg1);
     if (!result2)
     {
         apArg1->m1c8 = 2;

@@ -270,7 +270,7 @@ struct RefObject
 struct IMovementState
 {
     virtual void unk00();
-    virtual uint32_t unk08();
+    virtual uint32_t DoGetNumericID();
 };
 
 struct Embedded
@@ -316,7 +316,7 @@ static inline void releaseRef(RefObject* ref)
 
 void MovementPlannerArbiter_Activate(MovementPlannerArbiter* context)
 {
-    context->MyID = context->pMovementState->unk08();
+    context->MyID = context->pMovementState->DoGetNumericID();
 
     RefObject* ref1;
     retain(&ref1, &BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS->field00);

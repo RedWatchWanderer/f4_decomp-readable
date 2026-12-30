@@ -387,7 +387,7 @@ class IDDQueueCollection
 {
 
 public:
-	virtual unsigned char V0();
+	virtual unsigned char IsDeletingDefferred();
 public:
     void AddToQueue(unsigned __int64 auiArg1, Arg2* apArg2);
 };
@@ -409,7 +409,7 @@ void CleanupQueue_CleanupNow_BehaviorGraphQueuePolicy(Arg2*, unsigned __int64);
 
 void IDDQueueCollection::AddToQueue(unsigned __int64 auiArg1, Arg2* apArg2)
 {
-	unsigned char r0 = V0();
+	unsigned char r0 = IsDeletingDefferred();
 	if ((unsigned char)r0)
 	{
 	unsigned int v0 = etMemContextS;

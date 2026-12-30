@@ -177,10 +177,10 @@ public:
     virtual void Slot00();
     virtual void Slot01();
     virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual void DoWrite();
     virtual void* Slot07(void* value, unsigned int flags);
 };
 
@@ -214,9 +214,9 @@ namespace ns_NiFile_GetBufferInfo {
 struct NiFile {
     void** vtable;
     uint8_t unk08[0x8];
-    void* f10;
-    void* f18;
-    void* f20;
+    void* m_uiBufferAllocSize;
+    void* m_uiBufferReadSize;
+    void* m_uiPos;
     uint8_t unk28[0x8];
     void* m_pBuffer;
 };
@@ -235,9 +235,9 @@ extern "C" void NiFile_GetBufferInfo(NiFile* self, BufferInfo* out)
     out->pvBuffer = self->m_pBuffer;
     void* result = reinterpret_cast<void*(*)(NiFile*)>(self->vtable[8])(self);
     out->uiTotalSize = result;
-    out->f10 = self->f10;
-    out->f18 = self->f18;
-    out->f20 = self->f20;
+    out->f10 = self->m_uiBufferAllocSize;
+    out->f18 = self->m_uiBufferReadSize;
+    out->f20 = self->m_uiPos;
     out->uiStreamPos = reinterpret_cast<void*(*)(NiFile*)>(self->vtable[3])(self);
 }
 }   // namespace ns_NiFile_GetBufferInfo

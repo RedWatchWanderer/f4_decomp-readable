@@ -169,12 +169,12 @@ class BSShaderMaterial
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual unsigned int V6();
+	virtual void Create();
+	virtual void CopyMembers();
+	virtual void ComputeCRC32();
+	virtual void GetDefault();
+	virtual void GetFeature();
+	virtual unsigned int GetType();
 	char pad08[0x4];
 	unsigned __int64 uc;
 	char pad14[0x8];
@@ -200,7 +200,7 @@ unsigned int BSShaderMaterial_ComputeCRC32(BSShaderMaterial* apThis, unsigned in
 	kLocalm28.u14 = 0;
 	kLocalm28.u0 = apThis->uc;
 	kLocalm28.u8 = apThis->u1c;
-	unsigned int r0 = apThis->V6();
+	unsigned int r0 = apThis->GetType();
 	unsigned int uiHash;
 	BSCRC32_GenerateCRC_2(&uiHash, r0, 0);
 	unsigned int uiResult;

@@ -96,7 +96,7 @@ struct Object2
 struct NiNode
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
     uint8_t padc[0xfc];
     __int64 m_uFlags; // +0x108
@@ -200,7 +200,7 @@ void SkyObject::InitSkyObj(Object4* apArg2)
             long count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
             if (count0 == 0)
             {
-                value6->vf1();
+                value6->DeleteThis();
             }
         }
     }
@@ -262,7 +262,7 @@ extern "C" uint64_t MemoryManager_Instance_cbuffer;
 struct NiNode
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 };
@@ -289,13 +289,13 @@ void* SkyObject::SkyObject_scalar_deleting_dtor(uint32_t flags)
         spRoot_m_pObject = 0;
         long count0 = _InterlockedDecrement(&old->m_uiRefCount);
         if (count0 == 0)
-            old->unk08();
+            old->DeleteThis();
     }
 
     NiNode* current = spRoot_m_pObject;
     if (current) {
         if (_InterlockedDecrement(&current->m_uiRefCount) == 0)
-            current->unk08();
+            current->DeleteThis();
     }
 
     if (flags & 1) {

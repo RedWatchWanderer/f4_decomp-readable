@@ -190,12 +190,12 @@ extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* lpAddress, size
 struct MemoryHeap
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl();
+    virtual void DeallocateAlignImpl();
+    virtual void TryAllocateImpl();
     virtual void Hook();
 };
 

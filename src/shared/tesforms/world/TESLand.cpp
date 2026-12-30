@@ -2952,7 +2952,7 @@ struct TESObjectLAND
 
 struct NiPoint3
 {
-	float f0;
+	float x;
 	float y;
 	float z;
 };
@@ -2973,7 +2973,7 @@ void TESObjectLAND::RunGeometryEnum(NiPoint3* apArg1, float afArg2, unsigned __i
 	if ((u28 & 8))
 	{
 	float v0 = apArg1->y;
-	kLocalm18.f0 = apArg1->f0;
+	kLocalm18.f0 = apArg1->x;
 	float v1 = apArg1->z;
 	kLocalm18.f4 = v0;
 	kLocalm18.f8 = v1;
@@ -5332,7 +5332,7 @@ namespace ns_NiPointer_NiAlphaProperty_Release {
 class NiAlphaProperty {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -5346,7 +5346,7 @@ struct Object {
 void Object::NiPointer_NiAlphaProperty_Release(NiAlphaProperty* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+        a_object->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiAlphaProperty_Release

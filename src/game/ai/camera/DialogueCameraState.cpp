@@ -457,8 +457,8 @@ struct Object7;
 struct InputEvent
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual Object2* vf2();
+    virtual void HasIDCode();
+    virtual Object2* QUserEvent();
 };
 
 struct Object2
@@ -513,7 +513,7 @@ bool DialogueCameraState_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
         BSFixedString_ctor_char(&UserEvents_QForward_ForwardStr, "Forward");
         atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
     }
-    Object2* result3 = apArg2->vf2();
+    Object2* result3 = apArg2->QUserEvent();
     if (result3->m0 != UserEvents_QForward_ForwardStr)
     {
         if ((UserEvents_QBack_local_static_guard & 1) == 0)
@@ -522,31 +522,31 @@ bool DialogueCameraState_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
             BSFixedString_ctor_char(&UserEvents_QBack_BackStr, "Back");
             atexit_atonexit(atexit_UserEvents_QBack_BackStr);
         }
-        Object2* result6 = apArg2->vf2();
+        Object2* result6 = apArg2->QUserEvent();
         if (result6->m0 != UserEvents_QBack_BackStr)
         {
             Object3* result7 = UserEvents_QStrafeLeft(UserEvents_QBack_BackStr);
-            Object2* result8 = apArg2->vf2();
+            Object2* result8 = apArg2->QUserEvent();
             Object7* value20 = (Object7*)result7;
             if (result8->m0 != result7->m0)
             {
                 Object4* result9 = UserEvents_QStrafeRight(result7->m0);
-                Object2* result10 = apArg2->vf2();
+                Object2* result10 = apArg2->QUserEvent();
                 Object7* value19 = (Object7*)result9;
                 if (result10->m0 != result9->m0)
                 {
                     Object5* result11 = UserEvents_QMove(result9->m0);
-                    Object2* result12 = apArg2->vf2();
+                    Object2* result12 = apArg2->QUserEvent();
                     Object7* value18 = (Object7*)result11;
                     if (result12->m0 != result11->m0)
                     {
                         Object6* result13 = UserEvents_QLook(result11->m0);
-                        Object2* result14 = apArg2->vf2();
+                        Object2* result14 = apArg2->QUserEvent();
                         Object7* value17 = (Object7*)result13;
                         if (result14->m0 != result13->m0)
                         {
                             Object7* result15 = UserEvents_QTogglePOV(result13->m0);
-                            Object2* result16 = apArg2->vf2();
+                            Object2* result16 = apArg2->QUserEvent();
                             if (result16->m0 != result15->m0)
                             {
                                 return false;
@@ -2123,12 +2123,12 @@ namespace ns_DialogueCameraState_lambda_d4b35411_helper_func_cdecl {
 class BGSBaseAlias {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Slot06();  // slot 6
+    virtual void Load();
+    virtual void InitItem();
+    virtual void QType();
+    virtual void QExternalQuest();
+    virtual void ClearExternalQuest();
+    virtual void UpdateFromExternalAlias();  // slot 6
 };
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
@@ -2136,7 +2136,7 @@ public:
 uint32_t DialogueCameraState_lambda_d4b35411_helper_func_cdecl(BGSBaseAlias* object)
 {
     if (object) {
-        object->Slot06();
+        object->UpdateFromExternalAlias();
     }
     return 1;
 }
@@ -2441,7 +2441,7 @@ struct ThirdPersonState
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -2462,7 +2462,7 @@ void* ThirdPersonState_scalar_deleting_dtor(ThirdPersonState* apArg1, int apArg2
         NiAVObject* value = apArg1->spAnimatedBone;
         if (_InterlockedDecrement((long*)&apArg1->spAnimatedBone->m_uiRefCount) == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     BSFixedString_dtor(&apArg1->mc8);

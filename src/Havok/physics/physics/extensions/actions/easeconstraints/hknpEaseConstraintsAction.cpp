@@ -303,14 +303,14 @@ struct hknpArrayAction {
     uint64_t unk08;
     uint64_t m_userData;
     void* data;
-    uint32_t unk20;
+    uint32_t m_bodyIds_m_size;
     int32_t m_bodyIds_m_capacityAndFlags;
 };
 
 void hknpArrayAction_dtor(hknpArrayAction* buffer)
 {
     int32_t count = buffer->m_bodyIds_m_capacityAndFlags;
-    buffer->unk20 = 0;
+    buffer->m_bodyIds_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;

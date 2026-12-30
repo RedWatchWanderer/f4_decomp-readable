@@ -652,10 +652,10 @@ namespace ns_hkSerializeMultiMap_dtor_hkDataObject_Handle {
 class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 extern char hkContainerHeapAllocator_s_alloc;
@@ -666,20 +666,20 @@ struct Object {
     void* data;
     uint32_t unk08;
     int32_t count;
-    uint8_t unk10[16];
+    uint8_t blockFree[16];
 };
 
 void hkSerializeMultiMap_dtor_hkDataObject_Handle(Object* buffer)
 {
     hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-    hkMapBase_clearAndDeallocate_int(&buffer->unk10, allocator);
+    hkMapBase_clearAndDeallocate_int(&buffer->blockFree, allocator);
     int32_t count = buffer->count;
     buffer->unk08 = 0;
     if (count >= 0)
     {
         uint32_t masked = static_cast<uint32_t>(count) & 0x3fffffffu;
         uint32_t scaled = masked + (masked << 1);
-        allocator->unk20(buffer->data, scaled << 3);
+        allocator->bufFree(buffer->data, scaled << 3);
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
@@ -1695,7 +1695,7 @@ template void hkMapBase<hkDataObject_Handle, int, hkMapOperations<hkDataObject_H
 namespace ns_hkMapBase_clearAndDeallocate_hkDataObject_Handle_hkMapOperations {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
+    virtual void blockAlloc();
     virtual void Append(void* data, uint32_t size);
 };
 
@@ -1735,8 +1735,8 @@ struct BuilderState
 struct hkMemoryAllocator
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10(void* buffer, uint32_t bytes) = 0;
+    virtual void blockAlloc() = 0;
+    virtual void blockFree(void* buffer, uint32_t bytes) = 0;
 };
 
 void hkMapBase_clear_Copier(BuilderState* state, hkMemoryAllocator* sink);
@@ -1748,7 +1748,7 @@ void hkMapBase_clearAndDeallocate_Copier(BuilderState* state, hkMemoryAllocator*
     if (!(state->flags & 0x80000000))
     {
         uint32_t bytes = ((uint32_t)state->count + 1) * 40u;
-        sink->unk10(state->buffer, bytes);
+        sink->blockFree(state->buffer, bytes);
     }
 
     state->count = -1;
@@ -4459,7 +4459,7 @@ struct ThreadData {
 struct hkPackfileData {
     virtual void LocalUnk00();
     virtual void unk08();
-    virtual void unk10();
+    virtual void getClassType();
     virtual void release();
 
     union {

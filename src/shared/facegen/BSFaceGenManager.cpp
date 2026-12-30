@@ -1713,7 +1713,7 @@ struct TESNPC {
 
 struct BSFaceGenNiNode {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -1725,7 +1725,7 @@ static inline void ReleaseRef(BSFaceGenNiNode* object)
 {
     long count0 = _InterlockedDecrement(&object->m_uiRefCount);
     if (count0 == 0)
-        object->unk08();
+        object->DeleteThis();
 }
 
 extern bool BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str;
@@ -2358,13 +2358,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 

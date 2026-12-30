@@ -361,9 +361,9 @@ class ID3D11Buffer
 {
 
 public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
 class Type
@@ -389,18 +389,18 @@ class ID3D11DeviceContext
 {
 
 public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
 class ID3D11Device
 {
 
 public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
 extern char Scaleform_Render_D3D1x_MeshCache_vftable_CacheBase[];
@@ -419,7 +419,7 @@ void Scaleform_Render_D3D1x_MeshCache_dtor(MeshCache* apThis)
 	ID3D11Buffer* p2182 = apThis->p218;
 	if (p2182)
 	{
-	p2182->V2();
+	p2182->Release();
 	}
 	apThis->p198 = Scaleform_Render_D3D1x_MeshBufferSet_vftable;
 	Scaleform_AllocAddr_dtor(&apThis->k1b8);
@@ -430,12 +430,12 @@ void Scaleform_Render_D3D1x_MeshCache_dtor(MeshCache* apThis)
 	ID3D11DeviceContext* pa82 = apThis->pa8;
 	if (pa82)
 	{
-	pa82->V2();
+	pa82->Release();
 	}
 	ID3D11Device* pa02 = apThis->pa0;
 	if (pa02)
 	{
-	pa02->V2();
+	pa02->Release();
 	}
 	Scaleform_Render_MeshCache_dtor(apThis);
 }
@@ -1347,9 +1347,9 @@ namespace ns_Scaleform_Ptr_ID3D11Buffer_Clear {
 // src: reasoned (name unknown)
 class ID3D11Buffer {
 public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();  // 10
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();  // 10
 };
 
 struct Object {
@@ -1361,7 +1361,7 @@ struct Object {
 void Object::Scaleform_Ptr_ID3D11Buffer_Clear()
 {
     if (object) {
-        object->Unk02();
+        object->Release();
     }
     object = 0;
 }
@@ -1373,9 +1373,9 @@ namespace ns_Scaleform_Ptr_ID3D11Device_Clear {
 // src: reasoned (name unknown)
 class ID3D11Device {
 public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();  // 10
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();  // 10
 };
 
 struct Object {
@@ -1387,7 +1387,7 @@ struct Object {
 void Object::Scaleform_Ptr_ID3D11Device_Clear()
 {
     if (object) {
-        object->Unk02();
+        object->Release();
     }
     object = 0;
 }
@@ -1399,9 +1399,9 @@ namespace ns_Scaleform_Ptr_ID3D11DeviceContext_Clear {
 // src: reasoned (name unknown)
 class ID3D11DeviceContext {
 public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();  // 10
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();  // 10
 };
 
 struct Object {
@@ -1413,7 +1413,7 @@ struct Object {
 void Object::Scaleform_Ptr_ID3D11DeviceContext_Clear()
 {
     if (object) {
-        object->Unk02();
+        object->Release();
     }
     object = 0;
 }
@@ -1784,21 +1784,21 @@ class ID3D11DeviceContext
 {
 
 public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual unsigned int V14(unsigned __int64, unsigned int, unsigned int, unsigned int, void*);
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+	virtual void GetDevice();
+	virtual void GetPrivateData();
+	virtual void SetPrivateData();
+	virtual void SetPrivateDataInterface();
+	virtual void VSSetConstantBuffers();
+	virtual void PSSetShaderResources();
+	virtual void PSSetShader();
+	virtual void PSSetSamplers();
+	virtual void VSSetShader();
+	virtual void DrawIndexed();
+	virtual void Draw();
+	virtual unsigned int Map(unsigned __int64, unsigned int, unsigned int, unsigned int, void*);
 };
 
 struct D3D11_MAPPED_SUBRESOURCE
@@ -1817,7 +1817,7 @@ struct Object
 
 unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_IndexBuffer(Object* apThis, ID3D11DeviceContext* apArg1)
 {
-	unsigned int k482 = apArg1->V14(apThis->u40, 0, 5, 0, &apThis->k48);
+	unsigned int k482 = apArg1->Map(apThis->u40, 0, 5, 0, &apThis->k48);
 	if ((int)((unsigned int)k482) >= 0)
 	{
 	unsigned __int64 k483 = *(unsigned __int64*)&apThis->k48;
@@ -1837,21 +1837,21 @@ class ID3D11DeviceContext
 {
 
 public:
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual unsigned int V14(unsigned __int64, unsigned int, unsigned int, unsigned int, void*);
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+	virtual void GetDevice();
+	virtual void GetPrivateData();
+	virtual void SetPrivateData();
+	virtual void SetPrivateDataInterface();
+	virtual void VSSetConstantBuffers();
+	virtual void PSSetShaderResources();
+	virtual void PSSetShader();
+	virtual void PSSetSamplers();
+	virtual void VSSetShader();
+	virtual void DrawIndexed();
+	virtual void Draw();
+	virtual unsigned int Map(unsigned __int64, unsigned int, unsigned int, unsigned int, void*);
 };
 
 struct D3D11_MAPPED_SUBRESOURCE
@@ -1870,7 +1870,7 @@ struct Object
 
 unsigned char Scaleform_Render_D3D1x_MeshBufferImpl_DoLock_VertexBuffer(Object* apThis, ID3D11DeviceContext* apArg1)
 {
-	unsigned int k482 = apArg1->V14(apThis->u40, 0, 5, 0, &apThis->k48);
+	unsigned int k482 = apArg1->Map(apThis->u40, 0, 5, 0, &apThis->k48);
 	if ((int)((unsigned int)k482) >= 0)
 	{
 	unsigned __int64 k483 = *(unsigned __int64*)&apThis->k48;
@@ -3273,35 +3273,35 @@ bool MeshCache::SetParams(const MeshCacheParams& argParams)
 namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_IndexBuffer {
 struct Object
 {
-    uint8_t unknown000[0x28];
+    uint8_t QueryInterface[0x28];
     uint64_t unknown028;
-    uint8_t unknown030[0x10];
+    uint8_t SetPrivateDataInterface[0x10];
     uint64_t unknown040;
 };
 
 struct ID3D11DeviceContext
 {
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078(uint64_t value, int mode);
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetDevice();
+    virtual void GetPrivateData();
+    virtual void SetPrivateData();
+    virtual void SetPrivateDataInterface();
+    virtual void VSSetConstantBuffers();
+    virtual void PSSetShaderResources();
+    virtual void PSSetShader();
+    virtual void PSSetSamplers();
+    virtual void VSSetShader();
+    virtual void DrawIndexed();
+    virtual void Draw();
+    virtual void Map();
+    virtual void Unmap(uint64_t value, int mode);
 };
 
 void Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_IndexBuffer(Object* object, ID3D11DeviceContext* target)
 {
-    target->unknown078(object->unknown040, 0);
+    target->Unmap(object->unknown040, 0);
     object->unknown028 = 0;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_Unlock_IndexBuffer

@@ -148,14 +148,14 @@ struct Sun
 struct NiNode
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
 struct NiBillboardNode
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -169,7 +169,7 @@ struct Object4
 struct BSTriShape
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -190,7 +190,7 @@ struct Object7
 struct NiDirectionalLight
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -204,7 +204,7 @@ struct Object9
 struct BSShaderAccumulator
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -222,7 +222,7 @@ void Sun_dtor(Sun* apThis)
         long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     if (apThis->spSunBaseNode_m_pObject != 0)
@@ -231,7 +231,7 @@ void Sun_dtor(Sun* apThis)
         apThis->spSunBaseNode_m_pObject = 0;
         if (_InterlockedDecrement((long*)&value3->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if (apThis->spSunGlareNode_m_pObject != 0)
@@ -249,7 +249,7 @@ void Sun_dtor(Sun* apThis)
         apThis->spSunBase_m_pObject = 0;
         if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
         {
-            value7->vf1();
+            value7->DeleteThis();
         }
     }
     if (apThis->spSunQuery_m_pObject != 0)
@@ -276,7 +276,7 @@ void Sun_dtor(Sun* apThis)
         apThis->spLight_m_pObject = 0;
         if (_InterlockedDecrement((long*)&value13->m_uiRefCount) == 0)
         {
-            value13->vf1();
+            value13->DeleteThis();
         }
     }
     if (apThis->spCloudLight_m_pObject != 0)
@@ -294,7 +294,7 @@ void Sun_dtor(Sun* apThis)
         apThis->spSunAccumulator_m_pObject = 0;
         if (_InterlockedDecrement((long*)&value17->m_uiRefCount) == 0)
         {
-            value17->vf1();
+            value17->DeleteThis();
         }
     }
     if (apThis->spSunAccumulator_m_pObject != 0)
@@ -302,7 +302,7 @@ void Sun_dtor(Sun* apThis)
         BSShaderAccumulator* value19 = apThis->spSunAccumulator_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunAccumulator_m_pObject->m_uiRefCount) == 0)
         {
-            value19->vf1();
+            value19->DeleteThis();
         }
     }
     if (apThis->spCloudLight_m_pObject != 0)
@@ -318,7 +318,7 @@ void Sun_dtor(Sun* apThis)
         NiDirectionalLight* value23 = apThis->spLight_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spLight_m_pObject->m_uiRefCount) == 0)
         {
-            value23->vf1();
+            value23->DeleteThis();
         }
     }
     if (apThis->spSunGlare_m_pObject != 0)
@@ -342,7 +342,7 @@ void Sun_dtor(Sun* apThis)
         BSTriShape* value29 = apThis->spSunBase_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunBase_m_pObject->m_uiRefCount) == 0)
         {
-            value29->vf1();
+            value29->DeleteThis();
         }
     }
     if (apThis->spSunGlareNode_m_pObject != 0)
@@ -358,7 +358,7 @@ void Sun_dtor(Sun* apThis)
         NiBillboardNode* value33 = apThis->spSunBaseNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunBaseNode_m_pObject->m_uiRefCount) == 0)
         {
-            value33->vf1();
+            value33->DeleteThis();
         }
     }
     SkyObject_dtor(apThis);

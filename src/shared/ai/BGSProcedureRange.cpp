@@ -344,15 +344,15 @@ void BGSProcedureRange_DoDynamicRanging(void*, void*);
 
 struct BGSProcedureRange {
     virtual void v0() {}
-    virtual void v1() {}
-    virtual void v2() {}
-    virtual void v3() {}
-    virtual void v4() {}
-    virtual void v5() {}
-    virtual void v6() {}
-    virtual void v7() {}
-    virtual void v8() {}
-    virtual void v9(void* arg) = 0;
+    virtual void Copy() {}
+    virtual void Compare() {}
+    virtual void Save() {}
+    virtual void Load() {}
+    virtual void InitItem() {}
+    virtual void Validate() {}
+    virtual void ValidateExecState() {}
+    virtual void CreateExecState() {}
+    virtual void InitExecState(void* arg) = 0;
 };
 
 struct BGSProcessParams {
@@ -366,7 +366,7 @@ struct BGSProcessContext {
 
 void BGSProcedureRange_Process(BGSProcedureRange* self, BGSProcessContext* arContext)
 {
-    self->v9(arContext);
+    self->InitExecState(arContext);
     int v = arContext->rParams->eProcessLevel;
     if (v < 0)
         return;

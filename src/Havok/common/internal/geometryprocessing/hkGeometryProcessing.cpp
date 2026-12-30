@@ -4282,9 +4282,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkgpIndexedMesh {
 class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 

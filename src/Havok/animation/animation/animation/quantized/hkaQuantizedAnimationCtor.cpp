@@ -927,15 +927,15 @@ void hkaQuantizedAnimationBuilder_quantizeQuaternion(void* apArg1, void* apArg2)
 namespace ns_hkMemoryAllocator_bufAlloc_hkaQuantizedAnimationBuilder_Range {
 struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* value);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* value);
 };
 
 void* hkMemoryAllocator_bufAlloc_hkaQuantizedAnimationBuilder_Range(hkMemoryAllocator* object, uint32_t& value)
 {
     int scaled = value << 5;
-    void* result = object->unknown018(&scaled);
+    void* result = object->bufAlloc(&scaled);
     value = scaled / 32;
     return result;
 }

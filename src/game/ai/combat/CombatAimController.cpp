@@ -821,18 +821,18 @@ namespace ns_CombatAimController_TargetChanged {
 class CombatAimController {
 public:
     virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
+    virtual void DeleteThis() = 0;
+    virtual void GetObjectType() = 0;
+    virtual void SaveGame() = 0;
+    virtual void LoadGame() = 0;
     virtual void Slot5() = 0;
     virtual void Slot6() = 0;
     virtual void Slot7() = 0;
     virtual void Slot8() = 0;
     virtual void Slot9() = 0;
     virtual void Slot10() = 0;
-    virtual void Slot11() = 0;
-    virtual void Slot12() = 0;
+    virtual void CheckExactAim() = 0;
+    virtual void GetTargetLocation() = 0;
     virtual void OnFlagsCleared() = 0;
 
     uint8_t pad8[0x1c];
@@ -1548,8 +1548,8 @@ struct MeleeTargetData {
 // src: RTTI (.?AVCombatMeleeAimController@@, a CombatAimController); slot 8 does the work
 class CombatMeleeAimController {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v00(); virtual void DeleteThis(); virtual void GetObjectType(); virtual void SaveGame();
+    virtual void LoadGame(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual bool v08(void* argument, void* actorData);
 };
 
@@ -2149,18 +2149,18 @@ class CombatProjectileAimController
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Unk_05();
     virtual void Unk_06();
     virtual void Unk_07();
     virtual void Unk_08();
     virtual void Unk_09();
     virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
+    virtual void CheckExactAim();
+    virtual void GetTargetLocation();
     virtual void Refresh();
 
     void CombatProjectileAimController_CheckFiringArc(float a_delta);
@@ -2200,10 +2200,10 @@ struct Point
 struct CombatProjectileAimController
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void unk05();
     virtual void unk06();
     virtual void unk07();

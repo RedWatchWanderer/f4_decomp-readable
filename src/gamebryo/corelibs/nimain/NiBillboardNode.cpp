@@ -547,10 +547,10 @@ struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual uint64_t unknown028(uint64_t value, uint64_t count);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -563,7 +563,7 @@ struct NiStream
 void NiStreamLoadBinary_NiTFlags_unsigned_short_NiBillboardNode(NiStream* object, uint64_t value)
 {
     NiBinaryStream* subObject = object->m_pkIstr;
-    uint64_t result = subObject->unknown028(value, 2);
+    uint64_t result = subObject->DoRead(value, 2);
     subObject->m_uiAbsoluteCurrentPos += result;
 }
 }   // namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiBillboardNode

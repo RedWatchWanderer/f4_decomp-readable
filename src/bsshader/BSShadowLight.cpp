@@ -782,14 +782,14 @@ struct ShadowMapData
 struct BSShaderAccumulator
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
 struct NiCamera
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -807,7 +807,7 @@ void* BSShadowLight_ShadowMapData_scalar_deleting_dtor(ShadowMapData* apArg1, in
         long count0 = _InterlockedDecrement((long*)&apArg1->m48->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     if (apArg1->m40 != 0)
@@ -815,7 +815,7 @@ void* BSShadowLight_ShadowMapData_scalar_deleting_dtor(ShadowMapData* apArg1, in
         NiCamera* value2 = apArg1->m40;
         if (_InterlockedDecrement((long*)&apArg1->m40->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

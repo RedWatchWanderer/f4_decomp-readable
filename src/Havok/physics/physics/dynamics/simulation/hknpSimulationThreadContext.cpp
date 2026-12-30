@@ -262,10 +262,10 @@ void hkBlockStreamBase_Stream_clear(void* subobject, void* arg);
 struct hknpConstraintSolver {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void allocateTemps() = 0;
+    virtual void solveJacobians() = 0;
     virtual void slot6() = 0;
     virtual void slot7() = 0;
     virtual void unregister(void* list, int flags) = 0;

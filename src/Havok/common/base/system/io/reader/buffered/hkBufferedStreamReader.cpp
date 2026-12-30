@@ -30,13 +30,13 @@ struct hkStreamReader
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void* vf8(hkStreamReader*, int);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
+    virtual void read();
+    virtual void skip();
+    virtual void peek();
+    virtual void* isSeekTellSupported(hkStreamReader*, int);
 };
 
 extern unsigned char hkBufferedStreamReader_vftable[];
@@ -62,7 +62,7 @@ hkBufferedStreamReader* hkBufferedStreamReader_ctor(hkBufferedStreamReader* apAr
     apArg1->m8 = 0xffff0001;
     apArg1->m_stream = apArg2;
     apArg1->m0 = hkBufferedStreamReader_vftable;
-    apArg1->m18 = (apArg2->vf8(apArg2, apArg3));
+    apArg1->m18 = (apArg2->isSeekTellSupported(apArg2, apArg3));
     hkBufferedStreamReader_Buffer_ctor(&apArg1->m20, apArg3);
     HkAddReference(apArg1->m_stream);
     return apArg1;
@@ -497,10 +497,10 @@ struct hkStreamReader
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual Object2* vf4(void*, int);
-    virtual int vf5(void*, int);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual Object2* isOk(void*, int);
+    virtual int read(void*, int);
 };
 
 struct Object2
@@ -512,7 +512,7 @@ struct Object2
 int refillBuffer(hkStreamReader* apArg1, void* apArg2, int apArg3)
 {
     __int64 tmp;
-    Object2* result = (Object2*)(apArg1->vf4(&tmp, apArg3));
+    Object2* result = (Object2*)(apArg1->isOk(&tmp, apArg3));
     if (result->m0 == 0)
     {
         return 0;
@@ -526,7 +526,7 @@ int refillBuffer(hkStreamReader* apArg1, void* apArg2, int apArg3)
         int result2;
         do
         {
-            result2 = apArg1->vf5((uint8_t*)apArg2 + (__int64)cur2, cur);
+            result2 = apArg1->read((uint8_t*)apArg2 + (__int64)cur2, cur);
             if ((int)result2 <= 0)
             {
                 return cur2;

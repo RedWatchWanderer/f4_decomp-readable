@@ -73,7 +73,7 @@ struct Object3
 struct BSMultiBoundRoom
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount;
 };
 
@@ -124,7 +124,7 @@ void BSPortalGraphEntry_dtor(BSPortalGraphEntry* apArg1)
         long refCount = _InterlockedDecrement((long*)&root->m_uiRefCount);
         if (refCount == 0)
         {
-            root->vf1();
+            root->DeleteThis();
         }
     }
     thisPtr->pPortalGraph = 0;
@@ -137,7 +137,7 @@ void BSPortalGraphEntry_dtor(BSPortalGraphEntry* apArg1)
         long refCount = _InterlockedDecrement((long*)&root2->m_uiRefCount);
         if (refCount == 0)
         {
-            root2->vf1();
+            root2->DeleteThis();
         }
     }
     BSTArray_NiPointer_BSMultiBoundRoom_BSTArrayHeapAllocator_dtor(&thisPtr->lMultiBoundRoomAccumList_pBuffer);

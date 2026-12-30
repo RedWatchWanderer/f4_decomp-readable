@@ -375,11 +375,11 @@ namespace ns_BGSPackageDataList_RemapInterruptData {
 struct IPackageData
 {
     virtual void unknown0();
-    virtual void unknown8();
-    virtual void unknown10();
-    virtual void unknown18();
-    virtual void unknown20();
-    virtual void unknown28();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Validate();
     virtual void Notify(unsigned int a, unsigned int b, unsigned int* value);
 };
 
@@ -682,13 +682,13 @@ namespace ns_BGSPackageDataList_LoadGame {
 class IPackageData {
 public:
     virtual void DeleteThis(uint32_t flags);  // 0
-    virtual void Unk01();
+    virtual void InitItem();
     virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Validate();
+    virtual void RemapInterruptData();
+    virtual void SaveGame();
     virtual void Load(void* stream);          // 8
 };
 

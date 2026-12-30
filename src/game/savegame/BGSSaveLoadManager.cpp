@@ -9269,12 +9269,12 @@ namespace ns_BSSaveDataSystemUtility_QActive {
 struct BSSaveDataSystemUtility {
     uint64_t unk00;
     uint64_t pSaveDataEventCallback;
-    uint8_t unk10;
+    uint8_t bIsActive;
     unsigned int QActive();
 };
 
 unsigned int BSSaveDataSystemUtility::QActive() {
-    return unk10;
+    return bIsActive;
 }
 }   // namespace ns_BSSaveDataSystemUtility_QActive
 

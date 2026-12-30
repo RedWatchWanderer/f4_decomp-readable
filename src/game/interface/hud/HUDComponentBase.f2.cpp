@@ -10,13 +10,13 @@ extern float real_42c80000;
 struct HUDComponentBase
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual bool unk38();
+    virtual void AppendShaderFXInfos();
+    virtual void ProcessHUDMessage();
+    virtual void Reinitialize();
+    virtual void UpdateDisplayObject();
+    virtual void UpdateHUDMode();
+    virtual void SetColor();
+    virtual bool CanBeVisible();
 
     uint8_t unk08Bytes[0xe0];
     float fFadePerSecond;
@@ -47,7 +47,7 @@ void HUDComponentBase_UpdateDisplayObject(HUDComponentBase* object)
             object->eFadeState = increasing ? 0 : 1;
         BSGFxDisplayObjectScopedUpdate_dtor(&solver);
     }
-    if (object->unk38())
+    if (object->CanBeVisible())
     {
         if (object->eFadeState != 0)
             object->eFadeState = 2;

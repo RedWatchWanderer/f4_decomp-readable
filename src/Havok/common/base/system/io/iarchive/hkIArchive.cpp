@@ -239,16 +239,16 @@ struct hkStreamReader
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
+    virtual void read();
 };
 
 
 void hkIArchive::readRaw()
 {
-    m_streamReader->vf5();
+    m_streamReader->read();
 }
 }   // namespace ns_hkIArchive_readRaw
 

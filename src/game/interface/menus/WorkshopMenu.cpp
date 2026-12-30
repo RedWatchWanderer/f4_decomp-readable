@@ -634,63 +634,63 @@ namespace ns_WorkshopMenu_PlaceAndAttachItem {
 struct NiNode
 {
     virtual void slot00();
-    virtual void slot01();
-    virtual void slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void slot03();
     virtual void slot04();
-    virtual void slot05();
-    virtual void slot06();
-    virtual void slot07();
-    virtual void slot08();
-    virtual void slot09();
-    virtual void slot0A();
-    virtual void slot0B();
-    virtual void slot0C();
-    virtual void slot0D();
-    virtual void slot0E();
-    virtual void slot0F();
-    virtual void slot10();
-    virtual void slot11();
-    virtual void slot12();
-    virtual void slot13();
-    virtual void slot14();
-    virtual void slot15();
-    virtual void slot16();
-    virtual void slot17();
-    virtual void slot18();
-    virtual void slot19();
-    virtual void slot1A();
-    virtual void slot1B();
-    virtual void slot1C();
-    virtual void slot1D();
-    virtual void slot1E();
-    virtual void slot1F();
-    virtual void slot20();
-    virtual void slot21();
-    virtual void slot22();
-    virtual void slot23();
-    virtual void slot24();
-    virtual void slot25();
-    virtual void slot26();
-    virtual void slot27();
-    virtual void slot28();
-    virtual void slot29();
-    virtual void slot2A();
-    virtual void slot2B();
-    virtual void slot2C();
-    virtual void slot2D();
-    virtual void slot2E();
-    virtual void slot2F();
-    virtual void slot30();
-    virtual void slot31();
-    virtual void slot32();
-    virtual void slot33();
-    virtual void slot34();
-    virtual void slot35();
-    virtual void slot36();
-    virtual void slot37();
-    virtual void slot38();
-    virtual void slot39();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void UpdateControllers();
+    virtual void PerformOp();
+    virtual void AttachProperty();
+    virtual void SetMaterialNeedsUpdate();
+    virtual void SetDefaultMaterialNeedsUpdateFlag();
+    virtual void SetAppCulled();
+    virtual void GetObjectByName();
+    virtual void SetSelectiveUpdateFlags();
+    virtual void UpdateDownwardPass();
+    virtual void UpdateSelectedDownwardPass();
+    virtual void UpdateRigidDownwardPass();
+    virtual void UpdateWorldBound();
+    virtual void UpdateWorldData();
+    virtual void UpdateTransformAndBounds();
+    virtual void UpdateTransforms();
+    virtual void PreAttachUpdate();
+    virtual void PostAttachUpdate();
+    virtual void OnVisible();
     virtual void Notify(void* item, bool flag);
 };
 
@@ -5266,13 +5266,13 @@ struct Context
 struct BGSKeywordForm
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
+    virtual void GetFormComponentType() = 0;
+    virtual void InitializeDataComponent() = 0;
+    virtual void ClearDataComponent() = 0;
+    virtual void InitComponent() = 0;
     virtual void unk28() = 0;
     virtual void unk30() = 0;
-    virtual void* unk38() = 0;
+    virtual void* GetDefaultKeyword() = 0;
     uint64_t reserved;
     Element** pKeywordsA;
     uint32_t uiNumKeywords;
@@ -5317,7 +5317,7 @@ void BGSKeywordForm_ForEachKeyword_lambda_000af948(BGSKeywordForm* container, Co
             index = container->uiNumKeywords;
         ++index;
     }
-    void* next = container->unk38();
+    void* next = container->GetDefaultKeyword();
     if (next != 0)
         WorkshopMenu_lambda_000af948_operator_call(context, next);
 }
@@ -5537,13 +5537,13 @@ struct WorkshopMenuNode
 struct BGSKeywordForm
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk28();
     virtual void unk30();
-    virtual void* unk38();
+    virtual void* GetDefaultKeyword();
     uint64_t opaque08;
     void** pKeywordsA;
     uint32_t uiNumKeywords;
@@ -5593,7 +5593,7 @@ void BGSKeywordForm_ForEachKeyword_lambda_e9665da7(BGSKeywordForm* owner, Contex
         if (*ctx->flag50Ptr != 1)
             index = owner->uiNumKeywords;
     }
-    void* result = owner->unk38();
+    void* result = owner->GetDefaultKeyword();
     if (result)
         WorkshopMenu_lambda_e9665da7_operator_call(ctx, result);
 }
@@ -5935,13 +5935,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -7431,7 +7431,7 @@ struct WorkshopMenuGeometry
 struct NiNode
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -7457,7 +7457,7 @@ void* WorkshopMenuGeometry_scalar_deleting_dtor(WorkshopMenuGeometry* apArg1, in
         long count0 = _InterlockedDecrement((long*)&apArg1->spDisplay3DRoot->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     if (apArg1->spdbGlass != 0)

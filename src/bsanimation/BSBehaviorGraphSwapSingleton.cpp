@@ -1774,7 +1774,7 @@ class IDDQueueCollection
 {
 
 public:
-	virtual unsigned char V0();
+	virtual unsigned char IsDeletingDefferred();
 public:
     void AddToQueue(unsigned __int64 auiArg1, Arg2* apArg2);
 };
@@ -1796,7 +1796,7 @@ void CleanupQueue_CleanupNow_GlobalTransitionDataQueuePolicy(Arg2*, unsigned __i
 
 void IDDQueueCollection::AddToQueue(unsigned __int64 auiArg1, Arg2* apArg2)
 {
-	unsigned char r0 = V0();
+	unsigned char r0 = IsDeletingDefferred();
 	if ((unsigned char)r0)
 	{
 	unsigned int v0 = etMemContextS;
@@ -2189,15 +2189,15 @@ bool BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton(ChainTable* table,
 namespace ns_hkMemoryAllocator_bufAlloc_int {
 struct hkMemoryAllocator {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void* unknown018(int* value);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void* bufAlloc(int* value);
 };
 
 void* hkMemoryAllocator_bufAlloc_int(hkMemoryAllocator* object, int& value)
 {
     int scaled = value * 4;
-    void* result = object->unknown018(&scaled);
+    void* result = object->bufAlloc(&scaled);
     value = scaled / 4;
     return result;
 }
@@ -7247,9 +7247,9 @@ class hkbSymbolIdMap
 public:
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual uint32_t unknown020(uint32_t value);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual uint32_t getExternal(uint32_t value);
 };
 
 class hkbBehaviorGraph
@@ -7266,7 +7266,7 @@ uint32_t hkbBehaviorGraph::getExternalEventId(uint32_t value)
     hkbSymbolIdMap* target = m_eventIdMap;
     if (target == NULL)
         return value;
-    return target->unknown020(value);
+    return target->getExternal(value);
 }
 }   // namespace ns_hkbBehaviorGraph_getExternalEventId
 
@@ -7289,10 +7289,10 @@ struct hkbSymbolIdMap
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual uint32_t unknown028();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getExternal();
+    virtual uint32_t getInternal();
 };
 
 struct hkbBehaviorGraph
@@ -7307,7 +7307,7 @@ uint32_t hkbBehaviorGraph::getInternalEventId(uint32_t value)
     hkbSymbolIdMap* node = m_eventIdMap;
     if (node == NULL)
         return value;
-    return node->unknown028();
+    return node->getInternal();
 }
 }   // namespace ns_hkbBehaviorGraph_getInternalEventId
 

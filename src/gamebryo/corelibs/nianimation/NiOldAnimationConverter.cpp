@@ -223,7 +223,7 @@ struct Object2
 struct NiFloatData
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -277,7 +277,7 @@ void NiFloatInterpolator::SetKeys(void* apArg2, int apArg3, int apArg4)
                     long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value7->vf1();
+                        value7->DeleteThis();
                     }
                 }
             }
@@ -322,7 +322,7 @@ struct Object2
 struct NiPosData
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -376,7 +376,7 @@ void NiPoint3Interpolator::SetKeys(void* apArg2, int apArg3, int apArg4)
                     long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value7->vf1();
+                        value7->DeleteThis();
                     }
                 }
             }

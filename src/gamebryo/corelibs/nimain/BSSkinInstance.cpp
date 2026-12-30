@@ -916,10 +916,10 @@ class NiBinaryStream {
 public:
     virtual void Unk00();
     virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Write(const void* buffer, uint64_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
@@ -936,10 +936,10 @@ public:
     virtual void Unk20();
     virtual void Unk28();
     virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
+    virtual void RegisterFixedString();
+    virtual void RegisterSaveObject();
+    virtual void ChangeObject();
+    virtual void GetLinkIDFromObject();
     virtual void WriteObject(SaveObject* object);
 
     uint64_t unk008;

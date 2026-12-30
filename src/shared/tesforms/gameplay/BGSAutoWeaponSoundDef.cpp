@@ -466,12 +466,12 @@ struct BGSSoundDescriptorForm
 struct BGSAutoWeaponSoundDef
 {
     uint8_t unknown000[0x18];
-    BGSSoundDescriptorForm* unknown018;
+    BGSSoundDescriptorForm* pBaseDescriptor;
 };
 
 bool BGSAutoWeaponSoundDef_DoAudibilityTest(BGSAutoWeaponSoundDef* object)
 {
-    BGSSoundDescriptorForm* container = object->unknown018;
+    BGSSoundDescriptorForm* container = object->pBaseDescriptor;
     if (container != NULL && container->unknown020.unknown018())
         return true;
     return false;

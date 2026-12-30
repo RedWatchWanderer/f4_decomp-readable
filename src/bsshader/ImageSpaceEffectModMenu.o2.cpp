@@ -73,7 +73,7 @@ struct Object4
 struct NiTexture
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -132,7 +132,7 @@ void ImageSpaceEffectModMenu_dtor(ImageSpaceEffectModMenu* apArg1)
         long count0 = _InterlockedDecrement((long*)&apArg1->spVScanTexture->m_uiRefCount);
         if (count0 == 0)
         {
-            value7->vf1();
+            value7->DeleteThis();
         }
     }
     if (apArg1->spEffectsTexture != 0)

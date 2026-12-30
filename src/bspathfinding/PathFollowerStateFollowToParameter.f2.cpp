@@ -95,7 +95,7 @@ struct IAgentQuery {
 };
 struct IMovementControllerRegisterInterface {
   virtual void vf0();
-  virtual void vf1();
+  virtual void RegisterInterface();
   virtual void vf2();
   virtual IAgentQuery *Query(const void *apType);
 };

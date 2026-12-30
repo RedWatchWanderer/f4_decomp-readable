@@ -2620,9 +2620,9 @@ namespace ns_hkArrayBase_hkaBoneAttachment_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -2646,9 +2646,9 @@ namespace ns_hkArrayBase_hkbCharacter_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -3019,7 +3019,7 @@ class hkbDockingDriver
 public:
     virtual ~hkbDockingDriver();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -3061,7 +3061,7 @@ class hkbFootIkDriver
 public:
     virtual ~hkbFootIkDriver();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -3134,7 +3134,7 @@ class hkbRagdollDriver
 public:
     virtual ~hkbRagdollDriver();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union

@@ -1840,7 +1840,7 @@ struct ThreadData
 struct hkbRagdollControllerInstanceSetup
 {
     uint64_t m_context;
-    void* unk08;
+    void* m_ragdollInterface;
 };
 
 void* hkbnpRagdollPoweredConstraintController_ctor(void* target, void* item);
@@ -1854,7 +1854,7 @@ static inline void* Acquire()
 void* hkbnpPhysicsInterface_createRagdollController(void* owner, const int8_t* selector, hkbRagdollControllerInstanceSetup* source)
 {
     int value = *selector;
-    void* item = source->unk08;
+    void* item = source->m_ragdollInterface;
     switch (value)
     {
     case 2:
@@ -7043,25 +7043,25 @@ struct hkbPhysicsInterface
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14(void*, void*, void*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void createRagdollInterface();
+    virtual void createCharacterController();
+    virtual void createRagdollController();
+    virtual void isRigidBodyInWorld();
+    virtual void isCollisionEnabled();
+    virtual void getGravity();
+    virtual void step();
+    virtual void endFrame();
+    virtual void getRigidBodyCenterOfMassImpl();
+    virtual void setRigidBodyTransformImpl();
+    virtual void getRigidBodyTransformImpl(void*, void*, void*);
 };
 
 
 void hkbPhysicsInterface_getRigidBodyFutureTransformImpl(hkbPhysicsInterface* apArg1, void* apArg2, void* apArg3, void* apArg4)
 {
-    apArg1->vf14(apArg2, apArg4, apArg4);
+    apArg1->getRigidBodyTransformImpl(apArg2, apArg4, apArg4);
 }
 }   // namespace ns_hkbPhysicsInterface_getRigidBodyFutureTransformImpl
 
@@ -7447,7 +7447,7 @@ class hknpShape
 public:
     virtual ~hknpShape();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -7489,7 +7489,7 @@ class hkBlockStreamAllocator
 public:
     virtual ~hkBlockStreamAllocator();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -7531,7 +7531,7 @@ class hknpGroupCollisionFilter
 public:
     virtual ~hknpGroupCollisionFilter();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union

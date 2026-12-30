@@ -3066,7 +3066,7 @@ struct BSNavmeshObstacleUndoData
 struct BSNavmeshObstacleData
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -3118,7 +3118,7 @@ void* BSNavmeshObstacleUndoData_dtor(BSNavmeshObstacleUndoData* apArg1)
         long count0 = _InterlockedDecrement((long*)&apArg1->spObstacle->m_uiRefCount);
         if (count0 == 0)
         {
-            value16->vf1();
+            value16->DeleteThis();
         }
     }
     apArg1->m0 = NiRefObject_vftable;

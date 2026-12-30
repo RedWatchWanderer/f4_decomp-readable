@@ -7335,10 +7335,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(Result* a_result, v
 class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Result** a_result);  // 20
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
 
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_BuildABot(void* a_arg);
 };
@@ -7346,7 +7346,7 @@ public:
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_BuildABot(void* a_arg)
 {
     Result* result = 0;
-    if (Unk04(&result)) {
+    if (GetAnimationGraphManagerImpl(&result)) {
         BSAnimationGraphManager_ForEachAnimationGraph_BuildABot(result, a_arg);
     }
     Result* held = result;
@@ -9809,13 +9809,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -9859,13 +9859,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 

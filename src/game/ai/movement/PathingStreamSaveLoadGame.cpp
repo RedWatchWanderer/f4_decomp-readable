@@ -727,7 +727,7 @@ namespace ns_PathingStreamSaveGame_DoWrite_float {
 // Container: data@8, capacity-bytes@0x10, length-bytes@0x14.
 struct BGSSaveGameBuffer {
     uint64_t unk00;         // +0x00
-    void* f08;              // +0x08 data
+    void* Buffer_pBuffer;              // +0x08 data
     uint32_t iBufferSize;           // +0x10 capacity (bytes)
     uint32_t iBufferPosition;           // +0x14 length (bytes)
 };
@@ -736,7 +736,7 @@ struct BGSSaveGameBuffer {
 class PathingStreamSaveGame {
 public:
     uint64_t unk00;         // +0x00
-    BGSSaveGameBuffer* f08;            // +0x08
+    BGSSaveGameBuffer* apSaveGameBuffer;            // +0x08
 
     bool PathingStreamSaveGame_DoWrite_float(float v);
 };
@@ -745,13 +745,13 @@ extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, uint32_t);
 
 bool PathingStreamSaveGame::PathingStreamSaveGame_DoWrite_float(float v)
 {
-    BGSSaveGameBuffer* c = f08;
+    BGSSaveGameBuffer* c = apSaveGameBuffer;
     uint32_t newlen = c->iBufferPosition + 4;
     if (newlen > c->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(c, newlen);
     }
     uint32_t off = c->iBufferPosition;
-    *(float*)((char*)c->f08 + off) = v;
+    *(float*)((char*)c->Buffer_pBuffer + off) = v;
     c->iBufferPosition = newlen;
     return true;
 }

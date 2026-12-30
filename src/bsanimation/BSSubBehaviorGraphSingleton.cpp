@@ -2470,7 +2470,7 @@ struct hkbAnimationBindingWithTriggers
 {
     virtual void Unk_00();
     virtual void Unk_01();
-    virtual void Unk_02();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     long m_memSizeAndRefCount;

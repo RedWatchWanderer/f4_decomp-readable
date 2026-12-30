@@ -104,7 +104,7 @@ struct BSPathingLocation {
 
 struct BSPathingDoor {
     virtual void unk00();
-    virtual void unk08();
+    virtual void GetType();
     uint32_t uiRefCount;
 };
 
@@ -446,16 +446,16 @@ struct Object
 struct BSPathingDoor
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual unsigned char vf10(void*);
+    virtual void GetType();
+    virtual void GetNumericID();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
+    virtual void IsOpen();
+    virtual void IsClosed();
+    virtual void IsOpening();
+    virtual void IsClosing();
+    virtual unsigned char GetThisSideDoorLoc(void*);
 };
 
 struct BSPathingNode
@@ -493,7 +493,7 @@ void BSPathingNode::SetTeleportDoor(Object* apArg2)
     BSPathingLocation_ctor(tmp, apArg2);
     if (apArg2->m0 != 0)
     {
-        unsigned char result2 = apArg2->m0->vf10(tmp);
+        unsigned char result2 = apArg2->m0->GetThisSideDoorLoc(tmp);
         if (result2 != 0)
         {
             BSPathingLocation_SetLocation(this, tmp);

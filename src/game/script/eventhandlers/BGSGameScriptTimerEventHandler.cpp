@@ -4647,17 +4647,17 @@ namespace ns_BSStorage_Read_int {
 class BSStorage {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual int Slot04(unsigned int size, void* buffer);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual int Read(unsigned int size, void* buffer);
 };
 
 // src: reasoned; reads a 32-bit value through slot 4 and stores it in *result on success; returns the read status. Name unknown.
 int BSStorage_Read_int(BSStorage* stream, unsigned int* result)
 {
     unsigned int value;
-    int error = stream->Slot04(4, &value);
+    int error = stream->Read(4, &value);
     if (error == 0) {
         *result = value;
     }

@@ -69,7 +69,7 @@ union RefWord {
 struct hkbBoneWeightArray {
     virtual void v0();        // 0x00
     virtual void v1();        // 0x08
-    virtual void v2();        // 0x10
+    virtual void getClassType();        // 0x10
     virtual void Destroy();   // 0x18
     RefWord refs;             // 0x08
 };

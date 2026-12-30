@@ -360,7 +360,7 @@ class BSMaterialObject
 
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void EnsureLoaded();
 	char pad08[0x30];
 	Member38_Object k38;
 public:
@@ -371,7 +371,7 @@ void BSTArray_ForEach_NiProperty(void*, unsigned __int64);
 
 void BSMaterialObject::ForEachProperty(unsigned __int64 auiArg1)
 {
-	V1();
+	EnsureLoaded();
 	BSTArray_ForEach_NiProperty(&k38, auiArg1);
 }
 }   // namespace ns_BSMaterialObject_ForEachProperty
@@ -611,13 +611,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -661,13 +661,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 

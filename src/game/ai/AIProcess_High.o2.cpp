@@ -10406,7 +10406,7 @@ class DetectionState
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
     uint8_t unknown00C[0x40];
@@ -10438,7 +10438,7 @@ int StandardDetectionListener_DetectionUpdated(void* context, ActorKnowledge* ho
                 result = 0;
         }
         if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
-            object->unknown008();
+            object->DeleteThis();
     }
     return result;
 }
@@ -10905,15 +10905,15 @@ namespace ns_BSPathingLocation_IsLoaded {
 // Answers a yes/no question.  src: reasoned name
 struct BSPathingCell {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
+    virtual void GetType();
+    virtual void Write();
+    virtual void Read();
+    virtual void FixupNumericID();
+    virtual void IsEqual();
+    virtual void GetSpace();
+    virtual void GetBhkWorld();
+    virtual void QValid();
+    virtual void QAttached();
     virtual bool Check() = 0;  // vtable +0x50
 };
 

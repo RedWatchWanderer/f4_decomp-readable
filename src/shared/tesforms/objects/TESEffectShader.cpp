@@ -323,7 +323,7 @@ struct TESEffectShader
 struct BSGeometry
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -344,7 +344,7 @@ void TESEffectShader_dtor(TESEffectShader* apArg1)
         long count0 = _InterlockedDecrement((long*)&apArg1->m128->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     TESTexture_dtor(&apArg1->m118);
@@ -704,65 +704,65 @@ struct BSFixedString {
 
 struct BSShaderProperty {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual void unk198();
-    virtual void unk1a0();
-    virtual void unk1a8();
-    virtual void unk1b0();
-    virtual void unk1b8();
-    virtual void unk1c0();
-    virtual void unk1c8();
-    virtual void unk1d0();
-    virtual bool unk1d8();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Type();
+    virtual void Update();
+    virtual void SetupGeometry();
+    virtual void GetRenderPasses();
+    virtual void GetRenderPasses_ShadowMapOrMask();
+    virtual void GetRenderPasses_LocalMap();
+    virtual void CreateVatsMaskRenderPass();
+    virtual void GetNumberofPasses();
+    virtual void GetRenderDepthPass();
+    virtual void CanMerge();
+    virtual void SetMaterialAlpha();
+    virtual void QMaterialAlpha();
+    virtual void GetRootName();
+    virtual void ForEachTexture();
+    virtual void QShader();
+    virtual void ClearUnusedMaterialValues();
+    virtual void ClarifyShader();
+    virtual void GetBaseTexture();
+    virtual void GetWaterFogPassList();
+    virtual bool AcceptsEffectData();
 
     uint8_t unk08Pad[0x28];
     uint64_t ulFlags;
@@ -770,7 +770,7 @@ struct BSShaderProperty {
 
 struct BSEffectShaderData {
     void* unk00;
-    bool (*unk08)(void* target);
+    bool (*DeleteThis)(void* target);
 };
 
 struct ChildObject {
@@ -846,7 +846,7 @@ uint32_t TESEffectShader_StartEffectShader(TESEffectShader* shader, NiAVObject* 
         }
         if (target == 0)
             goto done;
-        if (!target->unk1d8())
+        if (!target->AcceptsEffectData())
             goto done;
         if (object->name.pData == screenGeomName.pData)
             goto done;
@@ -880,9 +880,9 @@ checkFlag:
             goto done;
         if (effectData != 0)
         {
-            if (effectData->unk08 != 0)
+            if (effectData->DeleteThis != 0)
             {
-                if (effectData->unk08(&children->unk10))
+                if (effectData->DeleteThis(&children->unk10))
                     goto done;
             }
         }

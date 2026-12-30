@@ -326,14 +326,14 @@ struct BSGeometryListCullingProcess {
     NiCamera* camera;
     uint8_t data20[0x8c];
     uint8_t clipPlanes[0x70];
-    bool unk11c;
+    bool m_bCameraRelatedUpdates;
     uint8_t data11d[2];
     bool hasClipPlanes;
     uint8_t data120[0x30];
-    void* unk150;
+    void* pPortalGraphEntry;
     uint32_t mode;
     uint8_t data15c[0x2c];
-    void* unk188;
+    void* pCompoundFrustum;
 };
 
 struct ShadowEntry {
@@ -362,7 +362,7 @@ static inline uint8_t* NiCameraField(NiCamera* camera, size_t offset)
 
 struct BSShadowDirectionalLight {
     uint8_t data00[0x173];
-    bool unk173;
+    bool bPortalStrict;
     uint8_t data174[0x1c];
     uint32_t uiShadowMapCount;
     ShadowEntry* entries;
@@ -376,15 +376,15 @@ struct BSShadowDirectionalLight {
 void BSShadowDirectionalLight::BSShadowDirectionalLight_AccumulateFromLists(BSShaderAccumulator* accumulator)
 {
     BSGeometryListCullingProcess_ClearCollectedGeometry(renderer);
-    renderer->mode = unk173 ? 4 : 3;
-    renderer->unk11c = false;
-    renderer->unk150 = entries->data->unk150;
-    renderer->unk188 = entries->data->unk188;
+    renderer->mode = bPortalStrict ? 4 : 3;
+    renderer->m_bCameraRelatedUpdates = false;
+    renderer->pPortalGraphEntry = entries->data->pPortalGraphEntry;
+    renderer->pCompoundFrustum = entries->data->pCompoundFrustum;
     renderer->camera = camera;
     if (BSPreCulledObjects_QEnabled()) {
         BSShaderAccumulator local;
         local.BSCullingGroup_StartAdding(camera);
-        BSCullingGroup_SetCompoundFrustum(&local, renderer->unk188);
+        BSCullingGroup_SetCompoundFrustum(&local, renderer->pCompoundFrustum);
         BSGeometryListCullingProcess* state = renderer;
         if (state->hasClipPlanes)
             local.BSCullingGroup_SetClipPlanes(state->clipPlanes);
@@ -406,7 +406,7 @@ void BSShadowDirectionalLight::BSShadowDirectionalLight_AccumulateFromLists(BSSh
         BSPreCulledObjects_SetTempDisabled(false, false);
     } else {
         accumulator->BSCullingGroup_SetCamera(camera);
-        BSCullingGroup_SetCompoundFrustum(accumulator, renderer->unk188);
+        BSCullingGroup_SetCompoundFrustum(accumulator, renderer->pCompoundFrustum);
         BSGeometryListCullingProcess* state = renderer;
         if (state->hasClipPlanes)
             accumulator->BSCullingGroup_SetClipPlanes(state->clipPlanes);

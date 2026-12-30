@@ -1500,7 +1500,7 @@ struct Object2
 struct CombatAimController
 {
     virtual void vf0();
-    virtual Object2* vf1();
+    virtual Object2* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -1565,7 +1565,7 @@ Object2* CombatCoverSearchData_LoadGame(CombatCoverSearchData* apArg1, void* apA
             long count0 = _InterlockedDecrement((long*)&value28->m_uiRefCount);
             if (count0 == 0)
             {
-                return value28->vf1();
+                return value28->DeleteThis();
             }
         }
     }
@@ -1753,14 +1753,14 @@ struct CombatCoverSearch
 struct CombatPathingSearchArea
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
 struct CombatAimController
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -1782,7 +1782,7 @@ void CombatCoverSearch_dtor(CombatCoverSearch* apArg1)
         long count0 = _InterlockedDecrement((long*)&apArg1->spSearchArea->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy(&apArg1->m108);
@@ -1813,7 +1813,7 @@ void CombatCoverSearch_dtor(CombatCoverSearch* apArg1)
         CombatAimController* value14 = apArg1->SearchData_spAimController;
         if (_InterlockedDecrement((long*)&apArg1->SearchData_spAimController->m_uiRefCount) == 0)
         {
-            value14->vf1();
+            value14->DeleteThis();
         }
     }
     if (apArg1->SearchData_SecondaryThreatArray_pBuffer != 0)
@@ -2282,7 +2282,7 @@ struct Object2
 struct CombatPathingSearchArea
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -2317,7 +2317,7 @@ void CombatCoverSearch_LoadGame(CombatCoverSearch* apArg1, void* apArg2)
             long count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
             if (count0 == 0)
             {
-                value6->vf1();
+                value6->DeleteThis();
             }
         }
     }
@@ -4569,7 +4569,7 @@ namespace ns_CombatPathingGoalPolicyFindCover_LoadGame {
 struct CombatCoverSearch
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 };
@@ -4596,7 +4596,7 @@ void CombatPathingGoalPolicyFindCover::LoadGame(void* source)
         spCoverSearch = incoming;
 
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->unk08();
+            previous->DeleteThis();
     }
 }
 }   // namespace ns_CombatPathingGoalPolicyFindCover_LoadGame
@@ -5367,21 +5367,21 @@ struct Object2
 struct CombatCoverSearch
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
 struct CombatPathingDebugData
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
 struct CombatPathingSearchArea
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int32_t m_uiRefCount; // +0x8
 };
 
@@ -5421,7 +5421,7 @@ void CombatCoverSearchDebugData_LoadGame(CombatCoverSearchDebugData* apArg1, voi
             long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
             if (0 == count0)
             {
-                value4->vf1();
+                value4->DeleteThis();
             }
         }
     }
@@ -5441,7 +5441,7 @@ void CombatCoverSearchDebugData_LoadGame(CombatCoverSearchDebugData* apArg1, voi
         {
             if (_InterlockedDecrement((long*)&value8->m_uiRefCount) == 0)
             {
-                value8->vf1();
+                value8->DeleteThis();
             }
         }
     }
@@ -5462,7 +5462,7 @@ void CombatCoverSearchDebugData_LoadGame(CombatCoverSearchDebugData* apArg1, voi
         {
             if (_InterlockedDecrement((long*)&value12->m_uiRefCount) == 0)
             {
-                value12->vf1();
+                value12->DeleteThis();
             }
         }
     }
@@ -9303,7 +9303,7 @@ public:
 	virtual void V8();
 	virtual void V9();
 	virtual void V10();
-	virtual void V11(unsigned int);
+	virtual void DoWriteNumericID(unsigned int);
 public:
     unsigned char Write(BSNavmeshEdgeHandle* apArg1);
 };
@@ -9317,7 +9317,7 @@ unsigned char BSPathingStreamWrite::Write(BSNavmeshEdgeHandle* apArg1)
 	{
 	v1 = v0->NavMeshID;
 	}
-	V11(v1);
+	DoWriteNumericID(v1);
 	V6(apArg1->usTriangle);
 	V5(apArg1->iEdgeIndex);
 	return 1;
@@ -19669,15 +19669,15 @@ namespace ns_CombatNavmeshSearchT_FinishSearch_CombatPathingGoalPolicyFindCover_
 struct CombatPathingRequest
 {
     virtual bool unk00();
-    virtual bool unk08();
-    virtual bool unk10();
-    virtual bool unk18();
-    virtual bool unk20();
-    virtual bool unk28();
-    virtual bool unk30();
-    virtual bool unk38();
-    virtual bool unk40();
-    virtual bool unk48();
+    virtual bool GetType();
+    virtual bool CopyTo();
+    virtual bool Write();
+    virtual bool Read();
+    virtual bool CheckValid();
+    virtual bool PrintDebugText();
+    virtual bool UpdateRequest();
+    virtual bool SetupSearch();
+    virtual bool StartSearch();
     virtual bool Check(void* owner);
 };
 

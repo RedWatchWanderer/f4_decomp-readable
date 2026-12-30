@@ -3465,8 +3465,8 @@ struct PlacementArray {
 
 struct CombatNavmeshSearch {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
+    virtual void GetNodeConnections();
+    virtual void IsGoalNode();
     virtual Record* Create(Placement* placement, float value);
 
     char field_08[0x1a0];

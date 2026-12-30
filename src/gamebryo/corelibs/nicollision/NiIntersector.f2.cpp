@@ -22,8 +22,8 @@ struct NiIntersector
     int m_eIntersectionType;     // 18
     float m_fContactTime;   // 1C
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void Test();
+    virtual void Find();
     virtual float Evaluate(const Point3& a, const Point3& b, float x);
     virtual void Finish(const Point3& a, const Point3& b);
     void NiIntersector_Find(const Point3& a, const Point3& b);

@@ -1443,7 +1443,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGeometry_NiPointer_TESO
 namespace ns_BSTScatterTableKernel_GetAt_TESObjectCELL_2 {
 struct BSMultiBoundNode {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     uint32_t m_uiRefCount;
 };
@@ -1491,7 +1491,7 @@ bool BSTScatterTableKernel_GetAt_TESObjectCELL_2(HashTable* table, HashEntry* bu
                 _InterlockedIncrement((long*)&incoming->m_uiRefCount);
             *out = incoming;
             if (current && _InterlockedDecrement((long*)&current->m_uiRefCount) == 0)
-                current->unk08();
+                current->DeleteThis();
         }
     }
 
@@ -1503,7 +1503,7 @@ bool BSTScatterTableKernel_GetAt_TESObjectCELL_2(HashTable* table, HashEntry* bu
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiNode_TESObjectCELL {
 struct NiNode {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     uint32_t m_uiRefCount;
 };
@@ -1551,7 +1551,7 @@ bool BSTScatterTableKernel_GetAt_NiPointer_NiNode(HashTable* table, HashEntry* b
                 _InterlockedIncrement((long*)&incoming->m_uiRefCount);
             *out = incoming;
             if (current && _InterlockedDecrement((long*)&current->m_uiRefCount) == 0)
-                current->unk08();
+                current->DeleteThis();
         }
     }
 
@@ -3091,13 +3091,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -3141,13 +3141,13 @@ struct Leaf;
 class NiAVObject {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual Node* AsNode();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
     virtual Leaf* AsLeaf();
 };
 
@@ -3268,8 +3268,8 @@ struct NextObj {
 
 struct NiAVObject {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual void* v4();
 
@@ -3448,30 +3448,30 @@ class NiNode;
 class NiCollisionObject {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk03();
     virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0a();
-    virtual void Unk0b();
-    virtual void Unk0c();
-    virtual void Unk0d();
-    virtual void Unk0e();
-    virtual void Unk0f();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
     virtual void* GetTarget();
 };
 
@@ -6524,7 +6524,7 @@ struct LOADED_CELL_DATA
 struct NiNode
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount;
 };
 
@@ -6566,7 +6566,7 @@ struct Object7
 struct BSPortalGraph
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount;
 };
 
@@ -6606,7 +6606,7 @@ void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
         long c1 = _InterlockedDecrement((long*)&apThis->spCombinedStaticCollision_m_pObject->m_uiRefCount);
         if (c1 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     if (apThis->spCombinedObjects_m_pObject != 0)
@@ -6660,7 +6660,7 @@ void LOADED_CELL_DATA_dtor(LOADED_CELL_DATA* apThis)
         long c7 = _InterlockedDecrement((long*)&apThis->spPortalGraph_m_pObject->m_uiRefCount);
         if (c7 == 0)
         {
-            value13->vf1();
+            value13->DeleteThis();
         }
     }
     BSSimpleList_dtor(&apThis->m1a8);
@@ -8090,7 +8090,7 @@ struct ExteriorCellSingleton
 struct bhkWorldM
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -8108,7 +8108,7 @@ void* ExteriorCellSingleton_scalar_deleting_dtor(ExteriorCellSingleton* apArg1, 
         bhkWorldM* value = apArg1->spExteriorWorld;
         if (_InterlockedDecrement((long*)&apArg1->spExteriorWorld->m_uiRefCount) == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS = 0;

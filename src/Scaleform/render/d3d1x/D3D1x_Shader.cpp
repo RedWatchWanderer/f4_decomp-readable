@@ -693,15 +693,15 @@ TwoPointers* Scaleform_Render_PagedItemBuffer_Scaleform_Render_VertexElement_32_
 namespace ns_Scaleform_Ptr_ID3D11InputLayout_ctor {
 struct ID3D11InputLayout
 {
-    virtual void unknown000();
-    virtual void unknown008();
+    virtual void QueryInterface();
+    virtual void AddRef();
 };
 
 
 ObjectSlot* Scaleform_Ptr_ID3D11InputLayout_ctor(ObjectSlot* slot, ID3D11InputLayout* object)
 {
     if (object)
-        object->unknown008();
+        object->AddRef();
     slot->object = object;
     return slot;
 }
@@ -711,15 +711,15 @@ ObjectSlot* Scaleform_Ptr_ID3D11InputLayout_ctor(ObjectSlot* slot, ID3D11InputLa
 namespace ns_Scaleform_Ptr_ID3D11VertexShader_ctor {
 struct ID3D11VertexShader
 {
-    virtual void unknown000();
-    virtual void unknown008();
+    virtual void QueryInterface();
+    virtual void AddRef();
 };
 
 
 ObjectSlot* Scaleform_Ptr_ID3D11VertexShader_ctor(ObjectSlot* slot, ID3D11VertexShader* object)
 {
     if (object)
-        object->unknown008();
+        object->AddRef();
     slot->object = object;
     return slot;
 }
@@ -912,8 +912,8 @@ extern Heap* Scaleform_Memory_pGlobalHeap;
 class ID3D11InputLayout
 {
 public:
-    virtual void Unknown00();
-    virtual void Unknown08();
+    virtual void QueryInterface();
+    virtual void AddRef();
     virtual void Release();            // 0x10
 };
 
@@ -1443,34 +1443,34 @@ namespace ns_Scaleform_Render_D3D1x_ShaderConstantRange_Finish {
 class ID3D11DeviceContext
 {
 public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038(int zero, int one, void** entry);
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078(void* entry, int zero);
-    virtual void unknown080(int zero, int one, void** entry);
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetDevice();
+    virtual void GetPrivateData();
+    virtual void SetPrivateData();
+    virtual void SetPrivateDataInterface();
+    virtual void VSSetConstantBuffers(int zero, int one, void** entry);
+    virtual void PSSetShaderResources();
+    virtual void PSSetShader();
+    virtual void PSSetSamplers();
+    virtual void VSSetShader();
+    virtual void DrawIndexed();
+    virtual void Draw();
+    virtual void Map();
+    virtual void Unmap(void* entry, int zero);
+    virtual void PSSetConstantBuffers(int zero, int one, void** entry);
 };
 
 struct HAL
 {
-    uint8_t unknown000[0x38690];
+    uint8_t QueryInterface[0x38690];
     ID3D11DeviceContext* unknown38690;
 };
 
 struct ShaderConstantRange
 {
-    uint8_t unknown000[0x18];
+    uint8_t QueryInterface[0x18];
     void* unknown018;
     HAL* unknown020;
     void Finish(bool release);
@@ -1481,11 +1481,11 @@ void ShaderConstantRange::Finish(bool release)
     void* entry = unknown018;
     if (entry != NULL)
     {
-        unknown020->unknown38690->unknown078(entry, 0);
+        unknown020->unknown38690->Unmap(entry, 0);
         if (release)
-            unknown020->unknown38690->unknown080(0, 1, &unknown018);
+            unknown020->unknown38690->PSSetConstantBuffers(0, 1, &unknown018);
         else
-            unknown020->unknown38690->unknown038(0, 1, &unknown018);
+            unknown020->unknown38690->VSSetConstantBuffers(0, 1, &unknown018);
     }
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderConstantRange_Finish
@@ -2057,43 +2057,43 @@ namespace ns_Scaleform_Render_D3D1x_ShaderManager_Initialize {
 struct ID3D11Device
 {
     virtual void LocalUnk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual void unk78() = 0;
-    virtual void unk80() = 0;
-    virtual void unk88() = 0;
-    virtual void unk90() = 0;
-    virtual void unk98() = 0;
-    virtual void unka0() = 0;
-    virtual void unka8() = 0;
-    virtual void unkb0() = 0;
-    virtual void unkb8() = 0;
-    virtual void unkc0() = 0;
-    virtual void unkc8() = 0;
-    virtual void unkd0() = 0;
-    virtual void unkd8() = 0;
-    virtual void unke0() = 0;
-    virtual void unke8() = 0;
-    virtual void unkf0() = 0;
-    virtual void unkf8() = 0;
-    virtual void unk100() = 0;
-    virtual void unk108() = 0;
-    virtual void unk110() = 0;
-    virtual void unk118() = 0;
-    virtual void unk120() = 0;
-    virtual uint32_t unk128() = 0;
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
+    virtual void CreateBuffer() = 0;
+    virtual void CreateTexture1D() = 0;
+    virtual void CreateTexture2D() = 0;
+    virtual void CreateTexture3D() = 0;
+    virtual void CreateShaderResourceView() = 0;
+    virtual void CreateUnorderedAccessView() = 0;
+    virtual void CreateRenderTargetView() = 0;
+    virtual void CreateDepthStencilView() = 0;
+    virtual void CreateInputLayout() = 0;
+    virtual void CreateVertexShader() = 0;
+    virtual void CreateGeometryShader() = 0;
+    virtual void CreateGeometryShaderWithStreamOutput() = 0;
+    virtual void CreatePixelShader() = 0;
+    virtual void CreateHullShader() = 0;
+    virtual void CreateDomainShader() = 0;
+    virtual void CreateComputeShader() = 0;
+    virtual void CreateClassLinkage() = 0;
+    virtual void CreateBlendState() = 0;
+    virtual void CreateDepthStencilState() = 0;
+    virtual void CreateRasterizerState() = 0;
+    virtual void CreateSamplerState() = 0;
+    virtual void CreateQuery() = 0;
+    virtual void CreatePredicate() = 0;
+    virtual void CreateCounter() = 0;
+    virtual void CreateDeferredContext() = 0;
+    virtual void OpenSharedResource() = 0;
+    virtual void CheckFormatSupport() = 0;
+    virtual void CheckMultisampleQualityLevels() = 0;
+    virtual void CheckCounterInfo() = 0;
+    virtual void CheckCounter() = 0;
+    virtual void CheckFeatureSupport() = 0;
+    virtual void GetPrivateData() = 0;
+    virtual void SetPrivateData() = 0;
+    virtual void SetPrivateDataInterface() = 0;
+    virtual uint32_t GetFeatureLevel() = 0;
 };
 
 struct HAL
@@ -2106,7 +2106,7 @@ struct ShaderDesc
 {
     uint8_t unk00[4];
     uint32_t level;
-    uint8_t unk08[8];
+    uint8_t AddRef[8];
     void* code;
 };
 
@@ -2141,16 +2141,16 @@ bool ShaderManager::Initialize(HAL* hal)
 {
     ID3D11Device* device = hal->device;
     if (device)
-        device->unk08();
+        device->AddRef();
 
     ID3D11Device* oldDevice = this->device;
     if (oldDevice)
-        oldDevice->unk10();
+        oldDevice->Release();
 
     this->device = device;
     level = 3;
 
-    switch (device->unk128())
+    switch (device->GetFeatureLevel())
     {
     case 0x9100:
     case 0x9200:
@@ -2603,9 +2603,9 @@ void Scaleform_Render_D3D1x_ShaderInterface_SetTexture(Object* apThis, void*, un
 // @f4 0x14233c810
 namespace ns_Scaleform_Render_D3D1x_FragShader_Shutdown {
 struct ID3D11PixelShader {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct FragShader {
@@ -2617,7 +2617,7 @@ struct FragShader {
 void FragShader::Shutdown()
 {
     if (pProg != 0)
-        pProg->unk10();
+        pProg->Release();
     pProg = 0;
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FragShader_Shutdown

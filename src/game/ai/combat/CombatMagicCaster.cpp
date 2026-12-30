@@ -1550,16 +1550,16 @@ struct Object5;
 struct CombatMagicCaster
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual Object2* vf10(void*, void*);
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void GetCategory();
+    virtual void CheckStartCast();
+    virtual void CheckStopCast();
+    virtual void CalcCastMagicChance();
+    virtual void CalcMagicHoldTime();
+    virtual Object2* GetMagicTarget(void*, void*);
     uint8_t pad8[0x8];
     void* spMagicItem; // +0x10
 };
@@ -1602,7 +1602,7 @@ int CombatMagicCaster_CheckTargetValid(CombatMagicCaster* apArg1, void* apArg2)
 {
     unsigned char tmp[16];
     StackObj20 tmp2;
-    Object2* result = (Object2*)(apArg1->vf10(tmp, apArg2));
+    Object2* result = (Object2*)(apArg1->GetMagicTarget(tmp, apArg2));
     tmp2.m0 = 0;
     Object3* sub = (Object3*)&result->m8;
     Object4* value5;
@@ -2941,11 +2941,11 @@ class CombatInventoryItemMagic {
 public:
     virtual void v00();
     virtual void DeleteThis();
-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06();
-    virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
-    virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
-    virtual void* v22();   // slot 22: the value stored at +0x18
+    virtual void GetObjectType(); virtual void SaveGame(); virtual void LoadGame(); virtual void GetMinRange(); virtual void GetMaxRange();
+    virtual void GetOptimalRange(); virtual void GetEquipRange(); virtual void CalculateScore(); virtual void Clone(); virtual void CheckBusy();
+    virtual void CheckShouldEquip(); virtual void GetResource(); virtual void Equip(); virtual void Unequip(); virtual void IsValid();
+    virtual void GetDescription(); virtual void GetType(); virtual void GetEquipType(); virtual void GetCategory(); virtual void CreateCaster();
+    virtual void* GetMagic();   // slot 22: the value stored at +0x18
     volatile long refCount;  // 08
 };
 
@@ -2993,7 +2993,7 @@ void CombatMagicCasterRestore_LoadGame(CombatMagicCasterRestore* restore, Caster
 {
     CombatObjectT_LoadGame_CombatFormObject(restore, buffer);
     restore->spMagicItem = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(buffer);
-    restore->pMagic = restore->spMagicItem.object->v22();
+    restore->pMagic = restore->spMagicItem.object->GetMagic();
     AITimeStamp_LoadGame(restore->unk20, buffer);
     BGSLoadGameBuffer_LoadDataEndian(buffer, &restore->fTotalMagnitude, 4, 4);
     uint32_t formID = 0;
@@ -5054,14 +5054,14 @@ struct CombatMagicCasterReanimate
 struct CombatProjectileAimController
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
 struct CombatInventoryItemMagic
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -5078,7 +5078,7 @@ void CombatMagicCasterReanimate_dtor(CombatMagicCasterReanimate* apArg1)
         CombatProjectileAimController* value = apArg1->spAimController;
         if (_InterlockedDecrement((long*)&apArg1->spAimController->m_uiRefCount) == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     CombatInventoryItemMagic* value3 = apArg1->spMagicItem;
@@ -5088,7 +5088,7 @@ void CombatMagicCasterReanimate_dtor(CombatMagicCasterReanimate* apArg1)
         long count1 = _InterlockedDecrement((long*)&value3->m_uiRefCount);
         if (count1 == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     CombatObjectBase_dtor(apArg1);

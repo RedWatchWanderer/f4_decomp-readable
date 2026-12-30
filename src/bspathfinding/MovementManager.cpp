@@ -107,9 +107,9 @@ class IMovementPlayIdleResult
 
 public:
 	virtual void V0(unsigned int);
-	virtual void V1();
-	virtual void V2();
-	virtual unsigned int V3();
+	virtual void OnPlayIdleResult();
+	virtual void SelectIdleResultIncRef();
+	virtual unsigned int SelectIdleResultDecRef();
 };
 
 class MovementMessageBlocked
@@ -176,7 +176,7 @@ void MovementManager_dtor(MovementManager* apThis)
 	IMovementPlayIdleResult* p282 = apThis->spNullPlayIdleResult;
 	if (p282)
 	{
-	unsigned int r3 = p282->V3();
+	unsigned int r3 = p282->SelectIdleResultDecRef();
 	if (!(unsigned int)r3)
 	{
 	p282->V0(1);

@@ -693,11 +693,11 @@ struct AutoScrapBuffer
 struct BSCompanionConnection
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28(void* data, uint64_t size);
+    virtual void IsConnected();
+    virtual void Disconnect();
+    virtual void RegisterOnDisconnect();
+    virtual void UnregisterOnDisconnect();
+    virtual void SendCore(void* data, uint64_t size);
     void SyncSendMessage(void* data, uint64_t size, uint8_t flag);
 };
 
@@ -713,9 +713,9 @@ void BSCompanionConnection::SyncSendMessage(void* data, uint64_t size, uint8_t f
     buffer->unk04 = flag;
     packed = (uint32_t)size;
     memcpy_s(buffer, 5, &packed, 4);
-    unk28(buffer, 5);
+    SendCore(buffer, 5);
     if (size != 0 && data != 0)
-        unk28(data, size);
+        SendCore(data, size);
     MemoryManager_AutoScrapBuffer_dtor(&holder);
 }
 }   // namespace ns_BSCompanionConnection_SyncSendMessage
@@ -1963,12 +1963,12 @@ namespace ns_std_Func_impl_Do_call_uchar {
 class BSCompanionConnection {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void* Slot06(void* a, void* b);
+    virtual void IsConnected();
+    virtual void Disconnect();
+    virtual void RegisterOnDisconnect();
+    virtual void UnregisterOnDisconnect();
+    virtual void SendCore();
+    virtual void* ReceiveCore(void* a, void* b);
 };
 
 struct Holder {
@@ -1979,7 +1979,7 @@ struct Holder {
 // src: reasoned; slot 6 of the held target with the two values the arguments point to. Name unknown.
 void* std_Func_impl_Do_call_uchar(const Holder* holder, void* const* a, void* const* b)
 {
-    return holder->target->Slot06(*a, *b);
+    return holder->target->ReceiveCore(*a, *b);
 }
 }   // namespace ns_std_Func_impl_Do_call_uchar
 

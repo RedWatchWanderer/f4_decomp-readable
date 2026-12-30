@@ -4930,20 +4930,20 @@ class TESTopicInfo
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14(unsigned int);
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange();
+	virtual void RemoveChange(unsigned int);
 	char pad08[0x3b];
 	unsigned char bSaidOnce;
 public:
@@ -4953,7 +4953,7 @@ public:
 void TESTopicInfo::ResetSaidOnceFlags()
 {
 	bSaidOnce = 0;
-	V14(0x80000000);
+	RemoveChange(0x80000000);
 }
 }   // namespace ns_TESTopicInfo_ResetSaidOnceFlags
 
@@ -5441,20 +5441,20 @@ class TESTopicInfo
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13();
-	virtual void V14(unsigned int);
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange();
+	virtual void RemoveChange(unsigned int);
 	char pad08[0x3b];
 	unsigned char bSaidOnce;
 	unsigned short m_Data_usFlags;
@@ -5471,7 +5471,7 @@ void TESTopicInfo_Revert(TESTopicInfo* apThis, BGSLoadFormBuffer* apArg1)
 	}
 	if (((unsigned char)(apArg1->iOldChangeFlags >> 0x1e) & 1))
 	{
-	apThis->V14(0x40000000);
+	apThis->RemoveChange(0x40000000);
 	apThis->m_Data_usFlags = apThis->m_Data_usFlags & 0xbfff;
 	}
 }

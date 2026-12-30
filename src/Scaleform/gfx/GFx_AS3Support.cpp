@@ -199,11 +199,11 @@ void Scaleform_RefCountImplCore_dtor(void* object);
 struct MemoryHeap
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28(int arg) = 0;
+    virtual void Size() = 0;
+    virtual void GetMemoryStats() = 0;
+    virtual void ContainsBlockImpl() = 0;
+    virtual void AllocateAlignImpl() = 0;
+    virtual void DeallocateAlignImpl(int arg) = 0;
 };
 
 struct MemoryContextImpl
@@ -220,7 +220,7 @@ struct MemoryContextImpl
 void Scaleform_GFx_AS3_MemoryContextImpl_dtor(MemoryContextImpl* state)
 {
     state->unk00 = &Scaleform_GFx_AS3_MemoryContextImpl_vftable;
-    state->unk10->unk28(0);
+    state->unk10->DeallocateAlignImpl(0);
 
     void** slot = &state->unk30;
     *slot = &Scaleform_MemoryHeap_LimitHandler_vftable;
@@ -1131,16 +1131,16 @@ namespace ns_Scaleform_GFx_AS3Support_CreateMovie {
 struct MemoryHeap
 {
     virtual void* unk00();
-    virtual void* unk08();
-    virtual void* unk10();
-    virtual void* unk18();
-    virtual void* unk20();
-    virtual void* unk28();
-    virtual void* unk30();
-    virtual void* unk38();
-    virtual void* unk40();
-    virtual void* unk48();
-    virtual void* unk50(uint32_t type, uint32_t flags);
+    virtual void* Size();
+    virtual void* GetMemoryStats();
+    virtual void* ContainsBlockImpl();
+    virtual void* AllocateAlignImpl();
+    virtual void* DeallocateAlignImpl();
+    virtual void* TryAllocateImpl();
+    virtual void* GetName();
+    virtual void* Allocate();
+    virtual void* Deallocate();
+    virtual void* PointerInHeap(uint32_t type, uint32_t flags);
 };
 
 struct Holder
@@ -1158,14 +1158,14 @@ void* Scaleform_GFx_AS3Support_CreateMovie(void* self, Holder* holder)
 {
     MemoryHeap* component = holder->component;
 
-    void* first = component->unk50(0x3140, 0);
+    void* first = component->PointerInHeap(0x3140, 0);
     void* intermediate;
     if (first)
         intermediate = Scaleform_GFx_MovieImpl_ctor(first, component);
     else
         intermediate = 0;
 
-    MemoryHeap* second = (MemoryHeap*)component->unk50(0x4a8, 0);
+    MemoryHeap* second = (MemoryHeap*)component->PointerInHeap(0x4a8, 0);
     if (second)
     {
         void* result = Scaleform_GFx_AS3_MovieRoot_ctor(second, holder, intermediate, self);

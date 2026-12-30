@@ -119,8 +119,8 @@ void* PipboyCommandResult_ctor(void* mem, uint32_t count, uint64_t a, uint64_t b
 
 struct PipboyCommand {
     virtual void unk00();
-    virtual void unk08();
-    virtual void* unk10();
+    virtual void Init();
+    virtual void* DoValidate();
     uint32_t uiId;
     uint32_t pad0c;
     void* pValidationResult;
@@ -139,7 +139,7 @@ void PipboyCommand::PipboyCommand_Validate()
         void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
         pValidationResult = mem ? PipboyCommandResult_ctor(mem, uiId, 0, 0) : mem;
     } else {
-        pValidationResult = unk10();
+        pValidationResult = DoValidate();
     }
 }
 }   // namespace ns_PipboyCommand_Validate

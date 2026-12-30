@@ -792,7 +792,7 @@ extern "C" uint64_t atexit_IMovementSetSprinting_QClassType_typeString_address;
 
 struct MovementControllerNPC {
     virtual void* Unk00();
-    virtual void* Unk08();
+    virtual void* RegisterInterface();
     virtual void* Unk10();
     virtual void* Unk18(void* name);
 };
@@ -824,7 +824,7 @@ struct Object2;
 struct MovementControllerNPC
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void RegisterInterface();
     virtual void vf2();
     virtual Object2* vf3(void*);
     void SetCrippled(unsigned char apArg2);
@@ -1465,7 +1465,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void RegisterInterface();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1475,7 +1475,7 @@ void MovementHandlerAgentDirectControl_SetMovementDirection(DirectControlInterfa
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetMovementDirection(MovementControllerNPC* view, void* value)
 {
-    view->v01();
+    view->RegisterInterface();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x138, MovementHandlerAgentDirectControl_QClassAgentType(), &control)) {
         MovementHandlerAgentDirectControl_SetMovementDirection(control.object, value);
@@ -1514,7 +1514,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void RegisterInterface();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1524,7 +1524,7 @@ void MovementHandlerAgentDirectControl_SetMovementSpeed(DirectControlInterface* 
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetMovementSpeed(MovementControllerNPC* view, float value)
 {
-    view->v01();
+    view->RegisterInterface();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x138, MovementHandlerAgentDirectControl_QClassAgentType(), &control)) {
         MovementHandlerAgentDirectControl_SetMovementSpeed(control.object, value);
@@ -1563,7 +1563,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void RegisterInterface();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1573,7 +1573,7 @@ void MovementHandlerAgentDirectControl_SetRotationSpeed(DirectControlInterface* 
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetMovementRotationSpeed(MovementControllerNPC* view, void* value)
 {
-    view->v01();
+    view->RegisterInterface();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x138, MovementHandlerAgentDirectControl_QClassAgentType(), &control)) {
         MovementHandlerAgentDirectControl_SetRotationSpeed(control.object, value);
@@ -1612,7 +1612,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void RegisterInterface();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1622,7 +1622,7 @@ void MovementHandlerAgentDirectControl_RampToMovementDirection(DirectControlInte
 // slot 1, then hands the arguments to the controller's "Direct Control" interface when it has one.
 void MovementControllerNPC_RampToMovementDirection(MovementControllerNPC* view, void* value, float amount)
 {
-    view->v01();
+    view->RegisterInterface();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x138, MovementHandlerAgentDirectControl_QClassAgentType(), &control)) {
         MovementHandlerAgentDirectControl_RampToMovementDirection(control.object, value, amount);
@@ -1661,7 +1661,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void RegisterInterface();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1671,7 +1671,7 @@ void MovementHandlerAgentDirectControl_RampToMovementSpeed(DirectControlInterfac
 // slot 1, then hands the arguments to the controller's "Direct Control" interface when it has one.
 void MovementControllerNPC_RampToMovementSpeed(MovementControllerNPC* view, float a, float b)
 {
-    view->v01();
+    view->RegisterInterface();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x138, MovementHandlerAgentDirectControl_QClassAgentType(), &control)) {
         MovementHandlerAgentDirectControl_RampToMovementSpeed(control.object, a, b);
@@ -1710,7 +1710,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void RegisterInterface();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1720,7 +1720,7 @@ void MovementHandlerAgentDirectControl_RampToRotationSpeed(DirectControlInterfac
 // slot 1, then hands the arguments to the controller's "Direct Control" interface when it has one.
 void MovementControllerNPC_RampToRotationSpeed(MovementControllerNPC* view, void* value, float amount)
 {
-    view->v01();
+    view->RegisterInterface();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x138, MovementHandlerAgentDirectControl_QClassAgentType(), &control)) {
         MovementHandlerAgentDirectControl_RampToRotationSpeed(control.object, value, amount);
@@ -1873,7 +1873,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void RegisterInterface();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1883,7 +1883,7 @@ void MovementPlannerAgentDirectControl_SetTargetDirection(DirectControlInterface
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetTargetDirection(MovementControllerNPC* view, void* value)
 {
-    view->v01();
+    view->RegisterInterface();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x140, MovementPlannerAgentDirectControl_QClassAgentType(), &control)) {
         MovementPlannerAgentDirectControl_SetTargetDirection(control.object, value);
@@ -1922,7 +1922,7 @@ struct DirectControlPointer {
 class MovementControllerNPC {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void RegisterInterface();
 };
 
 bool MovementControllerAI_GetMovementAgent(void* controller, const BSFixedString& name, DirectControlPointer* result) throw();  // finds the named interface
@@ -1932,7 +1932,7 @@ void MovementPlannerAgentDirectControl_SetTargetSpeed(DirectControlInterface* co
 // slot 1, then hands the arguments to the controller's "Planner Direct Control" interface when it has one.
 void MovementControllerNPC_SetTargetSpeed(MovementControllerNPC* view, float value)
 {
-    view->v01();
+    view->RegisterInterface();
     DirectControlPointer control;
     if (MovementControllerAI_GetMovementAgent(reinterpret_cast<char*>(view) - 0x140, MovementPlannerAgentDirectControl_QClassAgentType(), &control)) {
         MovementPlannerAgentDirectControl_SetTargetSpeed(control.object, value);

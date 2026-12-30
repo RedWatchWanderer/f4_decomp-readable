@@ -194,7 +194,7 @@ struct ObjectC;
 struct IMovementSelectIdle
 {
     virtual void unk00();
-    virtual bool unk08(void* data, void* selection, void* result);
+    virtual bool SelectIdle(void* data, void* selection, void* result);
 };
 
 struct IdleResultMovementData
@@ -212,7 +212,7 @@ namespace MovementSelectIdleUtils
     struct SelectClosestIdleToMovementSelectionData
     {
         virtual void unk00();
-        virtual bool unk08();
+        virtual bool SelectIdle();
 
         ObjectC* rIdleSelectionMovementDataC;
         ObjectA* rStateC;
@@ -261,7 +261,7 @@ bool MovementSelectIdleUtils_PickLargeDeltaWithPathIdle(
     selection.bCheckFinalHeadingC = flag1;
     selection.bCheckFinalMovementRotationC = flag2;
 
-    bool accepted = selector->unk08(data, &selection, &result);
+    bool accepted = selector->SelectIdle(data, &selection, &result);
     if (accepted)
     {
         __m128 mask = _mm_load_ps(DirectX_g_XMInfinity.m128_f32);

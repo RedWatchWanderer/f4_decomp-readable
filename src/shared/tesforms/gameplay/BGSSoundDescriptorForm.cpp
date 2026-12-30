@@ -247,8 +247,8 @@ static inline uint32_t HashKey(uint32_t key)
 class BGSSoundDescriptor
 {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void LoadData(TESFile* file);
+    virtual void V00(); virtual void DoResolve(); virtual void DoMultiResolve(); virtual void DoAudibilityTest(); virtual void DoGetMultiResolves();
+    virtual void InitItem(); virtual void LoadData(TESFile* file);
 
     uint64_t pCategory;
     uint32_t uiAlternateID;           // +0x10
@@ -542,14 +542,14 @@ namespace ns_BGSSoundDescriptorForm_GetIsLoop {
 // Answers a yes/no question.  src: reasoned name
 struct BGSSoundDescriptor {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
+    virtual void DoResolve();
+    virtual void DoMultiResolve();
+    virtual void DoAudibilityTest();
+    virtual void DoGetMultiResolves();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void DoGetType();
+    virtual void DoGetMaxAudibleDistance();
     virtual bool Check() = 0;  // vtable +0x48
 };
 
@@ -573,15 +573,15 @@ namespace ns_BGSSoundDescriptorForm_HasChildForm {
 // Answers a yes/no question.  src: reasoned name
 struct BGSSoundDescriptor {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
+    virtual void DoResolve();
+    virtual void DoMultiResolve();
+    virtual void DoAudibilityTest();
+    virtual void DoGetMultiResolves();
+    virtual void InitItem();
+    virtual void Load();
+    virtual void DoGetType();
+    virtual void DoGetMaxAudibleDistance();
+    virtual void DoGetIsLoop();
     virtual bool Check() = 0;  // vtable +0x50
 };
 

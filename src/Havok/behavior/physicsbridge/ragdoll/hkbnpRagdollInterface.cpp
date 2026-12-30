@@ -1209,8 +1209,8 @@ hkPointerMap_StoreCast_hknpShape_hkbnpRagdollInterface_2::hkPointerMap_StoreCast
 namespace ns_hkMemoryAllocator_bufAlloc_hkReferencedObject {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* allocate(uint32_t* size);
 };
 
@@ -1724,9 +1724,9 @@ namespace ns_hkArrayBase_hkReferencedObject_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -2109,7 +2109,7 @@ void hkArray_clearAndDeallocate_hkReferencedObject(PointerArray* array)
 namespace ns_hkArrayBase_hkReferencedObject_copyFromArray {
 // Reviewed against this target independently: all instructions and virtual slots agree with local matched task-0837. Distinct address-specific target symbol retained.
 // Reference: FNV hkserverprocesshandler.cpp copyFromArray; target has 8-byte elements and returns this.
-struct hkMemoryAllocator {virtual void slot0();virtual void slot1();virtual void slot2();virtual void* AllocBytes(int*);virtual void Free(void*,int);};
+struct hkMemoryAllocator {virtual void slot0();virtual void blockAlloc();virtual void blockFree();virtual void* AllocBytes(int*);virtual void Free(void*,int);};
 struct Array {unsigned __int64* data;int count,capacity;Array& hkArrayBase_hkReferencedObject_copyFromArray(hkMemoryAllocator&,const Array&);};
 Array& Array::hkArrayBase_hkReferencedObject_copyFromArray(hkMemoryAllocator& allocator,const Array& other){if((capacity&0x3fffffff)<other.count){if(capacity>=0)allocator.Free(data,(capacity&0x3fffffff)*8);int bytes=other.count*8;data=(unsigned __int64*)allocator.AllocBytes(&bytes);capacity=bytes/8;}int n=other.count;count=n;unsigned __int64* d=data;const unsigned __int64* source=other.data;for(int i=0;i<n;++i)d[i]=source[i];return *this;}
 }   // namespace ns_hkArrayBase_hkReferencedObject_copyFromArray

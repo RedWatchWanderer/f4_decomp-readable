@@ -358,7 +358,7 @@ class hkbEventPayload {
 public:
     virtual void Unknown00();   // +0x00
     virtual void Unknown08();   // +0x08
-    virtual void Unknown10();   // +0x10
+    virtual void getClassType();   // +0x10
     virtual void Destroy();     // +0x18 releases the object when the last reference goes
 
     union RefCountWord {
@@ -473,7 +473,7 @@ class hkbEventPayload
 public:
 	virtual void v0();
 	virtual void v1();
-	virtual void v2();
+	virtual void getClassType();
 	virtual void Destroy();
 
 	union

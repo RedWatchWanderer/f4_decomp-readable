@@ -16,15 +16,15 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IOError_MakeClassTraits {
 
 struct MemoryHeap {
     virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void V4() = 0;
-    virtual void V5() = 0;
-    virtual void V6() = 0;
-    virtual void V7() = 0;
-    virtual void V8() = 0;
-    virtual void V9() = 0;
+    virtual void Size() = 0;
+    virtual void GetMemoryStats() = 0;
+    virtual void ContainsBlockImpl() = 0;
+    virtual void AllocateAlignImpl() = 0;
+    virtual void DeallocateAlignImpl() = 0;
+    virtual void TryAllocateImpl() = 0;
+    virtual void GetName() = 0;
+    virtual void Allocate() = 0;
+    virtual void Deallocate() = 0;
     virtual void* Alloc(uint64_t size, uint64_t align) = 0;
 };
 
@@ -75,15 +75,15 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_EOFError_MakeClassTraits {
 
 struct MemoryHeap {
     virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void V4() = 0;
-    virtual void V5() = 0;
-    virtual void V6() = 0;
-    virtual void V7() = 0;
-    virtual void V8() = 0;
-    virtual void V9() = 0;
+    virtual void Size() = 0;
+    virtual void GetMemoryStats() = 0;
+    virtual void ContainsBlockImpl() = 0;
+    virtual void AllocateAlignImpl() = 0;
+    virtual void DeallocateAlignImpl() = 0;
+    virtual void TryAllocateImpl() = 0;
+    virtual void GetName() = 0;
+    virtual void Allocate() = 0;
+    virtual void Deallocate() = 0;
     virtual void* Alloc(uint64_t size, uint64_t align) = 0;
 };
 
@@ -134,15 +134,15 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_IllegalOperationError_MakeC
 
 struct MemoryHeap {
     virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void V4() = 0;
-    virtual void V5() = 0;
-    virtual void V6() = 0;
-    virtual void V7() = 0;
-    virtual void V8() = 0;
-    virtual void V9() = 0;
+    virtual void Size() = 0;
+    virtual void GetMemoryStats() = 0;
+    virtual void ContainsBlockImpl() = 0;
+    virtual void AllocateAlignImpl() = 0;
+    virtual void DeallocateAlignImpl() = 0;
+    virtual void TryAllocateImpl() = 0;
+    virtual void GetName() = 0;
+    virtual void Allocate() = 0;
+    virtual void Deallocate() = 0;
     virtual void* Alloc(uint64_t size, uint64_t align) = 0;
 };
 
@@ -193,15 +193,15 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_MemoryError_MakeClassTraits
 
 struct MemoryHeap {
     virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void V4() = 0;
-    virtual void V5() = 0;
-    virtual void V6() = 0;
-    virtual void V7() = 0;
-    virtual void V8() = 0;
-    virtual void V9() = 0;
+    virtual void Size() = 0;
+    virtual void GetMemoryStats() = 0;
+    virtual void ContainsBlockImpl() = 0;
+    virtual void AllocateAlignImpl() = 0;
+    virtual void DeallocateAlignImpl() = 0;
+    virtual void TryAllocateImpl() = 0;
+    virtual void GetName() = 0;
+    virtual void Allocate() = 0;
+    virtual void Deallocate() = 0;
     virtual void* Alloc(uint64_t size, uint64_t align) = 0;
 };
 
@@ -252,15 +252,15 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_ScriptTimeoutError_MakeClas
 
 struct MemoryHeap {
     virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void V4() = 0;
-    virtual void V5() = 0;
-    virtual void V6() = 0;
-    virtual void V7() = 0;
-    virtual void V8() = 0;
-    virtual void V9() = 0;
+    virtual void Size() = 0;
+    virtual void GetMemoryStats() = 0;
+    virtual void ContainsBlockImpl() = 0;
+    virtual void AllocateAlignImpl() = 0;
+    virtual void DeallocateAlignImpl() = 0;
+    virtual void TryAllocateImpl() = 0;
+    virtual void GetName() = 0;
+    virtual void Allocate() = 0;
+    virtual void Deallocate() = 0;
     virtual void* Alloc(uint64_t size, uint64_t align) = 0;
 };
 
@@ -311,15 +311,15 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_StackOverflowError_MakeClas
 
 struct MemoryHeap {
     virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void V4() = 0;
-    virtual void V5() = 0;
-    virtual void V6() = 0;
-    virtual void V7() = 0;
-    virtual void V8() = 0;
-    virtual void V9() = 0;
+    virtual void Size() = 0;
+    virtual void GetMemoryStats() = 0;
+    virtual void ContainsBlockImpl() = 0;
+    virtual void AllocateAlignImpl() = 0;
+    virtual void DeallocateAlignImpl() = 0;
+    virtual void TryAllocateImpl() = 0;
+    virtual void GetName() = 0;
+    virtual void Allocate() = 0;
+    virtual void Deallocate() = 0;
     virtual void* Alloc(uint64_t size, uint64_t align) = 0;
 };
 
@@ -370,15 +370,15 @@ namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_errors_InvalidSWFError_MakeClassTr
 
 struct MemoryHeap {
     virtual void V0() = 0;
-    virtual void V1() = 0;
-    virtual void V2() = 0;
-    virtual void V3() = 0;
-    virtual void V4() = 0;
-    virtual void V5() = 0;
-    virtual void V6() = 0;
-    virtual void V7() = 0;
-    virtual void V8() = 0;
-    virtual void V9() = 0;
+    virtual void Size() = 0;
+    virtual void GetMemoryStats() = 0;
+    virtual void ContainsBlockImpl() = 0;
+    virtual void AllocateAlignImpl() = 0;
+    virtual void DeallocateAlignImpl() = 0;
+    virtual void TryAllocateImpl() = 0;
+    virtual void GetName() = 0;
+    virtual void Allocate() = 0;
+    virtual void Deallocate() = 0;
     virtual void* Alloc(uint64_t size, uint64_t align) = 0;
 };
 

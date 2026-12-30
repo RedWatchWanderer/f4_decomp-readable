@@ -1299,9 +1299,9 @@ struct CalcBlock {
 
 // The caller's input block, laid out identically to CalcBlock.
 struct BGSWorldLocation {
-    float f0;
-    float f4;
-    float f8;
+    float Point_x;
+    float Point_y;
+    float Point_z;
     void* ptr;
 };
 
@@ -1316,9 +1316,9 @@ extern void BSTArray_Add_UnreachableLocation(void* subObject, CalcBlock* block, 
 
 void CombatState::AddUnreachableLocation(const BGSWorldLocation* input) {
     CalcBlock block;
-    block.f0 = input->f0;
-    block.f4 = input->f4;
-    block.f8 = input->f8;
+    block.f0 = input->Point_x;
+    block.f4 = input->Point_y;
+    block.f8 = input->Point_z;
     block.ptr = input->ptr;
     BSTArray_Add_UnreachableLocation(&UnreachableLocations, &block, AITimer_fTimer);
 }
@@ -2264,13 +2264,13 @@ namespace ns_CombatState_lambda_2306ea0c_helper_func_cdecl {
 struct CombatThreat
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual uint32_t unknown010();
+    virtual void DeleteThis();
+    virtual uint32_t GetObjectType();
 };
 
 bool CombatState_lambda_2306ea0c_helper_func_cdecl(CombatThreat* object, uint32_t value)
 {
-    return object->unknown010() == value;
+    return object->GetObjectType() == value;
 }
 }   // namespace ns_CombatState_lambda_2306ea0c_helper_func_cdecl
 

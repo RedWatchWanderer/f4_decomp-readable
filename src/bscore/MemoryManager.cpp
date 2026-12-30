@@ -383,8 +383,8 @@ namespace ns_MemoryManager_GetExternalHavokAllocatorStats {
 class IMemoryHeap {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02(void** result);
+    virtual void Size();
+    virtual void GetMemoryStats(void** result);
 };
 
 // src: reasoned layout: a provider at +0x440
@@ -399,7 +399,7 @@ void MemoryManager::GetExternalHavokAllocatorStats(void** result) const
 {
     IMemoryHeap* provider = this->provider;
     if (provider) {
-        provider->Slot02(result);
+        provider->GetMemoryStats(result);
         return;
     }
     *result = 0;
@@ -933,15 +933,15 @@ class IMemoryHeap
 {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl();
+    virtual void DeallocateAlignImpl();
+    virtual void TryAllocateImpl();
+    virtual void GetName();
+    virtual void Allocate();
+    virtual void Deallocate();
     virtual bool Matches(void* key);    // 0x50
 };
 

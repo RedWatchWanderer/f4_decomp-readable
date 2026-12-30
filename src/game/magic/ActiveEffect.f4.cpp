@@ -495,7 +495,7 @@ struct ActiveEffect
 struct EffectItem
 {
     uint8_t pad0[0x10];
-    EffectSetting* m10;
+    EffectSetting* pEffectSetting;
 };
 
 struct EffectSetting
@@ -543,7 +543,7 @@ void ActiveEffect::GetDescription(void* arBuffer, char* apBeginTagFormat, uint8_
     func.m20 = apEndTagFormat;
     {
 
-    char* text = BGSLocalizedString_QString(&pEffect->m10->m198);
+    char* text = BGSLocalizedString_QString(&pEffect->pEffectSetting->m198);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(arBuffer, text, 0);
     }
     ReplaceTagsWithText_ActiveEffectReplaceTagsFunc(arBuffer, &func);

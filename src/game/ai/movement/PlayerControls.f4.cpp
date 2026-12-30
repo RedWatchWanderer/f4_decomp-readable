@@ -1946,7 +1946,7 @@ struct HandleGuard
 
 struct BSFixedString
 {
-    void* unk00;
+    void* pData;
 };
 
 struct Event
@@ -1967,7 +1967,7 @@ struct Event
 struct AttackBlockHandler
 {
     virtual void unk00();
-    virtual bool unk08(Event* event);
+    virtual bool ShouldHandleEvent(Event* event);
 
     uint8_t unknown08[0x48];
     float fAttackTimer;
@@ -2047,7 +2047,7 @@ void AttackBlockHandler_PerFrameUpdate(AttackBlockHandler* object)
 
             uint64_t eventId = UserEvents_QPrimaryAttack();
             BSFixedString_operator_assign(&event.name, eventId);
-            if (object->unk08(&event))
+            if (object->ShouldHandleEvent(&event))
                 AttackBlockHandler_DoRightAttack(object);
             object->bRightAttackQueued = 0;
             BSFixedString_dtor(&event.name);

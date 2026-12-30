@@ -11458,9 +11458,9 @@ namespace ns_hkArrayBase_unsigned_int64_2_clearAndDeallocate {
 struct Element { void* agent; void* collidable; };
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -11484,9 +11484,9 @@ namespace ns_hkArrayBase_hkgpMeshInternals_ConcaveEdgeJob_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -11510,9 +11510,9 @@ namespace ns_hkArrayBase_hkgpMeshBase_Triangle_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -11536,9 +11536,9 @@ namespace ns_hkArrayBase_hkgpMeshBase_Vertex_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -11562,9 +11562,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkArray_hkgpMeshBase_Edge_hkgpMesh {
 typedef void* Element;
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -11588,9 +11588,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_Vertex {
 struct hkMemoryAllocator
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, int32_t size); // slot 4
 };
 
@@ -11622,9 +11622,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkcdTreeQueries_hkcdTreeQueriesStack
 struct Element { void* agent; void* collidable; };
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -11650,9 +11650,9 @@ struct Element { void* agent; void* collidable; };
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array
@@ -11678,9 +11678,9 @@ namespace ns_hkArrayBase_hkgpMeshBase_Edge_clearAndDeallocate {
 struct Element { void* agent; void* collidable; };
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -11706,9 +11706,9 @@ struct Element { const char* name; int type; const char* valueClass; int flags; 
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array
@@ -11734,9 +11734,9 @@ namespace ns_hkArrayBase_hkgpMeshInternals_Ring_Segment_clearAndDeallocate {
 struct Segment { __m128 normal, velocity; float friction, upFriction, downFriction, dynamic; int priority; };
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -11759,7 +11759,7 @@ void Array::hkArrayBase_hkgpMeshInternals_Ring_Segment_clearAndDeallocate(hkMemo
 namespace ns_hkArrayBase_hkgpMeshInternals_Segment_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
 struct hkMemoryAllocator {
- virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
+ virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
  virtual void returnStorage(void*, int);
 };
 struct Buffer {
@@ -11779,9 +11779,9 @@ struct SingleEdge { unsigned int values[10]; };
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array
@@ -11846,9 +11846,9 @@ struct VertexPointer { void* agent; void* collidable; };
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array
@@ -11874,9 +11874,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkArray_hkgpMeshBase_Edge_hkgpMesh_2
 class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -11925,9 +11925,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkArray_hkgpTriangulatorBase {
 class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -11978,9 +11978,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkgpMesh {
 class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 
@@ -12032,9 +12032,9 @@ namespace ns_hkArrayBase_clearAndDeallocate_hkgpMeshInternals {
 class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void Free(void* block, uint32_t size);
 };
 

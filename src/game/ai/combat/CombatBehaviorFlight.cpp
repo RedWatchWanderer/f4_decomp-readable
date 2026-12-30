@@ -180,10 +180,10 @@ void CombatBehaviorThread_Ascend(CombatContext* context);
 class CombatPath {
 public:
     virtual void Unknown00();
-    virtual void Unknown08();
-    virtual void Unknown10();
-    virtual void Unknown18();
-    virtual void Unknown20();
+    virtual void DeleteThis();
+    virtual void GetObjectType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Update();
 
     char unknown008[0xc];
@@ -219,7 +219,7 @@ namespace ns_CombatBehaviorDiveBomb_LoadGame {
 // src: reasoned — BSAutoQueuedResource-style shared-pointer assignment (lock inc/dec + virtual release slot 1)
 struct BGSLoadFormBuffer {
     virtual void slot0() {}
-    virtual void slot1() {}
+    virtual void GetVersion() {}
     volatile long ref;   // +0x08
 };
 
@@ -239,7 +239,7 @@ void CombatBehaviorDiveBomb::LoadGame(BGSLoadFormBuffer* p)
     spPath = np;
     if (old) {
         if (_InterlockedDecrement(&old->ref) == 0)
-            old->slot1();
+            old->GetVersion();
     }
 }
 }   // namespace ns_CombatBehaviorDiveBomb_LoadGame
@@ -1562,7 +1562,7 @@ namespace ns_CombatBehaviorOrbitDistant_LoadGame {
 // src: reasoned — BSAutoQueuedResource-style shared-pointer assignment (lock inc/dec + virtual release slot 1)
 struct BGSLoadFormBuffer {
     virtual void slot0() {}
-    virtual void slot1() {}
+    virtual void GetVersion() {}
     volatile long ref;   // +0x08
 };
 
@@ -1582,7 +1582,7 @@ void CombatBehaviorOrbitDistant::LoadGame(BGSLoadFormBuffer* p)
     spPath = np;
     if (old) {
         if (_InterlockedDecrement(&old->ref) == 0)
-            old->slot1();
+            old->GetVersion();
     }
 }
 }   // namespace ns_CombatBehaviorOrbitDistant_LoadGame
@@ -6271,7 +6271,7 @@ extern "C" long _InterlockedDecrement(long* value);
 struct CombatPathController
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -6287,7 +6287,7 @@ void DiveBombPathController_dtor(DiveBombPathController* object)
 {
     CombatPathController* refCounted = object->spNextController;
     if (refCounted != NULL && _InterlockedDecrement(&refCounted->m_uiRefCount) == 0)
-        refCounted->unknown008();
+        refCounted->DeleteThis();
     CombatObjectBase_dtor(object);
 }
 }   // namespace ns_DiveBombPathController_dtor
@@ -7584,30 +7584,30 @@ struct CombatPath;
 
 struct CombatBehaviorFlyingAttack
 {
-    CombatPath* m0; // +0x0
-    CombatTargetSelectorFixed* m8; // +0x8
-    CombatDisableActionController* m10; // +0x10
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatTargetSelectorFixed* spTargetSelector_m_pObject; // +0x8
+    CombatDisableActionController* spDisableActionController_m_pObject; // +0x10
 };
 
 struct CombatDisableActionController
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatTargetSelectorFixed
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -7618,29 +7618,29 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorFlyingAttack_scalar_deleting_dtor(CombatBehaviorFlyingAttack* apArg1, int apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (apArg1->spDisableActionController_m_pObject != 0)
     {
-        CombatDisableActionController* value = apArg1->m10;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m10->m8);
+        CombatDisableActionController* value = apArg1->spDisableActionController_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spDisableActionController_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m8 != 0)
+    if (apArg1->spTargetSelector_m_pObject != 0)
     {
-        CombatTargetSelectorFixed* value2 = apArg1->m8;
-        if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
+        CombatTargetSelectorFixed* value2 = apArg1->spTargetSelector_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spTargetSelector_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value3 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value3 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -7663,22 +7663,22 @@ struct CombatPath;
 
 struct CombatBehaviorGroundAttack
 {
-    CombatPath* m0; // +0x0
-    CombatDisableActionController* m8; // +0x8
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatDisableActionController* spDisableActionController_m_pObject; // +0x8
 };
 
 struct CombatDisableActionController
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -7690,21 +7690,21 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorGroundAttack_scalar_deleting_dtor(CombatBehaviorGroundAttack* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spDisableActionController_m_pObject != 0)
     {
-        CombatDisableActionController* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        CombatDisableActionController* value = apArg1->spDisableActionController_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spDisableActionController_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value2 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     --CombatBehaviorTrackedFlightAction_uiActiveCount;
@@ -7728,22 +7728,22 @@ struct CombatPath;
 
 struct CombatBehaviorHover
 {
-    CombatPath* m0; // +0x0
-    CombatTrackTargetAimController* m8; // +0x8
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatTrackTargetAimController* spAimController_m_pObject; // +0x8
 };
 
 struct CombatTrackTargetAimController
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -7755,21 +7755,21 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorHover_scalar_deleting_dtor(CombatBehaviorHover* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spAimController_m_pObject != 0)
     {
-        CombatTrackTargetAimController* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        CombatTrackTargetAimController* value = apArg1->spAimController_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spAimController_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value2 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     --CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount;
@@ -7793,22 +7793,22 @@ struct CombatPath;
 
 struct CombatBehaviorLand
 {
-    CombatPath* m0; // +0x0
-    CombatDisableActionController* m8; // +0x8
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatDisableActionController* spDisableActionController_m_pObject; // +0x8
 };
 
 struct CombatDisableActionController
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -7820,21 +7820,21 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorLand_scalar_deleting_dtor(CombatBehaviorLand* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spDisableActionController_m_pObject != 0)
     {
-        CombatDisableActionController* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        CombatDisableActionController* value = apArg1->spDisableActionController_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spDisableActionController_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value2 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     --CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
@@ -7858,22 +7858,22 @@ struct CombatPath;
 
 struct CombatBehaviorLandNearby
 {
-    CombatPath* m0; // +0x0
-    CombatDisableActionController* m8; // +0x8
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatDisableActionController* spDisableActionController_m_pObject; // +0x8
 };
 
 struct CombatDisableActionController
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
-    virtual void vf1();
-    int m8; // +0x8
+    virtual void DeleteThis();
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -7885,21 +7885,21 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorLandNearby_scalar_deleting_dtor(CombatBehaviorLandNearby* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spDisableActionController_m_pObject != 0)
     {
-        CombatDisableActionController* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        CombatDisableActionController* value = apArg1->spDisableActionController_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spDisableActionController_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value2 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     --CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount;
@@ -7981,22 +7981,22 @@ struct CombatPath;
 
 struct CombatBehaviorPerchAttack
 {
-    CombatPath* m0; // +0x0
-    CombatDisableActionController* m8; // +0x8
+    CombatPath* spPath_m_pObject; // +0x0
+    CombatDisableActionController* spDisableActionController_m_pObject; // +0x8
 };
 
 struct CombatDisableActionController
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct CombatPath
 {
     virtual void vf0();
     virtual void vf1();
-    int m8; // +0x8
+    int m_uiRefCount; // +0x8
 };
 
 
@@ -8007,19 +8007,19 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorPerchAttack_scalar_deleting_dtor(CombatBehaviorPerchAttack* apArg1, int apArg2)
 {
-    if (apArg1->m8 != 0)
+    if (apArg1->spDisableActionController_m_pObject != 0)
     {
-        CombatDisableActionController* value = apArg1->m8;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        CombatDisableActionController* value = apArg1->spDisableActionController_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spDisableActionController_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m0 != 0)
+    if (apArg1->spPath_m_pObject != 0)
     {
-        CombatPath* value2 = apArg1->m0;
-        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        CombatPath* value2 = apArg1->spPath_m_pObject;
+        if (_InterlockedDecrement((long*)&apArg1->spPath_m_pObject->m_uiRefCount) == 0)
         {
             value2->vf1();
         }

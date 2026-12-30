@@ -1392,13 +1392,13 @@ struct ThreatInfo
 struct TESForm
 {
     virtual void v00(), v01(), v02(), v03(), v04(), v05(), v06(), v07(), v08(), v09();
-    virtual void v0a(), v0b(), v0c(), v0d(), v0e(), v0f(), v10(), v11(), v12(), v13();
-    virtual void v14(), v15(), v16(), v17(), v18(), v19(), v1a(), v1b(), v1c(), v1d();
-    virtual void v1e(), v1f(), v20(), v21(), v22(), v23(), v24(), v25(), v26(), v27();
-    virtual void v28(), v29(), v2a(), v2b(), v2c(), v2d(), v2e(), v2f(), v30(), v31();
+    virtual void LoadPartial(), v0b(), v0c(), v0d(), v0e(), v0f(), v10(), v11(), v12(), v13();
+    virtual void FinishLoadGame(), v15(), v16(), v17(), v18(), v19(), v1a(), v1b(), v1c(), v1d();
+    virtual void IsHeadingMarker(), v1f(), v20(), v21(), v22(), v23(), v24(), v25(), v26(), v27();
+    virtual void SetDelete(), v29(), v2a(), v2b(), v2c(), v2d(), v2e(), v2f(), v30(), v31();
     virtual void v32(), v33(), v34(), v35(), v36(), v37(), v38(), v39(), v3a(), v3b();
-    virtual void v3c(), v3d(), v3e(), v3f(), v40(), v41(), v42(), v43(), v44(), v45();
-    virtual void v46(), v47(), v48(), v49(), v4a(), v4b(), v4c(), v4d(), v4e(), v4f();
+    virtual void IsParentForm(), v3d(), v3e(), v3f(), v40(), v41(), v42(), v43(), v44(), v45();
+    virtual void GetSoundTagComponent(), v47(), v48(), v49(), v4a(), v4b(), v4c(), v4d(), v4e(), v4f();
     virtual void v50(), v51(), v52(), v53(), v54(), v55(), v56();
     virtual void* getTarget();
 };

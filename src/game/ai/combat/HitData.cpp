@@ -205,14 +205,14 @@ struct TBO_InstanceData
 struct BGSAttackData
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
 struct bhkNPCollisionObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -241,7 +241,7 @@ void HitData_dtor(HitData* apArg1)
         BGSAttackData* value6 = apArg1->spAttackData;
         if (_InterlockedDecrement((long*)&apArg1->spAttackData->m_uiRefCount) == 0)
         {
-            value6->vf1();
+            value6->DeleteThis();
         }
     }
     if (apArg1->ImpactData_spColObj != 0)
@@ -250,7 +250,7 @@ void HitData_dtor(HitData* apArg1)
         long count2 = _InterlockedDecrement((long*)&apArg1->ImpactData_spColObj->m_uiRefCount);
         if (count2 == 0)
         {
-            value8->vf1();
+            value8->DeleteThis();
         }
     }
 }
@@ -2036,12 +2036,12 @@ uint32_t BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_a2ad2d38(
 namespace ns_TESEnchantableForm_ForEachEnchantingOnForm_lambda_a2ad2d38 {
 struct TBO_InstanceData {
     virtual void* slot_00();
-    virtual void* slot_01();
-    virtual void* slot_02();
-    virtual void* slot_03();
-    virtual void* slot_04();
-    virtual void* slot_05();
-    virtual void* slot_06();
+    virtual void* GetKeywordData();
+    virtual void* DeleteKeywordData();
+    virtual void* CreateKeywordData();
+    virtual void* GetBlockBashData();
+    virtual void* DeleteBlockBashData();
+    virtual void* CreateBlockBashData();
     virtual void* GetTarget();
 };
 

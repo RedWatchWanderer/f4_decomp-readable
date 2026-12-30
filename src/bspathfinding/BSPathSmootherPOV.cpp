@@ -383,7 +383,7 @@ struct BSPathSmootherPOV
 struct IPathSmootherTracker
 {
     virtual void vf0();
-    virtual void* vf1(void*);
+    virtual void* AddPOV(void*);
 };
 
 extern float NiPoint3_ZERO;
@@ -428,7 +428,7 @@ void BSPathSmootherPOVSearch_AddStartPOV(BSPathSmootherPOVSearch* apArg1)
     apArg1->pStartPov->SphereData_fRadius = 0;
     if (apArg1->pTracker != 0)
     {
-        apArg1->pTracker->vf1(&apArg1->pStartPov->SphereData_Center_x); return;
+        apArg1->pTracker->AddPOV(&apArg1->pStartPov->SphereData_Center_x); return;
     }
 }
 }   // namespace ns_BSPathSmootherPOVSearch_AddStartPOV

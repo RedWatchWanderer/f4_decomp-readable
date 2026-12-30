@@ -1180,13 +1180,13 @@ class BGSModelMaterialSwap
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_08();
-    virtual void Unk_18();
-    virtual void Unk_10();
-    virtual void Unk_20() throw();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent() throw();
     virtual void Unk_28();
     virtual void Unk_30();
-    virtual void Unk_38();
+    virtual void GetModel();
     virtual void SetModelName(const char* name);
     uint8_t unk_08[0x38];
 };
@@ -1405,10 +1405,10 @@ bool TESModelDB_ExistsIn(const char* path);
 
 struct BGSModelMaterialSwap {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v5();
     virtual void v6();
     virtual const char* GetName();

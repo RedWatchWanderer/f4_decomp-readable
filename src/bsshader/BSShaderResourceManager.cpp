@@ -194,15 +194,15 @@ public:
     virtual void unk08();
     virtual void unk10();
     virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
+    virtual void CreateTriShapeRendererData();
+    virtual void CreateSubIndexTriShape();
+    virtual void IncRefTriShape();
+    virtual void DecRefTriShape();
     virtual void unk40();
     virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(NiNode* node, void* arg);
+    virtual void IncRefDynamicTriShape();
+    virtual void DecRefDynamicTriShape();
+    virtual void ConvertBSTriShapeToBSDynamicTriShape(NiNode* node, void* arg);
 };
 
 void* BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape(BSTriShape* leaf, void* arg);
@@ -218,7 +218,7 @@ void BSShaderResourceManager_ConvertBSTriShapeToBSDynamicTriShape(BSShaderResour
         BSTriShape* childLeaf = child->unk50();
 
         if (childNode) {
-            visitor->unk60(childNode, arg);
+            visitor->ConvertBSTriShapeToBSDynamicTriShape(childNode, arg);
         } else if (childLeaf && childLeaf->spSkinInstance != 0) {
             void** vtable = *(void***)node;
             void* result = BSGraphics_Utility_ConvertBSTriShapeToBSDynamicTriShape(childLeaf, arg);

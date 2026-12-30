@@ -481,8 +481,8 @@ class IMovementPathManagerDataTracker
 {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10(UnknownHandle* handle);
+    virtual void TrackAgentData();
+    virtual void TrackPathingRequest(UnknownHandle* handle);
 };
 
 class UnknownBaseA
@@ -531,7 +531,7 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ForceRepath()
     BSAutoWriteLock guard(&lock);
     if (!handle.object)
         return;
-    listener->Unk10(&handle);
+    listener->TrackPathingRequest(&handle);
     // State 1 first replaces the shared object, then continues as state 2.
     if (state != 0) {
         switch (state) {

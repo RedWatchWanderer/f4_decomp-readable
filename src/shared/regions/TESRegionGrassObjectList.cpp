@@ -269,7 +269,7 @@ void TESRegionGrassObjectList::TESRegionGrassObjectList_Clear()
 namespace ns_TESRegionGrassObjectList_Find {
 // Reference: saved FNV tesregiongrassobjectlist.cpp required/optional ID lookup. Target node/object class identities unknown; x64 layouts inferred from saved assembly.
 struct Identified {void* field0;void* field8;unsigned field10;int id;};
-struct TESRegionGrassObject {virtual void slot0();virtual void slot1();virtual Identified* First();virtual Identified* Second();};
+struct TESRegionGrassObject {virtual void slot0();virtual void GetID();virtual Identified* First();virtual Identified* Second();};
 struct Node {TESRegionGrassObject* object;Node* next;TESRegionGrassObject*& Get(){return object;}Node* Next(){return next;}};
 struct TESRegionGrassObjectList {void* field0;Node head;TESRegionGrassObject* TESRegionGrassObjectList_Find(int,int);};
 TESRegionGrassObject* TESRegionGrassObjectList::TESRegionGrassObjectList_Find(int required,int optional){Node* it=this!=0?&head:0;TESRegionGrassObject* result=0;while(it!=0 && it->Get()!=0){TESRegionGrassObject* object=it->Get();if(object->First()->id==required && ((optional>=0 && object->Second()!=0 && object->Second()->id==optional)||(optional<0 && object->Second()==0))){result=object;break;}it=it->Next();}return result;}

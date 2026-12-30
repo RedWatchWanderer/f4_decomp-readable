@@ -65,7 +65,7 @@ struct Object2
 struct BSTableCurve
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -107,7 +107,7 @@ void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* apArg2)
             long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
             if (count0 == 0)
             {
-                value7->vf1();
+                value7->DeleteThis();
             }
         }
     }
@@ -457,7 +457,7 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 struct BSTableCurve
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     long m_uiRefCount;
 };
@@ -487,14 +487,14 @@ void* BSPSysScaleModifier_scalar_deleting_dtor(BSPSysScaleModifier* object, uint
         object->spTableCurve = 0;
         long count0 = _InterlockedDecrement(&handle->m_uiRefCount);
         if (count0 == 0)
-            handle->unk08();
+            handle->DeleteThis();
     }
 
     handle = object->spTableCurve;
     if (handle)
     {
         if (_InterlockedDecrement(&handle->m_uiRefCount) == 0)
-            handle->unk08();
+            handle->DeleteThis();
     }
 
     NiPSysModifier_dtor(object);
@@ -534,7 +534,7 @@ namespace ns_NiPointer_BSTableCurve_Release {
 class BSTableCurve {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -548,7 +548,7 @@ struct Object {
 void Object::NiPointer_BSTableCurve_Release(BSTableCurve* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+        a_object->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_BSTableCurve_Release

@@ -7519,7 +7519,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSTArray_ushort_BSNavmesh
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_ushort_NiPointer_BSNavmesh {
 struct BSNavmeshObstacleData {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     uint32_t m_uiRefCount;
 };
@@ -7573,7 +7573,7 @@ bool BSTScatterTableKernel_GetAt_ushort_BSNavmeshObstacleData(NameTable* table, 
                 _InterlockedIncrement((long*)&incoming->m_uiRefCount);
             *out = incoming;
             if (current != 0 && _InterlockedDecrement((long*)&current->m_uiRefCount) == 0)
-                current->unk08();
+                current->DeleteThis();
         }
     }
 

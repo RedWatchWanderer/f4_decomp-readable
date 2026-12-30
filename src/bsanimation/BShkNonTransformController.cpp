@@ -126,7 +126,7 @@ struct Object
 struct BShkNonTransformController
 {
     virtual void* vf0(uint32_t);
-    virtual bool vf1(ConstructionInfo*);
+    virtual bool Init(ConstructionInfo*);
 };
 
 void* BSTSingletonImplicit_QInstance_BShkNonTransformController() throw();
@@ -154,7 +154,7 @@ BShkNonTransformController* BShkNonTransformController_Create_hkStringPtr(void* 
     BSFixedString_dtor(&tmp3);
     if (value6 != 0)
     {
-        if (!value6->vf1(&tmp))
+        if (!value6->Init(&tmp))
         {
             value6->vf0(1);
             value6 = 0;

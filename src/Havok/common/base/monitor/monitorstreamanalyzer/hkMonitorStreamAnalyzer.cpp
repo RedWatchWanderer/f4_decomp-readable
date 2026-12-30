@@ -2177,8 +2177,8 @@ bool needsRebase(int64_t *a1,double a2,double *a3)
 namespace ns_hkMemoryAllocator_bufAlloc_double {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* allocate(uint32_t* size);
 };
 
@@ -2195,8 +2195,8 @@ void* hkMemoryAllocator_bufAlloc_double(hkMemoryAllocator* allocator, uint32_t* 
 namespace ns_hkMemoryAllocator_bufAlloc_hkMonitorStreamAnalyzer_Node {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* allocate(uint32_t* size);
 };
 

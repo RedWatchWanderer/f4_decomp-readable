@@ -128,8 +128,8 @@ class bhkICharOrientationController
 {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
+    virtual void SetSizeImpl();
+    virtual void UpdateSupportQueryLocationsImpl();
     virtual void OnStepContact(const hknpCharacterProxy::Contact& arContact);   // 18
 };
 

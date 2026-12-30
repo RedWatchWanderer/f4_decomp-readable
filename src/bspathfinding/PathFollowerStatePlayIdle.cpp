@@ -202,7 +202,7 @@ extern char IMovementSelectIdle_TypeString;  // the identifier of the interface 
 class IMovementControllerRegisterInterface {
 public:
     virtual void Slot00();
-    virtual void Slot01();
+    virtual void RegisterInterface();
     virtual void Slot02();
     virtual PlayIdleInterface* GetInterface(const void* id);  // slot 3
 };

@@ -4452,10 +4452,10 @@ class hknpShape
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
     virtual void Prepare(void* arg);
 };
 
@@ -4924,19 +4924,19 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void* vf7();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void* getMutationSignals();
     bool isMutable();
 };
 
 
 bool hknpShape::isMutable()
 {
-    return (vf7() != 0);
+    return (getMutationSignals() != 0);
 }
 }   // namespace ns_hknpShape_isMutable
 

@@ -12651,8 +12651,8 @@ struct Object
 struct hknpCsContactJacWriter
 {
     uint8_t pad0[0x8];
-    Block* m8; // +0x8
-    int m10; // +0x10
+    Block* m_currentBlock; // +0x8
+    int m_currentByteLocation; // +0x10
 };
 
 struct Block
@@ -12667,9 +12667,9 @@ void* StreamContactSolver_WriterHelper_1_ctor(Object* apArg1, hknpCsContactJacWr
 {
     apArg1->m0 = apArg2;
     apArg1->m10 = apArg4;
-    if (((int)(apArg2->m10 + apArg4)) <= 0xfe0)
+    if (((int)(apArg2->m_currentByteLocation + apArg4)) <= 0xfe0)
     {
-        apArg1->m8 = ((uint8_t*)&apArg2->m8->m20 + (__int64)apArg2->m10);
+        apArg1->m8 = ((uint8_t*)&apArg2->m_currentBlock->m20 + (__int64)apArg2->m_currentByteLocation);
         return apArg1;
     }
     apArg1->m8 = (hkBlockStreamBase_Writer_allocateAndAccessNewBlock(apArg2, apArg2, apArg3, apArg4));

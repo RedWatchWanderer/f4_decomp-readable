@@ -941,12 +941,12 @@ struct SubtitleInfo
 {
     uint32_t key;
     BSFixedString name;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint32_t unk1C;
+    uint64_t pTopicInfo;
+    uint32_t ePriority;
+    uint32_t fDistFromPlayer;
 
     SubtitleInfo(const SubtitleInfo& other)
-        : key(other.key), name(other.name), unk10(other.unk10), unk18(other.unk18), unk1C(other.unk1C)
+        : key(other.key), name(other.name), pTopicInfo(other.pTopicInfo), ePriority(other.ePriority), fDistFromPlayer(other.fDistFromPlayer)
     {
     }
 };

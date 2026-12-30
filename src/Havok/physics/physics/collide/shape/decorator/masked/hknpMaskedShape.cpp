@@ -136,60 +136,60 @@ struct hknpShape
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual hknpShapeKeyMask* unk98();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual hknpShapeKeyMask* createShapeKeyMask();
 };
 
 struct hknpMaskedShape
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
+    virtual void getShapeKeys();
+    virtual void getLeafShapes();
+    virtual void castRayImpl();
+    virtual void queryPointImpl();
     virtual void unkc0();
     virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
+    virtual void selectLevelOfDetail();
+    virtual void buildMassProperties();
+    virtual void buildSurfaceGeometry();
+    virtual void checkConsistency();
+    virtual void resetMask();
+    virtual void commitChanges();
 
     uint16_t data08;
     uint16_t condition;
@@ -213,8 +213,8 @@ void hknpMaskedShape_resetMask(hknpMaskedShape* object)
     }
 
     hknpShape* provider = object->m_coreShape;
-    object->m_mask = provider->unk98();
-    object->unkf8();
+    object->m_mask = provider->createShapeKeyMask();
+    object->commitChanges();
 }
 }   // namespace ns_hknpMaskedShape_resetMask
 
@@ -342,32 +342,32 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
+    virtual void getShapeKeys();
+    virtual void getLeafShapes();
 };
 
 
 void hknpMaskedShape_getLeafShapes(hknpMaskedShape* apArg1)
 {
-    apArg1->m_coreShape->vf21();
+    apArg1->m_coreShape->getLeafShapes();
 }
 }   // namespace ns_hknpMaskedShape_getLeafShapes
 
@@ -942,13 +942,13 @@ struct hknpShapeKeyMask
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void setShapeKeyEnabled();
 };
 
 
 void hknpMaskedShape_MaskWrapper_setShapeKeyEnabled(MaskWrapper* apArg1)
 {
-    apArg1->m_maskedShape->m_mask->vf2();
+    apArg1->m_maskedShape->m_mask->setShapeKeyEnabled();
 }
 }   // namespace ns_hknpMaskedShape_MaskWrapper_setShapeKeyEnabled
 
@@ -967,42 +967,42 @@ struct hknpMaskedShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
+    virtual void getFaceInfo();
+    virtual void getFaceVertices();
+    virtual void getSupportingFace();
+    virtual void calcMinAngleBetweenFaces();
+    virtual void getSignedDistances();
+    virtual void getSignedDistanceContacts();
+    virtual void createShapeKeyMask();
+    virtual void getShapeKeys();
+    virtual void getLeafShapes();
+    virtual void castRayImpl();
+    virtual void queryPointImpl();
     virtual void vf24();
     virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
+    virtual void selectLevelOfDetail();
+    virtual void buildMassProperties();
+    virtual void buildSurfaceGeometry();
+    virtual void checkConsistency();
+    virtual void resetMask();
+    virtual void commitChanges();
 };
 
 
 void hknpMaskedShape_MaskWrapper_commitChanges(MaskWrapper* apArg1)
 {
-    apArg1->m_maskedShape->vf31();
+    apArg1->m_maskedShape->commitChanges();
 }
 }   // namespace ns_hknpMaskedShape_MaskWrapper_commitChanges
 
@@ -1028,15 +1028,15 @@ struct hknpShapeKeyMask
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void setShapeKeyEnabled();
+    virtual void commitChanges();
+    virtual void isShapeKeyEnabled();
 };
 
 
 void hknpMaskedShape_MaskWrapper_isShapeKeyEnabled(MaskWrapper* apArg1)
 {
-    apArg1->m8->m_mask->vf4();
+    apArg1->m8->m_mask->isShapeKeyEnabled();
 }
 }   // namespace ns_hknpMaskedShape_MaskWrapper_isShapeKeyEnabled
 

@@ -1748,7 +1748,7 @@ void BSTScatterTableBase_SetAtImpl_NiObject_bool_BSTScatterTableHeapAllocator_25
 namespace ns_NiTLargeArray_SetSize {
 struct NiObject {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
 };
 
@@ -1776,7 +1776,7 @@ static inline void clear_141b96230(Pointer_141b96230* slot)
         slot->ptr = 0;
         long remaining = _InterlockedDecrement(&object->m_uiRefCount);
         if (remaining == 0)
-            object->unk08();
+            object->DeleteThis();
     }
 }
 
@@ -1791,7 +1791,7 @@ static inline void assign_141b96230(Pointer_141b96230* dest, const Pointer_141b9
         if (oldObject != 0) {
             long remaining = _InterlockedDecrement(&oldObject->m_uiRefCount);
             if (remaining == 0)
-                oldObject->unk08();
+                oldObject->DeleteThis();
         }
     }
 }

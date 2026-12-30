@@ -510,12 +510,12 @@ struct hkThreadPool
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(void*, int);
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void processJobQueue(void*, int);
+    virtual void processTaskQueue();
+    virtual void isProcessing();
+    virtual void waitForCompletion();
 };
 
 extern int hkMonitorStream_m_instance;
@@ -571,9 +571,9 @@ void hkbWorld_stepMultithreaded(hkbWorld* apArg1, float apArg2, void* apArg3, hk
         void* stage3 = (void*)str_Ststage3;
         do
         {
-            apArg4->vf4(apArg3, 15);
+            apArg4->processJobQueue(apArg3, 15);
             hkJobQueue_processAllJobs(apArg3, 1);
-            apArg4->vf7();
+            apArg4->waitForCompletion();
             count = count + 1;
             if (count == 1)
             {
@@ -1204,13 +1204,13 @@ struct hkbBehaviorGraph
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void* vf8(void*, float);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate();
+    virtual void* update(void*, float);
 };
 
 
@@ -1241,7 +1241,7 @@ void hkbWorld_updateCharacter(float apArg1, void* apArg2, hkbCharacter* apArg3, 
         value7 = value4;
     }
     hkbBehaviorGraph_handleEvents(value6, apArg2, value7);
-    value6->vf8(apArg2, apArg1);
+    value6->update(apArg2, apArg1);
     if (apArg4 != 0)
     {
         hkbWorld_notifyListenersOfEvents(apArg4, apArg3, value7, 1);
@@ -3410,10 +3410,10 @@ namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate {
 class hkMemoryAllocator {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(void* block, uint32_t bytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* block, uint32_t bytes);
 };
 
 struct Buffer {
@@ -3429,7 +3429,7 @@ void hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate(Buffer* buffe
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 40;
-        allocator->unk20(buffer->data, bytes);
+        allocator->bufFree(buffer->data, bytes);
     }
     int32_t* countSlot = &buffer->count;
     void** dataSlot = &buffer->data;

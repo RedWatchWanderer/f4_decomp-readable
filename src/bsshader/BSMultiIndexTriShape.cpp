@@ -84,7 +84,7 @@ extern "C" void BSTriShape_dtor(void* self);
 
 struct BSShaderProperty {
     virtual void Unk00();
-    virtual void Unk08();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -107,7 +107,7 @@ extern "C" void BSMultiIndexTriShape_dtor(BSMultiIndexTriShape* self)
     BSShaderProperty* ref = self->spAdditionalShaderProperty;
     if (ref != nullptr) {
         if (_InterlockedDecrement(&ref->refCount) == 0) {
-            ref->Unk08();
+            ref->DeleteThis();
         }
     }
     BSTriShape_dtor(self);
@@ -173,8 +173,8 @@ struct Object9;
 struct BSShaderProperty
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2(BSShaderProperty*);
+    virtual void DeleteThis();
+    virtual void* GetRTTI(BSShaderProperty*);
 };
 
 struct Object2
@@ -289,7 +289,7 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
 {
     if (apArg2 != 0)
     {
-        void* result = apArg2->vf2(apArg2);
+        void* result = apArg2->GetRTTI(apArg2);
         void* value16 = apArg2;
         if (result == BSLightingShaderProperty_ms_RTTI)
         {
@@ -508,7 +508,7 @@ namespace ns_NiPointer_BSShaderProperty_Release {
 class BSShaderProperty {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -522,7 +522,7 @@ struct Object {
 void Object::NiPointer_BSShaderProperty_Release(BSShaderProperty* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+        a_object->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_BSShaderProperty_Release

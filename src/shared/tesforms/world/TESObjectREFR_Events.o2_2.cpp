@@ -9454,19 +9454,19 @@ struct TESObjectREFR
 
 struct TESTopicInfoEvent
 {
-    TESObjectREFR* unknown000;
-    IEventCallback* unknown008;
+    TESObjectREFR* hSpeakerRef_m_pObject;
+    IEventCallback* pCallback_pPtr;
 };
 
 void TESTopicInfoEvent_dtor(TESTopicInfoEvent* object)
 {
-    IEventCallback* counted = object->unknown008;
+    IEventCallback* counted = object->pCallback_pPtr;
     if (counted)
     {
         if (_InterlockedDecrement(&counted->refCount) == 0)
             counted->unknown000(1);
     }
-    TESObjectREFR* handleOwner = object->unknown000;
+    TESObjectREFR* handleOwner = object->hSpeakerRef_m_pObject;
     if (handleOwner)
     {
         HandleRefObject* handle = &handleOwner->unknown020;

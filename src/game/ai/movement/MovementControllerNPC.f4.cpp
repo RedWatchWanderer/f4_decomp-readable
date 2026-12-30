@@ -1145,20 +1145,20 @@ void MovementArbiter_GetTypeFromSaveType(bool value, BSFixedString* string);
 class MovementArbiter {
 public:
     virtual ~MovementArbiter();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70(Unknown_Arg* arg);
+    virtual void GetPipelineStage();
+    virtual void GetArbiterType();
+    virtual void GetArbiterSaveType();
+    virtual void RegisterWithController();
+    virtual void GetDebugRenderingInterface();
+    virtual void Activate();
+    virtual void Init();
+    virtual void UpdateSmallDelta();
+    virtual void UpdateLargeDelta();
+    virtual void Kill();
+    virtual void Deactivate();
+    virtual void UnregisterWithController();
+    virtual void SaveGame();
+    virtual void LoadGame(Unknown_Arg* arg);
 
     uint32_t uiRefCount;
 };
@@ -1274,7 +1274,7 @@ int Unknown::LoadArbiter_operator_call(Unknown_Arg* arg)
         object = found;
     }
     if (object.object) {
-        object.object->Unk70(arg);
+        object.object->LoadGame(arg);
     } else {
         result = 0;
     }

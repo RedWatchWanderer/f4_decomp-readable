@@ -10,16 +10,16 @@
 namespace ns_Scaleform_Render_ContextImpl_Context_CreateEntry_TreeShape_NonlocalCloneArg {
 struct MemoryHeap {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void* unk50(uint32_t size, uint32_t align);
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl();
+    virtual void DeallocateAlignImpl();
+    virtual void TryAllocateImpl();
+    virtual void GetName();
+    virtual void Allocate();
+    virtual void Deallocate();
+    virtual void* PointerInHeap(uint32_t size, uint32_t align);
 };
 
 struct Context {
@@ -32,7 +32,7 @@ void Scaleform_Render_ContextImpl_Context_createEntryHelper(Context* holder, voi
 
 void Context::CreateEntry(void** source)
 {
-    void* object = allocator->unk50(0xa0, 0);
+    void* object = allocator->PointerInHeap(0xa0, 0);
     if (object)
     {
         void* value = *source;

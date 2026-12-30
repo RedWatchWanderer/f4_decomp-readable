@@ -497,7 +497,7 @@ public:
     virtual void v03();
     virtual void WriteUInt32(uint32_t value);
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12();
+    virtual void v10(); virtual void DoWriteNumericID(); virtual void DoWritePathingRequest();
     virtual void WriteHandle(const void* handle);
 };
 
@@ -547,7 +547,7 @@ public:
     virtual void v10();
     virtual void v11();
     virtual void v12();
-    virtual void v13();
+    virtual void DoReadPathingRequest();
     virtual void ReadHandle(void* handle);
 };
 
@@ -757,17 +757,17 @@ public:
 class IMovementState {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual float Slot11() throw();
+    virtual void DoGetNumericID();
+    virtual void DoGetPathingLocation();
+    virtual void DoGetLocation();
+    virtual void DoGetEulerAngles();
+    virtual void DoGetMovementSpeed();
+    virtual void DoGetAnimationSpeed();
+    virtual void DoGetCurrentSpeed();
+    virtual void DoGetRotationSpeed();
+    virtual void DoGetMovementRotation();
+    virtual void DoGetCurrentMaxSpeeds();
+    virtual float DoGetMovementRadius() throw();
 };
 
 class BSPathingSolution {
@@ -850,7 +850,7 @@ bool MovementPlannerAgentNavmeshBounds::CheckPathAgainstPolygon(BSPathingLocatio
         NiPoint3 pointOnPath = actorLocation;
         float fclosestPointOnPathParameter = 0.0f;
         spPath->FindClosestPointOnPath(actorLocation, 0.0f, fclosestPointOnPathParameter, pointOnPath);
-        float fWidth = pMovementQuery->Slot11();
+        float fWidth = pMovementQuery->DoGetMovementRadius();
         CheckPathAgainstPolygonFunctor checkPathFunctor;
         checkPathFunctor.CheckPathAgainstPolygonFunctor_ctor(spPath.get(), fclosestPointOnPathParameter, afDistance, fWidth);
         arPolygon.ForEachEdge(checkPathFunctor);

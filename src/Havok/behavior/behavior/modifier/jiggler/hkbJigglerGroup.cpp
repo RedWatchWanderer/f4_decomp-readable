@@ -60,7 +60,7 @@ struct hkbBoneIndexArray;
 
 struct hkbBindableCollector
 {
-    virtual void vf0(void*);
+    virtual void collectBindable(void*);
 };
 
 struct hkbJigglerGroup
@@ -73,18 +73,18 @@ struct hkbBoneIndexArray
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(hkbBindableCollector*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables(hkbBindableCollector*);
 };
 
 
 void hkbJigglerGroup_collectBindables(hkbJigglerGroup* apArg1, hkbBindableCollector* apArg2)
 {
-    apArg2->vf0(apArg1);
+    apArg2->collectBindable(apArg1);
     if (apArg1->m_boneIndices != 0)
     {
-        apArg1->m_boneIndices->vf4(apArg2);
+        apArg1->m_boneIndices->collectBindables(apArg2);
     }
 }
 }   // namespace ns_hkbJigglerGroup_collectBindables

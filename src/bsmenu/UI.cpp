@@ -2537,13 +2537,13 @@ struct IMenu;
 struct IMenu
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void* vf6();
-    virtual unsigned char vf7(int, void*);
+    virtual void Call();
+    virtual void MapCodeObjectFunctions();
+    virtual void ProcessMessage();
+    virtual void AdvanceMovie();
+    virtual void PreDisplay();
+    virtual void* PostDisplay();
+    virtual unsigned char PassesRenderConditionText(int, void*);
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -2562,13 +2562,13 @@ int UI_lambda_fbafdd68_helper_func_cdecl(IMenu* apArg1)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    unsigned char result3 = apArg1->vf7(6, BSFixedString_QEmptyString_empty);
+    unsigned char result3 = apArg1->PassesRenderConditionText(6, BSFixedString_QEmptyString_empty);
     if (result3 != 0)
     {
         unsigned char result4 = IMenu_IsMenuDisplayEnabled(apArg1);
         if (result4 != 0)
         {
-            apArg1->vf6();
+            apArg1->PostDisplay();
         }
     }
     return 1;

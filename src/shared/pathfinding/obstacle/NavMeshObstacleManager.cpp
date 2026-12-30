@@ -6498,7 +6498,7 @@ bool HashTable::Get(HashEntry* entries, unsigned int hash, const unsigned __int6
 namespace ns_BSTScatterTableKernel_GetAt_NavMeshObstacleManager_4 {
 struct BSNavmeshReferenceObstacleArray {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     uint32_t m_uiRefCount;
 };
@@ -6546,7 +6546,7 @@ bool BSTScatterTableKernel_GetAt_NavMeshObstacleManager_4(HashTable* table, Hash
                 _InterlockedIncrement((long*)&incoming->m_uiRefCount);
             *out = incoming;
             if (current && _InterlockedDecrement((long*)&current->m_uiRefCount) == 0)
-                current->unk08();
+                current->DeleteThis();
         }
     }
 

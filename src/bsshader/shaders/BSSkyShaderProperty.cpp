@@ -86,7 +86,7 @@ namespace ns_BSSkyShaderProperty_LoadBinary {
 // src: modding community (NiBinaryStream: Read is slot 5, the count so far at +8)
 class NiBinaryStream {
 public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();
+    virtual void Slot00(); virtual void Slot01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
     virtual size_t Read(void* buffer, size_t bytes);   // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
@@ -169,10 +169,10 @@ namespace ns_BSSkyShaderProperty_SaveBinary {
 struct NiBinaryStream {
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual size_t Write(const void* data, uint32_t size);
 
     size_t m_uiAbsoluteCurrentPos;

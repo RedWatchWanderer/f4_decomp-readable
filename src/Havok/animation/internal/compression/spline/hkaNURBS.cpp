@@ -1088,8 +1088,8 @@ typedef __m128 Element;
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* AllocateBufferWithSize(int& bytes);
     Element* hkMemoryAllocator_bufAlloc_hkaNURBS_Point(int& count);
 };

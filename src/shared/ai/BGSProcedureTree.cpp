@@ -140,8 +140,8 @@ struct L5810Name {
 class IProcedureTreeItem {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Copy();
+    virtual void InitItem();
     virtual void Load(L5810Loader* loader);  // 3
 };
 
@@ -425,35 +425,35 @@ class IProcedure
 public:
     virtual ~IProcedure();
     virtual void CopyFrom(const IProcedure* other);
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
-    virtual void V05();
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
-    virtual void V09();
-    virtual void V10();
-    virtual void V11();
-    virtual void V12();
-    virtual void V13();
-    virtual void V14();
-    virtual void V15();
-    virtual void V16();
-    virtual void V17();
-    virtual void V18();
-    virtual void V19();
-    virtual void V20();
-    virtual void V21();
-    virtual void V22();
-    virtual void V23();
-    virtual void V24();
-    virtual void V25();
-    virtual void V26();
-    virtual void V27();
-    virtual void V28();
-    virtual void V29();
-    virtual void V30();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState();
+    virtual void InitActorLocation();
+    virtual void InitActorAnimPose();
+    virtual void Process();
+    virtual void GetFollowTarget();
+    virtual void GetEscortTargets();
+    virtual void CheckGuardWarnTargets();
+    virtual void GetWarningToLeave();
+    virtual void GetNumParamsExpected();
+    virtual void QExpectedParamType();
+    virtual void QExpectedParamName();
+    virtual void GetParamRequired();
+    virtual void GetCanSucceed();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetContinueWhenDone();
+    virtual void GetSandbox();
+    virtual void GetCombatProcedure();
+    virtual void IsForceGreet();
+    virtual void GetAllowPreferredSpeed();
+    virtual void GetFlagOverrides();
+    virtual void SetFlagOverrides();
+    virtual void SetParameterListToPointerMode();
     virtual const BSFixedString& GetTypeName() const;
 };
 
@@ -730,12 +730,12 @@ namespace ns_BGSProcedureTreeProcedure_Validate {
 class IProcedure {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();  // 30
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();  // 30
 };
 
 struct BGSProcedureTreeProcedure {
@@ -748,7 +748,7 @@ struct BGSProcedureTreeProcedure {
 
 void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_Validate()
 {
-    inner->Unk06();
+    inner->Validate();
 }
 }   // namespace ns_BGSProcedureTreeProcedure_Validate
 
@@ -759,13 +759,13 @@ namespace ns_BGSProcedureTreeProcedure_ValidateExecState {
 class IProcedure {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();  // 38
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();  // 38
 };
 
 struct BGSProcedureTreeProcedure {
@@ -778,7 +778,7 @@ struct BGSProcedureTreeProcedure {
 
 void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_ValidateExecState()
 {
-    inner->Unk07();
+    inner->ValidateExecState();
 }
 }   // namespace ns_BGSProcedureTreeProcedure_ValidateExecState
 
@@ -788,35 +788,35 @@ struct Arg;
 // Takes the forwarded argument.  src: reasoned name
 struct IProcedure {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown20();
-    virtual void Unknown21();
-    virtual void Unknown22();
-    virtual void Unknown23();
-    virtual void Unknown24();
-    virtual void Unknown25();
-    virtual void Unknown26();
-    virtual void Unknown27();
-    virtual void Unknown28();
-    virtual void Unknown29();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState();
+    virtual void InitActorLocation();
+    virtual void InitActorAnimPose();
+    virtual void Process();
+    virtual void GetFollowTarget();
+    virtual void GetEscortTargets();
+    virtual void CheckGuardWarnTargets();
+    virtual void GetWarningToLeave();
+    virtual void GetNumParamsExpected();
+    virtual void QExpectedParamType();
+    virtual void QExpectedParamName();
+    virtual void GetParamRequired();
+    virtual void GetCanSucceed();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetContinueWhenDone();
+    virtual void GetSandbox();
+    virtual void GetCombatProcedure();
+    virtual void IsForceGreet();
+    virtual void GetAllowPreferredSpeed();
+    virtual void GetFlagOverrides();
+    virtual void SetFlagOverrides();
     virtual void Handle(Arg* arg) = 0;  // vtable +0xf0
 };
 
@@ -843,14 +843,14 @@ namespace ns_BGSProcedureTreeProcedure_CreateExecState {
 class IProcedure {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();  // 40
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();  // 40
 };
 
 struct BGSProcedureTreeProcedure {
@@ -863,7 +863,7 @@ struct BGSProcedureTreeProcedure {
 
 void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_CreateExecState()
 {
-    inner->Unk08();
+    inner->CreateExecState();
 }
 }   // namespace ns_BGSProcedureTreeProcedure_CreateExecState
 
@@ -872,26 +872,26 @@ namespace ns_BGSProcedureTreeProcedure_GetCanSucceed {
 // Answers a yes/no question.  src: reasoned name
 struct IProcedure {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown20();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState();
+    virtual void InitActorLocation();
+    virtual void InitActorAnimPose();
+    virtual void Process();
+    virtual void GetFollowTarget();
+    virtual void GetEscortTargets();
+    virtual void CheckGuardWarnTargets();
+    virtual void GetWarningToLeave();
+    virtual void GetNumParamsExpected();
+    virtual void QExpectedParamType();
+    virtual void QExpectedParamName();
+    virtual void GetParamRequired();
     virtual bool Check() = 0;  // vtable +0xa8
 };
 
@@ -915,32 +915,32 @@ namespace ns_BGSProcedureTreeProcedure_GetAllowPreferredSpeed {
 // Answers a yes/no question.  src: reasoned name
 struct IProcedure {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown20();
-    virtual void Unknown21();
-    virtual void Unknown22();
-    virtual void Unknown23();
-    virtual void Unknown24();
-    virtual void Unknown25();
-    virtual void Unknown26();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState();
+    virtual void InitActorLocation();
+    virtual void InitActorAnimPose();
+    virtual void Process();
+    virtual void GetFollowTarget();
+    virtual void GetEscortTargets();
+    virtual void CheckGuardWarnTargets();
+    virtual void GetWarningToLeave();
+    virtual void GetNumParamsExpected();
+    virtual void QExpectedParamType();
+    virtual void QExpectedParamName();
+    virtual void GetParamRequired();
+    virtual void GetCanSucceed();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetContinueWhenDone();
+    virtual void GetSandbox();
+    virtual void GetCombatProcedure();
+    virtual void IsForceGreet();
     virtual bool Check() = 0;  // vtable +0xd8
 };
 
@@ -992,34 +992,34 @@ namespace ns_BGSProcedureTreeProcedure_GetFlagOverrides {
 class IProcedure {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();  // E0
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState();
+    virtual void InitActorLocation();
+    virtual void InitActorAnimPose();
+    virtual void Process();
+    virtual void GetFollowTarget();
+    virtual void GetEscortTargets();
+    virtual void CheckGuardWarnTargets();
+    virtual void GetWarningToLeave();
+    virtual void GetNumParamsExpected();
+    virtual void QExpectedParamType();
+    virtual void QExpectedParamName();
+    virtual void GetParamRequired();
+    virtual void GetCanSucceed();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetContinueWhenDone();
+    virtual void GetSandbox();
+    virtual void GetCombatProcedure();
+    virtual void IsForceGreet();
+    virtual void GetAllowPreferredSpeed();
+    virtual void GetFlagOverrides();  // E0
 };
 
 struct BGSProcedureTreeProcedure {
@@ -1032,7 +1032,7 @@ struct BGSProcedureTreeProcedure {
 
 void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_GetFlagOverrides()
 {
-    inner->Unk1C();
+    inner->GetFlagOverrides();
 }
 }   // namespace ns_BGSProcedureTreeProcedure_GetFlagOverrides
 
@@ -1043,35 +1043,35 @@ namespace ns_BGSProcedureTreeProcedure_SetFlagOverrides {
 class IProcedure {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk1A();
-    virtual void Unk1B();
-    virtual void Unk1C();
-    virtual void Unk1D();  // E8
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState();
+    virtual void InitActorLocation();
+    virtual void InitActorAnimPose();
+    virtual void Process();
+    virtual void GetFollowTarget();
+    virtual void GetEscortTargets();
+    virtual void CheckGuardWarnTargets();
+    virtual void GetWarningToLeave();
+    virtual void GetNumParamsExpected();
+    virtual void QExpectedParamType();
+    virtual void QExpectedParamName();
+    virtual void GetParamRequired();
+    virtual void GetCanSucceed();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetContinueWhenDone();
+    virtual void GetSandbox();
+    virtual void GetCombatProcedure();
+    virtual void IsForceGreet();
+    virtual void GetAllowPreferredSpeed();
+    virtual void GetFlagOverrides();
+    virtual void SetFlagOverrides();  // E8
 };
 
 struct BGSProcedureTreeProcedure {
@@ -1084,7 +1084,7 @@ struct BGSProcedureTreeProcedure {
 
 void BGSProcedureTreeProcedure::BGSProcedureTreeProcedure_SetFlagOverrides()
 {
-    inner->Unk1D();
+    inner->SetFlagOverrides();
 }
 }   // namespace ns_BGSProcedureTreeProcedure_SetFlagOverrides
 
@@ -1093,27 +1093,27 @@ namespace ns_BGSProcedureTreeProcedure_GetSuccessCompletesPackage {
 // Answers a yes/no question.  src: reasoned name
 struct IProcedure {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown20();
-    virtual void Unknown21();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState();
+    virtual void InitActorLocation();
+    virtual void InitActorAnimPose();
+    virtual void Process();
+    virtual void GetFollowTarget();
+    virtual void GetEscortTargets();
+    virtual void CheckGuardWarnTargets();
+    virtual void GetWarningToLeave();
+    virtual void GetNumParamsExpected();
+    virtual void QExpectedParamType();
+    virtual void QExpectedParamName();
+    virtual void GetParamRequired();
+    virtual void GetCanSucceed();
     virtual bool Check() = 0;  // vtable +0xb0
 };
 
@@ -1137,30 +1137,30 @@ namespace ns_BGSProcedureTreeProcedure_GetCombatProcedure {
 // Answers a yes/no question.  src: reasoned name
 struct IProcedure {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
-    virtual void Unknown08();
-    virtual void Unknown09();
-    virtual void Unknown10();
-    virtual void Unknown11();
-    virtual void Unknown12();
-    virtual void Unknown13();
-    virtual void Unknown14();
-    virtual void Unknown15();
-    virtual void Unknown16();
-    virtual void Unknown17();
-    virtual void Unknown18();
-    virtual void Unknown19();
-    virtual void Unknown20();
-    virtual void Unknown21();
-    virtual void Unknown22();
-    virtual void Unknown23();
-    virtual void Unknown24();
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState();
+    virtual void InitActorLocation();
+    virtual void InitActorAnimPose();
+    virtual void Process();
+    virtual void GetFollowTarget();
+    virtual void GetEscortTargets();
+    virtual void CheckGuardWarnTargets();
+    virtual void GetWarningToLeave();
+    virtual void GetNumParamsExpected();
+    virtual void QExpectedParamType();
+    virtual void QExpectedParamName();
+    virtual void GetParamRequired();
+    virtual void GetCanSucceed();
+    virtual void GetSuccessCompletesPackage();
+    virtual void GetContinueWhenDone();
+    virtual void GetSandbox();
     virtual bool Check() = 0;  // vtable +0xc8
 };
 
@@ -1782,9 +1782,9 @@ class IProcedureTreeExecState
 public:
     virtual void Unk00();
     virtual void Detach(DetachInfo* info);       // 0x08
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
     virtual void* GetKey();                                // 0x28
 };
 
@@ -1869,13 +1869,13 @@ struct Arg;
 // Takes the forwarded argument.  src: reasoned name
 struct IProcedureTreeExecState {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
-    virtual void Unknown07();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
+    virtual void SaveGame();
+    virtual void LoadGame();
     virtual void Handle(Arg* arg) = 0;  // vtable +0x40
 };
 

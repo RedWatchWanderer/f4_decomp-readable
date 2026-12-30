@@ -173,16 +173,16 @@ extern float fMagicPCSkillCostScale_uValue_str;
 struct ActorValueOwner
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual bool unk50();
+    virtual void GetActorValue();
+    virtual void GetPermanentActorValue();
+    virtual void GetBaseActorValue();
+    virtual void SetBaseActorValue();
+    virtual void ModBaseActorValue();
+    virtual void ModActorValue();
+    virtual void GetModifier();
+    virtual void RestoreActorValue();
+    virtual void SetActorValue();
+    virtual bool GetIsPlayerOwner();
 };
 
 float MagicFormulas_AdjustMagicSpellCost(ActorValueOwner* node, float value, int count)
@@ -190,7 +190,7 @@ float MagicFormulas_AdjustMagicSpellCost(ActorValueOwner* node, float value, int
     int clamped = count > 0 ? count : 0;
     float scaledCount = (float)clamped;
 
-    if (node != 0 && node->unk50())
+    if (node != 0 && node->GetIsPlayerOwner())
     {
         float probability = powf(fMagicCasterPCSkillCostBase_uValue_str * scaledCount, fMagicPCSkillCostScale_uValue_str);
         float adjustedValue = fMagicCasterPCSkillCostMult_uValue_str * value;

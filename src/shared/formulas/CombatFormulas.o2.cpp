@@ -59,16 +59,16 @@ struct ActorValueOwner;
 struct ActorValueOwner
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual unsigned char unk50();
+    virtual void GetActorValue();
+    virtual void GetPermanentActorValue();
+    virtual void GetBaseActorValue();
+    virtual void SetBaseActorValue();
+    virtual void ModBaseActorValue();
+    virtual void ModActorValue();
+    virtual void GetModifier();
+    virtual void RestoreActorValue();
+    virtual void SetActorValue();
+    virtual unsigned char GetIsPlayerOwner();
 };
 
 extern float fDamageSkillMin_uValue_str;
@@ -80,7 +80,7 @@ float CombatFormulas_GetDamageSkillMultiplier(ActorValueOwner* apArg1, float apA
 {
     if (apArg1 != 0)
     {
-        if (apArg1->unk50() != 0)
+        if (apArg1->GetIsPlayerOwner() != 0)
         {
             return ((fDamagePCSkillMax_uValue_str - fDamagePCSkillMin_uValue_str) * (apArg2 * 0.01f)) + fDamagePCSkillMin_uValue_str;
         }
@@ -455,55 +455,55 @@ struct N_F920Base {
 class TESForm {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void Unk05();
     virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void Unk46();
-    virtual void Unk47();
-    virtual void Unk48();
-    virtual void Unk49();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void Unk50();
     virtual N_F920Base* GetBase();  // 51
 
@@ -594,16 +594,16 @@ struct ActorValueOwner;
 struct ActorValueOwner
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual unsigned char unk50();
+    virtual void GetActorValue();
+    virtual void GetPermanentActorValue();
+    virtual void GetBaseActorValue();
+    virtual void SetBaseActorValue();
+    virtual void ModBaseActorValue();
+    virtual void ModActorValue();
+    virtual void GetModifier();
+    virtual void RestoreActorValue();
+    virtual void SetActorValue();
+    virtual unsigned char GetIsPlayerOwner();
 };
 
 extern float fArmorRatingMax_uValue_str;
@@ -615,7 +615,7 @@ float CombatFormulas_CalcArmorSkillFactor(ActorValueOwner* apArg1, float apArg2)
 {
     if (apArg1 != 0)
     {
-        if (apArg1->unk50() != 0)
+        if (apArg1->GetIsPlayerOwner() != 0)
         {
             return ((fArmorRatingPCMax_uValue_str - fArmorRatingPCBase_uValue_str) * (apArg2 * 0.01f)) + fArmorRatingPCBase_uValue_str;
         }
@@ -1078,9 +1078,9 @@ Value* BSTSingletonImplicit_ActorValue_QInstance();
 
 struct ActorValueOwner {
     virtual void unk00();
-    virtual float unk08(uint64_t id);
-    virtual void unk10();
-    virtual float unk18(uint64_t id);
+    virtual float GetActorValue(uint64_t id);
+    virtual void GetPermanentActorValue();
+    virtual float GetBaseActorValue(uint64_t id);
 };
 
 uint32_t BSRandom_UnsignedInt_uint(uint32_t max);
@@ -1089,10 +1089,10 @@ bool CombatFormulas_CheckKnockdown(ActorValueOwner* owner, int arg)
 {
     bool result = false;
     uint64_t id = BSTSingletonImplicit_ActorValue_QInstance()->unkd8;
-    float value = owner->unk08(id);
+    float value = owner->GetActorValue(id);
     if (value > 0.0f && (value - static_cast<float>(arg)) > 0.0f) {
         id = BSTSingletonImplicit_ActorValue_QInstance()->unkd8;
-        float max = owner->unk18(id);
+        float max = owner->GetBaseActorValue(id);
         if (static_cast<float>(arg) / max * real_42c80000 > fKnockdownBaseHealthThreshold_uValue_str) {
             result = true;
         } else if (static_cast<float>(arg) / value * real_42c80000 > fKnockdownCurrentHealthThreshold_uValue_str) {

@@ -2326,7 +2326,7 @@ void hkMapBase_operator_delete_ushort(void* p)
 namespace ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
 struct hkMemoryAllocator {
- virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
+ virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
  virtual void returnStorage(void*, int);
 };
 struct Buffer {
@@ -2347,9 +2347,9 @@ struct hkAabb16 { void* agent; void* collidable; };
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array
@@ -2374,7 +2374,7 @@ void Array::hkArrayBase_hkAabb16_clearAndDeallocate(hkMemoryAllocator& allocator
 namespace ns_hkArrayBase_hknpBody_clearAndDeallocate {
 // Clears the count and returns owned storage through the allocator.
 struct hkMemoryAllocator {
- virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3();
+ virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
  virtual void returnStorage(void*, int);
 };
 struct Buffer {

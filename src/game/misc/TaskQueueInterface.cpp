@@ -750,7 +750,7 @@ struct BSPackedTaskQueue {
 
 struct TaskQueueInterface {
 	uint64_t pQueue;
-	uint64_t unk08;
+	uint64_t pSecondaryQueue;
 	BSPackedTaskQueue* target;
     void QueueNodeRemoveAllChildren(RefCounted* payload);
 };
@@ -1724,7 +1724,7 @@ struct BSPackedTaskQueue
 struct TaskQueueInterface
 {
     uint64_t pQueue;
-    uint64_t unk08;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* pActiveQueue;
     void QueueHavokRemove(void* payload);
 };
@@ -3811,7 +3811,7 @@ struct BSPackedTaskQueue
 struct TaskQueueInterface
 {
     uint64_t pQueue;
-    uint64_t unk08;
+    uint64_t pSecondaryQueue;
     BSPackedTaskQueue* dispatcher;
     void QueueMenuTextureDegrade(uint32_t auiMaxPriority, uint32_t auiAmountToFree);
 };
@@ -4592,7 +4592,7 @@ struct BSPackedTaskQueue {
 
 struct TaskQueueInterface {
 	uint64_t pQueue;
-	uint64_t unk08;
+	uint64_t pSecondaryQueue;
 	BSPackedTaskQueue* handler;
     void QueueTogglePipboyLight();
 };
@@ -6803,10 +6803,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor(Resu
 class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Result** a_result);  // 20
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
 
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_AddRagdollToWorldFunctor(void* a_arg);
 };
@@ -6814,7 +6814,7 @@ public:
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_AddRagdollToWorldFunctor(void* a_arg)
 {
     Result* result = 0;
-    if (Unk04(&result)) {
+    if (GetAnimationGraphManagerImpl(&result)) {
         BSAnimationGraphManager_ForEachAnimationGraph_AddRagdollToWorldFunctor(result, a_arg);
     }
     Result* held = result;
@@ -6922,10 +6922,10 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SetPhysicsWorldFunctor(Result
 class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual bool Unk04(Result** a_result);  // 20
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual bool GetAnimationGraphManagerImpl(Result** a_result);  // 20
 
     void IAnimationGraphManagerHolder_ForEachAnimationGraph_SetPhysicsWorldFunctor(void* a_arg);
 };
@@ -6933,7 +6933,7 @@ public:
 void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimationGraph_SetPhysicsWorldFunctor(void* a_arg)
 {
     Result* result = 0;
-    if (Unk04(&result)) {
+    if (GetAnimationGraphManagerImpl(&result)) {
         BSAnimationGraphManager_ForEachAnimationGraph_SetPhysicsWorldFunctor(result, a_arg);
     }
     Result* held = result;
@@ -7326,8 +7326,8 @@ struct Node {
 
 struct NiAVObject {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual Node* v4();
 };

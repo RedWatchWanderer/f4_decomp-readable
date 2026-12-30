@@ -103,7 +103,7 @@ class hclBSWorld
 public:
     virtual ~hclBSWorld();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -145,7 +145,7 @@ class hkTaskQueue
 public:
     virtual ~hkTaskQueue();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -187,7 +187,7 @@ class hkbnpPhysicsInterface
 public:
     virtual ~hkbnpPhysicsInterface();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -229,7 +229,7 @@ class hknpBSWorld
 public:
     virtual ~hknpBSWorld();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union

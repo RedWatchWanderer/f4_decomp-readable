@@ -176,7 +176,7 @@ class BSPathingNumericIDVisitor
 {
 public:
     virtual void unk00();
-    virtual void unk08(void* value);
+    virtual void FixupNumericID(void* value);
     virtual void unk10();
     virtual void unk18();
     virtual void unk20(void* context);
@@ -209,13 +209,13 @@ struct BSNavmeshInfo
 
 void BSNavmeshInfo::FixupNumericIDs(BSPathingNumericIDVisitor* visitor)
 {
-    visitor->unk08(this);
+    visitor->FixupNumericID(this);
 
     uint32_t valueCount = usAdjacentMeshCount;
     uint32_t* value = pAdjacentMeshesA;
     for (uint32_t i = 0; i < valueCount; ++i)
     {
-        visitor->unk08(value);
+        visitor->FixupNumericID(value);
         ++value;
     }
 

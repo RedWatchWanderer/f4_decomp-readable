@@ -314,9 +314,9 @@ namespace ns_hkArrayBase_hclVolumeConstraintMx_ApplySingleData_clearAndDeallocat
 struct ApplySingleData { const char* name; int type; const char* valueClass; int flags; };
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -341,10 +341,10 @@ class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020(void* buffer, int32_t numBytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* buffer, int32_t numBytes);
 };
 
 struct FrameBatchData
@@ -373,7 +373,7 @@ void hkArray::hkArrayBase_hclVolumeConstraintMx_FrameBatchData_clearAndDeallocat
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
     {
-        allocator.unknown020(_data, (_capacityAndFlags & kCapacityMask) * sizeof(FrameBatchData));
+        allocator.bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(FrameBatchData));
         _data = 0;
         _capacityAndFlags = kDontDeallocate;
     }
@@ -392,9 +392,9 @@ struct FrameSingleData { const char* name; int type; const char* valueClass; int
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array

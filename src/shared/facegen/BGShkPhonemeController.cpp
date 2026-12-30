@@ -1067,14 +1067,14 @@ class BShkNonTransformController
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3(void*, unsigned __int64);
+	virtual void Init();
+	virtual void Sync();
+	virtual void FindTarget(void*, unsigned __int64);
 };
 
 void BShkNonTransformController_FindTarget(BShkNonTransformController* apThis, ConstructionInfo* apArg1)
 {
-	apThis->V3(&apArg1->k54, apArg1->pRoot);
+	apThis->FindTarget(&apArg1->k54, apArg1->pRoot);
 }
 }   // namespace ns_BShkNonTransformController_FindTarget_ConstructionInfo
 

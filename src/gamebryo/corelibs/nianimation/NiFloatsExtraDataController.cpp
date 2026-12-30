@@ -33,9 +33,9 @@ namespace ns_NiFloatsExtraDataController_LoadBinary {
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x28
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -89,10 +89,10 @@ namespace ns_NiFloatsExtraDataController_SaveBinary {
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -303,7 +303,7 @@ extern ColorControllerRTTI NiFloatInterpolator_ms_RTTI;  // NiFloatInterpolator:
 class NiInterpolator {
 public:
     virtual void Slot00();
-    virtual void Slot01();
+    virtual void DeleteThis();
     virtual const ColorControllerRTTI* GetRTTI();  // slot 2
 };
 

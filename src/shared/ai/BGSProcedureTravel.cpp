@@ -697,28 +697,28 @@ namespace ns_BGSProcedureTravelExecState_RecycleChildren {
 class IAIWorldLocation {
 public:
     virtual void* virt00();
-    virtual void* virt01();
-    virtual void* virt02();
-    virtual void* virt03();
-    virtual void* virt04();
-    virtual void* virt05();
-    virtual void* virt06();
-    virtual void* virt07();
-    virtual void* virt08();
-    virtual void* virt09();
-    virtual void* virt10();
-    virtual void* virt11();
-    virtual void* virt12();
-    virtual void* virt13();
-    virtual void* virt14();
-    virtual void* virt15();
-    virtual void* virt16();
-    virtual void* virt17();
-    virtual void* virt18();
-    virtual void* virt19();
-    virtual void* virt20();
-    virtual void* virt21();
-    virtual void* virt22();
+    virtual void* Clone();
+    virtual void* RecycleChildren();
+    virtual void* IsInSameSpaceAs();
+    virtual void* GetRefDistanceSqFrom();
+    virtual void* IsRefAt();
+    virtual void* GetOrientation();
+    virtual void* GetLocationCoord();
+    virtual void* GetParentCell();
+    virtual void* GetWorldSpace();
+    virtual void* GetOuterBoundRadius();
+    virtual void* GetRadius();
+    virtual void* IsMobile();
+    virtual void* GetPathingShouldOrientAtEnd();
+    virtual void* GetPreferSoftPathing();
+    virtual void* GetPathingOrientAtEndTolerance();
+    virtual void* GetWorldLocation();
+    virtual void* IsSpherical();
+    virtual void* GetAsRef();
+    virtual void* IsValid();
+    virtual void* IsAirborne();
+    virtual void* GetHeight();
+    virtual void* SetRadius();
     virtual void* TakePendingHandle();
 };
 
@@ -1365,9 +1365,9 @@ class AIProcess;
 class IAIWorldLocation {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
     virtual float GetDistance(Actor* actor);  // 4
 };
 
@@ -1437,19 +1437,19 @@ namespace ns_BGSProcedureTravelExecState_GetUseSoftRadius {
 class IAIWorldLocation {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
     virtual bool IsReady();
 };
 

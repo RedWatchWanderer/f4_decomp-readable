@@ -657,19 +657,19 @@ class BGSRelationship
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
+	virtual void GetFormComponentType();
+	virtual void InitializeDataComponent();
+	virtual void ClearDataComponent();
+	virtual void InitComponent();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11();
-	virtual void V12();
-	virtual void V13(unsigned int);
+	virtual void InitializeData();
+	virtual void ClearData();
+	virtual void Load();
+	virtual void LoadPartial();
+	virtual void LoadEdit();
+	virtual void CreateDuplicateForm();
+	virtual void AddChange(unsigned int);
 	char pad08[0x30];
 	unsigned int uiPackedData;
 public:
@@ -680,7 +680,7 @@ void BGSRelationship::SetRelationshipLevel(unsigned int auiArg1)
 {
 	uiPackedData = uiPackedData & 0x80000000;
 	uiPackedData = uiPackedData | (unsigned int)auiArg1;
-	V13(2);
+	AddChange(2);
 }
 }   // namespace ns_BGSRelationship_SetRelationshipLevel
 

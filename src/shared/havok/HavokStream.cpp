@@ -523,15 +523,15 @@ struct BSFile
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual void DoWrite();
     virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual int unknown058();
+    virtual void GetFileSize();
+    virtual void Open();
+    virtual void OpenByFilePointer();
+    virtual int GetSize();
 };
 
 struct HavokFileStreambufReader
@@ -544,7 +544,7 @@ int HavokFileStreambufReader_sysGetFileSize(HavokFileStreambufReader* outer)
 {
     BSFile* object = outer->pFile;
     if (object != nullptr)
-        return object->unknown058();
+        return object->GetSize();
     return -1;
 }
 }   // namespace ns_HavokFileStreambufReader_sysGetFileSize

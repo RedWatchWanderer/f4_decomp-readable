@@ -2706,7 +2706,7 @@ struct Object3;
 struct CombatObjectBase
 {
     virtual void vf0() throw();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount;
 };
 
@@ -2751,7 +2751,7 @@ void CombatObjectSaveLoadManager::SetObject(void* apArg2, CombatObjectBase* apAr
     {
         if (_InterlockedDecrement((long*)&apArg3->m_uiRefCount) == 0)
         {
-            apArg3->vf1();
+            apArg3->DeleteThis();
         }
     }
 }

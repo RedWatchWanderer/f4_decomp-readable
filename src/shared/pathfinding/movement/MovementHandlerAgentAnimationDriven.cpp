@@ -91,25 +91,25 @@ struct Ref
 struct TESForm
 {
     virtual void V00();
-    virtual void V08();
-    virtual void V10();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
     virtual TESForm* QueryInterface(void* type);
-    virtual void V20();
+    virtual void InitComponent();
     virtual void V28();
     virtual void V30();
-    virtual void V38();
+    virtual void InitializeData();
     virtual void Notify(int flags);
-    virtual void V48(); virtual void V50(); virtual void V58(); virtual void V60();
-    virtual void V68(); virtual void V70(); virtual void V78(); virtual void V80();
-    virtual void V88(); virtual void V90(); virtual void V98(); virtual void VA0();
-    virtual void VA8(); virtual void VB0(); virtual void VB8(); virtual void VC0();
-    virtual void VC8(); virtual void VD0(); virtual void VD8(); virtual void VE0();
-    virtual void VE8(); virtual void VF0(); virtual void VF8(); virtual void V100();
-    virtual void V108(); virtual void V110(); virtual void V118(); virtual void V120();
-    virtual void V128(); virtual void V130(); virtual void V138(); virtual void V140();
-    virtual void V148(); virtual void V150(); virtual void V158(); virtual void V160();
-    virtual void V168(); virtual void V170(); virtual void V178(); virtual void V180();
-    virtual void V188(); virtual void V190();
+    virtual void Load(); virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm();
+    virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast(); virtual void CheckSaveGame();
+    virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame();
+    virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim();
+    virtual void GetPlayable(); virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous();
+    virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject(); virtual void GetOnLocalMap();
+    virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete();
+    virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem();
+    virtual void IsWater(); virtual void V190();
     virtual Ref* AsReference();
 };
 
@@ -174,7 +174,7 @@ public:
 class IMovementControllerRegisterInterface {
 public:
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void RegisterInterface();
     virtual void Slot2();
     virtual MovementAnimationControl* FindControl(const AnimationEventName* name);
 };

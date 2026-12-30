@@ -177,10 +177,10 @@ namespace ns_NiFloatInterpolator_SaveBinary {
 struct NiBinaryStream {
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual size_t Write(const void* data, uint32_t size);
 
     size_t m_uiAbsoluteCurrentPos;
@@ -194,10 +194,10 @@ struct NiStream {
     virtual void Slot4();
     virtual void Slot5();
     virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
+    virtual void RegisterFixedString();
+    virtual void RegisterSaveObject();
+    virtual void ChangeObject();
+    virtual void GetLinkIDFromObject();
     virtual void WriteInterpolatorData(const void* data);
 
     char unknown[0x398];
@@ -802,7 +802,7 @@ extern "C" long _InterlockedDecrement(long* addend);
 struct NiFloatData
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -824,7 +824,7 @@ void NiFloatInterpolator::SetFloatData(NiFloatData* object)
         if (oldObject != NULL)
         {
             if (_InterlockedDecrement(&oldObject->m_uiRefCount) == 0)
-                oldObject->unknown008();
+                oldObject->DeleteThis();
         }
     }
 }

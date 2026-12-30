@@ -749,8 +749,8 @@ class MagicTarget
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual unsigned __int64 V2();
+	virtual void AddTarget();
+	virtual unsigned __int64 GetTargetStatsObject();
 };
 
 struct Result1
@@ -766,7 +766,7 @@ void ActiveEffect_Dispel(SpawnHazardEffect*, unsigned char);
 
 void SpawnHazardEffect_Start(SpawnHazardEffect* apThis)
 {
-	unsigned __int64 r0 = apThis->pTarget->V2();
+	unsigned __int64 r0 = apThis->pTarget->GetTargetStatsObject();
 	unsigned __int64 v0 = r0;
 	Result1* effectSetting = ActiveEffect_QEffectSetting(apThis);
 	if (effectSetting->u78)

@@ -112,16 +112,16 @@ struct MovementTweenerAgentNodeFollower
 struct IMovementControllerRegisterInterface
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void RegisterInterface();
     virtual void vf2();
     virtual void vf3();
-    virtual void vf4(void*);
+    virtual void UnregisterInterface(void*);
 };
 
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -141,7 +141,7 @@ void MovementTweenerAgentNodeFollower_dtor(MovementTweenerAgentNodeFollower* apA
     apArg1->m20 = MovementTweenerAgentNodeFollower_vftable;
     if (apArg1->pRegisterInterface != 0)
     {
-        apArg1->pRegisterInterface->vf4(ITweenerNodeFollowerSetup_TypeString);
+        apArg1->pRegisterInterface->UnregisterInterface(ITweenerNodeFollowerSetup_TypeString);
         apArg1->pRegisterInterface = 0;
     }
     if (apArg1->spNodeToFollow != 0)
@@ -150,7 +150,7 @@ void MovementTweenerAgentNodeFollower_dtor(MovementTweenerAgentNodeFollower* apA
         long count0 = _InterlockedDecrement((long*)&apArg1->spNodeToFollow->m_uiRefCount);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     apArg1->m20 = ITweenerNodeFollowerSetup_vftable;
@@ -245,7 +245,7 @@ class IMovementControllerRegisterInterface
 {
 public:
     virtual void unknown000();
-    virtual void unknown008(const unsigned char* global, uint8_t* field);
+    virtual void RegisterInterface(const unsigned char* global, uint8_t* field);
 };
 
 extern unsigned char ITweenerNodeFollowerSetup_TypeString[];
@@ -253,7 +253,7 @@ extern unsigned char ITweenerNodeFollowerSetup_TypeString[];
 void MovementTweenerAgentNodeFollower_RegisterWithController(MovementTweenerAgentNodeFollower* holder, IMovementControllerRegisterInterface* listener)
 {
     holder->pRegisterInterface = listener;
-    listener->unknown008(ITweenerNodeFollowerSetup_TypeString, &holder->unknown020);
+    listener->RegisterInterface(ITweenerNodeFollowerSetup_TypeString, &holder->unknown020);
 }
 }   // namespace ns_MovementTweenerAgentNodeFollower_RegisterWithController
 
@@ -263,10 +263,10 @@ namespace ns_MovementTweenerAgentNodeFollower_UnregisterWithController {
 class IMovementControllerRegisterInterface {
 public:
     virtual void v00();
-    virtual void v01();
+    virtual void RegisterInterface();
     virtual void v02();
     virtual void v03();
-    virtual void v04(const void* key);
+    virtual void UnregisterInterface(const void* key);
 };
 
 // src: reasoned layout from this function: the owner (the held object at +0x28)
@@ -281,7 +281,7 @@ extern uint8_t ITweenerNodeFollowerSetup_TypeString;   // the key
 void MovementTweenerAgentNodeFollower_UnregisterWithController(MovementTweenerAgentNodeFollower* owner)
 {
     if (owner->pRegisterInterface) {
-        owner->pRegisterInterface->v04(&ITweenerNodeFollowerSetup_TypeString);
+        owner->pRegisterInterface->UnregisterInterface(&ITweenerNodeFollowerSetup_TypeString);
         owner->pRegisterInterface = 0;
     }
 }

@@ -136,7 +136,7 @@ struct Object2;
 struct hkbDampingModifier
 {
     uint8_t pad0[0x50];
-    unsigned char m50; // +0x50
+    unsigned char m_enable_m_bool; // +0x50
     uint8_t pad51[0x7];
     unsigned char m58; // +0x58
 };
@@ -170,7 +170,7 @@ void* hkbDampingModifier_ctor(Object2* apArg1, hkbDampingModifier* apArg2)
 {
     hkbNode_ctor(apArg1, apArg2);
     apArg1->m0 = hkbModifier_vftable;
-    apArg1->m50 = apArg2->m50;
+    apArg1->m50 = apArg2->m_enable_m_bool;
     apArg1->m0 = hkbDampingModifier_vftable;
     apArg1->m90 = g_vectorfConstants_2_m128_f32_0;
     (&apArg1->ma0)[0] = g_vectorfConstants_2_m128_f32_0;

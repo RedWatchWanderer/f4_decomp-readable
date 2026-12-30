@@ -151,10 +151,10 @@ class BSStorage
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int Write(uint32_t size, const void* data);    // 0x28
 
     int BSStorage_PrepareStreamBuffer(uint32_t size);                      // makes room for size bytes

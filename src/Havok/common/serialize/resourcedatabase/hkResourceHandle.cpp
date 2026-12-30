@@ -145,15 +145,15 @@ struct hkResourceContainer
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void* unk28(Request* request);
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual hkResourceContainer* unk50();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void* getName(Request* request);
+    virtual void createResource();
+    virtual void destroyResource();
+    virtual void getNumResources();
+    virtual void findResourceByName();
+    virtual hkResourceContainer* getParent();
 };
 
 struct VTable
@@ -162,7 +162,7 @@ struct VTable
     void* unk08;
     void* unk10;
     void* unk18;
-    void (*unk20)(void* self, Object* buffer, uint32_t flags);
+    void (*getType)(void* self, Object* buffer, uint32_t flags);
 };
 
 struct Dispatch
@@ -177,7 +177,7 @@ void hkStringBuf_operator_add_assign(void* target, void* value);
 
 void hkResourceContainer_getPath(hkResourceContainer* node, void* target)
 {
-    hkResourceContainer* child = node->unk50();
+    hkResourceContainer* child = node->getParent();
     if (child != 0)
         hkResourceContainer_getPath(child, target);
 
@@ -187,7 +187,7 @@ void hkResourceContainer_getPath(hkResourceContainer* node, void* target)
     request.count = 1;
     request.data.unk00[0] = 0;
 
-    void* result = node->unk28(&request);
+    void* result = node->getName(&request);
 
     hkStringBuf_operator_add_assign(target, &str_empty_39);
     hkStringBuf_operator_add_assign(target, result);
@@ -197,7 +197,7 @@ void hkResourceContainer_getPath(hkResourceContainer* node, void* target)
     if ((int32_t)flags >= 0)
     {
         VTable* vtable = hkContainerTempAllocator_s_alloc.vtable;
-        vtable->unk20(&hkContainerTempAllocator_s_alloc, request.buffer, flags & 0x3fffffff);
+        vtable->getType(&hkContainerTempAllocator_s_alloc, request.buffer, flags & 0x3fffffff);
     }
 }
 }   // namespace ns_hkResourceContainer_getPath
@@ -216,19 +216,19 @@ public:
 struct hkResourceHandle {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70(void* arg);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void getName();
+    virtual void setName();
+    virtual void getObject();
+    virtual void getClass();
+    virtual void setObject();
+    virtual void addExternalLink();
+    virtual void removeExternalLink();
+    virtual void getExternalLinks();
+    virtual void clearExternalLinks();
+    virtual void tryToResolveLinks(void* arg);
 };
 
 struct Object {
@@ -252,7 +252,7 @@ void hkResourceContainer_tryToResolveLinks(void* source, void* arg)
 
     for (int index = 0; index < (int)array.size; ++index) {
         hkResourceHandle* element = array.data[index];
-        element->unk70(arg);
+        element->tryToResolveLinks(arg);
     }
 
     uint32_t capacity = array.capacity;

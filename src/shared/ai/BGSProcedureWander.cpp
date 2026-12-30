@@ -140,15 +140,15 @@ struct BGSProcessContext;
 struct BGSProcedureWander
 {
 	virtual void unk00() = 0;
-	virtual void unk08() = 0;
-	virtual void unk10() = 0;
-	virtual void unk18() = 0;
-	virtual void unk20() = 0;
-	virtual void unk28() = 0;
-	virtual void unk30() = 0;
-	virtual void unk38() = 0;
-	virtual void unk40() = 0;
-	virtual void unk48(BGSProcessContext* holder) = 0;
+	virtual void Copy() = 0;
+	virtual void Compare() = 0;
+	virtual void Save() = 0;
+	virtual void Load() = 0;
+	virtual void InitItem() = 0;
+	virtual void Validate() = 0;
+	virtual void ValidateExecState() = 0;
+	virtual void CreateExecState() = 0;
+	virtual void InitExecState(BGSProcessContext* holder) = 0;
 	void* Parameters_ParametersA_pBuffer;
 };
 
@@ -225,7 +225,7 @@ void BGSProcedureWander_Process(BGSProcedureWander* source, BGSProcessContext* h
 	Checker* checker = sub->checker;
 	if (checker == 0 || !checker->unk98())
 	{
-		source->unk48(holder);
+		source->InitExecState(holder);
 		checker = sub->checker;
 		if (checker == 0 || !checker->unk98())
 			return;
@@ -316,24 +316,24 @@ namespace ns_BGSProcedureWander_InitExecState {
 struct IAIWorldLocation
 {
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
+    virtual void Clone();
+    virtual void RecycleChildren();
+    virtual void IsInSameSpaceAs();
+    virtual void GetRefDistanceSqFrom();
+    virtual void IsRefAt();
+    virtual void GetOrientation();
+    virtual void GetLocationCoord();
+    virtual void GetParentCell();
+    virtual void GetWorldSpace();
+    virtual void GetOuterBoundRadius();
+    virtual void GetRadius();
+    virtual void IsMobile();
+    virtual void GetPathingShouldOrientAtEnd();
+    virtual void GetPreferSoftPathing();
+    virtual void GetPathingOrientAtEndTolerance();
+    virtual void GetWorldLocation();
+    virtual void IsSpherical();
+    virtual void GetAsRef();
     virtual bool IsValid();
 };
 
@@ -636,28 +636,28 @@ struct BSIntrusiveRefCounted {
 // The wander procedure held by the exec state.  src: RTTI
 struct IAIWorldLocation {
     virtual void unk00() = 0;
-    virtual void unk01() = 0;
-    virtual void unk02() = 0;
-    virtual void unk03() = 0;
-    virtual void unk04() = 0;
-    virtual void unk05() = 0;
-    virtual void unk06() = 0;
-    virtual void unk07() = 0;
-    virtual void unk08() = 0;
-    virtual void unk09() = 0;
-    virtual void unk0a() = 0;
-    virtual void unk0b() = 0;
-    virtual void unk0c() = 0;
-    virtual void unk0d() = 0;
-    virtual void unk0e() = 0;
-    virtual void unk0f() = 0;
-    virtual void unk10() = 0;
-    virtual void unk11() = 0;
-    virtual void unk12() = 0;
-    virtual void unk13() = 0;
-    virtual void unk14() = 0;
-    virtual void unk15() = 0;
-    virtual void unk16() = 0;
+    virtual void Clone() = 0;
+    virtual void RecycleChildren() = 0;
+    virtual void IsInSameSpaceAs() = 0;
+    virtual void GetRefDistanceSqFrom() = 0;
+    virtual void IsRefAt() = 0;
+    virtual void GetOrientation() = 0;
+    virtual void GetLocationCoord() = 0;
+    virtual void GetParentCell() = 0;
+    virtual void GetWorldSpace() = 0;
+    virtual void GetOuterBoundRadius() = 0;
+    virtual void GetRadius() = 0;
+    virtual void IsMobile() = 0;
+    virtual void GetPathingShouldOrientAtEnd() = 0;
+    virtual void GetPreferSoftPathing() = 0;
+    virtual void GetPathingOrientAtEndTolerance() = 0;
+    virtual void GetWorldLocation() = 0;
+    virtual void IsSpherical() = 0;
+    virtual void GetAsRef() = 0;
+    virtual void IsValid() = 0;
+    virtual void IsAirborne() = 0;
+    virtual void GetHeight() = 0;
+    virtual void SetRadius() = 0;
     virtual void* getTarget() = 0;   // +0xb8
 };
 

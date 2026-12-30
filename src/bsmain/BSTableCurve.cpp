@@ -77,10 +77,10 @@ class NiBinaryStream
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual uint64_t unk28(void* buffer, uint64_t size);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual uint64_t DoRead(void* buffer, uint64_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -120,7 +120,7 @@ struct ArrayItem
 static inline void ReadBytes(NiStream* stream, void* buffer, uint64_t size)
 {
     NiBinaryStream* r = stream->m_pkIstr;
-    r->m_uiAbsoluteCurrentPos += r->unk28(buffer, size);
+    r->m_uiAbsoluteCurrentPos += r->DoRead(buffer, size);
 }
 
 void BSTableCurve::LoadBinary(NiStream* stream)

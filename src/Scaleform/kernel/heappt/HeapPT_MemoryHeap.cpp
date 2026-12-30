@@ -449,26 +449,26 @@ struct ListLink {
 class MemoryHeap : public ListLink {
 public:
     virtual void Slot00() throw();
-    virtual void Slot01() throw();
-    virtual void Slot02() throw();
-    virtual void Slot03() throw();
-    virtual void Slot04() throw();
-    virtual void Slot05() throw();
-    virtual void Slot06() throw();
-    virtual void Slot07() throw();
-    virtual void Slot08() throw();
-    virtual void Slot09() throw();
-    virtual void Slot10() throw();
-    virtual void Slot11() throw();
-    virtual void Slot12() throw();
-    virtual void Slot13() throw();
-    virtual void Slot14() throw();
-    virtual void Slot15() throw();
-    virtual void Slot16() throw();
-    virtual void Slot17() throw();
-    virtual void Slot18() throw();
-    virtual void Slot19() throw();
-    virtual void Slot20() throw();
+    virtual void Size() throw();
+    virtual void GetMemoryStats() throw();
+    virtual void ContainsBlockImpl() throw();
+    virtual void AllocateAlignImpl() throw();
+    virtual void DeallocateAlignImpl() throw();
+    virtual void TryAllocateImpl() throw();
+    virtual void GetName() throw();
+    virtual void Allocate() throw();
+    virtual void Deallocate() throw();
+    virtual void PointerInHeap() throw();
+    virtual void TotalSize() throw();
+    virtual void GetHeapStats() throw();
+    virtual void ShouldTrySmallBlockPools() throw();
+    virtual void GetPageSize() throw();
+    virtual void DoHeapAllocation() throw();
+    virtual void DoHeapFree() throw();
+    virtual void CreateMorePages() throw();
+    virtual void CleanExtraPages() throw();
+    virtual void DecommitPages() throw();
+    virtual void CommitPages() throw();
     virtual size_t GetSize() throw();
 };
 

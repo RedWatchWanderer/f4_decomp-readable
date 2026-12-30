@@ -185,7 +185,7 @@ struct MovementPathManagerAgentAvoidBox
 struct IMovementState
 {
     virtual void unk0();
-    virtual int unk8();
+    virtual int DoGetNumericID();
 };
 
 struct BSPathingDoor
@@ -197,7 +197,7 @@ struct BSPathingDoor
 void MovementPathManagerAgentAvoidBox_Activate(MovementPathManagerAgentAvoidBox* apArg1)
 {
     int* valueSlot = &apArg1->MyID;
-    *valueSlot = apArg1->pMovementState->unk8();
+    *valueSlot = apArg1->pMovementState->DoGetNumericID();
     BSPathingDoor* value = apArg1->spLastDoor;
     if (value != 0)
     {

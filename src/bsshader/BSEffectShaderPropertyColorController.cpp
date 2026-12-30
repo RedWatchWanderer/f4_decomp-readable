@@ -438,7 +438,7 @@ extern TypeInfo BSEffectShaderProperty_ms_RTTI;
 struct NiObjectNET
 {
     virtual void slot0();
-    virtual void slot1();
+    virtual void DeleteThis();
     virtual TypeInfo* GetType();
 };
 struct BSEffectShaderPropertyColorController

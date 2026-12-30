@@ -1475,15 +1475,15 @@ struct hkaAnimatedReferenceFrame
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getReferenceFrame();
 };
 
 
 void hkaAnimation_getExtractedMotionReferenceFrame(hkaAnimation* apArg1)
 {
-    apArg1->m_extractedMotion->vf4();
+    apArg1->m_extractedMotion->getReferenceFrame();
 }
 }   // namespace ns_hkaAnimation_getExtractedMotionReferenceFrame
 

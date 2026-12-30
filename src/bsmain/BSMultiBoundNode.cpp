@@ -771,8 +771,8 @@ class NiBound;
 class BSMultiBoundShape : public NiObject
 {
 public:
-    virtual void unknown140();
-    virtual void unknown148();
+    virtual void QType();
+    virtual void QMultiBoundRadius();
     virtual bool unknown150(const BSMultiBound& bound);
     virtual bool unknown158(const NiBound& bound);
 };
@@ -847,8 +847,8 @@ class NiBound;
 class BSMultiBoundShape : public NiObject
 {
 public:
-    virtual void unknown140();
-    virtual void unknown148();
+    virtual void QType();
+    virtual void QMultiBoundRadius();
     virtual bool unknown150(const BSMultiBound& bound);
     virtual bool unknown158(const NiBound& bound);
 };

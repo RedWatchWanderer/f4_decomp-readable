@@ -247,7 +247,7 @@ class hknpMaterialLibrary
 public:
     virtual ~hknpMaterialLibrary();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -289,7 +289,7 @@ class hknpMotionPropertiesLibrary
 public:
     virtual ~hknpMotionPropertiesLibrary();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union

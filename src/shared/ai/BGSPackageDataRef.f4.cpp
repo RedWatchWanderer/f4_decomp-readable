@@ -165,7 +165,7 @@ public:
     virtual TESBoundObject* GetObjectA(AITargetContext& arContext) const;
 
     void* unk08;
-    void* unk10;
+    void* NameAndFlags;
     PackageTarget* pTarget;
 };
 

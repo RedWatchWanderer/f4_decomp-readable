@@ -157,7 +157,7 @@ struct Object3;
 struct hkOstream
 {
     void* m0;
-    unsigned int m8;
+    unsigned int m_memSizeAndRefCount;
     uint8_t padc[0x4];
     void* m_writer;
 };
@@ -200,7 +200,7 @@ static inline void HkRemoveReference(void* p)
 
 hkOstream* hkOstream_ctor_hkArray(hkOstream* apArg1, void* apArg2)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     (&apArg1->m0)[0] = hkOstream_vftable;
     apArg1->m_writer = 0;
     Object2* result = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2));
@@ -868,16 +868,16 @@ struct hkStreamWriter
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
+    virtual void write();
 };
 
 
 void hkOstream::write()
 {
-    m_writer->vf5();
+    m_writer->write();
 }
 }   // namespace ns_hkOstream_write
 

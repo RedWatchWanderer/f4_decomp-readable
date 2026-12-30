@@ -2035,10 +2035,10 @@ struct SceneActionResultsCallBack;
 struct BSStorage
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual int vf4(int, void*);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual int Read(int, void*);
 };
 
 struct SceneActionResultsCallBack
@@ -2074,7 +2074,7 @@ bool SceneActionResultsCallBack::Load(BSStorage* akStorage)
     unsigned char value5;
     if (result != 0)
     {
-        result2 = akStorage->vf4(3, &tmp);
+        result2 = akStorage->Read(3, &tmp);
         if (result2 != 0)
         {
             value3 = result2;
@@ -2092,7 +2092,7 @@ bool SceneActionResultsCallBack::Load(BSStorage* akStorage)
     m10 = result3;
     if (value5 != 0)
     {
-        result4 = akStorage->vf4(4, &tmp2);
+        result4 = akStorage->Read(4, &tmp2);
         if (result4 == 0)
         {
             m14 = tmp2;

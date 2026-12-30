@@ -18,20 +18,20 @@ struct Object2;
 struct NiLight
 {
     uint8_t pad0[0x120];
-    int m120;
-    int m124;
-    int m128;
-    int m12c;
-    int m130;
-    int m134;
-    int m138;
-    int m13c;
-    int m140;
-    int m144;
+    int m_kAmb_r;
+    int m_kAmb_g;
+    int m_kAmb_b;
+    int m_kDiff_r;
+    int m_kDiff_g;
+    int m_kDiff_b;
+    int m_kSpec_r;
+    int m_kSpec_g;
+    int m_kSpec_b;
+    int m_fDimmer;
     uint8_t pad148[0x8];
-    int m150;
-    int m154;
-    int m158;
+    int ModelBound_m_kCenter_x;
+    int ModelBound_m_kCenter_y;
+    int ModelBound_m_kCenter_z;
     float ModelBound_m_fRadius;
     void CopyMembers(Object2* apArg2);
 };
@@ -61,20 +61,20 @@ void NiAVObject_CopyMembers(void*, void*);
 void NiLight::CopyMembers(Object2* apArg2)
 {
     NiAVObject_CopyMembers(this, apArg2);
-    apArg2->m144 = m144;
-    apArg2->m120 = m120;
-    apArg2->m124 = m124;
-    apArg2->m128 = m128;
-    apArg2->m12c = m12c;
-    apArg2->m130 = m130;
-    apArg2->m134 = m134;
-    apArg2->m138 = m138;
-    apArg2->m13c = m13c;
-    apArg2->m140 = m140;
+    apArg2->m144 = m_fDimmer;
+    apArg2->m120 = m_kAmb_r;
+    apArg2->m124 = m_kAmb_g;
+    apArg2->m128 = m_kAmb_b;
+    apArg2->m12c = m_kDiff_r;
+    apArg2->m130 = m_kDiff_g;
+    apArg2->m134 = m_kDiff_b;
+    apArg2->m138 = m_kSpec_r;
+    apArg2->m13c = m_kSpec_g;
+    apArg2->m140 = m_kSpec_b;
     float value = ModelBound_m_fRadius;
-    apArg2->m150 = m150;
-    apArg2->m154 = m154;
-    apArg2->m158 = m158;
+    apArg2->m150 = ModelBound_m_kCenter_x;
+    apArg2->m154 = ModelBound_m_kCenter_y;
+    apArg2->m158 = ModelBound_m_kCenter_z;
     (&apArg2->m15c)[0] = value;
 }
 }   // namespace ns_NiLight_CopyMembers
@@ -86,9 +86,9 @@ class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 
@@ -173,9 +173,9 @@ class NiBinaryStream {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual size_t Read(void* buffer, size_t bytes);         // slot 5
     virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
 

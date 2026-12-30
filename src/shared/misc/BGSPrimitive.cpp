@@ -1134,7 +1134,7 @@ namespace ns_NiPointer_BSPortalSharedNode_Release {
 class BSPortalSharedNode {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -1148,7 +1148,7 @@ struct Object {
 void Object::NiPointer_BSPortalSharedNode_Release(BSPortalSharedNode* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+        a_object->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_BSPortalSharedNode_Release

@@ -20047,16 +20047,16 @@ struct MovieDefRootNode;
 struct MemoryHeap
 {
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf4();
-    virtual void vf3() throw();
-    virtual void vf0() throw();
-    virtual void vf6() throw();
-    virtual void vf5() throw();
-    virtual void vf8();
-    virtual void vf9() throw();
-    virtual void vf7();
-    virtual MovieDefRootNode* vf10(unsigned int, unsigned int, unsigned char);
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl() throw();
+    virtual void AllocateAlignImpl() throw();
+    virtual void DeallocateAlignImpl() throw();
+    virtual void TryAllocateImpl() throw();
+    virtual void GetName();
+    virtual void Allocate() throw();
+    virtual void Deallocate();
+    virtual MovieDefRootNode* PointerInHeap(unsigned int, unsigned int, unsigned char);
 };
 
 struct MovieDefRootNode
@@ -20079,7 +20079,7 @@ extern uint8_t Scaleform_GFx_AS3_MovieDefRootNode_vftable[];
 
 MovieDefRootNode* Scaleform_GFx_AS3_MovieRoot_CreateMovieDefRootNode(void* apArg1, MemoryHeap* apArg2, void* apArg3, char apArg4)
 {
-    MovieDefRootNode* result = apArg2->vf10(0x58, 0, apArg4);
+    MovieDefRootNode* result = apArg2->PointerInHeap(0x58, 0, apArg4);
     MovieDefRootNode* ret;
     if (result)
     {

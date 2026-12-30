@@ -1117,7 +1117,7 @@ struct BSFixedString {
 struct hkbAnimationBindingWithTriggers {
     virtual ~hkbAnimationBindingWithTriggers();
     virtual void vf1();
-    virtual void vf2();
+    virtual void getClassType();
     virtual void OnZeroRef();
     union {
         struct {

@@ -43,7 +43,7 @@ struct Object2
 struct NiTexture
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -81,7 +81,7 @@ void BSScaleformExternalTexture_dtor(BSScaleformExternalTexture* apArg1)
         long count0 = _InterlockedDecrement((long*)&value3->m_uiRefCount);
         if (count0 == 0)
         {
-            result3 = value3->vf1();
+            result3 = value3->DeleteThis();
         }
     }
     result4 = BSFixedString_operator_shl(&apArg1->m10, 0);
@@ -91,7 +91,7 @@ void BSScaleformExternalTexture_dtor(BSScaleformExternalTexture* apArg1)
         value7 = apArg1->spGamebryoTexture;
         if (_InterlockedDecrement((long*)&apArg1->spGamebryoTexture->m_uiRefCount) == 0)
         {
-            result6 = value7->vf1();
+            result6 = value7->DeleteThis();
         }
     }
 }
@@ -166,7 +166,7 @@ struct Object2
 struct NiTexture
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -213,7 +213,7 @@ bool BSScaleformExternalTexture::SetTexture(Object4* apArg2)
             result3 = _InterlockedExchangeAdd((long*)&value3->m_uiRefCount, -1);
             if ((result3 - 1) == 0)
             {
-                result4 = value3->vf1();
+                result4 = value3->DeleteThis();
             }
         }
         result5 = BSFixedString_operator_shl(&m10, 0);
@@ -233,7 +233,7 @@ bool BSScaleformExternalTexture::SetTexture(Object4* apArg2)
                 count0 = _InterlockedDecrement((long*)&value8->m_uiRefCount);
                 if (count0 == 0)
                 {
-                    result6 = value8->vf1();
+                    result6 = value8->DeleteThis();
                 }
             }
         }

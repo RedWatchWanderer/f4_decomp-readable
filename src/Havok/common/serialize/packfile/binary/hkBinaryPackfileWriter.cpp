@@ -223,8 +223,8 @@ struct hkPlatformObjectWriter
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
     virtual void process(uint32_t* result, void* target, Descriptor* descriptor,
                          uint8_t* global, RangeSet* ranges) = 0;
 };
@@ -2025,17 +2025,17 @@ struct hkStreamWriter
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
+    virtual void write();
+    virtual void flush();
 };
 
 
 void hkSubStreamWriter_flush(hkSubStreamWriter* apArg1)
 {
-    apArg1->m10->vf6();
+    apArg1->m10->flush();
 }
 }   // namespace ns_hkSubStreamWriter_flush
 
@@ -2700,15 +2700,15 @@ struct hkStreamWriter
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isOk();
+    virtual void write();
 };
 
 
 void hkSubStreamWriter_write(hkSubStreamWriter* apArg1)
 {
-    apArg1->m_childStream->vf5();
+    apArg1->m_childStream->write();
 }
 }   // namespace ns_hkSubStreamWriter_write

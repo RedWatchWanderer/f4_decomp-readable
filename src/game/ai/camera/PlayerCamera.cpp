@@ -2435,7 +2435,7 @@ struct PlayerCamera
 struct TESCameraState
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void ShouldHandleEvent();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -2443,10 +2443,10 @@ struct TESCameraState
     virtual void vf6();
     virtual void vf7();
     virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void* vf12(void*);
+    virtual void Begin();
+    virtual void End();
+    virtual void Update();
+    virtual void* GetRotation(void*);
 };
 
 struct Object3
@@ -2489,7 +2489,7 @@ void PlayerCamera::ToggleFreeCameraMode(bool apArg2)
     }
     else
     {
-        m28->vf12(tmp);
+        m28->GetRotation(tmp);
         PlayerCamera_GetCameraPosition(this, &tmp2, true);
         Object3* value11;
         void* value5 = mf8;

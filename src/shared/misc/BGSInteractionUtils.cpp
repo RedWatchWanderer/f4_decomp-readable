@@ -3298,8 +3298,8 @@ class IKeywordFormBase
 {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(PointerScrapArray* list, uint32_t flags);
+    virtual void HasKeyword();
+    virtual void CollectAllKeywords(PointerScrapArray* list, uint32_t flags);
 };
 
 // Gathers entries into a scrap array while its owner walks them.
@@ -3336,7 +3336,7 @@ CollectQualifyingSubgraphsFunctor* CollectQualifyingSubgraphsFunctor_ctor(Collec
     collector->uiMaxActorKeywordMatch = 0;
     collector->bSuccess = 0;
     if (collector->pActor)
-        collector->pActor->unk10(entries, 0);
+        collector->pActor->CollectAllKeywords(entries, 0);
     return collector;
 }
 }   // namespace ns_CollectQualifyingSubgraphsFunctor_ctor

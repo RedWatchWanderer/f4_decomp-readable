@@ -338,7 +338,7 @@ namespace ns_NiPSysMeshEmitter_AddNiGeometryEmitter {
 struct NiGeometry
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void DeleteThis() = 0;
 
     long m_uiRefCount;
 };
@@ -360,7 +360,7 @@ void NiPSysMeshEmitter::AddNiGeometryEmitter(NiGeometry* object)
         _InterlockedIncrement(&object->m_uiRefCount);
         NiTArray_AddFirstEmpty_NiGeometry((uint8_t*)this + 0xc8, &current);
         if (_InterlockedDecrement(&object->m_uiRefCount) == 0)
-            object->unk08();
+            object->DeleteThis();
     }
 }
 }   // namespace ns_NiPSysMeshEmitter_AddNiGeometryEmitter
@@ -727,9 +727,9 @@ struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual __int64 Read(void* apBuffer, unsigned int auiSize);
 	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
@@ -2054,7 +2054,7 @@ namespace ns_NiPointer_NiGeometry_Release {
 class NiGeometry {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -2068,7 +2068,7 @@ struct Object {
 void Object::NiPointer_NiGeometry_Release(NiGeometry* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+        a_object->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiGeometry_Release

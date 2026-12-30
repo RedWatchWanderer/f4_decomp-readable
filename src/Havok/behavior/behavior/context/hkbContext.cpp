@@ -18,7 +18,7 @@ struct hkbPhysicsInterface
 {
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual void getClassType();
     virtual void DeleteThis();  // 18
 
     uint16_t useCount;  // 08

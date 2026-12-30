@@ -222,10 +222,10 @@ class hkMemoryAllocator
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020(void* buffer, int32_t numBytes);
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
+    virtual void bufFree(void* buffer, int32_t numBytes);
 };
 
 struct LocalBlockUnpackedPNTB
@@ -254,7 +254,7 @@ void hkArray::hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer(hkMemoryAlloca
     _size = 0;
     if ((_capacityAndFlags & kDontDeallocate) == 0)
     {
-        allocator.unknown020(_data, (_capacityAndFlags & kCapacityMask) * sizeof(LocalBlockUnpackedPNTB));
+        allocator.bufFree(_data, (_capacityAndFlags & kCapacityMask) * sizeof(LocalBlockUnpackedPNTB));
         _data = 0;
         _capacityAndFlags = kDontDeallocate;
     }

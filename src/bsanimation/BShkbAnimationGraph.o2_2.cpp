@@ -4952,7 +4952,7 @@ class hkLocalFrame
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void Destroy();
 
     union
@@ -5300,8 +5300,8 @@ namespace ns_hkArrayBase_float_copyFromArray {
 class hkMemoryAllocator {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* Allocate(int32_t* size);
     virtual void Free(void* data, uint32_t size);
 };
@@ -5540,15 +5540,15 @@ struct hkbRagdollInterface
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual Object2* vf10();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void isInWorld();
+    virtual void clone();
+    virtual void scaleBy();
+    virtual void getRigidBodyOfBone();
+    virtual void getConstraintOfBone();
+    virtual void updateConstraints();
+    virtual Object2* getSkeleton();
     int getNumBones();
 };
 
@@ -5561,7 +5561,7 @@ struct Object2
 
 int hkbRagdollInterface::getNumBones()
 {
-    return vf10()->m30;
+    return getSkeleton()->m30;
 }
 }   // namespace ns_hkbRagdollInterface_getNumBones
 
@@ -5676,7 +5676,7 @@ class hkaSkeleton
 public:
     virtual ~hkaSkeleton();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -5718,7 +5718,7 @@ class hkaSkeletonMapper
 public:
     virtual ~hkaSkeletonMapper();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -5760,7 +5760,7 @@ class hkbCharacterSetup
 public:
     virtual ~hkbCharacterSetup();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -5802,7 +5802,7 @@ class hkTask
 public:
     virtual ~hkTask();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -5844,7 +5844,7 @@ class hkbAnimationBindingSet
 public:
     virtual ~hkbAnimationBindingSet();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -5886,7 +5886,7 @@ class hkbBehaviorGraph
 public:
     virtual ~hkbBehaviorGraph();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -5982,7 +5982,7 @@ class hkbSymbolIdMap
 public:
     virtual ~hkbSymbolIdMap();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -6019,8 +6019,8 @@ void hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount(hkbSymbolIdMap** slot, 
 namespace ns_hkQueue_hkbEvent_setCapacity {
 struct hkbEvent {
     void* unk00;
-    void* unk08;
-    void* unk10;
+    void* m_payload;
+    void* m_sender;
 };
 
 struct Allocator {

@@ -3921,33 +3921,33 @@ struct SyncedPlaybackManager {
 // The call in the target uses vtable slot 8 (offset 0x40).  src: vtable layout
 struct BSISoundCategory {
     virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
-    virtual void slot6() = 0;
-    virtual void slot7() = 0;
+    virtual void Matches() = 0;
+    virtual void GetCategoryVolume() = 0;
+    virtual void SetCategoryVolume() = 0;
+    virtual void GetCategoryFrequency() = 0;
+    virtual void SetCategoryFrequency() = 0;
+    virtual void GetCategoryAttenuation() = 0;
+    virtual void SetCategoryAttenuation() = 0;
     virtual bool shouldNotify() = 0;
 };
 
 // The second argument of the target.  vtable slot 14 (offset 0x70) is invoked.
 // src: call site / vtable layout
 struct BSGameSound {
-    virtual void slot0() = 0;
+    virtual void OutputModelChangedImpl() = 0;
     virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void slot4() = 0;
-    virtual void slot5() = 0;
-    virtual void slot6() = 0;
-    virtual void slot7() = 0;
-    virtual void slot8() = 0;
-    virtual void slot9() = 0;
-    virtual void slot10() = 0;
-    virtual void slot11() = 0;
-    virtual void slot12() = 0;
-    virtual void slot13() = 0;
+    virtual void IsSeeking() = 0;
+    virtual void GetCurrentPlaybackPosition() = 0;
+    virtual void PriorityTest() = 0;
+    virtual void SyncOpen() = 0;
+    virtual void StartAsyncOpen() = 0;
+    virtual void TestAsyncOpenReady() = 0;
+    virtual void FinishAsyncOpen() = 0;
+    virtual void HandleExternalOpen() = 0;
+    virtual void Prepare() = 0;
+    virtual void Copy() = 0;
+    virtual void UpdateEmitterPosition() = 0;
+    virtual void Update() = 0;
     virtual void onUpdate() = 0;
 
     uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;
@@ -3999,22 +3999,22 @@ bool BSAudioManager_SyncedPlaybackManager_HandleSeek(void* list);
 
 class BSGameSound {
 public:
-    virtual void Slot00();
+    virtual void OutputModelChangedImpl();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15(unsigned int value);
+    virtual void IsSeeking();
+    virtual void GetCurrentPlaybackPosition();
+    virtual void PriorityTest();
+    virtual void SyncOpen();
+    virtual void StartAsyncOpen();
+    virtual void TestAsyncOpenReady();
+    virtual void FinishAsyncOpen();
+    virtual void HandleExternalOpen();
+    virtual void Prepare();
+    virtual void Copy();
+    virtual void UpdateEmitterPosition();
+    virtual void Update();
+    virtual void DoApplyFrequency();
+    virtual void Seek(unsigned int value);
 };
 
 struct BSAudioManager {
@@ -4027,7 +4027,7 @@ struct BSAudioManager {
 void BSAudioManager::DoApplySeek(BSGameSound* sound, unsigned int value)
 {
     if (!BSAudioManager_SyncedPlaybackManager_HandleSeek(list)) {
-        sound->Slot15(value);
+        sound->Seek(value);
     }
 }
 }   // namespace ns_BSAudioManager_DoApplySeek
@@ -9712,7 +9712,7 @@ bool BSTScatterTableKernel_GetAt_BSAudioManager_8(Table* table, Entry* entries, 
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSAudioManager {
 struct NiAVObject {
     virtual void unk00();
-    virtual void unk08();
+    virtual void DeleteThis();
 
     uint32_t m_uiRefCount;
 };
@@ -9760,7 +9760,7 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_NiPointer_NiAVObject_BSAu
                 _InterlockedIncrement((long*)&incoming->m_uiRefCount);
             *out = incoming;
             if (current && _InterlockedDecrement((long*)&current->m_uiRefCount) == 0)
-                current->unk08();
+                current->DeleteThis();
         }
     }
 

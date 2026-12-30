@@ -825,11 +825,11 @@ struct Object2;
 struct hkbExpressionData
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
-    int mc; // +0xc
-    unsigned char m10; // +0x10
-    unsigned char m11; // +0x11
-    unsigned char m12; // +0x12
+    int m_assignmentVariableIndex; // +0x8
+    int m_assignmentEventIndex; // +0xc
+    unsigned char m_eventMode_m_storage; // +0x10
+    unsigned char m_raisedEvent_m_bool; // +0x11
+    unsigned char m_wasTrueInPreviousFrame_m_bool; // +0x12
 };
 
 struct Object2
@@ -847,11 +847,11 @@ void hkStringPtr_ctor_2(void*, void*);
 void* hkbExpressionData_ctor_hkbEvaluateExpressionModifier(Object2* apArg1, hkbExpressionData* apArg2)
 {
     hkStringPtr_ctor_2(apArg1, apArg2);
-    apArg1->m8 = apArg2->m8;
-    apArg1->mc = apArg2->mc;
-    apArg1->m10 = apArg2->m10;
-    apArg1->m11 = apArg2->m11;
-    apArg1->m12 = apArg2->m12;
+    apArg1->m8 = apArg2->m_assignmentVariableIndex;
+    apArg1->mc = apArg2->m_assignmentEventIndex;
+    apArg1->m10 = apArg2->m_eventMode_m_storage;
+    apArg1->m11 = apArg2->m_raisedEvent_m_bool;
+    apArg1->m12 = apArg2->m_wasTrueInPreviousFrame_m_bool;
     return apArg1;
 }
 }   // namespace ns_hkbExpressionData_ctor_hkbEvaluateExpressionModifier

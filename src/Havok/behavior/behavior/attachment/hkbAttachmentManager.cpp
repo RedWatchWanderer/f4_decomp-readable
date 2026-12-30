@@ -928,8 +928,8 @@ struct hkReferencedObject
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
 
     RefCountWord refCount;
 };
@@ -939,7 +939,7 @@ struct hkbAttachmentInstance
     uint64_t m_setup;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_targets_m_attacherHandle_m_frame;
     uint64_t m_targets_m_attacherHandle_m_rigidBody;
     uint64_t m_targets_m_attacherHandle_m_character;
     uint64_t unk30;
@@ -970,7 +970,7 @@ void hkbAttachmentInstance_dtor(hkbAttachmentInstance* holder)
         } while (_InterlockedCompareExchange(&object->refCount.combined, newValue, oldValue) != oldValue);
 
         if ((uint16_t)newValue == 0)
-            object->unk18();
+            object->deleteThisReferencedObject();
     }
 
     void* target = &holder->unk08;

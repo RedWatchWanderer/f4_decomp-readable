@@ -1083,22 +1083,22 @@ namespace ns_ActiveEffectReferenceEffectController_HandleEvent {
 class ActiveEffect {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();  // 80
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus();
+    virtual void IsCausingHealthDamage();
+    virtual void IsCausingRadDamage();
+    virtual void SetLocation();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void Compare();
+    virtual void HandleEvent();  // 80
 };
 
 struct ActiveEffectReferenceEffectController {
@@ -1110,7 +1110,7 @@ struct ActiveEffectReferenceEffectController {
 
 void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectController_HandleEvent()
 {
-    inner->Unk10();
+    inner->HandleEvent();
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_HandleEvent
 
@@ -1172,23 +1172,23 @@ namespace ns_ActiveEffectReferenceEffectController_SwitchAttachedRoot {
 class ActiveEffect {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();  // 88
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
+    virtual void GetVisualsTarget();
+    virtual void Update();
+    virtual void EvaluateConditions();
+    virtual void EvaluateActiveStatus();
+    virtual void IsCausingHealthDamage();
+    virtual void IsCausingRadDamage();
+    virtual void SetLocation();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void Compare();
+    virtual void HandleEvent();
+    virtual void SwitchAttachedRoot();  // 88
 };
 
 struct ActiveEffectReferenceEffectController {
@@ -1200,7 +1200,7 @@ struct ActiveEffectReferenceEffectController {
 
 void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectController_SwitchAttachedRoot()
 {
-    inner->Unk11();
+    inner->SwitchAttachedRoot();
 }
 }   // namespace ns_ActiveEffectReferenceEffectController_SwitchAttachedRoot
 
@@ -2288,8 +2288,8 @@ class NiAVObject
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual Result0* V4();
 };

@@ -87,9 +87,9 @@ class DetectionListener
 {
 public:
     virtual void Slot0();                          // 0x00
-    virtual void Slot1();                          // 0x08
-    virtual void Slot2();                          // 0x10
-    virtual void Slot3();                          // 0x18
+    virtual void DeleteThis();                          // 0x08
+    virtual void DetectionUpdated();                          // 0x10
+    virtual void DetectionListenerAdded();                          // 0x18
     virtual void OnRemoved(void* pOwner);          // 0x20
 };
 
@@ -1159,7 +1159,7 @@ struct ActorKnowledge
 struct DetectionState
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -1180,7 +1180,7 @@ void* ActorKnowledge_scalar_deleting_dtor(ActorKnowledge* apArg1, int apArg2)
         DetectionState* value2 = apArg1->spDetectionState;
         if (_InterlockedDecrement((long*)&apArg1->spDetectionState->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     apArg1->m0 = NiRefObject_vftable;

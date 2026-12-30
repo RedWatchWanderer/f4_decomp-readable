@@ -484,7 +484,7 @@ extern TypeInfo BSLightingShaderProperty_ms_RTTI;
 struct NiObjectNET
 {
     virtual void slot0();
-    virtual void slot1();
+    virtual void DeleteThis();
     virtual TypeInfo* GetType();
 };
 struct BSLightingShaderPropertyFloatController

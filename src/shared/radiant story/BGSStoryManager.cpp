@@ -965,11 +965,11 @@ class BGSBaseAlias
 {
 public:
     virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();
-    virtual void Unk003();
-    virtual void Unk004();
-    virtual void Unk005();    virtual void Run(); // 0x30
+    virtual void Load();
+    virtual void InitItem();
+    virtual void QType();
+    virtual void QExternalQuest();
+    virtual void ClearExternalQuest();    virtual void Run(); // 0x30
 };
 
 // Reasoned: runs the object, if any; returns 1.

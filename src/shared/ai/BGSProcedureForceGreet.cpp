@@ -161,12 +161,12 @@ class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
+    virtual void SaveGame();
     virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
 };
 
@@ -255,18 +255,18 @@ struct Result
 struct IProcedureTreeExecState
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual Result* unknown028();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual Result* QType();
 };
 
 extern void* BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState;
 
 bool BGSProcedureForceGreet_ValidateExecState(void* context, IProcedureTreeExecState* object)
 {
-    Result* result = object->unknown028();
+    Result* result = object->QType();
     return result->unknown000 == BGSTypedItem_TypeName_BGSProcedureDialogueActivateExecState;
 }
 }   // namespace ns_BGSProcedureForceGreet_ValidateExecState

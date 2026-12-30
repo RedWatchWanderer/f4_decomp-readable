@@ -710,9 +710,9 @@ struct HkCharacter {
 
 struct hkbBehaviorClientListener {
     virtual void slot0() = 0;
-    virtual void slot1() = 0;
+    virtual void onCharacterAdded() = 0;
     virtual void characterRemoved(void* client, uint64_t id, uint64_t selected) = 0;
-    virtual void slot3() = 0;
+    virtual void onCharacterHidden() = 0;
 };
 
 class hkbBehaviorClient {

@@ -42,14 +42,14 @@ struct SimpleAnimationGraphManagerLoadingTask;
 struct SimpleAnimationGraphManagerHolder
 {
     void* m0; // +0x0
-    BSAnimationGraphManager* m8; // +0x8
+    BSAnimationGraphManager* spAnimationGraphManager_pPtr; // +0x8
     SimpleAnimationGraphManagerLoadingTask* spLoadingTask; // +0x10
 };
 
 struct BSAnimationGraphManager
 {
     virtual void vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 struct SimpleAnimationGraphManagerLoadingTask
@@ -68,11 +68,11 @@ void SimpleAnimationGraphManagerHolder_dtor(SimpleAnimationGraphManagerHolder* a
 {
     apArg1->m0 = SimpleAnimationGraphManagerHolder_vftable;
     SimpleAnimationGraphManagerHolder_ClearLoadingTask(apArg1);
-    if (apArg1->m8 != 0)
+    if (apArg1->spAnimationGraphManager_pPtr != 0)
     {
-        BSAnimationGraphManager* value2 = apArg1->m8;
-        apArg1->m8 = 0;
-        long count0 = _InterlockedDecrement((long*)&value2->m8);
+        BSAnimationGraphManager* value2 = apArg1->spAnimationGraphManager_pPtr;
+        apArg1->spAnimationGraphManager_pPtr = 0;
+        long count0 = _InterlockedDecrement((long*)&value2->uiRefCount);
         if (count0 == 0)
         {
             value2->vf0(1);
@@ -86,10 +86,10 @@ void SimpleAnimationGraphManagerHolder_dtor(SimpleAnimationGraphManagerHolder* a
             value4->vf0(1);
         }
     }
-    if (apArg1->m8 != 0)
+    if (apArg1->spAnimationGraphManager_pPtr != 0)
     {
-        BSAnimationGraphManager* value6 = apArg1->m8;
-        if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
+        BSAnimationGraphManager* value6 = apArg1->spAnimationGraphManager_pPtr;
+        if (_InterlockedDecrement((long*)&apArg1->spAnimationGraphManager_pPtr->uiRefCount) == 0)
         {
             value6->vf0(1);
         }
@@ -254,12 +254,12 @@ class SimpleAnimationGraphManagerHolder
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
     virtual bool SimpleAnimationGraphManagerHolder_ConstructAnimationGraph(Graph** out);
 };
 

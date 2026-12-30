@@ -77,11 +77,11 @@ struct StreamBuffer
 struct BSStorage
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual uint32_t unk28(size_t size, const void* data);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
+    virtual uint32_t Write(size_t size, const void* data);
 
     uint64_t field08;
     StreamBuffer* upStreamBuffer;
@@ -102,7 +102,7 @@ static inline bool writeValue(BSStorage* storage, T value)
         buf->current += sizeof(T);
         return true;
     }
-    if (storage->unk28(sizeof(T), &value) != 0)
+    if (storage->Write(sizeof(T), &value) != 0)
         return false;
     return true;
 }
@@ -122,7 +122,7 @@ static inline bool writeValue(BSStorage* storage, bool value)
     }
     else
     {
-        if (storage->unk28(1, &local) == 0)
+        if (storage->Write(1, &local) == 0)
             return true;
     }
     return false;
@@ -169,7 +169,7 @@ namespace ns_BSScript_Internal_FunctionMessage_ReadMessage {
 class BSStorage
 {
 public:
-    virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03();
+    virtual void Unk00(); virtual void GetSize(); virtual void GetPosition(); virtual void Seek();
     virtual int Read(uint32_t size, void* buffer);                     // 0x20
 };
 
@@ -271,10 +271,10 @@ namespace ns_BSScript_Internal_SuspendedStack_WriteStack {
 class BSStorage {
 public:
     virtual void Unknown0();
-    virtual void Unknown1();
-    virtual void Unknown2();
-    virtual void Unknown3();
-    virtual void Unknown4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int32_t WriteBytes(uint32_t size, const void* bytes);
 
     int32_t BSStorage_PrepareStreamBuffer(uint32_t size);
@@ -2096,10 +2096,10 @@ int BSStorage_Write_unsigned_int(BSStorage* stream, uint32_t value) throw();
 class BSStorage {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
-    virtual void V04();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int WriteBytes(uint32_t size, const void* data) throw();
 
     template <class T>
@@ -4506,11 +4506,11 @@ namespace ns_BSScript_Internal_VirtualMachine_SaveFuncMsgQueue {
 struct BSStorage
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual int vf5(int, void*);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
+    virtual int Write(int, void*);
 };
 
 struct StreamBuffer
@@ -4648,7 +4648,7 @@ bool VirtualMachine::SaveFuncMsgQueue(BSStorage& akStorage)
     }
     else
     {
-        result = akStorage.vf5(4, &count);
+        result = akStorage.Write(4, &count);
     }
 
     bool bSuccess = result == 0;

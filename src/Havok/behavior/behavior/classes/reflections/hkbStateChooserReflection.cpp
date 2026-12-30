@@ -272,15 +272,15 @@ struct hkbStateChooser
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void chooseStateId();
 };
 
 
 void hkbStateChooserWrapper_selectCustomId(hkbStateChooserWrapper* apArg1)
 {
-    apArg1->m_wrappedChooser->vf4();
+    apArg1->m_wrappedChooser->chooseStateId();
 }
 }   // namespace ns_hkbStateChooserWrapper_selectCustomId
 

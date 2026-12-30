@@ -755,19 +755,19 @@ struct AutoWriteLock {
 
 struct TESObjectREFR {
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v28();
     virtual void v30();
-    virtual void v38();
-    virtual void v40();
-    virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void v60();
-    virtual void v68(uint32_t flag);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange(uint32_t flag);
     uint8_t unk08[0xf8];
     uint8_t* spExtraList;
     int32_t SetFirstFreeMarkerUsed(void* arActor, bool abIgnoreReservations);
@@ -780,7 +780,7 @@ void TESObjectREFR_SetMarkerUsed(TESObjectREFR* self, int32_t idx, void* arg2, b
 
 int32_t TESObjectREFR::SetFirstFreeMarkerUsed(void* arActor, bool abIgnoreReservations) {
     AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(spExtraList + 0x20));
-    v68(0x80000000u);
+    AddChange(0x80000000u);
     int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(this, arActor, abIgnoreReservations);
     if (idx != -1) {
         TESObjectREFR_SetMarkerUsed(this, idx, arActor, true, true);
@@ -808,19 +808,19 @@ struct AutoWriteLock {
 
 struct TESObjectREFR {
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
-    virtual void v20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void v28();
     virtual void v30();
-    virtual void v38();
-    virtual void v40();
-    virtual void v48();
-    virtual void v50();
-    virtual void v58();
-    virtual void v60();
-    virtual void v68(uint32_t flag);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange(uint32_t flag);
     uint8_t unk08[0xf8];
     uint8_t* spExtraList;
     int32_t SetFirstFreeMarkerReserved(void* apActor, bool abIgnoreReservations);
@@ -833,7 +833,7 @@ void TESObjectREFR_SetMarkerReserved(TESObjectREFR* self, int32_t idx, void* arg
 
 int32_t TESObjectREFR::SetFirstFreeMarkerReserved(void* apActor, bool abIgnoreReservations) {
     AutoWriteLock guard(reinterpret_cast<BSReadWriteLock*>(spExtraList + 0x20));
-    v68(0x80000000u);
+    AddChange(0x80000000u);
     int32_t idx = TESObjectREFR_GetFirstFreeMarkerIndex(this, apActor, abIgnoreReservations);
     if (idx != -1) {
         TESObjectREFR_SetMarkerReserved(this, idx, apActor, true, false);
@@ -2119,18 +2119,18 @@ struct BSHandleRefObject {
 
 struct TESObjectREFR {
     virtual void V00() throw();
-    virtual void V01() throw();
-    virtual void V02() throw();
-    virtual void V03() throw();
-    virtual void V04() throw();
+    virtual void GetFormComponentType() throw();
+    virtual void InitializeDataComponent() throw();
+    virtual void ClearDataComponent() throw();
+    virtual void InitComponent() throw();
     virtual void V05() throw();
     virtual void V06() throw();
-    virtual void V07() throw();
-    virtual void V08() throw();
-    virtual void V09() throw();
-    virtual void V10() throw();
-    virtual void V11() throw();
-    virtual void V12() throw();
+    virtual void InitializeData() throw();
+    virtual void ClearData() throw();
+    virtual void Load() throw();
+    virtual void LoadPartial() throw();
+    virtual void LoadEdit() throw();
+    virtual void CreateDuplicateForm() throw();
     virtual void SendEvent(unsigned int uiFlags) throw();   // +0x68
 
     BSPointerHandle TESObjectREFR_GetHandle() throw();

@@ -147,19 +147,19 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
 };
 
 
 void hknpScaledConvexShapeBase_getNumberOfSupportVertices(hknpScaledConvexShapeBase* apArg1)
 {
-    apArg1->m_coreShape->vf8();
+    apArg1->m_coreShape->getNumberOfSupportVertices();
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getNumberOfSupportVertices
 
@@ -316,23 +316,23 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual void getMutationSignals();
+    virtual void getNumberOfSupportVertices();
+    virtual void getSupportVertices();
+    virtual void getSupportingVertex();
+    virtual void convertVertexIdsToVertices();
+    virtual void getNumberOfFaces();
 };
 
 
 void hknpScaledConvexShapeBase_getNumberOfFaces(hknpScaledConvexShapeBase* apArg1)
 {
-    apArg1->m_coreShape->vf12();
+    apArg1->m_coreShape->getNumberOfFaces();
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getNumberOfFaces
 
@@ -1622,17 +1622,17 @@ struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    virtual void reset();
+    virtual void addHit();
+    virtual void hasHit();
+    virtual void getNumHits();
+    virtual void getHits();
 };
 
 
 void hknpScaledConvexShapeScaleAndTransformCollector::getHits()
 {
-    m_childCollector->vf6();
+    m_childCollector->getHits();
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_getHits
 
@@ -1652,16 +1652,16 @@ struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void reset();
+    virtual void addHit();
+    virtual void hasHit();
+    virtual void getNumHits();
 };
 
 
 void hknpScaledConvexShapeScaleAndTransformCollector::getNumHits()
 {
-    m_childCollector->vf5();
+    m_childCollector->getNumHits();
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_getNumHits
 
@@ -1694,15 +1694,15 @@ struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
+    virtual void reset();
+    virtual void addHit();
+    virtual void hasHit();
 };
 
 
 void hknpScaledConvexShapeScaleAndTransformCollector::hasHit()
 {
-    m_childCollector->vf4();
+    m_childCollector->hasHit();
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_hasHit
 
@@ -1830,13 +1830,13 @@ struct hknpCollisionQueryCollector
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void reset();
 };
 
 
 void hknpScaledConvexShapeScaleAndTransformCollector::reset()
 {
-    m_childCollector->vf2();
+    m_childCollector->reset();
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_reset
 

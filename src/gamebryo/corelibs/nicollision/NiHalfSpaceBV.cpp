@@ -18,7 +18,7 @@ class NiBoundingVolume
 {
 
 public:
-	virtual void V0(unsigned __int64);
+	virtual void LoadBinary(unsigned __int64);
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -45,7 +45,7 @@ NiBoundingVolume* NiHalfSpaceBV_CreateFromStream(unsigned __int64 auiArg0)
 	{
 	v0 = 0;
 	}
-	v0->V0(auiArg0);
+	v0->LoadBinary(auiArg0);
 	return v0;
 }
 }   // namespace ns_NiHalfSpaceBV_CreateFromStream

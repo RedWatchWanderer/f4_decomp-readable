@@ -2647,30 +2647,30 @@ class NiCollisionObject
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void Unk03();
 	virtual void Unk04();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void Unk07();
-	virtual void Unk08();
-	virtual void Unk09();
-	virtual void Unk0A();
-	virtual void Unk0B();
-	virtual void Unk0C();
-	virtual void Unk0D();
-	virtual void Unk0E();
-	virtual void Unk0F();
-	virtual void Unk10();
-	virtual void Unk11();
-	virtual void Unk12();
-	virtual void Unk13();
-	virtual void Unk14();
-	virtual void Unk15();
-	virtual void Unk16();
-	virtual void Unk17();
-	virtual void Unk18();
+	virtual void IsSwitchNode();
+	virtual void IsFadeNode();
+	virtual void IsMultiBoundNode();
+	virtual void IsGeometry();
+	virtual void IsTriStrips();
+	virtual void IsTriShape();
+	virtual void IsDynamicTriShape();
+	virtual void IsSegmentedTriShape();
+	virtual void IsSubIndexTriShape();
+	virtual void IsNiGeometry();
+	virtual void IsNiTriBasedGeom();
+	virtual void IsNiTriShape();
+	virtual void IsParticlesGeom();
+	virtual void IsParticleSystem();
+	virtual void IsLinesGeom();
+	virtual void IsLight();
+	virtual void IsBhkNiCollisionObject();
+	virtual void IsBhkBlendCollisionObject();
+	virtual void IsBhkRigidBody();
+	virtual void IsBhkLimitedHingeConstraint();
 	virtual void* GetBody();  // C8
 
 	const uint32_t* bhkNPCollisionObject_GetBodyId(uint32_t& a_out);
@@ -2683,8 +2683,8 @@ class NiAVObject
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void Unk03();
 	virtual SceneNode* AsNode();  // 20
 
@@ -2864,8 +2864,8 @@ typedef float Element;
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* AllocateBufferWithSize(int& bytes);
     Element* hkMemoryAllocator_bufAlloc_unsigned_int(int& count);
 };

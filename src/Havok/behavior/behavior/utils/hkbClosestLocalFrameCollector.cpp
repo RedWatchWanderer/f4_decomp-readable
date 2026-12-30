@@ -47,7 +47,7 @@ static __forceinline void HkAssignZero(void*& ref)
 struct hkbClosestLocalFrameCollector
 {
     void* m0;
-    unsigned int m8;
+    unsigned int m_memSizeAndRefCount;
     uint8_t padc[0x4];
     void* m10;
     unsigned int m_handle_m_memSizeAndRefCount;
@@ -75,7 +75,7 @@ struct hkbClosestLocalFrameCollector
 
 hkbClosestLocalFrameCollector* hkbClosestLocalFrameCollector_ctor(hkbClosestLocalFrameCollector* collector, const char* localFrameName)
 {
-    collector->m8 = 0xffff0001;
+    collector->m_memSizeAndRefCount = 0xffff0001;
     void* zero = 0;
     (&collector->m0)[0] = hkbClosestLocalFrameCollector_vftable;
     collector->m_handle_m_memSizeAndRefCount = 0xffff0001;

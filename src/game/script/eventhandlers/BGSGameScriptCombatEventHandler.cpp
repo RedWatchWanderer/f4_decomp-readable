@@ -2335,11 +2335,11 @@ class BSStorage
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual int unknown028(int count, int* value);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
+    virtual int Write(int count, int* value);
 
     uint8_t unknown008Bytes[0x8];
     WriteBuffer* upStreamBuffer;
@@ -2352,7 +2352,7 @@ bool GameScript_HitFilterSet_SaveEmpty(BSStorage* object)
 {
     int value = 0;
     if (object->UseStreamBuffer == 0 || object->upStreamBuffer == 0)
-        return object->unknown028(4, &value) == 0;
+        return object->Write(4, &value) == 0;
 
     int result = BSStorage_PrepareStreamBuffer(object, 4);
     if (result == 0)
@@ -2961,11 +2961,11 @@ class BSStorage
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual int unknown028(int count, int* value);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
+    virtual int Write(int count, int* value);
 
     uint8_t unknown008Bytes[0x8];
     WriteBuffer* upStreamBuffer;
@@ -2978,7 +2978,7 @@ bool GameScript_MagicEffectApplyFilterSet_SaveEmpty(BSStorage* object)
 {
     int value = 0;
     if (object->UseStreamBuffer == 0 || object->upStreamBuffer == 0)
-        return object->unknown028(4, &value) == 0;
+        return object->Write(4, &value) == 0;
 
     int result = BSStorage_PrepareStreamBuffer(object, 4);
     if (result == 0)
@@ -14717,10 +14717,10 @@ struct StreamBuffer
 struct BSStorage
 {
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
-	virtual void Unk04();
+	virtual void GetSize();
+	virtual void GetPosition();
+	virtual void Seek();
+	virtual void Read();
 	virtual int WriteRaw(uint32_t a_size, const void* a_data);
 
 	void* unk08;

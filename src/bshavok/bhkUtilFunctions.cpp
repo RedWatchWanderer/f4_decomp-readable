@@ -591,42 +591,42 @@ struct NiCollisionObject
     virtual void LocalUnk10();
     virtual void LocalUnk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual NiCollisionObject* unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual NiCollisionObject* IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
     virtual void LocalUnk130();
-    virtual void unk138();
-    virtual void unk140(NiAVObject* other);
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject(NiAVObject* other);
 
     long m_uiRefCount;
     NiAVObject* m_pkSceneObject;
@@ -676,7 +676,7 @@ void bhkUtilFunctions_MoveCollisionToNewObject(NiAVObject* from, NiAVObject* to)
 
     NiCollisionObject* current = from->m_spCollisionObject;
     if (current && current->m_pkSceneObject != from)
-        current->unk140(from);
+        current->SetSceneGraphObject(from);
 
     NiCollisionObject* previousTo = to->m_spCollisionObject;
     if (previousTo)
@@ -688,13 +688,13 @@ void bhkUtilFunctions_MoveCollisionToNewObject(NiAVObject* from, NiAVObject* to)
 
     NiCollisionObject* currentTo = to->m_spCollisionObject;
     if (currentTo && currentTo->m_pkSceneObject != to)
-        currentTo->unk140(to);
+        currentTo->SetSceneGraphObject(to);
 
     if (saved && from->m_kName == to->m_kName)
     {
-        NiCollisionObject* linked = saved->unkc8();
+        NiCollisionObject* linked = saved->IsbhkNPCollisionObject();
         if (linked)
-            linked->unk140(to);
+            linked->SetSceneGraphObject(to);
     }
 
     ShapeArray* fromShapes = from->unk20();
@@ -2939,46 +2939,46 @@ struct NiAVObject;
 
 struct NiCollisionObject {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Unk18();
     virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
-    virtual void Unk90();
-    virtual void Unk98();
-    virtual void UnkA0();
-    virtual void UnkA8();
-    virtual void UnkB0();
-    virtual void UnkB8();
-    virtual void UnkC0();
-    virtual void UnkC8();
-    virtual void UnkD0();
-    virtual void UnkD8();
-    virtual void UnkE0();
-    virtual void UnkE8();
-    virtual void UnkF0();
-    virtual void UnkF8();
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
-    virtual void Unk128();
-    virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140(NiAVObject* obj);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void SetSceneGraphObject(NiAVObject* obj);
 
     volatile long refCount;
     uint32_t unk0c;
@@ -2996,12 +2996,12 @@ extern "C" uint32_t bhkUtilFunctions_lambda_a13dde30_helper_func_cdecl(NiAVObjec
     if (p != nullptr) {
         self->m_spCollisionObject = nullptr;
         if (_InterlockedDecrement(&p->refCount) == 0) {
-            p->Unk08();
+            p->DeleteThis();
         }
     }
     NiCollisionObject* q = self->m_spCollisionObject;
     if (q != nullptr && q->m_pkSceneObject != self) {
-        q->Unk140(self);
+        q->SetSceneGraphObject(self);
     }
     return 0;
 }
@@ -3751,44 +3751,44 @@ struct RefCountedObject
 // The object attached to a scene object at 0x100; it points back at its owner.
 struct NiCollisionObject : RefCountedObject
 {
-    virtual void Slot10();
+    virtual void GetRTTI();
     virtual void Slot18();
     virtual void Slot20();
-    virtual void Slot28();
-    virtual void Slot30();
-    virtual void Slot38();
-    virtual void Slot40();
-    virtual void Slot48();
-    virtual void Slot50();
-    virtual void Slot58();
-    virtual void Slot60();
-    virtual void Slot68();
-    virtual void Slot70();
-    virtual void Slot78();
-    virtual void Slot80();
-    virtual void Slot88();
-    virtual void Slot90();
-    virtual void Slot98();
-    virtual void SlotA0();
-    virtual void SlotA8();
-    virtual void SlotB0();
-    virtual void SlotB8();
-    virtual void SlotC0();
-    virtual void SlotC8();
-    virtual void SlotD0();
-    virtual void SlotD8();
-    virtual void SlotE0();
-    virtual void SlotE8();
-    virtual void SlotF0();
-    virtual void SlotF8();
-    virtual void Slot100();
-    virtual void Slot108();
-    virtual void Slot110();
-    virtual void Slot118();
-    virtual void Slot120();
-    virtual void Slot128();
-    virtual void Slot130();
-    virtual void Slot138();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
     virtual void SetOwner(NiAVObject* owner);
 
     NiAVObject* m_pkSceneObject;
@@ -3796,7 +3796,7 @@ struct NiCollisionObject : RefCountedObject
 
 struct NiAVObject : RefCountedObject
 {
-    virtual void Slot10();
+    virtual void GetRTTI();
     virtual void Slot18();
     virtual SceneNode* AsNode();
 
@@ -5587,8 +5587,8 @@ namespace ns_CombinedData_dtor {
 struct hknpShape {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
     union {
         uint32_t m_memSizeAndRefCount;
         struct CountHalves {
@@ -5671,7 +5671,7 @@ void CombinedData_dtor(CombinedData* container, void* arg)
                     break;
             }
             if ((uint16_t)newCount == 0)
-                object->unk18();
+                object->deleteThisReferencedObject();
         }
         data[index].m_shape = 0;
     }

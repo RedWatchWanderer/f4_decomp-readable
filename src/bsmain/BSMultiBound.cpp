@@ -154,11 +154,11 @@ public:
 	virtual void V4();
 	virtual void V5();
 	virtual void V6();
-	virtual void V7();
-	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11(unsigned __int64);
+	virtual void RegisterFixedString();
+	virtual void RegisterSaveObject();
+	virtual void ChangeObject();
+	virtual void GetLinkIDFromObject();
+	virtual void SaveLinkID(unsigned __int64);
 };
 
 struct BSMultiBound
@@ -172,7 +172,7 @@ void NiObject_SaveBinary();
 void BSMultiBound_SaveBinary(BSMultiBound* apThis, NiStream* apArg1)
 {
 	NiObject_SaveBinary();
-	apArg1->V11(apThis->spShape);
+	apArg1->SaveLinkID(apThis->spShape);
 }
 }   // namespace ns_BSMultiBound_SaveBinary
 
@@ -323,53 +323,53 @@ namespace ns_BSMultiBound_GetPointWithin {
 class BSMultiBoundShape {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void Slot03();
     virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot40();
-    virtual void Slot41();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void QType();
+    virtual void QMultiBoundRadius();
     virtual void Slot42();
     virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
-    virtual bool Slot47();
+    virtual void WithinFrustum();
+    virtual void CompletelyWithinFrustum();
+    virtual void GetNiBound();
+    virtual bool GetPointWithin();
 };
 
 struct BSMultiBound {
@@ -383,7 +383,7 @@ bool BSMultiBound::GetPointWithin() const
 {
     BSMultiBoundShape* target = spShape;
     if (target) {
-        return target->Slot47();
+        return target->GetPointWithin();
     }
     return false;
 }

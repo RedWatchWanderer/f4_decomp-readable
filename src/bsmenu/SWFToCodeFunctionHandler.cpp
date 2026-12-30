@@ -31,8 +31,8 @@ struct Value
 struct SWFToCodeFunctionHandler
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2();
+    virtual void Call();
+    virtual void* MapCodeObjectFunctions();
     void RegisterCodeObject(void* apArg2, Value* apArg3);
 };
 
@@ -70,7 +70,7 @@ void SWFToCodeFunctionHandler::RegisterCodeObject(void* apArg2, Value* apArg3)
                     Scaleform_GFx_Movie_Release(nsSWFFunctionHandler_spMovie);
                 }
                 nsSWFFunctionHandler_spMovie = apArg2;
-                vf2();
+                MapCodeObjectFunctions();
                 void* result6 = BSFixedString_QString(strCreateFuncName);
                 unsigned char isDisplayObject2 = ((apArg3->Type & 0x8f) == 0xa) ? 1 : 0;
                 unsigned char result7 = Scaleform_GFx_Value_ObjectInterface_HasMember(apArg3->pObjectInterface, apArg3->mValue, result6, isDisplayObject2);

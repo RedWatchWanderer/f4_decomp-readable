@@ -116,35 +116,35 @@ class NiStream;
 class NiTimeController {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v03();
     virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual bool v29(NiStream& stream);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual bool RegisterStreamables(NiStream& stream);
 };
 
 // src: Gamebryo (NiStream: slot 7 registers a fixed string)
@@ -152,7 +152,7 @@ class NiStream {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
     virtual void v05(); virtual void v06();
-    virtual bool v07(const void* name);
+    virtual bool RegisterFixedString(const void* name);
 };
 
 // src: RTTI (.?AVNiObjectNET@@); the fields this function registers
@@ -173,14 +173,14 @@ bool RegisterStreamables(NiObjectNET* object, NiStream& stream)
     if (!NiObject_RegisterStreamables(object, stream)) {
         return false;
     }
-    if (!stream.v07(object->name)) {
+    if (!stream.RegisterFixedString(object->name)) {
         return false;
     }
     if (object->pExtra) {
         NiExtraDataContainer_RegisterStreamables(object->pExtra, stream);
     }
     if (object->controller) {
-        object->controller->v29(stream);
+        object->controller->RegisterStreamables(stream);
     }
     return true;
 }
@@ -202,10 +202,10 @@ struct NiBinaryStream
 {
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Write(const void* data, uint32_t size);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 0x08
@@ -858,7 +858,7 @@ class NiTimeController
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
+	virtual void DeleteThis();
 	virtual const NiRTTI* GetRTTI();  // 10
 
 	uint64_t unk08;       // 08

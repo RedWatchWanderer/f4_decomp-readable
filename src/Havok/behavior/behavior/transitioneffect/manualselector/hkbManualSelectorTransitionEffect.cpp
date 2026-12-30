@@ -670,8 +670,8 @@ void hkbManualSelectorTransitionEffect_computePatchedBindings(hkbManualSelectorT
 namespace ns_hkMemoryAllocator_bufAlloc_hkbTransitionEffect {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void blockAlloc();
+    virtual void blockFree();
     virtual void* allocate(uint32_t* size);
 };
 

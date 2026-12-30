@@ -219,13 +219,13 @@ struct BGSObjectInstance
 struct TBO_InstanceData
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void* unk38(void* arg);
+    virtual void GetKeywordData();
+    virtual void DeleteKeywordData();
+    virtual void CreateKeywordData();
+    virtual void GetBlockBashData();
+    virtual void DeleteBlockBashData();
+    virtual void CreateBlockBashData();
+    virtual void* GetEnchantmentArray(void* arg);
 };
 
 void* BGSEquipType_GetFormAsEquipType(void* owner);
@@ -237,7 +237,7 @@ void* BGSEquipType_GetEquipSlot_uint(BGSObjectInstance* owner, uint32_t value)
     TBO_InstanceData* node = (TBO_InstanceData*)BGSEquipType_GetFormAsEquipType(owner->pObject);
     if (node)
     {
-        void* target = node->unk38(arg);
+        void* target = node->GetEnchantmentArray(arg);
         if (target)
             return BGSEquipSlot_GetBaseSlot(target, value);
     }

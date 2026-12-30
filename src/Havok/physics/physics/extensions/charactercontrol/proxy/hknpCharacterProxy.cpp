@@ -1358,9 +1358,9 @@ namespace ns_hknpCharacterProxyInternals_QueryCollector_hasHit {
 struct hknpAllHitsCollector {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void reset();
+    virtual void addHit();
+    virtual void hasHit();
 };
 
 struct QueryCollector {
@@ -1383,7 +1383,7 @@ struct QueryCollector {
 
 void hknpCharacterProxyInternals_QueryCollector_hasHit(QueryCollector* holder)
 {
-    holder->object->unk20();
+    holder->object->hasHit();
 }
 }   // namespace ns_hknpCharacterProxyInternals_QueryCollector_hasHit
 
@@ -1402,16 +1402,16 @@ struct hknpAllHitsCollector
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
+    virtual void reset();
+    virtual void addHit();
+    virtual void hasHit();
+    virtual void getNumHits();
 };
 
 
 void hknpCharacterProxyInternals_QueryCollector_getNumHits(QueryCollector* apArg1)
 {
-    apArg1->m_collector->vf5();
+    apArg1->m_collector->getNumHits();
 }
 }   // namespace ns_hknpCharacterProxyInternals_QueryCollector_getNumHits
 
@@ -1430,17 +1430,17 @@ struct hknpAllHitsCollector
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
+    virtual void reset();
+    virtual void addHit();
+    virtual void hasHit();
+    virtual void getNumHits();
+    virtual void getHits();
 };
 
 
 void hknpCharacterProxyInternals_QueryCollector_getHits(QueryCollector* apArg1)
 {
-    apArg1->m_collector->vf6();
+    apArg1->m_collector->getHits();
 }
 }   // namespace ns_hknpCharacterProxyInternals_QueryCollector_getHits
 
@@ -1461,13 +1461,13 @@ struct hknpAllHitsCollector
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void reset();
 };
 
 
 void hknpCharacterProxyInternals_QueryCollector_reset(QueryCollector* apArg1)
 {
-    apArg1->m70->vf2();
+    apArg1->m70->reset();
     apArg1->m28 = 0;
 }
 }   // namespace ns_hknpCharacterProxyInternals_QueryCollector_reset
@@ -3067,9 +3067,9 @@ namespace ns_hkArrayBase_hknpCharacterProxyListener_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -3095,9 +3095,9 @@ struct Contact { __m128 normal, velocity; float friction, upFriction, downFricti
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array
@@ -3123,9 +3123,9 @@ namespace ns_hkArrayBase_hknpCharacterProxyInternals_TriggerHit_clearAndDealloca
 struct TriggerHit { void* agent; void* collidable; };
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -3167,9 +3167,9 @@ struct hkSurfaceConstraintInfo { __m128 normal, velocity; float friction, upFric
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array
@@ -3195,9 +3195,9 @@ namespace ns_hkArrayBase_hkSurfaceConstraintInteraction_clearAndDeallocate {
 struct hkSurfaceConstraintInteraction { void* agent; void* collidable; };
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {

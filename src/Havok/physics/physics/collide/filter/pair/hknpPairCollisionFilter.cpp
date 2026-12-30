@@ -946,8 +946,8 @@ void hkMapBase_clear_hknpPairCollisionFilter(Object* array)
 namespace ns_hkMapBase_clearAndDeallocate_hknpPairCollisionFilter {
 struct hkMemoryAllocator {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* data, uint32_t size);
+    virtual void blockAlloc();
+    virtual void blockFree(void* data, uint32_t size);
 };
 
 struct Buffer {
@@ -963,7 +963,7 @@ void hkMapBase_clearAndDeallocate_hknpPairCollisionFilter(Buffer* buffer, hkMemo
     hkMapBase_clear_hknpPairCollisionFilter(buffer, allocator);
     if ((buffer->flags & 0x80000000u) == 0) {
         uint32_t count = buffer->count;
-        allocator->unk10(buffer->data, (count + 1) * 12);
+        allocator->blockFree(buffer->data, (count + 1) * 12);
     }
     buffer->count = 0xffffffff;
     buffer->data = 0;

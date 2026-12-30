@@ -190,18 +190,18 @@ namespace ns_TESRegionDataGrass_Blend {
 struct TESRegionDataGrass
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual TESRegionDataGrass* unknown020();
-    virtual void unknown028();
-    virtual void unknown030(void* source, int value);
+    virtual void LoadRegionData();
+    virtual void Initialize();
+    virtual void GetID();
+    virtual TESRegionDataGrass* Copy();
+    virtual void Blend();
+    virtual void BlendInto(void* source, int value);
 };
 
 TESRegionDataGrass* TESRegionDataGrass_Blend(TESRegionDataGrass* object, void* source)
 {
-    TESRegionDataGrass* result = object->unknown020();
-    result->unknown030(source, 2);
+    TESRegionDataGrass* result = object->Copy();
+    result->BlendInto(source, 2);
     return result;
 }
 }   // namespace ns_TESRegionDataGrass_Blend

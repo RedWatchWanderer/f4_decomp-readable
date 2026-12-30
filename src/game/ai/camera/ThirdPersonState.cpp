@@ -296,8 +296,8 @@ struct ThirdPersonState
 struct NiAVObject
 {
     virtual void* unk00() = 0;
-    virtual void* unk08() = 0;
-    virtual void* unk10() = 0;
+    virtual void* DeleteThis() = 0;
+    virtual void* GetRTTI() = 0;
     virtual void* unk18() = 0;
     virtual void* unk20() = 0;
 };
@@ -411,7 +411,7 @@ class ThirdPersonState
 {
 public:
     virtual ~ThirdPersonState();
-    virtual void Unk01();
+    virtual void ShouldHandleEvent();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
@@ -419,9 +419,9 @@ public:
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
+    virtual void Begin();
+    virtual void End();
+    virtual void Update();
     virtual void GetRotation(NiQuaternion& rotation);
 
     void ThirdPersonState_UpdateTranslation();
@@ -975,8 +975,8 @@ struct Object3;
 struct InputEvent
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual Object2* vf2();
+    virtual void HasIDCode();
+    virtual Object2* QUserEvent();
 };
 
 struct Object2
@@ -1009,7 +1009,7 @@ bool ThirdPersonState_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
         BSFixedString_ctor_char(&UserEvents_QTogglePOV_TogglePOVStr, "TogglePOV");
         atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
     }
-    Object2* result3 = apArg2->vf2();
+    Object2* result3 = apArg2->QUserEvent();
     if (result3->m0 != UserEvents_QTogglePOV_TogglePOVStr)
     {
         if ((UserEvents_QZoomIn_local_static_guard & 1) == 0)
@@ -1018,11 +1018,11 @@ bool ThirdPersonState_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
             BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
             atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
         }
-        Object2* result6 = apArg2->vf2();
+        Object2* result6 = apArg2->QUserEvent();
         if (result6->m0 != UserEvents_QZoomIn_ZoomInStr)
         {
             Object3* result7 = UserEvents_QZoomOut(UserEvents_QZoomIn_ZoomInStr);
-            Object2* result8 = apArg2->vf2();
+            Object2* result8 = apArg2->QUserEvent();
             if (result8->m0 != result7->m0)
             {
                 goto tail_p2;
@@ -1048,7 +1048,7 @@ struct Object {
 
 struct NiAVObject {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
     Object m_kName;
 };
@@ -1084,7 +1084,7 @@ void ThirdPersonState::SetAnimatedBone(NiAVObject* incoming, bool flag)
             _InterlockedIncrement(&incoming->m_uiRefCount);
         spAnimatedBone = incoming;
         if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->unk08();
+            previous->DeleteThis();
     }
 
     NiAVObject* current = spAnimatedBone;

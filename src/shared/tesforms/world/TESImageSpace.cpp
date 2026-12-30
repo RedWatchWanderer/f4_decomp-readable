@@ -124,7 +124,7 @@ struct TESImageSpace
 struct NiTexture
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -144,7 +144,7 @@ void TESImageSpace_dtor(TESImageSpace* apArg1)
         long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     TESForm_ClearData(apArg1);
@@ -153,7 +153,7 @@ void TESImageSpace_dtor(TESImageSpace* apArg1)
         NiTexture* value4 = apArg1->spLutTexture;
         if (_InterlockedDecrement((long*)&apArg1->spLutTexture->m_uiRefCount) == 0)
         {
-            value4->vf1();
+            value4->DeleteThis();
         }
     }
     TESTexture_dtor(&apArg1->m78);

@@ -153,7 +153,7 @@ struct Moon
 struct BSTriShape
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount;
 };
 
@@ -167,7 +167,7 @@ struct Object3
 struct NiNode
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount;
 };
 
@@ -277,7 +277,7 @@ void Moon_dtor(Moon* apThis)
         long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     if (apThis->spMoonMesh_m_pObject != 0)
@@ -295,7 +295,7 @@ void Moon_dtor(Moon* apThis)
         apThis->spShadowNode_m_pObject = 0;
         if (_InterlockedDecrement((long*)&value5->m_uiRefCount) == 0)
         {
-            value5->vf1();
+            value5->DeleteThis();
         }
     }
     if (apThis->spMoonNode_m_pObject != 0)
@@ -343,7 +343,7 @@ void Moon_dtor(Moon* apThis)
         BSTriShape* value21 = apThis->spShadowMesh_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spShadowMesh_m_pObject->m_uiRefCount) == 0)
         {
-            value21->vf1();
+            value21->DeleteThis();
         }
     }
     if (apThis->spMoonMesh_m_pObject != 0)
@@ -359,7 +359,7 @@ void Moon_dtor(Moon* apThis)
         NiNode* value25 = apThis->spShadowNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spShadowNode_m_pObject->m_uiRefCount) == 0)
         {
-            value25->vf1();
+            value25->DeleteThis();
         }
     }
     if (apThis->spMoonNode_m_pObject != 0)
@@ -940,7 +940,7 @@ namespace ns_NiPointer_NiBillboardNode_Release {
 class NiBillboardNode {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -954,7 +954,7 @@ struct Object {
 void Object::NiPointer_NiBillboardNode_Release(NiBillboardNode* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+        a_object->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiBillboardNode_Release

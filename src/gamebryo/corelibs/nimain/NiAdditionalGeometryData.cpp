@@ -569,9 +569,9 @@ class NiBinaryStream {
 public:
     virtual void slot0();
     virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual size_t Read(void*, size_t);
     size_t m_uiAbsoluteCurrentPos;
 };
@@ -866,9 +866,9 @@ struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
 	virtual __int64 Op(void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
@@ -885,10 +885,10 @@ struct NiBinaryStream
 {
 	virtual void F0();
 	virtual void F1();
-	virtual void F2();
-	virtual void F3();
-	virtual void F4();
-	virtual void F5();
+	virtual void Seek();
+	virtual void GetPosition();
+	virtual void GetBufferInfo();
+	virtual void DoRead();
 	virtual __int64 Op(const void* apBuffer, unsigned __int64 auiSize);
 	__int64 m_uiAbsoluteCurrentPos;
 };
@@ -1077,11 +1077,11 @@ struct NiBinaryStream
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual uint64_t unk30(void* value, uint64_t byteCount);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual uint64_t DoWrite(void* value, uint64_t byteCount);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -1093,7 +1093,7 @@ void NiBinaryStreamSave_NiAdditionalGeometryData(NiBinaryStream* stream, void* v
         totalSize += componentSizes[i];
 
     uint64_t byteCount = totalSize * elementCount;
-    stream->m_uiAbsoluteCurrentPos += stream->unk30(value, byteCount);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(value, byteCount);
 }
 }   // namespace ns_NiBinaryStreamSave_NiAdditionalGeometryData
 

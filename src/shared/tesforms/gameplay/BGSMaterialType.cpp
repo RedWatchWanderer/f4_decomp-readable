@@ -252,13 +252,13 @@ class TESModel
 {
 public:
     virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void vf05();
     virtual void vf06();
-    virtual void vf07();
+    virtual void GetModel();
     virtual void SetName(const char* name);                       // slot 8
 
     uint8_t pad08[0x30 - 0x08];

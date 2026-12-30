@@ -202,14 +202,14 @@ struct Atmosphere
 struct BSFogProperty
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
 struct BSTriShape
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -223,7 +223,7 @@ struct Object4
 struct NiNode
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -241,7 +241,7 @@ void Atmosphere_dtor(Atmosphere* apThis)
         long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     if (apThis->spAtmosphere_m_pObject != 0)
@@ -250,7 +250,7 @@ void Atmosphere_dtor(Atmosphere* apThis)
         apThis->spAtmosphere_m_pObject = 0;
         if (_InterlockedDecrement((long*)&value3->m_uiRefCount) == 0)
         {
-            value3->vf1();
+            value3->DeleteThis();
         }
     }
     if (apThis->spSkyQuad_m_pObject != 0)
@@ -268,7 +268,7 @@ void Atmosphere_dtor(Atmosphere* apThis)
         apThis->spSkyQuadNode_m_pObject = 0;
         if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
         {
-            value7->vf1();
+            value7->DeleteThis();
         }
     }
     if (apThis->spSkyQuad_m_pObject != 0)
@@ -284,7 +284,7 @@ void Atmosphere_dtor(Atmosphere* apThis)
         NiNode* value11 = apThis->spSkyQuadNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSkyQuadNode_m_pObject->m_uiRefCount) == 0)
         {
-            value11->vf1();
+            value11->DeleteThis();
         }
     }
     if (apThis->spFog_m_pObject != 0)
@@ -292,7 +292,7 @@ void Atmosphere_dtor(Atmosphere* apThis)
         BSFogProperty* value13 = apThis->spFog_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spFog_m_pObject->m_uiRefCount) == 0)
         {
-            value13->vf1();
+            value13->DeleteThis();
         }
     }
     if (apThis->spAtmosphere_m_pObject != 0)
@@ -300,7 +300,7 @@ void Atmosphere_dtor(Atmosphere* apThis)
         BSTriShape* value15 = apThis->spAtmosphere_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spAtmosphere_m_pObject->m_uiRefCount) == 0)
         {
-            value15->vf1();
+            value15->DeleteThis();
         }
     }
     SkyObject_dtor(apThis);

@@ -122,7 +122,7 @@ namespace ns_BSNavmeshTriLocation_ctor {
 extern "C" void* BSNavmesh_QNavmeshInfo(void* self);
 
 struct BSFastNavmeshTriLocation {
-    void* unk00;
+    void* pNavMesh;
     uint16_t usTriangle;
     uint16_t unk0a;
     uint32_t unk0c;
@@ -132,7 +132,7 @@ struct BSFastNavmeshTriLocation {
 };
 
 struct BSNavmeshTriLocation {
-    void* unk00;
+    void* pNavMeshInfo;
     uint16_t usTriangle;
     uint16_t unk0a;
     uint32_t unk0c;
@@ -143,7 +143,7 @@ struct BSNavmeshTriLocation {
 
 extern "C" BSNavmeshTriLocation* BSNavmeshTriLocation_ctor(BSNavmeshTriLocation* dst, BSFastNavmeshTriLocation* src)
 {
-    dst->unk00 = BSNavmesh_QNavmeshInfo(src->unk00);
+    dst->pNavMeshInfo = BSNavmesh_QNavmeshInfo(src->pNavMesh);
     dst->usTriangle = src->usTriangle;
     dst->Location_x = src->Location_x;
     dst->Location_y = src->Location_y;

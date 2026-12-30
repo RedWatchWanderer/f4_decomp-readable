@@ -508,7 +508,7 @@ namespace ns_ActiveEffect_GetVisualsTarget {
 // Hands out a value.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
+    virtual void AddTarget();
     virtual void* Get() = 0;  // vtable +0x10
 };
 
@@ -624,13 +624,13 @@ struct Result {
 
 struct MagicTarget {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual Result* unk38() = 0;
+    virtual void AddTarget() = 0;
+    virtual void GetTargetStatsObject() = 0;
+    virtual void MagicTargetIsActor() = 0;
+    virtual void IsInvulnerable() = 0;
+    virtual void InvalidateCommandedActorEffect() = 0;
+    virtual void CanAddActiveEffect() = 0;
+    virtual Result* GetActiveEffectList() = 0;
 };
 
 struct ActiveEffect {
@@ -662,7 +662,7 @@ bool ActiveEffect::CheckDisplacementSpellOnTarget()
         bool flag = false;
         local.unk10 = flag;
 
-        Result* result = node->unk38();
+        Result* result = node->GetActiveEffectList();
         if (result)
         {
             ++result->counter;
@@ -706,9 +706,9 @@ namespace ns_ActiveEffect_EvaluateActiveStatus {
 class MagicTarget
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10();
+    virtual void v00(); virtual void AddTarget(); virtual void GetTargetStatsObject(); virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable(); virtual void InvalidateCommandedActorEffect(); virtual void CanAddActiveEffect(); virtual void GetActiveEffectList();
+    virtual void CheckResistance(); virtual void EffectAdded(); virtual void EffectRemoved();
     virtual void OnActiveChanged(void* effect);     // 0x58
 };
 
@@ -1137,63 +1137,63 @@ class BSTempEffect
 {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190(void* arg);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Initialize();
+    virtual void Attach();
+    virtual void Detach();
+    virtual void Update();
+    virtual void Get3D();
+    virtual void GetManagerHandlesSaveLoad();
+    virtual void GetClearWhenCellIsUnloaded();
+    virtual void GetType();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void FinishLoadGame(void* arg);
 };
 
 struct ActiveEffect
 {
     uint8_t unk00[0x50];
     EffectItem* pEffect;
-    uint8_t unk58[0x10];
+    uint8_t IsDynamicTriShape[0x10];
     ListEntry* pHitEffects;
 };
 
@@ -1214,7 +1214,7 @@ void ActiveEffect_FinishLoadGame(ActiveEffect* root, void* arg)
         BSTempEffect* node = entry->node;
         if (node != 0)
         {
-            node->unk190(arg);
+            node->FinishLoadGame(arg);
             ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, node);
         }
     }
@@ -1935,17 +1935,17 @@ namespace ns_ActiveEffect_StartHitEffects {
 class ActiveEffectReferenceEffectController {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
+    virtual void HandleEvent();
+    virtual void GetElapsedTime();
+    virtual void GetScale();
+    virtual void SwitchAttachedRoot();
+    virtual void GetSourcePosition();
+    virtual void GetUseSourcePosition();
+    virtual void GetNoInitialFlare();
+    virtual void GetEffectPersists();
+    virtual void GetGoryVisuals();
+    virtual void RemoveHitEffect();
+    virtual void GetTargetReference();
     virtual void* GetPrimary();
     virtual void* GetSecondary();
 };
@@ -1953,9 +1953,9 @@ public:
 class ActiveEffect {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void AdjustForPerks();
+    virtual void OnAdd();
+    virtual void OnRemove();
     virtual void* GetTarget();
 
     uint64_t unk08;

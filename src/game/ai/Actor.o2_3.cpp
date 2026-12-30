@@ -10100,9 +10100,9 @@ struct Object
 struct IMovementPlayIdleResult
 {
     virtual void vf0(int);
-    virtual void vf1();
-    virtual void vf2();
-    virtual int vf3(int);
+    virtual void OnPlayIdleResult();
+    virtual void SelectIdleResultIncRef();
+    virtual int SelectIdleResultDecRef(int);
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -10116,7 +10116,7 @@ Object* BSTTuple_scalar_deleting_dtor_IMovementPlayIdleResult(Object* apArg1, in
     if (apArg1->m8 != 0)
     {
         IMovementPlayIdleResult* value = apArg1->m8;
-        if (apArg1->m8->vf3(apArg2) == 0)
+        if (apArg1->m8->SelectIdleResultDecRef(apArg2) == 0)
         {
             value->vf0(1);
         }
@@ -10859,22 +10859,22 @@ struct TBO_InstanceData;
 struct EquippedWeapon
 {
     uint8_t pad0[0x8];
-    TBO_InstanceData* m8; // +0x8
+    TBO_InstanceData* Item_spInstanceData_pPtr; // +0x8
     uint8_t pad10[0x10];
-    EquippedItemData* m20; // +0x20
+    EquippedItemData* spData_m_pObject; // +0x20
 };
 
 struct EquippedItemData
 {
     virtual void vf0();
-    virtual void vf1(int);
-    int m8; // +0x8
+    virtual void DeleteThis(int);
+    int m_uiRefCount; // +0x8
 };
 
 struct TBO_InstanceData
 {
     virtual void vf0(int);
-    int m8; // +0x8
+    int uiRefCount; // +0x8
 };
 
 
@@ -10885,19 +10885,19 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void* EquippedWeapon_scalar_deleting_dtor(EquippedWeapon* apArg1, int apArg2)
 {
-    if (apArg1->m20 != 0)
+    if (apArg1->spData_m_pObject != 0)
     {
-        EquippedItemData* value = apArg1->m20;
-        long count0 = _InterlockedDecrement((long*)&apArg1->m20->m8);
+        EquippedItemData* value = apArg1->spData_m_pObject;
+        long count0 = _InterlockedDecrement((long*)&apArg1->spData_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
-    if (apArg1->m8 != 0)
+    if (apArg1->Item_spInstanceData_pPtr != 0)
     {
-        TBO_InstanceData* value2 = apArg1->m8;
-        if (_InterlockedDecrement((long*)&apArg1->m8->m8) == 0)
+        TBO_InstanceData* value2 = apArg1->Item_spInstanceData_pPtr;
+        if (_InterlockedDecrement((long*)&apArg1->Item_spInstanceData_pPtr->uiRefCount) == 0)
         {
             value2->vf0(1);
         }

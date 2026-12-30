@@ -712,7 +712,7 @@ struct TraceBuffer
 {
     uint8_t unk00[0x08];
     TraceEntry* write;
-    uint8_t unk10[0x08];
+    uint8_t getClassType[0x08];
     TraceEntry* end;
 };
 
@@ -773,14 +773,14 @@ struct hclBuffer
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual uint8_t* unk28(uint8_t* buffer);
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void _getRuntimeBufferSize();
+    virtual uint8_t* _prepareRuntimeBuffers(uint8_t* buffer);
+    virtual void notifyBeginAccess();
+    virtual void notifyEndAccess();
+    virtual void notifyActive();
+    virtual void notifyInactive();
     virtual uint32_t unk50(const hclWorld* world, const hclClothInstance* instance, uint8_t* buffer);
     virtual uint32_t unk58(const hclClothInstance* instance);
     virtual void unk60(const hclClothInstance* instance, uint8_t* buffer);
@@ -817,7 +817,7 @@ void* hclClothInstance_prepareTempBuffers(const hclClothInstance* instance, cons
         int32_t itemIndex = *(const int32_t*)((uintptr_t)(i * 16) + (uintptr_t)group->links);
         hclBuffer* item = instance->m_buffers_m_data[itemIndex];
         if (item)
-            cursor = item->unk28(cursor);
+            cursor = item->_prepareRuntimeBuffers(cursor);
     }
 
     PushTrace(str_Et);
@@ -972,9 +972,9 @@ namespace ns_hkArrayBase_hclBuffer_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {
@@ -1000,9 +1000,9 @@ typedef void* Element;
 struct hkMemoryAllocator
 {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array
@@ -1028,9 +1028,9 @@ namespace ns_hkArrayBase_hclTransformSet_clearAndDeallocate {
 typedef void* Element;
 struct hkMemoryAllocator {
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
+    virtual void blockAlloc();
+    virtual void blockFree();
+    virtual void bufAlloc();
     virtual void ReturnMemory(void*, int);
 };
 struct Array {

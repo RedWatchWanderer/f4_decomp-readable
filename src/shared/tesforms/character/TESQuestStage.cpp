@@ -1857,10 +1857,10 @@ struct StageItemFinishedCallback;
 struct BSStorage
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual int vf4(int, void*);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual int Read(int, void*);
 };
 
 struct StageItemFinishedCallback
@@ -1898,7 +1898,7 @@ bool StageItemFinishedCallback::Load(BSStorage* akStorage)
     unsigned char value5;
     if (result != 0)
     {
-        result2 = akStorage->vf4(3, &tmp);
+        result2 = akStorage->Read(3, &tmp);
         if (result2 != 0)
         {
             value3 = result2;
@@ -1916,11 +1916,11 @@ bool StageItemFinishedCallback::Load(BSStorage* akStorage)
     m10 = result3;
     if (value5 != 0)
     {
-        result4 = akStorage->vf4(2, &tmp2);
+        result4 = akStorage->Read(2, &tmp2);
         if (result4 == 0)
         {
             m14 = tmp2;
-            result5 = akStorage->vf4(1, &tmp2);
+            result5 = akStorage->Read(1, &tmp2);
             if (result5 == 0)
             {
                 m16 = (*(unsigned char*)&tmp2);
@@ -1987,10 +1987,10 @@ struct StreamBuffer {
 
 struct BSStorage {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int write(uint32_t size, void* data);
 
     uint64_t unk08Pad;

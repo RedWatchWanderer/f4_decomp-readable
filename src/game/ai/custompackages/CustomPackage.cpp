@@ -374,8 +374,8 @@ namespace ns_CustomActorPackageData_ClearProcedureExecState {
 // src: reasoned layout from this function: the package data's object (slot 5 gives its type key)
 class IProcedureTreeExecState {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void* v05();
+    virtual void v00(); virtual void CleanUp(); virtual void RecycleChildren(); virtual void GetDialogueTopicSelection(); virtual void GetHoldPositionLocation();
+    virtual void* QType();
 };
 
 // src: reasoned layout from this function: the handler for that type (slot 2 takes the object)
@@ -401,7 +401,7 @@ void CustomActorPackageData_ClearProcedureExecState(CustomActorPackageData* data
 {
     IProcedureTreeExecState* object = data->pProcedureExecState;
     if (object) {
-        void* key = object->v05();
+        void* key = object->QType();
         CustomPackageHandler* handler = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), key);
         if (handler) {
             handler->v02(object);

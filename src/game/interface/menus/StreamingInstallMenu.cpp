@@ -326,7 +326,7 @@ struct StreamingInstallMenu {
     uint64_t ShaderFXObjectsA_pBuffer;
     uint64_t unk78;
     uint64_t unk80;
-    uint64_t unk88;
+    uint64_t pFilterHolder__Myptr;
     uint64_t pButtonHintBar_mc;
     uint64_t CachedColorFXInfosA_pBuffer;
     uint64_t unka0;

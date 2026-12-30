@@ -1522,12 +1522,12 @@ struct hknpShape
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual Object3* vf7(hknpShape*);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getType();
+    virtual void calcSize();
+    virtual void calcAabb();
+    virtual Object3* getMutationSignals(hknpShape*);
 };
 
 struct Object3
@@ -1545,7 +1545,7 @@ void MutableShapeInfo::init(hknpShape* apArg2)
 {
     m8 = apArg2;
     m20 = 0;
-    Object3* result = apArg2->vf7(apArg2);
+    Object3* result = apArg2->getMutationSignals(apArg2);
     hkSignal1_subscribe_uchar(result, this, hknpShapeManager_MutableShapeInfo_onShapeMutated, "hknpShapeManager");
     hkSignal0_subscribe(&result->m8, this, hknpShapeManager_MutableShapeInfo_onShapeDestroyed, "hknpShapeManager");
 }

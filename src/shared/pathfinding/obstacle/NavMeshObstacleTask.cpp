@@ -352,12 +352,12 @@ struct ObstacleTaskData
 struct IDebugText
 {
     virtual void vf0();
-    virtual void vf2();
-    virtual void vf1();
+    virtual void Reset();
+    virtual void SkipLine();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual void vf6(int, int, const char*, int);
+    virtual void VAPrintX();
+    virtual void PrintLine(int, int, const char*, int);
 };
 
 struct BSNavmeshInfo
@@ -371,7 +371,7 @@ void ObstacleTaskNavMeshOperation_PrintDebugText(void*, int, IDebugText*);
 
 void ObstacleTaskData::PrintDebugText(int apArg2, IDebugText* apText)
 {
-    apText->vf6(apArg2, 1, str_Navmesh_08x, pInfo->NavMeshID);
+    apText->PrintLine(apArg2, 1, str_Navmesh_08x, pInfo->NavMeshID);
     unsigned int i = 0;
     if (i < Operations_iSize)
     {
@@ -885,7 +885,7 @@ struct BSNavmesh
 struct BSNavmeshObstacleData
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -911,7 +911,7 @@ void* ObstacleTaskNavMeshOperation_scalar_deleting_dtor(ObstacleTaskNavMeshOpera
         BSNavmeshObstacleData* value2 = apArg1->spObstacle;
         if (_InterlockedDecrement((long*)&apArg1->spObstacle->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

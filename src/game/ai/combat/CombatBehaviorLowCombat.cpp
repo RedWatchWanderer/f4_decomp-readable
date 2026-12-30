@@ -149,7 +149,7 @@ namespace ns_CombatBehaviorPursueTarget_LoadGame {
 // src: reasoned — BSAutoQueuedResource-style shared-pointer assignment (lock inc/dec + virtual release slot 1)
 struct BGSLoadFormBuffer {
     virtual void slot0() {}
-    virtual void slot1() {}
+    virtual void GetVersion() {}
     volatile long ref;   // +0x08
 };
 
@@ -169,7 +169,7 @@ void CombatBehaviorPursueTarget::LoadGame(BGSLoadFormBuffer* p)
     spPath = np;
     if (old) {
         if (_InterlockedDecrement(&old->ref) == 0)
-            old->slot1();
+            old->GetVersion();
     }
 }
 }   // namespace ns_CombatBehaviorPursueTarget_LoadGame

@@ -1301,7 +1301,7 @@ struct Object5
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount;
 };
 
@@ -1337,7 +1337,7 @@ bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop(Object* apArg1,
                 int result = _InterlockedExchangeAdd((long*)&oldValue->m_uiRefCount, refCount);
                 if (result - 1 == 0)
                 {
-                    oldValue->vf1();
+                    oldValue->DeleteThis();
                 }
             }
         }

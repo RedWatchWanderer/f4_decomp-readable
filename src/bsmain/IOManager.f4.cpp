@@ -1165,7 +1165,7 @@ namespace ns_IOManager_OnProcessSystemTasks {
 struct IOSystemTask
 {
     virtual void unk00(int flags) = 0;
-    virtual bool unk08() = 0;
+    virtual bool Run() = 0;
     long uiRefCount;
     uint32_t unk0c;
     IOSystemTask* pLeft;
@@ -1198,7 +1198,7 @@ void IOManager::OnProcessSystemTasks()
     while (current != 0)
     {
         IOSystemTask* next = current->pRight;
-        if (current->unk08())
+        if (current->Run())
         {
             IOSystemTask* removed = current;
             if (next == current)

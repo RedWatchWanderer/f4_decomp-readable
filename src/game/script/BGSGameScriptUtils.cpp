@@ -802,11 +802,11 @@ class BSStorage
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual int unknown028(int kind, Result* result);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
+    virtual int Write(int kind, Result* result);
 };
 
 void BGSNumericIDIndex_SetNumericID(Result* result);
@@ -815,7 +815,7 @@ bool GameScript_WriteFormIDToSave(BSStorage* object)
 {
     Result result = {0, 0, 0};
     BGSNumericIDIndex_SetNumericID(&result);
-    return object->unknown028(3, &result) == 0;
+    return object->Write(3, &result) == 0;
 }
 }   // namespace ns_GameScript_WriteFormIDToSave
 
@@ -1109,11 +1109,11 @@ class BSStorage
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual int unknown028(int count, int* value);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
+    virtual int Write(int count, int* value);
 
     uint8_t unknown008Bytes[0x8];
     StreamBuffer* upStreamBuffer;
@@ -1126,7 +1126,7 @@ bool GameScript_SaveEmptyMap(BSStorage* object)
 {
     int value = 0;
     if (object->UseStreamBuffer == 0 || object->upStreamBuffer == 0)
-        return object->unknown028(4, &value) == 0;
+        return object->Write(4, &value) == 0;
 
     int result = BSStorage_PrepareStreamBuffer(object, 4);
     if (result == 0)
@@ -1151,11 +1151,11 @@ class BSStorage
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual int unknown028(int count, int* value);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
+    virtual int Write(int count, int* value);
 
     uint8_t unknown008Bytes[0x8];
     WriteBuffer* upStreamBuffer;
@@ -1168,7 +1168,7 @@ bool GameScript_SaveEmptySet(BSStorage* object)
 {
     int value = 0;
     if (object->UseStreamBuffer == 0 || object->upStreamBuffer == 0)
-        return object->unknown028(4, &value) == 0;
+        return object->Write(4, &value) == 0;
 
     int result = BSStorage_PrepareStreamBuffer(object, 4);
     if (result == 0)
@@ -7408,7 +7408,7 @@ CodePair::CodePair(CodeSource* source, void* context, const char* firstCode, con
 namespace ns_GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_15 {
 struct BGSStoryEvent {
     uint32_t uiID;
-    uint32_t unk04;
+    uint32_t uiIndex;
 };
 
 struct Result {
@@ -7435,9 +7435,9 @@ static inline int Lookup(const uint8_t* pair, uint32_t index)
 // src: PC_PDB_2019 0x141366aa0
 Result* GameScript_StoryEventArguments_ctor_BGSGameScriptUtils_11(Result* result, BGSStoryEvent* source, void* arg, const uint8_t* pair0, const uint8_t* pair1, const uint8_t* pair2)
 {
-    result->unk00 = Lookup(pair0, source->unk04);
-    result->unk04 = Lookup(pair1, source->unk04);
-    (&result->unk08)[0] = Lookup(pair2, source->unk04);
+    result->unk00 = Lookup(pair0, source->uiIndex);
+    result->unk04 = Lookup(pair1, source->uiIndex);
+    (&result->unk08)[0] = Lookup(pair2, source->uiIndex);
     result->source = source;
     result->unk18 = arg;
     result->unk20 = 3;

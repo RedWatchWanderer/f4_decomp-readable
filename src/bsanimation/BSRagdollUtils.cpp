@@ -364,14 +364,14 @@ struct hkbRagdollInterface
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void* unk10();
+    virtual void* getClassType();
 };
 
 hkbRagdollInterface* BSRagdollUtils_GetNPRagdollInterface(hkbRagdollInterface* object)
 {
     if (object != 0)
     {
-        if (object->unk10() == &hkbnpSerializedRagdollInterfaceClass_sInstance)
+        if (object->getClassType() == &hkbnpSerializedRagdollInterfaceClass_sInstance)
             return 0;
     }
     return object;

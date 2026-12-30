@@ -117,8 +117,8 @@ struct Node;
 struct NiObjectNET
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual Node* unknown010();
+    virtual void DeleteThis();
+    virtual Node* GetRTTI();
 };
 
 struct NiKeyframeManager
@@ -140,7 +140,7 @@ bool NiKeyframeManager_TargetIsRequiredType(NiKeyframeManager* object)
     NiObjectNET* child = object->m_pkTarget;
     if (child == nullptr)
         return false;
-    Node* node = child->unknown010();
+    Node* node = child->GetRTTI();
     if (node == nullptr)
         return false;
     do
@@ -831,7 +831,7 @@ namespace ns_NiPointer_NiSequence_Release {
 class NiSequence {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void DeleteThis();  // 08
 
         volatile long refCount;  // 08
 };
@@ -845,7 +845,7 @@ struct Object {
 void Object::NiPointer_NiSequence_Release(NiSequence* a_object)
 {
     if (a_object && _InterlockedDecrement(&a_object->refCount) == 0) {
-        a_object->Unk01();
+        a_object->DeleteThis();
     }
 }
 }   // namespace ns_NiPointer_NiSequence_Release

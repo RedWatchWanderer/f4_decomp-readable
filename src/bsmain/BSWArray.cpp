@@ -223,7 +223,7 @@ extern NiFixedName BSWArray_TagS;
 struct BSWArray
 {
     virtual void*      Unknown0();
-    virtual void*      Unknown1() throw();
+    virtual void*      DeleteThis() throw();
     virtual RTTIEntry* GetList();
 };
 

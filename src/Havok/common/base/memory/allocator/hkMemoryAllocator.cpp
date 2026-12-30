@@ -32,7 +32,7 @@ struct Object2;
 struct hkMemoryAllocator
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void blockAlloc(int);
 };
 
 struct Object2
@@ -43,7 +43,7 @@ struct Object2
 
 void hkMemoryAllocator_bufAlloc(hkMemoryAllocator* apArg1, Object2* apArg2)
 {
-    apArg1->vf1(apArg2->m0);
+    apArg1->blockAlloc(apArg2->m0);
 }
 }   // namespace ns_hkMemoryAllocator_bufAlloc
 

@@ -647,13 +647,13 @@ struct BSGFxDisplayObject {
     uint64_t unk00;
     uint64_t pObjectInterface;
     uint64_t unk10;
-    Holder* unk18;
+    Holder* mValue;
 };
 
 extern "C" float BSGFxDisplayObject_GetBlendedAlpha(BSGFxDisplayObject* self)
 {
     float result = real_3f800000;
-    Node* node = self->unk18->unk60;
+    Node* node = self->mValue->unk60;
     while (node != nullptr) {
         float* value = Scaleform_GFx_DisplayObjectBase_GetCxform(node);
         node = node->unk38;

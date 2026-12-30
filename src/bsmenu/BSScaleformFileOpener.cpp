@@ -67,9 +67,9 @@ struct BSScaleformFileOpener;
 struct BSScaleformFileOpener
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3(void*, int, int, int);
+    virtual void OpenFile();
+    virtual void GetFileModifyTime();
+    virtual void OpenFileEx(void*, int, int, int);
 };
 
 extern __declspec(thread) int etMemContextS;
@@ -78,7 +78,7 @@ void BSScaleformFileOpener_OpenFile(BSScaleformFileOpener* apArg1, void* apArg2,
 {
     int value = etMemContextS;
     etMemContextS = 0x43;
-    apArg1->vf3(apArg2, 0, apArg3, apArg4);
+    apArg1->OpenFileEx(apArg2, 0, apArg3, apArg4);
     etMemContextS = value;
 }
 }   // namespace ns_BSScaleformFileOpener_OpenFile

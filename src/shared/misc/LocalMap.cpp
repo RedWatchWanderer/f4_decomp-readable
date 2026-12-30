@@ -138,7 +138,7 @@ namespace ns_LocalMapCamera_Reset {
 class TESCameraState {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void ShouldHandleEvent();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
@@ -146,7 +146,7 @@ public:
     virtual void Unk06();
     virtual void Unk07();
     virtual void Unk08();
-    virtual void Unk09();  // 48
+    virtual void Begin();  // 48
 };
 
 struct LocalMapCamera {
@@ -162,7 +162,7 @@ struct LocalMapCamera {
 
 void LocalMapCamera::LocalMapCamera_Reset()
 {
-    inner->Unk09();
+    inner->Begin();
 }
 }   // namespace ns_LocalMapCamera_Reset
 
@@ -2036,7 +2036,7 @@ struct LocalMapCamera
 struct NiCamera
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -2064,7 +2064,7 @@ void* LocalMapCamera_scalar_deleting_dtor(LocalMapCamera* apArg1, int apArg2)
         long count0 = _InterlockedDecrement((long*)&apArg1->spCamera->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     if (apArg1->spDefaultState != 0)

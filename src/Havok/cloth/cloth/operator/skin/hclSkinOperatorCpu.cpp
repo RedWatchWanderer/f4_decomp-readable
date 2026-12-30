@@ -1552,17 +1552,17 @@ struct Object2;
 struct hclBuffer
 {
     uint8_t pad0[0x10];
-    void* m10; // +0x10
+    void* m_positions_m_bufferStart; // +0x10
     uint8_t pad18[0x4];
-    unsigned char m1c; // +0x1c
+    unsigned char m_positions_m_stride; // +0x1c
     uint8_t pad1d[0x1b];
-    void* m38; // +0x38
+    void* m_normals_m_bufferStart; // +0x38
     uint8_t pad40[0x4];
-    unsigned char m44; // +0x44
+    unsigned char m_normals_m_stride; // +0x44
     uint8_t pad45[0xb];
-    void* m50; // +0x50
+    void* m_tangents_m_bufferStart; // +0x50
     uint8_t pad58[0x4];
-    unsigned char m5c; // +0x5c
+    unsigned char m_tangents_m_stride; // +0x5c
     uint8_t pad5d[0xb];
     void* m_biTangents_m_bufferStart; // +0x68
     uint8_t pad70[0x4];
@@ -1590,9 +1590,9 @@ void hclBuffer_operator_assign(void*, void*, int, void*);
 void hclBufferUtils_clampBuffer(hclBuffer* apArg1, int apArg2, int apArg3, Object2* apArg4)
 {
     hclBuffer_operator_assign(apArg4, apArg1, apArg3, apArg4);
-    apArg4->m10 = ((uint8_t*)apArg1->m10 + ((unsigned __int64)(unsigned int)(apArg1->m1c * apArg2)));
-    apArg4->m38 = ((uint8_t*)apArg1->m38 + ((unsigned __int64)(unsigned int)(apArg1->m44 * apArg2)));
-    apArg4->m50 = ((uint8_t*)apArg1->m50 + ((unsigned __int64)(unsigned int)(apArg1->m5c * apArg2)));
+    apArg4->m10 = ((uint8_t*)apArg1->m_positions_m_bufferStart + ((unsigned __int64)(unsigned int)(apArg1->m_positions_m_stride * apArg2)));
+    apArg4->m38 = ((uint8_t*)apArg1->m_normals_m_bufferStart + ((unsigned __int64)(unsigned int)(apArg1->m_normals_m_stride * apArg2)));
+    apArg4->m50 = ((uint8_t*)apArg1->m_tangents_m_bufferStart + ((unsigned __int64)(unsigned int)(apArg1->m_tangents_m_stride * apArg2)));
     void* value3 = (uint8_t*)apArg1->m_biTangents_m_bufferStart + ((unsigned __int64)(unsigned int)(apArg1->m_biTangents_m_stride * apArg2));
     apArg4->m18 = apArg3;
     apArg4->m40 = apArg3;

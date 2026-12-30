@@ -5746,7 +5746,7 @@ void BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableHeapAllocator
 namespace ns_BSLightingShaderProperty_SetDiffuseTexture {
 struct NiTexture {
     virtual void unk00();
-    virtual void unk08() = 0;
+    virtual void DeleteThis() = 0;
 
     uint64_t field08;
     long refCount;
@@ -5775,7 +5775,7 @@ void BSLightingShaderProperty::SetDiffuseTexture(NiTexture* object)
         slot->current = object;
 
         if (previous != 0 && _InterlockedDecrement((long*)&previous->field08) == 0)
-            previous->unk08();
+            previous->DeleteThis();
     }
 }
 }   // namespace ns_BSLightingShaderProperty_SetDiffuseTexture

@@ -813,10 +813,10 @@ int BSStorage_PrepareStreamBuffer(BSStorage* stream, size_t size);
 // A save-game output stream: writes go straight into the buffer when it is attached, else through Write.
 struct BSStorage {
     virtual ~BSStorage();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int Write(size_t size, const void* data);
 
     void* unk08;            // 08
@@ -914,9 +914,9 @@ public:
 class BSStorage {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual int32_t Read(uint32_t size, void* out);
 
     template <class T>
@@ -1025,11 +1025,11 @@ struct StreamBuffer
 struct BSStorage
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual int unk28(int size, void* value);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
+    virtual int Write(int size, void* value);
     uint64_t field08;
     StreamBuffer* upStreamBuffer;
     uint8_t UseStreamBuffer;
@@ -1058,7 +1058,7 @@ bool GameScript_RemoveComponentFunctor_SaveImpl(RemoveComponentFunctor* source, 
         }
         else
         {
-            if (stream->unk28(4, &value.intValue) != 0)
+            if (stream->Write(4, &value.intValue) != 0)
                 return false;
         }
 
@@ -1075,7 +1075,7 @@ bool GameScript_RemoveComponentFunctor_SaveImpl(RemoveComponentFunctor* source, 
         }
         else
         {
-            if (stream->unk28(1, &value.boolValue) != 0)
+            if (stream->Write(1, &value.boolValue) != 0)
                 return false;
         }
         return true;
@@ -1098,10 +1098,10 @@ struct Object
 struct BSStorage
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual uint32_t unk20(uint32_t selector, void* out);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual uint32_t Read(uint32_t selector, void* out);
 };
 
 struct RemoveComponentFunctor
@@ -1156,7 +1156,7 @@ bool RemoveComponentFunctor::LoadImpl(BSStorage* source, void* unused, void* fou
         if (GameScript_ReadFormIDFromSave((Reader*)source, (void*)&ComponentFormID))
         {
             uint32_t value;
-            if (source->unk20(4, &value) == 0)
+            if (source->Read(4, &value) == 0)
             {
                 Count = value;
                 success = true;
@@ -1175,7 +1175,7 @@ bool RemoveComponentFunctor::LoadImpl(BSStorage* source, void* unused, void* fou
     if (success)
     {
         uint8_t local;
-        if (source->unk20(1, &local) == 0)
+        if (source->Read(1, &local) == 0)
         {
             byteValue = local;
             flag = true;
@@ -1667,10 +1667,10 @@ struct Global {
 
 struct BSStorage {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual int unk20(uint32_t type, uint16_t* out);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual int Read(uint32_t type, uint16_t* out);
 };
 
 struct MoveToBaseFunctor {
@@ -1691,7 +1691,7 @@ bool GameScript_MoveToBaseFunctor_LoadBaseData(MoveToBaseFunctor* target, BSStor
     bool result;
     if (GameScript_ReadFormIDFromSave(reader, &target->RefOrContainer)) {
         uint16_t value;
-        if (reader->unk20(2, &value) == 0) {
+        if (reader->Read(2, &value) == 0) {
             target->UniqueID = value;
             result = true;
         } else {
@@ -2368,7 +2368,7 @@ struct Holder { char pad[0xb0]; RefObj* current; };
 extern Holder* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern void* appTimer_uiLastTime;
 struct BSStorage {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void GetSize(); virtual void GetPosition(); virtual void Seek();
     virtual int GetResult(int index, bool* out);
     bool GameScript_LoadObjectReferenceHandle(void* stack, void* arg);
 };
@@ -2498,9 +2498,9 @@ public:
 class BSStorage {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual int32_t ReadByte(uint32_t count, uint8_t* value);
 };
 
@@ -2865,10 +2865,10 @@ struct IVirtualMachine
 struct BSStorage
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual int vf4(int, void*);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual int Read(int, void*);
 };
 
 extern "C" Object2* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -2912,15 +2912,15 @@ bool SetPositionFunctor::LoadImpl(BSStorage* apArg2, int apArg3)
     }
     if (value9 != 0)
     {
-        int result5 = apArg2->vf4(4, &tmp2[0]);
+        int result5 = apArg2->Read(4, &tmp2[0]);
         if (result5 == 0)
         {
             NewPosition_x = tmp2[0];
-            int result6 = apArg2->vf4(4, &tmp2[2]);
+            int result6 = apArg2->Read(4, &tmp2[2]);
             if (result6 == 0)
             {
                 NewPosition_y = tmp2[2];
-                int result7 = apArg2->vf4(4, &tmp2[4]);
+                int result7 = apArg2->Read(4, &tmp2[4]);
                 if (result7 == 0)
                 {
                     NewPosition_z = tmp2[4];
@@ -3109,10 +3109,10 @@ struct Object4
 struct BSStorage
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual int vf4(int, void*);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual int Read(int, void*);
 };
 
 extern "C" Object2* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -3156,15 +3156,15 @@ bool SetAngleFunctor::LoadImpl(BSStorage* apArg2, int apArg3)
     }
     if (value9 != 0)
     {
-        int result5 = apArg2->vf4(4, &tmp2[0]);
+        int result5 = apArg2->Read(4, &tmp2[0]);
         if (result5 == 0)
         {
             NewAngle_x = tmp2[0];
-            int result6 = apArg2->vf4(4, &tmp2[2]);
+            int result6 = apArg2->Read(4, &tmp2[2]);
             if (result6 == 0)
             {
                 NewAngle_y = tmp2[2];
-                int result7 = apArg2->vf4(4, &tmp2[4]);
+                int result7 = apArg2->Read(4, &tmp2[4]);
                 if (result7 == 0)
                 {
                     NewAngle_z = tmp2[4];
@@ -3183,10 +3183,10 @@ namespace ns_GameScript_DropObjectFunctor_SaveImpl {
 class BSStorage {
 public:
     virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int Write(uint64_t size, const void* data);
 
     uint64_t unk08;
@@ -3250,9 +3250,9 @@ class BSStorage
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual int Read(uint32_t size, void* out);     // slot 4 (+0x20)
 };
 
@@ -3635,9 +3635,9 @@ class BSStorage
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
+	virtual void GetSize();
+	virtual void GetPosition();
+	virtual void Seek();
 	virtual int32_t Read(uint32_t a_size, void* a_out);  // 20
 
 	bool GameScript_LoadObjectReferenceHandle(void* a_base, void* a_arg);
@@ -4190,7 +4190,7 @@ struct Ptr {
 struct Holder { char pad[0xb0]; RefObj* current; };
 extern Holder* BSTSingletonSDMBase_pinstanceS_GameVM;
 struct BSStorage {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v0(); virtual void GetSize(); virtual void GetPosition(); virtual void Seek();
     virtual int GetResult(int index, bool* out);
     bool GameScript_LoadObjectReferenceHandle(void* stack, void* arg);
 };
@@ -9111,47 +9111,47 @@ namespace ns_GameScript_mem_ObjectReference_Lock {
 struct TESObjectREFR
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148(bool flag);
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered(bool flag);
 };
 
 bool TESObjectREFR_GetAction(TESObjectREFR* object, int mode);
@@ -9189,7 +9189,7 @@ void GameScript_mem_ObjectReference_Lock(TESObjectREFR* object, int unused, TESO
             DoorTeleportData_SetConnectedCellsPublic(extra, other, !flag);
     }
 
-    other->unk148(true);
+    other->SetAltered(true);
 }
 }   // namespace ns_GameScript_mem_ObjectReference_Lock
 
@@ -11340,10 +11340,10 @@ struct SetScaleFunctor
 struct BSStorage
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual int vf4(int, void*);
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual int Read(int, void*);
 };
 
 struct Object3
@@ -11383,7 +11383,7 @@ unsigned char SetScaleFunctor::LoadImpl(BSStorage* apArg2, void* apArg3, void* a
     unsigned char value5;
     if (result != 0)
     {
-        result2 = apArg2->vf4(4, &tmp);
+        result2 = apArg2->Read(4, &tmp);
         if (result2 != 0)
         {
             value3 = result2;
@@ -11508,10 +11508,10 @@ namespace ns_GameScript_SetMotionTypeFunctor_SaveImpl {
 class BSStorage {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
+    virtual void Read();
     virtual int32_t Write(uint32_t size, const void* data);
 
     uint64_t unk08;
@@ -12246,144 +12246,144 @@ struct FormHandle
 struct TESObjectREFR
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
+    virtual void GetFormComponentType();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent();
     virtual void unk28();
     virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
+    virtual void InitializeData();
+    virtual void ClearData();
+    virtual void Load();
+    virtual void LoadPartial();
+    virtual void LoadEdit();
+    virtual void CreateDuplicateForm();
+    virtual void AddChange();
+    virtual void RemoveChange();
+    virtual void FindInFileFast();
+    virtual void CheckSaveGame();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void InitLoadGame();
+    virtual void FinishLoadGame();
+    virtual void Revert();
+    virtual void InitItemImpl();
+    virtual void GetRevertFile();
+    virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType();
+    virtual void GetFormDetailedString();
+    virtual void GetKnown();
+    virtual void GetRandomAnim();
+    virtual void GetPlayable();
+    virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker();
+    virtual void GetDangerous();
+    virtual void QHasCurrents();
+    virtual void GetObstacle();
+    virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap();
+    virtual void GetMustUpdate();
+    virtual void SetOnLocalMap();
+    virtual void GetIgnoredBySandbox();
+    virtual void SetDelete();
+    virtual void SetAltered();
+    virtual void SaveObjectBound();
+    virtual void LoadObjectBound();
+    virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform();
+    virtual void IsBoundObject();
+    virtual void IsObject();
+    virtual void IsMagicItem();
+    virtual void IsWater();
     virtual void unk190();
     virtual void unk198();
-    virtual void unk1a0();
-    virtual void unk1a8();
-    virtual void unk1b0();
-    virtual void unk1b8();
-    virtual void unk1c0();
-    virtual void unk1c8();
-    virtual void unk1d0();
-    virtual void unk1d8();
-    virtual void unk1e0();
-    virtual void unk1e8();
-    virtual void unk1f0();
-    virtual void unk1f8();
-    virtual void unk200();
-    virtual void unk208();
-    virtual void unk210();
-    virtual void unk218();
-    virtual void unk220();
-    virtual void unk228();
-    virtual void unk230();
-    virtual void unk238();
-    virtual void unk240();
-    virtual void unk248();
-    virtual void unk250();
-    virtual void unk258();
+    virtual void GetRefCount();
+    virtual void GetTextForParsedSubTag();
+    virtual void Copy();
+    virtual void BelongsInGroup();
+    virtual void CreateGroupData();
+    virtual void GetFormEditorIDLength();
+    virtual void GetFormEditorID();
+    virtual void SetFormEditorID();
+    virtual void IsParentForm();
+    virtual void IsParentFormTree();
+    virtual void IsFormTypeChild();
+    virtual void LoopingActivate();
+    virtual void Activate();
+    virtual void SetFormID();
+    virtual void GetObjectTypeName();
+    virtual void QAvailableInGame();
+    virtual void GetObjectTemplate();
+    virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent();
+    virtual void GetFilledSlots();
+    virtual void GetFilledSlotsImpl();
+    virtual void GetDesirability();
+    virtual void Predestroy();
+    virtual void PreModelLoaderQueueing();
     virtual void unk260();
     virtual void unk268();
-    virtual void unk270();
-    virtual void unk278();
-    virtual void unk280();
-    virtual void unk288();
-    virtual void unk290();
-    virtual void unk298();
-    virtual void unk2a0();
-    virtual void unk2a8();
-    virtual void unk2b0();
-    virtual void unk2b8();
-    virtual void unk2c0();
-    virtual void unk2c8();
-    virtual void unk2d0();
-    virtual void unk2d8();
-    virtual void unk2e0();
-    virtual void unk2e8();
-    virtual void unk2f0();
-    virtual void unk2f8();
-    virtual void unk300();
-    virtual void unk308();
-    virtual void unk310();
-    virtual void unk318();
-    virtual void unk320();
-    virtual void unk328();
-    virtual void unk330();
-    virtual void unk338();
-    virtual void unk340();
-    virtual void unk348();
-    virtual void unk350();
-    virtual void unk358();
-    virtual void unk360();
-    virtual void unk368();
-    virtual void unk370();
-    virtual void unk378();
+    virtual void IsTalking();
+    virtual void ForceEditorLocation();
+    virtual void Update3DPosition();
+    virtual void UpdateSoundCallBack();
+    virtual void SetDialoguewithPlayer();
+    virtual void AddDynamicIdleCRC();
+    virtual void GetPreviousDynamicIdleCRCS();
+    virtual void GetFullLODRef();
+    virtual void SetFullLODRef();
+    virtual void GetSequencer();
+    virtual void QCanUpdateSync();
+    virtual void GetAllowPromoteToPersistent();
+    virtual void DoesFloat();
+    virtual void CheckForCurrentAliasPackage();
+    virtual void GetCurrentScene();
+    virtual void SetCurrentScene();
+    virtual void UpdateInDialogue();
+    virtual void GetExclusiveBranch();
+    virtual void SetExclusiveBranch();
+    virtual void StopCurrentDialogue();
+    virtual void FadeCurrentDialogue();
+    virtual void PauseCurrentDialogue();
+    virtual void ResumeCurrentDialogue();
+    virtual void SetActorCause();
+    virtual void GetActorCause();
+    virtual void GetActorWidthOrRefDiameter();
+    virtual void GetActorHeightOrRefBound();
+    virtual void GetStartingAngle();
+    virtual void GetStartingLocation();
+    virtual void SetStartingPosition();
+    virtual void UpdateRefLight();
+    virtual void RemoveItem();
+    virtual void AddWornOutfitImpl();
+    virtual void AddWornItem();
     virtual void unk380();
     virtual void unk388();
-    virtual void unk390();
-    virtual void unk398();
-    virtual void unk3a0();
-    virtual void unk3a8();
-    virtual void unk3b0();
-    virtual void unk3b8();
-    virtual void unk3c0();
-    virtual void unk3c8();
-    virtual void unk3d0();
-    virtual void unk3d8();
-    virtual void unk3e0();
-    virtual void unk3e8();
-    virtual void unk3f0();
-    virtual void unk3f8();
-    virtual void unk400();
-    virtual void unk408();
-    virtual void unk410();
-    virtual void unk418();
-    virtual void unk420();
-    virtual void unk428();
-    virtual void unk430();
-    virtual void unk438();
-    virtual void unk440();
-    virtual void unk448();
-    virtual void unk450();
+    virtual void SetEquipStateLocked();
+    virtual void SendContainerChangedEvent();
+    virtual void UnequipArmorFromSlot();
+    virtual void RemoveAllObjectsWorn();
+    virtual void PostRemoveWornObject();
+    virtual void Set3DUpdateFlag();
+    virtual void ClearAll3DUpdateFlags();
+    virtual void AdjustItemWeight();
+    virtual void AddObjecttoContainer();
+    virtual void GetLookingAtLocation();
+    virtual void GetMagicCaster();
+    virtual void GetMagicTarget();
+    virtual void IsChild();
+    virtual void GetTemplateActorBase();
+    virtual void SetTemplateActorBase();
+    virtual void GetFaceNodeSkinned();
+    virtual void GetFaceNode();
+    virtual void ClampToGround();
+    virtual void DetachHavok();
+    virtual void InitHavok();
+    virtual void Load3D();
+    virtual void Release3DRelatedData();
+    virtual void Set3D();
+    virtual void ShouldBackgroundClone();
+    virtual void IsReadyForAttach();
     virtual void unk458();
     virtual void* unk460();
 

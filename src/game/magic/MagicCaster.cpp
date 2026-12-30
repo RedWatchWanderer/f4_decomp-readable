@@ -4236,12 +4236,12 @@ struct Arg;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Unknown02();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void Unknown05();
-    virtual void Unknown06();
+    virtual void AddTarget();
+    virtual void GetTargetStatsObject();
+    virtual void MagicTargetIsActor();
+    virtual void IsInvulnerable();
+    virtual void InvalidateCommandedActorEffect();
+    virtual void CanAddActiveEffect();
     virtual Node* Get() = 0;  // vtable +0x38
     void ForEachActiveEffect(Arg* arg);
 };

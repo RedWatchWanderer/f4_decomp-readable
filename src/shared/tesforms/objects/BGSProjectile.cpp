@@ -448,8 +448,8 @@ struct BGSProjectileData
 class TESModel
 {
 public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void SetModel(const char* path);
+    virtual void V00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
+    virtual void V05(); virtual void V06(); virtual void GetModel(); virtual void SetModel(const char* path);
 };
 
 class BGSProjectile
@@ -752,12 +752,12 @@ struct Object
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void* vf1(void*, Object*, unsigned char);
-    virtual void vf2();
+    virtual void* DeleteThis(void*, Object*, unsigned char);
+    virtual void GetRTTI();
     virtual void vf3();
     virtual void vf4();
-    virtual void vf5();
-    virtual Object6* vf6();
+    virtual void IsSwitchNode();
+    virtual Object6* IsFadeNode();
     int m_uiRefCount; // +0x8
     uint8_t padc[0xfc];
     int m108; // +0x108
@@ -1101,7 +1101,7 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ob
         long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
-            result = value->vf1(apRequester, arsp3d, aDeepCopy);
+            result = value->DeleteThis(apRequester, arsp3d, aDeepCopy);
         }
     }
     if (apRequester != 0)
@@ -1139,7 +1139,7 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ob
         L_e0: ;
         if ((((uint8_t)(((unsigned __int64)arsp3d->m0->m108) >> 14) & 1)) != 0)
         {
-            result7 = arsp3d->m0->vf6();
+            result7 = arsp3d->m0->IsFadeNode();
             if (result7 != 0)
             {
                 result7->m108 |= 0x8000;

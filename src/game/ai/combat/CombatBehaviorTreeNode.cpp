@@ -322,7 +322,7 @@ namespace ns_CombatBehaviorTreeWrapperNode_GetName {
 class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
-    virtual void Unk01();  // 08
+    virtual void GetName();  // 08
 };
 
 struct CombatBehaviorTreeWrapperNode {
@@ -338,7 +338,7 @@ struct CombatBehaviorTreeWrapperNode {
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_GetName()
 {
-    inner->Unk01();
+    inner->GetName();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_GetName
 
@@ -349,8 +349,8 @@ namespace ns_CombatBehaviorTreeWrapperNode_Enter {
 class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();  // 10
+    virtual void GetName();
+    virtual void Enter();  // 10
 };
 
 struct CombatBehaviorTreeWrapperNode {
@@ -366,7 +366,7 @@ struct CombatBehaviorTreeWrapperNode {
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Enter()
 {
-    inner->Unk02();
+    inner->Enter();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_Enter
 
@@ -377,9 +377,9 @@ namespace ns_CombatBehaviorTreeWrapperNode_Exit {
 class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();  // 18
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();  // 18
 };
 
 struct CombatBehaviorTreeWrapperNode {
@@ -395,7 +395,7 @@ struct CombatBehaviorTreeWrapperNode {
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Exit()
 {
-    inner->Unk03();
+    inner->Exit();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_Exit
 
@@ -406,10 +406,10 @@ namespace ns_CombatBehaviorTreeWrapperNode_Update {
 class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();  // 20
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();  // 20
 };
 
 struct CombatBehaviorTreeWrapperNode {
@@ -425,7 +425,7 @@ struct CombatBehaviorTreeWrapperNode {
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Update()
 {
-    inner->Unk04();
+    inner->Update();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_Update
 
@@ -436,11 +436,11 @@ namespace ns_CombatBehaviorTreeWrapperNode_Abort {
 class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();  // 28
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();  // 28
 };
 
 struct CombatBehaviorTreeWrapperNode {
@@ -456,7 +456,7 @@ struct CombatBehaviorTreeWrapperNode {
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Abort()
 {
-    inner->Unk05();
+    inner->Abort();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_Abort
 
@@ -467,12 +467,12 @@ namespace ns_CombatBehaviorTreeWrapperNode_SaveGame {
 class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();  // 30
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();  // 30
 };
 
 struct CombatBehaviorTreeWrapperNode {
@@ -488,7 +488,7 @@ struct CombatBehaviorTreeWrapperNode {
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_SaveGame()
 {
-    inner->Unk06();
+    inner->SaveGame();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_SaveGame
 
@@ -499,13 +499,13 @@ namespace ns_CombatBehaviorTreeWrapperNode_LoadGame {
 class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();  // 38
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
+    virtual void LoadGame();  // 38
 };
 
 struct CombatBehaviorTreeWrapperNode {
@@ -521,7 +521,7 @@ struct CombatBehaviorTreeWrapperNode {
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_LoadGame()
 {
-    inner->Unk07();
+    inner->LoadGame();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_LoadGame
 
@@ -532,14 +532,14 @@ namespace ns_CombatBehaviorTreeWrapperNode_Validate {
 class CombatBehaviorTreeNode {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();  // 40
+    virtual void GetName();
+    virtual void Enter();
+    virtual void Exit();
+    virtual void Update();
+    virtual void Abort();
+    virtual void SaveGame();
+    virtual void LoadGame();
+    virtual void Validate();  // 40
 };
 
 struct CombatBehaviorTreeWrapperNode {
@@ -555,7 +555,7 @@ struct CombatBehaviorTreeWrapperNode {
 
 void CombatBehaviorTreeWrapperNode::CombatBehaviorTreeWrapperNode_Validate()
 {
-    inner->Unk08();
+    inner->Validate();
 }
 }   // namespace ns_CombatBehaviorTreeWrapperNode_Validate
 

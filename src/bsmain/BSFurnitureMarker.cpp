@@ -148,10 +148,10 @@ struct Object_141cc6980 {
 struct NiBinaryStream {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18() = 0;
-    virtual void unk20() = 0;
-    virtual uint64_t unk28(void* buffer, uint32_t size) = 0;
+    virtual void Seek() = 0;
+    virtual void GetPosition() = 0;
+    virtual void GetBufferInfo() = 0;
+    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -181,7 +181,7 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream* str
 
     NiBinaryStream* reader = stream->m_pkIstr;
     uint32_t count;
-    reader->m_uiAbsoluteCurrentPos += reader->unk28(&count, 4);
+    reader->m_uiAbsoluteCurrentPos += reader->DoRead(&count, 4);
 
     if (count == 0)
         return;
@@ -201,11 +201,11 @@ void BSFurnitureMarkerNode_LoadBinary(BSFurnitureMarkerNode* self, NiStream* str
         NiPoint3_LoadBinary(&item, stream);
 
         reader = stream->m_pkIstr;
-        reader->m_uiAbsoluteCurrentPos += reader->unk28(&item.unk18, 4);
+        reader->m_uiAbsoluteCurrentPos += reader->DoRead(&item.unk18, 4);
 
         uint32_t skipped = 0;
         reader = stream->m_pkIstr;
-        reader->m_uiAbsoluteCurrentPos += reader->unk28(&skipped, 4);
+        reader->m_uiAbsoluteCurrentPos += reader->DoRead(&skipped, 4);
 
         Object_141cc6980* dest = &self->MarkersA_pBuffer[index];
         dest->unk00 = item.unk00;
@@ -244,10 +244,10 @@ class NiBinaryStream {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Write(const void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
@@ -366,7 +366,7 @@ extern NiFixedName BSFurnitureMarkerNode_TagS;
 struct BSFurnitureMarkerNode
 {
     virtual void*      Unknown0();
-    virtual void*      Unknown1() throw();
+    virtual void*      DeleteThis() throw();
     virtual RTTIEntry* GetList();
 };
 

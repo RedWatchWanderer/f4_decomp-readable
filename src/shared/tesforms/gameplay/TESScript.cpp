@@ -1258,18 +1258,18 @@ class Script
 public:
     virtual void Slot00();
     // slots 0x1c8 and 0x1d0
-    virtual void Slot08(); virtual void Slot10(); virtual void Slot18(); virtual void Slot20(); virtual void Slot28();
-    virtual void Slot30(); virtual void Slot38(); virtual void Slot40(); virtual void Slot48(); virtual void Slot50();
-    virtual void Slot58(); virtual void Slot60(); virtual void Slot68(); virtual void Slot70(); virtual void Slot78();
-    virtual void Slot80(); virtual void Slot88(); virtual void Slot90(); virtual void Slot98(); virtual void SlotA0();
-    virtual void SlotA8(); virtual void SlotB0(); virtual void SlotB8(); virtual void SlotC0(); virtual void SlotC8();
-    virtual void SlotD0(); virtual void SlotD8(); virtual void SlotE0(); virtual void SlotE8(); virtual void SlotF0();
-    virtual void SlotF8(); virtual void Slot100(); virtual void Slot108(); virtual void Slot110(); virtual void Slot118();
-    virtual void Slot120(); virtual void Slot128(); virtual void Slot130(); virtual void Slot138(); virtual void Slot140();
-    virtual void Slot148(); virtual void Slot150(); virtual void Slot158(); virtual void Slot160(); virtual void Slot168();
-    virtual void Slot170(); virtual void Slot178(); virtual void Slot180(); virtual void Slot188(); virtual void Slot190();
-    virtual void Slot198(); virtual void Slot1A0(); virtual void Slot1A8(); virtual void Slot1B0(); virtual void Slot1B8();
-    virtual void Slot1C0();
+    virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent(); virtual void Slot28();
+    virtual void Slot30(); virtual void InitializeData(); virtual void ClearData(); virtual void Load(); virtual void LoadPartial();
+    virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange(); virtual void FindInFileFast();
+    virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame(); virtual void FinishLoadGame();
+    virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile(); virtual void GetSavedFormType();
+    virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable(); virtual void IsHeadingMarker();
+    virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle(); virtual void QIsLODLandObject();
+    virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox(); virtual void SetDelete();
+    virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform(); virtual void LoadPreviewTransform();
+    virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater(); virtual void Slot190();
+    virtual void Slot198(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy(); virtual void BelongsInGroup();
+    virtual void CreateGroupData();
     virtual int HasName();             // 0x1c8
     virtual const char* GetName();     // 0x1d0
 

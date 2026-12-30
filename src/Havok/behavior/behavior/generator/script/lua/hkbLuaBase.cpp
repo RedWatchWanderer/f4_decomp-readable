@@ -258,7 +258,7 @@ struct LuaOptions
 struct hkbCharacter
 {
     uint8_t pad0[0x88];
-    hkbProjectData* m88; // +0x88
+    hkbProjectData* m_projectData_m_pntr; // +0x88
 };
 
 struct hkbProjectData
@@ -270,7 +270,7 @@ struct hkbProjectData
 struct hkbProjectStringData
 {
     uint8_t pad0[0x68];
-    void* m68; // +0x68
+    void* m_scriptsPath_m_stringAndFlag; // +0x68
 };
 
 void* hkbCharacter_getSpatialQueryInterface(hkbCharacter*, hkbCharacter*, void*, void*);
@@ -281,8 +281,8 @@ LuaOptions* hkbLuaBase_LuaOptions_ctor_hkbCharacter(LuaOptions* apArg1, hkbChara
     apArg1->m18 = 0;
     apArg1->m20 = 0;
     apArg1->m38 = 0;
-    void* value = apArg2->m88->m_stringData;
-    apArg1->m8 = ((unsigned __int64)apArg2->m88->m_stringData->m68) & 0xfffffffffffffffe;
+    void* value = apArg2->m_projectData_m_pntr->m_stringData;
+    apArg1->m8 = ((unsigned __int64)apArg2->m_projectData_m_pntr->m_stringData->m_scriptsPath_m_stringAndFlag) & 0xfffffffffffffffe;
     void* result = hkbCharacter_getSpatialQueryInterface(apArg2, apArg2, apArg3, value);
     apArg1->m28 = result;
     apArg1->m10 = apArg3;
@@ -7971,9 +7971,9 @@ class hkbSymbolIdMap
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getExternal();
     virtual int internalIdFromExternalId(int externalId) const;   // 0x28
 };
 

@@ -275,7 +275,7 @@ struct EffectSetting
     uint64_t unk0B8; // 0B8
     uint64_t unk0C0; // 0C0
     uint64_t unk0C8; // 0C8
-    uint32_t unk0D0; // 0D0
+    uint32_t data_eArchetype; // 0D0
 };
 
 // The other object: only its dword at 0xA8 matters here.
@@ -313,7 +313,7 @@ bool MagicItem_HasEffect_EffectFlag(UnkFlagQuery* target, uint32_t flags);
 bool EnchantmentItem_EnchantmentItemFilterValidationFunction(EffectSetting* owner, UnkFlagQuery* target)
 {
     bool result = true;
-    if (target->unk0A8 != 0 && EffectArchetypes_GetAssociatedFormType(owner->unk0D0) && static_cast<bool>(owner->data.flag40000))
+    if (target->unk0A8 != 0 && EffectArchetypes_GetAssociatedFormType(owner->data_eArchetype) && static_cast<bool>(owner->data.flag40000))
         result = !MagicItem_HasEffect_EffectFlag(target, 0x40000);
     return result;
 }

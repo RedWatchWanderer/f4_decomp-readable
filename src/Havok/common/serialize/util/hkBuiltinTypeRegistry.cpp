@@ -1473,24 +1473,24 @@ class hkClassNameRegistry {
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30(void* out);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getName();
+    virtual void getClassByName();
+    virtual void getClasses(void* out);
 };
 
 class hkDynamicClassNameRegistry {
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40(void* item, void* unused);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getName();
+    virtual void getClassByName();
+    virtual void getClasses();
+    virtual void setName();
+    virtual void registerClass(void* item, void* unused);
 };
 
 class LocalAllocator {
@@ -1517,11 +1517,11 @@ void hkDynamicClassNameRegistry_merge(hkDynamicClassNameRegistry* target, hkClas
     collected.size = 0;
     collected.capacity = 0x80000000;
 
-    source->unk30(&collected);
+    source->getClasses(&collected);
 
     for (int index = 0; index < (int)collected.size; ++index) {
         void* item = collected.data[index];
-        target->unk40(item, 0);
+        target->registerClass(item, 0);
     }
 
     uint32_t capacity = collected.capacity;
@@ -1626,13 +1626,13 @@ struct hkDynamicClassNameRegistry
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40(Object* entry, int flags);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void getName();
+    virtual void getClassByName();
+    virtual void getClasses();
+    virtual void setName();
+    virtual void registerClass(Object* entry, int flags);
 };
 
 void hkDynamicClassNameRegistry_registerList(hkDynamicClassNameRegistry* processor, Object** entries)
@@ -1640,7 +1640,7 @@ void hkDynamicClassNameRegistry_registerList(hkDynamicClassNameRegistry* process
     Object** current = entries;
     Object* entry = *current;
     while (entry != 0) {
-        processor->unk40(entry, 0);
+        processor->registerClass(entry, 0);
         entry = *(++current);
     }
 }

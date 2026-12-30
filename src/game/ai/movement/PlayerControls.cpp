@@ -305,7 +305,7 @@ struct ButtonEvent
 struct ActivateHandler
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void ShouldHandleEvent();
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
@@ -1203,7 +1203,7 @@ class SprintHandler
 
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void ShouldHandleEvent();
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
@@ -1211,9 +1211,9 @@ public:
 	virtual void V6();
 	virtual void V7();
 	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11(unsigned int);
+	virtual void PerFrameUpdate();
+	virtual void UpdateHeldStateActive();
+	virtual void SetHeldStateActive(unsigned int);
 };
 
 class AttackBlockHandler
@@ -1221,7 +1221,7 @@ class AttackBlockHandler
 
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void ShouldHandleEvent();
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
@@ -1229,9 +1229,9 @@ public:
 	virtual void V6();
 	virtual void V7();
 	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11(unsigned int);
+	virtual void PerFrameUpdate();
+	virtual void UpdateHeldStateActive();
+	virtual void SetHeldStateActive(unsigned int);
 };
 
 class RunHandler
@@ -1239,7 +1239,7 @@ class RunHandler
 
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void ShouldHandleEvent();
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
@@ -1247,16 +1247,16 @@ public:
 	virtual void V6();
 	virtual void V7();
 	virtual void V8();
-	virtual void V9();
-	virtual void V10();
-	virtual void V11(unsigned int);
+	virtual void PerFrameUpdate();
+	virtual void UpdateHeldStateActive();
+	virtual void SetHeldStateActive(unsigned int);
 };
 
 void PlayerControls::Revert()
 {
-	pSprintHandler->V11(0);
-	pAttackHandler->V11(0);
-	pRunHandler->V11(0);
+	pSprintHandler->SetHeldStateActive(0);
+	pAttackHandler->SetHeldStateActive(0);
+	pRunHandler->SetHeldStateActive(0);
 }
 }   // namespace ns_PlayerControls_Revert
 
@@ -5857,8 +5857,8 @@ extern "C" const char str_AutoMove[];
 
 struct InputEvent {
     virtual void unk00();
-    virtual void unk08();
-    virtual uint64_t* unk10();
+    virtual void HasIDCode();
+    virtual uint64_t* QUserEvent();
 };
 
 extern "C" bool AutoMoveHandler_ShouldHandleEvent(void* param_rcx, InputEvent* self)
@@ -5868,7 +5868,7 @@ extern "C" bool AutoMoveHandler_ShouldHandleEvent(void* param_rcx, InputEvent* s
         BSFixedString_ctor_char(&UserEvents_QAutoMove_AutoMoveStr, str_AutoMove);
         atexit_atonexit(&atexit_UserEvents_QAutoMove_AutoMoveStr);
     }
-    uint64_t* result = self->unk10();
+    uint64_t* result = self->QUserEvent();
     return *result == UserEvents_QAutoMove_AutoMoveStr;
 }
 }   // namespace ns_AutoMoveHandler_ShouldHandleEvent
@@ -6514,8 +6514,8 @@ struct Object5;
 struct InputEvent
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual Object2* vf2();
+    virtual void HasIDCode();
+    virtual Object2* QUserEvent();
 };
 
 struct Object2
@@ -6558,7 +6558,7 @@ bool MovementHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
         BSFixedString_ctor_char(&UserEvents_QForward_ForwardStr, "Forward");
         atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
     }
-    Object2* result3 = apArg2->vf2();
+    Object2* result3 = apArg2->QUserEvent();
     if (result3->m0 != UserEvents_QForward_ForwardStr)
     {
         if ((UserEvents_QBack_local_static_guard & 1) == 0)
@@ -6567,21 +6567,21 @@ bool MovementHandler_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
             BSFixedString_ctor_char(&UserEvents_QBack_BackStr, "Back");
             atexit_atonexit(atexit_UserEvents_QBack_BackStr);
         }
-        Object2* result6 = apArg2->vf2();
+        Object2* result6 = apArg2->QUserEvent();
         if (result6->m0 != UserEvents_QBack_BackStr)
         {
             Object3* result7 = UserEvents_QStrafeLeft(UserEvents_QBack_BackStr);
-            Object2* result8 = apArg2->vf2();
+            Object2* result8 = apArg2->QUserEvent();
             Object5* value14 = (Object5*)result7;
             if (result8->m0 != result7->m0)
             {
                 Object4* result9 = UserEvents_QStrafeRight(result7->m0);
-                Object2* result10 = apArg2->vf2();
+                Object2* result10 = apArg2->QUserEvent();
                 Object5* value13 = (Object5*)result9;
                 if (result10->m0 != result9->m0)
                 {
                     Object5* result11 = UserEvents_QMove(result9->m0);
-                    Object2* result12 = apArg2->vf2();
+                    Object2* result12 = apArg2->QUserEvent();
                     if (result12->m0 != result11->m0)
                     {
                         return false;

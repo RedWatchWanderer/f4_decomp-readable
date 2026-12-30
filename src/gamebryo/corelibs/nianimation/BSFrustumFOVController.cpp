@@ -244,7 +244,7 @@ struct Rtti {
 
 struct NiObjectNET {
     virtual void vf0() = 0;
-    virtual void vf1() = 0;
+    virtual void DeleteThis() = 0;
     virtual Rtti* rtti() = 0;
 };
 

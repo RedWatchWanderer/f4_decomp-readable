@@ -154,10 +154,10 @@ public:
     // src: reasoned
     virtual void vf00();
     virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void allocateTemps();
+    virtual void solveJacobians();
     virtual void vf06();
     virtual void vf07();
     virtual void vf08();

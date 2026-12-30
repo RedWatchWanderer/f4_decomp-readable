@@ -1424,21 +1424,21 @@ struct hkDataObject
 struct hkDataObjectImpl
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9(void*);
+    virtual void getHandle();
+    virtual void getClass();
+    virtual void accessByName();
+    virtual void hasMember();
+    virtual void getMemberIterator();
+    virtual void isValid();
+    virtual void getNextMember();
+    virtual void getMemberName();
+    virtual void getMemberValue(void*);
 };
 
 
 void* hkDataObject::getMemberValue(void* apArg2)
 {
-    m_impl->vf9(apArg2);
+    m_impl->getMemberValue(apArg2);
     return apArg2;
 }
 }   // namespace ns_hkDataObject_getMemberValue

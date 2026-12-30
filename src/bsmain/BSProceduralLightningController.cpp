@@ -667,8 +667,8 @@ class NiObjectNET
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
+	virtual void DeleteThis();
+	virtual void GetRTTI();
 	virtual void V3();
 	virtual unsigned __int64 V4();
 };
@@ -728,58 +728,58 @@ unsigned short __fastcall fn_141cf5e30(void* a1, const char* name) {
 namespace ns_BSProceduralLightningController_GetInterpolatorIndexFx {
 struct BSProceduralLightningController {
     virtual void unk000();
-    virtual void unk008();
-    virtual void unk010();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk018();
     virtual void unk020();
-    virtual void unk028();
-    virtual void unk030();
-    virtual void unk038();
-    virtual void unk040();
-    virtual void unk048();
-    virtual void unk050();
-    virtual void unk058();
-    virtual void unk060();
-    virtual void unk068();
-    virtual void unk070();
-    virtual void unk078();
-    virtual void unk080();
-    virtual void unk088();
-    virtual void unk090();
-    virtual void unk098();
-    virtual void unk0a0();
-    virtual void unk0a8();
-    virtual void unk0b0();
-    virtual void unk0b8();
-    virtual void unk0c0();
-    virtual void unk0c8();
-    virtual void unk0d0();
-    virtual void unk0d8();
-    virtual void unk0e0();
-    virtual void unk0e8();
-    virtual void unk0f0();
-    virtual void unk0f8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual void unk170();
-    virtual void unk178();
-    virtual void unk180();
-    virtual void unk188();
-    virtual void unk190();
-    virtual void unk198();
-    virtual void unk1a0(void* value);
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
+    virtual void IsGeometry();
+    virtual void IsTriStrips();
+    virtual void IsTriShape();
+    virtual void IsDynamicTriShape();
+    virtual void IsSegmentedTriShape();
+    virtual void IsSubIndexTriShape();
+    virtual void IsNiGeometry();
+    virtual void IsNiTriBasedGeom();
+    virtual void IsNiTriShape();
+    virtual void IsParticlesGeom();
+    virtual void IsParticleSystem();
+    virtual void IsLinesGeom();
+    virtual void IsLight();
+    virtual void IsBhkNiCollisionObject();
+    virtual void IsBhkBlendCollisionObject();
+    virtual void IsBhkRigidBody();
+    virtual void IsBhkLimitedHingeConstraint();
+    virtual void IsbhkNPCollisionObject();
+    virtual void CreateClone();
+    virtual void LoadBinary();
+    virtual void LinkObject();
+    virtual void RegisterStreamables();
+    virtual void SaveBinary();
+    virtual void IsEqual();
+    virtual void ProcessClone();
+    virtual void PostLinkObject();
+    virtual void StreamCanSkip();
+    virtual void GetStreamableRTTI();
+    virtual void GetBlockAllocationSize();
+    virtual void GetGroup();
+    virtual void SetGroup();
+    virtual void IsNiControllerManager();
+    virtual void Start();
+    virtual void Stop();
+    virtual void Update();
+    virtual void SetTarget();
+    virtual void IsTransformController();
+    virtual void IsVertexController();
+    virtual void ComputeScaledTime();
+    virtual void OnPreDisplay();
+    virtual void IsStreamable();
+    virtual void TargetIsRequiredType();
+    virtual void GetInterpolatorCount();
+    virtual void GetInterpolatorID();
+    virtual void GetInterpolatorIndex(void* value);
 };
 
 void* BSFixedString_QString(void* key);
@@ -788,7 +788,7 @@ void* BSFixedString_QString(void* key);
 void BSProceduralLightningController_GetInterpolatorIndexFx(BSProceduralLightningController* self, void* key)
 {
     void* value = BSFixedString_QString(key);
-    self->unk1a0(value);
+    self->GetInterpolatorIndex(value);
 }
 }   // namespace ns_BSProceduralLightningController_GetInterpolatorIndexFx
 
@@ -825,7 +825,7 @@ extern "C" long _InterlockedDecrement(long* addend);
 struct NiInterpolator
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -847,7 +847,7 @@ void BSProceduralLightningController_SetInterpolator(BSProceduralLightningContro
         if (previous != NULL)
         {
             if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
-                previous->unknown008();
+                previous->DeleteThis();
         }
     }
 }
@@ -1440,8 +1440,8 @@ struct Group
 struct NiObjectNET
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void v3();
     virtual Group* GetGroup();
 };
@@ -2285,7 +2285,7 @@ extern LightningRTTI NiFloatInterpolator_ms_RTTI;  // NiFloatInterpolator::ms_RT
 class NiInterpolator {
 public:
     virtual void Slot00();
-    virtual void Slot01();
+    virtual void DeleteThis();
     virtual const LightningRTTI* GetRTTI();  // slot 2
 };
 

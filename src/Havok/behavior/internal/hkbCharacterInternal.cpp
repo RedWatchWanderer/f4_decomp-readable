@@ -50,15 +50,15 @@ struct hkbBehaviorGraph
 {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38(void* context);
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50(void* context);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void collectBindables();
+    virtual void copyVariablesToMembers();
+    virtual void copyVariableToEnable();
+    virtual void activate(void* context);
+    virtual void update();
+    virtual void handleEvent();
+    virtual void deactivate(void* context);
     uint8_t pad08[0x1a2];
     uint8_t m_isActive;
 };
@@ -103,7 +103,7 @@ void hkbCharacter::rebuildLuaScripts()
     hkbBehaviorGraph* listener = this->listener;
     if (listener != 0 && listener->m_isActive != 0) {
         flag = true;
-        listener->unk50(&context);
+        listener->deactivate(&context);
     } else {
         flag = false;
     }
@@ -118,7 +118,7 @@ void hkbCharacter::rebuildLuaScripts()
         hkbCharacter_connectLuaDebugger(reinterpret_cast<Outer*>(this));
 
     if (flag)
-        this->listener->unk38(&context);
+        this->listener->activate(&context);
 
     hkbContext_dtor(&context);
 }

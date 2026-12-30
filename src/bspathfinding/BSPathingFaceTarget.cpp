@@ -121,33 +121,33 @@ bool Object::BSPathingFaceTarget_HasFaceTarget() const
 // @f4 0x1425346d0
 struct IMovementState {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18(void* out) = 0;
-    virtual void unk20(void* out, void* tag) = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual void unk78() = 0;
-    virtual float unk80() = 0;
-    virtual void unk88() = 0;
-    virtual void unk90() = 0;
-    virtual void unk98() = 0;
-    virtual void unka0() = 0;
-    virtual void unka8() = 0;
-    virtual void unkb0() = 0;
-    virtual void unkb8() = 0;
-    virtual void unkc0() = 0;
-    virtual void unkc8() = 0;
-    virtual void unkd0(void* out1, void* out2) = 0;
-    virtual bool unkd8() = 0;
+    virtual void DoGetNumericID() = 0;
+    virtual void DoGetPathingLocation() = 0;
+    virtual void DoGetLocation(void* out) = 0;
+    virtual void DoGetEulerAngles(void* out, void* tag) = 0;
+    virtual void DoGetMovementSpeed() = 0;
+    virtual void DoGetAnimationSpeed() = 0;
+    virtual void DoGetCurrentSpeed() = 0;
+    virtual void DoGetRotationSpeed() = 0;
+    virtual void DoGetMovementRotation() = 0;
+    virtual void DoGetCurrentMaxSpeeds() = 0;
+    virtual void DoGetMovementRadius() = 0;
+    virtual void DoGetMovementWidth() = 0;
+    virtual void DoGetMovementLength() = 0;
+    virtual void DoGetMovementHeight() = 0;
+    virtual void DoGetMovementPitch() = 0;
+    virtual float DoGetLookingHeight() = 0;
+    virtual void DoGetPathingRadius() = 0;
+    virtual void DoMakeDefaultMovementParameters() = 0;
+    virtual void DoGetDefaultMovementParameters() = 0;
+    virtual void DoGetFlightAngleGain() = 0;
+    virtual void DoGetCharacterState() = 0;
+    virtual void DoGetUseVelocityObstacles() = 0;
+    virtual void DoGetCollisionFilter() = 0;
+    virtual void DoCanRotate() = 0;
+    virtual void DoUpdatePathingRequest() = 0;
+    virtual void DoGetFaceTargetSource(void* out1, void* out2) = 0;
+    virtual bool DoGetFaceTargetAllowRoll() = 0;
 };
 
 struct FloatData {
@@ -169,11 +169,11 @@ void BSPathingFaceTarget_ComputeTargetAngle_IMovementState(void* result, IMoveme
     OpaqueData third;
     OpaqueData fourth;
 
-    source->unk20(&second, tag);
-    source->unk18(&first);
-    first.value += source->unk80();
-    source->unkd0(&fourth, &third);
-    bool valid = source->unkd8();
+    source->DoGetEulerAngles(&second, tag);
+    source->DoGetLocation(&first);
+    first.value += source->DoGetLookingHeight();
+    source->DoGetFaceTargetSource(&fourth, &third);
+    bool valid = source->DoGetFaceTargetAllowRoll();
 
     BSPathingFaceTarget_ComputeTargetAngle_NiPoint3A(result, &fourth, &third, &first, &second, tag, valid);
 }

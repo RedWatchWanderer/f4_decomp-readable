@@ -133,7 +133,7 @@ struct Object2;
 struct hclCollidable
 {
     void* m0;
-    unsigned int m8;
+    unsigned int m_memSizeAndRefCount;
     uint8_t padc[0x4];
     unsigned char m10;
     uint8_t pad11[0xf];
@@ -189,7 +189,7 @@ static inline void HkAddReference(void* p)
 
 void* hclCollidable_ctor(hclCollidable* apArg1, Object2* apArg2)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hclCollidable_vftable;
     hkStringPtr_ctor(&apArg1->m10);
     void* handle = apArg2->m88;

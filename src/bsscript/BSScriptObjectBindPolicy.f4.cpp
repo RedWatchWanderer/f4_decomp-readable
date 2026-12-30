@@ -3056,9 +3056,9 @@ class BSStorage
 {
 public:
     virtual void v00();
-    virtual void v08();
-    virtual void v10();
-    virtual void v18();
+    virtual void GetSize();
+    virtual void GetPosition();
+    virtual void Seek();
     virtual int Query(uint32_t id, void** out);     // 0x20
 };
 

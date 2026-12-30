@@ -12,7 +12,7 @@
 
 // @f4 0x141f63330
 namespace ns_hkSkinnedRefMeshShape_ctor_short {
-struct hkSkinnedMeshShape { virtual void Delete(unsigned);virtual void slot1();virtual void slot2();virtual void Release();
+struct hkSkinnedMeshShape { virtual void Delete(unsigned);virtual void slot1();virtual void getClassType();virtual void Release();
  union {long refs;struct {unsigned short count,flags;};};unsigned unk0c;
  void Add(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old+1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);}}
  void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}

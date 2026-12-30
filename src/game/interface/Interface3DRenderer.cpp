@@ -1369,7 +1369,7 @@ struct ViewportDesc {
 class Movie {
 public:
     virtual void Unk00();
-    virtual void Unk01();
+    virtual void ProcessEvent();
     virtual void Unk02();
     virtual void Unk03();
     virtual void Unk04();
@@ -1932,7 +1932,7 @@ struct Renderer
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount;
 };
 
@@ -2037,7 +2037,7 @@ void Interface3D_Renderer_Reset(Renderer* apArg1)
         long count15 = _InterlockedDecrement((long*)&value15->m_uiRefCount);
         if (count15 == 0)
         {
-            value15->vf1();
+            value15->DeleteThis();
         }
     }
     if (thisPtr->m80 != 0)
@@ -3679,8 +3679,8 @@ public:
 class NiNode
 {
 public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5();
+    virtual void v0(); virtual void DeleteThis(); virtual void GetRTTI(); virtual void v3();
+    virtual void v4(); virtual void IsSwitchNode();
     virtual Target* GetTarget();      // 0x30
 
     int Interface3DRenderer_lambda_e1396b87_helper_func_cdecl();
@@ -4927,14 +4927,14 @@ struct LightParams
 struct NiLight
 {
     virtual void vf0();
-    virtual void vf1(int);
+    virtual void DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -4952,7 +4952,7 @@ void* Interface3D_Renderer_LightParams_scalar_deleting_dtor(LightParams* apArg1,
         long count0 = _InterlockedDecrement((long*)&apArg1->m20->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     if (apArg1->m18 != 0)
@@ -4960,7 +4960,7 @@ void* Interface3D_Renderer_LightParams_scalar_deleting_dtor(LightParams* apArg1,
         NiAVObject* value2 = apArg1->m18;
         if (_InterlockedDecrement((long*)&apArg1->m18->m_uiRefCount) == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -5587,7 +5587,7 @@ class Movie
 
 public:
 	virtual void V0();
-	virtual void V1();
+	virtual void ProcessEvent();
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();

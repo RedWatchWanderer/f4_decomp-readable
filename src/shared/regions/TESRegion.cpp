@@ -556,7 +556,7 @@ class TESRegionData
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
+	virtual void LoadRegionData();
 	virtual void OnFormInit(TESForm* a_form);  // 10
 };
 

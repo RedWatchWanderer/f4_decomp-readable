@@ -2392,7 +2392,7 @@ struct PerSegmentSharedData
 struct BSGeometrySegmentSharedData
 {
     uint8_t unknown000[0x18];
-    uint32_t* unknown018;
+    uint32_t* pSegmentStarts;
     PerSegmentSharedData* pPerSegmentSharedData;
 };
 
@@ -2400,7 +2400,7 @@ struct BSGeometrySegmentData
 {
     uint8_t unknown000[0x10];
     BSGeometrySegmentSharedData* spSharedData;
-    Segment* unknown018;
+    Segment* pSegments;
     uint8_t unknown020[0xc];
     uint32_t uiNumSegments;
     uint8_t unknown030[0x8];
@@ -2418,10 +2418,10 @@ void BSGeometrySegmentData::SetValidCutOffset(uint32_t index, uint32_t value, ui
         BSGeometrySegmentSharedData* dataPtr = spSharedData;
         if (dataPtr)
         {
-            uint32_t selected = dataPtr->unknown018[index];
+            uint32_t selected = dataPtr->pSegmentStarts[index];
             if (value == 0xff)
                 mapped = selected;
-            else if (unknown018[selected].unknown00c > value)
+            else if (pSegments[selected].unknown00c > value)
                 mapped = selected + value + 1;
         }
         else if (value == 0xff)
@@ -4220,16 +4220,16 @@ struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual uint64_t unknown028(uint64_t source, uint64_t count);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual uint64_t DoRead(uint64_t source, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
 void NiBinaryStreamLoad_unsigned_short(NiBinaryStream* object, uint64_t source, uint32_t count)
 {
-    object->m_uiAbsoluteCurrentPos += object->unknown028(source, (uint64_t)count * 2);
+    object->m_uiAbsoluteCurrentPos += object->DoRead(source, (uint64_t)count * 2);
 }
 }   // namespace ns_NiBinaryStreamLoad_unsigned_short
 
@@ -4314,10 +4314,10 @@ struct NiBinaryStream
 {
     virtual void unknown000();
     virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual uint64_t unknown028(uint64_t value, uint64_t count);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual uint64_t DoRead(uint64_t value, uint64_t count);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -4330,7 +4330,7 @@ struct NiStream
 void NiStreamLoadBinary_unsigned_short(NiStream* object, uint64_t value)
 {
     NiBinaryStream* subObject = object->m_pkIstr;
-    uint64_t result = subObject->unknown028(value, 2);
+    uint64_t result = subObject->DoRead(value, 2);
     subObject->m_uiAbsoluteCurrentPos += result;
 }
 }   // namespace ns_NiStreamLoadBinary_unsigned_short_BSGeometrySegmentData

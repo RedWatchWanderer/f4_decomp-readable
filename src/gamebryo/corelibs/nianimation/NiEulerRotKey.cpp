@@ -104,9 +104,9 @@ class NiBinaryStream {
 public:
     virtual void Unk_00();
     virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
@@ -222,10 +222,10 @@ namespace ns_NiEulerRotKey_SaveBinary {
 struct NiBinaryStream {
     virtual ~NiBinaryStream();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual size_t DoWrite(const void* data, size_t size) = 0;
     size_t m_uiAbsoluteCurrentPos;
 

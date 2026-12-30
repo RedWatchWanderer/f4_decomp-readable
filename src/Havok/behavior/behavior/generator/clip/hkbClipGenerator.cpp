@@ -2851,14 +2851,14 @@ struct Object2;
 
 struct hkbClipTrigger
 {
-    int m0; // +0x0
+    int m_localTime; // +0x0
     uint8_t pad4[0x4];
     int m_event_m_id; // +0x8
     uint8_t padc[0x4];
     void* m_event_m_payload; // +0x10
-    unsigned char m18; // +0x18
-    unsigned char m19; // +0x19
-    unsigned char m1a; // +0x1a
+    unsigned char m_relativeToEndOfClip_m_bool; // +0x18
+    unsigned char m_acyclic_m_bool; // +0x19
+    unsigned char m_isAnnotation_m_bool; // +0x1a
 };
 
 struct Object2
@@ -2909,7 +2909,7 @@ static inline void HkRemoveReference(void* p)
 
 void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, hkbClipTrigger* apArg2)
 {
-    apArg1->m0 = apArg2->m0;
+    apArg1->m0 = apArg2->m_localTime;
     int value = apArg2->m_event_m_id;
     apArg1->m10 = 0;
     apArg1->m8 = value;
@@ -2925,9 +2925,9 @@ void* hkbClipTrigger_ctor_hkbClipGenerator(Object2* apArg1, hkbClipTrigger* apAr
         HkRemoveReference(apArg1->m10);
     }
     apArg1->m10 = value3;
-    apArg1->m18 = apArg2->m18;
-    apArg1->m19 = apArg2->m19;
-    apArg1->m1a = apArg2->m1a;
+    apArg1->m18 = apArg2->m_relativeToEndOfClip_m_bool;
+    apArg1->m19 = apArg2->m_acyclic_m_bool;
+    apArg1->m1a = apArg2->m_isAnnotation_m_bool;
     return apArg1;
 }
 }   // namespace ns_hkbClipTrigger_ctor_hkbClipGenerator
@@ -4522,7 +4522,7 @@ class hkaAnimation
 public:
     virtual ~hkaAnimation();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -4564,7 +4564,7 @@ class hkaAnimationBinding
 public:
     virtual ~hkaAnimationBinding();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -4606,7 +4606,7 @@ class hkaDefaultAnimationControl
 public:
     virtual ~hkaDefaultAnimationControl();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union
@@ -4648,7 +4648,7 @@ class hkbClipTriggerArray
 public:
     virtual ~hkbClipTriggerArray();
     virtual void Unk_08();
-    virtual void Unk_10();
+    virtual void getClassType();
     virtual void DeleteThis();
 
     union

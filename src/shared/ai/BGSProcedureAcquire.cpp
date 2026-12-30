@@ -687,11 +687,11 @@ struct BGSProcedureAcquireExecState
 struct BGSProcedureActivateExecState
 {
     virtual void unk0();
-    virtual void unk8();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void* unk28();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void* QType();
 };
 
 struct Object3
@@ -710,7 +710,7 @@ void BGSProcedureAcquireExecState_RecycleChildren(BGSProcedureAcquireExecState* 
     apArg1->pAcquireObject = 0;
     if (value != 0)
     {
-        void* result = value->unk28();
+        void* result = value->QType();
         void* result2 = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
         Object3* result3 = (Object3*)(BSTFactoryManager_GetFactory_IProcedureTreeExecState(result2, result));
         if (result3 != 0)
@@ -915,12 +915,12 @@ class TESBoundObject : public TESForm {
 class BGSProcedureActivateExecState {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
+    virtual void SaveGame();
     virtual void Load(L2B90Loader* loader, void* unk);  // 7
 };
 

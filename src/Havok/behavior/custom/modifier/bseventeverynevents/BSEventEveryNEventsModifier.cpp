@@ -142,7 +142,7 @@ void BSEventEveryNEventsModifier_activate(BSEventEveryNEventsModifier* object)
 // @f4 0x141f66a50
 namespace ns_BSEventEveryNEventsModifier_handleEvent {
 struct hkbSymbolIdMap {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v00(); virtual void v01(); virtual void getClassType(); virtual void deleteThisReferencedObject();
     virtual int MapEventId(int id);     // 0x20
 };
 

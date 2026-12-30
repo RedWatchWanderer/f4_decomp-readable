@@ -214,7 +214,7 @@ struct hkbSceneCharacters
     void* m_characterInfos_m_data;
     int m_characterInfos_m_size;
     uint8_t pad1c[0x4];
-    unsigned char m20;
+    unsigned char m_isPhysicsUpdated;
 };
 
 struct Object5
@@ -234,15 +234,15 @@ struct hkbPhysicsInterface
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void* vf10(float);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void createRagdollInterface();
+    virtual void createCharacterController();
+    virtual void createRagdollController();
+    virtual void isRigidBodyInWorld();
+    virtual void isCollisionEnabled();
+    virtual void getGravity();
+    virtual void* step(float);
 };
 
 struct Object8
@@ -294,11 +294,11 @@ void hkbRagdollSceneModifier_modify(hkbRagdollSceneModifier* apArg1, hkbSceneCha
             } while (index < apArg2->m_characterInfos_m_size);
             value7 = index;
         }
-        if (apArg2->m20 == 0)
+        if (apArg2->m_isPhysicsUpdated == 0)
         {
             if (apArg3 > 0.0f)
             {
-                apArg1->m_physicsInterface->vf10(apArg3);
+                apArg1->m_physicsInterface->step(apArg3);
             }
         }
         int value13 = 0;
@@ -383,14 +383,14 @@ struct Object2
 struct hkbCharacterControllerSceneModifier
 {
     uint8_t pad0[0x10];
-    hkbPhysicsInterface* m10;
+    hkbPhysicsInterface* m_physicsInterface;
     unsigned char m_stepPhysicsOnlyIfNecessary;
 };
 
 struct hkbSceneCharacters
 {
     uint8_t pad0[0x10];
-    void* m10;
+    void* m_characterInfos_m_data;
     int m_characterInfos_m_size;
     uint8_t pad1c[0x4];
     unsigned char m_isPhysicsUpdated;
@@ -413,15 +413,15 @@ struct hkbPhysicsInterface
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void* vf10(float);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void createRagdollInterface();
+    virtual void createCharacterController();
+    virtual void createRagdollController();
+    virtual void isRigidBodyInWorld();
+    virtual void isCollisionEnabled();
+    virtual void getGravity();
+    virtual void* step(float);
 };
 
 struct Object8
@@ -465,7 +465,7 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
         tls->m8 = (Object2*)((uint8_t*)entry + 0x10);
     }
 
-    if (apArg1->m10 != 0 && apArg3 > 0.0f)
+    if (apArg1->m_physicsInterface != 0 && apArg3 > 0.0f)
     {
         count = apArg2->m_characterInfos_m_size;
         integrated = 0;
@@ -474,7 +474,7 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
         {
             do
             {
-                driverData = (Object5*)((void**)apArg2->m10)[i];
+                driverData = (Object5*)((void**)apArg2->m_characterInfos_m_data)[i];
                 void* hoist0 = driverData->m0->m50;
                 if (hoist0 != 0)
                 {
@@ -487,7 +487,7 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
 
         if (integrated != 0 || apArg1->m_stepPhysicsOnlyIfNecessary == 0)
         {
-            apArg1->m10->vf10(apArg3);
+            apArg1->m_physicsInterface->step(apArg3);
             apArg2->m_isPhysicsUpdated = 1;
         }
 
@@ -496,7 +496,7 @@ void hkbCharacterControllerSceneModifier_modify(hkbCharacterControllerSceneModif
         {
             do
             {
-                postData = (Object8*)((void**)apArg2->m10)[j];
+                postData = (Object8*)((void**)apArg2->m_characterInfos_m_data)[j];
                 if (postData->m0->m50 != 0)
                 {
                     hkbCharacterControllerDriver_postPhysics(postData->m0->m50, apArg3, postData->m10, postData->m8);

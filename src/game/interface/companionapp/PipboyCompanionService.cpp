@@ -135,7 +135,7 @@ struct Object2
 struct NiTexture
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount;
 };
 
@@ -189,7 +189,7 @@ PipboyCompanionService::PipboyCompanionService()
         {
             if (_InterlockedDecrement((long*)&oldTexture->m_uiRefCount) == 0)
             {
-                oldTexture->vf1();
+                oldTexture->DeleteThis();
             }
         }
     }
@@ -224,7 +224,7 @@ struct Object2
 struct NiTexture
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -254,7 +254,7 @@ void PipboyCompanionService_dtor(PipboyCompanionService* apArg1)
         long count0 = _InterlockedDecrement((long*)&apArg1->spLocalMapTexture->m_uiRefCount);
         if (count0 == 0)
         {
-            value5->vf1();
+            value5->DeleteThis();
         }
     }
     apArg1->m1a0 = BSTEventSink_LocalMapPostRendered_Event_vftable;
@@ -530,12 +530,12 @@ namespace ns_PipboyCompanionService_lambda_b27fc86c_helper_func_cdecl {
 class BGSBaseAlias {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Slot06();  // slot 6
+    virtual void Load();
+    virtual void InitItem();
+    virtual void QType();
+    virtual void QExternalQuest();
+    virtual void ClearExternalQuest();
+    virtual void UpdateFromExternalAlias();  // slot 6
 };
 
 // src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
@@ -543,7 +543,7 @@ public:
 uint32_t PipboyCompanionService_lambda_b27fc86c_helper_func_cdecl(BGSBaseAlias* object)
 {
     if (object) {
-        object->Slot06();
+        object->UpdateFromExternalAlias();
     }
     return 1;
 }

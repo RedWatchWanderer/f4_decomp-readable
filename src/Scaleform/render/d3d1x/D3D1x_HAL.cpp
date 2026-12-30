@@ -116,15 +116,15 @@ void* Scaleform_Render_Matrix4x4_float_ctor_D3D1x_HAL(void* apArg1)
 namespace ns_Scaleform_Ptr_ID3D11DepthStencilView_ctor {
 struct ID3D11DepthStencilView
 {
-    virtual void unknown000();
-    virtual void unknown008();
+    virtual void QueryInterface();
+    virtual void AddRef();
 };
 
 
 ObjectSlot* Scaleform_Ptr_ID3D11DepthStencilView_ctor(ObjectSlot* slot, ID3D11DepthStencilView* object)
 {
     if (object)
-        object->unknown008();
+        object->AddRef();
     slot->object = object;
     return slot;
 }
@@ -2218,16 +2218,16 @@ struct FenceWrapper
 
 struct ID3D11Query
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ID3D11DeviceContext
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 void Scaleform_RefCountImplCore_dtor(void*);
@@ -2236,11 +2236,11 @@ void Scaleform_Render_D3D1x_FenceWrapper_dtor(FenceWrapper* apArg1)
 {
     if (apArg1->m28 != 0)
     {
-        apArg1->m28->vf2();
+        apArg1->m28->Release();
     }
     if (apArg1->m20 != 0)
     {
-        apArg1->m20->vf2();
+        apArg1->m20->Release();
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -3926,16 +3926,16 @@ struct FenceWrapper
 
 struct ID3D11Query
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(int);
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release(int);
 };
 
 struct ID3D11DeviceContext
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct Object4
@@ -3962,11 +3962,11 @@ void* Scaleform_Render_D3D1x_FenceWrapper_scalar_deleting_dtor(FenceWrapper* apA
 {
     if (apArg1->m28 != 0)
     {
-        apArg1->m28->vf2(apArg2);
+        apArg1->m28->Release(apArg2);
     }
     if (apArg1->m20 != 0)
     {
-        apArg1->m20->vf2();
+        apArg1->m20->Release();
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -4028,16 +4028,16 @@ struct FenceWrapperList
 
 struct ID3D11DeviceContext
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(int);
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release(int);
 };
 
 struct ID3D11Device
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 extern unsigned char Scaleform_Render_FenceWrapperList_vftable[];
@@ -4047,11 +4047,11 @@ void* Scaleform_Render_D3D1x_FenceWrapperList_scalar_deleting_dtor(FenceWrapperL
 {
     if (apArg1->m28 != 0)
     {
-        apArg1->m28->vf2(apArg2);
+        apArg1->m28->Release(apArg2);
     }
     if (apArg1->m20 != 0)
     {
-        apArg1->m20->vf2();
+        apArg1->m20->Release();
     }
     apArg1->m0 = Scaleform_Render_FenceWrapperList_vftable;
     if ((apArg2 & 1) != 0)
@@ -4673,96 +4673,96 @@ struct HAL
 
 struct ID3D11DeviceContext
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24(int);
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-    virtual void vf28();
-    virtual void vf29();
-    virtual void vf30();
-    virtual void vf31();
-    virtual void vf32();
-    virtual void vf33();
-    virtual void vf34();
-    virtual void vf35();
-    virtual void vf36(void*, int);
-    virtual void vf37();
-    virtual void vf38();
-    virtual void vf39();
-    virtual void vf40();
-    virtual void vf41();
-    virtual void vf42();
-    virtual void vf43();
-    virtual void vf44();
-    virtual void vf45();
-    virtual void vf46();
-    virtual void vf47();
-    virtual void vf48();
-    virtual void vf49();
-    virtual void vf50();
-    virtual void vf51();
-    virtual void vf52();
-    virtual void vf53();
-    virtual void vf54();
-    virtual void vf55();
-    virtual void vf56();
-    virtual void vf57();
-    virtual void vf58();
-    virtual void vf59();
-    virtual void vf60();
-    virtual void vf61();
-    virtual void vf62();
-    virtual void vf63();
-    virtual void vf64();
-    virtual void vf65();
-    virtual void vf66();
-    virtual void vf67();
-    virtual void vf68();
-    virtual void vf69();
-    virtual void vf70();
-    virtual void vf71();
-    virtual void vf72();
-    virtual void vf73();
-    virtual void vf74();
-    virtual void vf75();
-    virtual void vf76();
-    virtual void vf77();
-    virtual void vf78();
-    virtual void vf79();
-    virtual void vf80();
-    virtual void vf81();
-    virtual void vf82();
-    virtual void vf83();
-    virtual void vf84();
-    virtual void vf85();
-    virtual void vf86();
-    virtual void vf87();
-    virtual void vf88();
-    virtual void vf89(int, void*, void*);
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetDevice();
+    virtual void GetPrivateData();
+    virtual void SetPrivateData();
+    virtual void SetPrivateDataInterface();
+    virtual void VSSetConstantBuffers();
+    virtual void PSSetShaderResources();
+    virtual void PSSetShader();
+    virtual void PSSetSamplers();
+    virtual void VSSetShader();
+    virtual void DrawIndexed();
+    virtual void Draw();
+    virtual void Map();
+    virtual void Unmap();
+    virtual void PSSetConstantBuffers();
+    virtual void IASetInputLayout();
+    virtual void IASetVertexBuffers();
+    virtual void IASetIndexBuffer();
+    virtual void DrawIndexedInstanced();
+    virtual void DrawInstanced();
+    virtual void GSSetConstantBuffers();
+    virtual void GSSetShader();
+    virtual void IASetPrimitiveTopology(int);
+    virtual void VSSetShaderResources();
+    virtual void VSSetSamplers();
+    virtual void Begin();
+    virtual void End();
+    virtual void GetData();
+    virtual void SetPredication();
+    virtual void GSSetShaderResources();
+    virtual void GSSetSamplers();
+    virtual void OMSetRenderTargets();
+    virtual void OMSetRenderTargetsAndUnorderedAccessViews();
+    virtual void OMSetBlendState();
+    virtual void OMSetDepthStencilState(void*, int);
+    virtual void SOSetTargets();
+    virtual void DrawAuto();
+    virtual void DrawIndexedInstancedIndirect();
+    virtual void DrawInstancedIndirect();
+    virtual void Dispatch();
+    virtual void DispatchIndirect();
+    virtual void RSSetState();
+    virtual void RSSetViewports();
+    virtual void RSSetScissorRects();
+    virtual void CopySubresourceRegion();
+    virtual void CopyResource();
+    virtual void UpdateSubresource();
+    virtual void CopyStructureCount();
+    virtual void ClearRenderTargetView();
+    virtual void ClearUnorderedAccessViewUint();
+    virtual void ClearUnorderedAccessViewFloat();
+    virtual void ClearDepthStencilView();
+    virtual void GenerateMips();
+    virtual void SetResourceMinLOD();
+    virtual void GetResourceMinLOD();
+    virtual void ResolveSubresource();
+    virtual void ExecuteCommandList();
+    virtual void HSSetShaderResources();
+    virtual void HSSetShader();
+    virtual void HSSetSamplers();
+    virtual void HSSetConstantBuffers();
+    virtual void DSSetShaderResources();
+    virtual void DSSetShader();
+    virtual void DSSetSamplers();
+    virtual void DSSetConstantBuffers();
+    virtual void CSSetShaderResources();
+    virtual void CSSetUnorderedAccessViews();
+    virtual void CSSetShader();
+    virtual void CSSetSamplers();
+    virtual void CSSetConstantBuffers();
+    virtual void VSGetConstantBuffers();
+    virtual void PSGetShaderResources();
+    virtual void PSGetShader();
+    virtual void PSGetSamplers();
+    virtual void VSGetShader();
+    virtual void PSGetConstantBuffers();
+    virtual void IAGetInputLayout();
+    virtual void IAGetVertexBuffers();
+    virtual void IAGetIndexBuffer();
+    virtual void GSGetConstantBuffers();
+    virtual void GSGetShader();
+    virtual void IAGetPrimitiveTopology();
+    virtual void VSGetShaderResources();
+    virtual void VSGetSamplers();
+    virtual void GetPredication();
+    virtual void GSGetShaderResources();
+    virtual void GSGetSamplers();
+    virtual void OMGetRenderTargets(int, void*, void*);
 };
 
 unsigned char Scaleform_Render_HAL_BeginScene(void*);
@@ -4775,9 +4775,9 @@ bool Scaleform_Render_D3D1x_HAL_BeginScene(HAL* apArg1)
     {
         Scaleform_Render_D3D1x_ShaderManager_BeginScene(&apArg1->m358);
         Scaleform_Render_D3D1x_ShaderInterface_BeginScene(&apArg1->m374c8);
-        apArg1->m38690->vf89(1, &apArg1->m38698, &apArg1->m386a0);
-        apArg1->m38690->vf24(4);
-        apArg1->m38690->vf36(apArg1->m38b18, 0);
+        apArg1->m38690->OMGetRenderTargets(1, &apArg1->m38698, &apArg1->m386a0);
+        apArg1->m38690->IASetPrimitiveTopology(4);
+        apArg1->m38690->OMSetDepthStencilState(apArg1->m38b18, 0);
         apArg1->m38ba8 = 0;
         return true;
     }
@@ -9990,30 +9990,30 @@ struct Holder
 
 struct ID3D11DeviceContext
 {
-    virtual void unk00() = 0; virtual void unk08() = 0; virtual void unk10() = 0; virtual void unk18() = 0;
-    virtual void unk20() = 0; virtual void unk28() = 0; virtual void unk30() = 0; virtual void unk38() = 0;
-    virtual void unk40() = 0; virtual void unk48() = 0; virtual void unk50() = 0; virtual void unk58() = 0;
-    virtual void unk60() = 0; virtual void unk68() = 0; virtual void unk70() = 0; virtual void unk78() = 0;
-    virtual void unk80() = 0; virtual void unk88() = 0; virtual void unk90() = 0; virtual void unk98() = 0;
-    virtual void unka0() = 0; virtual void unka8() = 0; virtual void unkb0() = 0; virtual void unkb8() = 0;
-    virtual void unkc0() = 0; virtual void unkc8() = 0; virtual void unkd0() = 0; virtual void unkd8() = 0;
-    virtual void unke0() = 0; virtual void unke8() = 0; virtual void unkf0() = 0; virtual void unkf8() = 0;
-    virtual void unk100() = 0; virtual void unk108() = 0; virtual void unk110() = 0; virtual void unk118() = 0;
-    virtual void unk120() = 0; virtual void unk128() = 0; virtual void unk130() = 0; virtual void unk138() = 0;
-    virtual void unk140() = 0; virtual void unk148() = 0; virtual void unk150() = 0; virtual void unk158() = 0;
-    virtual void unk160() = 0; virtual void unk168() = 0; virtual void unk170() = 0; virtual void unk178() = 0;
-    virtual void unk180() = 0; virtual void unk188() = 0; virtual void unk190() = 0; virtual void unk198() = 0;
-    virtual void unk1a0() = 0; virtual void unk1a8() = 0; virtual void unk1b0() = 0; virtual void unk1b8() = 0;
-    virtual void unk1c0() = 0; virtual void unk1c8() = 0; virtual void unk1d0() = 0; virtual void unk1d8() = 0;
-    virtual void unk1e0() = 0; virtual void unk1e8() = 0; virtual void unk1f0() = 0; virtual void unk1f8() = 0;
-    virtual void unk200() = 0; virtual void unk208() = 0; virtual void unk210() = 0; virtual void unk218() = 0;
-    virtual void unk220() = 0; virtual void unk228() = 0; virtual void unk230() = 0; virtual void unk238() = 0;
-    virtual void unk240() = 0; virtual void unk248() = 0; virtual void unk250() = 0; virtual void unk258() = 0;
-    virtual void unk260() = 0; virtual void unk268() = 0; virtual void unk270() = 0; virtual void unk278() = 0;
-    virtual void unk280() = 0; virtual void unk288() = 0; virtual void unk290() = 0; virtual void unk298() = 0;
-    virtual void unk2a0() = 0; virtual void unk2a8() = 0; virtual void unk2b0() = 0; virtual void unk2b8() = 0;
-    virtual void unk2c0() = 0;
-    virtual void unk2c8(int code, void** first, void** second) = 0;
+    virtual void QueryInterface() = 0; virtual void AddRef() = 0; virtual void Release() = 0; virtual void GetDevice() = 0;
+    virtual void GetPrivateData() = 0; virtual void SetPrivateData() = 0; virtual void SetPrivateDataInterface() = 0; virtual void VSSetConstantBuffers() = 0;
+    virtual void PSSetShaderResources() = 0; virtual void PSSetShader() = 0; virtual void PSSetSamplers() = 0; virtual void VSSetShader() = 0;
+    virtual void DrawIndexed() = 0; virtual void Draw() = 0; virtual void Map() = 0; virtual void Unmap() = 0;
+    virtual void PSSetConstantBuffers() = 0; virtual void IASetInputLayout() = 0; virtual void IASetVertexBuffers() = 0; virtual void IASetIndexBuffer() = 0;
+    virtual void DrawIndexedInstanced() = 0; virtual void DrawInstanced() = 0; virtual void GSSetConstantBuffers() = 0; virtual void GSSetShader() = 0;
+    virtual void IASetPrimitiveTopology() = 0; virtual void VSSetShaderResources() = 0; virtual void VSSetSamplers() = 0; virtual void Begin() = 0;
+    virtual void End() = 0; virtual void GetData() = 0; virtual void SetPredication() = 0; virtual void GSSetShaderResources() = 0;
+    virtual void GSSetSamplers() = 0; virtual void OMSetRenderTargets() = 0; virtual void OMSetRenderTargetsAndUnorderedAccessViews() = 0; virtual void OMSetBlendState() = 0;
+    virtual void OMSetDepthStencilState() = 0; virtual void SOSetTargets() = 0; virtual void DrawAuto() = 0; virtual void DrawIndexedInstancedIndirect() = 0;
+    virtual void DrawInstancedIndirect() = 0; virtual void Dispatch() = 0; virtual void DispatchIndirect() = 0; virtual void RSSetState() = 0;
+    virtual void RSSetViewports() = 0; virtual void RSSetScissorRects() = 0; virtual void CopySubresourceRegion() = 0; virtual void CopyResource() = 0;
+    virtual void UpdateSubresource() = 0; virtual void CopyStructureCount() = 0; virtual void ClearRenderTargetView() = 0; virtual void ClearUnorderedAccessViewUint() = 0;
+    virtual void ClearUnorderedAccessViewFloat() = 0; virtual void ClearDepthStencilView() = 0; virtual void GenerateMips() = 0; virtual void SetResourceMinLOD() = 0;
+    virtual void GetResourceMinLOD() = 0; virtual void ResolveSubresource() = 0; virtual void ExecuteCommandList() = 0; virtual void HSSetShaderResources() = 0;
+    virtual void HSSetShader() = 0; virtual void HSSetSamplers() = 0; virtual void HSSetConstantBuffers() = 0; virtual void DSSetShaderResources() = 0;
+    virtual void DSSetShader() = 0; virtual void DSSetSamplers() = 0; virtual void DSSetConstantBuffers() = 0; virtual void CSSetShaderResources() = 0;
+    virtual void CSSetUnorderedAccessViews() = 0; virtual void CSSetShader() = 0; virtual void CSSetSamplers() = 0; virtual void CSSetConstantBuffers() = 0;
+    virtual void VSGetConstantBuffers() = 0; virtual void PSGetShaderResources() = 0; virtual void PSGetShader() = 0; virtual void PSGetSamplers() = 0;
+    virtual void VSGetShader() = 0; virtual void PSGetConstantBuffers() = 0; virtual void IAGetInputLayout() = 0; virtual void IAGetVertexBuffers() = 0;
+    virtual void IAGetIndexBuffer() = 0; virtual void GSGetConstantBuffers() = 0; virtual void GSGetShader() = 0; virtual void IAGetPrimitiveTopology() = 0;
+    virtual void VSGetShaderResources() = 0; virtual void VSGetSamplers() = 0; virtual void GetPredication() = 0; virtual void GSGetShaderResources() = 0;
+    virtual void GSGetSamplers() = 0;
+    virtual void OMGetRenderTargets(int code, void** first, void** second) = 0;
 };
 
 struct HAL
@@ -10028,10 +10028,10 @@ struct HAL
     uint32_t unk14;
     uint64_t marker;
     HALNotify* head;
-    uint8_t unk28[0x250];
+    uint8_t SetPrivateData[0x250];
     Holder* holder;
     uint64_t count;
-    uint8_t unk288[0x38408];
+    uint8_t GSGetConstantBuffers[0x38408];
     ID3D11DeviceContext* manager;
     bool RestoreAfterReset();
 };
@@ -10054,7 +10054,7 @@ bool HAL::RestoreAfterReset()
             Holder* holder = this->holder;
             void* first;
             void* second;
-            manager->unk2c8(1, &first, &second);
+            manager->OMGetRenderTargets(1, &first, &second);
 
             Intermediate* intermediate = holder->unk00;
             if (intermediate && first)
@@ -10262,8 +10262,8 @@ struct Object5;
 
 struct ID3D11Device
 {
-    virtual void unk0();
-    virtual void unk8(ID3D11Device*, void*);
+    virtual void QueryInterface();
+    virtual void AddRef(ID3D11Device*, void*);
 };
 
 struct FenceWrapperList
@@ -10290,8 +10290,8 @@ struct Object3
 
 struct ID3D11DeviceContext
 {
-    virtual void unk0();
-    virtual void unk8();
+    virtual void QueryInterface();
+    virtual void AddRef();
 };
 
 struct Object5
@@ -10306,7 +10306,7 @@ void Scaleform_Render_D3D1x_FenceWrapperList_SetDevice(FenceWrapperList* apArg1,
 {
     if (apArg2 != 0)
     {
-        apArg2->unk8(apArg2, apArg3);
+        apArg2->AddRef(apArg2, apArg3);
     }
     if (apArg1->m20 != 0)
     {
@@ -10315,7 +10315,7 @@ void Scaleform_Render_D3D1x_FenceWrapperList_SetDevice(FenceWrapperList* apArg1,
     apArg1->m20 = (Object3*)apArg2;
     if (apArg3 != 0)
     {
-        apArg3->unk8();
+        apArg3->AddRef();
     }
     if (apArg1->m28 != 0)
     {
@@ -12062,9 +12062,9 @@ struct FenceWrapperList
 
 struct ID3D11Device
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 void Scaleform_Render_FenceWrapperList_Shutdown(void*);
@@ -12073,7 +12073,7 @@ void Scaleform_Render_D3D1x_FenceWrapperList_Shutdown(FenceWrapperList* apArg1)
 {
     if (apArg1->pDevice != 0)
     {
-        apArg1->pDevice->vf2();
+        apArg1->pDevice->Release();
     }
     apArg1->pDevice = 0;
     Scaleform_Render_FenceWrapperList_Shutdown(apArg1);
@@ -12213,16 +12213,16 @@ struct Object2
 
 struct ID3D11RenderTargetView
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void* Release();
 };
 
 struct ID3D11DepthStencilView
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void* Release();
 };
 
 struct Object5
@@ -12249,16 +12249,16 @@ struct Object7
 
 struct ID3D11DeviceContext
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void* Release();
 };
 
 struct ID3D11Device
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void* vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void* Release();
 };
 
 extern Object2* Scaleform_Render_D3D1x_RenderEvent_pContext;
@@ -12290,12 +12290,12 @@ bool Scaleform_Render_D3D1x_HAL_ShutdownHAL(HAL* apArg1)
         Scaleform_Render_D3D1x_HAL_destroyConstantBuffers(apArg1);
         if (apArg1->m38698 != 0)
         {
-            apArg1->m38698->vf2();
+            apArg1->m38698->Release();
         }
         (&apArg1->m38698)[0] = 0;
         if (apArg1->m386a0 != 0)
         {
-            apArg1->m386a0->vf2();
+            apArg1->m386a0->Release();
         }
         (&apArg1->m386a0)[0] = 0;
         apArg1->vf27();
@@ -12325,10 +12325,10 @@ bool Scaleform_Render_D3D1x_HAL_ShutdownHAL(HAL* apArg1)
         apArg1->m389b8 = 0;
         Scaleform_Render_D3D1x_ShaderManager_Reset(&apArg1->m358);
         Scaleform_Render_D3D1x_MeshCache_Reset(&apArg1->m386a8);
-        apArg1->m38690->vf2();
+        apArg1->m38690->Release();
         ID3D11Device* value21 = apArg1->m38688;
         apArg1->m38690 = 0;
-        value21->vf2();
+        value21->Release();
         apArg1->m38688 = 0;
     }
     return true;
@@ -12515,36 +12515,36 @@ namespace ns_Scaleform_Render_D3D1x_FenceWrapper_WaitFence {
 class ID3D11DeviceContext
 {
 public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual int unke8(void* arg, int a, int b, int c);
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
+    virtual void GetDevice();
+    virtual void GetPrivateData();
+    virtual void SetPrivateData();
+    virtual void SetPrivateDataInterface();
+    virtual void VSSetConstantBuffers();
+    virtual void PSSetShaderResources();
+    virtual void PSSetShader();
+    virtual void PSSetSamplers();
+    virtual void VSSetShader();
+    virtual void DrawIndexed();
+    virtual void Draw();
+    virtual void Map();
+    virtual void Unmap();
+    virtual void PSSetConstantBuffers();
+    virtual void IASetInputLayout();
+    virtual void IASetVertexBuffers();
+    virtual void IASetIndexBuffer();
+    virtual void DrawIndexedInstanced();
+    virtual void DrawInstanced();
+    virtual void GSSetConstantBuffers();
+    virtual void GSSetShader();
+    virtual void IASetPrimitiveTopology();
+    virtual void VSSetShaderResources();
+    virtual void VSSetSamplers();
+    virtual void Begin();
+    virtual void End();
+    virtual int GetData(void* arg, int a, int b, int c);
 };
 
 struct FenceWrapper
@@ -12564,7 +12564,7 @@ void Scaleform_Render_D3D1x_FenceWrapper_WaitFence(FenceWrapper* owner)
     ID3D11DeviceContext* worker = owner->pDeviceContext;
     void* task = owner->pQuery;
 
-    while (worker->unke8(task, 0, 0, 0))
+    while (worker->GetData(task, 0, 0, 0))
     {
         Scaleform_Thread_Sleep(0);
         worker = owner->pDeviceContext;
@@ -12670,9 +12670,9 @@ bool Scaleform_Render_HAL_checkState(FlagsHolder* object, uint32_t mask)
 namespace ns_Scaleform_Render_D3D1x_HAL_destroyBlendStates {
 struct ID3D11BlendState
 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct HAL
@@ -12689,7 +12689,7 @@ void Scaleform_Render_D3D1x_HAL_destroyBlendStates(HAL* host)
     {
         ID3D11BlendState* entry = *slot;
         if (entry != 0)
-            entry->unk10();
+            entry->Release();
         ++slot;
         --remaining;
     } while (remaining != 0);
@@ -12701,9 +12701,9 @@ void Scaleform_Render_D3D1x_HAL_destroyBlendStates(HAL* host)
 // @f4 0x1421537a0
 namespace ns_Scaleform_Render_D3D1x_HAL_destroyConstantBuffers {
 struct ID3D11Buffer {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct HAL {
@@ -12718,7 +12718,7 @@ void Scaleform_Render_D3D1x_HAL_destroyConstantBuffers(HAL* host)
     do {
         ID3D11Buffer* object = *slot;
         if (object != 0) {
-            object->unk10();
+            object->Release();
         }
         ++slot;
         --remaining;
@@ -12740,9 +12740,9 @@ void Scaleform_Render_D3D1x_HAL_destroyConstantBuffers(HAL* host)
 namespace ns_Scaleform_Render_D3D1x_HAL_destroyDepthStencilStates {
 struct ID3D11DepthStencilState
 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct HAL
@@ -12760,7 +12760,7 @@ void Scaleform_Render_D3D1x_HAL_destroyDepthStencilStates(HAL* host)
     {
         ID3D11DepthStencilState* object = *slot;
         if (object != 0)
-            object->unk10();
+            object->Release();
         ++slot;
         --remaining;
     } while (remaining != 0);

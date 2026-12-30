@@ -852,24 +852,24 @@ bool StoreQueryResult(FlagHolder* self, QuerySource* source)
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2 {
 struct NiAVObject {
     virtual void* v0();
-    virtual void* v1();
-    virtual void* v2();
+    virtual void* DeleteThis();
+    virtual void* GetRTTI();
     virtual void* v3();
     virtual void* v4();
-    virtual void* v5();
-    virtual void* v6();
-    virtual void* v7();
-    virtual void* v8();
-    virtual void* v9();
-    virtual void* v10();
-    virtual void* v11();
-    virtual void* v12();
-    virtual void* v13();
-    virtual void* v14();
-    virtual void* v15();
-    virtual void* v16();
-    virtual void* v17();
-    virtual void* v18();
+    virtual void* IsSwitchNode();
+    virtual void* IsFadeNode();
+    virtual void* IsMultiBoundNode();
+    virtual void* IsGeometry();
+    virtual void* IsTriStrips();
+    virtual void* IsTriShape();
+    virtual void* IsDynamicTriShape();
+    virtual void* IsSegmentedTriShape();
+    virtual void* IsSubIndexTriShape();
+    virtual void* IsNiGeometry();
+    virtual void* IsNiTriBasedGeom();
+    virtual void* IsNiTriShape();
+    virtual void* IsParticlesGeom();
+    virtual void* IsParticleSystem();
 };
 
 int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(NiAVObject* self, uint8_t** arg);
@@ -879,7 +879,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_af9e15b2(NiAVObject* self, uint8_
     uint32_t i = 0;
     int result = 0;
     if (self) {
-        **arg = (self->v18() != 0);
+        **arg = (self->IsParticleSystem() != 0);
         result = (**arg != 0);
         if (result == 2) {
             result = 0;

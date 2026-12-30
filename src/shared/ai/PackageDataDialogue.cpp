@@ -150,7 +150,7 @@ struct TESDialoguePackageData
     int fFov; // +0x8
     uint8_t padc[0x4];
     void* ptopic; // +0x10
-    PackageLocation* m18; // +0x18
+    PackageLocation* pTargetLocation; // +0x18
     unsigned char bNOHeadtracking; // +0x20
     unsigned char bDoNotControlTarget; // +0x21
     uint8_t pad22[0x2];
@@ -184,10 +184,10 @@ void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apArg2)
         apArg1->fFov = result->m8;
         apArg1->fDistanceStartTalking = result->m24;
         apArg1->bNOHeadtracking = result->m20;
-        if (apArg1->m18 != 0)
+        if (apArg1->pTargetLocation != 0)
         {
-            apArg1->m18->vf0(0 + 1);
-            apArg1->m18 = 0;
+            apArg1->pTargetLocation->vf0(0 + 1);
+            apArg1->pTargetLocation = 0;
         }
         void* value9 = 0;
         if (result->m18 != 0)
@@ -203,7 +203,7 @@ void TESDialoguePackageData_Copy(TESDialoguePackageData* apArg1, void* apArg2)
                 void* result5 = PackageLocation_ctor(result4);
                 value7 = result5;
             }
-            apArg1->m18 = (PackageLocation*)value7;
+            apArg1->pTargetLocation = (PackageLocation*)value7;
             PackageLocation_Copy(value7, result->m18, 0);
             value9 = value7;
         }

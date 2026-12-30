@@ -1812,11 +1812,11 @@ namespace ns_hkMeshVertexBufferUtil_bufferHasWeights {
 struct hkMeshVertexBuffer {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30(void* state);
+    virtual void getClassType();
+    virtual void deleteThisReferencedObject();
+    virtual void clone();
+    virtual void isSharable();
+    virtual void getVertexFormat(void* state);
 };
 
 struct State {
@@ -1830,7 +1830,7 @@ bool hkMeshVertexBufferUtil_bufferHasWeights(hkMeshVertexBuffer* object)
 {
     State state;
     hkVertexFormat_ctor_hkMeshVertexBuffer(&state);
-    object->unk30(&state);
+    object->getVertexFormat(&state);
     int a = hkVertexFormat_findElementIndex(&state, 7, 0);
     int b = hkVertexFormat_findElementIndex(&state, 6, 0);
     if (b < 0)

@@ -855,10 +855,10 @@ struct BSFile
     virtual void unknown000();
     virtual void unknown008();
     virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual uint64_t unknown030(const char* source, uint32_t length);
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
+    virtual uint64_t DoWrite(const char* source, uint32_t length);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -875,7 +875,7 @@ void BGSSaveLoadStatsMap::WriteFile(const char* source)
     if (stream == NULL)
         return;
     size_t length = strlen(source);
-    uint64_t written = stream->unknown030(source, (uint32_t)length);
+    uint64_t written = stream->DoWrite(source, (uint32_t)length);
     stream->m_uiAbsoluteCurrentPos += written;
 }
 }   // namespace ns_BGSSaveLoadStatsMap_WriteFile

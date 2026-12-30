@@ -9388,22 +9388,22 @@ void* Scaleform_GFx_StateBag_GetTaskManager(Object* apArg1, Object2* apArg2)
 namespace ns_Scaleform_GFx_AS3_MovieRoot_GetTextAllocator {
 struct MemoryHeap {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void* unk50(uint32_t id, uint32_t flags);
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl();
+    virtual void DeallocateAlignImpl();
+    virtual void TryAllocateImpl();
+    virtual void GetName();
+    virtual void Allocate();
+    virtual void Deallocate();
+    virtual void* PointerInHeap(uint32_t id, uint32_t flags);
 };
 
 struct SubObject {
     uint8_t unk00[0x10];
     MemoryHeap* factory;
-    uint8_t unk18[0x10];
+    uint8_t ContainsBlockImpl[0x10];
     void* handle;
 };
 
@@ -9419,7 +9419,7 @@ void* Scaleform_GFx_AS3_MovieRoot_GetTextAllocator(MovieRoot* self)
 {
     if (self->sub->handle == 0)
     {
-        void* created = self->sub->factory->unk50(0x90, 0);
+        void* created = self->sub->factory->PointerInHeap(0x90, 0);
         void* handle;
         if (created != 0)
             handle = Scaleform_Render_Text_Allocator_ctor(created, self->sub->factory, 0);

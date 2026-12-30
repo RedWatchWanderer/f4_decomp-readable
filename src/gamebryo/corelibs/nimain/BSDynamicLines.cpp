@@ -178,10 +178,10 @@ struct NiBinaryStream
 {
     virtual ~NiBinaryStream();
     virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t WriteRaw(const void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;  // 0x08

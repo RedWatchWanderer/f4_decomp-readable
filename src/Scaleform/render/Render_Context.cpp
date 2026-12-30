@@ -1542,15 +1542,15 @@ namespace Scaleform { namespace Render
 namespace ns_Scaleform_Render_ContextImpl_SnapshotPage_Alloc {
 struct MemoryHeap {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void* unk48(uint32_t size, uint32_t align, uint32_t flags);
+    virtual void Size();
+    virtual void GetMemoryStats();
+    virtual void ContainsBlockImpl();
+    virtual void AllocateAlignImpl();
+    virtual void DeallocateAlignImpl();
+    virtual void TryAllocateImpl();
+    virtual void GetName();
+    virtual void Allocate();
+    virtual void* Deallocate(uint32_t size, uint32_t align, uint32_t flags);
 };
 
 struct SnapshotPage {
@@ -1563,7 +1563,7 @@ struct SnapshotPage {
 
 SnapshotPage* Scaleform_Render_ContextImpl_SnapshotPage_Alloc(MemoryHeap* allocator, void* owner)
 {
-    SnapshotPage* node = (SnapshotPage*)allocator->unk48(0x268, 0x10, 0);
+    SnapshotPage* node = (SnapshotPage*)allocator->Deallocate(0x268, 0x10, 0);
     if (node == 0)
         return 0;
 

@@ -118,35 +118,35 @@ struct QueuedModel;
 struct QueuedModel
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
+    virtual void GetDescription();
+    virtual void Run();
+    virtual void Finish();
+    virtual void Cancel();
+    virtual void Process();
+    virtual void PostProcess();
+    virtual void Requeue();
+    virtual void GenerateKey();
+    virtual void TryCompleteTask();
+    virtual void DoOnQueueMe();
+    virtual void DoOnChildrenFinished();
+    virtual void DoOnTaskFinished();
+    virtual void DoOnCanceled();
+    virtual void DoOnCollectionFinished();
+    virtual void DoRequestHandles();
+    virtual void DoRegisterPostFlush();
+    virtual void DoClearHandles();
+    virtual void DoOnRequeue();
+    virtual void DoGetBusyHandleCount();
+    virtual void DoForceLoad();
+    virtual void OnErrorImpl();
+    virtual void QueueModels();
+    virtual void DoAttach();
 };
 
 
 void QueuedModel_PostProcess(QueuedModel* apArg1)
 {
-    apArg1->vf23();
+    apArg1->DoAttach();
 }
 }   // namespace ns_QueuedModel_PostProcess
 
@@ -225,34 +225,34 @@ struct QueuedModel;
 struct QueuedModel
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
+    virtual void GetDescription();
+    virtual void Run();
+    virtual void Finish();
+    virtual void Cancel();
+    virtual void Process();
+    virtual void PostProcess();
+    virtual void Requeue();
+    virtual void GenerateKey();
+    virtual void TryCompleteTask();
+    virtual void DoOnQueueMe();
+    virtual void DoOnChildrenFinished();
+    virtual void DoOnTaskFinished();
+    virtual void DoOnCanceled();
+    virtual void DoOnCollectionFinished();
+    virtual void DoRequestHandles();
+    virtual void DoRegisterPostFlush();
+    virtual void DoClearHandles();
+    virtual void DoOnRequeue();
+    virtual void DoGetBusyHandleCount();
+    virtual void DoForceLoad();
+    virtual void OnErrorImpl();
+    virtual void QueueModels();
 };
 
 
 void QueuedModel_DoRequestHandles(QueuedModel* apArg1)
 {
-    apArg1->vf22();
+    apArg1->QueueModels();
 }
 }   // namespace ns_QueuedModel_DoRequestHandles
 
@@ -632,39 +632,39 @@ struct QueuedReference;
 struct QueuedReference
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
+    virtual void GetDescription();
+    virtual void Run();
+    virtual void Finish();
+    virtual void Cancel();
+    virtual void Process();
+    virtual void PostProcess();
+    virtual void Requeue();
+    virtual void GenerateKey();
+    virtual void TryCompleteTask();
+    virtual void DoOnQueueMe();
+    virtual void DoOnChildrenFinished();
+    virtual void DoOnTaskFinished();
+    virtual void DoOnCanceled();
+    virtual void DoOnCollectionFinished();
+    virtual void DoRequestHandles();
+    virtual void DoRegisterPostFlush();
+    virtual void DoClearHandles();
+    virtual void DoOnRequeue();
+    virtual void DoGetBusyHandleCount();
+    virtual void DoForceLoad();
+    virtual void OnErrorImpl();
+    virtual void QueueModels();
+    virtual void DoAttach();
+    virtual void UseDistant3D();
+    virtual void AttachDistant3D();
+    virtual void FinishAttach();
+    virtual void BackgroundClone();
 };
 
 
 void QueuedReference_Process(QueuedReference* apArg1)
 {
-    apArg1->vf27();
+    apArg1->BackgroundClone();
 }
 }   // namespace ns_QueuedReference_Process
 
@@ -704,7 +704,7 @@ struct AttachDistant3DTask
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount;
 };
 
@@ -905,7 +905,7 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
                 apThis->spCloned3D_m_pObject = 0;
                 if (_InterlockedDecrement((long*)&value6->m_uiRefCount) == 0)
                 {
-                    value6->vf1();
+                    value6->DeleteThis();
                 }
                 value8 = (Object4*)tmp;
             }
@@ -1287,9 +1287,9 @@ struct Query
 
 struct TESModel
 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8();
+    virtual void v0(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
+    virtual void InitComponent(); virtual void v5(); virtual void v6(); virtual void GetModel();
+    virtual void SetModel();
     virtual Query* GetQuery();    // 0x48
 };
 

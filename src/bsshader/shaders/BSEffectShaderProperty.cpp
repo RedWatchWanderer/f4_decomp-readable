@@ -106,10 +106,10 @@ struct NiColorA {
 struct NiBinaryStream {
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual uint64_t unk28(void* dst, uint32_t size);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual uint64_t DoRead(void* dst, uint32_t size);
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -121,7 +121,7 @@ struct NiStream {
 
     void Read(void* dst, uint32_t size) {
         NiBinaryStream* streamReader = m_pkIstr;
-        uint64_t count = streamReader->unk28(dst, size);
+        uint64_t count = streamReader->DoRead(dst, size);
         streamReader->m_uiAbsoluteCurrentPos += count;
     }
 };
@@ -1073,10 +1073,10 @@ class NiBinaryStream {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual size_t Write(const void* data, uint32_t size);  // slot 6
     size_t m_uiAbsoluteCurrentPos;  // 08
 };
@@ -1152,10 +1152,10 @@ struct NiBinaryStream
 {
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual uint64_t Write(const void* data, uint32_t size);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 0x08

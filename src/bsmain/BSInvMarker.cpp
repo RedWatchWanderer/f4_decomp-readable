@@ -97,9 +97,9 @@ class NiBinaryStream
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Write(const void* data, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;      // 0x08
@@ -141,10 +141,10 @@ class NiBinaryStream
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual size_t Read(void* buffer, size_t size);   // 0x30
 
     uint64_t m_uiAbsoluteCurrentPos;                                // 0x08
@@ -232,10 +232,10 @@ class NiBinaryStream {
 public:
     virtual void unk00();
     virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual uint64_t unk28(void* buffer, uint64_t size);
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
+    virtual uint64_t DoRead(void* buffer, uint64_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -249,7 +249,7 @@ public:
 static inline void ReadBytes(NiStream* stream, void* buffer, uint64_t size)
 {
     NiBinaryStream* r = stream->m_pkIstr;
-    r->m_uiAbsoluteCurrentPos += r->unk28(buffer, size);
+    r->m_uiAbsoluteCurrentPos += r->DoRead(buffer, size);
 }
 
 struct BSInvMarker {

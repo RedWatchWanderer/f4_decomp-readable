@@ -401,8 +401,8 @@ struct Object2;
 struct InputEvent
 {
     virtual void vf0();
-    virtual void vf1();
-    virtual Object2* vf2();
+    virtual void HasIDCode();
+    virtual Object2* QUserEvent();
 };
 
 struct Object2
@@ -428,7 +428,7 @@ bool StartMenuBase_ShouldHandleEvent(void* apArg1, InputEvent* apArg2)
             BSFixedString_ctor_char(&UserEvents_QRightStick_RightStickStr, "RightStick");
             atexit_atonexit(atexit_UserEvents_QRightStick_RightStickStr);
         }
-        Object2* result4 = apArg2->vf2();
+        Object2* result4 = apArg2->QUserEvent();
         if (result4->m0 != UserEvents_QRightStick_RightStickStr)
         {
             return false;

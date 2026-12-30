@@ -1614,8 +1614,8 @@ struct StringRef
 struct ButtonEvent
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual StringRef* unk10() = 0;
+    virtual void HasIDCode() = 0;
+    virtual StringRef* QUserEvent() = 0;
     uint64_t unk08Data;
     uint64_t unk10Data;
     uint64_t pNext;
@@ -1664,7 +1664,7 @@ void GrabRotationHandler_HandleEvent(GrabRotationHandler* source, ButtonEvent* a
         atexit_atonexit(&atexit_UserEvents_QSprint_SprintStr);
     }
 
-    StringRef* ref = action->unk10();
+    StringRef* ref = action->QUserEvent();
     if (ref->value == UserEvents_QSprint_SprintStr)
     {
         if (action->fValue == 0.0f && action->fHeldDownSecs >= 0.0f)
@@ -1679,7 +1679,7 @@ void GrabRotationHandler_HandleEvent(GrabRotationHandler* source, ButtonEvent* a
             atexit_atonexit(&atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr);
         }
 
-        StringRef* other = action->unk10();
+        StringRef* other = action->QUserEvent();
         float scale = (other->value == UserEvents_QPrimaryAttack_PrimaryAttackStr) ? real_3f800000 : real_bf800000;
         PlayerCharacter_ModGrabUserRotation(pPlayer_2, source->ucCurrentGrabRotAxis, scale * action->fValue * real_3d4ccccd);
     }

@@ -206,10 +206,10 @@ namespace ns_BSNavmeshTriangleDoorPortal_FixupNumericID {
 struct BSPathingDoor
 {
     virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
+    virtual void GetType();
+    virtual void GetNumericID();
+    virtual void Write();
+    virtual void Read();
     virtual void Call(); // slot 5
 };
 

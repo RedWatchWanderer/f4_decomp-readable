@@ -176,12 +176,12 @@ class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
+    virtual void SaveGame();
     virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
 };
 
@@ -378,7 +378,7 @@ struct Arg {
 struct BGSProcessParams {
     uint64_t unk_field_5[5];
     uint32_t fSeconds;
-    uint32_t field2c;
+    uint32_t eProcessLevel;
 };
 
 struct BGSProcessContext {
@@ -411,7 +411,7 @@ extern "C" void BGSProcedureGuard_Process(BGSProcedureGuard* self, BGSProcessCon
         }
     }
 
-    if (arg->rParams->field2c > 1) {
+    if (arg->rParams->eProcessLevel > 1) {
         return;
     }
 
@@ -462,15 +462,15 @@ class BGSProcedureGuard
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048(BGSProcessContext* source);
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState(BGSProcessContext* source);
 };
 
 bool BGSProcedureGuardExecState_CheckGuardWarnTargets(Node* node, BGSProcessContext* source, void* data);
@@ -480,7 +480,7 @@ bool BGSProcedureGuard_CheckGuardWarnTargets(BGSProcedureGuard* object, BGSProce
     Node* node = source->rExecState;
     Checkable* checkable = node->unknown010;
     if (!checkable || !checkable->unknown098())
-        object->unknown048(source);
+        object->InitExecState(source);
     return BGSProcedureGuardExecState_CheckGuardWarnTargets(node, source, data);
 }
 }   // namespace ns_BGSProcedureGuard_CheckGuardWarnTargets
@@ -660,12 +660,12 @@ class IProcedureTreeExecState
 {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
+    virtual void CleanUp();
+    virtual void RecycleChildren();
+    virtual void GetDialogueTopicSelection();
+    virtual void GetHoldPositionLocation();
+    virtual void QType();
+    virtual void SaveGame();
     virtual void LoadGame(LocalBGSLoadGameBuffer* apLoadGameBuffer, void* apCustomData) throw();
 };
 
@@ -811,7 +811,7 @@ struct Arg {
 struct BGSProcessParams {
     uint64_t unk_field_5[5];
     uint32_t fSeconds;
-    uint32_t field2c;
+    uint32_t eProcessLevel;
 };
 
 struct BGSProcessContext {
@@ -844,7 +844,7 @@ extern "C" void BGSProcedureGuardArea_Process(BGSProcedureGuardArea* self, BGSPr
         }
     }
 
-    if (arg->rParams->field2c > 1) {
+    if (arg->rParams->eProcessLevel > 1) {
         return;
     }
 
@@ -895,15 +895,15 @@ class BGSProcedureGuardArea
 {
 public:
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048(BGSProcessContext* source);
+    virtual void Copy();
+    virtual void Compare();
+    virtual void Save();
+    virtual void Load();
+    virtual void InitItem();
+    virtual void Validate();
+    virtual void ValidateExecState();
+    virtual void CreateExecState();
+    virtual void InitExecState(BGSProcessContext* source);
 };
 
 bool BGSProcedureGuardExecState_CheckGuardWarnTargets(Node* node, BGSProcessContext* source, void* data);
@@ -913,7 +913,7 @@ bool BGSProcedureGuardArea_CheckGuardWarnTargets(BGSProcedureGuardArea* object, 
     Node* node = source->rExecState;
     Checkable* checkable = node->unknown010;
     if (!checkable || !checkable->unknown098())
-        object->unknown048(source);
+        object->InitExecState(source);
     return BGSProcedureGuardExecState_CheckGuardWarnTargets(node, source, data);
 }
 }   // namespace ns_BGSProcedureGuardArea_CheckGuardWarnTargets
@@ -1505,7 +1505,7 @@ public:
 	virtual void V7();
 	virtual void V8();
 	virtual void V9();
-	virtual void V10();
+	virtual void RecycleChildren();
 	virtual void V11();
 	virtual void V12();
 	virtual void V13();
@@ -1513,9 +1513,9 @@ public:
 	virtual void V15();
 	virtual void V16();
 	virtual void V17();
-	virtual void V18();
+	virtual void IsInSameSpaceAs();
 	virtual void V19();
-	virtual void V20();
+	virtual void GetRefDistanceSqFrom();
 	virtual void V21();
 	virtual void V22();
 	virtual void V23();

@@ -215,7 +215,7 @@ struct Object6
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount;
 };
 
@@ -223,8 +223,8 @@ struct hkbBehaviorGraph
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
-    virtual void* vf3();
+    virtual void getClassType();
+    virtual void* deleteThisReferencedObject();
     int m_memSizeAndRefCount;
     unsigned short ma;
 };
@@ -322,7 +322,7 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
         long newRefCount22 = _InterlockedDecrement((long*)&apArg1->spSkeletonRoot->m_uiRefCount);
         if (newRefCount22 == 0)
         {
-            value22->vf1();
+            value22->DeleteThis();
         }
     }
     if (apArg1->sphkbBehaviorGraph != 0 && *(uint16_t*)((uint8_t*)apArg1->sphkbBehaviorGraph + 0xa) != 0)
@@ -338,7 +338,7 @@ void* BShkbAnimationGraph_dtor(BShkbAnimationGraph* apArg1)
         } while (_InterlockedCompareExchange(refCount, newRefCount, oldRefCount) != oldRefCount);
         if ((newRefCount & 0xffff) == 0)
         {
-            value24->vf3();
+            value24->deleteThisReferencedObject();
         }
     }
     (&apArg1->sphkbBehaviorGraph)[0] = 0;
@@ -3005,14 +3005,14 @@ struct hkbRagdollInterface
 {
     virtual void vf0() = 0;
     virtual void vf1() = 0;
-    virtual void vf2() = 0;
-    virtual void vf3() = 0;
-    virtual void vf4() = 0;
-    virtual void vf5() = 0;
-    virtual void vf6() = 0;
+    virtual void getClassType() = 0;
+    virtual void deleteThisReferencedObject() = 0;
+    virtual void isInWorld() = 0;
+    virtual void clone() = 0;
+    virtual void scaleBy() = 0;
     virtual void* GetBone(int) = 0;
-    virtual void vf8() = 0;
-    virtual void vf9() = 0;
+    virtual void getConstraintOfBone() = 0;
+    virtual void updateConstraints() = 0;
     virtual RagdollData* GetRagdollData() = 0;
 };
 
@@ -3429,9 +3429,9 @@ class hkbRagdollInterface
 public:
 	virtual void V0();
 	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual unsigned char V4();
+	virtual void getClassType();
+	virtual void deleteThisReferencedObject();
+	virtual unsigned char isInWorld();
 };
 
 unsigned __int64 BSRagdollUtils_GetNPRagdollInterface(hkbRagdollInterface*);
@@ -3443,7 +3443,7 @@ unsigned char BShkbAnimationGraph_IsPhysicsDrivenImpl(BShkbAnimationGraph* apThi
 	unsigned __int64 p2102 = BSRagdollUtils_GetNPRagdollInterface(apThis->CharacterInstance_m_ragdollInterface);
 	if (p2102)
 	{
-	unsigned char r1 = apThis->CharacterInstance_m_ragdollInterface->V4();
+	unsigned char r1 = apThis->CharacterInstance_m_ragdollInterface->isInWorld();
 	unsigned __int64 v0 = r1;
 	if ((unsigned char)v0)
 	{
@@ -9905,13 +9905,13 @@ public:
 class NiAVObject {
 public:
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void DeleteThis();
+    virtual void GetRTTI();
     virtual void unk18();
     virtual Node* unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
+    virtual void IsSwitchNode();
+    virtual void IsFadeNode();
+    virtual void IsMultiBoundNode();
 
     uint8_t field08[0xf8];
     CollisionObject* m_spCollisionObject;
@@ -10154,7 +10154,7 @@ float* hkMemoryAllocator::hkMemoryAllocator_bufAlloc_float(int& requested) {
 // @f4 0x14162ef30
 namespace ns_hkMemoryAllocator_bufAlloc_hkQsTransformf {
 struct hkMemoryAllocator {
-    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void v0(); virtual void blockAlloc(); virtual void blockFree();
     virtual void* Allocate(int& bytes);
 };
 struct hkQsTransformf { char data[0x30]; };
@@ -15186,7 +15186,7 @@ class hkaSkeleton
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void getClassType();
     virtual void Destroy();
 
     union

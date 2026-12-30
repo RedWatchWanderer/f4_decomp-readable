@@ -397,9 +397,9 @@ struct NiBinaryStream
 {
     virtual void unk00();
     virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
+    virtual void Seek();
+    virtual void GetPosition();
+    virtual void GetBufferInfo();
     virtual uint64_t Read(void* buffer, uint32_t size); // slot 5
 
     uint64_t m_uiAbsoluteCurrentPos; // 0x08
@@ -468,8 +468,8 @@ namespace ns_BSShaderTextureSet_SaveBinary {
 // src: modding community (NiBinaryStream: Write is slot 6, the count so far at +8)
 class NiBinaryStream {
 public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();
-    virtual void Slot05();
+    virtual void Slot00(); virtual void Slot01(); virtual void Seek(); virtual void GetPosition(); virtual void GetBufferInfo();
+    virtual void DoRead();
     virtual size_t Write(const void* buffer, size_t bytes);   // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08

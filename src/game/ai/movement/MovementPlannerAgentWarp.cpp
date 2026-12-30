@@ -437,12 +437,12 @@ uint32_t PathingRequestStopMoving_GetClassType();  // the kind this agent waits 
 class MovementPlannerAgentWarp {
 public:
     virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
+    virtual void GetAgentType();
+    virtual void GetAgentSaveType();
+    virtual void GetPipelineStageInterface();
+    virtual void RegisterWithController();
+    virtual void GetDebugRenderingInterface();
+    virtual void Activate();
 
     uint8_t unk08[0x90];
     BSSpinLock lock;   // 98
@@ -461,7 +461,7 @@ void MovementPlannerAgentWarp_OnPathComplete(MovementPlannerAgentWarp* agent, Wa
     holder.lock = &agent->lock;
     BSSpinLock_Lock(holder.lock, 0);
     if (event->source->GetKind() != PathingRequestStopMoving_GetClassType()) {
-        agent->v06();
+        agent->Activate();
     }
     ReleaseWarpLock(holder.lock);
 }

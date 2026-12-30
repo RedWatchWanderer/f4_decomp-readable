@@ -2390,8 +2390,8 @@ void BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(GlobalLock* lock);
 class BGSRefAlias {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
+    virtual void Load();
+    virtual void InitItem();
     virtual void** GetOwner();
 };
 

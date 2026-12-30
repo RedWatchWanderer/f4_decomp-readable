@@ -1204,9 +1204,9 @@ class BGSRefAlias
 {
 public:
 	virtual void Unk00();
-	virtual void Unk01();
-	virtual void Unk02();
-	virtual void Unk03();
+	virtual void Load();
+	virtual void InitItem();
+	virtual void QType();
 	virtual Target* GetTarget();  // 20
 
 	void BGSRefAlias_GetLinkedAlias();

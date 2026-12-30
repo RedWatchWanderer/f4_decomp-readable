@@ -1038,14 +1038,14 @@ struct BSRenderPass;
 struct BSShader
 {
     virtual void slot00();
-    virtual void slot08();
-    virtual void slot10();
-    virtual void slot18();
-    virtual void slot20(void* value);   // +0x20
-    virtual void slot28();
-    virtual void slot30();
-    virtual void slot38(BSRenderPass* object);   // +0x38
-    virtual void slot40(BSRenderPass* object);   // +0x40
+    virtual void DeleteThis();
+    virtual void SetupTechnique();
+    virtual void RestoreTechnique();
+    virtual void SetupMaterial(void* value);   // +0x20
+    virtual void RestoreMaterial();
+    virtual void SetupMaterialSecondary();
+    virtual void SetupGeometry(BSRenderPass* object);   // +0x38
+    virtual void RestoreGeometry(BSRenderPass* object);   // +0x40
 };
 
 // One linked node reached through +0x10.  src: reasoned name
@@ -1108,11 +1108,11 @@ void BSBatchRenderer_RenderPassInstanceGroup(BSRenderPass* self, uint32_t auiIns
     if (node != BSBatchRenderer_pLastMaterial)
     {
         if (node != NULL)
-            impl->slot20(node);
+            impl->SetupMaterial(node);
         BSBatchRenderer_pLastMaterial = node;
     }
 
-    impl->slot38(self);
+    impl->SetupGeometry(self);
 
     Context* context = self->pGeometry;
     uint32_t count = context->field160;
@@ -1120,7 +1120,7 @@ void BSBatchRenderer_RenderPassInstanceGroup(BSRenderPass* self, uint32_t auiIns
     void* extra = BSGeometry_GetVertexDesc(context);
     BSGraphics_Renderer_DrawInstancedTriShape(BSGraphics_gRenderer, data, 0, count, auiInstanceCount, extra, 0);
 
-    impl->slot40(self);
+    impl->RestoreGeometry(self);
 }
 }   // namespace ns_BSBatchRenderer_RenderPassInstanceGroup
 
@@ -1143,7 +1143,7 @@ int BSBatchRenderer_InitSDM()
 namespace ns_BSBatchRenderer_BeginPass {
 struct BSShader {
     virtual void v0();
-    virtual void v1();
+    virtual void DeleteThis();
     virtual bool Accept(uint32_t id);
     virtual void Release(uint32_t id);
 };
@@ -1262,14 +1262,14 @@ namespace ns_BSBatchRenderer_RenderPassImmediately_Skinned {
 class BSShader {
 public:
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38(void* owner);
-    virtual void Unk40(void* owner);
+    virtual void DeleteThis();
+    virtual void SetupTechnique();
+    virtual void RestoreTechnique();
+    virtual void SetupMaterial();
+    virtual void RestoreMaterial();
+    virtual void SetupMaterialSecondary();
+    virtual void SetupGeometry(void* owner);
+    virtual void RestoreGeometry(void* owner);
 };
 
 // The object that owns the scene object and the two context pointers.
@@ -1300,10 +1300,10 @@ void BSRenderPass::BSBatchRenderer_RenderPassImmediately_Skinned(bool flag)
     if (object != BSSkyShader_pInstance && flag) {
         BSShader_SetupGeometryAlphaBlending(object, BSRenderPass_GetAlphaProperty(this), this->pShaderProperty);
     }
-    object->Unk38(this);
+    object->SetupGeometry(this);
     BSShader_FlushBoneMatrices(object, state);
     BSBatchRenderer_Draw(this);
-    object->Unk40(this);
+    object->RestoreGeometry(this);
 }
 }   // namespace ns_BSBatchRenderer_RenderPassImmediately_Skinned
 
@@ -4412,13 +4412,13 @@ class BSShader
 
 public:
 	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual unsigned __int64 V7(BSRenderPass*);
+	virtual void DeleteThis();
+	virtual void SetupTechnique();
+	virtual void RestoreTechnique();
+	virtual void SetupMaterial();
+	virtual void RestoreMaterial();
+	virtual void SetupMaterialSecondary();
+	virtual unsigned __int64 SetupGeometry(BSRenderPass*);
 };
 
 struct BSRenderPass
@@ -4432,7 +4432,7 @@ void BSShader_SetupGeometryAlphaBlending(BSShader*, unsigned __int64, unsigned _
 
 void BSBatchRenderer_ShaderSetup(BSRenderPass* apThis, BSShader* apArg1)
 {
-	unsigned __int64 r0 = apArg1->V7(apThis);
+	unsigned __int64 r0 = apArg1->SetupGeometry(apThis);
 	unsigned __int64 v0 = r0;
 	unsigned __int64 alphaProperty = BSRenderPass_GetAlphaProperty(apThis);
 	BSShader_SetupGeometryAlphaBlending(apArg1, alphaProperty, apThis->pShaderProperty);
@@ -4450,12 +4450,12 @@ class BSShader
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
+    virtual void DeleteThis();
+    virtual void SetupTechnique();
+    virtual void RestoreTechnique();
+    virtual void SetupMaterial();
+    virtual void RestoreMaterial();
+    virtual void SetupMaterialSecondary();
     virtual void Accept(BSRenderPass* owner);  // slot 7
 };
 

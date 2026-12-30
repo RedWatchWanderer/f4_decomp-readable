@@ -2022,7 +2022,7 @@ struct Object6;
 struct CombatGroup
 {
     uint8_t pad0[0x20];
-    Object4* m20; // +0x20
+    Object4* MemberArray_pBuffer; // +0x20
     char pad28[0x8];
     int MemberArray_iSize; // +0x30
     void RemoveAllMembers();
@@ -2085,7 +2085,7 @@ void CombatGroup::RemoveAllMembers()
         {
             (&tmp.m0)[0] = 0;
             void* __restrict value4;
-            value4 = m20;
+            value4 = MemberArray_pBuffer;
             auto t1 = (uint8_t*)value4;
             tmp2 = (*(uint32_t*)(cur2 + t1));
             BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&tmp2, &tmp);
@@ -2107,14 +2107,14 @@ void CombatGroup::RemoveAllMembers()
             cur = cur - 1;
         } while (0 != (cur));
     }
-    Object5* value19 = (Object5*)m20;
-    if (m20)
+    Object5* value19 = (Object5*)MemberArray_pBuffer;
+    if (MemberArray_pBuffer)
     {
-        Object5* value18 = (Object5*)m20;
+        Object5* value18 = (Object5*)MemberArray_pBuffer;
         if (MemberArray_iSize)
         {
             Object5* cur3;
-            cur3 = (Object5*)(&m20->m10);
+            cur3 = (Object5*)(&MemberArray_pBuffer->m10);
             unsigned __int64 cur4 = (uint32_t)((&MemberArray_iSize)[0]);
             do
             {

@@ -544,9 +544,9 @@ class BSParticleShaderCollisionEmitter
 {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
+    virtual void DeleteThis();
+    virtual void GetBoundsObject();
+    virtual void Generate();
     virtual void BSParticleShaderCollisionEmitter_CollectObjects(Source* source, uint16_t minDepth, uint16_t depth, bool (*filter)(void*));
 
     char pad08[0xed8];

@@ -68,7 +68,7 @@ struct BGSAutoWater
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -92,7 +92,7 @@ void BGSAutoWater_dtor(BGSAutoWater* apArg1)
         long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
-            value->vf1();
+            value->DeleteThis();
         }
     }
     if (apArg1->spDefaultCellWaterRipplesObject != 0)
@@ -117,7 +117,7 @@ void BGSAutoWater_dtor(BGSAutoWater* apArg1)
         NiAVObject* value4 = apArg1->spDefaultCellWaterObject;
         if (_InterlockedDecrement((long*)&apArg1->spDefaultCellWaterObject->m_uiRefCount) == 0)
         {
-            value4->vf1();
+            value4->DeleteThis();
         }
     }
     BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor(&apArg1->m8);

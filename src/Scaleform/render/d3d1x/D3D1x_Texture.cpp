@@ -197,15 +197,15 @@ Object* Scaleform_ArrayLH_ID3D11View_72_Scaleform_ArrayConstPolicy_8_8_0_ctor(Ob
 namespace ns_Scaleform_Ptr_ID3D11Device_ctor {
 struct ID3D11Device
 {
-    virtual void unknown000();
-    virtual void unknown008();
+    virtual void QueryInterface();
+    virtual void AddRef();
 };
 
 
 ObjectSlot* Scaleform_Ptr_ID3D11Device_ctor(ObjectSlot* slot, ID3D11Device* object)
 {
     if (object)
-        object->unknown008();
+        object->AddRef();
     slot->object = object;
     return slot;
 }
@@ -309,8 +309,8 @@ struct Texture
 
 struct ID3D11Texture2D
 {
-    virtual void vf0();
-    virtual void vf1();
+    virtual void QueryInterface();
+    virtual void AddRef();
 };
 
 struct Object3
@@ -345,7 +345,7 @@ void* Scaleform_Render_D3D1x_Texture_ctor(Texture* apArg1, void* __restrict apAr
     apArg1->m0 = Scaleform_Render_D3D1x_Texture_vftable;
     Scaleform_Render_Texture_BGS_OnTextureConstructed(apArg1, str_Texture_CTOR_user_alloc);
     apArg1->m40 |= 4;
-    apArg3->vf1();
+    apArg3->AddRef();
     unsigned char* hoist0;
     hoist0 = &apArg1->m60;
     apArg1->m58 = (HWTextureDesc*)hoist0;
@@ -380,16 +380,16 @@ struct DepthStencilSurface
 
 struct ID3D11Texture2D
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct ID3D11DepthStencilView
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 extern unsigned char Scaleform_Render_D3D1x_DepthStencilSurface_vftable[];
@@ -401,11 +401,11 @@ void Scaleform_Render_D3D1x_DepthStencilSurface_dtor(DepthStencilSurface* apArg1
     apArg1->m0 = Scaleform_Render_D3D1x_DepthStencilSurface_vftable;
     if (apArg1->m38 != 0)
     {
-        apArg1->m38->vf2();
+        apArg1->m38->Release();
     }
     if (apArg1->m40 != 0)
     {
-        apArg1->m40->vf2();
+        apArg1->m40->Release();
     }
     if (apArg1->pManagerLocks != 0)
     {
@@ -821,16 +821,16 @@ struct DepthStencilSurface
 
 struct ID3D11Texture2D
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2(int);
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release(int);
 };
 
 struct ID3D11DepthStencilView
 {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual void QueryInterface();
+    virtual void AddRef();
+    virtual void Release();
 };
 
 struct Object4
@@ -860,11 +860,11 @@ void* Scaleform_Render_D3D1x_DepthStencilSurface_scalar_deleting_dtor(DepthStenc
     apArg1->m0 = Scaleform_Render_D3D1x_DepthStencilSurface_vftable;
     if (apArg1->m38 != 0)
     {
-        apArg1->m38->vf2(apArg2);
+        apArg1->m38->Release(apArg2);
     }
     if (apArg1->m40 != 0)
     {
-        apArg1->m40->vf2();
+        apArg1->m40->Release();
     }
     if (apArg1->pManagerLocks != 0)
     {

@@ -89,9 +89,9 @@ public:
 class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool Get(HandedBackObject** result);  // 04 (reasoned name)
 public:
     bool HasAnimationGraphManager();
@@ -122,10 +122,10 @@ struct BSAnimationGraphManager
 struct IAnimationGraphManagerHolder
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20(BSAnimationGraphManager** out);
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl(BSAnimationGraphManager** out);
 };
 
 struct IAnimationStreamWrite
@@ -145,7 +145,7 @@ void BSAnimationGraphManager_Save(BSAnimationGraphManager* object, IAnimationStr
 bool IAnimationGraphManagerHolder_SaveAnimationGraphManager(IAnimationGraphManagerHolder* source, IAnimationStreamWrite* target, uint8_t flag)
 {
     BSAnimationGraphManager* object = 0;
-    source->unk20(&object);
+    source->GetAnimationGraphManagerImpl(&object);
 
     bool result = false;
     if (object != 0)
@@ -389,7 +389,7 @@ bool IAnimationGraphManagerHolder::LoadAnimationGraphManager(IAnimationStreamRea
 namespace ns_IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer {
 struct IAnimationStreamRead {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void DoGetVersion() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
@@ -637,13 +637,13 @@ class UpdateArgument;
 class IAnimationGraphManagerHolder {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl();
+    virtual void SetAnimationGraphManagerImpl();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
     virtual void Prepare();  // slot 0x8
     virtual void Apply(UpdateArgument* argument);  // slot 9
 
@@ -690,9 +690,9 @@ struct Target
 class IAnimationGraphManagerHolder
 {
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a();
+    virtual void v00(); virtual void NotifyAnimationGraphImpl(); virtual void EventSuccessfullyProcessed(); virtual void ModifyInitialAnimationStateImpl();
+    virtual void GetAnimationGraphManagerImpl(); virtual void SetAnimationGraphManagerImpl(); virtual void PopulateGraphNodesToTarget(); virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables(); virtual void SetupAnimEventSinks(); virtual void DoFailedToLoadGraph();
     virtual bool Collect(ScrapArray* out);    // 0x58
     virtual void Finish(Target* target);      // 0x60
 
@@ -953,11 +953,11 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManager(LocalBSAnimationGraphManager*& apManager);
-    virtual void Unk_05();
+    virtual void SetAnimationGraphManagerImpl();
     virtual bool GetNodesToAnimate(LocalBSScrapArray<NiAVObject*>& aNodes);
 
     // IAnimationGraphManagerHolder::SetAnimationGraphTargets
@@ -1017,9 +1017,9 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual void Slot0();                       // 0x00
-    virtual void Slot1();                       // 0x08
-    virtual void Slot2();                       // 0x10
-    virtual void Slot3();                       // 0x18
+    virtual void NotifyAnimationGraphImpl();                       // 0x08
+    virtual void EventSuccessfullyProcessed();                       // 0x10
+    virtual void ModifyInitialAnimationStateImpl();                       // 0x18
     virtual bool GetResult(void** ppResult);    // 0x20
 public:
     bool SetAnimationGraphTargets(void* pArg, bool bFlag);
@@ -1116,18 +1116,18 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual void V00();
-    virtual void V01();
-    virtual void V02();
-    virtual void V03();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool GetAnimationGraphManagerImpl(BSAnimationGraphManager*& aspOut);
     virtual bool SetAnimationGraphManagerImpl(BSAnimationGraphManager*& aspIn);
-    virtual void V06();
-    virtual void V07();
-    virtual void V08();
-    virtual void V09();
-    virtual void V10();
-    virtual void V11();
-    virtual void V12();
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void DoFailedToLoadGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
     virtual void PostChangeAnimationManager(BSAnimationGraphManager*& aspNew, BSAnimationGraphManager*& aspOld);
 
     bool IAnimationGraphManagerHolder_SetAnimationGraphManager(BSAnimationGraphManager*& aspAnimGraphMgr);
@@ -1448,13 +1448,13 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();
-    virtual void Unk_01();
-    virtual void Unk_02();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
     virtual void SetAnimationGraphManagerActive(bool abActive);
-    virtual void Unk_04(); virtual void Unk_05(); virtual void Unk_06(); virtual void Unk_07(); virtual void Unk_08();
-    virtual void Unk_09(); virtual void Unk_10(); virtual void Unk_11(); virtual void Unk_12(); virtual void Unk_13();
-    virtual void Unk_14(); virtual void Unk_15(); virtual void Unk_16(); virtual void Unk_17(); virtual void Unk_18();
-    virtual void Unk_19(); virtual void Unk_20(); virtual void Unk_21(); virtual void Unk_22(); virtual void Unk_23();
+    virtual void GetAnimationGraphManagerImpl(); virtual void SetAnimationGraphManagerImpl(); virtual void PopulateGraphNodesToTarget(); virtual void ConstructAnimationGraph(); virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks(); virtual void DoFailedToLoadGraph(); virtual void CreateAnimationChannels(); virtual void PostCreateAnimationGraphManager(); virtual void PostChangeAnimationManager();
+    virtual void ShouldUpdateAnimation(); virtual void GetGraphVariableCacheSize(); virtual void Unk_16(); virtual void Unk_17(); virtual void Unk_18();
+    virtual void Unk_19(); virtual void Unk_20(); virtual void Unk_21(); virtual void PreUpdateAnimationGraphManager(); virtual void PostUpdateAnimationGraphManager();
     virtual void ModifyInitialAnimationState(BSTSmartPointer<LocalBSAnimationGraphManager>& aspAnimGraphMgr);
 
     // IAnimationGraphManagerHolder::RevertAnimationGraphManager
@@ -1792,27 +1792,27 @@ void IAnimationGraphManagerHolder_SetAnimationGraphTargets(void* object, bool fl
 class IAnimationGraphManagerLoadingTask {
 public:
     virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk0A();
-    virtual void Unk0B();
-    virtual void Unk0C();
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
+    virtual void GetDescription();
+    virtual void Run();
+    virtual void Finish();
+    virtual void Cancel();
+    virtual void Process();
+    virtual void PostProcess();
+    virtual void Requeue();
+    virtual void GenerateKey();
+    virtual void TryCompleteTask();
+    virtual void DoOnQueueMe();
+    virtual void DoOnChildrenFinished();
+    virtual void DoOnTaskFinished();
+    virtual void DoOnCanceled();
+    virtual void DoOnCollectionFinished();
+    virtual void DoRequestHandles();
+    virtual void DoRegisterPostFlush();
+    virtual void DoClearHandles();
+    virtual void DoOnRequeue();
+    virtual void DoGetBusyHandleCount();
+    virtual void DoForceLoad();
+    virtual void OnErrorImpl();
     virtual void* Get();  // 16 (reasoned name)
 public:
     void SetDefaultTargets();
@@ -2483,9 +2483,9 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void Unk_18();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool Get(NiRefObject** out);
 };
 
@@ -2600,9 +2600,9 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void Unk_18();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool Get(NiRefObject** out);
 };
 
@@ -2655,9 +2655,9 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual void Unk_00();
-    virtual void Unk_08();
-    virtual void Unk_10();
-    virtual void Unk_18();
+    virtual void NotifyAnimationGraphImpl();
+    virtual void EventSuccessfullyProcessed();
+    virtual void ModifyInitialAnimationStateImpl();
     virtual bool Get(NiRefObject** out);
 };
 
